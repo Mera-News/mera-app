@@ -5,7 +5,6 @@
 // older messages (`history`), and a few flags, and produces a flat
 // `ChatThreadItem[]` ordered newest-LAST (ChatThread inverts internally).
 
-import { isOnboardingMenuRow } from '@/lib/chat-session/engine';
 import type { ConversationMessage, ToolCallRecord } from '@/lib/llm/types';
 import {
   readGroupResolutions,
@@ -57,7 +56,7 @@ import {
 function placeProposalCardsLast(items: ChatThreadItem[]): ChatThreadItem[] {
   const out = [...items];
   const isBoundary = (it: ChatThreadItem) =>
-    (it.kind === 'message' && (it.message.role === 'user' || isOnboardingMenuRow(it.message.id)))
+    (it.kind === 'message' && it.message.role === 'user')
     || it.kind === 'typing'
     || it.kind === 'quick-fact-check-card'
     || it.kind === 'divider';
@@ -308,11 +307,6 @@ function emitMessage(
 
   // A running turn's cards wait for its sentence (see `holdFrom`).
   if (holdCards) cards.length = 0;
-
-  // An earlier conversation's menu leads nowhere.
-  if (!stale && isOnboardingMenuRow(message.id)) {
-    cards.push({ kind: 'onboarding-menu', key: `onboarding-menu-${message.id}` });
-  }
 
   // A stopped turn with nothing said still shows its "Stopped" line.
   const hasContent = message.content.trim().length > 0 || message.stopped === true;
@@ -570,8 +564,7 @@ export function deriveThreadItems(opts: {
   }
 
   // --- Intro pseudo-message: suppressed once the conversation has resumed
-  // messages. ChatSessionView clears introMessage on the first send, except in
-  // onboarding, where it is the question the reader is answering. ---
+  // messages. ChatSessionView clears introMessage on the first send. ---
   if (introMessage !== null && sortedResume.length === 0) {
     out.push({
       kind: 'message',

@@ -15,7 +15,7 @@ import { useFloatingChatIsGenerating, useFloatingChatStore } from '@/lib/stores/
 import { useWebSearchInChat } from '@/lib/stores/mera-protocol-store';
 import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
   ActivityIndicator,
@@ -37,7 +37,7 @@ import {
   regenerateTrackOptions,
 } from './track-card-actions';
 import { MAX_TRACK_CARD_OPTIONS, normaliseTrackText, readPhraseHints, trackCardStatus, type TrackOutcome } from './track-options';
-import { OnboardingChatContext, type TrackCardSource } from './types';
+import type { TrackCardSource } from './types';
 
 // A touch frame is a NUMBER: a NativeWind class like h-11 renders ~38pt here.
 const FRAME = 44;
@@ -67,7 +67,6 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
   const { t } = useTranslation();
   const isGenerating = useFloatingChatIsGenerating();
   const motion = useMotionAllowed();
-  const inOnboarding = useContext(OnboardingChatContext);
   const webSearchOn = useWebSearchInChat();
   const storedTicks = useFloatingChatStore((s) => s.trackTicks[proposal.id]);
   const moreState = useFloatingChatStore((s) => s.trackMore[proposal.id]);
@@ -331,8 +330,8 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
                 ) : (
                   <MaterialIcons {...DECORATIVE_ICON_A11Y} name="error-outline" size={20} color={colors.ink3} />
                 )}
-                {done && !inOnboarding ? (
-                  // Opens the story's page. Not in onboarding: it would leave the wizard.
+                {done ? (
+                  // Opens the story's page.
                   <GlyphSafeButton
                     testID={`track-row-${idx}`}
                     onPress={() => void openStory(r.action)}
@@ -361,11 +360,9 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
                     style={styles.rowBody}
                   >
                     {labelNode(r, false)}
-                    {outcome !== 'following' && (
-                      <Text size="xs" style={outcome === 'failed' ? styles.failedText : styles.outcomeText}>
-                        {outcomeText(outcome)}
-                      </Text>
-                    )}
+                    <Text size="xs" style={outcome === 'failed' ? styles.failedText : styles.outcomeText}>
+                      {outcomeText(outcome)}
+                    </Text>
                   </View>
                 )}
               </View>
@@ -374,23 +371,20 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
         </View>
         <View style={styles.divider} />
         {profileRow}
-        {/* It would leave the wizard. */}
-        {inOnboarding ? null : (
-          <GlyphSafeButton
-            testID="track-see-followed"
-            onPress={openFollowed}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: false }}
-            accessibilityLabel={t('trackedStories.seeFollowedStories')}
-            style={styles.frame}
-            visualStyle={styles.linkRow}
-          >
-            <Text size="sm" style={styles.moreText}>
-              {t('trackedStories.seeFollowedStories')}
-            </Text>
-            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-right" size={20} color={colors.accentText} />
-          </GlyphSafeButton>
-        )}
+        <GlyphSafeButton
+          testID="track-see-followed"
+          onPress={openFollowed}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: false }}
+          accessibilityLabel={t('trackedStories.seeFollowedStories')}
+          style={styles.frame}
+          visualStyle={styles.linkRow}
+        >
+          <Text size="sm" style={styles.moreText}>
+            {t('trackedStories.seeFollowedStories')}
+          </Text>
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="chevron-right" size={20} color={colors.accentText} />
+        </GlyphSafeButton>
       </View>
     );
   }
@@ -406,13 +400,11 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
     !loadingMore &&
     !loadingWeb;
   // The phone's own search: only with the setting on, on the cloud engine, and never
-  // while rows are being followed (they would be replaced under the batch). Hidden in
-  // onboarding, where the wait would lock the wizard's own buttons.
+  // while rows are being followed (they would be replaced under the batch).
   const showRegenerate =
     pending &&
     webSearchOn &&
     canRegenerateWithWebSearch() &&
-    !inOnboarding &&
     !isGenerating &&
     !busy &&
     !loadingMore &&

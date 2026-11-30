@@ -98,7 +98,6 @@ const ChatThread: React.FC<ChatThreadProps> = ({
   onRevealHistory,
   starterChips,
   composerActions = [],
-  renderOnboardingMenu,
   onChipPress,
   blockedMessage,
   onRetry,
@@ -382,9 +381,6 @@ const ChatThread: React.FC<ChatThreadProps> = ({
         ) : (
           <ProposalCard proposal={item.proposal} isLast={item.key === lastProposalKey} />
         );
-
-      case 'onboarding-menu':
-        return renderOnboardingMenu?.() ?? null;
 
       case 'applied-by-typing':
         return <AppliedByTypingCard changeLogIds={item.changeLogIds} undoable={item.undoable} />;

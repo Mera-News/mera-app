@@ -20,7 +20,7 @@
 // ## Where this is used
 //
 // `components/custom/onboarding/OnboardingScreen.tsx` — the ONLY mounter of
-// `OnboardingWizard`, and therefore the real chokepoint. Both doorways into
+// `OnboardingFlow`, and therefore the real chokepoint. Both doorways into
 // onboarding pass through it: the cold-start route (`app/logged-in/index.tsx`)
 // and any direct arrival at `/logged-in/onboarding` (the removed email deep
 // link was one), which bypasses the cold-start gate entirely.

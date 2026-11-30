@@ -16,9 +16,7 @@ import {
   useFloatingChatStore,
 } from '@/lib/stores/floating-chat-store';
 import { useWebSearchInChat } from '@/lib/stores/mera-protocol-store';
-import { canRetryChatTurn, retryChatTurn, scriptedExchange } from '@/lib/chat-session/chat-session';
-import type { ScriptedExchange } from '@/lib/chat-session/engine';
-import { FOLLOW_STORY_SKILL, QUESTION_SKILL, type ForcedSkill } from '@/lib/mera-harness/core/core';
+import { canRetryChatTurn, retryChatTurn } from '@/lib/chat-session/chat-session';
 import { useChatRunsInCloud } from '@/lib/llm/chat-cloud';
 import { introKeyFor, pageStarters } from '@/components/custom/mera-button/mera-pages';
 import { awaitsFactsRead, usesOriginalWelcome } from './original-welcome';
@@ -26,7 +24,7 @@ import { useHasFacts } from '@/components/custom/feed/use-has-facts';
 import { useUserStore } from '@/lib/stores/user-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useCloudChatStore } from '@/lib/stores/cloud-chat-store';
@@ -36,7 +34,7 @@ import { decideTopicPlanTurn } from './topic-plan-turn';
 import { buildTopicPlanTurnBody } from '@/lib/news-harness/persona-management/topic-plan-notes';
 import { getAiAccess } from '@/lib/stores/subscription-store';
 import { useTopicPlanResolutions } from './useTopicPlanResolutions';
-import type { ComposerAction, OnboardingPath, StarterChip } from './types';
+import type { StarterChip } from './types';
 import { renderableTerminal } from './types';
 import { HARNESS_TAP_ONLY } from '@/lib/chat-session/cloud-engine-helpers';
 import { proposalRequiresUserChoice } from '@/lib/news-harness/core/proposals';
@@ -47,130 +45,6 @@ import type { ChatSessionViewProps } from './ChatSessionView';
 // the key is not in the union yet. One cast, no `defaultValue` — an inline
 // English default is how English has previously shipped into 19 locale files.
 type PendingLocaleKey = 'factCheck.chatSeed';
-
-type OnboardingStep = 'choose' | Exclude<OnboardingPath, 'data'>;
-
-const STEP_PLACEHOLDER = {
-  location: 'onboarding.placeholderHome',
-  choose: 'onboarding.placeholderChoose',
-  profile: 'onboarding.composerPlaceholder',
-  follow: 'onboarding.placeholderFollow',
-  about: 'onboarding.placeholderAbout',
-} as const;
-
-/** Onboarding's questionnaire: where the reader is, the buttons above the composer,
- *  and the menu's handlers. Every tap but a real send costs no model call. */
-function useOnboardingQuestionnaire({
-  enabled,
-  ready,
-  busy,
-  handleSend,
-  forcedNextRef,
-}: {
-  enabled: boolean;
-  /** The chat can take a row, so the menu can open it. */
-  ready: boolean;
-  /** A turn runs or the account is blocked: nothing is added to the thread. */
-  busy: boolean;
-  handleSend: (text: string) => boolean;
-  /** The next send answers the app's question, so it runs this skill. */
-  forcedNextRef: RefObject<ForcedSkill | null>;
-}) {
-  const { t } = useTranslation();
-  const [step, setStep] = useState<OnboardingStep>('choose');
-  // The menu is written once no turn is running: a scripted row refuses a busy chat.
-  const [menuOwed, setMenuOwed] = useState(false);
-
-  const scripting = useRef(false);
-  const script = useCallback((exchange: ScriptedExchange): Promise<boolean> => {
-    if (scripting.current) return Promise.resolve(false);
-    scripting.current = true;
-    return scriptedExchange(exchange).finally(() => {
-      scripting.current = false;
-    });
-  }, []);
-
-  const menuOpened = useRef(false);
-  useEffect(() => {
-    if (!enabled || !ready || menuOpened.current) return;
-    menuOpened.current = true;
-    setMenuOwed(true);
-  }, [enabled, ready]);
-
-  useEffect(() => {
-    if (!menuOwed || busy) return;
-    void script({ assistant: t('onboarding.whatNext'), menu: true }).then((added) => {
-      if (added) setMenuOwed(false);
-    });
-  }, [menuOwed, busy, script, t]);
-
-  const backToMenu = useCallback(
-    async (user?: string, asked?: string): Promise<boolean> => {
-      const added = await script({ user, asked, assistant: t('onboarding.whatNext'), menu: true });
-      if (added) {
-        forcedNextRef.current = null;
-        setStep('choose');
-      }
-      return added;
-    },
-    [script, t, forcedNextRef],
-  );
-
-  const onPick = useCallback(
-    (path: OnboardingPath) => {
-      if (busy) return;
-      if (path === 'about' || path === 'data') {
-        forcedNextRef.current = null;
-        if (handleSend(t(path === 'about' ? 'onboarding.pathAbout' : 'onboarding.howDataHandled'))) setStep('about');
-        return;
-      }
-      const exchange = {
-        location: { user: t('onboarding.pathLocation'), assistant: t('onboarding.locationAsk') },
-        profile: { user: t('onboarding.pathProfile'), assistant: t('onboarding.profileExplain') },
-        follow: { user: t('onboarding.pathFollow'), assistant: t('onboarding.followExplain') },
-      }[path];
-      void script(exchange).then((added) => {
-        if (!added) return;
-        forcedNextRef.current = path === 'follow' ? FOLLOW_STORY_SKILL : null;
-        setStep(path);
-      });
-    },
-    [busy, handleSend, script, t, forcedNextRef],
-  );
-
-  if (!enabled) return null;
-
-  const decline = t('onboarding.sourcesSkip');
-  const onDecline = () => {
-    // A profile question gets a real answer, so the model moves on to the next.
-    if (step === 'profile') {
-      forcedNextRef.current = QUESTION_SKILL;
-      if (!handleSend(decline)) forcedNextRef.current = null;
-      return;
-    }
-    void backToMenu(decline);
-  };
-  const onPath = step === 'location' || step === 'profile' || step === 'follow' || step === 'about';
-  const actions: ComposerAction[] = busy
-    ? []
-    : [
-        ...(step === 'location' || step === 'profile' || step === 'follow'
-          ? [{ key: 'decline', label: decline, testID: 'onboarding-chip-decline', onPress: onDecline }]
-          : []),
-        ...(onPath
-          ? [
-              {
-                key: 'something-else',
-                label: t('onboarding.somethingElse'),
-                testID: 'onboarding-chip-something-else',
-                onPress: () => void backToMenu(),
-              },
-            ]
-          : []),
-      ];
-
-  return { actions, placeholder: t(STEP_PLACEHOLDER[step]), menu: { onPick } };
-}
 
 export function useChatSessionView(props: ChatSessionViewProps) {
   const {
@@ -229,16 +103,10 @@ export function useChatSessionView(props: ChatSessionViewProps) {
   useEffect(() => {
     if (factsAtOpen === null && hasFacts !== null) setFactsAtOpen(hasFacts);
   }, [factsAtOpen, hasFacts]);
-  const inOnboarding = context.kind === 'persona' && context.onboarding === true;
   const originalWelcome = usesOriginalWelcome(context, factsAtOpen);
   const awaitingFacts = awaitsFactsRead(context, factsAtOpen);
   const introText = awaitingFacts
     ? null
-    : inOnboarding
-      ? // A reader with facts on file skips the first question for the menu.
-        factsAtOpen === false
-        ? t('onboarding.intro')
-        : null
     : context.kind === 'optimisation-plan'
       ? // The pinned plan card IS the content — no persona intro line beneath it.
         null
@@ -273,8 +141,7 @@ export function useChatSessionView(props: ChatSessionViewProps) {
 
   // Intro pseudo-message until the first send of this session.
   const [introCleared, setIntroCleared] = useState(false);
-  // In onboarding it stays: it holds the question the reader is answering.
-  const introMessage = introCleared && !inOnboarding ? null : introShown;
+  const introMessage = introCleared ? null : introShown;
   // Lazily page in older history on scroll-up.
   const { history, loadOlder, hasOlder, isLoadingOlder } = useChatHistory(
     conversationId ?? undefined,
@@ -433,7 +300,7 @@ export function useChatSessionView(props: ChatSessionViewProps) {
 
   const starterChips: StarterChip[] = useMemo(() => {
     // The optimisation-plan thread is card-only — no persona/article chips.
-    if (context.kind === 'optimisation-plan' || awaitingFacts || inOnboarding) return [];
+    if (context.kind === 'optimisation-plan' || awaitingFacts) return [];
     // Opened from the Mera button: the page's hints as starters that fill the
     // composer and never send (owner ruling, navx).
     if (
@@ -519,7 +386,7 @@ export function useChatSessionView(props: ChatSessionViewProps) {
         message: t('floatingChat.chipDataHandlingMessage'),
       },
     ];
-  }, [t, tKey, context, isOnDevice, webSearch, originalWelcome, awaitingFacts, inOnboarding]);
+  }, [t, tKey, context, isOnDevice, webSearch, originalWelcome, awaitingFacts]);
 
   // --- Server-authoritative block state ---------------------------------
   // The hook's `isBlocked` only flips mid-session (via an issueWarning side
@@ -651,10 +518,6 @@ export function useChatSessionView(props: ChatSessionViewProps) {
     setUnblockPending(true);
   }, []);
 
-  // Set by onboarding's follow line: only the send that answers it is forced, so
-  // a follow-skill chip on a later turn can still resume.
-  const forcedNextRef = useRef<ForcedSkill | null>(null);
-
   const handleSend = useCallback(
     (text: string): boolean => {
       const trimmed = text.trim();
@@ -666,9 +529,7 @@ export function useChatSessionView(props: ChatSessionViewProps) {
       if (unresolvedTopicPlans.length > 0) return false;
       void hapticMedium();
       setIntroCleared(true);
-      if (forcedNextRef.current) sendMessage(trimmed, { forcedSkill: forcedNextRef.current });
-      else sendMessage(trimmed);
-      forcedNextRef.current = null;
+      sendMessage(trimmed);
       // Any send answers the notice, on either engine.
       useFloatingChatStore.getState().setInterruptedTurn(null);
       return true;
@@ -799,13 +660,6 @@ export function useChatSessionView(props: ChatSessionViewProps) {
   // error lands before busy clears, so a memo would stay false. The isGenerating
   // subscription is what re-renders us when busy clears.
   const turnBusy = useFloatingChatStore((st) => st.isGenerating);
-  const onboarding = useOnboardingQuestionnaire({
-    enabled: inOnboarding,
-    ready: !isLoading,
-    busy: isStreaming || turnBusy || effectiveBlocked,
-    handleSend,
-    forcedNextRef,
-  });
   const [retryTapped, setRetryTapped] = useState(false);
   const retryGuard = useRef(false);
   const killedTurn = useFloatingChatStore((st) => st.interruptedTurn);
@@ -885,7 +739,6 @@ export function useChatSessionView(props: ChatSessionViewProps) {
     composerHint,
     handleUnblockSubmitted,
     introMessage,
-    onboarding,
     unresolvedTopicPlans,
     unresolvedFactChoices,
   };

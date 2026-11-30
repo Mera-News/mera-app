@@ -28,12 +28,6 @@ const SHIMS = [
 
 const REEXPORT = /^export \* from '@\/lib\/[^']+';$/;
 const COMMENT = /^(\/\/|\/\*|\*)/;
-// The one shim that also owns an app-side React context.
-const CONTEXT_SHIM = 'components/custom/floating-chat/types.ts';
-const CONTEXT_LINES = [
-  "import { createContext } from 'react';",
-  'export const OnboardingChatContext = createContext(false);',
-];
 
 describe('shims hold only a re-export', () => {
   it('lists 19 shims', () => expect(SHIMS).toHaveLength(19));
@@ -44,11 +38,9 @@ describe('shims hold only a re-export', () => {
       .split('\n')
       .map((l) => l.trim())
       .filter(Boolean);
-    const extra = rel === CONTEXT_SHIM ? CONTEXT_LINES : [];
-    const stray = lines.filter((l) => !COMMENT.test(l) && !REEXPORT.test(l) && !extra.includes(l));
+    const stray = lines.filter((l) => !COMMENT.test(l) && !REEXPORT.test(l));
     expect(stray).toEqual([]);
     expect(lines.some((l) => REEXPORT.test(l))).toBe(true);
-    if (rel === CONTEXT_SHIM) for (const l of CONTEXT_LINES) expect(lines).toContain(l);
   });
 });
 

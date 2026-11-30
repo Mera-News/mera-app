@@ -10,7 +10,7 @@ import { AccessibilityInfo, PixelRatio, StyleSheet } from 'react-native';
 import { growTrackCard } from '@/components/custom/floating-chat/track-card-actions';
 import TrackStoryCard from '@/components/custom/floating-chat/TrackStoryCard';
 import { deriveThreadItems } from '@/components/custom/floating-chat/deriveThreadItems';
-import { OnboardingChatContext, type TrackCardSource } from '@/components/custom/floating-chat/types';
+import type { TrackCardSource } from '@/components/custom/floating-chat/types';
 import { appendMessage, createConversation, fetchMessagesForConversation } from '@/lib/database/services/conversation-service';
 import { observeActive } from '@/lib/database/services/tracked-story-service';
 import i18n from '@/lib/i18n';
@@ -312,7 +312,7 @@ describe('Regenerate with web search', () => {
     expect(CARD.map((l) => web.keep(l))).toEqual([true, false, false]);
   });
 
-  it('is hidden with web search off, on an engine that cannot search, while a turn runs and in onboarding', async () => {
+  it('is hidden with web search off, on an engine that cannot search, while a turn runs', async () => {
     useMeraProtocolStore.setState({ webSearchInChat: false });
     const off = await mount(CARD);
     expect(off.view.queryByTestId('track-regenerate')).toBeNull();
@@ -329,17 +329,6 @@ describe('Regenerate with web search', () => {
     const local = await mount(CARD);
     expect(local.view.queryByTestId('track-regenerate')).toBeNull();
     await local.view.unmount();
-
-    resetChatModules();
-    (chatSession.canRegenerateWithWebSearch as jest.Mock).mockReturnValue(true);
-    const staged = await stage(CARD);
-    const history = await fetchMessagesForConversation(staged.conversationId);
-    const wizard = await render(
-      <OnboardingChatContext.Provider value>
-        <Thread history={history} />
-      </OnboardingChatContext.Provider>,
-    );
-    expect(wizard.queryByTestId('track-regenerate')).toBeNull();
   });
 
   it('while it searches, a spinner row shows, Follow waits and Not now stays', async () => {

@@ -10,7 +10,6 @@ import type { ConversationMessage } from '@/lib/llm/types';
 import type { ChatContext } from '@/lib/stores/floating-chat-store';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import OnboardingPathCard from '@/components/custom/onboarding/OnboardingPathCard';
 import type { SendOptions } from '@/lib/chat-session/engine';
 import ChatThread from './ChatThread';
 import RequestUnblockModal from './RequestUnblockModal';
@@ -75,7 +74,6 @@ export default function ChatSessionView(props: ChatSessionViewProps) {
     handleSend,
     composerHint,
     handleUnblockSubmitted,
-    onboarding,
   } = useChatSessionView(props);
 
   if (isLoading) {
@@ -103,8 +101,6 @@ export default function ChatSessionView(props: ChatSessionViewProps) {
         showHistoryButton={hasOlder && !historyRevealed}
         onRevealHistory={handleRevealHistory}
         starterChips={starterChips}
-        composerActions={onboarding?.actions}
-        renderOnboardingMenu={onboarding ? () => <OnboardingPathCard {...onboarding.menu} /> : undefined}
         onChipPress={handleChipPress}
         blockedMessage={blockedMessage}
         onRetry={onRetry}
@@ -119,7 +115,6 @@ export default function ChatSessionView(props: ChatSessionViewProps) {
         composerHint={composerHint}
         composerTrailing={composerTrailing}
         composerPlaceholder={
-          onboarding?.placeholder ??
           composerPlaceholder ??
           (context.kind === 'follow-story' ? t('trackedStories.composerPlaceholder') : undefined)
         }
