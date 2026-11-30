@@ -10,6 +10,8 @@ import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 export const GROUP_CARD_CAP = 5;
 /** After this long on screen with no note, the shimmer stops and the headline shows alone. */
 export const WHY_TIMEOUT_MS = 20_000;
+/** A follow or fact group with no rows says "nothing yet" after this long (the mark stops). */
+export const NOTHING_YET_MS = 30_000;
 /** A fact's news is the feed's own window. */
 const FACT_WINDOW_MS = 48 * 60 * 60 * 1000;
 /** Mirrors `REASON_RELEVANCE_THRESHOLD`: under it a read row is discarded and gets no note. */
@@ -57,9 +59,14 @@ const isTerminal = (s: ForYouSuggestion) => s.status === 'excluded' || s.status 
 const publishedMs = (s: ForYouSuggestion) => Date.parse(s.firstPubDate || s.createdAt) || 0;
 const newestFirst = (a: ForYouSuggestion, b: ForYouSuggestion) => publishedMs(b) - publishedMs(a);
 const hasNote = (s: ForYouSuggestion) => s.status === 'complete' && s.reason.trim() !== '';
-/** Read, under the gate, no note: it leaves the group. */
+/** Mera left it out: under the gate with no note, or its note failed for good (Discarded on the Feed). */
 const isDiscarded = (s: ForYouSuggestion) =>
-    (s.status === 'complete' || s.status === 'reason_skipped') && s.relevance < GATE && !hasNote(s);
+    s.status === 'reason_skipped' || (s.status === 'complete' && s.relevance < GATE && !hasNote(s));
+/** Read and kept. A kept row with no note (Skip reasons on) has nothing more coming. */
+const isKept = (s: ForYouSuggestion) => s.status === 'complete' && !isDiscarded(s);
+/** No rows yet: still looking for a while after the answer, then "nothing yet". */
+const noRowsStatus = (createdAt: number, now: number): OnboardingGroupStatus =>
+    now - createdAt < NOTHING_YET_MS ? 'loading' : 'empty';
 
 function headlineGroup(
     key: 'world' | 'country',
@@ -72,7 +79,11 @@ function headlineGroup(
     return { key, kind: key, status, cards, createdAt, ...(subject ? { subject } : {}) };
 }
 
-function followGroup(story: NewsGroupInput['stories'][number], rows: readonly ForYouSuggestion[]): OnboardingNewsGroup {
+function followGroup(
+    story: NewsGroupInput['stories'][number],
+    rows: readonly ForYouSuggestion[],
+    now: number,
+): OnboardingNewsGroup {
     const members = new Set(story.memberIds);
     const cards = rows
         .filter((s) => !isTerminal(s))
@@ -86,14 +97,15 @@ function followGroup(story: NewsGroupInput['stories'][number], rows: readonly Fo
         key: `follow:${story.id}`,
         kind: 'follow',
         subject: story.label,
-        status: cards.length ? 'ready' : 'empty',
+        status: cards.length ? 'ready' : noRowsStatus(story.createdAt, now),
         cards,
         createdAt: story.createdAt,
     };
 }
 
 function whyOf(s: ForYouSuggestion, shownAt: number | undefined, now: number): WhyState {
-    if (hasNote(s)) return 'done';
+    // A discarded card fades with no line: nothing more is coming for it.
+    if (isKept(s) || isDiscarded(s)) return 'done';
     if (shownAt !== undefined && now - shownAt >= WHY_TIMEOUT_MS) return 'timedOut';
     return s.status === 'unscored' ? 'reading' : 'writing';
 }
@@ -110,9 +122,9 @@ function factGroup(
     );
     // noted by relevance, then rows still being read or written, newest first; discarded ones that are
     // already on screen go last and fade out, the rest never appear.
-    const noted = mine.filter(hasNote).sort((a, b) => b.relevance - a.relevance);
+    const noted = mine.filter(isKept).sort((a, b) => b.relevance - a.relevance);
     const discarded = mine.filter(isDiscarded);
-    const pending = mine.filter((s) => !hasNote(s) && !isDiscarded(s));
+    const pending = mine.filter((s) => !isKept(s) && !isDiscarded(s));
     const byStatus = (status: string) => pending.filter((s) => (status === 'unscored') === (s.status === 'unscored')).sort(newestFirst);
     const live = [...noted, ...byStatus('writing'), ...byStatus('unscored')].slice(0, GROUP_CARD_CAP);
     const leaving = discarded.filter((s) => shown[`fact:${s._id}`] !== undefined).sort(newestFirst);
@@ -124,8 +136,8 @@ function factGroup(
         ...(gone ? { leaving: gone } : {}),
     });
     const cards = [...live.map((s) => toCard(s)), ...leaving.map((s) => toCard(s, true))];
-    // No rows at all: the news may not have arrived yet. Rows that were all discarded: nothing for this fact.
-    const status = live.length ? 'ready' : mine.length ? 'empty' : 'loading';
+    // Rows that were all discarded: nothing for this fact. No rows at all: topics and the sync may still be coming.
+    const status = live.length ? 'ready' : mine.length ? 'empty' : noRowsStatus(fact.createdAt, now);
     return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
 }
 
@@ -144,7 +156,7 @@ function sourcesGroup(input: NewsGroupInput): OnboardingNewsGroup | null {
 
 export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNewsGroup[] {
     const groups: OnboardingNewsGroup[] = [
-        ...input.stories.map((s) => followGroup(s, input.suggestions)),
+        ...input.stories.map((s) => followGroup(s, input.suggestions, input.now)),
         ...input.facts.map((f) => factGroup(f, input.suggestions, input.shown[`fact:${f.id}`] ?? {}, input.now)),
     ];
     const sources = sourcesGroup(input);

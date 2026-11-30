@@ -86,6 +86,10 @@ describe('onboarding news groups', () => {
         );
         expect(byKey['follow:b'].cards).toHaveLength(1);
         expect(byKey['follow:c'].status).toBe('empty');
+        const fresh = buildOnboardingNewsGroups(
+            base({ stories: [{ id: 'd', label: 'D', topicId: 't9', memberIds: [], createdAt: NOW - 5_000 }] }),
+        );
+        expect(fresh[0].status).toBe('loading');
     });
 
     describe('fact', () => {
@@ -125,14 +129,26 @@ describe('onboarding news groups', () => {
                 row({ factIds: ['other'] }),
             ];
             expect(run(rows).cards).toHaveLength(0);
-            expect(run(rows).status).toBe('loading');
+        });
+
+        it('with no rows, looks for 30 s after the fact was saved, then says nothing yet', () => {
+            const at = (createdAt: number) =>
+                buildOnboardingNewsGroups(base({ facts: [{ ...fact, createdAt }] })).find((g) => g.key === 'fact:f')!.status;
+            expect(at(NOW - 29_000)).toBe('loading');
+            expect(at(NOW - 30_000)).toBe('empty');
+        });
+
+        it('a kept row with no note is done; a note that failed for good is discarded at any relevance', () => {
+            const quiet = row({ factIds: ['f'], relevance: 0.8, reason: '' });
+            const failed = row({ factIds: ['f'], status: 'reason_skipped', relevance: 0.8, reason: '' });
+            expect(why(run([quiet, failed]))).toEqual([[quiet._id, 'done', false]]);
         });
 
         it('a discarded card is leaving if it was shown, left out if not; an all-discarded group is empty', () => {
             const shownLow = row({ factIds: ['f'], relevance: 0.2, reason: '' });
             const unseenLow = row({ factIds: ['f'], relevance: 0.1, reason: '' });
             const g = run([shownLow, unseenLow], { [`fact:${shownLow._id}`]: NOW - 1000 });
-            expect(why(g)).toEqual([[shownLow._id, 'writing', true]]);
+            expect(why(g)).toEqual([[shownLow._id, 'done', true]]);
             expect(g.status).toBe('empty');
             const good = row({ factIds: ['f'] });
             expect(run([shownLow, good], { [`fact:${shownLow._id}`]: NOW - 1000 }).status).toBe('ready');
