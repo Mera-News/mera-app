@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
     },
     messageText: { flex: 1, gap: 6 },
-    messageTitle: { fontSize: 22, lineHeight: 28, fontWeight: '700' },
+    messageTitle: { fontSize: 22, lineHeight: 33, fontWeight: '700' },
     messageBody: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
     downArrow: { color: COLORS.light.infoStrong, fontWeight: '800' },
 });

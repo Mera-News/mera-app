@@ -18,7 +18,6 @@ const ROOT = path.resolve(__dirname, '../../..');
 const MIN_RATIO = 1.3;
 
 const BASELINE: Record<string, number> = {
-    'components/custom/auth/LanguageDownloadNotice.tsx': 1,
     'components/custom/cards/ArticleOverflowMenu.tsx': 1,
     'components/custom/config-panel/DrillDownHeader.tsx': 1,
     'components/custom/feed/FeedShortcuts.tsx': 1,
