@@ -423,7 +423,8 @@
         "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
-        "noMatch": "No country found"
+        "noMatch": "No country found",
+        "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
         "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",

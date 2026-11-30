@@ -11,6 +11,7 @@ import {
 import CountryStep from '@/components/custom/onboarding/steps/CountryStep';
 import MeetMeraStep from '@/components/custom/onboarding/steps/MeetMeraStep';
 import NotificationsStep from '@/components/custom/onboarding/steps/NotificationsStep';
+import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -89,6 +90,17 @@ describe('country', () => {
     const rows = await screen.findAllByRole('button');
     expect(rows[0].props.testID).toBe('onboarding-country-AL');
     mockRegion = 'NL';
+  });
+
+  it('a failed save says so and leaves the question open', async () => {
+    const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
+    mockSaveCountry.mockRejectedValueOnce(new Error('db'));
+    await wrap(<CountryStep {...stepProps} counts={counts} />);
+    await fireEvent(screen.getByTestId('onboarding-country-field-input'), 'focus');
+    await fireEvent.press(await screen.findByTestId('onboarding-country-NL'));
+    await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't save your country. Try again.", ''));
+    expect(screen.getByTestId('onboarding-country')).toBeTruthy();
+    error.mockRestore();
   });
 
   it('a typo with no match says so', async () => {

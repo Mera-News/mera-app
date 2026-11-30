@@ -8,12 +8,14 @@ import React, { useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { flagForAlpha2 } from '@/components/custom/locations/location-display';
 import {
   localizedCountryName,
   searchSourceCountries,
   type SourceCountryHit,
 } from '@/components/custom/publication-preferences/country-search';
 import logger from '@/lib/logger';
+import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -24,10 +26,6 @@ import type { StepProps } from '../flow/step-props';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
 import MeraLine from '../parts/MeraLine';
 import RoundButton from '../parts/RoundButton';
-
-/** Regional-indicator pair for an alpha-2 code. */
-const flag = (alpha2: string) =>
-  String.fromCodePoint(...[...alpha2.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)));
 
 /** The phone's region as a suggestion; null when it reports none or an unknown one. */
 function phoneCountry(language: string): SourceCountryHit | null {
@@ -72,6 +70,7 @@ export default function CountryStep({ counts, onDone }: StepProps) {
     } catch (error) {
       logger.warn('[onboarding] country not saved', { error: String(error) });
       setPicked(before);
+      toastManager.showError(t('onboarding.v2.country.saveFailed'), '');
     }
   };
 
@@ -140,7 +139,7 @@ export default function CountryStep({ counts, onDone }: StepProps) {
               importantForAccessibility="no-hide-descendants"
               style={styles.flag}
             >
-              {flag(hit.alpha2)}
+              {flagForAlpha2(hit.alpha2)}
             </Text>
             <Text style={[styles.name, { color: colors.ink }, dir.text]}>{hit.name}</Text>
           </Pressable>
