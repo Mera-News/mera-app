@@ -2,7 +2,7 @@
 // language list, Continue in the chosen language, the disclaimer, and "I agree" as the phone
 // sign-in. Real hook, auth client and DB; faked at the network edge (MSW) and the attestation SDK.
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import AuthScreen from '@/components/custom/auth/AuthScreen';
 import { HttpResponse, http, initI18nEn, server } from '@/test/helpers';
@@ -89,4 +89,14 @@ it('a failed sign-in shows the line and Try again, and the retry signs in', asyn
     });
     expect(attempts).toBe(2);
     expect(router.replace).toHaveBeenCalledWith('/logged-in');
+});
+
+it('the language list ends above the bottom line, and its own ends fade', async () => {
+    await render(<AuthScreen />);
+    const list = await screen.findByTestId('auth-language-list');
+    expect(within(list).queryByText('Choose your language')).toBeNull();
+    expect(screen.getByText('Choose your language')).toBeTruthy();
+    await fireEvent(list, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 600 } } });
+    expect(await screen.findByTestId('auth-language-fade-top')).toBeTruthy();
+    expect(screen.getByTestId('auth-language-fade-bottom')).toBeTruthy();
 });
