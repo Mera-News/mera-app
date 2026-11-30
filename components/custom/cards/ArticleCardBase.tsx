@@ -114,9 +114,6 @@ interface ArticleCardBaseProps {
   /** What the card's children say, read last in the root's label (the
    *  filtered-but-shown notice, the AI-note flag, the note as displayed). */
   spokenTail?: readonly (string | null | undefined | false)[];
-  /** The new-card halo: an orange shadow while unseen, fading when it turns
-   *  false. Drawn by the `flat` surface only (the Feed's). */
-  halo?: boolean;
   /** Other copies of this story (Feed card only). Non-null draws the
    *  "N similar articles" row under the footer; 0 keeps its height with the
    *  label hidden. Null/undefined: no row. */
@@ -155,7 +152,6 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   onAccessibilityAction,
   spokenPriority,
   spokenTail,
-  halo,
   similarCount: similarCountProp,
   similarVariant = 'similar',
 }) => {
@@ -314,8 +310,8 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
       onAccessibilityAction={onAccessibilityAction}
     >
       {flat ? (
-        // The Feed's row (with its new-card halo).
-        <FlatCardSurface halo={halo}>{innerContent}</FlatCardSurface>
+        // The Feed's row.
+        <FlatCardSurface>{innerContent}</FlatCardSurface>
       ) : (
         // A row, not a box: no fill, no border around it, one hairline under it (owner: the boards' row
         // view). The `Card` keeps its own padding, so the content sits where it always did.

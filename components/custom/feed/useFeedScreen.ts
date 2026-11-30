@@ -1126,7 +1126,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     rowSessionRef,
     arrivingIdsRef,
     arrivalMotion,
-    // No halo under Discarded by Mera: its rows can never be marked seen.
+    // Nothing is new under Discarded by Mera: its rows can never be marked seen.
     newSince: show === 'discarded' ? null : newSince,
     registerRow,
     viewabilityConfigCallbackPairs,

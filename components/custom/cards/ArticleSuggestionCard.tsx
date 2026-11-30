@@ -89,9 +89,6 @@ interface ArticleCardProps {
   /** The not-read line, resolved once by the list (it names the reading
    *  hold while one is set, see not-read-line.ts). Omitted: the plain line. */
   notReadLine?: string;
-  /** A new card's halo (FinalMotion "Signals"): on while the card is unseen,
-   *  fades away when it turns false. Omitted: no halo. */
-  halo?: boolean;
   /** The Feed only: other copies of the story (`FeedRowDisplay.similar`).
    *  Null/omitted: no row. */
   similarCount?: number | null;
@@ -131,7 +128,6 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
   noteHeldLine,
   reserveNoteSpace = false,
   notReadLine,
-  halo,
   similarCount,
   similarVariant,
 }) => {
@@ -360,7 +356,6 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
       showRecency={showRecency}
       flat={flat}
       onPress={() => onPress(suggestion)}
-      halo={halo}
       similarCount={similarCount}
       similarVariant={similarVariant}
       metaRowRightReserve={metaRowRightReserve}

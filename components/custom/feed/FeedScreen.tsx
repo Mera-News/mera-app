@@ -98,7 +98,7 @@ import { ArticleSuggestionCard } from '@/components/custom/cards/ArticleSuggesti
 import { ArticleSuggestionCompactCard } from '@/components/custom/cards/ArticleSuggestionCompactCard';
 import { resolveFeedRowDisplay } from '@/components/custom/feed/feed-row-display';
 import FeedSkeleton from '@/components/custom/feed/FeedSkeleton';
-import { arrivedAtOf, isNewCard, type FeedEntry } from './feed-entries';
+import type { FeedEntry } from './feed-entries';
 import FeedMinimap, { MINIMAP_LIST_INSET } from './FeedMinimap';
 import { useFeedScreen } from './useFeedScreen';
 import type { CardFeedbackHandlers } from './use-feedback-sheet';
@@ -170,7 +170,6 @@ const FeedRow = React.memo(function FeedRow({
   feedbackHandlers,
   enterDelay,
   registerRow,
-  newSince,
 }: {
   item: FeedListItem;
   /** Drawn above the card: the not-read divider over the first not-read card
@@ -205,8 +204,6 @@ const FeedRow = React.memo(function FeedRow({
   /** `useVisibleIndex().registerRow`: the row's view, measured for the
    *  bottom-edge seen rule. Stable per id. */
   registerRow: (id: string) => (node: any) => void;
-  /** `lastLeftAt` for this visit; null until known (no halo). */
-  newSince: number | null;
 }) {
   const verdict = useFeedOrderStore((s) => s.verdicts[item.id]?.verdict ?? null);
   // ONE predicate decides both the read indicator and which block of the sort
@@ -220,7 +217,6 @@ const FeedRow = React.memo(function FeedRow({
   });
   const hasCardState = useFeedOrderStore((s) => !!s.cardStates[item.id]);
   const seen = openedExactly || hasCardState;
-  const isNew = newSince !== null && isNewCard(arrivedAtOf(suggestion), seen, newSince);
   return (
     // The wrapper is UNCONDITIONAL and only `entering` varies, so the tree
     // shape never changes between renders of the same row.
@@ -234,7 +230,7 @@ const FeedRow = React.memo(function FeedRow({
     >
     {divider ?? null}
     {compact ? (
-      // Tap opens the article; no inline actions, no halo, the ••• menu stays
+      // Tap opens the article; no inline actions, the ••• menu stays
       // (D18 Q6), and the verdict goes through the Feed's handlers.
       <ArticleSuggestionCompactCard
         suggestion={suggestion}
@@ -264,7 +260,6 @@ const FeedRow = React.memo(function FeedRow({
       // Dimming is reserved for a recorded verdict (a dislike).
       dimmed={verdict != null}
       read={seen}
-      halo={isNew}
       flat
     />
     )}
@@ -400,11 +395,10 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
             : null
         }
         registerRow={registerRow}
-        newSince={newSince}
       />
       );
     },
-    [openSuggestion, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, newSince, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, fold.index, fold.seenIndex],
+    [openSuggestion, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, fold.index, fold.seenIndex],
   );
 
   const keyExtractor = useCallback((item: FeedEntry) => item.id, []);
