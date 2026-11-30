@@ -65,9 +65,10 @@ const buttonStyle = tva({
         'bg-surface-raised border-line data-[hover=true]:bg-surface-raised data-[active=true]:bg-surface data-[focus-visible=true]:web:ring-indicator-info',
       positive:
         'bg-success-500 border-success-300 data-[hover=true]:bg-success-600 data-[hover=true]:border-success-400 data-[active=true]:bg-success-700 data-[active=true]:border-success-500 data-[focus-visible=true]:web:ring-indicator-info',
-      // Modals board `.neg`: #E5484D with a white label.
+      // The negative status colour; its label is onAccent (page colour on the
+      // light dark-theme red, white on the deep light-theme red: 5.7:1 and 6.4:1).
       negative:
-        'bg-[#E5484D] border-[#E5484D] data-[hover=true]:bg-[#E5484D] data-[active=true]:bg-[#D13D42] data-[focus-visible=true]:web:ring-indicator-info',
+        'bg-negative border-negative data-[hover=true]:bg-negative data-[active=true]:bg-negative data-[focus-visible=true]:web:ring-indicator-info',
       default:
         'bg-transparent data-[hover=true]:bg-surface data-[active=true]:bg-transparent',
     },
@@ -184,7 +185,7 @@ const buttonTextStyle = tva({
       variant: 'solid',
       action: 'negative',
       class:
-        'text-white font-bold text-[15px] data-[hover=true]:text-white data-[active=true]:text-white',
+        'text-on-accent font-bold text-[15px] data-[hover=true]:text-on-accent data-[active=true]:text-on-accent',
     },
     {
       variant: 'outline',

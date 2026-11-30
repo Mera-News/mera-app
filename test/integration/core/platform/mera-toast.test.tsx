@@ -139,11 +139,13 @@ describe('tones', () => {
   });
 
   it('maps tones to the semantic tokens', () => {
-    expect(toneColor('success', c)).toBe(c.ink);
-    expect(toneColor('error', c)).toBe(c.accentMark);
-    expect(toneColor('warning', c)).toBe(c.accentMark);
-    expect(toneColor('info', c)).toBe(c.ink);
+    expect(toneColor('success', c)).toBe(c.positive);
+    expect(toneColor('error', c)).toBe(c.negative);
+    expect(toneColor('warning', c)).toBe(c.warning);
+    expect(toneColor('info', c)).toBe(c.info);
     expect(toneColor('neutral', c)).toBe(c.ink);
+    // A status is never drawn in the crimson signal.
+    for (const tone of ['success', 'error', 'warning', 'info'] as const) expect(toneColor(tone, c)).not.toBe(c.accentMark);
   });
 
   it('title and body use the semantic inks, at 15/20 and 14/20, clamped to 2 and 3 lines', async () => {

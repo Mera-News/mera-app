@@ -42,8 +42,8 @@ describe('NotificationRow', () => {
     it('draws the tone badge its toast uses, the title with its age, and a two-line body preview', async () => {
         const row = await updateRow();
         await mount(row);
-        // update_available is info: the badge fill is the info tone at the dark 16% tint.
-        expect(flat('mera-toast-badge').backgroundColor).toBe(tint(c.ink, 0.12));
+        // update_available is info: the badge fill is the info tone at a 12% tint.
+        expect(flat('mera-toast-badge').backgroundColor).toBe(tint(c.info, 0.12));
         expect(screen.getByText(t('notificationCenter.update.availableTitle'))).toBeTruthy();
         expect(screen.getByText(t('notificationCenter.ageNow'))).toBeTruthy();
         const body = screen.getByText(t('notificationCenter.update.availableBody'));
@@ -54,7 +54,7 @@ describe('NotificationRow', () => {
     it('a fact check row takes its tone from the outcome', async () => {
         const row = await seed({ type: 'fact_check_done', context: { outcome: 'found' } });
         await mount(row);
-        expect(flat('mera-toast-badge').backgroundColor).toBe(tint(c.ink, 0.12));
+        expect(flat('mera-toast-badge').backgroundColor).toBe(tint(c.positive, 0.12));
     });
 
     it('unread: a dot on the badge, a semibold title, and "unread" in what VoiceOver hears', async () => {

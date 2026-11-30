@@ -70,9 +70,20 @@ const TONE_ICON: Record<ToastTone, LucideIcon> = {
     neutral: Bell,
 };
 
-/** Signal tones (warning, error) draw the crimson mark; every other tone is ink. Never used as text. */
+/** Each status draws in its own status colour, never crimson; neutral is ink. */
 export function toneColor(tone: ToastTone, c: ThemeColors): string {
-    return tone === 'warning' || tone === 'error' ? c.accentMark : c.ink;
+    switch (tone) {
+        case 'success':
+            return c.positive;
+        case 'warning':
+            return c.warning;
+        case 'info':
+            return c.info;
+        case 'error':
+            return c.negative;
+        default:
+            return c.ink;
+    }
 }
 
 /** The round tone badge, shared with the inbox row and the notification sheet. */
