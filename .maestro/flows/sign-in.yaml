@@ -1,5 +1,6 @@
-# Subflow: first launch to the Feed through Get started (device sign-in); the mock backend answers the
-# device sign-in with its fixture account. lib/e2e/device-attest.ts answers attestation in this build.
+# Subflow: first launch to the Feed through language, consent (device sign-in) and the new onboarding;
+# the mock backend answers the device sign-in with its fixture account. lib/e2e/device-attest.ts answers
+# attestation in this build.
 # Provisional: the screen order is fixed from the discovery run.
 appId: ${APP_ID}
 ---
@@ -11,10 +12,12 @@ appId: ${APP_ID}
     timeout: 60000
 - extendedWaitUntil:
     visible:
-      id: "auth-begin-without-email"
+      id: "auth-language-en"
     timeout: 30000
 - tapOn:
-    id: "auth-begin-without-email"
+    id: "auth-language-en"
+- tapOn:
+    id: "auth-language-continue"
 - extendedWaitUntil:
     visible:
       id: "auth-consent-agree"
@@ -22,42 +25,100 @@ appId: ${APP_ID}
 - tapOn:
     id: "auth-consent-agree"
 # Agree is the sign-in, and consent was accepted with it, so no gate here.
-# Onboarding step 1: Next stays disabled until there is one fact (D2). The home-country chip saves
-# a residence fact in one tap with no chat turn, and a residence fact gives the Feed its country.
 - extendedWaitUntil:
     visible:
-      id: "home-country-chip"
+      id: "onboarding-start"
     timeout: 30000
 - tapOn:
-    id: "home-country-chip"
+    id: "onboarding-start"
+# Country: pick the Netherlands from the field's list.
+- tapOn:
+    id: "onboarding-country-field-input"
+- inputText: "Netherlands"
+- tapOn:
+    id: "onboarding-country-NL"
+- tapOn:
+    id: "onboarding-country-next"
+# Follow: three typed stories, each ticked from its own suggestion row.
+- tapOn:
+    id: "onboarding-follow-field-input"
+- inputText: "Ajax"
 - extendedWaitUntil:
     visible:
-      id: "onboarding-next"
-      enabled: true
+      id: "onboarding-follow-suggestions-ajax"
     timeout: 30000
+- tapOn:
+    id: "onboarding-follow-suggestions-ajax"
+- tapOn:
+    id: "onboarding-follow-field-input"
+- inputText: "Chess"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-follow-suggestions-chess"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-follow-suggestions-chess"
+- tapOn:
+    id: "onboarding-follow-field-input"
+- inputText: "Climate"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-follow-suggestions-climate"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-follow-suggestions-climate"
 - tapOn:
     id: "onboarding-next"
-# Step 2 is the sources step (Skip with no picks); Next stays on screen across the switch.
-- extendedWaitUntil:
-    notVisible:
-      id: "onboarding-facts-count"
-    timeout: 30000
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-sources-step"
-    timeout: 30000
+# Facts: a place (kept as written), the first fact's topics, then two more facts.
 - tapOn:
-    id: "onboarding-next"
+    id: "onboarding-place-input"
+- inputText: "De Pijp"
+- tapOn:
+    id: "onboarding-place-submit"
 - extendedWaitUntil:
     visible:
-      id: "onboarding-remind"
+      id: "onboarding-pick-keep"
     timeout: 30000
 - tapOn:
-    id: "onboarding-next"
+    id: "onboarding-pick-keep"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-topics-done"
+    timeout: 30000
 - tapOn:
-    id: "onboarding-guard-notifications-secondary"
-# A finished wizard lands on the Feed (D3), with the first sync running behind it
-# (handleComplete in app/logged-in/onboarding.tsx).
+    id: "onboarding-topics-done"
+- tapOn:
+    id: "onboarding-fact-input"
+- inputText: "I work as a nurse"
+- tapOn:
+    id: "onboarding-fact-submit"
+- tapOn:
+    id: "onboarding-pick-keep"
+    optional: true
+- tapOn:
+    id: "onboarding-fact-input"
+- inputText: "I am learning to sail"
+- tapOn:
+    id: "onboarding-fact-submit"
+- tapOn:
+    id: "onboarding-pick-keep"
+    optional: true
+- tapOn:
+    id: "onboarding-next"
+# Sources: skip with no picks, then turn notifications on.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-skip"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-skip"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-turn-on"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-turn-on"
+# A finished onboarding lands on the Feed, with the first sync running behind it.
 - extendedWaitUntil:
     visible:
       id: "feed-screen"
