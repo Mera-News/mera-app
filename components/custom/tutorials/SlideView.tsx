@@ -195,7 +195,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     headline: {
         color: c.ink,
         fontSize: 22,
-        lineHeight: 28,
+        lineHeight: 33,
         fontWeight: '700',
     },
     body: {
