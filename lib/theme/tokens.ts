@@ -137,7 +137,7 @@ export const COLORS: Record<ThemeMode, ThemeColors> = {
         night: 'rgba(120,140,200,0.35)',
         glass: '#F3F3F3',
         edge: '#E5E5E5',
-        warning: '#9C6A0E',
+        warning: '#8F610C',
         info: '#2F6AB0',
         infoStrong: '#245A99',
         chrome: '#FFFFFF',

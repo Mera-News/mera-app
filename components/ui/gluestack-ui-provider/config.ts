@@ -78,17 +78,17 @@ export const config = {
 
     /* Warning - the warning status token at 500 (lib/theme/tokens.ts) */
     '--color-warning-0': '251 249 245',
-    '--color-warning-50': '247 243 236',
-    '--color-warning-100': '239 231 216',
-    '--color-warning-200': '225 210 183',
-    '--color-warning-300': '206 180 134',
-    '--color-warning-400': '181 143 74',
-    '--color-warning-500': '156 106 14',
-    '--color-warning-600': '137 93 12',
-    '--color-warning-700': '117 80 10',
-    '--color-warning-800': '94 64 8',
-    '--color-warning-900': '70 48 6',
-    '--color-warning-950': '47 32 4',
+    '--color-warning-50': '246 242 236',
+    '--color-warning-100': '237 230 216',
+    '--color-warning-200': '221 208 182',
+    '--color-warning-300': '199 176 134',
+    '--color-warning-400': '171 136 73',
+    '--color-warning-500': '143 97 12',
+    '--color-warning-600': '126 85 11',
+    '--color-warning-700': '107 73 9',
+    '--color-warning-800': '86 58 7',
+    '--color-warning-900': '64 44 5',
+    '--color-warning-950': '43 29 4',
 
     /* Info - the info status token at 500 (lib/theme/tokens.ts) */
     '--color-info-0': '247 249 252',
@@ -148,7 +148,7 @@ export const config = {
 
     /* Background Special */
     '--color-background-error': '246 229 229',
-    '--color-background-warning': '243 237 226',
+    '--color-background-warning': '242 236 226',
     '--color-background-success': '230 239 234',
     '--color-background-muted': '243 244 246',
     '--color-background-info': '230 237 246',
