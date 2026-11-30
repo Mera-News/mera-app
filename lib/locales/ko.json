@@ -469,7 +469,8 @@
         "reading": "메라 is reading",
         "writing": "메라 is writing",
         "stillReading": "메라 is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}"
+        "newGroup": "New headlines: {{heading}}",
+        "readLater": "You can read these once you're in the app."
       }
     }
   },

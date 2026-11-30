@@ -469,7 +469,8 @@
         "reading": "梅拉 is reading",
         "writing": "梅拉 is writing",
         "stillReading": "梅拉 is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}"
+        "newGroup": "New headlines: {{heading}}",
+        "readLater": "You can read these once you're in the app."
       }
     }
   },

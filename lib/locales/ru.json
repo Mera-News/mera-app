@@ -537,7 +537,8 @@
         "reading": "Мера is reading",
         "writing": "Мера is writing",
         "stillReading": "Мера is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}"
+        "newGroup": "New headlines: {{heading}}",
+        "readLater": "You can read these once you're in the app."
       }
     }
   },

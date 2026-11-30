@@ -564,7 +564,8 @@
         "reading": "ميرا is reading",
         "writing": "ميرا is writing",
         "stillReading": "ميرا is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}"
+        "newGroup": "New headlines: {{heading}}",
+        "readLater": "You can read these once you're in the app."
       }
     }
   },
