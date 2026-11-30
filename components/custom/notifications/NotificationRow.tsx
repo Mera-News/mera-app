@@ -111,7 +111,7 @@ export default function NotificationRow({ n, first, last }: NotificationRowProps
                     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
                         <Text
                             numberOfLines={1}
-                            style={{ flex: 1, minWidth: 0, color: c.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}
+                            style={{ flex: 1, minWidth: 0, color: c.ink, fontSize: 16, lineHeight: 22, fontWeight: unread ? '600' : '400' }}
                         >
                             {title}
                         </Text>
