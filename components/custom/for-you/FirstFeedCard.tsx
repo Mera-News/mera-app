@@ -74,7 +74,7 @@ const FirstFeedCard: React.FC = () => {
     return (
         // Fades out on dismiss; the header then closes up at once (no layout animation in the Feed).
         <Appear show={visible} testID="first-feed-card" style={{ marginBottom: 8 }}>
-            <GlassPanel radius={12} contentClassName="px-4 py-3" paper>
+            <GlassPanel radius={12} contentClassName="px-4 py-3">
                 <View style={{ flexDirection: 'row', gap: 10 }}>
                     <View style={{ paddingTop: 1 }}>
                         <MeraLogo size={20} color={c.accentMark} animated={false} />

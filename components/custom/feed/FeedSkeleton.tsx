@@ -1,4 +1,3 @@
-import { CardGlassPlate } from '@/components/custom/cards/CardGlassPlate';
 import { Appear } from '@/components/ui/appear';
 import { Box } from '@/components/ui/box';
 import { HERO_IMAGE_CLASS } from '@/lib/layout/card-metrics';
@@ -23,7 +22,7 @@ import { View } from 'react-native';
  */
 const FeedSkeleton: React.FC = () => {
     // Placeholder bar tone: a faint lift over the card plate.
-    const BAR = useColors().trackFill;
+    const { trackFill: BAR, surface: SURFACE } = useColors();
     return (
     <Appear
         rise={0}
@@ -32,8 +31,7 @@ const FeedSkeleton: React.FC = () => {
         importantForAccessibility="no-hide-descendants"
     >
         {[0, 1].map((i) => (
-            <Box key={i} className="mb-3 rounded-2xl overflow-hidden border border-line">
-                <CardGlassPlate />
+            <Box key={i} className="mb-3 rounded-2xl overflow-hidden border border-line" style={{ backgroundColor: SURFACE }}>
                 <Box className={`w-full ${HERO_IMAGE_CLASS}`} style={{ backgroundColor: BAR }} />
                 <Box className="px-4 py-4">
                     <View style={{ height: 10, width: '40%', borderRadius: 5, backgroundColor: BAR }} />

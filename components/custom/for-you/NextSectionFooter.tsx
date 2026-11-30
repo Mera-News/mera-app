@@ -18,7 +18,7 @@
 // Both rows are a hidden visual with a CHILDLESS labelled button laid over it:
 // a glyph inside a button surfaced on iOS as its own StaticText (captured).
 
-import SectionGradientPanel from '@/components/custom/for-you/SectionGradientPanel';
+import SectionPanel from '@/components/custom/for-you/SectionPanel';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
@@ -29,11 +29,6 @@ import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useColors } from '@/lib/theme/tokens';
-
-export const NEXT_FOOTER_INK = '#FFFFFF';
-/** A dark base under the panel's gradient, so the white ink reads in both
- *  themes (the old GLASS_OVER_CONTENT_FILL, gone from GlassSurface). */
-const FOOTER_FILL = 'rgba(18,17,19,0.90)';
 
 const HIDDEN = {
   accessible: false,
@@ -58,9 +53,7 @@ export type NextSectionFooterProps =
 
 const NextSectionFooter: React.FC<NextSectionFooterProps> = (props) => {
   const { t } = useTranslation();
-  // Before the branch, so hook order never changes. The back row sits on the
-  // bare backdrop, so it takes the theme's ink; NEXT_FOOTER_INK (white) is only
-  // for the next panel, which has the dark FOOTER_FILL under it.
+  // Before the branch, so hook order never changes.
   const colors = useColors();
   const [titleFailed, setTitleFailed] = useState(false);
 
@@ -89,10 +82,10 @@ const NextSectionFooter: React.FC<NextSectionFooterProps> = (props) => {
   return (
     <View className="mx-1 mt-4 mb-2">
       <View pointerEvents="none" {...HIDDEN}>
-        <SectionGradientPanel factId={factId} style={{ backgroundColor: FOOTER_FILL }}>
+        <SectionPanel factId={factId}>
           <HStack className="items-center px-4 py-4" space="md">
             <VStack className="flex-1 min-w-0">
-              <Text size="xs" className="font-semibold" style={{ color: NEXT_FOOTER_INK }}>
+              <Text size="xs" className="font-semibold" style={{ color: colors.ink }}>
                 {t('forYou.nextSection', { title: '' }).trim()}
               </Text>
               {translateTitle ? (
@@ -102,19 +95,19 @@ const NextSectionFooter: React.FC<NextSectionFooterProps> = (props) => {
                   size="lg"
                   bold
                   numberOfLines={2}
-                  style={{ color: NEXT_FOOTER_INK }}
+                  style={{ color: colors.ink }}
                   failedGlyph="decorative"
                   onDisplayChange={(d) => setTitleFailed(d.translationFailed)}
                 />
               ) : (
-                <Text size="lg" bold numberOfLines={2} style={{ color: NEXT_FOOTER_INK }}>
+                <Text size="lg" bold numberOfLines={2} style={{ color: colors.ink }}>
                   {title}
                 </Text>
               )}
             </VStack>
-            <MaterialIcons name="arrow-forward" size={22} color={NEXT_FOOTER_INK} {...HIDDEN} />
+            <MaterialIcons name="arrow-forward" size={22} color={colors.ink} {...HIDDEN} />
           </HStack>
-        </SectionGradientPanel>
+        </SectionPanel>
       </View>
       <Pressable
         testID="fact-feed-next"

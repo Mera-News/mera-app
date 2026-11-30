@@ -1,7 +1,7 @@
-// The Feed page's View chip (owner): in the Feed tab header's LEFT slot,
-// icon-only (the chosen style's glyph and ⌄; its menu titled "View", hanging
-// from the chip's leading edge). The Feed page only: on Stories and
-// Notifications it fades out with the pager's progress and takes no touch.
+// The Feed page's View chip (owner): on the counts card's collapsed row, right
+// side, icon-only (the chosen style's glyph and ⌄; its menu titled "View",
+// hanging from the chip's trailing edge). It lives in the page, so the pager
+// carries it; away from the Feed it takes no touch.
 // The Feed tab has no status icon; the counts card's Mera mark says when Mera
 // is working.
 
@@ -9,10 +9,9 @@ import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useCurrentSurface } from '@/components/custom/nav/current-surface';
-import { tabSwipeProgress } from '@/components/custom/nav/swipe-progress';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import { View } from 'react-native';
 import {
   FEED_SHOW_LABEL_KEY,
   type FeedShow,
@@ -33,14 +32,7 @@ const VIEWS: readonly FeedView[] = ['continuous', 'sectioned'];
 const VIEW_ICON = { continuous: 'view-day', sectioned: 'dashboard' } as const;
 const iconOf = (v: FeedView) => VIEW_ICON[v];
 
-/** How visible the chip is with the Feed tab's pager at `progress`: whole on
- *  the Feed page (`at`), gone one page away. */
-export function chipOpacity(progress: number, at: number): number {
-  'worklet';
-  return Math.max(0, 1 - Math.abs(progress - at));
-}
-
-const FeedViewChip: React.FC<{ readonly pageIndex: number }> = ({ pageIndex }) => {
+const FeedViewChip: React.FC = () => {
   const { t } = useTranslation();
   const appLanguage = useAppLanguage();
   const view = useFeedView();
@@ -49,8 +41,6 @@ const FeedViewChip: React.FC<{ readonly pageIndex: number }> = ({ pageIndex }) =
   // is not mounted).
   const counts = useFeedShowCounts();
   const onFeed = useCurrentSurface() === 'feed';
-  const progress = tabSwipeProgress('feed');
-  const fade = useAnimatedStyle(() => ({ opacity: chipOpacity(progress.value, pageIndex) }));
   const labelOf = useCallback(
     (v: FeedView) => (v === 'sectioned' ? t('feed.view.sectioned') : t('feed.view.continuous')),
     [t],
@@ -76,8 +66,7 @@ const FeedViewChip: React.FC<{ readonly pageIndex: number }> = ({ pageIndex }) =
   const sectioned = view === 'sectioned';
   const marker = !sectioned && show !== 'all';
   return (
-    <Animated.View
-      style={fade}
+    <View
       pointerEvents={onFeed ? 'box-none' : 'none'}
       accessibilityElementsHidden={!onFeed}
       importantForAccessibility={onFeed ? 'auto' : 'no-hide-descendants'}
@@ -91,7 +80,7 @@ const FeedViewChip: React.FC<{ readonly pageIndex: number }> = ({ pageIndex }) =
         onChange={setFeedView}
         iconOf={iconOf}
         menuTitle={t('feed.view.title')}
-        menuAlign="leading"
+        menuAlign="trailing"
         testID="feed-view-chip"
         rowRole="radio"
         marker={marker}
@@ -112,7 +101,7 @@ const FeedViewChip: React.FC<{ readonly pageIndex: number }> = ({ pageIndex }) =
           },
         ]}
       />
-    </Animated.View>
+    </View>
   );
 };
 

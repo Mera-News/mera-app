@@ -11,6 +11,10 @@ import { useForYouStore } from '@/lib/stores/for-you-store';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { initI18nEn } from '@/test/helpers';
 
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+  const { View } = require('react-native');
+  return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+});
 jest.mock('react-native-reanimated', () => {
   const { View, Text } = require('react-native');
   const R = require('react');
@@ -18,6 +22,7 @@ jest.mock('react-native-reanimated', () => {
     __esModule: true,
     default: { View, Text },
     Easing: { bezier: () => () => 0, linear: () => 0, inOut: () => () => 0, out: () => () => 0, in: () => () => 0, ease: () => 0, cubic: () => 0 },
+    Keyframe: class { duration() { return this; } },
     FadeInDown: {},
     FadeOutUp: {},
     useReducedMotion: () => true,

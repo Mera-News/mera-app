@@ -22,8 +22,8 @@
 //    row's height, so the card never shrinks under the reader. A story that
 //    gains its first copy mid-session shows the row from the next session.
 //
-// 4. THE CARD SIZE IS DECIDED ONCE (D10). High and Emergency render the large
-//    card, Medium and Low the compact row. The size is frozen at the row's
+// 4. THE CARD SIZE IS DECIDED ONCE (D10). Emergency, High and Medium render the
+//    large card, Low the compact row. The size is frozen at the row's
 //    first resolve, so a Medium rescored to High keeps its row for the session.
 //
 // All the sets are SESSION state: FeedScreen replaces the whole object in
@@ -65,7 +65,7 @@ export interface FeedRowDisplay {
   /** The "N similar articles" row: null = no row; else the count of OTHER
    *  copies (0 keeps the row's height with the label hidden). */
   similar: { count: number } | null;
-  /** Medium/Low: the compact row. Frozen per session. */
+  /** Low: the compact row. Frozen per session. */
   compact: boolean;
 }
 
@@ -104,8 +104,8 @@ export function resolveFeedRowDisplay(
     session.frozenRep.set(item.id, item.suggestion);
     session.rowBySuggestion.set(item.suggestion._id, item.id);
     if (item.memberCount > 1) session.hasSimilar.add(item.id);
-    // Band 0 emergency, 1 high: the large card; everything else compact.
-    session.compact.set(item.id, relevanceBandRank(item.suggestion.relevance ?? 0) > 1);
+    // Band 0 emergency, 1 high, 2 medium: the large card; Low alone is compact.
+    session.compact.set(item.id, relevanceBandRank(item.suggestion.relevance ?? 0) > 2);
   }
   const suggestion = displayedSuggestionOf(item, liveById, session);
   if (suggestion.status !== ArticleSuggestionStatus.Complete) session.wasPending.add(item.id);

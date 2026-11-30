@@ -1,11 +1,8 @@
 import { useMotionAllowed } from '@/lib/motion-gate';
-import {
-    CARDS_USE_GLASS,
-    CardGlassPlate,
-} from '@/components/custom/cards/CardGlassPlate';
 import { Box } from '@/components/ui/box';
 import { Button, ButtonSpinner, ButtonText } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
+import { useColors } from '@/lib/theme/tokens';
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -55,6 +52,7 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
     held = false,
 }) => {
     const { t } = useTranslation();
+    const { surface } = useColors();
     const [currentIndex, setCurrentIndex] = useState(0);
     const messages = t('feed.mindfulness', { returnObjects: true }) as string[];
 
@@ -173,31 +171,13 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
         </Box>
     );
 
-    // Surface copied from ArticleCardBase's FLAT branch — the one the Feed's
-    // article cards actually render through (FeedRow passes `flat`).
-    //
-    // Two nested Boxes, and the nesting is load-bearing: RN drops a view's shadow
-    // the moment that same view also sets `overflow: hidden`, so the shadow lives
-    // on the outer, non-clipping Box and the rounded/clipped surface is the inner
-    // one. The plate must hang off an UNPADDED box, and the opaque background has
-    // to GO rather than sit under it — a solid fill painted over glass cancels
-    // the effect entirely. Where glass does not paint (Android, iOS < 26) the
-    // opaque `bg-background-0` comes back, exactly as ArticleCardBase does it.
     return (
         <Box
             testID={testID}
-            className="mb-3 rounded-2xl shadow-hard-2"
+            className="mb-3 rounded-2xl overflow-hidden border border-line"
+            style={{ backgroundColor: surface }}
         >
-            <Box
-                className={
-                    CARDS_USE_GLASS
-                        ? 'rounded-2xl overflow-hidden border border-line'
-                        : 'rounded-2xl overflow-hidden bg-background-0 border border-line'
-                }
-            >
-                <CardGlassPlate />
-                {innerContent}
-            </Box>
+            {innerContent}
         </Box>
     );
 };

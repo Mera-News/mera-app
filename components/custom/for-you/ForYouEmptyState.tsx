@@ -130,7 +130,7 @@ export const FeedNoFacts: React.FC<{ readonly view: 'continuous' | 'sectioned' }
   const c = useColors();
   return (
     <View style={{ gap: 12 }} testID={`feed-no-facts-${view}`}>
-      <GlassPanel radius={12} contentClassName="px-4 py-3" paper>
+      <GlassPanel radius={12} contentClassName="px-4 py-3">
         <View style={{ flexDirection: 'row', gap: 10 }}>
           {/* Readers tap this mark because the line beside it says to tap the Mera button. */}
           <Pressable

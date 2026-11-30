@@ -134,14 +134,14 @@ function sugg(id: string, relevance: number): ForYouSuggestion {
 const rowOf = (s: ForYouSuggestion) => ({ id: s._id, suggestion: s, memberCount: 1, memberIds: [s._id], breaking: false, score: 1 });
 
 describe('card size freeze', () => {
-  it('High is large, Medium and Low compact, and a rescore does not change it this session', () => {
+  it('High and Medium are large, Low compact, and a rescore does not change it this session', () => {
     const session = newFeedRowSession();
-    const med = sugg('m', 0.65);
+    const low = sugg('l', 0.45);
     expect(resolveFeedRowDisplay(rowOf(sugg('h', 0.85)), new Map(), session).compact).toBe(false);
-    expect(resolveFeedRowDisplay(rowOf(med), new Map(), session).compact).toBe(true);
-    expect(resolveFeedRowDisplay(rowOf(sugg('l', 0.45)), new Map(), session).compact).toBe(true);
-    const rescored = sugg('m', 0.9);
-    expect(resolveFeedRowDisplay(rowOf(rescored), new Map([['m', rescored]]), session).compact).toBe(true);
+    expect(resolveFeedRowDisplay(rowOf(sugg('m', 0.65)), new Map(), session).compact).toBe(false);
+    expect(resolveFeedRowDisplay(rowOf(low), new Map(), session).compact).toBe(true);
+    const rescored = sugg('l', 0.9);
+    expect(resolveFeedRowDisplay(rowOf(rescored), new Map([['l', rescored]]), session).compact).toBe(true);
     expect(resolveFeedRowDisplay(rowOf(rescored), new Map(), newFeedRowSession()).compact).toBe(false);
   });
 });

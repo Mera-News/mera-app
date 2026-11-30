@@ -4,12 +4,11 @@
 // (`iconsOnly`), whatever the width. The Feed page is keep-mounted in the pager (PAGE_META), so
 // its reading session survives any swipe or reorder.
 //
-// The Feed page's header carries the View chip in its leading slot and the
-// scoring progress along its bottom edge; both fade out on the other pages.
+// The Feed page's header carries the scoring progress along its bottom edge;
+// it fades out on the other pages. The View chip lives on the counts card.
 
 import FeedHeaderProgress from '@/components/custom/feed/FeedHeaderProgress';
 import FeedPage from '@/components/custom/feed/FeedPage';
-import FeedViewChip from '@/components/custom/feed/FeedViewChip';
 import { PAGE_META } from '@/components/custom/nav/page-registry';
 import TabPages from '@/components/custom/nav/TabPages';
 import type { PageDot, PagePill, PageRenderProps } from '@/components/custom/nav/types';
@@ -126,11 +125,9 @@ export function FeedPages() {
     }
   }, [t]);
 
-  // The View chip in the header's left slot and the scoring progress along its
-  // bottom edge, the Feed page's only (both fade out with the swipe to Stories
-  // and Notifications).
+  // The scoring progress along the header's bottom edge, the Feed page's only
+  // (it fades out with the swipe to Stories and Notifications).
   const feedIndex = Math.max(0, pills.findIndex((p) => p.id === 'feed'));
-  const leading = useMemo(() => <FeedViewChip pageIndex={feedIndex} />, [feedIndex]);
   const headerEdge = useMemo(() => <FeedHeaderProgress pageIndex={feedIndex} />, [feedIndex]);
 
   return (
@@ -139,7 +136,6 @@ export function FeedPages() {
         tab="feed"
         pages={pills}
         renderPage={renderPage}
-        leading={leading}
         headerEdge={headerEdge}
         iconsOnly
         testID="feed-pages"

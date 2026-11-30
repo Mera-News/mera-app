@@ -22,6 +22,7 @@
 // No announcement here: FeedScreen announces the capped and error states.
 
 import FirstFeedCard, { useFirstFeedVisible } from '@/components/custom/for-you/FirstFeedCard';
+import FeedViewChip from '@/components/custom/feed/FeedViewChip';
 import { GlassPanel } from '@/components/custom/GlassSurface';
 import { Pressable } from '@/components/ui/pressable';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -204,12 +205,13 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
             {/* The shortcut cards' geometry (CardRow; owner: the cards look
                 identical): their radius, their 1pt edge and the same row, so
                 text, icon centre and chevron line up with the shortcuts. */}
-            <GlassPanel radius={CARD_RADIUS} testID={testID} paper>
+            <GlassPanel radius={CARD_RADIUS} testID={testID}>
                     <>
                         {/* A hidden visual (CardRow) under a CHILDLESS labelled
                             button: a glyph inside a button surfaces on iOS as
                             its own StaticText (captured class, ux2). */}
-                        <View>
+                        <View style={styles.leadRow}>
+                            <View style={styles.leadMain}>
                                 <CardRow
                                     icon={<StatusMark working={processing} size={markSizeFor(textHeight)} tone={markTone(state)} />}
                                     chevron={
@@ -246,6 +248,10 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                                 testID={`${testID}-toggle`}
                                 style={StyleSheet.absoluteFill}
                             />
+                            </View>
+                            <View style={styles.chip}>
+                                <FeedViewChip />
+                            </View>
                         </View>
                         {state === 'outage' ? (
                             <View style={styles.holdBlock}>
@@ -275,6 +281,10 @@ const styles = StyleSheet.create({
     // fontSize with its own lineHeight (the ui Text clipping trap).
     line: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
     detailsClip: { overflow: 'hidden' },
+    // The lead row, then the View chip at its right end (collapsed or open).
+    leadRow: { flexDirection: 'row', alignItems: 'center' },
+    leadMain: { flex: 1, minWidth: 0 },
+    chip: { paddingRight: CARD_ROW_PAD },
     // Under the lead row, on its text column; the row above brings the gap.
     holdBlock: { paddingLeft: CARD_TEXT_START, paddingRight: CARD_TEXT_END, paddingBottom: CARD_ROW_PAD, gap: 12 },
     gapBar: { flexDirection: 'row', height: 4, borderRadius: 2, overflow: 'hidden' },

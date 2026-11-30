@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
-import { chipOpacity } from './FeedViewChip';
+import { chipOpacity } from './chip-opacity';
 
 const FeedHeaderProgress: React.FC<{ readonly pageIndex: number }> = ({ pageIndex }) => {
   const { t } = useTranslation();

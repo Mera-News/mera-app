@@ -1,4 +1,3 @@
-import SectionGradientPanel from '@/components/custom/for-you/SectionGradientPanel';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { sectionTitle, sectionTitleIsContent } from '@/components/custom/for-you/section-title';
 import { ArticleCompactCardBase } from '@/components/custom/cards/ArticleCompactCardBase';
@@ -6,7 +5,8 @@ import TapPressable from '@/components/custom/cards/TapPressable';
 import RelevanceChip from '@/components/custom/RelevanceChip';
 import { ArticleSuggestionStatus } from '@/lib/database/article-suggestion-status';
 import { Box } from '@/components/ui/box';
-import { useColors, useThemeMode } from '@/lib/theme/tokens';
+import SectionPanel from '@/components/custom/for-you/SectionPanel';
+import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { notifyScrollTick } from '@/lib/visibility-tick';
@@ -108,13 +108,12 @@ function SectionBlock({
   const content = sectionTitleIsContent(row);
   const { t } = useTranslation();
   const c = useColors();
-  const light = useThemeMode() === 'light';
   const [shown, setShown] = useState(title);
   const [titleFailed, setTitleFailed] = useState(false);
   // Press feedback from state, never a scale or a function style.
   const [held, setHeld] = useState(false);
   const count = t('forYou.sectionStories', { count: total });
-  const fill = light ? c.panel : c.surface;
+  const fill = c.surface;
   return (
     <TapPressable
       onPress={() => onOpen(row, title)}
@@ -320,12 +319,10 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
 
   const renderItem = useCallback(
     ({ item }: { item: SectionItem }) => (
-      // ONE gradient panel per section, so the pastel groups the block and the
-      // next section visibly starts its own. Sections stack PAGE_TITLE_GAP
-      // apart, as the board's `.body` gap.
-      <SectionGradientPanel factId={item.row.factId} style={{ marginBottom: PAGE_TITLE_GAP }}>
+      // ONE surface panel per section; sections stack PAGE_TITLE_GAP apart.
+      <SectionPanel factId={item.row.factId} style={{ marginBottom: PAGE_TITLE_GAP }}>
         <SectionBlock item={item} onOpen={openFactFeed} />
-      </SectionGradientPanel>
+      </SectionPanel>
     ),
     [openFactFeed],
   );
