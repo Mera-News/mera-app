@@ -116,7 +116,7 @@ const TutorialPlayer: React.FC<TutorialPlayerProps> = ({
             <View style={[styles.root, styles.empty, { paddingTop: insets.top + 12 }]}>
                 <Text style={styles.emptyText}>{t('tutorials.empty')}</Text>
                 <Pressable testID="tutorial-close" onPress={onClose} style={styles.ghostButton}>
-                    <Text style={[styles.ghostLabel, index === 0 && styles.primaryLabelDisabled]}>{t('tutorials.close')}</Text>
+                    <Text style={styles.ghostLabel}>{t('tutorials.close')}</Text>
                 </Pressable>
             </View>
         );
