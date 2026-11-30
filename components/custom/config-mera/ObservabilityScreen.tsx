@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { useColors, type ThemeColors } from '@/lib/theme/tokens';
 import React from 'react';
 import { ScrollView, Share } from 'react-native';
@@ -211,12 +210,7 @@ function feedFunnelRows(
 
 // ─── Shared table styles ──────────────────────────────────────────────────────
 
-// Translucent, not opaque. These tables sit on the page's
-// AbstractGradientBackdrop; the old `bg-page` / `bg-surface` fills punched
-// solid rectangles through it. Zebra striping is a legibility device, not a
-// page background, so the fix is a tint rather than glass: the even row is
-// transparent and the odd row carries a faint white lift, which keeps the
-// stripes readable while the backdrop still shows through.
+// Zebra striping is a legibility device: the even row is transparent on the flat base and the odd row is the surface.
 //
 // ROW_EVEN must say `bg-transparent` EXPLICITLY, not '' — `TableRow`'s own base
 // style is `bg-background-0` (components/ui/table/styles.tsx), so an empty
@@ -367,12 +361,7 @@ const ObservabilityScreen: React.FC<ObservabilityScreenProps> = ({ onBack }) => 
         // below, so it spans the FULL screen including the safe areas — an
         // absolute fill resolves against its parent's CONTENT box, so mounting it
         // inside the padded box left a black strip in the inset.
-        <Box className="flex-1">
-            {/* Page background. Must be the FIRST child so it paints behind
-                everything else on the page. */}
-            <AbstractGradientBackdrop />
-
-            {/* No opaque fill: the backdrop above is the page background. */}
+        <Box className="flex-1" style={{ backgroundColor: colors.base }}>
             <Box className="flex-1" style={{ paddingTop: insets.top }}>
 
             <DrillDownHeader

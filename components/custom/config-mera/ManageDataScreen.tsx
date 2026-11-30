@@ -1,7 +1,7 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import DataMeterCard from '@/components/custom/config-mera/DataMeterCard';
 import WhatMeraKeepsCard from '@/components/custom/config-mera/WhatMeraKeepsCard';
 import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
+import { useColors } from '@/lib/theme/tokens';
 import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { Spinner } from '@/components/ui/spinner';
 import { isBackupConfigured } from '@/lib/backup/key-store';
@@ -42,6 +42,7 @@ interface ManageDataScreenProps {
  */
 const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
     const insets = useSafeAreaInsets();
+    const colors = useColors();
     // Ends above the tab bar and the Mera button (lib/navigation/tab-bar.ts LIST_END_RESERVE).
     const endClearance = useListEndClearance();
     const { t } = useTranslation();
@@ -113,8 +114,7 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
     );
 
     return (
-        <View style={{ flex: 1 }}>
-            <AbstractGradientBackdrop />
+        <View style={{ flex: 1, backgroundColor: colors.base }}>
             <View style={{ paddingTop: insets.top }}>
                 <DrillDownHeader title={t('you.settings.yourData')} onBack={onBack} />
             </View>

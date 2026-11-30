@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { Appear } from '@/components/ui/appear';
 import { Pressable } from '@/components/ui/pressable';
 import { Spinner } from '@/components/ui/spinner';
@@ -107,8 +106,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
     );
 
     return (
-        <View style={{ flex: 1 }}>
-            <AbstractGradientBackdrop />
+        <View style={{ flex: 1, backgroundColor: colors.base }}>
             <View style={{ flex: 1, paddingTop: insets.top }}>
                 <DrillDownHeader title={t('subscription.managePlan')} onBack={onBack} />
                 {loading ? (
@@ -197,7 +195,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
                                 styles.button,
                                 // A disabled button is neutral grey, never a dimmed accent. opacity 1 overrides the primitive's disabled opacity-40.
                                 confirming
-                                    ? { backgroundColor: colors.surfaceRaised, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, opacity: 1 }
+                                    ? { backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.line, opacity: 1 }
                                     : { backgroundColor: colors.accent },
                             ]}
                         >
@@ -235,7 +233,7 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
                                 onPress={() => void handleCustomerCenter()}
                                 accessibilityRole="button"
                                 accessibilityLabel={t('subscription.customerCenter')}
-                                style={[styles.button, { borderWidth: 1, borderColor: colors.trackBorder }]}
+                                style={[styles.button, { borderWidth: 1, borderColor: colors.line }]}
                             >
                                 <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>{t('subscription.customerCenter')}</Text>
                             </Pressable>

@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { Appear } from '@/components/ui/appear';
 import { Box } from '@/components/ui/box';
 import { Button, ButtonText } from '@/components/ui/button';
@@ -633,11 +632,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
 
     return (
         <GluestackUIProvider>
-            <Box className="flex-1">
-                {/* Page background. Must be the FIRST child so it paints behind
-                    everything else on the page. */}
-                <AbstractGradientBackdrop />
-
+            <Box className="flex-1" style={{ backgroundColor: colors.base }}>
                 <Box style={{ paddingTop: insets.top }}>
                     <DrillDownHeader title={t('meraProtocol.title')} onBack={onBack} />
                 </Box>

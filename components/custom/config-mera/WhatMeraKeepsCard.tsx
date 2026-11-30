@@ -87,7 +87,7 @@ const WhatMeraKeepsCard: React.FC = () => {
     const title = t('manageData.keeps.title');
 
     return (
-        <Box testID="manage-data-keeps" className="mb-4 rounded-lg border border-line">
+        <Box testID="manage-data-keeps" className="mb-4 rounded-lg border border-line bg-surface">
             <Pressable
                 testID="manage-data-keeps-toggle"
                 onPress={() => setExpanded((v) => !v)}

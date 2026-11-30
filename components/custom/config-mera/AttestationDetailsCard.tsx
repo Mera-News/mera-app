@@ -98,8 +98,8 @@ export function AttestationDetailsCard({ model, details, checks }: Props) {
 
   return (
     <View
-      className="bg-surface-raised rounded-xl"
-      style={{ padding: 12, marginTop: 4 }}
+      className="rounded-xl"
+      style={{ padding: 12, marginTop: 4, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line }}
       testID={`attestation-details-${model}`}
     >
       <VStack space="sm">

@@ -48,9 +48,9 @@ const DataMeterCard: React.FC = () => {
                             testID="data-meter-bar"
                             accessibilityElementsHidden
                             importantForAccessibility="no-hide-descendants"
-                            style={{ flexDirection: 'row', height: 8, borderRadius: 4, backgroundColor: colors.surfaceRaised, overflow: 'hidden' }}
+                            style={{ flexDirection: 'row', height: 8, borderRadius: 4, backgroundColor: colors.line, overflow: 'hidden' }}
                         >
-                            <View style={{ width: `${f.fraction * 100}%`, minWidth: 4, backgroundColor: colors.accent, borderRadius: 4 }} />
+                            <View style={{ width: `${f.fraction * 100}%`, minWidth: 4, backgroundColor: colors.ink2, borderRadius: 4 }} />
                         </View>
                     )}
                 </View>

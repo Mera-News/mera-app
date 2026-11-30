@@ -155,17 +155,17 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
       accessibilityLabel={`${title}, ${hint}`}
       style={[
         styles.choice,
-        { borderColor: selected ? colors.accent : colors.trackBorder, opacity: disabled ? 0.45 : 1 },
+        { borderColor: selected ? colors.ink : colors.line, backgroundColor: disabled ? colors.surface : 'transparent' },
       ]}
     >
       <MaterialIcons
         name={selected ? 'radio-button-checked' : 'radio-button-unchecked'}
         size={20}
-        color={selected ? colors.accent : colors.ink3}
+        color={selected ? colors.ink : colors.ink3}
       />
       <View style={{ flex: 1 }}>
-        <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{title}</Text>
-        <Text style={{ color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{hint}</Text>
+        <Text style={{ color: disabled ? colors.ink3 : colors.ink, fontSize: 15, fontWeight: '600' }}>{title}</Text>
+        <Text style={{ color: disabled ? colors.ink3 : colors.ink2, fontSize: 13, lineHeight: 18 }}>{hint}</Text>
       </View>
     </Pressable>
   );
@@ -179,7 +179,7 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
       // Disabled is neutral grey, never a dimmed accent (components/ui/button).
-      style={[styles.primary, { backgroundColor: disabled ? colors.surfaceRaised : colors.accent }]}
+      style={[styles.primary, disabled ? { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line } : { backgroundColor: colors.accent }]}
     >
       {spin ? (
         <Spinner size="small" />
@@ -489,7 +489,7 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
               onPress={() => setRstep('where')}
               accessibilityRole="button"
               accessibilityLabel={t('backup.startRestoring')}
-              style={[styles.secondary, { borderColor: colors.trackBorder }]}
+              style={[styles.secondary, { borderColor: colors.line }]}
             >
               <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{t('backup.startRestoring')}</Text>
             </Pressable>
