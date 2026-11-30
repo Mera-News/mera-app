@@ -101,7 +101,7 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
         styles.button,
         filled
           ? {
-              backgroundColor: enabled ? colors.ink : colors.surfaceRaised,
+              backgroundColor: enabled ? colors.ink : colors.surface,
               borderColor: enabled ? colors.ink : colors.line,
             }
           : { borderColor: colors.line },

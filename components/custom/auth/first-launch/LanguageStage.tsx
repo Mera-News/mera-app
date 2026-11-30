@@ -192,7 +192,7 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
                                 accessibilityRole="button"
                                 accessibilityState={{ disabled: starting }}
                                 testID="auth-language-continue"
-                                style={[styles.button, { backgroundColor: starting ? colors.surfaceRaised : colors.ink }]}
+                                style={[styles.button, starting ? { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line } : { backgroundColor: colors.ink }]}
                             >
                                 <Text style={[styles.buttonText, { color: starting ? colors.ink3 : colors.base, writingDirection: dir }]}>
                                     {t('auth.continue')}

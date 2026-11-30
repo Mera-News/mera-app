@@ -129,7 +129,7 @@ export default function DisclaimerStage({ canUsePhone, signInPath, onSignedIn }:
                             accessibilityLabel={working ? t('auth.deviceSignInWorking') : t('auth.firstLaunch.agree')}
                             accessibilityState={{ busy: working, disabled: working }}
                             testID="consent-accept"
-                            style={[styles.button, { backgroundColor: working ? colors.surfaceRaised : colors.ink }]}
+                            style={[styles.button, working ? { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line } : { backgroundColor: colors.ink }]}
                         >
                             <Text style={[styles.buttonText, text, { color: working ? colors.ink3 : colors.base }]}>
                                 {working ? t('auth.deviceSignInWorking') : t('auth.firstLaunch.agree')}

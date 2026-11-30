@@ -46,7 +46,7 @@ export default function RoundButton({ onPress, enabled, label, hint, icon = 'arr
                         width: size,
                         height: size,
                         borderRadius: size / 2,
-                        backgroundColor: enabled ? colors.ink : colors.surfaceRaised,
+                        backgroundColor: enabled ? colors.ink : colors.surface,
                         borderColor: enabled ? colors.ink : colors.line,
                     },
                 ]}
