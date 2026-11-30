@@ -10,13 +10,6 @@
 // ordering, or a Dashboard section about a story's band.
 import { bandOf } from '@/lib/news-harness/feed-select/ownership';
 
-export interface RelevanceColors {
-    backgroundColor: string;
-    borderColor: string;
-    textColor: string;
-    label: string;
-}
-
 export const getRelevanceLabel = (relevance: number): string => {
     switch (bandOf(relevance)) {
         case 'EMERGENCY': return 'Emergency Priority Articles';
@@ -27,53 +20,25 @@ export const getRelevanceLabel = (relevance: number): string => {
     }
 };
 
-export const getRelevanceColors = (relevance: number): RelevanceColors => {
+/** The level pill's word, as an i18n key ("High", "Med", "Low"...). Colour is
+ *  the pill's own (RelevanceChip), from the theme tokens. */
+export type RelevanceLabelKey =
+    | 'relevance.unprocessed'
+    | 'relevance.emergency'
+    | 'relevance.high'
+    | 'relevance.medium'
+    | 'relevance.low'
+    | 'relevance.irrelevant';
+
+export const relevanceLabelKey = (relevance: number): RelevanceLabelKey => {
     // Negative sentinel ("not yet processed") is this file's own concept, not a
-    // relevance band — checked before `bandOf`, which only knows about actual
-    // scores.
-    if (relevance < 0) {
-        return {
-            backgroundColor: '#1F2937',
-            borderColor: '#9CA3AF',
-            textColor: '#9CA3AF',
-            label: 'relevance.unprocessed'
-        };
-    }
+    // relevance band: checked before `bandOf`, which only knows actual scores.
+    if (relevance < 0) return 'relevance.unprocessed';
     switch (bandOf(relevance)) {
-        case 'EMERGENCY':
-            return {
-                backgroundColor: '#F3E5F5',
-                borderColor: '#6A1B9A',
-                textColor: '#6A1B9A',
-                label: 'relevance.emergency'
-            };
-        case 'HIGH':
-            return {
-                backgroundColor: '#FFEBEE',
-                borderColor: '#C62828',
-                textColor: '#C62828',
-                label: 'relevance.high'
-            };
-        case 'MEDIUM':
-            return {
-                backgroundColor: '#FFF3E0',
-                borderColor: '#E65100',
-                textColor: '#E65100',
-                label: 'relevance.medium'
-            };
-        case 'LOW':
-            return {
-                backgroundColor: '#FFFDE7',
-                borderColor: '#F57F17',
-                textColor: '#F57F17',
-                label: 'relevance.low'
-            };
-        default: // SUB_GATE
-            return {
-                backgroundColor: '#F5F5F5',
-                borderColor: '#616161',
-                textColor: '#616161',
-                label: 'relevance.irrelevant'
-            };
+        case 'EMERGENCY': return 'relevance.emergency';
+        case 'HIGH': return 'relevance.high';
+        case 'MEDIUM': return 'relevance.medium';
+        case 'LOW': return 'relevance.low';
+        default: return 'relevance.irrelevant'; // SUB_GATE
     }
 };

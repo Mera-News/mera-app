@@ -1,4 +1,4 @@
-import { getRelevanceLabel, getRelevanceColors } from '../../../lib/relevance-utils';
+import { getRelevanceLabel, relevanceLabelKey } from '../../../lib/relevance-utils';
 import { bandOf } from '@/lib/news-harness/feed-select/ownership';
 
 // relevance v3 (2026-08-05) band-ladder unification: both functions now read
@@ -34,60 +34,46 @@ describe('getRelevanceLabel', () => {
   });
 });
 
-describe('getRelevanceColors', () => {
-  // getRelevanceColors returns i18n KEYS for the label (resolved to display
-  // text by the caller via i18n), unlike getRelevanceLabel which returns the
-  // English section heading.
+describe('relevanceLabelKey', () => {
+  // relevanceLabelKey returns i18n KEYS for the pill's word (resolved by the
+  // caller via i18n), unlike getRelevanceLabel which returns the English
+  // section heading.
   it('returns the Unprocessed style for negative scores', () => {
-    expect(getRelevanceColors(-0.1).label).toBe('relevance.unprocessed');
+    expect(relevanceLabelKey(-0.1)).toBe('relevance.unprocessed');
   });
 
   it('returns Emergency for scores above 1.0', () => {
-    const colors = getRelevanceColors(1.1);
-    expect(colors.label).toBe('relevance.emergency');
-    expect(colors.borderColor).toBe('#6A1B9A');
+    expect(relevanceLabelKey(1.1)).toBe('relevance.emergency');
   });
 
   it('returns High at the 0.8 boundary up to 1.0 inclusive', () => {
-    expect(getRelevanceColors(0.8).label).toBe('relevance.high');
-    expect(getRelevanceColors(1.0).label).toBe('relevance.high');
+    expect(relevanceLabelKey(0.8)).toBe('relevance.high');
+    expect(relevanceLabelKey(1.0)).toBe('relevance.high');
   });
 
   it('returns Med at the 0.6 boundary', () => {
-    expect(getRelevanceColors(0.6).label).toBe('relevance.medium');
-    expect(getRelevanceColors(0.79).label).toBe('relevance.medium');
+    expect(relevanceLabelKey(0.6)).toBe('relevance.medium');
+    expect(relevanceLabelKey(0.79)).toBe('relevance.medium');
   });
 
   it('returns Low at/above 0.4 (RENDER_GATE, inclusive)', () => {
-    expect(getRelevanceColors(0.4).label).toBe('relevance.low');
-    expect(getRelevanceColors(0.59).label).toBe('relevance.low');
+    expect(relevanceLabelKey(0.4)).toBe('relevance.low');
+    expect(relevanceLabelKey(0.59)).toBe('relevance.low');
   });
 
   it('returns Irrelevant just below 0.4 (but non-negative)', () => {
-    expect(getRelevanceColors(0.39).label).toBe('relevance.irrelevant');
-    expect(getRelevanceColors(0).label).toBe('relevance.irrelevant');
+    expect(relevanceLabelKey(0.39)).toBe('relevance.irrelevant');
+    expect(relevanceLabelKey(0)).toBe('relevance.irrelevant');
   });
 
-  it('always returns all four color fields', () => {
-    const colors = getRelevanceColors(0.9);
-    expect(colors).toEqual(
-      expect.objectContaining({
-        backgroundColor: expect.any(String),
-        borderColor: expect.any(String),
-        textColor: expect.any(String),
-        label: expect.any(String),
-      }),
-    );
-  });
-
-  // Band-purity: getRelevanceColors' band (once past the negative-sentinel
+  // Band-purity: relevanceLabelKey's band (once past the negative-sentinel
   // guard) must always agree with `bandOf` itself, for every boundary score the
   // ladder-unification wave cares about.
   it.each([0.4, 0.55, 0.6, 0.79, 0.8, 1.05])(
     'agrees with bandOf(%s) on which band a score belongs to',
     (relevance) => {
       const band = bandOf(relevance);
-      const label = getRelevanceColors(relevance).label;
+      const label = relevanceLabelKey(relevance);
       const expected: Record<string, string> = {
         EMERGENCY: 'relevance.emergency',
         HIGH: 'relevance.high',
