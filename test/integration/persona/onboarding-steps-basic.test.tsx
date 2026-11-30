@@ -76,11 +76,14 @@ describe('country', () => {
   const counts = { country: null, follows: 0, facts: 0, sources: 0 };
 
   it('offers the phone’s region first, offline, and a tap saves it and reads as a statement', async () => {
+    // No polling: each awaited event's act settles the render and the resolved save, so every
+    // check below reads the screen once. Polling waits (findBy, waitFor) ran on real timers and
+    // overran the test's time under a loaded full run.
     await wrap(<CountryStep {...stepProps} counts={counts} />);
     await fireEvent(screen.getByTestId('onboarding-country-field-input'), 'focus');
-    await fireEvent.press(await screen.findByTestId('onboarding-country-NL'));
-    await waitFor(() => expect(mockSaveCountry).toHaveBeenCalledWith('NL'));
-    expect(await screen.findByText('I live in the Netherlands')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('onboarding-country-NL'));
+    expect(mockSaveCountry).toHaveBeenCalledWith('NL');
+    expect(screen.getByText('I live in the Netherlands')).toBeTruthy();
   });
 
   it('puts the phone’s region first among matches', async () => {
