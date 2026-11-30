@@ -3,7 +3,7 @@
 // language on this iOS, or none on the device) still shows its notice, the only explanation
 // those texts get. The toast host is faked at its edge.
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react-native';
+import { act, render, screen, waitFor } from '@testing-library/react-native';
 import TranslationUnavailablePrompt from '@/components/custom/TranslationUnavailablePrompt';
 import { initI18nEn } from '@/test/helpers';
 
@@ -20,7 +20,8 @@ jest.mock('@/lib/translation-service', () => ({
 jest.mock('@/lib/stores/app-language-store', () => ({ useAppLanguage: () => 'de' }));
 let mockProbeOutcome = 'success';
 jest.mock('@/lib/hooks/use-language-switch', () => ({ probeLanguage: jest.fn(async () => mockProbeOutcome) }));
-jest.mock('expo-router', () => ({ usePathname: () => '/logged-in' }));
+let mockPath = '/logged-in';
+jest.mock('expo-router', () => ({ usePathname: () => mockPath }));
 
 const mockShow = jest.fn();
 jest.mock('@/components/ui/toast', () => ({
@@ -40,7 +41,9 @@ beforeEach(() => {
     mockVerified = true;
     mockProbeOutcome = 'success';
     mockNoteLaunchVerifyFailed.mockClear();
+    mockPath = '/logged-in';
 });
+afterEach(initI18nEn);
 
 it('hands a failed or timed-out launch re-verify to the service, and nothing else', async () => {
     mockVerified = false;
@@ -79,4 +82,19 @@ it('a device with no translator still shows its notice', async () => {
     mockBlock = { permanent: true, deviceUnsupported: true };
     await render(<TranslationUnavailablePrompt />);
     expect(mockShow).toHaveBeenCalledTimes(1);
+});
+
+it('a notice shown before the app language applies re-words itself once it does', async () => {
+    // At launch the notice can fire while i18n is still English; the card must
+    // not stay frozen in the language it was first built in.
+    const i18n = require('@/lib/i18n').default;
+    i18n.addResourceBundle('de', 'translation', { language: { translationUnavailableTitle: 'Übersetzung nicht verfügbar' } }, true, false);
+    mockBlock = { permanent: true, deviceUnsupported: true };
+    await render(<TranslationUnavailablePrompt />);
+    await shown();
+    expect(screen.getByText('Translation unavailable')).toBeTruthy();
+    await act(async () => {
+        await i18n.changeLanguage('de');
+    });
+    expect(screen.getByText('Übersetzung nicht verfügbar')).toBeTruthy();
 });

@@ -30,8 +30,27 @@ import {
  * tooltip (TranslatableDynamic), and a second notice saying "tap to try
  * again" beside them contradicted it (owner).
  */
-const TranslationUnavailablePrompt: React.FC = () => {
+/** The card itself. It reads its copy at render, so a notice shown before the
+ *  app language applies (launch) re-words itself once it does. */
+function UnavailableCard({ appLanguage, deviceUnsupported }: { appLanguage: string; deviceUnsupported: boolean }) {
     const { t } = useTranslation();
+    const language = getNativeLanguageName(appLanguage) ?? appLanguage;
+    return (
+        <MeraToast
+            tone="info"
+            title={t('language.translationUnavailableTitle')}
+            body={
+                deviceUnsupported
+                    ? // Distinct from the iOS-version case on purpose: telling someone to
+                      // update iOS would be a lie when the device has no translator at all.
+                      t('language.translationUnavailableOnThisDevice', { language })
+                    : t('language.translationUnsupportedOnThisIos', { language })
+            }
+        />
+    );
+}
+
+const TranslationUnavailablePrompt: React.FC = () => {
     const appLanguage = useAppLanguage();
     const blocked = useTranslationBlocked(appLanguage);
     // The first-launch language list (AuthScreen, /login) shows its own
@@ -98,28 +117,13 @@ const TranslationUnavailablePrompt: React.FC = () => {
         const id = `translation-unavailable-${appLanguage}`;
         shownToastIdRef.current = id;
 
-        const language = getNativeLanguageName(appLanguage) ?? appLanguage;
-
-        const body = (
-            <MeraToast
-                tone="info"
-                title={t('language.translationUnavailableTitle')}
-                body={
-                    blocked?.deviceUnsupported
-                        ? // Distinct from the iOS-version case on purpose: telling someone to
-                          // update iOS would be a lie when the device has no translator at all.
-                          t('language.translationUnavailableOnThisDevice', { language })
-                        : t('language.translationUnsupportedOnThisIos', { language })
-                }
-            />
-        );
-
+        const deviceUnsupported = blocked?.deviceUnsupported ?? false;
         toast.show({
             id,
             duration: null,
-            render: () => body,
+            render: () => <UnavailableCard appLanguage={appLanguage} deviceUnsupported={deviceUnsupported} />,
         });
-    }, [blocked, permanent, appLanguage, toast, t, onLanguageList]);
+    }, [blocked, permanent, appLanguage, toast, onLanguageList]);
 
     return null;
 };
