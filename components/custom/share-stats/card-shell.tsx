@@ -3,7 +3,7 @@
 // Extracted rather than copied three times, because what lives here is reserve
 // discipline that was measured on a real capture and must not be re-derived:
 // the export size, the host sizing rule, both Instagram reserves, the top ink
-// floor, the frame-pinned backdrop, and the footer. A second copy of any of
+// floor, the flat background, and the footer. A second copy of any of
 // those is a second chance to get them wrong.
 //
 // What does NOT live here is each card's own sizes. Every card carries its own
@@ -37,7 +37,6 @@
 //
 // See `card-theme.ts`. `text-typography-0` is the DARK end of this app's ramp.
 
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { useCardInk } from '@/components/custom/share-stats/card-theme';
 import { Box } from '@/components/ui/box';
@@ -186,17 +185,8 @@ const CardShell = React.forwardRef<ViewInstance, CardShellProps>(function CardSh
     // `collapsable={false}` keeps Android from flattening the host out of the
     // view hierarchy, which would leave captureRef nothing to snapshot.
     <View ref={ref} collapsable={false} testID={testID} style={{ width: host.width, height: host.height }}>
-      {/* Dark: the app's own background, pinned (`frame={0}`, the seed alone
-          drifts every 45 s) so two shares of the same stats are identical.
-          Light: the light theme's base. Inside the captured host, so it reaches
-          the PNG edge to edge including both reserves. */}
-      {palette.base === null ? (
-        <Box className="absolute inset-0 bg-background-0">
-          <AbstractGradientBackdrop seed="mera-stats-card" frame={0} />
-        </Box>
-      ) : (
-        <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: palette.base }} />
-      )}
+      {/* Flat palette background, inside the captured host so it reaches the PNG edge to edge including both reserves. */}
+      <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: palette.base }} />
 
       <Box
         className="flex-1"

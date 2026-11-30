@@ -16,11 +16,11 @@
 
 import React from 'react';
 import type { TextStyle } from 'react-native';
-import { COLORS, type ThemeMode } from '@/lib/theme/tokens';
+import type { ThemeMode } from '@/lib/theme/tokens';
 
-/** The single accent. Same value as the dark palette's `primary-400` and the
- *  `tintColor` on the app's tab bar. */
-const CARD_ACCENT = 'rgb(231, 138, 83)';
+/** The single accent: crimson, for marks only, never text. Same in both palettes. */
+const CARD_ACCENT = '#D93A3A';
+const ACCENT_RGB = '217, 58, 58';
 
 /**
  * The four levels of ink, brightest first, plus the non-text tones the charts
@@ -47,31 +47,30 @@ export interface CardPalette {
   readonly rule: string;
   /** Heat grid tones, level 0 (no reading) to 4. */
   readonly heat: readonly [string, string, string, string, string];
-  /** The image's base under the backdrop (light) or null for the app's
-   *  gradient (dark). */
-  readonly base: string | null;
+  /** The image's flat background. */
+  readonly base: string;
 }
 
 export const CARD_PALETTES: Readonly<Record<'dark' | 'light', CardPalette>> = {
   dark: {
-    primary: 'rgba(255, 255, 255, 1)',
-    secondary: 'rgba(255, 255, 255, 0.74)',
-    muted: 'rgba(255, 255, 255, 0.56)',
+    primary: '#E8E8E8',
+    secondary: '#B4B4B6',
+    muted: '#8E8E92',
     accent: CARD_ACCENT,
-    steps: ['rgba(255, 255, 255, 0.55)', 'rgba(255, 255, 255, 0.34)', 'rgba(255, 255, 255, 0.18)'],
-    rule: 'rgba(255, 255, 255, 0.24)',
-    heat: ['rgba(255, 255, 255, 0.07)', 'rgba(231, 138, 83, 0.30)', 'rgba(231, 138, 83, 0.52)', 'rgba(231, 138, 83, 0.76)', CARD_ACCENT],
-    base: null,
+    steps: ['rgba(232, 232, 232, 0.55)', 'rgba(232, 232, 232, 0.34)', 'rgba(232, 232, 232, 0.18)'],
+    rule: '#3A3A3D',
+    heat: ['#262628', `rgba(${ACCENT_RGB}, 0.30)`, `rgba(${ACCENT_RGB}, 0.52)`, `rgba(${ACCENT_RGB}, 0.76)`, CARD_ACCENT],
+    base: '#1E1E1E',
   },
   light: {
-    primary: COLORS.light.ink,
-    secondary: COLORS.light.ink2,
-    muted: COLORS.light.ink3,
-    accent: COLORS.light.accentMark,
-    steps: ['rgba(18, 17, 19, 0.45)', 'rgba(18, 17, 19, 0.28)', 'rgba(18, 17, 19, 0.14)'],
-    rule: 'rgba(18, 17, 19, 0.20)',
-    heat: ['rgba(18, 17, 19, 0.06)', 'rgba(200, 100, 43, 0.30)', 'rgba(200, 100, 43, 0.52)', 'rgba(200, 100, 43, 0.76)', COLORS.light.accentMark],
-    base: COLORS.light.base,
+    primary: '#1F1F1F',
+    secondary: '#4D4D4D',
+    muted: '#6E6E6E',
+    accent: CARD_ACCENT,
+    steps: ['rgba(31, 31, 31, 0.45)', 'rgba(31, 31, 31, 0.28)', 'rgba(31, 31, 31, 0.14)'],
+    rule: '#E5E5E5',
+    heat: ['#F3F3F3', `rgba(${ACCENT_RGB}, 0.30)`, `rgba(${ACCENT_RGB}, 0.52)`, `rgba(${ACCENT_RGB}, 0.76)`, CARD_ACCENT],
+    base: '#FFFFFF',
   },
 };
 
