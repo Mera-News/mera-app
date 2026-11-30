@@ -12,7 +12,6 @@
 
 import AiDisclosureCaption from '@/components/custom/AiDisclosureCaption';
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
-import FlatCardSurface from '@/components/custom/cards/FlatCardSurface';
 import PressableCard from '@/components/custom/cards/PressableCard';
 import TapPressable from '@/components/custom/cards/TapPressable';
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
@@ -123,8 +122,8 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                         .filter(Boolean)
                         .join(', ')}
                 >
-                    <FlatCardSurface className="mb-3">
-                        <VStack className="px-4 py-3" style={{ gap: 4 }}>
+                    <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.line }]}>
+                        <VStack style={{ flex: 1, minWidth: 0, gap: 4 }}>
                             <HStack className="items-start" style={{ gap: 8 }}>
                                 <View style={{ flex: 1, minWidth: 0 }}>
                                     <TranslatableDynamic
@@ -134,26 +133,15 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                                     />
                                 </View>
                                 {unseen > 0 ? (
-                                    <View style={[styles.badge, { backgroundColor: c.surfaceRaised }]}>
-                                        <Text style={{ color: c.accentText, fontSize: 12, lineHeight: 16, fontWeight: '700' }}>
+                                    <View style={styles.badge}>
+                                        <View style={[styles.dot, { backgroundColor: c.accentMark }]} />
+                                        <Text style={{ color: c.ink, fontSize: 12, lineHeight: 16, fontWeight: '700' }}>
                                             {t('trackedStories.updatesBadge', { count: unseen })}
                                         </Text>
                                     </View>
                                 ) : null}
-                                {/* Unfollow: the same confirm as Stop following. Inside
-                                    the row's one accessibility element, so screen
-                                    readers use its 'untrack' action instead. */}
-                                <Pressable
-                                    onPress={() => setConfirmTarget(item)}
-                                    accessible={false}
-                                    importantForAccessibility="no"
-                                    style={styles.unfollow}
-                                    testID={`tracked-story-unfollow-${item.id}`}
-                                >
-                                    <MaterialIcons name="remove-circle-outline" size={20} color={c.ink3} />
-                                </Pressable>
                                 {item.status === 'ended' ? (
-                                    <View style={[styles.badge, { backgroundColor: c.surface }]}>
+                                    <View style={[styles.badge, { backgroundColor: c.surfaceRaised }]}>
                                         <Text style={{ color: c.ink3, fontSize: 12, lineHeight: 16, fontWeight: '600' }}>
                                             {t('trackedStories.endedLabel')}
                                         </Text>
@@ -175,7 +163,19 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                                 {meta}
                             </Text>
                         </VStack>
-                    </FlatCardSurface>
+                        {/* Unfollow: the same confirm as Stop following. Inside
+                            the row's one accessibility element, so screen
+                            readers use its 'untrack' action instead. */}
+                        <Pressable
+                            onPress={() => setConfirmTarget(item)}
+                            accessible={false}
+                            importantForAccessibility="no"
+                            style={styles.unfollow}
+                            testID={`tracked-story-unfollow-${item.id}`}
+                        >
+                            <MaterialIcons name="remove-circle-outline" size={20} color={c.ink3} />
+                        </Pressable>
+                    </View>
                 </PressableCard>
             );
         },
@@ -282,9 +282,21 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
 };
 
 const styles = StyleSheet.create({
-    badge: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3, marginTop: 2 },
+    card: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+        marginBottom: 12,
+        borderRadius: 14,
+        borderWidth: StyleSheet.hairlineWidth,
+        paddingLeft: 16,
+        paddingRight: 6,
+        paddingVertical: 12,
+    },
+    badge: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 4, paddingVertical: 3, marginTop: 2 },
+    dot: { width: 6, height: 6, borderRadius: 3 },
     // A 44pt frame given back by negative margins, never hitSlop.
-    unfollow: { width: 44, height: 44, margin: -10, alignItems: 'center', justifyContent: 'center' },
+    unfollow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });
 
 export default TrackedStoriesScreen;
