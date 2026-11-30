@@ -18,6 +18,11 @@ export function meraButtonColors(look: MeraButtonLook): { disc: string; mark: st
     return { disc: pair.ink, mark: pair.base };
 }
 
+/** True when the disc is the same tone as the page ground (light disc on light, dark on dark). */
+export function discMatchesGround(look: MeraButtonLook, theme: ThemeMode): boolean {
+    return look === theme;
+}
+
 export function useMeraButtonLook(): MeraButtonLook {
     const choice = useDisplayPrefsStore((s) => s.meraButtonLook);
     return resolveMeraButtonLook(choice, useThemeMode());

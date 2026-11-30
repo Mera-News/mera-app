@@ -18,7 +18,7 @@ import { Text } from '@/components/ui/text';
 import { hapticLight } from '@/lib/haptics';
 import { EASE, MOTION } from '@/lib/motion';
 import { MERA_BUTTON_SIZE } from '@/lib/navigation/tab-bar';
-import { useColors } from '@/lib/theme/tokens';
+import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { useFloatingChatStore, type ChatContext, type MeraPageKey } from '@/lib/stores/floating-chat-store';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +33,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { DRAG_ACTIVATION, MERA_CORNERS, setMeraCorner, useMeraCorner, type MeraCorner } from './corner';
 import { chatContextFor, interestFactId } from './mera-pages';
-import { meraButtonColors, useMeraButtonLook } from './look';
+import { discMatchesGround, meraButtonColors, useMeraButtonLook } from './look';
 import { openMeraChat } from './open-mera-chat';
 
 // The disc and the mark come from the reader's look (look.ts): white disc and
@@ -133,7 +133,9 @@ const MeraButton: React.FC<MeraButtonProps> = ({
   context,
 }) => {
   const colors = useColors();
-  const look = meraButtonColors(useMeraButtonLook());
+  const lookName = useMeraButtonLook();
+  const look = meraButtonColors(lookName);
+  const lifted = discMatchesGround(lookName, useThemeMode());
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
   const noFacts = useHasNoFacts();
@@ -244,7 +246,7 @@ const MeraButton: React.FC<MeraButtonProps> = ({
             else if (name.startsWith('move-')) setMeraCorner(name.slice(5) as MeraCorner);
           }}
           hitSlop={4}
-          style={[styles.circle, { backgroundColor: look.disc }]}
+          style={[styles.circle, { backgroundColor: look.disc }, lifted && styles.circleLifted]}
           testID="mera-button"
         >
           {/* The cone sweeps at rest; the mark itself holds it still off
@@ -280,11 +282,14 @@ const styles = StyleSheet.create({
     borderRadius: MERA_BUTTON_SIZE / 2,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  // Only when the disc matches the page ground, where it would otherwise vanish.
+  circleLifted: {
     shadowColor: '#000',
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 8,
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
   },
   tooltip: {
     maxWidth: TOOLTIP_MAX_WIDTH,
@@ -292,10 +297,6 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 12,
     borderWidth: 1,
-    shadowColor: '#000',
-    shadowOpacity: 0.45,
-    shadowRadius: 9,
-    shadowOffset: { width: 0, height: 6 },
   },
   tooltipText: {
     fontSize: 13,

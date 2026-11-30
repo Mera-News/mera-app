@@ -2,7 +2,7 @@
 // choice wins, no choice follows the theme, and a choice survives a relaunch through AsyncStorage.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, renderHook } from '@testing-library/react-native';
-import { meraButtonColors, resolveMeraButtonLook, useMeraButtonLook } from '@/components/custom/mera-button/look';
+import { discMatchesGround, meraButtonColors, resolveMeraButtonLook, useMeraButtonLook } from '@/components/custom/mera-button/look';
 import { MERA_BUTTON_LOOK_KEY, useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { COLORS } from '@/lib/theme/tokens';
 import { useThemeStore } from '@/lib/theme/theme-store';
@@ -23,6 +23,20 @@ describe('resolving the look', () => {
   it('keeps the exact pairs the button wore per theme', () => {
     expect(meraButtonColors('light')).toEqual({ disc: COLORS.dark.ink, mark: COLORS.dark.base });
     expect(meraButtonColors('dark')).toEqual({ disc: COLORS.light.ink, mark: COLORS.light.base });
+  });
+});
+
+describe('discMatchesGround', () => {
+  it('is true only when the disc tone equals the theme', () => {
+    expect(discMatchesGround('light', 'light')).toBe(true);
+    expect(discMatchesGround('dark', 'dark')).toBe(true);
+    expect(discMatchesGround('light', 'dark')).toBe(false);
+    expect(discMatchesGround('dark', 'light')).toBe(false);
+  });
+
+  it('never matches for the default look', () => {
+    expect(discMatchesGround(resolveMeraButtonLook(null, 'dark'), 'dark')).toBe(false);
+    expect(discMatchesGround(resolveMeraButtonLook(null, 'light'), 'light')).toBe(false);
   });
 });
 
