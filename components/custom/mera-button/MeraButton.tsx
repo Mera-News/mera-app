@@ -33,7 +33,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { DRAG_ACTIVATION, MERA_CORNERS, setMeraCorner, useMeraCorner, type MeraCorner } from './corner';
 import { chatContextFor, interestFactId } from './mera-pages';
-import { discMatchesGround, meraButtonColors, useMeraButtonLook } from './look';
+import { meraButtonColors, meraButtonEdge, useMeraButtonLook } from './look';
 import { openMeraChat } from './open-mera-chat';
 
 // The disc and the mark come from the reader's look (look.ts): white disc and
@@ -135,7 +135,7 @@ const MeraButton: React.FC<MeraButtonProps> = ({
   const colors = useColors();
   const lookName = useMeraButtonLook();
   const look = meraButtonColors(lookName);
-  const lifted = discMatchesGround(lookName, useThemeMode());
+  const theme = useThemeMode();
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
   const noFacts = useHasNoFacts();
@@ -246,7 +246,7 @@ const MeraButton: React.FC<MeraButtonProps> = ({
             else if (name.startsWith('move-')) setMeraCorner(name.slice(5) as MeraCorner);
           }}
           hitSlop={4}
-          style={[styles.circle, { backgroundColor: look.disc }, lifted && styles.circleLifted]}
+          style={[styles.circle, { backgroundColor: look.disc }, meraButtonEdge(lookName, theme, colors.line)]}
           testID="mera-button"
         >
           {/* The cone sweeps at rest; the mark itself holds it still off
@@ -282,14 +282,6 @@ const styles = StyleSheet.create({
     borderRadius: MERA_BUTTON_SIZE / 2,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  // Only when the disc matches the page ground, where it would otherwise vanish.
-  circleLifted: {
-    shadowColor: '#000',
-    shadowOpacity: 0.18,
-    shadowRadius: 6,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 3,
   },
   tooltip: {
     maxWidth: TOOLTIP_MAX_WIDTH,

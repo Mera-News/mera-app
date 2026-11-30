@@ -23,6 +23,21 @@ export function discMatchesGround(look: MeraButtonLook, theme: ThemeMode): boole
     return look === theme;
 }
 
+// A black shadow cannot show on the dark ground, so a dark disc there gets a hairline instead.
+const circleLifted = {
+    shadowColor: '#000',
+    shadowOpacity: 0.18,
+    shadowRadius: 6,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
+} as const;
+
+/** The disc's edge: nothing when it contrasts with the page, a hairline or a soft lift when it matches. */
+export function meraButtonEdge(look: MeraButtonLook, theme: ThemeMode, lineColor: string) {
+    if (!discMatchesGround(look, theme)) return null;
+    return theme === 'dark' ? { borderWidth: 1, borderColor: lineColor } : circleLifted;
+}
+
 export function useMeraButtonLook(): MeraButtonLook {
     const choice = useDisplayPrefsStore((s) => s.meraButtonLook);
     return resolveMeraButtonLook(choice, useThemeMode());

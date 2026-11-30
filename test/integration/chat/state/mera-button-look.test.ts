@@ -2,7 +2,7 @@
 // choice wins, no choice follows the theme, and a choice survives a relaunch through AsyncStorage.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, renderHook } from '@testing-library/react-native';
-import { discMatchesGround, meraButtonColors, resolveMeraButtonLook, useMeraButtonLook } from '@/components/custom/mera-button/look';
+import { discMatchesGround, meraButtonEdge, meraButtonColors, resolveMeraButtonLook, useMeraButtonLook } from '@/components/custom/mera-button/look';
 import { MERA_BUTTON_LOOK_KEY, useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { COLORS } from '@/lib/theme/tokens';
 import { useThemeStore } from '@/lib/theme/theme-store';
@@ -37,6 +37,15 @@ describe('discMatchesGround', () => {
   it('never matches for the default look', () => {
     expect(discMatchesGround(resolveMeraButtonLook(null, 'dark'), 'dark')).toBe(false);
     expect(discMatchesGround(resolveMeraButtonLook(null, 'light'), 'light')).toBe(false);
+  });
+});
+
+describe('meraButtonEdge', () => {
+  it('gives a dark disc on the dark page a line edge and no shadow, a light pair a lift, a contrasting disc nothing', () => {
+    expect(meraButtonEdge('dark', 'dark', 'LINE')).toEqual({ borderWidth: 1, borderColor: 'LINE' });
+    expect(meraButtonEdge('light', 'light', 'LINE')).toMatchObject({ shadowOpacity: 0.18, elevation: 3 });
+    expect(meraButtonEdge('light', 'dark', 'LINE')).toBeNull();
+    expect(meraButtonEdge('dark', 'light', 'LINE')).toBeNull();
   });
 });
 
