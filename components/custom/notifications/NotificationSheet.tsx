@@ -1,6 +1,6 @@
 import { ToneBadge, type ToastTone } from '@/components/custom/toast/MeraToast';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
-import { tint, useColors } from '@/lib/theme/tokens';
+import { useColors } from '@/lib/theme/tokens';
 import type { LucideIcon } from 'lucide-react-native';
 import React, { useCallback, useEffect, useRef } from 'react';
 import { Pressable, Text, View } from 'react-native';
@@ -40,7 +40,7 @@ const BUTTON_HEIGHT = 50;
  * A notice opened from its inbox row when there is a choice or more to read
  * (design "Notification sheet", "What's new"): a 40 tone badge, a 20pt title
  * with the age under it, the body, then full-width actions, primary filled,
- * the rest outlined. Drawn on the one BottomSheet, so it wears ModalMaterial.
+ * the rest outlined. Drawn on the one BottomSheet.
  *
  * An action CLOSES the sheet and runs once it has gone (BottomSheet
  * `onClosed`), at DISMISS_FALLBACK_MS if that never comes, or on unmount,
@@ -115,11 +115,11 @@ export default function NotificationSheet({
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 borderWidth: action.primary ? 0 : 1,
-                                borderColor: tint(c.ink, 0.16),
-                                backgroundColor: action.primary ? c.accent : tint(c.ink, 0.06),
+                                borderColor: c.line,
+                                backgroundColor: action.primary ? c.accent : 'transparent',
                             }}
                         >
-                            <Text style={{ color: action.primary ? c.onAccent : c.ink, fontSize: 17, lineHeight: 22, fontWeight: '600' }}>
+                            <Text style={{ color: action.primary ? c.onAccent : c.ink, fontSize: 17, lineHeight: 26, fontWeight: '600' }}>
                                 {action.label}
                             </Text>
                         </Pressable>

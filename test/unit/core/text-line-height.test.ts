@@ -18,9 +18,6 @@ const ROOT = path.resolve(__dirname, '../../..');
 const MIN_RATIO = 1.3;
 
 const BASELINE: Record<string, number> = {
-    'components/custom/config-panel/DrillDownHeader.tsx': 1,
-    'components/custom/notifications/NotificationSheet.tsx': 1,
-    'components/custom/tutorials/SlideView.tsx': 1,
 };
 
 export interface TightLine {

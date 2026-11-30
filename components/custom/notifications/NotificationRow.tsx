@@ -5,7 +5,7 @@ import type NotificationModel from '@/lib/database/models/Notification';
 import { deleteNotification } from '@/lib/database/services/notification-service';
 import { hapticLight } from '@/lib/haptics';
 import logger from '@/lib/logger';
-import { tint, useColors } from '@/lib/theme/tokens';
+import { useColors } from '@/lib/theme/tokens';
 import type { TFunction } from 'i18next';
 import { Trash } from 'lucide-react-native';
 import React from 'react';
@@ -25,7 +25,6 @@ export function relativeTime(t: TFunction<'translation'>, date: Date): string {
     return t('notificationCenter.ageDays', { n: Math.floor(hours / 24) });
 }
 
-export const ROW_RADIUS = 18;
 const BADGE = 32;
 const DOT = 9;
 const DOT_EDGE = 2;
@@ -35,7 +34,7 @@ const PAD_Y = 14;
 
 interface NotificationRowProps {
     readonly n: NotificationModel;
-    /** First and last rows round the grouped plate's corners. */
+    /** First row has no top hairline, last closes the list. */
     readonly first: boolean;
     readonly last: boolean;
 }
@@ -45,8 +44,7 @@ interface NotificationRowProps {
  * same tone and glyph as its toast, `noticeLook`), its title with the age at
  * the right, up to two lines of body, and a delete at the end. Unread is a
  * semibold title plus a dot on the badge, and "unread" in the spoken label,
- * since VoiceOver cannot see the dot. Rows stack into one grouped plate: an
- * opaque panel (paper in light), a 1pt edge, hairline dividers.
+ * since VoiceOver cannot see the dot. Rows are flat, split by hairlines.
  */
 export default function NotificationRow({ n, first, last }: NotificationRowProps) {
     const { t } = useTranslation();
@@ -69,17 +67,9 @@ export default function NotificationRow({ n, first, last }: NotificationRowProps
             exiting={appearExiting}
             style={{
                 marginHorizontal: PAGE_SIDE_INSET,
-                backgroundColor: c.panel,
                 borderColor: c.line,
-                borderTopColor: first ? c.line : tint(c.ink, 0.08),
-                borderLeftWidth: 1,
-                borderRightWidth: 1,
-                borderTopWidth: 1,
+                borderTopWidth: first ? 0 : 1,
                 borderBottomWidth: last ? 1 : 0,
-                borderTopLeftRadius: first ? ROW_RADIUS : 0,
-                borderTopRightRadius: first ? ROW_RADIUS : 0,
-                borderBottomLeftRadius: last ? ROW_RADIUS : 0,
-                borderBottomRightRadius: last ? ROW_RADIUS : 0,
                 flexDirection: 'row',
                 alignItems: 'flex-start',
                 gap: 12,
@@ -111,8 +101,8 @@ export default function NotificationRow({ n, first, last }: NotificationRowProps
                                 height: DOT + 2 * DOT_EDGE,
                                 borderRadius: (DOT + 2 * DOT_EDGE) / 2,
                                 borderWidth: DOT_EDGE,
-                                borderColor: c.panel,
-                                backgroundColor: c.accent,
+                                borderColor: c.base,
+                                backgroundColor: c.accentMark,
                             }}
                         />
                     ) : null}
@@ -121,7 +111,7 @@ export default function NotificationRow({ n, first, last }: NotificationRowProps
                     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
                         <Text
                             numberOfLines={1}
-                            style={{ flex: 1, minWidth: 0, color: c.ink, fontSize: 15, lineHeight: 20, fontWeight: unread ? '600' : '400' }}
+                            style={{ flex: 1, minWidth: 0, color: c.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}
                         >
                             {title}
                         </Text>

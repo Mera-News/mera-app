@@ -1,7 +1,7 @@
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { noticeLook } from '@/components/custom/toast/notice-tone';
 import { APP_UPDATED, RESTART_FOR_UPDATE, UPDATE_AVAILABLE, useOpenUpdateNotes } from '@/lib/ota-notice';
-import { tint, useColors } from '@/lib/theme/tokens';
+import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -61,7 +61,7 @@ export default function NotificationSheetHost() {
                                     gap: 4,
                                     paddingBottom: i < notes.notes.length - 1 ? 16 : 0,
                                     borderBottomWidth: i < notes.notes.length - 1 ? 1 : 0,
-                                    borderBottomColor: tint(c.ink, 0.08),
+                                    borderBottomColor: c.line,
                                 }}
                             >
                                 <Text style={{ color: c.ink3, fontSize: 13, lineHeight: 18 }}>

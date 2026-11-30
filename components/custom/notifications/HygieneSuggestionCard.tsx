@@ -132,14 +132,15 @@ const ActionButton: React.FC<{
             accessibilityState={{ disabled }}
             // Disabled is neutral grey, never a dimmed accent (components/ui/button).
             style={{
-                flex: 1,
+                minWidth: 88,
+                paddingHorizontal: 16,
                 height: 44,
                 borderRadius: 999,
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: filled ? (disabled ? colors.surfaceRaised : colors.accent) : 'transparent',
-                borderWidth: filled ? 0 : 1,
-                borderColor: disabled ? colors.line : colors.trackBorder,
+                backgroundColor: disabled ? colors.surface : filled ? colors.accent : 'transparent',
+                borderWidth: filled && !disabled ? 0 : 1,
+                borderColor: colors.line,
             }}
         >
             <Text style={{ color: disabled ? colors.ink3 : filled ? colors.onAccent : colors.ink, fontSize: 15, fontWeight: '600' }}>
@@ -282,22 +283,22 @@ export const HygieneSuggestionCard: React.FC<{
             style={{
                 marginHorizontal: inset ? PAGE_SIDE_INSET : 0,
                 marginBottom: 12,
-                padding: 16,
+                paddingVertical: 14,
+                paddingHorizontal: 16,
                 gap: 8,
-                borderRadius: 16,
+                borderRadius: 14,
                 borderWidth: 1,
                 borderColor: colors.line,
-                backgroundColor: colors.surface,
             }}
         >
-            <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '700' }}>{titleForKind(item.kind, t)}</Text>
+            <Text style={{ color: colors.ink, fontSize: 16, lineHeight: 22, fontWeight: '600' }}>{titleForKind(item.kind, t)}</Text>
             {summary ? (
-                <Text style={{ color: colors.ink, fontSize: 15, lineHeight: 21 }} numberOfLines={4}>
+                <Text style={{ color: colors.ink2, fontSize: 14, lineHeight: 20 }} numberOfLines={4}>
                     {summary}
                 </Text>
             ) : null}
-            <Text style={{ color: colors.ink2, fontSize: 14, lineHeight: 20 }}>{effectPreview(item.kind, t)}</Text>
-            <View style={{ flexDirection: 'row', gap: 10, marginTop: 4 }}>
+            <Text style={{ color: colors.ink3, fontSize: 14, lineHeight: 20 }}>{effectPreview(item.kind, t)}</Text>
+            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 4 }}>
                 <ActionButton
                     testID={`hygiene-accept-${item.id}`}
                     label={duplicate ? t('hygiene.merge') : follow ? t('trackedStories.follow') : t('hygiene.accept')}
