@@ -1,33 +1,27 @@
-// The tab header: the page pills, in one of two shapes, then the controls
-// pinned outside the scroller.
+// The tab header: the page names as text tabs (17pt; the open page ink 600,
+// the others ink3), then the controls pinned outside the scroller.
 //
-//  - `segmented` (Feed, Library, You): one track centred in the space the
-//    side controls leave, the shared `SegmentedControl` at its header size.
-//    Every option has an icon; all labels show when they all fit that MEASURED
-//    space, else only the selected one's. The Feed (`iconsOnly`) always shows
-//    icons with only the selected one's name. It never scrolls. The selected fill
-//    is drawn INSIDE the selected tab and crossfades on a page change.
+//  - `segmented` (Feed, Library, You): one row of tabs between the side
+//    slots. They centre when they all fit the MEASURED space; when they do
+//    not, the row scrolls sideways and the open tab is scrolled into view.
 //  - `scroll` (World): TWO rows. The top row carries the tab's title, the
 //    title chip (World's time window), then search and the ? at the end; the
-//    page pills sit below it in one scrolling row of glass pills that fade
-//    by distance from either screen edge, per pill on the UI thread (no JS
-//    per scroll frame).
+//    tabs sit below it in one scrolling row that fades by distance from
+//    either screen edge, per tab on the UI thread (no JS per scroll frame).
 //  - The ? (`onHelp`) is the row's last control on every tab: it opens the
-//    ACTIVE page's explainer.
-//  - New content is a 7pt dot, never a count, so the strip never changes
-//    width.
-//  - Pills draw 34pt tall in a 44pt frame (padding given back by the row's
+//    ACTIVE page's explainer. It stays outside the scroller.
+//  - New content is a 7pt dot, never a count.
+//  - Tabs draw 34pt tall in a 44pt frame (padding given back by the row's
 //    negative margin, never hitSlop: the scroller clips touches).
-//  - VoiceOver: iOS maps `tab` to no trait, so a pill is a button in a tabbar
+//  - VoiceOver: iOS maps `tab` to no trait, so a tab is a button in a tabbar
 //    container and its label carries "2 of 5"; Android gets real tab roles.
-//  - The active pill scrolls into view.
 
 import { GlassPanel } from '@/components/custom/GlassSurface';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { HEADER_TRACK_HEIGHT, SegmentedControl } from '@/components/ui/segmented-control';
+import { HEADER_TRACK_HEIGHT } from '@/components/ui/segmented-control';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View, type AccessibilityActionEvent } from 'react-native';
 import Animated, {
@@ -106,11 +100,9 @@ interface PageStripProps {
   readonly variant?: 'segmented' | 'scroll';
   /** Drawn in a 44pt frame at the row's start (the Feed's status icon). */
   readonly leading?: React.ReactNode;
-  /** `segmented`: names alone when they all fit (Library, You). */
+  /** Kept for callers; text tabs have no icons, names always show and no fill rides the pager. */
   readonly namesFirst?: boolean;
-  /** `segmented`: icons only plus the selected name, at any width (Feed). */
   readonly iconsOnly?: boolean;
-  /** `segmented`: the pager's fractional page index; the selected fill rides it. */
   readonly progress?: SharedValue<number>;
   /** A long press on a pill (World: opens Arrange with that page lifted). */
   readonly onLongPressPill?: (id: PageId) => void;
@@ -209,50 +201,28 @@ const Pill: React.FC<PillProps> = ({
     : t('nav.pillA11y', { label: pill.label, index: position, count });
   const flag = pill.flagAlpha2 ? flagEmoji(pill.flagAlpha2) : '';
   const colors = useColors();
-  const ink = active ? colors.onAccent : colors.ink;
-  const accentFill = { backgroundColor: colors.accent, borderColor: colors.accent };
+  const ink = active ? colors.ink : colors.ink3;
 
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
-  const inner = (
-    <View style={styles.pillInner}>
-      {pill.icon ? <MaterialIcons name={pill.icon} size={14} color={ink} /> : null}
-      {flag ? <Text style={styles.flag}>{flag}</Text> : null}
-      <Text
-        numberOfLines={1}
-        // Board .tb: 14pt, 500 (700 picked), in a fixed 34pt pill, so it never
-        // grows with Dynamic Type.
-        maxFontSizeMultiplier={1}
-        style={[styles.label, { color: ink, fontWeight: active ? '700' : '500' }]}
-      >
-        {pill.label}
-      </Text>
-      {dot.visible ? (
-        <View
-          testID={`page-pill-${pill.id}-dot`}
-          style={[styles.dot, { backgroundColor: colors.accent }, active ? [styles.dotOnActive, { borderColor: colors.onAccent }] : null]}
-        />
-      ) : null}
+  const visual = (
+    <View style={styles.pill} testID={`page-pill-${pill.id}-chip`}>
+      <View style={styles.pillInner}>
+        {flag ? <Text style={styles.flag}>{flag}</Text> : null}
+        <Text
+          numberOfLines={1}
+          // Fixed 34pt tab, so it never grows with Dynamic Type.
+          maxFontSizeMultiplier={1}
+          style={[styles.label, { color: ink, fontWeight: active ? '600' : '400' }]}
+        >
+          {pill.label}
+        </Text>
+        {dot.visible ? (
+          <View testID={`page-pill-${pill.id}-dot`} style={[styles.dot, { backgroundColor: colors.accentMark }]} />
+        ) : null}
+      </View>
     </View>
   );
-
-  let visual: React.ReactNode;
-  if (active) {
-    visual = (
-      <View style={[styles.pill, accentFill]} testID={`page-pill-${pill.id}-chip`}>
-        {inner}
-      </View>
-    );
-  } else {
-    visual = (
-      // The glass chip (owner): GlassPanel's translucent plate and edge.
-      <GlassPanel radius={999}>
-        <View style={[styles.pill, { borderColor: colors.trackBorder }]} testID={`page-pill-${pill.id}-chip`}>
-          {inner}
-        </View>
-      </GlassPanel>
-    );
-  }
 
   const actions = onLongPress ? [{ name: 'rearrange', label: t('nav.rearrangeA11y', { tab: tabLabel }) }] : undefined;
   const onAction = (e: AccessibilityActionEvent) => {
@@ -301,9 +271,6 @@ const PageStrip: React.FC<PageStripProps> = ({
   activeId,
   onSelect,
   onSearch,
-  namesFirst = false,
-  iconsOnly = false,
-  progress,
   onHelp,
   helpLabel,
   title,
@@ -316,9 +283,6 @@ const PageStrip: React.FC<PageStripProps> = ({
   const { t } = useTranslation();
   const colors = useColors();
   const segmented = variant === 'segmented';
-  // The track's space: the row less its side controls, measured.
-  const [trackSpace, setTrackSpace] = useState<number | null>(null);
-
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const layouts = useRef<Partial<Record<string, { x: number; width: number }>>>({});
   const onPillLayout = useCallback((id: PageId, x: number, width: number) => {
@@ -414,40 +378,32 @@ const PageStrip: React.FC<PageStripProps> = ({
   }
 
   // A lone side control is balanced by an empty slot (header-slots.ts), so
-  // the track centres on the screen on every tab.
+  // the tabs centre on the screen on every tab.
   const slots = headerSideSlots(Boolean(leading), help !== null);
   return (
     <View style={styles.row} pointerEvents="box-none" testID="page-strip">
       {slots.left ? <View style={styles.sideSlot}>{leading}</View> : null}
-      <View
-        style={styles.trackSpace}
-        pointerEvents="box-none"
+      <Animated.ScrollView
+        ref={scrollRef}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
         onLayout={(e) => {
-          const w = Math.floor(e.nativeEvent.layout.width) - 2 * TRACK_SIDE_GAP;
-          setTrackSpace((prev) => (prev === w ? prev : w));
+          viewport.value = e.nativeEvent.layout.width;
         }}
+        onContentSizeChange={(w) => {
+          contentWidth.current = w;
+        }}
+        style={styles.tabScroll}
+        // flexGrow + centre: tabs that all fit sit in the middle of the space.
+        contentContainerStyle={styles.tabScrollContent}
         testID="page-strip-track"
       >
-        <SegmentedControl
-          size="header"
-          availableWidth={trackSpace}
-          namesFirst={namesFirst}
-          iconsOnly={iconsOnly}
-          progress={progress}
-          value={activeId}
-          onChange={onSelect}
-          accessibilityLabel={tabLabel}
-          testID="page-pill"
-          options={pages.map((p, i) => ({
-            value: p.id,
-            label: p.label,
-            icon: p.icon,
-            useDot: p.useDot ? () => (p.useDot ?? noDot)().visible : undefined,
-            accessibilityLabelFor: (dot: boolean) =>
-              t(dot ? 'nav.pillNewA11y' : 'nav.pillA11y', { label: p.label, index: i + 1, count: pages.length }),
-          }))}
-        />
-      </View>
+        <View style={styles.pills} accessibilityRole={ROLES.row} accessibilityLabel={tabLabel} testID="page-strip-pills">
+          {pills}
+        </View>
+      </Animated.ScrollView>
       {slots.right ? <View style={styles.sideSlot}>{help}</View> : null}
     </View>
   );
@@ -473,20 +429,14 @@ const styles = StyleSheet.create({
   sideSlot: { width: SIDE_SLOT, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   fullBleed: { marginHorizontal: -HEADER_SIDE_PAD },
   rowPad: { paddingHorizontal: ROW_START },
-  trackSpace: { flex: 1, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
+  tabScroll: { flex: 1, height: HEADER_ROW_HEIGHT, marginHorizontal: TRACK_SIDE_GAP },
+  tabScrollContent: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
   pills: { flexDirection: 'row', alignItems: 'center', gap: PILL_GAP },
-  pill: {
-    height: PILL_HEIGHT,
-    paddingHorizontal: 13,
-    borderRadius: 999,
-    borderWidth: 1,
-    justifyContent: 'center',
-  },
+  pill: { height: PILL_HEIGHT, paddingHorizontal: 12, justifyContent: 'center' },
   pillInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  label: { fontSize: 14, lineHeight: 18 },
+  label: { fontSize: 17, lineHeight: 22 },
   flag: { fontSize: 13, lineHeight: 16 },
   dot: { width: 7, height: 7, borderRadius: 4, marginLeft: -2 },
-  dotOnActive: { borderWidth: 1.5, width: 9, height: 9, borderRadius: 5 },
   // The pills' frame: 34 visible plus 5 above and below.
   editFrame: { paddingVertical: PILL_FRAME_PAD },
   // The chip's own box, so with GlassPanel's edge it is the chip's size.
