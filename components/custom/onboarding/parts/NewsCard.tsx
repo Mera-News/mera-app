@@ -16,60 +16,85 @@ import { toastManager } from '@/lib/toast-manager';
 import type { OnboardingCard } from '../flow/deps';
 import Shimmer from './Shimmer';
 
-export function showReadLater(t: (key: 'onboarding.v2.news.readLater') => string): void {
-    toastManager.showInfo(t('onboarding.v2.news.readLater'));
+type FactCard = Extract<OnboardingCard, { kind: 'fact' }>;
+
+export function cardKey(card: OnboardingCard): string {
+    return card.kind === 'headline' ? card.article._id : card.suggestion._id;
 }
 
-export function CompactNewsCard({ card }: { card: OnboardingCard }) {
+function useReadLater() {
     const { t } = useTranslation();
+    return () => toastManager.showInfo(t('onboarding.v2.news.readLater'));
+}
+
+/** World, country, follow and sources: the compact card. */
+export function CompactNewsCard({ card }: { card: Exclude<OnboardingCard, FactCard> }) {
     const colors = useColors();
+    const readLater = useReadLater();
+    const common = { testID: `onboarding-card-${cardKey(card)}`, recyclingKey: cardKey(card), onPress: readLater };
+    if (card.kind === 'headline') {
+        const a = card.article;
+        return (
+            <ArticleCompactCardBase
+                {...common}
+                imageUrl={a.image_url}
+                titleEnglish={a.title_en ?? undefined}
+                titleOriginal={a.title}
+                sourceLanguage={a.original_language_code ?? undefined}
+                pubDate={a.pubDate}
+                languageCode={a.original_language_code}
+                countryCode={a.publicationSource?.country_code}
+                publicationName={a.publicationSource?.publication_name ?? null}
+            />
+        );
+    }
+    const s = card.suggestion;
     return (
         <ArticleCompactCardBase
-            testID={`onboarding-card-${card.articleId}`}
-            imageUrl={card.imageUrl}
-            titleEnglish={card.title}
-            titleOriginal={card.titleOriginal ?? undefined}
-            sourceLanguage={card.languageCode ?? undefined}
-            pubDate={card.pubDate}
-            languageCode={card.languageCode}
-            countryCode={card.countryCode}
-            publicationName={card.publicationName}
-            recyclingKey={card.articleId}
-            dimmed={card.leaving}
-            onPress={() => showReadLater(t)}
+            {...common}
+            imageUrl={s.image_url}
+            titleEnglish={s.title_en}
+            titleOriginal={s.title_original ?? undefined}
+            sourceLanguage={s.language_code ?? undefined}
+            pubDate={s.firstPubDate ?? s.createdAt}
+            languageCode={s.language_code}
+            countryCode={s.country_code}
+            publicationName={s.publication_name}
             // The preferred-source star: it marks the reader's pick and never reorders.
             metaAccessory={card.starred ? <MaterialIcons {...DECORATIVE_ICON_A11Y} name="star" size={14} color={colors.accentMark} /> : undefined}
         />
     );
 }
 
-export function FullNewsCard({ card }: { card: OnboardingCard }) {
+/** A fact's group: the full card, with Mera's note as the Feed shows it once she has read the row. */
+export function FullNewsCard({ card }: { card: FactCard }) {
     const { t } = useTranslation();
-    const why = card.why;
-    const relevance = card.relevance ?? null;
-    let note: React.ReactNode = null;
-    if (why?.state === 'reading' || ((why?.state === 'writing' || why?.state === 'done') && relevance == null)) {
-        note = <Shimmer label={t(why.state === 'reading' ? 'onboarding.v2.news.reading' : 'onboarding.v2.news.writing')} testID="onboarding-why-shimmer" />;
-    } else if (why?.state === 'writing' && relevance != null) {
-        note = <ReasonNote relevance={relevance} reason="" pendingMode="writing" testID="onboarding-why" />;
-    } else if (why?.state === 'done' && relevance != null) {
-        note = <ReasonNote relevance={relevance} reason={why.text ?? ''} testID="onboarding-why" />;
-    }
+    const readLater = useReadLater();
+    const s = card.suggestion;
+    const note =
+        card.why === 'reading' ? (
+            <Shimmer label={t('onboarding.v2.news.reading')} testID="onboarding-why-shimmer" />
+        ) : card.why === 'writing' ? (
+            <ReasonNote relevance={s.relevance} reason="" pendingMode="writing" testID="onboarding-why" />
+        ) : card.why === 'done' ? (
+            <ReasonNote relevance={s.relevance} reason={s.reason} testID="onboarding-why" />
+        ) : null;
     return (
         <ArticleCardBase
-            testID={`onboarding-card-${card.articleId}`}
-            imageUrl={card.imageUrl}
-            titleEnglish={card.title}
-            titleOriginal={card.titleOriginal ?? undefined}
-            sourceLanguage={card.languageCode ?? undefined}
-            pubDate={card.pubDate}
-            languageCode={card.languageCode}
-            publicationName={card.publicationName}
-            countryCode={card.countryCode}
-            recyclingKey={card.articleId}
+            testID={`onboarding-card-${s._id}`}
+            imageUrl={s.image_url}
+            titleEnglish={s.title_en}
+            titleOriginal={s.title_original ?? undefined}
+            sourceLanguage={s.language_code ?? undefined}
+            pubDate={s.firstPubDate ?? s.createdAt}
+            languageCode={s.language_code}
+            publicationName={s.publication_name}
+            countryCode={s.country_code}
+            recyclingKey={s._id}
+            // Discarded under the gate: it fades in place and leaves when the next group comes.
             dimmed={card.leaving}
             flat
-            onPress={() => showReadLater(t)}
+            onPress={readLater}
         >
             {note}
         </ArticleCardBase>

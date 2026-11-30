@@ -11,7 +11,7 @@ import { useColors } from '@/lib/theme/tokens';
 
 import type { OnboardingNewsGroup } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
-import { CompactNewsCard, FullNewsCard } from './NewsCard';
+import { cardKey, CompactNewsCard, FullNewsCard } from './NewsCard';
 import Shimmer from './Shimmer';
 
 export function groupHeading(t: TFunction, group: OnboardingNewsGroup): string {
@@ -52,8 +52,7 @@ export default function NewsArea({ groups, onRetry }: NewsAreaProps) {
         <View style={styles.root} testID="onboarding-news">
             {groups.map((group, i) => {
                 const startsFollowRun = group.kind === 'follow' && groups[i - 1]?.kind !== 'follow';
-                const Card = group.kind === 'fact' ? FullNewsCard : CompactNewsCard;
-                const timedOut = group.cards.some((c) => c.why?.state === 'timedOut');
+                const timedOut = group.cards.some((c) => c.kind === 'fact' && c.why === 'timedOut');
                 return (
                     <View key={group.key} style={styles.group} testID={`onboarding-news-${group.kind}`}>
                         {startsFollowRun ? (
@@ -67,9 +66,13 @@ export default function NewsArea({ groups, onRetry }: NewsAreaProps) {
                         >
                             {groupHeading(t, group)}
                         </Text>
-                        {group.cards.map((card) => (
-                            <Card key={card.articleId} card={card} />
-                        ))}
+                        {group.cards.map((card) =>
+                            card.kind === 'fact' ? (
+                                <FullNewsCard key={cardKey(card)} card={card} />
+                            ) : (
+                                <CompactNewsCard key={cardKey(card)} card={card} />
+                            ),
+                        )}
                         {group.status === 'loading' && group.cards.length === 0 ? (
                             <Shimmer label={t('onboarding.v2.news.reading')} bars={['100%', '80%', '60%']} barHeight={14} />
                         ) : group.status === 'empty' ? (

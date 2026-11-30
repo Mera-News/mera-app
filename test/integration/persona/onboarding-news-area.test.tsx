@@ -1,0 +1,75 @@
+// The onboarding news area: today's Feed cards with no actions, a heading per group, Mera's note on a
+// fact's cards, and a tap that opens nothing.
+import React from 'react';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+
+import type { OnboardingNewsGroup } from '@/components/custom/onboarding/flow/deps';
+import NewsArea from '@/components/custom/onboarding/parts/NewsArea';
+import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
+import { toastManager } from '@/lib/toast-manager';
+import { initI18nEn } from '@/test/helpers';
+
+const row = (id: string, extra: Partial<ForYouSuggestion> = {}) =>
+    ({
+        _id: id,
+        articleId: id,
+        relevance: 0.7,
+        reason: '',
+        title_en: `Headline ${id}`,
+        title_original: null,
+        language_code: 'en',
+        country_code: 'NL',
+        publication_name: 'NOS',
+        image_url: null,
+        firstPubDate: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
+        ...extra,
+    }) as ForYouSuggestion;
+
+const groups: OnboardingNewsGroup[] = [
+    {
+        key: 'fact-1',
+        kind: 'fact',
+        subject: 'I cycle to work',
+        status: 'ready',
+        createdAt: 3,
+        cards: [
+            { kind: 'fact', suggestion: row('f1', { reason: 'You cycle this route every day.' }), why: 'done' },
+            { kind: 'fact', suggestion: row('f2'), why: 'reading' },
+            { kind: 'fact', suggestion: row('f3'), why: 'timedOut' },
+        ],
+    },
+    { key: 'follow-1', kind: 'follow', subject: 'Dutch elections', status: 'empty', createdAt: 2, cards: [] },
+    { key: 'sources', kind: 'sources', status: 'ready', createdAt: 1, cards: [{ kind: 'row', suggestion: row('s1'), starred: true }] },
+    {
+        key: 'world',
+        kind: 'world',
+        status: 'ready',
+        createdAt: 0,
+        cards: [{ kind: 'headline', article: { _id: 'w1', title: 'World headline', pubDate: new Date().toISOString() } as never }],
+    },
+];
+
+beforeAll(initI18nEn);
+afterEach(() => jest.restoreAllMocks());
+
+it('draws each group under its heading, Mera’s note on a fact card, and the faint lines', async () => {
+    await render(<NewsArea groups={groups} onRetry={jest.fn()} />);
+
+    expect(screen.getByText('Headlines for your fact "I cycle to work"')).toBeTruthy();
+    expect(screen.getByText('Headlines for stories you follow')).toBeTruthy();
+    expect(screen.getByText('Dutch elections')).toBeTruthy();
+    expect(screen.getByText('Nothing yet. Mera keeps watching this story for you.')).toBeTruthy();
+    expect(screen.getByText('Top headlines in the world')).toBeTruthy();
+    expect(screen.getByText('Mera is still reading. Reasons will be in your Feed.')).toBeTruthy();
+    expect(screen.getByText("More articles once you're in the app.")).toBeTruthy();
+    expect(screen.getAllByTestId('onboarding-why')).toHaveLength(1);
+    expect(screen.getByTestId('onboarding-card-w1')).toBeTruthy();
+});
+
+it('a tap opens nothing and says the article can be read in the app', async () => {
+    const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
+    await render(<NewsArea groups={groups} onRetry={jest.fn()} />);
+    await fireEvent.press(screen.getByTestId('onboarding-card-s1'));
+    expect(info).toHaveBeenCalledWith("You can read these once you're in the app.");
+});

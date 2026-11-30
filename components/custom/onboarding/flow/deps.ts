@@ -5,7 +5,9 @@
 // shortcut: useOnboardingNews and the model area are typed stubs until use-onboarding-news (A3) and
 // lib/hooks/use-onboarding-ai (B3) land; replace each with a re-export from its real module then.
 
+import type { NewsArticle } from '@/lib/generated/graphql-types';
 import type { Place } from '@/lib/mera-harness';
+import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
 
@@ -22,24 +24,12 @@ export function readOnboardingStep(): Promise<OnboardingStepId | null> {
     return readStoredStep(isOnboardingStepId);
 }
 
-export type WhyState = { state: 'reading' | 'writing' | 'done' | 'timedOut'; text?: string };
-
-export type OnboardingCard = {
-    articleId: string;
-    title: string;
-    titleOriginal: string | null;
-    languageCode: string | null;
-    publicationName: string | null;
-    countryCode: string | null;
-    pubDate: string;
-    url: string | null;
-    imageUrl?: string | null;
-    /** The row's stored relevance, for the full card's chip; null until scored. */
-    relevance?: number | null;
-    starred?: true;
-    why?: WhyState;
-    leaving?: true;
-};
+/** World and country groups show server headlines; follow, sources and fact groups show stored Feed rows. */
+export type OnboardingCard =
+    | { kind: 'headline'; article: NewsArticle }
+    | { kind: 'row'; suggestion: ForYouSuggestion; starred?: boolean }
+    /** The why text is `suggestion.reason`. */
+    | { kind: 'fact'; suggestion: ForYouSuggestion; why: 'reading' | 'writing' | 'done' | 'timedOut'; leaving?: boolean };
 
 export type OnboardingNewsGroup = {
     key: string;
