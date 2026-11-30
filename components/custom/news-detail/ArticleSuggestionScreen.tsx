@@ -160,6 +160,75 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
     const articleUrl = secureUrlOrNull(suggestion.article_url);
     const insecureLink = !!suggestion.article_url && !articleUrl;
     const read = isSuggestionOpened(suggestion, openedIds);
+    // The article's actions sit in the floating top row (owner placement), only with a link to open.
+    const actions = articleUrl ? (
+        <ArticleFeedbackPrompt
+            plate={suggestion.image_url ? 'dark' : 'surface'}
+            // See ArticleDetailScreen — hidden entirely
+            // on a locked free-tier plan (the server
+            // resolvers are behind SubscriptionGuard)
+            // or when the reader has turned fact
+            // checking off, rather than left as a dead
+            // tap. NO LONGER hidden on on-device
+            // processing: that gate existed for the
+            // chat's cloud-only claim picker, and this
+            // tick no longer opens a chat.
+            factCheck={aiAccess !== 'locked' ? {
+                onStart: () => handleStartFactCheck(),
+                // See ArticleDetailScreen — 'stalled'
+                // reads as 'pending' on the tick; the
+                // panel is where it gets its own copy.
+                state: factCheckPhase === 'terminal'
+                    ? 'done'
+                    : factCheckPhase === 'processing' || factCheckPhase === 'stalled'
+                        ? 'pending'
+                        : 'none',
+            } : undefined}
+            articleId={suggestion.articleId}
+            suggestionId={suggestion._id}
+            title={suggestion.title_en ?? ''}
+            // No feedback context is passed any more:
+            // the prompt resolves the LOCAL
+            // article_suggestions row itself (by
+            // articleId), which carries strictly more
+            // than this screen could hand it — category,
+            // event type, cluster size and place.
+            publicationName={suggestion.publication_name ?? null}
+            save={{ saved: isSaved, onToggle: handleToggleSave }}
+            archiveItem={archiveItem}
+            track={{
+                origin: 'suggestion',
+                surface: 'detail',
+                articleId: suggestion.articleId,
+                suggestionId: suggestion._id,
+                title: suggestion.title_en ?? '',
+                // REQUIRED: without it the tracked-story
+                // seed snapshot falls back to "now", so
+                // the timeline's first row showed the
+                // TRACK moment ("4m ago") under the same
+                // clock chip every other row uses for
+                // publication age — and pinned a 13h-old
+                // article above a 1h-old one.
+                pubDate: suggestion.firstPubDate ?? suggestion.createdAt,
+                publicationName: suggestion.publication_name,
+                countryCode: suggestion.country_code,
+                languageCode: suggestion.language_code,
+                stableClusterId: suggestion.clusters?.find(
+                    (c) => c.stableClusterId,
+                )?.stableClusterId ?? undefined,
+                matchedTopics: suggestion.matchedTopics,
+            }}
+            share={{
+                url: articleUrl,
+                titleEnglish: suggestion.title_en,
+                titleOriginal: suggestion.title_original,
+                sourceLanguage: suggestion.language_code,
+                displayedTitle: titleDisplay?.text ?? null,
+                displayedLanguage: titleDisplay?.language ?? null,
+            }}
+        />
+    ) : undefined;
+
     // Keyed on the ARTICLE id. `startedByReader` shows the working state at
     // once for a check the reader just asked for (no progress delay, and no
     // toast: the panel is right under the tick).
@@ -188,11 +257,16 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
                 battery glyphs stay readable over a light photo. No dark band
                 at ANY scroll position (owner: "earlier in detail page i never
                 saw this dark header. even when scrolled up."): content scrolls
-                freely under the status area. zIndex 5, below the back button
-                (20), which floats on its own dark circle. */}
+                freely under the status area. zIndex 5, below the top row
+                (20), whose circles float on their own plates. */}
             <StatusBarScrim overHero />
 
-            <DetailTopBar onBack={onBack} backIcon={backIcon} />
+            <DetailTopBar
+                onBack={onBack}
+                backIcon={backIcon}
+                actions={actions}
+                plate={suggestion.image_url ? 'dark' : 'surface'}
+            />
 
             {/* Content */}
             <ArticleSuggestionContainer
@@ -217,74 +291,9 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
                         {/* Read Article CTA */}
                         {articleUrl ? (
                             <VStack space="md">
-                                <ArticleFeedbackPrompt
-                                    // See ArticleDetailScreen — hidden entirely
-                                    // on a locked free-tier plan (the server
-                                    // resolvers are behind SubscriptionGuard)
-                                    // or when the reader has turned fact
-                                    // checking off, rather than left as a dead
-                                    // tap. NO LONGER hidden on on-device
-                                    // processing: that gate existed for the
-                                    // chat's cloud-only claim picker, and this
-                                    // tick no longer opens a chat.
-                                    factCheck={aiAccess !== 'locked' ? {
-                                        onStart: () => handleStartFactCheck(),
-                                        // See ArticleDetailScreen — 'stalled'
-                                        // reads as 'pending' on the tick; the
-                                        // panel is where it gets its own copy.
-                                        state: factCheckPhase === 'terminal'
-                                            ? 'done'
-                                            : factCheckPhase === 'processing' || factCheckPhase === 'stalled'
-                                                ? 'pending'
-                                                : 'none',
-                                    } : undefined}
-                                    articleId={suggestion.articleId}
-                                    suggestionId={suggestion._id}
-                                    title={suggestion.title_en ?? ''}
-                                    // No feedback context is passed any more:
-                                    // the prompt resolves the LOCAL
-                                    // article_suggestions row itself (by
-                                    // articleId), which carries strictly more
-                                    // than this screen could hand it — category,
-                                    // event type, cluster size and place.
-                                    publicationName={suggestion.publication_name ?? null}
-                                    save={{ saved: isSaved, onToggle: handleToggleSave }}
-                                    archiveItem={archiveItem}
-                                    track={{
-                                        origin: 'suggestion',
-                                        surface: 'detail',
-                                        articleId: suggestion.articleId,
-                                        suggestionId: suggestion._id,
-                                        title: suggestion.title_en ?? '',
-                                        // REQUIRED: without it the tracked-story
-                                        // seed snapshot falls back to "now", so
-                                        // the timeline's first row showed the
-                                        // TRACK moment ("4m ago") under the same
-                                        // clock chip every other row uses for
-                                        // publication age — and pinned a 13h-old
-                                        // article above a 1h-old one.
-                                        pubDate: suggestion.firstPubDate ?? suggestion.createdAt,
-                                        publicationName: suggestion.publication_name,
-                                        countryCode: suggestion.country_code,
-                                        languageCode: suggestion.language_code,
-                                        stableClusterId: suggestion.clusters?.find(
-                                            (c) => c.stableClusterId,
-                                        )?.stableClusterId ?? undefined,
-                                        matchedTopics: suggestion.matchedTopics,
-                                    }}
-                                    share={{
-                                        url: articleUrl,
-                                        titleEnglish: suggestion.title_en,
-                                        titleOriginal: suggestion.title_original,
-                                        sourceLanguage: suggestion.language_code,
-                                        displayedTitle: titleDisplay?.text ?? null,
-                                        displayedLanguage: titleDisplay?.language ?? null,
-                                    }}
-                                />
-                                {/* F33: the fact check sits DIRECTLY under the action
-                                    row whose tick starts it, so its "Searching" line
-                                    and its result land where the reader asked, not
-                                    at the very end of the footer below the fold. */}
+                                {/* F33: the fact check leads the footer, so its
+                                    "Searching" line and its result land near the top,
+                                    not at the very end below the fold. */}
                                 {factCheckPanel}
                                 <ReadTranslateActions
                                     articleUrl={articleUrl}

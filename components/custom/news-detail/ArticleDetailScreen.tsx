@@ -304,6 +304,78 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
     const articleUrl = secureUrlOrNull(rawArticleUrl);
     const insecureLink = !!rawArticleUrl && !articleUrl;
     const read = isOpenedId(article._id, stableClusterId, openedIds);
+    // The article's actions sit in the floating top row (owner placement), only with a link to open.
+    const actions = articleUrl ? (
+        <ArticleFeedbackPrompt
+            plate={article.image_url ? 'dark' : 'surface'}
+            // Hidden entirely on a locked free-tier plan
+            // (the server resolvers are behind
+            // SubscriptionGuard) or when the reader has
+            // turned fact checking off.
+            // `requestArticleFactCheck` no-ops in both
+            // cases too (belt-and-suspenders, see that
+            // file), but a tick that visibly does
+            // nothing is worse than no tick at all.
+            //
+            // NO LONGER hidden on on-device processing:
+            // that gate existed because the CHAT's
+            // claim picker is cloud-only, and the tick
+            // no longer opens a chat — it asks the
+            // server, which needs no cloud chat.
+            factCheck={aiAccess !== 'locked' ? {
+                onStart: () => handleStartFactCheck(),
+                // 'stalled' reads as 'pending' here too —
+                // the tick only has a single/double
+                // vocabulary (asked-or-unasked vs
+                // answered), and a poll that gave up is
+                // still "asked, no answer yet" from the
+                // tick's point of view. The PANEL is
+                // where 'stalled' gets its own honest copy.
+                state: factCheckPhase === 'terminal'
+                    ? 'done'
+                    : factCheckPhase === 'processing' || factCheckPhase === 'stalled'
+                        ? 'pending'
+                        : 'none',
+            } : undefined}
+            articleId={article._id ?? articleId}
+            title={article.title_en_internal_only ?? article.title ?? ''}
+            // REQUIRED: this screen also serves articles
+            // with NO local article_suggestions row
+            // (Explore, a tracked story, a shared link).
+            // Without it those verdicts persist an empty
+            // context and the feedback tree has no
+            // publication / category / event / place to
+            // act on — the gap this wave closed.
+            article={article}
+            publicationName={article.publicationSource?.publication_name ?? null}
+            save={{ saved: isSaved, onToggle: handleToggleSave }}
+            archiveItem={archiveItem}
+            track={{
+                origin: 'article',
+                surface: 'detail',
+                articleId: article._id ?? articleId,
+                title: article.title_en_internal_only ?? article.title ?? '',
+                // See ArticleSuggestionScreen — omitting
+                // this makes the timeline's seed row show
+                // the track moment instead of the
+                // article's publication age.
+                pubDate: article.pubDate ?? null,
+                publicationName: article.publicationSource?.publication_name,
+                countryCode: article.publicationSource?.country_code,
+                languageCode: article.original_language_code,
+                stableClusterId,
+            }}
+            share={{
+                url: articleUrl,
+                titleEnglish: article.title_en_internal_only ?? article.title,
+                titleOriginal: article.title,
+                sourceLanguage: article.original_language_code,
+                displayedTitle: titleDisplay?.text ?? null,
+                displayedLanguage: titleDisplay?.language ?? null,
+            }}
+        />
+    ) : undefined;
+
     // Keyed on the ARTICLE id. `startedByReader` shows the working state at
     // once for a check the reader just asked for (no progress delay, and no
     // toast: the panel is right under the tick).
@@ -332,11 +404,16 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
                 battery glyphs stay readable over a light photo. No dark band
                 at ANY scroll position (owner: "earlier in detail page i never
                 saw this dark header. even when scrolled up."): content scrolls
-                freely under the status area. zIndex 5, below the back button
-                (20), which floats on its own dark circle. */}
+                freely under the status area. zIndex 5, below the top row
+                (20), whose circles float on their own plates. */}
             <StatusBarScrim overHero />
 
-            <DetailTopBar onBack={onBack} backIcon={backIcon} />
+            <DetailTopBar
+                onBack={onBack}
+                backIcon={backIcon}
+                actions={actions}
+                plate={article.image_url ? 'dark' : 'surface'}
+            />
 
             <ArticleSuggestionContainer
                 article={article}
@@ -380,77 +457,9 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
                     <>
                         {articleUrl ? (
                             <VStack space="md">
-                                <ArticleFeedbackPrompt
-                                    // Hidden entirely on a locked free-tier plan
-                                    // (the server resolvers are behind
-                                    // SubscriptionGuard) or when the reader has
-                                    // turned fact checking off.
-                                    // `requestArticleFactCheck` no-ops in both
-                                    // cases too (belt-and-suspenders, see that
-                                    // file), but a tick that visibly does
-                                    // nothing is worse than no tick at all.
-                                    //
-                                    // NO LONGER hidden on on-device processing:
-                                    // that gate existed because the CHAT's
-                                    // claim picker is cloud-only, and the tick
-                                    // no longer opens a chat — it asks the
-                                    // server, which needs no cloud chat.
-                                    factCheck={aiAccess !== 'locked' ? {
-                                        onStart: () => handleStartFactCheck(),
-                                        // 'stalled' reads as 'pending' here too —
-                                        // the tick only has a single/double
-                                        // vocabulary (asked-or-unasked vs
-                                        // answered), and a poll that gave up is
-                                        // still "asked, no answer yet" from the
-                                        // tick's point of view. The PANEL is
-                                        // where 'stalled' gets its own honest copy.
-                                        state: factCheckPhase === 'terminal'
-                                            ? 'done'
-                                            : factCheckPhase === 'processing' || factCheckPhase === 'stalled'
-                                                ? 'pending'
-                                                : 'none',
-                                    } : undefined}
-                                    articleId={article._id ?? articleId}
-                                    title={article.title_en_internal_only ?? article.title ?? ''}
-                                    // REQUIRED: this screen also serves articles
-                                    // with NO local article_suggestions row
-                                    // (Explore, a tracked story, a shared link).
-                                    // Without it those verdicts persist an empty
-                                    // context and the feedback tree has no
-                                    // publication / category / event / place to
-                                    // act on — the gap this wave closed.
-                                    article={article}
-                                    publicationName={article.publicationSource?.publication_name ?? null}
-                                    save={{ saved: isSaved, onToggle: handleToggleSave }}
-                                    archiveItem={archiveItem}
-                                    track={{
-                                        origin: 'article',
-                                        surface: 'detail',
-                                        articleId: article._id ?? articleId,
-                                        title: article.title_en_internal_only ?? article.title ?? '',
-                                        // See ArticleSuggestionScreen — omitting
-                                        // this makes the timeline's seed row show
-                                        // the track moment instead of the
-                                        // article's publication age.
-                                        pubDate: article.pubDate ?? null,
-                                        publicationName: article.publicationSource?.publication_name,
-                                        countryCode: article.publicationSource?.country_code,
-                                        languageCode: article.original_language_code,
-                                        stableClusterId,
-                                    }}
-                                    share={{
-                                        url: articleUrl,
-                                        titleEnglish: article.title_en_internal_only ?? article.title,
-                                        titleOriginal: article.title,
-                                        sourceLanguage: article.original_language_code,
-                                        displayedTitle: titleDisplay?.text ?? null,
-                                        displayedLanguage: titleDisplay?.language ?? null,
-                                    }}
-                                />
-                                {/* F33: the fact check sits DIRECTLY under the action
-                                    row whose tick starts it, so its "Searching" line
-                                    and its result land where the reader asked, not
-                                    at the very end of the footer below the fold. */}
+                                {/* F33: the fact check leads the footer, so its
+                                    "Searching" line and its result land near the top,
+                                    not at the very end below the fold. */}
                                 {factCheckPanel}
                                 <ReadTranslateActions
                                     articleUrl={articleUrl}

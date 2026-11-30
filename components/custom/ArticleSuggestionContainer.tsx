@@ -15,8 +15,6 @@ import {
     DETAIL_BACK_SIZE,
     DETAIL_BACK_TOP_OFFSET,
 } from '@/components/custom/news-detail/detail-top-bar-metrics';
-import { GlassPanel } from '@/components/custom/GlassSurface';
-import MeraLogo from '@/components/custom/MeraLogo';
 import SmoothScrollView, { SmoothScrollViewRef } from '@/components/custom/SmoothScrollView';
 import TranslatableDynamic, { type TranslatableDisplayState } from '@/components/custom/TranslatableDynamic';
 import { Appear } from '@/components/ui/appear';
@@ -83,9 +81,8 @@ type ArticleSuggestionContainerProps = SuggestionProps | ArticleProps;
 
 const SCREEN_HEADER_HEIGHT = 240;
 
-// Geometry of the detail screens' floating back button. Both ArticleDetailScreen
-// and ArticleSuggestionScreen render it at `top: insets.top + 8` with `p-3`
-// (12px) padding around a 24px icon ⇒ ~48px tall. With a hero image the parallax
+// Geometry of the detail screens' floating top row (DetailTopBar): 44pt circles
+// at `top: insets.top + 8`. With a hero image the parallax
 // header sits under the button and the meta row clears it naturally; with NO
 // image the meta row would otherwise start right under the button and collide
 // with it. Push the content down by the button's own footprint + a comfortable
@@ -95,7 +92,7 @@ const BACK_BUTTON_SIZE = DETAIL_BACK_SIZE;
 const NO_IMAGE_BREATHING_ROOM = 16;
 
 const NO_IMAGE_META_CLEARANCE =
-    BACK_BUTTON_TOP_OFFSET + BACK_BUTTON_SIZE + NO_IMAGE_BREATHING_ROOM; // 72
+    BACK_BUTTON_TOP_OFFSET + BACK_BUTTON_SIZE + NO_IMAGE_BREATHING_ROOM; // 68
 
 const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> = (props) => {
     const {

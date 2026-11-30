@@ -5,7 +5,7 @@
 // CardActionBar directly rather than growing a fourth copy.
 import type { ArchiveMenuItem } from '@/components/custom/cards/use-archive-menu-item';
 import { Box } from '@/components/ui/box';
-import CardActionBar from '@/components/custom/cards/CardActionBar';
+import CardActionBar, { type ActionPlate } from '@/components/custom/cards/CardActionBar';
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
 import type { FeedbackSubject } from '@/components/custom/cards/feedback-subject';
 
@@ -61,11 +61,13 @@ interface ArticleFeedbackPromptProps {
     };
     /** The publisher's name, for the ••• menu's "Fewer from <source>". */
     publicationName?: string | null;
+    /** The detail screens' top row draws the actions as circles on this plate (DetailTopBar). */
+    plate?: ActionPlate;
 }
 
 /**
- * Prominent feedback widget rendered directly under the reason box on the
- * article detail screens. The row is `CardActionBar` — the SAME borderless,
+ * The article detail screens' actions (feedback, save, share, •••), drawn in
+ * their floating top row (`DetailTopBar` `actions`, owner placement). The row is `CardActionBar` — the SAME borderless,
  * backgroundless row the feed cards use. It was a bespoke row of 48pt round,
  * primary-orange-outlined buttons until the user asked for card parity; see
  * CardActionBar's header for the icon's colours.
@@ -98,6 +100,7 @@ export const ArticleFeedbackPrompt: React.FC<ArticleFeedbackPromptProps> = ({
     share,
     factCheck,
     publicationName,
+    plate,
 }) => {
     const [verdict, setVerdict] = useState<Verdict | null>(null);
     // Follow lives in the ••• menu, which owns its state and dialogs. `track`
@@ -244,6 +247,7 @@ export const ArticleFeedbackPrompt: React.FC<ArticleFeedbackPromptProps> = ({
                 factCheckState={factCheck?.state}
                 onOverflow={menu.open}
                 horizontalPadding={0}
+                plate={plate}
             />
         </Box>
     );

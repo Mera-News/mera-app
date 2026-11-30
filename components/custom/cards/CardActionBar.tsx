@@ -47,7 +47,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
 import { hapticLight } from '@/lib/haptics';
 import { SPRING } from '@/lib/motion';
-import { useColors } from '@/lib/theme/tokens';
+import { COLORS, tint, useColors, type ThemeColors } from '@/lib/theme/tokens';
 import { useTranslation } from 'react-i18next';
 import UnsaveBubble, { type BubbleAnchor } from './UnsaveBubble';
 import type { ArchiveMenuItem } from './use-archive-menu-item';
@@ -72,6 +72,19 @@ const Pop: React.FC<{ on: boolean; children: React.ReactNode }> = ({ on, childre
 };
 const ICON_SIZE = 27;
 const STROKE = 1.8;
+
+/** A floating row's circles (the article page's top row): over a hero, the dark base at 70% with light
+ *  icons in both themes, so they read over any photo; with no hero, the surface with ink icons. */
+export type ActionPlate = 'dark' | 'surface';
+export const PLATE_SIZE = 44;
+const PLATE_ICON_SIZE = 22;
+const PLATE_GAP = 8;
+
+export function plateColors(plate: ActionPlate, colors: ThemeColors): { fill: string; icon: string } {
+  return plate === 'dark'
+    ? { fill: tint(COLORS.dark.base, 0.7), icon: COLORS.dark.ink }
+    : { fill: colors.surface, icon: colors.ink };
+}
 
 interface CardActionBarProps {
   verdict: Verdict | null;
@@ -124,6 +137,8 @@ interface CardActionBarProps {
    *  Check for fact checks live in the menu instead of inline. Absent: the row
    *  renders exactly as before, for any host not yet on the menu. */
   onOverflow?: () => void;
+  /** Draws each action as a 44pt circle on this plate, in a left-packed row with no padding. */
+  plate?: ActionPlate;
 }
 
 const CardActionBar: React.FC<CardActionBarProps> = ({
@@ -140,16 +155,23 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
   factCheckState = 'none',
   horizontalPadding = 16,
   onOverflow,
+  plate,
 }) => {
   const { t } = useTranslation();
   const colors = useColors();
+  const plated = plate ? plateColors(plate, colors) : null;
   /** Resting icon ink. */
-  const WHITE = colors.ink3;
-  /** Feedback given, Save, Follow: the picked state is full ink (a filled glyph where it has one). */
-  const SAVE_ACCENT = colors.accentText;
+  const WHITE = plated?.icon ?? colors.ink3;
+  /** Save, Follow: the picked state is full ink (a filled glyph where it has one). */
+  const SAVE_ACCENT = plated?.icon ?? colors.accentText;
+  /** Feedback given: crimson, as a mark on the glyph, never text. */
+  const GIVEN = colors.accentMark;
   /** Disabled ink for a control that has already done its job. */
   const MUTED = colors.ink3;
-  const iconSize = ICON_SIZE;
+  const iconSize = plated ? PLATE_ICON_SIZE : ICON_SIZE;
+  const FRAME_STYLE = plated
+    ? ({ width: PLATE_SIZE, height: PLATE_SIZE, borderRadius: PLATE_SIZE / 2, alignItems: 'center', justifyContent: 'center', backgroundColor: plated.fill } as const)
+    : FRAME;
   const answered = verdict === 'dislike';
   const feedbackLabel = t(answered ? 'feedbackTree.menu.iconGiven' : 'feedbackTree.menu.iconLabel');
 
@@ -170,17 +192,21 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
     <>
     <HStack
       className="items-center"
-      style={{
-        paddingHorizontal: horizontalPadding,
-        paddingVertical: 12,
-        justifyContent: 'space-evenly',
-      }}
+      style={
+        plated
+          ? { gap: PLATE_GAP }
+          : {
+              paddingHorizontal: horizontalPadding,
+              paddingVertical: 12,
+              justifyContent: 'space-evenly',
+            }
+      }
     >
       {onOverflow ? null : (
         <Pressable
           testID="card-action-mera"
           onPress={onAskMera}
-          style={FRAME}
+          style={FRAME_STYLE}
           accessibilityRole="button"
           accessibilityLabel={t('swipeFeed.askMera')}
         >
@@ -193,13 +219,13 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
         onPress={onFeedback}
         // Android has no hover: a long press names the icon, like the system's tooltip.
         onLongPress={Platform.OS === 'android' ? () => ToastAndroid.show(feedbackLabel, ToastAndroid.SHORT) : undefined}
-        style={FRAME}
+        style={FRAME_STYLE}
         accessibilityRole="button"
         accessibilityState={{ selected: answered }}
         accessibilityLabel={feedbackLabel}
       >
         <Pop on={answered}>
-          <MessageSquareWarning size={iconSize} strokeWidth={STROKE} color={answered ? SAVE_ACCENT : WHITE} />
+          <MessageSquareWarning size={iconSize} strokeWidth={STROKE} color={answered ? GIVEN : WHITE} />
         </Pop>
       </Pressable>
 
@@ -207,7 +233,7 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
         <Pressable
           testID="card-action-save"
           onPress={tapBookmark}
-          style={FRAME}
+          style={FRAME_STYLE}
           accessibilityRole="button"
           accessibilityState={{ selected: saved, expanded: bubbleItem ? anchor !== null : undefined }}
           accessibilityLabel={t(
@@ -234,7 +260,7 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
         <Pressable
           testID="card-action-track"
           onPress={onTrack}
-          style={FRAME}
+          style={FRAME_STYLE}
           accessibilityRole="button"
           accessibilityState={{ selected: tracked }}
           accessibilityLabel={t(tracked ? 'trackedStories.untrackAction' : 'trackedStories.trackAction')}
@@ -265,7 +291,7 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
           // their request landed.
           onPress={factCheckState === 'done' ? undefined : onFactCheck}
           disabled={factCheckState === 'done'}
-          style={FRAME}
+          style={FRAME_STYLE}
           accessibilityRole="button"
           accessibilityState={{
             selected: factCheckState !== 'none',
@@ -304,7 +330,7 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
         <Pressable
           testID="card-action-share"
           onPress={onShare}
-          style={FRAME}
+          style={FRAME_STYLE}
           accessibilityRole="button"
           accessibilityLabel={t('articleDetail.share')}
         >
@@ -323,7 +349,7 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
         <Pressable
           testID="card-action-more"
           onPress={onOverflow}
-          style={FRAME}
+          style={FRAME_STYLE}
           accessibilityRole="button"
           accessibilityLabel={t('articleMenu.openA11y')}
         >
