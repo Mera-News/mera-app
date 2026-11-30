@@ -1,0 +1,156 @@
+// The onboarding news area, derived: one group per saved answer, from data the app already holds.
+// Pure (no React, no I/O): the hook feeds it headline pages, the feed's stored rows and the answers,
+// and re-runs it as they change. Nothing here is stored, so a resume rebuilds the same groups.
+//
+// Groups come newest answer first, world last, at most 5 cards each (PLAN decisions 1 and 8).
+import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
+import type { NewsArticle } from '@/lib/generated/graphql-types';
+import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
+
+export const GROUP_CARD_CAP = 5;
+/** After this long on screen with no note, the shimmer stops and the headline shows alone. */
+export const WHY_TIMEOUT_MS = 20_000;
+/** A fact's news is the feed's own window. */
+const FACT_WINDOW_MS = 48 * 60 * 60 * 1000;
+/** Mirrors `REASON_RELEVANCE_THRESHOLD`: under it a read row is discarded and gets no note. */
+const GATE = 0.4;
+
+export type WhyState = 'reading' | 'writing' | 'done' | 'timedOut';
+
+export type OnboardingCard =
+    | { kind: 'headline'; key: string; article: NewsArticle }
+    | { kind: 'row'; key: string; suggestion: ForYouSuggestion; starred?: true }
+    | { kind: 'fact'; key: string; suggestion: ForYouSuggestion; why: WhyState; leaving?: true };
+
+export type OnboardingGroupKind = 'world' | 'country' | 'follow' | 'fact' | 'sources';
+export type OnboardingGroupStatus = 'loading' | 'ready' | 'empty' | 'offline' | 'error';
+
+export type OnboardingNewsGroup = {
+    key: string;
+    kind: OnboardingGroupKind;
+    subject?: string;
+    status: OnboardingGroupStatus;
+    cards: OnboardingCard[];
+    createdAt: number;
+};
+
+export type HeadlinePage = { status: OnboardingGroupStatus; articles: readonly NewsArticle[] };
+
+/** Group key -> card key -> epoch ms the card was first shown. */
+export type ShownLedger = Readonly<Record<string, Readonly<Record<string, number>>>>;
+
+export type NewsGroupInput = {
+    world: HeadlinePage;
+    /** Null until the country step is answered. */
+    country: (HeadlinePage & { createdAt: number; subject?: string }) | null;
+    suggestions: readonly ForYouSuggestion[];
+    facts: readonly { id: string; statement: string; createdAt: number }[];
+    /** Active followed stories; `topicId` null for a legacy story that has only member ids. */
+    stories: readonly { id: string; label: string; topicId: string | null; memberIds: readonly string[]; createdAt: number }[];
+    /** Every source name of the preferred publications (`preferredSourceGroups(...).flatMap((g) => g.names)`). */
+    preferredNames: readonly string[];
+    now: number;
+    shown: ShownLedger;
+};
+
+const isTerminal = (s: ForYouSuggestion) => s.status === 'excluded' || s.status === 'already_read';
+const publishedMs = (s: ForYouSuggestion) => Date.parse(s.firstPubDate || s.createdAt) || 0;
+const newestFirst = (a: ForYouSuggestion, b: ForYouSuggestion) => publishedMs(b) - publishedMs(a);
+const hasNote = (s: ForYouSuggestion) => s.status === 'complete' && s.reason.trim() !== '';
+/** Read, under the gate, no note: it leaves the group. */
+const isDiscarded = (s: ForYouSuggestion) =>
+    (s.status === 'complete' || s.status === 'reason_skipped') && s.relevance < GATE && !hasNote(s);
+
+function headlineGroup(
+    key: 'world' | 'country',
+    page: HeadlinePage,
+    createdAt: number,
+    subject?: string,
+): OnboardingNewsGroup {
+    const cards = page.articles.slice(0, GROUP_CARD_CAP).map((article): OnboardingCard => ({ kind: 'headline', key: `headline:${article._id}`, article }));
+    const status = page.status === 'ready' && cards.length === 0 ? 'empty' : page.status;
+    return { key, kind: key, status, cards, createdAt, ...(subject ? { subject } : {}) };
+}
+
+function followGroup(story: NewsGroupInput['stories'][number], rows: readonly ForYouSuggestion[]): OnboardingNewsGroup {
+    const members = new Set(story.memberIds);
+    const cards = rows
+        .filter((s) => !isTerminal(s))
+        .filter((s) =>
+            story.topicId != null ? s.matchedTopics.some((m) => m.topicId === story.topicId) : members.has(s.articleId),
+        )
+        .sort(newestFirst)
+        .slice(0, GROUP_CARD_CAP)
+        .map((suggestion): OnboardingCard => ({ kind: 'row', key: `row:${suggestion._id}`, suggestion }));
+    return {
+        key: `follow:${story.id}`,
+        kind: 'follow',
+        subject: story.label,
+        status: cards.length ? 'ready' : 'empty',
+        cards,
+        createdAt: story.createdAt,
+    };
+}
+
+function whyOf(s: ForYouSuggestion, shownAt: number | undefined, now: number): WhyState {
+    if (hasNote(s)) return 'done';
+    if (shownAt !== undefined && now - shownAt >= WHY_TIMEOUT_MS) return 'timedOut';
+    return s.status === 'unscored' ? 'reading' : 'writing';
+}
+
+function factGroup(
+    fact: NewsGroupInput['facts'][number],
+    rows: readonly ForYouSuggestion[],
+    shown: Readonly<Record<string, number>>,
+    now: number,
+): OnboardingNewsGroup {
+    const key = `fact:${fact.id}`;
+    const mine = rows.filter(
+        (s) => !isTerminal(s) && (s.factIds ?? []).includes(fact.id) && now - publishedMs(s) <= FACT_WINDOW_MS,
+    );
+    // noted by relevance, then rows still being read or written, newest first; discarded ones that are
+    // already on screen go last and fade out, the rest never appear.
+    const noted = mine.filter(hasNote).sort((a, b) => b.relevance - a.relevance);
+    const discarded = mine.filter(isDiscarded);
+    const pending = mine.filter((s) => !hasNote(s) && !isDiscarded(s));
+    const byStatus = (status: string) => pending.filter((s) => (status === 'unscored') === (s.status === 'unscored')).sort(newestFirst);
+    const live = [...noted, ...byStatus('writing'), ...byStatus('unscored')].slice(0, GROUP_CARD_CAP);
+    const leaving = discarded.filter((s) => shown[`fact:${s._id}`] !== undefined).sort(newestFirst);
+    const toCard = (s: ForYouSuggestion, gone?: true): OnboardingCard => ({
+        kind: 'fact',
+        key: `fact:${s._id}`,
+        suggestion: s,
+        why: whyOf(s, shown[`fact:${s._id}`], now),
+        ...(gone ? { leaving: gone } : {}),
+    });
+    const cards = [...live.map((s) => toCard(s)), ...leaving.map((s) => toCard(s, true))];
+    // No rows at all: the news may not have arrived yet. Rows that were all discarded: nothing for this fact.
+    const status = live.length ? 'ready' : mine.length ? 'empty' : 'loading';
+    return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
+}
+
+function sourcesGroup(input: NewsGroupInput): OnboardingNewsGroup | null {
+    const names = new Set(input.preferredNames.map(normalizePrefName).filter(Boolean));
+    if (!names.size) return null;
+    const cards = input.suggestions
+        .filter((s) => !isTerminal(s) && s.publication_name != null && names.has(normalizePrefName(s.publication_name)))
+        .filter((s) => s.matchedTopics.some((m) => m.topicId != null))
+        .sort(newestFirst)
+        .slice(0, GROUP_CARD_CAP)
+        .map((suggestion): OnboardingCard => ({ kind: 'row', key: `row:${suggestion._id}`, suggestion, starred: true }));
+    // The last answer given, so it sorts first.
+    return { key: 'sources', kind: 'sources', status: cards.length ? 'ready' : 'empty', cards, createdAt: input.now };
+}
+
+export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNewsGroup[] {
+    const groups: OnboardingNewsGroup[] = [
+        ...input.stories.map((s) => followGroup(s, input.suggestions)),
+        ...input.facts.map((f) => factGroup(f, input.suggestions, input.shown[`fact:${f.id}`] ?? {}, input.now)),
+    ];
+    const sources = sourcesGroup(input);
+    if (sources) groups.push(sources);
+    if (input.country) groups.push(headlineGroup('country', input.country, input.country.createdAt, input.country.subject));
+    groups.sort((a, b) => b.createdAt - a.createdAt);
+    groups.push(headlineGroup('world', input.world, 0));
+    return groups;
+}
