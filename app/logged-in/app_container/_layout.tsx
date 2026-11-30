@@ -20,9 +20,10 @@ import { useTranslation } from 'react-i18next';
 //   - feed-sync-task.ts   — syncs the feed on a 60-second cadence + foreground
 //   - inference-recover-task.ts — calls recoverCycle on foreground
 
-// The house accent from the theme tokens is the NativeTabs `tintColor` (and
-// the dot's fill); everything else (blur/liquid-glass on iOS 26, Material on
-// Android) is left to the native appearance, no custom tabBarStyle.
+// Colours from the theme tokens: the open tab in ink, the others in ink3, the
+// dot in the crimson signal (accentMark). Everything else (liquid glass on
+// iOS 26, Material on Android) is left to the native appearance, no custom
+// tabBarStyle.
 
 const { Badge, Icon, Label, VectorIcon } = NativeTabs.Trigger;
 
@@ -73,12 +74,12 @@ export default function AppLayout() {
                     visible caption. `hidden` on NativeTabsTriggerLabelProps is the
                     supported cross-platform mechanism (iOS + Android). */}
                 <NativeTabs
-                    // Outline glyphs in ink, the picked one in the accent's mark
-                    // tone (the boards' tab bar). The selected PILL's tint is the
-                    // system's on iOS 26 (no prop reaches it; native list).
-                    tintColor={colors.accentMark}
-                    iconColor={{ default: colors.ink, selected: colors.accentMark }}
-                    badgeBackgroundColor={colors.accent}
+                    // Outline glyphs in ink3, the picked one in ink (the boards'
+                    // tab bar). The selected PILL's tint is the system's on
+                    // iOS 26 (no prop reaches it; native list).
+                    tintColor={colors.ink}
+                    iconColor={{ default: colors.ink3, selected: colors.ink }}
+                    badgeBackgroundColor={colors.accentMark}
                     minimizeBehavior="onScrollDown"
                     // iOS: under the open chat the bar still took presses meant
                     // for the composer's Send and Stop, which sit over it.
