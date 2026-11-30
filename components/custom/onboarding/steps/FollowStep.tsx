@@ -1,6 +1,6 @@
 // Step 2, follow: "I want to follow ___" with a rotating hint. Typing shows Mera's completions as a
-// multi-select list (the typed row first); each tap follows or unfollows a story and puts or takes
-// its chip under the sentence. Three follows light the top bar's Next (the flow owns it). Mera's line
+// multi-select list (the typed row first); each tap follows or unfollows a story, which shows as its
+// own group in the news area (no chips, owner; that group's × also stops it). Three follows light the top bar's Next (the flow owns it). Mera's line
 // hides while typing. A follow is the reader's own text: no AI reads the story.
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -22,7 +22,6 @@ import {
 import type { StepProps } from '../flow/step-props';
 import { useRotatingHint } from '../flow/use-rotating-hint';
 import BlankSentence from '../parts/BlankSentence';
-import ChipField, { type ChipItem } from '../parts/ChipField';
 import MeraLine from '../parts/MeraLine';
 import SuggestionList from '../parts/SuggestionList';
 
@@ -72,7 +71,6 @@ export default function FollowStep({ counts, news }: StepProps) {
         return story ? unfollow(story) : run(() => followOnboardingStory({ label: s.label, searchText: s.search }));
     };
 
-    const chips: ChipItem[] = stored.map((p) => ({ key: p.id, label: p.label }));
     return (
         <View style={styles.root} testID="onboarding-follow">
             <MeraLine text={t('onboarding.v2.follow.mera')} show={!typed} working={news.anyLoading} />
@@ -85,15 +83,6 @@ export default function FollowStep({ counts, news }: StepProps) {
                 returnKeyType="done"
                 onSubmitEditing={() => rows[0] && void toggle(rows[0])}
                 testID="onboarding-follow-field"
-            />
-            <ChipField
-                items={chips}
-                onRemove={(chip) => {
-                    const story = stored.find((p) => p.id === chip.key);
-                    if (story) void unfollow(story);
-                }}
-                removeLabel={(chip) => t('onboarding.v2.follow.remove', { label: chip.label })}
-                testID="onboarding-follow-chips"
             />
             {rows.length ? (
                 <SuggestionList

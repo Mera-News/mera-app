@@ -2,8 +2,8 @@
 // database, the server faked at the network edge. The steps themselves are stand-ins here (each has
 // its own test); this file covers what the flow owns: resume, minimums, Back and the finish.
 import React from 'react';
-import { BackHandler } from 'react-native';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { BackHandler, Keyboard } from 'react-native';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { canAdvance, firstUnmetStep, stillNeeded } from '@/components/custom/onboarding/flow/onboarding-step';
@@ -11,6 +11,9 @@ import OnboardingFlow from '@/components/custom/onboarding/OnboardingFlow';
 import { AccountService } from '@/lib/account-service';
 import { addFact } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
+import { followOnboardingStory } from '@/lib/onboarding-data/answers';
+import { firstValueFrom } from 'rxjs';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
 import * as notificationService from '@/lib/notification-service';
 import { initI18nEn } from '@/test/helpers';
@@ -143,6 +146,46 @@ describe('minimums and the top bar', () => {
         await screen.findByTestId('onboarding-step-sources');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
         await screen.findByTestId('stub-finish');
+    });
+});
+
+describe('layout', () => {
+    it('only the news scrolls: the question sits outside the news scroll view', async () => {
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        const question = await screen.findByTestId('onboarding-step-facts');
+        const newsScroll = screen.getByTestId('onboarding-news-scroll');
+        expect(within(newsScroll).queryByTestId('onboarding-step-facts')).toBeNull();
+        expect(within(question).queryByTestId('onboarding-news')).toBeNull();
+        expect(within(newsScroll).getByTestId('onboarding-news')).toBeTruthy();
+    });
+
+    it('with the keyboard up the news stays, in the height above the keyboard', async () => {
+        const shows: ((e: { endCoordinates: { height: number } }) => void)[] = [];
+        const real = Keyboard.addListener.bind(Keyboard);
+        jest.spyOn(Keyboard, 'addListener').mockImplementation(((event: string, handler: never) => {
+            if (event === 'keyboardWillShow' || event === 'keyboardDidShow') shows.push(handler);
+            return real(event as never, handler);
+        }) as never);
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await screen.findByTestId('onboarding-step-facts');
+        await act(() => shows.forEach((h) => h({ endCoordinates: { height: 300 } })));
+        expect(screen.getByTestId('onboarding-news-scroll')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-screen').props.style).toEqual(expect.arrayContaining([expect.objectContaining({ paddingBottom: 300 })]));
+    });
+});
+
+describe('a pick shows as its news group', () => {
+    it('the × on a follow’s group stops following it', async () => {
+        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
+        const [story] = await firstValueFrom(observeActiveStories());
+        await setSetting('onboarding_step', 'follow');
+        await open();
+        const remove = await screen.findByLabelText('Stop following Dutch elections');
+        await fireEvent.press(remove);
+        await waitFor(async () => expect(await firstValueFrom(observeActiveStories())).toHaveLength(0));
+        expect(story).toBeTruthy();
     });
 });
 

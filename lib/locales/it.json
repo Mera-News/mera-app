@@ -486,7 +486,9 @@
         "writing": "Mera is writing",
         "stillReading": "Mera is still reading. Reasons will be in your Feed.",
         "newGroup": "New headlines: {{heading}}",
-        "readLater": "You can read these once you're in the app."
+        "readLater": "You can read these once you're in the app.",
+        "stopFollowing": "Stop following {{story}}",
+        "removeSource": "Remove {{source}}"
       }
     }
   },

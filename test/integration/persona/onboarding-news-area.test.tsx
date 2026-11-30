@@ -39,8 +39,8 @@ const groups: OnboardingNewsGroup[] = [
             { kind: 'fact', key: 'f3', suggestion: row('f3'), why: 'timedOut' },
         ],
     },
-    { key: 'follow-1', kind: 'follow', subject: 'Dutch elections', status: 'empty', createdAt: 2, cards: [] },
-    { key: 'sources', kind: 'sources', status: 'ready', createdAt: 1, cards: [{ kind: 'row', key: 's1', suggestion: row('s1'), starred: true }] },
+    { key: 'follow:story-1', storyId: 'story-1', kind: 'follow', subject: 'Dutch elections', status: 'empty', createdAt: 2, cards: [] },
+    { key: 'source:nos', kind: 'sources', subject: 'NOS', source: { key: 'nos', publisherId: 'pub-nos', names: ['NOS'] }, status: 'ready', createdAt: 1, cards: [{ kind: 'row', key: 's1', suggestion: row('s1'), starred: true }] },
     { key: 'country', kind: 'country', subject: 'NL', status: 'offline', createdAt: 0.5, cards: [] },
     {
         key: 'world',
@@ -75,4 +75,14 @@ it('a tap opens nothing and says the article can be read in the app', async () =
     await render(<NewsArea groups={groups} onRetry={jest.fn()} />);
     await fireEvent.press(screen.getByTestId('onboarding-card-s1'));
     expect(info).toHaveBeenCalledWith("You can read these once you're in the app.");
+});
+
+it('a follow’s heading carries the × that removes it; headline groups have none', async () => {
+    const onRemove = jest.fn();
+    await render(<NewsArea groups={groups} onRetry={jest.fn()} onRemove={onRemove} />);
+    await fireEvent.press(screen.getByLabelText('Stop following Dutch elections'));
+    expect(onRemove).toHaveBeenCalledWith(expect.objectContaining({ key: 'follow:story-1' }));
+    await fireEvent.press(screen.getByLabelText('Remove NOS'));
+    expect(onRemove).toHaveBeenCalledWith(expect.objectContaining({ key: 'source:nos' }));
+    expect(screen.queryByTestId('onboarding-news-remove-world')).toBeNull();
 });

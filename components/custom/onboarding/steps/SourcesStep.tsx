@@ -1,4 +1,4 @@
-// Step 4, sources: "I read ___" with the picked publications as chips inside the blank. A dropdown
+// Step 4, sources: "I read ___". Each pick shows as its group in the news area, not as a chip (owner). A dropdown
 // of today's publication search appears only once the reader types (no popularity list per country);
 // each row's star picks or unpicks it as a preferred source. The faint "Can't find a publication you
 // read?" line sits under it. Picks go through the shared row writers (fetchPublicationPrefNames, one
@@ -10,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 
 import { alpha3ToAlpha2, flagForAlpha2 } from '@/components/custom/locations/location-display';
 import PublicationControlRow, { InheritedStarHelp } from '@/components/custom/publication-preferences/PublicationControlRow';
-import { useAdjustedSources } from '@/components/custom/publication-preferences/use-adjusted-sources';
 import { usePublicationRowPrefs } from '@/components/custom/publication-preferences/use-publication-row-prefs';
 import type { PublisherSearchHit } from '@/lib/generated/graphql-types';
 import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
@@ -22,7 +21,6 @@ import { useCloseOnBack } from '../flow/back';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
-import ChipField from '../parts/ChipField';
 
 /** The server rejects a shorter query. */
 const MIN_QUERY_LENGTH = 2;
@@ -32,7 +30,6 @@ export default function SourcesStep(_props: StepProps) {
     const colors = useColors();
     const dir = useOnboardingDirection();
     const prefs = usePublicationRowPrefs();
-    const { publications } = useAdjustedSources();
     const [typed, setTyped] = useState('');
     const [dismissed, setDismissed] = useState(false);
     const query = useDebouncedValue(typed, 300).trim();
@@ -65,22 +62,6 @@ export default function SourcesStep(_props: StepProps) {
         setDismissed(true);
     });
 
-    // Chips are the preferred publications (what the flow counts), each x unsets the star.
-    const picks = publications.filter((p) => p.kind === 'boost');
-    const chips = picks.map((pub) => ({ key: pub.key, label: pub.displayName }));
-    const unpick = (key: string) => {
-        const pub = picks.find((p) => p.key === key);
-        if (!pub) return;
-        prefs
-            .publisherRow({
-                publisherId: pub.publisherId ?? pub.key,
-                sourceNames: pub.publisherId ? undefined : [pub.displayName],
-                rawName: pub.displayName,
-                countryCode: pub.countryCode,
-            })
-            .onStar();
-    };
-
     return (
         <View style={styles.root} testID="onboarding-sources">
             <BlankSentence
@@ -94,14 +75,6 @@ export default function SourcesStep(_props: StepProps) {
                 fieldLabel={t('onboarding.v2.sources.field')}
                 autoCapitalize="none"
                 returnKeyType="done"
-                lead={
-                    <ChipField
-                        items={chips}
-                        onRemove={(chip) => unpick(chip.key)}
-                        removeLabel={(chip) => t('onboarding.v2.sources.remove', { name: chip.label })}
-                        testID="onboarding-sources-chips"
-                    />
-                }
                 testID="onboarding-sources-field"
             />
             {open ? (

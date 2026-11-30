@@ -1,6 +1,7 @@
 // The question: a sentence with a blank (30 pt, weight 600; RN has no 650). The translation places
-// the blank with a `{blank}` token (decision 14), so the field can sit anywhere in the sentence. The
-// words wrap word by word, and the round arrow wraps onto its own line when it has to (decision 16).
+// the blank with a `{blank}` token (decision 14). The blank always takes its own full-width line under
+// the sentence text, the round arrow at its end (owner: inline left too little room to type); any text
+// after the token reads on the line after it.
 // The blank is an underline (accent while focused) with a blinking accent caret while it waits;
 // once focused the native caret takes over in the same colour. Screen readers get ONE labelled
 // field: the sentence with the field's name in the blank's place.
@@ -18,11 +19,10 @@ export const BLANK_TOKEN = '{blank}';
 const FONT = 30;
 const LINE = 38;
 
-/** The words before and after the blank. A template with no token puts the blank last. */
-export function splitSentence(template: string): { before: string[]; after: string[] } {
+/** The text before and after the blank. A template with no token puts the blank last. */
+export function splitSentence(template: string): { before: string; after: string } {
     const [head, ...rest] = template.split(BLANK_TOKEN);
-    const words = (s: string) => s.split(/\s+/).filter(Boolean);
-    return { before: words(head ?? ''), after: words(rest.join(' ')) };
+    return { before: (head ?? '').trim(), after: rest.join(' ').trim() };
 }
 
 interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' | 'autoFocus' | 'returnKeyType' | 'autoCapitalize' | 'onSubmitEditing'> {
@@ -61,48 +61,47 @@ export default function BlankSentence({
     const dir = useOnboardingDirection();
     const [focused, setFocused] = React.useState(false);
     const { before, after } = splitSentence(template);
-    const word = [styles.word, { color: colors.ink }, dir.text];
+    const text = [styles.text, { color: colors.ink }, dir.text];
+    const hidden = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 
     return (
-        <View style={[styles.wrap, { flexDirection: dir.row }]} testID={testID}>
-            {before.map((w, i) => (
-                <Text key={`b${i}`} style={word} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                    {w}
+        <View style={styles.root} testID={testID}>
+            {before ? (
+                <Text style={text} {...hidden} testID={testID ? `${testID}-text` : undefined}>
+                    {before}
                 </Text>
-            ))}
-            <View style={[styles.blank, { flexDirection: dir.row, borderBottomColor: focused ? colors.accentMark : colors.ink3 }]}>
-                {lead}
-                {!focused && !value && editable ? <Caret /> : null}
-                <TextInput
-                    ref={inputRef}
-                    value={value}
-                    onChangeText={onChangeText}
-                    editable={editable}
-                    placeholder={hint}
-                    placeholderTextColor={colors.ink3}
-                    selectionColor={colors.accentMark}
-                    cursorColor={colors.accentMark}
-                    accessibilityLabel={[...before, fieldLabel, ...after].join(' ')}
-                    onFocus={(e) => {
-                        setFocused(true);
-                        onFocus?.(e);
-                    }}
-                    onBlur={(e) => {
-                        setFocused(false);
-                        onBlur?.(e);
-                    }}
-                    style={[styles.input, { color: colors.ink }, dir.text]}
-                    testID={testID ? `${testID}-input` : undefined}
-                    {...inputProps}
-                />
-            </View>
-            {after.map((w, i) => (
-                <Text key={`a${i}`} style={word} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                    {w}
-                </Text>
-            ))}
-            {submit ? (
-                <View style={styles.arrow}>
+            ) : null}
+            <View style={[styles.line, { flexDirection: dir.row }]}>
+                <View
+                    style={[styles.blank, { flexDirection: dir.row, borderBottomColor: focused ? colors.accentMark : colors.ink3 }]}
+                    testID={testID ? `${testID}-blank` : undefined}
+                >
+                    {lead}
+                    {!focused && !value && editable ? <Caret /> : null}
+                    <TextInput
+                        ref={inputRef}
+                        value={value}
+                        onChangeText={onChangeText}
+                        editable={editable}
+                        placeholder={hint}
+                        placeholderTextColor={colors.ink3}
+                        selectionColor={colors.accentMark}
+                        cursorColor={colors.accentMark}
+                        accessibilityLabel={[before, fieldLabel, after].filter(Boolean).join(' ')}
+                        onFocus={(e) => {
+                            setFocused(true);
+                            onFocus?.(e);
+                        }}
+                        onBlur={(e) => {
+                            setFocused(false);
+                            onBlur?.(e);
+                        }}
+                        style={[styles.input, { color: colors.ink }, dir.text]}
+                        testID={testID ? `${testID}-input` : undefined}
+                        {...inputProps}
+                    />
+                </View>
+                {submit ? (
                     <RoundButton
                         onPress={submit.onPress}
                         enabled={submit.enabled}
@@ -111,7 +110,12 @@ export default function BlankSentence({
                         icon={submit.icon}
                         testID={testID ? `${testID}-submit` : undefined}
                     />
-                </View>
+                ) : null}
+            </View>
+            {after ? (
+                <Text style={text} {...hidden}>
+                    {after}
+                </Text>
             ) : null}
         </View>
     );
@@ -143,10 +147,10 @@ function Caret() {
 }
 
 const styles = StyleSheet.create({
-    wrap: { flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 8, rowGap: 4 },
-    word: { fontSize: FONT, lineHeight: LINE, fontWeight: '600' },
-    blank: { flexGrow: 1, minWidth: 140, alignItems: 'center', borderBottomWidth: 2, gap: 6, flexWrap: 'wrap' },
+    root: { gap: 8 },
+    text: { fontSize: FONT, lineHeight: LINE, fontWeight: '600' },
+    line: { alignItems: 'flex-end', gap: 12 },
+    blank: { flex: 1, alignItems: 'center', borderBottomWidth: 2, gap: 6, flexWrap: 'wrap' },
     input: { flex: 1, minWidth: 80, fontSize: FONT, lineHeight: LINE, fontWeight: '600', paddingVertical: 2, paddingHorizontal: 0 },
     caret: { width: 2, height: FONT },
-    arrow: { marginStart: 4 },
 });

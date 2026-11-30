@@ -15,6 +15,7 @@ import { BackHandler, Keyboard, ScrollView, StyleSheet, View } from 'react-nativ
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { usePublicationRowPrefs } from '@/components/custom/publication-preferences/use-publication-row-prefs';
 import { Appear } from '@/components/ui/appear';
 import { Spinner } from '@/components/ui/spinner';
 import { AccountService } from '@/lib/account-service';
@@ -28,12 +29,14 @@ import { useColors } from '@/lib/theme/tokens';
 import { OnboardingBackContext, createBackRegistry } from './flow/back';
 import {
     clearOnboardingStep,
+    deleteTrackedStoryById,
     readOnboardingStep,
     startOnboardingBackgroundWork,
     useOnboardingCounts,
     useOnboardingNews,
     warmOnboardingModels,
     writeOnboardingStep,
+    type OnboardingNewsGroup,
 } from './flow/deps';
 import { useOnboardingDirection } from './flow/direction';
 import {
@@ -48,7 +51,7 @@ import {
     type OnboardingStepId,
 } from './flow/onboarding-step';
 import type { StepProps } from './flow/step-props';
-import { useKeyboardUp } from './flow/use-keyboard-up';
+import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
 import NewsArea from './parts/NewsArea';
 import TopBar, { type TopBarAction } from './parts/TopBar';
@@ -85,8 +88,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const dir = useOnboardingDirection();
     const counts = useOnboardingCounts();
     const news = useOnboardingNews();
-    const keyboardUp = useKeyboardUp();
+    const keyboard = useKeyboardHeight();
     const registry = useMemo(() => createBackRegistry(), []);
+    const prefs = usePublicationRowPrefs();
     const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
     const [step, setStep] = useState<OnboardingStepId | null>(null);
@@ -159,6 +163,24 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         [dir.rtl, back],
     );
 
+    /** The × on a pick's news group: a follow stops (the same delete as unticking it), a source loses its star. */
+    const removeGroup = (group: OnboardingNewsGroup) => {
+        const failed = (error: unknown) => logger.warn('[onboarding] pick not removed', { error: String(error) });
+        if (group.kind === 'follow' && group.storyId) {
+            void deleteTrackedStoryById(group.storyId).catch(failed);
+        } else if (group.kind === 'sources' && group.source) {
+            const { key, publisherId, names } = group.source;
+            // Unset through the shared row writer, as Sources' own star does (it fetches the full name set).
+            prefs
+                .publisherRow({
+                    publisherId: publisherId ?? key,
+                    sourceNames: publisherId ? undefined : [...names],
+                    rawName: group.subject ?? names[0] ?? key,
+                })
+                .onStar();
+        }
+    };
+
     const finish = useCallback(
         async (hours: number[]) => {
             try {
@@ -208,23 +230,35 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     return (
         <OnboardingBackContext.Provider value={registry}>
             <GestureDetector gesture={edgeSwipe}>
-                <View style={[styles.root, { backgroundColor: colors.base, paddingTop: insets.top }]} testID="onboarding-screen">
+                <View
+                    // shortcut: pads by the keyboard on both platforms (edge to edge, nothing resizes the
+                    // window); if an Android build resizes for the keyboard, this doubles the gap there.
+                    style={[styles.root, { backgroundColor: colors.base, paddingTop: insets.top, paddingBottom: keyboard }]}
+                    testID="onboarding-screen"
+                >
                     <TopBar question={questionNumber(step) ?? 1} onBack={back} counter={counter} action={action} />
+                    {/* The question keeps its natural height and stays put; it scrolls only when it alone is
+                        taller than the space (very large text). */}
                     <ScrollView
                         ref={scrollRef}
+                        style={styles.question}
                         keyboardShouldPersistTaps="handled"
-                        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
+                        contentContainerStyle={styles.questionContent}
                         testID={`onboarding-step-${step}`}
                     >
                         <Appear key={step} rise={0}>
                             {Question ? <Question {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
                         </Appear>
-                        {/* While the keyboard is up the step's suggestions take the space (decision 16). */}
-                        {keyboardUp ? null : (
-                            <View style={styles.news}>
-                                <NewsArea groups={news.groups} onRetry={news.retry} />
-                            </View>
-                        )}
+                    </ScrollView>
+                    {/* The news is only a preview: it gets the height left, keyboard up or down, and is the one
+                        thing that scrolls. */}
+                    <ScrollView
+                        style={styles.fill}
+                        keyboardShouldPersistTaps="handled"
+                        contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}
+                        testID="onboarding-news-scroll"
+                    >
+                        <NewsArea groups={news.groups} onRetry={news.retry} onRemove={removeGroup} />
                     </ScrollView>
                 </View>
             </GestureDetector>
@@ -251,6 +285,9 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
 const styles = StyleSheet.create({
     root: { flex: 1 },
     center: { alignItems: 'center', justifyContent: 'center' },
-    content: { paddingHorizontal: 20, paddingTop: 8, gap: 28 },
-    news: { paddingTop: 4 },
+    fill: { flex: 1 },
+    // Natural height, never more than the space: news (basis 0) gives way first.
+    question: { flexGrow: 0, flexShrink: 1 },
+    questionContent: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 20 },
+    newsContent: { paddingHorizontal: 20, paddingTop: 4 },
 });

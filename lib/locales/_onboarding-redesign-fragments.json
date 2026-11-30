@@ -98,7 +98,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -202,7 +204,9 @@
           "writing": "ميرا is writing",
           "stillReading": "ميرا is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -306,7 +310,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -410,7 +416,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -514,7 +522,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -618,7 +628,9 @@
           "writing": "मेरा is writing",
           "stillReading": "मेरा is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -722,7 +734,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -826,7 +840,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -930,7 +946,9 @@
           "writing": "メラ is writing",
           "stillReading": "メラ is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1034,7 +1052,9 @@
           "writing": "메라 is writing",
           "stillReading": "메라 is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1138,7 +1158,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1242,7 +1264,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1346,7 +1370,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1450,7 +1476,9 @@
           "writing": "Мера is writing",
           "stillReading": "Мера is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1554,7 +1582,9 @@
           "writing": "เมร่า is writing",
           "stillReading": "เมร่า is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1658,7 +1688,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1762,7 +1794,9 @@
           "writing": "Мера is writing",
           "stillReading": "Мера is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1866,7 +1900,9 @@
           "writing": "Mera is writing",
           "stillReading": "Mera is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -1970,7 +2006,9 @@
           "writing": "梅拉 is writing",
           "stillReading": "梅拉 is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
@@ -2074,7 +2112,9 @@
           "writing": "梅拉 is writing",
           "stillReading": "梅拉 is still reading. Reasons will be in your Feed.",
           "newGroup": "New headlines: {{heading}}",
-          "readLater": "You can read these once you're in the app."
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
         }
       }
     }
