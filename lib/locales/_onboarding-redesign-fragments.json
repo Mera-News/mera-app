@@ -86,6 +86,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -195,6 +207,18 @@
           "denied": "Notifications are off for ميرا News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -306,6 +330,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -415,6 +451,18 @@
           "denied": "Notifications are off for Mera News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -526,6 +574,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -635,6 +695,18 @@
           "denied": "Notifications are off for मेरा News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -746,6 +818,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -855,6 +939,18 @@
           "denied": "Notifications are off for Mera News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -966,6 +1062,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -1075,6 +1183,18 @@
           "denied": "Notifications are off for 메라 News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -1186,6 +1306,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -1295,6 +1427,18 @@
           "denied": "Notifications are off for Mera News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -1406,6 +1550,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -1515,6 +1671,18 @@
           "denied": "Notifications are off for Мера News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -1626,6 +1794,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -1735,6 +1915,18 @@
           "denied": "Notifications are off for Mera News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -1846,6 +2038,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -1955,6 +2159,18 @@
           "denied": "Notifications are off for Mera News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",
@@ -2066,6 +2282,18 @@
           "openSettings": "Open Settings",
           "continue": "Continue"
         },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
         "news": {
           "world": "Top headlines in the world",
           "country": "Top headlines from {{country}}",
@@ -2175,6 +2403,18 @@
           "denied": "Notifications are off for 梅拉 News in your phone settings.",
           "openSettings": "Open Settings",
           "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
         },
         "news": {
           "world": "Top headlines in the world",

@@ -57,8 +57,6 @@ export type OnboardingNews = ReturnType<typeof import('@/lib/onboarding-data/use
 export {
     cleanFact,
     completeFollow,
-    suggestFactHints,
-    suggestFollowHints,
     suggestPlaces,
     useFactTopicSuggestions,
     useOnboardingModelReach,

@@ -39,7 +39,7 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
             input && run.name === 'completeFollow'
                 ? { data: mockState.completions, loading: false, skipped: false }
                 : run.name === 'suggestFollowHints'
-                  ? { data: ['Dutch housing market'], loading: false, skipped: false }
+                  ? { data: ['neo-Nazi cage fighting'], loading: false, skipped: false }
                   : { data: null, loading: false, skipped: true },
     };
 });
@@ -65,7 +65,13 @@ describe('follow step', () => {
     it('shows the sentence with the hint and no helper line', async () => {
         await mount(FollowStep);
         expect(screen.queryByText(/Pick 3 stories to follow/)).toBeNull();
-        expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBe('Dutch housing market');
+        expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBe('Formula 1');
+    });
+
+    it('a hint is only ever a vetted example, never a model line made from the headlines', async () => {
+        // The model, given a headline about an extremist cage fight, once offered it as an example.
+        await mount(FollowStep);
+        expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).not.toMatch(/nazi|cage/i);
     });
 
     it('offline, the typed row alone follows on a tap and unticking it stops the follow; no chips are drawn', async () => {

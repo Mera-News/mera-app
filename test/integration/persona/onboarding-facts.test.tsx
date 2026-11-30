@@ -26,7 +26,9 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
         useOnboardingSuggest: (run: { name: string }, input: unknown) =>
             input && run.name === 'suggestPlaces'
                 ? { data: mockState.places, loading: false, skipped: false }
-                : { data: null, loading: false, skipped: true },
+                : input && run.name === 'suggestFactHints'
+                  ? { data: ['join extremist rallies'], loading: false, skipped: false }
+                  : { data: null, loading: false, skipped: true },
         useFactTopicSuggestions: () => ({
             topics: [{ id: 't1', text: 'Amsterdam housing' }],
             status: mockState.topics.status,
@@ -175,9 +177,11 @@ describe('more facts', () => {
         await addFact('I live in Amsterdam, North Holland, Netherlands', undefined, { attribute: CANONICAL_LOCATION_KEY });
     });
 
-    it('with a place fact on file the step opens on "I ___"', async () => {
+    it('with a place fact on file the step opens on "I ___", hinting only a vetted example', async () => {
         await open();
         await screen.findByTestId('onboarding-facts-more');
+        // A model hint never reaches the field, whatever it says.
+        expect(screen.getByTestId('onboarding-fact-input').props.placeholder).toBe('work in healthcare');
     });
 
     it('Mera’s versions are offered; a tap saves the English statement with its skill and clears the top', async () => {

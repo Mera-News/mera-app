@@ -13,7 +13,6 @@ import {
     completeFollow,
     deleteTrackedStoryById,
     followOnboardingStory,
-    suggestFollowHints,
     useOnboardingSuggest,
     useStoredFollows,
     type FollowSuggestion,
@@ -21,12 +20,13 @@ import {
 } from '../flow/deps';
 import type { StepProps } from '../flow/step-props';
 import { useRotatingHint } from '../flow/use-rotating-hint';
+import { followHints } from '../flow/vetted-hints';
 import BlankSentence from '../parts/BlankSentence';
 import SuggestionList from '../parts/SuggestionList';
 
 const norm = (s: string) => s.trim().toLocaleLowerCase();
 
-export default function FollowStep({ counts, news }: StepProps) {
+export default function FollowStep({ counts }: StepProps) {
     const { t } = useTranslation();
     const code = counts.country ?? '';
     const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
@@ -35,11 +35,9 @@ export default function FollowStep({ counts, news }: StepProps) {
     const stored = useStoredFollows();
     const [busy, setBusy] = useState(false);
 
-    // Hints read the headlines on screen; the key keeps the input steady while they stay the same.
-    const titlesKey = news.shownHeadlineTitles().join('\n');
-    const hintInput = useMemo(() => (country ? { country, headlines: titlesKey ? titlesKey.split('\n') : [] } : null), [country, titlesKey]);
-    const hints = useOnboardingSuggest(suggestFollowHints, hintInput, { debounceMs: 0, minChars: 0 });
-    const hint = useRotatingHint(hints.data, typed.length === 0);
+    // Vetted examples only, never a model line made from the news (owner).
+    const hints = useMemo(() => followHints(t), [t]);
+    const hint = useRotatingHint(hints, typed.length === 0);
 
     const text = typed.trim();
     const pickedKey = stored.map((p) => p.search ?? p.label).join('\n');

@@ -31,7 +31,6 @@ import { countryEnglish, countryInSentence } from '../flow/country-name';
 import {
   cleanFact,
   saveOnboardingFact,
-  suggestFactHints,
   suggestPlaces,
   useOnboardingModelReach,
   useOnboardingSuggest,
@@ -40,6 +39,7 @@ import {
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import { useRotatingHint } from '../flow/use-rotating-hint';
+import { factHints } from '../flow/vetted-hints';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
 import PickRightOne, { type PickRow } from '../parts/PickRightOne';
 import RoundButton from '../parts/RoundButton';
@@ -238,12 +238,9 @@ export default function FactsStep({ counts, news }: StepProps) {
   }, [pick, meraPlaces.loading]);
 
   // ── Further facts (phase more) ─────────────────────────────────────────
-  const hintInput = useMemo(
-    () => (phase === 'more' && modelCountry ? { country: modelCountry } : null),
-    [phase, modelCountry],
-  );
-  const hints = useOnboardingSuggest(suggestFactHints, hintInput, { debounceMs: 0, minChars: 0 });
-  const hint = useRotatingHint(hints.data, typed.length === 0);
+  // Vetted examples only, never model text (owner).
+  const hints = useMemo(() => factHints(t), [t]);
+  const hint = useRotatingHint(hints, typed.length === 0);
 
   const submitFact = async () => {
     const text = typed.trim();

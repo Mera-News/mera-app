@@ -497,6 +497,18 @@
       "followIntro": {
         "line": "Follow a story and I'll gather every new article on it for you to read.",
         "continue": "Continue"
+      },
+      "hints": {
+        "follow1": "Formula 1",
+        "follow2": "the Champions League",
+        "follow3": "the housing market",
+        "follow4": "electric cars",
+        "follow5": "space exploration",
+        "fact1": "work in healthcare",
+        "fact2": "cycle to work",
+        "fact3": "have two kids",
+        "fact4": "rent my home",
+        "fact5": "travel for work"
       }
     }
   },
