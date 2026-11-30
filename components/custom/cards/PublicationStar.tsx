@@ -15,7 +15,7 @@ const PublicationStar: React.FC<{ readonly name: string | null | undefined; read
         <MaterialIcons
             name="star"
             size={size}
-            color={colors.accent}
+            color={colors.accentMark}
             testID="publication-star"
             {...DECORATIVE_ICON_A11Y}
         />

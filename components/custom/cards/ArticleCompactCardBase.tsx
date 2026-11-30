@@ -1,10 +1,5 @@
 import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
 import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
-import {
-  CARDS_USE_GLASS,
-  CardGlassPlate,
-  GLASS_CARD_EDGE,
-} from '@/components/custom/cards/CardGlassPlate';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
@@ -270,14 +265,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       className={
         grouped
           ? 'bg-transparent rounded-none'
-          : CARDS_USE_GLASS
-          // Under glass the margin, radius and clipping move out to the
-          // unpadded wrapper below, and the opaque `bg-background-0` the
-          // `elevated` variant paints has to be cleared — left in place it
-          // covers the plate and cancels the effect. The `size` padding stays
-          // on the Card, so the layout is unchanged.
-          ? 'bg-transparent rounded-xl'
-          : 'mb-3 overflow-hidden rounded-xl'
+          // The margin, radius and clip live on the wrapper below; the
+          // `elevated` variant's own fill is cleared so the surface shows.
+          : 'bg-transparent rounded-xl'
       }
     >
       {/* No fixed minHeight: the card wraps its content. It was 128, which
@@ -472,17 +462,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       accessibilityActions={accessibilityActions}
       onAccessibilityAction={onAccessibilityAction}
     >
-      {CARDS_USE_GLASS ? (
-        // The plate is an absolute fill, so it has to hang off this UNPADDED
-        // box — the one owning the radius and `overflow-hidden`, which is also
-        // what rounds the glass.
-        <Box className={`mb-3 rounded-xl overflow-hidden ${GLASS_CARD_EDGE}`}>
-          <CardGlassPlate />
-          {surface}
-        </Box>
-      ) : (
-        surface
-      )}
+      <Box className="mb-3 rounded-xl overflow-hidden border border-line" style={{ backgroundColor: colors.surface }}>
+        {surface}
+      </Box>
     </PressableCard>
   );
 };

@@ -11,7 +11,6 @@
 // large text and the screen's ends need no case here. The panel centres in a
 // full-width box and moves by transform: RTL swaps `left`, never a transform.
 
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { menuTop } from '@/components/custom/nav/menu-placement';
 import { APPEAR, Appear } from '@/components/ui/appear';
 import { Pressable } from '@/components/ui/pressable';
@@ -149,8 +148,7 @@ const UnsaveBubble: React.FC<Props> = ({ anchor, item, onRemove, onClose }) => {
             },
           ]}
         >
-          <View style={[styles.clip, { borderColor: colors.line }]}>
-            <ModalMaterial />
+          <View style={[styles.clip, { borderColor: colors.line, backgroundColor: colors.panel }]}>
             {row(item.shortLabel, item.icon, () => void move(), 'unsave-bubble-move')}
             {row(t('savedSuggestions.removeShort'), 'delete-outline', remove, 'unsave-bubble-remove')}
           </View>
@@ -162,14 +160,7 @@ const UnsaveBubble: React.FC<Props> = ({ anchor, item, onRemove, onClose }) => {
 
 const styles = StyleSheet.create({
   box: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
-  // The material brings no shadow of its own.
-  panel: {
-    borderRadius: 14,
-    shadowColor: '#000000',
-    shadowOpacity: 0.35,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 8 },
-  },
+  panel: { borderRadius: 14 },
   clip: { borderRadius: 14, borderWidth: 1, overflow: 'hidden', paddingVertical: 4 },
   row: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16 },
   label: { fontSize: 15, lineHeight: 20 },

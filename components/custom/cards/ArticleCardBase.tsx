@@ -1,11 +1,7 @@
 import { HERO_IMAGE_CLASS } from '@/lib/layout/card-metrics';
 import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
 import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
-import {
-  CARDS_USE_GLASS,
-  CardGlassPlate,
-  GLASS_CARD_EDGE,
-} from '@/components/custom/cards/CardGlassPlate';
+import { useColors } from '@/lib/theme/tokens';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
@@ -164,6 +160,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   similarVariant = 'similar',
 }) => {
   const { t } = useTranslation();
+  const { surface } = useColors();
   // The similar-articles line is off (owner) until it says something the order does not.
   const reports = similarVariant === 'reports';
   const similarCount = SIMILAR_ARTICLES_LINE_ENABLED || reports ? similarCountProp : undefined;
@@ -319,21 +316,14 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
       {flat ? (
         // The shared floating surface (also the followed-story rows').
         <FlatCardSurface className="mb-3" halo={halo}>{innerContent}</FlatCardSurface>
-      ) : CARDS_USE_GLASS ? (
-        // The plate must hang off an UNPADDED box, so the margin + radius +
-        // clipping move out to this wrapper and the `Card` keeps its own
-        // padding untouched — layout stays pixel-identical, only the surface
-        // material changes.
-        <Box className={`mb-4 rounded-md overflow-hidden ${GLASS_CARD_EDGE}`}>
-          <CardGlassPlate />
+      ) : (
+        // An opaque surface panel with a hairline edge; the wrapper owns the
+        // margin, radius and clip, the `Card` keeps its own padding.
+        <Box className="mb-4 rounded-md overflow-hidden border border-line" style={{ backgroundColor: surface }}>
           <Card variant="elevated" size="md" className="bg-transparent">
             {innerContent}
           </Card>
         </Box>
-      ) : (
-        <Card variant="elevated" size="md" className="mb-4 overflow-hidden">
-          {innerContent}
-        </Card>
       )}
     </PressableCard>
   );

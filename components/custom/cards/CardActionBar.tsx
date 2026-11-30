@@ -143,9 +143,10 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
 }) => {
   const { t } = useTranslation();
   const colors = useColors();
-  const WHITE = colors.ink;
-  /** Feedback given, Save, Follow: one picked colour, the app's orange. */
-  const SAVE_ACCENT = colors.accent;
+  /** Resting icon ink. */
+  const WHITE = colors.ink3;
+  /** Feedback given, Save, Follow: the picked state is full ink (a filled glyph where it has one). */
+  const SAVE_ACCENT = colors.accentText;
   /** Disabled ink for a control that has already done its job. */
   const MUTED = colors.ink3;
   const iconSize = ICON_SIZE;

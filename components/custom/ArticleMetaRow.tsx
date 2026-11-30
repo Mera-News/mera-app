@@ -10,15 +10,14 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useColors } from '@/lib/theme/tokens';
 import React from 'react';
-import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 type ArticleMetaRowVariant = 'card' | 'screen';
 
 /** The language label's own cap ("Portuguese (Brazil)" fits). */
 const LANGUAGE_MAX_WIDTH = 120;
-/** Breathing room between the centred time and each side column. */
-const SIDE_GAP = 8;
+/** The even gap between every segment of the left-grouped meta line. */
+const META_GAP = 10;
 /**
  * How far the tappable publication name's target reaches above and below its
  * line. Clamped to the gaps around this row so it never reaches the title
@@ -51,8 +50,7 @@ interface ArticleMetaRowProps {
      * would leave an orphan clock glyph next to a NEW pill.
      */
     showRecency?: boolean;
-    /** A slot drawn at the LEFT of a compact row, the time then centred between it
-     *  and flag + language (owner). The compact card puts its priority chip here. */
+    /** A slot drawn first on a compact row, ahead of the age, flag and language. The compact card puts its priority chip here. */
     leadingAccessory?: React.ReactNode;
     /**
      * Makes the publication name open the publication page. On a CARD the name
@@ -165,33 +163,21 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
             ) : null;
 
     // COMPACT rows (no publication in this row; the publisher sits in their
-    // footer): the priority chip LEFT, time CENTRED, flag and language RIGHT
-    // (owner). Equal flex sides keep the time centred whatever the chip's width.
-    // Without a chip: time left, flag and language right.
+    // footer): the priority chip first when there is one, then age, flag and
+    // language, grouped on the left with even gaps.
     if (!showPublicationSlot) {
-        const flagLanguage = (
-            // The flag sits immediately left of the language (owner).
-            <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
-                {flagEl}
-                {languageEl}
-            </HStack>
-        );
-        if (!leadingAccessory) {
-            return (
-                <HStack className="items-center justify-between" space="sm">
-                    {ageEl}
-                    {flagLanguage}
-                </HStack>
-            );
-        }
         return (
-            <HStack className="items-center" space="sm">
-                <HStack className="items-center" style={{ flex: 1, minWidth: 0 }} testID="meta-leading">
-                    {leadingAccessory}
-                </HStack>
+            <HStack className="items-center" style={{ gap: META_GAP }}>
+                {leadingAccessory ? (
+                    <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-leading">
+                        {leadingAccessory}
+                    </HStack>
+                ) : null}
                 {ageEl}
-                <HStack className="items-center" style={{ flex: 1, justifyContent: 'flex-end' }}>
-                    {flagLanguage}
+                {/* The flag sits immediately left of the language (owner). */}
+                <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
+                    {flagEl}
+                    {languageEl}
                 </HStack>
             </HStack>
         );
@@ -215,15 +201,11 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
             text
         );
 
-    // CARD and DETAIL rows with a publication (owner spec):
+    // CARD and DETAIL rows with a publication: everything grouped on the left
+    // with even gaps, the publication trimmed on the right with "…" when the
+    // line is full; age, flag and language are never trimmed.
     //
-    //   |📰 De Telegraaf        🕒 22h        🇳🇱 Dutch|
-    //
-    // Publication LEFT (from the left edge up to the centre column, trimmed on
-    // the right with "…"), time CENTRED (never trimmed), flag + language RIGHT
-    // (never trimmed; no translate glyph in any state, owner decision). The two
-    // side columns are equal `flex: 1`, so the time stays truly centred however
-    // long either side is. Without a time (Feed cards) see below.
+    //   |📰 De Telegraaf   🕒 22h   🇳🇱 Dutch                |
     const flagAndLanguage = (
         <HStack className="items-center" space="xs" style={{ flexShrink: 0 }}>
             {flagEl}
@@ -243,70 +225,35 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
         </HStack>
     );
 
-    // No time (Feed cards, owner Q5): nothing to centre, so the publication
-    // takes all the width up to flag + language and trims on the right.
-    //
-    //   |📰 De Telegraaf                               🇳🇱 Dutch|
-    if (!showRecency) {
-        return (
-            <HStack className="items-center" space="sm" testID="meta-row">
-                <HStack
-                    className="items-center"
-                    space="xs"
-                    style={{ flex: 1, minWidth: 0 }}
-                    testID="meta-publication-slot"
+    const publicationSlot = (
+        <HStack
+            className="items-center"
+            space="xs"
+            style={{ flexShrink: 1, minWidth: 0 }}
+            testID="meta-publication-slot"
+        >
+            <MaterialIcons name="newspaper" size={12} color={iconColor} {...DECORATIVE_ICON_A11Y} />
+            <PublicationStar name={publicationName} />
+            {publicationNameEl(
+                <Text
+                    size="xs"
+                    bold
+                    className={secondaryColor}
+                    numberOfLines={1}
+                    ellipsizeMode="tail"
+                    style={{ flexShrink: 1, textAlign: 'left' }}
                 >
-                    <MaterialIcons name="newspaper" size={12} color={iconColor} {...DECORATIVE_ICON_A11Y} />
-                    <PublicationStar name={publicationName} />
-                    {publicationNameEl(
-                        <Text
-                            size="xs"
-                            bold
-                            className={secondaryColor}
-                            numberOfLines={1}
-                            ellipsizeMode="tail"
-                            style={{ flexShrink: 1, textAlign: 'left' }}
-                        >
-                            {publication}
-                        </Text>,
-                    )}
-                </HStack>
-                {flagAndLanguage}
-            </HStack>
-        );
-    }
+                    {publication}
+                </Text>,
+            )}
+        </HStack>
+    );
 
     return (
-        <HStack className="items-center" testID="meta-row">
-            <HStack className="items-center" style={{ flex: 1, minWidth: 0 }} testID="meta-left">
-                <HStack
-                    className="items-center"
-                    space="xs"
-                    style={{ flexShrink: 1, minWidth: 0 }}
-                    testID="meta-publication-slot"
-                >
-                    <MaterialIcons name="newspaper" size={12} color={iconColor} {...DECORATIVE_ICON_A11Y} />
-                    <PublicationStar name={publicationName} />
-                    {publicationNameEl(
-                        <Text
-                            size="xs"
-                            bold
-                            className={secondaryColor}
-                            numberOfLines={1}
-                            ellipsizeMode="tail"
-                            style={{ flexShrink: 1 }}
-                        >
-                            {publication}
-                        </Text>,
-                    )}
-                </HStack>
-            </HStack>
-
-            <View style={{ flexShrink: 0, marginHorizontal: SIDE_GAP }}>{ageEl}</View>
-
-            <HStack className="items-center" style={{ flex: 1, justifyContent: 'flex-end' }} testID="meta-right">
-                {flagAndLanguage}
-            </HStack>
+        <HStack className="items-center" style={{ gap: META_GAP }} testID="meta-row">
+            {publicationSlot}
+            {ageEl}
+            {flagAndLanguage}
         </HStack>
     );
 };

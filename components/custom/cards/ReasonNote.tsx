@@ -3,12 +3,13 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { MaterialIcons } from '@expo/vector-icons';
 import RelevanceChip from '@/components/custom/RelevanceChip';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import { useMatchedFacts, useNoteInk } from '@/components/custom/cards/FactChips';
+import { useMatchedFacts } from '@/components/custom/cards/FactChips';
 import { factsLine } from '@/lib/algorithms/facts-line';
 import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { MOTION } from '@/lib/motion';
+import { useColors } from '@/lib/theme/tokens';
 import { primaryStatement } from '@/lib/stores/fact-rows-selector';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { noteBoxState, type NoteBoxState, type ReasonNotePendingMode } from '@/components/custom/cards/note-pending-mode';
@@ -64,6 +65,23 @@ const NOTE_REVEAL = { ...MOTION.noteReveal, total: 1000 } as const;
 /** Scripts written without spaces: their note fades in whole. */
 const NO_SPACE_SCRIPT = /[฀-໿က-႟ក-៿぀-ヿ㐀-鿿가-힯]/;
 
+/** The note box: a grey `surface` panel with a crimson (mark) left rule, square on the rule side. The
+ *  writing state's rule is a quiet hairline. */
+function useNotePanel(writing = false) {
+    const c = useColors();
+    return {
+        ink: c.ink,
+        ai: c.ink2,
+        boxStyle: {
+            backgroundColor: c.surface,
+            borderLeftWidth: 2,
+            borderLeftColor: writing ? c.line : c.accentMark,
+            borderTopRightRadius: 10,
+            borderBottomRightRadius: 10,
+        },
+    };
+}
+
 /** The note's type token; the reserved height is counted in its lines. */
 const NOTE_TOKEN = 'sm' as const;
 
@@ -79,7 +97,7 @@ function useNoteLineHeight(): number {
 
 /** The note's words rising in one by one over the laid-out (hidden) note. */
 const WordReveal: React.FC<{ text: string; maxHeight?: number }> = ({ text, maxHeight }) => {
-    const note = useNoteInk();
+    const note = useNotePanel();
     const words = text.split(' ').filter(Boolean);
     const stagger = Math.min(NOTE_REVEAL.stagger, (NOTE_REVEAL.total - NOTE_REVEAL.word) / Math.max(1, words.length));
     return (
@@ -149,10 +167,10 @@ const FactsNote: React.FC<{
     hideSlot: object | null;
 }> = ({ relevance, topicIds, state, heldLine, testID, hideSlot }) => {
     const { t } = useTranslation();
-    const note = useNoteInk();
+    const note = useNotePanel(state === 'writing');
     const line = factsLine(useMatchedFacts(topicIds).map((f) => primaryStatement(f.statement)));
     return (
-        <Box testID={testID} className="rounded-lg px-3 pb-3" style={{ backgroundColor: note.box, paddingTop: 12 - BADGE_ROW_PADDING }}>
+        <Box testID={testID} className="px-3 pb-3" style={{ ...note.boxStyle, paddingTop: 12 - BADGE_ROW_PADDING }}>
             <HStack
                 className="items-center justify-between"
                 space="md"
@@ -206,7 +224,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
     const { t, i18n } = useTranslation();
     const lineHeight = useNoteLineHeight();
     const motion = useMotionAllowed();
-    const note = useNoteInk();
+    const note = useNotePanel();
     const pending = !reason ? pendingMode : undefined;
     const skipNotes = useMeraProtocolStore((st) => st.skipNotes);
 
@@ -244,7 +262,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
         : null;
 
     const boxStyle = {
-        backgroundColor: note.box,
+        ...note.boxStyle,
         paddingTop: 12 - BADGE_ROW_PADDING,
         ...(boxHeight ? { height: boxHeight, overflow: 'hidden' as const } : null),
     };
@@ -265,7 +283,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
 
     const noteStyle = { color: note.ink, ...(wordByWord ? { opacity: 0 } : null) };
     return (
-        <Box testID={testID} className="rounded-lg px-3 pb-3" style={boxStyle}>
+        <Box testID={testID} className="px-3 pb-3" style={boxStyle}>
             <HStack
                 className="items-center justify-between"
                 space="md"
