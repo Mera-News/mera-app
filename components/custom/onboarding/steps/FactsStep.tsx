@@ -433,9 +433,9 @@ function SuggestionRow({
 const styles = StyleSheet.create({
   root: { gap: 18 },
   flex: { flex: 1 },
-  statement: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
+  statement: { fontSize: 22, lineHeight: 33, fontWeight: '600' },
   end: { justifyContent: 'flex-end' },
-  faint: { fontSize: 14, lineHeight: 19 },
+  faint: { fontSize: 14, lineHeight: 21 },
   rows: { marginTop: -6 },
   suggestion: {
     minHeight: 52,
@@ -445,5 +445,5 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   suggestionMark: { width: 22, alignItems: 'center' },
-  suggestionTitle: { fontSize: 17, lineHeight: 22, fontWeight: '500' },
+  suggestionTitle: { fontSize: 17, lineHeight: 26, fontWeight: '500' },
 });

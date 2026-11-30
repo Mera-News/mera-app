@@ -84,10 +84,10 @@ export default function PickRightOne({ question, typed, rows, loading, saving, o
 const styles = StyleSheet.create({
     root: { gap: 10 },
     flex: { flex: 1 },
-    wrote: { fontSize: 15, lineHeight: 21 },
+    wrote: { fontSize: 15, lineHeight: 22 },
     row: { minHeight: 56, alignItems: 'center', gap: 12, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 12 },
-    title: { fontSize: 20, lineHeight: 26, fontWeight: '600' },
-    detail: { fontSize: 14, lineHeight: 19, marginTop: 2 },
+    title: { fontSize: 20, lineHeight: 30, fontWeight: '600' },
+    detail: { fontSize: 14, lineHeight: 21, marginTop: 2 },
     keep: { borderStyle: 'dashed' },
-    keepText: { flex: 1, fontSize: 16, lineHeight: 22 },
+    keepText: { flex: 1, fontSize: 16, lineHeight: 24 },
 });

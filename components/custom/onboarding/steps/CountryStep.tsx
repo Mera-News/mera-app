@@ -151,8 +151,8 @@ const styles = StyleSheet.create({
   root: { gap: 18 },
   answered: { alignItems: 'flex-end', flexWrap: 'wrap', columnGap: 8, rowGap: 4 },
   statementFrame: { flexShrink: 1, minHeight: 44, justifyContent: 'center' },
-  statement: { fontSize: 30, lineHeight: 38, fontWeight: '600' },
-  faint: { fontSize: 14, lineHeight: 19 },
+  statement: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
+  faint: { fontSize: 14, lineHeight: 21 },
   rows: { marginTop: -6 },
   row: {
     minHeight: 52,
@@ -162,5 +162,5 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   flag: { fontSize: 24, width: 32, textAlign: 'center' },
-  name: { flex: 1, fontSize: 17, lineHeight: 22, fontWeight: '500' },
+  name: { flex: 1, fontSize: 17, lineHeight: 26, fontWeight: '500' },
 });

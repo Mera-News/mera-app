@@ -26,5 +26,5 @@ export default function MeraLine({ text, show = true, testID }: MeraLineProps) {
 }
 
 const styles = StyleSheet.create({
-    text: { fontSize: 15, lineHeight: 21 },
+    text: { fontSize: 15, lineHeight: 22 },
 });

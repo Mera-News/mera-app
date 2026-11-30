@@ -110,7 +110,7 @@ export default function TopicSuggestions({ factId, skillId }: { factId: string |
 
 const styles = StyleSheet.create({
     root: { gap: 10 },
-    label: { fontSize: 15, lineHeight: 21 },
+    label: { fontSize: 15, lineHeight: 22 },
     rows: { gap: 8 },
     row: { gap: 8 },
     chip: { minHeight: CHIP_HEIGHT, alignItems: 'center', borderRadius: CHIP_HEIGHT / 2, borderWidth: 1, paddingHorizontal: 14, gap: 2 },

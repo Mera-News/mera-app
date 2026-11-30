@@ -17,7 +17,8 @@ import RoundButton from './RoundButton';
 
 export const BLANK_TOKEN = '{blank}';
 const FONT = 30;
-const LINE = 38;
+// 1.5 times the size: no script's marks (Devanagari matras, Thai vowels) are ever clipped.
+const LINE = 45;
 
 /** The text before and after the blank. A template with no token puts the blank last. */
 export function splitSentence(template: string): { before: string; after: string } {

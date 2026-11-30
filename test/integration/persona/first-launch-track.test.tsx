@@ -2,6 +2,7 @@
 // language list, Continue in the chosen language, the disclaimer, and "I agree" as the phone
 // sign-in. Real hook, auth client and DB; faked at the network edge (MSW) and the attestation SDK.
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import AuthScreen from '@/components/custom/auth/AuthScreen';
@@ -99,4 +100,14 @@ it('the language list ends above the bottom line, and its own ends fade', async 
     await fireEvent(list, 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 600 } } });
     expect(await screen.findByTestId('auth-language-fade-top')).toBeTruthy();
     expect(screen.getByTestId('auth-language-fade-bottom')).toBeTruthy();
+});
+
+it('no language name is clipped: every row’s line height is at least 1.4 times its size', async () => {
+    await render(<AuthScreen />);
+    const names = await screen.findAllByTestId(/^auth-language-name-/);
+    expect(names.length).toBeGreaterThan(5);
+    for (const name of names) {
+        const { fontSize, lineHeight } = StyleSheet.flatten(name.props.style);
+        expect(lineHeight).toBeGreaterThanOrEqual(1.4 * fontSize);
+    }
 });

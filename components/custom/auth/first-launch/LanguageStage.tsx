@@ -145,7 +145,7 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
                             testID={`auth-language-${item.code}`}
                             style={styles.row}
                         >
-                            <Text style={[styles.name, { color: picked === null || chosen ? colors.ink : colors.ink3 }]}>{item.native}</Text>
+                            <Text testID={`auth-language-name-${item.code}`} style={[styles.name, { color: picked === null || chosen ? colors.ink : colors.ink3 }]}>{item.native}</Text>
                         </Pressable>
                     );
                 }}
@@ -222,15 +222,16 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
 const styles = StyleSheet.create({
     root: { flex: 1 },
     row: { minHeight: 52, paddingHorizontal: 20, paddingVertical: 4, alignItems: 'center', justifyContent: 'center' },
-    name: { fontSize: 34, lineHeight: 42, fontWeight: '700', textAlign: 'center' },
+    // 1.5 times the size, so no script is clipped (Devanagari matras, Thai and Arabic marks).
+    name: { fontSize: 34, lineHeight: 51, fontWeight: '700', textAlign: 'center' },
     banner: { position: 'absolute', left: 16, right: 16, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, paddingVertical: 14, paddingHorizontal: 16 },
-    bannerText: { fontSize: 16, lineHeight: 22, fontWeight: '600', textAlign: 'center' },
+    bannerText: { fontSize: 16, lineHeight: 24, fontWeight: '600', textAlign: 'center' },
     listBox: { flex: 1 },
     listContent: { paddingVertical: FADE },
     bottom: { marginHorizontal: 20, marginTop: 12, minHeight: 52, alignItems: 'center', justifyContent: 'center' },
     fade: { position: 'absolute', left: 0 },
     fail: { alignSelf: 'stretch', alignItems: 'center', gap: 12 },
-    faint: { fontSize: 14, lineHeight: 20, textAlign: 'center' },
+    faint: { fontSize: 14, lineHeight: 21, textAlign: 'center' },
     button: { minHeight: 52, minWidth: 200, paddingHorizontal: 32, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
     buttonText: { fontSize: 17, fontWeight: '600' },
 });

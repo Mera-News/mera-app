@@ -90,5 +90,5 @@ const styles = StyleSheet.create({
   chipBody: { minHeight: 44, justifyContent: 'center', paddingStart: 16, paddingEnd: 6 },
   remove: { width: 40, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   add: { justifyContent: 'center', paddingHorizontal: 16 },
-  chipText: { fontSize: 17, lineHeight: 22 },
+  chipText: { fontSize: 17, lineHeight: 26 },
 });

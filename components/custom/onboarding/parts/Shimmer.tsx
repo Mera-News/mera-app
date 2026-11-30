@@ -52,5 +52,5 @@ export default function Shimmer({ label, bars = ['90%', '60%'], barHeight = 12, 
 const styles = StyleSheet.create({
     wrap: { gap: 6, paddingVertical: 2 },
     bar: { borderRadius: 4 },
-    still: { fontSize: 13, lineHeight: 18 },
+    still: { fontSize: 13, lineHeight: 20 },
 });

@@ -101,7 +101,7 @@ export default function SourcesStep(_props: StepProps) {
 
 const styles = StyleSheet.create({
     root: { gap: 18 },
-    faint: { fontSize: 14, lineHeight: 19 },
+    faint: { fontSize: 14, lineHeight: 21 },
     // Cancels the rows' own mx-4 (1 rem, about 14 pt) so they line up with the field's edges.
     dropdown: { marginHorizontal: -14 },
 });

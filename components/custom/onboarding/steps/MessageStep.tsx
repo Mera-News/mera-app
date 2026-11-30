@@ -18,7 +18,7 @@ import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
 import { ROUND_SIZE } from '../parts/RoundButton';
-const LINE = 32;
+const LINE = 36;
 const REVEAL_MS = 400;
 const LINE_DELAY_MS = 150;
 
@@ -106,5 +106,5 @@ const styles = StyleSheet.create({
     mark: { alignSelf: 'center' },
     line: { fontSize: 24, lineHeight: LINE, fontWeight: '600', textAlign: 'center' },
     button: { minHeight: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
-    buttonText: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
+    buttonText: { fontSize: 17, lineHeight: 26, fontWeight: '600' },
 });

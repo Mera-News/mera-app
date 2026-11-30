@@ -177,9 +177,9 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
 
 const styles = StyleSheet.create({
   root: { gap: 20 },
-  sentence: { fontSize: 30, lineHeight: 38, fontWeight: '600' },
+  sentence: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
   denied: { gap: 12 },
-  faint: { fontSize: 15, lineHeight: 21 },
+  faint: { fontSize: 15, lineHeight: 22 },
   button: {
     minHeight: 52,
     borderRadius: 26,
@@ -187,5 +187,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonText: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
+  buttonText: { fontSize: 17, lineHeight: 26, fontWeight: '600' },
 });

@@ -121,5 +121,5 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   row: { height: ROW, alignItems: 'center', justifyContent: 'center' },
-  text: { fontSize: 20, lineHeight: 26 },
+  text: { fontSize: 20, lineHeight: 30 },
 });

@@ -59,5 +59,5 @@ export default function SuggestionList({ items, onToggle, disabled = false, test
 const styles = StyleSheet.create({
     row: { minHeight: 52, alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 8 },
     circle: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-    label: { flex: 1, fontSize: 17, lineHeight: 22, fontWeight: '500' },
+    label: { flex: 1, fontSize: 17, lineHeight: 26, fontWeight: '500' },
 });
