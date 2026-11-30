@@ -538,7 +538,8 @@ const styles = StyleSheet.create({
     },
     headerInner: { flexDirection: 'row', alignItems: 'center', gap: HEADER_GAP, paddingHorizontal: HEADER_OPTION_PAD },
     headerInnerNames: { paddingHorizontal: HEADER_METRICS.namesPad },
-    headerLabel: { fontSize: 15.5, lineHeight: 20 },
+    // >= 1.35x the size, so Devanagari and Thai marks are never clipped.
+    headerLabel: { fontSize: 15.5, lineHeight: 21 },
     headerLabelShrink: { flexShrink: 1 },
     // The leading edge, where the label meets its icon.
     labelOrigin: { transformOrigin: I18nManager.isRTL ? 'right center' : 'left center' },

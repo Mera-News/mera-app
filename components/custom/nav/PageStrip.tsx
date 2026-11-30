@@ -433,7 +433,7 @@ const styles = StyleSheet.create({
   // The title starts on the pills' 16pt line.
   title: {
     fontSize: 15.5,
-    lineHeight: 20,
+    lineHeight: 21,
     marginStart: ROW_START - HEADER_SIDE_PAD,
     marginEnd: 8,
     fontWeight: '700',
@@ -448,10 +448,11 @@ const styles = StyleSheet.create({
   pills: { flexDirection: 'row', alignItems: 'center', gap: PILL_GAP },
   pill: { height: PILL_HEIGHT, paddingHorizontal: 12, justifyContent: 'center' },
   pillInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  label: { fontSize: 17, lineHeight: 22 },
+  // Line heights >= 1.35x the size: Devanagari and Thai marks need the headroom.
+  label: { fontSize: 17, lineHeight: 23 },
   labelCentred: { textAlign: 'center' },
   widthReserve: { fontWeight: '600', height: 0, opacity: 0, overflow: 'hidden' },
-  flag: { fontSize: 13, lineHeight: 16 },
+  flag: { fontSize: 13, lineHeight: 18 },
   dot: { width: 7, height: 7, borderRadius: 4, marginLeft: -2 },
   // The pills' frame: 34 visible plus 5 above and below.
   editFrame: { paddingVertical: PILL_FRAME_PAD },
