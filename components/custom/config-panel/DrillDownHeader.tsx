@@ -112,7 +112,7 @@ const DrillDownHeader: React.FC<DrillDownHeaderProps> = ({
                 {titleContent ?? (
                     <Text
                         className="text-ink"
-                        style={{ fontSize: 17, lineHeight: 22, fontWeight: '600' }}
+                        style={{ fontSize: 17, lineHeight: 26, fontWeight: '600' }}
                         maxFontSizeMultiplier={1.2}
                         numberOfLines={titleNumberOfLines}
                         accessibilityRole="header"

@@ -10,7 +10,7 @@ import { resolvePlanDisplay } from '@/lib/algorithms/plan-display';
 import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import ReadingMeter, { useReadingFetch } from './ReadingMeter';
 
 /**
@@ -87,36 +87,27 @@ const SettingsUsageCard: React.FC = () => {
             style={{
                 gap: 10,
                 padding: 16,
-                borderRadius: 16,
-                backgroundColor: colors.surface,
-                borderWidth: 1,
-                borderColor: colors.line,
+                borderBottomWidth: StyleSheet.hairlineWidth,
+                borderBottomColor: colors.line,
             }}
         >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <View style={{ flex: 1 }}>
                     {planLabel ? (
-                        <Text testID="settings-plan-name" style={{ color: colors.ink, fontSize: 16, fontWeight: '700' }}>
+                        <Text testID="settings-plan-name" style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>
                             {planLabel}
                         </Text>
                     ) : null}
-                    <Text style={{ color: colors.ink2, fontSize: 13 }}>{promo ?? t('you.settings.yourPlan')}</Text>
+                    <Text style={{ color: colors.ink3, fontSize: 13 }}>{promo ?? t('you.settings.yourPlan')}</Text>
                 </View>
                 <Pressable
                     testID="settings-manage-plan"
                     onPress={() => router.push('/logged-in/preferences/manage-subscription')}
                     accessibilityRole="button"
                     accessibilityLabel={t('feedStatus.seePlans')}
-                    style={{
-                        minHeight: 44,
-                        paddingHorizontal: 14,
-                        borderRadius: 999,
-                        borderWidth: 1,
-                        borderColor: colors.trackBorder,
-                        justifyContent: 'center',
-                    }}
+                    style={{ minHeight: 44, paddingHorizontal: 14, justifyContent: 'center' }}
                 >
-                    <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '600' }}>{t('feedStatus.seePlans')}</Text>
+                    <Text style={{ color: colors.ink, fontSize: 15, fontWeight: '600' }}>{t('feedStatus.seePlans')}</Text>
                 </Pressable>
             </View>
             <ReadingMeter size="card" {...reading} />

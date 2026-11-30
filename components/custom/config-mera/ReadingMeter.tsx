@@ -132,7 +132,7 @@ const ReadingMeter: React.FC<ReadingMeterProps> = ({ used, online, size = 'card'
         return (
             <View testID="reading-meter" style={{ gap: 8 }}>
                 {modeRow}
-                <Text style={{ color: colors.muted, fontSize: 13 }}>{t('you.settings.usageOffline')}</Text>
+                <Text style={{ color: colors.ink3, fontSize: 13 }}>{t('you.settings.usageOffline')}</Text>
             </View>
         );
     }
@@ -145,7 +145,7 @@ const ReadingMeter: React.FC<ReadingMeterProps> = ({ used, online, size = 'card'
         : t('you.settings.readingUsed', { percent: new Intl.NumberFormat(lang, { style: 'percent' }).format(percent / 100) });
     const time = formatClockTime(m.resetAt, lang) ?? '';
     const height = size === 'screen' ? 6 : 4;
-    const small = { color: colors.ink2, fontSize: 13 } as const;
+    const small = { color: colors.ink3, fontSize: 13 } as const;
 
     return (
         <View testID="reading-meter" style={{ gap: 8 }}>
@@ -153,15 +153,15 @@ const ReadingMeter: React.FC<ReadingMeterProps> = ({ used, online, size = 'card'
             <View style={{ gap: 8 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
                     <Text style={{ color: colors.ink, fontSize: size === 'screen' ? 16 : 14, fontWeight: '600', flexShrink: 1 }}>{title}</Text>
-                    <Text testID="reading-percent" style={{ color: colors.ink2, fontSize: 13, fontVariant: ['tabular-nums'] }}>{percentText}</Text>
+                    <Text testID="reading-percent" style={{ color: colors.ink3, fontSize: 13, fontVariant: ['tabular-nums'] }}>{percentText}</Text>
                 </View>
                 <View
                     accessibilityRole="progressbar"
                     accessibilityLabel={title}
                     accessibilityValue={{ min: 0, max: 100, now: percent }}
-                    style={{ height, borderRadius: height / 2, backgroundColor: colors.trackFill, overflow: 'hidden' }}
+                    style={{ height, borderRadius: height / 2, backgroundColor: colors.line, overflow: 'hidden' }}
                 >
-                    <View style={{ width: `${percent}%`, height, backgroundColor: colors.accent }} />
+                    <View style={{ width: `${percent}%`, height, backgroundColor: colors.ink2 }} />
                 </View>
             </View>
             <Text style={small}>{t(m.resetDay === 'today' ? 'you.settings.resetsTodayAt' : 'you.settings.resetsTomorrowAt', { time })}</Text>

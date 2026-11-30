@@ -1,5 +1,5 @@
-// The grouped list look shared by the You pages and Settings: a rounded group
-// card, rows inside it (title, optional sub-line, trailing value, badge or
+// The flat list look shared by the You pages and Settings: a group of rows
+// with a hairline under each (title, optional sub-line, trailing value, badge or
 // chevron), a small intro line under a page title, and a section label.
 import BetaBadge from '@/components/custom/BetaBadge';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
@@ -24,7 +24,7 @@ export const ForwardChevron: React.FC<{ readonly color?: string; readonly size?:
     );
 };
 
-/** A rounded card holding rows, with a hairline between them. */
+/** Rows on the page ground, a hairline under each. */
 export const Group: React.FC<{
     readonly children: React.ReactNode;
     readonly testID?: string;
@@ -35,15 +35,12 @@ export const Group: React.FC<{
     return (
         <View
             testID={testID}
-            style={[
-                { borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.line, overflow: 'hidden' },
-                style,
-            ]}
+            style={style}
         >
             {rows.map((row, i) => (
                 <View
                     key={i}
-                    style={i > 0 ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line } : undefined}
+                    style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line }}
                 >
                     {row}
                 </View>
@@ -108,7 +105,7 @@ export const Row: React.FC<RowProps> = ({
                 ) : null}
             </View>
             {value ? (
-                <Text style={{ color: colors.ink2, fontSize: 15 }} numberOfLines={1}>
+                <Text style={{ color: colors.ink3, fontSize: 15 }} numberOfLines={1}>
                     {value}
                 </Text>
             ) : null}
@@ -137,10 +134,9 @@ export const Badge: React.FC<{
     readonly tone?: 'accent' | 'positive';
 }> = ({ label, icon, tone = 'accent' }) => {
     const colors = useColors();
-    const ink = tone === 'positive' ? colors.positive : colors.accentText;
+    const ink = tone === 'positive' ? colors.positive : colors.ink2;
     return (
-        <View style={styles.badge}>
-            <View style={[StyleSheet.absoluteFill, { backgroundColor: tone === 'positive' ? colors.positive : colors.accent, opacity: 0.16 }]} />
+        <View style={[styles.badge, { backgroundColor: colors.surface, borderColor: colors.line }]}>
             {icon ? <MaterialIcons name={icon} size={13} color={ink} /> : null}
             <Text scaleTier="chrome" style={{ color: ink, fontSize: 12, fontWeight: '600' }}>
                 {label}
@@ -187,7 +183,7 @@ export const GroupLabel: React.FC<{ readonly children: string; readonly color?: 
         <Text
             testID={testID}
             accessibilityRole="header"
-            style={{ color: color ?? colors.ink2, fontSize: 13, fontWeight: '700', marginTop: 14, marginBottom: 6, marginHorizontal: 4 }}
+            style={{ color: color ?? colors.ink3, fontSize: 13, lineHeight: 18, fontWeight: '600', marginTop: 14, marginBottom: 6, marginHorizontal: 4 }}
         >
             {children}
         </Text>
@@ -204,6 +200,6 @@ const styles = StyleSheet.create({
         height: 22,
         paddingHorizontal: 8,
         borderRadius: 999,
-        overflow: 'hidden',
+        borderWidth: 1,
     },
 });

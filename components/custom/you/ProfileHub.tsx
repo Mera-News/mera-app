@@ -9,6 +9,7 @@ import { composeLocationLabel, roleMeta } from '@/components/custom/locations/lo
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import { useAdjustedSources } from '@/components/custom/publication-preferences/use-adjusted-sources';
 import { Text } from '@/components/ui/text';
+import { View } from 'react-native';
 import { authClient } from '@/lib/auth-client';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
@@ -19,7 +20,7 @@ import { router, type Href } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Animated from 'react-native-reanimated';
-import { Badge, Group, Help, Row, ViewAll } from './rows';
+import { Badge, Group, GroupLabel, Help, Row, ViewAll } from './rows';
 import { useActiveTopicTexts, useHubFacts, useHubPlaces } from './use-hub-data';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
@@ -28,6 +29,19 @@ import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 /** Screens pushed inside the You (Settings) tab's stack. */
 type YouScreen = 'facts' | 'locations' | 'sources' | 'activity';
 const openYou = (screen: YouScreen) => router.push(`/logged-in/app_container/you/${screen}` as Href);
+
+/** A section label with its count on the right. */
+const SectionLabel: React.FC<{ readonly title: string; readonly count?: number }> = ({ title, count }) => {
+    const colors = useColors();
+    return (
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <GroupLabel>{title}</GroupLabel>
+            {count ? (
+                <Text style={{ color: colors.ink3, fontSize: 13, lineHeight: 18, marginTop: 14, marginBottom: 6, marginHorizontal: 4 }}>{count}</Text>
+            ) : null}
+        </View>
+    );
+};
 
 /** Facts shown before View all (owner: 4); places stay at 2. */
 const FACTS_SHOWN = 4;
@@ -105,8 +119,8 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
             <Help>{t('you.profile.subtitle')}</Help>
             {userPersona?.blockedByLlm ? <BlockedBanner reason={userPersona.blockedByLlmReason} /> : null}
 
+            <SectionLabel title={t('you.profile.facts')} count={facts?.length} />
             <Group testID="profile-card-facts">
-                <Row title={t('you.profile.facts')} bold value={facts && facts.length > 0 ? String(facts.length) : undefined} />
                 {facts && facts.length === 0 ? (
                     <Row testID="profile-facts-empty" title={t('you.profile.factsEmpty')} titleColor={colors.ink2} />
                 ) : null}
@@ -131,8 +145,8 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                 ) : null}
             </Group>
 
+            <SectionLabel title={t('you.profile.places')} count={places?.length} />
             <Group testID="profile-card-places">
-                <Row title={t('you.profile.places')} bold value={places && places.length > 0 ? String(places.length) : undefined} />
                 {places && places.length === 0 ? (
                     <Row
                         testID="profile-places-add"

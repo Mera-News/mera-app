@@ -22,7 +22,7 @@ const Button = ({ label, onPress, busy, testID }: { label: string; onPress: () =
     <Pressable
         onPress={busy ? undefined : onPress}
         disabled={busy}
-        className="bg-surface rounded-xl px-4 py-3 mt-1"
+        className="bg-surface border border-line rounded-xl px-4 py-3 mt-1"
         testID={testID}
     >
         <Text size="sm" className={busy ? 'text-ink-3 text-center' : 'text-ink text-center'}>
