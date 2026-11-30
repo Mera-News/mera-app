@@ -34,6 +34,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -139,6 +143,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -246,6 +254,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -351,6 +363,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -458,6 +474,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -563,6 +583,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -670,6 +694,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -775,6 +803,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -882,6 +914,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -987,6 +1023,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -1094,6 +1134,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -1199,6 +1243,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -1306,6 +1354,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -1411,6 +1463,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -1518,6 +1574,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -1623,6 +1683,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -1730,6 +1794,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -1835,6 +1903,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
@@ -1942,6 +2014,10 @@
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
         },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
+        },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
           "sentence": "I want to follow {blank}",
@@ -2047,6 +2123,10 @@
           "field": "Country",
           "noMatch": "No country found",
           "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+          "continue": "Continue"
         },
         "follow": {
           "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",

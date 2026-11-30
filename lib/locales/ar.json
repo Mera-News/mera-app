@@ -568,6 +568,10 @@
         "readLater": "You can read these once you're in the app.",
         "stopFollowing": "Stop following {{story}}",
         "removeSource": "Remove {{source}}"
+      },
+      "followIntro": {
+        "line": "For stories you want to track, just follow them. I'll catch every new article on them as it's published and leave the reading to you.",
+        "continue": "Continue"
       }
     }
   },

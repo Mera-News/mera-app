@@ -40,6 +40,9 @@ appId: ${APP_ID}
     id: "onboarding-country-NL"
 - tapOn:
     id: "onboarding-country-next"
+# The follow message, its own screen before the Follow step.
+- tapOn:
+    id: "onboarding-follow-intro-continue"
 # Follow: three typed stories, each ticked from its own suggestion row.
 - tapOn:
     id: "onboarding-follow-field-input"

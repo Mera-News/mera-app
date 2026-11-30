@@ -92,6 +92,8 @@ describe('the step rules', () => {
     it('with no row: Meet Mera when nothing is saved, else the first unmet minimum, else Sources', () => {
         expect(firstUnmetStep(ZERO)).toBe('meet');
         expect(firstUnmetStep({ ...ZERO, facts: 1 })).toBe('country');
+        expect(firstUnmetStep({ ...ZERO, country: 'NL' })).toBe('followIntro');
+        expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 1 })).toBe('follow');
         expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 3, facts: 2 })).toBe('facts');
         expect(firstUnmetStep({ country: 'NL', follows: 3, facts: 3, sources: 0 })).toBe('sources');
     });
@@ -149,6 +151,17 @@ describe('minimums and the top bar', () => {
     });
 });
 
+describe('the follow message', () => {
+    it('Continue leads to Follow, which is question 2 of 5', async () => {
+        await setSetting('onboarding_step', 'followIntro');
+        await open();
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-intro-continue'));
+        await screen.findByTestId('onboarding-step-follow');
+        expect(screen.getByTestId('onboarding-step-dots').props.accessibilityLabel).toBe('Step 2 of 5');
+        await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('follow'));
+    });
+});
+
 describe('layout', () => {
     it('only the news scrolls: the question sits outside the news scroll view', async () => {
         await setSetting('onboarding_step', 'facts');
@@ -195,6 +208,9 @@ describe('back', () => {
         await open();
         await screen.findByTestId('onboarding-step-follow');
 
+        // Follow's message screen sits between Country and Follow, with no dot of its own.
+        await fireEvent.press(screen.getByTestId('onboarding-back'));
+        await screen.findByTestId('onboarding-follow-intro');
         await fireEvent.press(screen.getByTestId('onboarding-back'));
         await screen.findByTestId('onboarding-step-country');
 

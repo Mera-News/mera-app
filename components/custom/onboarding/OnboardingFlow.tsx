@@ -14,6 +14,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BackHandler, Keyboard, ScrollView, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 import { usePublicationRowPrefs } from '@/components/custom/publication-preferences/use-publication-row-prefs';
 import { Appear } from '@/components/ui/appear';
@@ -60,6 +61,7 @@ import CountryStep from './steps/CountryStep';
 import FactsStep from './steps/FactsStep';
 import FollowStep from './steps/FollowStep';
 import MeetMeraStep from './steps/MeetMeraStep';
+import MessageStep from './steps/MessageStep';
 import NotificationsStep from './steps/NotificationsStep';
 import SourcesStep from './steps/SourcesStep';
 
@@ -83,6 +85,7 @@ interface OnboardingFlowProps {
 }
 
 export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowProps) {
+    const { t } = useTranslation();
     const colors = useColors();
     const insets = useSafeAreaInsets();
     const dir = useOnboardingDirection();
@@ -208,6 +211,21 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         return (
             <View style={[styles.root, { backgroundColor: colors.base }]} testID="onboarding-screen">
                 <MeetMeraStep onStart={() => goTo('country')} />
+            </View>
+        );
+    }
+
+    if (step === 'followIntro') {
+        return (
+            <View style={[styles.root, { backgroundColor: colors.base }]} testID="onboarding-screen">
+                <MessageStep
+                    line={t('onboarding.v2.followIntro.line')}
+                    button={t('onboarding.v2.followIntro.continue')}
+                    onNext={() => goTo('follow')}
+                    onBack={() => goTo('country')}
+                    testID="onboarding-follow-intro"
+                    buttonTestID="onboarding-follow-intro-continue"
+                />
             </View>
         );
     }
