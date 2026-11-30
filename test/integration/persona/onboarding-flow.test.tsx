@@ -152,13 +152,11 @@ describe('minimums and the top bar', () => {
 });
 
 describe('the follow message', () => {
-    it('Mera types the line, which a screen reader hears whole from the start; Continue does not wait', async () => {
+    it('shows the line and Continue at once, with no typing', async () => {
         await setSetting('onboarding_step', 'followIntro');
         await open();
         const line = await screen.findByTestId('onboarding-follow-intro-line');
-        expect(line.props.accessibilityLabel).toBe(
-            "Follow the stories you want to keep up with. I'll collect every new article as it's published, and leave the reading to you.",
-        );
+        expect(line.props.children).toBe("Follow a story and I'll gather every new article on it for you to read.");
         await fireEvent.press(screen.getByTestId('onboarding-follow-intro-continue'));
         await screen.findByTestId('onboarding-step-follow');
     });

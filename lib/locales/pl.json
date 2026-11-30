@@ -464,8 +464,8 @@
         "nextLocked": "Add {{left}} more to continue"
       },
       "meet": {
-        "line": "Hi, I'm Mera, an AI news assistant that finds the news that matters to you. Let's begin setting up your profile.",
-        "start": "Let's start"
+        "line": "Hi, I'm Mera, an AI news assistant that finds the news that matters to you.",
+        "start": "Let's set up your profile"
       },
       "country": {
         "mera": "Just fill in the blanks and I'll find your news.",
@@ -543,7 +543,7 @@
         "removeSource": "Remove {{source}}"
       },
       "followIntro": {
-        "line": "Follow the stories you want to keep up with. I'll collect every new article as it's published, and leave the reading to you.",
+        "line": "Follow a story and I'll gather every new article on it for you to read.",
         "continue": "Continue"
       }
     }

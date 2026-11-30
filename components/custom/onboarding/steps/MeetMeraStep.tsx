@@ -1,4 +1,4 @@
-// Screen 06, Meet Mera: the live mark, one line in her voice and "Let's start". The flow warms the
+// Screen 06, Meet Mera: the live mark, one line in her voice and "Let's set up your profile". The flow warms the
 // models and starts the persona load at mount (a failure there is silent), so nothing here waits on
 // them and the button is never blocked.
 import React from 'react';
@@ -11,7 +11,6 @@ export default function MeetMeraStep({ onStart }: MeetMeraProps) {
     const { t } = useTranslation();
     return (
         <MessageStep
-            live
             line={t('onboarding.v2.meet.line')}
             button={t('onboarding.v2.meet.start')}
             onNext={onStart}

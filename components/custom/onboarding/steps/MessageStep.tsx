@@ -1,6 +1,8 @@
-// A message screen of its own (Meet Mera, the follow message): Mera's mark big and centred, one line,
-// and a button. Not a counted question (no dots). The follow message has a back chevron to the
-// country step; Meet Mera has none (Back does nothing there).
+// A message screen of its own (Meet Mera, the follow message; canvas 06 and 09b): Mera's big animated
+// mark centred, one centred line under it, then a button. Not a counted question (no dots).
+// The mark fades in with a 6 pt rise over 400 ms and the line follows 150 ms later; Lite and Reduce
+// Motion show both at once. The follow message has a back chevron to the country step; Meet Mera has
+// none (Back does nothing there).
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -9,33 +11,48 @@ import { useTranslation } from 'react-i18next';
 
 import MeraLogo from '@/components/custom/MeraLogo';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import { Appear } from '@/components/ui/appear';
+import Animated, { Easing, withDelay, withTiming } from 'react-native-reanimated';
+
+import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
 import { ROUND_SIZE } from '../parts/RoundButton';
-import TypedLine from '../parts/TypedLine';
-
 const LINE = 32;
+const REVEAL_MS = 400;
+const LINE_DELAY_MS = 150;
+
+/**
+ * Fade in with a 6 pt rise over 400 ms (owner, canvas 06 and 09b). Its own worklet because the kit's
+ * Appear is 220 ms and still fades in Lite, where this screen shows at once (owner).
+ */
+const reveal = (delay: number) => () => {
+    'worklet';
+    const config = { duration: REVEAL_MS, easing: Easing.out(Easing.cubic) };
+    return {
+        initialValues: { opacity: 0, transform: [{ translateY: 6 }] },
+        animations: {
+            opacity: withDelay(delay, withTiming(1, config)),
+            transform: [{ translateY: withDelay(delay, withTiming(0, config)) }],
+        },
+    };
+};
 
 interface MessageStepProps {
     line: string;
     button: string;
     onNext: () => void;
     onBack?: () => void;
-    /** The mark runs its live animation (Meet Mera only). */
-    live?: boolean;
-    /** The follow message (09b): a 40 pt mark left of left-aligned text that Mera types out. */
-    beside?: boolean;
     testID: string;
     buttonTestID: string;
 }
 
-export default function MessageStep({ line, button, onNext, onBack, live = false, beside = false, testID, buttonTestID }: MessageStepProps) {
+export default function MessageStep({ line, button, onNext, onBack, testID, buttonTestID }: MessageStepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
     const insets = useSafeAreaInsets();
+    const moves = useMotionAllowed();
     return (
         <View style={[styles.root, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }]} testID={testID}>
             <View style={[styles.top, { flexDirection: dir.row }]}>
@@ -57,25 +74,18 @@ export default function MessageStep({ line, button, onNext, onBack, live = false
                     </Pressable>
                 ) : null}
             </View>
-            {beside ? (
-                <View style={styles.body}>
-                    <View style={[styles.beside, { flexDirection: dir.row }]}>
-                        <View {...DECORATIVE_ICON_A11Y}>
-                            <MeraLogo size={40} />
-                        </View>
-                        <TypedLine text={line} lineHeight={LINE} style={[styles.besideLine, { color: colors.ink }, dir.text]} testID={`${testID}-line`} />
-                    </View>
-                </View>
-            ) : (
-                <View style={[styles.body, styles.centred]}>
-                    <View {...DECORATIVE_ICON_A11Y}>
-                        <MeraLogo size={96} animated={live} scrollCards={live} />
-                    </View>
-                    <Appear rise={0}>
-                        <Text style={[styles.line, { color: colors.ink }]}>{line}</Text>
-                    </Appear>
-                </View>
-            )}
+            <View style={styles.body}>
+                <Animated.View {...DECORATIVE_ICON_A11Y} entering={moves ? reveal(0) : undefined} style={styles.mark}>
+                    <MeraLogo size={96} animated scrollCards />
+                </Animated.View>
+                <Animated.Text
+                    entering={moves ? reveal(LINE_DELAY_MS) : undefined}
+                    style={[styles.line, { color: colors.ink }, dir.flip ? { writingDirection: dir.text.writingDirection } : null]}
+                    testID={`${testID}-line`}
+                >
+                    {line}
+                </Animated.Text>
+            </View>
             <Pressable
                 onPress={onNext}
                 accessibilityRole="button"
@@ -92,10 +102,8 @@ const styles = StyleSheet.create({
     root: { flex: 1, paddingHorizontal: 20 },
     top: { minHeight: ROUND_SIZE },
     back: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center', marginStart: -12 },
-    body: { flex: 1, justifyContent: 'center' },
-    centred: { alignItems: 'center', gap: 28 },
-    beside: { alignItems: 'flex-start', gap: 14 },
-    besideLine: { flex: 1, fontSize: 24, lineHeight: LINE, fontWeight: '600' },
+    body: { flex: 1, justifyContent: 'center', gap: 28 },
+    mark: { alignSelf: 'center' },
     line: { fontSize: 24, lineHeight: LINE, fontWeight: '600', textAlign: 'center' },
     button: { minHeight: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
     buttonText: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
