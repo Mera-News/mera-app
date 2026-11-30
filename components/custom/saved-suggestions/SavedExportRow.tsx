@@ -8,7 +8,6 @@
 // On the Archive page the header names the list, so the row is Group by and
 // Export alone, in the list's own header.
 
-import { GlassPlate } from '@/components/custom/GlassSurface';
 import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
 import PageTitleRow from '@/components/custom/nav/PageTitleRow';
 import type { SavedList } from '@/lib/saved-state';
@@ -49,7 +48,6 @@ const RoundIcon: React.FC<{
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
             >
-                <GlassPlate />
                 <MaterialIcons name={icon} size={19} color={colors.ink} />
             </View>
             <Pressable
@@ -175,7 +173,8 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         height: BUTTON,
         borderRadius: BUTTON / 2,
         borderWidth: StyleSheet.hairlineWidth,
-        borderColor: c.trackBorder,
+        borderColor: c.line,
+        backgroundColor: c.surface,
         overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',

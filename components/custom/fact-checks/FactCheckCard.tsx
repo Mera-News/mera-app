@@ -12,7 +12,6 @@
 // 44pt frame is the frame itself, never hitSlop (QA measures a hitSlop target
 // as its glyph box). The meta row keeps clear of it.
 
-import { useNoteInk } from '@/components/custom/cards/FactChips';
 import { useTapGuard } from '@/components/custom/cards/use-tap-guard';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
@@ -58,7 +57,6 @@ const FactCheckCard: React.FC<FactCheckCardProps> = ({
 }) => {
     const { t } = useTranslation();
     const c = useColors();
-    const note = useNoteInk();
     // Opens on a TAP only: a release after a sideways drag is not a press.
     const tap = useTapGuard(onPress ? () => onPress(item) : undefined);
     const done = isFactCheckDone(item);
@@ -121,7 +119,7 @@ const FactCheckCard: React.FC<FactCheckCardProps> = ({
                     </Text>
                 )}
 
-                <View style={[styles.summary, { backgroundColor: note.box }]} testID={`${testIDPrefix}-summary-${item.id}`}>
+                <View style={[styles.summary, { backgroundColor: c.base }]} testID={`${testIDPrefix}-summary-${item.id}`}>
                     {outcome === 'pending' ? (
                         <>
                             <View style={[styles.dot, { backgroundColor: c.accent }]} testID={`${testIDPrefix}-checking-${item.id}`} />

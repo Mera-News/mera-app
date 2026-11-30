@@ -160,7 +160,7 @@ export const ShareBar: React.FC<{ readonly share: number; readonly strong?: bool
             accessible={false}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
-            style={[styles.bar, { backgroundColor: c.surface }]}
+            style={[styles.bar, { backgroundColor: c.surfaceRaised }]}
         >
             <View
                 style={[

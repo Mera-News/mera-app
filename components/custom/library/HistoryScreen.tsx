@@ -24,7 +24,7 @@ import { Text } from '@/components/ui/text';
 import type { VisitedPublication } from '@/lib/database/services/publication-visit-service';
 import { calendarDaysAgo, formatDayMonth } from '@/lib/stats/visited-publications';
 import { useDisplayPublication, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
-import { useColors, useThemeMode } from '@/lib/theme/tokens';
+import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -84,10 +84,9 @@ const TableRow: React.FC<{
 const SupportNote: React.FC = () => {
     const { t } = useTranslation();
     const c = useColors();
-    const mode = useThemeMode();
     return (
         <View
-            style={[styles.note, { backgroundColor: mode === 'light' ? c.surface : 'rgba(0,0,0,0.25)' }]}
+            style={[styles.note, { backgroundColor: c.surface, borderColor: c.line, borderWidth: StyleSheet.hairlineWidth }]}
             testID="history-support-note"
         >
             <MaterialIcons name="volunteer-activism" size={22} color={c.accent} accessible={false} />
