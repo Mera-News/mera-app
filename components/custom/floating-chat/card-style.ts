@@ -32,6 +32,5 @@ export function chatCardStyles(c: ThemeColors) {
     chip: { backgroundColor: 'transparent', borderWidth: 1, borderColor: c.line },
     // AskChoiceCard's Save all: the one filled chip.
     chipOn: { backgroundColor: c.accent, borderColor: c.accent },
-    chipOnLabel: { color: c.onAccent },
   } as const;
 }
