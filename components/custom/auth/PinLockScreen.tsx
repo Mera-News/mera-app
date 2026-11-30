@@ -1,3 +1,4 @@
+import { useColors } from '@/lib/theme/tokens';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { Box } from '@/components/ui/box';
 import { Button, ButtonText } from '@/components/ui/button';
@@ -42,6 +43,7 @@ const PinLockScreen: React.FC<PinLockScreenProps> = ({
 }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const colors = useColors();
   const isConnected = useIsConnected();
 
   const [pin, setPin] = useState('');
@@ -155,7 +157,7 @@ const PinLockScreen: React.FC<PinLockScreenProps> = ({
 
           {showForgot && (
             <Pressable onPress={() => setShowForgotModal(true)} hitSlop={8}>
-              <Text className="text-primary-400 text-sm">{t('pin.forgot')}</Text>
+              <Text className="text-sm" style={{ color: colors.accentText }}>{t('pin.forgot')}</Text>
             </Pressable>
           )}
         </VStack>

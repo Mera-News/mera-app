@@ -1,3 +1,4 @@
+import { useColors } from '@/lib/theme/tokens';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { Box } from '@/components/ui/box';
 import { Pressable } from '@/components/ui/pressable';
@@ -34,6 +35,7 @@ const PinSetupScreen: React.FC<PinSetupScreenProps> = ({
 }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const colors = useColors();
 
   const [phase, setPhase] = useState<Phase>('enter');
   const [firstPin, setFirstPin] = useState('');
@@ -153,7 +155,7 @@ const PinSetupScreen: React.FC<PinSetupScreenProps> = ({
               // A 44pt frame, not text-sized: C-SEC measured 45x21pt.
               style={{ minWidth: 44, minHeight: 44, justifyContent: 'center', alignItems: 'center' }}
             >
-              <Text className="text-primary-400 text-sm">
+              <Text className="text-sm" style={{ color: colors.accentText }}>
                 {phase === 'confirm' ? t('pin.startOver') : t('common.cancel')}
               </Text>
             </Pressable>
