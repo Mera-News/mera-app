@@ -101,10 +101,9 @@ describe('readingScoreBand', () => {
 });
 
 describe('readingScoreInk', () => {
-    it('is the site colour for the mode, never swapped', () => {
-        expect(readingScoreInk(92, 'dark')).toBe('#34D399');
-        expect(readingScoreInk(92, 'light')).toBe('#059669');
-        expect(readingScoreInk(40, 'dark')).toBe('#F97316');
-        expect(readingScoreInk(40, 'light')).toBe('#C2410C');
+    it('maps the bands to positive, ink2, warning and ink3, never red: no band takes negative or the signal', () => {
+        const c = { positive: 'P', ink2: 'I2', warning: 'W', ink3: 'I3' };
+        expect([92, 80, 60, 40].map((s) => readingScoreInk(s, c))).toEqual(['P', 'I2', 'W', 'I3']);
+        expect([90, 75, 50, 49].map((s) => readingScoreInk(s, c))).toEqual(['P', 'I2', 'W', 'I3']);
     });
 });

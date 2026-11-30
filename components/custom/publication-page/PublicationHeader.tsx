@@ -8,7 +8,7 @@ import { TYPE_SCALE } from '@/lib/algorithms/scale';
 import { WEBSITE_URL } from '@/lib/config/branding';
 import logger from '@/lib/logger';
 import { inlineSign } from '@/lib/motion';
-import { useColors, useThemeMode } from '@/lib/theme/tokens';
+import { useColors } from '@/lib/theme/tokens';
 import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -92,7 +92,6 @@ const ARC = { size: 14, r: 6, stroke: 2 } as const;
  *  mirrored in right-to-left. Colour comes from the helper, never a class. */
 const ScoreArc: React.FC<{ readonly score: number }> = ({ score }) => {
     const colors = useColors();
-    const mode = useThemeMode();
     const c = 2 * Math.PI * ARC.r;
     const mid = ARC.size / 2;
     return (
@@ -103,7 +102,7 @@ const ScoreArc: React.FC<{ readonly score: number }> = ({ score }) => {
                 cy={mid}
                 r={ARC.r}
                 strokeWidth={ARC.stroke}
-                stroke={readingScoreInk(score, mode)}
+                stroke={readingScoreInk(score, colors)}
                 fill="none"
                 strokeDasharray={[(c * score) / 100, c]}
                 strokeLinecap="round"

@@ -3,6 +3,7 @@
 // no i18n, no database.
 
 import { secureUrlOrNull } from '@/lib/algorithms/secure-url';
+import type { ThemeColors } from '@/lib/theme/tokens';
 
 /**
  * The publication's HOMEPAGE link, upgraded to https. The catalogue stores
@@ -104,12 +105,15 @@ export function readingScoreBand(score: number): ReadingScoreBand {
     return score >= 90 ? 'top' : score >= 75 ? 'good' : score >= 50 ? 'fair' : 'low';
 }
 
-/** The score arc's ink per theme mode and band; the site's colours. Never red. */
-export const READING_SCORE_INK = {
-    dark: { top: '#34D399', good: '#A3E635', fair: '#FBBF24', low: '#F97316' },
-    light: { top: '#059669', good: '#65A30D', fair: '#D97706', low: '#C2410C' },
-} as const;
+/** The score arc's ink per band, as theme tokens. Never red, never the crimson signal. */
+export const READING_SCORE_TOKEN: Record<ReadingScoreBand, 'positive' | 'ink2' | 'warning' | 'ink3'> = {
+    top: 'positive',
+    good: 'ink2',
+    fair: 'warning',
+    low: 'ink3',
+};
 
-export function readingScoreInk(score: number, mode: 'dark' | 'light'): string {
-    return READING_SCORE_INK[mode][readingScoreBand(score)];
+/** The arc's colour from the caller's theme colours (`useColors()`), so this file stays pure. */
+export function readingScoreInk(score: number, c: Pick<ThemeColors, 'positive' | 'ink2' | 'warning' | 'ink3'>): string {
+    return c[READING_SCORE_TOKEN[readingScoreBand(score)]];
 }
