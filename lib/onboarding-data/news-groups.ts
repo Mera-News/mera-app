@@ -166,3 +166,33 @@ export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNews
     groups.push(headlineGroup('world', input.world, 0));
     return groups;
 }
+
+/** What the screen remembers between builds: when each fact card was first shown, and which groups it has seen. */
+export type ShownState = { readonly shown: ShownLedger; readonly groupKeys: readonly string[] };
+
+/**
+ * The next screen memory after a build, or `prev` itself when nothing changed. A fact card gets its
+ * first-shown time once; when a group the screen had not seen appears, leaving cards are forgotten,
+ * so the next build drops them.
+ */
+export function nextShownState(prev: ShownState, groups: readonly OnboardingNewsGroup[], now: number): ShownState {
+    const keys = groups.map((g) => g.key);
+    const added = keys.some((k) => !prev.groupKeys.includes(k));
+    let changed = added;
+    const shown: Record<string, Record<string, number>> = {};
+    for (const g of groups) {
+        const ledger: Record<string, number> = { ...(prev.shown[g.key] ?? {}) };
+        for (const c of g.cards) {
+            if (c.kind !== 'fact') continue;
+            if (added && c.leaving) {
+                delete ledger[c.key];
+                changed = true;
+            } else if (ledger[c.key] === undefined) {
+                ledger[c.key] = now;
+                changed = true;
+            }
+        }
+        if (Object.keys(ledger).length) shown[g.key] = ledger;
+    }
+    return changed ? { shown, groupKeys: keys } : prev;
+}

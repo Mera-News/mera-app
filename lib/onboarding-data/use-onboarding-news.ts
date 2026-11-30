@@ -18,16 +18,19 @@ import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 
 import { useHeadlineGroup } from './news-fetch';
-import { buildOnboardingNewsGroups, type NewsGroupInput, type OnboardingNewsGroup, type ShownLedger } from './news-groups';
+import { buildOnboardingNewsGroups, nextShownState, type NewsGroupInput, type OnboardingNewsGroup, type ShownState } from './news-groups';
 import { isCountryRow, preferredSourceGroups } from './progress';
 
 const TICK_MS = 1_000;
 
 type Answers = Pick<NewsGroupInput, 'facts' | 'stories' | 'preferredNames'> & {
     country: { code: string; createdAt: number } | null;
+    /** When this read landed. */
+    at: number;
 };
 
-const NO_ANSWERS: Answers = { country: null, facts: [], stories: [], preferredNames: [] };
+const NO_ANSWERS: Answers = { country: null, facts: [], stories: [], preferredNames: [], at: 0 };
+const NO_MEMORY: ShownState = { shown: {}, groupKeys: [] };
 
 function countryOf(locations: readonly LocationModel[]): Answers['country'] {
     const row = locations.find(isCountryRow) ?? locations.find((l) => l.role === 'home');
@@ -50,6 +53,7 @@ function useAnswers(): Answers {
                         createdAt: s.createdAt.getTime(),
                     })),
                     preferredNames: preferredSourceGroups(prefs).flatMap((g) => g.names),
+                    at: Date.now(),
                 }),
         );
         return () => sub.unsubscribe();
@@ -73,8 +77,10 @@ export function useOnboardingNews(): {
     const suggestions = useForYouStore((s) => s.suggestions);
     const world = useHeadlineGroup(null);
     const country = useHeadlineGroup(answers.country?.code ?? null, answers.country !== null);
-    const [shown, setShown] = useState<ShownLedger>({});
-    const [tick, setTick] = useState(0);
+    const [memory, setMemory] = useState<ShownState>(NO_MEMORY);
+    const [clock, setClock] = useState(() => Date.now());
+    // An answer saved since the last tick must not read as being in the future.
+    const now = Math.max(clock, answers.at);
 
     const groups = useMemo(
         () =>
@@ -87,44 +93,21 @@ export function useOnboardingNews(): {
                 facts: answers.facts,
                 stories: answers.stories,
                 preferredNames: answers.preferredNames,
-                now: Date.now(),
-                shown,
+                now,
+                shown: memory.shown,
             }),
-        // `tick` re-runs the build with a fresh clock.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        [world.status, world.articles, country.status, country.articles, answers, suggestions, shown, tick],
+        [world.status, world.articles, country.status, country.articles, answers, suggestions, now, memory.shown],
     );
 
-    // First-shown times, and the leaving cards dropped once a newer group arrives.
-    const groupKeys = groups.map((g) => g.key).join('|');
-    const [seenKeys, setSeenKeys] = useState(groupKeys);
-    useEffect(() => {
-        const added = groupKeys.split('|').some((k) => !seenKeys.split('|').includes(k));
-        const now = Date.now();
-        let changed = false;
-        const next: Record<string, Record<string, number>> = {};
-        for (const g of groups) {
-            const ledger = { ...(shown[g.key] ?? {}) };
-            for (const c of g.cards) {
-                if (c.kind !== 'fact') continue;
-                if (added && c.leaving) {
-                    delete ledger[c.key];
-                    changed = true;
-                } else if (ledger[c.key] === undefined) {
-                    ledger[c.key] = now;
-                    changed = true;
-                }
-            }
-            if (Object.keys(ledger).length) next[g.key] = ledger;
-        }
-        if (added) setSeenKeys(groupKeys);
-        if (changed) setShown(next);
-    }, [groups, groupKeys, seenKeys, shown]);
+    // Derived state, set during render (React's "store information from previous renders" pattern):
+    // it settles in one extra render because nextShownState returns `memory` itself once nothing changes.
+    const nextMemory = nextShownState(memory, groups, now);
+    if (nextMemory !== memory) setMemory(nextMemory);
 
     const moving = isMoving(groups);
     useEffect(() => {
         if (!moving) return;
-        const id = setInterval(() => setTick((n) => n + 1), TICK_MS);
+        const id = setInterval(() => setClock(Date.now()), TICK_MS);
         return () => clearInterval(id);
     }, [moving]);
 
