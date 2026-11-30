@@ -26,12 +26,12 @@ export const GlassHeaderAndroidBackdrop: React.FC = () => null;
 export const GLASS_EDGE = 'border border-line';
 
 /** Absolute-fill opaque `surface` fill. `tint` is accepted for old call sites and ignored. */
-export const GlassPlate: React.FC<{ tint?: string; style?: StyleProp<ViewStyle> }> = ({ style }) => (
-  <View
-    pointerEvents="none"
-    style={[StyleSheet.absoluteFill, { backgroundColor: useColors().surface }, style]}
-  />
-);
+// A header passes its tint (the page colour, so headers carry no band); other
+// plates default to the surface.
+export const GlassPlate: React.FC<{ tint?: string; style?: StyleProp<ViewStyle> }> = ({ tint, style }) => {
+  const { surface } = useColors();
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: tint ?? surface }, style]} />;
+};
 
 /** The plate for chips and chrome-like pills: an opaque `surface` fill. */
 export const TranslucentPlate: React.FC<{ style?: StyleProp<ViewStyle> }> = ({ style }) => (
