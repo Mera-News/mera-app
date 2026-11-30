@@ -45,7 +45,7 @@ const base = (over: Partial<NewsGroupInput> = {}): NewsGroupInput => ({
     suggestions: [],
     facts: [],
     stories: [],
-    preferredNames: [],
+    preferredSources: [],
     now: NOW,
     shown: {},
     ...over,
@@ -85,6 +85,7 @@ describe('onboarding news groups', () => {
             hits.slice(0, 5).map((h) => h._id),
         );
         expect(byKey['follow:b'].cards).toHaveLength(1);
+        expect(byKey['follow:a'].storyId).toBe('a');
         expect(byKey['follow:c'].status).toBe('empty');
         const fresh = buildOnboardingNewsGroups(
             base({ stories: [{ id: 'd', label: 'D', topicId: 't9', memberIds: [], createdAt: NOW - 5_000 }] }),
@@ -155,20 +156,28 @@ describe('onboarding news groups', () => {
         });
     });
 
-    it('sources: topic-matched rows from preferred publications, newest first, top 5, all starred', () => {
+    it('sources: one group per picked publication, newest pick on top, its topic-matched rows newest first, top 5, starred', () => {
         const topic = [{ topicId: 't1', text: 'x' }];
         const mine = [1, 2, 3, 4, 5, 6].map((i) =>
             row({ ageH: i, publication_name: i % 2 ? '  the  Daily ' : 'Daily Alt', matchedTopics: topic }),
         );
         const headlineOnly = row({ publication_name: 'The Daily', matchedTopics: [{ topicId: null, text: 'h' }] });
-        const notPreferred = row({ publication_name: 'Other', matchedTopics: topic });
+        const other = row({ publication_name: 'Other Times', matchedTopics: topic });
+        const daily = { key: 'publisher:p1', publisherId: 'p1', names: ['The Daily', 'Daily Alt'], label: 'The Daily', createdAt: 500 };
+        const times = { key: 'name:other times', publisherId: null, names: ['Other Times'], label: 'Other Times', createdAt: 600 };
         const groups = buildOnboardingNewsGroups(
-            base({ suggestions: [...mine, headlineOnly, notPreferred], preferredNames: ['The Daily', 'Daily Alt'] }),
+            base({ suggestions: [...mine, headlineOnly, other], preferredSources: [daily, times] }),
         );
-        expect(groups[0].key).toBe('sources');
-        const cards = groups[0].cards;
+        expect(groups.map((g) => g.key)).toEqual(['source:name:other times', 'source:publisher:p1', 'world']);
+        expect(groups[1]).toMatchObject({
+            kind: 'sources',
+            subject: 'The Daily',
+            source: { key: 'publisher:p1', publisherId: 'p1', names: ['The Daily', 'Daily Alt'] },
+        });
+        const cards = groups[1].cards;
         expect(cards.map((c) => (c.kind === 'row' ? c.suggestion._id : ''))).toEqual(mine.slice(0, 5).map((m) => m._id));
         expect(cards.every((c) => c.kind === 'row' && c.starred === true)).toBe(true);
+        expect(groups[0].cards.map((c) => (c.kind === 'row' ? c.suggestion._id : ''))).toEqual([other._id]);
         expect(buildOnboardingNewsGroups(base()).some((g) => g.kind === 'sources')).toBe(false);
     });
 

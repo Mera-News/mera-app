@@ -27,10 +27,20 @@ export type OnboardingCard =
 export type OnboardingGroupKind = 'world' | 'country' | 'follow' | 'fact' | 'sources';
 export type OnboardingGroupStatus = 'loading' | 'ready' | 'empty' | 'offline' | 'error';
 
+/** What a picked source's heading needs to unpick it: its preference group and every name it was written under. */
+export type SourceRef = { key: string; publisherId: string | null; names: readonly string[] };
+
+/** A publication picked as preferred, one per publication (`preferredSourceGroups`). */
+export type PreferredSource = SourceRef & { label: string; createdAt: number };
+
 export type OnboardingNewsGroup = {
     key: string;
     kind: OnboardingGroupKind;
     subject?: string;
+    /** Follow groups: the followed story's id. */
+    storyId?: string;
+    /** Sources groups: the picked publication. */
+    source?: SourceRef;
     status: OnboardingGroupStatus;
     cards: OnboardingCard[];
     createdAt: number;
@@ -49,8 +59,8 @@ export type NewsGroupInput = {
     facts: readonly { id: string; statement: string; createdAt: number }[];
     /** Active followed stories; `topicId` null for a legacy story that has only member ids. */
     stories: readonly { id: string; label: string; topicId: string | null; memberIds: readonly string[]; createdAt: number }[];
-    /** Every source name of the preferred publications (`preferredSourceGroups(...).flatMap((g) => g.names)`). */
-    preferredNames: readonly string[];
+    /** The picked publications; each gets its own group. */
+    preferredSources: readonly PreferredSource[];
     now: number;
     shown: ShownLedger;
 };
@@ -96,6 +106,7 @@ function followGroup(
     return {
         key: `follow:${story.id}`,
         kind: 'follow',
+        storyId: story.id,
         subject: story.label,
         status: cards.length ? 'ready' : noRowsStatus(story.createdAt, now),
         cards,
@@ -141,26 +152,32 @@ function factGroup(
     return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
 }
 
-function sourcesGroup(input: NewsGroupInput): OnboardingNewsGroup | null {
-    const names = new Set(input.preferredNames.map(normalizePrefName).filter(Boolean));
-    if (!names.size) return null;
-    const cards = input.suggestions
+/** One group per picked publication: its topic-matched rows (never headline-only ones), newest first, all starred. */
+function sourceGroup(source: PreferredSource, rows: readonly ForYouSuggestion[]): OnboardingNewsGroup {
+    const names = new Set(source.names.map(normalizePrefName).filter(Boolean));
+    const cards = rows
         .filter((s) => !isTerminal(s) && s.publication_name != null && names.has(normalizePrefName(s.publication_name)))
         .filter((s) => s.matchedTopics.some((m) => m.topicId != null))
         .sort(newestFirst)
         .slice(0, GROUP_CARD_CAP)
         .map((suggestion): OnboardingCard => ({ kind: 'row', key: `row:${suggestion._id}`, suggestion, starred: true }));
-    // The last answer given, so it sorts first.
-    return { key: 'sources', kind: 'sources', status: cards.length ? 'ready' : 'empty', cards, createdAt: input.now };
+    return {
+        key: `source:${source.key}`,
+        kind: 'sources',
+        subject: source.label,
+        source: { key: source.key, publisherId: source.publisherId, names: source.names },
+        status: cards.length ? 'ready' : 'empty',
+        cards,
+        createdAt: source.createdAt,
+    };
 }
 
 export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNewsGroup[] {
     const groups: OnboardingNewsGroup[] = [
         ...input.stories.map((s) => followGroup(s, input.suggestions, input.now)),
         ...input.facts.map((f) => factGroup(f, input.suggestions, input.shown[`fact:${f.id}`] ?? {}, input.now)),
+        ...input.preferredSources.map((p) => sourceGroup(p, input.suggestions)),
     ];
-    const sources = sourcesGroup(input);
-    if (sources) groups.push(sources);
     if (input.country) groups.push(headlineGroup('country', input.country, input.country.createdAt, input.country.subject));
     groups.sort((a, b) => b.createdAt - a.createdAt);
     groups.push(headlineGroup('world', input.world, 0));

@@ -23,13 +23,13 @@ import { isCountryRow, preferredSourceGroups } from './progress';
 
 const TICK_MS = 1_000;
 
-type Answers = Pick<NewsGroupInput, 'facts' | 'stories' | 'preferredNames'> & {
+type Answers = Pick<NewsGroupInput, 'facts' | 'stories' | 'preferredSources'> & {
     country: { code: string; createdAt: number } | null;
     /** When this read landed. */
     at: number;
 };
 
-const NO_ANSWERS: Answers = { country: null, facts: [], stories: [], preferredNames: [], at: 0 };
+const NO_ANSWERS: Answers = { country: null, facts: [], stories: [], preferredSources: [], at: 0 };
 const NO_MEMORY: ShownState = { shown: {}, groupKeys: [] };
 
 function countryOf(locations: readonly LocationModel[]): Answers['country'] {
@@ -52,7 +52,14 @@ function useAnswers(): Answers {
                         memberIds: s.memberArticleIds ?? [],
                         createdAt: s.createdAt.getTime(),
                     })),
-                    preferredNames: preferredSourceGroups(prefs).flatMap((g) => g.names),
+                    // One per picked publication; picked when its newest row was written.
+                    preferredSources: preferredSourceGroups(prefs).map((g) => ({
+                        key: g.key,
+                        publisherId: g.publisherId,
+                        names: g.names,
+                        label: g.rows[0].publicationName,
+                        createdAt: Math.max(...g.rows.map((r) => r.createdAt.getTime())),
+                    })),
                     at: Date.now(),
                 }),
         );
@@ -92,7 +99,7 @@ export function useOnboardingNews(): {
                 suggestions,
                 facts: answers.facts,
                 stories: answers.stories,
-                preferredNames: answers.preferredNames,
+                preferredSources: answers.preferredSources,
                 now,
                 shown: memory.shown,
             }),
