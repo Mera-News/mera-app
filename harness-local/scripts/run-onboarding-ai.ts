@@ -80,6 +80,11 @@ function cases(): Case[] {
     const country = lang.country.name;
     out.push({ lang, name: 'follow-hints', input: { task: 'follow-hints', country, headlines: lang.headlines } });
     lang.followTyped.forEach((typed, i) => out.push({ lang, name: `follow-complete-${i}`, input: { task: 'follow-complete', country, typed, picked: [], today: TODAY } }));
+    // The device walk's shape: a Hindi reader in the Netherlands with two stories already picked, where a
+    // mixed Hindi and English answer was seen on screen.
+    if (lang.code === 'hi') {
+      out.push({ lang, name: 'follow-complete-walk', input: { task: 'follow-complete', country: 'Netherlands', typed: 'अंतरिक्ष अन्वेषण', picked: ['फॉर्मूला वन 2026 सीज़न', 'नेदरलैंड में इलेक्ट्रिक वाहन नीति'], today: TODAY } });
+    }
     out.push({ lang, name: 'fact-hints', input: { task: 'fact-hints', country, place: lang.home } });
     lang.placeTyped.forEach((typed, i) => out.push({ lang, name: `places-${i}`, input: { task: 'places', country, typed } }));
     lang.factTyped.forEach((typed, i) => out.push({ lang, name: `clean-fact-${i}`, input: { task: 'clean-fact', country, typed, place: lang.home } }));
