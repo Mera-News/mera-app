@@ -3,6 +3,10 @@ import { vars } from 'nativewind';
 
 import { themeCssVars } from '@/lib/theme/tokens';
 
+// Steps the app uses as TEXT (primary-400, typography-300/400, error-400,
+// warning-400) hold a text-safe value, >= 4.5:1 on base and surface in their
+// theme (the ink3 or status token), so they break the ramp's even spacing on
+// purpose. The contrast gate checks every text step against these values.
 export const config = {
   light: vars({
     ...themeCssVars('light'),
@@ -12,7 +16,7 @@ export const config = {
     '--color-primary-100': '255 255 255',
     '--color-primary-200': '200 200 206',
     '--color-primary-300': '165 165 171',
-    '--color-primary-400': '120 120 126',
+    '--color-primary-400': '95 95 102',
     '--color-primary-500': '66 66 66',
     '--color-primary-600': '56 56 56',
     '--color-primary-700': '46 46 46',
@@ -54,7 +58,7 @@ export const config = {
     '--color-error-100': '243 221 221',
     '--color-error-200': '232 190 190',
     '--color-error-300': '218 148 148',
-    '--color-error-400': '199 94 94',
+    '--color-error-400': '180 40 40',
     '--color-error-500': '180 40 40',
     '--color-error-600': '158 35 35',
     '--color-error-700': '135 30 30',
@@ -82,7 +86,7 @@ export const config = {
     '--color-warning-100': '237 230 216',
     '--color-warning-200': '221 208 182',
     '--color-warning-300': '199 176 134',
-    '--color-warning-400': '171 136 73',
+    '--color-warning-400': '143 97 12',
     '--color-warning-500': '143 97 12',
     '--color-warning-600': '126 85 11',
     '--color-warning-700': '107 73 9',
@@ -109,8 +113,8 @@ export const config = {
     '--color-typography-50': '247 247 249',
     '--color-typography-100': '255 255 255',
     '--color-typography-200': '214 214 220',
-    '--color-typography-300': '165 165 171',
-    '--color-typography-400': '130 130 136',
+    '--color-typography-300': '95 95 102',
+    '--color-typography-400': '95 95 102',
     '--color-typography-500': '95 95 102',
     '--color-typography-600': '80 80 84',
     '--color-typography-700': '66 66 66',
@@ -208,7 +212,7 @@ export const config = {
     '--color-error-100': '64 43 42',
     '--color-error-200': '93 55 53',
     '--color-error-300': '135 71 68',
-    '--color-error-400': '188 92 87',
+    '--color-error-400': '240 112 106',
     '--color-error-500': '240 112 106',
     '--color-error-600': '242 129 124',
     '--color-error-700': '244 148 143',
@@ -236,7 +240,7 @@ export const config = {
     '--color-warning-100': '62 51 35',
     '--color-warning-200': '89 70 39',
     '--color-warning-300': '128 96 44',
-    '--color-warning-400': '178 130 52',
+    '--color-warning-400': '227 163 59',
     '--color-warning-500': '227 163 59',
     '--color-warning-600': '230 174 83',
     '--color-warning-700': '234 186 108',
@@ -263,8 +267,8 @@ export const config = {
     '--color-typography-50': '38 38 38',
     '--color-typography-100': '48 48 48',
     '--color-typography-200': '58 58 58',
-    '--color-typography-300': '90 90 90',
-    '--color-typography-400': '110 110 110',
+    '--color-typography-300': '142 142 146',
+    '--color-typography-400': '142 142 146',
     '--color-typography-500': '142 142 142',
     '--color-typography-600': '160 160 160',
     '--color-typography-700': '180 180 180',
