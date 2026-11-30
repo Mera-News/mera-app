@@ -152,8 +152,8 @@ const ReadingMeter: React.FC<ReadingMeterProps> = ({ used, online, size = 'card'
             {modeRow}
             <View style={{ gap: 8 }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-                    <Text style={{ color: colors.ink, fontSize: size === 'screen' ? 16 : 14, fontWeight: '600', flexShrink: 1 }}>{title}</Text>
-                    <Text testID="reading-percent" style={{ color: colors.ink3, fontSize: 13, fontVariant: ['tabular-nums'] }}>{percentText}</Text>
+                    <Text style={{ color: colors.ink2, fontSize: size === 'screen' ? 16 : 14, fontWeight: '600', flexShrink: 1 }}>{title}</Text>
+                    <Text testID="reading-percent" style={{ color: colors.ink2, fontSize: 13, fontVariant: ['tabular-nums'] }}>{percentText}</Text>
                 </View>
                 <View
                     accessibilityRole="progressbar"

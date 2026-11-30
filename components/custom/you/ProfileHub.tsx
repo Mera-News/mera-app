@@ -37,7 +37,7 @@ const SectionLabel: React.FC<{ readonly title: string; readonly count?: number }
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <GroupLabel>{title}</GroupLabel>
             {count ? (
-                <Text style={{ color: colors.ink3, fontSize: 13, lineHeight: 18, marginTop: 14, marginBottom: 6, marginHorizontal: 4 }}>{count}</Text>
+                <Text style={{ color: colors.ink3, fontSize: 13, lineHeight: 18, marginTop: 14, marginBottom: 6, marginStart: 4, marginEnd: 16 }}>{count}</Text>
             ) : null}
         </View>
     );
