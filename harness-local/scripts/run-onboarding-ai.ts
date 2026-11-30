@@ -32,7 +32,8 @@ interface Lang {
   /** Letters of the reader's script, for display fields. */
   script: RegExp;
   headlines: string[];
-  followTyped: string;
+  /** Typed follow queries; Hindi carries a Devanagari and a Latin-typed one, both of which must get Hindi labels. */
+  followTyped: string[];
   placeTyped: string[];
   factTyped: string[];
   home: string;
@@ -43,27 +44,27 @@ const LANGS: Lang[] = [
   {
     code: 'en', languageName: 'English', country: { code: 'GB', name: 'United Kingdom' }, script: LATIN, home: 'Manchester',
     headlines: ['Junior doctors announce new strike dates', 'Bank of England holds interest rates', 'Rail fares to rise in March', 'Water company fined over sewage spills', 'Premier League club sold to US investors', 'Energy price cap to fall in January', 'Housing target missed again, report says', 'Storm warning issued for the north west'],
-    followTyped: 'housing cri', placeTyped: ['ancoats', 'Manchester'], factTyped: ['work as a nurse at the royal infirmary', 'have two kids in primary school'],
+    followTyped: ['housing cri'], placeTyped: ['ancoats', 'Manchester'], factTyped: ['work as a nurse at the royal infirmary', 'have two kids in primary school'],
   },
   {
     code: 'nl', languageName: 'Dutch', country: { code: 'NL', name: 'Netherlands' }, script: LATIN, home: 'Amsterdam',
     headlines: ['Cabinet agrees on new housing plan', 'NS cancels trains during storm', 'Dutch central bank warns on mortgages', 'Schiphol flight cap court ruling', 'Farmers protest nitrogen rules again', 'Ajax sacks coach after defeat', 'Rents in Amsterdam rise ten percent', 'Healthcare premiums go up next year'],
-    followTyped: 'woningno', placeTyped: ['nieuw west', 'Amsterdam'], factTyped: ['werk als leraar op een basisschool', 'fiets elke dag naar de zuidas'],
+    followTyped: ['woningno'], placeTyped: ['nieuw west', 'Amsterdam'], factTyped: ['werk als leraar op een basisschool', 'fiets elke dag naar de zuidas'],
   },
   {
     code: 'hi', languageName: 'Hindi', country: { code: 'IN', name: 'India' }, script: /\p{Script=Devanagari}/u, home: 'Mumbai',
     headlines: ['Monsoon floods disrupt Mumbai local trains', 'RBI keeps repo rate unchanged', 'India wins test series against Australia', 'Onion prices rise sharply in Delhi', 'New metro line opens in Pune', 'Election commission announces state polls', 'Air pollution in Delhi reaches severe level', 'Startup layoffs continue in Bengaluru'],
-    followTyped: 'मुंबई बार', placeTyped: ['बांद्रा', 'मुंबई'], factTyped: ['बैंक में काम करता हूँ', 'रोज़ लोकल ट्रेन से ऑफिस जाता हूँ'],
+    followTyped: ['मुंबई बार', 'अंतरिक्ष अन्वेषण', 'isro chandr'], placeTyped: ['बांद्रा', 'मुंबई'], factTyped: ['बैंक में काम करता हूँ', 'रोज़ लोकल ट्रेन से ऑफिस जाता हूँ'],
   },
   {
     code: 'ar', languageName: 'Arabic', country: { code: 'EG', name: 'Egypt' }, script: /\p{Script=Arabic}/u, home: 'Cairo',
     headlines: ['Egypt raises fuel prices again', 'Central bank cuts interest rate', 'New capital metro line opens', 'Bread subsidy changes announced', 'Al Ahly wins African league', 'Heatwave hits Cairo this week', 'Suez Canal revenue falls', 'Pound weakens against the dollar'],
-    followTyped: 'أسعار الخب', placeTyped: ['الزمالك', 'القاهرة'], factTyped: ['أعمل مهندسا في شركة نفط', 'أدرس الطب في جامعة القاهرة'],
+    followTyped: ['أسعار الخب'], placeTyped: ['الزمالك', 'القاهرة'], factTyped: ['أعمل مهندسا في شركة نفط', 'أدرس الطب في جامعة القاهرة'],
   },
   {
     code: 'ja', languageName: 'Japanese', country: { code: 'JP', name: 'Japan' }, script: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, home: 'Tokyo',
     headlines: ['Yen falls to new low against dollar', 'Bank of Japan raises interest rates', 'Earthquake warning lifted in Noto', 'Rice prices climb for third month', 'Shinkansen delays after heavy snow', 'Tokyo rents hit record high', 'Government plans new childcare support', 'Baseball star signs new contract'],
-    followTyped: '円安', placeTyped: ['下北沢', '東京'], factTyped: ['東京の病院で看護師として働いています', '毎日電車で通勤しています'],
+    followTyped: ['円安'], placeTyped: ['下北沢', '東京'], factTyped: ['東京の病院で看護師として働いています', '毎日電車で通勤しています'],
   },
 ];
 
@@ -78,7 +79,7 @@ function cases(): Case[] {
   for (const lang of LANGS) {
     const country = lang.country.name;
     out.push({ lang, name: 'follow-hints', input: { task: 'follow-hints', country, headlines: lang.headlines } });
-    out.push({ lang, name: 'follow-complete', input: { task: 'follow-complete', country, typed: lang.followTyped, picked: [], today: TODAY } });
+    lang.followTyped.forEach((typed, i) => out.push({ lang, name: `follow-complete-${i}`, input: { task: 'follow-complete', country, typed, picked: [], today: TODAY } }));
     out.push({ lang, name: 'fact-hints', input: { task: 'fact-hints', country, place: lang.home } });
     lang.placeTyped.forEach((typed, i) => out.push({ lang, name: `places-${i}`, input: { task: 'places', country, typed } }));
     lang.factTyped.forEach((typed, i) => out.push({ lang, name: `clean-fact-${i}`, input: { task: 'clean-fact', country, typed, place: lang.home } }));
@@ -243,6 +244,14 @@ async function main(): Promise<void> {
   const places = rows.filter((r) => r.placesResolved !== undefined);
   const placeTotal = places.reduce((n, r) => n + r.count, 0);
   console.log(`\nplaces: ${places.reduce((n, r) => n + (r.latinCities ?? 0), 0)} of ${placeTotal} cities in Latin letters; ${placesSeeded ? `${places.reduce((n, r) => n + (r.placesResolved ?? 0), 0)} resolve in-country` : 'resolution not measured: the place search found no London, so its table is empty here'}`); // eslint-disable-line no-console
+  // Follow labels the reader sees: each label counted on its own, by the reader's script.
+  for (const lang of LANGS) {
+    const labels = rows
+      .filter((r) => r.lang === lang.code && r.case.startsWith('follow-complete') && r.parsed)
+      .flatMap((r) => ((r.value as { options?: { label?: unknown }[] }).options ?? []).map((o) => cleanModelText(String(o.label ?? ''))));
+    const off = labels.filter((l) => share(l, lang.script) < 0.5);
+    console.log(`follow labels ${lang.code}: ${off.length} of ${labels.length} not in the reader's script${off.length ? ` (${off.slice(0, 3).join('; ')})` : ''}`); // eslint-disable-line no-console
+  }
   const inv = rows.filter((r) => Array.isArray(r.inventedTokens));
   console.log(`clean fact (Latin typed): ${inv.filter((r) => (r.inventedTokens ?? []).length > 0).length} of ${inv.length} replies added a capitalised word or number`); // eslint-disable-line no-console
   const copies = rows.filter((r) => r.statementCopiesTyped !== undefined);
