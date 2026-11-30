@@ -18,7 +18,7 @@ describe('ModalMaterial', () => {
         const style = StyleSheet.flatten(root.props.style);
         expect(style.backgroundColor).toBe(COLORS.dark.modalBase);
         expect(style.experimental_backgroundImage).toBeUndefined();
-        expect(root.children).toBeNull();
+        expect(root.children ?? []).toHaveLength(0);
     });
 
     it('light scheme uses the light modalBase', async () => {
