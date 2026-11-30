@@ -21,7 +21,6 @@
 // and the base (plus a short fade below the strip) follows it: invisible at
 // rest, full when the header is out of the way. Without the prop the strip is
 // exactly what it always was.
-import { GlassHeaderAndroidBackdrop, GlassPlate, useGlassHeader } from '@/components/custom/GlassSurface';
 import { tint, useColors } from '@/lib/theme/tokens';
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -96,7 +95,7 @@ const CoverBase: React.FC<{ progress: SharedValue<number>; top: number }> = ({ p
 
 const StatusBarScrim: React.FC<StatusBarScrimProps> = ({ coverProgress, overHero = false }) => {
   const insets = useSafeAreaInsets();
-  const header = useGlassHeader();
+  const c = useColors();
   if (overHero) {
     return (
       <View
@@ -132,26 +131,11 @@ const StatusBarScrim: React.FC<StatusBarScrimProps> = ({ coverProgress, overHero
         left: 0,
         right: 0,
         height: insets.top,
-        // The scrim paints BEHIND the plate — on iOS 26 that is what the glass
-        // samples, and it is what actually cuts the see-through; everywhere else
-        // it composites with the plate's flat tint to the same tone. It must
-        // stay translucent: an opaque fill would cancel the glass.
-        //
-        // There is deliberately NO opaque-black branch any more. `GlassPlate`
-        // degrades to a flat translucent fill, so this strip reads as the same
-        // material on every platform instead of a black slab across the top of
-        // Android.
-        backgroundColor: header.scrim,
+        backgroundColor: c.base,
         zIndex: 5,
       }}
     >
-      {/* Android-only opaque-ish gradient — must render BEFORE GlassPlate so
-          the tint below still lifts it to a readable surface tone. See
-          GlassSurface.tsx's GlassHeaderAndroidBackdrop doc comment. No-op on
-          iOS. */}
       {coverProgress ? <CoverBase progress={coverProgress} top={insets.top} /> : null}
-      <GlassHeaderAndroidBackdrop />
-      <GlassPlate tint={header.tint} />
     </View>
   );
 };

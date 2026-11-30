@@ -1,4 +1,4 @@
-import { CARDS_USE_GLASS, CardGlassPlate } from '@/components/custom/cards/CardGlassPlate';
+import { CardGlassPlate } from '@/components/custom/cards/CardGlassPlate';
 import { Box } from '@/components/ui/box';
 import { MOTION } from '@/lib/motion';
 import { tint, useColors } from '@/lib/theme/tokens';
@@ -20,7 +20,7 @@ const RADIUS = 14;
  * The card's resting shadow, as a CSS `boxShadow`, never the `shadow-hard-2`
  * class. NativeWind turns that class into `elevation` on Android, and Android
  * draws an elevation shadow UNDER the whole view, so it showed THROUGH the
- * translucent plate as a square-cornered box inside the card (light theme; the
+ * surface plate as a square-cornered box inside the card (light theme; the
  * dark grey shadow vanishes on the dark page). An outset `boxShadow` is drawn
  * only outside the border box, so nothing ever sits under the plate.
  */
@@ -78,13 +78,7 @@ const FlatCardSurface: React.FC<FlatCardSurfaceProps> = ({ className, halo, chil
         {halo !== undefined ? <CardHalo on={halo} /> : null}
         <Box
             testID="card-surface"
-            className={
-                CARDS_USE_GLASS
-                    ? // The opaque `bg-background-0` has to go, not just sit under
-                      // the glass: a solid background over the plate cancels it.
-                      'rounded-2xl overflow-hidden border border-line'
-                    : 'rounded-2xl overflow-hidden bg-background-0 border border-line'
-            }
+            className="rounded-2xl overflow-hidden border border-line"
         >
             <CardGlassPlate />
             {children}
