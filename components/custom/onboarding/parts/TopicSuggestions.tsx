@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useColors } from '@/lib/theme/tokens';
+import { notifyScrollTick } from '@/lib/visibility-tick';
 
 import { useFactTopicSuggestions } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
@@ -91,7 +92,7 @@ export default function TopicSuggestions({ factId, skillId }: { factId: string |
             {status === 'loading' && topics.length === 0 ? (
                 <Shimmer label={t('onboarding.v2.news.writing')} bars={['70%', '50%']} barHeight={CHIP_HEIGHT - 12} />
             ) : (
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.rows}>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.rows} onScroll={notifyScrollTick} scrollEventThrottle={16} onContentSizeChange={notifyScrollTick}>
                     <View style={[styles.row, { flexDirection: dir.row }]}>{top}</View>
                     <View style={[styles.row, { flexDirection: dir.row }]}>{bottom}</View>
                 </ScrollView>

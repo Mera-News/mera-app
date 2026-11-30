@@ -25,6 +25,7 @@ import { reconcileAppLanguageWithPersona } from '@/lib/language-sync';
 import logger from '@/lib/logger';
 import { ensurePushTokenRegistered } from '@/lib/notification-service';
 import { useColors } from '@/lib/theme/tokens';
+import { notifyScrollTick } from '@/lib/visibility-tick';
 
 import { OnboardingBackContext, createBackRegistry } from './flow/back';
 import {
@@ -266,6 +267,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                             keyboardShouldPersistTaps="handled"
                             contentContainerStyle={styles.questionContent}
                             testID={`onboarding-step-${step}`}
+                            onScroll={notifyScrollTick}
+                            scrollEventThrottle={16}
+                            onContentSizeChange={notifyScrollTick}
                         >
                             <Appear key={step} rise={0}>
                                 {Question ? <Question {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
@@ -279,6 +283,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                             keyboardShouldPersistTaps="handled"
                             contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}
                             testID="onboarding-news-scroll"
+                            onScroll={notifyScrollTick}
+                            scrollEventThrottle={16}
+                            onContentSizeChange={notifyScrollTick}
                         >
                             <NewsArea groups={news.groups} onRetry={news.retry} onRemove={removeGroup} />
                         </ScrollView>
