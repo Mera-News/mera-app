@@ -63,7 +63,19 @@
     "phoneUnsupportedIos": "Questo iPhone non può usare l'accesso con il telefono.",
     "supportedPhones": "Telefoni supportati",
     "phoneNotSupported": "Questo telefono non è supportato",
-    "deviceNotBound": "Questo telefono non è collegato al tuo account. Torna indietro per contattare l'assistenza o reimpostare questo telefono."
+    "deviceNotBound": "Questo telefono non è collegato al tuo account. Torna indietro per contattare l'assistenza o reimpostare questo telefono.",
+    "firstLaunch": {
+      "iosBanner": "Tap Download and wait until it finishes.",
+      "themeLight": "Switch to light",
+      "themeDark": "Switch to dark",
+      "disclaimerEyebrow": "Disclaimer",
+      "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them.",
+      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
+      "agree": "I agree",
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "faq": "FAQ"
+    }
   },
   "account": {
     "contactSupport": "Parla con l'assistenza"
@@ -390,7 +402,92 @@
     "privacyLine": "Quello che dici a Mera resta su questo telefono. Mera lo usa per leggere le notizie per te.",
     "homeChip": "Vivo in {{country}}",
     "homeChipThe": "Vivo in {{country}}",
-    "fallbackPick": "Mera sta impiegando più tempo del previsto. Scegli invece dove vivi."
+    "fallbackPick": "Mera sta impiegando più tempo del previsto. Scegli invece dove vivi.",
+    "v2": {
+      "top": {
+        "back": "Back",
+        "step": "Step {{current}} of {{total}}",
+        "counter": "{{count}}/{{total}}",
+        "counterA11y": "{{count}} of {{total}} added",
+        "next": "Next",
+        "skip": "Skip",
+        "nextLocked": "Add {{left}} more to continue"
+      },
+      "meet": {
+        "line": "Hi, I'm Mera, an AI news assistant that finds the news that matters to you. Let's begin setting up your profile.",
+        "start": "Let's start"
+      },
+      "country": {
+        "mera": "Just fill in the blanks and I'll find your news.",
+        "sentence": "I live in {blank}",
+        "field": "Country",
+        "noMatch": "No country found"
+      },
+      "follow": {
+        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
+        "sentence": "I want to follow {blank}",
+        "picked": "I want to follow",
+        "field": "A story to follow",
+        "remove": "Remove {{label}}"
+      },
+      "facts": {
+        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
+        "placeSentence": "In {{country}}, I live in {blank}",
+        "placeField": "Where you live",
+        "allOf": "All of {{city}}",
+        "suggestedByMera": "Suggested by Mera",
+        "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
+        "whichPlace": "Which one do you mean?",
+        "whichFact": "Which one fits you best?",
+        "youWrote": "You wrote \"{{text}}\"",
+        "keep": "Keep \"{{text}}\" as I wrote it",
+        "firstFact": "You just created your first fact!",
+        "topicsLabel": "Mera will keep an eye out for news regarding",
+        "addOwn": "Add your own",
+        "addOwnField": "Your own topic",
+        "suggestMore": "Suggest more",
+        "suggestFailed": "Couldn't suggest more. Try again.",
+        "removeTopic": "Remove {{topic}}",
+        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
+        "sentence": "I {blank}",
+        "field": "A fact about you",
+        "add": "Add this fact"
+      },
+      "sources": {
+        "sentence": "I read {blank}",
+        "field": "A publication you read",
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
+        "remove": "Remove {{name}}"
+      },
+      "notify": {
+        "sentence": "Remind me to catch up on my news at",
+        "add": "Add",
+        "addA11y": "Add a time",
+        "remove": "Remove {{time}}",
+        "hour": "Hour",
+        "turnOn": "Turn on notifications",
+        "denied": "Notifications are off for Mera News in your phone settings.",
+        "openSettings": "Open Settings",
+        "continue": "Continue"
+      },
+      "news": {
+        "world": "Top headlines in the world",
+        "country": "Top headlines from {{country}}",
+        "follow": "Headlines for stories you follow",
+        "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
+        "fact": "Headlines for your fact \"{{fact}}\"",
+        "sources": "Headlines for you from your sources",
+        "more": "More articles once you're in the app.",
+        "empty": "Mera will keep looking.",
+        "offline": "News will appear when you're back online.",
+        "error": "Couldn't load the news.",
+        "retry": "Try again",
+        "reading": "Mera is reading",
+        "writing": "Mera is writing",
+        "stillReading": "Mera is still reading. Reasons will be in your Feed.",
+        "newGroup": "New headlines: {{heading}}"
+      }
+    }
   },
   "notifications": {
     "title": "Notifiche",
