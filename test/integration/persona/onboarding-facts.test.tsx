@@ -209,3 +209,28 @@ describe('more facts', () => {
         await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I commute to Zuidas', {}));
     });
 });
+
+describe('a Japanese reader', () => {
+    // Device pass: in Japanese the place step did not move on to more facts.
+    beforeEach(async () => {
+        const i18n = (await import('@/lib/i18n')).default;
+        await i18n.changeLanguage('ja');
+    });
+    afterEach(async () => {
+        const i18n = (await import('@/lib/i18n')).default;
+        await i18n.changeLanguage('en');
+    });
+
+    it('a typed place with no match saves as written, and the arrow leads on to more facts', async () => {
+        mockState.reach = 'none';
+        server.use(mockGql('PlaceSearch', { placeSearch: [] }));
+        await open();
+        await screen.findByTestId('onboarding-facts-place');
+        await type('onboarding-place', 'ユトレヒト');
+        await fireEvent.press(screen.getByTestId('onboarding-place-submit'));
+        await waitFor(() => expect(mockSave).toHaveBeenCalledWith(expect.stringContaining('ユトレヒト'), { place: true }));
+        await screen.findByTestId('onboarding-facts-topics');
+        await fireEvent.press(screen.getByTestId('onboarding-topics-done'));
+        await screen.findByTestId('onboarding-facts-more');
+    });
+});
