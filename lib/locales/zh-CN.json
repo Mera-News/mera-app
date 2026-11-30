@@ -35,7 +35,6 @@
     "deviceSignInFailed": "出了点问题。请重试。",
     "deviceSignInDenied": "无法验证此设备。请重试。",
     "tryAgain": "重试",
-    "learnAboutMera": "了解梅拉",
     "continue": "继续",
     "sourceCode": "源代码",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "开始之前",
-      "beginWithoutEmail": "开始使用",
       "chooseLanguage": "选择你的语言",
       "downloadA11y": "下载{{language}}",
       "gettingReadyIos": "在下方面板中点按每种语言旁边的 ↓，然后在此等待。请保持梅拉打开。",
@@ -54,7 +52,6 @@
       "notHereBody": "请下载语言包，或使用这里已有的语言。",
       "notHereTitle": "这部手机还没有{{language}}",
       "phoneLanguage": "手机的语言",
-      "welcome": "欢迎使用梅拉",
       "gettingReadyAndroid": "正在下载。请保持梅拉打开，这需要一点时间。",
       "downloadFailedBody": "下载未完成。请检查网络连接后重试。"
     },
@@ -344,47 +341,12 @@
   "onboarding": {
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
     "close": "关闭",
-    "composerPlaceholder": "告诉我你的生活",
-    "factsCount_one": "关于你的 {{count}} 个事实",
-    "factsCount_other": "关于你的 {{count}} 个事实",
-    "noFactsBody": "梅拉会根据你所在的城市，找到影响你的新闻。你随时可以告诉梅拉更多关于你生活的信息。",
-    "noFactsTitle": "你住在哪里？",
-    "noNotifBody": "当你的新闻准备好或你关注的报道有进展时，你不会收到提醒。以后可以在设置中开启。",
-    "noNotifTitle": "不开启通知使用梅拉吗？",
-    "notNow": "暂不",
     "notificationsOn": "通知已开启",
-    "remindBody": "梅拉的设计原则是无故不打扰你。请选择你希望收到阅读新闻提醒的时间。我们建议选择一个你能从容浏览的时间。",
-    "remindTitle": "梅拉应该在什么时候提醒你？",
     "turnOn": "开启通知",
-    "turnThemOn": "开启",
-    "sourcesTitle": "你信任哪些新闻来源？",
-    "sourcesBody": "点按星标可以看到更多内容。点按眼睛图标，即可在你的信息流中隐藏它。点按名称即可打开它的页面，在那里可以标记为已订阅。你随时可以在来源中更改。",
-    "sourcesSkip": "跳过",
     "sourcesLoadError": "无法加载来源。",
-    "sourcesOffline": "你目前处于离线状态。稍后可以在来源中添加。",
     "sourcesFind": "查找媒体",
-    "yourSources": "你的来源",
-    "howDataHandled": "梅拉如何处理我的数据",
-    "somethingElse": "想做点别的吗？",
-    "whatNext": "你想做什么？",
-    "pathProfile": "创建我的档案",
-    "pathFollow": "关注一则报道",
-    "pathAbout": "告诉我关于梅拉的事",
-    "pathDoneA11y": "{{option}}，已完成",
-    "intro": "你好，我是梅拉，你的私人新闻助手。\n\n我会阅读新闻，并告诉你哪些与你有关。",
-    "profileExplain": "这会构建你的信息流。梅拉会根据你是谁找出要搜索的话题，持续跟进，并在信息流中显示最重要的内容。\n\n你可以告诉我任何关于你自己的事，我也可以向你提问。",
-    "followExplain": "关注一则报道，会把它的新文章集中到一处。免费且不限量。\n\n你关注的每则报道都会出现在“报道”中，位于“信息流”标签页。\n\n你想关注哪则报道？",
-    "placeholderHome": "你住的地方",
-    "placeholderChoose": "或输入任何内容",
-    "placeholderFollow": "一则报道、一支球队或一个话题",
-    "placeholderAbout": "随便问",
-    "pathLocation": "设置我的位置",
-    "locationAsk": "你住在哪里？你想说多少都可以，一个街区和城市，或者只说州或国家。",
-    "gateHint": "告诉梅拉一件事，让动态真正属于您。",
-    "privacyLine": "您告诉梅拉的内容只保存在这部手机上。梅拉用它为您阅读新闻。",
     "homeChip": "我住在{{country}}",
     "homeChipThe": "我住在{{country}}",
-    "fallbackPick": "梅拉花的时间有点长。请直接选择您住的地方。",
     "v2": {
       "top": {
         "back": "Back",
@@ -400,21 +362,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -424,14 +381,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "梅拉 will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -440,8 +395,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -461,7 +415,6 @@
         "followEmpty": "Nothing yet. 梅拉 keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "梅拉 will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

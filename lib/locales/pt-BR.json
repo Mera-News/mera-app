@@ -35,7 +35,6 @@
     "deviceSignInFailed": "Algo deu errado. Tente novamente.",
     "deviceSignInDenied": "Não foi possível verificar este dispositivo. Tente novamente.",
     "tryAgain": "Tentar novamente",
-    "learnAboutMera": "Conheça o Mera",
     "continue": "Continuar",
     "sourceCode": "Código-fonte",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "Antes de começar",
-      "beginWithoutEmail": "Começar",
       "chooseLanguage": "Escolha seu idioma",
       "downloadA11y": "Baixar {{language}}",
       "gettingReadyIos": "Toque em ↓ ao lado de cada idioma na folha abaixo e aguarde aqui. Mantenha a Mera aberta.",
@@ -54,7 +52,6 @@
       "notHereBody": "Baixe o pacote de idioma ou use um dos idiomas que já estão aqui.",
       "notHereTitle": "{{language}} ainda não está neste celular",
       "phoneLanguage": "Idioma do seu celular",
-      "welcome": "Bem-vindo à Mera",
       "gettingReadyAndroid": "Baixando agora. Mantenha a Mera aberta, isso leva um momento.",
       "downloadFailedBody": "O download não terminou. Verifique sua conexão e tente de novo."
     },
@@ -360,47 +357,12 @@
   "onboarding": {
     "stepOf": "Etapa {{current}} de {{total}}",
     "close": "Fechar",
-    "composerPlaceholder": "Conte um pouco sobre a sua vida",
-    "factsCount_one": "{{count}} fato sobre você",
-    "factsCount_other": "{{count}} fatos sobre você",
-    "noFactsBody": "A Mera usa sua cidade para encontrar notícias que afetam você. Você pode contar mais sobre a sua vida quando quiser.",
-    "noFactsTitle": "Onde você mora?",
-    "noNotifBody": "Você não vai saber quando suas notícias estiverem prontas ou quando uma história que você segue se mexer. Você pode ativar depois em Configurações.",
-    "noNotifTitle": "Usar a Mera sem notificações?",
-    "notNow": "Agora não",
     "notificationsOn": "As notificações estão ativas",
-    "remindBody": "A Mera foi feita para não incomodar sem motivo. Escolha quando quer um lembrete para ler as notícias. Sugerimos um horário em que você consiga ler com calma.",
-    "remindTitle": "Quando a Mera deve lembrar você?",
     "turnOn": "Ativar notificações",
-    "turnThemOn": "Ativar",
-    "sourcesTitle": "Em quais fontes de notícias você confia?",
-    "sourcesBody": "Toque na estrela para ver mais. Toque no olho para ocultar do seu Feed. Toque em um nome para abrir a página dele, onde você pode marcar como Assinado. Você pode mudar isso a qualquer momento em Fontes.",
-    "sourcesSkip": "Pular",
     "sourcesLoadError": "Não foi possível carregar fontes.",
-    "sourcesOffline": "Você está sem conexão. Depois, adicione fontes em Fontes.",
     "sourcesFind": "Encontre uma publicação",
-    "yourSources": "Suas fontes",
-    "howDataHandled": "Como a Mera trata meus dados",
-    "somethingElse": "Quer fazer outra coisa?",
-    "whatNext": "O que você gostaria de fazer?",
-    "pathProfile": "Criar meu perfil",
-    "pathFollow": "Seguir uma história",
-    "pathAbout": "Me fale sobre a Mera",
-    "pathDoneA11y": "{{option}}, concluído",
-    "intro": "Oi, eu sou a Mera, sua assistente pessoal de notícias.\n\nEu leio as notícias e mostro o que afeta você.",
-    "profileExplain": "Isto monta o seu Feed. A Mera encontra temas para buscar com base em quem você é, continua acompanhando esses temas e mostra o que importa no seu Feed.\n\nVocê pode compartilhar o que quiser sobre você, ou eu posso fazer perguntas.",
-    "followExplain": "Seguir uma história reúne os novos artigos dela em um só lugar. É grátis e sem limite.\n\nVocê vai encontrar todas as histórias que segue em Histórias, na aba Feed.\n\nQual história você quer seguir?",
-    "placeholderHome": "Onde você mora",
-    "placeholderChoose": "Ou digite qualquer coisa",
-    "placeholderFollow": "Uma história, time ou tema",
-    "placeholderAbout": "Pergunte qualquer coisa",
-    "pathLocation": "Definir minha localização",
-    "locationAsk": "Onde você mora? Conte o quanto quiser: um bairro e uma cidade, ou só o seu estado ou país.",
-    "gateHint": "Conte uma coisa à Mera para que o feed seja seu.",
-    "privacyLine": "O que você conta à Mera fica neste celular. A Mera usa isso para ler as notícias para você.",
     "homeChip": "Eu moro em {{country}}",
     "homeChipThe": "Eu moro em {{country}}",
-    "fallbackPick": "A Mera está demorando. Escolha onde você mora.",
     "v2": {
       "top": {
         "back": "Back",
@@ -416,21 +378,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -440,14 +397,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "Mera will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -456,8 +411,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -477,7 +431,6 @@
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

@@ -35,7 +35,6 @@
     "deviceSignInFailed": "エラーが発生しました。もう一度お試しください。",
     "deviceSignInDenied": "このデバイスを確認できませんでした。もう一度お試しください。",
     "tryAgain": "もう一度試す",
-    "learnAboutMera": "メラについて知る",
     "continue": "続行",
     "sourceCode": "ソースコード",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "始める前に",
-      "beginWithoutEmail": "はじめる",
       "chooseLanguage": "言語を選んでください",
       "downloadA11y": "{{language}}をダウンロード",
       "gettingReadyIos": "下のシートで各言語の横にある↓をタップして、そのままお待ちください。メラを開いたままにしてください。",
@@ -54,7 +52,6 @@
       "notHereBody": "言語パックをダウンロードするか、すでにここにある言語からお選びください。",
       "notHereTitle": "{{language}}はまだこの電話にありません",
       "phoneLanguage": "お使いの電話の言語",
-      "welcome": "メラへようこそ",
       "gettingReadyAndroid": "ダウンロードしています。少し時間がかかるので、メラを開いたままにしてください。",
       "downloadFailedBody": "ダウンロードが完了しませんでした。接続を確認して、もう一度お試しください。"
     },
@@ -344,47 +341,12 @@
   "onboarding": {
     "stepOf": "ステップ {{current}} / {{total}}",
     "close": "閉じる",
-    "composerPlaceholder": "あなたの生活について教えてください",
-    "factsCount_one": "あなたに関するファクト{{count}}件",
-    "factsCount_other": "あなたに関するファクト{{count}}件",
-    "noFactsBody": "メラはお住まいの都市をもとに、あなたに影響するニュースを探します。生活についての情報は、いつでも追加で伝えられます。",
-    "noFactsTitle": "お住まいはどちらですか？",
-    "noNotifBody": "ニュースの準備ができたときや、フォローしているストーリーが動いたときに通知されません。後で設定からオンにできます。",
-    "noNotifTitle": "通知なしでメラを使いますか？",
-    "notNow": "今はしない",
     "notificationsOn": "通知はオンです",
-    "remindBody": "メラは、理由もなくあなたを邪魔しないように作られています。ニュースを読むリマインダーを受け取りたい時間を選んでください。じっくり目を通せる時間をおすすめします。",
-    "remindTitle": "メラはいつリマインドしますか？",
     "turnOn": "通知をオンにする",
-    "turnThemOn": "オンにする",
-    "sourcesTitle": "信頼できるニュースソースはどれですか？",
-    "sourcesBody": "星をタップすると、より多く表示されます。目のアイコンをタップすると、フィードから非表示になります。名前をタップすると、その公開元のページが開き、そこで「購読中」に設定できます。いつでもソースで変更できます。",
-    "sourcesSkip": "スキップ",
     "sourcesLoadError": "ソースを読み込めませんでした。",
-    "sourcesOffline": "オフラインです。後からソースを追加できます。",
     "sourcesFind": "公開元を検索",
-    "yourSources": "あなたのソース",
-    "howDataHandled": "メラが私のデータをどう扱うか",
-    "somethingElse": "ほかに何かしたいですか？",
-    "whatNext": "何をしたいですか？",
-    "pathProfile": "自分のプロフィールを作る",
-    "pathFollow": "ストーリーをフォローする",
-    "pathAbout": "メラについて教えて",
-    "pathDoneA11y": "{{option}}、完了",
-    "intro": "こんにちは、メラです。あなた専用のニュースアシスタントです。\n\nニュースを読んで、あなたに影響することを見せます。",
-    "profileExplain": "これであなたのフィードが作られます。メラは、あなたのことをもとに検索するトピックを見つけ、それらを読み続けて、フィードで大切なことを表示します。\n\nご自身のことは何でも話していただけますし、メラから質問することもできます。",
-    "followExplain": "ストーリーをフォローすると、その新しい記事が一か所にまとまります。無料で、無制限に利用できます。\n\nフォローしたすべてのストーリーは、フィードタブのストーリーに表示されます。\n\nどのストーリーをフォローしたいですか？",
-    "placeholderHome": "お住まいの場所",
-    "placeholderChoose": "または何でも入力",
-    "placeholderFollow": "ストーリー、チーム、トピック",
-    "placeholderAbout": "何でも聞いてください",
-    "pathLocation": "自分の居住地を設定する",
-    "locationAsk": "どこにお住まいですか？ 近所と市区町村でも、都道府県や国だけでも構いません。",
-    "gateHint": "フィードをあなたのものにするために、メラに一つ教えてください。",
-    "privacyLine": "メラに伝えた内容はこの電話に残ります。メラはそれを使って、あなたのためにニュースを読みます。",
     "homeChip": "{{country}}に住んでいます",
     "homeChipThe": "{{country}}に住んでいます",
-    "fallbackPick": "メラに少し時間がかかっています。代わりに、お住まいの地域を選んでください。",
     "v2": {
       "top": {
         "back": "Back",
@@ -400,21 +362,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -424,14 +381,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "メラ will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -440,8 +395,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -461,7 +415,6 @@
         "followEmpty": "Nothing yet. メラ keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "メラ will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

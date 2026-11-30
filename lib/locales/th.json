@@ -35,7 +35,6 @@
     "deviceSignInFailed": "เกิดข้อผิดพลาด ลองอีกครั้ง",
     "deviceSignInDenied": "เรายืนยันอุปกรณ์นี้ไม่ได้ ลองอีกครั้ง",
     "tryAgain": "ลองอีกครั้ง",
-    "learnAboutMera": "เรียนรู้เกี่ยวกับ เมร่า",
     "continue": "ดำเนินการต่อ",
     "sourceCode": "ซอร์สโค้ด",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "ก่อนเริ่มต้น",
-      "beginWithoutEmail": "เริ่มต้นใช้งาน",
       "chooseLanguage": "เลือกภาษาของคุณ",
       "downloadA11y": "ดาวน์โหลด{{language}}",
       "gettingReadyIos": "แตะ ↓ ข้างแต่ละภาษาในหน้าต่างด้านล่าง แล้วรอที่นี่ ให้เปิด เมร่า ค้างไว้",
@@ -54,7 +52,6 @@
       "notHereBody": "ดาวน์โหลดชุดภาษา หรือเลือกภาษาที่มีอยู่แล้วบนเครื่อง",
       "notHereTitle": "ยังไม่มี{{language}}บนโทรศัพท์เครื่องนี้",
       "phoneLanguage": "ภาษาของโทรศัพท์",
-      "welcome": "ยินดีต้อนรับสู่ เมร่า",
       "gettingReadyAndroid": "กำลังดาวน์โหลด ให้เปิด เมร่า ค้างไว้ อาจใช้เวลาสักครู่",
       "downloadFailedBody": "ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
     },
@@ -344,47 +341,12 @@
   "onboarding": {
     "stepOf": "ขั้นตอนที่ {{current}} จาก {{total}}",
     "close": "ปิด",
-    "composerPlaceholder": "เล่าเรื่องชีวิตของคุณให้ฟังหน่อย",
-    "factsCount_one": "ข้อเท็จจริงเกี่ยวกับคุณ {{count}} รายการ",
-    "factsCount_other": "ข้อเท็จจริงเกี่ยวกับคุณ {{count}} รายการ",
-    "noFactsBody": "เมร่า ใช้เมืองของคุณเพื่อหาข่าวที่กระทบคุณ และคุณเล่าเรื่องชีวิตเพิ่มเติมให้ เมร่า ฟังได้ทุกเมื่อ",
-    "noFactsTitle": "คุณอยู่ที่ไหน",
-    "noNotifBody": "คุณจะไม่ได้รับแจ้งเมื่อข่าวของคุณพร้อม หรือเมื่อเรื่องที่คุณติดตามมีความเคลื่อนไหว คุณเปิดการแจ้งเตือนได้ภายหลังในการตั้งค่า",
-    "noNotifTitle": "ใช้ เมร่า โดยไม่มีการแจ้งเตือนใช่ไหม",
-    "notNow": "ไว้ทีหลัง",
     "notificationsOn": "เปิดการแจ้งเตือนอยู่",
-    "remindBody": "เมร่า ออกแบบมาเพื่อไม่รบกวนคุณโดยไม่จำเป็น เลือกเวลาที่คุณอยากให้เตือนให้อ่านข่าว เราแนะนำเวลาที่คุณมีเวลาอ่านอย่างเต็มที่",
-    "remindTitle": "เมร่า ควรเตือนคุณเมื่อไร",
     "turnOn": "เปิดการแจ้งเตือน",
-    "turnThemOn": "เปิดการแจ้งเตือน",
-    "sourcesTitle": "แหล่งข่าวไหนที่คุณเชื่อถือ?",
-    "sourcesBody": "แตะรูปดาวเพื่อดูเพิ่มเติม แตะไอคอนตาเพื่อซ่อนจากฟีดของคุณ แตะชื่อเพื่อเปิดหน้าของชื่อนั้น แล้วทำเครื่องหมายว่าสมัครแล้วได้ คุณเปลี่ยนได้ทุกเมื่อในแหล่งข่าว",
-    "sourcesSkip": "ข้าม",
     "sourcesLoadError": "โหลดแหล่งข่าวไม่สำเร็จ",
-    "sourcesOffline": "ตอนนี้คุณออฟไลน์อยู่ คุณเพิ่มแหล่งข่าวทีหลังได้ในแหล่งข่าว",
     "sourcesFind": "ค้นหาสำนักข่าว",
-    "yourSources": "แหล่งข่าวของคุณ",
-    "howDataHandled": "เมร่าจัดการข้อมูลของฉันอย่างไร",
-    "somethingElse": "อยากทำอย่างอื่นไหม?",
-    "whatNext": "คุณอยากทำอะไร?",
-    "pathProfile": "สร้างโปรไฟล์ของฉัน",
-    "pathFollow": "ติดตามเรื่องราว",
-    "pathAbout": "บอกฉันเกี่ยวกับเมร่า",
-    "pathDoneA11y": "{{option}} เสร็จแล้ว",
-    "intro": "สวัสดี ฉันคือเมร่า ผู้ช่วยข่าวส่วนตัวของคุณ\n\nฉันอ่านข่าวและแสดงให้คุณเห็นสิ่งที่กระทบคุณ",
-    "profileExplain": "ส่วนนี้สร้างฟีดของคุณ เมร่าหาหัวข้อที่จะค้นหาจากตัวตนของคุณ คอยติดตามหัวข้อเหล่านั้น และแสดงสิ่งที่สำคัญในฟีดของคุณ\n\nคุณแชร์เรื่องอะไรเกี่ยวกับตัวเองก็ได้ หรือฉันจะถามคุณก็ได้",
-    "followExplain": "การติดตามเรื่องราวจะรวบรวมบทความใหม่ของเรื่องนั้นไว้ในที่เดียว ไม่มีค่าใช้จ่ายและไม่จำกัดจำนวน\n\nคุณจะเห็นทุกเรื่องที่ติดตามได้ในเรื่องราว ในแท็บฟีด\n\nอยากติดตามเรื่องอะไร?",
-    "placeholderHome": "ที่ที่คุณอาศัยอยู่",
-    "placeholderChoose": "หรือพิมพ์อะไรก็ได้",
-    "placeholderFollow": "เรื่องราว ทีม หรือหัวข้อ",
-    "placeholderAbout": "ถามอะไรก็ได้",
-    "pathLocation": "ตั้งค่าตำแหน่งของฉัน",
-    "locationAsk": "คุณอยู่ที่ไหน? แชร์มากหรือน้อยก็ได้ เช่น ย่านและเมือง หรือแค่รัฐหรือประเทศ",
-    "gateHint": "บอกเมร่าสักหนึ่งอย่าง เพื่อให้ฟีดเป็นของคุณ.",
-    "privacyLine": "สิ่งที่คุณบอกเมร่าจะอยู่บนโทรศัพท์เครื่องนี้. เมร่าใช้ข้อมูลนี้เพื่ออ่านข่าวให้คุณ.",
     "homeChip": "ฉันอาศัยอยู่ใน {{country}}",
     "homeChipThe": "ฉันอาศัยอยู่ใน {{country}}",
-    "fallbackPick": "เมร่ากำลังใช้เวลาสักพัก. เลือกที่ที่คุณอาศัยอยู่แทนได้เลย.",
     "v2": {
       "top": {
         "back": "Back",
@@ -400,21 +362,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -424,14 +381,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "เมร่า will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -440,8 +395,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -461,7 +415,6 @@
         "followEmpty": "Nothing yet. เมร่า keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "เมร่า will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

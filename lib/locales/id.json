@@ -35,7 +35,6 @@
     "deviceSignInFailed": "Terjadi kesalahan. Coba lagi.",
     "deviceSignInDenied": "Kami tidak dapat memverifikasi perangkat ini. Coba lagi.",
     "tryAgain": "Coba lagi",
-    "learnAboutMera": "Pelajari Mera",
     "continue": "Lanjutkan",
     "sourceCode": "Kode sumber",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "Sebelum Anda mulai",
-      "beginWithoutEmail": "Mulai",
       "chooseLanguage": "Pilih bahasa Anda",
       "downloadA11y": "Unduh {{language}}",
       "gettingReadyIos": "Ketuk ↓ di samping setiap bahasa pada lembar di bawah, lalu tunggu di sini. Biarkan Mera tetap terbuka.",
@@ -54,7 +52,6 @@
       "notHereBody": "Unduh paket bahasanya, atau gunakan salah satu bahasa yang sudah ada di sini.",
       "notHereTitle": "{{language}} belum ada di ponsel ini",
       "phoneLanguage": "Bahasa ponsel Anda",
-      "welcome": "Selamat datang di Mera",
       "gettingReadyAndroid": "Sedang mengunduh. Biarkan Mera tetap terbuka, ini butuh sebentar.",
       "downloadFailedBody": "Unduhan tidak selesai. Periksa koneksi Anda dan coba lagi."
     },
@@ -344,47 +341,12 @@
   "onboarding": {
     "stepOf": "Langkah {{current}} dari {{total}}",
     "close": "Tutup",
-    "composerPlaceholder": "Ceritakan tentang hidup Anda",
-    "factsCount_one": "{{count}} fakta tentang Anda",
-    "factsCount_other": "{{count}} fakta tentang Anda",
-    "noFactsBody": "Mera memakai kota Anda untuk mencari berita dari tempat Anda tinggal. Anda bisa menceritakan lebih banyak tentang hidup Anda kapan saja.",
-    "noFactsTitle": "Kamu tinggal di mana?",
-    "noNotifBody": "Anda tidak akan tahu saat berita Anda siap atau saat cerita yang Anda ikuti berkembang. Anda bisa menyalakannya nanti di Pengaturan.",
-    "noNotifTitle": "Gunakan Mera tanpa notifikasi?",
-    "notNow": "Nanti saja",
     "notificationsOn": "Notifikasi aktif",
-    "remindBody": "Mera dibuat agar tidak mengganggu Anda tanpa alasan. Pilih kapan Anda ingin pengingat untuk membaca berita. Kami menyarankan waktu saat Anda bisa membacanya dengan tenang.",
-    "remindTitle": "Kapan Mera harus mengingatkan Anda?",
     "turnOn": "Aktifkan notifikasi",
-    "turnThemOn": "Aktifkan",
-    "sourcesTitle": "Sumber berita mana yang Anda percayai?",
-    "sourcesBody": "Ketuk bintang untuk melihat lebih banyak. Ketuk ikon mata untuk menyembunyikan dari umpan Anda. Ketuk nama untuk membuka halamannya, tempat Anda bisa menandainya sebagai Berlangganan. Anda bisa mengubahnya kapan saja di Sumber.",
-    "sourcesSkip": "Lewati",
     "sourcesLoadError": "Tidak dapat memuat sumber.",
-    "sourcesOffline": "Anda sedang offline. Anda bisa menambahkan sumber nanti di Sumber.",
     "sourcesFind": "Cari publikasi",
-    "yourSources": "Sumber Anda",
-    "howDataHandled": "Bagaimana Mera menangani data saya",
-    "somethingElse": "Ingin melakukan hal lain?",
-    "whatNext": "Apa yang ingin Anda lakukan?",
-    "pathProfile": "Buat profil saya",
-    "pathFollow": "Ikuti sebuah cerita",
-    "pathAbout": "Ceritakan tentang Mera",
-    "pathDoneA11y": "{{option}}, selesai",
-    "intro": "Halo, saya Mera, asisten berita pribadi Anda.\n\nSaya membaca berita dan menunjukkan apa yang berdampak pada Anda.",
-    "profileExplain": "Ini membangun Umpan Anda. Mera menemukan topik untuk dicari berdasarkan siapa Anda, terus membacanya, dan menunjukkan apa yang penting di Umpan Anda.\n\nAnda bisa membagikan apa saja tentang diri Anda, atau saya bisa mengajukan pertanyaan.",
-    "followExplain": "Mengikuti sebuah cerita mengumpulkan artikel barunya di satu tempat. Ini gratis dan tanpa batas.\n\nAnda akan menemukan setiap cerita yang Anda ikuti di Cerita, pada tab Umpan.\n\nCerita apa yang ingin Anda ikuti?",
-    "placeholderHome": "Di mana Anda tinggal",
-    "placeholderChoose": "Atau ketik apa saja",
-    "placeholderFollow": "Sebuah cerita, tim, atau topik",
-    "placeholderAbout": "Tanyakan apa saja",
-    "pathLocation": "Atur lokasi saya",
-    "locationAsk": "Di mana Anda tinggal? Bagikan sebanyak yang Anda mau: sebuah kawasan dan kota, atau hanya provinsi atau negara Anda.",
-    "gateHint": "Beri tahu Mera satu hal agar feed Anda benar-benar milik Anda.",
-    "privacyLine": "Apa yang Anda ceritakan kepada Mera tetap di ponsel ini. Mera memakainya untuk membaca berita untuk Anda.",
     "homeChip": "Saya tinggal di {{country}}",
     "homeChipThe": "Saya tinggal di {{country}}",
-    "fallbackPick": "Mera butuh waktu lebih lama. Pilih tempat tinggal Anda sebagai gantinya.",
     "v2": {
       "top": {
         "back": "Back",
@@ -400,21 +362,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -424,14 +381,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "Mera will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -440,8 +395,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -461,7 +415,6 @@
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

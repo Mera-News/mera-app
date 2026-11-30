@@ -35,7 +35,6 @@
     "deviceSignInFailed": "कुछ गड़बड़ हो गई। फिर से कोशिश करें।",
     "deviceSignInDenied": "हम इस डिवाइस की पुष्टि नहीं कर सके। फिर से कोशिश करें।",
     "tryAgain": "फिर से कोशिश करें",
-    "learnAboutMera": "मेरा ऐप के बारे में जानें",
     "continue": "जारी रखें",
     "sourceCode": "सोर्स कोड",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "शुरू करने से पहले",
-      "beginWithoutEmail": "शुरू करें",
       "chooseLanguage": "अपनी भाषा चुनें",
       "downloadA11y": "{{language}} डाउनलोड करें",
       "gettingReadyIos": "नीचे की शीट में हर भाषा के आगे ↓ दबाएं, फिर यहाँ इंतज़ार करें। मेरा ऐप खुला रखें।",
@@ -54,7 +52,6 @@
       "notHereBody": "भाषा पैक डाउनलोड करें, या यहां पहले से मौजूद किसी भाषा का उपयोग करें।",
       "notHereTitle": "{{language}} अभी इस फ़ोन पर नहीं है",
       "phoneLanguage": "आपके फ़ोन की भाषा",
-      "welcome": "मेरा ऐप में आपका स्वागत है",
       "gettingReadyAndroid": "अभी डाउनलोड हो रहा है। मेरा ऐप खुला रखें, इसमें थोड़ा समय लगेगा।",
       "downloadFailedBody": "डाउनलोड पूरा नहीं हुआ। अपना कनेक्शन जांचें और फिर से कोशिश करें।"
     },
@@ -358,47 +355,12 @@
   "onboarding": {
     "stepOf": "चरण {{current}} / {{total}}",
     "close": "बंद करें",
-    "composerPlaceholder": "मुझे अपनी ज़िंदगी के बारे में बताइए",
-    "factsCount_one": "आपके बारे में {{count}} तथ्य",
-    "factsCount_other": "आपके बारे में {{count}} तथ्य",
-    "noFactsBody": "मेरा ऐप आपके शहर से आपके इलाके की खबरें ढूंढता है। आप जब चाहें उसे अपने बारे में और बता सकते हैं।",
-    "noFactsTitle": "आप कहां रहते हैं?",
-    "noNotifBody": "जब आपकी खबरें तैयार होंगी या जब कोई फ़ॉलो की गई स्टोरी आगे बढ़ेगी, तो आपको पता नहीं चलेगा। आप इन्हें बाद में सेटिंग्स में चालू कर सकते हैं।",
-    "noNotifTitle": "बिना नोटिफ़िकेशन के मेरा ऐप इस्तेमाल करें?",
-    "notNow": "अभी नहीं",
     "notificationsOn": "नोटिफ़िकेशन चालू हैं",
-    "remindBody": "मेरा ऐप बिना वजह आपको परेशान न करने के लिए बनाया गया है। चुनें कि खबरें पढ़ने की याद कब दिलाई जाए। हम ऐसा समय सुझाते हैं जब आप इन्हें ठीक से देख सकें।",
-    "remindTitle": "मेरा ऐप आपको कब याद दिलाए?",
     "turnOn": "नोटिफ़िकेशन चालू करें",
-    "turnThemOn": "इन्हें चालू करें",
-    "sourcesTitle": "आप किन समाचार स्रोतों पर भरोसा करते हैं?",
-    "sourcesBody": "ज़्यादा देखने के लिए स्टार पर टैप करें। अपनी फ़ीड से छिपाने के लिए आँख के आइकन पर टैप करें। किसी नाम पर टैप करें, तो उसका पेज खुलेगा, जहाँ आप उसे सदस्यता ली के रूप में चिह्नित कर सकते हैं। इसे कभी भी स्रोत में जाकर बदल सकते हैं।",
-    "sourcesSkip": "छोड़ें",
     "sourcesLoadError": "स्रोत लोड नहीं हो सके।",
-    "sourcesOffline": "आप ऑफ़लाइन हैं। आप बाद में स्रोत स्क्रीन से स्रोत जोड़ सकते हैं।",
     "sourcesFind": "कोई प्रकाशन खोजें",
-    "yourSources": "आपके स्रोत",
-    "howDataHandled": "मेरा ऐप मेरे डेटा को कैसे संभालता है",
-    "somethingElse": "कुछ और करना चाहेंगे?",
-    "whatNext": "आप क्या करना चाहेंगे?",
-    "pathProfile": "मेरी प्रोफ़ाइल बनाएं",
-    "pathFollow": "कोई स्टोरी फ़ॉलो करें",
-    "pathAbout": "मेरा ऐप के बारे में बताएं",
-    "pathDoneA11y": "{{option}}, हो गया",
-    "intro": "नमस्ते, मैं मेरा ऐप हूँ, आपका निजी समाचार सहायक।\n\nमैं खबरें पढ़ता हूँ और दिखाता हूँ कि कौन सी बातें आप पर असर डालती हैं।",
-    "profileExplain": "यह आपकी फ़ीड बनाता है। मेरा ऐप आप कौन हैं, इसके आधार पर खोजने के लिए विषय ढूंढता है, उन्हें लगातार पढ़ता है, और आपकी फ़ीड में दिखाता है कि क्या मायने रखता है।\n\nआप अपने बारे में जो चाहें बताएं, या मैं आपसे सवाल भी पूछ सकता हूँ।",
-    "followExplain": "किसी स्टोरी को फ़ॉलो करने से उसके नए लेख एक जगह इकट्ठा हो जाते हैं। यह मुफ़्त है और असीमित है।\n\nआप जो भी स्टोरी फ़ॉलो करते हैं, वह फ़ीड टैब पर स्टोरीज़ में मिलेगी।\n\nआप कौन सी स्टोरी फ़ॉलो करना चाहेंगे?",
-    "placeholderHome": "आप कहाँ रहते हैं",
-    "placeholderChoose": "या कुछ भी लिखें",
-    "placeholderFollow": "कोई स्टोरी, टीम या विषय",
-    "placeholderAbout": "कुछ भी पूछें",
-    "pathLocation": "मेरा स्थान सेट करें",
-    "locationAsk": "आप कहाँ रहते हैं? जितना चाहें बताएं: कोई इलाका और शहर, या सिर्फ़ आपका राज्य या देश।",
-    "gateHint": "आपकी फ़ीड आपकी अपनी बने, इसके लिए मेरा को एक बात बताएं।",
-    "privacyLine": "आप मेरा को जो बताते हैं वह इसी फ़ोन पर रहता है। मेरा इसका इस्तेमाल आपके लिए खबरें पढ़ने में करता है।",
     "homeChip": "मैं {{country}} में रहता हूँ",
     "homeChipThe": "मैं {{country}} में रहता हूँ",
-    "fallbackPick": "मेरा को कुछ समय लग रहा है। इसकी जगह बताएं कि आप कहाँ रहते हैं।",
     "v2": {
       "top": {
         "back": "Back",
@@ -414,21 +376,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -438,14 +395,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "मेरा will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -454,8 +409,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -475,7 +429,6 @@
         "followEmpty": "Nothing yet. मेरा keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "मेरा will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

@@ -35,7 +35,6 @@
     "deviceSignInFailed": "Etwas ist schiefgelaufen. Versuche es erneut.",
     "deviceSignInDenied": "Dieses Gerät konnte nicht bestätigt werden. Versuche es erneut.",
     "tryAgain": "Erneut versuchen",
-    "learnAboutMera": "Mera kennenlernen",
     "continue": "Weiter",
     "sourceCode": "Quellcode",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "Bevor du beginnst",
-      "beginWithoutEmail": "Jetzt loslegen",
       "chooseLanguage": "Wähle deine Sprache",
       "downloadA11y": "{{language}} herunterladen",
       "gettingReadyIos": "Tippe neben jeder Sprache im Fenster unten auf ↓, dann warte hier. Lass Mera geöffnet.",
@@ -54,7 +52,6 @@
       "notHereBody": "Lade das Sprachpaket herunter oder wähle eine der Sprachen, die bereits verfügbar sind.",
       "notHereTitle": "{{language}} ist auf diesem Telefon noch nicht verfügbar",
       "phoneLanguage": "Die Sprache deines Telefons",
-      "welcome": "Willkommen bei Mera",
       "gettingReadyAndroid": "Wird jetzt heruntergeladen. Lass Mera geöffnet, das dauert einen Moment.",
       "downloadFailedBody": "Der Download wurde nicht abgeschlossen. Prüfe deine Verbindung und versuch es noch einmal."
     },
@@ -358,47 +355,12 @@
   "onboarding": {
     "stepOf": "Schritt {{current}} von {{total}}",
     "close": "Schließen",
-    "composerPlaceholder": "Erzähl mir von deinem Leben",
-    "factsCount_one": "{{count}} Fakt über dich",
-    "factsCount_other": "{{count}} Fakten über dich",
-    "noFactsBody": "Mera nutzt deine Stadt, um Nachrichten zu finden, die dich betreffen. Du kannst jederzeit mehr über dein Leben erzählen.",
-    "noFactsTitle": "Wo wohnst du?",
-    "noNotifBody": "Du erfährst nicht, wann deine Nachrichten bereit sind oder wann sich eine Geschichte, der du folgst, weiterentwickelt. Du kannst die Benachrichtigungen später in den Einstellungen einschalten.",
-    "noNotifTitle": "Mera ohne Benachrichtigungen verwenden?",
-    "notNow": "Nicht jetzt",
     "notificationsOn": "Benachrichtigungen sind an",
-    "remindBody": "Mera ist so gebaut, dass es dich nicht ohne Grund stört. Wähle, wann du an das Lesen der Nachrichten erinnert werden möchtest. Wir schlagen eine Zeit vor, zu der du dich in Ruhe damit beschäftigen kannst.",
-    "remindTitle": "Wann soll Mera dich erinnern?",
     "turnOn": "Benachrichtigungen einschalten",
-    "turnThemOn": "Einschalten",
-    "sourcesTitle": "Welchen Nachrichtenquellen vertraust du?",
-    "sourcesBody": "Tippe auf den Stern, um mehr zu sehen. Tippe auf das Auge, um eine Quelle aus deinen Nachrichten auszublenden. Tippe auf einen Namen, um seine Seite zu öffnen, wo du sie als „Abonniert“ markieren kannst. Das kannst du jederzeit unter Quellen ändern.",
-    "sourcesSkip": "Überspringen",
     "sourcesLoadError": "Quellen konnten nicht geladen werden.",
-    "sourcesOffline": "Du bist offline. Du kannst Quellen später im Bereich Quellen hinzufügen.",
     "sourcesFind": "Veröffentlichung suchen",
-    "yourSources": "Deine Quellen",
-    "howDataHandled": "Wie Mera mit meinen Daten umgeht",
-    "somethingElse": "Möchtest du etwas anderes machen?",
-    "whatNext": "Was möchtest du tun?",
-    "pathProfile": "Mein Profil erstellen",
-    "pathFollow": "Einer Geschichte folgen",
-    "pathAbout": "Erzähl mir von Mera",
-    "pathDoneA11y": "{{option}}, erledigt",
-    "intro": "Hallo, ich bin Mera, dein persönlicher Nachrichtenassistent.\n\nIch lese die Nachrichten und zeige dir, was dich betrifft.",
-    "profileExplain": "Damit entstehen deine Nachrichten. Mera findet anhand deiner Person Themen zur Suche, liest sie weiter und zeigt dir unter Nachrichten, was wichtig ist.\n\nDu kannst mir alles über dich erzählen, was du möchtest, oder ich kann dir Fragen stellen.",
-    "followExplain": "Wenn du einer Geschichte folgst, werden ihre neuen Artikel an einer Stelle gesammelt. Das ist kostenlos und unbegrenzt.\n\nJede Geschichte, der du folgst, findest du unter Geschichten im Tab Nachrichten.\n\nWelcher Geschichte möchtest du folgen?",
-    "placeholderHome": "Wo du wohnst",
-    "placeholderChoose": "Oder schreib etwas",
-    "placeholderFollow": "Eine Geschichte, ein Team oder ein Thema",
-    "placeholderAbout": "Frag, was du willst",
-    "pathLocation": "Meinen Standort festlegen",
-    "locationAsk": "Wo wohnst du? Erzähl ruhig so viel, wie du willst: ein Viertel und eine Stadt oder nur deine Region oder dein Land.",
-    "gateHint": "Sag Mera eine Sache, damit dein Feed ganz deiner ist.",
-    "privacyLine": "Was du Mera sagst, bleibt auf diesem Telefon. Mera nutzt es, um die Nachrichten für dich zu lesen.",
     "homeChip": "Ich wohne in {{country}}",
     "homeChipThe": "Ich wohne in {{country}}",
-    "fallbackPick": "Mera braucht etwas länger. Wähle stattdessen, wo du wohnst.",
     "v2": {
       "top": {
         "back": "Back",
@@ -414,21 +376,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -438,14 +395,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "Mera will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -454,8 +409,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -475,7 +429,6 @@
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

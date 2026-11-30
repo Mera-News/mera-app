@@ -35,7 +35,6 @@
     "deviceSignInFailed": "Something went wrong. Try again.",
     "deviceSignInDenied": "We couldn't verify this device. Try again.",
     "tryAgain": "Try again",
-    "learnAboutMera": "Learn about Mera",
     "continue": "Continue",
     "sourceCode": "Source code",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "Before you start",
-      "beginWithoutEmail": "Get started",
       "chooseLanguage": "Choose your language",
       "downloadA11y": "Download {{language}}",
       "gettingReadyIos": "Tap ↓ next to each language on the sheet below, then wait here. Keep Mera open.",
@@ -54,7 +52,6 @@
       "notHereBody": "Download the language pack, or use one of the languages already here.",
       "notHereTitle": "{{language}} isn't on this phone yet",
       "phoneLanguage": "Your phone's language",
-      "welcome": "Welcome to Mera",
       "gettingReadyAndroid": "Downloading now. Keep Mera open, this takes a moment.",
       "downloadFailedBody": "The download didn't finish. Check your connection and try again."
     },
@@ -709,47 +706,12 @@
   "onboarding": {
     "stepOf": "Step {{current}} of {{total}}",
     "close": "Close",
-    "composerPlaceholder": "Tell me about your life",
-    "factsCount_one": "{{count}} fact about you",
-    "factsCount_other": "{{count}} facts about you",
-    "noFactsBody": "Mera uses your city to find news that affects you. You can tell it more about your life anytime.",
-    "noFactsTitle": "Where do you live?",
-    "noNotifBody": "You won't hear when your news is ready or when a story you follow moves. You can turn them on later in Settings.",
-    "noNotifTitle": "Use Mera without notifications?",
-    "notNow": "Not now",
     "notificationsOn": "Notifications are on",
-    "remindBody": "Mera is built not to disturb you without reason. Choose when you'd like a reminder to read the news. We suggest a time when you can go through it properly.",
-    "remindTitle": "When should Mera remind you?",
     "turnOn": "Turn on notifications",
-    "turnThemOn": "Turn them on",
-    "sourcesTitle": "Which news sources do you trust?",
-    "sourcesBody": "Tap the star to see more. Tap the eye to hide from your feed. Tap a name to open its page, where you can mark it Subscribed. You can change this anytime in Sources.",
-    "sourcesSkip": "Skip",
     "sourcesLoadError": "Couldn't load sources.",
-    "sourcesOffline": "You're offline. You can add sources later in Sources.",
     "sourcesFind": "Find a publication",
-    "yourSources": "Your sources",
-    "howDataHandled": "How Mera handles my data",
-    "somethingElse": "Want to do something else?",
-    "whatNext": "What would you like to do?",
-    "pathProfile": "Create my profile",
-    "pathFollow": "Follow a story",
-    "pathAbout": "Tell me about Mera",
-    "pathDoneA11y": "{{option}}, done",
-    "intro": "Hi, I'm Mera, your personal news assistant.\n\nI read the news and show you what affects you.",
-    "profileExplain": "This builds your Feed. Mera finds topics to search for based on who you are, keeps reading them, and shows you what matters in your Feed.\n\nYou can share anything you like about yourself, or I can ask you questions.",
-    "followExplain": "Following a story gathers its new articles in one place. It's free and unlimited.\n\nYou'll find every story you follow in Stories, on the Feed tab.\n\nWhat story do you want to follow?",
-    "placeholderHome": "Where you live",
-    "placeholderChoose": "Or type anything",
-    "placeholderFollow": "A story, team or topic",
-    "placeholderAbout": "Ask anything",
-    "pathLocation": "Set location",
-    "locationAsk": "Where do you live? Share as much as you like: a neighborhood and city, or just your state or country.",
-    "gateHint": "Tell Mera one thing so your feed is yours.",
-    "privacyLine": "What you tell Mera stays on this phone. Mera uses it to read the news for you.",
     "homeChip": "I live in {{country}}",
     "homeChipThe": "I live in the {{country}}",
-    "fallbackPick": "Mera is taking a while. Pick where you live instead.",
     "v2": {
       "top": {
         "back": "Back",
@@ -765,21 +727,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -789,14 +746,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "Mera will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -805,8 +760,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -826,7 +780,6 @@
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",

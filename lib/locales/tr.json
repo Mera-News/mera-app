@@ -35,7 +35,6 @@
     "deviceSignInFailed": "Bir sorun oluştu. Tekrar deneyin.",
     "deviceSignInDenied": "Bu cihaz doğrulanamadı. Tekrar deneyin.",
     "tryAgain": "Tekrar dene",
-    "learnAboutMera": "Mera'yı tanıyın",
     "continue": "Devam et",
     "sourceCode": "Kaynak kodu",
     "differentAccount": {
@@ -46,7 +45,6 @@
     },
     "track": {
       "beforeYouStart": "Başlamadan önce",
-      "beginWithoutEmail": "Başla",
       "chooseLanguage": "Dilinizi seçin",
       "downloadA11y": "{{language}} dilini indir",
       "gettingReadyIos": "Alttaki pencerede her dilin yanındaki ↓ simgesine dokunun, sonra burada bekleyin. Mera'yı açık tutun.",
@@ -54,7 +52,6 @@
       "notHereBody": "Dil paketini indirin ya da burada zaten olan dillerden birini kullanın.",
       "notHereTitle": "{{language}} henüz bu telefonda yok",
       "phoneLanguage": "Telefonunuzun dili",
-      "welcome": "Mera'ya hoş geldiniz",
       "gettingReadyAndroid": "Şimdi indiriliyor. Mera'yı açık tutun, bu biraz sürecek.",
       "downloadFailedBody": "İndirme tamamlanmadı. Bağlantınızı kontrol edip tekrar deneyin."
     },
@@ -358,47 +355,12 @@
   "onboarding": {
     "stepOf": "Adım {{current}} / {{total}}",
     "close": "Kapat",
-    "composerPlaceholder": "Hayatınızı anlatın",
-    "factsCount_one": "Hakkınızda {{count}} bilgi",
-    "factsCount_other": "Hakkınızda {{count}} bilgi",
-    "noFactsBody": "Mera, sizi ilgilendiren haberleri bulmak için şehrinizi kullanır. Hayatınız hakkında istediğiniz zaman daha fazla şey anlatabilirsiniz.",
-    "noFactsTitle": "Nerede yaşıyorsun?",
-    "noNotifBody": "Haberleriniz hazır olduğunda ya da takip ettiğiniz bir haber değiştiğinde haber almazsınız. Bunları daha sonra Ayarlar'dan açabilirsiniz.",
-    "noNotifTitle": "Mera bildirimsiz kullanılsın mı?",
-    "notNow": "Şimdi değil",
     "notificationsOn": "Bildirimler açık",
-    "remindBody": "Mera sizi gereksiz yere rahatsız etmeyecek şekilde tasarlandı. Haberleri okumanız için bir hatırlatma saati seçin. Haberleri düzgünce okuyabileceğiniz bir saat öneriyoruz.",
-    "remindTitle": "Mera sizi ne zaman hatırlatsın?",
     "turnOn": "Bildirimleri aç",
-    "turnThemOn": "Açın",
-    "sourcesTitle": "Hangi haber kaynaklarına güveniyorsunuz?",
-    "sourcesBody": "Daha fazlasını görmek için yıldıza dokunun. Bir kaynağı Akışınızdan gizlemek için göze dokunun. Bir yayın adına dokunarak sayfasını açın, orada Abonesiniz olarak işaretleyebilirsiniz. Bunu istediğiniz zaman Kaynaklar bölümünden değiştirebilirsiniz.",
-    "sourcesSkip": "Atla",
     "sourcesLoadError": "Kaynaklar yüklenemedi.",
-    "sourcesOffline": "Çevrimdışısınız. Daha sonra Kaynaklar bölümünden kaynak ekleyebilirsiniz.",
     "sourcesFind": "Bir yayın bulun",
-    "yourSources": "Kaynaklarınız",
-    "howDataHandled": "Mera verilerimi nasıl işliyor?",
-    "somethingElse": "Başka bir şey yapmak ister misiniz?",
-    "whatNext": "Ne yapmak istersiniz?",
-    "pathProfile": "Profilimi oluştur",
-    "pathFollow": "Bir haberi takip et",
-    "pathAbout": "Mera hakkında bana anlat",
-    "pathDoneA11y": "{{option}}, tamam",
-    "intro": "Merhaba, ben Mera, kişisel haber asistanınız.\n\nHaberleri okuyup sizi etkileyeni gösteriyorum.",
-    "profileExplain": "Bu, Akışınızı oluşturur. Mera, kim olduğunuza göre aranacak konuları bulur, bunları takip etmeye devam eder ve Akışınızda önemli olanları gösterir.\n\nBana hayatınız hakkında istediğinizi paylaşabilirsiniz, ya da size sorular sorabilirim.",
-    "followExplain": "Bir haberi takip etmek, o habere ait yeni makaleleri tek yerde toplar. Ücretsiz ve sınırsızdır.\n\nTakip ettiğiniz her haberi Akış sekmesindeki Haberler bölümünde bulacaksınız.\n\nHangi haberi takip etmek istersiniz?",
-    "placeholderHome": "Yaşadığınız yer",
-    "placeholderChoose": "Ya da istediğinizi yazın",
-    "placeholderFollow": "Bir haber, takım ya da konu",
-    "placeholderAbout": "İstediğinizi sorun",
-    "pathLocation": "Konumumu ayarla",
-    "locationAsk": "Nerede yaşıyorsunuz? İstediğiniz kadar paylaşın: bir mahalle ve şehir, ya da yalnızca eyaletiniz veya ülkeniz.",
-    "gateHint": "Akışının senin olması için Mera'ya bir şey söyle.",
-    "privacyLine": "Mera'ya söylediklerin bu telefonda kalır. Mera bunları senin için haberleri okumak için kullanır.",
     "homeChip": "{{country}} ülkesinde yaşıyorum",
     "homeChipThe": "{{country}} bölgesinde yaşıyorum",
-    "fallbackPick": "Mera biraz zaman alıyor. Bunun yerine nerede yaşadığını seç.",
     "v2": {
       "top": {
         "back": "Back",
@@ -414,21 +376,16 @@
         "start": "Let's set up your profile"
       },
       "country": {
-        "mera": "Just fill in the blanks and I'll find your news.",
         "sentence": "I live in {blank}",
         "field": "Country",
         "noMatch": "No country found",
         "saveFailed": "Couldn't save your country. Try again."
       },
       "follow": {
-        "mera": "Pick 3 stories to follow. I'll catch every new article on them and leave the reading to you.",
         "sentence": "I want to follow {blank}",
-        "picked": "I want to follow",
-        "field": "A story to follow",
-        "remove": "Remove {{label}}"
+        "field": "A story to follow"
       },
       "facts": {
-        "placeMera": "Now for the news that affects your life, even when you don't follow it. Tell me a few facts about you and I'll read the news for you.",
         "placeSentence": "In {{country}}, I live in {blank}",
         "placeField": "Where you live",
         "allOf": "All of {{city}}",
@@ -438,14 +395,12 @@
         "whichFact": "Which one fits you best?",
         "youWrote": "You wrote \"{{text}}\"",
         "keep": "Keep \"{{text}}\" as I wrote it",
-        "firstFact": "You just created your first fact!",
         "topicsLabel": "Mera will keep an eye out for news regarding",
         "addOwn": "Add your own",
         "addOwnField": "Your own topic",
         "suggestMore": "Suggest more",
         "suggestFailed": "Couldn't suggest more. Try again.",
         "removeTopic": "Remove {{topic}}",
-        "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
@@ -454,8 +409,7 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
-        "remove": "Remove {{name}}"
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -475,7 +429,6 @@
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
         "sources": "Headlines for you from your sources",
-        "more": "More articles once you're in the app.",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",
