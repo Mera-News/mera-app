@@ -98,3 +98,10 @@ it('a notice shown before the app language applies re-words itself once it does'
     });
     expect(screen.getByText('Übersetzung nicht verfügbar')).toBeTruthy();
 });
+
+it('shows no notice while onboarding is open: it has no translated content to warn about', async () => {
+    mockBlock = { permanent: true, deviceUnsupported: true };
+    mockPath = '/logged-in/onboarding';
+    await render(<TranslationUnavailablePrompt />);
+    expect(mockShow).not.toHaveBeenCalled();
+});

@@ -55,7 +55,10 @@ const TranslationUnavailablePrompt: React.FC = () => {
     const blocked = useTranslationBlocked(appLanguage);
     // The first-launch language list (AuthScreen, /login) shows its own
     // toast and falls back to English, so this card stays off that screen.
-    const onLanguageList = usePathname() === '/login';
+    // Onboarding shows no translated content, so there is nothing to warn
+    // about there, and the card would cover its top controls.
+    const pathname = usePathname();
+    const noNoticeHere = pathname === '/login' || pathname === '/logged-in/onboarding';
     const toast = useToast();
     const shownToastIdRef = useRef<string | null>(null);
     const startupProbedRef = useRef<string | null>(null);
@@ -106,7 +109,7 @@ const TranslationUnavailablePrompt: React.FC = () => {
 
         // No permanent block (cleared, a retryable one, or the language changed): take the
         // prompt away rather than leaving a stale claim on screen.
-        if (!permanent || onLanguageList) {
+        if (!permanent || noNoticeHere) {
             if (openId && toast.isActive(openId)) toast.close(openId);
             shownToastIdRef.current = null;
             return;
@@ -123,7 +126,7 @@ const TranslationUnavailablePrompt: React.FC = () => {
             duration: null,
             render: () => <UnavailableCard appLanguage={appLanguage} deviceUnsupported={deviceUnsupported} />,
         });
-    }, [blocked, permanent, appLanguage, toast, onLanguageList]);
+    }, [blocked, permanent, appLanguage, toast, noNoticeHere]);
 
     return null;
 };
