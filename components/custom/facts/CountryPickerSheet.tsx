@@ -43,7 +43,7 @@ export function CountryPickerSheet({ visible, title, onPick, onClose }: Props) {
                     placeholderTextColor={colors.ink2}
                     accessibilityLabel={t('you.fact.places.search')}
                     autoCorrect={false}
-                    style={{ color: colors.ink, fontSize: 16, minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: colors.trackBorder, paddingHorizontal: 12 }}
+                    style={{ color: colors.ink, fontSize: 16, minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: colors.line, paddingHorizontal: 12 }}
                 />
                 {query.trim() && hits.length === 0 ? (
                     <Text style={{ color: colors.ink2, fontSize: 14 }}>{t('you.fact.places.noCountry')}</Text>

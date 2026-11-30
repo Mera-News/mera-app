@@ -6,7 +6,6 @@
 // from the Feed's own `buildFactRows`, so it matches the sectioned header;
 // Not impactful and the per-topic counts come from `fact-page-model`.
 // Turning a topic down happens only here: its ••• or the Show less of field.
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { ArticleSuggestionCompactCard } from '@/components/custom/cards/ArticleSuggestionCompactCard';
 import { StatusIndicator } from '@/components/custom/chat/StatusIndicator';
 import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
@@ -302,9 +301,9 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                             height: 40,
                             paddingLeft: 14,
                             borderRadius: 999,
-                            backgroundColor: colors.surfaceRaised,
+                            backgroundColor: 'transparent',
                             borderWidth: 1,
-                            borderColor: colors.trackBorder,
+                            borderColor: colors.line,
                         }}
                     >
                         <Text style={{ color: colors.ink, fontSize: 15 }}>{sentenceCase(chip.text)}</Text>
@@ -384,8 +383,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
     ) : null;
 
     return (
-        <View style={{ flex: 1 }}>
-            <AbstractGradientBackdrop seed={factId} />
+        <View style={{ flex: 1, backgroundColor: colors.base }}>
             <View
                 style={{ paddingTop: insets.top }}
                 onLayout={(e) => setHeaderBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
@@ -535,7 +533,7 @@ const Pill: React.FC<{
                 borderRadius: 999,
                 backgroundColor: filled ? colors.accent : 'transparent',
                 borderWidth: filled ? 0 : 1,
-                borderColor: colors.trackBorder,
+                borderColor: colors.line,
             }}
         >
             <MaterialIcons name={icon} size={18} color={ink} />

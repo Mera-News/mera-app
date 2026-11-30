@@ -278,7 +278,6 @@ const styles = StyleSheet.create({
         left: 12,
         right: 12,
         zIndex: 2,
-        elevation: 8,
         borderRadius: 16,
         borderWidth: StyleSheet.hairlineWidth,
         overflow: 'hidden',

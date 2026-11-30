@@ -118,7 +118,7 @@ const PublicationControlRow: React.FC<PublicationControlRowProps> = ({
     );
 
     return (
-        <View className="mx-4 mb-3 rounded-lg border border-line" testID={`${testID}-frame`}>
+        <View className="mx-4 border-b border-line" style={{ borderBottomWidth: StyleSheet.hairlineWidth }} testID={`${testID}-frame`}>
             <View style={styles.row}>
                 {onPress ? (
                     <View style={styles.flex}>
@@ -155,7 +155,7 @@ const PublicationControlRow: React.FC<PublicationControlRowProps> = ({
                         <MaterialIcons
                             name={starred || inheritedFrom ? 'star' : 'star-border'}
                             size={ICON}
-                            color={inheritedFrom ? c.ink3 : starred ? c.accent : c.ink2}
+                            color={inheritedFrom ? c.ink3 : starred ? c.accentMark : c.ink2}
                         />
                     </RowControl>
                 ) : null}

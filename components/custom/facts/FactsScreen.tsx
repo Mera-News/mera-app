@@ -94,7 +94,7 @@ const FactsScreen: React.FC<{ readonly onBack: () => void }> = ({ onBack }) => {
                             paddingHorizontal: 18,
                             borderRadius: 999,
                             borderWidth: 1,
-                            borderColor: colors.trackBorder,
+                            borderColor: colors.line,
                         }}
                     >
                         <MaterialIcons name="add" size={18} color={colors.ink} />

@@ -29,13 +29,13 @@ const LocationRolePicker: React.FC<Props> = ({ value, onChange }) => {
             accessibilityRole="button"
             accessibilityState={{ selected }}
             accessibilityLabel={t(`locations.roles.${meta.labelKey}`)}
-            className={`flex-row items-center rounded-full border px-3 py-2 mb-2 ${
-              selected ? 'border-primary-500 bg-primary-500/10' : 'border-line'
-            }`}
+            className="flex-row items-center rounded-full border px-3 py-2 mb-2"
+            style={{ borderColor: selected ? colors.accent : colors.line, backgroundColor: selected ? colors.accent : 'transparent' }}
           >
-            <MaterialIcons name={meta.icon} size={16} color={selected ? colors.accentText : colors.ink3} />
+            <MaterialIcons name={meta.icon} size={16} color={selected ? colors.onAccent : colors.ink3} />
             <Text
-              className={`ml-2 text-sm ${selected ? 'text-ink' : 'text-ink'}`}
+              className="ml-2 text-sm"
+              style={{ color: selected ? colors.onAccent : colors.ink }}
             >
               {t(`locations.roles.${meta.labelKey}`)}
             </Text>

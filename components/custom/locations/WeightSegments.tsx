@@ -3,6 +3,7 @@ import { Text } from '@/components/ui/text';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { useColors } from '@/lib/theme/tokens';
 import { WEIGHT_BUCKETS, type WeightBucket } from './location-display';
 
 interface Props {
@@ -19,6 +20,7 @@ interface Props {
  */
 const WeightSegments: React.FC<Props> = ({ value, onChange, compact = false }) => {
   const { t } = useTranslation();
+  const colors = useColors();
   const pad = compact ? 'py-1' : 'py-2';
   const textSize = compact ? 'text-xs' : 'text-sm';
   return (
@@ -32,12 +34,12 @@ const WeightSegments: React.FC<Props> = ({ value, onChange, compact = false }) =
             accessibilityRole="button"
             accessibilityState={{ selected }}
             accessibilityLabel={t(`locations.weight.${b.bucket}` as never)}
-            className={`flex-1 items-center ${pad} ${selected ? 'bg-primary-500' : 'bg-transparent'} ${
-              i > 0 ? 'border-l border-line' : ''
-            }`}
+            className={`flex-1 items-center ${pad} ${i > 0 ? 'border-l border-line' : ''}`}
+            style={{ backgroundColor: selected ? colors.accent : 'transparent' }}
           >
             <Text
-              className={`${textSize} ${selected ? 'text-on-accent font-semibold' : 'text-ink'}`}
+              className={`${textSize} ${selected ? 'font-semibold' : ''}`}
+              style={{ color: selected ? colors.onAccent : colors.ink }}
             >
               {t(`locations.weight.${b.bucket}` as never)}
             </Text>

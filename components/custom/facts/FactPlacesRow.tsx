@@ -35,7 +35,7 @@ export function FactPlacesRow({ factId, fact }: { factId: string; fact: FactPlac
                     places.map((place) => (
                         <View
                             key={place}
-                            style={{ flexDirection: 'row', alignItems: 'center', borderRadius: 999, borderWidth: 1, borderColor: colors.trackBorder, paddingLeft: 12 }}
+                            style={{ flexDirection: 'row', alignItems: 'center', borderRadius: 999, borderWidth: 1, borderColor: colors.line, paddingLeft: 12 }}
                         >
                             <Text accessibilityLabel={describePlace(place) ?? place} style={{ color: colors.ink, fontSize: 14 }}>
                                 {label(place)}
