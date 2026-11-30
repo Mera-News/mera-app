@@ -66,8 +66,6 @@
     "deviceNotBound": "โทรศัพท์เครื่องนี้ไม่ได้เชื่อมโยงกับบัญชีของคุณ ย้อนกลับเพื่อติดต่อฝ่ายสนับสนุนหรือรีเซ็ตโทรศัพท์เครื่องนี้",
     "firstLaunch": {
       "iosBanner": "Tap Download and wait until it finishes.",
-      "themeLight": "Switch to light",
-      "themeDark": "Switch to dark",
       "disclaimerEyebrow": "Disclaimer",
       "disclaimerBody": "Your profile and your chats stay on your phone. เมร่า Labs can't see them.",
       "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",

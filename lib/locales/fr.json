@@ -66,8 +66,6 @@
     "deviceNotBound": "Ce téléphone n'est pas associé à votre compte. Revenez en arrière pour contacter l'assistance ou réinitialiser ce téléphone.",
     "firstLaunch": {
       "iosBanner": "Tap Download and wait until it finishes.",
-      "themeLight": "Switch to light",
-      "themeDark": "Switch to dark",
       "disclaimerEyebrow": "Disclaimer",
       "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them.",
       "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",

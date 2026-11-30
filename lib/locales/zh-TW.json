@@ -66,8 +66,6 @@
     "deviceNotBound": "這支手機未連結你的帳號。請返回聯絡支援團隊，或重設這支手機。",
     "firstLaunch": {
       "iosBanner": "Tap Download and wait until it finishes.",
-      "themeLight": "Switch to light",
-      "themeDark": "Switch to dark",
       "disclaimerEyebrow": "Disclaimer",
       "disclaimerBody": "Your profile and your chats stay on your phone. 梅拉 Labs can't see them.",
       "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",

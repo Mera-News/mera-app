@@ -66,8 +66,6 @@
     "deviceNotBound": "이 휴대폰은 계정에 연결되어 있지 않습니다. 돌아가서 지원팀에 문의하거나 이 휴대폰을 초기화하세요.",
     "firstLaunch": {
       "iosBanner": "Tap Download and wait until it finishes.",
-      "themeLight": "Switch to light",
-      "themeDark": "Switch to dark",
       "disclaimerEyebrow": "Disclaimer",
       "disclaimerBody": "Your profile and your chats stay on your phone. 메라 Labs can't see them.",
       "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
