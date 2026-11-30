@@ -138,6 +138,8 @@ interface Row {
   kinds?: string[];
   value: unknown;
   error?: string;
+  /** The follow completion was asked a second time (all labels outside the reader's script). */
+  retried?: boolean;
 }
 
 const pct = (n: number, d: number) => (d === 0 ? 'n/a' : `${Math.round((100 * n) / d)}%`);
@@ -182,7 +184,7 @@ async function main(): Promise<void> {
       if (spent >= SPEND_STOP_USD) break;
       const { system, prompt } = buildOnboardingPrompt(c.input, 'cloud', c.lang.languageName);
       const hint = c.input.task === 'follow-hints' || c.input.task === 'fact-hints';
-      const r = await postCompletion({
+      const call = () => postCompletion({
         baseUrl: env.nearAiBaseUrl,
         apiKey: env.nearAiApiKey,
         model: CHAT_HEAD,
@@ -191,8 +193,19 @@ async function main(): Promise<void> {
         temperature: 0.3,
         enableThinking: false,
       });
+      let r = await call();
       if (r.usage) spent += costOf(info, r.usage);
-      const value = r.error ? undefined : (readStructured(r.content, looseSchema(c.input.task)) as Record<string, unknown> | undefined);
+      let value = r.error ? undefined : (readStructured(r.content, looseSchema(c.input.task)) as Record<string, unknown> | undefined);
+      // Mirrors completeFollow: a non-Latin reader whose labels all came back in Latin letters is asked once more.
+      const labels = (v: typeof value) => ((v as { options?: { label?: unknown }[] } | undefined)?.options ?? []).map((o) => String(o.label ?? ''));
+      let retried = false;
+      if (c.input.task === 'follow-complete' && c.lang.script !== LATIN && labels(value).length > 0 && labels(value).every((l) => share(l, c.lang.script) === 0)) {
+        retried = true;
+        r = await call();
+        if (r.usage) spent += costOf(info, r.usage);
+        const again = r.error ? undefined : (readStructured(r.content, looseSchema(c.input.task)) as Record<string, unknown> | undefined);
+        if (again !== undefined) value = again;
+      }
       const list = value ? (Object.values(value)[0] as Record<string, unknown>[] | string[]) : [];
       const field = (k: string) => (list as Record<string, unknown>[]).map((x) => cleanModelText(String(x?.[k] ?? ''))).join(' ');
       let display = '';
@@ -204,7 +217,7 @@ async function main(): Promise<void> {
       const row: Row = {
         lang: c.lang.code, case: c.name, run, ms: r.latencyMs, parsed: value !== undefined, count: list.length,
         rawDash: DASH.test(r.content), displayScriptShare: display ? share(display, c.lang.script) : null,
-        englishShare: english ? share(english, LATIN) : null, value: value ?? r.content, ...(r.error ? { error: r.error } : {}),
+        englishShare: english ? share(english, LATIN) : null, value: value ?? r.content, ...(r.error ? { error: r.error } : {}), ...(retried ? { retried } : {}),
       };
       if (c.input.task === 'places' && value) {
         let ok = 0;
@@ -250,7 +263,8 @@ async function main(): Promise<void> {
       .filter((r) => r.lang === lang.code && r.case.startsWith('follow-complete') && r.parsed)
       .flatMap((r) => ((r.value as { options?: { label?: unknown }[] }).options ?? []).map((o) => cleanModelText(String(o.label ?? ''))));
     const off = labels.filter((l) => share(l, lang.script) < 0.5);
-    console.log(`follow labels ${lang.code}: ${off.length} of ${labels.length} not in the reader's script${off.length ? ` (${off.slice(0, 3).join('; ')})` : ''}`); // eslint-disable-line no-console
+    const retries = rows.filter((r) => r.lang === lang.code && r.retried).length;
+    console.log(`follow labels ${lang.code} (${retries} retried): ${off.length} of ${labels.length} not in the reader's script${off.length ? ` (${off.slice(0, 3).join('; ')})` : ''}`); // eslint-disable-line no-console
   }
   const inv = rows.filter((r) => Array.isArray(r.inventedTokens));
   console.log(`clean fact (Latin typed): ${inv.filter((r) => (r.inventedTokens ?? []).length > 0).length} of ${inv.length} replies added a capitalised word or number`); // eslint-disable-line no-console
