@@ -83,14 +83,13 @@ describe('actions', () => {
     expect(flat('mera-toast-row').minHeight).toBe(44);
   });
 
-  it('light mode: the primary pill is the deep orange #C4602A with white text (Light board); dark is unchanged', async () => {
+  it('the primary pill is the ink button in both modes', async () => {
     const pill = () => (
       <MeraToast tone="info" title="Update ready" body="B" actions={[{ label: 'Restart', onPress: () => {}, primary: true, testID: 'p' }]} />
     );
     useThemeStore.setState({ mode: 'light' });
     const light = await render(pill());
-    expect(flat('p-pill').backgroundColor).toBe('#C4602A');
-    expect(StyleSheet.flatten(screen.getByText('Restart').props.style).color).toBe('#FFFFFF');
+    expect(flat('p-pill').backgroundColor).toBe(COLORS.light.accent);
     await light.unmount();
     useThemeStore.setState({ mode: 'dark' });
     await render(pill());
@@ -134,16 +133,16 @@ describe('actions', () => {
 describe('tones', () => {
   it.each(TOAST_TONES)('%s draws its badge in the tone at low alpha and no side stripe', async (tone) => {
     await render(<MeraToast tone={tone} title="T" />);
-    const expected = tone === 'neutral' ? tint(c.ink, 0.1) : tint(toneColor(tone, c), 0.16);
+    const expected = tint(toneColor(tone, c), 0.12);
     expect(flat('mera-toast-badge').backgroundColor).toBe(expected);
     expect(screen.queryByTestId('toast-accent-bar')).toBeNull();
   });
 
   it('maps tones to the semantic tokens', () => {
-    expect(toneColor('success', c)).toBe(c.positive);
-    expect(toneColor('error', c)).toBe(c.negative);
-    expect(toneColor('warning', c)).toBe(c.warning);
-    expect(toneColor('info', c)).toBe(c.info);
+    expect(toneColor('success', c)).toBe(c.ink);
+    expect(toneColor('error', c)).toBe(c.accentMark);
+    expect(toneColor('warning', c)).toBe(c.accentMark);
+    expect(toneColor('info', c)).toBe(c.ink);
     expect(toneColor('neutral', c)).toBe(c.ink);
   });
 

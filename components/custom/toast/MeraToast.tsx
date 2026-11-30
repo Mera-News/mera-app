@@ -48,15 +48,13 @@ export interface MeraToastProps {
     announcement?: string;
 }
 
-export const TOAST_RADIUS = 18;
+export const TOAST_RADIUS = 16;
 const MAX_WIDTH = 440;
 const SIDE_GUTTER = 16;
 /** The minimum tap frame, each way. */
 const TARGET_PT = 44;
 const PILL_HEIGHT = 36;
 const BADGE = 32;
-/** The light board's primary pill: a deeper orange than the accent token, under white text. */
-const LIGHT_PRIMARY_FILL = '#C4602A';
 
 /** The toast's width on a window this wide. */
 export function toastWidth(windowWidth: number): number {
@@ -72,25 +70,14 @@ const TONE_ICON: Record<ToastTone, LucideIcon> = {
     neutral: Bell,
 };
 
+/** Signal tones (warning, error) draw the crimson mark; every other tone is ink. Never used as text. */
 export function toneColor(tone: ToastTone, c: ThemeColors): string {
-    switch (tone) {
-        case 'success':
-            return c.positive;
-        case 'error':
-            return c.negative;
-        case 'warning':
-            return c.warning;
-        case 'info':
-            return c.info;
-        default:
-            return c.ink;
-    }
+    return tone === 'warning' || tone === 'error' ? c.accentMark : c.ink;
 }
 
 /** The round tone badge, shared with the inbox row and the notification sheet. */
 export function ToneBadge({ tone, icon, size = BADGE }: { tone: ToastTone; icon?: LucideIcon; size?: number }) {
     const c = useColors();
-    const light = useThemeMode() === 'light';
     const Glyph = icon ?? TONE_ICON[tone];
     const color = toneColor(tone, c);
     return (
@@ -104,7 +91,7 @@ export function ToneBadge({ tone, icon, size = BADGE }: { tone: ToastTone; icon?
                 borderRadius: size / 2,
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: tone === 'neutral' ? tint(c.ink, 0.1) : tint(color, light ? 0.12 : 0.16),
+                backgroundColor: tint(color, 0.12),
             }}
         >
             <Glyph size={Math.round(size * 0.5625)} color={color} strokeWidth={2} />
@@ -155,10 +142,10 @@ export default function MeraToast({
                     overflow: 'hidden',
                     borderWidth: 1,
                     borderColor: c.line,
-                    backgroundColor: c.panel,
+                    backgroundColor: c.surface,
                     paddingTop: compact ? 10 : 14,
                     paddingBottom: compact ? 10 : 14,
-                    paddingLeft: 14,
+                    paddingLeft: 16,
                     paddingRight: 16,
                     gap: 12,
                 }}
@@ -206,7 +193,7 @@ export default function MeraToast({
                         >
                             <Text
                                 style={{
-                                    color: c.accentText,
+                                    color: c.ink,
                                     fontSize: 15,
                                     lineHeight: 20,
                                     fontWeight: '600',
@@ -243,16 +230,12 @@ export default function MeraToast({
                                         justifyContent: 'center',
                                         borderWidth: action.primary ? 0 : 1,
                                         borderColor: tint(c.ink, 0.18),
-                                        backgroundColor: action.primary
-                                            ? light
-                                                ? LIGHT_PRIMARY_FILL
-                                                : c.accent
-                                            : tint(c.ink, 0.06),
+                                        backgroundColor: action.primary ? c.accent : tint(c.ink, 0.06),
                                     }}
                                 >
                                     <Text
                                         style={{
-                                            color: action.primary ? (light ? '#FFFFFF' : c.onAccent) : c.ink,
+                                            color: action.primary ? c.onAccent : c.ink,
                                             fontSize: 15,
                                             lineHeight: 20,
                                             fontWeight: '600',
@@ -270,7 +253,7 @@ export default function MeraToast({
                         <IndeterminateBar
                             width={width - 2}
                             height={3}
-                            color={c.accent}
+                            color={c.accentMark}
                             trackColor={tint(c.ink, 0.06)}
                             testID={progressTestID}
                         />
