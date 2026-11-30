@@ -22,7 +22,6 @@ import { observeFacts } from '@/lib/database/services/fact-service';
 import type { Place as SearchPlace } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { searchPlaces } from '@/lib/place-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -41,6 +40,7 @@ import {
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
+import { useRotatingHint } from '../flow/use-rotating-hint';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
 import MeraLine from '../parts/MeraLine';
 import PickRightOne, { type PickRow } from '../parts/PickRightOne';
@@ -48,7 +48,6 @@ import RoundButton from '../parts/RoundButton';
 import TopicSuggestions from '../parts/TopicSuggestions';
 
 const PLACE_SEARCH_DEBOUNCE_MS = 300;
-const HINT_ROTATE_MS = 3500;
 
 type Phase = 'place' | 'pick' | 'topics' | 'more';
 type Saved = { statement: string; place?: true; skillId?: string; display: string };
@@ -442,19 +441,6 @@ function SuggestionRow({
       </View>
     </Pressable>
   );
-}
-
-/** The faint hint in the empty blank, turning every few seconds; steady under Lite and Reduce Motion. */
-function useRotatingHint(hints: string[] | null, active: boolean): string | undefined {
-  const motion = useMotionAllowed();
-  const [i, setI] = useState(0);
-  const count = hints?.length ?? 0;
-  useEffect(() => {
-    if (!motion || !active || count < 2) return;
-    const id = setInterval(() => setI((n) => n + 1), HINT_ROTATE_MS);
-    return () => clearInterval(id);
-  }, [motion, active, count]);
-  return count ? hints![i % count] : undefined;
 }
 
 const styles = StyleSheet.create({

@@ -16,6 +16,11 @@ import * as notificationService from '@/lib/notification-service';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+// The Sources step mounts the kit's help card (a Modal) for an inherited star.
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+    const { View } = jest.requireActual('react-native');
+    return { __esModule: true, default: ({ visible, children }: { visible: boolean; children: unknown }) => (visible ? <View>{children}</View> : null) };
+});
 jest.mock('@/lib/onboarding-data/background', () => ({
     startOnboardingBackgroundWork: jest.fn(),
     kickOnboardingFeedSync: jest.fn(),

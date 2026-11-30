@@ -12,7 +12,6 @@ import { alpha3ToAlpha2, flagForAlpha2 } from '@/components/custom/locations/loc
 import PublicationControlRow, { InheritedStarHelp } from '@/components/custom/publication-preferences/PublicationControlRow';
 import { useAdjustedSources } from '@/components/custom/publication-preferences/use-adjusted-sources';
 import { usePublicationRowPrefs } from '@/components/custom/publication-preferences/use-publication-row-prefs';
-import { useRestartHold } from '@/lib/app-restart';
 import type { PublisherSearchHit } from '@/lib/generated/graphql-types';
 import { useDebouncedValue } from '@/lib/hooks/use-debounced-value';
 import logger from '@/lib/logger';
@@ -39,7 +38,6 @@ export default function SourcesStep(_props: StepProps) {
     const query = useDebouncedValue(typed, 300).trim();
     const [results, setResults] = useState<PublisherSearchHit[]>([]);
     const [failed, setFailed] = useState(false);
-    useRestartHold(typed.trim().length > 0, 'draft:source-search', 'hard');
 
     useEffect(() => {
         if (query.length < MIN_QUERY_LENGTH) return undefined;
@@ -123,8 +121,7 @@ export default function SourcesStep(_props: StepProps) {
                 </View>
             ) : null}
             <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.sources.cantFind')}</Text>
-            {/* Mounted only when asked: its modal has no place in a step the reader may never star from a country. */}
-            {prefs.helpCountry ? <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} /> : null}
+            <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} />
         </View>
     );
 }

@@ -3,9 +3,10 @@
 // search and row writers on the in-memory database, the server faked at GraphQL.
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
+import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import SourcesStep from '@/components/custom/onboarding/steps/SourcesStep';
 import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
@@ -18,15 +19,22 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
     return { __esModule: true, default: ({ visible, children }: { visible: boolean; children: unknown }) => (visible ? <View>{children}</View> : null) };
 });
 
-const mockFollow = jest.fn(async (_s: object) => 'followed');
-const mockUnfollow = jest.fn(async (_s: string) => true);
+// The story writers are the real ones (the chips are drawn from the stored follows), observed here.
+const mockFollow = jest.fn();
+const mockUnfollow = jest.fn();
 const mockState = { completions: null as unknown };
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
         ...actual,
-        followOnboardingStory: (s: object) => mockFollow(s),
-        unfollowOnboardingStory: (s: string) => mockUnfollow(s),
+        followOnboardingStory: (s: { label: string; searchText: string }) => {
+            mockFollow(s);
+            return actual.followOnboardingStory(s);
+        },
+        deleteTrackedStoryById: (id: string) => {
+            mockUnfollow(id);
+            return actual.deleteTrackedStoryById(id);
+        },
         useOnboardingSuggest: (run: { name: string }, input: unknown) =>
             input && run.name === 'completeFollow'
                 ? { data: mockState.completions, loading: false, skipped: false }
@@ -69,12 +77,13 @@ describe('follow step', () => {
         expect(row.props.accessibilityRole).toBe('checkbox');
         await fireEvent.press(row);
         await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1' }));
-        await screen.findByTestId('onboarding-follow-chips-formula 1');
-        expect(screen.getByTestId('onboarding-follow-suggestions-formula 1').props.accessibilityState.checked).toBe(true);
+        await waitFor(() => expect(screen.getByTestId('onboarding-follow-suggestions-formula 1').props.accessibilityState.checked).toBe(true));
+        const chips = screen.getByTestId('onboarding-follow-chips');
+        expect(within(chips).getByText('Formula 1')).toBeTruthy();
 
-        await fireEvent.press(screen.getByTestId('onboarding-follow-chips-remove-formula 1'));
-        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Formula 1'));
-        await waitFor(() => expect(screen.queryByTestId('onboarding-follow-chips-formula 1')).toBeNull());
+        await fireEvent.press(within(chips).getByLabelText('Remove Formula 1'));
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledTimes(1));
+        await waitFor(() => expect(screen.queryByLabelText('Remove Formula 1')).toBeNull());
     });
 
     it('Mera’s completions are a multi-select list; a second tap on a checked row unfollows', async () => {
@@ -86,10 +95,19 @@ describe('follow step', () => {
         await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), 'Formula');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-suggestions-formula 1 race calendar'));
         await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1 calendar', searchText: 'Formula 1 race calendar' }));
+        await waitFor(() => expect(screen.getByTestId('onboarding-follow-suggestions-formula 1 race calendar').props.accessibilityState.checked).toBe(true));
         await fireEvent.press(screen.getByTestId('onboarding-follow-suggestions-formula 1'));
         await waitFor(() => expect(mockFollow).toHaveBeenCalledTimes(2));
         await fireEvent.press(screen.getByTestId('onboarding-follow-suggestions-formula 1 race calendar'));
-        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Formula 1 race calendar'));
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledTimes(1));
+    });
+
+    it('a resume shows the follows made before it, as chips and as checked rows', async () => {
+        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
+        await mount(FollowStep);
+        await waitFor(() => expect(within(screen.getByTestId('onboarding-follow-chips')).getByText('Dutch elections')).toBeTruthy());
+        await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), 'Dutch elections');
+        expect(screen.getByTestId('onboarding-follow-suggestions-dutch elections').props.accessibilityState.checked).toBe(true);
     });
 });
 

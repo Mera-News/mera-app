@@ -5,6 +5,9 @@
 // shortcut: useOnboardingNews and the model area are typed stubs until use-onboarding-news (A3) and
 // lib/hooks/use-onboarding-ai (B3) land; replace each with a re-export from its real module then.
 
+import { useEffect, useState } from 'react';
+
+import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import type { Place } from '@/lib/mera-harness';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
@@ -18,6 +21,30 @@ import { isOnboardingStepId, type OnboardingStepId } from './onboarding-step';
 export { useOnboardingCounts, clearOnboardingStep, writeOnboardingStep } from '@/lib/onboarding-data/progress';
 export { saveOnboardingCountry, followOnboardingStory, unfollowOnboardingStory, saveOnboardingFact } from '@/lib/onboarding-data/answers';
 export { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
+export { deleteTrackedStoryById } from '@/lib/tracking/track-actions';
+
+export interface StoredFollow {
+    id: string;
+    label: string;
+    /** The search text the follow was made with; null for a story followed from an article (old wizard). */
+    search: string | null;
+}
+
+/** The reader's followed stories, oldest first: Follow's chips and checks are these, so a resume shows them. */
+export function useStoredFollows(): StoredFollow[] {
+    const [rows, setRows] = useState<StoredFollow[]>([]);
+    useEffect(() => {
+        const sub = observeActiveStories().subscribe((stories) =>
+            setRows(
+                [...stories]
+                    .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+                    .map((s) => ({ id: s.id, label: s.fallbackTitle || s.topicText || s.llmHeadline || '', search: s.topicText })),
+            ),
+        );
+        return () => sub.unsubscribe();
+    }, []);
+    return rows;
+}
 
 /** The stored step, validated against this build's steps (an unknown row reads as none). */
 export function readOnboardingStep(): Promise<OnboardingStepId | null> {

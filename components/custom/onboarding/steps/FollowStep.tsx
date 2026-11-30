@@ -2,29 +2,30 @@
 // multi-select list (the typed row first); each tap follows or unfollows a story and puts or takes
 // its chip under the sentence. Three follows light the top bar's Next (the flow owns it). Mera's line
 // hides while typing. A follow is the reader's own text: no AI reads the story.
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import logger from '@/lib/logger';
-import { useMotionAllowed } from '@/lib/motion-gate';
 
 import { countryEnglish } from '../flow/country-name';
 import {
     completeFollow,
+    deleteTrackedStoryById,
     followOnboardingStory,
     suggestFollowHints,
-    unfollowOnboardingStory,
     useOnboardingSuggest,
+    useStoredFollows,
     type FollowSuggestion,
+    type StoredFollow,
 } from '../flow/deps';
 import type { StepProps } from '../flow/step-props';
+import { useRotatingHint } from '../flow/use-rotating-hint';
 import BlankSentence from '../parts/BlankSentence';
 import ChipField, { type ChipItem } from '../parts/ChipField';
 import MeraLine from '../parts/MeraLine';
 import SuggestionList from '../parts/SuggestionList';
 
-const HINT_ROTATE_MS = 3500;
 const norm = (s: string) => s.trim().toLocaleLowerCase();
 
 export default function FollowStep({ counts, news }: StepProps) {
@@ -32,8 +33,8 @@ export default function FollowStep({ counts, news }: StepProps) {
     const code = counts.country ?? '';
     const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
     const [typed, setTyped] = useState('');
-    // The stories picked here, newest last; the stored rows are the truth, this is their drawing.
-    const [picked, setPicked] = useState<FollowSuggestion[]>([]);
+    // The stored follows, oldest first: a resume shows the follows made before it.
+    const stored = useStoredFollows();
     const [busy, setBusy] = useState(false);
 
     // Hints read the headlines on screen; the key keeps the input steady while they stay the same.
@@ -43,7 +44,7 @@ export default function FollowStep({ counts, news }: StepProps) {
     const hint = useRotatingHint(hints.data, typed.length === 0);
 
     const text = typed.trim();
-    const pickedKey = picked.map((p) => p.search).join('\n');
+    const pickedKey = stored.map((p) => p.search ?? p.label).join('\n');
     const completeInput = useMemo(
         () => (country && text.length >= 2 ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
         [country, text, pickedKey],
@@ -52,27 +53,26 @@ export default function FollowStep({ counts, news }: StepProps) {
 
     // Mera's rows when she answered; otherwise only the typed row (offline or unreachable).
     const rows: FollowSuggestion[] = text ? (completions.data?.length ? completions.data : [{ label: text, search: text, own: true }]) : [];
-    const isPicked = (s: FollowSuggestion) => picked.some((p) => norm(p.search) === norm(s.search));
+    const storedFor = (s: FollowSuggestion) => stored.find((p) => p.search != null && norm(p.search) === norm(s.search));
 
-    const toggle = async (s: FollowSuggestion) => {
+    const run = async (write: () => Promise<unknown>) => {
         if (busy) return;
         setBusy(true);
         try {
-            if (isPicked(s)) {
-                await unfollowOnboardingStory(s.search);
-                setPicked((list) => list.filter((p) => norm(p.search) !== norm(s.search)));
-            } else {
-                await followOnboardingStory({ label: s.label, searchText: s.search });
-                setPicked((list) => [...list, s]);
-            }
+            await write();
         } catch (error) {
             logger.warn('[onboarding] follow not saved', { error: String(error) });
         } finally {
             setBusy(false);
         }
     };
+    const unfollow = (story: StoredFollow) => run(() => deleteTrackedStoryById(story.id));
+    const toggle = (s: FollowSuggestion) => {
+        const story = storedFor(s);
+        return story ? unfollow(story) : run(() => followOnboardingStory({ label: s.label, searchText: s.search }));
+    };
 
-    const chips: ChipItem[] = picked.map((p) => ({ key: norm(p.search), label: p.label }));
+    const chips: ChipItem[] = stored.map((p) => ({ key: p.id, label: p.label }));
     return (
         <View style={styles.root} testID="onboarding-follow">
             <MeraLine text={t('onboarding.v2.follow.mera')} show={!typed} working={news.anyLoading} />
@@ -89,15 +89,15 @@ export default function FollowStep({ counts, news }: StepProps) {
             <ChipField
                 items={chips}
                 onRemove={(chip) => {
-                    const story = picked.find((p) => norm(p.search) === chip.key);
-                    if (story) void toggle(story);
+                    const story = stored.find((p) => p.id === chip.key);
+                    if (story) void unfollow(story);
                 }}
                 removeLabel={(chip) => t('onboarding.v2.follow.remove', { label: chip.label })}
                 testID="onboarding-follow-chips"
             />
             {rows.length ? (
                 <SuggestionList
-                    items={rows.map((r) => ({ key: norm(r.search), label: r.label, own: r.own, checked: isPicked(r) }))}
+                    items={rows.map((r) => ({ key: norm(r.search), label: r.label, own: r.own, checked: !!storedFor(r) }))}
                     onToggle={(item) => {
                         const row = rows.find((r) => norm(r.search) === item.key);
                         if (row) void toggle(row);
@@ -108,19 +108,6 @@ export default function FollowStep({ counts, news }: StepProps) {
             ) : null}
         </View>
     );
-}
-
-/** The faint hint in the empty blank, turning every few seconds; steady under Lite and Reduce Motion. */
-function useRotatingHint(hints: string[] | null, active: boolean): string | undefined {
-    const motion = useMotionAllowed();
-    const [i, setI] = useState(0);
-    const count = hints?.length ?? 0;
-    useEffect(() => {
-        if (!motion || !active || count < 2) return;
-        const id = setInterval(() => setI((n) => n + 1), HINT_ROTATE_MS);
-        return () => clearInterval(id);
-    }, [motion, active, count]);
-    return count ? hints![i % count] : undefined;
 }
 
 const styles = StyleSheet.create({
