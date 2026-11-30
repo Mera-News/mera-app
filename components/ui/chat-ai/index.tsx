@@ -45,8 +45,7 @@ import { useTextScale } from '@/lib/typography/TextScaleContext';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { themedStyles, tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 
-// Bubble surfaces float on the panel; both roles share one, split by alignment.
-// Input field surface (kept distinct from the user bubble tone).
+// Bubbles are flat: the user's sits on a surface fill, the assistant's is bare text.
 // Uniform chat type scale — assistant markdown, user bubble, and the input all
 // share this size/line-height so the conversation reads as one system.
 /** Composer ceiling at 1x — about 6.6 lines of 15/21. Scaled at the call site. */
@@ -216,11 +215,8 @@ export interface MessageContentProps {
    * `transient` marks a bubble that is NOT part of the conversation: the wait
    * line, which is replaced by the real reply rather than kept above it.
    *
-   * Outlined and unfilled, with no shadow. The shadow is the load-bearing half:
-   * a solid bubble floats off the panel and reads as something that was said,
-   * and a provisional one must not. The border is NEUTRAL, not the accent —
-   * see `bubbleSurface` below, the panel keeps the only orange outline in
-   * the chat and a second one competes with it.
+   * Outlined and unfilled, with a faint halo while the turn runs. The border
+   * is NEUTRAL, not the accent.
    */
   variant?: 'solid' | 'transient';
   testID?: string;
@@ -255,7 +251,7 @@ const MessageContent = forwardRef<ViewInstance, MessageContentProps>(function Me
     testID,
     style: [
       styles.bubble,
-      styles.bubbleSurface,
+      role === 'user' ? styles.bubbleUser : styles.bubbleAssistant,
       variant === 'transient' && styles.bubbleTransient,
       style,
     ],
@@ -535,9 +531,8 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
 // Styles
 // ---------------------------------------------------------------------------
 
-// Colours come from the theme (lib/theme/tokens.ts): bubbles and the input are
-// tints of ink over the panel, text is ink.
-const useStyles = themedStyles((c, mode) => StyleSheet.create({
+// Colours come from the theme (lib/theme/tokens.ts).
+const useStyles = themedStyles((c) => StyleSheet.create({
   conversation: {
     flex: 1,
     backgroundColor: 'transparent',
@@ -566,25 +561,10 @@ const useStyles = themedStyles((c, mode) => StyleSheet.create({
     borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    // Soft float. Shadows are faint on dark, so this pairs with the lighter
-    // bubble surfaces above to make the elevation read.
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.4,
-    shadowRadius: 5,
-    elevation: 4,
   },
-  bubbleSurface: {
-    // Both roles share one solid surface; alignment alone tells them apart.
-    // The user side was a translucent ink tint, which Android's elevation
-    // shadow showed through as a grey smudge. Light: the white card surface
-    // with a hairline (a translucent grey read as dirty on the light panel);
-    // dark: the raised tint.
-    ...(mode === 'light'
-      ? { backgroundColor: c.panel, borderWidth: StyleSheet.hairlineWidth, borderColor: c.panelBorder }
-      : { backgroundColor: c.surfaceRaised }),
-  },
-  // Applied AFTER the role style, so it overrides the fill and the shadow.
+  bubbleUser: { backgroundColor: c.surface },
+  bubbleAssistant: { backgroundColor: 'transparent' },
+  // Applied AFTER the role style, so it overrides the fill.
   // Deliberately not a dashed border: RN falls back to solid on Android as
   // soon as borderRadius is set, so a dashed rule here would look like two
   // different components across the two platforms.
@@ -645,12 +625,14 @@ const useStyles = themedStyles((c, mode) => StyleSheet.create({
   },
   stopIcon: { alignItems: 'center', justifyContent: 'center' },
   sendDiscPressed: { backgroundColor: c.ink2, transform: [{ scale: 0.9 }] },
-  // Neutral grey like every disabled button (surface-raised fill, ink-3 glyph):
+  // Neutral grey like every disabled button (surface fill, line border, ink-3 glyph):
   // no opacity over the accent.
-  sendDiscDisabled: { backgroundColor: c.surfaceRaised },
+  sendDiscDisabled: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.line },
   textInput: {
     flex: 1,
-    backgroundColor: tint(c.ink, 0.15),
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: c.line,
     borderRadius: 20,
     color: c.ink,
     fontSize: CHAT_FONT_SIZE,
