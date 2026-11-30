@@ -49,7 +49,7 @@ export default function FollowStep({ counts, news }: StepProps) {
         () => (country && text.length >= 2 ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
         [country, text, pickedKey],
     );
-    const completions = useOnboardingSuggest(completeFollow, completeInput, { debounceMs: 500, minChars: 2 });
+    const completions = useOnboardingSuggest(completeFollow, completeInput, { minChars: 2 });
 
     // Mera's rows when she answered; otherwise only the typed row (offline or unreachable).
     const rows: FollowSuggestion[] = text ? (completions.data?.length ? completions.data : [{ label: text, search: text, own: true }]) : [];

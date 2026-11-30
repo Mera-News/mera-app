@@ -2,14 +2,13 @@
 // (lib/hooks/use-onboarding-ai) areas. Screens import these names from here only, so the swap from
 // the stubs below to the real modules is this one file.
 //
-// shortcut: useOnboardingNews and the model area are typed stubs until use-onboarding-news (A3) and
-// lib/hooks/use-onboarding-ai (B3) land; replace each with a re-export from its real module then.
+// shortcut: useOnboardingNews is a typed stub until use-onboarding-news (A3) lands; replace it with a
+// re-export from its real module then.
 
 import { useEffect, useState } from 'react';
 
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
-import type { Place } from '@/lib/mera-harness';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
@@ -80,86 +79,25 @@ export function useOnboardingNews(): OnboardingNews {
 }
 
 // ── Model area (B) ────────────────────────────────────────────────────────────
-// Signatures as mera-news-client's lib/onboarding-ai has them; the app imports them once B6 pins it.
+// The tasks live in mera-news-client's lib/onboarding-ai; the app's hooks wrap them. With no debounce
+// given, useOnboardingSuggest waits 500 ms in the cloud and 900 ms on device (decision 9).
 
-export type ModelReach = 'cloud' | 'device' | 'none';
-export interface OnboardingCallOptions {
-    language: string;
-    signal?: AbortSignal;
-}
-/** `name` is English, for prompts; `code` is ISO alpha-2. */
-export interface OnboardingCountry {
-    code: string;
-    name: string;
-}
-export type MeraPlace = { name: string; kind: string; city: Place };
-export type FactVersion = { display: string; statement: string; skillId: string };
-export type FollowSuggestion = { label: string; search: string; own?: true };
-
-export function warmOnboardingModels(): void {}
-
-export function useOnboardingModelReach(): ModelReach {
-    return 'none';
-}
-
-export interface SuggestState<T> {
-    data: T | null;
-    loading: boolean;
-    skipped: boolean;
-}
-
-/** Debounced, aborted on new input and unmount; `input` null means no call. */
-export function useOnboardingSuggest<I, T>(
-    _run: (input: I, opts: OnboardingCallOptions) => Promise<T | null>,
-    _input: I | null,
-    _opts: { debounceMs: number; minChars: number },
-): SuggestState<T> {
-    return { data: null, loading: false, skipped: true };
-}
-
-export async function suggestFollowHints(
-    _input: { country: OnboardingCountry; headlines: readonly string[] },
-    _opts: OnboardingCallOptions,
-): Promise<string[] | null> {
-    return null;
-}
-
-export async function completeFollow(
-    _input: { typed: string; country: OnboardingCountry; picked: readonly string[] },
-    _opts: OnboardingCallOptions,
-): Promise<FollowSuggestion[] | null> {
-    return null;
-}
-
-export async function suggestFactHints(
-    _input: { country: OnboardingCountry; place?: string | null },
-    _opts: OnboardingCallOptions,
-): Promise<string[] | null> {
-    return null;
-}
-
-export async function suggestPlaces(
-    _input: { typed: string; country: OnboardingCountry },
-    _opts: OnboardingCallOptions,
-): Promise<MeraPlace[] | null> {
-    return null;
-}
-
-export async function cleanFact(
-    _input: { typed: string; country: OnboardingCountry; place?: string | null },
-    _opts: OnboardingCallOptions,
-): Promise<FactVersion[] | null> {
-    return null;
-}
-
-export interface FactTopics {
-    topics: { id: string; text: string }[];
-    status: 'loading' | 'ready' | 'error';
-    remove(id: string): void;
-    addOwn(text: string): void;
-    suggestMore(): void;
-}
-
-export function useFactTopicSuggestions(_factId: string | null): FactTopics {
-    return { topics: [], status: 'ready', remove: () => undefined, addOwn: () => undefined, suggestMore: () => undefined };
-}
+export {
+    cleanFact,
+    completeFollow,
+    suggestFactHints,
+    suggestFollowHints,
+    suggestPlaces,
+    useFactTopicSuggestions,
+    useOnboardingModelReach,
+    useOnboardingSuggest,
+    warmOnboardingModels,
+    type FactTopics,
+    type FactVersion,
+    type FollowSuggestion,
+    type ModelReach,
+    type OnboardingCallOptions,
+    type OnboardingCountry,
+    type SuggestState,
+} from '@/lib/hooks/use-onboarding-ai';
+export type { PlaceSuggestion as MeraPlace } from '@/lib/onboarding-ai';

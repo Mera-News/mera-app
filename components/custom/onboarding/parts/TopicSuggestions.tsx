@@ -21,11 +21,12 @@ export function twoRows<T>(items: readonly T[]): [T[], T[]] {
     return [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
 }
 
-export default function TopicSuggestions({ factId }: { factId: string | null }) {
+/** `skillId` is the route that wrote the fact (the row does not keep it): Suggest more uses it. */
+export default function TopicSuggestions({ factId, skillId }: { factId: string | null; skillId?: string }) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
-    const { topics, status, remove, addOwn, suggestMore } = useFactTopicSuggestions(factId);
+    const { topics, status, remove, addOwn, suggestMore } = useFactTopicSuggestions(factId, skillId);
     const [adding, setAdding] = useState(false);
     const [own, setOwn] = useState('');
 

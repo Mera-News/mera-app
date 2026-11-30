@@ -83,7 +83,6 @@ export default function FactsStep({ counts, news }: StepProps) {
   const dir = useOnboardingDirection();
   const language = useAppLanguage();
   const reach = useOnboardingModelReach();
-  const debounceMs = reach === 'device' ? 900 : 500;
   const country = counts.country ?? '';
   const countryName = country ? countryEnglish(country) : '';
   const modelCountry = useMemo(
@@ -178,7 +177,7 @@ export default function FactsStep({ counts, news }: StepProps) {
       placeQuery.length >= 2 && modelCountry ? { typed: placeQuery, country: modelCountry } : null,
     [placeQuery, modelCountry],
   );
-  const meraPlaces = useOnboardingSuggest(suggestPlaces, placeInput, { debounceMs, minChars: 2 });
+  const meraPlaces = useOnboardingSuggest(suggestPlaces, placeInput, { minChars: 2 });
   const allOf = placeHits.find((p) => norm(p.city) === norm(placeQuery));
 
   const placeRows: (PickRow & { save: Saved })[] = [
@@ -316,7 +315,7 @@ export default function FactsStep({ counts, news }: StepProps) {
         <Text style={[styles.statement, { color: colors.ink }, dir.text]}>
           {firstFact ? fillBlank(placeTemplate, firstFact.display) : ''}
         </Text>
-        <TopicSuggestions factId={firstFact?.id ?? null} />
+        <TopicSuggestions factId={firstFact?.id ?? null} skillId="topics/residence" />
         <View style={[styles.end, { flexDirection: dir.row }]}>
           <RoundButton
             enabled
