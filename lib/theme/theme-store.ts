@@ -1,19 +1,20 @@
 // The app's theme: Light or Dark, chosen on THIS device (Settings > Display >
 // Appearance, and the first-launch theme row). No "Automatic" choice (owner):
-// it starts at the phone's appearance and then sticks to what was picked.
+// the app starts dark, whatever the phone says, and then sticks to what was
+// picked.
 //
 // DEVICE-LEVEL, NOT ACCOUNT-LEVEL: AsyncStorage, like Lite mode, so an account
 // switch (which resets the settings table) keeps it.
 //
-// Never Appearance.setColorScheme: that flips the OS-scheme readers (NativeWind,
-// native surfaces) without the app's own tokens and was the spike-5 failure.
+// Never call Appearance.setColorScheme with anything but this store's value: a
+// different value flips the OS-scheme readers (NativeWind, native surfaces)
+// away from the app's own tokens (the spike-5 failure).
 // The app's look comes only from this store, through useThemeMode()
-// (lib/theme/tokens.ts) and the root provider. iOS keeps its native Dark pin
-// (UIUserInterfaceStyle) until the native plan, so the tab bar, keyboard and
-// system sheets stay dark there.
+// (lib/theme/tokens.ts) and the root provider. The provider hands the same
+// value to NativeWind, which sets it on the native windows, so the keyboard
+// and system sheets follow the app's choice.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Appearance } from 'react-native';
 import { create } from 'zustand';
 
 import type { ThemeMode } from './tokens';
@@ -27,24 +28,19 @@ export const THEME_SWITCH_LIVE = true;
 
 export const THEME_STORAGE_KEY = 'app_theme';
 
-/** The phone's own appearance. On iOS the plist pin makes this dark. */
-function phoneMode(): ThemeMode {
-    return Appearance.getColorScheme() === 'light' ? 'light' : 'dark';
-}
-
 interface ThemeState {
     mode: ThemeMode;
 }
 
-export const useThemeStore = create<ThemeState>(() => ({ mode: phoneMode() }));
+export const useThemeStore = create<ThemeState>(() => ({ mode: 'dark' }));
 
-/** Read the stored choice. Never rejects; with nothing stored, the phone's. */
+/** Read the stored choice. Never rejects; with nothing stored, dark. */
 export async function hydrateTheme(): Promise<void> {
     try {
         const stored = await AsyncStorage.getItem(THEME_STORAGE_KEY);
         if (stored === 'light' || stored === 'dark') useThemeStore.setState({ mode: stored });
     } catch {
-        // The phone's appearance stays.
+        // Dark stays.
     }
 }
 

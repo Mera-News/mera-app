@@ -167,10 +167,11 @@ describe('stripColorFilters', () => {
     }
   });
 
-  it('flattens over the box surface for the header, so the ground differs', () => {
+  it('draws the same opaque colours on both grounds, since no token is translucent', () => {
     const row = stripColorFilters(COLORS.dark, 'row');
     const box = stripColorFilters(COLORS.dark, 'box');
-    expect(box[1].color).not.toBe(row[1].color);
+    expect(box.map((f) => f.color)).toEqual(row.map((f) => f.color));
+    expect(row.find((f) => f.keypath === 'accent')?.color).toBe(COLORS.dark.accentMark);
   });
 });
 

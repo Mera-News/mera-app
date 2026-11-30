@@ -2,28 +2,20 @@
 // own background, so no navigator wrapper ever paints a mismatched color.
 //
 // react-navigation defaults to its LIGHT theme when no ThemeProvider is
-// present, and NativeTabsView paints each per-tab wrapper with
-// `useTheme().colors.background` — a white flash on tab switch against the
-// app's black screens. Providing a dark theme whose background/card are the
-// app's dark background removes that flash.
+// present, and a navigator paints its scene wrappers with
+// `useTheme().colors.background`: a mismatch flashes on every tab switch.
+// Both themes take the page colour from the tokens, so they never drift.
 
 import { DarkTheme, DefaultTheme, type Theme } from 'expo-router';
 
-/** The app's dark background: pure black. Screens use `bg-black` and the root
- * Stack sets `contentStyle.backgroundColor` to '#000000'. */
-const DARK_BACKGROUND = '#000000';
-
-/** Design-system light background shade (tailwind.config.js `background.light`)
- * — a soft off-white, not pure #FFF. The app is dark-only today; this exists so
- * the navigation theme still tracks the color scheme if that ever changes. */
-const LIGHT_BACKGROUND = '#FBFBFB';
+import { COLORS } from '@/lib/theme/tokens';
 
 const darkNavigationTheme: Theme = {
   ...DarkTheme,
   colors: {
     ...DarkTheme.colors,
-    background: DARK_BACKGROUND,
-    card: DARK_BACKGROUND,
+    background: COLORS.dark.base,
+    card: COLORS.dark.base,
   },
 };
 
@@ -31,13 +23,11 @@ const lightNavigationTheme: Theme = {
   ...DefaultTheme,
   colors: {
     ...DefaultTheme.colors,
-    background: LIGHT_BACKGROUND,
-    card: LIGHT_BACKGROUND,
+    background: COLORS.light.base,
+    card: COLORS.light.base,
   },
 };
 
 export function getNavigationTheme(scheme: 'dark' | 'light'): Theme {
   return scheme === 'light' ? lightNavigationTheme : darkNavigationTheme;
 }
-
-export { darkNavigationTheme, lightNavigationTheme };

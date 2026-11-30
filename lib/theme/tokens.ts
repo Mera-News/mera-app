@@ -5,9 +5,8 @@
 // code outside React (a toast built with createElement) reads `currentColors()`
 // at render time.
 //
-// Literal white and black are NOT tokens: text on the orange accent, logos and
-// photo scrims stay literal in both themes (the reverted 2026-09-11 chain
-// remapped them and flipped labels on orange).
+// Literal white and black are NOT tokens: text on the crimson emergency chip
+// (white in both themes), logos and photo scrims stay literal.
 
 import { THEME_SWITCH_LIVE, useThemeStore } from './theme-store';
 
@@ -30,13 +29,14 @@ export interface ThemeColors {
     ink2: string;
     /** Captions, timestamps, placeholders. */
     ink3: string;
-    /** The house orange as a FILL (gluestack primary-400). */
+    /** The fill of the one tappable thing: the ink button (not the signal colour). */
     accent: string;
-    /** Text and icons ON the accent fill. */
+    /** Text and icons ON the accent fill (the page colour). */
     onAccent: string;
-    /** The orange as TEXT on the base (4.5:1). */
+    /** Emphasised text. Ink, never crimson: crimson fails 4.5:1 as text. */
     accentText: string;
-    /** The orange as a thin mark (icons, rings, 3:1). */
+    /** The signal colour, crimson, as a MARK only: dots, rules, the progress
+     *  edge, the caret, the emergency chip's fill (3:1 on every ground). */
     accentMark: string;
     positive: string;
     negative: string;
@@ -49,14 +49,14 @@ export interface ThemeColors {
     helpRing: string;
     /** The dim behind a sheet or dialog. */
     scrim: string;
-    /** The opaque base under the modal material's glow. */
+    /** A sheet's or dialog's fill. */
     modalBase: string;
     /** A floating panel: toasts, notices and menus (FinalInbox). */
     panel: string;
     panelBorder: string;
     /** Night hours on the notification strip (FinalSettings). */
     night: string;
-    /** A frosted pill over content (FinalSettings tab pills). */
+    /** Kept for old readers: the opaque surface (there is no glass). */
     glass: string;
     /** The outlined button's 1px edge (Modals board `.sec`). */
     edge: string;
@@ -67,86 +67,79 @@ export interface ThemeColors {
     /** `info` deepened for a small glyph that must read through a dim (the
      *  download notice's inline ↓ under iOS's sheet: >= 3:1 after a 40% dim). */
     infoStrong: string;
-    /** A translucent header over scrolling content (board header). */
+    /** A header over scrolling content: the opaque page colour. */
     chrome: string;
-    /** The Feed and Explore tab headers' fill where there is no glass blur
-     *  (Lite, Android, older iOS; owner): mostly solid, so content under it
-     *  is only a faint shape, never readable. */
+    /** The Feed and Explore tab headers' fill: the opaque page colour. */
     headerFill: string;
 }
 
 export const COLORS: Record<ThemeMode, ThemeColors> = {
+    // Flat and opaque: no gradients or glass behind anything, so no token is
+    // translucent. One signal colour, crimson, used only as a MARK (dots,
+    // rules, the progress edge, the emergency chip's fill), never as text:
+    // it reads 3.3:1 on the dark surface. The "accent" fill is the ink button.
     dark: {
-        base: '#000000',
-        surface: 'rgba(255,255,255,0.07)',
-        surfaceRaised: 'rgba(255,255,255,0.12)',
-        line: 'rgba(255,255,255,0.10)',
-        ink: '#FFFFFF',
-        ink2: 'rgba(255,255,255,0.70)',
-        ink3: 'rgba(255,255,255,0.50)',
-        accent: '#E78A53',
-        onAccent: '#121113',
-        accentText: '#E78A53',
-        accentMark: '#E78A53',
+        base: '#1E1E1E',
+        surface: '#262628',
+        surfaceRaised: '#303033',
+        line: '#3A3A3D',
+        ink: '#E8E8E8',
+        ink2: '#B4B4B6',
+        ink3: '#8E8E92',
+        accent: '#E8E8E8',
+        onAccent: '#1E1E1E',
+        accentText: '#E8E8E8',
+        accentMark: '#D93A3A',
         positive: '#4ADE80',
         negative: '#F87171',
-        muted: '#D4D4D4',
-        trackFill: 'rgba(255,255,255,0.08)',
-        trackBorder: 'rgba(255,255,255,0.14)',
-        helpRing: 'rgba(255,255,255,0.32)',
-        scrim: 'rgba(0,0,0,0.78)',
-        modalBase: 'rgb(11,10,12)',
-        panel: 'rgb(40,38,42)',
-        panelBorder: 'rgba(255,255,255,0.14)',
+        muted: '#B4B4B6',
+        trackFill: '#262628',
+        trackBorder: '#3A3A3D',
+        helpRing: '#8E8E92',
+        scrim: 'rgba(0,0,0,0.45)',
+        modalBase: '#1E1E1E',
+        panel: '#262628',
+        panelBorder: '#3A3A3D',
         night: 'rgba(120,140,200,0.35)',
-        glass: 'rgba(40,39,42,0.82)',
-        edge: 'rgba(255,255,255,0.3)',
+        glass: '#262628',
+        edge: '#3A3A3D',
         warning: 'rgb(233,179,83)',
         info: 'rgb(150,190,235)',
-        // Already the light end on a dark base; nothing dims it here yet.
         infoStrong: 'rgb(150,190,235)',
-        chrome: 'rgba(18,17,19,0.90)',
-        headerFill: 'rgba(18,17,19,0.85)',
+        chrome: '#1E1E1E',
+        headerFill: '#1E1E1E',
     },
-    // From the FinalLight* boards. Contrast gates: 4.5:1 text, 3:1 marks.
+    // Contrast gates: 4.5:1 text (ink3 is the lowest, 4.6:1 on surface), 3:1 marks.
     light: {
         base: '#FFFFFF',
-        surface: 'rgba(18,17,19,0.07)',
-        surfaceRaised: 'rgba(18,17,19,0.12)',
-        line: 'rgba(18,17,19,0.10)',
-        ink: '#121113',
-        ink2: '#404040',
-        ink3: '#5E5E5E',
-        accent: '#E78A53',
-        onAccent: '#121113',
-        accentText: '#A14A17',
-        accentMark: '#C8642B',
+        surface: '#F3F3F3',
+        surfaceRaised: '#EAEAEA',
+        line: '#E5E5E5',
+        ink: '#1F1F1F',
+        ink2: '#4D4D4D',
+        ink3: '#6E6E6E',
+        accent: '#1F1F1F',
+        onAccent: '#FFFFFF',
+        accentText: '#1F1F1F',
+        accentMark: '#D93A3A',
         positive: '#276B50',
         negative: '#C03A3A',
-        muted: '#404040',
-        trackFill: 'rgba(18,17,19,0.07)',
-        trackBorder: 'rgba(18,17,19,0.14)',
-        helpRing: 'rgba(18,17,19,0.32)',
-        // The Modals board's light dim (World's arranging overlay uses a lighter
-        // rgba(0,0,0,0.28) of its own; sheets and dialogs follow Modals).
-        scrim: 'rgba(18,17,19,0.35)',
+        muted: '#4D4D4D',
+        trackFill: '#F3F3F3',
+        trackBorder: '#E5E5E5',
+        helpRing: '#6E6E6E',
+        scrim: 'rgba(0,0,0,0.45)',
         modalBase: '#FFFFFF',
-        panel: '#FFFFFF',
-        panelBorder: 'rgba(18,17,19,0.14)',
-        // FinalLightSettings carries the dark value for night; P12 tunes.
+        panel: '#F3F3F3',
+        panelBorder: '#E5E5E5',
         night: 'rgba(120,140,200,0.35)',
-        // The light boards' pills and chips: white at 82%, edged by trackBorder.
-        glass: 'rgba(255,255,255,0.82)',
-        edge: 'rgba(18,17,19,0.3)',
-        // The light boards draw no warning or info colour: #9A6200 is the
-        // boards' own dark amber; #2563A8 is a derived blue at 4.5:1 on white.
+        glass: '#F3F3F3',
+        edge: '#E5E5E5',
         warning: '#9A6200',
         info: '#2563A8',
-        // #2563A8 at HSL lightness 0.32 (was 0.40): 3.2:1 after a 40% dim on
-        // the light modal material's darkest point.
         infoStrong: '#1E4F87',
-        chrome: 'rgba(255,255,255,0.62)',
-        headerFill: 'rgba(255,255,255,0.85)',
+        chrome: '#FFFFFF',
+        headerFill: '#FFFFFF',
     },
 };
 
