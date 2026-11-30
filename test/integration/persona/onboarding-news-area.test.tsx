@@ -34,19 +34,20 @@ const groups: OnboardingNewsGroup[] = [
         status: 'ready',
         createdAt: 3,
         cards: [
-            { kind: 'fact', suggestion: row('f1', { reason: 'You cycle this route every day.' }), why: 'done' },
-            { kind: 'fact', suggestion: row('f2'), why: 'reading' },
-            { kind: 'fact', suggestion: row('f3'), why: 'timedOut' },
+            { kind: 'fact', key: 'f1', suggestion: row('f1', { reason: 'You cycle this route every day.' }), why: 'done' },
+            { kind: 'fact', key: 'f2', suggestion: row('f2'), why: 'reading' },
+            { kind: 'fact', key: 'f3', suggestion: row('f3'), why: 'timedOut' },
         ],
     },
     { key: 'follow-1', kind: 'follow', subject: 'Dutch elections', status: 'empty', createdAt: 2, cards: [] },
-    { key: 'sources', kind: 'sources', status: 'ready', createdAt: 1, cards: [{ kind: 'row', suggestion: row('s1'), starred: true }] },
+    { key: 'sources', kind: 'sources', status: 'ready', createdAt: 1, cards: [{ kind: 'row', key: 's1', suggestion: row('s1'), starred: true }] },
+    { key: 'country', kind: 'country', subject: 'NL', status: 'offline', createdAt: 0.5, cards: [] },
     {
         key: 'world',
         kind: 'world',
         status: 'ready',
         createdAt: 0,
-        cards: [{ kind: 'headline', article: { _id: 'w1', title: 'World headline', pubDate: new Date().toISOString() } as never }],
+        cards: [{ kind: 'headline', key: 'w1', article: { _id: 'w1', title: 'World headline', pubDate: new Date().toISOString() } as never }],
     },
 ];
 
@@ -61,6 +62,8 @@ it('draws each group under its heading, Mera’s note on a fact card, and the fa
     expect(screen.getByText('Dutch elections')).toBeTruthy();
     expect(screen.getByText('Nothing yet. Mera keeps watching this story for you.')).toBeTruthy();
     expect(screen.getByText('Top headlines in the world')).toBeTruthy();
+    expect(screen.getByText('Top headlines from the Netherlands')).toBeTruthy();
+    expect(screen.getByText("News will appear when you're back online.")).toBeTruthy();
     expect(screen.getByText('Mera is still reading. Reasons will be in your Feed.')).toBeTruthy();
     expect(screen.getByText("More articles once you're in the app.")).toBeTruthy();
     expect(screen.getAllByTestId('onboarding-why')).toHaveLength(1);

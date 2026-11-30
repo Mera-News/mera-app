@@ -2,14 +2,10 @@
 // (lib/hooks/use-onboarding-ai) areas. Screens import these names from here only, so the swap from
 // the stubs below to the real modules is this one file.
 //
-// shortcut: useOnboardingNews is a typed stub until use-onboarding-news (A3) lands; replace it with a
-// re-export from its real module then.
 
 import { useEffect, useState } from 'react';
 
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
-import type { NewsArticle } from '@/lib/generated/graphql-types';
-import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
 
@@ -50,33 +46,9 @@ export function readOnboardingStep(): Promise<OnboardingStepId | null> {
     return readStoredStep(isOnboardingStepId);
 }
 
-/** World and country groups show server headlines; follow, sources and fact groups show stored Feed rows. */
-export type OnboardingCard =
-    | { kind: 'headline'; article: NewsArticle }
-    | { kind: 'row'; suggestion: ForYouSuggestion; starred?: boolean }
-    /** The why text is `suggestion.reason`. */
-    | { kind: 'fact'; suggestion: ForYouSuggestion; why: 'reading' | 'writing' | 'done' | 'timedOut'; leaving?: boolean };
-
-export type OnboardingNewsGroup = {
-    key: string;
-    kind: 'world' | 'country' | 'follow' | 'fact' | 'sources';
-    /** Country name, story label or fact statement the heading names. */
-    subject?: string;
-    status: 'loading' | 'ready' | 'empty' | 'offline' | 'error';
-    cards: OnboardingCard[];
-    createdAt: number;
-};
-
-export interface OnboardingNews {
-    groups: OnboardingNewsGroup[];
-    anyLoading: boolean;
-    retry(): void;
-    shownHeadlineTitles(kind?: 'world' | 'country'): string[];
-}
-
-export function useOnboardingNews(): OnboardingNews {
-    return { groups: [], anyLoading: false, retry: () => undefined, shownHeadlineTitles: () => [] };
-}
+export { useOnboardingNews } from '@/lib/onboarding-data/use-onboarding-news';
+export type { OnboardingCard, OnboardingNewsGroup, WhyState } from '@/lib/onboarding-data/news-groups';
+export type OnboardingNews = ReturnType<typeof import('@/lib/onboarding-data/use-onboarding-news').useOnboardingNews>;
 
 // ── Model area (B) ────────────────────────────────────────────────────────────
 // The tasks live in mera-news-client's lib/onboarding-ai; the app's hooks wrap them. With no debounce

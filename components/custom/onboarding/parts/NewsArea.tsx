@@ -9,17 +9,21 @@ import type { TFunction } from 'i18next';
 
 import { useColors } from '@/lib/theme/tokens';
 
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+
+import { countryInSentence } from '../flow/country-name';
 import type { OnboardingNewsGroup } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import { cardKey, CompactNewsCard, FullNewsCard } from './NewsCard';
 import Shimmer from './Shimmer';
 
-export function groupHeading(t: TFunction, group: OnboardingNewsGroup): string {
+/** The country group's subject is its alpha-2 code; the heading names it in the app language. */
+export function groupHeading(t: TFunction, group: OnboardingNewsGroup, language = 'en'): string {
     switch (group.kind) {
         case 'world':
             return t('onboarding.v2.news.world');
         case 'country':
-            return t('onboarding.v2.news.country', { country: group.subject ?? '' });
+            return t('onboarding.v2.news.country', { country: group.subject ? countryInSentence(group.subject, language) : '' });
         case 'follow':
             return group.subject ?? t('onboarding.v2.news.follow');
         case 'fact':
@@ -38,14 +42,15 @@ export default function NewsArea({ groups, onRetry }: NewsAreaProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
+    const language = useAppLanguage();
 
     const topKey = groups[0]?.key;
     const announced = useRef(topKey);
     useEffect(() => {
         if (!topKey || announced.current === topKey) return;
         announced.current = topKey;
-        AccessibilityInfo.announceForAccessibility(t('onboarding.v2.news.newGroup', { heading: groupHeading(t, groups[0]) }));
-    }, [topKey, groups, t]);
+        AccessibilityInfo.announceForAccessibility(t('onboarding.v2.news.newGroup', { heading: groupHeading(t, groups[0], language) }));
+    }, [topKey, groups, t, language]);
 
     const faint = [styles.faint, { color: colors.ink3 }, dir.text];
     return (
@@ -64,7 +69,7 @@ export default function NewsArea({ groups, onRetry }: NewsAreaProps) {
                             accessibilityRole={group.kind === 'follow' ? 'text' : 'header'}
                             style={[group.kind === 'follow' ? styles.subheading : styles.heading, { color: colors.ink2 }, dir.text]}
                         >
-                            {groupHeading(t, group)}
+                            {groupHeading(t, group, language)}
                         </Text>
                         {group.cards.map((card) =>
                             card.kind === 'fact' ? (

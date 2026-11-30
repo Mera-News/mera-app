@@ -19,7 +19,7 @@ import Shimmer from './Shimmer';
 type FactCard = Extract<OnboardingCard, { kind: 'fact' }>;
 
 export function cardKey(card: OnboardingCard): string {
-    return card.kind === 'headline' ? card.article._id : card.suggestion._id;
+    return card.key;
 }
 
 function useReadLater() {
