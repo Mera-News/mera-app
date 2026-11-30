@@ -8,6 +8,8 @@ import LottieView from 'lottie-react-native';
 import React from 'react';
 import { View } from 'react-native';
 import { useMotionAllowed } from '@/lib/motion-gate';
+import { lottiePalette } from '@/lib/theme/lottie-palette';
+import { useColors } from '@/lib/theme/tokens';
 
 interface LoopSceneProps {
   /** A `require()`d bodymovin file from one of the animation registries. */
@@ -18,6 +20,7 @@ interface LoopSceneProps {
 
 const LoopScene: React.FC<LoopSceneProps> = ({ source, size, testID }) => {
   const motion = useMotionAllowed();
+  const colors = useColors();
   const active = useAnimationsActive();
   const playing = active && motion;
   return (
@@ -29,7 +32,7 @@ const LoopScene: React.FC<LoopSceneProps> = ({ source, size, testID }) => {
       importantForAccessibility="no-hide-descendants"
     >
       <LottieView
-        source={source as never}
+        source={lottiePalette(source, colors) as never}
         autoPlay={playing}
         progress={playing ? undefined : 0}
         loop

@@ -1,4 +1,6 @@
 import LottieView from 'lottie-react-native';
+import { lottiePalette } from '@/lib/theme/lottie-palette';
+import { useColors } from '@/lib/theme/tokens';
 import React from 'react';
 import { View } from 'react-native';
 
@@ -56,6 +58,7 @@ const ProcessingStageAnimation: React.FC<ProcessingStageAnimationProps> = ({
     animationsActive,
 }) => {
     const source = processingAnimationFor(stage);
+    const colors = useColors();
     const playing = !isStatic && animationsActive;
 
     if (!source) {
@@ -72,7 +75,7 @@ const ProcessingStageAnimation: React.FC<ProcessingStageAnimationProps> = ({
             style={{ width: PROCESSING_SCENE_SIZE, height: PROCESSING_SCENE_SIZE }}
         >
             <LottieView
-                source={source as never}
+                source={lottiePalette(source, colors) as never}
                 autoPlay={playing}
                 progress={playing ? undefined : 0}
                 loop

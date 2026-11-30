@@ -1,6 +1,8 @@
 import React from 'react';
 import { View } from 'react-native';
 import LottieView from 'lottie-react-native';
+import { lottiePalette } from '@/lib/theme/lottie-palette';
+import { useColors } from '@/lib/theme/tokens';
 
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import type { SceneVisual } from '@/lib/tutorials/types';
@@ -62,6 +64,7 @@ interface SceneViewProps {
 const SceneView: React.FC<SceneViewProps> = ({ visual, animationId, stepLabels }) => {
     const source = animationSourceFor(visual.animation ?? animationId);
     const motion = useMotionAllowed();
+    const colors = useColors();
     const active = useAnimationsActive();
     const isStatic = !motion;
 
@@ -74,7 +77,7 @@ const SceneView: React.FC<SceneViewProps> = ({ visual, animationId, stepLabels }
                 style={{ height: SCENE_HEIGHT }}
             >
                 <LottieView
-                    source={source as never}
+                    source={lottiePalette(source, colors) as never}
                     autoPlay={!isStatic && active}
                     progress={isStatic ? 0 : undefined}
                     loop={visual.loop !== false}

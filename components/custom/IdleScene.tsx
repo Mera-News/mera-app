@@ -1,4 +1,6 @@
 import LottieView from 'lottie-react-native';
+import { lottiePalette } from '@/lib/theme/lottie-palette';
+import { useColors } from '@/lib/theme/tokens';
 import React from 'react';
 
 import { gameAnimationFor } from '@/components/custom/game-ui/animation-registry';
@@ -53,12 +55,13 @@ interface IdleSceneProps {
 const IdleScene: React.FC<IdleSceneProps> = ({ testID, size = PROCESSING_SCENE_SIZE }) => {
     const motion = useMotionAllowed();
     const animationsActive = useAnimationsActive();
+    const colors = useColors();
     const playing = animationsActive && motion;
 
     return (
         <Box testID={testID} style={{ width: size, height: size }}>
             <LottieView
-                source={gameAnimationFor('game-hud-idle') as never}
+                source={lottiePalette(gameAnimationFor('game-hud-idle'), colors) as never}
                 autoPlay={playing}
                 progress={playing ? undefined : 0}
                 loop

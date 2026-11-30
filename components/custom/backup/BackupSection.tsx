@@ -34,6 +34,7 @@
 
 import { useRestartHold } from '@/lib/app-restart';
 import LottieView from 'lottie-react-native';
+import { lottiePalette } from '@/lib/theme/lottie-palette';
 import React from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -452,7 +453,7 @@ const BackupSection: React.FC<BackupSectionProps> = ({ autoOpenRecover = false }
         // The one earned moment: backup turned on for the first time.
         <View pointerEvents="none" accessible={false} style={{ alignItems: 'center' }}>
           <LottieView
-            source={earnSource as never}
+            source={lottiePalette(earnSource, colors) as never}
             autoPlay
             loop={false}
             style={{ width: 64, height: 64 }}
