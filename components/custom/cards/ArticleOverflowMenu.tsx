@@ -209,7 +209,7 @@ const ActionSheetBody: React.FC<ActionSheetProps> = ({
         <Pressable testID="sheet-back" accessibilityRole="button" accessibilityLabel={t('common.back')} onPress={onBack}>
             <View style={BACK_LINK_STYLE}>
                 <MaterialIcons name={I18nManager.isRTL ? 'chevron-right' : 'chevron-left'} size={SHEET.iconSize} color={colors.accentText} />
-                <Text style={{ color: colors.accentText, fontSize: 17, lineHeight: 22 }}>{t('common.back')}</Text>
+                <Text style={{ color: colors.accentText, fontSize: 17, lineHeight: 23 }}>{t('common.back')}</Text>
             </View>
         </Pressable>
     ) : (

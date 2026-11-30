@@ -18,17 +18,8 @@ const ROOT = path.resolve(__dirname, '../../..');
 const MIN_RATIO = 1.3;
 
 const BASELINE: Record<string, number> = {
-    'components/custom/cards/ArticleOverflowMenu.tsx': 1,
     'components/custom/config-panel/DrillDownHeader.tsx': 1,
-    'components/custom/feed/FeedShortcuts.tsx': 1,
-    'components/custom/library/StatsPage.tsx': 3,
-    'components/custom/nav/ArrangeOverlay.tsx': 1,
-    'components/custom/nav/HelpButton.tsx': 1,
-    'components/custom/nav/InlineChoiceChip.tsx': 1,
-    'components/custom/nav/PageTitleRow.tsx': 1,
     'components/custom/notifications/NotificationSheet.tsx': 1,
-    'components/custom/share-stats/StatsShareModal.tsx': 1,
-    'components/custom/tracked-stories/TrackedStoriesScreen.tsx': 1,
     'components/custom/tutorials/SlideView.tsx': 1,
 };
 

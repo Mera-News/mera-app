@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  q: { fontSize: 13, lineHeight: 16, fontWeight: '700' },
+  q: { fontSize: 13, lineHeight: 18, fontWeight: '700' },
 });
 
 export default HelpButton;

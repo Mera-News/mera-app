@@ -191,7 +191,7 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
                 ) : null}
 
                 <View style={[styles.head, { height: HEAD_H, marginBottom: HEAD_GAP }]}>
-                    <Text style={{ color: c.ink, fontSize: 17, lineHeight: 22, fontWeight: '700', flex: 1 }} accessibilityRole="header">
+                    <Text style={{ color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '700', flex: 1 }} accessibilityRole="header">
                         {t('shareStats.preview.title')}
                     </Text>
                     <Pressable

@@ -129,7 +129,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                                     <TranslatableDynamic
                                         text={title}
                                         numberOfLines={2}
-                                        style={{ color: c.ink, fontSize: 17, lineHeight: 22, fontWeight: '600' }}
+                                        style={{ color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600' }}
                                     />
                                 </View>
                                 {unseen > 0 ? (

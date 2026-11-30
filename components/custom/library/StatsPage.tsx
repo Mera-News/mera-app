@@ -259,7 +259,7 @@ const NowTile: React.FC<{ readonly stats: ReadingStats }> = ({ stats }) => {
             style={[styles.nowTap, divider ? { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.line } : null]}
         >
             <View pointerEvents="none" style={styles.nowRow}>
-                <Text style={{ color: c.ink, fontSize: 30, lineHeight: 38, fontWeight: '700' }}>{String(count)}</Text>
+                <Text style={{ color: c.ink, fontSize: 30, lineHeight: 41, fontWeight: '700' }}>{String(count)}</Text>
                 <Text style={{ flex: 1, color: c.ink2, fontSize: 13, lineHeight: 18 }}>{line}</Text>
                 <Chevron color={c.ink3} />
             </View>
@@ -478,7 +478,7 @@ const StatsPage: React.FC<Props> = ({ active, scrollHandler, headerHeight, listE
                                 numberOfLines={1}
                                 ellipsizeMode="tail"
                                 scaleTier="chrome"
-                                style={{ flexShrink: 1, color: c.onAccent, fontSize: 14, lineHeight: 18, fontWeight: '700' }}
+                                style={{ flexShrink: 1, color: c.onAccent, fontSize: 14, lineHeight: 19, fontWeight: '700' }}
                             >
                                 {t('shareStats.preview.title')}
                             </Text>
@@ -492,7 +492,7 @@ const StatsPage: React.FC<Props> = ({ active, scrollHandler, headerHeight, listE
                 <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.measure}>
                     <Text
                         scaleTier="chrome"
-                        style={{ fontSize: 14, lineHeight: 18, fontWeight: '700' }}
+                        style={{ fontSize: 14, lineHeight: 19, fontWeight: '700' }}
                         onTextLayout={(e) => setPreviewLabelW(Math.max(0, ...e.nativeEvent.lines.map((l) => l.width)))}
                     >
                         {t('shareStats.preview.title')}

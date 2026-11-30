@@ -488,7 +488,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
     borderWidth: PILL_BORDER_WIDTH,
   },
-  flag: { fontSize: 13, lineHeight: 16 },
+  flag: { fontSize: 13, lineHeight: 18 },
   xSpacer: { width: 18 },
   xFrame: { position: 'absolute', right: -8, top: 0, width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   xCircle: {

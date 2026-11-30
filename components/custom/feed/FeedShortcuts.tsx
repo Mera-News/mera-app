@@ -221,7 +221,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  flag: { fontSize: 20, lineHeight: 24 },
+  flag: { fontSize: 20, lineHeight: 27 },
 }));
 
 export default FeedShortcuts;

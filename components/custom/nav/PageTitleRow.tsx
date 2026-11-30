@@ -40,8 +40,9 @@ const PageTitleRow: React.FC<PageTitleRowProps> = ({ title, trailing, testID }) 
 const styles = StyleSheet.create({
   // Frames inside the row give their height back, so the row is the title's.
   row: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 34 },
-  // 17/22 bold, set together (a fontSize without its lineHeight clips).
-  title: { fontSize: 17, lineHeight: 22, flexShrink: 1 },
+  // 17/23 bold, set together (a fontSize without its lineHeight clips; under
+  // 1.35x the size, Devanagari and Thai marks clip).
+  title: { fontSize: 17, lineHeight: 23, flexShrink: 1 },
   spacer: { flex: 1 },
 });
 

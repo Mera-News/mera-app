@@ -407,8 +407,8 @@ export default function InlineChoiceChip<T extends string | number>({
 const styles = StyleSheet.create({
   frame: { height: FRAME, marginVertical: -(FRAME - PILL) / 2, justifyContent: 'center' },
   disabled: { opacity: DISABLED_OPACITY },
-  // Board .wchip: 13pt in a fixed 34pt pill.
-  label: { fontSize: 13, lineHeight: 16 },
+  // Board .wchip: 13pt in a fixed 34pt pill; 18 leading so no script clips.
+  label: { fontSize: 13, lineHeight: 18 },
   pill: {
     height: PILL,
     borderRadius: 999,
