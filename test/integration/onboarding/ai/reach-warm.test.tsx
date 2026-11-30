@@ -58,6 +58,10 @@ describe('device reach and warm-up', () => {
         const h = await renderHook(() => useOnboardingModelReach());
         await settle();
         expect(h.result.current).toBe('device');
+        // The phone's model needs no network.
+        await act(async () => useNetworkStore.setState({ isConnected: false }));
+        expect(h.result.current).toBe('device');
+        await act(async () => useNetworkStore.setState({ isConnected: true }));
         warmOnboardingModels();
         warmOnboardingModels();
         await settle();

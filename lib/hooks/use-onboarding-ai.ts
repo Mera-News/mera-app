@@ -116,7 +116,7 @@ function builtInReady(language: string): Promise<boolean> {
     return known;
 }
 
-/** Which model the onboarding tasks can reach now: none when offline or the cloud is not ready. */
+/** Which model the onboarding tasks can reach now: the cloud needs the network and a ready ping; the phone needs neither. */
 export function useOnboardingModelReach(): ModelReach {
     const connected = useNetworkStore((s) => s.isConnected);
     const onDevice = useIsOnDeviceProcessing();
@@ -134,9 +134,9 @@ export function useOnboardingModelReach(): ModelReach {
         };
     }, [onDevice, language]);
 
-    if (!connected) return 'none';
-    if (!onDevice) return readiness === 'error' ? 'none' : 'cloud';
-    return deviceReady ? 'device' : 'none';
+    // The phone's model needs no network; the cloud needs it and a ping that did not fail.
+    if (onDevice) return deviceReady ? 'device' : 'none';
+    return !connected || readiness === 'error' ? 'none' : 'cloud';
 }
 
 const warmed = new Set<string>();
