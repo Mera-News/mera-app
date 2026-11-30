@@ -209,14 +209,28 @@ const Pill: React.FC<PillProps> = ({
     <View style={styles.pill} testID={`page-pill-${pill.id}-chip`}>
       <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
-        <Text
-          numberOfLines={1}
-          // Fixed 34pt tab, so it never grows with Dynamic Type.
-          maxFontSizeMultiplier={1}
-          style={[styles.label, { color: ink, fontWeight: active ? '600' : '400' }]}
-        >
-          {pill.label}
-        </Text>
+        <View>
+          <Text
+            numberOfLines={1}
+            // Fixed 34pt tab, so it never grows with Dynamic Type.
+            maxFontSizeMultiplier={1}
+            style={[styles.label, styles.labelCentred, { color: ink, fontWeight: active ? '600' : '400' }]}
+          >
+            {pill.label}
+          </Text>
+          {/* An invisible 600 copy, 0pt tall, holds the bold width, so opening
+              a tab never moves its neighbours. */}
+          <Text
+            numberOfLines={1}
+            maxFontSizeMultiplier={1}
+            style={[styles.label, styles.widthReserve]}
+            accessible={false}
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            {pill.label}
+          </Text>
+        </View>
         {dot.visible ? (
           <View testID={`page-pill-${pill.id}-dot`} style={[styles.dot, { backgroundColor: colors.accentMark }]} />
         ) : null}
@@ -435,6 +449,8 @@ const styles = StyleSheet.create({
   pill: { height: PILL_HEIGHT, paddingHorizontal: 12, justifyContent: 'center' },
   pillInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   label: { fontSize: 17, lineHeight: 22 },
+  labelCentred: { textAlign: 'center' },
+  widthReserve: { fontWeight: '600', height: 0, opacity: 0, overflow: 'hidden' },
   flag: { fontSize: 13, lineHeight: 16 },
   dot: { width: 7, height: 7, borderRadius: 4, marginLeft: -2 },
   // The pills' frame: 34 visible plus 5 above and below.
