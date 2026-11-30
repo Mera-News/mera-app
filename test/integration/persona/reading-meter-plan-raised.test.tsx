@@ -31,3 +31,14 @@ it('shows the new-plan line on meters already mounted, not only after a remount'
 
     expect(screen.getAllByText('Your new plan applies now.')).toHaveLength(2);
 });
+
+// At the largest text on a small phone the mode label was squeezed until it broke inside a word
+// ("Proces / sing mode"). The label keeps its words and the value moves to the next line instead.
+it('the mode label never shrinks below its words; the value wraps to its own line', async () => {
+    const { StyleSheet } = jest.requireActual('react-native');
+    await render(<ReadingMeter used={0} online />);
+    const row = screen.getByTestId('reading-mode');
+    expect(StyleSheet.flatten(row.props.style).flexWrap).toBe('wrap');
+    const label = screen.getByText('Processing mode');
+    expect(StyleSheet.flatten(label.props.style).flexShrink).toBe(0);
+});

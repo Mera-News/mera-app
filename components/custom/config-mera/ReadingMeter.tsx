@@ -54,12 +54,15 @@ const GlyphRow: React.FC<{ icon: keyof typeof MaterialIcons.glyphMap; label?: st
             testID={testID}
             accessible
             accessibilityLabel={label ? `${label}, ${value}` : value}
-            // Without a label the glyph and value sit under the mode's value, on the trailing side.
-            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: label ? undefined : 'flex-end', gap: 8 }}
+            // Without a label the glyph and value sit under the mode's value, on the trailing side. The label
+            // never shrinks below its words: at large text the value wraps to its own line instead.
+            style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: label ? undefined : 'flex-end', gap: 8 }}
         >
-            {label ? <Text style={{ flex: 1, color: colors.ink2, fontSize: 14 }}>{label}</Text> : null}
-            <MaterialIcons name={icon} size={18} color={colors.ink} />
-            <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '600', flexShrink: 1 }}>{value}</Text>
+            {label ? <Text style={{ flexGrow: 1, flexShrink: 0, maxWidth: '100%', color: colors.ink2, fontSize: 14 }}>{label}</Text> : null}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 }}>
+                <MaterialIcons name={icon} size={18} color={colors.ink} />
+                <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '600', flexShrink: 1 }}>{value}</Text>
+            </View>
         </View>
     );
 };
