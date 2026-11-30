@@ -18,6 +18,10 @@ try {
 // vars (see .env.example "EAS / build" section). After changing native
 // identity (bundle/package/name/scheme), run `npx expo prebuild --clean` to
 // regenerate /ios and /android from this config.
+// The App Store lists an app's languages from the .lproj folders in its build, not from the store
+// text, so each app locale (lib/locales, Apple's codes) gets one, carrying only the app's own name.
+const IOS_LOCALES = ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant'];
+
 module.exports = ({ config }) => {
   const owner = process.env.EXPO_OWNER || config.owner;
   const projectId =
@@ -71,9 +75,11 @@ module.exports = ({ config }) => {
       ...config.updates,
       url: updatesUrl,
     },
+    locales: Object.fromEntries(IOS_LOCALES.map((l) => [l, { CFBundleDisplayName: name }])),
     ios: {
       ...config.ios,
       bundleIdentifier,
+      infoPlist: { ...config.ios?.infoPlist, CFBundleLocalizations: IOS_LOCALES, CFBundleDevelopmentRegion: 'en' },
     },
     android: {
       ...config.android,
