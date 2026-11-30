@@ -25,7 +25,7 @@ export function splitSentence(template: string): { before: string[]; after: stri
     return { before: words(head ?? ''), after: words(rest.join(' ')) };
 }
 
-interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' | 'autoFocus' | 'returnKeyType' | 'autoCapitalize'> {
+interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' | 'autoFocus' | 'returnKeyType' | 'autoCapitalize' | 'onSubmitEditing'> {
     template: string;
     value: string;
     onChangeText: (text: string) => void;

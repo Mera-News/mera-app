@@ -63,8 +63,21 @@ export function useOnboardingNews(): OnboardingNews {
 }
 
 // ── Model area (B) ────────────────────────────────────────────────────────────
+// Signatures as mera-news-client's lib/onboarding-ai has them; the app imports them once B6 pins it.
 
 export type ModelReach = 'cloud' | 'device' | 'none';
+export interface OnboardingCallOptions {
+    language: string;
+    signal?: AbortSignal;
+}
+/** `name` is English, for prompts; `code` is ISO alpha-2. */
+export interface OnboardingCountry {
+    code: string;
+    name: string;
+}
+export type MeraPlace = { name: string; kind: string; city: Place };
+export type FactVersion = { display: string; statement: string; skillId: string };
+export type FollowSuggestion = { label: string; search: string; own?: true };
 
 export function warmOnboardingModels(): void {}
 
@@ -78,26 +91,47 @@ export interface SuggestState<T> {
     skipped: boolean;
 }
 
+/** Debounced, aborted on new input and unmount; `input` null means no call. */
 export function useOnboardingSuggest<I, T>(
-    _run: (input: I & { language: string; signal: AbortSignal }) => Promise<T | null>,
+    _run: (input: I, opts: OnboardingCallOptions) => Promise<T | null>,
     _input: I | null,
     _opts: { debounceMs: number; minChars: number },
 ): SuggestState<T> {
     return { data: null, loading: false, skipped: true };
 }
 
-export type MeraPlace = { name: string; kind: string; city: Place };
-export type FactVersion = { display: string; statement: string; skillId: string };
-
-export async function suggestFactHints(_input: { country: string; place?: string; language: string; signal: AbortSignal }): Promise<string[] | null> {
+export async function suggestFollowHints(
+    _input: { country: OnboardingCountry; headlines: readonly string[] },
+    _opts: OnboardingCallOptions,
+): Promise<string[] | null> {
     return null;
 }
 
-export async function suggestPlaces(_input: { typed: string; country: string; language: string; signal: AbortSignal }): Promise<MeraPlace[] | null> {
+export async function completeFollow(
+    _input: { typed: string; country: OnboardingCountry; picked: readonly string[] },
+    _opts: OnboardingCallOptions,
+): Promise<FollowSuggestion[] | null> {
     return null;
 }
 
-export async function cleanFact(_input: { typed: string; country: string; place?: string; language: string; signal: AbortSignal }): Promise<FactVersion[] | null> {
+export async function suggestFactHints(
+    _input: { country: OnboardingCountry; place?: string | null },
+    _opts: OnboardingCallOptions,
+): Promise<string[] | null> {
+    return null;
+}
+
+export async function suggestPlaces(
+    _input: { typed: string; country: OnboardingCountry },
+    _opts: OnboardingCallOptions,
+): Promise<MeraPlace[] | null> {
+    return null;
+}
+
+export async function cleanFact(
+    _input: { typed: string; country: OnboardingCountry; place?: string | null },
+    _opts: OnboardingCallOptions,
+): Promise<FactVersion[] | null> {
     return null;
 }
 
