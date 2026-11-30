@@ -298,7 +298,7 @@ const PageStrip: React.FC<PageStripProps> = ({
     layouts.current[id] = { x, width };
   }, []);
 
-  // World's edge fade reads these on the UI thread.
+  // The edge fade reads these on the UI thread.
   const scrollX = useSharedValue(0);
   const viewport = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler({
@@ -306,7 +306,10 @@ const PageStrip: React.FC<PageStripProps> = ({
       scrollX.value = e.contentOffset.x;
     },
   });
-  const fade = segmented ? undefined : { scrollX, viewport };
+  // Both rows fade a tab the scroller's edge cuts, so text tabs that do not fit
+  // (Feed's three on an SE) read as a row that scrolls, not as a clipped word.
+  // A tab fully in view never fades (chipOpacity).
+  const fade = { scrollX, viewport };
 
   // A selection scrolls just enough to show its chip, and never past the
   // content (revealOffset): no chip is stranded behind a blank band.
