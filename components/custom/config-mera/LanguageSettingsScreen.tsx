@@ -91,7 +91,7 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
         [t],
     );
 
-    // EXACTLY first launch's switch (WelcomeStage): no preview, so the page
+    // EXACTLY first launch's switch (first-launch/LanguageStage): no preview, so the page
     // turns only once the language is ready. A preview re-rendered the whole
     // app in the new language at the moment Apple's sheet came up.
     const { pendingCode, busy, requestSwitch, cancel } = useLanguageSwitch({

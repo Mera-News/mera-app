@@ -57,7 +57,6 @@ const SIGN_OUT = '*/api/auth/sign-out';
 const { email: EMAIL, userId: ME } = FIXTURE_ACCOUNT;
 // The account this device holds in the "different account" cases; the mock server signs ME in.
 const OTHER = 'bbbbbbbbbbbbbbbbbbbbbbbb';
-const INTRO_MS = 1200;
 
 const replace = () => router.replace as jest.Mock;
 
@@ -103,8 +102,7 @@ beforeEach(() => {
 describe('the stage the gate opens on', () => {
     const open = (props: Parameters<typeof useAuthScreen>[0] = {}) => renderHook(() => useAuthScreen(props));
 
-    it('no rows: loading, then the intro, then the welcome stage once the intro has held', async () => {
-        useFakeClock(Date.now());
+    it('no rows: loading, then the first-launch track at once (no intro hold)', async () => {
         // Held on the device check: RNTL 14's awaited render settles every resolved read first.
         let releaseDevice!: (supported: boolean) => void;
         const deviceCheck = new Promise<boolean>((resolve) => { releaseDevice = resolve; });
@@ -113,31 +111,16 @@ describe('the stage the gate opens on', () => {
         expect(hook.result.current.stage).toBe('loading');
         await act(async () => releaseDevice(true));
 
-        for (let i = 0; i < 40 && hook.result.current.stage === 'loading'; i += 1) {
-            await act(async () => {
-                await jest.advanceTimersByTimeAsync(50);
-            });
-        }
-        expect(hook.result.current.stage).toBe('intro');
-
-        await act(async () => {
-            await jest.advanceTimersByTimeAsync(INTRO_MS - 100);
-        });
-        expect(hook.result.current.stage).toBe('intro');
-        await act(async () => {
-            await jest.advanceTimersByTimeAsync(200);
-        });
-        expect(hook.result.current.stage).toBe('welcome');
+        await waitFor(() => expect(hook.result.current.stage).toBe('track'));
     });
 
-    it('getStarted persists the language, then goes to consent (the Get started button and the tour finish share it)', async () => {
+    it('getStarted persists the language and leaves the stage to the track', async () => {
         const setAppLanguage = jest.spyOn(useAppLanguageStore.getState(), 'setAppLanguage').mockResolvedValue(undefined as never);
         const hook = await open();
         await act(async () => {
             await hook.result.current.getStarted();
         });
         expect(setAppLanguage).toHaveBeenCalledTimes(1);
-        expect(hook.result.current.stage).toBe('consent');
         setAppLanguage.mockRestore();
     });
 
@@ -160,21 +143,21 @@ describe('the stage the gate opens on', () => {
         expect(hook.result.current.cachedUserId).toBe(ME);
     });
 
-    it('an email without an id is not an account: the intro', async () => {
+    it('an email without an id is not an account: the track', async () => {
         await seedAccount(null, EMAIL);
 
         const hook = await open();
 
-        await waitFor(() => expect(hook.result.current.stage).toBe('intro'));
+        await waitFor(() => expect(hook.result.current.stage).toBe('track'));
     });
 
-    it('a failing settings read falls back to the intro', async () => {
+    it('a failing settings read falls back to the track', async () => {
         await seedAccount(ME, EMAIL);
         const read = jest.spyOn(settingService, 'getSetting').mockRejectedValueOnce(new Error('db unavailable'));
 
         const hook = await open();
 
-        await waitFor(() => expect(hook.result.current.stage).toBe('intro'));
+        await waitFor(() => expect(hook.result.current.stage).toBe('track'));
         read.mockRestore();
     });
 
@@ -187,7 +170,7 @@ describe('the stage the gate opens on', () => {
             await seedAccount(ME);
             const read = jest.spyOn(settingService, 'getSetting').mockRejectedValueOnce(new Error('db unavailable'));
             const hook = await open();
-            await waitFor(() => expect(hook.result.current.stage).toBe('intro'));
+            await waitFor(() => expect(hook.result.current.stage).toBe('track'));
             // Let the device checks settle too: the dev bypass answers within a few ticks.
             await act(async () => {
                 await new Promise((resolve) => setTimeout(resolve, 100));
@@ -453,7 +436,7 @@ describe('Android Back on the gate', () => {
 
     it('registers nothing outside the gate, and drops its listener on the way out', async () => {
         const hook = await renderHook(() => useAuthScreen({}));
-        await waitFor(() => expect(hook.result.current.stage).toBe('intro'));
+        await waitFor(() => expect(hook.result.current.stage).toBe('track'));
         expect(handlers).toHaveLength(0);
 
         await seedAccount(ME);

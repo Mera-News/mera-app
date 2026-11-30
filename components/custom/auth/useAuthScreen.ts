@@ -54,7 +54,7 @@ type PhoneSignIn =
     | { kind: 'failed'; reason: DeviceSignInFailureReason };
 
 /**
- * ONE sign-in-with-this-phone path, used by Before you start: sign in, compare with the account on this device
+ * ONE sign-in-with-this-phone path, used by the disclaimer's I agree and the gate's consent step: sign in, compare with the account on this device
  * BEFORE any bookkeeping, and only then complete. A mismatch writes nothing;
  * the caller takes holdAccountSwitch synchronously and asks (the session
  * cookie is already set, and the watcher, the onboarding gate and login.tsx's
@@ -74,18 +74,15 @@ async function signInWithPhone(expectedUserId: string | null): Promise<PhoneSign
     return { kind: 'failed', reason: result.reason };
 }
 
-type Stage = 'loading' | 'intro' | 'welcome' | 'consent' | 'reauth-no-email';
+/** `track` is the first-launch track (FirstLaunchTrack owns its own language and disclaimer steps). */
+type Stage = 'loading' | 'track' | 'consent' | 'reauth-no-email';
 
 /** Track position, for the slide direction (forward slides left). */
 const TRACK: Partial<Record<Stage, number>> = {
-    intro: 0,
-    welcome: 0,
+    track: 0,
     consent: 1,
     'reauth-no-email': 0,
 };
-
-/** The welcome line holds alone, then the list rises (Journey #3, #4). */
-const INTRO_MS = 1200;
 
 interface AuthScreenProps {
     onLoginSuccess?: (userId: string) => void;
@@ -101,7 +98,6 @@ export function useAuthScreen({ onLoginSuccess }: AuthScreenProps) {
     const [availability, setAvailability] = useState<DeviceSignInAvailability>('unavailable');
     const [signInPath, setSignInPath] = useState<DeviceSignInPath>('unavailable');
     const [pendingSwitch, setPendingSwitch] = useState<DeviceSignInSuccess | null>(null);
-    const [tourOpen, setTourOpen] = useState(false);
 
     const go = useCallback(
         (next: Stage) => {
@@ -111,7 +107,7 @@ export function useAuthScreen({ onLoginSuccess }: AuthScreenProps) {
         [stage],
     );
 
-    // ONE Get started: the Get started button and the welcome tour's finish both run it.
+    // ONE Get started: the language stage's Continue runs it, then shows the disclaimer.
     const [starting, setStarting] = useState(false);
     const getStarted = useCallback(async () => {
         if (starting) return;
@@ -125,8 +121,7 @@ export function useAuthScreen({ onLoginSuccess }: AuthScreenProps) {
             // The store already logged it; the reader still moves on.
         }
         setStarting(false);
-        go('consent');
-    }, [starting, go]);
+    }, [starting]);
 
     useEffect(() => {
         let cancelled = false;
@@ -144,27 +139,21 @@ export function useAuthScreen({ onLoginSuccess }: AuthScreenProps) {
                     setSignInPath(device.value[1]);
                 }
                 if (rows.status === 'rejected') {
-                    setStage('intro');
+                    setStage('track');
                     return;
                 }
                 const [userId, sid] = rows.value;
                 setCachedUserId(userId ?? null);
                 setSupportId(sid ?? null);
-                setStage(userId ? 'reauth-no-email' : 'intro');
+                setStage(userId ? 'reauth-no-email' : 'track');
             } catch {
-                if (!cancelled) setStage('intro');
+                if (!cancelled) setStage('track');
             }
         })();
         return () => {
             cancelled = true;
         };
     }, []);
-
-    useEffect(() => {
-        if (stage !== 'intro') return;
-        const id = setTimeout(() => setStage('welcome'), INTRO_MS);
-        return () => clearTimeout(id);
-    }, [stage]);
 
     // The gate leaves the app on Android Back (FinalStart #9): there is nothing
     // behind it to go back to.
@@ -208,7 +197,7 @@ export function useAuthScreen({ onLoginSuccess }: AuthScreenProps) {
         setCachedUserId(null);
         setSupportId(null);
         setForward(true);
-        setStage('intro');
+        setStage('track');
     }, []);
 
     // Declined: the phone's account signed in but nothing was recorded for
@@ -227,8 +216,6 @@ export function useAuthScreen({ onLoginSuccess }: AuthScreenProps) {
         availability,
         signInPath,
         pendingSwitch,
-        tourOpen,
-        setTourOpen,
         getStarted,
         starting,
         finishDeviceSignIn,

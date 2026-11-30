@@ -1,0 +1,92 @@
+// The first-launch track as AuthScreen renders it for a device with no remembered account: the
+// language list, Continue in the chosen language, the disclaimer, and "I agree" as the phone
+// sign-in. Real hook, auth client and DB; faked at the network edge (MSW) and the attestation SDK.
+import React from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
+import AuthScreen from '@/components/custom/auth/AuthScreen';
+import { HttpResponse, http, initI18nEn, server } from '@/test/helpers';
+
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+    const { View } = jest.requireActual('react-native');
+    return {
+        __esModule: true,
+        default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) =>
+            visible ? <View>{children}</View> : null,
+    };
+});
+
+jest.mock('@/components/ui/gluestack-ui-provider', () => ({
+    GluestackUIProvider: ({ children }: { children?: React.ReactNode }) => children,
+}));
+
+jest.mock('@/modules/mera-device-attest', () => ({
+    ...jest.requireActual('@/modules/mera-device-attest'),
+    isSupported: () => Promise.resolve(false),
+}));
+
+const DEV_SIGN_IN = '*/api/auth/device/sign-in/dev';
+
+beforeAll(() => {
+    initI18nEn();
+    process.env.EXPO_PUBLIC_DEVICE_ATTEST_DEV_TOKEN = 'dev-token';
+});
+afterAll(() => {
+    delete process.env.EXPO_PUBLIC_DEVICE_ATTEST_DEV_TOKEN;
+});
+
+async function openDisclaimer() {
+    await render(<AuthScreen />);
+    // A tap is always needed before Continue.
+    await screen.findByTestId('auth-language-stage', undefined, { timeout: 3000 });
+    expect(screen.queryByTestId('auth-language-continue')).toBeNull();
+    await fireEvent.press(screen.getByTestId('auth-language-en'));
+    await fireEvent.press(await screen.findByTestId('auth-language-continue'));
+    await screen.findByTestId('auth-disclaimer');
+}
+
+const showDisclaimerLinks = () => screen.findByTestId('consent-accept', undefined, { timeout: 4500 });
+
+it('language tap, Continue, the disclaimer, then I agree signs the phone in', async () => {
+    const posts: unknown[] = [];
+    server.use(http.post(DEV_SIGN_IN, () => void posts.push(1)));
+
+    await openDisclaimer();
+
+    // Only the eyebrow and the line at first; the notice, links and I agree fade in after 2.5 s.
+    expect(screen.getByText("Your profile and your chats stay on your phone. Mera Labs can't see them.")).toBeTruthy();
+    expect(screen.queryByTestId('consent-accept')).toBeNull();
+
+    await fireEvent.press(await showDisclaimerLinks());
+
+    await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+    });
+    expect(posts).toHaveLength(1);
+    expect(screen.getByTestId('auth-disclaimer-privacy')).toBeTruthy();
+    expect(screen.getByTestId('auth-consent-device-notice')).toBeTruthy();
+    expect(router.replace).toHaveBeenCalledWith('/logged-in');
+});
+
+it('a failed sign-in shows the line and Try again, and the retry signs in', async () => {
+    let attempts = 0;
+    server.use(
+        http.post(DEV_SIGN_IN, () => {
+            attempts += 1;
+            if (attempts === 1) return HttpResponse.json({ code: 'SERVICE_UNAVAILABLE', message: 'x' }, { status: 503 });
+            return undefined;
+        }),
+    );
+    await openDisclaimer();
+
+    await fireEvent.press(await showDisclaimerLinks());
+    expect(await screen.findByTestId('auth-device-failure')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('auth-device-retry'));
+    await screen.findByTestId('auth-disclaimer');
+    await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+    });
+    expect(attempts).toBe(2);
+    expect(router.replace).toHaveBeenCalledWith('/logged-in');
+});

@@ -1,4 +1,6 @@
-// Paywall BEFORE onboarding.
+// Paywall BEFORE onboarding. STALE HEADER: the gate described below was deleted
+// (Starter is free for every account); only `startEntitlementWarmup` survives and
+// nothing here presents a paywall. Read the bottom of this file, not this part.
 //
 // ## The bug this exists to fix
 //

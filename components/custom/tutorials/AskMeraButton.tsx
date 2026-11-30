@@ -58,7 +58,6 @@ interface AskMeraButtonProps {
  * left the opaque tutorials menu covering the chat popover — the user came
  * here to ask, not to keep reading, so this pops the whole group instead.
  * `dismissAll()` is an established idiom for this: see
- * `components/custom/onboarding/OnboardingWizard.tsx:187` and
  * `components/custom/config-mera/AppPreferencesTab.tsx`.
  */
 const AskMeraButton: React.FC<AskMeraButtonProps> = ({

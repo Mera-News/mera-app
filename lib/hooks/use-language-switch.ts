@@ -12,7 +12,7 @@ import logger from '@/lib/logger';
 
 /**
  * The language-switch state machine, shared by Settings > Language and the
- * first-launch list (`components/custom/auth/WelcomeStage.tsx`).
+ * first-launch list (`components/custom/auth/first-launch/LanguageStage.tsx`).
  *
  * WHY A SHARED HOOK AND NOT TWO COPIES. This is a state machine with a
  * cancellation token, a navigation lock and a revert path, and an earlier
@@ -101,7 +101,7 @@ const subscribeProbes = (l: () => void) => {
 /**
  * The NEWEST probe in flight, or null. Newest, because a probe whose sheet never
  * came can stay open natively for its whole timeout, and the reader's next pick
- * must get its own notice and its own no-sheet fallback (WelcomeStage).
+ * must get its own notice and its own no-sheet fallback (LanguageStage).
  */
 export const currentProbe = (): Probe | null => probesInFlight[probesInFlight.length - 1] ?? null;
 
