@@ -25,7 +25,6 @@ import { I18nManager, Pressable, View } from 'react-native';
 import { HomeCountryChip } from '@/components/custom/home-country-chip/HomeCountryChip';
 import { useHomeCountryChip } from '@/components/custom/home-country-chip/useHomeCountryChip';
 import FeedShortcuts from '@/components/custom/feed/FeedShortcuts';
-import { GlassPanel } from '@/components/custom/GlassSurface';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { useTranslation } from 'react-i18next';
 import { useColors } from '@/lib/theme/tokens';
@@ -130,7 +129,7 @@ export const FeedNoFacts: React.FC<{ readonly view: 'continuous' | 'sectioned' }
   const c = useColors();
   return (
     <View style={{ gap: 12 }} testID={`feed-no-facts-${view}`}>
-      <GlassPanel radius={12} contentClassName="px-4 py-3">
+      <View className="px-4 py-3" style={{ borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: c.line, backgroundColor: c.surface }}>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           {/* Readers tap this mark because the line beside it says to tap the Mera button. */}
           <Pressable
@@ -161,7 +160,7 @@ export const FeedNoFacts: React.FC<{ readonly view: 'continuous' | 'sectioned' }
             </Pressable>
           </View>
         </View>
-      </GlassPanel>
+      </View>
       {/* What "tell it about your life" means, by example; a tap opens the same chat as the mark. */}
       <TapPressable
         testID="feed-no-facts-sample"

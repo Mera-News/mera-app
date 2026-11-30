@@ -27,8 +27,7 @@
 // Tabs stay mounted, so a blurred tab's
 // animations otherwise run forever behind whatever the user is actually
 // looking at. `MeraLogo` is the expensive one: it animates an SVG `<G
-// transform>`, which RNSVG rasterises on the CPU (documented at
-// AbstractGradientBackdrop.tsx:336-342), and it sits permanently at the bottom
+// transform>`, which RNSVG rasterises on the CPU, and it sits permanently at the bottom
 // of the Feed via `AllCaughtUpCard`.
 //
 // AppState gating follows the same refcount-free shape as `lib/time-tick.ts`:

@@ -8,7 +8,6 @@ import { Appear } from '@/components/ui/appear';
 import { useTranslation } from 'react-i18next';
 import { MaterialIcons } from '@expo/vector-icons';
 
-import { GlassPanel } from '@/components/custom/GlassSurface';
 import MeraLogo from '@/components/custom/MeraLogo';
 import PageExplainerSheet from '@/components/custom/nav/PageExplainerSheet';
 import { PAGE_META } from '@/components/custom/nav/page-registry';
@@ -74,7 +73,7 @@ const FirstFeedCard: React.FC = () => {
     return (
         // Fades out on dismiss; the header then closes up at once (no layout animation in the Feed).
         <Appear show={visible} testID="first-feed-card" style={{ marginBottom: 8 }}>
-            <GlassPanel radius={12} contentClassName="px-4 py-3">
+            <View className="px-4 py-3" style={{ borderRadius: 12, overflow: 'hidden', borderWidth: 1, borderColor: c.line, backgroundColor: c.surface }}>
                 <View style={{ flexDirection: 'row', gap: 10 }}>
                     <View style={{ paddingTop: 1 }}>
                         <MeraLogo size={20} color={c.accentMark} animated={false} />
@@ -103,7 +102,7 @@ const FirstFeedCard: React.FC = () => {
                         <MaterialIcons name="close" size={18} color={c.ink2} accessible={false} />
                     </Pressable>
                 </View>
-            </GlassPanel>
+            </View>
             {PAGE_META.feed.explainer ? (
                 <PageExplainerSheet explainer={PAGE_META.feed.explainer} open={explainerOpen} onClose={() => setExplainerOpen(false)} />
             ) : null}

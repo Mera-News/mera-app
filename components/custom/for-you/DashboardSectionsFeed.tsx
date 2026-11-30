@@ -37,12 +37,10 @@ import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET, PAGE_TITLE_GAP } from '@/components/
 
 // ONE list item per section (was three kinds of row: header / card / footer).
 //
-// Why the flattening was reversed: the pastel gradient must now run as a single
-// continuous panel from the section header THROUGH its closing pill, and a
-// gradient cannot span sibling FlatList rows — each row is its own view with its
-// own background. Rendering the section as one item lets `SectionGradientPanel`
-// wrap all of its children, which is the whole visual grouping the redesign is
-// after.
+// Why: a section is one panel from its header THROUGH its closing pill, and a
+// panel cannot span sibling FlatList rows (each row is its own view with its own
+// background). Rendering the section as one item lets one view wrap all of its
+// children.
 //
 // Cost to list performance is small and bounded: a section is at most
 // 1 header band + SECTION_PREVIEW_COUNT (3) cards ≈ 4 subviews, so the

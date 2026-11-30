@@ -16,7 +16,6 @@
 //  - VoiceOver: iOS maps `tab` to no trait, so a tab is a button in a tabbar
 //    container and its label carries "2 of 5"; Android gets real tab roles.
 
-import { GlassPanel } from '@/components/custom/GlassSurface';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { HEADER_TRACK_HEIGHT } from '@/components/ui/segmented-control';
@@ -56,8 +55,8 @@ const PILL_HEIGHT = 34;
 /** Frame padding around a 34pt pill: 44pt touch target. */
 const PILL_FRAME_PAD = 5;
 const PILL_GAP = 6;
-/** GlassPanel's hairline edge, drawn outside a chip's own box. */
-const GLASS_EDGE_PX = 1;
+/** A chip's 1pt edge, drawn outside its own box. */
+const CHIP_EDGE_PX = 1;
 /** The edit circle's touch grows to 44pt across (it is 34pt). */
 const EDIT_HIT_SLOP = { left: 5, right: 5 };
 const LONG_PRESS_MS = 400;
@@ -100,10 +99,6 @@ interface PageStripProps {
   readonly variant?: 'segmented' | 'scroll';
   /** Drawn in a 44pt frame at the row's start (the Feed's status icon). */
   readonly leading?: React.ReactNode;
-  /** Kept for callers; text tabs have no icons, names always show and no fill rides the pager. */
-  readonly namesFirst?: boolean;
-  readonly iconsOnly?: boolean;
-  readonly progress?: SharedValue<number>;
   /** A long press on a pill (World: opens Arrange with that page lifted). */
   readonly onLongPressPill?: (id: PageId) => void;
   /** World: the edit button after the last pill (opens Arrange). Absent while
@@ -162,11 +157,11 @@ const EditButton: React.FC<{ readonly onPress: () => void; readonly label: strin
       }}
     >
       <View pointerEvents="none" {...GLYPH_HIDDEN}>
-        <GlassPanel radius={999}>
+        <View style={{ borderRadius: 999, overflow: 'hidden', borderWidth: CHIP_EDGE_PX, borderColor: colors.line, backgroundColor: colors.surface }}>
           <View style={[styles.editCircle, { borderColor: colors.trackBorder }]}>
             <MaterialIcons name="edit" size={17} color={colors.ink} />
           </View>
-        </GlassPanel>
+        </View>
       </View>
       <Pressable
         onPress={onPress}
@@ -426,10 +421,10 @@ const PageStrip: React.FC<PageStripProps> = ({
 const styles = StyleSheet.create({
   // A fixed row, exactly the segmented track's height.
   row: { flexDirection: 'row', alignItems: 'center', height: HEADER_ROW_HEIGHT },
-  // World's chip row under the title row: a chip is 34pt plus GlassPanel's
+  // World's chip row under the title row: a chip is 34pt plus its
   // 1pt edge each side, in a frame 5pt taller each side. The row is that
   // whole frame: a horizontal scroller clips anything taller (it cut the ✎).
-  pillRow: { height: PILL_HEIGHT + 2 * GLASS_EDGE_PX + 2 * PILL_FRAME_PAD },
+  pillRow: { height: PILL_HEIGHT + 2 * CHIP_EDGE_PX + 2 * PILL_FRAME_PAD },
   // The title starts on the pills' 16pt line.
   title: {
     fontSize: 15.5,
@@ -456,7 +451,7 @@ const styles = StyleSheet.create({
   dot: { width: 7, height: 7, borderRadius: 4, marginLeft: -2 },
   // The pills' frame: 34 visible plus 5 above and below.
   editFrame: { paddingVertical: PILL_FRAME_PAD },
-  // The chip's own box, so with GlassPanel's edge it is the chip's size.
+  // The chip's own box, so with its edge it is the chip's size.
   editCircle: {
     width: PILL_HEIGHT,
     height: PILL_HEIGHT,

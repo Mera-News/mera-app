@@ -84,11 +84,6 @@ export interface TabPagesProps {
   /** Drawn along the header's bottom edge, full width, over its last points:
    *  never part of the measured header height (the Feed's scoring progress). */
   readonly headerEdge?: React.ReactNode;
-  /** The track shows its page NAMES alone when they all fit (Library, You). */
-  readonly namesFirst?: boolean;
-  /** The track shows ICONS only, plus the selected page's name, whatever the
-   *  width (the Feed: Feed | Stories | Notifications). */
-  readonly iconsOnly?: boolean;
   /** World: the header's top row title ("Explore") and the control right
    *  after it (the active page's time window). */
   readonly title?: string;

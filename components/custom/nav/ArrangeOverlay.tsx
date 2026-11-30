@@ -17,7 +17,6 @@
 // leave the tab bar where it is.
 
 import ExploreSearchBar from '@/components/custom/explore/ExploreSearchBar';
-import { GlassPanel } from '@/components/custom/GlassSurface';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { hapticLight } from '@/lib/haptics';
@@ -216,7 +215,7 @@ const ArrangeChip: React.FC<ChipProps> = ({
           onAccessibilityAction={onAction}
           testID={`arrange-chip-${id}`}
         >
-          <GlassPanel radius={999}>
+          <View style={{ borderRadius: 999, overflow: 'hidden', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}>
             <Animated.View
               style={[styles.chip, held ? { backgroundColor: colors.surfaceRaised } : null, ringStyle]}
               testID={`arrange-chip-${id}-pill`}
@@ -229,7 +228,7 @@ const ArrangeChip: React.FC<ChipProps> = ({
               </Text>
               {removable ? <View style={styles.xSpacer} /> : null}
             </Animated.View>
-          </GlassPanel>
+          </View>
         </View>
       </GestureDetector>
       {removable ? (

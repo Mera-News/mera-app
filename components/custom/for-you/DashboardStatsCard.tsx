@@ -23,7 +23,6 @@
 
 import FirstFeedCard, { useFirstFeedVisible } from '@/components/custom/for-you/FirstFeedCard';
 import FeedViewChip from '@/components/custom/feed/FeedViewChip';
-import { GlassPanel } from '@/components/custom/GlassSurface';
 import { Pressable } from '@/components/ui/pressable';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -205,7 +204,10 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
             {/* The shortcut cards' geometry (CardRow; owner: the cards look
                 identical): their radius, their 1pt edge and the same row, so
                 text, icon centre and chevron line up with the shortcuts. */}
-            <GlassPanel radius={CARD_RADIUS} testID={testID}>
+            <View
+                testID={testID}
+                style={{ borderRadius: CARD_RADIUS, overflow: 'hidden', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}
+            >
                     <>
                         {/* A hidden visual (CardRow) under a CHILDLESS labelled
                             button: a glyph inside a button surfaces on iOS as
@@ -271,7 +273,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                         ) : null}
                         {details}
                     </>
-            </GlassPanel>
+            </View>
             {state === 'outage' ? <OutageHelpModal open={helpOpen} onClose={closeHelp} /> : null}
         </View>
     );

@@ -65,8 +65,6 @@ const TabPages: React.FC<TabPagesProps> = ({
   arrange,
   leading,
   headerEdge,
-  namesFirst,
-  iconsOnly,
   title,
   renderTitleChip,
   testID,
@@ -339,9 +337,6 @@ const TabPages: React.FC<TabPagesProps> = ({
             // other tab is one centred track.
             variant={tab === 'world' ? 'scroll' : 'segmented'}
             leading={leading}
-            namesFirst={namesFirst}
-            iconsOnly={iconsOnly}
-            progress={tabSwipeProgress(tab)}
             onSearch={onSearch}
             onHelp={hasExplainer ? openExplainer : undefined}
             helpLabel={t('nav.explainerA11y', { page: activeLabel })}

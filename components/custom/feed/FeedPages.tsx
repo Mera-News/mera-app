@@ -1,7 +1,6 @@
 // The Feed tab's pages, everything new for the reader: Feed (two views,
 // FeedPage), Stories and Notifications (the inbox), a fixed group (only World
-// is arranged). The track is icon-only with the selected page's name
-// (`iconsOnly`), whatever the width. The Feed page is keep-mounted in the pager (PAGE_META), so
+// is arranged). The Feed page is keep-mounted in the pager (PAGE_META), so
 // its reading session survives any swipe or reorder.
 //
 // The Feed page's header carries the scoring progress along its bottom edge;
@@ -137,7 +136,6 @@ export function FeedPages() {
         pages={pills}
         renderPage={renderPage}
         headerEdge={headerEdge}
-        iconsOnly
         testID="feed-pages"
       />
     </View>
