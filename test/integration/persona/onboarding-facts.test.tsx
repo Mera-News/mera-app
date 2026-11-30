@@ -96,7 +96,8 @@ describe('the place', () => {
         await fireEvent.press(screen.getByTestId('onboarding-place-place-p2'));
         await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I live in Amstelveen, North Holland, Netherlands', { place: true }));
         await screen.findByTestId('onboarding-facts-topics');
-        expect(screen.getByText('You just created your first fact!')).toBeTruthy();
+        expect(screen.queryByText('You just created your first fact!')).toBeNull();
+        expect(screen.getByText('Mera will keep an eye out for news regarding')).toBeTruthy();
     });
 
     it('typing a whole city offers "All of <city>"', async () => {

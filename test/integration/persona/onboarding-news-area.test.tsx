@@ -65,7 +65,7 @@ it('draws each group under its heading, Mera’s note on a fact card, and the fa
     expect(screen.getByText('Top headlines from the Netherlands')).toBeTruthy();
     expect(screen.getByText("News will appear when you're back online.")).toBeTruthy();
     expect(screen.getByText('Mera is still reading. Reasons will be in your Feed.')).toBeTruthy();
-    expect(screen.getByText("More articles once you're in the app.")).toBeTruthy();
+    expect(screen.queryByText("More articles once you're in the app.")).toBeNull();
     expect(screen.getAllByTestId('onboarding-why')).toHaveLength(1);
     expect(screen.getByTestId('onboarding-card-w1')).toBeTruthy();
 });

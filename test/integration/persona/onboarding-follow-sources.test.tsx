@@ -62,12 +62,10 @@ beforeEach(() => {
 });
 
 describe('follow step', () => {
-    it('shows Mera’s line and the hint, and hides the line once the reader types', async () => {
+    it('shows the sentence with the hint and no helper line', async () => {
         await mount(FollowStep);
-        expect(screen.getByText(/Pick 3 stories to follow/)).toBeTruthy();
-        expect(screen.getByDisplayValue('')).toBeTruthy();
-        await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), 'F1');
-        await waitFor(() => expect(screen.queryByText(/Pick 3 stories to follow/)).toBeNull());
+        expect(screen.queryByText(/Pick 3 stories to follow/)).toBeNull();
+        expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBe('Dutch housing market');
     });
 
     it('offline, the typed row alone follows on a tap and unticking it stops the follow; no chips are drawn', async () => {

@@ -1,7 +1,7 @@
 // Step 2, follow: "I want to follow ___" with a rotating hint. Typing shows Mera's completions as a
 // multi-select list (the typed row first); each tap follows or unfollows a story, which shows as its
-// own group in the news area (no chips, owner; that group's × also stops it). Three follows light the top bar's Next (the flow owns it). Mera's line
-// hides while typing. A follow is the reader's own text: no AI reads the story.
+// own group in the news area (no chips, owner; that group's × also stops it). Three follows light the top bar's Next (the flow owns it).
+// No helper line: the sentence says what to do (owner). A follow is the reader's own text: no AI reads the story.
 import React, { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -22,7 +22,6 @@ import {
 import type { StepProps } from '../flow/step-props';
 import { useRotatingHint } from '../flow/use-rotating-hint';
 import BlankSentence from '../parts/BlankSentence';
-import MeraLine from '../parts/MeraLine';
 import SuggestionList from '../parts/SuggestionList';
 
 const norm = (s: string) => s.trim().toLocaleLowerCase();
@@ -73,7 +72,6 @@ export default function FollowStep({ counts, news }: StepProps) {
 
     return (
         <View style={styles.root} testID="onboarding-follow">
-            <MeraLine text={t('onboarding.v2.follow.mera')} show={!typed} working={news.anyLoading} />
             <BlankSentence
                 template={t('onboarding.v2.follow.sentence')}
                 value={typed}

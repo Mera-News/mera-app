@@ -1,7 +1,8 @@
 // Step 1, country (boards 07 to 09): "I live in ___". The autocomplete runs over the country names
 // in the app language (and English), offline, with flags and the phone's region first. A tap closes
-// the keyboard and saves the country; Mera's line fades once it is answered and the sentence reads
-// "I live in the Netherlands" with the round arrow. Saves the country only, never a fact.
+// the keyboard and saves the country, and the sentence reads
+// "I live in the Netherlands" with the round arrow. Saves the country only, never a fact. No helper
+// line: the sentence says what to do (owner).
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
 import React, { useState } from 'react';
@@ -24,7 +25,6 @@ import { saveOnboardingCountry } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
-import MeraLine from '../parts/MeraLine';
 import RoundButton from '../parts/RoundButton';
 
 /** The phone's region as a suggestion; null when it reports none or an unknown one. */
@@ -78,7 +78,6 @@ export default function CountryStep({ counts, onDone }: StepProps) {
     const statement = template.replace(BLANK_TOKEN, countryInSentence(answered, language));
     return (
       <View style={styles.root} testID="onboarding-country-answered">
-        <MeraLine text={t('onboarding.v2.country.mera')} show={false} />
         <View style={[styles.answered, { flexDirection: dir.row }]}>
           <Pressable
             onPress={() => setEditing(true)}
@@ -102,7 +101,6 @@ export default function CountryStep({ counts, onDone }: StepProps) {
 
   return (
     <View style={styles.root} testID="onboarding-country">
-      <MeraLine text={t('onboarding.v2.country.mera')} show={!typed} />
       <BlankSentence
         template={template}
         value={typed}

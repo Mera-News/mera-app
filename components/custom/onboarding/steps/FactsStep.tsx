@@ -5,7 +5,7 @@
 //   pick    after the arrow on typed text: "Which one do you mean?" / "Which one fits you best?",
 //           up to three clean versions and "Keep as I wrote it". One tap saves (decision 5). Skipped,
 //           saving as written, when Mera is unreachable or has nothing.
-//   topics  "You just created your first fact!" with the fact's topic chips, then the arrow.
+//   topics  the fact as saved, its topic chips, then the arrow.
 //   more    "I ___" with a rotating hint; each fact clears the top back to this line, and the flow's
 //           counter and Next do the rest (3 facts, the place fact counted).
 // Stored statements are English, as matching runs in English (decision 6); "Keep as I wrote it"
@@ -42,7 +42,6 @@ import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import { useRotatingHint } from '../flow/use-rotating-hint';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
-import MeraLine from '../parts/MeraLine';
 import PickRightOne, { type PickRow } from '../parts/PickRightOne';
 import RoundButton from '../parts/RoundButton';
 import TopicSuggestions from '../parts/TopicSuggestions';
@@ -311,7 +310,6 @@ export default function FactsStep({ counts, news }: StepProps) {
   if (phase === 'topics') {
     return (
       <View style={styles.root} testID="onboarding-facts-topics">
-        <MeraLine text={t('onboarding.v2.facts.firstFact')} working={news.anyLoading} />
         <Text style={[styles.statement, { color: colors.ink }, dir.text]}>
           {firstFact ? fillBlank(placeTemplate, firstFact.display) : ''}
         </Text>
@@ -332,11 +330,6 @@ export default function FactsStep({ counts, news }: StepProps) {
     const showRows = placeQuery.length >= 2;
     return (
       <View style={styles.root} testID="onboarding-facts-place">
-        <MeraLine
-          text={t('onboarding.v2.facts.placeMera')}
-          show={!typed}
-          working={news.anyLoading}
-        />
         <BlankSentence
           template={placeTemplate}
           value={typed}
@@ -376,7 +369,6 @@ export default function FactsStep({ counts, news }: StepProps) {
   // phase === 'more'
   return (
     <View style={styles.root} testID="onboarding-facts-more">
-      <MeraLine text={t('onboarding.v2.facts.moreMera')} show={!typed} working={news.anyLoading} />
       <BlankSentence
         template={factTemplate}
         value={typed}

@@ -146,11 +146,6 @@ export default function NewsArea({ groups, onRetry, onRemove }: NewsAreaProps) {
                         </Animated.View>
                     );
                 })}
-                {groups.length > 0 ? (
-                    <Animated.View layout={moves ? MOVE : undefined}>
-                        <Text style={[faint, styles.more]}>{t('onboarding.v2.news.more')}</Text>
-                    </Animated.View>
-                ) : null}
             </View>
         </LayoutAnimationConfig>
     );
@@ -168,5 +163,4 @@ const styles = StyleSheet.create({
     errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },
     retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 },
     retryText: { fontSize: 13, fontWeight: '600', textDecorationLine: 'underline' },
-    more: { textAlign: 'center', paddingVertical: 8 },
 });
