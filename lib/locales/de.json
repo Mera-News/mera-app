@@ -447,7 +447,8 @@
         "moreMera": "Add a few more facts about you. The more I know, the better I can keep you informed.",
         "sentence": "I {blank}",
         "field": "A fact about you",
-        "add": "Add this fact"
+        "add": "Add this fact",
+        "saveFailed": "Couldn't save this fact. Try again."
       },
       "sources": {
         "sentence": "I read {blank}",
