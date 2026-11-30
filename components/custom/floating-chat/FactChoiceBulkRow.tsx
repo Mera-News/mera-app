@@ -20,14 +20,13 @@
 // the fully-resolved rewrite would be evaluated against N-1 partial states
 // instead of firing once at the end.
 
-import { Button, ButtonText } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
 import type { FactChoiceResolution } from '@/lib/chat-tools/fact-choice-resolution';
 import { hapticLight, hapticSuccess } from '@/lib/haptics';
 import logger from '@/lib/logger';
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { resolveGroups } from './fact-choice-actions';
 import { themedStyles } from '@/lib/theme/tokens';
@@ -144,70 +143,69 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
 
   return (
     <View style={styles.row} testID="fact-choice-bulk-row">
-      <Button
+      <Pressable
         testID="fact-choice-skip-all"
         onPress={handleSkipAll}
-        isDisabled={busy}
-        className="rounded-full"
-        size="sm"
-        // 44pt iOS / 48dp Android minimum, enforced here rather than inherited:
-        // gluestack's `sm` pill is shorter than both.
-        style={[styles.tapTarget, styles.buttonSecondary]}
+        disabled={busy}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: busy }}
         accessibilityLabel={t('factChoice.skipAllA11y', { count: groups.length })}
+        style={[styles.button, styles.tapTarget, busy ? styles.buttonDisabled : styles.buttonSecondary]}
       >
-        <ButtonText className="text-sm" style={styles.secondaryLabel}>
+        <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.secondaryLabel]}>
           {t('factChoice.skipAll')}
-        </ButtonText>
-      </Button>
+        </Text>
+      </Pressable>
       {hasReplace ? (
         <>
-          <Button
+          <Pressable
             testID="fact-choice-keep-all"
             onPress={handleAddAll('keep')}
-            isDisabled={busy}
-            className="rounded-full"
-            size="sm"
-            style={[styles.tapTarget, styles.buttonPrimary]}
+            disabled={busy}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: busy }}
             accessibilityLabel={t('factChoice.keepAllA11y', { count: groups.length })}
+            style={[styles.button, styles.tapTarget, busy ? styles.buttonDisabled : styles.buttonPrimary]}
           >
-            <ButtonText className="text-sm" style={styles.primaryLabel}>
+            <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.primaryLabel]}>
               {t('factChoice.keepAll')}
-            </ButtonText>
-          </Button>
-          <Button
+            </Text>
+          </Pressable>
+          <Pressable
             testID="fact-choice-replace-all"
             onPress={handleAddAll('replace')}
-            isDisabled={busy}
-            className="rounded-full"
-            size="sm"
-            style={[styles.tapTarget, styles.buttonSecondary]}
+            disabled={busy}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: busy }}
             accessibilityLabel={t('factChoice.replaceAllA11y', { count: groups.length })}
+            style={[styles.button, styles.tapTarget, busy ? styles.buttonDisabled : styles.buttonDestructive]}
           >
-            <ButtonText className="text-sm" style={styles.replaceText}>
+            <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.destructiveLabel]}>
               {t('factChoice.replaceAll')}
-            </ButtonText>
-          </Button>
+            </Text>
+          </Pressable>
         </>
       ) : (
-        <Button
+        <Pressable
           testID="fact-choice-add-all"
           onPress={handleAddAll('add')}
-          isDisabled={busy}
-          className="rounded-full"
-          size="sm"
-          style={[styles.tapTarget, styles.buttonPrimary]}
+          disabled={busy}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy }}
           accessibilityLabel={t('factChoice.addAllA11y', { count: groups.length })}
+          style={[styles.button, styles.tapTarget, busy ? styles.buttonDisabled : styles.buttonPrimary]}
         >
-          <ButtonText className="text-sm" style={styles.primaryLabel}>
+          <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.primaryLabel]}>
             {t('factChoice.addAll', { count: groups.length })}
-          </ButtonText>
-        </Button>
+          </Text>
+        </Pressable>
       )}
     </View>
   );
 };
 
 const useStyles = themedStyles((c) => StyleSheet.create({
+  ...chatCardStyles(c),
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -218,10 +216,6 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   },
   tapTarget: { minHeight: 48, paddingHorizontal: 18 },
   replaceText: { color: c.negative },
-  buttonPrimary: chatCardStyles(c).buttonPrimary,
-  primaryLabel: chatCardStyles(c).primaryLabel,
-  buttonSecondary: chatCardStyles(c).buttonSecondary,
-  secondaryLabel: chatCardStyles(c).secondaryLabel,
 }));
 
 export default FactChoiceBulkRow;

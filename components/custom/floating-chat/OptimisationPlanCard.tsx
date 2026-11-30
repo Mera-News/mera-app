@@ -13,7 +13,6 @@
 
 import { genericOptionLabel } from './plan-option-label';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import { Button, ButtonText } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { hapticSuccess, hapticLight } from '@/lib/haptics';
 import logger from '@/lib/logger';
@@ -312,25 +311,26 @@ const OptimisationPlanCard: React.FC = () => {
 
       {/* --- Footer --- */}
       <View style={styles.buttonRow}>
-        <Button
+        <Pressable
           onPress={handleNotNow}
-          className="flex-1 rounded-full bg-background-100"
-          size="sm"
+          accessibilityRole="button"
+          style={[styles.button, styles.buttonFlex, styles.buttonSecondary]}
         >
-          <ButtonText className="text-typography-700 text-sm">
+          <Text style={[styles.buttonLabel, styles.secondaryLabel]}>
             {t('optimisationPlan.notNow')}
-          </ButtonText>
-        </Button>
-        <Button
+          </Text>
+        </Pressable>
+        <Pressable
           onPress={handleApply}
-          isDisabled={applying}
-          className="flex-1 rounded-full bg-primary-400"
-          size="sm"
+          disabled={applying}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: applying }}
+          style={[styles.button, styles.buttonFlex, applying ? styles.buttonDisabled : styles.buttonPrimary]}
         >
-          <ButtonText className="text-white text-sm">
+          <Text style={[styles.buttonLabel, applying ? styles.disabledLabel : styles.primaryLabel]}>
             {t('optimisationPlan.apply')}
-          </ButtonText>
-        </Button>
+          </Text>
+        </Pressable>
       </View>
 
       {/* --- Discard (subtle, with confirm) --- */}
@@ -368,6 +368,7 @@ const OptimisationPlanCard: React.FC = () => {
 };
 
 const useStyles = themedStyles((c) => StyleSheet.create({
+  ...chatCardStyles(c),
   card: {
     ...chatCardStyles(c).card,
     paddingHorizontal: 14,
@@ -451,6 +452,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   },
   optionRowSelected: {
     borderColor: c.ink,
+    backgroundColor: c.surface,
   },
   buttonRow: {
     flexDirection: 'row',

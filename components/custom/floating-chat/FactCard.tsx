@@ -8,7 +8,6 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Button, ButtonText } from '@/components/ui/button';
 import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
@@ -101,19 +100,19 @@ const FactCard: React.FC<FactCardProps> = ({ action, statements, pendingDelete }
       )}
       {pendingDelete && (
         <View style={styles.buttonStack}>
-          <Button
+          <Pressable
             testID="fact-delete-remove"
             onPress={answer('remove')}
-            isDisabled={busy}
-            className="rounded-full bg-transparent border border-error-400"
-            size="sm"
-            style={styles.tapTarget}
+            disabled={busy}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: busy }}
             accessibilityLabel={t('floatingChat.factDeleteRemove')}
+            style={[styles.button, styles.tapTarget, busy ? styles.buttonDisabled : styles.buttonDestructive]}
           >
-            <ButtonText className="text-sm" style={styles.removeText}>
+            <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.destructiveLabel]}>
               {t('floatingChat.factDeleteRemove')}
-            </ButtonText>
-          </Button>
+            </Text>
+          </Pressable>
           <Pressable
             testID="fact-delete-keep"
             onPress={answer('keep')}
@@ -134,6 +133,7 @@ const FactCard: React.FC<FactCardProps> = ({ action, statements, pendingDelete }
 };
 
 const useStyles = themedStyles((c) => StyleSheet.create({
+  ...chatCardStyles(c),
   card: {
     ...chatCardStyles(c).card,
     paddingHorizontal: 14,

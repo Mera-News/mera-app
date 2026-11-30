@@ -25,7 +25,6 @@
 // its resolution has to survive a relaunch — see topic-plan-resolution.ts.
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import { Button, ButtonText } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { hapticLight, hapticSuccess } from '@/lib/haptics';
 import { applyPersonaAction } from '@/lib/database/services/persona-action-executor';
@@ -261,17 +260,18 @@ const TopicPlanCard: React.FC<TopicPlanCardProps> = ({ factId, factStatement }) 
           {t('topicPlan.settledSummary', { count: activeCount })}
         </Text>
         <View style={styles.buttonRow}>
-          <Button
+          <Pressable
             testID={`topic-plan-generate-more-${factId}`}
             onPress={handleGenerateMore}
-            isDisabled={isGenerating}
-            className="flex-1 rounded-full bg-background-100"
-            size="sm"
+            disabled={isGenerating}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: isGenerating }}
+            style={[styles.button, styles.buttonFlex, isGenerating ? styles.buttonDisabled : styles.buttonSecondary]}
           >
-            <ButtonText className="text-typography-700 text-sm">
+            <Text style={[styles.buttonLabel, isGenerating ? styles.disabledLabel : styles.secondaryLabel]}>
               {isGenerating ? t('topicPlan.generatingMore') : t('topicPlan.generateMore')}
-            </ButtonText>
-          </Button>
+            </Text>
+          </Pressable>
         </View>
       </Animated.View>
     );
@@ -377,32 +377,37 @@ const TopicPlanCard: React.FC<TopicPlanCardProps> = ({ factId, factStatement }) 
       )}
 
       <View style={styles.buttonRow}>
-        <Button
+        <Pressable
           testID={`topic-plan-discard-${factId}`}
           onPress={handleDiscard}
-          isDisabled={isResolving}
-          className="flex-1 rounded-full bg-background-100"
-          size="sm"
+          disabled={isResolving}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: isResolving }}
+          style={[styles.button, styles.buttonFlex, isResolving ? styles.buttonDisabled : styles.buttonSecondary]}
         >
-          <ButtonText className="text-typography-700 text-sm">
+          <Text style={[styles.buttonLabel, isResolving ? styles.disabledLabel : styles.secondaryLabel]}>
             {confirmDiscard ? t('topicPlan.discardConfirm') : t('topicPlan.discard')}
-          </ButtonText>
-        </Button>
-        <Button
+          </Text>
+        </Pressable>
+        <Pressable
           testID={`topic-plan-save-${factId}`}
           onPress={handleSave}
-          isDisabled={isResolving}
-          className="flex-1 rounded-full bg-primary-400"
-          size="sm"
+          disabled={isResolving}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: isResolving }}
+          style={[styles.button, styles.buttonFlex, isResolving ? styles.buttonDisabled : styles.buttonPrimary]}
         >
-          <ButtonText className="text-white text-sm">{t('topicPlan.save')}</ButtonText>
-        </Button>
+          <Text style={[styles.buttonLabel, isResolving ? styles.disabledLabel : styles.primaryLabel]}>
+            {t('topicPlan.save')}
+          </Text>
+        </Pressable>
       </View>
     </Animated.View>
   );
 };
 
 const useStyles = themedStyles((c) => StyleSheet.create({
+  ...chatCardStyles(c),
   card: {
     ...chatCardStyles(c).card,
     paddingHorizontal: 14,

@@ -291,7 +291,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     gap: 10,
   },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { color: c.warning },
+  title: { color: c.ink },
   statements: { gap: 8 },
   statementBlock: { gap: 2 },
   statementLabel: {

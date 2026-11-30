@@ -20,7 +20,6 @@
 // filter or follow card the user has not answered yet.
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import { Button, ButtonText } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
 import { getFacts } from '@/lib/database/services/fact-service';
@@ -465,27 +464,31 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
         // Replace (outlined, destructive tint), Keep both (the one filled,
         // safe choice), Skip as plain text.
         <View style={styles.buttonStack}>
-          <Button
+          <Pressable
             testID={`fact-choice-add-${groupIndex}`}
             onPress={handleAdd('replace-or-add')}
-            isDisabled={busy || acceptBlocked}
-            className="rounded-full bg-transparent border border-error-400"
-            size="sm"
+            disabled={busy || acceptBlocked}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: busy || acceptBlocked }}
+            style={[styles.button, (busy || acceptBlocked) ? styles.buttonDisabled : styles.buttonDestructive]}
           >
-            <ButtonText className="text-sm" style={styles.replaceButtonText}>
+            <Text style={[styles.buttonLabel, (busy || acceptBlocked) ? styles.disabledLabel : styles.destructiveLabel]}>
               {t('factChoice.replace')}
-            </ButtonText>
-          </Button>
+            </Text>
+          </Pressable>
           {keepBothOffered && (
-            <Button
+            <Pressable
               testID={`fact-choice-keep-both-${groupIndex}`}
               onPress={handleAdd('keep-both')}
-              isDisabled={busy}
-              className="rounded-full bg-primary-400"
-              size="sm"
+              disabled={busy}
+              accessibilityRole="button"
+              accessibilityState={{ disabled: busy }}
+              style={[styles.button, busy ? styles.buttonDisabled : styles.buttonPrimary]}
             >
-              <ButtonText className="text-white text-sm">{t('factChoice.keepBoth')}</ButtonText>
-            </Button>
+              <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.primaryLabel]}>
+                {t('factChoice.keepBoth')}
+              </Text>
+            </Pressable>
           )}
           <Pressable
             testID={`fact-choice-dismiss-${groupIndex}`}
@@ -503,24 +506,30 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
         </View>
       ) : (
         <View style={styles.buttonRow}>
-          <Button
+          <Pressable
             testID={`fact-choice-dismiss-${groupIndex}`}
             onPress={handleDismiss}
-            isDisabled={busy}
-            className="flex-1 rounded-full bg-background-100"
-            size="sm"
+            disabled={busy}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: busy }}
+            style={[styles.button, styles.buttonFlex, busy ? styles.buttonDisabled : styles.buttonSecondary]}
           >
-            <ButtonText className="text-typography-700 text-sm">{t('factChoice.dismiss')}</ButtonText>
-          </Button>
-          <Button
+            <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.secondaryLabel]}>
+              {t('factChoice.dismiss')}
+            </Text>
+          </Pressable>
+          <Pressable
             testID={`fact-choice-add-${groupIndex}`}
             onPress={handleAdd('replace-or-add')}
-            isDisabled={busy || acceptBlocked}
-            className="flex-1 rounded-full bg-primary-400"
-            size="sm"
+            disabled={busy || acceptBlocked}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: busy || acceptBlocked }}
+            style={[styles.button, styles.buttonFlex, (busy || acceptBlocked) ? styles.buttonDisabled : styles.buttonPrimary]}
           >
-            <ButtonText className="text-white text-sm">{t('factChoice.add')}</ButtonText>
-          </Button>
+            <Text style={[styles.buttonLabel, (busy || acceptBlocked) ? styles.disabledLabel : styles.primaryLabel]}>
+              {t('factChoice.add')}
+            </Text>
+          </Pressable>
         </View>
       )}
     </Animated.View>
@@ -528,6 +537,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
 };
 
 const useStyles = themedStyles((c) => StyleSheet.create({
+  ...chatCardStyles(c),
   card: {
     ...chatCardStyles(c).card,
     paddingHorizontal: 14,
@@ -578,6 +588,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   },
   optionRowSelected: {
     borderColor: c.ink,
+    backgroundColor: c.surface,
   },
   optionText: { flex: 1, color: c.ink },
   buttonRow: { flexDirection: 'row', gap: 10, marginTop: 2 },

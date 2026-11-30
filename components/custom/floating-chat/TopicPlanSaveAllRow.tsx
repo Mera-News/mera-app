@@ -17,12 +17,11 @@
 // this row must agree exactly with the gate that blocks the chat input, or the
 // user can be left with a block and no visible way to clear it.
 
-import { Button, ButtonText } from '@/components/ui/button';
 import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
 import { hapticLight, hapticSuccess } from '@/lib/haptics';
 import React, { useContext, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { PopoverPhaseContext } from './ChatPopover';
 import { discardTopicPlan, saveTopicPlan } from './topic-plan-actions';
@@ -86,36 +85,37 @@ const TopicPlanSaveAllRow: React.FC<TopicPlanSaveAllRowProps> = ({ factIds }) =>
         </Appear>
       )}
       <View style={styles.buttons}>
-        <Button
+        <Pressable
           testID="chat-discard-all"
           onPress={handleDiscardAll}
-          isDisabled={busy}
-          className="rounded-full"
-          size="sm"
-          style={styles.buttonSecondary}
+          disabled={busy}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy }}
+          style={[styles.button, busy ? styles.buttonDisabled : styles.buttonSecondary]}
         >
-          <ButtonText className="text-sm" style={styles.secondaryLabel}>
+          <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.secondaryLabel]}>
             {confirmDiscard ? t('topicPlan.discardConfirm') : t('topicPlan.discardAll')}
-          </ButtonText>
-        </Button>
-        <Button
+          </Text>
+        </Pressable>
+        <Pressable
           testID="chat-save-all"
           onPress={handleSaveAll}
-          isDisabled={busy}
-          className="rounded-full"
-          size="sm"
-          style={styles.buttonPrimary}
+          disabled={busy}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: busy }}
+          style={[styles.button, busy ? styles.buttonDisabled : styles.buttonPrimary]}
         >
-          <ButtonText className="text-sm" style={styles.primaryLabel}>
+          <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.primaryLabel]}>
             {t('topicPlan.saveAll', { count: unresolved.length })}
-          </ButtonText>
-        </Button>
+          </Text>
+        </Pressable>
       </View>
     </Appear>
   );
 };
 
 const useStyles = themedStyles((c) => StyleSheet.create({
+  ...chatCardStyles(c),
   row: {
     alignItems: 'center',
     paddingVertical: 6,
@@ -126,10 +126,6 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
-  buttonPrimary: chatCardStyles(c).buttonPrimary,
-  primaryLabel: chatCardStyles(c).primaryLabel,
-  buttonSecondary: chatCardStyles(c).buttonSecondary,
-  secondaryLabel: chatCardStyles(c).secondaryLabel,
   warning: {
     color: c.ink,
     textAlign: 'center',

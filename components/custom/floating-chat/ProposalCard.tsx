@@ -17,7 +17,6 @@
 //      app restart, dim out with no buttons).
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import { Button, ButtonText } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { executeProposalActions } from '@/lib/chat-tools/proposal-handlers';
 import { hapticSuccess } from '@/lib/haptics';
@@ -33,7 +32,7 @@ import { MaterialIcons } from '@expo/vector-icons';
 import { GlyphSafeButton } from './glyph-safe';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { Dim } from './Dim';
@@ -545,25 +544,26 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
 
       {isPending && (
         <View style={styles.buttonRow}>
-          <Button
+          <Pressable
             onPress={handleCancel}
-            className="flex-1 rounded-full bg-background-100"
-            size="sm"
+            accessibilityRole="button"
+            style={[styles.button, styles.buttonFlex, styles.buttonSecondary]}
           >
-            <ButtonText className="text-typography-700 text-sm">
+            <Text style={[styles.buttonLabel, styles.secondaryLabel]}>
               {t('articleFeedback.proposalCancel')}
-            </ButtonText>
-          </Button>
-          <Button
+            </Text>
+          </Pressable>
+          <Pressable
             onPress={handleConfirm}
-            isDisabled={confirmDisabled}
-            className="flex-1 rounded-full bg-primary-400"
-            size="sm"
+            disabled={confirmDisabled}
+            accessibilityRole="button"
+            accessibilityState={{ disabled: confirmDisabled }}
+            style={[styles.button, styles.buttonFlex, confirmDisabled ? styles.buttonDisabled : styles.buttonPrimary]}
           >
-            <ButtonText className="text-white text-sm">
+            <Text style={[styles.buttonLabel, confirmDisabled ? styles.disabledLabel : styles.primaryLabel]}>
               {t('articleFeedback.proposalConfirm')}
-            </ButtonText>
-          </Button>
+            </Text>
+          </Pressable>
         </View>
       )}
 
@@ -654,6 +654,7 @@ export const AppliedByTypingCard: React.FC<{ changeLogIds: string[]; undoable: b
 };
 
 const useStyles = themedStyles((c) => StyleSheet.create({
+  ...chatCardStyles(c),
   undoVisual: { paddingHorizontal: 8, paddingVertical: 4 },
   undoText: { color: c.accentText },
   card: {
@@ -699,6 +700,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   },
   actionRowSelected: {
     borderColor: c.ink,
+    backgroundColor: c.surface,
   },
   actionIcon: {
     marginTop: 2,
