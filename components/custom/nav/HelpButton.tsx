@@ -43,7 +43,8 @@ export const RingButton: React.FC<RingButtonProps> = ({ onPress, label, icon, st
         {icon ? (
           <MaterialIcons name={icon} size={15} color={colors.muted} />
         ) : (
-          <Text style={[styles.q, { color: colors.muted }]}>?</Text>
+          // locked: the ring is a fixed 24pt, so the glyph must not grow with system text.
+          <Text scaleTier="locked" style={[styles.q, { color: colors.muted }]}>?</Text>
         )}
       </View>
       <Pressable
