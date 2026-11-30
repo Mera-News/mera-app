@@ -637,9 +637,10 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     color: c.ink,
     fontSize: CHAT_FONT_SIZE,
     lineHeight: CHAT_LINE_HEIGHT,
-    paddingHorizontal: 14,
-    paddingTop: 10,
-    paddingBottom: 10,
+    // One pixel less each side: the 1px border takes it, so the text stays put.
+    paddingHorizontal: 13,
+    paddingTop: 9,
+    paddingBottom: 9,
     minHeight: FIELD_MIN_HEIGHT,
     // maxHeight is applied at the call site, derived from the live font scale —
     // see `composerMaxHeight`. Leaving it here would pin it at 1x.
