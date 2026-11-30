@@ -152,6 +152,17 @@ describe('minimums and the top bar', () => {
 });
 
 describe('the follow message', () => {
+    it('Mera types the line, which a screen reader hears whole from the start; Continue does not wait', async () => {
+        await setSetting('onboarding_step', 'followIntro');
+        await open();
+        const line = await screen.findByTestId('onboarding-follow-intro-line');
+        expect(line.props.accessibilityLabel).toBe(
+            "Follow the stories you want to keep up with. I'll collect every new article as it's published, and leave the reading to you.",
+        );
+        await fireEvent.press(screen.getByTestId('onboarding-follow-intro-continue'));
+        await screen.findByTestId('onboarding-step-follow');
+    });
+
     it('Continue leads to Follow, which is question 2 of 5', async () => {
         await setSetting('onboarding_step', 'followIntro');
         await open();

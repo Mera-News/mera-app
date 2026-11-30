@@ -219,6 +219,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             return (
                 <View style={styles.root} testID="onboarding-screen">
                     <MessageStep
+                        beside
                         line={t('onboarding.v2.followIntro.line')}
                         button={t('onboarding.v2.followIntro.continue')}
                         onNext={() => goTo('follow')}

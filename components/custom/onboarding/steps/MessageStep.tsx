@@ -14,6 +14,9 @@ import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
 import { ROUND_SIZE } from '../parts/RoundButton';
+import TypedLine from '../parts/TypedLine';
+
+const LINE = 32;
 
 interface MessageStepProps {
     line: string;
@@ -22,11 +25,13 @@ interface MessageStepProps {
     onBack?: () => void;
     /** The mark runs its live animation (Meet Mera only). */
     live?: boolean;
+    /** The follow message (09b): a 40 pt mark left of left-aligned text that Mera types out. */
+    beside?: boolean;
     testID: string;
     buttonTestID: string;
 }
 
-export default function MessageStep({ line, button, onNext, onBack, live = false, testID, buttonTestID }: MessageStepProps) {
+export default function MessageStep({ line, button, onNext, onBack, live = false, beside = false, testID, buttonTestID }: MessageStepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
@@ -52,14 +57,25 @@ export default function MessageStep({ line, button, onNext, onBack, live = false
                     </Pressable>
                 ) : null}
             </View>
-            <View style={styles.body}>
-                <View {...DECORATIVE_ICON_A11Y}>
-                    <MeraLogo size={96} animated={live} scrollCards={live} />
+            {beside ? (
+                <View style={styles.body}>
+                    <View style={[styles.beside, { flexDirection: dir.row }]}>
+                        <View {...DECORATIVE_ICON_A11Y}>
+                            <MeraLogo size={40} />
+                        </View>
+                        <TypedLine text={line} lineHeight={LINE} style={[styles.besideLine, { color: colors.ink }, dir.text]} testID={`${testID}-line`} />
+                    </View>
                 </View>
-                <Appear rise={0}>
-                    <Text style={[styles.line, { color: colors.ink }]}>{line}</Text>
-                </Appear>
-            </View>
+            ) : (
+                <View style={[styles.body, styles.centred]}>
+                    <View {...DECORATIVE_ICON_A11Y}>
+                        <MeraLogo size={96} animated={live} scrollCards={live} />
+                    </View>
+                    <Appear rise={0}>
+                        <Text style={[styles.line, { color: colors.ink }]}>{line}</Text>
+                    </Appear>
+                </View>
+            )}
             <Pressable
                 onPress={onNext}
                 accessibilityRole="button"
@@ -76,8 +92,11 @@ const styles = StyleSheet.create({
     root: { flex: 1, paddingHorizontal: 20 },
     top: { minHeight: ROUND_SIZE },
     back: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center', marginStart: -12 },
-    body: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 28 },
-    line: { fontSize: 24, lineHeight: 32, fontWeight: '600', textAlign: 'center' },
+    body: { flex: 1, justifyContent: 'center' },
+    centred: { alignItems: 'center', gap: 28 },
+    beside: { alignItems: 'flex-start', gap: 14 },
+    besideLine: { flex: 1, fontSize: 24, lineHeight: LINE, fontWeight: '600' },
+    line: { fontSize: 24, lineHeight: LINE, fontWeight: '600', textAlign: 'center' },
     button: { minHeight: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
     buttonText: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
 });
