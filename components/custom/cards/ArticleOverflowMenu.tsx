@@ -8,7 +8,7 @@ import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Animated, Easing, I18nManager, LayoutAnimation, Platform, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Animated, Easing, I18nManager, LayoutAnimation, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useMotionAllowed } from '@/lib/motion-gate';
 
 /** One slide between levels, both ways (FinalRead #15). */
@@ -19,6 +19,7 @@ const ROW_STYLE = {
     alignItems: 'center',
     gap: SHEET.rowIconGap,
     paddingHorizontal: SHEET.rowInset,
+    borderBottomWidth: StyleSheet.hairlineWidth,
 } as const;
 /** The row label: the SAME class and style on every level of every sheet, so a
  *  pushed level cannot drift from the main ••• rows (batch 11: the old tree
@@ -29,7 +30,7 @@ const BACK_LINK_STYLE = { minHeight: 44, flexDirection: 'row', alignItems: 'cent
 const CANCEL_STYLE = {
     minHeight: SHEET.controlHeight,
     marginTop: SHEET.gap,
-    borderRadius: SHEET.radius,
+    borderRadius: SHEET.controlHeight / 2,
     alignItems: 'center',
     justifyContent: 'center',
 } as const;
@@ -72,8 +73,8 @@ export interface ActionSheetRowProps {
     subtitle?: string;
 }
 
-/** ONE row style for every level of every sheet: 48pt, accent icon, white
- *  label, optional chevron. */
+/** ONE row style for every level of every sheet: 48pt, ink2 icon, ink label,
+ *  ink3 chevron, hairline below. */
 export const ActionSheetRow: React.FC<ActionSheetRowProps> = ({
     label,
     icon,
@@ -85,9 +86,7 @@ export const ActionSheetRow: React.FC<ActionSheetRowProps> = ({
     subtitle,
 }) => {
     const colors = useColors();
-    // Every icon and label in the sheet is the ink (owner, ux2 B6:
-    // uniformity); only a destructive row differs.
-    const color = destructive ? colors.negative : colors.ink;
+    const color = destructive ? colors.negative : colors.ink2;
     const row = (
         <Pressable
             testID={testID}
@@ -97,7 +96,7 @@ export const ActionSheetRow: React.FC<ActionSheetRowProps> = ({
         >
             {/* Layout on an inner View with a STATIC style: a function `style` on
                 a Pressable is dropped on device (the css-interop wrapper). */}
-            <View style={ROW_STYLE}>
+            <View style={[ROW_STYLE, { borderBottomColor: colors.line }]}>
                 {typeof icon === 'string' ? (
                     <MaterialIcons name={icon as keyof typeof MaterialIcons.glyphMap} size={SHEET.iconSize} color={color} />
                 ) : (
@@ -116,7 +115,7 @@ export const ActionSheetRow: React.FC<ActionSheetRowProps> = ({
                         </Text>
                     ) : null}
                 </View>
-                {opensLevel ? <MaterialIcons name="chevron-right" size={SHEET.iconSize} color={colors.ink} /> : null}
+                {opensLevel ? <MaterialIcons name="chevron-right" size={SHEET.iconSize} color={colors.ink3} /> : null}
             </View>
         </Pressable>
     );
@@ -312,7 +311,7 @@ const ActionSheetBody: React.FC<ActionSheetProps> = ({
                 >
                     {/* A visible button the full width of the sheet's 20pt
                         content sides, label centred. */}
-                    <View testID="article-menu-cancel-plate" style={[CANCEL_STYLE, { backgroundColor: colors.surfaceRaised }]}>
+                    <View testID="article-menu-cancel-plate" style={[CANCEL_STYLE, { backgroundColor: colors.surface }]}>
                         <Text className="text-ink" style={{ textAlign: 'center', ...SHEET.label }}>
                             {closeLabel ?? t('common.cancel')}
                         </Text>

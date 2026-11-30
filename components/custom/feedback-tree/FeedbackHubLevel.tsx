@@ -1,6 +1,6 @@
 // One level of the v6 feedback sheet (design of record: the fbx canvas): a
-// heading, an optional subtitle, the rows on one plate, Tell Mera always the
-// last row, and an optional note under the plate. Presentational only: the
+// heading, an optional subtitle, the rows with hairlines, Tell Mera always the
+// last row, and an optional note under the rows. Presentational only: the
 // rows, their answered state and what a tap does come from useFeedbackHub.
 
 import { SHEET } from '@/components/custom/cards/sheet-metrics';
@@ -9,7 +9,7 @@ import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef } from 'react';
-import { AccessibilityInfo, Pressable, View, findNodeHandle, Text as RNText } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, View, findNodeHandle, Text as RNText } from 'react-native';
 
 export interface HubRow {
     key: string;
@@ -40,7 +40,7 @@ export interface FeedbackHubLevelProps {
     focusKey?: number;
 }
 
-/** The ••• sheet's row rhythm (SHEET), on one grouped plate. A row that
+/** The ••• sheet's row rhythm (SHEET), on the sheet's base, hairline between. A row that
  *  wraps (a quoted fact) grows past the 48pt minimum. */
 const ROW = {
     minHeight: SHEET.controlHeight,
@@ -49,6 +49,7 @@ const ROW = {
     gap: SHEET.rowIconGap,
     paddingHorizontal: SHEET.rowInset,
     paddingVertical: 10,
+    borderBottomWidth: StyleSheet.hairlineWidth,
 } as const;
 
 const FeedbackHubLevel: React.FC<FeedbackHubLevelProps> = ({
@@ -91,16 +92,8 @@ const FeedbackHubLevel: React.FC<FeedbackHubLevelProps> = ({
                     </Text>
                 ) : null}
             </View>
-            <View
-                style={{
-                    borderRadius: SHEET.radius,
-                    borderWidth: 1,
-                    borderColor: c.line,
-                    backgroundColor: c.surfaceRaised,
-                    overflow: 'hidden',
-                }}
-            >
-                {rows.map((row, i) => (
+            <View>
+                {rows.map((row) => (
                     <Pressable
                         key={row.key}
                         testID={row.testID}
@@ -110,9 +103,9 @@ const FeedbackHubLevel: React.FC<FeedbackHubLevelProps> = ({
                     >
                         {/* Layout on an inner View with a STATIC style: a function style on a
                             Pressable is dropped on device. */}
-                        <View style={[ROW, i > 0 ? { borderTopWidth: 1, borderTopColor: c.line } : null]}>
+                        <View style={[ROW, { borderBottomColor: c.line }]}>
                             {row.answered ? (
-                                <MaterialIcons name="check-circle" size={SHEET.iconSize} color={c.accent} />
+                                <MaterialIcons name="check-circle" size={SHEET.iconSize} color={c.ink} />
                             ) : row.icon === 'mera' ? (
                                 <MeraLogo size={SHEET.iconSize + 2} />
                             ) : (
@@ -132,7 +125,7 @@ const FeedbackHubLevel: React.FC<FeedbackHubLevelProps> = ({
                                     <Text style={{ color: c.ink3, ...SHEET.caption }}>{row.subtitle}</Text>
                                 ) : null}
                             </View>
-                            {row.opensLevel ? <MaterialIcons name="chevron-right" size={SHEET.iconSize} color={c.ink} /> : null}
+                            {row.opensLevel ? <MaterialIcons name="chevron-right" size={SHEET.iconSize} color={c.ink3} /> : null}
                         </View>
                     </Pressable>
                 ))}
