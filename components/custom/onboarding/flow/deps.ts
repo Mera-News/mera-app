@@ -1,0 +1,114 @@
+// The one seam between the onboarding screens and the data (lib/onboarding-data) and model
+// (lib/hooks/use-onboarding-ai) areas. Screens import these names from here only, so the swap from
+// the stubs below to the real modules is this one file.
+//
+// shortcut: useOnboardingNews and the model area are typed stubs until use-onboarding-news (A3) and
+// lib/hooks/use-onboarding-ai (B3) land; replace each with a re-export from its real module then.
+
+import type { Place } from '@/lib/mera-harness';
+
+import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
+
+import { isOnboardingStepId, type OnboardingStepId } from './onboarding-step';
+
+// ── Data area (A) ─────────────────────────────────────────────────────────────
+
+export { useOnboardingCounts, clearOnboardingStep, writeOnboardingStep } from '@/lib/onboarding-data/progress';
+export { saveOnboardingCountry, followOnboardingStory, unfollowOnboardingStory, saveOnboardingFact } from '@/lib/onboarding-data/answers';
+export { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
+
+/** The stored step, validated against this build's steps (an unknown row reads as none). */
+export function readOnboardingStep(): Promise<OnboardingStepId | null> {
+    return readStoredStep(isOnboardingStepId);
+}
+
+export type WhyState = { state: 'reading' | 'writing' | 'done' | 'timedOut'; text?: string };
+
+export type OnboardingCard = {
+    articleId: string;
+    title: string;
+    titleOriginal: string | null;
+    languageCode: string | null;
+    publicationName: string | null;
+    countryCode: string | null;
+    pubDate: string;
+    url: string | null;
+    imageUrl?: string | null;
+    /** The row's stored relevance, for the full card's chip; null until scored. */
+    relevance?: number | null;
+    starred?: true;
+    why?: WhyState;
+    leaving?: true;
+};
+
+export type OnboardingNewsGroup = {
+    key: string;
+    kind: 'world' | 'country' | 'follow' | 'fact' | 'sources';
+    /** Country name, story label or fact statement the heading names. */
+    subject?: string;
+    status: 'loading' | 'ready' | 'empty' | 'offline' | 'error';
+    cards: OnboardingCard[];
+    createdAt: number;
+};
+
+export interface OnboardingNews {
+    groups: OnboardingNewsGroup[];
+    anyLoading: boolean;
+    retry(): void;
+    shownHeadlineTitles(kind?: 'world' | 'country'): string[];
+}
+
+export function useOnboardingNews(): OnboardingNews {
+    return { groups: [], anyLoading: false, retry: () => undefined, shownHeadlineTitles: () => [] };
+}
+
+// ── Model area (B) ────────────────────────────────────────────────────────────
+
+export type ModelReach = 'cloud' | 'device' | 'none';
+
+export function warmOnboardingModels(): void {}
+
+export function useOnboardingModelReach(): ModelReach {
+    return 'none';
+}
+
+export interface SuggestState<T> {
+    data: T | null;
+    loading: boolean;
+    skipped: boolean;
+}
+
+export function useOnboardingSuggest<I, T>(
+    _run: (input: I & { language: string; signal: AbortSignal }) => Promise<T | null>,
+    _input: I | null,
+    _opts: { debounceMs: number; minChars: number },
+): SuggestState<T> {
+    return { data: null, loading: false, skipped: true };
+}
+
+export type MeraPlace = { name: string; kind: string; city: Place };
+export type FactVersion = { display: string; statement: string; skillId: string };
+
+export async function suggestFactHints(_input: { country: string; place?: string; language: string; signal: AbortSignal }): Promise<string[] | null> {
+    return null;
+}
+
+export async function suggestPlaces(_input: { typed: string; country: string; language: string; signal: AbortSignal }): Promise<MeraPlace[] | null> {
+    return null;
+}
+
+export async function cleanFact(_input: { typed: string; country: string; place?: string; language: string; signal: AbortSignal }): Promise<FactVersion[] | null> {
+    return null;
+}
+
+export interface FactTopics {
+    topics: { id: string; text: string }[];
+    status: 'loading' | 'ready' | 'error';
+    remove(id: string): void;
+    addOwn(text: string): void;
+    suggestMore(): void;
+}
+
+export function useFactTopicSuggestions(_factId: string | null): FactTopics {
+    return { topics: [], status: 'ready', remove: () => undefined, addOwn: () => undefined, suggestMore: () => undefined };
+}

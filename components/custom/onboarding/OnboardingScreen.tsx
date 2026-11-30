@@ -1,9 +1,9 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
-import OnboardingWizard from "@/components/custom/onboarding/OnboardingWizard";
+import OnboardingFlow from "@/components/custom/onboarding/OnboardingFlow";
 import { Box } from "@/components/ui/box";
 import { Spinner } from "@/components/ui/spinner";
 import IdentitySwitchFailedScreen from "@/components/custom/auth/IdentitySwitchFailedScreen";
 import { useOnboardingGate } from "@/components/custom/onboarding/useOnboardingGate";
+import { useColors } from "@/lib/theme/tokens";
 
 interface OnboardingScreenProps {
     /**
@@ -37,15 +37,16 @@ interface OnboardingScreenProps {
  * cold-start gate and from deep-link verify).
  *
  * The gate is the LOCAL `onboarding_done` row (onboarding-done.ts), not the
- * server's `onboardingStage`. A reader can finish with zero facts by declining
- * where they live; that account stays done and opens on World (startup-tab.ts).
- * `advanceOnboardingStage` is still written by the wizard, for the record; it
+ * server's `onboardingStage`. An older build let a reader finish with zero facts;
+ * that account stays done and opens on World (startup-tab.ts).
+ * `advanceOnboardingStage` is still written by the flow, for the record; it
  * decides nothing here.
  *
  * Consequence: this gate needs no network at all. It works offline and a dead
  * server session can no longer bounce a user through onboarding.
  */
 const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ userId, sessionUserId, onLoginRedirect, onComplete }) => {
+    const colors = useColors();
     const { showOnboarding, isCheckingOnboarding, wipeFailed, handleRetry, handleOnboardingComplete } =
         useOnboardingGate({ userId, sessionUserId, onLoginRedirect, onComplete });
 
@@ -59,23 +60,16 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ userId, sessionUser
 
     if (isCheckingOnboarding) {
         return (
-            // No opaque fill: the AbstractGradientBackdrop below is the page background.
-            <Box className="flex-1 justify-center items-center">
-                {/* Page background. Must be the FIRST child so it paints behind
-                    everything else on the page. */}
-                <AbstractGradientBackdrop />
-
+            <Box className="flex-1 justify-center items-center" style={{ backgroundColor: colors.base }}>
                 <Spinner size="large" />
             </Box>
         );
     }
 
     if (showOnboarding) {
-        // userId is threaded in so the wizard has an owner WITHOUT a round-trip.
-        // It used to derive one solely from authClient.getSession(), which
-        // yields nothing offline — leaving the persona step with an undefined
-        // userId.
-        return <OnboardingWizard userId={userId} onComplete={handleOnboardingComplete} />;
+        // userId is threaded in so the flow has an owner WITHOUT a round-trip:
+        // authClient.getSession() yields nothing offline.
+        return <OnboardingFlow userId={userId} onComplete={handleOnboardingComplete} />;
     }
 
     return null;

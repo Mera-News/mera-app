@@ -1,0 +1,176 @@
+// The onboarding flow at its seam: the real flow, the real step row and counts on the in-memory
+// database, the server faked at the network edge. The steps themselves are stand-ins here (each has
+// its own test); this file covers what the flow owns: resume, minimums, Back and the finish.
+import React from 'react';
+import { BackHandler } from 'react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+
+import { canAdvance, firstUnmetStep, stillNeeded } from '@/components/custom/onboarding/flow/onboarding-step';
+import OnboardingFlow from '@/components/custom/onboarding/OnboardingFlow';
+import { AccountService } from '@/lib/account-service';
+import { addFact } from '@/lib/database/services/fact-service';
+import { getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { OnboardingStage } from '@/lib/generated/graphql-types';
+import * as notificationService from '@/lib/notification-service';
+import { initI18nEn } from '@/test/helpers';
+
+jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+jest.mock('@/lib/onboarding-data/background', () => ({
+    startOnboardingBackgroundWork: jest.fn(),
+    kickOnboardingFeedSync: jest.fn(),
+    releaseCountryRowAfterSweep: jest.fn(async () => undefined),
+}));
+// Stand-in steps: a button for what each step hands back to the flow.
+jest.mock('@/components/custom/onboarding/steps/MeetMeraStep', () => ({
+    __esModule: true,
+    default: ({ onStart }: { onStart: () => void }) => {
+        const { Pressable: P, Text: T } = jest.requireActual('react-native');
+        return (
+            <P testID="stub-start" onPress={onStart}>
+                <T>start</T>
+            </P>
+        );
+    },
+}));
+jest.mock('@/components/custom/onboarding/steps/NotificationsStep', () => ({
+    __esModule: true,
+    default: ({ onFinish }: { onFinish: (h: number[]) => void }) => {
+        const { Pressable: P, Text: T } = jest.requireActual('react-native');
+        return (
+            <P testID="stub-finish" onPress={() => onFinish([8, 18])}>
+                <T>finish</T>
+            </P>
+        );
+    },
+}));
+
+const ZERO = { country: null, follows: 0, facts: 0, sources: 0 };
+
+type BackListener = Parameters<typeof BackHandler.addEventListener>[1];
+let backHandlers: BackListener[] = [];
+const pressBack = () => act(() => void backHandlers[backHandlers.length - 1]?.({} as never));
+
+beforeAll(initI18nEn);
+beforeEach(() => {
+    backHandlers = [];
+    jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
+        backHandlers.push(handler);
+        return { remove: () => void (backHandlers = backHandlers.filter((h) => h !== handler)) };
+    });
+    jest.spyOn(AccountService, 'advanceOnboardingStage').mockResolvedValue(undefined as never);
+    jest.spyOn(notificationService, 'ensurePushTokenRegistered').mockResolvedValue(undefined as never);
+});
+afterEach(() => jest.restoreAllMocks());
+
+// The app's root layout provides the gesture root the flow's edge swipe needs.
+const open = (onComplete = jest.fn()) =>
+    render(
+        <GestureHandlerRootView>
+            <OnboardingFlow userId="user-1" onComplete={onComplete} />
+        </GestureHandlerRootView>,
+    );
+
+describe('the step rules', () => {
+    it('country needs a country, follow and facts need three, the rest need nothing', () => {
+        expect(canAdvance('country', ZERO)).toBe(false);
+        expect(canAdvance('country', { ...ZERO, country: 'NL' })).toBe(true);
+        expect(stillNeeded('follow', { ...ZERO, follows: 1 })).toBe(2);
+        expect(canAdvance('facts', { ...ZERO, facts: 3 })).toBe(true);
+        expect(canAdvance('sources', ZERO)).toBe(true);
+        expect(canAdvance('notifications', ZERO)).toBe(true);
+    });
+
+    it('with no row: Meet Mera when nothing is saved, else the first unmet minimum, else Sources', () => {
+        expect(firstUnmetStep(ZERO)).toBe('meet');
+        expect(firstUnmetStep({ ...ZERO, facts: 1 })).toBe('country');
+        expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 3, facts: 2 })).toBe('facts');
+        expect(firstUnmetStep({ country: 'NL', follows: 3, facts: 3, sources: 0 })).toBe('sources');
+    });
+});
+
+describe('resume', () => {
+    it('a fresh reader opens on Meet Mera, and the started row is written', async () => {
+        await open();
+        await screen.findByTestId('stub-start');
+        expect(await getSetting('onboarding_done')).toBe('false');
+    });
+
+    it('Let’s start moves to the country step and stores it', async () => {
+        await open();
+        await fireEvent.press(await screen.findByTestId('stub-start'));
+        await screen.findByTestId('onboarding-step-country');
+        await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('country'));
+    });
+
+    it('a stored step reopens that step', async () => {
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await screen.findByTestId('onboarding-step-facts');
+        expect(screen.getByTestId('onboarding-counter').props.children).toBe('0/3');
+    });
+
+    it('a row this build does not know reads as none (a fact saved, no country: the country step)', async () => {
+        await setSetting('onboarding_step', 'chat');
+        await addFact('I work as a nurse');
+        await open();
+        await screen.findByTestId('onboarding-step-country');
+    });
+});
+
+describe('minimums and the top bar', () => {
+    it('Facts: Next stays off until the third fact, then leads to Sources, whose Skip leads on', async () => {
+        await setSetting('onboarding_step', 'facts');
+        await addFact('I work as a nurse');
+        await open();
+        await screen.findByTestId('onboarding-step-facts');
+        expect(screen.getByTestId('onboarding-next').props.accessibilityState).toEqual({ disabled: true });
+        expect(screen.getByTestId('onboarding-next').props.accessibilityHint).toBe('Add 2 more to continue');
+
+        await act(async () => {
+            await addFact('I cycle to work');
+            await addFact('I have two kids');
+        });
+        await waitFor(() => expect(screen.getByTestId('onboarding-counter').props.children).toBe('3/3'));
+        expect(screen.getByTestId('onboarding-next').props.accessibilityState).toEqual({ disabled: false });
+
+        await fireEvent.press(screen.getByTestId('onboarding-next'));
+        await screen.findByTestId('onboarding-step-sources');
+        await fireEvent.press(screen.getByTestId('onboarding-skip'));
+        await screen.findByTestId('stub-finish');
+    });
+});
+
+describe('back', () => {
+    it('goes one step back with answers kept, and does nothing on Meet Mera', async () => {
+        await setSetting('onboarding_step', 'follow');
+        await open();
+        await screen.findByTestId('onboarding-step-follow');
+
+        await fireEvent.press(screen.getByTestId('onboarding-back'));
+        await screen.findByTestId('onboarding-step-country');
+
+        await pressBack();
+        await screen.findByTestId('stub-start');
+        await pressBack();
+        expect(screen.getByTestId('stub-start')).toBeTruthy();
+    });
+});
+
+describe('finish', () => {
+    it('is local first: done row written, step row cleared, then onComplete; hours and stage go in the background', async () => {
+        const sendHours = jest.spyOn(AccountService, 'updateNotificationPreferences').mockResolvedValue(undefined as never);
+        await setSetting('onboarding_step', 'notifications');
+        const onComplete = jest.fn();
+        await open(onComplete);
+        await fireEvent.press(await screen.findByTestId('stub-finish'));
+
+        await waitFor(() => expect(onComplete).toHaveBeenCalledTimes(1));
+        expect(await getSetting('onboarding_done')).toBe('true');
+        expect(await getSetting('onboarding_step')).toBeNull();
+        // Kept in pending_notification_hours first, then sent (UTC) and the row dropped.
+        await waitFor(() => expect(sendHours).toHaveBeenCalledWith('user-1', expect.arrayContaining([expect.any(Number)])));
+        expect(sendHours.mock.calls[0][1]).toHaveLength(2);
+        await waitFor(() => expect(AccountService.advanceOnboardingStage).toHaveBeenCalledWith('user-1', OnboardingStage.Finished));
+    });
+});

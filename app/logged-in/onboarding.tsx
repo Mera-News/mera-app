@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ErrorBoundary from "@/components/custom/ErrorBoundary";
 import { FullScreenErrorFallback } from "@/components/custom/ErrorFallback";
 import OnboardingScreen from "@/components/custom/onboarding/OnboardingScreen";
@@ -10,6 +9,7 @@ import { AppScheduler } from "@/lib/scheduler/AppScheduler";
 import { effectiveSessionUserId, readPendingAuthUserId } from "@/lib/security/identity-gate";
 import { requestRestart } from "@/lib/app-restart";
 import { useAppLanguageStore } from "@/lib/stores/app-language-store";
+import { useColors } from "@/lib/theme/tokens";
 import { Redirect, router } from "expo-router";
 import { I18nManager } from "react-native";
 import { useCallback, useEffect, useState } from "react";
@@ -30,6 +30,7 @@ export default function Onboarding() {
     // AuthScreen read cached_user_id and rendered the
     // sign-in gate over a network blip. Identity is a LOCAL fact.
     const { data: session } = authClient.useSession();
+    const colors = useColors();
     const [userId, setUserId] = useState<string | null>(null);
     const [resolved, setResolved] = useState(false);
 
@@ -98,8 +99,8 @@ export default function Onboarding() {
         router.replace({ pathname: "/login", params: { reauth: "1" } });
     }, []);
 
-    // ALWAYS the Feed (D3), and start the first sync NOW: the wizard asks for
-    // one fact before Next, so the Feed has something to read for. The
+    // ALWAYS the Feed (D3), and start the first sync NOW: onboarding asks for
+    // three facts before Next, so the Feed has something to read for. The
     // startup-tab preference (lib/navigation/startup-tab.ts) is deliberately NOT
     // consulted: it answers "where do I like to start when I open the app", and
     // it is applied on the returning-user path in app/logged-in/index.tsx. This
@@ -120,11 +121,7 @@ export default function Onboarding() {
 
     if (!resolved) {
         return (
-            <Box className="flex-1 justify-center items-center">
-                {/* Page background. Must be the FIRST child so it paints behind
-                    everything else on the page. */}
-                <AbstractGradientBackdrop />
-
+            <Box className="flex-1 justify-center items-center" style={{ backgroundColor: colors.base }}>
                 <Spinner size="large" />
             </Box>
         );
