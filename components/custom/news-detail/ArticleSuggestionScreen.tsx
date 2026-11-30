@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { ArticleFeedbackPrompt } from '@/components/custom/ArticleFeedbackPrompt';
 import { ArticleSuggestionContainer } from '@/components/custom/ArticleSuggestionContainer';
 import FactCheckPanel from '@/components/custom/news-detail/FactCheckPanel';
@@ -112,10 +111,6 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
     if (isLoading) {
         return (
             <Box className="flex-1 items-center justify-center">
-                {/* Page background. Must be the FIRST child so it paints behind
-                    everything else on the page. */}
-                <AbstractGradientBackdrop />
-
                 <Spinner size="large" />
                 {/* S8: a way back while loading (the by-id query can take up
                     to 30s on a slow network before it aborts). */}
@@ -129,10 +124,6 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
         // confirmed not-found branch may delete (see there).
         return (
             <Box className="flex-1 items-center justify-center p-5">
-                {/* Page background. Must be the FIRST child so it paints behind
-                    everything else on the page. */}
-                <AbstractGradientBackdrop />
-
                 <Appear style={{ alignItems: 'center' }} animateOnMount={waited}>
                     <MaterialIcons
                         name="error-outline"
@@ -248,10 +239,6 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
 
     return (
         <Box className="flex-1">
-            {/* Page background. Must be the FIRST child so it paints behind
-                everything else on the page. */}
-            <AbstractGradientBackdrop />
-
             {/* Status bar scrim in `overHero` mode (T-1): only a soft top-down
                 fade inside the status-bar height, so the white clock and
                 battery glyphs stay readable over a light photo. No dark band

@@ -147,8 +147,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // Reduce Motion, or the app's own "Static background", which already defaults
   // ON below 6 GB of RAM. Either one means an arriving card simply appears:
   // instant, no stagger, nothing to wait through. Same pair the processing
-  // area and the tutorial heroes read, and the same one-liner
-  // `AbstractGradientBackdrop` established.
+  // area and the tutorial heroes read.
   const arrivalMotion = useMotionAllowed();
 
   // The tab's collapsing header (TabPages): this list drives it while active.

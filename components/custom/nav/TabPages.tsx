@@ -18,7 +18,6 @@
 //  - One collapsing header for all pages, as the Dashboard had: a page change
 //    reveals it and resets its scroll origin (pages keep their own offsets).
 
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { hapticSelection } from '@/lib/haptics';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
 import { useIsFocused, useNavigation, useRoute } from 'expo-router';
@@ -39,7 +38,6 @@ import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import ArrangeOverlay from './ArrangeOverlay';
-import HeaderGlass from './HeaderGlass';
 import {
   clearHeaderBottom,
   clearSurface,
@@ -289,9 +287,6 @@ const TabPages: React.FC<TabPagesProps> = ({
 
   return (
     <View ref={rootRef} onLayout={measureRoot} style={styles.fill} testID={testID}>
-      {/* The page background: FIRST, so it paints behind everything. */}
-      <AbstractGradientBackdrop />
-
       <View style={styles.fill}>
       <PagePager
           index={index}
@@ -306,7 +301,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         />
       </View>
 
-      {/* Feed and Explore: a frosted header (HeaderGlass), status bar
+      {/* Feed and Explore: an opaque page-colour header, status bar
           included, so content scrolling under it never makes it unreadable.
           Library and You: TRANSPARENT (owner), content runs up under the
           clock. Either way it slides away with the header. */}
@@ -319,7 +314,9 @@ const TabPages: React.FC<TabPagesProps> = ({
         pointerEvents="box-none"
         style={[styles.header, headerStyle]}
       >
-        {tab === 'feed' || tab === 'world' ? <HeaderGlass /> : null}
+        {tab === 'feed' || tab === 'world' ? (
+          <View pointerEvents="none" style={StyleSheet.absoluteFill} className="bg-page" testID="tab-header-glass" />
+        ) : null}
         {/* Symmetric sides, so a segmented track centres on the SCREEN. */}
         <View
           pointerEvents="box-none"

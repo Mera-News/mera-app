@@ -19,9 +19,8 @@ export const FullScreenErrorFallback: React.FC<ErrorFallbackProps> = ({
   const { t } = useTranslation();
   const c = useColors();
   return (
-    // No opaque fill. This renders INSIDE the route that failed, so it inherits
-    // whatever page background that route mounts (the AbstractGradientBackdrop
-    // on every screen that has one). `bg-page` here punched a hole through it.
+    // No fill of its own: this renders INSIDE the route that failed, on the
+    // page colour its stack paints.
     <View className="flex-1 items-center justify-center px-6">
       <MaterialIcons name="error-outline" size={64} color={c.negative} />
       <Text className="text-ink text-xl font-semibold mt-6 text-center">

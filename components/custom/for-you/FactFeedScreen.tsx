@@ -1,8 +1,6 @@
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { ArticleSuggestionCard } from '@/components/custom/cards/ArticleSuggestionCard';
 import { useFeedbackSheet, type VerdictStoreAdapter } from '@/components/custom/feed/use-feedback-sheet';
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
-import { GlassHeaderAndroidBackdrop, GlassPlate, useGlassHeader } from '@/components/custom/GlassSurface';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
 import NextSectionFooter from '@/components/custom/for-you/NextSectionFooter';
 import { openSectionedFeed } from '@/components/custom/feed/feed-view-prefs';
@@ -83,8 +81,6 @@ interface FactFeedScreenProps {
 const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arrivedFromNext = false }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  // The header's scrim and tint for the current theme (GlassSurface).
-  const glassHeader = useGlassHeader();
   const colors = useColors();
   const suggestions = useForYouSuggestions();
   const openedIds = useOpenedStoriesStore((s) => s.ids);
@@ -172,11 +168,9 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
   const isLastSection = thisRow !== null && nextFact === null;
 
   // `router.replace`, not `push`: hopping from fact to fact via this footer
-  // must not build a back-stack five deep. Both the visit-tracking effect
-  // (above) and the seeded palette (`AbstractGradientBackdrop seed={factId}`
-  // below) are keyed on `factId`, so a replace re-runs them for free — no
-  // special-case needed for "arrived via the footer" vs. "arrived from
-  // Interests".
+  // must not build a back-stack five deep. The visit-tracking effect (above)
+  // is keyed on `factId`, so a replace re-runs it for free: no special case
+  // for "arrived via the footer" vs. "arrived from Interests".
   const goToNextFact = useCallback(() => {
     if (!nextFact || !nextFactTitle) return;
     router.replace({
@@ -329,49 +323,18 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
   );
 
   return (
-    // No `bg-black`: the AbstractGradientBackdrop below is the page background.
+    // No fill of its own: the stack paints the page colour.
     <Box className="flex-1">
-      {/* Page background. Must be the FIRST child so it paints behind
-          everything else on the page, exactly as the tab screens mount it.
-          Seeded with the SECTION id, so every fact list draws its own stable
-          palette walk instead of all of them sharing one look. */}
-      <AbstractGradientBackdrop seed={factId} />
-
-      {/* Everything above the backdrop crossfades in after a "Next" hop. */}
+      {/* The page crossfades in after a "Next" hop. */}
       <Animated.View style={{ flex: 1 }} entering={entering}>
 
-      {/* Header material. This wrapper is deliberately UNPADDED (all padding
-          lives on the HStack below) because `GlassPlate` is an absolute fill
-          resolved against the CONTENT box — see GlassSurface.
-
-          The scrim is painted in BOTH branches, not just under glass: unlike
-          the tab screens' headers this one sits in normal flow with nothing
-          scrolling underneath it, so it has no reason to be opaque, and a flat
-          black band here would punch a hole in the very gradient this screen
-          is supposed to show. Translucent dark keeps the small
-          `text-ink-2` prefix readable over a bright blob while the
-          field still reads as continuous top-to-bottom.
-
-          No border here: the HStack below already owns the divider, and a
-          second hairline on this wrapper would both double the line and add a
-          pixel of height. */}
+      {/* In normal flow with nothing scrolling under it, so no fill: the
+          HStack below owns the divider. */}
       <Box
         testID="fact-feed-header"
-        style={{ backgroundColor: glassHeader.scrim }}
         // In normal flow at the top of the screen: its height IS its bottom.
         onLayout={(e) => setHeaderBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
       >
-        {/* Android-only opaque-ish gradient — must render BEFORE GlassPlate
-            so the tint below still lifts it to a readable surface tone (see
-            GlassSurface.tsx's GlassHeaderAndroidBackdrop doc comment). No-op
-            on iOS. Applied here for the same lockstep reason as the other
-            four header paint sites, even though this header sits in normal
-            flow with nothing scrolling under it — see the doc comment above
-            this Box for why that made translucency fine before; verify on
-            device that the extra opacity doesn't read as a dark band over
-            the seeded backdrop below it. */}
-        <GlassHeaderAndroidBackdrop />
-        <GlassPlate tint={glassHeader.tint} />
         <HStack
           className="items-center px-4 pb-3 border-b border-line"
           style={{ paddingTop: insets.top + 12 }}

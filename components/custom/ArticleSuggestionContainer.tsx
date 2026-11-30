@@ -316,9 +316,7 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
                     EXTEND extrapolation on translateY, so while scrolling there
                     is a window where the header's semi-transparent image sits
                     right behind this row. Both treatments read as a band pasted
-                    across the page now that the root is the
-                    AbstractGradientBackdrop rather than a flat fill, so the fill
-                    is gone entirely and the row sits directly on the page like
+                    across the page, so the fill is gone entirely and the row sits directly on the page like
                     the no-image branch below. The parallax overlap is accepted:
                     it is brief, partial, and less objectionable than a permanent
                     slab. Reworking the parallax math is the real fix if it ever

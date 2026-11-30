@@ -33,13 +33,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
  *
  * ── AND NO DECORATION ───────────────────────────────────────────────────────
  *
- * Flat black, no `AbstractGradientBackdrop` and no `MeraLogo`. Both pull
- * react-native-reanimated and react-native-svg, and the backdrop additionally
- * reads `useDisplayPrefsStore` — a Zustand read on the one screen whose whole
- * contract is that it reads no store. This screen renders precisely when the
- * local database has just failed, which is the worst possible moment to be
- * mounting an animation stack. Every import here is load-bearing; adding one
- * back is a regression, not a polish.
+ * Flat black, no page backdrop and no `MeraLogo`: the logo pulls
+ * react-native-reanimated and react-native-svg, and this screen reads no store.
+ * It renders precisely when the local database has just failed, which is the
+ * worst possible moment to be mounting an animation stack. Every import here is
+ * load-bearing; adding one back is a regression, not a polish.
  */
 
 /**

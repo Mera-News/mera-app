@@ -138,8 +138,8 @@ const HeadlineDepthScreen: React.FC<HeadlineDepthScreenProps> = ({ onBack }) => 
         scope.isGlobal ? '🌍' : flagForAlpha2(scope.countryCode);
 
     return (
-        // No opaque fill: the route mounts AbstractGradientBackdrop OUTSIDE
-        // its SafeAreaView, so the page background spans the safe areas.
+        // No fill of its own: the stack paints the page colour, safe areas
+        // included.
         <Box testID="headline-depth-screen" className="flex-1">
             <DrillDownHeader
                 title={t('headlineDepth.title')}
