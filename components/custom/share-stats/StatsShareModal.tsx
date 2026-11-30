@@ -3,7 +3,7 @@
 // bar, about 3% in from each screen edge. Its own RN Modal (not ui/modal,
 // whose content wrapper is full width and padded, so the card sat inside a
 // bigger invisible box and scrim taps only landed at the edges): a scrim
-// that closes on any tap outside the card, the modals' ModalMaterial inside.
+// that closes on any tap outside the card, on the modals' modalBase fill.
 // Each image shows the WHOLE 9:16 frame exactly as exported (reserves
 // included), as large as the box allows, centred; dots under it when there
 // are several (tap to jump, they follow the swipe); then ONE row with
@@ -20,7 +20,6 @@ import { CARD_PALETTES, CardPaletteContext } from '@/components/custom/share-sta
 import { hostSizeForScale } from '@/components/custom/share-stats/card-shell';
 import { StatImage } from '@/components/custom/share-stats/stat-image';
 import { useMeraCorner } from '@/components/custom/mera-button/corner';
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { Pressable } from '@/components/ui/pressable';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Text } from '@/components/ui/text';
@@ -169,12 +168,11 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
             <View
                 style={[
                     styles.card,
-                    { top: box.top, bottom: box.bottom, left: inset, right: inset, borderColor: c.line },
+                    { top: box.top, bottom: box.bottom, left: inset, right: inset, borderColor: c.line, backgroundColor: c.modalBase },
                 ]}
                 accessibilityViewIsModal
                 testID="stats-share-modal"
             >
-                <ModalMaterial />
                 <View style={{ flex: 1, padding: PAD }}>
                 {/* The off-screen capture host, at the export size, positioned
                     away and laid out (unmounted or display:none captures blank). */}

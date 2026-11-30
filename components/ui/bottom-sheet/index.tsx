@@ -14,7 +14,6 @@ import Animated, {
 import { initialWindowMetrics, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { hapticLight } from '@/lib/haptics';
 import { EASE, MOTION, SPRING } from '@/lib/motion';
 import { useMotionAllowed } from '@/lib/motion-gate';
@@ -75,7 +74,7 @@ const PRESENT_FALLBACK_MS = 150;
 
 /**
  * The ONE bottom sheet (FinalMotion "Sheets"): an RN Modal over the tab bar,
- * the scrim, the flat ModalMaterial surface (no grab handle). Rises 320 ms
+ * the scrim, the flat modalBase surface (no grab handle). Rises 320 ms
  * ease-out, leaves 220 ms; drag down to dismiss; Reduce Motion and Lite fade in place.
  *
  * The rise waits until the sheet can be SEEN (the Modal presented AND the sheet
@@ -252,9 +251,8 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
                     >
                         <View
                             testID={testID ? `${testID}-surface` : undefined}
-                            style={[styles.sheetClip, fullHeight && styles.grow, { borderTopColor: colors.line }]}
+                            style={[styles.sheetClip, fullHeight && styles.grow, { borderTopColor: colors.line, backgroundColor: colors.modalBase }]}
                         >
-                            <ModalMaterial />
                             <View
                                 testID={testID ? `${testID}-content` : undefined}
                                 style={[

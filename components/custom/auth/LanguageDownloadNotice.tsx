@@ -9,7 +9,6 @@ import { Platform, StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import DownloadPressIllustration from '@/components/custom/auth/DownloadPressIllustration';
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { appearExiting, useAppearEntering } from '@/components/ui/appear/presets';
 import i18n from '@/lib/i18n';
 import { COLORS } from '@/lib/theme/tokens';
@@ -40,13 +39,12 @@ export default function LanguageDownloadNotice({ code, top }: { readonly code: s
             entering={entering}
             exiting={appearExiting}
             accessibilityLiveRegion="polite"
-            // The LIGHT modal material with dark ink in BOTH themes: iOS's
+            // The LIGHT modal fill with dark ink in BOTH themes: iOS's
             // download sheet dims everything behind it, and this card has to
             // read through that. A hairline edge keeps it apart from a light page.
             style={[styles.message, { top }]}
             testID="auth-language-message-getting"
         >
-            <ModalMaterial scheme="light" />
             {ios ? <DownloadPressIllustration /> : null}
             <View style={styles.messageText}>
                 <Text style={[styles.messageTitle, { color: NOTICE_INK, writingDirection: dir }]}>{title}</Text>
@@ -83,6 +81,7 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: COLORS.light.line,
+        backgroundColor: COLORS.light.modalBase,
         overflow: 'hidden',
     },
     messageText: { flex: 1, gap: 6 },

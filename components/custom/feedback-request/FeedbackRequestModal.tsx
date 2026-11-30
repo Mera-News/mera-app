@@ -42,7 +42,6 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MeraLogo from '@/components/custom/MeraLogo';
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Button, ButtonSpinner, ButtonText } from '@/components/ui/button';
 import { Input, InputField } from '@/components/ui/input';
@@ -110,7 +109,6 @@ const FeedbackRequestCard: React.FC<FeedbackRequestModalProps> = ({ id, onClose 
                 importantForAccessibility="no"
             />
             <View testID="feedback-request-card" accessibilityViewIsModal style={styles.card}>
-                <ModalMaterial />
                 <View style={styles.header}>
                     <View style={styles.headerTitle}>
                         <MeraLogo size={30} />
@@ -251,6 +249,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         borderRadius: 16,
         borderWidth: 1,
         borderColor: c.line,
+        backgroundColor: c.modalBase,
         overflow: 'hidden',
     },
     header: {

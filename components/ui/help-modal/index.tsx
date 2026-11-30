@@ -22,7 +22,6 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Text } from '@/components/ui/text';
 import { EASE, MOTION } from '@/lib/motion';
@@ -152,11 +151,10 @@ export function HelpModal({ open, onClose, onClosed, title, children, testID }: 
                     onLayout={onCardLayout}
                     style={[
                         styles.card,
-                        { width: cardWidth, maxHeight: H * MAX_HEIGHT_FRACTION, borderColor: colors.line },
+                        { width: cardWidth, maxHeight: H * MAX_HEIGHT_FRACTION, borderColor: colors.line, backgroundColor: colors.modalBase },
                         cardStyle,
                     ]}
                 >
-                    <ModalMaterial />
                     <View style={styles.header}>
                         <Text ref={titleRef} accessibilityRole="header" style={[styles.title, { color: colors.ink }]}>
                             {title}

@@ -4,7 +4,6 @@ import React from 'react';
 import { View, Pressable, ScrollView, ViewStyle } from 'react-native';
 // See the note in components/ui/modal/index.tsx on reaching into
 // components/custom for the app's shared material.
-import { GLASS_EDGE, TranslucentPlate } from '@/components/custom/GlassSurface';
 import { useColors } from '@/lib/theme/tokens';
 import {
   Motion,
@@ -130,7 +129,7 @@ const popoverContentStyle = tva({
 
 // A plain constant, not `tva` — see the note in modal/index.tsx: a variantless
 // `tva` style called with no argument throws at render.
-const POPOVER_SURFACE_CLASS = `rounded-2xl overflow-hidden ${GLASS_EDGE}`;
+const POPOVER_SURFACE_CLASS = 'rounded-2xl overflow-hidden border border-line';
 
 const popoverInnerStyle = tva({
   base: '',
@@ -239,8 +238,7 @@ const PopoverContent = React.forwardRef<
       })}
       pointerEvents="auto"
     >
-      <View className={POPOVER_SURFACE_CLASS} style={{ backgroundColor: c.chrome }}>
-        <TranslucentPlate />
+      <View className={POPOVER_SURFACE_CLASS} style={{ backgroundColor: c.surface }}>
         <View
           className={popoverInnerStyle({
             parentVariants: { size: parentSize },

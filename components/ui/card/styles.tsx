@@ -14,11 +14,7 @@ export const cardStyle = tva({
       lg: 'p-6 rounded-2xl',
     },
     variant: {
-      // No plate here, and that is on purpose: `cardStyle` is a padded box, and
-      // the plate needs an unpadded parent (see modal/index.tsx). A card that
-      // wants the material composes `GlassPanel`, which already does it
-      // correctly — `components/custom/cards/GlassPanel.tsx`. These two keep
-      // their opaque fills so a Card with no plate is still a defined surface.
+      // Flat fills: `elevated` is the surface, `outline` a line edge.
       elevated: 'bg-surface',
       outline: 'border border-line',
       ghost: 'rounded-none',

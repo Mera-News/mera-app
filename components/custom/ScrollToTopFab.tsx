@@ -1,4 +1,3 @@
-import { GlassPlate } from '@/components/custom/GlassSurface';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
@@ -48,21 +47,15 @@ const ScrollToTopFab: React.FC<ScrollToTopFabProps> = ({
             onPress={onPress}
             style={[styles.fab, { bottom: 20 + (bottomInset ?? insets.bottom + extraBottomOffset) }]}
         >
-            {/* Radius goes on the plate's own style rather than clipping the
+            {/* The fill carries the radius itself rather than clipping the
                 Pressable: RN drops a view's shadow the moment that same view sets
-                `overflow: hidden`, and the FAB's shadow is what lifts it off the
-                feed.
-
-                The dark base is the button's real surface. With the glass plate
-                as the only surface, a settled screen could show a bare arrow
-                over the text behind it (seen on device): the plate can paint
-                nothing. The glass on top only tints the base. */}
+                `overflow: hidden`, and the shadow is what lifts the FAB off the
+                feed. */}
             <View
                 testID="feed-scroll-top-fab-base"
                 pointerEvents="none"
-                style={[StyleSheet.absoluteFill, styles.base, { backgroundColor: c.chrome }]}
+                style={[StyleSheet.absoluteFill, styles.base, { backgroundColor: c.surface }]}
             />
-            <GlassPlate style={{ borderRadius: FAB_RADIUS }} />
             <MaterialIcons name="keyboard-arrow-up" size={28} color={c.ink} />
         </AnimatedPressable>
     );

@@ -12,12 +12,6 @@ import {
 import { cssInterop } from 'nativewind';
 import React from 'react';
 import { Pressable, ScrollView, View, ViewStyle } from 'react-native';
-// Reaches UP into components/custom for the app's material. Deliberate: the
-// translucent fill and the hairline edge have exactly one definition, and the
-// alternative, copying the rgba into every primitive, drifts.
-// No cycle: GlassSurface imports only components/ui/box.
-import { GLASS_EDGE } from '@/components/custom/GlassSurface';
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { MOTION } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 import { useMotionAllowed } from '@/lib/motion-gate';
@@ -72,18 +66,15 @@ const modalBackdropStyle = tva({
 /**
  * ## The material (Modals board)
  *
- * Every sheet and dialog wears `ModalMaterial`: the flat base fill, with a line
- * border and no shadow. Opaque because nothing behind a modal may read through
+ * Every sheet and dialog is the flat `modalBase` fill (the page colour), with
+ * a line border and no shadow. Opaque because nothing behind a modal may read through
  * its copy. The dim behind is the theme's scrim (the backdrop below).
  *
  * ## The three-layer split, which is load-bearing
  *
  * 1. `UIModal.Content` owns the width and must NOT clip. It carries the
  *    radius anyway.
- * 2. An inner UNPADDED box owns the radius, the clip and the edge. Unpadded is
- *    not a style preference: Yoga resolves an absolute child's insets against
- *    the parent's CONTENT box, so an absolute-fill material on a padded view
- *    leaves an unpainted frame (see `GlassSurface.tsx`).
+ * 2. An inner box owns the radius, the clip, the edge and the fill.
  * 3. The padding lives on the box that wraps `children`.
  */
 const modalContentStyle = tva({
@@ -103,8 +94,8 @@ const modalContentStyle = tva({
 // invoked with no argument throws "Cannot read property 'parentVariants' of
 // undefined" — a render error no test here can see, because nothing renders a
 // ModalContent in jest.
-/** Layer 2: the clipping, radius-owning, UNPADDED host for the material. */
-const MODAL_SURFACE_CLASS = `rounded-2xl overflow-hidden ${GLASS_EDGE}`;
+/** Layer 2: the clipping, radius-owning box with the edge and the fill. */
+const MODAL_SURFACE_CLASS = 'rounded-2xl overflow-hidden border border-line bg-page';
 /** Layer 3: the padding gluestack had on Content. */
 const MODAL_INNER_CLASS = 'p-6';
 
@@ -240,7 +231,6 @@ const ModalContent = React.forwardRef<
     >
       {/* Three layers, and the order matters — see modalContentStyle. */}
       <View className={MODAL_SURFACE_CLASS}>
-        <ModalMaterial />
         <View className={MODAL_INNER_CLASS}>{children}</View>
       </View>
     </UIModal.Content>

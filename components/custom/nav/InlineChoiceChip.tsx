@@ -12,11 +12,10 @@
 //    too. It is NOT gluestack's Menu: its PopoverContent hard-codes
 //    `accessible`, so VoiceOver would read every option as one element.
 //  - Placed from the chip's measured window position; the panel wears the
-//    modals' and sheets' own material (`ChoiceMenuPanel`: ModalMaterial in a
+//    modals' and sheets' own fill (`ChoiceMenuPanel`: the modalBase fill in a
 //    clipped, edged container), opaque, so it reads over any content.
 //  - Opens with a 150ms fade from 96% scale; Reduce Motion or Lite: fade only.
 
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { useRestartHold } from '@/lib/app-restart';
@@ -104,14 +103,13 @@ export interface InlineChoiceChipProps<T extends string | number> {
   readonly onOpenChange?: (open: boolean) => void;
 }
 
-/** A floating menu's surface: the same material as every modal and bottom
- *  sheet (ModalMaterial in a clipped container with the theme's edge). The
+/** A floating menu's surface: the same fill as every modal and bottom
+ *  sheet (modalBase in a clipped container with the theme's edge). The
  *  caller positions it and gives it its shadow. */
 function ChoiceMenuPanel({ children }: { readonly children: React.ReactNode }) {
   const colors = useColors();
   return (
-    <View style={[styles.clip, { borderColor: colors.line }]}>
-      <ModalMaterial />
+    <View style={[styles.clip, { borderColor: colors.line, backgroundColor: colors.modalBase }]}>
       {children}
     </View>
   );
