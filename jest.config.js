@@ -25,7 +25,7 @@ const MSW_ALLOW =
 // every suite that renders a card.
 //
 // `@gluestack-ui/*` ships untranspiled ESM. It only started mattering when
-// the shared glass primitive (components/custom/GlassSurface.tsx) pulled
+// a shared primitive pulled
 // `@/components/ui/box` into test graphs that had never imported a
 // gluestack component before — without it those suites die on
 // `SyntaxError: Unexpected token 'export'` from @gluestack-ui/utils.

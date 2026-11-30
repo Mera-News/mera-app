@@ -469,16 +469,17 @@ const StatsPage: React.FC<Props> = ({ active, scrollHandler, headerHeight, listE
                             accessibilityState={{ disabled: picked.length === 0 }}
                             accessibilityLabel={t('shareStats.preview.title')}
                             testID="stats-preview"
-                            style={[styles.pill, { backgroundColor: c.accent, opacity: picked.length === 0 ? 0.45 : 1 }]}
+                            // Disabled is a neutral grey button (owner), never a dimmed ink one.
+                            style={[styles.pill, picked.length === 0 ? { backgroundColor: c.surface, borderWidth: 1, borderColor: c.line } : { backgroundColor: c.accent }]}
                         >
                             {/* Preview keeps its glyph only where its label leaves room
                                 beside the round Cancel (measured, below). */}
-                            {previewGlyphFits ? <MaterialIcons name="visibility" size={17} color={c.onAccent} /> : null}
+                            {previewGlyphFits ? <MaterialIcons name="visibility" size={17} color={picked.length === 0 ? c.ink3 : c.onAccent} /> : null}
                             <Text
                                 numberOfLines={1}
                                 ellipsizeMode="tail"
                                 scaleTier="chrome"
-                                style={{ flexShrink: 1, color: c.onAccent, fontSize: 14, lineHeight: 19, fontWeight: '700' }}
+                                style={{ flexShrink: 1, color: picked.length === 0 ? c.ink3 : c.onAccent, fontSize: 14, lineHeight: 19, fontWeight: '700' }}
                             >
                                 {t('shareStats.preview.title')}
                             </Text>

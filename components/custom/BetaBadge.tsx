@@ -1,7 +1,7 @@
-import { Box } from '@/components/ui/box';
 import { Text } from '@/components/ui/text';
 import { tint, useColors } from '@/lib/theme/tokens';
 import React from 'react';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -12,8 +12,8 @@ import { useTranslation } from 'react-i18next';
  * hardcoded Latin "BETA" would be wrong in scripts like ja/zh/ru/ar/ko/th/hi.
  *
  * Two forms:
- *  - `pill` (default): a small pill beside a title. `tone="negative"` draws it
- *    red, the on-device colour (D30).
+ *  - `pill` (default): a small neutral pill beside a title. `tone="negative"`
+ *    draws it in the negative status colour, the on-device colour (D30).
  *  - `subtext`: a small red "Beta" line under a title, for everything that runs
  *    on this phone. Always red.
  *
@@ -51,7 +51,7 @@ const BetaBadge: React.FC<{
         // `negative` is a plain CSS variable in the Tailwind theme, so opacity
         // modifiers (`border-negative/40`) would not apply: tint it here.
         return (
-            <Box
+            <View
                 testID={testID ?? 'beta-badge'}
                 className="shrink-0 rounded-full border px-2 py-0.5"
                 style={{ borderColor: tint(colors.negative, 0.4), backgroundColor: tint(colors.negative, 0.1) }}
@@ -59,23 +59,20 @@ const BetaBadge: React.FC<{
                 <Text size="2xs" scaleTier="chrome" className="font-semibold uppercase" style={{ color: colors.negative }}>
                     {t('common.beta')}
                 </Text>
-            </Box>
+            </View>
         );
     }
 
     return (
-        <Box
+        <View
             testID={testID ?? 'beta-badge'}
-            className="shrink-0 rounded-full border border-primary-400/40 bg-primary-500/10 px-2 py-0.5"
+            className="shrink-0 rounded-full border px-2 py-0.5"
+            style={{ borderColor: colors.line, backgroundColor: colors.surface }}
         >
-            <Text
-                size="2xs"
-                scaleTier="chrome"
-                className="font-semibold uppercase text-primary-400"
-            >
+            <Text size="2xs" scaleTier="chrome" className="font-semibold uppercase" style={{ color: colors.ink2 }}>
                 {t('common.beta')}
             </Text>
-        </Box>
+        </View>
     );
 };
 

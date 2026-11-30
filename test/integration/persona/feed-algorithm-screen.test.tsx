@@ -26,7 +26,6 @@ jest.mock('react-native-reanimated', () => {
     withTiming: (v: unknown) => v,
   };
 });
-jest.mock('@/components/custom/AbstractGradientBackdrop', () => () => null);
 
 beforeAll(initI18nEn);
 beforeEach(() => resetFeedViewPrefs());

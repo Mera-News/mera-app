@@ -21,7 +21,6 @@ jest.mock('@/components/ui/gluestack-ui-provider', () => ({
 }));
 
 jest.mock('@/components/custom/auth/LaunchLogo', () => ({ __esModule: true, default: () => null }));
-jest.mock('@/components/custom/AbstractGradientBackdrop', () => ({ __esModule: true, default: () => null }));
 
 const mockIsSupported = jest.fn();
 jest.mock('@/modules/mera-device-attest', () => ({

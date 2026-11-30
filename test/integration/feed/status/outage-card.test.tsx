@@ -34,10 +34,6 @@ jest.mock('react-native-reanimated', () => {
   };
 });
 jest.mock('@/components/custom/MeraLogo', () => () => null);
-jest.mock('@/components/custom/GlassSurface', () => {
-  const { View } = require('react-native');
-  return { GlassPanel: ({ children, testID }: { children: React.ReactNode; testID?: string }) => <View testID={testID}>{children}</View> };
-});
 jest.mock('@/components/ui/shimmer', () => {
   const { Text } = require('react-native');
   return { ShimmerText: ({ children }: { children: React.ReactNode }) => <Text>{children}</Text> };
