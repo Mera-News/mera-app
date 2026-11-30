@@ -134,7 +134,7 @@ export default function RequestUnblockModal({
                 />
               </Input>
               {errorMessage && (
-                <Text className="text-red-400 text-sm">{errorMessage}</Text>
+                <Text className="text-negative text-sm">{errorMessage}</Text>
               )}
             </VStack>
           )}
