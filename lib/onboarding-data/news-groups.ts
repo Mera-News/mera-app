@@ -10,8 +10,12 @@ import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 export const GROUP_CARD_CAP = 5;
 /** After this long on screen with no note, the shimmer stops and the headline shows alone. */
 export const WHY_TIMEOUT_MS = 20_000;
-/** A follow or fact group with no rows says "nothing yet" after this long (the mark stops). */
-export const NOTHING_YET_MS = 30_000;
+/**
+ * A follow or fact group with no rows keeps looking until a feed sync that started after its answer was
+ * ready has finished (that sync asked the server and found nothing), and at most this long after the
+ * answer, then says "nothing yet". A fixed 30 s once fired before the first sync had even finished.
+ */
+export const NOTHING_YET_MAX_MS = 120_000;
 /** A fact's news is the feed's own window. */
 const FACT_WINDOW_MS = 48 * 60 * 60 * 1000;
 /** Mirrors `REASON_RELEVANCE_THRESHOLD`: under it a read row is discarded and gets no note. */
@@ -56,13 +60,16 @@ export type NewsGroupInput = {
     /** Null until the country step is answered. */
     country: (HeadlinePage & { createdAt: number; subject?: string }) | null;
     suggestions: readonly ForYouSuggestion[];
-    facts: readonly { id: string; statement: string; createdAt: number }[];
+    /** `topicsReadyAt`: when the fact's topics landed (what a sync searches with); null while they are being made. */
+    facts: readonly { id: string; statement: string; createdAt: number; topicsReadyAt: number | null }[];
     /** Active followed stories; `topicId` null for a legacy story that has only member ids. */
     stories: readonly { id: string; label: string; topicId: string | null; memberIds: readonly string[]; createdAt: number }[];
     /** The picked publications; each gets its own group. */
     preferredSources: readonly PreferredSource[];
     now: number;
     shown: ShownLedger;
+    /** When the newest feed sync seen to finish had STARTED; null until one finishes. */
+    syncedFrom: number | null;
 };
 
 const isTerminal = (s: ForYouSuggestion) => s.status === 'excluded' || s.status === 'already_read';
@@ -74,9 +81,16 @@ const isDiscarded = (s: ForYouSuggestion) =>
     s.status === 'reason_skipped' || (s.status === 'complete' && s.relevance < GATE && !hasNote(s));
 /** Read and kept. A kept row with no note (Skip reasons on) has nothing more coming. */
 const isKept = (s: ForYouSuggestion) => s.status === 'complete' && !isDiscarded(s);
-/** No rows yet: still looking for a while after the answer, then "nothing yet". */
-const noRowsStatus = (createdAt: number, now: number): OnboardingGroupStatus =>
-    now - createdAt < NOTHING_YET_MS ? 'loading' : 'empty';
+/** No rows yet: looking until a sync that started once the answer was ready has finished, or the cap passes. */
+const noRowsStatus = (
+    readyAt: number | null,
+    createdAt: number,
+    syncedFrom: number | null,
+    now: number,
+): OnboardingGroupStatus => {
+    const searched = readyAt !== null && syncedFrom !== null && syncedFrom >= readyAt;
+    return searched || now - createdAt >= NOTHING_YET_MAX_MS ? 'empty' : 'loading';
+};
 
 function headlineGroup(
     key: 'world' | 'country',
@@ -93,6 +107,7 @@ function followGroup(
     story: NewsGroupInput['stories'][number],
     rows: readonly ForYouSuggestion[],
     now: number,
+    syncedFrom: number | null,
 ): OnboardingNewsGroup {
     const members = new Set(story.memberIds);
     const cards = rows
@@ -108,7 +123,8 @@ function followGroup(
         kind: 'follow',
         storyId: story.id,
         subject: story.label,
-        status: cards.length ? 'ready' : noRowsStatus(story.createdAt, now),
+        // A follow's topic exists the moment it is saved.
+        status: cards.length ? 'ready' : noRowsStatus(story.createdAt, story.createdAt, syncedFrom, now),
         cards,
         createdAt: story.createdAt,
     };
@@ -126,6 +142,7 @@ function factGroup(
     rows: readonly ForYouSuggestion[],
     shown: Readonly<Record<string, number>>,
     now: number,
+    syncedFrom: number | null,
 ): OnboardingNewsGroup {
     const key = `fact:${fact.id}`;
     const mine = rows.filter(
@@ -148,7 +165,11 @@ function factGroup(
     });
     const cards = [...live.map((s) => toCard(s)), ...leaving.map((s) => toCard(s, true))];
     // Rows that were all discarded: nothing for this fact. No rows at all: topics and the sync may still be coming.
-    const status = live.length ? 'ready' : mine.length ? 'empty' : noRowsStatus(fact.createdAt, now);
+    const status = live.length
+        ? 'ready'
+        : mine.length
+          ? 'empty'
+          : noRowsStatus(fact.topicsReadyAt, fact.createdAt, syncedFrom, now);
     return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
 }
 
@@ -174,8 +195,10 @@ function sourceGroup(source: PreferredSource, rows: readonly ForYouSuggestion[])
 
 export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNewsGroup[] {
     const groups: OnboardingNewsGroup[] = [
-        ...input.stories.map((s) => followGroup(s, input.suggestions, input.now)),
-        ...input.facts.map((f) => factGroup(f, input.suggestions, input.shown[`fact:${f.id}`] ?? {}, input.now)),
+        ...input.stories.map((s) => followGroup(s, input.suggestions, input.now, input.syncedFrom)),
+        ...input.facts.map((f) =>
+            factGroup(f, input.suggestions, input.shown[`fact:${f.id}`] ?? {}, input.now, input.syncedFrom),
+        ),
         ...input.preferredSources.map((p) => sourceGroup(p, input.suggestions)),
     ];
     if (input.country) groups.push(headlineGroup('country', input.country, input.country.createdAt, input.country.subject));

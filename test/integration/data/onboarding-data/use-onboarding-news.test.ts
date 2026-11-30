@@ -5,11 +5,12 @@ import { act, renderHook, waitFor } from '@testing-library/react-native';
 
 import { __resetWorldTopicsSupport } from '@/lib/article-service';
 import { addFact } from '@/lib/database/services/fact-service';
-import { saveOnboardingCountry } from '@/lib/onboarding-data/answers';
+import { followOnboardingStory, saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { __resetOnboardingBackgroundForTests } from '@/lib/onboarding-data/background';
 import { WHY_TIMEOUT_MS } from '@/lib/onboarding-data/news-groups';
 import { useOnboardingNews } from '@/lib/onboarding-data/use-onboarding-news';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
@@ -106,4 +107,24 @@ it('a card Mera discards after it was shown stays, leaving, until the next answe
     const second = await addFact('Plays chess');
     await waitFor(() => expect(result.current.groups[0].key).toBe(`fact:${second.id}`));
     await waitFor(() => expect(firstGroup()?.cards).toEqual([]));
+});
+
+it('a follow with no news keeps looking until a sync that started after it has finished', async () => {
+    useSchedulerStore.setState({ taskStartedAt: {}, taskLastRun: {} });
+    const { result } = await renderHook(() => useOnboardingNews());
+    await act(async () => {
+        await followOnboardingStory({ label: 'Dutch election', searchText: 'Dutch election' });
+    });
+    const follow = () => result.current.groups.find((g) => g.kind === 'follow');
+    await waitFor(() => expect(follow()?.status).toBe('loading'));
+
+    // A sync that started BEFORE the follow finishes: still looking.
+    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': 1 } }));
+    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': null }, taskLastRun: { 'feed-sync': Date.now() } }));
+    expect(follow()?.status).toBe('loading');
+
+    // The follow's own sync finishes with nothing: nothing yet.
+    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': Date.now() + 1 } }));
+    await act(async () => useSchedulerStore.setState({ taskStartedAt: { 'feed-sync': null }, taskLastRun: { 'feed-sync': Date.now() + 2 } }));
+    await waitFor(() => expect(follow()?.status).toBe('empty'));
 });

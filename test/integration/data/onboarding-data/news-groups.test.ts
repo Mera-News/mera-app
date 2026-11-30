@@ -46,6 +46,7 @@ const base = (over: Partial<NewsGroupInput> = {}): NewsGroupInput => ({
     facts: [],
     stories: [],
     preferredSources: [],
+    syncedFrom: null,
     now: NOW,
     shown: {},
     ...over,
@@ -57,7 +58,7 @@ describe('onboarding news groups', () => {
             base({
                 country: { status: 'ready', articles: [1, 2, 3, 4, 5, 6].map((i) => article(`c${i}`)), createdAt: 100 },
                 stories: [{ id: 'st', label: 'Story', topicId: 't1', memberIds: [], createdAt: 200 }],
-                facts: [{ id: 'f', statement: 'Fact', createdAt: 300 }],
+                facts: [{ id: 'f', statement: 'Fact', createdAt: 300, topicsReadyAt: 300 }],
             }),
         );
         expect(groups.map((g) => g.key)).toEqual(['fact:f', 'follow:st', 'country', 'world']);
@@ -87,14 +88,16 @@ describe('onboarding news groups', () => {
         expect(byKey['follow:b'].cards).toHaveLength(1);
         expect(byKey['follow:a'].storyId).toBe('a');
         expect(byKey['follow:c'].status).toBe('empty');
-        const fresh = buildOnboardingNewsGroups(
-            base({ stories: [{ id: 'd', label: 'D', topicId: 't9', memberIds: [], createdAt: NOW - 5_000 }] }),
-        );
-        expect(fresh[0].status).toBe('loading');
+        const story = { id: 'd', label: 'D', topicId: 't9', memberIds: [], createdAt: NOW - 5_000 };
+        const status = (syncedFrom: number | null) =>
+            buildOnboardingNewsGroups(base({ stories: [story], syncedFrom }))[0].status;
+        expect(status(null)).toBe('loading');
+        expect(status(NOW - 6_000)).toBe('loading'); // started before the follow
+        expect(status(NOW - 4_000)).toBe('empty'); // a sync after the follow found nothing
     });
 
     describe('fact', () => {
-        const fact = { id: 'f', statement: 'I like jazz', createdAt: 10 };
+        const fact = { id: 'f', statement: 'I like jazz', createdAt: 10, topicsReadyAt: 10 };
         const run = (rows: ForYouSuggestion[], shown = {}, now = NOW) =>
             buildOnboardingNewsGroups(base({ facts: [fact], suggestions: rows, now, shown: { 'fact:f': shown } })).find(
                 (g) => g.key === 'fact:f',
@@ -132,11 +135,15 @@ describe('onboarding news groups', () => {
             expect(run(rows).cards).toHaveLength(0);
         });
 
-        it('with no rows, looks for 30 s after the fact was saved, then says nothing yet', () => {
-            const at = (createdAt: number) =>
-                buildOnboardingNewsGroups(base({ facts: [{ ...fact, createdAt }] })).find((g) => g.key === 'fact:f')!.status;
-            expect(at(NOW - 29_000)).toBe('loading');
-            expect(at(NOW - 30_000)).toBe('empty');
+        it('with no rows, looks until a sync that started after its topics landed has finished, or 2 min pass', () => {
+            const at = (topicsReadyAt: number | null, syncedFrom: number | null, createdAt = NOW - 10_000) =>
+                buildOnboardingNewsGroups(base({ facts: [{ ...fact, createdAt, topicsReadyAt }], syncedFrom })).find(
+                    (g) => g.key === 'fact:f',
+                )!.status;
+            expect(at(null, NOW - 1_000)).toBe('loading'); // topics still being made
+            expect(at(NOW - 5_000, NOW - 6_000)).toBe('loading'); // that sync started before the topics
+            expect(at(NOW - 5_000, NOW - 4_000)).toBe('empty'); // a sync with the topics found nothing
+            expect(at(null, null, NOW - 120_000)).toBe('empty'); // the cap
         });
 
         it('a kept row with no note is done; a note that failed for good is discarded at any relevance', () => {

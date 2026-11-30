@@ -15,6 +15,8 @@ import { observeAll as observeLocations } from '@/lib/database/services/location
 import { observeActive as observeActivePrefs } from '@/lib/database/services/publication-preference-service';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
+import type { Fact } from '@/lib/mera-protocol-toolkit/types';
+import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 
 import { useHeadlineGroup } from './news-fetch';
@@ -22,6 +24,7 @@ import { buildOnboardingNewsGroups, nextShownState, type NewsGroupInput, type On
 import { isCountryRow, preferredSourceGroups } from './progress';
 
 const TICK_MS = 1_000;
+const FEED_SYNC = 'feed-sync';
 
 type Answers = Pick<NewsGroupInput, 'facts' | 'stories' | 'preferredSources'> & {
     country: { code: string; createdAt: number } | null;
@@ -44,7 +47,12 @@ function useAnswers(): Answers {
             ([locations, facts, stories, prefs]) =>
                 setAnswers({
                     country: countryOf(locations),
-                    facts: facts.map((f) => ({ id: f.id, statement: f.statement, createdAt: Date.parse(f.createdAt) })),
+                    facts: facts.map((f) => ({
+                        id: f.id,
+                        statement: f.statement,
+                        createdAt: Date.parse(f.createdAt),
+                        topicsReadyAt: topicsReadyAt(f),
+                    })),
                     stories: stories.map((s) => ({
                         id: s.id,
                         label: s.llmHeadline || s.topicText || s.fallbackTitle,
@@ -68,6 +76,27 @@ function useAnswers(): Answers {
     return answers;
 }
 
+/** When a fact's topics landed: what a sync searches with. A failed run counts as landed, with nothing to find. */
+function topicsReadyAt(f: Fact): number | null {
+    if (f.topicsStatus === 'done') return Date.parse(f.topicsUpdatedAt ?? f.createdAt);
+    if (f.topicsStatus === 'error') return Date.parse(f.createdAt);
+    return null;
+}
+
+/**
+ * When the newest feed sync seen to finish here had started, or null until one finishes. Derived during
+ * render from the scheduler store: the start is noted while the task runs, and taken once `lastRun`
+ * moves (a finished run that did something). A run that finished before mount never counts.
+ */
+function useSyncedFrom(): number | null {
+    const runningSince = useSchedulerStore((st) => st.taskStartedAt[FEED_SYNC] ?? null);
+    const lastRun = useSchedulerStore((st) => st.taskLastRun[FEED_SYNC] ?? null);
+    const [seen, setSeen] = useState(() => ({ start: runningSince, lastRun, syncedFrom: null as number | null }));
+    if (runningSince !== null && runningSince !== seen.start) setSeen({ ...seen, start: runningSince });
+    else if (lastRun !== seen.lastRun) setSeen({ start: seen.start, lastRun, syncedFrom: seen.start });
+    return seen.syncedFrom;
+}
+
 const titleOf = (a: NewsArticle) => a.title_en_internal_only || a.title_en || a.title;
 
 /** Whether the builder must re-run as time passes. */
@@ -86,6 +115,7 @@ export function useOnboardingNews(): {
     const country = useHeadlineGroup(answers.country?.code ?? null, answers.country !== null);
     const [memory, setMemory] = useState<ShownState>(NO_MEMORY);
     const [clock, setClock] = useState(() => Date.now());
+    const syncedFrom = useSyncedFrom();
     // An answer saved since the last tick must not read as being in the future.
     const now = Math.max(clock, answers.at);
 
@@ -102,8 +132,9 @@ export function useOnboardingNews(): {
                 preferredSources: answers.preferredSources,
                 now,
                 shown: memory.shown,
+                syncedFrom,
             }),
-        [world.status, world.articles, country.status, country.articles, answers, suggestions, now, memory.shown],
+        [world.status, world.articles, country.status, country.articles, answers, suggestions, now, memory.shown, syncedFrom],
     );
 
     // Derived state, set during render (React's "store information from previous renders" pattern):
