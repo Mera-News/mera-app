@@ -2,7 +2,7 @@ import ErrorBoundary from "@/components/custom/ErrorBoundary";
 import { FullScreenErrorFallback } from "@/components/custom/ErrorFallback";
 import OnboardingScreen from "@/components/custom/onboarding/OnboardingScreen";
 import { Box } from "@/components/ui/box";
-import { Spinner } from "@/components/ui/spinner";
+import StillMark from "@/components/custom/onboarding/mark/StillMark";
 import { authClient } from "@/lib/auth-client";
 import { getSetting } from "@/lib/database/services/setting-service";
 import { AppScheduler } from "@/lib/scheduler/AppScheduler";
@@ -121,8 +121,8 @@ export default function Onboarding() {
 
     if (!resolved) {
         return (
-            <Box className="flex-1 justify-center items-center" style={{ backgroundColor: colors.base }}>
-                <Spinner size="large" />
+            <Box className="flex-1" style={{ backgroundColor: colors.base }}>
+                <StillMark />
             </Box>
         );
     }

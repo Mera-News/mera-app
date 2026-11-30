@@ -18,7 +18,6 @@ import { useTranslation } from 'react-i18next';
 
 import { usePublicationRowPrefs } from '@/components/custom/publication-preferences/use-publication-row-prefs';
 import { Appear } from '@/components/ui/appear';
-import { Spinner } from '@/components/ui/spinner';
 import { AccountService } from '@/lib/account-service';
 import { authClient } from '@/lib/auth-client';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
@@ -54,6 +53,8 @@ import {
 import type { StepProps } from './flow/step-props';
 import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
+import { forgetMarkSpot } from './mark/mark-store';
+import StillMark from './mark/StillMark';
 import NewsArea from './parts/NewsArea';
 import TopBar, { type TopBarAction } from './parts/TopBar';
 import { flushPendingNotificationHours, savePendingNotificationHours } from './pending-notification-hours';
@@ -70,6 +71,7 @@ const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
 /** A left-edge swipe this far goes back, like the stack's own edge swipe (decision 17). */
 const EDGE_WIDTH = 24;
 const SWIPE_BACK_PX = 60;
+
 
 const QUESTION_STEPS = {
     country: CountryStep,
@@ -193,95 +195,94 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                 logger.captureException(error, { tags: { component: 'OnboardingFlow', method: 'finish' } });
             }
             await clearOnboardingStep().catch(() => undefined);
+            forgetMarkSpot();
             void finishInBackground(userId);
             onComplete();
         },
         [userId, onComplete],
     );
 
-    if (!step || !counts) {
-        return (
-            <View style={[styles.root, styles.center, { backgroundColor: colors.base }]}>
-                <Spinner size="large" />
-            </View>
-        );
-    }
+    return <View style={[styles.root, { backgroundColor: colors.base }]}>{renderStep()}</View>;
 
-    if (step === 'meet') {
-        return (
-            <View style={[styles.root, { backgroundColor: colors.base }]} testID="onboarding-screen">
-                <MeetMeraStep onStart={() => goTo('country')} />
-            </View>
-        );
-    }
+    function renderStep() {
+        if (!step || !counts) return <StillMark />;
 
-    if (step === 'followIntro') {
-        return (
-            <View style={[styles.root, { backgroundColor: colors.base }]} testID="onboarding-screen">
-                <MessageStep
-                    line={t('onboarding.v2.followIntro.line')}
-                    button={t('onboarding.v2.followIntro.continue')}
-                    onNext={() => goTo('follow')}
-                    onBack={() => goTo('country')}
-                    testID="onboarding-follow-intro"
-                    buttonTestID="onboarding-follow-intro-continue"
-                />
-            </View>
-        );
-    }
-
-    const props: StepProps = { userId, counts, news, onDone: advance };
-    const Question = step === 'notifications' ? null : QUESTION_STEPS[step];
-    let action: TopBarAction | undefined;
-    if (step === 'follow' || step === 'facts') {
-        action = { kind: 'next', enabled: canAdvance(step, counts), onPress: advance, left: stillNeeded(step, counts) };
-    } else if (step === 'sources') {
-        action = counts.sources > 0 ? { kind: 'next', enabled: true, onPress: advance, left: 0 } : { kind: 'skip', onPress: advance };
-    }
-    const counter =
-        step === 'follow'
-            ? { count: Math.min(counts.follows, MIN_FOLLOWS), total: MIN_FOLLOWS }
-            : step === 'facts'
-              ? { count: Math.min(counts.facts, MIN_FACTS), total: MIN_FACTS }
-              : undefined;
-
-    return (
-        <OnboardingBackContext.Provider value={registry}>
-            <GestureDetector gesture={edgeSwipe}>
-                <View
-                    // shortcut: pads by the keyboard on both platforms (edge to edge, nothing resizes the
-                    // window); if an Android build resizes for the keyboard, this doubles the gap there.
-                    style={[styles.root, { backgroundColor: colors.base, paddingTop: insets.top, paddingBottom: keyboard }]}
-                    testID="onboarding-screen"
-                >
-                    <TopBar question={questionNumber(step) ?? 1} onBack={back} counter={counter} action={action} />
-                    {/* The question keeps its natural height and stays put; it scrolls only when it alone is
-                        taller than the space (very large text). */}
-                    <ScrollView
-                        ref={scrollRef}
-                        style={styles.question}
-                        keyboardShouldPersistTaps="handled"
-                        contentContainerStyle={styles.questionContent}
-                        testID={`onboarding-step-${step}`}
-                    >
-                        <Appear key={step} rise={0}>
-                            {Question ? <Question {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
-                        </Appear>
-                    </ScrollView>
-                    {/* The news is only a preview: it gets the height left, keyboard up or down, and is the one
-                        thing that scrolls. */}
-                    <ScrollView
-                        style={styles.fill}
-                        keyboardShouldPersistTaps="handled"
-                        contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}
-                        testID="onboarding-news-scroll"
-                    >
-                        <NewsArea groups={news.groups} onRetry={news.retry} onRemove={removeGroup} />
-                    </ScrollView>
+        if (step === 'meet') {
+            return (
+                <View style={styles.root} testID="onboarding-screen">
+                    <MeetMeraStep onStart={() => goTo('country')} />
                 </View>
-            </GestureDetector>
-        </OnboardingBackContext.Provider>
-    );
+            );
+        }
+
+        if (step === 'followIntro') {
+            return (
+                <View style={styles.root} testID="onboarding-screen">
+                    <MessageStep
+                        line={t('onboarding.v2.followIntro.line')}
+                        button={t('onboarding.v2.followIntro.continue')}
+                        onNext={() => goTo('follow')}
+                        onBack={() => goTo('country')}
+                        testID="onboarding-follow-intro"
+                        buttonTestID="onboarding-follow-intro-continue"
+                    />
+                </View>
+            );
+        }
+
+        const props: StepProps = { userId, counts, news, onDone: advance };
+        const Question = step === 'notifications' ? null : QUESTION_STEPS[step];
+        let action: TopBarAction | undefined;
+        if (step === 'follow' || step === 'facts') {
+            action = { kind: 'next', enabled: canAdvance(step, counts), onPress: advance, left: stillNeeded(step, counts) };
+        } else if (step === 'sources') {
+            action = counts.sources > 0 ? { kind: 'next', enabled: true, onPress: advance, left: 0 } : { kind: 'skip', onPress: advance };
+        }
+        const counter =
+            step === 'follow'
+                ? { count: Math.min(counts.follows, MIN_FOLLOWS), total: MIN_FOLLOWS }
+                : step === 'facts'
+                  ? { count: Math.min(counts.facts, MIN_FACTS), total: MIN_FACTS }
+                  : undefined;
+
+        return (
+            <OnboardingBackContext.Provider value={registry}>
+                <GestureDetector gesture={edgeSwipe}>
+                    <View
+                        // shortcut: pads by the keyboard on both platforms (edge to edge, nothing resizes the
+                        // window); if an Android build resizes for the keyboard, this doubles the gap there.
+                        style={[styles.root, { paddingTop: insets.top, paddingBottom: keyboard }]}
+                        testID="onboarding-screen"
+                    >
+                        <TopBar question={questionNumber(step) ?? 1} onBack={back} counter={counter} action={action} />
+                        {/* The question keeps its natural height and stays put; it scrolls only when it alone is
+                            taller than the space (very large text). */}
+                        <ScrollView
+                            ref={scrollRef}
+                            style={styles.question}
+                            keyboardShouldPersistTaps="handled"
+                            contentContainerStyle={styles.questionContent}
+                            testID={`onboarding-step-${step}`}
+                        >
+                            <Appear key={step} rise={0}>
+                                {Question ? <Question {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
+                            </Appear>
+                        </ScrollView>
+                        {/* The news is only a preview: it gets the height left, keyboard up or down, and is the one
+                            thing that scrolls. */}
+                        <ScrollView
+                            style={styles.fill}
+                            keyboardShouldPersistTaps="handled"
+                            contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}
+                            testID="onboarding-news-scroll"
+                        >
+                            <NewsArea groups={news.groups} onRetry={news.retry} onRemove={removeGroup} />
+                        </ScrollView>
+                    </View>
+                </GestureDetector>
+            </OnboardingBackContext.Provider>
+        );
+    }
 }
 
 /** The server half of the finish. Never holds the reader: each call is best effort, and the launch
@@ -302,7 +303,6 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
 
 const styles = StyleSheet.create({
     root: { flex: 1 },
-    center: { alignItems: 'center', justifyContent: 'center' },
     fill: { flex: 1 },
     // Natural height, never more than the space: news (basis 0) gives way first.
     question: { flexGrow: 0, flexShrink: 1 },

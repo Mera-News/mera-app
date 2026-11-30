@@ -2,9 +2,9 @@
 // Rows stay mounted while a new search runs, so a tap under a finger is never dropped.
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import MeraLogo from '@/components/custom/MeraLogo';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -26,6 +26,7 @@ interface SuggestionListProps {
 }
 
 export default function SuggestionList({ items, onToggle, disabled = false, testID = 'onboarding-suggestions' }: SuggestionListProps) {
+    const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
     return (
@@ -36,7 +37,8 @@ export default function SuggestionList({ items, onToggle, disabled = false, test
                     onPress={() => onToggle(item)}
                     disabled={disabled}
                     accessibilityRole="checkbox"
-                    accessibilityLabel={item.label}
+                    // Mera's rows carry no mark (one mark on screen, owner); screen readers hear it.
+                    accessibilityLabel={item.own ? item.label : `${item.label}, ${t('onboarding.v2.facts.suggestedByMera')}`}
                     accessibilityState={{ checked: item.checked, disabled }}
                     style={[styles.row, { flexDirection: dir.row, borderBottomColor: colors.line }]}
                     testID={`${testID}-${item.key}`}
@@ -48,11 +50,6 @@ export default function SuggestionList({ items, onToggle, disabled = false, test
                         {item.checked ? <MaterialIcons name="check" size={16} color={colors.base} /> : null}
                     </View>
                     <Text style={[styles.label, { color: colors.ink }, dir.text]}>{item.label}</Text>
-                    {item.own ? null : (
-                        <View {...DECORATIVE_ICON_A11Y}>
-                            <MeraLogo size={16} />
-                        </View>
-                    )}
                 </Pressable>
             ))}
         </View>

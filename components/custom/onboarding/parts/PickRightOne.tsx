@@ -1,13 +1,12 @@
 // Pick the right one (boards 12a, 13a): after the arrow Mera asks which version the reader meant,
 // shows what they wrote, up to three clean versions as large rows and a last row that keeps the text
 // as written. One tap saves (decision 5: no fact choice card). Rows shimmer while Mera writes; a
-// place row says what kind of place it is; Mera's own rows carry her mark.
+// place row says what kind of place it is. Mera's rows carry no mark (one mark on screen, owner):
+// screen readers hear "Suggested by Mera".
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import MeraLogo from '@/components/custom/MeraLogo';
-import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
@@ -41,7 +40,7 @@ export default function PickRightOne({ question, typed, rows, loading, saving, o
 
     return (
         <View style={styles.root} testID="onboarding-pick">
-            <MeraLine text={question} working={loading} />
+            <MeraLine text={question} />
             <Text style={[styles.wrote, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.facts.youWrote', { text: typed })}</Text>
 
             {loading
@@ -62,11 +61,6 @@ export default function PickRightOne({ question, typed, rows, loading, saving, o
                           style={rowStyle}
                           testID={`onboarding-pick-${row.key}`}
                       >
-                          {row.fromMera ? (
-                              <View {...DECORATIVE_ICON_A11Y} style={styles.mark}>
-                                  <MeraLogo size={18} />
-                              </View>
-                          ) : null}
                           <View style={styles.flex}>
                               <Text style={[styles.title, { color: colors.ink }, dir.text]}>{row.title}</Text>
                               {row.detail ? <Text style={[styles.detail, { color: colors.ink3 }, dir.text]}>{row.detail}</Text> : null}
@@ -92,7 +86,6 @@ const styles = StyleSheet.create({
     flex: { flex: 1 },
     wrote: { fontSize: 15, lineHeight: 21 },
     row: { minHeight: 56, alignItems: 'center', gap: 12, borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 12 },
-    mark: { width: 20, alignItems: 'center' },
     title: { fontSize: 20, lineHeight: 26, fontWeight: '600' },
     detail: { fontSize: 14, lineHeight: 19, marginTop: 2 },
     keep: { borderStyle: 'dashed' },

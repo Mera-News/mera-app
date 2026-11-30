@@ -13,6 +13,8 @@ import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 
+import DisclaimerMark from '@/components/custom/onboarding/mark/DisclaimerMark';
+
 import { signInWithPhone, type DeviceSignInSuccess } from '../useAuthScreen';
 
 const LINKS_DELAY_MS = 2500;
@@ -87,6 +89,8 @@ export default function DisclaimerStage({ canUsePhone, signInPath, onSignedIn }:
     return (
         <View style={[styles.root, { paddingBottom: insets.bottom + 16, paddingTop: insets.top }]} testID="auth-disclaimer">
             <View style={styles.center}>
+                {/* The first Mera mark, small, above the text (none on the language screens). */}
+                <DisclaimerMark />
                 <Text style={[styles.eyebrow, text, { color: colors.ink3 }]}>{t('auth.firstLaunch.disclaimerEyebrow')}</Text>
                 <Text accessibilityRole="header" style={[styles.line, text, { color: colors.ink }]}>
                     {t('auth.firstLaunch.disclaimerBody')}

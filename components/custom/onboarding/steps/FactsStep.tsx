@@ -16,7 +16,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import MeraLogo from '@/components/custom/MeraLogo';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { observeFacts } from '@/lib/database/services/fact-service';
 import type { Place as SearchPlace } from '@/lib/generated/graphql-types';
@@ -418,11 +417,8 @@ function SuggestionRow({
       testID={`onboarding-place-${row.key}`}
     >
       <View {...DECORATIVE_ICON_A11Y} style={styles.suggestionMark}>
-        {row.fromMera ? (
-          <MeraLogo size={16} />
-        ) : (
-          <MaterialIcons name="place" size={18} color={colors.ink3} />
-        )}
+        {/* Mera's rows carry no mark of their own (one mark on screen, owner); the label says it. */}
+        <MaterialIcons name="place" size={18} color={colors.ink3} />
       </View>
       <View style={styles.flex}>
         <Text style={[styles.suggestionTitle, { color: colors.ink }, dir.text]}>{row.title}</Text>

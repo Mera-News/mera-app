@@ -4,7 +4,10 @@ import ErrorBoundary from "@/components/custom/ErrorBoundary";
 import { FullScreenErrorFallback } from "@/components/custom/ErrorFallback";
 import LaunchLogo from "@/components/custom/auth/LaunchLogo";
 import Animated, { FadeIn } from "react-native-reanimated";
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { lastMarkSpot } from "@/components/custom/onboarding/mark/mark-store";
+import StillMark from "@/components/custom/onboarding/mark/StillMark";
+import { useColors } from "@/lib/theme/tokens";
 import IdentitySwitchFailedScreen from "@/components/custom/auth/IdentitySwitchFailedScreen";
 import { useLoggedInGate } from "@/components/custom/auth/useLoggedInGate";
 import { releaseSplash } from "@/lib/splash-hold";
@@ -21,6 +24,7 @@ export default function LoggedInIndex() {
 
 function LoggedInGate() {
     const { wipeFailed, handleRetry } = useLoggedInGate();
+    const colors = useColors();
 
     // Fail closed. Nothing was stamped and nothing was routed, so this screen
     // is still mounted and is the only thing the user can see. It reads no
@@ -31,6 +35,17 @@ function LoggedInGate() {
         // the held splash (lib/splash-hold.ts). Release it here.
         releaseSplash('identity-switch-failed');
         return <IdentitySwitchFailedScreen onRetry={handleRetry} />;
+    }
+
+    // Straight from the first-launch disclaimer (its mark has stood in this process): the mark held
+    // still where it stood, on the flat base, so sign-in to onboarding reads as one mark (owner).
+    // Every other arrival keeps the launch look below.
+    if (lastMarkSpot()) {
+        return (
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]} testID="gate-still-mark">
+                <StillMark />
+            </View>
+        );
     }
 
     // Spinner while (and after) routing — the replace() unmounts this screen.

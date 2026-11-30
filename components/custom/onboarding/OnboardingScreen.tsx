@@ -1,6 +1,6 @@
 import OnboardingFlow from "@/components/custom/onboarding/OnboardingFlow";
 import { Box } from "@/components/ui/box";
-import { Spinner } from "@/components/ui/spinner";
+import StillMark from "@/components/custom/onboarding/mark/StillMark";
 import IdentitySwitchFailedScreen from "@/components/custom/auth/IdentitySwitchFailedScreen";
 import { useOnboardingGate } from "@/components/custom/onboarding/useOnboardingGate";
 import { useColors } from "@/lib/theme/tokens";
@@ -60,8 +60,9 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ userId, sessionUser
 
     if (isCheckingOnboarding) {
         return (
-            <Box className="flex-1 justify-center items-center" style={{ backgroundColor: colors.base }}>
-                <Spinner size="large" />
+            // The mark held where the disclaimer left it, so sign-in to onboarding reads as one mark.
+            <Box className="flex-1" style={{ backgroundColor: colors.base }}>
+                <StillMark />
             </Box>
         );
     }

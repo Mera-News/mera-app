@@ -53,7 +53,7 @@ export default function MessageStep({ line, button, onNext, onBack, live = false
                 ) : null}
             </View>
             <View style={styles.body}>
-                <View {...DECORATIVE_ICON_A11Y} style={styles.mark}>
+                <View {...DECORATIVE_ICON_A11Y}>
                     <MeraLogo size={96} animated={live} scrollCards={live} />
                 </View>
                 <Appear rise={0}>
@@ -77,7 +77,6 @@ const styles = StyleSheet.create({
     top: { minHeight: ROUND_SIZE },
     back: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center', marginStart: -12 },
     body: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 28 },
-    mark: { alignItems: 'center' },
     line: { fontSize: 24, lineHeight: 32, fontWeight: '600', textAlign: 'center' },
     button: { minHeight: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
     buttonText: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
