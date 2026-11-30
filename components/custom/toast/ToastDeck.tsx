@@ -10,6 +10,7 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import { markExited, takeExited } from './exited-cards';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay } from 'react-native-screens';
+import { useCurrentSurfaceStore } from '@/components/custom/nav/current-surface';
 
 /**
  * THE TOAST DECK — the single host for every in-app notification, and the
@@ -316,6 +317,10 @@ function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = fa
 
 function DeckColumn({ entries }: { entries: ToastEntry[] }) {
     const insets = useSafeAreaInsets();
+    // A toast never covers the header (owner): the deck starts under the
+    // current screen's header when it reports one, else at the safe-area top.
+    const headerBottom = useCurrentSurfaceStore((st) => st.headerBottom?.y ?? 0);
+    const deckTop = Math.max(insets.top, headerBottom);
     const reduced = !useMotionAllowed();
     const [frontSize, setFrontSize] = useState<{ width: number; height: number } | undefined>(undefined);
     const [leaving, setLeaving] = useState<{ entry: ToastEntry; depth: number }[]>([]);
@@ -365,7 +370,7 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
         .reverse();
 
     return (
-        <View style={{ position: 'absolute', left: 0, right: 0, top: insets.top }} pointerEvents="box-none">
+        <View style={{ position: 'absolute', left: 0, right: 0, top: deckTop }} pointerEvents="box-none">
             {deck}
             {/* Painted above the deck: a card leaving the front slot covers the
                 strips waiting behind it. */}
