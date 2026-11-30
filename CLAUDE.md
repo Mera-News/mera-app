@@ -2,7 +2,7 @@
 
 Mera is a React Native / Expo news app for iOS and Android, bundle id and package `com.mera.news`.
 Expo SDK 55, React Native 0.83, React 19, TypeScript. Light and dark themes through the theme provider
-(`lib/theme`); iOS keeps its native Dark pin (`UIUserInterfaceStyle`) until native plan N4. Its own package.json; GitHub CI (lint + jest) runs on `main` only. Ships via EAS. Never push `main` or publish an OTA unless the user asks.
+(`lib/theme`); the app starts dark, and native parts follow the app's theme, not the phone's (no `UIUserInterfaceStyle` pin). Its own package.json; GitHub CI (lint + jest) runs on `main` only. Ships via EAS. Never push `main` or publish an OTA unless the user asks.
 
 ## Where to edit
 
