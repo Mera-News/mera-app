@@ -80,6 +80,11 @@ export default function BlankSentence({
                     {!focused && !value && editable ? <Caret /> : null}
                     <TextInput
                         ref={inputRef}
+                        // Its own full-width line now: long text and hints wrap and the field grows,
+                        // instead of scrolling out of view. Return still submits.
+                        multiline
+                        scrollEnabled={false}
+                        submitBehavior="submit"
                         value={value}
                         onChangeText={onChangeText}
                         editable={editable}

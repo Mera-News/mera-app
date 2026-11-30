@@ -97,6 +97,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const registry = useMemo(() => createBackRegistry(), []);
     const prefs = usePublicationRowPrefs();
     const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+    const newsScrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
     const [step, setStep] = useState<OnboardingStepId | null>(null);
     // undefined while the row is read; null when there is none.
@@ -129,7 +130,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();
         setStep(next);
+        // A new step starts at the top of its question and of the news (no offset carried over).
         scrollRef.current?.scrollTo({ y: 0, animated: false });
+        newsScrollRef.current?.scrollTo({ y: 0, animated: false });
         void writeOnboardingStep(next).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
     }, []);
 
@@ -272,6 +275,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         {/* The news is only a preview: it gets the height left, keyboard up or down, and is the one
                             thing that scrolls. */}
                         <ScrollView
+                            ref={newsScrollRef}
                             style={styles.fill}
                             keyboardShouldPersistTaps="handled"
                             contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}

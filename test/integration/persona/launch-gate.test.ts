@@ -388,14 +388,25 @@ describe('useLoggedInGate: where a signed-in launch goes', () => {
         await waitFor(async () => expect(await getSetting(PENDING_HOURS_SETTING_KEY)).toBeNull());
     });
 
-    it('no identity at all goes back to the launch gate', async () => {
+    it('no identity at all goes back to the launch gate, dismissing nothing when nothing is pushed', async () => {
         await mountGate();
         await waitForRoute();
         await drain();
 
         expect(replaced()).toEqual([['/']]);
-        expect(router.dismissAll).toHaveBeenCalled();
+        // A first launch has nothing pushed: dismissAll there logs "POP_TO_TOP was not handled".
+        expect(router.dismissAll).not.toHaveBeenCalled();
         expect(await getSetting('cached_user_id')).toBeNull();
+    });
+
+    it('no identity with screens pushed dismisses them before going back to the launch gate', async () => {
+        (router.canDismiss as jest.Mock).mockReturnValueOnce(true);
+        await mountGate();
+        await waitForRoute();
+        await drain();
+
+        expect(router.dismissAll).toHaveBeenCalled();
+        expect(replaced()).toEqual([['/']]);
     });
 });
 

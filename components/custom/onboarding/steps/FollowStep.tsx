@@ -67,7 +67,12 @@ export default function FollowStep({ counts, news }: StepProps) {
     const unfollow = (story: StoredFollow) => run(() => deleteTrackedStoryById(story.id));
     const toggle = (s: FollowSuggestion) => {
         const story = storedFor(s);
-        return story ? unfollow(story) : run(() => followOnboardingStory({ label: s.label, searchText: s.search }));
+        if (story) return unfollow(story);
+        // A pick clears the field, so the next story starts fresh (the list does not regenerate on old text).
+        return run(async () => {
+            await followOnboardingStory({ label: s.label, searchText: s.search });
+            setTyped('');
+        });
     };
 
     return (

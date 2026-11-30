@@ -75,16 +75,18 @@ describe('follow step', () => {
         expect(row.props.accessibilityRole).toBe('checkbox');
         await fireEvent.press(row);
         await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1' }));
-        await waitFor(() => expect(screen.getByTestId('onboarding-follow-suggestions-formula 1').props.accessibilityState.checked).toBe(true));
-        // The pick shows as its news group (the flow's), never as a chip on the step.
+        // A pick clears the field; the pick shows as its news group (the flow's), never as a chip here.
+        await waitFor(() => expect(screen.getByTestId('onboarding-follow-field-input').props.value).toBe(''));
         expect(screen.queryByLabelText('Remove Formula 1')).toBeNull();
 
+        await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), 'Formula 1');
+        await waitFor(() => expect(screen.getByTestId('onboarding-follow-suggestions-formula 1').props.accessibilityState.checked).toBe(true));
         await fireEvent.press(screen.getByTestId('onboarding-follow-suggestions-formula 1'));
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledTimes(1));
         await waitFor(() => expect(screen.getByTestId('onboarding-follow-suggestions-formula 1').props.accessibilityState.checked).toBe(false));
     });
 
-    it('Mera’s completions are a multi-select list; a second tap on a checked row unfollows', async () => {
+    it('Mera’s completions are a multi-select list; a pick clears the field; a tap on a checked row unfollows', async () => {
         mockState.completions = [
             { label: 'Formula 1', search: 'Formula 1', own: true },
             { label: 'Formula 1 calendar', search: 'Formula 1 race calendar' },
@@ -93,10 +95,14 @@ describe('follow step', () => {
         await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), 'Formula');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-suggestions-formula 1 race calendar'));
         await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1 calendar', searchText: 'Formula 1 race calendar' }));
+        // The field clears after a pick; typing again shows the picked row ticked.
+        await waitFor(() => expect(screen.getByTestId('onboarding-follow-field-input').props.value).toBe(''));
+        await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), 'Formula');
         await waitFor(() => expect(screen.getByTestId('onboarding-follow-suggestions-formula 1 race calendar').props.accessibilityState.checked).toBe(true));
         await fireEvent.press(screen.getByTestId('onboarding-follow-suggestions-formula 1'));
         await waitFor(() => expect(mockFollow).toHaveBeenCalledTimes(2));
-        await fireEvent.press(screen.getByTestId('onboarding-follow-suggestions-formula 1 race calendar'));
+        await fireEvent.changeText(screen.getByTestId('onboarding-follow-field-input'), 'Formula');
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-suggestions-formula 1 race calendar'));
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledTimes(1));
     });
 

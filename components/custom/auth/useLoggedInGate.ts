@@ -204,7 +204,8 @@ export function useLoggedInGate() {
             if (!userId) {
                 // No local identity at all — back to the launch gate → login.
                 if (!cancelled) {
-                    router.dismissAll();
+                    // Nothing pushed on a first launch: dismissAll there logs POP_TO_TOP unhandled.
+                    if (router.canDismiss()) router.dismissAll();
                     router.replace('/');
                 }
                 return;
