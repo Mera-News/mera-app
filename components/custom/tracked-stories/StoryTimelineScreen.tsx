@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import ExportWizardModal from '@/components/custom/saved-suggestions/ExportWizardModal';
@@ -177,12 +176,8 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
     );
 
     return (
-        // No opaque fill: the AbstractGradientBackdrop below is the page background.
+        // No fill of its own: the stack paints the page colour.
         <Box className="flex-1">
-            {/* Page background. Must be the FIRST child so it paints behind
-                everything else on the page. */}
-            <AbstractGradientBackdrop />
-
             <VStack style={{ paddingTop: insets.top + 8 }}>
                 <HStack className="items-center px-2 pb-2" space="sm">
                     <Pressable

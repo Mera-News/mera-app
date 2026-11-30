@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import PublicationPage from '@/components/custom/publication-page/PublicationPage';
@@ -29,7 +28,6 @@ export default function Publication() {
     return (
         <GluestackUIProvider>
             <View style={{ flex: 1 }}>
-                <AbstractGradientBackdrop />
                 <SafeAreaView style={{ flex: 1 }}>
                     <ErrorBoundary level="screen" FallbackComponent={FullScreenErrorFallback}>
                         <PublicationPage

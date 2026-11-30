@@ -1,9 +1,7 @@
 import { Box } from "@/components/ui/box";
-import AbstractGradientBackdrop from "@/components/custom/AbstractGradientBackdrop";
 import ErrorBoundary from "@/components/custom/ErrorBoundary";
 import { FullScreenErrorFallback } from "@/components/custom/ErrorFallback";
 import LaunchLogo from "@/components/custom/auth/LaunchLogo";
-import Animated, { FadeIn } from "react-native-reanimated";
 import { StyleSheet, View } from "react-native";
 import { lastMarkSpot } from "@/components/custom/onboarding/mark/mark-store";
 import StillMark from "@/components/custom/onboarding/mark/StillMark";
@@ -49,18 +47,10 @@ function LoggedInGate() {
     }
 
     // Spinner while (and after) routing — the replace() unmounts this screen.
-    // F1: the same unseeded backdrop every tab mounts (one shared colour
-    // sequence), so the handoff is not flat black followed by a jump to colour.
-    // Never on the fail-closed branch above: that screen reads nothing.
+    // The page colour every tab paints. Never on the fail-closed branch above:
+    // that screen reads nothing.
     return (
         <Box className="flex-1 justify-center items-center bg-page">
-            {/* Mera starts (FinalStart #2): the gradient fades in behind the
-                logo, which sits exactly where the gate hands it to the Mera button
-                (LaunchLogoHandoff). No progress torch: Lite and Reduce Motion
-                hold the mark still. */}
-            <Animated.View entering={FadeIn.duration(300)} style={StyleSheet.absoluteFill}>
-                <AbstractGradientBackdrop />
-            </Animated.View>
             {/* The same working logo as the launch gate before it. */}
             <LaunchLogo size={96} working />
         </Box>

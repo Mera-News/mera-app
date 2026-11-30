@@ -5,7 +5,6 @@
 // `backdrop` draws the page gradient behind a SafeAreaView for screens that do
 // not draw their own; inside a tab the bottom inset already includes the bar.
 
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
@@ -34,7 +33,6 @@ export default function TabStackScreen({ surface, backdrop = false, testID, chil
   return (
     <GluestackUIProvider>
       <View style={{ flex: 1 }}>
-        <AbstractGradientBackdrop />
         <SafeAreaView testID={testID} style={{ flex: 1 }}>
           {body}
         </SafeAreaView>

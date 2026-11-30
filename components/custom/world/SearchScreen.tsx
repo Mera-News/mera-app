@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ExploreSearchBar from '@/components/custom/explore/ExploreSearchBar';
 import ExploreSearchResults from '@/components/custom/explore/ExploreSearchResults';
 import { useReportSurface } from '@/components/custom/nav/current-surface';
@@ -52,7 +51,6 @@ const SearchScreen: React.FC = () => {
 
     return (
         <Box className="flex-1" testID="search-screen">
-            <AbstractGradientBackdrop />
             <HStack className="items-center px-4 pb-2" style={{ paddingTop: insets.top + 8 }}>
                 <ExploreSearchBar
                     query={search.query}

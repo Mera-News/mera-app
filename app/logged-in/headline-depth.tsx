@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import HeadlineDepthScreen from '@/components/custom/headline-depth/HeadlineDepthScreen';
@@ -12,12 +11,6 @@ export default function HeadlineDepth() {
     return (
         <GluestackUIProvider>
             <View style={{ flex: 1 }}>
-                {/* Unpadded wrapper. The page backdrop is mounted HERE, not inside the
-                    SafeAreaView and not inside the screen component, so it spans the
-                    FULL screen including the safe areas — otherwise the insets leave
-                    black strips top and bottom. The content below keeps its insets. */}
-                <AbstractGradientBackdrop />
-
                 <SafeAreaView style={{ flex: 1 }}>
                     <ErrorBoundary level="screen" FallbackComponent={FullScreenErrorFallback}>
                         <HeadlineDepthScreen onBack={() => router.back()} />

@@ -1,8 +1,5 @@
 import { Box } from "@/components/ui/box";
-import AbstractGradientBackdrop from "@/components/custom/AbstractGradientBackdrop";
 import LaunchLogo from "@/components/custom/auth/LaunchLogo";
-import Animated, { FadeIn } from "react-native-reanimated";
-import { StyleSheet } from "react-native";
 import { authClient } from "@/lib/auth-client";
 import { enforceInstallBoundary, wasInstallBoundaryReset } from "@/lib/security/install-boundary";
 import { resolveLaunchRoute, type LaunchRoute } from "@/lib/algorithms/launch-route";
@@ -82,18 +79,9 @@ export default function Index() {
     return <Redirect href={route as any} />;
   }
 
-  // F1: the gradient from the first JS frame, so the handoff to the tabs (which
-  // all mount the same unseeded backdrop, sharing one colour sequence) is not
-  // a flat-black splash followed by a jump to colour.
+  // The page colour from the first JS frame, the same as every tab's.
   return (
     <Box className="flex-1 justify-center items-center bg-page">
-      {/* Mera starts (FinalStart #2): the gradient fades in behind the
-          logo, which sits exactly where the gate hands it to the Mera button
-          (LaunchLogoHandoff). No progress torch: Lite and Reduce Motion
-          hold the mark still. */}
-      <Animated.View entering={FadeIn.duration(300)} style={StyleSheet.absoluteFill}>
-          <AbstractGradientBackdrop />
-      </Animated.View>
       {/* Working (cone and scrolling cards) while the app starts. */}
       <LaunchLogo size={96} working />
     </Box>
