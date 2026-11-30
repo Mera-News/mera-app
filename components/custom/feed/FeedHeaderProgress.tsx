@@ -44,7 +44,7 @@ const FeedHeaderProgress: React.FC<{ readonly pageIndex: number }> = ({ pageInde
 
 const useStyles = themedStyles((c) => StyleSheet.create({
   track: { height: 2, backgroundColor: c.line },
-  fill: { height: 2, backgroundColor: c.accent },
+  fill: { height: 2, backgroundColor: c.accentMark },
 }));
 
 export default FeedHeaderProgress;
