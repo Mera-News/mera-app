@@ -8,7 +8,7 @@ import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { useAiAccess } from '@/lib/stores/subscription-store';
 import { useUserStore } from '@/lib/stores/user-store';
 import type { ChapterId } from '@/lib/tutorials/types';
-import { TUTORIAL_ACCENT, TUTORIAL_ACCENT_EDGE, TUTORIAL_ACCENT_SOFT } from './theme';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { useTutorialCopy } from './use-tutorial-copy';
 
 interface AskMeraButtonProps {
@@ -65,6 +65,8 @@ const AskMeraButton: React.FC<AskMeraButtonProps> = ({
     slideId,
     prefill,
 }) => {
+    const styles = useStyles();
+    const colors = useColors();
     const t = useTutorialCopy();
     const anchorRef = useRef<React.ComponentRef<typeof View>>(null);
     const aiAccess = useAiAccess();
@@ -115,14 +117,14 @@ const AskMeraButton: React.FC<AskMeraButtonProps> = ({
                 accessibilityLabel={t('tutorials.askMera')}
                 style={styles.button}
             >
-                <MaterialIcons name="chat-bubble-outline" size={16} color={TUTORIAL_ACCENT} />
+                <MaterialIcons name="chat-bubble-outline" size={16} color={colors.accentMark} />
                 <Text style={styles.label}>{t('tutorials.askMera')}</Text>
             </Pressable>
         </View>
     );
 };
 
-const styles = StyleSheet.create({
+const useStyles = themedStyles((c) => StyleSheet.create({
     anchor: {
         alignSelf: 'flex-start',
     },
@@ -132,16 +134,16 @@ const styles = StyleSheet.create({
         gap: 8,
         borderRadius: 999,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
+        borderColor: c.line,
+        backgroundColor: c.surface,
         paddingHorizontal: 14,
         paddingVertical: 9,
     },
     label: {
-        color: TUTORIAL_ACCENT,
+        color: c.ink,
         fontSize: 13,
         fontWeight: '600',
     },
-});
+}));
 
 export default AskMeraButton;

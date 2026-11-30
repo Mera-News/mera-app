@@ -16,10 +16,8 @@ import type { MaterialIconName } from '@/lib/tutorials/types';
 import {
     BREATH_MS,
     SCENE_HEIGHT,
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
 } from '../theme';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
 
 /**
  * `{ kind: 'icon' }` — one accent glyph inside a breathing disc, with a second
@@ -33,6 +31,8 @@ import {
  * documents the same discipline.
  */
 const IconPlaceholder: React.FC<{ readonly name: MaterialIconName }> = ({ name }) => {
+    const styles = useStyles();
+    const colors = useColors();
     const breath = useSharedValue(0);
     const ping = useSharedValue(0);
     // Off screen, Lite or Reduce Motion: the placeholder holds a still frame.
@@ -77,7 +77,7 @@ const IconPlaceholder: React.FC<{ readonly name: MaterialIconName }> = ({ name }
         <View style={styles.root} pointerEvents="none">
             <Animated.View style={[styles.ring, pingStyle]} />
             <Animated.View style={[styles.disc, discStyle]}>
-                <MaterialIcons name={name} size={52} color={TUTORIAL_ACCENT} />
+                <MaterialIcons name={name} size={52} color={colors.accentMark} />
             </Animated.View>
         </View>
     );
@@ -85,7 +85,7 @@ const IconPlaceholder: React.FC<{ readonly name: MaterialIconName }> = ({ name }
 
 const DISC = 132;
 
-const styles = StyleSheet.create({
+const useStyles = themedStyles((c) => StyleSheet.create({
     root: {
         height: SCENE_HEIGHT,
         alignItems: 'center',
@@ -97,9 +97,9 @@ const styles = StyleSheet.create({
         borderRadius: DISC / 2,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
+        backgroundColor: c.surface,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        borderColor: c.line,
     },
     ring: {
         position: 'absolute',
@@ -107,8 +107,8 @@ const styles = StyleSheet.create({
         height: DISC,
         borderRadius: DISC / 2,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        borderColor: c.line,
     },
-});
+}));
 
 export default IconPlaceholder;

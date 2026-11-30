@@ -5,13 +5,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { hapticLight } from '@/lib/haptics';
 import { sortBucketKey, sortCardKey } from '@/lib/algorithms/tutorial-keys';
 import type { ChapterId, SortBucket, SortCard } from '@/lib/tutorials/types';
-import {
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
-} from '../theme';
 import { useTutorialCopy } from '../use-tutorial-copy';
-import { themedStyles, tint } from '@/lib/theme/tokens';
+import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
 
 interface Props {
     readonly chapterId: ChapterId;
@@ -41,6 +36,7 @@ const SortInteraction: React.FC<Props> = ({
     onUnlockedChange,
 }) => {
     const styles = useStyles();
+    const colors = useColors();
     const t = useTutorialCopy();
     const [placed, setPlaced] = useState<Readonly<Record<string, string>>>({});
     const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
@@ -130,7 +126,7 @@ const SortInteraction: React.FC<Props> = ({
                                 <MaterialIcons
                                     name={bucket.icon}
                                     size={16}
-                                    color={TUTORIAL_ACCENT}
+                                    color={colors.accentMark}
                                 />
                                 <Text style={styles.bucketLabel}>
                                     {t(sortBucketKey(chapterId, slideId, bucket.id))}
@@ -138,7 +134,7 @@ const SortInteraction: React.FC<Props> = ({
                             </View>
                             {contents.map((card) => (
                                 <View key={card.id} style={styles.placedChip}>
-                                    <MaterialIcons name="check" size={13} color={TUTORIAL_ACCENT} />
+                                    <MaterialIcons name="check" size={13} color={colors.accentMark} />
                                     <Text style={styles.placedText}>
                                         {t(sortCardKey(chapterId, slideId, card.id))}
                                     </Text>
@@ -174,8 +170,8 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         borderColor: c.trackBorder,
     },
     cardSelected: {
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
-        borderColor: TUTORIAL_ACCENT,
+        backgroundColor: c.surface,
+        borderColor: c.ink,
     },
     cardText: {
         color: c.ink,
@@ -215,9 +211,9 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         alignItems: 'center',
         gap: 4,
         borderRadius: 999,
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
+        backgroundColor: c.surface,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        borderColor: c.line,
         paddingHorizontal: 8,
         paddingVertical: 5,
     },

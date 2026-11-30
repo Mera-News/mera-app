@@ -15,8 +15,6 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import {
     BREATH_MS,
     SCENE_HEIGHT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
 } from '../theme';
 import { themedStyles, tint } from '@/lib/theme/tokens';
 
@@ -109,8 +107,8 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         gap: 6,
     },
     cardAccent: {
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        backgroundColor: c.surface,
+        borderColor: c.line,
     },
     cardMuted: {
         backgroundColor: c.trackFill,
@@ -122,7 +120,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         backgroundColor: tint(c.ink, 0.22),
     },
     lineAccent: {
-        backgroundColor: TUTORIAL_ACCENT_EDGE,
+        backgroundColor: c.ink3,
     },
     lineWide: { width: '82%' },
     lineNarrow: { width: '48%' },

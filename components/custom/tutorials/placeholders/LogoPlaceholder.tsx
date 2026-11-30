@@ -1,8 +1,9 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { themedStyles } from '@/lib/theme/tokens';
 import MeraLogo from '@/components/custom/MeraLogo';
-import { SCENE_HEIGHT, TUTORIAL_ACCENT_EDGE, TUTORIAL_ACCENT_SOFT } from '../theme';
+import { SCENE_HEIGHT } from '../theme';
 
 /**
  * `{ kind: 'logo' }` — the animated Mera mark inside a soft disc.
@@ -15,17 +16,20 @@ import { SCENE_HEIGHT, TUTORIAL_ACCENT_EDGE, TUTORIAL_ACCENT_SOFT } from '../the
  * reanimated hooks (see that file's header), so there is nothing to animate
  * here — this is layout only, and deliberately hook-free.
  */
-const LogoPlaceholder: React.FC = () => (
+const LogoPlaceholder: React.FC = () => {
+    const styles = useStyles();
+    return (
     <View style={styles.root} pointerEvents="none">
         <View style={styles.disc}>
             <MeraLogo size={104} animated />
         </View>
     </View>
-);
+    );
+};
 
 const DISC = 148;
 
-const styles = StyleSheet.create({
+const useStyles = themedStyles((c) => StyleSheet.create({
     root: {
         height: SCENE_HEIGHT,
         alignItems: 'center',
@@ -37,10 +41,10 @@ const styles = StyleSheet.create({
         borderRadius: DISC / 2,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
+        backgroundColor: c.surface,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        borderColor: c.line,
     },
-});
+}));
 
 export default LogoPlaceholder;

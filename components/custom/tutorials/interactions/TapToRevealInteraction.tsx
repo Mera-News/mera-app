@@ -5,11 +5,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { hapticLight } from '@/lib/haptics';
 import { revealLabelKey, revealTextKey } from '@/lib/algorithms/tutorial-keys';
 import type { ChapterId, RevealTarget } from '@/lib/tutorials/types';
-import {
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
-} from '../theme';
 import { useTutorialCopy } from '../use-tutorial-copy';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 
@@ -86,7 +81,7 @@ const TapToRevealInteraction: React.FC<Props> = ({
                             <MaterialIcons
                                 name={target.icon}
                                 size={18}
-                                color={isOpen ? TUTORIAL_ACCENT : colors.ink2}
+                                color={isOpen ? colors.accentMark : colors.ink2}
                             />
                             <Text style={styles.label}>
                                 {t(revealLabelKey(chapterId, slideId, target.id))}
@@ -128,8 +123,8 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         borderColor: c.trackBorder,
     },
     rowOpen: {
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        backgroundColor: c.surface,
+        borderColor: c.line,
     },
     rowHead: {
         flexDirection: 'row',

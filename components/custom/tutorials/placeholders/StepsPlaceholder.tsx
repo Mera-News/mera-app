@@ -15,9 +15,6 @@ import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import {
     SCENE_HEIGHT,
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
 } from '../theme';
 import { themedStyles } from '@/lib/theme/tokens';
 
@@ -134,12 +131,12 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         borderRadius: BADGE / 2,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
+        backgroundColor: c.surface,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        borderColor: c.line,
     },
     badgeText: {
-        color: TUTORIAL_ACCENT,
+        color: c.ink,
         fontSize: 12,
         fontWeight: '700',
     },

@@ -5,11 +5,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { hapticLight } from '@/lib/haptics';
 import { beforeAfterKey } from '@/lib/algorithms/tutorial-keys';
 import type { ChapterId } from '@/lib/tutorials/types';
-import {
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
-} from '../theme';
 import { useTutorialCopy } from '../use-tutorial-copy';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 
@@ -71,7 +66,7 @@ const BeforeAfterInteraction: React.FC<Props> = ({
                     <MaterialIcons
                         name={showAfter ? 'lightbulb' : 'help-outline'}
                         size={16}
-                        color={showAfter ? TUTORIAL_ACCENT : colors.ink2}
+                        color={showAfter ? colors.accentMark : colors.ink2}
                     />
                     <Text style={styles.sideLabel}>
                         {showAfter ? t('tutorials.afterLabel') : t('tutorials.beforeLabel')}
@@ -105,8 +100,8 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         borderColor: c.trackBorder,
     },
     cardAfter: {
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        backgroundColor: c.surface,
+        borderColor: c.line,
     },
     head: {
         flexDirection: 'row',

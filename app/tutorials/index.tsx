@@ -1,8 +1,8 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import TutorialsMenuScreen from '@/components/custom/tutorials/TutorialsMenuScreen';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
+import { useColors } from '@/lib/theme/tokens';
 import { router } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
@@ -31,14 +31,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
  * identity rather than trusting its host.
  */
 export default function Tutorials() {
+    const colors = useColors();
     return (
         <GluestackUIProvider>
-            <View style={{ flex: 1 }}>
-                {/* Unpadded wrapper so the backdrop spans the safe areas; the
-                    content below keeps its insets. Same shape as every other
-                    pushed screen in this stack. */}
-                <AbstractGradientBackdrop />
-
+            <View style={{ flex: 1, backgroundColor: colors.base }}>
                 <SafeAreaView testID="tutorials-screen" style={{ flex: 1 }}>
                     <ErrorBoundary level="screen" FallbackComponent={FullScreenErrorFallback}>
                         <TutorialsMenuScreen

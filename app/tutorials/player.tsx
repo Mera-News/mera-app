@@ -1,9 +1,9 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import TutorialPlayer from '@/components/custom/tutorials/TutorialPlayer';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { PRE_AUTH_CHAPTER_ID } from '@/lib/tutorials/chapters';
+import { useColors } from '@/lib/theme/tokens';
 import { router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
@@ -36,13 +36,12 @@ import { View } from 'react-native';
  * lay out identically.
  */
 export default function TutorialPlayerRoute() {
+    const colors = useColors();
     const params = useLocalSearchParams<{ chapter?: string; slide?: string }>();
 
     return (
         <GluestackUIProvider>
-            <View style={{ flex: 1 }}>
-                <AbstractGradientBackdrop />
-
+            <View style={{ flex: 1, backgroundColor: colors.base }}>
                 <ErrorBoundary level="screen" FallbackComponent={FullScreenErrorFallback}>
                     <TutorialPlayer
                         chapterId={params.chapter ?? PRE_AUTH_CHAPTER_ID}

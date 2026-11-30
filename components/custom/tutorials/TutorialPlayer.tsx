@@ -9,10 +9,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EASE } from '@/lib/motion';
 import { chapterTitleKey } from '@/lib/algorithms/tutorial-keys';
 import SlideView from './SlideView';
-import {
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-} from './theme';
 import { CARD_IN_MS, TURN_FRACTION, TURN_VELOCITY, useTutorialPlayer } from './useTutorialPlayer';
 import { useTutorialCopy } from './use-tutorial-copy';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
@@ -120,7 +116,7 @@ const TutorialPlayer: React.FC<TutorialPlayerProps> = ({
             <View style={[styles.root, styles.empty, { paddingTop: insets.top + 12 }]}>
                 <Text style={styles.emptyText}>{t('tutorials.empty')}</Text>
                 <Pressable testID="tutorial-close" onPress={onClose} style={styles.ghostButton}>
-                    <Text style={styles.ghostLabel}>{t('tutorials.close')}</Text>
+                    <Text style={[styles.ghostLabel, index === 0 && styles.primaryLabelDisabled]}>{t('tutorials.close')}</Text>
                 </Pressable>
             </View>
         );
@@ -202,9 +198,9 @@ const TutorialPlayer: React.FC<TutorialPlayerProps> = ({
                     disabled={index === 0}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: index === 0 }}
-                    style={[styles.ghostButton, index === 0 && styles.disabled]}
+                    style={[styles.ghostButton, index === 0 && styles.primaryDisabled]}
                 >
-                    <Text style={styles.ghostLabel}>{t('tutorials.back')}</Text>
+                    <Text style={[styles.ghostLabel, index === 0 && styles.primaryLabelDisabled]}>{t('tutorials.back')}</Text>
                 </Pressable>
 
                 <Pressable
@@ -213,9 +209,9 @@ const TutorialPlayer: React.FC<TutorialPlayerProps> = ({
                     disabled={!canAdvance}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: !canAdvance }}
-                    style={[styles.primaryButton, !canAdvance && styles.disabled]}
+                    style={[styles.primaryButton, !canAdvance && styles.primaryDisabled]}
                 >
-                    <Text style={styles.primaryLabel}>{nextLabel}</Text>
+                    <Text style={[styles.primaryLabel, !canAdvance && styles.primaryLabelDisabled]}>{nextLabel}</Text>
                 </Pressable>
             </View>
         </View>
@@ -276,7 +272,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         backgroundColor: c.trackBorder,
     },
     progressCellDone: {
-        backgroundColor: TUTORIAL_ACCENT,
+        backgroundColor: c.accent,
     },
     footer: {
         flexDirection: 'row',
@@ -303,17 +299,21 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         alignItems: 'center',
         borderRadius: 999,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
-        backgroundColor: TUTORIAL_ACCENT,
+        borderColor: c.accent,
+        backgroundColor: c.accent,
         paddingVertical: 12,
     },
     primaryLabel: {
-        color: '#000000',
+        color: c.onAccent,
         fontSize: 14,
         fontWeight: '700',
     },
-    disabled: {
-        opacity: 0.4,
+    primaryDisabled: {
+        backgroundColor: c.surface,
+        borderColor: c.line,
+    },
+    primaryLabelDisabled: {
+        color: c.ink3,
     },
 }));
 

@@ -15,11 +15,8 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import type { MaterialIconName } from '@/lib/tutorials/types';
 import {
     SCENE_HEIGHT,
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
 } from '../theme';
-import { themedStyles } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
 
 const ORBIT_MS = 9000;
 const RADIUS = 76;
@@ -38,6 +35,7 @@ const DOTS = 5;
  */
 const OrbitPlaceholder: React.FC<{ readonly name: MaterialIconName }> = ({ name }) => {
     const styles = useStyles();
+    const colors = useColors();
     const spin = useSharedValue(0);
     // Off screen, Lite or Reduce Motion: the placeholder holds a still frame.
     const focusedAndFront = useAnimationsActive();
@@ -84,7 +82,7 @@ const OrbitPlaceholder: React.FC<{ readonly name: MaterialIconName }> = ({ name 
                 })}
             </Animated.View>
             <View style={styles.core}>
-                <MaterialIcons name={name} size={36} color={TUTORIAL_ACCENT} />
+                <MaterialIcons name={name} size={36} color={colors.accentMark} />
             </View>
         </View>
     );
@@ -119,7 +117,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         width: DOT,
         height: DOT,
         borderRadius: DOT / 2,
-        backgroundColor: TUTORIAL_ACCENT_EDGE,
+        backgroundColor: c.accentMark,
     },
     core: {
         width: CORE,
@@ -127,9 +125,9 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         borderRadius: CORE / 2,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
+        backgroundColor: c.surface,
         borderWidth: 1,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        borderColor: c.line,
     },
 }));
 

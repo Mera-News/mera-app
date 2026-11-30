@@ -11,11 +11,6 @@ import { buildMenuModel } from '@/lib/tutorials/menu';
 import { chapterSubtitleKey, chapterTitleKey } from '@/lib/algorithms/tutorial-keys';
 import { useTutorialsStore } from '@/lib/stores/tutorials-store';
 import type { ChapterId, ChapterLevel } from '@/lib/tutorials/types';
-import {
-    TUTORIAL_ACCENT,
-    TUTORIAL_ACCENT_EDGE,
-    TUTORIAL_ACCENT_SOFT,
-} from './theme';
 import { useTutorialCopy } from './use-tutorial-copy';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 
@@ -99,7 +94,7 @@ const TutorialsMenuScreen: React.FC<TutorialsMenuScreenProps> = ({
                                     <MaterialIcons
                                         name={chapter.icon}
                                         size={20}
-                                        color={isDone ? TUTORIAL_ACCENT : colors.ink2}
+                                        color={isDone ? colors.accentMark : colors.ink2}
                                     />
                                 </View>
 
@@ -117,7 +112,7 @@ const TutorialsMenuScreen: React.FC<TutorialsMenuScreenProps> = ({
                                         <MaterialIcons
                                             name="check-circle"
                                             size={18}
-                                            color={TUTORIAL_ACCENT}
+                                            color={colors.accentMark}
                                             // The tick is the only thing marking
                                             // a finished row, so it carries the
                                             // word for anyone not seeing colour.
@@ -209,8 +204,8 @@ const useStyles = themedStyles((c) => StyleSheet.create({
         borderColor: c.trackBorder,
     },
     rowIconDone: {
-        backgroundColor: TUTORIAL_ACCENT_SOFT,
-        borderColor: TUTORIAL_ACCENT_EDGE,
+        backgroundColor: c.surface,
+        borderColor: c.line,
     },
     rowBody: { flex: 1, gap: 3 },
     rowTitle: {
