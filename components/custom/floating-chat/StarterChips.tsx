@@ -49,14 +49,14 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   },
   chip: {
     borderWidth: 1,
-    borderColor: c.accentMark,
+    borderColor: c.line,
     borderRadius: 20,
     backgroundColor: 'transparent',
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
   chipText: {
-    color: c.accentText,
+    color: c.ink,
     // Slightly smaller than the uniform chat body (15) so chips read as chrome.
     fontSize: 13,
     lineHeight: 18,

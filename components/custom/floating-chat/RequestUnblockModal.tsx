@@ -24,7 +24,7 @@ import { fetchMessagesForConversation } from '@/lib/database/services/conversati
 import logger from '@/lib/logger';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useThemeMode } from '@/lib/theme/tokens';
+import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
 export interface RequestUnblockModalProps {
   isOpen: boolean;
@@ -43,6 +43,7 @@ export default function RequestUnblockModal({
   onSubmitted,
 }: RequestUnblockModalProps) {
   const themeMode = useThemeMode();
+  const colors = useColors();
   const { t } = useTranslation();
   const [feedback, setFeedback] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -104,7 +105,7 @@ export default function RequestUnblockModal({
   return (
     <Modal isOpen={isOpen} onClose={resetAndClose} size="md">
       <ModalBackdrop />
-      <ModalContent>
+      <ModalContent style={{ backgroundColor: colors.modalBase, shadowOpacity: 0, elevation: 0 }}>
         <ModalHeader className="border-line pb-4">
           <Text className="text-xl font-semibold text-red-400">
             {t('floatingChat.requestUnblock.modalTitle')}

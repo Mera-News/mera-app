@@ -79,7 +79,7 @@ export const StatusIndicator: React.FC<StatusIndicatorProps> = ({
           // Not an element of its own: the state word is in the label beside it.
           <ActivityIndicator
             size="small"
-            color={colors.accentMark}
+            color={colors.ink2}
             accessible={false}
             testID={testID && `${testID}-spinner`}
           />
@@ -88,7 +88,7 @@ export const StatusIndicator: React.FC<StatusIndicatorProps> = ({
             {...DECORATIVE_ICON_A11Y}
             name={status === 'done' ? 'check' : 'block'}
             size={glyph}
-            color={status === 'done' ? colors.accentMark : colors.negative}
+            color={status === 'done' ? colors.ink2 : colors.negative}
             testID={testID && `${testID}-${status}`}
           />
         )}

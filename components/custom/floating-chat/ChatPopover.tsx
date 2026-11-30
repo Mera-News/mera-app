@@ -10,7 +10,6 @@
 // header's avatar slot on the same progress, and back down on close.
 
 import MeraLogo from '@/components/custom/MeraLogo';
-import ModalMaterial from '@/components/custom/ModalMaterial';
 import { GlyphSafeIconButton } from './glyph-safe';
 import AboutMeraModal from './AboutMeraModal';
 import ReadinessBadge from './ReadinessBadge';
@@ -342,11 +341,10 @@ const ChatPopover: React.FC<ChatPopoverProps> = ({ children }) => {
             <Animated.View
                 style={[
                     styles.panel,
-                    { top: panelTop, left: PANEL_INSET, right: PANEL_INSET, borderColor: colors.line },
+                    { top: panelTop, left: PANEL_INSET, right: PANEL_INSET, borderColor: colors.line, backgroundColor: colors.modalBase },
                     panelStyle,
                 ]}
             >
-                <ModalMaterial />
                 {/* The header arrives WITH the panel, on the panel's own morph.
                     A separate reveal after the morph settled made it pop in
                     220ms after the body (audit F10). */}

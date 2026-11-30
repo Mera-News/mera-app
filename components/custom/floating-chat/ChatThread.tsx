@@ -16,7 +16,7 @@ import {
   type PromptInputHandle,
 } from '@/components/ui/chat-ai';
 import { hapticLight } from '@/lib/haptics';
-import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { stopChatTurn } from '@/lib/chat-session/chat-session';
 import { useCloudChatStore } from '@/lib/stores/cloud-chat-store';
 import {
@@ -697,7 +697,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     marginBottom: 8,
     padding: 12,
     borderRadius: 12,
-    backgroundColor: tint(c.negative, 0.12),
+    backgroundColor: c.surface,
   },
   blockedBody: {
     flex: 1,
@@ -716,9 +716,9 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 7,
     borderRadius: 16,
-    backgroundColor: tint(c.negative, 0.18),
+    backgroundColor: c.surface,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: tint(c.negative, 0.5),
+    borderColor: c.line,
   },
   requestText: {
     color: c.negative,
@@ -744,7 +744,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: tint(c.negative, 0.5),
+    borderColor: c.line,
   },
   retryFrame: {
     alignSelf: 'flex-start',

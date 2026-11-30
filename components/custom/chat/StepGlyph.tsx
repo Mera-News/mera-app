@@ -81,7 +81,7 @@ export const StepGlyph: React.FC<StepGlyphProps> = ({ kind, state, delayMs = 0 }
 
   let body: React.ReactNode;
   if (showTick) {
-    body = <Tick draw={state === 'landing' && motion} color={colors.accentMark} />;
+    body = <Tick draw={state === 'landing' && motion} color={colors.ink2} />;
   } else {
     // A plain working row has no file of its own: it plays the thinking one, so the row a
     // reader watches during a model call is never a still dot.
