@@ -33,7 +33,7 @@ cssInterop(PrimitiveIcon, {
 });
 
 const fabStyle = tva({
-  base: 'group/fab bg-primary-500 rounded-full z-20 p-4 flex-row items-center justify-center absolute hover:bg-primary-600 active:bg-primary-700 disabled:opacity-40 disabled:pointer-events-all disabled:cursor-not-allowed data-[focus=true]:web:outline-none data-[focus-visible=true]:web:ring-2 data-[focus-visible=true]:web:ring-indicator-info shadow-hard-2',
+  base: 'group/fab bg-accent rounded-full z-20 p-4 flex-row items-center justify-center absolute active:bg-ink-2 disabled:opacity-40 disabled:pointer-events-all disabled:cursor-not-allowed data-[focus=true]:web:outline-none data-[focus-visible=true]:web:ring-2 data-[focus-visible=true]:web:ring-indicator-info',
   variants: {
     size: {
       sm: 'px-2.5 py-2.5',
@@ -52,7 +52,7 @@ const fabStyle = tva({
 });
 
 const fabLabelStyle = tva({
-  base: 'text-typography-50 font-normal font-body tracking-md text-left mx-2',
+  base: 'text-on-accent font-normal font-body tracking-md text-left mx-2',
   variants: {
     isTruncated: {
       true: '',
@@ -99,7 +99,7 @@ const fabLabelStyle = tva({
 });
 
 const fabIconStyle = tva({
-  base: 'text-typography-50 fill-none',
+  base: 'text-on-accent fill-none',
   variants: {
     size: {
       '2xs': 'h-3 w-3',

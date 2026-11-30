@@ -18,7 +18,7 @@ const accordionStyle = tva({
   base: 'w-full',
   variants: {
     variant: {
-      filled: 'bg-white shadow-hard-2',
+      filled: 'bg-surface',
       unfilled: '',
     },
     size: {
@@ -39,7 +39,7 @@ const accordionItemStyle = tva({
   },
 });
 const accordionTitleTextStyle = tva({
-  base: 'text-typography-900 font-bold flex-1 text-left',
+  base: 'text-ink font-bold flex-1 text-left',
   parentVariants: {
     size: {
       sm: 'text-sm',
@@ -49,7 +49,7 @@ const accordionTitleTextStyle = tva({
   },
 });
 const accordionIconStyle = tva({
-  base: 'text-typography-900 fill-none',
+  base: 'text-ink fill-none',
   parentVariants: {
     size: {
       '2xs': 'h-3 w-3',
@@ -62,7 +62,7 @@ const accordionIconStyle = tva({
   },
 });
 const accordionContentTextStyle = tva({
-  base: 'text-typography-700 font-normal',
+  base: 'text-ink-2 font-normal',
   parentVariants: {
     size: {
       sm: 'text-sm',

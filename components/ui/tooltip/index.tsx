@@ -34,11 +34,11 @@ const tooltipStyle = tva({
 });
 
 const tooltipContentStyle = tva({
-  base: 'py-1 px-3 rounded-sm bg-background-900 web:pointer-events-auto',
+  base: 'py-1 px-3 rounded-sm bg-surface-raised border border-line web:pointer-events-auto',
 });
 
 const tooltipTextStyle = tva({
-  base: 'font-normal tracking-normal web:select-none text-xs text-typography-50',
+  base: 'font-normal tracking-normal web:select-none text-xs text-ink',
 
   variants: {
     isTruncated: {

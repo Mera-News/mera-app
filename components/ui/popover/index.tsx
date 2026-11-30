@@ -68,7 +68,7 @@ const popoverStyle = tva({
 });
 
 const popoverArrowStyle = tva({
-  base: 'bg-background-0 z-[1] border absolute overflow-hidden h-3.5 w-3.5 border-outline-100',
+  base: 'bg-surface z-[1] border absolute overflow-hidden h-3.5 w-3.5 border-line',
   variants: {
     placement: {
       'top left':

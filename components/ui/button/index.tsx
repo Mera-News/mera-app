@@ -41,50 +41,41 @@ cssInterop(PrimitiveIcon, {
 /**
  * THE RADIUS LIVES ON THE BASE, AND ONLY ON THE BASE.
  *
- * Buttons are pills (`rounded-full`, was gluestack's `rounded` = 4px). The size
- * variants below set padding and height only, and no call site overrides the
- * radius — a grep of every `<Button` for `rounded-*` returns nothing — so this
- * one class is the shape of all ~85 buttons in the app. Change it here or not
- * at all; a per-call-site override is how a design language stops being one.
+ * Buttons are 14pt-radius rectangles (the flat look; were pills). The size
+ * variants set padding and height only, and no call site overrides the radius,
+ * so this one class is the shape of every button in the app. Change it here or
+ * not at all. `variant="link"` sets `px-0` and no fill, so its radius is
+ * invisible.
  *
- * The fill is deliberately UNCHANGED. Shape moved, colour did not: a CTA has to
- * read as the one tappable thing on a screen, and a translucent primary over a
- * card or a photo is exactly the legibility problem that got a translucent
- * panel rejected on the menu and the toast. The quiet variants (`outline`,
- * `link`) were already transparent and still are.
- *
- * Two shapes worth looking at before touching this: `variant="link"` sets
- * `px-0`, so its pill is invisible and harmless, and a FULL-WIDTH button reads
- * very differently as a pill than as a rectangle. The precedent for the wide
- * one is good: the old email capture page shipped `h-14 rounded-full` by hand
- * and it stayed.
+ * The primary fill is the ink button (`accent` on `on-accent`), never the
+ * crimson signal colour: crimson is a mark, not a button.
  */
 // DISABLED IS NEUTRAL GREY (owner), never a dimmed accent: a solid button
-// takes the quiet `surface-raised` fill, an outline the `line` edge, and every
+// takes the `surface` fill with a `line` edge, an outline the `line` edge, and every
 // label and icon `ink-3`, in both themes. No opacity. The disabled state still
 // reaches VoiceOver through the primitive's accessibilityState.
 const buttonStyle = tva({
-  base: 'group/button rounded-full bg-primary-500 flex-row items-center justify-center data-[focus-visible=true]:web:outline-none data-[focus-visible=true]:web:ring-2 gap-2',
+  base: 'group/button rounded-[14px] bg-accent flex-row items-center justify-center data-[focus-visible=true]:web:outline-none data-[focus-visible=true]:web:ring-2 gap-2',
   variants: {
     action: {
-      // Modals board `.pri`: solid #E78A53, no overlay (the old primary-500 read washed out).
+      // The ink button: `.btn` on the flat board.
       primary:
-        'bg-accent data-[hover=true]:bg-accent data-[active=true]:bg-[#D97A43] border-accent data-[focus-visible=true]:web:ring-indicator-info',
+        'bg-accent data-[hover=true]:bg-accent data-[active=true]:bg-ink-2 border-accent data-[focus-visible=true]:web:ring-indicator-info',
       secondary:
-        'bg-secondary-500 border-secondary-300 data-[hover=true]:bg-secondary-600 data-[hover=true]:border-secondary-400 data-[active=true]:bg-secondary-700 data-[active=true]:border-secondary-700 data-[focus-visible=true]:web:ring-indicator-info',
+        'bg-surface-raised border-line data-[hover=true]:bg-surface-raised data-[active=true]:bg-surface data-[focus-visible=true]:web:ring-indicator-info',
       positive:
         'bg-success-500 border-success-300 data-[hover=true]:bg-success-600 data-[hover=true]:border-success-400 data-[active=true]:bg-success-700 data-[active=true]:border-success-500 data-[focus-visible=true]:web:ring-indicator-info',
       // Modals board `.neg`: #E5484D with a white label.
       negative:
         'bg-[#E5484D] border-[#E5484D] data-[hover=true]:bg-[#E5484D] data-[active=true]:bg-[#D13D42] data-[focus-visible=true]:web:ring-indicator-info',
       default:
-        'bg-transparent data-[hover=true]:bg-background-50 data-[active=true]:bg-transparent',
+        'bg-transparent data-[hover=true]:bg-surface data-[active=true]:bg-transparent',
     },
     variant: {
       link: 'px-0',
       outline:
-        'bg-transparent border data-[hover=true]:bg-background-50 data-[active=true]:bg-transparent data-[disabled=true]:border-line',
-      solid: 'data-[disabled=true]:bg-surface-raised data-[disabled=true]:border-surface-raised',
+        'bg-transparent border border-line data-[hover=true]:bg-surface data-[active=true]:bg-transparent data-[disabled=true]:border-line',
+      solid: 'data-[disabled=true]:bg-surface data-[disabled=true]:border-line',
     },
 
     size: {
@@ -124,42 +115,38 @@ const buttonStyle = tva({
       action: 'primary',
       variant: 'outline',
       class:
-        'bg-transparent data-[hover=true]:bg-background-50 data-[active=true]:bg-transparent',
+        'bg-transparent data-[hover=true]:bg-surface data-[active=true]:bg-transparent',
     },
     {
-      // Modals board `.sec`: a 1px edge (30% ink).
+      // `.btn.ghost`: a 1px line edge on transparent.
       action: 'secondary',
       variant: 'outline',
       class:
-        'bg-transparent border-edge data-[hover=true]:bg-background-50 data-[active=true]:bg-transparent',
+        'bg-transparent border-line data-[hover=true]:bg-surface data-[active=true]:bg-transparent',
     },
     {
       action: 'positive',
       variant: 'outline',
       class:
-        'bg-transparent data-[hover=true]:bg-background-50 data-[active=true]:bg-transparent',
+        'bg-transparent data-[hover=true]:bg-surface data-[active=true]:bg-transparent',
     },
     {
       action: 'negative',
       variant: 'outline',
       class:
-        'bg-transparent data-[hover=true]:bg-background-50 data-[active=true]:bg-transparent',
+        'bg-transparent data-[hover=true]:bg-surface data-[active=true]:bg-transparent',
     },
   ],
 });
 
 const buttonTextStyle = tva({
-  base: 'text-typography-0 font-semibold font-body web:select-none data-[disabled=true]:text-ink-3',
+  base: 'text-ink font-semibold font-body web:select-none data-[disabled=true]:text-ink-3',
   parentVariants: {
     action: {
-      primary:
-        'text-primary-600 data-[hover=true]:text-primary-600 data-[active=true]:text-primary-700',
-      secondary:
-        'text-typography-500 data-[hover=true]:text-typography-600 data-[active=true]:text-typography-700',
-      positive:
-        'text-success-600 data-[hover=true]:text-success-600 data-[active=true]:text-success-700',
-      negative:
-        'text-error-600 data-[hover=true]:text-error-600 data-[active=true]:text-error-700',
+      primary: 'text-ink',
+      secondary: 'text-ink-2',
+      positive: 'text-positive',
+      negative: 'text-negative',
     },
     variant: {
       link: 'data-[hover=true]:underline data-[active=true]:underline',
@@ -185,8 +172,7 @@ const buttonTextStyle = tva({
     {
       variant: 'solid',
       action: 'secondary',
-      class:
-        'text-typography-800 data-[hover=true]:text-typography-800 data-[active=true]:text-typography-800',
+      class: 'text-ink data-[hover=true]:text-ink data-[active=true]:text-ink',
     },
     {
       variant: 'solid',
@@ -203,8 +189,7 @@ const buttonTextStyle = tva({
     {
       variant: 'outline',
       action: 'primary',
-      class:
-        'text-primary-500 data-[hover=true]:text-primary-500 data-[active=true]:text-primary-500',
+      class: 'text-ink font-semibold text-[15px] data-[hover=true]:text-ink data-[active=true]:text-ink',
     },
     {
       variant: 'outline',
@@ -215,14 +200,19 @@ const buttonTextStyle = tva({
     {
       variant: 'outline',
       action: 'positive',
-      class:
-        'text-primary-500 data-[hover=true]:text-primary-500 data-[active=true]:text-primary-500',
+      class: 'text-ink font-semibold text-[15px] data-[hover=true]:text-ink data-[active=true]:text-ink',
     },
     {
       variant: 'outline',
       action: 'negative',
       class:
-        'text-primary-500 data-[hover=true]:text-primary-500 data-[active=true]:text-primary-500',
+        'text-negative font-semibold text-[15px] data-[hover=true]:text-negative data-[active=true]:text-negative',
+    },
+    {
+      // Links are quiet: ink-3 whatever the action.
+      variant: 'link',
+      action: ['primary', 'secondary', 'positive', 'negative'],
+      class: 'text-ink-3 data-[hover=true]:text-ink-3 data-[active=true]:text-ink-3',
     },
   ],
 });
@@ -244,15 +234,10 @@ const buttonIconStyle = tva({
       xl: 'h-5 w-5',
     },
     action: {
-      primary:
-        'text-primary-600 data-[hover=true]:text-primary-600 data-[active=true]:text-primary-700',
-      secondary:
-        'text-typography-500 data-[hover=true]:text-typography-600 data-[active=true]:text-typography-700',
-      positive:
-        'text-success-600 data-[hover=true]:text-success-600 data-[active=true]:text-success-700',
-
-      negative:
-        'text-error-600 data-[hover=true]:text-error-600 data-[active=true]:text-error-700',
+      primary: 'text-ink',
+      secondary: 'text-ink-2',
+      positive: 'text-positive',
+      negative: 'text-negative',
     },
   },
   parentCompoundVariants: [
@@ -260,13 +245,12 @@ const buttonIconStyle = tva({
       variant: 'solid',
       action: 'primary',
       class:
-        'text-[#121113] data-[hover=true]:text-[#121113] data-[active=true]:text-[#121113]',
+        'text-on-accent data-[hover=true]:text-on-accent data-[active=true]:text-on-accent',
     },
     {
       variant: 'solid',
       action: 'secondary',
-      class:
-        'text-typography-800 data-[hover=true]:text-typography-800 data-[active=true]:text-typography-800',
+      class: 'text-ink data-[hover=true]:text-ink data-[active=true]:text-ink',
     },
     {
       variant: 'solid',
@@ -279,6 +263,11 @@ const buttonIconStyle = tva({
       action: 'negative',
       class:
         'text-white data-[hover=true]:text-white data-[active=true]:text-white',
+    },
+    {
+      variant: 'link',
+      action: ['primary', 'secondary', 'positive', 'negative'],
+      class: 'text-ink-3 data-[hover=true]:text-ink-3 data-[active=true]:text-ink-3',
     },
   ],
 });

@@ -45,7 +45,6 @@ import { useTextScale } from '@/lib/typography/TextScaleContext';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { themedStyles, tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 
-const ACCENT = 'rgb(231, 138, 83)';
 // Bubble surfaces float on the panel; both roles share one, split by alignment.
 // Input field surface (kept distinct from the user bubble tone).
 // Uniform chat type scale — assistant markdown, user bubble, and the input all
@@ -78,6 +77,7 @@ const Conversation = forwardRef<ViewInstance, ConversationProps>(function Conver
   ref,
 ) {
   const styles = useStyles();
+  const markColor = useColors().ink2;
   return (
     <View ref={ref} style={[styles.conversation, style]}>
       {children}
@@ -123,6 +123,7 @@ function ConversationContentInner<T extends { key: string }>(
   }: ConversationContentProps<T>,
 ) {
   const styles = useStyles();
+  const markColor = useColors().ink2;
   // Inverted FlatList renders data[0] at the bottom. Reverse so the newest item
   // (last in `items`) sits at index 0 and therefore at the bottom of the view.
   const data = React.useMemo(() => [...items].reverse(), [items]);
@@ -161,7 +162,7 @@ function ConversationContentInner<T extends { key: string }>(
             <MaterialIcons
               name="hourglass-empty"
               size={18}
-              color={ACCENT}
+              color={markColor}
               // A loose glyph is its own StaticText on iOS (ux2 batch 26).
               accessible={false}
               accessibilityElementsHidden
@@ -194,6 +195,7 @@ export interface MessageProps {
 
 const Message = forwardRef<ViewInstance, MessageProps>(function Message({ role, children }, ref) {
   const styles = useStyles();
+  const markColor = useColors().ink2;
   return (
     <View
       ref={ref}
@@ -244,6 +246,7 @@ const MessageContent = forwardRef<ViewInstance, MessageContentProps>(function Me
   ref,
 ) {
   const styles = useStyles();
+  const markColor = useColors().ink2;
   // Spread rather than written inline: `React.ComponentType<any>` erases the
   // forwardRef-ness of whatever is passed, so JSX refuses `ref` as a literal
   // attribute even though both View and Animated.View accept one.
@@ -342,6 +345,7 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
   const keyboard = useThemeMode();
   const colors = useColors();
   const styles = useStyles();
+  const markColor = useColors().ink2;
   const [text, setText] = useState('');
   useRestartHold(text.trim().length > 0, 'draft:chat', 'hard');
   const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
@@ -504,7 +508,7 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
               <MaterialIcons
                 name="arrow-upward"
                 size={20}
-                color={isSendDisabled ? colors.ink3 : '#FFFFFF'}
+                color={isSendDisabled ? colors.ink3 : colors.onAccent}
                 accessible={false}
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
@@ -514,7 +518,7 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
               <MaterialIcons
                 name="stop"
                 size={22}
-                color="#FFFFFF"
+                color={colors.onAccent}
                 accessible={false}
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
@@ -628,7 +632,7 @@ const useStyles = themedStyles((c, mode) => StyleSheet.create({
     borderRadius: SEND_DISC / 2,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: ACCENT, // primary-400
+    backgroundColor: c.accent, // the ink button
   },
   hideDisc: {
     width: SEND_DISC,
@@ -640,7 +644,7 @@ const useStyles = themedStyles((c, mode) => StyleSheet.create({
     justifyContent: 'center',
   },
   stopIcon: { alignItems: 'center', justifyContent: 'center' },
-  sendDiscPressed: { backgroundColor: 'rgb(203, 121, 73)', transform: [{ scale: 0.9 }] }, // primary-300
+  sendDiscPressed: { backgroundColor: c.ink2, transform: [{ scale: 0.9 }] },
   // Neutral grey like every disabled button (surface-raised fill, ink-3 glyph):
   // no opacity over the accent.
   sendDiscDisabled: { backgroundColor: c.surfaceRaised },

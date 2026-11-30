@@ -19,10 +19,10 @@ export const cardStyle = tva({
       // wants the material composes `GlassPanel`, which already does it
       // correctly — `components/custom/cards/GlassPanel.tsx`. These two keep
       // their opaque fills so a Card with no plate is still a defined surface.
-      elevated: 'bg-background-0',
-      outline: 'border border-outline-200 ',
+      elevated: 'bg-surface',
+      outline: 'border border-line',
       ghost: 'rounded-none',
-      filled: 'bg-background-50',
+      filled: 'bg-surface',
     },
   },
 });

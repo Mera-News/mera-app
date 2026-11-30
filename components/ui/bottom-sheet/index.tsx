@@ -50,6 +50,8 @@ const SHEET_RADIUS = 24;
 const CONTENT_SIDE = 20;
 /** Below the safe-area bottom inset. */
 const CONTENT_BOTTOM = 8;
+/** Where the removed handle row's 17pt used to sit. */
+const CONTENT_TOP = 17;
 /** A full-height sheet stops this far under the status bar. */
 const FULL_HEIGHT_TOP_GAP = 8;
 
@@ -73,7 +75,7 @@ const PRESENT_FALLBACK_MS = 150;
 
 /**
  * The ONE bottom sheet (FinalMotion "Sheets"): an RN Modal over the tab bar,
- * the 78% scrim, the ModalMaterial surface with a grab handle. Rises 320 ms
+ * the scrim, the flat ModalMaterial surface (no grab handle). Rises 320 ms
  * ease-out, leaves 220 ms; drag down to dismiss; Reduce Motion and Lite fade in place.
  *
  * The rise waits until the sheet can be SEEN (the Modal presented AND the sheet
@@ -253,17 +255,11 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
                             style={[styles.sheetClip, fullHeight && styles.grow, { borderTopColor: colors.line }]}
                         >
                             <ModalMaterial />
-                            <View style={styles.handleRow}>
-                                <View
-                                    testID={testID ? `${testID}-handle` : undefined}
-                                    style={[styles.handle, { backgroundColor: colors.ink3 }]}
-                                />
-                            </View>
                             <View
                                 testID={testID ? `${testID}-content` : undefined}
                                 style={[
                                     fullHeight ? styles.grow : styles.contentSides,
-                                    { paddingBottom: bottomInset + CONTENT_BOTTOM },
+                                    { paddingTop: CONTENT_TOP, paddingBottom: bottomInset + CONTENT_BOTTOM },
                                 ]}
                             >
                                 {children}
@@ -279,15 +275,13 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
 const styles = StyleSheet.create({
     fill: { flex: 1, justifyContent: 'flex-end' },
     // Sheet board: full width, square to the screen's bottom edge, 24pt top
-    // corners and a 1pt top hairline; the ModalMaterial glass stays.
+    // corners and a 1pt top hairline; flat base fill, no grab handle.
     sheetClip: {
         borderTopLeftRadius: SHEET_RADIUS,
         borderTopRightRadius: SHEET_RADIUS,
         borderTopWidth: 1,
         overflow: 'hidden',
     },
-    handleRow: { alignItems: 'center', paddingTop: 8, paddingBottom: 4 },
-    handle: { width: 40, height: 5, borderRadius: 2.5 },
     contentSides: { paddingHorizontal: CONTENT_SIDE },
     grow: { flex: 1 },
 });

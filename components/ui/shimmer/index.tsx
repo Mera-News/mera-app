@@ -7,7 +7,6 @@ import Animated, {
     withRepeat,
     withTiming,
 } from 'react-native-reanimated';
-import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { useAnimationsActive } from '@/lib/hooks/use-is-focused-safe';
 import { EASE, MOTION } from '@/lib/motion';
@@ -15,8 +14,8 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
 /**
- * The shared loading light (FinalMotion "Loading placeholders"): a soft band
- * sweeps across, 1.6 s linear, only after the first 200 ms, and never under
+ * The shared loading light (FinalMotion "Loading placeholders"): a flat line-coloured
+ * band sweeps across, 1.6 s linear, only after the first 200 ms, and never under
  * Reduce Motion, Lite, or while the screen is not being looked at.
  *
  * Three uses only: grey placeholders (`Shimmer`), the "Updating your feed"
@@ -63,7 +62,7 @@ export interface ShimmerProps {
     style?: StyleProp<ViewStyle>;
 }
 
-/** A grey placeholder block with the sweep. */
+/** A flat surface track with a moving line-coloured block (no gradient); at rest in Lite and Reduce Motion. */
 export function Shimmer({ width = '100%', height = 16, radius = 6, style }: ShimmerProps) {
     const colors = useColors();
     const [w, setW] = useState(0);
@@ -78,18 +77,7 @@ export function Shimmer({ width = '100%', height = 16, radius = 6, style }: Shim
             style={[{ width, height, borderRadius: radius, backgroundColor: colors.surface, overflow: 'hidden' }, style]}
         >
             {w > 0 ? (
-                <Animated.View style={[styles.band, { width: band }, bandStyle]}>
-                    <Svg width="100%" height="100%">
-                        <Defs>
-                            <LinearGradient id="shimmer-band" x1="0" y1="0" x2="1" y2="0">
-                                <Stop offset="0" stopColor={colors.ink} stopOpacity={0} />
-                                <Stop offset="0.5" stopColor={colors.ink} stopOpacity={0.08} />
-                                <Stop offset="1" stopColor={colors.ink} stopOpacity={0} />
-                            </LinearGradient>
-                        </Defs>
-                        <Rect width="100%" height="100%" fill="url(#shimmer-band)" />
-                    </Svg>
-                </Animated.View>
+                <Animated.View style={[styles.band, { width: band, backgroundColor: colors.line }, bandStyle]} />
             ) : null}
         </View>
     );

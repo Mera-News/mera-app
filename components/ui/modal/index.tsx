@@ -72,15 +72,14 @@ const modalBackdropStyle = tva({
 /**
  * ## The material (Modals board)
  *
- * Every sheet and dialog wears `ModalMaterial`: an opaque base with the warm
- * orange, violet and blue glow. Opaque because nothing behind a modal may read
- * through its copy. The dim behind is 78% black (the backdrop below).
+ * Every sheet and dialog wears `ModalMaterial`: the flat base fill, with a line
+ * border and no shadow. Opaque because nothing behind a modal may read through
+ * its copy. The dim behind is the theme's scrim (the backdrop below).
  *
  * ## The three-layer split, which is load-bearing
  *
- * 1. `UIModal.Content` owns the width and the shadow, and must NOT clip: RN
- *    drops a view's shadow the moment that view sets `overflow: hidden`. It
- *    carries the radius anyway, or the shadow is cast as a square.
+ * 1. `UIModal.Content` owns the width and must NOT clip. It carries the
+ *    radius anyway.
  * 2. An inner UNPADDED box owns the radius, the clip and the edge. Unpadded is
  *    not a style preference: Yoga resolves an absolute child's insets against
  *    the parent's CONTENT box, so an absolute-fill material on a padded view
@@ -88,7 +87,7 @@ const modalBackdropStyle = tva({
  * 3. The padding lives on the box that wraps `children`.
  */
 const modalContentStyle = tva({
-  base: 'rounded-2xl shadow-hard-2',
+  base: 'rounded-2xl',
   parentVariants: {
     size: {
       xs: 'w-[60%] max-w-[360px]',

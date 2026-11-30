@@ -4,6 +4,7 @@ import { Switch as RNSwitch } from 'react-native';
 import { createSwitch } from '@gluestack-ui/core/switch/creator';
 import { tva, withStyleContext } from '@gluestack-ui/utils/nativewind-utils';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
+import { useColors } from '@/lib/theme/tokens';
 
 const UISwitch = createSwitch({
   Root: withStyleContext(RNSwitch),
@@ -27,9 +28,14 @@ const Switch = React.forwardRef<
   React.ComponentRef<typeof UISwitch>,
   ISwitchProps
 >(function Switch({ className, size = 'md', ...props }, ref) {
+  const c = useColors();
   return (
     <UISwitch
       ref={ref}
+      // Flat tokens: line track off, ink track on, the page colour as the thumb on it. A caller's own colours win.
+      trackColor={{ false: c.line, true: c.accent }}
+      thumbColor={props.value ? c.onAccent : c.ink3}
+      ios_backgroundColor={c.line}
       {...props}
       className={switchStyle({ size, class: className })}
     />

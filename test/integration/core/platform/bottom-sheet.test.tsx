@@ -1,6 +1,6 @@
 /**
  * The one BottomSheet's geometry (Sheet board): edge to edge, top corners only, a top hairline,
- * 20pt content sides, the safe-area bottom plus 8, a 40x5 handle. Mocked: the RN Modal native
+ * 20pt content sides, the safe-area bottom plus 8, no grab handle. Mocked: the RN Modal native
  * spec, Reanimated's reduced-motion read and the safe-area insets (a home-indicator phone).
  */
 import React from 'react';
@@ -62,7 +62,7 @@ it('rounds the top corners only, with a 1pt top hairline', async () => {
 it('pads content 20 at the sides and the safe-area bottom plus 8', async () => {
     await sheet();
     expect(styleOf('s-content')).toMatchObject({ paddingHorizontal: 20, paddingBottom: 42 });
-    expect(styleOf('s-handle')).toMatchObject({ width: 40, height: 5 });
+    expect(screen.queryByTestId('s-handle')).toBeNull();
 });
 
 it('a full-height sheet gives its content the full width', async () => {

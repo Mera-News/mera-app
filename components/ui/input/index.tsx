@@ -4,6 +4,7 @@ import { createInput } from '@gluestack-ui/core/input/creator';
 import { View, Pressable, TextInput } from 'react-native';
 import { maxFontSizeMultiplierFor, type FontScaleTier } from '@/lib/algorithms/policy';
 import { useTextScale } from '@/lib/typography/TextScaleContext';
+import { useThemeMode } from '@/lib/theme/tokens';
 import {
   tva,
   withStyleContext,
@@ -36,7 +37,7 @@ cssInterop(PrimitiveIcon, {
 });
 
 const inputStyle = tva({
-  base: 'border-background-300 flex-row overflow-hidden content-center data-[hover=true]:border-outline-400 data-[focus=true]:border-primary-700 data-[focus=true]:hover:border-primary-700 data-[disabled=true]:opacity-40 data-[disabled=true]:hover:border-background-300 items-center',
+  base: 'border-line flex-row overflow-hidden content-center data-[hover=true]:border-ink-3 data-[focus=true]:border-ink data-[focus=true]:hover:border-ink data-[disabled=true]:opacity-40 data-[disabled=true]:hover:border-line items-center',
 
   variants: {
     size: {
@@ -60,7 +61,7 @@ const inputStyle = tva({
 });
 
 const inputIconStyle = tva({
-  base: 'justify-center items-center text-typography-400 fill-none',
+  base: 'justify-center items-center text-ink-3 fill-none',
   parentVariants: {
     size: {
       '2xs': 'h-3 w-3',
@@ -78,7 +79,7 @@ const inputSlotStyle = tva({
 });
 
 const inputFieldStyle = tva({
-  base: 'flex-1 text-typography-900 font-body py-0 px-3 placeholder:text-typography-500 h-full ios:leading-[0px] web:cursor-text web:data-[disabled=true]:cursor-not-allowed',
+  base: 'flex-1 text-ink font-body py-0 px-3 placeholder:text-ink-3 h-full ios:leading-[0px] web:cursor-text web:data-[disabled=true]:cursor-not-allowed',
 
   parentVariants: {
     variant: {
@@ -200,6 +201,7 @@ const InputField = React.forwardRef<
 >(function InputField({ className, scaleTier = 'content', ...props }, ref) {
   const { variant: parentVariant, size: parentSize } = useStyleContext(SCOPE);
   const userScale = useTextScale();
+  const mode = useThemeMode();
 
   return (
     <UIInput.Input
@@ -208,6 +210,7 @@ const InputField = React.forwardRef<
       // unbounded OS text scaling overflows it. Before `{...props}` so a call
       // site can still override.
       maxFontSizeMultiplier={maxFontSizeMultiplierFor(scaleTier, userScale)}
+      keyboardAppearance={mode}
       {...props}
       className={inputFieldStyle({
         parentVariants: {
