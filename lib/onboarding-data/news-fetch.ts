@@ -4,7 +4,7 @@
 // come through here (never `getArticlesForStories`: that is feed-sync's quota partition).
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import ArticleService from '@/lib/article-service';
+import { ArticleService } from '@/lib/article-service';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
@@ -21,8 +21,11 @@ type Settled = { key: string; status: 'ready' | 'empty' | 'error'; articles: rea
 const serverCountry = (code: string | null): string | null =>
     code && code.length === 2 ? (alpha2ToAlpha3(code) ?? code) : code;
 
-/** `countryCode` null is World. `retry()` refetches; a connection that returns refetches by itself. */
-export function useHeadlineGroup(countryCode: string | null): HeadlinePage & { retry: () => void } {
+/**
+ * `countryCode` null is World. `retry()` refetches; a connection that returns refetches by itself.
+ * `enabled` false sends nothing (the country group before step 1 is answered) and reads as loading.
+ */
+export function useHeadlineGroup(countryCode: string | null, enabled = true): HeadlinePage & { retry: () => void } {
     const isConnected = useIsConnected();
     const language = useAppLanguage();
     const country = serverCountry(countryCode);
@@ -34,7 +37,7 @@ export function useHeadlineGroup(countryCode: string | null): HeadlinePage & { r
     const doneKey = useRef<string | null>(null);
 
     useEffect(() => {
-        if (!isConnected || doneKey.current === key) return;
+        if (!enabled || !isConnected || doneKey.current === key) return;
         let live = true;
         ArticleService.getWorldHeadlines(country, { first: HEADLINES_PER_GROUP, language })
             .then((page) => {
@@ -51,7 +54,7 @@ export function useHeadlineGroup(countryCode: string | null): HeadlinePage & { r
         return () => {
             live = false;
         };
-    }, [key, country, language, isConnected, attempt]);
+    }, [key, country, language, isConnected, attempt, enabled]);
 
     const retry = useCallback(() => {
         doneKey.current = null;

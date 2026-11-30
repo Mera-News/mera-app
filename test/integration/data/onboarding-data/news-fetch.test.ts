@@ -3,7 +3,7 @@
 // real and driven directly; the language document's fallbacks are module state, reset per test.
 import { act, renderHook, waitFor } from '@testing-library/react-native';
 
-import ArticleService, { __resetWorldTopicsSupport } from '@/lib/article-service';
+import { ArticleService, __resetWorldTopicsSupport } from '@/lib/article-service';
 import { useHeadlineGroup } from '@/lib/onboarding-data/news-fetch';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
