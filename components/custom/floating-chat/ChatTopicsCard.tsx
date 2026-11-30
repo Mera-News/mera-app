@@ -52,7 +52,8 @@ import Animated, { ZoomIn } from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { SPRING } from '@/lib/motion';
 import { useTranslation } from 'react-i18next';
-import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 /**
@@ -372,7 +373,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
                 {...DECORATIVE_ICON_A11Y}
                 name={expanded ? 'expand-more' : 'chevron-right'}
                 size={18}
-                color={colors.accentMark}
+                color={colors.ink2}
               />
             )}
 
@@ -404,7 +405,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
             {status === 'pending' && (
               <ActivityIndicator
                 size="small"
-                color={colors.accentMark}
+                color={colors.ink2}
                 testID={`chat-topics-spinner-${factId}`}
               />
             )}
@@ -544,7 +545,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
                         {...DECORATIVE_ICON_A11Y}
                         name={removing ? 'undo' : 'close'}
                         size={14}
-                        color={removing ? colors.accentMark : colors.ink2}
+                        color={colors.ink2}
                       />
                     </GlyphSafeButton>
                   </Animated.View>
@@ -601,10 +602,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
 
 const useStyles = themedStyles((c) => StyleSheet.create({
   card: {
-    backgroundColor: tint(c.accent, 0.08),
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: c.accentMark,
+    ...chatCardStyles(c).card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     gap: 10,
@@ -645,7 +643,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: c.accentMark,
+    borderColor: c.line,
   },
   retryText: { color: c.accentText },
   askButton: {
@@ -657,7 +655,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     marginTop: 6,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: c.accentMark,
+    borderColor: c.line,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: {
@@ -669,8 +667,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: tint(c.accent, 0.45),
-    backgroundColor: tint(c.accent, 0.1),
+    borderColor: c.line,
     maxWidth: '100%',
   },
   chipRemoving: { opacity: 0.6, borderStyle: 'dashed' },

@@ -38,7 +38,8 @@ import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { Dim } from './Dim';
 import { useTranslation } from 'react-i18next';
-import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 
@@ -397,7 +398,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
           {...DECORATIVE_ICON_A11Y}
           name={isFactCheckProposal ? 'fact-check' : 'auto-fix-high'}
           size={18}
-          color={colors.accentMark}
+          color={colors.ink2}
         />
         <Text size="sm" bold style={styles.title}>
           {isFactCheckProposal
@@ -442,7 +443,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
             : row.icon;
           const body = (
             <>
-              <MaterialIcons {...DECORATIVE_ICON_A11Y} name={rowIcon} size={16} color={colors.accentMark} style={styles.actionIcon} />
+              <MaterialIcons {...DECORATIVE_ICON_A11Y} name={rowIcon} size={16} color={colors.ink2} style={styles.actionIcon} />
               <View style={styles.actionBody}>
                 <Text size="xs" bold style={styles.actionLabel}>
                   {t(row.labelKey as TKey)}
@@ -572,7 +573,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
             {...DECORATIVE_ICON_A11Y}
             name={resolved === 'applied' ? 'check-circle' : 'cancel'}
             size={16}
-            color={resolved === 'applied' ? colors.accentMark : colors.ink3}
+            color={resolved === 'applied' ? colors.ink : colors.ink3}
           />
           <Text size="xs" style={styles.statusText}>
             {resolved === 'applied'
@@ -628,7 +629,7 @@ export const AppliedByTypingCard: React.FC<{ changeLogIds: string[]; undoable: b
         {...DECORATIVE_ICON_A11Y}
         name={done ? 'undo' : 'check-circle'}
         size={16}
-        color={done ? colors.ink3 : colors.accentMark}
+        color={done ? colors.ink3 : colors.ink}
       />
       <Text size="xs" style={styles.statusText}>
         {done
@@ -656,10 +657,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   undoVisual: { paddingHorizontal: 8, paddingVertical: 4 },
   undoText: { color: c.accentText },
   card: {
-    backgroundColor: tint(c.accent, 0.08),
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: c.accentMark,
+    ...chatCardStyles(c).card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     gap: 10,
@@ -700,8 +698,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingVertical: 6,
   },
   actionRowSelected: {
-    borderColor: c.accentMark,
-    backgroundColor: tint(c.accent, 0.1),
+    borderColor: c.ink,
   },
   actionIcon: {
     marginTop: 2,
@@ -725,7 +722,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: tint(c.accent, 0.5),
+    borderColor: c.line,
     paddingHorizontal: 6,
     paddingVertical: 1,
   },

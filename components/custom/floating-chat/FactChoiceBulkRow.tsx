@@ -31,6 +31,7 @@ import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { resolveGroups } from './fact-choice-actions';
 import { themedStyles } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 export interface FactChoiceBulkRowProps {
   resultKey: string;
@@ -147,14 +148,14 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
         testID="fact-choice-skip-all"
         onPress={handleSkipAll}
         isDisabled={busy}
-        className="rounded-full bg-background-100"
+        className="rounded-full"
         size="sm"
         // 44pt iOS / 48dp Android minimum, enforced here rather than inherited:
         // gluestack's `sm` pill is shorter than both.
-        style={styles.tapTarget}
+        style={[styles.tapTarget, styles.buttonSecondary]}
         accessibilityLabel={t('factChoice.skipAllA11y', { count: groups.length })}
       >
-        <ButtonText className="text-typography-700 text-sm">
+        <ButtonText className="text-sm" style={styles.secondaryLabel}>
           {t('factChoice.skipAll')}
         </ButtonText>
       </Button>
@@ -164,12 +165,12 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
             testID="fact-choice-keep-all"
             onPress={handleAddAll('keep')}
             isDisabled={busy}
-            className="rounded-full bg-primary-400"
+            className="rounded-full"
             size="sm"
-            style={styles.tapTarget}
+            style={[styles.tapTarget, styles.buttonPrimary]}
             accessibilityLabel={t('factChoice.keepAllA11y', { count: groups.length })}
           >
-            <ButtonText className="text-white text-sm">
+            <ButtonText className="text-sm" style={styles.primaryLabel}>
               {t('factChoice.keepAll')}
             </ButtonText>
           </Button>
@@ -177,9 +178,9 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
             testID="fact-choice-replace-all"
             onPress={handleAddAll('replace')}
             isDisabled={busy}
-            className="rounded-full bg-transparent border border-error-400"
+            className="rounded-full"
             size="sm"
-            style={styles.tapTarget}
+            style={[styles.tapTarget, styles.buttonSecondary]}
             accessibilityLabel={t('factChoice.replaceAllA11y', { count: groups.length })}
           >
             <ButtonText className="text-sm" style={styles.replaceText}>
@@ -192,12 +193,12 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
           testID="fact-choice-add-all"
           onPress={handleAddAll('add')}
           isDisabled={busy}
-          className="rounded-full bg-primary-400"
+          className="rounded-full"
           size="sm"
-          style={styles.tapTarget}
+          style={[styles.tapTarget, styles.buttonPrimary]}
           accessibilityLabel={t('factChoice.addAllA11y', { count: groups.length })}
         >
-          <ButtonText className="text-white text-sm">
+          <ButtonText className="text-sm" style={styles.primaryLabel}>
             {t('factChoice.addAll', { count: groups.length })}
           </ButtonText>
         </Button>
@@ -217,6 +218,10 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   },
   tapTarget: { minHeight: 48, paddingHorizontal: 18 },
   replaceText: { color: c.negative },
+  buttonPrimary: chatCardStyles(c).buttonPrimary,
+  primaryLabel: chatCardStyles(c).primaryLabel,
+  buttonSecondary: chatCardStyles(c).buttonSecondary,
+  secondaryLabel: chatCardStyles(c).secondaryLabel,
 }));
 
 export default FactChoiceBulkRow;

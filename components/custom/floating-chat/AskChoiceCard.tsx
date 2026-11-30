@@ -22,7 +22,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
-import { themedStyles, tint } from '@/lib/theme/tokens';
+import { themedStyles } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 
@@ -175,9 +176,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 999,
-    borderWidth: 1,
-    borderColor: c.accentMark,
-    backgroundColor: tint(c.accent, 0.1),
+    ...chatCardStyles(c).chip,
     maxWidth: '100%',
   },
   // Spent, not gone: the thread keeps the record of what was offered.
@@ -187,7 +186,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     backgroundColor: 'transparent',
   },
   // Save all: the one filled chip, so it reads as the main action.
-  chipPrimary: { backgroundColor: c.accent },
+  chipPrimary: chatCardStyles(c).chipOn,
   chipText: { color: c.ink, flexShrink: 1 },
   chipTextPrimary: { color: c.onAccent, fontWeight: '600' },
   chipTextAnswered: { color: c.ink2, flexShrink: 1 },

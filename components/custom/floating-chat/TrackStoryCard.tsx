@@ -13,7 +13,8 @@ import type { StagedProposal } from '@/lib/llm/types';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useFloatingChatIsGenerating, useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import { useWebSearchInChat } from '@/lib/stores/mera-protocol-store';
-import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef, useState } from 'react';
 import {
@@ -235,7 +236,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
     return (
       <View style={[styles.card, styles.cardSettled]} testID="track-card-added">
         <View style={styles.headerRow}>
-          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check-circle" size={18} color={colors.accentMark} />
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check-circle" size={18} color={colors.ink} />
           <Text size="sm" bold style={styles.settledTitle}>
             {t('trackedStories.addedToProfile')}
           </Text>
@@ -307,7 +308,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
     return (
       <View style={[styles.card, styles.cardSettled]} testID="track-card-followed">
         <View style={styles.headerRow}>
-          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check-circle" size={18} color={colors.accentMark} />
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check-circle" size={18} color={colors.ink} />
           <Text size="sm" bold style={styles.settledTitle}>
             {failedCount > 0
               ? t('trackedStories.followingSome', { done: doneCount, count: doneCount + failedCount })
@@ -449,7 +450,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
             {...DECORATIVE_ICON_A11Y}
             name={checked ? 'check-box' : 'check-box-outline-blank'}
             size={18}
-            color={checked ? colors.accentMark : colors.ink2}
+            color={checked ? colors.ink : colors.ink2}
             style={styles.checkIcon}
           />
           <View style={styles.rowBody}>
@@ -537,7 +538,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
   return (
     <View style={[styles.card, expired && styles.cardDimmed]} testID="track-card">
       <View style={styles.headerRow}>
-        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="track-changes" size={18} color={colors.accentMark} />
+        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="track-changes" size={18} color={colors.ink2} />
         <Text size="sm" bold style={styles.title}>
           {t('trackedStories.cardTitle')}
         </Text>
@@ -588,7 +589,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
           accessibilityState={{ busy: true }}
           style={[styles.frame, styles.moreRow]}
         >
-          <ActivityIndicator size="small" color={colors.accentMark} />
+          <ActivityIndicator size="small" color={colors.ink2} />
           <Text size="sm" style={styles.mutedText}>
             {t(loadingWeb ? 'trackedStories.regenerateLoading' : 'trackedStories.moreOptionsLoading')}
           </Text>
@@ -625,7 +626,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
               {...DECORATIVE_ICON_A11Y}
               name={footer.icon}
               size={16}
-              color={footer.icon === 'check-circle' ? colors.accentMark : colors.ink3}
+              color={footer.icon === 'check-circle' ? colors.ink : colors.ink3}
             />
           )}
           <Text size="xs" style={footer.icon ? styles.statusText : styles.expiredText}>
@@ -645,20 +646,16 @@ const TrackStoryCard: React.FC<Props> = (props) => (
   </Appear>
 );
 
-const useStyles = themedStyles((c, mode) =>
+const useStyles = themedStyles((c) =>
   StyleSheet.create({
     card: {
-      backgroundColor: tint(c.accent, 0.08),
-      borderRadius: 14,
-      borderWidth: 1,
-      borderColor: c.accentMark,
+      ...chatCardStyles(c).card,
       paddingHorizontal: 14,
       paddingVertical: 12,
       gap: 10,
     },
     cardDimmed: { opacity: 0.5 },
-    // Settled: the accent frame was the ask; a done card wears the neutral content plate.
-    cardSettled: { backgroundColor: mode === 'light' ? c.panel : c.surface, borderColor: c.panelBorder },
+    cardSettled: chatCardStyles(c).cardDone,
     settledTitle: { color: c.ink },
     // Centred: the story button is a 44pt frame, so a top-aligned disc sat above its label.
     settledRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: FRAME, paddingVertical: 10 },
@@ -666,7 +663,7 @@ const useStyles = themedStyles((c, mode) =>
       width: 20,
       height: 20,
       borderRadius: 10,
-      backgroundColor: c.accentMark,
+      backgroundColor: c.accent,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -707,10 +704,9 @@ const useStyles = themedStyles((c, mode) =>
       paddingVertical: 10,
     },
     buttonFlex: { flex: 1 },
-    buttonPrimary: { backgroundColor: c.accentMark },
-    // A disabled button is neutral grey, never a dimmed accent.
-    buttonDisabled: { backgroundColor: c.surfaceRaised },
-    buttonSecondary: { backgroundColor: c.surfaceRaised },
+    buttonPrimary: chatCardStyles(c).buttonPrimary,
+    buttonDisabled: chatCardStyles(c).buttonDisabled,
+    buttonSecondary: chatCardStyles(c).buttonSecondary,
     primaryLabel: { color: c.onAccent, textAlign: 'center' },
     disabledLabel: { color: c.ink3, textAlign: 'center' },
     secondaryLabel: { color: c.ink, textAlign: 'center' },

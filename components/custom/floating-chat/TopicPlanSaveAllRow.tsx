@@ -28,6 +28,7 @@ import { PopoverPhaseContext } from './ChatPopover';
 import { discardTopicPlan, saveTopicPlan } from './topic-plan-actions';
 import { useTopicPlanResolutions } from './useTopicPlanResolutions';
 import { themedStyles } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 export interface TopicPlanSaveAllRowProps {
   /** factIds of every topic-plan card currently in the thread. */
@@ -89,10 +90,11 @@ const TopicPlanSaveAllRow: React.FC<TopicPlanSaveAllRowProps> = ({ factIds }) =>
           testID="chat-discard-all"
           onPress={handleDiscardAll}
           isDisabled={busy}
-          className="rounded-full bg-background-100"
+          className="rounded-full"
           size="sm"
+          style={styles.buttonSecondary}
         >
-          <ButtonText className="text-typography-700 text-sm">
+          <ButtonText className="text-sm" style={styles.secondaryLabel}>
             {confirmDiscard ? t('topicPlan.discardConfirm') : t('topicPlan.discardAll')}
           </ButtonText>
         </Button>
@@ -100,10 +102,11 @@ const TopicPlanSaveAllRow: React.FC<TopicPlanSaveAllRowProps> = ({ factIds }) =>
           testID="chat-save-all"
           onPress={handleSaveAll}
           isDisabled={busy}
-          className="rounded-full bg-primary-400"
+          className="rounded-full"
           size="sm"
+          style={styles.buttonPrimary}
         >
-          <ButtonText className="text-white text-sm">
+          <ButtonText className="text-sm" style={styles.primaryLabel}>
             {t('topicPlan.saveAll', { count: unresolved.length })}
           </ButtonText>
         </Button>
@@ -123,6 +126,10 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     alignItems: 'center',
     gap: 10,
   },
+  buttonPrimary: chatCardStyles(c).buttonPrimary,
+  primaryLabel: chatCardStyles(c).primaryLabel,
+  buttonSecondary: chatCardStyles(c).buttonSecondary,
+  secondaryLabel: chatCardStyles(c).secondaryLabel,
   warning: {
     color: c.ink,
     textAlign: 'center',

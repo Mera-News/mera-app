@@ -24,7 +24,8 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 // ── Locale keys that land with agent A1's `en.json` splice ────────────────────
@@ -62,7 +63,7 @@ const QuickFactCheckCardBody: React.FC<QuickFactCheckCardProps> = ({ entry }) =>
     return (
       <View style={styles.card}>
         <View style={styles.headerRow}>
-          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="cloud-upload" size={16} color={colors.accentMark} />
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="cloud-upload" size={16} color={colors.ink2} />
           <Text size="xs" bold style={styles.title}>
             {entry.label}
           </Text>
@@ -83,7 +84,7 @@ const QuickFactCheckCardBody: React.FC<QuickFactCheckCardProps> = ({ entry }) =>
     return (
       <View style={styles.card}>
         <View style={styles.headerRow}>
-          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="travel-explore" size={16} color={colors.accentMark} />
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="travel-explore" size={16} color={colors.ink2} />
           <Text size="xs" bold style={styles.title}>
             {entry.label}
           </Text>
@@ -106,7 +107,7 @@ const QuickFactCheckCardBody: React.FC<QuickFactCheckCardProps> = ({ entry }) =>
   return (
     <View style={styles.card}>
       <View style={styles.headerRow}>
-        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="travel-explore" size={16} color={colors.accentMark} />
+        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="travel-explore" size={16} color={colors.ink2} />
         <Text size="xs" bold style={styles.title}>
           {entry.label}
         </Text>
@@ -176,10 +177,7 @@ const QuickFactCheckCard: React.FC<QuickFactCheckCardProps> = (props) => (
 
 const useStyles = themedStyles((c) => StyleSheet.create({
   card: {
-    backgroundColor: tint(c.accent, 0.06),
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: tint(c.accent, 0.55),
+    ...chatCardStyles(c).card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     gap: 8,

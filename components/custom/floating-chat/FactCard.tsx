@@ -13,7 +13,8 @@ import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import type { FactCardAction, PendingDelete } from './types';
-import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 
@@ -73,7 +74,7 @@ const FactCard: React.FC<FactCardProps> = ({ action, statements, pendingDelete }
   return (
     <Animated.View entering={appearIn} style={styles.card}>
       <View style={styles.headerRow}>
-        <MaterialIcons {...DECORATIVE_ICON_A11Y} name={ICON_BY_ACTION[action]} size={18} color={colors.accentMark} />
+        <MaterialIcons {...DECORATIVE_ICON_A11Y} name={ICON_BY_ACTION[action]} size={18} color={colors.ink2} />
         <Text size="sm" bold style={styles.title}>
           {t(TITLE_KEY_BY_ACTION[action])}
         </Text>
@@ -134,10 +135,7 @@ const FactCard: React.FC<FactCardProps> = ({ action, statements, pendingDelete }
 
 const useStyles = themedStyles((c) => StyleSheet.create({
   card: {
-    backgroundColor: tint(c.accent, 0.08),
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: c.accentMark,
+    ...chatCardStyles(c).card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     gap: 8,

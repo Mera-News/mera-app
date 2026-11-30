@@ -37,7 +37,8 @@ import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { Dim } from './Dim';
 import { useTranslation } from 'react-i18next';
-import { themedStyles, tint, useColors, useThemeMode } from '@/lib/theme/tokens';
+import { themedStyles, useColors, useThemeMode } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 
@@ -284,10 +285,7 @@ const VerbRow: React.FC<VerbRowProps> = ({ icon, label, preview, onPress, disabl
 
 const useStyles = themedStyles((c) => StyleSheet.create({
   card: {
-    backgroundColor: tint(c.warning, 0.09),
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: c.warning,
+    ...chatCardStyles(c).card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     gap: 10,
@@ -312,7 +310,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   mergeInput: {
     minHeight: 56,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: tint(c.warning, 0.5),
+    borderColor: c.line,
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8,

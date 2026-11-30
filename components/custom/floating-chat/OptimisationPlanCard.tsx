@@ -33,7 +33,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
-import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { themedStyles, useColors } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 
@@ -148,7 +149,7 @@ const OptimisationPlanCard: React.FC = () => {
     return (
       <Animated.View entering={appearIn} style={[styles.card, styles.cardSettled]}>
         <View style={styles.headerRow}>
-          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check-circle" size={18} color={colors.accentMark} />
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check-circle" size={18} color={colors.ink} />
           <Text size="sm" bold style={styles.title}>
             {t('optimisationPlan.appliedTitle')}
           </Text>
@@ -165,7 +166,7 @@ const OptimisationPlanCard: React.FC = () => {
   return (
     <Animated.View entering={appearIn} style={styles.card}>
       <View style={styles.headerRow}>
-        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="auto-fix-high" size={18} color={colors.accentMark} />
+        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="auto-fix-high" size={18} color={colors.ink2} />
         <Text size="sm" bold style={styles.title}>
           {t('optimisationPlan.cardTitle')}
         </Text>
@@ -198,7 +199,7 @@ const OptimisationPlanCard: React.FC = () => {
                   {...DECORATIVE_ICON_A11Y}
                   name={checked ? 'check-box' : 'check-box-outline-blank'}
                   size={18}
-                  color={checked ? colors.accentMark : colors.ink3}
+                  color={checked ? colors.ink : colors.ink3}
                   style={styles.rowIcon}
                 />
                 {/* Every runtime string on this card is English: the plan LLM
@@ -281,7 +282,7 @@ const OptimisationPlanCard: React.FC = () => {
                         {...DECORATIVE_ICON_A11Y}
                         name={selected ? 'radio-button-checked' : 'radio-button-unchecked'}
                         size={18}
-                        color={selected ? colors.accentMark : colors.ink3}
+                        color={selected ? colors.ink : colors.ink3}
                         style={styles.rowIcon}
                       />
                       {/* The plan service's own Apply / Skip fallbacks are static UI
@@ -368,17 +369,12 @@ const OptimisationPlanCard: React.FC = () => {
 
 const useStyles = themedStyles((c) => StyleSheet.create({
   card: {
-    backgroundColor: tint(c.accent, 0.08),
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: c.accentMark,
+    ...chatCardStyles(c).card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     gap: 10,
   },
-  cardSettled: {
-    opacity: 0.85,
-  },
+  cardSettled: chatCardStyles(c).cardDone,
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -430,7 +426,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     gap: 2,
     padding: 8,
     borderRadius: 8,
-    backgroundColor: tint(c.negative, 0.1),
+    backgroundColor: c.surface,
   },
   conflictLabel: {
     color: c.negative,
@@ -454,8 +450,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingVertical: 6,
   },
   optionRowSelected: {
-    borderColor: c.accentMark,
-    backgroundColor: tint(c.accent, 0.1),
+    borderColor: c.ink,
   },
   buttonRow: {
     flexDirection: 'row',

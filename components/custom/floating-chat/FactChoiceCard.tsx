@@ -44,6 +44,7 @@ import Animated from 'react-native-reanimated';
 import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
+import { chatCardStyles } from './card-style';
 
 
 /**
@@ -296,7 +297,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
         testID={`fact-choice-dismissed-${groupIndex}`}
       >
         <View style={styles.headerRow}>
-          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="close" size={18} color={colors.accentMark} />
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="close" size={18} color={colors.ink2} />
           <Text ref={cardRef} size="sm" bold style={styles.title}>
             {t('factChoice.dismissedTitle')}
           </Text>
@@ -337,7 +338,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
           {...DECORATIVE_ICON_A11Y}
           name={isReplace ? 'swap-horiz' : 'help-outline'}
           size={18}
-          color={colors.accentMark}
+          color={colors.ink2}
         />
         <Text size="sm" bold style={styles.title}>
           {isReplace
@@ -373,7 +374,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
                   {...DECORATIVE_ICON_A11Y}
                   name={isSel ? 'radio-button-checked' : 'radio-button-unchecked'}
                   size={18}
-                  color={isSel ? colors.accentMark : colors.ink3}
+                  color={isSel ? colors.ink : colors.ink3}
                 />
               )}
               {/* Statements are English by the agent's LANGUAGE rule and are what
@@ -528,17 +529,14 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
 
 const useStyles = themedStyles((c) => StyleSheet.create({
   card: {
-    backgroundColor: tint(c.accent, 0.08),
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: c.accentMark,
+    ...chatCardStyles(c).card,
     paddingHorizontal: 14,
     paddingVertical: 12,
     gap: 10,
   },
   // Opacity alone would drag the body text under 4.5:1 on the dark ground, so a
   // settled card dims its CHROME and the text below keeps its own contrast.
-  cardSettled: { gap: 6, borderColor: tint(c.accent, 0.45) },
+  cardSettled: { gap: 6, ...chatCardStyles(c).cardDone },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { color: c.accentText, flex: 1 },
   // 'rgb(170,170,170)' on this card's ground measures ~4.1:1 — under the 4.5:1
@@ -552,7 +550,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: c.accentMark,
+    borderColor: c.line,
   },
   undoText: { color: c.accentText },
   replaceBox: {
@@ -579,8 +577,7 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     borderColor: 'transparent',
   },
   optionRowSelected: {
-    borderColor: c.accentMark,
-    backgroundColor: tint(c.accent, 0.1),
+    borderColor: c.ink,
   },
   optionText: { flex: 1, color: c.ink },
   buttonRow: { flexDirection: 'row', gap: 10, marginTop: 2 },
