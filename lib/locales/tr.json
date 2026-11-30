@@ -439,7 +439,8 @@
         "newGroup": "Yeni başlıklar: {{heading}}",
         "readLater": "Bu makaleleri uygulamaya girdiğinde okuyabilirsin.",
         "stopFollowing": "{{story}} takibini bırak",
-        "removeSource": "{{source}} kaldır"
+        "removeSource": "{{source}} kaldır",
+        "factHeading": "Bilginle ilgili başlıklar"
       },
       "followIntro": {
         "line": "Bir haberi takip et, ben de bu haberle ilgili her yeni makaleyi senin için toplayayım.",

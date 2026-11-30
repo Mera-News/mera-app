@@ -491,7 +491,8 @@
         "newGroup": "Новые заголовки: {{heading}}",
         "readLater": "Вы сможете прочитать их в приложении.",
         "stopFollowing": "Перестать отслеживать {{story}}",
-        "removeSource": "Удалить {{source}}"
+        "removeSource": "Удалить {{source}}",
+        "factHeading": "Новости по вашему факту"
       },
       "followIntro": {
         "line": "Отследите историю, и я соберу для вас все новые статьи о ней.",

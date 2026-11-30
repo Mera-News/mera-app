@@ -425,7 +425,8 @@
         "newGroup": "Tin mới: {{heading}}",
         "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
         "stopFollowing": "Ngừng theo dõi {{story}}",
-        "removeSource": "Xóa {{source}}"
+        "removeSource": "Xóa {{source}}",
+        "factHeading": "Tin về dữ kiện của bạn"
       },
       "followIntro": {
         "line": "Hãy theo dõi một câu chuyện và tôi sẽ gom mọi bài viết mới về câu chuyện đó để bạn đọc.",

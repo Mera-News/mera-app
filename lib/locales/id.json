@@ -425,7 +425,8 @@
         "newGroup": "Berita baru: {{heading}}",
         "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
         "stopFollowing": "Berhenti mengikuti {{story}}",
-        "removeSource": "Hapus {{source}}"
+        "removeSource": "Hapus {{source}}",
+        "factHeading": "Berita untuk fakta Anda"
       },
       "followIntro": {
         "line": "Ikuti sebuah cerita dan saya akan mengumpulkan setiap artikel baru tentangnya untuk Anda baca.",

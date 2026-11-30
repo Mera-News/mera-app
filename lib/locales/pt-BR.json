@@ -441,7 +441,8 @@
         "newGroup": "Novas manchetes: {{heading}}",
         "readLater": "Você pode ler esses artigos quando estiver no app.",
         "stopFollowing": "Deixar de seguir {{story}}",
-        "removeSource": "Remover {{source}}"
+        "removeSource": "Remover {{source}}",
+        "factHeading": "Manchetes para o seu fato"
       },
       "followIntro": {
         "line": "Siga uma história e eu reúno para você cada novo artigo sobre ela para ler.",

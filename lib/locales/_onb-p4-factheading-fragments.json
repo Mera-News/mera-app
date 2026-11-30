@@ -1,0 +1,182 @@
+{
+  "en": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Headlines for your fact"
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "عناوين لمعلومتك"
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Schlagzeilen zu deinem Fakt"
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Titulares para tu dato"
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Titres pour votre fait"
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "आपके तथ्य से जुड़ी खबरें"
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Berita untuk fakta Anda"
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Titoli per il tuo fatto"
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "ファクトの見出し"
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "사실과 관련된 뉴스"
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Koppen voor je feit"
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Wiadomości do Twojego faktu"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Manchetes para o seu fato"
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Новости по вашему факту"
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "ข่าวสำหรับข้อเท็จจริงของคุณ"
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Bilginle ilgili başlıklar"
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Новини для вашого факту"
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "Tin về dữ kiện của bạn"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "你的事实相关头条"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "news": {
+          "factHeading": "你的事實相關新聞"
+        }
+      }
+    }
+  }
+}

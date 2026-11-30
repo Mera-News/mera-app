@@ -439,7 +439,8 @@
         "newGroup": "Neue Schlagzeilen: {{heading}}",
         "readLater": "Du kannst diese Artikel lesen, sobald du in der App bist.",
         "stopFollowing": "{{story}} nicht mehr folgen",
-        "removeSource": "{{source}} entfernen"
+        "removeSource": "{{source}} entfernen",
+        "factHeading": "Schlagzeilen zu deinem Fakt"
       },
       "followIntro": {
         "line": "Folge einer Geschichte, und ich sammle für dich jeden neuen Artikel dazu zum Lesen.",

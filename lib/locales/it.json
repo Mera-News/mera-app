@@ -441,7 +441,8 @@
         "newGroup": "Nuovi titoli: {{heading}}",
         "readLater": "Puoi leggere questi articoli quando sei nell'app.",
         "stopFollowing": "Smetti di seguire {{story}}",
-        "removeSource": "Rimuovi {{source}}"
+        "removeSource": "Rimuovi {{source}}",
+        "factHeading": "Titoli per il tuo fatto"
       },
       "followIntro": {
         "line": "Segui una storia e raccoglierò per te ogni nuovo articolo che la riguarda.",

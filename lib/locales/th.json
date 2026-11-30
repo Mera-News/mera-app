@@ -425,7 +425,8 @@
         "newGroup": "ข่าวใหม่: {{heading}}",
         "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
         "stopFollowing": "เลิกติดตาม {{story}}",
-        "removeSource": "ลบ {{source}}"
+        "removeSource": "ลบ {{source}}",
+        "factHeading": "ข่าวสำหรับข้อเท็จจริงของคุณ"
       },
       "followIntro": {
         "line": "ติดตามเรื่องหนึ่ง แล้วฉันจะรวบรวมทุกบทความใหม่ของเรื่องนั้นให้คุณอ่าน.",

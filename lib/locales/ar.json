@@ -516,7 +516,8 @@
         "newGroup": "عناوين جديدة: {{heading}}",
         "readLater": "يمكنك قراءة هذه المقالات حين تفتح التطبيق.",
         "stopFollowing": "إيقاف متابعة {{story}}",
-        "removeSource": "إزالة {{source}}"
+        "removeSource": "إزالة {{source}}",
+        "factHeading": "عناوين لمعلومتك"
       },
       "followIntro": {
         "line": "تابِع قصة، وسأجمع لك كل مقال جديد عنها لتقرأه.",

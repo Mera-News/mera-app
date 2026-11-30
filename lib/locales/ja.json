@@ -425,7 +425,8 @@
         "newGroup": "新しい見出し: {{heading}}",
         "readLater": "これらの記事は、アプリに入ると読めます。",
         "stopFollowing": "{{story}}のフォローをやめる",
-        "removeSource": "{{source}}を削除"
+        "removeSource": "{{source}}を削除",
+        "factHeading": "ファクトの見出し"
       },
       "followIntro": {
         "line": "ストーリーをフォローすると、そのストーリーに関する新着記事を、私がまとめて集めて読めるようにします。",

@@ -439,7 +439,8 @@
         "newGroup": "Nieuwe koppen: {{heading}}",
         "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
         "stopFollowing": "Stoppen met volgen van {{story}}",
-        "removeSource": "{{source}} verwijderen"
+        "removeSource": "{{source}} verwijderen",
+        "factHeading": "Koppen voor je feit"
       },
       "followIntro": {
         "line": "Volg een verhaal en ik verzamel elk nieuw artikel erover om te lezen.",

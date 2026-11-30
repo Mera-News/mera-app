@@ -425,7 +425,8 @@
         "newGroup": "新头条：{{heading}}",
         "readLater": "你进入应用后就可以阅读这些文章。",
         "stopFollowing": "取消关注{{story}}",
-        "removeSource": "移除{{source}}"
+        "removeSource": "移除{{source}}",
+        "factHeading": "你的事实相关头条"
       },
       "followIntro": {
         "line": "关注一则报道，我会为你收集其中的每篇新文章供你阅读。",

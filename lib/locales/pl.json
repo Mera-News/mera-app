@@ -491,7 +491,8 @@
         "newGroup": "Nowe wiadomości: {{heading}}",
         "readLater": "Te artykuły możesz przeczytać, gdy wejdziesz do aplikacji.",
         "stopFollowing": "Przestań śledzić {{story}}",
-        "removeSource": "Usuń {{source}}"
+        "removeSource": "Usuń {{source}}",
+        "factHeading": "Wiadomości do Twojego faktu"
       },
       "followIntro": {
         "line": "Obserwuj historię, a ja zbiorę dla Ciebie każdy nowy artykuł o niej.",
