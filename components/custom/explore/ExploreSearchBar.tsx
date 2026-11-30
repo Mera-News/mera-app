@@ -48,7 +48,7 @@ const ExploreSearchBar: React.FC<ExploreSearchBarProps> = ({
     return (
         <View
             testID={testID}
-            style={[styles.field, { borderColor: focused ? colors.accent : colors.trackBorder, backgroundColor: colors.surfaceRaised }]}
+            style={[styles.field, { borderColor: focused ? colors.accent : colors.line, backgroundColor: colors.surface }]}
         >
             <View {...HIDDEN}>
                 <MaterialIcons name="search" size={GLYPH} color={colors.accent} />

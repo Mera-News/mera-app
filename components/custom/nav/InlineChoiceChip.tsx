@@ -307,12 +307,12 @@ export default function InlineChoiceChip<T extends string | number>({
             iconOf
               ? [
                   styles.iconPill,
-                  // Glass only while pressed or open (the view-picker look).
+                  // Surface fill only while pressed or open.
                   pressed || anchor
-                    ? { backgroundColor: colors.glass, borderColor: colors.trackBorder }
+                    ? { backgroundColor: colors.surface, borderColor: colors.line }
                     : null,
                 ]
-              : [styles.pill, { backgroundColor: colors.glass, borderColor: colors.trackBorder }]
+              : [styles.pill, { backgroundColor: colors.surface, borderColor: colors.line }]
           }
         >
           {iconOf ? (

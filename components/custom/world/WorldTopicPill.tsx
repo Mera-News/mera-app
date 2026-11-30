@@ -86,7 +86,7 @@ export default function WorldTopicPill({ topics, facets, pick, onPick }: Props) 
                         borderRadius: PILL_HEIGHT / 2,
                         borderWidth: 1,
                         borderColor: pickedName ? c.accent : c.line,
-                        backgroundColor: pickedName ? c.accent : c.chrome,
+                        backgroundColor: pickedName ? c.accent : c.surface,
                         maxWidth: 240,
                     }}
                 >

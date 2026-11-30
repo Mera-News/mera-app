@@ -61,7 +61,8 @@ interface ChoiceProps {
  *  inside a labelled pressable still surfaces on iOS as its own StaticText. */
 const Choice: React.FC<ChoiceProps> = ({ testID, icon, label, a11yLabel, a11yHint, tint, selected, busy, onPress }) => {
     const c = useColors();
-    const ink = tint ?? (selected ? c.accentText : c.ink);
+    const filled = selected && !tint;
+    const ink = tint ?? (filled ? c.onAccent : c.ink);
     const Icon = icon === 'eye-off' || icon === 'eye-off-outline' ? MaterialCommunityIcons : MaterialIcons;
     return (
         <View testID={`${testID}-frame`} style={[styles.frame, { opacity: busy ? 0.5 : 1 }]}>
@@ -72,8 +73,8 @@ const Choice: React.FC<ChoiceProps> = ({ testID, icon, label, a11yLabel, a11yHin
                 style={[
                     styles.button,
                     {
-                        borderColor: selected ? c.accentMark : c.line,
-                        backgroundColor: selected ? c.surfaceRaised : c.surface,
+                        borderColor: filled ? c.accent : c.line,
+                        backgroundColor: filled ? c.accent : c.surface,
                     },
                 ]}
             >
