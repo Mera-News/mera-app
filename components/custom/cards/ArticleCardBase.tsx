@@ -13,7 +13,7 @@ import FlatCardSurface from '@/components/custom/cards/FlatCardSurface';
 import { composeSpokenLabel, useArticleMetaStrings } from '@/components/custom/article-meta-strings';
 import { VStack } from '@/components/ui/vstack';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
-import type { AccessibilityActionEvent } from 'react-native';
+import { StyleSheet, type AccessibilityActionEvent } from 'react-native';
 import React from 'react';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
 import { HERO_TARGET_PX } from '@/lib/images/upgrade-image-url';
@@ -160,7 +160,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   similarVariant = 'similar',
 }) => {
   const { t } = useTranslation();
-  const { surface } = useColors();
+  const { line } = useColors();
   // The similar-articles line is off (owner) until it says something the order does not.
   const reports = similarVariant === 'reports';
   const similarCount = SIMILAR_ARTICLES_LINE_ENABLED || reports ? similarCountProp : undefined;
@@ -314,12 +314,12 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
       onAccessibilityAction={onAccessibilityAction}
     >
       {flat ? (
-        // The shared floating surface (also the followed-story rows').
-        <FlatCardSurface className="mb-3" halo={halo}>{innerContent}</FlatCardSurface>
+        // The Feed's row (with its new-card halo).
+        <FlatCardSurface halo={halo}>{innerContent}</FlatCardSurface>
       ) : (
-        // An opaque surface panel with a hairline edge; the wrapper owns the
-        // margin, radius and clip, the `Card` keeps its own padding.
-        <Box className="mb-4 rounded-md overflow-hidden border border-line" style={{ backgroundColor: surface }}>
+        // A row, not a box: no fill, no border around it, one hairline under it (owner: the boards' row
+        // view). The `Card` keeps its own padding, so the content sits where it always did.
+        <Box style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: line }}>
           <Card variant="elevated" size="md" className="bg-transparent">
             {innerContent}
           </Card>

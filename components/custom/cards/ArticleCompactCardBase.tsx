@@ -14,7 +14,7 @@ import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import { useAdaptiveLineClamp } from '@/lib/typography/useAdaptiveLineClamp';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable as RNPressable, View } from 'react-native';
+import { Pressable as RNPressable, StyleSheet, View } from 'react-native';
 import { Ellipsis } from 'lucide-react-native';
 import type { AccessibilityActionEvent } from 'react-native';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
@@ -265,9 +265,8 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       className={
         grouped
           ? 'bg-transparent rounded-none'
-          // The margin, radius and clip live on the wrapper below; the
-          // `elevated` variant's own fill is cleared so the surface shows.
-          : 'bg-transparent rounded-xl'
+          // A row: the `elevated` variant's own fill and radius are cleared.
+          : 'bg-transparent rounded-none'
       }
     >
       {/* No fixed minHeight: the card wraps its content. It was 128, which
@@ -462,9 +461,8 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       accessibilityActions={accessibilityActions}
       onAccessibilityAction={onAccessibilityAction}
     >
-      <Box className="mb-3 rounded-xl overflow-hidden border border-line" style={{ backgroundColor: colors.surface }}>
-        {surface}
-      </Box>
+      {/* A row, not a box: one hairline under it, no fill or border around it (owner: the boards' row view). */}
+      <Box style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line }}>{surface}</Box>
     </PressableCard>
   );
 };
