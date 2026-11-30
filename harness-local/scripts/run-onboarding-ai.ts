@@ -1,0 +1,256 @@
+// harness-local: the onboarding model prompts (follow hints and completion, fact hints, places,
+// clean fact) in five languages, on the chat head with thinking off, through the client's own
+// prompt builder and text cleaner. Plain TLS to the provider, so latency excludes E2EE and the
+// gateway hop. Place cities are resolved against the staging place search, as the app does.
+//
+//   npx tsx --tsconfig harness-local/tsconfig.json --import ./harness-local/client-paths.mjs \
+//     harness-local/scripts/run-onboarding-ai.ts --target staging --graphql-endpoint <staging> \
+//     --auth-endpoint <staging> [--repeat 3] [--only places,clean-fact] [--dry-run]
+//
+// Node-only: never imported by the app bundle.
+
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { cleanModelText } from '@/lib/onboarding-ai/clean';
+import { buildOnboardingPrompt, ONBOARDING_SCHEMAS, type OnboardingPromptInput, type OnboardingTask } from '@/lib/onboarding-ai/prompts';
+import { readStructured, type JsonSchema } from '@/lib/mera-protocol-toolkit/core/structured-json';
+import { getAuthHeaders } from '../adapters/auth';
+import { loadHarnessEnv } from '../config/env';
+import { CHAT_HEAD, costOf, fetchModelCatalog } from '../lib/model-catalog';
+import { postCompletion } from '../lib/near-call';
+import { createRunWriter } from '../lib/run-writer';
+import { applyEndpointOverrides, applyTargetOverride, requireStagingTarget } from '../lib/staging-guard';
+
+const SPEND_STOP_USD = 1;
+const TODAY = new Date().toISOString().slice(0, 10);
+
+interface Lang {
+  code: string;
+  languageName: string;
+  country: { code: string; name: string };
+  /** Letters of the reader's script, for display fields. */
+  script: RegExp;
+  headlines: string[];
+  followTyped: string;
+  placeTyped: string[];
+  factTyped: string[];
+  home: string;
+}
+
+const LATIN = /\p{Script=Latin}/u;
+const LANGS: Lang[] = [
+  {
+    code: 'en', languageName: 'English', country: { code: 'GB', name: 'United Kingdom' }, script: LATIN, home: 'Manchester',
+    headlines: ['Junior doctors announce new strike dates', 'Bank of England holds interest rates', 'Rail fares to rise in March', 'Water company fined over sewage spills', 'Premier League club sold to US investors', 'Energy price cap to fall in January', 'Housing target missed again, report says', 'Storm warning issued for the north west'],
+    followTyped: 'housing cri', placeTyped: ['ancoats', 'Manchester'], factTyped: ['work as a nurse at the royal infirmary', 'have two kids in primary school'],
+  },
+  {
+    code: 'nl', languageName: 'Dutch', country: { code: 'NL', name: 'Netherlands' }, script: LATIN, home: 'Amsterdam',
+    headlines: ['Cabinet agrees on new housing plan', 'NS cancels trains during storm', 'Dutch central bank warns on mortgages', 'Schiphol flight cap court ruling', 'Farmers protest nitrogen rules again', 'Ajax sacks coach after defeat', 'Rents in Amsterdam rise ten percent', 'Healthcare premiums go up next year'],
+    followTyped: 'woningno', placeTyped: ['nieuw west', 'Amsterdam'], factTyped: ['werk als leraar op een basisschool', 'fiets elke dag naar de zuidas'],
+  },
+  {
+    code: 'hi', languageName: 'Hindi', country: { code: 'IN', name: 'India' }, script: /\p{Script=Devanagari}/u, home: 'Mumbai',
+    headlines: ['Monsoon floods disrupt Mumbai local trains', 'RBI keeps repo rate unchanged', 'India wins test series against Australia', 'Onion prices rise sharply in Delhi', 'New metro line opens in Pune', 'Election commission announces state polls', 'Air pollution in Delhi reaches severe level', 'Startup layoffs continue in Bengaluru'],
+    followTyped: 'मुंबई बार', placeTyped: ['बांद्रा', 'मुंबई'], factTyped: ['बैंक में काम करता हूँ', 'रोज़ लोकल ट्रेन से ऑफिस जाता हूँ'],
+  },
+  {
+    code: 'ar', languageName: 'Arabic', country: { code: 'EG', name: 'Egypt' }, script: /\p{Script=Arabic}/u, home: 'Cairo',
+    headlines: ['Egypt raises fuel prices again', 'Central bank cuts interest rate', 'New capital metro line opens', 'Bread subsidy changes announced', 'Al Ahly wins African league', 'Heatwave hits Cairo this week', 'Suez Canal revenue falls', 'Pound weakens against the dollar'],
+    followTyped: 'أسعار الخب', placeTyped: ['الزمالك', 'القاهرة'], factTyped: ['أعمل مهندسا في شركة نفط', 'أدرس الطب في جامعة القاهرة'],
+  },
+  {
+    code: 'ja', languageName: 'Japanese', country: { code: 'JP', name: 'Japan' }, script: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, home: 'Tokyo',
+    headlines: ['Yen falls to new low against dollar', 'Bank of Japan raises interest rates', 'Earthquake warning lifted in Noto', 'Rice prices climb for third month', 'Shinkansen delays after heavy snow', 'Tokyo rents hit record high', 'Government plans new childcare support', 'Baseball star signs new contract'],
+    followTyped: '円安', placeTyped: ['下北沢', '東京'], factTyped: ['東京の病院で看護師として働いています', '毎日電車で通勤しています'],
+  },
+];
+
+interface Case {
+  lang: Lang;
+  name: string;
+  input: OnboardingPromptInput;
+}
+
+function cases(): Case[] {
+  const out: Case[] = [];
+  for (const lang of LANGS) {
+    const country = lang.country.name;
+    out.push({ lang, name: 'follow-hints', input: { task: 'follow-hints', country, headlines: lang.headlines } });
+    out.push({ lang, name: 'follow-complete', input: { task: 'follow-complete', country, typed: lang.followTyped, picked: [], today: TODAY } });
+    out.push({ lang, name: 'fact-hints', input: { task: 'fact-hints', country, place: lang.home } });
+    lang.placeTyped.forEach((typed, i) => out.push({ lang, name: `places-${i}`, input: { task: 'places', country, typed } }));
+    lang.factTyped.forEach((typed, i) => out.push({ lang, name: `clean-fact-${i}`, input: { task: 'clean-fact', country, typed, place: lang.home } }));
+  }
+  return out;
+}
+
+/** The app reads a cloud reply with the clean-fact kind loosened; so does this. */
+function looseSchema(task: OnboardingTask): JsonSchema {
+  const s = JSON.parse(JSON.stringify(ONBOARDING_SCHEMAS[task]));
+  if (task === 'clean-fact') delete s.properties.versions.items.properties.kind.enum;
+  return s;
+}
+
+const DASH = /[–—]/;
+const share = (text: string, re: RegExp): number => {
+  const letters = [...text].filter((ch) => /\p{L}/u.test(ch));
+  return letters.length === 0 ? 0 : letters.filter((ch) => re.test(ch)).length / letters.length;
+};
+
+/** The place search needs the session cookie (a bearer JWT is refused), as the app has by onboarding. */
+async function cityResolves(graphql: string, session: Record<string, string>, city: string, countryCode: string): Promise<boolean> {
+  const res = await fetch(graphql, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...session },
+    body: JSON.stringify({ query: 'query PlaceSearch($q: String!) { placeSearch(query: $q, limit: 8) { countryCode } }', variables: { q: city } }),
+  });
+  const body = (await res.json()) as { data?: { placeSearch?: { countryCode: string }[] } };
+  return (body.data?.placeSearch ?? []).some((p) => p.countryCode?.toUpperCase() === countryCode);
+}
+
+/** Latin-script typed text only: capitalised words and numbers in the statement the reader never wrote. */
+function invented(typed: string, statement: string): string[] | null {
+  if (share(typed, LATIN) < 0.9) return null;
+  const seen = typed.toLowerCase();
+  const words = statement.split(/\s+/).slice(1).map((w) => w.replace(/[^\p{L}\p{N}'-]/gu, '')).filter(Boolean);
+  return words.filter((w) => (/^\p{Lu}/u.test(w) || /\d/.test(w)) && !seen.includes(w.toLowerCase()));
+}
+
+interface Row {
+  lang: string;
+  case: string;
+  run: number;
+  ms: number;
+  parsed: boolean;
+  count: number;
+  rawDash: boolean;
+  displayScriptShare: number | null;
+  englishShare: number | null;
+  placesResolved?: number;
+  /** City fields in Latin letters: the place search matches Latin names only. */
+  latinCities?: number;
+  inventedTokens?: string[] | null;
+  /** Non-English reader: a statement that repeats the typed words was not translated. */
+  statementCopiesTyped?: boolean;
+  kinds?: string[];
+  value: unknown;
+  error?: string;
+}
+
+const pct = (n: number, d: number) => (d === 0 ? 'n/a' : `${Math.round((100 * n) / d)}%`);
+const quantile = (xs: number[], q: number) => {
+  if (xs.length === 0) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(q * s.length))];
+};
+
+async function main(): Promise<void> {
+  const argv = process.argv.slice(2);
+  applyTargetOverride(argv);
+  applyEndpointOverrides(argv);
+  const env = loadHarnessEnv({ require: 'staging' });
+  requireStagingTarget(env);
+  if (env.target !== 'staging') throw new Error('refusing: target is not staging');
+
+  const ri = argv.indexOf('--repeat');
+  const repeat = ri === -1 ? 3 : Number(argv[ri + 1]);
+  const oi = argv.indexOf('--only');
+  const only = oi === -1 ? null : argv[oi + 1].split(',');
+  const planned = cases().filter((c) => !only || only.some((o) => c.name.startsWith(o)));
+  console.log(`target ${env.target}, model ${CHAT_HEAD}, ${planned.length * repeat} calls, stop at $${SPEND_STOP_USD}`); // eslint-disable-line no-console
+  if (argv.includes('--dry-run')) {
+    for (const c of planned.filter((p) => p.lang.code === 'hi')) {
+      const p = buildOnboardingPrompt(c.input, 'cloud', c.lang.languageName);
+      console.log(`--- ${c.name}\n${p.system}\n\n${p.prompt}\n`); // eslint-disable-line no-console
+    }
+    return;
+  }
+
+  const info = (await fetchModelCatalog({ baseUrl: env.nearAiBaseUrl, apiKey: env.nearAiApiKey }))[CHAT_HEAD];
+  if (!info) throw new Error(`${CHAT_HEAD} is not in the catalogue, cannot price the run`);
+  const session = await getAuthHeaders(env);
+  // An empty place table reads as 0 resolved for every city; say so instead of blaming the model.
+  const placesSeeded = await cityResolves(env.graphqlEndpoint, session, 'London', 'GB').catch(() => false);
+  let spent = 0;
+  const rows: Row[] = [];
+  // Interleaved by repeat, so a slow hour touches every case alike.
+  for (let run = 0; run < repeat && spent < SPEND_STOP_USD; run++) {
+    for (const c of planned) {
+      if (spent >= SPEND_STOP_USD) break;
+      const { system, prompt } = buildOnboardingPrompt(c.input, 'cloud', c.lang.languageName);
+      const hint = c.input.task === 'follow-hints' || c.input.task === 'fact-hints';
+      const r = await postCompletion({
+        baseUrl: env.nearAiBaseUrl,
+        apiKey: env.nearAiApiKey,
+        model: CHAT_HEAD,
+        messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] as never,
+        maxTokens: hint ? 160 : 400,
+        temperature: 0.3,
+        enableThinking: false,
+      });
+      if (r.usage) spent += costOf(info, r.usage);
+      const value = r.error ? undefined : (readStructured(r.content, looseSchema(c.input.task)) as Record<string, unknown> | undefined);
+      const list = value ? (Object.values(value)[0] as Record<string, unknown>[] | string[]) : [];
+      const field = (k: string) => (list as Record<string, unknown>[]).map((x) => cleanModelText(String(x?.[k] ?? ''))).join(' ');
+      let display = '';
+      let english: string | null = null;
+      if (c.input.task === 'follow-hints' || c.input.task === 'fact-hints') display = (list as string[]).map((s) => cleanModelText(String(s))).join(' ');
+      if (c.input.task === 'follow-complete') { display = field('label'); english = field('search'); }
+      if (c.input.task === 'places') display = field('kind');
+      if (c.input.task === 'clean-fact') { display = field('display'); english = field('statement'); }
+      const row: Row = {
+        lang: c.lang.code, case: c.name, run, ms: r.latencyMs, parsed: value !== undefined, count: list.length,
+        rawDash: DASH.test(r.content), displayScriptShare: display ? share(display, c.lang.script) : null,
+        englishShare: english ? share(english, LATIN) : null, value: value ?? r.content, ...(r.error ? { error: r.error } : {}),
+      };
+      if (c.input.task === 'places' && value) {
+        let ok = 0;
+        for (const p of list as Record<string, unknown>[]) if (await cityResolves(env.graphqlEndpoint, session, cleanModelText(String(p.city ?? '')), c.lang.country.code).catch(() => false)) ok++;
+        row.placesResolved = ok;
+        row.latinCities = (list as Record<string, unknown>[]).filter((p) => /^[\p{Script=Latin}\s.,()'-]+$/u.test(cleanModelText(String(p.city ?? '')))).length;
+      }
+      if (c.input.task === 'clean-fact' && value) {
+        const items = list as Record<string, unknown>[];
+        row.kinds = items.map((x) => String(x.kind));
+        row.inventedTokens = invented(c.input.typed, items.map((x) => String(x.statement ?? '')).join(' | '));
+        const typedWords = c.input.typed.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
+        row.statementCopiesTyped = c.lang.code !== 'en' && items.some((x) => typedWords.filter((w) => String(x.statement ?? '').toLowerCase().includes(w)).length >= 2);
+        if (items.some((x) => !/^\p{Lu}/u.test(String(x.statement ?? '')))) row.kinds = [...row.kinds, 'LOWERCASE'];
+      }
+      rows.push(row);
+      console.log(`[${c.lang.code} ${c.name} ${run}] ${r.latencyMs}ms ${row.parsed ? JSON.stringify(value) : `UNPARSED ${r.error ?? r.content.slice(0, 200)}`}`); // eslint-disable-line no-console
+    }
+  }
+
+  const out = createRunWriter({ label: 'onboarding-ai' });
+  writeFileSync(join(out.dir, 'rows.json'), JSON.stringify(rows, null, 1));
+  console.log('\nlang task          parsed  empty  dash  script(display)  english(search/statement)  p50ms  p95ms'); // eslint-disable-line no-console
+  const groups = new Map<string, Row[]>();
+  for (const r of rows) {
+    const k = `${r.lang} ${r.case.replace(/-\d+$/, '')}`;
+    groups.set(k, [...(groups.get(k) ?? []), r]);
+  }
+  for (const [k, g] of groups) {
+    const ok = g.filter((r) => r.parsed);
+    const scripts = ok.map((r) => r.displayScriptShare).filter((x): x is number => x !== null);
+    const eng = ok.map((r) => r.englishShare).filter((x): x is number => x !== null);
+    const avg = (xs: number[]) => (xs.length ? (xs.reduce((a, b) => a + b, 0) / xs.length).toFixed(2) : 'n/a');
+    const ms = g.map((r) => r.ms);
+    console.log(`${k.padEnd(19)} ${pct(ok.length, g.length).padEnd(7)} ${pct(ok.filter((r) => r.count === 0).length, ok.length).padEnd(6)} ${pct(g.filter((r) => r.rawDash).length, g.length).padEnd(5)} ${avg(scripts).padEnd(16)} ${avg(eng).padEnd(26)} ${String(quantile(ms, 0.5)).padEnd(6)} ${quantile(ms, 0.95)}`); // eslint-disable-line no-console
+  }
+  const places = rows.filter((r) => r.placesResolved !== undefined);
+  const placeTotal = places.reduce((n, r) => n + r.count, 0);
+  console.log(`\nplaces: ${places.reduce((n, r) => n + (r.latinCities ?? 0), 0)} of ${placeTotal} cities in Latin letters; ${placesSeeded ? `${places.reduce((n, r) => n + (r.placesResolved ?? 0), 0)} resolve in-country` : 'resolution not measured: the place search found no London, so its table is empty here'}`); // eslint-disable-line no-console
+  const inv = rows.filter((r) => Array.isArray(r.inventedTokens));
+  console.log(`clean fact (Latin typed): ${inv.filter((r) => (r.inventedTokens ?? []).length > 0).length} of ${inv.length} replies added a capitalised word or number`); // eslint-disable-line no-console
+  const copies = rows.filter((r) => r.statementCopiesTyped !== undefined);
+  console.log(`clean fact statements left untranslated: ${copies.filter((r) => r.statementCopiesTyped).length} of ${copies.length}; lowercase statement replies: ${rows.filter((r) => r.kinds?.includes('LOWERCASE')).length}`); // eslint-disable-line no-console
+  console.log(`spent $${spent.toFixed(4)}, ${out.dir}`); // eslint-disable-line no-console
+}
+
+main().catch((err) => {
+  console.error(err); // eslint-disable-line no-console
+  process.exit(1);
+});
