@@ -1,6 +1,6 @@
 // The multi-select hour wheel (owner: the ux1 picker, restored from 746dd4a0):
 // a tall, endless column of hours; a tap toggles an hour, scrolling only
-// moves the column. A picked hour is an accent-outlined box with an accent
+// moves the column. A picked hour is an ink-filled box with an on-accent
 // bold label. Any number of hours (unique 0-23, the server's only limit).
 import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
@@ -38,11 +38,11 @@ interface RowProps {
     readonly isSelected: boolean;
     readonly onPress: () => void;
     readonly accent: string;
-    readonly accentText: string;
+    readonly onAccent: string;
     readonly ink: string;
 }
 
-const Row: React.FC<RowProps> = React.memo(({ label, isSelected, onPress, accent, accentText, ink }) => (
+const Row: React.FC<RowProps> = React.memo(({ label, isSelected, onPress, accent, onAccent, ink }) => (
     <View style={{ height: ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' }}>
         <Pressable
             onPress={onPress}
@@ -55,8 +55,7 @@ const Row: React.FC<RowProps> = React.memo(({ label, isSelected, onPress, accent
                 borderRadius: 10,
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderWidth: isSelected ? 1.5 : 0,
-                borderColor: accent,
+                backgroundColor: isSelected ? accent : 'transparent',
             }}
         >
             {/* ROW_HEIGHT is the wheel's scroll unit (snap, index, recentre), so
@@ -64,7 +63,7 @@ const Row: React.FC<RowProps> = React.memo(({ label, isSelected, onPress, accent
             <Text
                 size="2xs"
                 scaleTier="locked"
-                style={{ fontWeight: isSelected ? '700' : '500', color: isSelected ? accentText : ink }}
+                style={{ fontWeight: isSelected ? '700' : '500', color: isSelected ? onAccent : ink }}
             >
                 {label}
             </Text>
@@ -114,7 +113,7 @@ const NotificationHourWheel: React.FC<NotificationHourWheelProps> = ({ selectedH
                     isSelected={selectedHours.includes(hour)}
                     onPress={() => toggleHour(hour)}
                     accent={colors.accent}
-                    accentText={colors.accentText}
+                    onAccent={colors.onAccent}
                     ink={colors.ink}
                 />
             );

@@ -55,8 +55,8 @@ interface ConsentContentProps {
  * the step left the gate on underlined text links — two screens the same user
  * can meet minutes apart, wearing different affordances for the same choice.
  *
- * Deliberately imports NO backdrop, logo or footer. Those stay in the hosts:
- * anything here that reaches MeraLogo or AbstractGradientBackdrop drags
+ * Deliberately imports NO logo or footer. Those stay in the hosts:
+ * anything here that reaches MeraLogo drags
  * reanimated into every suite that renders a host, and the onboarding/paywall
  * suites fail at IMPORT with "Native part of Worklets doesn't seem to be
  * initialized".

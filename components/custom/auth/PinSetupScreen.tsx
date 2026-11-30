@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { Box } from '@/components/ui/box';
 import { Pressable } from '@/components/ui/pressable';
@@ -112,16 +111,8 @@ const PinSetupScreen: React.FC<PinSetupScreenProps> = ({
   };
 
   return (
-    // Unpadded wrapper. The backdrop hangs off THIS box rather than the padded
-    // one below so it spans the FULL screen including the safe areas — an
-    // absolute fill resolves against its parent's CONTENT box, so mounting it
-    // inside the padded box left black strips top and bottom.
-    <Box className="flex-1">
-      {/* Page background. Must be the FIRST child so it paints behind
-          everything else on the page. */}
-      <AbstractGradientBackdrop />
-
-      {/* No opaque fill: the backdrop above is the page background. */}
+    // Unpadded wrapper: the flat page fill spans the safe areas too.
+    <Box className="flex-1 bg-page">
       <Box className="flex-1" style={{ paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 }}>
         <VStack className="flex-1 px-6 items-center justify-center" space="lg">
           <MeraLogo size={88} />

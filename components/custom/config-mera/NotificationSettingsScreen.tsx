@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import { Appear } from '@/components/ui/appear';
 import { Box } from '@/components/ui/box';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
@@ -224,7 +223,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
         </View>
     );
 
-    // Onboarding: no provider, no header, no backdrop. The wizard draws its
+    // Onboarding: no provider, no header, no page fill. The wizard draws its
     // own title and buttons.
     if (isOnboarding) {
         if (isLoading) {
@@ -239,10 +238,7 @@ const NotificationSettingsScreen: React.FC<NotificationSettingsScreenProps> = ({
 
     return (
         <GluestackUIProvider>
-            <Box className="flex-1">
-                {/* Page background. Must be the FIRST child so it paints behind
-                    everything else on the page. */}
-                <AbstractGradientBackdrop />
+            <Box className="flex-1" style={{ backgroundColor: colors.base }}>
 
                 <Box style={{ paddingTop: insets.top }}>
                     <DrillDownHeader title={t('notifications.title')} onBack={onBack} />

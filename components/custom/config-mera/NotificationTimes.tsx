@@ -68,10 +68,10 @@ const NotificationTimes: React.FC<NotificationTimesProps> = ({ hours, onChange }
                         paddingHorizontal: 12,
                         paddingVertical: 6,
                         borderRadius: 999,
-                        backgroundColor: active ? colors.surfaceRaised : 'transparent',
+                        backgroundColor: active ? colors.accent : 'transparent',
                     }}
                 >
-                    <Text size="xs" style={{ fontWeight: '500', color: active ? colors.ink : colors.ink3 }}>
+                    <Text size="xs" style={{ fontWeight: '500', color: active ? colors.onAccent : colors.ink3 }}>
                         {label}
                     </Text>
                 </View>

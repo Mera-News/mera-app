@@ -92,13 +92,13 @@ const PinKeypad: React.FC<PinKeypadProps> = ({
                   key={col}
                   onPress={() => press(key)}
                   disabled={disabled}
-                  className={`w-20 h-20 rounded-full items-center justify-center border border-line ${disabled ? 'opacity-40' : 'active:bg-surface-raised'
-                    }`}
+                  className={`w-20 h-20 rounded-full items-center justify-center border ${disabled ? 'border-line' : 'border-transparent active:bg-surface-raised'
+                    } bg-surface`}
                 >
                   {key === 'backspace' ? (
-                    <MaterialIcons name="backspace" size={24} color={colors.ink} />
+                    <MaterialIcons name="backspace" size={24} color={disabled ? colors.ink3 : colors.ink} />
                   ) : (
-                    <Text className="text-ink text-2xl font-semibold">{key}</Text>
+                    <Text className={`${disabled ? 'text-ink-3' : 'text-ink'} text-2xl font-semibold`}>{key}</Text>
                   )}
                 </Pressable>
               );

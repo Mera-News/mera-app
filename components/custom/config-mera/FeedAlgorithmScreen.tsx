@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import { setFeedAlgo, useFeedAlgo } from '@/components/custom/feed/feed-view-prefs';
 import { Group, Help, Row } from '@/components/custom/you/rows';
@@ -38,8 +37,7 @@ const FeedAlgorithmScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const keep = String(algo.keepDays) as KeepDays;
 
   return (
-    <View style={{ flex: 1 }}>
-      <AbstractGradientBackdrop />
+    <View style={{ flex: 1, backgroundColor: colors.base }}>
       <View style={{ flex: 1, paddingTop: insets.top }}>
         <DrillDownHeader title={t('feedAlgorithm.screenTitle')} onBack={onBack} backTestID="feed-algorithm-back" />
         <View style={{ flex: 1 }}>

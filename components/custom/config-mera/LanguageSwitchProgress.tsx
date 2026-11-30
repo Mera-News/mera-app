@@ -63,7 +63,7 @@ const LanguageSwitchProgress: React.FC<LanguageSwitchProgressProps> = ({ code, o
     return (
         <Box
             testID="language-switch-progress"
-            className="mt-2 p-4 bg-surface-raised rounded-lg border border-line"
+            className="mt-2 p-4 bg-surface rounded-lg border border-line"
         >
             <VStack space="sm">
                 <HStack space="md" className="items-center">

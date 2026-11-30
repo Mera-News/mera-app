@@ -1,4 +1,3 @@
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import { setFeedMinimap, useFeedMinimap } from '@/components/custom/feed/feed-view-prefs';
 import { TAB_LABEL_KEYS } from '@/components/custom/nav/page-registry';
@@ -67,10 +66,7 @@ const DisplaySettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   );
 
   return (
-    <View style={{ flex: 1 }}>
-      {/* The page background is the very thing this screen configures, so the
-          switches below are seen taking effect at once. */}
-      <AbstractGradientBackdrop />
+    <View style={{ flex: 1, backgroundColor: colors.base }}>
       <View style={{ flex: 1, paddingTop: insets.top }}>
         <DrillDownHeader title={t('display.screenTitle')} onBack={onBack} backTestID="display-back" />
         <View style={{ flex: 1 }}>

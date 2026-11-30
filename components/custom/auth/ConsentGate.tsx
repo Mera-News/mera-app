@@ -3,7 +3,6 @@ import { BackHandler, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import AbstractGradientBackdrop from '@/components/custom/AbstractGradientBackdrop';
 import ConsentContent from '@/components/custom/auth/ConsentContent';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Text } from '@/components/ui/text';
@@ -158,22 +157,9 @@ export default function ConsentGate() {
                 position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, zIndex: 100,
             }}
         >
-            {/* OPAQUE BASE — the reason this is a page and not a popup, and it is
-                load-bearing rather than decorative.
-
-                AbstractGradientBackdrop is translucent EVERYWHERE and opaque
-                NOWHERE: its own docs describe it as "an Svg with no background
-                fill whose blobs peak at alpha 0.38". On the tab screens that is
-                fine, because expo-router already paints an opaque navigation
-                background underneath it. This gate is an absolute overlay ON TOP
-                of a live logged-in tree, so there is no such background — without
-                this fill the screen behind showed straight through the text and
-                the gate read as a modal over another screen.
-
-                Black specifically: the app is dark-mode only on a pure-black
-                page, which is the ground the backdrop's alphas were tuned for. */}
+            {/* The gate is an overlay on a live logged-in tree, so it needs its own
+                opaque page fill or the screen behind shows through. */}
             <View testID="consent-backdrop-fill" style={[StyleSheet.absoluteFill, { backgroundColor: colors.base }]} />
-            <AbstractGradientBackdrop />
 
             {/* The ScrollView is what keeps this a page at large Dynamic Type
                 sizes — this copy is legally required to be readable, so it must
@@ -198,7 +184,7 @@ export default function ConsentGate() {
                         onAccept={handleAccept}
                     >
                         {error ? (
-                            <Text testID="consent-error" className="text-red-400 text-sm text-center">
+                            <Text testID="consent-error" className="text-sm text-center" style={{ color: colors.negative }}>
                                 {t('consent.errorDescription')}
                             </Text>
                         ) : null}
