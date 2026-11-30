@@ -63,14 +63,14 @@ export const CARD_PALETTES: Readonly<Record<'dark' | 'light', CardPalette>> = {
     base: '#1E1E1E',
   },
   light: {
-    primary: '#1F1F1F',
-    secondary: '#4D4D4D',
-    muted: '#6E6E6E',
+    primary: '#1E1E1E',
+    secondary: '#424242',
+    muted: '#5F5F66',
     accent: CARD_ACCENT,
-    steps: ['rgba(31, 31, 31, 0.45)', 'rgba(31, 31, 31, 0.28)', 'rgba(31, 31, 31, 0.14)'],
-    rule: '#E5E5E5',
-    heat: ['#F3F3F3', `rgba(${ACCENT_RGB}, 0.30)`, `rgba(${ACCENT_RGB}, 0.52)`, `rgba(${ACCENT_RGB}, 0.76)`, CARD_ACCENT],
-    base: '#FFFFFF',
+    steps: ['rgba(30, 30, 30, 0.45)', 'rgba(30, 30, 30, 0.28)', 'rgba(30, 30, 30, 0.14)'],
+    rule: '#D6D6DC',
+    heat: ['#F7F7F9', `rgba(${ACCENT_RGB}, 0.30)`, `rgba(${ACCENT_RGB}, 0.52)`, `rgba(${ACCENT_RGB}, 0.76)`, CARD_ACCENT],
+    base: '#EEEEF2',
   },
 };
 
