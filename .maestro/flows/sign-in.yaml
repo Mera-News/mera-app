@@ -18,12 +18,13 @@ appId: ${APP_ID}
     id: "auth-language-en"
 - tapOn:
     id: "auth-language-continue"
+# "I agree" fades in with the links after 2.5 s.
 - extendedWaitUntil:
     visible:
-      id: "auth-consent-agree"
+      id: "consent-accept"
     timeout: 30000
 - tapOn:
-    id: "auth-consent-agree"
+    id: "consent-accept"
 # Agree is the sign-in, and consent was accepted with it, so no gate here.
 - extendedWaitUntil:
     visible:
@@ -51,6 +52,7 @@ appId: ${APP_ID}
     id: "onboarding-follow-suggestions-ajax"
 - tapOn:
     id: "onboarding-follow-field-input"
+- eraseText: 20
 - inputText: "Chess"
 - extendedWaitUntil:
     visible:
@@ -60,6 +62,7 @@ appId: ${APP_ID}
     id: "onboarding-follow-suggestions-chess"
 - tapOn:
     id: "onboarding-follow-field-input"
+- eraseText: 20
 - inputText: "Climate"
 - extendedWaitUntil:
     visible:
@@ -75,12 +78,10 @@ appId: ${APP_ID}
 - inputText: "De Pijp"
 - tapOn:
     id: "onboarding-place-submit"
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-pick-keep"
-    timeout: 30000
+# The pick view shows only when the place search or Mera has versions; with neither it saves as written.
 - tapOn:
     id: "onboarding-pick-keep"
+    optional: true
 - extendedWaitUntil:
     visible:
       id: "onboarding-topics-done"
@@ -89,7 +90,7 @@ appId: ${APP_ID}
     id: "onboarding-topics-done"
 - tapOn:
     id: "onboarding-fact-input"
-- inputText: "I work as a nurse"
+- inputText: "work as a nurse"
 - tapOn:
     id: "onboarding-fact-submit"
 - tapOn:
@@ -97,7 +98,7 @@ appId: ${APP_ID}
     optional: true
 - tapOn:
     id: "onboarding-fact-input"
-- inputText: "I am learning to sail"
+- inputText: "am learning to sail"
 - tapOn:
     id: "onboarding-fact-submit"
 - tapOn:
@@ -118,6 +119,10 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-turn-on"
+# Android 13 and later ask for the notification permission; any answer finishes onboarding.
+- tapOn:
+    text: "Allow"
+    optional: true
 # A finished onboarding lands on the Feed, with the first sync running behind it.
 - extendedWaitUntil:
     visible:
