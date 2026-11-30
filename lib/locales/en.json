@@ -779,6 +779,7 @@
         "follow": "Headlines for stories you follow",
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "fact": "Headlines for your fact \"{{fact}}\"",
+        "factHeading": "Headlines for your fact",
         "sources": "Headlines for you from your sources",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",

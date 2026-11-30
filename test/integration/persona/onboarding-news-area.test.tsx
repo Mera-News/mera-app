@@ -57,7 +57,7 @@ afterEach(() => jest.restoreAllMocks());
 it('draws each group under its heading, Mera’s note on a fact card, and the faint lines', async () => {
     await render(<NewsArea groups={groups} onRetry={jest.fn()} />);
 
-    expect(screen.getByText('Headlines for your fact "I cycle to work"')).toBeTruthy();
+    expect(screen.getByText('Headlines for your fact')).toBeTruthy();
     expect(screen.getByText('Headlines for stories you follow')).toBeTruthy();
     expect(screen.getByText('Dutch elections')).toBeTruthy();
     expect(screen.getByText('Nothing yet. Mera keeps watching this story for you.')).toBeTruthy();

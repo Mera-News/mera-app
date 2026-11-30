@@ -7,6 +7,7 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -42,7 +43,7 @@ export default function TopicSuggestions({ factId, skillId }: { factId: string |
 
     const topicChips = topics.map((topic) => (
         <View key={topic.id} style={chip}>
-            <Text style={[styles.chipText, { color: colors.ink }]}>{topic.text}</Text>
+            <TranslatableDynamic text={topic.text} style={{ ...styles.chipText, color: colors.ink }} failedGlyph="decorative" />
             <Pressable
                 onPress={() => remove(topic.id)}
                 accessibilityRole="button"

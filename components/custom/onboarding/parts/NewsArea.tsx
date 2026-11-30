@@ -14,6 +14,7 @@ import Animated, { LayoutAnimationConfig, LinearTransition } from 'react-native-
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
+import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { appearExiting, useAppearEntering } from '@/components/ui/appear/presets';
 import { useMotionAllowed } from '@/lib/motion-gate';
@@ -100,12 +101,22 @@ export default function NewsArea({ groups, onRetry, onRemove }: NewsAreaProps) {
                                 </Text>
                             ) : null}
                             <View style={[styles.headingRow, { flexDirection: dir.row }]}>
-                                <Text
-                                    accessibilityRole={group.kind === 'follow' ? 'text' : 'header'}
-                                    style={[styles.flex, group.kind === 'follow' ? styles.subheading : styles.heading, { color: colors.ink2 }, dir.text]}
-                                >
-                                    {groupHeading(t, group, language)}
-                                </Text>
+                                <View style={styles.flex}>
+                                    {group.kind === 'fact' ? (
+                                        <>
+                                            <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink2 }, dir.text]}>
+                                                {t('onboarding.v2.news.factHeading')}
+                                            </Text>
+                                            <TranslatableDynamic text={group.subject ?? ''} style={{ ...styles.heading, color: colors.ink2, ...dir.text }} failedGlyph="decorative" />
+                                        </>
+                                    ) : group.kind === 'follow' && group.subject ? (
+                                        <TranslatableDynamic text={group.subject} style={{ ...styles.subheading, color: colors.ink2, ...dir.text }} failedGlyph="decorative" />
+                                    ) : (
+                                        <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink2 }, dir.text]}>
+                                            {groupHeading(t, group, language)}
+                                        </Text>
+                                    )}
+                                </View>
                                 {remove ? (
                                     <Pressable
                                         onPress={() => onRemove?.(group)}
