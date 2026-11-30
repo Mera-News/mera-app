@@ -62,14 +62,14 @@
     "phoneNotSupported": "這支手機不支援",
     "deviceNotBound": "這支手機未連結你的帳號。請返回聯絡支援團隊，或重設這支手機。",
     "firstLaunch": {
-      "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerEyebrow": "Disclaimer",
-      "disclaimerBody": "Your profile and your chats stay on your phone. 梅拉 Labs can't see them.",
-      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
-      "agree": "I agree",
-      "privacy": "Privacy policy",
-      "terms": "Terms of use",
-      "faq": "FAQ"
+      "iosBanner": "點一下「下載」，然後等待完成。",
+      "disclaimerEyebrow": "免責聲明",
+      "disclaimerBody": "你的個人資料和聊天內容都只留在你的手機上。梅拉 Labs 無法看到它們。",
+      "disclaimerTerms": "點按「我同意」即表示你接受我們的服務條款與隱私政策。",
+      "agree": "我同意",
+      "privacy": "隱私政策",
+      "terms": "服務條款",
+      "faq": "常見問題"
     }
   },
   "account": {
@@ -349,99 +349,99 @@
     "homeChipThe": "我住在{{country}}",
     "v2": {
       "top": {
-        "back": "Back",
-        "step": "Step {{current}} of {{total}}",
+        "back": "返回",
+        "step": "第 {{current}} 步，共 {{total}} 步",
         "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} of {{total}} added",
-        "next": "Next",
-        "skip": "Skip",
-        "nextLocked": "Add {{left}} more to continue"
+        "counterA11y": "已新增 {{count}} 個，共 {{total}} 個",
+        "next": "下一步",
+        "skip": "略過",
+        "nextLocked": "再新增 {{left}} 個即可繼續"
       },
       "meet": {
-        "line": "Hi, I'm 梅拉, an AI news assistant that finds the news that matters to you.",
-        "start": "Let's set up your profile"
+        "line": "你好，我是梅拉，一位 AI 新聞助理，會為你找出真正重要的新聞。",
+        "start": "開始設定你的個人資料"
       },
       "country": {
-        "sentence": "I live in {blank}",
-        "field": "Country",
-        "noMatch": "No country found",
-        "saveFailed": "Couldn't save your country. Try again."
+        "sentence": "我住在{blank}",
+        "field": "國家",
+        "noMatch": "找不到國家",
+        "saveFailed": "無法儲存你的國家。請再試一次。"
       },
       "follow": {
-        "sentence": "I want to follow {blank}",
-        "field": "A story to follow"
+        "sentence": "我想追蹤{blank}",
+        "field": "要追蹤的報導"
       },
       "facts": {
-        "placeSentence": "In {{country}}, I live in {blank}",
-        "placeField": "Where you live",
-        "allOf": "All of {{city}}",
-        "suggestedByMera": "Suggested by 梅拉",
-        "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
-        "whichPlace": "Which one do you mean?",
-        "whichFact": "Which one fits you best?",
-        "youWrote": "You wrote \"{{text}}\"",
-        "keep": "Keep \"{{text}}\" as I wrote it",
-        "topicsLabel": "梅拉 will keep an eye out for news regarding",
-        "addOwn": "Add your own",
-        "addOwnField": "Your own topic",
-        "suggestMore": "Suggest more",
-        "suggestFailed": "Couldn't suggest more. Try again.",
-        "removeTopic": "Remove {{topic}}",
-        "sentence": "I {blank}",
-        "field": "A fact about you",
-        "add": "Add this fact",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "placeSentence": "在{{country}}，我住在{blank}",
+        "placeField": "你住的地方",
+        "allOf": "整個{{city}}",
+        "suggestedByMera": "梅拉建議",
+        "placeOffline": "地點搜尋需要網路連線。你輸入的內容會照你寫的保留。",
+        "whichPlace": "你指的是哪一個？",
+        "whichFact": "哪一個最符合你？",
+        "youWrote": "你寫的是「{{text}}」",
+        "keep": "照我寫的保留「{{text}}」",
+        "topicsLabel": "梅拉會留意以下相關新聞",
+        "addOwn": "新增自訂",
+        "addOwnField": "你自己的主題",
+        "suggestMore": "推薦更多",
+        "suggestFailed": "無法推薦更多內容。請再試一次。",
+        "removeTopic": "移除{{topic}}",
+        "sentence": "我{blank}",
+        "field": "關於你的一項事實",
+        "add": "新增這項事實",
+        "saveFailed": "無法儲存這項事實。請再試一次。"
       },
       "sources": {
-        "sentence": "I read {blank}",
-        "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        "sentence": "我讀{blank}",
+        "field": "你讀的一家媒體",
+        "cantFind": "找不到你讀的媒體嗎？我們一直在新增新的媒體，你也可以在 App 中請求新增。"
       },
       "notify": {
-        "sentence": "Remind me to catch up on my news at",
-        "add": "Add",
-        "addA11y": "Add a time",
-        "remove": "Remove {{time}}",
-        "hour": "Hour",
-        "turnOn": "Turn on notifications",
-        "denied": "Notifications are off for 梅拉 News in your phone settings.",
-        "openSettings": "Open Settings",
-        "continue": "Continue"
+        "sentence": "提醒我在以下時間看看新聞",
+        "add": "新增",
+        "addA11y": "新增時間",
+        "remove": "移除{{time}}",
+        "hour": "小時",
+        "turnOn": "開啟通知",
+        "denied": "梅拉新聞 的通知在你的手機設定中已關閉。",
+        "openSettings": "打開設定",
+        "continue": "繼續"
       },
       "news": {
-        "world": "Top headlines in the world",
-        "country": "Top headlines from {{country}}",
-        "follow": "Headlines for stories you follow",
-        "followEmpty": "Nothing yet. 梅拉 keeps watching this story for you.",
-        "fact": "Headlines for your fact \"{{fact}}\"",
-        "sources": "Headlines for you from your sources",
-        "empty": "梅拉 will keep looking.",
-        "offline": "News will appear when you're back online.",
-        "error": "Couldn't load the news.",
-        "retry": "Try again",
-        "reading": "梅拉 is reading",
-        "writing": "梅拉 is writing",
-        "stillReading": "梅拉 is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}",
-        "readLater": "You can read these once you're in the app.",
-        "stopFollowing": "Stop following {{story}}",
-        "removeSource": "Remove {{source}}"
+        "world": "全球頭條",
+        "country": "{{country}}的頭條新聞",
+        "follow": "你追蹤的報導的相關新聞",
+        "followEmpty": "目前還沒有內容。梅拉會為你持續關注這則報導。",
+        "fact": "你的事實「{{fact}}」的相關新聞",
+        "sources": "來自你的來源的頭條",
+        "empty": "梅拉會繼續尋找。",
+        "offline": "你重新連上網路後，新聞就會出現。",
+        "error": "無法載入新聞。",
+        "retry": "再試一次",
+        "reading": "梅拉正在閱讀",
+        "writing": "梅拉正在撰寫",
+        "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
+        "newGroup": "新頭條：{{heading}}",
+        "readLater": "你開啟 App 後就能閱讀這些文章。",
+        "stopFollowing": "取消追蹤{{story}}",
+        "removeSource": "移除{{source}}"
       },
       "followIntro": {
-        "line": "Follow a story and I'll gather every new article on it for you to read.",
-        "continue": "Continue"
+        "line": "追蹤一則報導，我就會為你收集關於它的每一篇新文章供你閱讀。",
+        "continue": "繼續"
       },
       "hints": {
-        "follow1": "Formula 1",
-        "follow2": "the Champions League",
-        "follow3": "the housing market",
-        "follow4": "electric cars",
-        "follow5": "space exploration",
-        "fact1": "work in healthcare",
-        "fact2": "cycle to work",
-        "fact3": "have two kids",
-        "fact4": "rent my home",
-        "fact5": "travel for work"
+        "follow1": "一級方程式",
+        "follow2": "歐洲冠軍聯賽",
+        "follow3": "房市",
+        "follow4": "電動車",
+        "follow5": "太空探索",
+        "fact1": "在醫療業工作",
+        "fact2": "騎自行車上班",
+        "fact3": "有兩個孩子",
+        "fact4": "租房子住",
+        "fact5": "因工作而出差"
       }
     }
   },

@@ -62,14 +62,14 @@
     "phoneNotSupported": "この電話は対応していません",
     "deviceNotBound": "この電話はあなたのアカウントに紐付いていません。戻ってサポートに問い合わせるか、この電話をリセットしてください。",
     "firstLaunch": {
-      "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerEyebrow": "Disclaimer",
-      "disclaimerBody": "Your profile and your chats stay on your phone. メラ Labs can't see them.",
-      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
-      "agree": "I agree",
-      "privacy": "Privacy policy",
-      "terms": "Terms of use",
-      "faq": "FAQ"
+      "iosBanner": "「ダウンロード」をタップして、完了するまでお待ちください。",
+      "disclaimerEyebrow": "免責事項",
+      "disclaimerBody": "あなたのプロフィールとチャットは、あなたのスマートフォンに残ります。メラ Labs はそれらを見ることができません。",
+      "disclaimerTerms": "「同意する」をタップすると、利用規約とプライバシーポリシーに同意したことになります。",
+      "agree": "同意する",
+      "privacy": "プライバシーポリシー",
+      "terms": "利用規約",
+      "faq": "よくある質問"
     }
   },
   "account": {
@@ -349,99 +349,99 @@
     "homeChipThe": "{{country}}に住んでいます",
     "v2": {
       "top": {
-        "back": "Back",
-        "step": "Step {{current}} of {{total}}",
+        "back": "戻る",
+        "step": "ステップ {{current}} / {{total}}",
         "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} of {{total}} added",
-        "next": "Next",
-        "skip": "Skip",
-        "nextLocked": "Add {{left}} more to continue"
+        "counterA11y": "{{total}}件中{{count}}件を追加済み",
+        "next": "次へ",
+        "skip": "スキップ",
+        "nextLocked": "続けるには、あと{{left}}件追加してください"
       },
       "meet": {
-        "line": "Hi, I'm メラ, an AI news assistant that finds the news that matters to you.",
-        "start": "Let's set up your profile"
+        "line": "こんにちは、私はあなたに大切なニュースを見つけるAIニュースアシスタント、メラです。",
+        "start": "プロフィールを設定しましょう"
       },
       "country": {
-        "sentence": "I live in {blank}",
-        "field": "Country",
-        "noMatch": "No country found",
-        "saveFailed": "Couldn't save your country. Try again."
+        "sentence": "私は{blank}に住んでいます",
+        "field": "国",
+        "noMatch": "国が見つかりません",
+        "saveFailed": "国を保存できませんでした。もう一度お試しください。"
       },
       "follow": {
-        "sentence": "I want to follow {blank}",
-        "field": "A story to follow"
+        "sentence": "{blank}をフォローしたいです",
+        "field": "フォローするストーリー"
       },
       "facts": {
-        "placeSentence": "In {{country}}, I live in {blank}",
-        "placeField": "Where you live",
-        "allOf": "All of {{city}}",
-        "suggestedByMera": "Suggested by メラ",
-        "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
-        "whichPlace": "Which one do you mean?",
-        "whichFact": "Which one fits you best?",
-        "youWrote": "You wrote \"{{text}}\"",
-        "keep": "Keep \"{{text}}\" as I wrote it",
-        "topicsLabel": "メラ will keep an eye out for news regarding",
-        "addOwn": "Add your own",
-        "addOwnField": "Your own topic",
-        "suggestMore": "Suggest more",
-        "suggestFailed": "Couldn't suggest more. Try again.",
-        "removeTopic": "Remove {{topic}}",
-        "sentence": "I {blank}",
-        "field": "A fact about you",
-        "add": "Add this fact",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "placeSentence": "{{country}}で、私は{blank}に住んでいます",
+        "placeField": "お住まいの場所",
+        "allOf": "{{city}}全体",
+        "suggestedByMera": "メラのおすすめ",
+        "placeOffline": "場所の検索には接続が必要です。入力した内容は、入力したとおりに残ります。",
+        "whichPlace": "どちらのことですか？",
+        "whichFact": "どれがあなたに一番近いですか？",
+        "youWrote": "あなたは「{{text}}」と書きました",
+        "keep": "書いたとおりの「{{text}}」を残す",
+        "topicsLabel": "メラは次のニュースに注目します",
+        "addOwn": "自分で追加",
+        "addOwnField": "自分のトピック",
+        "suggestMore": "もっと提案",
+        "suggestFailed": "もっと提案できませんでした。もう一度お試しください。",
+        "removeTopic": "{{topic}}を削除",
+        "sentence": "私は{blank}",
+        "field": "あなたについてのファクト",
+        "add": "このファクトを追加",
+        "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。"
       },
       "sources": {
-        "sentence": "I read {blank}",
-        "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        "sentence": "私は{blank}を読みます",
+        "field": "読んでいる出版社",
+        "cantFind": "読んでいる出版社が見つかりませんか？新しい出版社は随時追加されており、アプリからリクエストできます。"
       },
       "notify": {
-        "sentence": "Remind me to catch up on my news at",
-        "add": "Add",
-        "addA11y": "Add a time",
-        "remove": "Remove {{time}}",
-        "hour": "Hour",
-        "turnOn": "Turn on notifications",
-        "denied": "Notifications are off for メラ News in your phone settings.",
-        "openSettings": "Open Settings",
-        "continue": "Continue"
+        "sentence": "次の時刻にニュースを確認するよう通知してください",
+        "add": "追加",
+        "addA11y": "時刻を追加",
+        "remove": "{{time}}を削除",
+        "hour": "時",
+        "turnOn": "通知をオンにする",
+        "denied": "メラニュースの通知は、スマートフォンの設定でオフになっています。",
+        "openSettings": "デバイスの設定を開く",
+        "continue": "続ける"
       },
       "news": {
-        "world": "Top headlines in the world",
-        "country": "Top headlines from {{country}}",
-        "follow": "Headlines for stories you follow",
-        "followEmpty": "Nothing yet. メラ keeps watching this story for you.",
-        "fact": "Headlines for your fact \"{{fact}}\"",
-        "sources": "Headlines for you from your sources",
-        "empty": "メラ will keep looking.",
-        "offline": "News will appear when you're back online.",
-        "error": "Couldn't load the news.",
-        "retry": "Try again",
-        "reading": "メラ is reading",
-        "writing": "メラ is writing",
-        "stillReading": "メラ is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}",
-        "readLater": "You can read these once you're in the app.",
-        "stopFollowing": "Stop following {{story}}",
-        "removeSource": "Remove {{source}}"
+        "world": "世界の主要ニュース",
+        "country": "{{country}}の主要ニュース",
+        "follow": "フォロー中のストーリーの見出し",
+        "followEmpty": "まだありません。メラがこのストーリーを見守っています。",
+        "fact": "ファクト「{{fact}}」の見出し",
+        "sources": "あなたの出版社からの見出し",
+        "empty": "メラは引き続き探します。",
+        "offline": "オンラインに戻ると、ニュースが表示されます。",
+        "error": "ニュースを読み込めませんでした。",
+        "retry": "もう一度試す",
+        "reading": "メラが読んでいます",
+        "writing": "メラが書いています",
+        "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
+        "newGroup": "新しい見出し: {{heading}}",
+        "readLater": "これらの記事は、アプリに入ると読めます。",
+        "stopFollowing": "{{story}}のフォローをやめる",
+        "removeSource": "{{source}}を削除"
       },
       "followIntro": {
-        "line": "Follow a story and I'll gather every new article on it for you to read.",
-        "continue": "Continue"
+        "line": "ストーリーをフォローすると、そのストーリーに関する新着記事を、私がまとめて集めて読めるようにします。",
+        "continue": "続ける"
       },
       "hints": {
-        "follow1": "Formula 1",
-        "follow2": "the Champions League",
-        "follow3": "the housing market",
-        "follow4": "electric cars",
-        "follow5": "space exploration",
-        "fact1": "work in healthcare",
-        "fact2": "cycle to work",
-        "fact3": "have two kids",
-        "fact4": "rent my home",
-        "fact5": "travel for work"
+        "follow1": "フォーミュラ1",
+        "follow2": "チャンピオンズリーグ",
+        "follow3": "住宅市場",
+        "follow4": "電気自動車",
+        "follow5": "宇宙探査",
+        "fact1": "医療の仕事をしています",
+        "fact2": "自転車で通勤しています",
+        "fact3": "子どもが2人います",
+        "fact4": "家を借りて住んでいます",
+        "fact5": "仕事で出張することがあります"
       }
     }
   },

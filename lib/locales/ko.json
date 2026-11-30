@@ -62,14 +62,14 @@
     "phoneNotSupported": "이 휴대폰은 지원되지 않습니다",
     "deviceNotBound": "이 휴대폰은 계정에 연결되어 있지 않습니다. 돌아가서 지원팀에 문의하거나 이 휴대폰을 초기화하세요.",
     "firstLaunch": {
-      "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerEyebrow": "Disclaimer",
-      "disclaimerBody": "Your profile and your chats stay on your phone. 메라 Labs can't see them.",
-      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
-      "agree": "I agree",
-      "privacy": "Privacy policy",
-      "terms": "Terms of use",
-      "faq": "FAQ"
+      "iosBanner": "받기를 누르고 끝날 때까지 기다려 주세요.",
+      "disclaimerEyebrow": "면책 조항",
+      "disclaimerBody": "회원님의 프로필과 대화는 휴대폰에만 남아 있습니다. 메라 랩스는 이를 볼 수 없습니다.",
+      "disclaimerTerms": "동의합니다를 누르면 회원님은 서비스 이용약관과 개인정보 처리방침에 동의하게 됩니다.",
+      "agree": "동의합니다",
+      "privacy": "개인정보 처리방침",
+      "terms": "서비스 이용약관",
+      "faq": "자주 묻는 질문"
     }
   },
   "account": {
@@ -349,99 +349,99 @@
     "homeChipThe": "{{country}} 지역에 살아요",
     "v2": {
       "top": {
-        "back": "Back",
-        "step": "Step {{current}} of {{total}}",
+        "back": "뒤로",
+        "step": "{{total}}단계 중 {{current}}단계",
         "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} of {{total}} added",
-        "next": "Next",
-        "skip": "Skip",
-        "nextLocked": "Add {{left}} more to continue"
+        "counterA11y": "{{total}}개 중 {{count}}개 추가됨",
+        "next": "다음",
+        "skip": "건너뛰기",
+        "nextLocked": "{{left}}개 더 추가하면 계속할 수 있어요"
       },
       "meet": {
-        "line": "Hi, I'm 메라, an AI news assistant that finds the news that matters to you.",
-        "start": "Let's set up your profile"
+        "line": "안녕하세요, 저는 회원님에게 중요한 뉴스를 찾아 주는 AI 뉴스 도우미 메라예요.",
+        "start": "프로필 설정하기"
       },
       "country": {
-        "sentence": "I live in {blank}",
-        "field": "Country",
-        "noMatch": "No country found",
-        "saveFailed": "Couldn't save your country. Try again."
+        "sentence": "{blank}에 살아요",
+        "field": "국가",
+        "noMatch": "일치하는 국가가 없어요",
+        "saveFailed": "국가를 저장하지 못했어요. 다시 시도해 주세요."
       },
       "follow": {
-        "sentence": "I want to follow {blank}",
-        "field": "A story to follow"
+        "sentence": "{blank} 팔로우하고 싶어요",
+        "field": "팔로우할 스토리"
       },
       "facts": {
-        "placeSentence": "In {{country}}, I live in {blank}",
-        "placeField": "Where you live",
-        "allOf": "All of {{city}}",
-        "suggestedByMera": "Suggested by 메라",
-        "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
-        "whichPlace": "Which one do you mean?",
-        "whichFact": "Which one fits you best?",
-        "youWrote": "You wrote \"{{text}}\"",
-        "keep": "Keep \"{{text}}\" as I wrote it",
-        "topicsLabel": "메라 will keep an eye out for news regarding",
-        "addOwn": "Add your own",
-        "addOwnField": "Your own topic",
-        "suggestMore": "Suggest more",
-        "suggestFailed": "Couldn't suggest more. Try again.",
-        "removeTopic": "Remove {{topic}}",
-        "sentence": "I {blank}",
-        "field": "A fact about you",
-        "add": "Add this fact",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "placeSentence": "{{country}}, {blank}에 살아요",
+        "placeField": "사는 곳",
+        "allOf": "{{city}} 전체",
+        "suggestedByMera": "메라 추천",
+        "placeOffline": "장소 검색에는 인터넷 연결이 필요해요. 입력하신 내용은 쓰신 그대로 저장돼요.",
+        "whichPlace": "어느 곳을 말씀하시는 건가요?",
+        "whichFact": "어떤 것이 회원님에게 가장 잘 맞나요?",
+        "youWrote": "회원님이 “{{text}}”라고 쓰셨어요",
+        "keep": "“{{text}}” 쓴 그대로 둘래요",
+        "topicsLabel": "메라가 다음 주제와 관련된 뉴스를 살펴볼게요",
+        "addOwn": "직접 추가",
+        "addOwnField": "직접 입력한 주제",
+        "suggestMore": "더 추천",
+        "suggestFailed": "추천을 더 가져오지 못했어요. 다시 시도해 주세요.",
+        "removeTopic": "{{topic}} 삭제",
+        "sentence": "저는 {blank}",
+        "field": "회원님에 대한 사실",
+        "add": "이 사실 추가",
+        "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요."
       },
       "sources": {
-        "sentence": "I read {blank}",
-        "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        "sentence": "{blank}에서 기사를 읽어요",
+        "field": "읽는 매체",
+        "cantFind": "읽으시는 매체가 보이지 않나요? 새 매체는 계속 추가되며, 앱에서 요청할 수 있어요."
       },
       "notify": {
-        "sentence": "Remind me to catch up on my news at",
-        "add": "Add",
-        "addA11y": "Add a time",
-        "remove": "Remove {{time}}",
-        "hour": "Hour",
-        "turnOn": "Turn on notifications",
-        "denied": "Notifications are off for 메라 News in your phone settings.",
-        "openSettings": "Open Settings",
-        "continue": "Continue"
+        "sentence": "다음 시간에 뉴스를 따라잡도록 알려 주세요",
+        "add": "추가",
+        "addA11y": "시간 추가",
+        "remove": "{{time}} 삭제",
+        "hour": "시간",
+        "turnOn": "알림 켜기",
+        "denied": "메라 뉴스의 알림이 휴대폰 설정에서 꺼져 있어요.",
+        "openSettings": "설정 열기",
+        "continue": "계속"
       },
       "news": {
-        "world": "Top headlines in the world",
-        "country": "Top headlines from {{country}}",
-        "follow": "Headlines for stories you follow",
-        "followEmpty": "Nothing yet. 메라 keeps watching this story for you.",
-        "fact": "Headlines for your fact \"{{fact}}\"",
-        "sources": "Headlines for you from your sources",
-        "empty": "메라 will keep looking.",
-        "offline": "News will appear when you're back online.",
-        "error": "Couldn't load the news.",
-        "retry": "Try again",
-        "reading": "메라 is reading",
-        "writing": "메라 is writing",
-        "stillReading": "메라 is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}",
-        "readLater": "You can read these once you're in the app.",
-        "stopFollowing": "Stop following {{story}}",
-        "removeSource": "Remove {{source}}"
+        "world": "전 세계 주요 뉴스",
+        "country": "{{country}}의 주요 뉴스",
+        "follow": "팔로우한 스토리의 뉴스",
+        "followEmpty": "아직 없어요. 메라가 이 스토리를 계속 지켜볼게요.",
+        "fact": "“{{fact}}” 사실과 관련된 뉴스",
+        "sources": "회원님의 매체에서 온 주요 뉴스",
+        "empty": "메라가 계속 찾아볼게요.",
+        "offline": "인터넷에 다시 연결되면 뉴스가 나타날 거예요.",
+        "error": "뉴스를 불러오지 못했어요.",
+        "retry": "다시 시도",
+        "reading": "메라가 읽는 중",
+        "writing": "메라가 작성하는 중",
+        "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
+        "newGroup": "새 주요 뉴스: {{heading}}",
+        "readLater": "앱에 들어가면 이 기사들을 읽을 수 있어요.",
+        "stopFollowing": "{{story}} 팔로우 취소",
+        "removeSource": "{{source}} 삭제"
       },
       "followIntro": {
-        "line": "Follow a story and I'll gather every new article on it for you to read.",
-        "continue": "Continue"
+        "line": "스토리를 팔로우하면, 제가 그 스토리의 새 기사를 모두 모아 드릴게요.",
+        "continue": "계속"
       },
       "hints": {
-        "follow1": "Formula 1",
-        "follow2": "the Champions League",
-        "follow3": "the housing market",
-        "follow4": "electric cars",
-        "follow5": "space exploration",
-        "fact1": "work in healthcare",
-        "fact2": "cycle to work",
-        "fact3": "have two kids",
-        "fact4": "rent my home",
-        "fact5": "travel for work"
+        "follow1": "포뮬러 1",
+        "follow2": "챔피언스 리그",
+        "follow3": "주택 시장",
+        "follow4": "전기차",
+        "follow5": "우주 탐사",
+        "fact1": "의료 분야에서 일해요",
+        "fact2": "자전거로 출근해요",
+        "fact3": "두 아이를 키워요",
+        "fact4": "월세로 살아요",
+        "fact5": "출장을 다녀요"
       }
     }
   },

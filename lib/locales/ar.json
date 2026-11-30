@@ -62,14 +62,14 @@
     "phoneNotSupported": "هذا الهاتف غير مدعوم",
     "deviceNotBound": "هذا الهاتف غير مرتبط بحسابك. ارجع للتواصل مع الدعم أو لإعادة ضبط هذا الهاتف.",
     "firstLaunch": {
-      "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerEyebrow": "Disclaimer",
-      "disclaimerBody": "Your profile and your chats stay on your phone. ميرا Labs can't see them.",
-      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
-      "agree": "I agree",
-      "privacy": "Privacy policy",
-      "terms": "Terms of use",
-      "faq": "FAQ"
+      "iosBanner": "اضغط على تنزيل وانتظر حتى ينتهي.",
+      "disclaimerEyebrow": "إخلاء المسؤولية",
+      "disclaimerBody": "ملفك الشخصي ومحادثاتك تبقى على هاتفك. ولا تستطيع ميرا Labs رؤيتها.",
+      "disclaimerTerms": "بالضغط على أوافق، فإنك تقبل شروط الخدمة وسياسة الخصوصية لدينا.",
+      "agree": "أوافق",
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الخدمة",
+      "faq": "الأسئلة الشائعة"
     }
   },
   "account": {
@@ -440,99 +440,99 @@
     "homeChipThe": "أعيش في {{country}}",
     "v2": {
       "top": {
-        "back": "Back",
-        "step": "Step {{current}} of {{total}}",
+        "back": "رجوع",
+        "step": "الخطوة {{current}} من {{total}}",
         "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} of {{total}} added",
-        "next": "Next",
-        "skip": "Skip",
-        "nextLocked": "Add {{left}} more to continue"
+        "counterA11y": "تمت إضافة {{count}} من {{total}}",
+        "next": "التالي",
+        "skip": "تخطي",
+        "nextLocked": "أضف {{left}} أخرى للمتابعة"
       },
       "meet": {
-        "line": "Hi, I'm ميرا, an AI news assistant that finds the news that matters to you.",
-        "start": "Let's set up your profile"
+        "line": "أنا ميرا، مساعدة أخبار بالذكاء الاصطناعي تجد لك الأخبار التي تهمك.",
+        "start": "لنُعدّ ملفك الشخصي"
       },
       "country": {
-        "sentence": "I live in {blank}",
-        "field": "Country",
-        "noMatch": "No country found",
-        "saveFailed": "Couldn't save your country. Try again."
+        "sentence": "أعيش في {blank}",
+        "field": "البلد",
+        "noMatch": "لم نجد أي بلد",
+        "saveFailed": "تعذّر على التطبيق حفظ بلدك. حاول مرة أخرى."
       },
       "follow": {
-        "sentence": "I want to follow {blank}",
-        "field": "A story to follow"
+        "sentence": "أريد متابعة {blank}",
+        "field": "قصة تريد متابعتها"
       },
       "facts": {
-        "placeSentence": "In {{country}}, I live in {blank}",
-        "placeField": "Where you live",
-        "allOf": "All of {{city}}",
-        "suggestedByMera": "Suggested by ميرا",
-        "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
-        "whichPlace": "Which one do you mean?",
-        "whichFact": "Which one fits you best?",
-        "youWrote": "You wrote \"{{text}}\"",
-        "keep": "Keep \"{{text}}\" as I wrote it",
-        "topicsLabel": "ميرا will keep an eye out for news regarding",
-        "addOwn": "Add your own",
-        "addOwnField": "Your own topic",
-        "suggestMore": "Suggest more",
-        "suggestFailed": "Couldn't suggest more. Try again.",
-        "removeTopic": "Remove {{topic}}",
-        "sentence": "I {blank}",
-        "field": "A fact about you",
-        "add": "Add this fact",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "placeSentence": "في {{country}}، أعيش في {blank}",
+        "placeField": "مكان إقامتك",
+        "allOf": "كامل {{city}}",
+        "suggestedByMera": "مقترح من ميرا",
+        "placeOffline": "يحتاج البحث عن الأماكن إلى اتصال. ما تكتبه يُحفظ كما كتبته.",
+        "whichPlace": "أيّ واحد تقصد؟",
+        "whichFact": "أيّ واحد يناسبك أكثر؟",
+        "youWrote": "كتبتَ «{{text}}»",
+        "keep": "الإبقاء على «{{text}}» كما كتبتُه",
+        "topicsLabel": "ستراقب ميرا الأخبار المتعلقة بـ",
+        "addOwn": "أضف موضوعك",
+        "addOwnField": "موضوعك الخاص",
+        "suggestMore": "اقترح المزيد",
+        "suggestFailed": "تعذّر على التطبيق اقتراح المزيد. حاول مرة أخرى.",
+        "removeTopic": "إزالة {{topic}}",
+        "sentence": "أنا {blank}",
+        "field": "معلومة عنك",
+        "add": "أضف هذه المعلومة",
+        "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى."
       },
       "sources": {
-        "sentence": "I read {blank}",
-        "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        "sentence": "أقرأ {blank}",
+        "field": "منشور تقرؤه",
+        "cantFind": "لا تجد منشورًا تقرؤه؟ نضيف منشورات جديدة باستمرار، ويمكنك أن تطلب إضافة أحدها من داخل التطبيق."
       },
       "notify": {
-        "sentence": "Remind me to catch up on my news at",
-        "add": "Add",
-        "addA11y": "Add a time",
-        "remove": "Remove {{time}}",
-        "hour": "Hour",
-        "turnOn": "Turn on notifications",
-        "denied": "Notifications are off for ميرا News in your phone settings.",
-        "openSettings": "Open Settings",
-        "continue": "Continue"
+        "sentence": "ذكّرني باللحاق بأخباري في",
+        "add": "إضافة",
+        "addA11y": "إضافة وقت",
+        "remove": "إزالة {{time}}",
+        "hour": "الساعة",
+        "turnOn": "تفعيل الإشعارات",
+        "denied": "الإشعارات متوقفة لميرا نيوز في إعدادات هاتفك.",
+        "openSettings": "فتح الإعدادات",
+        "continue": "متابعة"
       },
       "news": {
-        "world": "Top headlines in the world",
-        "country": "Top headlines from {{country}}",
-        "follow": "Headlines for stories you follow",
-        "followEmpty": "Nothing yet. ميرا keeps watching this story for you.",
-        "fact": "Headlines for your fact \"{{fact}}\"",
-        "sources": "Headlines for you from your sources",
-        "empty": "ميرا will keep looking.",
-        "offline": "News will appear when you're back online.",
-        "error": "Couldn't load the news.",
-        "retry": "Try again",
-        "reading": "ميرا is reading",
-        "writing": "ميرا is writing",
-        "stillReading": "ميرا is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}",
-        "readLater": "You can read these once you're in the app.",
-        "stopFollowing": "Stop following {{story}}",
-        "removeSource": "Remove {{source}}"
+        "world": "أبرز العناوين في العالم",
+        "country": "أبرز العناوين من {{country}}",
+        "follow": "عناوين القصص التي تتابعها",
+        "followEmpty": "لا شيء بعد. تواصل ميرا متابعة هذه القصة لأجلك.",
+        "fact": "عناوين لمعلومتك «{{fact}}»",
+        "sources": "عناوين لك من مصادرك",
+        "empty": "ستواصل ميرا البحث.",
+        "offline": "ستظهر الأخبار عند عودتك إلى الإنترنت.",
+        "error": "تعذّر على التطبيق تحميل الأخبار.",
+        "retry": "إعادة المحاولة",
+        "reading": "ميرا تقرأ",
+        "writing": "ميرا تكتب",
+        "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
+        "newGroup": "عناوين جديدة: {{heading}}",
+        "readLater": "يمكنك قراءة هذه المقالات حين تفتح التطبيق.",
+        "stopFollowing": "إيقاف متابعة {{story}}",
+        "removeSource": "إزالة {{source}}"
       },
       "followIntro": {
-        "line": "Follow a story and I'll gather every new article on it for you to read.",
-        "continue": "Continue"
+        "line": "تابِع قصة، وسأجمع لك كل مقال جديد عنها لتقرأه.",
+        "continue": "متابعة"
       },
       "hints": {
-        "follow1": "Formula 1",
-        "follow2": "the Champions League",
-        "follow3": "the housing market",
-        "follow4": "electric cars",
-        "follow5": "space exploration",
-        "fact1": "work in healthcare",
-        "fact2": "cycle to work",
-        "fact3": "have two kids",
-        "fact4": "rent my home",
-        "fact5": "travel for work"
+        "follow1": "الفورمولا 1",
+        "follow2": "دوري أبطال أوروبا",
+        "follow3": "سوق الإسكان",
+        "follow4": "السيارات الكهربائية",
+        "follow5": "استكشاف الفضاء",
+        "fact1": "أعمل في القطاع الصحي",
+        "fact2": "أذهب إلى العمل على دراجة",
+        "fact3": "لدي طفلان",
+        "fact4": "أستأجر منزلي",
+        "fact5": "أسافر من أجل العمل"
       }
     }
   },

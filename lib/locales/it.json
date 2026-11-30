@@ -62,13 +62,13 @@
     "phoneNotSupported": "Questo telefono non è supportato",
     "deviceNotBound": "Questo telefono non è collegato al tuo account. Torna indietro per contattare l'assistenza o reimpostare questo telefono.",
     "firstLaunch": {
-      "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerEyebrow": "Disclaimer",
-      "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them.",
-      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
-      "agree": "I agree",
-      "privacy": "Privacy policy",
-      "terms": "Terms of use",
+      "iosBanner": "Tocca Scarica e aspetta che finisca.",
+      "disclaimerEyebrow": "Avvertenza",
+      "disclaimerBody": "Il tuo profilo e le tue chat restano sul tuo telefono. Mera Labs non può vederli.",
+      "disclaimerTerms": "Toccando Accetto, accetti i nostri Termini di servizio e l'Informativa sulla privacy.",
+      "agree": "Accetto",
+      "privacy": "Informativa sulla privacy",
+      "terms": "Termini di servizio",
       "faq": "FAQ"
     }
   },
@@ -365,99 +365,99 @@
     "homeChipThe": "Vivo in {{country}}",
     "v2": {
       "top": {
-        "back": "Back",
-        "step": "Step {{current}} of {{total}}",
+        "back": "Indietro",
+        "step": "Passaggio {{current}} di {{total}}",
         "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} of {{total}} added",
-        "next": "Next",
-        "skip": "Skip",
-        "nextLocked": "Add {{left}} more to continue"
+        "counterA11y": "{{count}} di {{total}} aggiunti",
+        "next": "Avanti",
+        "skip": "Salta",
+        "nextLocked": "Aggiungine altri {{left}} per continuare"
       },
       "meet": {
-        "line": "Hi, I'm Mera, an AI news assistant that finds the news that matters to you.",
-        "start": "Let's set up your profile"
+        "line": "Ciao, sono Mera, un'assistente di notizie IA che trova le notizie che contano per te.",
+        "start": "Configuriamo il tuo profilo"
       },
       "country": {
-        "sentence": "I live in {blank}",
-        "field": "Country",
-        "noMatch": "No country found",
-        "saveFailed": "Couldn't save your country. Try again."
+        "sentence": "Vivo in {blank}",
+        "field": "Paese",
+        "noMatch": "Nessun paese trovato",
+        "saveFailed": "Non è stato possibile salvare il tuo paese. Riprova."
       },
       "follow": {
-        "sentence": "I want to follow {blank}",
-        "field": "A story to follow"
+        "sentence": "Voglio seguire {blank}",
+        "field": "Una storia da seguire"
       },
       "facts": {
-        "placeSentence": "In {{country}}, I live in {blank}",
-        "placeField": "Where you live",
-        "allOf": "All of {{city}}",
-        "suggestedByMera": "Suggested by Mera",
-        "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
-        "whichPlace": "Which one do you mean?",
-        "whichFact": "Which one fits you best?",
-        "youWrote": "You wrote \"{{text}}\"",
-        "keep": "Keep \"{{text}}\" as I wrote it",
-        "topicsLabel": "Mera will keep an eye out for news regarding",
-        "addOwn": "Add your own",
-        "addOwnField": "Your own topic",
-        "suggestMore": "Suggest more",
-        "suggestFailed": "Couldn't suggest more. Try again.",
-        "removeTopic": "Remove {{topic}}",
-        "sentence": "I {blank}",
-        "field": "A fact about you",
-        "add": "Add this fact",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "placeSentence": "In {{country}}, vivo in {blank}",
+        "placeField": "Dove vivi",
+        "allOf": "Tutta {{city}}",
+        "suggestedByMera": "Suggerito da Mera",
+        "placeOffline": "La ricerca dei luoghi richiede una connessione. Quello che scrivi viene conservato come l'hai scritto.",
+        "whichPlace": "Quale intendi?",
+        "whichFact": "Quale ti descrive meglio?",
+        "youWrote": "Hai scritto «{{text}}»",
+        "keep": "Tieni «{{text}}» come l'ho scritto",
+        "topicsLabel": "Mera terrà d'occhio le notizie su",
+        "addOwn": "Aggiungi il tuo",
+        "addOwnField": "Il tuo argomento",
+        "suggestMore": "Suggerisci altri",
+        "suggestFailed": "Non è stato possibile suggerire altri argomenti. Riprova.",
+        "removeTopic": "Rimuovi {{topic}}",
+        "sentence": "Io {blank}",
+        "field": "Un fatto su di te",
+        "add": "Aggiungi questo fatto",
+        "saveFailed": "Non è stato possibile salvare questo fatto. Riprova."
       },
       "sources": {
-        "sentence": "I read {blank}",
-        "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        "sentence": "Leggo {blank}",
+        "field": "Una testata che leggi",
+        "cantFind": "Non trovi una testata che leggi? Ne aggiungiamo di continuo, e puoi chiederne una nell'app."
       },
       "notify": {
-        "sentence": "Remind me to catch up on my news at",
-        "add": "Add",
-        "addA11y": "Add a time",
-        "remove": "Remove {{time}}",
-        "hour": "Hour",
-        "turnOn": "Turn on notifications",
-        "denied": "Notifications are off for Mera News in your phone settings.",
-        "openSettings": "Open Settings",
-        "continue": "Continue"
+        "sentence": "Ricordami di aggiornarmi sulle notizie alle",
+        "add": "Aggiungi",
+        "addA11y": "Aggiungi un orario",
+        "remove": "Rimuovi {{time}}",
+        "hour": "Ora",
+        "turnOn": "Attiva le notifiche",
+        "denied": "Le notifiche sono disattivate per Mera News nelle impostazioni del telefono.",
+        "openSettings": "Apri Impostazioni",
+        "continue": "Continua"
       },
       "news": {
-        "world": "Top headlines in the world",
-        "country": "Top headlines from {{country}}",
-        "follow": "Headlines for stories you follow",
-        "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
-        "fact": "Headlines for your fact \"{{fact}}\"",
-        "sources": "Headlines for you from your sources",
-        "empty": "Mera will keep looking.",
-        "offline": "News will appear when you're back online.",
-        "error": "Couldn't load the news.",
-        "retry": "Try again",
-        "reading": "Mera is reading",
-        "writing": "Mera is writing",
-        "stillReading": "Mera is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}",
-        "readLater": "You can read these once you're in the app.",
-        "stopFollowing": "Stop following {{story}}",
-        "removeSource": "Remove {{source}}"
+        "world": "Titoli principali nel mondo",
+        "country": "Titoli principali da {{country}}",
+        "follow": "Titoli per le storie che segui",
+        "followEmpty": "Nulla per ora. Mera continua a seguire questa storia per te.",
+        "fact": "Titoli per il tuo fatto «{{fact}}»",
+        "sources": "Titoli per te dalle tue testate",
+        "empty": "Mera continuerà a cercare.",
+        "offline": "Le notizie compariranno quando torni online.",
+        "error": "Non è stato possibile caricare le notizie.",
+        "retry": "Riprova",
+        "reading": "Mera sta leggendo",
+        "writing": "Mera sta scrivendo",
+        "stillReading": "Mera sta ancora leggendo. I motivi saranno nelle tue Notizie.",
+        "newGroup": "Nuovi titoli: {{heading}}",
+        "readLater": "Puoi leggere questi articoli quando sei nell'app.",
+        "stopFollowing": "Smetti di seguire {{story}}",
+        "removeSource": "Rimuovi {{source}}"
       },
       "followIntro": {
-        "line": "Follow a story and I'll gather every new article on it for you to read.",
-        "continue": "Continue"
+        "line": "Segui una storia e raccoglierò per te ogni nuovo articolo che la riguarda.",
+        "continue": "Continua"
       },
       "hints": {
         "follow1": "Formula 1",
-        "follow2": "the Champions League",
-        "follow3": "the housing market",
-        "follow4": "electric cars",
-        "follow5": "space exploration",
-        "fact1": "work in healthcare",
-        "fact2": "cycle to work",
-        "fact3": "have two kids",
-        "fact4": "rent my home",
-        "fact5": "travel for work"
+        "follow2": "la Champions League",
+        "follow3": "il mercato immobiliare",
+        "follow4": "le auto elettriche",
+        "follow5": "l'esplorazione spaziale",
+        "fact1": "lavoro nella sanità",
+        "fact2": "vado al lavoro in bici",
+        "fact3": "ho due figli",
+        "fact4": "vivo in affitto",
+        "fact5": "viaggio per lavoro"
       }
     }
   },

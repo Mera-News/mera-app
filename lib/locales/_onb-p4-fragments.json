@@ -1,0 +1,2262 @@
+{
+  "en": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Tap Download and wait until it finishes.",
+        "disclaimerEyebrow": "Disclaimer",
+        "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them.",
+        "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
+        "agree": "I agree",
+        "privacy": "Privacy policy",
+        "terms": "Terms of use",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Back",
+          "step": "Step {{current}} of {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} of {{total}} added",
+          "next": "Next",
+          "skip": "Skip",
+          "nextLocked": "Add {{left}} more to continue"
+        },
+        "meet": {
+          "line": "Hi, I'm Mera, an AI news assistant that finds the news that matters to you.",
+          "start": "Let's set up your profile"
+        },
+        "country": {
+          "sentence": "I live in {blank}",
+          "field": "Country",
+          "noMatch": "No country found",
+          "saveFailed": "Couldn't save your country. Try again."
+        },
+        "followIntro": {
+          "line": "Follow a story and I'll gather every new article on it for you to read.",
+          "continue": "Continue"
+        },
+        "follow": {
+          "sentence": "I want to follow {blank}",
+          "field": "A story to follow"
+        },
+        "facts": {
+          "placeSentence": "In {{country}}, I live in {blank}",
+          "placeField": "Where you live",
+          "allOf": "All of {{city}}",
+          "suggestedByMera": "Suggested by Mera",
+          "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
+          "whichPlace": "Which one do you mean?",
+          "whichFact": "Which one fits you best?",
+          "youWrote": "You wrote \"{{text}}\"",
+          "keep": "Keep \"{{text}}\" as I wrote it",
+          "topicsLabel": "Mera will keep an eye out for news regarding",
+          "addOwn": "Add your own",
+          "addOwnField": "Your own topic",
+          "suggestMore": "Suggest more",
+          "suggestFailed": "Couldn't suggest more. Try again.",
+          "removeTopic": "Remove {{topic}}",
+          "sentence": "I {blank}",
+          "field": "A fact about you",
+          "add": "Add this fact",
+          "saveFailed": "Couldn't save this fact. Try again."
+        },
+        "sources": {
+          "sentence": "I read {blank}",
+          "field": "A publication you read",
+          "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        },
+        "notify": {
+          "sentence": "Remind me to catch up on my news at",
+          "add": "Add",
+          "addA11y": "Add a time",
+          "remove": "Remove {{time}}",
+          "hour": "Hour",
+          "turnOn": "Turn on notifications",
+          "denied": "Notifications are off for Mera News in your phone settings.",
+          "openSettings": "Open Settings",
+          "continue": "Continue"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "the Champions League",
+          "follow3": "the housing market",
+          "follow4": "electric cars",
+          "follow5": "space exploration",
+          "fact1": "work in healthcare",
+          "fact2": "cycle to work",
+          "fact3": "have two kids",
+          "fact4": "rent my home",
+          "fact5": "travel for work"
+        },
+        "news": {
+          "world": "Top headlines in the world",
+          "country": "Top headlines from {{country}}",
+          "follow": "Headlines for stories you follow",
+          "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
+          "fact": "Headlines for your fact \"{{fact}}\"",
+          "sources": "Headlines for you from your sources",
+          "empty": "Mera will keep looking.",
+          "offline": "News will appear when you're back online.",
+          "error": "Couldn't load the news.",
+          "retry": "Try again",
+          "reading": "Mera is reading",
+          "writing": "Mera is writing",
+          "stillReading": "Mera is still reading. Reasons will be in your Feed.",
+          "newGroup": "New headlines: {{heading}}",
+          "readLater": "You can read these once you're in the app.",
+          "stopFollowing": "Stop following {{story}}",
+          "removeSource": "Remove {{source}}"
+        }
+      }
+    }
+  },
+  "ar": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "اضغط على تنزيل وانتظر حتى ينتهي.",
+        "disclaimerEyebrow": "إخلاء المسؤولية",
+        "disclaimerBody": "ملفك الشخصي ومحادثاتك تبقى على هاتفك. ولا تستطيع ميرا Labs رؤيتها.",
+        "disclaimerTerms": "بالضغط على أوافق، فإنك تقبل شروط الخدمة وسياسة الخصوصية لدينا.",
+        "agree": "أوافق",
+        "privacy": "سياسة الخصوصية",
+        "terms": "شروط الخدمة",
+        "faq": "الأسئلة الشائعة"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "رجوع",
+          "step": "الخطوة {{current}} من {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "تمت إضافة {{count}} من {{total}}",
+          "next": "التالي",
+          "skip": "تخطي",
+          "nextLocked": "أضف {{left}} أخرى للمتابعة"
+        },
+        "meet": {
+          "line": "أنا ميرا، مساعدة أخبار بالذكاء الاصطناعي تجد لك الأخبار التي تهمك.",
+          "start": "لنُعدّ ملفك الشخصي"
+        },
+        "country": {
+          "sentence": "أعيش في {blank}",
+          "field": "البلد",
+          "noMatch": "لم نجد أي بلد",
+          "saveFailed": "تعذّر على التطبيق حفظ بلدك. حاول مرة أخرى."
+        },
+        "followIntro": {
+          "line": "تابِع قصة، وسأجمع لك كل مقال جديد عنها لتقرأه.",
+          "continue": "متابعة"
+        },
+        "follow": {
+          "sentence": "أريد متابعة {blank}",
+          "field": "قصة تريد متابعتها"
+        },
+        "facts": {
+          "placeSentence": "في {{country}}، أعيش في {blank}",
+          "placeField": "مكان إقامتك",
+          "allOf": "كامل {{city}}",
+          "suggestedByMera": "مقترح من ميرا",
+          "placeOffline": "يحتاج البحث عن الأماكن إلى اتصال. ما تكتبه يُحفظ كما كتبته.",
+          "whichPlace": "أيّ واحد تقصد؟",
+          "whichFact": "أيّ واحد يناسبك أكثر؟",
+          "youWrote": "كتبتَ «{{text}}»",
+          "keep": "الإبقاء على «{{text}}» كما كتبتُه",
+          "topicsLabel": "ستراقب ميرا الأخبار المتعلقة بـ",
+          "addOwn": "أضف موضوعك",
+          "addOwnField": "موضوعك الخاص",
+          "suggestMore": "اقترح المزيد",
+          "suggestFailed": "تعذّر على التطبيق اقتراح المزيد. حاول مرة أخرى.",
+          "removeTopic": "إزالة {{topic}}",
+          "sentence": "أنا {blank}",
+          "field": "معلومة عنك",
+          "add": "أضف هذه المعلومة",
+          "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى."
+        },
+        "sources": {
+          "sentence": "أقرأ {blank}",
+          "field": "منشور تقرؤه",
+          "cantFind": "لا تجد منشورًا تقرؤه؟ نضيف منشورات جديدة باستمرار، ويمكنك أن تطلب إضافة أحدها من داخل التطبيق."
+        },
+        "notify": {
+          "sentence": "ذكّرني باللحاق بأخباري في",
+          "add": "إضافة",
+          "addA11y": "إضافة وقت",
+          "remove": "إزالة {{time}}",
+          "hour": "الساعة",
+          "turnOn": "تفعيل الإشعارات",
+          "denied": "الإشعارات متوقفة لميرا نيوز في إعدادات هاتفك.",
+          "openSettings": "فتح الإعدادات",
+          "continue": "متابعة"
+        },
+        "hints": {
+          "follow1": "الفورمولا 1",
+          "follow2": "دوري أبطال أوروبا",
+          "follow3": "سوق الإسكان",
+          "follow4": "السيارات الكهربائية",
+          "follow5": "استكشاف الفضاء",
+          "fact1": "أعمل في القطاع الصحي",
+          "fact2": "أذهب إلى العمل على دراجة",
+          "fact3": "لدي طفلان",
+          "fact4": "أستأجر منزلي",
+          "fact5": "أسافر من أجل العمل"
+        },
+        "news": {
+          "world": "أبرز العناوين في العالم",
+          "country": "أبرز العناوين من {{country}}",
+          "follow": "عناوين القصص التي تتابعها",
+          "followEmpty": "لا شيء بعد. تواصل ميرا متابعة هذه القصة لأجلك.",
+          "fact": "عناوين لمعلومتك «{{fact}}»",
+          "sources": "عناوين لك من مصادرك",
+          "empty": "ستواصل ميرا البحث.",
+          "offline": "ستظهر الأخبار عند عودتك إلى الإنترنت.",
+          "error": "تعذّر على التطبيق تحميل الأخبار.",
+          "retry": "إعادة المحاولة",
+          "reading": "ميرا تقرأ",
+          "writing": "ميرا تكتب",
+          "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
+          "newGroup": "عناوين جديدة: {{heading}}",
+          "readLater": "يمكنك قراءة هذه المقالات حين تفتح التطبيق.",
+          "stopFollowing": "إيقاف متابعة {{story}}",
+          "removeSource": "إزالة {{source}}"
+        }
+      }
+    }
+  },
+  "de": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Tippe auf Laden und warte, bis es fertig ist.",
+        "disclaimerEyebrow": "Hinweis",
+        "disclaimerBody": "Dein Profil und deine Chats bleiben auf deinem Telefon. Mera Labs kann sie nicht sehen.",
+        "disclaimerTerms": "Mit dem Tippen auf „Ich stimme zu“ akzeptierst du unsere Nutzungsbedingungen und Datenschutzrichtlinie.",
+        "agree": "Ich stimme zu",
+        "privacy": "Datenschutzrichtlinie",
+        "terms": "Nutzungsbedingungen",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Zurück",
+          "step": "Schritt {{current}} von {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} von {{total}} hinzugefügt",
+          "next": "Weiter",
+          "skip": "Überspringen",
+          "nextLocked": "Füge noch {{left}} hinzu, um weiterzumachen"
+        },
+        "meet": {
+          "line": "Hallo, ich bin Mera, eine KI-Nachrichtenassistentin, die die Nachrichten findet, die dir wichtig sind.",
+          "start": "Lass uns dein Profil einrichten"
+        },
+        "country": {
+          "sentence": "Ich wohne in {blank}",
+          "field": "Land",
+          "noMatch": "Kein Land gefunden",
+          "saveFailed": "Dein Land konnte nicht gespeichert werden. Versuch es noch einmal."
+        },
+        "followIntro": {
+          "line": "Folge einer Geschichte, und ich sammle für dich jeden neuen Artikel dazu zum Lesen.",
+          "continue": "Weiter"
+        },
+        "follow": {
+          "sentence": "Ich möchte {blank} folgen",
+          "field": "Eine Geschichte zum Folgen"
+        },
+        "facts": {
+          "placeSentence": "In {{country}} wohne ich in {blank}",
+          "placeField": "Wo du wohnst",
+          "allOf": "Ganz {{city}}",
+          "suggestedByMera": "Von Mera vorgeschlagen",
+          "placeOffline": "Die Ortssuche braucht eine Verbindung. Was du tippst, bleibt so, wie du es geschrieben hast.",
+          "whichPlace": "Welchen meinst du?",
+          "whichFact": "Welcher passt am besten zu dir?",
+          "youWrote": "Du hast „{{text}}“ geschrieben",
+          "keep": "„{{text}}“ so speichern, wie ich es geschrieben habe",
+          "topicsLabel": "Mera behält Nachrichten zu diesen Themen im Auge",
+          "addOwn": "Eigenes hinzufügen",
+          "addOwnField": "Dein eigenes Thema",
+          "suggestMore": "Mehr vorschlagen",
+          "suggestFailed": "Es konnten keine weiteren Vorschläge geladen werden. Versuch es noch einmal.",
+          "removeTopic": "{{topic}} entfernen",
+          "sentence": "Ich {blank}",
+          "field": "Ein Fakt über dich",
+          "add": "Diesen Fakt hinzufügen",
+          "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal."
+        },
+        "sources": {
+          "sentence": "Ich lese {blank}",
+          "field": "Eine Publikation, die du liest",
+          "cantFind": "Findest du eine Publikation nicht, die du liest? Es kommen laufend neue hinzu, und du kannst in der App eine anfordern."
+        },
+        "notify": {
+          "sentence": "Erinnere mich, meine Nachrichten nachzulesen um",
+          "add": "Hinzufügen",
+          "addA11y": "Uhrzeit hinzufügen",
+          "remove": "{{time}} entfernen",
+          "hour": "Stunde",
+          "turnOn": "Benachrichtigungen einschalten",
+          "denied": "Benachrichtigungen für Mera News sind in den Einstellungen deines Telefons ausgeschaltet.",
+          "openSettings": "Einstellungen öffnen",
+          "continue": "Weiter"
+        },
+        "hints": {
+          "follow1": "Formel 1",
+          "follow2": "die Champions League",
+          "follow3": "der Wohnungsmarkt",
+          "follow4": "Elektroautos",
+          "follow5": "Weltraumforschung",
+          "fact1": "arbeite im Gesundheitswesen",
+          "fact2": "fahre mit dem Rad zur Arbeit",
+          "fact3": "habe zwei Kinder",
+          "fact4": "wohne zur Miete",
+          "fact5": "reise beruflich viel"
+        },
+        "news": {
+          "world": "Die wichtigsten Schlagzeilen der Welt",
+          "country": "Top-Schlagzeilen: {{country}}",
+          "follow": "Schlagzeilen zu gefolgten Geschichten",
+          "followEmpty": "Noch nichts. Mera behält diese Geschichte für dich im Blick.",
+          "fact": "Schlagzeilen zu deinem Fakt „{{fact}}“",
+          "sources": "Schlagzeilen für dich aus deinen Quellen",
+          "empty": "Mera sucht weiter.",
+          "offline": "Nachrichten erscheinen, sobald du wieder online bist.",
+          "error": "Die Nachrichten konnten nicht geladen werden.",
+          "retry": "Erneut versuchen",
+          "reading": "Mera liest",
+          "writing": "Mera schreibt",
+          "stillReading": "Mera liest noch. Die Gründe stehen in deinen Nachrichten.",
+          "newGroup": "Neue Schlagzeilen: {{heading}}",
+          "readLater": "Du kannst diese Artikel lesen, sobald du in der App bist.",
+          "stopFollowing": "{{story}} nicht mehr folgen",
+          "removeSource": "{{source}} entfernen"
+        }
+      }
+    }
+  },
+  "es": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Toca Descargar y espera a que termine.",
+        "disclaimerEyebrow": "Aviso",
+        "disclaimerBody": "Tu perfil y tus chats se quedan en tu teléfono. Mera Labs no puede verlos.",
+        "disclaimerTerms": "Al tocar Acepto, aceptas los Términos del servicio y la Política de privacidad.",
+        "agree": "Acepto",
+        "privacy": "Política de privacidad",
+        "terms": "Términos del servicio",
+        "faq": "Preguntas frecuentes"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Atrás",
+          "step": "Paso {{current}} de {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} de {{total}} añadidos",
+          "next": "Siguiente",
+          "skip": "Omitir",
+          "nextLocked": "Añade {{left}} más para continuar"
+        },
+        "meet": {
+          "line": "Hola, soy Mera, una asistente de noticias con IA que encuentra las noticias que te importan.",
+          "start": "Vamos a configurar tu perfil"
+        },
+        "country": {
+          "sentence": "Vivo en {blank}",
+          "field": "País",
+          "noMatch": "No se encontró ningún país",
+          "saveFailed": "No pudimos guardar tu país. Inténtalo de nuevo."
+        },
+        "followIntro": {
+          "line": "Sigue una historia y yo reuniré para ti cada artículo nuevo sobre ella.",
+          "continue": "Continuar"
+        },
+        "follow": {
+          "sentence": "Quiero seguir {blank}",
+          "field": "Una historia para seguir"
+        },
+        "facts": {
+          "placeSentence": "En {{country}}, vivo en {blank}",
+          "placeField": "Dónde vives",
+          "allOf": "Toda la ciudad de {{city}}",
+          "suggestedByMera": "Sugerido por Mera",
+          "placeOffline": "La búsqueda de lugares necesita conexión. Lo que escribes se guarda tal como lo escribiste.",
+          "whichPlace": "¿A cuál te refieres?",
+          "whichFact": "¿Cuál te describe mejor?",
+          "youWrote": "Escribiste «{{text}}»",
+          "keep": "Mantener «{{text}}» tal como lo escribí",
+          "topicsLabel": "Mera vigilará noticias sobre",
+          "addOwn": "Añadir el tuyo",
+          "addOwnField": "Tu propio tema",
+          "suggestMore": "Sugerir más",
+          "suggestFailed": "No pudimos sugerir más. Inténtalo de nuevo.",
+          "removeTopic": "Quitar {{topic}}",
+          "sentence": "Yo {blank}",
+          "field": "Un dato sobre ti",
+          "add": "Añadir este dato",
+          "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo."
+        },
+        "sources": {
+          "sentence": "Leo {blank}",
+          "field": "Una publicación que lees",
+          "cantFind": "¿No encuentras una publicación que lees? Se añaden nuevas publicaciones todo el tiempo, y puedes pedir una en la app."
+        },
+        "notify": {
+          "sentence": "Recuérdame ponerme al día con mis noticias a las",
+          "add": "Añadir",
+          "addA11y": "Añadir una hora",
+          "remove": "Quitar {{time}}",
+          "hour": "Hora",
+          "turnOn": "Activar notificaciones",
+          "denied": "Las notificaciones de Mera News están desactivadas en los ajustes de tu teléfono.",
+          "openSettings": "Abrir Ajustes",
+          "continue": "Continuar"
+        },
+        "hints": {
+          "follow1": "Fórmula 1",
+          "follow2": "la Liga de Campeones",
+          "follow3": "el mercado de la vivienda",
+          "follow4": "coches eléctricos",
+          "follow5": "la exploración espacial",
+          "fact1": "trabajo en sanidad",
+          "fact2": "voy al trabajo en bicicleta",
+          "fact3": "tengo dos hijos",
+          "fact4": "vivo de alquiler",
+          "fact5": "viajo por trabajo"
+        },
+        "news": {
+          "world": "Titulares principales del mundo",
+          "country": "Titulares principales de {{country}}",
+          "follow": "Titulares de las historias que sigues",
+          "followEmpty": "Todavía no hay nada. Mera sigue vigilando esta historia para ti.",
+          "fact": "Titulares para tu dato «{{fact}}»",
+          "sources": "Titulares para ti de tus fuentes",
+          "empty": "Mera seguirá buscando.",
+          "offline": "Las noticias aparecerán cuando vuelvas a estar en línea.",
+          "error": "No pudimos cargar las noticias.",
+          "retry": "Reintentar",
+          "reading": "Mera está leyendo",
+          "writing": "Mera está escribiendo",
+          "stillReading": "Mera todavía está leyendo. Los motivos aparecerán en tu Noticias.",
+          "newGroup": "Nuevos titulares: {{heading}}",
+          "readLater": "Puedes leer estos artículos una vez que estés en la app.",
+          "stopFollowing": "Dejar de seguir {{story}}",
+          "removeSource": "Quitar {{source}}"
+        }
+      }
+    }
+  },
+  "fr": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Appuyez sur Télécharger et attendez la fin.",
+        "disclaimerEyebrow": "Avertissement",
+        "disclaimerBody": "Votre profil et vos conversations restent sur votre téléphone. Mera Labs ne peut pas les voir.",
+        "disclaimerTerms": "En appuyant sur J'accepte, vous acceptez nos Conditions d'utilisation et notre Politique de confidentialité.",
+        "agree": "J'accepte",
+        "privacy": "Politique de confidentialité",
+        "terms": "Conditions d'utilisation",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Retour",
+          "step": "Étape {{current}} sur {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} sur {{total}} ajoutés",
+          "next": "Suivant",
+          "skip": "Passer",
+          "nextLocked": "Ajoutez encore {{left}} pour continuer"
+        },
+        "meet": {
+          "line": "Bonjour, je suis Mera, une assistante d'actualité par IA qui trouve les nouvelles qui comptent pour vous.",
+          "start": "Configurons votre profil"
+        },
+        "country": {
+          "sentence": "J'habite en {blank}",
+          "field": "Pays",
+          "noMatch": "Aucun pays trouvé",
+          "saveFailed": "Impossible d'enregistrer votre pays. Réessayez."
+        },
+        "followIntro": {
+          "line": "Suivez une histoire, et je rassemblerai pour vous chaque nouvel article à son sujet.",
+          "continue": "Continuer"
+        },
+        "follow": {
+          "sentence": "Je veux suivre {blank}",
+          "field": "Une histoire à suivre"
+        },
+        "facts": {
+          "placeSentence": "En {{country}}, j'habite {blank}",
+          "placeField": "Où vous habitez",
+          "allOf": "Toute la ville de {{city}}",
+          "suggestedByMera": "Suggéré par Mera",
+          "placeOffline": "La recherche de lieux nécessite une connexion. Ce que vous tapez est gardé tel que vous l'avez écrit.",
+          "whichPlace": "Lequel voulez-vous dire ?",
+          "whichFact": "Lequel vous correspond le mieux ?",
+          "youWrote": "Vous avez écrit « {{text}} »",
+          "keep": "Garder « {{text}} » tel que je l'ai écrit",
+          "topicsLabel": "Mera suivra l'actualité concernant",
+          "addOwn": "Ajouter le vôtre",
+          "addOwnField": "Votre propre sujet",
+          "suggestMore": "Suggérer davantage",
+          "suggestFailed": "Impossible de suggérer davantage. Réessayez.",
+          "removeTopic": "Retirer {{topic}}",
+          "sentence": "Je {blank}",
+          "field": "Un fait sur vous",
+          "add": "Ajouter ce fait",
+          "saveFailed": "Impossible d'enregistrer ce fait. Réessayez."
+        },
+        "sources": {
+          "sentence": "Je lis {blank}",
+          "field": "Un média que vous lisez",
+          "cantFind": "Vous ne trouvez pas un média que vous lisez ? De nouveaux médias sont ajoutés en permanence, et vous pouvez en demander un dans l'application."
+        },
+        "notify": {
+          "sentence": "Rappelez-moi de rattraper mes actualités à",
+          "add": "Ajouter",
+          "addA11y": "Ajouter une heure",
+          "remove": "Retirer {{time}}",
+          "hour": "Heure",
+          "turnOn": "Activer les notifications",
+          "denied": "Les notifications sont désactivées pour Mera News dans les réglages de votre téléphone.",
+          "openSettings": "Ouvrir Réglages",
+          "continue": "Continuer"
+        },
+        "hints": {
+          "follow1": "la Formule 1",
+          "follow2": "la Ligue des champions",
+          "follow3": "le marché immobilier",
+          "follow4": "les voitures électriques",
+          "follow5": "l'exploration spatiale",
+          "fact1": "travaille dans la santé",
+          "fact2": "vais au travail à vélo",
+          "fact3": "ai deux enfants",
+          "fact4": "suis locataire",
+          "fact5": "voyage pour mon travail"
+        },
+        "news": {
+          "world": "Principaux titres dans le monde",
+          "country": "Principaux titres pour {{country}}",
+          "follow": "Titres pour les histoires que vous suivez",
+          "followEmpty": "Rien pour le moment. Mera continue de suivre cette histoire pour vous.",
+          "fact": "Titres pour votre fait « {{fact}} »",
+          "sources": "Titres pour vous, depuis vos médias",
+          "empty": "Mera continuera de chercher.",
+          "offline": "Les actualités apparaîtront quand vous serez de nouveau en ligne.",
+          "error": "Impossible de charger les actualités.",
+          "retry": "Réessayer",
+          "reading": "Mera lit",
+          "writing": "Mera rédige",
+          "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",
+          "newGroup": "Nouveaux titres : {{heading}}",
+          "readLater": "Vous pourrez lire ces articles une fois dans l'application.",
+          "stopFollowing": "Arrêter de suivre {{story}}",
+          "removeSource": "Retirer {{source}}"
+        }
+      }
+    }
+  },
+  "hi": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "डाउनलोड पर टैप करें और उसके पूरा होने का इंतज़ार करें।",
+        "disclaimerEyebrow": "अस्वीकरण",
+        "disclaimerBody": "आपकी प्रोफ़ाइल और आपकी चैट आपके फ़ोन पर ही रहती हैं। मेरा लैब्स इन्हें नहीं देख सकती।",
+        "disclaimerTerms": "सहमत हूँ पर टैप करके आप हमारी सेवा की शर्तें और गोपनीयता नीति स्वीकार करते हैं।",
+        "agree": "सहमत हूँ",
+        "privacy": "गोपनीयता नीति",
+        "terms": "सेवा की शर्तें",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "वापस",
+          "step": "चरण {{current}} में से {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{total}} में से {{count}} जोड़े गए",
+          "next": "आगे",
+          "skip": "छोड़ें",
+          "nextLocked": "जारी रखने के लिए {{left}} और जोड़ें"
+        },
+        "meet": {
+          "line": "नमस्ते, मैं मेरा हूँ, एक AI न्यूज़ सहायक जो आपके लिए काम की खबरें खोजती है।",
+          "start": "चलिए आपकी प्रोफ़ाइल सेट करते हैं"
+        },
+        "country": {
+          "sentence": "{blank} में मेरा निवास है",
+          "field": "देश",
+          "noMatch": "कोई देश नहीं मिला",
+          "saveFailed": "आपका देश सेव नहीं हो सका। कृपया फिर से कोशिश करें।"
+        },
+        "followIntro": {
+          "line": "किसी स्टोरी को फ़ॉलो करें, और मैं उस पर आने वाले हर नए आर्टिकल को आपके पढ़ने के लिए जमा कर दूँगी।",
+          "continue": "जारी रखें"
+        },
+        "follow": {
+          "sentence": "मुझे {blank} फ़ॉलो करना है",
+          "field": "फ़ॉलो करने वाली स्टोरी"
+        },
+        "facts": {
+          "placeSentence": "{{country}} में, {blank} में मेरा निवास है",
+          "placeField": "आप कहाँ रहते हैं",
+          "allOf": "पूरा {{city}}",
+          "suggestedByMera": "मेरा सुझाव",
+          "placeOffline": "जगह खोजने के लिए इंटरनेट कनेक्शन चाहिए। आप जो टाइप करते हैं, वह वैसे ही रखा जाएगा जैसे आपने लिखा।",
+          "whichPlace": "आप किस जगह की बात कर रहे हैं?",
+          "whichFact": "इनमें से कौन सा आप पर सबसे सटीक बैठता है?",
+          "youWrote": "आपने लिखा: \"{{text}}\"",
+          "keep": "\"{{text}}\" को वैसे ही रखें जैसा मैंने लिखा",
+          "topicsLabel": "इन विषयों से जुड़ी खबरों पर मेरी नज़र रहेगी",
+          "addOwn": "अपना जोड़ें",
+          "addOwnField": "आपका अपना विषय",
+          "suggestMore": "और सुझाव दें",
+          "suggestFailed": "और सुझाव नहीं दिए जा सके। कृपया फिर से कोशिश करें।",
+          "removeTopic": "{{topic}} हटाएँ",
+          "sentence": "मैं {blank}",
+          "field": "आपके बारे में एक तथ्य",
+          "add": "यह तथ्य जोड़ें",
+          "saveFailed": "यह तथ्य सेव नहीं हो सका। कृपया फिर से कोशिश करें।"
+        },
+        "sources": {
+          "sentence": "{blank} मेरे स्रोतों में है",
+          "field": "वह प्रकाशन जिसे आप पढ़ते हैं",
+          "cantFind": "क्या आपको वह प्रकाशन नहीं मिल रहा जिसे आप पढ़ते हैं? नए प्रकाशन लगातार जोड़े जाते हैं, और आप ऐप में एक का अनुरोध कर सकते हैं।"
+        },
+        "notify": {
+          "sentence": "इन समयों पर मुझे अपनी खबरें देखने की याद दिलाएँ",
+          "add": "जोड़ें",
+          "addA11y": "एक समय जोड़ें",
+          "remove": "{{time}} हटाएँ",
+          "hour": "घंटा",
+          "turnOn": "सूचनाएँ चालू करें",
+          "denied": "आपके फ़ोन की सेटिंग में मेरा न्यूज़ के लिए सूचनाएँ बंद हैं।",
+          "openSettings": "सेटिंग खोलें",
+          "continue": "जारी रखें"
+        },
+        "hints": {
+          "follow1": "फ़ॉर्मूला 1",
+          "follow2": "चैंपियंस लीग",
+          "follow3": "घरों का बाज़ार",
+          "follow4": "इलेक्ट्रिक कारें",
+          "follow5": "अंतरिक्ष अन्वेषण",
+          "fact1": "हेल्थकेयर क्षेत्र से हूँ",
+          "fact2": "साइकिल सवार हूँ",
+          "fact3": "दो बच्चों का अभिभावक हूँ",
+          "fact4": "किरायेदार हूँ",
+          "fact5": "अक्सर व्यावसायिक यात्री हूँ"
+        },
+        "news": {
+          "world": "दुनिया भर की प्रमुख खबरें",
+          "country": "{{country}} की प्रमुख खबरें",
+          "follow": "फ़ॉलो की गई स्टोरीज़ की खबरें",
+          "followEmpty": "अभी कुछ नहीं है। मेरा ध्यान इस स्टोरी पर बना रहेगा।",
+          "fact": "आपके तथ्य \"{{fact}}\" से जुड़ी खबरें",
+          "sources": "आपके स्रोतों से आपके लिए खबरें",
+          "empty": "मेरी खोज जारी रहेगी।",
+          "offline": "जब आप फिर से ऑनलाइन होंगे, तब खबरें दिखेंगी।",
+          "error": "खबरें लोड नहीं हो सकीं।",
+          "retry": "फिर से कोशिश करें",
+          "reading": "मेरा पढ़ रही है",
+          "writing": "मेरा लिख रही है",
+          "stillReading": "मेरा अभी भी पढ़ रही है। इसके कारण फीड में दिखाए जाएँगे।",
+          "newGroup": "नई खबरें: {{heading}}",
+          "readLater": "ऐप में आने के बाद आप इन लेखों को पढ़ सकते हैं।",
+          "stopFollowing": "{{story}} को फ़ॉलो करना बंद करें",
+          "removeSource": "{{source}} हटाएँ"
+        }
+      }
+    }
+  },
+  "id": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Ketuk Unduh dan tunggu sampai selesai.",
+        "disclaimerEyebrow": "Penafian",
+        "disclaimerBody": "Profil dan obrolan Anda tetap di ponsel Anda. Mera Labs tidak bisa melihatnya.",
+        "disclaimerTerms": "Dengan mengetuk “Saya setuju”, Anda menerima Ketentuan Layanan dan Kebijakan Privasi kami.",
+        "agree": "Saya setuju",
+        "privacy": "Kebijakan Privasi",
+        "terms": "Ketentuan Layanan",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Kembali",
+          "step": "Langkah {{current}} dari {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} dari {{total}} ditambahkan",
+          "next": "Berikutnya",
+          "skip": "Lewati",
+          "nextLocked": "Tambahkan {{left}} lagi untuk melanjutkan"
+        },
+        "meet": {
+          "line": "Halo, saya Mera, asisten berita AI yang menemukan berita yang penting bagi Anda.",
+          "start": "Mari atur profil Anda"
+        },
+        "country": {
+          "sentence": "Saya tinggal di {blank}",
+          "field": "Negara",
+          "noMatch": "Negara tidak ditemukan",
+          "saveFailed": "Tidak dapat menyimpan negara Anda. Coba lagi."
+        },
+        "followIntro": {
+          "line": "Ikuti sebuah cerita dan saya akan mengumpulkan setiap artikel baru tentangnya untuk Anda baca.",
+          "continue": "Lanjutkan"
+        },
+        "follow": {
+          "sentence": "Saya ingin mengikuti {blank}",
+          "field": "Cerita yang ingin diikuti"
+        },
+        "facts": {
+          "placeSentence": "Di {{country}}, saya tinggal di {blank}",
+          "placeField": "Tempat tinggal Anda",
+          "allOf": "Seluruh {{city}}",
+          "suggestedByMera": "Disarankan oleh Mera",
+          "placeOffline": "Pencarian tempat butuh koneksi. Apa yang Anda ketik disimpan seperti yang Anda tulis.",
+          "whichPlace": "Yang mana maksud Anda?",
+          "whichFact": "Yang mana yang paling cocok dengan Anda?",
+          "youWrote": "Anda menulis “{{text}}”",
+          "keep": "Simpan “{{text}}” seperti yang saya tulis",
+          "topicsLabel": "Mera akan memantau berita mengenai",
+          "addOwn": "Tambahkan sendiri",
+          "addOwnField": "Topik Anda sendiri",
+          "suggestMore": "Sarankan lagi",
+          "suggestFailed": "Tidak dapat memberi saran lagi. Coba lagi.",
+          "removeTopic": "Hapus {{topic}}",
+          "sentence": "Saya {blank}",
+          "field": "Fakta tentang Anda",
+          "add": "Tambahkan fakta ini",
+          "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi."
+        },
+        "sources": {
+          "sentence": "Saya membaca {blank}",
+          "field": "Publikasi yang Anda baca",
+          "cantFind": "Tidak menemukan publikasi yang Anda baca? Publikasi baru terus ditambahkan, dan Anda bisa meminta satu di aplikasi."
+        },
+        "notify": {
+          "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
+          "add": "Tambah",
+          "addA11y": "Tambahkan waktu",
+          "remove": "Hapus {{time}}",
+          "hour": "Jam",
+          "turnOn": "Aktifkan notifikasi",
+          "denied": "Notifikasi untuk Mera News dimatikan di pengaturan ponsel Anda.",
+          "openSettings": "Buka Pengaturan",
+          "continue": "Lanjutkan"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "Liga Champions",
+          "follow3": "pasar perumahan",
+          "follow4": "mobil listrik",
+          "follow5": "eksplorasi luar angkasa",
+          "fact1": "bekerja di bidang kesehatan",
+          "fact2": "bersepeda ke tempat kerja",
+          "fact3": "punya dua anak",
+          "fact4": "menyewa rumah",
+          "fact5": "sering bepergian untuk bekerja"
+        },
+        "news": {
+          "world": "Berita utama di dunia",
+          "country": "Berita utama dari {{country}}",
+          "follow": "Berita untuk cerita yang Anda ikuti",
+          "followEmpty": "Belum ada apa-apa. Mera terus memantau cerita ini untuk Anda.",
+          "fact": "Berita untuk fakta Anda “{{fact}}”",
+          "sources": "Berita untuk Anda dari sumber Anda",
+          "empty": "Mera akan terus mencari.",
+          "offline": "Berita akan muncul saat Anda kembali online.",
+          "error": "Tidak dapat memuat berita.",
+          "retry": "Coba lagi",
+          "reading": "Mera sedang membaca",
+          "writing": "Mera sedang menulis",
+          "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
+          "newGroup": "Berita baru: {{heading}}",
+          "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
+          "stopFollowing": "Berhenti mengikuti {{story}}",
+          "removeSource": "Hapus {{source}}"
+        }
+      }
+    }
+  },
+  "it": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Tocca Scarica e aspetta che finisca.",
+        "disclaimerEyebrow": "Avvertenza",
+        "disclaimerBody": "Il tuo profilo e le tue chat restano sul tuo telefono. Mera Labs non può vederli.",
+        "disclaimerTerms": "Toccando Accetto, accetti i nostri Termini di servizio e l'Informativa sulla privacy.",
+        "agree": "Accetto",
+        "privacy": "Informativa sulla privacy",
+        "terms": "Termini di servizio",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Indietro",
+          "step": "Passaggio {{current}} di {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} di {{total}} aggiunti",
+          "next": "Avanti",
+          "skip": "Salta",
+          "nextLocked": "Aggiungine altri {{left}} per continuare"
+        },
+        "meet": {
+          "line": "Ciao, sono Mera, un'assistente di notizie IA che trova le notizie che contano per te.",
+          "start": "Configuriamo il tuo profilo"
+        },
+        "country": {
+          "sentence": "Vivo in {blank}",
+          "field": "Paese",
+          "noMatch": "Nessun paese trovato",
+          "saveFailed": "Non è stato possibile salvare il tuo paese. Riprova."
+        },
+        "followIntro": {
+          "line": "Segui una storia e raccoglierò per te ogni nuovo articolo che la riguarda.",
+          "continue": "Continua"
+        },
+        "follow": {
+          "sentence": "Voglio seguire {blank}",
+          "field": "Una storia da seguire"
+        },
+        "facts": {
+          "placeSentence": "In {{country}}, vivo in {blank}",
+          "placeField": "Dove vivi",
+          "allOf": "Tutta {{city}}",
+          "suggestedByMera": "Suggerito da Mera",
+          "placeOffline": "La ricerca dei luoghi richiede una connessione. Quello che scrivi viene conservato come l'hai scritto.",
+          "whichPlace": "Quale intendi?",
+          "whichFact": "Quale ti descrive meglio?",
+          "youWrote": "Hai scritto «{{text}}»",
+          "keep": "Tieni «{{text}}» come l'ho scritto",
+          "topicsLabel": "Mera terrà d'occhio le notizie su",
+          "addOwn": "Aggiungi il tuo",
+          "addOwnField": "Il tuo argomento",
+          "suggestMore": "Suggerisci altri",
+          "suggestFailed": "Non è stato possibile suggerire altri argomenti. Riprova.",
+          "removeTopic": "Rimuovi {{topic}}",
+          "sentence": "Io {blank}",
+          "field": "Un fatto su di te",
+          "add": "Aggiungi questo fatto",
+          "saveFailed": "Non è stato possibile salvare questo fatto. Riprova."
+        },
+        "sources": {
+          "sentence": "Leggo {blank}",
+          "field": "Una testata che leggi",
+          "cantFind": "Non trovi una testata che leggi? Ne aggiungiamo di continuo, e puoi chiederne una nell'app."
+        },
+        "notify": {
+          "sentence": "Ricordami di aggiornarmi sulle notizie alle",
+          "add": "Aggiungi",
+          "addA11y": "Aggiungi un orario",
+          "remove": "Rimuovi {{time}}",
+          "hour": "Ora",
+          "turnOn": "Attiva le notifiche",
+          "denied": "Le notifiche sono disattivate per Mera News nelle impostazioni del telefono.",
+          "openSettings": "Apri Impostazioni",
+          "continue": "Continua"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "la Champions League",
+          "follow3": "il mercato immobiliare",
+          "follow4": "le auto elettriche",
+          "follow5": "l'esplorazione spaziale",
+          "fact1": "lavoro nella sanità",
+          "fact2": "vado al lavoro in bici",
+          "fact3": "ho due figli",
+          "fact4": "vivo in affitto",
+          "fact5": "viaggio per lavoro"
+        },
+        "news": {
+          "world": "Titoli principali nel mondo",
+          "country": "Titoli principali da {{country}}",
+          "follow": "Titoli per le storie che segui",
+          "followEmpty": "Nulla per ora. Mera continua a seguire questa storia per te.",
+          "fact": "Titoli per il tuo fatto «{{fact}}»",
+          "sources": "Titoli per te dalle tue testate",
+          "empty": "Mera continuerà a cercare.",
+          "offline": "Le notizie compariranno quando torni online.",
+          "error": "Non è stato possibile caricare le notizie.",
+          "retry": "Riprova",
+          "reading": "Mera sta leggendo",
+          "writing": "Mera sta scrivendo",
+          "stillReading": "Mera sta ancora leggendo. I motivi saranno nelle tue Notizie.",
+          "newGroup": "Nuovi titoli: {{heading}}",
+          "readLater": "Puoi leggere questi articoli quando sei nell'app.",
+          "stopFollowing": "Smetti di seguire {{story}}",
+          "removeSource": "Rimuovi {{source}}"
+        }
+      }
+    }
+  },
+  "ja": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "「ダウンロード」をタップして、完了するまでお待ちください。",
+        "disclaimerEyebrow": "免責事項",
+        "disclaimerBody": "あなたのプロフィールとチャットは、あなたのスマートフォンに残ります。メラ Labs はそれらを見ることができません。",
+        "disclaimerTerms": "「同意する」をタップすると、利用規約とプライバシーポリシーに同意したことになります。",
+        "agree": "同意する",
+        "privacy": "プライバシーポリシー",
+        "terms": "利用規約",
+        "faq": "よくある質問"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "戻る",
+          "step": "ステップ {{current}} / {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{total}}件中{{count}}件を追加済み",
+          "next": "次へ",
+          "skip": "スキップ",
+          "nextLocked": "続けるには、あと{{left}}件追加してください"
+        },
+        "meet": {
+          "line": "こんにちは、私はあなたに大切なニュースを見つけるAIニュースアシスタント、メラです。",
+          "start": "プロフィールを設定しましょう"
+        },
+        "country": {
+          "sentence": "私は{blank}に住んでいます",
+          "field": "国",
+          "noMatch": "国が見つかりません",
+          "saveFailed": "国を保存できませんでした。もう一度お試しください。"
+        },
+        "followIntro": {
+          "line": "ストーリーをフォローすると、そのストーリーに関する新着記事を、私がまとめて集めて読めるようにします。",
+          "continue": "続ける"
+        },
+        "follow": {
+          "sentence": "{blank}をフォローしたいです",
+          "field": "フォローするストーリー"
+        },
+        "facts": {
+          "placeSentence": "{{country}}で、私は{blank}に住んでいます",
+          "placeField": "お住まいの場所",
+          "allOf": "{{city}}全体",
+          "suggestedByMera": "メラのおすすめ",
+          "placeOffline": "場所の検索には接続が必要です。入力した内容は、入力したとおりに残ります。",
+          "whichPlace": "どちらのことですか？",
+          "whichFact": "どれがあなたに一番近いですか？",
+          "youWrote": "あなたは「{{text}}」と書きました",
+          "keep": "書いたとおりの「{{text}}」を残す",
+          "topicsLabel": "メラは次のニュースに注目します",
+          "addOwn": "自分で追加",
+          "addOwnField": "自分のトピック",
+          "suggestMore": "もっと提案",
+          "suggestFailed": "もっと提案できませんでした。もう一度お試しください。",
+          "removeTopic": "{{topic}}を削除",
+          "sentence": "私は{blank}",
+          "field": "あなたについてのファクト",
+          "add": "このファクトを追加",
+          "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。"
+        },
+        "sources": {
+          "sentence": "私は{blank}を読みます",
+          "field": "読んでいる出版社",
+          "cantFind": "読んでいる出版社が見つかりませんか？新しい出版社は随時追加されており、アプリからリクエストできます。"
+        },
+        "notify": {
+          "sentence": "次の時刻にニュースを確認するよう通知してください",
+          "add": "追加",
+          "addA11y": "時刻を追加",
+          "remove": "{{time}}を削除",
+          "hour": "時",
+          "turnOn": "通知をオンにする",
+          "denied": "メラニュースの通知は、スマートフォンの設定でオフになっています。",
+          "openSettings": "デバイスの設定を開く",
+          "continue": "続ける"
+        },
+        "hints": {
+          "follow1": "フォーミュラ1",
+          "follow2": "チャンピオンズリーグ",
+          "follow3": "住宅市場",
+          "follow4": "電気自動車",
+          "follow5": "宇宙探査",
+          "fact1": "医療の仕事をしています",
+          "fact2": "自転車で通勤しています",
+          "fact3": "子どもが2人います",
+          "fact4": "家を借りて住んでいます",
+          "fact5": "仕事で出張することがあります"
+        },
+        "news": {
+          "world": "世界の主要ニュース",
+          "country": "{{country}}の主要ニュース",
+          "follow": "フォロー中のストーリーの見出し",
+          "followEmpty": "まだありません。メラがこのストーリーを見守っています。",
+          "fact": "ファクト「{{fact}}」の見出し",
+          "sources": "あなたの出版社からの見出し",
+          "empty": "メラは引き続き探します。",
+          "offline": "オンラインに戻ると、ニュースが表示されます。",
+          "error": "ニュースを読み込めませんでした。",
+          "retry": "もう一度試す",
+          "reading": "メラが読んでいます",
+          "writing": "メラが書いています",
+          "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
+          "newGroup": "新しい見出し: {{heading}}",
+          "readLater": "これらの記事は、アプリに入ると読めます。",
+          "stopFollowing": "{{story}}のフォローをやめる",
+          "removeSource": "{{source}}を削除"
+        }
+      }
+    }
+  },
+  "ko": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "받기를 누르고 끝날 때까지 기다려 주세요.",
+        "disclaimerEyebrow": "면책 조항",
+        "disclaimerBody": "회원님의 프로필과 대화는 휴대폰에만 남아 있습니다. 메라 랩스는 이를 볼 수 없습니다.",
+        "disclaimerTerms": "동의합니다를 누르면 회원님은 서비스 이용약관과 개인정보 처리방침에 동의하게 됩니다.",
+        "agree": "동의합니다",
+        "privacy": "개인정보 처리방침",
+        "terms": "서비스 이용약관",
+        "faq": "자주 묻는 질문"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "뒤로",
+          "step": "{{total}}단계 중 {{current}}단계",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{total}}개 중 {{count}}개 추가됨",
+          "next": "다음",
+          "skip": "건너뛰기",
+          "nextLocked": "{{left}}개 더 추가하면 계속할 수 있어요"
+        },
+        "meet": {
+          "line": "안녕하세요, 저는 회원님에게 중요한 뉴스를 찾아 주는 AI 뉴스 도우미 메라예요.",
+          "start": "프로필 설정하기"
+        },
+        "country": {
+          "sentence": "{blank}에 살아요",
+          "field": "국가",
+          "noMatch": "일치하는 국가가 없어요",
+          "saveFailed": "국가를 저장하지 못했어요. 다시 시도해 주세요."
+        },
+        "followIntro": {
+          "line": "스토리를 팔로우하면, 제가 그 스토리의 새 기사를 모두 모아 드릴게요.",
+          "continue": "계속"
+        },
+        "follow": {
+          "sentence": "{blank} 팔로우하고 싶어요",
+          "field": "팔로우할 스토리"
+        },
+        "facts": {
+          "placeSentence": "{{country}}, {blank}에 살아요",
+          "placeField": "사는 곳",
+          "allOf": "{{city}} 전체",
+          "suggestedByMera": "메라 추천",
+          "placeOffline": "장소 검색에는 인터넷 연결이 필요해요. 입력하신 내용은 쓰신 그대로 저장돼요.",
+          "whichPlace": "어느 곳을 말씀하시는 건가요?",
+          "whichFact": "어떤 것이 회원님에게 가장 잘 맞나요?",
+          "youWrote": "회원님이 “{{text}}”라고 쓰셨어요",
+          "keep": "“{{text}}” 쓴 그대로 둘래요",
+          "topicsLabel": "메라가 다음 주제와 관련된 뉴스를 살펴볼게요",
+          "addOwn": "직접 추가",
+          "addOwnField": "직접 입력한 주제",
+          "suggestMore": "더 추천",
+          "suggestFailed": "추천을 더 가져오지 못했어요. 다시 시도해 주세요.",
+          "removeTopic": "{{topic}} 삭제",
+          "sentence": "저는 {blank}",
+          "field": "회원님에 대한 사실",
+          "add": "이 사실 추가",
+          "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요."
+        },
+        "sources": {
+          "sentence": "{blank}에서 기사를 읽어요",
+          "field": "읽는 매체",
+          "cantFind": "읽으시는 매체가 보이지 않나요? 새 매체는 계속 추가되며, 앱에서 요청할 수 있어요."
+        },
+        "notify": {
+          "sentence": "다음 시간에 뉴스를 따라잡도록 알려 주세요",
+          "add": "추가",
+          "addA11y": "시간 추가",
+          "remove": "{{time}} 삭제",
+          "hour": "시간",
+          "turnOn": "알림 켜기",
+          "denied": "메라 뉴스의 알림이 휴대폰 설정에서 꺼져 있어요.",
+          "openSettings": "설정 열기",
+          "continue": "계속"
+        },
+        "hints": {
+          "follow1": "포뮬러 1",
+          "follow2": "챔피언스 리그",
+          "follow3": "주택 시장",
+          "follow4": "전기차",
+          "follow5": "우주 탐사",
+          "fact1": "의료 분야에서 일해요",
+          "fact2": "자전거로 출근해요",
+          "fact3": "두 아이를 키워요",
+          "fact4": "월세로 살아요",
+          "fact5": "출장을 다녀요"
+        },
+        "news": {
+          "world": "전 세계 주요 뉴스",
+          "country": "{{country}}의 주요 뉴스",
+          "follow": "팔로우한 스토리의 뉴스",
+          "followEmpty": "아직 없어요. 메라가 이 스토리를 계속 지켜볼게요.",
+          "fact": "“{{fact}}” 사실과 관련된 뉴스",
+          "sources": "회원님의 매체에서 온 주요 뉴스",
+          "empty": "메라가 계속 찾아볼게요.",
+          "offline": "인터넷에 다시 연결되면 뉴스가 나타날 거예요.",
+          "error": "뉴스를 불러오지 못했어요.",
+          "retry": "다시 시도",
+          "reading": "메라가 읽는 중",
+          "writing": "메라가 작성하는 중",
+          "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
+          "newGroup": "새 주요 뉴스: {{heading}}",
+          "readLater": "앱에 들어가면 이 기사들을 읽을 수 있어요.",
+          "stopFollowing": "{{story}} 팔로우 취소",
+          "removeSource": "{{source}} 삭제"
+        }
+      }
+    }
+  },
+  "nl": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Tik op Download en wacht tot het klaar is.",
+        "disclaimerEyebrow": "Opmerking",
+        "disclaimerBody": "Je profiel en je chats blijven op je telefoon. Mera Labs kan ze niet zien.",
+        "disclaimerTerms": "Door op Ik ga akkoord te tikken, ga je akkoord met onze Servicevoorwaarden en ons Privacybeleid.",
+        "agree": "Ik ga akkoord",
+        "privacy": "Privacybeleid",
+        "terms": "Servicevoorwaarden",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Terug",
+          "step": "Stap {{current}} van {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} van {{total}} toegevoegd",
+          "next": "Volgende",
+          "skip": "Overslaan",
+          "nextLocked": "Voeg nog {{left}} toe om door te gaan"
+        },
+        "meet": {
+          "line": "Hoi, ik ben Mera, een AI-nieuwsassistent die het nieuws vindt dat voor jou telt.",
+          "start": "Laten we je profiel instellen"
+        },
+        "country": {
+          "sentence": "Ik woon in {blank}",
+          "field": "Land",
+          "noMatch": "Geen land gevonden",
+          "saveFailed": "Je land kon niet worden opgeslagen. Probeer het opnieuw."
+        },
+        "followIntro": {
+          "line": "Volg een verhaal en ik verzamel elk nieuw artikel erover om te lezen.",
+          "continue": "Doorgaan"
+        },
+        "follow": {
+          "sentence": "Ik wil {blank} volgen",
+          "field": "Een verhaal om te volgen"
+        },
+        "facts": {
+          "placeSentence": "In {{country}} woon ik in {blank}",
+          "placeField": "Waar je woont",
+          "allOf": "Heel {{city}}",
+          "suggestedByMera": "Voorgesteld door Mera",
+          "placeOffline": "Plaatsen zoeken heeft een verbinding nodig. Wat je typt, blijft bewaard zoals je het schreef.",
+          "whichPlace": "Welke bedoel je?",
+          "whichFact": "Welke past het best bij jou?",
+          "youWrote": "Je schreef „{{text}}”",
+          "keep": "Houd „{{text}}” zoals ik het schreef",
+          "topicsLabel": "Mera houdt een oog op nieuws over",
+          "addOwn": "Voeg je eigen toe",
+          "addOwnField": "Je eigen onderwerp",
+          "suggestMore": "Meer voorstellen",
+          "suggestFailed": "Meer voorstellen lukte niet. Probeer het opnieuw.",
+          "removeTopic": "{{topic}} verwijderen",
+          "sentence": "Ik {blank}",
+          "field": "Een feit over jou",
+          "add": "Dit feit toevoegen",
+          "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw."
+        },
+        "sources": {
+          "sentence": "Ik lees {blank}",
+          "field": "Een publicatie die je leest",
+          "cantFind": "Kun je een publicatie die je leest niet vinden? Er komen steeds nieuwe bij, en je kunt er in de app om vragen."
+        },
+        "notify": {
+          "sentence": "Herinner me om mijn nieuws bij te lezen om",
+          "add": "Toevoegen",
+          "addA11y": "Een tijd toevoegen",
+          "remove": "{{time}} verwijderen",
+          "hour": "Uur",
+          "turnOn": "Meldingen aanzetten",
+          "denied": "Meldingen staan uit voor Mera News in de instellingen van je telefoon.",
+          "openSettings": "Open Instellingen",
+          "continue": "Doorgaan"
+        },
+        "hints": {
+          "follow1": "Formule 1",
+          "follow2": "de Champions League",
+          "follow3": "de woningmarkt",
+          "follow4": "elektrische auto's",
+          "follow5": "ruimteonderzoek",
+          "fact1": "werk in de zorg",
+          "fact2": "fiets naar mijn werk",
+          "fact3": "heb twee kinderen",
+          "fact4": "huur mijn woning",
+          "fact5": "reis voor mijn werk"
+        },
+        "news": {
+          "world": "Topkoppen in de wereld",
+          "country": "Topkoppen uit {{country}}",
+          "follow": "Koppen voor verhalen die je volgt",
+          "followEmpty": "Nog niets. Mera houdt dit verhaal voor je in de gaten.",
+          "fact": "Koppen voor je feit „{{fact}}”",
+          "sources": "Koppen voor jou uit je bronnen",
+          "empty": "Mera blijft zoeken.",
+          "offline": "Nieuws verschijnt zodra je weer online bent.",
+          "error": "Het nieuws kon niet worden geladen.",
+          "retry": "Opnieuw proberen",
+          "reading": "Mera leest",
+          "writing": "Mera schrijft",
+          "stillReading": "Mera leest nog steeds. De redenen staan in je Feed.",
+          "newGroup": "Nieuwe koppen: {{heading}}",
+          "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
+          "stopFollowing": "Stoppen met volgen van {{story}}",
+          "removeSource": "{{source}} verwijderen"
+        }
+      }
+    }
+  },
+  "pl": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Stuknij Pobierz i poczekaj, aż się skończy.",
+        "disclaimerEyebrow": "Zastrzeżenie",
+        "disclaimerBody": "Twój profil i Twoje czaty zostają na telefonie. Mera Labs nie ma do nich dostępu.",
+        "disclaimerTerms": "Stukając „Zgadzam się”, akceptujesz nasze Warunki Korzystania oraz Politykę Prywatności.",
+        "agree": "Zgadzam się",
+        "privacy": "Polityka Prywatności",
+        "terms": "Warunki Korzystania",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Wstecz",
+          "step": "Krok {{current}} z {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "Dodano: {{count}} z {{total}}",
+          "next": "Dalej",
+          "skip": "Pomiń",
+          "nextLocked": "Dodaj jeszcze {{left}}, aby kontynuować"
+        },
+        "meet": {
+          "line": "Cześć, jestem Mera, asystentka AI do wiadomości, która znajduje to, co dla Ciebie ważne.",
+          "start": "Ustawmy Twój profil"
+        },
+        "country": {
+          "sentence": "Mieszkam w {blank}",
+          "field": "Kraj",
+          "noMatch": "Nie znaleziono kraju",
+          "saveFailed": "Nie udało się zapisać Twojego kraju. Spróbuj ponownie."
+        },
+        "followIntro": {
+          "line": "Obserwuj historię, a ja zbiorę dla Ciebie każdy nowy artykuł o niej.",
+          "continue": "Kontynuuj"
+        },
+        "follow": {
+          "sentence": "Chcę śledzić {blank}",
+          "field": "Historia do śledzenia"
+        },
+        "facts": {
+          "placeSentence": "Kraj {{country}}, mieszkam w {blank}",
+          "placeField": "Miejsce zamieszkania",
+          "allOf": "Całe miasto {{city}}",
+          "suggestedByMera": "Podpowiedź Mery",
+          "placeOffline": "Wyszukiwanie miejsc wymaga połączenia. Wpisany tekst zostaje zachowany dokładnie tak, jak go wpisano.",
+          "whichPlace": "Które masz na myśli?",
+          "whichFact": "Które najlepiej do Ciebie pasuje?",
+          "youWrote": "Wpisano: „{{text}}”",
+          "keep": "Zachowaj „{{text}}” tak, jak wpisano",
+          "topicsLabel": "Mera będzie na bieżąco szukać wiadomości o",
+          "addOwn": "Dodaj własny",
+          "addOwnField": "Własny temat",
+          "suggestMore": "Podpowiedz więcej",
+          "suggestFailed": "Nie udało się podpowiedzieć więcej. Spróbuj ponownie.",
+          "removeTopic": "Usuń {{topic}}",
+          "sentence": "Ja {blank}",
+          "field": "Fakt o Tobie",
+          "add": "Dodaj ten fakt",
+          "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie."
+        },
+        "sources": {
+          "sentence": "Czytam {blank}",
+          "field": "Wydawca, którego czytasz",
+          "cantFind": "Nie widzisz wydawcy, którego czytasz? Nowe dodajemy cały czas, a o konkretny możesz poprosić w aplikacji."
+        },
+        "notify": {
+          "sentence": "Przypomnij mi o przeglądzie wiadomości o",
+          "add": "Dodaj",
+          "addA11y": "Dodaj godzinę",
+          "remove": "Usuń {{time}}",
+          "hour": "Godzina",
+          "turnOn": "Włącz powiadomienia",
+          "denied": "Powiadomienia są wyłączone dla Mera News w ustawieniach telefonu.",
+          "openSettings": "Otwórz Ustawienia",
+          "continue": "Kontynuuj"
+        },
+        "hints": {
+          "follow1": "Formuła 1",
+          "follow2": "Liga Mistrzów",
+          "follow3": "rynek mieszkaniowy",
+          "follow4": "samochody elektryczne",
+          "follow5": "eksploracja kosmosu",
+          "fact1": "pracuję w ochronie zdrowia",
+          "fact2": "dojeżdżam do pracy rowerem",
+          "fact3": "mam dwoje dzieci",
+          "fact4": "wynajmuję mieszkanie",
+          "fact5": "dużo podróżuję służbowo"
+        },
+        "news": {
+          "world": "Najważniejsze wiadomości na świecie",
+          "country": "Najważniejsze wiadomości: {{country}}",
+          "follow": "Wiadomości o śledzonych historiach",
+          "followEmpty": "Na razie nic. Mera dalej śledzi tę historię za Ciebie.",
+          "fact": "Wiadomości do Twojego faktu „{{fact}}”",
+          "sources": "Wiadomości od Twoich wydawców",
+          "empty": "Mera dalej szuka.",
+          "offline": "Wiadomości pojawią się, gdy wrócisz do sieci.",
+          "error": "Nie udało się wczytać wiadomości.",
+          "retry": "Spróbuj ponownie",
+          "reading": "Mera czyta",
+          "writing": "Mera pisze",
+          "stillReading": "Mera wciąż czyta. Uzasadnienia pojawią się w Twoim Strumieniu.",
+          "newGroup": "Nowe wiadomości: {{heading}}",
+          "readLater": "Te artykuły możesz przeczytać, gdy wejdziesz do aplikacji.",
+          "stopFollowing": "Przestań śledzić {{story}}",
+          "removeSource": "Usuń {{source}}"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Toque em Baixar e aguarde até terminar.",
+        "disclaimerEyebrow": "Aviso",
+        "disclaimerBody": "Seu perfil e suas conversas ficam no seu celular. A Mera Labs não consegue vê-los.",
+        "disclaimerTerms": "Ao tocar em Concordo, você aceita nossos Termos de Serviço e nossa Política de Privacidade.",
+        "agree": "Concordo",
+        "privacy": "Política de Privacidade",
+        "terms": "Termos de Serviço",
+        "faq": "Perguntas frequentes"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Voltar",
+          "step": "Passo {{current}} de {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{count}} de {{total}} adicionados",
+          "next": "Próximo",
+          "skip": "Pular",
+          "nextLocked": "Adicione mais {{left}} para continuar"
+        },
+        "meet": {
+          "line": "Oi, eu sou a Mera, uma assistente de notícias com IA que encontra as notícias que importam para você.",
+          "start": "Vamos configurar seu perfil"
+        },
+        "country": {
+          "sentence": "Eu moro em {blank}",
+          "field": "País",
+          "noMatch": "Nenhum país encontrado",
+          "saveFailed": "Não foi possível salvar seu país. Tente novamente."
+        },
+        "followIntro": {
+          "line": "Siga uma história e eu reúno para você cada novo artigo sobre ela para ler.",
+          "continue": "Continuar"
+        },
+        "follow": {
+          "sentence": "Quero seguir {blank}",
+          "field": "Uma história para seguir"
+        },
+        "facts": {
+          "placeSentence": "Em {{country}}, eu moro em {blank}",
+          "placeField": "Onde você mora",
+          "allOf": "Toda a cidade de {{city}}",
+          "suggestedByMera": "Sugerido pela Mera",
+          "placeOffline": "A busca de lugares precisa de conexão. O que você digitar fica como você escreveu.",
+          "whichPlace": "Qual deles você quer dizer?",
+          "whichFact": "Qual deles combina mais com você?",
+          "youWrote": "Você escreveu “{{text}}”",
+          "keep": "Manter “{{text}}” como escrevi",
+          "topicsLabel": "A Mera vai ficar de olho em notícias sobre",
+          "addOwn": "Adicionar o seu",
+          "addOwnField": "Seu próprio tema",
+          "suggestMore": "Sugerir mais",
+          "suggestFailed": "Não foi possível sugerir mais. Tente novamente.",
+          "removeTopic": "Remover {{topic}}",
+          "sentence": "Eu {blank}",
+          "field": "Um fato sobre você",
+          "add": "Adicionar este fato",
+          "saveFailed": "Não foi possível salvar este fato. Tente novamente."
+        },
+        "sources": {
+          "sentence": "Eu leio {blank}",
+          "field": "Um veículo que você lê",
+          "cantFind": "Não encontrou um veículo que você lê? Novos são adicionados o tempo todo, e você pode pedir um no app."
+        },
+        "notify": {
+          "sentence": "Me lembre de colocar as notícias em dia às",
+          "add": "Adicionar",
+          "addA11y": "Adicionar um horário",
+          "remove": "Remover {{time}}",
+          "hour": "Hora",
+          "turnOn": "Ativar notificações",
+          "denied": "As notificações estão desativadas para o Mera News nos ajustes do seu celular.",
+          "openSettings": "Abrir Ajustes",
+          "continue": "Continuar"
+        },
+        "hints": {
+          "follow1": "Fórmula 1",
+          "follow2": "a Liga dos Campeões",
+          "follow3": "o mercado imobiliário",
+          "follow4": "carros elétricos",
+          "follow5": "exploração espacial",
+          "fact1": "trabalho na área da saúde",
+          "fact2": "vou de bicicleta para o trabalho",
+          "fact3": "tenho dois filhos",
+          "fact4": "moro de aluguel",
+          "fact5": "viajo a trabalho"
+        },
+        "news": {
+          "world": "Principais manchetes do mundo",
+          "country": "Principais manchetes: {{country}}",
+          "follow": "Manchetes das histórias que você segue",
+          "followEmpty": "Nada por enquanto. A Mera continua acompanhando essa história para você.",
+          "fact": "Manchetes para o seu fato “{{fact}}”",
+          "sources": "Manchetes das suas fontes",
+          "empty": "A Mera vai continuar procurando.",
+          "offline": "As notícias vão aparecer quando você voltar a ficar online.",
+          "error": "Não foi possível carregar as notícias.",
+          "retry": "Tentar novamente",
+          "reading": "A Mera está lendo",
+          "writing": "A Mera está escrevendo",
+          "stillReading": "A Mera ainda está lendo. Os motivos vão aparecer no seu Feed.",
+          "newGroup": "Novas manchetes: {{heading}}",
+          "readLater": "Você pode ler esses artigos quando estiver no app.",
+          "stopFollowing": "Deixar de seguir {{story}}",
+          "removeSource": "Remover {{source}}"
+        }
+      }
+    }
+  },
+  "ru": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Нажмите «Загрузить» и дождитесь окончания.",
+        "disclaimerEyebrow": "Важно",
+        "disclaimerBody": "Ваш профиль и ваши чаты остаются на вашем телефоне. Мера Лабс не может их видеть.",
+        "disclaimerTerms": "Нажимая «Я согласен», вы принимаете наши Условия использования и Политику конфиденциальности.",
+        "agree": "Я согласен",
+        "privacy": "Политика конфиденциальности",
+        "terms": "Условия использования",
+        "faq": "Частые вопросы"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Назад",
+          "step": "Шаг {{current}} из {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "Добавлено: {{count}} из {{total}}",
+          "next": "Далее",
+          "skip": "Пропустить",
+          "nextLocked": "Добавьте ещё {{left}}, чтобы продолжить"
+        },
+        "meet": {
+          "line": "Привет, я Мера, ИИ-помощник по новостям, который находит то, что важно для вас.",
+          "start": "Давайте настроим ваш профиль"
+        },
+        "country": {
+          "sentence": "Я живу в {blank}",
+          "field": "Страна",
+          "noMatch": "Страна не найдена",
+          "saveFailed": "Не удалось сохранить вашу страну. Попробуйте ещё раз."
+        },
+        "followIntro": {
+          "line": "Отследите историю, и я соберу для вас все новые статьи о ней.",
+          "continue": "Продолжить"
+        },
+        "follow": {
+          "sentence": "Я хочу следить за {blank}",
+          "field": "История для отслеживания"
+        },
+        "facts": {
+          "placeSentence": "{{country}}, я живу в {blank}",
+          "placeField": "Где вы живёте",
+          "allOf": "Весь {{city}}",
+          "suggestedByMera": "Предложено Мерой",
+          "placeOffline": "Поиск мест работает только с подключением. Введённый текст сохранится так, как вы его написали.",
+          "whichPlace": "Какое место вы имеете в виду?",
+          "whichFact": "Какой вариант подходит вам лучше всего?",
+          "youWrote": "Вы написали «{{text}}»",
+          "keep": "Оставить «{{text}}», как я написал",
+          "topicsLabel": "Мера будет следить за новостями о",
+          "addOwn": "Добавить своё",
+          "addOwnField": "Своя тема",
+          "suggestMore": "Предложить ещё",
+          "suggestFailed": "Не удалось предложить что-то ещё. Попробуйте ещё раз.",
+          "removeTopic": "Удалить «{{topic}}»",
+          "sentence": "Я {blank}",
+          "field": "Факт о вас",
+          "add": "Добавить этот факт",
+          "saveFailed": "Не удалось сохранить этот факт. Попробуйте ещё раз."
+        },
+        "sources": {
+          "sentence": "Я читаю {blank}",
+          "field": "Издание, которое вы читаете",
+          "cantFind": "Не нашли издание, которое вы читаете? Мы постоянно добавляем новые издания, и вы можете попросить добавить нужное прямо в приложении."
+        },
+        "notify": {
+          "sentence": "Напоминать мне о новостях в",
+          "add": "Добавить",
+          "addA11y": "Добавить время",
+          "remove": "Удалить {{time}}",
+          "hour": "Час",
+          "turnOn": "Включить уведомления",
+          "denied": "Уведомления для Мера Ньюс выключены в настройках телефона.",
+          "openSettings": "Открыть настройки",
+          "continue": "Продолжить"
+        },
+        "hints": {
+          "follow1": "Формула 1",
+          "follow2": "Лига чемпионов",
+          "follow3": "рынок жилья",
+          "follow4": "электромобили",
+          "follow5": "освоение космоса",
+          "fact1": "работаю в здравоохранении",
+          "fact2": "добираюсь на работу на велосипеде",
+          "fact3": "воспитываю двоих детей",
+          "fact4": "снимаю жильё",
+          "fact5": "много путешествую по работе"
+        },
+        "news": {
+          "world": "Главные новости мира",
+          "country": "Главные новости: {{country}}",
+          "follow": "Новости по отслеживаемым историям",
+          "followEmpty": "Пока ничего нет. Мера продолжает следить за этой историей для вас.",
+          "fact": "Новости по вашему факту «{{fact}}»",
+          "sources": "Новости из ваших источников",
+          "empty": "Мера продолжит поиск.",
+          "offline": "Новости появятся, когда вы снова будете в сети.",
+          "error": "Не удалось загрузить новости.",
+          "retry": "Повторить",
+          "reading": "Мера читает",
+          "writing": "Мера пишет",
+          "stillReading": "Мера всё ещё читает. Пояснения появятся в вашей Ленте.",
+          "newGroup": "Новые заголовки: {{heading}}",
+          "readLater": "Вы сможете прочитать их в приложении.",
+          "stopFollowing": "Перестать отслеживать {{story}}",
+          "removeSource": "Удалить {{source}}"
+        }
+      }
+    }
+  },
+  "th": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "แตะดาวน์โหลด แล้วรอจนกว่าจะเสร็จ.",
+        "disclaimerEyebrow": "คำชี้แจง",
+        "disclaimerBody": "โปรไฟล์และแชตของคุณยังอยู่บนโทรศัพท์เครื่องนี้. เมร่า Labs มองไม่เห็นข้อมูลเหล่านี้.",
+        "disclaimerTerms": "เมื่อแตะ ฉันยอมรับ คุณก็ยอมรับ ข้อกำหนดการให้บริการ และนโยบายความเป็นส่วนตัวของเรา.",
+        "agree": "ฉันยอมรับ",
+        "privacy": "นโยบายความเป็นส่วนตัว",
+        "terms": "ข้อกำหนดการให้บริการ",
+        "faq": "คำถามที่พบบ่อย"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "ย้อนกลับ",
+          "step": "ขั้นตอนที่ {{current}} จาก {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "เพิ่มแล้ว {{count}} จาก {{total}}",
+          "next": "ถัดไป",
+          "skip": "ข้าม",
+          "nextLocked": "เพิ่มอีก {{left}} รายการเพื่อไปต่อ"
+        },
+        "meet": {
+          "line": "สวัสดี ฉันคือ เมร่า ผู้ช่วยข่าว AI ที่ค้นหาข่าวซึ่งสำคัญกับคุณ.",
+          "start": "มาตั้งค่าโปรไฟล์ของคุณกันเลย"
+        },
+        "country": {
+          "sentence": "ฉันอาศัยอยู่ใน {blank}",
+          "field": "ประเทศ",
+          "noMatch": "ไม่พบประเทศนี้",
+          "saveFailed": "ไม่สามารถบันทึกประเทศของคุณได้. ลองอีกครั้ง."
+        },
+        "followIntro": {
+          "line": "ติดตามเรื่องหนึ่ง แล้วฉันจะรวบรวมทุกบทความใหม่ของเรื่องนั้นให้คุณอ่าน.",
+          "continue": "ดำเนินการต่อ"
+        },
+        "follow": {
+          "sentence": "ฉันอยากติดตาม {blank}",
+          "field": "เรื่องที่จะติดตาม"
+        },
+        "facts": {
+          "placeSentence": "ใน {{country}} ฉันอาศัยอยู่ที่ {blank}",
+          "placeField": "ที่ที่คุณอาศัยอยู่",
+          "allOf": "ทั้งหมดของ {{city}}",
+          "suggestedByMera": "เมร่าแนะนำ",
+          "placeOffline": "การค้นหาสถานที่ต้องมีการเชื่อมต่อ. ข้อความที่คุณพิมพ์จะถูกเก็บไว้ตามที่คุณเขียน.",
+          "whichPlace": "คุณหมายถึงที่ไหน?",
+          "whichFact": "อันไหนเหมาะกับคุณที่สุด?",
+          "youWrote": "คุณเขียนว่า “{{text}}”",
+          "keep": "เก็บ “{{text}}” ไว้ตามที่ฉันเขียน",
+          "topicsLabel": "เมร่าจะคอยติดตามข่าวเกี่ยวกับ",
+          "addOwn": "เพิ่มของคุณเอง",
+          "addOwnField": "หัวข้อของคุณเอง",
+          "suggestMore": "แนะนำเพิ่มเติม",
+          "suggestFailed": "ไม่สามารถแนะนำเพิ่มเติมได้. ลองอีกครั้ง.",
+          "removeTopic": "ลบ {{topic}}",
+          "sentence": "ฉัน {blank}",
+          "field": "ข้อเท็จจริงเกี่ยวกับคุณ",
+          "add": "เพิ่มข้อเท็จจริงนี้",
+          "saveFailed": "ไม่สามารถบันทึกข้อเท็จจริงนี้ได้. ลองอีกครั้ง."
+        },
+        "sources": {
+          "sentence": "ฉันอ่าน {blank}",
+          "field": "สื่อที่คุณอ่าน",
+          "cantFind": "หาสื่อที่คุณอ่านไม่เจอใช่ไหม? มีการเพิ่มสำนักข่าวใหม่อยู่เสมอ และคุณขอให้เพิ่มได้ในแอป."
+        },
+        "notify": {
+          "sentence": "เตือนฉันให้อ่านข่าวที่พลาดไปตอน",
+          "add": "เพิ่ม",
+          "addA11y": "เพิ่มเวลา",
+          "remove": "ลบ {{time}}",
+          "hour": "ชั่วโมง",
+          "turnOn": "เปิดการแจ้งเตือน",
+          "denied": "การแจ้งเตือนของ เมร่า นิวส์ ถูกปิดอยู่ในการตั้งค่าโทรศัพท์ของคุณ.",
+          "openSettings": "เปิดการตั้งค่า",
+          "continue": "ดำเนินการต่อ"
+        },
+        "hints": {
+          "follow1": "ฟอร์มูลา 1",
+          "follow2": "แชมเปียนส์ลีก",
+          "follow3": "ตลาดที่อยู่อาศัย",
+          "follow4": "รถยนต์ไฟฟ้า",
+          "follow5": "การสำรวจอวกาศ",
+          "fact1": "ทำงานด้านสุขภาพ",
+          "fact2": "ปั่นจักรยานไปทำงาน",
+          "fact3": "มีลูกสองคน",
+          "fact4": "เช่าบ้านอยู่",
+          "fact5": "เดินทางไปทำงาน"
+        },
+        "news": {
+          "world": "ข่าวเด่นทั่วโลก",
+          "country": "ข่าวเด่นจาก {{country}}",
+          "follow": "ข่าวของเรื่องที่คุณติดตาม",
+          "followEmpty": "ยังไม่มีอะไร. เมร่าจะคอยติดตามเรื่องนี้ให้คุณ.",
+          "fact": "ข่าวสำหรับข้อเท็จจริงของคุณ “{{fact}}”",
+          "sources": "ข่าวจากแหล่งข่าวของคุณ",
+          "empty": "เมร่าจะคอยค้นหาต่อไป.",
+          "offline": "ข่าวจะปรากฏเมื่อคุณกลับมาออนไลน์.",
+          "error": "ไม่สามารถโหลดข่าวได้.",
+          "retry": "ลองอีกครั้ง",
+          "reading": "เมร่ากำลังอ่าน",
+          "writing": "เมร่ากำลังเขียน",
+          "stillReading": "เมร่ายังอ่านอยู่. เหตุผลจะปรากฏในฟีดของคุณ.",
+          "newGroup": "ข่าวใหม่: {{heading}}",
+          "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
+          "stopFollowing": "เลิกติดตาม {{story}}",
+          "removeSource": "ลบ {{source}}"
+        }
+      }
+    }
+  },
+  "tr": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "İndir'e dokunun ve bitene kadar bekleyin.",
+        "disclaimerEyebrow": "Uyarı",
+        "disclaimerBody": "Profilin ve sohbetlerin telefonunda kalır. Mera Labs bunları göremez.",
+        "disclaimerTerms": "“Kabul ediyorum” dediğinde Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursun.",
+        "agree": "Kabul ediyorum",
+        "privacy": "Gizlilik Politikası",
+        "terms": "Hizmet Şartları",
+        "faq": "SSS"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Geri",
+          "step": "Adım {{current}} / {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "{{total}} tanesinden {{count}} tanesi eklendi",
+          "next": "İleri",
+          "skip": "Atla",
+          "nextLocked": "Devam etmek için {{left}} tane daha ekle"
+        },
+        "meet": {
+          "line": "Merhaba, ben Mera, sana önemli olan haberleri bulan bir yapay zeka haber asistanıyım.",
+          "start": "Profilini kuralım"
+        },
+        "country": {
+          "sentence": "Ben {blank} ülkesinde yaşıyorum",
+          "field": "Ülke",
+          "noMatch": "Ülke bulunamadı",
+          "saveFailed": "Ülkeni kaydedemedik. Tekrar dene."
+        },
+        "followIntro": {
+          "line": "Bir haberi takip et, ben de bu haberle ilgili her yeni makaleyi senin için toplayayım.",
+          "continue": "Devam et"
+        },
+        "follow": {
+          "sentence": "Ben {blank} takip etmek istiyorum",
+          "field": "Takip edilecek bir haber"
+        },
+        "facts": {
+          "placeSentence": "{{country}} ülkesinde, {blank} bölgesinde yaşıyorum",
+          "placeField": "Yaşadığın yer",
+          "allOf": "{{city}} tamamı",
+          "suggestedByMera": "Mera'nın önerisi",
+          "placeOffline": "Yer araması için bağlantı gerekir. Yazdığın şey olduğu gibi saklanır.",
+          "whichPlace": "Hangisini kastediyorsun?",
+          "whichFact": "Hangisi sana en uygun?",
+          "youWrote": "Şunu yazdın: “{{text}}”",
+          "keep": "“{{text}}” yazdığım gibi kalsın",
+          "topicsLabel": "Mera şu konularla ilgili haberlere göz kulak olacak",
+          "addOwn": "Kendin ekle",
+          "addOwnField": "Kendi konun",
+          "suggestMore": "Daha fazla öner",
+          "suggestFailed": "Daha fazla öneri getiremedik. Tekrar dene.",
+          "removeTopic": "{{topic}} kaldır",
+          "sentence": "Ben {blank}",
+          "field": "Sen hakkında bir bilgi",
+          "add": "Bu bilgiyi ekle",
+          "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene."
+        },
+        "sources": {
+          "sentence": "Ben {blank} yayınlarını okuyorum",
+          "field": "Okuduğun bir yayın",
+          "cantFind": "Okuduğun bir yayını bulamıyor musun? Yeni yayınlar sürekli ekleniyor ve uygulamada birini isteyebilirsin."
+        },
+        "notify": {
+          "sentence": "Haberlerime yetişmem için bana şu saatte hatırlat",
+          "add": "Ekle",
+          "addA11y": "Saat ekle",
+          "remove": "{{time}} saatini kaldır",
+          "hour": "Saat",
+          "turnOn": "Bildirimleri aç",
+          "denied": "Mera News için bildirimler telefon ayarlarında kapalı.",
+          "openSettings": "Ayarlar'ı aç",
+          "continue": "Devam et"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "Şampiyonlar Ligi",
+          "follow3": "konut piyasası",
+          "follow4": "elektrikli arabalar",
+          "follow5": "uzay keşfi",
+          "fact1": "sağlık sektöründe çalışıyorum",
+          "fact2": "işe bisikletle gidiyorum",
+          "fact3": "iki çocuğum var",
+          "fact4": "kirada oturuyorum",
+          "fact5": "iş için seyahat ediyorum"
+        },
+        "news": {
+          "world": "Dünyadan öne çıkan başlıklar",
+          "country": "{{country}} öne çıkan başlıkları",
+          "follow": "Takip ettiğin haberlerin başlıkları",
+          "followEmpty": "Henüz bir şey yok. Mera bu haberi senin için takip etmeye devam ediyor.",
+          "fact": "“{{fact}}” bilginle ilgili başlıklar",
+          "sources": "Kaynaklarından sana özel başlıklar",
+          "empty": "Mera aramaya devam edecek.",
+          "offline": "Çevrimiçi olduğunda haberler burada görünecek.",
+          "error": "Haberler yüklenemedi.",
+          "retry": "Tekrar dene",
+          "reading": "Mera okuyor",
+          "writing": "Mera yazıyor",
+          "stillReading": "Mera hâlâ okuyor. Nedenler Akış'ında görünecek.",
+          "newGroup": "Yeni başlıklar: {{heading}}",
+          "readLater": "Bu makaleleri uygulamaya girdiğinde okuyabilirsin.",
+          "stopFollowing": "{{story}} takibini bırak",
+          "removeSource": "{{source}} kaldır"
+        }
+      }
+    }
+  },
+  "uk": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Натисніть «Завантажити» і дочекайтеся завершення.",
+        "disclaimerEyebrow": "Застереження",
+        "disclaimerBody": "Ваш профіль і ваші чати зберігаються на вашому телефоні. Мера Labs не може їх бачити.",
+        "disclaimerTerms": "Натиснувши «Погоджуюся», ви приймаєте наші Умови надання послуг і Політику конфіденційності.",
+        "agree": "Погоджуюся",
+        "privacy": "Політика конфіденційності",
+        "terms": "Умови надання послуг",
+        "faq": "FAQ"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Назад",
+          "step": "Крок {{current}} з {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "Додано: {{count}} з {{total}}",
+          "next": "Далі",
+          "skip": "Пропустити",
+          "nextLocked": "Додайте ще {{left}}, щоб продовжити"
+        },
+        "meet": {
+          "line": "Привіт, я Мера, ШІ-помічник з новин, який знаходить новини, важливі для вас.",
+          "start": "Давайте налаштуємо ваш профіль"
+        },
+        "country": {
+          "sentence": "Я живу в {blank}",
+          "field": "Країна",
+          "noMatch": "Країну не знайдено",
+          "saveFailed": "Не вдалося зберегти країну. Спробуйте ще раз."
+        },
+        "followIntro": {
+          "line": "Відстежуйте історію, і я збиратиму для вас кожну нову статтю про неї.",
+          "continue": "Продовжити"
+        },
+        "follow": {
+          "sentence": "Я хочу відстежувати {blank}",
+          "field": "Історія для відстеження"
+        },
+        "facts": {
+          "placeSentence": "У {{country}} я живу в {blank}",
+          "placeField": "Де ви живете",
+          "allOf": "Усе місто {{city}}",
+          "suggestedByMera": "Запропоновано Мерою",
+          "placeOffline": "Пошук місць потребує з'єднання. Те, що ви введете, зберігається так, як ви це написали.",
+          "whichPlace": "Котре з них ви маєте на увазі?",
+          "whichFact": "Котре найкраще вам підходить?",
+          "youWrote": "Ви написали «{{text}}»",
+          "keep": "Залишити «{{text}}» як написано",
+          "topicsLabel": "Мера стежитиме за новинами про",
+          "addOwn": "Додати свою",
+          "addOwnField": "Ваша тема",
+          "suggestMore": "Запропонувати більше",
+          "suggestFailed": "Не вдалося запропонувати більше. Спробуйте ще раз.",
+          "removeTopic": "Видалити {{topic}}",
+          "sentence": "Я {blank}",
+          "field": "Факт про вас",
+          "add": "Додати цей факт",
+          "saveFailed": "Не вдалося зберегти цей факт. Спробуйте ще раз."
+        },
+        "sources": {
+          "sentence": "Я читаю {blank}",
+          "field": "Видання, яке ви читаєте",
+          "cantFind": "Не можете знайти видання, яке читаєте? Нові видання додають постійно, і ви можете попросити одне в застосунку."
+        },
+        "notify": {
+          "sentence": "Нагадувати мені про новини о",
+          "add": "Додати",
+          "addA11y": "Додати час",
+          "remove": "Видалити {{time}}",
+          "hour": "Година",
+          "turnOn": "Увімкнути сповіщення",
+          "denied": "Сповіщення для Мера Ньюз вимкнені в налаштуваннях телефона.",
+          "openSettings": "Відкрити Налаштування",
+          "continue": "Продовжити"
+        },
+        "hints": {
+          "follow1": "Формула 1",
+          "follow2": "Ліга чемпіонів",
+          "follow3": "ринок житла",
+          "follow4": "електромобілі",
+          "follow5": "дослідження космосу",
+          "fact1": "працюю в охороні здоров'я",
+          "fact2": "їжджу на роботу на велосипеді",
+          "fact3": "маю двох дітей",
+          "fact4": "винаймаю житло",
+          "fact5": "подорожую через роботу"
+        },
+        "news": {
+          "world": "Головні новини світу",
+          "country": "Головні новини: {{country}}",
+          "follow": "Новини про історії, які ви відстежуєте",
+          "followEmpty": "Поки що нічого немає. Мера стежить за цією історією для вас.",
+          "fact": "Новини для вашого факту «{{fact}}»",
+          "sources": "Новини для вас з ваших джерел",
+          "empty": "Мера продовжуватиме пошук.",
+          "offline": "Новини з'являться, коли ви знову будете онлайн.",
+          "error": "Не вдалося завантажити новини.",
+          "retry": "Повторити",
+          "reading": "Мера читає",
+          "writing": "Мера пише",
+          "stillReading": "Мера ще читає. Пояснення з'являться у вашій Стрічці.",
+          "newGroup": "Нові новини: {{heading}}",
+          "readLater": "Ці статті можна прочитати, коли ви відкриєте застосунок.",
+          "stopFollowing": "Перестати відстежувати {{story}}",
+          "removeSource": "Видалити {{source}}"
+        }
+      }
+    }
+  },
+  "vi": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "Chạm vào Tải xuống và đợi đến khi xong.",
+        "disclaimerEyebrow": "Miễn trừ trách nhiệm",
+        "disclaimerBody": "Hồ sơ và các cuộc trò chuyện của bạn chỉ nằm trên điện thoại này. Mera Labs không thể xem chúng.",
+        "disclaimerTerms": "Khi chạm vào Tôi đồng ý, bạn chấp nhận Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi.",
+        "agree": "Tôi đồng ý",
+        "privacy": "Chính sách bảo mật",
+        "terms": "Điều khoản dịch vụ",
+        "faq": "Câu hỏi thường gặp"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "Quay lại",
+          "step": "Bước {{current}} trên {{total}}",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "Đã thêm {{count}} trên {{total}}",
+          "next": "Tiếp theo",
+          "skip": "Bỏ qua",
+          "nextLocked": "Thêm {{left}} nữa để tiếp tục"
+        },
+        "meet": {
+          "line": "Xin chào, tôi là Mera, trợ lý tin tức AI giúp bạn tìm những tin thật sự quan trọng với bạn.",
+          "start": "Hãy thiết lập hồ sơ của bạn"
+        },
+        "country": {
+          "sentence": "Tôi sống ở {blank}",
+          "field": "Quốc gia",
+          "noMatch": "Không tìm thấy quốc gia nào",
+          "saveFailed": "Ứng dụng chưa thể lưu quốc gia của bạn. Hãy thử lại."
+        },
+        "followIntro": {
+          "line": "Hãy theo dõi một câu chuyện và tôi sẽ gom mọi bài viết mới về câu chuyện đó để bạn đọc.",
+          "continue": "Tiếp tục"
+        },
+        "follow": {
+          "sentence": "Tôi muốn theo dõi {blank}",
+          "field": "Một câu chuyện để theo dõi"
+        },
+        "facts": {
+          "placeSentence": "Ở {{country}}, tôi sống tại {blank}",
+          "placeField": "Nơi bạn sống",
+          "allOf": "Toàn bộ {{city}}",
+          "suggestedByMera": "Mera gợi ý",
+          "placeOffline": "Tìm địa điểm cần kết nối mạng. Những gì bạn gõ được giữ nguyên như bạn đã viết.",
+          "whichPlace": "Bạn muốn nói đến nơi nào?",
+          "whichFact": "Điều nào phù hợp với bạn nhất?",
+          "youWrote": "Bạn đã viết “{{text}}”",
+          "keep": "Giữ “{{text}}” như tôi đã viết",
+          "topicsLabel": "Mera sẽ để ý tin tức liên quan đến",
+          "addOwn": "Thêm chủ đề của bạn",
+          "addOwnField": "Chủ đề của bạn",
+          "suggestMore": "Gợi ý thêm",
+          "suggestFailed": "Ứng dụng chưa thể gợi ý thêm. Hãy thử lại.",
+          "removeTopic": "Xóa {{topic}}",
+          "sentence": "Tôi {blank}",
+          "field": "Một điều về bạn",
+          "add": "Thêm điều này",
+          "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại."
+        },
+        "sources": {
+          "sentence": "Tôi đọc {blank}",
+          "field": "Một báo bạn đọc",
+          "cantFind": "Không tìm thấy báo bạn đọc? Báo mới được thêm liên tục, và bạn có thể yêu cầu một tờ trong ứng dụng."
+        },
+        "notify": {
+          "sentence": "Nhắc tôi đọc tin tức của mình lúc",
+          "add": "Thêm",
+          "addA11y": "Thêm một giờ",
+          "remove": "Xóa {{time}}",
+          "hour": "Giờ",
+          "turnOn": "Bật thông báo",
+          "denied": "Thông báo đang tắt cho Mera News trong cài đặt điện thoại của bạn.",
+          "openSettings": "Mở Cài đặt",
+          "continue": "Tiếp tục"
+        },
+        "hints": {
+          "follow1": "Formula 1",
+          "follow2": "Champions League",
+          "follow3": "thị trường nhà ở",
+          "follow4": "xe điện",
+          "follow5": "khám phá vũ trụ",
+          "fact1": "làm trong ngành y tế",
+          "fact2": "đạp xe đi làm",
+          "fact3": "có hai con",
+          "fact4": "thuê nhà ở",
+          "fact5": "đi công tác"
+        },
+        "news": {
+          "world": "Tin nổi bật trên thế giới",
+          "country": "Tin nổi bật từ {{country}}",
+          "follow": "Tin về các câu chuyện bạn theo dõi",
+          "followEmpty": "Chưa có gì cả. Mera vẫn theo dõi câu chuyện này cho bạn.",
+          "fact": "Tin về dữ kiện của bạn “{{fact}}”",
+          "sources": "Tin dành cho bạn từ các nguồn của bạn",
+          "empty": "Mera sẽ tiếp tục tìm.",
+          "offline": "Tin tức sẽ hiện khi bạn trực tuyến trở lại.",
+          "error": "Ứng dụng không thể tải tin tức.",
+          "retry": "Thử lại",
+          "reading": "Mera đang đọc",
+          "writing": "Mera đang viết",
+          "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
+          "newGroup": "Tin mới: {{heading}}",
+          "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
+          "stopFollowing": "Ngừng theo dõi {{story}}",
+          "removeSource": "Xóa {{source}}"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "点按“下载”，等待它完成。",
+        "disclaimerEyebrow": "免责声明",
+        "disclaimerBody": "你的资料和聊天内容只保存在你的手机上。梅拉 Labs 无法看到它们。",
+        "disclaimerTerms": "点按“我同意”即表示你接受我们的服务条款和隐私政策。",
+        "agree": "我同意",
+        "privacy": "隐私政策",
+        "terms": "服务条款",
+        "faq": "常见问题"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "返回",
+          "step": "第 {{current}} 步，共 {{total}} 步",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "已添加 {{count}} 项，共 {{total}} 项",
+          "next": "下一步",
+          "skip": "跳过",
+          "nextLocked": "再添加 {{left}} 项即可继续"
+        },
+        "meet": {
+          "line": "你好，我是梅拉，一个 AI 新闻助手，帮你找到真正重要的新闻。",
+          "start": "让我们设置你的资料"
+        },
+        "country": {
+          "sentence": "我住在{blank}",
+          "field": "国家",
+          "noMatch": "未找到国家",
+          "saveFailed": "无法保存你的国家。请再试一次。"
+        },
+        "followIntro": {
+          "line": "关注一则报道，我会为你收集其中的每篇新文章供你阅读。",
+          "continue": "继续"
+        },
+        "follow": {
+          "sentence": "我想关注{blank}",
+          "field": "要关注的报道"
+        },
+        "facts": {
+          "placeSentence": "在{{country}}，我住在{blank}",
+          "placeField": "你住的地方",
+          "allOf": "{{city}}全城",
+          "suggestedByMera": "梅拉推荐",
+          "placeOffline": "地点搜索需要网络连接。你输入的内容会按你写的原样保存。",
+          "whichPlace": "你指的是哪一个？",
+          "whichFact": "哪一个最符合你？",
+          "youWrote": "你写的是“{{text}}”",
+          "keep": "保留“{{text}}”，按我写的样子",
+          "topicsLabel": "梅拉会留意以下方面的新闻",
+          "addOwn": "添加你自己的",
+          "addOwnField": "你自己的话题",
+          "suggestMore": "推荐更多",
+          "suggestFailed": "无法推荐更多。请再试一次。",
+          "removeTopic": "移除{{topic}}",
+          "sentence": "我{blank}",
+          "field": "关于你的一件事",
+          "add": "添加这条事实",
+          "saveFailed": "无法保存这条事实。请再试一次。"
+        },
+        "sources": {
+          "sentence": "我读{blank}",
+          "field": "你读过的媒体",
+          "cantFind": "找不到你读过的媒体？我们会不断添加新媒体，你也可以在应用中请求添加。"
+        },
+        "notify": {
+          "sentence": "提醒我在这些时间查看新闻",
+          "add": "添加",
+          "addA11y": "添加时间",
+          "remove": "移除{{time}}",
+          "hour": "小时",
+          "turnOn": "开启通知",
+          "denied": "梅拉新闻的通知在你的手机设置中已关闭。",
+          "openSettings": "打开设置",
+          "continue": "继续"
+        },
+        "hints": {
+          "follow1": "一级方程式",
+          "follow2": "欧洲冠军联赛",
+          "follow3": "房地产市场",
+          "follow4": "电动汽车",
+          "follow5": "太空探索",
+          "fact1": "在医疗行业工作",
+          "fact2": "骑车上班",
+          "fact3": "有两个孩子",
+          "fact4": "租房住",
+          "fact5": "因工作出差"
+        },
+        "news": {
+          "world": "世界头条",
+          "country": "来自{{country}}的头条",
+          "follow": "你关注的报道的头条",
+          "followEmpty": "暂时还没有。梅拉会为你持续关注这则报道。",
+          "fact": "你的事实“{{fact}}”的头条",
+          "sources": "你的来源为你提供的头条",
+          "empty": "梅拉会继续寻找。",
+          "offline": "你重新联网后，新闻会出现。",
+          "error": "无法加载新闻。",
+          "retry": "重试",
+          "reading": "梅拉正在阅读",
+          "writing": "梅拉正在撰写",
+          "stillReading": "梅拉仍在阅读。理由会显示在你的信息流中。",
+          "newGroup": "新头条：{{heading}}",
+          "readLater": "你进入应用后就可以阅读这些文章。",
+          "stopFollowing": "取消关注{{story}}",
+          "removeSource": "移除{{source}}"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "auth": {
+      "firstLaunch": {
+        "iosBanner": "點一下「下載」，然後等待完成。",
+        "disclaimerEyebrow": "免責聲明",
+        "disclaimerBody": "你的個人資料和聊天內容都只留在你的手機上。梅拉 Labs 無法看到它們。",
+        "disclaimerTerms": "點按「我同意」即表示你接受我們的服務條款與隱私政策。",
+        "agree": "我同意",
+        "privacy": "隱私政策",
+        "terms": "服務條款",
+        "faq": "常見問題"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "top": {
+          "back": "返回",
+          "step": "第 {{current}} 步，共 {{total}} 步",
+          "counter": "{{count}}/{{total}}",
+          "counterA11y": "已新增 {{count}} 個，共 {{total}} 個",
+          "next": "下一步",
+          "skip": "略過",
+          "nextLocked": "再新增 {{left}} 個即可繼續"
+        },
+        "meet": {
+          "line": "你好，我是梅拉，一位 AI 新聞助理，會為你找出真正重要的新聞。",
+          "start": "開始設定你的個人資料"
+        },
+        "country": {
+          "sentence": "我住在{blank}",
+          "field": "國家",
+          "noMatch": "找不到國家",
+          "saveFailed": "無法儲存你的國家。請再試一次。"
+        },
+        "followIntro": {
+          "line": "追蹤一則報導，我就會為你收集關於它的每一篇新文章供你閱讀。",
+          "continue": "繼續"
+        },
+        "follow": {
+          "sentence": "我想追蹤{blank}",
+          "field": "要追蹤的報導"
+        },
+        "facts": {
+          "placeSentence": "在{{country}}，我住在{blank}",
+          "placeField": "你住的地方",
+          "allOf": "整個{{city}}",
+          "suggestedByMera": "梅拉建議",
+          "placeOffline": "地點搜尋需要網路連線。你輸入的內容會照你寫的保留。",
+          "whichPlace": "你指的是哪一個？",
+          "whichFact": "哪一個最符合你？",
+          "youWrote": "你寫的是「{{text}}」",
+          "keep": "照我寫的保留「{{text}}」",
+          "topicsLabel": "梅拉會留意以下相關新聞",
+          "addOwn": "新增自訂",
+          "addOwnField": "你自己的主題",
+          "suggestMore": "推薦更多",
+          "suggestFailed": "無法推薦更多內容。請再試一次。",
+          "removeTopic": "移除{{topic}}",
+          "sentence": "我{blank}",
+          "field": "關於你的一項事實",
+          "add": "新增這項事實",
+          "saveFailed": "無法儲存這項事實。請再試一次。"
+        },
+        "sources": {
+          "sentence": "我讀{blank}",
+          "field": "你讀的一家媒體",
+          "cantFind": "找不到你讀的媒體嗎？我們一直在新增新的媒體，你也可以在 App 中請求新增。"
+        },
+        "notify": {
+          "sentence": "提醒我在以下時間看看新聞",
+          "add": "新增",
+          "addA11y": "新增時間",
+          "remove": "移除{{time}}",
+          "hour": "小時",
+          "turnOn": "開啟通知",
+          "denied": "梅拉新聞 的通知在你的手機設定中已關閉。",
+          "openSettings": "打開設定",
+          "continue": "繼續"
+        },
+        "hints": {
+          "follow1": "一級方程式",
+          "follow2": "歐洲冠軍聯賽",
+          "follow3": "房市",
+          "follow4": "電動車",
+          "follow5": "太空探索",
+          "fact1": "在醫療業工作",
+          "fact2": "騎自行車上班",
+          "fact3": "有兩個孩子",
+          "fact4": "租房子住",
+          "fact5": "因工作而出差"
+        },
+        "news": {
+          "world": "全球頭條",
+          "country": "{{country}}的頭條新聞",
+          "follow": "你追蹤的報導的相關新聞",
+          "followEmpty": "目前還沒有內容。梅拉會為你持續關注這則報導。",
+          "fact": "你的事實「{{fact}}」的相關新聞",
+          "sources": "來自你的來源的頭條",
+          "empty": "梅拉會繼續尋找。",
+          "offline": "你重新連上網路後，新聞就會出現。",
+          "error": "無法載入新聞。",
+          "retry": "再試一次",
+          "reading": "梅拉正在閱讀",
+          "writing": "梅拉正在撰寫",
+          "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
+          "newGroup": "新頭條：{{heading}}",
+          "readLater": "你開啟 App 後就能閱讀這些文章。",
+          "stopFollowing": "取消追蹤{{story}}",
+          "removeSource": "移除{{source}}"
+        }
+      }
+    }
+  }
+}

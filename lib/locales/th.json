@@ -62,14 +62,14 @@
     "phoneNotSupported": "โทรศัพท์เครื่องนี้ไม่รองรับ",
     "deviceNotBound": "โทรศัพท์เครื่องนี้ไม่ได้เชื่อมโยงกับบัญชีของคุณ ย้อนกลับเพื่อติดต่อฝ่ายสนับสนุนหรือรีเซ็ตโทรศัพท์เครื่องนี้",
     "firstLaunch": {
-      "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerEyebrow": "Disclaimer",
-      "disclaimerBody": "Your profile and your chats stay on your phone. เมร่า Labs can't see them.",
-      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
-      "agree": "I agree",
-      "privacy": "Privacy policy",
-      "terms": "Terms of use",
-      "faq": "FAQ"
+      "iosBanner": "แตะดาวน์โหลด แล้วรอจนกว่าจะเสร็จ.",
+      "disclaimerEyebrow": "คำชี้แจง",
+      "disclaimerBody": "โปรไฟล์และแชตของคุณยังอยู่บนโทรศัพท์เครื่องนี้. เมร่า Labs มองไม่เห็นข้อมูลเหล่านี้.",
+      "disclaimerTerms": "เมื่อแตะ ฉันยอมรับ คุณก็ยอมรับ ข้อกำหนดการให้บริการ และนโยบายความเป็นส่วนตัวของเรา.",
+      "agree": "ฉันยอมรับ",
+      "privacy": "นโยบายความเป็นส่วนตัว",
+      "terms": "ข้อกำหนดการให้บริการ",
+      "faq": "คำถามที่พบบ่อย"
     }
   },
   "account": {
@@ -349,99 +349,99 @@
     "homeChipThe": "ฉันอาศัยอยู่ใน {{country}}",
     "v2": {
       "top": {
-        "back": "Back",
-        "step": "Step {{current}} of {{total}}",
+        "back": "ย้อนกลับ",
+        "step": "ขั้นตอนที่ {{current}} จาก {{total}}",
         "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} of {{total}} added",
-        "next": "Next",
-        "skip": "Skip",
-        "nextLocked": "Add {{left}} more to continue"
+        "counterA11y": "เพิ่มแล้ว {{count}} จาก {{total}}",
+        "next": "ถัดไป",
+        "skip": "ข้าม",
+        "nextLocked": "เพิ่มอีก {{left}} รายการเพื่อไปต่อ"
       },
       "meet": {
-        "line": "Hi, I'm เมร่า, an AI news assistant that finds the news that matters to you.",
-        "start": "Let's set up your profile"
+        "line": "สวัสดี ฉันคือ เมร่า ผู้ช่วยข่าว AI ที่ค้นหาข่าวซึ่งสำคัญกับคุณ.",
+        "start": "มาตั้งค่าโปรไฟล์ของคุณกันเลย"
       },
       "country": {
-        "sentence": "I live in {blank}",
-        "field": "Country",
-        "noMatch": "No country found",
-        "saveFailed": "Couldn't save your country. Try again."
+        "sentence": "ฉันอาศัยอยู่ใน {blank}",
+        "field": "ประเทศ",
+        "noMatch": "ไม่พบประเทศนี้",
+        "saveFailed": "ไม่สามารถบันทึกประเทศของคุณได้. ลองอีกครั้ง."
       },
       "follow": {
-        "sentence": "I want to follow {blank}",
-        "field": "A story to follow"
+        "sentence": "ฉันอยากติดตาม {blank}",
+        "field": "เรื่องที่จะติดตาม"
       },
       "facts": {
-        "placeSentence": "In {{country}}, I live in {blank}",
-        "placeField": "Where you live",
-        "allOf": "All of {{city}}",
-        "suggestedByMera": "Suggested by เมร่า",
-        "placeOffline": "Place search needs a connection. What you type is kept as you wrote it.",
-        "whichPlace": "Which one do you mean?",
-        "whichFact": "Which one fits you best?",
-        "youWrote": "You wrote \"{{text}}\"",
-        "keep": "Keep \"{{text}}\" as I wrote it",
-        "topicsLabel": "เมร่า will keep an eye out for news regarding",
-        "addOwn": "Add your own",
-        "addOwnField": "Your own topic",
-        "suggestMore": "Suggest more",
-        "suggestFailed": "Couldn't suggest more. Try again.",
-        "removeTopic": "Remove {{topic}}",
-        "sentence": "I {blank}",
-        "field": "A fact about you",
-        "add": "Add this fact",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "placeSentence": "ใน {{country}} ฉันอาศัยอยู่ที่ {blank}",
+        "placeField": "ที่ที่คุณอาศัยอยู่",
+        "allOf": "ทั้งหมดของ {{city}}",
+        "suggestedByMera": "เมร่าแนะนำ",
+        "placeOffline": "การค้นหาสถานที่ต้องมีการเชื่อมต่อ. ข้อความที่คุณพิมพ์จะถูกเก็บไว้ตามที่คุณเขียน.",
+        "whichPlace": "คุณหมายถึงที่ไหน?",
+        "whichFact": "อันไหนเหมาะกับคุณที่สุด?",
+        "youWrote": "คุณเขียนว่า “{{text}}”",
+        "keep": "เก็บ “{{text}}” ไว้ตามที่ฉันเขียน",
+        "topicsLabel": "เมร่าจะคอยติดตามข่าวเกี่ยวกับ",
+        "addOwn": "เพิ่มของคุณเอง",
+        "addOwnField": "หัวข้อของคุณเอง",
+        "suggestMore": "แนะนำเพิ่มเติม",
+        "suggestFailed": "ไม่สามารถแนะนำเพิ่มเติมได้. ลองอีกครั้ง.",
+        "removeTopic": "ลบ {{topic}}",
+        "sentence": "ฉัน {blank}",
+        "field": "ข้อเท็จจริงเกี่ยวกับคุณ",
+        "add": "เพิ่มข้อเท็จจริงนี้",
+        "saveFailed": "ไม่สามารถบันทึกข้อเท็จจริงนี้ได้. ลองอีกครั้ง."
       },
       "sources": {
-        "sentence": "I read {blank}",
-        "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        "sentence": "ฉันอ่าน {blank}",
+        "field": "สื่อที่คุณอ่าน",
+        "cantFind": "หาสื่อที่คุณอ่านไม่เจอใช่ไหม? มีการเพิ่มสำนักข่าวใหม่อยู่เสมอ และคุณขอให้เพิ่มได้ในแอป."
       },
       "notify": {
-        "sentence": "Remind me to catch up on my news at",
-        "add": "Add",
-        "addA11y": "Add a time",
-        "remove": "Remove {{time}}",
-        "hour": "Hour",
-        "turnOn": "Turn on notifications",
-        "denied": "Notifications are off for เมร่า News in your phone settings.",
-        "openSettings": "Open Settings",
-        "continue": "Continue"
+        "sentence": "เตือนฉันให้อ่านข่าวที่พลาดไปตอน",
+        "add": "เพิ่ม",
+        "addA11y": "เพิ่มเวลา",
+        "remove": "ลบ {{time}}",
+        "hour": "ชั่วโมง",
+        "turnOn": "เปิดการแจ้งเตือน",
+        "denied": "การแจ้งเตือนของ เมร่า นิวส์ ถูกปิดอยู่ในการตั้งค่าโทรศัพท์ของคุณ.",
+        "openSettings": "เปิดการตั้งค่า",
+        "continue": "ดำเนินการต่อ"
       },
       "news": {
-        "world": "Top headlines in the world",
-        "country": "Top headlines from {{country}}",
-        "follow": "Headlines for stories you follow",
-        "followEmpty": "Nothing yet. เมร่า keeps watching this story for you.",
-        "fact": "Headlines for your fact \"{{fact}}\"",
-        "sources": "Headlines for you from your sources",
-        "empty": "เมร่า will keep looking.",
-        "offline": "News will appear when you're back online.",
-        "error": "Couldn't load the news.",
-        "retry": "Try again",
-        "reading": "เมร่า is reading",
-        "writing": "เมร่า is writing",
-        "stillReading": "เมร่า is still reading. Reasons will be in your Feed.",
-        "newGroup": "New headlines: {{heading}}",
-        "readLater": "You can read these once you're in the app.",
-        "stopFollowing": "Stop following {{story}}",
-        "removeSource": "Remove {{source}}"
+        "world": "ข่าวเด่นทั่วโลก",
+        "country": "ข่าวเด่นจาก {{country}}",
+        "follow": "ข่าวของเรื่องที่คุณติดตาม",
+        "followEmpty": "ยังไม่มีอะไร. เมร่าจะคอยติดตามเรื่องนี้ให้คุณ.",
+        "fact": "ข่าวสำหรับข้อเท็จจริงของคุณ “{{fact}}”",
+        "sources": "ข่าวจากแหล่งข่าวของคุณ",
+        "empty": "เมร่าจะคอยค้นหาต่อไป.",
+        "offline": "ข่าวจะปรากฏเมื่อคุณกลับมาออนไลน์.",
+        "error": "ไม่สามารถโหลดข่าวได้.",
+        "retry": "ลองอีกครั้ง",
+        "reading": "เมร่ากำลังอ่าน",
+        "writing": "เมร่ากำลังเขียน",
+        "stillReading": "เมร่ายังอ่านอยู่. เหตุผลจะปรากฏในฟีดของคุณ.",
+        "newGroup": "ข่าวใหม่: {{heading}}",
+        "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
+        "stopFollowing": "เลิกติดตาม {{story}}",
+        "removeSource": "ลบ {{source}}"
       },
       "followIntro": {
-        "line": "Follow a story and I'll gather every new article on it for you to read.",
-        "continue": "Continue"
+        "line": "ติดตามเรื่องหนึ่ง แล้วฉันจะรวบรวมทุกบทความใหม่ของเรื่องนั้นให้คุณอ่าน.",
+        "continue": "ดำเนินการต่อ"
       },
       "hints": {
-        "follow1": "Formula 1",
-        "follow2": "the Champions League",
-        "follow3": "the housing market",
-        "follow4": "electric cars",
-        "follow5": "space exploration",
-        "fact1": "work in healthcare",
-        "fact2": "cycle to work",
-        "fact3": "have two kids",
-        "fact4": "rent my home",
-        "fact5": "travel for work"
+        "follow1": "ฟอร์มูลา 1",
+        "follow2": "แชมเปียนส์ลีก",
+        "follow3": "ตลาดที่อยู่อาศัย",
+        "follow4": "รถยนต์ไฟฟ้า",
+        "follow5": "การสำรวจอวกาศ",
+        "fact1": "ทำงานด้านสุขภาพ",
+        "fact2": "ปั่นจักรยานไปทำงาน",
+        "fact3": "มีลูกสองคน",
+        "fact4": "เช่าบ้านอยู่",
+        "fact5": "เดินทางไปทำงาน"
       }
     }
   },
