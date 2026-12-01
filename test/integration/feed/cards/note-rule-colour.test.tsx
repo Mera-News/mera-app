@@ -31,9 +31,9 @@ it.each([
     expect(box.borderLeftWidth).toBeUndefined();
 });
 
-it('the reason text sits against the end edge (right in LTR)', async () => {
+it('the reason text is start-aligned, as normal text (owner)', async () => {
     await render(<ReasonNote relevance={0.85} reason="Why it matters." topicIds={[]} testID="note" maxNoteLines={4} />);
     await act(async () => {});
     const text = screen.getByText('Why it matters.');
-    expect(StyleSheet.flatten(text.props.style).textAlign).toBe('right');
+    expect(StyleSheet.flatten(text.props.style).textAlign).toBeUndefined();
 });

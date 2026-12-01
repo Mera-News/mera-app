@@ -18,7 +18,7 @@ import { TYPE_SCALE } from '@/lib/algorithms/scale';
 import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { I18nManager, useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { useMotionAllowed } from '@/lib/motion-gate';
 
@@ -127,7 +127,7 @@ const WordReveal: React.FC<{ text: string; maxHeight?: number }> = ({ text, maxH
             testID="note-word-reveal"
             // End-aligned like the final text (a row mirrors itself in RTL), so the
             // words never jump sides when the reveal hands over.
-            style={{ position: 'absolute', top: 0, left: 0, right: 0, maxHeight, overflow: 'hidden', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end' }}
+            style={{ position: 'absolute', top: 0, left: 0, right: 0, maxHeight, overflow: 'hidden', flexDirection: 'row', flexWrap: 'wrap' }}
         >
             {words.map((w, i) => (
                 <Animated.View
@@ -307,8 +307,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
         );
     }
 
-    // The reason sits against the box's end edge (right in LTR); RN's textAlign is absolute.
-    const noteStyle = { color: note.ink, textAlign: I18nManager.isRTL ? ('left' as const) : ('right' as const), ...(wordByWord ? { opacity: 0 } : null) };
+    const noteStyle = { color: note.ink, ...(wordByWord ? { opacity: 0 } : null) };
     return (
         <NoteWithRule ruleColor={note.ruleColor} testID={testID}>
         <Box testID={testID} className="px-3 pb-3" style={boxStyle}>
