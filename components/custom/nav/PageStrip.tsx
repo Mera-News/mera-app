@@ -1,8 +1,9 @@
 // The tab header: the page names as text tabs (17pt; the open page ink 600,
 // the others ink3), then the controls pinned outside the scroller.
 //
-//  - `segmented` (Feed, Library, You): one row of tabs between the side
-//    slots. They centre when they all fit the MEASURED space; when they do
+//  - `segmented` (Feed, Library, You): one BUTTON GROUP between the side
+//    slots (owner): a rounded track, the open segment filled in ink, every
+//    segment as wide as the widest label so short names get the same box. They centre when they all fit the MEASURED space; when they do
 //    not, the row scrolls sideways and the open tab is scrolled into view.
 //  - `scroll` (World): TWO rows. The top row carries the tab's title, the
 //    title chip (World's time window), then search at the end; the
@@ -21,7 +22,7 @@ import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import { HEADER_TRACK_HEIGHT } from '@/components/ui/segmented-control';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View, type AccessibilityActionEvent } from 'react-native';
 import Animated, {
@@ -56,6 +57,10 @@ const PILL_HEIGHT = 34;
 /** Frame padding around a 34pt pill: 44pt touch target. */
 const PILL_FRAME_PAD = 5;
 const PILL_GAP = 6;
+/** Button group: a segment's side padding around the widest label, its height, and the track's inset. */
+const SEG_PAD_X = 16;
+const SEG_HEIGHT = 30;
+const GROUP_INSET = 2;
 /** A chip's 1pt edge, drawn outside its own box. */
 const CHIP_EDGE_PX = 1;
 /** The edit circle's touch grows to 44pt across (it is 34pt). */
@@ -118,6 +123,10 @@ interface PillProps {
   readonly fade?: RowFade;
   /** World: an outlined chip, filled in ink when open. */
   readonly chip?: boolean;
+  /** Button group: every segment's width (the widest label plus padding); undefined until measured. */
+  readonly segWidth?: number;
+  /** Button group: reports the label's bold width, so the group can size every segment alike. */
+  readonly onLabelWidth?: (id: PageId, width: number) => void;
 }
 
 type RowFade = { scrollX: SharedValue<number>; viewport: SharedValue<number> };
@@ -187,6 +196,8 @@ const Pill: React.FC<PillProps> = ({
   onLayout,
   fade,
   chip = false,
+  segWidth,
+  onLabelWidth,
 }) => {
   const { t } = useTranslation();
   const useDot = pill.useDot ?? noDot;
@@ -196,10 +207,10 @@ const Pill: React.FC<PillProps> = ({
     : t('nav.pillA11y', { label: pill.label, index: position, count });
   const flag = pill.flagAlpha2 ? flagEmoji(pill.flagAlpha2) : '';
   const colors = useColors();
-  const ink = chip ? (active ? colors.base : colors.ink) : active ? colors.ink : colors.ink3;
+  const ink = active ? colors.base : chip ? colors.ink : colors.ink2;
   const chipLook = chip
     ? [styles.chip, { borderColor: active ? colors.ink : colors.line, backgroundColor: active ? colors.ink : 'transparent' }]
-    : styles.pill;
+    : [styles.segment, { backgroundColor: active ? colors.ink : 'transparent' }, segWidth ? { width: segWidth, paddingHorizontal: 0 } : null];
 
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
@@ -227,6 +238,8 @@ const Pill: React.FC<PillProps> = ({
               numberOfLines={1}
               maxFontSizeMultiplier={1}
               style={[styles.label, styles.widthReserve]}
+              onLayout={onLabelWidth ? (e) => onLabelWidth(pill.id, e.nativeEvent.layout.width) : undefined}
+              testID={`page-pill-${pill.id}-width`}
               accessible={false}
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -304,6 +317,15 @@ const PageStrip: React.FC<PageStripProps> = ({
   const onPillLayout = useCallback((id: PageId, x: number, width: number) => {
     layouts.current[id] = { x, width };
   }, []);
+  // Button group: the widest label sets every segment's width.
+  const labelWidths = useRef<Partial<Record<string, number>>>({});
+  const [segWidth, setSegWidth] = useState<number | undefined>(undefined);
+  const onLabelWidth = useCallback((id: PageId, width: number) => {
+    labelWidths.current[id] = width;
+    const widest = Math.max(...Object.values(labelWidths.current).map((w) => w ?? 0));
+    const next = Math.ceil(widest) + 2 * SEG_PAD_X;
+    setSegWidth((prev) => (prev === next ? prev : next));
+  }, []);
 
   // The edge fade reads these on the UI thread.
   const scrollX = useSharedValue(0);
@@ -341,6 +363,8 @@ const PageStrip: React.FC<PageStripProps> = ({
       onLayout={onPillLayout}
       fade={fade}
       chip={!segmented}
+      segWidth={segmented ? segWidth : undefined}
+      onLabelWidth={segmented ? onLabelWidth : undefined}
     />
   ));
 
@@ -416,7 +440,12 @@ const PageStrip: React.FC<PageStripProps> = ({
         contentContainerStyle={styles.tabScrollContent}
         testID="page-strip-track"
       >
-        <View style={styles.pills} accessibilityRole={ROLES.row} accessibilityLabel={tabLabel} testID="page-strip-pills">
+        <View
+          style={[styles.group, { borderColor: colors.line, backgroundColor: colors.surface }]}
+          accessibilityRole={ROLES.row}
+          accessibilityLabel={tabLabel}
+          testID="page-strip-pills"
+        >
           {pills}
         </View>
       </Animated.ScrollView>
@@ -448,7 +477,9 @@ const styles = StyleSheet.create({
   tabScroll: { flex: 1, height: HEADER_ROW_HEIGHT, marginHorizontal: TRACK_SIDE_GAP },
   tabScrollContent: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
   pills: { flexDirection: 'row', alignItems: 'center', gap: PILL_GAP },
-  pill: { height: PILL_HEIGHT, paddingHorizontal: 12, justifyContent: 'center' },
+  // The button group: a rounded track with a 1pt edge; segments sit flush inside it.
+  group: { flexDirection: 'row', alignItems: 'center', padding: GROUP_INSET, borderWidth: 1, borderRadius: (SEG_HEIGHT + 2 * GROUP_INSET + 2) / 2 },
+  segment: { height: SEG_HEIGHT, paddingHorizontal: SEG_PAD_X, borderRadius: SEG_HEIGHT / 2, justifyContent: 'center', alignItems: 'center' },
   // Board .chip: 36pt with its 1pt edge (the row's frame budget), 14pt sides.
   chip: {
     height: PILL_HEIGHT + 2 * CHIP_EDGE_PX,
