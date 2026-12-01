@@ -73,8 +73,13 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-follow-suggestions-climate"
+# The third pick moves on by itself after its winning moment, to the facts message.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-facts-intro-continue"
+    timeout: 30000
 - tapOn:
-    id: "onboarding-next"
+    id: "onboarding-facts-intro-continue"
 # Facts: a place (kept as written), the first fact's topics, then two more facts.
 - tapOn:
     id: "onboarding-place-input"
@@ -107,8 +112,13 @@ appId: ${APP_ID}
 - tapOn:
     id: "onboarding-pick-keep"
     optional: true
+# The third fact moves on by itself, to the message about where the news lives.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-sources-intro-continue"
+    timeout: 30000
 - tapOn:
-    id: "onboarding-next"
+    id: "onboarding-sources-intro-continue"
 # Sources: skip with no picks, then turn notifications on.
 - extendedWaitUntil:
     visible:

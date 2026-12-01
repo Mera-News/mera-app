@@ -58,6 +58,7 @@ import { forgetMarkSpot } from './mark/mark-store';
 import StillMark from './mark/StillMark';
 import NewsArea from './parts/NewsArea';
 import TopBar, { type TopBarAction } from './parts/TopBar';
+import WinningMoment from './parts/WinningMoment';
 import { flushPendingNotificationHours, savePendingNotificationHours } from './pending-notification-hours';
 import CountryStep from './steps/CountryStep';
 import FactsStep from './steps/FactsStep';
@@ -73,6 +74,13 @@ const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
 const EDGE_WIDTH = 24;
 const SWIPE_BACK_PX = 60;
 
+
+/** The message screens besides Meet Mera: copy key, testID base, and the step Continue leads to. */
+const INTROS = {
+    followIntro: { key: 'followIntro', id: 'follow-intro', to: 'follow' },
+    factsIntro: { key: 'factsIntro', id: 'facts-intro', to: 'facts' },
+    sourcesIntro: { key: 'newsLives', id: 'sources-intro', to: 'sources' },
+} as const;
 
 const QUESTION_STEPS = {
     country: CountryStep,
@@ -101,6 +109,8 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const newsScrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
     const [step, setStep] = useState<OnboardingStepId | null>(null);
+    // The winning moment on screen; `last` is the third pick, after which the flow moves on by itself.
+    const [moment, setMoment] = useState<{ id: number; text: string; last: boolean } | null>(null);
     // undefined while the row is read; null when there is none.
     const [stored, setStored] = useState<OnboardingStepId | null | undefined>(undefined);
 
@@ -130,6 +140,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
 
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();
+        setMoment(null);
         setStep(next);
         // A new step starts at the top of its question and of the news (no offset carried over).
         scrollRef.current?.scrollTo({ y: 0, animated: false });
@@ -142,6 +153,23 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const next = nextStep(step);
         if (next) goTo(next);
     }, [step, counts, goTo]);
+
+    const advanceRef = useRef(advance);
+    advanceRef.current = advance;
+
+    // A winning moment when the step's count goes 0 to 1, and when it reaches 3. The first read on
+    // entering a step is never a moment.
+    const watched = !counts ? null : step === 'follow' ? counts.follows : step === 'facts' ? counts.facts : null;
+    const lastCount = useRef<{ step: OnboardingStepId | null; n: number | null }>({ step: null, n: null });
+    useEffect(() => {
+        const before = lastCount.current.step === step ? lastCount.current.n : null;
+        lastCount.current = { step, n: watched };
+        if (before == null || watched == null) return;
+        const kind = step === 'follow' ? 'firstFollow' : 'firstFact';
+        const text =
+            before < MIN_FOLLOWS && watched >= MIN_FOLLOWS ? t('onboarding.v2.moments.third') : before === 0 && watched === 1 ? t(`onboarding.v2.moments.${kind}`) : null;
+        if (text) setMoment((m) => ({ id: (m?.id ?? 0) + 1, text, last: watched >= MIN_FOLLOWS }));
+    }, [step, watched, t]);
 
     /** Back closes the keyboard or an open overlay first, then goes one step back; Meet Mera stays. */
     const back = useCallback((): boolean => {
@@ -219,16 +247,18 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             );
         }
 
-        if (step === 'followIntro') {
+        if (step === 'followIntro' || step === 'factsIntro' || step === 'sourcesIntro') {
+            const intro = INTROS[step];
+            const prev = previousStep(step);
             return (
                 <View style={styles.root} testID="onboarding-screen">
                     <MessageStep
-                        line={t('onboarding.v2.followIntro.line')}
-                        button={t('onboarding.v2.followIntro.continue')}
-                        onNext={() => goTo('follow')}
-                        onBack={() => goTo('country')}
-                        testID="onboarding-follow-intro"
-                        buttonTestID="onboarding-follow-intro-continue"
+                        line={t(`onboarding.v2.${intro.key}.line`)}
+                        button={t(`onboarding.v2.${intro.key}.continue`)}
+                        onNext={() => goTo(intro.to)}
+                        onBack={prev ? () => goTo(prev) : undefined}
+                        testID={`onboarding-${intro.id}`}
+                        buttonTestID={`onboarding-${intro.id}-continue`}
                     />
                 </View>
             );
@@ -238,7 +268,13 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const Question = step === 'notifications' ? null : QUESTION_STEPS[step];
         let action: TopBarAction | undefined;
         if (step === 'follow' || step === 'facts') {
-            action = { kind: 'next', enabled: canAdvance(step, counts), onPress: advance, left: stillNeeded(step, counts) };
+            action = {
+                kind: 'next',
+                enabled: canAdvance(step, counts),
+                onPress: advance,
+                left: stillNeeded(step, counts),
+                lockedToast: t(step === 'follow' ? 'onboarding.v2.top.lockedFollow' : 'onboarding.v2.top.lockedFacts'),
+            };
         } else if (step === 'sources') {
             action = counts.sources > 0 ? { kind: 'next', enabled: true, onPress: advance, left: 0 } : { kind: 'skip', onPress: advance };
         }
@@ -271,24 +307,36 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                             scrollEventThrottle={16}
                             onContentSizeChange={notifyScrollTick}
                         >
+                            {moment ? (
+                                <WinningMoment
+                                    key={moment.id}
+                                    text={moment.text}
+                                    onEnd={() => {
+                                        setMoment(null);
+                                        if (moment.last) advanceRef.current();
+                                    }}
+                                />
+                            ) : null}
                             <Appear key={step} rise={0}>
                                 {Question ? <Question {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
                             </Appear>
                         </ScrollView>
                         {/* The news is only a preview: it gets the height left, keyboard up or down, and is the one
-                            thing that scrolls. */}
-                        <ScrollView
-                            ref={newsScrollRef}
-                            style={styles.fill}
-                            keyboardShouldPersistTaps="handled"
-                            contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}
-                            testID="onboarding-news-scroll"
-                            onScroll={notifyScrollTick}
-                            scrollEventThrottle={16}
-                            onContentSizeChange={notifyScrollTick}
-                        >
-                            <NewsArea groups={news.groups} onRetry={news.retry} onRemove={removeGroup} />
-                        </ScrollView>
+                            thing that scrolls. Sources and Notifications have none. */}
+                        {step === 'sources' || step === 'notifications' ? null : (
+                            <ScrollView
+                                ref={newsScrollRef}
+                                style={styles.fill}
+                                keyboardShouldPersistTaps="handled"
+                                contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}
+                                testID="onboarding-news-scroll"
+                                onScroll={notifyScrollTick}
+                                scrollEventThrottle={16}
+                                onContentSizeChange={notifyScrollTick}
+                            >
+                                <NewsArea groups={news.groups} onRetry={news.retry} onRemove={removeGroup} />
+                            </ScrollView>
+                        )}
                     </View>
                 </GestureDetector>
             </OnboardingBackContext.Provider>

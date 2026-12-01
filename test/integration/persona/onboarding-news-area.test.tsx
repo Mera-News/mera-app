@@ -1,6 +1,7 @@
 // The onboarding news area: today's Feed cards with no actions, a heading per group, Mera's note on a
 // fact's cards, and a tap that opens nothing.
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { OnboardingNewsGroup } from '@/components/custom/onboarding/flow/deps';
@@ -58,7 +59,7 @@ it('draws each group under its heading, Mera’s note on a fact card, and the fa
     await render(<NewsArea groups={groups} onRetry={jest.fn()} />);
 
     expect(screen.getByText('Headlines for your fact')).toBeTruthy();
-    expect(screen.getByText('Headlines for stories you follow')).toBeTruthy();
+    expect(screen.queryByText('Headlines for stories you follow')).toBeNull();
     expect(screen.getByText('Dutch elections')).toBeTruthy();
     expect(screen.getByText('Nothing yet. Mera keeps watching this story for you.')).toBeTruthy();
     expect(screen.getByText('Top headlines in the world')).toBeTruthy();
@@ -68,6 +69,14 @@ it('draws each group under its heading, Mera’s note on a fact card, and the fa
     expect(screen.queryByText("More articles once you're in the app.")).toBeNull();
     expect(screen.getAllByTestId('onboarding-why')).toHaveLength(1);
     expect(screen.getByTestId('onboarding-card-w1')).toBeTruthy();
+});
+
+it('a sources group is headed by the publication name, and group headings are the 20 pt lead size', async () => {
+    await render(<NewsArea groups={groups} onRetry={jest.fn()} />);
+    expect(screen.queryByText('Headlines for you from your sources')).toBeNull();
+    const heading = screen.getAllByText('NOS').find((n) => n.props.accessibilityRole === 'header');
+    expect(heading).toBeTruthy();
+    expect(StyleSheet.flatten(heading?.props.style)).toMatchObject({ fontSize: 20, lineHeight: 28, fontWeight: '600' });
 });
 
 it('a tap opens nothing and says the article can be read in the app', async () => {

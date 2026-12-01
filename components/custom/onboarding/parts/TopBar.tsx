@@ -7,6 +7,7 @@ import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-nati
 import { useTranslation } from 'react-i18next';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
@@ -14,7 +15,7 @@ import { QUESTION_COUNT } from '../flow/onboarding-step';
 import RoundButton, { ROUND_SIZE } from './RoundButton';
 
 export type TopBarAction =
-    | { kind: 'next'; enabled: boolean; onPress: () => void; left: number }
+    | { kind: 'next'; enabled: boolean; onPress: () => void; left: number; lockedToast?: string }
     | { kind: 'skip'; onPress: () => void };
 
 interface TopBarProps {
@@ -84,14 +85,26 @@ export default function TopBar({ question, onBack, counter, action }: TopBarProp
             ) : null}
 
             {action?.kind === 'next' ? (
-                <RoundButton
-                    size={32}
-                    enabled={action.enabled}
-                    onPress={action.onPress}
-                    label={t('onboarding.v2.top.next')}
-                    hint={t('onboarding.v2.top.nextLocked', { left: action.left })}
-                    testID="onboarding-next"
-                />
+                <View>
+                    <RoundButton
+                        size={32}
+                        enabled={action.enabled}
+                        onPress={action.onPress}
+                        label={t('onboarding.v2.top.next')}
+                        hint={t('onboarding.v2.top.nextLocked', { left: action.left })}
+                        testID="onboarding-next"
+                    />
+                    {/* Locked Next keeps its grey look but answers a tap with the step's toast. */}
+                    {!action.enabled && action.lockedToast ? (
+                        <Pressable
+                            accessible={false}
+                            hitSlop={6}
+                            onPress={() => toastManager.showInfo(action.lockedToast!)}
+                            style={StyleSheet.absoluteFill}
+                            testID="onboarding-next-locked"
+                        />
+                    ) : null}
+                </View>
             ) : action?.kind === 'skip' ? (
                 <Pressable onPress={action.onPress} accessibilityRole="button" style={styles.skip} testID="onboarding-skip">
                     <Text style={[styles.skipText, { color: colors.ink2 }]}>{t('onboarding.v2.top.skip')}</Text>

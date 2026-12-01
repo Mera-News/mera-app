@@ -7,10 +7,10 @@ import type { OnboardingCounts } from '@/lib/onboarding-data/progress';
 
 export type { OnboardingCounts };
 
-export const ONBOARDING_STEPS = ['meet', 'country', 'followIntro', 'follow', 'facts', 'sources', 'notifications'] as const;
+export const ONBOARDING_STEPS = ['meet', 'country', 'followIntro', 'follow', 'factsIntro', 'facts', 'sourcesIntro', 'sources', 'notifications'] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
 /** Screens with one message and a button, not counted as questions (no dots). */
-export const MESSAGE_STEPS = ['meet', 'followIntro'] as const;
+export const MESSAGE_STEPS = ['meet', 'followIntro', 'factsIntro', 'sourcesIntro'] as const;
 export type MessageStepId = (typeof MESSAGE_STEPS)[number];
 /** The question steps: the five dots of the top bar. */
 export type QuestionStepId = Exclude<OnboardingStepId, MessageStepId>;
@@ -45,7 +45,7 @@ export function nextStep(step: OnboardingStepId): OnboardingStepId | null {
     return ONBOARDING_STEPS[ONBOARDING_STEPS.indexOf(step) + 1] ?? null;
 }
 
-/** The step Back goes to (Follow's goes to its message screen); null at Meet Mera, where Back does nothing (decision 17). */
+/** The step Back goes to (Follow's, Facts' and Sources' go to their message screens); null at Meet Mera, where Back does nothing (decision 17). */
 export function previousStep(step: OnboardingStepId): OnboardingStepId | null {
     const i = ONBOARDING_STEPS.indexOf(step);
     return i > 0 ? ONBOARDING_STEPS[i - 1] : null;
@@ -68,8 +68,9 @@ export function firstUnmetStep(counts: OnboardingCounts): OnboardingStepId {
     const nothingSaved = !counts.country && counts.follows === 0 && counts.facts === 0 && counts.sources === 0;
     if (nothingSaved) return 'meet';
     const unmet = (['country', 'follow', 'facts'] as const).find((s) => !canAdvance(s, counts)) ?? 'sources';
-    // A reader with no follows yet meets the follow message first.
-    return unmet === 'follow' && counts.follows === 0 ? 'followIntro' : unmet;
+    // A reader with nothing yet on Follow or Facts meets that step's message first.
+    if (unmet === 'follow' && counts.follows === 0) return 'followIntro';
+    return unmet === 'facts' && counts.facts === 0 ? 'factsIntro' : unmet;
 }
 
 export function isOnboardingStepId(value: unknown): value is OnboardingStepId {

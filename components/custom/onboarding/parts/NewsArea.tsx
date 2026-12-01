@@ -1,6 +1,6 @@
 // The news area: ONE running list for the whole onboarding. Each answer's group sits on top under its
 // own small heading, earlier groups below, the world's headlines last (the data area orders them).
-// Followed stories share one section heading with a subheading per story. A new group on top is
+// Each followed story is its own group, headed by its title. A new group on top is
 // announced (decision 15). Cards open nothing during onboarding (NewsCard).
 //
 // A pick shows as its group here, not as a chip (owner): a follow's or a source's heading carries the
@@ -39,7 +39,7 @@ export function groupHeading(t: TFunction, group: OnboardingNewsGroup, language 
         case 'fact':
             return t('onboarding.v2.news.fact', { fact: group.subject ?? '' });
         case 'sources':
-            return t('onboarding.v2.news.sources');
+            return group.subject ?? t('onboarding.v2.news.sources');
     }
 }
 
@@ -82,8 +82,7 @@ export default function NewsArea({ groups, onRetry, onRemove }: NewsAreaProps) {
     return (
         <LayoutAnimationConfig skipEntering>
             <View style={styles.root} testID="onboarding-news">
-                {groups.map((group, i) => {
-                    const startsFollowRun = group.kind === 'follow' && groups[i - 1]?.kind !== 'follow';
+                {groups.map((group) => {
                     const timedOut = group.cards.some((c) => c.kind === 'fact' && c.why === 'timedOut');
                     const remove = onRemove ? removeLabel(t, group) : null;
                     return (
@@ -95,11 +94,6 @@ export default function NewsArea({ groups, onRetry, onRemove }: NewsAreaProps) {
                             style={styles.group}
                             testID={`onboarding-news-${group.kind}`}
                         >
-                            {startsFollowRun ? (
-                                <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink2 }, dir.text]}>
-                                    {t('onboarding.v2.news.follow')}
-                                </Text>
-                            ) : null}
                             <View style={[styles.headingRow, { flexDirection: dir.row }]}>
                                 <View style={styles.flex}>
                                     {group.kind === 'fact' ? (
@@ -110,7 +104,7 @@ export default function NewsArea({ groups, onRetry, onRemove }: NewsAreaProps) {
                                             <TranslatableDynamic text={group.subject ?? ''} style={{ ...styles.heading, color: colors.ink2, ...dir.text }} failedGlyph="decorative" />
                                         </>
                                     ) : group.kind === 'follow' && group.subject ? (
-                                        <TranslatableDynamic text={group.subject} style={{ ...styles.subheading, color: colors.ink2, ...dir.text }} failedGlyph="decorative" />
+                                        <TranslatableDynamic text={group.subject} style={{ ...styles.heading, color: colors.ink2, ...dir.text }} failedGlyph="decorative" />
                                     ) : (
                                         <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink2 }, dir.text]}>
                                             {groupHeading(t, group, language)}
@@ -168,8 +162,8 @@ const styles = StyleSheet.create({
     flex: { flex: 1 },
     headingRow: { alignItems: 'center', minHeight: 44 },
     remove: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginEnd: -14 },
-    heading: { fontSize: 13, lineHeight: 20, fontWeight: '600' },
-    subheading: { fontSize: 13, lineHeight: 20, fontWeight: '500' },
+    // The Lead size of the type scale.
+    heading: { fontSize: 20, lineHeight: 28, fontWeight: '600' },
     faint: { fontSize: 13, lineHeight: 20 },
     errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },
     retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 },

@@ -16,6 +16,7 @@ import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import { firstValueFrom } from 'rxjs';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
 import * as notificationService from '@/lib/notification-service';
+import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -95,6 +96,7 @@ describe('the step rules', () => {
         expect(firstUnmetStep({ ...ZERO, country: 'NL' })).toBe('followIntro');
         expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 1 })).toBe('follow');
         expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 3, facts: 2 })).toBe('facts');
+        expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 3 })).toBe('factsIntro');
         expect(firstUnmetStep({ country: 'NL', follows: 3, facts: 3, sources: 0 })).toBe('sources');
     });
 });
@@ -145,6 +147,7 @@ describe('minimums and the top bar', () => {
         expect(screen.getByTestId('onboarding-next').props.accessibilityState).toEqual({ disabled: false });
 
         await fireEvent.press(screen.getByTestId('onboarding-next'));
+        await fireEvent.press(await screen.findByTestId('onboarding-sources-intro-continue'));
         await screen.findByTestId('onboarding-step-sources');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
         await screen.findByTestId('stub-finish');
@@ -168,6 +171,75 @@ describe('the follow message', () => {
         await screen.findByTestId('onboarding-step-follow');
         expect(screen.getByTestId('onboarding-step-dots').props.accessibilityLabel).toBe('Step 2 of 5');
         await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('follow'));
+    });
+});
+
+describe('the facts and where-the-news-lives messages', () => {
+    it('the facts message sits before Facts, with Back to Follow and Continue to Facts', async () => {
+        await setSetting('onboarding_step', 'factsIntro');
+        await open();
+        const line = await screen.findByTestId('onboarding-facts-intro-line');
+        expect(line.props.children).toBe("Tell me a little about your life, and I'll find the news that affects it.");
+        await fireEvent.press(screen.getByTestId('onboarding-facts-intro-continue'));
+        await screen.findByTestId('onboarding-step-facts');
+        await fireEvent.press(screen.getByTestId('onboarding-back'));
+        await screen.findByTestId('onboarding-facts-intro');
+        await fireEvent.press(screen.getByTestId('onboarding-back'));
+        await screen.findByTestId('onboarding-step-follow');
+    });
+
+    it('the news-lives message sits before Sources, and Sources has no news area', async () => {
+        await setSetting('onboarding_step', 'sourcesIntro');
+        await open();
+        const line = await screen.findByTestId('onboarding-sources-intro-line');
+        expect(line.props.children).toBe("You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.");
+        await fireEvent.press(screen.getByTestId('onboarding-sources-intro-continue'));
+        await screen.findByTestId('onboarding-step-sources');
+        expect(screen.queryByTestId('onboarding-news')).toBeNull();
+    });
+});
+
+describe('Next while locked', () => {
+    it('stays pressable and shows the step’s toast', async () => {
+        const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await screen.findByTestId('onboarding-step-facts');
+        await fireEvent.press(screen.getByTestId('onboarding-next-locked'));
+        expect(info).toHaveBeenCalledWith('Please add a few facts');
+        expect(screen.getByTestId('onboarding-step-facts')).toBeTruthy();
+    });
+});
+
+describe('winning moments', () => {
+    it('the first fact shows its line, which goes after about 2 s; the third shows its line and moves on by itself', async () => {
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await screen.findByTestId('onboarding-step-facts');
+        expect(screen.queryByTestId('onboarding-moment')).toBeNull();
+
+        await act(async () => {
+            await addFact('I work as a nurse');
+        });
+        expect((await screen.findByTestId('onboarding-moment')).props.children).toBe('Amazing, you added your first fact!');
+        await waitFor(() => expect(screen.queryByTestId('onboarding-moment')).toBeNull(), { timeout: 4000 });
+
+        await act(async () => {
+            await addFact('I cycle to work');
+            await addFact('I have two kids');
+        });
+        expect((await screen.findByTestId('onboarding-moment')).props.children).toBe("That's 3. Mera's on it!");
+        await screen.findByTestId('onboarding-sources-intro', undefined, { timeout: 4000 });
+    });
+
+    it('the first follow shows its line', async () => {
+        await setSetting('onboarding_step', 'follow');
+        await open();
+        await screen.findByTestId('onboarding-step-follow');
+        await act(async () => {
+            await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
+        });
+        expect((await screen.findByTestId('onboarding-moment')).props.children).toBe('Amazing, you\'re following your first story!');
     });
 });
 
