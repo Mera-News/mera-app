@@ -177,9 +177,11 @@ describe('notifications', () => {
     expect(screen.getByLabelText('08:00, editing')).toBeTruthy();
     expect(screen.getByText('Remove 08:00')).toBeTruthy();
     expect(screen.queryByTestId('onboarding-hour-remove-8')).toBeNull();
-    // Add again at the same hour adds nothing.
+    // Add again while 08:00 is taken adds the next free hour and selects it: no need to let go first.
     await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    expect(chips()).toHaveLength(1);
+    expect(chips()).toHaveLength(2);
+    expect(screen.getByLabelText('09:00, editing')).toBeTruthy();
+    expect(screen.getByLabelText('08:00, edit')).toBeTruthy();
     expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
   });
 
@@ -196,19 +198,14 @@ describe('notifications', () => {
   it('a chip tap selects it and Remove deletes the selected chip', async () => {
     await open();
     await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
+    // The wheel moves the selected chip to 09:00; Add then takes the next free hour, 10:00.
     await turn('increment');
     await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    expect(chips()).toHaveLength(1);
-    // The selected chip is edited by the wheel; a tap on it lets go, so the next Add makes a second chip.
-    await fireEvent.press(screen.getByTestId('onboarding-hour-9'));
-    expect(screen.queryByText(/^Remove/)).toBeNull();
-    await turn('decrement');
-    await turn('decrement');
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
     expect(chips()).toHaveLength(2);
+    expect(screen.getByLabelText('10:00, editing')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('onboarding-hour-9'));
     expect(screen.getByLabelText('09:00, editing')).toBeTruthy();
-    expect(screen.getByLabelText('07:00, edit')).toBeTruthy();
+    expect(screen.getByLabelText('10:00, edit')).toBeTruthy();
     await fireEvent.press(screen.getByText('Remove 09:00'));
     expect(chips()).toHaveLength(1);
     expect(screen.queryByText(/^Remove/)).toBeNull();

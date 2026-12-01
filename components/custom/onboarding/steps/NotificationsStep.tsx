@@ -72,10 +72,14 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
     setSelected(h);
   };
 
-  // "Add" puts the wheel's hour in the row (once) and selects it; no permission is asked here.
+  // "Add" puts the wheel's hour in the row, or the next free hour after it when that one is taken, and
+  // selects it, so a reader never has to let go of a chip first. No permission is asked here.
   const add = () => {
-    if (!hours.includes(wheelHour)) change([...hours, wheelHour]);
-    setSelected(wheelHour);
+    const free = Array.from({ length: 24 }, (_, i) => (wheelHour + i) % 24).find((h) => !hours.includes(h));
+    if (free === undefined) return;
+    change([...hours, free]);
+    setSelected(free);
+    setWheelHour(free);
   };
 
   const remove = () => {
