@@ -1,7 +1,8 @@
 // Meet Mera, Country and Notifications at their seam: the real steps, the country writer and the OS
 // permission faked at the screen's seam (flow/deps and the notification settings hook).
 import React from 'react';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Keyboard } from 'react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import {
@@ -83,7 +84,21 @@ describe('country', () => {
     await fireEvent(screen.getByTestId('onboarding-country-field-input'), 'focus');
     await fireEvent.press(screen.getByTestId('onboarding-country-NL'));
     expect(mockSaveCountry).toHaveBeenCalledWith('NL');
-    expect(screen.getByText('I live in the Netherlands')).toBeTruthy();
+    // The pick moves on by itself; no arrow press.
+    expect(stepProps.onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it('a focused blank offers Hide keyboard, which dismisses it and goes away with the keyboard', async () => {
+    const dismiss = jest.spyOn(Keyboard, 'dismiss').mockImplementation(() => undefined);
+    await wrap(<CountryStep {...stepProps} counts={counts} />);
+    const input = screen.getByTestId('onboarding-country-field-input');
+    expect(screen.queryByLabelText('Hide keyboard')).toBeNull();
+    await fireEvent(input, 'focus');
+    await fireEvent.press(screen.getByLabelText('Hide keyboard'));
+    expect(dismiss).toHaveBeenCalled();
+    await fireEvent(input, 'blur');
+    expect(screen.queryByLabelText('Hide keyboard')).toBeNull();
+    dismiss.mockRestore();
   });
 
   it('puts the phone’s region first among matches', async () => {
@@ -103,6 +118,7 @@ describe('country', () => {
     await fireEvent.press(await screen.findByTestId('onboarding-country-NL'));
     await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't save your country. Try again.", ''));
     expect(screen.getByTestId('onboarding-country')).toBeTruthy();
+    expect(stepProps.onDone).not.toHaveBeenCalled();
     error.mockRestore();
   });
 
@@ -128,35 +144,36 @@ describe('notifications', () => {
     return onFinish;
   };
 
-  it('starts with 08:00 and 18:00; a chip opens one hour wheel that moves it; Back closes the wheel', async () => {
+  it('opens on the hour wheel with no chip chosen; Add makes the wheel hour a chip, several times, with no permission asked', async () => {
     await open();
-    expect(screen.getByText('08:00')).toBeTruthy();
-    expect(screen.getByText('18:00')).toBeTruthy();
-
-    await fireEvent.press(screen.getByTestId('onboarding-hour-8'));
-    const wheel = screen.getByTestId('onboarding-hour-wheel');
-    expect(wheel.props.accessibilityRole).toBe('adjustable');
-    await fireEvent(wheel, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
-    await screen.findByTestId('onboarding-hour-9');
+    expect(screen.getByTestId('onboarding-hour-wheel')).toBeTruthy();
     expect(screen.queryByTestId('onboarding-hour-8')).toBeNull();
-
-    await act(async () => void registry.closeTop());
-    expect(screen.queryByTestId('onboarding-hour-wheel')).toBeNull();
-  });
-
-  it('"+ Add" adds an hour and "Remove" takes one away', async () => {
-    await open();
+    const wheel = screen.getByTestId('onboarding-hour-wheel');
+    await fireEvent(wheel, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    expect(screen.getByTestId('onboarding-hour-12')).toBeTruthy();
-    await fireEvent.press(screen.getByLabelText('Remove 18:00'));
-    expect(screen.queryByTestId('onboarding-hour-18')).toBeNull();
+    const first = screen.getAllByTestId(/^onboarding-hour-\d+$/);
+    expect(first).toHaveLength(1);
+    await fireEvent(screen.getByTestId('onboarding-hour-wheel'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
+    expect(screen.getAllByTestId(/^onboarding-hour-\d+$/)).toHaveLength(2);
+    expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
   });
 
-  it('Turn on asks the OS, and whatever it answers finishes with the hours', async () => {
+  it('Finish with hours asks the OS once and finishes with them', async () => {
     const onFinish = await open();
-    await fireEvent.press(screen.getByTestId('onboarding-turn-on'));
-    await waitFor(() => expect(onFinish).toHaveBeenCalledWith([8, 18]));
-    expect(mockSettings.handleEnableNotifications).toHaveBeenCalled();
+    await fireEvent(screen.getByTestId('onboarding-hour-wheel'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
+    const hour = Number(screen.getAllByTestId(/^onboarding-hour-\d+$/)[0].props.testID.split('-').pop());
+    await fireEvent.press(screen.getByText('Finish'));
+    await waitFor(() => expect(onFinish).toHaveBeenCalledWith([hour]));
+    expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
+  });
+
+  it('Finish with no hours finishes with none and asks nothing', async () => {
+    const onFinish = await open();
+    await fireEvent.press(screen.getByText('Finish'));
+    await waitFor(() => expect(onFinish).toHaveBeenCalledWith([]));
+    expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
   });
 
   it('an already refused permission shows Open Settings and lets the reader continue', async () => {
@@ -166,6 +183,6 @@ describe('notifications', () => {
     await fireEvent.press(screen.getByTestId('onboarding-open-settings'));
     expect(mockSettings.openDeviceSettings).toHaveBeenCalled();
     await fireEvent.press(screen.getByTestId('onboarding-notify-continue'));
-    expect(onFinish).toHaveBeenCalledWith([8, 18]);
+    expect(onFinish).toHaveBeenCalledWith([]);
   });
 });

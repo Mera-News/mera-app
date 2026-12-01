@@ -54,8 +54,9 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
 
     await openDisclaimer();
 
-    // Only the eyebrow and the line at first; the notice, links and I agree fade in after 2.5 s.
+    // Only the line at first (no eyebrow); the terms, links and I agree fade in after 2.5 s.
     expect(screen.getByText("Your profile and your chats stay on your phone. Mera Labs can't see them.")).toBeTruthy();
+    expect(screen.queryByText('DISCLAIMER')).toBeNull();
     expect(screen.queryByTestId('consent-accept')).toBeNull();
 
     await fireEvent.press(await showDisclaimerLinks());
@@ -65,7 +66,7 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     });
     expect(posts).toHaveLength(1);
     expect(screen.getByTestId('auth-disclaimer-privacy')).toBeTruthy();
-    expect(screen.getByTestId('auth-consent-device-notice')).toBeTruthy();
+    expect(screen.queryByTestId('auth-consent-device-notice')).toBeNull();
     expect(router.replace).toHaveBeenCalledWith('/logged-in');
 });
 

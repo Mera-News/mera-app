@@ -5,10 +5,13 @@
 // The blank is an underline (accent while focused) with a blinking accent caret while it waits;
 // once focused the native caret takes over in the same colour. Screen readers get ONE labelled
 // field: the sentence with the field's name in the blank's place.
+import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect } from 'react';
-import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -58,6 +61,7 @@ export default function BlankSentence({
     onBlur,
     ...inputProps
 }: BlankSentenceProps) {
+    const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
     const [focused, setFocused] = React.useState(false);
@@ -107,6 +111,17 @@ export default function BlankSentence({
                         {...inputProps}
                     />
                 </View>
+                {focused ? (
+                    <Pressable
+                        onPress={Keyboard.dismiss}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('onboarding.v2.top.hideKeyboard')}
+                        style={styles.hide}
+                        testID={testID ? `${testID}-hide-keyboard` : undefined}
+                    >
+                        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="keyboard-hide" size={24} color={colors.ink2} />
+                    </Pressable>
+                ) : null}
                 {submit ? (
                     <RoundButton
                         onPress={submit.onPress}
@@ -158,5 +173,6 @@ const styles = StyleSheet.create({
     line: { alignItems: 'flex-end', gap: 12 },
     blank: { flex: 1, alignItems: 'center', borderBottomWidth: 2, gap: 6, flexWrap: 'wrap' },
     input: { flex: 1, minWidth: 80, fontSize: FONT, lineHeight: LINE, fontWeight: '600', paddingVertical: 2, paddingHorizontal: 0 },
+    hide: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     caret: { width: 2, height: FONT },
 });

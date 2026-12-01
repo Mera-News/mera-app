@@ -1,6 +1,7 @@
-// Step 5, notifications (boards 17, 17b): "Remind me to catch up on my news at" with the hours as
-// chips. A tap on a chip opens one hour wheel under it (whole hours only, decision 3). "Turn on
-// notifications" asks the OS; ANY answer finishes onboarding (decision 13). A permission the phone
+// Step 5, notifications (boards 17, 17b): "Remind me to catch up on my news at" with one hour wheel
+// open and no hour chosen (whole hours only, decision 3). "Add" turns the wheel's hour into a chip,
+// as often as the reader likes, with no permission asked. "Finish" asks the OS once when there is
+// at least one hour, and ANY answer finishes onboarding (decision 13); with none it just finishes. A permission the phone
 // already refused shows Open Settings and lets the reader carry on. Times show in the phone's 12 or
 // 24 hour setting and the language's digits. Mera never guesses times from use.
 import React, { useEffect, useRef, useState } from 'react';
@@ -15,13 +16,12 @@ import { formatClockTime } from '@/lib/subscription/clock-time';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 
-import { useCloseOnBack } from '../flow/back';
 import { useOnboardingDirection } from '../flow/direction';
 import type { NotificationsStepProps } from '../flow/step-props';
 import HourChips from '../parts/HourChips';
 import HourWheel from '../parts/HourWheel';
 
-const DEFAULT_HOURS = [8, 18];
+const WHEEL_START = 8;
 
 const sorted = (hours: readonly number[]) => [...hours].sort((a, b) => a - b);
 
@@ -31,15 +31,15 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
   const dir = useOnboardingDirection();
   const language = useAppLanguage();
   const toast = useToast();
-  const [hours, setHours] = useState<number[]>(DEFAULT_HOURS);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [hours, setHours] = useState<number[]>([]);
+  const [wheelHour, setWheelHour] = useState(WHEEL_START);
   const edited = useRef(false);
   const settings = useNotificationSettings({ isOnboarding: true, initialHours: [], toast });
 
   const format = (h: number) =>
     formatClockTime(new Date(2000, 0, 1, h).getTime(), language) ?? `${h}:00`;
 
-  // A stored window replaces the defaults, never what the reader has already changed.
+  // A stored window replaces the empty start, never what the reader has already changed.
   useEffect(() => {
     let cancelled = false;
     void (async () => {
@@ -49,7 +49,7 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
         if (!cancelled && !edited.current && window?.length)
           setHours(sorted(convertUTCHoursToLocal(window)));
       } catch {
-        // The defaults stand.
+        // The empty start stands.
       }
     })();
     return () => {
@@ -57,31 +57,20 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
     };
   }, [userId]);
 
-  useCloseOnBack(selected !== null, () => setSelected(null));
-
   const change = (next: number[]) => {
     edited.current = true;
     setHours(sorted(next));
   };
 
+  // "Add" turns the wheel's hour into a chip; no permission is asked here.
   const add = () => {
-    const free = [
-      12, 9, 15, 20, 7, 10, 11, 13, 14, 16, 17, 19, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6,
-    ].find((h) => !hours.includes(h));
-    if (free === undefined) return;
-    change([...hours, free]);
-    setSelected(free);
+    if (!hours.includes(wheelHour)) change([...hours, wheelHour]);
   };
 
-  const move = (to: number) => {
-    if (selected === null || to === selected || hours.includes(to)) return;
-    change(hours.map((h) => (h === selected ? to : h)));
-    setSelected(to);
-  };
-
-  const turnOn = async () => {
-    // Any OS answer finishes; the hook has already told the reader if it failed.
-    await settings.handleEnableNotifications();
+  const finish = async () => {
+    // Permission is asked once, on Finish, and only when there are times to remind at. Any OS
+    // answer finishes; the hook has already told the reader if it failed.
+    if (hours.length > 0) await settings.handleEnableNotifications();
     onFinish(sorted(hours));
   };
 
@@ -126,24 +115,19 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
       </Text>
       <HourChips
         hours={hours}
-        selected={selected}
+        selected={hours.includes(wheelHour) ? wheelHour : null}
         format={format}
-        onSelect={(h) => setSelected(h === selected ? null : h)}
-        onRemove={(h) => {
-          change(hours.filter((x) => x !== h));
-          if (selected === h) setSelected(null);
-        }}
+        onSelect={setWheelHour}
+        onRemove={(h) => change(hours.filter((x) => x !== h))}
         onAdd={add}
       />
-      {selected !== null ? (
-        <HourWheel
-          hour={selected}
-          onChange={move}
-          format={format}
-          label={t('onboarding.v2.notify.hour')}
-          testID="onboarding-hour-wheel"
-        />
-      ) : null}
+      <HourWheel
+        hour={wheelHour}
+        onChange={setWheelHour}
+        format={format}
+        label={t('onboarding.v2.notify.hour')}
+        testID="onboarding-hour-wheel"
+      />
       {settings.osRefused ? (
         <View style={styles.denied}>
           <Text style={[styles.faint, { color: colors.ink2 }, dir.text]}>
@@ -165,9 +149,9 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
         </View>
       ) : (
         button(
-          t('onboarding.v2.notify.turnOn'),
-          () => void turnOn(),
-          hours.length > 0 && !settings.isEnabling,
+          t('onboarding.v2.notify.finish'),
+          () => void finish(),
+          !settings.isEnabling,
           'onboarding-turn-on',
         )
       )}

@@ -1,7 +1,7 @@
 // Step 1, country (boards 07 to 09): "I live in ___". The autocomplete runs over the country names
 // in the app language (and English), offline, with flags and the phone's region first. A tap closes
-// the keyboard and saves the country, and the sentence reads
-// "I live in the Netherlands" with the round arrow. Saves the country only, never a fact. No helper
+// the keyboard, saves the country and moves on to the next step by itself. Coming back, the sentence
+// reads "I live in the Netherlands" with the round arrow. Saves the country only, never a fact. No helper
 // line: the sentence says what to do (owner).
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
@@ -67,6 +67,7 @@ export default function CountryStep({ counts, onDone }: StepProps) {
     setEditing(false);
     try {
       await saveOnboardingCountry(hit.alpha2);
+      onDone();
     } catch (error) {
       logger.warn('[onboarding] country not saved', { error: String(error) });
       setPicked(before);
