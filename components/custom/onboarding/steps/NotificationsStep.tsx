@@ -141,7 +141,7 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
             false,
           )}
           {button(
-            t('onboarding.v2.notify.continue'),
+            t('onboarding.v2.notify.finish'),
             () => onFinish(sorted(hours)),
             true,
             'onboarding-notify-continue',

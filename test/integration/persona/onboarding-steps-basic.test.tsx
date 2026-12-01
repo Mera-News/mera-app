@@ -176,10 +176,11 @@ describe('notifications', () => {
     expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
   });
 
-  it('an already refused permission shows Open Settings and lets the reader continue', async () => {
+  it('an already refused permission shows Open Settings, and Finish still ends onboarding', async () => {
     mockSettings.osRefused = true;
     const onFinish = await open();
     expect(screen.queryByTestId('onboarding-turn-on')).toBeNull();
+    expect(screen.getByTestId('onboarding-notify-continue').props.accessibilityLabel).toBe('Finish');
     await fireEvent.press(screen.getByTestId('onboarding-open-settings'));
     expect(mockSettings.openDeviceSettings).toHaveBeenCalled();
     await fireEvent.press(screen.getByTestId('onboarding-notify-continue'));
