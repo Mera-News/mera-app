@@ -1,8 +1,9 @@
 import { getCountryName } from '@/lib/algorithms/country-utils';
 import countries from 'i18n-iso-countries';
 
-// Static requires so Metro bundles them; each file registers on first use only.
-// zh-TW: the library has no Traditional list, so zh-hant-countries.json was generated once from Node's ICU
+// Static requires so Metro bundles them; each file registers on first use only. Keyed by the APP language
+// code (useAppLanguage: 'pt', 'zh-Hans', 'zh-Hant'), not the dictionary file name ('pt-BR', 'zh-CN', 'zh-TW').
+// zh-Hant: the library has no Traditional list, so zh-hant-countries.json was generated once from Node's ICU
 // (Intl.DisplayNames 'zh-Hant-TW', the library's alpha-2 codes). Regenerate it the same way if codes change.
 const LOCALE_FILES: Readonly<Record<string, { file: string; load: () => unknown }>> = {
     ar: { file: 'ar', load: () => require('i18n-iso-countries/langs/ar.json') },
@@ -16,14 +17,14 @@ const LOCALE_FILES: Readonly<Record<string, { file: string; load: () => unknown 
     ko: { file: 'ko', load: () => require('i18n-iso-countries/langs/ko.json') },
     nl: { file: 'nl', load: () => require('i18n-iso-countries/langs/nl.json') },
     pl: { file: 'pl', load: () => require('i18n-iso-countries/langs/pl.json') },
-    'pt-BR': { file: 'pt', load: () => require('i18n-iso-countries/langs/pt.json') },
+    pt: { file: 'pt', load: () => require('i18n-iso-countries/langs/pt.json') },
     ru: { file: 'ru', load: () => require('i18n-iso-countries/langs/ru.json') },
     th: { file: 'th', load: () => require('i18n-iso-countries/langs/th.json') },
     tr: { file: 'tr', load: () => require('i18n-iso-countries/langs/tr.json') },
     uk: { file: 'uk', load: () => require('i18n-iso-countries/langs/uk.json') },
     vi: { file: 'vi', load: () => require('i18n-iso-countries/langs/vi.json') },
-    'zh-CN': { file: 'zh', load: () => require('i18n-iso-countries/langs/zh.json') },
-    'zh-TW': { file: 'zh-hant', load: () => require('./zh-hant-countries.json') },
+    'zh-Hans': { file: 'zh', load: () => require('i18n-iso-countries/langs/zh.json') },
+    'zh-Hant': { file: 'zh-hant', load: () => require('./zh-hant-countries.json') },
 };
 
 const registered = new Set<string>();
@@ -83,7 +84,7 @@ function namesInEveryLanguage(): ReadonlyMap<string, readonly string[]> {
  * query, or whose name in any other language starts with it. Start-of-name
  * matches in the reader's languages lead, then other languages, then the rest.
  */
-export function searchSourceCountries(query: string, appLanguage: string): SourceCountryHit[] {
+export function searchSourceCountries(query: string, appLanguage: string, limit = MAX_HITS): SourceCountryHit[] {
     const q = query.trim().toLowerCase();
     if (!q) return [];
     const lang = libLanguage(appLanguage);
@@ -105,5 +106,5 @@ export function searchSourceCountries(query: string, appLanguage: string): Sourc
         found.push({ hit: { alpha2, alpha3, name }, rank });
     }
     found.sort((a, b) => a.rank - b.rank || a.hit.name.localeCompare(b.hit.name));
-    return found.slice(0, MAX_HITS).map((f) => f.hit);
+    return found.slice(0, limit).map((f) => f.hit);
 }

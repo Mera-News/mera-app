@@ -22,7 +22,7 @@ import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
 import WorldTopicPill from './WorldTopicPill';
-import { allCountryOptions, commitWorldDraft, searchCountryOptions } from './world-arrange';
+import { commitWorldDraft, searchCountryOptions } from './world-arrange';
 
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
 
@@ -51,7 +51,8 @@ export function WorldPages() {
     const { pages, loaded } = useWorldPages();
     const listEndClearance = useListEndClearance();
     const online = useIsOnline();
-    const language = baseLang(useAppLanguageStore((s) => s.appLanguage)) ?? 'en';
+    const appLanguage = useAppLanguageStore((s) => s.appLanguage);
+    const language = baseLang(appLanguage) ?? 'en';
 
     // Topic filter. The pick is tab-session state only: never stored, never in a URL, never logged.
     const [pick, setPick] = useState<string | null>(null);
@@ -99,7 +100,7 @@ export function WorldPages() {
                     removeCountry: removeWorldCountry,
                     saveOrder: setWorldPageOrder,
                 }),
-            search: (query) => searchCountryOptions(allCountryOptions(), query),
+            search: (query) => searchCountryOptions(query, appLanguage),
             footnoteFor: (id) => {
                 const page = byId.get(id);
                 return page?.origin === 'place'
@@ -108,7 +109,7 @@ export function WorldPages() {
             },
             removable: (id) => id !== 'world',
         };
-    }, [pages, t]);
+    }, [pages, t, appLanguage]);
 
     const openSearch = useCallback(() => router.push('/logged-in/search'), []);
 

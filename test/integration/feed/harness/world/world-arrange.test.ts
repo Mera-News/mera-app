@@ -18,7 +18,7 @@ describe('allCountryOptions', () => {
         const all = allCountryOptions();
         expect(all.length).toBeGreaterThan(200);
         expect(all.map((o) => o.alpha2)).toEqual(expect.arrayContaining(['FR', 'DE', 'NL', 'GB']));
-        expect(searchCountryOptions(all, 'Ger').map((o) => o.alpha2)).toContain('DE');
+        expect(searchCountryOptions('Ger', 'en').map((o) => o.alpha2)).toContain('DE');
     });
 });
 
@@ -26,27 +26,35 @@ describe('searchCountryOptions', () => {
     const all = toCountryOptions(['FRA', 'PYF', 'SPM', 'DEU', 'AFG', 'ZAF']);
 
     it('puts names starting with the query first, then names containing it', () => {
-        const names = searchCountryOptions(all, 'Fr').map((o) => o.name);
-        expect(names).toEqual(['France', 'French Polynesia', 'South Africa']);
+        const names = searchCountryOptions('Fr', 'en').map((o) => o.name);
+        expect(names[0]).toBe('France');
+        expect(names.indexOf('French Polynesia')).toBeLessThan(names.indexOf('South Africa'));
     });
 
     it('offers nothing for an empty query', () => {
-        expect(searchCountryOptions(all, '  ')).toEqual([]);
+        expect(searchCountryOptions('  ', 'en')).toEqual([]);
     });
 
     it('finds a country removed in this draft again, and re-adding it cancels the removal', () => {
         let draft = initialArrange(['world', 'country:DE', 'country:FR']);
         draft = removePage(draft, 'country:DE');
-        const offered = filterAddable(searchCountryOptions(all, 'Ger'), draft);
-        expect(offered.map((o) => o.alpha2)).toEqual(['DE']);
+        const offered = filterAddable(searchCountryOptions('Ger', 'en'), draft);
+        expect(offered[0].alpha2).toBe('DE');
         draft = addCountry(draft, offered[0]);
         expect(toDraft(draft)).toEqual({ order: ['world', 'country:FR', 'country:DE'], removed: [], added: [] });
     });
 
     it('never offers a country still in the draft', () => {
         const draft = initialArrange(['world', 'country:FR']);
-        expect(filterAddable(searchCountryOptions(all, 'fr'), draft).map((o) => o.alpha2)).toEqual(['PF', 'ZA']);
+        const offered = filterAddable(searchCountryOptions('fr', 'en'), draft).map((o) => o.alpha2);
+        expect(offered).not.toContain('FR');
+        expect(offered).toContain('PF');
     });
+});
+
+it('searches and names countries in the app language (pt)', () => {
+    const hits = searchCountryOptions('Alemanha', 'pt');
+    expect(hits[0]).toEqual({ alpha2: 'DE', name: 'Alemanha' });
 });
 
 describe('commitWorldDraft', () => {

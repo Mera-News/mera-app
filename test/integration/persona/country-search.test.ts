@@ -54,9 +54,14 @@ describe('searchSourceCountries', () => {
         expect(searchSourceCountries('  ', 'en')).toEqual([]);
     });
 
-    it('names countries in Traditional Chinese for zh-TW, and finds them typed in it', () => {
-        expect(localizedCountryName('DEU', 'zh-TW')).toBe('德國');
-        expect(localizedCountryName('DEU', 'zh-CN')).toBe('德国');
+    it('names countries in Traditional Chinese for zh-Hant, and finds them typed in it', () => {
+        expect(localizedCountryName('DEU', 'zh-Hant')).toBe('德國');
+        expect(localizedCountryName('DEU', 'zh-Hans')).toBe('德国');
         expect(searchSourceCountries('荷蘭', 'en').map((h) => h.alpha2)).toContain('NL');
+    });
+
+    it('uses the app language codes: Portuguese is pt', () => {
+        expect(localizedCountryName('DEU', 'pt')).toBe('Alemanha');
+        expect(searchSourceCountries('Alemanha', 'pt')[0]?.alpha2).toBe('DE');
     });
 });

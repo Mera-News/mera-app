@@ -7,6 +7,7 @@ import countries from 'i18n-iso-countries';
 
 import { alpha2OfPage, countryPageId } from '@/components/custom/nav/page-registry';
 import type { ArrangeCountryOption, ArrangeDraft } from '@/components/custom/nav/types';
+import { searchSourceCountries } from '@/components/custom/publication-preferences/country-search';
 import { getCountryName } from '@/lib/algorithms/country-utils';
 
 /**
@@ -43,9 +44,8 @@ export function allCountryOptions(): readonly ArrangeCountryOption[] {
 }
 
 /**
- * Matches for the add field: names containing the query (case-insensitive),
- * those STARTING with it first ("Fra": France, French Polynesia, before
- * "Saint Pierre and Miquelon"), then by name. An empty query offers nothing.
+ * Matches for the add field, in the app language: the shared country search (app-language and
+ * English names anywhere, other languages from the start), names shown in the app language.
  *
  * Every country, saved pages included, and no limit: the overlay drops what
  * is still in its draft (`filterAddable`) and only then cuts the list.
@@ -53,15 +53,8 @@ export function allCountryOptions(): readonly ArrangeCountryOption[] {
  * to find again, and a limit applied first let drafted countries eat the
  * slots.
  */
-export function searchCountryOptions(
-    options: readonly ArrangeCountryOption[],
-    query: string,
-): ArrangeCountryOption[] {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    const hits = options.filter((o) => o.name.toLowerCase().includes(q));
-    const rank = (o: ArrangeCountryOption) => (o.name.toLowerCase().startsWith(q) ? 0 : 1);
-    return hits.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
+export function searchCountryOptions(query: string, appLanguage: string): ArrangeCountryOption[] {
+    return searchSourceCountries(query, appLanguage, Infinity).map((h) => ({ alpha2: h.alpha2, name: h.name }));
 }
 
 export interface WorldEditPorts {

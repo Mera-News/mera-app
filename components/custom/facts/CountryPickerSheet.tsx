@@ -1,4 +1,5 @@
-import { allCountryOptions, searchCountryOptions } from '@/components/custom/world/world-arrange';
+import { searchCountryOptions } from '@/components/custom/world/world-arrange';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
@@ -23,7 +24,8 @@ export function CountryPickerSheet({ visible, title, onPick, onClose }: Props) {
     const [query, setQuery] = useState('');
     // A typed, unpicked search is lost to a reload.
     useRestartHold(visible && query.length > 0, 'draft:fact-place', 'hard');
-    const hits = useMemo(() => searchCountryOptions(allCountryOptions(), query), [query]);
+    const appLanguage = useAppLanguage();
+    const hits = useMemo(() => searchCountryOptions(query, appLanguage), [query, appLanguage]);
     const close = () => {
         setQuery('');
         onClose();
