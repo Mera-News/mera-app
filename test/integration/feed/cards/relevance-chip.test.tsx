@@ -1,5 +1,5 @@
-// The level pill (board .lv): 11pt, weight 700, spaced capitals. High is ink
-// with a crimson dot before it, Medium ink2, Low ink3, and Emergency a crimson
+// The level pill: 11pt, weight 700, spaced capitals. High is ink, Medium ink2,
+// Low ink3, all text only (owner, round 2: no dot), and Emergency a crimson
 // fill with a white label. Crimson is never the label's own colour.
 import { render, screen } from '@testing-library/react-native';
 import React from 'react';
@@ -22,10 +22,10 @@ it('draws every level in the board type: 700, spaced capitals', async () => {
     expect(label()).toMatchObject({ fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' });
 });
 
-it('High is ink text after a crimson dot, on no fill', async () => {
+it('High is ink text alone: no dot, no fill', async () => {
     await render(<RelevanceChip relevance={0.85} />);
     expect(label().color).toBe(c.ink);
-    expect(StyleSheet.flatten(screen.getByTestId('relevance-chip-dot').props.style).backgroundColor).toBe(c.accentMark);
+    expect(screen.queryByTestId('relevance-chip-dot')).toBeNull();
     expect(chip().backgroundColor).toBeUndefined();
 });
 

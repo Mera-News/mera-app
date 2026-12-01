@@ -14,9 +14,9 @@ interface RelevanceChipProps {
 }
 
 /**
- * The level pill (board `.lv`): its WORD ("High", "Med", "Low") in 11pt 700
- * spaced capitals, never colour alone. High is `ink` after a 5pt crimson dot,
- * Medium `ink2`, Low and below `ink3`, all on no fill. Emergency is a crimson
+ * The level pill: its WORD ("High", "Med", "Low") in 11pt 700 spaced capitals,
+ * never colour alone. High is `ink`, Medium `ink2`, Low and below `ink3`, text
+ * only (owner: no dot; the why box's rule carries the level colour). Emergency is a crimson
  * fill with a white label and the `warning` glyph: crimson is a mark, never
  * the label's own colour. Reads the band from `bandOf` (feed-select/ownership.ts),
  * the one band source. The box keeps the old pill's padding, so it holds its
@@ -39,9 +39,6 @@ const RelevanceChip: React.FC<RelevanceChipProps> = ({ relevance }) => {
             accessibilityLabel={relevanceSpokenLabel(t, relevance)}
         >
             <HStack className="items-center" space="xs">
-                {band === 'HIGH' ? (
-                    <View testID="relevance-chip-dot" style={{ width: 5, height: 5, borderRadius: 2.5, backgroundColor: c.accentMark }} />
-                ) : null}
                 {emergency ? <MaterialIcons name="warning" size={11} color={ink} /> : null}
                 {/* `size="2xs"` is 11/16: on the type scale, so it honours Dynamic
                     Type and the text-size control, with room for any script. */}

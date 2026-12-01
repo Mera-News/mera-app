@@ -9,7 +9,8 @@ import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { MOTION } from '@/lib/motion';
-import { useColors } from '@/lib/theme/tokens';
+import { bandOf } from '@/lib/news-harness/feed-select/ownership';
+import { useColors, type ThemeColors } from '@/lib/theme/tokens';
 import { primaryStatement } from '@/lib/stores/fact-rows-selector';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { noteBoxState, type NoteBoxState, type ReasonNotePendingMode } from '@/components/custom/cards/note-pending-mode';
@@ -65,9 +66,18 @@ const NOTE_REVEAL = { ...MOTION.noteReveal, total: 1000 } as const;
 /** Scripts written without spaces: their note fades in whole. */
 const NO_SPACE_SCRIPT = /[฀-໿က-႟ក-៿぀-ヿ㐀-鿿가-힯]/;
 
-/** The note box: a grey `surface` panel with a crimson (mark) left rule, square on the rule side. The
+/** The note box's left rule takes the level's colour (owner): Emergency and
+ *  High the crimson mark, Medium warning amber, Low and below the quiet line
+ *  grey. A mark, never text; the chip's word carries the level. */
+export function noteRuleColor(relevance: number, c: Pick<ThemeColors, 'accentMark' | 'warning' | 'line'>): string {
+    const band = relevance < 0 ? null : bandOf(relevance);
+    if (band === 'EMERGENCY' || band === 'HIGH') return c.accentMark;
+    return band === 'MEDIUM' ? c.warning : c.line;
+}
+
+/** The note box: a grey `surface` panel with the level's left rule, square on the rule side. The
  *  writing state's rule is a quiet hairline. */
-function useNotePanel(writing = false) {
+function useNotePanel(writing = false, relevance = 0) {
     const c = useColors();
     return {
         ink: c.ink,
@@ -75,7 +85,7 @@ function useNotePanel(writing = false) {
         boxStyle: {
             backgroundColor: c.surface,
             borderLeftWidth: 2,
-            borderLeftColor: writing ? c.line : c.accentMark,
+            borderLeftColor: writing ? c.line : noteRuleColor(relevance, c),
             borderTopRightRadius: 10,
             borderBottomRightRadius: 10,
         },
@@ -167,7 +177,7 @@ const FactsNote: React.FC<{
     hideSlot: object | null;
 }> = ({ relevance, topicIds, state, heldLine, testID, hideSlot }) => {
     const { t } = useTranslation();
-    const note = useNotePanel(state === 'writing');
+    const note = useNotePanel(state === 'writing', relevance);
     const line = factsLine(useMatchedFacts(topicIds).map((f) => primaryStatement(f.statement)));
     return (
         <Box testID={testID} className="px-3 pb-3" style={{ ...note.boxStyle, paddingTop: 12 - BADGE_ROW_PADDING }}>
@@ -224,7 +234,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
     const { t, i18n } = useTranslation();
     const lineHeight = useNoteLineHeight();
     const motion = useMotionAllowed();
-    const note = useNotePanel();
+    const note = useNotePanel(false, relevance);
     const pending = !reason ? pendingMode : undefined;
     const skipNotes = useMeraProtocolStore((st) => st.skipNotes);
 

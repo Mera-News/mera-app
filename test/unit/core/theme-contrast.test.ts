@@ -95,7 +95,12 @@ function failures(): string[] {
         for (const fg of ['ink', 'ink2', 'ink3', 'positive', 'warning', 'info', 'infoStrong', 'negative']) {
             for (const bg of ['base', 'surface']) check(`${mode} ${fg} on ${bg}`, c[fg], c[bg], MIN_TEXT);
         }
-        for (const bg of ['base', 'surface']) check(`${mode} accentMark on ${bg}`, c.accentMark, c[bg], MIN_MARK);
+        // Marks: the crimson signal, and the why box's level rules (Emergency and
+        // High accentMark, Medium warning). Low's rule is `line` on purpose, a quiet
+        // rule: the chip's word carries the level, so it is not held to 3:1.
+        for (const mark of ['accentMark', 'warning']) {
+            for (const bg of ['base', 'surface']) check(`${mode} ${mark} mark on ${bg}`, c[mark], c[bg], MIN_MARK);
+        }
         check(`${mode} onAccent on accent`, c.onAccent, c.accent, MIN_TEXT);
         check(`${mode} onAccent on negative`, c.onAccent, c.negative, MIN_TEXT);
         for (const [step, files] of stepsUsedAsText(ramp)) {
