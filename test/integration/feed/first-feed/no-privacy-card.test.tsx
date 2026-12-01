@@ -10,7 +10,6 @@ import { useForYouStore } from '@/lib/stores/for-you-store';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => () => null);
-jest.mock('@/components/custom/nav/PageExplainerSheet', () => ({ __esModule: true, default: () => null }));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
     const { View } = require('react-native');
     return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };

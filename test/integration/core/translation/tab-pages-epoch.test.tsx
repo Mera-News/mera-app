@@ -45,7 +45,6 @@ jest.mock('@/components/custom/nav/PageStrip', () => ({
     HEADER_SIDE_PAD: 0,
     HEADER_TOP_PAD: 0,
 }));
-jest.mock('@/components/custom/nav/PageExplainerSheet', () => () => null);
 jest.mock('@/components/custom/nav/ArrangeOverlay', () => () => null);
 let mockSwipeTo: (i: number) => void = () => {};
 jest.mock('@/components/custom/nav/PagePager', () => ({

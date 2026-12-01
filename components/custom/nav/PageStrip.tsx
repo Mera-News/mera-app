@@ -5,13 +5,12 @@
 //    slots. They centre when they all fit the MEASURED space; when they do
 //    not, the row scrolls sideways and the open tab is scrolled into view.
 //  - `scroll` (World): TWO rows. The top row carries the tab's title, the
-//    title chip (World's time window), then search and the ? at the end; the
+//    title chip (World's time window), then search at the end; the
 //    pages sit below it as COUNTRY CHIPS (board 35-app-world: 15pt on a 1pt
 //    line edge, the open one filled in ink), never text tabs, in one
 //    scrolling row that fades by distance from either screen edge, per chip
 //    on the UI thread (no JS per scroll frame).
-//  - The ? (`onHelp`) is the row's last control on every tab: it opens the
-//    ACTIVE page's explainer. It stays outside the scroller.
+//  - No ? in the header (owner): it crowded the row's controls.
 //  - New content is a 7pt dot, never a count.
 //  - Tabs draw 34pt tall in a 44pt frame (padding given back by the row's
 //    negative margin, never hitSlop: the scroller clips touches).
@@ -35,7 +34,7 @@ import Animated, {
 
 import { CHIP_ROW_INSET, chipOpacity, revealOffset } from './chip-row';
 import { headerSideSlots, SIDE_SLOT } from './header-slots';
-import HelpButton, { RingButton } from './HelpButton';
+import { RingButton } from './HelpButton';
 import { useColors } from '@/lib/theme/tokens';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
 import type { PageId } from './page-registry';
@@ -87,12 +86,8 @@ interface PageStripProps {
   readonly pages: readonly PagePill[];
   readonly activeId: PageId;
   readonly onSelect: (id: PageId) => void;
-  /** World: the search button, before the ? at the top row's end. */
+  /** World: the search button, at the top row's end. */
   readonly onSearch?: () => void;
-  /** The ?: opens the active page's explainer. */
-  readonly onHelp?: () => void;
-  /** The ?'s spoken name ("About Saved"). */
-  readonly helpLabel?: string;
   /** `scroll` only: the top row's title (the tab's name) and the control
    *  right after it (World's time window). */
   readonly title?: string;
@@ -294,8 +289,6 @@ const PageStrip: React.FC<PageStripProps> = ({
   activeId,
   onSelect,
   onSearch,
-  onHelp,
-  helpLabel,
   title,
   titleChip,
   variant = 'scroll',
@@ -351,9 +344,6 @@ const PageStrip: React.FC<PageStripProps> = ({
     />
   ));
 
-  const help =
-    onHelp && helpLabel ? <HelpButton onPress={onHelp} label={helpLabel} testID="page-strip-help" /> : null;
-
   if (!segmented) {
     return (
       <View pointerEvents="box-none" testID="page-strip">
@@ -373,7 +363,6 @@ const PageStrip: React.FC<PageStripProps> = ({
           {titleChip}
           <View style={styles.spacer} />
           {onSearch ? <SearchButton onPress={onSearch} /> : null}
-          {help}
         </View>
         <View style={[styles.pillRow, styles.fullBleed]} pointerEvents="box-none">
           <Animated.ScrollView
@@ -406,7 +395,7 @@ const PageStrip: React.FC<PageStripProps> = ({
 
   // A lone side control is balanced by an empty slot (header-slots.ts), so
   // the tabs centre on the screen on every tab.
-  const slots = headerSideSlots(Boolean(leading), help !== null);
+  const slots = headerSideSlots(Boolean(leading), false);
   return (
     <View style={styles.row} pointerEvents="box-none" testID="page-strip">
       {slots.left ? <View style={styles.sideSlot}>{leading}</View> : null}
@@ -431,7 +420,7 @@ const PageStrip: React.FC<PageStripProps> = ({
           {pills}
         </View>
       </Animated.ScrollView>
-      {slots.right ? <View style={styles.sideSlot}>{help}</View> : null}
+      {slots.right ? <View style={styles.sideSlot} /> : null}
     </View>
   );
 };

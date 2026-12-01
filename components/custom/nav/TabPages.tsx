@@ -1,6 +1,6 @@
 // The tab shell: the page strip header, one collapsing header shared by the
 // tab's pages, the page swipe (PagePager, within this tab only),
-// the one explainer sheet behind the header's ?, and World's Arrange
+// and World's Arrange
 // overlay. Content lanes render it from their page-set
 // component (FeedPages, WorldPages, LibraryPages, YouPages) and draw only
 // their pages.
@@ -46,7 +46,6 @@ import {
   reportSurface,
 } from './current-surface';
 import { consumePendingPage, usePendingPageRequest } from './navigate-to-page';
-import PageExplainerSheet from './PageExplainerSheet';
 import PagePager from './PagePager';
 import { createPageActiveSource, PageActiveContext } from './page-active';
 import { survivingPage } from './tab-swipe';
@@ -90,11 +89,6 @@ const TabPages: React.FC<TabPagesProps> = ({
     setArrangeLift(lift);
     setArranging(true);
   }, []);
-  // The ? in the header: ONE sheet per tab (not one per warm panel), showing
-  // the ACTIVE page's explainer, closed whenever the tab loses focus (a sheet
-  // survives a tab switch).
-  const [explaining, setExplaining] = useState(false);
-  const openExplainer = useCallback(() => setExplaining(true), []);
 
   const select = useCallback(
     (id: PageId) => {
@@ -177,9 +171,6 @@ const TabPages: React.FC<TabPagesProps> = ({
     () => ({ ...header, scrollHandler: idleScroll }),
     [header, idleScroll],
   );
-  useEffect(() => {
-    if (!focused) setExplaining(false);
-  }, [focused]);
   const keep = useMemo(
     () => ids.map((id, i) => (pageMeta(id).keepMounted ? i : -1)).filter((i) => i >= 0),
     [ids],
@@ -278,8 +269,6 @@ const TabPages: React.FC<TabPagesProps> = ({
   );
 
   const tabLabel = t(TAB_LABEL_KEYS[tab]);
-  const activeLabel = pages.find((p) => p.id === activeId)?.label ?? tabLabel;
-  const hasExplainer = activeId !== null && pageMeta(activeId).explainer !== null;
 
   if (!activeId) return <View style={styles.fill} testID={testID} />;
 
@@ -338,8 +327,6 @@ const TabPages: React.FC<TabPagesProps> = ({
             variant={tab === 'world' ? 'scroll' : 'segmented'}
             leading={leading}
             onSearch={onSearch}
-            onHelp={hasExplainer ? openExplainer : undefined}
-            helpLabel={t('nav.explainerA11y', { page: activeLabel })}
             title={title}
             titleChip={renderTitleChip?.(activeId)}
             // Only World arranges, by a long press on a page name.
@@ -354,12 +341,6 @@ const TabPages: React.FC<TabPagesProps> = ({
           </View>
         ) : null}
       </Animated.View>
-
-      <PageExplainerSheet
-        explainer={pageMeta(activeId).explainer}
-        open={explaining}
-        onClose={() => setExplaining(false)}
-      />
 
       {arranging && arrange ? (
         <ArrangeOverlay
