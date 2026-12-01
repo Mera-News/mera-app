@@ -21,6 +21,9 @@ import { recordHeroLoad } from '@/lib/images/image-resolution-stats';
 import { useTranslation } from 'react-i18next';
 import SimilarArticlesRow from '@/components/custom/cards/SimilarArticlesRow';
 
+/** Space between the hairline above a Feed row and its hero image. */
+const HERO_TOP_GAP = 12;
+
 /**
  * ArticleCardBase — the full-size feed card CHROME, extracted verbatim from
  * `ArticleSuggestionContainer`'s `isCard` branch. Purely presentational and
@@ -210,6 +213,8 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
                 ? `relative w-full ${HERO_IMAGE_CLASS} overflow-hidden rounded-t-2xl`
                 : `relative w-full ${HERO_IMAGE_CLASS} overflow-hidden rounded-t-lg`
             }
+            // Feed rows sit on hairlines: a gap above the image keeps the line over it visible (owner).
+            style={flat ? { marginTop: HERO_TOP_GAP } : undefined}
           >
             <Image
               source={{ uri: heroImage.uri! }}
