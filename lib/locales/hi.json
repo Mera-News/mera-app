@@ -368,13 +368,7 @@
       "top": {
         "back": "वापस",
         "step": "चरण {{current}} में से {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{total}} में से {{count}} जोड़े गए",
-        "next": "आगे",
         "skip": "छोड़ें",
-        "nextLocked": "जारी रखने के लिए {{left}} और जोड़ें",
-        "lockedFollow": "कृपया कुछ स्टोरीज़ फ़ॉलो करें",
-        "lockedFacts": "कृपया कुछ तथ्य जोड़ें",
         "hideKeyboard": "कीबोर्ड बंद करें",
         "continue": "Continue"
       },
@@ -397,26 +391,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "{{country}} में, {blank} में मेरा निवास है",
-        "placeField": "आप कहाँ रहते हैं",
-        "allOf": "पूरा {{city}}",
         "suggestedByMera": "मेरा सुझाव",
-        "placeOffline": "जगह खोजने के लिए इंटरनेट कनेक्शन चाहिए। आप जो टाइप करते हैं, वह वैसे ही रखा जाएगा जैसे आपने लिखा।",
-        "whichPlace": "आप किस जगह की बात कर रहे हैं?",
-        "whichFact": "इनमें से कौन सा आप पर सबसे सटीक बैठता है?",
-        "youWrote": "आपने लिखा: \"{{text}}\"",
-        "keep": "\"{{text}}\" को वैसे ही रखें जैसा मैंने लिखा",
-        "topicsLabel": "इन विषयों से जुड़ी खबरों पर मेरी नज़र रहेगी",
-        "addOwn": "अपना जोड़ें",
-        "addOwnField": "आपका अपना विषय",
-        "suggestMore": "और सुझाव दें",
-        "suggestFailed": "और सुझाव नहीं दिए जा सके। कृपया फिर से कोशिश करें।",
-        "removeTopic": "{{topic}} हटाएँ",
         "sentence": "मैं {blank}",
         "field": "आपके बारे में एक तथ्य",
-        "add": "यह तथ्य जोड़ें",
         "saveFailed": "यह तथ्य सेव नहीं हो सका। कृपया फिर से कोशिश करें।",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -452,10 +430,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "{{country}} की प्रमुख खबरें",
-        "follow": "फ़ॉलो की गई स्टोरीज़ की खबरें",
         "followEmpty": "अभी कुछ नहीं है। मेरा ध्यान इस स्टोरी पर बना रहेगा।",
-        "fact": "आपके तथ्य \"{{fact}}\" से जुड़ी खबरें",
-        "sources": "आपके स्रोतों से आपके लिए खबरें",
         "empty": "मेरी खोज जारी रहेगी।",
         "offline": "जब आप फिर से ऑनलाइन होंगे, तब खबरें दिखेंगी।",
         "error": "खबरें लोड नहीं हो सकीं।",
@@ -463,11 +438,7 @@
         "reading": "मेरा पढ़ रही है",
         "writing": "मेरा लिख रही है",
         "stillReading": "मेरा अभी भी पढ़ रही है। इसके कारण फीड में दिखाए जाएँगे।",
-        "newGroup": "नई खबरें: {{heading}}",
         "readLater": "ऐप में आने के बाद आप इन लेखों को पढ़ सकते हैं।",
-        "stopFollowing": "{{story}} को फ़ॉलो करना बंद करें",
-        "removeSource": "{{source}} हटाएँ",
-        "factHeading": "आपके तथ्य से जुड़ी खबरें",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -475,22 +446,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "जारी रखें"
       },
-      "hints": {
-        "follow1": "फ़ॉर्मूला 1",
-        "follow2": "चैंपियंस लीग",
-        "follow3": "घरों का बाज़ार",
-        "follow4": "इलेक्ट्रिक कारें",
-        "follow5": "अंतरिक्ष अन्वेषण",
-        "fact1": "हेल्थकेयर क्षेत्र से हूँ",
-        "fact2": "साइकिल सवार हूँ",
-        "fact3": "दो बच्चों का अभिभावक हूँ",
-        "fact4": "किरायेदार हूँ",
-        "fact5": "अक्सर व्यावसायिक यात्री हूँ"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "वाह, आपने अपना पहला तथ्य जोड़ दिया है!",
-        "third": "ये 3 हो गए। मेरा इस पर काम कर रही है!",
         "country": "Nice, मेरा knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -499,15 +457,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "जारी रखें"
       },
-      "newsLives": {
-        "line": "ये सारी खबरें आपको अपनी फीड में मिलेंगी। मेरा लगातार पढ़ती रहती है, और जो खबर आपके लिए मायने रखती है, उसे होते ही जोड़ देती है।",
-        "continue": "जारी रखें"
-      },
-      "world": {
-        "line": "Tap Continue to tell मेरा where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

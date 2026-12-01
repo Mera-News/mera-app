@@ -370,13 +370,7 @@
       "top": {
         "back": "Atrás",
         "step": "Paso {{current}} de {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} de {{total}} añadidos",
-        "next": "Siguiente",
         "skip": "Omitir",
-        "nextLocked": "Añade {{left}} más para continuar",
-        "lockedFollow": "Sigue algunas historias, por favor",
-        "lockedFacts": "Añade algunos datos, por favor",
         "hideKeyboard": "Ocultar teclado",
         "continue": "Continue"
       },
@@ -399,26 +393,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "En {{country}}, vivo en {blank}",
-        "placeField": "Dónde vives",
-        "allOf": "Toda la ciudad de {{city}}",
         "suggestedByMera": "Sugerido por Mera",
-        "placeOffline": "La búsqueda de lugares necesita conexión. Lo que escribes se guarda tal como lo escribiste.",
-        "whichPlace": "¿A cuál te refieres?",
-        "whichFact": "¿Cuál te describe mejor?",
-        "youWrote": "Escribiste «{{text}}»",
-        "keep": "Mantener «{{text}}» tal como lo escribí",
-        "topicsLabel": "Mera vigilará noticias sobre",
-        "addOwn": "Añadir el tuyo",
-        "addOwnField": "Tu propio tema",
-        "suggestMore": "Sugerir más",
-        "suggestFailed": "No pudimos sugerir más. Inténtalo de nuevo.",
-        "removeTopic": "Quitar {{topic}}",
         "sentence": "Yo {blank}",
         "field": "Un dato sobre ti",
-        "add": "Añadir este dato",
         "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -454,10 +432,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "Titulares principales de {{country}}",
-        "follow": "Titulares de las historias que sigues",
         "followEmpty": "Todavía no hay nada. Mera sigue vigilando esta historia para ti.",
-        "fact": "Titulares para tu dato «{{fact}}»",
-        "sources": "Titulares para ti de tus fuentes",
         "empty": "Mera seguirá buscando.",
         "offline": "Las noticias aparecerán cuando vuelvas a estar en línea.",
         "error": "No pudimos cargar las noticias.",
@@ -465,11 +440,7 @@
         "reading": "Mera está leyendo",
         "writing": "Mera está escribiendo",
         "stillReading": "Mera todavía está leyendo. Los motivos aparecerán en tu Noticias.",
-        "newGroup": "Nuevos titulares: {{heading}}",
         "readLater": "Puedes leer estos artículos una vez que estés en la app.",
-        "stopFollowing": "Dejar de seguir {{story}}",
-        "removeSource": "Quitar {{source}}",
-        "factHeading": "Titulares para tu dato",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -477,22 +448,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Continuar"
       },
-      "hints": {
-        "follow1": "Fórmula 1",
-        "follow2": "la Liga de Campeones",
-        "follow3": "el mercado de la vivienda",
-        "follow4": "coches eléctricos",
-        "follow5": "la exploración espacial",
-        "fact1": "trabajo en sanidad",
-        "fact2": "voy al trabajo en bicicleta",
-        "fact3": "tengo dos hijos",
-        "fact4": "vivo de alquiler",
-        "fact5": "viajo por trabajo"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "¡Genial, añadiste tu primer dato!",
-        "third": "Van 3. ¡Mera ya se encarga!",
         "country": "Nice, Mera knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -501,15 +459,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Continuar"
       },
-      "newsLives": {
-        "line": "Encontrarás todo esto en Noticias. Mera sigue leyendo y añade lo que te importa según va pasando.",
-        "continue": "Continuar"
-      },
-      "world": {
-        "line": "Tap Continue to tell Mera where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

@@ -420,13 +420,7 @@
       "top": {
         "back": "Назад",
         "step": "Шаг {{current}} из {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "Добавлено: {{count}} из {{total}}",
-        "next": "Далее",
         "skip": "Пропустить",
-        "nextLocked": "Добавьте ещё {{left}}, чтобы продолжить",
-        "lockedFollow": "Пожалуйста, подпишитесь на несколько историй",
-        "lockedFacts": "Пожалуйста, добавьте несколько фактов",
         "hideKeyboard": "Скрыть клавиатуру",
         "continue": "Continue"
       },
@@ -449,26 +443,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "{{country}}, я живу в {blank}",
-        "placeField": "Где вы живёте",
-        "allOf": "Весь {{city}}",
         "suggestedByMera": "Предложено Мерой",
-        "placeOffline": "Поиск мест работает только с подключением. Введённый текст сохранится так, как вы его написали.",
-        "whichPlace": "Какое место вы имеете в виду?",
-        "whichFact": "Какой вариант подходит вам лучше всего?",
-        "youWrote": "Вы написали «{{text}}»",
-        "keep": "Оставить «{{text}}», как я написал",
-        "topicsLabel": "Мера будет следить за новостями о",
-        "addOwn": "Добавить своё",
-        "addOwnField": "Своя тема",
-        "suggestMore": "Предложить ещё",
-        "suggestFailed": "Не удалось предложить что-то ещё. Попробуйте ещё раз.",
-        "removeTopic": "Удалить «{{topic}}»",
         "sentence": "Я {blank}",
         "field": "Факт о вас",
-        "add": "Добавить этот факт",
         "saveFailed": "Не удалось сохранить этот факт. Попробуйте ещё раз.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -504,10 +482,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "Главные новости: {{country}}",
-        "follow": "Новости по отслеживаемым историям",
         "followEmpty": "Пока ничего нет. Мера продолжает следить за этой историей для вас.",
-        "fact": "Новости по вашему факту «{{fact}}»",
-        "sources": "Новости из ваших источников",
         "empty": "Мера продолжит поиск.",
         "offline": "Новости появятся, когда вы снова будете в сети.",
         "error": "Не удалось загрузить новости.",
@@ -515,11 +490,7 @@
         "reading": "Мера читает",
         "writing": "Мера пишет",
         "stillReading": "Мера всё ещё читает. Пояснения появятся в вашей Ленте.",
-        "newGroup": "Новые заголовки: {{heading}}",
         "readLater": "Вы сможете прочитать их в приложении.",
-        "stopFollowing": "Перестать отслеживать {{story}}",
-        "removeSource": "Удалить {{source}}",
-        "factHeading": "Новости по вашему факту",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -527,22 +498,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Продолжить"
       },
-      "hints": {
-        "follow1": "Формула 1",
-        "follow2": "Лига чемпионов",
-        "follow3": "рынок жилья",
-        "follow4": "электромобили",
-        "follow5": "освоение космоса",
-        "fact1": "работаю в здравоохранении",
-        "fact2": "добираюсь на работу на велосипеде",
-        "fact3": "воспитываю двоих детей",
-        "fact4": "снимаю жильё",
-        "fact5": "много путешествую по работе"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Отлично, вы добавили первый факт!",
-        "third": "Уже 3. Мера работает над этим!",
         "country": "Nice, Мера knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -551,15 +509,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Продолжить"
       },
-      "newsLives": {
-        "line": "Всё это вы найдёте в разделе Лента. Мера продолжает читать и добавляет то, что важно для вас, по мере появления новостей.",
-        "continue": "Продолжить"
-      },
-      "world": {
-        "line": "Tap Continue to tell Мера where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

@@ -354,13 +354,7 @@
       "top": {
         "back": "Kembali",
         "step": "Langkah {{current}} dari {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} dari {{total}} ditambahkan",
-        "next": "Berikutnya",
         "skip": "Lewati",
-        "nextLocked": "Tambahkan {{left}} lagi untuk melanjutkan",
-        "lockedFollow": "Mohon ikuti beberapa cerita",
-        "lockedFacts": "Mohon tambahkan beberapa fakta",
         "hideKeyboard": "Sembunyikan keyboard",
         "continue": "Continue"
       },
@@ -383,26 +377,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "Di {{country}}, saya tinggal di {blank}",
-        "placeField": "Tempat tinggal Anda",
-        "allOf": "Seluruh {{city}}",
         "suggestedByMera": "Disarankan oleh Mera",
-        "placeOffline": "Pencarian tempat butuh koneksi. Apa yang Anda ketik disimpan seperti yang Anda tulis.",
-        "whichPlace": "Yang mana maksud Anda?",
-        "whichFact": "Yang mana yang paling cocok dengan Anda?",
-        "youWrote": "Anda menulis “{{text}}”",
-        "keep": "Simpan “{{text}}” seperti yang saya tulis",
-        "topicsLabel": "Mera akan memantau berita mengenai",
-        "addOwn": "Tambahkan sendiri",
-        "addOwnField": "Topik Anda sendiri",
-        "suggestMore": "Sarankan lagi",
-        "suggestFailed": "Tidak dapat memberi saran lagi. Coba lagi.",
-        "removeTopic": "Hapus {{topic}}",
         "sentence": "Saya {blank}",
         "field": "Fakta tentang Anda",
-        "add": "Tambahkan fakta ini",
         "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -438,10 +416,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "Berita utama dari {{country}}",
-        "follow": "Berita untuk cerita yang Anda ikuti",
         "followEmpty": "Belum ada apa-apa. Mera terus memantau cerita ini untuk Anda.",
-        "fact": "Berita untuk fakta Anda “{{fact}}”",
-        "sources": "Berita untuk Anda dari sumber Anda",
         "empty": "Mera akan terus mencari.",
         "offline": "Berita akan muncul saat Anda kembali online.",
         "error": "Tidak dapat memuat berita.",
@@ -449,11 +424,7 @@
         "reading": "Mera sedang membaca",
         "writing": "Mera sedang menulis",
         "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
-        "newGroup": "Berita baru: {{heading}}",
         "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
-        "stopFollowing": "Berhenti mengikuti {{story}}",
-        "removeSource": "Hapus {{source}}",
-        "factHeading": "Berita untuk fakta Anda",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -461,22 +432,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Lanjutkan"
       },
-      "hints": {
-        "follow1": "Formula 1",
-        "follow2": "Liga Champions",
-        "follow3": "pasar perumahan",
-        "follow4": "mobil listrik",
-        "follow5": "eksplorasi luar angkasa",
-        "fact1": "bekerja di bidang kesehatan",
-        "fact2": "bersepeda ke tempat kerja",
-        "fact3": "punya dua anak",
-        "fact4": "menyewa rumah",
-        "fact5": "sering bepergian untuk bekerja"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Hebat, Anda menambahkan fakta pertama Anda!",
-        "third": "Sudah 3. Mera sedang mengurusnya!",
         "country": "Nice, Mera knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -485,15 +443,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Lanjutkan"
       },
-      "newsLives": {
-        "line": "Anda akan menemukan semua ini di Umpan Anda. Mera terus membaca dan menambahkan apa yang penting bagi Anda seiring berjalannya waktu.",
-        "continue": "Lanjutkan"
-      },
-      "world": {
-        "line": "Tap Continue to tell Mera where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

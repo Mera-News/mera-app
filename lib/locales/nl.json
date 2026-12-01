@@ -368,13 +368,7 @@
       "top": {
         "back": "Terug",
         "step": "Stap {{current}} van {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} van {{total}} toegevoegd",
-        "next": "Volgende",
         "skip": "Overslaan",
-        "nextLocked": "Voeg nog {{left}} toe om door te gaan",
-        "lockedFollow": "Volg alsjeblieft een paar verhalen",
-        "lockedFacts": "Voeg alsjeblieft een paar feiten toe",
         "hideKeyboard": "Toetsenbord verbergen",
         "continue": "Continue"
       },
@@ -397,26 +391,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "In {{country}} woon ik in {blank}",
-        "placeField": "Waar je woont",
-        "allOf": "Heel {{city}}",
         "suggestedByMera": "Voorgesteld door Mera",
-        "placeOffline": "Plaatsen zoeken heeft een verbinding nodig. Wat je typt, blijft bewaard zoals je het schreef.",
-        "whichPlace": "Welke bedoel je?",
-        "whichFact": "Welke past het best bij jou?",
-        "youWrote": "Je schreef „{{text}}”",
-        "keep": "Houd „{{text}}” zoals ik het schreef",
-        "topicsLabel": "Mera houdt een oog op nieuws over",
-        "addOwn": "Voeg je eigen toe",
-        "addOwnField": "Je eigen onderwerp",
-        "suggestMore": "Meer voorstellen",
-        "suggestFailed": "Meer voorstellen lukte niet. Probeer het opnieuw.",
-        "removeTopic": "{{topic}} verwijderen",
         "sentence": "Ik {blank}",
         "field": "Een feit over jou",
-        "add": "Dit feit toevoegen",
         "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -452,10 +430,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "Topkoppen uit {{country}}",
-        "follow": "Koppen voor verhalen die je volgt",
         "followEmpty": "Nog niets. Mera houdt dit verhaal voor je in de gaten.",
-        "fact": "Koppen voor je feit „{{fact}}”",
-        "sources": "Koppen voor jou uit je bronnen",
         "empty": "Mera blijft zoeken.",
         "offline": "Nieuws verschijnt zodra je weer online bent.",
         "error": "Het nieuws kon niet worden geladen.",
@@ -463,11 +438,7 @@
         "reading": "Mera leest",
         "writing": "Mera schrijft",
         "stillReading": "Mera leest nog steeds. De redenen staan in je Feed.",
-        "newGroup": "Nieuwe koppen: {{heading}}",
         "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
-        "stopFollowing": "Stoppen met volgen van {{story}}",
-        "removeSource": "{{source}} verwijderen",
-        "factHeading": "Koppen voor je feit",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -475,22 +446,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Doorgaan"
       },
-      "hints": {
-        "follow1": "Formule 1",
-        "follow2": "de Champions League",
-        "follow3": "de woningmarkt",
-        "follow4": "elektrische auto's",
-        "follow5": "ruimteonderzoek",
-        "fact1": "werk in de zorg",
-        "fact2": "fiets naar mijn werk",
-        "fact3": "heb twee kinderen",
-        "fact4": "huur mijn woning",
-        "fact5": "reis voor mijn werk"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Geweldig, je hebt je eerste feit toegevoegd!",
-        "third": "Dat is 3. Mera is ermee bezig!",
         "country": "Nice, Mera knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -499,15 +457,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Doorgaan"
       },
-      "newsLives": {
-        "line": "Je vindt dit allemaal in je Feed. Mera blijft lezen en voegt toe wat voor jou telt, zodra het gebeurt.",
-        "continue": "Doorgaan"
-      },
-      "world": {
-        "line": "Tap Continue to tell Mera where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

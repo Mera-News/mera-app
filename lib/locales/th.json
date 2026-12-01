@@ -354,13 +354,7 @@
       "top": {
         "back": "ย้อนกลับ",
         "step": "ขั้นตอนที่ {{current}} จาก {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "เพิ่มแล้ว {{count}} จาก {{total}}",
-        "next": "ถัดไป",
         "skip": "ข้าม",
-        "nextLocked": "เพิ่มอีก {{left}} รายการเพื่อไปต่อ",
-        "lockedFollow": "กรุณาติดตามเรื่องราวสักสองสามเรื่อง",
-        "lockedFacts": "กรุณาเพิ่มข้อเท็จจริงเกี่ยวกับคุณสักสองสามข้อ",
         "hideKeyboard": "ซ่อนแป้นพิมพ์",
         "continue": "Continue"
       },
@@ -383,26 +377,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "ใน {{country}} ฉันอาศัยอยู่ที่ {blank}",
-        "placeField": "ที่ที่คุณอาศัยอยู่",
-        "allOf": "ทั้งหมดของ {{city}}",
         "suggestedByMera": "เมร่าแนะนำ",
-        "placeOffline": "การค้นหาสถานที่ต้องมีการเชื่อมต่อ. ข้อความที่คุณพิมพ์จะถูกเก็บไว้ตามที่คุณเขียน.",
-        "whichPlace": "คุณหมายถึงที่ไหน?",
-        "whichFact": "อันไหนเหมาะกับคุณที่สุด?",
-        "youWrote": "คุณเขียนว่า “{{text}}”",
-        "keep": "เก็บ “{{text}}” ไว้ตามที่ฉันเขียน",
-        "topicsLabel": "เมร่าจะคอยติดตามข่าวเกี่ยวกับ",
-        "addOwn": "เพิ่มของคุณเอง",
-        "addOwnField": "หัวข้อของคุณเอง",
-        "suggestMore": "แนะนำเพิ่มเติม",
-        "suggestFailed": "ไม่สามารถแนะนำเพิ่มเติมได้. ลองอีกครั้ง.",
-        "removeTopic": "ลบ {{topic}}",
         "sentence": "ฉัน {blank}",
         "field": "ข้อเท็จจริงเกี่ยวกับคุณ",
-        "add": "เพิ่มข้อเท็จจริงนี้",
         "saveFailed": "ไม่สามารถบันทึกข้อเท็จจริงนี้ได้. ลองอีกครั้ง.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -438,10 +416,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "ข่าวเด่นจาก {{country}}",
-        "follow": "ข่าวของเรื่องที่คุณติดตาม",
         "followEmpty": "ยังไม่มีอะไร. เมร่าจะคอยติดตามเรื่องนี้ให้คุณ.",
-        "fact": "ข่าวสำหรับข้อเท็จจริงของคุณ “{{fact}}”",
-        "sources": "ข่าวจากแหล่งข่าวของคุณ",
         "empty": "เมร่าจะคอยค้นหาต่อไป.",
         "offline": "ข่าวจะปรากฏเมื่อคุณกลับมาออนไลน์.",
         "error": "ไม่สามารถโหลดข่าวได้.",
@@ -449,11 +424,7 @@
         "reading": "เมร่ากำลังอ่าน",
         "writing": "เมร่ากำลังเขียน",
         "stillReading": "เมร่ายังอ่านอยู่. เหตุผลจะปรากฏในฟีดของคุณ.",
-        "newGroup": "ข่าวใหม่: {{heading}}",
         "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
-        "stopFollowing": "เลิกติดตาม {{story}}",
-        "removeSource": "ลบ {{source}}",
-        "factHeading": "ข่าวสำหรับข้อเท็จจริงของคุณ",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -461,22 +432,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "ดำเนินการต่อ"
       },
-      "hints": {
-        "follow1": "ฟอร์มูลา 1",
-        "follow2": "แชมเปียนส์ลีก",
-        "follow3": "ตลาดที่อยู่อาศัย",
-        "follow4": "รถยนต์ไฟฟ้า",
-        "follow5": "การสำรวจอวกาศ",
-        "fact1": "ทำงานด้านสุขภาพ",
-        "fact2": "ปั่นจักรยานไปทำงาน",
-        "fact3": "มีลูกสองคน",
-        "fact4": "เช่าบ้านอยู่",
-        "fact5": "เดินทางไปทำงาน"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "สุดยอด คุณเพิ่มข้อเท็จจริงแรกของคุณแล้ว!",
-        "third": "ครบ 3 แล้ว เมร่ากำลังจัดการให้อยู่!",
         "country": "Nice, เมร่า knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -485,15 +443,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "ดำเนินการต่อ"
       },
-      "newsLives": {
-        "line": "คุณจะพบทั้งหมดนี้ได้ในฟีดของคุณ เมร่าอ่านข่าวอยู่เรื่อย ๆ และเพิ่มสิ่งที่สำคัญกับคุณเมื่อเกิดขึ้น",
-        "continue": "ดำเนินการต่อ"
-      },
-      "world": {
-        "line": "Tap Continue to tell เมร่า where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

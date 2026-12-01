@@ -354,13 +354,7 @@
       "top": {
         "back": "뒤로",
         "step": "{{total}}단계 중 {{current}}단계",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{total}}개 중 {{count}}개 추가됨",
-        "next": "다음",
         "skip": "건너뛰기",
-        "nextLocked": "{{left}}개 더 추가하면 계속할 수 있어요",
-        "lockedFollow": "스토리를 몇 개 팔로우해 주세요",
-        "lockedFacts": "사실을 몇 가지 추가해 주세요",
         "hideKeyboard": "키보드 숨기기",
         "continue": "Continue"
       },
@@ -383,26 +377,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "{{country}}, {blank}에 살아요",
-        "placeField": "사는 곳",
-        "allOf": "{{city}} 전체",
         "suggestedByMera": "메라 추천",
-        "placeOffline": "장소 검색에는 인터넷 연결이 필요해요. 입력하신 내용은 쓰신 그대로 저장돼요.",
-        "whichPlace": "어느 곳을 말씀하시는 건가요?",
-        "whichFact": "어떤 것이 회원님에게 가장 잘 맞나요?",
-        "youWrote": "회원님이 “{{text}}”라고 쓰셨어요",
-        "keep": "“{{text}}” 쓴 그대로 둘래요",
-        "topicsLabel": "메라가 다음 주제와 관련된 뉴스를 살펴볼게요",
-        "addOwn": "직접 추가",
-        "addOwnField": "직접 입력한 주제",
-        "suggestMore": "더 추천",
-        "suggestFailed": "추천을 더 가져오지 못했어요. 다시 시도해 주세요.",
-        "removeTopic": "{{topic}} 삭제",
         "sentence": "저는 {blank}",
         "field": "회원님에 대한 사실",
-        "add": "이 사실 추가",
         "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -438,10 +416,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "{{country}}의 주요 뉴스",
-        "follow": "팔로우한 스토리의 뉴스",
         "followEmpty": "아직 없어요. 메라가 이 스토리를 계속 지켜볼게요.",
-        "fact": "“{{fact}}” 사실과 관련된 뉴스",
-        "sources": "회원님의 매체에서 온 주요 뉴스",
         "empty": "메라가 계속 찾아볼게요.",
         "offline": "인터넷에 다시 연결되면 뉴스가 나타날 거예요.",
         "error": "뉴스를 불러오지 못했어요.",
@@ -449,11 +424,7 @@
         "reading": "메라가 읽는 중",
         "writing": "메라가 작성하는 중",
         "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
-        "newGroup": "새 주요 뉴스: {{heading}}",
         "readLater": "앱에 들어가면 이 기사들을 읽을 수 있어요.",
-        "stopFollowing": "{{story}} 팔로우 취소",
-        "removeSource": "{{source}} 삭제",
-        "factHeading": "사실과 관련된 뉴스",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -461,22 +432,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "계속"
       },
-      "hints": {
-        "follow1": "포뮬러 1",
-        "follow2": "챔피언스 리그",
-        "follow3": "주택 시장",
-        "follow4": "전기차",
-        "follow5": "우주 탐사",
-        "fact1": "의료 분야에서 일해요",
-        "fact2": "자전거로 출근해요",
-        "fact3": "두 아이를 키워요",
-        "fact4": "월세로 살아요",
-        "fact5": "출장을 다녀요"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "멋져요, 첫 사실을 추가했어요!",
-        "third": "3개째예요. 메라가 이제 찾아볼게요!",
         "country": "Nice, 메라 knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -485,15 +443,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "계속"
       },
-      "newsLives": {
-        "line": "피드에서 이 모든 뉴스를 보실 수 있어요. 메라는 계속 읽으며 회원님에게 중요한 소식이 생기는 대로 추가해 드려요.",
-        "continue": "계속"
-      },
-      "world": {
-        "line": "Tap Continue to tell 메라 where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

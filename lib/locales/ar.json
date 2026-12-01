@@ -445,13 +445,7 @@
       "top": {
         "back": "رجوع",
         "step": "الخطوة {{current}} من {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "تمت إضافة {{count}} من {{total}}",
-        "next": "التالي",
         "skip": "تخطي",
-        "nextLocked": "أضف {{left}} أخرى للمتابعة",
-        "lockedFollow": "يرجى متابعة بعض القصص",
-        "lockedFacts": "يرجى إضافة بعض المعلومات",
         "hideKeyboard": "إخفاء لوحة المفاتيح",
         "continue": "Continue"
       },
@@ -474,26 +468,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "في {{country}}، أعيش في {blank}",
-        "placeField": "مكان إقامتك",
-        "allOf": "كامل {{city}}",
         "suggestedByMera": "مقترح من ميرا",
-        "placeOffline": "يحتاج البحث عن الأماكن إلى اتصال. ما تكتبه يُحفظ كما كتبته.",
-        "whichPlace": "أيّ واحد تقصد؟",
-        "whichFact": "أيّ واحد يناسبك أكثر؟",
-        "youWrote": "كتبتَ «{{text}}»",
-        "keep": "الإبقاء على «{{text}}» كما كتبتُه",
-        "topicsLabel": "ستراقب ميرا الأخبار المتعلقة بـ",
-        "addOwn": "أضف موضوعك",
-        "addOwnField": "موضوعك الخاص",
-        "suggestMore": "اقترح المزيد",
-        "suggestFailed": "تعذّر على التطبيق اقتراح المزيد. حاول مرة أخرى.",
-        "removeTopic": "إزالة {{topic}}",
         "sentence": "أنا {blank}",
         "field": "معلومة عنك",
-        "add": "أضف هذه المعلومة",
         "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -529,10 +507,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "أبرز العناوين من {{country}}",
-        "follow": "عناوين القصص التي تتابعها",
         "followEmpty": "لا شيء بعد. تواصل ميرا متابعة هذه القصة لأجلك.",
-        "fact": "عناوين لمعلومتك «{{fact}}»",
-        "sources": "عناوين لك من مصادرك",
         "empty": "ستواصل ميرا البحث.",
         "offline": "ستظهر الأخبار عند عودتك إلى الإنترنت.",
         "error": "تعذّر على التطبيق تحميل الأخبار.",
@@ -540,11 +515,7 @@
         "reading": "ميرا تقرأ",
         "writing": "ميرا تكتب",
         "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
-        "newGroup": "عناوين جديدة: {{heading}}",
         "readLater": "يمكنك قراءة هذه المقالات حين تفتح التطبيق.",
-        "stopFollowing": "إيقاف متابعة {{story}}",
-        "removeSource": "إزالة {{source}}",
-        "factHeading": "عناوين لمعلومتك",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -552,22 +523,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "متابعة"
       },
-      "hints": {
-        "follow1": "الفورمولا 1",
-        "follow2": "دوري أبطال أوروبا",
-        "follow3": "سوق الإسكان",
-        "follow4": "السيارات الكهربائية",
-        "follow5": "استكشاف الفضاء",
-        "fact1": "أعمل في القطاع الصحي",
-        "fact2": "أذهب إلى العمل على دراجة",
-        "fact3": "لدي طفلان",
-        "fact4": "أستأجر منزلي",
-        "fact5": "أسافر من أجل العمل"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "رائع، أضفت أول معلومة عنك!",
-        "third": "وصلت إلى 3. ميرا تتولى الأمر!",
         "country": "Nice, ميرا knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -576,15 +534,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "متابعة"
       },
-      "newsLives": {
-        "line": "ستجد كل هذا في خلاصتك. ميرا تواصل القراءة، وتضيف ما يهمك فور وروده.",
-        "continue": "متابعة"
-      },
-      "world": {
-        "line": "Tap Continue to tell ميرا where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

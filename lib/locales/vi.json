@@ -354,13 +354,7 @@
       "top": {
         "back": "Quay lại",
         "step": "Bước {{current}} trên {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "Đã thêm {{count}} trên {{total}}",
-        "next": "Tiếp theo",
         "skip": "Bỏ qua",
-        "nextLocked": "Thêm {{left}} nữa để tiếp tục",
-        "lockedFollow": "Vui lòng theo dõi thêm vài câu chuyện",
-        "lockedFacts": "Vui lòng thêm vài dữ kiện về bạn",
         "hideKeyboard": "Ẩn bàn phím",
         "continue": "Continue"
       },
@@ -383,26 +377,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "Ở {{country}}, tôi sống tại {blank}",
-        "placeField": "Nơi bạn sống",
-        "allOf": "Toàn bộ {{city}}",
         "suggestedByMera": "Mera gợi ý",
-        "placeOffline": "Tìm địa điểm cần kết nối mạng. Những gì bạn gõ được giữ nguyên như bạn đã viết.",
-        "whichPlace": "Bạn muốn nói đến nơi nào?",
-        "whichFact": "Điều nào phù hợp với bạn nhất?",
-        "youWrote": "Bạn đã viết “{{text}}”",
-        "keep": "Giữ “{{text}}” như tôi đã viết",
-        "topicsLabel": "Mera sẽ để ý tin tức liên quan đến",
-        "addOwn": "Thêm chủ đề của bạn",
-        "addOwnField": "Chủ đề của bạn",
-        "suggestMore": "Gợi ý thêm",
-        "suggestFailed": "Ứng dụng chưa thể gợi ý thêm. Hãy thử lại.",
-        "removeTopic": "Xóa {{topic}}",
         "sentence": "Tôi {blank}",
         "field": "Một điều về bạn",
-        "add": "Thêm điều này",
         "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -438,10 +416,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "Tin nổi bật từ {{country}}",
-        "follow": "Tin về các câu chuyện bạn theo dõi",
         "followEmpty": "Chưa có gì cả. Mera vẫn theo dõi câu chuyện này cho bạn.",
-        "fact": "Tin về dữ kiện của bạn “{{fact}}”",
-        "sources": "Tin dành cho bạn từ các nguồn của bạn",
         "empty": "Mera sẽ tiếp tục tìm.",
         "offline": "Tin tức sẽ hiện khi bạn trực tuyến trở lại.",
         "error": "Ứng dụng không thể tải tin tức.",
@@ -449,11 +424,7 @@
         "reading": "Mera đang đọc",
         "writing": "Mera đang viết",
         "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
-        "newGroup": "Tin mới: {{heading}}",
         "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
-        "stopFollowing": "Ngừng theo dõi {{story}}",
-        "removeSource": "Xóa {{source}}",
-        "factHeading": "Tin về dữ kiện của bạn",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -461,22 +432,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Tiếp tục"
       },
-      "hints": {
-        "follow1": "Formula 1",
-        "follow2": "Champions League",
-        "follow3": "thị trường nhà ở",
-        "follow4": "xe điện",
-        "follow5": "khám phá vũ trụ",
-        "fact1": "làm trong ngành y tế",
-        "fact2": "đạp xe đi làm",
-        "fact3": "có hai con",
-        "fact4": "thuê nhà ở",
-        "fact5": "đi công tác"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Tuyệt, bạn đã thêm dữ kiện đầu tiên!",
-        "third": "Đã đủ 3 rồi. Mera đang lo việc đó!",
         "country": "Nice, Mera knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -485,15 +443,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Tiếp tục"
       },
-      "newsLives": {
-        "line": "Bạn sẽ thấy tất cả những điều này trong Bảng tin. Mera tiếp tục đọc và thêm những gì quan trọng với bạn khi tin mới đến.",
-        "continue": "Tiếp tục"
-      },
-      "world": {
-        "line": "Tap Continue to tell Mera where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

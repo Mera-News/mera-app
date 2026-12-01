@@ -374,13 +374,7 @@
       "top": {
         "back": "Retour",
         "step": "Étape {{current}} sur {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{count}} sur {{total}} ajoutés",
-        "next": "Suivant",
         "skip": "Passer",
-        "nextLocked": "Ajoutez encore {{left}} pour continuer",
-        "lockedFollow": "Veuillez suivre quelques histoires",
-        "lockedFacts": "Veuillez ajouter quelques faits",
         "hideKeyboard": "Masquer le clavier",
         "continue": "Continue"
       },
@@ -403,26 +397,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "En {{country}}, j'habite {blank}",
-        "placeField": "Où vous habitez",
-        "allOf": "Toute la ville de {{city}}",
         "suggestedByMera": "Suggéré par Mera",
-        "placeOffline": "La recherche de lieux nécessite une connexion. Ce que vous tapez est gardé tel que vous l'avez écrit.",
-        "whichPlace": "Lequel voulez-vous dire ?",
-        "whichFact": "Lequel vous correspond le mieux ?",
-        "youWrote": "Vous avez écrit « {{text}} »",
-        "keep": "Garder « {{text}} » tel que je l'ai écrit",
-        "topicsLabel": "Mera suivra l'actualité concernant",
-        "addOwn": "Ajouter le vôtre",
-        "addOwnField": "Votre propre sujet",
-        "suggestMore": "Suggérer davantage",
-        "suggestFailed": "Impossible de suggérer davantage. Réessayez.",
-        "removeTopic": "Retirer {{topic}}",
         "sentence": "Je {blank}",
         "field": "Un fait sur vous",
-        "add": "Ajouter ce fait",
         "saveFailed": "Impossible d'enregistrer ce fait. Réessayez.",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -458,10 +436,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "Principaux titres pour {{country}}",
-        "follow": "Titres pour les histoires que vous suivez",
         "followEmpty": "Rien pour le moment. Mera continue de suivre cette histoire pour vous.",
-        "fact": "Titres pour votre fait « {{fact}} »",
-        "sources": "Titres pour vous, depuis vos médias",
         "empty": "Mera continuera de chercher.",
         "offline": "Les actualités apparaîtront quand vous serez de nouveau en ligne.",
         "error": "Impossible de charger les actualités.",
@@ -469,11 +444,7 @@
         "reading": "Mera lit",
         "writing": "Mera rédige",
         "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",
-        "newGroup": "Nouveaux titres : {{heading}}",
         "readLater": "Vous pourrez lire ces articles une fois dans l'application.",
-        "stopFollowing": "Arrêter de suivre {{story}}",
-        "removeSource": "Retirer {{source}}",
-        "factHeading": "Titres pour votre fait",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -481,22 +452,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Continuer"
       },
-      "hints": {
-        "follow1": "la Formule 1",
-        "follow2": "la Ligue des champions",
-        "follow3": "le marché immobilier",
-        "follow4": "les voitures électriques",
-        "follow5": "l'exploration spatiale",
-        "fact1": "travaille dans la santé",
-        "fact2": "vais au travail à vélo",
-        "fact3": "ai deux enfants",
-        "fact4": "suis locataire",
-        "fact5": "voyage pour mon travail"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Super, vous avez ajouté votre premier fait !",
-        "third": "Ça fait 3. Mera s'en occupe !",
         "country": "Nice, Mera knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -505,15 +463,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Continuer"
       },
-      "newsLives": {
-        "line": "Vous retrouverez tout cela dans votre Fil d'actu. Mera continue de lire et ajoute au fur et à mesure ce qui compte pour vous.",
-        "continue": "Continuer"
-      },
-      "world": {
-        "line": "Tap Continue to tell Mera where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

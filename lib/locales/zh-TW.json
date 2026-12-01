@@ -354,13 +354,7 @@
       "top": {
         "back": "返回",
         "step": "第 {{current}} 步，共 {{total}} 步",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "已新增 {{count}} 個，共 {{total}} 個",
-        "next": "下一步",
         "skip": "略過",
-        "nextLocked": "再新增 {{left}} 個即可繼續",
-        "lockedFollow": "請先追蹤幾則報導",
-        "lockedFacts": "請先新增幾項事實",
         "hideKeyboard": "隱藏鍵盤",
         "continue": "Continue"
       },
@@ -383,26 +377,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "在{{country}}，我住在{blank}",
-        "placeField": "你住的地方",
-        "allOf": "整個{{city}}",
         "suggestedByMera": "梅拉建議",
-        "placeOffline": "地點搜尋需要網路連線。你輸入的內容會照你寫的保留。",
-        "whichPlace": "你指的是哪一個？",
-        "whichFact": "哪一個最符合你？",
-        "youWrote": "你寫的是「{{text}}」",
-        "keep": "照我寫的保留「{{text}}」",
-        "topicsLabel": "梅拉會留意以下相關新聞",
-        "addOwn": "新增自訂",
-        "addOwnField": "你自己的主題",
-        "suggestMore": "推薦更多",
-        "suggestFailed": "無法推薦更多內容。請再試一次。",
-        "removeTopic": "移除{{topic}}",
         "sentence": "我{blank}",
         "field": "關於你的一項事實",
-        "add": "新增這項事實",
         "saveFailed": "無法儲存這項事實。請再試一次。",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -438,10 +416,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "{{country}}的頭條新聞",
-        "follow": "你追蹤的報導的相關新聞",
         "followEmpty": "目前還沒有內容。梅拉會為你持續關注這則報導。",
-        "fact": "你的事實「{{fact}}」的相關新聞",
-        "sources": "來自你的來源的頭條",
         "empty": "梅拉會繼續尋找。",
         "offline": "你重新連上網路後，新聞就會出現。",
         "error": "無法載入新聞。",
@@ -449,11 +424,7 @@
         "reading": "梅拉正在閱讀",
         "writing": "梅拉正在撰寫",
         "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
-        "newGroup": "新頭條：{{heading}}",
         "readLater": "你開啟 App 後就能閱讀這些文章。",
-        "stopFollowing": "取消追蹤{{story}}",
-        "removeSource": "移除{{source}}",
-        "factHeading": "你的事實相關新聞",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -461,22 +432,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "繼續"
       },
-      "hints": {
-        "follow1": "一級方程式",
-        "follow2": "歐洲冠軍聯賽",
-        "follow3": "房市",
-        "follow4": "電動車",
-        "follow5": "太空探索",
-        "fact1": "在醫療業工作",
-        "fact2": "騎自行車上班",
-        "fact3": "有兩個孩子",
-        "fact4": "租房子住",
-        "fact5": "因工作而出差"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "太棒了，你已新增第一項事實！",
-        "third": "已經選了 3 個。梅拉正在處理！",
         "country": "Nice, 梅拉 knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -485,15 +443,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "繼續"
       },
-      "newsLives": {
-        "line": "你會在資訊流中看到這一切。梅拉會持續閱讀，並在新聞發生時加入對你重要的內容。",
-        "continue": "繼續"
-      },
-      "world": {
-        "line": "Tap Continue to tell 梅拉 where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {

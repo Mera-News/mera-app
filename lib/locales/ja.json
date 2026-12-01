@@ -354,13 +354,7 @@
       "top": {
         "back": "戻る",
         "step": "ステップ {{current}} / {{total}}",
-        "counter": "{{count}}/{{total}}",
-        "counterA11y": "{{total}}件中{{count}}件を追加済み",
-        "next": "次へ",
         "skip": "スキップ",
-        "nextLocked": "続けるには、あと{{left}}件追加してください",
-        "lockedFollow": "まずストーリーをいくつかフォローしてください",
-        "lockedFacts": "まずファクトをいくつか追加してください",
         "hideKeyboard": "キーボードを閉じる",
         "continue": "Continue"
       },
@@ -383,26 +377,10 @@
         "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
-        "placeSentence": "{{country}}で、私は{blank}に住んでいます",
-        "placeField": "お住まいの場所",
-        "allOf": "{{city}}全体",
         "suggestedByMera": "メラのおすすめ",
-        "placeOffline": "場所の検索には接続が必要です。入力した内容は、入力したとおりに残ります。",
-        "whichPlace": "どちらのことですか？",
-        "whichFact": "どれがあなたに一番近いですか？",
-        "youWrote": "あなたは「{{text}}」と書きました",
-        "keep": "書いたとおりの「{{text}}」を残す",
-        "topicsLabel": "メラは次のニュースに注目します",
-        "addOwn": "自分で追加",
-        "addOwnField": "自分のトピック",
-        "suggestMore": "もっと提案",
-        "suggestFailed": "もっと提案できませんでした。もう一度お試しください。",
-        "removeTopic": "{{topic}}を削除",
         "sentence": "私は{blank}",
         "field": "あなたについてのファクト",
-        "add": "このファクトを追加",
         "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。",
-        "pickOne": "Pick the one that fits you.",
         "ideasLine": "Or start with one of these",
         "ideasA11y": "Fact ideas",
         "ideas": {
@@ -438,10 +416,7 @@
       "news": {
         "world": "Top headlines from {{place}}",
         "country": "{{country}}の主要ニュース",
-        "follow": "フォロー中のストーリーの見出し",
         "followEmpty": "まだありません。メラがこのストーリーを見守っています。",
-        "fact": "ファクト「{{fact}}」の見出し",
-        "sources": "あなたの出版社からの見出し",
         "empty": "メラは引き続き探します。",
         "offline": "オンラインに戻ると、ニュースが表示されます。",
         "error": "ニュースを読み込めませんでした。",
@@ -449,11 +424,7 @@
         "reading": "メラが読んでいます",
         "writing": "メラが書いています",
         "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
-        "newGroup": "新しい見出し: {{heading}}",
         "readLater": "これらの記事は、アプリに入ると読めます。",
-        "stopFollowing": "{{story}}のフォローをやめる",
-        "removeSource": "{{source}}を削除",
-        "factHeading": "ファクトの見出し",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}"
       },
@@ -461,22 +432,9 @@
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "続ける"
       },
-      "hints": {
-        "follow1": "フォーミュラ1",
-        "follow2": "チャンピオンズリーグ",
-        "follow3": "住宅市場",
-        "follow4": "電気自動車",
-        "follow5": "宇宙探査",
-        "fact1": "医療の仕事をしています",
-        "fact2": "自転車で通勤しています",
-        "fact3": "子どもが2人います",
-        "fact4": "家を借りて住んでいます",
-        "fact5": "仕事で出張することがあります"
-      },
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "すばらしい、最初のファクトを追加しました！",
-        "third": "3つ目です。メラが対応中です！",
         "country": "Nice, メラ knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
@@ -485,15 +443,7 @@
         "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "続ける"
       },
-      "newsLives": {
-        "line": "これらはすべてフィードで見られます。メラは読み続け、あなたに大切なことが起きるたびに追加します。",
-        "continue": "続ける"
-      },
-      "world": {
-        "line": "Tap Continue to tell メラ where you live."
-      },
       "options": {
-        "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
       },
       "topics": {
