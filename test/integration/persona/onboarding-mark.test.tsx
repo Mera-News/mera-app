@@ -46,9 +46,9 @@ beforeAll(initI18nEn);
 beforeEach(() => forgetMarkSpot());
 
 it('a question step draws no mark', async () => {
-    await setSetting('onboarding_step', 'facts');
+    await setSetting('onboarding_step', 'fact1');
     await openFlow();
-    await screen.findByTestId('onboarding-step-facts');
+    await screen.findByTestId('onboarding-step-fact1');
     expect(marks()).toHaveLength(0);
 });
 

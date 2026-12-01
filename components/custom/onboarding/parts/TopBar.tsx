@@ -1,43 +1,28 @@
-// The question steps' top bar: back chevron, five step dots, and on Follow and Facts a counter
-// "n/3" with a small round Next that lights at 3; on Sources a Skip that turns into Next.
-// Focus order follows the row (decision 15): back, step, counter, Next.
+// The top bar of every page with dots: back chevron, seven step dots, and on follow2, fact2 and
+// Sources a faint Skip at the right. Focus order follows the row: back, step, Skip.
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useEffect, useRef } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
-import { QUESTION_COUNT } from '../flow/onboarding-step';
-import RoundButton, { ROUND_SIZE } from './RoundButton';
-
-export type TopBarAction =
-    | { kind: 'next'; enabled: boolean; onPress: () => void; left: number; lockedToast?: string }
-    | { kind: 'skip'; onPress: () => void };
+import { DOT_COUNT } from '../flow/onboarding-step';
+import { ROUND_SIZE } from './RoundButton';
 
 interface TopBarProps {
-    /** 1 to 5. */
-    question: number;
+    /** 1 to 7. */
+    page: number;
     onBack: () => void;
-    counter?: { count: number; total: number };
-    action?: TopBarAction;
+    onSkip?: () => void;
 }
 
-export default function TopBar({ question, onBack, counter, action }: TopBarProps) {
+export default function TopBar({ page, onBack, onSkip }: TopBarProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
-
-    // A counter change is announced, not only redrawn (decision 15).
-    const shown = useRef(counter?.count);
-    useEffect(() => {
-        if (!counter || shown.current === counter.count) return;
-        shown.current = counter.count;
-        AccessibilityInfo.announceForAccessibility(t('onboarding.v2.top.counterA11y', counter));
-    }, [counter, t]);
 
     return (
         <View style={[styles.bar, { flexDirection: dir.row }]} testID="onboarding-top-bar">
@@ -60,57 +45,27 @@ export default function TopBar({ question, onBack, counter, action }: TopBarProp
             <View
                 accessible
                 accessibilityRole="text"
-                accessibilityLabel={t('onboarding.v2.top.step', { current: question, total: QUESTION_COUNT })}
+                accessibilityLabel={t('onboarding.v2.top.step', { current: page, total: DOT_COUNT })}
                 style={[styles.dots, { flexDirection: dir.row }]}
                 testID="onboarding-step-dots"
             >
-                {Array.from({ length: QUESTION_COUNT }, (_, i) => (
+                {Array.from({ length: DOT_COUNT }, (_, i) => (
                     <View
                         key={i}
-                        style={[styles.dot, { backgroundColor: i + 1 === question ? colors.ink : i + 1 < question ? colors.ink3 : colors.line }]}
+                        style={[
+                            styles.dot,
+                            { backgroundColor: i + 1 === page ? colors.ink : i + 1 < page ? colors.ink3 : colors.line },
+                            i + 1 === page ? styles.current : null,
+                        ]}
                     />
                 ))}
             </View>
 
             <View style={styles.spacer} />
 
-            {counter ? (
-                <Text
-                    accessibilityLabel={t('onboarding.v2.top.counterA11y', counter)}
-                    style={[styles.counter, { color: colors.ink2 }]}
-                    testID="onboarding-counter"
-                >
-                    {t('onboarding.v2.top.counter', counter)}
-                </Text>
-            ) : null}
-
-            {action?.kind === 'next' ? (
-                <View>
-                    <RoundButton
-                        size={32}
-                        enabled={action.enabled}
-                        onPress={action.onPress}
-                        label={t('onboarding.v2.top.next')}
-                        hint={t('onboarding.v2.top.nextLocked', { left: action.left })}
-                        testID="onboarding-next"
-                    />
-                    {/* Locked Next keeps its grey look but answers a tap with the step's toast. Screen
-                        readers skip this layer: they reach the button below, disabled, with its hint. */}
-                    {!action.enabled && action.lockedToast ? (
-                        <Pressable
-                            accessible={false}
-                            accessibilityElementsHidden
-                            importantForAccessibility="no-hide-descendants"
-                            hitSlop={6}
-                            onPress={() => toastManager.showInfo(action.lockedToast!)}
-                            style={StyleSheet.absoluteFill}
-                            testID="onboarding-next-locked"
-                        />
-                    ) : null}
-                </View>
-            ) : action?.kind === 'skip' ? (
-                <Pressable onPress={action.onPress} accessibilityRole="button" style={styles.skip} testID="onboarding-skip">
-                    <Text style={[styles.skipText, { color: colors.ink2 }]}>{t('onboarding.v2.top.skip')}</Text>
+            {onSkip ? (
+                <Pressable onPress={onSkip} accessibilityRole="button" style={styles.skip} testID="onboarding-skip">
+                    <Text style={[styles.skipText, { color: colors.ink3 }]}>{t('onboarding.v2.top.skip')}</Text>
                 </Pressable>
             ) : null}
         </View>
@@ -122,8 +77,8 @@ const styles = StyleSheet.create({
     icon: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center' },
     dots: { gap: 6, paddingVertical: 12 },
     dot: { width: 6, height: 6, borderRadius: 3 },
+    current: { width: 18 },
     spacer: { flex: 1 },
-    counter: { fontSize: 15, fontWeight: '600', fontVariant: ['tabular-nums'] },
-    skip: { minWidth: ROUND_SIZE, minHeight: ROUND_SIZE, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
-    skipText: { fontSize: 15, fontWeight: '600' },
+    skip: { minWidth: ROUND_SIZE, height: ROUND_SIZE, paddingStart: 16, paddingEnd: 8, alignItems: 'center', justifyContent: 'center' },
+    skipText: { fontSize: 14, lineHeight: 20 },
 });

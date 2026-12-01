@@ -1,28 +1,15 @@
-// In the reader's language a stored English fact statement, follow subject and topic render through
+// In the reader's language a stored English fact statement, follow subject render through
 // the translator, not raw. The translation service is cached for Hindi, as the translator leaves it.
 import React from 'react';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
 
 import type { OnboardingNewsGroup } from '@/components/custom/onboarding/flow/deps';
-import NewsArea from '@/components/custom/onboarding/parts/NewsArea';
+import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
 import { CompactNewsCard } from '@/components/custom/onboarding/parts/NewsCard';
-import TopicSuggestions from '@/components/custom/onboarding/parts/TopicSuggestions';
 import { __translationCacheBufferSizeForTests, flushTranslationCacheWrites } from '@/lib/database/services/translation-cache-service';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { getTranslationQueueStats } from '@/lib/translation-queue';
-import * as visibilityTick from '@/lib/visibility-tick';
 import { initI18nEn } from '@/test/helpers';
-
-jest.mock('@/components/custom/onboarding/flow/deps', () => ({
-    ...jest.requireActual('@/components/custom/onboarding/flow/deps'),
-    useFactTopicSuggestions: () => ({
-        topics: [{ id: 't1', text: 'Amsterdam housing' }],
-        status: 'ready',
-        remove: jest.fn(),
-        addOwn: jest.fn(),
-        suggestMore: jest.fn(),
-    }),
-}));
 
 beforeAll(initI18nEn);
 beforeEach(() => {
@@ -49,16 +36,17 @@ const groups: OnboardingNewsGroup[] = [
     { key: 'follow:s1', storyId: 's1', kind: 'follow', subject: 'Dutch elections', status: 'empty', createdAt: 1, cards: [] },
 ];
 
-it('the fact statement and followed story title render through the translator', async () => {
-    await render(<NewsArea groups={groups} onRetry={jest.fn()} />);
+it('the fact statement renders through the translator', async () => {
+    const fact = groups[0];
+    await render(<NewsPage kind="fact" group={fact} onRetry={jest.fn()} testID="p" />);
     expect(await screen.findByText('मैं काम पर साइकिल चलाता हूं')).toBeTruthy();
-    expect(await screen.findByText('डच चुनाव')).toBeTruthy();
     expect(screen.queryByText('I cycle to work')).toBeNull();
 });
 
-it('a topic chip renders through the translator', async () => {
-    await render(<TopicSuggestions factId="f1" />);
-    expect(await screen.findByText('एम्स्टर्डम आवास')).toBeTruthy();
+it('the followed story title renders through the translator', async () => {
+    const follow = groups[1];
+    await render(<NewsPage kind="follow" group={follow} onRetry={jest.fn()} testID="p" />);
+    expect(await screen.findByText('डच चुनाव')).toBeTruthy();
 });
 
 it('a news card title renders through the translator', async () => {
@@ -70,15 +58,6 @@ it('a news card title renders through the translator', async () => {
     } as unknown as React.ComponentProps<typeof CompactNewsCard>['card'];
     await render(<CompactNewsCard card={card} />);
     expect(await screen.findByText('डच सरकार गिरी')).toBeTruthy();
-});
-
-it('the topic chip row ticks the visibility check on scroll and on content size', async () => {
-    const spy = jest.spyOn(visibilityTick, 'notifyScrollTick');
-    await render(<TopicSuggestions factId="f1" />);
-    const row = await screen.findByText('एम्स्टर्डम आवास');
-    fireEvent.scroll(row, { nativeEvent: { contentOffset: { x: 10, y: 0 } } });
-    fireEvent(row, 'contentSizeChange', 400, 100);
-    expect(spy).toHaveBeenCalledTimes(2);
 });
 
 // A remembered translation flushes on a 1.5 s timer (beforeEach seeds three). Left pending when the

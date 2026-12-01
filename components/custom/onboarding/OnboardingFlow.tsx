@@ -1,10 +1,11 @@
-// The onboarding flow: Meet Mera, then five questions (country, follow 3, facts 3, sources, notification
-// hours), each a sentence on top and the running news list below. Mounted only by OnboardingScreen
-// (the one chokepoint).
+// The onboarding flow, one page at a time: Meet Mera, the world's news, then country, one or two
+// follows, one or two facts, sources and notification hours. Each question is an ask page followed by a
+// news page for its answer; a floating Continue (flow/continue.ts) moves on. Mounted only by
+// OnboardingScreen (the one chokepoint).
 //
 // Resume: the step lives in the `onboarding_step` row (lib/onboarding-data/progress.ts), written on
-// every move, so leaving the app or a kill comes back to the same step. With no row (a reader who was
-// in the old wizard when this build landed) it starts at the first step whose minimum is unmet.
+// every move, so leaving the app or a kill comes back to the same step (a news page whose answer is gone
+// reads as its ask page). With no usable row it starts at the first step whose minimum is unmet.
 // `markOnboardingStarted` still runs first: without the 'false' row a reader killed after one fact
 // would relaunch as done (onboarding-done.ts). The route is restart-blocked, so no hold is taken.
 //
@@ -16,7 +17,6 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import { usePublicationRowPrefs } from '@/components/custom/publication-preferences/use-publication-row-prefs';
 import { Appear } from '@/components/ui/appear';
 import { AccountService } from '@/lib/account-service';
 import { authClient } from '@/lib/auth-client';
@@ -30,25 +30,23 @@ import { notifyScrollTick } from '@/lib/visibility-tick';
 import { OnboardingBackContext, createBackRegistry } from './flow/back';
 import {
     clearOnboardingStep,
-    deleteTrackedStoryById,
     readOnboardingStep,
     startOnboardingBackgroundWork,
     useOnboardingCounts,
     useOnboardingNews,
     warmOnboardingModels,
     writeOnboardingStep,
-    type OnboardingNewsGroup,
 } from './flow/deps';
+import { ContinueContext, useContinue, type ContinueAction } from './flow/continue';
 import { useOnboardingDirection } from './flow/direction';
+import { pageGroup } from '@/lib/onboarding-data/news-groups';
 import {
-    MIN_FACTS,
-    MIN_FOLLOWS,
-    canAdvance,
+    dotNumber,
     firstUnmetStep,
     nextStep,
     previousStep,
-    questionNumber,
-    stillNeeded,
+    resolveStep,
+    skipStep,
     type OnboardingStepId,
 } from './flow/onboarding-step';
 import type { StepProps } from './flow/step-props';
@@ -56,9 +54,9 @@ import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
 import { forgetMarkSpot } from './mark/mark-store';
 import StillMark from './mark/StillMark';
-import NewsArea from './parts/NewsArea';
-import TopBar, { type TopBarAction } from './parts/TopBar';
-import WinningMoment from './parts/WinningMoment';
+import ContinueButton from './parts/ContinueButton';
+import NewsPage from './parts/NewsPage';
+import TopBar from './parts/TopBar';
 import { flushPendingNotificationHours, savePendingNotificationHours } from './pending-notification-hours';
 import CountryStep from './steps/CountryStep';
 import FactsStep from './steps/FactsStep';
@@ -73,21 +71,40 @@ const SESSION_LOOKUP_TIMEOUT_MS = 3_000;
 /** A left-edge swipe this far goes back, like the stack's own edge swipe (decision 17). */
 const EDGE_WIDTH = 24;
 const SWIPE_BACK_PX = 60;
+/** The floating Continue's height (54) and its gap to the edge (16) twice over: the ask pages scroll clear of it. */
+const CONTINUE_CLEARANCE = 86;
 
 
-/** The message screens besides Meet Mera: copy key, testID base, and the step Continue leads to. */
+/** The message screens besides Meet Mera: copy key and testID base (Continue leads to the next page). */
 const INTROS = {
-    followIntro: { key: 'followIntro', id: 'follow-intro', to: 'follow' },
-    factsIntro: { key: 'factsIntro', id: 'facts-intro', to: 'facts' },
-    sourcesIntro: { key: 'newsLives', id: 'sources-intro', to: 'sources' },
+    followIntro: { key: 'followIntro', id: 'follow-intro' },
+    factsIntro: { key: 'factsIntro', id: 'facts-intro' },
 } as const;
 
-const QUESTION_STEPS = {
+const ASK_STEPS = {
     country: CountryStep,
-    follow: FollowStep,
-    facts: FactsStep,
+    follow1: FollowStep,
+    follow2: FollowStep,
+    fact1: FactsStep,
+    fact2: FactsStep,
     sources: SourcesStep,
 } as const;
+
+/** The news page after each ask, and the page it shows. */
+const NEWS_PAGES = {
+    world: { kind: 'world', id: 'world' },
+    countryNews: { kind: 'country', id: 'country' },
+    follow1News: { kind: 'follow', id: 'follow1', nth: 1, moment: 'onboarding.v2.moments.firstFollow' },
+    follow2News: { kind: 'follow', id: 'follow2', nth: 2 },
+    fact1News: { kind: 'fact', id: 'fact1', nth: 1, moment: 'onboarding.v2.moments.firstFact' },
+    fact2News: { kind: 'fact', id: 'fact2', nth: 2 },
+} as const;
+
+/** A news page registers its own Continue: always on, on to the next page. */
+function NewsScreen({ onNext, children }: { onNext: () => void; children: React.ReactNode }) {
+    useContinue({ enabled: true, onPress: onNext });
+    return <>{children}</>;
+}
 
 interface OnboardingFlowProps {
     /** Effective owner, resolved locally by the caller (session id, else `cached_user_id`). */
@@ -101,16 +118,15 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const insets = useSafeAreaInsets();
     const dir = useOnboardingDirection();
     const counts = useOnboardingCounts();
-    const news = useOnboardingNews();
+    const onboardingNews = useOnboardingNews();
     const keyboard = useKeyboardHeight();
     const registry = useMemo(() => createBackRegistry(), []);
-    const prefs = usePublicationRowPrefs();
     const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
-    const newsScrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+    // The floating Continue: the page on screen registers its action here (null: no Continue).
+    const [action, setAction] = useState<ContinueAction | null>(null);
+    const continueRegistry = useMemo(() => ({ set: setAction }), []);
 
     const [step, setStep] = useState<OnboardingStepId | null>(null);
-    // The winning moment on screen; `last` is the third pick, after which the flow moves on by itself.
-    const [moment, setMoment] = useState<{ id: number; text: string; last: boolean } | null>(null);
     // undefined while the row is read; null when there is none.
     const [stored, setStored] = useState<OnboardingStepId | null | undefined>(undefined);
 
@@ -135,45 +151,16 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     // Resume once both the row and the saved counts have been read (never on a false zero).
     useEffect(() => {
         if (step || stored === undefined || !counts) return;
-        setStep(stored ?? firstUnmetStep(counts));
+        setStep(stored ? resolveStep(stored, counts) : firstUnmetStep(counts));
     }, [step, stored, counts]);
 
     const goTo = useCallback((next: OnboardingStepId) => {
         Keyboard.dismiss();
-        setMoment(null);
         setStep(next);
-        // A new step starts at the top of its question and of the news (no offset carried over).
+        // A new page starts at the top (no offset carried over).
         scrollRef.current?.scrollTo({ y: 0, animated: false });
-        newsScrollRef.current?.scrollTo({ y: 0, animated: false });
         void writeOnboardingStep(next).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
     }, []);
-
-    const advance = useCallback(() => {
-        if (!step || !counts || !canAdvance(step, counts)) return;
-        const next = nextStep(step);
-        if (next) goTo(next);
-    }, [step, counts, goTo]);
-
-    // Read by the winning moment's end, two seconds after a render, so the latest is set after commit.
-    const advanceRef = useRef(advance);
-    useEffect(() => {
-        advanceRef.current = advance;
-    }, [advance]);
-
-    // A winning moment when the step's count goes 0 to 1, and when it reaches 3. The first read on
-    // entering a step is never a moment.
-    const watched = !counts ? null : step === 'follow' ? counts.follows : step === 'facts' ? counts.facts : null;
-    const lastCount = useRef<{ step: OnboardingStepId | null; n: number | null }>({ step: null, n: null });
-    useEffect(() => {
-        const before = lastCount.current.step === step ? lastCount.current.n : null;
-        lastCount.current = { step, n: watched };
-        if (before == null || watched == null) return;
-        const kind = step === 'follow' ? 'firstFollow' : 'firstFact';
-        const min = step === 'follow' ? MIN_FOLLOWS : MIN_FACTS;
-        const text =
-            before < min && watched >= min ? t('onboarding.v2.moments.third') : before === 0 && watched === 1 ? t(`onboarding.v2.moments.${kind}`) : null;
-        if (text) setMoment((m) => ({ id: (m?.id ?? 0) + 1, text, last: watched >= min }));
-    }, [step, watched, t]);
 
     /** Back closes the keyboard or an open overlay first, then goes one step back; Meet Mera stays. */
     const back = useCallback((): boolean => {
@@ -182,10 +169,10 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             return true;
         }
         if (registry.closeTop()) return true;
-        const prev = step ? previousStep(step) : null;
+        const prev = step && counts ? previousStep(step, counts) : null;
         if (prev) goTo(prev);
         return true;
-    }, [registry, step, goTo]);
+    }, [registry, step, counts, goTo]);
 
     useEffect(() => {
         const sub = BackHandler.addEventListener('hardwareBackPress', back);
@@ -204,24 +191,6 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         [dir.rtl, back],
     );
 
-    /** The × on a pick's news group: a follow stops (the same delete as unticking it), a source loses its star. */
-    const removeGroup = (group: OnboardingNewsGroup) => {
-        const failed = (error: unknown) => logger.warn('[onboarding] pick not removed', { error: String(error) });
-        if (group.kind === 'follow' && group.storyId) {
-            void deleteTrackedStoryById(group.storyId).catch(failed);
-        } else if (group.kind === 'sources' && group.source) {
-            const { key, publisherId, names } = group.source;
-            // Unset through the shared row writer, as Sources' own star does (it fetches the full name set).
-            prefs
-                .publisherRow({
-                    publisherId: publisherId ?? key,
-                    sourceNames: publisherId ? undefined : [...names],
-                    rawName: group.subject ?? names[0] ?? key,
-                })
-                .onStar();
-        }
-    };
-
     const finish = useCallback(
         async (hours: number[]) => {
             try {
@@ -238,7 +207,16 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         [userId, onComplete],
     );
 
-    return <View style={[styles.root, { backgroundColor: colors.base }]}>{renderStep()}</View>;
+    return (
+        <ContinueContext.Provider value={continueRegistry}>
+            <View style={[styles.root, { backgroundColor: colors.base }]}>
+                {renderStep()}
+                {step && counts && action ? (
+                    <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={action.onPress} />
+                ) : null}
+            </View>
+        </ContinueContext.Provider>
+    );
 
     function renderStep() {
         if (!step || !counts) return <StillMark />;
@@ -246,20 +224,21 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         if (step === 'meet') {
             return (
                 <View style={styles.root} testID="onboarding-screen">
-                    <MeetMeraStep onStart={() => goTo('country')} />
+                    <MeetMeraStep onStart={() => goTo('world')} />
                 </View>
             );
         }
 
-        if (step === 'followIntro' || step === 'factsIntro' || step === 'sourcesIntro') {
+        if (step === 'followIntro' || step === 'factsIntro') {
             const intro = INTROS[step];
-            const prev = previousStep(step);
+            const prev = previousStep(step, counts);
+            const next = nextStep(step);
             return (
                 <View style={styles.root} testID="onboarding-screen">
                     <MessageStep
                         line={t(`onboarding.v2.${intro.key}.line`)}
                         button={t(`onboarding.v2.${intro.key}.continue`)}
-                        onNext={() => goTo(intro.to)}
+                        onNext={() => next && goTo(next)}
                         onBack={prev ? () => goTo(prev) : undefined}
                         testID={`onboarding-${intro.id}`}
                         buttonTestID={`onboarding-${intro.id}-continue`}
@@ -269,31 +248,15 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         }
 
         // A step calls onDone only after its own save resolved, before the live counts have seen the row, so
-        // it moves on without the minimum check (`advance` would read the counts from before the save).
-        const done = () => {
-            const next = nextStep(step);
-            if (next) goTo(next);
-        };
-        const props: StepProps = { userId, counts, news, onDone: done };
-        const Question = step === 'notifications' ? null : QUESTION_STEPS[step];
-        let action: TopBarAction | undefined;
-        if (step === 'follow' || step === 'facts') {
-            action = {
-                kind: 'next',
-                enabled: canAdvance(step, counts),
-                onPress: advance,
-                left: stillNeeded(step, counts),
-                lockedToast: t(step === 'follow' ? 'onboarding.v2.top.lockedFollow' : 'onboarding.v2.top.lockedFacts'),
-            };
-        } else if (step === 'sources') {
-            action = counts.sources > 0 ? { kind: 'next', enabled: true, onPress: advance, left: 0 } : { kind: 'skip', onPress: advance };
-        }
-        const counter =
-            step === 'follow'
-                ? { count: Math.min(counts.follows, MIN_FOLLOWS), total: MIN_FOLLOWS }
-                : step === 'facts'
-                  ? { count: Math.min(counts.facts, MIN_FACTS), total: MIN_FACTS }
-                  : undefined;
+        // it moves on without looking at them.
+        const next = nextStep(step);
+        const skipTo = skipStep(step);
+        const onDone = () => next && goTo(next);
+        const onSkip = step === 'follow2' || step === 'fact2' || step === 'sources' ? () => skipTo && goTo(skipTo) : undefined;
+        const news = step in NEWS_PAGES ? NEWS_PAGES[step as keyof typeof NEWS_PAGES] : null;
+        const nth = 'nth' in (news ?? {}) ? (news as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
+        const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;
+        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone };
 
         return (
             <OnboardingBackContext.Provider value={registry}>
@@ -304,47 +267,31 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         style={[styles.root, { paddingTop: insets.top, paddingBottom: keyboard }]}
                         testID="onboarding-screen"
                     >
-                        <TopBar question={questionNumber(step) ?? 1} onBack={back} counter={counter} action={action} />
-                        {/* The question keeps its natural height and stays put; it scrolls only when it alone is
-                            taller than the space (very large text). */}
-                        <ScrollView
-                            ref={scrollRef}
-                            style={styles.question}
-                            keyboardShouldPersistTaps="handled"
-                            contentContainerStyle={styles.questionContent}
-                            testID={`onboarding-step-${step}`}
-                            onScroll={notifyScrollTick}
-                            scrollEventThrottle={16}
-                            onContentSizeChange={notifyScrollTick}
-                        >
-                            {moment ? (
-                                <WinningMoment
-                                    key={moment.id}
-                                    text={moment.text}
-                                    onEnd={() => {
-                                        setMoment(null);
-                                        if (moment.last) advanceRef.current();
-                                    }}
+                        <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} />
+                        {news ? (
+                            <NewsScreen key={step} onNext={onDone}>
+                                <NewsPage
+                                    kind={news.kind}
+                                    group={pageGroup(onboardingNews.groups, news.kind, nth)}
+                                    moment={'moment' in news ? t(news.moment) : undefined}
+                                    onRetry={onboardingNews.retry}
+                                    testID={`onboarding-news-${news.id}`}
                                 />
-                            ) : null}
-                            <Appear key={step} rise={0}>
-                                {Question ? <Question {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
-                            </Appear>
-                        </ScrollView>
-                        {/* The news is only a preview: it gets the height left, keyboard up or down, and is the one
-                            thing that scrolls. Sources and Notifications have none. */}
-                        {step === 'sources' || step === 'notifications' ? null : (
+                            </NewsScreen>
+                        ) : (
                             <ScrollView
-                                ref={newsScrollRef}
+                                ref={scrollRef}
                                 style={styles.fill}
                                 keyboardShouldPersistTaps="handled"
-                                contentContainerStyle={[styles.newsContent, { paddingBottom: keyboard > 0 ? 16 : insets.bottom + 24 }]}
-                                testID="onboarding-news-scroll"
+                                contentContainerStyle={[styles.askContent, { paddingBottom: CONTINUE_CLEARANCE + (keyboard > 0 ? 0 : insets.bottom) }]}
+                                testID={`onboarding-step-${step}`}
                                 onScroll={notifyScrollTick}
                                 scrollEventThrottle={16}
                                 onContentSizeChange={notifyScrollTick}
                             >
-                                <NewsArea groups={news.groups} onRetry={news.retry} onRemove={removeGroup} />
+                                <Appear key={step} rise={0}>
+                                    {Ask ? <Ask {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
+                                </Appear>
                             </ScrollView>
                         )}
                     </View>
@@ -353,6 +300,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         );
     }
 }
+
 
 /** The server half of the finish. Never holds the reader: each call is best effort, and the launch
  *  gate resends the hours on the next online start. */
@@ -373,8 +321,5 @@ async function finishInBackground(fallbackUserId: string): Promise<void> {
 const styles = StyleSheet.create({
     root: { flex: 1 },
     fill: { flex: 1 },
-    // Natural height, never more than the space: news (basis 0) gives way first.
-    question: { flexGrow: 0, flexShrink: 1 },
-    questionContent: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 20 },
-    newsContent: { paddingHorizontal: 20, paddingTop: 4 },
+    askContent: { paddingHorizontal: 20, paddingTop: 8 },
 });
