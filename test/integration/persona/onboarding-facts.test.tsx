@@ -77,21 +77,18 @@ describe('the empty blank', () => {
 });
 
 describe('the matches', () => {
-    it('closing the keyboard asks cleanFact once; the matches replace the examples, the reader’s words last', async () => {
+    it('typing shows Mera’s matches after a short pause, like follow, the reader’s words last', async () => {
         mockClean.mockResolvedValue([
             { display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' },
             { display: 'Ik fiets', statement: 'I cycle', skillId: 'topics/interest' },
         ]);
         await open();
         await fireEvent.changeText(input(), 'fiets naar werk');
-        expect(mockClean).not.toHaveBeenCalled();
         expect(screen.queryByTestId('chat-sample')).toBeNull();
-        await fireEvent(input(), 'submitEditing');
-        await fireEvent(input(), 'blur');
-        await screen.findByTestId('onboarding-fact-pick-0');
-        expect(mockClean).toHaveBeenCalledTimes(1);
+        // No Return and no keyboard close: the pause alone asks Mera.
+        await screen.findByTestId('onboarding-fact-pick-0', undefined, { timeout: 4000 });
+        expect(screen.getByText('Ik fiets naar mijn werk')).toBeTruthy();
         expect(screen.getByText('fiets naar werk (as I wrote it)')).toBeTruthy();
-        expect(screen.queryByTestId('chat-sample')).toBeNull();
     });
 
     it('a tap fills the blank and turns Continue on without saving; Continue saves and moves on', async () => {

@@ -1,20 +1,19 @@
 // The fact ask page (boards 57, 59): "I ___".
-// An empty blank shows the cycling profile examples (ChatSample). Typing shows nothing until the keyboard
-// closes; then Mera's versions (cleanFact, asked once per changed text) take that place, "(as I wrote it)"
-// last, with a placeholder while they load. A tap fills the blank and turns Continue on; nothing is saved
+// An empty blank shows the cycling profile examples (ChatSample). With 2+ characters Mera's versions
+// (cleanFact, after the same short pause in typing as follow) take that place, "(as I wrote it)" last,
+// with a placeholder while they load. A tap fills the blank and turns Continue on; nothing is saved
 // until Continue, which saves the fact (starting its topics and the feed sync) and moves to its news page,
 // whose loading mark covers the wait. Editing after a tap turns Continue off, so Back has nothing to undo.
 // A later visit (the nth fact exists) shows the stored statement through translation, as on Profile, with
 // Continue on. A tap edits it; the new one replaces it on the next Continue, and the old fact goes only then.
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import logger from '@/lib/logger';
-import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -25,10 +24,10 @@ import {
   deleteFact,
   saveOnboardingFact,
   useOnboardingModelReach,
+  useOnboardingSuggest,
   usePickSlots,
   useStoredFacts,
   writeSlot,
-  type FactVersion,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
@@ -49,7 +48,6 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
-  const language = useAppLanguage();
   const reach = useOnboardingModelReach();
   const code = counts.country ?? '';
   const modelCountry = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
@@ -72,38 +70,13 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const keepSaved = !editing;
   const ready = keepSaved ? !!answer : choice !== null && choice.display === typed;
 
-  // ── Mera's versions, asked once when the keyboard closes on changed text ──
-  const [asked, setAsked] = useState<{ text: string; versions: FactVersion[] | null; loading: boolean } | null>(null);
-  const lastAsked = useRef('');
-  const abort = useRef<AbortController | null>(null);
-  const latest = useRef({ typed, choice, editing });
-  useEffect(() => {
-    latest.current = { typed, choice, editing };
-  });
-  const askMera = () => {
-    const now = latest.current;
-    const words = now.typed.trim();
-    // A filled-in match is the reader's choice, not a new thing to ask about.
-    if (!now.editing || !words || words === lastAsked.current || now.choice?.display === now.typed) return;
-    lastAsked.current = words;
-    abort.current?.abort();
-    if (reach === 'none' || !modelCountry) {
-      setAsked({ text: words, versions: null, loading: false });
-      return;
-    }
-    const controller = new AbortController();
-    abort.current = controller;
-    setAsked({ text: words, versions: null, loading: true });
-    cleanFact({ typed: words, country: modelCountry }, { language, signal: controller.signal }).then(
-      (versions) => !controller.signal.aborted && setAsked({ text: words, versions, loading: false }),
-      () => !controller.signal.aborted && setAsked({ text: words, versions: null, loading: false }),
-    );
-  };
-  useEffect(() => {
-    const sub = Keyboard.addListener('keyboardDidHide', askMera);
-    return () => sub.remove();
-  });
-  useEffect(() => () => abort.current?.abort(), []);
+  // ── Mera's versions, asked after a short pause in typing, as follow does ──
+  const matching = !ready && text.length >= 2;
+  const cleanInput = useMemo(
+    () => (matching && modelCountry && reach !== 'none' ? { typed: text, country: modelCountry } : null),
+    [matching, modelCountry, reach, text],
+  );
+  const versions = useOnboardingSuggest(cleanFact, cleanInput, { minChars: 2 });
 
   const pick = (next: Choice) => {
     Keyboard.dismiss();
@@ -134,24 +107,22 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   };
   useContinue({ enabled: ready && !saving, onPress: () => void save() });
 
-  const versions = !ready && asked && asked.text === text ? asked : null;
-  const rows: PickRowItem[] = versions
-    ? [
-        ...(versions.versions ?? []).map((v, i) => ({
-          key: `mera-${i}`,
-          label: v.display,
-          fromMera: true,
-          onPress: () => pick({ statement: v.statement, skillId: v.skillId, display: v.display }),
-          testID: `onboarding-fact-pick-${i}`,
-        })),
-        {
-          key: 'own',
-          label: t('onboarding.v2.options.asWritten', { text }),
-          onPress: () => pick({ statement: fillBlank(factTemplate, text), display: text }),
-          testID: 'onboarding-fact-pick-own',
-        },
-      ]
-    : [];
+  const meraRows = matching ? (versions.data ?? []) : [];
+  const rows: PickRowItem[] = [
+    ...meraRows.map((v, i) => ({
+      key: `mera-${i}`,
+      label: v.display,
+      fromMera: true,
+      onPress: () => pick({ statement: v.statement, skillId: v.skillId, display: v.display }),
+      testID: `onboarding-fact-pick-${i}`,
+    })),
+    {
+      key: 'own',
+      label: t('onboarding.v2.options.asWritten', { text }),
+      onPress: () => pick({ statement: fillBlank(factTemplate, text), display: text }),
+      testID: 'onboarding-fact-pick-own',
+    },
+  ];
 
   return (
     <View style={styles.root} testID="onboarding-facts">
@@ -184,18 +155,14 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
           }}
           fieldLabel={t('onboarding.v2.facts.field')}
           returnKeyType="done"
-          onSubmitEditing={() => {
-            askMera();
-            Keyboard.dismiss();
-          }}
-          onBlur={askMera}
+          onSubmitEditing={Keyboard.dismiss}
           testID="onboarding-fact"
         />
       )}
       {/* What people tell Mera, cycling, the same examples as an empty Profile (owner). */}
       {!keepSaved && !text ? <ChatSample kind="profile" /> : null}
-      {versions ? (
-        <PickList rows={rows} pending={versions.loading ? 3 : 0} testID="onboarding-fact-pick" />
+      {matching ? (
+        <PickList rows={rows} pending={versions.loading && meraRows.length === 0 ? 3 : 0} testID="onboarding-fact-pick" />
       ) : null}
     </View>
   );
