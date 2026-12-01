@@ -32,7 +32,7 @@ interface Lang {
   /** Letters of the reader's script, for display fields. */
   script: RegExp;
   headlines: string[];
-  /** Typed follow queries; Hindi carries a Devanagari and a Latin-typed one, both of which must get Hindi labels. */
+  /** Typed follow queries: a home topic and a global one (the local-story rule), and for Hindi a Latin-typed one too. */
   followTyped: string[];
   placeTyped: string[];
   factTyped: string[];
@@ -44,12 +44,12 @@ const LANGS: Lang[] = [
   {
     code: 'en', languageName: 'English', country: { code: 'GB', name: 'United Kingdom' }, script: LATIN, home: 'Manchester',
     headlines: ['Junior doctors announce new strike dates', 'Bank of England holds interest rates', 'Rail fares to rise in March', 'Water company fined over sewage spills', 'Premier League club sold to US investors', 'Energy price cap to fall in January', 'Housing target missed again, report says', 'Storm warning issued for the north west'],
-    followTyped: ['housing cri'], placeTyped: ['ancoats', 'Manchester'], factTyped: ['work as a nurse at the royal infirmary', 'have two kids in primary school'],
+    followTyped: ['housing cri', 'climate ch'], placeTyped: ['ancoats', 'Manchester'], factTyped: ['work as a nurse at the royal infirmary', 'have two kids in primary school'],
   },
   {
     code: 'nl', languageName: 'Dutch', country: { code: 'NL', name: 'Netherlands' }, script: LATIN, home: 'Amsterdam',
     headlines: ['Cabinet agrees on new housing plan', 'NS cancels trains during storm', 'Dutch central bank warns on mortgages', 'Schiphol flight cap court ruling', 'Farmers protest nitrogen rules again', 'Ajax sacks coach after defeat', 'Rents in Amsterdam rise ten percent', 'Healthcare premiums go up next year'],
-    followTyped: ['woningno'], placeTyped: ['nieuw west', 'Amsterdam'], factTyped: ['werk als leraar op een basisschool', 'fiets elke dag naar de zuidas'],
+    followTyped: ['woningno', 'kunstmatige intel'], placeTyped: ['nieuw west', 'Amsterdam'], factTyped: ['werk als leraar op een basisschool', 'fiets elke dag naar de zuidas'],
   },
   {
     code: 'hi', languageName: 'Hindi', country: { code: 'IN', name: 'India' }, script: /\p{Script=Devanagari}/u, home: 'Mumbai',
@@ -64,7 +64,7 @@ const LANGS: Lang[] = [
   {
     code: 'ja', languageName: 'Japanese', country: { code: 'JP', name: 'Japan' }, script: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, home: 'Tokyo',
     headlines: ['Yen falls to new low against dollar', 'Bank of Japan raises interest rates', 'Earthquake warning lifted in Noto', 'Rice prices climb for third month', 'Shinkansen delays after heavy snow', 'Tokyo rents hit record high', 'Government plans new childcare support', 'Baseball star signs new contract'],
-    followTyped: ['円安'], placeTyped: ['下北沢', '東京'], factTyped: ['東京の病院で看護師として働いています', '毎日電車で通勤しています'],
+    followTyped: ['円安', '人工知能'], placeTyped: ['下北沢', '東京'], factTyped: ['東京の病院で看護師として働いています', '毎日電車で通勤しています'],
   },
 ];
 
@@ -143,6 +143,8 @@ interface Row {
   kinds?: string[];
   value: unknown;
   error?: string;
+  /** The country the call was made for (English name). */
+  country?: string;
   /** The follow completion was asked a second time (all labels outside the reader's script). */
   retried?: boolean;
 }
@@ -222,7 +224,7 @@ async function main(): Promise<void> {
       const row: Row = {
         lang: c.lang.code, case: c.name, run, ms: r.latencyMs, parsed: value !== undefined, count: list.length,
         rawDash: DASH.test(r.content), displayScriptShare: display ? share(display, c.lang.script) : null,
-        englishShare: english ? share(english, LATIN) : null, value: value ?? r.content, ...(r.error ? { error: r.error } : {}), ...(retried ? { retried } : {}),
+        englishShare: english ? share(english, LATIN) : null, value: value ?? r.content, ...(r.error ? { error: r.error } : {}), ...(retried ? { retried } : {}), country: c.input.country,
       };
       if (c.input.task === 'places' && value) {
         let ok = 0;
@@ -270,6 +272,22 @@ async function main(): Promise<void> {
     const off = labels.filter((l) => share(l, lang.script) < 0.5);
     const retries = rows.filter((r) => r.lang === lang.code && r.retried).length;
     console.log(`follow labels ${lang.code} (${retries} retried): ${off.length} of ${labels.length} not in the reader's script${off.length ? ` (${off.slice(0, 3).join('; ')})` : ''}`); // eslint-disable-line no-console
+  }
+  // A follow answer is local when one option's English search names the home country (or its adjective).
+  const COUNTRY_WORDS: Record<string, RegExp> = {
+    'United Kingdom': /\b(UK|United Kingdom|Britain|British|England|English)\b/i,
+    Netherlands: /\b(Netherlands|Dutch|Holland)\b/i,
+    India: /\b(India|Indian)\b/i,
+    Egypt: /\b(Egypt|Egyptian)\b/i,
+    Japan: /\b(Japan|Japanese)\b/i,
+  };
+  for (const lang of LANGS) {
+    const answers = rows.filter((r) => r.lang === lang.code && r.case.startsWith('follow-complete') && r.parsed);
+    const local = answers.filter((r) => {
+      const re = COUNTRY_WORDS[r.country ?? ''];
+      return !!re && ((r.value as { options?: { search?: unknown }[] }).options ?? []).some((o) => re.test(String(o.search ?? '')));
+    });
+    console.log(`follow local ${lang.code}: ${local.length} of ${answers.length} answers hold a home-country story`); // eslint-disable-line no-console
   }
   const inv = rows.filter((r) => Array.isArray(r.inventedTokens));
   console.log(`clean fact (Latin typed): ${inv.filter((r) => (r.inventedTokens ?? []).length > 0).length} of ${inv.length} replies added a capitalised word or number`); // eslint-disable-line no-console
