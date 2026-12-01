@@ -281,11 +281,6 @@
       "endBody": "Mera arka planda okumaya devam ediyor. Daha sonra tekrar bak.",
       "seenLabel": "Zaten gördüğün haberler"
     },
-    "firstFeed": {
-      "body": "Mera bugünün haberlerini senin için okuyor. İlgi alanların telefonunda kalır, bu yüzden hiçbir sunucu senin hakkında bir akış tutmaz. Bu yüzden Mera uygulamayı açtığında okumaya başlar.",
-      "link": "Mera bunu gizli nasıl tutuyor",
-      "dismiss": "Kapat"
-    },
     "moreReports_one": "{{count}} rapor daha",
     "moreReports_other": "{{count}} rapor daha",
     "homeChipHint": "Akışını başlatmak için Mera'ya nerede yaşadığını söyle.",

@@ -269,11 +269,6 @@
       "endBody": "Mera tiếp tục đọc ở chế độ nền. Bạn quay lại sau nhé.",
       "seenLabel": "Tin bạn đã xem"
     },
-    "firstFeed": {
-      "body": "Mera đang đọc tin tức hôm nay cho bạn. Sở thích của bạn chỉ nằm trên điện thoại này, nên không máy chủ nào giữ một bảng tin về bạn. Vì vậy Mera bắt đầu đọc khi bạn mở ứng dụng.",
-      "link": "Mera giữ điều này riêng tư như thế nào",
-      "dismiss": "Đóng"
-    },
     "moreReports_one": "{{count}} bài viết khác",
     "moreReports_other": "{{count}} bài viết khác",
     "homeChipHint": "Cho Mera biết bạn sống ở đâu để bắt đầu bảng tin của bạn.",

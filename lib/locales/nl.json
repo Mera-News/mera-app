@@ -281,11 +281,6 @@
       "endBody": "Mera blijft op de achtergrond lezen. Kom later nog eens kijken.",
       "seenLabel": "Verhalen die je al hebt gezien"
     },
-    "firstFeed": {
-      "body": "Mera leest het nieuws van vandaag voor je. Je interesses blijven op je telefoon, dus geen server bewaart een feed over jou. Daarom begint Mera met lezen zodra je de app opent.",
-      "link": "Zo houdt Mera dit privé",
-      "dismiss": "Sluiten"
-    },
     "moreReports_one": "{{count}} extra bericht",
     "moreReports_other": "{{count}} extra berichten",
     "homeChipHint": "Vertel Mera waar je woont om je feed te starten.",

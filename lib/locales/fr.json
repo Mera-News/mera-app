@@ -287,11 +287,6 @@
       "endBody": "Mera continue de lire en arrière-plan. Revenez plus tard.",
       "seenLabel": "Articles que vous avez déjà vus"
     },
-    "firstFeed": {
-      "body": "Mera lit les actualités du jour pour vous. Vos centres d'intérêt restent sur votre téléphone, donc aucun serveur ne conserve de fil vous concernant. C'est pourquoi Mera commence à lire dès que vous ouvrez l'application.",
-      "link": "Comment Mera garde cela privé",
-      "dismiss": "Ignorer"
-    },
     "moreReports_one": "{{count}} autre reportage",
     "moreReports_other": "{{count}} autres reportages",
     "homeChipHint": "Dites à Mera où vous habitez pour démarrer votre Fil d'actu.",

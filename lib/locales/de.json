@@ -281,11 +281,6 @@
       "endBody": "Mera liest im Hintergrund weiter. Schau später noch einmal vorbei.",
       "seenLabel": "Geschichten, die du schon gesehen hast"
     },
-    "firstFeed": {
-      "body": "Mera liest heute die Nachrichten für dich. Deine Interessen bleiben auf deinem Telefon, daher speichert kein Server einen Feed über dich. Deshalb beginnt Mera mit dem Lesen, sobald du die App öffnest.",
-      "link": "So schützt Mera deine Privatsphäre",
-      "dismiss": "Schließen"
-    },
     "moreReports_one": "{{count}} weiterer Bericht",
     "moreReports_other": "{{count}} weitere Berichte",
     "homeChipHint": "Sag Mera, wo du wohnst, damit dein Feed startet.",

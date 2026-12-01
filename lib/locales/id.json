@@ -269,11 +269,6 @@
       "endBody": "Mera terus membaca di latar belakang. Periksa lagi nanti.",
       "seenLabel": "Cerita yang sudah Anda lihat"
     },
-    "firstFeed": {
-      "body": "Mera sedang membaca berita hari ini untuk Anda. Apa yang Anda ceritakan kepada Mera tetap di ponsel ini, jadi tidak ada server yang menyimpan feed tentang Anda. Itulah sebabnya Mera mulai membaca saat Anda membuka aplikasi.",
-      "link": "Cara Mera menjaga privasi ini",
-      "dismiss": "Tutup"
-    },
     "moreReports_one": "{{count}} laporan lagi",
     "moreReports_other": "{{count}} laporan lagi",
     "homeChipHint": "Beri tahu Mera tempat tinggal Anda untuk memulai feed Anda.",

@@ -327,11 +327,6 @@
       "mixedBody_many": "Jeszcze {{count}} historii to takie, które już widziałeś albo które raczej nie będą dla Ciebie ważne.",
       "seenLabel": "Historie, które już widziałeś"
     },
-    "firstFeed": {
-      "body": "Mera czyta dla Ciebie dzisiejsze wiadomości. Twoje zainteresowania zostają w telefonie, więc żaden serwer nie przechowuje Twojego Strumienia. Dlatego Mera zaczyna czytać, gdy otwierasz aplikację.",
-      "link": "Jak Mera zachowuje prywatność",
-      "dismiss": "Zamknij"
-    },
     "moreReports_one": "{{count}} kolejny raport",
     "moreReports_other": "{{count}} kolejnych raportów",
     "homeChipHint": "Powiedz Merze, gdzie mieszkasz, aby zacząć swój Strumień.",

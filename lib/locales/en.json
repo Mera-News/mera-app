@@ -319,11 +319,6 @@
       "endBody": "Mera keeps reading in the background. Check back later.",
       "seenLabel": "Stories you already saw"
     },
-    "firstFeed": {
-      "body": "Mera is reading today's news for you. What you tell Mera stays on this phone, so no server keeps a feed about you. That's why Mera starts reading when you open the app.",
-      "link": "How Mera keeps this private",
-      "dismiss": "Dismiss"
-    },
     "moreReports_one": "{{count}} more report",
     "moreReports_other": "{{count}} more reports",
     "homeChipHint": "Tell Mera where you live to start your feed.",
