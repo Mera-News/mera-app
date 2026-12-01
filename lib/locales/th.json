@@ -360,7 +360,8 @@
         "nextLocked": "เพิ่มอีก {{left}} รายการเพื่อไปต่อ",
         "lockedFollow": "กรุณาติดตามเรื่องราวสักสองสามเรื่อง",
         "lockedFacts": "กรุณาเพิ่มข้อเท็จจริงเกี่ยวกับคุณสักสองสามข้อ",
-        "hideKeyboard": "ซ่อนแป้นพิมพ์"
+        "hideKeyboard": "ซ่อนแป้นพิมพ์",
+        "continue": "Continue"
       },
       "meet": {
         "line": "สวัสดี ฉันคือเมร่า ผู้ช่วยข่าว AI ที่ให้ความเป็นส่วนตัวกับสิ่งที่คุณเล่าให้ฟัง ฉันหาข่าวที่สำคัญกับคุณ",
@@ -374,7 +375,8 @@
       },
       "follow": {
         "sentence": "ฉันอยากติดตาม {blank}",
-        "field": "เรื่องที่จะติดตาม"
+        "field": "เรื่องที่จะติดตาม",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "ใน {{country}} ฉันอาศัยอยู่ที่ {blank}",
@@ -395,7 +397,8 @@
         "sentence": "ฉัน {blank}",
         "field": "ข้อเท็จจริงเกี่ยวกับคุณ",
         "add": "เพิ่มข้อเท็จจริงนี้",
-        "saveFailed": "ไม่สามารถบันทึกข้อเท็จจริงนี้ได้. ลองอีกครั้ง."
+        "saveFailed": "ไม่สามารถบันทึกข้อเท็จจริงนี้ได้. ลองอีกครั้ง.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "ฉันอ่าน {blank}",
@@ -415,7 +418,7 @@
         "finish": "เสร็จสิ้น"
       },
       "news": {
-        "world": "ข่าวเด่นทั่วโลก",
+        "world": "Top headlines from around the world",
         "country": "ข่าวเด่นจาก {{country}}",
         "follow": "ข่าวของเรื่องที่คุณติดตาม",
         "followEmpty": "ยังไม่มีอะไร. เมร่าจะคอยติดตามเรื่องนี้ให้คุณ.",
@@ -462,6 +465,13 @@
       "newsLives": {
         "line": "คุณจะพบทั้งหมดนี้ได้ในฟีดของคุณ เมร่าอ่านข่าวอยู่เรื่อย ๆ และเพิ่มสิ่งที่สำคัญกับคุณเมื่อเกิดขึ้น",
         "continue": "ดำเนินการต่อ"
+      },
+      "world": {
+        "line": "Tap Continue to tell เมร่า where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

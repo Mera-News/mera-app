@@ -374,7 +374,8 @@
         "nextLocked": "Voeg nog {{left}} toe om door te gaan",
         "lockedFollow": "Volg alsjeblieft een paar verhalen",
         "lockedFacts": "Voeg alsjeblieft een paar feiten toe",
-        "hideKeyboard": "Toetsenbord verbergen"
+        "hideKeyboard": "Toetsenbord verbergen",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Hoi, ik ben Mera, je privé AI-nieuwsassistent. Ik vind het nieuws dat voor jou telt.",
@@ -388,7 +389,8 @@
       },
       "follow": {
         "sentence": "Ik wil {blank} volgen",
-        "field": "Een verhaal om te volgen"
+        "field": "Een verhaal om te volgen",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "In {{country}} woon ik in {blank}",
@@ -409,7 +411,8 @@
         "sentence": "Ik {blank}",
         "field": "Een feit over jou",
         "add": "Dit feit toevoegen",
-        "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw."
+        "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Ik lees {blank}",
@@ -429,7 +432,7 @@
         "finish": "Klaar"
       },
       "news": {
-        "world": "Topkoppen in de wereld",
+        "world": "Top headlines from around the world",
         "country": "Topkoppen uit {{country}}",
         "follow": "Koppen voor verhalen die je volgt",
         "followEmpty": "Nog niets. Mera houdt dit verhaal voor je in de gaten.",
@@ -476,6 +479,13 @@
       "newsLives": {
         "line": "Je vindt dit allemaal in je Feed. Mera blijft lezen en voegt toe wat voor jou telt, zodra het gebeurt.",
         "continue": "Doorgaan"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

@@ -426,7 +426,8 @@
         "nextLocked": "Додайте ще {{left}}, щоб продовжити",
         "lockedFollow": "Будь ласка, відстежте кілька історій",
         "lockedFacts": "Будь ласка, додайте кілька фактів",
-        "hideKeyboard": "Сховати клавіатуру"
+        "hideKeyboard": "Сховати клавіатуру",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Привіт, я Мера, ваш приватний ШІ-помічник з новин. Я знаходжу новини, які важливі для вас.",
@@ -440,7 +441,8 @@
       },
       "follow": {
         "sentence": "Я хочу відстежувати {blank}",
-        "field": "Історія для відстеження"
+        "field": "Історія для відстеження",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "У {{country}} я живу в {blank}",
@@ -461,7 +463,8 @@
         "sentence": "Я {blank}",
         "field": "Факт про вас",
         "add": "Додати цей факт",
-        "saveFailed": "Не вдалося зберегти цей факт. Спробуйте ще раз."
+        "saveFailed": "Не вдалося зберегти цей факт. Спробуйте ще раз.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Я читаю {blank}",
@@ -481,7 +484,7 @@
         "finish": "Готово"
       },
       "news": {
-        "world": "Головні новини світу",
+        "world": "Top headlines from around the world",
         "country": "Головні новини: {{country}}",
         "follow": "Новини про історії, які ви відстежуєте",
         "followEmpty": "Поки що нічого немає. Мера стежить за цією історією для вас.",
@@ -528,6 +531,13 @@
       "newsLives": {
         "line": "Усе це ви знайдете у вашій Стрічці. Мера продовжує читати й додає те, що важливо для вас, щойно це з'являється.",
         "continue": "Продовжити"
+      },
+      "world": {
+        "line": "Tap Continue to tell Мера where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

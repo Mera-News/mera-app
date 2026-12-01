@@ -360,7 +360,8 @@
         "nextLocked": "続けるには、あと{{left}}件追加してください",
         "lockedFollow": "まずストーリーをいくつかフォローしてください",
         "lockedFacts": "まずファクトをいくつか追加してください",
-        "hideKeyboard": "キーボードを閉じる"
+        "hideKeyboard": "キーボードを閉じる",
+        "continue": "Continue"
       },
       "meet": {
         "line": "こんにちは、私はメラです。プライベートなAIニュースアシスタントとして、あなたにとって大切なニュースを見つけます。",
@@ -374,7 +375,8 @@
       },
       "follow": {
         "sentence": "{blank}をフォローしたいです",
-        "field": "フォローするストーリー"
+        "field": "フォローするストーリー",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "{{country}}で、私は{blank}に住んでいます",
@@ -395,7 +397,8 @@
         "sentence": "私は{blank}",
         "field": "あなたについてのファクト",
         "add": "このファクトを追加",
-        "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。"
+        "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "私は{blank}を読みます",
@@ -415,7 +418,7 @@
         "finish": "完了"
       },
       "news": {
-        "world": "世界の主要ニュース",
+        "world": "Top headlines from around the world",
         "country": "{{country}}の主要ニュース",
         "follow": "フォロー中のストーリーの見出し",
         "followEmpty": "まだありません。メラがこのストーリーを見守っています。",
@@ -462,6 +465,13 @@
       "newsLives": {
         "line": "これらはすべてフィードで見られます。メラは読み続け、あなたに大切なことが起きるたびに追加します。",
         "continue": "続ける"
+      },
+      "world": {
+        "line": "Tap Continue to tell メラ where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

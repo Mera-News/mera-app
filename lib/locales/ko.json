@@ -360,7 +360,8 @@
         "nextLocked": "{{left}}개 더 추가하면 계속할 수 있어요",
         "lockedFollow": "스토리를 몇 개 팔로우해 주세요",
         "lockedFacts": "사실을 몇 가지 추가해 주세요",
-        "hideKeyboard": "키보드 숨기기"
+        "hideKeyboard": "키보드 숨기기",
+        "continue": "Continue"
       },
       "meet": {
         "line": "저는 회원님의 AI 뉴스 도우미 메라예요. 회원님이 알려 주시는 내용은 비공개로 지키며, 중요한 뉴스를 찾아 드려요.",
@@ -374,7 +375,8 @@
       },
       "follow": {
         "sentence": "{blank} 팔로우하고 싶어요",
-        "field": "팔로우할 스토리"
+        "field": "팔로우할 스토리",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "{{country}}, {blank}에 살아요",
@@ -395,7 +397,8 @@
         "sentence": "저는 {blank}",
         "field": "회원님에 대한 사실",
         "add": "이 사실 추가",
-        "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요."
+        "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "{blank}에서 기사를 읽어요",
@@ -415,7 +418,7 @@
         "finish": "완료"
       },
       "news": {
-        "world": "전 세계 주요 뉴스",
+        "world": "Top headlines from around the world",
         "country": "{{country}}의 주요 뉴스",
         "follow": "팔로우한 스토리의 뉴스",
         "followEmpty": "아직 없어요. 메라가 이 스토리를 계속 지켜볼게요.",
@@ -462,6 +465,13 @@
       "newsLives": {
         "line": "피드에서 이 모든 뉴스를 보실 수 있어요. 메라는 계속 읽으며 회원님에게 중요한 소식이 생기는 대로 추가해 드려요.",
         "continue": "계속"
+      },
+      "world": {
+        "line": "Tap Continue to tell 메라 where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

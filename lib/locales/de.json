@@ -374,7 +374,8 @@
         "nextLocked": "Füge noch {{left}} hinzu, um weiterzumachen",
         "lockedFollow": "Folge bitte ein paar Geschichten",
         "lockedFacts": "Füge bitte ein paar Fakten hinzu",
-        "hideKeyboard": "Tastatur ausblenden"
+        "hideKeyboard": "Tastatur ausblenden",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Hallo, ich bin Mera, deine private KI-Nachrichtenassistentin. Ich finde die Nachrichten, die dir wichtig sind.",
@@ -388,7 +389,8 @@
       },
       "follow": {
         "sentence": "Ich möchte {blank} folgen",
-        "field": "Eine Geschichte zum Folgen"
+        "field": "Eine Geschichte zum Folgen",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "In {{country}} wohne ich in {blank}",
@@ -409,7 +411,8 @@
         "sentence": "Ich {blank}",
         "field": "Ein Fakt über dich",
         "add": "Diesen Fakt hinzufügen",
-        "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal."
+        "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Ich lese {blank}",
@@ -429,7 +432,7 @@
         "finish": "Fertig"
       },
       "news": {
-        "world": "Die wichtigsten Schlagzeilen der Welt",
+        "world": "Top headlines from around the world",
         "country": "Top-Schlagzeilen: {{country}}",
         "follow": "Schlagzeilen zu gefolgten Geschichten",
         "followEmpty": "Noch nichts. Mera behält diese Geschichte für dich im Blick.",
@@ -476,6 +479,13 @@
       "newsLives": {
         "line": "Das alles findest du im Tab Nachrichten. Mera liest weiter und ergänzt, was dir wichtig ist, sobald es passiert.",
         "continue": "Weiter"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

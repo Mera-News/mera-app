@@ -62,7 +62,7 @@ it('draws each group under its heading, Mera’s note on a fact card, and the fa
     expect(screen.queryByText('Headlines for stories you follow')).toBeNull();
     expect(screen.getByText('Dutch elections')).toBeTruthy();
     expect(screen.getByText('Nothing yet. Mera keeps watching this story for you.')).toBeTruthy();
-    expect(screen.getByText('Top headlines in the world')).toBeTruthy();
+    expect(screen.getByText('Top headlines from around the world')).toBeTruthy();
     expect(screen.getByText('Top headlines from the Netherlands')).toBeTruthy();
     expect(screen.getByText("News will appear when you're back online.")).toBeTruthy();
     expect(screen.getByText('Mera is still reading. Reasons will be in your Feed.')).toBeTruthy();

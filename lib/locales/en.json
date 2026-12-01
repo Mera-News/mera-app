@@ -725,7 +725,8 @@
         "nextLocked": "Add {{left}} more to continue",
         "lockedFollow": "Please follow a few stories",
         "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "hideKeyboard": "Hide keyboard",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Hi, I'm Mera, your private AI news assistant. I find the news that matters to you.",
@@ -739,7 +740,8 @@
       },
       "follow": {
         "sentence": "I want to follow {blank}",
-        "field": "A story to follow"
+        "field": "A story to follow",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "In {{country}}, I live in {blank}",
@@ -760,7 +762,8 @@
         "sentence": "I {blank}",
         "field": "A fact about you",
         "add": "Add this fact",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "saveFailed": "Couldn't save this fact. Try again.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "I read {blank}",
@@ -780,7 +783,7 @@
         "finish": "Finish"
       },
       "news": {
-        "world": "Top headlines in the world",
+        "world": "Top headlines from around the world",
         "country": "Top headlines from {{country}}",
         "follow": "Headlines for stories you follow",
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
@@ -827,6 +830,13 @@
       "newsLives": {
         "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
         "continue": "Continue"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

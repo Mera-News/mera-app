@@ -360,7 +360,8 @@
         "nextLocked": "Tambahkan {{left}} lagi untuk melanjutkan",
         "lockedFollow": "Mohon ikuti beberapa cerita",
         "lockedFacts": "Mohon tambahkan beberapa fakta",
-        "hideKeyboard": "Sembunyikan keyboard"
+        "hideKeyboard": "Sembunyikan keyboard",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Halo, saya Mera, asisten berita AI Anda yang privat. Saya menemukan berita yang penting bagi Anda.",
@@ -374,7 +375,8 @@
       },
       "follow": {
         "sentence": "Saya ingin mengikuti {blank}",
-        "field": "Cerita yang ingin diikuti"
+        "field": "Cerita yang ingin diikuti",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "Di {{country}}, saya tinggal di {blank}",
@@ -395,7 +397,8 @@
         "sentence": "Saya {blank}",
         "field": "Fakta tentang Anda",
         "add": "Tambahkan fakta ini",
-        "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi."
+        "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Saya membaca {blank}",
@@ -415,7 +418,7 @@
         "finish": "Selesai"
       },
       "news": {
-        "world": "Berita utama di dunia",
+        "world": "Top headlines from around the world",
         "country": "Berita utama dari {{country}}",
         "follow": "Berita untuk cerita yang Anda ikuti",
         "followEmpty": "Belum ada apa-apa. Mera terus memantau cerita ini untuk Anda.",
@@ -462,6 +465,13 @@
       "newsLives": {
         "line": "Anda akan menemukan semua ini di Umpan Anda. Mera terus membaca dan menambahkan apa yang penting bagi Anda seiring berjalannya waktu.",
         "continue": "Lanjutkan"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

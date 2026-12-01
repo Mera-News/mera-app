@@ -360,7 +360,8 @@
         "nextLocked": "再新增 {{left}} 個即可繼續",
         "lockedFollow": "請先追蹤幾則報導",
         "lockedFacts": "請先新增幾項事實",
-        "hideKeyboard": "隱藏鍵盤"
+        "hideKeyboard": "隱藏鍵盤",
+        "continue": "Continue"
       },
       "meet": {
         "line": "你好，我是梅拉，你的隱私 AI 新聞助理。我會替你找出真正重要的新聞。",
@@ -374,7 +375,8 @@
       },
       "follow": {
         "sentence": "我想追蹤{blank}",
-        "field": "要追蹤的報導"
+        "field": "要追蹤的報導",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "在{{country}}，我住在{blank}",
@@ -395,7 +397,8 @@
         "sentence": "我{blank}",
         "field": "關於你的一項事實",
         "add": "新增這項事實",
-        "saveFailed": "無法儲存這項事實。請再試一次。"
+        "saveFailed": "無法儲存這項事實。請再試一次。",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "我讀{blank}",
@@ -415,7 +418,7 @@
         "finish": "完成"
       },
       "news": {
-        "world": "全球頭條",
+        "world": "Top headlines from around the world",
         "country": "{{country}}的頭條新聞",
         "follow": "你追蹤的報導的相關新聞",
         "followEmpty": "目前還沒有內容。梅拉會為你持續關注這則報導。",
@@ -462,6 +465,13 @@
       "newsLives": {
         "line": "你會在資訊流中看到這一切。梅拉會持續閱讀，並在新聞發生時加入對你重要的內容。",
         "continue": "繼續"
+      },
+      "world": {
+        "line": "Tap Continue to tell 梅拉 where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

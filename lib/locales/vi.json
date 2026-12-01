@@ -360,7 +360,8 @@
         "nextLocked": "Thêm {{left}} nữa để tiếp tục",
         "lockedFollow": "Vui lòng theo dõi thêm vài câu chuyện",
         "lockedFacts": "Vui lòng thêm vài dữ kiện về bạn",
-        "hideKeyboard": "Ẩn bàn phím"
+        "hideKeyboard": "Ẩn bàn phím",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Xin chào, tôi là Mera, trợ lý tin tức AI riêng tư của bạn. Tôi tìm những tin tức thật sự quan trọng với bạn.",
@@ -374,7 +375,8 @@
       },
       "follow": {
         "sentence": "Tôi muốn theo dõi {blank}",
-        "field": "Một câu chuyện để theo dõi"
+        "field": "Một câu chuyện để theo dõi",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "Ở {{country}}, tôi sống tại {blank}",
@@ -395,7 +397,8 @@
         "sentence": "Tôi {blank}",
         "field": "Một điều về bạn",
         "add": "Thêm điều này",
-        "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại."
+        "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Tôi đọc {blank}",
@@ -415,7 +418,7 @@
         "finish": "Xong"
       },
       "news": {
-        "world": "Tin nổi bật trên thế giới",
+        "world": "Top headlines from around the world",
         "country": "Tin nổi bật từ {{country}}",
         "follow": "Tin về các câu chuyện bạn theo dõi",
         "followEmpty": "Chưa có gì cả. Mera vẫn theo dõi câu chuyện này cho bạn.",
@@ -462,6 +465,13 @@
       "newsLives": {
         "line": "Bạn sẽ thấy tất cả những điều này trong Bảng tin. Mera tiếp tục đọc và thêm những gì quan trọng với bạn khi tin mới đến.",
         "continue": "Tiếp tục"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

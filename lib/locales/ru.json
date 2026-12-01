@@ -426,7 +426,8 @@
         "nextLocked": "Добавьте ещё {{left}}, чтобы продолжить",
         "lockedFollow": "Пожалуйста, подпишитесь на несколько историй",
         "lockedFacts": "Пожалуйста, добавьте несколько фактов",
-        "hideKeyboard": "Скрыть клавиатуру"
+        "hideKeyboard": "Скрыть клавиатуру",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Привет, я Мера, приватный ИИ-помощник по новостям. Я нахожу новости, которые важны для вас.",
@@ -440,7 +441,8 @@
       },
       "follow": {
         "sentence": "Я хочу следить за {blank}",
-        "field": "История для отслеживания"
+        "field": "История для отслеживания",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "{{country}}, я живу в {blank}",
@@ -461,7 +463,8 @@
         "sentence": "Я {blank}",
         "field": "Факт о вас",
         "add": "Добавить этот факт",
-        "saveFailed": "Не удалось сохранить этот факт. Попробуйте ещё раз."
+        "saveFailed": "Не удалось сохранить этот факт. Попробуйте ещё раз.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Я читаю {blank}",
@@ -481,7 +484,7 @@
         "finish": "Готово"
       },
       "news": {
-        "world": "Главные новости мира",
+        "world": "Top headlines from around the world",
         "country": "Главные новости: {{country}}",
         "follow": "Новости по отслеживаемым историям",
         "followEmpty": "Пока ничего нет. Мера продолжает следить за этой историей для вас.",
@@ -528,6 +531,13 @@
       "newsLives": {
         "line": "Всё это вы найдёте в разделе Лента. Мера продолжает читать и добавляет то, что важно для вас, по мере появления новостей.",
         "continue": "Продолжить"
+      },
+      "world": {
+        "line": "Tap Continue to tell Мера where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

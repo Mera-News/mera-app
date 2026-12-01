@@ -376,7 +376,8 @@
         "nextLocked": "Añade {{left}} más para continuar",
         "lockedFollow": "Sigue algunas historias, por favor",
         "lockedFacts": "Añade algunos datos, por favor",
-        "hideKeyboard": "Ocultar teclado"
+        "hideKeyboard": "Ocultar teclado",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Hola, soy Mera, tu asistente privada de noticias con IA. Encuentro las noticias que te importan.",
@@ -390,7 +391,8 @@
       },
       "follow": {
         "sentence": "Quiero seguir {blank}",
-        "field": "Una historia para seguir"
+        "field": "Una historia para seguir",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "En {{country}}, vivo en {blank}",
@@ -411,7 +413,8 @@
         "sentence": "Yo {blank}",
         "field": "Un dato sobre ti",
         "add": "Añadir este dato",
-        "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo."
+        "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Leo {blank}",
@@ -431,7 +434,7 @@
         "finish": "Listo"
       },
       "news": {
-        "world": "Titulares principales del mundo",
+        "world": "Top headlines from around the world",
         "country": "Titulares principales de {{country}}",
         "follow": "Titulares de las historias que sigues",
         "followEmpty": "Todavía no hay nada. Mera sigue vigilando esta historia para ti.",
@@ -478,6 +481,13 @@
       "newsLives": {
         "line": "Encontrarás todo esto en Noticias. Mera sigue leyendo y añade lo que te importa según va pasando.",
         "continue": "Continuar"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

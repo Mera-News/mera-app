@@ -380,7 +380,8 @@
         "nextLocked": "Ajoutez encore {{left}} pour continuer",
         "lockedFollow": "Veuillez suivre quelques histoires",
         "lockedFacts": "Veuillez ajouter quelques faits",
-        "hideKeyboard": "Masquer le clavier"
+        "hideKeyboard": "Masquer le clavier",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Bonjour, je suis Mera, votre assistante privée d'actualité par IA. Je trouve les actualités qui comptent pour vous.",
@@ -394,7 +395,8 @@
       },
       "follow": {
         "sentence": "Je veux suivre {blank}",
-        "field": "Une histoire à suivre"
+        "field": "Une histoire à suivre",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "En {{country}}, j'habite {blank}",
@@ -415,7 +417,8 @@
         "sentence": "Je {blank}",
         "field": "Un fait sur vous",
         "add": "Ajouter ce fait",
-        "saveFailed": "Impossible d'enregistrer ce fait. Réessayez."
+        "saveFailed": "Impossible d'enregistrer ce fait. Réessayez.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Je lis {blank}",
@@ -435,7 +438,7 @@
         "finish": "Terminer"
       },
       "news": {
-        "world": "Principaux titres dans le monde",
+        "world": "Top headlines from around the world",
         "country": "Principaux titres pour {{country}}",
         "follow": "Titres pour les histoires que vous suivez",
         "followEmpty": "Rien pour le moment. Mera continue de suivre cette histoire pour vous.",
@@ -482,6 +485,13 @@
       "newsLives": {
         "line": "Vous retrouverez tout cela dans votre Fil d'actu. Mera continue de lire et ajoute au fur et à mesure ce qui compte pour vous.",
         "continue": "Continuer"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

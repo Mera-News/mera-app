@@ -374,7 +374,8 @@
         "nextLocked": "जारी रखने के लिए {{left}} और जोड़ें",
         "lockedFollow": "कृपया कुछ स्टोरीज़ फ़ॉलो करें",
         "lockedFacts": "कृपया कुछ तथ्य जोड़ें",
-        "hideKeyboard": "कीबोर्ड बंद करें"
+        "hideKeyboard": "कीबोर्ड बंद करें",
+        "continue": "Continue"
       },
       "meet": {
         "line": "नमस्ते, मैं मेरा हूँ, गोपनीयता के साथ काम करने वाली आपकी AI न्यूज़ सहायक। मैं वे खबरें ढूँढती हूँ जो आपके लिए मायने रखती हैं।",
@@ -388,7 +389,8 @@
       },
       "follow": {
         "sentence": "मुझे {blank} फ़ॉलो करना है",
-        "field": "फ़ॉलो करने वाली स्टोरी"
+        "field": "फ़ॉलो करने वाली स्टोरी",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "{{country}} में, {blank} में मेरा निवास है",
@@ -409,7 +411,8 @@
         "sentence": "मैं {blank}",
         "field": "आपके बारे में एक तथ्य",
         "add": "यह तथ्य जोड़ें",
-        "saveFailed": "यह तथ्य सेव नहीं हो सका। कृपया फिर से कोशिश करें।"
+        "saveFailed": "यह तथ्य सेव नहीं हो सका। कृपया फिर से कोशिश करें।",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "{blank} मेरे स्रोतों में है",
@@ -429,7 +432,7 @@
         "finish": "हो गया"
       },
       "news": {
-        "world": "दुनिया भर की प्रमुख खबरें",
+        "world": "Top headlines from around the world",
         "country": "{{country}} की प्रमुख खबरें",
         "follow": "फ़ॉलो की गई स्टोरीज़ की खबरें",
         "followEmpty": "अभी कुछ नहीं है। मेरा ध्यान इस स्टोरी पर बना रहेगा।",
@@ -476,6 +479,13 @@
       "newsLives": {
         "line": "ये सारी खबरें आपको अपनी फीड में मिलेंगी। मेरा लगातार पढ़ती रहती है, और जो खबर आपके लिए मायने रखती है, उसे होते ही जोड़ देती है।",
         "continue": "जारी रखें"
+      },
+      "world": {
+        "line": "Tap Continue to tell मेरा where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

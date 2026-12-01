@@ -426,7 +426,8 @@
         "nextLocked": "Dodaj jeszcze {{left}}, aby kontynuować",
         "lockedFollow": "Proszę śledzić kilka historii",
         "lockedFacts": "Proszę dodać kilka faktów",
-        "hideKeyboard": "Ukryj klawiaturę"
+        "hideKeyboard": "Ukryj klawiaturę",
+        "continue": "Continue"
       },
       "meet": {
         "line": "Cześć, jestem Mera, Twoja prywatna asystentka AI do wiadomości. Znajduję wiadomości, które są dla Ciebie ważne.",
@@ -440,7 +441,8 @@
       },
       "follow": {
         "sentence": "Chcę śledzić {blank}",
-        "field": "Historia do śledzenia"
+        "field": "Historia do śledzenia",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "Kraj {{country}}, mieszkam w {blank}",
@@ -461,7 +463,8 @@
         "sentence": "Ja {blank}",
         "field": "Fakt o Tobie",
         "add": "Dodaj ten fakt",
-        "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie."
+        "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "Czytam {blank}",
@@ -481,7 +484,7 @@
         "finish": "Gotowe"
       },
       "news": {
-        "world": "Najważniejsze wiadomości na świecie",
+        "world": "Top headlines from around the world",
         "country": "Najważniejsze wiadomości: {{country}}",
         "follow": "Wiadomości o śledzonych historiach",
         "followEmpty": "Na razie nic. Mera dalej śledzi tę historię za Ciebie.",
@@ -528,6 +531,13 @@
       "newsLives": {
         "line": "Wszystko to znajdziesz w swoim Strumieniu. Mera dalej czyta i na bieżąco dodaje to, co dla Ciebie ważne.",
         "continue": "Kontynuuj"
+      },
+      "world": {
+        "line": "Tap Continue to tell Mera where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },

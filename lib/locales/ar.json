@@ -451,7 +451,8 @@
         "nextLocked": "أضف {{left}} أخرى للمتابعة",
         "lockedFollow": "يرجى متابعة بعض القصص",
         "lockedFacts": "يرجى إضافة بعض المعلومات",
-        "hideKeyboard": "إخفاء لوحة المفاتيح"
+        "hideKeyboard": "إخفاء لوحة المفاتيح",
+        "continue": "Continue"
       },
       "meet": {
         "line": "أنا ميرا، مساعدة الأخبار بالذكاء الاصطناعي التي تحفظ خصوصيتك. أجد لك الأخبار التي تهمك.",
@@ -465,7 +466,8 @@
       },
       "follow": {
         "sentence": "أريد متابعة {blank}",
-        "field": "قصة تريد متابعتها"
+        "field": "قصة تريد متابعتها",
+        "pickOne": "Pick the one you mean."
       },
       "facts": {
         "placeSentence": "في {{country}}، أعيش في {blank}",
@@ -486,7 +488,8 @@
         "sentence": "أنا {blank}",
         "field": "معلومة عنك",
         "add": "أضف هذه المعلومة",
-        "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى."
+        "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى.",
+        "pickOne": "Pick the one that fits you."
       },
       "sources": {
         "sentence": "أقرأ {blank}",
@@ -506,7 +509,7 @@
         "finish": "تم"
       },
       "news": {
-        "world": "أبرز العناوين في العالم",
+        "world": "Top headlines from around the world",
         "country": "أبرز العناوين من {{country}}",
         "follow": "عناوين القصص التي تتابعها",
         "followEmpty": "لا شيء بعد. تواصل ميرا متابعة هذه القصة لأجلك.",
@@ -553,6 +556,13 @@
       "newsLives": {
         "line": "ستجد كل هذا في خلاصتك. ميرا تواصل القراءة، وتضيف ما يهمك فور وروده.",
         "continue": "متابعة"
+      },
+      "world": {
+        "line": "Tap Continue to tell ميرا where you live."
+      },
+      "options": {
+        "typeOwn": "Or type your own.",
+        "asWritten": "{{text}} (as I wrote it)"
       }
     }
   },
