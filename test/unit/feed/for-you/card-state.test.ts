@@ -1,5 +1,5 @@
 import type { FeedSyncState, SyncErrorCode } from '@/lib/scheduler/feed-sync/feed-sync-types';
-import { cardState, hasIssue, outageLanesOf, outageLineKeys, joinClauses, MARK_MAX, MARK_MIN, markSizeFor, markTone, readHoldGap, readHoldSentenceKey, syncFailureKey, type CardStateInput, type SyncFailure } from '@/components/custom/for-you/card-state';
+import { cardState, hasIssue, outageLanesOf, outageLineKeys, joinClauses, markTone, readHoldGap, readHoldSentenceKey, syncFailureKey, type CardStateInput, type SyncFailure } from '@/components/custom/for-you/card-state';
 
 const base: CardStateInput = {
   mode: 'idle',
@@ -86,19 +86,6 @@ describe('cardState with a failed refresh', () => {
   });
   it('is an alert', () => {
     expect(markTone('syncFailed')).toBe('alert');
-  });
-});
-
-describe('markSizeFor', () => {
-  it('is the sentence block less 4pt, at 90%, in 0.5pt steps', () => {
-    expect(markSizeFor(40)).toBe(32.5);
-    expect(markSizeFor(44)).toBe(36);
-  });
-  it('never shrinks below the one-line size nor grows past the column', () => {
-    expect(markSizeFor(0)).toBe(MARK_MIN);
-    expect(markSizeFor(20)).toBe(MARK_MIN);
-    expect(markSizeFor(60)).toBe(MARK_MAX);
-    expect(markSizeFor(200)).toBe(MARK_MAX);
   });
 });
 

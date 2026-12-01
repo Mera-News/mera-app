@@ -1,23 +1,19 @@
-// The feed's ONE counts card (FinalFeed #1, FinalFeedStatus #1-5): the FIRST
-// item of the Feed list in both views (`useStatsCardItem`, the list header),
-// so a page swipe carries it like any card. When it shows and whether it is
-// open live in feed-status-card.ts. There
-// is never an overlay and never two. The chevron opens the details INSIDE the
-// card, their height animated on the UI thread (`ExpandingDetails`). The Mera
-// mark leads the sentence (`StatusMark`), moving while a run is in flight: the
-// Feed header has no status icon any more, so this is the Feed's "working".
+// The Feed bar (owner, round 3): the FIRST item of the Feed list in both views
+// (`useStatsCardItem`, the list header), so it scrolls away and a page swipe
+// carries it like any row. When it shows and whether it is open live in
+// feed-status-card.ts. There is never an overlay and never two. A slim row,
+// no box, a hairline under it: the Mera mark (`StatusMark`, moving while a run
+// is in flight: the Feed header has no status icon, so this is the Feed's
+// "working"), one status line, the chevron, then the View chip at the end.
 //
-// ONE layout for every state (owner). Level 1, the lead row: the Mera mark,
-// a sentence and the ⌄. The sentence is the day's counts ("being analysed"
-// while syncing), or the status line at zero articles (a light sweeps across
-// it while a sync runs), or a state's own sentence (card-state.ts): the daily
-// limit (when articles unlock), a scoring problem, nothing fetched, nothing
-// analysed, nothing relevant, or offline, as plain text (no links, owner).
-// Level 2, under the ⌄ and INSIDE the card: FeedStatusDetails (its Stage row
-// names the limit or the problem), then FeedStatusActions (Read on this phone
-// and Show all articles at the limit, Try now on a problem). At the limit,
-// level 1 also carries the gap bar and the ONE upgrade button
-// (ReadHoldUpgradeButton), under the lead row, outside the chevron.
+// The status line is "N stories for you" once counts exist, the zero line, or a
+// state's own sentence (card-state.ts: the daily limit, a scoring problem,
+// nothing fetched, nothing analysed, nothing relevant, offline), and it WRAPS:
+// a state sentence is never cut. The counts sentence (published, analysed,
+// stories, read) lives under the chevron with FeedStatusDetails and
+// FeedStatusActions, so the counts stay hidden until tapped (owner). The
+// outage help and, at the limit, the gap bar and the ONE upgrade button
+// (ReadHoldUpgradeButton) stay under the bar, outside the chevron.
 //
 // No announcement here: FeedScreen announces the capped and error states.
 
@@ -201,7 +197,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                             <StatusMark working={processing} size={MARK_SIZE} tone={markTone(state)} />
                             <View style={styles.texts}>
                                 {zeroText || barStories ? (
-                                    <Text size="sm" className="text-ink font-medium" style={TABULAR} numberOfLines={1} testID="feed-status-lead">
+                                    <Text size="sm" className="text-ink font-medium" style={TABULAR} testID="feed-status-lead">
                                         {line}
                                     </Text>
                                 ) : (
