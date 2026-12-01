@@ -268,7 +268,13 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             );
         }
 
-        const props: StepProps = { userId, counts, news, onDone: advance };
+        // A step calls onDone only after its own save resolved, before the live counts have seen the row, so
+        // it moves on without the minimum check (`advance` would read the counts from before the save).
+        const done = () => {
+            const next = nextStep(step);
+            if (next) goTo(next);
+        };
+        const props: StepProps = { userId, counts, news, onDone: done };
         const Question = step === 'notifications' ? null : QUESTION_STEPS[step];
         let action: TopBarAction | undefined;
         if (step === 'follow' || step === 'facts') {

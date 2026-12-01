@@ -115,6 +115,15 @@ describe('resume', () => {
         await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('country'));
     });
 
+    it('picking a country on the real step moves on to the follow message by itself', async () => {
+        await setSetting('onboarding_step', 'country');
+        await open();
+        await screen.findByTestId('onboarding-step-country');
+        await fireEvent.changeText(screen.getByTestId('onboarding-country-field-input'), 'Netherlands');
+        await fireEvent.press(await screen.findByTestId('onboarding-country-NL'));
+        await screen.findByTestId('onboarding-follow-intro', undefined, { timeout: 4000 });
+    });
+
     it('a stored step reopens that step', async () => {
         await setSetting('onboarding_step', 'facts');
         await open();
