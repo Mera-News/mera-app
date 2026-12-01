@@ -26,9 +26,9 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 // The story writers are the real ones (the stored follows are read back), observed here.
 const mockFollow = jest.fn();
 const mockUnfollow = jest.fn();
-const mockState = { completions: null as unknown, today: [] as string[] };
+const mockState = { completions: null as unknown, today: [] as string[], todayLoading: false };
 jest.mock('@/lib/onboarding-data/today-topics', () => ({
-    useTodayTopics: () => ({ topics: mockState.today, loading: false }),
+    useTodayTopics: () => ({ topics: mockState.today, loading: mockState.todayLoading }),
 }));
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
@@ -73,6 +73,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     action = null;
     mockFollow.mockClear();
+    mockState.todayLoading = false;
     mockUnfollow.mockClear();
     mockState.completions = null;
     mockState.today = [];
@@ -147,6 +148,20 @@ describe('follow ask page', () => {
         await fireEvent.press(screen.getByTestId('onboarding-follow-today-0'));
         await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
         expect(await screen.findByTestId('onboarding-follow-today-0')).toBeTruthy();
+    });
+
+    it("what's big today shows its line with placeholder pills while it loads", async () => {
+        mockState.todayLoading = true;
+        await openFollow();
+        expect(screen.getByText("Or follow what's big today")).toBeTruthy();
+        expect(screen.getByTestId('onboarding-follow-today-loading')).toBeTruthy();
+    });
+
+    it("what's big today is not there at all when none came", async () => {
+        mockState.today = [];
+        await openFollow();
+        expect(screen.queryByText("Or follow what's big today")).toBeNull();
+        expect(screen.queryByTestId('onboarding-follow-today-loading')).toBeNull();
     });
 
     it('a today chip follows its own words', async () => {
@@ -232,6 +247,18 @@ describe('sources step', () => {
     const seen = (name: string, language: string) => ({ kind: 'headline', key: `h:${name}`, article: { _id: name, publicationSource: { publication_name: name }, original_language_code: language } });
     const newsWith = (...cards: unknown[]) => ({ ...NEWS, groups: [{ key: 'world', kind: 'world', status: 'ready', cards, createdAt: 0 }] }) as unknown as typeof NEWS;
     const mastheadIds = () => screen.getAllByTestId(/^onboarding-masthead-(?!.*-star)/).map((n) => n.props.testID.replace('onboarding-masthead-', ''));
+
+    it('a placeholder holds the place of the outlets while they load', async () => {
+        // Held open, then answered: an open request would be shared with the next test's identical one.
+        let answer: (data: unknown) => void = () => undefined;
+        server.use(mockGql('GetNewsPublishers', () => new Promise((resolve) => (answer = resolve))));
+        await mount(SourcesStep);
+        expect(screen.getByTestId('onboarding-mastheads-loading')).toBeTruthy();
+        await act(async () => {
+            answer({ newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: [], pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 } } });
+        });
+        await waitFor(() => expect(screen.queryByTestId('onboarding-mastheads-loading')).toBeNull());
+    });
 
     it('lists the outlets seen so far in the reader language first, then the country fill without duplicates', async () => {
         server.use(
