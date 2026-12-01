@@ -10,6 +10,7 @@ import { createBackRegistry, OnboardingBackContext } from '@/components/custom/o
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
 import { followOnboardingStory } from '@/lib/onboarding-data/answers';
+import { toastManager } from '@/lib/toast-manager';
 import SourcesStep from '@/components/custom/onboarding/steps/SourcesStep';
 import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
@@ -33,10 +34,7 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
         ...actual,
-        followOnboardingStory: (s: { label: string; searchText: string }) => {
-            mockFollow(s);
-            return actual.followOnboardingStory(s);
-        },
+        followOnboardingStory: (s: { label: string; searchText: string }) => mockFollow(s) ?? actual.followOnboardingStory(s),
         unfollowOnboardingStory: (search: string) => {
             mockUnfollow(search);
             return actual.unfollowOnboardingStory(search);
@@ -138,6 +136,16 @@ describe('follow ask page', () => {
         expect(field().props.value).toBe('Formula 1');
         expect(field().props.editable).toBe(false);
         expect(action).toMatchObject({ enabled: true });
+    });
+
+    it('a follow the app could not make says so and goes back to the choices', async () => {
+        const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
+        mockState.today = ['NS rail strike'];
+        mockFollow.mockResolvedValueOnce('skipped');
+        await openFollow();
+        await fireEvent.press(screen.getByTestId('onboarding-follow-today-0'));
+        await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
+        expect(await screen.findByTestId('onboarding-follow-today-0')).toBeTruthy();
     });
 
     it('a today chip follows its own words', async () => {

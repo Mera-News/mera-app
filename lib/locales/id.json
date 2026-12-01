@@ -379,7 +379,8 @@
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pick the one you mean.",
         "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines"
+        "todayA11y": "Topics from today's top headlines",
+        "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
         "placeSentence": "Di {{country}}, saya tinggal di {blank}",

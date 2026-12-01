@@ -12,6 +12,7 @@ import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import logger from '@/lib/logger';
+import { toastManager } from '@/lib/toast-manager';
 import { useTodayTopics } from '@/lib/onboarding-data/today-topics';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -82,7 +83,9 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
             setSaved(true);
         } catch (error) {
             logger.warn('[onboarding] follow not saved', { error: String(error) });
-            if (token === run.current) setStage('pick');
+            if (token !== run.current) return;
+            toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');
+            setStage('pick');
         }
     };
 

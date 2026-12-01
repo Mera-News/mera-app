@@ -379,7 +379,8 @@
         "field": "팔로우할 스토리",
         "pickOne": "Pick the one you mean.",
         "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines"
+        "todayA11y": "Topics from today's top headlines",
+        "saveFailed": "Couldn't follow that. Try another."
       },
       "facts": {
         "placeSentence": "{{country}}, {blank}에 살아요",
