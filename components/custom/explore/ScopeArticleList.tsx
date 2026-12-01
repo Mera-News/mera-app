@@ -14,7 +14,7 @@ import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, View, type ListRenderItem } from 'react-native';
+import { RefreshControl, StyleSheet, View, type ListRenderItem } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler } from 'react-native-reanimated';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET, PAGE_TITLE_GAP } from '@/components/custom/nav/page-registry';
 import { useScopeArticleList } from './useScopeArticleList';
@@ -43,7 +43,7 @@ function GatheringBar({ label }: { readonly label: string }) {
     );
 }
 
-const SKELETON_ROWS = 3;
+const SKELETON_ROWS = 5;
 const SKELETON_THUMB = 64;
 const skeletonBar = (width: `${number}%`, fill: string, height = 12) => ({
     height,
@@ -51,17 +51,10 @@ const skeletonBar = (width: `${number}%`, fill: string, height = 12) => ({
     width,
     backgroundColor: fill,
 });
-const SKELETON_ROW_STYLE = {
-    flexDirection: 'row',
-    gap: 12,
-    padding: 10,
-    marginBottom: 12,
-    borderRadius: 14,
-    borderWidth: 1,
-} as const;
 
-/** Static placeholder rows for a first load (no pulse: nothing moves on a
- *  World page unless the reader moves it, and Lite mode needs no branch). */
+/** Static placeholder ROWS for a first load, shaped like the compact rows they stand in for (headline
+ *  lines left, the 64pt thumb right, the meta line under them, a hairline between rows; no card box).
+ *  No pulse: nothing moves on a World page unless the reader moves it, and Lite needs no branch. */
 function SkeletonRows() {
     const colors = useColors();
     return (
@@ -72,21 +65,16 @@ function SkeletonRows() {
             importantForAccessibility="no-hide-descendants"
         >
             {Array.from({ length: SKELETON_ROWS }, (_, i) => (
-                <Box key={i} style={[SKELETON_ROW_STYLE, { borderColor: colors.line, backgroundColor: colors.surface }]}>
-                    <Box
-                        style={{
-                            width: SKELETON_THUMB,
-                            height: SKELETON_THUMB,
-                            borderRadius: 10,
-                            backgroundColor: colors.surface,
-                        }}
-                    />
-                    <VStack style={{ flex: 1, gap: 8, paddingTop: 4 }}>
-                        <Box style={skeletonBar('90%', colors.surfaceRaised)} />
-                        <Box style={skeletonBar('65%', colors.line)} />
-                        <Box style={skeletonBar('35%', colors.surface, 10)} />
-                    </VStack>
-                </Box>
+                <VStack key={i} style={{ gap: 10, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line }}>
+                    <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                        <VStack style={{ flex: 1, gap: 8, paddingTop: 2 }}>
+                            <Box style={skeletonBar('95%', colors.surfaceRaised, 14)} />
+                            <Box style={skeletonBar('70%', colors.surfaceRaised, 14)} />
+                        </VStack>
+                        <Box style={{ width: SKELETON_THUMB, height: SKELETON_THUMB, borderRadius: 10, backgroundColor: colors.surface }} />
+                    </Box>
+                    <Box style={skeletonBar('40%', colors.surface, 10)} />
+                </VStack>
             ))}
         </Box>
     );
