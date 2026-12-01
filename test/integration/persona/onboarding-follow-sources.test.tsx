@@ -5,7 +5,9 @@ import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
+import { HINT_ROTATE_MS } from '@/components/custom/onboarding/flow/use-rotating-hint';
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
+import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import SourcesStep from '@/components/custom/onboarding/steps/SourcesStep';
 import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
@@ -66,6 +68,23 @@ describe('follow step', () => {
         await mount(FollowStep);
         expect(screen.queryByText(/Pick 3 stories to follow/)).toBeNull();
         expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBe('Formula 1');
+    });
+
+    it('in Lite mode the examples still turn (Lite stops movement, not a text change)', async () => {
+        // Owner's older Android phone runs in Lite by its memory class: the blank stuck on "Formula 1".
+        useDisplayPrefsStore.setState({ liteMode: true });
+        jest.useFakeTimers();
+        try {
+            await mount(FollowStep);
+            expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBe('Formula 1');
+            await act(async () => {
+                jest.advanceTimersByTime(HINT_ROTATE_MS + 50);
+            });
+            expect(screen.getByTestId('onboarding-follow-field-input').props.placeholder).toBe('the Champions League');
+        } finally {
+            jest.useRealTimers();
+            useDisplayPrefsStore.setState({ liteMode: false });
+        }
     });
 
     it('a hint is only ever a vetted example, never a model line made from the headlines', async () => {
