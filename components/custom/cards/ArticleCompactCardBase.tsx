@@ -311,7 +311,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
                   was. With the basis left at `auto` the box is content-sized
                   when there is nothing to grow into, and grows to fill the
                   image's height when there is. */}
-              <Box className="justify-center" style={{ flexGrow: 1 }}>
+              {/* At least three headline lines tall (owner): a one-line headline keeps a line of space
+                  above and below it, so every compact row is the same size with or without an image. */}
+              <Box className="justify-center" style={{ flexGrow: 1, minHeight: COMPACT_HEADLINE_LINES * HEADLINE_LINE_BOX }}>
                 <TranslatableDynamic
                   text={displayTitle}
                   originalText={titleOriginal}
