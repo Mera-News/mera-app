@@ -198,6 +198,28 @@ describe('sources step', () => {
         await waitFor(() => expect(mastheadIds()).toEqual(['p-seen', 'p-daily', 'p-alpha', 'pub-1']), { timeout: 4000 });
     });
 
+    it('a seen source named unlike its publisher still finds it, and a name seen twice is asked once', async () => {
+        const asked: string[] = [];
+        server.use(
+            mockGql('GetNewsPublishers', {
+                newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: [], pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 } },
+            }),
+            mockGql('SearchPublishers', (v) => {
+                asked.push(String(v.query));
+                return {
+                    searchPublishers: {
+                        __typename: 'PublisherSearchResponse',
+                        publishers: [{ ...hit, _id: 'p-planet', name: 'Planet Media Group', matchingSources: [source('The Daily Planet', 'en')] }],
+                        pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 5 },
+                    },
+                };
+            }),
+        );
+        await mount(SourcesStep, newsWith(seen('The Daily Planet', 'en'), { ...seen('The Daily Planet', 'en'), key: 'h:again' }));
+        await waitFor(() => expect(mastheadIds()).toEqual(['p-planet']), { timeout: 4000 });
+        expect(asked).toEqual(['The Daily Planet']);
+    });
+
     it('a tap anywhere on a masthead row stars it, a second tap unstars it', async () => {
         server.use(
             mockGql('GetNewsPublishers', {

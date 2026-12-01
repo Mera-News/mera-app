@@ -99,14 +99,21 @@ export function useOutlets(country: string, news: OnboardingNews): Outlet[] {
     useEffect(() => {
         if (!filled) return;
         const inFill = new Set(fill.map((p) => normalizePrefName(p.name)));
+        // Each lookup is a server-side text scan: one per distinct name, at most the cap per mount.
+        const asked = new Set(found.keys());
         for (const name of namesKey ? namesKey.split('\n') : []) {
             const key = normalizePrefName(name);
-            if (inFill.has(key) || found.has(key) || name.trim().length < 2) continue;
+            if (inFill.has(key) || asked.has(key) || name.trim().length < 2) continue;
+            if (asked.size >= OUTLET_CAP) break;
+            asked.add(key);
             // The headline carries a source, not its publisher: ask the search for the publisher by name.
             setFound((m) => new Map(m).set(key, null));
             SourceService.searchPublishers({ query: name.trim(), first: 5 })
                 .then((res) => {
-                    const hit = res.publishers?.find((p) => normalizePrefName(p.name) === key);
+                    // A source is often named unlike its publisher ("The Daily Planet" under "Planet Media Group").
+                    const hit = res.publishers?.find(
+                        (p) => normalizePrefName(p.name) === key || p.matchingSources.some((s) => normalizePrefName(s.publication_name) === key),
+                    );
                     if (mounted.current && hit) setFound((m) => new Map(m).set(key, outletOf(hit)));
                 })
                 .catch((error) => logger.warn('[onboarding] outlet lookup failed', { error: String(error) }));
