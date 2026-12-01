@@ -123,7 +123,7 @@
         "backgroundColor": "#ffffff"
       },
       "googleServicesFile": "./google-services.json",
-      "backgroundColor": "#1E1E1E",
+      "backgroundColor": "#1F1F1F",
       "softwareKeyboardLayoutMode": "resize",
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
@@ -137,7 +137,7 @@
           "image": "./assets/icons/splash-icon-light.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#1E1E1E"
+          "backgroundColor": "#1F1F1F"
         }
       ],
       [

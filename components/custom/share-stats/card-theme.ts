@@ -53,14 +53,14 @@ export interface CardPalette {
 
 export const CARD_PALETTES: Readonly<Record<'dark' | 'light', CardPalette>> = {
   dark: {
-    primary: '#E8E8E8',
-    secondary: '#B4B4B6',
-    muted: '#8E8E92',
+    primary: '#CCCCCC',
+    secondary: '#9D9D9D',
+    muted: '#909090',
     accent: CARD_ACCENT,
-    steps: ['rgba(232, 232, 232, 0.55)', 'rgba(232, 232, 232, 0.34)', 'rgba(232, 232, 232, 0.18)'],
-    rule: '#3A3A3D',
-    heat: ['#262628', `rgba(${ACCENT_RGB}, 0.30)`, `rgba(${ACCENT_RGB}, 0.52)`, `rgba(${ACCENT_RGB}, 0.76)`, CARD_ACCENT],
-    base: '#1E1E1E',
+    steps: ['rgba(204, 204, 204, 0.55)', 'rgba(204, 204, 204, 0.34)', 'rgba(204, 204, 204, 0.18)'],
+    rule: '#3C3C3C',
+    heat: ['#262626', `rgba(${ACCENT_RGB}, 0.30)`, `rgba(${ACCENT_RGB}, 0.52)`, `rgba(${ACCENT_RGB}, 0.76)`, CARD_ACCENT],
+    base: '#1F1F1F',
   },
   light: {
     primary: '#1E1E1E',
