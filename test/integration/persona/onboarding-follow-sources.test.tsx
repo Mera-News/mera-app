@@ -26,10 +26,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 // The story writers are the real ones (the stored follows are read back), observed here.
 const mockFollow = jest.fn();
 const mockUnfollow = jest.fn();
-const mockState = { completions: null as unknown, today: [] as string[], todayLoading: false };
-jest.mock('@/lib/onboarding-data/today-topics', () => ({
-    useTodayTopics: () => ({ topics: mockState.today, loading: mockState.todayLoading }),
-}));
+const mockState = { completions: null as unknown };
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
@@ -73,30 +70,20 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     action = null;
     mockFollow.mockClear();
-    mockState.todayLoading = false;
     mockUnfollow.mockClear();
     mockState.completions = null;
-    mockState.today = [];
 });
 
 describe('follow ask page', () => {
-    it('with the blank empty shows today’s topics as chips, and hides the line and chips when there are none', async () => {
-        mockState.today = ['Dutch housing market', 'NS rail strike'];
-        const view = await openFollow();
-        expect(screen.getByText("Or follow what's big today")).toBeTruthy();
-        expect(screen.getByTestId('onboarding-follow-today-1')).toBeTruthy();
-        expect(screen.getByText('NS rail strike')).toBeTruthy();
-        expect(action).toBeNull();
-        await view.unmount();
-
-        mockState.today = [];
+    it('with the blank empty the cycling story examples sit under the blank, and no chips', async () => {
         await openFollow();
+        expect(await screen.findByTestId('chat-sample')).toBeTruthy();
         expect(screen.queryByText(/big today/)).toBeNull();
-        expect(screen.queryByTestId('onboarding-follow-today-0')).toBeNull();
+        await fireEvent.changeText(field(), 'Formula 1');
+        expect(screen.queryByTestId('chat-sample')).toBeNull();
     });
 
     it('typing shows the dropdown with Mera’s rows first and the as-written row last', async () => {
-        mockState.today = ['NS rail strike'];
         mockState.completions = [
             { label: 'Formula', search: 'Formula', own: true },
             { label: 'Formula 1', search: 'Formula 1 racing' },
@@ -142,34 +129,12 @@ describe('follow ask page', () => {
 
     it('a follow the app could not make says so and goes back to the choices', async () => {
         const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
-        mockState.today = ['NS rail strike'];
         mockFollow.mockResolvedValueOnce('skipped');
         await openFollow();
-        await fireEvent.press(screen.getByTestId('onboarding-follow-today-0'));
+        await fireEvent.changeText(field(), 'NS rail strike');
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
         await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
-        expect(await screen.findByTestId('onboarding-follow-today-0')).toBeTruthy();
-    });
-
-    it("what's big today shows its line with placeholder pills while it loads", async () => {
-        mockState.todayLoading = true;
-        await openFollow();
-        expect(screen.getByText("Or follow what's big today")).toBeTruthy();
-        expect(screen.getByTestId('onboarding-follow-today-loading')).toBeTruthy();
-    });
-
-    it("what's big today is not there at all when none came", async () => {
-        mockState.today = [];
-        await openFollow();
-        expect(screen.queryByText("Or follow what's big today")).toBeNull();
-        expect(screen.queryByTestId('onboarding-follow-today-loading')).toBeNull();
-    });
-
-    it('a today chip follows its own words', async () => {
-        mockState.today = ['NS rail strike'];
-        await openFollow();
-        await fireEvent.press(screen.getByTestId('onboarding-follow-today-0'));
-        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'NS rail strike', searchText: 'NS rail strike' }));
-        await toTopics();
+        expect(await screen.findByTestId('onboarding-follow-pick-own')).toBeTruthy();
     });
 
     it('a tap on the filled blank in the topics edits it: the follow is undone and the pick is back', async () => {
@@ -200,7 +165,7 @@ describe('follow ask page', () => {
         expect(screen.queryByTestId('onboarding-topics')).toBeNull();
     });
 
-    it('a later visit shows the story’s topic read-only with Continue, and Back leaves it alone', async () => {
+    it('a later visit shows the story’s topic with Continue, and Back leaves it alone', async () => {
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch general election' });
         await openFollow({ counts: { ...COUNTS, follows: 1 } });
         await toTopics();
@@ -208,6 +173,35 @@ describe('follow ask page', () => {
         expect(action).toMatchObject({ enabled: true });
         expect(registry.closeTop()).toBe(false);
         expect(mockUnfollow).not.toHaveBeenCalled();
+    });
+
+    it('a later visit stays editable: a tap brings back the pick with the words, and the old follow goes only on Continue', async () => {
+        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch general election' });
+        const onDone = jest.fn();
+        await render(
+            <ContinueContext.Provider value={{ set: (a) => void (action = a) }}>
+                <OnboardingBackContext.Provider value={registry}>
+                    <FollowStep userId="user-1" counts={{ ...COUNTS, follows: 1 }} news={NEWS} onDone={onDone} />
+                </OnboardingBackContext.Provider>
+            </ContinueContext.Provider>,
+        );
+        await toTopics();
+        expect(field().props.editable).not.toBe(false);
+        await act(async () => {
+            await fireEvent(field(), 'focus');
+        });
+        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
+        expect(field().props.value).toBe('Dutch general election') // the words the page showed;
+        // Leaving mid-edit keeps the old follow.
+        expect(mockUnfollow).not.toHaveBeenCalled();
+
+        await fireEvent.changeText(field(), 'Formula 1');
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await toTopics();
+        expect(mockUnfollow).not.toHaveBeenCalled();
+        await act(async () => action!.onPress());
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch general election'));
+        expect(onDone).toHaveBeenCalled();
     });
 });
 

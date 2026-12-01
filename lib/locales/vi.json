@@ -372,25 +372,13 @@
         "sentence": "Tôi muốn theo dõi {blank}",
         "field": "Một câu chuyện để theo dõi",
         "pickOne": "Hãy chọn mục bạn muốn.",
-        "today": "Hoặc theo dõi những chủ đề nổi bật hôm nay",
-        "todayA11y": "Chủ đề từ các tiêu đề nổi bật hôm nay",
         "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác."
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
         "sentence": "Tôi {blank}",
         "field": "Một điều về bạn",
-        "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
-        "ideasLine": "Hoặc bắt đầu bằng một trong những gợi ý này",
-        "ideasA11y": "Gợi ý thông tin",
-        "ideas": {
-          "cycle": "đi làm bằng xe đạp",
-          "kidsSchool": "có con đi học",
-          "rent": "thuê nhà ở",
-          "travel": "đi công tác",
-          "study": "đang học tại {{country}}",
-          "pet": "có thú cưng"
-        }
+        "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại."
       },
       "sources": {
         "sentence": "Các báo tôi tin cậy {blank}",

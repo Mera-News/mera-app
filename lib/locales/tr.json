@@ -386,25 +386,13 @@
         "sentence": "Ben {blank} takip etmek istiyorum",
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
-        "today": "Ya da bugün öne çıkanları takip et",
-        "todayA11y": "Bugünün öne çıkan başlıklarındaki konular",
         "saveFailed": "Bunu takip edemedik. Başka bir haberi dene."
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
         "sentence": "Ben {blank}",
         "field": "Sen hakkında bir bilgi",
-        "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene.",
-        "ideasLine": "Ya da bunlardan biriyle başla",
-        "ideasA11y": "Bilgi fikirleri",
-        "ideas": {
-          "cycle": "işe bisikletle giderim",
-          "kidsSchool": "okul çağında çocuklarım var",
-          "rent": "evimi kiralıyorum",
-          "travel": "iş için seyahat ederim",
-          "study": "{{country}} ülkesinde okuyorum",
-          "pet": "evcil hayvanım var"
-        }
+        "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene."
       },
       "sources": {
         "sentence": "Güvendiğim yayınlar {blank}",

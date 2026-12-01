@@ -386,25 +386,13 @@
         "sentence": "Ich möchte {blank} folgen",
         "field": "Eine Geschichte zum Folgen",
         "pickOne": "Wähle die Option, die du meinst.",
-        "today": "Oder folge den großen Themen von heute",
-        "todayA11y": "Themen aus den heutigen Top-Schlagzeilen",
         "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte."
       },
       "facts": {
         "suggestedByMera": "Von Mera vorgeschlagen",
         "sentence": "Ich {blank}",
         "field": "Ein Fakt über dich",
-        "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal.",
-        "ideasLine": "Oder fang mit einem dieser Vorschläge an",
-        "ideasA11y": "Ideen für Fakten",
-        "ideas": {
-          "cycle": "fahre mit dem Rad zur Arbeit",
-          "kidsSchool": "habe Kinder in der Schule",
-          "rent": "miete mein Zuhause",
-          "travel": "reise beruflich",
-          "study": "studiere in {{country}}",
-          "pet": "habe ein Haustier"
-        }
+        "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal."
       },
       "sources": {
         "sentence": "Publikationen, denen ich vertraue {blank}",

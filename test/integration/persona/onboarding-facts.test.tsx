@@ -46,7 +46,6 @@ const open = (nth: 1 | 2 = 1, facts = 0) =>
         </ContinueContext.Provider>,
     );
 const input = () => screen.getByTestId('onboarding-fact-input');
-const ideaIds = () => screen.queryAllByTestId(/^onboarding-fact-idea-/).map((n) => n.props.testID.replace('onboarding-fact-idea-', ''));
 const toTopics = () => screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
 
 jest.setTimeout(30000);
@@ -66,24 +65,21 @@ it('fills the blank wherever the sentence puts it', () => {
 });
 
 describe('pick, with the blank empty', () => {
-    it('offers the six ideas in order, study naming the home country, and no Continue', async () => {
+    it('the cycling profile examples sit under the blank, with no idea chips and no Continue', async () => {
         await open();
-        expect(screen.getByText('Or start with one of these')).toBeTruthy();
-        expect(ideaIds()).toEqual(['cycle', 'kidsSchool', 'rent', 'travel', 'study', 'pet']);
-        expect(screen.getByText('study in the Netherlands')).toBeTruthy();
+        expect(await screen.findByTestId('chat-sample')).toBeTruthy();
+        expect(screen.queryByText('Or start with one of these')).toBeNull();
+        expect(screen.queryAllByTestId(/^onboarding-fact-idea-/)).toHaveLength(0);
         expect(action).toBeNull();
     });
 
-    it('skips an idea already saved', async () => {
-        await addFact('I cycle to work');
-        await open(2, 1);
-        await waitFor(() => expect(ideaIds()).toEqual(['kidsSchool', 'rent', 'travel', 'study', 'pet']));
-    });
-
-    it('one tap saves the English sentence, thinks for at least 800 ms, then shows the fact’s topics with Continue', async () => {
+    it('one tap on a row saves, thinks for at least 800 ms, then shows the fact’s topics with Continue', async () => {
         await open();
-        await fireEvent.press(screen.getByTestId('onboarding-fact-idea-study'));
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I study in the Netherlands', {}));
+        await fireEvent.changeText(input(), 'study in Leiden');
+        await fireEvent(input(), 'submitEditing');
+        expect(screen.queryByTestId('chat-sample')).toBeNull();
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I study in Leiden', {}));
         const mark = screen.getByTestId('onboarding-thinking');
         expect(mark.props.accessibilityRole).toBe('progressbar');
         expect(mark.props.accessibilityLabel).toBe('Mera is finding topics');
@@ -94,7 +90,7 @@ describe('pick, with the blank empty', () => {
         expect(screen.queryByTestId('onboarding-thinking')).toBeNull();
         expect(screen.getByText('Mera will track these for you')).toBeTruthy();
         expect(screen.getByText('Amsterdam housing')).toBeTruthy();
-        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('study in the Netherlands');
+        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('study in Leiden');
         // Still editable before Continue: a tap goes back to the pick.
         expect(screen.getByTestId('onboarding-fact-input').props.editable).toBe(true);
         expect(action).toMatchObject({ enabled: true });
@@ -180,14 +176,34 @@ describe('Back and a later visit', () => {
 
     it('Back during the thinking undoes the save too', async () => {
         await open();
-        await fireEvent.press(screen.getByTestId('onboarding-fact-idea-pet'));
+        await fireEvent.changeText(input(), 'have a pet');
+        await fireEvent(input(), 'submitEditing');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
         await screen.findByTestId('onboarding-thinking');
         await act(() => void registry.closeTop());
         await waitFor(() => expect(mockDelete).toHaveBeenCalledWith('fact-1'));
-        await screen.findByTestId('onboarding-fact-idea-pet');
+        await screen.findByTestId('onboarding-fact-pick-own');
     });
 
-    it('a later visit shows the topics read-only with Continue, and Back leaves the page alone', async () => {
+    it('a later visit stays editable: a tap brings back the pick with the words, and the old fact goes only on Continue', async () => {
+        const old = await addFact('I cycle to work');
+        await open(1, 1);
+        await toTopics();
+        await fireEvent.press(screen.getByTestId('onboarding-fact-answered'));
+        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
+        expect(input().props.value).toBe('cycle to work');
+        expect(mockDelete).not.toHaveBeenCalled();
+
+        await fireEvent.changeText(input(), 'commute to Zuidas');
+        await fireEvent(input(), 'submitEditing');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await toTopics();
+        expect(mockDelete).not.toHaveBeenCalled();
+        await act(async () => action!.onPress());
+        await waitFor(() => expect(mockDelete).toHaveBeenCalledWith(old.id));
+    });
+
+    it('a later visit shows the topics with Continue, and Back leaves the page alone', async () => {
         await addFact('I cycle to work');
         await open(1, 1);
         await toTopics();
@@ -203,7 +219,9 @@ describe('Back and a later visit', () => {
     it('failed topics still show the line, with no chips', async () => {
         mockState.topicsStatus = 'error';
         await open();
-        await fireEvent.press(screen.getByTestId('onboarding-fact-idea-pet'));
+        await fireEvent.changeText(input(), 'have a pet');
+        await fireEvent(input(), 'submitEditing');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
         await toTopics();
         expect(screen.getByText('Mera will track these for you')).toBeTruthy();
         expect(screen.queryByText('Amsterdam housing')).toBeNull();

@@ -392,25 +392,13 @@
         "sentence": "Je veux suivre {blank}",
         "field": "Une histoire à suivre",
         "pickOne": "Choisissez celui que vous voulez dire.",
-        "today": "Ou suivez ce qui fait l'actualité aujourd'hui",
-        "todayA11y": "Sujets des gros titres d'aujourd'hui",
         "saveFailed": "Impossible de suivre ce sujet. Essayez-en un autre."
       },
       "facts": {
         "suggestedByMera": "Suggéré par Mera",
         "sentence": "Je {blank}",
         "field": "Un fait sur vous",
-        "saveFailed": "Impossible d'enregistrer ce fait. Réessayez.",
-        "ideasLine": "Ou commencez par l'une de ces idées",
-        "ideasA11y": "Idées de faits",
-        "ideas": {
-          "cycle": "vais au travail à vélo",
-          "kidsSchool": "ai des enfants scolarisés",
-          "rent": "loue mon logement",
-          "travel": "voyage pour le travail",
-          "study": "étudie {{country}}",
-          "pet": "ai un animal de compagnie"
-        }
+        "saveFailed": "Impossible d'enregistrer ce fait. Réessayez."
       },
       "sources": {
         "sentence": "Publications auxquelles je fais confiance {blank}",

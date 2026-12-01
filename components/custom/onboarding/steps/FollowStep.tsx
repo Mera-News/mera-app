@@ -1,5 +1,5 @@
 // The follow ask page (boards 53, 55): "I want to follow ___", in three stages.
-//   PICK      empty blank: today's topics as chips; 2+ characters: a dropdown card over them with Mera's
+//   PICK      empty blank: the cycling story examples (ChatSample); 2+ characters: a dropdown card over them with Mera's
 //             versions and "(as I wrote it)" last. One tap picks, no Continue.
 //   THINKING  the follow is saved at once (its feed sync starts with it) and Mera's mark sits over the page
 //             for at least 800 ms.
@@ -9,12 +9,11 @@
 // A followed story tracks one topic, its search text; the chip list is a plain array so that can grow.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
-import Animated, { FadeOut } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
 import logger from '@/lib/logger';
 import { toastManager } from '@/lib/toast-manager';
-import { useTodayTopics } from '@/lib/onboarding-data/today-topics';
+import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useCloseOnBack } from '../flow/back';
@@ -27,13 +26,13 @@ import {
   useOnboardingSuggest,
   useStoredFollows,
   type FollowSuggestion,
+  type StoredFollow,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
 import Chips from '../parts/Chips';
 import PickList, { type PickRowItem } from '../parts/PickList';
-import Shimmer from '../parts/Shimmer';
 import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
 type Stage = 'pick' | 'thinking' | 'topics';
@@ -46,7 +45,9 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
   const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
   const stored = useStoredFollows();
   // Decided when the page opens: the live count rises with this page's own save.
-  const [later] = useState(() => counts.follows >= nth);
+  const [later, setLater] = useState(() => counts.follows >= nth);
+  // A saved follow edited on a later visit: it goes only when the new one is confirmed with Continue.
+  const [replacing, setReplacing] = useState<StoredFollow | null>(null);
   const [stage, setStage] = useState<Stage>(later ? 'topics' : 'pick');
   const [typed, setTyped] = useState('');
   const [picked, setPicked] = useState<{ label: string; search: string } | null>(null);
@@ -56,7 +57,6 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
   // Whether this visit's save made the follow (a repeat of an earlier follow is not ours to undo).
   const created = useRef(false);
 
-  const today = useTodayTopics(code || null, news.shownHeadlineTitles());
 
   const text = typed.trim();
   const pickedKey = stored.map((p) => p.search ?? p.label).join('\n');
@@ -113,7 +113,18 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
   useEffect(() => {
     if (thinkingDone) setStage('topics');
   }, [thinkingDone]);
-  useContinue(stage === 'topics' ? { enabled: true, onPress: onDone } : null);
+  const confirm = async () => {
+    const old = replacing;
+    setReplacing(null);
+    // A re-pick of the same story keeps it.
+    if (old && picked && (old.search ?? old.label).trim().toLowerCase() !== picked.search.trim().toLowerCase()) {
+      await unfollowOnboardingStory(old.search ?? old.label).catch((error: unknown) =>
+        logger.warn('[onboarding] replaced follow not removed', { error: String(error) }),
+      );
+    }
+    onDone();
+  };
+  useContinue(stage === 'topics' ? { enabled: true, onPress: () => void confirm() } : null);
   const frame = useThinkingFrame(stage === 'thinking');
 
   // The dropdown: Mera's rows first (not her copy of the typed row), the reader's words last.
@@ -134,11 +145,6 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
       testID: 'onboarding-follow-pick-own',
     },
   ];
-  const todayItems = today.topics.map((label, i) => ({
-    key: `today-${i}`,
-    label,
-    testID: `onboarding-follow-today-${i}`,
-  }));
 
   const answer = later ? stored[nth - 1] : null;
   const shown = stage === 'pick' ? typed : later ? (answer?.label ?? '') : (picked?.label ?? '');
@@ -156,11 +162,18 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
         template={t('onboarding.v2.follow.sentence')}
         value={shown}
         onChangeText={setTyped}
-        // Before Continue the picked story stays editable: a tap undoes the follow, as Back does, and
-        // goes back to the pick with the picked words in the blank.
-        editable={stage === 'pick' || (stage === 'topics' && !later)}
+        // The picked story stays editable. Before Continue a tap undoes the follow, as Back does; a saved
+        // one (a later visit) stays until its replacement is confirmed with Continue.
+        editable={stage === 'pick' || stage === 'topics'}
         onFocus={() => {
-          if (stage !== 'topics' || later) return;
+          if (stage !== 'topics') return;
+          if (later) {
+            setReplacing(answer ?? null);
+            setTyped(answer?.label ?? '');
+            setLater(false);
+            setStage('pick');
+            return;
+          }
           setTyped(picked?.label ?? typed);
           undo();
         }}
@@ -169,6 +182,8 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
         onSubmitEditing={Keyboard.dismiss}
         testID="onboarding-follow-field"
       />
+      {/* What people follow, cycling, so a reader sees what kinds of things they can follow (owner). */}
+      {stage === 'pick' && !text ? <ChatSample kind="stories" /> : null}
       {stage === 'pick' ? (
         <View style={dropdown ? { minHeight: cardHeight + 4 } : undefined}>
           {dropdown ? (
@@ -180,27 +195,6 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
               onHeight={setCardHeight}
               testID="onboarding-follow-pick"
             />
-          ) : null}
-          {today.loading || todayItems.length ? (
-            // Shown at once with placeholder pills; if the filter leaves nothing it fades away, never an empty line.
-            <Animated.View exiting={FadeOut.duration(200)} style={styles.block}>
-              <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>
-                {t('onboarding.v2.follow.today')}
-              </Text>
-              {todayItems.length ? (
-                <Chips
-                  items={todayItems}
-                  groupLabel={t('onboarding.v2.follow.todayA11y')}
-                  onPress={(item) => void choose(item.label, item.label)}
-                />
-              ) : (
-                <Shimmer
-                  label={t('onboarding.v2.news.reading')}
-                  pills
-                  testID="onboarding-follow-today-loading"
-                />
-              )}
-            </Animated.View>
           ) : null}
         </View>
       ) : null}

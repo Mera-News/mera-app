@@ -386,25 +386,13 @@
         "sentence": "Ik wil {blank} volgen",
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
-        "today": "Of volg wat vandaag groot nieuws is",
-        "todayA11y": "Onderwerpen uit de belangrijkste koppen van vandaag",
         "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal."
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
         "sentence": "Ik {blank}",
         "field": "Een feit over jou",
-        "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
-        "ideasLine": "Of begin met een van deze",
-        "ideasA11y": "Ideeën voor feiten",
-        "ideas": {
-          "cycle": "fiets naar mijn werk",
-          "kidsSchool": "heb kinderen op school",
-          "rent": "huur mijn woning",
-          "travel": "reis voor mijn werk",
-          "study": "studeer in {{country}}",
-          "pet": "heb een huisdier"
-        }
+        "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw."
       },
       "sources": {
         "sentence": "Uitgevers die ik vertrouw {blank}",

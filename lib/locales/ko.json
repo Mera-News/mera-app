@@ -371,25 +371,13 @@
         "sentence": "{blank} 팔로우하고 싶어요",
         "field": "팔로우할 스토리",
         "pickOne": "원하시는 것을 골라 주세요.",
-        "today": "또는 오늘 큰 이슈 팔로우하기",
-        "todayA11y": "오늘의 주요 헤드라인 토픽",
         "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요."
       },
       "facts": {
         "suggestedByMera": "메라 추천",
         "sentence": "저는 {blank}",
         "field": "회원님에 대한 사실",
-        "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요.",
-        "ideasLine": "또는 이 중 하나로 시작하기",
-        "ideasA11y": "사실 아이디어",
-        "ideas": {
-          "cycle": "자전거로 출근해요",
-          "kidsSchool": "학교에 다니는 자녀가 있어요",
-          "rent": "집을 월세로 살아요",
-          "travel": "출장을 자주 다녀요",
-          "study": "{{country}}에서 공부해요",
-          "pet": "반려동물을 키워요"
-        }
+        "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요."
       },
       "sources": {
         "sentence": "제가 신뢰하는 매체 {blank}",

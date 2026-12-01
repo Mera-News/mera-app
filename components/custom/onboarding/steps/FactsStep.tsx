@@ -10,19 +10,19 @@
 // Stored statements are English, as matching runs in English: an idea chip saves its English sentence and
 // shows the reader's language; "(as I wrote it)" stores the sentence exactly as shown.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Keyboard, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import i18n from '@/lib/i18n';
 import logger from '@/lib/logger';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
 import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
-import { countryEnglish, countryInSentence } from '../flow/country-name';
+import { countryEnglish } from '../flow/country-name';
 import {
   cleanFact,
   deleteFact,
@@ -30,11 +30,11 @@ import {
   useFactTopicSuggestions,
   useOnboardingModelReach,
   useStoredFacts,
+  type StoredFact,
   type FactVersion,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
-import { FACT_IDEA_KEYS } from '../flow/vetted-hints';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
 import Chips from '../parts/Chips';
 import PickList, { type PickRowItem } from '../parts/PickList';
@@ -51,7 +51,6 @@ export function fillBlank(template: string, typed: string): string {
     : `${template} ${typed.trim()}`;
 }
 
-const norm = (s: string) => s.trim().toLocaleLowerCase();
 
 export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const { t } = useTranslation();
@@ -63,7 +62,11 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const modelCountry = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
   const stored = useStoredFacts();
   // Decided when the page opens: the live count rises with this page's own save.
-  const [later] = useState(() => counts.facts >= nth);
+  const [later, setLater] = useState(() => counts.facts >= nth);
+  // A saved fact being edited on a later visit: it goes only when the new one is confirmed with Continue.
+  const [replacing, setReplacing] = useState<StoredFact | null>(null);
+  // The saved statement as the reader sees it (translated), to put back in the field when they edit it.
+  const [shownAnswer, setShownAnswer] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>(later ? 'topics' : 'pick');
   const [typed, setTyped] = useState('');
   const [choice, setChoice] = useState<Choice | null>(null);
@@ -152,17 +155,18 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   useEffect(() => {
     if (thinkingDone) setStage('topics');
   }, [thinkingDone]);
-  useContinue(stage === 'topics' ? { enabled: true, onPress: onDone } : null);
+  const confirm = async () => {
+    const old = replacing;
+    setReplacing(null);
+    if (old && old.id !== factId) {
+      await Promise.resolve(deleteFact(old.id)).catch((error: unknown) =>
+        logger.warn('[onboarding] replaced fact not removed', { error: String(error) }),
+      );
+    }
+    onDone();
+  };
+  useContinue(stage === 'topics' ? { enabled: true, onPress: () => void confirm() } : null);
   const frame = useThinkingFrame(stage === 'thinking');
-
-  // ── The ideas: English to save, the reader's language to show ──
-  const en = useMemo(() => i18n.getFixedT('en'), []);
-  const ideas = FACT_IDEA_KEYS.map((key) => {
-    const key_ = `onboarding.v2.facts.ideas.${key}` as const;
-    const shown = t(key_, { country: code ? countryInSentence(code, language) : '' });
-    const english = en(key_, { country: code ? countryInSentence(code, 'en') : '' });
-    return { key, shown, statement: fillBlank(en('onboarding.v2.facts.sentence'), english) };
-  }).filter((idea) => !stored.some((f) => norm(f.statement) === norm(idea.statement)));
 
   const text = typed.trim();
   const versions = asked && asked.text === text ? asked : null;
@@ -191,13 +195,26 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     <View style={[styles.root, frame]} testID="onboarding-facts">
       {later && answer ? (
         // The stored statement is English: it reads through translation, as on Profile.
-        <View testID="onboarding-fact-answered">
+        // A tap edits it: the pick comes back with the words, the old fact stays until Continue.
+        <Pressable
+          onPress={() => {
+            const words = shownAnswer ?? answer.statement;
+            const lead = factTemplate.split(BLANK_TOKEN)[0].trim();
+            setReplacing(answer);
+            setTyped(lead && words.startsWith(`${lead} `) ? words.slice(lead.length + 1) : words);
+            setLater(false);
+            setStage('pick');
+          }}
+          accessibilityRole="button"
+          testID="onboarding-fact-answered"
+        >
           <TranslatableDynamic
             text={answer.statement}
             style={{ ...styles.statement, color: colors.ink, ...dir.text }}
             failedGlyph="decorative"
+            onDisplayChange={(d) => setShownAnswer(d.displayedText)}
           />
-        </View>
+        </Pressable>
       ) : (
         <BlankSentence
           template={factTemplate}
@@ -221,25 +238,8 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
           testID="onboarding-fact"
         />
       )}
-      {stage === 'pick' && !text && ideas.length ? (
-        <View style={styles.block}>
-          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>
-            {t('onboarding.v2.facts.ideasLine')}
-          </Text>
-          <Chips
-            items={ideas.map((idea) => ({
-              key: idea.key,
-              label: idea.shown,
-              testID: `onboarding-fact-idea-${idea.key}`,
-            }))}
-            groupLabel={t('onboarding.v2.facts.ideasA11y')}
-            onPress={(item) => {
-              const idea = ideas.find((i) => i.key === item.key);
-              if (idea) void choose({ statement: idea.statement, display: idea.shown });
-            }}
-          />
-        </View>
-      ) : null}
+      {/* What people tell Mera, cycling, the same examples as an empty Profile (owner). */}
+      {stage === 'pick' && !text && !later ? <ChatSample kind="profile" /> : null}
       {stage === 'pick' && versions ? (
         <PickList
           variant="inline"

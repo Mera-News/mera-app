@@ -438,25 +438,13 @@
         "sentence": "Chcę śledzić {blank}",
         "field": "Historia do śledzenia",
         "pickOne": "Wybierz tę, którą masz na myśli.",
-        "today": "Albo śledź to, co dziś najważniejsze",
-        "todayA11y": "Tematy z dzisiejszych najważniejszych nagłówków",
         "saveFailed": "Nie udało się tego śledzić. Spróbuj inną."
       },
       "facts": {
         "suggestedByMera": "Podpowiedź Mery",
         "sentence": "Ja {blank}",
         "field": "Fakt o Tobie",
-        "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie.",
-        "ideasLine": "Albo zacznij od jednej z tych",
-        "ideasA11y": "Pomysły na fakty",
-        "ideas": {
-          "cycle": "jeżdżę rowerem do pracy",
-          "kidsSchool": "mam dzieci w szkole",
-          "rent": "wynajmuję mieszkanie",
-          "travel": "podróżuję służbowo",
-          "study": "studiuję w {{country}}",
-          "pet": "mam zwierzaka"
-        }
+        "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie."
       },
       "sources": {
         "sentence": "Wydawcy, którym ufam {blank}",

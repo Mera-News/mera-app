@@ -371,25 +371,13 @@
         "sentence": "我想追蹤{blank}",
         "field": "要追蹤的報導",
         "pickOne": "請選出你要的那一個。",
-        "today": "或追蹤今天的熱門新聞",
-        "todayA11y": "今日頭條的主題",
         "saveFailed": "無法追蹤這則報導。請試試另一則。"
       },
       "facts": {
         "suggestedByMera": "梅拉建議",
         "sentence": "我{blank}",
         "field": "關於你的一項事實",
-        "saveFailed": "無法儲存這項事實。請再試一次。",
-        "ideasLine": "或從以下選一個開始",
-        "ideasA11y": "事實建議",
-        "ideas": {
-          "cycle": "騎車上班",
-          "kidsSchool": "有孩子在上學",
-          "rent": "租房子住",
-          "travel": "因工作出差",
-          "study": "在{{country}}進修",
-          "pet": "養了寵物"
-        }
+        "saveFailed": "無法儲存這項事實。請再試一次。"
       },
       "sources": {
         "sentence": "我信任的媒體{blank}",

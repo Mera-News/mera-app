@@ -388,25 +388,13 @@
         "sentence": "Quiero seguir {blank}",
         "field": "Una historia para seguir",
         "pickOne": "Elige la que quieres decir.",
-        "today": "O sigue lo más importante de hoy",
-        "todayA11y": "Temas de los titulares principales de hoy",
         "saveFailed": "No pudimos seguir eso. Prueba con otra."
       },
       "facts": {
         "suggestedByMera": "Sugerido por Mera",
         "sentence": "Yo {blank}",
         "field": "Un dato sobre ti",
-        "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo.",
-        "ideasLine": "O empieza con una de estas",
-        "ideasA11y": "Ideas de datos",
-        "ideas": {
-          "cycle": "voy en bici al trabajo",
-          "kidsSchool": "tengo hijos en el colegio",
-          "rent": "alquilo mi casa",
-          "travel": "viajo por trabajo",
-          "study": "estudio en {{country}}",
-          "pet": "tengo una mascota"
-        }
+        "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo."
       },
       "sources": {
         "sentence": "Publicaciones en las que confío {blank}",

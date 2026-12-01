@@ -371,25 +371,13 @@
         "sentence": "我想关注{blank}",
         "field": "要关注的报道",
         "pickOne": "请选出你指的那一个。",
-        "today": "或关注今天的热门新闻",
-        "todayA11y": "今日头条的话题",
         "saveFailed": "无法关注该报道。请换一条试试。"
       },
       "facts": {
         "suggestedByMera": "梅拉推荐",
         "sentence": "我{blank}",
         "field": "关于你的一件事",
-        "saveFailed": "无法保存这条事实。请再试一次。",
-        "ideasLine": "或从以下选项开始",
-        "ideasA11y": "事实建议",
-        "ideas": {
-          "cycle": "骑车上班",
-          "kidsSchool": "家里有上学的孩子",
-          "rent": "租房住",
-          "travel": "因工作出差",
-          "study": "在{{country}}学习",
-          "pet": "养了宠物"
-        }
+        "saveFailed": "无法保存这条事实。请再试一次。"
       },
       "sources": {
         "sentence": "我信任的媒体{blank}",

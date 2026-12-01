@@ -371,25 +371,13 @@
         "sentence": "Saya ingin mengikuti {blank}",
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pilih yang Anda maksud.",
-        "today": "Atau ikuti yang sedang ramai hari ini",
-        "todayA11y": "Topik dari berita utama hari ini",
         "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain."
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
         "sentence": "Saya {blank}",
         "field": "Fakta tentang Anda",
-        "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi.",
-        "ideasLine": "Atau mulai dengan salah satu ini",
-        "ideasA11y": "Ide fakta",
-        "ideas": {
-          "cycle": "bersepeda ke kantor",
-          "kidsSchool": "punya anak sekolah",
-          "rent": "menyewa tempat tinggal",
-          "travel": "sering bepergian untuk bekerja",
-          "study": "kuliah di {{country}}",
-          "pet": "punya hewan peliharaan"
-        }
+        "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi."
       },
       "sources": {
         "sentence": "Penerbit yang saya percayai {blank}",
