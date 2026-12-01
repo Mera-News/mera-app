@@ -5,11 +5,12 @@
 // line: the sentence says what to do (owner).
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
-import React, { useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Keyboard, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { flagForAlpha2 } from '@/components/custom/locations/location-display';
+import { APPEAR } from '@/components/ui/appear/tokens';
 import {
   localizedCountryName,
   searchSourceCountries,
@@ -45,6 +46,23 @@ export default function CountryStep({ counts, onDone }: StepProps) {
   const [editing, setEditing] = useState(false);
 
   const answered = picked ?? counts.country;
+
+  // Arriving unanswered (first time, or Back to it), the field takes focus and the keyboard rises once the
+  // page has come in: after its first frame and the enter fade (APPEAR.in), never mid-animation. A bare
+  // autoFocus opened the keyboard during the fade, or got lost on Android.
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const arrivedUnanswered = useRef(!answered);
+  useEffect(() => {
+    if (!arrivedUnanswered.current) return undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => {
+      timer = setTimeout(() => inputRef.current?.focus(), APPEAR.in);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, []);
   // Unanswered, a pick moves on by itself; answered, Continue does. Editing has none.
   useContinue(answered && !editing ? { enabled: true, onPress: onDone } : null);
   const template = t('onboarding.v2.country.sentence');
@@ -108,6 +126,7 @@ export default function CountryStep({ counts, onDone }: StepProps) {
         onSubmitEditing={() => hits[0] && void pick(hits[0])}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
+        inputRef={inputRef}
         testID="onboarding-country-field"
       />
       {query && hits.length === 0 ? (

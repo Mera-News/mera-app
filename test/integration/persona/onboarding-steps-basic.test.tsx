@@ -1,7 +1,7 @@
 // Meet Mera, Country and Notifications at their seam: the real steps, the country writer and the OS
 // permission faked at the screen's seam (flow/deps and the notification settings hook).
 import React from 'react';
-import { Keyboard } from 'react-native';
+import { Keyboard, TextInput } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -134,6 +134,18 @@ describe('country', () => {
     await fireEvent.changeText(screen.getByTestId('onboarding-country-field-input'), 'zzzzqq');
     expect(await screen.findByText('No country found')).toBeTruthy();
     expect(mockSaveCountry).not.toHaveBeenCalled();
+  });
+
+  it('on arrival, unanswered, the field takes focus once the screen has come in; answered, it does not', async () => {
+    const focus = jest.spyOn(TextInput.prototype, 'focus').mockImplementation(() => undefined);
+    const view = await wrap(<CountryStep {...stepProps} counts={counts} />);
+    await waitFor(() => expect(focus).toHaveBeenCalled(), { timeout: 2000 });
+    await view.unmount();
+    focus.mockClear();
+    await wrap(<CountryStep {...stepProps} counts={{ ...counts, country: 'NL' }} />);
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 600)));
+    expect(focus).not.toHaveBeenCalled();
+    focus.mockRestore();
   });
 
   it('unanswered registers no Continue', async () => {
