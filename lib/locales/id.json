@@ -63,7 +63,7 @@
     "deviceNotBound": "Ponsel ini tidak terhubung ke akun Anda. Kembali untuk menghubungi dukungan atau mereset ponsel ini.",
     "firstLaunch": {
       "iosBanner": "Ketuk Unduh dan tunggu sampai selesai.",
-      "disclaimerBody": "Profil dan obrolan Anda tetap di ponsel Anda. Mera Labs tidak bisa melihatnya. Mohon gunakan aplikasi ini dengan bijak.",
+      "disclaimerBody": "Halo, saya Mera, dan saya menemukan berita yang penting bagi Anda sambil menjaga profil dan obrolan Anda tetap pribadi di ponsel Anda.",
       "disclaimerTerms": "Dengan mengetuk Saya setuju, Anda menerima Ketentuan Layanan dan Kebijakan Privasi.",
       "agree": "Saya setuju",
       "privacy": "Kebijakan Privasi",
@@ -357,10 +357,6 @@
         "skip": "Lewati",
         "hideKeyboard": "Sembunyikan keyboard",
         "continue": "Lanjutkan"
-      },
-      "meet": {
-        "line": "Hai, saya Mera, asisten berita AI Anda yang privat dan menemukan berita yang penting bagi Anda.",
-        "start": "Mari atur profil Anda"
       },
       "country": {
         "sentence": "Saya tinggal di {blank}",

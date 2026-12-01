@@ -63,7 +63,7 @@
     "deviceNotBound": "Este celular não está vinculado à sua conta. Volte para falar com o suporte ou redefinir este celular.",
     "firstLaunch": {
       "iosBanner": "Toque em Baixar e aguarde até terminar.",
-      "disclaimerBody": "Seu perfil e suas conversas ficam no seu celular. A Mera Labs não consegue vê-los. Por favor, use o app com responsabilidade.",
+      "disclaimerBody": "Oi, eu sou a Mera, e encontro as notícias que importam para você, mantendo seu perfil e suas conversas em sigilo, tudo no seu celular.",
       "disclaimerTerms": "Ao tocar em Concordo, você aceita os Termos de Serviço e a Política de Privacidade.",
       "agree": "Concordo",
       "privacy": "Política de Privacidade",
@@ -374,10 +374,6 @@
         "skip": "Pular",
         "hideKeyboard": "Ocultar teclado",
         "continue": "Continuar"
-      },
-      "meet": {
-        "line": "Oi, eu sou a Mera, sua assistente de notícias com IA privada, que encontra as notícias que importam para você.",
-        "start": "Vamos configurar seu perfil"
       },
       "country": {
         "sentence": "Eu moro em {blank}",

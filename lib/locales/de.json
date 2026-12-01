@@ -63,7 +63,7 @@
     "deviceNotBound": "Dieses Telefon ist nicht mit deinem Konto verknüpft. Geh zurück, um dich an den Support zu wenden oder dieses Telefon zurückzusetzen.",
     "firstLaunch": {
       "iosBanner": "Tippe auf Laden und warte, bis es fertig ist.",
-      "disclaimerBody": "Dein Profil und deine Chats bleiben auf deinem Telefon. Mera Labs kann sie nicht sehen. Bitte nutze die App verantwortungsvoll.",
+      "disclaimerBody": "Hi, ich bin Mera, und ich finde die Nachrichten, die für dich wichtig sind, während dein Profil und deine Chats privat auf deinem Handy bleiben.",
       "disclaimerTerms": "Wenn du auf Ich stimme zu tippst, akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie.",
       "agree": "Ich stimme zu",
       "privacy": "Datenschutzrichtlinie",
@@ -372,10 +372,6 @@
         "skip": "Überspringen",
         "hideKeyboard": "Tastatur ausblenden",
         "continue": "Weiter"
-      },
-      "meet": {
-        "line": "Hi, ich bin Mera, dein privater KI-Nachrichtenassistent, der die Nachrichten findet, die dir wichtig sind.",
-        "start": "Lass uns dein Profil einrichten"
       },
       "country": {
         "sentence": "Ich wohne in {blank}",

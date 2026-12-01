@@ -26,12 +26,6 @@ appId: ${APP_ID}
 - tapOn:
     id: "consent-accept"
 # Agree is the sign-in, and consent was accepted with it, so no gate here.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-start"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-start"
 # World page: the floating Continue.
 - extendedWaitUntil:
     visible:

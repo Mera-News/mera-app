@@ -63,7 +63,7 @@
     "deviceNotBound": "Điện thoại này chưa được liên kết với tài khoản của bạn. Hãy quay lại để liên hệ bộ phận hỗ trợ hoặc đặt lại điện thoại này.",
     "firstLaunch": {
       "iosBanner": "Chạm vào Tải xuống và đợi đến khi xong.",
-      "disclaimerBody": "Hồ sơ và các cuộc trò chuyện của bạn chỉ nằm trên điện thoại của bạn. Mera Labs không thể xem chúng. Hãy sử dụng ứng dụng một cách có trách nhiệm.",
+      "disclaimerBody": "Xin chào, tôi là Mera, người tìm những tin tức quan trọng với bạn, đồng thời giữ hồ sơ và các cuộc trò chuyện của bạn riêng tư ngay trên điện thoại.",
       "disclaimerTerms": "Khi bạn chạm Tôi đồng ý, bạn chấp nhận Điều khoản dịch vụ và Chính sách bảo mật.",
       "agree": "Tôi đồng ý",
       "privacy": "Chính sách bảo mật",
@@ -358,10 +358,6 @@
         "skip": "Bỏ qua",
         "hideKeyboard": "Ẩn bàn phím",
         "continue": "Tiếp tục"
-      },
-      "meet": {
-        "line": "Chào bạn, tôi là Mera, trợ lý tin tức AI riêng tư, sẽ tìm những tin tức thật sự quan trọng với bạn.",
-        "start": "Hãy thiết lập hồ sơ của bạn"
       },
       "country": {
         "sentence": "Tôi sống ở {blank}",

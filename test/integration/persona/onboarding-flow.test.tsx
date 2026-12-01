@@ -25,17 +25,6 @@ jest.mock('@/lib/onboarding-data/background', () => ({
     releaseCountryRowAfterSweep: jest.fn(async () => undefined),
 }));
 // Stand-in steps: a button for what each step hands back to the flow, and the Continue it registers.
-jest.mock('@/components/custom/onboarding/steps/MeetMeraStep', () => ({
-    __esModule: true,
-    default: ({ onStart }: { onStart: () => void }) => {
-        const { Pressable: P, Text: T } = jest.requireActual('react-native');
-        return (
-            <P testID="stub-start" onPress={onStart}>
-                <T>start</T>
-            </P>
-        );
-    },
-}));
 jest.mock('@/components/custom/onboarding/steps/NotificationsStep', () => ({
     __esModule: true,
     default: ({ onFinish }: { onFinish: (h: number[]) => void }) => {
@@ -118,7 +107,7 @@ describe('the step rules', () => {
     });
 
     it('with no row: Meet Mera when nothing is saved, else the first unmet minimum, else Sources', () => {
-        expect(firstUnmetStep(ZERO)).toBe('meet');
+        expect(firstUnmetStep(ZERO)).toBe('world');
         expect(firstUnmetStep({ ...ZERO, facts: 1 })).toBe('country');
         expect(firstUnmetStep({ ...ZERO, country: 'NL' })).toBe('followIntro');
         expect(firstUnmetStep({ ...ZERO, country: 'NL', follows: 1 })).toBe('factsIntro');
@@ -138,20 +127,19 @@ describe('the step rules', () => {
     it('Back from the facts message with one follow lands on the empty second follow', () => {
         expect(previousStep('factsIntro', { ...ZERO, country: 'NL', follows: 1 })).toBe('follow2');
         expect(previousStep('factsIntro', full)).toBe('follow2News');
-        expect(previousStep('meet', ZERO)).toBeNull();
+        expect(previousStep('world', ZERO)).toBeNull();
     });
 });
 
 describe('the page order', () => {
-    it('walks from Meet Mera to Notifications through every ask and news page', async () => {
+    it('walks from the world news to Notifications through every ask and news page', async () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await followOnboardingStory({ label: 'Dutch housing', searchText: 'Dutch housing' });
         await addFact('I work as a nurse');
         await addFact('I cycle to work');
-        await setSetting('onboarding_step', 'meet');
+        await setSetting('onboarding_step', 'world');
         await open();
-        await fireEvent.press(await screen.findByTestId('stub-start'));
         await screen.findByTestId('onboarding-news-world');
         expect(continueState()).toEqual({ disabled: false });
         const to = async (id: string) => {
@@ -250,17 +238,10 @@ describe('skip', () => {
 });
 
 describe('resume', () => {
-    it('a fresh reader opens on Meet Mera, and the started row is written', async () => {
+    it('a fresh reader opens on the world page, and the started row is written', async () => {
         await open();
-        await screen.findByTestId('stub-start');
-        expect(await getSetting('onboarding_done')).toBe('false');
-    });
-
-    it('Let’s start moves to the world page and stores it', async () => {
-        await open();
-        await fireEvent.press(await screen.findByTestId('stub-start'));
         await screen.findByTestId('onboarding-news-world');
-        await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('world'));
+        expect(await getSetting('onboarding_done')).toBe('false');
     });
 
     it('a stored recap resumes on the recap', async () => {
@@ -303,7 +284,7 @@ describe('resume', () => {
 });
 
 describe('back', () => {
-    it('goes one page back, skips a news page whose answer is gone, and does nothing on Meet Mera', async () => {
+    it('goes one page back, skips a news page whose answer is gone, and does nothing on the first page', async () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await setSetting('onboarding_step', 'factsIntro');
@@ -327,9 +308,7 @@ describe('back', () => {
         await screen.findByTestId('onboarding-news-world');
 
         await pressBack();
-        await screen.findByTestId('stub-start');
-        await pressBack();
-        expect(screen.getByTestId('stub-start')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-news-world')).toBeTruthy();
     });
 });
 

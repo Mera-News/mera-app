@@ -11,7 +11,6 @@ import {
 } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import CountryStep from '@/components/custom/onboarding/steps/CountryStep';
-import MeetMeraStep from '@/components/custom/onboarding/steps/MeetMeraStep';
 import NotificationsStep from '@/components/custom/onboarding/steps/NotificationsStep';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
@@ -70,14 +69,6 @@ beforeEach(() => {
   mockSettings.handleEnableNotifications.mockClear();
   stepProps.onDone.mockClear();
   action = null;
-});
-
-it('Meet Mera says who she is and "Let’s start" never waits', async () => {
-  const onStart = jest.fn();
-  await wrap(<MeetMeraStep onStart={onStart} />);
-  expect(screen.getByText(/^Hi, I'm Mera/)).toBeTruthy();
-  await fireEvent.press(screen.getByTestId('onboarding-start'));
-  expect(onStart).toHaveBeenCalled();
 });
 
 describe('country', () => {

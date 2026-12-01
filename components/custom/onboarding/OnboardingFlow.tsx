@@ -62,7 +62,6 @@ import { flushPendingNotificationHours, savePendingNotificationHours } from './p
 import CountryStep from './steps/CountryStep';
 import FactsStep from './steps/FactsStep';
 import FollowStep from './steps/FollowStep';
-import MeetMeraStep from './steps/MeetMeraStep';
 import MessageStep from './steps/MessageStep';
 import NotificationsStep from './steps/NotificationsStep';
 import SourcesStep from './steps/SourcesStep';
@@ -224,14 +223,6 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
 
     function renderStep() {
         if (!step || !counts) return <StillMark />;
-
-        if (step === 'meet') {
-            return (
-                <View style={styles.root} testID="onboarding-screen">
-                    <MeetMeraStep onStart={() => goTo('world')} />
-                </View>
-            );
-        }
 
         if (step === 'followIntro' || step === 'factsIntro') {
             const intro = INTROS[step];

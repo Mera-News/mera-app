@@ -63,7 +63,7 @@
     "deviceNotBound": "Deze telefoon is niet gekoppeld aan je account. Ga terug om contact op te nemen met support of deze telefoon te resetten.",
     "firstLaunch": {
       "iosBanner": "Tik op Download en wacht tot het klaar is.",
-      "disclaimerBody": "Je profiel en je chats blijven op je telefoon. Mera Labs kan ze niet zien. Gebruik de app alsjeblieft verantwoord.",
+      "disclaimerBody": "Hoi, ik ben Mera en ik zoek het nieuws dat voor jou belangrijk is, terwijl je profiel en chats privé blijven op je telefoon.",
       "disclaimerTerms": "Door op Ik ga akkoord te tikken accepteer je de Servicevoorwaarden en het Privacybeleid.",
       "agree": "Ik ga akkoord",
       "privacy": "Privacybeleid",
@@ -372,10 +372,6 @@
         "skip": "Overslaan",
         "hideKeyboard": "Toetsenbord verbergen",
         "continue": "Doorgaan"
-      },
-      "meet": {
-        "line": "Hoi, ik ben Mera, je privé AI-nieuwsassistent die het nieuws vindt dat voor jou telt.",
-        "start": "Laten we je profiel instellen"
       },
       "country": {
         "sentence": "Ik woon in {blank}",

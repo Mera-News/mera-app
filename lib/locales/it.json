@@ -63,7 +63,7 @@
     "deviceNotBound": "Questo telefono non è collegato al tuo account. Torna indietro per contattare l'assistenza o reimpostare questo telefono.",
     "firstLaunch": {
       "iosBanner": "Tocca Scarica e aspetta che finisca.",
-      "disclaimerBody": "Il tuo profilo e le tue chat restano sul telefono. Mera Labs non può vederli. Usa l'app con responsabilità.",
+      "disclaimerBody": "Ciao, sono Mera, e trovo le notizie che contano per te, mentre il tuo profilo e le tue chat restano privati e sul tuo telefono.",
       "disclaimerTerms": "Toccando Accetto, accetti i Termini di servizio e l'Informativa sulla privacy.",
       "agree": "Accetto",
       "privacy": "Informativa sulla privacy",
@@ -374,10 +374,6 @@
         "skip": "Salta",
         "hideKeyboard": "Nascondi tastiera",
         "continue": "Continua"
-      },
-      "meet": {
-        "line": "Ciao, sono Mera, la tua assistente privata di notizie con intelligenza artificiale, e trovo le notizie che contano per te.",
-        "start": "Configuriamo il tuo profilo"
       },
       "country": {
         "sentence": "Vivo in {blank}",

@@ -63,7 +63,7 @@
     "deviceNotBound": "Ce téléphone n'est pas associé à votre compte. Revenez en arrière pour contacter l'assistance ou réinitialiser ce téléphone.",
     "firstLaunch": {
       "iosBanner": "Appuyez sur Télécharger et attendez la fin.",
-      "disclaimerBody": "Votre profil et vos conversations restent sur votre téléphone. Mera Labs ne peut pas les voir. Merci d'utiliser l'application de façon responsable.",
+      "disclaimerBody": "Bonjour, je suis Mera, et je trouve les actualités qui comptent pour vous tout en gardant votre profil et vos conversations privés sur votre téléphone.",
       "disclaimerTerms": "En appuyant sur « J'accepte », vous acceptez les Conditions d'utilisation et la Politique de confidentialité.",
       "agree": "J'accepte",
       "privacy": "Politique de confidentialité",
@@ -378,10 +378,6 @@
         "skip": "Passer",
         "hideKeyboard": "Masquer le clavier",
         "continue": "Continuer"
-      },
-      "meet": {
-        "line": "Bonjour, je suis Mera, votre assistante privée d'actualités par IA qui trouve les nouvelles qui comptent pour vous.",
-        "start": "Configurons votre profil"
       },
       "country": {
         "sentence": "J'habite en {blank}",

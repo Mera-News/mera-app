@@ -63,7 +63,7 @@
     "deviceNotBound": "這支手機未連結你的帳號。請返回聯絡支援團隊，或重設這支手機。",
     "firstLaunch": {
       "iosBanner": "點一下「下載」，然後等待完成。",
-      "disclaimerBody": "你的個人資料和聊天內容只會留在你的手機上。梅拉 Labs 無法看到。請妥善使用這個 App。",
+      "disclaimerBody": "嗨，我是梅拉，我會替你找出對你重要的新聞，並讓你的個人資料和對話只留在手機上、保持私密。",
       "disclaimerTerms": "點按「我同意」，即表示你接受服務條款和隱私政策。",
       "agree": "我同意",
       "privacy": "隱私政策",
@@ -357,10 +357,6 @@
         "skip": "略過",
         "hideKeyboard": "隱藏鍵盤",
         "continue": "繼續"
-      },
-      "meet": {
-        "line": "你好，我是梅拉，你的隱私 AI 新聞助理，會找出對你重要的新聞。",
-        "start": "開始設定你的個人資料"
       },
       "country": {
         "sentence": "我住在{blank}",

@@ -15,7 +15,6 @@ import { notifyScrollTick } from '@/lib/visibility-tick';
 import { countryInSentence } from '../flow/country-name';
 import type { OnboardingNewsGroup } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
-import Highlight from './Highlight';
 import { cardKey, CompactNewsCard, FullNewsCard } from './NewsCard';
 import Shimmer from './Shimmer';
 
@@ -81,13 +80,11 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
               accessibilityRole="header"
               style={[styles.headingRow, { flexDirection: dir.row }]}
             >
-              <Highlight block>
-                <TranslatableDynamic
-                  text={subject}
-                  style={{ ...styles.heading, color: colors.ink, ...dir.text }}
-                  failedGlyph="decorative"
-                />
-              </Highlight>
+              <TranslatableDynamic
+                text={subject}
+                style={{ ...styles.heading, color: colors.ink, ...dir.text }}
+                failedGlyph="decorative"
+              />
             </View>
           ) : null
         ) : (
@@ -96,7 +93,7 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
             style={[styles.heading, { color: colors.ink }, dir.text]}
           >
             {before}
-            {subject ? <Highlight>{subject}</Highlight> : null}
+            {subject}
             {after}
           </Text>
         )}

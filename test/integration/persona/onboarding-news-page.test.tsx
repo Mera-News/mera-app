@@ -39,15 +39,10 @@ jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: ()
 beforeAll(initI18nEn);
 afterEach(() => jest.restoreAllMocks());
 
-// The heading is one header Text; its subject is a nested Text on a highlighter.
+// The heading carries its subject as plain text: no highlighter (owner).
 const subjectOf = (heading: ReturnType<typeof screen.getByText>, text: string) => {
     expect(heading).toHaveTextContent(new RegExp(text));
-    // The subject is a Text of its own, inside the heading, carrying the highlighter (itself or a Text around it).
-    const lit = screen.getAllByText(text).filter((n) => {
-        for (let at: typeof n | null = n; at; at = at.parent) if (StyleSheet.flatten(at.props.style)?.backgroundColor === highlight()) return true;
-        return false;
-    });
-    expect(lit).toHaveLength(1);
+    expect(JSON.stringify(screen.toJSON())).not.toContain(highlight());
 };
 // A follow or fact subject is translated text, which can draw a shimmer View while it translates: a
 // View must never sit inside a Text, so these headings are a header row of Texts, not one Text.

@@ -15,10 +15,6 @@ export interface StepProps {
     onDone: () => void;
 }
 
-export interface MeetMeraProps {
-    onStart: () => void;
-}
-
 export interface NotificationsStepProps extends StepProps {
     /** Ends onboarding with the chosen local hours (0 to 23). */
     onFinish: (hours: number[]) => void;

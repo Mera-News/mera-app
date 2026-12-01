@@ -63,7 +63,7 @@
     "deviceNotBound": "Bu telefon hesabınıza bağlı değil. Destekle iletişime geçmek veya bu telefonu sıfırlamak için geri dönün.",
     "firstLaunch": {
       "iosBanner": "İndir'e dokunun ve bitene kadar bekleyin.",
-      "disclaimerBody": "Profilin ve sohbetlerin telefonunda kalır. Mera Labs bunları göremez. Uygulamayı sorumlu bir şekilde kullanmanı rica ederiz.",
+      "disclaimerBody": "Merhaba, ben Mera ve profilin ile sohbetlerin telefonunda gizli kalırken sana önemli olan haberleri buluyorum.",
       "disclaimerTerms": "Kabul ediyorum düğmesine dokunarak Hizmet Şartları'nı ve Gizlilik Politikası'nı kabul etmiş olursun.",
       "agree": "Kabul ediyorum",
       "privacy": "Gizlilik Politikası",
@@ -372,10 +372,6 @@
         "skip": "Atla",
         "hideKeyboard": "Klavyeyi gizle",
         "continue": "Devam et"
-      },
-      "meet": {
-        "line": "Merhaba, ben Mera, sana önemli olan haberleri bulan, gizliliğine önem veren yapay zeka asistanınım.",
-        "start": "Profilini kuralım"
       },
       "country": {
         "sentence": "Ben {blank} ülkesinde yaşıyorum",

@@ -8,7 +8,6 @@ import type { OnboardingCounts } from '@/lib/onboarding-data/progress';
 export type { OnboardingCounts };
 
 export const ONBOARDING_STEPS = [
-    'meet',
     'world',
     'country',
     'countryNews',
@@ -28,7 +27,7 @@ export const ONBOARDING_STEPS = [
 ] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
 /** Screens with one message and a button, not counted in the dots. */
-export const MESSAGE_STEPS = ['meet', 'followIntro', 'factsIntro', 'recap'] as const;
+export const MESSAGE_STEPS = ['followIntro', 'factsIntro', 'recap'] as const;
 export type MessageStepId = (typeof MESSAGE_STEPS)[number];
 
 export const MIN_FOLLOWS = 1;
@@ -90,15 +89,15 @@ export function skipStep(step: OnboardingStepId): OnboardingStepId | null {
     return step === 'sources' ? 'notifications' : null;
 }
 
-/** The page Back goes to: the list order, skipping a news page whose answer is gone; null at Meet Mera. */
+/** The page Back goes to: the list order, skipping a news page whose answer is gone; null at the first page. */
 export function previousStep(step: OnboardingStepId, counts: OnboardingCounts): OnboardingStepId | null {
     const i = ONBOARDING_STEPS.indexOf(step);
     return i > 0 ? resolveStep(ONBOARDING_STEPS[i - 1], counts) : null;
 }
 
-/** Where a reader with no usable stored step starts: Meet Mera when nothing is saved, else the first unmet minimum. */
+/** Where a reader with no usable stored step starts: the world news when nothing is saved (Meet Mera is the sign-in screen now), else the first unmet minimum. */
 export function firstUnmetStep(counts: OnboardingCounts): OnboardingStepId {
-    if (!counts.country && counts.follows === 0 && counts.facts === 0 && counts.sources === 0) return 'meet';
+    if (!counts.country && counts.follows === 0 && counts.facts === 0 && counts.sources === 0) return 'world';
     if (!counts.country) return 'country';
     if (counts.follows < MIN_FOLLOWS) return 'followIntro';
     return counts.facts < MIN_FACTS ? 'factsIntro' : 'sources';

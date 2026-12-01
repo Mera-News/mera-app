@@ -14,7 +14,8 @@ import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 
-import DisclaimerMark from '@/components/custom/onboarding/mark/DisclaimerMark';
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import MeraLogo from '@/components/custom/MeraLogo';
 
 import { signInWithPhone, type DeviceSignInSuccess } from '../useAuthScreen';
 
@@ -27,7 +28,7 @@ interface DisclaimerStageProps {
 }
 
 /**
-  * Screen 05: the disclaimer line, centred. The bottom block (links, terms line
+  * Screen 05, Meet Mera and agree: the live mark and Mera's line, centred. The bottom block (links, terms line
   * and "I agree") is laid out from the first frame at opacity 0, so the line
   * never moves, and fades in after 2.5 s (at once with a screen reader, Lite or
   * Reduce Motion). "I agree" is today's phone sign-in
@@ -167,8 +168,10 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
             testID="auth-disclaimer"
         >
             <View style={styles.center}>
-                {/* The first Mera mark, small, above the text (none on the language screens). */}
-                <DisclaimerMark />
+                {/* Board 05, Meet Mera and agree: the big live mark, then Mera's one line (none on the language screens). */}
+                <View {...DECORATIVE_ICON_A11Y}>
+                    <MeraLogo size={96} animated scrollCards />
+                </View>
                 <Text accessibilityRole="header" style={[styles.line, text, { color: colors.ink }]}>
                     {t('auth.firstLaunch.disclaimerBody')}
                 </Text>
@@ -194,7 +197,7 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
 
 const styles = StyleSheet.create({
     root: { flex: 1, paddingHorizontal: 24 },
-    center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16, paddingHorizontal: 12 },
+    center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 24, paddingHorizontal: 12 },
     line: { fontSize: 28, lineHeight: 40, fontWeight: '600', textAlign: 'center' },
     bottom: { gap: 12, alignItems: 'center' },
     hidden: { opacity: 0 },

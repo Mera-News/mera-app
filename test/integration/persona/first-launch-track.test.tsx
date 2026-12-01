@@ -8,6 +8,8 @@ import { router } from 'expo-router';
 import AuthScreen from '@/components/custom/auth/AuthScreen';
 import { HttpResponse, http, initI18nEn, server } from '@/test/helpers';
 
+// The live mark animates on reanimated shared values the test renderer does not drive.
+jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 jest.mock('react-native/Libraries/Modal/Modal', () => {
     const { View } = jest.requireActual('react-native');
     return {
@@ -55,10 +57,10 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     await openDisclaimer();
 
     // Only the line at first (no eyebrow); the terms, links and I agree fade in after 2.5 s.
-    expect(screen.getByText("Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.")).toBeTruthy();
+    expect(screen.getByText("Hi, I'm Mera, and I find the news that matters to you while keeping your profile and chats private on your phone.")).toBeTruthy();
     expect(screen.queryByText('DISCLAIMER')).toBeNull();
     // 28 pt on a 40 pt line: 1.4 times the size keeps every script whole.
-    expect(StyleSheet.flatten(screen.getByText(/^Your profile and your chats/).props.style)).toMatchObject({ fontSize: 28, lineHeight: 40, fontWeight: '600' });
+    expect(StyleSheet.flatten(screen.getByText(/^Hi, I'm Mera/).props.style)).toMatchObject({ fontSize: 28, lineHeight: 40, fontWeight: '600' });
     expect(screen.queryByTestId('consent-accept')).toBeNull();
 
     await fireEvent.press(await showDisclaimerLinks());
