@@ -5,7 +5,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
-import PageStrip from '@/components/custom/nav/PageStrip';
+import PageStrip, { segmentWidth } from '@/components/custom/nav/PageStrip';
 import type { PageId } from '@/components/custom/nav/page-registry';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -88,4 +88,11 @@ it('Feed, Library and You are a button group: every segment as wide as the wides
   const seg = tabs.map((t) => chipStyle(t.id).width);
   expect(new Set(seg).size).toBe(1);
   expect(seg[0]).toBe(104 + 32);
+});
+
+it('a segment never passes its equal share of the row', () => {
+  expect(segmentWidth(104, 0, 3)).toBe(136);
+  expect(segmentWidth(104, 330, 3)).toBe(Math.floor((330 - 6) / 3));
+  expect(segmentWidth(40, 330, 2)).toBe(72);
+  expect(segmentWidth(0, 330, 3)).toBeUndefined();
 });

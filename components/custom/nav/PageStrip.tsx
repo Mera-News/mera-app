@@ -183,6 +183,15 @@ const EditButton: React.FC<{ readonly onPress: () => void; readonly label: strin
   );
 };
 
+/** A button-group segment's width: the widest label plus its side padding, but never more than an
+ *  equal share of the track (`track` 0 until measured: no cap). Undefined until a label is measured. */
+export function segmentWidth(widest: number, track: number, count: number): number | undefined {
+  if (widest <= 0 || count <= 0) return undefined;
+  const want = widest + 2 * SEG_PAD_X;
+  if (track <= 0) return want;
+  return Math.min(want, Math.floor((track - 2 * (GROUP_INSET + 1)) / count));
+}
+
 /** One pill. Its own component, keyed by page id, so the page's dot hook is
  *  called in a stable place however the pages are reordered. */
 const Pill: React.FC<PillProps> = ({
@@ -210,15 +219,15 @@ const Pill: React.FC<PillProps> = ({
   const ink = active ? colors.base : chip ? colors.ink : colors.ink2;
   const chipLook = chip
     ? [styles.chip, { borderColor: active ? colors.ink : colors.line, backgroundColor: active ? colors.ink : 'transparent' }]
-    : [styles.segment, { backgroundColor: active ? colors.ink : 'transparent' }, segWidth ? { width: segWidth, paddingHorizontal: 0 } : null];
+    : [styles.segment, { backgroundColor: active ? colors.ink : 'transparent' }, segWidth ? { width: segWidth, paddingHorizontal: 6 } : null];
 
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
   const visual = (
     <View style={chipLook} testID={`page-pill-${pill.id}-chip`}>
-      <View style={styles.pillInner}>
+      <View style={[styles.pillInner, chip ? null : styles.fitInner]}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
-        <View>
+        <View style={chip ? null : styles.fitLabel}>
           <Text
             numberOfLines={1}
             // Fixed 34pt tab, so it never grows with Dynamic Type.
@@ -228,6 +237,8 @@ const Pill: React.FC<PillProps> = ({
                 ? [styles.chipLabel, { color: ink }]
                 : [styles.label, styles.labelCentred, { color: ink, fontWeight: active ? '600' : '400' }]
             }
+            adjustsFontSizeToFit={!chip}
+            minimumFontScale={0.7}
           >
             {pill.label}
           </Text>
@@ -319,13 +330,16 @@ const PageStrip: React.FC<PageStripProps> = ({
   }, []);
   // Button group: the widest label sets every segment's width.
   const labelWidths = useRef<Partial<Record<string, number>>>({});
-  const [segWidth, setSegWidth] = useState<number | undefined>(undefined);
+  const [widest, setWidest] = useState(0);
+  const [trackWidth, setTrackWidth] = useState(0);
   const onLabelWidth = useCallback((id: PageId, width: number) => {
     labelWidths.current[id] = width;
-    const widest = Math.max(...Object.values(labelWidths.current).map((w) => w ?? 0));
-    const next = Math.ceil(widest) + 2 * SEG_PAD_X;
-    setSegWidth((prev) => (prev === next ? prev : next));
+    const next = Math.ceil(Math.max(...Object.values(labelWidths.current).map((w) => w ?? 0)));
+    setWidest((prev) => (prev === next ? prev : next));
   }, []);
+  // Equal segments that never pass the screen: the widest label plus padding, capped at an equal share
+  // of the row (a label that still does not fit shrinks its font, adjustsFontSizeToFit).
+  const segWidth = segmentWidth(widest, trackWidth, pages.length);
 
   // The edge fade reads these on the UI thread.
   const scrollX = useSharedValue(0);
@@ -431,6 +445,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         scrollEventThrottle={16}
         onLayout={(e) => {
           viewport.value = e.nativeEvent.layout.width;
+          setTrackWidth(e.nativeEvent.layout.width);
         }}
         onContentSizeChange={(w) => {
           contentWidth.current = w;
@@ -491,6 +506,9 @@ const styles = StyleSheet.create({
   chipGap: { gap: 8 },
   chipLabel: { fontSize: 15, lineHeight: 21 },
   pillInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  // A segment's label shrinks inside a capped width instead of running past it.
+  fitInner: { maxWidth: '100%' },
+  fitLabel: { flexShrink: 1 },
   // Line heights >= 1.35x the size: Devanagari and Thai marks need the headroom.
   label: { fontSize: 17, lineHeight: 23 },
   labelCentred: { textAlign: 'center' },
