@@ -2,16 +2,17 @@
 // (`useStatsCardItem`, the list header), so it scrolls away and a page swipe
 // carries it like any row. When it shows and whether it is open live in
 // feed-status-card.ts. There is never an overlay and never two. A slim row,
-// no box, a hairline under it: the Mera mark (`StatusMark`, moving while a run
-// is in flight: the Feed header has no status icon, so this is the Feed's
-// "working"), one status line, the chevron, then the View chip at the end.
+// no box, a hairline under it: the Mera mark in ink (`StatusMark`, moving while
+// a run is in flight: the Feed header has no status icon, so this is the
+// Feed's "working"; never red, owner), one status line, the chevron, then the
+// View chip at the end.
 //
-// The status line is "N stories for you" once counts exist, the zero line, or a
-// state's own sentence (card-state.ts: the daily limit, a scoring problem,
-// nothing fetched, nothing analysed, nothing relevant, offline), and it WRAPS:
-// a state sentence is never cut. The counts sentence (published, analysed,
-// stories, read) lives under the chevron with FeedStatusDetails and
-// FeedStatusActions, so the counts stay hidden until tapped (owner). The
+// The status line is ONE line, ellipsized, never wrapped (owner): "N stories
+// for you", or a state's short label (`barLineKey`), in ink2 when Mera is
+// stuck. The state's full sentence (the daily limit, a scoring problem,
+// nothing fetched, "contact support") is the panel's first line under the
+// chevron, before the counts sentence (published, analysed, stories, read),
+// FeedStatusDetails and FeedStatusActions, so the bar never grows. The
 // outage help and, at the limit, the gap bar and the ONE upgrade button
 // (ReadHoldUpgradeButton) stay under the bar, outside the chevron.
 //
@@ -32,7 +33,7 @@ import { useColors } from '@/lib/theme/tokens';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import FeedStatsSentence from './FeedStatsSentence';
 import FeedStatusDetails, { AnalysingProgress, FeedStatusActions, ReadHoldFooter } from './FeedStatusDetails';
-import { markTone, type MarkTone } from './card-state';
+import { markTone } from './card-state';
 import { useFeedIssue, useStatsCardLead } from './use-stats-card-lead';
 import { useStoryCounts } from './use-story-counts';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -127,17 +128,16 @@ function GapBar({ read, waiting, label }: { read: number; waiting: number; label
 }
 
 /** The Mera mark, always at the sentence's start (owner): moving while a run
- *  is in flight, a still frame when idle. MeraLogo itself holds still in Lite,
- *  under Reduce Motion and off screen. */
-function StatusMark({ working, size, tone }: { working: boolean; size: number; tone: MarkTone }) {
+ *  is in flight, a still frame when idle, in ink in every state. MeraLogo
+ *  itself holds still in Lite, under Reduce Motion and off screen. */
+function StatusMark({ working, size }: { working: boolean; size: number }) {
     const colors = useColors();
     // MeraLogo centres its glyph in a square box, so centring the box in the
     // row's icon slot centres the hexagon on the slot (the shortcut tile's
     // centre); a mark taller than the 40pt slot overflows it, unclipped.
     return (
-        // The id marks the orange (alert) mark only, so a device flow can tell the two tones apart.
-        <View testID={tone === 'alert' ? 'feed-status-lead-mark' : undefined}>
-            <MeraLogo size={size} color={tone === 'alert' ? colors.accentMark : colors.ink} animated={working} />
+        <View>
+            <MeraLogo size={size} color={colors.ink} animated={working} />
         </View>
     );
 }
@@ -157,7 +157,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
     const { t } = useTranslation();
     const { storyCount } = useStoryCounts();
     const appLanguage = useAppLanguage();
-    const { mode, outageLanes, articleCount, state, zeroText, stateLabel, processing, gap, upsell } = useStatsCardLead();
+    const { mode, outageLanes, articleCount, state, zeroText, stateLabel, barKey, barLine, processing, gap, upsell } = useStatsCardLead();
     // Level 1 owns the hold's upgrade (owner): the gap bar and the one button.
     const upgradeFrom = useUpgradeFrom();
     const expanded = useFeedStatusCard((s) => s.expanded);
@@ -168,13 +168,20 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
     const closeHelp = useCallback(() => setHelpOpen(false), []);
     const toggle = useCallback(() => setStatusCardExpanded(!useFeedStatusCard.getState().expanded), []);
 
-    // The bar's line: a state's own sentence, else how many stories the Feed
+    // The bar's line: a state's short label, else how many stories the Feed
     // lists. With no counts yet, the status label ("being analysed") stays.
-    const barStories = !zeroText && (articleCount > 0 || storyCount > 0);
-    const line = zeroText ?? (barStories ? t('feed.bar.stories', { count: storyCount, formatted: formatCount(storyCount, appLanguage) }) : stateLabel);
-    // The counts sentence is the first thing under the chevron.
+    const barStories = barKey === 'stories' || (!barKey && (articleCount > 0 || storyCount > 0));
+    const line = barLine ?? (barStories ? t('feed.bar.stories', { count: storyCount, formatted: formatCount(storyCount, appLanguage) }) : stateLabel);
+    // The state's full sentence opens the panel, unless the bar already says it.
+    const message = zeroText && zeroText !== line ? zeroText : null;
+    const lineInk = markTone(state) === 'alert' ? colors.ink2 : colors.ink;
     const details = (
         <ExpandingDetails open={expanded}>
+            {message ? (
+                <Text size="sm" style={[TABULAR, { color: colors.ink }, styles.message]} testID="feed-status-message">
+                    {message}
+                </Text>
+            ) : null}
             <FeedStatsSentence syncing={processing} className="text-ink-3" testID="feed-status-counts" />
             <FeedStatusDetails mode={mode} />
             {processing && state !== 'outage' ? <AnalysingProgress /> : null}
@@ -194,10 +201,17 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                 <View style={styles.leadRow}>
                     <View style={styles.leadMain}>
                         <View style={styles.row} pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                            <StatusMark working={processing} size={MARK_SIZE} tone={markTone(state)} />
+                            <StatusMark working={processing} size={MARK_SIZE} />
                             <View style={styles.texts}>
-                                {zeroText || barStories ? (
-                                    <Text size="sm" className="text-ink font-medium" style={TABULAR} testID="feed-status-lead">
+                                {barLine || barStories ? (
+                                    <Text
+                                        size="sm"
+                                        className="font-medium"
+                                        numberOfLines={1}
+                                        ellipsizeMode="tail"
+                                        style={[TABULAR, { color: lineInk }]}
+                                        testID="feed-status-lead"
+                                    >
                                         {line}
                                     </Text>
                                 ) : (
@@ -210,7 +224,7 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                             onPress={toggle}
                             accessibilityRole="button"
                             accessibilityState={{ expanded }}
-                            accessibilityLabel={`${line}. ${t(expanded ? 'feedStatus.collapseA11y' : 'feedStatus.expandA11y')}`}
+                            accessibilityLabel={`${message ?? line}. ${t(expanded ? 'feedStatus.collapseA11y' : 'feedStatus.expandA11y')}`}
                             testID={`${testID}-toggle`}
                             style={StyleSheet.absoluteFill}
                         />
@@ -246,6 +260,7 @@ const styles = StyleSheet.create({
     // fontSize with its own lineHeight (the ui Text clipping trap).
     line: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
     detailsClip: { overflow: 'hidden' },
+    message: { paddingBottom: 8 },
     // The slim bar (owner): no fill, border or radius; a hairline under it.
     bar: { borderBottomWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
     leadRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },

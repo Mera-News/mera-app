@@ -83,7 +83,9 @@ afterEach(() => {
 
 it('level 1 says what was published, read and kept, then offers the waiting articles', async () => {
   await render(<DashboardStatsCard testID="feed-status-card" />);
-  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent(LINE_1);
+  // The bar keeps one short line; the full sentence opens the panel.
+  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent("Mera has used today's reading");
+  expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(LINE_1);
   expect(screen.getByTestId('feed-status-upsell', H)).toHaveTextContent(LINE_2);
   expect(screen.queryByText(/found .* for you/, H)).toBeNull();
 });
@@ -91,14 +93,14 @@ it('level 1 says what was published, read and kept, then offers the waiting arti
 it('with nothing waiting, the upsell line is gone and line 1 stays', async () => {
   setNotReadWaiting(0);
   await render(<DashboardStatsCard testID="feed-status-card" />);
-  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent(LINE_1);
+  expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(LINE_1);
   expect(screen.queryByTestId('feed-status-upsell', H)).toBeNull();
 });
 
 it('one kept article reads in the singular', async () => {
   mockCounts = { ...mockCounts, relevantCount: 1 };
   await render(<DashboardStatsCard testID="feed-status-card" />);
-  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent(
+  expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(
     '186,350 articles were published today. Mera read 57 and kept only 1 that matters to you.',
   );
 });
@@ -106,7 +108,7 @@ it('one kept article reads in the singular', async () => {
 it('none kept says so', async () => {
   mockCounts = { ...mockCounts, relevantCount: 0 };
   await render(<DashboardStatsCard testID="feed-status-card" />);
-  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent(
+  expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(
     '186,350 articles were published today. Mera read 57 and none matter to you yet.',
   );
 });

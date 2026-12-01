@@ -1,5 +1,5 @@
 import type { FeedSyncState, SyncErrorCode } from '@/lib/scheduler/feed-sync/feed-sync-types';
-import { cardState, hasIssue, outageLanesOf, outageLineKeys, joinClauses, markTone, readHoldGap, readHoldSentenceKey, syncFailureKey, type CardStateInput, type SyncFailure } from '@/components/custom/for-you/card-state';
+import { barLineKey, cardState, hasIssue, outageLanesOf, outageLineKeys, joinClauses, markTone, readHoldGap, readHoldSentenceKey, syncFailureKey, type CardStateInput, type SyncFailure } from '@/components/custom/for-you/card-state';
 
 const base: CardStateInput = {
   mode: 'idle',
@@ -174,5 +174,21 @@ describe('outage', () => {
   it('names each paused kind once', () => {
     expect(outageLineKeys(['chat-tools', 'chat-single', 'scoring'])).toEqual(['laneScoring', 'laneChat']);
     expect(outageLineKeys(['topics'])).toEqual(['laneTopics']);
+  });
+});
+
+describe('barLineKey', () => {
+  it('gives every state one short line, never the full sentence', () => {
+    expect(barLineKey('fetched', null)).toBe('feed.bar.cantReach');
+    expect(barLineKey('limited', null)).toBe('feedStatus.modeLimited');
+    expect(barLineKey('error', null)).toBe('feedStatus.modeError');
+    expect(barLineKey('offline', null)).toBe('errors.scoring.offline.title');
+    expect(barLineKey('relevant', null)).toBe('stories');
+    expect(barLineKey(null, null)).toBeNull();
+  });
+  it('names a failed refresh by what failed: offline, reaching the news, or a Feed problem', () => {
+    expect(barLineKey('syncFailed', { kind: 'paused-offline' })).toBe('errors.scoring.offline.title');
+    expect(barLineKey('syncFailed', { kind: 'failed', failedAtState: 'fetching-topic-ids' })).toBe('feed.bar.cantReach');
+    expect(barLineKey('syncFailed', { kind: 'failed', errorCode: 'auth-expired' })).toBe('feedStatus.modeError');
   });
 });

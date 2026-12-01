@@ -8,6 +8,7 @@ import { resetStatusCard } from '@/components/custom/for-you/feed-status-card';
 import { addFact } from '@/lib/database/services/fact-service';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
+import { COLORS } from '@/lib/theme/tokens';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -91,4 +92,24 @@ it('the bar has no fill, border or radius, only a hairline under it', async () =
   expect(style.borderRadius).toBeUndefined();
   expect(style.borderWidth).toBeUndefined();
   expect(style.borderBottomWidth).toBe(StyleSheet.hairlineWidth);
+});
+
+it('a stuck state keeps the bar to one short line; the full message waits in the panel', async () => {
+  mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
+  // The test database is emptied between tests; the zero states need a fact.
+  await addFact('I follow racing');
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  const lead = screen.getByTestId('feed-status-lead', H);
+  expect(lead).toHaveProp('numberOfLines', 1);
+  expect(lead).not.toHaveTextContent(/contact support/);
+  // No red mark: the stuck tone is the text's ink2 alone.
+  expect(screen.queryByTestId('feed-status-lead-mark', H)).toBeNull();
+  expect(StyleSheet.flatten(lead.props.style).color).toBe(COLORS.dark.ink2);
+  expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(/couldn't fetch any articles yet.*contact support/);
+});
+
+it('the normal line is one line too', async () => {
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  expect(screen.getByTestId('feed-status-lead', H)).toHaveProp('numberOfLines', 1);
+  expect(screen.queryByTestId('feed-status-message', H)).toBeNull();
 });

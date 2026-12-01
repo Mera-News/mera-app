@@ -131,12 +131,41 @@ export function hasIssue(mode: FeedStatusMode, failure: SyncFailure | null, outa
   return outage || mode === 'limited' || mode === 'error' || syncFailureKey(failure) !== null;
 }
 
-/** The mark's colour (owner): orange (`accentMark`) when Mera is stuck
- *  (nothing fetched, the daily limit, nothing analysed, a scoring error); the
- *  theme's ink in every other state. */
+/** The bar line's tone (owner): `alert` (ink2 text, no icon) when Mera is
+ *  stuck (nothing fetched, the daily limit, nothing analysed, a scoring
+ *  error, a failed refresh, an outage); ink in every other state. */
 export type MarkTone = 'alert' | 'normal';
 export function markTone(state: CardState | null): MarkTone {
   return state === 'outage' || state === 'fetched' || state === 'limited' || state === 'analysed' || state === 'error' || state === 'syncFailed' ? 'alert' : 'normal';
+}
+
+/** The bar's ONE short line for a state (owner: the bar stays one line; the
+ *  state's full sentence, support included, is in the panel). `stories` is the
+ *  story-count line ("No stories for you yet" at zero); null is no state. */
+export function barLineKey(state: CardState | null, failure: SyncFailure | null): string | null {
+  switch (state) {
+    case 'outage':
+      return 'feed.outage.title';
+    case 'limited':
+      return 'feedStatus.modeLimited';
+    case 'error':
+      return 'feedStatus.modeError';
+    case 'offline':
+      return 'errors.scoring.offline.title';
+    case 'fetched':
+      return 'feed.bar.cantReach';
+    case 'analysed':
+    case 'relevant':
+      return 'stories';
+    case 'syncFailed': {
+      const key = syncFailureKey(failure);
+      if (key === 'common.offlineBannerOffline') return 'errors.scoring.offline.title';
+      if (key === 'feed.syncFailed.session' || key === 'feed.syncFailed.storage' || key === 'feed.syncFailed.score') return 'feedStatus.modeError';
+      return 'feed.bar.cantReach';
+    }
+    default:
+      return null;
+  }
 }
 
 /** Joins the stats card's sentence parts (each a translated clause or

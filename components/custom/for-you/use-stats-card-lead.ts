@@ -15,7 +15,7 @@ import { useReadHold, resetDayWord } from '@/lib/subscription/read-hold';
 import { useNotReadWaiting } from './feed-status-card';
 import { limitUnlockTime } from './FeedStatusDetails';
 import { a11yStateKey } from './status-ink';
-import { cardState, hasIssue, joinClauses, outageLanesOf, readHoldGap, readHoldSentenceKey, syncFailureKey, syncFailureOf, type CardState, type SyncFailure } from './card-state';
+import { barLineKey, cardState, hasIssue, joinClauses, outageLanesOf, readHoldGap, readHoldSentenceKey, syncFailureKey, syncFailureOf, type CardState, type SyncFailure } from './card-state';
 import { useUpgradeFrom } from './ReadHoldUpgradeButton';
 
 /** A state's lead sentence, plain text (owner: no links; the reader finds
@@ -101,6 +101,11 @@ export function useStatsCardLead() {
     const state = cardState({ mode, noFacts, offline, articleCount, analysedCount, relevantCount: storyCount, syncFailure, outageLanes });
     const zeroText = useStateText(state, syncFailure);
     const stateLabel = tAny(a11yStateKey(mode));
+    // The bar's one short line; the key is computed from the state, hence the cast.
+    const barKey = barLineKey(state, syncFailure);
+    const tWithDefault = t as unknown as (key: string, o: { defaultValue: string }) => string;
+    // shortcut: until feed.bar.cantReach is spliced into the dictionaries it falls back to "Feed problem"; drop the default once it lands.
+    const barLine = barKey && barKey !== 'stories' ? tWithDefault(barKey, { defaultValue: t('feedStatus.modeError') }) : null;
     const processing = mode === 'processing';
     // The held card's bar draws the same gap the sentence names.
     const waiting = useNotReadWaiting();
@@ -112,5 +117,5 @@ export function useStatsCardLead() {
         state === 'limited' && upgradeFrom !== null && waiting != null && waiting > 0
             ? t('feed.readHold.upsell', { count: waiting, formatted: formatCount(waiting, appLanguage) })
             : null;
-    return { mode, outageLanes, articleCount, state, zeroText, stateLabel, processing, gap, upsell };
+    return { mode, outageLanes, articleCount, state, zeroText, stateLabel, barKey, barLine, processing, gap, upsell };
 }
