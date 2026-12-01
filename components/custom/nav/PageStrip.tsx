@@ -6,8 +6,10 @@
 //    not, the row scrolls sideways and the open tab is scrolled into view.
 //  - `scroll` (World): TWO rows. The top row carries the tab's title, the
 //    title chip (World's time window), then search and the ? at the end; the
-//    tabs sit below it in one scrolling row that fades by distance from
-//    either screen edge, per tab on the UI thread (no JS per scroll frame).
+//    pages sit below it as COUNTRY CHIPS (board 35-app-world: 15pt on a 1pt
+//    line edge, the open one filled in ink), never text tabs, in one
+//    scrolling row that fades by distance from either screen edge, per chip
+//    on the UI thread (no JS per scroll frame).
 //  - The ? (`onHelp`) is the row's last control on every tab: it opens the
 //    ACTIVE page's explainer. It stays outside the scroller.
 //  - New content is a 7pt dot, never a count.
@@ -119,6 +121,8 @@ interface PillProps {
   readonly onLongPress?: (id: PageId) => void;
   readonly onLayout: (id: PageId, x: number, width: number) => void;
   readonly fade?: RowFade;
+  /** World: an outlined chip, filled in ink when open. */
+  readonly chip?: boolean;
 }
 
 type RowFade = { scrollX: SharedValue<number>; viewport: SharedValue<number> };
@@ -187,6 +191,7 @@ const Pill: React.FC<PillProps> = ({
   onLongPress,
   onLayout,
   fade,
+  chip = false,
 }) => {
   const { t } = useTranslation();
   const useDot = pill.useDot ?? noDot;
@@ -196,12 +201,15 @@ const Pill: React.FC<PillProps> = ({
     : t('nav.pillA11y', { label: pill.label, index: position, count });
   const flag = pill.flagAlpha2 ? flagEmoji(pill.flagAlpha2) : '';
   const colors = useColors();
-  const ink = active ? colors.ink : colors.ink3;
+  const ink = chip ? (active ? colors.base : colors.ink) : active ? colors.ink : colors.ink3;
+  const chipLook = chip
+    ? [styles.chip, { borderColor: active ? colors.ink : colors.line, backgroundColor: active ? colors.ink : 'transparent' }]
+    : styles.pill;
 
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
   const visual = (
-    <View style={styles.pill} testID={`page-pill-${pill.id}-chip`}>
+    <View style={chipLook} testID={`page-pill-${pill.id}-chip`}>
       <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
         <View>
@@ -209,22 +217,28 @@ const Pill: React.FC<PillProps> = ({
             numberOfLines={1}
             // Fixed 34pt tab, so it never grows with Dynamic Type.
             maxFontSizeMultiplier={1}
-            style={[styles.label, styles.labelCentred, { color: ink, fontWeight: active ? '600' : '400' }]}
+            style={
+              chip
+                ? [styles.chipLabel, { color: ink }]
+                : [styles.label, styles.labelCentred, { color: ink, fontWeight: active ? '600' : '400' }]
+            }
           >
             {pill.label}
           </Text>
           {/* An invisible 600 copy, 0pt tall, holds the bold width, so opening
-              a tab never moves its neighbours. */}
-          <Text
-            numberOfLines={1}
-            maxFontSizeMultiplier={1}
-            style={[styles.label, styles.widthReserve]}
-            accessible={false}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            {pill.label}
-          </Text>
+              a tab never moves its neighbours. A chip keeps one weight. */}
+          {chip ? null : (
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={1}
+              style={[styles.label, styles.widthReserve]}
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              {pill.label}
+            </Text>
+          )}
         </View>
         {dot.visible ? (
           <View testID={`page-pill-${pill.id}-dot`} style={[styles.dot, { backgroundColor: colors.accentMark }]} />
@@ -333,6 +347,7 @@ const PageStrip: React.FC<PageStripProps> = ({
       onLongPress={onLongPressPill}
       onLayout={onPillLayout}
       fade={fade}
+      chip={!segmented}
     />
   ));
 
@@ -377,7 +392,7 @@ const PageStrip: React.FC<PageStripProps> = ({
           >
             {/* The row's own padding (not the scroller's), so each pill's
                 layout x is its place in the scrolled content. */}
-            <View style={[styles.pills, styles.rowPad]} accessibilityRole={ROLES.row} testID="page-strip-pills">
+            <View style={[styles.pills, styles.chipGap, styles.rowPad]} accessibilityRole={ROLES.row} testID="page-strip-pills">
               {pills}
               {onEdit ? (
                 <EditButton onPress={onEdit} label={t('nav.rearrangeA11y', { tab: tabLabel })} fade={fade} />
@@ -445,6 +460,16 @@ const styles = StyleSheet.create({
   tabScrollContent: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
   pills: { flexDirection: 'row', alignItems: 'center', gap: PILL_GAP },
   pill: { height: PILL_HEIGHT, paddingHorizontal: 12, justifyContent: 'center' },
+  // Board .chip: 36pt with its 1pt edge (the row's frame budget), 14pt sides.
+  chip: {
+    height: PILL_HEIGHT + 2 * CHIP_EDGE_PX,
+    paddingHorizontal: 14,
+    borderRadius: (PILL_HEIGHT + 2 * CHIP_EDGE_PX) / 2,
+    borderWidth: CHIP_EDGE_PX,
+    justifyContent: 'center',
+  },
+  chipGap: { gap: 8 },
+  chipLabel: { fontSize: 15, lineHeight: 21 },
   pillInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   // Line heights >= 1.35x the size: Devanagari and Thai marks need the headroom.
   label: { fontSize: 17, lineHeight: 23 },
