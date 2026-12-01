@@ -1,6 +1,6 @@
 // The meta row spreads across the line in three slots (owner, round 3): start
 // (flex 1), the age in the centre (never shrinks), end (flex 1, end-justified).
-import { render, screen } from '@testing-library/react-native';
+import { render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 import { Text } from 'react-native';
 import { StyleSheet } from 'react-native';
@@ -34,7 +34,10 @@ describe.each([
         expect(style('meta-slot-centre').flexShrink).toBe(0);
         expect(style('meta-slot-end').flex).toBe(1);
         expect(style('meta-slot-end').justifyContent).toBe('flex-end');
-        expect(screen.getByTestId('meta-slot-start')).toHaveTextContent(new RegExp(startText));
+        // Exact match on the name's own text node: the slot's whole text also holds
+        // the newspaper icon's private-use glyph (U+EB81), which a matcher over the
+        // slot sees even though screen readers do not.
+        expect(within(screen.getByTestId('meta-slot-start')).getByText(startText)).toBeTruthy();
         expect(screen.getByTestId('meta-slot-centre')).toContainElement(screen.getByTestId('meta-age-slot'));
         expect(screen.getByTestId('meta-slot-end')).toContainElement(screen.getByTestId('meta-language-slot'));
     });

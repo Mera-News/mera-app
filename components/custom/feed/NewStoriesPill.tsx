@@ -33,7 +33,9 @@ export default function NewStoriesPill({ count, onPress, top }: Props): React.Re
         >
           <View
             style={{
-              height: 36,
+              // minHeight, not height: the label grows with the system text size.
+              minHeight: 36,
+              paddingVertical: 8,
               flexDirection: 'row',
               alignItems: 'center',
               gap: 6,

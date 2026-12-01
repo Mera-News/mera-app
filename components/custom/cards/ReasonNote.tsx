@@ -124,7 +124,10 @@ const WordReveal: React.FC<{ text: string; maxHeight?: number }> = ({ text, maxH
             pointerEvents="none"
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
-            style={{ position: 'absolute', top: 0, left: 0, right: 0, maxHeight, overflow: 'hidden', flexDirection: 'row', flexWrap: 'wrap' }}
+            testID="note-word-reveal"
+            // End-aligned like the final text (a row mirrors itself in RTL), so the
+            // words never jump sides when the reveal hands over.
+            style={{ position: 'absolute', top: 0, left: 0, right: 0, maxHeight, overflow: 'hidden', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end' }}
         >
             {words.map((w, i) => (
                 <Animated.View
@@ -133,8 +136,10 @@ const WordReveal: React.FC<{ text: string; maxHeight?: number }> = ({ text, maxH
                         .delay(Math.round(i * stagger))
                         .withInitialValues({ opacity: 0, transform: [{ translateY: 2 }] })}
                 >
+                    {/* The space LEADS each word but the first: a trailing one would
+                        hold every line one space short of the end edge. */}
                     <Text size={NOTE_TOKEN} bold style={{ color: note.ink }}>
-                        {`${w} `}
+                        {i ? ` ${w}` : w}
                     </Text>
                 </Animated.View>
             ))}
