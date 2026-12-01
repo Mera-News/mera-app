@@ -29,12 +29,15 @@ export const Group: React.FC<{
     readonly children: React.ReactNode;
     readonly testID?: string;
     readonly style?: StyleProp<ViewStyle>;
-}> = ({ children, testID, style }) => {
+    /** Profile's look (owner): the rows on a rounded surface card, still with no lines. */
+    readonly card?: boolean;
+}> = ({ children, testID, style, card = false }) => {
+    const colors = useColors();
     const rows = React.Children.toArray(children).filter(Boolean);
     return (
         <View
             testID={testID}
-            style={style}
+            style={card ? [{ borderRadius: 16, backgroundColor: colors.surface, overflow: 'hidden' }, style] : style}
         >
             {rows.map((row, i) => (
                 <View key={i}>{row}</View>

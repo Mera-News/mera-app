@@ -120,7 +120,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
             {userPersona?.blockedByLlm ? <BlockedBanner reason={userPersona.blockedByLlmReason} /> : null}
 
             <SectionLabel title={t('you.profile.facts')} count={facts?.length} />
-            <Group testID="profile-card-facts">
+            <Group card testID="profile-card-facts">
                 {facts && facts.length === 0 ? (
                     <Row testID="profile-facts-empty" title={t('you.profile.factsEmpty')} titleColor={colors.ink2} />
                 ) : null}
@@ -146,7 +146,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
             </Group>
 
             <SectionLabel title={t('you.profile.places')} count={places?.length} />
-            <Group testID="profile-card-places">
+            <Group card testID="profile-card-places">
                 {places && places.length === 0 ? (
                     <Row
                         testID="profile-places-add"
@@ -181,7 +181,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                 ) : null}
             </Group>
 
-            <Group testID="profile-card-lists">
+            <Group card testID="profile-card-lists">
                 <Row
                     testID="profile-row-sources"
                     title={t('you.profile.sources')}
