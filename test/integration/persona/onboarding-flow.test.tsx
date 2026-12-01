@@ -12,12 +12,12 @@ import { AccountService } from '@/lib/account-service';
 import { addFact } from '@/lib/database/services/fact-service';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
-import { followOnboardingStory } from '@/lib/onboarding-data/answers';
+import { followOnboardingStory, saveOnboardingCountry } from '@/lib/onboarding-data/answers';
 import { firstValueFrom } from 'rxjs';
 import { OnboardingStage } from '@/lib/generated/graphql-types';
 import * as notificationService from '@/lib/notification-service';
 import { toastManager } from '@/lib/toast-manager';
-import { initI18nEn } from '@/test/helpers';
+import { initI18nEn, mockGql, server } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 // The Sources step mounts the kit's help card (a Modal) for an inherited star.
@@ -243,6 +243,24 @@ describe('winning moments', () => {
         expect((await screen.findByTestId('onboarding-moment')).props.children).toBe("That's 3. Mera's on it!");
         await screen.findByTestId('onboarding-sources-intro', undefined, { timeout: 4000 });
     });
+
+    it('a place picked on the real facts step shows the first-fact line once it is saved', async () => {
+        server.use(
+            mockGql('PlaceSearch', {
+                placeSearch: [
+                    { __typename: 'Place', _id: 'p1', city: 'Utrecht', region: 'Utrecht', countryCode: 'NL', displayName: 'Utrecht, Utrecht', normalized: 'utrecht', population: 1, search_keys: [], latitude: null, longitude: null },
+                ],
+            }),
+        );
+        await saveOnboardingCountry('NL');
+        await setSetting('onboarding_step', 'facts');
+        await open();
+        await screen.findByTestId('onboarding-facts-place');
+        await fireEvent.changeText(screen.getByTestId('onboarding-place-input'), 'Utr');
+        await fireEvent.press(await screen.findByTestId('onboarding-place-place-p1'));
+        await screen.findByTestId('onboarding-facts-topics', undefined, { timeout: 4000 });
+        expect((await screen.findByTestId('onboarding-moment')).props.children).toBe('Amazing, you added your first fact!');
+    }, 20000);
 
     it('the first follow shows its line', async () => {
         await setSetting('onboarding_step', 'follow');
