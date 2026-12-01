@@ -1,12 +1,12 @@
-// The follow ask page (boards 53, 55): "I want to follow ___", in three stages.
+// The follow ask page (boards 53, 55): "I want to follow ___", in two stages.
 //   PICK      an empty blank shows the cycling story examples (ChatSample). As the reader types (from 3
 //             characters, about 500 ms after the last key; Return at once) the matches take their place:
 //             Mera's versions, then "(as I wrote it)", with a placeholder while they load.
-//   THINKING  a tap fills the blank; Mera's mark shows briefly (a story tracks one topic, nothing to make).
-//   TOPICS    "Mera will track these" with the story's one topic, and Continue on.
+//   PICKED    a tap fills the blank and turns Continue on. No topics line or chip: a story tracks one
+//             topic, its own words, which the blank already shows (owner).
 // Nothing is saved until Continue, which follows the story and moves to its news page. Editing the blank
-// in TOPICS, or Back, returns to PICK with the words kept; there is nothing to undo.
-// A later visit (this page's slot holds a story) opens on TOPICS. Editing it replaces it on the next
+// in PICKED, or Back, returns to PICK with the words kept; there is nothing to undo.
+// A later visit (this page's slot holds a story) opens on PICKED. Editing it replaces it on the next
 // Continue; the old follow goes only then, so leaving mid-edit keeps it.
 import React, { useMemo, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
@@ -34,11 +34,9 @@ import {
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
-import Chips from '../parts/Chips';
 import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
-import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
-type Stage = 'pick' | 'thinking' | 'topics';
+type Stage = 'pick' | 'picked';
 type Choice = { label: string; search: string };
 
 const norm = (s: string) => s.trim().toLowerCase();
@@ -56,7 +54,7 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
   const [later] = useState(() => counts.follows >= nth);
   // The story this page saved; save order only when no page recorded one (an older install).
   const answer = later ? (stored.find((s) => s.id === held) ?? (held ? undefined : stored[nth - 1])) : undefined;
-  const [stage, setStage] = useState<Stage>(later ? 'topics' : 'pick');
+  const [stage, setStage] = useState<Stage>(later ? 'picked' : 'pick');
   // null until the reader types: a later visit shows its saved story meanwhile.
   const [typed, setTyped] = useState<string | null>(null);
   const [chosen, setChosen] = useState<Choice | null>(null);
@@ -84,10 +82,8 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
     Keyboard.dismiss();
     setTyped(choice.label);
     setChosen(choice);
-    setStage('thinking');
+    setStage('picked');
   };
-  const thinkingDone = useThinkingDone(stage === 'thinking', true);
-  if (thinkingDone && stage === 'thinking') setStage('topics');
   useCloseOnBack(!keepSaved && stage !== 'pick', () => setStage('pick'));
 
   const save = async () => {
@@ -113,8 +109,7 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
       setSaving(false);
     }
   };
-  useContinue({ enabled: stage === 'topics' && (keepSaved ? !!answer : !!chosen) && !saving, onPress: () => void save() });
-  const frame = useThinkingFrame(stage === 'thinking');
+  useContinue({ enabled: stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving, onPress: () => void save() });
 
   const meraRows: FollowSuggestion[] = (completions.data ?? []).filter((r) => !r.own);
   const rows: PickRowItem[] = [
@@ -132,11 +127,9 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
       testID: 'onboarding-follow-pick-own',
     },
   ];
-  // A followed story tracks one topic, its search text.
-  const topic = keepSaved ? (answer?.search ?? answer?.label) : chosen?.search;
 
   return (
-    <View style={[styles.root, frame]} testID="onboarding-follow">
+    <View style={styles.root} testID="onboarding-follow">
       <BlankSentence
         template={t('onboarding.v2.follow.sentence')}
         value={value}
@@ -162,19 +155,10 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
           testID="onboarding-follow-pick"
         />
       ) : null}
-      {stage === 'topics' && topic ? (
-        <View style={styles.topics}>
-          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.topics.line')}</Text>
-          <Chips items={[{ key: 'topic', label: topic }]} testID="onboarding-topics" />
-        </View>
-      ) : null}
-      {stage === 'thinking' ? <ThinkingMark /> : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   root: { gap: 18 },
-  topics: { gap: 12, paddingTop: 8 },
-  faint: { fontSize: 14, lineHeight: 20 },
 });
