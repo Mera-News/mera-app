@@ -416,7 +416,10 @@
         "counterA11y": "Добавлено: {{count}} из {{total}}",
         "next": "Далее",
         "skip": "Пропустить",
-        "nextLocked": "Добавьте ещё {{left}}, чтобы продолжить"
+        "nextLocked": "Добавьте ещё {{left}}, чтобы продолжить",
+        "lockedFollow": "Please follow a few stories",
+        "lockedFacts": "Please add a few facts",
+        "hideKeyboard": "Hide keyboard"
       },
       "meet": {
         "line": "Привет, я Мера, ИИ-помощник по новостям, который находит то, что важно для вас.",
@@ -456,7 +459,9 @@
       "sources": {
         "sentence": "Я читаю {blank}",
         "field": "Издание, которое вы читаете",
-        "cantFind": "Не нашли издание, которое вы читаете? Мы постоянно добавляем новые издания, и вы можете попросить добавить нужное прямо в приложении."
+        "cantFind": "Не нашли издание, которое вы читаете? Мы постоянно добавляем новые издания, и вы можете попросить добавить нужное прямо в приложении.",
+        "pickA11y": "Add {{name}} to your sources",
+        "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
         "sentence": "Напоминать мне о новостях в",
@@ -467,7 +472,8 @@
         "turnOn": "Включить уведомления",
         "denied": "Уведомления для Мера Ньюс выключены в настройках телефона.",
         "openSettings": "Открыть настройки",
-        "continue": "Продолжить"
+        "continue": "Продолжить",
+        "finish": "Finish"
       },
       "news": {
         "world": "Главные новости мира",
@@ -504,6 +510,19 @@
         "fact3": "воспитываю двоих детей",
         "fact4": "снимаю жильё",
         "fact5": "много путешествую по работе"
+      },
+      "moments": {
+        "firstFollow": "Amazing, you're following your first story!",
+        "firstFact": "Amazing, you added your first fact!",
+        "third": "That's 3. Мера's on it!"
+      },
+      "factsIntro": {
+        "line": "Tell me a little about your life, and I'll find the news that affects it.",
+        "continue": "Continue"
+      },
+      "newsLives": {
+        "line": "You'll find all of this in your Feed. Мера keeps reading and adds what matters to you as it happens.",
+        "continue": "Continue"
       }
     }
   },

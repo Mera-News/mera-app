@@ -441,7 +441,10 @@
         "counterA11y": "تمت إضافة {{count}} من {{total}}",
         "next": "التالي",
         "skip": "تخطي",
-        "nextLocked": "أضف {{left}} أخرى للمتابعة"
+        "nextLocked": "أضف {{left}} أخرى للمتابعة",
+        "lockedFollow": "Please follow a few stories",
+        "lockedFacts": "Please add a few facts",
+        "hideKeyboard": "Hide keyboard"
       },
       "meet": {
         "line": "أنا ميرا، مساعدة أخبار بالذكاء الاصطناعي تجد لك الأخبار التي تهمك.",
@@ -481,7 +484,9 @@
       "sources": {
         "sentence": "أقرأ {blank}",
         "field": "منشور تقرؤه",
-        "cantFind": "لا تجد منشورًا تقرؤه؟ نضيف منشورات جديدة باستمرار، ويمكنك أن تطلب إضافة أحدها من داخل التطبيق."
+        "cantFind": "لا تجد منشورًا تقرؤه؟ نضيف منشورات جديدة باستمرار، ويمكنك أن تطلب إضافة أحدها من داخل التطبيق.",
+        "pickA11y": "Add {{name}} to your sources",
+        "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
         "sentence": "ذكّرني باللحاق بأخباري في",
@@ -492,7 +497,8 @@
         "turnOn": "تفعيل الإشعارات",
         "denied": "الإشعارات متوقفة لميرا نيوز في إعدادات هاتفك.",
         "openSettings": "فتح الإعدادات",
-        "continue": "متابعة"
+        "continue": "متابعة",
+        "finish": "Finish"
       },
       "news": {
         "world": "أبرز العناوين في العالم",
@@ -529,6 +535,19 @@
         "fact3": "لدي طفلان",
         "fact4": "أستأجر منزلي",
         "fact5": "أسافر من أجل العمل"
+      },
+      "moments": {
+        "firstFollow": "Amazing, you're following your first story!",
+        "firstFact": "Amazing, you added your first fact!",
+        "third": "That's 3. ميرا's on it!"
+      },
+      "factsIntro": {
+        "line": "Tell me a little about your life, and I'll find the news that affects it.",
+        "continue": "Continue"
+      },
+      "newsLives": {
+        "line": "You'll find all of this in your Feed. ميرا keeps reading and adds what matters to you as it happens.",
+        "continue": "Continue"
       }
     }
   },

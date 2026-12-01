@@ -65,7 +65,7 @@
       "iosBanner": "Tap Download and wait until it finishes.",
       "disclaimerEyebrow": "Disclaimer",
       "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them.",
-      "disclaimerTerms": "By tapping I agree, you accept our Terms of use and Privacy policy.",
+      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy, and this phone's ID is used to keep your account safe.",
       "agree": "I agree",
       "privacy": "Privacy policy",
       "terms": "Terms of use",
@@ -715,10 +715,13 @@
         "counterA11y": "{{count}} of {{total}} added",
         "next": "Next",
         "skip": "Skip",
-        "nextLocked": "Add {{left}} more to continue"
+        "nextLocked": "Add {{left}} more to continue",
+        "lockedFollow": "Please follow a few stories",
+        "lockedFacts": "Please add a few facts",
+        "hideKeyboard": "Hide keyboard"
       },
       "meet": {
-        "line": "Hi, I'm Mera, an AI news assistant that finds the news that matters to you.",
+        "line": "Hi, I'm Mera, your private AI news assistant. I find the news that matters to you.",
         "start": "Let's set up your profile"
       },
       "country": {
@@ -755,7 +758,9 @@
       "sources": {
         "sentence": "I read {blank}",
         "field": "A publication you read",
-        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app."
+        "cantFind": "Can't find a publication you read? New ones are added all the time, and you can ask for one in the app.",
+        "pickA11y": "Add {{name}} to your sources",
+        "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
         "sentence": "Remind me to catch up on my news at",
@@ -766,7 +771,8 @@
         "turnOn": "Turn on notifications",
         "denied": "Notifications are off for Mera News in your phone settings.",
         "openSettings": "Open Settings",
-        "continue": "Continue"
+        "continue": "Continue",
+        "finish": "Finish"
       },
       "news": {
         "world": "Top headlines in the world",
@@ -803,6 +809,19 @@
         "fact3": "have two kids",
         "fact4": "rent my home",
         "fact5": "travel for work"
+      },
+      "moments": {
+        "firstFollow": "Amazing, you're following your first story!",
+        "firstFact": "Amazing, you added your first fact!",
+        "third": "That's 3. Mera's on it!"
+      },
+      "factsIntro": {
+        "line": "Tell me a little about your life, and I'll find the news that affects it.",
+        "continue": "Continue"
+      },
+      "newsLives": {
+        "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
+        "continue": "Continue"
       }
     }
   },

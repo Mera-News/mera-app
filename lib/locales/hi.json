@@ -364,7 +364,10 @@
         "counterA11y": "{{total}} में से {{count}} जोड़े गए",
         "next": "आगे",
         "skip": "छोड़ें",
-        "nextLocked": "जारी रखने के लिए {{left}} और जोड़ें"
+        "nextLocked": "जारी रखने के लिए {{left}} और जोड़ें",
+        "lockedFollow": "Please follow a few stories",
+        "lockedFacts": "Please add a few facts",
+        "hideKeyboard": "Hide keyboard"
       },
       "meet": {
         "line": "नमस्ते, मैं मेरा हूँ, एक AI न्यूज़ सहायक जो आपके लिए काम की खबरें खोजती है।",
@@ -404,7 +407,9 @@
       "sources": {
         "sentence": "{blank} मेरे स्रोतों में है",
         "field": "वह प्रकाशन जिसे आप पढ़ते हैं",
-        "cantFind": "क्या आपको वह प्रकाशन नहीं मिल रहा जिसे आप पढ़ते हैं? नए प्रकाशन लगातार जोड़े जाते हैं, और आप ऐप में एक का अनुरोध कर सकते हैं।"
+        "cantFind": "क्या आपको वह प्रकाशन नहीं मिल रहा जिसे आप पढ़ते हैं? नए प्रकाशन लगातार जोड़े जाते हैं, और आप ऐप में एक का अनुरोध कर सकते हैं।",
+        "pickA11y": "Add {{name}} to your sources",
+        "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
         "sentence": "इन समयों पर मुझे अपनी खबरें देखने की याद दिलाएँ",
@@ -415,7 +420,8 @@
         "turnOn": "सूचनाएँ चालू करें",
         "denied": "आपके फ़ोन की सेटिंग में मेरा न्यूज़ के लिए सूचनाएँ बंद हैं।",
         "openSettings": "सेटिंग खोलें",
-        "continue": "जारी रखें"
+        "continue": "जारी रखें",
+        "finish": "Finish"
       },
       "news": {
         "world": "दुनिया भर की प्रमुख खबरें",
@@ -452,6 +458,19 @@
         "fact3": "दो बच्चों का अभिभावक हूँ",
         "fact4": "किरायेदार हूँ",
         "fact5": "अक्सर व्यावसायिक यात्री हूँ"
+      },
+      "moments": {
+        "firstFollow": "Amazing, you're following your first story!",
+        "firstFact": "Amazing, you added your first fact!",
+        "third": "That's 3. मेरा's on it!"
+      },
+      "factsIntro": {
+        "line": "Tell me a little about your life, and I'll find the news that affects it.",
+        "continue": "Continue"
+      },
+      "newsLives": {
+        "line": "You'll find all of this in your Feed. मेरा keeps reading and adds what matters to you as it happens.",
+        "continue": "Continue"
       }
     }
   },

@@ -350,7 +350,10 @@
         "counterA11y": "{{total}}개 중 {{count}}개 추가됨",
         "next": "다음",
         "skip": "건너뛰기",
-        "nextLocked": "{{left}}개 더 추가하면 계속할 수 있어요"
+        "nextLocked": "{{left}}개 더 추가하면 계속할 수 있어요",
+        "lockedFollow": "Please follow a few stories",
+        "lockedFacts": "Please add a few facts",
+        "hideKeyboard": "Hide keyboard"
       },
       "meet": {
         "line": "안녕하세요, 저는 회원님에게 중요한 뉴스를 찾아 주는 AI 뉴스 도우미 메라예요.",
@@ -390,7 +393,9 @@
       "sources": {
         "sentence": "{blank}에서 기사를 읽어요",
         "field": "읽는 매체",
-        "cantFind": "읽으시는 매체가 보이지 않나요? 새 매체는 계속 추가되며, 앱에서 요청할 수 있어요."
+        "cantFind": "읽으시는 매체가 보이지 않나요? 새 매체는 계속 추가되며, 앱에서 요청할 수 있어요.",
+        "pickA11y": "Add {{name}} to your sources",
+        "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
         "sentence": "다음 시간에 뉴스를 따라잡도록 알려 주세요",
@@ -401,7 +406,8 @@
         "turnOn": "알림 켜기",
         "denied": "메라 뉴스의 알림이 휴대폰 설정에서 꺼져 있어요.",
         "openSettings": "설정 열기",
-        "continue": "계속"
+        "continue": "계속",
+        "finish": "Finish"
       },
       "news": {
         "world": "전 세계 주요 뉴스",
@@ -438,6 +444,19 @@
         "fact3": "두 아이를 키워요",
         "fact4": "월세로 살아요",
         "fact5": "출장을 다녀요"
+      },
+      "moments": {
+        "firstFollow": "Amazing, you're following your first story!",
+        "firstFact": "Amazing, you added your first fact!",
+        "third": "That's 3. 메라's on it!"
+      },
+      "factsIntro": {
+        "line": "Tell me a little about your life, and I'll find the news that affects it.",
+        "continue": "Continue"
+      },
+      "newsLives": {
+        "line": "You'll find all of this in your Feed. 메라 keeps reading and adds what matters to you as it happens.",
+        "continue": "Continue"
       }
     }
   },

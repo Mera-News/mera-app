@@ -364,7 +364,10 @@
         "counterA11y": "{{count}} van {{total}} toegevoegd",
         "next": "Volgende",
         "skip": "Overslaan",
-        "nextLocked": "Voeg nog {{left}} toe om door te gaan"
+        "nextLocked": "Voeg nog {{left}} toe om door te gaan",
+        "lockedFollow": "Please follow a few stories",
+        "lockedFacts": "Please add a few facts",
+        "hideKeyboard": "Hide keyboard"
       },
       "meet": {
         "line": "Hoi, ik ben Mera, een AI-nieuwsassistent die het nieuws vindt dat voor jou telt.",
@@ -404,7 +407,9 @@
       "sources": {
         "sentence": "Ik lees {blank}",
         "field": "Een publicatie die je leest",
-        "cantFind": "Kun je een publicatie die je leest niet vinden? Er komen steeds nieuwe bij, en je kunt er in de app om vragen."
+        "cantFind": "Kun je een publicatie die je leest niet vinden? Er komen steeds nieuwe bij, en je kunt er in de app om vragen.",
+        "pickA11y": "Add {{name}} to your sources",
+        "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
         "sentence": "Herinner me om mijn nieuws bij te lezen om",
@@ -415,7 +420,8 @@
         "turnOn": "Meldingen aanzetten",
         "denied": "Meldingen staan uit voor Mera News in de instellingen van je telefoon.",
         "openSettings": "Open Instellingen",
-        "continue": "Doorgaan"
+        "continue": "Doorgaan",
+        "finish": "Finish"
       },
       "news": {
         "world": "Topkoppen in de wereld",
@@ -452,6 +458,19 @@
         "fact3": "heb twee kinderen",
         "fact4": "huur mijn woning",
         "fact5": "reis voor mijn werk"
+      },
+      "moments": {
+        "firstFollow": "Amazing, you're following your first story!",
+        "firstFact": "Amazing, you added your first fact!",
+        "third": "That's 3. Mera's on it!"
+      },
+      "factsIntro": {
+        "line": "Tell me a little about your life, and I'll find the news that affects it.",
+        "continue": "Continue"
+      },
+      "newsLives": {
+        "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
+        "continue": "Continue"
       }
     }
   },

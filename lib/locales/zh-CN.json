@@ -350,7 +350,10 @@
         "counterA11y": "已添加 {{count}} 项，共 {{total}} 项",
         "next": "下一步",
         "skip": "跳过",
-        "nextLocked": "再添加 {{left}} 项即可继续"
+        "nextLocked": "再添加 {{left}} 项即可继续",
+        "lockedFollow": "Please follow a few stories",
+        "lockedFacts": "Please add a few facts",
+        "hideKeyboard": "Hide keyboard"
       },
       "meet": {
         "line": "你好，我是梅拉，一个 AI 新闻助手，帮你找到真正重要的新闻。",
@@ -390,7 +393,9 @@
       "sources": {
         "sentence": "我读{blank}",
         "field": "你读过的媒体",
-        "cantFind": "找不到你读过的媒体？我们会不断添加新媒体，你也可以在应用中请求添加。"
+        "cantFind": "找不到你读过的媒体？我们会不断添加新媒体，你也可以在应用中请求添加。",
+        "pickA11y": "Add {{name}} to your sources",
+        "unpickA11y": "Remove {{name}} from your sources"
       },
       "notify": {
         "sentence": "提醒我在这些时间查看新闻",
@@ -401,7 +406,8 @@
         "turnOn": "开启通知",
         "denied": "梅拉新闻的通知在你的手机设置中已关闭。",
         "openSettings": "打开设置",
-        "continue": "继续"
+        "continue": "继续",
+        "finish": "Finish"
       },
       "news": {
         "world": "世界头条",
@@ -438,6 +444,19 @@
         "fact3": "有两个孩子",
         "fact4": "租房住",
         "fact5": "因工作出差"
+      },
+      "moments": {
+        "firstFollow": "Amazing, you're following your first story!",
+        "firstFact": "Amazing, you added your first fact!",
+        "third": "That's 3. 梅拉's on it!"
+      },
+      "factsIntro": {
+        "line": "Tell me a little about your life, and I'll find the news that affects it.",
+        "continue": "Continue"
+      },
+      "newsLives": {
+        "line": "You'll find all of this in your Feed. 梅拉 keeps reading and adds what matters to you as it happens.",
+        "continue": "Continue"
       }
     }
   },
