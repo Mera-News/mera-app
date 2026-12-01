@@ -8,7 +8,7 @@ import { toastManager } from '@/lib/toast-manager';
 
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
-import FactsStep, { fillBlank } from '@/components/custom/onboarding/steps/FactsStep';
+import FactsStep from '@/components/custom/onboarding/steps/FactsStep';
 import { addFact } from '@/lib/database/services/fact-service';
 import { initI18nEn } from '@/test/helpers';
 import { resetPickSlots } from '@/lib/onboarding-data/slots';
@@ -70,11 +70,6 @@ beforeEach(() => {
     mockState.topicsStatus = 'ready';
     mockRetry.mockClear();
     onDone.mockClear();
-});
-
-it('fills the blank wherever the sentence puts it', () => {
-    expect(fillBlank('In the Netherlands, I live in {blank}', ' Nieuw-West ')).toBe('In the Netherlands, I live in Nieuw-West');
-    expect(fillBlank('I {blank}', 'cycle to work')).toBe('I cycle to work');
 });
 
 describe('the empty blank', () => {
@@ -166,7 +161,7 @@ describe('the matches', () => {
         await open();
         await typeAndClose('commute to Zuidas');
         await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I commute to Zuidas', {}));
+        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('Commute to Zuidas', {}));
     });
 
     it('with Mera unreachable only the as-written row shows, and no call is made', async () => {
@@ -207,14 +202,14 @@ describe('a later visit', () => {
         const old = await addFact('I cycle to work');
         await open(1, 1);
         await fireEvent.press(await screen.findByTestId('onboarding-fact-answered'));
-        expect(input().props.value).toBe('cycle to work');
+        expect(input().props.value).toBe('I cycle to work');
         expect(action).toMatchObject({ enabled: false });
 
         await typeAndClose('commute to Zuidas');
         await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
         expect(mockDelete).not.toHaveBeenCalled();
         await pressContinue();
-        expect(mockSave).toHaveBeenCalledWith('I commute to Zuidas', {});
+        expect(mockSave).toHaveBeenCalledWith('Commute to Zuidas', {});
         await waitFor(() => expect(mockDelete).toHaveBeenCalledWith(old.id));
     });
 });

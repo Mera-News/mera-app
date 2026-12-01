@@ -10,6 +10,7 @@
 // A later visit (this page's slot holds a fact) shows the stored statement through translation, as on
 // Profile, on TOPICS. A tap edits it; its replacement takes its place on Continue, the old fact goes then.
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
+import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import React, { useMemo, useRef, useState } from 'react';
 import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -36,7 +37,7 @@ import {
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
-import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
+import BlankSentence from '../parts/BlankSentence';
 import Chips from '../parts/Chips';
 import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
 import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
@@ -45,12 +46,6 @@ type Stage = 'pick' | 'thinking' | 'topics';
 /** What a tap puts in the blank and saves. */
 type Choice = { statement: string; skillId?: string; display: string };
 
-/** The sentence with the reader's words in the blank: what "(as I wrote it)" stores. */
-export function fillBlank(template: string, typed: string): string {
-  return template.includes(BLANK_TOKEN)
-    ? template.replace(BLANK_TOKEN, typed.trim())
-    : `${template} ${typed.trim()}`;
-}
 
 export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const { t } = useTranslation();
@@ -164,7 +159,8 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     {
       key: 'own',
       label: t('onboarding.v2.options.asWritten', { text }),
-      onPress: () => void pick({ statement: fillBlank(factTemplate, text), display: text }),
+      // The prompt ("About me: ___") is not part of the fact: the reader's own words are saved as written.
+      onPress: () => void pick({ statement: sentenceCase(text.trim()), display: text }),
       testID: 'onboarding-fact-pick-own',
     },
   ];
@@ -175,9 +171,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
         // A tap edits it: the field comes back with the words, the old fact stays until Continue.
         <Pressable
           onPress={() => {
-            const words = shownAnswer ?? answer.statement;
-            const lead = factTemplate.split(BLANK_TOKEN)[0].trim();
-            setTyped(lead && words.startsWith(`${lead} `) ? words.slice(lead.length + 1) : words);
+            setTyped(shownAnswer ?? answer.statement);
             setEditing(true);
             setStage('pick');
           }}

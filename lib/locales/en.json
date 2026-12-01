@@ -741,7 +741,7 @@
       },
       "facts": {
         "suggestedByMera": "Suggested by Mera",
-        "sentence": "I {blank}",
+        "sentence": "About me: {blank}",
         "field": "A fact about you",
         "saveFailed": "Couldn't save this fact. Try again."
       },
