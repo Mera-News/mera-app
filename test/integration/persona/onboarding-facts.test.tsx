@@ -11,6 +11,7 @@ import { ContinueContext, type ContinueAction } from '@/components/custom/onboar
 import FactsStep, { fillBlank } from '@/components/custom/onboarding/steps/FactsStep';
 import { addFact } from '@/lib/database/services/fact-service';
 import { initI18nEn } from '@/test/helpers';
+import { resetPickSlots } from '@/lib/onboarding-data/slots';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 
@@ -53,6 +54,7 @@ const pressContinue = () => act(async () => action!.onPress());
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
 beforeEach(() => {
+    resetPickSlots();
     action = null;
     mockSave.mockClear();
     mockDelete.mockClear();

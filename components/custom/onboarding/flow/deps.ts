@@ -15,7 +15,14 @@ import { isOnboardingStepId, type OnboardingStepId } from './onboarding-step';
 // ── Data area (A) ─────────────────────────────────────────────────────────────
 
 export { useOnboardingCounts, clearOnboardingStep, writeOnboardingStep } from '@/lib/onboarding-data/progress';
-export { saveOnboardingCountry, followOnboardingStory, unfollowOnboardingStory, saveOnboardingFact } from '@/lib/onboarding-data/answers';
+export {
+    saveOnboardingCountry,
+    followOnboardingStory,
+    followedStoryId,
+    unfollowOnboardingStory,
+    saveOnboardingFact,
+} from '@/lib/onboarding-data/answers';
+export { usePickSlots, writeSlot, type PickSlot } from '@/lib/onboarding-data/slots';
 export { deleteFact } from '@/lib/database/services/fact-service';
 export { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
 export { deleteTrackedStoryById } from '@/lib/tracking/track-actions';

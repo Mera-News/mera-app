@@ -25,7 +25,9 @@ import {
   deleteFact,
   saveOnboardingFact,
   useOnboardingModelReach,
+  usePickSlots,
   useStoredFacts,
+  writeSlot,
   type FactVersion,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
@@ -54,7 +56,10 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const stored = useStoredFacts();
   // Decided when the page opens: the live count rises with this page's own save.
   const [later] = useState(() => counts.facts >= nth);
-  const answer = later ? stored[nth - 1] : undefined;
+  const slot = nth === 2 ? 'fact2' : 'fact1';
+  const held = usePickSlots()[slot];
+  // The fact this page saved; save order only when no page recorded one (an older install).
+  const answer = later ? (stored.find((f) => f.id === held) ?? (held ? undefined : stored[nth - 1])) : undefined;
   const [editing, setEditing] = useState(!later);
   // The saved statement as the reader sees it (translated), put back in the field when they edit it.
   const [shownAnswer, setShownAnswer] = useState<string | null>(null);
@@ -112,6 +117,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     setSaving(true);
     try {
       const { factId } = await saveOnboardingFact(choice.statement, choice.skillId ? { skillId: choice.skillId } : {});
+      await writeSlot(slot, factId);
       // An edited later visit: the old fact goes now that its replacement exists.
       if (answer && answer.id !== factId) {
         await Promise.resolve(deleteFact(answer.id)).catch((error: unknown) =>

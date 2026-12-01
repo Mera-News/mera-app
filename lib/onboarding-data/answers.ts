@@ -47,6 +47,11 @@ export async function followOnboardingStory(scope: {
     return trackStoryWithProposal(makeFollowStorySubject() as FeedbackSubject, scope);
 }
 
+/** The id of the active followed story for this search text, if any (a page records which it holds). */
+export async function followedStoryId(searchText: string): Promise<string | null> {
+    return (await findFollowed(searchText))?.id ?? null;
+}
+
 /** Undo a follow when its chip is removed: the story row goes and its topic is retired. */
 export async function unfollowOnboardingStory(searchText: string): Promise<boolean> {
     const story = await findFollowed(searchText);

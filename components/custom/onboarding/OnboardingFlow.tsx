@@ -40,6 +40,7 @@ import {
 import { ContinueContext, useContinue, type ContinueAction } from './flow/continue';
 import { useOnboardingDirection } from './flow/direction';
 import { pageGroup } from '@/lib/onboarding-data/news-groups';
+import { usePickSlots, type PickSlot } from '@/lib/onboarding-data/slots';
 import {
     dotNumber,
     firstUnmetStep,
@@ -121,6 +122,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const dir = useOnboardingDirection();
     const counts = useOnboardingCounts();
     const onboardingNews = useOnboardingNews();
+    const slots = usePickSlots();
     const keyboard = useKeyboardHeight();
     const registry = useMemo(() => createBackRegistry(), []);
     const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -294,7 +296,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                             <NewsScreen key={step} onNext={onDone}>
                                 <NewsPage
                                     kind={news.kind}
-                                    group={pageGroup(onboardingNews.groups, news.kind, nth)}
+                                    group={pageGroup(onboardingNews.groups, news.kind, nth, slots[`${news.kind}${nth}` as PickSlot])}
                                     moment={'moment' in news ? t(news.moment) : undefined}
                                     onRetry={onboardingNews.retry}
                                     testID={`onboarding-news-${news.id}`}

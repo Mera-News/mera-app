@@ -19,7 +19,10 @@ import { countryEnglish } from '../flow/country-name';
 import {
   completeFollow,
   followOnboardingStory,
+  followedStoryId,
   unfollowOnboardingStory,
+  usePickSlots,
+  writeSlot,
   useOnboardingSuggest,
   useStoredFollows,
   type FollowSuggestion,
@@ -39,7 +42,10 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
   const stored = useStoredFollows();
   // Decided when the page opens: the live count rises with this page's own save.
   const [later] = useState(() => counts.follows >= nth);
-  const answer = later ? stored[nth - 1] : undefined;
+  const slot = nth === 2 ? 'follow2' : 'follow1';
+  const held = usePickSlots()[slot];
+  // The story this page saved; save order only when no page recorded one (an older install).
+  const answer = later ? (stored.find((s) => s.id === held) ?? (held ? undefined : stored[nth - 1])) : undefined;
   // null until the reader types: a later visit shows its saved story meanwhile.
   const [typed, setTyped] = useState<string | null>(null);
   const [chosen, setChosen] = useState<Choice | null>(null);
@@ -71,6 +77,8 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
     try {
       const result = await followOnboardingStory({ label: chosen.label, searchText: chosen.search });
       if (result === 'skipped') throw new Error('follow skipped');
+      const id = await followedStoryId(chosen.search);
+      if (id) await writeSlot(slot, id);
       // An edited later visit: the old story goes now that its replacement exists (a re-pick keeps it).
       if (answer && norm(answer.search ?? answer.label) !== norm(chosen.search)) {
         await unfollowOnboardingStory(answer.search ?? answer.label).catch((error: unknown) =>

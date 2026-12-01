@@ -188,10 +188,13 @@ export function pageGroup(
     groups: readonly OnboardingNewsGroup[],
     kind: 'world' | 'country' | 'follow' | 'fact',
     nth: 1 | 2 = 1,
+    /** The saved pick this page holds (its slot), when known: a replaced pick keeps its page. */
+    id?: string,
 ): OnboardingNewsGroup | undefined {
     const ofKind = groups.filter((g) => g.kind === kind);
     if (kind === 'world' || kind === 'country') return ofKind[0];
-    return [...ofKind].sort((a, b) => a.createdAt - b.createdAt)[nth - 1];
+    const held = id ? ofKind.find((g) => (g.kind === 'follow' ? g.storyId === id : g.key === `fact:${id}`)) : undefined;
+    return held ?? [...ofKind].sort((a, b) => a.createdAt - b.createdAt)[nth - 1];
 }
 
 /** What the screen remembers between builds: when each fact card was first shown, and which groups it has seen. */

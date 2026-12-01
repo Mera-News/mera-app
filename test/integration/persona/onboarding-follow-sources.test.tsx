@@ -16,6 +16,7 @@ import SourcesStep from '@/components/custom/onboarding/steps/SourcesStep';
 import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
 import { initI18nEn, mockGql, server } from '@/test/helpers';
+import { resetPickSlots } from '@/lib/onboarding-data/slots';
 import { settleWrites } from '@/test/integration/data/services/persona/support';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -70,6 +71,7 @@ const pressContinue = () => act(async () => action!.onPress());
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
 beforeEach(() => {
+    resetPickSlots();
     action = null;
     mockFollow.mockClear();
     mockUnfollow.mockClear();
@@ -145,6 +147,32 @@ describe('follow ask page', () => {
         await pressContinue();
         expect(mockFollow).not.toHaveBeenCalled();
         expect(onDone).toHaveBeenCalled();
+    });
+
+    it('a replaced pick keeps its page: follow 1 shows the new story, follow 2 keeps its own', async () => {
+        const save = async (nth: 1 | 2, follows: number, words: string) => {
+            const view = await openFollow({ counts: { ...COUNTS, follows }, nth });
+            await fireEvent.changeText(field(), words);
+            await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+            await pressContinue();
+            await view.unmount();
+        };
+        await save(1, 0, 'Dutch elections');
+        await save(2, 1, 'Formula 1');
+        // Back to follow 1, which now holds a different story.
+        let view = await openFollow({ counts: { ...COUNTS, follows: 2 }, nth: 1 });
+        await waitFor(() => expect(field().props.value).toBe('Dutch elections'));
+        await fireEvent.changeText(field(), 'NS rail strike');
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await pressContinue();
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch elections'));
+        await view.unmount();
+
+        view = await openFollow({ counts: { ...COUNTS, follows: 2 }, nth: 1 });
+        await waitFor(() => expect(field().props.value).toBe('NS rail strike'));
+        await view.unmount();
+        await openFollow({ counts: { ...COUNTS, follows: 2 }, nth: 2 });
+        await waitFor(() => expect(field().props.value).toBe('Formula 1'));
     });
 
     it('editing a saved story replaces it on Continue; the old one goes only then', async () => {
