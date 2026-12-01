@@ -159,7 +159,6 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
         <PickList
           line={t('onboarding.v2.follow.pickOne')}
           rows={rows}
-          pending={completions.loading && meraRows.length === 0 ? 3 : 0}
           testID="onboarding-follow-pick"
         />
       ) : null}

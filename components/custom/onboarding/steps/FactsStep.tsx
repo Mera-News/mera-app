@@ -211,7 +211,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
       {/* What people tell Mera, cycling, the same examples as an empty Profile (owner). */}
       {stage === 'pick' && !text ? <ChatSample kind="profile" /> : null}
       {matching ? (
-        <PickList rows={rows} pending={versions.loading && meraRows.length === 0 ? 3 : 0} testID="onboarding-fact-pick" />
+        <PickList rows={rows} testID="onboarding-fact-pick" />
       ) : null}
       {stage === 'topics' ? (
         <View style={styles.topics}>
