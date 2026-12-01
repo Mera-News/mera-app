@@ -102,7 +102,7 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
 const styles = StyleSheet.create({
     root: { flex: 1 },
     flex: { flex: 1 },
-    header: { paddingTop: 16, paddingHorizontal: 24, gap: 2 },
+    header: { paddingTop: 16, paddingHorizontal: 24, gap: 6 },
     moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
     // The Heading size of the type scale.
     heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
