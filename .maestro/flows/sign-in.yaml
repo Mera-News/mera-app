@@ -56,13 +56,13 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-continue"
-# The follow message.
+# The follow message: its own button, not the floating Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-continue"
+      id: "onboarding-follow-intro-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-continue"
+    id: "onboarding-follow-intro-continue"
 # Follow 1: a vetted hint, then Continue.
 - extendedWaitUntil:
     visible:
@@ -90,13 +90,13 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-skip"
-# The facts message.
+# The facts message: its own button, not the floating Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-continue"
+      id: "onboarding-facts-intro-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-continue"
+    id: "onboarding-facts-intro-continue"
 # Fact 1: a vetted hint, then Continue.
 - extendedWaitUntil:
     visible:

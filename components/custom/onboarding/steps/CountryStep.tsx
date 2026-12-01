@@ -129,6 +129,8 @@ export default function CountryStep({ counts, onDone }: StepProps) {
             style={[styles.row, { flexDirection: dir.row, borderBottomColor: colors.line }]}
             testID={`onboarding-country-${hit.alpha2}`}
           >
+            {/* Board v3 2: the name leads, the flag sits at the end. */}
+            <Text style={[styles.name, { color: colors.ink }, dir.text]}>{hit.name}</Text>
             <Text
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -136,7 +138,6 @@ export default function CountryStep({ counts, onDone }: StepProps) {
             >
               {flagForAlpha2(hit.alpha2)}
             </Text>
-            <Text style={[styles.name, { color: colors.ink }, dir.text]}>{hit.name}</Text>
           </Pressable>
         ))}
       </View>
