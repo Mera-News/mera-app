@@ -63,12 +63,13 @@
     "deviceNotBound": "這支手機未連結你的帳號。請返回聯絡支援團隊，或重設這支手機。",
     "firstLaunch": {
       "iosBanner": "點一下「下載」，然後等待完成。",
-      "disclaimerBody": "你的個人資料和聊天內容都只留在你的手機上。梅拉 Labs 無法看到它們。",
-      "disclaimerTerms": "點按「我同意」即表示你接受服務條款與隱私政策，而這支手機的 ID 用來確保你的帳號安全。",
+      "disclaimerBody": "Your profile and your chats stay on your phone. 梅拉 Labs can't see them. Please use the app responsibly.",
+      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
       "agree": "我同意",
       "privacy": "隱私政策",
       "terms": "服務條款",
-      "faq": "常見問題"
+      "faq": "常見問題",
+      "deviceId": "This phone's ID is used to keep your account safe."
     }
   },
   "account": {
@@ -364,7 +365,7 @@
         "continue": "Continue"
       },
       "meet": {
-        "line": "你好，我是梅拉，你的隱私 AI 新聞助理。我會替你找出真正重要的新聞。",
+        "line": "Hi, I'm 梅拉, your private AI news assistant that finds the news that matters to you.",
         "start": "開始設定你的個人資料"
       },
       "country": {
@@ -376,7 +377,9 @@
       "follow": {
         "sentence": "我想追蹤{blank}",
         "field": "要追蹤的報導",
-        "pickOne": "Pick the one you mean."
+        "pickOne": "Pick the one you mean.",
+        "today": "Or follow what's big today",
+        "todayA11y": "Topics from today's top headlines"
       },
       "facts": {
         "placeSentence": "在{{country}}，我住在{blank}",
@@ -398,14 +401,25 @@
         "field": "關於你的一項事實",
         "add": "新增這項事實",
         "saveFailed": "無法儲存這項事實。請再試一次。",
-        "pickOne": "Pick the one that fits you."
+        "pickOne": "Pick the one that fits you.",
+        "ideasLine": "Or start with one of these",
+        "ideasA11y": "Fact ideas",
+        "ideas": {
+          "cycle": "cycle to work",
+          "kidsSchool": "have kids in school",
+          "rent": "rent my home",
+          "travel": "travel for work",
+          "study": "study in {{country}}",
+          "pet": "have a pet"
+        }
       },
       "sources": {
-        "sentence": "我讀{blank}",
+        "sentence": "Publications I trust {blank}",
         "field": "你讀的一家媒體",
         "cantFind": "找不到你讀的媒體嗎？我們一直在新增新的媒體，你也可以在 App 中請求新增。",
         "pickA11y": "將 {{name}} 加入你的來源",
-        "unpickA11y": "將 {{name}} 從你的來源移除"
+        "unpickA11y": "將 {{name}} 從你的來源移除",
+        "placeholder": "a publication"
       },
       "notify": {
         "sentence": "提醒我在以下時間看看新聞",
@@ -415,10 +429,13 @@
         "hour": "小時",
         "denied": "梅拉新聞 的通知在你的手機設定中已關閉。",
         "openSettings": "打開設定",
-        "finish": "完成"
+        "finish": "完成",
+        "turnOn": "Turn on notifications",
+        "chipA11y": "{{time}}, edit",
+        "chipEditingA11y": "{{time}}, editing"
       },
       "news": {
-        "world": "Top headlines from around the world",
+        "world": "Top headlines from {{place}}",
         "country": "{{country}}的頭條新聞",
         "follow": "你追蹤的報導的相關新聞",
         "followEmpty": "目前還沒有內容。梅拉會為你持續關注這則報導。",
@@ -435,10 +452,12 @@
         "readLater": "你開啟 App 後就能閱讀這些文章。",
         "stopFollowing": "取消追蹤{{story}}",
         "removeSource": "移除{{source}}",
-        "factHeading": "你的事實相關新聞"
+        "factHeading": "你的事實相關新聞",
+        "aroundWorld": "around the world",
+        "sample": "Sample news for {{subject}}"
       },
       "followIntro": {
-        "line": "追蹤一則報導，我就會為你收集關於它的每一篇新文章供你閱讀。",
+        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "繼續"
       },
       "hints": {
@@ -454,12 +473,15 @@
         "fact5": "因工作而出差"
       },
       "moments": {
-        "firstFollow": "太棒了，你已追蹤第一則報導！",
+        "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "太棒了，你已新增第一項事實！",
-        "third": "已經選了 3 個。梅拉正在處理！"
+        "third": "已經選了 3 個。梅拉正在處理！",
+        "country": "Nice, 梅拉 knows where you live!",
+        "secondFollow": "Amazing, you followed your second story!",
+        "secondFact": "Amazing, you added your second fact!"
       },
       "factsIntro": {
-        "line": "說說你的生活吧，我會找出會影響你的新聞。",
+        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "繼續"
       },
       "newsLives": {
@@ -472,6 +494,18 @@
       "options": {
         "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
+      },
+      "topics": {
+        "line": "梅拉 will track these for you",
+        "thinking": "梅拉 is finding topics"
+      },
+      "recap": {
+        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "stories_one": "{{count}} story",
+        "stories_other": "{{count}} stories",
+        "facts_one": "{{count}} fact",
+        "facts_other": "{{count}} facts",
+        "continue": "Continue"
       }
     }
   },

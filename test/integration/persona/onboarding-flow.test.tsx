@@ -152,7 +152,7 @@ describe('the page order', () => {
         await fireEvent.press(screen.getByTestId('onboarding-follow-intro-continue'));
         await screen.findByTestId('onboarding-step-follow1');
         await to('onboarding-news-follow1');
-        expect(screen.getByTestId('stub-moment').props.children).toBe("Amazing, you're following your first story!");
+        expect(screen.getByTestId('stub-moment').props.children).toBe("Amazing, you followed your first story!");
         await to('onboarding-step-follow2');
         await to('onboarding-news-follow2');
         expect(screen.getByTestId('stub-moment').props.children).toBe('');

@@ -50,7 +50,7 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
                 ) : (
                     <Text accessibilityRole="header" style={headingStyle}>
                         {kind === 'world'
-                            ? t('onboarding.v2.news.world')
+                            ? t('onboarding.v2.news.world', { place: t('onboarding.v2.news.aroundWorld') })
                             : kind === 'country'
                               ? t('onboarding.v2.news.country', { country: group?.subject ? countryInSentence(group.subject, language) : '' })
                               : kind === 'fact'

@@ -63,12 +63,13 @@
     "deviceNotBound": "Deze telefoon is niet gekoppeld aan je account. Ga terug om contact op te nemen met support of deze telefoon te resetten.",
     "firstLaunch": {
       "iosBanner": "Tik op Download en wacht tot het klaar is.",
-      "disclaimerBody": "Je profiel en je chats blijven op je telefoon. Mera Labs kan ze niet zien.",
-      "disclaimerTerms": "Door op Ik ga akkoord te tikken, ga je akkoord met de Servicevoorwaarden en het Privacybeleid, en het ID van deze telefoon wordt gebruikt om je account veilig te houden.",
+      "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.",
+      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
       "agree": "Ik ga akkoord",
       "privacy": "Privacybeleid",
       "terms": "Servicevoorwaarden",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "deviceId": "This phone's ID is used to keep your account safe."
     }
   },
   "account": {
@@ -378,7 +379,7 @@
         "continue": "Continue"
       },
       "meet": {
-        "line": "Hoi, ik ben Mera, je privé AI-nieuwsassistent. Ik vind het nieuws dat voor jou telt.",
+        "line": "Hi, I'm Mera, your private AI news assistant that finds the news that matters to you.",
         "start": "Laten we je profiel instellen"
       },
       "country": {
@@ -390,7 +391,9 @@
       "follow": {
         "sentence": "Ik wil {blank} volgen",
         "field": "Een verhaal om te volgen",
-        "pickOne": "Pick the one you mean."
+        "pickOne": "Pick the one you mean.",
+        "today": "Or follow what's big today",
+        "todayA11y": "Topics from today's top headlines"
       },
       "facts": {
         "placeSentence": "In {{country}} woon ik in {blank}",
@@ -412,14 +415,25 @@
         "field": "Een feit over jou",
         "add": "Dit feit toevoegen",
         "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
-        "pickOne": "Pick the one that fits you."
+        "pickOne": "Pick the one that fits you.",
+        "ideasLine": "Or start with one of these",
+        "ideasA11y": "Fact ideas",
+        "ideas": {
+          "cycle": "cycle to work",
+          "kidsSchool": "have kids in school",
+          "rent": "rent my home",
+          "travel": "travel for work",
+          "study": "study in {{country}}",
+          "pet": "have a pet"
+        }
       },
       "sources": {
-        "sentence": "Ik lees {blank}",
+        "sentence": "Publications I trust {blank}",
         "field": "Een publicatie die je leest",
         "cantFind": "Kun je een publicatie die je leest niet vinden? Er komen steeds nieuwe bij, en je kunt er in de app om vragen.",
         "pickA11y": "{{name}} toevoegen aan je bronnen",
-        "unpickA11y": "{{name}} verwijderen uit je bronnen"
+        "unpickA11y": "{{name}} verwijderen uit je bronnen",
+        "placeholder": "a publication"
       },
       "notify": {
         "sentence": "Herinner me om mijn nieuws bij te lezen om",
@@ -429,10 +443,13 @@
         "hour": "Uur",
         "denied": "Meldingen staan uit voor Mera News in de instellingen van je telefoon.",
         "openSettings": "Open Instellingen",
-        "finish": "Klaar"
+        "finish": "Klaar",
+        "turnOn": "Turn on notifications",
+        "chipA11y": "{{time}}, edit",
+        "chipEditingA11y": "{{time}}, editing"
       },
       "news": {
-        "world": "Top headlines from around the world",
+        "world": "Top headlines from {{place}}",
         "country": "Topkoppen uit {{country}}",
         "follow": "Koppen voor verhalen die je volgt",
         "followEmpty": "Nog niets. Mera houdt dit verhaal voor je in de gaten.",
@@ -449,10 +466,12 @@
         "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
         "stopFollowing": "Stoppen met volgen van {{story}}",
         "removeSource": "{{source}} verwijderen",
-        "factHeading": "Koppen voor je feit"
+        "factHeading": "Koppen voor je feit",
+        "aroundWorld": "around the world",
+        "sample": "Sample news for {{subject}}"
       },
       "followIntro": {
-        "line": "Volg een verhaal en ik verzamel elk nieuw artikel erover om te lezen.",
+        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Doorgaan"
       },
       "hints": {
@@ -468,12 +487,15 @@
         "fact5": "reis voor mijn werk"
       },
       "moments": {
-        "firstFollow": "Geweldig, je volgt je eerste verhaal!",
+        "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Geweldig, je hebt je eerste feit toegevoegd!",
-        "third": "Dat is 3. Mera is ermee bezig!"
+        "third": "Dat is 3. Mera is ermee bezig!",
+        "country": "Nice, Mera knows where you live!",
+        "secondFollow": "Amazing, you followed your second story!",
+        "secondFact": "Amazing, you added your second fact!"
       },
       "factsIntro": {
-        "line": "Vertel me iets over je leven, en ik zoek het nieuws dat het raakt.",
+        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Doorgaan"
       },
       "newsLives": {
@@ -486,6 +508,18 @@
       "options": {
         "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
+      },
+      "topics": {
+        "line": "Mera will track these for you",
+        "thinking": "Mera is finding topics"
+      },
+      "recap": {
+        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "stories_one": "{{count}} story",
+        "stories_other": "{{count}} stories",
+        "facts_one": "{{count}} fact",
+        "facts_other": "{{count}} facts",
+        "continue": "Continue"
       }
     }
   },

@@ -63,12 +63,13 @@
     "deviceNotBound": "यह फ़ोन आपके अकाउंट से जुड़ा नहीं है। सहायता टीम से संपर्क करने या इस फ़ोन को रीसेट करने के लिए वापस जाएं।",
     "firstLaunch": {
       "iosBanner": "डाउनलोड पर टैप करें और उसके पूरा होने का इंतज़ार करें।",
-      "disclaimerBody": "आपकी प्रोफ़ाइल और आपकी चैट आपके फ़ोन पर ही रहती हैं। मेरा लैब्स इन्हें नहीं देख सकती।",
-      "disclaimerTerms": "सहमत हूँ पर टैप करके आप सेवा की शर्तें और गोपनीयता नीति स्वीकार करते हैं, और इस फ़ोन का ID आपका अकाउंट सुरक्षित रखने में काम आता है।",
+      "disclaimerBody": "Your profile and your chats stay on your phone. मेरा Labs can't see them. Please use the app responsibly.",
+      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
       "agree": "सहमत हूँ",
       "privacy": "गोपनीयता नीति",
       "terms": "सेवा की शर्तें",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "deviceId": "This phone's ID is used to keep your account safe."
     }
   },
   "account": {
@@ -378,7 +379,7 @@
         "continue": "Continue"
       },
       "meet": {
-        "line": "नमस्ते, मैं मेरा हूँ, गोपनीयता के साथ काम करने वाली आपकी AI न्यूज़ सहायक। मैं वे खबरें ढूँढती हूँ जो आपके लिए मायने रखती हैं।",
+        "line": "Hi, I'm मेरा, your private AI news assistant that finds the news that matters to you.",
         "start": "चलिए आपकी प्रोफ़ाइल सेट करते हैं"
       },
       "country": {
@@ -390,7 +391,9 @@
       "follow": {
         "sentence": "मुझे {blank} फ़ॉलो करना है",
         "field": "फ़ॉलो करने वाली स्टोरी",
-        "pickOne": "Pick the one you mean."
+        "pickOne": "Pick the one you mean.",
+        "today": "Or follow what's big today",
+        "todayA11y": "Topics from today's top headlines"
       },
       "facts": {
         "placeSentence": "{{country}} में, {blank} में मेरा निवास है",
@@ -412,14 +415,25 @@
         "field": "आपके बारे में एक तथ्य",
         "add": "यह तथ्य जोड़ें",
         "saveFailed": "यह तथ्य सेव नहीं हो सका। कृपया फिर से कोशिश करें।",
-        "pickOne": "Pick the one that fits you."
+        "pickOne": "Pick the one that fits you.",
+        "ideasLine": "Or start with one of these",
+        "ideasA11y": "Fact ideas",
+        "ideas": {
+          "cycle": "cycle to work",
+          "kidsSchool": "have kids in school",
+          "rent": "rent my home",
+          "travel": "travel for work",
+          "study": "study in {{country}}",
+          "pet": "have a pet"
+        }
       },
       "sources": {
-        "sentence": "{blank} मेरे स्रोतों में है",
+        "sentence": "Publications I trust {blank}",
         "field": "वह प्रकाशन जिसे आप पढ़ते हैं",
         "cantFind": "क्या आपको वह प्रकाशन नहीं मिल रहा जिसे आप पढ़ते हैं? नए प्रकाशन लगातार जोड़े जाते हैं, और आप ऐप में एक का अनुरोध कर सकते हैं।",
         "pickA11y": "{{name}} को अपने स्रोतों में जोड़ें",
-        "unpickA11y": "{{name}} को अपने स्रोतों से हटाएं"
+        "unpickA11y": "{{name}} को अपने स्रोतों से हटाएं",
+        "placeholder": "a publication"
       },
       "notify": {
         "sentence": "इन समयों पर मुझे अपनी खबरें देखने की याद दिलाएँ",
@@ -429,10 +443,13 @@
         "hour": "घंटा",
         "denied": "आपके फ़ोन की सेटिंग में मेरा न्यूज़ के लिए सूचनाएँ बंद हैं।",
         "openSettings": "सेटिंग खोलें",
-        "finish": "हो गया"
+        "finish": "हो गया",
+        "turnOn": "Turn on notifications",
+        "chipA11y": "{{time}}, edit",
+        "chipEditingA11y": "{{time}}, editing"
       },
       "news": {
-        "world": "Top headlines from around the world",
+        "world": "Top headlines from {{place}}",
         "country": "{{country}} की प्रमुख खबरें",
         "follow": "फ़ॉलो की गई स्टोरीज़ की खबरें",
         "followEmpty": "अभी कुछ नहीं है। मेरा ध्यान इस स्टोरी पर बना रहेगा।",
@@ -449,10 +466,12 @@
         "readLater": "ऐप में आने के बाद आप इन लेखों को पढ़ सकते हैं।",
         "stopFollowing": "{{story}} को फ़ॉलो करना बंद करें",
         "removeSource": "{{source}} हटाएँ",
-        "factHeading": "आपके तथ्य से जुड़ी खबरें"
+        "factHeading": "आपके तथ्य से जुड़ी खबरें",
+        "aroundWorld": "around the world",
+        "sample": "Sample news for {{subject}}"
       },
       "followIntro": {
-        "line": "किसी स्टोरी को फ़ॉलो करें, और मैं उस पर आने वाले हर नए आर्टिकल को आपके पढ़ने के लिए जमा कर दूँगी।",
+        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "जारी रखें"
       },
       "hints": {
@@ -468,12 +487,15 @@
         "fact5": "अक्सर व्यावसायिक यात्री हूँ"
       },
       "moments": {
-        "firstFollow": "वाह, आपने अपनी पहली स्टोरी फ़ॉलो कर ली है!",
+        "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "वाह, आपने अपना पहला तथ्य जोड़ दिया है!",
-        "third": "ये 3 हो गए। मेरा इस पर काम कर रही है!"
+        "third": "ये 3 हो गए। मेरा इस पर काम कर रही है!",
+        "country": "Nice, मेरा knows where you live!",
+        "secondFollow": "Amazing, you followed your second story!",
+        "secondFact": "Amazing, you added your second fact!"
       },
       "factsIntro": {
-        "line": "अपने जीवन के बारे में थोड़ा बताइए, और मैं उस पर असर डालने वाली खबरें ढूँढूँगी।",
+        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "जारी रखें"
       },
       "newsLives": {
@@ -486,6 +508,18 @@
       "options": {
         "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
+      },
+      "topics": {
+        "line": "मेरा will track these for you",
+        "thinking": "मेरा is finding topics"
+      },
+      "recap": {
+        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "stories_one": "{{count}} story",
+        "stories_other": "{{count}} stories",
+        "facts_one": "{{count}} fact",
+        "facts_other": "{{count}} facts",
+        "continue": "Continue"
       }
     }
   },

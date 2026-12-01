@@ -63,12 +63,13 @@
     "deviceNotBound": "Цей телефон не прив'язаний до вашого облікового запису. Поверніться, щоб звернутися до підтримки або скинути цей телефон.",
     "firstLaunch": {
       "iosBanner": "Натисніть «Завантажити» і дочекайтеся завершення.",
-      "disclaimerBody": "Ваш профіль і ваші чати зберігаються на вашому телефоні. Мера Labs не може їх бачити.",
-      "disclaimerTerms": "Натиснувши «Погоджуюся», ви приймаєте Умови надання послуг і Політику конфіденційності, а ID цього телефона використовується, щоб зберегти ваш обліковий запис у безпеці.",
+      "disclaimerBody": "Your profile and your chats stay on your phone. Мера Labs can't see them. Please use the app responsibly.",
+      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
       "agree": "Погоджуюся",
       "privacy": "Політика конфіденційності",
       "terms": "Умови надання послуг",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "deviceId": "This phone's ID is used to keep your account safe."
     }
   },
   "account": {
@@ -430,7 +431,7 @@
         "continue": "Continue"
       },
       "meet": {
-        "line": "Привіт, я Мера, ваш приватний ШІ-помічник з новин. Я знаходжу новини, які важливі для вас.",
+        "line": "Hi, I'm Мера, your private AI news assistant that finds the news that matters to you.",
         "start": "Давайте налаштуємо ваш профіль"
       },
       "country": {
@@ -442,7 +443,9 @@
       "follow": {
         "sentence": "Я хочу відстежувати {blank}",
         "field": "Історія для відстеження",
-        "pickOne": "Pick the one you mean."
+        "pickOne": "Pick the one you mean.",
+        "today": "Or follow what's big today",
+        "todayA11y": "Topics from today's top headlines"
       },
       "facts": {
         "placeSentence": "У {{country}} я живу в {blank}",
@@ -464,14 +467,25 @@
         "field": "Факт про вас",
         "add": "Додати цей факт",
         "saveFailed": "Не вдалося зберегти цей факт. Спробуйте ще раз.",
-        "pickOne": "Pick the one that fits you."
+        "pickOne": "Pick the one that fits you.",
+        "ideasLine": "Or start with one of these",
+        "ideasA11y": "Fact ideas",
+        "ideas": {
+          "cycle": "cycle to work",
+          "kidsSchool": "have kids in school",
+          "rent": "rent my home",
+          "travel": "travel for work",
+          "study": "study in {{country}}",
+          "pet": "have a pet"
+        }
       },
       "sources": {
-        "sentence": "Я читаю {blank}",
+        "sentence": "Publications I trust {blank}",
         "field": "Видання, яке ви читаєте",
         "cantFind": "Не можете знайти видання, яке читаєте? Нові видання додають постійно, і ви можете попросити одне в застосунку.",
         "pickA11y": "Додати {{name}} до ваших джерел",
-        "unpickA11y": "Видалити {{name}} з ваших джерел"
+        "unpickA11y": "Видалити {{name}} з ваших джерел",
+        "placeholder": "a publication"
       },
       "notify": {
         "sentence": "Нагадувати мені про новини о",
@@ -481,10 +495,13 @@
         "hour": "Година",
         "denied": "Сповіщення для Мера Ньюз вимкнені в налаштуваннях телефона.",
         "openSettings": "Відкрити Налаштування",
-        "finish": "Готово"
+        "finish": "Готово",
+        "turnOn": "Turn on notifications",
+        "chipA11y": "{{time}}, edit",
+        "chipEditingA11y": "{{time}}, editing"
       },
       "news": {
-        "world": "Top headlines from around the world",
+        "world": "Top headlines from {{place}}",
         "country": "Головні новини: {{country}}",
         "follow": "Новини про історії, які ви відстежуєте",
         "followEmpty": "Поки що нічого немає. Мера стежить за цією історією для вас.",
@@ -501,10 +518,12 @@
         "readLater": "Ці статті можна прочитати, коли ви відкриєте застосунок.",
         "stopFollowing": "Перестати відстежувати {{story}}",
         "removeSource": "Видалити {{source}}",
-        "factHeading": "Новини для вашого факту"
+        "factHeading": "Новини для вашого факту",
+        "aroundWorld": "around the world",
+        "sample": "Sample news for {{subject}}"
       },
       "followIntro": {
-        "line": "Відстежуйте історію, і я збиратиму для вас кожну нову статтю про неї.",
+        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Продовжити"
       },
       "hints": {
@@ -520,12 +539,15 @@
         "fact5": "подорожую через роботу"
       },
       "moments": {
-        "firstFollow": "Чудово, ви відстежуєте першу історію!",
+        "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Чудово, ви додали перший факт!",
-        "third": "Це 3. Мера вже працює над цим!"
+        "third": "Це 3. Мера вже працює над цим!",
+        "country": "Nice, Мера knows where you live!",
+        "secondFollow": "Amazing, you followed your second story!",
+        "secondFact": "Amazing, you added your second fact!"
       },
       "factsIntro": {
-        "line": "Розкажіть мені трохи про ваше життя, і я знайду новини, які на нього впливають.",
+        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Продовжити"
       },
       "newsLives": {
@@ -538,6 +560,18 @@
       "options": {
         "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
+      },
+      "topics": {
+        "line": "Мера will track these for you",
+        "thinking": "Мера is finding topics"
+      },
+      "recap": {
+        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "stories_one": "{{count}} story",
+        "stories_other": "{{count}} stories",
+        "facts_one": "{{count}} fact",
+        "facts_other": "{{count}} facts",
+        "continue": "Continue"
       }
     }
   },

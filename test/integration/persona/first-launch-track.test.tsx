@@ -55,7 +55,7 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     await openDisclaimer();
 
     // Only the line at first (no eyebrow); the terms, links and I agree fade in after 2.5 s.
-    expect(screen.getByText("Your profile and your chats stay on your phone. Mera Labs can't see them.")).toBeTruthy();
+    expect(screen.getByText("Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.")).toBeTruthy();
     expect(screen.queryByText('DISCLAIMER')).toBeNull();
     expect(screen.queryByTestId('consent-accept')).toBeNull();
 

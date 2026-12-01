@@ -63,12 +63,13 @@
     "deviceNotBound": "Dieses Telefon ist nicht mit deinem Konto verknüpft. Geh zurück, um dich an den Support zu wenden oder dieses Telefon zurückzusetzen.",
     "firstLaunch": {
       "iosBanner": "Tippe auf Laden und warte, bis es fertig ist.",
-      "disclaimerBody": "Dein Profil und deine Chats bleiben auf deinem Telefon. Mera Labs kann sie nicht sehen.",
-      "disclaimerTerms": "Mit dem Tippen auf „Ich stimme zu“ akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie, und die ID dieses Telefons wird genutzt, damit dein Konto sicher bleibt.",
+      "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.",
+      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
       "agree": "Ich stimme zu",
       "privacy": "Datenschutzrichtlinie",
       "terms": "Nutzungsbedingungen",
-      "faq": "FAQ"
+      "faq": "FAQ",
+      "deviceId": "This phone's ID is used to keep your account safe."
     }
   },
   "account": {
@@ -378,7 +379,7 @@
         "continue": "Continue"
       },
       "meet": {
-        "line": "Hallo, ich bin Mera, deine private KI-Nachrichtenassistentin. Ich finde die Nachrichten, die dir wichtig sind.",
+        "line": "Hi, I'm Mera, your private AI news assistant that finds the news that matters to you.",
         "start": "Lass uns dein Profil einrichten"
       },
       "country": {
@@ -390,7 +391,9 @@
       "follow": {
         "sentence": "Ich möchte {blank} folgen",
         "field": "Eine Geschichte zum Folgen",
-        "pickOne": "Pick the one you mean."
+        "pickOne": "Pick the one you mean.",
+        "today": "Or follow what's big today",
+        "todayA11y": "Topics from today's top headlines"
       },
       "facts": {
         "placeSentence": "In {{country}} wohne ich in {blank}",
@@ -412,14 +415,25 @@
         "field": "Ein Fakt über dich",
         "add": "Diesen Fakt hinzufügen",
         "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal.",
-        "pickOne": "Pick the one that fits you."
+        "pickOne": "Pick the one that fits you.",
+        "ideasLine": "Or start with one of these",
+        "ideasA11y": "Fact ideas",
+        "ideas": {
+          "cycle": "cycle to work",
+          "kidsSchool": "have kids in school",
+          "rent": "rent my home",
+          "travel": "travel for work",
+          "study": "study in {{country}}",
+          "pet": "have a pet"
+        }
       },
       "sources": {
-        "sentence": "Ich lese {blank}",
+        "sentence": "Publications I trust {blank}",
         "field": "Eine Publikation, die du liest",
         "cantFind": "Findest du eine Publikation nicht, die du liest? Es kommen laufend neue hinzu, und du kannst in der App eine anfordern.",
         "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
-        "unpickA11y": "{{name}} aus deinen Quellen entfernen"
+        "unpickA11y": "{{name}} aus deinen Quellen entfernen",
+        "placeholder": "a publication"
       },
       "notify": {
         "sentence": "Erinnere mich, meine Nachrichten nachzulesen um",
@@ -429,10 +443,13 @@
         "hour": "Stunde",
         "denied": "Benachrichtigungen für Mera News sind in den Einstellungen deines Telefons ausgeschaltet.",
         "openSettings": "Einstellungen öffnen",
-        "finish": "Fertig"
+        "finish": "Fertig",
+        "turnOn": "Turn on notifications",
+        "chipA11y": "{{time}}, edit",
+        "chipEditingA11y": "{{time}}, editing"
       },
       "news": {
-        "world": "Top headlines from around the world",
+        "world": "Top headlines from {{place}}",
         "country": "Top-Schlagzeilen: {{country}}",
         "follow": "Schlagzeilen zu gefolgten Geschichten",
         "followEmpty": "Noch nichts. Mera behält diese Geschichte für dich im Blick.",
@@ -449,10 +466,12 @@
         "readLater": "Du kannst diese Artikel lesen, sobald du in der App bist.",
         "stopFollowing": "{{story}} nicht mehr folgen",
         "removeSource": "{{source}} entfernen",
-        "factHeading": "Schlagzeilen zu deinem Fakt"
+        "factHeading": "Schlagzeilen zu deinem Fakt",
+        "aroundWorld": "around the world",
+        "sample": "Sample news for {{subject}}"
       },
       "followIntro": {
-        "line": "Folge einer Geschichte, und ich sammle für dich jeden neuen Artikel dazu zum Lesen.",
+        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
         "continue": "Weiter"
       },
       "hints": {
@@ -468,12 +487,15 @@
         "fact5": "reise beruflich viel"
       },
       "moments": {
-        "firstFollow": "Toll, du folgst deiner ersten Geschichte!",
+        "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Super, du hast deinen ersten Fakt hinzugefügt!",
-        "third": "Das sind 3. Mera kümmert sich darum!"
+        "third": "Das sind 3. Mera kümmert sich darum!",
+        "country": "Nice, Mera knows where you live!",
+        "secondFollow": "Amazing, you followed your second story!",
+        "secondFact": "Amazing, you added your second fact!"
       },
       "factsIntro": {
-        "line": "Erzähl mir ein bisschen von deinem Leben, und ich finde die Nachrichten, die es betreffen.",
+        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
         "continue": "Weiter"
       },
       "newsLives": {
@@ -486,6 +508,18 @@
       "options": {
         "typeOwn": "Or type your own.",
         "asWritten": "{{text}} (as I wrote it)"
+      },
+      "topics": {
+        "line": "Mera will track these for you",
+        "thinking": "Mera is finding topics"
+      },
+      "recap": {
+        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "stories_one": "{{count}} story",
+        "stories_other": "{{count}} stories",
+        "facts_one": "{{count}} fact",
+        "facts_other": "{{count}} facts",
+        "continue": "Continue"
       }
     }
   },
