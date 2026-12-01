@@ -1,4 +1,4 @@
-// The feed status card's level 2, under the chevron (DashboardStatsCard; the
+// The feed status card's level 2, under the status line (DashboardStatsCard; the
 // card has ONE layout, its lead row saying the state):
 //
 // - `FeedStatusDetails`: Stage (at the daily limit or on a problem, that

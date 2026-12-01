@@ -499,6 +499,8 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
 
   // The list's first item: the no-facts block, or the counts card.
   const cardItem = useStatsCardItem(emptyHere, hasRows);
+  // The Feed bar sits right under the page tabs (owner: no gap above it); the bar's 44pt row already spaces it.
+  const topGap = cardItem ? 0 : CONTENT_TOP_GAP;
   // Wrapped to measure it for `pastHeader` (use-anchor-past-header).
   // First run with only not-read cards: the processing scene stays on top,
   // the tail below it (owner, R4).
@@ -612,7 +614,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
           // of the header. Interests (+12) and World (+8) carry the same
           // kind of gap; matching Interests keeps the Feed tab's pages
           // identical at the top.
-          paddingTop: headerHeight + CONTENT_TOP_GAP,
+          paddingTop: headerHeight + topGap,
           // Sides set separately, never with paddingHorizontal: the minimap
           // inset must not depend on which of the two Yoga lets win. The
           // minimap's left reserve applies only while the minimap is drawn
@@ -650,7 +652,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
           newSince={newSince}
           first={minimapFirst}
           last={minimapLast}
-          top={headerHeight + CONTENT_TOP_GAP}
+          top={headerHeight + topGap}
           bottom={windowHeight - listEndClearance}
           onJump={jumpToRow}
         />

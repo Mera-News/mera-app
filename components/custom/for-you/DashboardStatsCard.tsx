@@ -4,23 +4,24 @@
 // feed-status-card.ts. There is never an overlay and never two. A slim row,
 // no box, a hairline under it: the Mera mark in ink (`StatusMark`, moving while
 // a run is in flight: the Feed header has no status icon, so this is the
-// Feed's "working"; never red, owner), one status line, the chevron, then the
-// View chip at the end.
+// Feed's "working"; never red, owner), one status line, then the View chip at
+// the end. The line has NO chevron (owner: two dropdown glyphs side by side
+// read oddly): the line itself is the button, and the open state is the
+// panel below it.
 //
 // The status line is ONE line, ellipsized, never wrapped (owner): "N stories
 // for you", or a state's short label (`barLineKey`), in ink2 when Mera is
 // stuck. The state's full sentence (the daily limit, a scoring problem,
-// nothing fetched, "contact support") is the panel's first line under the
-// chevron, before the counts sentence (published, analysed, stories, read),
+// nothing fetched, "contact support") is the panel's first line under the status
+// line, before the counts sentence (published, analysed, stories, read),
 // FeedStatusDetails and FeedStatusActions, so the bar never grows. The
 // outage help and, at the limit, the gap bar and the ONE upgrade button
-// (ReadHoldUpgradeButton) stay under the bar, outside the chevron.
+// (ReadHoldUpgradeButton) stay under the bar, outside the panel.
 //
 // No announcement here: FeedScreen announces the capped and error states.
 
 import FeedViewChip from '@/components/custom/feed/FeedViewChip';
 import { Pressable } from '@/components/ui/pressable';
-import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { setStatusCardExpanded, statsCardShown, useFeedStatusCard } from './feed-status-card';
 import MeraLogo from '@/components/custom/MeraLogo';
@@ -73,7 +74,7 @@ const TABULAR = { fontVariant: ['tabular-nums' as const] };
 const DETAILS_MOTION = { duration: 250, easing: Easing.out(Easing.cubic) };
 
 /**
- * The details under the chevron. Always mounted, so a tap never pays a mount;
+ * The details under the status line. Always mounted, so a tap never pays a mount;
  * laid out at their natural height in an absolute body, and the clip's height
  * runs from 0 to that height on the UI thread with the opacity, so the list
  * under the card slides instead of jumping. Instant in Lite and Reduce Motion.
@@ -218,7 +219,6 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
                                     <StatusLine label={stateLabel} syncing={processing} />
                                 )}
                             </View>
-                            <MaterialIcons name={expanded ? 'expand-less' : 'expand-more'} size={22} color={colors.ink} />
                         </View>
                         <Pressable
                             onPress={toggle}
