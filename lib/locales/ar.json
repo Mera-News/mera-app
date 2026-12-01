@@ -63,13 +63,13 @@
     "deviceNotBound": "هذا الهاتف غير مرتبط بحسابك. ارجع للتواصل مع الدعم أو لإعادة ضبط هذا الهاتف.",
     "firstLaunch": {
       "iosBanner": "اضغط على تنزيل وانتظر حتى ينتهي.",
-      "disclaimerBody": "Your profile and your chats stay on your phone. ميرا Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "يبقى ملفك الشخصي ومحادثاتك على هاتفك. لا تستطيع ميرا Labs رؤيتهما. يُرجى استخدام التطبيق بمسؤولية.",
+      "disclaimerTerms": "بالنقر على أوافق، أنت تقبل شروط الخدمة وسياسة الخصوصية.",
       "agree": "أوافق",
       "privacy": "سياسة الخصوصية",
       "terms": "شروط الخدمة",
       "faq": "الأسئلة الشائعة",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "يُستخدم معرّف هذا الهاتف للحفاظ على أمان حسابك."
     }
   },
   "account": {
@@ -447,10 +447,10 @@
         "step": "الخطوة {{current}} من {{total}}",
         "skip": "تخطي",
         "hideKeyboard": "إخفاء لوحة المفاتيح",
-        "continue": "Continue"
+        "continue": "متابعة"
       },
       "meet": {
-        "line": "Hi, I'm ميرا, your private AI news assistant that finds the news that matters to you.",
+        "line": "مرحبًا، أنا ميرا، مساعدتك الخاصة للأخبار بالذكاء الاصطناعي التي تجد الأخبار المهمة لك.",
         "start": "لنُعدّ ملفك الشخصي"
       },
       "country": {
@@ -462,34 +462,34 @@
       "follow": {
         "sentence": "أريد متابعة {blank}",
         "field": "قصة تريد متابعتها",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "اختر ما تقصده.",
+        "today": "أو تابع ما هو الأبرز اليوم",
+        "todayA11y": "مواضيع من أبرز عناوين اليوم",
+        "saveFailed": "تعذّرت متابعة ذلك. جرّب قصة أخرى."
       },
       "facts": {
         "suggestedByMera": "مقترح من ميرا",
         "sentence": "أنا {blank}",
         "field": "معلومة عنك",
         "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى.",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "أو ابدأ بواحدة من هذه",
+        "ideasA11y": "أفكار للمعلومات",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "أركب الدراجة إلى العمل",
+          "kidsSchool": "لديّ أطفال في المدرسة",
+          "rent": "أستأجر منزلي",
+          "travel": "أسافر للعمل",
+          "study": "أدرس في {{country}}",
+          "pet": "لديّ حيوان أليف"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "المنشورات التي أثق بها {blank}",
         "field": "منشور تقرؤه",
         "cantFind": "لا تجد منشورًا تقرؤه؟ نضيف منشورات جديدة باستمرار، ويمكنك أن تطلب إضافة أحدها من داخل التطبيق.",
         "pickA11y": "إضافة {{name}} إلى مصادرك",
         "unpickA11y": "إزالة {{name}} من مصادرك",
-        "placeholder": "a publication"
+        "placeholder": "منشور ما"
       },
       "notify": {
         "sentence": "ذكّرني باللحاق بأخباري في",
@@ -500,12 +500,12 @@
         "denied": "الإشعارات متوقفة لميرا نيوز في إعدادات هاتفك.",
         "openSettings": "فتح الإعدادات",
         "finish": "تم",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "تفعيل الإشعارات",
+        "chipA11y": "{{time}}، تعديل",
+        "chipEditingA11y": "{{time}}، جارٍ التعديل"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "أبرز العناوين من {{place}}",
         "country": "أبرز العناوين من {{country}}",
         "followEmpty": "لا شيء بعد. تواصل ميرا متابعة هذه القصة لأجلك.",
         "empty": "ستواصل ميرا البحث.",
@@ -516,38 +516,46 @@
         "writing": "ميرا تكتب",
         "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
         "readLater": "يمكنك قراءة هذه المقالات حين تفتح التطبيق.",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "حول العالم",
+        "sample": "أمثلة من الأخبار عن {{subject}}"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "اختر قصة لتتابعها أولًا. سأتابع كل مقال عنها، أينما نُشر.",
         "continue": "متابعة"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "رائع، تابعت قصتك الأولى!",
         "firstFact": "رائع، أضفت أول معلومة عنك!",
-        "country": "Nice, ميرا knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "جميل، تعرف ميرا أين تعيش!",
+        "secondFollow": "رائع، تابعت قصتك الثانية!",
+        "secondFact": "رائع، أضفت معلومتك الثانية!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "والآن لنضف معلومة: حدّثني قليلًا عن حياتك، وسأجد الأخبار التي تؤثر فيها.",
         "continue": "متابعة"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}} (كما كتبته)"
       },
       "topics": {
-        "line": "ميرا will track these for you",
-        "thinking": "ميرا is finding topics"
+        "line": "ستتابع ميرا هذه المواضيع لأجلك",
+        "thinking": "تبحث ميرا عن مواضيع"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
-        "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "line": "رائع! لديك الآن {{stories}} تتابعها، و{{facts}} في ملفك. يمكنك إضافة المزيد بعد دخولك إلى التطبيق. والآن لنجعل تجربتك أكثر ملاءمة لك.",
+        "stories_one": "{{count}} قصة",
+        "stories_other": "{{count}} قصة",
+        "facts_one": "{{count}} معلومة",
+        "facts_other": "{{count}} معلومة",
+        "continue": "متابعة",
+        "stories_zero": "{{count}} قصة",
+        "stories_two": "{{count}} قصتان",
+        "stories_few": "{{count}} قصص",
+        "stories_many": "{{count}} قصة",
+        "facts_zero": "{{count}} معلومة",
+        "facts_two": "{{count}} معلومتان",
+        "facts_few": "{{count}} معلومات",
+        "facts_many": "{{count}} معلومة"
       }
     }
   },

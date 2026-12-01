@@ -63,13 +63,13 @@
     "deviceNotBound": "Este celular não está vinculado à sua conta. Volte para falar com o suporte ou redefinir este celular.",
     "firstLaunch": {
       "iosBanner": "Toque em Baixar e aguarde até terminar.",
-      "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "Seu perfil e suas conversas ficam no seu celular. A Mera Labs não consegue vê-los. Por favor, use o app com responsabilidade.",
+      "disclaimerTerms": "Ao tocar em Concordo, você aceita os Termos de Serviço e a Política de Privacidade.",
       "agree": "Concordo",
       "privacy": "Política de Privacidade",
       "terms": "Termos de Serviço",
       "faq": "Perguntas frequentes",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "O ID deste celular é usado para manter sua conta segura."
     }
   },
   "account": {
@@ -372,10 +372,10 @@
         "step": "Passo {{current}} de {{total}}",
         "skip": "Pular",
         "hideKeyboard": "Ocultar teclado",
-        "continue": "Continue"
+        "continue": "Continuar"
       },
       "meet": {
-        "line": "Hi, I'm Mera, your private AI news assistant that finds the news that matters to you.",
+        "line": "Oi, eu sou a Mera, sua assistente de notícias com IA privada, que encontra as notícias que importam para você.",
         "start": "Vamos configurar seu perfil"
       },
       "country": {
@@ -387,34 +387,34 @@
       "follow": {
         "sentence": "Quero seguir {blank}",
         "field": "Uma história para seguir",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "Escolha a que você quis dizer.",
+        "today": "Ou siga o que está em alta hoje",
+        "todayA11y": "Tópicos das principais manchetes de hoje",
+        "saveFailed": "Não foi possível seguir isso. Tente outra."
       },
       "facts": {
         "suggestedByMera": "Sugerido pela Mera",
         "sentence": "Eu {blank}",
         "field": "Um fato sobre você",
         "saveFailed": "Não foi possível salvar este fato. Tente novamente.",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "Ou comece com uma destas",
+        "ideasA11y": "Ideias de fatos",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "ando de bicicleta para o trabalho",
+          "kidsSchool": "tenho filhos na escola",
+          "rent": "moro de aluguel",
+          "travel": "viajo a trabalho",
+          "study": "estudo em {{country}}",
+          "pet": "tenho um animal de estimação"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "Publicações em que confio {blank}",
         "field": "Um veículo que você lê",
         "cantFind": "Não encontrou um veículo que você lê? Novos são adicionados o tempo todo, e você pode pedir um no app.",
         "pickA11y": "Adicionar {{name}} às suas fontes",
         "unpickA11y": "Remover {{name}} das suas fontes",
-        "placeholder": "a publication"
+        "placeholder": "uma publicação"
       },
       "notify": {
         "sentence": "Me lembre de colocar as notícias em dia às",
@@ -425,12 +425,12 @@
         "denied": "As notificações estão desativadas para o Mera News nos ajustes do seu celular.",
         "openSettings": "Abrir Ajustes",
         "finish": "Concluir",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "Ativar notificações",
+        "chipA11y": "{{time}}, editar",
+        "chipEditingA11y": "{{time}}, editando"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "Principais manchetes {{place}}",
         "country": "Principais manchetes: {{country}}",
         "followEmpty": "Nada por enquanto. A Mera continua acompanhando essa história para você.",
         "empty": "A Mera vai continuar procurando.",
@@ -441,38 +441,40 @@
         "writing": "A Mera está escrevendo",
         "stillReading": "A Mera ainda está lendo. Os motivos vão aparecer no seu Feed.",
         "readLater": "Você pode ler esses artigos quando estiver no app.",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "do mundo todo",
+        "sample": "Alguns exemplos de notícias sobre {{subject}}"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "Primeiro, escolha uma história para seguir. Eu acompanho todos os artigos dela, onde quer que sejam publicados.",
         "continue": "Continuar"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "Incrível, você seguiu sua primeira história!",
         "firstFact": "Ótimo, você adicionou seu primeiro fato!",
-        "country": "Nice, Mera knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "Legal, a Mera sabe onde você mora!",
+        "secondFollow": "Incrível, você seguiu sua segunda história!",
+        "secondFact": "Incrível, você adicionou seu segundo fato!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "Agora vamos adicionar um fato: conte um pouco sobre sua vida, e eu encontro as notícias que a afetam.",
         "continue": "Continuar"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}} (como eu escrevi)"
       },
       "topics": {
-        "line": "Mera will track these for you",
-        "thinking": "Mera is finding topics"
+        "line": "A Mera vai acompanhar estes temas para você",
+        "thinking": "A Mera está encontrando temas"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
-        "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "line": "Incrível! Você seguiu {{stories}} e adicionou {{facts}}. Você pode adicionar mais quando estiver no app. Agora vamos deixar a sua experiência ainda mais com a sua cara.",
+        "stories_one": "{{count}} história",
+        "stories_other": "{{count}} histórias",
+        "facts_one": "{{count}} fato",
+        "facts_other": "{{count}} fatos",
+        "continue": "Continuar",
+        "stories_many": "{{count}} de histórias",
+        "facts_many": "{{count}} de fatos"
       }
     }
   },

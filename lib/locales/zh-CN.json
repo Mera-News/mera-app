@@ -63,13 +63,13 @@
     "deviceNotBound": "这部手机未关联你的账户。请返回联系支持团队，或重置这部手机。",
     "firstLaunch": {
       "iosBanner": "点按“下载”，等待它完成。",
-      "disclaimerBody": "Your profile and your chats stay on your phone. 梅拉 Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "你的资料和聊天记录只保存在你的手机上。梅拉 Labs 无法查看。请负责任地使用本应用。",
+      "disclaimerTerms": "点按“我同意”，即表示你接受服务条款和隐私政策。",
       "agree": "我同意",
       "privacy": "隐私政策",
       "terms": "服务条款",
       "faq": "常见问题",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "这部手机的 ID 仅用于保障你的帐号安全。"
     }
   },
   "account": {
@@ -281,7 +281,6 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
       "stories_other": "{{formatted}} stories for you"
     }
   },
@@ -356,10 +355,10 @@
         "step": "第 {{current}} 步，共 {{total}} 步",
         "skip": "跳过",
         "hideKeyboard": "隐藏键盘",
-        "continue": "Continue"
+        "continue": "继续"
       },
       "meet": {
-        "line": "Hi, I'm 梅拉, your private AI news assistant that finds the news that matters to you.",
+        "line": "你好，我是梅拉，你注重隐私的 AI 新闻助手，为你找到真正重要的新闻。",
         "start": "让我们设置你的资料"
       },
       "country": {
@@ -371,34 +370,34 @@
       "follow": {
         "sentence": "我想关注{blank}",
         "field": "要关注的报道",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "请选出你指的那一个。",
+        "today": "或关注今天的热门新闻",
+        "todayA11y": "今日头条的话题",
+        "saveFailed": "无法关注该报道。请换一条试试。"
       },
       "facts": {
         "suggestedByMera": "梅拉推荐",
         "sentence": "我{blank}",
         "field": "关于你的一件事",
         "saveFailed": "无法保存这条事实。请再试一次。",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "或从以下选项开始",
+        "ideasA11y": "事实建议",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "骑车上班",
+          "kidsSchool": "家里有上学的孩子",
+          "rent": "租房住",
+          "travel": "因工作出差",
+          "study": "在{{country}}学习",
+          "pet": "养了宠物"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "我信任的媒体{blank}",
         "field": "你读过的媒体",
         "cantFind": "找不到你读过的媒体？我们会不断添加新媒体，你也可以在应用中请求添加。",
         "pickA11y": "将{{name}}添加到你的来源",
         "unpickA11y": "将{{name}}从你的来源中移除",
-        "placeholder": "a publication"
+        "placeholder": "某家媒体"
       },
       "notify": {
         "sentence": "提醒我在这些时间查看新闻",
@@ -409,12 +408,12 @@
         "denied": "梅拉新闻的通知在你的手机设置中已关闭。",
         "openSettings": "打开设置",
         "finish": "完成",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "开启通知",
+        "chipA11y": "{{time}}，编辑",
+        "chipEditingA11y": "{{time}}，正在编辑"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "来自{{place}}的头条新闻",
         "country": "来自{{country}}的头条",
         "followEmpty": "暂时还没有。梅拉会为你持续关注这则报道。",
         "empty": "梅拉会继续寻找。",
@@ -425,38 +424,37 @@
         "writing": "梅拉正在撰写",
         "stillReading": "梅拉仍在阅读。理由会显示在你的信息流中。",
         "readLater": "你进入应用后就可以阅读这些文章。",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "世界各地",
+        "sample": "{{subject}}的示例新闻"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "先选一个你想关注的报道吧。我会为你收集它的每一篇文章，无论发布在哪家媒体。",
         "continue": "继续"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "太棒了，你关注了第一条报道！",
         "firstFact": "太好了，你已添加第一条事实！",
-        "country": "Nice, 梅拉 knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "不错，梅拉知道你住在哪里！",
+        "secondFollow": "太棒了，你关注了第二条报道！",
+        "secondFact": "太棒了，你添加了第二条事实！"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "现在来添加一条事实：跟我说说你的生活，我会找到影响你的新闻。",
         "continue": "继续"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}}（按我的写法）"
       },
       "topics": {
-        "line": "梅拉 will track these for you",
-        "thinking": "梅拉 is finding topics"
+        "line": "梅拉会为你追踪这些话题",
+        "thinking": "梅拉正在查找话题"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "line": "太棒了！你关注了{{stories}}，还添加了{{facts}}。进入应用后，你还可以继续添加。现在，让我们把体验打造得更贴合你。",
         "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "stories_other": "{{count}} 条报道",
+        "facts_other": "{{count}} 条事实",
+        "continue": "继续"
       }
     }
   },

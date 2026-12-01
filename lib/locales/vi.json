@@ -63,13 +63,13 @@
     "deviceNotBound": "Điện thoại này chưa được liên kết với tài khoản của bạn. Hãy quay lại để liên hệ bộ phận hỗ trợ hoặc đặt lại điện thoại này.",
     "firstLaunch": {
       "iosBanner": "Chạm vào Tải xuống và đợi đến khi xong.",
-      "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "Hồ sơ và các cuộc trò chuyện của bạn chỉ nằm trên điện thoại của bạn. Mera Labs không thể xem chúng. Hãy sử dụng ứng dụng một cách có trách nhiệm.",
+      "disclaimerTerms": "Khi bạn chạm Tôi đồng ý, bạn chấp nhận Điều khoản dịch vụ và Chính sách bảo mật.",
       "agree": "Tôi đồng ý",
       "privacy": "Chính sách bảo mật",
       "terms": "Điều khoản dịch vụ",
       "faq": "Câu hỏi thường gặp",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "ID của điện thoại này được dùng để giữ tài khoản của bạn an toàn."
     }
   },
   "account": {
@@ -356,10 +356,10 @@
         "step": "Bước {{current}} trên {{total}}",
         "skip": "Bỏ qua",
         "hideKeyboard": "Ẩn bàn phím",
-        "continue": "Continue"
+        "continue": "Tiếp tục"
       },
       "meet": {
-        "line": "Hi, I'm Mera, your private AI news assistant that finds the news that matters to you.",
+        "line": "Chào bạn, tôi là Mera, trợ lý tin tức AI riêng tư, sẽ tìm những tin tức thật sự quan trọng với bạn.",
         "start": "Hãy thiết lập hồ sơ của bạn"
       },
       "country": {
@@ -371,34 +371,34 @@
       "follow": {
         "sentence": "Tôi muốn theo dõi {blank}",
         "field": "Một câu chuyện để theo dõi",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "Hãy chọn mục bạn muốn.",
+        "today": "Hoặc theo dõi những chủ đề nổi bật hôm nay",
+        "todayA11y": "Chủ đề từ các tiêu đề nổi bật hôm nay",
+        "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác."
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
         "sentence": "Tôi {blank}",
         "field": "Một điều về bạn",
         "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "Hoặc bắt đầu bằng một trong những gợi ý này",
+        "ideasA11y": "Gợi ý thông tin",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "đi làm bằng xe đạp",
+          "kidsSchool": "có con đi học",
+          "rent": "thuê nhà ở",
+          "travel": "đi công tác",
+          "study": "đang học tại {{country}}",
+          "pet": "có thú cưng"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "Các báo tôi tin cậy {blank}",
         "field": "Một báo bạn đọc",
         "cantFind": "Không tìm thấy báo bạn đọc? Báo mới được thêm liên tục, và bạn có thể yêu cầu một tờ trong ứng dụng.",
         "pickA11y": "Thêm {{name}} vào nguồn của bạn",
         "unpickA11y": "Xóa {{name}} khỏi nguồn của bạn",
-        "placeholder": "a publication"
+        "placeholder": "một tờ báo"
       },
       "notify": {
         "sentence": "Nhắc tôi đọc tin tức của mình lúc",
@@ -409,12 +409,12 @@
         "denied": "Thông báo đang tắt cho Mera News trong cài đặt điện thoại của bạn.",
         "openSettings": "Mở Cài đặt",
         "finish": "Xong",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "Bật thông báo",
+        "chipA11y": "{{time}}, chỉnh sửa",
+        "chipEditingA11y": "{{time}}, đang chỉnh sửa"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "Tiêu đề nổi bật từ {{place}}",
         "country": "Tin nổi bật từ {{country}}",
         "followEmpty": "Chưa có gì cả. Mera vẫn theo dõi câu chuyện này cho bạn.",
         "empty": "Mera sẽ tiếp tục tìm.",
@@ -425,38 +425,38 @@
         "writing": "Mera đang viết",
         "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
         "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "khắp thế giới",
+        "sample": "Vài tin mẫu về {{subject}}"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "Trước tiên, hãy chọn một câu chuyện để theo dõi. Tôi sẽ theo dõi mọi bài viết về câu chuyện đó, dù được đăng ở đâu.",
         "continue": "Tiếp tục"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện đầu tiên!",
         "firstFact": "Tuyệt, bạn đã thêm dữ kiện đầu tiên!",
-        "country": "Nice, Mera knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "Tuyệt, Mera biết bạn sống ở đâu!",
+        "secondFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện thứ hai!",
+        "secondFact": "Tuyệt vời, bạn đã thêm thông tin thứ hai!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "Bây giờ hãy thêm một thông tin: Kể cho tôi nghe đôi chút về cuộc sống của bạn, tôi sẽ tìm những tin tức liên quan đến nó.",
         "continue": "Tiếp tục"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}} (đúng như tôi đã viết)"
       },
       "topics": {
-        "line": "Mera will track these for you",
-        "thinking": "Mera is finding topics"
+        "line": "Mera sẽ theo dõi những mục này cho bạn",
+        "thinking": "Mera đang tìm chủ đề"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
-        "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Bạn có thể thêm nữa khi vào ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",
+        "stories_one": "{{count}} câu chuyện",
+        "stories_other": "{{count}} câu chuyện",
+        "facts_one": "{{count}} thông tin",
+        "facts_other": "{{count}} thông tin",
+        "continue": "Tiếp tục"
       }
     }
   },

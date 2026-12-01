@@ -63,13 +63,13 @@
     "deviceNotBound": "Цей телефон не прив'язаний до вашого облікового запису. Поверніться, щоб звернутися до підтримки або скинути цей телефон.",
     "firstLaunch": {
       "iosBanner": "Натисніть «Завантажити» і дочекайтеся завершення.",
-      "disclaimerBody": "Your profile and your chats stay on your phone. Мера Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "Ваш профіль і ваші чати залишаються на телефоні. Мера Labs їх не бачить. Будь ласка, користуйтеся застосунком відповідально.",
+      "disclaimerTerms": "Натиснувши «Погоджуюся», ви приймаєте Умови надання послуг і Політику конфіденційності.",
       "agree": "Погоджуюся",
       "privacy": "Політика конфіденційності",
       "terms": "Умови надання послуг",
       "faq": "FAQ",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "ID цього телефона використовується, щоб ваш обліковий запис залишався в безпеці."
     }
   },
   "account": {
@@ -422,10 +422,10 @@
         "step": "Крок {{current}} з {{total}}",
         "skip": "Пропустити",
         "hideKeyboard": "Сховати клавіатуру",
-        "continue": "Continue"
+        "continue": "Продовжити"
       },
       "meet": {
-        "line": "Hi, I'm Мера, your private AI news assistant that finds the news that matters to you.",
+        "line": "Привіт, я Мера, ваш приватний ШІ-помічник з новин, який знаходить те, що важливо для вас.",
         "start": "Давайте налаштуємо ваш профіль"
       },
       "country": {
@@ -437,34 +437,34 @@
       "follow": {
         "sentence": "Я хочу відстежувати {blank}",
         "field": "Історія для відстеження",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "Оберіть той, що ви мали на увазі.",
+        "today": "Або стежте за найважливішим сьогодні",
+        "todayA11y": "Теми з головних заголовків сьогодні",
+        "saveFailed": "Не вдалося відстежити це. Спробуйте іншу."
       },
       "facts": {
         "suggestedByMera": "Запропоновано Мерою",
         "sentence": "Я {blank}",
         "field": "Факт про вас",
         "saveFailed": "Не вдалося зберегти цей факт. Спробуйте ще раз.",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "Або почніть з одного з них",
+        "ideasA11y": "Ідеї фактів",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "їжджу на роботу велосипедом",
+          "kidsSchool": "маю дітей у школі",
+          "rent": "винаймаю своє житло",
+          "travel": "їжджу у відрядження",
+          "study": "навчаюся в {{country}}",
+          "pet": "маю домашнього улюбленця"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "Видання, яким я довіряю, {blank}",
         "field": "Видання, яке ви читаєте",
         "cantFind": "Не можете знайти видання, яке читаєте? Нові видання додають постійно, і ви можете попросити одне в застосунку.",
         "pickA11y": "Додати {{name}} до ваших джерел",
         "unpickA11y": "Видалити {{name}} з ваших джерел",
-        "placeholder": "a publication"
+        "placeholder": "видання"
       },
       "notify": {
         "sentence": "Нагадувати мені про новини о",
@@ -475,12 +475,12 @@
         "denied": "Сповіщення для Мера Ньюз вимкнені в налаштуваннях телефона.",
         "openSettings": "Відкрити Налаштування",
         "finish": "Готово",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "Увімкнути сповіщення",
+        "chipA11y": "{{time}}, змінити",
+        "chipEditingA11y": "{{time}}, редагується"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "Головні заголовки {{place}}",
         "country": "Головні новини: {{country}}",
         "followEmpty": "Поки що нічого немає. Мера стежить за цією історією для вас.",
         "empty": "Мера продовжуватиме пошук.",
@@ -491,38 +491,42 @@
         "writing": "Мера пише",
         "stillReading": "Мера ще читає. Пояснення з'являться у вашій Стрічці.",
         "readLater": "Ці статті можна прочитати, коли ви відкриєте застосунок.",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "з усього світу",
+        "sample": "Приклади новин: {{subject}}"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "Спершу оберіть історію, яку хочете відстежувати. Я знайду кожну статтю про неї, де б її не опублікували.",
         "continue": "Продовжити"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "Чудово, ви відстежили свою першу історію!",
         "firstFact": "Чудово, ви додали перший факт!",
-        "country": "Nice, Мера knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "Чудово, Мера знає, де ви живете!",
+        "secondFollow": "Чудово, ви відстежили другу історію!",
+        "secondFact": "Чудово, ви додали другий факт!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "Тепер додамо факт: розкажіть мені трохи про своє життя, і я знайду новини, які на нього впливають.",
         "continue": "Продовжити"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}} (як я написав)"
       },
       "topics": {
-        "line": "Мера will track these for you",
-        "thinking": "Мера is finding topics"
+        "line": "Мера відстежуватиме це для вас",
+        "thinking": "Мера шукає теми"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
-        "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "line": "Чудово! Ви відстежили {{stories}} і додали {{facts}}. Більше можна додати, щойно ви будете в застосунку. Тепер зробімо ваш досвід ще більш особистим.",
+        "stories_one": "{{count}} історія",
+        "stories_other": "{{count}} історії",
+        "facts_one": "{{count}} факт",
+        "facts_other": "{{count}} факту",
+        "continue": "Продовжити",
+        "stories_few": "{{count}} історії",
+        "stories_many": "{{count}} історій",
+        "facts_few": "{{count}} факти",
+        "facts_many": "{{count}} фактів"
       }
     }
   },

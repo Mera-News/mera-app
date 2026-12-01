@@ -63,13 +63,13 @@
     "deviceNotBound": "この電話はあなたのアカウントに紐付いていません。戻ってサポートに問い合わせるか、この電話をリセットしてください。",
     "firstLaunch": {
       "iosBanner": "「ダウンロード」をタップして、完了するまでお待ちください。",
-      "disclaimerBody": "Your profile and your chats stay on your phone. メラ Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "あなたのプロフィールとチャットは、お使いの電話に残ります。メラ Labs からは見えません。アプリは責任を持ってお使いください。",
+      "disclaimerTerms": "「同意する」をタップすると、利用規約とプライバシーポリシーに同意したことになります。",
       "agree": "同意する",
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
       "faq": "よくある質問",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "この電話のIDは、アカウントを安全に保つためだけに使われます。"
     }
   },
   "account": {
@@ -281,7 +281,6 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
       "stories_other": "{{formatted}} stories for you"
     }
   },
@@ -356,10 +355,10 @@
         "step": "ステップ {{current}} / {{total}}",
         "skip": "スキップ",
         "hideKeyboard": "キーボードを閉じる",
-        "continue": "Continue"
+        "continue": "続ける"
       },
       "meet": {
-        "line": "Hi, I'm メラ, your private AI news assistant that finds the news that matters to you.",
+        "line": "こんにちは、あなたにとって大切なニュースを見つける、プライベートなAIニュースアシスタントのメラです。",
         "start": "プロフィールを設定しましょう"
       },
       "country": {
@@ -371,34 +370,34 @@
       "follow": {
         "sentence": "{blank}をフォローしたいです",
         "field": "フォローするストーリー",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "入力した内容に一番近いものを選んでください。",
+        "today": "または今日の大きなニュースをフォロー",
+        "todayA11y": "今日のトップニュースのトピック",
+        "saveFailed": "フォローできませんでした。別のものをお試しください。"
       },
       "facts": {
         "suggestedByMera": "メラのおすすめ",
         "sentence": "私は{blank}",
         "field": "あなたについてのファクト",
         "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "または、次のどれかから始めましょう",
+        "ideasA11y": "ファクトの候補",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "自転車で通勤している",
+          "kidsSchool": "子どもが学校に通っている",
+          "rent": "家を借りている",
+          "travel": "仕事で出張する",
+          "study": "{{country}}で勉強している",
+          "pet": "ペットを飼っている"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "私が信頼する出版社は{blank}",
         "field": "読んでいる出版社",
         "cantFind": "読んでいる出版社が見つかりませんか？新しい出版社は随時追加されており、アプリからリクエストできます。",
         "pickA11y": "{{name}}をソースに追加",
         "unpickA11y": "{{name}}をソースから削除",
-        "placeholder": "a publication"
+        "placeholder": "出版社"
       },
       "notify": {
         "sentence": "次の時刻にニュースを確認するよう通知してください",
@@ -409,12 +408,12 @@
         "denied": "メラニュースの通知は、スマートフォンの設定でオフになっています。",
         "openSettings": "デバイスの設定を開く",
         "finish": "完了",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "通知をオンにする",
+        "chipA11y": "{{time}}、編集",
+        "chipEditingA11y": "{{time}}、編集中"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "{{place}}の主要ニュース",
         "country": "{{country}}の主要ニュース",
         "followEmpty": "まだありません。メラがこのストーリーを見守っています。",
         "empty": "メラは引き続き探します。",
@@ -425,38 +424,37 @@
         "writing": "メラが書いています",
         "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
         "readLater": "これらの記事は、アプリに入ると読めます。",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "世界中",
+        "sample": "{{subject}}に関するニュースの例"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "まず、フォローしたいストーリーを選んでください。どこで公開された記事でも、そのすべてをメラが集めます。",
         "continue": "続ける"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "すばらしい、最初のストーリーをフォローしました！",
         "firstFact": "すばらしい、最初のファクトを追加しました！",
-        "country": "Nice, メラ knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "いいですね、メラはあなたの住んでいる場所がわかりました！",
+        "secondFollow": "すばらしい、2つ目のストーリーをフォローしました！",
+        "secondFact": "すばらしい、2つ目のファクトを追加しました！"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "では、ファクトを1つ追加しましょう：あなたの暮らしについて少し教えてもらえれば、それに影響するニュースを見つけます。",
         "continue": "続ける"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}}（入力したとおり）"
       },
       "topics": {
-        "line": "メラ will track these for you",
-        "thinking": "メラ is finding topics"
+        "line": "メラがこれらを追跡します",
+        "thinking": "メラがトピックを探しています"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "line": "すばらしいです！あなたは{{stories}}をフォローし、{{facts}}を追加しました。アプリの中で、さらに追加できます。では、あなたのアプリ体験をもっとあなたらしいものにしましょう。",
         "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "stories_other": "{{count}}件のストーリー",
+        "facts_other": "{{count}}件のファクト",
+        "continue": "続ける"
       }
     }
   },

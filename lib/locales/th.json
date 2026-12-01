@@ -63,13 +63,13 @@
     "deviceNotBound": "โทรศัพท์เครื่องนี้ไม่ได้เชื่อมโยงกับบัญชีของคุณ ย้อนกลับเพื่อติดต่อฝ่ายสนับสนุนหรือรีเซ็ตโทรศัพท์เครื่องนี้",
     "firstLaunch": {
       "iosBanner": "แตะดาวน์โหลด แล้วรอจนกว่าจะเสร็จ.",
-      "disclaimerBody": "Your profile and your chats stay on your phone. เมร่า Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "โปรไฟล์และแชตของคุณอยู่บนโทรศัพท์เครื่องนี้ เมร่า แล็บส์ มองไม่เห็นสิ่งเหล่านี้ โปรดใช้แอปอย่างมีความรับผิดชอบ",
+      "disclaimerTerms": "เมื่อแตะ ฉันยอมรับ คุณก็ยอมรับข้อกำหนดการให้บริการและนโยบายความเป็นส่วนตัว",
       "agree": "ฉันยอมรับ",
       "privacy": "นโยบายความเป็นส่วนตัว",
       "terms": "ข้อกำหนดการให้บริการ",
       "faq": "คำถามที่พบบ่อย",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "รหัสของโทรศัพท์เครื่องนี้ใช้เพื่อให้บัญชีของคุณปลอดภัย"
     }
   },
   "account": {
@@ -281,7 +281,6 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
       "stories_other": "{{formatted}} stories for you"
     }
   },
@@ -356,10 +355,10 @@
         "step": "ขั้นตอนที่ {{current}} จาก {{total}}",
         "skip": "ข้าม",
         "hideKeyboard": "ซ่อนแป้นพิมพ์",
-        "continue": "Continue"
+        "continue": "ดำเนินการต่อ"
       },
       "meet": {
-        "line": "Hi, I'm เมร่า, your private AI news assistant that finds the news that matters to you.",
+        "line": "สวัสดี ฉันคือเมร่า ผู้ช่วยข่าว AI ที่ดูแลความเป็นส่วนตัวของคุณและหาข่าวที่สำคัญกับคุณ",
         "start": "มาตั้งค่าโปรไฟล์ของคุณกันเลย"
       },
       "country": {
@@ -371,34 +370,34 @@
       "follow": {
         "sentence": "ฉันอยากติดตาม {blank}",
         "field": "เรื่องที่จะติดตาม",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "เลือกอันที่คุณหมายถึง",
+        "today": "หรือติดตามเรื่องที่กำลังมาแรงวันนี้",
+        "todayA11y": "หัวข้อจากข่าวเด่นของวันนี้",
+        "saveFailed": "ติดตามเรื่องนั้นไม่ได้ ลองเรื่องอื่นดูนะ"
       },
       "facts": {
         "suggestedByMera": "เมร่าแนะนำ",
         "sentence": "ฉัน {blank}",
         "field": "ข้อเท็จจริงเกี่ยวกับคุณ",
         "saveFailed": "ไม่สามารถบันทึกข้อเท็จจริงนี้ได้. ลองอีกครั้ง.",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "หรือเริ่มจากหนึ่งในนี้",
+        "ideasA11y": "ไอเดียข้อเท็จจริง",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "ปั่นจักรยานไปทำงาน",
+          "kidsSchool": "มีลูกที่โรงเรียน",
+          "rent": "เช่าบ้านอยู่",
+          "travel": "เดินทางเพื่องาน",
+          "study": "เรียนอยู่ใน {{country}}",
+          "pet": "มีสัตว์เลี้ยง"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "สื่อที่ฉันไว้ใจ {blank}",
         "field": "สื่อที่คุณอ่าน",
         "cantFind": "หาสื่อที่คุณอ่านไม่เจอใช่ไหม? มีการเพิ่มสำนักข่าวใหม่อยู่เสมอ และคุณขอให้เพิ่มได้ในแอป.",
         "pickA11y": "เพิ่ม {{name}} ลงในแหล่งข่าวของคุณ",
         "unpickA11y": "ลบ {{name}} ออกจากแหล่งข่าวของคุณ",
-        "placeholder": "a publication"
+        "placeholder": "สื่อสักแห่ง"
       },
       "notify": {
         "sentence": "เตือนฉันให้อ่านข่าวที่พลาดไปตอน",
@@ -409,12 +408,12 @@
         "denied": "การแจ้งเตือนของ เมร่า นิวส์ ถูกปิดอยู่ในการตั้งค่าโทรศัพท์ของคุณ.",
         "openSettings": "เปิดการตั้งค่า",
         "finish": "เสร็จสิ้น",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "เปิดการแจ้งเตือน",
+        "chipA11y": "{{time}} แก้ไข",
+        "chipEditingA11y": "{{time}} กำลังแก้ไข"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "ข่าวเด่นจาก {{place}}",
         "country": "ข่าวเด่นจาก {{country}}",
         "followEmpty": "ยังไม่มีอะไร. เมร่าจะคอยติดตามเรื่องนี้ให้คุณ.",
         "empty": "เมร่าจะคอยค้นหาต่อไป.",
@@ -425,38 +424,37 @@
         "writing": "เมร่ากำลังเขียน",
         "stillReading": "เมร่ายังอ่านอยู่. เหตุผลจะปรากฏในฟีดของคุณ.",
         "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "ทั่วโลก",
+        "sample": "ตัวอย่างข่าวเกี่ยวกับ {{subject}}"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "ก่อนอื่น เลือกเรื่องที่อยากติดตามสักเรื่องหนึ่ง ฉันจะคอยรวบรวมทุกบทความเกี่ยวกับเรื่องนั้น ไม่ว่าจะเผยแพร่จากที่ไหน",
         "continue": "ดำเนินการต่อ"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "สุดยอด คุณติดตามเรื่องแรกของคุณแล้ว!",
         "firstFact": "สุดยอด คุณเพิ่มข้อเท็จจริงแรกของคุณแล้ว!",
-        "country": "Nice, เมร่า knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "ดีจัง เมร่ารู้แล้วว่าคุณอาศัยอยู่ที่ไหน!",
+        "secondFollow": "สุดยอด คุณติดตามเรื่องที่สองแล้ว!",
+        "secondFact": "สุดยอด คุณเพิ่มข้อเท็จจริงที่สองแล้ว!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "ตอนนี้มาเพิ่มข้อเท็จจริงกันสักอย่าง: เล่าเรื่องชีวิตของคุณให้ฉันฟังสักนิด แล้วฉันจะหาข่าวที่กระทบชีวิตนั้น",
         "continue": "ดำเนินการต่อ"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}} (ตามที่ฉันพิมพ์)"
       },
       "topics": {
-        "line": "เมร่า will track these for you",
-        "thinking": "เมร่า is finding topics"
+        "line": "เมร่าจะติดตามเรื่องเหล่านี้ให้คุณ",
+        "thinking": "เมร่ากำลังหาหัวข้อ"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "line": "สุดยอดเลย! คุณติดตาม {{stories}} และเพิ่ม {{facts}} ไปแล้ว คุณเพิ่มได้อีกเมื่อเข้าไปในแอป มาปรับให้ประสบการณ์นี้เป็นของคุณมากกว่าเดิมกันเถอะ",
         "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "stories_other": "{{count}} เรื่อง",
+        "facts_other": "{{count}} ข้อเท็จจริง",
+        "continue": "ดำเนินการต่อ"
       }
     }
   },

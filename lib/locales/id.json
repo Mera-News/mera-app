@@ -63,13 +63,13 @@
     "deviceNotBound": "Ponsel ini tidak terhubung ke akun Anda. Kembali untuk menghubungi dukungan atau mereset ponsel ini.",
     "firstLaunch": {
       "iosBanner": "Ketuk Unduh dan tunggu sampai selesai.",
-      "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "Profil dan obrolan Anda tetap di ponsel Anda. Mera Labs tidak bisa melihatnya. Mohon gunakan aplikasi ini dengan bijak.",
+      "disclaimerTerms": "Dengan mengetuk Saya setuju, Anda menerima Ketentuan Layanan dan Kebijakan Privasi.",
       "agree": "Saya setuju",
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "faq": "FAQ",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda."
     }
   },
   "account": {
@@ -281,7 +281,6 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
       "stories_other": "{{formatted}} stories for you"
     }
   },
@@ -356,10 +355,10 @@
         "step": "Langkah {{current}} dari {{total}}",
         "skip": "Lewati",
         "hideKeyboard": "Sembunyikan keyboard",
-        "continue": "Continue"
+        "continue": "Lanjutkan"
       },
       "meet": {
-        "line": "Hi, I'm Mera, your private AI news assistant that finds the news that matters to you.",
+        "line": "Hai, saya Mera, asisten berita AI Anda yang privat dan menemukan berita yang penting bagi Anda.",
         "start": "Mari atur profil Anda"
       },
       "country": {
@@ -371,34 +370,34 @@
       "follow": {
         "sentence": "Saya ingin mengikuti {blank}",
         "field": "Cerita yang ingin diikuti",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "Pilih yang Anda maksud.",
+        "today": "Atau ikuti yang sedang ramai hari ini",
+        "todayA11y": "Topik dari berita utama hari ini",
+        "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain."
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
         "sentence": "Saya {blank}",
         "field": "Fakta tentang Anda",
         "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi.",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "Atau mulai dengan salah satu ini",
+        "ideasA11y": "Ide fakta",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "bersepeda ke kantor",
+          "kidsSchool": "punya anak sekolah",
+          "rent": "menyewa tempat tinggal",
+          "travel": "sering bepergian untuk bekerja",
+          "study": "kuliah di {{country}}",
+          "pet": "punya hewan peliharaan"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "Penerbit yang saya percayai {blank}",
         "field": "Publikasi yang Anda baca",
         "cantFind": "Tidak menemukan publikasi yang Anda baca? Publikasi baru terus ditambahkan, dan Anda bisa meminta satu di aplikasi.",
         "pickA11y": "Tambahkan {{name}} ke sumber Anda",
         "unpickA11y": "Hapus {{name}} dari sumber Anda",
-        "placeholder": "a publication"
+        "placeholder": "sebuah penerbit"
       },
       "notify": {
         "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
@@ -409,12 +408,12 @@
         "denied": "Notifikasi untuk Mera News dimatikan di pengaturan ponsel Anda.",
         "openSettings": "Buka Pengaturan",
         "finish": "Selesai",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "Aktifkan notifikasi",
+        "chipA11y": "{{time}}, ubah",
+        "chipEditingA11y": "{{time}}, sedang diubah"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "Berita utama dari {{place}}",
         "country": "Berita utama dari {{country}}",
         "followEmpty": "Belum ada apa-apa. Mera terus memantau cerita ini untuk Anda.",
         "empty": "Mera akan terus mencari.",
@@ -425,38 +424,37 @@
         "writing": "Mera sedang menulis",
         "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
         "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "di seluruh dunia",
+        "sample": "Contoh berita untuk {{subject}}"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "Pertama, pilih satu cerita untuk diikuti. Saya akan menangkap setiap artikel tentangnya, di mana pun diterbitkan.",
         "continue": "Lanjutkan"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "Hebat, Anda sudah mengikuti cerita pertama!",
         "firstFact": "Hebat, Anda menambahkan fakta pertama Anda!",
-        "country": "Nice, Mera knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "Bagus, Mera tahu di mana Anda tinggal!",
+        "secondFollow": "Hebat, Anda sudah mengikuti cerita kedua!",
+        "secondFact": "Hebat, Anda sudah menambahkan fakta kedua!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "Sekarang, mari tambahkan sebuah fakta: ceritakan sedikit tentang hidup Anda, dan saya akan menemukan berita yang memengaruhinya.",
         "continue": "Lanjutkan"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}} (seperti yang saya tulis)"
       },
       "topics": {
-        "line": "Mera will track these for you",
-        "thinking": "Mera is finding topics"
+        "line": "Mera akan memantau ini untuk Anda",
+        "thinking": "Mera sedang mencari topik"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "line": "Hebat! Anda mengikuti {{stories}} dan menambahkan {{facts}}. Anda bisa menambahkan lagi setelah Anda masuk ke aplikasi. Sekarang mari kita buat pengalaman Anda makin terasa milik Anda.",
         "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "stories_other": "{{count}} cerita",
+        "facts_other": "{{count}} fakta",
+        "continue": "Lanjutkan"
       }
     }
   },

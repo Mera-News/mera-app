@@ -63,13 +63,13 @@
     "deviceNotBound": "이 휴대폰은 계정에 연결되어 있지 않습니다. 돌아가서 지원팀에 문의하거나 이 휴대폰을 초기화하세요.",
     "firstLaunch": {
       "iosBanner": "받기를 누르고 끝날 때까지 기다려 주세요.",
-      "disclaimerBody": "Your profile and your chats stay on your phone. 메라 Labs can't see them. Please use the app responsibly.",
-      "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy.",
+      "disclaimerBody": "회원님의 프로필과 대화는 휴대폰에만 머물러요. 메라 Labs는 이를 볼 수 없어요. 앱을 책임감 있게 사용해 주세요.",
+      "disclaimerTerms": "‘동의합니다’를 누르면 서비스 이용약관과 개인정보 처리방침에 동의하게 돼요.",
       "agree": "동의합니다",
       "privacy": "개인정보 처리방침",
       "terms": "서비스 이용약관",
       "faq": "자주 묻는 질문",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "이 휴대폰의 ID는 회원님의 계정을 안전하게 지키는 데만 쓰여요."
     }
   },
   "account": {
@@ -281,7 +281,6 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
       "stories_other": "{{formatted}} stories for you"
     }
   },
@@ -356,10 +355,10 @@
         "step": "{{total}}단계 중 {{current}}단계",
         "skip": "건너뛰기",
         "hideKeyboard": "키보드 숨기기",
-        "continue": "Continue"
+        "continue": "계속"
       },
       "meet": {
-        "line": "Hi, I'm 메라, your private AI news assistant that finds the news that matters to you.",
+        "line": "안녕하세요, 저는 회원님에게 중요한 뉴스를 찾아 주는 비공개 AI 뉴스 도우미 메라예요.",
         "start": "프로필 설정하기"
       },
       "country": {
@@ -371,34 +370,34 @@
       "follow": {
         "sentence": "{blank} 팔로우하고 싶어요",
         "field": "팔로우할 스토리",
-        "pickOne": "Pick the one you mean.",
-        "today": "Or follow what's big today",
-        "todayA11y": "Topics from today's top headlines",
-        "saveFailed": "Couldn't follow that. Try another."
+        "pickOne": "원하시는 것을 골라 주세요.",
+        "today": "또는 오늘 큰 이슈 팔로우하기",
+        "todayA11y": "오늘의 주요 헤드라인 토픽",
+        "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요."
       },
       "facts": {
         "suggestedByMera": "메라 추천",
         "sentence": "저는 {blank}",
         "field": "회원님에 대한 사실",
         "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요.",
-        "ideasLine": "Or start with one of these",
-        "ideasA11y": "Fact ideas",
+        "ideasLine": "또는 이 중 하나로 시작하기",
+        "ideasA11y": "사실 아이디어",
         "ideas": {
-          "cycle": "cycle to work",
-          "kidsSchool": "have kids in school",
-          "rent": "rent my home",
-          "travel": "travel for work",
-          "study": "study in {{country}}",
-          "pet": "have a pet"
+          "cycle": "자전거로 출근해요",
+          "kidsSchool": "학교에 다니는 자녀가 있어요",
+          "rent": "집을 월세로 살아요",
+          "travel": "출장을 자주 다녀요",
+          "study": "{{country}}에서 공부해요",
+          "pet": "반려동물을 키워요"
         }
       },
       "sources": {
-        "sentence": "Publications I trust {blank}",
+        "sentence": "제가 신뢰하는 매체 {blank}",
         "field": "읽는 매체",
         "cantFind": "읽으시는 매체가 보이지 않나요? 새 매체는 계속 추가되며, 앱에서 요청할 수 있어요.",
         "pickA11y": "{{name}}을(를) 소스에 추가",
         "unpickA11y": "{{name}}을(를) 소스에서 삭제",
-        "placeholder": "a publication"
+        "placeholder": "매체"
       },
       "notify": {
         "sentence": "다음 시간에 뉴스를 따라잡도록 알려 주세요",
@@ -409,12 +408,12 @@
         "denied": "메라 뉴스의 알림이 휴대폰 설정에서 꺼져 있어요.",
         "openSettings": "설정 열기",
         "finish": "완료",
-        "turnOn": "Turn on notifications",
-        "chipA11y": "{{time}}, edit",
-        "chipEditingA11y": "{{time}}, editing"
+        "turnOn": "알림 켜기",
+        "chipA11y": "{{time}}, 편집",
+        "chipEditingA11y": "{{time}}, 편집 중"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
+        "world": "{{place}}의 주요 헤드라인",
         "country": "{{country}}의 주요 뉴스",
         "followEmpty": "아직 없어요. 메라가 이 스토리를 계속 지켜볼게요.",
         "empty": "메라가 계속 찾아볼게요.",
@@ -425,38 +424,37 @@
         "writing": "메라가 작성하는 중",
         "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
         "readLater": "앱에 들어가면 이 기사들을 읽을 수 있어요.",
-        "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "aroundWorld": "전 세계",
+        "sample": "{{subject}} 관련 뉴스 예시"
       },
       "followIntro": {
-        "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
+        "line": "먼저 팔로우할 스토리를 하나 골라 주세요. 어디에 실리든 그 스토리의 기사를 빠짐없이 찾아 드릴게요.",
         "continue": "계속"
       },
       "moments": {
-        "firstFollow": "Amazing, you followed your first story!",
+        "firstFollow": "멋져요, 첫 스토리를 팔로우했어요!",
         "firstFact": "멋져요, 첫 사실을 추가했어요!",
-        "country": "Nice, 메라 knows where you live!",
-        "secondFollow": "Amazing, you followed your second story!",
-        "secondFact": "Amazing, you added your second fact!"
+        "country": "좋아요, 이제 메라가 회원님이 사는 곳을 알아요!",
+        "secondFollow": "멋져요, 두 번째 스토리를 팔로우했어요!",
+        "secondFact": "멋져요, 두 번째 사실을 추가했어요!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "이제 사실을 하나 추가해 볼게요: 회원님의 일상을 조금 알려 주시면, 그에 영향을 주는 뉴스를 찾아 드릴게요.",
         "continue": "계속"
       },
       "options": {
-        "asWritten": "{{text}} (as I wrote it)"
+        "asWritten": "{{text}} (제가 쓴 그대로)"
       },
       "topics": {
-        "line": "메라 will track these for you",
-        "thinking": "메라 is finding topics"
+        "line": "메라가 회원님을 위해 이 토픽을 추적합니다",
+        "thinking": "메라가 토픽을 찾는 중"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "line": "멋져요! 회원님은 {{stories}}를 팔로우하고 {{facts}}를 추가하셨어요. 앱에 들어가면 더 추가할 수 있어요. 이제 메라와 함께 회원님만의 경험을 더 다듬어 볼까요?",
         "stories_one": "{{count}} story",
-        "stories_other": "{{count}} stories",
-        "facts_one": "{{count}} fact",
-        "facts_other": "{{count}} facts",
-        "continue": "Continue"
+        "stories_other": "{{count}}개 스토리",
+        "facts_other": "{{count}}개 사실",
+        "continue": "계속"
       }
     }
   },
