@@ -442,7 +442,8 @@
         "stillReading": "Mera todavía está leyendo. Los motivos aparecerán en tu Noticias.",
         "readLater": "Puedes leer estos artículos una vez que estés en la app.",
         "aroundWorld": "en todo el mundo",
-        "sample": "Algunos ejemplos de noticias sobre {{subject}}"
+        "sample": "Algunos ejemplos de noticias sobre {{subject}}",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "Primero, elige una historia para seguir. La seguiré y encontraré cada artículo sobre ella, esté donde esté publicado.",
@@ -451,7 +452,6 @@
       "moments": {
         "firstFollow": "¡Genial, seguiste tu primera historia!",
         "firstFact": "¡Genial, añadiste tu primer dato!",
-        "country": "¡Qué bien, Mera ya sabe dónde vives!",
         "secondFollow": "¡Genial, seguiste tu segunda historia!",
         "secondFact": "¡Genial, añadiste tu segundo dato!"
       },

@@ -65,6 +65,8 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
         <View style={styles.root} testID={testID}>
             <View style={styles.header}>
                 {moment ? <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text> : null}
+                {/* The world page comes first; this says why it is here (owner). */}
+                {kind === 'world' ? <Text style={faint}>{t('onboarding.v2.news.worldIntro')}</Text> : null}
                 {kind === 'follow' || kind === 'fact' ? (
                     // A row of Texts, not one Text: the translated subject can draw a shimmer View while it translates.
                     <View accessible accessibilityRole="header" style={[styles.headingRow, { flexDirection: dir.row }]}>

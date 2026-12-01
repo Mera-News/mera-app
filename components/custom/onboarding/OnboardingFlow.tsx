@@ -94,7 +94,8 @@ const ASK_STEPS = {
 /** The news page after each ask, and the page it shows. */
 const NEWS_PAGES = {
     world: { kind: 'world', id: 'world' },
-    countryNews: { kind: 'country', id: 'country', moment: 'onboarding.v2.moments.country' },
+    // No success line: "Mera knows where you live" read as creepy (owner).
+    countryNews: { kind: 'country', id: 'country' },
     follow1News: { kind: 'follow', id: 'follow1', nth: 1, moment: 'onboarding.v2.moments.firstFollow' },
     follow2News: { kind: 'follow', id: 'follow2', nth: 2, moment: 'onboarding.v2.moments.secondFollow' },
     fact1News: { kind: 'fact', id: 'fact1', nth: 1, moment: 'onboarding.v2.moments.firstFact' },

@@ -158,7 +158,8 @@ describe('the page order', () => {
         };
         await to('onboarding-step-country');
         await to('onboarding-news-country');
-        expect(screen.getByTestId('stub-moment').props.children).toBe('Nice, Mera knows where you live!');
+        // No success line here: "Mera knows where you live" read as creepy (owner).
+        expect(screen.getByTestId('stub-moment').props.children).toBe('');
         await to('onboarding-follow-intro');
         await fireEvent.press(screen.getByTestId('onboarding-follow-intro-continue'));
         await screen.findByTestId('onboarding-step-follow1');

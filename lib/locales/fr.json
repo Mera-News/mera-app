@@ -446,7 +446,8 @@
         "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",
         "readLater": "Vous pourrez lire ces articles une fois dans l'application.",
         "aroundWorld": "autour du monde",
-        "sample": "Exemples d'actualités sur {{subject}}"
+        "sample": "Exemples d'actualités sur {{subject}}",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "Commencez par choisir une histoire à suivre. Je retrouverai chaque article qui la concerne, quel que soit le média qui le publie.",
@@ -455,7 +456,6 @@
       "moments": {
         "firstFollow": "Bravo, vous avez suivi votre première histoire !",
         "firstFact": "Super, vous avez ajouté votre premier fait !",
-        "country": "Parfait, Mera sait où vous habitez !",
         "secondFollow": "Bravo, vous avez suivi votre deuxième histoire !",
         "secondFact": "Bravo, vous avez ajouté votre deuxième fait !"
       },

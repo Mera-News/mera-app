@@ -65,7 +65,9 @@ const highlight = () => {
 
 it('world: the heading holds "around the world" on a highlighter, no world line, every card compact', async () => {
     await page({ kind: 'world', group: group({ cards: [headline('w1'), headline('w2'), headline('w3')] }) });
-    const heading = screen.getByText('Top headlines from around the world');
+    // A line above the title says why the page is here.
+    expect(screen.getByText("Here's how your news will look.")).toBeTruthy();
+    const heading = screen.getByText('A few headlines from around the world');
     expect(heading.props.accessibilityRole).toBe('header');
     expect(StyleSheet.flatten(heading.props.style)).toMatchObject({ fontSize: 26, lineHeight: 37, fontWeight: '700' });
     subjectOf(heading, 'around the world');
@@ -77,7 +79,8 @@ it('world: the heading holds "around the world" on a highlighter, no world line,
 
 it('country: the country in the app language is highlighted, every card compact', async () => {
     await page({ kind: 'country', group: group({ key: 'country', kind: 'country', subject: 'NL', cards: [headline('c1'), headline('c2')] }) });
-    const heading = screen.getByText('Top headlines from the Netherlands');
+    const heading = screen.getByText('A few headlines from the Netherlands');
+    expect(screen.queryByText("Here's how your news will look.")).toBeNull();
     expect(heading.props.accessibilityRole).toBe('header');
     subjectOf(heading, 'the Netherlands');
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);

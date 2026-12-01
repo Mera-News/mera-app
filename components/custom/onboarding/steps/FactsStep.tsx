@@ -203,7 +203,14 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
           template={factTemplate}
           value={shown}
           onChangeText={setTyped}
-          editable={stage === 'pick'}
+          // Before Continue the picked fact stays editable: a tap deletes it, as Back does, and goes back to
+          // the pick with the picked words in the blank.
+          editable={stage === 'pick' || (stage === 'topics' && !later)}
+          onFocus={() => {
+            if (stage !== 'topics' || later) return;
+            setTyped(choice?.display ?? typed);
+            undo();
+          }}
           fieldLabel={t('onboarding.v2.facts.field')}
           returnKeyType="done"
           onSubmitEditing={() => {

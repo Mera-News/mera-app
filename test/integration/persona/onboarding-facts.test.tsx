@@ -95,7 +95,8 @@ describe('pick, with the blank empty', () => {
         expect(screen.getByText('Mera will track these for you')).toBeTruthy();
         expect(screen.getByText('Amsterdam housing')).toBeTruthy();
         expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('study in the Netherlands');
-        expect(screen.getByTestId('onboarding-fact-input').props.editable).toBe(false);
+        // Still editable before Continue: a tap goes back to the pick.
+        expect(screen.getByTestId('onboarding-fact-input').props.editable).toBe(true);
         expect(action).toMatchObject({ enabled: true });
     });
 });
@@ -146,6 +147,22 @@ describe('pick, typing', () => {
 });
 
 describe('Back and a later visit', () => {
+    it('a tap on the filled blank in the topics edits it: the fact is deleted and the pick is back', async () => {
+        await open();
+        await fireEvent.changeText(input(), 'commute to Zuidas');
+        await fireEvent(input(), 'submitEditing');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await toTopics();
+        expect(input().props.editable).not.toBe(false);
+
+        await act(async () => {
+            await fireEvent(input(), 'focus');
+        });
+        expect(mockDelete).toHaveBeenCalledWith('fact-1');
+        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
+        expect(input().props.value).toBe('commute to Zuidas');
+    });
+
     it('Back in the topics deletes the fact and returns to the pick with the typed text kept', async () => {
         await open();
         await fireEvent.changeText(input(), 'commute to Zuidas');

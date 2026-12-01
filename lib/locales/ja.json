@@ -425,7 +425,8 @@
         "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
         "readLater": "これらの記事は、アプリに入ると読めます。",
         "aroundWorld": "世界中",
-        "sample": "{{subject}}に関するニュースの例"
+        "sample": "{{subject}}に関するニュースの例",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "まず、フォローしたいストーリーを選んでください。どこで公開された記事でも、そのすべてをメラが集めます。",
@@ -434,7 +435,6 @@
       "moments": {
         "firstFollow": "すばらしい、最初のストーリーをフォローしました！",
         "firstFact": "すばらしい、最初のファクトを追加しました！",
-        "country": "いいですね、メラはあなたの住んでいる場所がわかりました！",
         "secondFollow": "すばらしい、2つ目のストーリーをフォローしました！",
         "secondFact": "すばらしい、2つ目のファクトを追加しました！"
       },

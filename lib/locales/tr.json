@@ -440,7 +440,8 @@
         "stillReading": "Mera hâlâ okuyor. Nedenler Akış'ında görünecek.",
         "readLater": "Bu makaleleri uygulamaya girdiğinde okuyabilirsin.",
         "aroundWorld": "dünyanın dört bir yanından",
-        "sample": "{{subject}} için örnek haberler"
+        "sample": "{{subject}} için örnek haberler",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "Önce takip etmek için bir haber seç. Nerede yayımlanırsa yayımlansın, o habere dair her makaleyi ben yakalayacağım.",
@@ -449,7 +450,6 @@
       "moments": {
         "firstFollow": "Harika, ilk haberini takip ettin!",
         "firstFact": "Harika, ilk bilgini ekledin!",
-        "country": "Güzel, Mera nerede yaşadığını biliyor!",
         "secondFollow": "Harika, ikinci haberini takip ettin!",
         "secondFact": "Harika, ikinci bilgini ekledin!"
       },

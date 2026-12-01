@@ -134,7 +134,8 @@ describe('follow ask page', () => {
         expect(screen.getByText('Mera will track these for you')).toBeTruthy();
         expect(screen.getByText('Formula 1 racing')).toBeTruthy();
         expect(field().props.value).toBe('Formula 1');
-        expect(field().props.editable).toBe(false);
+        // Still editable before Continue: a tap goes back to the pick.
+        expect(field().props.editable).toBe(true);
         expect(action).toMatchObject({ enabled: true });
     });
 
@@ -154,6 +155,21 @@ describe('follow ask page', () => {
         await fireEvent.press(screen.getByTestId('onboarding-follow-today-0'));
         await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'NS rail strike', searchText: 'NS rail strike' }));
         await toTopics();
+    });
+
+    it('a tap on the filled blank in the topics edits it: the follow is undone and the pick is back', async () => {
+        await openFollow();
+        await fireEvent.changeText(field(), 'Formula 1');
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await toTopics();
+        expect(field().props.editable).not.toBe(false);
+
+        await act(async () => {
+            await fireEvent(field(), 'focus');
+        });
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Formula 1'));
+        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
+        expect(field().props.value).toBe('Formula 1');
     });
 
     it('Back in the topics unfollows and returns to the pick with the typed text kept', async () => {

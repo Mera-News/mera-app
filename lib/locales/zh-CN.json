@@ -425,7 +425,8 @@
         "stillReading": "梅拉仍在阅读。理由会显示在你的信息流中。",
         "readLater": "你进入应用后就可以阅读这些文章。",
         "aroundWorld": "世界各地",
-        "sample": "{{subject}}的示例新闻"
+        "sample": "{{subject}}的示例新闻",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "先选一个你想关注的报道吧。我会为你收集它的每一篇文章，无论发布在哪家媒体。",
@@ -434,7 +435,6 @@
       "moments": {
         "firstFollow": "太棒了，你关注了第一条报道！",
         "firstFact": "太好了，你已添加第一条事实！",
-        "country": "不错，梅拉知道你住在哪里！",
         "secondFollow": "太棒了，你关注了第二条报道！",
         "secondFact": "太棒了，你添加了第二条事实！"
       },

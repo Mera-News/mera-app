@@ -425,7 +425,8 @@
         "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
         "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
         "aroundWorld": "di seluruh dunia",
-        "sample": "Contoh berita untuk {{subject}}"
+        "sample": "Contoh berita untuk {{subject}}",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "Pertama, pilih satu cerita untuk diikuti. Saya akan menangkap setiap artikel tentangnya, di mana pun diterbitkan.",
@@ -434,7 +435,6 @@
       "moments": {
         "firstFollow": "Hebat, Anda sudah mengikuti cerita pertama!",
         "firstFact": "Hebat, Anda menambahkan fakta pertama Anda!",
-        "country": "Bagus, Mera tahu di mana Anda tinggal!",
         "secondFollow": "Hebat, Anda sudah mengikuti cerita kedua!",
         "secondFact": "Hebat, Anda sudah menambahkan fakta kedua!"
       },

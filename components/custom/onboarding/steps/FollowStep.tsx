@@ -141,7 +141,14 @@ export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps)
                 template={t('onboarding.v2.follow.sentence')}
                 value={shown}
                 onChangeText={setTyped}
-                editable={stage === 'pick'}
+                // Before Continue the picked story stays editable: a tap undoes the follow, as Back does, and
+                // goes back to the pick with the picked words in the blank.
+                editable={stage === 'pick' || (stage === 'topics' && !later)}
+                onFocus={() => {
+                    if (stage !== 'topics' || later) return;
+                    setTyped(picked?.label ?? typed);
+                    undo();
+                }}
                 fieldLabel={t('onboarding.v2.follow.field')}
                 returnKeyType="done"
                 onSubmitEditing={Keyboard.dismiss}

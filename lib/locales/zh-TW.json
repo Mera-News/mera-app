@@ -425,7 +425,8 @@
         "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
         "readLater": "你開啟 App 後就能閱讀這些文章。",
         "aroundWorld": "世界各地",
-        "sample": "{{subject}}的範例新聞"
+        "sample": "{{subject}}的範例新聞",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "先選一則你想追蹤的報導。無論它在哪家媒體發佈，我都會幫你找到每一篇相關文章。",
@@ -434,7 +435,6 @@
       "moments": {
         "firstFollow": "太棒了，你追蹤了第一則報導！",
         "firstFact": "太棒了，你已新增第一項事實！",
-        "country": "太好了，梅拉知道你住在哪裡！",
         "secondFollow": "太棒了，你追蹤了第二則報導！",
         "secondFact": "太棒了，你新增了第二項事實！"
       },

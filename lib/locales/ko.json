@@ -425,7 +425,8 @@
         "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
         "readLater": "앱에 들어가면 이 기사들을 읽을 수 있어요.",
         "aroundWorld": "전 세계",
-        "sample": "{{subject}} 관련 뉴스 예시"
+        "sample": "{{subject}} 관련 뉴스 예시",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "먼저 팔로우할 스토리를 하나 골라 주세요. 어디에 실리든 그 스토리의 기사를 빠짐없이 찾아 드릴게요.",
@@ -434,7 +435,6 @@
       "moments": {
         "firstFollow": "멋져요, 첫 스토리를 팔로우했어요!",
         "firstFact": "멋져요, 첫 사실을 추가했어요!",
-        "country": "좋아요, 이제 메라가 회원님이 사는 곳을 알아요!",
         "secondFollow": "멋져요, 두 번째 스토리를 팔로우했어요!",
         "secondFact": "멋져요, 두 번째 사실을 추가했어요!"
       },

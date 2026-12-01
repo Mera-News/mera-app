@@ -492,7 +492,8 @@
         "stillReading": "Mera wciąż czyta. Uzasadnienia pojawią się w Twoim Strumieniu.",
         "readLater": "Te artykuły możesz przeczytać, gdy wejdziesz do aplikacji.",
         "aroundWorld": "na całym świecie",
-        "sample": "Przykładowe wiadomości: {{subject}}"
+        "sample": "Przykładowe wiadomości: {{subject}}",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "Najpierw wybierz historię, którą chcesz śledzić. Będę wyłapywać każdy artykuł o niej, gdziekolwiek zostanie opublikowany.",
@@ -501,7 +502,6 @@
       "moments": {
         "firstFollow": "Świetnie, Twoja pierwsza historia jest już śledzona!",
         "firstFact": "Świetnie, pierwszy fakt dodany!",
-        "country": "Super, Mera wie, gdzie mieszkasz!",
         "secondFollow": "Świetnie, Twoja druga historia jest już śledzona!",
         "secondFact": "Świetnie, Twój drugi fakt jest już dodany!"
       },

@@ -440,7 +440,8 @@
         "stillReading": "Mera leest nog steeds. De redenen staan in je Feed.",
         "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
         "aroundWorld": "over de hele wereld",
-        "sample": "Voorbeeldnieuws over {{subject}}"
+        "sample": "Voorbeeldnieuws over {{subject}}",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "Kies eerst een verhaal om te volgen. Ik vang elk artikel erover op, waar het ook wordt gepubliceerd.",
@@ -449,7 +450,6 @@
       "moments": {
         "firstFollow": "Geweldig, je volgt je eerste verhaal!",
         "firstFact": "Geweldig, je hebt je eerste feit toegevoegd!",
-        "country": "Mooi, Mera weet waar je woont!",
         "secondFollow": "Geweldig, je volgt je tweede verhaal!",
         "secondFact": "Geweldig, je hebt je tweede feit toegevoegd!"
       },

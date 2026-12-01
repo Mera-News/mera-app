@@ -426,7 +426,8 @@
         "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
         "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
         "aroundWorld": "khắp thế giới",
-        "sample": "Vài tin mẫu về {{subject}}"
+        "sample": "Vài tin mẫu về {{subject}}",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "Trước tiên, hãy chọn một câu chuyện để theo dõi. Tôi sẽ theo dõi mọi bài viết về câu chuyện đó, dù được đăng ở đâu.",
@@ -435,7 +436,6 @@
       "moments": {
         "firstFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện đầu tiên!",
         "firstFact": "Tuyệt, bạn đã thêm dữ kiện đầu tiên!",
-        "country": "Tuyệt, Mera biết bạn sống ở đâu!",
         "secondFollow": "Tuyệt vời, bạn đã theo dõi câu chuyện thứ hai!",
         "secondFact": "Tuyệt vời, bạn đã thêm thông tin thứ hai!"
       },

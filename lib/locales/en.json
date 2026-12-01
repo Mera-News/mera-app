@@ -779,8 +779,8 @@
         "chipEditingA11y": "{{time}}, editing"
       },
       "news": {
-        "world": "Top headlines from {{place}}",
-        "country": "Top headlines from {{country}}",
+        "world": "A few headlines from {{place}}",
+        "country": "A few headlines from {{country}}",
         "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",
@@ -791,7 +791,8 @@
         "stillReading": "Mera is still reading. Reasons will be in your Feed.",
         "readLater": "You can read these once you're in the app.",
         "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}"
+        "sample": "Sample news for {{subject}}",
+        "worldIntro": "Here's how your news will look."
       },
       "followIntro": {
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
@@ -800,7 +801,6 @@
       "moments": {
         "firstFollow": "Amazing, you followed your first story!",
         "firstFact": "Amazing, you added your first fact!",
-        "country": "Nice, Mera knows where you live!",
         "secondFollow": "Amazing, you followed your second story!",
         "secondFact": "Amazing, you added your second fact!"
       },
