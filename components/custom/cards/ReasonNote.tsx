@@ -18,7 +18,7 @@ import { TYPE_SCALE } from '@/lib/algorithms/scale';
 import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useWindowDimensions, View } from 'react-native';
+import { I18nManager, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInUp, FadeOutUp } from 'react-native-reanimated';
 import { useMotionAllowed } from '@/lib/motion-gate';
 
@@ -75,22 +75,31 @@ export function noteRuleColor(relevance: number, c: Pick<ThemeColors, 'accentMar
     return band === 'MEDIUM' ? c.warning : c.line;
 }
 
-/** The note box: a grey `surface` panel with the level's left rule, square on the rule side. The
- *  writing state's rule is a quiet hairline. */
+/** The note box: a grey `surface` panel, square on the rule side. The level's rule is its own
+ *  view beside it (see {@link NoteWithRule}): a border on a rounded view smears its colour along
+ *  the edges under the press transform. The writing state's rule is a quiet hairline. */
 function useNotePanel(writing = false, relevance = 0) {
     const c = useColors();
     return {
         ink: c.ink,
         ai: c.ink2,
+        ruleColor: writing ? c.line : noteRuleColor(relevance, c),
         boxStyle: {
+            flex: 1,
             backgroundColor: c.surface,
-            borderLeftWidth: 2,
-            borderLeftColor: writing ? c.line : noteRuleColor(relevance, c),
             borderTopRightRadius: 10,
             borderBottomRightRadius: 10,
         },
     };
 }
+
+/** The 2pt rule, then the box beside it. */
+const NoteWithRule: React.FC<{ ruleColor: string; testID?: string; children: React.ReactNode }> = ({ ruleColor, testID, children }) => (
+    <View style={{ flexDirection: 'row' }}>
+        <View style={{ width: 2, backgroundColor: ruleColor }} testID={testID ? `${testID}-rule` : undefined} />
+        {children}
+    </View>
+);
 
 /** The note's type token; the reserved height is counted in its lines. */
 const NOTE_TOKEN = 'sm' as const;
@@ -180,6 +189,7 @@ const FactsNote: React.FC<{
     const note = useNotePanel(state === 'writing', relevance);
     const line = factsLine(useMatchedFacts(topicIds).map((f) => primaryStatement(f.statement)));
     return (
+        <NoteWithRule ruleColor={note.ruleColor} testID={testID}>
         <Box testID={testID} className="px-3 pb-3" style={{ ...note.boxStyle, paddingTop: 12 - BADGE_ROW_PADDING }}>
             <HStack
                 className="items-center justify-between"
@@ -214,6 +224,7 @@ const FactsNote: React.FC<{
                 </Text>
             ) : null}
         </Box>
+        </NoteWithRule>
     );
 };
 
@@ -291,8 +302,10 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
         );
     }
 
-    const noteStyle = { color: note.ink, ...(wordByWord ? { opacity: 0 } : null) };
+    // The reason sits against the box's end edge (right in LTR); RN's textAlign is absolute.
+    const noteStyle = { color: note.ink, textAlign: I18nManager.isRTL ? ('left' as const) : ('right' as const), ...(wordByWord ? { opacity: 0 } : null) };
     return (
+        <NoteWithRule ruleColor={note.ruleColor} testID={testID}>
         <Box testID={testID} className="px-3 pb-3" style={boxStyle}>
             <HStack
                 className="items-center justify-between"
@@ -313,7 +326,6 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
                         text={reason}
                         size={NOTE_TOKEN}
                         bold
-                        className="text-left"
                         numberOfLines={maxNoteLines}
                         style={noteStyle}
                         showTranslatedGlyph={showTranslatedGlyph}
@@ -327,6 +339,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
                 </Animated.View>
             ) : null}
         </Box>
+        </NoteWithRule>
     );
 };
 

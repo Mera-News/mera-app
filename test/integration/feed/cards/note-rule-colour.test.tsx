@@ -24,5 +24,16 @@ it.each([
 ])('%s: the rule is the level colour', async (_name, relevance, colour) => {
     await render(<ReasonNote relevance={relevance} reason="Why it matters." topicIds={[]} testID="note" maxNoteLines={4} />);
     await act(async () => {});
-    expect(StyleSheet.flatten(screen.getByTestId('note').props.style).borderLeftColor).toBe(colour);
+    const box = StyleSheet.flatten(screen.getByTestId('note').props.style);
+    expect(StyleSheet.flatten(screen.getByTestId('note-rule').props.style).backgroundColor).toBe(colour);
+    // No border: iOS smears a bordered rounded view's rule colour along its edges.
+    expect(box.borderLeftColor).toBeUndefined();
+    expect(box.borderLeftWidth).toBeUndefined();
+});
+
+it('the reason text sits against the end edge (right in LTR)', async () => {
+    await render(<ReasonNote relevance={0.85} reason="Why it matters." topicIds={[]} testID="note" maxNoteLines={4} />);
+    await act(async () => {});
+    const text = screen.getByText('Why it matters.');
+    expect(StyleSheet.flatten(text.props.style).textAlign).toBe('right');
 });

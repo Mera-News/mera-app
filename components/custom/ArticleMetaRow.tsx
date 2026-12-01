@@ -162,24 +162,37 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
                 </Box>
             ) : null;
 
-    // COMPACT rows (no publication in this row; the publisher sits in their
-    // footer): the priority chip first when there is one, then age, flag and
-    // language, grouped on the left with even gaps.
-    if (!showPublicationSlot) {
-        return (
-            <HStack className="items-center" style={{ gap: META_GAP }}>
-                {leadingAccessory ? (
-                    <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-leading">
-                        {leadingAccessory}
-                    </HStack>
-                ) : null}
-                {ageEl}
-                {/* The flag sits immediately left of the language (owner). */}
-                <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
-                    {flagEl}
-                    {languageEl}
-                </HStack>
+    // Both layouts spread over three slots: start (flex 1), the age in the
+    // centre (never trimmed), end (flex 1, pushed to the end edge). Row
+    // direction mirrors itself in right-to-left languages.
+    const slots = (start: React.ReactNode, end: React.ReactNode) => (
+        <HStack className="items-center" style={{ gap: META_GAP }} testID="meta-row">
+            <HStack className="items-center" style={{ flex: 1, minWidth: 0 }} testID="meta-slot-start">
+                {start}
             </HStack>
+            <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-slot-centre">
+                {ageEl}
+            </HStack>
+            <HStack className="items-center" style={{ flex: 1, justifyContent: 'flex-end' }} testID="meta-slot-end">
+                {end}
+            </HStack>
+        </HStack>
+    );
+
+    // COMPACT rows (no publication in this row; the publisher sits in their
+    // footer): the priority chip at the start.
+    if (!showPublicationSlot) {
+        return slots(
+            leadingAccessory ? (
+                <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-leading">
+                    {leadingAccessory}
+                </HStack>
+            ) : null,
+            // The flag sits immediately left of the language (owner).
+            <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
+                {flagEl}
+                {languageEl}
+            </HStack>,
         );
     }
 
@@ -201,11 +214,10 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
             text
         );
 
-    // CARD and DETAIL rows with a publication: everything grouped on the left
-    // with even gaps, the publication trimmed on the right with "…" when the
-    // line is full; age, flag and language are never trimmed.
+    // CARD and DETAIL rows with a publication: the publication at the start,
+    // trimmed with "…" when the line is full; age, flag and language never trim.
     //
-    //   |📰 De Telegraaf   🕒 22h   🇳🇱 Dutch                |
+    //   |📰 De Telegraaf        🕒 22h        🇳🇱 Dutch|
     const flagAndLanguage = (
         <HStack className="items-center" space="xs" style={{ flexShrink: 0 }}>
             {flagEl}
@@ -241,7 +253,7 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
                     className={secondaryColor}
                     numberOfLines={1}
                     ellipsizeMode="tail"
-                    style={{ flexShrink: 1, textAlign: 'left' }}
+                    style={{ flexShrink: 1, }}
                 >
                     {publication}
                 </Text>,
@@ -249,13 +261,7 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
         </HStack>
     );
 
-    return (
-        <HStack className="items-center" style={{ gap: META_GAP }} testID="meta-row">
-            {publicationSlot}
-            {ageEl}
-            {flagAndLanguage}
-        </HStack>
-    );
+    return slots(publicationSlot, flagAndLanguage);
 };
 
 export default ArticleMetaRow;
