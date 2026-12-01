@@ -415,7 +415,6 @@
       "news": {
         "world": "ข่าวเด่นจาก {{place}}",
         "country": "ข่าวเด่นจาก {{country}}",
-        "followEmpty": "ยังไม่มีอะไร. เมร่าจะคอยติดตามเรื่องนี้ให้คุณ.",
         "empty": "เมร่าจะคอยค้นหาต่อไป.",
         "offline": "ข่าวจะปรากฏเมื่อคุณกลับมาออนไลน์.",
         "error": "ไม่สามารถโหลดข่าวได้.",
@@ -426,7 +425,9 @@
         "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
         "aroundWorld": "ทั่วโลก",
         "sample": "ตัวอย่างข่าวเกี่ยวกับ {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "เมร่า will keep watching this story for you.",
+        "watchingNews": "เมร่า will keep watching the news for you."
       },
       "followIntro": {
         "line": "ก่อนอื่น เลือกเรื่องที่อยากติดตามสักเรื่องหนึ่ง ฉันจะคอยรวบรวมทุกบทความเกี่ยวกับเรื่องนั้น ไม่ว่าจะเผยแพร่จากที่ไหน",

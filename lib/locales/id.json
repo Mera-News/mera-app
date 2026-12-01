@@ -415,7 +415,6 @@
       "news": {
         "world": "Berita utama dari {{place}}",
         "country": "Berita utama dari {{country}}",
-        "followEmpty": "Belum ada apa-apa. Mera terus memantau cerita ini untuk Anda.",
         "empty": "Mera akan terus mencari.",
         "offline": "Berita akan muncul saat Anda kembali online.",
         "error": "Tidak dapat memuat berita.",
@@ -426,7 +425,9 @@
         "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
         "aroundWorld": "di seluruh dunia",
         "sample": "Contoh berita untuk {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "Mera will keep watching this story for you.",
+        "watchingNews": "Mera will keep watching the news for you."
       },
       "followIntro": {
         "line": "Pertama, pilih satu cerita untuk diikuti. Saya akan menangkap setiap artikel tentangnya, di mana pun diterbitkan.",

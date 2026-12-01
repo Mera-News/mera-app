@@ -430,7 +430,6 @@
       "news": {
         "world": "Topkoppen uit {{place}}",
         "country": "Topkoppen uit {{country}}",
-        "followEmpty": "Nog niets. Mera houdt dit verhaal voor je in de gaten.",
         "empty": "Mera blijft zoeken.",
         "offline": "Nieuws verschijnt zodra je weer online bent.",
         "error": "Het nieuws kon niet worden geladen.",
@@ -441,7 +440,9 @@
         "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
         "aroundWorld": "over de hele wereld",
         "sample": "Voorbeeldnieuws over {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "Mera will keep watching this story for you.",
+        "watchingNews": "Mera will keep watching the news for you."
       },
       "followIntro": {
         "line": "Kies eerst een verhaal om te volgen. Ik vang elk artikel erover op, waar het ook wordt gepubliceerd.",

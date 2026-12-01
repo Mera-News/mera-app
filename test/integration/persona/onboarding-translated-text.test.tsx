@@ -32,8 +32,8 @@ afterEach(async () => {
 });
 
 const groups: OnboardingNewsGroup[] = [
-    { key: 'fact-1', kind: 'fact', subject: 'I cycle to work', status: 'empty', createdAt: 2, cards: [] },
-    { key: 'follow:s1', storyId: 's1', kind: 'follow', subject: 'Dutch elections', status: 'empty', createdAt: 1, cards: [] },
+    { key: 'fact-1', kind: 'fact', subject: 'I cycle to work', status: 'ready', createdAt: 2, cards: [] },
+    { key: 'follow:s1', storyId: 's1', kind: 'follow', subject: 'Dutch elections', status: 'ready', createdAt: 1, cards: [] },
 ];
 
 it('the fact statement renders through the translator', async () => {

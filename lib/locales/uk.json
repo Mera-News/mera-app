@@ -482,7 +482,6 @@
       "news": {
         "world": "Головні заголовки {{place}}",
         "country": "Головні новини: {{country}}",
-        "followEmpty": "Поки що нічого немає. Мера стежить за цією історією для вас.",
         "empty": "Мера продовжуватиме пошук.",
         "offline": "Новини з'являться, коли ви знову будете онлайн.",
         "error": "Не вдалося завантажити новини.",
@@ -493,7 +492,9 @@
         "readLater": "Ці статті можна прочитати, коли ви відкриєте застосунок.",
         "aroundWorld": "з усього світу",
         "sample": "Приклади новин: {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "Мера will keep watching this story for you.",
+        "watchingNews": "Мера will keep watching the news for you."
       },
       "followIntro": {
         "line": "Спершу оберіть історію, яку хочете відстежувати. Я знайду кожну статтю про неї, де б її не опублікували.",

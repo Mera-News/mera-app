@@ -416,7 +416,6 @@
       "news": {
         "world": "Tiêu đề nổi bật từ {{place}}",
         "country": "Tin nổi bật từ {{country}}",
-        "followEmpty": "Chưa có gì cả. Mera vẫn theo dõi câu chuyện này cho bạn.",
         "empty": "Mera sẽ tiếp tục tìm.",
         "offline": "Tin tức sẽ hiện khi bạn trực tuyến trở lại.",
         "error": "Ứng dụng không thể tải tin tức.",
@@ -427,7 +426,9 @@
         "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
         "aroundWorld": "khắp thế giới",
         "sample": "Vài tin mẫu về {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "Mera will keep watching this story for you.",
+        "watchingNews": "Mera will keep watching the news for you."
       },
       "followIntro": {
         "line": "Trước tiên, hãy chọn một câu chuyện để theo dõi. Tôi sẽ theo dõi mọi bài viết về câu chuyện đó, dù được đăng ở đâu.",

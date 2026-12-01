@@ -432,7 +432,6 @@
       "news": {
         "world": "Ultime notizie {{place}}",
         "country": "Titoli principali da {{country}}",
-        "followEmpty": "Nulla per ora. Mera continua a seguire questa storia per te.",
         "empty": "Mera continuerà a cercare.",
         "offline": "Le notizie compariranno quando torni online.",
         "error": "Non è stato possibile caricare le notizie.",
@@ -443,7 +442,9 @@
         "readLater": "Puoi leggere questi articoli quando sei nell'app.",
         "aroundWorld": "in tutto il mondo",
         "sample": "Alcune notizie di esempio su {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "Mera will keep watching this story for you.",
+        "watchingNews": "Mera will keep watching the news for you."
       },
       "followIntro": {
         "line": "Per prima cosa scegli una storia da seguire. Ti segnalerò ogni articolo su di essa, ovunque venga pubblicato.",

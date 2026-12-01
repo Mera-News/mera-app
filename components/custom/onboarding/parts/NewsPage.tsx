@@ -6,6 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import MeraLogo from '@/components/custom/MeraLogo';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -19,117 +20,185 @@ import { cardKey, CompactNewsCard, FullNewsCard } from './NewsCard';
 import Shimmer from './Shimmer';
 
 interface NewsPageProps {
-    kind: 'world' | 'country' | 'follow' | 'fact';
-    group: OnboardingNewsGroup | undefined;
-    /** A success line at the top of the page. */
-    moment?: string;
-    onRetry: () => void;
-    testID: string;
+  kind: 'world' | 'country' | 'follow' | 'fact';
+  group: OnboardingNewsGroup | undefined;
+  /** A success line at the top of the page. */
+  moment?: string;
+  onRetry: () => void;
+  testID: string;
 }
 
 /** Stands for the subject in the translated sentence; a private-use character no language uses. */
 const MARK = '\uE000';
 
 export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsPageProps) {
-    const { t } = useTranslation();
-    const colors = useColors();
-    const dir = useOnboardingDirection();
-    const language = useAppLanguage();
-    const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
+  const colors = useColors();
+  const dir = useOnboardingDirection();
+  const language = useAppLanguage();
+  const insets = useSafeAreaInsets();
 
-    const faint = [styles.faint, { color: colors.ink3 }, dir.text];
+  const faint = [styles.faint, { color: colors.ink3 }, dir.text];
 
-    const subject =
-        kind === 'world'
-            ? t('onboarding.v2.news.aroundWorld')
-            : kind === 'country'
-              ? group?.subject
-                  ? countryInSentence(group.subject, language)
-                  : ''
-              : (group?.subject ?? '');
-    // The sentence around the subject is translated with a marker where the subject goes and split on
-    // it, so a language that puts the subject first or last still reads right.
-    const sentence =
-        kind === 'world'
-            ? t('onboarding.v2.news.world', { place: MARK })
-            : kind === 'country'
-              ? t('onboarding.v2.news.country', { country: MARK })
-              : t('onboarding.v2.news.sample', { subject: MARK });
-    const [before, after = ''] = sentence.split(MARK);
+  const subject =
+    kind === 'world'
+      ? t('onboarding.v2.news.aroundWorld')
+      : kind === 'country'
+        ? group?.subject
+          ? countryInSentence(group.subject, language)
+          : ''
+        : (group?.subject ?? '');
+  // The sentence around the subject is translated with a marker where the subject goes and split on
+  // it, so a language that puts the subject first or last still reads right.
+  const sentence =
+    kind === 'world'
+      ? t('onboarding.v2.news.world', { place: MARK })
+      : kind === 'country'
+        ? t('onboarding.v2.news.country', { country: MARK })
+        : t('onboarding.v2.news.sample', { subject: MARK });
+  const [before, after = ''] = sentence.split(MARK);
 
-    const timedOut = !!group?.cards.some((c) => c.kind === 'fact' && c.why === 'timedOut');
-    const status = group?.status ?? 'loading';
-    const cards = group?.cards ?? [];
+  const timedOut = !!group?.cards.some((c) => c.kind === 'fact' && c.why === 'timedOut');
+  const status = group?.status ?? 'loading';
+  const cards = group?.cards ?? [];
+  const asked = kind === 'follow' || kind === 'fact';
+  const waiting = asked && status === 'loading' && cards.length === 0;
+  // Came back with nothing: no title over an empty page, one line saying Mera keeps at it (owner).
+  const watching = asked && status === 'empty';
 
-    return (
-        <View style={styles.root} testID={testID}>
-            <View style={styles.header}>
-                {moment ? <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text> : null}
-                {/* The world page comes first; this says why it is here (owner). */}
-                {kind === 'world' ? <Text style={faint}>{t('onboarding.v2.news.worldIntro')}</Text> : null}
-                {kind === 'follow' || kind === 'fact' ? (
-                    // A row of Texts, not one Text: the translated subject can draw a shimmer View while it translates.
-                    <View accessible accessibilityRole="header" style={[styles.headingRow, { flexDirection: dir.row }]}>
-                        {before.trim() ? <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{before.trim()}</Text> : null}
-                        {subject ? (
-                            <Highlight block>
-                                <TranslatableDynamic text={subject} style={{ ...styles.heading, color: colors.ink, ...dir.text }} failedGlyph="decorative" />
-                            </Highlight>
-                        ) : null}
-                        {after.trim() ? <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{after.trim()}</Text> : null}
-                    </View>
-                ) : (
-                    <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink }, dir.text]}>
-                        {before}
-                        {subject ? <Highlight>{subject}</Highlight> : null}
-                        {after}
-                    </Text>
-                )}
-            </View>
-            <ScrollView
-                testID="onboarding-news-scroll"
-                style={styles.flex}
-                contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 110 }]}
-                onScroll={notifyScrollTick}
-                scrollEventThrottle={16}
-                onContentSizeChange={notifyScrollTick}
-            >
-                {/* No gap of our own between cards: the Feed's rows sit on their hairlines. */}
-                {cards.map((card) =>
-                    card.kind === 'fact' ? <FullNewsCard key={cardKey(card)} card={card} /> : <CompactNewsCard key={cardKey(card)} card={card} />,
-                )}
-                {status === 'loading' && cards.length === 0 ? (
-                    <Shimmer label={t('onboarding.v2.news.reading')} bars={['100%', '80%', '60%']} barHeight={14} />
-                ) : status === 'empty' ? (
-                    <Text style={faint}>{t(kind === 'follow' ? 'onboarding.v2.news.followEmpty' : 'onboarding.v2.news.empty')}</Text>
-                ) : status === 'offline' ? (
-                    <Text style={faint}>{t('onboarding.v2.news.offline')}</Text>
-                ) : status === 'error' ? (
-                    <View style={[styles.errorRow, { flexDirection: dir.row }]}>
-                        <Text style={faint}>{t('onboarding.v2.news.error')}</Text>
-                        <Pressable onPress={onRetry} accessibilityRole="button" style={styles.retry} testID="onboarding-news-retry">
-                            <Text style={[styles.retryText, { color: colors.ink }]}>{t('onboarding.v2.news.retry')}</Text>
-                        </Pressable>
-                    </View>
-                ) : null}
-                {timedOut ? <Text style={faint}>{t('onboarding.v2.news.stillReading')}</Text> : null}
-            </ScrollView>
+  return (
+    <View style={styles.root} testID={testID}>
+      <View style={styles.header}>
+        {moment ? (
+          <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text>
+        ) : null}
+        {/* The world page comes first; this says why it is here (owner). */}
+        {kind === 'world' ? <Text style={faint}>{t('onboarding.v2.news.worldIntro')}</Text> : null}
+        {watching ? null : kind === 'follow' || kind === 'fact' ? (
+          // A row of Texts, not one Text: the translated subject can draw a shimmer View while it translates.
+          <View
+            accessible
+            accessibilityRole="header"
+            style={[styles.headingRow, { flexDirection: dir.row }]}
+          >
+            {before.trim() ? (
+              <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{before.trim()}</Text>
+            ) : null}
+            {subject ? (
+              <Highlight block>
+                <TranslatableDynamic
+                  text={subject}
+                  style={{ ...styles.heading, color: colors.ink, ...dir.text }}
+                  failedGlyph="decorative"
+                />
+              </Highlight>
+            ) : null}
+            {after.trim() ? (
+              <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{after.trim()}</Text>
+            ) : null}
+          </View>
+        ) : (
+          <Text
+            accessibilityRole="header"
+            style={[styles.heading, { color: colors.ink }, dir.text]}
+          >
+            {before}
+            {subject ? <Highlight>{subject}</Highlight> : null}
+            {after}
+          </Text>
+        )}
+      </View>
+      {waiting ? (
+        // A story or fact page's news comes from the feed's own reading: the moving mark says it is on its way.
+        <View
+          style={styles.center}
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel={t('onboarding.v2.news.reading')}
+          testID="onboarding-news-loading"
+        >
+          <MeraLogo size={96} animated scrollCards />
         </View>
-    );
+      ) : watching ? (
+        <View style={styles.center}>
+          <Text style={[styles.watching, { color: colors.ink2 }]} testID="onboarding-news-watching">
+            {t(
+              kind === 'follow'
+                ? 'onboarding.v2.news.watchingStory'
+                : 'onboarding.v2.news.watchingNews',
+            )}
+          </Text>
+        </View>
+      ) : (
+        <ScrollView
+          testID="onboarding-news-scroll"
+          style={styles.flex}
+          contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 110 }]}
+          onScroll={notifyScrollTick}
+          scrollEventThrottle={16}
+          onContentSizeChange={notifyScrollTick}
+        >
+          {/* No gap of our own between cards: the Feed's rows sit on their hairlines. */}
+          {cards.map((card) =>
+            card.kind === 'fact' ? (
+              <FullNewsCard key={cardKey(card)} card={card} />
+            ) : (
+              <CompactNewsCard key={cardKey(card)} card={card} />
+            ),
+          )}
+          {status === 'loading' && cards.length === 0 ? (
+            <Shimmer
+              label={t('onboarding.v2.news.reading')}
+              bars={['100%', '80%', '60%']}
+              barHeight={14}
+            />
+          ) : status === 'empty' ? (
+            <Text style={faint}>{t('onboarding.v2.news.empty')}</Text>
+          ) : status === 'offline' ? (
+            <Text style={faint}>{t('onboarding.v2.news.offline')}</Text>
+          ) : status === 'error' ? (
+            <View style={[styles.errorRow, { flexDirection: dir.row }]}>
+              <Text style={faint}>{t('onboarding.v2.news.error')}</Text>
+              <Pressable
+                onPress={onRetry}
+                accessibilityRole="button"
+                style={styles.retry}
+                testID="onboarding-news-retry"
+              >
+                <Text style={[styles.retryText, { color: colors.ink }]}>
+                  {t('onboarding.v2.news.retry')}
+                </Text>
+              </Pressable>
+            </View>
+          ) : null}
+          {timedOut ? <Text style={faint}>{t('onboarding.v2.news.stillReading')}</Text> : null}
+        </ScrollView>
+      )}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-    root: { flex: 1 },
-    flex: { flex: 1 },
-    header: { paddingTop: 16, paddingHorizontal: 24, gap: 6 },
-    moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
-    // The Heading size of the type scale.
-    heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
-    // A space's width between the words around a block subject.
-    headingRow: { flexWrap: 'wrap', alignItems: 'baseline', columnGap: 7 },
-    faint: { fontSize: 14, lineHeight: 20 },
-    list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
-    errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-    retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 },
-    retryText: { fontSize: 14, lineHeight: 20, fontWeight: '600', textDecorationLine: 'underline' },
+  root: { flex: 1 },
+  // Fills the space the list would take, so the mark or line sits in the middle of it.
+  center: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    paddingBottom: 110,
+  },
+  watching: { fontSize: 17, lineHeight: 24, textAlign: 'center' },
+  flex: { flex: 1 },
+  header: { paddingTop: 16, paddingHorizontal: 24, gap: 6 },
+  moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
+  // The Heading size of the type scale.
+  heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
+  // A space's width between the words around a block subject.
+  headingRow: { flexWrap: 'wrap', alignItems: 'baseline', columnGap: 7 },
+  faint: { fontSize: 14, lineHeight: 20 },
+  list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
+  errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 },
+  retryText: { fontSize: 14, lineHeight: 20, fontWeight: '600', textDecorationLine: 'underline' },
 });

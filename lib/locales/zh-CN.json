@@ -415,7 +415,6 @@
       "news": {
         "world": "来自{{place}}的头条新闻",
         "country": "来自{{country}}的头条",
-        "followEmpty": "暂时还没有。梅拉会为你持续关注这则报道。",
         "empty": "梅拉会继续寻找。",
         "offline": "你重新联网后，新闻会出现。",
         "error": "无法加载新闻。",
@@ -426,7 +425,9 @@
         "readLater": "你进入应用后就可以阅读这些文章。",
         "aroundWorld": "世界各地",
         "sample": "{{subject}}的示例新闻",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "梅拉 will keep watching this story for you.",
+        "watchingNews": "梅拉 will keep watching the news for you."
       },
       "followIntro": {
         "line": "先选一个你想关注的报道吧。我会为你收集它的每一篇文章，无论发布在哪家媒体。",

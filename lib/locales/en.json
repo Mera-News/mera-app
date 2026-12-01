@@ -781,7 +781,6 @@
       "news": {
         "world": "A few headlines from {{place}}",
         "country": "A few headlines from {{country}}",
-        "followEmpty": "Nothing yet. Mera keeps watching this story for you.",
         "empty": "Mera will keep looking.",
         "offline": "News will appear when you're back online.",
         "error": "Couldn't load the news.",
@@ -792,7 +791,9 @@
         "readLater": "You can read these once you're in the app.",
         "aroundWorld": "around the world",
         "sample": "Sample news for {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "Mera will keep watching this story for you.",
+        "watchingNews": "Mera will keep watching the news for you."
       },
       "followIntro": {
         "line": "First, pick a story to follow. I'll catch every article on it, wherever it's published.",
@@ -805,7 +806,7 @@
         "secondFact": "Amazing, you added your second fact!"
       },
       "factsIntro": {
-        "line": "Now let's add a fact: Tell me a little about your life, and I'll find the news that affects it.",
+        "line": "To find impactful news that you're not yet looking for, let's add some facts about you.",
         "continue": "Continue"
       },
       "options": {

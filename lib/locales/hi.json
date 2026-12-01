@@ -430,7 +430,6 @@
       "news": {
         "world": "{{place}} की शीर्ष सुर्खियाँ",
         "country": "{{country}} की प्रमुख खबरें",
-        "followEmpty": "अभी कुछ नहीं है। मेरा ध्यान इस स्टोरी पर बना रहेगा।",
         "empty": "मेरी खोज जारी रहेगी।",
         "offline": "जब आप फिर से ऑनलाइन होंगे, तब खबरें दिखेंगी।",
         "error": "खबरें लोड नहीं हो सकीं।",
@@ -441,7 +440,9 @@
         "readLater": "ऐप में आने के बाद आप इन लेखों को पढ़ सकते हैं।",
         "aroundWorld": "दुनिया भर",
         "sample": "{{subject}} के लिए कुछ उदाहरण खबरें",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "मेरा will keep watching this story for you.",
+        "watchingNews": "मेरा will keep watching the news for you."
       },
       "followIntro": {
         "line": "पहले, कोई एक कहानी चुनें जिसे आप फ़ॉलो करना चाहें। मैं उस पर छपने वाला हर लेख ढूंढूंगी, चाहे वह किसी भी समाचार साइट पर छपे।",

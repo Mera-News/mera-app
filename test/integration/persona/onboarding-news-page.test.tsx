@@ -33,6 +33,9 @@ const group = (over: Partial<OnboardingNewsGroup>): OnboardingNewsGroup => ({ ke
 const page = (props: Partial<React.ComponentProps<typeof NewsPage>> & { kind: React.ComponentProps<typeof NewsPage>['kind'] }) =>
     render(<NewsPage group={undefined} onRetry={jest.fn()} testID={`onboarding-news-${props.kind}`} {...props} />);
 
+// The moving mark's shared clock needs the real reanimated; the loading test reads its wrapper.
+jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+
 beforeAll(initI18nEn);
 afterEach(() => jest.restoreAllMocks());
 
@@ -130,10 +133,8 @@ it('fact: the fact heading, the statement, Mera’s note and the still-reading l
 
 it('loading, empty, offline and error states; retry calls onRetry', async () => {
     const onRetry = jest.fn();
-    const view = await page({ kind: 'follow', onRetry });
+    const view = await page({ kind: 'world', onRetry });
     expect(screen.getByLabelText('Mera is reading')).toBeTruthy();
-    await view.rerender(<NewsPage kind="follow" testID="t" onRetry={onRetry} group={group({ kind: 'follow', subject: 'Dutch elections', status: 'empty' })} />);
-    expect(screen.getByText('Nothing yet. Mera keeps watching this story for you.')).toBeTruthy();
     await view.rerender(<NewsPage kind="world" testID="t" onRetry={onRetry} group={group({ status: 'offline' })} />);
     expect(screen.getByText("News will appear when you're back online.")).toBeTruthy();
     await view.rerender(<NewsPage kind="world" testID="t" onRetry={onRetry} group={group({ status: 'error' })} />);
@@ -146,4 +147,27 @@ it('a tap opens nothing and says the article can be read in the app', async () =
     await page({ kind: 'world', group: group({ cards: [headline('w1')] }) });
     await fireEvent.press(screen.getByTestId('onboarding-card-w1'));
     expect(info).toHaveBeenCalledWith("You can read these once you're in the app.");
+});
+
+describe('a story or fact page waiting on its news', () => {
+    it('loading: the moving mark where the list will be, under the success line and title', async () => {
+        await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'loading' }) });
+        expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
+        expect(screen.getAllByRole('header')).toHaveLength(1);
+        const wait = screen.getByTestId('onboarding-news-loading');
+        expect(wait.props.accessibilityLabel).toBe('Mera is reading');
+        expect(screen.queryByTestId('onboarding-news-scroll')).toBeNull();
+    });
+
+    it('loaded with none: no title and no "Nothing yet", one centred line instead', async () => {
+        const view = await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'empty' }) });
+        expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
+        expect(screen.queryAllByRole('header')).toHaveLength(0);
+        expect(screen.queryByText(/Nothing yet/)).toBeNull();
+        const line = screen.getByTestId('onboarding-news-watching');
+        expect(line).toHaveTextContent('Mera will keep watching this story for you.');
+        expect(StyleSheet.flatten(line.props.style)).toMatchObject({ textAlign: 'center' });
+        await view.rerender(<NewsPage kind="fact" testID="t" onRetry={jest.fn()} group={group({ kind: 'fact', subject: 'I cycle to work', status: 'empty' })} />);
+        expect(screen.getByTestId('onboarding-news-watching')).toHaveTextContent('Mera will keep watching the news for you.');
+    });
 });

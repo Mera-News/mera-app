@@ -415,7 +415,6 @@
       "news": {
         "world": "{{place}}の主要ニュース",
         "country": "{{country}}の主要ニュース",
-        "followEmpty": "まだありません。メラがこのストーリーを見守っています。",
         "empty": "メラは引き続き探します。",
         "offline": "オンラインに戻ると、ニュースが表示されます。",
         "error": "ニュースを読み込めませんでした。",
@@ -426,7 +425,9 @@
         "readLater": "これらの記事は、アプリに入ると読めます。",
         "aroundWorld": "世界中",
         "sample": "{{subject}}に関するニュースの例",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "メラ will keep watching this story for you.",
+        "watchingNews": "メラ will keep watching the news for you."
       },
       "followIntro": {
         "line": "まず、フォローしたいストーリーを選んでください。どこで公開された記事でも、そのすべてをメラが集めます。",

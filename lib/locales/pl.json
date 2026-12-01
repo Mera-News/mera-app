@@ -482,7 +482,6 @@
       "news": {
         "world": "Najważniejsze nagłówki {{place}}",
         "country": "Najważniejsze wiadomości: {{country}}",
-        "followEmpty": "Na razie nic. Mera dalej śledzi tę historię za Ciebie.",
         "empty": "Mera dalej szuka.",
         "offline": "Wiadomości pojawią się, gdy wrócisz do sieci.",
         "error": "Nie udało się wczytać wiadomości.",
@@ -493,7 +492,9 @@
         "readLater": "Te artykuły możesz przeczytać, gdy wejdziesz do aplikacji.",
         "aroundWorld": "na całym świecie",
         "sample": "Przykładowe wiadomości: {{subject}}",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "Mera will keep watching this story for you.",
+        "watchingNews": "Mera will keep watching the news for you."
       },
       "followIntro": {
         "line": "Najpierw wybierz historię, którą chcesz śledzić. Będę wyłapywać każdy artykuł o niej, gdziekolwiek zostanie opublikowany.",

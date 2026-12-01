@@ -415,7 +415,6 @@
       "news": {
         "world": "來自{{place}}的頭條新聞",
         "country": "{{country}}的頭條新聞",
-        "followEmpty": "目前還沒有內容。梅拉會為你持續關注這則報導。",
         "empty": "梅拉會繼續尋找。",
         "offline": "你重新連上網路後，新聞就會出現。",
         "error": "無法載入新聞。",
@@ -426,7 +425,9 @@
         "readLater": "你開啟 App 後就能閱讀這些文章。",
         "aroundWorld": "世界各地",
         "sample": "{{subject}}的範例新聞",
-        "worldIntro": "Here's how your news will look."
+        "worldIntro": "Here's how your news will look.",
+        "watchingStory": "梅拉 will keep watching this story for you.",
+        "watchingNews": "梅拉 will keep watching the news for you."
       },
       "followIntro": {
         "line": "先選一則你想追蹤的報導。無論它在哪家媒體發佈，我都會幫你找到每一篇相關文章。",
