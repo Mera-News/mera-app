@@ -1,9 +1,9 @@
-// Step 5, notifications (boards 17, 17b): "Remind me to catch up on my news at" with one hour wheel
-// open and no hour chosen (whole hours only, decision 3). "Add" turns the wheel's hour into a chip,
-// as often as the reader likes, with no permission asked. "Finish" (the floating button) asks the OS once when there is
-// at least one hour, and ANY answer finishes onboarding (decision 13); with none it just finishes. A permission the phone
-// already refused shows Open Settings and lets the reader carry on. Times show in the phone's 12 or
-// 24 hour setting and the language's digits. Mera never guesses times from use.
+// Step 5, notifications (boards 17, 17d): "Remind me to catch up on my news at", time chips ending in a
+// dashed "+ Add", and one hour wheel. The wheel edits the selected chip (with none selected it sets
+// the hour "Add" will add); a link under it removes the selected chip. The wide bottom button asks the OS once
+// for the chips' hours (the wheel's hour when there is no chip) and ANY answer finishes onboarding
+// (decision 13). A permission the phone already refused shows Open Settings, and the button reads Finish.
+// Times show in the phone's 12 or 24 hour setting and the language's digits. Mera never guesses times from use.
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -34,6 +34,7 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
   const toast = useToast();
   const [hours, setHours] = useState<number[]>([]);
   const [wheelHour, setWheelHour] = useState(WHEEL_START);
+  const [selected, setSelected] = useState<number | null>(null);
   const edited = useRef(false);
   const settings = useNotificationSettings({ isOnboarding: true, initialHours: [], toast });
 
@@ -63,23 +64,39 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
     setHours(sorted(next));
   };
 
-  // "Add" turns the wheel's hour into a chip; no permission is asked here.
+  // The wheel edits the selected chip; with none selected it sets the hour "Add" will add.
+  const turn = (h: number) => {
+    setWheelHour(h);
+    if (selected === null || h === selected) return;
+    change([...hours.filter((x) => x !== selected), h]);
+    setSelected(h);
+  };
+
+  // "Add" puts the wheel's hour in the row (once) and selects it; no permission is asked here.
   const add = () => {
     if (!hours.includes(wheelHour)) change([...hours, wheelHour]);
+    setSelected(wheelHour);
   };
 
+  const remove = () => {
+    if (selected === null) return;
+    change(hours.filter((x) => x !== selected));
+    setSelected(null);
+  };
+
+  // With no chip the button still promises to turn them on, so it uses the wheel's hour.
+  const finishHours = hours.length > 0 ? hours : [wheelHour];
   const finish = async () => {
-    // Permission is asked once, on Finish, and only when there are times to remind at. Any OS
-    // answer finishes; the hook has already told the reader if it failed.
-    if (hours.length > 0) await settings.handleEnableNotifications();
-    onFinish(sorted(hours));
+    // Permission is asked once; any OS answer finishes (the hook has already told the reader if it failed).
+    await settings.handleEnableNotifications();
+    onFinish(sorted(finishHours));
   };
 
-  // Finish is the floating button; with the OS already refused there is nothing to ask.
   useContinue({
-    label: t('onboarding.v2.notify.finish'),
+    wide: true,
+    label: settings.osRefused ? t('onboarding.v2.notify.finish') : t('onboarding.v2.notify.turnOn'),
     enabled: !settings.isEnabling,
-    onPress: () => (settings.osRefused ? onFinish(sorted(hours)) : void finish()),
+    onPress: () => (settings.osRefused ? onFinish(sorted(finishHours)) : void finish()),
   });
 
   return (
@@ -89,19 +106,34 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
       </Text>
       <HourChips
         hours={hours}
-        selected={hours.includes(wheelHour) ? wheelHour : null}
+        selected={selected}
         format={format}
-        onSelect={setWheelHour}
-        onRemove={(h) => change(hours.filter((x) => x !== h))}
+        // A tap on the selected chip lets go of it, so the wheel can set the next hour to add.
+        onSelect={(h) => {
+          setSelected(h === selected ? null : h);
+          setWheelHour(h);
+        }}
         onAdd={add}
       />
       <HourWheel
         hour={wheelHour}
-        onChange={setWheelHour}
+        onChange={turn}
         format={format}
         label={t('onboarding.v2.notify.hour')}
         testID="onboarding-hour-wheel"
       />
+      {selected !== null ? (
+        <Pressable
+          onPress={remove}
+          accessibilityRole="button"
+          style={styles.remove}
+          testID="onboarding-hour-remove"
+        >
+          <Text style={[styles.removeText, { color: colors.ink2 }]}>
+            {t('onboarding.v2.notify.remove', { time: format(selected) })}
+          </Text>
+        </Pressable>
+      ) : null}
       {settings.osRefused ? (
         <View style={styles.denied}>
           <Text style={[styles.faint, { color: colors.ink2 }, dir.text]}>
@@ -128,6 +160,8 @@ const styles = StyleSheet.create({
   root: { gap: 20 },
   sentence: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
   denied: { gap: 12 },
+  remove: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 8 },
+  removeText: { fontSize: 17, lineHeight: 26, fontWeight: '600', textDecorationLine: 'underline' },
   faint: { fontSize: 15, lineHeight: 22 },
   button: {
     minHeight: 52,

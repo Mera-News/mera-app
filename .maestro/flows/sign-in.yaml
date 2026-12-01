@@ -63,13 +63,24 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-follow-intro-continue"
-# Follow 1: a vetted hint, then Continue.
+# Follow 1: type a team, pick it as written, wait for its topics, Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-follow-options-hint-1"
+      id: "onboarding-follow-field-input"
     timeout: 30000
 - tapOn:
-    id: "onboarding-follow-options-hint-1"
+    id: "onboarding-follow-field-input"
+- inputText: "Ajax"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-follow-pick-own"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-follow-pick-own"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-topics"
+    timeout: 30000
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"
@@ -97,13 +108,17 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-facts-intro-continue"
-# Fact 1: a vetted hint, then Continue.
+# Fact 1: an idea chip, wait for its topics, Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-fact-options-hint-2"
+      id: "onboarding-fact-idea-cycle"
     timeout: 30000
 - tapOn:
-    id: "onboarding-fact-options-hint-2"
+    id: "onboarding-fact-idea-cycle"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-topics"
+    timeout: 30000
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"
@@ -124,6 +139,13 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-skip"
+# Recap.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-recap-continue"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-recap-continue"
 # I read: skip with no picks.
 - extendedWaitUntil:
     visible:
@@ -131,7 +153,7 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-skip"
-# Notifications: the floating button reads Finish.
+# Notifications: the wide button (Turn on notifications) turns on the wheel's hour.
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"

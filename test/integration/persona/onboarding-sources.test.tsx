@@ -1,7 +1,7 @@
 // "I read" registers the floating Continue: off with no source picked, on after a pick.
 import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { render } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
 
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import SourcesStep from '@/components/custom/onboarding/steps/SourcesStep';
@@ -42,4 +42,10 @@ it('Continue is on after a pick and moves on', async () => {
     expect(action?.enabled).toBe(true);
     action?.onPress();
     expect(onDone).toHaveBeenCalledTimes(1);
+});
+
+it('the sentence reads "Publications I trust" with the blank showing "a publication"', async () => {
+    await open(0);
+    expect(screen.getByText('Publications I trust', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByPlaceholderText('a publication')).toBeTruthy();
 });

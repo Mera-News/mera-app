@@ -57,6 +57,8 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     // Only the line at first (no eyebrow); the terms, links and I agree fade in after 2.5 s.
     expect(screen.getByText("Your profile and your chats stay on your phone. Mera Labs can't see them. Please use the app responsibly.")).toBeTruthy();
     expect(screen.queryByText('DISCLAIMER')).toBeNull();
+    // 28 pt on a 40 pt line: 1.4 times the size keeps every script whole.
+    expect(StyleSheet.flatten(screen.getByText(/^Your profile and your chats/).props.style)).toMatchObject({ fontSize: 28, lineHeight: 40, fontWeight: '600' });
     expect(screen.queryByTestId('consent-accept')).toBeNull();
 
     await fireEvent.press(await showDisclaimerLinks());
@@ -66,6 +68,9 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     });
     expect(posts).toHaveLength(1);
     expect(screen.getByTestId('auth-disclaimer-privacy')).toBeTruthy();
+    // Two separate small lines, the phone's ID first.
+    expect(screen.getByText("This phone's ID is used to keep your account safe.")).toBeTruthy();
+    expect(screen.getByText('By tapping I agree, you accept the Terms of use and Privacy policy.')).toBeTruthy();
     expect(screen.queryByTestId('auth-consent-device-notice')).toBeNull();
     expect(router.replace).toHaveBeenCalledWith('/logged-in');
 });

@@ -89,6 +89,12 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
 
     const block = (
         <>
+            <Text style={[styles.faint, styles.centerText, text, { color: colors.ink3 }]}>
+                {t('auth.firstLaunch.deviceId')}
+            </Text>
+            <Text style={[styles.faint, styles.centerText, text, { color: colors.ink3 }]}>
+                {t('auth.firstLaunch.disclaimerTerms')}
+            </Text>
             <View style={styles.links}>
                 {links.map((l, i) => (
                     <React.Fragment key={l.id}>
@@ -104,9 +110,6 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
                     </React.Fragment>
                 ))}
             </View>
-            <Text style={[styles.faint, styles.centerText, text, { color: colors.ink3 }]}>
-                {t('auth.firstLaunch.disclaimerTerms')}
-            </Text>
 
             {canUsePhone ? (
                 <Pressable
@@ -191,8 +194,8 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
 
 const styles = StyleSheet.create({
     root: { flex: 1, paddingHorizontal: 24 },
-    center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
-    line: { fontSize: 30, lineHeight: 45, fontWeight: '700', textAlign: 'center' },
+    center: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16, paddingHorizontal: 12 },
+    line: { fontSize: 28, lineHeight: 40, fontWeight: '600', textAlign: 'center' },
     bottom: { gap: 12, alignItems: 'center' },
     hidden: { opacity: 0 },
     links: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center' },
