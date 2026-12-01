@@ -262,7 +262,6 @@
     },
     "fold": {
       "label": "值得了解",
-      "held": "您阅读时，梅拉挑选了新的报道。",
       "stillReading": "梅拉仍在阅读。新的报道会出现在这里。",
       "endTitle": "目前就这些了。",
       "endBody": "梅拉会在后台继续阅读。请稍后再来看看。",
@@ -274,7 +273,16 @@
     "statsStories_zero": "暂时还没有为你挑选的报道，",
     "statsStories_other": "为你挑选的 {{formatted}} 条报道，",
     "statsSyncStories_zero": "暂时还没有为你挑选的报道。",
-    "statsSyncStories_other": "目前已为你挑出 {{formatted}} 条报道。"
+    "statsSyncStories_other": "目前已为你挑出 {{formatted}} 条报道。",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "紧急",

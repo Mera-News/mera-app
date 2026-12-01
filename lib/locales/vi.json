@@ -262,7 +262,6 @@
     },
     "fold": {
       "label": "Nên biết",
-      "held": "Mera đã chọn tin mới trong lúc bạn đọc.",
       "stillReading": "Mera vẫn đang đọc. Tin mới sẽ hiện ở đây.",
       "endTitle": "Hiện tại chỉ có vậy thôi.",
       "endBody": "Mera tiếp tục đọc ở chế độ nền. Bạn quay lại sau nhé.",
@@ -274,7 +273,16 @@
     "statsStories_zero": "chưa có câu chuyện nào dành cho bạn,",
     "statsStories_other": "{{formatted}} câu chuyện dành cho bạn,",
     "statsSyncStories_zero": "Chưa có câu chuyện nào dành cho bạn.",
-    "statsSyncStories_other": "{{formatted}} câu chuyện dành cho bạn cho đến lúc này."
+    "statsSyncStories_other": "{{formatted}} câu chuyện dành cho bạn cho đến lúc này.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Khẩn cấp",

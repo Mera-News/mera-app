@@ -280,7 +280,6 @@
     },
     "fold": {
       "label": "Bon à savoir",
-      "held": "Mera a sélectionné de nouveaux articles pendant que vous lisiez.",
       "stillReading": "Mera est toujours en train de lire. Les nouveaux articles apparaîtront ici.",
       "endTitle": "C'est tout pour le moment.",
       "endBody": "Mera continue de lire en arrière-plan. Revenez plus tard.",
@@ -294,7 +293,16 @@
     "statsStories_other": "{{formatted}} histoires retenues pour vous,",
     "statsSyncStories_zero": "Aucune histoire retenue pour vous pour l'instant.",
     "statsSyncStories_one": "Pour l'instant, {{formatted}} histoire est retenue pour vous.",
-    "statsSyncStories_other": "Pour l'instant, {{formatted}} histoires sont retenues pour vous."
+    "statsSyncStories_other": "Pour l'instant, {{formatted}} histoires sont retenues pour vous.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Urgence",

@@ -69,9 +69,10 @@ describe('AllCaughtUpCard Feed variants', () => {
     expect(getByTestId('all-caught-up-refresh')).toBeTruthy();
     expect(queryByText('Are you ready to read more?')).toBeNull();
   });
-  it('end: the held line sits above Refresh', async () => {
-    const { getByTestId } = await render(<AllCaughtUpCard variant="end" held onRefresh={() => {}} />);
-    expect(getByTestId('fold-held-line')).toBeTruthy();
+  it('end: no held line, even when asked the old way (the new-stories pill says it now, owner)', async () => {
+    const props = { held: true } as object;
+    const { getByTestId, queryByTestId } = await render(<AllCaughtUpCard variant="end" {...props} onRefresh={() => {}} />);
+    expect(queryByTestId('fold-held-line')).toBeNull();
     expect(getByTestId('all-caught-up-refresh')).toBeTruthy();
   });
   it('reading: the quiet line only', async () => {

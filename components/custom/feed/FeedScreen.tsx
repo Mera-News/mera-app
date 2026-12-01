@@ -417,14 +417,13 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         <Appear key={fold.terminal} rise={0} style={{ marginTop: 16 }} testID="feed-caught-up-footer">
           <AllCaughtUpCard
             variant={fold.terminal}
-            held={fold.held > 0}
             onRefresh={onRefresh}
             refreshing={refreshing}
             testID={`feed-${fold.terminal}-card`}
           />
         </Appear>
       ) : null,
-    [listData.length, fold.terminal, fold.held, onRefresh, refreshing],
+    [listData.length, fold.terminal, onRefresh, refreshing],
   );
 
 

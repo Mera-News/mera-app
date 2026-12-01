@@ -274,7 +274,6 @@
     },
     "fold": {
       "label": "जानना अच्छा है",
-      "held": "आपके पढ़ते समय मेरा ने नई स्टोरीज़ चुनीं।",
       "stillReading": "मेरा अब भी पढ़ रहा है। नई स्टोरीज़ यहाँ दिखेंगी।",
       "endTitle": "अभी के लिए बस इतना ही है।",
       "endBody": "मेरा बैकग्राउंड में पढ़ता रहता है। बाद में फिर देखें।",
@@ -288,7 +287,16 @@
     "statsStories_other": "{{formatted}} स्टोरीज़ आपके लिए चुनी गईं,",
     "statsSyncStories_zero": "आपके लिए अभी कोई स्टोरी नहीं है।",
     "statsSyncStories_one": "अभी तक आपके लिए {{formatted}} स्टोरी चुनी गई है।",
-    "statsSyncStories_other": "अभी तक आपके लिए {{formatted}} स्टोरीज़ चुनी गई हैं।"
+    "statsSyncStories_other": "अभी तक आपके लिए {{formatted}} स्टोरीज़ चुनी गई हैं।",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "आपातकालीन",

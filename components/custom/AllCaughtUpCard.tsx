@@ -36,8 +36,6 @@ interface AllCaughtUpCardProps {
     readonly variant?: 'label' | 'end' | 'reading';
     /** label: the seen stories' label, drawn over the first seen row below the fold. */
     readonly seen?: boolean;
-    /** end: picks were held back while the reader read; adds the held line above Refresh. */
-    readonly held?: boolean;
 }
 
 const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
@@ -49,7 +47,6 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
     action,
     variant,
     seen = false,
-    held = false,
 }) => {
     const { t } = useTranslation();
     const { surface } = useColors();
@@ -139,14 +136,7 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
                 </Text>
             ) : null}
 
-            {isEnd && held ? (
-                <Box className="items-center mb-4" style={{ gap: 12 }}>
-                    <Text testID="fold-held-line" size="sm" className="text-ink text-center">
-                        {t('feed.fold.held')}
-                    </Text>
-                    {refreshButton}
-                </Box>
-            ) : isEnd && refreshButton ? (
+            {isEnd && refreshButton ? (
                 <Box className="items-center mb-4">{refreshButton}</Box>
             ) : null}
 

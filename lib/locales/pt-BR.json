@@ -276,7 +276,6 @@
     },
     "fold": {
       "label": "Bom saber",
-      "held": "A Mera escolheu novas histórias enquanto você lia.",
       "stillReading": "A Mera ainda está lendo. As novas histórias vão aparecer aqui.",
       "endTitle": "Por enquanto é só isso.",
       "endBody": "A Mera continua lendo em segundo plano. Volte mais tarde.",
@@ -290,7 +289,16 @@
     "statsStories_other": "{{formatted}} histórias para você,",
     "statsSyncStories_zero": "Nenhuma história para você ainda.",
     "statsSyncStories_one": "{{formatted}} história para você até agora.",
-    "statsSyncStories_other": "{{formatted}} histórias para você até agora."
+    "statsSyncStories_other": "{{formatted}} histórias para você até agora.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Emergência",

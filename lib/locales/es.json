@@ -276,7 +276,6 @@
     },
     "fold": {
       "label": "Bueno saberlo",
-      "held": "Mera eligió historias nuevas mientras leías.",
       "stillReading": "Mera sigue leyendo. Las historias nuevas aparecerán aquí.",
       "endTitle": "Eso es todo por ahora.",
       "endBody": "Mera sigue leyendo en segundo plano. Vuelve a consultar más tarde.",
@@ -290,7 +289,16 @@
     "statsStories_other": "{{formatted}} historias elegidas para ti,",
     "statsSyncStories_zero": "Todavía no hay historias para ti.",
     "statsSyncStories_one": "{{formatted}} historia elegida para ti por ahora.",
-    "statsSyncStories_other": "{{formatted}} historias elegidas para ti por ahora."
+    "statsSyncStories_other": "{{formatted}} historias elegidas para ti por ahora.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Emergencia",

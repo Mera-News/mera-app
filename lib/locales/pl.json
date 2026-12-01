@@ -310,7 +310,6 @@
     },
     "fold": {
       "label": "Warto wiedzieć",
-      "held": "Mera wybrała nowe historie podczas czytania.",
       "stillReading": "Mera wciąż czyta. Nowe historie pojawią się tutaj.",
       "endTitle": "To wszystko na teraz.",
       "endBody": "Mera czyta dalej w tle. Wróć później.",
@@ -340,7 +339,16 @@
     "statsSyncStories_one": "{{formatted}} historia jest na razie dla Ciebie.",
     "statsSyncStories_few": "{{formatted}} historie są na razie dla Ciebie.",
     "statsSyncStories_many": "{{formatted}} historii jest na razie dla Ciebie.",
-    "statsSyncStories_other": "{{formatted}} historie są na razie dla Ciebie."
+    "statsSyncStories_other": "{{formatted}} historie są na razie dla Ciebie.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Pilne",

@@ -31,6 +31,6 @@ it('a variant change remounts the card instead of restyling it', async () => {
 it('the same variant keeps its instance', async () => {
   mounts.n = 0;
   const view = await render(<AllCaughtUpCard variant="end" />);
-  await view.rerender(<AllCaughtUpCard variant="end" held />);
+  await view.rerender(<AllCaughtUpCard variant="end" refreshing />);
   expect(mounts.n).toBe(1);
 });

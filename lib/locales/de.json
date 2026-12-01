@@ -274,7 +274,6 @@
     },
     "fold": {
       "label": "Gut zu wissen",
-      "held": "Mera hat neue Geschichten ausgewählt, während du gelesen hast.",
       "stillReading": "Mera liest noch. Neue Geschichten erscheinen hier.",
       "endTitle": "Das war's fürs Erste.",
       "endBody": "Mera liest im Hintergrund weiter. Schau später noch einmal vorbei.",
@@ -288,7 +287,16 @@
     "statsStories_other": "{{formatted}} Geschichten für dich,",
     "statsSyncStories_zero": "Noch keine Geschichten für dich.",
     "statsSyncStories_one": "{{formatted}} Geschichte ist bisher für dich ausgewählt.",
-    "statsSyncStories_other": "{{formatted}} Geschichten sind bisher für dich ausgewählt."
+    "statsSyncStories_other": "{{formatted}} Geschichten sind bisher für dich ausgewählt.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Notfall",

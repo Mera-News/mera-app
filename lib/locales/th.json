@@ -262,7 +262,6 @@
     },
     "fold": {
       "label": "น่ารู้",
-      "held": "เมร่าเลือกเรื่องใหม่ขึ้นมาระหว่างที่คุณกำลังอ่าน.",
       "stillReading": "เมร่ากำลังอ่านอยู่. เรื่องใหม่จะปรากฏที่นี่.",
       "endTitle": "ตอนนี้มีเท่านี้ก่อน.",
       "endBody": "เมร่ายังอ่านต่อในเบื้องหลัง. ลองกลับมาดูใหม่ภายหลัง.",
@@ -274,7 +273,16 @@
     "statsStories_zero": "ยังไม่มีเรื่องในฟีดที่คัดมาให้คุณ,",
     "statsStories_other": "{{formatted}} เรื่องในฟีดที่คัดมาให้คุณ,",
     "statsSyncStories_zero": "ยังไม่มีเรื่องในฟีดที่คัดมาให้คุณ",
-    "statsSyncStories_other": "{{formatted}} เรื่องในฟีดที่คัดมาให้คุณจนถึงตอนนี้"
+    "statsSyncStories_other": "{{formatted}} เรื่องในฟีดที่คัดมาให้คุณจนถึงตอนนี้",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "เหตุฉุกเฉิน",

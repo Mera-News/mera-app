@@ -310,7 +310,6 @@
     },
     "fold": {
       "label": "Полезно знать",
-      "held": "Мера подобрала новые истории, пока вы читали.",
       "stillReading": "Мера ещё читает. Новые истории появятся здесь.",
       "endTitle": "На сегодня всё.",
       "endBody": "Мера продолжает читать в фоне. Загляните позже.",
@@ -340,7 +339,16 @@
     "statsSyncStories_one": "Для вас пока отобрана {{formatted}} история.",
     "statsSyncStories_few": "Для вас пока отобраны {{formatted}} истории.",
     "statsSyncStories_many": "Для вас пока отобраны {{formatted}} историй.",
-    "statsSyncStories_other": "Для вас пока отобраны {{formatted}} истории."
+    "statsSyncStories_other": "Для вас пока отобраны {{formatted}} истории.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Экстренное",

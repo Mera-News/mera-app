@@ -274,7 +274,6 @@
     },
     "fold": {
       "label": "Goed om te weten",
-      "held": "Mera koos nieuwe verhalen terwijl je aan het lezen was.",
       "stillReading": "Mera leest nog steeds. Nieuwe verhalen verschijnen hier.",
       "endTitle": "Dat is alles voor nu.",
       "endBody": "Mera blijft op de achtergrond lezen. Kom later nog eens kijken.",
@@ -288,7 +287,16 @@
     "statsStories_other": "{{formatted}} verhalen voor je,",
     "statsSyncStories_zero": "Nog geen verhalen voor je.",
     "statsSyncStories_one": "{{formatted}} verhaal is tot nu toe voor je gevonden.",
-    "statsSyncStories_other": "{{formatted}} verhalen zijn tot nu toe voor je gevonden."
+    "statsSyncStories_other": "{{formatted}} verhalen zijn tot nu toe voor je gevonden.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Noodgeval",

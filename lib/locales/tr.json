@@ -274,7 +274,6 @@
     },
     "fold": {
       "label": "Bilmekte fayda var",
-      "held": "Sen okurken Mera yeni haberler seçti.",
       "stillReading": "Mera hâlâ okuyor. Yeni haberler burada görünecek.",
       "endTitle": "Şimdilik hepsi bu.",
       "endBody": "Mera arka planda okumaya devam ediyor. Daha sonra tekrar bak.",
@@ -288,7 +287,16 @@
     "statsStories_other": "senin için {{formatted}} haber",
     "statsSyncStories_zero": "Şimdilik senin için haber yok.",
     "statsSyncStories_one": "Şimdiye kadar senin için {{formatted}} haber var.",
-    "statsSyncStories_other": "Şimdiye kadar senin için {{formatted}} haber var."
+    "statsSyncStories_other": "Şimdiye kadar senin için {{formatted}} haber var.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Acil",

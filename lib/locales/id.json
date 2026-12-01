@@ -262,7 +262,6 @@
     },
     "fold": {
       "label": "Baik untuk diketahui",
-      "held": "Mera memilih cerita baru selagi Anda membaca.",
       "stillReading": "Mera masih membaca. Cerita baru akan muncul di sini.",
       "endTitle": "Itu saja untuk sekarang.",
       "endBody": "Mera terus membaca di latar belakang. Periksa lagi nanti.",
@@ -274,7 +273,16 @@
     "statsStories_zero": "belum ada cerita untuk Anda,",
     "statsStories_other": "{{formatted}} cerita untuk Anda,",
     "statsSyncStories_zero": "Belum ada cerita untuk Anda.",
-    "statsSyncStories_other": "{{formatted}} cerita untuk Anda sejauh ini."
+    "statsSyncStories_other": "{{formatted}} cerita untuk Anda sejauh ini.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "Darurat",

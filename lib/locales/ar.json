@@ -345,7 +345,6 @@
     },
     "fold": {
       "label": "من الجيد معرفته",
-      "held": "اختارت ميرا قصصًا جديدة أثناء قراءتك.",
       "stillReading": "ما زالت ميرا تقرأ. ستظهر القصص الجديدة هنا.",
       "endTitle": "هذا كل شيء في الوقت الحالي.",
       "endBody": "تواصل ميرا القراءة في الخلفية. عُد لاحقًا.",
@@ -365,7 +364,16 @@
     "statsSyncStories_two": "{{formatted}} قصتان مختارتان لك حتى الآن.",
     "statsSyncStories_few": "{{formatted}} قصص مختارة لك حتى الآن.",
     "statsSyncStories_many": "{{formatted}} قصة مختارة لك حتى الآن.",
-    "statsSyncStories_other": "{{formatted}} قصة مختارة لك حتى الآن."
+    "statsSyncStories_other": "{{formatted}} قصة مختارة لك حتى الآن.",
+    "newStoriesPill_one": "{{count}} new story",
+    "newStoriesPill_other": "{{count}} new stories",
+    "newStoriesPillA11y_one": "Show {{count}} new story",
+    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "bar": {
+      "stories_zero": "No stories for you yet",
+      "stories_one": "{{formatted}} story for you",
+      "stories_other": "{{formatted}} stories for you"
+    }
   },
   "relevance": {
     "emergency": "طارئ",
