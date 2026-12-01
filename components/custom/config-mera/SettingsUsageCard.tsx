@@ -10,7 +10,7 @@ import { resolvePlanDisplay } from '@/lib/algorithms/plan-display';
 import { router, useFocusEffect } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import ReadingMeter, { useReadingFetch } from './ReadingMeter';
 
 /**
@@ -87,8 +87,6 @@ const SettingsUsageCard: React.FC = () => {
             style={{
                 gap: 10,
                 padding: 16,
-                borderBottomWidth: StyleSheet.hairlineWidth,
-                borderBottomColor: colors.line,
             }}
         >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>

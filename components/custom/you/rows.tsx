@@ -1,5 +1,5 @@
 // The flat list look shared by the You pages and Settings: a group of rows
-// with a hairline under each (title, optional sub-line, trailing value, badge or
+// with no line between them (title, optional sub-line, trailing value, badge or
 // chevron), a small intro line under a page title, and a section label.
 import BetaBadge from '@/components/custom/BetaBadge';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
@@ -24,13 +24,12 @@ export const ForwardChevron: React.FC<{ readonly color?: string; readonly size?:
     );
 };
 
-/** Rows on the page ground, a hairline under each. */
+/** Rows on the page ground. No lines between them (owner): spacing alone separates rows and groups. */
 export const Group: React.FC<{
     readonly children: React.ReactNode;
     readonly testID?: string;
     readonly style?: StyleProp<ViewStyle>;
 }> = ({ children, testID, style }) => {
-    const colors = useColors();
     const rows = React.Children.toArray(children).filter(Boolean);
     return (
         <View
@@ -38,12 +37,7 @@ export const Group: React.FC<{
             style={style}
         >
             {rows.map((row, i) => (
-                <View
-                    key={i}
-                    style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line }}
-                >
-                    {row}
-                </View>
+                <View key={i}>{row}</View>
             ))}
         </View>
     );
