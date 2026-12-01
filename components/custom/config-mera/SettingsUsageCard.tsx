@@ -84,9 +84,12 @@ const SettingsUsageCard: React.FC = () => {
     return (
         <View
             testID="settings-plan-card"
+            // A rounded surface card, as on Profile (owner); no lines.
             style={{
                 gap: 10,
                 padding: 16,
+                borderRadius: 16,
+                backgroundColor: colors.surface,
             }}
         >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
