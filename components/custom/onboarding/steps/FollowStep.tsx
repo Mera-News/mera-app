@@ -29,7 +29,7 @@ import {
 } from '../flow/deps';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
-import PickList, { type PickRowItem } from '../parts/PickList';
+import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
 
 type Choice = { label: string; search: string };
 
@@ -62,7 +62,13 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
     () => (country && matching ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
     [country, matching, text, pickedKey],
   );
-  const completions = useOnboardingSuggest(completeFollow, completeInput, { minChars: 2 });
+  // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
+  // cancels the one in flight, so only the latest answer shows.
+  const [now, setNow] = useState<string | null>(null);
+  const completions = useOnboardingSuggest(completeFollow, completeInput, {
+    minChars: MATCH_MIN_CHARS,
+    debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
+  });
 
   const pick = (choice: Choice) => {
     Keyboard.dismiss();
@@ -123,7 +129,10 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
         }}
         fieldLabel={t('onboarding.v2.follow.field')}
         returnKeyType="done"
-        onSubmitEditing={Keyboard.dismiss}
+        onSubmitEditing={() => {
+          setNow(text);
+          Keyboard.dismiss();
+        }}
         testID="onboarding-follow-field"
       />
       {/* What people follow, cycling, so a reader sees what kinds of things they can follow (owner). */}

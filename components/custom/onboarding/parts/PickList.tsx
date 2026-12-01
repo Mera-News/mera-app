@@ -11,6 +11,10 @@ import { useColors } from '@/lib/theme/tokens';
 import { useOnboardingDirection } from '../flow/direction';
 import Shimmer from './Shimmer';
 
+/** When the follow and fact pages ask Mera for matches: this long after the last key, from this many characters. */
+export const MATCH_PAUSE_MS = 500;
+export const MATCH_MIN_CHARS = 3;
+
 export interface PickRowItem {
     key: string;
     label: string;

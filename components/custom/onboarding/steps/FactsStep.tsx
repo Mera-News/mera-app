@@ -32,7 +32,7 @@ import {
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
-import PickList, { type PickRowItem } from '../parts/PickList';
+import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../parts/PickList';
 
 /** What a tap puts in the blank, and what Continue saves. */
 type Choice = { statement: string; skillId?: string; display: string };
@@ -76,7 +76,13 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     () => (matching && modelCountry && reach !== 'none' ? { typed: text, country: modelCountry } : null),
     [matching, modelCountry, reach, text],
   );
-  const versions = useOnboardingSuggest(cleanFact, cleanInput, { minChars: 2 });
+  // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
+  // cancels the one in flight, so only the latest answer shows.
+  const [now, setNow] = useState<string | null>(null);
+  const versions = useOnboardingSuggest(cleanFact, cleanInput, {
+    minChars: MATCH_MIN_CHARS,
+    debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
+  });
 
   const pick = (next: Choice) => {
     Keyboard.dismiss();
@@ -155,7 +161,10 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
           }}
           fieldLabel={t('onboarding.v2.facts.field')}
           returnKeyType="done"
-          onSubmitEditing={Keyboard.dismiss}
+          onSubmitEditing={() => {
+            setNow(text);
+            Keyboard.dismiss();
+          }}
           testID="onboarding-fact"
         />
       )}

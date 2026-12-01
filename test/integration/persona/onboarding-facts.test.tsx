@@ -91,6 +91,17 @@ describe('the matches', () => {
         expect(screen.getByText('fiets naar werk (as I wrote it)')).toBeTruthy();
     });
 
+    it('asks from 3 characters only, and Return asks at once instead of after the pause', async () => {
+        await open();
+        await fireEvent.changeText(input(), 'ab');
+        await act(async () => new Promise((resolve) => setTimeout(resolve, 700)));
+        expect(mockClean).not.toHaveBeenCalled();
+        await fireEvent.changeText(input(), 'abc');
+        await fireEvent(input(), 'submitEditing');
+        await act(async () => new Promise((resolve) => setTimeout(resolve, 50)));
+        expect(mockClean).toHaveBeenCalledTimes(1);
+    });
+
     it('a tap fills the blank and turns Continue on without saving; Continue saves and moves on', async () => {
         mockClean.mockResolvedValue([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]);
         await open();
