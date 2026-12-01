@@ -29,16 +29,18 @@ import { setStatusCardExpanded, statsCardShown, useFeedStatusCard } from './feed
 import MeraLogo from '@/components/custom/MeraLogo';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { ShimmerText } from '@/components/ui/shimmer';
 import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import FeedStatsSentence from './FeedStatsSentence';
 import FeedStatusDetails, { AnalysingProgress, FeedStatusActions, ReadHoldFooter } from './FeedStatusDetails';
-import { markSizeFor, markTone, type MarkTone } from './card-state';
+import { markTone, type MarkTone } from './card-state';
 import { useFeedIssue, useStatsCardLead } from './use-stats-card-lead';
-import CardRow, { CARD_RADIUS, CARD_ROW_PAD, CARD_TEXT_END, CARD_TEXT_START } from '@/components/custom/feed/CardRow';
+import { useStoryCounts } from './use-story-counts';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { formatCount } from '@/lib/algorithms/format-count';
 import { OutageHelp, OutageHelpModal } from './OutageHelp';
 import ReadHoldUpgradeButton, { useUpgradeFrom } from './ReadHoldUpgradeButton';
 
@@ -65,6 +67,9 @@ function StatusLine({ label, syncing }: { label: string; syncing: boolean }) {
     );
 }
 
+const MARK_SIZE = 16;
+const MARK_GAP = 8;
+const BAR_PAD = 16;
 const TABULAR = { fontVariant: ['tabular-nums' as const] };
 
 /** Expanding and collapsing the details. */
@@ -154,30 +159,27 @@ export function useStatsCardItem(empty: boolean, hasRows: boolean): React.ReactE
 
 export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID = 'dashboard-stats-card' }) => {
     const { t } = useTranslation();
+    const { storyCount } = useStoryCounts();
+    const appLanguage = useAppLanguage();
     const { mode, outageLanes, articleCount, state, zeroText, stateLabel, processing, gap, upsell } = useStatsCardLead();
     // Level 1 owns the hold's upgrade (owner): the gap bar and the one button.
     const upgradeFrom = useUpgradeFrom();
     const expanded = useFeedStatusCard((s) => s.expanded);
 
     const colors = useColors();
-    // The sentence block's height sizes the mark (markSizeFor).
-    const [textHeight, setTextHeight] = useState(0);
-    const onTextLayout = useCallback((e: LayoutChangeEvent) => {
-        const h = Math.round(e.nativeEvent.layout.height);
-        setTextHeight((prev) => (prev === h ? prev : h));
-    }, []);
-
     const [helpOpen, setHelpOpen] = useState(false);
     const openHelp = useCallback(() => setHelpOpen(true), []);
     const closeHelp = useCallback(() => setHelpOpen(false), []);
     const toggle = useCallback(() => setStatusCardExpanded(!useFeedStatusCard.getState().expanded), []);
 
-    // With counts to show, the card LEADS with the sentence, collapsed and
-    // expanded (the details' Stage row already says the state). At zero the
-    // sentence says nothing, so then the status line leads.
-    const countsTop = articleCount > 0;
+    // The bar's line: a state's own sentence, else how many stories the Feed
+    // lists. With no counts yet, the status label ("being analysed") stays.
+    const barStories = !zeroText && (articleCount > 0 || storyCount > 0);
+    const line = zeroText ?? (barStories ? t('feed.bar.stories', { count: storyCount, formatted: formatCount(storyCount, appLanguage) }) : stateLabel);
+    // The counts sentence is the first thing under the chevron.
     const details = (
         <ExpandingDetails open={expanded}>
+            <FeedStatsSentence syncing={processing} className="text-ink-3" testID="feed-status-counts" />
             <FeedStatusDetails mode={mode} />
             {processing && state !== 'outage' ? <AnalysingProgress /> : null}
             <FeedStatusActions mode={mode} />
@@ -187,79 +189,57 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
     );
 
     return (
-        <View className="mb-2" testID={`${testID}-anchor`}>
-            {/* The shortcut cards' geometry (CardRow; owner: the cards look
-                identical): their radius, their 1pt edge and the same row, so
-                text, icon centre and chevron line up with the shortcuts. */}
-            <View
-                testID={testID}
-                style={{ borderRadius: CARD_RADIUS, overflow: 'hidden', borderWidth: 1, borderColor: colors.line, backgroundColor: colors.surface }}
-            >
-                    <>
-                        {/* A hidden visual (CardRow) under a CHILDLESS labelled
-                            button: a glyph inside a button surfaces on iOS as
-                            its own StaticText (captured class, ux2). */}
-                        <View style={styles.leadRow}>
-                            <View style={styles.leadMain}>
-                                <CardRow
-                                    icon={<StatusMark working={processing} size={markSizeFor(textHeight)} tone={markTone(state)} />}
-                                    chevron={
-                                        <MaterialIcons
-                                            name={expanded ? 'expand-less' : 'expand-more'}
-                                            size={22}
-                                            color={colors.ink}
-                                        />
-                                    }
-                                    onTextLayout={onTextLayout}
-                                >
-                                        {zeroText ? (
-                                            <Text
-                                                size="sm"
-                                                className="text-ink font-medium"
-                                                style={TABULAR}
-                                                testID="feed-status-lead"
-                                            >
-                                                {zeroText}
-                                            </Text>
-                                        ) : countsTop ? (
-                                            <FeedStatsSentence syncing={processing} className="text-ink font-medium" testID="feed-status-lead" />
-                                        ) : (
-                                            <StatusLine label={stateLabel} syncing={processing} />
-                                        )}
-                                </CardRow>
-                            <Pressable
-                                onPress={toggle}
-                                accessibilityRole="button"
-                                accessibilityState={{ expanded }}
-                                accessibilityLabel={`${zeroText ?? stateLabel}. ${t(
-                                    expanded ? 'feedStatus.collapseA11y' : 'feedStatus.expandA11y',
-                                )}`}
-                                testID={`${testID}-toggle`}
-                                style={StyleSheet.absoluteFill}
-                            />
-                            </View>
-                            <View style={styles.chip}>
-                                <FeedViewChip />
-                            </View>
-                        </View>
-                        {state === 'outage' ? (
-                            <View style={styles.holdBlock}>
-                                <OutageHelp lanes={outageLanes} onHelp={openHelp} />
-                            </View>
-                        ) : null}
-                        {state !== 'outage' && (gap || upgradeFrom) ? (
-                            <View style={styles.holdBlock} testID="feed-status-hold-block">
-                                {gap && zeroText ? <GapBar read={gap.read} waiting={gap.waiting} label={zeroText} /> : null}
-                                {upsell ? (
-                                    <Text size="sm" className="text-ink" style={TABULAR} testID="feed-status-upsell">
-                                        {upsell}
+        <View testID={`${testID}-anchor`}>
+            {/* A slim bar, no box: a hairline under it, nothing else. */}
+            <View testID={testID} style={[styles.bar, { borderBottomColor: colors.line }]}>
+                {/* A hidden visual under a CHILDLESS labelled button: a glyph
+                    inside a button surfaces on iOS as its own StaticText
+                    (captured class, ux2). */}
+                <View style={styles.leadRow}>
+                    <View style={styles.leadMain}>
+                        <View style={styles.row} pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                            <StatusMark working={processing} size={MARK_SIZE} tone={markTone(state)} />
+                            <View style={styles.texts}>
+                                {zeroText || barStories ? (
+                                    <Text size="sm" className="text-ink font-medium" style={TABULAR} numberOfLines={1} testID="feed-status-lead">
+                                        {line}
                                     </Text>
-                                ) : null}
-                                <ReadHoldUpgradeButton testID="feed-status-upgrade" />
+                                ) : (
+                                    <StatusLine label={stateLabel} syncing={processing} />
+                                )}
                             </View>
+                            <MaterialIcons name={expanded ? 'expand-less' : 'expand-more'} size={22} color={colors.ink} />
+                        </View>
+                        <Pressable
+                            onPress={toggle}
+                            accessibilityRole="button"
+                            accessibilityState={{ expanded }}
+                            accessibilityLabel={`${line}. ${t(expanded ? 'feedStatus.collapseA11y' : 'feedStatus.expandA11y')}`}
+                            testID={`${testID}-toggle`}
+                            style={StyleSheet.absoluteFill}
+                        />
+                    </View>
+                    <View style={styles.chip}>
+                        <FeedViewChip />
+                    </View>
+                </View>
+                {state === 'outage' ? (
+                    <View style={styles.holdBlock}>
+                        <OutageHelp lanes={outageLanes} onHelp={openHelp} />
+                    </View>
+                ) : null}
+                {state !== 'outage' && (gap || upgradeFrom) ? (
+                    <View style={styles.holdBlock} testID="feed-status-hold-block">
+                        {gap && zeroText ? <GapBar read={gap.read} waiting={gap.waiting} label={zeroText} /> : null}
+                        {upsell ? (
+                            <Text size="sm" className="text-ink" style={TABULAR} testID="feed-status-upsell">
+                                {upsell}
+                            </Text>
                         ) : null}
-                        {details}
-                    </>
+                        <ReadHoldUpgradeButton testID="feed-status-upgrade" />
+                    </View>
+                ) : null}
+                {details}
             </View>
             {state === 'outage' ? <OutageHelpModal open={helpOpen} onClose={closeHelp} /> : null}
         </View>
@@ -270,12 +250,15 @@ const styles = StyleSheet.create({
     // fontSize with its own lineHeight (the ui Text clipping trap).
     line: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
     detailsClip: { overflow: 'hidden' },
-    // The lead row, then the View chip at its right end (collapsed or open).
-    leadRow: { flexDirection: 'row', alignItems: 'center' },
-    leadMain: { flex: 1, minWidth: 0 },
-    chip: { paddingRight: CARD_ROW_PAD },
-    // Under the lead row, on its text column; the row above brings the gap.
-    holdBlock: { paddingLeft: CARD_TEXT_START, paddingRight: CARD_TEXT_END, paddingBottom: CARD_ROW_PAD, gap: 12 },
+    // The slim bar (owner): no fill, border or radius; a hairline under it.
+    bar: { borderBottomWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+    leadRow: { flexDirection: 'row', alignItems: 'center', minHeight: 44 },
+    leadMain: { flex: 1, minWidth: 0, justifyContent: 'center' },
+    row: { flexDirection: 'row', alignItems: 'center', gap: MARK_GAP, paddingLeft: BAR_PAD, minHeight: 44 },
+    texts: { flex: 1, minWidth: 0 },
+    chip: { paddingHorizontal: 8 },
+    // Under the bar, on its text column.
+    holdBlock: { paddingLeft: BAR_PAD + MARK_SIZE + MARK_GAP, paddingRight: BAR_PAD, paddingBottom: 12, gap: 12 },
     gapBar: { flexDirection: 'row', height: 4, borderRadius: 2, overflow: 'hidden' },
     // The details keep the card's padding: the row's 12pt at the sides and
     // below (the row above brings its own).
@@ -284,8 +267,8 @@ const styles = StyleSheet.create({
         top: 0,
         left: 0,
         right: 0,
-        paddingHorizontal: CARD_ROW_PAD,
-        paddingBottom: CARD_ROW_PAD,
+        paddingHorizontal: BAR_PAD,
+        paddingBottom: 12,
     },
 });
 

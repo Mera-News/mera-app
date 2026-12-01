@@ -1,0 +1,94 @@
+// The Feed bar (owner): a slim bar over the list, no box. Collapsed it says how many stories; the
+// counts sentence is one tap down. Faked at the edges: reanimated, the logo, the glass, the story count.
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import { DashboardStatsCard } from '@/components/custom/for-you/DashboardStatsCard';
+import { resetStatusCard } from '@/components/custom/for-you/feed-status-card';
+import { addFact } from '@/lib/database/services/fact-service';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
+import { initI18nEn } from '@/test/helpers';
+
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+  const { View } = require('react-native');
+  return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+});
+jest.mock('react-native-reanimated', () => {
+  const { View, Text } = require('react-native');
+  const R = require('react');
+  return {
+    __esModule: true,
+    default: { View, Text },
+    Easing: { bezier: () => () => 0, linear: () => 0, inOut: () => () => 0, out: () => () => 0, in: () => () => 0, ease: () => 0, cubic: () => 0 },
+    Keyframe: class { duration() { return this; } },
+    FadeInDown: {},
+    FadeOutUp: {},
+    useReducedMotion: () => true,
+    useSharedValue: (v: unknown) => R.useRef({ value: v, set(n: unknown) { this.value = n; } }).current,
+    useAnimatedStyle: () => ({}),
+    withTiming: (v: unknown) => v,
+    withRepeat: (v: unknown) => v,
+    cancelAnimation: () => {},
+  };
+});
+jest.mock('@/components/custom/MeraLogo', () => () => null);
+jest.mock('@/components/ui/shimmer', () => {
+  const { Text } = require('react-native');
+  return { ShimmerText: ({ children }: { children: React.ReactNode }) => <Text>{children}</Text> };
+});
+jest.mock('@/lib/mera-protocol-toolkit/core/systemRequirements', () => ({
+  checkRequirements: jest.fn(() => Promise.resolve({ supported: false })),
+}));
+let mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 39, readCount: 0 };
+jest.mock('@/lib/hooks/use-feed-counts', () => ({
+  ...jest.requireActual('@/lib/hooks/use-feed-counts'),
+  useFeedCounts: () => mockCounts,
+}));
+
+jest.mock('@/components/custom/for-you/use-story-counts', () => ({
+  ...jest.requireActual('@/components/custom/for-you/use-story-counts'),
+  useStoryCounts: () => ({ storyCount: 19, storyReadCount: 4 }),
+}));
+
+jest.setTimeout(60_000);
+
+/** The bar's visuals sit under a childless labelled button, hidden from accessibility. */
+const H = { includeHiddenElements: true } as const;
+
+beforeAll(async () => {
+  await initI18nEn();
+  await addFact('I follow racing');
+});
+
+beforeEach(() => {
+  mockCounts = { articleCount: 186350, analysedCount: 57, relevantCount: 39, readCount: 0 };
+  useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
+});
+
+afterEach(() => resetStatusCard());
+
+it('collapsed, the bar says the story count and shows the chip, with no counts sentence', async () => {
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent('19 stories for you');
+  expect(screen.getByTestId('feed-view-chip-slot', H)).toBeTruthy();
+  expect(screen.getByTestId('feed-status-card-toggle')).toHaveProp('accessibilityState', { expanded: false });
+  // The details stay mounted but hidden from accessibility while shut.
+  expect(screen.queryByText(/were published/)).toBeNull();
+});
+
+it('tapping the toggle opens the counts sentence', async () => {
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  await fireEvent.press(screen.getByTestId('feed-status-card-toggle'));
+  expect(screen.getByTestId('feed-status-card-toggle')).toHaveProp('accessibilityState', { expanded: true });
+  expect(screen.getByTestId('feed-status-counts')).toHaveTextContent(/186,350 articles were published/);
+});
+
+it('the bar has no fill, border or radius, only a hairline under it', async () => {
+  await render(<DashboardStatsCard testID="feed-status-card" />);
+  const style = StyleSheet.flatten(screen.getByTestId('feed-status-card', H).props.style);
+  expect(style.backgroundColor).toBeUndefined();
+  expect(style.borderRadius).toBeUndefined();
+  expect(style.borderWidth).toBeUndefined();
+  expect(style.borderBottomWidth).toBe(StyleSheet.hairlineWidth);
+});
