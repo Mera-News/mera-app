@@ -99,6 +99,7 @@ import { ArticleSuggestionCompactCard } from '@/components/custom/cards/ArticleS
 import { resolveFeedRowDisplay } from '@/components/custom/feed/feed-row-display';
 import FeedSkeleton from '@/components/custom/feed/FeedSkeleton';
 import type { FeedEntry } from './feed-entries';
+import NewStoriesPill from './NewStoriesPill';
 import FeedMinimap, { MINIMAP_LIST_INSET } from './FeedMinimap';
 import { useFeedScreen } from './useFeedScreen';
 import type { CardFeedbackHandlers } from './use-feedback-sheet';
@@ -642,6 +643,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         updateCellsBatchingPeriod={50}
         removeClippedSubviews={false}
       />
+      <NewStoriesPill count={refreshing ? 0 : fold.held} onPress={onRefresh} top={headerHeight + 8} />
       {minimapOn ? (
         <FeedMinimap
           rows={minimapRows}
