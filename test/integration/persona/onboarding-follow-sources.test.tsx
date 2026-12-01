@@ -48,10 +48,10 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
 
 const COUNTS = { country: 'NL', follows: 0, facts: 0, sources: 0 };
 const NEWS = { groups: [], anyLoading: false, retry: () => undefined, shownHeadlineTitles: () => ['A headline'] };
-const mount = (Step: typeof FollowStep) =>
+const mount = (Step: typeof FollowStep, news: typeof NEWS = NEWS) =>
     render(
         <GestureHandlerRootView>
-            <Step userId="user-1" counts={COUNTS} news={NEWS} onDone={jest.fn()} />
+            <Step userId="user-1" counts={COUNTS} news={news} onDone={jest.fn()} />
         </GestureHandlerRootView>,
     );
 
@@ -168,6 +168,61 @@ describe('sources step', () => {
                 },
             }),
         );
+    });
+
+    const source = (name: string, lang: string) => ({ __typename: 'PublicationSource', _id: `s-${name}`, publication_name: name, category: 'news', publication_type: null, categories: [], feed_language_code: lang, detected_language_code: lang });
+    const publisher = (id: string, name: string, lang: string) => ({ __typename: 'NewsPublisher', _id: id, name, website_url: null, country_code: 'NLD', subscription_uri: null, publicationSources: [source(name, lang)] });
+    const seen = (name: string, language: string) => ({ kind: 'headline', key: `h:${name}`, article: { _id: name, publicationSource: { publication_name: name }, original_language_code: language } });
+    const newsWith = (...cards: unknown[]) => ({ ...NEWS, groups: [{ key: 'world', kind: 'world', status: 'ready', cards, createdAt: 0 }] }) as unknown as typeof NEWS;
+    const mastheadIds = () => screen.getAllByTestId(/^onboarding-masthead-(?!.*-star)/).map((n) => n.props.testID.replace('onboarding-masthead-', ''));
+
+    it('lists the outlets seen so far in the reader language first, then the country fill without duplicates', async () => {
+        server.use(
+            mockGql('GetNewsPublishers', {
+                newsPublishers: {
+                    __typename: 'NewsPublishersResponse',
+                    newsPublishers: [publisher('p-alpha', 'Alpha Post', 'en'), publisher('p-daily', 'Daily Tribune', 'en'), publisher('p-beta', 'Beta Zeitung', 'de'), publisher('pub-1', 'Der Spiegel', 'en')],
+                    pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 },
+                },
+            }),
+            mockGql('SearchPublishers', (v) => ({
+                searchPublishers: {
+                    __typename: 'PublisherSearchResponse',
+                    publishers: [{ ...hit, _id: `p-${String(v.query).split(' ')[0].toLowerCase()}`, name: String(v.query) }],
+                    pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 5 },
+                },
+            })),
+        );
+        // A German headline from a publisher that is in the fill is not "seen in my language".
+        await mount(SourcesStep, newsWith(seen('Seen Elsewhere', 'en'), seen('Daily Tribune', 'en-GB'), seen('Beta Zeitung', 'de')));
+        await waitFor(() => expect(mastheadIds()).toEqual(['p-seen', 'p-daily', 'p-alpha', 'pub-1']), { timeout: 4000 });
+    });
+
+    it('a tap anywhere on a masthead row stars it, a second tap unstars it', async () => {
+        server.use(
+            mockGql('GetNewsPublishers', {
+                newsPublishers: {
+                    __typename: 'NewsPublishersResponse',
+                    newsPublishers: [publisher('pub-1', 'Der Spiegel', 'en')],
+                    pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 },
+                },
+            }),
+        );
+        await mount(SourcesStep);
+        const row = await screen.findByTestId('onboarding-masthead-pub-1', undefined, { timeout: 4000 });
+        expect(row.props.accessibilityLabel).toBe('Add Der Spiegel to your sources');
+        await act(async () => {
+            await fireEvent.press(row);
+        });
+        await settleWrites();
+        await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('boost'));
+        await waitFor(() => expect(screen.getByTestId('onboarding-masthead-pub-1').props.accessibilityLabel).toBe('Remove Der Spiegel from your sources'));
+        expect(screen.getByTestId('onboarding-masthead-pub-1').props.accessibilityState.selected).toBe(true);
+        await act(async () => {
+            await fireEvent.press(screen.getByTestId('onboarding-masthead-pub-1'));
+        });
+        await settleWrites();
+        await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).not.toBe('boost'));
     });
 
     it('shows no dropdown until the reader types, then a star picks the publication (no chip)', async () => {

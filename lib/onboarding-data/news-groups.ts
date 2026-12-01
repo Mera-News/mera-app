@@ -5,6 +5,7 @@
 // Groups come newest answer first, world last, at most 5 cards each (PLAN decisions 1 and 8).
 import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
+import { bandOf } from '@/lib/news-harness/feed-select/ownership';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 export const GROUP_CARD_CAP = 5;
@@ -148,13 +149,17 @@ function factGroup(
     const mine = rows.filter(
         (s) => !isTerminal(s) && (s.factIds ?? []).includes(fact.id) && now - publishedMs(s) <= FACT_WINDOW_MS,
     );
-    // noted by relevance, then rows still being read or written, newest first; discarded ones that are
-    // already on screen go last and fade out, the rest never appear.
-    const noted = mine.filter(isKept).sort((a, b) => b.relevance - a.relevance);
+    // A sample shows only once scored at Medium or above. Once shown it stays, in first-shown order,
+    // whatever its score does next; new ones queue behind it, best score first. A discarded card that is
+    // on screen goes last and fades out, the rest never appear.
     const discarded = mine.filter(isDiscarded);
-    const pending = mine.filter((s) => !isKept(s) && !isDiscarded(s));
-    const byStatus = (status: string) => pending.filter((s) => (status === 'unscored') === (s.status === 'unscored')).sort(newestFirst);
-    const live = [...noted, ...byStatus('writing'), ...byStatus('unscored')].slice(0, GROUP_CARD_CAP);
+    const shownAt = (s: ForYouSuggestion) => shown[`fact:${s._id}`];
+    const kept = mine.filter((s) => !isDiscarded(s));
+    const stay = kept.filter((s) => shownAt(s) !== undefined).sort((a, b) => shownAt(a)! - shownAt(b)! || b.relevance - a.relevance || newestFirst(a, b));
+    const fresh = kept
+        .filter((s) => shownAt(s) === undefined && s.status !== 'unscored' && !['SUB_GATE', 'LOW'].includes(bandOf(s.relevance)))
+        .sort((a, b) => b.relevance - a.relevance || newestFirst(a, b));
+    const live = [...stay, ...fresh].slice(0, GROUP_CARD_CAP);
     const leaving = discarded.filter((s) => shown[`fact:${s._id}`] !== undefined).sort(newestFirst);
     const toCard = (s: ForYouSuggestion, gone?: true): OnboardingCard => ({
         kind: 'fact',
@@ -168,7 +173,9 @@ function factGroup(
     const status = live.length
         ? 'ready'
         : mine.length
-          ? 'empty'
+          ? kept.some((s) => s.status === 'unscored') && now - fact.createdAt < NOTHING_YET_MAX_MS
+              ? 'loading' // still being scored
+              : 'empty'
           : noRowsStatus(fact.topicsReadyAt, fact.createdAt, syncedFrom, now);
     return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
 }

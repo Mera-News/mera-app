@@ -1,5 +1,5 @@
-// Step 4, sources: "I read ___". Each pick shows as its group in the news area, not as a chip (owner). A dropdown
-// of today's publication search appears only once the reader types (no popularity list per country);
+// Step 4, sources: "I read ___". Each pick shows as its group in the news area, not as a chip (owner). Under the
+// blank the outlets read so far are masthead rows to star; once the reader types, today's publication search replaces them;
 // each row's star picks or unpicks it as a preferred source. The faint "Can't find a publication you
 // read?" line sits under it. Picks go through the shared row writers (fetchPublicationPrefNames, one
 // observer for the list), so a refused write shows its error and the row stays unset. Skip turning
@@ -20,16 +20,19 @@ import { useColors } from '@/lib/theme/tokens';
 import { useCloseOnBack } from '../flow/back';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
+import { useOutlets } from '../flow/use-outlets';
 import BlankSentence from '../parts/BlankSentence';
+import Mastheads from '../parts/Mastheads';
 
 /** The server rejects a shorter query. */
 const MIN_QUERY_LENGTH = 2;
 
-export default function SourcesStep(_props: StepProps) {
+export default function SourcesStep({ counts, news }: StepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
     const prefs = usePublicationRowPrefs();
+    const outlets = useOutlets(counts.country ?? '', news);
     const [typed, setTyped] = useState('');
     const [dismissed, setDismissed] = useState(false);
     const query = useDebouncedValue(typed, 300).trim();
@@ -92,7 +95,9 @@ export default function SourcesStep(_props: StepProps) {
                         />
                     ))}
                 </View>
-            ) : null}
+            ) : (
+                <Mastheads outlets={outlets} rowFor={(o) => prefs.publisherRow({ publisherId: o.id, rawName: o.name, countryCode: o.countryCode })} />
+            )}
             <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.sources.cantFind')}</Text>
             <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} />
         </View>

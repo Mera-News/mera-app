@@ -104,7 +104,7 @@ describe('onboarding news groups', () => {
             )!;
         const why = (g: ReturnType<typeof run>) => g.cards.map((c) => (c.kind === 'fact' ? [c.suggestion._id, c.why, !!c.leaving] : null));
 
-        it('maps status to why state and orders noted, pending, unscored', () => {
+        it('shows only scored rows at Medium or above: unscored and Low ones stay out', () => {
             const unscored = row({ factIds: ['f'], status: 'unscored', relevance: 0, reason: '', ageH: 1 });
             const pending = row({ factIds: ['f'], status: 'reason_pending', reason: '', ageH: 2 });
             const lo = row({ factIds: ['f'], relevance: 0.5, ageH: 3 });
@@ -112,11 +112,27 @@ describe('onboarding news groups', () => {
             const g = run([unscored, pending, lo, hi]);
             expect(why(g)).toEqual([
                 [hi._id, 'done', false],
-                [lo._id, 'done', false],
                 [pending._id, 'writing', false],
-                [unscored._id, 'reading', false],
             ]);
             expect(g.status).toBe('ready');
+        });
+
+        it('keeps first-shown order: a higher score arriving later queues behind, and a shown card stays when its score drops', () => {
+            const a = row({ factIds: ['f'], relevance: 0.7 });
+            const b = row({ factIds: ['f'], relevance: 0.65 });
+            const later = row({ factIds: ['f'], relevance: 0.95 });
+            const shown = { [`fact:${b._id}`]: NOW - 3000, [`fact:${a._id}`]: NOW - 2000 };
+            expect(why(run([a, b, later], shown)).map((c) => c![0])).toEqual([b._id, a._id, later._id]);
+            const dropped = { ...a, relevance: 0.3 };
+            expect(why(run([dropped, b, later], shown)).map((c) => c![0])).toEqual([b._id, a._id, later._id]);
+        });
+
+        it('shows at most 5, the ones already shown first', () => {
+            const rows = [1, 2, 3, 4, 5, 6].map((i) => row({ factIds: ['f'], relevance: 0.6 + i / 100, ageH: i }));
+            const shown = { [`fact:${rows[0]._id}`]: NOW - 1000 };
+            const ids = run(rows, shown).cards.map((c) => (c.kind === 'fact' ? c.suggestion._id : ''));
+            expect(ids).toHaveLength(5);
+            expect(ids[0]).toBe(rows[0]._id);
         });
 
         it('times out 20 s after first shown, not before', () => {
