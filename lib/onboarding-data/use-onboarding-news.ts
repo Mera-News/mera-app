@@ -12,7 +12,6 @@ import { combineLatest } from 'rxjs';
 import type LocationModel from '@/lib/database/models/Location';
 import { observeFacts } from '@/lib/database/services/fact-service';
 import { observeAll as observeLocations } from '@/lib/database/services/location-service';
-import { observeActive as observeActivePrefs } from '@/lib/database/services/publication-preference-service';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
@@ -21,18 +20,18 @@ import { useForYouStore } from '@/lib/stores/for-you-store';
 
 import { useHeadlineGroup } from './news-fetch';
 import { buildOnboardingNewsGroups, nextShownState, type NewsGroupInput, type OnboardingNewsGroup, type ShownState } from './news-groups';
-import { isCountryRow, preferredSourceGroups } from './progress';
+import { isCountryRow } from './progress';
 
 const TICK_MS = 1_000;
 const FEED_SYNC = 'feed-sync';
 
-type Answers = Pick<NewsGroupInput, 'facts' | 'stories' | 'preferredSources'> & {
+type Answers = Pick<NewsGroupInput, 'facts' | 'stories'> & {
     country: { code: string; createdAt: number } | null;
     /** When this read landed. */
     at: number;
 };
 
-const NO_ANSWERS: Answers = { country: null, facts: [], stories: [], preferredSources: [], at: 0 };
+const NO_ANSWERS: Answers = { country: null, facts: [], stories: [], at: 0 };
 const NO_MEMORY: ShownState = { shown: {}, groupKeys: [] };
 
 function countryOf(locations: readonly LocationModel[]): Answers['country'] {
@@ -43,8 +42,8 @@ function countryOf(locations: readonly LocationModel[]): Answers['country'] {
 function useAnswers(): Answers {
     const [answers, setAnswers] = useState<Answers>(NO_ANSWERS);
     useEffect(() => {
-        const sub = combineLatest([observeLocations(), observeFacts(), observeActiveStories(), observeActivePrefs()]).subscribe(
-            ([locations, facts, stories, prefs]) =>
+        const sub = combineLatest([observeLocations(), observeFacts(), observeActiveStories()]).subscribe(
+            ([locations, facts, stories]) =>
                 setAnswers({
                     country: countryOf(locations),
                     facts: facts.map((f) => ({
@@ -59,14 +58,6 @@ function useAnswers(): Answers {
                         topicId: s.topicId,
                         memberIds: s.memberArticleIds ?? [],
                         createdAt: s.createdAt.getTime(),
-                    })),
-                    // One per picked publication; picked when its newest row was written.
-                    preferredSources: preferredSourceGroups(prefs).map((g) => ({
-                        key: g.key,
-                        publisherId: g.publisherId,
-                        names: g.names,
-                        label: g.rows[0].publicationName,
-                        createdAt: Math.max(...g.rows.map((r) => r.createdAt.getTime())),
                     })),
                     at: Date.now(),
                 }),
@@ -129,7 +120,6 @@ export function useOnboardingNews(): {
                 suggestions,
                 facts: answers.facts,
                 stories: answers.stories,
-                preferredSources: answers.preferredSources,
                 now,
                 shown: memory.shown,
                 syncedFrom,

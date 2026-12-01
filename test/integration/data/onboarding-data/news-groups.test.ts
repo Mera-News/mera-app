@@ -1,6 +1,6 @@
-// The onboarding news group builder: ordering, the cap of 5, follow/fact/sources rules.
+// The onboarding news group builder: ordering, the cap of 5, follow/fact rules.
 import type { NewsArticle } from '@/lib/generated/graphql-types';
-import { buildOnboardingNewsGroups, type NewsGroupInput } from '@/lib/onboarding-data/news-groups';
+import { buildOnboardingNewsGroups, pageGroup, type NewsGroupInput } from '@/lib/onboarding-data/news-groups';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 const NOW = Date.parse('2026-11-30T12:00:00Z');
@@ -45,7 +45,6 @@ const base = (over: Partial<NewsGroupInput> = {}): NewsGroupInput => ({
     suggestions: [],
     facts: [],
     stories: [],
-    preferredSources: [],
     syncedFrom: null,
     now: NOW,
     shown: {},
@@ -179,29 +178,33 @@ describe('onboarding news groups', () => {
         });
     });
 
-    it('sources: one group per picked publication, newest pick on top, its topic-matched rows newest first, top 5, starred', () => {
-        const topic = [{ topicId: 't1', text: 'x' }];
-        const mine = [1, 2, 3, 4, 5, 6].map((i) =>
-            row({ ageH: i, publication_name: i % 2 ? '  the  Daily ' : 'Daily Alt', matchedTopics: topic }),
-        );
-        const headlineOnly = row({ publication_name: 'The Daily', matchedTopics: [{ topicId: null, text: 'h' }] });
-        const other = row({ publication_name: 'Other Times', matchedTopics: topic });
-        const daily = { key: 'publisher:p1', publisherId: 'p1', names: ['The Daily', 'Daily Alt'], label: 'The Daily', createdAt: 500 };
-        const times = { key: 'name:other times', publisherId: null, names: ['Other Times'], label: 'Other Times', createdAt: 600 };
+    it('builds no sources group: Sources shows no news', () => {
+        const groups = buildOnboardingNewsGroups(base({ suggestions: [row({ publication_name: 'The Daily', matchedTopics: [{ topicId: 't1', text: 'x' }] })] }));
+        expect(groups.some((g) => (g.kind as string) === 'sources')).toBe(false);
+    });
+
+    it('pageGroup: world and country by kind; follow and fact the nth oldest, undefined when missing', () => {
         const groups = buildOnboardingNewsGroups(
-            base({ suggestions: [...mine, headlineOnly, other], preferredSources: [daily, times] }),
+            base({
+                country: { status: 'ready', articles: [article('c1')], createdAt: 50, subject: 'NL' },
+                stories: [
+                    { id: 's2', label: 'Second', topicId: 't2', memberIds: [], createdAt: 300 },
+                    { id: 's1', label: 'First', topicId: 't1', memberIds: [], createdAt: 100 },
+                ],
+                facts: [
+                    { id: 'f2', statement: 'Cycles', createdAt: 400, topicsReadyAt: null },
+                    { id: 'f1', statement: 'Works in fintech', createdAt: 200, topicsReadyAt: null },
+                ],
+            }),
         );
-        expect(groups.map((g) => g.key)).toEqual(['source:name:other times', 'source:publisher:p1', 'world']);
-        expect(groups[1]).toMatchObject({
-            kind: 'sources',
-            subject: 'The Daily',
-            source: { key: 'publisher:p1', publisherId: 'p1', names: ['The Daily', 'Daily Alt'] },
-        });
-        const cards = groups[1].cards;
-        expect(cards.map((c) => (c.kind === 'row' ? c.suggestion._id : ''))).toEqual(mine.slice(0, 5).map((m) => m._id));
-        expect(cards.every((c) => c.kind === 'row' && c.starred === true)).toBe(true);
-        expect(groups[0].cards.map((c) => (c.kind === 'row' ? c.suggestion._id : ''))).toEqual([other._id]);
-        expect(buildOnboardingNewsGroups(base()).some((g) => g.kind === 'sources')).toBe(false);
+        expect(pageGroup(groups, 'world')?.key).toBe('world');
+        expect(pageGroup(groups, 'country')?.key).toBe('country');
+        expect(pageGroup(groups, 'follow')?.subject).toBe('First');
+        expect(pageGroup(groups, 'follow', 2)?.subject).toBe('Second');
+        expect(pageGroup(groups, 'fact', 1)?.subject).toBe('Works in fintech');
+        expect(pageGroup(groups, 'fact', 2)?.subject).toBe('Cycles');
+        expect(pageGroup(groups.filter((g) => g.kind !== 'fact'), 'fact')).toBeUndefined();
+        expect(pageGroup(groups.filter((g) => g.key !== 'follow:s2'), 'follow', 2)).toBeUndefined();
     });
 
     it('passes the headline page status through and marks an empty ready page empty', () => {

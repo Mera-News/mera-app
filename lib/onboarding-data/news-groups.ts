@@ -3,7 +3,7 @@
 // and re-runs it as they change. Nothing here is stored, so a resume rebuilds the same groups.
 //
 // Groups come newest answer first, world last, at most 5 cards each (PLAN decisions 1 and 8).
-import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
+// Each news page shows one of them, picked by `pageGroup`.
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { bandOf } from '@/lib/news-harness/feed-select/ownership';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
@@ -26,17 +26,11 @@ export type WhyState = 'reading' | 'writing' | 'done' | 'timedOut';
 
 export type OnboardingCard =
     | { kind: 'headline'; key: string; article: NewsArticle }
-    | { kind: 'row'; key: string; suggestion: ForYouSuggestion; starred?: true }
+    | { kind: 'row'; key: string; suggestion: ForYouSuggestion }
     | { kind: 'fact'; key: string; suggestion: ForYouSuggestion; why: WhyState; leaving?: true };
 
-export type OnboardingGroupKind = 'world' | 'country' | 'follow' | 'fact' | 'sources';
+export type OnboardingGroupKind = 'world' | 'country' | 'follow' | 'fact';
 export type OnboardingGroupStatus = 'loading' | 'ready' | 'empty' | 'offline' | 'error';
-
-/** What a picked source's heading needs to unpick it: its preference group and every name it was written under. */
-export type SourceRef = { key: string; publisherId: string | null; names: readonly string[] };
-
-/** A publication picked as preferred, one per publication (`preferredSourceGroups`). */
-export type PreferredSource = SourceRef & { label: string; createdAt: number };
 
 export type OnboardingNewsGroup = {
     key: string;
@@ -44,8 +38,6 @@ export type OnboardingNewsGroup = {
     subject?: string;
     /** Follow groups: the followed story's id. */
     storyId?: string;
-    /** Sources groups: the picked publication. */
-    source?: SourceRef;
     status: OnboardingGroupStatus;
     cards: OnboardingCard[];
     createdAt: number;
@@ -65,8 +57,6 @@ export type NewsGroupInput = {
     facts: readonly { id: string; statement: string; createdAt: number; topicsReadyAt: number | null }[];
     /** Active followed stories; `topicId` null for a legacy story that has only member ids. */
     stories: readonly { id: string; label: string; topicId: string | null; memberIds: readonly string[]; createdAt: number }[];
-    /** The picked publications; each gets its own group. */
-    preferredSources: readonly PreferredSource[];
     now: number;
     shown: ShownLedger;
     /** When the newest feed sync seen to finish had STARTED; null until one finishes. */
@@ -180,38 +170,28 @@ function factGroup(
     return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
 }
 
-/** One group per picked publication: its topic-matched rows (never headline-only ones), newest first, all starred. */
-function sourceGroup(source: PreferredSource, rows: readonly ForYouSuggestion[]): OnboardingNewsGroup {
-    const names = new Set(source.names.map(normalizePrefName).filter(Boolean));
-    const cards = rows
-        .filter((s) => !isTerminal(s) && s.publication_name != null && names.has(normalizePrefName(s.publication_name)))
-        .filter((s) => s.matchedTopics.some((m) => m.topicId != null))
-        .sort(newestFirst)
-        .slice(0, GROUP_CARD_CAP)
-        .map((suggestion): OnboardingCard => ({ kind: 'row', key: `row:${suggestion._id}`, suggestion, starred: true }));
-    return {
-        key: `source:${source.key}`,
-        kind: 'sources',
-        subject: source.label,
-        source: { key: source.key, publisherId: source.publisherId, names: source.names },
-        status: cards.length ? 'ready' : 'empty',
-        cards,
-        createdAt: source.createdAt,
-    };
-}
-
 export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNewsGroup[] {
     const groups: OnboardingNewsGroup[] = [
         ...input.stories.map((s) => followGroup(s, input.suggestions, input.now, input.syncedFrom)),
         ...input.facts.map((f) =>
             factGroup(f, input.suggestions, input.shown[`fact:${f.id}`] ?? {}, input.now, input.syncedFrom),
         ),
-        ...input.preferredSources.map((p) => sourceGroup(p, input.suggestions)),
     ];
     if (input.country) groups.push(headlineGroup('country', input.country, input.country.createdAt, input.country.subject));
     groups.sort((a, b) => b.createdAt - a.createdAt);
     groups.push(headlineGroup('world', input.world, 0));
     return groups;
+}
+
+/** The group a news page shows: world or country by kind; follow or fact the nth oldest (1 or 2). */
+export function pageGroup(
+    groups: readonly OnboardingNewsGroup[],
+    kind: 'world' | 'country' | 'follow' | 'fact',
+    nth: 1 | 2 = 1,
+): OnboardingNewsGroup | undefined {
+    const ofKind = groups.filter((g) => g.kind === kind);
+    if (kind === 'world' || kind === 'country') return ofKind[0];
+    return [...ofKind].sort((a, b) => a.createdAt - b.createdAt)[nth - 1];
 }
 
 /** What the screen remembers between builds: when each fact card was first shown, and which groups it has seen. */

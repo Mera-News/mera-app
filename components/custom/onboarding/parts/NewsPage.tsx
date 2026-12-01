@@ -1,0 +1,114 @@
+// One onboarding news page: ONE answer's group under its heading, in the only scroller on the page.
+// The first card of a world, country or follow page is large and the rest compact; a fact page draws
+// every card full with Mera's note. Cards open nothing during onboarding (NewsCard).
+import React from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useColors } from '@/lib/theme/tokens';
+import { notifyScrollTick } from '@/lib/visibility-tick';
+
+import { countryInSentence } from '../flow/country-name';
+import type { OnboardingNewsGroup } from '../flow/deps';
+import { useOnboardingDirection } from '../flow/direction';
+import { cardKey, CompactNewsCard, FullNewsCard, LargeNewsCard } from './NewsCard';
+import Shimmer from './Shimmer';
+
+interface NewsPageProps {
+    kind: 'world' | 'country' | 'follow' | 'fact';
+    group: OnboardingNewsGroup | undefined;
+    /** A success line at the top of the page. */
+    moment?: string;
+    onRetry: () => void;
+    testID: string;
+}
+
+export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsPageProps) {
+    const { t } = useTranslation();
+    const colors = useColors();
+    const dir = useOnboardingDirection();
+    const language = useAppLanguage();
+    const insets = useSafeAreaInsets();
+
+    const headingStyle = [styles.heading, { color: colors.ink }, dir.text];
+    const faint = [styles.faint, { color: colors.ink3 }, dir.text];
+    const dynamic = (text: string, style: object) => <TranslatableDynamic text={text} style={{ ...style, ...dir.text }} failedGlyph="decorative" />;
+
+    const timedOut = !!group?.cards.some((c) => c.kind === 'fact' && c.why === 'timedOut');
+    const status = group?.status ?? 'loading';
+    const cards = group?.cards ?? [];
+
+    return (
+        <View style={styles.root} testID={testID}>
+            <View style={styles.header}>
+                {moment ? <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text> : null}
+                {kind === 'follow' && group?.subject ? (
+                    dynamic(group.subject, { ...styles.heading, color: colors.ink })
+                ) : (
+                    <Text accessibilityRole="header" style={headingStyle}>
+                        {kind === 'world'
+                            ? t('onboarding.v2.news.world')
+                            : kind === 'country'
+                              ? t('onboarding.v2.news.country', { country: group?.subject ? countryInSentence(group.subject, language) : '' })
+                              : kind === 'fact'
+                                ? t('onboarding.v2.news.factHeading')
+                                : ''}
+                    </Text>
+                )}
+                {kind === 'world' ? <Text style={faint}>{t('onboarding.v2.world.line')}</Text> : null}
+                {kind === 'fact' && group?.subject ? dynamic(group.subject, { ...styles.faint, color: colors.ink3 }) : null}
+            </View>
+            <ScrollView
+                testID="onboarding-news-scroll"
+                style={styles.flex}
+                contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 110 }]}
+                onScroll={notifyScrollTick}
+                scrollEventThrottle={16}
+                onContentSizeChange={notifyScrollTick}
+            >
+                {/* No gap of our own between cards: the Feed's rows sit on their hairlines. */}
+                {cards.map((card, i) =>
+                    card.kind === 'fact' ? (
+                        <FullNewsCard key={cardKey(card)} card={card} />
+                    ) : i === 0 ? (
+                        <LargeNewsCard key={cardKey(card)} card={card} />
+                    ) : (
+                        <CompactNewsCard key={cardKey(card)} card={card} />
+                    ),
+                )}
+                {status === 'loading' && cards.length === 0 ? (
+                    <Shimmer label={t('onboarding.v2.news.reading')} bars={['100%', '80%', '60%']} barHeight={14} />
+                ) : status === 'empty' ? (
+                    <Text style={faint}>{t(kind === 'follow' ? 'onboarding.v2.news.followEmpty' : 'onboarding.v2.news.empty')}</Text>
+                ) : status === 'offline' ? (
+                    <Text style={faint}>{t('onboarding.v2.news.offline')}</Text>
+                ) : status === 'error' ? (
+                    <View style={[styles.errorRow, { flexDirection: dir.row }]}>
+                        <Text style={faint}>{t('onboarding.v2.news.error')}</Text>
+                        <Pressable onPress={onRetry} accessibilityRole="button" style={styles.retry} testID="onboarding-news-retry">
+                            <Text style={[styles.retryText, { color: colors.ink }]}>{t('onboarding.v2.news.retry')}</Text>
+                        </Pressable>
+                    </View>
+                ) : null}
+                {timedOut ? <Text style={faint}>{t('onboarding.v2.news.stillReading')}</Text> : null}
+            </ScrollView>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    root: { flex: 1 },
+    flex: { flex: 1 },
+    header: { paddingTop: 16, paddingHorizontal: 24, gap: 2 },
+    moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
+    // The Heading size of the type scale.
+    heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
+    faint: { fontSize: 14, lineHeight: 20 },
+    list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
+    errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+    retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 },
+    retryText: { fontSize: 14, lineHeight: 20, fontWeight: '600', textDecorationLine: 'underline' },
+});
