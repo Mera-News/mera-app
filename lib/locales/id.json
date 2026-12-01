@@ -281,7 +281,8 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Tidak dapat menjangkau berita saat ini"
     }
   },
   "relevance": {
@@ -375,7 +376,7 @@
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
-        "sentence": "Saya {blank}",
+        "sentence": "Tentang saya: {blank}",
         "field": "Fakta tentang Anda",
         "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi."
       },
@@ -398,8 +399,8 @@
         "chipEditingA11y": "{{time}}, sedang diubah"
       },
       "news": {
-        "world": "Berita utama dari {{place}}",
-        "country": "Berita utama dari {{country}}",
+        "world": "Beberapa berita utama {{place}}",
+        "country": "Beberapa berita utama dari {{country}}",
         "empty": "Mera akan terus mencari.",
         "offline": "Berita akan muncul saat Anda kembali online.",
         "error": "Tidak dapat memuat berita.",
@@ -408,9 +409,10 @@
         "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
         "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
         "aroundWorld": "di seluruh dunia",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Begini tampilan berita Anda nanti.",
+        "watchingStory": "Mera akan terus memantau cerita ini untuk Anda.",
+        "watchingNews": "Mera akan terus memantau berita untuk Anda.",
+        "moreInFeed": "Ada lebih banyak berita untuk Anda di Umpan."
       },
       "followIntro": {
         "line": "Pertama, pilih satu cerita untuk diikuti. Saya akan menangkap setiap artikel tentangnya, di mana pun diterbitkan.",
@@ -423,7 +425,7 @@
         "secondFact": "Hebat, Anda sudah menambahkan fakta kedua!"
       },
       "factsIntro": {
-        "line": "Sekarang, mari tambahkan sebuah fakta: ceritakan sedikit tentang hidup Anda, dan saya akan menemukan berita yang memengaruhinya.",
+        "line": "Untuk menemukan berita penting yang belum Anda cari, mari tambahkan beberapa fakta tentang Anda.",
         "continue": "Lanjutkan"
       },
       "options": {

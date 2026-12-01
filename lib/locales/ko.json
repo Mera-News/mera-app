@@ -281,7 +281,8 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "지금은 뉴스를 불러올 수 없어요"
     }
   },
   "relevance": {
@@ -375,7 +376,7 @@
       },
       "facts": {
         "suggestedByMera": "메라 추천",
-        "sentence": "저는 {blank}",
+        "sentence": "나에 대해: {blank}",
         "field": "회원님에 대한 사실",
         "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요."
       },
@@ -398,8 +399,8 @@
         "chipEditingA11y": "{{time}}, 편집 중"
       },
       "news": {
-        "world": "{{place}}의 주요 헤드라인",
-        "country": "{{country}}의 주요 뉴스",
+        "world": "{{place}}의 주요 헤드라인 몇 개",
+        "country": "{{country}}의 주요 헤드라인 몇 개",
         "empty": "메라가 계속 찾아볼게요.",
         "offline": "인터넷에 다시 연결되면 뉴스가 나타날 거예요.",
         "error": "뉴스를 불러오지 못했어요.",
@@ -408,9 +409,10 @@
         "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
         "readLater": "앱에 들어가면 이 기사들을 읽을 수 있어요.",
         "aroundWorld": "전 세계",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "메라 will keep watching this story for you.",
-        "watchingNews": "메라 will keep watching the news for you."
+        "worldIntro": "회원님의 뉴스는 이렇게 보이게 될 거예요.",
+        "watchingStory": "메라가 이 이야기를 회원님을 위해 계속 지켜볼게요.",
+        "watchingNews": "메라가 회원님을 위해 계속 뉴스를 지켜볼게요.",
+        "moreInFeed": "피드에 회원님을 위한 뉴스가 더 있어요."
       },
       "followIntro": {
         "line": "먼저 팔로우할 스토리를 하나 골라 주세요. 어디에 실리든 그 스토리의 기사를 빠짐없이 찾아 드릴게요.",
@@ -423,7 +425,7 @@
         "secondFact": "멋져요, 두 번째 사실을 추가했어요!"
       },
       "factsIntro": {
-        "line": "이제 사실을 하나 추가해 볼게요: 회원님의 일상을 조금 알려 주시면, 그에 영향을 주는 뉴스를 찾아 드릴게요.",
+        "line": "회원님이 아직 찾고 있지 않은 중요한 뉴스를 찾으려면, 회원님에 대한 사실을 몇 가지 추가해 볼게요.",
         "continue": "계속"
       },
       "options": {

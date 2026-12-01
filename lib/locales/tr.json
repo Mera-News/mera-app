@@ -296,7 +296,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Haberlere şu an ulaşılamıyor"
     }
   },
   "relevance": {
@@ -390,7 +391,7 @@
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
-        "sentence": "Ben {blank}",
+        "sentence": "Hakkımda: {blank}",
         "field": "Sen hakkında bir bilgi",
         "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene."
       },
@@ -413,8 +414,8 @@
         "chipEditingA11y": "{{time}}, düzenleniyor"
       },
       "news": {
-        "world": "{{place}} öne çıkan başlıklar",
-        "country": "{{country}} öne çıkan başlıkları",
+        "world": "{{place}} öne çıkan birkaç başlık",
+        "country": "{{country}} öne çıkan birkaç başlık",
         "empty": "Mera aramaya devam edecek.",
         "offline": "Çevrimiçi olduğunda haberler burada görünecek.",
         "error": "Haberler yüklenemedi.",
@@ -423,9 +424,10 @@
         "stillReading": "Mera hâlâ okuyor. Nedenler Akış'ında görünecek.",
         "readLater": "Bu makaleleri uygulamaya girdiğinde okuyabilirsin.",
         "aroundWorld": "dünyanın dört bir yanından",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Haberlerin böyle görünecek.",
+        "watchingStory": "Mera bu haberi senin için takip etmeye devam edecek.",
+        "watchingNews": "Mera senin için haberleri takip etmeye devam edecek.",
+        "moreInFeed": "Akışında senin için daha fazla haber var."
       },
       "followIntro": {
         "line": "Önce takip etmek için bir haber seç. Nerede yayımlanırsa yayımlansın, o habere dair her makaleyi ben yakalayacağım.",
@@ -438,7 +440,7 @@
         "secondFact": "Harika, ikinci bilgini ekledin!"
       },
       "factsIntro": {
-        "line": "Şimdi bir bilgi ekleyelim: Hayatın hakkında biraz anlat, ben de seni etkileyen haberleri bulayım.",
+        "line": "Henüz aramadığın etkili haberleri bulmak için hakkında birkaç bilgi ekleyelim.",
         "continue": "Devam et"
       },
       "options": {

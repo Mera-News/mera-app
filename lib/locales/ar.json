@@ -373,7 +373,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "لا يمكن الوصول إلى الأخبار حاليًا"
     }
   },
   "relevance": {
@@ -467,7 +468,7 @@
       },
       "facts": {
         "suggestedByMera": "مقترح من ميرا",
-        "sentence": "أنا {blank}",
+        "sentence": "عني: {blank}",
         "field": "معلومة عنك",
         "saveFailed": "تعذّر على التطبيق حفظ هذه المعلومة. حاول مرة أخرى."
       },
@@ -500,9 +501,10 @@
         "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
         "readLater": "يمكنك قراءة هذه المقالات حين تفتح التطبيق.",
         "aroundWorld": "حول العالم",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "ميرا will keep watching this story for you.",
-        "watchingNews": "ميرا will keep watching the news for you."
+        "worldIntro": "هكذا ستبدو أخبارك.",
+        "watchingStory": "ميرا ستواصل متابعة هذا الخبر من أجلك.",
+        "watchingNews": "ميرا ستواصل متابعة الأخبار من أجلك.",
+        "moreInFeed": "هناك أخبار أخرى لك في الخلاصة."
       },
       "followIntro": {
         "line": "اختر قصة لتتابعها أولًا. سأتابع كل مقال عنها، أينما نُشر.",
@@ -515,7 +517,7 @@
         "secondFact": "رائع، أضفت معلومتك الثانية!"
       },
       "factsIntro": {
-        "line": "والآن لنضف معلومة: حدّثني قليلًا عن حياتك، وسأجد الأخبار التي تؤثر فيها.",
+        "line": "ولإيجاد أخبار مؤثرة لا تبحث عنها بعد، لنضف بعض المعلومات عنك.",
         "continue": "متابعة"
       },
       "options": {

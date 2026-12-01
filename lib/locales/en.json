@@ -334,7 +334,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Can't reach the news"
     }
   },
   "relevance": {
@@ -772,6 +773,7 @@
         "retry": "Try again",
         "reading": "Mera is reading",
         "stillReading": "Mera is still reading. Reasons will be in your Feed.",
+        "moreInFeed": "More news for you in your Feed.",
         "readLater": "You can read these once you're in the app.",
         "aroundWorld": "around the world",
         "worldIntro": "Here's how your news will look.",

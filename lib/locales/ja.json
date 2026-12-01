@@ -281,7 +281,8 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "ニュースを取得できません"
     }
   },
   "relevance": {
@@ -375,7 +376,7 @@
       },
       "facts": {
         "suggestedByMera": "メラのおすすめ",
-        "sentence": "私は{blank}",
+        "sentence": "私について：{blank}",
         "field": "あなたについてのファクト",
         "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。"
       },
@@ -408,9 +409,10 @@
         "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
         "readLater": "これらの記事は、アプリに入ると読めます。",
         "aroundWorld": "世界中",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "メラ will keep watching this story for you.",
-        "watchingNews": "メラ will keep watching the news for you."
+        "worldIntro": "ニュースはこのように表示されます。",
+        "watchingStory": "メラがこのニュースを引き続きチェックします。",
+        "watchingNews": "メラがニュースを引き続きチェックします。",
+        "moreInFeed": "フィードには他のニュースもあります。"
       },
       "followIntro": {
         "line": "まず、フォローしたいストーリーを選んでください。どこで公開された記事でも、そのすべてをメラが集めます。",
@@ -423,7 +425,7 @@
         "secondFact": "すばらしい、2つ目のファクトを追加しました！"
       },
       "factsIntro": {
-        "line": "では、ファクトを1つ追加しましょう：あなたの暮らしについて少し教えてもらえれば、それに影響するニュースを見つけます。",
+        "line": "まだ探していない影響の大きいニュースを見つけるために、あなたについてのファクトを追加しましょう。",
         "continue": "続ける"
       },
       "options": {

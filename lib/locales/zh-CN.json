@@ -281,7 +281,8 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "无法获取新闻"
     }
   },
   "relevance": {
@@ -375,7 +376,7 @@
       },
       "facts": {
         "suggestedByMera": "梅拉推荐",
-        "sentence": "我{blank}",
+        "sentence": "关于我：{blank}",
         "field": "关于你的一件事",
         "saveFailed": "无法保存这条事实。请再试一次。"
       },
@@ -398,8 +399,8 @@
         "chipEditingA11y": "{{time}}，正在编辑"
       },
       "news": {
-        "world": "来自{{place}}的头条新闻",
-        "country": "来自{{country}}的头条",
+        "world": "来自{{place}}的几条头条",
+        "country": "来自{{country}}的几条头条",
         "empty": "梅拉会继续寻找。",
         "offline": "你重新联网后，新闻会出现。",
         "error": "无法加载新闻。",
@@ -408,9 +409,10 @@
         "stillReading": "梅拉仍在阅读。理由会显示在你的信息流中。",
         "readLater": "你进入应用后就可以阅读这些文章。",
         "aroundWorld": "世界各地",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "梅拉 will keep watching this story for you.",
-        "watchingNews": "梅拉 will keep watching the news for you."
+        "worldIntro": "这就是你的新闻会呈现的样子。",
+        "watchingStory": "梅拉会为你持续关注这件事。",
+        "watchingNews": "梅拉会为你持续关注新闻。",
+        "moreInFeed": "信息流里还有更多新闻等着你。"
       },
       "followIntro": {
         "line": "先选一个你想关注的报道吧。我会为你收集它的每一篇文章，无论发布在哪家媒体。",
@@ -423,7 +425,7 @@
         "secondFact": "太棒了，你添加了第二条事实！"
       },
       "factsIntro": {
-        "line": "现在来添加一条事实：跟我说说你的生活，我会找到影响你的新闻。",
+        "line": "为了找到你还没在关注、但会对你产生影响的新闻，来添加一些关于你的事实吧。",
         "continue": "继续"
       },
       "options": {

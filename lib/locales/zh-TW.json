@@ -281,7 +281,8 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "無法取得新聞"
     }
   },
   "relevance": {
@@ -375,7 +376,7 @@
       },
       "facts": {
         "suggestedByMera": "梅拉建議",
-        "sentence": "我{blank}",
+        "sentence": "關於我：{blank}",
         "field": "關於你的一項事實",
         "saveFailed": "無法儲存這項事實。請再試一次。"
       },
@@ -408,9 +409,10 @@
         "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
         "readLater": "你開啟 App 後就能閱讀這些文章。",
         "aroundWorld": "世界各地",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "梅拉 will keep watching this story for you.",
-        "watchingNews": "梅拉 will keep watching the news for you."
+        "worldIntro": "你的新聞看起來會是這樣。",
+        "watchingStory": "梅拉會替你持續關注這則新聞。",
+        "watchingNews": "梅拉會替你持續關注新聞。",
+        "moreInFeed": "你的資訊流裡還有更多新聞給你。"
       },
       "followIntro": {
         "line": "先選一則你想追蹤的報導。無論它在哪家媒體發佈，我都會幫你找到每一篇相關文章。",
@@ -423,7 +425,7 @@
         "secondFact": "太棒了，你新增了第二項事實！"
       },
       "factsIntro": {
-        "line": "現在來新增一項事實：跟我說說你的生活，我會找出影響你的新聞。",
+        "line": "想找到你還沒在找、但影響很大的新聞，我們先新增一些關於你的事實吧。",
         "continue": "繼續"
       },
       "options": {

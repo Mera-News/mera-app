@@ -298,7 +298,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Impossibile raggiungere le notizie al momento"
     }
   },
   "relevance": {
@@ -392,7 +393,7 @@
       },
       "facts": {
         "suggestedByMera": "Suggerito da Mera",
-        "sentence": "Io {blank}",
+        "sentence": "Su di me: {blank}",
         "field": "Un fatto su di te",
         "saveFailed": "Non è stato possibile salvare questo fatto. Riprova."
       },
@@ -415,8 +416,8 @@
         "chipEditingA11y": "{{time}}, in modifica"
       },
       "news": {
-        "world": "Ultime notizie {{place}}",
-        "country": "Titoli principali da {{country}}",
+        "world": "Alcuni titoli {{place}}",
+        "country": "Alcuni titoli da {{country}}",
         "empty": "Mera continuerà a cercare.",
         "offline": "Le notizie compariranno quando torni online.",
         "error": "Non è stato possibile caricare le notizie.",
@@ -425,9 +426,10 @@
         "stillReading": "Mera sta ancora leggendo. I motivi saranno nelle tue Notizie.",
         "readLater": "Puoi leggere questi articoli quando sei nell'app.",
         "aroundWorld": "in tutto il mondo",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Ecco come saranno le tue notizie.",
+        "watchingStory": "Mera continuerà a seguire questa storia per te.",
+        "watchingNews": "Mera continuerà a seguire le notizie per te.",
+        "moreInFeed": "Altre notizie per te in Notizie."
       },
       "followIntro": {
         "line": "Per prima cosa scegli una storia da seguire. Ti segnalerò ogni articolo su di essa, ovunque venga pubblicato.",
@@ -440,7 +442,7 @@
         "secondFact": "Fantastico, hai aggiunto il tuo secondo fatto!"
       },
       "factsIntro": {
-        "line": "Ora aggiungiamo un fatto: raccontami un po' della tua vita, e troverò le notizie che la riguardano.",
+        "line": "Per trovare notizie importanti che non stai ancora cercando, aggiungiamo qualche fatto su di te.",
         "continue": "Continua"
       },
       "options": {

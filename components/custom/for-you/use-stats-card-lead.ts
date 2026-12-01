@@ -103,9 +103,7 @@ export function useStatsCardLead() {
     const stateLabel = tAny(a11yStateKey(mode));
     // The bar's one short line; the key is computed from the state, hence the cast.
     const barKey = barLineKey(state, syncFailure);
-    const tWithDefault = t as unknown as (key: string, o: { defaultValue: string }) => string;
-    // shortcut: until feed.bar.cantReach is spliced into the dictionaries it falls back to "Feed problem"; drop the default once it lands.
-    const barLine = barKey && barKey !== 'stories' ? tWithDefault(barKey, { defaultValue: t('feedStatus.modeError') }) : null;
+    const barLine = barKey && barKey !== 'stories' ? tAny(barKey) : null;
     const processing = mode === 'processing';
     // The held card's bar draws the same gap the sentence names.
     const waiting = useNotReadWaiting();

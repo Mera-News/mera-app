@@ -298,7 +298,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Não é possível acessar as notícias agora"
     }
   },
   "relevance": {
@@ -392,7 +393,7 @@
       },
       "facts": {
         "suggestedByMera": "Sugerido pela Mera",
-        "sentence": "Eu {blank}",
+        "sentence": "Sobre mim: {blank}",
         "field": "Um fato sobre você",
         "saveFailed": "Não foi possível salvar este fato. Tente novamente."
       },
@@ -415,8 +416,8 @@
         "chipEditingA11y": "{{time}}, editando"
       },
       "news": {
-        "world": "Principais manchetes {{place}}",
-        "country": "Principais manchetes: {{country}}",
+        "world": "Algumas manchetes {{place}}",
+        "country": "Algumas manchetes de {{country}}",
         "empty": "A Mera vai continuar procurando.",
         "offline": "As notícias vão aparecer quando você voltar a ficar online.",
         "error": "Não foi possível carregar as notícias.",
@@ -425,9 +426,10 @@
         "stillReading": "A Mera ainda está lendo. Os motivos vão aparecer no seu Feed.",
         "readLater": "Você pode ler esses artigos quando estiver no app.",
         "aroundWorld": "do mundo todo",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Veja como suas notícias vão ficar.",
+        "watchingStory": "Mera vai continuar acompanhando essa história para você.",
+        "watchingNews": "Mera vai continuar acompanhando as notícias para você.",
+        "moreInFeed": "Mais notícias para você no seu Feed."
       },
       "followIntro": {
         "line": "Primeiro, escolha uma história para seguir. Eu acompanho todos os artigos dela, onde quer que sejam publicados.",
@@ -440,7 +442,7 @@
         "secondFact": "Incrível, você adicionou seu segundo fato!"
       },
       "factsIntro": {
-        "line": "Agora vamos adicionar um fato: conte um pouco sobre sua vida, e eu encontro as notícias que a afetam.",
+        "line": "Para encontrar notícias importantes que você ainda não está procurando, vamos adicionar alguns fatos sobre você.",
         "continue": "Continuar"
       },
       "options": {

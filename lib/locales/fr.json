@@ -302,7 +302,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Impossible d'accéder aux actualités pour le moment"
     }
   },
   "relevance": {
@@ -396,7 +397,7 @@
       },
       "facts": {
         "suggestedByMera": "Suggéré par Mera",
-        "sentence": "Je {blank}",
+        "sentence": "À propos de moi : {blank}",
         "field": "Un fait sur vous",
         "saveFailed": "Impossible d'enregistrer ce fait. Réessayez."
       },
@@ -429,9 +430,10 @@
         "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",
         "readLater": "Vous pourrez lire ces articles une fois dans l'application.",
         "aroundWorld": "autour du monde",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Voici à quoi ressembleront vos actualités.",
+        "watchingStory": "Mera continue de suivre ce sujet pour vous.",
+        "watchingNews": "Mera continue de suivre l'actualité pour vous.",
+        "moreInFeed": "Plus d'actualités pour vous dans votre Fil d'actu."
       },
       "followIntro": {
         "line": "Commencez par choisir une histoire à suivre. Je retrouverai chaque article qui la concerne, quel que soit le média qui le publie.",
@@ -444,7 +446,7 @@
         "secondFact": "Bravo, vous avez ajouté votre deuxième fait !"
       },
       "factsIntro": {
-        "line": "Ajoutons maintenant un fait : parlez-moi un peu de votre vie, et je trouverai les actualités qui la touchent.",
+        "line": "Pour trouver des actualités importantes que vous ne cherchez pas encore, ajoutons quelques faits sur vous.",
         "continue": "Continuer"
       },
       "options": {

@@ -296,7 +296,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Geen verbinding met het nieuws"
     }
   },
   "relevance": {
@@ -390,7 +391,7 @@
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
-        "sentence": "Ik {blank}",
+        "sentence": "Over mij: {blank}",
         "field": "Een feit over jou",
         "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw."
       },
@@ -413,8 +414,8 @@
         "chipEditingA11y": "{{time}}, bezig met bewerken"
       },
       "news": {
-        "world": "Topkoppen uit {{place}}",
-        "country": "Topkoppen uit {{country}}",
+        "world": "Enkele topkoppen {{place}}",
+        "country": "Enkele topkoppen uit {{country}}",
         "empty": "Mera blijft zoeken.",
         "offline": "Nieuws verschijnt zodra je weer online bent.",
         "error": "Het nieuws kon niet worden geladen.",
@@ -423,9 +424,10 @@
         "stillReading": "Mera leest nog steeds. De redenen staan in je Feed.",
         "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
         "aroundWorld": "over de hele wereld",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Zo ziet je nieuws eruit.",
+        "watchingStory": "Mera houdt dit verhaal voor je in de gaten.",
+        "watchingNews": "Mera houdt het nieuws voor je in de gaten.",
+        "moreInFeed": "Er is meer nieuws voor je in je Feed."
       },
       "followIntro": {
         "line": "Kies eerst een verhaal om te volgen. Ik vang elk artikel erover op, waar het ook wordt gepubliceerd.",
@@ -438,7 +440,7 @@
         "secondFact": "Geweldig, je hebt je tweede feit toegevoegd!"
       },
       "factsIntro": {
-        "line": "Nu voegen we een feit toe: vertel me iets over je leven, dan zoek ik het nieuws dat het raakt.",
+        "line": "Om belangrijk nieuws te vinden dat je nog niet zoekt, voegen we wat feiten over jou toe.",
         "continue": "Doorgaan"
       },
       "options": {

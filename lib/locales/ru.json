@@ -348,7 +348,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Сейчас не получается загрузить новости"
     }
   },
   "relevance": {
@@ -442,7 +443,7 @@
       },
       "facts": {
         "suggestedByMera": "Предложено Мерой",
-        "sentence": "Я {blank}",
+        "sentence": "Обо мне: {blank}",
         "field": "Факт о вас",
         "saveFailed": "Не удалось сохранить этот факт. Попробуйте ещё раз."
       },
@@ -465,8 +466,8 @@
         "chipEditingA11y": "{{time}}, редактирование"
       },
       "news": {
-        "world": "Главные заголовки {{place}}",
-        "country": "Главные новости: {{country}}",
+        "world": "Несколько заголовков {{place}}",
+        "country": "Несколько заголовков: {{country}}",
         "empty": "Мера продолжит поиск.",
         "offline": "Новости появятся, когда вы снова будете в сети.",
         "error": "Не удалось загрузить новости.",
@@ -475,9 +476,10 @@
         "stillReading": "Мера всё ещё читает. Пояснения появятся в вашей Ленте.",
         "readLater": "Вы сможете прочитать их в приложении.",
         "aroundWorld": "по всему миру",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Мера will keep watching this story for you.",
-        "watchingNews": "Мера will keep watching the news for you."
+        "worldIntro": "Вот как будут выглядеть ваши новости.",
+        "watchingStory": "Мера будет следить за этой историей для вас.",
+        "watchingNews": "Мера будет следить за новостями для вас.",
+        "moreInFeed": "Больше новостей для вас в Ленте."
       },
       "followIntro": {
         "line": "Сначала выберите историю, за которой хотите следить. Я буду находить каждую статью о ней, где бы она ни была опубликована.",
@@ -490,7 +492,7 @@
         "secondFact": "Здорово, вы добавили второй факт!"
       },
       "factsIntro": {
-        "line": "Теперь добавим факт: расскажите немного о своей жизни, и я найду новости, которые её касаются.",
+        "line": "Чтобы найти важные новости, которые вы пока не ищете, давайте добавим немного фактов о вас.",
         "continue": "Продолжить"
       },
       "options": {

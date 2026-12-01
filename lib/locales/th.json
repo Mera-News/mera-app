@@ -281,7 +281,8 @@
     "newStoriesPillA11y_other": "Show {{count}} new stories",
     "bar": {
       "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "ตอนนี้เข้าถึงข่าวไม่ได้"
     }
   },
   "relevance": {
@@ -375,7 +376,7 @@
       },
       "facts": {
         "suggestedByMera": "เมร่าแนะนำ",
-        "sentence": "ฉัน {blank}",
+        "sentence": "เกี่ยวกับฉัน: {blank}",
         "field": "ข้อเท็จจริงเกี่ยวกับคุณ",
         "saveFailed": "ไม่สามารถบันทึกข้อเท็จจริงนี้ได้. ลองอีกครั้ง."
       },
@@ -408,9 +409,10 @@
         "stillReading": "เมร่ายังอ่านอยู่. เหตุผลจะปรากฏในฟีดของคุณ.",
         "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
         "aroundWorld": "ทั่วโลก",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "เมร่า will keep watching this story for you.",
-        "watchingNews": "เมร่า will keep watching the news for you."
+        "worldIntro": "นี่คือหน้าตาของข่าวของคุณ",
+        "watchingStory": "เมร่าจะคอยติดตามเรื่องนี้ให้คุณ",
+        "watchingNews": "เมร่าจะคอยติดตามข่าวให้คุณ",
+        "moreInFeed": "ยังมีข่าวอีกมากให้คุณในฟีดของคุณ"
       },
       "followIntro": {
         "line": "ก่อนอื่น เลือกเรื่องที่อยากติดตามสักเรื่องหนึ่ง ฉันจะคอยรวบรวมทุกบทความเกี่ยวกับเรื่องนั้น ไม่ว่าจะเผยแพร่จากที่ไหน",
@@ -423,7 +425,7 @@
         "secondFact": "สุดยอด คุณเพิ่มข้อเท็จจริงที่สองแล้ว!"
       },
       "factsIntro": {
-        "line": "ตอนนี้มาเพิ่มข้อเท็จจริงกันสักอย่าง: เล่าเรื่องชีวิตของคุณให้ฉันฟังสักนิด แล้วฉันจะหาข่าวที่กระทบชีวิตนั้น",
+        "line": "เพื่อหาข่าวที่มีผลต่อคุณซึ่งคุณยังไม่ได้มองหา มาเพิ่มข้อเท็จจริงเกี่ยวกับคุณกันเถอะ",
         "continue": "ดำเนินการต่อ"
       },
       "options": {

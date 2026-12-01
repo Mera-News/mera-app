@@ -296,7 +296,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "खबरें अभी नहीं मिल पा रहीं"
     }
   },
   "relevance": {
@@ -390,7 +391,7 @@
       },
       "facts": {
         "suggestedByMera": "मेरा सुझाव",
-        "sentence": "मैं {blank}",
+        "sentence": "मेरे बारे में: {blank}",
         "field": "आपके बारे में एक तथ्य",
         "saveFailed": "यह तथ्य सेव नहीं हो सका। कृपया फिर से कोशिश करें।"
       },
@@ -413,8 +414,8 @@
         "chipEditingA11y": "{{time}}, संपादित हो रहा है"
       },
       "news": {
-        "world": "{{place}} की शीर्ष सुर्खियाँ",
-        "country": "{{country}} की प्रमुख खबरें",
+        "world": "{{place}} की कुछ सुर्खियाँ",
+        "country": "{{country}} की कुछ सुर्खियाँ",
         "empty": "मेरी खोज जारी रहेगी।",
         "offline": "जब आप फिर से ऑनलाइन होंगे, तब खबरें दिखेंगी।",
         "error": "खबरें लोड नहीं हो सकीं।",
@@ -423,9 +424,10 @@
         "stillReading": "मेरा अभी भी पढ़ रही है। इसके कारण फीड में दिखाए जाएँगे।",
         "readLater": "ऐप में आने के बाद आप इन लेखों को पढ़ सकते हैं।",
         "aroundWorld": "दुनिया भर",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "मेरा will keep watching this story for you.",
-        "watchingNews": "मेरा will keep watching the news for you."
+        "worldIntro": "आपकी खबरें कुछ ऐसी दिखेंगी।",
+        "watchingStory": "मेरा इस ख़बर पर आपके लिए नज़र रखेगी।",
+        "watchingNews": "मेरा आपके लिए खबरों पर नज़र रखेगी।",
+        "moreInFeed": "आपकी फीड में आपके लिए और खबरें हैं।"
       },
       "followIntro": {
         "line": "पहले, कोई एक कहानी चुनें जिसे आप फ़ॉलो करना चाहें। मैं उस पर छपने वाला हर लेख ढूंढूंगी, चाहे वह किसी भी समाचार साइट पर छपे।",
@@ -438,7 +440,7 @@
         "secondFact": "कमाल है, आपने अपना दूसरा तथ्य जोड़ दिया!"
       },
       "factsIntro": {
-        "line": "अब चलिए एक तथ्य जोड़ते हैं: अपने जीवन के बारे में मुझे थोड़ा बताइए, और मैं वे खबरें ढूंढूंगी जो उस पर असर डालती हैं।",
+        "line": "जो असरदार खबरें आप अभी नहीं ढूंढ रहे, उन्हें खोजने के लिए चलिए आपके बारे में कुछ तथ्य जोड़ते हैं।",
         "continue": "जारी रखें"
       },
       "options": {

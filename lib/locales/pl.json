@@ -348,7 +348,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Nie można teraz połączyć się z wiadomościami"
     }
   },
   "relevance": {
@@ -442,7 +443,7 @@
       },
       "facts": {
         "suggestedByMera": "Podpowiedź Mery",
-        "sentence": "Ja {blank}",
+        "sentence": "O mnie: {blank}",
         "field": "Fakt o Tobie",
         "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie."
       },
@@ -475,9 +476,10 @@
         "stillReading": "Mera wciąż czyta. Uzasadnienia pojawią się w Twoim Strumieniu.",
         "readLater": "Te artykuły możesz przeczytać, gdy wejdziesz do aplikacji.",
         "aroundWorld": "na całym świecie",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Tak będą wyglądać twoje wiadomości.",
+        "watchingStory": "Mera będzie śledzić tę historię dla ciebie.",
+        "watchingNews": "Mera będzie śledzić wiadomości dla ciebie.",
+        "moreInFeed": "Więcej wiadomości dla ciebie znajdziesz w Strumieniu."
       },
       "followIntro": {
         "line": "Najpierw wybierz historię, którą chcesz śledzić. Będę wyłapywać każdy artykuł o niej, gdziekolwiek zostanie opublikowany.",
@@ -490,7 +492,7 @@
         "secondFact": "Świetnie, Twój drugi fakt jest już dodany!"
       },
       "factsIntro": {
-        "line": "Teraz dodajmy fakt: opowiedz mi trochę o swoim życiu, a znajdę wiadomości, które je dotyczą.",
+        "line": "Aby znaleźć ważne wiadomości, o które jeszcze nie pytasz, dodajmy kilka faktów o tobie.",
         "continue": "Kontynuuj"
       },
       "options": {

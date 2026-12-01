@@ -165,6 +165,11 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
             </View>
           ) : null}
           {timedOut ? <Text style={faint}>{t('onboarding.v2.news.stillReading')}</Text> : null}
+          {cards.length > 0 && status !== 'loading' ? (
+            <Text style={[styles.more, { color: colors.ink3 }]} testID="onboarding-news-more">
+              {t('onboarding.v2.news.moreInFeed')}
+            </Text>
+          ) : null}
         </ScrollView>
       )}
     </View>
@@ -190,6 +195,7 @@ const styles = StyleSheet.create({
   // A space's width between the words around a block subject.
   headingRow: { flexWrap: 'wrap', alignItems: 'baseline', columnGap: 7 },
   faint: { fontSize: 14, lineHeight: 20 },
+  more: { fontSize: 14, lineHeight: 20, textAlign: 'center', paddingTop: 20 },
   list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
   errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 },

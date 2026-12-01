@@ -282,7 +282,8 @@
     "bar": {
       "stories_zero": "No stories for you yet",
       "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you"
+      "stories_other": "{{formatted}} stories for you",
+      "cantReach": "Hiện không thể tải tin tức"
     }
   },
   "relevance": {
@@ -376,7 +377,7 @@
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
-        "sentence": "Tôi {blank}",
+        "sentence": "Về tôi: {blank}",
         "field": "Một điều về bạn",
         "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại."
       },
@@ -399,8 +400,8 @@
         "chipEditingA11y": "{{time}}, đang chỉnh sửa"
       },
       "news": {
-        "world": "Tiêu đề nổi bật từ {{place}}",
-        "country": "Tin nổi bật từ {{country}}",
+        "world": "Vài tiêu đề nổi bật từ {{place}}",
+        "country": "Vài tiêu đề nổi bật từ {{country}}",
         "empty": "Mera sẽ tiếp tục tìm.",
         "offline": "Tin tức sẽ hiện khi bạn trực tuyến trở lại.",
         "error": "Ứng dụng không thể tải tin tức.",
@@ -409,9 +410,10 @@
         "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
         "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
         "aroundWorld": "khắp thế giới",
-        "worldIntro": "Here's how your news will look.",
-        "watchingStory": "Mera will keep watching this story for you.",
-        "watchingNews": "Mera will keep watching the news for you."
+        "worldIntro": "Đây là cách tin tức của bạn sẽ hiển thị.",
+        "watchingStory": "Mera sẽ tiếp tục theo dõi câu chuyện này cho bạn.",
+        "watchingNews": "Mera sẽ tiếp tục theo dõi tin tức cho bạn.",
+        "moreInFeed": "Còn nhiều tin tức khác dành cho bạn trong Bảng tin."
       },
       "followIntro": {
         "line": "Trước tiên, hãy chọn một câu chuyện để theo dõi. Tôi sẽ theo dõi mọi bài viết về câu chuyện đó, dù được đăng ở đâu.",
@@ -424,7 +426,7 @@
         "secondFact": "Tuyệt vời, bạn đã thêm thông tin thứ hai!"
       },
       "factsIntro": {
-        "line": "Bây giờ hãy thêm một thông tin: Kể cho tôi nghe đôi chút về cuộc sống của bạn, tôi sẽ tìm những tin tức liên quan đến nó.",
+        "line": "Để tìm những tin tức quan trọng mà bạn chưa tìm kiếm, hãy thêm vài thông tin về bạn.",
         "continue": "Tiếp tục"
       },
       "options": {
