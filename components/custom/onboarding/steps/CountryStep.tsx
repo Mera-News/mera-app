@@ -1,7 +1,7 @@
 // Step 1, country (boards 07 to 09): "I live in ___". The autocomplete runs over the country names
 // in the app language (and English), offline, with flags and the phone's region first. A tap closes
 // the keyboard, saves the country and moves on to the next step by itself. Coming back, the sentence
-// reads "I live in the Netherlands" with the round arrow. Saves the country only, never a fact. No helper
+// reads "I live in the Netherlands" and the floating Continue moves on. Saves the country only, never a fact. No helper
 // line: the sentence says what to do (owner).
 import { getLocales } from 'expo-localization';
 import countries from 'i18n-iso-countries';
@@ -20,12 +20,12 @@ import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 
+import { useContinue } from '../flow/continue';
 import { countryInSentence } from '../flow/country-name';
 import { saveOnboardingCountry } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
-import RoundButton from '../parts/RoundButton';
 
 /** The phone's region as a suggestion; null when it reports none or an unknown one. */
 function phoneCountry(language: string): SourceCountryHit | null {
@@ -45,6 +45,8 @@ export default function CountryStep({ counts, onDone }: StepProps) {
   const [editing, setEditing] = useState(false);
 
   const answered = picked ?? counts.country;
+  // Unanswered, a pick moves on by itself; answered, Continue does. Editing has none.
+  useContinue(answered && !editing ? { enabled: true, onPress: onDone } : null);
   const template = t('onboarding.v2.country.sentence');
 
   const phone = phoneCountry(language);
@@ -89,12 +91,6 @@ export default function CountryStep({ counts, onDone }: StepProps) {
           >
             <Text style={[styles.statement, { color: colors.ink }, dir.text]}>{statement}</Text>
           </Pressable>
-          <RoundButton
-            enabled={!!counts.country}
-            onPress={onDone}
-            label={t('onboarding.v2.top.next')}
-            testID="onboarding-country-next"
-          />
         </View>
       </View>
     );

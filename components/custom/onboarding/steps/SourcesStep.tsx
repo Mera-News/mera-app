@@ -2,8 +2,8 @@
 // blank the outlets read so far are masthead rows to star; once the reader types, today's publication search replaces them;
 // each row's star picks or unpicks it as a preferred source. The faint "Can't find a publication you
 // read?" line sits under it. Picks go through the shared row writers (fetchPublicationPrefNames, one
-// observer for the list), so a refused write shows its error and the row stays unset. Skip turning
-// into Next is the flow's, off the stored pick count.
+// observer for the list), so a refused write shows its error and the row stays unset. Continue is on once a source
+// is picked; Skip is the flow's.
 import React, { useEffect, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +18,7 @@ import SourceService from '@/lib/source-service';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useCloseOnBack } from '../flow/back';
+import { useContinue } from '../flow/continue';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import { useOutlets } from '../flow/use-outlets';
@@ -27,10 +28,11 @@ import Mastheads from '../parts/Mastheads';
 /** The server rejects a shorter query. */
 const MIN_QUERY_LENGTH = 2;
 
-export default function SourcesStep({ counts, news }: StepProps) {
+export default function SourcesStep({ counts, news, onDone }: StepProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
+    useContinue({ enabled: counts.sources > 0, onPress: onDone });
     const prefs = usePublicationRowPrefs();
     const outlets = useOutlets(counts.country ?? '', news);
     const [typed, setTyped] = useState('');

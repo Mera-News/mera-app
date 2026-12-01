@@ -1,6 +1,6 @@
 // Step 5, notifications (boards 17, 17b): "Remind me to catch up on my news at" with one hour wheel
 // open and no hour chosen (whole hours only, decision 3). "Add" turns the wheel's hour into a chip,
-// as often as the reader likes, with no permission asked. "Finish" asks the OS once when there is
+// as often as the reader likes, with no permission asked. "Finish" (the floating button) asks the OS once when there is
 // at least one hour, and ANY answer finishes onboarding (decision 13); with none it just finishes. A permission the phone
 // already refused shows Open Settings and lets the reader carry on. Times show in the phone's 12 or
 // 24 hour setting and the language's digits. Mera never guesses times from use.
@@ -16,6 +16,7 @@ import { formatClockTime } from '@/lib/subscription/clock-time';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 
+import { useContinue } from '../flow/continue';
 import { useOnboardingDirection } from '../flow/direction';
 import type { NotificationsStepProps } from '../flow/step-props';
 import HourChips from '../parts/HourChips';
@@ -74,39 +75,12 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
     onFinish(sorted(hours));
   };
 
-  const button = (
-    label: string,
-    onPress: () => void,
-    enabled: boolean,
-    testID: string,
-    filled = true,
-  ) => (
-    <Pressable
-      onPress={enabled ? onPress : undefined}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !enabled }}
-      style={[
-        styles.button,
-        filled
-          ? {
-              backgroundColor: enabled ? colors.ink : colors.surface,
-              borderColor: enabled ? colors.ink : colors.line,
-            }
-          : { borderColor: colors.line },
-      ]}
-      testID={testID}
-    >
-      <Text
-        style={[
-          styles.buttonText,
-          { color: filled ? (enabled ? colors.base : colors.ink3) : colors.ink },
-        ]}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
+  // Finish is the floating button; with the OS already refused there is nothing to ask.
+  useContinue({
+    label: t('onboarding.v2.notify.finish'),
+    enabled: !settings.isEnabling,
+    onPress: () => (settings.osRefused ? onFinish(sorted(hours)) : void finish()),
+  });
 
   return (
     <View style={styles.root} testID="onboarding-notifications">
@@ -133,28 +107,19 @@ export default function NotificationsStep({ userId, onFinish }: NotificationsSte
           <Text style={[styles.faint, { color: colors.ink2 }, dir.text]}>
             {t('onboarding.v2.notify.denied')}
           </Text>
-          {button(
-            t('onboarding.v2.notify.openSettings'),
-            settings.openDeviceSettings,
-            true,
-            'onboarding-open-settings',
-            false,
-          )}
-          {button(
-            t('onboarding.v2.notify.finish'),
-            () => onFinish(sorted(hours)),
-            true,
-            'onboarding-notify-continue',
-          )}
+          <Pressable
+            onPress={settings.openDeviceSettings}
+            accessibilityRole="button"
+            accessibilityLabel={t('onboarding.v2.notify.openSettings')}
+            style={[styles.button, { borderColor: colors.line }]}
+            testID="onboarding-open-settings"
+          >
+            <Text style={[styles.buttonText, { color: colors.ink }]}>
+              {t('onboarding.v2.notify.openSettings')}
+            </Text>
+          </Pressable>
         </View>
-      ) : (
-        button(
-          t('onboarding.v2.notify.finish'),
-          () => void finish(),
-          !settings.isEnabling,
-          'onboarding-turn-on',
-        )
-      )}
+      ) : null}
     </View>
   );
 }

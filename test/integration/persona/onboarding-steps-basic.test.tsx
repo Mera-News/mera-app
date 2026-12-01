@@ -2,13 +2,14 @@
 // permission faked at the screen's seam (flow/deps and the notification settings hook).
 import React from 'react';
 import { Keyboard } from 'react-native';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import {
   createBackRegistry,
   OnboardingBackContext,
 } from '@/components/custom/onboarding/flow/back';
+import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import CountryStep from '@/components/custom/onboarding/steps/CountryStep';
 import MeetMeraStep from '@/components/custom/onboarding/steps/MeetMeraStep';
 import NotificationsStep from '@/components/custom/onboarding/steps/NotificationsStep';
@@ -50,10 +51,15 @@ const NEWS = {
 };
 const registry = createBackRegistry();
 const stepProps = { userId: 'user-1', news: NEWS, onDone: jest.fn() };
+// What the step last asked the floating Continue to do (null: no Continue on this page).
+let action: ContinueAction | null = null;
+const continueRegistry = { set: (next: ContinueAction | null) => { action = next; } };
 const wrap = (ui: React.ReactElement) =>
   render(
     <GestureHandlerRootView>
-      <OnboardingBackContext.Provider value={registry}>{ui}</OnboardingBackContext.Provider>
+      <ContinueContext.Provider value={continueRegistry}>
+        <OnboardingBackContext.Provider value={registry}>{ui}</OnboardingBackContext.Provider>
+      </ContinueContext.Provider>
     </GestureHandlerRootView>,
   );
 
@@ -63,6 +69,7 @@ beforeEach(() => {
   mockSettings.osRefused = false;
   mockSettings.handleEnableNotifications.mockClear();
   stepProps.onDone.mockClear();
+  action = null;
 });
 
 it('Meet Mera says who she is and "Let’s start" never waits', async () => {
@@ -129,11 +136,24 @@ describe('country', () => {
     expect(mockSaveCountry).not.toHaveBeenCalled();
   });
 
-  it('a saved country opens answered, with the arrow moving on', async () => {
+  it('unanswered registers no Continue', async () => {
+    await wrap(<CountryStep {...stepProps} counts={counts} />);
+    expect(action).toBeNull();
+  });
+
+  it('a saved country opens answered, with a Continue that moves on and no round arrow', async () => {
     await wrap(<CountryStep {...stepProps} counts={{ ...counts, country: 'NL' }} />);
     expect(screen.getByText('I live in the Netherlands')).toBeTruthy();
-    await fireEvent.press(screen.getByTestId('onboarding-country-next'));
-    expect(stepProps.onDone).toHaveBeenCalled();
+    expect(screen.queryByTestId('onboarding-country-next')).toBeNull();
+    expect(action?.enabled).toBe(true);
+    action?.onPress();
+    expect(stepProps.onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it('editing the answered sentence drops the Continue until a pick', async () => {
+    await wrap(<CountryStep {...stepProps} counts={{ ...counts, country: 'NL' }} />);
+    await fireEvent.press(screen.getByTestId('onboarding-country-statement'));
+    expect(action).toBeNull();
   });
 });
 
@@ -164,14 +184,15 @@ describe('notifications', () => {
     await fireEvent(screen.getByTestId('onboarding-hour-wheel'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
     await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
     const hour = Number(screen.getAllByTestId(/^onboarding-hour-\d+$/)[0].props.testID.split('-').pop());
-    await fireEvent.press(screen.getByText('Finish'));
+    expect(action?.label).toBe('Finish');
+    await act(async () => action?.onPress());
     await waitFor(() => expect(onFinish).toHaveBeenCalledWith([hour]));
     expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
   });
 
   it('Finish with no hours finishes with none and asks nothing', async () => {
     const onFinish = await open();
-    await fireEvent.press(screen.getByText('Finish'));
+    await act(async () => action?.onPress());
     await waitFor(() => expect(onFinish).toHaveBeenCalledWith([]));
     expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
   });
@@ -180,10 +201,12 @@ describe('notifications', () => {
     mockSettings.osRefused = true;
     const onFinish = await open();
     expect(screen.queryByTestId('onboarding-turn-on')).toBeNull();
-    expect(screen.getByTestId('onboarding-notify-continue').props.accessibilityLabel).toBe('Finish');
+    expect(screen.queryByTestId('onboarding-notify-continue')).toBeNull();
     await fireEvent.press(screen.getByTestId('onboarding-open-settings'));
     expect(mockSettings.openDeviceSettings).toHaveBeenCalled();
-    await fireEvent.press(screen.getByTestId('onboarding-notify-continue'));
+    expect(action?.label).toBe('Finish');
+    await act(async () => action?.onPress());
     expect(onFinish).toHaveBeenCalledWith([]);
+    expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
   });
 });

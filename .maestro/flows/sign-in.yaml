@@ -1,7 +1,7 @@
 # Subflow: first launch to the Feed through language, consent (device sign-in) and the new onboarding;
 # the mock backend answers the device sign-in with its fixture account. lib/e2e/device-attest.ts answers
 # attestation in this build.
-# Provisional: the screen order is fixed from the discovery run.
+# v3 order: the floating Continue (onboarding-continue) and Skip (onboarding-skip) are drawn by the flow.
 appId: ${APP_ID}
 ---
 - launchApp:
@@ -32,108 +32,112 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-start"
-# Country: pick the Netherlands from the field's list.
+# World page: the floating Continue.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-continue"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-continue"
+# Country: pick the Netherlands from the field's list; the pick moves on by itself.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-country-field-input"
+    timeout: 30000
 - tapOn:
     id: "onboarding-country-field-input"
 - inputText: "Netherlands"
 - tapOn:
     id: "onboarding-country-NL"
-# Picking the country moves on by itself, to the follow message.
+# Country news.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-follow-intro-continue"
+      id: "onboarding-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-follow-intro-continue"
-# Follow: three typed stories, each ticked from its own suggestion row.
-- tapOn:
-    id: "onboarding-follow-field-input"
-- inputText: "Ajax"
+    id: "onboarding-continue"
+# The follow message.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-follow-suggestions-ajax"
+      id: "onboarding-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-follow-suggestions-ajax"
-- tapOn:
-    id: "onboarding-follow-field-input"
-- eraseText: 20
-- inputText: "Chess"
+    id: "onboarding-continue"
+# Follow 1: a vetted hint, then Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-follow-suggestions-chess"
+      id: "onboarding-follow-options-hint-1"
     timeout: 30000
 - tapOn:
-    id: "onboarding-follow-suggestions-chess"
-- tapOn:
-    id: "onboarding-follow-field-input"
-- eraseText: 20
-- inputText: "Climate"
+    id: "onboarding-follow-options-hint-1"
 - extendedWaitUntil:
     visible:
-      id: "onboarding-follow-suggestions-climate"
+      id: "onboarding-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-follow-suggestions-climate"
-# The third pick moves on by itself after its winning moment, to the facts message.
+    id: "onboarding-continue"
+# Follow 1 news.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-facts-intro-continue"
+      id: "onboarding-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-facts-intro-continue"
-# Facts: a place (kept as written), the first fact's topics, then two more facts.
-- tapOn:
-    id: "onboarding-place-input"
-- inputText: "De Pijp"
-- tapOn:
-    id: "onboarding-place-submit"
-# The pick view shows only when the place search or Mera has versions; with neither it saves as written.
-- tapOn:
-    id: "onboarding-pick-keep"
-    optional: true
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-topics-done"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-topics-done"
-- tapOn:
-    id: "onboarding-fact-input"
-- inputText: "work as a nurse"
-- tapOn:
-    id: "onboarding-fact-submit"
-- tapOn:
-    id: "onboarding-pick-keep"
-    optional: true
-- tapOn:
-    id: "onboarding-fact-input"
-- inputText: "am learning to sail"
-- tapOn:
-    id: "onboarding-fact-submit"
-- tapOn:
-    id: "onboarding-pick-keep"
-    optional: true
-# The third fact moves on by itself, to the message about where the news lives.
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-sources-intro-continue"
-    timeout: 30000
-- tapOn:
-    id: "onboarding-sources-intro-continue"
-# Sources: skip with no picks, then turn notifications on.
+    id: "onboarding-continue"
+# Follow 2: skip.
 - extendedWaitUntil:
     visible:
       id: "onboarding-skip"
     timeout: 30000
 - tapOn:
     id: "onboarding-skip"
+# The facts message.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-turn-on"
+      id: "onboarding-continue"
     timeout: 30000
 - tapOn:
-    id: "onboarding-turn-on"
+    id: "onboarding-continue"
+# Fact 1: a vetted hint, then Continue.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-fact-options-hint-2"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-fact-options-hint-2"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-continue"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-continue"
+# Fact 1 news.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-continue"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-continue"
+# Fact 2: skip.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-skip"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-skip"
+# I read: skip with no picks.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-skip"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-skip"
+# Notifications: the floating button reads Finish.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-continue"
+    timeout: 30000
+- tapOn:
+    id: "onboarding-continue"
 # Android 13 and later ask for the notification permission; any answer finishes onboarding.
 - tapOn:
     text: "Allow"
