@@ -1,7 +1,7 @@
 // The marker pen behind a heading's subject: the crimson mark at 38 percent, ink text, nothing else.
 // A nested Text, so the subject wraps inline with the sentence around it.
 import React from 'react';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { useColors } from '@/lib/theme/tokens';
 
@@ -13,7 +13,11 @@ function withAlpha(hex: string, alpha: number): string {
     return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-export default function Highlight({ children }: { children: React.ReactNode }) {
+/** `block`: a View, for a subject that is itself a component (translated text can draw a shimmer View,
+ *  which may never sit inside a Text). */
+export default function Highlight({ children, block }: { children: React.ReactNode; block?: boolean }) {
     const colors = useColors();
-    return <Text style={{ backgroundColor: withAlpha(colors.accentMark, ALPHA), color: colors.ink }}>{children}</Text>;
+    const backgroundColor = withAlpha(colors.accentMark, ALPHA);
+    if (block) return <View style={{ backgroundColor, borderRadius: 4 }}>{children}</View>;
+    return <Text style={{ backgroundColor, color: colors.ink }}>{children}</Text>;
 }

@@ -65,20 +65,24 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
         <View style={styles.root} testID={testID}>
             <View style={styles.header}>
                 {moment ? <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text> : null}
-                <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink }, dir.text]}>
-                    {before}
-                    {subject ? (
-                        <Highlight>
-                            {kind === 'follow' || kind === 'fact' ? (
-                                // Nested in the heading Text, so it takes the heading's size and weight.
+                {kind === 'follow' || kind === 'fact' ? (
+                    // A row of Texts, not one Text: the translated subject can draw a shimmer View while it translates.
+                    <View accessible accessibilityRole="header" style={[styles.headingRow, { flexDirection: dir.row }]}>
+                        {before.trim() ? <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{before.trim()}</Text> : null}
+                        {subject ? (
+                            <Highlight block>
                                 <TranslatableDynamic text={subject} style={{ ...styles.heading, color: colors.ink, ...dir.text }} failedGlyph="decorative" />
-                            ) : (
-                                subject
-                            )}
-                        </Highlight>
-                    ) : null}
-                    {after}
-                </Text>
+                            </Highlight>
+                        ) : null}
+                        {after.trim() ? <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{after.trim()}</Text> : null}
+                    </View>
+                ) : (
+                    <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink }, dir.text]}>
+                        {before}
+                        {subject ? <Highlight>{subject}</Highlight> : null}
+                        {after}
+                    </Text>
+                )}
             </View>
             <ScrollView
                 testID="onboarding-news-scroll"
@@ -119,6 +123,8 @@ const styles = StyleSheet.create({
     moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
     // The Heading size of the type scale.
     heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
+    // A space's width between the words around a block subject.
+    headingRow: { flexWrap: 'wrap', alignItems: 'baseline', columnGap: 7 },
     faint: { fontSize: 14, lineHeight: 20 },
     list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
     errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },

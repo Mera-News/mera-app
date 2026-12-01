@@ -46,6 +46,17 @@ const subjectOf = (heading: ReturnType<typeof screen.getByText>, text: string) =
     });
     expect(lit).toHaveLength(1);
 };
+// A follow or fact subject is translated text, which can draw a shimmer View while it translates: a
+// View must never sit inside a Text, so these headings are a header row of Texts, not one Text.
+const rowHeading = (text: string) => {
+    const header = screen.getAllByRole('header')[0]; // the page heading comes first; cards carry their own
+    expect(header.type).toBe('View');
+    // The row's Texts are separate, so the words around the subject join without a space here.
+    expect(header).toHaveTextContent(new RegExp(text.split(' ').join('\\s*')));
+    for (let at = screen.getByText(new RegExp(text.split(' ').slice(-2).join(' '))).parent; at && at !== header; at = at.parent)
+        expect(at.type).not.toBe('Text');
+    return header;
+};
 // The mark colour at 38 percent, read from the token so a palette change moves both.
 const highlight = () => {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(currentColors().accentMark.slice(i, i + 2), 16));
@@ -87,9 +98,8 @@ it('follow: "Sample news for" the story title on a highlighter, under the succes
         }),
     });
     expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
-    const heading = screen.getByText('Sample news for Dutch elections');
-    expect(heading.props.accessibilityRole).toBe('header');
-    subjectOf(heading, 'Dutch elections');
+    rowHeading('Sample news for Dutch elections');
+    subjectOf(screen.getAllByRole('header')[0], 'Dutch elections');
     expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
 });
@@ -107,9 +117,8 @@ it('fact: the fact heading, the statement, Mera’s note and the still-reading l
             ],
         }),
     });
-    const heading = screen.getByText('Sample news for I cycle to work');
-    expect(heading.props.accessibilityRole).toBe('header');
-    subjectOf(heading, 'I cycle to work');
+    rowHeading('Sample news for I cycle to work');
+    subjectOf(screen.getAllByRole('header')[0], 'I cycle to work');
     // A fact page keeps its full cards: no compact rows.
     expect(screen.queryAllByTestId('compact-card-footer')).toHaveLength(0);
     expect(screen.getAllByTestId('onboarding-why')).toHaveLength(1);
