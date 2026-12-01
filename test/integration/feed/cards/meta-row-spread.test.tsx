@@ -42,3 +42,11 @@ describe.each([
         expect(screen.getByTestId('meta-slot-end')).toContainElement(screen.getByTestId('meta-language-slot'));
     });
 });
+
+it('a compact row with no chip puts the age at the start edge (owner)', async () => {
+    await render(
+        <ArticleMetaRow variant="card" pubDate={new Date(Date.now() - 3600_000).toISOString()} languageCode="nl" countryCode="NL" />,
+    );
+    expect(screen.getByTestId('meta-slot-start')).toContainElement(screen.getByTestId('meta-age-slot'));
+    expect(screen.queryByTestId('meta-slot-centre')).toBeNull();
+});

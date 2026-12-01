@@ -182,12 +182,24 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
     // COMPACT rows (no publication in this row; the publisher sits in their
     // footer): the priority chip at the start.
     if (!showPublicationSlot) {
-        return slots(
-            leadingAccessory ? (
-                <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-leading">
-                    {leadingAccessory}
+        // No chip (a plain compact card, not a suggestion): the age leads at the start edge (owner).
+        if (!leadingAccessory) {
+            return (
+                <HStack className="items-center" style={{ gap: META_GAP }} testID="meta-row">
+                    <HStack className="items-center" style={{ flex: 1, minWidth: 0 }} testID="meta-slot-start">
+                        {ageEl}
+                    </HStack>
+                    <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
+                        {flagEl}
+                        {languageEl}
+                    </HStack>
                 </HStack>
-            ) : null,
+            );
+        }
+        return slots(
+            <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-leading">
+                {leadingAccessory}
+            </HStack>,
             // The flag sits immediately left of the language (owner).
             <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
                 {flagEl}
