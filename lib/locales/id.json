@@ -394,9 +394,6 @@
         "remove": "Hapus {{time}}",
         "hour": "Jam",
         "denied": "Notifikasi untuk Mera News dimatikan di pengaturan ponsel Anda.",
-        "openSettings": "Buka Pengaturan",
-        "finish": "Selesai",
-        "turnOn": "Aktifkan notifikasi",
         "chipA11y": "{{time}}, ubah",
         "chipEditingA11y": "{{time}}, sedang diubah"
       },

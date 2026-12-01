@@ -409,9 +409,6 @@
         "remove": "{{time}} entfernen",
         "hour": "Stunde",
         "denied": "Benachrichtigungen für Mera News sind in den Einstellungen deines Telefons ausgeschaltet.",
-        "openSettings": "Einstellungen öffnen",
-        "finish": "Fertig",
-        "turnOn": "Benachrichtigungen einschalten",
         "chipA11y": "{{time}}, bearbeiten",
         "chipEditingA11y": "{{time}}, wird bearbeitet"
       },

@@ -41,7 +41,7 @@ jest.mock('@/components/custom/onboarding/steps/NotificationsStep', () => ({
     default: ({ onFinish }: { onFinish: (h: number[]) => void }) => {
         const { useContinue: register } = jest.requireActual('@/components/custom/onboarding/flow/continue');
         const { Pressable: P, Text: T } = jest.requireActual('react-native');
-        register({ enabled: true, label: 'Finish', wide: true, onPress: () => onFinish([8, 18]) });
+        register({ enabled: true, onPress: () => onFinish([8, 18]) });
         return (
             <P testID="stub-finish" onPress={() => onFinish([8, 18])}>
                 <T>finish</T>
@@ -183,12 +183,10 @@ describe('the page order', () => {
         expect(screen.queryByTestId('onboarding-step-dots')).toBeNull();
         await fireEvent.press(screen.getByTestId('onboarding-recap-continue'));
         await screen.findByTestId('onboarding-step-sources');
-        // The floating Continue throws a shadow; Notifications' wide one is full width with none.
+        // The floating Continue throws a shadow, Notifications' too.
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style)).toMatchObject({ shadowOpacity: 0.35 });
         await to('stub-finish');
-        expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style)).toMatchObject({ height: 54, borderRadius: 27, width: '100%' });
-        expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style).shadowOpacity).toBeUndefined();
-        expect(screen.getByTestId('onboarding-continue')).toHaveTextContent('Finish');
+        expect(screen.getByTestId('onboarding-continue')).toHaveTextContent('Continue');
         expect(await getSetting('onboarding_step')).toBe('notifications');
     }, 30000);
 
@@ -245,6 +243,9 @@ describe('skip', () => {
         await screen.findByTestId('onboarding-step-sources');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
         await screen.findByTestId('stub-finish');
+        // Skip on Notifications finishes with no reminder times.
+        await act(async () => fireEvent.press(screen.getByTestId('onboarding-skip')));
+        await waitFor(async () => expect(await getSetting('onboarding_done')).toBe('true'));
     });
 });
 

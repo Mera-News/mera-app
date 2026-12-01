@@ -395,9 +395,6 @@
         "remove": "Xóa {{time}}",
         "hour": "Giờ",
         "denied": "Thông báo đang tắt cho Mera News trong cài đặt điện thoại của bạn.",
-        "openSettings": "Mở Cài đặt",
-        "finish": "Xong",
-        "turnOn": "Bật thông báo",
         "chipA11y": "{{time}}, chỉnh sửa",
         "chipEditingA11y": "{{time}}, đang chỉnh sửa"
       },

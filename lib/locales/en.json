@@ -760,9 +760,6 @@
         "remove": "Remove {{time}}",
         "hour": "Hour",
         "denied": "Notifications are off for Mera News in your phone settings.",
-        "openSettings": "Open Settings",
-        "finish": "Finish",
-        "turnOn": "Turn on notifications",
         "chipA11y": "{{time}}, edit",
         "chipEditingA11y": "{{time}}, editing"
       },

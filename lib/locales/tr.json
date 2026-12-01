@@ -409,9 +409,6 @@
         "remove": "{{time}} saatini kaldır",
         "hour": "Saat",
         "denied": "Mera News için bildirimler telefon ayarlarında kapalı.",
-        "openSettings": "Ayarlar'ı aç",
-        "finish": "Bitir",
-        "turnOn": "Bildirimleri aç",
         "chipA11y": "{{time}}, düzenle",
         "chipEditingA11y": "{{time}}, düzenleniyor"
       },

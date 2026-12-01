@@ -394,9 +394,6 @@
         "remove": "{{time}}を削除",
         "hour": "時",
         "denied": "メラニュースの通知は、スマートフォンの設定でオフになっています。",
-        "openSettings": "デバイスの設定を開く",
-        "finish": "完了",
-        "turnOn": "通知をオンにする",
         "chipA11y": "{{time}}、編集",
         "chipEditingA11y": "{{time}}、編集中"
       },

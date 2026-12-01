@@ -166,79 +166,55 @@ describe('notifications', () => {
   const turn = (name: 'increment' | 'decrement') =>
     fireEvent(screen.getByTestId('onboarding-hour-wheel'), 'accessibilityAction', { nativeEvent: { actionName: name } });
   const chips = () => screen.queryAllByTestId(/^onboarding-hour-\d+$/);
+  const save = () => screen.getByTestId('onboarding-hour-save');
 
-  it('starts with only "+ Add"; Add makes the wheel hour a chip and selects it, never asking the OS', async () => {
+  it('opens on the wheel with Save off until a time is picked, and no Continue yet', async () => {
     await open();
     expect(screen.getByTestId('onboarding-hour-wheel')).toBeTruthy();
+    expect(save().props.accessibilityState).toMatchObject({ disabled: true });
     expect(chips()).toHaveLength(0);
-    expect(screen.queryByText('Remove 08:00')).toBeNull();
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    expect(chips()).toHaveLength(1);
-    expect(screen.getByLabelText('08:00, editing')).toBeTruthy();
-    expect(screen.getByText('Remove 08:00')).toBeTruthy();
-    expect(screen.queryByTestId('onboarding-hour-remove-8')).toBeNull();
-    // Add again while 08:00 is taken adds the next free hour and selects it: no need to let go first.
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    expect(chips()).toHaveLength(2);
-    expect(screen.getByLabelText('09:00, editing')).toBeTruthy();
-    expect(screen.getByLabelText('08:00, edit')).toBeTruthy();
-    expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
+    expect(action).toBeNull();
+    await turn('increment');
+    expect(save().props.accessibilityState).toMatchObject({ disabled: false });
   });
 
-  it('the wheel edits the selected chip; with none selected it sets the hour Add will add', async () => {
-    await open();
+  it('Save adds the hour and asks the OS once, the first time only; then Continue finishes with the hours', async () => {
+    const onFinish = await open();
     await turn('increment');
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
+    await act(async () => fireEvent.press(save()));
     expect(chips().map((c) => c.props.testID)).toEqual(['onboarding-hour-9']);
-    await turn('increment');
-    expect(chips().map((c) => c.props.testID)).toEqual(['onboarding-hour-10']);
-    expect(screen.getByLabelText('10:00, editing')).toBeTruthy();
+    expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('onboarding-hour-wheel')).toBeNull();
+
+    // "+ Add" reopens the wheel on the next free hour; a second Save asks nothing.
+    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
+    await act(async () => fireEvent.press(save()));
+    expect(chips().map((c) => c.props.testID)).toEqual(['onboarding-hour-9', 'onboarding-hour-10']);
+    expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
+
+    expect(action).toMatchObject({ enabled: true });
+    await act(async () => action?.onPress());
+    expect(onFinish).toHaveBeenCalledWith([9, 10]);
   });
 
-  it('a chip tap selects it and Remove deletes the selected chip', async () => {
+  it('a chip tap selects it and Remove deletes it', async () => {
     await open();
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    // The wheel moves the selected chip to 09:00; Add then takes the next free hour, 10:00.
     await turn('increment');
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    expect(chips()).toHaveLength(2);
-    expect(screen.getByLabelText('10:00, editing')).toBeTruthy();
+    await act(async () => fireEvent.press(save()));
     await fireEvent.press(screen.getByTestId('onboarding-hour-9'));
-    expect(screen.getByLabelText('09:00, editing')).toBeTruthy();
-    expect(screen.getByLabelText('10:00, edit')).toBeTruthy();
     await fireEvent.press(screen.getByText('Remove 09:00'));
-    expect(chips()).toHaveLength(1);
-    expect(screen.queryByText(/^Remove/)).toBeNull();
+    expect(chips()).toHaveLength(0);
   });
 
-  it('the wide Turn on notifications asks the OS once and finishes with the chips hours', async () => {
-    const onFinish = await open();
-    await turn('increment');
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    expect(action?.label).toBe('Turn on notifications');
-    expect(action?.wide).toBe(true);
-    await act(async () => action?.onPress());
-    await waitFor(() => expect(onFinish).toHaveBeenCalledWith([9]));
-    expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
-  });
-
-  it('with no chip it asks once and finishes with the wheel hour', async () => {
-    const onFinish = await open();
-    await turn('increment');
-    await act(async () => action?.onPress());
-    await waitFor(() => expect(onFinish).toHaveBeenCalledWith([9]));
-    expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
-  });
-
-  it('an already refused permission shows Open Settings, and Finish ends onboarding with the hours', async () => {
+  it('a refused permission keeps the hours, says so in one line, and Continue still finishes', async () => {
     mockSettings.osRefused = true;
     const onFinish = await open();
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
-    await fireEvent.press(screen.getByTestId('onboarding-open-settings'));
-    expect(mockSettings.openDeviceSettings).toHaveBeenCalled();
-    expect(action?.label).toBe('Finish');
-    await act(async () => action?.onPress());
-    expect(onFinish).toHaveBeenCalledWith([8]);
+    await turn('increment');
+    await act(async () => fireEvent.press(save()));
     expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
+    expect(screen.getByText('Notifications are off for Mera News in your phone settings.')).toBeTruthy();
+    expect(screen.queryByTestId('onboarding-open-settings')).toBeNull();
+    await act(async () => action?.onPress());
+    expect(onFinish).toHaveBeenCalledWith([9]);
   });
 });

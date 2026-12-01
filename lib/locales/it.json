@@ -411,9 +411,6 @@
         "remove": "Rimuovi {{time}}",
         "hour": "Ora",
         "denied": "Le notifiche sono disattivate per Mera News nelle impostazioni del telefono.",
-        "openSettings": "Apri Impostazioni",
-        "finish": "Fine",
-        "turnOn": "Attiva notifiche",
         "chipA11y": "{{time}}, modifica",
         "chipEditingA11y": "{{time}}, in modifica"
       },

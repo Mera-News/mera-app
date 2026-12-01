@@ -216,7 +216,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             <View style={[styles.root, { backgroundColor: colors.base }]}>
                 {renderStep()}
                 {step && counts && action ? (
-                    <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={action.onPress} wide={action.wide} />
+                    <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={action.onPress} />
                 ) : null}
             </View>
         </ContinueContext.Provider>
@@ -276,7 +276,13 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const next = nextStep(step);
         const skipTo = skipStep(step);
         const onDone = () => next && goTo(next);
-        const onSkip = step === 'follow2' || step === 'fact2' || step === 'sources' ? () => skipTo && goTo(skipTo) : undefined;
+        // Skip on Notifications finishes with no reminder times; elsewhere it moves on.
+        const onSkip =
+            step === 'notifications'
+                ? () => void finish([])
+                : step === 'follow2' || step === 'fact2' || step === 'sources'
+                  ? () => skipTo && goTo(skipTo)
+                  : undefined;
         const news = step in NEWS_PAGES ? NEWS_PAGES[step as keyof typeof NEWS_PAGES] : null;
         const nth = 'nth' in (news ?? {}) ? (news as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
         const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;

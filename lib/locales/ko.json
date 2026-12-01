@@ -394,9 +394,6 @@
         "remove": "{{time}} 삭제",
         "hour": "시간",
         "denied": "메라 뉴스의 알림이 휴대폰 설정에서 꺼져 있어요.",
-        "openSettings": "설정 열기",
-        "finish": "완료",
-        "turnOn": "알림 켜기",
         "chipA11y": "{{time}}, 편집",
         "chipEditingA11y": "{{time}}, 편집 중"
       },

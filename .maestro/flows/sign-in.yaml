@@ -163,17 +163,23 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-skip"
-# Notifications: the wide button (Turn on notifications) turns on the wheel's hour.
+# Notifications: one step up the wheel, Save (the first Save asks for the permission), then Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-continue"
+      id: "onboarding-hour-wheel"
     timeout: 30000
+- swipe:
+    from:
+      id: "onboarding-hour-wheel"
+    direction: UP
 - tapOn:
-    id: "onboarding-continue"
-# Android 13 and later ask for the notification permission; any answer finishes onboarding.
+    id: "onboarding-hour-save"
+# Android 13 and later ask for the notification permission; any answer keeps the hour.
 - tapOn:
     text: "Allow"
     optional: true
+- tapOn:
+    id: "onboarding-continue"
 # A finished onboarding lands on the Feed, with the first sync running behind it.
 - extendedWaitUntil:
     visible:

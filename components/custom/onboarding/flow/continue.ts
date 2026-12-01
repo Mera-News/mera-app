@@ -8,8 +8,6 @@ export type ContinueAction = {
     onPress: () => void;
     /** Defaults to "Continue" (onboarding.v2.top.continue). */
     label?: string;
-    /** A full-width button pinned to the bottom with no shadow (Notifications), not the floating one. */
-    wide?: boolean;
 };
 
 export type ContinueRegistry = { set: (action: ContinueAction | null) => void };
@@ -26,10 +24,9 @@ export function useContinue(action: ContinueAction | null): void {
     const has = action !== null;
     const enabled = action?.enabled ?? false;
     const label = action?.label;
-    const wide = action?.wide;
     useEffect(() => {
         if (!registry) return undefined;
-        registry.set(has ? { enabled, label, wide, onPress: () => press.current?.() } : null);
+        registry.set(has ? { enabled, label, onPress: () => press.current?.() } : null);
         return () => registry.set(null);
-    }, [registry, has, enabled, label, wide]);
+    }, [registry, has, enabled, label]);
 }

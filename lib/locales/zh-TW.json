@@ -394,9 +394,6 @@
         "remove": "移除{{time}}",
         "hour": "小時",
         "denied": "梅拉新聞 的通知在你的手機設定中已關閉。",
-        "openSettings": "打開設定",
-        "finish": "完成",
-        "turnOn": "開啟通知",
         "chipA11y": "{{time}}，編輯",
         "chipEditingA11y": "{{time}}，正在編輯"
       },

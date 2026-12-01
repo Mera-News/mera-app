@@ -461,9 +461,6 @@
         "remove": "Usuń {{time}}",
         "hour": "Godzina",
         "denied": "Powiadomienia są wyłączone dla Mera News w ustawieniach telefonu.",
-        "openSettings": "Otwórz Ustawienia",
-        "finish": "Gotowe",
-        "turnOn": "Włącz powiadomienia",
         "chipA11y": "{{time}}, edytuj",
         "chipEditingA11y": "{{time}}, edytowanie"
       },

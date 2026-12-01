@@ -409,9 +409,6 @@
         "remove": "{{time}} verwijderen",
         "hour": "Uur",
         "denied": "Meldingen staan uit voor Mera News in de instellingen van je telefoon.",
-        "openSettings": "Open Instellingen",
-        "finish": "Klaar",
-        "turnOn": "Meldingen aanzetten",
         "chipA11y": "{{time}}, bewerken",
         "chipEditingA11y": "{{time}}, bezig met bewerken"
       },
