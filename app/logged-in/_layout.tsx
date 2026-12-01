@@ -142,7 +142,10 @@ export default function LoggedInLayout() {
           name="story-timeline"
           options={{
             headerShown: false,
-            animation: push
+            animation: push,
+            // iOS's native fade (the Lite push) defaults to 500 ms; quiet fades are 150 to 250.
+            // iOS only, and the slide ignores it.
+            animationDuration: 200,
           }}
         />
         <Stack.Screen
