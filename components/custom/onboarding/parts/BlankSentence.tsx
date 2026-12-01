@@ -1,6 +1,6 @@
 // The question: a sentence with a blank (30 pt, weight 600; RN has no 650). The translation places
 // the blank with a `{blank}` token (decision 14). The blank always takes its own full-width line under
-// the sentence text, the round arrow at its end (owner: inline left too little room to type); any text
+// the sentence text (owner: inline left too little room to type); any text
 // after the token reads on the line after it.
 // The blank is an underline (accent while focused) with a blinking accent caret while it waits;
 // once focused the native caret takes over in the same colour. Screen readers get ONE labelled
@@ -16,7 +16,6 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
-import RoundButton from './RoundButton';
 
 export const BLANK_TOKEN = '{blank}';
 const FONT = 30;
@@ -41,8 +40,6 @@ interface BlankSentenceProps extends Pick<TextInputProps, 'onFocus' | 'onBlur' |
     editable?: boolean;
     /** Drawn inside the blank before the field (Sources' publication chips). */
     lead?: React.ReactNode;
-    /** The round arrow; omitted: no arrow. */
-    submit?: { onPress: () => void; enabled: boolean; label: string; hint?: string; icon?: 'arrow-forward' | 'arrow-upward' };
     testID?: string;
 }
 
@@ -55,7 +52,6 @@ export default function BlankSentence({
     inputRef,
     editable = true,
     lead,
-    submit,
     testID,
     onFocus,
     onBlur,
@@ -121,16 +117,6 @@ export default function BlankSentence({
                     >
                         <MaterialIcons {...DECORATIVE_ICON_A11Y} name="keyboard-hide" size={24} color={colors.ink2} />
                     </Pressable>
-                ) : null}
-                {submit ? (
-                    <RoundButton
-                        onPress={submit.onPress}
-                        enabled={submit.enabled}
-                        label={submit.label}
-                        hint={submit.hint}
-                        icon={submit.icon}
-                        testID={testID ? `${testID}-submit` : undefined}
-                    />
                 ) : null}
             </View>
             {after ? (

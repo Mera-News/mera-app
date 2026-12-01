@@ -6,7 +6,6 @@
 // runs as soon as it lands. Follows and facts start their own syncs (trackStoryWithProposal, the topic
 // job); the country step asks here.
 import { getFacts } from '@/lib/database/services/fact-service';
-import { runGeoDerivationSweep } from '@/lib/database/services/geo-derivation-service';
 import { deleteUserLocation } from '@/lib/database/services/location-persona-actions';
 import { getAll as getAllLocations } from '@/lib/database/services/location-service';
 import logger from '@/lib/logger';
@@ -97,16 +96,6 @@ export async function releaseCountryRow(): Promise<number> {
     const stale = locations.filter((l) => isCountryRow(l) && placed.has(l.countryCode.toUpperCase()));
     for (const row of stale) await deleteUserLocation(row);
     return stale.length;
-}
-
-/** After the place fact: wait for its geo sweep (single flight, so this joins the one already running). */
-export async function releaseCountryRowAfterSweep(): Promise<void> {
-    try {
-        await runGeoDerivationSweep({ force: true });
-        await releaseCountryRow();
-    } catch (error) {
-        logger.warn('[onboarding] country row not released', { error: String(error) });
-    }
 }
 
 /** Test seam: forget the module state between files. */

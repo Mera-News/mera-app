@@ -1,236 +1,193 @@
-// The facts step at its seam: the real step and place search, the server faked at GraphQL. The model
-// calls and the fact writer are faked at the screen's seam (flow/deps): the data area tests what a
-// save writes, the model area what Mera answers; this file covers what the screen decides to save.
+// The fact ask page at its seam: the real step and the in-memory database; the model calls, the fact
+// writer and the topic hook are faked at the screen's seam (flow/deps). The data area tests what a save
+// writes, the model area what Mera answers; this file covers what the page decides: the three stages
+// (pick, thinking, topics), the idea chips, the inline versions, and what Back undoes.
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
+import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import FactsStep, { fillBlank } from '@/components/custom/onboarding/steps/FactsStep';
-import { twoRows } from '@/components/custom/onboarding/parts/TopicSuggestions';
 import { addFact } from '@/lib/database/services/fact-service';
-import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
-import { initI18nEn, mockGql, server } from '@/test/helpers';
+import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 
 const mockSave = jest.fn(async (_statement: string, _opts?: object) => ({ factId: 'fact-1' }));
+const mockDelete = jest.fn(async (_id: string) => undefined);
 const mockClean = jest.fn(async (): Promise<unknown> => null);
-const mockState = { reach: 'cloud', places: null as unknown, topics: { status: 'ready', remove: jest.fn(), suggestMore: jest.fn() } };
+const mockState = { reach: 'cloud', topicsStatus: 'ready' };
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
         ...actual,
         saveOnboardingFact: (...args: [string, object?]) => mockSave(...args),
+        deleteFact: (id: string) => mockDelete(id),
         cleanFact: () => mockClean(),
         useOnboardingModelReach: () => mockState.reach,
-        useOnboardingSuggest: (run: { name: string }, input: unknown) =>
-            input && run.name === 'suggestPlaces'
-                ? { data: mockState.places, loading: false, skipped: false }
-                : input && run.name === 'suggestFactHints'
-                  ? { data: ['join extremist rallies'], loading: false, skipped: false }
-                  : { data: null, loading: false, skipped: true },
-        useFactTopicSuggestions: () => ({
-            topics: [{ id: 't1', text: 'Amsterdam housing' }],
-            status: mockState.topics.status,
-            remove: mockState.topics.remove,
-            addOwn: jest.fn(),
-            suggestMore: mockState.topics.suggestMore,
+        useFactTopicSuggestions: (factId: string | null) => ({
+            topics: factId && mockState.topicsStatus !== 'error' ? [{ id: 't1', text: 'Amsterdam housing' }] : [],
+            status: factId ? mockState.topicsStatus : 'loading',
         }),
     };
 });
 
-const COUNTS = { country: 'NL', follows: 3, facts: 0, sources: 0 };
 const NEWS = { groups: [], anyLoading: false, retry: () => undefined, shownHeadlineTitles: () => [] };
-const place = (id: string, city: string, region: string, countryCode = 'NL') => ({
-    __typename: 'Place',
-    _id: id,
-    city,
-    region,
-    countryCode,
-    displayName: `${city}, ${region}`,
-    normalized: city.toLowerCase(),
-    population: 1,
-    search_keys: [],
-    latitude: null,
-    longitude: null,
-});
+const counts = (facts: number) => ({ country: 'NL', follows: 3, facts, sources: 0 });
 
+let action: ContinueAction | null = null;
 const registry = createBackRegistry();
-const open = () =>
+const open = (nth: 1 | 2 = 1, facts = 0) =>
     render(
-        <OnboardingBackContext.Provider value={registry}>
-            <FactsStep userId="user-1" counts={COUNTS} news={NEWS} onDone={jest.fn()} />
-        </OnboardingBackContext.Provider>,
+        <ContinueContext.Provider value={{ set: (a) => void (action = a) }}>
+            <OnboardingBackContext.Provider value={registry}>
+                <FactsStep userId="user-1" counts={counts(facts)} news={NEWS} nth={nth} onDone={jest.fn()} />
+            </OnboardingBackContext.Provider>
+        </ContinueContext.Provider>,
     );
-const type = async (testID: string, text: string) => fireEvent.changeText(screen.getByTestId(`${testID}-input`), text);
+const input = () => screen.getByTestId('onboarding-fact-input');
+const ideaIds = () => screen.queryAllByTestId(/^onboarding-fact-idea-/).map((n) => n.props.testID.replace('onboarding-fact-idea-', ''));
+const toTopics = () => screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
 
+jest.setTimeout(30000);
 beforeAll(initI18nEn);
 beforeEach(() => {
+    action = null;
     mockSave.mockClear();
+    mockDelete.mockClear();
     mockClean.mockReset().mockResolvedValue(null);
     mockState.reach = 'cloud';
-    mockState.places = null;
-    mockState.topics.status = 'ready';
-    mockState.topics.remove.mockClear();
-    mockState.topics.suggestMore.mockClear();
-    server.use(
-        mockGql('PlaceSearch', {
-            placeSearch: [place('p1', 'Amsterdam', 'North Holland'), place('p2', 'Amstelveen', 'North Holland'), place('p3', 'Amstetten', 'Lower Austria', 'AT')],
-        }),
-    );
+    mockState.topicsStatus = 'ready';
 });
 
 it('fills the blank wherever the sentence puts it', () => {
-    expect(fillBlank('In the Netherlands, I live in {blank}', ' Nieuw-West ')).toBe('In the Netherlands, I live in Nieuw-West');
     expect(fillBlank('I {blank}', 'cycle to work')).toBe('I cycle to work');
-    expect(twoRows([1, 2, 3, 4, 5])).toEqual([[1, 3, 5], [2, 4]]);
+    expect(fillBlank('In the Netherlands, I live in {blank}', ' Nieuw-West ')).toBe('In the Netherlands, I live in Nieuw-West');
 });
 
-describe('the place', () => {
-    it('lists the place search for the reader’s country only, and a picked row saves the place fact in English', async () => {
+describe('pick, with the blank empty', () => {
+    it('offers the six ideas in order, study naming the home country, and no Continue', async () => {
         await open();
-        await screen.findByTestId('onboarding-facts-place');
-        await type('onboarding-place', 'Amst');
-
-        await screen.findByTestId('onboarding-place-place-p2');
-        expect(screen.queryByTestId('onboarding-place-place-p3')).toBeNull();
-
-        await fireEvent.press(screen.getByTestId('onboarding-place-place-p2'));
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I live in Amstelveen, North Holland, Netherlands', { place: true }));
-        await screen.findByTestId('onboarding-facts-topics');
-        expect(screen.queryByText('You just created your first fact!')).toBeNull();
-        expect(screen.getByText('Mera will keep an eye out for news regarding')).toBeTruthy();
+        expect(screen.getByText('Or start with one of these')).toBeTruthy();
+        expect(ideaIds()).toEqual(['cycle', 'kidsSchool', 'rent', 'travel', 'study', 'pet']);
+        expect(screen.getByText('study in the Netherlands')).toBeTruthy();
+        expect(action).toBeNull();
     });
 
-    it('typing a whole city offers "All of <city>"', async () => {
-        await open();
-        await screen.findByTestId('onboarding-facts-place');
-        await type('onboarding-place', 'Amsterdam');
-        expect(await screen.findByText('All of Amsterdam')).toBeTruthy();
+    it('skips an idea already saved', async () => {
+        await addFact('I cycle to work');
+        await open(2, 1);
+        await waitFor(() => expect(ideaIds()).toEqual(['kidsSchool', 'rent', 'travel', 'study', 'pet']));
     });
 
-    it('typed text with nothing to offer and Mera unreachable saves as written, with no pick view', async () => {
-        mockState.reach = 'none';
-        server.use(mockGql('PlaceSearch', { placeSearch: [] }));
+    it('one tap saves the English sentence, thinks for at least 800 ms, then shows the fact’s topics with Continue', async () => {
         await open();
-        await screen.findByTestId('onboarding-facts-place');
-        await type('onboarding-place', 'Nieuw-West');
-        await fireEvent.press(screen.getByTestId('onboarding-place-submit'));
+        await fireEvent.press(screen.getByTestId('onboarding-fact-idea-study'));
+        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I study in the Netherlands', {}));
+        const mark = screen.getByTestId('onboarding-thinking');
+        expect(mark.props.accessibilityRole).toBe('progressbar');
+        expect(mark.props.accessibilityLabel).toBe('Mera is finding topics');
+        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
+        expect(action).toBeNull();
 
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('In the Netherlands, I live in Nieuw-West', { place: true }));
-        expect(screen.queryByTestId('onboarding-pick')).toBeNull();
-    });
-
-    it('typed text with Mera’s places asks which one; her rows say what kind of place; Keep stores the text as written', async () => {
-        server.use(mockGql('PlaceSearch', { placeSearch: [] }));
-        mockState.places = [{ name: 'Nieuw-West, Amsterdam', kind: 'A district of Amsterdam', city: {} }];
-        await open();
-        await screen.findByTestId('onboarding-facts-place');
-        await type('onboarding-place', 'nieuw west');
-        await fireEvent.press(screen.getByTestId('onboarding-place-submit'));
-
-        await screen.findByText('Which one do you mean?');
-        expect(screen.getByText('You wrote "nieuw west"')).toBeTruthy();
-        expect(screen.getByText('A district of Amsterdam')).toBeTruthy();
-
-        await fireEvent.press(screen.getByTestId('onboarding-pick-keep'));
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('In the Netherlands, I live in nieuw west', { place: true }));
-    });
-
-    it('Back closes the pick view and keeps what was typed', async () => {
-        server.use(mockGql('PlaceSearch', { placeSearch: [] }));
-        mockState.places = [{ name: 'Nieuw-West, Amsterdam', kind: 'A district of Amsterdam', city: {} }];
-        await open();
-        await screen.findByTestId('onboarding-facts-place');
-        await type('onboarding-place', 'nieuw west');
-        await fireEvent.press(screen.getByTestId('onboarding-place-submit'));
-        await screen.findByTestId('onboarding-pick');
-
-        await act(() => void registry.closeTop());
-        await screen.findByTestId('onboarding-facts-place');
-        expect(screen.getByTestId('onboarding-place-input').props.value).toBe('nieuw west');
-        expect(mockSave).not.toHaveBeenCalled();
+        await toTopics();
+        expect(screen.queryByTestId('onboarding-thinking')).toBeNull();
+        expect(screen.getByText('Mera will track these for you')).toBeTruthy();
+        expect(screen.getByText('Amsterdam housing')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('study in the Netherlands');
+        expect(screen.getByTestId('onboarding-fact-input').props.editable).toBe(false);
+        expect(action).toMatchObject({ enabled: true });
     });
 });
 
-describe('the topics for the first fact', () => {
-    it('a chip’s x removes the topic; a failed Suggest more offers a retry; the arrow moves on to more facts', async () => {
-        mockState.topics.status = 'error';
-        await open();
-        await screen.findByTestId('onboarding-facts-place');
-        await type('onboarding-place', 'Amst');
-        await fireEvent.press(await screen.findByTestId('onboarding-place-place-p1'));
-        await screen.findByTestId('onboarding-facts-topics');
-
-        await fireEvent.press(screen.getByTestId('onboarding-topic-remove-t1'));
-        expect(mockState.topics.remove).toHaveBeenCalledWith('t1');
-        await fireEvent.press(screen.getByTestId('onboarding-topic-retry'));
-        expect(mockState.topics.suggestMore).toHaveBeenCalled();
-
-        await fireEvent.press(screen.getByTestId('onboarding-topics-done'));
-        await screen.findByTestId('onboarding-facts-more');
-    });
-});
-
-describe('more facts', () => {
-    beforeEach(async () => {
-        await addFact('I live in Amsterdam, North Holland, Netherlands', undefined, { attribute: CANONICAL_LOCATION_KEY });
-    });
-
-    it('with a place fact on file the step opens on "I ___", hinting only a vetted example', async () => {
-        await open();
-        await screen.findByTestId('onboarding-facts-more');
-        // A model hint never reaches the field, whatever it says.
-        expect(screen.getByTestId('onboarding-fact-input').props.placeholder).toBe('work in healthcare');
-    });
-
-    it('Mera’s versions are offered; a tap saves the English statement with its skill and clears the top', async () => {
+describe('pick, typing', () => {
+    it('closing the keyboard asks cleanFact once and lists Mera’s versions with the as-written row last', async () => {
         mockClean.mockResolvedValue([
             { display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' },
             { display: 'Ik fiets', statement: 'I cycle', skillId: 'topics/interest' },
         ]);
         await open();
-        await screen.findByTestId('onboarding-facts-more');
-        await type('onboarding-fact', 'fiets naar werk');
-        await fireEvent.press(screen.getByTestId('onboarding-fact-submit'));
+        await fireEvent.changeText(input(), 'fiets naar werk');
+        expect(mockClean).not.toHaveBeenCalled();
+        expect(screen.queryByTestId('onboarding-fact-pick-0')).toBeNull();
 
-        await screen.findByText('Which one fits you best?');
-        await fireEvent.press(screen.getByTestId('onboarding-pick-fact-0'));
+        await fireEvent(input(), 'submitEditing');
+        await fireEvent(input(), 'blur');
+        await screen.findByTestId('onboarding-fact-pick-0');
+        expect(mockClean).toHaveBeenCalledTimes(1);
+        expect(screen.getByText('Ik fiets naar mijn werk')).toBeTruthy();
+        expect(screen.getByText('fiets naar werk (as I wrote it)')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-fact-pick-own')).toBeTruthy();
+        expect(screen.queryByText('Pick the one that fits you.')).toBeNull();
+
+        await fireEvent.press(screen.getByTestId('onboarding-fact-pick-0'));
         await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I cycle to work', { skillId: 'topics/commute' }));
-        await screen.findByTestId('onboarding-facts-more');
-        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('');
+        await toTopics();
+        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('Ik fiets naar mijn werk');
     });
 
-    it('Mera with nothing to offer saves the sentence as written', async () => {
+    it('the as-written row stores the sentence exactly as shown', async () => {
         await open();
-        await screen.findByTestId('onboarding-facts-more');
-        await type('onboarding-fact', 'commute to Zuidas');
-        await fireEvent.press(screen.getByTestId('onboarding-fact-submit'));
+        await fireEvent.changeText(input(), 'commute to Zuidas');
+        await fireEvent(input(), 'submitEditing');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
         await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I commute to Zuidas', {}));
+    });
+
+    it('with Mera unreachable only the as-written row shows, and no call is made', async () => {
+        mockState.reach = 'none';
+        await open();
+        await fireEvent.changeText(input(), 'commute to Zuidas');
+        await fireEvent(input(), 'submitEditing');
+        await screen.findByTestId('onboarding-fact-pick-own');
+        expect(screen.queryByTestId('onboarding-fact-pick-0')).toBeNull();
+        expect(mockClean).not.toHaveBeenCalled();
     });
 });
 
-describe('a Japanese reader', () => {
-    // Device pass: in Japanese the place step did not move on to more facts.
-    beforeEach(async () => {
-        const i18n = (await import('@/lib/i18n')).default;
-        await i18n.changeLanguage('ja');
-    });
-    afterEach(async () => {
-        const i18n = (await import('@/lib/i18n')).default;
-        await i18n.changeLanguage('en');
+describe('Back and a later visit', () => {
+    it('Back in the topics deletes the fact and returns to the pick with the typed text kept', async () => {
+        await open();
+        await fireEvent.changeText(input(), 'commute to Zuidas');
+        await fireEvent(input(), 'submitEditing');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await toTopics();
+
+        await act(() => void registry.closeTop());
+        expect(mockDelete).toHaveBeenCalledWith('fact-1');
+        await screen.findByTestId('onboarding-fact-pick-own');
+        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('commute to Zuidas');
+        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
+        expect(action).toBeNull();
     });
 
-    it('a typed place with no match saves as written, and the arrow leads on to more facts', async () => {
-        mockState.reach = 'none';
-        server.use(mockGql('PlaceSearch', { placeSearch: [] }));
+    it('Back during the thinking undoes the save too', async () => {
         await open();
-        await screen.findByTestId('onboarding-facts-place');
-        await type('onboarding-place', 'ユトレヒト');
-        await fireEvent.press(screen.getByTestId('onboarding-place-submit'));
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith(expect.stringContaining('ユトレヒト'), { place: true }));
-        await screen.findByTestId('onboarding-facts-topics');
-        await fireEvent.press(screen.getByTestId('onboarding-topics-done'));
-        await screen.findByTestId('onboarding-facts-more');
+        await fireEvent.press(screen.getByTestId('onboarding-fact-idea-pet'));
+        await screen.findByTestId('onboarding-thinking');
+        await act(() => void registry.closeTop());
+        await waitFor(() => expect(mockDelete).toHaveBeenCalledWith('fact-1'));
+        await screen.findByTestId('onboarding-fact-idea-pet');
+    });
+
+    it('a later visit shows the topics read-only with Continue, and Back leaves the page alone', async () => {
+        await addFact('I cycle to work');
+        await open(1, 1);
+        await toTopics();
+        expect(screen.getByText('Amsterdam housing')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('cycle to work');
+        expect(action).toMatchObject({ enabled: true });
+        expect(registry.closeTop()).toBe(false);
+        expect(mockDelete).not.toHaveBeenCalled();
+    });
+
+    it('failed topics still show the line, with no chips', async () => {
+        mockState.topicsStatus = 'error';
+        await open();
+        await fireEvent.press(screen.getByTestId('onboarding-fact-idea-pet'));
+        await toTopics();
+        expect(screen.getByText('Mera will track these for you')).toBeTruthy();
+        expect(screen.queryByText('Amsterdam housing')).toBeNull();
+        expect(action).toMatchObject({ enabled: true });
     });
 });

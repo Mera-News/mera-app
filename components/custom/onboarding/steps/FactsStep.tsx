@@ -1,446 +1,230 @@
-// Step 3, facts (boards 12 to 14). Four phases:
-//   place   "In the Netherlands, I live in ___": the place search answers first, then Mera's places
-//           (neighbourhoods and local names, with her mark), then "All of <city>". A row picked from
-//           the list saves at once.
-//   pick    after the arrow on typed text: "Which one do you mean?" / "Which one fits you best?",
-//           up to three clean versions and "Keep as I wrote it". One tap saves (decision 5). Skipped,
-//           saving as written, when Mera is unreachable or has nothing.
-//   topics  the fact as saved, its topic chips, then the arrow.
-//   more    "I ___" with a rotating hint; each fact clears the top back to this line, and the flow's
-//           counter and Next do the rest (3 facts, the place fact counted).
-// Stored statements are English, as matching runs in English (decision 6); "Keep as I wrote it"
-// stores the sentence exactly as the reader sees it. Codes and map position never come from here:
-// the place fact's location row comes from the geo sweep (decision 7).
-import { MaterialIcons } from '@expo/vector-icons';
+// The fact ask page (boards 57, 59): "I ___", in three stages.
+//   PICK      empty blank: six idea chips. Typing shows nothing until the keyboard closes; then Mera's
+//             versions (cleanFact, asked once per changed text) show inline, "(as I wrote it)" last.
+//             One tap on a chip or row picks, no Continue.
+//   THINKING  the fact is saved at once (its topic generation and the feed sync start with it) and Mera's
+//             mark sits over the page for at least 800 ms and until the topics are ready.
+//   TOPICS    the blank read-only, the fact's active topics as chips (no edit), and Continue.
+// Back in THINKING or TOPICS deletes the fact and returns to PICK with the typed text. A later visit (the
+// nth fact already exists) opens on TOPICS; Back there leaves the page and deletes nothing.
+// Stored statements are English, as matching runs in English: an idea chip saves its English sentence and
+// shows the reader's language; "(as I wrote it)" stores the sentence exactly as shown.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import { observeFacts } from '@/lib/database/services/fact-service';
-import type { Place as SearchPlace } from '@/lib/generated/graphql-types';
+import i18n from '@/lib/i18n';
 import logger from '@/lib/logger';
-import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
-import { searchPlaces } from '@/lib/place-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
 import { useCloseOnBack } from '../flow/back';
+import { useContinue } from '../flow/continue';
 import { countryEnglish, countryInSentence } from '../flow/country-name';
 import {
-  cleanFact,
-  saveOnboardingFact,
-  suggestPlaces,
-  useOnboardingModelReach,
-  useOnboardingSuggest,
-  type MeraPlace,
+    cleanFact,
+    deleteFact,
+    saveOnboardingFact,
+    useFactTopicSuggestions,
+    useOnboardingModelReach,
+    useStoredFacts,
+    type FactVersion,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
-import { useRotatingHint } from '../flow/use-rotating-hint';
-import { factHints } from '../flow/vetted-hints';
+import { FACT_IDEA_KEYS } from '../flow/vetted-hints';
 import BlankSentence, { BLANK_TOKEN } from '../parts/BlankSentence';
-import PickRightOne, { type PickRow } from '../parts/PickRightOne';
-import RoundButton from '../parts/RoundButton';
-import TopicSuggestions from '../parts/TopicSuggestions';
+import Chips from '../parts/Chips';
+import PickList, { type PickRowItem } from '../parts/PickList';
+import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
-const PLACE_SEARCH_DEBOUNCE_MS = 300;
+type Stage = 'pick' | 'thinking' | 'topics';
+/** What one tap saves, and what the blank then shows. */
+type Choice = { statement: string; skillId?: string; display: string };
 
-type Phase = 'place' | 'pick' | 'topics' | 'more';
-type Saved = { statement: string; place?: true; skillId?: string; display: string };
-interface PickState {
-  kind: 'place' | 'fact';
-  typed: string;
-  loading: boolean;
-  rows: (PickRow & { save: Saved })[];
-}
-
-/** The sentence with the reader's words in the blank: what "Keep as I wrote it" stores. */
+/** The sentence with the reader's words in the blank: what "(as I wrote it)" stores. */
 export function fillBlank(template: string, typed: string): string {
-  return template.includes(BLANK_TOKEN)
-    ? template.replace(BLANK_TOKEN, typed.trim())
-    : `${template} ${typed.trim()}`;
+  return template.includes(BLANK_TOKEN) ? template.replace(BLANK_TOKEN, typed.trim()) : `${template} ${typed.trim()}`;
 }
 
 const norm = (s: string) => s.trim().toLocaleLowerCase();
 
-/** A place-search row as an English statement: city, region, country. */
-function searchPlaceSave(place: SearchPlace, countryName: string, display: string): Saved {
-  const where = [place.city, place.region, countryName].filter(Boolean).join(', ');
-  return { statement: `I live in ${where}`, place: true, display };
-}
-
-function meraPlaceSave(place: MeraPlace, countryName: string): Saved {
-  return { statement: `I live in ${place.name}, ${countryName}`, place: true, display: place.name };
-}
-
-export default function FactsStep({ counts, news }: StepProps) {
+export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
   const language = useAppLanguage();
   const reach = useOnboardingModelReach();
-  const country = counts.country ?? '';
-  const countryName = country ? countryEnglish(country) : '';
-  const modelCountry = useMemo(
-    () => (country ? { code: country, name: countryName } : null),
-    [country, countryName],
-  );
-  const placeTemplate = t('onboarding.v2.facts.placeSentence', {
-    country: country ? countryInSentence(country, language) : '',
-  });
-  const factTemplate = t('onboarding.v2.facts.sentence');
-
-  // ── Phase ──────────────────────────────────────────────────────────────
-  const [hasPlace, setHasPlace] = useState<boolean | null>(null);
-  const [phase, setPhase] = useState<Phase | null>(null);
-  useEffect(() => {
-    const sub = observeFacts().subscribe((facts) =>
-      setHasPlace(facts.some((f) => f.questionnaireAttribute === CANONICAL_LOCATION_KEY)),
-    );
-    return () => sub.unsubscribe();
-  }, []);
-  useEffect(() => {
-    if (phase === null && hasPlace !== null) setPhase(hasPlace ? 'more' : 'place');
-  }, [phase, hasPlace]);
-
+  const code = counts.country ?? '';
+  const modelCountry = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
+  const stored = useStoredFacts();
+  // Decided when the page opens: the live count rises with this page's own save.
+  const [later] = useState(() => counts.facts >= nth);
+  const [stage, setStage] = useState<Stage>(later ? 'topics' : 'pick');
   const [typed, setTyped] = useState('');
-  const [pick, setPick] = useState<PickState | null>(null);
-  const [saving, setSaving] = useState(false);
-  const [firstFact, setFirstFact] = useState<{ id: string; display: string } | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
+  const [choice, setChoice] = useState<Choice | null>(null);
+  const [factId, setFactId] = useState<string | null>(null);
+  const run = useRef(0);
 
-  const closePick = () => {
-    abortRef.current?.abort();
-    setPick(null);
-    setPhase((p) => (p === 'pick' ? (hasPlace ? 'more' : 'place') : p));
+  const factTemplate = t('onboarding.v2.facts.sentence');
+  const answer = later ? stored[nth - 1] : null;
+  const topics = useFactTopicSuggestions(later ? (answer?.id ?? null) : factId);
+
+  // ── Mera's versions, asked once when the keyboard closes on changed text ──
+  const [asked, setAsked] = useState<{ text: string; versions: FactVersion[] | null; loading: boolean } | null>(null);
+  const lastAsked = useRef('');
+  const abort = useRef<AbortController | null>(null);
+  const typedRef = useRef(typed);
+  typedRef.current = typed;
+  const askMera = () => {
+    const text = typedRef.current.trim();
+    if (!text || text === lastAsked.current || stage !== 'pick') return;
+    lastAsked.current = text;
+    abort.current?.abort();
+    if (reach === 'none' || !modelCountry) {
+      setAsked({ text, versions: null, loading: false });
+      return;
+    }
+    const controller = new AbortController();
+    abort.current = controller;
+    setAsked({ text, versions: null, loading: true });
+    cleanFact({ typed: text, country: modelCountry }, { language, signal: controller.signal }).then(
+      (versions) => !controller.signal.aborted && setAsked({ text, versions, loading: false }),
+      () => !controller.signal.aborted && setAsked({ text, versions: null, loading: false }),
+    );
   };
-  useCloseOnBack(pick !== null, closePick);
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => {
+    const sub = Keyboard.addListener('keyboardDidHide', askMera);
+    return () => sub.remove();
+  });
+  useEffect(() => () => abort.current?.abort(), []);
 
-  const save = async (s: Saved) => {
-    if (saving) return;
-    setSaving(true);
+  const choose = async (picked: Choice) => {
+    Keyboard.dismiss();
+    const token = ++run.current;
+    setChoice(picked);
+    setFactId(null);
+    setStage('thinking');
     try {
-      const { factId } = await saveOnboardingFact(
-        s.statement,
-        s.place ? { place: true } : s.skillId ? { skillId: s.skillId } : {},
-      );
-      setTyped('');
-      setPick(null);
-      if (s.place) {
-        setFirstFact({ id: factId, display: s.display });
-        setPhase('topics');
-      } else {
-        setPhase('more');
+      const { factId: id } = await saveOnboardingFact(picked.statement, picked.skillId ? { skillId: picked.skillId } : {});
+      if (token !== run.current) {
+        // Back came first: take the fact back now that it exists.
+        await deleteFact(id);
+        return;
       }
+      setFactId(id);
     } catch (error) {
       logger.warn('[onboarding] fact not saved', { error: String(error) });
+      if (token !== run.current) return;
       toastManager.showError(t('onboarding.v2.facts.saveFailed'), '');
-    } finally {
-      setSaving(false);
+      setStage('pick');
     }
   };
 
-  // ── Place search and Mera's places (phase place) ──────────────────────
-  // Kept through the place pick view: its rows are these same results.
-  const placeQuery = phase === 'place' || pick?.kind === 'place' ? typed.trim() : '';
-  const [placeHits, setPlaceHits] = useState<SearchPlace[]>([]);
-  const [placeOffline, setPlaceOffline] = useState(false);
-  useEffect(() => {
-    if (placeQuery.length < 2) {
-      setPlaceHits([]);
-      return;
-    }
-    let stale = false;
-    const id = setTimeout(async () => {
-      const result = await searchPlaces(placeQuery);
-      if (stale) return;
-      setPlaceOffline(!result.ok);
-      setPlaceHits(
-        result.ok
-          ? result.places.filter((p) => p.countryCode.toUpperCase() === country.toUpperCase())
-          : [],
+  const undo = () => {
+    run.current++;
+    const id = factId;
+    setFactId(null);
+    setStage('pick');
+    if (id) {
+      void Promise.resolve(deleteFact(id)).catch((error: unknown) =>
+        logger.warn('[onboarding] fact not undone', { error: String(error) }),
       );
-    }, PLACE_SEARCH_DEBOUNCE_MS);
-    return () => {
-      stale = true;
-      clearTimeout(id);
-    };
-  }, [placeQuery, country]);
-  // Inputs keep their identity between renders, so the hook's debounce restarts only on new text.
-  const placeInput = useMemo(
-    () =>
-      placeQuery.length >= 2 && modelCountry ? { typed: placeQuery, country: modelCountry } : null,
-    [placeQuery, modelCountry],
-  );
-  const meraPlaces = useOnboardingSuggest(suggestPlaces, placeInput, { minChars: 2 });
-  const allOf = placeHits.find((p) => norm(p.city) === norm(placeQuery));
-
-  const placeRows: (PickRow & { save: Saved })[] = [
-    ...placeHits
-      .filter((p) => p !== allOf)
-      .map((p) => ({
-        key: `place-${p._id}`,
-        title: p.city,
-        detail: p.region ?? undefined,
-        save: searchPlaceSave(p, countryName, p.city),
-      })),
-    ...(meraPlaces.data ?? []).map((p, i) => ({
-      key: `mera-${i}`,
-      title: p.name,
-      detail: p.kind,
-      fromMera: true,
-      save: meraPlaceSave(p, countryName),
-    })),
-    ...(allOf
-      ? [
-          {
-            key: 'all-of',
-            title: t('onboarding.v2.facts.allOf', { city: allOf.city }),
-            detail: allOf.region ?? undefined,
-            save: searchPlaceSave(allOf, countryName, allOf.city),
-          },
-        ]
-      : []),
-  ];
-
-  const submitPlace = () => {
-    const text = typed.trim();
-    if (!text) return;
-    const asWritten: Saved = {
-      statement: fillBlank(placeTemplate, text),
-      place: true,
-      display: text,
-    };
-    const rows = placeRows.filter((r) => r.key !== 'all-of').slice(0, 3);
-    const meraPending = meraPlaces.loading && reach !== 'none';
-    if (rows.length === 0 && !meraPending) {
-      void save(asWritten);
-      return;
     }
-    setPick({ kind: 'place', typed: text, loading: meraPending && rows.length === 0, rows });
-    setPhase('pick');
   };
-  // Mera's places landing while the pick view waits on them.
+  useCloseOnBack(!later && stage !== 'pick', undo);
+
+  const thinkingDone = useThinkingDone(stage === 'thinking', factId !== null && topics.status !== 'loading');
   useEffect(() => {
-    if (pick?.kind !== 'place' || !pick.loading || meraPlaces.loading) return;
-    const rows = placeRows.filter((r) => r.key !== 'all-of').slice(0, 3);
-    if (rows.length === 0)
-      void save({
-        statement: fillBlank(placeTemplate, pick.typed),
-        place: true,
-        display: pick.typed,
-      });
-    else setPick({ ...pick, loading: false, rows });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pick, meraPlaces.loading]);
+    if (thinkingDone) setStage('topics');
+  }, [thinkingDone]);
+  useContinue(stage === 'topics' ? { enabled: true, onPress: onDone } : null);
+  const frame = useThinkingFrame(stage === 'thinking');
 
-  // ── Further facts (phase more) ─────────────────────────────────────────
-  // Vetted examples only, never model text (owner).
-  const hints = useMemo(() => factHints(t), [t]);
-  const hint = useRotatingHint(hints, typed.length === 0);
+  // ── The ideas: English to save, the reader's language to show ──
+  const en = useMemo(() => i18n.getFixedT('en'), []);
+  const ideas = FACT_IDEA_KEYS.map((key) => {
+    const key_ = `onboarding.v2.facts.ideas.${key}` as const;
+    const shown = t(key_, { country: code ? countryInSentence(code, language) : '' });
+    const english = en(key_, { country: code ? countryInSentence(code, 'en') : '' });
+    return { key, shown, statement: fillBlank(en('onboarding.v2.facts.sentence'), english) };
+  }).filter((idea) => !stored.some((f) => norm(f.statement) === norm(idea.statement)));
 
-  const submitFact = async () => {
-    const text = typed.trim();
-    if (!text || saving) return;
-    const asWritten: Saved = { statement: fillBlank(factTemplate, text), display: text };
-    if (reach === 'none') {
-      void save(asWritten);
-      return;
-    }
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setPick({ kind: 'fact', typed: text, loading: true, rows: [] });
-    setPhase('pick');
-    const versions = modelCountry
-      ? await cleanFact(
-          { typed: text, country: modelCountry },
-          { language, signal: controller.signal },
-        ).catch(() => null)
-      : null;
-    if (controller.signal.aborted) return;
-    if (!versions?.length) {
-      void save(asWritten);
-      return;
-    }
-    setPick({
-      kind: 'fact',
-      typed: text,
-      loading: false,
-      rows: versions.slice(0, 3).map((v, i) => ({
-        key: `fact-${i}`,
-        title: v.display,
-        fromMera: true,
-        save: { statement: v.statement, skillId: v.skillId, display: v.display },
-      })),
-    });
-  };
+  const text = typed.trim();
+  const versions = asked && asked.text === text ? asked : null;
+  const rows: PickRowItem[] = versions
+    ? [
+        ...(versions.versions ?? []).map((v, i) => ({
+          key: `mera-${i}`,
+          label: v.display,
+          fromMera: true,
+          onPress: () => void choose({ statement: v.statement, skillId: v.skillId, display: v.display }),
+          testID: `onboarding-fact-pick-${i}`,
+        })),
+        {
+          key: 'own',
+          label: t('onboarding.v2.options.asWritten', { text }),
+          onPress: () => void choose({ statement: fillBlank(factTemplate, text), display: text }),
+          testID: 'onboarding-fact-pick-own',
+        },
+      ]
+    : [];
 
-  if (phase === null) return null;
+  // A later visit has only the English statement: show it without the leading "I".
+  const shown = stage === 'pick' ? typed : later ? (answer?.statement ?? '').replace(/^I\s+/, '') : (choice?.display ?? '');
 
-  if (phase === 'pick' && pick) {
-    const keep: Saved =
-      pick.kind === 'place'
-        ? { statement: fillBlank(placeTemplate, pick.typed), place: true, display: pick.typed }
-        : { statement: fillBlank(factTemplate, pick.typed), display: pick.typed };
-    return (
-      <PickRightOne
-        question={t(
-          pick.kind === 'place'
-            ? 'onboarding.v2.facts.whichPlace'
-            : 'onboarding.v2.facts.whichFact',
-        )}
-        typed={pick.typed}
-        rows={pick.rows}
-        loading={pick.loading}
-        saving={saving}
-        onPick={(row) => void save((row as PickRow & { save: Saved }).save)}
-        onKeep={() => void save(keep)}
-      />
-    );
-  }
-
-  if (phase === 'topics') {
-    return (
-      <View style={styles.root} testID="onboarding-facts-topics">
-        <Text style={[styles.statement, { color: colors.ink }, dir.text]}>
-          {firstFact ? fillBlank(placeTemplate, firstFact.display) : ''}
-        </Text>
-        <TopicSuggestions factId={firstFact?.id ?? null} skillId="topics/residence" />
-        <View style={[styles.end, { flexDirection: dir.row }]}>
-          <RoundButton
-            enabled
-            onPress={() => setPhase('more')}
-            label={t('onboarding.v2.top.next')}
-            testID="onboarding-topics-done"
-          />
-        </View>
-      </View>
-    );
-  }
-
-  if (phase === 'place') {
-    const showRows = placeQuery.length >= 2;
-    return (
-      <View style={styles.root} testID="onboarding-facts-place">
-        <BlankSentence
-          template={placeTemplate}
-          value={typed}
-          onChangeText={setTyped}
-          fieldLabel={t('onboarding.v2.facts.placeField')}
-          autoCapitalize="words"
-          returnKeyType="done"
-          onSubmitEditing={submitPlace}
-          submit={{
-            onPress: submitPlace,
-            enabled: typed.trim().length > 0 && !saving,
-            label: t('onboarding.v2.top.next'),
-          }}
-          testID="onboarding-place"
-        />
-        {placeOffline && showRows ? (
-          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>
-            {t('onboarding.v2.facts.placeOffline')}
-          </Text>
-        ) : null}
-        {showRows ? (
-          <View style={styles.rows}>
-            {placeRows.map((row) => (
-              <SuggestionRow
-                key={row.key}
-                row={row}
-                disabled={saving}
-                onPress={() => void save(row.save)}
-              />
-            ))}
-          </View>
-        ) : null}
-      </View>
-    );
-  }
-
-  // phase === 'more'
   return (
-    <View style={styles.root} testID="onboarding-facts-more">
+    <View style={[styles.root, frame]} testID="onboarding-facts">
       <BlankSentence
         template={factTemplate}
-        value={typed}
+        value={shown}
         onChangeText={setTyped}
+        editable={stage === 'pick'}
         fieldLabel={t('onboarding.v2.facts.field')}
-        hint={hint}
         returnKeyType="done"
-        onSubmitEditing={() => void submitFact()}
-        submit={{
-          onPress: () => void submitFact(),
-          enabled: typed.trim().length > 0 && !saving,
-          label: t('onboarding.v2.facts.add'),
-          icon: 'arrow-upward',
+        onSubmitEditing={() => {
+          askMera();
+          Keyboard.dismiss();
         }}
+        onBlur={askMera}
         testID="onboarding-fact"
       />
+      {stage === 'pick' && !text && ideas.length ? (
+        <View style={styles.block}>
+          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.facts.ideasLine')}</Text>
+          <Chips
+            items={ideas.map((idea) => ({ key: idea.key, label: idea.shown, testID: `onboarding-fact-idea-${idea.key}` }))}
+            groupLabel={t('onboarding.v2.facts.ideasA11y')}
+            onPress={(item) => {
+              const idea = ideas.find((i) => i.key === item.key);
+              if (idea) void choose({ statement: idea.statement, display: idea.shown });
+            }}
+          />
+        </View>
+      ) : null}
+      {stage === 'pick' && versions ? (
+        <PickList
+          variant="inline"
+          rows={rows}
+          pending={versions.loading ? 3 : 0}
+          testID="onboarding-fact-pick"
+        />
+      ) : null}
+      {stage === 'topics' ? (
+        <View style={styles.topics}>
+          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.topics.line')}</Text>
+          <Chips items={topics.topics.map((tp) => ({ key: tp.id, label: tp.text }))} testID="onboarding-topics" />
+        </View>
+      ) : null}
+      {stage === 'thinking' ? <ThinkingMark /> : null}
     </View>
-  );
-}
-
-/** One live suggestion under the place sentence: Mera's rows carry her mark. */
-function SuggestionRow({
-  row,
-  disabled,
-  onPress,
-}: {
-  row: PickRow;
-  disabled: boolean;
-  onPress: () => void;
-}) {
-  const { t } = useTranslation();
-  const colors = useColors();
-  const dir = useOnboardingDirection();
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      accessibilityRole="button"
-      accessibilityLabel={[
-        row.title,
-        row.detail,
-        row.fromMera ? t('onboarding.v2.facts.suggestedByMera') : null,
-      ]
-        .filter(Boolean)
-        .join(', ')}
-      style={[styles.suggestion, { flexDirection: dir.row, borderBottomColor: colors.line }]}
-      testID={`onboarding-place-${row.key}`}
-    >
-      <View {...DECORATIVE_ICON_A11Y} style={styles.suggestionMark}>
-        {/* Mera's rows carry no mark of their own (one mark on screen, owner); the label says it. */}
-        <MaterialIcons name="place" size={18} color={colors.ink3} />
-      </View>
-      <View style={styles.flex}>
-        <Text style={[styles.suggestionTitle, { color: colors.ink }, dir.text]}>{row.title}</Text>
-        {row.detail ? (
-          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{row.detail}</Text>
-        ) : null}
-      </View>
-    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   root: { gap: 18 },
-  flex: { flex: 1 },
-  statement: { fontSize: 22, lineHeight: 33, fontWeight: '600' },
-  end: { justifyContent: 'flex-end' },
-  faint: { fontSize: 14, lineHeight: 21 },
-  rows: { marginTop: -6 },
-  suggestion: {
-    minHeight: 52,
-    alignItems: 'center',
-    gap: 12,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    paddingVertical: 8,
-  },
-  suggestionMark: { width: 22, alignItems: 'center' },
-  suggestionTitle: { fontSize: 17, lineHeight: 26, fontWeight: '500' },
+  block: { gap: 10, paddingTop: 28 },
+  topics: { gap: 12, paddingTop: 8 },
+  faint: { fontSize: 14, lineHeight: 20 },
 });

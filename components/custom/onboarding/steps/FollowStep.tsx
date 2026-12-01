@@ -1,105 +1,187 @@
-// Step 2, follow: "I want to follow ___" with a rotating hint. Typing shows Mera's completions as a
-// multi-select list (the typed row first); each tap follows or unfollows a story, which shows as its
-// own group in the news area (no chips, owner; that group's × also stops it). Three follows light the top bar's Next (the flow owns it).
-// No helper line: the sentence says what to do (owner). A follow is the reader's own text: no AI reads the story.
-import React, { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+// The follow ask page (boards 53, 55): "I want to follow ___", in three stages.
+//   PICK      empty blank: today's topics as chips; 2+ characters: a dropdown card over them with Mera's
+//             versions and "(as I wrote it)" last. One tap picks, no Continue.
+//   THINKING  the follow is saved at once (its feed sync starts with it) and Mera's mark sits over the page
+//             for at least 800 ms.
+//   TOPICS    the blank read-only, what Mera tracks as a chip, and Continue.
+// Back in THINKING or TOPICS undoes the follow and returns to PICK with the typed text. A later visit (the
+// nth follow already exists) opens on TOPICS; Back there leaves the page and undoes nothing.
+// A followed story tracks one topic, its search text; the chip list is a plain array so that can grow.
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import logger from '@/lib/logger';
+import { useTodayTopics } from '@/lib/onboarding-data/today-topics';
+import { useColors } from '@/lib/theme/tokens';
 
+import { useCloseOnBack } from '../flow/back';
+import { useContinue } from '../flow/continue';
 import { countryEnglish } from '../flow/country-name';
 import {
     completeFollow,
-    deleteTrackedStoryById,
     followOnboardingStory,
+    unfollowOnboardingStory,
     useOnboardingSuggest,
     useStoredFollows,
     type FollowSuggestion,
-    type StoredFollow,
 } from '../flow/deps';
+import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
-import { useRotatingHint } from '../flow/use-rotating-hint';
-import { followHints } from '../flow/vetted-hints';
 import BlankSentence from '../parts/BlankSentence';
-import SuggestionList from '../parts/SuggestionList';
+import Chips from '../parts/Chips';
+import PickList, { type PickRowItem } from '../parts/PickList';
+import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
-const norm = (s: string) => s.trim().toLocaleLowerCase();
+type Stage = 'pick' | 'thinking' | 'topics';
 
-export default function FollowStep({ counts }: StepProps) {
+export default function FollowStep({ counts, news, nth = 1, onDone }: StepProps) {
     const { t } = useTranslation();
+    const colors = useColors();
+    const dir = useOnboardingDirection();
     const code = counts.country ?? '';
     const country = useMemo(() => (code ? { code, name: countryEnglish(code) } : null), [code]);
-    const [typed, setTyped] = useState('');
-    // The stored follows, oldest first: a resume shows the follows made before it.
     const stored = useStoredFollows();
-    const [busy, setBusy] = useState(false);
+    // Decided when the page opens: the live count rises with this page's own save.
+    const [later] = useState(() => counts.follows >= nth);
+    const [stage, setStage] = useState<Stage>(later ? 'topics' : 'pick');
+    const [typed, setTyped] = useState('');
+    const [picked, setPicked] = useState<{ label: string; search: string } | null>(null);
+    const [saved, setSaved] = useState(false);
+    const [cardHeight, setCardHeight] = useState(0);
+    const run = useRef(0);
+    // Whether this visit's save made the follow (a repeat of an earlier follow is not ours to undo).
+    const created = useRef(false);
 
-    // Vetted examples only, never a model line made from the news (owner).
-    const hints = useMemo(() => followHints(t), [t]);
-    const hint = useRotatingHint(hints, typed.length === 0);
+    const today = useTodayTopics(code || null, news.shownHeadlineTitles());
 
     const text = typed.trim();
     const pickedKey = stored.map((p) => p.search ?? p.label).join('\n');
     const completeInput = useMemo(
-        () => (country && text.length >= 2 ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
-        [country, text, pickedKey],
+        () => (country && text.length >= 2 && stage === 'pick' ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
+        [country, text, pickedKey, stage],
     );
     const completions = useOnboardingSuggest(completeFollow, completeInput, { minChars: 2 });
 
-    // Mera's rows when she answered; otherwise only the typed row (offline or unreachable).
-    const rows: FollowSuggestion[] = text ? (completions.data?.length ? completions.data : [{ label: text, search: text, own: true }]) : [];
-    const storedFor = (s: FollowSuggestion) => stored.find((p) => p.search != null && norm(p.search) === norm(s.search));
-
-    const run = async (write: () => Promise<unknown>) => {
-        if (busy) return;
-        setBusy(true);
+    const choose = async (label: string, search: string) => {
+        Keyboard.dismiss();
+        const token = ++run.current;
+        created.current = false;
+        setPicked({ label, search });
+        setSaved(false);
+        setStage('thinking');
         try {
-            await write();
+            const result = await followOnboardingStory({ label, searchText: search });
+            if (result === 'skipped') throw new Error('follow skipped');
+            if (token !== run.current) {
+                // Back came first: take the follow back once it exists.
+                if (result === 'followed') await unfollowOnboardingStory(search);
+                return;
+            }
+            created.current = result === 'followed';
+            setSaved(true);
         } catch (error) {
             logger.warn('[onboarding] follow not saved', { error: String(error) });
-        } finally {
-            setBusy(false);
+            if (token === run.current) setStage('pick');
         }
     };
-    const unfollow = (story: StoredFollow) => run(() => deleteTrackedStoryById(story.id));
-    const toggle = (s: FollowSuggestion) => {
-        const story = storedFor(s);
-        if (story) return unfollow(story);
-        // A pick clears the field, so the next story starts fresh (the list does not regenerate on old text).
-        return run(async () => {
-            await followOnboardingStory({ label: s.label, searchText: s.search });
-            setTyped('');
-        });
+
+    const undo = () => {
+        run.current++;
+        const search = picked?.search;
+        const own = created.current;
+        created.current = false;
+        setSaved(false);
+        setStage('pick');
+        if (own && search) {
+            void unfollowOnboardingStory(search).catch((error: unknown) =>
+                logger.warn('[onboarding] follow not undone', { error: String(error) }),
+            );
+        }
     };
+    useCloseOnBack(!later && stage !== 'pick', undo);
+
+    const thinkingDone = useThinkingDone(stage === 'thinking', saved);
+    useEffect(() => {
+        if (thinkingDone) setStage('topics');
+    }, [thinkingDone]);
+    useContinue(stage === 'topics' ? { enabled: true, onPress: onDone } : null);
+    const frame = useThinkingFrame(stage === 'thinking');
+
+    // The dropdown: Mera's rows first (not her copy of the typed row), the reader's words last.
+    const dropdown = stage === 'pick' && text.length >= 2;
+    const meraRows: FollowSuggestion[] = (completions.data ?? []).filter((r) => !r.own);
+    const rows: PickRowItem[] = [
+        ...meraRows.map((r, i) => ({
+            key: `mera-${i}`,
+            label: r.label,
+            fromMera: true,
+            onPress: () => void choose(r.label, r.search),
+            testID: `onboarding-follow-pick-${i}`,
+        })),
+        {
+            key: 'own',
+            label: t('onboarding.v2.options.asWritten', { text }),
+            onPress: () => void choose(text, text),
+            testID: 'onboarding-follow-pick-own',
+        },
+    ];
+    const todayItems = today.topics.map((label, i) => ({ key: `today-${i}`, label, testID: `onboarding-follow-today-${i}` }));
+
+    const answer = later ? stored[nth - 1] : null;
+    const shown = stage === 'pick' ? typed : later ? (answer?.label ?? '') : (picked?.label ?? '');
+    const topics = later ? (answer ? [answer.search ?? answer.label] : []) : picked ? [picked.search] : [];
 
     return (
-        <View style={styles.root} testID="onboarding-follow">
+        <View style={[styles.root, frame]} testID="onboarding-follow">
             <BlankSentence
                 template={t('onboarding.v2.follow.sentence')}
-                value={typed}
+                value={shown}
                 onChangeText={setTyped}
+                editable={stage === 'pick'}
                 fieldLabel={t('onboarding.v2.follow.field')}
-                hint={hint}
                 returnKeyType="done"
-                onSubmitEditing={() => rows[0] && void toggle(rows[0])}
+                onSubmitEditing={Keyboard.dismiss}
                 testID="onboarding-follow-field"
             />
-            {rows.length ? (
-                <SuggestionList
-                    items={rows.map((r) => ({ key: norm(r.search), label: r.label, own: r.own, checked: !!storedFor(r) }))}
-                    onToggle={(item) => {
-                        const row = rows.find((r) => norm(r.search) === item.key);
-                        if (row) void toggle(row);
-                    }}
-                    disabled={busy}
-                    testID="onboarding-follow-suggestions"
-                />
+            {stage === 'pick' ? (
+                <View style={dropdown ? { minHeight: cardHeight + 4 } : undefined}>
+                    {dropdown ? (
+                        <PickList
+                            variant="floating"
+                            line={t('onboarding.v2.follow.pickOne')}
+                            rows={rows}
+                            pending={completions.loading && meraRows.length === 0 ? 3 : 0}
+                            onHeight={setCardHeight}
+                            testID="onboarding-follow-pick"
+                        />
+                    ) : null}
+                    {todayItems.length ? (
+                        <View style={styles.block}>
+                            <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.follow.today')}</Text>
+                            <Chips
+                                items={todayItems}
+                                groupLabel={t('onboarding.v2.follow.todayA11y')}
+                                onPress={(item) => void choose(item.label, item.label)}
+                            />
+                        </View>
+                    ) : null}
+                </View>
             ) : null}
+            {stage === 'topics' ? (
+                <View style={styles.topics}>
+                    <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.topics.line')}</Text>
+                    <Chips items={topics.map((label, i) => ({ key: `topic-${i}`, label }))} testID="onboarding-topics" />
+                </View>
+            ) : null}
+            {stage === 'thinking' ? <ThinkingMark /> : null}
         </View>
     );
 }
 
 const styles = StyleSheet.create({
     root: { gap: 18 },
+    block: { gap: 10, paddingTop: 28 },
+    topics: { gap: 12, paddingTop: 8 },
+    faint: { fontSize: 14, lineHeight: 20 },
 });

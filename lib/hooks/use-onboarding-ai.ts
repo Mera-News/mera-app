@@ -1,17 +1,14 @@
 // The onboarding model area for the screens (reached through components/custom/onboarding/flow/deps.ts):
 // the debounced suggest hook, model reach, the warm-up and a fact's topic suggestions. The model tasks
 // themselves live in mera-news-client's lib/onboarding-ai and are re-exported here.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { observeFact, observeTopicsStatus } from '@/lib/database/services/fact-service';
-import { generateMoreAndWait } from '@/lib/database/services/topic-planning-service';
-import { deleteTopicWithDecline } from '@/lib/database/services/topic-decline-service';
-import { createTopics, observeByFact } from '@/lib/database/services/topic-service';
+import { observeTopicsStatus } from '@/lib/database/services/fact-service';
+import { observeByFact } from '@/lib/database/services/topic-service';
 import { isOnDeviceMode } from '@/lib/llm/on-device-gate';
 import { prewarmCloudChat, useChatReadiness } from '@/lib/llm/prewarm';
 import logger from '@/lib/logger';
 import { builtInAvailability } from '@/lib/mera-protocol-toolkit/core/text-engine';
-import { DEFAULT_HARNESS_CONFIG } from '@/lib/news-harness/core/config';
 import { buildOnboardingPrompt } from '@/lib/onboarding-ai/prompts';
 import { useAppLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useIsOnDeviceProcessing } from '@/lib/stores/mera-protocol-store';
@@ -24,7 +21,6 @@ export {
     completeFollow,
     suggestFactHints,
     suggestFollowHints,
-    suggestPlaces,
     type FactVersion,
     type FollowSuggestion,
     type OnboardingCallOptions,
@@ -172,61 +168,27 @@ export function warmOnboardingModels(): void {
 export interface FactTopics {
     topics: { id: string; text: string }[];
     status: 'loading' | 'ready' | 'error';
-    remove(id: string): void;
-    addOwn(text: string): void;
-    suggestMore(): void;
 }
 
-/** A saved fact's topics as the reader sees them. `skillId` is the route that wrote the fact, when known. */
-export function useFactTopicSuggestions(factId: string | null, skillId?: string): FactTopics {
+/** A saved fact's active topics, read only (the onboarding page shows them and offers no edit). */
+export function useFactTopicSuggestions(factId: string | null): FactTopics {
     const [topics, setTopics] = useState<{ id: string; text: string }[]>([]);
-    const [stored, setStored] = useState<'pending' | 'done' | 'error' | 'gone'>('pending');
-    const [statement, setStatement] = useState<string | null>(null);
-    const [generating, setGenerating] = useState(false);
+    // Tagged with its fact, so a new fact never reads the last one's status for a render.
+    const [stored, setStored] = useState<{ id: string; value: 'pending' | 'done' | 'error' | 'gone' } | null>(null);
 
     useEffect(() => {
         setTopics([]);
-        setStatement(null);
-        if (!factId) {
-            setStored('done');
-            return undefined;
-        }
-        setStored('pending');
+        if (!factId) return undefined;
         const subs = [
             observeByFact(factId).subscribe((rows) =>
                 setTopics(rows.filter((r) => r.status === 'active' && r.weight >= 0).map((r) => ({ id: r.id, text: r.text }))),
             ),
-            observeTopicsStatus(factId).subscribe(setStored),
-            observeFact(factId).subscribe((f) => setStatement(f?.statement ?? null)),
+            observeTopicsStatus(factId).subscribe((value) => setStored({ id: factId, value })),
         ];
         return () => subs.forEach((s) => s.unsubscribe());
     }, [factId]);
 
-    const remove = useCallback((id: string) => {
-        // The same removal as the fact page: a decline, so the topic is not suggested again.
-        deleteTopicWithDecline(id).catch((error) => logger.warn('[onboarding-ai] topic remove failed', { error: String(error) }));
-    }, []);
-
-    const addOwn = useCallback(
-        (text: string) => {
-            const clean = text.trim();
-            if (!factId || !clean) return;
-            // WEIGHT IS LOAD-BEARING: a topic at 0 is never queried.
-            createTopics([{ factId, text: clean, weight: DEFAULT_HARNESS_CONFIG.topicGen.llmTopicWeight, provenance: 'user' }]).catch((error) =>
-                logger.warn('[onboarding-ai] topic add failed', { error: String(error) }),
-            );
-        },
-        [factId],
-    );
-
-    const suggestMore = useCallback(() => {
-        if (!factId || statement === null || generating) return;
-        setGenerating(true);
-        generateMoreAndWait(factId, statement, skillId ? { skillId } : {})
-            .catch((error) => logger.warn('[onboarding-ai] more topics failed', { error: String(error) }))
-            .finally(() => setGenerating(false));
-    }, [factId, statement, generating, skillId]);
-
-    const status: FactTopics['status'] = generating || stored === 'pending' ? 'loading' : stored === 'done' ? 'ready' : 'error';
-    return useMemo(() => ({ topics, status, remove, addOwn, suggestMore }), [topics, status, remove, addOwn, suggestMore]);
+    const value = !factId ? 'done' : stored?.id === factId ? stored.value : 'pending';
+    const status: FactTopics['status'] = value === 'pending' ? 'loading' : value === 'done' ? 'ready' : 'error';
+    return useMemo(() => ({ topics, status }), [topics, status]);
 }

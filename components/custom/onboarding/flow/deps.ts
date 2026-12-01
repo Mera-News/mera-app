@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 
+import { observeFacts } from '@/lib/database/services/fact-service';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
@@ -15,6 +16,7 @@ import { isOnboardingStepId, type OnboardingStepId } from './onboarding-step';
 
 export { useOnboardingCounts, clearOnboardingStep, writeOnboardingStep } from '@/lib/onboarding-data/progress';
 export { saveOnboardingCountry, followOnboardingStory, unfollowOnboardingStory, saveOnboardingFact } from '@/lib/onboarding-data/answers';
+export { deleteFact } from '@/lib/database/services/fact-service';
 export { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
 export { deleteTrackedStoryById } from '@/lib/tracking/track-actions';
 
@@ -41,6 +43,24 @@ export function useStoredFollows(): StoredFollow[] {
     return rows;
 }
 
+export interface StoredFact {
+    id: string;
+    /** Stored in English. */
+    statement: string;
+}
+
+/** The reader's facts, oldest first: the fact pages read their saved answer and the idea chips skip what is saved. */
+export function useStoredFacts(): StoredFact[] {
+    const [rows, setRows] = useState<StoredFact[]>([]);
+    useEffect(() => {
+        const sub = observeFacts().subscribe((facts) =>
+            setRows([...facts].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((f) => ({ id: f.id, statement: f.statement }))),
+        );
+        return () => sub.unsubscribe();
+    }, []);
+    return rows;
+}
+
 /** The stored step, validated against this build's steps (an unknown row reads as none). */
 export function readOnboardingStep(): Promise<OnboardingStepId | null> {
     return readStoredStep(isOnboardingStepId);
@@ -57,7 +77,6 @@ export type OnboardingNews = ReturnType<typeof import('@/lib/onboarding-data/use
 export {
     cleanFact,
     completeFollow,
-    suggestPlaces,
     useFactTopicSuggestions,
     useOnboardingModelReach,
     useOnboardingSuggest,
@@ -70,4 +89,3 @@ export {
     type OnboardingCountry,
     type SuggestState,
 } from '@/lib/hooks/use-onboarding-ai';
-export type { PlaceSuggestion as MeraPlace } from '@/lib/onboarding-ai';

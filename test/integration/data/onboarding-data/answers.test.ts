@@ -79,18 +79,8 @@ describe('follow', () => {
 });
 
 describe('facts', () => {
-    it('saves the place fact under the residence key, replacing an earlier residence fact', async () => {
-        await addFact('Lives in the Netherlands', undefined, { attribute: CANONICAL_LOCATION_KEY });
-        const { factId } = await saveOnboardingFact('Lives in Nieuw-West, Amsterdam', { place: true });
-        const facts = await getFacts();
-        expect(facts.map((f) => [f.id === factId, f.statement, f.questionnaireAttribute])).toEqual([
-            [true, 'Lives in Nieuw-West, Amsterdam', CANONICAL_LOCATION_KEY],
-        ]);
-        expect(geo.runGeoDerivationSweep).toHaveBeenCalled();
-    });
-
-    it('saves any other fact as written, never refused, and counts it', async () => {
-        await saveOnboardingFact('Commutes to Zuidas by bike');
+    it('saves a fact as written with its skill, never refused, and counts it', async () => {
+        await saveOnboardingFact('Commutes to Zuidas by bike', { skillId: 'topics/commute' });
         await saveOnboardingFact('Commutes to Zuidas by bike'); // a double tap mints nothing
         expect((await getFacts()).map((f) => [f.statement, f.questionnaireAttribute ?? null])).toEqual([
             ['Commutes to Zuidas by bike', null],
@@ -100,12 +90,12 @@ describe('facts', () => {
 });
 
 describe('releasing the country row', () => {
-    it('goes once the residence fact has its own home row in that country', async () => {
+    it('goes once a residence fact has its own home row in that country', async () => {
         await saveOnboardingCountry('NL');
-        const { factId } = await saveOnboardingFact('Lives in Nieuw-West, Amsterdam', { place: true });
+        const fact = await addFact('Lives in Nieuw-West, Amsterdam', undefined, { attribute: CANONICAL_LOCATION_KEY });
         expect(await releaseCountryRow()).toBe(0); // no place row yet
 
-        await upsertLocation({ city: 'Amsterdam', countryCode: 'NL', role: 'home', provenance: 'llm', sourceFactId: factId });
+        await upsertLocation({ city: 'Amsterdam', countryCode: 'NL', role: 'home', provenance: 'llm', sourceFactId: fact.id });
         expect(await releaseCountryRow()).toBe(1);
         expect(await countryRows()).toEqual([]);
         expect((await counts()).country).toBe('NL'); // from the place row now
@@ -113,22 +103,10 @@ describe('releasing the country row', () => {
 
     it('stays when the place row is in another country', async () => {
         await saveOnboardingCountry('NL');
-        const { factId } = await saveOnboardingFact('Lives in Lisbon', { place: true });
-        await upsertLocation({ city: 'Lisbon', countryCode: 'PT', role: 'home', provenance: 'llm', sourceFactId: factId });
+        const fact = await addFact('Lives in Lisbon', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        await upsertLocation({ city: 'Lisbon', countryCode: 'PT', role: 'home', provenance: 'llm', sourceFactId: fact.id });
         expect(await releaseCountryRow()).toBe(0);
         expect((await counts()).country).toBe('NL'); // the country step's row wins
-    });
-
-    it('runs by itself after the place fact once its sweep settles', async () => {
-        await saveOnboardingCountry('NL');
-        jest.mocked(geo.runGeoDerivationSweep).mockImplementation(async () => {
-            const [fact] = await getFacts();
-            await upsertLocation({ city: 'Amsterdam', countryCode: 'NL', role: 'home', provenance: 'llm', sourceFactId: fact.id });
-            return { ran: true } as never;
-        });
-        await saveOnboardingFact('Lives in Amsterdam', { place: true });
-        for (let i = 0; i < 20 && (await countryRows()).length > 0; i++) await new Promise((r) => setTimeout(r, 10));
-        expect(await countryRows()).toEqual([]);
     });
 });
 

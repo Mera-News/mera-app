@@ -1,23 +1,21 @@
 // Every onboarding answer is written through the app's existing writers, the moment it is given:
 //   country -> a `locations` home row with no city (no fact)
 //   follow  -> a tracked topic plus a `tracked_stories` row (`trackStoryWithProposal`)
-//   fact    -> `commitFactChoices`, which also starts topic generation and the geo sweep
+//   fact    -> `commitFactChoices`, which also starts topic generation
 // Sources and notification hours are written by their own screens (publication preferences,
 // `pending-notification-hours.ts`); this module only reads the sources back.
 import { firstValueFrom } from 'rxjs';
 
 import { commitFactChoices, type FactChoiceCommit } from '@/lib/chat-tools/fact-commit';
 import type { FeedbackSubject } from '@/lib/tracking/feedback-subject';
-import { getFacts } from '@/lib/database/services/fact-service';
 import { addUserLocation, deleteUserLocation } from '@/lib/database/services/location-persona-actions';
 import { getAll as getAllLocations } from '@/lib/database/services/location-service';
 import { normalizeTopicText } from '@/lib/database/services/topic-service';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
-import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { makeFollowStorySubject } from '@/lib/news-harness/follow-story';
 import { deleteTrackedStoryById, trackStoryWithProposal } from '@/lib/tracking/track-actions';
 
-import { kickOnboardingFeedSync, releaseCountryRowAfterSweep } from './background';
+import { kickOnboardingFeedSync } from './background';
 import { isCountryRow } from './progress';
 
 /** The reader's country, alpha-2. A change removes the earlier row first: `addUserLocation` only merges. */
@@ -56,27 +54,14 @@ export async function unfollowOnboardingStory(searchText: string): Promise<boole
 }
 
 /**
- * Save one fact on the pick-the-right-one tap. The place fact carries the residence key, which anchors
- * every later topic run, and replaces an earlier residence fact (an old wizard's "Lives in ...") so the
- * reader has one home. Its location row comes from the geo sweep `commitFactChoices` starts, never from
- * here; once that row exists the country step's city-less row is removed (background.ts).
+ * Save one fact on the pick tap. `commitFactChoices` starts the fact's topic generation and the feed
+ * sync, so the news page opens with news on its way. The place is no longer asked here.
  */
-export async function saveOnboardingFact(
-    statement: string,
-    opts: { place?: true; skillId?: string } = {},
-): Promise<{ factId: string }> {
+export async function saveOnboardingFact(statement: string, opts: { skillId?: string } = {}): Promise<{ factId: string }> {
     const choice: FactChoiceCommit = { statement };
-    if (opts.place) {
-        choice.questionnaire = { attribute: CANONICAL_LOCATION_KEY };
-        choice.skillId = 'topics/residence';
-        const earlier = (await getFacts()).find((f) => f.questionnaireAttribute === CANONICAL_LOCATION_KEY);
-        if (earlier) choice.replaces = earlier.id;
-    } else if (opts.skillId) {
-        choice.skillId = opts.skillId;
-    }
+    if (opts.skillId) choice.skillId = opts.skillId;
     const { savedFacts } = await commitFactChoices([choice]);
     const saved = savedFacts[0];
     if (!saved) throw new Error('fact not saved');
-    if (opts.place) void releaseCountryRowAfterSweep();
     return { factId: saved.id };
 }
