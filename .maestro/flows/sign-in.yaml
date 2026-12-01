@@ -75,12 +75,9 @@ appId: ${APP_ID}
     visible:
       id: "onboarding-follow-pick-own"
     timeout: 30000
+# A tap only fills the blank; Continue follows the story.
 - tapOn:
     id: "onboarding-follow-pick-own"
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-topics"
-    timeout: 30000
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"
@@ -108,17 +105,21 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-facts-intro-continue"
-# Fact 1: an idea chip, wait for its topics, Continue.
+# Fact 1: type it, close the keyboard, tap the reader's own words, then Continue saves it.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-fact-idea-cycle"
+      id: "onboarding-fact-input"
     timeout: 30000
 - tapOn:
-    id: "onboarding-fact-idea-cycle"
+    id: "onboarding-fact-input"
+- inputText: "cycle to work"
+- pressKey: Enter
 - extendedWaitUntil:
     visible:
-      id: "onboarding-topics"
+      id: "onboarding-fact-pick-own"
     timeout: 30000
+- tapOn:
+    id: "onboarding-fact-pick-own"
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"

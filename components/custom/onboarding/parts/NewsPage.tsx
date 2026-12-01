@@ -53,9 +53,7 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
   const sentence =
     kind === 'world'
       ? t('onboarding.v2.news.world', { place: MARK })
-      : kind === 'country'
-        ? t('onboarding.v2.news.country', { country: MARK })
-        : t('onboarding.v2.news.sample', { subject: MARK });
+      : t('onboarding.v2.news.country', { country: MARK });
   const [before, after = ''] = sentence.split(MARK);
 
   const timedOut = !!group?.cards.some((c) => c.kind === 'fact' && c.why === 'timedOut');
@@ -63,7 +61,7 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
   const cards = group?.cards ?? [];
   const asked = kind === 'follow' || kind === 'fact';
   const waiting = asked && status === 'loading' && cards.length === 0;
-  // Came back with nothing: no title over an empty page, one line saying Mera keeps at it (owner).
+  // Came back with nothing: under the pick, one line saying Mera keeps at it (owner).
   const watching = asked && status === 'empty';
 
   return (
@@ -74,17 +72,15 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
         ) : null}
         {/* The world page comes first; this says why it is here (owner). */}
         {kind === 'world' ? <Text style={faint}>{t('onboarding.v2.news.worldIntro')}</Text> : null}
-        {watching ? null : kind === 'follow' || kind === 'fact' ? (
-          // A row of Texts, not one Text: the translated subject can draw a shimmer View while it translates.
-          <View
-            accessible
-            accessibilityRole="header"
-            style={[styles.headingRow, { flexDirection: dir.row }]}
-          >
-            {before.trim() ? (
-              <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{before.trim()}</Text>
-            ) : null}
-            {subject ? (
+        {asked ? (
+          // The reader's pick, right under the success line in every state, so they see it was recorded
+          // (owner). A row, not a Text: the translated subject can draw a shimmer View while it translates.
+          subject ? (
+            <View
+              accessible
+              accessibilityRole="header"
+              style={[styles.headingRow, { flexDirection: dir.row }]}
+            >
               <Highlight block>
                 <TranslatableDynamic
                   text={subject}
@@ -92,11 +88,8 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
                   failedGlyph="decorative"
                 />
               </Highlight>
-            ) : null}
-            {after.trim() ? (
-              <Text style={[styles.heading, { color: colors.ink }, dir.text]}>{after.trim()}</Text>
-            ) : null}
-          </View>
+            </View>
+          ) : null
         ) : (
           <Text
             accessibilityRole="header"

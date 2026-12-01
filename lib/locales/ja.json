@@ -412,7 +412,6 @@
         "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
         "readLater": "これらの記事は、アプリに入ると読めます。",
         "aroundWorld": "世界中",
-        "sample": "{{subject}}に関するニュースの例",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "メラ will keep watching this story for you.",
         "watchingNews": "メラ will keep watching the news for you."
@@ -433,10 +432,6 @@
       },
       "options": {
         "asWritten": "{{text}}（入力したとおり）"
-      },
-      "topics": {
-        "line": "メラがこれらを追跡します",
-        "thinking": "メラがトピックを探しています"
       },
       "recap": {
         "line": "すばらしいです！あなたは{{stories}}をフォローし、{{facts}}を追加しました。アプリの中で、さらに追加できます。では、あなたのアプリ体験をもっとあなたらしいものにしましょう。",

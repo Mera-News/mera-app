@@ -778,7 +778,6 @@
         "stillReading": "Mera is still reading. Reasons will be in your Feed.",
         "readLater": "You can read these once you're in the app.",
         "aroundWorld": "around the world",
-        "sample": "Sample news for {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -799,10 +798,6 @@
       },
       "options": {
         "asWritten": "{{text}} (as I wrote it)"
-      },
-      "topics": {
-        "line": "Mera will track these for you",
-        "thinking": "Mera is finding topics"
       },
       "recap": {
         "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",

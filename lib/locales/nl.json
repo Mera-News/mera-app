@@ -427,7 +427,6 @@
         "stillReading": "Mera leest nog steeds. De redenen staan in je Feed.",
         "readLater": "Je kunt deze artikelen lezen zodra je in de app bent.",
         "aroundWorld": "over de hele wereld",
-        "sample": "Voorbeeldnieuws over {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -448,10 +447,6 @@
       },
       "options": {
         "asWritten": "{{text}} (zoals ik het schreef)"
-      },
-      "topics": {
-        "line": "Mera houdt deze voor je in de gaten",
-        "thinking": "Mera zoekt onderwerpen"
       },
       "recap": {
         "line": "Geweldig! Je volgt {{stories}} en hebt {{facts}} toegevoegd. Je kunt meer toevoegen zodra je in de app bent. Laten we je ervaring nog meer van jou maken.",

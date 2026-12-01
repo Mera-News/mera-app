@@ -89,7 +89,7 @@ it('country: the country in the app language is highlighted, every card compact'
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
 });
 
-it('follow: "Sample news for" the story title on a highlighter, under the success line, compact cards', async () => {
+it('follow: the story itself on a highlighter right under the success line, no "Sample news for", compact cards', async () => {
     await page({
         kind: 'follow',
         moment: 'Amazing, you followed your first story!',
@@ -104,7 +104,8 @@ it('follow: "Sample news for" the story title on a highlighter, under the succes
         }),
     });
     expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
-    rowHeading('Sample news for Dutch elections');
+    rowHeading('Dutch elections');
+    expect(screen.queryByText(/Sample news for/)).toBeNull();
     subjectOf(screen.getAllByRole('header')[0], 'Dutch elections');
     expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
@@ -123,7 +124,8 @@ it('fact: the fact heading, the statement, Mera’s note and the still-reading l
             ],
         }),
     });
-    rowHeading('Sample news for I cycle to work');
+    rowHeading('I cycle to work');
+    expect(screen.queryByText(/Sample news for/)).toBeNull();
     subjectOf(screen.getAllByRole('header')[0], 'I cycle to work');
     // A fact page keeps its full cards: no compact rows.
     expect(screen.queryAllByTestId('compact-card-footer')).toHaveLength(0);
@@ -154,15 +156,17 @@ describe('a story or fact page waiting on its news', () => {
         await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'loading' }) });
         expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
         expect(screen.getAllByRole('header')).toHaveLength(1);
+        expect(screen.getAllByRole('header')[0]).toHaveTextContent('Dutch elections');
         const wait = screen.getByTestId('onboarding-news-loading');
         expect(wait.props.accessibilityLabel).toBe('Mera is reading');
         expect(screen.queryByTestId('onboarding-news-scroll')).toBeNull();
     });
 
-    it('loaded with none: no title and no "Nothing yet", one centred line instead', async () => {
+    it('loaded with none: the pick stays, no "Nothing yet", one centred line under it', async () => {
         const view = await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'empty' }) });
         expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
-        expect(screen.queryAllByRole('header')).toHaveLength(0);
+        expect(screen.getAllByRole('header')).toHaveLength(1);
+        expect(screen.getAllByRole('header')[0]).toHaveTextContent('Dutch elections');
         expect(screen.queryByText(/Nothing yet/)).toBeNull();
         const line = screen.getByTestId('onboarding-news-watching');
         expect(line).toHaveTextContent('Mera will keep watching this story for you.');

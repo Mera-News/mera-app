@@ -1,10 +1,8 @@
 // The onboarding model area for the screens (reached through components/custom/onboarding/flow/deps.ts):
-// the debounced suggest hook, model reach, the warm-up and a fact's topic suggestions. The model tasks
+// the debounced suggest hook, model reach and the warm-up. The model tasks
 // themselves live in mera-news-client's lib/onboarding-ai and are re-exported here.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-import { observeTopicsStatus } from '@/lib/database/services/fact-service';
-import { observeByFact } from '@/lib/database/services/topic-service';
 import { isOnDeviceMode } from '@/lib/llm/on-device-gate';
 import { prewarmCloudChat, useChatReadiness } from '@/lib/llm/prewarm';
 import logger from '@/lib/logger';
@@ -161,32 +159,4 @@ export function warmOnboardingModels(): void {
             logger.warn('[onboarding-ai] warm-up failed', { error: String(error) });
         }
     })();
-}
-
-export interface FactTopics {
-    topics: { id: string; text: string }[];
-    status: 'loading' | 'ready' | 'error';
-}
-
-/** A saved fact's active topics, read only (the onboarding page shows them and offers no edit). */
-export function useFactTopicSuggestions(factId: string | null): FactTopics {
-    const [topics, setTopics] = useState<{ id: string; text: string }[]>([]);
-    // Tagged with its fact, so a new fact never reads the last one's status for a render.
-    const [stored, setStored] = useState<{ id: string; value: 'pending' | 'done' | 'error' | 'gone' } | null>(null);
-
-    useEffect(() => {
-        setTopics([]);
-        if (!factId) return undefined;
-        const subs = [
-            observeByFact(factId).subscribe((rows) =>
-                setTopics(rows.filter((r) => r.status === 'active' && r.weight >= 0).map((r) => ({ id: r.id, text: r.text }))),
-            ),
-            observeTopicsStatus(factId).subscribe((value) => setStored({ id: factId, value })),
-        ];
-        return () => subs.forEach((s) => s.unsubscribe());
-    }, [factId]);
-
-    const value = !factId ? 'done' : stored?.id === factId ? stored.value : 'pending';
-    const status: FactTopics['status'] = value === 'pending' ? 'loading' : value === 'done' ? 'ready' : 'error';
-    return useMemo(() => ({ topics, status }), [topics, status]);
 }

@@ -479,7 +479,6 @@
         "stillReading": "Мера всё ещё читает. Пояснения появятся в вашей Ленте.",
         "readLater": "Вы сможете прочитать их в приложении.",
         "aroundWorld": "по всему миру",
-        "sample": "Примеры новостей о {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Мера will keep watching this story for you.",
         "watchingNews": "Мера will keep watching the news for you."
@@ -500,10 +499,6 @@
       },
       "options": {
         "asWritten": "{{text}} (как я написал)"
-      },
-      "topics": {
-        "line": "Мера будет отслеживать это для вас",
-        "thinking": "Мера ищет темы"
       },
       "recap": {
         "line": "Отлично! У вас {{stories}}, и вы добавили {{facts}}. Больше можно будет добавить уже в приложении. Давайте вместе с Мерой сделаем ваш опыт ещё более вашим.",

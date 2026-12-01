@@ -427,7 +427,6 @@
         "stillReading": "मेरा अभी भी पढ़ रही है। इसके कारण फीड में दिखाए जाएँगे।",
         "readLater": "ऐप में आने के बाद आप इन लेखों को पढ़ सकते हैं।",
         "aroundWorld": "दुनिया भर",
-        "sample": "{{subject}} के लिए कुछ उदाहरण खबरें",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "मेरा will keep watching this story for you.",
         "watchingNews": "मेरा will keep watching the news for you."
@@ -448,10 +447,6 @@
       },
       "options": {
         "asWritten": "{{text}} (जैसा मैंने लिखा)"
-      },
-      "topics": {
-        "line": "मेरा आपके लिए इन्हें ट्रैक करेगी",
-        "thinking": "मेरा विषय खोज रही है"
       },
       "recap": {
         "line": "कमाल! आपने {{stories}} फ़ॉलो किया और {{facts}} जोड़ा। ऐप में पहुँचने के बाद आप और जोड़ सकते हैं। अब चलिए, आपका अनुभव और भी आपका बनाते हैं।",

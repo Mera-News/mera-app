@@ -412,7 +412,6 @@
         "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
         "readLater": "你開啟 App 後就能閱讀這些文章。",
         "aroundWorld": "世界各地",
-        "sample": "{{subject}}的範例新聞",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "梅拉 will keep watching this story for you.",
         "watchingNews": "梅拉 will keep watching the news for you."
@@ -433,10 +432,6 @@
       },
       "options": {
         "asWritten": "{{text}}（照我寫的）"
-      },
-      "topics": {
-        "line": "梅拉會為你追蹤這些主題",
-        "thinking": "梅拉正在找主題"
       },
       "recap": {
         "line": "太棒了！你已追蹤{{stories}}，也新增了{{facts}}。進入 App 後，你還能再新增更多。現在，讓我們把你的體驗變得更貼近你。",

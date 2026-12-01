@@ -479,7 +479,6 @@
         "stillReading": "Mera wciąż czyta. Uzasadnienia pojawią się w Twoim Strumieniu.",
         "readLater": "Te artykuły możesz przeczytać, gdy wejdziesz do aplikacji.",
         "aroundWorld": "na całym świecie",
-        "sample": "Przykładowe wiadomości: {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -500,10 +499,6 @@
       },
       "options": {
         "asWritten": "{{text}} (zapisane dokładnie tak, jak wpisano)"
-      },
-      "topics": {
-        "line": "Mera będzie śledzić te tematy dla Ciebie",
-        "thinking": "Mera szuka tematów"
       },
       "recap": {
         "line": "Świetnie! Śledzisz {{stories}} i masz {{facts}}. Więcej dodasz, gdy będziesz w aplikacji. Zróbmy teraz tak, żeby aplikacja była jeszcze bardziej Twoja.",

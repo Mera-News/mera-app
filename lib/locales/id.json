@@ -412,7 +412,6 @@
         "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
         "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
         "aroundWorld": "di seluruh dunia",
-        "sample": "Contoh berita untuk {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -433,10 +432,6 @@
       },
       "options": {
         "asWritten": "{{text}} (seperti yang saya tulis)"
-      },
-      "topics": {
-        "line": "Mera akan memantau ini untuk Anda",
-        "thinking": "Mera sedang mencari topik"
       },
       "recap": {
         "line": "Hebat! Anda mengikuti {{stories}} dan menambahkan {{facts}}. Anda bisa menambahkan lagi setelah Anda masuk ke aplikasi. Sekarang mari kita buat pengalaman Anda makin terasa milik Anda.",

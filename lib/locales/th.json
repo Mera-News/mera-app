@@ -412,7 +412,6 @@
         "stillReading": "เมร่ายังอ่านอยู่. เหตุผลจะปรากฏในฟีดของคุณ.",
         "readLater": "คุณอ่านบทความเหล่านี้ได้เมื่อเข้าแอปแล้ว.",
         "aroundWorld": "ทั่วโลก",
-        "sample": "ตัวอย่างข่าวเกี่ยวกับ {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "เมร่า will keep watching this story for you.",
         "watchingNews": "เมร่า will keep watching the news for you."
@@ -433,10 +432,6 @@
       },
       "options": {
         "asWritten": "{{text}} (ตามที่ฉันพิมพ์)"
-      },
-      "topics": {
-        "line": "เมร่าจะติดตามเรื่องเหล่านี้ให้คุณ",
-        "thinking": "เมร่ากำลังหาหัวข้อ"
       },
       "recap": {
         "line": "สุดยอดเลย! คุณติดตาม {{stories}} และเพิ่ม {{facts}} ไปแล้ว คุณเพิ่มได้อีกเมื่อเข้าไปในแอป มาปรับให้ประสบการณ์นี้เป็นของคุณมากกว่าเดิมกันเถอะ",

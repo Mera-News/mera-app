@@ -433,7 +433,6 @@
         "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",
         "readLater": "Vous pourrez lire ces articles une fois dans l'application.",
         "aroundWorld": "autour du monde",
-        "sample": "Exemples d'actualités sur {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -454,10 +453,6 @@
       },
       "options": {
         "asWritten": "{{text}} (tel que je l'ai écrit)"
-      },
-      "topics": {
-        "line": "Mera suivra ces sujets pour vous",
-        "thinking": "Mera cherche des sujets"
       },
       "recap": {
         "line": "Super ! Vous avez suivi {{stories}} et ajouté {{facts}}. Vous pourrez en ajouter davantage une fois dans l'application. Maintenant, rendons votre expérience encore plus à vous.",

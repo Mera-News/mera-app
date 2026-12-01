@@ -412,7 +412,6 @@
         "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
         "readLater": "앱에 들어가면 이 기사들을 읽을 수 있어요.",
         "aroundWorld": "전 세계",
-        "sample": "{{subject}} 관련 뉴스 예시",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "메라 will keep watching this story for you.",
         "watchingNews": "메라 will keep watching the news for you."
@@ -433,10 +432,6 @@
       },
       "options": {
         "asWritten": "{{text}} (제가 쓴 그대로)"
-      },
-      "topics": {
-        "line": "메라가 회원님을 위해 이 토픽을 추적합니다",
-        "thinking": "메라가 토픽을 찾는 중"
       },
       "recap": {
         "line": "멋져요! 회원님은 {{stories}}를 팔로우하고 {{facts}}를 추가하셨어요. 앱에 들어가면 더 추가할 수 있어요. 이제 메라와 함께 회원님만의 경험을 더 다듬어 볼까요?",

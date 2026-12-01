@@ -427,7 +427,6 @@
         "stillReading": "Mera hâlâ okuyor. Nedenler Akış'ında görünecek.",
         "readLater": "Bu makaleleri uygulamaya girdiğinde okuyabilirsin.",
         "aroundWorld": "dünyanın dört bir yanından",
-        "sample": "{{subject}} için örnek haberler",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -448,10 +447,6 @@
       },
       "options": {
         "asWritten": "{{text}} (yazdığım gibi)"
-      },
-      "topics": {
-        "line": "Mera bunları senin için takip edecek",
-        "thinking": "Mera konuları buluyor"
       },
       "recap": {
         "line": "Harika! {{stories}} takip ettin ve {{facts}} ekledin. Uygulamaya girdikten sonra daha fazlasını ekleyebilirsin. Şimdi deneyimini daha da sana ait hale getirelim.",

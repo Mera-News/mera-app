@@ -413,7 +413,6 @@
         "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
         "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
         "aroundWorld": "khắp thế giới",
-        "sample": "Vài tin mẫu về {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -434,10 +433,6 @@
       },
       "options": {
         "asWritten": "{{text}} (đúng như tôi đã viết)"
-      },
-      "topics": {
-        "line": "Mera sẽ theo dõi những mục này cho bạn",
-        "thinking": "Mera đang tìm chủ đề"
       },
       "recap": {
         "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Bạn có thể thêm nữa khi vào ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",

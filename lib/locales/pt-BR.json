@@ -429,7 +429,6 @@
         "stillReading": "A Mera ainda está lendo. Os motivos vão aparecer no seu Feed.",
         "readLater": "Você pode ler esses artigos quando estiver no app.",
         "aroundWorld": "do mundo todo",
-        "sample": "Alguns exemplos de notícias sobre {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Mera will keep watching this story for you.",
         "watchingNews": "Mera will keep watching the news for you."
@@ -450,10 +449,6 @@
       },
       "options": {
         "asWritten": "{{text}} (como eu escrevi)"
-      },
-      "topics": {
-        "line": "A Mera vai acompanhar estes temas para você",
-        "thinking": "A Mera está encontrando temas"
       },
       "recap": {
         "line": "Incrível! Você seguiu {{stories}} e adicionou {{facts}}. Você pode adicionar mais quando estiver no app. Agora vamos deixar a sua experiência ainda mais com a sua cara.",

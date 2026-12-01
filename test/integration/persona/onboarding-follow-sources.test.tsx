@@ -3,6 +3,7 @@
 // topics, Back). Sources: the real search and row writers on the in-memory database, the server faked
 // at GraphQL.
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
@@ -54,16 +55,17 @@ const mount = (Step: typeof SourcesStep, news: typeof NEWS = NEWS) =>
 
 let action: ContinueAction | null = null;
 const registry = createBackRegistry();
+const onDone = jest.fn();
 const openFollow = (extra: { counts?: typeof COUNTS; nth?: 1 | 2 } = {}) =>
     render(
         <ContinueContext.Provider value={{ set: (a) => void (action = a) }}>
             <OnboardingBackContext.Provider value={registry}>
-                <FollowStep userId="user-1" counts={extra.counts ?? COUNTS} news={NEWS} nth={extra.nth} onDone={jest.fn()} />
+                <FollowStep userId="user-1" counts={extra.counts ?? COUNTS} news={NEWS} nth={extra.nth} onDone={onDone} />
             </OnboardingBackContext.Provider>
         </ContinueContext.Provider>,
     );
 const field = () => screen.getByTestId('onboarding-follow-field-input');
-const toTopics = () => screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
+const pressContinue = () => act(async () => action!.onPress());
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
@@ -72,134 +74,88 @@ beforeEach(() => {
     mockFollow.mockClear();
     mockUnfollow.mockClear();
     mockState.completions = null;
+    onDone.mockClear();
 });
 
 describe('follow ask page', () => {
-    it('with the blank empty the cycling story examples sit under the blank, and no chips', async () => {
+    it('with the blank empty the cycling story examples sit under it and Continue is off; typing replaces them', async () => {
         await openFollow();
         expect(await screen.findByTestId('chat-sample')).toBeTruthy();
-        expect(screen.queryByText(/big today/)).toBeNull();
+        expect(action).toMatchObject({ enabled: false });
         await fireEvent.changeText(field(), 'Formula 1');
         expect(screen.queryByTestId('chat-sample')).toBeNull();
     });
 
-    it('typing shows the dropdown with Mera’s rows first and the as-written row last', async () => {
+    it('the matches sit under the blank, no overlay: Mera’s rows first, the reader’s words last', async () => {
         mockState.completions = [
-            { label: 'Formula', search: 'Formula', own: true },
             { label: 'Formula 1', search: 'Formula 1 racing' },
-            { label: 'Formula E', search: 'Formula E racing' },
+            { label: 'Max Verstappen', search: 'Max Verstappen' },
         ];
-        await openFollow();
-        await fireEvent.changeText(field(), 'Formula');
-        expect(await screen.findByText('Pick the one you mean.')).toBeTruthy();
-        expect(screen.getByTestId('onboarding-follow-pick-0')).toBeTruthy();
-        expect(screen.getByTestId('onboarding-follow-pick-1')).toBeTruthy();
-        expect(screen.getByText('Formula (as I wrote it)')).toBeTruthy();
-        expect(screen.getByTestId('onboarding-follow-pick-own')).toBeTruthy();
-        expect(action).toBeNull();
-    });
-
-    it('offline, only the as-written row shows', async () => {
         await openFollow();
         await fireEvent.changeText(field(), 'Formula 1');
-        await screen.findByTestId('onboarding-follow-pick-own');
-        expect(screen.queryByTestId('onboarding-follow-pick-0')).toBeNull();
+        expect(await screen.findByText('Pick the one you mean.')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-follow-pick-0')).toBeTruthy();
+        expect(screen.getByText('Formula 1 (as I wrote it)')).toBeTruthy();
+        expect(StyleSheet.flatten(screen.getByTestId('onboarding-follow-pick').props.style)?.position).toBeUndefined();
     });
 
-    it('one tap follows, thinks, then shows the story’s one topic as a chip with Continue', async () => {
-        mockState.completions = [
-            { label: 'Formula', search: 'Formula', own: true },
-            { label: 'Formula 1', search: 'Formula 1 racing' },
-        ];
+    it('a tap fills the blank and turns Continue on without following; Continue follows and moves on', async () => {
+        mockState.completions = [{ label: 'Formula 1', search: 'Formula 1 racing' }];
         await openFollow();
-        await fireEvent.changeText(field(), 'Formula');
+        await fireEvent.changeText(field(), 'F1');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-0'));
-        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1 racing' }));
-        expect(screen.getByTestId('onboarding-thinking').props.accessibilityRole).toBe('progressbar');
-        expect(action).toBeNull();
-
-        await toTopics();
-        expect(screen.getByText('Mera will track these for you')).toBeTruthy();
-        expect(screen.getByText('Formula 1 racing')).toBeTruthy();
         expect(field().props.value).toBe('Formula 1');
-        // Still editable before Continue: a tap goes back to the pick.
-        expect(field().props.editable).toBe(true);
+        expect(screen.queryByTestId('onboarding-follow-pick')).toBeNull();
         expect(action).toMatchObject({ enabled: true });
+        expect(mockFollow).not.toHaveBeenCalled();
+
+        await pressContinue();
+        expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1 racing' });
+        expect(onDone).toHaveBeenCalled();
     });
 
-    it('a follow the app could not make says so and goes back to the choices', async () => {
+    it('editing after a tap turns Continue off and brings the matches back', async () => {
+        await openFollow();
+        await fireEvent.changeText(field(), 'NS rail strike');
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        expect(action).toMatchObject({ enabled: true });
+        await fireEvent.changeText(field(), 'NS rail strikes');
+        expect(action).toMatchObject({ enabled: false });
+        expect(await screen.findByTestId('onboarding-follow-pick-own')).toBeTruthy();
+    });
+
+    it('a follow the app could not make says so and stays on the page', async () => {
         const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
         mockFollow.mockResolvedValueOnce('skipped');
         await openFollow();
         await fireEvent.changeText(field(), 'NS rail strike');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
-        await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
-        expect(await screen.findByTestId('onboarding-follow-pick-own')).toBeTruthy();
+        await pressContinue();
+        expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", '');
+        expect(onDone).not.toHaveBeenCalled();
+        error.mockRestore();
     });
 
-    it('a tap on the filled blank in the topics edits it: the follow is undone and the pick is back', async () => {
-        await openFollow();
-        await fireEvent.changeText(field(), 'Formula 1');
-        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
-        await toTopics();
-        expect(field().props.editable).not.toBe(false);
-
-        await act(async () => {
-            await fireEvent(field(), 'focus');
-        });
-        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Formula 1'));
-        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
-        expect(field().props.value).toBe('Formula 1');
+    it('a later visit shows the saved story with Continue on, and Continue follows nothing new', async () => {
+        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch general election' });
+        mockFollow.mockClear();
+        await openFollow({ counts: { ...COUNTS, follows: 1 } });
+        await waitFor(() => expect(field().props.value).toBe('Dutch general election'));
+        expect(action).toMatchObject({ enabled: true });
+        await pressContinue();
+        expect(mockFollow).not.toHaveBeenCalled();
+        expect(onDone).toHaveBeenCalled();
     });
 
-    it('Back in the topics unfollows and returns to the pick with the typed text kept', async () => {
-        await openFollow();
-        await fireEvent.changeText(field(), 'Formula 1');
-        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
-        await toTopics();
-
-        await act(() => void registry.closeTop());
-        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Formula 1'));
-        await screen.findByTestId('onboarding-follow-pick-own');
-        expect(field().props.value).toBe('Formula 1');
-        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
-    });
-
-    it('a later visit shows the story’s topic with Continue, and Back leaves it alone', async () => {
+    it('editing a saved story replaces it on Continue; the old one goes only then', async () => {
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch general election' });
         await openFollow({ counts: { ...COUNTS, follows: 1 } });
-        await toTopics();
-        expect(screen.getByText('Dutch general election')).toBeTruthy();
-        expect(action).toMatchObject({ enabled: true });
-        expect(registry.closeTop()).toBe(false);
-        expect(mockUnfollow).not.toHaveBeenCalled();
-    });
-
-    it('a later visit stays editable: a tap brings back the pick with the words, and the old follow goes only on Continue', async () => {
-        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch general election' });
-        const onDone = jest.fn();
-        await render(
-            <ContinueContext.Provider value={{ set: (a) => void (action = a) }}>
-                <OnboardingBackContext.Provider value={registry}>
-                    <FollowStep userId="user-1" counts={{ ...COUNTS, follows: 1 }} news={NEWS} onDone={onDone} />
-                </OnboardingBackContext.Provider>
-            </ContinueContext.Provider>,
-        );
-        await toTopics();
-        expect(field().props.editable).not.toBe(false);
-        await act(async () => {
-            await fireEvent(field(), 'focus');
-        });
-        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
-        expect(field().props.value).toBe('Dutch general election') // the words the page showed;
-        // Leaving mid-edit keeps the old follow.
-        expect(mockUnfollow).not.toHaveBeenCalled();
-
+        await waitFor(() => expect(field().props.value).toBe('Dutch general election'));
         await fireEvent.changeText(field(), 'Formula 1');
+        expect(action).toMatchObject({ enabled: false });
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
-        await toTopics();
         expect(mockUnfollow).not.toHaveBeenCalled();
-        await act(async () => action!.onPress());
+        await pressContinue();
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch general election'));
         expect(onDone).toHaveBeenCalled();
     });

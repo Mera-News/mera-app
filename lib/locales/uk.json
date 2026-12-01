@@ -479,7 +479,6 @@
         "stillReading": "Мера ще читає. Пояснення з'являться у вашій Стрічці.",
         "readLater": "Ці статті можна прочитати, коли ви відкриєте застосунок.",
         "aroundWorld": "з усього світу",
-        "sample": "Приклади новин: {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "Мера will keep watching this story for you.",
         "watchingNews": "Мера will keep watching the news for you."
@@ -500,10 +499,6 @@
       },
       "options": {
         "asWritten": "{{text}} (як я написав)"
-      },
-      "topics": {
-        "line": "Мера відстежуватиме це для вас",
-        "thinking": "Мера шукає теми"
       },
       "recap": {
         "line": "Чудово! Ви відстежили {{stories}} і додали {{facts}}. Більше можна додати, щойно ви будете в застосунку. Тепер зробімо ваш досвід ще більш особистим.",

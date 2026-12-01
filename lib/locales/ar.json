@@ -504,7 +504,6 @@
         "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
         "readLater": "يمكنك قراءة هذه المقالات حين تفتح التطبيق.",
         "aroundWorld": "حول العالم",
-        "sample": "أمثلة من الأخبار عن {{subject}}",
         "worldIntro": "Here's how your news will look.",
         "watchingStory": "ميرا will keep watching this story for you.",
         "watchingNews": "ميرا will keep watching the news for you."
@@ -525,10 +524,6 @@
       },
       "options": {
         "asWritten": "{{text}} (كما كتبته)"
-      },
-      "topics": {
-        "line": "ستتابع ميرا هذه المواضيع لأجلك",
-        "thinking": "تبحث ميرا عن مواضيع"
       },
       "recap": {
         "line": "رائع! لديك الآن {{stories}} تتابعها، و{{facts}} في ملفك. يمكنك إضافة المزيد بعد دخولك إلى التطبيق. والآن لنجعل تجربتك أكثر ملاءمة لك.",
