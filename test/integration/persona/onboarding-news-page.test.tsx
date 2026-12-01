@@ -1,4 +1,4 @@
-// One onboarding news page: its heading and faint line, a large first card, compact rest, Mera's note on a
+// One onboarding news page: its heading with the subject on a highlighter, compact cards (full ones on a fact page), Mera's note on a
 // fact's cards, the loading, empty and error states, and a tap that opens nothing.
 import React from 'react';
 import { StyleSheet } from 'react-native';
@@ -9,6 +9,7 @@ import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
+import { currentColors } from '@/lib/theme/tokens';
 
 const row = (id: string, extra: Partial<ForYouSuggestion> = {}) =>
     ({
@@ -35,34 +36,62 @@ const page = (props: Partial<React.ComponentProps<typeof NewsPage>> & { kind: Re
 beforeAll(initI18nEn);
 afterEach(() => jest.restoreAllMocks());
 
-it('world: heading, the world line, the first card large and the rest compact', async () => {
+// The heading is one header Text; its subject is a nested Text on a highlighter.
+const subjectOf = (heading: ReturnType<typeof screen.getByText>, text: string) => {
+    expect(heading).toHaveTextContent(new RegExp(text));
+    // The subject is a Text of its own, inside the heading, carrying the highlighter (itself or a Text around it).
+    const lit = screen.getAllByText(text).filter((n) => {
+        for (let at: typeof n | null = n; at; at = at.parent) if (StyleSheet.flatten(at.props.style)?.backgroundColor === highlight()) return true;
+        return false;
+    });
+    expect(lit).toHaveLength(1);
+};
+// The mark colour at 38 percent, read from the token so a palette change moves both.
+const highlight = () => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(currentColors().accentMark.slice(i, i + 2), 16));
+    return `rgba(${r}, ${g}, ${b}, 0.38)`;
+};
+
+it('world: the heading holds "around the world" on a highlighter, no world line, every card compact', async () => {
     await page({ kind: 'world', group: group({ cards: [headline('w1'), headline('w2'), headline('w3')] }) });
     const heading = screen.getByText('Top headlines from around the world');
     expect(heading.props.accessibilityRole).toBe('header');
     expect(StyleSheet.flatten(heading.props.style)).toMatchObject({ fontSize: 26, lineHeight: 37, fontWeight: '700' });
-    expect(screen.getByText('Tap Continue to tell Mera where you live.')).toBeTruthy();
-    expect(screen.getByTestId('onboarding-news-scroll')).toBeTruthy();
-    expect(screen.getByTestId('onboarding-card-w1')).toBeTruthy();
-    expect(screen.getByTestId('onboarding-card-w3')).toBeTruthy();
-    // The large card carries a hero; the compact rows do not draw one.
-    expect(screen.getAllByTestId(/^onboarding-card-/)).toHaveLength(3);
-});
-
-it('country: the heading names the country in the app language and no faint line', async () => {
-    await page({ kind: 'country', group: group({ key: 'country', kind: 'country', subject: 'NL', cards: [headline('c1')] }) });
-    expect(screen.getByText('Top headlines from the Netherlands')).toBeTruthy();
+    subjectOf(heading, 'around the world');
     expect(screen.queryByText('Tap Continue to tell Mera where you live.')).toBeNull();
+    expect(screen.getByTestId('onboarding-news-scroll')).toBeTruthy();
+    expect(screen.getAllByTestId(/^onboarding-card-/)).toHaveLength(3);
+    expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(3);
 });
 
-it('follow: the story title is the heading, under the success line', async () => {
+it('country: the country in the app language is highlighted, every card compact', async () => {
+    await page({ kind: 'country', group: group({ key: 'country', kind: 'country', subject: 'NL', cards: [headline('c1'), headline('c2')] }) });
+    const heading = screen.getByText('Top headlines from the Netherlands');
+    expect(heading.props.accessibilityRole).toBe('header');
+    subjectOf(heading, 'the Netherlands');
+    expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
+});
+
+it('follow: "Sample news for" the story title on a highlighter, under the success line, compact cards', async () => {
     await page({
         kind: 'follow',
-        moment: "Amazing, you're following your first story!",
-        group: group({ key: 'follow:s1', kind: 'follow', subject: 'Dutch elections', cards: [{ kind: 'row', key: 'r1', suggestion: row('r1') }] }),
+        moment: 'Amazing, you followed your first story!',
+        group: group({
+            key: 'follow:s1',
+            kind: 'follow',
+            subject: 'Dutch elections',
+            cards: [
+                { kind: 'row', key: 'r1', suggestion: row('r1') },
+                { kind: 'row', key: 'r2', suggestion: row('r2') },
+            ],
+        }),
     });
-    expect(screen.getByText("Amazing, you're following your first story!")).toBeTruthy();
-    expect(screen.getByText('Dutch elections')).toBeTruthy();
+    expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
+    const heading = screen.getByText('Sample news for Dutch elections');
+    expect(heading.props.accessibilityRole).toBe('header');
+    subjectOf(heading, 'Dutch elections');
     expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
+    expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
 });
 
 it('fact: the fact heading, the statement, Mera’s note and the still-reading line', async () => {
@@ -78,8 +107,11 @@ it('fact: the fact heading, the statement, Mera’s note and the still-reading l
             ],
         }),
     });
-    expect(screen.getByText('Headlines for your fact')).toBeTruthy();
-    expect(screen.getByText('I cycle to work')).toBeTruthy();
+    const heading = screen.getByText('Sample news for I cycle to work');
+    expect(heading.props.accessibilityRole).toBe('header');
+    subjectOf(heading, 'I cycle to work');
+    // A fact page keeps its full cards: no compact rows.
+    expect(screen.queryAllByTestId('compact-card-footer')).toHaveLength(0);
     expect(screen.getAllByTestId('onboarding-why')).toHaveLength(1);
     expect(screen.getByText('Mera is still reading. Reasons will be in your Feed.')).toBeTruthy();
 });

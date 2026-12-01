@@ -24,7 +24,7 @@ function useReadLater() {
     return () => toastManager.showInfo(t('onboarding.v2.news.readLater'));
 }
 
-/** World, country and follow pages: the compact card, for every card after the first. */
+/** World, country and follow pages: the compact card. */
 export function CompactNewsCard({ card }: { card: Exclude<OnboardingCard, FactCard> }) {
     const readLater = useReadLater();
     const common = { testID: `onboarding-card-${cardKey(card)}`, recyclingKey: cardKey(card), onPress: readLater };
@@ -47,42 +47,6 @@ export function CompactNewsCard({ card }: { card: Exclude<OnboardingCard, FactCa
     const s = card.suggestion;
     return (
         <ArticleCompactCardBase
-            {...common}
-            imageUrl={s.image_url}
-            titleEnglish={s.title_en}
-            titleOriginal={s.title_original ?? undefined}
-            sourceLanguage={s.language_code ?? undefined}
-            pubDate={s.firstPubDate ?? s.createdAt}
-            languageCode={s.language_code}
-            countryCode={s.country_code}
-            publicationName={s.publication_name}
-        />
-    );
-}
-
-/** World, country and follow pages: the first card, large, the same base the fact card uses, with no note. */
-export function LargeNewsCard({ card }: { card: Exclude<OnboardingCard, FactCard> }) {
-    const readLater = useReadLater();
-    const common = { testID: `onboarding-card-${cardKey(card)}`, recyclingKey: cardKey(card), flat: true, onPress: readLater };
-    if (card.kind === 'headline') {
-        const a = card.article;
-        return (
-            <ArticleCardBase
-                {...common}
-                imageUrl={a.image_url}
-                titleEnglish={a.title_en ?? undefined}
-                titleOriginal={a.title}
-                sourceLanguage={a.original_language_code ?? undefined}
-                pubDate={a.pubDate}
-                languageCode={a.original_language_code}
-                countryCode={a.publicationSource?.country_code}
-                publicationName={a.publicationSource?.publication_name ?? null}
-            />
-        );
-    }
-    const s = card.suggestion;
-    return (
-        <ArticleCardBase
             {...common}
             imageUrl={s.image_url}
             titleEnglish={s.title_en}

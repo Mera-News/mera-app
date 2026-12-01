@@ -1,6 +1,6 @@
-// One onboarding news page: ONE answer's group under its heading, in the only scroller on the page.
-// The first card of a world, country or follow page is large and the rest compact; a fact page draws
-// every card full with Mera's note. Cards open nothing during onboarding (NewsCard).
+// One onboarding news page: ONE answer's group under its heading (the subject on a highlighter), in the
+// only scroller on the page. World, country and follow pages draw compact cards; a fact page draws every
+// card full with Mera's note. Cards open nothing during onboarding (NewsCard).
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +14,8 @@ import { notifyScrollTick } from '@/lib/visibility-tick';
 import { countryInSentence } from '../flow/country-name';
 import type { OnboardingNewsGroup } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
-import { cardKey, CompactNewsCard, FullNewsCard, LargeNewsCard } from './NewsCard';
+import Highlight from './Highlight';
+import { cardKey, CompactNewsCard, FullNewsCard } from './NewsCard';
 import Shimmer from './Shimmer';
 
 interface NewsPageProps {
@@ -26,6 +27,9 @@ interface NewsPageProps {
     testID: string;
 }
 
+/** Stands for the subject in the translated sentence; a private-use character no language uses. */
+const MARK = '\uE000';
+
 export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsPageProps) {
     const { t } = useTranslation();
     const colors = useColors();
@@ -33,9 +37,25 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
     const language = useAppLanguage();
     const insets = useSafeAreaInsets();
 
-    const headingStyle = [styles.heading, { color: colors.ink }, dir.text];
     const faint = [styles.faint, { color: colors.ink3 }, dir.text];
-    const dynamic = (text: string, style: object) => <TranslatableDynamic text={text} style={{ ...style, ...dir.text }} failedGlyph="decorative" />;
+
+    const subject =
+        kind === 'world'
+            ? t('onboarding.v2.news.aroundWorld')
+            : kind === 'country'
+              ? group?.subject
+                  ? countryInSentence(group.subject, language)
+                  : ''
+              : (group?.subject ?? '');
+    // The sentence around the subject is translated with a marker where the subject goes and split on
+    // it, so a language that puts the subject first or last still reads right.
+    const sentence =
+        kind === 'world'
+            ? t('onboarding.v2.news.world', { place: MARK })
+            : kind === 'country'
+              ? t('onboarding.v2.news.country', { country: MARK })
+              : t('onboarding.v2.news.sample', { subject: MARK });
+    const [before, after = ''] = sentence.split(MARK);
 
     const timedOut = !!group?.cards.some((c) => c.kind === 'fact' && c.why === 'timedOut');
     const status = group?.status ?? 'loading';
@@ -45,21 +65,20 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
         <View style={styles.root} testID={testID}>
             <View style={styles.header}>
                 {moment ? <Text style={[styles.moment, { color: colors.ink }, dir.text]}>{moment}</Text> : null}
-                {kind === 'follow' && group?.subject ? (
-                    dynamic(group.subject, { ...styles.heading, color: colors.ink })
-                ) : (
-                    <Text accessibilityRole="header" style={headingStyle}>
-                        {kind === 'world'
-                            ? t('onboarding.v2.news.world', { place: t('onboarding.v2.news.aroundWorld') })
-                            : kind === 'country'
-                              ? t('onboarding.v2.news.country', { country: group?.subject ? countryInSentence(group.subject, language) : '' })
-                              : kind === 'fact'
-                                ? t('onboarding.v2.news.factHeading')
-                                : ''}
-                    </Text>
-                )}
-                {kind === 'world' ? <Text style={faint}>{t('onboarding.v2.world.line')}</Text> : null}
-                {kind === 'fact' && group?.subject ? dynamic(group.subject, { ...styles.faint, color: colors.ink3 }) : null}
+                <Text accessibilityRole="header" style={[styles.heading, { color: colors.ink }, dir.text]}>
+                    {before}
+                    {subject ? (
+                        <Highlight>
+                            {kind === 'follow' || kind === 'fact' ? (
+                                // Nested in the heading Text, so it takes the heading's size and weight.
+                                <TranslatableDynamic text={subject} style={{ ...styles.heading, color: colors.ink, ...dir.text }} failedGlyph="decorative" />
+                            ) : (
+                                subject
+                            )}
+                        </Highlight>
+                    ) : null}
+                    {after}
+                </Text>
             </View>
             <ScrollView
                 testID="onboarding-news-scroll"
@@ -70,14 +89,8 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
                 onContentSizeChange={notifyScrollTick}
             >
                 {/* No gap of our own between cards: the Feed's rows sit on their hairlines. */}
-                {cards.map((card, i) =>
-                    card.kind === 'fact' ? (
-                        <FullNewsCard key={cardKey(card)} card={card} />
-                    ) : i === 0 ? (
-                        <LargeNewsCard key={cardKey(card)} card={card} />
-                    ) : (
-                        <CompactNewsCard key={cardKey(card)} card={card} />
-                    ),
+                {cards.map((card) =>
+                    card.kind === 'fact' ? <FullNewsCard key={cardKey(card)} card={card} /> : <CompactNewsCard key={cardKey(card)} card={card} />,
                 )}
                 {status === 'loading' && cards.length === 0 ? (
                     <Shimmer label={t('onboarding.v2.news.reading')} bars={['100%', '80%', '60%']} barHeight={14} />

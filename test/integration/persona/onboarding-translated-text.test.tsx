@@ -41,12 +41,15 @@ it('the fact statement renders through the translator', async () => {
     await render(<NewsPage kind="fact" group={fact} onRetry={jest.fn()} testID="p" />);
     expect(await screen.findByText('मैं काम पर साइकिल चलाता हूं')).toBeTruthy();
     expect(screen.queryByText('I cycle to work')).toBeNull();
+    // The translated statement sits inside the one header heading, on the highlighter.
+    expect(screen.getByRole('header')).toHaveTextContent(/मैं काम पर साइकिल चलाता हूं/);
 });
 
 it('the followed story title renders through the translator', async () => {
     const follow = groups[1];
     await render(<NewsPage kind="follow" group={follow} onRetry={jest.fn()} testID="p" />);
     expect(await screen.findByText('डच चुनाव')).toBeTruthy();
+    expect(screen.getByRole('header')).toHaveTextContent(/डच चुनाव/);
 });
 
 it('a news card title renders through the translator', async () => {

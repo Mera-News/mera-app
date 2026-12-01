@@ -22,12 +22,13 @@ export const ONBOARDING_STEPS = [
     'fact1News',
     'fact2',
     'fact2News',
+    'recap',
     'sources',
     'notifications',
 ] as const;
 export type OnboardingStepId = (typeof ONBOARDING_STEPS)[number];
 /** Screens with one message and a button, not counted in the dots. */
-export const MESSAGE_STEPS = ['meet', 'followIntro', 'factsIntro'] as const;
+export const MESSAGE_STEPS = ['meet', 'followIntro', 'factsIntro', 'recap'] as const;
 export type MessageStepId = (typeof MESSAGE_STEPS)[number];
 
 export const MIN_FOLLOWS = 1;
@@ -82,10 +83,10 @@ export function nextStep(step: OnboardingStepId): OnboardingStepId | null {
     return ONBOARDING_STEPS[ONBOARDING_STEPS.indexOf(step) + 1] ?? null;
 }
 
-/** Where Skip leads: follow2 to the facts message, fact2 to Sources, Sources to Notifications. */
+/** Where Skip leads: follow2 to the facts message, fact2 to the recap, Sources to Notifications. */
 export function skipStep(step: OnboardingStepId): OnboardingStepId | null {
     if (step === 'follow2') return 'factsIntro';
-    if (step === 'fact2') return 'sources';
+    if (step === 'fact2') return 'recap';
     return step === 'sources' ? 'notifications' : null;
 }
 

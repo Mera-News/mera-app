@@ -3,11 +3,11 @@
 // (each has its own test); this file covers what the flow owns: the page order, the floating Continue,
 // Skip, resume, Back and the finish.
 import React from 'react';
-import { BackHandler } from 'react-native';
+import { BackHandler, StyleSheet } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { firstUnmetStep, previousStep, resolveStep } from '@/components/custom/onboarding/flow/onboarding-step';
+import { dotNumber, firstUnmetStep, isMessageStep, previousStep, resolveStep } from '@/components/custom/onboarding/flow/onboarding-step';
 import OnboardingFlow from '@/components/custom/onboarding/OnboardingFlow';
 import { AccountService } from '@/lib/account-service';
 import { addFact } from '@/lib/database/services/fact-service';
@@ -40,7 +40,7 @@ jest.mock('@/components/custom/onboarding/steps/NotificationsStep', () => ({
     default: ({ onFinish }: { onFinish: (h: number[]) => void }) => {
         const { useContinue: register } = jest.requireActual('@/components/custom/onboarding/flow/continue');
         const { Pressable: P, Text: T } = jest.requireActual('react-native');
-        register({ enabled: true, label: 'Finish', onPress: () => onFinish([8, 18]) });
+        register({ enabled: true, label: 'Finish', wide: true, onPress: () => onFinish([8, 18]) });
         return (
             <P testID="stub-finish" onPress={() => onFinish([8, 18])}>
                 <T>finish</T>
@@ -123,6 +123,16 @@ describe('the step rules', () => {
         expect(firstUnmetStep({ country: 'NL', follows: 1, facts: 1, sources: 0 })).toBe('sources');
     });
 
+    it('the recap sits between the second fact page and Sources, has no dots, and Back skips a missing fact page', () => {
+        expect(isMessageStep('recap')).toBe(true);
+        expect(dotNumber('recap')).toBeNull();
+        expect(resolveStep('recap', ZERO)).toBe('recap');
+        expect(previousStep('recap', full)).toBe('fact2News');
+        expect(previousStep('recap', { ...full, facts: 1 })).toBe('fact2');
+        expect(previousStep('sources', full)).toBe('recap');
+        expect(firstUnmetStep({ country: 'NL', follows: 1, facts: 1, sources: 0 })).toBe('sources');
+    });
+
     it('Back from the facts message with one follow lands on the empty second follow', () => {
         expect(previousStep('factsIntro', { ...ZERO, country: 'NL', follows: 1 })).toBe('follow2');
         expect(previousStep('factsIntro', full)).toBe('follow2News');
@@ -148,6 +158,7 @@ describe('the page order', () => {
         };
         await to('onboarding-step-country');
         await to('onboarding-news-country');
+        expect(screen.getByTestId('stub-moment').props.children).toBe('Nice, Mera knows where you live!');
         await to('onboarding-follow-intro');
         await fireEvent.press(screen.getByTestId('onboarding-follow-intro-continue'));
         await screen.findByTestId('onboarding-step-follow1');
@@ -155,7 +166,7 @@ describe('the page order', () => {
         expect(screen.getByTestId('stub-moment').props.children).toBe("Amazing, you followed your first story!");
         await to('onboarding-step-follow2');
         await to('onboarding-news-follow2');
-        expect(screen.getByTestId('stub-moment').props.children).toBe('');
+        expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you followed your second story!');
         await to('onboarding-facts-intro');
         await fireEvent.press(screen.getByTestId('onboarding-facts-intro-continue'));
         await screen.findByTestId('onboarding-step-fact1');
@@ -163,8 +174,17 @@ describe('the page order', () => {
         expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you added your first fact!');
         await to('onboarding-step-fact2');
         await to('onboarding-news-fact2');
-        await to('onboarding-step-sources');
+        expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you added your second fact!');
+        await to('onboarding-recap');
+        expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('You followed 2 stories and added 2 facts.');
+        expect(screen.queryByTestId('onboarding-step-dots')).toBeNull();
+        await fireEvent.press(screen.getByTestId('onboarding-recap-continue'));
+        await screen.findByTestId('onboarding-step-sources');
+        // The floating Continue throws a shadow; Notifications' wide one is full width with none.
+        expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style)).toMatchObject({ shadowOpacity: 0.35 });
         await to('stub-finish');
+        expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style)).toMatchObject({ height: 54, borderRadius: 27, width: '100%' });
+        expect(StyleSheet.flatten(screen.getByTestId('onboarding-continue').props.style).shadowOpacity).toBeUndefined();
         expect(screen.getByTestId('onboarding-continue')).toHaveTextContent('Finish');
         expect(await getSetting('onboarding_step')).toBe('notifications');
     }, 30000);
@@ -178,6 +198,13 @@ describe('the page order', () => {
             await saveOnboardingCountry('NL');
         });
         await waitFor(() => expect(continueState()).toEqual({ disabled: false }));
+    });
+
+    it('the world page has no success line', async () => {
+        await setSetting('onboarding_step', 'world');
+        await open();
+        await screen.findByTestId('onboarding-news-world');
+        expect(screen.getByTestId('stub-moment').props.children).toBe('');
     });
 
     it('the dots read 7 pages', async () => {
@@ -210,6 +237,8 @@ describe('skip', () => {
         await open();
         await screen.findByTestId('onboarding-step-fact2');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
+        await screen.findByTestId('onboarding-recap');
+        await fireEvent.press(screen.getByTestId('onboarding-recap-continue'));
         await screen.findByTestId('onboarding-step-sources');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
         await screen.findByTestId('stub-finish');
@@ -228,6 +257,16 @@ describe('resume', () => {
         await fireEvent.press(await screen.findByTestId('stub-start'));
         await screen.findByTestId('onboarding-news-world');
         await waitFor(async () => expect(await getSetting('onboarding_step')).toBe('world'));
+    });
+
+    it('a stored recap resumes on the recap', async () => {
+        await saveOnboardingCountry('NL');
+        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
+        await addFact('I work as a nurse');
+        await setSetting('onboarding_step', 'recap');
+        await open();
+        await screen.findByTestId('onboarding-recap');
+        expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('You followed 1 story and added 1 fact.');
     });
 
     it('a stored ask page reopens, a stored news page with its answer reopens too', async () => {
@@ -287,6 +326,28 @@ describe('back', () => {
         await screen.findByTestId('stub-start');
         await pressBack();
         expect(screen.getByTestId('stub-start')).toBeTruthy();
+    });
+});
+
+describe('back from the recap', () => {
+    const fromRecap = async (facts: string[]) => {
+        await saveOnboardingCountry('NL');
+        await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
+        for (const f of facts) await addFact(f);
+        await setSetting('onboarding_step', 'recap');
+        await open();
+        await screen.findByTestId('onboarding-recap');
+        await fireEvent.press(screen.getByTestId('onboarding-back'));
+    };
+
+    it('lands on the second fact page with two facts', async () => {
+        await fromRecap(['I work as a nurse', 'I cycle to work']);
+        await screen.findByTestId('onboarding-news-fact2');
+    });
+
+    it('lands on the second fact blank with one', async () => {
+        await fromRecap(['I work as a nurse']);
+        await screen.findByTestId('onboarding-step-fact2');
     });
 });
 

@@ -1,5 +1,5 @@
 // The Mera mark in first launch and onboarding (owner): only on the disclaimer (small), Meet Mera and
-// the follow message (big); none on the question steps; at most one on screen; and the sign-in gate
+// the message screens (big); none on the question steps; at most one on screen; and the sign-in gate
 // holds it still where the disclaimer's stood.
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
@@ -56,6 +56,13 @@ it('the follow message draws exactly one mark', async () => {
     await setSetting('onboarding_step', 'followIntro');
     await openFlow();
     await screen.findByTestId('onboarding-follow-intro');
+    expect(marks()).toHaveLength(1);
+});
+
+it('the recap draws exactly one mark', async () => {
+    await setSetting('onboarding_step', 'recap');
+    await openFlow();
+    await screen.findByTestId('onboarding-recap');
     expect(marks()).toHaveLength(1);
 });
 

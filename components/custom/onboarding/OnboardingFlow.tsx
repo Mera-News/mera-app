@@ -1,5 +1,5 @@
 // The onboarding flow, one page at a time: Meet Mera, the world's news, then country, one or two
-// follows, one or two facts, sources and notification hours. Each question is an ask page followed by a
+// follows, one or two facts, a recap, sources and notification hours. Each question is an ask page followed by a
 // news page for its answer; a floating Continue (flow/continue.ts) moves on. Mounted only by
 // OnboardingScreen (the one chokepoint).
 //
@@ -80,6 +80,7 @@ const INTROS = {
     followIntro: { key: 'followIntro', id: 'follow-intro' },
     factsIntro: { key: 'factsIntro', id: 'facts-intro' },
 } as const;
+const RECAP_ID = 'recap';
 
 const ASK_STEPS = {
     country: CountryStep,
@@ -93,11 +94,11 @@ const ASK_STEPS = {
 /** The news page after each ask, and the page it shows. */
 const NEWS_PAGES = {
     world: { kind: 'world', id: 'world' },
-    countryNews: { kind: 'country', id: 'country' },
+    countryNews: { kind: 'country', id: 'country', moment: 'onboarding.v2.moments.country' },
     follow1News: { kind: 'follow', id: 'follow1', nth: 1, moment: 'onboarding.v2.moments.firstFollow' },
-    follow2News: { kind: 'follow', id: 'follow2', nth: 2 },
+    follow2News: { kind: 'follow', id: 'follow2', nth: 2, moment: 'onboarding.v2.moments.secondFollow' },
     fact1News: { kind: 'fact', id: 'fact1', nth: 1, moment: 'onboarding.v2.moments.firstFact' },
-    fact2News: { kind: 'fact', id: 'fact2', nth: 2 },
+    fact2News: { kind: 'fact', id: 'fact2', nth: 2, moment: 'onboarding.v2.moments.secondFact' },
 } as const;
 
 /** A news page registers its own Continue: always on, on to the next page. */
@@ -212,7 +213,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             <View style={[styles.root, { backgroundColor: colors.base }]}>
                 {renderStep()}
                 {step && counts && action ? (
-                    <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={action.onPress} />
+                    <ContinueButton label={action.label ?? t('onboarding.v2.top.continue')} enabled={action.enabled} onPress={action.onPress} wide={action.wide} />
                 ) : null}
             </View>
         </ContinueContext.Provider>
@@ -242,6 +243,26 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         onBack={prev ? () => goTo(prev) : undefined}
                         testID={`onboarding-${intro.id}`}
                         buttonTestID={`onboarding-${intro.id}-continue`}
+                    />
+                </View>
+            );
+        }
+
+        if (step === 'recap') {
+            const prev = previousStep(step, counts);
+            const next = nextStep(step);
+            return (
+                <View style={styles.root} testID="onboarding-screen">
+                    <MessageStep
+                        line={t('onboarding.v2.recap.line', {
+                            stories: t('onboarding.v2.recap.stories', { count: counts.follows }),
+                            facts: t('onboarding.v2.recap.facts', { count: counts.facts }),
+                        })}
+                        button={t('onboarding.v2.recap.continue')}
+                        onNext={() => next && goTo(next)}
+                        onBack={prev ? () => goTo(prev) : undefined}
+                        testID={`onboarding-${RECAP_ID}`}
+                        buttonTestID={`onboarding-${RECAP_ID}-continue`}
                     />
                 </View>
             );
