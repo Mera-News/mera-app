@@ -3157,36 +3157,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Cho Mera biết bạn muốn xem thêm tin về gì",
-      "addHome": "Thêm nơi bạn sống"
+      "moreNews": "Tôi muốn đọc thêm tin tức về",
+      "addHome": "Thêm nơi tôi sống"
     },
-    "askNews": "Hỏi về bất cứ điều gì trong tin tức",
+    "askNews": "Tôi có một câu hỏi về tin tức",
     "interest": {
       "change": "Đổi dữ kiện này",
       "remove": "Xóa dữ kiện này"
     },
     "stories": {
       "follow": "Theo dõi một câu chuyện",
-      "name": "Nêu tên một câu chuyện để theo dõi"
+      "name": "Tôi muốn theo dõi một câu chuyện"
     },
     "world": {
-      "family": "Cho Mera biết một nơi bạn quan tâm",
-      "behind": "Hỏi điều gì đứng sau một tiêu đề"
+      "family": "Một nơi tôi quan tâm là",
+      "behind": "Điều gì nằm đằng sau một tiêu đề tôi đã thấy?"
     },
     "checks": {
       "claim": "Kiểm chứng một nhận định",
-      "quote": "Hỏi một câu trích dẫn có thật không"
+      "quote": "Câu trích dẫn này có thật không?"
     },
     "library": {
-      "likeToRead": "Cho Mera biết bạn thích đọc gì"
+      "likeToRead": "Tôi thích đọc về"
     },
     "facts": {
-      "change": "Đổi thông tin của bạn",
+      "change": "Thay đổi thông tin về tôi",
       "remove": "Xóa một thông tin"
     },
     "sources": {
-      "whoBehind": "Hỏi ai đứng sau một ấn phẩm",
-      "whatFollow": "Cho Mera biết bạn thích đọc gì"
+      "whoBehind": "Ai đứng sau một ấn phẩm?",
+      "whatFollow": "Tôi thích đọc về"
     },
     "settings": {
       "whatCanYouDo": "Bạn có thể làm gì?"

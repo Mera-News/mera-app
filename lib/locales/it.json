@@ -3189,36 +3189,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Dì a Mera su cosa vuoi più notizie",
-      "addHome": "Aggiungi dove vivi"
+      "moreNews": "Voglio più notizie su",
+      "addHome": "Vorrei aggiungere dove vivo"
     },
-    "askNews": "Chiedi qualsiasi cosa sulle notizie",
+    "askNews": "Ho una domanda sulle notizie",
     "interest": {
       "change": "Cambia questo fatto",
       "remove": "Rimuovi questo fatto"
     },
     "stories": {
       "follow": "Segui una storia",
-      "name": "Indica una storia da seguire"
+      "name": "Voglio seguire una storia"
     },
     "world": {
-      "family": "Indica a Mera un luogo a cui tieni",
-      "behind": "Chiedi cosa c'è dietro un titolo"
+      "family": "Un posto a cui tengo è",
+      "behind": "Cosa c'è dietro un titolo che ho visto?"
     },
     "checks": {
       "claim": "Verifica un'affermazione",
-      "quote": "Chiedi se una citazione è vera"
+      "quote": "Questa citazione è reale?"
     },
     "library": {
-      "likeToRead": "Dì a Mera cosa ti piace leggere"
+      "likeToRead": "Mi piace leggere di"
     },
     "facts": {
-      "change": "Cambia i tuoi fatti",
+      "change": "Voglio cambiare i miei fatti",
       "remove": "Rimuovi un fatto"
     },
     "sources": {
-      "whoBehind": "Chiedi chi c'è dietro una testata",
-      "whatFollow": "Dì a Mera cosa ti piace leggere"
+      "whoBehind": "Chi c'è dietro una pubblicazione?",
+      "whatFollow": "Mi piace leggere di"
     },
     "settings": {
       "whatCanYouDo": "Cosa sai fare?"

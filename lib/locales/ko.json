@@ -3155,36 +3155,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "더 보고 싶은 뉴스를 메라에게 알려 주기",
-      "addHome": "사는 곳 추가하기"
+      "moreNews": "다음에 대한 뉴스를 더 보고 싶은데",
+      "addHome": "내가 사는 곳을 추가해 줘"
     },
-    "askNews": "뉴스에 대해 무엇이든 물어보기",
+    "askNews": "뉴스에 대해 질문이 있어요",
     "interest": {
       "change": "이 사실 바꾸기",
       "remove": "이 사실 삭제"
     },
     "stories": {
       "follow": "스토리 팔로우",
-      "name": "계속 따라갈 스토리 알려 주기"
+      "name": "한 이야기를 계속 따라가고 싶어요"
     },
     "world": {
-      "family": "소중한 장소를 메라에게 알려 주세요",
-      "behind": "헤드라인의 배경 물어보기"
+      "family": "내가 관심 있는 곳은",
+      "behind": "내가 본 헤드라인 뒤에는 무슨 일이 있는 걸까요?"
     },
     "checks": {
       "claim": "주장 확인하기",
-      "quote": "인용문이 진짜인지 물어보기"
+      "quote": "이 인용문은 진짜인가요?"
     },
     "library": {
-      "likeToRead": "읽고 싶은 글을 메라에게 알려 주기"
+      "likeToRead": "나는 다음에 대해 읽는 걸 좋아하는데"
     },
     "facts": {
-      "change": "내 사실 바꾸기",
+      "change": "내 정보를 바꿔 줘",
       "remove": "사실 제거하기"
     },
     "sources": {
-      "whoBehind": "매체의 운영 주체 물어보기",
-      "whatFollow": "메라에게 읽고 싶은 것을 알려 주세요"
+      "whoBehind": "이 매체 뒤에는 누가 있나요?",
+      "whatFollow": "나는 다음에 대해 읽는 걸 좋아하는데"
     },
     "settings": {
       "whatCanYouDo": "무엇을 할 수 있나요?"

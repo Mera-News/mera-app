@@ -3181,36 +3181,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Sag Mera, zu welchem Thema du mehr Nachrichten willst",
-      "addHome": "Füge hinzu, wo du wohnst"
+      "moreNews": "Ich möchte mehr Nachrichten über",
+      "addHome": "Meinen Wohnort hinzufügen"
     },
-    "askNews": "Frag zu allem, was in den Nachrichten ist",
+    "askNews": "Ich habe eine Frage zu den Nachrichten",
     "interest": {
       "change": "Diesen Fakt ändern",
       "remove": "Diesen Fakt entfernen"
     },
     "stories": {
       "follow": "Folge einer Geschichte",
-      "name": "Nenne eine Geschichte, die du verfolgen willst"
+      "name": "Ich möchte einer Geschichte weiter folgen"
     },
     "world": {
-      "family": "Nenn Mera einen Ort, der dir wichtig ist",
-      "behind": "Frag, was hinter einer Schlagzeile steckt"
+      "family": "Ein Ort, der mir am Herzen liegt, ist",
+      "behind": "Was steckt hinter einer Schlagzeile, die ich gesehen habe?"
     },
     "checks": {
       "claim": "Eine Behauptung prüfen",
-      "quote": "Fragen, ob ein Zitat echt ist"
+      "quote": "Ist dieses Zitat echt?"
     },
     "library": {
-      "likeToRead": "Sag Mera, was du gern liest"
+      "likeToRead": "Ich lese gern über"
     },
     "facts": {
-      "change": "Deine Fakten ändern",
+      "change": "Meine Fakten ändern",
       "remove": "Einen Fakt entfernen"
     },
     "sources": {
-      "whoBehind": "Frag, wer hinter einem Medium steht",
-      "whatFollow": "Sag Mera, was du gern liest"
+      "whoBehind": "Wer steckt hinter einer Publikation?",
+      "whatFollow": "Ich lese gern über"
     },
     "settings": {
       "whatCanYouDo": "Was kannst du?"

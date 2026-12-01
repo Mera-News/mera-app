@@ -3155,36 +3155,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Beri tahu Mera berita apa yang ingin Anda lihat lebih banyak",
-      "addHome": "Tambah tempat tinggal Anda"
+      "moreNews": "Saya ingin lebih banyak berita tentang",
+      "addHome": "Tambahkan tempat tinggal saya"
     },
-    "askNews": "Tanyakan apa saja tentang berita",
+    "askNews": "Saya punya pertanyaan tentang berita",
     "interest": {
       "change": "Ubah fakta ini",
       "remove": "Hapus fakta ini"
     },
     "stories": {
       "follow": "Ikuti cerita",
-      "name": "Sebutkan cerita yang ingin diikuti"
+      "name": "Saya ingin terus mengikuti sebuah cerita"
     },
     "world": {
-      "family": "Beri tahu Mera tempat yang penting bagimu",
-      "behind": "Tanyakan apa di balik sebuah berita"
+      "family": "Tempat yang saya pedulikan adalah",
+      "behind": "Apa yang ada di balik judul berita yang saya lihat?"
     },
     "checks": {
       "claim": "Periksa klaim",
-      "quote": "Tanyakan apakah kutipan itu asli"
+      "quote": "Apakah kutipan ini asli?"
     },
     "library": {
-      "likeToRead": "Beri tahu Mera apa yang suka Anda baca"
+      "likeToRead": "Saya suka membaca tentang"
     },
     "facts": {
-      "change": "Ubah fakta Anda",
+      "change": "Ubah fakta tentang saya",
       "remove": "Hapus fakta"
     },
     "sources": {
-      "whoBehind": "Tanyakan siapa di balik sebuah publikasi",
-      "whatFollow": "Beri tahu Mera apa yang Anda suka baca"
+      "whoBehind": "Siapa di balik sebuah penerbitan?",
+      "whatFollow": "Saya suka membaca tentang"
     },
     "settings": {
       "whatCanYouDo": "Apa yang bisa Anda lakukan?"

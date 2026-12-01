@@ -3155,36 +3155,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "もっと知りたいニュースをメラに伝える",
-      "addHome": "住んでいる場所を追加する"
+      "moreNews": "もっと知りたいニュースは",
+      "addHome": "住んでいる場所を追加"
     },
-    "askNews": "ニュースについて何でも聞く",
+    "askNews": "ニュースについて質問があります",
     "interest": {
       "change": "このファクトを変更",
       "remove": "このファクトを削除"
     },
     "stories": {
       "follow": "ストーリーをフォロー",
-      "name": "追いかけたいストーリーを伝える"
+      "name": "ある話題の続きを追いかけたいです"
     },
     "world": {
-      "family": "大切な場所をメラに伝えましょう",
-      "behind": "見出しの背景を聞く"
+      "family": "私が大切に思っている場所は",
+      "behind": "見かけた見出しの裏には何がありますか？"
     },
     "checks": {
       "claim": "主張をチェックする",
-      "quote": "発言が本物か聞く"
+      "quote": "この引用は本物ですか？"
     },
     "library": {
-      "likeToRead": "好きな読み物をメラに伝える"
+      "likeToRead": "私が読むのが好きなのは"
     },
     "facts": {
-      "change": "ファクトを変更する",
+      "change": "私のファクトを変更",
       "remove": "ファクトを削除する"
     },
     "sources": {
-      "whoBehind": "メディアの運営元を聞く",
-      "whatFollow": "メラに、読みたいものを教えてください"
+      "whoBehind": "この媒体の運営者は誰ですか？",
+      "whatFollow": "私が読むのが好きなのは"
     },
     "settings": {
       "whatCanYouDo": "何ができますか？"

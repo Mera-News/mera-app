@@ -3183,36 +3183,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Mera'ya hangi konuda daha fazla haber istediğinizi söyleyin",
-      "addHome": "Yaşadığınız yeri ekleyin"
+      "moreNews": "Hakkında daha fazla haber istediğim",
+      "addHome": "Yaşadığım yeri ekle"
     },
-    "askNews": "Haberlerdeki herhangi bir şeyi sorun",
+    "askNews": "Haberler hakkında bir sorum var",
     "interest": {
       "change": "Bu gerçeği değiştir",
       "remove": "Bu gerçeği kaldır"
     },
     "stories": {
       "follow": "Bir hikayeyi takip et",
-      "name": "Takip edilecek bir hikayenin adını söyleyin"
+      "name": "Bir haberi takip etmeye devam etmek istiyorum"
     },
     "world": {
-      "family": "Mera'ya senin için önemli bir yeri söyle",
-      "behind": "Bir manşetin arkasında ne olduğunu sorun"
+      "family": "Önemsediğim bir yer",
+      "behind": "Gördüğüm bir başlığın arkasında ne var?"
     },
     "checks": {
       "claim": "Bir iddiayı kontrol et",
-      "quote": "Bir alıntının gerçek olup olmadığını sorun"
+      "quote": "Bu alıntı gerçek mi?"
     },
     "library": {
-      "likeToRead": "Mera'ya ne okumayı sevdiğinizi söyleyin"
+      "likeToRead": "Hakkında okumayı sevdiğim"
     },
     "facts": {
-      "change": "Gerçeklerinizi değiştirin",
+      "change": "Hakkımdaki bilgilerimi değiştir",
       "remove": "Bir gerçeği kaldırın"
     },
     "sources": {
-      "whoBehind": "Bir yayının arkasında kimin olduğunu sorun",
-      "whatFollow": "Mera’ya ne okumayı sevdiğinizi anlatın"
+      "whoBehind": "Bir yayının arkasında kim var?",
+      "whatFollow": "Hakkında okumayı sevdiğim"
     },
     "settings": {
       "whatCanYouDo": "Neler yapabilirsiniz?"

@@ -3182,36 +3182,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Tell Mera what you want more news about",
-      "addHome": "Add where you live"
+      "moreNews": "I want more news about",
+      "addHome": "Add where I live"
     },
-    "askNews": "Ask about anything in the news",
+    "askNews": "I have a question about the news",
     "interest": {
       "change": "Change this fact",
       "remove": "Remove this fact"
     },
     "stories": {
       "follow": "Follow a story",
-      "name": "Name a story to keep up with"
+      "name": "I want to keep up with a story"
     },
     "world": {
-      "family": "Tell Mera a place you care about",
-      "behind": "Ask what is behind a headline"
+      "family": "A place I care about is",
+      "behind": "What's behind a headline I saw?"
     },
     "checks": {
       "claim": "Check a claim",
-      "quote": "Ask if a quote is real"
+      "quote": "Is this quote real?"
     },
     "library": {
-      "likeToRead": "Tell Mera what you like to read"
+      "likeToRead": "I like to read about"
     },
     "facts": {
-      "change": "Change your facts",
+      "change": "Change my facts",
       "remove": "Remove a fact"
     },
     "sources": {
-      "whoBehind": "Ask who is behind a publication",
-      "whatFollow": "Tell Mera what you like to read"
+      "whoBehind": "Who is behind a publication?",
+      "whatFollow": "I like to read about"
     },
     "settings": {
       "whatCanYouDo": "What can you do?"

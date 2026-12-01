@@ -3181,36 +3181,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Vertel Mera waarover je meer nieuws wilt",
-      "addHome": "Voeg toe waar je woont"
+      "moreNews": "Ik wil meer nieuws over",
+      "addHome": "Voeg toe waar ik woon"
     },
-    "askNews": "Vraag naar alles in het nieuws",
+    "askNews": "Ik heb een vraag over het nieuws",
     "interest": {
       "change": "Dit feit wijzigen",
       "remove": "Dit feit verwijderen"
     },
     "stories": {
       "follow": "Een verhaal volgen",
-      "name": "Noem een verhaal om bij te blijven"
+      "name": "Ik wil een verhaal blijven volgen"
     },
     "world": {
-      "family": "Vertel Mera een plek die je belangrijk vindt",
-      "behind": "Vraag wat er achter een kop zit"
+      "family": "Een plek die ik belangrijk vind is",
+      "behind": "Wat zit achter een kop die ik zag?"
     },
     "checks": {
       "claim": "Controleer een bewering",
-      "quote": "Vraag of een citaat echt is"
+      "quote": "Is deze quote echt?"
     },
     "library": {
-      "likeToRead": "Vertel Mera wat je graag leest"
+      "likeToRead": "Ik lees graag over"
     },
     "facts": {
-      "change": "Wijzig je feiten",
+      "change": "Pas mijn feiten aan",
       "remove": "Verwijder een feit"
     },
     "sources": {
-      "whoBehind": "Vraag wie achter een uitgever zit",
-      "whatFollow": "Vertel Mera wat je graag leest"
+      "whoBehind": "Wie zit achter een publicatie?",
+      "whatFollow": "Ik lees graag over"
     },
     "settings": {
       "whatCanYouDo": "Wat kun je doen?"

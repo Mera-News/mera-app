@@ -3155,36 +3155,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "告诉梅拉你想多看哪方面的新闻",
-      "addHome": "添加你居住的地方"
+      "moreNews": "我想多看一些关于",
+      "addHome": "添加我居住的地方"
     },
-    "askNews": "询问任何新闻相关的问题",
+    "askNews": "我对这条新闻有个问题",
     "interest": {
       "change": "更改这条事实",
       "remove": "移除这条事实"
     },
     "stories": {
       "follow": "关注报道",
-      "name": "说出一个想持续关注的报道"
+      "name": "我想持续关注一件事的进展"
     },
     "world": {
-      "family": "告诉梅拉一个你在意的地方",
-      "behind": "问问这条头条背后的原因"
+      "family": "我在意的一个地方是",
+      "behind": "我看到的一条头条背后是什么？"
     },
     "checks": {
       "claim": "核查一个说法",
-      "quote": "问问某句引述是否真实"
+      "quote": "我想知道这句引语是不是真的？"
     },
     "library": {
-      "likeToRead": "告诉梅拉你喜欢读什么"
+      "likeToRead": "我喜欢阅读关于"
     },
     "facts": {
-      "change": "更改你的事实",
+      "change": "修改关于我的信息",
       "remove": "移除一条事实"
     },
     "sources": {
-      "whoBehind": "问问某个出版物背后是谁",
-      "whatFollow": "告诉梅拉你想读什么"
+      "whoBehind": "我想知道这家媒体背后是谁？",
+      "whatFollow": "我喜欢看关于"
     },
     "settings": {
       "whatCanYouDo": "你能做什么？"

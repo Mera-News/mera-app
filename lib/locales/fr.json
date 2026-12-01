@@ -3194,36 +3194,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Dites à Mera sur quoi vous voulez plus d'actualités",
-      "addHome": "Ajouter où vous habitez"
+      "moreNews": "Je veux plus d'actualités sur",
+      "addHome": "Ajouter là où je vis"
     },
-    "askNews": "Posez une question sur l'actualité",
+    "askNews": "J'ai une question sur l'actualité",
     "interest": {
       "change": "Modifier ce fait",
       "remove": "Supprimer ce fait"
     },
     "stories": {
       "follow": "Suivre une histoire",
-      "name": "Nommez une histoire à suivre"
+      "name": "Je veux suivre un sujet"
     },
     "world": {
-      "family": "Indiquez à Mera un lieu qui compte pour vous",
-      "behind": "Demandez ce qui se cache derrière un titre"
+      "family": "Un endroit qui me tient à cœur est",
+      "behind": "Qu'est-ce qui se cache derrière un titre que j'ai vu ?"
     },
     "checks": {
       "claim": "Vérifier une affirmation",
-      "quote": "Demander si une citation est authentique"
+      "quote": "Cette citation est-elle vraie ?"
     },
     "library": {
-      "likeToRead": "Dites à Mera ce que vous aimez lire"
+      "likeToRead": "J'aime lire sur"
     },
     "facts": {
-      "change": "Modifier vos faits",
+      "change": "Modifier mes informations",
       "remove": "Supprimer un fait"
     },
     "sources": {
-      "whoBehind": "Demandez qui est derrière une publication",
-      "whatFollow": "Dites à Mera ce que vous aimez lire"
+      "whoBehind": "Qui se cache derrière une publication ?",
+      "whatFollow": "J'aime lire sur"
     },
     "settings": {
       "whatCanYouDo": "Que pouvez-vous faire ?"

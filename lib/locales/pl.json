@@ -3333,36 +3333,36 @@
   },
   "meraHints": {
     "feed": {
-      "moreNews": "Powiedz Merze, o czym chcesz więcej wiadomości",
-      "addHome": "Dodaj, gdzie mieszkasz"
+      "moreNews": "Chcę więcej wiadomości o",
+      "addHome": "Dodaj miejsce, w którym mieszkam"
     },
-    "askNews": "Zapytaj o cokolwiek z wiadomości",
+    "askNews": "Mam pytanie o wiadomości",
     "interest": {
       "change": "Zmień ten fakt",
       "remove": "Usuń ten fakt"
     },
     "stories": {
       "follow": "Śledź historię",
-      "name": "Podaj historię, którą chcesz śledzić"
+      "name": "Chcę być na bieżąco z jedną historią"
     },
     "world": {
-      "family": "Powiedz Merze o miejscu, które jest dla Ciebie ważne",
-      "behind": "Zapytaj, co stoi za nagłówkiem"
+      "family": "Miejsce, które jest dla mnie ważne, to",
+      "behind": "Co kryje się za nagłówkiem z dzisiejszych wiadomości?"
     },
     "checks": {
       "claim": "Sprawdź twierdzenie",
-      "quote": "Zapytaj, czy cytat jest prawdziwy"
+      "quote": "Czy ten cytat jest prawdziwy?"
     },
     "library": {
-      "likeToRead": "Powiedz Merze, co lubisz czytać"
+      "likeToRead": "Lubię czytać o"
     },
     "facts": {
-      "change": "Zmień swoje fakty",
+      "change": "Zmień moje informacje",
       "remove": "Usuń fakt"
     },
     "sources": {
-      "whoBehind": "Zapytaj, kto stoi za wydawcą",
-      "whatFollow": "Powiedz Merze, co lubisz czytać"
+      "whoBehind": "Chcę wiedzieć, kto stoi za pewnym tytułem?",
+      "whatFollow": "Lubię czytać o"
     },
     "settings": {
       "whatCanYouDo": "Co potrafisz?"
