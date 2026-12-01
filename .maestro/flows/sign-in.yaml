@@ -75,9 +75,13 @@ appId: ${APP_ID}
     visible:
       id: "onboarding-follow-pick-own"
     timeout: 30000
-# A tap only fills the blank; Continue follows the story.
+# A tap fills the blank; Mera's mark, then the story's topic, then Continue follows it.
 - tapOn:
     id: "onboarding-follow-pick-own"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-topics"
+    timeout: 30000
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"
@@ -105,7 +109,7 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-facts-intro-continue"
-# Fact 1: type it, close the keyboard, tap the reader's own words, then Continue saves it.
+# Fact 1: type it, close the keyboard, tap the reader's own words.
 - extendedWaitUntil:
     visible:
       id: "onboarding-fact-input"
@@ -120,6 +124,11 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-fact-pick-own"
+# The tap saves the fact; its topics show, then Continue.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-topics"
+    timeout: 60000
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"

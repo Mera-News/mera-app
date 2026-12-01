@@ -511,6 +511,10 @@
         "stories_many": "{{count}} historii",
         "facts_few": "{{count}} fakty",
         "facts_many": "{{count}} faktów"
+      },
+      "topics": {
+        "line": "Mera będzie śledzić te tematy dla Ciebie",
+        "thinking": "Mera szuka tematów"
       }
     }
   },

@@ -439,6 +439,10 @@
         "stories_other": "{{count}} cerita",
         "facts_other": "{{count}} fakta",
         "continue": "Lanjutkan"
+      },
+      "topics": {
+        "line": "Mera akan memantau ini untuk Anda",
+        "thinking": "Mera sedang mencari topik"
       }
     }
   },

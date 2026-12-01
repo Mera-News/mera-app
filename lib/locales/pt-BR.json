@@ -459,6 +459,10 @@
         "continue": "Continuar",
         "stories_many": "{{count}} de histórias",
         "facts_many": "{{count}} de fatos"
+      },
+      "topics": {
+        "line": "A Mera vai acompanhar estes temas para você",
+        "thinking": "A Mera está encontrando temas"
       }
     }
   },

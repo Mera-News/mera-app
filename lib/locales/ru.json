@@ -511,6 +511,10 @@
         "stories_many": "{{count}} историй",
         "facts_few": "{{count}} факта",
         "facts_many": "{{count}} фактов"
+      },
+      "topics": {
+        "line": "Мера будет отслеживать это для вас",
+        "thinking": "Мера ищет темы"
       }
     }
   },

@@ -439,6 +439,10 @@
         "stories_other": "{{count}}件のストーリー",
         "facts_other": "{{count}}件のファクト",
         "continue": "続ける"
+      },
+      "topics": {
+        "line": "メラがこれらを追跡します",
+        "thinking": "メラがトピックを探しています"
       }
     }
   },

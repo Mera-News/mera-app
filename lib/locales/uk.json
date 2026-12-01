@@ -511,6 +511,10 @@
         "stories_many": "{{count}} історій",
         "facts_few": "{{count}} факти",
         "facts_many": "{{count}} фактів"
+      },
+      "topics": {
+        "line": "Мера відстежуватиме це для вас",
+        "thinking": "Мера шукає теми"
       }
     }
   },

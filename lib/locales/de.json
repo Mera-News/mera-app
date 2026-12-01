@@ -455,6 +455,10 @@
         "facts_one": "{{count}} Fakt",
         "facts_other": "{{count}} Fakten",
         "continue": "Weiter"
+      },
+      "topics": {
+        "line": "Mera wird diese Themen für dich verfolgen",
+        "thinking": "Mera findet gerade Themen"
       }
     }
   },

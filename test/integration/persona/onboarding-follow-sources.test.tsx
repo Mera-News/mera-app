@@ -101,13 +101,17 @@ describe('follow ask page', () => {
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-follow-pick').props.style)?.position).toBeUndefined();
     });
 
-    it('a tap fills the blank and turns Continue on without following; Continue follows and moves on', async () => {
+    it('a tap fills the blank, Mera’s mark shows, then its one topic with Continue; Continue follows', async () => {
         mockState.completions = [{ label: 'Formula 1', search: 'Formula 1 racing' }];
         await openFollow();
-        await fireEvent.changeText(field(), 'F1');
+        await fireEvent.changeText(field(), 'F1 racing');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-0'));
         expect(field().props.value).toBe('Formula 1');
-        expect(screen.queryByTestId('onboarding-follow-pick')).toBeNull();
+        expect(screen.getByTestId('onboarding-thinking')).toBeTruthy();
+        expect(action).toMatchObject({ enabled: false });
+        await screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
+        expect(screen.getByText('Mera will track these for you')).toBeTruthy();
+        expect(screen.getByText('Formula 1 racing')).toBeTruthy();
         expect(action).toMatchObject({ enabled: true });
         expect(mockFollow).not.toHaveBeenCalled();
 
@@ -115,23 +119,24 @@ describe('follow ask page', () => {
         expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1 racing' });
         expect(onDone).toHaveBeenCalled();
     });
-
-    it('editing after a tap turns Continue off and brings the matches back', async () => {
+    it('editing after the topics show turns Continue off and brings the matches back', async () => {
         await openFollow();
         await fireEvent.changeText(field(), 'NS rail strike');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
         expect(action).toMatchObject({ enabled: true });
         await fireEvent.changeText(field(), 'NS rail strikes');
         expect(action).toMatchObject({ enabled: false });
+        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
         expect(await screen.findByTestId('onboarding-follow-pick-own')).toBeTruthy();
     });
-
     it('a follow the app could not make says so and stays on the page', async () => {
         const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
         mockFollow.mockResolvedValueOnce('skipped');
         await openFollow();
         await fireEvent.changeText(field(), 'NS rail strike');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
         await pressContinue();
         expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", '');
         expect(onDone).not.toHaveBeenCalled();
@@ -154,6 +159,7 @@ describe('follow ask page', () => {
             const view = await openFollow({ counts: { ...COUNTS, follows }, nth });
             await fireEvent.changeText(field(), words);
             await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+            await screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
             await pressContinue();
             await view.unmount();
         };
@@ -164,6 +170,7 @@ describe('follow ask page', () => {
         await waitFor(() => expect(field().props.value).toBe('Dutch elections'));
         await fireEvent.changeText(field(), 'NS rail strike');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
         await pressContinue();
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch elections'));
         await view.unmount();
@@ -182,6 +189,7 @@ describe('follow ask page', () => {
         await fireEvent.changeText(field(), 'Formula 1');
         expect(action).toMatchObject({ enabled: false });
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
         expect(mockUnfollow).not.toHaveBeenCalled();
         await pressContinue();
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch general election'));

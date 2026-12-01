@@ -441,6 +441,10 @@
         "facts_one": "{{count}} thông tin",
         "facts_other": "{{count}} thông tin",
         "continue": "Tiếp tục"
+      },
+      "topics": {
+        "line": "Mera sẽ theo dõi những mục này cho bạn",
+        "thinking": "Mera đang tìm chủ đề"
       }
     }
   },

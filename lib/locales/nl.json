@@ -455,6 +455,10 @@
         "facts_one": "{{count}} feit",
         "facts_other": "{{count}} feiten",
         "continue": "Doorgaan"
+      },
+      "topics": {
+        "line": "Mera houdt deze voor je in de gaten",
+        "thinking": "Mera zoekt onderwerpen"
       }
     }
   },

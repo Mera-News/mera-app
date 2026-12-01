@@ -806,6 +806,10 @@
         "facts_one": "{{count}} fact",
         "facts_other": "{{count}} facts",
         "continue": "Continue"
+      },
+      "topics": {
+        "line": "Mera will track these for you",
+        "thinking": "Mera is finding topics"
       }
     }
   },

@@ -439,6 +439,10 @@
         "stories_other": "{{count}}개 스토리",
         "facts_other": "{{count}}개 사실",
         "continue": "계속"
+      },
+      "topics": {
+        "line": "메라가 회원님을 위해 이 토픽을 추적합니다",
+        "thinking": "메라가 토픽을 찾는 중"
       }
     }
   },

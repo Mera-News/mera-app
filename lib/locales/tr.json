@@ -455,6 +455,10 @@
         "facts_one": "{{count}} bilgi",
         "facts_other": "{{count}} bilgi",
         "continue": "Devam et"
+      },
+      "topics": {
+        "line": "Mera bunları senin için takip edecek",
+        "thinking": "Mera konuları buluyor"
       }
     }
   },

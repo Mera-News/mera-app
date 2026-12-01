@@ -18,7 +18,8 @@ jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: ()
 const mockSave = jest.fn(async (_statement: string, _opts?: object) => ({ factId: 'fact-1' }));
 const mockDelete = jest.fn(async (_id: string) => undefined);
 const mockClean = jest.fn(async (): Promise<unknown> => null);
-const mockState = { reach: 'cloud' };
+const mockState = { reach: 'cloud', topicsStatus: 'ready' };
+const mockRetry = jest.fn();
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
@@ -27,6 +28,11 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
         deleteFact: (id: string) => mockDelete(id),
         cleanFact: () => mockClean(),
         useOnboardingModelReach: () => mockState.reach,
+        useFactTopicSuggestions: (factId: string | null) => ({
+            topics: factId && mockState.topicsStatus !== 'error' ? [{ id: 't1', text: 'Amsterdam housing' }] : [],
+            status: factId ? mockState.topicsStatus : 'loading',
+            retry: mockRetry,
+        }),
     };
 });
 
@@ -50,6 +56,7 @@ const typeAndClose = async (text: string) => {
     await fireEvent(input(), 'submitEditing');
 };
 const pressContinue = () => act(async () => action!.onPress());
+const toTopics = () => screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
@@ -60,6 +67,8 @@ beforeEach(() => {
     mockDelete.mockClear();
     mockClean.mockReset().mockResolvedValue(null);
     mockState.reach = 'cloud';
+    mockState.topicsStatus = 'ready';
+    mockRetry.mockClear();
     onDone.mockClear();
 });
 
@@ -102,37 +111,62 @@ describe('the matches', () => {
         expect(mockClean).toHaveBeenCalledTimes(1);
     });
 
-    it('a tap fills the blank and turns Continue on without saving; Continue saves and moves on', async () => {
+    it('a tap fills the blank and saves the fact; Mera’s mark shows until its topics land, then Continue', async () => {
         mockClean.mockResolvedValue([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]);
         await open();
         await typeAndClose('fiets naar werk');
         await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-0'));
         expect(input().props.value).toBe('Ik fiets naar mijn werk');
-        expect(screen.queryByTestId('onboarding-fact-pick')).toBeNull();
+        // Topics exist only for a saved fact: the tap saves it.
+        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I cycle to work', { skillId: 'topics/commute' }));
+        expect(screen.getByTestId('onboarding-thinking')).toBeTruthy();
+        expect(action).toMatchObject({ enabled: false });
+        await toTopics();
+        expect(screen.getByText('Mera will track these for you')).toBeTruthy();
+        expect(screen.getByText('Amsterdam housing')).toBeTruthy();
         expect(action).toMatchObject({ enabled: true });
-        expect(mockSave).not.toHaveBeenCalled();
 
         await pressContinue();
-        expect(mockSave).toHaveBeenCalledWith('I cycle to work', { skillId: 'topics/commute' });
         expect(onDone).toHaveBeenCalled();
+        expect(mockSave).toHaveBeenCalledTimes(1);
     });
 
-    it('editing after a tap turns Continue off and brings the matches back', async () => {
+    it('failed topics offer a quiet retry, and Continue still goes on', async () => {
+        mockState.topicsStatus = 'error';
+        await open();
+        await typeAndClose('have a pet');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await fireEvent.press(await screen.findByTestId('onboarding-topics-retry', undefined, { timeout: 4000 }));
+        expect(mockRetry).toHaveBeenCalled();
+        expect(action).toMatchObject({ enabled: true });
+    });
+    it('editing after the topics show deletes the fact, turns Continue off and brings the matches back', async () => {
         await open();
         await typeAndClose('commute to Zuidas');
         await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await toTopics();
         expect(action).toMatchObject({ enabled: true });
         await typeAndClose('commute to Sloterdijk');
+        expect(mockDelete).toHaveBeenCalledWith('fact-1');
         expect(action).toMatchObject({ enabled: false });
         expect(await screen.findByTestId('onboarding-fact-pick-own')).toBeTruthy();
     });
 
+    it('Back in the topics deletes the fact and returns to the pick with the words', async () => {
+        await open();
+        await typeAndClose('commute to Zuidas');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await toTopics();
+        await act(() => void registry.closeTop());
+        expect(mockDelete).toHaveBeenCalledWith('fact-1');
+        expect(input().props.value).toBe('commute to Zuidas');
+        expect(await screen.findByTestId('onboarding-fact-pick-own')).toBeTruthy();
+    });
     it('the as-written row stores the sentence exactly as shown', async () => {
         await open();
         await typeAndClose('commute to Zuidas');
         await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
-        await pressContinue();
-        expect(mockSave).toHaveBeenCalledWith('I commute to Zuidas', {});
+        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I commute to Zuidas', {}));
     });
 
     it('with Mera unreachable only the as-written row shows, and no call is made', async () => {

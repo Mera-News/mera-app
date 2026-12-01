@@ -439,6 +439,10 @@
         "stories_other": "{{count}} 則報導",
         "facts_other": "{{count}} 項事實",
         "continue": "繼續"
+      },
+      "topics": {
+        "line": "梅拉會為你追蹤這些主題",
+        "thinking": "梅拉正在找主題"
       }
     }
   },
