@@ -54,8 +54,9 @@ describe('searchSourceCountries', () => {
         expect(searchSourceCountries('  ', 'en')).toEqual([]);
     });
 
-    it('keeps English for zh-TW, which has no list', () => {
-        expect(localizedCountryName('DEU', 'zh-TW')).toBe('Germany');
-        expect(localizedCountryName('DEU', 'zh-CN')).not.toBe('Germany');
+    it('names countries in Traditional Chinese for zh-TW, and finds them typed in it', () => {
+        expect(localizedCountryName('DEU', 'zh-TW')).toBe('德國');
+        expect(localizedCountryName('DEU', 'zh-CN')).toBe('德国');
+        expect(searchSourceCountries('荷蘭', 'en').map((h) => h.alpha2)).toContain('NL');
     });
 });

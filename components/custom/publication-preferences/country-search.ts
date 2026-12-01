@@ -2,7 +2,8 @@ import { getCountryName } from '@/lib/algorithms/country-utils';
 import countries from 'i18n-iso-countries';
 
 // Static requires so Metro bundles them; each file registers on first use only.
-// shortcut: zh-TW has no i18n-iso-countries file, so it reads English names; add one if a Traditional list appears.
+// zh-TW: the library has no Traditional list, so zh-hant-countries.json was generated once from Node's ICU
+// (Intl.DisplayNames 'zh-Hant-TW', the library's alpha-2 codes). Regenerate it the same way if codes change.
 const LOCALE_FILES: Readonly<Record<string, { file: string; load: () => unknown }>> = {
     ar: { file: 'ar', load: () => require('i18n-iso-countries/langs/ar.json') },
     de: { file: 'de', load: () => require('i18n-iso-countries/langs/de.json') },
@@ -22,6 +23,7 @@ const LOCALE_FILES: Readonly<Record<string, { file: string; load: () => unknown 
     uk: { file: 'uk', load: () => require('i18n-iso-countries/langs/uk.json') },
     vi: { file: 'vi', load: () => require('i18n-iso-countries/langs/vi.json') },
     'zh-CN': { file: 'zh', load: () => require('i18n-iso-countries/langs/zh.json') },
+    'zh-TW': { file: 'zh-hant', load: () => require('./zh-hant-countries.json') },
 };
 
 const registered = new Set<string>();
