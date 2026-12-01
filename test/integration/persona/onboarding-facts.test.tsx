@@ -175,7 +175,9 @@ describe('Back and a later visit', () => {
         await open(1, 1);
         await toTopics();
         expect(screen.getByText('Amsterdam housing')).toBeTruthy();
-        expect(screen.getByTestId('onboarding-fact-input').props.value).toBe('cycle to work');
+        // The stored statement is English: it reads through translation, as on Profile, not in the field.
+        expect(screen.getByTestId('onboarding-fact-answered')).toHaveTextContent('I cycle to work');
+        expect(screen.queryByTestId('onboarding-fact-input')).toBeNull();
         expect(action).toMatchObject({ enabled: true });
         expect(registry.closeTop()).toBe(false);
         expect(mockDelete).not.toHaveBeenCalled();

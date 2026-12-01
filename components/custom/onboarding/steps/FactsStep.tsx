@@ -13,6 +13,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import i18n from '@/lib/i18n';
 import logger from '@/lib/logger';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -23,13 +24,13 @@ import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
 import { countryEnglish, countryInSentence } from '../flow/country-name';
 import {
-    cleanFact,
-    deleteFact,
-    saveOnboardingFact,
-    useFactTopicSuggestions,
-    useOnboardingModelReach,
-    useStoredFacts,
-    type FactVersion,
+  cleanFact,
+  deleteFact,
+  saveOnboardingFact,
+  useFactTopicSuggestions,
+  useOnboardingModelReach,
+  useStoredFacts,
+  type FactVersion,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
@@ -45,7 +46,9 @@ type Choice = { statement: string; skillId?: string; display: string };
 
 /** The sentence with the reader's words in the blank: what "(as I wrote it)" stores. */
 export function fillBlank(template: string, typed: string): string {
-  return template.includes(BLANK_TOKEN) ? template.replace(BLANK_TOKEN, typed.trim()) : `${template} ${typed.trim()}`;
+  return template.includes(BLANK_TOKEN)
+    ? template.replace(BLANK_TOKEN, typed.trim())
+    : `${template} ${typed.trim()}`;
 }
 
 const norm = (s: string) => s.trim().toLocaleLowerCase();
@@ -72,7 +75,11 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const topics = useFactTopicSuggestions(later ? (answer?.id ?? null) : factId);
 
   // ── Mera's versions, asked once when the keyboard closes on changed text ──
-  const [asked, setAsked] = useState<{ text: string; versions: FactVersion[] | null; loading: boolean } | null>(null);
+  const [asked, setAsked] = useState<{
+    text: string;
+    versions: FactVersion[] | null;
+    loading: boolean;
+  } | null>(null);
   const lastAsked = useRef('');
   const abort = useRef<AbortController | null>(null);
   const typedRef = useRef(typed);
@@ -107,7 +114,10 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     setFactId(null);
     setStage('thinking');
     try {
-      const { factId: id } = await saveOnboardingFact(picked.statement, picked.skillId ? { skillId: picked.skillId } : {});
+      const { factId: id } = await saveOnboardingFact(
+        picked.statement,
+        picked.skillId ? { skillId: picked.skillId } : {},
+      );
       if (token !== run.current) {
         // Back came first: take the fact back now that it exists.
         await deleteFact(id);
@@ -135,7 +145,10 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   };
   useCloseOnBack(!later && stage !== 'pick', undo);
 
-  const thinkingDone = useThinkingDone(stage === 'thinking', factId !== null && topics.status !== 'loading');
+  const thinkingDone = useThinkingDone(
+    stage === 'thinking',
+    factId !== null && topics.status !== 'loading',
+  );
   useEffect(() => {
     if (thinkingDone) setStage('topics');
   }, [thinkingDone]);
@@ -159,7 +172,8 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
           key: `mera-${i}`,
           label: v.display,
           fromMera: true,
-          onPress: () => void choose({ statement: v.statement, skillId: v.skillId, display: v.display }),
+          onPress: () =>
+            void choose({ statement: v.statement, skillId: v.skillId, display: v.display }),
           testID: `onboarding-fact-pick-${i}`,
         })),
         {
@@ -171,30 +185,46 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
       ]
     : [];
 
-  // A later visit has only the English statement: show it without the leading "I".
-  const shown = stage === 'pick' ? typed : later ? (answer?.statement ?? '').replace(/^I\s+/, '') : (choice?.display ?? '');
+  const shown = stage === 'pick' ? typed : (choice?.display ?? '');
 
   return (
     <View style={[styles.root, frame]} testID="onboarding-facts">
-      <BlankSentence
-        template={factTemplate}
-        value={shown}
-        onChangeText={setTyped}
-        editable={stage === 'pick'}
-        fieldLabel={t('onboarding.v2.facts.field')}
-        returnKeyType="done"
-        onSubmitEditing={() => {
-          askMera();
-          Keyboard.dismiss();
-        }}
-        onBlur={askMera}
-        testID="onboarding-fact"
-      />
+      {later && answer ? (
+        // The stored statement is English: it reads through translation, as on Profile.
+        <View testID="onboarding-fact-answered">
+          <TranslatableDynamic
+            text={answer.statement}
+            style={{ ...styles.statement, color: colors.ink, ...dir.text }}
+            failedGlyph="decorative"
+          />
+        </View>
+      ) : (
+        <BlankSentence
+          template={factTemplate}
+          value={shown}
+          onChangeText={setTyped}
+          editable={stage === 'pick'}
+          fieldLabel={t('onboarding.v2.facts.field')}
+          returnKeyType="done"
+          onSubmitEditing={() => {
+            askMera();
+            Keyboard.dismiss();
+          }}
+          onBlur={askMera}
+          testID="onboarding-fact"
+        />
+      )}
       {stage === 'pick' && !text && ideas.length ? (
         <View style={styles.block}>
-          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.facts.ideasLine')}</Text>
+          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>
+            {t('onboarding.v2.facts.ideasLine')}
+          </Text>
           <Chips
-            items={ideas.map((idea) => ({ key: idea.key, label: idea.shown, testID: `onboarding-fact-idea-${idea.key}` }))}
+            items={ideas.map((idea) => ({
+              key: idea.key,
+              label: idea.shown,
+              testID: `onboarding-fact-idea-${idea.key}`,
+            }))}
             groupLabel={t('onboarding.v2.facts.ideasA11y')}
             onPress={(item) => {
               const idea = ideas.find((i) => i.key === item.key);
@@ -213,8 +243,13 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
       ) : null}
       {stage === 'topics' ? (
         <View style={styles.topics}>
-          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.topics.line')}</Text>
-          <Chips items={topics.topics.map((tp) => ({ key: tp.id, label: tp.text }))} testID="onboarding-topics" />
+          <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>
+            {t('onboarding.v2.topics.line')}
+          </Text>
+          <Chips
+            items={topics.topics.map((tp) => ({ key: tp.id, label: tp.text }))}
+            testID="onboarding-topics"
+          />
         </View>
       ) : null}
       {stage === 'thinking' ? <ThinkingMark /> : null}
@@ -227,4 +262,6 @@ const styles = StyleSheet.create({
   block: { gap: 10, paddingTop: 28 },
   topics: { gap: 12, paddingTop: 8 },
   faint: { fontSize: 14, lineHeight: 20 },
+  // The Question size of the blank it stands in for.
+  statement: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
 });
