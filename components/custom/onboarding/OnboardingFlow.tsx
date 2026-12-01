@@ -154,8 +154,11 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         if (next) goTo(next);
     }, [step, counts, goTo]);
 
+    // Read by the winning moment's end, two seconds after a render, so the latest is set after commit.
     const advanceRef = useRef(advance);
-    advanceRef.current = advance;
+    useEffect(() => {
+        advanceRef.current = advance;
+    }, [advance]);
 
     // A winning moment when the step's count goes 0 to 1, and when it reaches 3. The first read on
     // entering a step is never a moment.
@@ -166,9 +169,10 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         lastCount.current = { step, n: watched };
         if (before == null || watched == null) return;
         const kind = step === 'follow' ? 'firstFollow' : 'firstFact';
+        const min = step === 'follow' ? MIN_FOLLOWS : MIN_FACTS;
         const text =
-            before < MIN_FOLLOWS && watched >= MIN_FOLLOWS ? t('onboarding.v2.moments.third') : before === 0 && watched === 1 ? t(`onboarding.v2.moments.${kind}`) : null;
-        if (text) setMoment((m) => ({ id: (m?.id ?? 0) + 1, text, last: watched >= MIN_FOLLOWS }));
+            before < min && watched >= min ? t('onboarding.v2.moments.third') : before === 0 && watched === 1 ? t(`onboarding.v2.moments.${kind}`) : null;
+        if (text) setMoment((m) => ({ id: (m?.id ?? 0) + 1, text, last: watched >= min }));
     }, [step, watched, t]);
 
     /** Back closes the keyboard or an open overlay first, then goes one step back; Meet Mera stays. */

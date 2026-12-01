@@ -38,9 +38,11 @@ appId: ${APP_ID}
 - inputText: "Netherlands"
 - tapOn:
     id: "onboarding-country-NL"
-- tapOn:
-    id: "onboarding-country-next"
-# The follow message, its own screen before the Follow step.
+# Picking the country moves on by itself, to the follow message.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-follow-intro-continue"
+    timeout: 30000
 - tapOn:
     id: "onboarding-follow-intro-continue"
 # Follow: three typed stories, each ticked from its own suggestion row.

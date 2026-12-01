@@ -205,7 +205,10 @@ describe('Next while locked', () => {
         await setSetting('onboarding_step', 'facts');
         await open();
         await screen.findByTestId('onboarding-step-facts');
-        await fireEvent.press(screen.getByTestId('onboarding-next-locked'));
+        // Hidden from screen readers, which reach the disabled button and its hint instead.
+        expect(screen.queryByTestId('onboarding-next-locked')).toBeNull();
+        expect(screen.getByTestId('onboarding-next').props.accessibilityState).toMatchObject({ disabled: true });
+        await fireEvent.press(screen.getByTestId('onboarding-next-locked', { includeHiddenElements: true }));
         expect(info).toHaveBeenCalledWith('Please add a few facts');
         expect(screen.getByTestId('onboarding-step-facts')).toBeTruthy();
     });

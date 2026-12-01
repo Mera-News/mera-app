@@ -94,10 +94,13 @@ export default function TopBar({ question, onBack, counter, action }: TopBarProp
                         hint={t('onboarding.v2.top.nextLocked', { left: action.left })}
                         testID="onboarding-next"
                     />
-                    {/* Locked Next keeps its grey look but answers a tap with the step's toast. */}
+                    {/* Locked Next keeps its grey look but answers a tap with the step's toast. Screen
+                        readers skip this layer: they reach the button below, disabled, with its hint. */}
                     {!action.enabled && action.lockedToast ? (
                         <Pressable
                             accessible={false}
+                            accessibilityElementsHidden
+                            importantForAccessibility="no-hide-descendants"
                             hitSlop={6}
                             onPress={() => toastManager.showInfo(action.lockedToast!)}
                             style={StyleSheet.absoluteFill}

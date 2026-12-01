@@ -68,7 +68,6 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess, allowDeviceSign
             body = (
                 <FirstLaunchTrack
                     canUsePhone={availability !== 'unavailable'}
-                    signInPath={signInPath}
                     getStarted={getStarted}
                     starting={starting}
                     onSignedIn={finishDeviceSignIn}

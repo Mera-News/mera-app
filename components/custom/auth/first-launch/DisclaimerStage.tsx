@@ -8,7 +8,7 @@ import { deviceFailureKey } from '@/components/custom/auth/device-sign-in-copy';
 import { PhoneUnsupported } from '@/components/custom/auth/stages/parts';
 import { Appear } from '@/components/ui/appear';
 import { FAQ_URL, PRIVACY_URL, TERMS_URL } from '@/lib/config/branding';
-import type { DeviceSignInFailureReason, DeviceSignInPath } from '@/lib/device-auth';
+import type { DeviceSignInFailureReason } from '@/lib/device-auth';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
@@ -23,7 +23,6 @@ const RTL_CODES = new Set(['ar', 'he']);
 
 interface DisclaimerStageProps {
     canUsePhone: boolean;
-    signInPath: DeviceSignInPath;
     onSignedIn: (result: DeviceSignInSuccess) => void;
 }
 

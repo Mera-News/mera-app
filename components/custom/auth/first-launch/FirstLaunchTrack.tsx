@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { BackHandler, StyleSheet, View } from 'react-native';
 
 import { Appear } from '@/components/ui/appear';
-import type { DeviceSignInPath } from '@/lib/device-auth';
 
 import type { DeviceSignInSuccess } from '../useAuthScreen';
 import DisclaimerStage from './DisclaimerStage';
@@ -11,7 +10,6 @@ import LanguageStage from './LanguageStage';
 interface FirstLaunchTrackProps {
     /** The phone can sign in; false shows the unsupported block in place of Continue. */
     canUsePhone: boolean;
-    signInPath: DeviceSignInPath;
     /** Saves the chosen language row (useAuthScreen.getStarted). */
     getStarted: () => Promise<void>;
     starting: boolean;
@@ -26,7 +24,7 @@ type Step = 'language' | 'disclaimer';
  * no logo, no tour. Android Back leaves the app on the language list (nothing
  * is behind it) and returns to it from the disclaimer.
  */
-export default function FirstLaunchTrack({ canUsePhone, signInPath, getStarted, starting, onSignedIn }: FirstLaunchTrackProps) {
+export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, onSignedIn }: FirstLaunchTrackProps) {
     const [step, setStep] = useState<Step>('language');
 
     useEffect(() => {
@@ -50,7 +48,7 @@ export default function FirstLaunchTrack({ canUsePhone, signInPath, getStarted, 
                 {step === 'language' ? (
                     <LanguageStage canUsePhone={canUsePhone} onContinue={proceed} starting={starting} />
                 ) : (
-                    <DisclaimerStage canUsePhone={canUsePhone} signInPath={signInPath} onSignedIn={onSignedIn} />
+                    <DisclaimerStage canUsePhone={canUsePhone} onSignedIn={onSignedIn} />
                 )}
             </Appear>
         </View>
