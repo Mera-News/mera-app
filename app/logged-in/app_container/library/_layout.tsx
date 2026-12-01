@@ -19,7 +19,7 @@ export default function StackLayout() {
   const { ref, onLayout } = useReportTabBarClearance();
   return (
     <View ref={ref} onLayout={onLayout} style={{ flex: 1 }}>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.base }, ...(restoring ? { animation: 'none' } : motionAllowed ? null : { animation: 'fade' }) }} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.base }, animationDuration: 200, ...(restoring ? { animation: 'none' } : motionAllowed ? null : { animation: 'fade' }) }} />
     </View>
   );
 }

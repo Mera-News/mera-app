@@ -117,6 +117,8 @@ function AppRoot() {
                 headerShown: false,
                 contentStyle: { backgroundColor: COLORS[themeMode].base },
                 animation: motion ? 'slide_from_right' : 'fade',
+                // iOS's native fade (the Lite and Reduce Motion push) is 500 ms untimed; quiet fades are 150 to 250. iOS only; the slide ignores it.
+                animationDuration: 200,
               }}
             >
               <Stack.Screen
