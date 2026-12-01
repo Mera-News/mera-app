@@ -63,9 +63,8 @@
     "deviceNotBound": "Điện thoại này chưa được liên kết với tài khoản của bạn. Hãy quay lại để liên hệ bộ phận hỗ trợ hoặc đặt lại điện thoại này.",
     "firstLaunch": {
       "iosBanner": "Chạm vào Tải xuống và đợi đến khi xong.",
-      "disclaimerEyebrow": "Miễn trừ trách nhiệm",
       "disclaimerBody": "Hồ sơ và các cuộc trò chuyện của bạn chỉ nằm trên điện thoại này. Mera Labs không thể xem chúng.",
-      "disclaimerTerms": "Khi chạm vào Tôi đồng ý, bạn chấp nhận Điều khoản dịch vụ và Chính sách bảo mật của chúng tôi.",
+      "disclaimerTerms": null,
       "agree": "Tôi đồng ý",
       "privacy": "Chính sách bảo mật",
       "terms": "Điều khoản dịch vụ",
@@ -351,12 +350,12 @@
         "next": "Tiếp theo",
         "skip": "Bỏ qua",
         "nextLocked": "Thêm {{left}} nữa để tiếp tục",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "Vui lòng theo dõi thêm vài câu chuyện",
+        "lockedFacts": "Vui lòng thêm vài dữ kiện về bạn",
+        "hideKeyboard": "Ẩn bàn phím"
       },
       "meet": {
-        "line": "Xin chào, tôi là Mera, trợ lý tin tức AI giúp bạn tìm những tin thật sự quan trọng với bạn.",
+        "line": "Xin chào, tôi là Mera, trợ lý tin tức AI riêng tư của bạn. Tôi tìm những tin tức thật sự quan trọng với bạn.",
         "start": "Hãy thiết lập hồ sơ của bạn"
       },
       "country": {
@@ -394,8 +393,8 @@
         "sentence": "Tôi đọc {blank}",
         "field": "Một báo bạn đọc",
         "cantFind": "Không tìm thấy báo bạn đọc? Báo mới được thêm liên tục, và bạn có thể yêu cầu một tờ trong ứng dụng.",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "Thêm {{name}} vào nguồn của bạn",
+        "unpickA11y": "Xóa {{name}} khỏi nguồn của bạn"
       },
       "notify": {
         "sentence": "Nhắc tôi đọc tin tức của mình lúc",
@@ -403,11 +402,10 @@
         "addA11y": "Thêm một giờ",
         "remove": "Xóa {{time}}",
         "hour": "Giờ",
-        "turnOn": "Bật thông báo",
         "denied": "Thông báo đang tắt cho Mera News trong cài đặt điện thoại của bạn.",
         "openSettings": "Mở Cài đặt",
         "continue": "Tiếp tục",
-        "finish": "Finish"
+        "finish": "Xong"
       },
       "news": {
         "world": "Tin nổi bật trên thế giới",
@@ -446,17 +444,17 @@
         "fact5": "đi công tác"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. Mera's on it!"
+        "firstFollow": "Tuyệt, bạn đã theo dõi câu chuyện đầu tiên!",
+        "firstFact": "Tuyệt, bạn đã thêm dữ kiện đầu tiên!",
+        "third": "Đã đủ 3 rồi. Mera đang lo việc đó!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "Hãy kể cho tôi nghe đôi chút về cuộc sống của bạn, rồi tôi sẽ tìm tin tức ảnh hưởng đến bạn.",
+        "continue": "Tiếp tục"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "Bạn sẽ thấy tất cả những điều này trong Bảng tin. Mera tiếp tục đọc và thêm những gì quan trọng với bạn khi tin mới đến.",
+        "continue": "Tiếp tục"
       }
     }
   },

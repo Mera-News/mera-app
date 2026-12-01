@@ -63,9 +63,8 @@
     "deviceNotBound": "この電話はあなたのアカウントに紐付いていません。戻ってサポートに問い合わせるか、この電話をリセットしてください。",
     "firstLaunch": {
       "iosBanner": "「ダウンロード」をタップして、完了するまでお待ちください。",
-      "disclaimerEyebrow": "免責事項",
       "disclaimerBody": "あなたのプロフィールとチャットは、あなたのスマートフォンに残ります。メラ Labs はそれらを見ることができません。",
-      "disclaimerTerms": "「同意する」をタップすると、利用規約とプライバシーポリシーに同意したことになります。",
+      "disclaimerTerms": "「同意する」をタップすると、利用規約とプライバシーポリシーに同意したことになり、この電話のIDはアカウントを安全に保つために使われます。",
       "agree": "同意する",
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
@@ -351,12 +350,12 @@
         "next": "次へ",
         "skip": "スキップ",
         "nextLocked": "続けるには、あと{{left}}件追加してください",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "まずストーリーをいくつかフォローしてください",
+        "lockedFacts": "まずファクトをいくつか追加してください",
+        "hideKeyboard": "キーボードを閉じる"
       },
       "meet": {
-        "line": "こんにちは、私はあなたに大切なニュースを見つけるAIニュースアシスタント、メラです。",
+        "line": "こんにちは、私はメラです。プライベートなAIニュースアシスタントとして、あなたにとって大切なニュースを見つけます。",
         "start": "プロフィールを設定しましょう"
       },
       "country": {
@@ -394,8 +393,8 @@
         "sentence": "私は{blank}を読みます",
         "field": "読んでいる出版社",
         "cantFind": "読んでいる出版社が見つかりませんか？新しい出版社は随時追加されており、アプリからリクエストできます。",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "{{name}}をソースに追加",
+        "unpickA11y": "{{name}}をソースから削除"
       },
       "notify": {
         "sentence": "次の時刻にニュースを確認するよう通知してください",
@@ -403,11 +402,10 @@
         "addA11y": "時刻を追加",
         "remove": "{{time}}を削除",
         "hour": "時",
-        "turnOn": "通知をオンにする",
         "denied": "メラニュースの通知は、スマートフォンの設定でオフになっています。",
         "openSettings": "デバイスの設定を開く",
         "continue": "続ける",
-        "finish": "Finish"
+        "finish": "完了"
       },
       "news": {
         "world": "世界の主要ニュース",
@@ -446,17 +444,17 @@
         "fact5": "仕事で出張することがあります"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. メラ's on it!"
+        "firstFollow": "すばらしい、最初のストーリーをフォローしました！",
+        "firstFact": "すばらしい、最初のファクトを追加しました！",
+        "third": "3つ目です。メラが対応中です！"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "あなたの生活について少し教えてもらえれば、それに影響するニュースを私が見つけます。",
+        "continue": "続ける"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. メラ keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "これらはすべてフィードで見られます。メラは読み続け、あなたに大切なことが起きるたびに追加します。",
+        "continue": "続ける"
       }
     }
   },

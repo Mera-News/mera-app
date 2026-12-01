@@ -1,0 +1,782 @@
+{
+  "en": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy, and this phone's ID is used to keep your account safe."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Hi, I'm Mera, your private AI news assistant. I find the news that matters to you."
+        },
+        "top": {
+          "lockedFollow": "Please follow a few stories",
+          "lockedFacts": "Please add a few facts",
+          "hideKeyboard": "Hide keyboard"
+        },
+        "sources": {
+          "pickA11y": "Add {{name}} to your sources",
+          "unpickA11y": "Remove {{name}} from your sources"
+        },
+        "notify": {
+          "finish": "Finish"
+        },
+        "moments": {
+          "firstFollow": "Amazing, you're following your first story!",
+          "firstFact": "Amazing, you added your first fact!",
+          "third": "That's 3. Mera's on it!"
+        },
+        "factsIntro": {
+          "line": "Tell me a little about your life, and I'll find the news that affects it.",
+          "continue": "Continue"
+        },
+        "newsLives": {
+          "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
+          "continue": "Continue"
+        }
+      }
+    }
+  },
+  "ar": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "بالضغط على أوافق، فإنك تقبل شروط الخدمة وسياسة الخصوصية، ويُستخدم معرّف هذا الهاتف للحفاظ على أمان حسابك."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "أنا ميرا، مساعدة الأخبار بالذكاء الاصطناعي التي تحفظ خصوصيتك. أجد لك الأخبار التي تهمك."
+        },
+        "top": {
+          "lockedFollow": "يرجى متابعة بعض القصص",
+          "lockedFacts": "يرجى إضافة بعض المعلومات",
+          "hideKeyboard": "إخفاء لوحة المفاتيح"
+        },
+        "sources": {
+          "pickA11y": "إضافة {{name}} إلى مصادرك",
+          "unpickA11y": "إزالة {{name}} من مصادرك"
+        },
+        "notify": {
+          "finish": "تم"
+        },
+        "moments": {
+          "firstFollow": "رائع، أنت تتابع أول قصة لك!",
+          "firstFact": "رائع، أضفت أول معلومة عنك!",
+          "third": "وصلت إلى 3. ميرا تتولى الأمر!"
+        },
+        "factsIntro": {
+          "line": "أخبرني قليلًا عن حياتك، وسأجد لك الأخبار التي تؤثر فيها.",
+          "continue": "متابعة"
+        },
+        "newsLives": {
+          "line": "ستجد كل هذا في خلاصتك. ميرا تواصل القراءة، وتضيف ما يهمك فور وروده.",
+          "continue": "متابعة"
+        }
+      }
+    }
+  },
+  "de": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Mit dem Tippen auf „Ich stimme zu“ akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie, und die ID dieses Telefons wird genutzt, damit dein Konto sicher bleibt."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Hallo, ich bin Mera, deine private KI-Nachrichtenassistentin. Ich finde die Nachrichten, die dir wichtig sind."
+        },
+        "top": {
+          "lockedFollow": "Folge bitte ein paar Geschichten",
+          "lockedFacts": "Füge bitte ein paar Fakten hinzu",
+          "hideKeyboard": "Tastatur ausblenden"
+        },
+        "sources": {
+          "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
+          "unpickA11y": "{{name}} aus deinen Quellen entfernen"
+        },
+        "notify": {
+          "finish": "Fertig"
+        },
+        "moments": {
+          "firstFollow": "Toll, du folgst deiner ersten Geschichte!",
+          "firstFact": "Super, du hast deinen ersten Fakt hinzugefügt!",
+          "third": "Das sind 3. Mera kümmert sich darum!"
+        },
+        "factsIntro": {
+          "line": "Erzähl mir ein bisschen von deinem Leben, und ich finde die Nachrichten, die es betreffen.",
+          "continue": "Weiter"
+        },
+        "newsLives": {
+          "line": "Das alles findest du im Tab Nachrichten. Mera liest weiter und ergänzt, was dir wichtig ist, sobald es passiert.",
+          "continue": "Weiter"
+        }
+      }
+    }
+  },
+  "es": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Al tocar Acepto, aceptas los Términos del servicio y la Política de privacidad, y el ID de este teléfono se usa para mantener tu cuenta segura."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Hola, soy Mera, tu asistente privada de noticias con IA. Encuentro las noticias que te importan."
+        },
+        "top": {
+          "lockedFollow": "Sigue algunas historias, por favor",
+          "lockedFacts": "Añade algunos datos, por favor",
+          "hideKeyboard": "Ocultar teclado"
+        },
+        "sources": {
+          "pickA11y": "Añadir {{name}} a tus fuentes",
+          "unpickA11y": "Quitar {{name}} de tus fuentes"
+        },
+        "notify": {
+          "finish": "Listo"
+        },
+        "moments": {
+          "firstFollow": "¡Genial, ya sigues tu primera historia!",
+          "firstFact": "¡Genial, añadiste tu primer dato!",
+          "third": "Van 3. ¡Mera ya se encarga!"
+        },
+        "factsIntro": {
+          "line": "Cuéntame un poco sobre tu vida y encontraré las noticias que te afectan.",
+          "continue": "Continuar"
+        },
+        "newsLives": {
+          "line": "Encontrarás todo esto en Noticias. Mera sigue leyendo y añade lo que te importa según va pasando.",
+          "continue": "Continuar"
+        }
+      }
+    }
+  },
+  "fr": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "En appuyant sur J'accepte, vous acceptez les Conditions d'utilisation et la Politique de confidentialité, et l'identifiant de ce téléphone sert à protéger votre compte."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Bonjour, je suis Mera, votre assistante privée d'actualité par IA. Je trouve les actualités qui comptent pour vous."
+        },
+        "top": {
+          "lockedFollow": "Veuillez suivre quelques histoires",
+          "lockedFacts": "Veuillez ajouter quelques faits",
+          "hideKeyboard": "Masquer le clavier"
+        },
+        "sources": {
+          "pickA11y": "Ajouter {{name}} à vos sources",
+          "unpickA11y": "Retirer {{name}} de vos sources"
+        },
+        "notify": {
+          "finish": "Terminer"
+        },
+        "moments": {
+          "firstFollow": "Super, vous suivez votre première histoire !",
+          "firstFact": "Super, vous avez ajouté votre premier fait !",
+          "third": "Ça fait 3. Mera s'en occupe !"
+        },
+        "factsIntro": {
+          "line": "Parlez-moi un peu de votre vie, et je trouverai les actualités qui la concernent.",
+          "continue": "Continuer"
+        },
+        "newsLives": {
+          "line": "Vous retrouverez tout cela dans votre Fil d'actu. Mera continue de lire et ajoute au fur et à mesure ce qui compte pour vous.",
+          "continue": "Continuer"
+        }
+      }
+    }
+  },
+  "hi": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "सहमत हूँ पर टैप करके आप सेवा की शर्तें और गोपनीयता नीति स्वीकार करते हैं, और इस फ़ोन का ID आपका अकाउंट सुरक्षित रखने में काम आता है।"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "नमस्ते, मैं मेरा हूँ, गोपनीयता के साथ काम करने वाली आपकी AI न्यूज़ सहायक। मैं वे खबरें ढूँढती हूँ जो आपके लिए मायने रखती हैं।"
+        },
+        "top": {
+          "lockedFollow": "कृपया कुछ स्टोरीज़ फ़ॉलो करें",
+          "lockedFacts": "कृपया कुछ तथ्य जोड़ें",
+          "hideKeyboard": "कीबोर्ड बंद करें"
+        },
+        "sources": {
+          "pickA11y": "{{name}} को अपने स्रोतों में जोड़ें",
+          "unpickA11y": "{{name}} को अपने स्रोतों से हटाएं"
+        },
+        "notify": {
+          "finish": "हो गया"
+        },
+        "moments": {
+          "firstFollow": "वाह, आपने अपनी पहली स्टोरी फ़ॉलो कर ली है!",
+          "firstFact": "वाह, आपने अपना पहला तथ्य जोड़ दिया है!",
+          "third": "ये 3 हो गए। मेरा इस पर काम कर रही है!"
+        },
+        "factsIntro": {
+          "line": "अपने जीवन के बारे में थोड़ा बताइए, और मैं उस पर असर डालने वाली खबरें ढूँढूँगी।",
+          "continue": "जारी रखें"
+        },
+        "newsLives": {
+          "line": "ये सारी खबरें आपको अपनी फीड में मिलेंगी। मेरा लगातार पढ़ती रहती है, और जो खबर आपके लिए मायने रखती है, उसे होते ही जोड़ देती है।",
+          "continue": "जारी रखें"
+        }
+      }
+    }
+  },
+  "id": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Dengan mengetuk “Saya setuju”, Anda menerima Ketentuan Layanan dan Kebijakan Privasi, dan ID ponsel ini dipakai untuk menjaga akun Anda tetap aman."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Halo, saya Mera, asisten berita AI Anda yang privat. Saya menemukan berita yang penting bagi Anda."
+        },
+        "top": {
+          "lockedFollow": "Mohon ikuti beberapa cerita",
+          "lockedFacts": "Mohon tambahkan beberapa fakta",
+          "hideKeyboard": "Sembunyikan keyboard"
+        },
+        "sources": {
+          "pickA11y": "Tambahkan {{name}} ke sumber Anda",
+          "unpickA11y": "Hapus {{name}} dari sumber Anda"
+        },
+        "notify": {
+          "finish": "Selesai"
+        },
+        "moments": {
+          "firstFollow": "Hebat, Anda mengikuti cerita pertama Anda!",
+          "firstFact": "Hebat, Anda menambahkan fakta pertama Anda!",
+          "third": "Sudah 3. Mera sedang mengurusnya!"
+        },
+        "factsIntro": {
+          "line": "Ceritakan sedikit tentang hidup Anda, dan saya akan menemukan berita yang berdampak padanya.",
+          "continue": "Lanjutkan"
+        },
+        "newsLives": {
+          "line": "Anda akan menemukan semua ini di Umpan Anda. Mera terus membaca dan menambahkan apa yang penting bagi Anda seiring berjalannya waktu.",
+          "continue": "Lanjutkan"
+        }
+      }
+    }
+  },
+  "it": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Toccando Accetto, accetti i Termini di servizio e l'Informativa sulla privacy, e l'ID di questo telefono serve a tenere al sicuro il tuo account."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Ciao, sono Mera, la tua assistente di notizie IA che tiene privato tutto ciò che mi racconti. Trovo le notizie che contano per te."
+        },
+        "top": {
+          "lockedFollow": "Segui qualche storia, per favore",
+          "lockedFacts": "Aggiungi qualche fatto, per favore",
+          "hideKeyboard": "Nascondi tastiera"
+        },
+        "sources": {
+          "pickA11y": "Aggiungi {{name}} alle tue fonti",
+          "unpickA11y": "Rimuovi {{name}} dalle tue fonti"
+        },
+        "notify": {
+          "finish": "Fine"
+        },
+        "moments": {
+          "firstFollow": "Ottimo, stai seguendo la tua prima storia!",
+          "firstFact": "Ottimo, hai aggiunto il tuo primo fatto!",
+          "third": "Sono 3. Mera se ne sta occupando!"
+        },
+        "factsIntro": {
+          "line": "Raccontami un po' della tua vita, e troverò le notizie che la riguardano.",
+          "continue": "Continua"
+        },
+        "newsLives": {
+          "line": "Troverai tutto questo in Notizie. Mera continua a leggere e aggiunge ciò che conta per te, man mano che succede.",
+          "continue": "Continua"
+        }
+      }
+    }
+  },
+  "ja": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "「同意する」をタップすると、利用規約とプライバシーポリシーに同意したことになり、この電話のIDはアカウントを安全に保つために使われます。"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "こんにちは、私はメラです。プライベートなAIニュースアシスタントとして、あなたにとって大切なニュースを見つけます。"
+        },
+        "top": {
+          "lockedFollow": "まずストーリーをいくつかフォローしてください",
+          "lockedFacts": "まずファクトをいくつか追加してください",
+          "hideKeyboard": "キーボードを閉じる"
+        },
+        "sources": {
+          "pickA11y": "{{name}}をソースに追加",
+          "unpickA11y": "{{name}}をソースから削除"
+        },
+        "notify": {
+          "finish": "完了"
+        },
+        "moments": {
+          "firstFollow": "すばらしい、最初のストーリーをフォローしました！",
+          "firstFact": "すばらしい、最初のファクトを追加しました！",
+          "third": "3つ目です。メラが対応中です！"
+        },
+        "factsIntro": {
+          "line": "あなたの生活について少し教えてもらえれば、それに影響するニュースを私が見つけます。",
+          "continue": "続ける"
+        },
+        "newsLives": {
+          "line": "これらはすべてフィードで見られます。メラは読み続け、あなたに大切なことが起きるたびに追加します。",
+          "continue": "続ける"
+        }
+      }
+    }
+  },
+  "ko": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "'동의합니다'를 누르면 회원님은 서비스 이용약관과 개인정보 처리방침에 동의하게 되며, 이 휴대폰의 ID는 계정을 안전하게 지키는 데 쓰입니다."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "저는 회원님의 AI 뉴스 도우미 메라예요. 회원님이 알려 주시는 내용은 비공개로 지키며, 중요한 뉴스를 찾아 드려요."
+        },
+        "top": {
+          "lockedFollow": "스토리를 몇 개 팔로우해 주세요",
+          "lockedFacts": "사실을 몇 가지 추가해 주세요",
+          "hideKeyboard": "키보드 숨기기"
+        },
+        "sources": {
+          "pickA11y": "{{name}}을(를) 소스에 추가",
+          "unpickA11y": "{{name}}을(를) 소스에서 삭제"
+        },
+        "notify": {
+          "finish": "완료"
+        },
+        "moments": {
+          "firstFollow": "멋져요, 첫 스토리를 팔로우했어요!",
+          "firstFact": "멋져요, 첫 사실을 추가했어요!",
+          "third": "3개째예요. 메라가 이제 찾아볼게요!"
+        },
+        "factsIntro": {
+          "line": "일상을 조금 알려 주세요, 그러면 그것에 영향을 주는 뉴스를 찾아 드릴게요.",
+          "continue": "계속"
+        },
+        "newsLives": {
+          "line": "피드에서 이 모든 뉴스를 보실 수 있어요. 메라는 계속 읽으며 회원님에게 중요한 소식이 생기는 대로 추가해 드려요.",
+          "continue": "계속"
+        }
+      }
+    }
+  },
+  "nl": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Door op Ik ga akkoord te tikken, ga je akkoord met de Servicevoorwaarden en het Privacybeleid, en het ID van deze telefoon wordt gebruikt om je account veilig te houden."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Hoi, ik ben Mera, je privé AI-nieuwsassistent. Ik vind het nieuws dat voor jou telt."
+        },
+        "top": {
+          "lockedFollow": "Volg alsjeblieft een paar verhalen",
+          "lockedFacts": "Voeg alsjeblieft een paar feiten toe",
+          "hideKeyboard": "Toetsenbord verbergen"
+        },
+        "sources": {
+          "pickA11y": "{{name}} toevoegen aan je bronnen",
+          "unpickA11y": "{{name}} verwijderen uit je bronnen"
+        },
+        "notify": {
+          "finish": "Klaar"
+        },
+        "moments": {
+          "firstFollow": "Geweldig, je volgt je eerste verhaal!",
+          "firstFact": "Geweldig, je hebt je eerste feit toegevoegd!",
+          "third": "Dat is 3. Mera is ermee bezig!"
+        },
+        "factsIntro": {
+          "line": "Vertel me iets over je leven, en ik zoek het nieuws dat het raakt.",
+          "continue": "Doorgaan"
+        },
+        "newsLives": {
+          "line": "Je vindt dit allemaal in je Feed. Mera blijft lezen en voegt toe wat voor jou telt, zodra het gebeurt.",
+          "continue": "Doorgaan"
+        }
+      }
+    }
+  },
+  "pl": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Stukając „Zgadzam się”, akceptujesz Warunki Korzystania oraz Politykę Prywatności, a identyfikator tego telefonu służy do zabezpieczenia Twojego konta."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Cześć, jestem Mera, Twoja prywatna asystentka AI do wiadomości. Znajduję wiadomości, które są dla Ciebie ważne."
+        },
+        "top": {
+          "lockedFollow": "Proszę śledzić kilka historii",
+          "lockedFacts": "Proszę dodać kilka faktów",
+          "hideKeyboard": "Ukryj klawiaturę"
+        },
+        "sources": {
+          "pickA11y": "Dodaj {{name}} do swoich źródeł",
+          "unpickA11y": "Usuń {{name}} ze swoich źródeł"
+        },
+        "notify": {
+          "finish": "Gotowe"
+        },
+        "moments": {
+          "firstFollow": "Świetnie, śledzisz swoją pierwszą historię!",
+          "firstFact": "Świetnie, pierwszy fakt dodany!",
+          "third": "To już 3. Mera się tym zajmuje!"
+        },
+        "factsIntro": {
+          "line": "Opowiedz mi trochę o swoim życiu, a znajdę wiadomości, które na nie wpływają.",
+          "continue": "Kontynuuj"
+        },
+        "newsLives": {
+          "line": "Wszystko to znajdziesz w swoim Strumieniu. Mera dalej czyta i na bieżąco dodaje to, co dla Ciebie ważne.",
+          "continue": "Kontynuuj"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Ao tocar em Concordo, você aceita os Termos de Serviço e a Política de Privacidade, e o ID deste celular é usado para manter sua conta segura."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Oi, eu sou a Mera, sua assistente privada de notícias com IA. Encontro as notícias que importam para você."
+        },
+        "top": {
+          "lockedFollow": "Por favor, siga algumas histórias",
+          "lockedFacts": "Por favor, adicione alguns fatos",
+          "hideKeyboard": "Ocultar teclado"
+        },
+        "sources": {
+          "pickA11y": "Adicionar {{name}} às suas fontes",
+          "unpickA11y": "Remover {{name}} das suas fontes"
+        },
+        "notify": {
+          "finish": "Concluir"
+        },
+        "moments": {
+          "firstFollow": "Ótimo, você começou a seguir sua primeira história!",
+          "firstFact": "Ótimo, você adicionou seu primeiro fato!",
+          "third": "São 3. A Mera já está cuidando disso!"
+        },
+        "factsIntro": {
+          "line": "Me conte um pouco sobre a sua vida, e eu encontro as notícias que a afetam.",
+          "continue": "Continuar"
+        },
+        "newsLives": {
+          "line": "Você vai encontrar tudo isso no seu Feed. A Mera continua lendo e adiciona o que importa para você conforme as coisas acontecem.",
+          "continue": "Continuar"
+        }
+      }
+    }
+  },
+  "ru": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Нажимая «Я согласен», вы принимаете Условия использования и Политику конфиденциальности, а идентификатор этого телефона нужен, чтобы защитить ваш аккаунт."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Привет, я Мера, приватный ИИ-помощник по новостям. Я нахожу новости, которые важны для вас."
+        },
+        "top": {
+          "lockedFollow": "Пожалуйста, подпишитесь на несколько историй",
+          "lockedFacts": "Пожалуйста, добавьте несколько фактов",
+          "hideKeyboard": "Скрыть клавиатуру"
+        },
+        "sources": {
+          "pickA11y": "Добавить {{name}} в ваши источники",
+          "unpickA11y": "Удалить {{name}} из ваших источников"
+        },
+        "notify": {
+          "finish": "Готово"
+        },
+        "moments": {
+          "firstFollow": "Отлично, вы подписались на первую историю!",
+          "firstFact": "Отлично, вы добавили первый факт!",
+          "third": "Уже 3. Мера работает над этим!"
+        },
+        "factsIntro": {
+          "line": "Расскажите немного о своей жизни, и я найду новости, которые на неё влияют.",
+          "continue": "Продолжить"
+        },
+        "newsLives": {
+          "line": "Всё это вы найдёте в разделе Лента. Мера продолжает читать и добавляет то, что важно для вас, по мере появления новостей.",
+          "continue": "Продолжить"
+        }
+      }
+    }
+  },
+  "th": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "เมื่อแตะ ฉันยอมรับ คุณยอมรับ ข้อกำหนดการให้บริการ และนโยบายความเป็นส่วนตัว และรหัสของโทรศัพท์เครื่องนี้ใช้เพื่อช่วยให้บัญชีของคุณปลอดภัย"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "สวัสดี ฉันคือเมร่า ผู้ช่วยข่าว AI ที่ให้ความเป็นส่วนตัวกับสิ่งที่คุณเล่าให้ฟัง ฉันหาข่าวที่สำคัญกับคุณ"
+        },
+        "top": {
+          "lockedFollow": "กรุณาติดตามเรื่องราวสักสองสามเรื่อง",
+          "lockedFacts": "กรุณาเพิ่มข้อเท็จจริงเกี่ยวกับคุณสักสองสามข้อ",
+          "hideKeyboard": "ซ่อนแป้นพิมพ์"
+        },
+        "sources": {
+          "pickA11y": "เพิ่ม {{name}} ลงในแหล่งข่าวของคุณ",
+          "unpickA11y": "ลบ {{name}} ออกจากแหล่งข่าวของคุณ"
+        },
+        "notify": {
+          "finish": "เสร็จสิ้น"
+        },
+        "moments": {
+          "firstFollow": "สุดยอด คุณกำลังติดตามเรื่องราวแรกของคุณแล้ว!",
+          "firstFact": "สุดยอด คุณเพิ่มข้อเท็จจริงแรกของคุณแล้ว!",
+          "third": "ครบ 3 แล้ว เมร่ากำลังจัดการให้อยู่!"
+        },
+        "factsIntro": {
+          "line": "บอกฉันหน่อยว่าชีวิตของคุณเป็นอย่างไร แล้วฉันจะหาข่าวที่กระทบคุณ",
+          "continue": "ดำเนินการต่อ"
+        },
+        "newsLives": {
+          "line": "คุณจะพบทั้งหมดนี้ได้ในฟีดของคุณ เมร่าอ่านข่าวอยู่เรื่อย ๆ และเพิ่มสิ่งที่สำคัญกับคุณเมื่อเกิดขึ้น",
+          "continue": "ดำเนินการต่อ"
+        }
+      }
+    }
+  },
+  "tr": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "“Kabul ediyorum” düğmesine dokunduğunda Hizmet Şartları’nı ve Gizlilik Politikası’nı kabul etmiş olursun, bu telefonun kimliği de hesabını güvende tutmak için kullanılır."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Merhaba, ben Mera, sana anlattıklarını gizli tutan bir yapay zeka haber asistanıyım. Sana önemli olan haberleri ben bulurum."
+        },
+        "top": {
+          "lockedFollow": "Lütfen birkaç haber takip et",
+          "lockedFacts": "Lütfen birkaç bilgi ekle",
+          "hideKeyboard": "Klavyeyi gizle"
+        },
+        "sources": {
+          "pickA11y": "{{name}} kaynaklarına ekle",
+          "unpickA11y": "{{name}} kaynaklarından çıkar"
+        },
+        "notify": {
+          "finish": "Bitir"
+        },
+        "moments": {
+          "firstFollow": "Harika, ilk haberini takip etmeye başladın!",
+          "firstFact": "Harika, ilk bilgini ekledin!",
+          "third": "3 oldu. Mera bunun üzerinde çalışıyor!"
+        },
+        "factsIntro": {
+          "line": "Hayatın hakkında biraz anlat, ben de onu etkileyen haberleri bulayım.",
+          "continue": "Devam et"
+        },
+        "newsLives": {
+          "line": "Bunların hepsini Akışında bulacaksın. Mera okumaya devam eder ve olduğu anda senin için önemli olanı ekler.",
+          "continue": "Devam et"
+        }
+      }
+    }
+  },
+  "uk": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "Натиснувши «Погоджуюся», ви приймаєте Умови надання послуг і Політику конфіденційності, а ID цього телефона використовується, щоб зберегти ваш обліковий запис у безпеці."
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Привіт, я Мера, ваш приватний ШІ-помічник з новин. Я знаходжу новини, які важливі для вас."
+        },
+        "top": {
+          "lockedFollow": "Будь ласка, відстежте кілька історій",
+          "lockedFacts": "Будь ласка, додайте кілька фактів",
+          "hideKeyboard": "Сховати клавіатуру"
+        },
+        "sources": {
+          "pickA11y": "Додати {{name}} до ваших джерел",
+          "unpickA11y": "Видалити {{name}} з ваших джерел"
+        },
+        "notify": {
+          "finish": "Готово"
+        },
+        "moments": {
+          "firstFollow": "Чудово, ви відстежуєте першу історію!",
+          "firstFact": "Чудово, ви додали перший факт!",
+          "third": "Це 3. Мера вже працює над цим!"
+        },
+        "factsIntro": {
+          "line": "Розкажіть мені трохи про ваше життя, і я знайду новини, які на нього впливають.",
+          "continue": "Продовжити"
+        },
+        "newsLives": {
+          "line": "Усе це ви знайдете у вашій Стрічці. Мера продовжує читати й додає те, що важливо для вас, щойно це з'являється.",
+          "continue": "Продовжити"
+        }
+      }
+    }
+  },
+  "vi": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": null
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "Xin chào, tôi là Mera, trợ lý tin tức AI riêng tư của bạn. Tôi tìm những tin tức thật sự quan trọng với bạn."
+        },
+        "top": {
+          "lockedFollow": "Vui lòng theo dõi thêm vài câu chuyện",
+          "lockedFacts": "Vui lòng thêm vài dữ kiện về bạn",
+          "hideKeyboard": "Ẩn bàn phím"
+        },
+        "sources": {
+          "pickA11y": "Thêm {{name}} vào nguồn của bạn",
+          "unpickA11y": "Xóa {{name}} khỏi nguồn của bạn"
+        },
+        "notify": {
+          "finish": "Xong"
+        },
+        "moments": {
+          "firstFollow": "Tuyệt, bạn đã theo dõi câu chuyện đầu tiên!",
+          "firstFact": "Tuyệt, bạn đã thêm dữ kiện đầu tiên!",
+          "third": "Đã đủ 3 rồi. Mera đang lo việc đó!"
+        },
+        "factsIntro": {
+          "line": "Hãy kể cho tôi nghe đôi chút về cuộc sống của bạn, rồi tôi sẽ tìm tin tức ảnh hưởng đến bạn.",
+          "continue": "Tiếp tục"
+        },
+        "newsLives": {
+          "line": "Bạn sẽ thấy tất cả những điều này trong Bảng tin. Mera tiếp tục đọc và thêm những gì quan trọng với bạn khi tin mới đến.",
+          "continue": "Tiếp tục"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "点按“我同意”即表示你接受服务条款和隐私政策，这部手机的 ID 用于保障你的账户安全。"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "你好，我是梅拉，你的私密 AI 新闻助手。我会帮你找到真正重要的新闻。"
+        },
+        "top": {
+          "lockedFollow": "请先关注几则报道",
+          "lockedFacts": "请先添加几条事实",
+          "hideKeyboard": "隐藏键盘"
+        },
+        "sources": {
+          "pickA11y": "将{{name}}添加到你的来源",
+          "unpickA11y": "将{{name}}从你的来源中移除"
+        },
+        "notify": {
+          "finish": "完成"
+        },
+        "moments": {
+          "firstFollow": "太好了，你已关注第一则报道！",
+          "firstFact": "太好了，你已添加第一条事实！",
+          "third": "已经选了 3 个。梅拉正在为你处理！"
+        },
+        "factsIntro": {
+          "line": "告诉我一些你的生活情况，我会找到影响你的新闻。",
+          "continue": "继续"
+        },
+        "newsLives": {
+          "line": "你会在信息流中找到这些内容。梅拉会持续阅读，并在新内容出现时添加对你重要的内容。",
+          "continue": "继续"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "auth": {
+      "firstLaunch": {
+        "disclaimerTerms": "點按「我同意」即表示你接受服務條款與隱私政策，而這支手機的 ID 用來確保你的帳號安全。"
+      }
+    },
+    "onboarding": {
+      "v2": {
+        "meet": {
+          "line": "你好，我是梅拉，你的隱私 AI 新聞助理。我會替你找出真正重要的新聞。"
+        },
+        "top": {
+          "lockedFollow": "請先追蹤幾則報導",
+          "lockedFacts": "請先新增幾項事實",
+          "hideKeyboard": "隱藏鍵盤"
+        },
+        "sources": {
+          "pickA11y": "將 {{name}} 加入你的來源",
+          "unpickA11y": "將 {{name}} 從你的來源移除"
+        },
+        "notify": {
+          "finish": "完成"
+        },
+        "moments": {
+          "firstFollow": "太棒了，你已追蹤第一則報導！",
+          "firstFact": "太棒了，你已新增第一項事實！",
+          "third": "已經選了 3 個。梅拉正在處理！"
+        },
+        "factsIntro": {
+          "line": "說說你的生活吧，我會找出會影響你的新聞。",
+          "continue": "繼續"
+        },
+        "newsLives": {
+          "line": "你會在資訊流中看到這一切。梅拉會持續閱讀，並在新聞發生時加入對你重要的內容。",
+          "continue": "繼續"
+        }
+      }
+    }
+  }
+}

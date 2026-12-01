@@ -63,9 +63,8 @@
     "deviceNotBound": "Deze telefoon is niet gekoppeld aan je account. Ga terug om contact op te nemen met support of deze telefoon te resetten.",
     "firstLaunch": {
       "iosBanner": "Tik op Download en wacht tot het klaar is.",
-      "disclaimerEyebrow": "Opmerking",
       "disclaimerBody": "Je profiel en je chats blijven op je telefoon. Mera Labs kan ze niet zien.",
-      "disclaimerTerms": "Door op Ik ga akkoord te tikken, ga je akkoord met onze Servicevoorwaarden en ons Privacybeleid.",
+      "disclaimerTerms": "Door op Ik ga akkoord te tikken, ga je akkoord met de Servicevoorwaarden en het Privacybeleid, en het ID van deze telefoon wordt gebruikt om je account veilig te houden.",
       "agree": "Ik ga akkoord",
       "privacy": "Privacybeleid",
       "terms": "Servicevoorwaarden",
@@ -365,12 +364,12 @@
         "next": "Volgende",
         "skip": "Overslaan",
         "nextLocked": "Voeg nog {{left}} toe om door te gaan",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "Volg alsjeblieft een paar verhalen",
+        "lockedFacts": "Voeg alsjeblieft een paar feiten toe",
+        "hideKeyboard": "Toetsenbord verbergen"
       },
       "meet": {
-        "line": "Hoi, ik ben Mera, een AI-nieuwsassistent die het nieuws vindt dat voor jou telt.",
+        "line": "Hoi, ik ben Mera, je privé AI-nieuwsassistent. Ik vind het nieuws dat voor jou telt.",
         "start": "Laten we je profiel instellen"
       },
       "country": {
@@ -408,8 +407,8 @@
         "sentence": "Ik lees {blank}",
         "field": "Een publicatie die je leest",
         "cantFind": "Kun je een publicatie die je leest niet vinden? Er komen steeds nieuwe bij, en je kunt er in de app om vragen.",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "{{name}} toevoegen aan je bronnen",
+        "unpickA11y": "{{name}} verwijderen uit je bronnen"
       },
       "notify": {
         "sentence": "Herinner me om mijn nieuws bij te lezen om",
@@ -417,11 +416,10 @@
         "addA11y": "Een tijd toevoegen",
         "remove": "{{time}} verwijderen",
         "hour": "Uur",
-        "turnOn": "Meldingen aanzetten",
         "denied": "Meldingen staan uit voor Mera News in de instellingen van je telefoon.",
         "openSettings": "Open Instellingen",
         "continue": "Doorgaan",
-        "finish": "Finish"
+        "finish": "Klaar"
       },
       "news": {
         "world": "Topkoppen in de wereld",
@@ -460,17 +458,17 @@
         "fact5": "reis voor mijn werk"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. Mera's on it!"
+        "firstFollow": "Geweldig, je volgt je eerste verhaal!",
+        "firstFact": "Geweldig, je hebt je eerste feit toegevoegd!",
+        "third": "Dat is 3. Mera is ermee bezig!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "Vertel me iets over je leven, en ik zoek het nieuws dat het raakt.",
+        "continue": "Doorgaan"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "Je vindt dit allemaal in je Feed. Mera blijft lezen en voegt toe wat voor jou telt, zodra het gebeurt.",
+        "continue": "Doorgaan"
       }
     }
   },

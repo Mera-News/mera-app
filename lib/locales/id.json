@@ -63,9 +63,8 @@
     "deviceNotBound": "Ponsel ini tidak terhubung ke akun Anda. Kembali untuk menghubungi dukungan atau mereset ponsel ini.",
     "firstLaunch": {
       "iosBanner": "Ketuk Unduh dan tunggu sampai selesai.",
-      "disclaimerEyebrow": "Penafian",
       "disclaimerBody": "Profil dan obrolan Anda tetap di ponsel Anda. Mera Labs tidak bisa melihatnya.",
-      "disclaimerTerms": "Dengan mengetuk “Saya setuju”, Anda menerima Ketentuan Layanan dan Kebijakan Privasi kami.",
+      "disclaimerTerms": "Dengan mengetuk “Saya setuju”, Anda menerima Ketentuan Layanan dan Kebijakan Privasi, dan ID ponsel ini dipakai untuk menjaga akun Anda tetap aman.",
       "agree": "Saya setuju",
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
@@ -351,12 +350,12 @@
         "next": "Berikutnya",
         "skip": "Lewati",
         "nextLocked": "Tambahkan {{left}} lagi untuk melanjutkan",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "Mohon ikuti beberapa cerita",
+        "lockedFacts": "Mohon tambahkan beberapa fakta",
+        "hideKeyboard": "Sembunyikan keyboard"
       },
       "meet": {
-        "line": "Halo, saya Mera, asisten berita AI yang menemukan berita yang penting bagi Anda.",
+        "line": "Halo, saya Mera, asisten berita AI Anda yang privat. Saya menemukan berita yang penting bagi Anda.",
         "start": "Mari atur profil Anda"
       },
       "country": {
@@ -394,8 +393,8 @@
         "sentence": "Saya membaca {blank}",
         "field": "Publikasi yang Anda baca",
         "cantFind": "Tidak menemukan publikasi yang Anda baca? Publikasi baru terus ditambahkan, dan Anda bisa meminta satu di aplikasi.",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "Tambahkan {{name}} ke sumber Anda",
+        "unpickA11y": "Hapus {{name}} dari sumber Anda"
       },
       "notify": {
         "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
@@ -403,11 +402,10 @@
         "addA11y": "Tambahkan waktu",
         "remove": "Hapus {{time}}",
         "hour": "Jam",
-        "turnOn": "Aktifkan notifikasi",
         "denied": "Notifikasi untuk Mera News dimatikan di pengaturan ponsel Anda.",
         "openSettings": "Buka Pengaturan",
         "continue": "Lanjutkan",
-        "finish": "Finish"
+        "finish": "Selesai"
       },
       "news": {
         "world": "Berita utama di dunia",
@@ -446,17 +444,17 @@
         "fact5": "sering bepergian untuk bekerja"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. Mera's on it!"
+        "firstFollow": "Hebat, Anda mengikuti cerita pertama Anda!",
+        "firstFact": "Hebat, Anda menambahkan fakta pertama Anda!",
+        "third": "Sudah 3. Mera sedang mengurusnya!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "Ceritakan sedikit tentang hidup Anda, dan saya akan menemukan berita yang berdampak padanya.",
+        "continue": "Lanjutkan"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "Anda akan menemukan semua ini di Umpan Anda. Mera terus membaca dan menambahkan apa yang penting bagi Anda seiring berjalannya waktu.",
+        "continue": "Lanjutkan"
       }
     }
   },

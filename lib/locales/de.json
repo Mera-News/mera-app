@@ -63,9 +63,8 @@
     "deviceNotBound": "Dieses Telefon ist nicht mit deinem Konto verknüpft. Geh zurück, um dich an den Support zu wenden oder dieses Telefon zurückzusetzen.",
     "firstLaunch": {
       "iosBanner": "Tippe auf Laden und warte, bis es fertig ist.",
-      "disclaimerEyebrow": "Hinweis",
       "disclaimerBody": "Dein Profil und deine Chats bleiben auf deinem Telefon. Mera Labs kann sie nicht sehen.",
-      "disclaimerTerms": "Mit dem Tippen auf „Ich stimme zu“ akzeptierst du unsere Nutzungsbedingungen und Datenschutzrichtlinie.",
+      "disclaimerTerms": "Mit dem Tippen auf „Ich stimme zu“ akzeptierst du die Nutzungsbedingungen und die Datenschutzrichtlinie, und die ID dieses Telefons wird genutzt, damit dein Konto sicher bleibt.",
       "agree": "Ich stimme zu",
       "privacy": "Datenschutzrichtlinie",
       "terms": "Nutzungsbedingungen",
@@ -365,12 +364,12 @@
         "next": "Weiter",
         "skip": "Überspringen",
         "nextLocked": "Füge noch {{left}} hinzu, um weiterzumachen",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "Folge bitte ein paar Geschichten",
+        "lockedFacts": "Füge bitte ein paar Fakten hinzu",
+        "hideKeyboard": "Tastatur ausblenden"
       },
       "meet": {
-        "line": "Hallo, ich bin Mera, eine KI-Nachrichtenassistentin, die die Nachrichten findet, die dir wichtig sind.",
+        "line": "Hallo, ich bin Mera, deine private KI-Nachrichtenassistentin. Ich finde die Nachrichten, die dir wichtig sind.",
         "start": "Lass uns dein Profil einrichten"
       },
       "country": {
@@ -408,8 +407,8 @@
         "sentence": "Ich lese {blank}",
         "field": "Eine Publikation, die du liest",
         "cantFind": "Findest du eine Publikation nicht, die du liest? Es kommen laufend neue hinzu, und du kannst in der App eine anfordern.",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "{{name}} zu deinen Quellen hinzufügen",
+        "unpickA11y": "{{name}} aus deinen Quellen entfernen"
       },
       "notify": {
         "sentence": "Erinnere mich, meine Nachrichten nachzulesen um",
@@ -417,11 +416,10 @@
         "addA11y": "Uhrzeit hinzufügen",
         "remove": "{{time}} entfernen",
         "hour": "Stunde",
-        "turnOn": "Benachrichtigungen einschalten",
         "denied": "Benachrichtigungen für Mera News sind in den Einstellungen deines Telefons ausgeschaltet.",
         "openSettings": "Einstellungen öffnen",
         "continue": "Weiter",
-        "finish": "Finish"
+        "finish": "Fertig"
       },
       "news": {
         "world": "Die wichtigsten Schlagzeilen der Welt",
@@ -460,17 +458,17 @@
         "fact5": "reise beruflich viel"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. Mera's on it!"
+        "firstFollow": "Toll, du folgst deiner ersten Geschichte!",
+        "firstFact": "Super, du hast deinen ersten Fakt hinzugefügt!",
+        "third": "Das sind 3. Mera kümmert sich darum!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "Erzähl mir ein bisschen von deinem Leben, und ich finde die Nachrichten, die es betreffen.",
+        "continue": "Weiter"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "Das alles findest du im Tab Nachrichten. Mera liest weiter und ergänzt, was dir wichtig ist, sobald es passiert.",
+        "continue": "Weiter"
       }
     }
   },

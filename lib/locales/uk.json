@@ -63,9 +63,8 @@
     "deviceNotBound": "Цей телефон не прив'язаний до вашого облікового запису. Поверніться, щоб звернутися до підтримки або скинути цей телефон.",
     "firstLaunch": {
       "iosBanner": "Натисніть «Завантажити» і дочекайтеся завершення.",
-      "disclaimerEyebrow": "Застереження",
       "disclaimerBody": "Ваш профіль і ваші чати зберігаються на вашому телефоні. Мера Labs не може їх бачити.",
-      "disclaimerTerms": "Натиснувши «Погоджуюся», ви приймаєте наші Умови надання послуг і Політику конфіденційності.",
+      "disclaimerTerms": "Натиснувши «Погоджуюся», ви приймаєте Умови надання послуг і Політику конфіденційності, а ID цього телефона використовується, щоб зберегти ваш обліковий запис у безпеці.",
       "agree": "Погоджуюся",
       "privacy": "Політика конфіденційності",
       "terms": "Умови надання послуг",
@@ -417,12 +416,12 @@
         "next": "Далі",
         "skip": "Пропустити",
         "nextLocked": "Додайте ще {{left}}, щоб продовжити",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "Будь ласка, відстежте кілька історій",
+        "lockedFacts": "Будь ласка, додайте кілька фактів",
+        "hideKeyboard": "Сховати клавіатуру"
       },
       "meet": {
-        "line": "Привіт, я Мера, ШІ-помічник з новин, який знаходить новини, важливі для вас.",
+        "line": "Привіт, я Мера, ваш приватний ШІ-помічник з новин. Я знаходжу новини, які важливі для вас.",
         "start": "Давайте налаштуємо ваш профіль"
       },
       "country": {
@@ -460,8 +459,8 @@
         "sentence": "Я читаю {blank}",
         "field": "Видання, яке ви читаєте",
         "cantFind": "Не можете знайти видання, яке читаєте? Нові видання додають постійно, і ви можете попросити одне в застосунку.",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "Додати {{name}} до ваших джерел",
+        "unpickA11y": "Видалити {{name}} з ваших джерел"
       },
       "notify": {
         "sentence": "Нагадувати мені про новини о",
@@ -469,11 +468,10 @@
         "addA11y": "Додати час",
         "remove": "Видалити {{time}}",
         "hour": "Година",
-        "turnOn": "Увімкнути сповіщення",
         "denied": "Сповіщення для Мера Ньюз вимкнені в налаштуваннях телефона.",
         "openSettings": "Відкрити Налаштування",
         "continue": "Продовжити",
-        "finish": "Finish"
+        "finish": "Готово"
       },
       "news": {
         "world": "Головні новини світу",
@@ -512,17 +510,17 @@
         "fact5": "подорожую через роботу"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. Мера's on it!"
+        "firstFollow": "Чудово, ви відстежуєте першу історію!",
+        "firstFact": "Чудово, ви додали перший факт!",
+        "third": "Це 3. Мера вже працює над цим!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "Розкажіть мені трохи про ваше життя, і я знайду новини, які на нього впливають.",
+        "continue": "Продовжити"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. Мера keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "Усе це ви знайдете у вашій Стрічці. Мера продовжує читати й додає те, що важливо для вас, щойно це з'являється.",
+        "continue": "Продовжити"
       }
     }
   },

@@ -63,9 +63,8 @@
     "deviceNotBound": "이 휴대폰은 계정에 연결되어 있지 않습니다. 돌아가서 지원팀에 문의하거나 이 휴대폰을 초기화하세요.",
     "firstLaunch": {
       "iosBanner": "받기를 누르고 끝날 때까지 기다려 주세요.",
-      "disclaimerEyebrow": "면책 조항",
       "disclaimerBody": "회원님의 프로필과 대화는 휴대폰에만 남아 있습니다. 메라 랩스는 이를 볼 수 없습니다.",
-      "disclaimerTerms": "동의합니다를 누르면 회원님은 서비스 이용약관과 개인정보 처리방침에 동의하게 됩니다.",
+      "disclaimerTerms": "'동의합니다'를 누르면 회원님은 서비스 이용약관과 개인정보 처리방침에 동의하게 되며, 이 휴대폰의 ID는 계정을 안전하게 지키는 데 쓰입니다.",
       "agree": "동의합니다",
       "privacy": "개인정보 처리방침",
       "terms": "서비스 이용약관",
@@ -351,12 +350,12 @@
         "next": "다음",
         "skip": "건너뛰기",
         "nextLocked": "{{left}}개 더 추가하면 계속할 수 있어요",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "스토리를 몇 개 팔로우해 주세요",
+        "lockedFacts": "사실을 몇 가지 추가해 주세요",
+        "hideKeyboard": "키보드 숨기기"
       },
       "meet": {
-        "line": "안녕하세요, 저는 회원님에게 중요한 뉴스를 찾아 주는 AI 뉴스 도우미 메라예요.",
+        "line": "저는 회원님의 AI 뉴스 도우미 메라예요. 회원님이 알려 주시는 내용은 비공개로 지키며, 중요한 뉴스를 찾아 드려요.",
         "start": "프로필 설정하기"
       },
       "country": {
@@ -394,8 +393,8 @@
         "sentence": "{blank}에서 기사를 읽어요",
         "field": "읽는 매체",
         "cantFind": "읽으시는 매체가 보이지 않나요? 새 매체는 계속 추가되며, 앱에서 요청할 수 있어요.",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "{{name}}을(를) 소스에 추가",
+        "unpickA11y": "{{name}}을(를) 소스에서 삭제"
       },
       "notify": {
         "sentence": "다음 시간에 뉴스를 따라잡도록 알려 주세요",
@@ -403,11 +402,10 @@
         "addA11y": "시간 추가",
         "remove": "{{time}} 삭제",
         "hour": "시간",
-        "turnOn": "알림 켜기",
         "denied": "메라 뉴스의 알림이 휴대폰 설정에서 꺼져 있어요.",
         "openSettings": "설정 열기",
         "continue": "계속",
-        "finish": "Finish"
+        "finish": "완료"
       },
       "news": {
         "world": "전 세계 주요 뉴스",
@@ -446,17 +444,17 @@
         "fact5": "출장을 다녀요"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. 메라's on it!"
+        "firstFollow": "멋져요, 첫 스토리를 팔로우했어요!",
+        "firstFact": "멋져요, 첫 사실을 추가했어요!",
+        "third": "3개째예요. 메라가 이제 찾아볼게요!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "일상을 조금 알려 주세요, 그러면 그것에 영향을 주는 뉴스를 찾아 드릴게요.",
+        "continue": "계속"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. 메라 keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "피드에서 이 모든 뉴스를 보실 수 있어요. 메라는 계속 읽으며 회원님에게 중요한 소식이 생기는 대로 추가해 드려요.",
+        "continue": "계속"
       }
     }
   },

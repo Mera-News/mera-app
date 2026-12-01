@@ -63,9 +63,8 @@
     "deviceNotBound": "Bu telefon hesabınıza bağlı değil. Destekle iletişime geçmek veya bu telefonu sıfırlamak için geri dönün.",
     "firstLaunch": {
       "iosBanner": "İndir'e dokunun ve bitene kadar bekleyin.",
-      "disclaimerEyebrow": "Uyarı",
       "disclaimerBody": "Profilin ve sohbetlerin telefonunda kalır. Mera Labs bunları göremez.",
-      "disclaimerTerms": "“Kabul ediyorum” dediğinde Hizmet Şartlarımızı ve Gizlilik Politikamızı kabul etmiş olursun.",
+      "disclaimerTerms": "“Kabul ediyorum” düğmesine dokunduğunda Hizmet Şartları’nı ve Gizlilik Politikası’nı kabul etmiş olursun, bu telefonun kimliği de hesabını güvende tutmak için kullanılır.",
       "agree": "Kabul ediyorum",
       "privacy": "Gizlilik Politikası",
       "terms": "Hizmet Şartları",
@@ -365,12 +364,12 @@
         "next": "İleri",
         "skip": "Atla",
         "nextLocked": "Devam etmek için {{left}} tane daha ekle",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "Lütfen birkaç haber takip et",
+        "lockedFacts": "Lütfen birkaç bilgi ekle",
+        "hideKeyboard": "Klavyeyi gizle"
       },
       "meet": {
-        "line": "Merhaba, ben Mera, sana önemli olan haberleri bulan bir yapay zeka haber asistanıyım.",
+        "line": "Merhaba, ben Mera, sana anlattıklarını gizli tutan bir yapay zeka haber asistanıyım. Sana önemli olan haberleri ben bulurum.",
         "start": "Profilini kuralım"
       },
       "country": {
@@ -408,8 +407,8 @@
         "sentence": "Ben {blank} yayınlarını okuyorum",
         "field": "Okuduğun bir yayın",
         "cantFind": "Okuduğun bir yayını bulamıyor musun? Yeni yayınlar sürekli ekleniyor ve uygulamada birini isteyebilirsin.",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "{{name}} kaynaklarına ekle",
+        "unpickA11y": "{{name}} kaynaklarından çıkar"
       },
       "notify": {
         "sentence": "Haberlerime yetişmem için bana şu saatte hatırlat",
@@ -417,11 +416,10 @@
         "addA11y": "Saat ekle",
         "remove": "{{time}} saatini kaldır",
         "hour": "Saat",
-        "turnOn": "Bildirimleri aç",
         "denied": "Mera News için bildirimler telefon ayarlarında kapalı.",
         "openSettings": "Ayarlar'ı aç",
         "continue": "Devam et",
-        "finish": "Finish"
+        "finish": "Bitir"
       },
       "news": {
         "world": "Dünyadan öne çıkan başlıklar",
@@ -460,17 +458,17 @@
         "fact5": "iş için seyahat ediyorum"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. Mera's on it!"
+        "firstFollow": "Harika, ilk haberini takip etmeye başladın!",
+        "firstFact": "Harika, ilk bilgini ekledin!",
+        "third": "3 oldu. Mera bunun üzerinde çalışıyor!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "Hayatın hakkında biraz anlat, ben de onu etkileyen haberleri bulayım.",
+        "continue": "Devam et"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. Mera keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "Bunların hepsini Akışında bulacaksın. Mera okumaya devam eder ve olduğu anda senin için önemli olanı ekler.",
+        "continue": "Devam et"
       }
     }
   },

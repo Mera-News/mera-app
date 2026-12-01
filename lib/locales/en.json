@@ -63,7 +63,6 @@
     "deviceNotBound": "This phone isn't linked to your account. Go back to contact support or reset this phone.",
     "firstLaunch": {
       "iosBanner": "Tap Download and wait until it finishes.",
-      "disclaimerEyebrow": "Disclaimer",
       "disclaimerBody": "Your profile and your chats stay on your phone. Mera Labs can't see them.",
       "disclaimerTerms": "By tapping I agree, you accept the Terms of use and Privacy policy, and this phone's ID is used to keep your account safe.",
       "agree": "I agree",
@@ -768,7 +767,6 @@
         "addA11y": "Add a time",
         "remove": "Remove {{time}}",
         "hour": "Hour",
-        "turnOn": "Turn on notifications",
         "denied": "Notifications are off for Mera News in your phone settings.",
         "openSettings": "Open Settings",
         "continue": "Continue",

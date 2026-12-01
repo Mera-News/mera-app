@@ -63,9 +63,8 @@
     "deviceNotBound": "這支手機未連結你的帳號。請返回聯絡支援團隊，或重設這支手機。",
     "firstLaunch": {
       "iosBanner": "點一下「下載」，然後等待完成。",
-      "disclaimerEyebrow": "免責聲明",
       "disclaimerBody": "你的個人資料和聊天內容都只留在你的手機上。梅拉 Labs 無法看到它們。",
-      "disclaimerTerms": "點按「我同意」即表示你接受我們的服務條款與隱私政策。",
+      "disclaimerTerms": "點按「我同意」即表示你接受服務條款與隱私政策，而這支手機的 ID 用來確保你的帳號安全。",
       "agree": "我同意",
       "privacy": "隱私政策",
       "terms": "服務條款",
@@ -351,12 +350,12 @@
         "next": "下一步",
         "skip": "略過",
         "nextLocked": "再新增 {{left}} 個即可繼續",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "請先追蹤幾則報導",
+        "lockedFacts": "請先新增幾項事實",
+        "hideKeyboard": "隱藏鍵盤"
       },
       "meet": {
-        "line": "你好，我是梅拉，一位 AI 新聞助理，會為你找出真正重要的新聞。",
+        "line": "你好，我是梅拉，你的隱私 AI 新聞助理。我會替你找出真正重要的新聞。",
         "start": "開始設定你的個人資料"
       },
       "country": {
@@ -394,8 +393,8 @@
         "sentence": "我讀{blank}",
         "field": "你讀的一家媒體",
         "cantFind": "找不到你讀的媒體嗎？我們一直在新增新的媒體，你也可以在 App 中請求新增。",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "將 {{name}} 加入你的來源",
+        "unpickA11y": "將 {{name}} 從你的來源移除"
       },
       "notify": {
         "sentence": "提醒我在以下時間看看新聞",
@@ -403,11 +402,10 @@
         "addA11y": "新增時間",
         "remove": "移除{{time}}",
         "hour": "小時",
-        "turnOn": "開啟通知",
         "denied": "梅拉新聞 的通知在你的手機設定中已關閉。",
         "openSettings": "打開設定",
         "continue": "繼續",
-        "finish": "Finish"
+        "finish": "完成"
       },
       "news": {
         "world": "全球頭條",
@@ -446,17 +444,17 @@
         "fact5": "因工作而出差"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. 梅拉's on it!"
+        "firstFollow": "太棒了，你已追蹤第一則報導！",
+        "firstFact": "太棒了，你已新增第一項事實！",
+        "third": "已經選了 3 個。梅拉正在處理！"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "說說你的生活吧，我會找出會影響你的新聞。",
+        "continue": "繼續"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. 梅拉 keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "你會在資訊流中看到這一切。梅拉會持續閱讀，並在新聞發生時加入對你重要的內容。",
+        "continue": "繼續"
       }
     }
   },

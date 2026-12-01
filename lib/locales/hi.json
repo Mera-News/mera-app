@@ -63,9 +63,8 @@
     "deviceNotBound": "यह फ़ोन आपके अकाउंट से जुड़ा नहीं है। सहायता टीम से संपर्क करने या इस फ़ोन को रीसेट करने के लिए वापस जाएं।",
     "firstLaunch": {
       "iosBanner": "डाउनलोड पर टैप करें और उसके पूरा होने का इंतज़ार करें।",
-      "disclaimerEyebrow": "अस्वीकरण",
       "disclaimerBody": "आपकी प्रोफ़ाइल और आपकी चैट आपके फ़ोन पर ही रहती हैं। मेरा लैब्स इन्हें नहीं देख सकती।",
-      "disclaimerTerms": "सहमत हूँ पर टैप करके आप हमारी सेवा की शर्तें और गोपनीयता नीति स्वीकार करते हैं।",
+      "disclaimerTerms": "सहमत हूँ पर टैप करके आप सेवा की शर्तें और गोपनीयता नीति स्वीकार करते हैं, और इस फ़ोन का ID आपका अकाउंट सुरक्षित रखने में काम आता है।",
       "agree": "सहमत हूँ",
       "privacy": "गोपनीयता नीति",
       "terms": "सेवा की शर्तें",
@@ -365,12 +364,12 @@
         "next": "आगे",
         "skip": "छोड़ें",
         "nextLocked": "जारी रखने के लिए {{left}} और जोड़ें",
-        "lockedFollow": "Please follow a few stories",
-        "lockedFacts": "Please add a few facts",
-        "hideKeyboard": "Hide keyboard"
+        "lockedFollow": "कृपया कुछ स्टोरीज़ फ़ॉलो करें",
+        "lockedFacts": "कृपया कुछ तथ्य जोड़ें",
+        "hideKeyboard": "कीबोर्ड बंद करें"
       },
       "meet": {
-        "line": "नमस्ते, मैं मेरा हूँ, एक AI न्यूज़ सहायक जो आपके लिए काम की खबरें खोजती है।",
+        "line": "नमस्ते, मैं मेरा हूँ, गोपनीयता के साथ काम करने वाली आपकी AI न्यूज़ सहायक। मैं वे खबरें ढूँढती हूँ जो आपके लिए मायने रखती हैं।",
         "start": "चलिए आपकी प्रोफ़ाइल सेट करते हैं"
       },
       "country": {
@@ -408,8 +407,8 @@
         "sentence": "{blank} मेरे स्रोतों में है",
         "field": "वह प्रकाशन जिसे आप पढ़ते हैं",
         "cantFind": "क्या आपको वह प्रकाशन नहीं मिल रहा जिसे आप पढ़ते हैं? नए प्रकाशन लगातार जोड़े जाते हैं, और आप ऐप में एक का अनुरोध कर सकते हैं।",
-        "pickA11y": "Add {{name}} to your sources",
-        "unpickA11y": "Remove {{name}} from your sources"
+        "pickA11y": "{{name}} को अपने स्रोतों में जोड़ें",
+        "unpickA11y": "{{name}} को अपने स्रोतों से हटाएं"
       },
       "notify": {
         "sentence": "इन समयों पर मुझे अपनी खबरें देखने की याद दिलाएँ",
@@ -417,11 +416,10 @@
         "addA11y": "एक समय जोड़ें",
         "remove": "{{time}} हटाएँ",
         "hour": "घंटा",
-        "turnOn": "सूचनाएँ चालू करें",
         "denied": "आपके फ़ोन की सेटिंग में मेरा न्यूज़ के लिए सूचनाएँ बंद हैं।",
         "openSettings": "सेटिंग खोलें",
         "continue": "जारी रखें",
-        "finish": "Finish"
+        "finish": "हो गया"
       },
       "news": {
         "world": "दुनिया भर की प्रमुख खबरें",
@@ -460,17 +458,17 @@
         "fact5": "अक्सर व्यावसायिक यात्री हूँ"
       },
       "moments": {
-        "firstFollow": "Amazing, you're following your first story!",
-        "firstFact": "Amazing, you added your first fact!",
-        "third": "That's 3. मेरा's on it!"
+        "firstFollow": "वाह, आपने अपनी पहली स्टोरी फ़ॉलो कर ली है!",
+        "firstFact": "वाह, आपने अपना पहला तथ्य जोड़ दिया है!",
+        "third": "ये 3 हो गए। मेरा इस पर काम कर रही है!"
       },
       "factsIntro": {
-        "line": "Tell me a little about your life, and I'll find the news that affects it.",
-        "continue": "Continue"
+        "line": "अपने जीवन के बारे में थोड़ा बताइए, और मैं उस पर असर डालने वाली खबरें ढूँढूँगी।",
+        "continue": "जारी रखें"
       },
       "newsLives": {
-        "line": "You'll find all of this in your Feed. मेरा keeps reading and adds what matters to you as it happens.",
-        "continue": "Continue"
+        "line": "ये सारी खबरें आपको अपनी फीड में मिलेंगी। मेरा लगातार पढ़ती रहती है, और जो खबर आपके लिए मायने रखती है, उसे होते ही जोड़ देती है।",
+        "continue": "जारी रखें"
       }
     }
   },
