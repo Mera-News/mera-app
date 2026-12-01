@@ -33,11 +33,6 @@ const SettingsPage: React.FC<{ readonly header: PageHeaderBinding }> = ({ header
     );
 };
 
-/** Each page's icon on the track (outline MaterialIcons on both platforms). */
-const ICONS: Readonly<Record<string, NonNullable<PagePill['icon']>>> = {
-    profile: 'person-outline',
-    settings: 'settings',
-};
 
 /**
  * The You tab: Profile and Settings, a fixed group (the inbox is Library's). Only World
@@ -55,7 +50,6 @@ export function YouPages() {
             DEFAULT_PAGE_ORDER.you.map((id) => ({
                 id,
                 label: tAny(pageMeta(id).labelKey),
-                icon: ICONS[id],
             })),
         [tAny],
     );

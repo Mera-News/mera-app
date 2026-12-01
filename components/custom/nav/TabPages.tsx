@@ -63,6 +63,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   onSearch,
   arrange,
   leading,
+  trailing,
   headerEdge,
   title,
   renderTitleChip,
@@ -327,6 +328,7 @@ const TabPages: React.FC<TabPagesProps> = ({
             variant={tab === 'world' ? 'scroll' : 'segmented'}
             progress={tabSwipeProgress(tab)}
             leading={leading}
+            trailing={trailing}
             onSearch={onSearch}
             title={title}
             titleChip={renderTitleChip?.(activeId)}

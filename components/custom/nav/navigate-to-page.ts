@@ -115,6 +115,8 @@ function openTab(tab: TabId, origin: SurfaceId | null, replace: boolean | undefi
 }
 
 export function navigateToPage(page: PageId, opts: NavigateToPageOptions = {}): void {
+  // Notifications left the Feed's pills: it is a screen in the Feed stack, opened by the bell (owner).
+  if (page === 'notifications') return navigateToTabScreen('feed', 'notifications', { replace: opts.replace });
   const origin = useCurrentSurface.getState();
   usePendingPageStore.setState({
     request: { page, origin, at: Date.now() },

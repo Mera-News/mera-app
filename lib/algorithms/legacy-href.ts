@@ -42,12 +42,12 @@ const RULES: Readonly<Record<string, Rule>> = {
   '/logged-in/saved-suggestions': () => ({ pathname: `${TABS}/library`, page: 'saved' }),
   // History left the Library's pills: it is a screen in the Library stack.
   '/logged-in/visited-publications': () => ({ pathname: `${TABS}/library/history` }),
-  '/logged-in/notifications': () => ({ pathname: `${TABS}/feed`, page: 'notifications' }),
+  '/logged-in/notifications': () => ({ pathname: `${TABS}/feed/notifications` }),
   '/logged-in/profile-advanced': () => ({ pathname: `${TABS}/you`, page: 'profile' }),
   '/logged-in/config-panel': () => ({ pathname: `${TABS}/you`, page: 'profile' }),
   // Tidy up's suggestions live in the inbox now.
-  '/logged-in/hygiene-review': () => ({ pathname: `${TABS}/feed`, page: 'notifications' }),
-  [`${TABS}/you/hygiene-review`]: () => ({ pathname: `${TABS}/feed`, page: 'notifications' }),
+  '/logged-in/hygiene-review': () => ({ pathname: `${TABS}/feed/notifications` }),
+  [`${TABS}/you/hygiene-review`]: () => ({ pathname: `${TABS}/feed/notifications` }),
   // A short-lived Profile tab (OTA 0aa67414) held these; they are in the You stack again.
   [`${TABS}/profile/facts`]: () => ({ pathname: `${TABS}/you/facts` }),
   [`${TABS}/profile/fact`]: (p) => ({ pathname: `${TABS}/you/fact`, params: pick(p, ['factId', 'statement']) }),

@@ -16,7 +16,7 @@ describe('normalizeLegacyHref', () => {
     ['/logged-in/saved-suggestions', { pathname: `${TABS}/library`, page: 'saved' }],
     // History is a screen in the Library stack, not a page.
     ['/logged-in/visited-publications', { pathname: `${TABS}/library/history` }],
-    ['/logged-in/notifications', { pathname: `${TABS}/feed`, page: 'notifications' }],
+    ['/logged-in/notifications', { pathname: `${TABS}/feed/notifications` }],
     ['/logged-in/profile-advanced', { pathname: `${TABS}/you`, page: 'profile' }],
     ['/logged-in/config-panel', { pathname: `${TABS}/you`, page: 'profile' }],
     // The short-lived Profile tab's screens are back in the You stack; Tidy up is the inbox.
@@ -25,8 +25,8 @@ describe('normalizeLegacyHref', () => {
       `${TABS}/profile/fact?factId=f1&statement=F1&x=y`,
       { pathname: `${TABS}/you/fact`, params: { factId: 'f1', statement: 'F1' } },
     ],
-    [`${TABS}/you/hygiene-review`, { pathname: `${TABS}/feed`, page: 'notifications' }],
-    ['/logged-in/hygiene-review', { pathname: `${TABS}/feed`, page: 'notifications' }],
+    [`${TABS}/you/hygiene-review`, { pathname: `${TABS}/feed/notifications` }],
+    ['/logged-in/hygiene-review', { pathname: `${TABS}/feed/notifications` }],
     [
       '/logged-in/fact-feed?factId=f1&statement=Lives%20in%20Berlin&via=section',
       { pathname: `${TABS}/feed/interest`, params: { factId: 'f1', statement: 'Lives in Berlin', via: 'section' } },

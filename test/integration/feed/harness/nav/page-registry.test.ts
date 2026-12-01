@@ -33,8 +33,8 @@ describe('page-registry', () => {
     }
   });
 
-  it('keeps the inbox last in the Feed, Library static and Settings in You', () => {
-    expect(DEFAULT_PAGE_ORDER.feed).toEqual(['feed', 'stories', 'notifications']);
+  it('Feed has Feed and Stories (Notifications is a screen), Library static and Settings in You', () => {
+    expect(DEFAULT_PAGE_ORDER.feed).toEqual(['feed', 'stories']);
     // History left the pills (a pushed screen now); Stats reads Activity.
     expect(DEFAULT_PAGE_ORDER.library).toEqual(['saved', 'checks', 'stats']);
     expect(DEFAULT_PAGE_ORDER.you).toEqual(['profile', 'settings']);

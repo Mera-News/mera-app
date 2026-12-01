@@ -99,6 +99,8 @@ interface PageStripProps {
   readonly progress?: SharedValue<number>;
   /** Drawn in a 44pt frame at the row's start (the Feed's status icon). */
   readonly leading?: React.ReactNode;
+  /** Segmented rows: a control at the row's end (the Feed's bell), balanced by an empty slot at the start. */
+  readonly trailing?: React.ReactNode;
   /** A long press on a pill (World: opens Arrange with that page lifted). */
   readonly onLongPressPill?: (id: PageId) => void;
   /** World: the edit button after the last pill (opens Arrange). Absent while
@@ -296,6 +298,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   titleChip,
   variant = 'scroll',
   leading,
+  trailing,
   onLongPressPill,
   onEdit,
   progress,
@@ -401,7 +404,7 @@ const PageStrip: React.FC<PageStripProps> = ({
 
   // A lone side control is balanced by an empty slot (header-slots.ts), so
   // the track centres on the screen on every tab.
-  const slots = headerSideSlots(Boolean(leading), false);
+  const slots = headerSideSlots(Boolean(leading), Boolean(trailing));
   return (
     <View style={styles.row} pointerEvents="box-none" testID="page-strip">
       {slots.left ? <View style={styles.sideSlot}>{leading}</View> : null}
@@ -432,7 +435,7 @@ const PageStrip: React.FC<PageStripProps> = ({
           }))}
         />
       </View>
-      {slots.right ? <View style={styles.sideSlot} /> : null}
+      {slots.right ? <View style={styles.sideSlot}>{trailing}</View> : null}
     </View>
   );
 };

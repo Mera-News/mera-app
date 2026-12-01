@@ -81,6 +81,8 @@ export interface TabPagesProps {
   readonly arrange?: ArrangeConfig;
   /** Drawn at the header row's start (the Feed's View chip). */
   readonly leading?: React.ReactNode;
+  /** Drawn at the header row's end (the Feed's notifications bell). */
+  readonly trailing?: React.ReactNode;
   /** Drawn along the header's bottom edge, full width, over its last points:
    *  never part of the measured header height (the Feed's scoring progress). */
   readonly headerEdge?: React.ReactNode;

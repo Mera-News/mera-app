@@ -1,6 +1,6 @@
 // The Feed tab's pages, everything new for the reader: Feed (two views,
-// FeedPage), Stories and Notifications (the inbox), a fixed group (only World
-// is arranged). The Feed page is keep-mounted in the pager (PAGE_META), so
+// FeedPage) and Stories, a fixed group (only World is arranged). Notifications
+// is a screen pushed from the bell at the header's end (owner). The Feed page is keep-mounted in the pager (PAGE_META), so
 // its reading session survives any swipe or reorder.
 //
 // The Feed page's header carries the scoring progress along its bottom edge;
@@ -18,11 +18,13 @@ import { usePageOrder } from '@/lib/navigation/page-order';
 import { buildFeedList } from '@/lib/stores/feed-list-selector';
 import { useForYouSuggestions } from '@/lib/stores/selectors';
 import { useIsFocused } from 'expo-router';
-import NotificationsScreen from '@/components/custom/notifications/NotificationsScreen';
 import { observeUnreadCount } from '@/lib/database/services/notification-service';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { RingButton } from '@/components/custom/nav/HelpButton';
+import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
+import { useColors } from '@/lib/theme/tokens';
 
 /** Lazy, so the pill strip's graph never loads the SQLite singleton at import. */
 function trackedService(): typeof import('@/lib/database/services/tracked-story-service') {
@@ -45,23 +47,37 @@ function useStoriesDot(): PageDot {
 
 const NO_EXCLUSIONS: Set<string> = new Set();
 
-/** Each page's icon on the (icon-only) track. */
-const ICONS: Readonly<Record<string, NonNullable<PagePill['icon']>>> = {
-  feed: 'article',
-  stories: 'layers',
-  notifications: 'notifications-none',
-};
 
-/** The Notifications pill's dot: lit while anything is unread. Seeing the
- *  page marks rows read, which clears it (and the Feed tab dot's share). */
-function useNotificationsDot(): PageDot {
+/** The bell's dot: lit while anything is unread. Opening Notifications marks rows read, which clears it. */
+function useUnreadNotifications(): boolean {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const sub = observeUnreadCount().subscribe((n) => setVisible(n > 0));
     return () => sub.unsubscribe();
   }, []);
-  return { visible };
+  return visible;
 }
+
+/** The Feed header's bell (owner): opens Notifications as a screen pushed from the right. */
+function NotificationsBell() {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const unread = useUnreadNotifications();
+  return (
+    <View>
+      <RingButton
+        icon="notifications-none"
+        onPress={() => navigateToPage('notifications')}
+        label={t(PAGE_META.notifications.labelKey)}
+        testID="feed-notifications-bell"
+      />
+      {unread ? (
+        <View pointerEvents="none" testID="feed-notifications-bell-dot" style={[bellDot, { backgroundColor: colors.accentMark }]} />
+      ) : null}
+    </View>
+  );
+}
+const bellDot = { position: 'absolute', top: 9, right: 9, width: 8, height: 8, borderRadius: 4 } as const;
 
 /**
  * The Feed tab's dot (FinalFeed #13): the reader left while the Feed was still
@@ -97,10 +113,9 @@ export function FeedPages() {
       order.map((id) => ({
         id,
         label: t(PAGE_META[id].labelKey),
-        icon: ICONS[id],
         // Feed's own pill has no dot: no on-device "new since seen" signal
         // exists for it outside the list (the tab dot covers its first stories).
-        useDot: id === 'stories' ? useStoriesDot : id === 'notifications' ? useNotificationsDot : undefined,
+        useDot: id === 'stories' ? useStoriesDot : undefined,
       })),
     [order, t],
   );
@@ -117,8 +132,6 @@ export function FeedPages() {
             headerHeight={header.headerHeight}
           />
         );
-      case 'notifications':
-        return <NotificationsScreen header={header} active={active} />;
       default:
         return null;
     }
@@ -136,6 +149,7 @@ export function FeedPages() {
         pages={pills}
         renderPage={renderPage}
         headerEdge={headerEdge}
+        trailing={<NotificationsBell />}
         testID="feed-pages"
       />
     </View>

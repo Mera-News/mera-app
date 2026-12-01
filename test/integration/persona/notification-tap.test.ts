@@ -37,9 +37,8 @@ describe('tapNotification', () => {
     it('hygiene opens the inbox, where its suggestions are cards, and marks the row actioned', async () => {
         const row = await seed({ type: 'hygiene', actions: [{ id: 'review-hygiene', labelKey: 'hygiene.reviewChip' }] });
         await tapNotification(row);
-        expect(nav.navigate).toHaveBeenCalledWith('/logged-in/app_container/feed');
-        expect(consumePendingPage('feed')?.page).toBe('notifications');
-        expect(nav.push).not.toHaveBeenCalled();
+        // Notifications is a screen in the Feed stack, opened from the bell (owner).
+        expect(nav.push).toHaveBeenCalledWith(expect.objectContaining({ pathname: '/logged-in/app_container/feed/notifications' }));
         expect(useFloatingChatStore.getState().isExpanded).toBe(false);
         expect(await statusOf(row.id)).toBe('actioned');
     });
@@ -195,7 +194,7 @@ describe('tapNotification: failures', () => {
         const row = await seed({ type: 'hygiene', actions: [{ id: 'review-hygiene' }] });
         await deleteNotification(row.id);
         await tapNotification(row);
-        expect(consumePendingPage('feed')?.page).toBe('notifications');
+        expect(nav.push).toHaveBeenCalledWith(expect.objectContaining({ pathname: '/logged-in/app_container/feed/notifications' }));
     });
 });
 
