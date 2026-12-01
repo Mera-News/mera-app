@@ -75,7 +75,9 @@ module.exports = ({ config }) => {
       ...config.updates,
       url: updatesUrl,
     },
-    locales: Object.fromEntries(IOS_LOCALES.map((l) => [l, { CFBundleDisplayName: name }])),
+    // iOS only: an Android build writes every locale key to strings.xml, and a key missing from the
+    // default locale fails the release lint (ExtraTranslation).
+    locales: Object.fromEntries(IOS_LOCALES.map((l) => [l, { ios: { CFBundleDisplayName: name } }])),
     ios: {
       ...config.ios,
       bundleIdentifier,
