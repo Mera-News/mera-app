@@ -1,10 +1,10 @@
 // The tab header: the page names as text tabs (17pt; the open page ink 600,
 // the others ink3), then the controls pinned outside the scroller.
 //
-//  - `segmented` (Feed, Library, You): one BUTTON GROUP between the side
-//    slots (owner): a rounded track, the open segment filled in ink, every
-//    segment as wide as the widest label so short names get the same box. They centre when they all fit the MEASURED space; when they do
-//    not, the row scrolls sideways and the open tab is scrolled into view.
+//  - `segmented` (Feed, Library, You): the shared `SegmentedControl` at its
+//    header size, centred in the MEASURED space the side slots leave (owner:
+//    the original pills, restored). All names show when they fit, else the
+//    selected one's; the fill rides the pager's `progress`.
 //  - `scroll` (World): TWO rows. The top row carries the tab's title, the
 //    title chip (World's time window), then search at the end; the
 //    pages sit below it as COUNTRY CHIPS (board 35-app-world: 15pt on a 1pt
@@ -20,7 +20,7 @@
 
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { HEADER_TRACK_HEIGHT } from '@/components/ui/segmented-control';
+import { HEADER_TRACK_HEIGHT, SegmentedControl } from '@/components/ui/segmented-control';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -57,10 +57,6 @@ const PILL_HEIGHT = 34;
 /** Frame padding around a 34pt pill: 44pt touch target. */
 const PILL_FRAME_PAD = 5;
 const PILL_GAP = 6;
-/** Button group: a segment's side padding around the widest label, its height, and the track's inset. */
-const SEG_PAD_X = 16;
-const SEG_HEIGHT = 30;
-const GROUP_INSET = 2;
 /** A chip's 1pt edge, drawn outside its own box. */
 const CHIP_EDGE_PX = 1;
 /** The edit circle's touch grows to 44pt across (it is 34pt). */
@@ -99,6 +95,8 @@ interface PageStripProps {
   readonly titleChip?: React.ReactNode;
   /** Default `scroll`. */
   readonly variant?: 'segmented' | 'scroll';
+  /** `segmented`: the pager's fractional page index; the selected fill rides it. */
+  readonly progress?: SharedValue<number>;
   /** Drawn in a 44pt frame at the row's start (the Feed's status icon). */
   readonly leading?: React.ReactNode;
   /** A long press on a pill (World: opens Arrange with that page lifted). */
@@ -123,10 +121,6 @@ interface PillProps {
   readonly fade?: RowFade;
   /** World: an outlined chip, filled in ink when open. */
   readonly chip?: boolean;
-  /** Button group: every segment's width (the widest label plus padding); undefined until measured. */
-  readonly segWidth?: number;
-  /** Button group: reports the label's bold width, so the group can size every segment alike. */
-  readonly onLabelWidth?: (id: PageId, width: number) => void;
 }
 
 type RowFade = { scrollX: SharedValue<number>; viewport: SharedValue<number> };
@@ -183,15 +177,6 @@ const EditButton: React.FC<{ readonly onPress: () => void; readonly label: strin
   );
 };
 
-/** A button-group segment's width: the widest label plus its side padding, but never more than an
- *  equal share of the track (`track` 0 until measured: no cap). Undefined until a label is measured. */
-export function segmentWidth(widest: number, track: number, count: number): number | undefined {
-  if (widest <= 0 || count <= 0) return undefined;
-  const want = widest + 2 * SEG_PAD_X;
-  if (track <= 0) return want;
-  return Math.min(want, Math.floor((track - 2 * (GROUP_INSET + 1)) / count));
-}
-
 /** One pill. Its own component, keyed by page id, so the page's dot hook is
  *  called in a stable place however the pages are reordered. */
 const Pill: React.FC<PillProps> = ({
@@ -205,8 +190,6 @@ const Pill: React.FC<PillProps> = ({
   onLayout,
   fade,
   chip = false,
-  segWidth,
-  onLabelWidth,
 }) => {
   const { t } = useTranslation();
   const useDot = pill.useDot ?? noDot;
@@ -216,18 +199,18 @@ const Pill: React.FC<PillProps> = ({
     : t('nav.pillA11y', { label: pill.label, index: position, count });
   const flag = pill.flagAlpha2 ? flagEmoji(pill.flagAlpha2) : '';
   const colors = useColors();
-  const ink = active ? colors.base : chip ? colors.ink : colors.ink2;
+  const ink = chip ? (active ? colors.base : colors.ink) : active ? colors.ink : colors.ink3;
   const chipLook = chip
     ? [styles.chip, { borderColor: active ? colors.ink : colors.line, backgroundColor: active ? colors.ink : 'transparent' }]
-    : [styles.segment, { backgroundColor: active ? colors.ink : 'transparent' }, segWidth ? { width: segWidth, paddingHorizontal: 6 } : null];
+    : styles.pill;
 
   const { x, w, fadeStyle } = useEdgeFade(fade);
 
   const visual = (
     <View style={chipLook} testID={`page-pill-${pill.id}-chip`}>
-      <View style={[styles.pillInner, chip ? null : styles.fitInner]}>
+      <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
-        <View style={chip ? null : styles.fitLabel}>
+        <View>
           <Text
             numberOfLines={1}
             // Fixed 34pt tab, so it never grows with Dynamic Type.
@@ -237,8 +220,6 @@ const Pill: React.FC<PillProps> = ({
                 ? [styles.chipLabel, { color: ink }]
                 : [styles.label, styles.labelCentred, { color: ink, fontWeight: active ? '600' : '400' }]
             }
-            adjustsFontSizeToFit={!chip}
-            minimumFontScale={0.7}
           >
             {pill.label}
           </Text>
@@ -249,8 +230,6 @@ const Pill: React.FC<PillProps> = ({
               numberOfLines={1}
               maxFontSizeMultiplier={1}
               style={[styles.label, styles.widthReserve]}
-              onLayout={onLabelWidth ? (e) => onLabelWidth(pill.id, e.nativeEvent.layout.width) : undefined}
-              testID={`page-pill-${pill.id}-width`}
               accessible={false}
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -319,27 +298,18 @@ const PageStrip: React.FC<PageStripProps> = ({
   leading,
   onLongPressPill,
   onEdit,
+  progress,
 }) => {
   const { t } = useTranslation();
   const colors = useColors();
   const segmented = variant === 'segmented';
+  // The track's space: the row less its side controls, measured.
+  const [trackSpace, setTrackSpace] = useState<number | null>(null);
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const layouts = useRef<Partial<Record<string, { x: number; width: number }>>>({});
   const onPillLayout = useCallback((id: PageId, x: number, width: number) => {
     layouts.current[id] = { x, width };
   }, []);
-  // Button group: the widest label sets every segment's width.
-  const labelWidths = useRef<Partial<Record<string, number>>>({});
-  const [widest, setWidest] = useState(0);
-  const [trackWidth, setTrackWidth] = useState(0);
-  const onLabelWidth = useCallback((id: PageId, width: number) => {
-    labelWidths.current[id] = width;
-    const next = Math.ceil(Math.max(...Object.values(labelWidths.current).map((w) => w ?? 0)));
-    setWidest((prev) => (prev === next ? prev : next));
-  }, []);
-  // Equal segments that never pass the screen: the widest label plus padding, capped at an equal share
-  // of the row (a label that still does not fit shrinks its font, adjustsFontSizeToFit).
-  const segWidth = segmentWidth(widest, trackWidth, pages.length);
 
   // The edge fade reads these on the UI thread.
   const scrollX = useSharedValue(0);
@@ -377,8 +347,6 @@ const PageStrip: React.FC<PageStripProps> = ({
       onLayout={onPillLayout}
       fade={fade}
       chip={!segmented}
-      segWidth={segmented ? segWidth : undefined}
-      onLabelWidth={segmented ? onLabelWidth : undefined}
     />
   ));
 
@@ -432,38 +400,38 @@ const PageStrip: React.FC<PageStripProps> = ({
   }
 
   // A lone side control is balanced by an empty slot (header-slots.ts), so
-  // the tabs centre on the screen on every tab.
+  // the track centres on the screen on every tab.
   const slots = headerSideSlots(Boolean(leading), false);
   return (
     <View style={styles.row} pointerEvents="box-none" testID="page-strip">
       {slots.left ? <View style={styles.sideSlot}>{leading}</View> : null}
-      <Animated.ScrollView
-        ref={scrollRef}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        onScroll={onScroll}
-        scrollEventThrottle={16}
+      <View
+        style={styles.trackSpace}
+        pointerEvents="box-none"
         onLayout={(e) => {
-          viewport.value = e.nativeEvent.layout.width;
-          setTrackWidth(e.nativeEvent.layout.width);
+          const w = Math.floor(e.nativeEvent.layout.width) - 2 * TRACK_SIDE_GAP;
+          setTrackSpace((prev) => (prev === w ? prev : w));
         }}
-        onContentSizeChange={(w) => {
-          contentWidth.current = w;
-        }}
-        style={styles.tabScroll}
-        // flexGrow + centre: tabs that all fit sit in the middle of the space.
-        contentContainerStyle={styles.tabScrollContent}
         testID="page-strip-track"
       >
-        <View
-          style={[styles.group, { borderColor: colors.line, backgroundColor: colors.surface }]}
-          accessibilityRole={ROLES.row}
+        <SegmentedControl
+          size="header"
+          availableWidth={trackSpace}
+          progress={progress}
+          value={activeId}
+          onChange={onSelect}
           accessibilityLabel={tabLabel}
-          testID="page-strip-pills"
-        >
-          {pills}
-        </View>
-      </Animated.ScrollView>
+          testID="page-pill"
+          options={pages.map((p, i) => ({
+            value: p.id,
+            label: p.label,
+            icon: p.icon,
+            useDot: p.useDot ? () => (p.useDot ?? noDot)().visible : undefined,
+            accessibilityLabelFor: (dot: boolean) =>
+              t(dot ? 'nav.pillNewA11y' : 'nav.pillA11y', { label: p.label, index: i + 1, count: pages.length }),
+          }))}
+        />
+      </View>
       {slots.right ? <View style={styles.sideSlot} /> : null}
     </View>
   );
@@ -489,12 +457,9 @@ const styles = StyleSheet.create({
   sideSlot: { width: SIDE_SLOT, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   fullBleed: { marginHorizontal: -HEADER_SIDE_PAD },
   rowPad: { paddingHorizontal: ROW_START },
-  tabScroll: { flex: 1, height: HEADER_ROW_HEIGHT, marginHorizontal: TRACK_SIDE_GAP },
-  tabScrollContent: { flexGrow: 1, justifyContent: 'center', alignItems: 'center' },
+  trackSpace: { flex: 1, height: HEADER_ROW_HEIGHT, alignItems: 'center', justifyContent: 'center' },
   pills: { flexDirection: 'row', alignItems: 'center', gap: PILL_GAP },
-  // The button group: a rounded track with a 1pt edge; segments sit flush inside it.
-  group: { flexDirection: 'row', alignItems: 'center', padding: GROUP_INSET, borderWidth: 1, borderRadius: (SEG_HEIGHT + 2 * GROUP_INSET + 2) / 2 },
-  segment: { height: SEG_HEIGHT, paddingHorizontal: SEG_PAD_X, borderRadius: SEG_HEIGHT / 2, justifyContent: 'center', alignItems: 'center' },
+  pill: { height: PILL_HEIGHT, paddingHorizontal: 12, justifyContent: 'center' },
   // Board .chip: 36pt with its 1pt edge (the row's frame budget), 14pt sides.
   chip: {
     height: PILL_HEIGHT + 2 * CHIP_EDGE_PX,
@@ -506,9 +471,6 @@ const styles = StyleSheet.create({
   chipGap: { gap: 8 },
   chipLabel: { fontSize: 15, lineHeight: 21 },
   pillInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  // A segment's label shrinks inside a capped width instead of running past it.
-  fitInner: { maxWidth: '100%' },
-  fitLabel: { flexShrink: 1 },
   // Line heights >= 1.35x the size: Devanagari and Thai marks need the headroom.
   label: { fontSize: 17, lineHeight: 23 },
   labelCentred: { textAlign: 'center' },

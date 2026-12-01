@@ -325,6 +325,7 @@ const TabPages: React.FC<TabPagesProps> = ({
             // World keeps a scrolling row (its countries can grow); every
             // other tab is one centred track.
             variant={tab === 'world' ? 'scroll' : 'segmented'}
+            progress={tabSwipeProgress(tab)}
             leading={leading}
             onSearch={onSearch}
             title={title}
