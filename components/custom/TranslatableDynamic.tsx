@@ -54,12 +54,11 @@ interface TranslatableProps {
     /** Translatable source. Assumed to be English. */
     readonly text: string;
     /**
-     * Original-language version (DB-stored). Shown ONLY when the per-card
+     * Original-language version (DB-stored). Shown when the per-card
      * "Show original" toggle (see `showToggle`) is on, the original language
-     * already matches the user's app language, or the English `text` is empty
-     * and this IS English (the same fallback `text` would have been). A
-     * third-language original is never a fallback: a language the reader may
-     * not read is worse than an empty line.
+     * already matches the user's app language, or as the last resort when no
+     * translation and no English `text` exist — a card is never blank. Pending
+     * and failed translations show the English `text`, never this.
      */
     readonly originalText?: string;
     /** BCP-47-ish code of `originalText`'s language (e.g. `hi`, `pt`). When
@@ -675,17 +674,13 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         // blocked. Never the original here: see `originalText`.
         displayText = text;
         displayedLanguage = 'en';
-    } else if (originalText && languagesMatch(originalLanguage, 'en')) {
-        // The English source is empty but the stored original is English: the
-        // same fallback `text` would have been.
-        displayText = originalText;
-        displayedLanguage = 'en';
     } else {
-        // No English, and the original is a language the reader did not choose.
-        // Show nothing rather than text they cannot read: the original appears
-        // only when it IS the reader's language (handled above).
-        displayText = '';
-        displayedLanguage = 'en';
+        // No English translation at any stage. The original is the last resort
+        // so a card is never blank; showing text in a language the reader may
+        // not read is better than showing nothing. (The original-as-user-
+        // language case is handled by `showingOriginal` above.)
+        displayText = originalText ?? '';
+        displayedLanguage = originalText ? originalLanguageCanonical : 'en';
     }
     displayText = stripUnkTokens(displayText);
 
