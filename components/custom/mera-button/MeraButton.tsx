@@ -35,6 +35,7 @@ import { DRAG_ACTIVATION, MERA_CORNERS, setMeraCorner, useMeraCorner, type MeraC
 import { chatContextFor, interestFactId } from './mera-pages';
 import { meraButtonColors, meraButtonEdge, useMeraButtonLook } from './look';
 import { openMeraChat } from './open-mera-chat';
+import { navigateToPage } from '@/components/custom/nav/navigate-to-page';
 
 // The disc and the mark come from the reader's look (look.ts): white disc and
 // dark mark (Light) or the reverse (Dark), so the mark reads as a cut-out. With
@@ -168,6 +169,12 @@ const MeraButton: React.FC<MeraButtonProps> = ({
   const onPress = useCallback(async () => {
     void hapticLight();
     publishCenter();
+    // On the Feed the Mera button opens the profile surface, so the reader can
+    // set up and manage their profile from the For You tab (owner).
+    if (page === 'feed') {
+      navigateToPage('profile');
+      return;
+    }
     if (context) {
       openMeraChat(context);
       return;
