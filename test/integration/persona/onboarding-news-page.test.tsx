@@ -77,10 +77,10 @@ it('world: the heading holds "around the world" on a highlighter, no world line,
 
 it('country: the country in the app language is highlighted, every card compact', async () => {
     await page({ kind: 'country', group: group({ key: 'country', kind: 'country', subject: 'NL', cards: [headline('c1'), headline('c2')] }) });
-    const heading = screen.getByText('A few headlines from the Netherlands');
+    const heading = screen.getByText('A few headlines');
     expect(screen.queryByText("Here's how your news will look.")).toBeNull();
     expect(heading.props.accessibilityRole).toBe('header');
-    subjectOf(heading, 'the Netherlands');
+    expect(StyleSheet.flatten(heading.props.style)).toMatchObject({ fontSize: 17, lineHeight: 24, fontWeight: '600' });
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
 });
 
@@ -99,9 +99,8 @@ it('follow: the story itself on a highlighter right under the success line, no "
         }),
     });
     expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
-    rowHeading('Dutch elections');
     expect(screen.queryByText(/Sample news for/)).toBeNull();
-    subjectOf(screen.getAllByRole('header')[0], 'Dutch elections');
+    expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
     expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
 });
@@ -151,7 +150,7 @@ describe('a story or fact page waiting on its news', () => {
         await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'loading' }) });
         expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
         expect(screen.getAllByRole('header')).toHaveLength(1);
-        expect(screen.getAllByRole('header')[0]).toHaveTextContent('Dutch elections');
+        expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
         const wait = screen.getByTestId('onboarding-news-loading');
         expect(wait.props.accessibilityLabel).toBe('Mera is reading');
         expect(screen.queryByTestId('onboarding-news-scroll')).toBeNull();
@@ -161,7 +160,7 @@ describe('a story or fact page waiting on its news', () => {
         const view = await page({ kind: 'follow', moment: 'Amazing, you followed your first story!', group: group({ kind: 'follow', subject: 'Dutch elections', status: 'empty' }) });
         expect(screen.getByText('Amazing, you followed your first story!')).toBeTruthy();
         expect(screen.getAllByRole('header')).toHaveLength(1);
-        expect(screen.getAllByRole('header')[0]).toHaveTextContent('Dutch elections');
+        expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
         expect(screen.queryByText(/Nothing yet/)).toBeNull();
         const line = screen.getByTestId('onboarding-news-watching');
         expect(line).toHaveTextContent('Mera will keep watching this story for you.');

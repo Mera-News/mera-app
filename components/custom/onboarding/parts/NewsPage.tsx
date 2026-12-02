@@ -59,6 +59,7 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
   const status = group?.status ?? 'loading';
   const cards = group?.cards ?? [];
   const asked = kind === 'follow' || kind === 'fact';
+  const inline = kind === 'country' || kind === 'follow';
   const waiting = asked && status === 'loading' && cards.length === 0;
   // Came back with nothing: under the pick, one line saying Mera keeps at it (owner).
   const watching = asked && status === 'empty';
@@ -71,7 +72,13 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
         ) : null}
         {/* The world page comes first; this says why it is here (owner). */}
         {kind === 'world' ? <Text style={faint}>{t('onboarding.v2.news.worldIntro')}</Text> : null}
-        {asked ? (
+        {inline ? (
+          // The question already shows what the reader picked, so the news area
+          // only needs a small heading (owner).
+          <Text accessibilityRole="header" style={[styles.compactHeading, { color: colors.ink }, dir.text]}>
+            {t('onboarding.v2.news.heading')}
+          </Text>
+        ) : asked ? (
           // The reader's pick, right under the success line in every state, so they see it was recorded
           // (owner). A row, not a Text: the translated subject can draw a shimmer View while it translates.
           subject ? (
@@ -189,6 +196,7 @@ const styles = StyleSheet.create({
   moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
   // The Heading size of the type scale.
   heading: { fontSize: 26, lineHeight: 37, fontWeight: '700' },
+  compactHeading: { fontSize: 17, lineHeight: 24, fontWeight: '600' },
   // A space's width between the words around a block subject.
   headingRow: { flexWrap: 'wrap', alignItems: 'baseline', columnGap: 7 },
   faint: { fontSize: 14, lineHeight: 20 },

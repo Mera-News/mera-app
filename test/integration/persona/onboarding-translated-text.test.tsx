@@ -45,11 +45,10 @@ it('the fact statement renders through the translator', async () => {
     expect(screen.getByRole('header')).toHaveTextContent(/मैं काम पर साइकिल चलाता हूं/);
 });
 
-it('the followed story title renders through the translator', async () => {
+it('the followed story page shows the compact heading', async () => {
     const follow = groups[1];
     await render(<NewsPage kind="follow" group={follow} onRetry={jest.fn()} testID="p" />);
-    expect(await screen.findByText('डच चुनाव')).toBeTruthy();
-    expect(screen.getByRole('header')).toHaveTextContent(/डच चुनाव/);
+    expect(screen.getByRole('header')).toHaveTextContent('A few headlines');
 });
 
 it('a news card title renders through the translator', async () => {
