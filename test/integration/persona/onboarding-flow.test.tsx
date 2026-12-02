@@ -65,6 +65,12 @@ jest.mock('@/components/custom/onboarding/parts/NewsPage', () => ({
         );
     },
 }));
+// The flow gates a news page's Continue on the group being settled; the flow
+// test has no real feed rows, so pageGroup answers a ready empty group.
+jest.mock('@/lib/onboarding-data/news-groups', () => {
+    const actual = jest.requireActual('@/lib/onboarding-data/news-groups');
+    return { ...actual, pageGroup: () => ({ status: 'ready', cards: [] }) };
+});
 
 const ZERO = { country: null, follows: 0, facts: 0, sources: 0 };
 
@@ -141,8 +147,11 @@ describe('the page order', () => {
         await setSetting('onboarding_step', 'world');
         await open();
         await screen.findByTestId('onboarding-news-world');
+        // The news page's Continue appears only once its data has settled.
+        await screen.findByTestId('onboarding-continue');
         expect(continueState()).toEqual({ disabled: false });
         const to = async (id: string) => {
+            await screen.findByTestId('onboarding-continue');
             await fireEvent.press(screen.getByTestId('onboarding-continue'));
             await screen.findByTestId(id);
         };
@@ -205,13 +214,15 @@ describe('the page order', () => {
 });
 
 describe('skip', () => {
-    it('follow2 leads to the facts message, fact2 to Sources, Sources to Notifications; other pages have none', async () => {
+    it('follow2 leads to the facts message, fact2 to Sources, Sources to Notifications; every page has Skip', async () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await setSetting('onboarding_step', 'follow1');
         const first = await open();
         await screen.findByTestId('onboarding-step-follow1');
-        expect(screen.queryByTestId('onboarding-skip')).toBeNull();
+        // Skip sits on every page: follow1 skips its own news page to follow2.
+        await fireEvent.press(screen.getByTestId('onboarding-skip'));
+        await screen.findByTestId('onboarding-step-follow2');
         first.unmount();
 
         await setSetting('onboarding_step', 'follow2');

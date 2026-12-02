@@ -82,11 +82,24 @@ export function nextStep(step: OnboardingStepId): OnboardingStepId | null {
     return ONBOARDING_STEPS[ONBOARDING_STEPS.indexOf(step) + 1] ?? null;
 }
 
-/** Where Skip leads: follow2 to the facts message, fact2 to the recap, Sources to Notifications. */
+/** Where Skip leads: an ask page skips its own news page; any other page skips to the next page. */
 export function skipStep(step: OnboardingStepId): OnboardingStepId | null {
-    if (step === 'follow2') return 'factsIntro';
-    if (step === 'fact2') return 'recap';
-    return step === 'sources' ? 'notifications' : null;
+    switch (step) {
+        case 'country':
+            return 'followIntro';
+        case 'follow1':
+            return 'follow2';
+        case 'follow2':
+            return 'factsIntro';
+        case 'fact1':
+            return 'fact2';
+        case 'fact2':
+            return 'recap';
+        case 'sources':
+            return 'notifications';
+        default:
+            return nextStep(step);
+    }
 }
 
 /** The page Back goes to: the list order, skipping a news page whose answer is gone; null at the first page. */

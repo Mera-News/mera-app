@@ -13,6 +13,7 @@
 // server call in the background, and only then the route's onComplete (Feed, feed-sync, RTL restart).
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BackHandler, Keyboard, ScrollView, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -102,9 +103,9 @@ const NEWS_PAGES = {
     fact2News: { kind: 'fact', id: 'fact2', nth: 2, moment: 'onboarding.v2.moments.secondFact' },
 } as const;
 
-/** A news page registers its own Continue: always on, on to the next page. */
-function NewsScreen({ onNext, children }: { onNext: () => void; children: React.ReactNode }) {
-    useContinue({ enabled: true, onPress: onNext });
+/** A news page registers its Continue only once its data has settled (no Continue while loading). */
+function NewsScreen({ onNext, ready, children }: { onNext: () => void; ready: boolean; children: React.ReactNode }) {
+    useContinue(ready ? { enabled: true, onPress: onNext } : null);
     return <>{children}</>;
 }
 
@@ -165,7 +166,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         void writeOnboardingStep(next).catch((error: unknown) => logger.warn('[onboarding] step not saved', { error: String(error) }));
     }, []);
 
-    /** Back closes the keyboard or an open overlay first, then goes one step back; Meet Mera stays. */
+    /** Back closes the keyboard or an open overlay first, then goes one step back; from the first page it leaves onboarding for the language screen. */
     const back = useCallback((): boolean => {
         if (Keyboard.isVisible()) {
             Keyboard.dismiss();
@@ -173,7 +174,12 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         }
         if (registry.closeTop()) return true;
         const prev = step && counts ? previousStep(step, counts) : null;
-        if (prev) goTo(prev);
+        if (prev) {
+            goTo(prev);
+        } else {
+            // The first page (world): back leaves onboarding for the language screen.
+            router.replace('/logged-in/preferences/language');
+        }
         return true;
     }, [registry, step, counts, goTo]);
 
@@ -267,17 +273,18 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const next = nextStep(step);
         const skipTo = skipStep(step);
         const onDone = () => next && goTo(next);
-        // Skip on Notifications finishes with no reminder times; elsewhere it moves on.
+        // Skip on Notifications finishes with no reminder times; elsewhere it skips the current step.
         const onSkip =
             step === 'notifications'
                 ? () => void finish([])
-                : step === 'follow2' || step === 'fact2' || step === 'sources'
-                  ? () => skipTo && goTo(skipTo)
-                  : undefined;
+                : () => skipTo && goTo(skipTo);
         const news = step in NEWS_PAGES ? NEWS_PAGES[step as keyof typeof NEWS_PAGES] : null;
         const nth = 'nth' in (news ?? {}) ? (news as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
         const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;
         const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone };
+        const group = news ? pageGroup(onboardingNews.groups, news.kind, nth, slots[`${news.kind}${nth}` as PickSlot]) : undefined;
+        // The news page's Continue appears only once its data has settled, never over a spinner.
+        const newsReady = group != null && group.status !== 'loading';
 
         return (
             <OnboardingBackContext.Provider value={registry}>
@@ -290,10 +297,10 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                     >
                         <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} />
                         {news ? (
-                            <NewsScreen key={step} onNext={onDone}>
+                            <NewsScreen key={step} onNext={onDone} ready={newsReady}>
                                 <NewsPage
                                     kind={news.kind}
-                                    group={pageGroup(onboardingNews.groups, news.kind, nth, slots[`${news.kind}${nth}` as PickSlot])}
+                                    group={group}
                                     moment={'moment' in news ? t(news.moment) : undefined}
                                     onRetry={onboardingNews.retry}
                                     testID={`onboarding-news-${news.id}`}
