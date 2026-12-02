@@ -403,15 +403,19 @@
         "retry": "Coba lagi",
         "reading": "Mera sedang membaca",
         "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
-        "readLater": "Anda bisa membaca artikel ini begitu berada di aplikasi.",
+        "readLater": "Kamu bisa baca ini & lebih banyak lagi setelah pengenalan selesai.",
         "aroundWorld": "di seluruh dunia",
         "worldIntro": "Begini tampilan berita Anda nanti.",
         "watchingStory": "Mera akan terus memantau cerita ini untuk Anda.",
         "watchingNews": "Mera akan terus memantau berita untuk Anda.",
-        "moreInFeed": "Ada lebih banyak berita untuk Anda di Umpan."
+        "moreInFeed": "Ada lebih banyak berita untuk Anda di Umpan.",
+        "heading": "Beberapa berita utama",
+        "fetching": "Aku ambil beritanya",
+        "scoring": "Aku nilai artikelnya",
+        "reasons": "Aku tulis alasannya"
       },
       "followIntro": {
-        "line": "Pertama, pilih satu cerita untuk diikuti. Saya akan menangkap setiap artikel tentangnya, di mana pun diterbitkan.",
+        "line": "Yuk mulai dengan mengikuti sebuah topik. Aku akan tangkap setiap artikel yang cocok, di mana pun ia terbit.",
         "continue": "Lanjutkan"
       },
       "moments": {

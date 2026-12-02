@@ -424,15 +424,19 @@
         "retry": "Réessayer",
         "reading": "Mera lit",
         "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",
-        "readLater": "Vous pourrez lire ces articles une fois dans l'application.",
+        "readLater": "Tu pourras lire ça & bien plus une fois l'accueil terminé.",
         "aroundWorld": "autour du monde",
         "worldIntro": "Voici à quoi ressembleront vos actualités.",
         "watchingStory": "Mera continue de suivre ce sujet pour vous.",
         "watchingNews": "Mera continue de suivre l'actualité pour vous.",
-        "moreInFeed": "Plus d'actualités pour vous dans votre Fil d'actu."
+        "moreInFeed": "Plus d'actualités pour vous dans votre Fil d'actu.",
+        "heading": "Quelques titres",
+        "fetching": "Je récupère les actualités",
+        "scoring": "Je trie les articles",
+        "reasons": "J'écris les raisons"
       },
       "followIntro": {
-        "line": "Commencez par choisir une histoire à suivre. Je retrouverai chaque article qui la concerne, quel que soit le média qui le publie.",
+        "line": "Commençons par suivre un sujet. Je repère chaque article qui lui correspond, où qu'il soit publié.",
         "continue": "Continuer"
       },
       "moments": {

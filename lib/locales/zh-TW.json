@@ -403,15 +403,19 @@
         "retry": "再試一次",
         "reading": "梅拉正在閱讀",
         "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
-        "readLater": "你開啟 App 後就能閱讀這些文章。",
+        "readLater": "等你完成設定，就能讀這篇 & 更多內容。",
         "aroundWorld": "世界各地",
         "worldIntro": "你的新聞看起來會是這樣。",
         "watchingStory": "梅拉會替你持續關注這則新聞。",
         "watchingNews": "梅拉會替你持續關注新聞。",
-        "moreInFeed": "你的資訊流裡還有更多新聞給你。"
+        "moreInFeed": "你的資訊流裡還有更多新聞給你。",
+        "heading": "幾則頭條",
+        "fetching": "正在抓新聞",
+        "scoring": "正在評文章",
+        "reasons": "正在寫理由"
       },
       "followIntro": {
-        "line": "先選一則你想追蹤的報導。無論它在哪家媒體發佈，我都會幫你找到每一篇相關文章。",
+        "line": "我們先從追蹤一個主題開始。我會幫你留意所有符合的文章，不管它在哪裡發布。",
         "continue": "繼續"
       },
       "moments": {

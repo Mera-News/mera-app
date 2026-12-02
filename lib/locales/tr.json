@@ -418,15 +418,19 @@
         "retry": "Tekrar dene",
         "reading": "Mera okuyor",
         "stillReading": "Mera hâlâ okuyor. Nedenler Akış'ında görünecek.",
-        "readLater": "Bu makaleleri uygulamaya girdiğinde okuyabilirsin.",
+        "readLater": "Bunu & daha fazlasını kurulumu bitirdiğinde okuyabilirsin.",
         "aroundWorld": "dünyanın dört bir yanından",
         "worldIntro": "Haberlerin böyle görünecek.",
         "watchingStory": "Mera bu haberi senin için takip etmeye devam edecek.",
         "watchingNews": "Mera senin için haberleri takip etmeye devam edecek.",
-        "moreInFeed": "Akışında senin için daha fazla haber var."
+        "moreInFeed": "Akışında senin için daha fazla haber var.",
+        "heading": "Birkaç manşet",
+        "fetching": "Haberleri getiriyorum",
+        "scoring": "Yazıları değerlendiriyorum",
+        "reasons": "Nedenlerini yazıyorum"
       },
       "followIntro": {
-        "line": "Önce takip etmek için bir haber seç. Nerede yayımlanırsa yayımlansın, o habere dair her makaleyi ben yakalayacağım.",
+        "line": "Bir konuyu takip ederek başlayalım. Onunla eşleşen her yazıyı, nerede yayınlanırsa yayınlansın yakalayacağım.",
         "continue": "Devam et"
       },
       "moments": {

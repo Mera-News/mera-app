@@ -404,15 +404,19 @@
         "retry": "Thử lại",
         "reading": "Mera đang đọc",
         "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
-        "readLater": "Bạn có thể đọc các bài này khi mở ứng dụng.",
+        "readLater": "Mình sẽ giữ lại bài này & nhiều bài khác. Đọc được ngay khi bạn xong phần thiết lập.",
         "aroundWorld": "khắp thế giới",
         "worldIntro": "Đây là cách tin tức của bạn sẽ hiển thị.",
         "watchingStory": "Mera sẽ tiếp tục theo dõi câu chuyện này cho bạn.",
         "watchingNews": "Mera sẽ tiếp tục theo dõi tin tức cho bạn.",
-        "moreInFeed": "Còn nhiều tin tức khác dành cho bạn trong Bảng tin."
+        "moreInFeed": "Còn nhiều tin tức khác dành cho bạn trong Bảng tin.",
+        "heading": "Vài tin nổi bật",
+        "fetching": "Đang lấy tin",
+        "scoring": "Đang chấm điểm bài báo",
+        "reasons": "Đang viết lý do"
       },
       "followIntro": {
-        "line": "Trước tiên, hãy chọn một câu chuyện để theo dõi. Tôi sẽ theo dõi mọi bài viết về câu chuyện đó, dù được đăng ở đâu.",
+        "line": "Bắt đầu bằng cách theo dõi một chủ đề nhé. Mình sẽ bắt mọi bài có liên quan, đăng ở đâu cũng được.",
         "continue": "Tiếp tục"
       },
       "moments": {

@@ -470,15 +470,19 @@
         "retry": "Spróbuj ponownie",
         "reading": "Mera czyta",
         "stillReading": "Mera wciąż czyta. Uzasadnienia pojawią się w Twoim Strumieniu.",
-        "readLater": "Te artykuły możesz przeczytać, gdy wejdziesz do aplikacji.",
+        "readLater": "To i więcej przeczytasz po zakończeniu konfiguracji.",
         "aroundWorld": "na całym świecie",
         "worldIntro": "Tak będą wyglądać twoje wiadomości.",
         "watchingStory": "Mera będzie śledzić tę historię dla ciebie.",
         "watchingNews": "Mera będzie śledzić wiadomości dla ciebie.",
-        "moreInFeed": "Więcej wiadomości dla ciebie znajdziesz w Strumieniu."
+        "moreInFeed": "Więcej wiadomości dla ciebie znajdziesz w Strumieniu.",
+        "heading": "Kilka nagłówków",
+        "fetching": "Pobieram wiadomości",
+        "scoring": "Oceniam artykuły",
+        "reasons": "Piszę powody"
       },
       "followIntro": {
-        "line": "Najpierw wybierz historię, którą chcesz śledzić. Będę wyłapywać każdy artykuł o niej, gdziekolwiek zostanie opublikowany.",
+        "line": "Zacznijmy od śledzenia tematu. Będę łapać każdy pasujący artykuł, gdziekolwiek się pojawi.",
         "continue": "Kontynuuj"
       },
       "moments": {

@@ -420,15 +420,19 @@
         "retry": "Riprova",
         "reading": "Mera sta leggendo",
         "stillReading": "Mera sta ancora leggendo. I motivi saranno nelle tue Notizie.",
-        "readLater": "Puoi leggere questi articoli quando sei nell'app.",
+        "readLater": "Puoi leggere questo & altro quando hai finito la configurazione.",
         "aroundWorld": "in tutto il mondo",
         "worldIntro": "Ecco come saranno le tue notizie.",
         "watchingStory": "Mera continuerà a seguire questa storia per te.",
         "watchingNews": "Mera continuerà a seguire le notizie per te.",
-        "moreInFeed": "Altre notizie per te in Notizie."
+        "moreInFeed": "Altre notizie per te in Notizie.",
+        "heading": "Alcuni titoli",
+        "fetching": "Recupero le notizie",
+        "scoring": "Valuto gli articoli",
+        "reasons": "Scrivo le ragioni"
       },
       "followIntro": {
-        "line": "Per prima cosa scegli una storia da seguire. Ti segnalerò ogni articolo su di essa, ovunque venga pubblicato.",
+        "line": "Iniziamo a seguire una storia. Io trovo ogni articolo che la riguarda, dovunque sia pubblicato.",
         "continue": "Continua"
       },
       "moments": {

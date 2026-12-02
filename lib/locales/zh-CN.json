@@ -403,15 +403,19 @@
         "retry": "重试",
         "reading": "梅拉正在阅读",
         "stillReading": "梅拉仍在阅读。理由会显示在你的信息流中。",
-        "readLater": "你进入应用后就可以阅读这些文章。",
+        "readLater": "等你完成设置，就能读这篇 & 更多内容。",
         "aroundWorld": "世界各地",
         "worldIntro": "这就是你的新闻会呈现的样子。",
         "watchingStory": "梅拉会为你持续关注这件事。",
         "watchingNews": "梅拉会为你持续关注新闻。",
-        "moreInFeed": "信息流里还有更多新闻等着你。"
+        "moreInFeed": "信息流里还有更多新闻等着你。",
+        "heading": "几条头条",
+        "fetching": "我在取新闻",
+        "scoring": "我在给文章打分",
+        "reasons": "我在写推荐理由"
       },
       "followIntro": {
-        "line": "先选一个你想关注的报道吧。我会为你收集它的每一篇文章，无论发布在哪家媒体。",
+        "line": "我们先从一个话题开始关注吧。我会留意每篇相关的文章，不管它发在哪里。",
         "continue": "继续"
       },
       "moments": {
