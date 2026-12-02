@@ -103,10 +103,7 @@ const full = { country: 'NL', follows: 2, facts: 2, sources: 0 };
 const continueState = () => screen.getByTestId('onboarding-continue').props.accessibilityState;
 
 describe('the step rules', () => {
-    it('a news page whose answer is missing reads as its ask page', () => {
-        expect(resolveStep('countryNews', ZERO)).toBe('country');
-        expect(resolveStep('follow1News', ZERO)).toBe('follow1');
-        expect(resolveStep('follow2News', { ...ZERO, follows: 1 })).toBe('follow2');
+    it('a fact news page whose answer is missing reads as its ask page', () => {
         expect(resolveStep('fact1News', ZERO)).toBe('fact1');
         expect(resolveStep('fact2News', { ...ZERO, facts: 1 })).toBe('fact2');
         expect(resolveStep('fact2News', full)).toBe('fact2News');
@@ -132,7 +129,7 @@ describe('the step rules', () => {
 
     it('Back from the facts message with one follow lands on the empty second follow', () => {
         expect(previousStep('factsIntro', { ...ZERO, country: 'NL', follows: 1 })).toBe('follow2');
-        expect(previousStep('factsIntro', full)).toBe('follow2News');
+        expect(previousStep('factsIntro', full)).toBe('follow2');
         expect(previousStep('world', ZERO)).toBeNull();
     });
 });
@@ -155,16 +152,14 @@ describe('the page order', () => {
             await fireEvent.press(screen.getByTestId('onboarding-continue'));
             await screen.findByTestId(id);
         };
-        await to('onboarding-step-country');
+        // Country and follow show their news inline; fact pages keep a dedicated news page.
         await to('onboarding-news-country');
         // No success line here: "Mera knows where you live" read as creepy (owner).
         expect(screen.getByTestId('stub-moment').props.children).toBe('');
         await to('onboarding-follow-intro');
         await fireEvent.press(screen.getByTestId('onboarding-follow-intro-continue'));
-        await screen.findByTestId('onboarding-step-follow1');
-        await to('onboarding-news-follow1');
+        await screen.findByTestId('onboarding-news-follow1');
         expect(screen.getByTestId('stub-moment').props.children).toBe("Amazing, you followed your first story!");
-        await to('onboarding-step-follow2');
         await to('onboarding-news-follow2');
         expect(screen.getByTestId('stub-moment').props.children).toBe('Amazing, you followed your second story!');
         await to('onboarding-facts-intro');
@@ -190,7 +185,7 @@ describe('the page order', () => {
     it('the floating Continue is off until an ask step enables it', async () => {
         await setSetting('onboarding_step', 'country');
         await open();
-        await screen.findByTestId('onboarding-step-country');
+        await screen.findByTestId('onboarding-news-country');
         expect(continueState()).toEqual({ disabled: true });
         await act(async () => {
             await saveOnboardingCountry('NL');
@@ -219,15 +214,15 @@ describe('skip', () => {
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await setSetting('onboarding_step', 'follow1');
         const first = await open();
-        await screen.findByTestId('onboarding-step-follow1');
+        await screen.findByTestId('onboarding-news-follow1');
         // Skip sits on every page: follow1 skips its own news page to follow2.
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
-        await screen.findByTestId('onboarding-step-follow2');
+        await screen.findByTestId('onboarding-news-follow2');
         first.unmount();
 
         await setSetting('onboarding_step', 'follow2');
         const second = await open();
-        await screen.findByTestId('onboarding-step-follow2');
+        await screen.findByTestId('onboarding-news-follow2');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
         await screen.findByTestId('onboarding-facts-intro');
         second.unmount();
@@ -265,24 +260,24 @@ describe('resume', () => {
         expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('You followed 1 story and added 1 fact.');
     });
 
-    it('a stored ask page reopens, a stored news page with its answer reopens too', async () => {
-        await saveOnboardingCountry('NL');
-        await setSetting('onboarding_step', 'countryNews');
+    it('a stored fact news page with its answer reopens', async () => {
+        await addFact('I work as a nurse');
+        await setSetting('onboarding_step', 'fact1News');
         await open();
-        await screen.findByTestId('onboarding-news-country');
+        await screen.findByTestId('onboarding-news-fact1');
     });
 
-    it('a stored news page whose answer is gone reopens its ask page', async () => {
-        await setSetting('onboarding_step', 'follow1News');
+    it('a stored fact news page whose answer is gone reopens its ask page', async () => {
+        await setSetting('onboarding_step', 'fact1News');
         await open();
-        await screen.findByTestId('onboarding-step-follow1');
+        await screen.findByTestId('onboarding-step-fact1');
     });
 
     it('an old round-2 id reads as none: a fact saved with no country opens the country page', async () => {
         await setSetting('onboarding_step', 'follow');
         await addFact('I work as a nurse');
         await open();
-        await screen.findByTestId('onboarding-step-country');
+        await screen.findByTestId('onboarding-news-country');
     });
 
     it('an old id with the country and a follow saved opens the facts message', async () => {
@@ -295,26 +290,21 @@ describe('resume', () => {
 });
 
 describe('back', () => {
-    it('goes one page back, skips a news page whose answer is gone, and does nothing on the first page', async () => {
+    it('goes one page back through the inline-news pages and does nothing on the first page', async () => {
         await saveOnboardingCountry('NL');
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
         await setSetting('onboarding_step', 'factsIntro');
         await open();
         await screen.findByTestId('onboarding-facts-intro');
 
-        // One follow only: the second follow's news page has no answer, so Back lands on its blank.
         await fireEvent.press(screen.getByTestId('onboarding-back'));
-        await screen.findByTestId('onboarding-step-follow2');
+        await screen.findByTestId('onboarding-news-follow2');
         await fireEvent.press(screen.getByTestId('onboarding-back'));
         await screen.findByTestId('onboarding-news-follow1');
-        await fireEvent.press(screen.getByTestId('onboarding-back'));
-        await screen.findByTestId('onboarding-step-follow1');
         await fireEvent.press(screen.getByTestId('onboarding-back'));
         await screen.findByTestId('onboarding-follow-intro');
         await fireEvent.press(screen.getByTestId('onboarding-back'));
         await screen.findByTestId('onboarding-news-country');
-        await fireEvent.press(screen.getByTestId('onboarding-back'));
-        await screen.findByTestId('onboarding-step-country');
         await fireEvent.press(screen.getByTestId('onboarding-back'));
         await screen.findByTestId('onboarding-news-world');
 

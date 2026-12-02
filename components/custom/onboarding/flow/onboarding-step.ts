@@ -10,12 +10,9 @@ export type { OnboardingCounts };
 export const ONBOARDING_STEPS = [
     'world',
     'country',
-    'countryNews',
     'followIntro',
     'follow1',
-    'follow1News',
     'follow2',
-    'follow2News',
     'factsIntro',
     'fact1',
     'fact1News',
@@ -37,11 +34,8 @@ export const MIN_FACTS = 1;
 const DOT: Partial<Record<OnboardingStepId, number>> = {
     world: 1,
     country: 2,
-    countryNews: 2,
     follow1: 3,
-    follow1News: 3,
     follow2: 4,
-    follow2News: 4,
     fact1: 5,
     fact1News: 5,
     fact2: 6,
@@ -60,15 +54,9 @@ export function dotNumber(step: OnboardingStepId): number | null {
     return DOT[step] ?? null;
 }
 
-/** A news page whose answer is missing reads as its ask page; every other page is itself. */
+/** A fact news page whose answer is missing reads as its ask page; every other page is itself. */
 export function resolveStep(step: OnboardingStepId, counts: OnboardingCounts): OnboardingStepId {
     switch (step) {
-        case 'countryNews':
-            return counts.country ? step : 'country';
-        case 'follow1News':
-            return counts.follows >= 1 ? step : 'follow1';
-        case 'follow2News':
-            return counts.follows >= 2 ? step : 'follow2';
         case 'fact1News':
             return counts.facts >= 1 ? step : 'fact1';
         case 'fact2News':
@@ -82,7 +70,7 @@ export function nextStep(step: OnboardingStepId): OnboardingStepId | null {
     return ONBOARDING_STEPS[ONBOARDING_STEPS.indexOf(step) + 1] ?? null;
 }
 
-/** Where Skip leads: an ask page skips its own news page; any other page skips to the next page. */
+/** Where Skip leads: an ask page skips its own answer; a fact news page skips to the next page. */
 export function skipStep(step: OnboardingStepId): OnboardingStepId | null {
     switch (step) {
         case 'country':
@@ -102,7 +90,7 @@ export function skipStep(step: OnboardingStepId): OnboardingStepId | null {
     }
 }
 
-/** The page Back goes to: the list order, skipping a news page whose answer is gone; null at the first page. */
+/** The page Back goes to: the list order, skipping a fact news page whose answer is gone; null at the first page. */
 export function previousStep(step: OnboardingStepId, counts: OnboardingCounts): OnboardingStepId | null {
     const i = ONBOARDING_STEPS.indexOf(step);
     return i > 0 ? resolveStep(ONBOARDING_STEPS[i - 1], counts) : null;

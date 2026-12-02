@@ -92,15 +92,19 @@ const ASK_STEPS = {
     sources: SourcesStep,
 } as const;
 
-/** The news page after each ask, and the page it shows. */
+/** The dedicated news pages (world and the two fact pages) and the page they show. */
 const NEWS_PAGES = {
     world: { kind: 'world', id: 'world' },
-    // No success line: "Mera knows where you live" read as creepy (owner).
-    countryNews: { kind: 'country', id: 'country' },
-    follow1News: { kind: 'follow', id: 'follow1', nth: 1, moment: 'onboarding.v2.moments.firstFollow' },
-    follow2News: { kind: 'follow', id: 'follow2', nth: 2, moment: 'onboarding.v2.moments.secondFollow' },
     fact1News: { kind: 'fact', id: 'fact1', nth: 1, moment: 'onboarding.v2.moments.firstFact' },
     fact2News: { kind: 'fact', id: 'fact2', nth: 2, moment: 'onboarding.v2.moments.secondFact' },
+} as const;
+
+/** News rendered inline under the question on country and follow pages (no dedicated page). */
+const INLINE_NEWS = {
+    // No success line: "Mera knows where you live" read as creepy (owner).
+    country: { kind: 'country', id: 'country' },
+    follow1: { kind: 'follow', id: 'follow1', nth: 1, moment: 'onboarding.v2.moments.firstFollow' },
+    follow2: { kind: 'follow', id: 'follow2', nth: 2, moment: 'onboarding.v2.moments.secondFollow' },
 } as const;
 
 /** A news page registers its Continue only once its data has settled (no Continue while loading). */
@@ -279,10 +283,12 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                 ? () => void finish([])
                 : () => skipTo && goTo(skipTo);
         const news = step in NEWS_PAGES ? NEWS_PAGES[step as keyof typeof NEWS_PAGES] : null;
-        const nth = 'nth' in (news ?? {}) ? (news as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
+        const inline = step in INLINE_NEWS ? INLINE_NEWS[step as keyof typeof INLINE_NEWS] : null;
+        const newsMeta = news ?? inline;
+        const nth = 'nth' in (newsMeta ?? {}) ? (newsMeta as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
         const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;
         const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone };
-        const group = news ? pageGroup(onboardingNews.groups, news.kind, nth, slots[`${news.kind}${nth}` as PickSlot]) : undefined;
+        const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
         // The news page's Continue appears only once its data has settled, never over a spinner.
         const newsReady = group != null && group.status !== 'loading';
 
@@ -296,7 +302,22 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         testID="onboarding-screen"
                     >
                         <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} />
-                        {news ? (
+                        {inline ? (
+                            // Country and follow: the question stays pinned at its natural height,
+                            // the news scrolls underneath it (the ask registers its own Continue).
+                            <View style={styles.fill}>
+                                <Appear key={step} rise={0}>
+                                    {Ask ? <Ask {...props} /> : null}
+                                </Appear>
+                                <NewsPage
+                                    kind={inline.kind}
+                                    group={group}
+                                    moment={'moment' in inline ? t(inline.moment) : undefined}
+                                    onRetry={onboardingNews.retry}
+                                    testID={`onboarding-news-${inline.id}`}
+                                />
+                            </View>
+                        ) : news ? (
                             <NewsScreen key={step} onNext={onDone} ready={newsReady}>
                                 <NewsPage
                                     kind={news.kind}
