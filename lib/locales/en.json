@@ -3232,7 +3232,7 @@
     "tooltipStories": "Tap me to follow a story"
   },
   "meraIntro": {
-    "feed": "Tell me a little about your life, and I'll find the news that affects it.",
+    "feed": "You're on your Feed. Tell me what affects you, name something to follow, or ask me anything in the news.",
     "interest": "This page shows one of your facts. You can change it or remove it here.",
     "world": "Ask me about a headline, or tell me a country you want news from.",
     "checks": "Tell me a claim you've seen and I'll look it up on the web.",
@@ -3242,7 +3242,7 @@
     "sources": "Ask me about a publication, or tell me what you'd like to follow.",
     "settings": "Ask me what I can do, or how Mera handles your data.",
     "onDevice": {
-      "feed": "Tell me a little about your life, and I'll find the news that affects it.",
+      "feed": "You're on your Feed. Tell me what you like to follow and I'll tune what shows up here.",
       "library": "Tell me what you like to read and I'll keep it in mind for your Feed.",
       "world": "Tell me which places matter to you and I'll keep them in mind for your Feed.",
       "sources": "Tell me what you follow and I'll keep it in mind for your Feed."
