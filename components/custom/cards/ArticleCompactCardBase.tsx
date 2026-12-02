@@ -1,5 +1,6 @@
 import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
 import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
+import FlatCardSurface from '@/components/custom/cards/FlatCardSurface';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
@@ -14,7 +15,7 @@ import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import { useAdaptiveLineClamp } from '@/lib/typography/useAdaptiveLineClamp';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable as RNPressable, StyleSheet, View } from 'react-native';
+import { Pressable as RNPressable, View } from 'react-native';
 import { Ellipsis } from 'lucide-react-native';
 import type { AccessibilityActionEvent } from 'react-native';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
@@ -265,7 +266,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       className={
         grouped
           ? 'bg-transparent rounded-none'
-          // A row: the `elevated` variant's own fill and radius are cleared.
+          // Inside the card box (FlatCardSurface), which owns the fill, edge and radius.
           : 'bg-transparent rounded-none'
       }
     >
@@ -462,8 +463,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       accessibilityActions={accessibilityActions}
       onAccessibilityAction={onAccessibilityAction}
     >
-      {/* A row, not a box: one hairline under it, no fill or border around it (owner: the boards' row view). */}
-      <Box style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.line }}>{surface}</Box>
+      {grouped ? surface : <FlatCardSurface className="mb-3">{surface}</FlatCardSurface>}
     </PressableCard>
   );
 };

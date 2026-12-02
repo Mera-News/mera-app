@@ -1,7 +1,6 @@
 import { HERO_IMAGE_CLASS } from '@/lib/layout/card-metrics';
 import { SIMILAR_ARTICLES_LINE_ENABLED } from '@/lib/config/feature-gates';
 import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
-import { useColors } from '@/lib/theme/tokens';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Box } from '@/components/ui/box';
 import { Card } from '@/components/ui/card';
@@ -13,16 +12,13 @@ import FlatCardSurface from '@/components/custom/cards/FlatCardSurface';
 import { composeSpokenLabel, useArticleMetaStrings } from '@/components/custom/article-meta-strings';
 import { VStack } from '@/components/ui/vstack';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
-import { StyleSheet, type AccessibilityActionEvent } from 'react-native';
+import { type AccessibilityActionEvent } from 'react-native';
 import React from 'react';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
 import { HERO_TARGET_PX } from '@/lib/images/upgrade-image-url';
 import { recordHeroLoad } from '@/lib/images/image-resolution-stats';
 import { useTranslation } from 'react-i18next';
 import SimilarArticlesRow from '@/components/custom/cards/SimilarArticlesRow';
-
-/** Space between the hairline above a Feed row and its hero image. */
-const HERO_TOP_GAP = 12;
 
 /**
  * ArticleCardBase — the full-size feed card CHROME, extracted verbatim from
@@ -159,7 +155,6 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   similarVariant = 'similar',
 }) => {
   const { t } = useTranslation();
-  const { line } = useColors();
   // The similar-articles line is off (owner) until it says something the order does not.
   const reports = similarVariant === 'reports';
   const similarCount = SIMILAR_ARTICLES_LINE_ENABLED || reports ? similarCountProp : undefined;
@@ -213,8 +208,6 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
                 ? `relative w-full ${HERO_IMAGE_CLASS} overflow-hidden rounded-t-2xl`
                 : `relative w-full ${HERO_IMAGE_CLASS} overflow-hidden rounded-t-lg`
             }
-            // Feed rows sit on hairlines: a gap above the image keeps the line over it visible (owner).
-            style={flat ? { marginTop: HERO_TOP_GAP } : undefined}
           >
             <Image
               source={{ uri: heroImage.uri! }}
@@ -315,16 +308,15 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
       onAccessibilityAction={onAccessibilityAction}
     >
       {flat ? (
-        // The Feed's row.
-        <FlatCardSurface>{innerContent}</FlatCardSurface>
+        // The Feed's card.
+        <FlatCardSurface className="mb-3">{innerContent}</FlatCardSurface>
       ) : (
-        // A row, not a box: no fill, no border around it, one hairline under it (owner: the boards' row
-        // view). The `Card` keeps its own padding, so the content sits where it always did.
-        <Box style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: line }}>
+        // The same card box; the `Card` keeps its own padding, so the content sits where it always did.
+        <FlatCardSurface className="mb-4">
           <Card variant="elevated" size="md" className="bg-transparent">
             {innerContent}
           </Card>
-        </Box>
+        </FlatCardSurface>
       )}
     </PressableCard>
   );

@@ -1,7 +1,6 @@
 import { Box } from '@/components/ui/box';
 import { useColors } from '@/lib/theme/tokens';
 import React from 'react';
-import { StyleSheet } from 'react-native';
 
 interface FlatCardSurfaceProps {
     /** Outer spacing (margins) for the host's list. */
@@ -9,18 +8,23 @@ interface FlatCardSurfaceProps {
     children: React.ReactNode;
 }
 
+/** Rounded-2xl at this app's 14pt rem. */
+export const CARD_RADIUS = 14;
+
 /**
- * The Feed's article row (ArticleCardBase's `flat` treatment), in ONE place.
- * A row, not a box (owner: the boards' row view): no fill, no border and no
- * glow around it, one hairline under it.
+ * The article card's surface, in ONE place (the Feed's full cards and both compact cards draw it):
+ * a rounded box on the surface colour with a 1pt line edge (owner: main's card structure, in the
+ * flat look: no glass, no shadow, no glow).
  */
 const FlatCardSurface: React.FC<FlatCardSurfaceProps> = ({ className, children }) => {
-    const { line } = useColors();
+    const { surface, line } = useColors();
     return (
-        <Box className={className}>
-            <Box testID="card-surface" style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: line }}>
-                {children}
-            </Box>
+        <Box
+            className={className}
+            testID="card-surface"
+            style={{ borderRadius: CARD_RADIUS, overflow: 'hidden', backgroundColor: surface, borderWidth: 1, borderColor: line }}
+        >
+            {children}
         </Box>
     );
 };
