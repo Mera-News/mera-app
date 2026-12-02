@@ -72,6 +72,24 @@ const isDiscarded = (s: ForYouSuggestion) =>
     s.status === 'reason_skipped' || (s.status === 'complete' && s.relevance < GATE && !hasNote(s));
 /** Read and kept. A kept row with no note (Skip reasons on) has nothing more coming. */
 const isKept = (s: ForYouSuggestion) => s.status === 'complete' && !isDiscarded(s);
+/** One card per story: the Feed shows a story once, so the preview must too. */
+const storyGroupKey = (s: ForYouSuggestion): string => {
+    if (s.storyKey) return s.storyKey;
+    const scid = s.clusters?.find((c) => c.stableClusterId)?.stableClusterId;
+    return scid ?? `article:${s._id}`;
+};
+/** Drop a suggestion whose story is already represented (first wins, so sort before calling). */
+function onePerStory(rows: readonly ForYouSuggestion[]): ForYouSuggestion[] {
+    const seen = new Set<string>();
+    const out: ForYouSuggestion[] = [];
+    for (const s of rows) {
+        const key = storyGroupKey(s);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(s);
+    }
+    return out;
+}
 /** No rows yet: looking until a sync that started once the answer was ready has finished, or the cap passes. */
 const noRowsStatus = (
     readyAt: number | null,
@@ -101,12 +119,14 @@ function followGroup(
     syncedFrom: number | null,
 ): OnboardingNewsGroup {
     const members = new Set(story.memberIds);
-    const cards = rows
-        .filter((s) => !isTerminal(s))
-        .filter((s) =>
-            story.topicId != null ? s.matchedTopics.some((m) => m.topicId === story.topicId) : members.has(s.articleId),
-        )
-        .sort(newestFirst)
+    const cards = onePerStory(
+        rows
+            .filter((s) => !isTerminal(s))
+            .filter((s) =>
+                story.topicId != null ? s.matchedTopics.some((m) => m.topicId === story.topicId) : members.has(s.articleId),
+            )
+            .sort(newestFirst),
+    )
         .slice(0, GROUP_CARD_CAP)
         .map((suggestion): OnboardingCard => ({ kind: 'row', key: `row:${suggestion._id}`, suggestion }));
     return {
@@ -149,7 +169,7 @@ function factGroup(
     const fresh = kept
         .filter((s) => shownAt(s) === undefined && s.status !== 'unscored' && !['SUB_GATE', 'LOW'].includes(bandOf(s.relevance)))
         .sort((a, b) => b.relevance - a.relevance || newestFirst(a, b));
-    const live = [...stay, ...fresh].slice(0, GROUP_CARD_CAP);
+    const live = onePerStory([...stay, ...fresh]).slice(0, GROUP_CARD_CAP);
     const leaving = discarded.filter((s) => shown[`fact:${s._id}`] !== undefined).sort(newestFirst);
     const toCard = (s: ForYouSuggestion, gone?: true): OnboardingCard => ({
         kind: 'fact',

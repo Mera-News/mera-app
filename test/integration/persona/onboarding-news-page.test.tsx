@@ -143,7 +143,7 @@ it('a tap opens nothing and says the article can be read in the app', async () =
     const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
     await page({ kind: 'world', group: group({ cards: [headline('w1')] }) });
     await fireEvent.press(screen.getByTestId('onboarding-card-w1'));
-    expect(info).toHaveBeenCalledWith("You can read these once you're in the app.");
+    expect(info).toHaveBeenCalledWith("You can read this & more once you've completed onboarding.");
 });
 
 describe('a story or fact page waiting on its news', () => {
