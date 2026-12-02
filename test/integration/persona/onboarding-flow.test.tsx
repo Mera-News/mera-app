@@ -185,11 +185,12 @@ describe('the page order', () => {
     it('the floating Continue is off until an ask step enables it', async () => {
         await setSetting('onboarding_step', 'country');
         await open();
-        await screen.findByTestId('onboarding-news-country');
+        await screen.findByTestId('onboarding-screen');
         expect(continueState()).toEqual({ disabled: true });
         await act(async () => {
             await saveOnboardingCountry('NL');
         });
+        await screen.findByTestId('onboarding-news-country');
         await waitFor(() => expect(continueState()).toEqual({ disabled: false }));
     });
 
@@ -217,12 +218,12 @@ describe('skip', () => {
         await screen.findByTestId('onboarding-news-follow1');
         // Skip sits on every page: follow1 skips its own news page to follow2.
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
-        await screen.findByTestId('onboarding-news-follow2');
+        await screen.findByTestId('onboarding-screen');
         first.unmount();
 
         await setSetting('onboarding_step', 'follow2');
         const second = await open();
-        await screen.findByTestId('onboarding-news-follow2');
+        await screen.findByTestId('onboarding-screen');
         await fireEvent.press(screen.getByTestId('onboarding-skip'));
         await screen.findByTestId('onboarding-facts-intro');
         second.unmount();
@@ -277,7 +278,7 @@ describe('resume', () => {
         await setSetting('onboarding_step', 'follow');
         await addFact('I work as a nurse');
         await open();
-        await screen.findByTestId('onboarding-news-country');
+        await screen.findByTestId('onboarding-screen');
     });
 
     it('an old id with the country and a follow saved opens the facts message', async () => {
@@ -298,7 +299,7 @@ describe('back', () => {
         await screen.findByTestId('onboarding-facts-intro');
 
         await fireEvent.press(screen.getByTestId('onboarding-back'));
-        await screen.findByTestId('onboarding-news-follow2');
+        await screen.findByTestId('onboarding-screen');
         await fireEvent.press(screen.getByTestId('onboarding-back'));
         await screen.findByTestId('onboarding-news-follow1');
         await fireEvent.press(screen.getByTestId('onboarding-back'));

@@ -82,8 +82,8 @@ describe('country', () => {
     await fireEvent(screen.getByTestId('onboarding-country-field-input'), 'focus');
     await fireEvent.press(screen.getByTestId('onboarding-country-NL'));
     expect(mockSaveCountry).toHaveBeenCalledWith('NL');
-    // The pick moves on by itself; no arrow press.
-    expect(stepProps.onDone).toHaveBeenCalledTimes(1);
+    // The pick stays on the screen; Continue advances.
+    expect(stepProps.onDone).not.toHaveBeenCalled();
   });
 
   it('a focused blank offers Hide keyboard, which dismisses it and goes away with the keyboard', async () => {

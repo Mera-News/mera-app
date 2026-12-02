@@ -291,6 +291,12 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
         // The news page's Continue appears only once its data has settled, never over a spinner.
         const newsReady = group != null && group.status !== 'loading';
+        // The inline news appears only once the step's answer is saved: no loader before the pick.
+        const inlineAnswered =
+            step === 'country' ? !!counts.country :
+            step === 'follow1' ? counts.follows >= 1 :
+            step === 'follow2' ? counts.follows >= 2 :
+            false;
 
         return (
             <OnboardingBackContext.Provider value={registry}>
@@ -304,18 +310,22 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} />
                         {inline ? (
                             // Country and follow: the question stays pinned at its natural height,
-                            // the news scrolls underneath it (the ask registers its own Continue).
+                            // the news scrolls underneath it once the answer is saved (the ask registers its own Continue).
                             <View style={styles.fill}>
-                                <Appear key={step} rise={0}>
-                                    {Ask ? <Ask {...props} /> : null}
-                                </Appear>
-                                <NewsPage
-                                    kind={inline.kind}
-                                    group={group}
-                                    moment={'moment' in inline ? t(inline.moment) : undefined}
-                                    onRetry={onboardingNews.retry}
-                                    testID={`onboarding-news-${inline.id}`}
-                                />
+                                <View style={styles.inlineAsk}>
+                                    <Appear key={step} rise={0}>
+                                        {Ask ? <Ask {...props} /> : null}
+                                    </Appear>
+                                </View>
+                                {inlineAnswered ? (
+                                    <NewsPage
+                                        kind={inline.kind}
+                                        group={group}
+                                        moment={'moment' in inline ? t(inline.moment) : undefined}
+                                        onRetry={onboardingNews.retry}
+                                        testID={`onboarding-news-${inline.id}`}
+                                    />
+                                ) : null}
                             </View>
                         ) : news ? (
                             <NewsScreen key={step} onNext={onDone} ready={newsReady}>
@@ -371,4 +381,5 @@ const styles = StyleSheet.create({
     root: { flex: 1 },
     fill: { flex: 1 },
     askContent: { paddingHorizontal: 20, paddingTop: 8 },
+    inlineAsk: { paddingHorizontal: 20, paddingTop: 8 },
 });

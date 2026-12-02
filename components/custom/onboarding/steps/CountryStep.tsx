@@ -87,7 +87,7 @@ export default function CountryStep({ counts, onDone }: StepProps) {
     setEditing(false);
     try {
       await saveOnboardingCountry(hit.alpha2);
-      onDone();
+      // Stay on the screen: the news loads underneath, and Continue advances.
     } catch (error) {
       logger.warn('[onboarding] country not saved', { error: String(error) });
       setPicked(before);
