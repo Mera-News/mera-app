@@ -7,7 +7,9 @@ import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MeraLogo from '@/components/custom/MeraLogo';
+import { useProcessingSnapshot } from '@/components/custom/processing/use-processing-snapshot';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
+import type { ProcessingStageId } from '@/lib/services/processing-stage';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
@@ -29,6 +31,16 @@ interface NewsPageProps {
 
 /** Stands for the subject in the translated sentence; a private-use character no language uses. */
 const MARK = '\uE000';
+
+/** The feed's six pipeline stages collapsed into the three the onboarding loader shows. */
+type StageStep = { key: 'onboarding.v2.news.fetching' | 'onboarding.v2.news.scoring' | 'onboarding.v2.news.reasons'; n: 1 | 2 | 3 };
+const STAGE_STEP: Partial<Record<ProcessingStageId, StageStep>> = {
+    fetching: { key: 'onboarding.v2.news.fetching', n: 1 },
+    downloading: { key: 'onboarding.v2.news.fetching', n: 1 },
+    grouping: { key: 'onboarding.v2.news.fetching', n: 1 },
+    analysing: { key: 'onboarding.v2.news.scoring', n: 2 },
+    summarising: { key: 'onboarding.v2.news.reasons', n: 3 },
+};
 
 export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsPageProps) {
   const { t } = useTranslation();
@@ -63,6 +75,9 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
   const waiting = asked && status === 'loading' && cards.length === 0;
   // Came back with nothing: under the pick, one line saying Mera keeps at it (owner).
   const watching = asked && status === 'empty';
+  // The three loading stages, from the same pipeline the Feed's processing card reads.
+  const processing = useProcessingSnapshot();
+  const stageStep = (processing.stage && STAGE_STEP[processing.stage]) ?? { key: 'onboarding.v2.news.fetching', n: 1 as const };
 
   return (
     <View style={styles.root} testID={testID}>
@@ -111,10 +126,13 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
           style={styles.center}
           accessible
           accessibilityRole="progressbar"
-          accessibilityLabel={t('onboarding.v2.news.reading')}
+          accessibilityLabel={`${t(stageStep.key)} (${stageStep.n}/3)`}
           testID="onboarding-news-loading"
         >
           <MeraLogo size={96} animated scrollCards />
+          <Text style={[styles.stage, { color: colors.ink2 }, dir.text]}>
+            {t(stageStep.key)} ({stageStep.n}/3)
+          </Text>
         </View>
       ) : watching ? (
         <View style={styles.center}>
@@ -191,6 +209,7 @@ const styles = StyleSheet.create({
     paddingBottom: 110,
   },
   watching: { fontSize: 17, lineHeight: 24, textAlign: 'center' },
+  stage: { fontSize: 15, lineHeight: 22, marginTop: 12, fontWeight: '600' },
   flex: { flex: 1 },
   header: { paddingTop: 16, paddingHorizontal: 24, gap: 6 },
   moment: { fontSize: 17, lineHeight: 24, fontWeight: '600' },

@@ -152,7 +152,7 @@ describe('a story or fact page waiting on its news', () => {
         expect(screen.getAllByRole('header')).toHaveLength(1);
         expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
         const wait = screen.getByTestId('onboarding-news-loading');
-        expect(wait.props.accessibilityLabel).toBe('Mera is reading');
+        expect(wait.props.accessibilityLabel).toBe('Fetching news (1/3)');
         expect(screen.queryByTestId('onboarding-news-scroll')).toBeNull();
     });
 
