@@ -38,7 +38,9 @@ export async function finishAccountDeletion(): Promise<void> {
     // record too, so this is the client half.
     await cleanupStep('device-credentials', () => clearDeviceAuthCredentials());
     await cleanupStep('route', () => {
-        router.dismissAll();
+        // Only dismiss what is actually stacked; an unconditional dismissAll() dispatches
+        // POP_TO_TOP that React Navigation can leave unhandled during the teardown.
+        if (router.canDismiss()) router.dismissAll();
         // The LOGOUT route, not '/': the launch gate counts the still-stale
         // better-auth session atom as identity and re-entered the app with a
         // dead session (BUG 4). signedOut suppresses login.tsx's mirror-image

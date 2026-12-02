@@ -88,7 +88,15 @@ export function useRegisterTabStack(tab: TabId): void {
           getState: () => { index: number } | undefined;
           popToTop: () => void;
         };
-        if ((nav.getState()?.index ?? 0) > 0) nav.popToTop();
+        if ((nav.getState()?.index ?? 0) > 0) {
+          // Best-effort: during logout/account-delete the stack may be mid-teardown,
+          // and a POP_TO_TOP dispatched then is unhandled by React Navigation.
+          try {
+            nav.popToTop();
+          } catch {
+            // Nothing to pop; the navigation that follows still lands.
+          }
+        }
       }),
     [tab, navigation],
   );
