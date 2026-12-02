@@ -55,11 +55,11 @@ interface TranslatableProps {
     readonly text: string;
     /**
      * Original-language version (DB-stored). Shown ONLY when the per-card
-     * "Show original" toggle (see `showToggle`) is on or the original language
-     * already matches the user's app language. Pending and failed translations
-     * show the English `text`, never this: a language the reader may not read
-     * is worse than the English we hold. Used as a last resort when `text` is
-     * empty.
+     * "Show original" toggle (see `showToggle`) is on, the original language
+     * already matches the user's app language, or the English `text` is empty
+     * and this IS English (the same fallback `text` would have been). A
+     * third-language original is never a fallback: a language the reader may
+     * not read is worse than an empty line.
      */
     readonly originalText?: string;
     /** BCP-47-ish code of `originalText`'s language (e.g. `hi`, `pt`). When
@@ -675,9 +675,17 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         // blocked. Never the original here: see `originalText`.
         displayText = text;
         displayedLanguage = 'en';
+    } else if (originalText && languagesMatch(originalLanguage, 'en')) {
+        // The English source is empty but the stored original is English: the
+        // same fallback `text` would have been.
+        displayText = originalText;
+        displayedLanguage = 'en';
     } else {
-        displayText = originalText ?? '';
-        displayedLanguage = originalText ? originalLanguageCanonical : 'en';
+        // No English, and the original is a language the reader did not choose.
+        // Show nothing rather than text they cannot read: the original appears
+        // only when it IS the reader's language (handled above).
+        displayText = '';
+        displayedLanguage = 'en';
     }
     displayText = stripUnkTokens(displayText);
 
