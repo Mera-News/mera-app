@@ -159,34 +159,27 @@ function factGroup(
     const mine = rows.filter(
         (s) => !isTerminal(s) && (s.factIds ?? []).includes(fact.id) && now - publishedMs(s) <= FACT_WINDOW_MS,
     );
-    // A sample shows only once scored at Medium or above. Once shown it stays, in first-shown order,
-    // whatever its score does next; new ones queue behind it, best score first. A discarded card that is
-    // on screen goes last and fades out, the rest never appear.
-    const discarded = mine.filter(isDiscarded);
+    // Show every fetched article and keep it: a shown card never disappears, even
+    // when a later score lands below the gate. Shown cards keep first-shown order;
+    // new ones queue behind, best score first.
     const shownAt = (s: ForYouSuggestion) => shown[`fact:${s._id}`];
-    const kept = mine.filter((s) => !isDiscarded(s));
-    const stay = kept.filter((s) => shownAt(s) !== undefined).sort((a, b) => shownAt(a)! - shownAt(b)! || b.relevance - a.relevance || newestFirst(a, b));
-    const fresh = kept
+    const stay = mine
+        .filter((s) => shownAt(s) !== undefined)
+        .sort((a, b) => shownAt(a)! - shownAt(b)! || b.relevance - a.relevance || newestFirst(a, b));
+    const fresh = mine
         .filter((s) => shownAt(s) === undefined)
         .sort((a, b) => b.relevance - a.relevance || newestFirst(a, b));
     const live = onePerStory([...stay, ...fresh]).slice(0, GROUP_CARD_CAP);
-    const leaving = discarded.filter((s) => shown[`fact:${s._id}`] !== undefined).sort(newestFirst);
-    const toCard = (s: ForYouSuggestion, gone?: true): OnboardingCard => ({
+    const toCard = (s: ForYouSuggestion): OnboardingCard => ({
         kind: 'fact',
         key: `fact:${s._id}`,
         suggestion: s,
         why: whyOf(s, shown[`fact:${s._id}`], now),
-        ...(gone ? { leaving: gone } : {}),
     });
-    const cards = [...live.map((s) => toCard(s)), ...leaving.map((s) => toCard(s, true))];
-    // Rows that were all discarded: nothing for this fact. No rows at all: topics and the sync may still be coming.
+    const cards = live.map((s) => toCard(s));
     const status = live.length
         ? 'ready'
-        : mine.length
-          ? kept.some((s) => s.status === 'unscored') && now - fact.createdAt < NOTHING_YET_MAX_MS
-              ? 'loading' // still being scored
-              : 'empty'
-          : noRowsStatus(fact.topicsReadyAt, fact.createdAt, syncedFrom, now);
+        : noRowsStatus(fact.topicsReadyAt, fact.createdAt, syncedFrom, now);
     return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
 }
 
