@@ -213,10 +213,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   const shownAge = timeLabel ?? null;
   const colors = useColors();
   const moreLabel = t('articleMenu.openA11y');
-  // The English source only: a missing English title must not fall back to the
-  // original here, or TranslatableDynamic would take a third-language title as
-  // English and show it untranslated (see TranslatableDynamic's fallback rule).
-  const displayTitle = titleEnglish || '';
+  const displayTitle = titleEnglish || titleOriginal || '';
   // The headline as displayed, and the row root's EXPLICIT label: without one
   // VoiceOver read the row's text run together, icon glyphs included
   // (", 12h ago, Medium priority"). Reuses the strings the row shows, in the
