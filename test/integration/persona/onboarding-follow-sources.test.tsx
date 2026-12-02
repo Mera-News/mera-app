@@ -107,13 +107,13 @@ describe('follow ask page', () => {
         await fireEvent.changeText(field(), 'F1 racing');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-0'));
         expect(field().props.value).toBe('Formula 1');
-        expect(action).toMatchObject({ enabled: true });
         expect(screen.queryByText('Mera will track these for you')).toBeNull();
         expect(screen.queryByTestId('onboarding-topics')).toBeNull();
-        expect(mockFollow).not.toHaveBeenCalled();
+        // The pick saves at once so the inline news can show; Continue waits for it.
+        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1 racing' }));
+        await waitFor(() => expect(action).toMatchObject({ enabled: true }));
 
         await pressContinue();
-        expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1 racing' });
         expect(onDone).toHaveBeenCalled();
     });
     it('editing after a pick turns Continue off and brings the matches back', async () => {
@@ -131,10 +131,10 @@ describe('follow ask page', () => {
         await openFollow();
         await fireEvent.changeText(field(), 'NS rail strike');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
-        await waitFor(() => expect(action).toMatchObject({ enabled: true }));
-        await pressContinue();
-        expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", '');
+        // The pick saves at once and fails, reverting to the blank.
+        await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
         expect(onDone).not.toHaveBeenCalled();
+        await waitFor(() => expect(action).toMatchObject({ enabled: false }));
         error.mockRestore();
     });
 
@@ -177,17 +177,17 @@ describe('follow ask page', () => {
         await waitFor(() => expect(field().props.value).toBe('Formula 1'));
     });
 
-    it('editing a saved story replaces it on Continue; the old one goes only then', async () => {
+    it('editing a saved story replaces it on pick; the old one goes then', async () => {
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch general election' });
         await openFollow({ counts: { ...COUNTS, follows: 1 } });
         await waitFor(() => expect(field().props.value).toBe('Dutch general election'));
         await fireEvent.changeText(field(), 'Formula 1');
         expect(action).toMatchObject({ enabled: false });
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
-        await waitFor(() => expect(action).toMatchObject({ enabled: true }));
-        expect(mockUnfollow).not.toHaveBeenCalled();
-        await pressContinue();
+        // The pick saves at once, replacing the old story.
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch general election'));
+        await waitFor(() => expect(action).toMatchObject({ enabled: true }));
+        await pressContinue();
         expect(onDone).toHaveBeenCalled();
     });
 });

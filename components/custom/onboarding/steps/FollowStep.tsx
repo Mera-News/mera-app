@@ -78,36 +78,46 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
     debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
   });
 
+  const persist = async (choice: Choice) => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const result = await followOnboardingStory({ label: choice.label, searchText: choice.search });
+      if (result === 'skipped') throw new Error('follow skipped');
+      const id = await followedStoryId(choice.search);
+      if (id) await writeSlot(slot, id);
+      // An edited later visit: the old story goes now that its replacement exists (a re-pick keeps it).
+      if (answer && norm(answer.search ?? answer.label) !== norm(choice.search)) {
+        await unfollowOnboardingStory(answer.search ?? answer.label).catch((error: unknown) =>
+          logger.warn('[onboarding] replaced follow not removed', { error: String(error) }),
+        );
+      }
+    } catch (error) {
+      logger.warn('[onboarding] follow not saved', { error: String(error) });
+      toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');
+      // Revert the pick so the reader can choose again.
+      setStage('pick');
+      setChosen(null);
+      setTyped(null);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const pick = (choice: Choice) => {
     Keyboard.dismiss();
     setTyped(choice.label);
     setChosen(choice);
     setStage('picked');
+    // Save on pick so the inline news shows; Continue advances.
+    void persist(choice);
   };
   useCloseOnBack(!keepSaved && stage !== 'pick', () => setStage('pick'));
 
   const save = async () => {
     if (keepSaved) return onDone();
     if (!chosen || saving) return;
-    setSaving(true);
-    try {
-      const result = await followOnboardingStory({ label: chosen.label, searchText: chosen.search });
-      if (result === 'skipped') throw new Error('follow skipped');
-      const id = await followedStoryId(chosen.search);
-      if (id) await writeSlot(slot, id);
-      // An edited later visit: the old story goes now that its replacement exists (a re-pick keeps it).
-      if (answer && norm(answer.search ?? answer.label) !== norm(chosen.search)) {
-        await unfollowOnboardingStory(answer.search ?? answer.label).catch((error: unknown) =>
-          logger.warn('[onboarding] replaced follow not removed', { error: String(error) }),
-        );
-      }
-      onDone();
-    } catch (error) {
-      logger.warn('[onboarding] follow not saved', { error: String(error) });
-      toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');
-    } finally {
-      setSaving(false);
-    }
+    onDone();
   };
   useContinue({ enabled: stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving, onPress: () => void save() });
 
