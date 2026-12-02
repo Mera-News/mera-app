@@ -8,7 +8,7 @@ import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { bandOf } from '@/lib/news-harness/feed-select/ownership';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
-export const GROUP_CARD_CAP = 5;
+export const GROUP_CARD_CAP = 20;
 /** After this long on screen with no note, the shimmer stops and the headline shows alone. */
 export const WHY_TIMEOUT_MS = 20_000;
 /**
@@ -167,7 +167,7 @@ function factGroup(
     const kept = mine.filter((s) => !isDiscarded(s));
     const stay = kept.filter((s) => shownAt(s) !== undefined).sort((a, b) => shownAt(a)! - shownAt(b)! || b.relevance - a.relevance || newestFirst(a, b));
     const fresh = kept
-        .filter((s) => shownAt(s) === undefined && s.status !== 'unscored' && !['SUB_GATE', 'LOW'].includes(bandOf(s.relevance)))
+        .filter((s) => shownAt(s) === undefined)
         .sort((a, b) => b.relevance - a.relevance || newestFirst(a, b));
     const live = onePerStory([...stay, ...fresh]).slice(0, GROUP_CARD_CAP);
     const leaving = discarded.filter((s) => shown[`fact:${s._id}`] !== undefined).sort(newestFirst);
