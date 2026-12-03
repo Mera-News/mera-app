@@ -10,6 +10,7 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
 import { createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
+import { bumpPageEpoch, preparePageLanguage } from '@/lib/translation-service';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { appendReferrer } from '@/lib/web-browser-utils';
@@ -30,7 +31,7 @@ export interface BrowserParams {
   requestId?: string;
 }
 
-export type StatusAction = 'reload';
+export type StatusAction = 'reload' | 'get';
 export interface Status { text: string; action?: StatusAction; label?: string }
 
 const STATUS_MS = 3000;
@@ -57,6 +58,9 @@ export function useBrowserScreen(p: BrowserParams) {
   const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null } | null>(null);
   const [nav, setNav] = useState({ url: p.url, canGoBack: false, canGoForward: false });
   const [startUrl, setStartUrl] = useState(p.url);
+  // Bumped to remount the view (and rebuild the translator) on the page the reader is on.
+  const [viewKey, setViewKey] = useState(0);
+  const missingPack = useRef<{ source: string; target: string } | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [statusVisible, setStatusVisible] = useState(false);
   const [translated, setTranslated] = useState(false);
@@ -114,8 +118,9 @@ export function useBrowserScreen(p: BrowserParams) {
   const onNote = useCallback(
     (n: TranslatorNote) => {
       if (n.kind === 'packMissing') {
-        // No Get action until expo-lang-packs can start a download: system Settings has no pack control.
-        say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }) });
+        // Sticky until the reader acts: Get is the one place Apple's download sheet may appear.
+        missingPack.current = { source: n.source, target: n.target };
+        say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true, 'keep');
       } else say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
     },
     [say, t, language],
@@ -128,7 +133,7 @@ export function useBrowserScreen(p: BrowserParams) {
         : undefined,
     // Built once per open: the view remounts when this changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setup?.container, setup?.consent],
+    [setup?.container, setup?.consent, viewKey],
   );
 
   // A sign-in or purchase left the app: when the reader returns, offer a reload.
@@ -198,6 +203,23 @@ export function useBrowserScreen(p: BrowserParams) {
     },
     [say, t, siteKey, p.publicationName],
   );
+
+  const getLanguage = useCallback(async () => {
+    const pair = missingPack.current;
+    if (!pair) return;
+    let ok = false;
+    try {
+      ok = await preparePageLanguage(pair.source, pair.target);
+    } catch {}
+    if (!ok) return say({ text: t('browser.state.cannotTranslate') });
+    missingPack.current = null;
+    statusKind.current = null;
+    setStatusVisible(false);
+    bumpPageEpoch();
+    // Remount on the current page: the translator asks for the pack again from scratch.
+    setStartUrl(latest.current.nav.url);
+    setViewKey((k) => k + 1);
+  }, [say, t]);
 
   const afterMenu = useRef<(() => void) | null>(null);
   const runAfterMenu = useCallback(() => {
@@ -281,7 +303,9 @@ export function useBrowserScreen(p: BrowserParams) {
     onPopupBlocked: () => say({ text: t('browser.state.popupBlocked') }),
     onLoadError: () => say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true, 'keep'),
     onExternalUrl,
+    viewKey,
     onStatusAction: () => {
+      if (status?.action === 'get') return void getLanguage();
       view.current?.reload();
       statusKind.current = null;
       setStatusVisible(false);

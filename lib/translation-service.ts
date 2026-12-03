@@ -1,4 +1,4 @@
-import { onTranslateTask } from 'expo-translate-text';
+import { onPrepareTranslation, onTranslateTask } from 'expo-translate-text';
 import * as Device from 'expo-device';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
@@ -1818,4 +1818,26 @@ export async function translatePageBatch(
         { epoch: null, priority: opts.priority, label: 'page' },
     );
     return isDropped(result) ? nulls : result;
+}
+
+/**
+ * Download a page's language pair. The ONLY page-translation path allowed to show Apple's
+ * download sheet, so it runs only from the reader's tap on Get. Goes through the same one slot,
+ * so it never overlaps a translation call. True once the pair is prepared.
+ */
+export async function preparePageLanguage(source: string, target: string): Promise<boolean> {
+    const src = Platform.OS === 'android' ? nativeTargetLangCode(source) : source;
+    const tgt = nativeTargetLangCode(target);
+    try {
+        const result = await enqueueTranslationTask(
+            async () => (await onPrepareTranslation({ sourceLangCode: src, targetLangCode: tgt })).status === 'prepared',
+            { epoch: null, label: 'prepare' },
+        );
+        if (isDropped(result) || !result) return false;
+        packChecks.clear(); // the next check must see the new pack
+        return true;
+    } catch (err) {
+        logger.warn('[TranslationService] Prepare failed', { source, target, error: err instanceof Error ? err.message : String(err) });
+        return false;
+    }
 }

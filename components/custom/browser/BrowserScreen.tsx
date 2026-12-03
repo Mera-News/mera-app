@@ -74,6 +74,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
       <View style={{ flex: 1 }}>
         {b.setup ? (
           <BrowserView
+            key={b.viewKey}
             ref={b.view}
             initialUrl={b.startUrl}
             container={b.setup.container}
