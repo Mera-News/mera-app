@@ -2,9 +2,11 @@
 // on screen moves when picks arrive. Driven through useFeedScreen with the real stores, the in-memory DB and the list's own
 // viewability pairs.
 import { FEED_SYNC_TASK } from '@/components/custom/FeedSyncIndicator';
+import { computeStoryCounts } from '@/components/custom/for-you/use-story-counts';
 import {
   resetFeedViewPrefs,
   setFeedAlgo,
+  useFeedViewPrefs,
   setFeedMinimap,
   setFeedShow,
   useFeedShowCountsStore,
@@ -16,6 +18,7 @@ import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useFeedOrderStore } from '@/lib/stores/feed-order-store';
 import { useForYouStore, type ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useNetworkStore } from '@/lib/stores/network-store';
+import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { setAppState, signInFixtureAccount } from '@/test/helpers';
 import {
   HIGH,
@@ -278,6 +281,182 @@ describe('arrivals with the fold', () => {
     await act(async () => {});
 
     expect(feed.ids().slice(0, 6)).toEqual(before.slice(0, 6));
+  });
+});
+
+describe('the pill counts every pick the session holds', () => {
+  afterEach(() => setFeedShow('all'));
+
+  /** Seven Medium picks and a Low, the run done, the reader at the top: the pin is closed. */
+  async function mountClosed() {
+    const rows = Array.from({ length: 7 }, (_, i) => [`r${i}`, MEDIUM] as const);
+    const feed = await mountWith([...rows, ['l1', LOW]]);
+    await finishRun();
+    await waitFor(() => expect(fold(feed).terminal).toBe('end'));
+    return feed;
+  }
+
+  /** The Feed bar's "N stories for you" is what the list renders as picks plus what the pill holds. */
+  function expectBarMatches(feed: Feed) {
+    const { storyCount } = computeStoryCounts(useForYouStore.getState().suggestions, {
+      nowMs: Date.now(),
+      openedArticleIds: new Set(),
+      algo: useFeedViewPrefs.getState().algo,
+    });
+    expect(storyCount).toBe(feed.result.current.scoredCount + fold(feed).held);
+  }
+
+  it.each([
+    // The seen r0 drops behind the fold on the re-sort, so a pin closed from the pre-switch
+    // layout (r0 still on top) shows up as a wrong order.
+    ['a Show switch', () => setFeedShow('picks'), ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'l1', 'r0']],
+    ['a Feed algorithm change', () => setFeedAlgo({ seenBelowFold: false }), ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r0', 'l1']],
+  ])('after %s, a new pick is held behind the pill', async (_label, change, resorted) => {
+    const feed = await mountClosed();
+    await act(() => useFeedOrderStore.getState().markViewed('r0'));
+
+    await act(async () => change());
+    await waitFor(() => expect(feed.ids()).toEqual(resorted));
+    await onScreen(feed, resorted.slice(0, 2));
+    await pickArrives('hot');
+
+    expect(feed.ids()).toEqual(resorted);
+    expect(fold(feed).held).toBe(1);
+  });
+
+  it('a tried row scored later is announced by the pill', async () => {
+    const feed = await mountWith([['h', HIGH], ['m', MEDIUM]], () => seedTried(['t1']));
+    await finishRun();
+    await waitFor(() => expect(feed.ids()).toEqual(['h', 'm', 't1']));
+
+    const t1 = (await loadSuggestions()).find((s) => s.articleId === 't1')!;
+    await act(async () => {
+      await scoreRow(t1._id, HIGH);
+      await hydrateSuggestions();
+    });
+    await act(async () => {});
+
+    // It keeps its tail slot this session and lands as a pick on the next.
+    expect(feed.ids()).toEqual(['h', 'm', 't1']);
+    expect(fold(feed).held).toBe(1);
+    expectBarMatches(feed);
+  });
+
+  /** Seven Medium picks and a tried t1 in the tail, the run done, the reader at the top; then Mera scores t1 High. */
+  async function mountWithScoredTail() {
+    const rows = Array.from({ length: 7 }, (_, i) => [`r${i}`, MEDIUM] as const);
+    const feed = await mountWith(rows, () => seedTried(['t1']));
+    await finishRun();
+    await waitFor(() => expect(fold(feed).terminal).toBe('end'));
+    await onScreen(feed, ['r0', 'r1']);
+    return feed;
+  }
+
+  async function scoreTried(id: string, relevance: number) {
+    const row = (await loadSuggestions()).find((s) => s.articleId === id)!;
+    await act(async () => {
+      await scoreRow(row._id, relevance);
+      await hydrateSuggestions();
+    });
+    await act(async () => {});
+  }
+
+  it.each([
+    ['a pill tap', (feed: Feed) => feed.result.current.onRefresh()],
+    ['a Show switch', () => setFeedShow('picks')],
+    ['a Feed algorithm change', () => setFeedAlgo({ seenBelowFold: false })],
+  ])('%s lands the scored tail row the pill announced', async (_label, change) => {
+    await signInFixtureAccount();
+    const feed = await mountWithScoredTail();
+    await scoreTried('t1', HIGH);
+    expect(fold(feed).held).toBe(1);
+
+    await act(async () => change(feed));
+    await waitFor(() => expect(feed.ids()).toContain('t1'));
+    await act(async () => {});
+
+    // It lands as a pick (below the rows on screen, which the new session pins), not held again.
+    expect(feed.ids()).toHaveLength(8);
+    expect(fold(feed).held).toBe(0);
+  });
+
+  it('a tail row the reader opened, scored later, is not announced: a new session would not land it', async () => {
+    const feed = await mountWith([['h', HIGH], ['m', MEDIUM]], () => seedTried(['t1']));
+    await finishRun();
+    await waitFor(() => expect(feed.ids()).toEqual(['h', 'm', 't1']));
+    await act(() => useOpenedStoriesStore.getState().markOpened('t1'));
+
+    await scoreTried('t1', HIGH);
+
+    expect(fold(feed).held).toBe(0);
+  });
+
+  it('a scored story joining a stored pick and a tail row is not announced: it is the stored pick', async () => {
+    await seedComplete([['x1', MEDIUM, { clusterId: 'c1', stableClusterId: 's1' }]]);
+    const feed = await mountWith([], () => seedTried(['t1']));
+    await finishRun();
+    await waitFor(() => expect(feed.ids()).toEqual(['x1', 't1']));
+
+    // x3 shares x1's cluster and t1's headline, so the three are one story fronted by x3.
+    await seedComplete([['x3', HIGH, { clusterId: 'c1', stableClusterId: 's1', title: 'Ferry timetable changes on route t1' }]]);
+    await act(() => hydrateSuggestions());
+    await act(async () => {});
+
+    expect(feed.ids()).toEqual(['x1', 't1']);
+    expect(fold(feed).held).toBe(0);
+    expectBarMatches(feed);
+  });
+
+  it('with the pin closed, the bar equals the picks plus the pill', async () => {
+    const feed = await mountClosed();
+    await onScreen(feed, feed.ids().slice(0, 2));
+    await pickArrives('hot');
+    expectBarMatches(feed);
+  });
+});
+
+describe("a session's first run", () => {
+  it('opening on a screenful of stored picks: an arrival waits behind the pill', async () => {
+    await signInFixtureAccount();
+    const rows = Array.from({ length: 7 }, (_, i) => [`r${i}`, MEDIUM] as const);
+    const feed = await mountWith([...rows, ['l1', LOW]]);
+    await finishRun();
+    await waitFor(() => expect(fold(feed).terminal).toBe('end'));
+
+    await act(() => feed.result.current.onRefresh());
+    expect(fold(feed).terminal).toBe('reading');
+    const before = feed.ids();
+    await onScreen(feed, before.slice(0, 2));
+    await pickArrives('hot');
+
+    expect(feed.ids()).toEqual(before);
+    expect(fold(feed).held).toBe(1);
+  });
+
+  it('a Feed starting with less than a screen still fills in live', async () => {
+    const feed = await mountWith([['h', HIGH]]);
+    expect(fold(feed).terminal).toBe('reading');
+    await onScreen(feed, ['h']);
+
+    await pickArrives('m', MEDIUM);
+    await pickArrives('m2', MEDIUM);
+
+    expect(feed.ids()).toEqual(['h', 'm', 'm2']);
+    expect(fold(feed).held).toBe(0);
+  });
+
+  it('a Feed opening empty fills in live even once its first picks pass a screen', async () => {
+    const feed = await mountWith([]);
+    expect(fold(feed).terminal).toBe('reading');
+    await arrive([['p1', MEDIUM], ['p2', MEDIUM], ['p3', MEDIUM]]);
+    await waitFor(() => expect(feed.ids()).toHaveLength(3));
+    await onScreen(feed, feed.ids().slice(0, 2));
+
+    await pickArrives('p4', MEDIUM);
+    await pickArrives('p5', MEDIUM);
+
+    expect(feed.ids()).toEqual(expect.arrayContaining(['p1', 'p2', 'p3', 'p4', 'p5']));
+    expect(fold(feed).held).toBe(0);
   });
 });
 

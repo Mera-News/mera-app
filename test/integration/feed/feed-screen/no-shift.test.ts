@@ -100,10 +100,14 @@ it('cold start: rows waiting for their first read show nothing, and the first pi
 });
 
 it('short cards: a pick lands a whole screen of cards below the last card on screen', async () => {
-  const rows = Array.from({ length: 8 }, (_, i) => [`r${i}`, MEDIUM] as const);
-  await seedComplete(rows);
+  // A Feed that opens with less than a screen fills in live through its first run; one that
+  // opens on a screenful holds arrivals behind the pill instead (fold.test, "a session's first run").
+  await seedComplete([['r0', MEDIUM]]);
   await hydrateSuggestions();
   const feed = await renderFeed();
+  await waitFor(() => expect(feed.ids()).toEqual(['r0']));
+  await onScreen(feed, ['r0']);
+  await arrive(Array.from({ length: 7 }, (_, i) => [`r${i + 1}`, MEDIUM] as const));
   await waitFor(() => expect(feed.ids()).toHaveLength(8));
   const before = feed.ids();
 

@@ -82,6 +82,8 @@ import { useAnchorPastHeader } from '@/components/custom/feed/use-anchor-past-he
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import {
   buildFeedList,
+  resolveExistingOrderId,
+  stableClusterIdOf,
   type FeedListItem,
 } from '@/lib/stores/feed-list-selector';
 import {
@@ -137,6 +139,43 @@ const SESSION_RESUME_AFTER_MS = 5 * 60 * 1000;
 // for NEW ids inside `ingest`.
 const EMPTY_SET: Set<string> = new Set();
 const NO_ROWS: readonly FeedListItem[] = [];
+
+/**
+ * How many withheld stories the next session's ingest would add as new cards.
+ * PAIRED EDIT with `feed-order-store.ingest`: an exact id, then a stored row's
+ * identity (stable cluster id, member ids, each row claimed once), then the
+ * opened article; only what passes all three is new.
+ */
+function countWithheldArrivals(
+  scored: readonly FeedListItem[],
+  withheld: ReadonlySet<string>,
+  order: readonly string[],
+  itemsById: Readonly<Record<string, FeedListItem>>,
+  openedArticleIds: ReadonlySet<string>,
+): number {
+  const inOrder = new Set(order);
+  const claimed = new Set(scored.filter((c) => inOrder.has(c.id)).map((c) => c.id));
+  const identityToOrderId = new Map<string, string>();
+  for (const id of order) {
+    const row = itemsById[id];
+    if (!row || claimed.has(id)) continue;
+    const scid = stableClusterIdOf(row);
+    if (scid) identityToOrderId.set(scid, id);
+    for (const mid of row.memberIds ?? []) identityToOrderId.set(mid, id);
+  }
+  const counted = new Set<string>();
+  for (const c of scored) {
+    if (inOrder.has(c.id)) continue;
+    const oldId = resolveExistingOrderId(c, identityToOrderId);
+    if (oldId && !claimed.has(oldId)) {
+      claimed.add(oldId);
+      continue;
+    }
+    if (c.suggestion.articleId && openedArticleIds.has(c.suggestion.articleId)) continue;
+    if (withheld.has(c.id)) counted.add(c.id);
+  }
+  return counted.size;
+}
 
 export function useFeedScreen({ isFocused, header }: { readonly isFocused: boolean; readonly header: PageHeaderBinding }) {
   const { t } = useTranslation();
@@ -599,16 +638,31 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // warm-up signal (see use-feed-warmup), so an order that ingests to zero rows
   // resolves to the empty-state chain instead of a skeleton forever.
   const [ingestedCandidates, setIngestedCandidates] = useState(false);
+  // The session whose own first ingest the store holds. A layout rendered with
+  // this behind `sessionEpoch` predates that ingest (the stories the old tail
+  // withheld land there), so the pin never closes from it.
+  const [ingestedEpoch, setIngestedEpoch] = useState<number | null>(null);
+  const ingestedEpochRef = useRef<number | null>(null);
+  // The stored rows a session opened with, latched at its first ingest: the
+  // screenful rule (holdFirstRunRef) weighs these, never its live arrivals.
+  const sessionStartIdsRef = useRef<ReadonlySet<string>>(new Set());
   useEffect(() => {
     if (!isFocused || !orderHydrated || !openedHydrated) return;
     setPin((prev) =>
       extendPinFromLayout(prev, deepestSeenIdRef.current, arrivalFloor(renderedIdsRef.current, onScreenIdsRef.current)),
     );
+    // Before the insert, so a pick arriving now is the first one held.
+    holdFirstRunRef.current();
     useFeedOrderStore
       .getState()
       .ingest(candidates, useOpenedStoriesStore.getState().articleIds);
     if (candidates.length > 0) setIngestedCandidates(true);
-  }, [candidates, isFocused, orderHydrated, openedHydrated, deepestSeenIdRef, extendPinFromLayout]);
+    if (ingestedEpochRef.current !== sessionEpoch) {
+      ingestedEpochRef.current = sessionEpoch;
+      sessionStartIdsRef.current = new Set(useFeedOrderStore.getState().order);
+      setIngestedEpoch(sessionEpoch);
+    }
+  }, [candidates, isFocused, orderHydrated, openedHydrated, deepestSeenIdRef, extendPinFromLayout, sessionEpoch]);
 
   const data = useMemo(
     () => order.map((id) => itemsById[id]).filter((it): it is FeedListItem => !!it),
@@ -1098,40 +1152,76 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     lastProcessingRunFinishedAt !== null;
   const hasRows = allRowsCount > 0;
 
+  // Tail rows Mera has since scored (and scored stories sharing a member with
+  // one) are withheld until the next session, which is when they land: the
+  // pill names the ones that would land as new cards, so the bar's story count
+  // equals the picks plus the pill. The opened set is read, not subscribed
+  // (see FeedRow): an open blurs the Feed, and the next candidates change re-reads it.
+  const withheldScored = useMemo(
+    () =>
+      countWithheldArrivals(
+        allCandidates.filter((c) => !isNotRead(c.suggestion)),
+        folded.withheld,
+        order,
+        itemsById,
+        useOpenedStoriesStore.getState().articleIds,
+      ),
+    [allCandidates, folded, order, itemsById],
+  );
   const fold = useMemo(
     () => ({
       terminal: layout.terminal,
       /** The first seen row below the fold, whose divider slot carries the seen label. */
       seenIndex: layout.seenIndex,
       /** Picks the closed pin holds until the next session. */
-      held: layout.heldCount,
+      held: layout.heldCount + withheldScored,
       /** The first row below the fold, whose divider slot carries "Good to know". */
       index: layout.foldIndex,
     }),
-    [layout],
+    [layout, withheldScored],
   );
 
   // Hold new picks for the whole session once the first run has finished: the Feed no
   // longer inserts them while the reader is looking. They wait behind the NewStoriesPill
-  // and land only on a refresh (pill tap, pull, or a long background return) — each is a
-  // resetSession, which re-opens the pin and re-closes it here with the grown pick set.
-  const heldSessionRef = useRef(false);
+  // and land only on a new session (pill tap, pull, a long background return, a Show or
+  // Feed algorithm change), whose resetSession re-opens the pin and bumps `sessionEpoch`;
+  // it re-closes here with the grown pick set. Keyed on the epoch, not a flag reset in
+  // resetSession: a Show or algorithm reset runs inside an effect, and this effect then
+  // runs in the same commit with the pre-reset layout, whose rows it would pin
+  // (layoutSeededRef's trap). The epoch in this closure is that layout's own.
+  const heldEpochRef = useRef<number | null>(null);
+  const closePin = useCallback((l: FeedLayout) => {
+    setPin((prev) =>
+      prev.closed
+        ? prev
+        : { ids: [...l.above, ...l.below].map((it) => it.id), closed: true, belowIds: l.below.map((it) => it.id) },
+    );
+  }, []);
   useEffect(() => {
-    if (!foldReadiness.ready) {
-      heldSessionRef.current = false;
-      return;
-    }
-    if (heldSessionRef.current) return;
-    setPin((prev) => {
-      if (prev.closed) return prev;
-      return {
-        ids: [...layout.above, ...layout.below].map((it) => it.id),
-        closed: true,
-        belowIds: layout.below.map((it) => it.id),
-      };
-    });
-    heldSessionRef.current = true;
-  }, [foldReadiness.ready, layout]);
+    if (!foldReadiness.ready || ingestedEpoch !== sessionEpoch || heldEpochRef.current === sessionEpoch) return;
+    closePin(layout);
+    heldEpochRef.current = sessionEpoch;
+  }, [foldReadiness.ready, layout, sessionEpoch, ingestedEpoch, closePin]);
+
+  // The first run of a session that opens on a screenful of stored picks (pill tap, pull,
+  // tab re-tap, long background return, cold launch with a stored feed) holds new picks
+  // too, from the first ingest after the list reports rows on screen (owner): a run on a
+  // backlog takes minutes, and its picks used to sort in below the screen unannounced. A
+  // screenful is the list's own measure: some pick the session opened with is off screen.
+  // A Feed that starts with less (first launch, right after onboarding) keeps filling in
+  // live for the whole run, however many picks arrive; the choice is made once per session,
+  // never from a layout older than the session's own first ingest.
+  const fillDecidedEpochRef = useRef<number | null>(null);
+  const holdFirstRunRef = useRef(() => {});
+  holdFirstRunRef.current = () => {
+    if (foldReadiness.ready || !partitionSnapshot.seeded || ingestedEpoch !== sessionEpoch) return;
+    if (fillDecidedEpochRef.current === sessionEpoch) return;
+    const opened = layout.above.filter((it) => sessionStartIdsRef.current.has(it.id));
+    const onScreen = opened.filter((it) => onScreenIdsRef.current.has(it.id)).length;
+    if (onScreen === 0) return;
+    fillDecidedEpochRef.current = sessionEpoch;
+    if (onScreen < opened.length) closePin(layout);
+  };
 
   return {
     listRef,
