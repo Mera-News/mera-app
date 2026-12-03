@@ -3415,7 +3415,8 @@
       "getting": "डाउनलोड हो रहा है…",
       "get": "डाउनलोड करें",
       "downloadAll": "सभी भाषाएं डाउनलोड करें · {{size}}",
-      "delete": "{{language}} हटाएं"
+      "delete": "{{language}} हटाएं",
+      "getA11y": "{{language}} डाउनलोड करें"
     }
   }
 }

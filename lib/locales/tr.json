@@ -3415,7 +3415,8 @@
       "getting": "İndiriliyor…",
       "get": "İndir",
       "downloadAll": "Tüm dilleri indir · {{size}}",
-      "delete": "{{language}} dilini sil"
+      "delete": "{{language}} dilini sil",
+      "getA11y": "{{language}} dilini indir"
     }
   }
 }

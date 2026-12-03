@@ -55,6 +55,8 @@ private func download(_ code: String) async throws {
       model,
       conditions: ModelDownloadConditions(allowsCellularAccess: true, allowsBackgroundDownloading: true)
     )
+    // A request merged into a download an earlier process started may never post a notification of its own.
+    if downloadedCodes().contains(code) { finish(nil) }
   }
 }
 

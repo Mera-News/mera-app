@@ -38,7 +38,10 @@ export default function AppLayout() {
         // After the sweep, which spares the site of a fresh resume record, so a payment handoff's sign-in survives it.
         void state.sweepOnBoot().then(() => state.resumeOnBoot()).catch(() => {});
         // A Download all that did not finish carries on; a no-op when the flag is unset or ML Kit is absent.
-        (require('@/lib/translation/language-models') as typeof import('@/lib/translation/language-models')).resumeBulkOnLaunch();
+        const models = require('@/lib/translation/language-models') as typeof import('@/lib/translation/language-models');
+        models.resumeBulkOnLaunch();
+        // The app language's models, so the feed translates without waiting on a download inside a timed call.
+        models.getRequiredModelsOnLaunch((require('@/lib/stores/app-language-store') as typeof import('@/lib/stores/app-language-store')).useAppLanguageStore.getState().appLanguage);
     }, []);
     const chatShown = useFloatingChatShown();
     const dot = {

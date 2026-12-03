@@ -64,7 +64,8 @@ describe('Settings > Browser > Page languages', () => {
         expect(fakeModels.deleteModel).toHaveBeenCalledWith('de');
 
         await fireEvent.press(screen.getByTestId('page-language-get-zh'));
-        expect(fakeModels.getModel).toHaveBeenCalledWith('zh');
+        expect(fakeModels.getModel).toHaveBeenCalledWith('zh', { urgent: true });
+        expect(screen.getByTestId('page-language-get-zh').props.accessibilityLabel).toBe('Get 简体中文');
 
         await fireEvent.press(screen.getByTestId('page-languages-all'));
         expect(fakeModels.getAllModels).toHaveBeenCalledTimes(1);
@@ -85,6 +86,12 @@ describe('Settings > Browser row', () => {
         first.unmount();
 
         fakeModels.mlKit = false;
+        await render(<BrowserSettingsScreen onBack={() => {}} />);
+        expect(screen.queryByTestId('browser-page-languages')).toBeNull();
+    });
+
+    it('is hidden on a build without ML Kit', async () => {
+        fakeModels.available = false;
         await render(<BrowserSettingsScreen onBack={() => {}} />);
         expect(screen.queryByTestId('browser-page-languages')).toBeNull();
     });

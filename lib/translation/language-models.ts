@@ -37,6 +37,9 @@ export function mlkitCodeOf(code: string): string | null {
   return native.mlkitLanguages().includes(primary) ? primary : null;
 }
 
+/** The language comes onto the phone with no Apple sheet (Android, or ML Kit on iOS): a loader and a retry, not a notice. */
+export const downloadsSilently = (code: string): boolean => Platform.OS === 'android' || (usesMlKit(code) && mlkitAvailable());
+
 export const allModelCodes = (): string[] => native.mlkitLanguages();
 
 /** The app language's model and English, which ML Kit pivots every other pair through. Never deleted. */
@@ -56,37 +59,88 @@ export async function refreshModels(): Promise<void> {
   set(next);
 }
 
-// One download at a time, and a model asked for twice joins the first ask.
-let chain: Promise<unknown> = Promise.resolve();
-const inFlight = new Map<string, Promise<boolean>>();
+// One download at a time, from a queue the reader's own asks jump to the front of: a page or the feed
+// never waits behind Download all. A model asked for twice joins the first ask.
+/** A download that neither succeeds nor fails in this long is given up on, so one stall never holds the queue. */
+const DOWNLOAD_CEILING_MS = 10 * 60 * 1000;
 
-export function getModel(code: string): Promise<boolean> {
-  if (useLanguageModels.getState().states[code] === 'onPhone') return Promise.resolve(true);
-  const open = inFlight.get(code);
-  if (open) return open;
-  set({ [code]: 'getting' });
-  const job = chain.then(async () => {
-    try {
-      // The store may not have been read yet: never fetch what the phone already holds.
-      if (!(await native.downloadedModels()).includes(code)) await native.downloadModel(code);
-      set({ [code]: 'onPhone' });
-      return true;
-    } catch {
-      set({ [code]: 'missing' });
-      return false;
-    } finally {
-      inFlight.delete(code);
+interface Job {
+  promise: Promise<boolean>;
+  settle: (ok: boolean) => void;
+  running: boolean;
+}
+const jobs = new Map<string, Job>();
+const queue: string[] = [];
+let working = false;
+let ceilingMs = DOWNLOAD_CEILING_MS;
+let generation = 0;
+
+async function download(code: string, live: () => boolean): Promise<boolean> {
+  const mark = (state: ModelState) => live() && set({ [code]: state });
+  try {
+    // The store may not have been read yet: never fetch what the phone already holds.
+    if (!(await native.downloadedModels()).includes(code)) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const late = new Promise<'late'>((r) => (timer = setTimeout(() => r('late'), ceilingMs)));
+      const got = await Promise.race([native.downloadModel(code).then(() => 'ok' as const), late]);
+      clearTimeout(timer);
+      if (got === 'late' && !(await native.downloadedModels()).includes(code)) {
+        mark('missing');
+        return false;
+      }
     }
-  });
-  chain = job;
-  inFlight.set(code, job);
-  return job;
+    mark('onPhone');
+    return true;
+  } catch {
+    mark('missing');
+    return false;
+  }
+}
+
+async function work(): Promise<void> {
+  if (working) return;
+  working = true;
+  const g = generation;
+  const live = () => g === generation;
+  while (live() && queue.length > 0) {
+    const code = queue.shift() as string;
+    const job = jobs.get(code);
+    if (!job) continue;
+    job.running = true;
+    const ok = await download(code, live);
+    if (!live()) return;
+    jobs.delete(code);
+    job.settle(ok);
+  }
+  if (live()) working = false;
+}
+
+/** `urgent`: the reader is waiting on it (a page, the feed, a tap), so it goes ahead of Download all. */
+export function getModel(code: string, opts: { urgent?: boolean } = {}): Promise<boolean> {
+  if (useLanguageModels.getState().states[code] === 'onPhone') return Promise.resolve(true);
+  const open = jobs.get(code);
+  if (open) {
+    const at = queue.indexOf(code);
+    if (opts.urgent && at > 0) {
+      queue.splice(at, 1);
+      queue.unshift(code);
+    }
+    return open.promise;
+  }
+  let settle: (ok: boolean) => void = () => {};
+  const promise = new Promise<boolean>((r) => (settle = r));
+  jobs.set(code, { promise, settle, running: false });
+  set({ [code]: 'getting' });
+  if (opts.urgent) queue.unshift(code);
+  else queue.push(code);
+  void work();
+  return promise;
 }
 
 /** Every model a pair needs, English included. True once all are on the phone. */
 export async function getModels(codes: string[]): Promise<boolean> {
   const need = [...new Set([...codes, 'en'])];
-  return (await Promise.all(need.map(getModel))).every(Boolean);
+  return (await Promise.all(need.map((c) => getModel(c, { urgent: true })))).every(Boolean);
 }
 
 export const modelsOnPhone = (codes: string[]): boolean => [...new Set([...codes, 'en'])].every((c) => useLanguageModels.getState().states[c] === 'onPhone');
@@ -100,8 +154,14 @@ async function finishBulkWhenComplete(): Promise<void> {
 }
 
 function queueMissing(): void {
-  const jobs = allModelCodes().filter((c) => useLanguageModels.getState().states[c] !== 'onPhone').map(getModel);
+  const jobs = allModelCodes().filter((c) => useLanguageModels.getState().states[c] !== 'onPhone').map((c) => getModel(c));
   void Promise.all(jobs).then(finishBulkWhenComplete, () => {});
+}
+
+/** At launch: the app language's models, so the feed and the first page translate without waiting. */
+export function getRequiredModelsOnLaunch(appLanguage: string): void {
+  if (appLanguage === 'en' || !usesMlKit(appLanguage) || !mlkitAvailable()) return;
+  void refreshModels().then(() => getModels(requiredModels(appLanguage))).catch(() => {});
 }
 
 export function getAllModels(): void {
@@ -132,8 +192,15 @@ export async function deleteModel(code: string): Promise<void> {
   set({ [code]: 'missing' });
 }
 
+export const __setDownloadCeilingForTests = (ms: number): void => {
+  ceilingMs = ms;
+};
+
 export const __resetLanguageModelsForTests = (): void => {
-  chain = Promise.resolve();
-  inFlight.clear();
+  generation++;
+  working = false;
+  queue.length = 0;
+  jobs.clear();
+  ceilingMs = DOWNLOAD_CEILING_MS;
   useLanguageModels.setState({ states: {}, bulk: false });
 };

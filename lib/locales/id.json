@@ -3387,7 +3387,8 @@
       "getting": "Mengunduh…",
       "get": "Unduh",
       "downloadAll": "Unduh semua bahasa · {{size}}",
-      "delete": "Hapus {{language}}"
+      "delete": "Hapus {{language}}",
+      "getA11y": "Unduh {{language}}"
     }
   }
 }

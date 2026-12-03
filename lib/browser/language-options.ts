@@ -7,7 +7,6 @@ import { nativeCode } from '@/lib/browser/translator';
 import { langPackStatus } from '@/lib/lang-packs';
 import { SUPPORTED_LANGUAGES } from '@/lib/translation-service';
 import { mlkitAvailable, mlkitCodeOf, refreshModels, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
-import { Platform } from 'react-native';
 
 export interface LanguageOption {
   code: string;
@@ -33,7 +32,7 @@ export async function pageLanguageOptions(source: string, appLanguage: string): 
     if (!mlkitCodeOf(source)) return [];
     await refreshModels();
     const have = useLanguageModels.getState().states;
-    return SUPPORTED_LANGUAGES.filter((l) => primarySubtag(canon(l.code)) !== own && mlkitCodeOf(l.code) && !(Platform.OS === 'ios' && l.code === 'zh-Hant')) // its one Chinese model writes Simplified
+    return SUPPORTED_LANGUAGES.filter((l) => primarySubtag(canon(l.code)) !== own && mlkitCodeOf(l.code) && l.code !== 'zh-Hant') // ML Kit's one Chinese model writes Simplified, so a Traditional label would mislead
       .map((l) => ({ code: l.code as string, native: l.native as string, installed: have[mlkitCodeOf(l.code) as string] === 'onPhone' }))
       .sort((a, b) => rank(a) - rank(b));
   }

@@ -6,12 +6,13 @@ import { Platform } from 'react-native';
 const platform = Platform as { OS: string };
 
 const fake = {
-  languages: ['ar', 'de', 'en', 'fr', 'nl', 'zh'],
+  languages: ['ar', 'de', 'el', 'en', 'fr', 'nl', 'zh'],
   have: new Set<string>(),
   downloads: [] as string[],
   live: 0,
   maxLive: 0,
   failNext: false,
+  hang: new Set<string>(), // a download that never settles
   dead: false, // the process was killed: nothing it still has queued reaches the phone
   translateCalls: [] as { texts: string[]; source: string; target: string }[],
   status: jest.fn(async () => 'downloadable'),
@@ -22,6 +23,7 @@ const reset = () => {
   fake.live = fake.maxLive = 0;
   fake.failNext = false;
   fake.dead = false;
+  fake.hang = new Set();
   fake.translateCalls = [];
   fake.status.mockClear();
 };
@@ -31,6 +33,7 @@ const mockNative = {
   async downloadModel(code: string) {
     if (fake.dead) throw new Error('killed');
     fake.downloads.push(code);
+    if (fake.hang.has(code)) await new Promise(() => {});
     fake.maxLive = Math.max(fake.maxLive, ++fake.live);
     await new Promise((r) => setTimeout(r, 5));
     fake.live--;
@@ -62,6 +65,8 @@ import { getSetting } from '@/lib/database/services/setting-service';
 import {
   BULK_SETTING_KEY,
   __resetLanguageModelsForTests,
+  __setDownloadCeilingForTests,
+  getModels,
   deleteModel,
   getAllModels,
   getModel,
@@ -69,7 +74,7 @@ import {
   resumeBulkOnLaunch,
   useLanguageModels,
 } from '@/lib/translation/language-models';
-import { __resetPageTranslationForTests, __resetTranslationStateForTests, translateText } from '@/lib/translation-service';
+import { __resetPageTranslationForTests, __resetTranslationStateForTests, getArticleTranslationSupport, translateText } from '@/lib/translation-service';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 
 const mockOnTranslateTask: jest.Mock = jest.requireMock('expo-translate-text').onTranslateTask;
@@ -195,8 +200,11 @@ describe('Traditional Chinese on iOS', () => {
 });
 
 describe('the feed on iOS', () => {
-  it('translates English titles with ML Kit, source en, downloading the target first', async () => {
+  it('skips with no native call while the models are missing, then translates with source en', async () => {
     useAppLanguageStore.setState({ appLanguage: 'fr' });
+    expect(await translateText('Hello', 'fr')).toBeNull();
+    expect(fake.translateCalls).toEqual([]);
+    expect(await getModels(['fr'])).toBe(true);
     const out = await translateText('Hello', 'fr');
     expect(out).toBe('fr:Hello');
     expect(fake.downloads).toEqual(['fr']);
@@ -217,5 +225,48 @@ describe('getModel', () => {
     await refreshModels();
     expect(await getModel('de')).toBe(true);
     expect(fake.downloads).toEqual([]);
+  });
+});
+
+describe('the download queue', () => {
+  it('moves a model the reader is waiting on ahead of Download all', async () => {
+    getAllModels();
+    await settle(() => fake.downloads.length >= 1);
+    void getModel('zh', { urgent: true });
+    await settle(() => fake.downloads.length >= 2);
+    expect(fake.downloads[1]).toBe('zh');
+    expect(fake.maxLive).toBe(1);
+  });
+
+  it('moves one already queued by Download all to the front', async () => {
+    getAllModels();
+    await settle(() => fake.downloads.length >= 1);
+    const asked = getModel('nl', { urgent: true });
+    await settle(() => fake.downloads.length >= 2);
+    expect(fake.downloads[1]).toBe('nl');
+    expect(await asked).toBe(true);
+    expect(fake.downloads.filter((c) => c === 'nl')).toHaveLength(1);
+  });
+
+  it('gives up on a download that never settles, marks it missing and releases the queue', async () => {
+    __setDownloadCeilingForTests(20);
+    fake.hang = new Set(['de']);
+    const stuck = getModel('de');
+    const next = getModel('fr');
+    expect(await stuck).toBe(false);
+    expect(useLanguageModels.getState().states.de).toBe('missing');
+    expect(await next).toBe(true);
+  });
+});
+
+describe('the read pill on iOS', () => {
+  it('follows the ML Kit languages, not Apple\'s per-language table', () => {
+    expect(getArticleTranslationSupport('el', 'nl', 17).status).toBe('translatable'); // ML Kit has Greek, whatever the iOS version
+    expect(getArticleTranslationSupport('tlh', 'nl').status).toBe('not-translatable');
+  });
+
+  it('keeps Apple\'s table for Traditional Chinese', () => {
+    useAppLanguageStore.setState({ appLanguage: 'zh-Hant' });
+    expect(getArticleTranslationSupport('el', 'zh-Hant', 14)).toMatchObject({ status: 'not-translatable' });
   });
 });

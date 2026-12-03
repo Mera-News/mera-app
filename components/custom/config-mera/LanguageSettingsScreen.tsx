@@ -2,6 +2,7 @@ import { Box } from '@/components/ui/box';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { offeredLanguages } from '@/components/custom/auth/language-options';
 import LanguageNameList, { LanguageBanner } from '@/components/custom/auth/LanguageNameList';
+import { downloadsSilently } from '@/lib/translation/language-models';
 import { useLanguageDownloadNotice } from '@/components/custom/auth/use-language-download-notice';
 import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
@@ -151,7 +152,7 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                 <View style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 16, minHeight: 64, alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                     {busy ? (
                         <>
-                            {Platform.OS === 'android' ? (
+                            {pendingCode && downloadsSilently(pendingCode) ? (
                                 <View
                                     accessible
                                     accessibilityRole="progressbar"

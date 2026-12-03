@@ -3388,7 +3388,8 @@
       "getting": "กำลังดาวน์โหลด…",
       "get": "ดาวน์โหลด",
       "downloadAll": "ดาวน์โหลดทุกภาษา · {{size}}",
-      "delete": "ลบ{{language}}"
+      "delete": "ลบ{{language}}",
+      "getA11y": "ดาวน์โหลด{{language}}"
     }
   }
 }

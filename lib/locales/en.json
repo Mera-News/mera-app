@@ -3414,7 +3414,8 @@
       "getting": "Getting…",
       "get": "Get",
       "downloadAll": "Download all languages · {{size}}",
-      "delete": "Delete {{language}}"
+      "delete": "Delete {{language}}",
+      "getA11y": "Get {{language}}"
     }
   }
 }

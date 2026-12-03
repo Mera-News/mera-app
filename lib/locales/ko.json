@@ -3387,7 +3387,8 @@
       "getting": "받는 중…",
       "get": "받기",
       "downloadAll": "모든 언어 다운로드 · {{size}}",
-      "delete": "{{language}} 삭제"
+      "delete": "{{language}} 삭제",
+      "getA11y": "{{language}} 받기"
     }
   }
 }

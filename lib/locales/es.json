@@ -3421,7 +3421,8 @@
       "getting": "Descargando…",
       "get": "Descargar",
       "downloadAll": "Descargar todos los idiomas · {{size}}",
-      "delete": "Eliminar {{language}}"
+      "delete": "Eliminar {{language}}",
+      "getA11y": "Descargar {{language}}"
     }
   }
 }

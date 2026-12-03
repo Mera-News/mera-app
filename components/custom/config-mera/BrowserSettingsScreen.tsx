@@ -11,7 +11,7 @@ import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
-import { usesMlKit } from '@/lib/translation/language-models';
+import { mlkitAvailable, usesMlKit } from '@/lib/translation/language-models';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { MaterialIcons } from '@expo/vector-icons';
 import { capabilities } from 'mera-news-browser';
@@ -35,8 +35,9 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const endClearance = useListEndClearance();
   const cookieMode = useBrowserSettingsStore((s) => s.cookieMode);
   const setCookieMode = useBrowserSettingsStore((s) => s.setCookieMode);
-  // zh-TW on iOS stays on Apple's Translation, which manages its own languages.
-  const pageLanguages = usesMlKit(useAppLanguageStore((s) => s.appLanguage));
+  // zh-TW on iOS stays on Apple's Translation, which manages its own languages; a build without ML Kit has none to list.
+  const appLanguage = useAppLanguageStore((s) => s.appLanguage);
+  const pageLanguages = usesMlKit(appLanguage) && mlkitAvailable();
 
   const onDeleteAll = async () => {
     const ok = await showDialog({

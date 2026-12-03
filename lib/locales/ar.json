@@ -3696,7 +3696,8 @@
       "getting": "جارٍ التنزيل…",
       "get": "تنزيل",
       "downloadAll": "تنزيل كل اللغات · {{size}}",
-      "delete": "حذف {{language}}"
+      "delete": "حذف {{language}}",
+      "getA11y": "تنزيل {{language}}"
     }
   }
 }

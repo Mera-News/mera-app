@@ -1,6 +1,6 @@
 import { onPrepareTranslation, onTranslateTask } from 'expo-translate-text';
 import { mlkitTranslate } from '@/lib/lang-packs';
-import { getModels, mlkitCodeOf, modelsOnPhone, usesMlKit } from '@/lib/translation/language-models';
+import { getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import * as Device from 'expo-device';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
@@ -139,14 +139,13 @@ export function resolveUiLocale(code: string | null | undefined): string | null 
  * unless the reader is on Apple's path (Traditional Chinese) or this build has no ML Kit.
  * Android keeps expo-translate-text, which runs the same ML Kit models and downloads them itself.
  */
-function mlkitFeed(targetLangCode: string): boolean {
+export function mlkitFeed(targetLangCode: string): boolean {
     return Platform.OS === 'ios' && usesMlKit(targetLangCode) && mlkitCodeOf(targetLangCode) !== null;
 }
 
 /**
- * shortcut: a missing model downloads inside the call, so it counts against the call's timeout and a
- * slow download holds the one slot until the ceiling; the download itself carries on and the next
- * ask finds it. Give the download its own lane if the feed waits on it in practice.
+ * The feed never reaches this with a model missing (isNativeCallGated skips it and the launch
+ * download fetches the pair). Only the language-switch probe can: it downloads inside its own 90s call.
  */
 async function mlkitFeedCall(input: NativeInput, targetLangCode: string): Promise<{ translatedTexts?: unknown }> {
     const tgt = mlkitCodeOf(targetLangCode) as string;
@@ -270,6 +269,13 @@ export function getArticleTranslationSupport(
 
     if (Platform.OS !== 'ios') {
         return { status: 'not-translatable', reason: 'no-translator' };
+    }
+
+    // ML Kit translates the page (the in-app browser), so Apple's per-language iOS table does not apply.
+    if (usesMlKit(appLanguage) && mlkitAvailable()) {
+        return mlkitCodeOf(canonical) && mlkitCodeOf(appLanguage)
+            ? { status: 'translatable' }
+            : { status: 'not-translatable', reason: 'unsupported-language' };
     }
 
     const required = IOS_TRANSLATION_MIN_VERSION[canonical]
@@ -620,6 +626,10 @@ function notifyAvailabilityChanged(): void {
     availabilityListeners.forEach((listener) => listener());
 }
 
+// The gate for an ML Kit language reads the models on the phone: a model landing lifts it, and the
+// nodes that were skipped ask again.
+useLanguageModels.subscribe(() => notifyAvailabilityChanged());
+
 function recordTranslationSuccess(targetLangCode: string): void {
     const newlyVerified = !verifiedLanguages.has(targetLangCode);
     verifiedLanguages.add(targetLangCode);
@@ -907,7 +917,8 @@ function isNativeCallGated(targetLangCode: string): boolean {
     if (Platform.OS !== 'ios') return false;
     if (targetLangCode === 'en') return false;
     // ML Kit shows no sheet, so there is nothing to verify before asking.
-    if (mlkitFeed(targetLangCode)) return false;
+    // A missing model is a download, not a call: skip (no block, no glyph) until it lands; the models store notifies.
+    if (mlkitFeed(targetLangCode)) return !modelsOnPhone(['en', mlkitCodeOf(targetLangCode) as string]);
     return !verifiedLanguages.has(targetLangCode);
 }
 

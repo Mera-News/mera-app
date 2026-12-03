@@ -7,7 +7,7 @@ import { Text } from '@/components/ui/text';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
-import { getNativeLanguageName } from '@/lib/translation-service';
+import { SUPPORTED_LANGUAGES, getNativeLanguageName } from '@/lib/translation-service';
 import {
   allModelCodes,
   deleteModel,
@@ -20,10 +20,21 @@ import {
   type ModelState,
 } from '@/lib/translation/language-models';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+/** The language's name in its own script: the app's own endonym, else the platform's. */
+function endonym(code: string): string {
+  const own = SUPPORTED_LANGUAGES.find((l) => l.code === code || l.code.split('-')[0] === code);
+  if (own) return own.native;
+  try {
+    return new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? getNativeLanguageName(code) ?? code;
+  } catch {
+    return getNativeLanguageName(code) ?? code;
+  }
+}
 
 /** Settings > Browser > Page languages: the ML Kit models on this phone, one row each. */
 const PageLanguagesScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -40,10 +51,11 @@ const PageLanguagesScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 
   const required = useMemo(() => new Set(requiredModels(appLanguage)), [appLanguage]);
   const stateOf = (code: string): ModelState => states[code] ?? 'missing';
-  // On-phone first; the sort is stable, so the rest keeps the module's order.
-  const codes = [...allModelCodes()].sort((a, b) => Number(stateOf(b) === 'onPhone') - Number(stateOf(a) === 'onPhone'));
+  // On-phone first, ordered once at mount: rows must not jump while Download all lands. The sort is
+  // stable, so the rest keeps the module's order.
+  const [codes] = useState(() => [...allModelCodes()].sort((a, b) => Number(stateOf(b) === 'onPhone') - Number(stateOf(a) === 'onPhone')));
   const anyMissing = codes.some((c) => stateOf(c) === 'missing');
-  const nameOf = (code: string) => getNativeLanguageName(code) ?? code;
+  const nameOf = endonym;
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.base }}>
@@ -87,9 +99,9 @@ const PageLanguagesScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 ) : (
                   <Pressable
                     testID={`page-language-get-${code}`}
-                    onPress={() => void getModel(code)}
+                    onPress={() => void getModel(code, { urgent: true })}
                     accessibilityRole="button"
-                    accessibilityLabel={`${t('browser.languages.get')} ${nameOf(code)}`}
+                    accessibilityLabel={t('browser.languages.getA11y', { language: nameOf(code) })}
                     style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: 6, paddingLeft: 8 }}
                   >
                     <Text style={{ color: colors.ink, fontSize: 14 }}>{t('browser.languages.get')}</Text>

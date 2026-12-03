@@ -3387,7 +3387,8 @@
       "getting": "正在获取…",
       "get": "获取",
       "downloadAll": "下载全部语言 · {{size}}",
-      "delete": "删除{{language}}"
+      "delete": "删除{{language}}",
+      "getA11y": "获取{{language}}"
     }
   }
 }

@@ -3389,7 +3389,8 @@
       "getting": "Đang tải…",
       "get": "Tải về",
       "downloadAll": "Tải tất cả ngôn ngữ · {{size}}",
-      "delete": "Xóa {{language}}"
+      "delete": "Xóa {{language}}",
+      "getA11y": "Tải {{language}} về"
     }
   }
 }

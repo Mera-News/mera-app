@@ -16,7 +16,7 @@ import { useToast } from '@/components/ui/toast';
 import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
-import { getModel, mlkitCodeOf, usesMlKit } from '@/lib/translation/language-models';
+import { downloadsSilently, getModel, mlkitCodeOf, usesMlKit } from '@/lib/translation/language-models';
 import { useColors } from '@/lib/theme/tokens';
 import {
     getNativeLanguageName,
@@ -77,12 +77,12 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
         (r: LanguageSwitchResult) => {
             // Closing Apple's sheet is the reader's choice: back to the list, no message.
             if (r.outcome === 'cancelled') return setPicked(null);
-            // Android's pack is an ML Kit download the app starts itself: a failed or slow one is retryable.
-            if (android && (r.outcome === 'failed' || r.outcome === 'timeout')) return setFailedCode(r.code);
+            // An ML Kit pack is a download the app starts itself: a failed or slow one is retryable.
+            if (downloadsSilently(r.code) && (r.outcome === 'failed' || r.outcome === 'timeout')) return setFailedCode(r.code);
             setPicked(null);
             showMissing(r.code);
         },
-        [android, showMissing],
+        [showMissing],
     );
     const { requestSwitch, busy } = useLanguageSwitch({ preview: false, onResult });
 
@@ -111,7 +111,7 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
             setPicked(code);
             // No Apple sheet on the ML Kit path: the model downloads in the background while the page turns.
             const model = usesMlKit(code) ? mlkitCodeOf(code) : null;
-            if (model) void getModel(model).catch(() => undefined);
+            if (model) void getModel(model, { urgent: true }).catch(() => undefined);
             if (code !== appLanguage) requestSwitch(code);
         },
         [waiting, appLanguage, requestSwitch],
@@ -170,7 +170,7 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
                     ) : (
                         <PhoneUnsupported testID="auth-begin-unsupported" />
                     )
-                ) : android && picked !== null ? (
+                ) : picked !== null && downloadsSilently(picked) ? (
                     <View
                         accessible
                         accessibilityRole="progressbar"

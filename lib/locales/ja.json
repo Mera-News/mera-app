@@ -3387,7 +3387,8 @@
       "getting": "準備中…",
       "get": "追加",
       "downloadAll": "すべての言語をダウンロード · {{size}}",
-      "delete": "{{language}}を削除"
+      "delete": "{{language}}を削除",
+      "getA11y": "{{language}}を追加"
     }
   }
 }
