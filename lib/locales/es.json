@@ -3371,8 +3371,6 @@
       "reload": "Recargar"
     },
     "menu": {
-      "showOriginal": "Mostrar original",
-      "showTranslation": "Mostrar traducción",
       "reload": "Recargar",
       "openInBrowser": "Abrir en el navegador",
       "share": "Compartir",

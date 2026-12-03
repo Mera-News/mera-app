@@ -24,7 +24,7 @@ const sameUrl = (a: string, b: string | undefined) => {
 };
 
 // ML Kit only knows bare tags ('zh', not 'zh-Hans'); iOS keeps the script to tell the Chinese scripts apart.
-const nativeCode = (code: string) => (Platform.OS === 'android' ? primarySubtag(canonicalizeLanguageCode(code) ?? code) : code);
+export const nativeCode = (code: string) => (Platform.OS === 'android' ? primarySubtag(canonicalizeLanguageCode(code) ?? code) : code);
 
 export function createPageTranslator(o: {
   target: string;

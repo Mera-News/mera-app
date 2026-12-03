@@ -5,12 +5,13 @@
 import { useStarredPublicationsStore } from '@/components/custom/cards/starred-publications';
 import { normPublicationName } from '@/lib/algorithms/geo-language-priority';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
+import { pageLanguageOptions, type LanguageOption } from '@/lib/browser/language-options';
 import { chooseContainer, clearResume, loadSiteModes, saveResume, saveSiteMode, settleOnClose } from '@/lib/browser/browser-state';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
 import { createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
-import { bumpPageEpoch, preparePageLanguage } from '@/lib/translation-service';
+import { bumpPageEpoch, canTranslateIntoLanguage, deviceCanTranslate, getNativeLanguageName, preparePageLanguage } from '@/lib/translation-service';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { appendReferrer } from '@/lib/web-browser-utils';
@@ -32,13 +33,23 @@ export interface BrowserParams {
 }
 
 export type StatusAction = 'reload' | 'get';
+export type Panel = 'menu' | 'lang' | null;
+export type MenuLevel = 'main' | 'cookies' | 'delete';
 export interface Status { text: string; action?: StatusAction; label?: string }
 
 const STATUS_MS = 3000;
-const MENU_FALLBACK_MS = 1200;
 
 // Mera's own tracking tags come off before a share adds the share medium.
 const stripReferrer = (url: string) => url.replace(/([?&])utm_(source|medium)=[^&#]*&?/gi, '$1').replace(/[?&](?=#|$)/, '');
+
+const pageKey = (url: string) => {
+  try {
+    const u = new URL(url);
+    return u.origin + u.pathname;
+  } catch {
+    return url;
+  }
+};
 
 const hostOf = (url: string) => {
   try {
@@ -63,19 +74,26 @@ export function useBrowserScreen(p: BrowserParams) {
   const missingPack = useRef<{ source: string; target: string } | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [statusVisible, setStatusVisible] = useState(false);
-  const [translated, setTranslated] = useState(false);
-  const [showingTranslation, setShowingTranslation] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [menuLevel, setMenuLevel] = useState<'main' | 'cookies'>('main');
+  const [panel, setPanel] = useState<Panel>(null);
+  const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
+  // The reader's pick lasts until this browser closes: nothing is stored per site or kept after.
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [translationOn, setTranslationOn] = useState(true);
+  const [pageSource, setPageSource] = useState<string | null>(null);
+  const [tstate, setTstate] = useState<{ state: string; target: string } | null>(null);
+  const [getting, setGetting] = useState<string | null>(null);
+  const [options, setOptions] = useState<LanguageOption[]>([]);
+  const offUrl = useRef<string | null>(null);
+  const target = chosen ?? appLanguage;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wipeOnClose = useRef(false);
   const away = useRef(false);
   const awaySubscribe = useRef(false);
   const statusKind = useRef<'translating' | 'keep' | null>(null);
-  const latest = useRef({ nav, setup });
+  const latest = useRef({ nav, setup, panel: null as Panel });
   useEffect(() => {
-    latest.current = { nav, setup };
-  }, [nav, setup]);
+    latest.current = { nav, setup, panel };
+  }, [nav, setup, panel]);
 
   const say = useCallback((s: Status, sticky = false, kind: 'translating' | 'keep' | null = null) => {
     if (timer.current) clearTimeout(timer.current);
@@ -130,11 +148,11 @@ export function useBrowserScreen(p: BrowserParams) {
   const translation = useMemo(
     () =>
       p.translate === '1' && setup
-        ? createPageTranslator({ target: appLanguage, enabled: true, articleUrl: p.url, sourceHint: p.sourceLanguage, onNote })
+        ? createPageTranslator({ target, enabled: translationOn, articleUrl: p.url, sourceHint: p.sourceLanguage, onNote })
         : undefined,
-    // Built once per open: the view remounts when this changes.
+    // A new target or on/off is read live by the view; a new container, level or key remounts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setup?.container, setup?.consent, viewKey],
+    [setup?.container, setup?.consent, viewKey, target, translationOn],
   );
 
   // A sign-in or purchase left the app: when the reader returns, offer a reload.
@@ -153,7 +171,8 @@ export function useBrowserScreen(p: BrowserParams) {
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (latest.current.nav.canGoBack) view.current?.goBack();
+      if (latest.current.panel) setPanel(null);
+      else if (latest.current.nav.canGoBack) view.current?.goBack();
       else router.back();
       return true;
     });
@@ -224,25 +243,61 @@ export function useBrowserScreen(p: BrowserParams) {
     setViewKey((k) => k + 1);
   }, [say, t]);
 
-  const afterMenu = useRef<(() => void) | null>(null);
-  const runAfterMenu = useCallback(() => {
-    const f = afterMenu.current;
-    afterMenu.current = null;
-    f?.();
-  }, []);
-  /** Run once the sheet has fully gone: iOS drops a share or browser presented over a leaving Modal. */
-  const closeThen = useCallback(
-    (f: () => void) => {
-      afterMenu.current = f;
-      setMenuOpen(false);
-      setTimeout(runAfterMenu, MENU_FALLBACK_MS);
-    },
-    [runAfterMenu],
-  );
-  const openMenu = useCallback(() => {
+  const closePanel = useCallback(() => setPanel(null), []);
+  /** The same button closes its own panel; the other button swaps to its panel. */
+  const togglePanel = useCallback((which: Exclude<Panel, null>) => {
     setMenuLevel('main');
-    setMenuOpen(true);
+    setPanel((cur) => (cur === which ? null : which));
   }, []);
+  const closeThen = useCallback((f: () => void) => {
+    setPanel(null);
+    f();
+  }, []);
+
+  // The panel's rows: only what this phone can translate this page into, read each time it opens.
+  useEffect(() => {
+    if (panel !== 'lang' || !pageSource) return;
+    let alive = true;
+    pageLanguageOptions(pageSource, appLanguage).then((o) => alive && setOptions(o), () => alive && setOptions([]));
+    return () => {
+      alive = false;
+    };
+  }, [panel, pageSource, appLanguage]);
+
+  const native = useCallback((code: string) => getNativeLanguageName(code) ?? code, []);
+
+  const pickLanguage = useCallback(
+    async (code: string | 'original') => {
+      setPanel(null);
+      if (getting) return;
+      if (code === 'original') {
+        offUrl.current = latest.current.nav.url;
+        setTranslationOn(false);
+        return;
+      }
+      const opt = options.find((o) => o.code === code);
+      const switchTo = () => {
+        offUrl.current = null;
+        setChosen(code);
+        setTranslationOn(true);
+      };
+      if (opt?.installed || !pageSource) return switchTo();
+      // Not on the phone: this tap is the only path to Apple's download sheet.
+      setGetting(code);
+      say({ text: t('browser.lang.getting', { language: native(code) }) }, true, 'keep');
+      let ok = false;
+      try {
+        ok = await preparePageLanguage(pageSource, code);
+      } catch {}
+      setGetting(null);
+      if (ok) {
+        statusKind.current = null;
+        setStatusVisible(false);
+        switchTo();
+      } else say({ text: t('browser.lang.getFailed', { language: native(code) }) });
+    },
+    [getting, options, pageSource, say, t, native],
+  );
 
   const setSiteCookieMode = useCallback(
     async (mode: CookieMode | null) => {
@@ -251,7 +306,7 @@ export function useBrowserScreen(p: BrowserParams) {
       // The view remounts for the new level: restart it on the page the reader is on.
       setStartUrl(latest.current.nav.url);
       setSetup((s) => (s ? { ...s, consent: mode ?? def, override: mode } : s));
-      setMenuOpen(false);
+      setPanel(null);
     },
     [siteKey],
   );
@@ -264,6 +319,20 @@ export function useBrowserScreen(p: BrowserParams) {
       ? t(subscribed ? 'browser.menu.keptSubscribed' : 'browser.menu.keptPreferred', { publication: p.publicationName })
       : t('browser.menu.cleared');
 
+  // The chip: only once the page's language is known, and never on a phone that cannot translate.
+  const translatedTo = tstate && (tstate.state === 'done' || tstate.state === 'translating') ? tstate.target : null;
+  const canTranslate = deviceCanTranslate() && canTranslateIntoLanguage(appLanguage);
+  const chip =
+    !translation || !canTranslate || !(pageSource || getting || translatedTo)
+      ? null
+      : {
+          mode: (getting ? 'getting' : translatedTo ? (tstate?.state === 'translating' ? 'translating' : 'translated') : 'original') as 'getting' | 'translating' | 'translated' | 'original',
+          name: native(getting ?? translatedTo ?? pageSource ?? ''),
+          current: translatedTo,
+          source: pageSource,
+          pageName: native(pageSource ?? ''),
+        };
+
   return {
     setup,
     startUrl,
@@ -274,27 +343,36 @@ export function useBrowserScreen(p: BrowserParams) {
     secure: nav.url.startsWith('https:'),
     status,
     statusVisible,
-    translated,
-    showingTranslation,
-    menuOpen,
+    panel,
     menuLevel,
     setMenuLevel,
     storageLine,
     close,
-    openMenu,
-    closeMenu: () => setMenuOpen(false),
-    runAfterMenu,
+    togglePanel,
+    closePanel,
     closeThen,
+    options,
+    pickLanguage,
+    getting,
+    chip,
     setSiteCookieMode,
     cookieOverride: setup?.override ?? null,
-    onNavigation: (e: { url: string; canGoBack: boolean; canGoForward: boolean }) => setNav({ url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward }),
-    onTranslationState: (e: { state: string }) => {
+    onNavigation: (e: { url: string; canGoBack: boolean; canGoForward: boolean }) => {
+      if (pageKey(latest.current.nav.url) !== pageKey(e.url)) setPageSource(null);
+      setNav({ url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward });
+      // Original holds for the page it was picked on; the next page translates again.
+      if (offUrl.current && pageKey(offUrl.current) !== pageKey(e.url)) {
+        offUrl.current = null;
+        setTranslationOn(true);
+      }
+    },
+    onTranslationState: (e: { state: string; source?: string; target?: string }) => {
+      if (e.source) setPageSource(e.source);
+      setTstate({ state: e.state, target: e.target ?? target });
       // A later batch never replaces a sticky line (resume) or a newer one.
       if (e.state === 'translating') {
-        if (statusKind.current !== 'keep') say({ text: t('browser.state.translating', { language: language(appLanguage) }) }, true, 'translating');
+        if (statusKind.current !== 'keep') say({ text: t('browser.state.translating', { language: language(e.target ?? target) }) }, true, 'translating');
       } else if (e.state === 'done') {
-        setTranslated(true);
-        setShowingTranslation(true);
         hideTranslating();
       } else if (e.state === 'error') {
         if (statusKind.current !== 'keep') say({ text: t('browser.state.cannotTranslate') });
@@ -312,10 +390,6 @@ export function useBrowserScreen(p: BrowserParams) {
       view.current?.reload();
       statusKind.current = null;
       setStatusVisible(false);
-    },
-    toggleTranslation: () => {
-      view.current?.setTranslationEnabled(!showingTranslation);
-      setShowingTranslation(!showingTranslation);
     },
     reload: () => view.current?.reload(),
     openExternal: () => void Linking.openURL(nav.url),

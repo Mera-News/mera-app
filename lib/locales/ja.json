@@ -3337,8 +3337,6 @@
       "reload": "再読み込み"
     },
     "menu": {
-      "showOriginal": "原文を表示",
-      "showTranslation": "翻訳を表示",
       "reload": "再読み込み",
       "openInBrowser": "ブラウザで開く",
       "share": "共有",

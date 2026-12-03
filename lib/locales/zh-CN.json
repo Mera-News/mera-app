@@ -3337,8 +3337,6 @@
       "reload": "重新加载"
     },
     "menu": {
-      "showOriginal": "显示原文",
-      "showTranslation": "显示译文",
       "reload": "重新加载",
       "openInBrowser": "在浏览器中打开",
       "share": "分享",

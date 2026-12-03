@@ -3363,8 +3363,6 @@
       "reload": "Herladen"
     },
     "menu": {
-      "showOriginal": "Origineel tonen",
-      "showTranslation": "Vertaling tonen",
       "reload": "Herladen",
       "openInBrowser": "Openen in browser",
       "share": "Delen",

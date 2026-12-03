@@ -1,4 +1,7 @@
+import BrowserLanguagePanel from '@/components/custom/browser/BrowserLanguagePanel';
 import BrowserMenu from '@/components/custom/browser/BrowserMenu';
+import { BrowserPanel } from '@/components/custom/browser/BrowserPanel';
+import LanguageChip from '@/components/custom/browser/LanguageChip';
 import { useBrowserScreen, type BrowserParams } from '@/components/custom/browser/useBrowserScreen';
 import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
@@ -48,9 +51,10 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
             {b.host}
           </Text>
         </View>
+        {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} expanded={b.panel === 'lang'} onPress={() => b.togglePanel('lang')} /> : null}
         <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={() => b.view.current?.goBack()} disabled={!b.nav.canGoBack} />
         <IconButton testID="browser-forward" label={t('browser.forward')} icon="chevron-right" onPress={() => b.view.current?.goForward()} disabled={!b.nav.canGoForward} />
-        <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.openMenu} />
+        <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={() => b.togglePanel('menu')} />
       </View>
       <Appear show={b.statusVisible} rise={0}>
         {b.status ? (
@@ -90,24 +94,26 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           />
         ) : null}
       </View>
-      <BrowserMenu
-        open={b.menuOpen}
-        level={b.menuLevel}
-        onLevel={b.setMenuLevel}
-        onClose={b.closeMenu}
-        onClosed={b.runAfterMenu}
-        closeThen={b.closeThen}
-        translated={b.translated}
-        showingTranslation={b.showingTranslation}
-        onToggleTranslation={b.toggleTranslation}
-        onReload={b.reload}
-        onOpenExternal={b.openExternal}
-        onShare={b.share}
-        onDeleteSiteData={b.deleteSiteData}
-        cookieOverride={b.cookieOverride}
-        onCookieMode={b.setSiteCookieMode}
-        storageLine={b.storageLine}
-      />
+      <BrowserPanel open={b.panel === 'menu'} top={insets.top + FRAME} onClose={b.closePanel} closeLabel={t('browser.close')} testID="browser-menu">
+        <BrowserMenu
+          level={b.menuLevel}
+          onLevel={b.setMenuLevel}
+          closeThen={b.closeThen}
+          host={b.host}
+          onReload={b.reload}
+          onOpenExternal={b.openExternal}
+          onShare={b.share}
+          onDeleteSiteData={b.deleteSiteData}
+          cookieOverride={b.cookieOverride}
+          onCookieMode={b.setSiteCookieMode}
+          storageLine={b.storageLine}
+        />
+      </BrowserPanel>
+      {b.chip ? (
+        <BrowserPanel open={b.panel === 'lang'} top={insets.top + FRAME} onClose={b.closePanel} closeLabel={t('browser.close')} testID="browser-lang-panel">
+          <BrowserLanguagePanel pageName={b.chip.pageName} current={b.chip.current} options={b.options} onPick={(c) => void b.pickLanguage(c)} />
+        </BrowserPanel>
+      ) : null}
     </View>
   );
 };

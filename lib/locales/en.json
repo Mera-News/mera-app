@@ -3364,8 +3364,6 @@
       "reload": "Reload"
     },
     "menu": {
-      "showOriginal": "Show original",
-      "showTranslation": "Show translation",
       "reload": "Reload",
       "openInBrowser": "Open in browser",
       "share": "Share",

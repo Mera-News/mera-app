@@ -3338,8 +3338,6 @@
       "reload": "โหลดซ้ำ"
     },
     "menu": {
-      "showOriginal": "แสดงต้นฉบับ",
-      "showTranslation": "แสดงคำแปล",
       "reload": "โหลดซ้ำ",
       "openInBrowser": "เปิดในเบราว์เซอร์",
       "share": "แชร์",
