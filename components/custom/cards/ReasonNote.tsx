@@ -193,6 +193,9 @@ const FactsNote: React.FC<{
     const { t } = useTranslation();
     const note = useNotePanel(state === 'writing', relevance);
     const line = factsLine(useMatchedFacts(topicIds).map((f) => primaryStatement(f.statement)));
+    // A suggestion scored "irrelevant" (below Mera's bar) was never owed a note,
+    // so the failed caption would be false. Show the chip and facts alone.
+    const suppressFailedCaption = state === 'failed' && bandOf(relevance) === 'SUB_GATE';
     return (
         <NoteWithRule ruleColor={note.ruleColor} testID={testID}>
         <Box testID={testID} className="px-3 pb-3" style={{ ...note.boxStyle, paddingTop: 12 - BADGE_ROW_PADDING }}>
@@ -203,20 +206,22 @@ const FactsNote: React.FC<{
                 testID={testID ? `${testID}-badge-row` : undefined}
             >
                 <RelevanceChip relevance={relevance} />
-                <Animated.View
-                    exiting={state === 'writing' ? FadeOutUp.duration(180) : undefined}
-                    style={{ flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 4 }}
-                    {...hideSlot}
-                >
-                    <MaterialIcons name={NOTE_STATE_GLYPH[state]} size={11} color={note.ai} {...DECORATIVE_ICON_A11Y} />
-                    <Text
-                        size="2xs"
-                        style={{ color: note.ai, textAlign: 'right', flexShrink: 1 }}
-                        testID={testID ? `${testID}-${state}` : undefined}
+                {!suppressFailedCaption ? (
+                    <Animated.View
+                        exiting={state === 'writing' ? FadeOutUp.duration(180) : undefined}
+                        style={{ flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 4 }}
+                        {...hideSlot}
                     >
-                        {t(`feed.noteState.${state}`)}
-                    </Text>
-                </Animated.View>
+                        <MaterialIcons name={NOTE_STATE_GLYPH[state]} size={11} color={note.ai} {...DECORATIVE_ICON_A11Y} />
+                        <Text
+                            size="2xs"
+                            style={{ color: note.ai, textAlign: 'right', flexShrink: 1 }}
+                            testID={testID ? `${testID}-${state}` : undefined}
+                        >
+                            {t(`feed.noteState.${state}`)}
+                        </Text>
+                    </Animated.View>
+                ) : null}
             </HStack>
             {line ? (
                 <Text size={NOTE_TOKEN} bold style={{ color: note.ink, marginTop: 4 }} testID={testID ? `${testID}-facts` : undefined}>
