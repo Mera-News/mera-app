@@ -30,6 +30,9 @@ const nativeBrowserAvailable = (): boolean => {
   }
 };
 
+/** True when pages open in the in-app browser, whose close tells us when the reader came back. */
+export const usesInAppBrowser = (): boolean => IN_APP_BROWSER_ENABLED && nativeBrowserAvailable();
+
 export interface OpenSiteOptions {
   url: string;
   /** Raw publication name; decides whether the site's data is kept. */
@@ -47,7 +50,7 @@ export async function openPublisherSite(o: OpenSiteOptions): Promise<void> {
   // Defence in depth: the server already refuses insecure articles, so a plaintext URL here is a stale row.
   if (!isSecureUrl(o.url)) throw new Error('Refusing to open a non-https URL');
   const url = o.noReferrer ? o.url : appendReferrer(o.url, o.medium);
-  if (!IN_APP_BROWSER_ENABLED || !nativeBrowserAvailable()) {
+  if (!usesInAppBrowser()) {
     await openInAppBrowser(url);
     return;
   }
