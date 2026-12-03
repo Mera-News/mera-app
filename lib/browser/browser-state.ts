@@ -45,19 +45,10 @@ export async function saveSiteMode(siteKey: string, mode: CookieMode | null): Pr
   await settings().setSetting(BROWSER_COOKIE_SITE_MODES_KEY, serializeCookieSiteModes(all));
 }
 
-/** The client's record plus the open's purpose, which the client's parser drops: read here from the raw row. */
-export type ResumeRecord = BrowserResume & { purpose?: 'subscribe' };
-export async function loadResume(): Promise<ResumeRecord | null> {
-  const raw = await settings().getSetting(BROWSER_RESUME_KEY);
-  const r = parseResume(raw);
-  if (!r) return null;
-  let purpose: unknown;
-  try {
-    purpose = JSON.parse(raw as string).purpose;
-  } catch {}
-  return purpose === 'subscribe' ? { ...r, purpose } : r;
+export async function loadResume(): Promise<BrowserResume | null> {
+  return parseResume(await settings().getSetting(BROWSER_RESUME_KEY));
 }
-export const saveResume = (r: ResumeRecord) => settings().setSetting(BROWSER_RESUME_KEY, serializeResume(r));
+export const saveResume = (r: BrowserResume) => settings().setSetting(BROWSER_RESUME_KEY, serializeResume(r));
 export const clearResume = () => settings().setSetting(BROWSER_RESUME_KEY, '');
 
 interface SiteArgs {

@@ -195,7 +195,7 @@ export function useBrowserScreen(p: BrowserParams) {
       }
       if (e.reason === 'scheme') {
         // The record and the restart hold come first: the OS may kill the app once we leave.
-        await saveResume({ url: latest.current.nav.url, siteKey, publicationName: p.publicationName ?? null, at: Date.now(), ...(p.purpose === 'subscribe' ? { purpose: 'subscribe' as const } : {}) }).catch(() => {});
+        await saveResume({ url: latest.current.nav.url, siteKey, publicationName: p.publicationName ?? null, at: Date.now(), purpose: p.purpose === 'subscribe' ? 'subscribe' : 'read' }).catch(() => {});
         holdRestartAcrossPurchase('browser-handoff');
         away.current = true;
         awaySubscribe.current = p.purpose === 'subscribe';
