@@ -23,7 +23,7 @@ import { useAppPreferences } from './useAppPreferences';
 import { PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 
 /** Settings sub-screens pushed inside the You stack, so the tab bar stays. */
-type YouSettingsScreen = 'display' | 'feed-algorithm' | 'notifications' | 'mera-protocol' | 'app-lock' | 'data';
+type YouSettingsScreen = 'display' | 'browser' | 'feed-algorithm' | 'notifications' | 'mera-protocol' | 'app-lock' | 'data';
 const youScreen = (screen: YouSettingsScreen) => `/logged-in/app_container/you/${screen}` as Href;
 
 /** The account row: how this account signs in, with the Support ID and its
@@ -123,6 +123,13 @@ const AppPreferencesTab: React.FC = () => {
                     title={t('display.screenTitle')}
                     value={t(TEXT_SIZE_LABEL_KEYS[textStep])}
                     onPress={() => routerHook.push(youScreen('display'))}
+                />
+                <Row
+                    testID="settings-row-browser"
+                    leadingIcon="language"
+                    title={t('browser.settings.title')}
+                    subtitle={t('browser.settings.rowSubtitle')}
+                    onPress={() => routerHook.push(youScreen('browser'))}
                 />
                 <Row
                     testID="settings-row-feed-algorithm"

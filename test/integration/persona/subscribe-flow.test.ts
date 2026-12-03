@@ -56,7 +56,7 @@ describe('buildSubscriptionUrl', () => {
 
 describe('openSubscribePage', () => {
     it('opens an https URL with the referrer attached', async () => {
-        await expect(openSubscribePage('https://example.com/sub')).resolves.toBe(true);
+        await expect(openSubscribePage('https://example.com/sub')).resolves.toEqual({ closed: null });
         expect(openBrowser).toHaveBeenCalledTimes(1);
         const opened = openBrowser.mock.calls[0][0] as string;
         expect(opened).toContain('utm_medium=subscription');

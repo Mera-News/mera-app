@@ -56,6 +56,7 @@ async function hydrateAppState(): Promise<void> {
     require('@/lib/stores/display-prefs-store').useDisplayPrefsStore.getState().hydrate(),
     require('@/lib/stores/text-scale-store').useTextScaleStore.getState().hydrate(),
     require('@/lib/stores/startup-tab-store').useStartupTabStore.getState().hydrate(),
+    require('@/lib/stores/browser-settings-store').useBrowserSettingsStore.getState().hydrate(),
     // The memoised page-order load, the same promise the startup gate awaits. Never rejects.
     require('@/lib/navigation/page-order').loadPageOrders(),
     // The Mera button's saved corner, so the button never paints in the default corner and jumps.
@@ -82,6 +83,7 @@ async function hydrateAppState(): Promise<void> {
 async function resetAppState(): Promise<void> {
   require('@/lib/stores/subscription-store').useSubscriptionStore.getState().reset();
   require('@/lib/stores/startup-tab-store').useStartupTabStore.getState().reset();
+  require('@/lib/stores/browser-settings-store').useBrowserSettingsStore.getState().reset();
   // Page orders: the rows went with the database, so the memory copy and the memoised load go too,
   // or the next account opens tabs in this one's order.
   require('@/lib/navigation/page-order').resetPageOrders();

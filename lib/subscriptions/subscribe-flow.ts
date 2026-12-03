@@ -55,7 +55,9 @@ export function buildSubscriptionUrl(uri: string): string {
 }
 
 /**
- * Opens the subscribe page, or returns false when the URI is unusable.
+ * Opens the subscribe page, or returns false when the URI is unusable. `closed`
+ * resolves when the in-app browser closes, and is null when the fallback
+ * browser opened (use `onReturnFromBackground` there).
  *
  * The `isSecureUrl` guard is HERE and not inside `openInAppBrowser`, which is
  * deliberately unguarded because the native force-update gate feeds it real
@@ -68,7 +70,10 @@ export function buildSubscriptionUrl(uri: string): string {
  * function returns the moment the page is up and the user has not left yet.
  * Releasing on the way out would be releasing before the trip it protects.
  */
-export async function openSubscribePage(uri: string): Promise<boolean> {
+export async function openSubscribePage(
+  uri: string,
+  publicationName?: string,
+): Promise<false | { closed: Promise<void> | null }> {
   if (!isSecureUrl(uri)) {
     logger.captureMessage('Refusing to open a non-https subscription_uri', {
       // Pinned: this message's identity is its text, and it is emitted from
@@ -80,14 +85,25 @@ export async function openSubscribePage(uri: string): Promise<boolean> {
   }
   const release = holdRestartAcrossPurchase('purchase');
   try {
-    await webBrowserUtils().openInAppBrowser(buildSubscriptionUrl(uri));
+    // Lazy, like web-browser-utils above: the browser module and the database stay out of light importers.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { openPublisherSite } = require('../browser/open-site');
+    const closed: Promise<void> = openPublisherSite({
+      url: uri,
+      publicationName,
+      medium: 'subscription',
+      purpose: 'subscribe',
+    });
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const inApp: boolean = require('mera-news-browser').isBrowserAvailable();
+    // Only the in-app browser tells us when it closed; the fallback has no such signal.
+    return { closed: inApp ? closed : null };
   } catch (err) {
     // Nothing opened, so there is no trip to protect and no reason to make the
     // next return wait out the ceiling. The one immediate release in this file.
     release();
     throw err;
   }
-  return true;
 }
 
 /**

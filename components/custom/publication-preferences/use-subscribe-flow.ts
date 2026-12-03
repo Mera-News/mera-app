@@ -33,21 +33,26 @@ export function useSubscribeFlow() {
    * there is no cross-platform close signal. See `subscribe-flow.ts` for why
    * it listens for `background` specifically and not `!== 'active'`.
    */
+  const askIfNotAnswered = useCallback(
+    async (pending: ChosenPublisher) => {
+      // Between opening the page and coming back, the user may have added
+      // this publisher another way, or declined it. Asking again would be
+      // asking a question already answered.
+      if (await hasAnsweredForPublisher(pending.publisherId)) return;
+      setConfirming(pending);
+    },
+    [hasAnsweredForPublisher],
+  );
+
   useEffect(() => {
     const unsubscribe = onReturnFromBackground(() => {
       const pending = awaitingReturnRef.current;
       if (!pending) return;
       awaitingReturnRef.current = null;
-      void (async () => {
-        // Between opening the page and coming back, the user may have added
-        // this publisher another way, or declined it. Asking again would be
-        // asking a question already answered.
-        if (await hasAnsweredForPublisher(pending.publisherId)) return;
-        setConfirming(pending);
-      })();
+      void askIfNotAnswered(pending);
     });
     return unsubscribe;
-  }, [hasAnsweredForPublisher]);
+  }, [askIfNotAnswered]);
 
   /**
    * Start the flow for one publisher.
@@ -66,13 +71,18 @@ export function useSubscribeFlow() {
       return;
     }
 
-    const opened = await openSubscribePage(chosen.subscriptionUri);
+    const opened = await openSubscribePage(chosen.subscriptionUri, chosen.publisherName);
     if (!opened) {
       setConfirming(chosen);
       return;
     }
+    if (opened.closed) {
+      // The in-app browser says when it closed, so no AppState guess.
+      void opened.closed.then(() => askIfNotAnswered(chosen));
+      return;
+    }
     awaitingReturnRef.current = chosen;
-  }, []);
+  }, [askIfNotAnswered]);
 
   /**
    * Record a subscription WITHOUT the browser trip.
