@@ -9,7 +9,7 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { initI18nEn } from '@/test/helpers';
 
 const mockWipeAll = jest.fn(async () => undefined);
-jest.mock('mera-news-browser', () => ({ wipeAll: () => mockWipeAll() }));
+jest.mock('mera-news-browser', () => ({ wipeAll: () => mockWipeAll(), capabilities: () => ({ siteContainers: true }) }));
 
 beforeAll(initI18nEn);
 beforeEach(() => {

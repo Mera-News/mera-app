@@ -12,6 +12,7 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
+import { capabilities } from 'mera-news-browser';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -22,15 +23,6 @@ const MODE_KEYS = {
   reject: 'browser.cookies.reject',
   accept: 'browser.cookies.accept',
 } as const satisfies Record<CookieMode, string>;
-
-// Required at call time: an older binary has no native module, and then nothing is kept per site.
-const hasSiteContainers = (): boolean => {
-  try {
-    return (require('mera-news-browser') as typeof import('mera-news-browser')).capabilities().siteContainers;
-  } catch {
-    return false;
-  }
-};
 
 /** Settings > Browser: the cookie banner default, what Mera keeps, and Delete all site data. */
 const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -84,7 +76,7 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             ))}
           </Group>
           <View style={{ marginTop: 12, marginBottom: 12 }}>
-            <Help>{t(hasSiteContainers() ? 'browser.settings.keepNote' : 'browser.menu.shared')}</Help>
+            <Help>{t(capabilities().siteContainers ? 'browser.settings.keepNote' : 'browser.menu.shared')}</Help>
           </View>
           <Group>
             <Row
