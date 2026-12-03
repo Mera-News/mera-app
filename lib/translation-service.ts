@@ -6,6 +6,7 @@ import logger from '@/lib/logger';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
 import { getLanguageNameIn } from '@/lib/algorithms/language-names';
 import { sleep } from '@/lib/utils/sleep';
+import { langPackStatus } from '@/lib/lang-packs';
 import {
     __resetDeviceVerifiedLanguagesForTests,
     clearDeviceVerifiedLanguage,
@@ -1731,4 +1732,92 @@ export async function translateTexts(
         results.push(await translateText(text, targetLangCode));
     }
     return results;
+}
+
+// ---------------------------------------------------------------------------
+// Page batches (the in-app browser's on-device page translation)
+// ---------------------------------------------------------------------------
+
+/** Consecutive failed native calls for one language pair before the pair is skipped for the session. */
+const PAGE_BREAKER_FAILURES = 3;
+
+let pageEpoch = 0;
+const pageFailures = new Map<string, number>();
+const packChecks = new Map<string, Promise<boolean>>();
+
+/** A new page (or a toggle) supersedes every page batch still waiting: those resolve nulls. */
+export function bumpPageEpoch(): number {
+    pageEpoch += 1;
+    return pageEpoch;
+}
+
+export function __resetPageTranslationForTests(): void {
+    pageEpoch = 0;
+    pageFailures.clear();
+    packChecks.clear();
+}
+
+/** Asked once per pair per epoch. Never lets the native call download a pack or show Apple's sheet. */
+function packInstalled(source: string, target: string, epoch: number): Promise<boolean> {
+    const key = `${epoch}|${source}|${target}`;
+    let check = packChecks.get(key);
+    if (!check) {
+        check = langPackStatus(source, target).then((s) => s === 'installed');
+        packChecks.set(key, check);
+    }
+    return check;
+}
+
+/**
+ * Translate one page batch with the page's REAL source language, in ONE native call through the
+ * shared one-slot queue. Resolves null per text (keep the original) when the batch is stale, the
+ * pack is not installed, the pair's breaker is open, or the call failed.
+ */
+export async function translatePageBatch(
+    texts: string[],
+    source: string,
+    target: string,
+    opts: { epoch: number; priority?: number },
+): Promise<(string | null)[]> {
+    const nulls = texts.map(() => null);
+    const pair = `${source}|${target}`;
+    const stale = () => opts.epoch < pageEpoch;
+    if (texts.length === 0 || stale() || (pageFailures.get(pair) ?? 0) >= PAGE_BREAKER_FAILURES) return nulls;
+
+    // Epoch-exempt in the queue: a route change must not drop a page batch, only a newer page does.
+    const result = await enqueueTranslationTask(
+        async (ctx): Promise<(string | null)[]> => {
+            if (stale() || (pageFailures.get(pair) ?? 0) >= PAGE_BREAKER_FAILURES) return nulls;
+            if (!(await packInstalled(source, target, opts.epoch))) return nulls;
+            const generation = getTranslationBackgroundGeneration();
+            const input: Record<string, string> = {};
+            texts.forEach((text, i) => {
+                input[String(i)] = text;
+            });
+            try {
+                const raw = await callNativeWithTimeout(
+                    input,
+                    Platform.OS === 'android' ? nativeTargetLangCode(source) : source,
+                    target,
+                    TRANSLATE_CALL_TIMEOUT_MS,
+                    ctx,
+                );
+                pageFailures.delete(pair);
+                return texts.map((_, i) => keyedAnswer(raw, String(i)));
+            } catch (err) {
+                // Away from the app is not the pair's fault.
+                if (isTranslationQueueActive() && getTranslationBackgroundGeneration() === generation) {
+                    pageFailures.set(pair, (pageFailures.get(pair) ?? 0) + 1);
+                    logger.warn('[TranslationService] Page batch failed', {
+                        source,
+                        target,
+                        error: err instanceof Error ? err.message : String(err),
+                    });
+                }
+                return nulls;
+            }
+        },
+        { epoch: null, priority: opts.priority, label: 'page' },
+    );
+    return isDropped(result) ? nulls : result;
 }

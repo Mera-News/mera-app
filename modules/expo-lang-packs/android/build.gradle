@@ -1,0 +1,21 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'news.mera.langpacks'
+version = '1.0.0'
+
+android {
+  namespace "news.mera.langpacks"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}
+
+dependencies {
+  // Same ML Kit artifacts and versions expo-translate-text already ships, so nothing new downloads.
+  implementation 'com.google.mlkit:translate:17.0.3'
+  implementation 'com.google.mlkit:language-id:17.0.6'
+}
