@@ -3394,7 +3394,7 @@
     "settings": {
       "title": "Navegador",
       "rowSubtitle": "Avisos de cookies e dados de sites",
-      "keepNote": "A Mera mantém os logins só para sites que você assina ou prefere. Os outros são apagados quando você fecha a página.",
+      "keepNote": "O Mera News mantém os logins só para sites que você assina ou prefere. Os outros são apagados quando você fecha a página.",
       "deleteAll": "Apagar todos os dados de sites",
       "deleteAllConfirm": "Apagar todos os dados de sites? Você vai sair da conta em todos os sites.",
       "deleteAllDone": "Todos os dados de sites foram apagados",

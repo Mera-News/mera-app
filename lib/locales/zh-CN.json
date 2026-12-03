@@ -3360,7 +3360,7 @@
     "settings": {
       "title": "浏览器",
       "rowSubtitle": "Cookie 提示和网站数据",
-      "keepNote": "梅拉只会为你订阅或偏好的网站保留登录状态。其他网站会在你关闭页面时清除。",
+      "keepNote": "梅拉新闻只会为你订阅或偏好的网站保留登录状态。其他网站会在你关闭页面时清除。",
       "deleteAll": "删除所有网站数据",
       "deleteAllConfirm": "删除所有网站数据？你将退出所有网站的登录。",
       "deleteAllDone": "已删除所有网站数据",

@@ -3399,7 +3399,7 @@
     "settings": {
       "title": "Navigateur",
       "rowSubtitle": "Bannières de cookies et données des sites",
-      "keepNote": "Mera garde vos connexions uniquement pour les sites auxquels vous êtes abonné ou que vous préférez. Les autres sont effacés à la fermeture de la page.",
+      "keepNote": "Mera News garde vos connexions uniquement pour les sites auxquels vous êtes abonné ou que vous préférez. Les autres sont effacés à la fermeture de la page.",
       "deleteAll": "Supprimer toutes les données des sites",
       "deleteAllConfirm": "Supprimer toutes les données des sites ? Vous serez déconnecté de chaque site.",
       "deleteAllDone": "Toutes les données des sites ont été supprimées",

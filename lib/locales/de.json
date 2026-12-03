@@ -3386,7 +3386,7 @@
     "settings": {
       "title": "Browser",
       "rowSubtitle": "Cookie-Banner und Websitedaten",
-      "keepNote": "Mera behält Anmeldungen nur für Websites, die du abonniert hast oder bevorzugst. Bei allen anderen werden sie gelöscht, wenn du die Seite schließt.",
+      "keepNote": "Mera News behält Anmeldungen nur für Websites, die du abonniert hast oder bevorzugst. Bei allen anderen werden sie gelöscht, wenn du die Seite schließt.",
       "deleteAll": "Alle Websitedaten löschen",
       "deleteAllConfirm": "Alle Websitedaten löschen? Du wirst auf jeder Website abgemeldet.",
       "deleteAllDone": "Alle Websitedaten gelöscht",

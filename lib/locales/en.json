@@ -3387,7 +3387,7 @@
     "settings": {
       "title": "Browser",
       "rowSubtitle": "Cookie banners and site data",
-      "keepNote": "Mera keeps sign-ins only for sites you subscribe to or prefer. Others are cleared when you close the page.",
+      "keepNote": "Mera News keeps sign-ins only for sites you subscribe to or prefer. Others are cleared when you close the page.",
       "deleteAll": "Delete all site data",
       "deleteAllConfirm": "Delete all site data? You'll be signed out of every site.",
       "deleteAllDone": "All site data deleted",

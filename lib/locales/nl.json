@@ -3386,7 +3386,7 @@
     "settings": {
       "title": "Browser",
       "rowSubtitle": "Cookiebanners en sitegegevens",
-      "keepNote": "Mera bewaart inloggegevens alleen voor sites waarop je geabonneerd bent of die je verkiest. Andere worden gewist als je de pagina sluit.",
+      "keepNote": "Mera News bewaart inloggegevens alleen voor sites waarop je geabonneerd bent of die je verkiest. Andere worden gewist als je de pagina sluit.",
       "deleteAll": "Alle sitegegevens verwijderen",
       "deleteAllConfirm": "Alle sitegegevens verwijderen? Je wordt uitgelogd bij elke site.",
       "deleteAllDone": "Alle sitegegevens verwijderd",

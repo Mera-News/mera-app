@@ -23,6 +23,15 @@ const MODE_KEYS = {
   accept: 'browser.cookies.accept',
 } as const satisfies Record<CookieMode, string>;
 
+// Required at call time: an older binary has no native module, and then nothing is kept per site.
+const hasSiteContainers = (): boolean => {
+  try {
+    return (require('mera-news-browser') as typeof import('mera-news-browser')).capabilities().siteContainers;
+  } catch {
+    return false;
+  }
+};
+
 /** Settings > Browser: the cookie banner default, what Mera keeps, and Delete all site data. */
 const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const { t } = useTranslation();
@@ -75,7 +84,7 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             ))}
           </Group>
           <View style={{ marginTop: 12, marginBottom: 12 }}>
-            <Help>{t('browser.settings.keepNote')}</Help>
+            <Help>{t(hasSiteContainers() ? 'browser.settings.keepNote' : 'browser.menu.shared')}</Help>
           </View>
           <Group>
             <Row

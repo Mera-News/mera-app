@@ -3388,7 +3388,7 @@
     "settings": {
       "title": "Tarayıcı",
       "rowSubtitle": "Çerez pankartları ve site verileri",
-      "keepNote": "Mera, oturumlarını yalnızca abone olduğun veya tercih ettiğin sitelerde saklar. Diğerleri sayfayı kapattığında silinir.",
+      "keepNote": "Mera News, oturumlarını yalnızca abone olduğun veya tercih ettiğin sitelerde saklar. Diğerleri sayfayı kapattığında silinir.",
       "deleteAll": "Tüm site verilerini sil",
       "deleteAllConfirm": "Tüm site verileri silinsin mi? Her siteden çıkış yapılmış olacaksın.",
       "deleteAllDone": "Tüm site verileri silindi",

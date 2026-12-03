@@ -3360,7 +3360,7 @@
     "settings": {
       "title": "瀏覽器",
       "rowSubtitle": "Cookie 橫幅與網站資料",
-      "keepNote": "梅拉只會為你訂閱或偏好的網站保留登入狀態。其他網站會在你關閉頁面時清除。",
+      "keepNote": "梅拉新聞只會為你訂閱或偏好的網站保留登入狀態。其他網站會在你關閉頁面時清除。",
       "deleteAll": "刪除所有網站資料",
       "deleteAllConfirm": "要刪除所有網站資料嗎？你將在每個網站上被登出。",
       "deleteAllDone": "已刪除所有網站資料",

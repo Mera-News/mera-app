@@ -3360,7 +3360,7 @@
     "settings": {
       "title": "Browser",
       "rowSubtitle": "Banner cookie dan data situs",
-      "keepNote": "Mera hanya menyimpan tanda masuk untuk situs yang Anda langgani atau pilih. Lainnya dihapus saat Anda menutup halaman.",
+      "keepNote": "Mera News hanya menyimpan tanda masuk untuk situs yang Anda langgani atau pilih. Lainnya dihapus saat Anda menutup halaman.",
       "deleteAll": "Hapus semua data situs",
       "deleteAllConfirm": "Hapus semua data situs? Anda akan keluar dari setiap situs.",
       "deleteAllDone": "Semua data situs dihapus",

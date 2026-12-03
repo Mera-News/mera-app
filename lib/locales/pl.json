@@ -3538,7 +3538,7 @@
     "settings": {
       "title": "Przeglądarka",
       "rowSubtitle": "Banery z plikami cookie i dane stron",
-      "keepNote": "Mera zachowuje logowania tylko dla stron, które subskrybujesz lub wolisz. Reszta jest czyszczona po zamknięciu strony.",
+      "keepNote": "Mera News zachowuje logowania tylko dla stron, które subskrybujesz lub wolisz. Reszta jest czyszczona po zamknięciu strony.",
       "deleteAll": "Usuń wszystkie dane stron",
       "deleteAllConfirm": "Usunąć wszystkie dane stron? Wylogujesz się ze wszystkich stron.",
       "deleteAllDone": "Wszystkie dane stron usunięte",
