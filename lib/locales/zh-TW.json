@@ -3321,7 +3321,6 @@
     "secure": "安全連線",
     "state": {
       "translating": "正在翻譯成{{language}}",
-      "translated": "已翻譯成{{language}}",
       "cookiesRejected": "此網站已拒絕 Cookie",
       "cookiesAccepted": "此網站已接受 Cookie",
       "packMissing": "此頁面為{{source}}。請在這支手機上取得{{target}}，才能翻譯。",

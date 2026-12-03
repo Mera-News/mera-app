@@ -3348,7 +3348,6 @@
     "secure": "Secure connection",
     "state": {
       "translating": "Translating to {{language}}",
-      "translated": "Translated to {{language}}",
       "cookiesRejected": "Cookies rejected on this site",
       "cookiesAccepted": "Cookies accepted on this site",
       "packMissing": "This page is in {{source}}. Get {{target}} on this phone to translate it.",

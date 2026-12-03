@@ -3347,7 +3347,6 @@
     "secure": "Sichere Verbindung",
     "state": {
       "translating": "Wird auf {{language}} übersetzt",
-      "translated": "Auf {{language}} übersetzt",
       "cookiesRejected": "Cookies auf dieser Website abgelehnt",
       "cookiesAccepted": "Cookies auf dieser Website akzeptiert",
       "packMissing": "Diese Seite ist auf {{source}}. Hol dir {{target}} auf dieses Telefon, um sie zu übersetzen.",

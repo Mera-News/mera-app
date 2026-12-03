@@ -3503,7 +3503,6 @@
     "secure": "Безпечне з'єднання",
     "state": {
       "translating": "Перекладаємо на {{language}}",
-      "translated": "Перекладено на {{language}}",
       "cookiesRejected": "На цьому сайті файли cookie відхилено",
       "cookiesAccepted": "На цьому сайті файли cookie прийнято",
       "packMissing": "Ця сторінка мовою {{source}}. Щоб перекласти її, додайте {{target}} на цей телефон.",

@@ -3355,7 +3355,6 @@
     "secure": "Connessione sicura",
     "state": {
       "translating": "Traduzione in {{language}}",
-      "translated": "Tradotto in {{language}}",
       "cookiesRejected": "Cookie rifiutati su questo sito",
       "cookiesAccepted": "Cookie accettati su questo sito",
       "packMissing": "Questa pagina è in {{source}}. Scarica {{target}} su questo telefono per tradurla.",

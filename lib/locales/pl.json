@@ -3499,7 +3499,6 @@
     "secure": "Bezpieczne połączenie",
     "state": {
       "translating": "Tłumaczenie na {{language}}",
-      "translated": "Przetłumaczono na {{language}}",
       "cookiesRejected": "Pliki cookie odrzucone na tej stronie",
       "cookiesAccepted": "Pliki cookie zaakceptowane na tej stronie",
       "packMissing": "Ta strona jest w języku {{source}}. Pobierz {{target}} na ten telefon, aby ją przetłumaczyć.",

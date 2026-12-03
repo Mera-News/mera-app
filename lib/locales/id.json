@@ -3321,7 +3321,6 @@
     "secure": "Koneksi aman",
     "state": {
       "translating": "Menerjemahkan ke {{language}}",
-      "translated": "Diterjemahkan ke {{language}}",
       "cookiesRejected": "Cookie ditolak di situs ini",
       "cookiesAccepted": "Cookie diterima di situs ini",
       "packMissing": "Halaman ini dalam {{source}}. Dapatkan {{target}} di ponsel ini untuk menerjemahkannya.",

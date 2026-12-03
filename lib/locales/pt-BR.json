@@ -3355,7 +3355,6 @@
     "secure": "Conexão segura",
     "state": {
       "translating": "Traduzindo para {{language}}",
-      "translated": "Traduzido para {{language}}",
       "cookiesRejected": "Cookies recusados neste site",
       "cookiesAccepted": "Cookies aceitos neste site",
       "packMissing": "Esta página está em {{source}}. Baixe {{target}} neste celular para traduzi-la.",

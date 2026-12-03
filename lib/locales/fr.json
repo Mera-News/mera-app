@@ -3360,7 +3360,6 @@
     "secure": "Connexion sécurisée",
     "state": {
       "translating": "Traduction en {{language}}",
-      "translated": "Traduit en {{language}}",
       "cookiesRejected": "Cookies refusés sur ce site",
       "cookiesAccepted": "Cookies acceptés sur ce site",
       "packMissing": "Cette page est en {{source}}. Ajoutez {{target}} sur ce téléphone pour la traduire.",

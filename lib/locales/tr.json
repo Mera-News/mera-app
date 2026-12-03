@@ -3349,7 +3349,6 @@
     "secure": "Güvenli bağlantı",
     "state": {
       "translating": "{{language}} diline çevriliyor",
-      "translated": "{{language}} diline çevrildi",
       "cookiesRejected": "Bu sitede çerezler reddedildi",
       "cookiesAccepted": "Bu sitede çerezler kabul edildi",
       "packMissing": "Bu sayfa {{source}} dilinde. Çevirmek için bu telefona {{target}} dil paketini indir.",

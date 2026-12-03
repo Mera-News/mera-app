@@ -3349,7 +3349,6 @@
     "secure": "सुरक्षित कनेक्शन",
     "state": {
       "translating": "{{language}} में अनुवाद हो रहा है",
-      "translated": "{{language}} में अनुवाद हो गया",
       "cookiesRejected": "इस साइट पर कुकी अस्वीकार की गईं",
       "cookiesAccepted": "इस साइट पर कुकी स्वीकार की गईं",
       "packMissing": "यह पेज {{source}} में है। इसका अनुवाद करने के लिए इस फ़ोन पर {{target}} लें।",

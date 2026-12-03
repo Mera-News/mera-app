@@ -3321,7 +3321,6 @@
     "secure": "安全な接続",
     "state": {
       "translating": "{{language}}に翻訳しています",
-      "translated": "{{language}}に翻訳しました",
       "cookiesRejected": "このサイトのCookieを拒否しました",
       "cookiesAccepted": "このサイトのCookieを許可しました",
       "packMissing": "このページは{{source}}です。翻訳するには、この電話に{{target}}を追加してください。",

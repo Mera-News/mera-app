@@ -3323,7 +3323,6 @@
     "secure": "Kết nối an toàn",
     "state": {
       "translating": "Đang dịch sang {{language}}",
-      "translated": "Đã dịch sang {{language}}",
       "cookiesRejected": "Đã từ chối cookie trên trang này",
       "cookiesAccepted": "Đã chấp nhận cookie trên trang này",
       "packMissing": "Trang này bằng {{source}}. Tải {{target}} về điện thoại này để dịch trang.",

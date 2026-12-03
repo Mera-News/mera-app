@@ -3321,7 +3321,6 @@
     "secure": "안전한 연결",
     "state": {
       "translating": "{{language}}(으)로 번역하는 중",
-      "translated": "{{language}}(으)로 번역됨",
       "cookiesRejected": "이 사이트에서 쿠키를 거부했어요",
       "cookiesAccepted": "이 사이트에서 쿠키를 허용했어요",
       "packMissing": "이 페이지는 {{source}}로 되어 있어요. 번역하려면 이 휴대폰에 {{target}} 언어 팩이 필요해요.",

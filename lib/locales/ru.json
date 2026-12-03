@@ -3499,7 +3499,6 @@
     "secure": "Защищённое соединение",
     "state": {
       "translating": "Перевожу на {{language}}",
-      "translated": "Переведено на {{language}}",
       "cookiesRejected": "Файлы cookie на этом сайте отклонены",
       "cookiesAccepted": "Файлы cookie на этом сайте приняты",
       "packMissing": "Эта страница на языке {{source}}. Чтобы её перевести, загрузите {{target}} на этот телефон.",

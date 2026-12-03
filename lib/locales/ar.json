@@ -3630,7 +3630,6 @@
     "secure": "اتصال آمن",
     "state": {
       "translating": "جارٍ الترجمة إلى {{language}}",
-      "translated": "تمت الترجمة إلى {{language}}",
       "cookiesRejected": "تم رفض ملفات تعريف الارتباط في هذا الموقع",
       "cookiesAccepted": "تم قبول ملفات تعريف الارتباط في هذا الموقع",
       "packMissing": "هذه الصفحة بلغة {{source}}. نزّل حزمة {{target}} على هذا الهاتف لترجمتها.",

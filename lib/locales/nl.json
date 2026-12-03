@@ -3347,7 +3347,6 @@
     "secure": "Beveiligde verbinding",
     "state": {
       "translating": "Vertalen naar {{language}}",
-      "translated": "Vertaald naar {{language}}",
       "cookiesRejected": "Cookies geweigerd op deze site",
       "cookiesAccepted": "Cookies geaccepteerd op deze site",
       "packMissing": "Deze pagina is in {{source}}. Haal {{target}} op deze telefoon op om hem te vertalen.",
