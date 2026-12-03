@@ -11,6 +11,7 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
 import { createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
+import { getModels, mlkitAvailable, mlkitCodeOf, usesMlKit } from '@/lib/translation/language-models';
 import { bumpPageEpoch, canTranslateIntoLanguage, deviceCanTranslate, getNativeLanguageName, preparePageLanguage } from '@/lib/translation-service';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -146,6 +147,18 @@ export function useBrowserScreen(p: BrowserParams) {
         // Sticky until the reader acts: Get is the one place Apple's download sheet may appear.
         missingPack.current = { source: n.source, target: n.target };
         say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true, 'keep');
+      } else if (n.kind === 'gettingModel') {
+        // ML Kit path: no prompt and no Get, the model downloads and the page then translates.
+        setPageSource(n.source);
+        setGetting(n.code);
+        say({ text: t('browser.lang.getting', { language: getNativeLanguageName(n.code) ?? n.code }) }, true, 'keep');
+      } else if (n.kind === 'modelReady') {
+        setGetting(null);
+        statusKind.current = null;
+        setStatusVisible(false);
+      } else if (n.kind === 'getFailed') {
+        setGetting(null);
+        say({ text: t('browser.lang.getFailed', { language: getNativeLanguageName(n.code) ?? n.code }) });
       } else {
         if (n.kind === 'cannotTranslate' && n.source) setPageSource(n.source); // this pair only: the chip stays so the reader can pick another
         say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
@@ -157,7 +170,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const translation = useMemo(
     () =>
       p.translate === '1' && setup
-        ? createPageTranslator({ target, enabled: translationOn, articleUrl: p.url, sourceHint: p.sourceLanguage, onNote })
+        ? createPageTranslator({ target, appLanguage, enabled: translationOn, articleUrl: p.url, sourceHint: p.sourceLanguage, onNote })
         : undefined,
     // A new target or on/off is read live by the view; a new container, level or key remounts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -304,12 +317,15 @@ export function useBrowserScreen(p: BrowserParams) {
         setTranslationOn(true);
       };
       if (opt?.installed || !pageSource) return switchTo();
-      // Not on the phone: this tap is the only path to Apple's download sheet.
+      // Not on the phone. ML Kit downloads it and switches; on Apple's path this tap is the only way to its sheet.
       setGetting(code);
       say({ text: t('browser.lang.getting', { language: native(code) }) }, true, 'keep');
       let ok = false;
       try {
-        ok = await preparePageLanguage(pageSource, code);
+        if (usesMlKit(appLanguage) && mlkitAvailable()) {
+          const pair = [mlkitCodeOf(pageSource), mlkitCodeOf(code)];
+          ok = pair.every(Boolean) && (await getModels(pair as string[]));
+        } else ok = await preparePageLanguage(pageSource, code);
       } catch {}
       setGetting(null);
       if (ok) {
@@ -322,7 +338,7 @@ export function useBrowserScreen(p: BrowserParams) {
         }
       } else say({ text: t('browser.lang.getFailed', { language: native(code) }) });
     },
-    [getting, options, pageSource, say, t, native, target, status, remountPage],
+    [getting, options, pageSource, say, t, native, target, status, remountPage, appLanguage],
   );
 
   // The view reports load progress through onNavigation: a tick that changes nothing must not re-render the screen.

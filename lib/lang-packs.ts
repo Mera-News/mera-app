@@ -9,6 +9,11 @@ export type PackStatus = 'installed' | 'downloadable' | 'unsupported';
 interface NativeLangPacks {
   status(source: string, target: string): Promise<PackStatus>;
   detect(sample: string): Promise<string | null>;
+  mlkitLanguages(): string[];
+  downloadedModels(): Promise<string[]>;
+  downloadModel(code: string): Promise<void>;
+  deleteModel(code: string): Promise<void>;
+  mlkitTranslate(texts: string[], source: string, target: string): Promise<string[]>;
 }
 
 const native = (): NativeLangPacks | null =>
@@ -29,3 +34,33 @@ export async function detectLanguage(sample: string): Promise<string | null> {
     return null;
   }
 }
+
+// ML Kit models: codes are ML Kit's own ('zh', 'pt', 'en'). A build without the module or without ML Kit
+// (the arm64 simulator) lists no languages, and every call that needs a model rejects.
+
+export function mlkitLanguages(): string[] {
+  try {
+    return native()?.mlkitLanguages() ?? [];
+  } catch {
+    return [];
+  }
+}
+
+export async function downloadedModels(): Promise<string[]> {
+  try {
+    return (await native()?.downloadedModels()) ?? [];
+  } catch {
+    return [];
+  }
+}
+
+const required = (): NativeLangPacks => {
+  const m = native();
+  if (!m) throw new Error('Language models are not in this build');
+  return m;
+};
+
+export const downloadModel = (code: string): Promise<void> => Promise.resolve().then(() => required().downloadModel(code));
+export const deleteModel = (code: string): Promise<void> => Promise.resolve().then(() => required().deleteModel(code));
+export const mlkitTranslate = (texts: string[], source: string, target: string): Promise<string[]> =>
+  Promise.resolve().then(() => required().mlkitTranslate(texts, source, target));

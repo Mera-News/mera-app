@@ -26,7 +26,7 @@ jest.mock('expo-translate-text', () => ({
   onTranslateTask: jest.fn(async ({ input }: { input: unknown }) => ({ translatedTexts: input })),
   onPrepareTranslation: jest.fn(),
 }));
-jest.mock('@/lib/lang-packs', () => ({ __esModule: true, langPackStatus: jest.fn(), detectLanguage: jest.fn() }));
+jest.mock('@/lib/lang-packs', () => ({ __esModule: true, langPackStatus: jest.fn(), detectLanguage: jest.fn(), mlkitLanguages: () => [], downloadedModels: async () => [] }));
 jest.mock('mera-news-browser', () => {
   const R = require('react');
   const view: { props: any; mounts: number } = { props: null, mounts: 0 };

@@ -29,6 +29,8 @@ jest.mock('@/lib/lang-packs', () => ({
   __esModule: true,
   langPackStatus: jest.fn(),
   detectLanguage: jest.fn(),
+  mlkitLanguages: () => [],
+  downloadedModels: async () => [],
 }));
 const mockStatus = jest.requireMock('@/lib/lang-packs').langPackStatus as jest.Mock;
 

@@ -37,6 +37,8 @@ export default function AppLayout() {
         const state = require('@/lib/browser/browser-state') as typeof import('@/lib/browser/browser-state');
         // After the sweep, which spares the site of a fresh resume record, so a payment handoff's sign-in survives it.
         void state.sweepOnBoot().then(() => state.resumeOnBoot()).catch(() => {});
+        // A Download all that did not finish carries on; a no-op when the flag is unset or ML Kit is absent.
+        (require('@/lib/translation/language-models') as typeof import('@/lib/translation/language-models')).resumeBulkOnLaunch();
     }, []);
     const chatShown = useFloatingChatShown();
     const dot = {

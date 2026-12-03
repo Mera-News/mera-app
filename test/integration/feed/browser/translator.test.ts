@@ -4,7 +4,7 @@ import { createPageTranslator, type TranslatorNote } from '@/lib/browser/transla
 import { langPackStatus, detectLanguage } from '@/lib/lang-packs';
 import { translatePageBatch } from '@/lib/translation-service';
 
-jest.mock('@/lib/lang-packs', () => ({ langPackStatus: jest.fn(), detectLanguage: jest.fn() }));
+jest.mock('@/lib/lang-packs', () => ({ langPackStatus: jest.fn(), detectLanguage: jest.fn(), mlkitLanguages: () => [], downloadedModels: async () => [] }));
 jest.mock('@/lib/translation-service', () => ({ bumpPageEpoch: jest.fn(() => 7), translatePageBatch: jest.fn(async (t: string[]) => t.map((x) => `T:${x}`)) }));
 
 const status = langPackStatus as jest.Mock;
@@ -15,7 +15,7 @@ const page = (o: Partial<{ url: string; declaredLanguage: string | null; sample:
 
 const make = (o: { sourceHint?: string | null; articleUrl?: string } = {}) => {
   const notes: TranslatorNote[] = [];
-  const tr = createPageTranslator({ target: 'en', enabled: true, articleUrl: 'https://pub.com/article', onNote: (n) => notes.push(n), ...o });
+  const tr = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, articleUrl: 'https://pub.com/article', onNote: (n) => notes.push(n), ...o });
   return { tr, notes };
 };
 
@@ -63,7 +63,7 @@ describe('resolveSource', () => {
     const { tr } = make();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     expect(await tr.translate(['a'], 'de', 'en')).toEqual(['T:a']);
-    expect(translatePageBatch).toHaveBeenCalledWith(['a'], 'de', 'en', { epoch: 7 });
+    expect(translatePageBatch).toHaveBeenCalledWith(['a'], 'de', 'en', { epoch: 7, mlkit: false });
   });
 
   it('asks the pack gate with bare codes on Android, so zh-Hans is not "unsupported"', async () => {
@@ -73,7 +73,7 @@ describe('resolveSource', () => {
       const tr = createPageTranslator({ target: 'zh-Hant', enabled: true, onNote: () => {} });
       expect(await tr.resolveSource(page({ declaredLanguage: 'fr' }))).toBe('fr');
       expect(status).toHaveBeenLastCalledWith('fr', 'zh');
-      const en = createPageTranslator({ target: 'en', enabled: true, onNote: () => {} });
+      const en = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, onNote: () => {} });
       await en.resolveSource(page({ declaredLanguage: 'zh-Hans' }));
       expect(status).toHaveBeenLastCalledWith('zh', 'en');
     } finally {
