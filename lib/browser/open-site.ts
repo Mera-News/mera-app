@@ -51,6 +51,7 @@ export async function openPublisherSite(o: OpenSiteOptions): Promise<void> {
     await openInAppBrowser(url);
     return;
   }
+  if (waiting.size > 0) return; // a double tap must not stack a second browser
   const requestId = String(++nextId);
   await new Promise<void>((resolve) => {
     waiting.set(requestId, resolve);

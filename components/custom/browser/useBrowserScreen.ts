@@ -5,19 +5,14 @@
 import { useStarredPublicationsStore } from '@/components/custom/cards/starred-publications';
 import { normPublicationName } from '@/lib/algorithms/geo-language-priority';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
-import {
-  chooseContainer,
-  loadCookieDefault,
-  loadSiteModes,
-  saveResume,
-  saveSiteMode,
-  settleOnClose,
-} from '@/lib/browser/browser-state';
+import { chooseContainer, clearResume, loadSiteModes, saveResume, saveSiteMode, settleOnClose } from '@/lib/browser/browser-state';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
 import { createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { appendReferrer } from '@/lib/web-browser-utils';
 import { toastManager } from '@/lib/toast-manager';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
 import { router } from 'expo-router';
@@ -35,11 +30,14 @@ export interface BrowserParams {
   requestId?: string;
 }
 
-export type StatusAction = 'get' | 'reload';
+export type StatusAction = 'reload';
 export interface Status { text: string; action?: StatusAction; label?: string }
 
 const STATUS_MS = 3000;
 const MENU_FALLBACK_MS = 1200;
+
+// Mera's own tracking tags come off before a share adds the share medium.
+const stripReferrer = (url: string) => url.replace(/([?&])utm_(source|medium)=[^&#]*&?/gi, '$1').replace(/[?&](?=#|$)/, '');
 
 const hostOf = (url: string) => {
   try {
@@ -58,6 +56,7 @@ export function useBrowserScreen(p: BrowserParams) {
 
   const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null } | null>(null);
   const [nav, setNav] = useState({ url: p.url, canGoBack: false, canGoForward: false });
+  const [startUrl, setStartUrl] = useState(p.url);
   const [status, setStatus] = useState<Status | null>(null);
   const [statusVisible, setStatusVisible] = useState(false);
   const [translated, setTranslated] = useState(false);
@@ -67,16 +66,28 @@ export function useBrowserScreen(p: BrowserParams) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wipeOnClose = useRef(false);
   const away = useRef(false);
+  const statusKind = useRef<'translating' | 'keep' | null>(null);
   const latest = useRef({ nav, setup });
   useEffect(() => {
     latest.current = { nav, setup };
   }, [nav, setup]);
 
-  const say = useCallback((s: Status, sticky = false) => {
+  const say = useCallback((s: Status, sticky = false, kind: 'translating' | 'keep' | null = null) => {
     if (timer.current) clearTimeout(timer.current);
+    statusKind.current = kind;
     setStatus(s);
     setStatusVisible(true);
-    timer.current = sticky ? null : setTimeout(() => setStatusVisible(false), STATUS_MS);
+    timer.current = sticky
+      ? null
+      : setTimeout(() => {
+          statusKind.current = null;
+          setStatusVisible(false);
+        }, STATUS_MS);
+  }, []);
+  const hideTranslating = useCallback(() => {
+    if (statusKind.current !== 'translating') return;
+    statusKind.current = null;
+    setStatusVisible(false);
   }, []);
 
   const language = useCallback((code: string) => getLocalizedLanguageName(code, appLanguage) ?? code, [appLanguage]);
@@ -91,9 +102,9 @@ export function useBrowserScreen(p: BrowserParams) {
         starred: useStarredPublicationsStore.getState().names,
         purpose: p.purpose === 'subscribe' ? 'subscribe' : 'read',
       });
-      const [def, modes] = await Promise.all([loadCookieDefault(), loadSiteModes()]);
-      const override = modes[siteKey] ?? null;
-      if (alive) setSetup({ container: kind === 'ephemeral' ? { kind: 'ephemeral' } : { kind: 'site', key: siteKey }, kind, consent: override ?? def, override });
+      const override = (await loadSiteModes())[siteKey] ?? null;
+      const cookieMode = useBrowserSettingsStore.getState().cookieMode;
+      if (alive) setSetup({ container: kind === 'ephemeral' ? { kind: 'ephemeral' } : { kind: 'site', key: siteKey }, kind, consent: override ?? cookieMode, override });
     })().catch(() => alive && setSetup({ container: { kind: 'ephemeral' }, kind: 'ephemeral', consent: 'off', override: null }));
     return () => {
       alive = false;
@@ -103,7 +114,8 @@ export function useBrowserScreen(p: BrowserParams) {
   const onNote = useCallback(
     (n: TranslatorNote) => {
       if (n.kind === 'packMissing') {
-        say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true);
+        // No Get action until expo-lang-packs can start a download: system Settings has no pack control.
+        say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }) });
       } else say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
     },
     [say, t, language],
@@ -124,7 +136,7 @@ export function useBrowserScreen(p: BrowserParams) {
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active' && away.current) {
         away.current = false;
-        say({ text: t('browser.resume.prompt'), action: 'reload', label: t('browser.resume.reload') }, true);
+        say({ text: t('browser.resume.prompt'), action: 'reload', label: t('browser.resume.reload') }, true, 'keep');
       }
     });
     return () => sub.remove();
@@ -146,6 +158,7 @@ export function useBrowserScreen(p: BrowserParams) {
     () => () => {
       if (timer.current) clearTimeout(timer.current);
       endPageTranslation();
+      clearResume().catch(() => {});
       const kind = latest.current.setup?.kind;
       void (async () => {
         try {
@@ -179,7 +192,9 @@ export function useBrowserScreen(p: BrowserParams) {
         holdRestartAcrossPurchase('browser-handoff');
         away.current = true;
       }
-      Linking.openURL(e.url).catch(() => {});
+      Linking.openURL(e.url).catch(() => {
+        away.current = false;
+      });
     },
     [say, t, siteKey, p.publicationName],
   );
@@ -207,7 +222,9 @@ export function useBrowserScreen(p: BrowserParams) {
   const setSiteCookieMode = useCallback(
     async (mode: CookieMode | null) => {
       await saveSiteMode(siteKey, mode);
-      const def = await loadCookieDefault();
+      const def = useBrowserSettingsStore.getState().cookieMode;
+      // The view remounts for the new level: restart it on the page the reader is on.
+      setStartUrl(latest.current.nav.url);
       setSetup((s) => (s ? { ...s, consent: mode ?? def, override: mode } : s));
       setMenuOpen(false);
     },
@@ -224,6 +241,7 @@ export function useBrowserScreen(p: BrowserParams) {
 
   return {
     setup,
+    startUrl,
     translation,
     view,
     nav,
@@ -246,22 +264,26 @@ export function useBrowserScreen(p: BrowserParams) {
     cookieOverride: setup?.override ?? null,
     onNavigation: (e: { url: string; canGoBack: boolean; canGoForward: boolean }) => setNav({ url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward }),
     onTranslationState: (e: { state: string }) => {
-      if (e.state === 'translating') say({ text: t('browser.state.translating', { language: language(appLanguage) }) }, true);
-      else if (e.state === 'done') {
+      // A later batch never replaces a sticky line (resume) or a newer one.
+      if (e.state === 'translating') {
+        if (statusKind.current !== 'keep') say({ text: t('browser.state.translating', { language: language(appLanguage) }) }, true, 'translating');
+      } else if (e.state === 'done') {
         setTranslated(true);
         setShowingTranslation(true);
-        say({ text: t('browser.state.translated', { language: language(appLanguage) }) });
-      }
+        hideTranslating();
+      } else if (e.state === 'error') {
+        if (statusKind.current !== 'keep') say({ text: t('browser.state.cannotTranslate') });
+      } else hideTranslating();
     },
     onConsent: (e: { action: string; result: string }) => {
       if (e.result === 'done') say({ text: t(e.action === 'optIn' ? 'browser.state.cookiesAccepted' : 'browser.state.cookiesRejected') });
     },
     onPopupBlocked: () => say({ text: t('browser.state.popupBlocked') }),
-    onLoadError: () => say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true),
+    onLoadError: () => say({ text: t('browser.state.loadError'), action: 'reload', label: t('browser.state.retry') }, true, 'keep'),
     onExternalUrl,
-    onStatusAction: (a: StatusAction) => {
-      if (a === 'get') Linking.openSettings().catch(() => {});
-      else view.current?.reload();
+    onStatusAction: () => {
+      view.current?.reload();
+      statusKind.current = null;
       setStatusVisible(false);
     },
     toggleTranslation: () => {
@@ -270,7 +292,7 @@ export function useBrowserScreen(p: BrowserParams) {
     },
     reload: () => view.current?.reload(),
     openExternal: () => void Linking.openURL(nav.url),
-    share: () => void Share.share({ message: nav.url, url: nav.url }),
+    share: () => void Share.share({ message: appendReferrer(stripReferrer(nav.url), 'share') }),
     deleteSiteData: () => {
       wipeOnClose.current = true;
       router.back();

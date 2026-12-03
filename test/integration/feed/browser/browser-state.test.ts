@@ -31,17 +31,21 @@ describe('container choice', () => {
     expect(await chooseContainer({ siteKey: 'pub.com', starred: starred('the pub') })).toBe('kept');
   });
 
-  it('a subscribe page is provisional, and settles on close', async () => {
+  it('a subscribe page is provisional and is not wiped at close, so a Yes can still star it', async () => {
     const base = { siteKey: 'pub.com', publicationName: 'The Pub' };
     expect(await chooseContainer({ ...base, starred: starred(), purpose: 'subscribe' })).toBe('provisional');
-    // Not starred when the tab closes: wiped.
     await settleOnClose({ ...base, starred: starred(), kind: 'provisional' });
-    expect(wipeSite).toHaveBeenCalledWith('pub.com');
-    // Starred meanwhile (the subscription landed): kept.
-    (wipeSite as jest.Mock).mockClear();
-    await settleOnClose({ ...base, starred: starred('the pub'), kind: 'provisional' });
     expect(wipeSite).not.toHaveBeenCalled();
     expect(await kept()).toEqual({ 'pub.com': ['the pub'] });
+    // No answer, or No: the next reconcile wipes it.
+    expect(await reconcileKept(starred())).toEqual(['pub.com']);
+    expect(wipeSite).toHaveBeenCalledWith('pub.com');
+  });
+
+  it('a provisional site that was starred meanwhile stays kept through reconcile', async () => {
+    await settleOnClose({ siteKey: 'pub.com', publicationName: 'The Pub', starred: starred('the pub'), kind: 'provisional' });
+    expect(await reconcileKept(starred('the pub'))).toEqual([]);
+    expect(wipeSite).not.toHaveBeenCalled();
   });
 
   it('an ephemeral close settles nothing', async () => {

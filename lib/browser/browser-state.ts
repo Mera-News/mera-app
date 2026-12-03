@@ -2,13 +2,12 @@
 // open/close rules over it. The keep rule itself is the client's `site-keep`; this file only
 // loads, saves and wipes. The settings service reaches the database, so it is required at call time.
 
+import { normPublicationName } from '@/lib/algorithms/geo-language-priority';
 import {
-  BROWSER_COOKIE_MODE_KEY,
   BROWSER_COOKIE_SITE_MODES_KEY,
   BROWSER_KEPT_SITES_KEY,
   BROWSER_RESUME_KEY,
   containerFor,
-  parseCookieMode,
   parseCookieSiteModes,
   parseKeptSites,
   parseResume,
@@ -18,8 +17,8 @@ import {
   serializeResume,
   settleProvisional,
   type BrowserResume,
-  type CookieMode,
   type KeepKind,
+  type CookieMode,
   type KeptSites,
 } from '@/lib/browser/site-keep';
 
@@ -36,9 +35,6 @@ const browser = (): Browser | null => {
 
 export const loadKeptSites = async (): Promise<KeptSites> => parseKeptSites(await settings().getSetting(BROWSER_KEPT_SITES_KEY));
 const saveKeptSites = (k: KeptSites) => settings().setSetting(BROWSER_KEPT_SITES_KEY, serializeKeptSites(k));
-
-export const loadCookieDefault = async (): Promise<CookieMode> => parseCookieMode(await settings().getSetting(BROWSER_COOKIE_MODE_KEY));
-export const saveCookieDefault = (m: CookieMode) => settings().setSetting(BROWSER_COOKIE_MODE_KEY, m);
 
 export const loadSiteModes = async () => parseCookieSiteModes(await settings().getSetting(BROWSER_COOKIE_SITE_MODES_KEY));
 /** `null` returns the site to the default. */
@@ -69,13 +65,19 @@ export async function chooseContainer(a: SiteArgs & { purpose?: 'read' | 'subscr
   return kind;
 }
 
-/** On close: a provisional site is kept if it got starred meanwhile, else wiped. */
+/**
+ * On close: a provisional site is kept if it got starred meanwhile. Otherwise it stays recorded
+ * under its publication, because the reader may still answer "Did you subscribe?": the next
+ * reconcile (a starred-set change, or the first load of the next launch) wipes it if they did not.
+ */
 export async function settleOnClose(a: SiteArgs & { kind: KeepKind }): Promise<void> {
   if (a.kind !== 'provisional') return;
   const kept = await loadKeptSites();
   const r = settleProvisional({ ...a, kept });
-  if (r.kind === 'kept') await saveKeptSites(r.nextKept);
-  else await browser()?.wipeSite(a.siteKey);
+  if (r.kind === 'kept') return void (await saveKeptSites(r.nextKept));
+  const name = normPublicationName(a.publicationName);
+  if (!name) return void (await browser()?.wipeSite(a.siteKey));
+  await saveKeptSites({ ...kept, [a.siteKey]: [...(kept[a.siteKey] ?? []).filter((n) => n !== name), name] });
 }
 
 /** After the starred set changed: wipe sites no longer starred. Never call before the set has loaded. */

@@ -60,7 +60,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
               <Pressable
                 testID="browser-status-action"
                 accessibilityRole="button"
-                onPress={() => b.onStatusAction(b.status!.action!)}
+                onPress={() => b.onStatusAction()}
                 style={{ minHeight: FRAME, justifyContent: 'center' }}
               >
                 <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>
@@ -75,7 +75,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
         {b.setup ? (
           <BrowserView
             ref={b.view}
-            initialUrl={params.url}
+            initialUrl={b.startUrl}
             container={b.setup.container}
             consent={b.setup.consent}
             translation={b.translation}
