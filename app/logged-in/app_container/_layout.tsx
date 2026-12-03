@@ -32,6 +32,10 @@ export default function AppLayout() {
     const colors = useColors();
     // The one writer of the publication-star set every card reads.
     useStarredPublicationsSync();
+    // Once per launch (the call is idempotent), before any browser opens; the native module may be absent.
+    useEffect(() => {
+        void (require('@/lib/browser/browser-state') as typeof import('@/lib/browser/browser-state')).sweepOnBoot();
+    }, []);
     const chatShown = useFloatingChatShown();
     const dot = {
         feed: useTabDot('feed'),
