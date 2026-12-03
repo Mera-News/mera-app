@@ -74,6 +74,20 @@ describe('BrowserScreen', () => {
     expect(screen.queryByTestId('browser-menu-translation')).toBeNull();
   });
 
+  it('says a site is kept when it opens without a publication but is kept for one', async () => {
+    const { setSetting } = require('@/lib/database/services/setting-service');
+    const { BROWSER_KEPT_SITES_KEY } = require('@/lib/browser/site-keep');
+    const { useStarredPublicationsStore } = require('@/components/custom/cards/starred-publications');
+    useStarredPublicationsStore.setState({ names: new Set(['the pub']) });
+    await setSetting(BROWSER_KEPT_SITES_KEY, JSON.stringify({ 'pub.com': ['the pub'] }));
+    await render(<BrowserScreen url="https://pub.com/other" />);
+    await waitFor(() => expect(viewProps()?.container).toEqual({ kind: 'site', key: 'pub.com' }));
+    fireEvent.press(screen.getByTestId('browser-more'));
+    expect((await screen.findByTestId('browser-menu-storage')).props.children).toBe('Kept because you prefer The Pub');
+    useStarredPublicationsStore.setState({ names: new Set() });
+    await setSetting(BROWSER_KEPT_SITES_KEY, '{}');
+  });
+
   it('writes the resume record and holds the restart before leaving for another app', async () => {
     const seen: (string | null)[] = [];
     jest.spyOn(Linking, 'openURL').mockImplementation(async (): Promise<any> => {

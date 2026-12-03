@@ -202,6 +202,20 @@ describe('picking a language', () => {
     expect(screen.queryByText(/Get English on this phone/)).toBeNull();
   });
 
+  it('turns translation back on when a language is fetched after Original', async () => {
+    packs.mockImplementation(async () => 'downloadable');
+    prepare.mockResolvedValue({ status: 'prepared' });
+    await mount();
+    await loadPage('https://pub.com/fr-page', 'fr');
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-original')));
+    await waitFor(() => expect(view().props.translation.enabled).toBe(false));
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-en')));
+    await waitFor(() => expect(view().mounts).toBe(2));
+    expect(view().props.translation.enabled).toBe(true);
+  });
+
   it('drops the Get line when another installed language is picked', async () => {
     packs.mockImplementation(async (_s: string, t: string) => (t === 'de' ? 'installed' : 'downloadable'));
     await mount();

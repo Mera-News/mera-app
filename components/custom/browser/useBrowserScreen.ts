@@ -6,7 +6,7 @@ import { useStarredPublicationsStore } from '@/components/custom/cards/starred-p
 import { normPublicationName } from '@/lib/algorithms/geo-language-priority';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { pageLanguageOptions, type LanguageOption } from '@/lib/browser/language-options';
-import { chooseContainer, clearResume, loadSiteModes, saveResume, saveSiteMode, settleOnClose } from '@/lib/browser/browser-state';
+import { chooseContainer, clearResume, loadKeptSites, loadSiteModes, saveResume, saveSiteMode, settleOnClose } from '@/lib/browser/browser-state';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
@@ -66,7 +66,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const siteKey = useMemo(() => siteKeyOf(p.url), [p.url]);
   const view = useRef<BrowserViewHandle>(null);
 
-  const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null } | null>(null);
+  const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null; keptBy?: string | null } | null>(null);
   const [nav, setNav] = useState({ url: p.url, canGoBack: false, canGoForward: false });
   const [startUrl, setStartUrl] = useState(p.url);
   // Bumped to remount the view (and rebuild the translator) on the page the reader is on.
@@ -129,7 +129,10 @@ export function useBrowserScreen(p: BrowserParams) {
       });
       const override = (await loadSiteModes())[siteKey] ?? null;
       const cookieMode = useBrowserSettingsStore.getState().cookieMode;
-      if (alive) setSetup({ container: kind === 'ephemeral' ? { kind: 'ephemeral' } : { kind: 'site', key: siteKey }, kind, consent: override ?? cookieMode, override });
+      // Opened without a publication, a site can still be kept for one already mapped to it: name that one.
+      const starred = useStarredPublicationsStore.getState().names;
+      const keptBy = kind === 'kept' && !p.publicationName ? ((await loadKeptSites())[siteKey] ?? []).find((n) => starred.has(n)) ?? null : null;
+      if (alive) setSetup({ container: kind === 'ephemeral' ? { kind: 'ephemeral' } : { kind: 'site', key: siteKey }, kind, consent: override ?? cookieMode, override, keptBy });
     })().catch(() => alive && setSetup({ container: { kind: 'ephemeral' }, kind: 'ephemeral', consent: 'off', override: null }));
     return () => {
       alive = false;
@@ -237,6 +240,9 @@ export function useBrowserScreen(p: BrowserParams) {
     missingPack.current = null;
     statusKind.current = null;
     setStatusVisible(false);
+    // Getting a language means the reader wants it: undo an earlier Original.
+    offUrl.current = null;
+    setTranslationOn(true);
     bumpPageEpoch();
     setStartUrl(navRef.current.url);
     setViewKey((k) => k + 1);
@@ -355,12 +361,14 @@ export function useBrowserScreen(p: BrowserParams) {
     [siteKey],
   );
 
-  const subscribed = ctx?.subscribedPublications?.has(normPublicationName(p.publicationName) ?? '') ?? false;
+  // shortcut: a mapped name is stored normalized, so it is shown title-cased ("Bbc News"); keep the display name in the map if that matters.
+  const keptName = p.publicationName || (setup?.keptBy ?? '').replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+  const subscribed = ctx?.subscribedPublications?.has(normPublicationName(keptName) ?? '') ?? false;
   const shared = !capabilities().siteContainers;
   const storageLine = shared
     ? t('browser.menu.shared')
-    : setup?.kind === 'kept' && p.publicationName
-      ? t(subscribed ? 'browser.menu.keptSubscribed' : 'browser.menu.keptPreferred', { publication: p.publicationName })
+    : setup?.kind === 'kept' && keptName
+      ? t(subscribed ? 'browser.menu.keptSubscribed' : 'browser.menu.keptPreferred', { publication: keptName })
       : t('browser.menu.cleared');
 
   // The chip: only once the page's language is known, and never on a phone that cannot translate.
