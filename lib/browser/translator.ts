@@ -46,7 +46,8 @@ export function createPageTranslator(o: {
         o.onNote({ kind: 'cannotTranslate' });
         return null;
       }
-      if (primarySubtag(source) === primarySubtag(o.target)) return null;
+      // The module skips a page already in the target itself; it needs the source back to show the chip.
+      if (primarySubtag(source) === primarySubtag(o.target)) return source;
       const status = await langPackStatus(nativeCode(source), nativeCode(o.target));
       if (status === 'installed') return source;
       if (status === 'downloadable') o.onNote({ kind: 'packMissing', source, target: o.target });

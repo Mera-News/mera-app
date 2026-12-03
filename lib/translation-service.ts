@@ -1835,6 +1835,7 @@ export async function preparePageLanguage(source: string, target: string): Promi
         const result = await enqueueTranslationTask(
             async (ctx) => {
                 if (Platform.OS === 'android') {
+                    // shortcut: this download holds the one translation slot for up to 180 s and nothing cancels it when the browser closes, so feed translation waits behind it; give the fetch its own lane or release it on close once measured on a device.
                     // expo-translate-text has no prepare on Android: a translate call is what makes ML Kit fetch the model.
                     await callNativeWithTimeout({ '0': '.' }, src, target, PREPARE_CALL_TIMEOUT_MS, ctx, false);
                     return true;

@@ -90,10 +90,12 @@ export function useBrowserScreen(p: BrowserParams) {
   const away = useRef(false);
   const awaySubscribe = useRef(false);
   const statusKind = useRef<'translating' | 'keep' | null>(null);
-  const latest = useRef({ nav, setup, panel: null as Panel });
+  // The current page, written synchronously by onNavigation: two events in one tick must each see the last.
+  const navRef = useRef(nav);
+  const latest = useRef({ setup, panel: null as Panel });
   useEffect(() => {
-    latest.current = { nav, setup, panel };
-  }, [nav, setup, panel]);
+    latest.current = { setup, panel };
+  }, [setup, panel]);
 
   const say = useCallback((s: Status, sticky = false, kind: 'translating' | 'keep' | null = null) => {
     if (timer.current) clearTimeout(timer.current);
@@ -137,6 +139,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const onNote = useCallback(
     (n: TranslatorNote) => {
       if (n.kind === 'packMissing') {
+        setPageSource(n.source); // the chip shows beside the Get line: an installed language may still do
         // Sticky until the reader acts: Get is the one place Apple's download sheet may appear.
         missingPack.current = { source: n.source, target: n.target };
         say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true, 'keep');
@@ -172,7 +175,7 @@ export function useBrowserScreen(p: BrowserParams) {
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (latest.current.panel) setPanel(null);
-      else if (latest.current.nav.canGoBack) view.current?.goBack();
+      else if (navRef.current.canGoBack) view.current?.goBack();
       else router.back();
       return true;
     });
@@ -214,7 +217,7 @@ export function useBrowserScreen(p: BrowserParams) {
       }
       if (e.reason === 'scheme') {
         // The record and the restart hold come first: the OS may kill the app once we leave.
-        await saveResume({ url: latest.current.nav.url, siteKey, publicationName: p.publicationName ?? null, at: Date.now(), purpose: p.purpose === 'subscribe' ? 'subscribe' : 'read' }).catch(() => {});
+        await saveResume({ url: navRef.current.url, siteKey, publicationName: p.publicationName ?? null, at: Date.now(), purpose: p.purpose === 'subscribe' ? 'subscribe' : 'read' }).catch(() => {});
         holdRestartAcrossPurchase('browser-handoff');
         away.current = true;
         awaySubscribe.current = p.purpose === 'subscribe';
@@ -239,7 +242,7 @@ export function useBrowserScreen(p: BrowserParams) {
     setStatusVisible(false);
     bumpPageEpoch();
     // Remount on the current page: the translator asks for the pack again from scratch.
-    setStartUrl(latest.current.nav.url);
+    setStartUrl(navRef.current.url);
     setViewKey((k) => k + 1);
   }, [say, t]);
 
@@ -271,7 +274,7 @@ export function useBrowserScreen(p: BrowserParams) {
       setPanel(null);
       if (getting) return;
       if (code === 'original') {
-        offUrl.current = latest.current.nav.url;
+        offUrl.current = navRef.current.url;
         setTranslationOn(false);
         return;
       }
@@ -299,12 +302,36 @@ export function useBrowserScreen(p: BrowserParams) {
     [getting, options, pageSource, say, t, native],
   );
 
+  // The view reports load progress through onNavigation: a tick that changes nothing must not re-render the screen.
+  const onNavigation = useCallback((e: { url: string; canGoBack: boolean; canGoForward: boolean }) => {
+    const prev = navRef.current;
+    if (prev.url === e.url && prev.canGoBack === e.canGoBack && prev.canGoForward === e.canGoForward) return;
+    navRef.current = { url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward };
+    if (pageKey(prev.url) !== pageKey(e.url)) setPageSource(null);
+    setNav(navRef.current);
+    // Original holds for the page it was picked on; the next page translates again.
+    if (offUrl.current && pageKey(offUrl.current) !== pageKey(e.url)) {
+      offUrl.current = null;
+      setTranslationOn(true);
+    }
+  }, []);
+  const reload = useCallback(() => view.current?.reload(), []);
+  const openExternal = useCallback(() => void Linking.openURL(navRef.current.url), []);
+  const share = useCallback(() => void Share.share({ message: appendReferrer(stripReferrer(navRef.current.url), 'share') }), []);
+  const deleteSiteData = useCallback(() => {
+    wipeOnClose.current = true;
+    router.back();
+  }, []);
+  const toggleLang = useCallback(() => togglePanel('lang'), [togglePanel]);
+  const toggleMenu = useCallback(() => togglePanel('menu'), [togglePanel]);
+  const onPick = useCallback((c: string) => void pickLanguage(c), [pickLanguage]);
+
   const setSiteCookieMode = useCallback(
     async (mode: CookieMode | null) => {
       await saveSiteMode(siteKey, mode);
       const def = useBrowserSettingsStore.getState().cookieMode;
       // The view remounts for the new level: restart it on the page the reader is on.
-      setStartUrl(latest.current.nav.url);
+      setStartUrl(navRef.current.url);
       setSetup((s) => (s ? { ...s, consent: mode ?? def, override: mode } : s));
       setPanel(null);
     },
@@ -322,16 +349,14 @@ export function useBrowserScreen(p: BrowserParams) {
   // The chip: only once the page's language is known, and never on a phone that cannot translate.
   const translatedTo = tstate && (tstate.state === 'done' || tstate.state === 'translating') ? tstate.target : null;
   const canTranslate = deviceCanTranslate() && canTranslateIntoLanguage(appLanguage);
-  const chip =
-    !translation || !canTranslate || !(pageSource || getting || translatedTo)
-      ? null
-      : {
-          mode: (getting ? 'getting' : translatedTo ? (tstate?.state === 'translating' ? 'translating' : 'translated') : 'original') as 'getting' | 'translating' | 'translated' | 'original',
-          name: native(getting ?? translatedTo ?? pageSource ?? ''),
-          current: translatedTo,
-          source: pageSource,
-          pageName: native(pageSource ?? ''),
-        };
+  const chipOn = !!translation && canTranslate && !!(pageSource || getting || translatedTo);
+  const chipMode = (getting ? 'getting' : translatedTo ? (tstate?.state === 'translating' ? 'translating' : 'translated') : 'original') as 'getting' | 'translating' | 'translated' | 'original';
+  const chipName = native(getting ?? translatedTo ?? pageSource ?? '');
+  const chipPageName = native(pageSource ?? '');
+  const chip = useMemo(
+    () => (chipOn ? { mode: chipMode, name: chipName, current: translatedTo, pageName: chipPageName } : null),
+    [chipOn, chipMode, chipName, translatedTo, chipPageName],
+  );
 
   return {
     setup,
@@ -348,7 +373,9 @@ export function useBrowserScreen(p: BrowserParams) {
     setMenuLevel,
     storageLine,
     close,
-    togglePanel,
+    toggleLang,
+    toggleMenu,
+    onPick,
     closePanel,
     closeThen,
     options,
@@ -357,15 +384,7 @@ export function useBrowserScreen(p: BrowserParams) {
     chip,
     setSiteCookieMode,
     cookieOverride: setup?.override ?? null,
-    onNavigation: (e: { url: string; canGoBack: boolean; canGoForward: boolean }) => {
-      if (pageKey(latest.current.nav.url) !== pageKey(e.url)) setPageSource(null);
-      setNav({ url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward });
-      // Original holds for the page it was picked on; the next page translates again.
-      if (offUrl.current && pageKey(offUrl.current) !== pageKey(e.url)) {
-        offUrl.current = null;
-        setTranslationOn(true);
-      }
-    },
+    onNavigation,
     onTranslationState: (e: { state: string; source?: string; target?: string }) => {
       if (e.source) setPageSource(e.source);
       setTstate({ state: e.state, target: e.target ?? target });
@@ -391,12 +410,9 @@ export function useBrowserScreen(p: BrowserParams) {
       statusKind.current = null;
       setStatusVisible(false);
     },
-    reload: () => view.current?.reload(),
-    openExternal: () => void Linking.openURL(nav.url),
-    share: () => void Share.share({ message: appendReferrer(stripReferrer(nav.url), 'share') }),
-    deleteSiteData: () => {
-      wipeOnClose.current = true;
-      router.back();
-    },
+    reload,
+    openExternal,
+    share,
+    deleteSiteData,
   };
 }

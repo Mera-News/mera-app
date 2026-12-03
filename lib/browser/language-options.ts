@@ -23,8 +23,10 @@ export const sameLanguage = (a: string, b: string): boolean => {
 };
 
 export async function pageLanguageOptions(source: string, appLanguage: string): Promise<LanguageOption[]> {
+  // The translator and the module skip any pair sharing a primary tag, so zh-Hant on a zh-Hans page would do nothing.
+  const own = primarySubtag(canon(source));
   const rows = await Promise.all(
-    SUPPORTED_LANGUAGES.filter((l) => !sameLanguage(l.code, source)).map(async (l) => ({
+    SUPPORTED_LANGUAGES.filter((l) => primarySubtag(canon(l.code)) !== own).map(async (l) => ({
       code: l.code as string,
       native: l.native as string,
       status: await langPackStatus(nativeCode(source), nativeCode(l.code)),

@@ -13,11 +13,11 @@ export interface BrowserLanguagePanelProps {
   /** The language the page is shown in, or null for the original. */
   current: string | null;
   options: LanguageOption[];
-  onPick: (code: string | 'original') => void;
+  onPick: (code: string) => void;
 }
 
 /** "Show this page in": the original, then each language this phone can translate the page into. */
-const BrowserLanguagePanel: React.FC<BrowserLanguagePanelProps> = ({ pageName, current, options, onPick }) => {
+const BrowserLanguagePanelBase: React.FC<BrowserLanguagePanelProps> = ({ pageName, current, options, onPick }) => {
   const { t } = useTranslation();
   const colors = useColors();
   const shown = current ? options.find((o) => o.code === current) : undefined;
@@ -46,4 +46,4 @@ const BrowserLanguagePanel: React.FC<BrowserLanguagePanelProps> = ({ pageName, c
   );
 };
 
-export default BrowserLanguagePanel;
+export default React.memo(BrowserLanguagePanelBase);

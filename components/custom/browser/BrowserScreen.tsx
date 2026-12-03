@@ -8,7 +8,7 @@ import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { BrowserView } from 'mera-news-browser';
-import React from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -40,10 +40,12 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const b = useBrowserScreen(params);
+  // The bar grows with Dynamic Type; panels hang from its measured bottom.
+  const [barBottom, setBarBottom] = useState(insets.top + FRAME);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
-      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }} onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
         <IconButton testID="browser-close" label={t('browser.close')} icon="close" onPress={b.close} />
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }} accessible accessibilityLabel={b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}>
           {b.secure ? <MaterialIcons name="lock" size={14} color={colors.ink3} /> : null}
@@ -51,10 +53,10 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
             {b.host}
           </Text>
         </View>
-        {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} expanded={b.panel === 'lang'} onPress={() => b.togglePanel('lang')} /> : null}
+        {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
         <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={() => b.view.current?.goBack()} disabled={!b.nav.canGoBack} />
         <IconButton testID="browser-forward" label={t('browser.forward')} icon="chevron-right" onPress={() => b.view.current?.goForward()} disabled={!b.nav.canGoForward} />
-        <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={() => b.togglePanel('menu')} />
+        <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
       </View>
       <Appear show={b.statusVisible} rise={0}>
         {b.status ? (
@@ -75,7 +77,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           </View>
         ) : null}
       </Appear>
-      <View style={{ flex: 1 }}>
+      <View testID="browser-page" style={{ flex: 1 }} importantForAccessibility={b.panel ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={!!b.panel}>
         {b.setup ? (
           <BrowserView
             key={b.viewKey}
@@ -94,7 +96,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           />
         ) : null}
       </View>
-      <BrowserPanel open={b.panel === 'menu'} top={insets.top + FRAME} onClose={b.closePanel} closeLabel={t('browser.close')} testID="browser-menu">
+      <BrowserPanel open={b.panel === 'menu'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-menu">
         <BrowserMenu
           level={b.menuLevel}
           onLevel={b.setMenuLevel}
@@ -110,8 +112,8 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
         />
       </BrowserPanel>
       {b.chip ? (
-        <BrowserPanel open={b.panel === 'lang'} top={insets.top + FRAME} onClose={b.closePanel} closeLabel={t('browser.close')} testID="browser-lang-panel">
-          <BrowserLanguagePanel pageName={b.chip.pageName} current={b.chip.current} options={b.options} onPick={(c) => void b.pickLanguage(c)} />
+        <BrowserPanel open={b.panel === 'lang'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-lang-panel">
+          <BrowserLanguagePanel pageName={b.chip.pageName} current={b.chip.current} options={b.options} onPick={b.onPick} />
         </BrowserPanel>
       ) : null}
     </View>

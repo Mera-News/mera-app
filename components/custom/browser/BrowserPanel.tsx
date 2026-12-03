@@ -25,7 +25,7 @@ interface RowProps {
   destructive?: boolean;
 }
 
-export const PanelRow: React.FC<RowProps> = ({ testID, label, icon, selected, radio, detail, accessibilityLabel, trailingIcon, onPress, chevron, destructive }) => {
+const PanelRowBase: React.FC<RowProps> = ({ testID, label, icon, selected, radio, detail, accessibilityLabel, trailingIcon, onPress, chevron, destructive }) => {
   const colors = useColors();
   const ink = destructive ? colors.negative : colors.ink;
   return (
@@ -55,6 +55,8 @@ export const PanelRow: React.FC<RowProps> = ({ testID, label, icon, selected, ra
   );
 };
 
+export const PanelRow = React.memo(PanelRowBase);
+
 export interface BrowserPanelProps {
   open: boolean;
   /** Distance from the screen top to the bottom of the bar. */
@@ -76,6 +78,7 @@ export const BrowserPanel: React.FC<BrowserPanelProps> = ({ open, top, onClose, 
       <Appear show={open} rise={8}>
         <View
           testID={testID}
+          accessibilityViewIsModal={open}
           style={{
             maxHeight: height * 0.6,
             backgroundColor: colors.surface,

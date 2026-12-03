@@ -3,6 +3,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
+import { pageLanguageOptions } from '@/lib/browser/language-options';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -29,7 +30,7 @@ jest.mock('expo-translate-text', () => ({
 jest.mock('@/lib/lang-packs', () => ({ __esModule: true, langPackStatus: jest.fn(), detectLanguage: jest.fn() }));
 jest.mock('mera-news-browser', () => {
   const R = require('react');
-  const view: { props: any; mounts: number } = { props: null, mounts: 0 };
+  const view: { props: any; mounts: number; renders: number } = { props: null, mounts: 0, renders: 0 };
   return {
     __view: view,
     isBrowserAvailable: () => true,
@@ -40,6 +41,7 @@ jest.mock('mera-news-browser', () => {
     wipeAll: jest.fn(),
     BrowserView: R.forwardRef((p: any, ref: any) => {
       view.props = p;
+      view.renders += 1;
       R.useEffect(() => {
         view.mounts += 1;
       }, []);
@@ -53,7 +55,7 @@ const device = jest.requireMock('expo-device') as { isDevice: boolean };
 const prepare = jest.requireMock('expo-translate-text').onPrepareTranslation as jest.Mock;
 const packs = jest.requireMock('@/lib/lang-packs').langPackStatus as jest.Mock;
 const wipeSite = () => (require('mera-news-browser') as any).wipeSite as jest.Mock;
-const view = () => (require('mera-news-browser') as any).__view as { props: any; mounts: number };
+const view = () => (require('mera-news-browser') as any).__view as { props: any; mounts: number; renders: number };
 
 // From French: German is on the phone, Spanish and Hindi are not, Japanese cannot be done.
 const PACKS: Record<string, string> = { en: 'installed', de: 'installed', es: 'downloadable', hi: 'downloadable' };
@@ -63,6 +65,18 @@ const mount = () => render(<BrowserScreen url="https://pub.com/story" publicatio
 const state = async (e: { state: string; source?: string; target: string }) => {
   await waitFor(() => expect(view().props).not.toBeNull());
   await act(async () => view().props.onTranslationState(e));
+};
+// What the module does with the translator's answer: skipped (with the source) when the page is
+// already in the target, else translating. The seam between translator.ts and the module.
+const baseOf = (l: string) => l.toLowerCase().split(/[-_]/)[0];
+const loadPage = async (url: string, declaredLanguage: string) => {
+  await waitFor(() => expect(view().props?.translation).toBeTruthy());
+  await act(async () => {
+    const tr = view().props.translation;
+    const source = await tr.resolveSource({ url, declaredLanguage, sample: 'x' });
+    const skip = !source || baseOf(source) === baseOf(tr.target);
+    view().props.onTranslationState({ state: skip ? 'skipped' : 'translating', source: source ?? undefined, target: tr.target });
+  });
 };
 const open = async () => {
   await act(async () => fireEvent.press(screen.getByTestId('browser-lang-chip')));
@@ -85,7 +99,7 @@ describe('the language chip', () => {
     await waitFor(() => expect(view().props).not.toBeNull());
     expect(screen.queryByTestId('browser-lang-chip')).toBeNull();
     await state({ state: 'done', source: 'fr', target: 'en' });
-    expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: English. Change language');
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: Français. Change language');
   });
 
   it('is not drawn on a phone that cannot translate', async () => {
@@ -99,6 +113,34 @@ describe('the language chip', () => {
     await mount();
     await state({ state: 'skipped', source: 'fr', target: 'en' });
     expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: Français. Change language');
+  });
+
+  it('shows the plain chip for a page already in the reader\'s language', async () => {
+    await mount();
+    await loadPage('https://pub.com/en-page', 'en');
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: English. Change language');
+  });
+
+  it('shows the chip beside the Get line when the language pack is missing', async () => {
+    packs.mockImplementation(async () => 'downloadable');
+    await mount();
+    await loadPage('https://pub.com/ja-page', 'ja');
+    expect(await screen.findByText(/Get English on this phone/)).toBeTruthy();
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: 日本語. Change language');
+  });
+
+  it('speaks the language shown and that work is under way, not only the page language', async () => {
+    await mount();
+    await state({ state: 'translating', source: 'fr', target: 'de' });
+    const chip = screen.getByTestId('browser-lang-chip');
+    expect(chip.props.accessibilityLabel).toBe('Page language: Français. Change language');
+    expect(chip.props.accessibilityValue).toEqual({ text: 'Deutsch' });
+    expect(chip.props.accessibilityState).toMatchObject({ busy: true });
+  });
+
+  it('never offers a language with the page\'s own primary tag', async () => {
+    const codes = (await pageLanguageOptions('zh-Hans', 'en')).map((o) => o.code);
+    expect(codes.some((c) => c.startsWith('zh'))).toBe(false);
   });
 
   it('lists the original, the shown language, then app language, installed, downloadable; leaves out unsupported and the page language', async () => {
@@ -146,7 +188,7 @@ describe('picking a language', () => {
     await act(async () => fireEvent.press(screen.getByTestId('browser-lang-hi')));
     expect(await screen.findByText("हिन्दी didn't download. Try again.")).toBeTruthy();
     expect(view().props.translation.target).toBe('en');
-    expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: English. Change language');
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English' });
   });
 
   it('Original turns translation off', async () => {
@@ -167,8 +209,81 @@ describe('picking a language', () => {
   });
 
   it('starts a new browser in the app language, whatever the last one picked', async () => {
+    const first = await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-de')));
+    expect(view().props.translation.target).toBe('de');
+    await act(async () => first.unmount());
+    view().props = null;
     await mount();
     await waitFor(() => expect(view().props?.translation?.target).toBe('en'));
+  });
+
+  it('Original holds for its page, and translation returns on the next page', async () => {
+    await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-original')));
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/story#x', canGoBack: true, canGoForward: false }));
+    expect(view().props.translation.enabled).toBe(false);
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/next', canGoBack: true, canGoForward: false }));
+    expect(view().props.translation.enabled).toBe(true);
+  });
+});
+
+describe('load progress', () => {
+  it('does not re-render the screen when a tick repeats what it already knows', async () => {
+    await mount();
+    await waitFor(() => expect(view().props).not.toBeNull());
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/story', canGoBack: true, canGoForward: false }));
+    const before = view().renders;
+    await act(async () => {
+      for (let i = 0; i < 5; i++) view().props.onNavigation({ url: 'https://pub.com/story', canGoBack: true, canGoForward: false });
+    });
+    expect(view().renders).toBe(before);
+  });
+});
+
+describe('the panels', () => {
+  it('close on a tap outside, on the same button, and swap to the other button\'s panel', async () => {
+    await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-panel-scrim')));
+    await waitFor(() => expect(screen.queryAllByRole('radio')).toHaveLength(0));
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-chip')));
+    await waitFor(() => expect(screen.queryAllByRole('radio')).toHaveLength(0));
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-more')));
+    await screen.findByTestId('browser-menu-reload');
+    await waitFor(() => expect(screen.queryAllByRole('radio')).toHaveLength(0));
+  });
+
+  it('close first on the hardware back button', async () => {
+    const BackHandler = require('react-native').BackHandler;
+    const handlers: (() => boolean)[] = [];
+    const spy = jest.spyOn(BackHandler, 'addEventListener').mockImplementation(((_e: string, h: () => boolean) => {
+      handlers.push(h);
+      return { remove: jest.fn() };
+    }) as any);
+    await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await open();
+    await act(async () => void handlers[handlers.length - 1]());
+    await waitFor(() => expect(screen.queryAllByRole('radio')).toHaveLength(0));
+    spy.mockRestore();
+  });
+
+  it('keep the page out of reach of a screen reader while open, and label the scrim apart from Close', async () => {
+    await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(screen.getByTestId('browser-page', { includeHiddenElements: true }).props.importantForAccessibility).not.toBe('no-hide-descendants');
+    await open();
+    expect(screen.getByTestId('browser-page', { includeHiddenElements: true }).props.importantForAccessibility).toBe('no-hide-descendants');
+    expect(screen.getByTestId('browser-lang-panel-scrim').props.accessibilityLabel).toBe('Dismiss');
+    expect(screen.getByTestId('browser-lang-panel').props.accessibilityViewIsModal).toBe(true);
   });
 });
 

@@ -37,7 +37,7 @@ describe('resolveSource', () => {
 
   it('leaves a page already in the app language alone, silently', async () => {
     const { tr, notes } = make();
-    expect(await tr.resolveSource(page({ declaredLanguage: 'en-GB' }))).toBeNull();
+    expect(await tr.resolveSource(page({ declaredLanguage: 'en-GB' }))).toBe('en'); // the module skips it, and needs the source for the chip
     expect(notes).toEqual([]);
   });
 
