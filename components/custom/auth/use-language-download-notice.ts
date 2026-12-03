@@ -1,4 +1,4 @@
-// When the language download notice shows (LanguageDownloadNotice.tsx), for
+// When the language download banner shows (LanguageNameList.tsx LanguageBanner), for
 // first launch and Settings > Language alike.
 //
 // Owner rule: ONLY while the download runs. JS gets no sheet event, so it

@@ -20,7 +20,7 @@ import logger from '@/lib/logger';
  * that line was a native crash. Two copies of this cannot be allowed to drift.
  *
  * NO PICKER MODAL, ON PURPOSE. Both callers pick from an INLINE list
- * (auth/LanguageSelector), so the probe runs at once. The probe presents
+ * (auth/LanguageNameList), so the probe runs at once. The probe presents
  * Apple's system download sheet from inside the native call, and presenting it
  * while a view controller is mid-dismissal crashed the app on every language
  * switch. A caller that puts the list in a modal again must wait for the

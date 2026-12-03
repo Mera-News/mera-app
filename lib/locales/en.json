@@ -46,12 +46,8 @@
     "track": {
       "beforeYouStart": "Before you start",
       "chooseLanguage": "Choose your language",
-      "downloadA11y": "Download {{language}}",
-      "gettingReadyIos": "Tap ↓ next to each language on the sheet below, then wait here. Keep Mera open.",
-      "gettingReadyTitle": "Getting {{language}} ready",
       "notHereBody": "Download the language pack, or use one of the languages already here.",
       "notHereTitle": "{{language}} isn't on this phone yet",
-      "phoneLanguage": "Your phone's language",
       "gettingReadyAndroid": "Downloading now. Keep Mera open, this takes a moment.",
       "downloadFailedBody": "The download didn't finish. Check your connection and try again."
     },
@@ -846,10 +842,6 @@
     "later": "Later",
     "translationUnavailableTitle": "Translation unavailable",
     "translationUnsupportedOnThisIos": "Your version of iOS can't translate into {{language}}, so English is shown instead. Updating iOS will enable it.",
-    "downloadHintNowPrefix": "Tap the",
-    "downloadHintNowSuffix": "next to each language in the sheet below to start the download.",
-    "switchingTitle": "Setting up {{language}}…",
-    "switchingNudge": "Your device is preparing the {{language}} translation pack. Keep this screen open until it finishes. If you leave now, news articles will stay in English.",
     "switchingCancel": "Stop switching language",
     "switchFailedTitle": "Couldn't switch to {{language}}",
     "switchFailedBody": "The {{language}} translation pack couldn't be prepared, so you're still using {{previous}}. It may still be downloading. Try again in a moment.",

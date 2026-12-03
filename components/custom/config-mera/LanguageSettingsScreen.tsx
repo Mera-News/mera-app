@@ -1,19 +1,21 @@
 import { Box } from '@/components/ui/box';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
-import LanguageDownloadNotice, { useLanguageDownloadNotice } from '@/components/custom/auth/LanguageDownloadNotice';
-import LanguageSelector from '@/components/custom/auth/LanguageSelector';
+import { offeredLanguages } from '@/components/custom/auth/language-options';
+import LanguageNameList, { LanguageBanner } from '@/components/custom/auth/LanguageNameList';
+import { useLanguageDownloadNotice } from '@/components/custom/auth/use-language-download-notice';
+import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { requestRestart } from '@/lib/app-restart';
 import { needsRtlRestart } from '@/lib/i18n';
 import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useLanguageSwitch, LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
-import LanguageSwitchProgress from '@/components/custom/config-mera/LanguageSwitchProgress';
 import VideoPlayerModal from '@/components/custom/VideoPlayerModal';
 import { Text } from '@/components/ui/text';
 import { guideVideoUrl } from '@/lib/config/branding';
 import { useColors } from '@/lib/theme/tokens';
+import { resolveUiLocale } from '@/lib/translation-service';
 import React, { useCallback, useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View, useWindowDimensions } from 'react-native';
 import { showDialog } from '@/lib/dialog';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -30,6 +32,9 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
     const { t } = useTranslation();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
     const phone = useMemo(() => phoneLanguage(), []);
+    // The app's own language stays listed even where the phone cannot translate into it.
+    const languages = useMemo(() => offeredLanguages(phone, appLanguage), [phone, appLanguage]);
+    const { width } = useWindowDimensions();
     const colors = useColors();
     const [guideOpen, setGuideOpen] = useState(false);
 
@@ -131,44 +136,64 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                     />
                 </Box>
 
-                {/* The first-launch selector itself (auth/LanguageSelector), applied
-                    on pick, under the switch's progress. The list scrolls in
-                    its box. */}
-                <View style={{ flex: 1, minHeight: 0, paddingHorizontal: 14, paddingTop: SUBPAGE_TOP_GAP, paddingBottom: insets.bottom + 16, gap: 12 }}>
-                    {/* One piece of feedback at a time: while the download
-                        notice is up, the progress card stays away. */}
-                    {busy && pendingCode && !noticeCode ? <LanguageSwitchProgress code={pendingCode} onCancel={cancel} /> : null}
-                    <LanguageSelector
-                        appLanguage={appLanguage}
-                        phone={phone}
-                        busy={busy}
-                        pendingCode={pendingCode}
-                        locked={busy}
-                        onPick={pick}
-                        testIDPrefix="language-option"
-                        keepCurrent
-                    />
-                    {/* The only place the phone-language guide lives: pages translate
-                        into the phone's language, not the app's. */}
-                    <Pressable
-                        testID="language-phone-guide"
-                        accessibilityRole="link"
-                        accessibilityLabel={`${t('language.phoneGuideBody')} ${t('language.phoneGuideWatch')}`}
-                        disabled={busy}
-                        onPress={() => setGuideOpen(true)}
-                        style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 }}
-                    >
-                        {/* The whole line opens the video; "Watch" is what reads as the link. */}
-                        <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 20 }}>
-                            {t('language.phoneGuideBody')}{' '}
-                            <Text style={{ color: colors.accentText, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>
-                                {t('language.phoneGuideWatch')}
+                {/* The first-launch list (auth/LanguageNameList), applied on pick. */}
+                <LanguageNameList
+                    languages={languages}
+                    picked={busy && pendingCode ? pendingCode : appLanguage}
+                    locked={busy}
+                    onPick={pick}
+                    testIDPrefix="language-option"
+                    testID="language-list"
+                    style={{ marginTop: SUBPAGE_TOP_GAP }}
+                />
+                <View style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 16, minHeight: 64, alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                    {busy ? (
+                        <>
+                            {Platform.OS === 'android' ? (
+                                <View
+                                    accessible
+                                    accessibilityRole="progressbar"
+                                    accessibilityLabel={t('auth.track.gettingReadyAndroid')}
+                                    testID="language-switch-loader"
+                                >
+                                    <IndeterminateBar width={Math.max(120, width - 80)} height={2} />
+                                </View>
+                            ) : null}
+                            {/* The only way out while Back is locked. Written in the language the reader is
+                                leaving, so a mistapped script never hides its own exit. */}
+                            <Pressable
+                                testID="language-switch-cancel"
+                                accessibilityRole="button"
+                                onPress={cancel}
+                                style={{ minHeight: 44, minWidth: 120, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' }}
+                            >
+                                <Text style={{ color: colors.ink2, fontSize: 15, lineHeight: 22, fontWeight: '600' }}>
+                                    {t('language.switchingCancel', { lng: resolveUiLocale(appLanguage) ?? 'en' })}
+                                </Text>
+                            </Pressable>
+                        </>
+                    ) : (
+                        /* The only place the phone-language guide lives: pages translate
+                           into the phone's language, not the app's. */
+                        <Pressable
+                            testID="language-phone-guide"
+                            accessibilityRole="link"
+                            accessibilityLabel={`${t('language.phoneGuideBody')} ${t('language.phoneGuideWatch')}`}
+                            onPress={() => setGuideOpen(true)}
+                            style={{ minHeight: 44, justifyContent: 'center' }}
+                        >
+                            {/* The whole line opens the video; "Watch" is what reads as the link. */}
+                            <Text style={{ color: colors.muted, fontSize: 14, lineHeight: 21, textAlign: 'center' }}>
+                                {t('language.phoneGuideBody')}{' '}
+                                <Text style={{ color: colors.accentText, fontSize: 14, lineHeight: 21, fontWeight: '600' }}>
+                                    {t('language.phoneGuideWatch')}
+                                </Text>
                             </Text>
-                        </Text>
-                    </Pressable>
+                        </Pressable>
+                    )}
                 </View>
                 {/* Last, so it paints over the page while Apple's sheet is up. */}
-                <LanguageDownloadNotice code={noticeCode} top={insets.top + 8} />
+                {Platform.OS === 'android' ? null : <LanguageBanner code={noticeCode} top={insets.top + 8} testID="language-banner" />}
                 <VideoPlayerModal
                     visible={guideOpen}
                     uri={guideVideoUrl('phone-language', appLanguage)}

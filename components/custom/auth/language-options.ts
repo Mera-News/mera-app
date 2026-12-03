@@ -1,4 +1,4 @@
-// The languages the one language selector offers (LanguageSelector.tsx):
+// The languages the one language list offers (LanguageNameList.tsx):
 // English and those this phone can translate into (owner rule: a language the
 // phone cannot translate into is never offered), the phone's own first and
 // English second. Settings passes the language the app is IN as `current`, so
