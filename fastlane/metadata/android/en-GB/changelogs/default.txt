@@ -1,1 +1,1 @@
-Bugfixes and performance improvements.
+Faster replies from Mera, a customizable Feed, a simpler start, and a refreshed look. Plus performance improvements and bug fixes.

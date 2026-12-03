@@ -1,1 +1,1 @@
-Sửa lỗi và cải thiện hiệu suất.
+Phản hồi nhanh hơn từ Mera, Bảng tin có thể tùy chỉnh, cách bắt đầu đơn giản hơn và giao diện mới. Ngoài ra còn có cải thiện hiệu năng và sửa lỗi.

@@ -1,1 +1,1 @@
-Hata düzeltmeleri ve performans iyileştirmeleri.
+Mera'dan daha hızlı yanıtlar, özelleştirilebilir bir Akış, daha sade bir başlangıç ve yenilenmiş bir görünüm. Ayrıca performans iyileştirmeleri ve hata düzeltmeleri.
