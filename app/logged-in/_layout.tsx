@@ -169,6 +169,10 @@ export default function LoggedInLayout() {
           options={{ headerShown: false, animation: 'none' }}
         />
         <Stack.Screen
+          name="browser"
+          options={{ headerShown: false, presentation: 'fullScreenModal', animation: fade }}
+        />
+        <Stack.Screen
           name="publication-history"
           options={{
             headerShown: false,
