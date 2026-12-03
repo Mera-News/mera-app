@@ -1,0 +1,105 @@
+// The in-app browser's stored state (kept sites, cookie levels, the resume record) and the
+// open/close rules over it. The keep rule itself is the client's `site-keep`; this file only
+// loads, saves and wipes. The settings service reaches the database, so it is required at call time.
+
+import {
+  BROWSER_COOKIE_MODE_KEY,
+  BROWSER_COOKIE_SITE_MODES_KEY,
+  BROWSER_KEPT_SITES_KEY,
+  BROWSER_RESUME_KEY,
+  containerFor,
+  parseCookieMode,
+  parseCookieSiteModes,
+  parseKeptSites,
+  parseResume,
+  reconcile,
+  serializeCookieSiteModes,
+  serializeKeptSites,
+  serializeResume,
+  settleProvisional,
+  type BrowserResume,
+  type CookieMode,
+  type KeepKind,
+  type KeptSites,
+} from '@/lib/browser/site-keep';
+
+type Settings = typeof import('@/lib/database/services/setting-service');
+const settings = () => require('@/lib/database/services/setting-service') as Settings;
+type Browser = typeof import('mera-news-browser');
+const browser = (): Browser | null => {
+  try {
+    return require('mera-news-browser') as Browser;
+  } catch {
+    return null; // an older binary has no native module
+  }
+};
+
+export const loadKeptSites = async (): Promise<KeptSites> => parseKeptSites(await settings().getSetting(BROWSER_KEPT_SITES_KEY));
+const saveKeptSites = (k: KeptSites) => settings().setSetting(BROWSER_KEPT_SITES_KEY, serializeKeptSites(k));
+
+export const loadCookieDefault = async (): Promise<CookieMode> => parseCookieMode(await settings().getSetting(BROWSER_COOKIE_MODE_KEY));
+export const saveCookieDefault = (m: CookieMode) => settings().setSetting(BROWSER_COOKIE_MODE_KEY, m);
+
+export const loadSiteModes = async () => parseCookieSiteModes(await settings().getSetting(BROWSER_COOKIE_SITE_MODES_KEY));
+/** `null` returns the site to the default. */
+export async function saveSiteMode(siteKey: string, mode: CookieMode | null): Promise<void> {
+  const all = await loadSiteModes();
+  if (mode === null) delete all[siteKey];
+  else all[siteKey] = mode;
+  await settings().setSetting(BROWSER_COOKIE_SITE_MODES_KEY, serializeCookieSiteModes(all));
+}
+
+export const loadResume = async (): Promise<BrowserResume | null> => parseResume(await settings().getSetting(BROWSER_RESUME_KEY));
+export const saveResume = (r: BrowserResume) => settings().setSetting(BROWSER_RESUME_KEY, serializeResume(r));
+export const clearResume = () => settings().setSetting(BROWSER_RESUME_KEY, '');
+
+interface SiteArgs {
+  siteKey: string;
+  publicationName?: string | null;
+  /** Normalized preferredPublications; must have loaded. */
+  starred: ReadonlySet<string>;
+}
+
+/** Decide the container for an open, and remember a newly kept site. */
+export async function chooseContainer(a: SiteArgs & { purpose?: 'read' | 'subscribe' }): Promise<KeepKind> {
+  await swept;
+  const kept = await loadKeptSites();
+  const { kind, nextKept } = containerFor({ ...a, kept });
+  if (kind === 'kept' && nextKept !== kept && JSON.stringify(nextKept) !== JSON.stringify(kept)) await saveKeptSites(nextKept);
+  return kind;
+}
+
+/** On close: a provisional site is kept if it got starred meanwhile, else wiped. */
+export async function settleOnClose(a: SiteArgs & { kind: KeepKind }): Promise<void> {
+  if (a.kind !== 'provisional') return;
+  const kept = await loadKeptSites();
+  const r = settleProvisional({ ...a, kept });
+  if (r.kind === 'kept') await saveKeptSites(r.nextKept);
+  else await browser()?.wipeSite(a.siteKey);
+}
+
+/** After the starred set changed: wipe sites no longer starred. Never call before the set has loaded. */
+export async function reconcileKept(starred: ReadonlySet<string>): Promise<string[]> {
+  const kept = await loadKeptSites();
+  const { wipe, nextKept } = reconcile(starred, kept);
+  if (wipe.length === 0) return [];
+  await saveKeptSites(nextKept);
+  const b = browser();
+  for (const key of wipe) await b?.wipeSite(key);
+  return wipe;
+}
+
+let swept: Promise<unknown> | null = null;
+
+/** Once per launch; a browser that opens meanwhile waits for it (see `chooseContainer`). */
+export function sweepOnBoot(): Promise<unknown> {
+  if (swept) return swept;
+  const b = browser();
+  swept = b?.isBrowserAvailable() ? loadKeptSites().then((k) => b.sweep(Object.keys(k))).catch(() => {}) : Promise.resolve();
+  return swept;
+}
+
+export async function deleteAllSiteData(): Promise<void> {
+  await browser()?.wipeAll();
+  await saveKeptSites({});
+}
