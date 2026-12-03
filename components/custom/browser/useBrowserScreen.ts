@@ -143,7 +143,10 @@ export function useBrowserScreen(p: BrowserParams) {
         // Sticky until the reader acts: Get is the one place Apple's download sheet may appear.
         missingPack.current = { source: n.source, target: n.target };
         say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true, 'keep');
-      } else say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
+      } else {
+        if (n.kind === 'cannotTranslate' && n.source) setPageSource(n.source); // this pair only: the chip stays so the reader can pick another
+        say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
+      }
     },
     [say, t, language],
   );
@@ -229,6 +232,16 @@ export function useBrowserScreen(p: BrowserParams) {
     [say, t, siteKey, p.publicationName, p.purpose],
   );
 
+  // Remount on the current page: the translator asks for the pack again from scratch.
+  const remountPage = useCallback(() => {
+    missingPack.current = null;
+    statusKind.current = null;
+    setStatusVisible(false);
+    bumpPageEpoch();
+    setStartUrl(navRef.current.url);
+    setViewKey((k) => k + 1);
+  }, []);
+
   const getLanguage = useCallback(async () => {
     const pair = missingPack.current;
     if (!pair) return;
@@ -237,14 +250,8 @@ export function useBrowserScreen(p: BrowserParams) {
       ok = await preparePageLanguage(pair.source, pair.target);
     } catch {}
     if (!ok) return say({ text: t('browser.state.cannotTranslate') });
-    missingPack.current = null;
-    statusKind.current = null;
-    setStatusVisible(false);
-    bumpPageEpoch();
-    // Remount on the current page: the translator asks for the pack again from scratch.
-    setStartUrl(navRef.current.url);
-    setViewKey((k) => k + 1);
-  }, [say, t]);
+    remountPage();
+  }, [say, t, remountPage]);
 
   const closePanel = useCallback(() => setPanel(null), []);
   /** The same button closes its own panel; the other button swaps to its panel. */
@@ -280,6 +287,12 @@ export function useBrowserScreen(p: BrowserParams) {
       }
       const opt = options.find((o) => o.code === code);
       const switchTo = () => {
+        // A new target replaces the pack-missing line, and its Get no longer applies.
+        missingPack.current = null;
+        if (statusKind.current === 'keep' && status?.action === 'get') {
+          statusKind.current = null;
+          setStatusVisible(false);
+        }
         offUrl.current = null;
         setChosen(code);
         setTranslationOn(true);
@@ -294,12 +307,16 @@ export function useBrowserScreen(p: BrowserParams) {
       } catch {}
       setGetting(null);
       if (ok) {
-        statusKind.current = null;
-        setStatusVisible(false);
-        switchTo();
+        // The target did not change (the app language was the missing pack): remount to translate.
+        if (code === target) remountPage();
+        else {
+          statusKind.current = null;
+          setStatusVisible(false);
+          switchTo();
+        }
       } else say({ text: t('browser.lang.getFailed', { language: native(code) }) });
     },
-    [getting, options, pageSource, say, t, native],
+    [getting, options, pageSource, say, t, native, target, status, remountPage],
   );
 
   // The view reports load progress through onNavigation: a tick that changes nothing must not re-render the screen.

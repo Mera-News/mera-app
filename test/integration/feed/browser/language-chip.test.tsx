@@ -191,6 +191,34 @@ describe('picking a language', () => {
     expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English' });
   });
 
+  it('remounts when the app language was missing and its download finishes from the chip', async () => {
+    packs.mockImplementation(async () => 'downloadable');
+    prepare.mockResolvedValue({ status: 'prepared' });
+    await mount();
+    await loadPage('https://pub.com/ja-page', 'ja');
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-en')));
+    await waitFor(() => expect(view().mounts).toBe(2));
+    expect(screen.queryByText(/Get English on this phone/)).toBeNull();
+  });
+
+  it('drops the Get line when another installed language is picked', async () => {
+    packs.mockImplementation(async (_s: string, t: string) => (t === 'de' ? 'installed' : 'downloadable'));
+    await mount();
+    await loadPage('https://pub.com/fr-page', 'fr');
+    expect(await screen.findByText(/Get English on this phone/)).toBeTruthy();
+    await open();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-de')));
+    await waitFor(() => expect(screen.queryByText(/Get English on this phone/)).toBeNull());
+  });
+
+  it('keeps the chip on a page whose pair the chosen language cannot do', async () => {
+    packs.mockImplementation(async () => 'unsupported');
+    await mount();
+    await loadPage('https://pub.com/ja-page', 'ja');
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: 日本語. Change language');
+  });
+
   it('Original turns translation off', async () => {
     await mount();
     await state({ state: 'done', source: 'fr', target: 'en' });

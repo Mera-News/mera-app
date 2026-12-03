@@ -52,7 +52,7 @@ describe('resolveSource', () => {
     status.mockResolvedValue('unsupported');
     const a = make();
     expect(await a.tr.resolveSource(page({ declaredLanguage: 'de' }))).toBeNull();
-    expect(a.notes).toEqual([{ kind: 'cannotTranslate' }]);
+    expect(a.notes).toEqual([{ kind: 'cannotTranslate', source: 'de' }]);
     detect.mockResolvedValue(null);
     const b = make();
     expect(await b.tr.resolveSource(page())).toBeNull();

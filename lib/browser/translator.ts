@@ -11,7 +11,7 @@ import type { TranslationOptions } from 'mera-news-browser';
 export type TranslatorNote =
   | { kind: 'packMissing'; source: string; target: string }
   | { kind: 'needsIos18' }
-  | { kind: 'cannotTranslate' };
+  | { kind: 'cannotTranslate'; source?: string };
 
 const sameUrl = (a: string, b: string | undefined) => {
   if (!b) return false;
@@ -51,7 +51,7 @@ export function createPageTranslator(o: {
       const status = await langPackStatus(nativeCode(source), nativeCode(o.target));
       if (status === 'installed') return source;
       if (status === 'downloadable') o.onNote({ kind: 'packMissing', source, target: o.target });
-      else o.onNote(Platform.OS === 'ios' && Number(Platform.Version) < 18 ? { kind: 'needsIos18' } : { kind: 'cannotTranslate' });
+      else o.onNote(Platform.OS === 'ios' && Number(Platform.Version) < 18 ? { kind: 'needsIos18' } : { kind: 'cannotTranslate', source });
       return null;
     },
     translate: (texts, source, target) => translatePageBatch(texts, source, target, { epoch }),
