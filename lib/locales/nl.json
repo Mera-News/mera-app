@@ -3374,7 +3374,9 @@
       "keptSubscribed": "Bewaard omdat je een abonnement op {{publication}} hebt",
       "keptPreferred": "Bewaard omdat je {{publication}} verkiest",
       "cleared": "Gewist als je deze pagina sluit",
-      "shared": "Deze telefoon kan sites niet uit elkaar houden, dus sitegegevens worden gedeeld"
+      "shared": "Deze telefoon kan sites niet uit elkaar houden, dus sitegegevens worden gedeeld",
+      "deleteSiteTitle": "Gegevens van deze site verwijderen?",
+      "deleteSiteBody": "Je wordt uitgelogd bij {{site}}."
     },
     "cookies": {
       "title": "Cookiebanners",
@@ -3392,6 +3394,14 @@
       "deleteAllDone": "Alle sitegegevens verwijderd",
       "delete": "Verwijderen",
       "cancel": "Annuleren"
+    },
+    "lang": {
+      "title": "Deze pagina tonen in",
+      "original": "Origineel",
+      "notOnPhone": "Nog niet op deze telefoon",
+      "getting": "{{language}} wordt voor deze telefoon opgehaald",
+      "getFailed": "{{language}} is niet gedownload. Probeer opnieuw.",
+      "chipLabel": "Paginataal: {{language}}. Taal wijzigen"
     }
   }
 }

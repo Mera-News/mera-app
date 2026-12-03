@@ -3526,7 +3526,9 @@
       "keptSubscribed": "Zachowano, bo subskrybujesz {{publication}}",
       "keptPreferred": "Zachowano, bo wolisz {{publication}}",
       "cleared": "Wyczyszczono po zamknięciu tej strony",
-      "shared": "Ten telefon nie potrafi rozdzielić stron, więc dane stron są wspólne"
+      "shared": "Ten telefon nie potrafi rozdzielić stron, więc dane stron są wspólne",
+      "deleteSiteTitle": "Usunąć dane tej strony?",
+      "deleteSiteBody": "Wylogujesz się z {{site}}."
     },
     "cookies": {
       "title": "Banery z plikami cookie",
@@ -3544,6 +3546,14 @@
       "deleteAllDone": "Wszystkie dane stron usunięte",
       "delete": "Usuń",
       "cancel": "Anuluj"
+    },
+    "lang": {
+      "title": "Pokaż stronę w języku",
+      "original": "Oryginał",
+      "notOnPhone": "Nie ma jeszcze na tym telefonie",
+      "getting": "Pobieranie {{language}} na ten telefon",
+      "getFailed": "Nie udało się pobrać {{language}}. Spróbuj ponownie.",
+      "chipLabel": "Język strony: {{language}}. Zmień język"
     }
   }
 }

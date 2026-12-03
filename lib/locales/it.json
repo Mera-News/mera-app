@@ -3382,7 +3382,9 @@
       "keptSubscribed": "Conservati perché sei abbonato a {{publication}}",
       "keptPreferred": "Conservati perché preferisci {{publication}}",
       "cleared": "Cancellati quando chiudi questa pagina",
-      "shared": "Questo telefono non può tenere separati i siti, quindi i dati del sito sono condivisi"
+      "shared": "Questo telefono non può tenere separati i siti, quindi i dati del sito sono condivisi",
+      "deleteSiteTitle": "Eliminare i dati di questo sito?",
+      "deleteSiteBody": "Uscirai da {{site}}."
     },
     "cookies": {
       "title": "Banner dei cookie",
@@ -3400,6 +3402,14 @@
       "deleteAllDone": "Tutti i dati dei siti eliminati",
       "delete": "Elimina",
       "cancel": "Annulla"
+    },
+    "lang": {
+      "title": "Mostra questa pagina in",
+      "original": "Originale",
+      "notOnPhone": "Non ancora su questo telefono",
+      "getting": "Download di {{language}} per questo telefono",
+      "getFailed": "Il download di {{language}} non è riuscito. Riprova.",
+      "chipLabel": "Lingua della pagina: {{language}}. Cambia lingua"
     }
   }
 }

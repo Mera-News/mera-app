@@ -3350,7 +3350,9 @@
       "keptSubscribed": "Được giữ lại vì bạn đã đăng ký {{publication}}",
       "keptPreferred": "Được giữ lại vì bạn ưu tiên {{publication}}",
       "cleared": "Sẽ xóa khi bạn đóng trang này",
-      "shared": "Điện thoại này không thể tách riêng các trang, nên dữ liệu trang được dùng chung"
+      "shared": "Điện thoại này không thể tách riêng các trang, nên dữ liệu trang được dùng chung",
+      "deleteSiteTitle": "Xóa dữ liệu của trang này?",
+      "deleteSiteBody": "Bạn sẽ bị đăng xuất khỏi {{site}}."
     },
     "cookies": {
       "title": "Banner cookie",
@@ -3368,6 +3370,14 @@
       "deleteAllDone": "Đã xóa toàn bộ dữ liệu trang",
       "delete": "Xóa",
       "cancel": "Hủy"
+    },
+    "lang": {
+      "title": "Hiển thị trang này bằng",
+      "original": "Bản gốc",
+      "notOnPhone": "Chưa có trên điện thoại này",
+      "getting": "Đang tải {{language}} cho điện thoại này",
+      "getFailed": "Chưa tải xong {{language}}. Hãy thử lại.",
+      "chipLabel": "Ngôn ngữ trang: {{language}}. Đổi ngôn ngữ"
     }
   }
 }

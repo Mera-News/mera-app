@@ -3348,7 +3348,9 @@
       "keptSubscribed": "Disimpan karena Anda berlangganan {{publication}}",
       "keptPreferred": "Disimpan karena Anda memilih {{publication}}",
       "cleared": "Dihapus saat Anda menutup halaman ini",
-      "shared": "Ponsel ini tidak bisa memisahkan situs, jadi data situs dibagikan"
+      "shared": "Ponsel ini tidak bisa memisahkan situs, jadi data situs dibagikan",
+      "deleteSiteTitle": "Hapus data situs ini?",
+      "deleteSiteBody": "Anda akan keluar dari {{site}}."
     },
     "cookies": {
       "title": "Banner cookie",
@@ -3366,6 +3368,14 @@
       "deleteAllDone": "Semua data situs dihapus",
       "delete": "Hapus",
       "cancel": "Batal"
+    },
+    "lang": {
+      "title": "Tampilkan halaman ini dalam",
+      "original": "Asli",
+      "notOnPhone": "Belum ada di ponsel ini",
+      "getting": "Mengunduh {{language}} untuk ponsel ini",
+      "getFailed": "{{language}} tidak terunduh. Coba lagi.",
+      "chipLabel": "Bahasa halaman: {{language}}. Ubah bahasa"
     }
   }
 }

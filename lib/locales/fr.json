@@ -3387,7 +3387,9 @@
       "keptSubscribed": "Conservé parce que vous êtes abonné à {{publication}}",
       "keptPreferred": "Conservé parce que vous préférez {{publication}}",
       "cleared": "Effacé à la fermeture de cette page",
-      "shared": "Ce téléphone ne peut pas séparer les sites, donc les données des sites sont partagées"
+      "shared": "Ce téléphone ne peut pas séparer les sites, donc les données des sites sont partagées",
+      "deleteSiteTitle": "Supprimer les données de ce site ?",
+      "deleteSiteBody": "Vous serez déconnecté de {{site}}."
     },
     "cookies": {
       "title": "Bannières de cookies",
@@ -3405,6 +3407,14 @@
       "deleteAllDone": "Toutes les données des sites ont été supprimées",
       "delete": "Supprimer",
       "cancel": "Annuler"
+    },
+    "lang": {
+      "title": "Afficher cette page en",
+      "original": "Original",
+      "notOnPhone": "Pas encore sur ce téléphone",
+      "getting": "Téléchargement de {{language}} pour ce téléphone",
+      "getFailed": "{{language}} n'a pas été téléchargé. Réessayez.",
+      "chipLabel": "Langue de la page : {{language}}. Changer de langue"
     }
   }
 }

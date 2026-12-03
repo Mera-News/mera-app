@@ -3348,7 +3348,9 @@
       "keptSubscribed": "因為你訂閱了{{publication}}而保留",
       "keptPreferred": "因為你偏好{{publication}}而保留",
       "cleared": "關閉此頁面時清除",
-      "shared": "這支手機無法區分網站，因此網站資料是共用的"
+      "shared": "這支手機無法區分網站，因此網站資料是共用的",
+      "deleteSiteTitle": "要刪除這個網站的資料嗎？",
+      "deleteSiteBody": "你將在{{site}}上被登出。"
     },
     "cookies": {
       "title": "Cookie 橫幅",
@@ -3366,6 +3368,14 @@
       "deleteAllDone": "已刪除所有網站資料",
       "delete": "刪除",
       "cancel": "取消"
+    },
+    "lang": {
+      "title": "以下列語言顯示此頁面",
+      "original": "原文",
+      "notOnPhone": "尚未在這支手機上",
+      "getting": "正在為這支手機取得{{language}}",
+      "getFailed": "{{language}}無法下載。請再試一次。",
+      "chipLabel": "頁面語言：{{language}}。變更語言"
     }
   }
 }

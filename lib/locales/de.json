@@ -3374,7 +3374,9 @@
       "keptSubscribed": "Behalten, weil du {{publication}} abonniert hast",
       "keptPreferred": "Behalten, weil du {{publication}} bevorzugst",
       "cleared": "Wird gelöscht, wenn du diese Seite schließt",
-      "shared": "Dieses Telefon kann Websites nicht voneinander trennen, daher werden Websitedaten geteilt"
+      "shared": "Dieses Telefon kann Websites nicht voneinander trennen, daher werden Websitedaten geteilt",
+      "deleteSiteTitle": "Daten dieser Website löschen?",
+      "deleteSiteBody": "Du wirst auf {{site}} abgemeldet."
     },
     "cookies": {
       "title": "Cookie-Banner",
@@ -3392,6 +3394,14 @@
       "deleteAllDone": "Alle Websitedaten gelöscht",
       "delete": "Löschen",
       "cancel": "Abbrechen"
+    },
+    "lang": {
+      "title": "Diese Seite anzeigen in",
+      "original": "Original",
+      "notOnPhone": "Noch nicht auf diesem Telefon",
+      "getting": "{{language}} wird für dieses Telefon geladen",
+      "getFailed": "{{language}} wurde nicht heruntergeladen. Versuch es noch einmal.",
+      "chipLabel": "Seitensprache: {{language}}. Sprache ändern"
     }
   }
 }

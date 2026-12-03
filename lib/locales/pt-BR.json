@@ -3382,7 +3382,9 @@
       "keptSubscribed": "Mantido porque você assina {{publication}}",
       "keptPreferred": "Mantido porque você prefere {{publication}}",
       "cleared": "Apagado quando você fechar esta página",
-      "shared": "Este celular não consegue separar os sites, então os dados do site são compartilhados"
+      "shared": "Este celular não consegue separar os sites, então os dados do site são compartilhados",
+      "deleteSiteTitle": "Apagar os dados deste site?",
+      "deleteSiteBody": "Você vai sair da conta em {{site}}."
     },
     "cookies": {
       "title": "Avisos de cookies",
@@ -3400,6 +3402,14 @@
       "deleteAllDone": "Todos os dados de sites foram apagados",
       "delete": "Apagar",
       "cancel": "Cancelar"
+    },
+    "lang": {
+      "title": "Mostrar esta página em",
+      "original": "Original",
+      "notOnPhone": "Ainda não está neste celular",
+      "getting": "Baixando {{language}} para este celular",
+      "getFailed": "Não foi possível baixar {{language}}. Tente novamente.",
+      "chipLabel": "Idioma da página: {{language}}. Mudar idioma"
     }
   }
 }

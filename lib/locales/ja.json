@@ -3348,7 +3348,9 @@
       "keptSubscribed": "{{publication}}を購読しているため残しています",
       "keptPreferred": "{{publication}}を優先しているため残しています",
       "cleared": "このページを閉じると消去されます",
-      "shared": "この電話ではサイトを分けられないため、サイトのデータは共有されます"
+      "shared": "この電話ではサイトを分けられないため、サイトのデータは共有されます",
+      "deleteSiteTitle": "このサイトのデータを削除しますか？",
+      "deleteSiteBody": "{{site}}からサインアウトされます。"
     },
     "cookies": {
       "title": "Cookieバナー",
@@ -3366,6 +3368,14 @@
       "deleteAllDone": "すべてのサイトのデータを削除しました",
       "delete": "削除",
       "cancel": "キャンセル"
+    },
+    "lang": {
+      "title": "次の言語で表示",
+      "original": "原文",
+      "notOnPhone": "まだこの電話にありません",
+      "getting": "{{language}}をこの電話に準備しています",
+      "getFailed": "{{language}}をダウンロードできませんでした。もう一度お試しください。",
+      "chipLabel": "ページの言語：{{language}}。言語を変更"
     }
   }
 }

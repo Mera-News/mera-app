@@ -1,0 +1,322 @@
+{
+ "en": {
+  "browser": {
+   "lang": {
+    "title": "Show this page in",
+    "original": "Original",
+    "notOnPhone": "Not on this phone yet",
+    "getting": "Getting {{language}} for this phone",
+    "getFailed": "{{language}} didn't download. Try again.",
+    "chipLabel": "Page language: {{language}}. Change language"
+   },
+   "menu": {
+    "deleteSiteTitle": "Delete this site's data?",
+    "deleteSiteBody": "You'll be signed out of {{site}}."
+   }
+  }
+ },
+ "ar": {
+  "browser": {
+   "lang": {
+    "title": "اعرض هذه الصفحة باللغة",
+    "original": "الأصل",
+    "notOnPhone": "غير متوفرة على هذا الهاتف بعد",
+    "getting": "جارٍ تنزيل {{language}} لهذا الهاتف",
+    "getFailed": "لم يكتمل تنزيل {{language}}. حاول مرة أخرى.",
+    "chipLabel": "لغة الصفحة: {{language}}. تغيير اللغة"
+   },
+   "menu": {
+    "deleteSiteTitle": "أتريد حذف بيانات هذا الموقع؟",
+    "deleteSiteBody": "سيتم تسجيل خروجك من {{site}}."
+   }
+  }
+ },
+ "de": {
+  "browser": {
+   "lang": {
+    "title": "Diese Seite anzeigen in",
+    "original": "Original",
+    "notOnPhone": "Noch nicht auf diesem Telefon",
+    "getting": "{{language}} wird für dieses Telefon geladen",
+    "getFailed": "{{language}} wurde nicht heruntergeladen. Versuch es noch einmal.",
+    "chipLabel": "Seitensprache: {{language}}. Sprache ändern"
+   },
+   "menu": {
+    "deleteSiteTitle": "Daten dieser Website löschen?",
+    "deleteSiteBody": "Du wirst auf {{site}} abgemeldet."
+   }
+  }
+ },
+ "es": {
+  "browser": {
+   "lang": {
+    "title": "Mostrar esta página en",
+    "original": "Original",
+    "notOnPhone": "Aún no está en este teléfono",
+    "getting": "Descargando {{language}} para este teléfono",
+    "getFailed": "No se descargó {{language}}. Inténtalo de nuevo.",
+    "chipLabel": "Idioma de la página: {{language}}. Cambiar idioma"
+   },
+   "menu": {
+    "deleteSiteTitle": "¿Eliminar los datos de este sitio?",
+    "deleteSiteBody": "Cerrarás sesión en {{site}}."
+   }
+  }
+ },
+ "fr": {
+  "browser": {
+   "lang": {
+    "title": "Afficher cette page en",
+    "original": "Original",
+    "notOnPhone": "Pas encore sur ce téléphone",
+    "getting": "Téléchargement de {{language}} pour ce téléphone",
+    "getFailed": "{{language}} n'a pas été téléchargé. Réessayez.",
+    "chipLabel": "Langue de la page : {{language}}. Changer de langue"
+   },
+   "menu": {
+    "deleteSiteTitle": "Supprimer les données de ce site ?",
+    "deleteSiteBody": "Vous serez déconnecté de {{site}}."
+   }
+  }
+ },
+ "hi": {
+  "browser": {
+   "lang": {
+    "title": "इस भाषा में पेज दिखाएं",
+    "original": "मूल",
+    "notOnPhone": "अभी इस फ़ोन पर नहीं",
+    "getting": "इस फ़ोन के लिए {{language}} डाउनलोड हो रहा है",
+    "getFailed": "{{language}} डाउनलोड नहीं हो सका। फिर से कोशिश करें।",
+    "chipLabel": "पेज की भाषा: {{language}}। भाषा बदलें"
+   },
+   "menu": {
+    "deleteSiteTitle": "इस साइट का डेटा हटाएं?",
+    "deleteSiteBody": "आप {{site}} से साइन आउट हो जाएंगे।"
+   }
+  }
+ },
+ "id": {
+  "browser": {
+   "lang": {
+    "title": "Tampilkan halaman ini dalam",
+    "original": "Asli",
+    "notOnPhone": "Belum ada di ponsel ini",
+    "getting": "Mengunduh {{language}} untuk ponsel ini",
+    "getFailed": "{{language}} tidak terunduh. Coba lagi.",
+    "chipLabel": "Bahasa halaman: {{language}}. Ubah bahasa"
+   },
+   "menu": {
+    "deleteSiteTitle": "Hapus data situs ini?",
+    "deleteSiteBody": "Anda akan keluar dari {{site}}."
+   }
+  }
+ },
+ "it": {
+  "browser": {
+   "lang": {
+    "title": "Mostra questa pagina in",
+    "original": "Originale",
+    "notOnPhone": "Non ancora su questo telefono",
+    "getting": "Download di {{language}} per questo telefono",
+    "getFailed": "Il download di {{language}} non è riuscito. Riprova.",
+    "chipLabel": "Lingua della pagina: {{language}}. Cambia lingua"
+   },
+   "menu": {
+    "deleteSiteTitle": "Eliminare i dati di questo sito?",
+    "deleteSiteBody": "Uscirai da {{site}}."
+   }
+  }
+ },
+ "ja": {
+  "browser": {
+   "lang": {
+    "title": "次の言語で表示",
+    "original": "原文",
+    "notOnPhone": "まだこの電話にありません",
+    "getting": "{{language}}をこの電話に準備しています",
+    "getFailed": "{{language}}をダウンロードできませんでした。もう一度お試しください。",
+    "chipLabel": "ページの言語：{{language}}。言語を変更"
+   },
+   "menu": {
+    "deleteSiteTitle": "このサイトのデータを削除しますか？",
+    "deleteSiteBody": "{{site}}からサインアウトされます。"
+   }
+  }
+ },
+ "ko": {
+  "browser": {
+   "lang": {
+    "title": "이 페이지를 다음 언어로 보기",
+    "original": "원문",
+    "notOnPhone": "아직 이 휴대폰에 없음",
+    "getting": "이 휴대폰에 {{language}} 받는 중",
+    "getFailed": "{{language}}을(를) 받지 못했어요. 다시 시도해 주세요.",
+    "chipLabel": "페이지 언어: {{language}}. 언어 변경"
+   },
+   "menu": {
+    "deleteSiteTitle": "이 사이트 데이터를 삭제할까요?",
+    "deleteSiteBody": "{{site}}에서 로그아웃돼요."
+   }
+  }
+ },
+ "nl": {
+  "browser": {
+   "lang": {
+    "title": "Deze pagina tonen in",
+    "original": "Origineel",
+    "notOnPhone": "Nog niet op deze telefoon",
+    "getting": "{{language}} wordt voor deze telefoon opgehaald",
+    "getFailed": "{{language}} is niet gedownload. Probeer opnieuw.",
+    "chipLabel": "Paginataal: {{language}}. Taal wijzigen"
+   },
+   "menu": {
+    "deleteSiteTitle": "Gegevens van deze site verwijderen?",
+    "deleteSiteBody": "Je wordt uitgelogd bij {{site}}."
+   }
+  }
+ },
+ "pl": {
+  "browser": {
+   "lang": {
+    "title": "Pokaż stronę w języku",
+    "original": "Oryginał",
+    "notOnPhone": "Nie ma jeszcze na tym telefonie",
+    "getting": "Pobieranie {{language}} na ten telefon",
+    "getFailed": "Nie udało się pobrać {{language}}. Spróbuj ponownie.",
+    "chipLabel": "Język strony: {{language}}. Zmień język"
+   },
+   "menu": {
+    "deleteSiteTitle": "Usunąć dane tej strony?",
+    "deleteSiteBody": "Wylogujesz się z {{site}}."
+   }
+  }
+ },
+ "pt-BR": {
+  "browser": {
+   "lang": {
+    "title": "Mostrar esta página em",
+    "original": "Original",
+    "notOnPhone": "Ainda não está neste celular",
+    "getting": "Baixando {{language}} para este celular",
+    "getFailed": "Não foi possível baixar {{language}}. Tente novamente.",
+    "chipLabel": "Idioma da página: {{language}}. Mudar idioma"
+   },
+   "menu": {
+    "deleteSiteTitle": "Apagar os dados deste site?",
+    "deleteSiteBody": "Você vai sair da conta em {{site}}."
+   }
+  }
+ },
+ "ru": {
+  "browser": {
+   "lang": {
+    "title": "Показать страницу на языке",
+    "original": "Оригинал",
+    "notOnPhone": "Пока не на этом телефоне",
+    "getting": "Загружаем {{language}} на этот телефон",
+    "getFailed": "Не удалось загрузить {{language}}. Попробуйте снова.",
+    "chipLabel": "Язык страницы: {{language}}. Сменить язык"
+   },
+   "menu": {
+    "deleteSiteTitle": "Удалить данные этого сайта?",
+    "deleteSiteBody": "Вы выйдете из аккаунта на {{site}}."
+   }
+  }
+ },
+ "th": {
+  "browser": {
+   "lang": {
+    "title": "แสดงหน้านี้เป็นภาษา",
+    "original": "ต้นฉบับ",
+    "notOnPhone": "ยังไม่มีบนโทรศัพท์เครื่องนี้",
+    "getting": "กำลังดาวน์โหลดภาษา{{language}}สำหรับโทรศัพท์เครื่องนี้",
+    "getFailed": "ดาวน์โหลดภาษา{{language}}ไม่สำเร็จ ลองอีกครั้ง",
+    "chipLabel": "ภาษาของหน้า {{language}} เปลี่ยนภาษา"
+   },
+   "menu": {
+    "deleteSiteTitle": "ลบข้อมูลของเว็บไซต์นี้ไหม",
+    "deleteSiteBody": "คุณจะออกจากระบบใน{{site}}"
+   }
+  }
+ },
+ "tr": {
+  "browser": {
+   "lang": {
+    "title": "Bu sayfayı şu dilde göster",
+    "original": "Orijinal",
+    "notOnPhone": "Bu telefonda henüz yok",
+    "getting": "{{language}} bu telefon için indiriliyor",
+    "getFailed": "{{language}} indirilemedi. Tekrar dene.",
+    "chipLabel": "Sayfa dili: {{language}}. Dili değiştir"
+   },
+   "menu": {
+    "deleteSiteTitle": "Bu sitenin verileri silinsin mi?",
+    "deleteSiteBody": "{{site}} sitesinden çıkış yapmış olacaksın."
+   }
+  }
+ },
+ "uk": {
+  "browser": {
+   "lang": {
+    "title": "Показати цю сторінку мовою",
+    "original": "Оригінал",
+    "notOnPhone": "Ще не на цьому телефоні",
+    "getting": "Отримуємо {{language}} для цього телефону",
+    "getFailed": "Не вдалося завантажити {{language}}. Спробуйте ще раз.",
+    "chipLabel": "Мова сторінки: {{language}}. Змінити мову"
+   },
+   "menu": {
+    "deleteSiteTitle": "Видалити дані цього сайту?",
+    "deleteSiteBody": "Ви вийдете з облікового запису на {{site}}."
+   }
+  }
+ },
+ "vi": {
+  "browser": {
+   "lang": {
+    "title": "Hiển thị trang này bằng",
+    "original": "Bản gốc",
+    "notOnPhone": "Chưa có trên điện thoại này",
+    "getting": "Đang tải {{language}} cho điện thoại này",
+    "getFailed": "Chưa tải xong {{language}}. Hãy thử lại.",
+    "chipLabel": "Ngôn ngữ trang: {{language}}. Đổi ngôn ngữ"
+   },
+   "menu": {
+    "deleteSiteTitle": "Xóa dữ liệu của trang này?",
+    "deleteSiteBody": "Bạn sẽ bị đăng xuất khỏi {{site}}."
+   }
+  }
+ },
+ "zh-CN": {
+  "browser": {
+   "lang": {
+    "title": "以以下语言显示此页面",
+    "original": "原文",
+    "notOnPhone": "这部手机还没有",
+    "getting": "正在为这部手机获取{{language}}",
+    "getFailed": "{{language}}未能下载。请重试。",
+    "chipLabel": "页面语言：{{language}}。更改语言"
+   },
+   "menu": {
+    "deleteSiteTitle": "删除此网站的数据？",
+    "deleteSiteBody": "你将从{{site}}退出登录。"
+   }
+  }
+ },
+ "zh-TW": {
+  "browser": {
+   "lang": {
+    "title": "以下列語言顯示此頁面",
+    "original": "原文",
+    "notOnPhone": "尚未在這支手機上",
+    "getting": "正在為這支手機取得{{language}}",
+    "getFailed": "{{language}}無法下載。請再試一次。",
+    "chipLabel": "頁面語言：{{language}}。變更語言"
+   },
+   "menu": {
+    "deleteSiteTitle": "要刪除這個網站的資料嗎？",
+    "deleteSiteBody": "你將在{{site}}上被登出。"
+   }
+  }
+ }
+}

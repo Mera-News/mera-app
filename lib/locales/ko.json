@@ -3348,7 +3348,9 @@
       "keptSubscribed": "{{publication}}을(를) 구독 중이라 유지해요",
       "keptPreferred": "{{publication}}을(를) 선호하셔서 유지해요",
       "cleared": "이 페이지를 닫으면 지워져요",
-      "shared": "이 휴대폰은 사이트를 따로 구분해 저장할 수 없어서 사이트 데이터를 함께 써요"
+      "shared": "이 휴대폰은 사이트를 따로 구분해 저장할 수 없어서 사이트 데이터를 함께 써요",
+      "deleteSiteTitle": "이 사이트 데이터를 삭제할까요?",
+      "deleteSiteBody": "{{site}}에서 로그아웃돼요."
     },
     "cookies": {
       "title": "쿠키 배너",
@@ -3366,6 +3368,14 @@
       "deleteAllDone": "모든 사이트 데이터를 삭제했어요",
       "delete": "삭제",
       "cancel": "취소"
+    },
+    "lang": {
+      "title": "이 페이지를 다음 언어로 보기",
+      "original": "원문",
+      "notOnPhone": "아직 이 휴대폰에 없음",
+      "getting": "이 휴대폰에 {{language}} 받는 중",
+      "getFailed": "{{language}}을(를) 받지 못했어요. 다시 시도해 주세요.",
+      "chipLabel": "페이지 언어: {{language}}. 언어 변경"
     }
   }
 }

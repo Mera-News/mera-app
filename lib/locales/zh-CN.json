@@ -3348,7 +3348,9 @@
       "keptSubscribed": "因为你订阅了{{publication}}，所以保留",
       "keptPreferred": "因为你偏好{{publication}}，所以保留",
       "cleared": "关闭此页面时清除",
-      "shared": "这部手机无法区分网站，因此网站数据是共用的"
+      "shared": "这部手机无法区分网站，因此网站数据是共用的",
+      "deleteSiteTitle": "删除此网站的数据？",
+      "deleteSiteBody": "你将从{{site}}退出登录。"
     },
     "cookies": {
       "title": "Cookie 提示",
@@ -3366,6 +3368,14 @@
       "deleteAllDone": "已删除所有网站数据",
       "delete": "删除",
       "cancel": "取消"
+    },
+    "lang": {
+      "title": "以以下语言显示此页面",
+      "original": "原文",
+      "notOnPhone": "这部手机还没有",
+      "getting": "正在为这部手机获取{{language}}",
+      "getFailed": "{{language}}未能下载。请重试。",
+      "chipLabel": "页面语言：{{language}}。更改语言"
     }
   }
 }

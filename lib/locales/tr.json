@@ -3376,7 +3376,9 @@
       "keptSubscribed": "{{publication}} yayınına abone olduğun için saklandı",
       "keptPreferred": "{{publication}} yayınını tercih ettiğin için saklandı",
       "cleared": "Bu sayfayı kapattığında silinir",
-      "shared": "Bu telefon siteleri birbirinden ayıramıyor, bu yüzden site verileri ortak tutuluyor"
+      "shared": "Bu telefon siteleri birbirinden ayıramıyor, bu yüzden site verileri ortak tutuluyor",
+      "deleteSiteTitle": "Bu sitenin verileri silinsin mi?",
+      "deleteSiteBody": "{{site}} sitesinden çıkış yapmış olacaksın."
     },
     "cookies": {
       "title": "Çerez pankartları",
@@ -3394,6 +3396,14 @@
       "deleteAllDone": "Tüm site verileri silindi",
       "delete": "Sil",
       "cancel": "İptal"
+    },
+    "lang": {
+      "title": "Bu sayfayı şu dilde göster",
+      "original": "Orijinal",
+      "notOnPhone": "Bu telefonda henüz yok",
+      "getting": "{{language}} bu telefon için indiriliyor",
+      "getFailed": "{{language}} indirilemedi. Tekrar dene.",
+      "chipLabel": "Sayfa dili: {{language}}. Dili değiştir"
     }
   }
 }
