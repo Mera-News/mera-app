@@ -16,6 +16,7 @@ import { useToast } from '@/components/ui/toast';
 import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { getModel, mlkitCodeOf, usesMlKit } from '@/lib/translation/language-models';
 import { useColors } from '@/lib/theme/tokens';
 import {
     getNativeLanguageName,
@@ -108,6 +109,9 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
             if (waiting) return;
             setFailedCode(null);
             setPicked(code);
+            // No Apple sheet on the ML Kit path: the model downloads in the background while the page turns.
+            const model = usesMlKit(code) ? mlkitCodeOf(code) : null;
+            if (model) void getModel(model).catch(() => undefined);
             if (code !== appLanguage) requestSwitch(code);
         },
         [waiting, appLanguage, requestSwitch],

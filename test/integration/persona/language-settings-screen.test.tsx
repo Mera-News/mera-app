@@ -65,16 +65,16 @@ it('shows the current language picked, and tapping it does nothing', async () =>
     expect(onBack).toHaveBeenCalledTimes(1);
 });
 
-it('a pick locks Back, shows the banner and Cancel, and Cancel leaves the language as it was', async () => {
+it('a pick locks Back, shows the banner (the Apple sheet, zh-TW on iOS) and Cancel, and Cancel leaves the language as it was', async () => {
     const onBack = jest.fn();
     await render(<LanguageSettingsScreen onBack={onBack} />);
 
-    await fireEvent.press(screen.getByTestId('language-option-fr'));
+    await fireEvent.press(screen.getByTestId('language-option-zh-Hant'));
     await act(flushQueue);
     expect(nativeAnswers).toHaveLength(1);
 
     // The picked name moves to French while it gets ready; Back is locked and the guide gives way to Cancel.
-    expect(screen.getByTestId('language-option-fr').props.accessibilityState).toMatchObject({ checked: true });
+    expect(screen.getByTestId('language-option-zh-Hant').props.accessibilityState).toMatchObject({ checked: true });
     expect(screen.queryByTestId('language-phone-guide')).toBeNull();
     await fireEvent.press(screen.getByTestId('language-back'));
     expect(onBack).not.toHaveBeenCalled();

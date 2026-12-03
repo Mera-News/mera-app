@@ -187,6 +187,7 @@ export type SurfaceId =
   | (typeof LIBRARY_SCREENS)[number]
   | 'settings:display'
   | 'settings:browser'
+  | 'settings:page-languages'
   | 'settings:feed-algorithm'
   | 'settings:mera-protocol'
   | 'settings:notifications'
@@ -203,6 +204,7 @@ const YOU_STACK_SURFACES: ReadonlySet<string> = new Set([
   'activity',
   'settings:display',
   'settings:browser',
+  'settings:page-languages',
   'settings:feed-algorithm',
   'settings:mera-protocol',
   'settings:notifications',

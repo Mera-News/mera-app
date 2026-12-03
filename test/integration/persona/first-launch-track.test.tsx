@@ -6,6 +6,7 @@ import { StyleSheet } from 'react-native';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import AuthScreen from '@/components/custom/auth/AuthScreen';
+import { fakeModels } from './browser/fake-language-models';
 import { HttpResponse, http, initI18nEn, server } from '@/test/helpers';
 
 // The live mark animates on reanimated shared values the test renderer does not drive.
@@ -23,6 +24,7 @@ jest.mock('@/components/ui/gluestack-ui-provider', () => ({
     GluestackUIProvider: ({ children }: { children?: React.ReactNode }) => children,
 }));
 
+jest.mock('@/lib/translation/language-models', () => require('./browser/fake-language-models').fakeLanguageModelsModule());
 jest.mock('@/modules/mera-device-attest', () => ({
     ...jest.requireActual('@/modules/mera-device-attest'),
     isSupported: () => Promise.resolve(false),
@@ -45,6 +47,11 @@ async function openDisclaimer() {
     expect(screen.queryByTestId('auth-language-continue')).toBeNull();
     await fireEvent.press(screen.getByTestId('auth-language-en'));
     await fireEvent.press(await screen.findByTestId('auth-language-continue'));
+    // The page-language notice sits between the language pick and the disclaimer; Continue downloads nothing.
+    await screen.findByTestId('auth-page-languages');
+    expect(screen.queryByTestId('auth-disclaimer')).toBeNull();
+    await fireEvent.press(screen.getByTestId('auth-page-languages-continue'));
+    expect(fakeModels.getAllModels).not.toHaveBeenCalled();
     await screen.findByTestId('auth-disclaimer');
 }
 

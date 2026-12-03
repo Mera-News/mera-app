@@ -11,8 +11,11 @@ import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
+import { usesMlKit } from '@/lib/translation/language-models';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { MaterialIcons } from '@expo/vector-icons';
 import { capabilities } from 'mera-news-browser';
+import { router, type Href } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -32,6 +35,8 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const endClearance = useListEndClearance();
   const cookieMode = useBrowserSettingsStore((s) => s.cookieMode);
   const setCookieMode = useBrowserSettingsStore((s) => s.setCookieMode);
+  // zh-TW on iOS stays on Apple's Translation, which manages its own languages.
+  const pageLanguages = usesMlKit(useAppLanguageStore((s) => s.appLanguage));
 
   const onDeleteAll = async () => {
     const ok = await showDialog({
@@ -59,6 +64,15 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: endClearance }}
         >
+          {pageLanguages ? (
+            <Group>
+              <Row
+                testID="browser-page-languages"
+                title={t('browser.languages.row')}
+                onPress={() => router.push('/logged-in/app_container/you/page-languages' as Href)}
+              />
+            </Group>
+          ) : null}
           <GroupLabel>{t('browser.cookies.title')}</GroupLabel>
           <Group>
             {(Object.keys(MODE_KEYS) as CookieMode[]).map((mode) => (

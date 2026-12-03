@@ -12,6 +12,7 @@
 import { useEffect, useState } from 'react';
 
 import { useCurrentProbe } from '@/lib/hooks/use-language-switch';
+import { usesMlKit } from '@/lib/translation/language-models';
 
 export const NOTICE_DELAY_MS = 300;
 
@@ -22,7 +23,8 @@ export const NOTICE_DELAY_MS = 300;
 /** The language to show the notice for (null: no notice). */
 export function useLanguageDownloadNotice() {
     const probe = useCurrentProbe();
-    const live = probe ? probe.code : null;
+    // Only Apple's sheet (zh-TW on iOS) needs a notice; ML Kit downloads show no sheet.
+    const live = probe && !usesMlKit(probe.code) ? probe.code : null;
 
     const [noticeCode, setNoticeCode] = useState<string | null>(null);
     useEffect(() => {

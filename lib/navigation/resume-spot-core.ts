@@ -71,6 +71,7 @@ export const TAB_ROUTES: Readonly<Record<TabId, Readonly<Record<string, ParamSch
     locations: NO_PARAMS,
     display: NO_PARAMS,
     browser: NO_PARAMS,
+    'page-languages': NO_PARAMS,
     'feed-algorithm': NO_PARAMS,
     data: NO_PARAMS,
     activity: NO_PARAMS,
