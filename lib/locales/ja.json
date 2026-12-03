@@ -694,7 +694,7 @@
     "faq": "よくある質問",
     "reportBug": "バグを報告",
     "deleteAccountConfirmGrace": "アカウントは削除予定となり、30日後に完全に削除されます。この電話からは再びサインインできません。この操作は元に戻せません。",
-    "deleteAccountWarningGrace": "⚠️ 30日後、アカウントのデータは完全に削除されます。請求記録は経理のため7年間保存されます。この操作は元に戻せません。",
+    "deleteAccountWarningGrace": "⚠️ 30日後、アカウントのデータは完全に削除されます。請求記録は経理のため、最後の変更から8年間保存されます。この操作は元に戻せません。",
     "finalConfirmationBodyGrace": "これは30日後のアカウントの永久削除をスケジュールします。",
     "accountDeletionScheduledTitle": "削除がスケジュールされました",
     "accountDeletionScheduledDescription": "アカウントは30日後に完全に削除されます。",

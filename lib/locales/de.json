@@ -712,7 +712,7 @@
     "faq": "FAQ",
     "reportBug": "Fehler melden",
     "deleteAccountConfirmGrace": "Dein Konto wird zum Löschen vorgemerkt und nach 30 Tagen endgültig gelöscht. Dieses Telefon kann sich nicht mehr damit anmelden. Das kann nicht rückgängig gemacht werden.",
-    "deleteAccountWarningGrace": "⚠️ Nach 30 Tagen werden deine Kontodaten endgültig entfernt. Abrechnungsunterlagen werden 7 Jahre lang für die Buchhaltung aufbewahrt. Das lässt sich nicht rückgängig machen.",
+    "deleteAccountWarningGrace": "⚠️ Nach 30 Tagen werden deine Kontodaten endgültig entfernt. Abrechnungsunterlagen werden nach ihrer letzten Änderung 8 Jahre lang für die Buchhaltung aufbewahrt. Das lässt sich nicht rückgängig machen.",
     "finalConfirmationBodyGrace": "Dies plant dein Konto zur permanenten Löschung in 30 Tagen.",
     "accountDeletionScheduledTitle": "Löschung geplant",
     "accountDeletionScheduledDescription": "Dein Konto wird in 30 Tagen endgültig gelöscht.",

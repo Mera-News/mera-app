@@ -772,7 +772,7 @@
     "faq": "FAQ",
     "reportBug": "Zgłoś błąd",
     "deleteAccountConfirmGrace": "Twoje konto zostanie zaplanowane do usunięcia i usunięte na dobre po 30 dniach. Ten telefon nie może się już na nie zalogować. Nie można tego cofnąć.",
-    "deleteAccountWarningGrace": "⚠️ Po upływie 30 dni dane Twojego konta zostaną trwale usunięte. Dokumenty rozliczeniowe są przechowywane przez 7 lat ze względów księgowych. Nie można tego cofnąć.",
+    "deleteAccountWarningGrace": "⚠️ Po upływie 30 dni dane Twojego konta zostaną trwale usunięte. Dokumenty rozliczeniowe są przechowywane przez 8 lat od ostatniej zmiany ze względów księgowych. Nie można tego cofnąć.",
     "finalConfirmationBodyGrace": "To zaplanuje trwałe usunięcie Twojego konta za 30 dni.",
     "accountDeletionScheduledTitle": "Usuwanie zaplanowane",
     "accountDeletionScheduledDescription": "Twoje konto zostanie trwale usunięte za 30 dni.",

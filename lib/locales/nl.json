@@ -712,7 +712,7 @@
     "faq": "FAQ",
     "reportBug": "Een bug melden",
     "deleteAccountConfirmGrace": "Je account wordt ingepland voor verwijdering en na 30 dagen definitief verwijderd. Deze telefoon kan er niet meer mee inloggen. Dit kan niet ongedaan worden gemaakt.",
-    "deleteAccountWarningGrace": "⚠️ Na 30 dagen worden je accountgegevens permanent verwijderd. Factuurgegevens worden 7 jaar bewaard voor de boekhouding. Dit kan niet ongedaan worden gemaakt.",
+    "deleteAccountWarningGrace": "⚠️ Na 30 dagen worden je accountgegevens permanent verwijderd. Factuurgegevens worden 8 jaar na de laatste wijziging bewaard voor de boekhouding. Dit kan niet ongedaan worden gemaakt.",
     "finalConfirmationBodyGrace": "Dit plant je account voor permanente verwijdering over 30 dagen in.",
     "accountDeletionScheduledTitle": "Verwijdering gepland",
     "accountDeletionScheduledDescription": "Je account wordt over 30 dagen definitief verwijderd.",

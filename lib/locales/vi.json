@@ -696,7 +696,7 @@
     "faq": "Câu hỏi thường gặp",
     "reportBug": "Báo lỗi",
     "deleteAccountConfirmGrace": "Tài khoản của bạn sẽ được lên lịch xóa và bị xóa vĩnh viễn sau 30 ngày. Điện thoại này không thể đăng nhập lại vào tài khoản đó. Không thể hoàn tác.",
-    "deleteAccountWarningGrace": "⚠️ Sau 30 ngày, dữ liệu tài khoản của bạn sẽ bị xóa vĩnh viễn. Hồ sơ thanh toán được giữ 7 năm để phục vụ sổ sách kế toán. Không thể hoàn tác.",
+    "deleteAccountWarningGrace": "⚠️ Sau 30 ngày, dữ liệu tài khoản của bạn sẽ bị xóa vĩnh viễn. Hồ sơ thanh toán được giữ 8 năm kể từ lần thay đổi cuối cùng để phục vụ sổ sách kế toán. Không thể hoàn tác.",
     "finalConfirmationBodyGrace": "Điều này lên lịch tài khoản của bạn để xóa vĩnh viễn trong 30 ngày.",
     "accountDeletionScheduledTitle": "Xóa đã được lên lịch",
     "accountDeletionScheduledDescription": "Tài khoản của bạn sẽ bị xóa vĩnh viễn sau 30 ngày.",

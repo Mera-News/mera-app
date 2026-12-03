@@ -716,7 +716,7 @@
     "faq": "Preguntas frecuentes",
     "reportBug": "Informar de un error",
     "deleteAccountConfirmGrace": "Tu cuenta se programará para eliminarse y se borrará para siempre después de 30 días. Este teléfono no podrá volver a iniciar sesión en ella. Esto no se puede deshacer.",
-    "deleteAccountWarningGrace": "⚠️ Después de 30 días, los datos de tu cuenta se eliminan permanentemente. Los registros de facturación se conservan durante 7 años por motivos contables. No se puede deshacer.",
+    "deleteAccountWarningGrace": "⚠️ Después de 30 días, los datos de tu cuenta se eliminan permanentemente. Los registros de facturación se conservan durante 8 años desde su último cambio por motivos contables. No se puede deshacer.",
     "finalConfirmationBodyGrace": "Esto programa tu cuenta para eliminación permanente en 30 días.",
     "accountDeletionScheduledTitle": "Eliminación programada",
     "accountDeletionScheduledDescription": "Tu cuenta se eliminará de forma permanente en 30 días.",

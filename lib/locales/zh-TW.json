@@ -694,7 +694,7 @@
     "faq": "常見問題",
     "reportBug": "回報問題",
     "deleteAccountConfirmGrace": "你的帳號將排定刪除，30 天後會永久刪除。這支手機無法再次登入這個帳號。此操作無法復原。",
-    "deleteAccountWarningGrace": "⚠️ 30 天後，你的帳號資料將被永久移除。帳務紀錄會為記帳目的保留 7 年。此操作無法復原。",
+    "deleteAccountWarningGrace": "⚠️ 30 天後，你的帳號資料將被永久移除。帳務紀錄會為記帳目的，在最後一次變更後保留 8 年。此操作無法復原。",
     "finalConfirmationBodyGrace": "這將在30天後排定永久刪除你的帳號。",
     "accountDeletionScheduledTitle": "刪除已排定",
     "accountDeletionScheduledDescription": "你的帳號將在 30 天後被永久刪除。",

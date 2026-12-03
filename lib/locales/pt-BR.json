@@ -716,7 +716,7 @@
     "faq": "Perguntas frequentes",
     "reportBug": "Relatar um bug",
     "deleteAccountConfirmGrace": "Sua conta será agendada para exclusão e apagada definitivamente após 30 dias. Este celular não consegue mais entrar nela. Isso não dá para desfazer.",
-    "deleteAccountWarningGrace": "⚠️ Após 30 dias, os dados da sua conta são removidos permanentemente. Os registros de cobrança são guardados por 7 anos para fins contábeis. Isso não pode ser desfeito.",
+    "deleteAccountWarningGrace": "⚠️ Após 30 dias, os dados da sua conta são removidos permanentemente. Os registros de cobrança são guardados por 8 anos após a última alteração para fins contábeis. Isso não pode ser desfeito.",
     "finalConfirmationBodyGrace": "Isto agenda sua conta para exclusão permanente em 30 dias.",
     "accountDeletionScheduledTitle": "Exclusão Agendada",
     "accountDeletionScheduledDescription": "Sua conta será excluída permanentemente em 30 dias.",

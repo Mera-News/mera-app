@@ -720,7 +720,7 @@
     "faq": "FAQ",
     "reportBug": "Signaler un bug",
     "deleteAccountConfirmGrace": "Votre compte sera programmé pour suppression et supprimé définitivement après 30 jours. Ce téléphone ne pourra plus le connecter. Cette action ne peut pas être annulée.",
-    "deleteAccountWarningGrace": "⚠️ Après 30 jours, les données de votre compte sont définitivement supprimées. Les justificatifs de facturation sont conservés 7 ans pour la comptabilité. Cette action est irréversible.",
+    "deleteAccountWarningGrace": "⚠️ Après 30 jours, les données de votre compte sont définitivement supprimées. Les justificatifs de facturation sont conservés 8 ans après leur dernière modification pour la comptabilité. Cette action est irréversible.",
     "finalConfirmationBodyGrace": "Cela programme la suppression permanente de votre compte dans 30 jours.",
     "accountDeletionScheduledTitle": "Suppression programmée",
     "accountDeletionScheduledDescription": "Votre compte sera définitivement supprimé dans 30 jours.",

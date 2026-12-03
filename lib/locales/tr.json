@@ -712,7 +712,7 @@
     "faq": "SSS",
     "reportBug": "Hata bildir",
     "deleteAccountConfirmGrace": "Hesabınız 30 günlük bir bekleme süresiyle silinmek üzere planlanır. Bu telefon bu hesaba bir daha giriş yapamaz. Bu geri alınamaz.",
-    "deleteAccountWarningGrace": "⚠️ 30 gün sonra hesap verilerin kalıcı olarak kaldırılır. Faturalama kayıtları muhasebe için 7 yıl saklanır. Bu geri alınamaz.",
+    "deleteAccountWarningGrace": "⚠️ 30 gün sonra hesap verilerin kalıcı olarak kaldırılır. Faturalama kayıtları muhasebe için son değişiklikten sonra 8 yıl saklanır. Bu geri alınamaz.",
     "finalConfirmationBodyGrace": "Bu, hesabınızı 30 gün içinde kalıcı silme için planlar.",
     "accountDeletionScheduledTitle": "Silme Planlandı",
     "accountDeletionScheduledDescription": "Hesabınız 30 gün içinde kalıcı olarak silinecek.",

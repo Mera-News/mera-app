@@ -694,7 +694,7 @@
     "faq": "FAQ",
     "reportBug": "Laporkan bug",
     "deleteAccountConfirmGrace": "Akun Anda akan dijadwalkan untuk dihapus permanen setelah 30 hari. Ponsel ini tidak bisa masuk lagi ke akun ini. Tindakan ini tidak dapat dibatalkan.",
-    "deleteAccountWarningGrace": "⚠️ Setelah 30 hari, data akun Anda dihapus secara permanen. Catatan penagihan disimpan selama 7 tahun untuk pembukuan. Tindakan ini tidak dapat dibatalkan.",
+    "deleteAccountWarningGrace": "⚠️ Setelah 30 hari, data akun Anda dihapus secara permanen. Catatan penagihan disimpan selama 8 tahun sejak perubahan terakhirnya untuk pembukuan. Tindakan ini tidak dapat dibatalkan.",
     "finalConfirmationBodyGrace": "Ini menjadwalkan akun Anda untuk penghapusan permanen dalam 30 hari.",
     "accountDeletionScheduledTitle": "Penghapusan Dijadwalkan",
     "accountDeletionScheduledDescription": "Akun Anda akan dihapus permanen dalam 30 hari.",
