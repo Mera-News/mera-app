@@ -1820,6 +1820,9 @@ export async function translatePageBatch(
     return isDropped(result) ? nulls : result;
 }
 
+/** A model download can take far longer than a translation. */
+const PREPARE_CALL_TIMEOUT_MS = 180_000;
+
 /**
  * Download a page's language pair. The ONLY page-translation path allowed to show Apple's
  * download sheet, so it runs only from the reader's tap on Get. Goes through the same one slot,
@@ -1830,7 +1833,14 @@ export async function preparePageLanguage(source: string, target: string): Promi
     const tgt = nativeTargetLangCode(target);
     try {
         const result = await enqueueTranslationTask(
-            async () => (await onPrepareTranslation({ sourceLangCode: src, targetLangCode: tgt })).status === 'prepared',
+            async (ctx) => {
+                if (Platform.OS === 'android') {
+                    // expo-translate-text has no prepare on Android: a translate call is what makes ML Kit fetch the model.
+                    await callNativeWithTimeout({ '0': '.' }, src, target, PREPARE_CALL_TIMEOUT_MS, ctx, false);
+                    return true;
+                }
+                return (await onPrepareTranslation({ sourceLangCode: src, targetLangCode: tgt })).status === 'prepared';
+            },
             { epoch: null, label: 'prepare' },
         );
         if (isDropped(result) || !result) return false;

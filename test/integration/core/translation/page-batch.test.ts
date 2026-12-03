@@ -37,6 +37,7 @@ import {
   __resetTranslationStateForTests,
   bumpPageEpoch,
   isTranslationVerified,
+  preparePageLanguage,
   setLateTranslationSink,
   translatePageBatch,
   translateText,
@@ -253,5 +254,26 @@ describe('translatePageBatch on Android', () => {
     expect(mockOnTranslateTask).toHaveBeenCalledWith(
       expect.objectContaining({ sourceLangCode: 'fr' }),
     );
+  });
+});
+
+describe('preparePageLanguage on Android', () => {
+  beforeEach(() => {
+    platform.OS = 'android';
+  });
+  afterEach(() => {
+    platform.OS = 'ios';
+  });
+
+  it('fetches the pair through one translate call with ML Kit codes', async () => {
+    mockOnTranslateTask.mockResolvedValue(keyed({ '0': 'x' }));
+    expect(await preparePageLanguage('zh-Hant', 'hi')).toBe(true);
+    expect(mockOnTranslateTask).toHaveBeenCalledTimes(1);
+    expect(mockOnTranslateTask).toHaveBeenCalledWith(expect.objectContaining({ sourceLangCode: 'zh', targetLangCode: 'hi' }));
+  });
+
+  it('answers false when the download fails', async () => {
+    mockOnTranslateTask.mockRejectedValue(new Error('no network'));
+    expect(await preparePageLanguage('fr', 'hi')).toBe(false);
   });
 });
