@@ -1,3 +1,4 @@
+import logger from '@/lib/logger';
 import { hapticLight } from '@/lib/haptics';
 import { onReturnFromBackground, openSubscribePage } from '@/lib/subscriptions/subscribe-flow';
 import { toastManager } from '@/lib/toast-manager';
@@ -26,13 +27,6 @@ export function useSubscribeFlow() {
   /** Who we sent to a subscribe page and are waiting to ask about on return. */
   const awaitingReturnRef = useRef<ChosenPublisher | null>(null);
 
-  /**
-   * The prompt is armed by a background -> active transition, not by the
-   * browser's own result: `expo-web-browser` resolves `{type:'opened'}`
-   * immediately on Android and its cancel/dismiss types are iOS-only, so
-   * there is no cross-platform close signal. See `subscribe-flow.ts` for why
-   * it listens for `background` specifically and not `!== 'active'`.
-   */
   const askIfNotAnswered = useCallback(
     async (pending: ChosenPublisher) => {
       // Between opening the page and coming back, the user may have added
@@ -44,6 +38,7 @@ export function useSubscribeFlow() {
     [hasAnsweredForPublisher],
   );
 
+  // Fallback browser only: no close signal there, so a background -> active trip arms the prompt (see subscribe-flow.ts).
   useEffect(() => {
     const unsubscribe = onReturnFromBackground(() => {
       const pending = awaitingReturnRef.current;
@@ -78,7 +73,9 @@ export function useSubscribeFlow() {
     }
     if (opened.closed) {
       // The in-app browser says when it closed, so no AppState guess.
-      void opened.closed.then(() => askIfNotAnswered(chosen));
+      void opened.closed
+        .then(() => askIfNotAnswered(chosen))
+        .catch((err) => logger.captureException(err, { tags: { flow: 'subscribe' } }));
       return;
     }
     awaitingReturnRef.current = chosen;

@@ -9,8 +9,10 @@ import { setAppState, useFakeClock } from '@/test/helpers';
 let mockInApp = true;
 let mockClose: () => void = () => {};
 const mockOpenSite = jest.fn((_options: unknown) => new Promise<void>((resolve) => (mockClose = resolve)));
-jest.mock('mera-news-browser', () => ({ isBrowserAvailable: () => mockInApp }));
-jest.mock('../../../../lib/browser/open-site', () => ({ openPublisherSite: (o: unknown) => mockOpenSite(o) }), { virtual: true });
+jest.mock('../../../../lib/browser/open-site', () => ({
+  openPublisherSite: (o: unknown) => mockOpenSite(o),
+  usesInAppBrowser: () => mockInApp,
+}));
 
 const chosen = { publisherId: 'p1', publisherName: 'Example Times', countryCode: 'NL', subscriptionUri: 'https://example.com/sub' };
 
@@ -36,11 +38,11 @@ it('asks when the in-app browser closes, with no AppState trip', async () => {
 
 it('keeps the AppState prompt when the fallback browser opened', async () => {
   mockInApp = false;
+  mockOpenSite.mockResolvedValueOnce(undefined); // the fallback open resolves straight away
   const { result } = await renderHook(() => useSubscribeFlow());
   await act(async () => {
     await result.current.begin(chosen);
   });
-  await act(async () => mockClose());
   expect(result.current.confirming).toBeNull();
   await act(async () => {
     setAppState('background');

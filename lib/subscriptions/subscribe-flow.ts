@@ -87,17 +87,17 @@ export async function openSubscribePage(
   try {
     // Lazy, like web-browser-utils above: the browser module and the database stay out of light importers.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const { openPublisherSite } = require('../browser/open-site');
+    const { openPublisherSite, usesInAppBrowser } = require('../browser/open-site');
     const closed: Promise<void> = openPublisherSite({
       url: uri,
       publicationName,
       medium: 'subscription',
       purpose: 'subscribe',
     });
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const inApp: boolean = require('mera-news-browser').isBrowserAvailable();
-    // Only the in-app browser tells us when it closed; the fallback has no such signal.
-    return { closed: inApp ? closed : null };
+    // Only the in-app browser tells us when it closed; the fallback has no such signal, so just await the open.
+    if (usesInAppBrowser()) return { closed };
+    await closed;
+    return { closed: null };
   } catch (err) {
     // Nothing opened, so there is no trip to protect and no reason to make the
     // next return wait out the ceiling. The one immediate release in this file.

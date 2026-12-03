@@ -1,8 +1,10 @@
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { ScrollView } from '@/components/ui/scroll-view';
-import { setSetting } from '@/lib/database/services/setting-service';
-import { BROWSER_KEPT_SITES_KEY, type CookieMode } from '@/lib/browser/site-keep';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { deleteAllSiteData } from '@/lib/browser/browser-state';
+import type { CookieMode } from '@/lib/browser/site-keep';
 import { showDialog } from '@/lib/dialog';
 import logger from '@/lib/logger';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
@@ -20,14 +22,6 @@ const MODE_KEYS = {
   reject: 'browser.cookies.reject',
   accept: 'browser.cookies.accept',
 } as const satisfies Record<CookieMode, string>;
-
-/** Clears every site's data, and the record of which sites were kept. */
-export async function deleteAllSiteData(): Promise<void> {
-  // Lazy: the native module must not load with the settings stack.
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  await require('mera-news-browser').wipeAll();
-  await setSetting(BROWSER_KEPT_SITES_KEY, '{}');
-}
 
 /** Settings > Browser: the cookie banner default, what Mera keeps, and Delete all site data. */
 const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -67,16 +61,17 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           <GroupLabel>{t('browser.cookies.title')}</GroupLabel>
           <Group>
             {(Object.keys(MODE_KEYS) as CookieMode[]).map((mode) => (
-              <Row
+              <Pressable
                 key={mode}
                 testID={`browser-cookie-${mode}`}
-                title={t(MODE_KEYS[mode])}
-                hideChevron
                 onPress={() => setCookieMode(mode)}
-                trailing={
-                  cookieMode === mode ? <MaterialIcons name="check" size={20} color={colors.ink} /> : undefined
-                }
-              />
+                accessibilityRole="radio"
+                accessibilityState={{ selected: cookieMode === mode, checked: cookieMode === mode }}
+                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: 16 }}
+              >
+                <Text style={{ flex: 1, color: colors.ink, fontSize: 16 }}>{t(MODE_KEYS[mode])}</Text>
+                {cookieMode === mode ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
+              </Pressable>
             ))}
           </Group>
           <View style={{ marginTop: 12, marginBottom: 12 }}>

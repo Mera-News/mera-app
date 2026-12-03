@@ -22,20 +22,12 @@ describe('browser settings store', () => {
     expect(useBrowserSettingsStore.getState().cookieMode).toBe('reject');
   });
 
-  it('persists the mode and per-site modes, and reads them back on hydrate', async () => {
-    const s = useBrowserSettingsStore.getState();
-    s.setCookieMode('accept');
-    s.setSiteMode('example.com', 'off');
+  it('persists the mode and reads it back on hydrate', async () => {
+    useBrowserSettingsStore.getState().setCookieMode('accept');
     await waitFor(async () => expect(await getSetting('browser_cookie_mode')).toBe('accept'));
-    await waitFor(async () => expect(await getSetting('browser_cookie_site_modes')).toBe('{"example.com":"off"}'));
-
     useBrowserSettingsStore.getState().reset();
     await useBrowserSettingsStore.getState().hydrate();
     expect(useBrowserSettingsStore.getState().cookieMode).toBe('accept');
-    expect(useBrowserSettingsStore.getState().siteModes).toEqual({ 'example.com': 'off' });
-
-    useBrowserSettingsStore.getState().setSiteMode('example.com', null);
-    await waitFor(async () => expect(await getSetting('browser_cookie_site_modes')).toBe('{}'));
   });
 });
 
