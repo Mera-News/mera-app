@@ -312,17 +312,10 @@
     "sourceCountryGlobal": "グローバル",
     "sourceCountryA11y": "発信国: {{country}}。タップで国名を表示し、国名をタップするとその国の媒体を表示します。",
     "readOn": "{{publication}}で読む",
-    "readOnGoogleTranslate": "Google 翻訳で読む",
     "linkUnavailable": "このリンクを安全に開くことができないため、ここでは利用できません。",
     "relatedFromSubscriptions": "購読中のメディアから",
     "relatedLoadFailed": "関連記事を読み込めませんでした。",
-    "translateBlockedNote": "Google 翻訳をブロックするサイトがあります。ページが開かない場合はサイトで開いてください。",
-    "translateBlockedOn": "一部のサイトはGoogle 翻訳をブロックします。読み込めない場合は、{{publication}}で開いてください。",
-    "youCameFromHere": "ここから来ました",
-    "howToTranslate": "翻訳のしかた",
-    "aboutGoogleTranslate": "Google 翻訳について",
-    "googleTranslateBody": "Google 翻訳はこの記事を{{language}}で表示します。ページは Google を経由して開くため、どの記事を読んでいるかが Google に伝わります。",
-    "readOnGoogleTranslateA11y": "Google 翻訳で読む、メラの外で開きます"
+    "youCameFromHere": "ここから来ました"
   },
   "sources": {
     "publishers": "出版社",

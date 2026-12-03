@@ -18,7 +18,7 @@ import { Text } from '@/components/ui/text';
 import { describeVerdict } from '@/lib/fact-check/fact-check-state';
 import { quickFactCheckCopyKey } from '@/lib/chat-tools/quick-fact-check-handler';
 import type { QuickFactCheckEntry } from '@/lib/stores/floating-chat-store';
-import { openInAppBrowser } from '@/lib/web-browser-utils';
+import { openPublisherSite } from '@/lib/browser/open-site';
 import { MaterialIcons } from '@expo/vector-icons';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React from 'react';
@@ -147,7 +147,7 @@ const QuickFactCheckCardBody: React.FC<QuickFactCheckCardProps> = ({ entry }) =>
           {citations.map((c, i) => (
             <Pressable
               key={`${c.uri}-${i}`}
-              onPress={() => void openInAppBrowser(c.uri)}
+              onPress={() => void openPublisherSite({ url: c.uri, noReferrer: true }).catch(() => {})}
               accessibilityRole="link"
               accessibilityLabel={t('factCheck.citationA11y', { source: sourceLabel(c.uri) })}
             >

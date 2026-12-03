@@ -312,17 +312,10 @@
     "sourceCountryGlobal": "글로벌",
     "sourceCountryA11y": "출처 국가: {{country}}. 탭하면 국가가 표시되고, 국가 이름을 탭하면 해당 국가의 매체를 볼 수 있습니다.",
     "readOn": "{{publication}}에서 읽기",
-    "readOnGoogleTranslate": "구글 번역으로 읽기",
     "linkUnavailable": "이 링크는 안전하게 열 수 없으므로 여기서 사용할 수 없습니다.",
     "relatedFromSubscriptions": "구독 중인 매체에서",
     "relatedLoadFailed": "관련 기사를 불러오지 못했어요.",
-    "translateBlockedNote": "일부 사이트는 Google 번역을 차단해요. 페이지가 열리지 않으면 사이트에서 여세요.",
-    "translateBlockedOn": "일부 사이트는 구글 번역을 차단합니다. 열리지 않으면 {{publication}}에서 여세요.",
-    "youCameFromHere": "여기서 오셨습니다",
-    "howToTranslate": "번역하는 방법",
-    "aboutGoogleTranslate": "Google 번역 정보",
-    "googleTranslateBody": "Google 번역은 이 기사를 {{language}}(으)로 보여줘요. 페이지가 Google을 거쳐 열리기 때문에 Google이 어떤 기사를 읽는지 알 수 있어요.",
-    "readOnGoogleTranslateA11y": "구글 번역으로 읽기, 메라 외부에서 열림"
+    "youCameFromHere": "여기서 오셨습니다"
   },
   "sources": {
     "publishers": "발행사",

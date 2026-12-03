@@ -312,17 +312,10 @@
     "sourceCountryGlobal": "Global",
     "sourceCountryA11y": "Negara sumber: {{country}}. Ketuk untuk menampilkan negara, lalu ketuk namanya untuk melihat publikasinya.",
     "readOn": "Baca di {{publication}}",
-    "readOnGoogleTranslate": "Baca di Google Translate",
     "linkUnavailable": "Tautan ini tidak dapat dibuka dengan aman, jadi tidak tersedia di sini.",
     "relatedFromSubscriptions": "Dari langganan Anda",
     "relatedLoadFailed": "Tidak dapat memuat artikel terkait.",
-    "translateBlockedNote": "Beberapa situs memblokir Google Terjemahan. Jika halaman tidak termuat, buka di situsnya.",
-    "translateBlockedOn": "Beberapa situs memblokir Google Terjemahan. Jika tidak termuat, buka di {{publication}}.",
-    "youCameFromHere": "Anda datang dari sini",
-    "howToTranslate": "Cara menerjemahkan",
-    "aboutGoogleTranslate": "Tentang Google Terjemahan",
-    "googleTranslateBody": "Google Terjemahan menampilkan artikel ini dalam {{language}}. Halaman dibuka melalui Google, jadi Google dapat melihat artikel yang Anda baca.",
-    "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera"
+    "youCameFromHere": "Anda datang dari sini"
   },
   "sources": {
     "publishers": "Penerbit",

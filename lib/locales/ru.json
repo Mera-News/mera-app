@@ -379,17 +379,10 @@
     "sourceCountryGlobal": "Весь мир",
     "sourceCountryA11y": "Страна источника: {{country}}. Нажмите, чтобы показать страну, затем нажмите на её название, чтобы увидеть её издания.",
     "readOn": "Читать в {{publication}}",
-    "readOnGoogleTranslate": "Читать в Google Translate",
     "linkUnavailable": "Эта ссылка не может быть открыта безопасно, поэтому она недоступна здесь.",
     "relatedFromSubscriptions": "Из ваших подписок",
     "relatedLoadFailed": "Не удалось загрузить похожие статьи.",
-    "translateBlockedNote": "Некоторые сайты блокируют Google Переводчик. Если страница не открывается, откройте её на сайте.",
-    "translateBlockedOn": "Некоторые сайты блокируют Google Translate. Если страница не открывается, откройте её на {{publication}}.",
-    "youCameFromHere": "Вы пришли отсюда",
-    "howToTranslate": "Как перевести",
-    "aboutGoogleTranslate": "О Google Переводчике",
-    "googleTranslateBody": "Google Переводчик показывает эту статью на языке: {{language}}. Страница открывается через Google, поэтому Google видит, какую статью вы читаете.",
-    "readOnGoogleTranslateA11y": "Читать в Google Translate, открывается вне Меры"
+    "youCameFromHere": "Вы пришли отсюда"
   },
   "sources": {
     "publishers": "Издатели",

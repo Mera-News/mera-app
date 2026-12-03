@@ -327,17 +327,10 @@
     "sourceCountryGlobal": "वैश्विक",
     "sourceCountryA11y": "स्रोत देश: {{country}}। देश दिखाने के लिए टैप करें, फिर उसके प्रकाशन देखने के लिए उसके नाम पर टैप करें।",
     "readOn": "{{publication}} पर पढ़ें",
-    "readOnGoogleTranslate": "Google Translate पर पढ़ें",
     "linkUnavailable": "यह लिंक सुरक्षित रूप से नहीं खोला जा सकता, इसलिए यह यहाँ उपलब्ध नहीं है।",
     "relatedFromSubscriptions": "आपकी सदस्यताओं से",
     "relatedLoadFailed": "संबंधित लेख लोड नहीं हो सके।",
-    "translateBlockedNote": "कुछ साइटें Google Translate को ब्लॉक करती हैं। अगर पेज न खुले, तो उसे साइट पर खोलें।",
-    "translateBlockedOn": "कुछ साइटें Google Translate को रोकती हैं। अगर यह लोड न हो, तो इसे {{publication}} पर खोलें।",
-    "youCameFromHere": "आप यहीं से आए थे",
-    "howToTranslate": "अनुवाद कैसे करें",
-    "aboutGoogleTranslate": "Google Translate के बारे में",
-    "googleTranslateBody": "Google Translate यह लेख {{language}} में दिखाता है। पेज Google के ज़रिए खुलता है, इसलिए Google देख सकता है कि आप कौन सा लेख पढ़ रहे हैं।",
-    "readOnGoogleTranslateA11y": "Google Translate पर पढ़ें, मेरा ऐप के बाहर खुलता है"
+    "youCameFromHere": "आप यहीं से आए थे"
   },
   "sources": {
     "publishers": "प्रकाशक",

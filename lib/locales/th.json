@@ -312,17 +312,10 @@
     "sourceCountryGlobal": "ทั่วโลก",
     "sourceCountryA11y": "ประเทศต้นทาง: {{country}} แตะเพื่อแสดงประเทศ แล้วแตะชื่อประเทศเพื่อดูสื่อของประเทศนั้น",
     "readOn": "อ่านบน {{publication}}",
-    "readOnGoogleTranslate": "อ่านบน Google Translate",
     "linkUnavailable": "ลิงก์นี้ไม่สามารถเปิดได้อย่างปลอดภัย จึงไม่พร้อมใช้งานที่นี่",
     "relatedFromSubscriptions": "จากการสมัครสมาชิกของคุณ",
     "relatedLoadFailed": "โหลดบทความที่เกี่ยวข้องไม่ได้",
-    "translateBlockedNote": "บางเว็บไซต์บล็อก Google แปลภาษา หากหน้าไม่โหลด ให้เปิดบนเว็บไซต์",
-    "translateBlockedOn": "บางเว็บไซต์บล็อก Google Translate หากโหลดไม่ขึ้น ให้เปิดที่ {{publication}}",
-    "youCameFromHere": "คุณมาจากตรงนี้",
-    "howToTranslate": "วิธีแปล",
-    "aboutGoogleTranslate": "เกี่ยวกับ Google แปลภาษา",
-    "googleTranslateBody": "Google แปลภาษาจะแสดงบทความนี้เป็น {{language}} หน้าเว็บจะเปิดผ่าน Google ดังนั้น Google จึงเห็นได้ว่าคุณอ่านบทความใด",
-    "readOnGoogleTranslateA11y": "อ่านบน Google Translate เปิดนอก เมร่า"
+    "youCameFromHere": "คุณมาจากตรงนี้"
   },
   "sources": {
     "publishers": "สำนักพิมพ์",

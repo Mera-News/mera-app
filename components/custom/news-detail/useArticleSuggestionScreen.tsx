@@ -42,7 +42,7 @@ import { useIsConnected } from '@/lib/stores/network-store';
 import { secureUrlOrNull } from '@/lib/algorithms/secure-url';
 import { useAiAccess } from '@/lib/stores/subscription-store';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
-import { openArticleInAppBrowser } from '@/lib/web-browser-utils';
+import { openPublisherSite, pageNeedsTranslation } from '@/lib/browser/open-site';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { runWhenIdle } from '@/lib/scheduler/idle';
@@ -500,7 +500,12 @@ export function useArticleSuggestionScreen({
             }).catch(() => {});
         }
         try {
-            await openArticleInAppBrowser(url);
+            await openPublisherSite({
+                url,
+                publicationName: suggestion?.publication_name,
+                sourceLanguage: suggestion?.language_code,
+                translate: pageNeedsTranslation(suggestion?.language_code),
+            });
         } catch (err) {
             logger.captureException(err, {
                 tags: { screen: 'ArticleSuggestionScreen', method: 'openUrl' },

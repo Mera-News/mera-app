@@ -355,7 +355,6 @@
   "articleDetail": {
     "readArticle": "Read Article",
     "readOn": "Read on {{publication}}",
-    "readOnGoogleTranslate": "Read on Google Translate",
     "relatedArticles": "Related coverage",
     "articleUnavailable": "This article is no longer available",
     "storyUnavailable": "This story is no longer available",
@@ -369,13 +368,7 @@
     "linkUnavailable": "This link can't be opened securely, so it isn't available here.",
     "relatedFromSubscriptions": "From your subscriptions",
     "relatedLoadFailed": "Couldn't load related articles.",
-    "translateBlockedNote": "Some sites block Google Translate. If the page doesn't load, open it on the site.",
-    "translateBlockedOn": "Some sites block Google Translate. If it doesn't load, open it on {{publication}}.",
-    "youCameFromHere": "You came from here",
-    "howToTranslate": "How to translate",
-    "aboutGoogleTranslate": "About Google Translate",
-    "googleTranslateBody": "Google Translate shows this article in {{language}}. The page opens through Google, so Google can see which article you read.",
-    "readOnGoogleTranslateA11y": "Read on Google Translate, opens outside Mera"
+    "youCameFromHere": "You came from here"
   },
   "factCheck": {
     "actionA11y": "Look for published fact checks on this story",

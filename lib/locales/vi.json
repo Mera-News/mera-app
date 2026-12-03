@@ -313,17 +313,10 @@
     "sourceCountryGlobal": "Toàn cầu",
     "sourceCountryA11y": "Quốc gia nguồn: {{country}}. Chạm để hiện quốc gia, rồi chạm vào tên để xem các báo của quốc gia đó.",
     "readOn": "Đọc trên {{publication}}",
-    "readOnGoogleTranslate": "Đọc trên Google Dịch",
     "linkUnavailable": "Liên kết này không thể được mở an toàn, vì vậy nó không khả dụng ở đây.",
     "relatedFromSubscriptions": "Từ gói đăng ký của bạn",
     "relatedLoadFailed": "Không tải được các bài liên quan.",
-    "translateBlockedNote": "Một số trang chặn Google Dịch. Nếu trang không tải, hãy mở trên trang gốc.",
-    "translateBlockedOn": "Một số trang chặn Google Dịch. Nếu trang không tải, hãy mở trên {{publication}}.",
-    "youCameFromHere": "Bạn đến từ đây",
-    "howToTranslate": "Cách dịch",
-    "aboutGoogleTranslate": "Về Google Dịch",
-    "googleTranslateBody": "Google Dịch hiển thị bài viết này bằng {{language}}. Trang được mở qua Google, nên Google có thể biết bạn đang đọc bài viết nào.",
-    "readOnGoogleTranslateA11y": "Đọc trên Google Dịch, mở ngoài Mera"
+    "youCameFromHere": "Bạn đến từ đây"
   },
   "sources": {
     "publishers": "Nhà xuất bản",

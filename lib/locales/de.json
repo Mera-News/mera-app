@@ -327,17 +327,10 @@
     "sourceCountryGlobal": "Weltweit",
     "sourceCountryA11y": "Herkunftsland: {{country}}. Tippen, um das Land anzuzeigen, dann auf seinen Namen tippen, um seine Medien zu sehen.",
     "readOn": "Bei {{publication}} lesen",
-    "readOnGoogleTranslate": "Bei Google Translate lesen",
     "linkUnavailable": "Dieser Link kann nicht sicher geöffnet werden, daher ist er hier nicht verfügbar.",
     "relatedFromSubscriptions": "Aus deinen Abos",
     "relatedLoadFailed": "Ähnliche Artikel konnten nicht geladen werden.",
-    "translateBlockedNote": "Manche Seiten sperren Google Übersetzer. Wenn die Seite nicht lädt, öffne sie direkt auf der Website.",
-    "translateBlockedOn": "Manche Websites blockieren Google Übersetzer. Wenn die Seite nicht lädt, öffne sie bei {{publication}}.",
-    "youCameFromHere": "Von hier kamst du",
-    "howToTranslate": "So übersetzt du",
-    "aboutGoogleTranslate": "Über Google Übersetzer",
-    "googleTranslateBody": "Google Übersetzer zeigt diesen Artikel auf {{language}}. Die Seite öffnet sich über Google, daher kann Google sehen, welchen Artikel du liest.",
-    "readOnGoogleTranslateA11y": "Bei Google Translate lesen, öffnet sich außerhalb von Mera"
+    "youCameFromHere": "Von hier kamst du"
   },
   "sources": {
     "publishers": "Herausgeber",

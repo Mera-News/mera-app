@@ -329,17 +329,10 @@
     "sourceCountryGlobal": "Mundial",
     "sourceCountryA11y": "País de origem: {{country}}. Toque para mostrar o país e depois toque no nome para ver os veículos dele.",
     "readOn": "Ler em {{publication}}",
-    "readOnGoogleTranslate": "Ler no Google Translate",
     "linkUnavailable": "Este link não pode ser aberto com segurança, então não está disponível aqui.",
     "relatedFromSubscriptions": "Das suas assinaturas",
     "relatedLoadFailed": "Não foi possível carregar os artigos relacionados.",
-    "translateBlockedNote": "Alguns sites bloqueiam o Google Tradutor. Se a página não carregar, abra no site.",
-    "translateBlockedOn": "Alguns sites bloqueiam o Google Tradutor. Se não carregar, abra em {{publication}}.",
-    "youCameFromHere": "Você veio daqui",
-    "howToTranslate": "Como traduzir",
-    "aboutGoogleTranslate": "Sobre o Google Tradutor",
-    "googleTranslateBody": "O Google Tradutor mostra este artigo em {{language}}. A página abre pelo Google, então o Google pode ver qual artigo você lê.",
-    "readOnGoogleTranslateA11y": "Ler no Google Translate, abre fora da Mera"
+    "youCameFromHere": "Você veio daqui"
   },
   "sources": {
     "publishers": "Publicadores",

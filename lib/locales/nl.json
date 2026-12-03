@@ -327,17 +327,10 @@
     "sourceCountryGlobal": "Wereldwijd",
     "sourceCountryA11y": "Land van herkomst: {{country}}. Tik om het land te tonen en tik daarna op de naam om de media ervan te zien.",
     "readOn": "Lezen op {{publication}}",
-    "readOnGoogleTranslate": "Lezen op Google Translate",
     "linkUnavailable": "Deze link kan niet veilig worden geopend, dus is deze hier niet beschikbaar.",
     "relatedFromSubscriptions": "Uit je abonnementen",
     "relatedLoadFailed": "Gerelateerde artikelen konden niet worden geladen.",
-    "translateBlockedNote": "Sommige sites blokkeren Google Translate. Laadt de pagina niet, open hem dan op de site.",
-    "translateBlockedOn": "Sommige sites blokkeren Google Translate. Laadt het niet? Open het dan op {{publication}}.",
-    "youCameFromHere": "Je kwam hiervandaan",
-    "howToTranslate": "Zo vertaal je",
-    "aboutGoogleTranslate": "Over Google Translate",
-    "googleTranslateBody": "Google Translate toont dit artikel in het {{language}}. De pagina opent via Google, dus Google kan zien welk artikel je leest.",
-    "readOnGoogleTranslateA11y": "Lezen op Google Translate, opent buiten Mera"
+    "youCameFromHere": "Je kwam hiervandaan"
   },
   "sources": {
     "publishers": "Uitgevers",

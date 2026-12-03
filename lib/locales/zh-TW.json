@@ -312,17 +312,10 @@
     "sourceCountryGlobal": "全球",
     "sourceCountryA11y": "來源國家：{{country}}。點按顯示國家，再點按國家名稱查看該國的媒體。",
     "readOn": "在{{publication}}閱讀",
-    "readOnGoogleTranslate": "在 Google 翻譯中閱讀",
     "linkUnavailable": "此連結無法安全開啟，因此在此無法使用。",
     "relatedFromSubscriptions": "來自您的訂閱",
     "relatedLoadFailed": "無法載入相關文章。",
-    "translateBlockedNote": "有些網站會封鎖 Google 翻譯。如果頁面無法載入，請在原網站開啟。",
-    "translateBlockedOn": "有些網站會封鎖 Google 翻譯。如果無法載入，請到{{publication}}開啟。",
-    "youCameFromHere": "你是從這裡來的",
-    "howToTranslate": "如何翻譯",
-    "aboutGoogleTranslate": "關於 Google 翻譯",
-    "googleTranslateBody": "Google 翻譯會以{{language}}顯示這篇文章。頁面會透過 Google 開啟，因此 Google 能看到你在讀哪篇文章。",
-    "readOnGoogleTranslateA11y": "在 Google 翻譯中閱讀，會在梅拉外開啟"
+    "youCameFromHere": "你是從這裡來的"
   },
   "sources": {
     "publishers": "出版商",

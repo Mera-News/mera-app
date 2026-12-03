@@ -404,17 +404,10 @@
     "sourceCountryGlobal": "عالمي",
     "sourceCountryA11y": "بلد المصدر: {{country}}. انقر لإظهار البلد، ثم انقر اسمه لعرض منشوراته.",
     "readOn": "اقرأ على {{publication}}",
-    "readOnGoogleTranslate": "اقرأ على Google Translate",
     "linkUnavailable": "لا يمكن فتح هذا الرابط بشكل آمن، لذا غير متاح هنا.",
     "relatedFromSubscriptions": "من اشتراكاتك",
     "relatedLoadFailed": "تعذر تحميل المقالات ذات الصلة.",
-    "translateBlockedNote": "بعض المواقع تحظر ترجمة Google. إذا لم تُفتح الصفحة، افتحها على الموقع.",
-    "translateBlockedOn": "بعض المواقع تمنع ترجمة Google. إذا لم يُحمَّل الموقع، افتحه على {{publication}}.",
-    "youCameFromHere": "أتيت من هنا",
-    "howToTranslate": "طريقة الترجمة",
-    "aboutGoogleTranslate": "عن ترجمة Google",
-    "googleTranslateBody": "تعرض ترجمة Google هذه المقالة بلغة {{language}}. تُفتح الصفحة عبر Google، لذلك يمكن لـ Google معرفة المقالة التي تقرؤها.",
-    "readOnGoogleTranslateA11y": "اقرأ على Google Translate، يُفتح خارج ميرا"
+    "youCameFromHere": "أتيت من هنا"
   },
   "sources": {
     "publishers": "الناشرون",
