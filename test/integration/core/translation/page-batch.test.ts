@@ -36,6 +36,8 @@ import {
   __resetPageTranslationForTests,
   __resetTranslationStateForTests,
   bumpPageEpoch,
+  isTranslationVerified,
+  setLateTranslationSink,
   translatePageBatch,
   translateText,
 } from '@/lib/translation-service';
@@ -170,6 +172,40 @@ describe('translatePageBatch', () => {
     expect(await translatePageBatch(['Hello'], 'fr', 'es', { epoch: 0 })).toEqual(['Hola']);
   });
 
+  it('keeps only 40 items per batch and answers the rest with null', async () => {
+    mockOnTranslateTask.mockResolvedValue(keyed({ '0': 'x' }));
+    const texts = Array.from({ length: 41 }, (_, i) => `t${i}`);
+
+    const out = await translatePageBatch(texts, 'fr', 'de', { epoch: 0 });
+
+    const input = mockOnTranslateTask.mock.calls[0][0].input;
+    expect(Object.keys(input)).toHaveLength(40);
+    expect(out).toHaveLength(41);
+    expect(out[40]).toBeNull();
+  });
+
+  it('a late page answer neither verifies the language nor reaches the late sink', async () => {
+    jest.useFakeTimers();
+    try {
+      const sink = jest.fn();
+      setLateTranslationSink(sink);
+      let land!: (v: unknown) => void;
+      mockOnTranslateTask.mockImplementationOnce(() => new Promise((r) => (land = r)));
+
+      const page = translatePageBatch(['Hello'], 'fr', 'de', { epoch: 0 });
+      await jest.advanceTimersByTimeAsync(20_001);
+      expect(await page).toEqual([null]);
+
+      land(keyed({ '0': 'Hallo' }));
+      await jest.advanceTimersByTimeAsync(0);
+      expect(sink).not.toHaveBeenCalled();
+      expect(isTranslationVerified('de')).toBe(false);
+    } finally {
+      setLateTranslationSink(null);
+      jest.useRealTimers();
+    }
+  });
+
   it('a success resets the failure count', async () => {
     mockOnTranslateTask
       .mockRejectedValueOnce(new Error('boom'))
@@ -205,6 +241,8 @@ describe('translatePageBatch on Android', () => {
     expect(mockOnTranslateTask).toHaveBeenCalledWith(
       expect.objectContaining({ sourceLangCode: 'zh', targetLangCode: 'zh' }),
     );
+    // The pack check gets the ML Kit codes too, or zh is always unsupported.
+    expect(mockStatus).toHaveBeenCalledWith('zh', 'zh');
   });
 
   it('keeps the real source, never auto', async () => {

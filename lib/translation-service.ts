@@ -1102,6 +1102,8 @@ function callNativeWithTimeout(
     targetLangCode: string,
     timeoutMs: number,
     ctx?: TranslationTaskContext,
+    // false for page batches: their late answers must not touch the feed's verified set, cache or abandoned map
+    feed = true,
 ): Promise<unknown> {
     const call = onTranslateTask({
         input,
@@ -1131,7 +1133,7 @@ function callNativeWithTimeout(
             // handler is attached first, so on an ordinary success it runs
             // BEFORE the race settles, and that check logged every instant
             // success as late.
-            if (!timedOut) return;
+            if (!timedOut || !feed) return;
             // Landed after we gave up. Record the verification and hand each
             // text to the sink, so the next render reads it from the cache.
             const raw = result?.translatedTexts;
@@ -1164,7 +1166,7 @@ function callNativeWithTimeout(
                     new Promise((r) => setTimeout(() => r(undefined), NATIVE_SETTLE_CEILING_MS)),
                 ]);
                 ctx.holdSlotUntil(settled);
-                rememberAbandoned(input, targetLangCode, settled);
+                if (feed) rememberAbandoned(input, targetLangCode, settled);
             }
             reject(new TranslationTimeoutError(timeoutMs));
         }, timeoutMs);
@@ -1740,6 +1742,8 @@ export async function translateTexts(
 
 /** Consecutive failed native calls for one language pair before the pair is skipped for the session. */
 const PAGE_BREAKER_FAILURES = 3;
+const PAGE_BATCH_MAX_ITEMS = 40;
+const PAGE_BATCH_MAX_CHARS = 4000;
 
 let pageEpoch = 0;
 const pageFailures = new Map<string, number>();
@@ -1748,6 +1752,7 @@ const packChecks = new Map<string, Promise<boolean>>();
 /** A new page (or a toggle) supersedes every page batch still waiting: those resolve nulls. */
 export function bumpPageEpoch(): number {
     pageEpoch += 1;
+    packChecks.clear(); // older epochs are never read again: their batches return before the check
     return pageEpoch;
 }
 
@@ -1780,7 +1785,20 @@ export async function translatePageBatch(
     opts: { epoch: number; priority?: number },
 ): Promise<(string | null)[]> {
     const nulls = texts.map(() => null);
+    // The texts come from an untrusted page: bound what can hold the one native slot.
+    let kept = 0;
+    for (let chars = 0; kept < Math.min(texts.length, PAGE_BATCH_MAX_ITEMS); kept++) {
+        chars += texts[kept].length;
+        if (chars > PAGE_BATCH_MAX_CHARS && kept > 0) break;
+    }
+    if (kept < texts.length) {
+        const head = await translatePageBatch(texts.slice(0, kept), source, target, opts);
+        return [...head, ...texts.slice(kept).map(() => null)];
+    }
     const pair = `${source}|${target}`;
+    // ML Kit rejects script-suffixed tags (zh-Hans), so the pack check needs the mapped codes too.
+    const src = Platform.OS === 'android' ? nativeTargetLangCode(source) : source;
+    const tgt = nativeTargetLangCode(target);
     const stale = () => opts.epoch < pageEpoch;
     if (texts.length === 0 || stale() || (pageFailures.get(pair) ?? 0) >= PAGE_BREAKER_FAILURES) return nulls;
 
@@ -1788,7 +1806,7 @@ export async function translatePageBatch(
     const result = await enqueueTranslationTask(
         async (ctx): Promise<(string | null)[]> => {
             if (stale() || (pageFailures.get(pair) ?? 0) >= PAGE_BREAKER_FAILURES) return nulls;
-            if (!(await packInstalled(source, target, opts.epoch))) return nulls;
+            if (!(await packInstalled(src, tgt, opts.epoch))) return nulls;
             const generation = getTranslationBackgroundGeneration();
             const input: Record<string, string> = {};
             texts.forEach((text, i) => {
@@ -1797,10 +1815,11 @@ export async function translatePageBatch(
             try {
                 const raw = await callNativeWithTimeout(
                     input,
-                    Platform.OS === 'android' ? nativeTargetLangCode(source) : source,
+                    src,
                     target,
                     TRANSLATE_CALL_TIMEOUT_MS,
                     ctx,
+                    false,
                 );
                 pageFailures.delete(pair);
                 return texts.map((_, i) => keyedAnswer(raw, String(i)));
