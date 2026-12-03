@@ -3,7 +3,7 @@
 // The one reader that stays on Apple's Translation framework is a Traditional Chinese app on iOS
 // (ML Kit's one Chinese model writes Simplified): usesMlKit is false there.
 
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { create } from 'zustand';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
 import * as native from '@/lib/lang-packs';
@@ -82,7 +82,9 @@ async function download(code: string, live: () => boolean): Promise<boolean> {
     if (!(await native.downloadedModels()).includes(code)) {
       let timer: ReturnType<typeof setTimeout> | undefined;
       const late = new Promise<'late'>((r) => (timer = setTimeout(() => r('late'), ceilingMs)));
-      const got = await Promise.race([native.downloadModel(code).then(() => 'ok' as const), late]);
+      const dl = native.downloadModel(code).then(() => 'ok' as const);
+      dl.catch(() => {}); // a rejection after the ceiling won must not surface as an unhandled one
+      const got = await Promise.race([dl, late]);
       clearTimeout(timer);
       if (got === 'late' && !(await native.downloadedModels()).includes(code)) {
         mark('missing');
@@ -158,10 +160,26 @@ function queueMissing(): void {
   void Promise.all(jobs).then(finishBulkWhenComplete, () => {});
 }
 
-/** At launch: the app language's models, so the feed and the first page translate without waiting. */
-export function getRequiredModelsOnLaunch(appLanguage: string): void {
+function getRequired(appLanguage: string): void {
   if (appLanguage === 'en' || !usesMlKit(appLanguage) || !mlkitAvailable()) return;
   void refreshModels().then(() => getModels(requiredModels(appLanguage))).catch(() => {});
+}
+
+let foregroundWatch: { remove: () => void } | null = null;
+
+/**
+ * At launch: the app language's models, so the feed and the first page translate without waiting.
+ * A download that failed (offline, the ceiling) is asked again each time the app comes to the front,
+ * or the feed would stay English until the process ends.
+ */
+export function getRequiredModelsOnLaunch(appLanguage: string): void {
+  getRequired(appLanguage);
+  foregroundWatch ??= AppState.addEventListener('change', (next) => {
+    if (next !== 'active') return;
+    const { useAppLanguageStore } = require('@/lib/stores/app-language-store') as typeof import('@/lib/stores/app-language-store');
+    const lang = useAppLanguageStore.getState().appLanguage;
+    if (lang !== 'en' && usesMlKit(lang) && mlkitAvailable() && !modelsOnPhone(requiredModels(lang))) getRequired(lang);
+  });
 }
 
 export function getAllModels(): void {
@@ -202,5 +220,7 @@ export const __resetLanguageModelsForTests = (): void => {
   queue.length = 0;
   jobs.clear();
   ceilingMs = DOWNLOAD_CEILING_MS;
+  foregroundWatch?.remove();
+  foregroundWatch = null;
   useLanguageModels.setState({ states: {}, bulk: false });
 };

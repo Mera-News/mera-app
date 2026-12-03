@@ -17,6 +17,7 @@ import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { downloadsSilently, getModel, mlkitCodeOf, usesMlKit } from '@/lib/translation/language-models';
+import { useStartupModels } from '@/lib/translation/use-startup-models';
 import { useColors } from '@/lib/theme/tokens';
 import {
     getNativeLanguageName,
@@ -100,21 +101,27 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
 
     const { noticeCode } = useLanguageDownloadNotice();
 
+    // The preselected language's models download on their own at launch: a loader while they do, a retry if they fail.
+    const startupModels = useStartupModels(appLanguage, startup === 'checking');
+    const failed = failedCode ?? (startupModels.failed ? appLanguage : null);
+
     // Locks at once, never on the delayed notice: a second tap would start a second sheet.
-    const waiting = busy || startup === 'checking';
-    const ready = picked !== null && !waiting && failedCode === null && appLanguage === picked;
+    const waiting = busy || (startup === 'checking' && !startupModels.failed);
+    const ready = picked !== null && !waiting && failed === null && appLanguage === picked;
 
     const pick = useCallback(
         (code: string) => {
             if (waiting) return;
             setFailedCode(null);
             setPicked(code);
+            // The language the phone started in, its models failed at launch: ask for them again.
+            if (code === appLanguage && startupModels.failed) return startupModels.retry();
             // No Apple sheet on the ML Kit path: the model downloads in the background while the page turns.
             const model = usesMlKit(code) ? mlkitCodeOf(code) : null;
             if (model) void getModel(model, { urgent: true }).catch(() => undefined);
             if (code !== appLanguage) requestSwitch(code);
         },
-        [waiting, appLanguage, requestSwitch],
+        [waiting, appLanguage, requestSwitch, startupModels],
     );
 
     const dir = RTL_CODES.has(appLanguage) ? 'rtl' : 'ltr';
@@ -137,13 +144,13 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
             {android ? null : <LanguageBanner code={noticeCode} top={insets.top + 8} testID="auth-language-banner" />}
 
             <View style={[styles.bottom, { marginBottom: insets.bottom + 12 }]}>
-                {failedCode ? (
+                {failed ? (
                     <View style={styles.fail}>
                         <Text testID="auth-language-failed" style={[styles.faint, { color: colors.ink2, writingDirection: dir }]}>
                             {t('auth.track.downloadFailedBody')}
                         </Text>
                         <Pressable
-                            onPress={() => pick(failedCode)}
+                            onPress={() => pick(failed)}
                             accessibilityRole="button"
                             testID="auth-language-retry"
                             style={[styles.button, { backgroundColor: colors.ink }]}
@@ -170,7 +177,7 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
                     ) : (
                         <PhoneUnsupported testID="auth-begin-unsupported" />
                     )
-                ) : picked !== null && downloadsSilently(picked) ? (
+                ) : startupModels.pending || (picked !== null && downloadsSilently(picked)) ? (
                     <View
                         accessible
                         accessibilityRole="progressbar"

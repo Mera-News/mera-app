@@ -45,15 +45,27 @@ const PageLanguagesScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const appLanguage = useAppLanguageStore((s) => s.appLanguage);
   const states = useLanguageModels((s) => s.states);
 
+  // On-phone first, ordered once the store has been read: rows must not jump while Download all lands.
+  // The sort is stable, so the rest keeps the module's order; until then the module's order shows.
+  const [order, setOrder] = useState<string[] | null>(null);
   useEffect(() => {
-    void refreshModels();
+    let alive = true;
+    const sorted = () => {
+      const have = (c: string) => Number(useLanguageModels.getState().states[c] === 'onPhone');
+      return [...allModelCodes()].sort((a, b) => have(b) - have(a));
+    };
+    void refreshModels().then(
+      () => alive && setOrder(sorted()),
+      () => alive && setOrder(sorted()),
+    );
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const required = useMemo(() => new Set(requiredModels(appLanguage)), [appLanguage]);
   const stateOf = (code: string): ModelState => states[code] ?? 'missing';
-  // On-phone first, ordered once at mount: rows must not jump while Download all lands. The sort is
-  // stable, so the rest keeps the module's order.
-  const [codes] = useState(() => [...allModelCodes()].sort((a, b) => Number(stateOf(b) === 'onPhone') - Number(stateOf(a) === 'onPhone')));
+  const codes = order ?? allModelCodes();
   const anyMissing = codes.some((c) => stateOf(c) === 'missing');
   const nameOf = endonym;
 

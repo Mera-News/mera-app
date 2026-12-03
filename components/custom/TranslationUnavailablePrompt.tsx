@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { useToast } from '@/components/ui/toast';
 import { probeLanguage } from '@/lib/hooks/use-language-switch';
-import { getModels, mlkitCodeOf } from '@/lib/translation/language-models';
+import { getModels, mlkitCodeOf, requiredModels, useLanguageModels } from '@/lib/translation/language-models';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import {
     getNativeLanguageName,
@@ -66,6 +66,9 @@ const TranslationUnavailablePrompt: React.FC = () => {
     const startupProbedRef = useRef<string | null>(null);
 
     const permanent = blocked?.permanent ?? false;
+    // A launch download that failed ends the probe as dropped; its models landing later (a retry, the app
+    // coming back to the front) is what lets the verify run again.
+    const modelsOnPhone = useLanguageModels((s) => appLanguage === 'en' || requiredModels(appLanguage).every((c) => s.states[c] === 'onPhone'));
 
     // RE-VERIFY THE SAVED LANGUAGE ONCE PER LAUNCH.
     //
@@ -104,13 +107,14 @@ const TranslationUnavailablePrompt: React.FC = () => {
             void modelsReady
                 .then((ready) => (ready ? probeLanguage(appLanguage, TRANSLATION_STARTUP_VERIFY_TIMEOUT_MS) : 'dropped' as const))
                 .then((outcome) => {
+                    if (outcome === 'dropped' && startupProbedRef.current === appLanguage) startupProbedRef.current = null;
                     if (outcome === 'failed' || outcome === 'timeout' || outcome === 'cancelled') return noteLaunchVerifyFailed(appLanguage);
                     return undefined;
                 })
                 .catch(() => {});
         });
         return cancel;
-    }, [appLanguage, blocked]);
+    }, [appLanguage, blocked, modelsOnPhone]);
 
     useEffect(() => {
         const openId = shownToastIdRef.current;
