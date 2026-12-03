@@ -2,16 +2,19 @@
 // suggestions take the space, padded by this much so they can scroll above it (decision 16).
 // iOS reports the change before it animates, Android only after.
 import { useEffect, useState } from 'react';
-import { Keyboard, Platform } from 'react-native';
+import { Keyboard } from 'react-native';
 
 export function useKeyboardHeight(): number {
     const [height, setHeight] = useState(() => (Keyboard.isVisible() ? (Keyboard.metrics()?.height ?? 0) : 0));
     useEffect(() => {
-        const show = Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow';
-        const hide = Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide';
+        // Both will* and did* on both platforms: a component that mounts mid-dismiss (the Continue
+        // button, registered in the same tick as Keyboard.dismiss()) misses willHide entirely and
+        // would keep the stale height forever; didHide lands after the listeners attach.
         const subs = [
-            Keyboard.addListener(show, (e) => setHeight(e.endCoordinates.height)),
-            Keyboard.addListener(hide, () => setHeight(0)),
+            Keyboard.addListener('keyboardWillShow', (e) => setHeight(e.endCoordinates.height)),
+            Keyboard.addListener('keyboardDidShow', (e) => setHeight(e.endCoordinates.height)),
+            Keyboard.addListener('keyboardWillHide', () => setHeight(0)),
+            Keyboard.addListener('keyboardDidHide', () => setHeight(0)),
         ];
         return () => subs.forEach((s) => s.remove());
     }, []);
