@@ -4,15 +4,16 @@
 //             their place, "(as I wrote it)" last, with a placeholder while they load.
 //   THINKING  a tap fills the blank and saves the fact at once, which starts its topics and the feed sync
 //             (topics exist only for a saved fact); Mera's mark shows until they land, at least 800 ms.
-//   TOPICS    "Mera will track these" with the fact's topics, and Continue on. If they failed, a quiet
-//             retry, and Continue still goes on (the fact is saved; its topics come with the next run).
+//   TOPICS    "Mera will track these" with the fact's topics, and Continue on. Under the chips, the chat's
+//             "Find more topics" pill asks for more and says what it added. If they failed, a quiet retry,
+//             and Continue still goes on (the fact is saved; its topics come with the next run).
 // Editing the blank in TOPICS, or Back, deletes the fact just saved and returns to PICK with the words.
 // A later visit (this page's slot holds a fact) shows the stored statement through translation, as on
 // Profile, on TOPICS. A tap edits it; its replacement takes its place on Continue, the old fact goes then.
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
 import { sentenceCase } from '@/components/custom/facts/sentence-case';
-import React, { useMemo, useRef, useState } from 'react';
-import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
@@ -147,6 +148,34 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   });
   const frame = useThinkingFrame(stage === 'thinking');
 
+  // "Find more topics", as in the chat: the line under the chips says what came of it.
+  const [findingMore, setFindingMore] = useState(false);
+  const [moreResult, setMoreResult] = useState<string | null>(null);
+  // A new fact starts with no result line and no ask in flight.
+  const [resultFor, setResultFor] = useState(factId);
+  if (resultFor !== factId) {
+    setResultFor(factId);
+    setMoreResult(null);
+    setFindingMore(false);
+  }
+  // The fact on screen now (undefined once the page is gone): an answer for another fact says nothing.
+  const factNow = useRef<string | null | undefined>(factId);
+  factNow.current = factId;
+  useEffect(() => () => void (factNow.current = undefined), []);
+  const moreLabel = topics.topics.length === 0 ? t('chatTopics.findTopics') : t('chatTopics.findMore');
+  const findMore = async () => {
+    if (findingMore) return;
+    const askedFor = factId;
+    setFindingMore(true);
+    setMoreResult(null);
+    const added = await topics.findMore(keepSaved ? undefined : choice?.skillId);
+    if (factNow.current !== askedFor) return;
+    const line = added === null ? t('chatTopics.moreFailed') : added > 0 ? t('chatTopics.added', { count: added }) : t('chatTopics.nothingNew');
+    setFindingMore(false);
+    setMoreResult(line);
+    AccessibilityInfo.announceForAccessibility(line);
+  };
+
   const meraRows = matching ? (versions.data ?? []) : [];
   const rows: PickRowItem[] = [
     ...meraRows.map((v, i) => ({
@@ -218,6 +247,30 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
           ) : (
             <Chips items={topics.topics.map((tp) => ({ key: tp.id, label: tp.text }))} testID="onboarding-topics" />
           )}
+          {topics.status === 'ready' ? (
+            <>
+              {moreResult && !findingMore ? (
+                <Text style={[styles.faint, { color: colors.ink2 }, dir.text]} testID="onboarding-topics-more-result">
+                  {moreResult}
+                </Text>
+              ) : null}
+              {/* The chat's optional pill: a thin neutral outline, a 44 pt frame around a ~30 pt pill. */}
+              <Pressable
+                onPress={() => void findMore()}
+                disabled={findingMore}
+                hitSlop={8}
+                style={[styles.moreButton, dir.flip ? { alignSelf: dir.rtl ? 'flex-end' : 'flex-start' } : null]}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: findingMore }}
+                accessibilityLabel={findingMore ? t('chatTopics.findingMore') : moreLabel}
+                testID="onboarding-topics-more"
+              >
+                <View style={[styles.morePill, { borderColor: colors.line }]}>
+                  <Text style={[styles.moreText, { color: colors.ink3 }]}>{findingMore ? t('chatTopics.findingMore') : moreLabel}</Text>
+                </View>
+              </Pressable>
+            </>
+          ) : null}
         </View>
       ) : null}
       {stage === 'thinking' ? <ThinkingMark /> : null}
@@ -231,6 +284,9 @@ const styles = StyleSheet.create({
   faint: { fontSize: 14, lineHeight: 20 },
   retry: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
   retryText: { textDecorationLine: 'underline' },
+  moreButton: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  morePill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+  moreText: { fontSize: 13, lineHeight: 19 },
   // The Question size of the blank it stands in for.
   statement: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
 });

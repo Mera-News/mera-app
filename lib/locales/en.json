@@ -705,10 +705,8 @@
   },
   "onboarding": {
     "stepOf": "Step {{current}} of {{total}}",
-    "close": "Close",
     "notificationsOn": "Notifications are on",
     "turnOn": "Turn on notifications",
-    "sourcesLoadError": "Couldn't load sources.",
     "sourcesFind": "Find a publication",
     "homeChip": "I live in {{country}}",
     "homeChipThe": "I live in the {{country}}",
@@ -794,7 +792,7 @@
         "asWritten": "{{text}} (as I wrote it)"
       },
       "recap": {
-        "line": "Amazing! You followed {{stories}} and added {{facts}}. You can add more once you're in the app. Now let's make your experience even more yours.",
+        "line": "Amazing! You followed {{stories}} and added {{facts}}. To add more facts or follow more stories, tap the Mera button anywhere in the app. Now let's make your experience even more yours.",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}} stories",
         "facts_one": "{{count}} fact",
@@ -1855,9 +1853,6 @@
       "deleteTopicTitle": "Delete topic?",
       "deleteTopicBody": "Mera stops using it for this fact and won't suggest it again. You can bring it back from Show less of."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Country"
   },
   "optimisationPlan": {
     "notificationTitle": "Your daily feed tune-up is ready",

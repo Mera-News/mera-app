@@ -8,7 +8,7 @@ import { HelpModal } from '@/components/ui/help-modal';
 import { Modal, ModalBackdrop, ModalBody, ModalContent } from '@/components/ui/modal';
 import { Popover, PopoverBackdrop, PopoverBody, PopoverContent } from '@/components/ui/popover';
 import { PromptInput } from '@/components/ui/chat-ai';
-import SourceSearch from '@/components/custom/publication-preferences/SourceSearch';
+import PublicationPreferencesScreen from '@/components/custom/publication-preferences/PublicationPreferencesScreen';
 import { __resetAppRestartForTests, activeHolds, restartWouldReload } from '@/lib/app-restart';
 import { initI18nEn } from '@/test/helpers';
 
@@ -103,13 +103,13 @@ describe('restart holds on overlays and typed text', () => {
     });
 
     it('source search holds draft:source-search while typed, released on clear and unmount', async () => {
-        const view = await render(<SourceSearch />);
-        const input = view.getByDisplayValue('');
+        const view = await render(<PublicationPreferencesScreen onBack={() => undefined} />);
+        const input = await view.findByTestId('sources-search', {}, { timeout: 4000 });
         await act(async () => await fireEvent.changeText(input, 'bbc'));
         expect(activeHolds('language')).toContain('draft:source-search');
-        await act(async () => await fireEvent.changeText(view.getByDisplayValue('bbc'), ''));
+        await act(async () => await fireEvent.changeText(view.getByTestId('sources-search'), ''));
         expect(activeHolds()).not.toContain('draft:source-search');
-        await act(async () => await fireEvent.changeText(view.getByDisplayValue(''), 'bbc'));
+        await act(async () => await fireEvent.changeText(view.getByTestId('sources-search'), 'bbc'));
         await view.unmount();
         expect(activeHolds()).not.toContain('draft:source-search');
         expect(restartWouldReload('ota')).toBe(true);

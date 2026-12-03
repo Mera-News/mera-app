@@ -356,10 +356,8 @@
   },
   "onboarding": {
     "stepOf": "Paso {{current}} de {{total}}",
-    "close": "Cerrar",
     "notificationsOn": "Las notificaciones están activadas",
     "turnOn": "Activar notificaciones",
-    "sourcesLoadError": "No se pudieron cargar las fuentes.",
     "sourcesFind": "Busca una publicación",
     "homeChip": "Vivo en {{country}}",
     "homeChipThe": "Vivo en {{country}}",
@@ -445,7 +443,7 @@
         "asWritten": "{{text}} (tal como lo escribí)"
       },
       "recap": {
-        "line": "¡Genial! Seguiste {{stories}} y añadiste {{facts}}. Puedes añadir más cuando estés en la app. Ahora hagamos que tu experiencia sea todavía más tuya.",
+        "line": "¡Genial! Seguiste {{stories}} y añadiste {{facts}}. Para añadir más datos o seguir más historias, toca el botón de Mera en cualquier parte de la app. Ahora hagamos que tu experiencia sea todavía más tuya.",
         "stories_one": "{{count}} historia",
         "stories_other": "{{count}} historias",
         "facts_one": "{{count}} dato",
@@ -1636,9 +1634,6 @@
       "deleteTopicTitle": "¿Eliminar tema?",
       "deleteTopicBody": "Mera deja de usarlo para este hecho y no volverá a sugerirlo. Se puede volver a activar desde Mostrar menos de."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "País"
   },
   "optimisationPlan": {
     "notificationTitle": "Tu optimización diaria del feed está lista",

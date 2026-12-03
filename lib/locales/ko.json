@@ -339,10 +339,8 @@
   },
   "onboarding": {
     "stepOf": "{{total}}단계 중 {{current}}단계",
-    "close": "닫기",
     "notificationsOn": "알림이 켜져 있습니다",
     "turnOn": "알림 켜기",
-    "sourcesLoadError": "소스를 불러오지 못했어요.",
     "sourcesFind": "매체 찾기",
     "homeChip": "{{country}}에 살아요",
     "homeChipThe": "{{country}} 지역에 살아요",
@@ -428,7 +426,7 @@
         "asWritten": "{{text}} (제가 쓴 그대로)"
       },
       "recap": {
-        "line": "멋져요! 회원님은 {{stories}}를 팔로우하고 {{facts}}를 추가하셨어요. 앱에 들어가면 더 추가할 수 있어요. 이제 메라와 함께 회원님만의 경험을 더 다듬어 볼까요?",
+        "line": "멋져요! 회원님은 {{stories}}를 팔로우하고 {{facts}}를 추가하셨어요. 사실을 더 추가하거나 스토리를 더 팔로우하려면 앱 어디에서나 메라 버튼을 탭하세요. 이제 메라와 함께 회원님만의 경험을 더 다듬어 볼까요?",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}}개 스토리",
         "facts_other": "{{count}}개 사실",
@@ -1604,9 +1602,6 @@
       "deleteTopicTitle": "토픽을 삭제할까요?",
       "deleteTopicBody": "메라는 이 사실에 대해 이 토픽을 더 이상 사용하지 않으며 다시 추천하지도 않습니다. 덜 보기에서 다시 가져올 수 있어요."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "국가"
   },
   "optimisationPlan": {
     "notificationTitle": "오늘의 피드 조정이 준비되었습니다",

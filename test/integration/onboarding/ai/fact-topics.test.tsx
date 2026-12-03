@@ -20,7 +20,7 @@ describe('useFactTopicSuggestions', () => {
         const h = await renderHook(() => useFactTopicSuggestions(factId));
         await settle();
         expect(h.result.current.topics.map((t) => t.text).sort()).toEqual(['Amsterdam housing', 'Amsterdam metro']);
-        expect(Object.keys(h.result.current).sort()).toEqual(['retry', 'status', 'topics']);
+        expect(Object.keys(h.result.current).sort()).toEqual(['findMore', 'retry', 'status', 'topics']);
     });
 
     it('retry asks for the fact’s topics again, with its statement', async () => {
@@ -31,6 +31,22 @@ describe('useFactTopicSuggestions', () => {
         await act(async () => h.result.current.retry());
         expect(again).toHaveBeenCalledWith(factId, 'Lives in Amsterdam');
         again.mockRestore();
+    });
+
+    it('find more says how many it added, and null when the run was skipped or failed', async () => {
+        const planning = jest.requireActual('@/lib/database/services/topic-planning-service');
+        const more = jest
+            .spyOn(planning, 'generateMoreAndWait')
+            .mockResolvedValueOnce({ mode: 'inline', added: 3 } as never)
+            .mockResolvedValueOnce({ mode: 'skipped', added: 0 } as never)
+            .mockRejectedValueOnce(new Error('model down'));
+        const h = await renderHook(() => useFactTopicSuggestions(factId, 'Lives in Amsterdam'));
+        await settle();
+        await expect(h.result.current.findMore('topics/commute')).resolves.toBe(3);
+        expect(more).toHaveBeenCalledWith(factId, 'Lives in Amsterdam', { skillId: 'topics/commute' });
+        await expect(h.result.current.findMore()).resolves.toBeNull();
+        await expect(h.result.current.findMore()).resolves.toBeNull();
+        more.mockRestore();
     });
 
     it('is idle for a null fact', async () => {

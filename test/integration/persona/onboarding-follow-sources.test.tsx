@@ -10,6 +10,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { createBackRegistry, OnboardingBackContext } from '@/components/custom/onboarding/flow/back';
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
+import type { HotTopics } from '@/components/custom/onboarding/flow/hot-topics';
 import { followOnboardingStory } from '@/lib/onboarding-data/answers';
 import { toastManager } from '@/lib/toast-manager';
 import SourcesStep from '@/components/custom/onboarding/steps/SourcesStep';
@@ -28,7 +29,7 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
 // The story writers are the real ones (the stored follows are read back), observed here.
 const mockFollow = jest.fn();
 const mockUnfollow = jest.fn();
-const mockState = { completions: null as unknown };
+const mockState = { completions: null as unknown, loading: false };
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
@@ -40,7 +41,7 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
         },
         useOnboardingSuggest: (_run: unknown, input: unknown) =>
             input
-                ? { data: mockState.completions, loading: false, skipped: false }
+                ? { data: mockState.completions, loading: mockState.loading, skipped: false }
                 : { data: null, loading: false, skipped: true },
     };
 });
@@ -57,14 +58,26 @@ const mount = (Step: typeof SourcesStep, news: typeof NEWS = NEWS) =>
 let action: ContinueAction | null = null;
 const registry = createBackRegistry();
 const onDone = jest.fn();
-const openFollow = (extra: { counts?: typeof COUNTS; nth?: 1 | 2 } = {}) =>
-    render(
-        <ContinueContext.Provider value={{ set: (a) => void (action = a) }}>
-            <OnboardingBackContext.Provider value={registry}>
-                <FollowStep userId="user-1" counts={extra.counts ?? COUNTS} news={NEWS} nth={extra.nth} onDone={onDone} />
-            </OnboardingBackContext.Provider>
-        </ContinueContext.Provider>,
-    );
+type FollowExtra = { counts?: typeof COUNTS; nth?: 1 | 2; hotTopics?: HotTopics; newsSettled?: boolean };
+const followTree = (extra: FollowExtra = {}) => (
+    <ContinueContext.Provider value={{ set: (a) => void (action = a) }}>
+        <OnboardingBackContext.Provider value={registry}>
+            <FollowStep
+                userId="user-1"
+                counts={extra.counts ?? COUNTS}
+                news={NEWS}
+                nth={extra.nth}
+                onDone={onDone}
+                hotTopics={extra.hotTopics}
+                newsSettled={extra.newsSettled}
+            />
+        </OnboardingBackContext.Provider>
+    </ContinueContext.Provider>
+);
+const openFollow = (extra: FollowExtra = {}) => render(followTree(extra));
+const HOT: HotTopics = { rows: ['Dutch cabinet crisis', 'NS rail strike', 'Ajax title race'], loading: false, fromMera: true };
+const hotLabels = () => screen.queryAllByTestId(/^onboarding-follow-hot-\d+$/).map((n) => n.props.accessibilityLabel);
+const pickLabels = () => screen.getAllByTestId(/^onboarding-follow-pick-(own|\d+)$/).map((n) => [n.props.testID, n.props.accessibilityLabel]);
 const field = () => screen.getByTestId('onboarding-follow-field-input');
 const pressContinue = () => act(async () => action!.onPress());
 
@@ -76,33 +89,107 @@ beforeEach(() => {
     mockFollow.mockClear();
     mockUnfollow.mockClear();
     mockState.completions = null;
+    mockState.loading = false;
     onDone.mockClear();
 });
 
 describe('follow ask page', () => {
-    it('with the blank empty the cycling story examples sit under it and Continue is off; typing replaces them', async () => {
-        await openFollow();
-        expect(await screen.findByTestId('chat-sample')).toBeTruthy();
-        expect(action).toMatchObject({ enabled: false });
-        await fireEvent.changeText(field(), 'Formula 1');
+    it('with the blank empty today\'s hot stories sit under it as rows and there is no Continue; typing replaces them', async () => {
+        await openFollow({ hotTopics: HOT });
+        expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'NS rail strike, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
         expect(screen.queryByTestId('chat-sample')).toBeNull();
+        // Not a greyed Continue: none at all.
+        expect(action).toBeNull();
+        await fireEvent.changeText(field(), 'Formula 1');
+        expect(screen.queryByTestId('onboarding-follow-hot')).toBeNull();
     });
 
-    it('the matches sit under the blank, no overlay: Mera’s rows first, the reader’s words last', async () => {
+    it('the vetted examples are not read out as Mera\'s suggestions', async () => {
+        await openFollow({ hotTopics: { rows: ['Taylor Swift', 'Arsenal Season'], loading: false, fromMera: false } });
+        expect(hotLabels()).toEqual(['Taylor Swift', 'Arsenal Season']);
+    });
+
+    it('a skeleton holds the hot rows while Mera is asked, and tells screen readers', async () => {
+        await openFollow({ hotTopics: { rows: null, loading: true, fromMera: false } });
+        const skeleton = screen.getByTestId('onboarding-follow-hot-loading');
+        expect(skeleton.props.accessible).toBe(true);
+        expect(skeleton.props.accessibilityLabel).toBeTruthy();
+        expect(hotLabels()).toEqual([]);
+    });
+
+    it('a hot row tap fills the blank and follows that story', async () => {
+        await openFollow({ hotTopics: HOT });
+        await fireEvent.press(screen.getByTestId('onboarding-follow-hot-1'));
+        expect(field().props.value).toBe('NS rail strike');
+        expect(screen.queryByTestId('onboarding-follow-hot')).toBeNull();
+        await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'NS rail strike', searchText: 'NS rail strike' }));
+        await waitFor(() => expect(action).toMatchObject({ enabled: true }));
+        await pressContinue();
+        expect(onDone).toHaveBeenCalled();
+    });
+
+    it('the second follow page offers no hot story the reader already follows (case and spacing ignored)', async () => {
+        await followOnboardingStory({ label: 'NS rail strike', searchText: 'NS rail strike' });
+        mockFollow.mockClear();
+        await openFollow({ counts: { ...COUNTS, follows: 1 }, nth: 2, hotTopics: { rows: ['Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'], loading: false, fromMera: true } });
+        expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
+    });
+
+    it('the matches sit under the blank, no overlay: the reader\'s words first, then Mera\'s rows shortest first', async () => {
         mockState.completions = [
+            { label: 'Formula 1', search: 'Formula 1', own: true },
             { label: 'Formula 1 racing', search: 'Formula 1 racing' },
             { label: 'Max Verstappen', search: 'Max Verstappen' },
         ];
         await openFollow();
         await fireEvent.changeText(field(), 'Formula 1');
         expect(await screen.findByText('Pick the one you mean.')).toBeTruthy();
-        expect(screen.getByTestId('onboarding-follow-pick-0')).toBeTruthy();
-        expect(screen.getByText('Max Verstappen')).toBeTruthy();
-        expect(screen.getByText('Formula 1 racing')).toBeTruthy();
-        // The reader's own words are the last row, as typed, not "(as I wrote it)".
-        expect(screen.getByText('Formula 1')).toBeTruthy();
+        // The reader's own words lead, as typed, not "(as I wrote it)".
+        expect(pickLabels()).toEqual([
+            ['onboarding-follow-pick-own', 'Formula 1'],
+            ['onboarding-follow-pick-0', 'Max Verstappen, Suggested by Mera'],
+            ['onboarding-follow-pick-1', 'Formula 1 racing, Suggested by Mera'],
+        ]);
         expect(screen.queryByText(/as I wrote it/)).toBeNull();
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-follow-pick').props.style)?.position).toBeUndefined();
+    });
+
+    it('the reader\'s own row stays on top while Mera writes: the skeleton sits under it', async () => {
+        mockState.loading = true;
+        await openFollow();
+        await fireEvent.changeText(field(), 'bad bunny');
+        // Tree order.
+        const order = screen.getAllByTestId(/^onboarding-follow-pick-(own|loading)$/).map((n) => n.props.testID);
+        expect(order).toEqual(['onboarding-follow-pick-own', 'onboarding-follow-pick-loading']);
+    });
+
+    it('a Mera row with the same words as typed (case and spacing ignored) replaces the reader\'s own row', async () => {
+        mockState.completions = [
+            { label: 'Elections NL', search: 'Elections NL' },
+            { label: 'Dutch  Elections', search: 'Dutch general election' },
+            { label: 'Dutch election polls', search: 'Dutch election polls' },
+        ];
+        await openFollow();
+        await fireEvent.changeText(field(), 'dutch elections');
+        expect(await screen.findByTestId('onboarding-follow-pick-0')).toBeTruthy();
+        expect(screen.queryByTestId('onboarding-follow-pick-own')).toBeNull();
+        // In the own row's place, on top, so the row under the reader's finger keeps its words.
+        expect(pickLabels().map(([, label]) => label)).toEqual([
+            'Dutch  Elections, Suggested by Mera',
+            'Elections NL, Suggested by Mera',
+            'Dutch election polls, Suggested by Mera',
+        ]);
+    });
+
+    it('with a pick saved, Continue stays away until the pick\'s news is on screen', async () => {
+        const view = await openFollow({ newsSettled: false });
+        await fireEvent.changeText(field(), 'NS rail strike');
+        await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
+        await waitFor(() => expect(mockFollow).toHaveBeenCalled());
+        await act(async () => undefined);
+        expect(action).toBeNull();
+        await view.rerender(followTree({ newsSettled: true }));
+        await waitFor(() => expect(action).toMatchObject({ enabled: true }));
     });
 
     it('a tap fills the blank and turns Continue on, with no topics line or chip; Continue follows', async () => {
@@ -120,13 +207,13 @@ describe('follow ask page', () => {
         await pressContinue();
         expect(onDone).toHaveBeenCalled();
     });
-    it('editing after a pick turns Continue off and brings the matches back', async () => {
+    it('editing after a pick takes Continue away and brings the matches back', async () => {
         await openFollow();
         await fireEvent.changeText(field(), 'NS rail strike');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
         expect(action).toMatchObject({ enabled: true });
         await fireEvent.changeText(field(), 'NS rail strikes');
-        expect(action).toMatchObject({ enabled: false });
+        expect(action).toBeNull();
         expect(await screen.findByTestId('onboarding-follow-pick-own')).toBeTruthy();
     });
     it('a follow the app could not make says so and stays on the page', async () => {
@@ -138,7 +225,7 @@ describe('follow ask page', () => {
         // The pick saves at once and fails, reverting to the blank.
         await waitFor(() => expect(error).toHaveBeenCalledWith("Couldn't follow that. Try another.", ''));
         expect(onDone).not.toHaveBeenCalled();
-        await waitFor(() => expect(action).toMatchObject({ enabled: false }));
+        await waitFor(() => expect(action).toBeNull());
         error.mockRestore();
     });
 
@@ -186,7 +273,7 @@ describe('follow ask page', () => {
         await openFollow({ counts: { ...COUNTS, follows: 1 } });
         await waitFor(() => expect(field().props.value).toBe('Dutch general election'));
         await fireEvent.changeText(field(), 'Formula 1');
-        expect(action).toMatchObject({ enabled: false });
+        expect(action).toBeNull();
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
         // The pick saves at once, replacing the old story.
         await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch general election'));
@@ -316,17 +403,41 @@ describe('sources step', () => {
         await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).not.toBe('boost'));
     });
 
-    it('shows no dropdown until the reader types, then a star picks the publication (no chip)', async () => {
+    it('Back closes the search and shows the outlets again with the words kept; typing reopens it', async () => {
+        await render(
+            <GestureHandlerRootView>
+                <OnboardingBackContext.Provider value={registry}>
+                    <SourcesStep userId="user-1" counts={COUNTS} news={NEWS} onDone={jest.fn()} />
+                </OnboardingBackContext.Provider>
+            </GestureHandlerRootView>,
+        );
+        await act(async () => {
+            fireEvent.changeText(screen.getByTestId('onboarding-sources-field-input'), 'spiegel');
+        });
+        await screen.findByTestId('sources-hit-pub-1', undefined, { timeout: 4000 });
+        let closed = false;
+        await act(async () => void (closed = registry.closeTop()));
+        expect(closed).toBe(true);
+        expect(screen.queryByTestId('sources-hit-pub-1')).toBeNull();
+        expect(screen.getByTestId('onboarding-sources-field-input').props.value).toBe('spiegel');
+        // Nothing left to close: the next Back leaves the step.
+        expect(registry.closeTop()).toBe(false);
+        await act(async () => {
+            fireEvent.changeText(screen.getByTestId('onboarding-sources-field-input'), 'spiegel ');
+        });
+        await screen.findByTestId('sources-hit-pub-1', undefined, { timeout: 4000 });
+    });
+
+    it('a typed search shows masthead rows, and tapping one picks the publication (no chip)', async () => {
         await mount(SourcesStep);
         expect(screen.getByText(/Can't find a publication you read/)).toBeTruthy();
-        expect(screen.queryByTestId('onboarding-sources-dropdown')).toBeNull();
 
         await act(async () => {
             fireEvent.changeText(screen.getByTestId('onboarding-sources-field-input'), 'spiegel');
         });
-        const star = await screen.findByTestId('sources-hit-pub-1-star', undefined, { timeout: 4000 });
+        const row = await screen.findByTestId('sources-hit-pub-1', undefined, { timeout: 4000 });
         await act(async () => {
-            await fireEvent.press(star);
+            await fireEvent.press(row);
         });
         await settleWrites();
         await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('boost'));

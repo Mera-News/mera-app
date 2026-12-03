@@ -3,6 +3,7 @@
 // what Mera answers; this file covers what the page decides: the cycling examples, the matches under the
 // blank, that a tap only fills the blank, that Continue saves, and how a saved fact is edited.
 import React from 'react';
+import { AccessibilityInfo } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -20,6 +21,7 @@ const mockDelete = jest.fn(async (_id: string) => undefined);
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 const mockState = { reach: 'cloud', topicsStatus: 'ready' };
 const mockRetry = jest.fn();
+const mockFindMore = jest.fn(async (_skillId?: string): Promise<number | null> => 2);
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
@@ -32,6 +34,7 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
             topics: factId && mockState.topicsStatus !== 'error' ? [{ id: 't1', text: 'Amsterdam housing' }] : [],
             status: factId ? mockState.topicsStatus : 'loading',
             retry: mockRetry,
+            findMore: (skillId?: string) => mockFindMore(skillId),
         }),
     };
 });
@@ -69,7 +72,61 @@ beforeEach(() => {
     mockState.reach = 'cloud';
     mockState.topicsStatus = 'ready';
     mockRetry.mockClear();
+    mockFindMore.mockReset().mockResolvedValue(2);
     onDone.mockClear();
+});
+
+describe('find more topics', () => {
+    const toFactTopics = async () => {
+        mockClean.mockResolvedValue([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]);
+        await open();
+        await typeAndClose('fiets naar werk');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-0'));
+        await toTopics();
+    };
+
+    it('the chat’s pill sits under the topics, asks with the fact’s skill and says what it added', async () => {
+        await toFactTopics();
+        const pill = screen.getByTestId('onboarding-topics-more');
+        expect(pill.props.accessibilityLabel).toBe('Find more topics');
+        await act(async () => fireEvent.press(pill));
+        expect(mockFindMore).toHaveBeenCalledWith('topics/commute');
+        expect(await screen.findByText('Added 2 topics')).toBeTruthy();
+    });
+
+    it('says when there is nothing new, and when it failed', async () => {
+        await toFactTopics();
+        mockFindMore.mockResolvedValueOnce(0).mockResolvedValueOnce(null);
+        await act(async () => fireEvent.press(screen.getByTestId('onboarding-topics-more')));
+        expect(await screen.findByText('Nothing new to add right now')).toBeTruthy();
+        await act(async () => fireEvent.press(screen.getByTestId('onboarding-topics-more')));
+        expect(await screen.findByText("Couldn't find topics. Try again.")).toBeTruthy();
+    });
+
+    it('an answer for a fact the reader replaced says nothing under the new fact', async () => {
+        const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
+        await toFactTopics();
+        let answer: (added: number) => void = () => undefined;
+        mockFindMore.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
+        await act(async () => fireEvent.press(screen.getByTestId('onboarding-topics-more')));
+        // The reader edits the blank (the fact goes) and picks a new version.
+        mockSave.mockResolvedValueOnce({ factId: 'fact-2' });
+        await typeAndClose('fiets naar huis');
+        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-0'));
+        await toTopics();
+        await act(async () => answer(5));
+        expect(screen.queryByText('Added 5 topics')).toBeNull();
+        expect(announce).not.toHaveBeenCalled();
+        expect(screen.getByTestId('onboarding-topics-more').props.accessibilityLabel).toBe('Find more topics');
+        announce.mockRestore();
+    });
+
+    it('is not offered while the topics failed (the quiet retry shows instead)', async () => {
+        mockState.topicsStatus = 'error';
+        await toFactTopics().catch(() => undefined);
+        await screen.findByTestId('onboarding-topics-retry', undefined, { timeout: 4000 });
+        expect(screen.queryByTestId('onboarding-topics-more')).toBeNull();
+    });
 });
 
 describe('the empty blank', () => {

@@ -38,15 +38,29 @@ jest.mock('@/components/custom/onboarding/steps/NotificationsStep', () => ({
         );
     },
 }));
-// An ask step: Continue is on once its answer is saved (counts), so a test can leave it off.
-function mockAsk(needs: (c: { country: string | null; follows: number; facts: number }) => boolean) {
+// An ask step: Continue is on once its answer is saved (counts), so a test can leave it off. Like the real
+// steps it registers no Continue while its inline news is not on screen (newsSettled false). It prints
+// the hot stories the flow hands it.
+type StubProps = {
+    counts: { country: string | null; follows: number; facts: number };
+    onDone: () => void;
+    nth?: number;
+    newsSettled?: boolean;
+    hotTopics?: { rows: string[] | null };
+};
+function mockAsk(needs: (c: StubProps['counts']) => boolean) {
     return {
         __esModule: true,
-        default: ({ counts, onDone, nth }: { counts: { country: string | null; follows: number; facts: number }; onDone: () => void; nth?: number }) => {
+        default: ({ counts, onDone, nth, newsSettled = true, hotTopics }: StubProps) => {
             const { useContinue: register } = jest.requireActual('@/components/custom/onboarding/flow/continue');
             const { Text: T } = jest.requireActual('react-native');
-            register({ enabled: needs(counts), onPress: onDone });
-            return <T testID="stub-ask">{`ask ${nth ?? 1}`}</T>;
+            register(newsSettled ? { enabled: needs(counts), onPress: onDone } : null);
+            return (
+                <>
+                    <T testID="stub-ask">{`ask ${nth ?? 1}`}</T>
+                    <T testID="stub-hot">{String(hotTopics?.rows?.length ?? 'none')}</T>
+                </>
+            );
         },
     };
 }
@@ -65,11 +79,14 @@ jest.mock('@/components/custom/onboarding/parts/NewsPage', () => ({
         );
     },
 }));
-// The flow gates a news page's Continue on the group being settled; the flow
-// test has no real feed rows, so pageGroup answers a ready empty group.
+// The flow gates a news page's Continue on the group being settled; the flow test has no real feed rows,
+// so pageGroup answers mockGroup (an empty group unless a test sets another). An empty country group also
+// sends the hot stories straight to the vetted examples, so no model is asked here.
+const EMPTY_GROUP = { status: 'empty', cards: [] as unknown[] };
+let mockGroup = EMPTY_GROUP;
 jest.mock('@/lib/onboarding-data/news-groups', () => {
     const actual = jest.requireActual('@/lib/onboarding-data/news-groups');
-    return { ...actual, pageGroup: () => ({ status: 'ready', cards: [] }) };
+    return { ...actual, pageGroup: () => mockGroup };
 });
 
 const ZERO = { country: null, follows: 0, facts: 0, sources: 0 };
@@ -81,6 +98,7 @@ const pressBack = () => act(() => void backHandlers[backHandlers.length - 1]?.({
 beforeAll(initI18nEn);
 beforeEach(() => {
     resetPickSlots();
+    mockGroup = EMPTY_GROUP;
     backHandlers = [];
     jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
         backHandlers.push(handler);
@@ -194,6 +212,54 @@ describe('the page order', () => {
         await waitFor(() => expect(continueState()).toEqual({ disabled: false }));
     });
 
+    describe('country and follow show no Continue until their news is on screen', () => {
+        const card = { kind: 'headline', key: 'h1', article: { _id: 'h1' } };
+        const states: [string, typeof EMPTY_GROUP, boolean][] = [
+            ['loading', { status: 'loading', cards: [] }, false],
+            ['loading with a card in', { status: 'loading', cards: [card] }, true],
+            ['ready with cards', { status: 'ready', cards: [card] }, true],
+            ['empty', { status: 'empty', cards: [] }, true],
+            ['failed', { status: 'error', cards: [] }, true],
+            ['offline', { status: 'offline', cards: [] }, true],
+        ];
+        it.each(states)('country, news %s', async (_label, group, shown) => {
+            mockGroup = group;
+            await saveOnboardingCountry('NL');
+            await setSetting('onboarding_step', 'country');
+            await open();
+            await screen.findByTestId('onboarding-news-country');
+            await act(async () => undefined);
+            expect(!!screen.queryByTestId('onboarding-continue')).toBe(shown);
+        });
+        it.each(states)('follow, news %s', async (_label, group, shown) => {
+            mockGroup = group;
+            await saveOnboardingCountry('NL');
+            await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch elections' });
+            await setSetting('onboarding_step', 'follow1');
+            await open();
+            await screen.findByTestId('onboarding-news-follow1');
+            await act(async () => undefined);
+            expect(!!screen.queryByTestId('onboarding-continue')).toBe(shown);
+        });
+    });
+
+    it('the follow page gets the hot stories: the vetted examples when the country has no headlines', async () => {
+        await saveOnboardingCountry('NL');
+        await setSetting('onboarding_step', 'follow1');
+        await open();
+        await screen.findByTestId('stub-ask');
+        await waitFor(() => expect(screen.getByTestId('stub-hot')).toHaveTextContent('5'));
+    });
+
+    it('a reader who skipped the country still gets the examples on the follow page, in a question area that scrolls', async () => {
+        await setSetting('onboarding_step', 'follow1');
+        await open();
+        await screen.findByTestId('stub-ask');
+        await waitFor(() => expect(screen.getByTestId('stub-hot')).toHaveTextContent('5'));
+        // Up to ten rows outgrow a small screen: the question area scrolls and a row takes the first tap.
+        expect(screen.getByTestId('onboarding-ask-follow1').props.keyboardShouldPersistTaps).toBe('handled');
+    });
+
     it('the world page has no success line', async () => {
         await setSetting('onboarding_step', 'world');
         await open();
@@ -259,6 +325,9 @@ describe('resume', () => {
         await open();
         await screen.findByTestId('onboarding-recap');
         expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('You followed 1 story and added 1 fact.');
+        // The recap shows the Mera button, where the reader adds more once in the app (decorative: hidden from screen readers).
+        expect(screen.getByTestId('onboarding-mera-button-picture', { includeHiddenElements: true })).toBeTruthy();
+        expect(screen.getByTestId('onboarding-recap-line').props.children).toContain('tap the Mera button');
     });
 
     it('a stored fact news page with its answer reopens', async () => {

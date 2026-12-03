@@ -339,10 +339,8 @@
   },
   "onboarding": {
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
-    "close": "关闭",
     "notificationsOn": "通知已开启",
     "turnOn": "开启通知",
-    "sourcesLoadError": "无法加载来源。",
     "sourcesFind": "查找媒体",
     "homeChip": "我住在{{country}}",
     "homeChipThe": "我住在{{country}}",
@@ -428,7 +426,7 @@
         "asWritten": "{{text}}（按我的写法）"
       },
       "recap": {
-        "line": "太棒了！你关注了{{stories}}，还添加了{{facts}}。进入应用后，你还可以继续添加。现在，让我们把体验打造得更贴合你。",
+        "line": "太棒了！你关注了{{stories}}，还添加了{{facts}}。想添加更多事实或关注更多报道，可在应用内任意位置点按梅拉按钮。现在，让我们把体验打造得更贴合你。",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}} 条报道",
         "facts_other": "{{count}} 条事实",
@@ -1604,9 +1602,6 @@
       "deleteTopicTitle": "删除主题？",
       "deleteTopicBody": "梅拉不会再将此主题用于这条事实，也不会再推荐。你可以在“减少显示”中将其恢复。"
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "国家"
   },
   "optimisationPlan": {
     "notificationTitle": "你的每日信息流调整已就绪",

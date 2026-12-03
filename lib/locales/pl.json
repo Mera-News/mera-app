@@ -406,10 +406,8 @@
   },
   "onboarding": {
     "stepOf": "Krok {{current}} z {{total}}",
-    "close": "Zamknij",
     "notificationsOn": "Powiadomienia są włączone",
     "turnOn": "Włącz powiadomienia",
-    "sourcesLoadError": "Nie udało się wczytać źródeł.",
     "sourcesFind": "Szukaj wydawcy",
     "homeChip": "Mieszkam w {{country}}",
     "homeChipThe": "Mieszkam w {{country}}",
@@ -495,7 +493,7 @@
         "asWritten": "{{text}} (zapisane dokładnie tak, jak wpisano)"
       },
       "recap": {
-        "line": "Świetnie! Śledzisz {{stories}} i masz {{facts}}. Więcej dodasz, gdy będziesz w aplikacji. Zróbmy teraz tak, żeby aplikacja była jeszcze bardziej Twoja.",
+        "line": "Świetnie! Śledzisz {{stories}} i masz {{facts}}. Aby dodać więcej faktów lub śledzić więcej historii, dotknij przycisku Mera w dowolnym miejscu aplikacji. Zróbmy teraz tak, żeby aplikacja była jeszcze bardziej Twoja.",
         "stories_one": "{{count}} historia",
         "stories_other": "{{count}} historii",
         "facts_one": "{{count}} fakt",
@@ -1722,9 +1720,6 @@
       "deleteTopicTitle": "Usunąć temat?",
       "deleteTopicBody": "Mera przestaje go używać przy tym fakcie i nie będzie go więcej podpowiadać. Można go przywrócić z Pokazuj mniej."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Kraj"
   },
   "optimisationPlan": {
     "notificationTitle": "Twoje codzienne dostrojenie kanału jest gotowe",

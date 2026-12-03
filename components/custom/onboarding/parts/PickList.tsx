@@ -1,7 +1,7 @@
 // The matches a pick offers (boards 53 and 57): plain rows under the blank, where the cycling examples sit
 // (no overlay, owner), with an optional faint line on top. Rows are 52 high with a hairline between them;
-// one tap fills the blank. No placeholder while Mera writes (owner): each match joins the list once it has
-// text. The last row, the reader's own words, is always there and never waits for Mera.
+// one tap fills the blank. While Mera writes, a skeleton under the rows given holds the place of the rows to
+// come, so a row already shown (Follow's own words) never moves when Mera's land.
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +27,7 @@ interface PickListProps {
     rows: readonly PickRowItem[];
     /** A faint line over the rows. */
     line?: string;
-    /** Mera is still writing its matches: a skeleton holds the rows' place. */
+    /** Mera is still writing its matches: a skeleton under the rows holds their place. */
     loading?: boolean;
     testID: string;
 }
@@ -38,22 +38,10 @@ export default function PickList({ rows, line, loading = false, testID }: PickLi
     const colors = useColors();
     const dir = useOnboardingDirection();
     const total = rows.length;
-    const rowStyle = (i: number) => [styles.row, i < total - 1 && { borderBottomWidth: 1, borderBottomColor: colors.line }];
+    const rowStyle = (i: number) => [styles.row, (i < total - 1 || loading) && { borderBottomWidth: 1, borderBottomColor: colors.line }];
     return (
         <View testID={testID}>
             {line ? <Text style={[styles.line, { color: colors.ink3 }, dir.text]}>{line}</Text> : null}
-            {loading ? (
-                <View testID={`${testID}-loading`}>
-                    {[0, 1, 2].map((i) => (
-                        <View
-                            key={`skeleton-${i}`}
-                            style={[styles.skeletonRow, { borderBottomColor: colors.line }]}
-                        >
-                            <View style={[styles.skeletonBar, { backgroundColor: colors.line, width: i === 0 ? '92%' : i === 1 ? '76%' : '60%' }]} />
-                        </View>
-                    ))}
-                </View>
-            ) : null}
             {rows.map((row, i) => (
                 <Pressable
                     key={row.key}
@@ -66,6 +54,18 @@ export default function PickList({ rows, line, loading = false, testID }: PickLi
                     <Text style={[styles.label, { color: colors.ink }, dir.text]}>{row.label}</Text>
                 </Pressable>
             ))}
+            {loading ? (
+                <View testID={`${testID}-loading`} accessible accessibilityRole="progressbar" accessibilityLabel={t('common.loading')}>
+                    {[0, 1, 2].map((i) => (
+                        <View
+                            key={`skeleton-${i}`}
+                            style={[styles.skeletonRow, { borderBottomColor: colors.line }]}
+                        >
+                            <View style={[styles.skeletonBar, { backgroundColor: colors.line, width: i === 0 ? '92%' : i === 1 ? '76%' : '60%' }]} />
+                        </View>
+                    ))}
+                </View>
+            ) : null}
         </View>
     );
 }

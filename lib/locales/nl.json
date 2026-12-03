@@ -354,10 +354,8 @@
   },
   "onboarding": {
     "stepOf": "Stap {{current}} van {{total}}",
-    "close": "Sluiten",
     "notificationsOn": "Meldingen staan aan",
     "turnOn": "Meldingen aanzetten",
-    "sourcesLoadError": "Kon de bronnen niet laden.",
     "sourcesFind": "Zoek een publicatie",
     "homeChip": "Ik woon in {{country}}",
     "homeChipThe": "Ik woon in de {{country}}",
@@ -443,7 +441,7 @@
         "asWritten": "{{text}} (zoals ik het schreef)"
       },
       "recap": {
-        "line": "Geweldig! Je volgt {{stories}} en hebt {{facts}} toegevoegd. Je kunt meer toevoegen zodra je in de app bent. Laten we je ervaring nog meer van jou maken.",
+        "line": "Geweldig! Je volgt {{stories}} en hebt {{facts}} toegevoegd. Wil je meer feiten toevoegen of meer verhalen volgen? Tik dan waar je ook bent in de app op de Mera-knop. Laten we je ervaring nog meer van jou maken.",
         "stories_one": "{{count}} verhaal",
         "stories_other": "{{count}} verhalen",
         "facts_one": "{{count}} feit",
@@ -1628,9 +1626,6 @@
       "deleteTopicTitle": "Onderwerp verwijderen?",
       "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Land"
   },
   "optimisationPlan": {
     "notificationTitle": "Je dagelijkse feed-afstemming staat klaar",

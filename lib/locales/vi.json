@@ -340,10 +340,8 @@
   },
   "onboarding": {
     "stepOf": "Bước {{current}} / {{total}}",
-    "close": "Đóng",
     "notificationsOn": "Thông báo đang bật",
     "turnOn": "Bật thông báo",
-    "sourcesLoadError": "Không thể tải nguồn.",
     "sourcesFind": "Tìm một nguồn",
     "homeChip": "Tôi sống ở {{country}}",
     "homeChipThe": "Tôi sống ở {{country}}",
@@ -429,7 +427,7 @@
         "asWritten": "{{text}} (đúng như tôi đã viết)"
       },
       "recap": {
-        "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Bạn có thể thêm nữa khi vào ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",
+        "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Để thêm thông tin hoặc theo dõi thêm câu chuyện, hãy chạm vào nút Mera ở bất kỳ đâu trong ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",
         "stories_one": "{{count}} câu chuyện",
         "stories_other": "{{count}} câu chuyện",
         "facts_one": "{{count}} thông tin",
@@ -1606,9 +1604,6 @@
       "deleteTopicTitle": "Xóa chủ đề?",
       "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Quốc gia"
   },
   "optimisationPlan": {
     "notificationTitle": "Tinh chỉnh bản tin hằng ngày của bạn đã sẵn sàng",

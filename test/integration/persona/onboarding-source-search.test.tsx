@@ -59,6 +59,6 @@ it('a Dutch reader in the Netherlands finds The Times of India, sent exactly as 
     await act(async () => {
         fireEvent.changeText(screen.getByTestId('onboarding-sources-field-input'), 'times of india');
     });
-    expect(await screen.findByTestId('sources-hit-pub-toi-frame', undefined, { timeout: 4000 })).toBeTruthy();
+    expect(await screen.findByTestId('sources-hit-pub-toi', undefined, { timeout: 4000 })).toBeTruthy();
     expect(sent.at(-1)).toMatchObject({ query: 'times of india', first: 20 });
 });

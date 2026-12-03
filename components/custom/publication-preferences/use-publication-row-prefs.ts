@@ -37,10 +37,11 @@ export interface StoredCountry {
 /**
  * Star and Not preferred for a list of rows, on ONE observation of the
  * preference rows (a row per publication would be one per list item). Spread
- * `publisherRow` or `storedCountryRow` onto a `PublicationControlRow`, and mount one
- * `InheritedStarHelp` with `helpCountry` beside the list.
+ * `publisherRow` or `storedCountryRow` onto a `SourceRow` (or the country page's
+ * `PublicationControlRow`), and mount one `InheritedStarHelp` with `helpCountry` beside the list.
+ * `undoUnstar`: a list whose rows leave when unstarred (You > Sources) offers Undo, as Not preferred does.
  */
-export function usePublicationRowPrefs() {
+export function usePublicationRowPrefs({ undoUnstar = false }: { undoUnstar?: boolean } = {}) {
     const { t } = useTranslation();
     const appLanguage = useAppLanguage();
     const [rows, setRows] = useState<readonly PrefRowLike[]>([]);
@@ -104,7 +105,7 @@ export function usePublicationRowPrefs() {
             inheritedFrom: country,
             notPreferred: level === 'muted',
             busy: busy.has(p.publisherId),
-            onStar: () => {
+            onStar: (shownAs: string) => {
                 if (country) {
                     setHelpCountry(country);
                     return;
@@ -113,7 +114,17 @@ export function usePublicationRowPrefs() {
                     const all = await allNames();
                     if (!all) return false;
                     const target = { kind: 'publisher' as const, names: all };
-                    return (await setSourcePrefFromUi(target, level === 'prioritised' ? 'none' : 'prioritised')).applied;
+                    const res = await setSourcePrefFromUi(target, level === 'prioritised' ? 'none' : 'prioritised');
+                    if (res.applied && undoUnstar && level === 'prioritised' && res.changeLogIds?.length) {
+                        toastManager.showUndoToast({
+                            title: t('personaAudit.summary.cleared', { name: shownAs }),
+                            undoLabel: t('articleMenu.undo'),
+                            undoTestID: 'publication-unstar-undo',
+                            undoneTitle: t('feedbackTree.undoneTitle'),
+                            onUndo: () => revertSourcePrefChange(res),
+                        });
+                    }
+                    return res.applied;
                 });
             },
             onNotPreferred: (shownAs: string) => {

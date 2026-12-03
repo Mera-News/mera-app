@@ -339,10 +339,8 @@
   },
   "onboarding": {
     "stepOf": "ステップ {{current}} / {{total}}",
-    "close": "閉じる",
     "notificationsOn": "通知はオンです",
     "turnOn": "通知をオンにする",
-    "sourcesLoadError": "ソースを読み込めませんでした。",
     "sourcesFind": "公開元を検索",
     "homeChip": "{{country}}に住んでいます",
     "homeChipThe": "{{country}}に住んでいます",
@@ -428,7 +426,7 @@
         "asWritten": "{{text}}（入力したとおり）"
       },
       "recap": {
-        "line": "すばらしいです！あなたは{{stories}}をフォローし、{{facts}}を追加しました。アプリの中で、さらに追加できます。では、あなたのアプリ体験をもっとあなたらしいものにしましょう。",
+        "line": "すばらしいです！あなたは{{stories}}をフォローし、{{facts}}を追加しました。ファクトを追加したり、ストーリーをさらにフォローしたりするには、アプリのどこからでもメラボタンをタップしてください。では、あなたのアプリ体験をもっとあなたらしいものにしましょう。",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}}件のストーリー",
         "facts_other": "{{count}}件のファクト",
@@ -1604,9 +1602,6 @@
       "deleteTopicTitle": "トピックを削除しますか？",
       "deleteTopicBody": "メラはこのファクトではこのトピックを使わなくなり、再び提案することもありません。「次を減らす」から元に戻せます。"
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "国"
   },
   "optimisationPlan": {
     "notificationTitle": "毎日のフィード調整の準備ができました",
