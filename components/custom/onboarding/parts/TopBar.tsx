@@ -18,7 +18,7 @@ interface TopBarProps {
     onBack: () => void;
     onSkip?: () => void;
     /** The first page's back is the language picker (it leaves onboarding for
-     *  the language screen), so it draws the globe instead of a chevron. */
+     *  the language screen), so it draws the translate mark instead of a chevron. */
     backIcon?: 'back' | 'language';
 }
 
@@ -39,7 +39,7 @@ export default function TopBar({ page, onBack, onSkip, backIcon = 'back' }: TopB
             >
                 <MaterialIcons
                     {...DECORATIVE_ICON_A11Y}
-                    name={isLanguage ? 'language' : 'chevron-left'}
+                    name={isLanguage ? 'translate' : 'chevron-left'}
                     size={isLanguage ? 24 : 28}
                     color={colors.ink2}
                     style={{ transform: [{ scaleX: isLanguage ? 1 : dir.mirror }] }}

@@ -1,11 +1,13 @@
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import LanguageSettingsScreen from '@/components/custom/config-mera/LanguageSettingsScreen';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 
 export default function LanguagePage() {
     const router = useRouter();
+    // Opened from onboarding's first page: the phone-language guide is for later, in Settings.
+    const { from } = useLocalSearchParams<{ from?: string }>();
     // A language switch presents Apple's system sheet and must not be left
     // half-done, so all three back affordances are locked together while it
     // runs: the in-screen arrow (handled inside the screen), the Android
@@ -22,6 +24,7 @@ export default function LanguagePage() {
                 <LanguageSettingsScreen
                     onBack={() => router.back()}
                     onBusyChange={handleBusyChange}
+                    showPhoneGuide={from !== 'onboarding'}
                 />
             </ErrorBoundary>
         </>

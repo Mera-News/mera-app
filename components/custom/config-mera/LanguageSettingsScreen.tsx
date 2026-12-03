@@ -25,9 +25,11 @@ interface LanguageSettingsScreenProps {
     onBack?: () => void;
     /** Lets the route lock the stack's swipe-back gesture while a switch runs. */
     onBusyChange?: (busy: boolean) => void;
+    /** Off when opened from onboarding. */
+    showPhoneGuide?: boolean;
 }
 
-const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack, onBusyChange }) => {
+const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack, onBusyChange, showPhoneGuide = true }) => {
     const insets = useSafeAreaInsets();
     const { t } = useTranslation();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
@@ -172,7 +174,7 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                                 </Text>
                             </Pressable>
                         </>
-                    ) : (
+                    ) : showPhoneGuide ? (
                         /* The only place the phone-language guide lives: pages translate
                            into the phone's language, not the app's. */
                         <Pressable
@@ -190,7 +192,7 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                                 </Text>
                             </Text>
                         </Pressable>
-                    )}
+                    ) : null}
                 </View>
                 {/* Last, so it paints over the page while Apple's sheet is up. */}
                 {Platform.OS === 'android' ? null : <LanguageBanner code={noticeCode} top={insets.top + 8} testID="language-banner" />}

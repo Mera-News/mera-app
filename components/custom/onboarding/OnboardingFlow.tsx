@@ -183,7 +183,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         } else {
             // The first page (world): back leaves onboarding for the language screen.
             // Pushed, not replaced, so the language screen's own Back returns here.
-            router.push('/logged-in/preferences/language');
+            router.push('/logged-in/preferences/language?from=onboarding');
         }
         return true;
     }, [registry, step, counts, goTo]);

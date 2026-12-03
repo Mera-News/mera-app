@@ -96,3 +96,9 @@ it('a pick locks Back, shows the banner and Cancel, and Cancel leaves the langua
     expect(screen.getByTestId('language-option-en').props.accessibilityState).toMatchObject({ checked: true });
     expect(color('en')).toBe(COLORS.dark.ink);
 });
+
+it('opened from onboarding, the phone-language guide line is not shown', async () => {
+    await render(<LanguageSettingsScreen onBack={jest.fn()} showPhoneGuide={false} />);
+    expect(screen.getByTestId('language-option-en')).toBeTruthy();
+    expect(screen.queryByTestId('language-phone-guide')).toBeNull();
+});
