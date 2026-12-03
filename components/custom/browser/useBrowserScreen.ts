@@ -70,6 +70,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wipeOnClose = useRef(false);
   const away = useRef(false);
+  const awaySubscribe = useRef(false);
   const statusKind = useRef<'translating' | 'keep' | null>(null);
   const latest = useRef({ nav, setup });
   useEffect(() => {
@@ -141,7 +142,8 @@ export function useBrowserScreen(p: BrowserParams) {
     const sub = AppState.addEventListener('change', (s) => {
       if (s === 'active' && away.current) {
         away.current = false;
-        say({ text: t('browser.resume.prompt'), action: 'reload', label: t('browser.resume.reload') }, true, 'keep');
+        // "Finished subscribing?" fits only a subscribe page; a share or mail handoff gets the bare Reload.
+        say({ text: awaySubscribe.current ? t('browser.resume.prompt') : '', action: 'reload', label: t('browser.resume.reload') }, true, 'keep');
       }
     });
     return () => sub.remove();
@@ -193,15 +195,16 @@ export function useBrowserScreen(p: BrowserParams) {
       }
       if (e.reason === 'scheme') {
         // The record and the restart hold come first: the OS may kill the app once we leave.
-        await saveResume({ url: latest.current.nav.url, siteKey, publicationName: p.publicationName ?? null, at: Date.now() }).catch(() => {});
+        await saveResume({ url: latest.current.nav.url, siteKey, publicationName: p.publicationName ?? null, at: Date.now(), ...(p.purpose === 'subscribe' ? { purpose: 'subscribe' as const } : {}) }).catch(() => {});
         holdRestartAcrossPurchase('browser-handoff');
         away.current = true;
+        awaySubscribe.current = p.purpose === 'subscribe';
       }
       Linking.openURL(e.url).catch(() => {
         away.current = false;
       });
     },
-    [say, t, siteKey, p.publicationName],
+    [say, t, siteKey, p.publicationName, p.purpose],
   );
 
   const getLanguage = useCallback(async () => {

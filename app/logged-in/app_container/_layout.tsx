@@ -35,7 +35,7 @@ export default function AppLayout() {
     // Once per launch (the call is idempotent), before any browser opens; the native module may be absent.
     useEffect(() => {
         const state = require('@/lib/browser/browser-state') as typeof import('@/lib/browser/browser-state');
-        // After the sweep: a handed-off provisional site is recorded as kept, so its sign-in survives it.
+        // After the sweep, which spares the site of a fresh resume record, so a payment handoff's sign-in survives it.
         void state.sweepOnBoot().then(() => state.resumeOnBoot()).catch(() => {});
     }, []);
     const chatShown = useFloatingChatShown();

@@ -1,4 +1,5 @@
 // The page translator: which language a page is in, and why a page is left alone.
+import { Platform } from 'react-native';
 import { createPageTranslator, type TranslatorNote } from '@/lib/browser/translator';
 import { langPackStatus, detectLanguage } from '@/lib/lang-packs';
 import { translatePageBatch } from '@/lib/translation-service';
@@ -63,5 +64,20 @@ describe('resolveSource', () => {
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     expect(await tr.translate(['a'], 'de', 'en')).toEqual(['T:a']);
     expect(translatePageBatch).toHaveBeenCalledWith(['a'], 'de', 'en', { epoch: 7 });
+  });
+
+  it('asks the pack gate with bare codes on Android, so zh-Hans is not "unsupported"', async () => {
+    const was = Platform.OS;
+    (Platform as { OS: string }).OS = 'android';
+    try {
+      const tr = createPageTranslator({ target: 'zh-Hant', enabled: true, onNote: () => {} });
+      expect(await tr.resolveSource(page({ declaredLanguage: 'fr' }))).toBe('fr');
+      expect(status).toHaveBeenLastCalledWith('fr', 'zh');
+      const en = createPageTranslator({ target: 'en', enabled: true, onNote: () => {} });
+      await en.resolveSource(page({ declaredLanguage: 'zh-Hans' }));
+      expect(status).toHaveBeenLastCalledWith('zh', 'en');
+    } finally {
+      (Platform as { OS: string }).OS = was;
+    }
   });
 });

@@ -45,8 +45,19 @@ export async function saveSiteMode(siteKey: string, mode: CookieMode | null): Pr
   await settings().setSetting(BROWSER_COOKIE_SITE_MODES_KEY, serializeCookieSiteModes(all));
 }
 
-export const loadResume = async (): Promise<BrowserResume | null> => parseResume(await settings().getSetting(BROWSER_RESUME_KEY));
-export const saveResume = (r: BrowserResume) => settings().setSetting(BROWSER_RESUME_KEY, serializeResume(r));
+/** The client's record plus the open's purpose, which the client's parser drops: read here from the raw row. */
+export type ResumeRecord = BrowserResume & { purpose?: 'subscribe' };
+export async function loadResume(): Promise<ResumeRecord | null> {
+  const raw = await settings().getSetting(BROWSER_RESUME_KEY);
+  const r = parseResume(raw);
+  if (!r) return null;
+  let purpose: unknown;
+  try {
+    purpose = JSON.parse(raw as string).purpose;
+  } catch {}
+  return purpose === 'subscribe' ? { ...r, purpose } : r;
+}
+export const saveResume = (r: ResumeRecord) => settings().setSetting(BROWSER_RESUME_KEY, serializeResume(r));
 export const clearResume = () => settings().setSetting(BROWSER_RESUME_KEY, '');
 
 interface SiteArgs {
@@ -58,7 +69,7 @@ interface SiteArgs {
 
 /** Decide the container for an open, and remember a newly kept site. */
 export async function chooseContainer(a: SiteArgs & { purpose?: 'read' | 'subscribe' }): Promise<KeepKind> {
-  await swept;
+  await sweepOnBoot();
   const kept = await loadKeptSites();
   const { kind, nextKept } = containerFor({ ...a, kept });
   if (kind === 'kept' && nextKept !== kept && JSON.stringify(nextKept) !== JSON.stringify(kept)) await saveKeptSites(nextKept);
@@ -92,18 +103,29 @@ export async function reconcileKept(starred: ReadonlySet<string>): Promise<strin
 }
 
 let swept: Promise<unknown> | null = null;
+/** Tests only: a launch is once per process, so a test starts a new one. */
+export const resetSweepForTest = (): void => void (swept = null);
 
 /** Once per launch; a browser that opens meanwhile waits for it (see `chooseContainer`). */
-export function sweepOnBoot(): Promise<unknown> {
+export function sweepOnBoot(now = Date.now()): Promise<unknown> {
   if (swept) return swept;
   const b = browser();
-  swept = b?.isBrowserAvailable() ? loadKeptSites().then((k) => b.sweep(Object.keys(k))).catch(() => {}) : Promise.resolve();
+  // A page left for a payment is reopened by `resumeOnBoot` in the same store, so its site is not swept.
+  const keep = async () => {
+    const r = await loadResume().catch(() => null);
+    const resuming = r && r.at <= now && now - r.at <= RESUME_MAX_AGE_MS ? [r.siteKey] : [];
+    return [...Object.keys(await loadKeptSites()), ...resuming];
+  };
+  swept = b?.isBrowserAvailable() ? keep().then((k) => b.sweep(k)).catch(() => {}) : Promise.resolve();
   return swept;
 }
 
 export async function deleteAllSiteData(): Promise<void> {
   await browser()?.wipeAll();
   await saveKeptSites({});
+  // These two name the sites the reader visited, so "delete all" takes them too.
+  await settings().setSetting(BROWSER_COOKIE_SITE_MODES_KEY, '{}');
+  await clearResume();
 }
 
 export const RESUME_MAX_AGE_MS = 30 * 60 * 1000;
@@ -117,7 +139,7 @@ export async function resumeOnBoot(now = Date.now()): Promise<boolean> {
   await clearResume().catch(() => {});
   if (!r || now - r.at > RESUME_MAX_AGE_MS || r.at > now) return false;
   const { openPublisherSite } = require('@/lib/browser/open-site') as typeof import('@/lib/browser/open-site');
-  // The stored name makes the keep rule pick the same site container.
-  void openPublisherSite({ url: r.url, publicationName: r.publicationName, noReferrer: true }).catch(() => {});
+  // The stored name and purpose make the keep rule pick the same site container.
+  void openPublisherSite({ url: r.url, publicationName: r.publicationName, noReferrer: true, purpose: r.purpose }).catch(() => {});
   return true;
 }
