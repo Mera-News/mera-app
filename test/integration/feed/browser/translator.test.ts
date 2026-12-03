@@ -70,7 +70,7 @@ describe('resolveSource', () => {
     const was = Platform.OS;
     (Platform as { OS: string }).OS = 'android';
     try {
-      const tr = createPageTranslator({ target: 'zh-Hant', enabled: true, onNote: () => {} });
+      const tr = createPageTranslator({ target: 'zh-Hant', appLanguage: 'en', enabled: true, onNote: () => {} });
       expect(await tr.resolveSource(page({ declaredLanguage: 'fr' }))).toBe('fr');
       expect(status).toHaveBeenLastCalledWith('fr', 'zh');
       const en = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, onNote: () => {} });
