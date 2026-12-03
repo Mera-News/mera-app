@@ -105,3 +105,19 @@ export async function deleteAllSiteData(): Promise<void> {
   await browser()?.wipeAll();
   await saveKeptSites({});
 }
+
+export const RESUME_MAX_AGE_MS = 30 * 60 * 1000;
+
+/**
+ * Cold start after a payment handoff killed the app: reopen the page the reader left, once.
+ * The record is cleared first, so a failure can never loop. Returns whether a page was opened.
+ */
+export async function resumeOnBoot(now = Date.now()): Promise<boolean> {
+  const r = await loadResume().catch(() => null);
+  await clearResume().catch(() => {});
+  if (!r || now - r.at > RESUME_MAX_AGE_MS || r.at > now) return false;
+  const { openPublisherSite } = require('@/lib/browser/open-site') as typeof import('@/lib/browser/open-site');
+  // The stored name makes the keep rule pick the same site container.
+  void openPublisherSite({ url: r.url, publicationName: r.publicationName, noReferrer: true }).catch(() => {});
+  return true;
+}

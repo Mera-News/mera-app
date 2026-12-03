@@ -34,7 +34,9 @@ export default function AppLayout() {
     useStarredPublicationsSync();
     // Once per launch (the call is idempotent), before any browser opens; the native module may be absent.
     useEffect(() => {
-        void (require('@/lib/browser/browser-state') as typeof import('@/lib/browser/browser-state')).sweepOnBoot();
+        const state = require('@/lib/browser/browser-state') as typeof import('@/lib/browser/browser-state');
+        // After the sweep: a handed-off provisional site is recorded as kept, so its sign-in survives it.
+        void state.sweepOnBoot().then(() => state.resumeOnBoot()).catch(() => {});
     }, []);
     const chatShown = useFloatingChatShown();
     const dot = {
