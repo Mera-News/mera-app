@@ -57,7 +57,7 @@ it('language tap, Continue, the disclaimer, then I agree signs the phone in', as
     await openDisclaimer();
 
     // Only the line at first (no eyebrow); the terms, links and I agree fade in after 2.5 s.
-    expect(screen.getByText("Hi, I'm Mera, and I find the news that matters to you while keeping your profile and chats private on your phone.")).toBeTruthy();
+    expect(screen.getByText("Hi, I'm Mera, and I find the news that matters to you while keeping your private data on your phone.")).toBeTruthy();
     expect(screen.queryByText('DISCLAIMER')).toBeNull();
     // 28 pt on a 40 pt line: 1.4 times the size keeps every script whole.
     expect(StyleSheet.flatten(screen.getByText(/^Hi, I'm Mera/).props.style)).toMatchObject({ fontSize: 28, lineHeight: 40, fontWeight: '600' });

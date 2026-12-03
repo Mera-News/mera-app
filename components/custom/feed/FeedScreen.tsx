@@ -83,6 +83,8 @@
 // is bounded sideways too, so a warm Feed beside Interests marks nothing.
 
 import AllCaughtUpCard from '@/components/custom/AllCaughtUpCard';
+import MeraLogo from '@/components/custom/MeraLogo';
+import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
 import FeedProcessingCard from '@/components/custom/processing/FeedProcessingCard';
 import { useStatsCardItem } from '@/components/custom/for-you/DashboardStatsCard';
 import ForYouEmptyState, { FeedNoFacts } from '@/components/custom/for-you/ForYouEmptyState';
@@ -119,7 +121,7 @@ import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, View } from 'react-native';
+import { Pressable, RefreshControl, View } from 'react-native';
 import { useIsFocused } from 'expo-router';
 import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
@@ -411,6 +413,27 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   // Gated on a non-empty list because FlatList renders `ListFooterComponent`
   // even when `data` is empty, and an empty Feed shows the counts card and the
   // shortcuts instead (`renderEmpty`).
+  const openAddFacts = useCallback(() => {
+    openMeraChat({ kind: 'persona', page: 'feed' });
+  }, []);
+  const addFactsAction = useMemo(
+    () =>
+      fold.terminal === 'end' ? (
+        <Pressable
+          onPress={openAddFacts}
+          accessibilityRole="button"
+          accessibilityLabel={t('feed.noFactsBody')}
+          testID="feed-end-add-facts"
+          style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44 }}
+        >
+          <MeraLogo size={28} animated={false} />
+          <Text size="sm" className="text-ink-2 text-center">
+            {t('feed.noFactsBody')}
+          </Text>
+        </Pressable>
+      ) : undefined,
+    [fold.terminal, openAddFacts, t],
+  );
   const listFooter = useMemo(
     () =>
       listData.length > 0 ? (
@@ -420,11 +443,12 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
             variant={fold.terminal}
             onRefresh={onRefresh}
             refreshing={refreshing}
+            action={addFactsAction}
             testID={`feed-${fold.terminal}-card`}
           />
         </Appear>
       ) : null,
-    [listData.length, fold.terminal, onRefresh, refreshing],
+    [listData.length, fold.terminal, onRefresh, refreshing, addFactsAction],
   );
 
 

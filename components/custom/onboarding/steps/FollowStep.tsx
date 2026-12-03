@@ -8,7 +8,7 @@
 // in PICKED, or Back, returns to PICK with the words kept; there is nothing to undo.
 // A later visit (this page's slot holds a story) opens on PICKED. Editing it replaces it on the next
 // Continue; the old follow goes only then, so leaving mid-edit keeps it.
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
@@ -20,6 +20,7 @@ import { toastManager } from '@/lib/toast-manager';
 import { useCloseOnBack } from '../flow/back';
 import { useContinue } from '../flow/continue';
 import { countryEnglish } from '../flow/country-name';
+import { lookupFollowCache, storeFollowCache } from '../flow/follow-cache';
 import {
   completeFollow,
   followOnboardingStory,
@@ -41,7 +42,7 @@ type Choice = { label: string; search: string };
 
 const norm = (s: string) => s.trim().toLowerCase();
 
-export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
+export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true }: StepProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -73,7 +74,18 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
     () => (country && matching ? { typed: text, country, picked: pickedKey ? pickedKey.split('\n') : [] } : null),
     [country, matching, text, pickedKey],
   );
-  const completions = useOnboardingSuggest(completeFollow, completeInput, {
+  // Continuing a cached query ("bad" -> "bad bunny") reuses its still-matching rows and
+  // asks nothing; only a new direction reaches the model.
+  const cacheHit = useMemo(() => (matching ? lookupFollowCache(text) : null), [matching, text]);
+  const runWithCache = useCallback(
+    async (input: Parameters<typeof completeFollow>[0], opts: Parameters<typeof completeFollow>[1]) => {
+      const result = await completeFollow(input, opts);
+      if (result) storeFollowCache(input.typed, result.filter((r) => !r.own));
+      return result;
+    },
+    [],
+  );
+  const completions = useOnboardingSuggest(runWithCache, cacheHit ? null : completeInput, {
     minChars: MATCH_MIN_CHARS,
     debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
   });
@@ -119,9 +131,16 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
     if (!chosen || saving) return;
     onDone();
   };
-  useContinue({ enabled: stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving, onPress: () => void save() });
+  useContinue({
+    enabled: stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving && newsSettled,
+    onPress: () => void save(),
+  });
 
-  const meraRows: FollowSuggestion[] = (completions.data ?? []).filter((r) => !r.own);
+  // Mera's rows, shortest first, never the reader's own words (that row is below).
+  const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
+    .slice()
+    .sort((a, b) => a.label.length - b.label.length);
+  const loading = cacheHit ? false : completions.loading;
   const rows: PickRowItem[] = [
     ...meraRows.map((r, i) => ({
       key: `mera-${i}`,
@@ -132,7 +151,7 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
     })),
     {
       key: 'own',
-      label: t('onboarding.v2.options.asWritten', { text }),
+      label: text,
       onPress: () => pick({ label: text, search: text }),
       testID: 'onboarding-follow-pick-own',
     },
@@ -162,6 +181,7 @@ export default function FollowStep({ counts, nth = 1, onDone }: StepProps) {
         <PickList
           line={t('onboarding.v2.follow.pickOne')}
           rows={rows}
+          loading={loading}
           testID="onboarding-follow-pick"
         />
       ) : null}

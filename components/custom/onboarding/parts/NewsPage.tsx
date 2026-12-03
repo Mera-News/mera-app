@@ -11,8 +11,10 @@ import { useProcessingSnapshot } from '@/components/custom/processing/use-proces
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import type { ProcessingStageId } from '@/lib/services/processing-stage';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
+import Animated, { LinearTransition } from 'react-native-reanimated';
 
 import { countryInSentence } from '../flow/country-name';
 import type { OnboardingNewsGroup } from '../flow/deps';
@@ -42,12 +44,17 @@ const STAGE_STEP: Partial<Record<ProcessingStageId, StageStep>> = {
     summarising: { key: 'onboarding.v2.news.reasons', n: 3 },
 };
 
+/** Cards take their place in the list as priorities land: a quiet 220 ms layout
+ *  transition, off in Lite and under Reduce Motion (nothing moves there). */
+const CARD_TRANSITION = LinearTransition.duration(220);
+
 export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsPageProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
   const language = useAppLanguage();
   const insets = useSafeAreaInsets();
+  const motionAllowed = useMotionAllowed();
 
   const faint = [styles.faint, { color: colors.ink3 }, dir.text];
 
@@ -154,13 +161,15 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
           onContentSizeChange={notifyScrollTick}
         >
           {/* No gap of our own between cards: the Feed's rows sit on their hairlines. */}
-          {cards.map((card) =>
-            card.kind === 'fact' ? (
-              <FullNewsCard key={cardKey(card)} card={card} />
-            ) : (
-              <CompactNewsCard key={cardKey(card)} card={card} />
-            ),
-          )}
+          {cards.map((card) => (
+            <Animated.View key={cardKey(card)} layout={motionAllowed ? CARD_TRANSITION : undefined}>
+              {card.kind === 'fact' ? (
+                <FullNewsCard card={card} />
+              ) : (
+                <CompactNewsCard card={card} />
+              )}
+            </Animated.View>
+          ))}
           {status === 'loading' && cards.length === 0 ? (
             <Shimmer
               label={t('onboarding.v2.news.reading')}
@@ -194,6 +203,22 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
           ) : null}
         </ScrollView>
       )}
+      {/* The three loading steps as a floating pill while the pipeline still works on
+          this page's news (with cards already on screen the centred mark never shows). */}
+      {asked && processing.visible && !waiting ? (
+        <View
+          pointerEvents="none"
+          style={[
+            styles.pill,
+            { bottom: insets.bottom + 76, backgroundColor: colors.surface, borderColor: colors.line },
+          ]}
+          testID="onboarding-news-processing"
+        >
+          <Text style={[styles.pillText, { color: colors.ink }]} accessibilityRole="text">
+            {t(stageStep.key)} ({stageStep.n}/3)
+          </Text>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -220,6 +245,16 @@ const styles = StyleSheet.create({
   headingRow: { flexWrap: 'wrap', alignItems: 'baseline', columnGap: 7 },
   faint: { fontSize: 14, lineHeight: 20 },
   more: { fontSize: 14, lineHeight: 20, textAlign: 'center', paddingTop: 20 },
+  pill: {
+    position: 'absolute',
+    alignSelf: 'center',
+    minHeight: 36,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    borderRadius: 999,
+    borderWidth: 1,
+  },
+  pillText: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
   list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
   errorRow: { alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   retry: { minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 },

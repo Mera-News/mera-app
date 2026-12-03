@@ -182,7 +182,8 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
             goTo(prev);
         } else {
             // The first page (world): back leaves onboarding for the language screen.
-            router.replace('/logged-in/preferences/language');
+            // Pushed, not replaced, so the language screen's own Back returns here.
+            router.push('/logged-in/preferences/language');
         }
         return true;
     }, [registry, step, counts, goTo]);
@@ -287,10 +288,10 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const newsMeta = news ?? inline;
         const nth = 'nth' in (newsMeta ?? {}) ? (newsMeta as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
         const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;
-        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone };
         const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
         // The news page's Continue appears only once its data has settled, never over a spinner.
         const newsReady = group != null && group.status !== 'loading';
+        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone, newsSettled: inline ? newsReady : true };
         // The inline news appears only once the step's answer is saved: no loader before the pick.
         const inlineAnswered =
             step === 'country' ? !!counts.country :
@@ -307,7 +308,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         style={[styles.root, { paddingTop: insets.top, paddingBottom: keyboard }]}
                         testID="onboarding-screen"
                     >
-                        <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} />
+                        <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} backIcon={step === 'world' ? 'language' : 'back'} />
                         {inline ? (
                             // Country and follow: the question stays pinned at its natural height,
                             // the news scrolls underneath it once the answer is saved (the ask registers its own Continue).

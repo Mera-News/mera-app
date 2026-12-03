@@ -243,7 +243,7 @@ describe('arrivals with the fold', () => {
     expect(fold(feed)).toMatchObject({ index: 2, held: 2 });
   });
 
-  it('fold more than a screen below: a High arrival sorts in above it, past the pin', async () => {
+  it('fold more than a screen below: a High arrival is held like any other pick', async () => {
     // Nine rows at most: the seed titles repeat after ten, and a repeat groups with its twin.
     const rows = Array.from({ length: 7 }, (_, i) => [`r${i}`, MEDIUM] as const);
     const feed = await mountWith([...rows, ['l1', LOW]]);
@@ -254,11 +254,10 @@ describe('arrivals with the fold', () => {
 
     await pickArrives('hot');
 
-    expect(feed.ids().slice(0, 6)).toEqual(before.slice(0, 6));
-    expect(feed.ids()[6]).toBe('hot');
-    expect(feed.ids()[7]).toBe(before[6]);
-    expect(feed.ids()[8]).toBe('l1');
-    expect(fold(feed)).toMatchObject({ index: 8, held: 0 });
+    // The session holds every new pick behind the pill, whatever its band: nothing
+    // renders above the reader, and the fold's held count names it.
+    expect(feed.ids()).toEqual(before);
+    expect(fold(feed)).toMatchObject({ index: 7, held: 1 });
   });
 
   it('a note landing moves nothing above the reader', async () => {

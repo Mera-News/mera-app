@@ -77,7 +77,9 @@ export function useOnboardingSuggest<I, T>(
             return undefined;
         }
         const controller = new AbortController();
-        setState((s) => ({ ...s, loading: true }));
+        // A new fetch replaces the last query's rows, never shows them while the next
+        // one loads (a stale row is not the answer to what the reader just typed).
+        setState({ data: null, loading: true, skipped: false });
         const timer = setTimeout(() => {
             runRef.current(current, { language, signal: controller.signal }).then(
                 (data) => {

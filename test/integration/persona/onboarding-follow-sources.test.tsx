@@ -38,8 +38,8 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
             mockUnfollow(search);
             return actual.unfollowOnboardingStory(search);
         },
-        useOnboardingSuggest: (run: { name: string }, input: unknown) =>
-            input && run.name === 'completeFollow'
+        useOnboardingSuggest: (_run: unknown, input: unknown) =>
+            input
                 ? { data: mockState.completions, loading: false, skipped: false }
                 : { data: null, loading: false, skipped: true },
     };
@@ -90,14 +90,18 @@ describe('follow ask page', () => {
 
     it('the matches sit under the blank, no overlay: Mera’s rows first, the reader’s words last', async () => {
         mockState.completions = [
-            { label: 'Formula 1', search: 'Formula 1 racing' },
+            { label: 'Formula 1 racing', search: 'Formula 1 racing' },
             { label: 'Max Verstappen', search: 'Max Verstappen' },
         ];
         await openFollow();
         await fireEvent.changeText(field(), 'Formula 1');
         expect(await screen.findByText('Pick the one you mean.')).toBeTruthy();
         expect(screen.getByTestId('onboarding-follow-pick-0')).toBeTruthy();
-        expect(screen.getByText('Formula 1 (as I wrote it)')).toBeTruthy();
+        expect(screen.getByText('Max Verstappen')).toBeTruthy();
+        expect(screen.getByText('Formula 1 racing')).toBeTruthy();
+        // The reader's own words are the last row, as typed, not "(as I wrote it)".
+        expect(screen.getByText('Formula 1')).toBeTruthy();
+        expect(screen.queryByText(/as I wrote it/)).toBeNull();
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-follow-pick').props.style)?.position).toBeUndefined();
     });
 

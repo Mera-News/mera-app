@@ -17,28 +17,32 @@ interface TopBarProps {
     page: number;
     onBack: () => void;
     onSkip?: () => void;
+    /** The first page's back is the language picker (it leaves onboarding for
+     *  the language screen), so it draws the globe instead of a chevron. */
+    backIcon?: 'back' | 'language';
 }
 
-export default function TopBar({ page, onBack, onSkip }: TopBarProps) {
+export default function TopBar({ page, onBack, onSkip, backIcon = 'back' }: TopBarProps) {
     const { t } = useTranslation();
     const colors = useColors();
     const dir = useOnboardingDirection();
+    const isLanguage = backIcon === 'language';
 
     return (
         <View style={[styles.bar, { flexDirection: dir.row }]} testID="onboarding-top-bar">
             <Pressable
                 onPress={onBack}
                 accessibilityRole="button"
-                accessibilityLabel={t('onboarding.v2.top.back')}
+                accessibilityLabel={isLanguage ? t('language.title') : t('onboarding.v2.top.back')}
                 style={styles.icon}
-                testID="onboarding-back"
+                testID={isLanguage ? 'onboarding-language' : 'onboarding-back'}
             >
                 <MaterialIcons
                     {...DECORATIVE_ICON_A11Y}
-                    name="chevron-left"
-                    size={28}
+                    name={isLanguage ? 'language' : 'chevron-left'}
+                    size={isLanguage ? 24 : 28}
                     color={colors.ink2}
-                    style={{ transform: [{ scaleX: dir.mirror }] }}
+                    style={{ transform: [{ scaleX: isLanguage ? 1 : dir.mirror }] }}
                 />
             </Pressable>
 

@@ -13,6 +13,9 @@ export interface StepProps {
     nth?: 1 | 2;
     /** Move to the next page. A step calls it only after its own save resolved. */
     onDone: () => void;
+    /** For a step with inline news (country, follow): false while its news group is
+     *  still loading, so Continue stays off until the fetching is done too. */
+    newsSettled?: boolean;
 }
 
 export interface NotificationsStepProps extends StepProps {

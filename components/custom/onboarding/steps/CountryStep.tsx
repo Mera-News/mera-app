@@ -35,7 +35,7 @@ function phoneCountry(language: string): SourceCountryHit | null {
   return alpha3 ? { alpha2, alpha3, name: localizedCountryName(alpha3, language) } : null;
 }
 
-export default function CountryStep({ counts, onDone }: StepProps) {
+export default function CountryStep({ counts, onDone, newsSettled = true }: StepProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -64,7 +64,7 @@ export default function CountryStep({ counts, onDone }: StepProps) {
     };
   }, []);
   // Unanswered, a pick moves on by itself; answered, Continue does. Editing has none.
-  useContinue(answered && !editing ? { enabled: true, onPress: onDone } : null);
+  useContinue(answered && !editing && newsSettled ? { enabled: true, onPress: onDone } : null);
   const template = t('onboarding.v2.country.sentence');
 
   const phone = phoneCountry(language);

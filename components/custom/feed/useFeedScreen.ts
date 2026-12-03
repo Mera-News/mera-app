@@ -1111,6 +1111,28 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     [layout],
   );
 
+  // Hold new picks for the whole session once the first run has finished: the Feed no
+  // longer inserts them while the reader is looking. They wait behind the NewStoriesPill
+  // and land only on a refresh (pill tap, pull, or a long background return) — each is a
+  // resetSession, which re-opens the pin and re-closes it here with the grown pick set.
+  const heldSessionRef = useRef(false);
+  useEffect(() => {
+    if (!foldReadiness.ready) {
+      heldSessionRef.current = false;
+      return;
+    }
+    if (heldSessionRef.current) return;
+    setPin((prev) => {
+      if (prev.closed) return prev;
+      return {
+        ids: [...layout.above, ...layout.below].map((it) => it.id),
+        closed: true,
+        belowIds: layout.below.map((it) => it.id),
+      };
+    });
+    heldSessionRef.current = true;
+  }, [foldReadiness.ready, layout]);
+
   return {
     listRef,
     listData,
