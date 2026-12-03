@@ -65,7 +65,12 @@
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "faq": "FAQ",
-      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda."
+      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda.",
+      "pageLanguages": {
+        "title": "Mera News menerjemahkan setiap situs di ponsel Anda.",
+        "body": "Saat pertama kali Anda membuka halaman dalam bahasa baru, bahasa itu diunduh sekali.",
+        "bodyApple": "Saat pertama kali Anda membuka halaman dalam bahasa baru, ponsel Anda meminta untuk mengunduhnya sekali."
+      }
     }
   },
   "account": {
@@ -3374,6 +3379,15 @@
       "getting": "Mengunduh {{language}} untuk ponsel ini",
       "getFailed": "{{language}} tidak terunduh. Coba lagi.",
       "chipLabel": "Bahasa halaman: {{language}}. Ubah bahasa"
+    },
+    "languages": {
+      "row": "Bahasa halaman",
+      "statement": "Halaman dalam bahasa ini diterjemahkan di ponsel ini.",
+      "onPhone": "Ada di ponsel ini",
+      "getting": "Mengunduh…",
+      "get": "Unduh",
+      "downloadAll": "Unduh semua bahasa · {{size}}",
+      "delete": "Hapus {{language}}"
     }
   }
 }

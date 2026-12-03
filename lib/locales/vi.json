@@ -65,7 +65,12 @@
       "privacy": "Chính sách bảo mật",
       "terms": "Điều khoản dịch vụ",
       "faq": "Câu hỏi thường gặp",
-      "deviceId": "ID của điện thoại này được dùng để giữ tài khoản của bạn an toàn."
+      "deviceId": "ID của điện thoại này được dùng để giữ tài khoản của bạn an toàn.",
+      "pageLanguages": {
+        "title": "Mera News dịch mọi trang web trên điện thoại của bạn.",
+        "body": "Lần đầu bạn mở một trang bằng ngôn ngữ mới, ngôn ngữ đó sẽ được tải về một lần.",
+        "bodyApple": "Lần đầu bạn mở một trang bằng ngôn ngữ mới, điện thoại sẽ hỏi bạn có muốn tải về một lần không."
+      }
     }
   },
   "account": {
@@ -3376,6 +3381,15 @@
       "getting": "Đang tải {{language}} cho điện thoại này",
       "getFailed": "Chưa tải xong {{language}}. Hãy thử lại.",
       "chipLabel": "Ngôn ngữ trang: {{language}}. Đổi ngôn ngữ"
+    },
+    "languages": {
+      "row": "Ngôn ngữ trang",
+      "statement": "Các trang bằng những ngôn ngữ này sẽ được dịch trên điện thoại này.",
+      "onPhone": "Có trên điện thoại này",
+      "getting": "Đang tải…",
+      "get": "Tải về",
+      "downloadAll": "Tải tất cả ngôn ngữ · {{size}}",
+      "delete": "Xóa {{language}}"
     }
   }
 }

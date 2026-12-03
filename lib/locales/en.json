@@ -65,7 +65,12 @@
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "faq": "FAQ",
-      "deviceId": "This phone's ID is used to keep your account safe."
+      "deviceId": "This phone's ID is used to keep your account safe.",
+      "pageLanguages": {
+        "title": "Mera News translates every site on your phone.",
+        "body": "The first time you open a page in a new language, that language downloads once.",
+        "bodyApple": "The first time you open a page in a new language, your phone asks to download it once."
+      }
     }
   },
   "account": {
@@ -3401,6 +3406,15 @@
       "getting": "Getting {{language}} for this phone",
       "getFailed": "{{language}} didn't download. Try again.",
       "chipLabel": "Page language: {{language}}. Change language"
+    },
+    "languages": {
+      "row": "Page languages",
+      "statement": "Pages in these languages translate on this phone.",
+      "onPhone": "On this phone",
+      "getting": "Getting…",
+      "get": "Get",
+      "downloadAll": "Download all languages · {{size}}",
+      "delete": "Delete {{language}}"
     }
   }
 }

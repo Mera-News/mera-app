@@ -65,7 +65,12 @@
       "privacy": "Gizlilik Politikası",
       "terms": "Hizmet Şartları",
       "faq": "SSS",
-      "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır."
+      "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır.",
+      "pageLanguages": {
+        "title": "Mera News telefonunuzdaki her siteyi çevirir.",
+        "body": "Yeni bir dilde ilk kez bir sayfa açtığınızda, o dil bir kez indirilir.",
+        "bodyApple": "Yeni bir dilde ilk kez bir sayfa açtığınızda, telefonunuz o dili bir kez indirmenizi ister."
+      }
     }
   },
   "account": {
@@ -3402,6 +3407,15 @@
       "getting": "{{language}} bu telefon için indiriliyor",
       "getFailed": "{{language}} indirilemedi. Tekrar dene.",
       "chipLabel": "Sayfa dili: {{language}}. Dili değiştir"
+    },
+    "languages": {
+      "row": "Sayfa dilleri",
+      "statement": "Bu dillerdeki sayfalar bu telefonda çevrilir.",
+      "onPhone": "Bu telefonda",
+      "getting": "İndiriliyor…",
+      "get": "İndir",
+      "downloadAll": "Tüm dilleri indir · {{size}}",
+      "delete": "{{language}} dilini sil"
     }
   }
 }

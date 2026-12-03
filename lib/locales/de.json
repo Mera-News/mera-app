@@ -65,7 +65,12 @@
       "privacy": "Datenschutzrichtlinie",
       "terms": "Nutzungsbedingungen",
       "faq": "FAQ",
-      "deviceId": "Die ID dieses Telefons hilft, dein Konto sicher zu halten."
+      "deviceId": "Die ID dieses Telefons hilft, dein Konto sicher zu halten.",
+      "pageLanguages": {
+        "title": "Mera News übersetzt jede Website auf deinem Telefon.",
+        "body": "Beim ersten Öffnen einer Seite in einer neuen Sprache wird diese Sprache einmal heruntergeladen.",
+        "bodyApple": "Beim ersten Öffnen einer Seite in einer neuen Sprache fragt dein Telefon, ob es die Sprache einmal herunterladen darf."
+      }
     }
   },
   "account": {
@@ -3400,6 +3405,15 @@
       "getting": "{{language}} wird für dieses Telefon geladen",
       "getFailed": "{{language}} wurde nicht heruntergeladen. Versuch es noch einmal.",
       "chipLabel": "Seitensprache: {{language}}. Sprache ändern"
+    },
+    "languages": {
+      "row": "Seitensprachen",
+      "statement": "Seiten in diesen Sprachen werden auf diesem Telefon übersetzt.",
+      "onPhone": "Auf diesem Telefon",
+      "getting": "Wird geladen…",
+      "get": "Holen",
+      "downloadAll": "Alle Sprachen herunterladen · {{size}}",
+      "delete": "{{language}} löschen"
     }
   }
 }

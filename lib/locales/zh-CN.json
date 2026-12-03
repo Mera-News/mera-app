@@ -65,7 +65,12 @@
       "privacy": "隐私政策",
       "terms": "服务条款",
       "faq": "常见问题",
-      "deviceId": "这部手机的 ID 仅用于保障你的帐号安全。"
+      "deviceId": "这部手机的 ID 仅用于保障你的帐号安全。",
+      "pageLanguages": {
+        "title": "梅拉会在这部手机上翻译每个网站。",
+        "body": "你第一次打开某种新语言的页面时，该语言会下载一次。",
+        "bodyApple": "你第一次打开某种新语言的页面时，手机会询问是否下载一次。"
+      }
     }
   },
   "account": {
@@ -3374,6 +3379,15 @@
       "getting": "正在为这部手机获取{{language}}",
       "getFailed": "{{language}}未能下载。请重试。",
       "chipLabel": "页面语言：{{language}}。更改语言"
+    },
+    "languages": {
+      "row": "页面语言",
+      "statement": "以这些语言显示的页面会在这部手机上翻译。",
+      "onPhone": "已在这部手机上",
+      "getting": "正在获取…",
+      "get": "获取",
+      "downloadAll": "下载全部语言 · {{size}}",
+      "delete": "删除{{language}}"
     }
   }
 }

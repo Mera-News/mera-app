@@ -65,7 +65,12 @@
       "privacy": "Privacybeleid",
       "terms": "Servicevoorwaarden",
       "faq": "FAQ",
-      "deviceId": "Het ID van deze telefoon wordt alleen gebruikt om je account veilig te houden."
+      "deviceId": "Het ID van deze telefoon wordt alleen gebruikt om je account veilig te houden.",
+      "pageLanguages": {
+        "title": "Mera News vertaalt elke site op je telefoon.",
+        "body": "De eerste keer dat je een pagina in een nieuwe taal opent, wordt die taal één keer gedownload.",
+        "bodyApple": "De eerste keer dat je een pagina in een nieuwe taal opent, vraagt je telefoon om die taal één keer te downloaden."
+      }
     }
   },
   "account": {
@@ -3400,6 +3405,15 @@
       "getting": "{{language}} wordt voor deze telefoon opgehaald",
       "getFailed": "{{language}} is niet gedownload. Probeer opnieuw.",
       "chipLabel": "Paginataal: {{language}}. Taal wijzigen"
+    },
+    "languages": {
+      "row": "Paginatalen",
+      "statement": "Pagina's in deze talen worden op deze telefoon vertaald.",
+      "onPhone": "Op deze telefoon",
+      "getting": "Downloaden…",
+      "get": "Ophalen",
+      "downloadAll": "Alle talen downloaden · {{size}}",
+      "delete": "{{language}} verwijderen"
     }
   }
 }

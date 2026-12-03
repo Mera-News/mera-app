@@ -65,7 +65,12 @@
       "privacy": "Política de Privacidade",
       "terms": "Termos de Serviço",
       "faq": "Perguntas frequentes",
-      "deviceId": "O ID deste celular é usado para manter sua conta segura."
+      "deviceId": "O ID deste celular é usado para manter sua conta segura.",
+      "pageLanguages": {
+        "title": "A Mera News traduz todos os sites do seu celular.",
+        "body": "Na primeira vez que você abrir uma página em um novo idioma, esse idioma será baixado uma vez.",
+        "bodyApple": "Na primeira vez que você abrir uma página em um novo idioma, seu celular vai pedir para baixá-lo uma vez."
+      }
     }
   },
   "account": {
@@ -3408,6 +3413,15 @@
       "getting": "Baixando {{language}} para este celular",
       "getFailed": "Não foi possível baixar {{language}}. Tente novamente.",
       "chipLabel": "Idioma da página: {{language}}. Mudar idioma"
+    },
+    "languages": {
+      "row": "Idiomas das páginas",
+      "statement": "As páginas nestes idiomas são traduzidas neste celular.",
+      "onPhone": "Neste celular",
+      "getting": "Baixando…",
+      "get": "Baixar",
+      "downloadAll": "Baixar todos os idiomas · {{size}}",
+      "delete": "Excluir {{language}}"
     }
   }
 }

@@ -65,7 +65,12 @@
       "privacy": "개인정보 처리방침",
       "terms": "서비스 이용약관",
       "faq": "자주 묻는 질문",
-      "deviceId": "이 휴대폰의 ID는 회원님의 계정을 안전하게 지키는 데만 쓰여요."
+      "deviceId": "이 휴대폰의 ID는 회원님의 계정을 안전하게 지키는 데만 쓰여요.",
+      "pageLanguages": {
+        "title": "메라 뉴스는 이 휴대폰의 모든 사이트를 번역해요.",
+        "body": "새 언어로 된 페이지를 처음 열면 그 언어가 한 번 다운로드돼요.",
+        "bodyApple": "새 언어로 된 페이지를 처음 열면 휴대폰이 한 번 다운로드할지 물어요."
+      }
     }
   },
   "account": {
@@ -3374,6 +3379,15 @@
       "getting": "이 휴대폰에 {{language}} 받는 중",
       "getFailed": "{{language}}을(를) 받지 못했어요. 다시 시도해 주세요.",
       "chipLabel": "페이지 언어: {{language}}. 언어 변경"
+    },
+    "languages": {
+      "row": "페이지 언어",
+      "statement": "이 언어로 된 페이지는 이 휴대폰에서 번역돼요.",
+      "onPhone": "이 휴대폰에 있음",
+      "getting": "받는 중…",
+      "get": "받기",
+      "downloadAll": "모든 언어 다운로드 · {{size}}",
+      "delete": "{{language}} 삭제"
     }
   }
 }
