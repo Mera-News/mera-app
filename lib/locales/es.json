@@ -3353,5 +3353,61 @@
     "seenHint": "Activado: la lista principal solo tiene historias que no has visto. Desactivado: las historias que viste se quedan en la lista principal, después de las nuevas. Nada se mueve mientras lees.",
     "highTitle": "Mantener arriba las historias Alta que no has visto",
     "highHint": "Activado: una historia Alta que no has visto se queda arriba a cualquier edad. Desactivado: baja después de 12 horas y otra vez después de 24."
+  },
+  "browser": {
+    "close": "Cerrar",
+    "back": "Atrás",
+    "forward": "Adelante",
+    "more": "Más opciones",
+    "secure": "Conexión segura",
+    "state": {
+      "translating": "Traduciendo a {{language}}",
+      "translated": "Traducido a {{language}}",
+      "cookiesRejected": "Cookies rechazadas en este sitio",
+      "cookiesAccepted": "Cookies aceptadas en este sitio",
+      "packMissing": "Esta página está en {{source}}. Descarga {{target}} en este teléfono para traducirla.",
+      "get": "Descargar",
+      "needsIos18": "Traducir páginas necesita iOS 18.",
+      "cannotTranslate": "Esta página no se puede traducir en este teléfono.",
+      "popupBlocked": "Ventana emergente bloqueada",
+      "googleHandoff": "El inicio de sesión de Google se abre en tu navegador. Puede que tengas que volver a iniciar sesión aquí.",
+      "loadError": "Esta página no se cargó.",
+      "retry": "Reintentar"
+    },
+    "resume": {
+      "prompt": "¿Terminaste de suscribirte?",
+      "reload": "Recargar"
+    },
+    "menu": {
+      "showOriginal": "Mostrar original",
+      "showTranslation": "Mostrar traducción",
+      "reload": "Recargar",
+      "openInBrowser": "Abrir en el navegador",
+      "share": "Compartir",
+      "cookiesHere": "Avisos de cookies aquí",
+      "deleteSiteData": "Eliminar los datos de este sitio",
+      "siteDataDeleted": "Datos del sitio eliminados",
+      "keptSubscribed": "Se conserva porque estás suscrito a {{publication}}",
+      "keptPreferred": "Se conserva porque prefieres {{publication}}",
+      "cleared": "Se borra al cerrar esta página",
+      "shared": "Este teléfono no puede separar los sitios, así que los datos del sitio se comparten"
+    },
+    "cookies": {
+      "title": "Avisos de cookies",
+      "useDefault": "Usar mi opción predeterminada",
+      "off": "Dejármelo a mí",
+      "reject": "Rechazar cookies opcionales",
+      "accept": "Aceptar todas las cookies"
+    },
+    "settings": {
+      "title": "Navegador",
+      "rowSubtitle": "Avisos de cookies y datos de sitios",
+      "keepNote": "Mera conserva los inicios de sesión solo de los sitios a los que estás suscrito o que prefieres. Los demás se borran al cerrar la página.",
+      "deleteAll": "Eliminar todos los datos de sitios",
+      "deleteAllConfirm": "¿Eliminar todos los datos de sitios? Cerrarás sesión en todos los sitios.",
+      "deleteAllDone": "Todos los datos de sitios eliminados",
+      "delete": "Eliminar",
+      "cancel": "Cancelar"
+    }
   }
 }

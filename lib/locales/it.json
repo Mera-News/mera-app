@@ -3353,5 +3353,61 @@
     "seenHint": "Attivo: la lista principale contiene solo storie che non hai visto. Disattivo: le storie che hai visto restano nella lista principale, dopo quelle nuove. Non si sposta nulla mentre leggi.",
     "highTitle": "Tieni in cima le storie Alte non viste",
     "highHint": "Attivo: una storia Alta che non hai visto resta in cima a qualsiasi età. Disattivo: dopo 12 ore scende, e di nuovo dopo 24."
+  },
+  "browser": {
+    "close": "Chiudi",
+    "back": "Indietro",
+    "forward": "Avanti",
+    "more": "Altre opzioni",
+    "secure": "Connessione sicura",
+    "state": {
+      "translating": "Traduzione in {{language}}",
+      "translated": "Tradotto in {{language}}",
+      "cookiesRejected": "Cookie rifiutati su questo sito",
+      "cookiesAccepted": "Cookie accettati su questo sito",
+      "packMissing": "Questa pagina è in {{source}}. Scarica {{target}} su questo telefono per tradurla.",
+      "get": "Scarica",
+      "needsIos18": "Per tradurre le pagine serve iOS 18.",
+      "cannotTranslate": "Questa pagina non può essere tradotta su questo telefono.",
+      "popupBlocked": "Pop-up bloccato",
+      "googleHandoff": "L'accesso con Google si apre nel tuo browser. Potrebbe essere necessario accedere di nuovo qui.",
+      "loadError": "Questa pagina non si è caricata.",
+      "retry": "Riprova"
+    },
+    "resume": {
+      "prompt": "Hai finito di abbonarti?",
+      "reload": "Ricarica"
+    },
+    "menu": {
+      "showOriginal": "Mostra originale",
+      "showTranslation": "Mostra traduzione",
+      "reload": "Ricarica",
+      "openInBrowser": "Apri nel browser",
+      "share": "Condividi",
+      "cookiesHere": "Banner dei cookie qui",
+      "deleteSiteData": "Elimina i dati di questo sito",
+      "siteDataDeleted": "Dati del sito eliminati",
+      "keptSubscribed": "Conservati perché sei abbonato a {{publication}}",
+      "keptPreferred": "Conservati perché preferisci {{publication}}",
+      "cleared": "Cancellati quando chiudi questa pagina",
+      "shared": "Questo telefono non può tenere separati i siti, quindi i dati del sito sono condivisi"
+    },
+    "cookies": {
+      "title": "Banner dei cookie",
+      "useDefault": "Usa il mio predefinito",
+      "off": "Lascia decidere a me",
+      "reject": "Rifiuta i cookie facoltativi",
+      "accept": "Accetta tutti i cookie"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Banner dei cookie e dati dei siti",
+      "keepNote": "Mera conserva gli accessi solo per i siti a cui sei abbonato o che preferisci. Gli altri vengono cancellati quando chiudi la pagina.",
+      "deleteAll": "Elimina tutti i dati dei siti",
+      "deleteAllConfirm": "Eliminare tutti i dati dei siti? Uscirai da ogni sito.",
+      "deleteAllDone": "Tutti i dati dei siti eliminati",
+      "delete": "Elimina",
+      "cancel": "Annulla"
+    }
   }
 }

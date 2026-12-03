@@ -3319,5 +3319,61 @@
     "seenHint": "開啟：主列表只保留你尚未看過的報導。關閉：你看過的報導會留在主列表中，排在新報導之後。你閱讀時，什麼都不會移動。",
     "highTitle": "讓未看過的高優先級報導保持在頂端",
     "highHint": "開啟：你尚未看過的高優先級報導，無論多舊都會留在頂端。關閉：12 小時後它會往下移，24 小時後會再往下移。"
+  },
+  "browser": {
+    "close": "關閉",
+    "back": "返回",
+    "forward": "前進",
+    "more": "更多選項",
+    "secure": "安全連線",
+    "state": {
+      "translating": "正在翻譯成{{language}}",
+      "translated": "已翻譯成{{language}}",
+      "cookiesRejected": "此網站已拒絕 Cookie",
+      "cookiesAccepted": "此網站已接受 Cookie",
+      "packMissing": "此頁面為{{source}}。請在這支手機上取得{{target}}，才能翻譯。",
+      "get": "取得",
+      "needsIos18": "翻譯頁面需要 iOS 18。",
+      "cannotTranslate": "這支手機無法翻譯此頁面。",
+      "popupBlocked": "已封鎖一個彈出視窗",
+      "googleHandoff": "Google 登入會在你的瀏覽器中開啟。你可能需要在這裡重新登入。",
+      "loadError": "這個頁面無法載入。",
+      "retry": "再試一次"
+    },
+    "resume": {
+      "prompt": "完成訂閱了嗎？",
+      "reload": "重新載入"
+    },
+    "menu": {
+      "showOriginal": "顯示原文",
+      "showTranslation": "顯示譯文",
+      "reload": "重新載入",
+      "openInBrowser": "在瀏覽器中開啟",
+      "share": "分享",
+      "cookiesHere": "此網站的 Cookie 橫幅",
+      "deleteSiteData": "刪除這個網站的資料",
+      "siteDataDeleted": "已刪除網站資料",
+      "keptSubscribed": "因為你訂閱了{{publication}}而保留",
+      "keptPreferred": "因為你偏好{{publication}}而保留",
+      "cleared": "關閉此頁面時清除",
+      "shared": "這支手機無法區分網站，因此網站資料是共用的"
+    },
+    "cookies": {
+      "title": "Cookie 橫幅",
+      "useDefault": "使用我的預設設定",
+      "off": "由我自行決定",
+      "reject": "拒絕選用 Cookie",
+      "accept": "接受所有 Cookie"
+    },
+    "settings": {
+      "title": "瀏覽器",
+      "rowSubtitle": "Cookie 橫幅與網站資料",
+      "keepNote": "梅拉只會為你訂閱或偏好的網站保留登入狀態。其他網站會在你關閉頁面時清除。",
+      "deleteAll": "刪除所有網站資料",
+      "deleteAllConfirm": "要刪除所有網站資料嗎？你將在每個網站上被登出。",
+      "deleteAllDone": "已刪除所有網站資料",
+      "delete": "刪除",
+      "cancel": "取消"
+    }
   }
 }

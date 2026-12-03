@@ -3345,5 +3345,61 @@
     "seenHint": "An: Die Hauptliste zeigt nur Geschichten, die du noch nicht gesehen hast. Aus: Gesehene Geschichten bleiben in der Hauptliste, nach den neuen. Während du liest, bewegt sich nichts.",
     "highTitle": "Ungesehene Geschichten mit Priorität Hoch oben halten",
     "highHint": "An: Eine Geschichte mit Priorität Hoch, die du nicht gesehen hast, bleibt in jedem Alter oben. Aus: Nach 12 Stunden wandert sie nach unten und nach 24 Stunden noch einmal."
+  },
+  "browser": {
+    "close": "Schließen",
+    "back": "Zurück",
+    "forward": "Vor",
+    "more": "Weitere Optionen",
+    "secure": "Sichere Verbindung",
+    "state": {
+      "translating": "Wird auf {{language}} übersetzt",
+      "translated": "Auf {{language}} übersetzt",
+      "cookiesRejected": "Cookies auf dieser Website abgelehnt",
+      "cookiesAccepted": "Cookies auf dieser Website akzeptiert",
+      "packMissing": "Diese Seite ist auf {{source}}. Hol dir {{target}} auf dieses Telefon, um sie zu übersetzen.",
+      "get": "Holen",
+      "needsIos18": "Zum Übersetzen von Seiten brauchst du iOS 18.",
+      "cannotTranslate": "Diese Seite lässt sich auf diesem Telefon nicht übersetzen.",
+      "popupBlocked": "Ein Pop-up wurde blockiert",
+      "googleHandoff": "Die Google-Anmeldung öffnet sich in deinem Browser. Vielleicht musst du dich hier noch einmal anmelden.",
+      "loadError": "Diese Seite konnte nicht geladen werden.",
+      "retry": "Erneut versuchen"
+    },
+    "resume": {
+      "prompt": "Hast du das Abo abgeschlossen?",
+      "reload": "Neu laden"
+    },
+    "menu": {
+      "showOriginal": "Original anzeigen",
+      "showTranslation": "Übersetzung anzeigen",
+      "reload": "Neu laden",
+      "openInBrowser": "Im Browser öffnen",
+      "share": "Teilen",
+      "cookiesHere": "Cookie-Banner hier",
+      "deleteSiteData": "Daten dieser Website löschen",
+      "siteDataDeleted": "Websitedaten gelöscht",
+      "keptSubscribed": "Behalten, weil du {{publication}} abonniert hast",
+      "keptPreferred": "Behalten, weil du {{publication}} bevorzugst",
+      "cleared": "Wird gelöscht, wenn du diese Seite schließt",
+      "shared": "Dieses Telefon kann Websites nicht voneinander trennen, daher werden Websitedaten geteilt"
+    },
+    "cookies": {
+      "title": "Cookie-Banner",
+      "useDefault": "Meine Standardeinstellung verwenden",
+      "off": "Selbst entscheiden",
+      "reject": "Optionale Cookies ablehnen",
+      "accept": "Alle Cookies akzeptieren"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Cookie-Banner und Websitedaten",
+      "keepNote": "Mera behält Anmeldungen nur für Websites, die du abonniert hast oder bevorzugst. Bei allen anderen werden sie gelöscht, wenn du die Seite schließt.",
+      "deleteAll": "Alle Websitedaten löschen",
+      "deleteAllConfirm": "Alle Websitedaten löschen? Du wirst auf jeder Website abgemeldet.",
+      "deleteAllDone": "Alle Websitedaten gelöscht",
+      "delete": "Löschen",
+      "cancel": "Abbrechen"
+    }
   }
 }

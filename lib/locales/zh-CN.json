@@ -3319,5 +3319,61 @@
     "seenHint": "开启：主列表只保留您还没看过的报道。关闭：您看过的报道会留在主列表中，排在新报道之后。您阅读时，任何内容都不会移动。",
     "highTitle": "让未看过的高优先级报道保持在顶部",
     "highHint": "开启：您还没看过的高优先级报道会一直留在顶部，无论发布多久。关闭：12 小时后它会下移，24 小时后再次下移。"
+  },
+  "browser": {
+    "close": "关闭",
+    "back": "返回",
+    "forward": "前进",
+    "more": "更多选项",
+    "secure": "安全连接",
+    "state": {
+      "translating": "正在翻译为{{language}}",
+      "translated": "已翻译为{{language}}",
+      "cookiesRejected": "此网站已拒绝 Cookie",
+      "cookiesAccepted": "此网站已接受 Cookie",
+      "packMissing": "此页面是{{source}}。在这部手机上获取{{target}}即可翻译。",
+      "get": "获取",
+      "needsIos18": "翻译网页需要 iOS 18。",
+      "cannotTranslate": "这部手机无法翻译此页面。",
+      "popupBlocked": "已拦截一个弹窗",
+      "googleHandoff": "Google 登录会在浏览器中打开。你可能需要在这里重新登录。",
+      "loadError": "此页面没有加载成功。",
+      "retry": "重试"
+    },
+    "resume": {
+      "prompt": "订阅完成了吗？",
+      "reload": "重新加载"
+    },
+    "menu": {
+      "showOriginal": "显示原文",
+      "showTranslation": "显示译文",
+      "reload": "重新加载",
+      "openInBrowser": "在浏览器中打开",
+      "share": "分享",
+      "cookiesHere": "此处的 Cookie 提示",
+      "deleteSiteData": "删除此网站的数据",
+      "siteDataDeleted": "网站数据已删除",
+      "keptSubscribed": "因为你订阅了{{publication}}，所以保留",
+      "keptPreferred": "因为你偏好{{publication}}，所以保留",
+      "cleared": "关闭此页面时清除",
+      "shared": "这部手机无法区分网站，因此网站数据是共用的"
+    },
+    "cookies": {
+      "title": "Cookie 提示",
+      "useDefault": "使用我的默认设置",
+      "off": "由我自己决定",
+      "reject": "拒绝可选 Cookie",
+      "accept": "接受所有 Cookie"
+    },
+    "settings": {
+      "title": "浏览器",
+      "rowSubtitle": "Cookie 提示和网站数据",
+      "keepNote": "梅拉只会为你订阅或偏好的网站保留登录状态。其他网站会在你关闭页面时清除。",
+      "deleteAll": "删除所有网站数据",
+      "deleteAllConfirm": "删除所有网站数据？你将退出所有网站的登录。",
+      "deleteAllDone": "已删除所有网站数据",
+      "delete": "删除",
+      "cancel": "取消"
+    }
   }
 }

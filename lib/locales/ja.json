@@ -3319,5 +3319,61 @@
     "seenHint": "オン：一覧にはまだ見ていないストーリーだけが表示されます。オフ：見たストーリーも一覧に残り、新しいものの後ろに並びます。読んでいる間は何も動きません。",
     "highTitle": "まだ見ていない高優先のストーリーを上に残す",
     "highHint": "オン：まだ見ていない高優先のストーリーは、古くても一番上に残ります。オフ：12時間後に下へ移り、24時間後にはさらに下へ移ります。"
+  },
+  "browser": {
+    "close": "閉じる",
+    "back": "戻る",
+    "forward": "進む",
+    "more": "その他のオプション",
+    "secure": "安全な接続",
+    "state": {
+      "translating": "{{language}}に翻訳しています",
+      "translated": "{{language}}に翻訳しました",
+      "cookiesRejected": "このサイトのCookieを拒否しました",
+      "cookiesAccepted": "このサイトのCookieを許可しました",
+      "packMissing": "このページは{{source}}です。翻訳するには、この電話に{{target}}を追加してください。",
+      "get": "追加",
+      "needsIos18": "ページの翻訳にはiOS 18が必要です。",
+      "cannotTranslate": "この電話ではこのページを翻訳できません。",
+      "popupBlocked": "ポップアップをブロックしました",
+      "googleHandoff": "Googleのログインはブラウザで開きます。ここでもう一度ログインが必要になる場合があります。",
+      "loadError": "このページを読み込めませんでした。",
+      "retry": "もう一度試す"
+    },
+    "resume": {
+      "prompt": "購読の手続きは終わりましたか？",
+      "reload": "再読み込み"
+    },
+    "menu": {
+      "showOriginal": "原文を表示",
+      "showTranslation": "翻訳を表示",
+      "reload": "再読み込み",
+      "openInBrowser": "ブラウザで開く",
+      "share": "共有",
+      "cookiesHere": "このサイトのCookieバナー",
+      "deleteSiteData": "このサイトのデータを削除",
+      "siteDataDeleted": "サイトのデータを削除しました",
+      "keptSubscribed": "{{publication}}を購読しているため残しています",
+      "keptPreferred": "{{publication}}を優先しているため残しています",
+      "cleared": "このページを閉じると消去されます",
+      "shared": "この電話ではサイトを分けられないため、サイトのデータは共有されます"
+    },
+    "cookies": {
+      "title": "Cookieバナー",
+      "useDefault": "初期設定を使う",
+      "off": "自分で決める",
+      "reject": "任意のCookieを拒否",
+      "accept": "すべてのCookieを許可"
+    },
+    "settings": {
+      "title": "ブラウザ",
+      "rowSubtitle": "Cookieバナーとサイトのデータ",
+      "keepNote": "メラは、購読中または優先しているサイトのログイン情報だけを残します。それ以外のサイトは、ページを閉じると消去されます。",
+      "deleteAll": "すべてのサイトのデータを削除",
+      "deleteAllConfirm": "すべてのサイトのデータを削除しますか？すべてのサイトからログアウトされます。",
+      "deleteAllDone": "すべてのサイトのデータを削除しました",
+      "delete": "削除",
+      "cancel": "キャンセル"
+    }
   }
 }

@@ -3321,5 +3321,61 @@
     "seenHint": "Bật: danh sách chính chỉ giữ các tin bạn chưa xem. Tắt: các tin bạn đã xem vẫn nằm trong danh sách chính, sau các tin mới. Không có gì di chuyển khi bạn đang đọc.",
     "highTitle": "Giữ các tin Cao chưa xem ở trên cùng",
     "highHint": "Bật: tin Cao bạn chưa xem sẽ nằm trên cùng ở mọi độ tuổi. Tắt: sau 12 giờ tin đó chuyển xuống, và sau 24 giờ lại xuống thêm."
+  },
+  "browser": {
+    "close": "Đóng",
+    "back": "Quay lại",
+    "forward": "Tiến tới",
+    "more": "Thêm tùy chọn",
+    "secure": "Kết nối an toàn",
+    "state": {
+      "translating": "Đang dịch sang {{language}}",
+      "translated": "Đã dịch sang {{language}}",
+      "cookiesRejected": "Đã từ chối cookie trên trang này",
+      "cookiesAccepted": "Đã chấp nhận cookie trên trang này",
+      "packMissing": "Trang này bằng {{source}}. Tải {{target}} về điện thoại này để dịch trang.",
+      "get": "Tải về",
+      "needsIos18": "Dịch trang cần iOS 18.",
+      "cannotTranslate": "Không thể dịch trang này trên điện thoại này.",
+      "popupBlocked": "Đã chặn một cửa sổ bật lên",
+      "googleHandoff": "Đăng nhập Google sẽ mở trong trình duyệt của bạn. Bạn có thể cần đăng nhập lại tại đây.",
+      "loadError": "Trang này không tải được.",
+      "retry": "Thử lại"
+    },
+    "resume": {
+      "prompt": "Đã đăng ký xong chưa?",
+      "reload": "Tải lại"
+    },
+    "menu": {
+      "showOriginal": "Hiện bản gốc",
+      "showTranslation": "Hiện bản dịch",
+      "reload": "Tải lại",
+      "openInBrowser": "Mở trong trình duyệt",
+      "share": "Chia sẻ",
+      "cookiesHere": "Banner cookie ở đây",
+      "deleteSiteData": "Xóa dữ liệu của trang này",
+      "siteDataDeleted": "Đã xóa dữ liệu trang",
+      "keptSubscribed": "Được giữ lại vì bạn đã đăng ký {{publication}}",
+      "keptPreferred": "Được giữ lại vì bạn ưu tiên {{publication}}",
+      "cleared": "Sẽ xóa khi bạn đóng trang này",
+      "shared": "Điện thoại này không thể tách riêng các trang, nên dữ liệu trang được dùng chung"
+    },
+    "cookies": {
+      "title": "Banner cookie",
+      "useDefault": "Dùng mặc định của tôi",
+      "off": "Để tôi tự quyết",
+      "reject": "Từ chối cookie không bắt buộc",
+      "accept": "Chấp nhận tất cả cookie"
+    },
+    "settings": {
+      "title": "Trình duyệt",
+      "rowSubtitle": "Banner cookie và dữ liệu trang",
+      "keepNote": "Mera chỉ giữ đăng nhập cho các trang bạn đã đăng ký hoặc ưu tiên. Những trang khác sẽ bị xóa khi bạn đóng trang.",
+      "deleteAll": "Xóa toàn bộ dữ liệu trang",
+      "deleteAllConfirm": "Xóa toàn bộ dữ liệu trang? Bạn sẽ bị đăng xuất khỏi mọi trang.",
+      "deleteAllDone": "Đã xóa toàn bộ dữ liệu trang",
+      "delete": "Xóa",
+      "cancel": "Hủy"
+    }
   }
 }

@@ -3346,5 +3346,61 @@
     "seenHint": "On: the main list holds only stories you have not seen. Off: stories you saw stay in the main list, after the new ones. Nothing moves while you are reading.",
     "highTitle": "Keep unseen High stories on top",
     "highHint": "On: a High story you have not seen stays at the top at any age. Off: it moves down after 12 hours and again after 24."
+  },
+  "browser": {
+    "close": "Close",
+    "back": "Back",
+    "forward": "Forward",
+    "more": "More options",
+    "secure": "Secure connection",
+    "state": {
+      "translating": "Translating to {{language}}",
+      "translated": "Translated to {{language}}",
+      "cookiesRejected": "Cookies rejected on this site",
+      "cookiesAccepted": "Cookies accepted on this site",
+      "packMissing": "This page is in {{source}}. Get {{target}} on this phone to translate it.",
+      "get": "Get",
+      "needsIos18": "Translating pages needs iOS 18.",
+      "cannotTranslate": "This page can't be translated on this phone.",
+      "popupBlocked": "Blocked a pop-up",
+      "googleHandoff": "Google sign-in opens in your browser. You may need to sign in again here.",
+      "loadError": "This page didn't load.",
+      "retry": "Try again"
+    },
+    "resume": {
+      "prompt": "Finished subscribing?",
+      "reload": "Reload"
+    },
+    "menu": {
+      "showOriginal": "Show original",
+      "showTranslation": "Show translation",
+      "reload": "Reload",
+      "openInBrowser": "Open in browser",
+      "share": "Share",
+      "cookiesHere": "Cookie banners here",
+      "deleteSiteData": "Delete this site's data",
+      "siteDataDeleted": "Site data deleted",
+      "keptSubscribed": "Kept because you subscribe to {{publication}}",
+      "keptPreferred": "Kept because you prefer {{publication}}",
+      "cleared": "Cleared when you close this page",
+      "shared": "This phone can't keep sites apart, so site data is shared"
+    },
+    "cookies": {
+      "title": "Cookie banners",
+      "useDefault": "Use my default",
+      "off": "Leave them to me",
+      "reject": "Reject optional cookies",
+      "accept": "Accept all cookies"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Cookie banners and site data",
+      "keepNote": "Mera keeps sign-ins only for sites you subscribe to or prefer. Others are cleared when you close the page.",
+      "deleteAll": "Delete all site data",
+      "deleteAllConfirm": "Delete all site data? You'll be signed out of every site.",
+      "deleteAllDone": "All site data deleted",
+      "delete": "Delete",
+      "cancel": "Cancel"
+    }
   }
 }

@@ -3358,5 +3358,61 @@
     "seenHint": "Activé : la liste principale ne garde que les articles que vous n'avez pas vus. Désactivé : les articles vus restent dans la liste principale, après les nouveaux. Rien ne bouge pendant que vous lisez.",
     "highTitle": "Garder en haut les articles Élevé non vus",
     "highHint": "Activé : un article Élevé que vous n'avez pas vu reste en haut à tout âge. Désactivé : après 12 heures il descend, puis de nouveau après 24 heures."
+  },
+  "browser": {
+    "close": "Fermer",
+    "back": "Retour",
+    "forward": "Suivant",
+    "more": "Plus d'options",
+    "secure": "Connexion sécurisée",
+    "state": {
+      "translating": "Traduction en {{language}}",
+      "translated": "Traduit en {{language}}",
+      "cookiesRejected": "Cookies refusés sur ce site",
+      "cookiesAccepted": "Cookies acceptés sur ce site",
+      "packMissing": "Cette page est en {{source}}. Ajoutez {{target}} sur ce téléphone pour la traduire.",
+      "get": "Obtenir",
+      "needsIos18": "La traduction des pages nécessite iOS 18.",
+      "cannotTranslate": "Cette page ne peut pas être traduite sur ce téléphone.",
+      "popupBlocked": "Fenêtre pop-up bloquée",
+      "googleHandoff": "La connexion Google s'ouvre dans votre navigateur. Vous devrez peut-être vous reconnecter ici.",
+      "loadError": "Cette page ne s'est pas chargée.",
+      "retry": "Réessayer"
+    },
+    "resume": {
+      "prompt": "Abonnement terminé ?",
+      "reload": "Recharger"
+    },
+    "menu": {
+      "showOriginal": "Afficher l'original",
+      "showTranslation": "Afficher la traduction",
+      "reload": "Recharger",
+      "openInBrowser": "Ouvrir dans le navigateur",
+      "share": "Partager",
+      "cookiesHere": "Bannières de cookies ici",
+      "deleteSiteData": "Supprimer les données de ce site",
+      "siteDataDeleted": "Données du site supprimées",
+      "keptSubscribed": "Conservé parce que vous êtes abonné à {{publication}}",
+      "keptPreferred": "Conservé parce que vous préférez {{publication}}",
+      "cleared": "Effacé à la fermeture de cette page",
+      "shared": "Ce téléphone ne peut pas séparer les sites, donc les données des sites sont partagées"
+    },
+    "cookies": {
+      "title": "Bannières de cookies",
+      "useDefault": "Utiliser mon choix par défaut",
+      "off": "Me laisser décider",
+      "reject": "Refuser les cookies facultatifs",
+      "accept": "Accepter tous les cookies"
+    },
+    "settings": {
+      "title": "Navigateur",
+      "rowSubtitle": "Bannières de cookies et données des sites",
+      "keepNote": "Mera garde vos connexions uniquement pour les sites auxquels vous êtes abonné ou que vous préférez. Les autres sont effacés à la fermeture de la page.",
+      "deleteAll": "Supprimer toutes les données des sites",
+      "deleteAllConfirm": "Supprimer toutes les données des sites ? Vous serez déconnecté de chaque site.",
+      "deleteAllDone": "Toutes les données des sites ont été supprimées",
+      "delete": "Supprimer",
+      "cancel": "Annuler"
+    }
   }
 }

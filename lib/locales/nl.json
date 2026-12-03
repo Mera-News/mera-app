@@ -3345,5 +3345,61 @@
     "seenHint": "Aan: de hoofdlijst bevat alleen verhalen die je nog niet hebt gezien. Uit: verhalen die je zag blijven in de hoofdlijst, na de nieuwe. Tijdens het lezen verschuift er niets.",
     "highTitle": "Ongeziene verhalen met prioriteit Hoog bovenaan houden",
     "highHint": "Aan: een verhaal van prioriteit Hoog dat je niet hebt gezien, blijft op elke leeftijd bovenaan. Uit: na 12 uur zakt het, en na 24 uur nog een keer."
+  },
+  "browser": {
+    "close": "Sluiten",
+    "back": "Terug",
+    "forward": "Vooruit",
+    "more": "Meer opties",
+    "secure": "Beveiligde verbinding",
+    "state": {
+      "translating": "Vertalen naar {{language}}",
+      "translated": "Vertaald naar {{language}}",
+      "cookiesRejected": "Cookies geweigerd op deze site",
+      "cookiesAccepted": "Cookies geaccepteerd op deze site",
+      "packMissing": "Deze pagina is in {{source}}. Haal {{target}} op deze telefoon op om hem te vertalen.",
+      "get": "Ophalen",
+      "needsIos18": "Pagina's vertalen vereist iOS 18.",
+      "cannotTranslate": "Deze pagina kan op deze telefoon niet worden vertaald.",
+      "popupBlocked": "Een pop-up geblokkeerd",
+      "googleHandoff": "Inloggen met Google opent in je browser. Mogelijk moet je hier opnieuw inloggen.",
+      "loadError": "Deze pagina is niet geladen.",
+      "retry": "Probeer opnieuw"
+    },
+    "resume": {
+      "prompt": "Klaar met abonneren?",
+      "reload": "Herladen"
+    },
+    "menu": {
+      "showOriginal": "Origineel tonen",
+      "showTranslation": "Vertaling tonen",
+      "reload": "Herladen",
+      "openInBrowser": "Openen in browser",
+      "share": "Delen",
+      "cookiesHere": "Cookiebanners hier",
+      "deleteSiteData": "Gegevens van deze site verwijderen",
+      "siteDataDeleted": "Sitegegevens verwijderd",
+      "keptSubscribed": "Bewaard omdat je een abonnement op {{publication}} hebt",
+      "keptPreferred": "Bewaard omdat je {{publication}} verkiest",
+      "cleared": "Gewist als je deze pagina sluit",
+      "shared": "Deze telefoon kan sites niet uit elkaar houden, dus sitegegevens worden gedeeld"
+    },
+    "cookies": {
+      "title": "Cookiebanners",
+      "useDefault": "Mijn standaard gebruiken",
+      "off": "Laat het aan mij over",
+      "reject": "Optionele cookies weigeren",
+      "accept": "Alle cookies accepteren"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Cookiebanners en sitegegevens",
+      "keepNote": "Mera bewaart inloggegevens alleen voor sites waarop je geabonneerd bent of die je verkiest. Andere worden gewist als je de pagina sluit.",
+      "deleteAll": "Alle sitegegevens verwijderen",
+      "deleteAllConfirm": "Alle sitegegevens verwijderen? Je wordt uitgelogd bij elke site.",
+      "deleteAllDone": "Alle sitegegevens verwijderd",
+      "delete": "Verwijderen",
+      "cancel": "Annuleren"
+    }
   }
 }

@@ -3347,5 +3347,61 @@
     "seenHint": "Açık: Ana liste yalnızca görmediğin haberleri tutar. Kapalı: Gördüğün haberler ana listede, yeni haberlerin ardından kalır. Sen okurken hiçbir şey yer değiştirmez.",
     "highTitle": "Görmediğin Yüksek haberleri en üstte tut",
     "highHint": "Açık: Görmediğin bir Yüksek haber, yaşı ne olursa olsun en üstte kalır. Kapalı: 12 saat sonra aşağı iner, 24 saat sonra bir kez daha aşağı iner."
+  },
+  "browser": {
+    "close": "Kapat",
+    "back": "Geri",
+    "forward": "İleri",
+    "more": "Diğer seçenekler",
+    "secure": "Güvenli bağlantı",
+    "state": {
+      "translating": "{{language}} diline çevriliyor",
+      "translated": "{{language}} diline çevrildi",
+      "cookiesRejected": "Bu sitede çerezler reddedildi",
+      "cookiesAccepted": "Bu sitede çerezler kabul edildi",
+      "packMissing": "Bu sayfa {{source}} dilinde. Çevirmek için bu telefona {{target}} dil paketini indir.",
+      "get": "İndir",
+      "needsIos18": "Sayfa çevirmek için iOS 18 gerekiyor.",
+      "cannotTranslate": "Bu sayfa bu telefonda çevrilemiyor.",
+      "popupBlocked": "Bir açılır pencere engellendi",
+      "googleHandoff": "Google girişi tarayıcında açılır. Burada tekrar giriş yapman gerekebilir.",
+      "loadError": "Bu sayfa yüklenemedi.",
+      "retry": "Tekrar dene"
+    },
+    "resume": {
+      "prompt": "Abone olmayı bitirdin mi?",
+      "reload": "Yeniden yükle"
+    },
+    "menu": {
+      "showOriginal": "Orijinalini göster",
+      "showTranslation": "Çeviriyi göster",
+      "reload": "Yeniden yükle",
+      "openInBrowser": "Tarayıcıda aç",
+      "share": "Paylaş",
+      "cookiesHere": "Bu sitedeki çerez pankartları",
+      "deleteSiteData": "Bu sitenin verilerini sil",
+      "siteDataDeleted": "Site verileri silindi",
+      "keptSubscribed": "{{publication}} yayınına abone olduğun için saklandı",
+      "keptPreferred": "{{publication}} yayınını tercih ettiğin için saklandı",
+      "cleared": "Bu sayfayı kapattığında silinir",
+      "shared": "Bu telefon siteleri birbirinden ayıramıyor, bu yüzden site verileri ortak tutuluyor"
+    },
+    "cookies": {
+      "title": "Çerez pankartları",
+      "useDefault": "Varsayılanımı kullan",
+      "off": "Bana bırak",
+      "reject": "İsteğe bağlı çerezleri reddet",
+      "accept": "Tüm çerezleri kabul et"
+    },
+    "settings": {
+      "title": "Tarayıcı",
+      "rowSubtitle": "Çerez pankartları ve site verileri",
+      "keepNote": "Mera, oturumlarını yalnızca abone olduğun veya tercih ettiğin sitelerde saklar. Diğerleri sayfayı kapattığında silinir.",
+      "deleteAll": "Tüm site verilerini sil",
+      "deleteAllConfirm": "Tüm site verileri silinsin mi? Her siteden çıkış yapılmış olacaksın.",
+      "deleteAllDone": "Tüm site verileri silindi",
+      "delete": "Sil",
+      "cancel": "İptal"
+    }
   }
 }
