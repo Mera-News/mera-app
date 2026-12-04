@@ -206,8 +206,10 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
         </ScrollView>
       )}
       {/* The three loading steps as a floating pill while the pipeline still works on
-          this page's news (with cards already on screen the centred mark never shows). */}
-      {asked && processing.visible && !waiting ? (
+          this page's news (with cards already on screen the centred mark never shows).
+          Facts only (owner): a followed story's cards are its whole answer, and the pipeline
+          keeps running after them, so the pill outstayed them there. */}
+      {kind === 'fact' && processing.visible && !waiting ? (
         <View
           pointerEvents="none"
           style={[

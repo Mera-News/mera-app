@@ -35,6 +35,13 @@ const page = (props: Partial<React.ComponentProps<typeof NewsPage>> & { kind: Re
 
 // The moving mark's shared clock needs the real reanimated; the loading test reads its wrapper.
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+// The pipeline's own state, overridden only where a test needs it running.
+let mockSnapshot: { visible: boolean; stage: string | null } | null = null;
+jest.mock('@/components/custom/processing/use-processing-snapshot', () => {
+    const actual = jest.requireActual('@/components/custom/processing/use-processing-snapshot');
+    return { ...actual, useProcessingSnapshot: () => mockSnapshot ?? actual.useProcessingSnapshot() };
+});
+afterEach(() => (mockSnapshot = null));
 
 beforeAll(initI18nEn);
 afterEach(() => jest.restoreAllMocks());
@@ -103,6 +110,23 @@ it('follow: the story itself on a highlighter right under the success line, no "
     expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
     expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
     expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
+});
+
+it('a followed story with its cards shows no stage pill while the pipeline runs', async () => {
+    mockSnapshot = { visible: true, stage: 'fetching' };
+    const cards = [{ kind: 'row', key: 'r1', suggestion: row('r1') }] as OnboardingNewsGroup['cards'];
+    await page({ kind: 'follow', group: group({ key: 'follow:s1', kind: 'follow', subject: 'Dutch elections', cards }) });
+    expect(screen.getByTestId('onboarding-card-r1')).toBeTruthy();
+    expect(screen.queryByTestId('onboarding-news-processing')).toBeNull();
+});
+
+it('a fact page with its cards keeps the stage pill while the pipeline runs', async () => {
+    mockSnapshot = { visible: true, stage: 'fetching' };
+    await page({
+        kind: 'fact',
+        group: group({ key: 'fact:f', kind: 'fact', subject: 'I cycle to work', cards: [{ kind: 'fact', key: 'f1', suggestion: row('f1'), why: 'done' }] }),
+    });
+    expect(screen.getByTestId('onboarding-news-processing')).toHaveTextContent('Fetching news (1/3)');
 });
 
 it('fact: the fact heading, the statement, Mera’s note and the still-reading line', async () => {
