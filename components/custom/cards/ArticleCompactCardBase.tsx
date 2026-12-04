@@ -457,7 +457,8 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
       </Card>
   );
 
-  if (grouped) return <View>{surface}</View>;
+  // A grouped row with no press is display only; with one it is its own button (the Sectioned preview).
+  if (grouped && !onPress) return <View>{surface}</View>;
 
   const card = (
     <PressableCard

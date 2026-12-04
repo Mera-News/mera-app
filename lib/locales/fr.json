@@ -1124,14 +1124,14 @@
   "forYou": {
     "headlineSectionGlobal": "Titres du monde",
     "headlineSectionCountry": "Titres de {{country}}",
-    "sectionStories_one": "{{count}} histoire",
-    "sectionStories_other": "{{count}} histoires",
     "nextSection": "Suivant : {{title}}",
     "sectionPrefix": "Actualités sur :",
     "emptySection": {
       "awaiting": "Recherche d'articles sur ce sujet. Ils apparaîtront après la prochaine actualisation.",
       "none": "Aucun article ne correspond encore assez à ce sujet pour être affiché."
-    }
+    },
+    "sectionViewAll_one": "Voir {{count}} histoire",
+    "sectionViewAll_other": "Voir toutes les {{count}} histoires"
   },
   "feedStatus": {
     "idle": "À jour",

@@ -1,0 +1,132 @@
+{
+  "en": {
+    "forYou": {
+      "sectionViewAll_one": "View {{count}} story",
+      "sectionViewAll_other": "View all {{count}} stories"
+    }
+  },
+  "ar": {
+    "forYou": {
+      "sectionViewAll_zero": "عرض جميع القصص",
+      "sectionViewAll_one": "عرض قصة واحدة",
+      "sectionViewAll_two": "عرض القصتين",
+      "sectionViewAll_few": "عرض جميع {{count}} قصص",
+      "sectionViewAll_many": "عرض جميع {{count}} قصة",
+      "sectionViewAll_other": "عرض جميع {{count}} قصة"
+    }
+  },
+  "de": {
+    "forYou": {
+      "sectionViewAll_one": "{{count}} Geschichte anzeigen",
+      "sectionViewAll_other": "Alle {{count}} Geschichten anzeigen"
+    }
+  },
+  "es": {
+    "forYou": {
+      "sectionViewAll_one": "Ver {{count}} historia",
+      "sectionViewAll_other": "Ver todas las {{count}} historias"
+    }
+  },
+  "fr": {
+    "forYou": {
+      "sectionViewAll_one": "Voir {{count}} histoire",
+      "sectionViewAll_other": "Voir toutes les {{count}} histoires"
+    }
+  },
+  "hi": {
+    "forYou": {
+      "sectionViewAll_one": "{{count}} स्टोरी देखें",
+      "sectionViewAll_other": "सभी {{count}} स्टोरीज़ देखें"
+    }
+  },
+  "id": {
+    "forYou": {
+      "sectionViewAll_one": "Lihat {{count}} cerita",
+      "sectionViewAll_other": "Lihat semua {{count}} cerita"
+    }
+  },
+  "it": {
+    "forYou": {
+      "sectionViewAll_one": "Vedi {{count}} storia",
+      "sectionViewAll_other": "Vedi tutte le {{count}} storie"
+    }
+  },
+  "ja": {
+    "forYou": {
+      "sectionViewAll_one": "{{count}}件のストーリーを表示",
+      "sectionViewAll_other": "すべて{{count}}件のストーリーを表示"
+    }
+  },
+  "ko": {
+    "forYou": {
+      "sectionViewAll_one": "스토리 {{count}}개 보기",
+      "sectionViewAll_other": "스토리 {{count}}개 전체 보기"
+    }
+  },
+  "nl": {
+    "forYou": {
+      "sectionViewAll_one": "Bekijk {{count}} verhaal",
+      "sectionViewAll_other": "Bekijk alle {{count}} verhalen"
+    }
+  },
+  "pl": {
+    "forYou": {
+      "sectionViewAll_one": "Zobacz {{count}} historię",
+      "sectionViewAll_few": "Zobacz {{count}} historie",
+      "sectionViewAll_many": "Zobacz {{count}} historii",
+      "sectionViewAll_other": "Zobacz wszystkie {{count}} historii"
+    }
+  },
+  "pt-BR": {
+    "forYou": {
+      "sectionViewAll_one": "Ver {{count}} história",
+      "sectionViewAll_other": "Ver todas as {{count}} histórias"
+    }
+  },
+  "ru": {
+    "forYou": {
+      "sectionViewAll_one": "Показать {{count}} историю",
+      "sectionViewAll_few": "Показать {{count}} истории",
+      "sectionViewAll_many": "Показать все {{count}} историй",
+      "sectionViewAll_other": "Показать все {{count}} историй"
+    }
+  },
+  "th": {
+    "forYou": {
+      "sectionViewAll_one": "ดู {{count}} เรื่อง",
+      "sectionViewAll_other": "ดูทั้งหมด {{count}} เรื่อง"
+    }
+  },
+  "tr": {
+    "forYou": {
+      "sectionViewAll_one": "{{count}} haberi gör",
+      "sectionViewAll_other": "Tüm {{count}} haberi gör"
+    }
+  },
+  "uk": {
+    "forYou": {
+      "sectionViewAll_one": "Переглянути {{count}} історію",
+      "sectionViewAll_few": "Переглянути всі {{count}} історії",
+      "sectionViewAll_many": "Переглянути всі {{count}} історій",
+      "sectionViewAll_other": "Переглянути всі {{count}} історії"
+    }
+  },
+  "vi": {
+    "forYou": {
+      "sectionViewAll_one": "Xem {{count}} câu chuyện",
+      "sectionViewAll_other": "Xem tất cả {{count}} câu chuyện"
+    }
+  },
+  "zh-CN": {
+    "forYou": {
+      "sectionViewAll_one": "查看 {{count}} 条报道",
+      "sectionViewAll_other": "查看全部 {{count}} 条报道"
+    }
+  },
+  "zh-TW": {
+    "forYou": {
+      "sectionViewAll_one": "查看 {{count}} 則報導",
+      "sectionViewAll_other": "查看全部 {{count}} 則報導"
+    }
+  }
+}

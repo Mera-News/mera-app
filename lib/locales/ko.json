@@ -1096,14 +1096,14 @@
   "forYou": {
     "headlineSectionGlobal": "전 세계 뉴스",
     "headlineSectionCountry": "{{country}} 뉴스",
-    "sectionStories_one": "스토리 {{count}}개",
-    "sectionStories_other": "스토리 {{count}}개",
     "nextSection": "다음: {{title}}",
     "sectionPrefix": "관련 뉴스:",
     "emptySection": {
       "awaiting": "이 주제의 기사를 찾고 있습니다. 다음 새로고침 후에 표시됩니다.",
       "none": "아직 이 주제와 충분히 맞는 기사가 없습니다."
-    }
+    },
+    "sectionViewAll_one": "스토리 {{count}}개 보기",
+    "sectionViewAll_other": "스토리 {{count}}개 전체 보기"
   },
   "feedStatus": {
     "idle": "최신 상태입니다",

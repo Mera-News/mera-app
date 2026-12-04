@@ -556,14 +556,14 @@
   "forYou": {
     "headlineSectionGlobal": "Headlines from the world",
     "headlineSectionCountry": "Headlines from {{country}}",
-    "sectionStories_one": "{{count}} story",
-    "sectionStories_other": "{{count}} stories",
     "nextSection": "Next: {{title}}",
     "sectionPrefix": "News about:",
     "emptySection": {
       "awaiting": "Looking for stories about this. They show up after the next refresh.",
       "none": "No story here yet fits this closely enough to show."
-    }
+    },
+    "sectionViewAll_one": "View {{count}} story",
+    "sectionViewAll_other": "View all {{count}} stories"
   },
   "feedStatus": {
     "idle": "Up to date",

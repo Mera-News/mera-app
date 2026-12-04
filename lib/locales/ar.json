@@ -1216,18 +1216,18 @@
   "forYou": {
     "headlineSectionGlobal": "عناوين من العالم",
     "headlineSectionCountry": "عناوين من {{country}}",
-    "sectionStories_zero": "لا توجد قصص",
-    "sectionStories_one": "قصة واحدة",
-    "sectionStories_two": "قصتان",
-    "sectionStories_few": "{{count}} قصص",
-    "sectionStories_many": "{{count}} قصة",
-    "sectionStories_other": "{{count}} قصة",
     "nextSection": "التالي: {{title}}",
     "sectionPrefix": "أخبار عن:",
     "emptySection": {
       "awaiting": "نبحث عن قصص حول هذا. ستظهر بعد التحديث التالي.",
       "none": "لا توجد قصة هنا بعد تطابق هذا بما يكفي لعرضها."
-    }
+    },
+    "sectionViewAll_zero": "عرض جميع القصص",
+    "sectionViewAll_one": "عرض قصة واحدة",
+    "sectionViewAll_two": "عرض القصتين",
+    "sectionViewAll_few": "عرض جميع {{count}} قصص",
+    "sectionViewAll_many": "عرض جميع {{count}} قصة",
+    "sectionViewAll_other": "عرض جميع {{count}} قصة"
   },
   "feedStatus": {
     "idle": "على اطلاع",

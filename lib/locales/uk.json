@@ -1179,16 +1179,16 @@
   "forYou": {
     "headlineSectionGlobal": "Новини зі світу",
     "headlineSectionCountry": "Новини з {{country}}",
-    "sectionStories_one": "{{count}} історія",
-    "sectionStories_few": "{{count}} історії",
-    "sectionStories_many": "{{count}} історій",
-    "sectionStories_other": "{{count}} історії",
     "nextSection": "Далі: {{title}}",
     "sectionPrefix": "Новини про:",
     "emptySection": {
       "awaiting": "Шукаємо матеріали на цю тему. Вони з'являться після наступного оновлення.",
       "none": "Поки жоден матеріал не пасує до цієї теми достатньо близько."
-    }
+    },
+    "sectionViewAll_one": "Переглянути {{count}} історію",
+    "sectionViewAll_few": "Переглянути всі {{count}} історії",
+    "sectionViewAll_many": "Переглянути всі {{count}} історій",
+    "sectionViewAll_other": "Переглянути всі {{count}} історії"
   },
   "feedStatus": {
     "idle": "Оновлено",

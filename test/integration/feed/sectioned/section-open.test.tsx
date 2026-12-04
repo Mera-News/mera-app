@@ -1,7 +1,9 @@
-// The Sectioned view's section is ONE button that opens the fact's list: the preview stories
-// are plain grouped rows (no menu, no per-row press), and a stacked edge shows when more
-// stories wait behind the three. Native edges (router, reanimated, scroll plumbing) are faked.
+// The Sectioned view's section (owner): the title and the "View all N stories" pill open the fact's
+// list, each preview row opens its own article, and the rows sit in the section's one card with no
+// strokes. Native edges (router, reanimated, scroll plumbing) are faked.
 import { fireEvent, render } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
+import { currentColors } from '@/lib/theme/tokens';
 import React from 'react';
 import DashboardSectionsFeed from '@/components/custom/for-you/DashboardSectionsFeed';
 import type { FactRow } from '@/lib/stores/fact-rows-selector';
@@ -37,7 +39,10 @@ jest.mock('@/components/custom/TranslatableDynamic', () => {
 });
 
 beforeAll(initI18nEn);
-beforeEach(() => mockPush.mockClear());
+beforeEach(() => {
+  mockPush.mockClear();
+  mockOpenArticle.mockClear();
+});
 
 const group = (id: string) =>
   ({
@@ -58,44 +63,50 @@ const group = (id: string) =>
 const row = (factId: string, n: number) =>
   ({ factId, statement: `Fact ${factId}`, groups: Array.from({ length: n }, (_, i) => group(`${factId}-${i}`)) }) as unknown as FactRow;
 
+const mockOpenArticle = jest.fn();
 const renderFeed = (rows: FactRow[]) =>
   render(
     <DashboardSectionsFeed
       rows={rows}
       openedIds={new Set()}
       sortSnapshot={{ cardStates: {}, openedArticleIds: new Set() }}
-      onPressSuggestion={() => {}}
+      onPressSuggestion={mockOpenArticle}
       scrollHandler={(() => {}) as never}
       headerHeight={0}
     />,
   );
 
 describe('Sectioned view section', () => {
-  it('is one button labelled with the title and count that opens the fact list', async () => {
-    const { getAllByRole, getByTestId } = await renderFeed([row('f1', 5)]);
-    expect(getAllByRole('button')).toHaveLength(1);
+  const factList = { pathname: '/logged-in/app_container/feed/interest', params: { factId: 'f1', statement: 'Fact f1' } };
+
+  it('the View all pill, on the accent fill, opens the fact list', async () => {
+    const { getByTestId } = await renderFeed([row('f1', 5)]);
     const open = getByTestId('section-open-f1');
-    expect(open.props.accessibilityLabel).toBe('Fact f1, 5 stories');
+    expect(open.props.accessibilityLabel).toBe('Fact f1, View all 5 stories');
+    expect(StyleSheet.flatten(open.props.style)).toMatchObject({ backgroundColor: currentColors().accent });
     fireEvent.press(open);
-    expect(mockPush).toHaveBeenCalledWith({
-      pathname: '/logged-in/app_container/feed/interest',
-      params: { factId: 'f1', statement: 'Fact f1' },
-    });
+    expect(mockPush).toHaveBeenCalledWith(factList);
   });
 
-  it('draws preview rows with no menu button or per-row press', async () => {
-    // The rows are hidden from VoiceOver on purpose, so query past that.
-    const all = { includeHiddenElements: true };
-    const { queryByTestId, queryAllByTestId } = await renderFeed([row('f1', 5)]);
-    expect(queryAllByTestId('section-preview-row', all)).toHaveLength(3);
-    expect(queryByTestId('compact-card-more', all)).toBeNull();
-    expect(queryByTestId('card-f1-0', all)).toBeNull();
+  it('the title opens the fact list too', async () => {
+    const { getByTestId } = await renderFeed([row('f1', 5)]);
+    fireEvent.press(getByTestId('section-title-f1'));
+    expect(mockPush).toHaveBeenCalledWith(factList);
   });
 
-  it('draws the stacked edge only when more stories wait than the preview shows', async () => {
-    const many = await renderFeed([row('f1', 4)]);
-    expect(many.getByTestId('section-stack-edge', { includeHiddenElements: true })).toBeTruthy();
-    const few = await renderFeed([row('f2', 3)]);
-    expect(few.queryByTestId('section-stack-edge', { includeHiddenElements: true })).toBeNull();
+  it('a preview row opens its own article, not the fact list', async () => {
+    const { getAllByTestId, queryByTestId } = await renderFeed([row('f1', 5)]);
+    const rows = getAllByTestId('section-preview-row');
+    expect(rows).toHaveLength(3);
+    fireEvent.press(rows[1]);
+    expect(mockOpenArticle).toHaveBeenCalledWith(expect.objectContaining({ _id: 'f1-1' }));
+    expect(mockPush).not.toHaveBeenCalled();
+    expect(queryByTestId('compact-card-more')).toBeNull();
+  });
+
+  it('one story reads View 1 story, and no stacked edge is drawn', async () => {
+    const { getByTestId, queryByTestId } = await renderFeed([row('f1', 1)]);
+    expect(getByTestId('section-open-f1').props.accessibilityLabel).toBe('Fact f1, View 1 story');
+    expect(queryByTestId('section-stack-edge', { includeHiddenElements: true })).toBeNull();
   });
 });

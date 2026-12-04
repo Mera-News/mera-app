@@ -1097,14 +1097,14 @@
   "forYou": {
     "headlineSectionGlobal": "ข่าวสารจากทั่วโลก",
     "headlineSectionCountry": "ข่าวสารจาก{{country}}",
-    "sectionStories_one": "{{count}} เรื่อง",
-    "sectionStories_other": "{{count}} เรื่อง",
     "nextSection": "ถัดไป: {{title}}",
     "sectionPrefix": "ข่าวเกี่ยวกับ:",
     "emptySection": {
       "awaiting": "กำลังหาข่าวเรื่องนี้ ข่าวจะแสดงหลังการรีเฟรชครั้งถัดไป",
       "none": "ยังไม่มีข่าวที่ตรงกับเรื่องนี้มากพอจะแสดง"
-    }
+    },
+    "sectionViewAll_one": "ดู {{count}} เรื่อง",
+    "sectionViewAll_other": "ดูทั้งหมด {{count}} เรื่อง"
   },
   "feedStatus": {
     "idle": "อัปเดตล่าสุด",

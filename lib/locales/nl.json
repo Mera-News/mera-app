@@ -1115,14 +1115,14 @@
   "forYou": {
     "headlineSectionGlobal": "Nieuws uit de wereld",
     "headlineSectionCountry": "Nieuws uit {{country}}",
-    "sectionStories_one": "{{count}} verhaal",
-    "sectionStories_other": "{{count}} verhalen",
     "nextSection": "Volgende: {{title}}",
     "sectionPrefix": "Nieuws over:",
     "emptySection": {
       "awaiting": "Mera zoekt verhalen hierover. Ze verschijnen na de volgende verversing.",
       "none": "Nog geen verhaal past hier goed genoeg bij om te tonen."
-    }
+    },
+    "sectionViewAll_one": "Bekijk {{count}} verhaal",
+    "sectionViewAll_other": "Bekijk alle {{count}} verhalen"
   },
   "feedStatus": {
     "idle": "Actueel",

@@ -1120,14 +1120,14 @@
   "forYou": {
     "headlineSectionGlobal": "Notícias do mundo",
     "headlineSectionCountry": "Notícias de {{country}}",
-    "sectionStories_one": "{{count}} história",
-    "sectionStories_other": "{{count}} histórias",
     "nextSection": "Próximo: {{title}}",
     "sectionPrefix": "Notícias sobre:",
     "emptySection": {
       "awaiting": "Procurando notícias sobre isso. Elas aparecem depois da próxima atualização.",
       "none": "Ainda nenhuma notícia combina o bastante com isso para aparecer."
-    }
+    },
+    "sectionViewAll_one": "Ver {{count}} história",
+    "sectionViewAll_other": "Ver todas as {{count}} histórias"
   },
   "feedStatus": {
     "idle": "Atualizado",

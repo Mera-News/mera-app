@@ -1098,14 +1098,14 @@
   "forYou": {
     "headlineSectionGlobal": "Tin tức từ khắp thế giới",
     "headlineSectionCountry": "Tin tức từ {{country}}",
-    "sectionStories_one": "{{count}} câu chuyện",
-    "sectionStories_other": "{{count}} câu chuyện",
     "nextSection": "Tiếp theo: {{title}}",
     "sectionPrefix": "Tin tức về:",
     "emptySection": {
       "awaiting": "Đang tìm tin về chủ đề này. Tin sẽ xuất hiện sau lần làm mới tiếp theo.",
       "none": "Chưa có tin nào đủ khớp với chủ đề này để hiển thị."
-    }
+    },
+    "sectionViewAll_one": "Xem {{count}} câu chuyện",
+    "sectionViewAll_other": "Xem tất cả {{count}} câu chuyện"
   },
   "feedStatus": {
     "idle": "Đã cập nhật",

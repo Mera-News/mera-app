@@ -1115,14 +1115,14 @@
   "forYou": {
     "headlineSectionGlobal": "Dünya haberleri",
     "headlineSectionCountry": "{{country}} haberleri",
-    "sectionStories_one": "{{count}} haber",
-    "sectionStories_other": "{{count}} haber",
     "nextSection": "Sonraki: {{title}}",
     "sectionPrefix": "Haberler:",
     "emptySection": {
       "awaiting": "Bununla ilgili haberler aranıyor. Bir sonraki yenilemeden sonra görünecekler.",
       "none": "Henüz buraya yeterince uyan bir haber yok."
-    }
+    },
+    "sectionViewAll_one": "{{count}} haberi gör",
+    "sectionViewAll_other": "Tüm {{count}} haberi gör"
   },
   "feedStatus": {
     "idle": "Güncel",

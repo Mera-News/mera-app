@@ -1096,14 +1096,14 @@
   "forYou": {
     "headlineSectionGlobal": "世界のニュース",
     "headlineSectionCountry": "{{country}}のニュース",
-    "sectionStories_one": "{{count}}件のストーリー",
-    "sectionStories_other": "{{count}}件のストーリー",
     "nextSection": "次へ：{{title}}",
     "sectionPrefix": "関連ニュース：",
     "emptySection": {
       "awaiting": "この話題の記事を探しています。次の更新後に表示されます。",
       "none": "表示できるほど近い記事はまだありません。"
-    }
+    },
+    "sectionViewAll_one": "{{count}}件のストーリーを表示",
+    "sectionViewAll_other": "すべて{{count}}件のストーリーを表示"
   },
   "feedStatus": {
     "idle": "最新の状態です",

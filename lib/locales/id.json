@@ -1096,14 +1096,14 @@
   "forYou": {
     "headlineSectionGlobal": "Berita dari seluruh dunia",
     "headlineSectionCountry": "Berita dari {{country}}",
-    "sectionStories_one": "{{count}} cerita",
-    "sectionStories_other": "{{count}} cerita",
     "nextSection": "Berikutnya: {{title}}",
     "sectionPrefix": "Berita tentang:",
     "emptySection": {
       "awaiting": "Mencari berita tentang ini. Berita akan muncul setelah penyegaran berikutnya.",
       "none": "Belum ada berita yang cukup cocok untuk ditampilkan di sini."
-    }
+    },
+    "sectionViewAll_one": "Lihat {{count}} cerita",
+    "sectionViewAll_other": "Lihat semua {{count}} cerita"
   },
   "feedStatus": {
     "idle": "Terkini",

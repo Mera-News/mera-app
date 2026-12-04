@@ -58,49 +58,43 @@ interface SectionItem {
   title: string;
 }
 
-const HIDDEN = {
-  accessible: false,
-  accessibilityElementsHidden: true,
-  importantForAccessibility: 'no-hide-descendants',
-} as const;
-
-/** A preview row: the compact card's content with no plate, menu or press. The
- *  section button speaks for the block, so VoiceOver skips the rows. */
-function PreviewRow({ suggestion }: { readonly suggestion: ForYouSuggestion }) {
+/** A preview row: the compact card's content with no plate or menu. A tap opens that story's article (owner). */
+function PreviewRow({ suggestion, onPress }: { readonly suggestion: ForYouSuggestion; readonly onPress: () => void }) {
   const status = suggestion.status;
   const relevanceReady = !!status && status !== ArticleSuggestionStatus.Unscored;
   return (
-    <View testID="section-preview-row" pointerEvents="none" {...HIDDEN}>
-      <ArticleCompactCardBase
-        grouped
-        imageUrl={suggestion.image_url}
-        titleEnglish={suggestion.title_en}
-        titleOriginal={suggestion.title_original ?? undefined}
-        sourceLanguage={suggestion.language_code ?? undefined}
-        pubDate={suggestion.firstPubDate ?? suggestion.createdAt}
-        languageCode={suggestion.language_code}
-        countryCode={suggestion.country_code}
-        publicationName={suggestion.publication_name}
-        recyclingKey={suggestion._id}
-        priorityAccessory={relevanceReady ? <RelevanceChip relevance={suggestion.relevance ?? 0} /> : undefined}
-      />
-    </View>
+    <ArticleCompactCardBase
+      grouped
+      testID="section-preview-row"
+      onPress={onPress}
+      imageUrl={suggestion.image_url}
+      titleEnglish={suggestion.title_en}
+      titleOriginal={suggestion.title_original ?? undefined}
+      sourceLanguage={suggestion.language_code ?? undefined}
+      pubDate={suggestion.firstPubDate ?? suggestion.createdAt}
+      languageCode={suggestion.language_code}
+      countryCode={suggestion.country_code}
+      publicationName={suggestion.publication_name}
+      recyclingKey={suggestion._id}
+      priorityAccessory={relevanceReady ? <RelevanceChip relevance={suggestion.relevance ?? 0} /> : undefined}
+    />
   );
 }
 
 /**
- * One section as ONE button (design B): the fact title, a grouped list of the
- * preview stories, a stacked edge when more stories wait, and a count pill.
- * A fact statement is user data, so it is translated at run time; a headline
- * section's title is app copy (i18n), shown as is. The label is the title as
- * SHOWN plus the count.
+ * One section (owner): the fact title, the top stories as rows of one card (no inner strokes), and a
+ * "View all N stories" pill on the accent fill. A row opens its article; the title and the pill open the
+ * fact page. A fact statement is user data, so it is translated at run time; a headline section's title
+ * is app copy (i18n), shown as is.
  */
 function SectionBlock({
   item,
   onOpen,
+  onPressSuggestion,
 }: {
   readonly item: SectionItem;
   readonly onOpen: (row: FactRow, title: string) => void;
+  readonly onPressSuggestion: (s: ForYouSuggestion) => void;
 }) {
   const { row, preview, total, title } = item;
   const content = sectionTitleIsContent(row);
@@ -109,21 +103,22 @@ function SectionBlock({
   const [shown, setShown] = useState(title);
   const [titleFailed, setTitleFailed] = useState(false);
   // Press feedback from state, never a scale or a function style.
-  const [held, setHeld] = useState(false);
-  const count = t('forYou.sectionStories', { count: total });
-  const fill = c.surface;
+  const [held, setHeld] = useState<'title' | 'pill' | null>(null);
+  const viewAll = t('forYou.sectionViewAll', { count: total });
+  const spokenTitle = `${content ? shown : title}${content && titleFailed ? `, ${t('feed.translationFailed')}` : ''}`;
+  const open = () => onOpen(row, title);
   return (
-    <TapPressable
-      onPress={() => onOpen(row, title)}
-      onPressIn={() => setHeld(true)}
-      onPressOut={() => setHeld(false)}
-      accessibilityRole="button"
-      accessibilityLabel={`${content ? shown : title}, ${count}${content && titleFailed ? `, ${t('feed.translationFailed')}` : ''}`}
-      testID={`section-open-${row.factId}`}
-      style={{ opacity: held ? 0.7 : 1 }}
-    >
-      <View pointerEvents="none">
-        <View style={styles.band}>
+    <View>
+      <TapPressable
+        onPress={open}
+        onPressIn={() => setHeld('title')}
+        onPressOut={() => setHeld(null)}
+        accessibilityRole="button"
+        accessibilityLabel={spokenTitle}
+        testID={`section-title-${row.factId}`}
+        style={{ opacity: held === 'title' ? 0.7 : 1 }}
+      >
+        <View style={styles.band} pointerEvents="none">
           {content ? (
             <TranslatableDynamic
               text={title}
@@ -142,41 +137,37 @@ function SectionBlock({
             </Text>
           )}
         </View>
-        <View style={[styles.group, { backgroundColor: fill, borderColor: c.line }]}>
-          {preview.map((group, i) => (
-            <View key={group.data._id}>
-              {i > 0 ? <View style={[styles.divider, { backgroundColor: c.line }]} /> : null}
-              <PreviewRow suggestion={group.data} />
-            </View>
-          ))}
-        </View>
-        {total > preview.length ? (
-          <View testID="section-stack-edge" {...HIDDEN}>
-            <View style={[styles.edge, styles.edge1, { backgroundColor: fill, borderColor: c.line, opacity: 0.7 }]} />
-            <View style={[styles.edge, styles.edge2, { backgroundColor: fill, borderColor: c.line, opacity: 0.5 }]} />
-          </View>
-        ) : null}
-        <View style={styles.pillRow}>
-          <View style={[styles.pill, { backgroundColor: `${c.accent}29`, borderColor: `${c.accent}73` }]} {...HIDDEN}>
-            <Text style={{ color: c.accentText, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>{count}</Text>
-            <MaterialIcons name="chevron-right" size={18} color={c.accentText} />
-          </View>
-        </View>
+      </TapPressable>
+      {preview.map((group) => (
+        <PreviewRow key={group.data._id} suggestion={group.data} onPress={() => onPressSuggestion(group.data)} />
+      ))}
+      <View style={styles.pillRow}>
+        <TapPressable
+          onPress={open}
+          onPressIn={() => setHeld('pill')}
+          onPressOut={() => setHeld(null)}
+          accessibilityRole="button"
+          accessibilityLabel={`${spokenTitle}, ${viewAll}`}
+          testID={`section-open-${row.factId}`}
+          style={[styles.pill, { backgroundColor: c.accent, opacity: held === 'pill' ? 0.7 : 1 }]}
+        >
+          <Text style={{ color: c.onAccent, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>{viewAll}</Text>
+          <MaterialIcons name="chevron-right" size={18} color={c.onAccent} />
+        </TapPressable>
       </View>
-    </TapPressable>
+    </View>
   );
 }
 
 interface DashboardSectionsFeedProps {
   rows: FactRow[];
-  /** Unused since the section became one button (no read dimming). Kept so
-   *  InterestsPage, outside this change's files, still type-checks. */
+  /** Unused (no read dimming in the preview). Kept so InterestsPage still type-checks. */
   openedIds: Set<string>;
   /** THROTTLED viewed-state snapshot that decides section ORDER. Frozen between
    *  re-sorts so sections never reshuffle under the reader — see
    *  lib/feed-ordering/dashboard-resort and InterestsPage. */
   sortSnapshot: { cardStates: Record<string, unknown>; openedArticleIds: Set<string> };
-  /** Unused: preview stories are no longer tappable (see `openedIds`). */
+  /** A preview row's tap: opens that story's article. */
   onPressSuggestion: (s: ForYouSuggestion) => void;
   /** The collapsible-header scroll handler (worklet). */
   scrollHandler: ReturnType<typeof useAnimatedScrollHandler>;
@@ -222,6 +213,7 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
   onRefresh,
   rankingCtx = null,
   active = true,
+  onPressSuggestion,
 }) => {
   // Inside a tab on iOS the inset already includes the tab bar; measured on
   // device, adding TAB_BAR_HEIGHT left ~2x the bar of dead space at the end.
@@ -319,10 +311,10 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
     ({ item }: { item: SectionItem }) => (
       // ONE surface panel per section; sections stack PAGE_TITLE_GAP apart.
       <SectionPanel factId={item.row.factId} style={{ marginBottom: PAGE_TITLE_GAP }}>
-        <SectionBlock item={item} onOpen={openFactFeed} />
+        <SectionBlock item={item} onOpen={openFactFeed} onPressSuggestion={onPressSuggestion} />
       </SectionPanel>
     ),
-    [openFactFeed],
+    [openFactFeed, onPressSuggestion],
   );
 
   return (
@@ -409,18 +401,12 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
 
 const styles = StyleSheet.create({
   band: { paddingHorizontal: 12, paddingVertical: 10 },
-  group: { marginHorizontal: 8, borderRadius: 14, overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth },
-  divider: { height: StyleSheet.hairlineWidth, marginStart: 12 },
-  edge: { borderTopWidth: 0, borderBottomLeftRadius: 12, borderBottomRightRadius: 12, borderWidth: StyleSheet.hairlineWidth },
-  edge1: { height: 8, marginHorizontal: 18 },
-  edge2: { height: 7, marginHorizontal: 28, borderBottomLeftRadius: 10, borderBottomRightRadius: 10 },
   pillRow: { minHeight: 44, alignItems: 'flex-end', justifyContent: 'center', paddingEnd: 8, paddingBottom: 6 },
   pill: {
     height: 28,
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: 14,
-    borderWidth: 1,
     paddingStart: 12,
     paddingEnd: 8,
   },

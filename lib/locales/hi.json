@@ -1115,14 +1115,14 @@
   "forYou": {
     "headlineSectionGlobal": "विश्व की सुर्खियाँ",
     "headlineSectionCountry": "{{country}} की सुर्खियाँ",
-    "sectionStories_one": "{{count}} स्टोरी",
-    "sectionStories_other": "{{count}} स्टोरीज़",
     "nextSection": "अगला: {{title}}",
     "sectionPrefix": "इस बारे में समाचार:",
     "emptySection": {
       "awaiting": "इस बारे में ख़बरें खोजी जा रही हैं। वे अगले रीफ़्रेश के बाद दिखेंगी।",
       "none": "अभी तक कोई ख़बर इससे इतनी मेल नहीं खाती कि यहाँ दिखे।"
-    }
+    },
+    "sectionViewAll_one": "{{count}} स्टोरी देखें",
+    "sectionViewAll_other": "सभी {{count}} स्टोरीज़ देखें"
   },
   "feedStatus": {
     "idle": "अप टू डेट",

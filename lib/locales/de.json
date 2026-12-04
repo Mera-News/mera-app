@@ -1115,14 +1115,14 @@
   "forYou": {
     "headlineSectionGlobal": "Schlagzeilen aus der Welt",
     "headlineSectionCountry": "Schlagzeilen aus {{country}}",
-    "sectionStories_one": "{{count}} Geschichte",
-    "sectionStories_other": "{{count}} Geschichten",
     "nextSection": "Weiter: {{title}}",
     "sectionPrefix": "Nachrichten zu:",
     "emptySection": {
       "awaiting": "Mera sucht Artikel zu diesem Thema. Sie erscheinen nach der nächsten Aktualisierung.",
       "none": "Noch passt keine Meldung eng genug, um hier zu erscheinen."
-    }
+    },
+    "sectionViewAll_one": "{{count}} Geschichte anzeigen",
+    "sectionViewAll_other": "Alle {{count}} Geschichten anzeigen"
   },
   "feedStatus": {
     "idle": "Aktuell",

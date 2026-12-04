@@ -1096,14 +1096,14 @@
   "forYou": {
     "headlineSectionGlobal": "全球新聞",
     "headlineSectionCountry": "{{country}}新聞",
-    "sectionStories_one": "{{count}} 則報導",
-    "sectionStories_other": "{{count}} 則報導",
     "nextSection": "下一個：{{title}}",
     "sectionPrefix": "關於：",
     "emptySection": {
       "awaiting": "正在尋找相關新聞，下次重新整理後會顯示。",
       "none": "暫時還沒有與此足夠貼近、可以顯示的新聞。"
-    }
+    },
+    "sectionViewAll_one": "查看 {{count}} 則報導",
+    "sectionViewAll_other": "查看全部 {{count}} 則報導"
   },
   "feedStatus": {
     "idle": "已是最新",
