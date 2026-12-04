@@ -102,6 +102,8 @@ it("shows Mera's mark in the card's place while Mera writes it, then the card", 
     await typeAndClose('fiets naar werk');
     expect(await screen.findByTestId('onboarding-fact-writing')).toBeTruthy();
     expect(screen.queryByTestId('fact-choice-add-0')).toBeNull();
+    // The call goes out after the typing pause; answering before it would resolve nothing.
+    await waitFor(() => expect(mockClean).toHaveBeenCalled());
     await act(async () => answer([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]));
     await card();
     expect(screen.queryByTestId('onboarding-fact-writing')).toBeNull();
