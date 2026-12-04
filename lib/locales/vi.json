@@ -323,7 +323,8 @@
     "relatedLoadFailed": "Không tải được các bài liên quan.",
     "youCameFromHere": "Bạn đến từ đây",
     "readOnGoogleTranslate": "Đọc trên Google Dịch",
-    "readOnGoogleTranslateA11y": "Đọc trên Google Dịch, mở ngoài Mera"
+    "readOnGoogleTranslateA11y": "Đọc trên Google Dịch, mở ngoài Mera",
+    "translationWarning": "Một số phần của trang web này có thể không được dịch."
   },
   "sources": {
     "publishers": "Nhà xuất bản",

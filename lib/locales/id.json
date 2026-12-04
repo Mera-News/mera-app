@@ -322,7 +322,8 @@
     "relatedLoadFailed": "Tidak dapat memuat artikel terkait.",
     "youCameFromHere": "Anda datang dari sini",
     "readOnGoogleTranslate": "Baca di Google Translate",
-    "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera"
+    "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera",
+    "translationWarning": "Sebagian situs ini mungkin tetap tidak diterjemahkan."
   },
   "sources": {
     "publishers": "Penerbit",

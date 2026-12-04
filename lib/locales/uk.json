@@ -389,7 +389,8 @@
     "relatedLoadFailed": "Не вдалося завантажити схожі статті.",
     "youCameFromHere": "Ви прийшли звідси",
     "readOnGoogleTranslate": "Читати в Google Translate",
-    "readOnGoogleTranslateA11y": "Читати в Google Translate, відкривається поза Мерою"
+    "readOnGoogleTranslateA11y": "Читати в Google Translate, відкривається поза Мерою",
+    "translationWarning": "Частина цього сайту може залишитися без перекладу."
   },
   "sources": {
     "publishers": "Видавці",

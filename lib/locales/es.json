@@ -339,7 +339,8 @@
     "relatedLoadFailed": "No se pudieron cargar los artículos relacionados.",
     "youCameFromHere": "Llegaste desde aquí",
     "readOnGoogleTranslate": "Leer en Google Translate",
-    "readOnGoogleTranslateA11y": "Leer en Google Translate, se abre fuera de Mera"
+    "readOnGoogleTranslateA11y": "Leer en Google Translate, se abre fuera de Mera",
+    "translationWarning": "Puede que partes de este sitio no se traduzcan."
   },
   "sources": {
     "publishers": "Publicaciones",

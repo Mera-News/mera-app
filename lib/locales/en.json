@@ -375,7 +375,8 @@
     "relatedLoadFailed": "Couldn't load related articles.",
     "youCameFromHere": "You came from here",
     "readOnGoogleTranslate": "Read on Google Translate",
-    "readOnGoogleTranslateA11y": "Read on Google Translate, opens outside Mera"
+    "readOnGoogleTranslateA11y": "Read on Google Translate, opens outside Mera",
+    "translationWarning": "Parts of this site may stay untranslated."
   },
   "factCheck": {
     "actionA11y": "Look for published fact checks on this story",

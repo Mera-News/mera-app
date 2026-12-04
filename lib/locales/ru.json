@@ -389,7 +389,8 @@
     "relatedLoadFailed": "Не удалось загрузить похожие статьи.",
     "youCameFromHere": "Вы пришли отсюда",
     "readOnGoogleTranslate": "Читать в Google Translate",
-    "readOnGoogleTranslateA11y": "Читать в Google Translate, открывается вне Меры"
+    "readOnGoogleTranslateA11y": "Читать в Google Translate, открывается вне Меры",
+    "translationWarning": "Часть этого сайта может остаться без перевода."
   },
   "sources": {
     "publishers": "Издатели",

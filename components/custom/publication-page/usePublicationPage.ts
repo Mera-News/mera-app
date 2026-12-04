@@ -21,6 +21,7 @@ import {
     usePublicationHistory,
     usePublicationPref,
     usePublicationProfile,
+    usePublicationReadingCriteria,
     type PublicationProfileKey,
 } from './publication-data';
 import { visitedToNewsArticle } from './visited-article';
@@ -48,6 +49,8 @@ export function usePublicationPage({
         return null;
     }, [publisherId, rawName, countryCode]);
     const { state, profile, retry, scoreLatched } = usePublicationProfile(key);
+    // The reading check's five scores (the article page uses translation). Session-cached per publication.
+    const readingCriteria = usePublicationReadingCriteria(key).answer?.criteria ?? null;
 
     const newsPublisherId = publisherId || profile?.newsPublisherId || null;
 
@@ -220,6 +223,7 @@ export function usePublicationPage({
         retry,
         profile,
         scoreLatched,
+        readingCriteria,
         newsPublisherId,
         pref,
         newsAvailable,

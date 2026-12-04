@@ -322,7 +322,8 @@
     "relatedLoadFailed": "관련 기사를 불러오지 못했어요.",
     "youCameFromHere": "여기서 오셨습니다",
     "readOnGoogleTranslate": "구글 번역으로 읽기",
-    "readOnGoogleTranslateA11y": "구글 번역으로 읽기, 메라 외부에서 열림"
+    "readOnGoogleTranslateA11y": "구글 번역으로 읽기, 메라 외부에서 열림",
+    "translationWarning": "이 사이트의 일부는 번역되지 않을 수 있어요."
   },
   "sources": {
     "publishers": "발행사",

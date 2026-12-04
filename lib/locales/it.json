@@ -339,7 +339,8 @@
     "relatedLoadFailed": "Impossibile caricare gli articoli correlati.",
     "youCameFromHere": "Sei arrivato da qui",
     "readOnGoogleTranslate": "Leggi su Google Translate",
-    "readOnGoogleTranslateA11y": "Leggi su Google Translate, si apre fuori da Mera"
+    "readOnGoogleTranslateA11y": "Leggi su Google Translate, si apre fuori da Mera",
+    "translationWarning": "Alcune parti di questo sito potrebbero restare non tradotte."
   },
   "sources": {
     "publishers": "Editori",

@@ -322,7 +322,8 @@
     "relatedLoadFailed": "โหลดบทความที่เกี่ยวข้องไม่ได้",
     "youCameFromHere": "คุณมาจากตรงนี้",
     "readOnGoogleTranslate": "อ่านบน Google Translate",
-    "readOnGoogleTranslateA11y": "อ่านบน Google Translate เปิดนอก เมร่า"
+    "readOnGoogleTranslateA11y": "อ่านบน Google Translate เปิดนอก เมร่า",
+    "translationWarning": "บางส่วนของเว็บไซต์นี้อาจไม่ได้รับการแปล"
   },
   "sources": {
     "publishers": "สำนักพิมพ์",

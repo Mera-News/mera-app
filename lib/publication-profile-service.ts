@@ -281,6 +281,9 @@ let scoreUnsupportedThisSession = false;
 export function __resetPublicationProfileSession(): void {
   unsupportedThisSession = false;
   scoreUnsupportedThisSession = false;
+  criteriaLatched = false;
+  criteriaAnswers.clear();
+  criteriaSettled.clear();
 }
 
 function isUnsupported(err: unknown): boolean {
@@ -375,3 +378,197 @@ function makeUsePublicationProfile(ports: PublicationProfilePorts) {
  * `{ rawName, countryCode }` exactly as the feed row carries them.
  */
 export const usePublicationProfile = makeUsePublicationProfile(defaultPublicationProfilePorts);
+
+// ---------------------------------------------------------------------------
+// Reading criteria: the reading check's score per criterion, read by the
+// article page (a translation warning) and the publication page. A SEPARATE
+// document, so the profile's fallback chain above never changes for it. Only
+// Mera's own server has the field: an older server or a pod on the public data
+// server answers GRAPHQL_VALIDATION_FAILED, and a pod refuses an operation it
+// does not list with NOT_ALLOWED. Either latches the document off for the
+// session. Answers are kept in memory per publication for the session, so
+// reopening articles costs nothing; a failed request is not kept.
+// ---------------------------------------------------------------------------
+
+/** A score 0..100 per criterion, null when the check did not rate it. */
+export interface PublicationReadingCriteria {
+  popups: number | null;
+  ads: number | null;
+  paywall: number | null;
+  structure: number | null;
+  translation: number | null;
+}
+
+export interface PublicationReadingCriteriaAnswer {
+  newsPublisherId: string;
+  /** Null when the publication has no rated check. */
+  criteria: PublicationReadingCriteria | null;
+}
+
+// shortcut: the call form keeps this out of check:schema, because the installed client neither lists
+// PublicationReadingCriteria nor can mark a host news operation as private (readingCriteria is in schema.gql,
+// not news-schema.gql); switch to the tag form once the client pin carries both.
+const PUBLICATION_READING_CRITERIA = gql(`
+  query PublicationReadingCriteria(
+    $newsPublisherId: ID
+    $name: String
+    $countryCode: String
+    $language: String
+  ) {
+    publicationProfile(
+      newsPublisherId: $newsPublisherId
+      name: $name
+      countryCode: $countryCode
+      language: $language
+    ) {
+      newsPublisherId
+      readingCriteria {
+        popups
+        ads
+        paywall
+        structure
+        translation
+      }
+    }
+  }
+`);
+
+/** Session latch: this server or pod does not answer the document. */
+let criteriaLatched = false;
+/** Session cache per publication key, the request itself, so concurrent asks share it. */
+const criteriaAnswers = new Map<string, Promise<PublicationReadingCriteriaAnswer | null>>();
+/** The same answers once settled, so a publication already answered renders on its first frame. */
+const criteriaSettled = new Map<string, PublicationReadingCriteriaAnswer | null>();
+
+/** One key per publication; null for a key the server cannot resolve (a name without a country). */
+function criteriaKeyOf(key: PublicationProfileKey | null | undefined): string | null {
+  const [publisherId, rawName, countryCode] = keyParts(key);
+  if (publisherId) return `id:${publisherId}`;
+  return rawName && countryCode ? `name:${countryCode}:${rawName}` : null;
+}
+
+function toReadingCriteriaAnswer(raw: unknown): PublicationReadingCriteriaAnswer | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Record<string, unknown>;
+  const id = str(r.newsPublisherId);
+  if (!id) return null;
+  const c = r.readingCriteria;
+  if (!c || typeof c !== 'object') return { newsPublisherId: id, criteria: null };
+  const v = c as Record<string, unknown>;
+  return {
+    newsPublisherId: id,
+    criteria: {
+      popups: scoreOf(v.popups),
+      ads: scoreOf(v.ads),
+      paywall: scoreOf(v.paywall),
+      structure: scoreOf(v.structure),
+      translation: scoreOf(v.translation),
+    },
+  };
+}
+
+/**
+ * The reading criteria for one publication, or null (not found, latched,
+ * failed, or a name without a country). Never rejects. Exported for tests.
+ */
+export function fetchPublicationReadingCriteria(
+  key: PublicationProfileKey | null | undefined,
+): Promise<PublicationReadingCriteriaAnswer | null> {
+  const cacheKey = criteriaKeyOf(key);
+  if (!cacheKey || !key || criteriaLatched) return Promise.resolve(null);
+  const known = criteriaAnswers.get(cacheKey);
+  if (known) return known;
+  // Required here, not at the top: Apollo pulls in the database and endpoint config.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const client = (require('@/lib/apollo-client') as typeof import('@/lib/apollo-client')).default;
+  // The criteria do not depend on the language, so none is sent and the cache ignores it.
+  const variables: QueryPublicationProfileArgs =
+    'publisherId' in key ? { newsPublisherId: key.publisherId } : { name: key.rawName, countryCode: key.countryCode };
+  const answer = client
+    .query<{ publicationProfile: unknown }>({
+      query: PUBLICATION_READING_CRITERIA,
+      variables,
+      fetchPolicy: 'no-cache',
+      // Both codes mean "not here" and are handled below: a breadcrumb, never a Sentry event.
+      context: { noSyncStatus: true, expectedErrorCodes: ['GRAPHQL_VALIDATION_FAILED', 'NOT_ALLOWED'] },
+    })
+    .then(({ data }) => {
+      const value = toReadingCriteriaAnswer(data?.publicationProfile);
+      criteriaSettled.set(cacheKey, value);
+      return value;
+    })
+    .catch((err: unknown) => {
+      criteriaAnswers.delete(cacheKey); // a later open asks again
+      const codes = graphQLErrorCodes(err);
+      if (codes.includes('GRAPHQL_VALIDATION_FAILED') || codes.includes('NOT_ALLOWED')) {
+        criteriaLatched = true;
+        logger.info('[publication-profile] server has no readingCriteria; not asking this session');
+      }
+      return null;
+    });
+  criteriaAnswers.set(cacheKey, answer);
+  return answer;
+}
+
+export interface PublicationReadingCriteriaPorts {
+  fetch(key: PublicationProfileKey): Promise<PublicationReadingCriteriaAnswer | null>;
+  /** True only when the device link is known to be down. */
+  isOffline(): boolean;
+  /** Calls back when the link comes back; returns the unsubscribe. */
+  onReconnect(listener: () => void): () => void;
+}
+
+export interface PublicationReadingCriteriaResult {
+  answer: PublicationReadingCriteriaAnswer | null;
+  /** The key resolves and the session was not latched when this mount first saw it: an answer is known
+   *  or may still come. It stays true for the mount whose own request trips the latch. */
+  mayAnswer: boolean;
+}
+
+/** The hook factory, so tests can pass their own ports. The app uses {@link usePublicationReadingCriteria}. */
+function makeUsePublicationReadingCriteria(ports: PublicationReadingCriteriaPorts) {
+  return function usePublicationReadingCriteriaWith(
+    key: PublicationProfileKey | null | undefined,
+  ): PublicationReadingCriteriaResult {
+    const [publisherId, rawName, countryCode] = keyParts(key);
+    const cacheKey = criteriaKeyOf(key);
+    const [answer, setAnswer] = useState<{ key: string; value: PublicationReadingCriteriaAnswer | null } | null>(null);
+    const [attempt, setAttempt] = useState(0);
+    // The latch as it stood when this key was first seen: a reserve drawn before this request tripped it
+    // stays for the mount, so nothing below moves. Only a key first seen after the latch may not answer.
+    const [seen, setSeen] = useState({ key: cacheKey, latched: criteriaLatched });
+    if (seen.key !== cacheKey) setSeen({ key: cacheKey, latched: criteriaLatched });
+    const latched = seen.key === cacheKey ? seen.latched : criteriaLatched;
+
+    useEffect(() => {
+      if (!cacheKey) return;
+      // Offline: ask again when the link comes back.
+      if (ports.isOffline()) return ports.onReconnect(() => setAttempt((a) => a + 1));
+      let live = true;
+      ports
+        .fetch(publisherId ? { publisherId } : { rawName, countryCode })
+        .then((value) => {
+          if (live) setAnswer({ key: cacheKey, value });
+        })
+        .catch(() => undefined);
+      return () => {
+        live = false;
+      };
+    }, [cacheKey, publisherId, rawName, countryCode, attempt]);
+
+    // An answer for an earlier key is never shown for this one; a settled one shows before the effect runs.
+    const value = answer && answer.key === cacheKey ? answer.value : cacheKey ? (criteriaSettled.get(cacheKey) ?? null) : null;
+    return { answer: value, mayAnswer: cacheKey != null && !latched };
+  };
+}
+
+/**
+ * The reading check's criteria for one publication: `answer` is null until
+ * known (and when it has none, the server lacks the field, or the device is
+ * offline). A null key asks nothing.
+ */
+export const usePublicationReadingCriteria = makeUsePublicationReadingCriteria({
+  fetch: fetchPublicationReadingCriteria,
+  isOffline: defaultPublicationProfilePorts.isOffline,
+  onReconnect: defaultPublicationProfilePorts.onReconnect,
+});

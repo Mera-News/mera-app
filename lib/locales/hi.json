@@ -337,7 +337,8 @@
     "relatedLoadFailed": "संबंधित लेख लोड नहीं हो सके।",
     "youCameFromHere": "आप यहीं से आए थे",
     "readOnGoogleTranslate": "Google Translate पर पढ़ें",
-    "readOnGoogleTranslateA11y": "Google Translate पर पढ़ें, मेरा ऐप के बाहर खुलता है"
+    "readOnGoogleTranslateA11y": "Google Translate पर पढ़ें, मेरा ऐप के बाहर खुलता है",
+    "translationWarning": "इस साइट के कुछ हिस्सों का अनुवाद शायद न हो।"
   },
   "sources": {
     "publishers": "प्रकाशक",

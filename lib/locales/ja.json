@@ -322,7 +322,8 @@
     "relatedLoadFailed": "関連記事を読み込めませんでした。",
     "youCameFromHere": "ここから来ました",
     "readOnGoogleTranslate": "Google 翻訳で読む",
-    "readOnGoogleTranslateA11y": "Google 翻訳で読む、メラの外で開きます"
+    "readOnGoogleTranslateA11y": "Google 翻訳で読む、メラの外で開きます",
+    "translationWarning": "このサイトの一部は翻訳されない場合があります。"
   },
   "sources": {
     "publishers": "出版社",

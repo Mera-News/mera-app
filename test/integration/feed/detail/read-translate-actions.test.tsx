@@ -6,7 +6,10 @@ import ReadTranslateActions from '@/components/custom/news-detail/ReadTranslateA
 import { buildGoogleTranslateUrl } from '@/lib/translation-service';
 import { initI18nEn } from '@/test/helpers';
 
-jest.mock('@/lib/stores/app-language-store', () => ({ useAppLanguage: () => 'en' }));
+jest.mock('@/lib/stores/app-language-store', () => ({
+    useAppLanguage: () => 'en',
+    useAppLanguageStore: { getState: () => ({ appLanguage: 'en' }) },
+}));
 jest.mock('@/lib/stores/publication-display-store', () => ({ useDisplayPublication: (name: string) => name }));
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ type: 'cancel' })), WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' } }));
 import * as WebBrowser from 'expo-web-browser';

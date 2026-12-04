@@ -322,7 +322,8 @@
     "relatedLoadFailed": "無法載入相關文章。",
     "youCameFromHere": "你是從這裡來的",
     "readOnGoogleTranslate": "在 Google 翻譯中閱讀",
-    "readOnGoogleTranslateA11y": "在 Google 翻譯中閱讀，會在梅拉外開啟"
+    "readOnGoogleTranslateA11y": "在 Google 翻譯中閱讀，會在梅拉外開啟",
+    "translationWarning": "此網站的部分內容可能不會被翻譯。"
   },
   "sources": {
     "publishers": "出版商",

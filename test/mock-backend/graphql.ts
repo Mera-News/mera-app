@@ -346,6 +346,25 @@ query<'publicationProfile'>('PublicationProfile', (c) => ({
 query<'publicationProfile'>('PublicationProfileLegacy', (c) => ({
     publicationProfile: publicationProfileFor(c.variables),
 }));
+// readingCriteria is not in the installed client's schema.gql yet: pushed untyped until the pin carries it.
+ops.push({
+    kind: 'query',
+    name: 'PublicationReadingCriteria',
+    resolve: (c) => ({
+        publicationProfile: {
+            __typename: 'PublicationProfile',
+            newsPublisherId: publicationProfileFor(c.variables).newsPublisherId,
+            readingCriteria: {
+                __typename: 'PublicationReadingCriteria',
+                popups: 100,
+                ads: 80,
+                paywall: 100,
+                structure: 90,
+                translation: 85,
+            },
+        },
+    }),
+});
 query<'publicationDisplayNames'>('PublicationDisplayNames', (c) => ({
     publicationDisplayNames: displayNamesFor(c.variables.names ?? []),
 }));

@@ -337,7 +337,8 @@
     "relatedLoadFailed": "Ähnliche Artikel konnten nicht geladen werden.",
     "youCameFromHere": "Von hier kamst du",
     "readOnGoogleTranslate": "Bei Google Translate lesen",
-    "readOnGoogleTranslateA11y": "Bei Google Translate lesen, öffnet sich außerhalb von Mera"
+    "readOnGoogleTranslateA11y": "Bei Google Translate lesen, öffnet sich außerhalb von Mera",
+    "translationWarning": "Teile dieser Website bleiben eventuell unübersetzt."
   },
   "sources": {
     "publishers": "Herausgeber",

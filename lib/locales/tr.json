@@ -337,7 +337,8 @@
     "relatedLoadFailed": "İlgili makaleler yüklenemedi.",
     "youCameFromHere": "Buradan geldiniz",
     "readOnGoogleTranslate": "Google Translate'de Oku",
-    "readOnGoogleTranslateA11y": "Google Translate'de Oku, Mera dışında açılır"
+    "readOnGoogleTranslateA11y": "Google Translate'de Oku, Mera dışında açılır",
+    "translationWarning": "Bu sitenin bazı bölümleri çevrilmemiş kalabilir."
   },
   "sources": {
     "publishers": "Yayıncılar",

@@ -60,6 +60,14 @@ describe('publication page scrub', () => {
     expect(out.data).toEqual({ operationName: 'PublicationProfileLegacy' });
   });
 
+  it('beforeBreadcrumb scrubs the PublicationReadingCriteria operation the same way', () => {
+    const out = config.beforeBreadcrumb({
+      category: 'graphql',
+      data: { operationName: 'PublicationReadingCriteria', variables: { name: 'Times of India', countryCode: 'IND' } },
+    });
+    expect(out.data).toEqual({ operationName: 'PublicationReadingCriteria' });
+  });
+
   it('strips the page route query string from messages and data, anywhere', () => {
     const out = scrub({
       category: 'navigation',

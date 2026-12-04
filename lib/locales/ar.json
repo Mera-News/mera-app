@@ -414,7 +414,8 @@
     "relatedLoadFailed": "تعذر تحميل المقالات ذات الصلة.",
     "youCameFromHere": "أتيت من هنا",
     "readOnGoogleTranslate": "اقرأ على Google Translate",
-    "readOnGoogleTranslateA11y": "اقرأ على Google Translate، يُفتح خارج ميرا"
+    "readOnGoogleTranslateA11y": "اقرأ على Google Translate، يُفتح خارج ميرا",
+    "translationWarning": "قد تبقى أجزاء من هذا الموقع بدون ترجمة."
   },
   "sources": {
     "publishers": "الناشرون",

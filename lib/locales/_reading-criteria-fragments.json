@@ -1,0 +1,102 @@
+{
+  "ar": {
+    "articleDetail": {
+      "translationWarning": "قد تبقى أجزاء من هذا الموقع بدون ترجمة."
+    }
+  },
+  "de": {
+    "articleDetail": {
+      "translationWarning": "Teile dieser Website bleiben eventuell unübersetzt."
+    }
+  },
+  "en": {
+    "articleDetail": {
+      "translationWarning": "Parts of this site may stay untranslated."
+    }
+  },
+  "es": {
+    "articleDetail": {
+      "translationWarning": "Puede que partes de este sitio no se traduzcan."
+    }
+  },
+  "fr": {
+    "articleDetail": {
+      "translationWarning": "Certaines parties de ce site peuvent rester non traduites."
+    }
+  },
+  "hi": {
+    "articleDetail": {
+      "translationWarning": "इस साइट के कुछ हिस्सों का अनुवाद शायद न हो।"
+    }
+  },
+  "id": {
+    "articleDetail": {
+      "translationWarning": "Sebagian situs ini mungkin tetap tidak diterjemahkan."
+    }
+  },
+  "it": {
+    "articleDetail": {
+      "translationWarning": "Alcune parti di questo sito potrebbero restare non tradotte."
+    }
+  },
+  "ja": {
+    "articleDetail": {
+      "translationWarning": "このサイトの一部は翻訳されない場合があります。"
+    }
+  },
+  "ko": {
+    "articleDetail": {
+      "translationWarning": "이 사이트의 일부는 번역되지 않을 수 있어요."
+    }
+  },
+  "nl": {
+    "articleDetail": {
+      "translationWarning": "Delen van deze site worden mogelijk niet vertaald."
+    }
+  },
+  "pl": {
+    "articleDetail": {
+      "translationWarning": "Części tej witryny mogą pozostać nieprzetłumaczone."
+    }
+  },
+  "pt-BR": {
+    "articleDetail": {
+      "translationWarning": "Partes deste site podem continuar sem tradução."
+    }
+  },
+  "ru": {
+    "articleDetail": {
+      "translationWarning": "Часть этого сайта может остаться без перевода."
+    }
+  },
+  "th": {
+    "articleDetail": {
+      "translationWarning": "บางส่วนของเว็บไซต์นี้อาจไม่ได้รับการแปล"
+    }
+  },
+  "tr": {
+    "articleDetail": {
+      "translationWarning": "Bu sitenin bazı bölümleri çevrilmemiş kalabilir."
+    }
+  },
+  "uk": {
+    "articleDetail": {
+      "translationWarning": "Частина цього сайту може залишитися без перекладу."
+    }
+  },
+  "vi": {
+    "articleDetail": {
+      "translationWarning": "Một số phần của trang web này có thể không được dịch."
+    }
+  },
+  "zh-CN": {
+    "articleDetail": {
+      "translationWarning": "此网站的部分内容可能不会被翻译。"
+    }
+  },
+  "zh-TW": {
+    "articleDetail": {
+      "translationWarning": "此網站的部分內容可能不會被翻譯。"
+    }
+  }
+}

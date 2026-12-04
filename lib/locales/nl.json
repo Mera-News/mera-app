@@ -337,7 +337,8 @@
     "relatedLoadFailed": "Gerelateerde artikelen konden niet worden geladen.",
     "youCameFromHere": "Je kwam hiervandaan",
     "readOnGoogleTranslate": "Lezen op Google Translate",
-    "readOnGoogleTranslateA11y": "Lezen op Google Translate, opent buiten Mera"
+    "readOnGoogleTranslateA11y": "Lezen op Google Translate, opent buiten Mera",
+    "translationWarning": "Delen van deze site worden mogelijk niet vertaald."
   },
   "sources": {
     "publishers": "Uitgevers",
