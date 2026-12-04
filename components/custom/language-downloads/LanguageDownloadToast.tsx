@@ -5,8 +5,8 @@
 // only hides it: the download goes on and the next change may show it again.
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { notifyAllLanguagesReady } from '@/lib/translation/notify-all-ready';
-import { getAllModels, getModel, useLanguageModels, type ModelOutcome } from '@/lib/translation/language-models';
-import { getNativeLanguageName } from '@/lib/translation-service';
+import { getAllModels, getModel, runFraction, useLanguageModels, type ModelOutcome } from '@/lib/translation/language-models';
+import { getNativeLanguageName, resolveUiLocale } from '@/lib/translation-service';
 import { close, isActive, show } from '@/lib/toast/toast-queue';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -23,38 +23,45 @@ export function shownCode(run: string[], current: string | null): string {
 
 const nameOf = (code: string) => getNativeLanguageName(code) ?? code;
 
+// A language just picked is read in itself; every other download keeps the app language.
+const useToastLng = (lng: string | null) => (lng ? (resolveUiLocale(lng) ?? undefined) : undefined);
+
 function ProgressBody({ all }: { all: boolean }) {
   const { t } = useTranslation();
+  const lng = useToastLng(useLanguageModels((s) => s.switchTo));
+  const fraction = useLanguageModels(runFraction);
   const code = useLanguageModels((s) => shownCode(s.run, s.current));
   const done = useLanguageModels((s) => s.bulkCodes.filter((c) => s.states[c] === 'onPhone').length);
   const total = useLanguageModels((s) => s.bulkCodes.length);
   return all ? (
-    <MeraToast tone="info" title={t('languageDownloads.gettingAll', { done, total })} progress={total > 0 ? done / total : 0} progressTestID="language-downloads-progress" />
+    <MeraToast tone="info" title={t('languageDownloads.gettingAll', { done, total, lng })} progress={fraction ?? (total > 0 ? done / total : 0)} progressTestID="language-downloads-progress" />
   ) : (
-    <MeraToast tone="info" title={t('languageDownloads.getting', { language: nameOf(code) })} progress progressTestID="language-downloads-progress" />
+    <MeraToast tone="info" title={t('languageDownloads.getting', { language: nameOf(code), lng })} progress={fraction ?? true} progressTestID="language-downloads-progress" />
   );
 }
 
-function EndBody({ kind, code, codes }: { kind: ModelOutcome['kind']; code: string | null; codes: string[] }) {
+function EndBody({ kind, code, codes, lng }: { kind: ModelOutcome['kind']; code: string | null; codes: string[]; lng: string | null }) {
   const { t } = useTranslation();
+  // A failed run of a picked language is stamped before the switch is undone, so only a success speaks the target.
+  const ui = useToastLng(kind === 'ready' || kind === 'allReady' ? lng : null);
   const language = nameOf(code ?? 'en');
-  if (kind === 'allReady') return <MeraToast tone="success" title={t('languageDownloads.allReady')} />;
-  if (kind === 'ready') return <MeraToast tone="success" title={t('languageDownloads.ready', { language })} />;
+  if (kind === 'allReady') return <MeraToast tone="success" title={t('languageDownloads.allReady', { lng: ui })} />;
+  if (kind === 'ready') return <MeraToast tone="success" title={t('languageDownloads.ready', { language, lng: ui })} />;
   const retry = () => (kind === 'allFailed' ? getAllModels() : codes.forEach((c) => void getModel(c, { urgent: true })));
   return (
     <MeraToast
       tone="error"
-      title={t('languageDownloads.failed', { language })}
-      actions={[{ label: t('browser.state.retry'), onPress: retry, testID: 'language-downloads-retry' }]}
+      title={t('languageDownloads.failed', { language, lng: ui })}
+      actions={[{ label: t('browser.state.retry', { lng: ui }), onPress: retry, testID: 'language-downloads-retry' }]}
     />
   );
 }
 
-const showEnd = (kind: ModelOutcome['kind'], code: string | null, codes: string[] = []) =>
+const showEnd = (kind: ModelOutcome['kind'], code: string | null, codes: string[] = [], lng: string | null = null) =>
   show({
     id: LANGUAGE_DOWNLOAD_TOAST_ID,
     duration: kind === 'ready' || kind === 'allReady' ? READY_MS : null,
-    render: () => <EndBody kind={kind} code={code} codes={codes} />,
+    render: () => <EndBody kind={kind} code={code} codes={codes} lng={lng} />,
   });
 
 export default function LanguageDownloadToast() {
@@ -93,7 +100,7 @@ export default function LanguageDownloadToast() {
       return;
     }
     if (outcome.kind === 'ready' && away) return;
-    showEnd(outcome.kind, outcome.code, outcome.codes);
+    showEnd(outcome.kind, outcome.code, outcome.codes, outcome.lng);
     showing.current = 'end';
   }, [outcome]);
 

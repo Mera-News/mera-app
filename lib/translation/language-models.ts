@@ -24,9 +24,11 @@ export interface ModelOutcome {
   code: string | null;
   /** Every model that failed, so Try again fetches them all (English too). */
   codes: string[];
+  /** The app language the toast is written in (the language just picked); null for the app's own. */
+  lng: string | null;
 }
 
-interface ModelsState {
+export interface ModelsState {
   states: Record<string, ModelState>;
   bulk: boolean;
   /** The codes of the Download all in progress (done = those on the phone); empty when none runs. */
@@ -36,9 +38,38 @@ interface ModelsState {
   /** Every model asked for in the run that is going (cleared when the queue drains). */
   run: string[];
   outcome: ModelOutcome | null;
+  /** Latest download fraction (0..1) per model code, while it downloads. */
+  progress: Record<string, number>;
+  /** The app language just picked: its download toast speaks that language, not the one being left. */
+  switchTo: string | null;
 }
 
-const initialState = (): ModelsState => ({ states: {}, bulk: false, bulkCodes: [], current: null, run: [], outcome: null });
+const initialState = (): ModelsState => ({
+  states: {},
+  bulk: false,
+  bulkCodes: [],
+  current: null,
+  run: [],
+  outcome: null,
+  progress: {},
+  switchTo: null,
+});
+
+/** How far the run (or Download all) is: models on the phone plus the share of the one downloading. Null while nothing is known. */
+export function runFraction(s: ModelsState): number | null {
+  const codes = s.bulkCodes.length > 0 ? s.bulkCodes : s.run;
+  if (codes.length === 0) return null;
+  const done = codes.filter((c) => s.states[c] === 'onPhone').length;
+  const part = s.current && codes.includes(s.current) ? s.progress[s.current] : undefined;
+  if (part === undefined && done === 0) return null;
+  return Math.min(1, (done + (part ?? 0)) / codes.length);
+}
+
+/** The switch loaders' fraction: only the models the picked language needs, so Download all's other models do not dilute it. */
+export function switchFraction(s: ModelsState, code: string): number | null {
+  const needed = requiredModels(code);
+  return runFraction({ ...s, bulkCodes: [], run: s.run.filter((c) => needed.includes(c)) });
+}
 
 export const useLanguageModels = create<ModelsState>(initialState);
 
@@ -46,7 +77,24 @@ const set = (patch: Record<string, ModelState>) => useLanguageModels.setState((s
 
 let outcomeSeq = 0;
 const emit = (kind: ModelOutcome['kind'], code: string | null, codes: string[] = []) =>
-  useLanguageModels.setState({ outcome: { seq: ++outcomeSeq, kind, code, codes } });
+  useLanguageModels.setState((s) => ({ outcome: { seq: ++outcomeSeq, kind, code, codes, lng: s.switchTo } }));
+
+let unsubscribeProgress: (() => void) | null = null;
+// Lazily, on the first download: an older binary or jest has no event, and the subscribe is then a no-op.
+const watchProgress = () => {
+  unsubscribeProgress ??=
+    native.subscribeModelProgress?.((code, fraction) => {
+      if (useLanguageModels.getState().states[code] === 'getting') useLanguageModels.setState((s) => ({ progress: { ...s.progress, [code]: fraction } }));
+    }) ?? null;
+};
+
+/** Called by the two language picks before their downloads start; a model already on the phone starts no run, so it is not noted. */
+export function noteSwitchTarget(code: string | null): void {
+  const model = code ? mlkitCodeOf(code) : null;
+  const { states } = useLanguageModels.getState();
+  const needs = model !== null && ['en', model].some((c) => states[c] !== 'onPhone');
+  useLanguageModels.setState({ switchTo: code && needs ? code : null });
+}
 // What each model of the current run came to; 'en' pivots with another language, so it only names a run it is alone in.
 const results = new Map<string, boolean>();
 const nameOf = (codes: string[]) => codes.find((c) => c !== 'en') ?? codes[0];
@@ -64,7 +112,7 @@ function finishRun(): void {
     else emit('ready', nameOf([...results.keys()]));
   }
   results.clear();
-  useLanguageModels.setState({ run: [] });
+  useLanguageModels.setState({ run: [], switchTo: null });
 }
 
 // The settings table reaches the database, so it loads at call time (the card graph stays jest-safe).
@@ -123,7 +171,13 @@ let ceilingMs = DOWNLOAD_CEILING_MS;
 let generation = 0;
 
 async function download(code: string, live: () => boolean): Promise<boolean> {
-  const mark = (state: ModelState) => live() && set({ [code]: state });
+  const mark = (state: ModelState) => {
+    if (!live()) return;
+    useLanguageModels.setState((s) => {
+      const { [code]: _gone, ...progress } = s.progress;
+      return { states: { ...s.states, [code]: state }, progress };
+    });
+  };
   try {
     // The store may not have been read yet: never fetch what the phone already holds.
     if (!(await native.downloadedModels()).includes(code)) {
@@ -182,6 +236,7 @@ export function getModel(code: string, opts: { urgent?: boolean } = {}): Promise
     }
     return open.promise;
   }
+  watchProgress();
   let settle: (ok: boolean) => void = () => {};
   const promise = new Promise<boolean>((r) => (settle = r));
   jobs.set(code, { promise, settle, running: false });
@@ -278,6 +333,8 @@ export const __resetLanguageModelsForTests = (): void => {
   ceilingMs = DOWNLOAD_CEILING_MS;
   foregroundWatch?.remove();
   foregroundWatch = null;
+  unsubscribeProgress?.();
+  unsubscribeProgress = null;
   results.clear();
   outcomeSeq = 0;
   useLanguageModels.setState(initialState());
