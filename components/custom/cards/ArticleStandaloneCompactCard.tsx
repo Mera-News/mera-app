@@ -8,6 +8,7 @@ import { Box } from '@/components/ui/box';
 import { Text } from '@/components/ui/text';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { extractDomain } from '@/lib/algorithms/publisher-utils';
+import type { Href } from 'expo-router';
 import React, { useMemo } from 'react';
 
 interface ArticleStandaloneCompactCardProps {
@@ -30,6 +31,10 @@ interface ArticleStandaloneCompactCardProps {
   statusLabel?: string | null;
   /** Other copies of the story (World: cluster size minus one; timeline: copies). */
   similarCount?: number;
+  /** The detail route, known before the tap (`lib/navigation/article-href`): the row opens through a zoom
+   *  Link (Apple's zoom on iOS 18+). A tap then never calls `onPress`, which still opens the article for the
+   *  menu's Check facts. */
+  zoomHref?: Href;
 }
 
 /**
@@ -53,6 +58,7 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
   timeLabel,
   statusLabel,
   similarCount,
+  zoomHref,
 }) => {
   const publisherName =
     article.publicationSource?.publication_name ||
@@ -139,7 +145,9 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
         languageCode={article.original_language_code}
         countryCode={article.publicationSource?.country_code}
         publicationName={publisherName}
-        onPress={onPress}
+        // With a zoom href the Link navigates on a tap; nothing else to run first.
+        onPress={zoomHref ? undefined : onPress}
+        zoomHref={zoomHref}
         onLongPress={onLongPress ?? menu.open}
         metaAccessory={metaAccessory}
         testID={testID}

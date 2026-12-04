@@ -83,6 +83,27 @@ function pushArticle(
 }
 
 /**
+ * The reasoned suggestion id for an article, or null when there is none, the
+ * lookup fails, or it misses `timeoutMs`. Never throws: a broken lookup costs
+ * the reader the reason, never the article. Also run after the push, by the
+ * article screen a zoom Link opens (`ReasonFirstArticle`).
+ */
+export async function resolveReasonedSuggestionId(
+  articleId: string,
+  timeoutMs: number = REASON_LOOKUP_TIMEOUT_MS,
+): Promise<string | null> {
+  try {
+    return await withDeadline(getReasonedSuggestionIdForArticle(articleId), timeoutMs);
+  } catch (error) {
+    logger.captureException(error, {
+      tags: { module: 'use-open-article', method: 'getReasonedSuggestionIdForArticle' },
+      extra: { articleId },
+    });
+    return null;
+  }
+}
+
+/**
  * Open an article, preferring the view that shows Mera's reason.
  *
  * Never throws and never leaves a tap unresolved: any lookup failure, timeout
@@ -94,20 +115,7 @@ export async function openArticle({
   trackedStoryId,
   timeoutMs = REASON_LOOKUP_TIMEOUT_MS,
 }: OpenArticleOptions): Promise<void> {
-  let suggestionId: string | null = null;
-  try {
-    suggestionId = await withDeadline(
-      getReasonedSuggestionIdForArticle(articleId),
-      timeoutMs,
-    );
-  } catch (error) {
-    // A broken lookup must cost the reader the reason, never the article.
-    logger.captureException(error, {
-      tags: { module: 'use-open-article', method: 'getReasonedSuggestionIdForArticle' },
-      extra: { articleId },
-    });
-    suggestionId = null;
-  }
+  const suggestionId = await resolveReasonedSuggestionId(articleId, timeoutMs);
 
   if (suggestionId) {
     router.push({

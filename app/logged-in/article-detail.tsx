@@ -1,6 +1,7 @@
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ArticleDetailScreen from '@/components/custom/news-detail/ArticleDetailScreen';
+import ReasonFirstArticle from '@/components/custom/news-detail/ReasonFirstArticle';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import React from 'react';
@@ -11,6 +12,8 @@ export default function ArticleDetail() {
         stableClusterId?: string;
         trackedStoryId?: string;
         from?: string;
+        /** Set by a row's zoom Link: show Mera's reason when the phone holds one (ReasonFirstArticle). */
+        preferReason?: string;
     }>();
 
     const articleId = params.articleId;
@@ -39,15 +42,27 @@ export default function ArticleDetail() {
     return (
         <GluestackUIProvider>
             <ErrorBoundary level="screen" FallbackComponent={FullScreenErrorFallback}>
-                <ArticleDetailScreen
-                    key={articleId}
-                    articleId={articleId}
-                    stableClusterId={stableClusterId}
-                    trackedStoryId={typeof params.trackedStoryId === 'string' ? params.trackedStoryId : undefined}
-                    onBack={handleBack}
-                    backIcon={canGoBack ? 'back' : 'home'}
-                    fromArticleId={typeof params.from === 'string' ? params.from : undefined}
-                />
+                {params.preferReason === '1' ? (
+                    <ReasonFirstArticle
+                        key={articleId}
+                        articleId={articleId}
+                        stableClusterId={stableClusterId}
+                        trackedStoryId={typeof params.trackedStoryId === 'string' ? params.trackedStoryId : undefined}
+                        onBack={handleBack}
+                        backIcon={canGoBack ? 'back' : 'home'}
+                        fromArticleId={typeof params.from === 'string' ? params.from : undefined}
+                    />
+                ) : (
+                    <ArticleDetailScreen
+                        key={articleId}
+                        articleId={articleId}
+                        stableClusterId={stableClusterId}
+                        trackedStoryId={typeof params.trackedStoryId === 'string' ? params.trackedStoryId : undefined}
+                        onBack={handleBack}
+                        backIcon={canGoBack ? 'back' : 'home'}
+                        fromArticleId={typeof params.from === 'string' ? params.from : undefined}
+                    />
+                )}
             </ErrorBoundary>
         </GluestackUIProvider>
     );
