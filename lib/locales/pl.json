@@ -65,12 +65,7 @@
       "privacy": "Polityka Prywatności",
       "terms": "Warunki Korzystania",
       "faq": "FAQ",
-      "deviceId": "ID tego telefonu służy do zabezpieczenia Twojego konta.",
-      "pageLanguages": {
-        "title": "Mera News tłumaczy każdą stronę na Twoim telefonie.",
-        "body": "Gdy pierwszy raz otworzysz stronę w nowym języku, ten język pobierze się jeden raz.",
-        "bodyApple": "Gdy pierwszy raz otworzysz stronę w nowym języku, telefon zapyta, czy pobrać ten język. Wystarczy raz."
-      }
+      "deviceId": "ID tego telefonu służy do zabezpieczenia Twojego konta."
     }
   },
   "account": {

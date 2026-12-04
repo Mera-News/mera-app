@@ -65,12 +65,7 @@
       "privacy": "Chính sách bảo mật",
       "terms": "Điều khoản dịch vụ",
       "faq": "Câu hỏi thường gặp",
-      "deviceId": "ID của điện thoại này được dùng để giữ tài khoản của bạn an toàn.",
-      "pageLanguages": {
-        "title": "Mera News dịch mọi trang web trên điện thoại của bạn.",
-        "body": "Lần đầu bạn mở một trang bằng ngôn ngữ mới, ngôn ngữ đó sẽ được tải về một lần.",
-        "bodyApple": "Lần đầu bạn mở một trang bằng ngôn ngữ mới, điện thoại sẽ hỏi bạn có muốn tải về một lần không."
-      }
+      "deviceId": "ID của điện thoại này được dùng để giữ tài khoản của bạn an toàn."
     }
   },
   "account": {

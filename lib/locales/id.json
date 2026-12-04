@@ -65,12 +65,7 @@
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "faq": "FAQ",
-      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda.",
-      "pageLanguages": {
-        "title": "Mera News menerjemahkan setiap situs di ponsel Anda.",
-        "body": "Saat pertama kali Anda membuka halaman dalam bahasa baru, bahasa itu diunduh sekali.",
-        "bodyApple": "Saat pertama kali Anda membuka halaman dalam bahasa baru, ponsel Anda meminta untuk mengunduhnya sekali."
-      }
+      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda."
     }
   },
   "account": {

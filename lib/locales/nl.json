@@ -65,12 +65,7 @@
       "privacy": "Privacybeleid",
       "terms": "Servicevoorwaarden",
       "faq": "FAQ",
-      "deviceId": "Het ID van deze telefoon wordt alleen gebruikt om je account veilig te houden.",
-      "pageLanguages": {
-        "title": "Mera News vertaalt elke site op je telefoon.",
-        "body": "De eerste keer dat je een pagina in een nieuwe taal opent, wordt die taal één keer gedownload.",
-        "bodyApple": "De eerste keer dat je een pagina in een nieuwe taal opent, vraagt je telefoon om die taal één keer te downloaden."
-      }
+      "deviceId": "Het ID van deze telefoon wordt alleen gebruikt om je account veilig te houden."
     }
   },
   "account": {

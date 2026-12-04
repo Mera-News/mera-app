@@ -65,12 +65,7 @@
       "privacy": "Privacy policy",
       "terms": "Terms of use",
       "faq": "FAQ",
-      "deviceId": "This phone's ID is used to keep your account safe.",
-      "pageLanguages": {
-        "title": "Mera News translates every site on your phone.",
-        "body": "The first time you open a page in a new language, that language downloads once.",
-        "bodyApple": "The first time you open a page in a new language, your phone asks to download it once."
-      }
+      "deviceId": "This phone's ID is used to keep your account safe."
     }
   },
   "account": {

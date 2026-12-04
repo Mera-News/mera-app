@@ -47,10 +47,8 @@ async function openDisclaimer() {
     expect(screen.queryByTestId('auth-language-continue')).toBeNull();
     await fireEvent.press(screen.getByTestId('auth-language-en'));
     await fireEvent.press(await screen.findByTestId('auth-language-continue'));
-    // The page-language notice sits between the language pick and the disclaimer; Continue downloads nothing.
-    await screen.findByTestId('auth-page-languages');
-    expect(screen.queryByTestId('auth-disclaimer')).toBeNull();
-    await fireEvent.press(screen.getByTestId('auth-page-languages-continue'));
+    // Straight to the disclaimer: first launch offers no page-language downloads (owner).
+    expect(screen.queryByTestId('auth-page-languages')).toBeNull();
     expect(fakeModels.getAllModels).not.toHaveBeenCalled();
     await screen.findByTestId('auth-disclaimer');
 }

@@ -65,12 +65,7 @@
       "privacy": "Gizlilik Politikası",
       "terms": "Hizmet Şartları",
       "faq": "SSS",
-      "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır.",
-      "pageLanguages": {
-        "title": "Mera News telefonunuzdaki her siteyi çevirir.",
-        "body": "Yeni bir dilde ilk kez bir sayfa açtığınızda, o dil bir kez indirilir.",
-        "bodyApple": "Yeni bir dilde ilk kez bir sayfa açtığınızda, telefonunuz o dili bir kez indirmenizi ister."
-      }
+      "deviceId": "Bu telefonun kimliği yalnızca hesabını güvende tutmak için kullanılır."
     }
   },
   "account": {

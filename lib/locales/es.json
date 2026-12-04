@@ -65,12 +65,7 @@
       "privacy": "Política de privacidad",
       "terms": "Términos del servicio",
       "faq": "Preguntas frecuentes",
-      "deviceId": "El ID de este teléfono sirve solo para mantener tu cuenta segura.",
-      "pageLanguages": {
-        "title": "Mera News traduce cada sitio de tu teléfono.",
-        "body": "La primera vez que abras una página en un idioma nuevo, ese idioma se descarga una sola vez.",
-        "bodyApple": "La primera vez que abras una página en un idioma nuevo, tu teléfono te pedirá descargarlo una vez."
-      }
+      "deviceId": "El ID de este teléfono sirve solo para mantener tu cuenta segura."
     }
   },
   "account": {
