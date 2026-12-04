@@ -13,6 +13,8 @@ import type { NewsPublisher } from '@/lib/source-service';
 import { SourceService } from '@/lib/source-service';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useColors } from '@/lib/theme/tokens';
+import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, ListRenderItem } from 'react-native';
@@ -29,12 +31,17 @@ import DrillDownHeader, { SUBPAGE_TOP_GAP } from './DrillDownHeader';
  */
 interface SourcesL2PublisherListProps {
     readonly countryCode: string;
-    readonly countryName: string;
+    /** An older link's pushed name: used only when the code cannot be named. */
+    readonly countryName?: string;
     readonly onBack: () => void;
 }
 
 const SourcesL2PublisherList: React.FC<SourcesL2PublisherListProps> = ({ countryCode, countryName, onBack }) => {
     const { t } = useTranslation();
+    const appLanguage = useAppLanguage();
+    // Named from the code at render, so a language switch while the page is open renames it.
+    const named = countryCode === 'GLOBAL' ? t('articleDetail.sourceCountryGlobal') : localizedCountryName(countryCode, appLanguage);
+    const headerTitle = named !== countryCode ? named : (countryName ?? t('sources.publishers'));
     const colors = useColors();
     const [publishers, setPublishers] = useState<NewsPublisher[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -134,7 +141,7 @@ const SourcesL2PublisherList: React.FC<SourcesL2PublisherListProps> = ({ country
 
     return (
         <Box className="flex-1">
-            <DrillDownHeader title={countryName ?? t('sources.publishers')} onBack={onBack} />
+            <DrillDownHeader title={headerTitle} onBack={onBack} />
 
             {isLoading ? (
                 <Box className="flex-1 items-center justify-center">

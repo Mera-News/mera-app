@@ -32,12 +32,12 @@ export const SourceCountryFlag: React.FC<Props> = ({ countryCode, iconClassName 
     // `countryCode` is the article's own (alpha-3, or GLOBAL for the Global
     // list), the same code the Sources list passes for a country row.
     const openCountry = useCallback(
-        (countryName: string) => {
+        () => {
             setOpen(false);
             if (!countryCode) return;
             router.push({
                 pathname: '/logged-in/sources-publishers',
-                params: { countryCode, countryName },
+                params: { countryCode },
             });
         },
         [countryCode],
@@ -120,7 +120,7 @@ export const SourceCountryFlag: React.FC<Props> = ({ countryCode, iconClassName 
                         testID="source-country-link"
                         accessibilityRole="link"
                         accessibilityLabel={label}
-                        onPress={() => openCountry(label)}
+                        onPress={() => openCountry()}
                         hitSlop={12}
                     >
                         <Text size="xs" className="text-typography-900 underline">

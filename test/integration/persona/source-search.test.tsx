@@ -90,7 +90,7 @@ describe('You > Sources', () => {
         await press(row);
         expect(router.push).toHaveBeenCalledWith({
             pathname: '/logged-in/sources-publishers',
-            params: { countryCode: 'DEU', countryName: 'Deutschland' },
+            params: { countryCode: 'DEU' },
         });
     });
 

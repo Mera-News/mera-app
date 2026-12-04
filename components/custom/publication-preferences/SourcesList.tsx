@@ -51,8 +51,8 @@ export type SourceItem =
 
 export type SourcesHost = 'onboarding' | 'settings';
 
-const openCountry = (alpha3: string, countryName: string) =>
-    router.push({ pathname: '/logged-in/sources-publishers', params: { countryCode: alpha3, countryName } });
+// The code only: the page names the country in the app language at render.
+const openCountry = (alpha3: string) => router.push({ pathname: '/logged-in/sources-publishers', params: { countryCode: alpha3 } });
 
 export default function SourcesList({
     query,
@@ -143,7 +143,7 @@ export default function SourcesList({
                             key={item.key}
                             {...prefs.storedCountryRow(item)}
                             rawName={name}
-                            onPress={settings ? () => openCountry(item.alpha3, name) : undefined}
+                            onPress={settings ? () => openCountry(item.alpha3) : undefined}
                             testID={item.testID}
                         />
                     );
@@ -180,7 +180,7 @@ export default function SourcesList({
             {tooShort ? null : (
                 <View>
                     {countryHits.map((c) => (
-                        <SourceRow key={c.alpha3} rawName={c.name} onPress={() => openCountry(c.alpha3, c.name)} testID={`sources-country-${c.alpha3}`} />
+                        <SourceRow key={c.alpha3} rawName={c.name} onPress={() => openCountry(c.alpha3)} testID={`sources-country-${c.alpha3}`} />
                     ))}
                     {results.map((hit) =>
                         publisherRow({ publisherId: hit._id, key: hit._id, rawName: hit.name, countryCode: hit.country_code }, `sources-hit-${hit._id}`, true),

@@ -24,13 +24,13 @@ import { tableLabel } from './observability-labels';
 
 const PAGE_SIZE = 20;
 
-function formatCellValue(value: unknown): string {
+function formatCellValue(value: unknown, language: string): string {
     if (value === null || value === undefined) return '—';
     if (typeof value === 'boolean') return value ? 'true' : 'false';
     if (typeof value === 'number') {
         if (value > 1_000_000_000_000) {
             const d = new Date(value);
-            return `${d.toLocaleDateString()} ${d.toLocaleTimeString()}`;
+            return `${d.toLocaleDateString(language)} ${d.toLocaleTimeString(language)}`;
         }
         return String(value);
     }
@@ -44,7 +44,7 @@ interface TableDetailScreenProps {
 }
 
 const TableDetailScreen: React.FC<TableDetailScreenProps> = ({ tableName, onBack }) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const colors = useColors();
     const insets = useSafeAreaInsets();
 
@@ -170,7 +170,7 @@ const TableDetailScreen: React.FC<TableDetailScreenProps> = ({ tableName, onBack
                                                 style={{ minWidth: 110 }}
                                             >
                                                 <Text size="xs" className="text-ink">
-                                                    {formatCellValue(row[col])}
+                                                    {formatCellValue(row[col], i18n.language)}
                                                 </Text>
                                             </TableData>
                                         ))}

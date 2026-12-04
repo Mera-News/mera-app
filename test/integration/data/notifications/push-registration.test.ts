@@ -24,7 +24,7 @@ import {
   setVisibleNotificationsEnabled,
 } from '@/lib/notification-service';
 import { useUserStore } from '@/lib/stores/user-store';
-import { advanceUntilDone, mockGqlError, server, useStrictClock } from '@/test/helpers';
+import { advanceUntilDone, initI18nEn, mockGqlError, server, useStrictClock } from '@/test/helpers';
 import { personaFor } from '@/test/mock-backend/fixtures/graphql/persona';
 import { edge, resetEdge, setPermission, setRequestResult } from './edge';
 import { recordOperation, settle } from './support';
@@ -47,6 +47,7 @@ const capturedMethods = () => logger.captureException.mock.calls.map((c) => c[1]
 
 const eas = Constants.expoConfig?.extra?.eas as { projectId?: string };
 
+beforeAll(initI18nEn);
 beforeEach(() => {
   resetEdge();
   useStrictClock(NOW);
@@ -135,11 +136,26 @@ describe('registerForPushNotificationsAsync', () => {
       (Platform as { OS: string }).OS = 'android';
       await run(registerForPushNotificationsAsync());
       expect(n.setNotificationChannelAsync).toHaveBeenCalledWith('default', {
-        name: 'Default',
+        name: 'Notifications',
         importance: 5,
         vibrationPattern: [0, 250, 250, 250],
         lightColor: '#FF231F7C',
       });
+    });
+
+    it('renames the channel under the same id when the app language changes', async () => {
+      (Platform as { OS: string }).OS = 'android';
+      const i18n = require('@/lib/i18n').default;
+      await i18n.changeLanguage('en');
+      await run(registerForPushNotificationsAsync());
+      n.setNotificationChannelAsync.mockClear();
+      await i18n.changeLanguage('de');
+      expect(n.setNotificationChannelAsync).toHaveBeenCalledTimes(1);
+      const [id, channel] = n.setNotificationChannelAsync.mock.calls[0];
+      expect(id).toBe('default');
+      expect(channel.name).toBe(require('@/lib/locales/de.json').notifications.title);
+      expect(channel.name).not.toBe('Notifications');
+      await i18n.changeLanguage('en');
     });
 
     it('iOS has no channel', async () => {

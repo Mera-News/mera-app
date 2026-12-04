@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import i18next from 'i18next';
 import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
@@ -163,15 +164,31 @@ export async function registerForPushNotificationsAsync(
 
     // Android specific: Set up notification channel
     if (Platform.OS === 'android') {
-        await Notifications.setNotificationChannelAsync('default', {
-            name: 'Default',
-            importance: Notifications.AndroidImportance.MAX,
-            vibrationPattern: [0, 250, 250, 250],
-            lightColor: '#FF231F7C',
-        });
+        await registerAndroidChannel();
     }
 
     return token;
+}
+
+let channelRegistered = false;
+
+/** The one Android channel. Re-registering under the same id renames it in place, so the
+ *  settings screen follows the app language (posted notifications keep what they show). */
+async function registerAndroidChannel(): Promise<void> {
+    if (!channelRegistered) {
+        channelRegistered = true;
+        i18next.on('languageChanged', () => {
+            void registerAndroidChannel().catch((error) =>
+                logger.captureException(error, { tags: { service: 'notification-service', method: 'renameChannel' } }),
+            );
+        });
+    }
+    await Notifications.setNotificationChannelAsync('default', {
+        name: i18next.t('notifications.title'),
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: '#FF231F7C',
+    });
 }
 
 /**
