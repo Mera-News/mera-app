@@ -28,7 +28,7 @@ import {
 } from '@/lib/feed-ordering/dashboard-resort';
 import { useIsFocused } from 'expo-router';
 import { useFeedBootstrap } from '@/lib/hooks/use-feed-bootstrap';
-import { useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
+import { useMarkSuggestionOpened } from '@/lib/hooks/use-open-suggestion';
 import { DEFAULT_HARNESS_CONFIG } from '@/lib/news-harness/core/config';
 import { useFeedOrderStore } from '@/lib/stores/feed-order-store';
 import { buildFactRows, isHeadlineRow } from '@/lib/stores/fact-rows-selector';
@@ -63,7 +63,7 @@ interface InterestsPageProps {
 const InterestsPage: React.FC<InterestsPageProps> = ({ active, header }) => {
   const { t } = useTranslation();
   const { isLoading, errorMessage } = useFeedBootstrap(useIsFocused());
-  const handleSuggestionPress = useOpenSuggestion('sectioned');
+  const markOpenedByLink = useMarkSuggestionOpened('sectioned');
   const openedIds = useOpenedStoriesStore((s) => s.ids);
 
   // ── Section-order snapshot (THROTTLED) ──
@@ -198,7 +198,7 @@ const InterestsPage: React.FC<InterestsPageProps> = ({ active, header }) => {
         rows={rows}
         openedIds={openedIds}
         sortSnapshot={sortSnapshot}
-        onPressSuggestion={handleSuggestionPress}
+        onOpenedByLink={markOpenedByLink}
         scrollHandler={header.scrollHandler}
         headerHeight={header.headerHeight}
         ListHeaderComponent={cardItem ?? undefined}

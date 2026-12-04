@@ -11,7 +11,7 @@ import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import { useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
+import { useMarkSuggestionOpened, useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
 import {
   buildFactRows,
   isHeadlineSectionId,
@@ -85,6 +85,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
   const suggestions = useForYouSuggestions();
   const openedIds = useOpenedStoriesStore((s) => s.ids);
   const handlePress = useOpenSuggestion('sectioned');
+  const markOpenedByLink = useMarkSuggestionOpened('sectioned');
   const isHeadline = isHeadlineSectionId(factId);
 
   // Last-visit timestamp captured on entry (before we mark this visit) — drives
@@ -267,6 +268,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
         <ArticleSuggestionCard
           suggestion={item.data}
           onPress={handlePress}
+          onOpenedByLink={markOpenedByLink}
           verdict={verdict}
           onVerdict={onVerdict}
           onAskMera={onAskMera}
@@ -279,7 +281,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
         />
       );
     },
-    [handlePress, openedIds, prevVisitMs, verdicts, onVerdict, onAskMera, feedbackHandlers],
+    [handlePress, markOpenedByLink, openedIds, prevVisitMs, verdicts, onVerdict, onAskMera, feedbackHandlers],
   );
 
   // "Jump from one fact feed list to the next" (r14 #6), in the NEXT section's

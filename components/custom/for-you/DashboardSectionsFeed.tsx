@@ -20,6 +20,7 @@ import {
 import { Text } from '@/components/ui/text';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { router } from 'expo-router';
+import { suggestionHref } from '@/lib/navigation/article-href';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { useAnchorPastHeader } from '@/components/custom/feed/use-anchor-past-header';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
@@ -59,14 +60,15 @@ interface SectionItem {
 }
 
 /** A preview row: the compact card's content with no plate or menu. A tap opens that story's article (owner). */
-function PreviewRow({ suggestion, onPress }: { readonly suggestion: ForYouSuggestion; readonly onPress: () => void }) {
+function PreviewRow({ suggestion, onOpenedByLink }: { readonly suggestion: ForYouSuggestion; readonly onOpenedByLink: (s: ForYouSuggestion) => void }) {
   const status = suggestion.status;
   const relevanceReady = !!status && status !== ArticleSuggestionStatus.Unscored;
   return (
     <ArticleCompactCardBase
       grouped
       testID="section-preview-row"
-      onPress={onPress}
+      zoomHref={suggestionHref({ suggestionId: suggestion._id })}
+      onPress={() => onOpenedByLink(suggestion)}
       imageUrl={suggestion.image_url}
       titleEnglish={suggestion.title_en}
       titleOriginal={suggestion.title_original ?? undefined}
@@ -90,11 +92,11 @@ function PreviewRow({ suggestion, onPress }: { readonly suggestion: ForYouSugges
 function SectionBlock({
   item,
   onOpen,
-  onPressSuggestion,
+  onOpenedByLink,
 }: {
   readonly item: SectionItem;
   readonly onOpen: (row: FactRow, title: string) => void;
-  readonly onPressSuggestion: (s: ForYouSuggestion) => void;
+  readonly onOpenedByLink: (s: ForYouSuggestion) => void;
 }) {
   const { row, preview, total, title } = item;
   const content = sectionTitleIsContent(row);
@@ -139,7 +141,7 @@ function SectionBlock({
         </View>
       </TapPressable>
       {preview.map((group) => (
-        <PreviewRow key={group.data._id} suggestion={group.data} onPress={() => onPressSuggestion(group.data)} />
+        <PreviewRow key={group.data._id} suggestion={group.data} onOpenedByLink={onOpenedByLink} />
       ))}
       <View style={styles.pillRow}>
         <TapPressable
@@ -167,8 +169,8 @@ interface DashboardSectionsFeedProps {
    *  re-sorts so sections never reshuffle under the reader — see
    *  lib/feed-ordering/dashboard-resort and InterestsPage. */
   sortSnapshot: { cardStates: Record<string, unknown>; openedArticleIds: Set<string> };
-  /** A preview row's tap: opens that story's article. */
-  onPressSuggestion: (s: ForYouSuggestion) => void;
+  /** A preview row's open bookkeeping: its Link zooms into the article and pushes itself, so this must not navigate. */
+  onOpenedByLink: (s: ForYouSuggestion) => void;
   /** The collapsible-header scroll handler (worklet). */
   scrollHandler: ReturnType<typeof useAnimatedScrollHandler>;
   /** The Feed tab's header height: content top padding. */
@@ -213,7 +215,7 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
   onRefresh,
   rankingCtx = null,
   active = true,
-  onPressSuggestion,
+  onOpenedByLink,
 }) => {
   // Inside a tab on iOS the inset already includes the tab bar; measured on
   // device, adding TAB_BAR_HEIGHT left ~2x the bar of dead space at the end.
@@ -311,10 +313,10 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
     ({ item }: { item: SectionItem }) => (
       // ONE surface panel per section; sections stack PAGE_TITLE_GAP apart.
       <SectionPanel factId={item.row.factId} style={{ marginBottom: PAGE_TITLE_GAP }}>
-        <SectionBlock item={item} onOpen={openFactFeed} onPressSuggestion={onPressSuggestion} />
+        <SectionBlock item={item} onOpen={openFactFeed} onOpenedByLink={onOpenedByLink} />
       </SectionPanel>
     ),
-    [openFactFeed, onPressSuggestion],
+    [openFactFeed, onOpenedByLink],
   );
 
   return (

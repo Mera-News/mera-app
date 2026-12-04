@@ -11,7 +11,7 @@ import { deleteTopicWithDecline, listDeclinedTopics, recordDecline, removeDeclin
 import { generateMoreAndWait, holdFactOnScreen, promisesRemoval } from '@/lib/database/services/topic-planning-service';
 import { createTopics, normalizeTopicText, observeByFact, reactivate, retire } from '@/lib/database/services/topic-service';
 import { showDialog } from '@/lib/dialog';
-import { useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
+import { useMarkSuggestionOpened, useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
 import logger from '@/lib/logger';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { DEFAULT_HARNESS_CONFIG } from '@/lib/news-harness/core/config';
@@ -342,6 +342,7 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
     const emptyLine = fact && promisesRemoval(fact) ? t('chatTopics.emptyDeletable') : t('chatTopics.none');
 
     const openSuggestion = useOpenSuggestion('sectioned');
+    const markOpenedByLink = useMarkSuggestionOpened('sectioned');
 
     return {
         tab,
@@ -391,6 +392,7 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
         addPhrase,
         openedIds,
         openSuggestion,
+        markOpenedByLink,
     };
 }
 

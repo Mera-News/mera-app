@@ -10,7 +10,19 @@ import type { FactRow } from '@/lib/stores/fact-rows-selector';
 import { initI18nEn } from '@/test/helpers';
 
 const mockPush = jest.fn();
-jest.mock('expo-router', () => ({ router: { push: (a: unknown) => mockPush(a) } }));
+jest.mock('expo-router', () => {
+  const R = jest.requireActual('react');
+  // Link's asChild contract: the child gets onPress = ours, then the push.
+  const Link = ({ href, onPress, children }: { href: unknown; onPress?: (e: unknown) => void; children: React.ReactElement }) =>
+    R.cloneElement(R.Children.only(children), {
+      onPress: (e: unknown) => {
+        onPress?.(e);
+        mockPush(href);
+      },
+    });
+  Link.AppleZoom = ({ children, ...rest }: { children: React.ReactElement }) => R.cloneElement(children, rest);
+  return { Link, router: { push: (a: unknown) => mockPush(a) } };
+});
 
 jest.mock('react-native-reanimated', () => {
   const { View, FlatList } = require('react-native');
@@ -70,7 +82,7 @@ const renderFeed = (rows: FactRow[]) =>
       rows={rows}
       openedIds={new Set()}
       sortSnapshot={{ cardStates: {}, openedArticleIds: new Set() }}
-      onPressSuggestion={mockOpenArticle}
+      onOpenedByLink={mockOpenArticle}
       scrollHandler={(() => {}) as never}
       headerHeight={0}
     />,
@@ -94,13 +106,18 @@ describe('Sectioned view section', () => {
     expect(mockPush).toHaveBeenCalledWith(factList);
   });
 
-  it('a preview row opens its own article, not the fact list', async () => {
+  it('a preview row pushes its own suggestion once and runs the bookkeeping once, not the fact list', async () => {
     const { getAllByTestId, queryByTestId } = await renderFeed([row('f1', 5)]);
     const rows = getAllByTestId('section-preview-row');
     expect(rows).toHaveLength(3);
     fireEvent.press(rows[1]);
     expect(mockOpenArticle).toHaveBeenCalledWith(expect.objectContaining({ _id: 'f1-1' }));
-    expect(mockPush).not.toHaveBeenCalled();
+    expect(mockOpenArticle).toHaveBeenCalledTimes(1);
+    expect(mockPush).toHaveBeenCalledTimes(1);
+    expect(mockPush).toHaveBeenCalledWith({
+      pathname: '/logged-in/suggestion-detail',
+      params: { articleSuggestionId: 'f1-1' },
+    });
     expect(queryByTestId('compact-card-more')).toBeNull();
   });
 

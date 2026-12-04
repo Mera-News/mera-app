@@ -113,6 +113,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
         addPhrase,
         openedIds,
         openSuggestion,
+        markOpenedByLink,
     } = useFactPage({ factId, from, statement });
     // An unsent "Show less of" phrase is lost to a reload.
     useRestartHold(phrase.trim() !== '', 'draft:show-less', 'hard');
@@ -173,13 +174,14 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                         suggestion={s}
                         similarCount={item.story.members.length}
                         onPress={openSuggestion}
+                        onOpenedByLink={markOpenedByLink}
                         surface="sectioned"
                         read={isSuggestionOpened(s, openedIds)}
                     />
                 </View>
             );
         },
-        [knownIds, topicStories, colors, t, openSuggestion, openedIds, askDeleteTopic],
+        [knownIds, topicStories, colors, t, openSuggestion, markOpenedByLink, openedIds, askDeleteTopic],
     );
 
     const header = (
