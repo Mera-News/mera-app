@@ -373,7 +373,9 @@
     "linkUnavailable": "This link can't be opened securely, so it isn't available here.",
     "relatedFromSubscriptions": "From your subscriptions",
     "relatedLoadFailed": "Couldn't load related articles.",
-    "youCameFromHere": "You came from here"
+    "youCameFromHere": "You came from here",
+    "readOnGoogleTranslate": "Read on Google Translate",
+    "readOnGoogleTranslateA11y": "Read on Google Translate, opens outside Mera"
   },
   "factCheck": {
     "actionA11y": "Look for published fact checks on this story",

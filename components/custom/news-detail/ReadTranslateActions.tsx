@@ -1,7 +1,8 @@
 import { Text } from '@/components/ui/text';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
-import { getArticleTranslationSupport } from '@/lib/translation-service';
+import { buildGoogleTranslateUrl, getArticleTranslationSupport } from '@/lib/translation-service';
+import { appendReferrer, openInAppBrowser } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -55,10 +56,13 @@ interface ReadTranslateActionsProps {
 
 /**
  * The read block for the article detail screens (`ArticleSuggestionScreen`,
- * `ArticleDetailScreen`): one "Read on <publication>" pill. The screen's
+ * `ArticleDetailScreen`): a "Read on <publication>" pill. The screen's
  * `onOpenUrl` opens the in-app browser, which translates the page on the phone
  * when the article is in another language. The pill is green when the reader
  * can read it (same language, or this phone translates it), else the ink outline.
+ * When this phone cannot translate the article's language (owner), a green
+ * "Read on Google Translate" pill sits above it, opened in the system browser
+ * view so Google's page never enters a site's container.
  *
  * The visual is hidden under a childless labelled button (an icon glyph inside a
  * button surfaces on iOS as its own StaticText).
@@ -128,6 +132,17 @@ const ReadTranslateActions: React.FC<ReadTranslateActionsProps> = ({
         // 13pt here + the screen VStack's ~11pt gap: about 24pt under the
         // action row, as in the old build.
         <View style={{ gap: 10, marginTop: 13 }} testID="detail-read-routes">
+            {support.status === 'not-translatable'
+                ? route(
+                      'detail-read-google-translate',
+                      'g-translate',
+                      t('articleDetail.readOnGoogleTranslate'),
+                      // The referrer goes on the article itself: Google carries the wrapped `u` through.
+                      () => void openInAppBrowser(buildGoogleTranslateUrl(appendReferrer(articleUrl), appLanguage)).catch(() => undefined), // no browser, or a second tap while one is open
+                      colors.positive,
+                      t('articleDetail.readOnGoogleTranslateA11y'),
+                  )
+                : null}
             {route(
                 'detail-read-publisher',
                 'open-in-new',

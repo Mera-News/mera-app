@@ -335,7 +335,9 @@
     "linkUnavailable": "Dieser Link kann nicht sicher geöffnet werden, daher ist er hier nicht verfügbar.",
     "relatedFromSubscriptions": "Aus deinen Abos",
     "relatedLoadFailed": "Ähnliche Artikel konnten nicht geladen werden.",
-    "youCameFromHere": "Von hier kamst du"
+    "youCameFromHere": "Von hier kamst du",
+    "readOnGoogleTranslate": "Bei Google Translate lesen",
+    "readOnGoogleTranslateA11y": "Bei Google Translate lesen, öffnet sich außerhalb von Mera"
   },
   "sources": {
     "publishers": "Herausgeber",

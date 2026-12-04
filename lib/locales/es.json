@@ -337,7 +337,9 @@
     "linkUnavailable": "Este enlace no se puede abrir de forma segura, así que no está disponible aquí.",
     "relatedFromSubscriptions": "De tus suscripciones",
     "relatedLoadFailed": "No se pudieron cargar los artículos relacionados.",
-    "youCameFromHere": "Llegaste desde aquí"
+    "youCameFromHere": "Llegaste desde aquí",
+    "readOnGoogleTranslate": "Leer en Google Translate",
+    "readOnGoogleTranslateA11y": "Leer en Google Translate, se abre fuera de Mera"
   },
   "sources": {
     "publishers": "Publicaciones",

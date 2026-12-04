@@ -341,7 +341,9 @@
     "linkUnavailable": "Ce lien ne peut pas être ouvert de manière sécurisée, il n'est donc pas disponible ici.",
     "relatedFromSubscriptions": "De vos abonnements",
     "relatedLoadFailed": "Impossible de charger les articles associés.",
-    "youCameFromHere": "Vous venez d'ici"
+    "youCameFromHere": "Vous venez d'ici",
+    "readOnGoogleTranslate": "Lire sur Google Translate",
+    "readOnGoogleTranslateA11y": "Lire sur Google Translate, s'ouvre en dehors de Mera"
   },
   "sources": {
     "publishers": "Éditeurs",

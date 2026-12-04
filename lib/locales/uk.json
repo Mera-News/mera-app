@@ -387,7 +387,9 @@
     "linkUnavailable": "Це посилання не можна безпечно відкрити, тому воно недоступне тут.",
     "relatedFromSubscriptions": "З ваших передплат",
     "relatedLoadFailed": "Не вдалося завантажити схожі статті.",
-    "youCameFromHere": "Ви прийшли звідси"
+    "youCameFromHere": "Ви прийшли звідси",
+    "readOnGoogleTranslate": "Читати в Google Translate",
+    "readOnGoogleTranslateA11y": "Читати в Google Translate, відкривається поза Мерою"
   },
   "sources": {
     "publishers": "Видавці",

@@ -114,6 +114,21 @@ export function resolveUiLocale(code: string | null | undefined): string | null 
     return canonical && UI_LOCALE_CODES.has(canonical) ? canonical : null;
 }
 
+// Google Translate's `tl` wants the region codes for Chinese, not the app's script codes.
+const GOOGLE_TRANSLATE_CODE_MAP: Record<string, string> = {
+    'zh-Hans': 'zh-CN',
+    'zh-Hant': 'zh-TW',
+};
+
+/**
+ * The article page through Google Translate, in the app language. Only for an article this phone
+ * cannot translate (owner): the page goes through Google, so it is the reader's tap, never a fallback.
+ */
+export function buildGoogleTranslateUrl(articleUrl: string, appLanguage: string): string {
+    const tl = GOOGLE_TRANSLATE_CODE_MAP[appLanguage] ?? appLanguage;
+    return `https://translate.google.com/translate?sl=auto&tl=${tl}&u=${encodeURIComponent(articleUrl)}`;
+}
+
 /**
  * The language code to hand the NATIVE translator, which is not always the
  * app's canonical code.

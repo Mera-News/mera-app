@@ -1,11 +1,15 @@
-// The read block: one Read on <publication> pill, opened by the screen's handler.
+// The read block: Read on <publication>, opened by the screen's handler, and Read on Google Translate
+// above it only for a language this phone cannot translate.
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import ReadTranslateActions from '@/components/custom/news-detail/ReadTranslateActions';
+import { buildGoogleTranslateUrl } from '@/lib/translation-service';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/lib/stores/app-language-store', () => ({ useAppLanguage: () => 'en' }));
 jest.mock('@/lib/stores/publication-display-store', () => ({ useDisplayPublication: (name: string) => name }));
+jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ type: 'cancel' })), WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' } }));
+import * as WebBrowser from 'expo-web-browser';
 
 const onOpenUrl = jest.fn();
 const mount = async (sourceLanguage: string | null) =>
@@ -21,12 +25,37 @@ const mount = async (sourceLanguage: string | null) =>
 beforeAll(initI18nEn);
 
 describe('ReadTranslateActions', () => {
+    beforeEach(() => jest.clearAllMocks());
+
     it.each([null, 'de', 'en'])('shows only the publisher pill for language %p', async (lang) => {
         await mount(lang);
         expect(screen.getByTestId('detail-read-publisher').props.accessibilityLabel).toBe('Read on Example News');
         expect(screen.queryByTestId('detail-read-google-translate')).toBeNull();
         expect(screen.queryByTestId('detail-how-to-translate')).toBeNull();
         expect(screen.queryByTestId('detail-about-translation')).toBeNull();
+    });
+
+    // Punjabi and Malayalam: no ML Kit model and not in Apple's table.
+    it.each(['pa', 'ml'])('puts Read on Google Translate above the publisher pill for %p', async (lang) => {
+        await mount(lang);
+        expect(screen.getAllByRole('button').map((b) => b.props.accessibilityLabel)).toEqual([
+            'Read on Google Translate, opens outside Mera',
+            'Read on Example News',
+        ]);
+    });
+
+    it('opens Google Translate on the referred article in the app language, outside the in-app browser', async () => {
+        await mount('pa');
+        fireEvent.press(screen.getByTestId('detail-read-google-translate'));
+        const url = new URL((WebBrowser.openBrowserAsync as jest.Mock).mock.calls[0][0]);
+        expect(url.origin + url.pathname).toBe('https://translate.google.com/translate');
+        expect(url.searchParams.get('tl')).toBe('en');
+        expect(url.searchParams.get('u')).toMatch(/^https:\/\/example\.com\/story\?.*utm_source=/);
+        expect(onOpenUrl).not.toHaveBeenCalled();
+    });
+
+    it.each([['zh-Hans', 'zh-CN'], ['zh-Hant', 'zh-TW'], ['pt-BR', 'pt-BR']])('asks Google for %p as %p', (app, tl) => {
+        expect(new URL(buildGoogleTranslateUrl('https://example.com/a', app)).searchParams.get('tl')).toBe(tl);
     });
 
     it('opens the article through the screen handler', async () => {

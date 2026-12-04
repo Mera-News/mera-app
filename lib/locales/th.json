@@ -320,7 +320,9 @@
     "linkUnavailable": "ลิงก์นี้ไม่สามารถเปิดได้อย่างปลอดภัย จึงไม่พร้อมใช้งานที่นี่",
     "relatedFromSubscriptions": "จากการสมัครสมาชิกของคุณ",
     "relatedLoadFailed": "โหลดบทความที่เกี่ยวข้องไม่ได้",
-    "youCameFromHere": "คุณมาจากตรงนี้"
+    "youCameFromHere": "คุณมาจากตรงนี้",
+    "readOnGoogleTranslate": "อ่านบน Google Translate",
+    "readOnGoogleTranslateA11y": "อ่านบน Google Translate เปิดนอก เมร่า"
   },
   "sources": {
     "publishers": "สำนักพิมพ์",

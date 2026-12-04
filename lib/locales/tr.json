@@ -335,7 +335,9 @@
     "linkUnavailable": "Bu bağlantı güvenli bir şekilde açılamıyor, bu yüzden burada mevcut değil.",
     "relatedFromSubscriptions": "Aboneliklerinizden",
     "relatedLoadFailed": "İlgili makaleler yüklenemedi.",
-    "youCameFromHere": "Buradan geldiniz"
+    "youCameFromHere": "Buradan geldiniz",
+    "readOnGoogleTranslate": "Google Translate'de Oku",
+    "readOnGoogleTranslateA11y": "Google Translate'de Oku, Mera dışında açılır"
   },
   "sources": {
     "publishers": "Yayıncılar",

@@ -387,7 +387,9 @@
     "linkUnavailable": "Tego linku nie można otworzyć bezpiecznie, dlatego nie jest tu dostępny.",
     "relatedFromSubscriptions": "Z Twoich subskrypcji",
     "relatedLoadFailed": "Nie udało się wczytać powiązanych artykułów.",
-    "youCameFromHere": "Przyszedłeś stąd"
+    "youCameFromHere": "Przyszedłeś stąd",
+    "readOnGoogleTranslate": "Czytaj w Google Translate",
+    "readOnGoogleTranslateA11y": "Czytaj w Google Translate, otwiera się poza Mera"
   },
   "sources": {
     "publishers": "Wydawcy",

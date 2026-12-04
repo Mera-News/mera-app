@@ -1,4 +1,5 @@
-// Page translation runs on the phone: no code path may build a Google Translate URL.
+// Page translation runs on the phone. Google Translate is only the article page's button for a language
+// this phone cannot translate (owner): one builder, one caller, never a fallback in the browser.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -15,8 +16,11 @@ describe('Google Translate', () => {
 
   it('walks a real source tree', () => expect(files.length).toBeGreaterThan(100));
 
-  it('is never built into a URL', () => {
+  it('is built in one place and opened only from the article read block', () => {
     const hits = files.filter((f) => /translate\.google\.com|translate\.goog|buildGoogleTranslateUrl/.test(readFileSync(f, 'utf8')));
-    expect(hits).toEqual([]);
+    expect(hits.map((f) => f.slice(ROOT.length + 1)).sort()).toEqual([
+      'components/custom/news-detail/ReadTranslateActions.tsx',
+      'lib/translation-service.ts',
+    ]);
   });
 });

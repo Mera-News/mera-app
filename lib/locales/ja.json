@@ -320,7 +320,9 @@
     "linkUnavailable": "このリンクを安全に開くことができないため、ここでは利用できません。",
     "relatedFromSubscriptions": "購読中のメディアから",
     "relatedLoadFailed": "関連記事を読み込めませんでした。",
-    "youCameFromHere": "ここから来ました"
+    "youCameFromHere": "ここから来ました",
+    "readOnGoogleTranslate": "Google 翻訳で読む",
+    "readOnGoogleTranslateA11y": "Google 翻訳で読む、メラの外で開きます"
   },
   "sources": {
     "publishers": "出版社",

@@ -320,7 +320,9 @@
     "linkUnavailable": "Tautan ini tidak dapat dibuka dengan aman, jadi tidak tersedia di sini.",
     "relatedFromSubscriptions": "Dari langganan Anda",
     "relatedLoadFailed": "Tidak dapat memuat artikel terkait.",
-    "youCameFromHere": "Anda datang dari sini"
+    "youCameFromHere": "Anda datang dari sini",
+    "readOnGoogleTranslate": "Baca di Google Translate",
+    "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera"
   },
   "sources": {
     "publishers": "Penerbit",

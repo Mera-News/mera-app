@@ -335,7 +335,9 @@
     "linkUnavailable": "Deze link kan niet veilig worden geopend, dus is deze hier niet beschikbaar.",
     "relatedFromSubscriptions": "Uit je abonnementen",
     "relatedLoadFailed": "Gerelateerde artikelen konden niet worden geladen.",
-    "youCameFromHere": "Je kwam hiervandaan"
+    "youCameFromHere": "Je kwam hiervandaan",
+    "readOnGoogleTranslate": "Lezen op Google Translate",
+    "readOnGoogleTranslateA11y": "Lezen op Google Translate, opent buiten Mera"
   },
   "sources": {
     "publishers": "Uitgevers",

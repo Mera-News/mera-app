@@ -335,7 +335,9 @@
     "linkUnavailable": "यह लिंक सुरक्षित रूप से नहीं खोला जा सकता, इसलिए यह यहाँ उपलब्ध नहीं है।",
     "relatedFromSubscriptions": "आपकी सदस्यताओं से",
     "relatedLoadFailed": "संबंधित लेख लोड नहीं हो सके।",
-    "youCameFromHere": "आप यहीं से आए थे"
+    "youCameFromHere": "आप यहीं से आए थे",
+    "readOnGoogleTranslate": "Google Translate पर पढ़ें",
+    "readOnGoogleTranslateA11y": "Google Translate पर पढ़ें, मेरा ऐप के बाहर खुलता है"
   },
   "sources": {
     "publishers": "प्रकाशक",

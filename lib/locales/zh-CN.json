@@ -320,7 +320,9 @@
     "linkUnavailable": "此链接无法安全打开，所以在这里不可用。",
     "relatedFromSubscriptions": "来自你的订阅",
     "relatedLoadFailed": "无法加载相关文章。",
-    "youCameFromHere": "你是从这里进入的"
+    "youCameFromHere": "你是从这里进入的",
+    "readOnGoogleTranslate": "在谷歌翻译中阅读",
+    "readOnGoogleTranslateA11y": "在谷歌翻译中阅读，在梅拉外打开"
   },
   "sources": {
     "publishers": "出版商",

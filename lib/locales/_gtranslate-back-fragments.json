@@ -1,0 +1,122 @@
+{
+ "en": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Read on Google Translate",
+   "readOnGoogleTranslateA11y": "Read on Google Translate, opens outside Mera"
+  }
+ },
+ "ar": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "اقرأ على Google Translate",
+   "readOnGoogleTranslateA11y": "اقرأ على Google Translate، يُفتح خارج ميرا"
+  }
+ },
+ "de": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Bei Google Translate lesen",
+   "readOnGoogleTranslateA11y": "Bei Google Translate lesen, öffnet sich außerhalb von Mera"
+  }
+ },
+ "es": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Leer en Google Translate",
+   "readOnGoogleTranslateA11y": "Leer en Google Translate, se abre fuera de Mera"
+  }
+ },
+ "fr": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Lire sur Google Translate",
+   "readOnGoogleTranslateA11y": "Lire sur Google Translate, s'ouvre en dehors de Mera"
+  }
+ },
+ "hi": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Google Translate पर पढ़ें",
+   "readOnGoogleTranslateA11y": "Google Translate पर पढ़ें, मेरा ऐप के बाहर खुलता है"
+  }
+ },
+ "id": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Baca di Google Translate",
+   "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera"
+  }
+ },
+ "it": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Leggi su Google Translate",
+   "readOnGoogleTranslateA11y": "Leggi su Google Translate, si apre fuori da Mera"
+  }
+ },
+ "ja": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Google 翻訳で読む",
+   "readOnGoogleTranslateA11y": "Google 翻訳で読む、メラの外で開きます"
+  }
+ },
+ "ko": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "구글 번역으로 읽기",
+   "readOnGoogleTranslateA11y": "구글 번역으로 읽기, 메라 외부에서 열림"
+  }
+ },
+ "nl": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Lezen op Google Translate",
+   "readOnGoogleTranslateA11y": "Lezen op Google Translate, opent buiten Mera"
+  }
+ },
+ "pl": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Czytaj w Google Translate",
+   "readOnGoogleTranslateA11y": "Czytaj w Google Translate, otwiera się poza Mera"
+  }
+ },
+ "pt-BR": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Ler no Google Translate",
+   "readOnGoogleTranslateA11y": "Ler no Google Translate, abre fora da Mera"
+  }
+ },
+ "ru": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Читать в Google Translate",
+   "readOnGoogleTranslateA11y": "Читать в Google Translate, открывается вне Меры"
+  }
+ },
+ "th": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "อ่านบน Google Translate",
+   "readOnGoogleTranslateA11y": "อ่านบน Google Translate เปิดนอก เมร่า"
+  }
+ },
+ "tr": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Google Translate'de Oku",
+   "readOnGoogleTranslateA11y": "Google Translate'de Oku, Mera dışında açılır"
+  }
+ },
+ "uk": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Читати в Google Translate",
+   "readOnGoogleTranslateA11y": "Читати в Google Translate, відкривається поза Мерою"
+  }
+ },
+ "vi": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "Đọc trên Google Dịch",
+   "readOnGoogleTranslateA11y": "Đọc trên Google Dịch, mở ngoài Mera"
+  }
+ },
+ "zh-CN": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "在谷歌翻译中阅读",
+   "readOnGoogleTranslateA11y": "在谷歌翻译中阅读，在梅拉外打开"
+  }
+ },
+ "zh-TW": {
+  "articleDetail": {
+   "readOnGoogleTranslate": "在 Google 翻譯中閱讀",
+   "readOnGoogleTranslateA11y": "在 Google 翻譯中閱讀，會在梅拉外開啟"
+  }
+ }
+}

@@ -321,7 +321,9 @@
     "linkUnavailable": "Liên kết này không thể được mở an toàn, vì vậy nó không khả dụng ở đây.",
     "relatedFromSubscriptions": "Từ gói đăng ký của bạn",
     "relatedLoadFailed": "Không tải được các bài liên quan.",
-    "youCameFromHere": "Bạn đến từ đây"
+    "youCameFromHere": "Bạn đến từ đây",
+    "readOnGoogleTranslate": "Đọc trên Google Dịch",
+    "readOnGoogleTranslateA11y": "Đọc trên Google Dịch, mở ngoài Mera"
   },
   "sources": {
     "publishers": "Nhà xuất bản",

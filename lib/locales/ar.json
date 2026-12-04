@@ -412,7 +412,9 @@
     "linkUnavailable": "لا يمكن فتح هذا الرابط بشكل آمن، لذا غير متاح هنا.",
     "relatedFromSubscriptions": "من اشتراكاتك",
     "relatedLoadFailed": "تعذر تحميل المقالات ذات الصلة.",
-    "youCameFromHere": "أتيت من هنا"
+    "youCameFromHere": "أتيت من هنا",
+    "readOnGoogleTranslate": "اقرأ على Google Translate",
+    "readOnGoogleTranslateA11y": "اقرأ على Google Translate، يُفتح خارج ميرا"
   },
   "sources": {
     "publishers": "الناشرون",
