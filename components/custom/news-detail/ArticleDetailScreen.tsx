@@ -401,7 +401,6 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
             <ArticleSuggestionContainer
                 article={article}
                 variant="screen"
-                arrives
                 read={read}
                 onTitleDisplayChange={handleTitleDisplayChange}
                 scrollViewRef={scrollViewRef}

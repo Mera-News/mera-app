@@ -62,8 +62,8 @@ function StatRow({ label, value, testID }: { label: string; value: string; testI
             {/* Keyed by value, so a change mounts a new node that rolls in. */}
             <Animated.Text
                 key={value}
-                entering={reduceMotion ? undefined : FadeInDown.duration(220)}
-                exiting={reduceMotion ? undefined : FadeOutUp.duration(160)}
+                entering={reduceMotion ? undefined : FadeInDown.duration(120)}
+                exiting={reduceMotion ? undefined : FadeOutUp.duration(90)}
                 style={[ROW_TYPE, { color: c.ink, fontWeight: '600' }]}
             >
                 {value}

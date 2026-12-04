@@ -46,8 +46,8 @@ import { AppState, View } from 'react-native';
 import { useStatsCardItem } from '@/components/custom/for-you/DashboardStatsCard';
 import { showsProcessingScene } from '@/components/custom/for-you/feed-status-card';
 import { useFeedIssue } from '@/components/custom/for-you/use-stats-card-lead';
-import Animated, { FadeOut } from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
+import Animated from 'react-native-reanimated';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 interface SortSnapshot {
   cardStates: Record<string, unknown>;
@@ -156,7 +156,7 @@ const InterestsPage: React.FC<InterestsPageProps> = ({ active, header }) => {
 
   // ── Nothing to show yet ──
   // What replaces the spinner fades in.
-  const emptyEntering = useAppearEntering();
+  const emptyEntering = appearIn();
   let empty: React.ReactElement | null;
   if (isLoading || snapshots === null) {
     empty = (
@@ -185,7 +185,7 @@ const InterestsPage: React.FC<InterestsPageProps> = ({ active, header }) => {
     // shortcuts stay mounted when that run ends.
     const scene = showsProcessingScene({ runFinished: lastProcessingRunFinishedAt !== null, issue });
     empty = (
-      <Animated.View entering={emptyEntering} exiting={scene ? undefined : FadeOut.duration(200)}>
+      <Animated.View entering={emptyEntering} exiting={scene ? undefined : appearOut()}>
         {scene ? <FeedProcessingCard /> : null}
         <FeedShortcuts reading={scene || isFeedProcessing} />
       </Animated.View>

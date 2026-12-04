@@ -259,7 +259,6 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
             <ArticleSuggestionContainer
                 suggestion={suggestion}
                 variant="screen"
-                arrives={waited}
                 read={read}
                 onTitleDisplayChange={handleTitleDisplayChange}
                 scrollViewRef={scrollViewRef}

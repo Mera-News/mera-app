@@ -194,7 +194,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
 
   // The crossfade on a "Next" hop. Reduce Motion gets a plain cut.
   const reduceMotion = useReducedMotion();
-  const entering = arrivedFromNext && !reduceMotion ? FadeIn.duration(220) : undefined;
+  const entering = arrivedFromNext && !reduceMotion ? FadeIn.duration(120) : undefined;
 
   // The header's bottom, for the Mera button's top corners (mounted outside
   // this screen). Reported while focused, cleared on blur.

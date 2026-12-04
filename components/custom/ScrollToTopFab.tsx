@@ -42,8 +42,8 @@ const ScrollToTopFab: React.FC<ScrollToTopFabProps> = ({
     return (
         <AnimatedPressable
             testID="feed-scroll-top-fab"
-            entering={FadeIn.duration(200)}
-            exiting={FadeOut.duration(200)}
+            entering={FadeIn.duration(120)}
+            exiting={FadeOut.duration(90)}
             onPress={onPress}
             style={[styles.fab, { bottom: 20 + (bottomInset ?? insets.bottom + extraBottomOffset) }]}
         >

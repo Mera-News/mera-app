@@ -5,7 +5,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 import { DashboardStatsCard } from '@/components/custom/for-you/DashboardStatsCard';
-import { resetStatusCard, setNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
+import { resetStatusCard, setNotReadWaiting, setStatusCardExpanded } from '@/components/custom/for-you/feed-status-card';
 import { limitUnlockTime } from '@/components/custom/for-you/FeedStatusDetails';
 import { addFact } from '@/lib/database/services/fact-service';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
@@ -28,6 +28,7 @@ jest.mock('react-native-reanimated', () => {
     Easing: { bezier: () => () => 0, linear: () => 0, inOut: () => () => 0, out: () => () => 0, in: () => () => 0, ease: () => 0, cubic: () => 0 },
     Keyframe: class { duration() { return this; } },
     FadeInDown: {},
+    FadeIn: { duration() { return this; }, reduceMotion() { return this; } }, FadeOut: { duration() { return this; }, reduceMotion() { return this; } }, ReduceMotion: { Never: 'never' },
     FadeOutUp: {},
     useReducedMotion: () => true,
     useSharedValue: (v: unknown) => R.useRef({ value: v, set(n: unknown) { this.value = n; } }).current,
@@ -82,6 +83,8 @@ afterEach(() => {
 });
 
 it('level 1 says what was published, read and kept, then offers the waiting articles', async () => {
+  // The panel mounts only while open.
+  setStatusCardExpanded(true);
   await render(<DashboardStatsCard testID="feed-status-card" />);
   // The bar keeps one short line; the full sentence opens the panel.
   expect(screen.getByTestId('feed-status-lead', H)).toHaveTextContent("Mera has used today's reading");
@@ -92,6 +95,8 @@ it('level 1 says what was published, read and kept, then offers the waiting arti
 
 it('with nothing waiting, the upsell line is gone and line 1 stays', async () => {
   setNotReadWaiting(0);
+  // The panel mounts only while open.
+  setStatusCardExpanded(true);
   await render(<DashboardStatsCard testID="feed-status-card" />);
   expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(LINE_1);
   expect(screen.queryByTestId('feed-status-upsell', H)).toBeNull();
@@ -99,6 +104,8 @@ it('with nothing waiting, the upsell line is gone and line 1 stays', async () =>
 
 it('one kept article reads in the singular', async () => {
   mockCounts = { ...mockCounts, relevantCount: 1 };
+  // The panel mounts only while open.
+  setStatusCardExpanded(true);
   await render(<DashboardStatsCard testID="feed-status-card" />);
   expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(
     '186,350 articles were published today. Mera read 57 and kept only 1 that matters to you.',
@@ -107,6 +114,8 @@ it('one kept article reads in the singular', async () => {
 
 it('none kept says so', async () => {
   mockCounts = { ...mockCounts, relevantCount: 0 };
+  // The panel mounts only while open.
+  setStatusCardExpanded(true);
   await render(<DashboardStatsCard testID="feed-status-card" />);
   expect(screen.getByTestId('feed-status-message', H)).toHaveTextContent(
     '186,350 articles were published today. Mera read 57 and none matter to you yet.',

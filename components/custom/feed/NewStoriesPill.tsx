@@ -23,7 +23,7 @@ export default function NewStoriesPill({ count, onPress, top }: Props): React.Re
   const n = shown.current;
   return (
     <View pointerEvents="box-none" style={{ position: 'absolute', top, left: 0, right: 0, alignItems: 'center' }}>
-      <Appear show={count > 0} rise={0}>
+      <Appear show={count > 0}>
         <Pressable
           testID="feed-new-stories-pill"
           accessibilityRole="button"

@@ -22,16 +22,16 @@
 
 import FeedViewChip from '@/components/custom/feed/FeedViewChip';
 import { Pressable } from '@/components/ui/pressable';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { setStatusCardExpanded, statsCardShown, useFeedStatusCard } from './feed-status-card';
 import MeraLogo from '@/components/custom/MeraLogo';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { ShimmerText } from '@/components/ui/shimmer';
 import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import FeedStatsSentence from './FeedStatsSentence';
 import FeedStatusDetails, { AnalysingProgress, FeedStatusActions, ReadHoldFooter } from './FeedStatusDetails';
 import { markTone } from './card-state';
@@ -70,42 +70,15 @@ const MARK_GAP = 8;
 const BAR_PAD = 16;
 const TABULAR = { fontVariant: ['tabular-nums' as const] };
 
-/** Expanding and collapsing the details. */
-const DETAILS_MOTION = { duration: 250, easing: Easing.out(Easing.cubic) };
-
-/**
- * The details under the status line. Always mounted, so a tap never pays a mount;
- * laid out at their natural height in an absolute body, and the clip's height
- * runs from 0 to that height on the UI thread with the opacity, so the list
- * under the card slides instead of jumping. Instant in Lite and Reduce Motion.
- */
+/** The details under the status line: mounted only while open, fading in and out with the
+ *  built-in presets. No LinearTransition: a layout animation under the list's
+ *  maintainVisibleContentPosition is the pull-to-refresh bug class (see FeedScreen). */
 function ExpandingDetails({ open, children }: { open: boolean; children: React.ReactNode }) {
-    const motionAllowed = useMotionAllowed();
-    // Written from onLayout and never read back on JS.
-    const bodyHeight = useSharedValue(0);
-    const shown = useSharedValue(open ? 1 : 0);
-    useEffect(() => {
-        shown.value = motionAllowed ? withTiming(open ? 1 : 0, DETAILS_MOTION) : open ? 1 : 0;
-    }, [open, motionAllowed, shown]);
-    const clip = useAnimatedStyle(() => ({ height: bodyHeight.value * shown.value, opacity: shown.value }));
-    return (
-        <Animated.View
-            style={[styles.detailsClip, clip]}
-            pointerEvents={open ? 'box-none' : 'none'}
-            accessibilityElementsHidden={!open}
-            importantForAccessibility={open ? 'auto' : 'no-hide-descendants'}
-            testID="dashboard-stats-card-details"
-        >
-            <View
-                style={styles.detailsBody}
-                onLayout={(e) => {
-                    bodyHeight.value = e.nativeEvent.layout.height;
-                }}
-            >
-                {children}
-            </View>
+    return open ? (
+        <Animated.View entering={appearIn()} exiting={appearOut()} style={styles.detailsBody} testID="dashboard-stats-card-details">
+            {children}
         </Animated.View>
-    );
+    ) : null;
 }
 
 /** The held card's gap as a bar: what Mera read in the accent, what still
@@ -259,7 +232,6 @@ export const DashboardStatsCard: React.FC<DashboardStatsCardProps> = ({ testID =
 const styles = StyleSheet.create({
     // fontSize with its own lineHeight (the ui Text clipping trap).
     line: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
-    detailsClip: { overflow: 'hidden' },
     message: { paddingBottom: 8 },
     // The slim bar (owner): no fill, border or radius; a hairline under it.
     bar: { borderBottomWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
@@ -274,10 +246,6 @@ const styles = StyleSheet.create({
     // The details keep the card's padding: the row's 12pt at the sides and
     // below (the row above brings its own).
     detailsBody: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
         paddingHorizontal: BAR_PAD,
         paddingBottom: 12,
     },

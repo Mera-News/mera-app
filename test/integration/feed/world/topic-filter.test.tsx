@@ -35,6 +35,7 @@ jest.mock('react-native-reanimated', () => {
         __esModule: true,
         default: { View, FlatList },
         useAnimatedScrollHandler: () => () => {},
+        FadeIn: { duration() { return this; }, reduceMotion() { return this; } }, FadeOut: { duration() { return this; }, reduceMotion() { return this; } }, ReduceMotion: { Never: 'never' },
         useComposedEventHandler: () => () => {},
         runOnJS: (f: unknown) => f,
     };

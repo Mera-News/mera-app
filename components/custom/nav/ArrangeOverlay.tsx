@@ -64,7 +64,7 @@ import { flagEmoji } from './PageStrip';
 import type { ArrangeConfig, PagePill } from './types';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useRestartHold } from '@/lib/app-restart';
-import { appearExiting, useAppearEntering } from '@/components/ui/appear/presets';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 const GLOW_PERIOD_MS = 1600;
 /** Constant: the glow animates colour only, never width. */
@@ -258,7 +258,7 @@ const ArrangeOverlay: React.FC<ArrangeOverlayProps> = ({ tabLabel, pages, arrang
   const insets = useSafeAreaInsets();
   const rtl = I18nManager.isRTL;
   const still = !useMotionAllowed();
-  const entering = useAppearEntering({ rise: 0 });
+  const entering = appearIn();
   // Mounted only while open: an update reload cannot rebuild the draft.
   useRestartHold(true, 'world-arrange', 'auto');
 
@@ -355,7 +355,7 @@ const ArrangeOverlay: React.FC<ArrangeOverlayProps> = ({ tabLabel, pages, arrang
   return (
     <Animated.View
       entering={entering}
-      exiting={appearExiting}
+      exiting={appearOut()}
       style={[StyleSheet.absoluteFill, styles.layer]}
       accessibilityViewIsModal
       testID="arrange-overlay"

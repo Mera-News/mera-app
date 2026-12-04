@@ -163,7 +163,7 @@ interface ActionSheetProps {
  * on the app's one BottomSheet. A sub-menu is a LEVEL pushed inside the sheet,
  * never a second Modal. No headline (FinalRead #14).
  *
- * Levels move together over MOTION.supportSubList (250 ms ease-out): on a push
+ * Levels move together over MOTION.supportSubList (150 ms ease-out): on a push
  * the old level slides out toward the start of the line while the new one
  * slides in from the reading end (mirrored in RTL); Back is the reverse. The
  * outgoing level is a frozen copy of its last render, placed absolutely (the

@@ -106,7 +106,6 @@ import FeedMinimap, { MINIMAP_LIST_INSET } from './FeedMinimap';
 import { useFeedScreen } from './useFeedScreen';
 import type { CardFeedbackHandlers } from './use-feedback-sheet';
 import { Appear } from '@/components/ui/appear';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { Box } from '@/components/ui/box';
 import { Icon, AlertCircleIcon } from '@/components/ui/icon';
 import { Spinner } from '@/components/ui/spinner';
@@ -123,9 +122,10 @@ import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, View } from 'react-native';
 import { useIsFocused } from 'expo-router';
-import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { planRatio, useReadingPlans } from '@/lib/subscription/reading-plans';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 
 /** Gap between the collapsing header's bottom edge and the first card.
@@ -144,14 +144,6 @@ const CONTENT_TOP_GAP = PAGE_CONTENT_GAP;
 // animates rows that have been in the list for minutes every time they
 // re-enter the window, which reads as the feed twitching rather than as
 // anything arriving. `arrivingIdsRef` below is the difference.
-// FinalMotion "Cards land": a 10pt fade-down, 60 ms apart. Past
-// `MOTION.cardsLand.max` rows the stagger stops growing: a full sync can
-// prepend dozens, and a linear stagger would leave the last one waiting.
-const ARRIVAL = MOTION.cardsLand;
-const ARRIVAL_ENTERING = (delay: number) =>
-  FadeInDown.duration(ARRIVAL.duration)
-    .delay(delay)
-    .withInitialValues({ opacity: 0, transform: [{ translateY: -ARRIVAL.rise }] });
 
 /** One rendered feed row. Subscribes to its OWN verdict + opened state so a
  *  verdict/open change re-renders only this row, not the whole list. The action
@@ -171,7 +163,7 @@ const FeedRow = React.memo(function FeedRow({
   onAskMera,
   onSaveToggled,
   feedbackHandlers,
-  enterDelay,
+  arrives,
   registerRow,
 }: {
   item: FeedListItem;
@@ -203,7 +195,7 @@ const FeedRow = React.memo(function FeedRow({
   /** ms to hold before this card's arrival transition, or null for no
    *  transition at all — a row that was already here, or a reader who asked
    *  for less motion. */
-  enterDelay: number | null;
+  arrives: boolean;
   /** `useVisibleIndex().registerRow`: the row's view, measured for the
    *  bottom-edge seen rule. Stable per id. */
   registerRow: (id: string) => (node: any) => void;
@@ -225,11 +217,7 @@ const FeedRow = React.memo(function FeedRow({
     // shape never changes between renders of the same row.
     <Animated.View
       ref={registerRow(item.id)}
-      entering={
-        enterDelay === null
-          ? undefined
-          : ARRIVAL_ENTERING(enterDelay)
-      }
+      entering={arrives ? appearIn() : undefined}
     >
     {divider ?? null}
     {compact ? (
@@ -392,11 +380,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         onAskMera={onAskMera}
         onSaveToggled={onSaveToggled}
         feedbackHandlers={feedbackHandlers}
-        enterDelay={
-          arrivalMotion && arrivingIdsRef.current.has(item.id)
-            ? Math.min(index, ARRIVAL.max - 1) * ARRIVAL.stagger
-            : null
-        }
+        arrives={arrivalMotion && arrivingIdsRef.current.has(item.id)}
         registerRow={registerRow}
       />
       );
@@ -438,7 +422,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     () =>
       listData.length > 0 ? (
         // The list footer, never a row: a new variant fades in place.
-        <Appear key={fold.terminal} rise={0} style={{ marginTop: 16 }} testID="feed-caught-up-footer">
+        <Appear key={fold.terminal} style={{ marginTop: 16 }} testID="feed-caught-up-footer">
           <AllCaughtUpCard
             variant={fold.terminal}
             onRefresh={onRefresh}
@@ -453,7 +437,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
 
 
   // What replaces the skeleton or a spinner in the empty list fades in. Never on a row.
-  const emptyEntering = useAppearEntering();
+  const emptyEntering = appearIn();
   const renderEmpty = () => {
     if (warmup === 'blank') return null;
     if (warmup === 'skeleton') return <FeedSkeleton />;
@@ -514,7 +498,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     // One wrapper for both, so the shortcuts stay mounted when the first run ends.
     const scene = showsProcessingScene({ runFinished: lastProcessingRunFinishedAt !== null, issue });
     return (
-      <Animated.View key="idle" entering={emptyEntering} exiting={scene ? undefined : FadeOut.duration(200)}>
+      <Animated.View key="idle" entering={emptyEntering} exiting={scene ? undefined : appearOut()}>
         {scene ? <FeedProcessingCard /> : null}
         <FeedShortcuts reading={scene || isFeedProcessing} />
       </Animated.View>

@@ -838,7 +838,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         // The same outer box as the shimmer it replaces; opacity only, so the row's height is set at once.
         body = (
             <View className={layout.outerClass} style={layout.outerStyle}>
-                <Appear rise={0}>{renderTextNode(displayText)}</Appear>
+                <Appear>{renderTextNode(displayText)}</Appear>
             </View>
         );
     } else {

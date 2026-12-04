@@ -8,7 +8,6 @@ import { factsLine } from '@/lib/algorithms/facts-line';
 import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
-import { MOTION } from '@/lib/motion';
 import { bandOf } from '@/lib/news-harness/feed-select/ownership';
 import { useColors, type ThemeColors } from '@/lib/theme/tokens';
 import { primaryStatement } from '@/lib/stores/fact-rows-selector';
@@ -16,11 +15,11 @@ import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { noteBoxState, type NoteBoxState, type ReasonNotePendingMode } from '@/components/custom/cards/note-pending-mode';
 import { TYPE_SCALE } from '@/lib/algorithms/scale';
 import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
-import Animated, { FadeIn, FadeInUp, FadeOutUp } from 'react-native-reanimated';
-import { useMotionAllowed } from '@/lib/motion-gate';
+import Animated from 'react-native-reanimated';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 export { notePendingMode, type ReasonNotePendingMode } from '@/components/custom/cards/note-pending-mode';
 
@@ -60,12 +59,6 @@ interface ReasonNoteProps {
 const BADGE_ROW_PADDING = 6;
 /** The priority chip's height at text scale 1 (11/16 text + 4pt padding). */
 const CHIP_HEIGHT = 24;
-/** FinalRead #3: 250 ms per word, 40 ms apart, the whole reveal under a
- *  second (a long note tightens the stagger). */
-const NOTE_REVEAL = { ...MOTION.noteReveal, total: 1000 } as const;
-/** Scripts written without spaces: their note fades in whole. */
-const NO_SPACE_SCRIPT = /[฀-໿က-႟ក-៿぀-ヿ㐀-鿿가-힯]/;
-
 /** The note box's left rule takes the level's colour (owner): Emergency and
  *  High the crimson mark, Medium warning amber, Low and below the quiet line
  *  grey. A mark, never text; the chip's word carries the level. */
@@ -113,39 +106,6 @@ function useNoteLineHeight(): number {
     const lineHeight = scaledTypeStyle(NOTE_TOKEN, scale)?.lineHeight ?? TYPE_SCALE[NOTE_TOKEN].lineHeight;
     return lineHeight * (fontScale || 1);
 }
-
-/** The note's words rising in one by one over the laid-out (hidden) note. */
-const WordReveal: React.FC<{ text: string; maxHeight?: number }> = ({ text, maxHeight }) => {
-    const note = useNotePanel();
-    const words = text.split(' ').filter(Boolean);
-    const stagger = Math.min(NOTE_REVEAL.stagger, (NOTE_REVEAL.total - NOTE_REVEAL.word) / Math.max(1, words.length));
-    return (
-        <View
-            pointerEvents="none"
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-            testID="note-word-reveal"
-            // End-aligned like the final text (a row mirrors itself in RTL), so the
-            // words never jump sides when the reveal hands over.
-            style={{ position: 'absolute', top: 0, left: 0, right: 0, maxHeight, overflow: 'hidden', flexDirection: 'row', flexWrap: 'wrap' }}
-        >
-            {words.map((w, i) => (
-                <Animated.View
-                    key={`${i}:${w}`}
-                    entering={FadeInUp.duration(NOTE_REVEAL.word)
-                        .delay(Math.round(i * stagger))
-                        .withInitialValues({ opacity: 0, transform: [{ translateY: 2 }] })}
-                >
-                    {/* The space LEADS each word but the first: a trailing one would
-                        hold every line one space short of the end edge. */}
-                    <Text size={NOTE_TOKEN} bold style={{ color: note.ink }}>
-                        {i ? ` ${w}` : w}
-                    </Text>
-                </Animated.View>
-            ))}
-        </View>
-    );
-};
 
 /**
  * The AI note block, ONE layout for the Feed card and the detail screen.
@@ -208,7 +168,7 @@ const FactsNote: React.FC<{
                 <RelevanceChip relevance={relevance} />
                 {!suppressFailedCaption ? (
                     <Animated.View
-                        exiting={state === 'writing' ? FadeOutUp.duration(180) : undefined}
+                        exiting={state === 'writing' ? appearOut() : undefined}
                         style={{ flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 4 }}
                         {...hideSlot}
                     >
@@ -252,9 +212,8 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
     belowGate = false,
     showTranslatedGlyph = false,
 }) => {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const lineHeight = useNoteLineHeight();
-    const motion = useMotionAllowed();
     const note = useNotePanel(false, relevance);
     const pending = !reason ? pendingMode : undefined;
     const skipNotes = useMeraProtocolStore((st) => st.skipNotes);
@@ -264,19 +223,6 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
     const [sawWriting, setSawWriting] = useState(pending === 'writing');
     if (pending === 'writing' && !sawWriting) setSawWriting(true);
     const revealing = !!reason && sawWriting;
-    const [revealDone, setRevealDone] = useState(false);
-    const wordByWord =
-        revealing &&
-        !revealDone &&
-        motion &&
-        // The note is written in English; a translated app fades it whole.
-        (i18n.language ?? 'en').startsWith('en') &&
-        !NO_SPACE_SCRIPT.test(reason);
-    useEffect(() => {
-        if (!wordByWord) return;
-        const timer = setTimeout(() => setRevealDone(true), NOTE_REVEAL.total + 50);
-        return () => clearTimeout(timer);
-    }, [wordByWord]);
 
     // Fixed box on the Feed: badge row + the reserved lines, scaled with the
     // text, so writing, note and held all draw the same height.
@@ -312,7 +258,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
         );
     }
 
-    const noteStyle = { color: note.ink, ...(wordByWord ? { opacity: 0 } : null) };
+    const noteStyle = { color: note.ink };
     return (
         <NoteWithRule ruleColor={note.ruleColor} testID={testID}>
         <Box testID={testID} className="px-3 pb-3" style={boxStyle}>
@@ -328,7 +274,7 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
             {reason ? (
                 <Animated.View
                     style={{ marginTop: 4 }}
-                    entering={revealing && !wordByWord ? FadeIn.duration(NOTE_REVEAL.word) : undefined}
+                    entering={revealing ? appearIn() : undefined}
                     testID={testID ? `${testID}-text` : undefined}
                 >
                     <TranslatableDynamic
@@ -342,9 +288,6 @@ const ReasonNote: React.FC<ReasonNoteProps> = ({
                         failedGlyph={onNoteDisplayChange ? 'spokenByHost' : 'button'}
                         onDisplayChange={onNoteDisplayChange ? (d) => onNoteDisplayChange(d.displayedText, d.translationFailed) : undefined}
                     />
-                    {wordByWord ? (
-                        <WordReveal text={reason} maxHeight={maxNoteLines ? maxNoteLines * lineHeight : undefined} />
-                    ) : null}
                 </Animated.View>
             ) : null}
         </Box>

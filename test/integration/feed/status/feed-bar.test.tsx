@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { DashboardStatsCard } from '@/components/custom/for-you/DashboardStatsCard';
-import { resetStatusCard } from '@/components/custom/for-you/feed-status-card';
+import { resetStatusCard, setStatusCardExpanded } from '@/components/custom/for-you/feed-status-card';
 import { addFact } from '@/lib/database/services/fact-service';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
@@ -24,6 +24,7 @@ jest.mock('react-native-reanimated', () => {
     Easing: { bezier: () => () => 0, linear: () => 0, inOut: () => () => 0, out: () => () => 0, in: () => () => 0, ease: () => 0, cubic: () => 0 },
     Keyframe: class { duration() { return this; } },
     FadeInDown: {},
+    FadeIn: { duration() { return this; }, reduceMotion() { return this; } }, FadeOut: { duration() { return this; }, reduceMotion() { return this; } }, ReduceMotion: { Never: 'never' },
     FadeOutUp: {},
     useReducedMotion: () => true,
     useSharedValue: (v: unknown) => R.useRef({ value: v, set(n: unknown) { this.value = n; } }).current,
@@ -98,6 +99,7 @@ it('a stuck state keeps the bar to one short line; the full message waits in the
   mockCounts = { articleCount: 0, analysedCount: 0, relevantCount: 0, readCount: 0 };
   // The test database is emptied between tests; the zero states need a fact.
   await addFact('I follow racing');
+  setStatusCardExpanded(true); // the panel mounts only while open
   await render(<DashboardStatsCard testID="feed-status-card" />);
   const lead = screen.getByTestId('feed-status-lead', H);
   expect(lead).toHaveProp('numberOfLines', 1);

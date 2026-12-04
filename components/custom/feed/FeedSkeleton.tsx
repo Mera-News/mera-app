@@ -25,7 +25,7 @@ const FeedSkeleton: React.FC = () => {
     const { trackFill: BAR, surface: SURFACE } = useColors();
     return (
     <Appear
-        rise={0}
+       
         testID="feed-skeleton"
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"

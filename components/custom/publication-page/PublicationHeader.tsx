@@ -286,7 +286,7 @@ const PublicationHeader: React.FC<PublicationHeaderProps> = ({
                 {scoreReserved ? (
                     <View testID="publication-score-slot" style={{ marginTop: 6, minHeight: lineHeight }}>
                         {readingScore != null && reportPublisherId ? (
-                            <Appear rise={0}>
+                            <Appear>
                                 <View
                                     testID="publication-score-frame"
                                     style={{ marginTop: -5, paddingTop: 5, marginBottom: -21, paddingBottom: 21 }}

@@ -128,7 +128,7 @@ const UnsaveBubble: React.FC<Props> = ({ anchor, item, onRemove, onClose }) => {
       />
       <Appear
         show={!leaving}
-        rise={0}
+       
         pointerEvents="box-none"
         testID="unsave-bubble-box"
         style={[styles.box, { top }]}

@@ -44,9 +44,7 @@ import type { Verdict } from '@/lib/stores/feed-order-store';
 import { MessageSquareWarning, Bookmark, Crosshair, Share, Share2, SearchCheck, Ellipsis } from 'lucide-react-native';
 import { Platform, ToastAndroid, View, type ViewInstance } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
 import { hapticLight } from '@/lib/haptics';
-import { SPRING } from '@/lib/motion';
 import { COLORS, tint, useColors, type ThemeColors } from '@/lib/theme/tokens';
 import { useTranslation } from 'react-i18next';
 import UnsaveBubble, { type BubbleAnchor } from './UnsaveBubble';
@@ -56,20 +54,6 @@ import type { ArchiveMenuItem } from './use-archive-menu-item';
  *  row keeps its spacing (never hitSlop: QA measures that as the glyph). */
 const FRAME = { width: 44, height: 44, margin: -8, alignItems: 'center', justifyContent: 'center' } as const;
 
-/** The one small bounce: pops to 118% and settles when `on` turns true while
- *  mounted (never on mount). Reduce Motion: the fill only. */
-const Pop: React.FC<{ on: boolean; children: React.ReactNode }> = ({ on, children }) => {
-  const scale = useSharedValue(1);
-  const was = useRef(on);
-  useEffect(() => {
-    if (on && !was.current) {
-      scale.value = withSequence(withSpring(1.18, SPRING.like), withSpring(1, SPRING.like));
-    }
-    was.current = on;
-  }, [on, scale]);
-  const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
-  return <Animated.View style={style}>{children}</Animated.View>;
-};
 const ICON_SIZE = 27;
 const STROKE = 1.8;
 
@@ -224,9 +208,7 @@ const CardActionBar: React.FC<CardActionBarProps> = ({
         accessibilityState={{ selected: answered }}
         accessibilityLabel={feedbackLabel}
       >
-        <Pop on={answered}>
-          <MessageSquareWarning size={iconSize} strokeWidth={STROKE} color={answered ? GIVEN : WHITE} />
-        </Pop>
+        <MessageSquareWarning size={iconSize} strokeWidth={STROKE} color={answered ? GIVEN : WHITE} />
       </Pressable>
 
       {onToggleSave ? (
