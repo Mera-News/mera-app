@@ -1,6 +1,7 @@
 // The pack-missing line's Get button: the only path that may show Apple's download sheet.
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
+import { renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { translatePageBatch, bumpPageEpoch } from '@/lib/translation-service';
 import { initI18nEn } from '@/test/helpers';
@@ -55,7 +56,7 @@ const view = () => (require('mera-news-browser') as any).__view as { props: any;
 const PAGE = { url: 'https://pub.com/story', declaredLanguage: 'fr', sample: 'Bonjour' };
 
 const mountWithMissingPack = async () => {
-  await render(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
+  await renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
   await waitFor(() => expect(view().props).not.toBeNull());
   await act(async () => {
     expect(await view().props.translation.resolveSource(PAGE)).toBeNull();

@@ -9,7 +9,8 @@ import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { BrowserView } from 'mera-news-browser';
-import React, { useState } from 'react';
+import { useNavigation } from 'expo-router';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -43,6 +44,11 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const b = useBrowserScreen(params);
   // The bar grows with Dynamic Type; panels hang from its measured bottom.
   const [barBottom, setBarBottom] = useState(insets.top + FRAME);
+  // iOS pins a full-window overlay to the key window when it mounts before the modal is up, which leaves it under the modal for good: mount the deck once the open transition ends.
+  // The stack's transitionEnd is not in the core event map.
+  const navigation = useNavigation() as unknown as { addListener: (event: 'transitionEnd', cb: (e: { data: { closing: boolean } }) => void) => () => void };
+  const [presented, setPresented] = useState(false);
+  useEffect(() => navigation.addListener('transitionEnd', (e) => { if (!e.data.closing) setPresented(true); }), [navigation]);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
@@ -118,7 +124,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
         </BrowserPanel>
       ) : null}
       {/* The root deck steps aside over the browser; this one attaches with the modal, so it paints above it. */}
-      <ToastDeck host="browser" />
+      {presented ? <ToastDeck host="browser" /> : null}
     </View>
   );
 };

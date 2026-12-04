@@ -311,6 +311,7 @@ export function useBrowserScreen(p: BrowserParams) {
     async (code: string | 'original') => {
       setPanel(null);
       if (getting) return;
+      afterModels.current = null; // a new pick replaces any earlier one still waiting for its models
       if (code === 'original') {
         offUrl.current = navRef.current.url;
         setTranslationOn(false);
@@ -362,7 +363,9 @@ export function useBrowserScreen(p: BrowserParams) {
     const prev = navRef.current;
     if (prev.url === e.url && prev.canGoBack === e.canGoBack && prev.canGoForward === e.canGoForward) return;
     navRef.current = { url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward };
-    if (pageKey(prev.url) !== pageKey(e.url)) setPageSource(null);
+    if (pageKey(prev.url) !== pageKey(e.url)) {
+      setPageSource(null);
+    }
     setNav(navRef.current);
     // Original holds for the page it was picked on; the next page translates again.
     if (offUrl.current && pageKey(offUrl.current) !== pageKey(e.url)) {

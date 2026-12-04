@@ -1,7 +1,8 @@
 // On the ML Kit path a missing model downloads with no status line in the browser (the download toast
 // says it, the chip spins). The Apple path keeps its line: language-chip.test.tsx asserts it.
-import { act, render, screen, waitFor } from '@testing-library/react-native';
+import { act, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
+import { renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { __resetLanguageModelsForTests, useLanguageModels } from '@/lib/translation/language-models';
 import { initI18nEn } from '@/test/helpers';
@@ -63,7 +64,7 @@ jest.mock('mera-news-browser', () => {
 
 const view = () => (require('mera-news-browser') as any).__view as { props: any; mounts: number };
 const PAGE = { url: 'https://pub.com/story', declaredLanguage: 'fr', sample: 'Bonjour' };
-const mount = () => render(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
+const mount = () => renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
 
 // The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
 jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));
@@ -111,5 +112,25 @@ describe('ML Kit path', () => {
       useLanguageModels.setState((s) => ({ states: { ...s.states, fr: 'onPhone', en: 'onPhone', de: 'onPhone' } }));
     });
     await waitFor(() => expect(view().mounts).toBe(before + 1));
+  });
+
+  it('does not reload a later page when the models of an earlier failed page land', async () => {
+    await mount();
+    await waitFor(() => expect(view().props).not.toBeNull());
+    let done!: Promise<unknown>;
+    await act(async () => {
+      done = view().props.translation.resolveSource(PAGE);
+    });
+    await waitFor(() => expect(mockModels.release).not.toBeNull());
+    await act(async () => {
+      mockModels.release?.(false);
+      await done;
+    });
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/other', canGoBack: true, canGoForward: false }));
+    const before = view().mounts;
+    await act(async () => {
+      useLanguageModels.setState((s) => ({ states: { ...s.states, fr: 'onPhone', en: 'onPhone', de: 'onPhone' } }));
+    });
+    expect(view().mounts).toBe(before);
   });
 });

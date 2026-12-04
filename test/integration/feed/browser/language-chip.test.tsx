@@ -1,7 +1,8 @@
 // The language chip and the two expanding panels. Fakes sit at the module edge: the native
 // translator (expo-translate-text), the pack questions (lang-packs) and the browser view.
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
+import { renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { pageLanguageOptions } from '@/lib/browser/language-options';
 import { initI18nEn } from '@/test/helpers';
@@ -61,7 +62,7 @@ const view = () => (require('mera-news-browser') as any).__view as { props: any;
 const PACKS: Record<string, string> = { en: 'installed', de: 'installed', es: 'downloadable', hi: 'downloadable' };
 const labels = () => screen.getAllByRole('radio').map((r) => r.props.accessibilityLabel);
 
-const mount = () => render(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
+const mount = () => renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
 const state = async (e: { state: string; source?: string; target: string }) => {
   await waitFor(() => expect(view().props).not.toBeNull());
   await act(async () => view().props.onTranslationState(e));

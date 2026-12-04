@@ -1,7 +1,8 @@
 // The browser screen: the approved controls, and a handoff to another app.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import { Linking } from 'react-native';
+import { finishOpening, renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { getSetting } from '@/lib/database/services/setting-service';
 import { BROWSER_RESUME_KEY } from '@/lib/browser/site-keep';
@@ -39,14 +40,22 @@ jest.mock('mera-news-browser', () => {
 
 const viewProps = () => (require('mera-news-browser') as any).__view.props;
 const mount = async () =>
-  await render(<BrowserScreen url="https://pub.com/story?x=1" publicationName="The Pub" sourceLanguage="de" translate="1" />);
+  await renderInModal(<BrowserScreen url="https://pub.com/story?x=1" publicationName="The Pub" sourceLanguage="de" translate="1" />);
 
+jest.mock('@/components/custom/toast/ToastDeck', () => ({ __esModule: true, default: () => require('react').createElement(require('react-native').View, { testID: 'toast-deck' }) }));
 // The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
 jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));
 
 beforeAll(initI18nEn);
 
 describe('BrowserScreen', () => {
+  it('mounts its toast deck only once the modal has opened', async () => {
+    await renderInModal(<BrowserScreen url="https://pub.com/story" />, { opened: false });
+    expect(screen.queryByTestId('toast-deck')).toBeNull();
+    await act(async () => finishOpening());
+    expect(screen.getByTestId('toast-deck')).toBeTruthy();
+  });
+
   it('draws the top bar and nothing else until there is something to say', async () => {
     await mount();
     for (const id of ['browser-close', 'browser-back', 'browser-forward', 'browser-more']) expect(screen.getByTestId(id)).toBeTruthy();
@@ -83,7 +92,7 @@ describe('BrowserScreen', () => {
     const { useStarredPublicationsStore } = require('@/components/custom/cards/starred-publications');
     useStarredPublicationsStore.setState({ names: new Set(['the pub']) });
     await setSetting(BROWSER_KEPT_SITES_KEY, JSON.stringify({ 'pub.com': ['the pub'] }));
-    await render(<BrowserScreen url="https://pub.com/other" />);
+    await renderInModal(<BrowserScreen url="https://pub.com/other" />);
     await waitFor(() => expect(viewProps()?.container).toEqual({ kind: 'site', key: 'pub.com' }));
     fireEvent.press(screen.getByTestId('browser-more'));
     expect((await screen.findByTestId('browser-menu-storage')).props.children).toBe('Kept because you prefer The Pub');
