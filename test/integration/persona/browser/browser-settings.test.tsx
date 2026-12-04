@@ -31,6 +31,26 @@ describe('browser settings store', () => {
   });
 });
 
+describe('Global Privacy Control setting', () => {
+  it('is off by default, persists, hydrates and resets', async () => {
+    expect(useBrowserSettingsStore.getState().gpc).toBe(false);
+    useBrowserSettingsStore.getState().setGpc(true);
+    await waitFor(async () => expect(await getSetting('browser_gpc')).toBe('true'));
+    useBrowserSettingsStore.getState().reset();
+    expect(useBrowserSettingsStore.getState().gpc).toBe(false);
+    await useBrowserSettingsStore.getState().hydrate();
+    expect(useBrowserSettingsStore.getState().gpc).toBe(true);
+  });
+
+  it('the switch row writes it', async () => {
+    const { getByTestId, getByText } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    expect(getByText('Ask sites not to sell or share my data')).toBeTruthy();
+    fireEvent(getByTestId('browser-gpc'), 'valueChange', true);
+    await waitFor(async () => expect(await getSetting('browser_gpc')).toBe('true'));
+    expect(useBrowserSettingsStore.getState().gpc).toBe(true);
+  });
+});
+
 describe('Settings > Browser screen', () => {
   it('each cookie banner choice writes the setting', async () => {
     const { getByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);

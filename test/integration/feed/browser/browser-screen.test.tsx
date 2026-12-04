@@ -171,7 +171,7 @@ describe('BrowserScreen', () => {
     });
     await mount();
     await waitFor(() => expect(viewProps()).not.toBeNull());
-    await viewProps().onExternalUrl({ url: 'bankapp://pay', reason: 'scheme' });
+    await viewProps().onExternalUrl({ url: 'bankapp://pay', reason: 'scheme', userGesture: true });
     await waitFor(() => expect(seen).toHaveLength(1));
     expect(JSON.parse(seen[0]!)).toMatchObject({ siteKey: 'pub.com', publicationName: 'The Pub' });
     expect(holdRestartAcrossPurchase).toHaveBeenCalledWith('browser-handoff');

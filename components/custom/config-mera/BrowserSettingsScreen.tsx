@@ -2,6 +2,7 @@ import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Pressable } from '@/components/ui/pressable';
+import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { deleteAllSiteData } from '@/lib/browser/browser-state';
 import type { CookieMode } from '@/lib/browser/site-keep';
@@ -35,6 +36,8 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const endClearance = useListEndClearance();
   const cookieMode = useBrowserSettingsStore((s) => s.cookieMode);
   const setCookieMode = useBrowserSettingsStore((s) => s.setCookieMode);
+  const gpc = useBrowserSettingsStore((s) => s.gpc);
+  const setGpc = useBrowserSettingsStore((s) => s.setGpc);
   // zh-TW on iOS stays on Apple's Translation, which manages its own languages; a build without ML Kit has none to list.
   const appLanguage = useAppLanguageStore((s) => s.appLanguage);
   const pageLanguages = usesMlKit(appLanguage) && mlkitAvailable();
@@ -89,6 +92,13 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                 {cookieMode === mode ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
               </Pressable>
             ))}
+          </Group>
+          <Group>
+            <Row
+              testID="browser-gpc-row"
+              title={t('browser.settings.gpc')}
+              trailing={<Switch testID="browser-gpc" value={gpc} onToggle={setGpc} size="md" accessibilityLabel={t('browser.settings.gpc')} />}
+            />
           </Group>
           <View style={{ marginTop: 12, marginBottom: 12 }}>
             <Help>{t(capabilities().siteContainers ? 'browser.settings.keepNote' : 'browser.menu.shared')}</Help>
