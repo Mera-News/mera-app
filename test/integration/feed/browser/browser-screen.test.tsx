@@ -123,8 +123,9 @@ describe('BrowserScreen', () => {
 
   it('draws the top bar and nothing else until there is something to say', async () => {
     await mount();
-    for (const id of ['browser-back', 'browser-forward', 'browser-more']) expect(screen.getByTestId(id)).toBeTruthy();
-    expect(screen.queryByTestId('browser-close')).toBeNull();
+    for (const id of ['browser-back', 'browser-more']) expect(screen.getByTestId(id)).toBeTruthy();
+    // Owner: one back, no close and no forward.
+    for (const id of ['browser-close', 'browser-forward']) expect(screen.queryByTestId(id)).toBeNull();
     expect(screen.getByTestId('browser-host').props.children).toBe('pub.com');
     expect(screen.queryByTestId('browser-status')).toBeNull();
     await waitFor(() => expect(viewProps()).not.toBeNull());
@@ -132,13 +133,9 @@ describe('BrowserScreen', () => {
     expect(viewProps().translation).toBeDefined();
   });
 
-  it('enables forward from the page, and shows one status line', async () => {
+  it('shows one status line', async () => {
     await mount();
     await waitFor(() => expect(viewProps()).not.toBeNull());
-    expect(screen.getByTestId('browser-forward').props.accessibilityState.disabled).toBe(true);
-    const { act } = require('@testing-library/react-native');
-    await act(async () => viewProps().onNavigation({ url: 'https://pub.com/b', canGoBack: true, canGoForward: true }));
-    expect(screen.getByTestId('browser-forward').props.accessibilityState.disabled).toBe(false);
     await act(async () => viewProps().onPopupBlocked({ url: 'https://ads.example' }));
     expect(screen.getByTestId('browser-status')).toBeTruthy();
     expect(screen.getByText('Blocked a pop-up')).toBeTruthy();

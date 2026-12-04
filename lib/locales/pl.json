@@ -3493,7 +3493,6 @@
   "browser": {
     "close": "Zamknij",
     "back": "Wstecz",
-    "forward": "Dalej",
     "more": "Więcej opcji",
     "secure": "Bezpieczne połączenie",
     "state": {

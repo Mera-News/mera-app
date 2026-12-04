@@ -3342,7 +3342,6 @@
   "browser": {
     "close": "Close",
     "back": "Back",
-    "forward": "Forward",
     "more": "More options",
     "secure": "Secure connection",
     "state": {

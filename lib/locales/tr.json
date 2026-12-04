@@ -3343,7 +3343,6 @@
   "browser": {
     "close": "Kapat",
     "back": "Geri",
-    "forward": "İleri",
     "more": "Diğer seçenekler",
     "secure": "Güvenli bağlantı",
     "state": {

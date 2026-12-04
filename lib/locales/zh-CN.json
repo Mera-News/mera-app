@@ -3315,7 +3315,6 @@
   "browser": {
     "close": "关闭",
     "back": "返回",
-    "forward": "前进",
     "more": "更多选项",
     "secure": "安全连接",
     "state": {

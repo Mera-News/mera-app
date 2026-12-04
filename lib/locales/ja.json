@@ -3315,7 +3315,6 @@
   "browser": {
     "close": "閉じる",
     "back": "戻る",
-    "forward": "進む",
     "more": "その他のオプション",
     "secure": "安全な接続",
     "state": {

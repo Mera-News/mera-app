@@ -96,7 +96,6 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           )}
         </View>
         {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
-        <IconButton testID="browser-forward" label={t('browser.forward')} icon="chevron-right" onPress={() => b.view.current?.goForward()} disabled={!b.nav.canGoForward} />
         <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
       </View>
       <Appear show={b.statusVisible} rise={0}>

@@ -3349,7 +3349,6 @@
   "browser": {
     "close": "Fechar",
     "back": "Voltar",
-    "forward": "Avançar",
     "more": "Mais opções",
     "secure": "Conexão segura",
     "state": {

@@ -3317,7 +3317,6 @@
   "browser": {
     "close": "Đóng",
     "back": "Quay lại",
-    "forward": "Tiến tới",
     "more": "Thêm tùy chọn",
     "secure": "Kết nối an toàn",
     "state": {

@@ -3341,7 +3341,6 @@
   "browser": {
     "close": "Sluiten",
     "back": "Terug",
-    "forward": "Vooruit",
     "more": "Meer opties",
     "secure": "Beveiligde verbinding",
     "state": {

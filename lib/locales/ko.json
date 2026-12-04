@@ -3315,7 +3315,6 @@
   "browser": {
     "close": "닫기",
     "back": "뒤로",
-    "forward": "앞으로",
     "more": "더보기 옵션",
     "secure": "안전한 연결",
     "state": {
