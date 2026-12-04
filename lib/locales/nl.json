@@ -437,9 +437,6 @@
         "line": "Om belangrijk nieuws te vinden dat je nog niet zoekt, voegen we wat feiten over jou toe.",
         "continue": "Doorgaan"
       },
-      "options": {
-        "asWritten": "{{text}} (zoals ik het schreef)"
-      },
       "recap": {
         "line": "Geweldig! Je volgt {{stories}} en hebt {{facts}} toegevoegd. Wil je meer feiten toevoegen of meer verhalen volgen? Tik dan waar je ook bent in de app op de Mera-knop. Laten we je ervaring nog meer van jou maken.",
         "stories_one": "{{count}} verhaal",

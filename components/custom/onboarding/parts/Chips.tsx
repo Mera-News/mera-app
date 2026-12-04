@@ -1,8 +1,11 @@
 // A wrapping row of chips (boards 53, 55, 57, 59): 36 high, radius 18, a 1 px line border, 15 pt text.
 // With `onPress` each chip is a button that picks (today's topics, fact ideas); without it they are
-// read-only and filled with ink (the topics Mera will track).
+// read-only and filled with ink (the topics Mera will track). Labels show in the app language; the text
+// itself stays the retrieval key (as in the chat's topic chips).
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 
 import { useColors } from '@/lib/theme/tokens';
 
@@ -39,7 +42,14 @@ export default function Chips({ items, onPress, groupLabel, testID }: ChipsProps
                     styles.chip,
                     on ? { backgroundColor: colors.ink, borderColor: colors.ink } : { borderColor: colors.line },
                 ];
-                const label = <Text style={[styles.text, { color: on ? colors.base : colors.ink }, dir.text]}>{item.label}</Text>;
+                const label = (
+                    <TranslatableDynamic
+                        text={item.label}
+                        style={{ ...styles.text, color: on ? colors.base : colors.ink, ...dir.text }}
+                        numberOfLines={1}
+                        failedGlyph="decorative"
+                    />
+                );
                 return onPress ? (
                     <Pressable key={item.key} onPress={() => onPress(item)} accessibilityRole="button" style={chip} testID={item.testID}>
                         {label}

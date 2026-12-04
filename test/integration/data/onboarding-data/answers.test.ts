@@ -58,10 +58,30 @@ describe('country', () => {
 
         await saveOnboardingCountry('pt');
         expect((await countryRows()).map((r) => r.countryCode)).toEqual(['PT']);
-        expect(await getFacts()).toEqual([]); // the country is never a fact
         expect((await counts()).country).toBe('PT');
         // No persona yet: the sync is owed, not dropped (background.test covers it running).
         expect(trigger).not.toHaveBeenCalled();
+    });
+
+    it('is also the keyed home fact, replaced on a change, and the fact pages do not count it', async () => {
+        await saveOnboardingCountry('nl');
+        await saveOnboardingCountry('NL'); // the same country writes nothing new
+        const homes = async () => (await getFacts()).map((f) => [f.statement, f.questionnaireAttribute ?? null]);
+        expect(await homes()).toEqual([['Lives in the Netherlands', CANONICAL_LOCATION_KEY]]);
+
+        await saveOnboardingCountry('pt');
+        expect(await homes()).toEqual([['Lives in Portugal', CANONICAL_LOCATION_KEY]]); // replaced, never a second home
+        expect((await counts()).facts).toBe(0);
+
+        await saveOnboardingFact('Commutes to Zuidas by bike');
+        expect((await counts()).facts).toBe(1);
+    });
+
+    it('adds no country fact over a home the reader already gave', async () => {
+        await addFact('Lives in Manhattan', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        await saveOnboardingCountry('us');
+        expect((await getFacts()).map((f) => f.statement)).toEqual(['Lives in Manhattan']);
+        expect((await counts()).facts).toBe(1);
     });
 });
 

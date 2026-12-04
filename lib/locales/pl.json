@@ -489,9 +489,6 @@
         "line": "Aby znaleźć ważne wiadomości, o które jeszcze nie pytasz, dodajmy kilka faktów o tobie.",
         "continue": "Kontynuuj"
       },
-      "options": {
-        "asWritten": "{{text}} (zapisane dokładnie tak, jak wpisano)"
-      },
       "recap": {
         "line": "Świetnie! Śledzisz {{stories}} i masz {{facts}}. Aby dodać więcej faktów lub śledzić więcej historii, dotknij przycisku Mera w dowolnym miejscu aplikacji. Zróbmy teraz tak, żeby aplikacja była jeszcze bardziej Twoja.",
         "stories_one": "{{count}} historia",

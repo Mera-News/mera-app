@@ -64,15 +64,31 @@ function contradicts(a: string | null, b: string | null): boolean {
 // deliberately not the destructive tint.
 
 
+/** What a tap decided, for a host outside a chat message (onboarding). */
+export type FactChoiceResolution =
+  | { outcome: 'added' | 'kept-both'; factId: string | null; statement: string }
+  | {
+      outcome: 'replaced';
+      factId: string | null;
+      statement: string;
+      replaced: { statement: string; attribute: string | null };
+    }
+  | { outcome: 'skipped' }
+  /** The commit threw; the card stays as it was, so a tap can try again. */
+  | { outcome: 'failed' };
+
 export interface FactChoiceCardProps {
   /** `${messageId}::${toolCallIndex}` — the tool result this group lives in. */
-  resultKey: string;
+  resultKey?: string;
   /** The tool call's staged result. The store holds overrides only, so the
    *  first tap of a turn has nothing to merge into without this. */
-  baseResult: Record<string, unknown>;
+  baseResult?: Record<string, unknown>;
   groupIndex: number;
   /** This group's own slot inside that result. NOT the array position. */
-  groupId: string;
+  groupId?: string;
+  /** Given: the card lives outside a chat message. Each tap is handed here and nothing is written
+   *  to the chat store; the host replaces the card (it has no settled view of its own). */
+  onResolved?: (resolution: FactChoiceResolution) => void;
   options: string[];
   questionnaireAttribute: string | null;
   /** The user skipped this group: render the one-line state with Undo. */
@@ -97,6 +113,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   stale = false,
   replacesFactId = null,
   topicSkillId = null,
+  onResolved,
 }) => {
   const appearIn = useAppearEntering();
   const styles = useStyles();
@@ -244,17 +261,29 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
         mode === 'keep-both' && replacesFactId
           ? conflicts.filter((c) => c.existingFactId !== replacesFactId)
           : conflicts;
+      if (onResolved) {
+        const factId = savedFacts[0]?.id ?? null;
+        onResolved(
+          mode === 'keep-both'
+            ? { outcome: 'kept-both', factId, statement }
+            : replacesFactId && isReplace && replaces
+              ? { outcome: 'replaced', factId, statement, replaced: { statement: replaces.statement, attribute: replaces.attribute } }
+              : { outcome: 'added', factId, statement },
+        );
+        return;
+      }
       // Only THIS group's slot changes. Every sibling keeps its own state.
       resolveGroup(
-        resultKey,
-        groupId,
+        resultKey!,
+        groupId!,
         { status: 'saved', statements: [statement], savedFacts, conflicts: shown },
-        baseResult,
+        baseResult!,
       );
       void hapticSuccess();
       announce();
     } catch (err) {
       logger.error('[FactChoiceCard] commit failed', err, { resultKey, groupId, groupIndex });
+      onResolved?.({ outcome: 'failed' });
     } finally {
       setBusy(false);
     }
@@ -266,11 +295,15 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     // Nothing was ever written, so there is nothing to undo in the DATA — this
     // records the choice so the composer unblocks. The card keeps its options so
     // Undo can restore it exactly.
+    if (onResolved) {
+      onResolved({ outcome: 'skipped' });
+      return;
+    }
     resolveGroup(
-      resultKey,
-      groupId,
+      resultKey!,
+      groupId!,
       { status: 'dismissed', options, questionnaireAttribute },
-      baseResult,
+      baseResult!,
     );
     announce();
   };
@@ -280,7 +313,8 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     void hapticLight();
     // Removing the entry returns the group to pending, which re-blocks the
     // composer — correct: an unanswered question is unanswered again.
-    resolveGroup(resultKey, groupId, undefined, baseResult);
+    if (onResolved) return;
+    resolveGroup(resultKey!, groupId!, undefined, baseResult!);
     announce();
   };
 

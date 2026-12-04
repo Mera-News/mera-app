@@ -422,9 +422,6 @@
         "line": "Untuk menemukan berita penting yang belum Anda cari, mari tambahkan beberapa fakta tentang Anda.",
         "continue": "Lanjutkan"
       },
-      "options": {
-        "asWritten": "{{text}} (seperti yang saya tulis)"
-      },
       "recap": {
         "line": "Hebat! Anda mengikuti {{stories}} dan menambahkan {{facts}}. Untuk menambahkan fakta atau mengikuti cerita lainnya, ketuk tombol Mera di mana saja dalam aplikasi. Sekarang mari kita buat pengalaman Anda makin terasa milik Anda.",
         "stories_one": "{{count}} story",

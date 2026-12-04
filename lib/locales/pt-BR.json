@@ -439,9 +439,6 @@
         "line": "Para encontrar notícias importantes que você ainda não está procurando, vamos adicionar alguns fatos sobre você.",
         "continue": "Continuar"
       },
-      "options": {
-        "asWritten": "{{text}} (como eu escrevi)"
-      },
       "recap": {
         "line": "Incrível! Você seguiu {{stories}} e adicionou {{facts}}. Para adicionar mais fatos ou seguir mais histórias, toque no botão da Mera em qualquer lugar do app. Agora vamos deixar a sua experiência ainda mais com a sua cara.",
         "stories_one": "{{count}} história",

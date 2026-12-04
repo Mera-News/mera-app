@@ -423,9 +423,6 @@
         "line": "Để tìm những tin tức quan trọng mà bạn chưa tìm kiếm, hãy thêm vài thông tin về bạn.",
         "continue": "Tiếp tục"
       },
-      "options": {
-        "asWritten": "{{text}} (đúng như tôi đã viết)"
-      },
       "recap": {
         "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Để thêm thông tin hoặc theo dõi thêm câu chuyện, hãy chạm vào nút Mera ở bất kỳ đâu trong ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",
         "stories_one": "{{count}} câu chuyện",

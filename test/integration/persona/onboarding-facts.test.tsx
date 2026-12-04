@@ -1,7 +1,8 @@
-// The fact ask page at its seam: the real step and the in-memory database; the model calls and the fact
-// writer are faked at the screen's seam (flow/deps). The data area tests what a save writes, the model area
-// what Mera answers; this file covers what the page decides: the cycling examples, the matches under the
-// blank, that a tap only fills the blank, that Continue saves, and how a saved fact is edited.
+// The fact ask page at its seam: the real step, the chat's real fact card and the in-memory database; the
+// model calls, the card's commit and the fact writer are faked at their seams (flow/deps, fact-commit). The
+// data area tests what a save writes, the model area what Mera answers; this file covers what the page
+// decides: the cycling examples, Mera's readings on the chat's fact card, that nothing saves before a tap,
+// that a home replaces the one on file, and how a saved fact is edited.
 import React from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
@@ -11,12 +12,22 @@ import { createBackRegistry, OnboardingBackContext } from '@/components/custom/o
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import FactsStep from '@/components/custom/onboarding/steps/FactsStep';
 import { addFact } from '@/lib/database/services/fact-service';
+import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { initI18nEn } from '@/test/helpers';
 import { resetPickSlots } from '@/lib/onboarding-data/slots';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 
-const mockSave = jest.fn(async (_statement: string, _opts?: object) => ({ factId: 'fact-1' }));
+type Commit = { statement: string; skillId?: string; questionnaire?: { attribute?: string }; replaces?: string };
+const mockCommit = jest.fn(async (choices: Commit[]) => ({
+    savedFacts: [{ id: 'fact-1', statement: choices[0].statement }],
+    conflicts: [] as unknown[],
+}));
+jest.mock('@/lib/chat-tools/fact-commit', () => ({
+    ...jest.requireActual('@/lib/chat-tools/fact-commit'),
+    commitFactChoices: (choices: Commit[]) => mockCommit(choices),
+}));
+const mockSave = jest.fn(async (_statement: string, _opts?: object) => ({ factId: 'restored' }));
 const mockDelete = jest.fn(async (_id: string) => undefined);
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 const mockState = { reach: 'cloud', topicsStatus: 'ready' };
@@ -60,6 +71,13 @@ const typeAndClose = async (text: string) => {
 };
 const pressContinue = () => act(async () => action!.onPress());
 const toTopics = () => screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
+const card = () => screen.findByTestId('fact-choice-add-0', undefined, { timeout: 4000 });
+/** Tap a reading on the card (0 is preselected), then Add. */
+const add = async (option = 0) => {
+    await card();
+    if (option > 0) await fireEvent.press(screen.getByTestId(`fact-choice-option-0-${option}`));
+    await act(async () => fireEvent.press(screen.getByTestId('fact-choice-add-0')));
+};
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
@@ -67,6 +85,7 @@ beforeEach(() => {
     resetPickSlots();
     action = null;
     mockSave.mockClear();
+    mockCommit.mockClear();
     mockDelete.mockClear();
     mockClean.mockReset().mockResolvedValue(null);
     mockState.reach = 'cloud';
@@ -81,7 +100,7 @@ describe('find more topics', () => {
         mockClean.mockResolvedValue([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]);
         await open();
         await typeAndClose('fiets naar werk');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-0'));
+        await add();
         await toTopics();
     };
 
@@ -109,10 +128,10 @@ describe('find more topics', () => {
         let answer: (added: number) => void = () => undefined;
         mockFindMore.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
         await act(async () => fireEvent.press(screen.getByTestId('onboarding-topics-more')));
-        // The reader edits the blank (the fact goes) and picks a new version.
-        mockSave.mockResolvedValueOnce({ factId: 'fact-2' });
+        // The reader edits the blank (the fact goes) and adds a new version.
+        mockCommit.mockResolvedValueOnce({ savedFacts: [{ id: 'fact-2', statement: 'I cycle home' }], conflicts: [] });
         await typeAndClose('fiets naar huis');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-0'));
+        await add();
         await toTopics();
         await act(async () => answer(5));
         expect(screen.queryByText('Added 5 topics')).toBeNull();
@@ -137,8 +156,8 @@ describe('the empty blank', () => {
     });
 });
 
-describe('the matches', () => {
-    it('typing shows Mera’s matches after a short pause, like follow, the reader’s words last', async () => {
+describe('the readings', () => {
+    it('typing shows Mera’s readings on the chat’s fact card after a short pause, the reader’s words last', async () => {
         mockClean.mockResolvedValue([
             { display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' },
             { display: 'Ik fiets', statement: 'I cycle', skillId: 'topics/interest' },
@@ -147,9 +166,11 @@ describe('the matches', () => {
         await fireEvent.changeText(input(), 'fiets naar werk');
         expect(screen.queryByTestId('chat-sample')).toBeNull();
         // No Return and no keyboard close: the pause alone asks Mera.
-        await screen.findByTestId('onboarding-fact-pick-0', undefined, { timeout: 4000 });
-        expect(screen.getByText('Ik fiets naar mijn werk')).toBeTruthy();
-        expect(screen.getByText('fiets naar werk (as I wrote it)')).toBeTruthy();
+        await card();
+        expect(screen.getByTestId('fact-choice-option-0-0').props.accessibilityLabel).toBe('I cycle to work');
+        expect(screen.getByTestId('fact-choice-option-0-1').props.accessibilityLabel).toBe('I cycle');
+        expect(screen.getByTestId('fact-choice-option-0-2').props.accessibilityLabel).toBe('Fiets naar werk');
+        expect(mockCommit).not.toHaveBeenCalled();
     });
 
     it('asks from 3 characters only, and Return asks at once instead of after the pause', async () => {
@@ -163,14 +184,13 @@ describe('the matches', () => {
         expect(mockClean).toHaveBeenCalledTimes(1);
     });
 
-    it('a tap fills the blank and saves the fact; Mera’s mark shows until its topics land, then Continue', async () => {
+    it('Add saves the chosen reading with its skill; Mera’s mark shows until its topics land, then Continue', async () => {
         mockClean.mockResolvedValue([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]);
         await open();
         await typeAndClose('fiets naar werk');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-0'));
-        expect(input().props.value).toBe('Ik fiets naar mijn werk');
-        // Topics exist only for a saved fact: the tap saves it.
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('I cycle to work', { skillId: 'topics/commute' }));
+        await add();
+        expect(mockCommit).toHaveBeenCalledWith([expect.objectContaining({ statement: 'I cycle to work', skillId: 'topics/commute' })]);
+        expect(mockCommit.mock.calls[0][0][0].replaces).toBeUndefined();
         expect(screen.getByTestId('onboarding-thinking')).toBeTruthy();
         expect(action).toMatchObject({ enabled: false });
         await toTopics();
@@ -180,66 +200,132 @@ describe('the matches', () => {
 
         await pressContinue();
         expect(onDone).toHaveBeenCalled();
-        expect(mockSave).toHaveBeenCalledTimes(1);
+        expect(mockCommit).toHaveBeenCalledTimes(1);
+    });
+
+    it('Skip saves nothing, keeps the words and puts the card away until they change', async () => {
+        await open();
+        await typeAndClose('commute to Zuidas');
+        await card();
+        await act(async () => fireEvent.press(screen.getByTestId('fact-choice-dismiss-0')));
+        expect(mockCommit).not.toHaveBeenCalled();
+        expect(input().props.value).toBe('commute to Zuidas');
+        expect(screen.queryByTestId('fact-choice-add-0')).toBeNull();
+        await typeAndClose('commute to Sloterdijk');
+        expect(await card()).toBeTruthy();
     });
 
     it('failed topics offer a quiet retry, and Continue still goes on', async () => {
         mockState.topicsStatus = 'error';
         await open();
         await typeAndClose('have a pet');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await add();
         await fireEvent.press(await screen.findByTestId('onboarding-topics-retry', undefined, { timeout: 4000 }));
         expect(mockRetry).toHaveBeenCalled();
         expect(action).toMatchObject({ enabled: true });
     });
-    it('editing after the topics show deletes the fact, turns Continue off and brings the matches back', async () => {
+
+    it('editing after the topics show deletes the fact, turns Continue off and brings the card back', async () => {
         await open();
         await typeAndClose('commute to Zuidas');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await add();
         await toTopics();
         expect(action).toMatchObject({ enabled: true });
         await typeAndClose('commute to Sloterdijk');
-        expect(mockDelete).toHaveBeenCalledWith('fact-1');
+        await waitFor(() => expect(mockDelete).toHaveBeenCalledWith('fact-1'));
         expect(action).toMatchObject({ enabled: false });
-        expect(await screen.findByTestId('onboarding-fact-pick-own')).toBeTruthy();
+        expect(await card()).toBeTruthy();
     });
 
-    it('Back in the topics deletes the fact and returns to the pick with the words', async () => {
+    it('Back in the topics deletes the fact and returns to the card with the words', async () => {
         await open();
         await typeAndClose('commute to Zuidas');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await add();
         await toTopics();
         await act(() => void registry.closeTop());
-        expect(mockDelete).toHaveBeenCalledWith('fact-1');
+        await waitFor(() => expect(mockDelete).toHaveBeenCalledWith('fact-1'));
+        expect(mockSave).not.toHaveBeenCalled(); // nothing was replaced, nothing comes back
         expect(input().props.value).toBe('commute to Zuidas');
-        expect(await screen.findByTestId('onboarding-fact-pick-own')).toBeTruthy();
-    });
-    it('the as-written row stores the sentence exactly as shown', async () => {
-        await open();
-        await typeAndClose('commute to Zuidas');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
-        await waitFor(() => expect(mockSave).toHaveBeenCalledWith('Commute to Zuidas', {}));
+        expect(await card()).toBeTruthy();
     });
 
-    it('with Mera unreachable only the as-written row shows, and no call is made', async () => {
+    it('the as-written reading stores the sentence exactly as typed', async () => {
+        mockClean.mockResolvedValue([{ display: 'Ik pendel', statement: 'Commutes to Zuidas', skillId: 'topics/commute' }]);
+        await open();
+        await typeAndClose('commute to zuidas daily');
+        await add(1);
+        expect(mockCommit).toHaveBeenCalledWith([expect.objectContaining({ statement: 'Commute to zuidas daily' })]);
+    });
+
+    it('with Mera unreachable the card holds only the words as written, and no call is made', async () => {
         mockState.reach = 'none';
         await open();
         await typeAndClose('commute to Zuidas');
-        await screen.findByTestId('onboarding-fact-pick-own');
-        expect(screen.queryByTestId('onboarding-fact-pick-0')).toBeNull();
+        await card();
+        expect(screen.getByTestId('fact-choice-option-0-0').props.accessibilityLabel).toBe('Commute to Zuidas');
+        expect(screen.queryByTestId('fact-choice-option-0-1')).toBeNull();
         expect(mockClean).not.toHaveBeenCalled();
     });
 
     it('a failed save says so and stays on the page', async () => {
         const error = jest.spyOn(toastManager, 'showError').mockImplementation(() => undefined);
-        mockSave.mockRejectedValueOnce(new Error('offline'));
+        mockCommit.mockRejectedValueOnce(new Error('offline'));
         await open();
         await typeAndClose('commute to Zuidas');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
-        await pressContinue();
+        await add();
         expect(error).toHaveBeenCalledWith("Couldn't save this fact. Try again.", '');
+        expect(screen.queryByTestId('onboarding-thinking')).toBeNull();
         expect(onDone).not.toHaveBeenCalled();
         error.mockRestore();
+    });
+});
+
+describe('a new home', () => {
+    const typeHome = async () => {
+        mockClean.mockResolvedValue([{ display: 'मैं मैनहट्टन में रहता हूँ', statement: 'Lives in Manhattan', skillId: 'topics/residence' }]);
+        await open();
+        await typeAndClose('मैं मैनहट्टन में रहता हूँ');
+        await card();
+    };
+
+    it('asks to replace the country’s home fact, and saves nothing before the tap', async () => {
+        const home = await addFact('Lives in the Netherlands', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        await typeHome();
+        expect(await screen.findByTestId('fact-choice-replaces-0')).toHaveTextContent(/Lives in the Netherlands/);
+        expect(screen.getByTestId('fact-choice-keep-both-0')).toBeTruthy();
+        expect(mockCommit).not.toHaveBeenCalled();
+
+        await add();
+        expect(mockCommit).toHaveBeenCalledWith([
+            expect.objectContaining({
+                statement: 'Lives in Manhattan',
+                replaces: home.id,
+                questionnaire: { attribute: CANONICAL_LOCATION_KEY },
+                skillId: 'topics/residence',
+            }),
+        ]);
+        await toTopics();
+    });
+
+    it('Back after a replace takes the new home back and puts the old one back', async () => {
+        await addFact('Lives in the Netherlands', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        await typeHome();
+        await screen.findByTestId('fact-choice-replaces-0');
+        await add();
+        await toTopics();
+        await act(() => void registry.closeTop());
+        await waitFor(() =>
+            expect(mockSave).toHaveBeenCalledWith('Lives in the Netherlands', { attribute: CANONICAL_LOCATION_KEY, skillId: 'topics/residence' }),
+        );
+        expect(mockDelete).toHaveBeenCalledWith('fact-1');
+    });
+
+    it('with no home on file it is a plain add with the home key', async () => {
+        await typeHome();
+        await add();
+        const [choice] = mockCommit.mock.calls[0][0];
+        expect(choice).toMatchObject({ statement: 'Lives in Manhattan', questionnaire: { attribute: CANONICAL_LOCATION_KEY } });
+        expect(choice.replaces).toBeUndefined();
     });
 });
 
@@ -251,7 +337,7 @@ describe('a later visit', () => {
         expect(screen.queryByTestId('onboarding-fact-input')).toBeNull();
         await waitFor(() => expect(action).toMatchObject({ enabled: true }));
         await pressContinue();
-        expect(mockSave).not.toHaveBeenCalled();
+        expect(mockCommit).not.toHaveBeenCalled();
         expect(onDone).toHaveBeenCalled();
     });
 
@@ -263,10 +349,11 @@ describe('a later visit', () => {
         expect(action).toMatchObject({ enabled: false });
 
         await typeAndClose('commute to Zuidas');
-        await fireEvent.press(await screen.findByTestId('onboarding-fact-pick-own'));
+        await add();
         expect(mockDelete).not.toHaveBeenCalled();
+        await toTopics();
         await pressContinue();
-        expect(mockSave).toHaveBeenCalledWith('Commute to Zuidas', {});
+        expect(mockCommit).toHaveBeenCalledWith([expect.objectContaining({ statement: 'Commute to Zuidas' })]);
         await waitFor(() => expect(mockDelete).toHaveBeenCalledWith(old.id));
     });
 });

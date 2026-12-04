@@ -437,9 +437,6 @@
         "line": "Henüz aramadığın etkili haberleri bulmak için hakkında birkaç bilgi ekleyelim.",
         "continue": "Devam et"
       },
-      "options": {
-        "asWritten": "{{text}} (yazdığım gibi)"
-      },
       "recap": {
         "line": "Harika! {{stories}} takip ettin ve {{facts}} ekledin. Daha fazla bilgi eklemek ya da daha fazla haber takip etmek için uygulamanın herhangi bir yerinde Mera düğmesine dokun. Şimdi deneyimini daha da sana ait hale getirelim.",
         "stories_one": "{{count}} haber",
