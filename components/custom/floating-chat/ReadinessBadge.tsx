@@ -4,6 +4,7 @@ import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import Animated, {
     cancelAnimation,
     Easing,
@@ -12,7 +13,6 @@ import Animated, {
     withRepeat,
     withTiming,
 } from 'react-native-reanimated';
-import { appearExiting, useAppearEntering } from '@/components/ui/appear/presets';
 
 /**
  * The readiness pill left of New chat: a turning refresh icon while the ping is out, a tick once the
@@ -27,7 +27,6 @@ const ReadinessBadge: React.FC<{
 }> = ({ label, tone, icon, spinning }) => {
     const colors = useColors();
     const motion = useMotionAllowed();
-    const appearIn = useAppearEntering({ rise: 0 });
     const ink = { neutral: colors.ink2, positive: colors.positive, negative: colors.negative }[tone];
     const fill = { neutral: colors.ink3, positive: colors.positive, negative: colors.negative }[tone];
     const turn = useSharedValue(0);
@@ -44,8 +43,8 @@ const ReadinessBadge: React.FC<{
     const turning = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value}deg` }] }));
     return (
         <Animated.View
-            entering={appearIn}
-            exiting={appearExiting}
+            entering={appearIn()}
+            exiting={appearOut()}
             pointerEvents="none"
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"

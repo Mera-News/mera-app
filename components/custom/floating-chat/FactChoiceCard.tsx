@@ -40,10 +40,10 @@ import {
 } from 'react-native';
 import { resolveGroup } from './fact-choice-actions';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, tint, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 /**
@@ -115,7 +115,6 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   topicSkillId = null,
   onResolved,
 }) => {
-  const appearIn = useAppearEntering();
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -321,7 +320,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   if (dismissed) {
     return (
       <Animated.View
-        entering={appearIn}
+        entering={appearIn()}
         style={[styles.card, styles.cardSettled]}
         // NOT `accessible` (ux2 batch 26): as one element it swallowed the Undo
         // button, which VoiceOver could not reach, and exposed the header glyph.

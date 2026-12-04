@@ -48,12 +48,11 @@ import { GlyphSafeButton } from './glyph-safe';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
-import { SPRING } from '@/lib/motion';
+import Animated from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 /**
@@ -81,12 +80,7 @@ export interface ChatTopicsCardProps {
   topicSkillId?: string;
 }
 
-/** New chips land one after another, 60 ms apart, the first few only. */
-const CHIP_STAGGER_MS = 60;
-const CHIP_STAGGER_MAX = 4;
-
 const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, topicSkillId }) => {
-  const appearIn = useAppearEntering();
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -115,7 +109,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
   const [moreResult, setMoreResult] = useState<string | null>(null);
   const [fact, setFact] = useState<Fact | null>(null);
   /** The topics the first read found. Only a chip that arrives AFTER it pops
-   *  in, so a reopened chat or a recycled list row never replays the spring. */
+   *  in, so a reopened chat or a recycled list row never replays the fade. */
   const baselineIds = useRef<ReadonlySet<string> | null>(null);
 
   // One live subscription per fact; rows are merged into a single list keyed by
@@ -332,7 +326,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
   // unexplained gap is harder to read than a plain sentence.
   if (status === 'gone') {
     return (
-      <Animated.View entering={appearIn} style={styles.tombstone} testID="chat-topics-gone">
+      <Animated.View entering={appearIn()} style={styles.tombstone} testID="chat-topics-gone">
         <Text size="xs" style={styles.statusText}>
           {t('chatTopics.goneTombstone')}
         </Text>
@@ -341,7 +335,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
   }
 
   return (
-    <Animated.View entering={appearIn} style={styles.card} testID="chat-topics-card">
+    <Animated.View entering={appearIn()} style={styles.card} testID="chat-topics-card">
       {/* ux2 batch 26: the toggle is a childless button over a hidden visual
           (a glyph inside a labelled button surfaced as its own StaticText),
           and Retry is its SIBLING. Nested inside the toggle, Retry was never
@@ -505,14 +499,9 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
             <View style={styles.chips}>
               {visible.map((chip) => {
                 const removing = isPendingDelete(chip.id);
-                // New chips spring in one after another (FinalMeraChat #8).
+                // New chips fade in.
                 const fresh = baselineIds.current !== null && !baselineIds.current.has(chip.id);
-                const entering = fresh
-                  ? ZoomIn.springify()
-                      .damping(SPRING.like.damping)
-                      .stiffness(SPRING.like.stiffness)
-                      .delay(Math.min(visible.indexOf(chip), CHIP_STAGGER_MAX) * CHIP_STAGGER_MS)
-                  : undefined;
+                const entering = fresh ? appearIn() : undefined;
                 return (
                   <Animated.View
                     key={chip.id}

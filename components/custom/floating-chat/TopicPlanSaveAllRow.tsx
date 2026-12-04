@@ -78,7 +78,7 @@ const TopicPlanSaveAllRow: React.FC<TopicPlanSaveAllRowProps> = ({ factIds }) =>
   return (
     <Appear animateOnMount={!opening} style={styles.row} testID="chat-save-all-row">
       {confirmDiscard && (
-        <Appear rise={0}>
+        <Appear>
           <Text size="xs" style={styles.warning}>
             {t('topicPlan.discardAllWarning', { count: unresolved.length })}
           </Text>

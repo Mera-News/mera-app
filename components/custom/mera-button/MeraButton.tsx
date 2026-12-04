@@ -215,7 +215,7 @@ const MeraButton: React.FC<MeraButtonProps> = ({
           testID="mera-button-tooltip-lane"
         >
           <Animated.View
-            exiting={reduceMotion ? undefined : FadeOut.duration(400)}
+            exiting={reduceMotion ? undefined : FadeOut.duration(120)}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
             style={[styles.tooltip, tooltipColours]}

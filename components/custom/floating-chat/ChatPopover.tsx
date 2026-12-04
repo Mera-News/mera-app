@@ -1,6 +1,6 @@
 // ChatPopover: the chat's shell. The panel grows out of the Mera button
 // wherever it sits and shrinks back into it (FinalMotion "Chat opens out of
-// the button": 320 ms arrive, 200 ms leave, a fade under Reduce Motion). Owns
+// the button": MOTION.chat arrive and leave, a fade under Reduce Motion). Owns
 // only the shell (backdrop, material, header, keyboard avoidance); the
 // conversation is passed in as children and unmounts on close, which costs a
 // running turn nothing: turns live in the chat session (lib/chat-session).

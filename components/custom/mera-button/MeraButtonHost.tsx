@@ -254,7 +254,7 @@ const MeraButtonHost: React.FC = () => {
   return (
     <Appear
       show={visible}
-      rise={0}
+     
       animateOnMount={false}
       {...OVERLAY_PROPS}
       style={[StyleSheet.absoluteFill, styles.physical]}

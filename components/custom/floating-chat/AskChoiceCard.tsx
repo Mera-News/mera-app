@@ -20,10 +20,10 @@ import { hapticLight } from '@/lib/haptics';
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import { themedStyles } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 
@@ -56,12 +56,11 @@ export const AskChoiceCard: React.FC<AskChoiceCardProps> = ({
   onSaveAsWritten = null,
   onSomethingElse = null,
 }) => {
-  const appearIn = useAppearEntering();
   const styles = useStyles();
   const { t } = useTranslation();
 
   return (
-    <Animated.View entering={appearIn} style={styles.wrap} testID="ask-choice-card">
+    <Animated.View entering={appearIn()} style={styles.wrap} testID="ask-choice-card">
       {/* Only when the bubble did not already carry the question as prose. */}
       {question !== null && (
         <Text size="sm" style={styles.question}>

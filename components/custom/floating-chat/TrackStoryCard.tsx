@@ -582,7 +582,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
       )}
       {(loadingMore || loadingWeb) && (
         <Appear
-          rise={0}
+         
           testID={loadingWeb ? 'track-regenerate-loading' : 'track-more-loading'}
           accessible
           accessibilityLabel={t(loadingWeb ? 'trackedStories.regenerateLoading' : 'trackedStories.moreOptionsLoading')}
@@ -596,14 +596,14 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
         </Appear>
       )}
       {pending && moreState === 'none' && (
-        <Appear rise={0}>
+        <Appear>
           <Text size="xs" style={styles.mutedText}>
             {t('trackedStories.moreOptionsNone')}
           </Text>
         </Appear>
       )}
       {pending && moreState === 'failed' && (
-        <Appear rise={0}>
+        <Appear>
           <Text size="xs" style={styles.mutedText}>
             {t('trackedStories.moreOptionsFailed')}
           </Text>

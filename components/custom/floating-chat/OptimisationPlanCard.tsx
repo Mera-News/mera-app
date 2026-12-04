@@ -30,17 +30,16 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 
 type LoadState = 'loading' | 'ready' | 'empty';
 
 const OptimisationPlanCard: React.FC = () => {
-  const appearIn = useAppearEntering();
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -137,7 +136,7 @@ const OptimisationPlanCard: React.FC = () => {
   }
   if (loadState === 'empty') {
     return (
-      <Animated.View entering={appearIn} style={styles.card}>
+      <Animated.View entering={appearIn()} style={styles.card}>
         <Text size="sm" style={styles.emptyText}>
           {t('optimisationPlan.empty')}
         </Text>
@@ -146,7 +145,7 @@ const OptimisationPlanCard: React.FC = () => {
   }
   if (settledCount !== null) {
     return (
-      <Animated.View entering={appearIn} style={[styles.card, styles.cardSettled]}>
+      <Animated.View entering={appearIn()} style={[styles.card, styles.cardSettled]}>
         <View style={styles.headerRow}>
           <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check-circle" size={18} color={colors.ink} />
           <Text size="sm" bold style={styles.title}>
@@ -163,7 +162,7 @@ const OptimisationPlanCard: React.FC = () => {
   if (!plan) return null;
 
   return (
-    <Animated.View entering={appearIn} style={styles.card}>
+    <Animated.View entering={appearIn()} style={styles.card}>
       <View style={styles.headerRow}>
         <MaterialIcons {...DECORATIVE_ICON_A11Y} name="auto-fix-high" size={18} color={colors.ink2} />
         <Text size="sm" bold style={styles.title}>

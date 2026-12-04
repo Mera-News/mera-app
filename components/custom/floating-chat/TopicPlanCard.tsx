@@ -43,10 +43,10 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 
@@ -62,7 +62,6 @@ export interface TopicPlanCardProps {
 }
 
 const TopicPlanCard: React.FC<TopicPlanCardProps> = ({ factId, factStatement }) => {
-  const appearIn = useAppearEntering();
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -223,7 +222,7 @@ const TopicPlanCard: React.FC<TopicPlanCardProps> = ({ factId, factStatement }) 
   if (discarded) {
     return (
       <Animated.View
-        entering={appearIn}
+        entering={appearIn()}
         style={[styles.card, styles.cardSettled]}
         testID={`topic-plan-discarded-${factId}`}
       >
@@ -246,7 +245,7 @@ const TopicPlanCard: React.FC<TopicPlanCardProps> = ({ factId, factStatement }) 
   if (saved) {
     return (
       <Animated.View
-        entering={appearIn}
+        entering={appearIn()}
         style={[styles.card, styles.cardSettled]}
         testID={`topic-plan-saved-${factId}`}
       >
@@ -278,7 +277,7 @@ const TopicPlanCard: React.FC<TopicPlanCardProps> = ({ factId, factStatement }) 
   }
 
   return (
-    <Animated.View entering={appearIn} style={styles.card}>
+    <Animated.View entering={appearIn()} style={styles.card}>
       <View style={styles.headerRow}>
         <MaterialIcons {...DECORATIVE_ICON_A11Y} name="account-tree" size={18} color={colors.ink2} />
         <Text size="sm" bold style={styles.title}>

@@ -1,5 +1,5 @@
 // One step's 20pt glyph: pending loops its Lottie, landing shows it briefly and
-// then draws the tick, done is the still tick. Decorative: the row's words are
+// then the tick, done is the still tick. Decorative: the row's words are
 // the accessible element, so everything here is hidden from the tree.
 
 import { useMotionAllowed } from '@/lib/motion-gate';
@@ -8,7 +8,6 @@ import { useColors } from '@/lib/theme/tokens';
 import LottieView from 'lottie-react-native';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { chatStepAnimationFor } from './animation-registry';
 import { stripColorFilters } from './strip-display';
@@ -24,11 +23,7 @@ export interface StepGlyphProps {
 
 const SIZE = 20;
 const TICK = 'M5 10.5l3 3 7-7';
-const TICK_LENGTH = 16;
 const GLYPH_HOLD_MS = 300;
-const DRAW_MS = 500;
-
-const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 const HIDDEN = {
   accessible: false,
@@ -36,30 +31,11 @@ const HIDDEN = {
   accessibilityElementsHidden: true,
 } as const;
 
-const Tick: React.FC<{ draw: boolean; color: string }> = ({ draw, color }) => {
-  const offset = useSharedValue(draw ? TICK_LENGTH : 0);
-  useEffect(() => {
-    if (draw) {
-      offset.value = TICK_LENGTH;
-      offset.value = withTiming(0, { duration: DRAW_MS, easing: Easing.out(Easing.cubic) });
-    }
-  }, [draw, offset]);
-  const props = useAnimatedProps(() => ({ strokeDashoffset: offset.value }));
-  return (
-    <Svg width={SIZE} height={SIZE} viewBox="0 0 20 20">
-      <AnimatedPath
-        d={TICK}
-        fill="none"
-        stroke={color}
-        strokeWidth={1.8}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray={TICK_LENGTH}
-        animatedProps={props}
-      />
-    </Svg>
-  );
-};
+const Tick: React.FC<{ color: string }> = ({ color }) => (
+  <Svg width={SIZE} height={SIZE} viewBox="0 0 20 20">
+    <Path d={TICK} fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+  </Svg>
+);
 
 export const StepGlyph: React.FC<StepGlyphProps> = ({ kind, state, delayMs = 0 }) => {
   const colors = useColors();
@@ -81,7 +57,7 @@ export const StepGlyph: React.FC<StepGlyphProps> = ({ kind, state, delayMs = 0 }
 
   let body: React.ReactNode;
   if (showTick) {
-    body = <Tick draw={state === 'landing' && motion} color={colors.ink2} />;
+    body = <Tick color={colors.ink2} />;
   } else {
     // A plain working row has no file of its own: it plays the thinking one, so the row a
     // reader watches during a model call is never a still dot.

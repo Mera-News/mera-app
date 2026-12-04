@@ -9,11 +9,11 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import type { FactCardAction, PendingDelete } from './types';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 
@@ -41,7 +41,6 @@ const TITLE_KEY_BY_ACTION = {
 } as const satisfies Record<FactCardAction, string>;
 
 const FactCard: React.FC<FactCardProps> = ({ action, statements, pendingDelete }) => {
-  const appearIn = useAppearEntering();
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -71,7 +70,7 @@ const FactCard: React.FC<FactCardProps> = ({ action, statements, pendingDelete }
   }
 
   return (
-    <Animated.View entering={appearIn} style={styles.card}>
+    <Animated.View entering={appearIn()} style={styles.card}>
       <View style={styles.headerRow}>
         <MaterialIcons {...DECORATIVE_ICON_A11Y} name={ICON_BY_ACTION[action]} size={18} color={colors.ink2} />
         <Text size="sm" bold style={styles.title}>

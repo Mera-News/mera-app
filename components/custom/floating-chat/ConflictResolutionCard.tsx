@@ -34,11 +34,11 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { Dim } from './Dim';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, useColors, useThemeMode } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 
@@ -54,7 +54,6 @@ const STATUS_LABEL_KEY = {
 } as const satisfies Record<ConflictResolution, string>;
 
 const ConflictResolutionCard: React.FC<ConflictResolutionCardProps> = ({ conflict }) => {
-  const appearIn = useAppearEntering();
   const themeMode = useThemeMode();
   const styles = useStyles();
   const colors = useColors();
@@ -118,7 +117,7 @@ const ConflictResolutionCard: React.FC<ConflictResolutionCardProps> = ({ conflic
 
   return (
     <Dim on={dimmed} to={0.6}>
-    <Animated.View entering={appearIn} style={styles.card}>
+    <Animated.View entering={appearIn()} style={styles.card}>
       <View style={styles.headerRow}>
         <MaterialIcons {...DECORATIVE_ICON_A11Y} name="compare-arrows" size={18} color={colors.warning} />
         <Text size="sm" bold style={styles.title}>

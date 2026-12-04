@@ -34,11 +34,11 @@ import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { Dim } from './Dim';
 import { useTranslation } from 'react-i18next';
 import { themedStyles, useColors } from '@/lib/theme/tokens';
 import { chatCardStyles } from './card-style';
+import { appearIn } from '@/components/ui/appear/presets';
 
 
 
@@ -318,7 +318,6 @@ export function actionToRow(action: ProposalAction): ActionRow {
 }
 
 const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
-  const appearIn = useAppearEntering();
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -391,7 +390,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
 
   return (
     <Dim on={dimmed} to={0.5}>
-    <Animated.View entering={appearIn} style={styles.card}>
+    <Animated.View entering={appearIn()} style={styles.card}>
       <View style={styles.headerRow}>
         <MaterialIcons
           {...DECORATIVE_ICON_A11Y}

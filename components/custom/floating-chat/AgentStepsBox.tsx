@@ -25,12 +25,12 @@ import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useAppearEntering } from '@/components/ui/appear/presets';
 import { GlyphSafeButton } from './glyph-safe';
 import { stepLabel, stepTables } from './agent-step-labels';
 import { landingPlan } from './landing';
 import { useTranslation } from 'react-i18next';
 import type { AgentStep, AgentTerminal } from './types';
+import { appearIn } from '@/components/ui/appear/presets';
 
 /** A finished step behind the live one. */
 const DONE_DIM = 0.6;
@@ -69,7 +69,7 @@ const AgentStepsBox: React.FC<AgentStepsBoxProps> = ({
   const colors = useColors();
   const motion = useMotionAllowed();
   // The fold opening again on a tap: a fade in place, the box has no slide-in.
-  const reopenIn = useAppearEntering({ rise: 0 });
+  const reopenIn = appearIn();
   const liveTool = useChatPhaseStore((s) => s.liveTool);
   // A folded box opens again on a tap (FinalMeraChat #9). Local: it is a view
   // of a finished turn, nothing about the turn changes.

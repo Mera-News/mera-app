@@ -37,7 +37,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { appearExiting, useAppearEntering } from '@/components/ui/appear/presets';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 import { useTranslation } from 'react-i18next';
 import { PopoverPhaseContext } from './ChatPopover';
 import AgentStepsBox from './AgentStepsBox';
@@ -71,7 +71,7 @@ function LiveRow({
 }: {
   id: string;
   entered: Set<string>;
-  entering: ReturnType<typeof useAppearEntering> | undefined;
+  entering: ReturnType<typeof appearIn> | undefined;
   children: React.ReactNode;
 }) {
   const [first] = useState(() => !entered.has(id));
@@ -138,8 +138,7 @@ const ChatThread: React.FC<ChatThreadProps> = ({
   // ChatThread mounts with phase already 'open' and the effect still fires.
   const phase = useContext(PopoverPhaseContext);
   // What is there when the panel opens arrives on the panel's own morph; only later arrivals fade in.
-  const fadeIn = useAppearEntering();
-  const appearIn = phase === 'opening' ? undefined : fadeIn;
+  const enter = phase === 'opening' ? undefined : appearIn();
   const promptRef = useRef<PromptInputHandle>(null);
   useEffect(() => {
     if (phase === 'open') {
@@ -320,7 +319,7 @@ const ChatThread: React.FC<ChatThreadProps> = ({
         // with `handover` (it clears when the stream ends): a wrapper that
         // appeared then remounted the finished reply with the entrance.
         return item.key.startsWith('live-') ? (
-          <LiveRow id={item.key} entered={enteredRows} entering={item.handover ? undefined : appearIn}>
+          <LiveRow id={item.key} entered={enteredRows} entering={item.handover ? undefined : enter}>
             {inner}
           </LiveRow>
         ) : (
@@ -496,7 +495,7 @@ const ChatThread: React.FC<ChatThreadProps> = ({
           header={
             showChips || !hasRealMessage ? (
               // No exit: on the first send the wait row lands on this spot, and a fading header overlaps it.
-              <Animated.View style={styles.header} entering={appearIn}>
+              <Animated.View style={styles.header} entering={enter}>
                 {!hasRealMessage && usageNotice && (
                   <View style={styles.noticeRow}>
                     <MaterialIcons {...DECORATIVE_ICON_A11Y} name="info-outline" size={14} color={colors.ink3} />
@@ -515,7 +514,7 @@ const ChatThread: React.FC<ChatThreadProps> = ({
       </View>
 
       {blockedMessage && (
-        <Animated.View style={styles.blockedBanner} entering={appearIn} exiting={appearExiting}>
+        <Animated.View style={styles.blockedBanner} entering={enter} exiting={appearOut()}>
           <MaterialIcons {...DECORATIVE_ICON_A11Y} name="block" size={20} color={colors.negative} />
           <View style={styles.blockedBody}>
             <Text size="sm" style={styles.blockedText}>
@@ -590,7 +589,7 @@ const ChatThread: React.FC<ChatThreadProps> = ({
       <TopicPlanSaveAllRow factIds={topicPlanFactIds} />
 
       {composerHint && !blockedMessage ? (
-        <Animated.View style={styles.hintRow} testID="chat-composer-hint" entering={appearIn} exiting={appearExiting}>
+        <Animated.View style={styles.hintRow} testID="chat-composer-hint" entering={enter} exiting={appearOut()}>
           <Text size="xs" style={styles.hintText} accessibilityLiveRegion="polite">
             {composerHint}
           </Text>

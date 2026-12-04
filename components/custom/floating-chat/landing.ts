@@ -1,11 +1,11 @@
-// Which step rows land (glyph, then the tick draws) and when. Pure.
+// Which step rows land (the glyph, then the tick) and when. Pure.
 //
 // A row lands only when it turns `done` while the box is on screen. The box
 // takes a BASELINE of every row id at mount, so a reopened chat (ChatPopover
 // unmounts on close), a resumed thread or a reopened fold shows ticks only and
 // never replays a landing.
 
-export const LANDING_MS = 800;
+export const LANDING_MS = 300;
 export const LANDING_STAGGER_MS = 120;
 
 export interface LandingPlan {
