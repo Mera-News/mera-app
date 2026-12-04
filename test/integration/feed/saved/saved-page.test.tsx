@@ -36,6 +36,26 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
       visible ? <View>{children}</View> : null,
   };
 });
+// The global expo-router mock has no Link: rows zoom through it, so give it the pass-through the cards need.
+jest.mock('expo-router', () => {
+  const R = jest.requireActual('react');
+  const nav = jest.requireActual('expo-router/react-navigation');
+  const Link = ({ children }: { children: React.ReactElement }) => R.Children.only(children);
+  Link.AppleZoom = ({ children }: { children: React.ReactElement }) => children;
+  return {
+    __esModule: true,
+    Link,
+    router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },
+    useRouter: jest.fn(() => ({ push: jest.fn() })),
+    usePathname: jest.fn(() => '/'),
+    useLocalSearchParams: jest.fn(() => ({})),
+    useSegments: jest.fn(() => []),
+    useFocusEffect: jest.fn(),
+    useIsFocused: nav.useIsFocused,
+    useNavigation: nav.useNavigation,
+    useRoute: nav.useRoute,
+  };
+});
 jest.mock('react-native-reanimated', () => {
   const actual = jest.requireActual('react-native-reanimated/mock');
   return { ...actual, __esModule: true, default: actual.default ?? actual, useReducedMotion: () => true };

@@ -10,6 +10,7 @@ import {
 } from '@/lib/database/services/article-suggestion-reads';
 import type ArticleSuggestion from '@/lib/database/models/ArticleSuggestion';
 import { useOpenArticle } from '@/lib/hooks/use-open-article';
+import { articleHref } from '@/lib/navigation/article-href';
 import logger from '@/lib/logger';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -89,6 +90,7 @@ const PersonaArticleList: React.FC<PersonaArticleListProps> = ({ topicTexts, fac
         ({ item }) => (
             <ArticleStandaloneCompactCard
                 article={toNewsArticle(item) as any}
+                zoomHref={articleHref({ articleId: item.articleId })}
                 onPress={() => handleArticlePress(item)}
                 subjectExtras={{ surface: 'detail' }}
             />

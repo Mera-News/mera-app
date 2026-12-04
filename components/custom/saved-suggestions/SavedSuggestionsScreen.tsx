@@ -80,10 +80,14 @@ const BAND_KEY = {
     LOW: 'relevance.a11yLow',
 } as const satisfies Record<PriorityBand, string>;
 
+// Saved records no open: the suggestion rows zoom through the Link with nothing to do before its push.
+const noBookkeeping = () => {};
+
 const SavedRow: React.FC<{ readonly item: SavedItem }> = ({ item }) =>
     item.origin === 'article' ? (
         <ArticleStandaloneCompactCard
             article={item.article}
+            zoomHref={{ pathname: '/logged-in/article-detail', params: { articleId: item.article._id } }}
             onPress={() => router.push({ pathname: '/logged-in/article-detail', params: { articleId: item.article._id } })}
             subjectExtras={{ surface: 'saved' }}
             testID={`saved-item-${savedItemId(item)}`}
@@ -91,6 +95,7 @@ const SavedRow: React.FC<{ readonly item: SavedItem }> = ({ item }) =>
     ) : (
         <ArticleSuggestionCompactCard
             suggestion={item.suggestion}
+            onOpenedByLink={noBookkeeping}
             onPress={(s) =>
                 router.push({ pathname: '/logged-in/suggestion-detail', params: { articleSuggestionId: s._id } })
             }

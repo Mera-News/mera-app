@@ -15,12 +15,13 @@ import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import type { VisitedArticle } from '@/lib/database/services/publication-visit-service';
-import { useOpenArticle } from '@/lib/hooks/use-open-article';
+import { articleHref } from '@/lib/navigation/article-href';
 import { peakDayCount, type DayRead } from '@/lib/stats/reading-stats';
 import { calendarDaysAgo, formatDayMonth } from '@/lib/stats/visited-publications';
 import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useColors } from '@/lib/theme/tokens';
 import type { TFunction } from 'i18next';
+import { Link } from 'expo-router';
 import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -114,7 +115,6 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
     const c = useColors();
     const locale = i18n?.language;
     const log = useReadingLog({ language, initialDay });
-    const openArticle = useOpenArticle();
     const displayNames = usePublicationDisplayStore((s) => s.names);
     const languageName = language ? (getLocalizedLanguageName(language, locale) ?? language.toUpperCase()) : null;
     const pub = useCallback((v: VisitedArticle) => displayNames[v.publicationName] ?? v.publicationName, [displayNames]);
@@ -173,14 +173,15 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
                 const when = log.day ? time(item) : `${formatDayMonth(item.visitedAt, locale)}, ${time(item)}`;
                 const meta = `${pub(item)} · ${when}`;
                 const id = item.articleId;
-                return (
+                const row = (
                     <TapPressable
-                        onPress={id ? () => openArticle({ articleId: id }) : undefined}
                         disabled={!id}
-                        accessibilityRole={id ? 'button' : undefined}
+                        // `role`, not accessibilityRole: the Link's Slot hands down role="link", which beats accessibilityRole.
+                        role={id ? 'button' : undefined}
                         accessibilityLabel={`${headline(item)}, ${meta}`}
                         testID={`reading-log-row-${id ?? index}`}
-                        style={[styles.row, { borderColor: c.line }, index === 0 ? null : styles.rowDivider]}
+                        // Flat: expo-router's Slot throws on an array style in dev and spreads it into nothing in release.
+                        style={StyleSheet.flatten([styles.row, { borderColor: c.line }, index === 0 ? null : styles.rowDivider])}
                     >
                         <View pointerEvents="none" style={{ gap: 4 }}>
                             <View style={styles.meta}>
@@ -194,6 +195,14 @@ const ReadingLogScreen: React.FC<Props> = ({ initialDay, language, onBack }) => 
                             </Text>
                         </View>
                     </TapPressable>
+                );
+                // The Link opens the article (Apple's zoom on iOS 18+); a row with no id stays unwrapped and disabled.
+                return id ? (
+                    <Link href={articleHref({ articleId: id })} push asChild>
+                        <Link.AppleZoom>{row}</Link.AppleZoom>
+                    </Link>
+                ) : (
+                    row
                 );
             }}
             ListEmptyComponent={
