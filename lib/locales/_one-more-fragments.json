@@ -1,0 +1,242 @@
+{
+  "en": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Let's add one more. I want to follow {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Let's add one more. About me: {blank}"
+        }
+      }
+    }
+  },
+  "ar": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "لنضف قصة أخرى. أريد متابعة {blank}"
+        },
+        "facts": {
+          "sentenceMore": "لنضف معلومة أخرى. عني: {blank}"
+        }
+      }
+    }
+  },
+  "de": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Lass uns noch eine hinzufügen. Ich möchte {blank} folgen"
+        },
+        "facts": {
+          "sentenceMore": "Lass uns noch einen hinzufügen. Über mich: {blank}"
+        }
+      }
+    }
+  },
+  "es": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Añadamos una más. Quiero seguir {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Añadamos uno más. Sobre mí: {blank}"
+        }
+      }
+    }
+  },
+  "fr": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Ajoutons-en une autre. Je veux suivre {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Ajoutons-en un autre. À propos de moi : {blank}"
+        }
+      }
+    }
+  },
+  "hi": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "चलिए एक और कहानी जोड़ते हैं। मुझे {blank} फ़ॉलो करना है"
+        },
+        "facts": {
+          "sentenceMore": "चलिए एक और बात जोड़ते हैं। मेरे बारे में: {blank}"
+        }
+      }
+    }
+  },
+  "id": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Tambah satu cerita lagi, yuk. Saya ingin mengikuti {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Tambah satu fakta lagi, yuk. Tentang saya: {blank}"
+        }
+      }
+    }
+  },
+  "it": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Aggiungiamone un'altra. Voglio seguire {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Aggiungiamone un altro. Su di me: {blank}"
+        }
+      }
+    }
+  },
+  "ja": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "ストーリーをもうひとつ追加しましょう。{blank}をフォローしたいです"
+        },
+        "facts": {
+          "sentenceMore": "自分のことをもうひとつ追加しましょう。私について：{blank}"
+        }
+      }
+    }
+  },
+  "ko": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "하나 더 팔로우해 볼까요? {blank} 팔로우하고 싶어요"
+        },
+        "facts": {
+          "sentenceMore": "하나 더 추가해 볼까요? 나에 대해: {blank}"
+        }
+      }
+    }
+  },
+  "nl": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Nog één verhaal erbij. Ik wil {blank} volgen"
+        },
+        "facts": {
+          "sentenceMore": "Nog een feitje erbij. Over mij: {blank}"
+        }
+      }
+    }
+  },
+  "pl": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Dodajmy jeszcze jedną historię. Chcę śledzić {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Dodajmy jeszcze jeden fakt. O mnie: {blank}"
+        }
+      }
+    }
+  },
+  "pt-BR": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Vamos adicionar mais uma. Quero seguir {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Vamos adicionar mais um. Sobre mim: {blank}"
+        }
+      }
+    }
+  },
+  "ru": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Давайте добавим ещё одну историю. Я хочу следить за {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Давайте добавим ещё один факт. Обо мне: {blank}"
+        }
+      }
+    }
+  },
+  "th": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "มาเพิ่มอีกเรื่องกัน ฉันอยากติดตาม {blank}"
+        },
+        "facts": {
+          "sentenceMore": "มาเพิ่มอีกข้อกัน เกี่ยวกับฉัน: {blank}"
+        }
+      }
+    }
+  },
+  "tr": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Bir tane daha ekleyelim. Ben {blank} takip etmek istiyorum"
+        },
+        "facts": {
+          "sentenceMore": "Bir tane daha ekleyelim. Hakkımda: {blank}"
+        }
+      }
+    }
+  },
+  "uk": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Давайте додамо ще одну історію. Я хочу відстежувати {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Давайте додамо ще один факт. Про мене: {blank}"
+        }
+      }
+    }
+  },
+  "vi": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "Thêm một câu chuyện nữa nhé. Tôi muốn theo dõi {blank}"
+        },
+        "facts": {
+          "sentenceMore": "Thêm một điều nữa nhé. Về tôi: {blank}"
+        }
+      }
+    }
+  },
+  "zh-CN": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "再添一个吧。我想关注{blank}"
+        },
+        "facts": {
+          "sentenceMore": "再添一条吧。关于我：{blank}"
+        }
+      }
+    }
+  },
+  "zh-TW": {
+    "onboarding": {
+      "v2": {
+        "follow": {
+          "sentenceMore": "再追蹤一則吧。我想追蹤{blank}"
+        },
+        "facts": {
+          "sentenceMore": "再補充一項吧。關於我：{blank}"
+        }
+      }
+    }
+  }
+}

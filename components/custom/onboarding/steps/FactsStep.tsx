@@ -94,7 +94,8 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   // The words a Skip was for: the card stays away until they change.
   const [skippedFor, setSkippedFor] = useState<string | null>(null);
 
-  const factTemplate = t('onboarding.v2.facts.sentence');
+  // The second fact opens with "Let's add one more." (owner).
+  const factTemplate = t(nth === 2 ? 'onboarding.v2.facts.sentenceMore' : 'onboarding.v2.facts.sentence');
   const text = typed.trim();
   const keepSaved = !editing;
   const matching = stage === 'pick' && text.length >= 2;

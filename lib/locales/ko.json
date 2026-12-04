@@ -358,13 +358,15 @@
         "sentence": "{blank} 팔로우하고 싶어요",
         "field": "팔로우할 스토리",
         "pickOne": "원하시는 것을 골라 주세요.",
-        "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요."
+        "saveFailed": "팔로우하지 못했어요. 다른 스토리를 시도해 보세요.",
+        "sentenceMore": "하나 더 팔로우해 볼까요? {blank} 팔로우하고 싶어요"
       },
       "facts": {
         "suggestedByMera": "메라 추천",
         "sentence": "나에 대해: {blank}",
         "field": "회원님에 대한 사실",
-        "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요."
+        "saveFailed": "이 사실을 저장하지 못했어요. 다시 시도해 주세요.",
+        "sentenceMore": "하나 더 추가해 볼까요? 나에 대해: {blank}"
       },
       "sources": {
         "sentence": "제가 신뢰하는 매체 {blank}",

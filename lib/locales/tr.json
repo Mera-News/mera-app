@@ -373,13 +373,15 @@
         "sentence": "Ben {blank} takip etmek istiyorum",
         "field": "Takip edilecek bir haber",
         "pickOne": "Kastettiğini seç.",
-        "saveFailed": "Bunu takip edemedik. Başka bir haberi dene."
+        "saveFailed": "Bunu takip edemedik. Başka bir haberi dene.",
+        "sentenceMore": "Bir tane daha ekleyelim. Ben {blank} takip etmek istiyorum"
       },
       "facts": {
         "suggestedByMera": "Mera'nın önerisi",
         "sentence": "Hakkımda: {blank}",
         "field": "Sen hakkında bir bilgi",
-        "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene."
+        "saveFailed": "Bu bilgiyi kaydedemedik. Tekrar dene.",
+        "sentenceMore": "Bir tane daha ekleyelim. Hakkımda: {blank}"
       },
       "sources": {
         "sentence": "Güvendiğim yayınlar {blank}",

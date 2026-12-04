@@ -95,6 +95,17 @@ beforeEach(() => {
     onDone.mockClear();
 });
 
+it('the second fact page asks for one more', async () => {
+    await open(2, 1);
+    expect(screen.getByText(/^Let's add one more\. About me:/, { includeHiddenElements: true })).toBeTruthy();
+});
+
+it('the first fact page keeps its plain title', async () => {
+    await open();
+    expect(screen.queryByText(/Let's add one more/, { includeHiddenElements: true })).toBeNull();
+    expect(screen.getByText(/^About me:/, { includeHiddenElements: true })).toBeTruthy();
+});
+
 it("shows Mera's mark in the card's place while Mera writes it, then the card", async () => {
     let answer: (v: unknown) => void = () => undefined;
     mockClean.mockImplementation(() => new Promise((r) => (answer = r)));

@@ -358,13 +358,15 @@
         "sentence": "Saya ingin mengikuti {blank}",
         "field": "Cerita yang ingin diikuti",
         "pickOne": "Pilih yang Anda maksud.",
-        "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain."
+        "saveFailed": "Tidak dapat mengikuti itu. Coba cerita lain.",
+        "sentenceMore": "Tambah satu cerita lagi, yuk. Saya ingin mengikuti {blank}"
       },
       "facts": {
         "suggestedByMera": "Disarankan oleh Mera",
         "sentence": "Tentang saya: {blank}",
         "field": "Fakta tentang Anda",
-        "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi."
+        "saveFailed": "Tidak dapat menyimpan fakta ini. Coba lagi.",
+        "sentenceMore": "Tambah satu fakta lagi, yuk. Tentang saya: {blank}"
       },
       "sources": {
         "sentence": "Penerbit yang saya percayai {blank}",

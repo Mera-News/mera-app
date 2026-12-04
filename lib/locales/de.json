@@ -373,13 +373,15 @@
         "sentence": "Ich möchte {blank} folgen",
         "field": "Eine Geschichte zum Folgen",
         "pickOne": "Wähle die Option, die du meinst.",
-        "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte."
+        "saveFailed": "Das Folgen hat nicht geklappt. Probier eine andere Geschichte.",
+        "sentenceMore": "Lass uns noch eine hinzufügen. Ich möchte {blank} folgen"
       },
       "facts": {
         "suggestedByMera": "Von Mera vorgeschlagen",
         "sentence": "Über mich: {blank}",
         "field": "Ein Fakt über dich",
-        "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal."
+        "saveFailed": "Dieser Fakt konnte nicht gespeichert werden. Versuch es noch einmal.",
+        "sentenceMore": "Lass uns noch einen hinzufügen. Über mich: {blank}"
       },
       "sources": {
         "sentence": "Publikationen, denen ich vertraue {blank}",

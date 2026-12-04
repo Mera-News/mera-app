@@ -358,13 +358,15 @@
         "sentence": "我想关注{blank}",
         "field": "要关注的报道",
         "pickOne": "请选出你指的那一个。",
-        "saveFailed": "无法关注该报道。请换一条试试。"
+        "saveFailed": "无法关注该报道。请换一条试试。",
+        "sentenceMore": "再添一个吧。我想关注{blank}"
       },
       "facts": {
         "suggestedByMera": "梅拉推荐",
         "sentence": "关于我：{blank}",
         "field": "关于你的一件事",
-        "saveFailed": "无法保存这条事实。请再试一次。"
+        "saveFailed": "无法保存这条事实。请再试一次。",
+        "sentenceMore": "再添一条吧。关于我：{blank}"
       },
       "sources": {
         "sentence": "我信任的媒体{blank}",

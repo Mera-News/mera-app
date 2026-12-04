@@ -358,13 +358,15 @@
         "sentence": "{blank}をフォローしたいです",
         "field": "フォローするストーリー",
         "pickOne": "入力した内容に一番近いものを選んでください。",
-        "saveFailed": "フォローできませんでした。別のものをお試しください。"
+        "saveFailed": "フォローできませんでした。別のものをお試しください。",
+        "sentenceMore": "ストーリーをもうひとつ追加しましょう。{blank}をフォローしたいです"
       },
       "facts": {
         "suggestedByMera": "メラのおすすめ",
         "sentence": "私について：{blank}",
         "field": "あなたについてのファクト",
-        "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。"
+        "saveFailed": "このファクトを保存できませんでした。もう一度お試しください。",
+        "sentenceMore": "自分のことをもうひとつ追加しましょう。私について：{blank}"
       },
       "sources": {
         "sentence": "私が信頼する出版社は{blank}",

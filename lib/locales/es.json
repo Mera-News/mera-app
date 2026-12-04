@@ -375,13 +375,15 @@
         "sentence": "Quiero seguir {blank}",
         "field": "Una historia para seguir",
         "pickOne": "Elige la que quieres decir.",
-        "saveFailed": "No pudimos seguir eso. Prueba con otra."
+        "saveFailed": "No pudimos seguir eso. Prueba con otra.",
+        "sentenceMore": "Añadamos una más. Quiero seguir {blank}"
       },
       "facts": {
         "suggestedByMera": "Sugerido por Mera",
         "sentence": "Sobre mí: {blank}",
         "field": "Un dato sobre ti",
-        "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo."
+        "saveFailed": "No pudimos guardar este dato. Inténtalo de nuevo.",
+        "sentenceMore": "Añadamos uno más. Sobre mí: {blank}"
       },
       "sources": {
         "sentence": "Publicaciones en las que confío {blank}",

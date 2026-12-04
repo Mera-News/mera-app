@@ -133,6 +133,8 @@ describe('follow ask page', () => {
         mockFollow.mockClear();
         await openFollow({ counts: { ...COUNTS, follows: 1 }, nth: 2, hotTopics: { rows: ['Dutch cabinet crisis', 'ns  Rail strike', 'Ajax title race'], loading: false, fromMera: true } });
         expect(hotLabels()).toEqual(['Dutch cabinet crisis, Suggested by Mera', 'Ajax title race, Suggested by Mera']);
+        // The second follow's title asks for one more (owner).
+        expect(screen.getByText(/^Let's add one more\. I want to follow/, { includeHiddenElements: true })).toBeTruthy();
     });
 
     it('the matches sit under the blank, no overlay: the reader\'s words first, then Mera\'s rows shortest first', async () => {

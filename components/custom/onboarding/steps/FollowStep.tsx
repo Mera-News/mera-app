@@ -172,7 +172,8 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   return (
     <View style={styles.root} testID="onboarding-follow">
       <BlankSentence
-        template={t('onboarding.v2.follow.sentence')}
+        // The second follow opens with "Let's add one more." (owner).
+        template={t(nth === 2 ? 'onboarding.v2.follow.sentenceMore' : 'onboarding.v2.follow.sentence')}
         value={value}
         onChangeText={(next) => {
           setTyped(next);

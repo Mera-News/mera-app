@@ -358,13 +358,15 @@
         "sentence": "我想追蹤{blank}",
         "field": "要追蹤的報導",
         "pickOne": "請選出你要的那一個。",
-        "saveFailed": "無法追蹤這則報導。請試試另一則。"
+        "saveFailed": "無法追蹤這則報導。請試試另一則。",
+        "sentenceMore": "再追蹤一則吧。我想追蹤{blank}"
       },
       "facts": {
         "suggestedByMera": "梅拉建議",
         "sentence": "關於我：{blank}",
         "field": "關於你的一項事實",
-        "saveFailed": "無法儲存這項事實。請再試一次。"
+        "saveFailed": "無法儲存這項事實。請再試一次。",
+        "sentenceMore": "再補充一項吧。關於我：{blank}"
       },
       "sources": {
         "sentence": "我信任的媒體{blank}",

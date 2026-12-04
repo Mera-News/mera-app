@@ -425,13 +425,15 @@
         "sentence": "Chcę śledzić {blank}",
         "field": "Historia do śledzenia",
         "pickOne": "Wybierz tę, którą masz na myśli.",
-        "saveFailed": "Nie udało się tego śledzić. Spróbuj inną."
+        "saveFailed": "Nie udało się tego śledzić. Spróbuj inną.",
+        "sentenceMore": "Dodajmy jeszcze jedną historię. Chcę śledzić {blank}"
       },
       "facts": {
         "suggestedByMera": "Podpowiedź Mery",
         "sentence": "O mnie: {blank}",
         "field": "Fakt o Tobie",
-        "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie."
+        "saveFailed": "Nie udało się zapisać tego faktu. Spróbuj ponownie.",
+        "sentenceMore": "Dodajmy jeszcze jeden fakt. O mnie: {blank}"
       },
       "sources": {
         "sentence": "Wydawcy, którym ufam {blank}",

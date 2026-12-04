@@ -373,13 +373,15 @@
         "sentence": "Ik wil {blank} volgen",
         "field": "Een verhaal om te volgen",
         "pickOne": "Kies degene die je bedoelt.",
-        "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal."
+        "saveFailed": "Dat lukte niet om te volgen. Probeer een ander verhaal.",
+        "sentenceMore": "Nog één verhaal erbij. Ik wil {blank} volgen"
       },
       "facts": {
         "suggestedByMera": "Voorgesteld door Mera",
         "sentence": "Over mij: {blank}",
         "field": "Een feit over jou",
-        "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw."
+        "saveFailed": "Dit feit kon niet worden opgeslagen. Probeer het opnieuw.",
+        "sentenceMore": "Nog een feitje erbij. Over mij: {blank}"
       },
       "sources": {
         "sentence": "Uitgevers die ik vertrouw {blank}",

@@ -359,13 +359,15 @@
         "sentence": "Tôi muốn theo dõi {blank}",
         "field": "Một câu chuyện để theo dõi",
         "pickOne": "Hãy chọn mục bạn muốn.",
-        "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác."
+        "saveFailed": "Ứng dụng chưa thể theo dõi mục đó. Hãy thử một câu chuyện khác.",
+        "sentenceMore": "Thêm một câu chuyện nữa nhé. Tôi muốn theo dõi {blank}"
       },
       "facts": {
         "suggestedByMera": "Mera gợi ý",
         "sentence": "Về tôi: {blank}",
         "field": "Một điều về bạn",
-        "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại."
+        "saveFailed": "Ứng dụng chưa thể lưu điều này. Hãy thử lại.",
+        "sentenceMore": "Thêm một điều nữa nhé. Về tôi: {blank}"
       },
       "sources": {
         "sentence": "Các báo tôi tin cậy {blank}",

@@ -724,13 +724,15 @@
         "sentence": "I want to follow {blank}",
         "field": "A story to follow",
         "pickOne": "Pick the one you mean.",
-        "saveFailed": "Couldn't follow that. Try another."
+        "saveFailed": "Couldn't follow that. Try another.",
+        "sentenceMore": "Let's add one more. I want to follow {blank}"
       },
       "facts": {
         "suggestedByMera": "Suggested by Mera",
         "sentence": "About me: {blank}",
         "field": "A fact about you",
-        "saveFailed": "Couldn't save this fact. Try again."
+        "saveFailed": "Couldn't save this fact. Try again.",
+        "sentenceMore": "Let's add one more. About me: {blank}"
       },
       "sources": {
         "sentence": "Publications I trust {blank}",
