@@ -1,20 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
-import Animated, {
-    FadeIn,
-    FadeOut,
-    SlideInLeft,
-    SlideInRight,
-    SlideOutLeft,
-    SlideOutRight,
-    useReducedMotion,
-} from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { appearExiting, useAppearEntering } from '@/components/ui/appear/presets';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
-import { EASE, MOTION } from '@/lib/motion';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
 import FirstLaunchTrack from './first-launch/FirstLaunchTrack';
@@ -23,6 +12,7 @@ import { DifferentAccountSheet } from './stages/DifferentAccountSheet';
 import { ReauthNoEmailStage } from './stages/ReauthNoEmailStage';
 import { styles } from './stages/styles';
 import { useAuthScreen, type AuthScreenProps } from './useAuthScreen';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
 
 /**
  * The first-launch track and the sign-in gate, on a flat background. A device
@@ -37,15 +27,9 @@ import { useAuthScreen, type AuthScreenProps } from './useAuthScreen';
 const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess, allowDeviceSignIn = true }) => {
     const colors = useColors();
     const insets = useSafeAreaInsets();
-    const reduceMotion = useReducedMotion();
-    const motion = useMotionAllowed();
-    // Lite and Reduce Motion: everything fades in place, nothing moves and nothing cuts.
-    const still = !motion || reduceMotion;
-    const fadeIn = useAppearEntering({ rise: 0 });
 
     const {
         stage,
-        forward,
         go,
         cachedUserId,
         supportId,
@@ -102,15 +86,12 @@ const AuthScreen: React.FC<AuthScreenProps> = ({ onLoginSuccess, allowDeviceSign
             body = null;
     }
 
-    const fades = still || stage === 'track';
-    const entering = fades ? (still ? fadeIn : FadeIn.duration(200)) : (forward ? SlideInRight : SlideInLeft).duration(MOTION.stage.duration).easing(EASE.across);
-    const exiting = fades ? (still ? appearExiting : FadeOut.duration(200)) : (forward ? SlideOutLeft : SlideOutRight).duration(MOTION.stage.duration).easing(EASE.across);
     // The track draws its own safe-area insets (the language toggle sits in them).
     const pad = stage === 'track' ? { paddingTop: 0, paddingBottom: 0 } : { paddingTop: insets.top + 16, paddingBottom: insets.bottom };
 
     return (
         <View style={[styles.root, { backgroundColor: colors.base }]} testID="auth-screen">
-            <Animated.View key={stage} entering={entering} exiting={exiting} style={[styles.stage, pad]}>
+            <Animated.View key={stage} entering={appearIn()} exiting={appearOut()} style={[styles.stage, pad]}>
                 {body}
             </Animated.View>
 

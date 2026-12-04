@@ -149,7 +149,7 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
                     </View>
                 ) : ready ? (
                     canUsePhone ? (
-                        <Appear rise={0}>
+                        <Appear>
                             <Pressable
                                 onPress={() => void onContinue()}
                                 disabled={starting}

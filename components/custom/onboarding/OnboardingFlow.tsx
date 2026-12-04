@@ -326,7 +326,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     keyboardShouldPersistTaps="handled"
                                     testID={`onboarding-ask-${step}`}
                                 >
-                                    <Appear key={step} rise={0}>
+                                    <Appear key={step}>
                                         {Ask ? <Ask {...props} /> : null}
                                     </Appear>
                                 </ScrollView>
@@ -361,7 +361,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                 scrollEventThrottle={16}
                                 onContentSizeChange={notifyScrollTick}
                             >
-                                <Appear key={step} rise={0}>
+                                <Appear key={step}>
                                     {Ask ? <Ask {...props} /> : <NotificationsStep {...props} onFinish={(hours) => void finish(hours)} />}
                                 </Appear>
                             </ScrollView>

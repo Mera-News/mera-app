@@ -178,7 +178,7 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
             </View>
 
             {more ? (
-                <Appear rise={0} style={styles.bottom} testID="auth-disclaimer-more">
+                <Appear style={styles.bottom} testID="auth-disclaimer-more">
                     {block}
                 </Appear>
             ) : (

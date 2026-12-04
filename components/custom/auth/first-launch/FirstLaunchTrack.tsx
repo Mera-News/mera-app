@@ -44,7 +44,7 @@ export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, on
 
     return (
         <View style={styles.root} testID="auth-first-launch">
-            <Appear key={step} rise={0} style={styles.root}>
+            <Appear key={step} style={styles.root}>
                 {step === 'language' ? (
                     <LanguageStage canUsePhone={canUsePhone} onContinue={proceed} starting={starting} />
                 ) : (

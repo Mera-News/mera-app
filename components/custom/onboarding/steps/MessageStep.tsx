@@ -13,35 +13,19 @@ import { useTranslation } from 'react-i18next';
 import MeraLogo from '@/components/custom/MeraLogo';
 import { meraButtonColors, meraButtonEdge, useMeraButtonLook } from '@/components/custom/mera-button/look';
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
-import Animated, { Easing, withDelay, withTiming } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { appearIn } from '@/components/ui/appear/presets';
 
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
 import { ROUND_SIZE } from '../parts/RoundButton';
+
 const LINE = 36;
 /** The floating Mera button's own size: a 38 pt mark in a 62 pt disc. */
 const DISC = 62;
 const DISC_MARK = 38;
-const REVEAL_MS = 400;
-const LINE_DELAY_MS = 150;
-
-/**
- * Fade in with a 6 pt rise over 400 ms (owner, canvas 06 and 09b). Its own worklet because the kit's
- * Appear is 220 ms and still fades in Lite, where this screen shows at once (owner).
- */
-const reveal = (delay: number) => () => {
-    'worklet';
-    const config = { duration: REVEAL_MS, easing: Easing.out(Easing.cubic) };
-    return {
-        initialValues: { opacity: 0, transform: [{ translateY: 6 }] },
-        animations: {
-            opacity: withDelay(delay, withTiming(1, config)),
-            transform: [{ translateY: withDelay(delay, withTiming(0, config)) }],
-        },
-    };
-};
 
 interface MessageStepProps {
     line: string;
@@ -98,11 +82,11 @@ export default function MessageStep({ line, button, onNext, onBack, testID, butt
                 ) : null}
             </View>
             <View style={styles.body}>
-                <Animated.View {...DECORATIVE_ICON_A11Y} entering={moves ? reveal(0) : undefined} style={styles.mark}>
+                <Animated.View {...DECORATIVE_ICON_A11Y} entering={moves ? appearIn() : undefined} style={styles.mark}>
                     {mark === 'button' ? <MeraButtonPicture /> : <MeraLogo size={96} animated scrollCards />}
                 </Animated.View>
                 <Animated.Text
-                    entering={moves ? reveal(LINE_DELAY_MS) : undefined}
+                    entering={moves ? appearIn() : undefined}
                     style={[styles.line, { color: colors.ink }, dir.flip ? { writingDirection: dir.text.writingDirection } : null]}
                     testID={`${testID}-line`}
                 >

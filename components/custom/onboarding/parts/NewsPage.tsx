@@ -46,7 +46,7 @@ const STAGE_STEP: Partial<Record<ProcessingStageId, StageStep>> = {
 
 /** Cards take their place in the list as priorities land: a quiet 220 ms layout
  *  transition, off in Lite and under Reduce Motion (nothing moves there). */
-const CARD_TRANSITION = LinearTransition.duration(220);
+const CARD_TRANSITION = LinearTransition.duration(150);
 
 export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsPageProps) {
   const { t } = useTranslation();

@@ -13,13 +13,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
-import { appearExiting } from '@/components/ui/appear/presets';
 import { NOT_KEPT_NOTICE_TYPES } from './notification-actions';
 import NotificationRow from './NotificationRow';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 import { HygieneSuggestionCard, useHygieneSuggestions } from './HygieneSuggestionCard';
+import { appearOut } from '@/components/ui/appear/presets';
 
 interface NotificationsScreenProps {
     /** The Library tab's shell header (scroll handler, header height). */
@@ -100,12 +100,12 @@ const NotificationsScreen: React.FC<NotificationsScreenProps> = ({ header, activ
                 data={items}
                 keyExtractor={(item) => item.id}
                 renderItem={renderItem}
-                itemLayoutAnimation={motion ? LinearTransition.duration(180) : undefined}
+                itemLayoutAnimation={motion ? LinearTransition.duration(150) : undefined}
                 ListHeaderComponent={
                     suggestions.items.length > 0 ? (
                         <View testID="hygiene-suggestions">
                             {suggestions.items.map((item) => (
-                                <Animated.View key={item.id} exiting={appearExiting}>
+                                <Animated.View key={item.id} exiting={appearOut()}>
                                     <HygieneSuggestionCard
                                         item={item}
                                         busy={suggestions.actingId === item.id}

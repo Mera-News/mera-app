@@ -29,7 +29,7 @@ export interface NotifiedToastOptions {
     dedupeDaily?: boolean;
     /** Plumbed straight through to `notify()`: row types this row replaces. */
     replaces?: string[];
-    /** false: the toast leaves with the deck's default fade, not the flight to the inbox. */
+    /** false: the toast has no fade of its own after its hold; the deck's default exit closes it. */
     fly?: boolean;
 }
 
@@ -72,11 +72,8 @@ class ToastManager {
     private toastInstance: ToastFunction | null = null;
     private lastErrorTime = 0;
     private readonly DEBOUNCE_DURATION = 5000; // 5 seconds
-    // Cached OS reduce-motion flag — read imperatively (this is a non-React
-    // singleton, no hooks). Kicked off in the constructor and refreshed lazily
-    // on each notified toast so it tracks the setting without a subscription.
-    private reduceMotion = false;
-    // Same for a running screen reader: a notice then never leaves on a timer.
+    // Cached screen-reader flag, read imperatively (this is a non-React singleton, no hooks),
+    // refreshed lazily on each notified toast: a notice then never leaves on a timer.
     private screenReader = false;
 
     constructor() {
@@ -84,13 +81,6 @@ class ToastManager {
     }
 
     private refreshReduceMotion(): void {
-        AccessibilityInfo.isReduceMotionEnabled()
-            .then((enabled) => {
-                this.reduceMotion = enabled;
-            })
-            .catch(() => {
-                /* default: motion enabled */
-            });
         AccessibilityInfo.isScreenReaderEnabled()
             .then((enabled) => {
                 this.screenReader = enabled;
@@ -394,16 +384,9 @@ class ToastManager {
         const look = noticeLook(opts.type, opts.context);
 
         const { title, body = '' } = opts;
-        const reduceMotion = this.reduceMotion;
         // With a screen reader on, a notice stays until dismissed: a timed exit
         // can take it away mid-sentence. The card's title speaks it, once.
         const persistent = this.screenReader;
-        // Whether the toast will fly to the inbox or just fade: the two legs have
-        // different lengths, and the component derives the same flag (Lite and
-        // the launch flag through the motion gate, plus the live OS setting).
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const { motionAllowed } = require('@/lib/motion-gate') as typeof import('@/lib/motion-gate');
-        const canFly = motionAllowed() && !reduceMotion;
 
         let toastId = '';
         const button = opts.button
@@ -421,12 +404,12 @@ class ToastManager {
             // holds fully opaque (so it can be READ) and only then leaves. Too
             // short and it is torn off mid-flight; too long and an invisible
             // toast stays mounted over the UI after the animation has finished.
-            // No flight: it only holds, and the deck's own exit fades it.
+            // No own fade: it only holds, and the deck's own exit fades it.
             duration: persistent
                 ? null
                 : opts.fly === false
                   ? notifiedToastModule.NOTIFIED_TOAST_HOLD_MS
-                  : notifiedToastModule.notifiedToastDurationMs(canFly),
+                  : notifiedToastModule.notifiedToastDurationMs(),
             render: () =>
                 React.createElement(NotifiedToast, {
                     // Set by show() before the deck first renders the card.
@@ -435,7 +418,6 @@ class ToastManager {
                     body,
                     tone: look.tone,
                     icon: look.icon,
-                    reduceMotion,
                     persistent,
                     button,
                     fly: opts.fly !== false,

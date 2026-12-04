@@ -73,7 +73,7 @@ export function LanguageBanner({ code, top, testID }: { readonly code: string | 
     const lt = i18n.getFixedT(code);
     return (
         <Appear
-            rise={0}
+           
             accessibilityLiveRegion="polite"
             style={[styles.banner, { top, backgroundColor: colors.surface, borderColor: colors.line }]}
             testID={testID}

@@ -1,5 +1,5 @@
 /**
- * The toast deck's motion (design "Toasts and notifications", Motion board) at the deck seam:
+ * The toast deck's motion at the deck seam (plain fades; only the swipe is hand-written):
  * the real queue and manager drive the real ToastDeck. Reanimated is mocked per file so each
  * shared value keeps its identity across renders (a useRef), every write is recorded, and every
  * withTiming / withSpring records its target and config, then lands at once (callbacks fire).
@@ -87,7 +87,6 @@ jest.mock('react-native-screens', () => {
 });
 
 const SETTLE = 'bezier(0.22,1,0.36,1)';
-const LEAVE = 'bezier(0.4,0,1,1)';
 const H = 80;
 const W = 358;
 const ids = () => useToastQueue.getState().entries.map((e) => e.id);
@@ -118,17 +117,16 @@ afterEach(() => {
 });
 
 describe('full motion', () => {
-    it('arrives sliding down from -150% of its height, scale .96, opacity 0, over 420 ms ease-out', async () => {
+    it('arrives with the built-in fade in: no slide, no scale, no hand-written timing', async () => {
         toast('a');
         await render(<ToastDeck />);
         await layoutFront();
-        expect(mockWrites).toEqual(expect.arrayContaining([-1.5 * H, 0.96]));
-        const arrive = timings(420);
-        expect(arrive.map((a) => a.to).sort()).toEqual([0, 1, 1]);
-        expect(arrive.every((a) => a.easing === SETTLE)).toBe(true);
+        expect(mockWrites.filter((w) => typeof w === 'number')).toEqual([]);
+        expect(mockAnims.filter((a) => a.kind === 'timing')).toEqual([]);
+        expect(screen.getByTestId('toast-slot-0').props.entering).toBeDefined();
     });
 
-    it('leaves lifting to -150% and fading over 260 ms ease-in, and the clone is gone after it', async () => {
+    it('leaves fading over 90 ms, and the clone is gone after it', async () => {
         toast('a');
         await render(<ToastDeck />);
         await layoutFront();
@@ -136,14 +134,12 @@ describe('full motion', () => {
         await advance(5000);
         expect(ids()).toEqual([]);
         expect(screen.getByTestId('toast-slot-leaving')).toBeTruthy();
-        const leave = timings(260);
-        expect(leave.map((a) => a.to).sort()).toEqual([-1.5 * H, 0].sort());
-        expect(leave.every((a) => a.easing === LEAVE)).toBe(true);
-        await advance(260);
+        expect(timings(90)).toEqual([expect.objectContaining({ to: 0, reduceMotion: 'never' })]);
+        await advance(90);
         expect(screen.queryByTestId('toast-slot-leaving')).toBeNull();
     });
 
-    it('the next in line waits as a strip through the leave, then rises from it over 320 ms', async () => {
+    it('the next in line waits as a strip through the leave, then its content fades in', async () => {
         toast('a');
         toast('b');
         await render(<ToastDeck />);
@@ -153,13 +149,8 @@ describe('full motion', () => {
         expect(screen.queryByTestId('toast-slot-0')).toBeNull();
         expect(screen.getByTestId('toast-slot-1')).toBeTruthy();
         expect(screen.queryByText('Toast b')).toBeNull();
-        clear();
-        await advance(260);
+        await advance(90);
         expect(screen.getByText('Toast b')).toBeTruthy();
-        expect(mockWrites).toEqual(expect.arrayContaining([14, 0.94, 0.4]));
-        const rise = timings(320);
-        expect(rise.map((a) => a.to).sort()).toEqual([0, 1, 1]);
-        expect(rise.every((a) => a.easing === SETTLE)).toBe(true);
     });
 
     it('the risen card keeps its own full duration, counted from when it rose', async () => {
@@ -168,23 +159,11 @@ describe('full motion', () => {
         await render(<ToastDeck />);
         await layoutFront();
         await advance(5000);
-        await advance(260);
+        await advance(90);
         await advance(4900);
         expect(ids()).toEqual(['b']);
         await advance(100);
         expect(ids()).toEqual([]);
-    });
-
-    it('a strip fades in from -8 over 320 ms when its card queues', async () => {
-        toast('a');
-        await render(<ToastDeck />);
-        await layoutFront();
-        clear();
-        await act(() => {
-            toast('b');
-        });
-        expect(mockWrites).toContain(-8);
-        expect(timings(320).map((a) => a.to).sort()).toEqual([0, 1]);
     });
 
     it('strips hang below the front, never over it: 12 then 8 pt, inset 14 and 28 a side', async () => {
@@ -264,14 +243,14 @@ describe('swipe', () => {
             ]),
         );
 
-    it('up past 36 pt dismisses, lifting off over 260 ms', async () => {
+    it('up past 36 pt dismisses, fading over 90 ms', async () => {
         toast('a');
         await render(<ToastDeck />);
         await layoutFront();
         clear();
         await swipe(-40);
         expect(ids()).toEqual([]);
-        expect(timings(260).some((a) => a.to === -40 - 1.5 * H)).toBe(true);
+        expect(timings(90)).toEqual([expect.objectContaining({ to: 0, reduceMotion: 'never' })]);
         // A swiped card is not replayed as an exit clone.
         expect(screen.queryByTestId('toast-slot-leaving')).toBeNull();
     });
@@ -298,27 +277,7 @@ describe('swipe', () => {
     });
 });
 
-describe('reduced: Lite or system Reduce Motion fades only, 180 ms', () => {
-    it.each([
-        ['system Reduce Motion', () => setSystemReduced(true)],
-        ['Lite', () => useDisplayPrefsStore.setState({ liteMode: true })],
-    ])('%s: arrive and leave are opacity fades that Lite does not cut', async (_name, enable) => {
-        enable();
-        toast('a');
-        await render(<ToastDeck />);
-        await layoutFront();
-        expect(timings(420)).toEqual([]);
-        expect(mockWrites).not.toContain(-1.5 * H);
-        const fadeIn = timings(180);
-        expect(fadeIn).toEqual([expect.objectContaining({ to: 1, easing: 'linear', reduceMotion: 'never' })]);
-        clear();
-        await advance(5000);
-        expect(timings(260)).toEqual([]);
-        expect(timings(180)).toEqual([expect.objectContaining({ to: 0, reduceMotion: 'never' })]);
-        await advance(180);
-        expect(screen.queryByTestId('toast-slot-leaving')).toBeNull();
-    });
-
+describe('the progress bar', () => {
     const showBar = () =>
         show({
             id: 'p',
@@ -352,35 +311,32 @@ describe('a notified toast', () => {
     };
 
     it.each([
+        ['full motion', () => undefined],
         ['system Reduce Motion', () => setSystemReduced(true)],
         ['Lite', () => useDisplayPrefsStore.setState({ liteMode: true })],
-    ])('%s: holds 4 s, then fades over 180 ms, and neither leg is cut', async (_name, enable) => {
+    ])('%s: holds 4 s, then fades over 90 ms, and neither leg is cut', async (_name, enable) => {
         enable();
         notice();
-        expect(useToastQueue.getState().entries[0].duration).toBe(4000 + 180);
+        expect(useToastQueue.getState().entries[0].duration).toBe(4000 + 90);
         await render(<ToastDeck />);
         await layoutFront();
         const delay = mockAnims.find((a) => a.kind === 'delay');
         expect(delay).toMatchObject({ duration: 4000, reduceMotion: 'never' });
         expect(delay?.to).toBe(1);
-        expect(timings(180)).toContainEqual(expect.objectContaining({ to: 1, reduceMotion: 'never' }));
+        expect(timings(90)).toContainEqual(expect.objectContaining({ to: 1, reduceMotion: 'never' }));
         expect(timings(450)).toEqual([]);
     });
 
-    it.each([
-        ['full motion', () => undefined, true],
-        ['Lite', () => useDisplayPrefsStore.setState({ liteMode: true }), false],
-    ])('%s: once its own leave has played, the deck replays no exit clone', async (_name, enable, canFly) => {
-        enable();
+    it('once its own fade has played, the deck replays no exit clone', async () => {
         notice();
         await render(<ToastDeck />);
         await layoutFront();
-        await advance(notifiedToastDurationMs(canFly));
+        await advance(notifiedToastDurationMs());
         expect(ids()).toEqual([]);
         expect(screen.queryByTestId('toast-slot-leaving')).toBeNull();
     });
 
-    it('closed by its button during the hold, it still lifts off like any toast', async () => {
+    it('closed by its button during the hold, it still fades out like any toast', async () => {
         toastManager.setToastInstance(toastApi);
         toastManager.showNoticeToast({
             title: 'Update ready',
@@ -396,8 +352,8 @@ describe('a notified toast', () => {
 });
 
 describe('the undo swap', () => {
-    const mount = () =>
-        render(
+    it('shows the undone face in place with the built-in fade in, no hand-written timing', async () => {
+        await render(
             <UndoToast
                 title="Showing fewer from AD.nl"
                 undoLabel="Undo"
@@ -406,30 +362,12 @@ describe('the undo swap', () => {
                 onUndo={async () => true}
             />,
         );
-
-    it('crossfades the undone face in from 4 pt below over 220 ms', async () => {
-        await mount();
         clear();
         await act(async () => {
             await fireEvent.press(screen.getByTestId('undo'));
             await Promise.resolve();
         });
         expect(screen.getByText('Change undone')).toBeTruthy();
-        expect(mockWrites).toContain(4);
-        const swap = timings(220);
-        expect(swap.map((a) => a.to).sort()).toEqual([0, 1]);
-        expect(swap.every((a) => a.easing === SETTLE)).toBe(true);
-    });
-
-    it('under Reduce Motion the swap is a 180 ms fade', async () => {
-        setSystemReduced(true);
-        await mount();
-        clear();
-        await act(async () => {
-            await fireEvent.press(screen.getByTestId('undo'));
-            await Promise.resolve();
-        });
-        expect(timings(220)).toEqual([]);
-        expect(timings(180)).toEqual([expect.objectContaining({ to: 1, reduceMotion: 'never' })]);
+        expect(mockAnims.filter((a) => a.kind === 'timing')).toEqual([]);
     });
 });

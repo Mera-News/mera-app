@@ -552,7 +552,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
             </View>
 
             {onPhoneTab ? (
-                <Appear key="phone" rise={0} animateOnMount={tabTapped} style={{ paddingHorizontal: 14, marginBottom: 8 }} testID="mera-protocol-on-device-tab">
+                <Appear key="phone" animateOnMount={tabTapped} style={{ paddingHorizontal: 14, marginBottom: 8 }} testID="mera-protocol-on-device-tab">
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10, marginHorizontal: 4 }}>
                         {steps.phase !== 'cantRun' ? (
                             <Text style={{ flexShrink: 1, color: colors.ink2, fontSize: 13, lineHeight: 18 }}>{t('meraProtocol.onPhoneIntro')}</Text>
@@ -573,7 +573,7 @@ const MeraProtocolSettingsScreen: React.FC<MeraProtocolSettingsScreenProps> = ({
                     {speed()}
                 </Appear>
             ) : (
-                <Appear key="cloud" rise={0} animateOnMount={tabTapped} style={{ paddingHorizontal: 14, marginBottom: 8 }} testID="mera-protocol-cloud-tab">
+                <Appear key="cloud" animateOnMount={tabTapped} style={{ paddingHorizontal: 14, marginBottom: 8 }} testID="mera-protocol-cloud-tab">
                     <Help>{t('meraProtocol.encrypted')}</Help>
                     {sectionHead(t('meraProtocol.chatGroup'), 'webSearch')}
                     <Group>{webSearchRow()}</Group>

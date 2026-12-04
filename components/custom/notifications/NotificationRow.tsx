@@ -12,8 +12,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { appearExiting } from '@/components/ui/appear/presets';
 import { FEEDBACK_REQUEST, parseJson, resolveText, tapNotification } from './notification-actions';
+import { appearOut } from '@/components/ui/appear/presets';
 
 /** "now" / "5m" / "2h" / "3d", as the board draws it, in the app language. */
 export function relativeTime(t: TFunction<'translation'>, date: Date): string {
@@ -64,7 +64,7 @@ export default function NotificationRow({ n, first, last }: NotificationRowProps
 
     return (
         <Animated.View
-            exiting={appearExiting}
+            exiting={appearOut()}
             style={{
                 marginHorizontal: PAGE_SIDE_INSET,
                 borderColor: c.line,

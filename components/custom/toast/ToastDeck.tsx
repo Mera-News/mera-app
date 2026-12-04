@@ -5,8 +5,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { EASE_LEAVE, EASE_SETTLE, REDUCED_FADE, TOAST_MOTION, dragOffset, swipeDismisses } from './deck-motion';
-import { useMotionAllowed } from '@/lib/motion-gate';
+import { EASE_SETTLE, FADE_OUT, TOAST_MOTION, dragOffset, swipeDismisses } from './deck-motion';
+import { appearIn } from '@/components/ui/appear/presets';
+import { APPEAR } from '@/components/ui/appear/tokens';
 import { markExited, takeExited } from './exited-cards';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay } from 'react-native-screens';
@@ -27,8 +28,8 @@ import { useCurrentSurfaceStore } from '@/components/custom/nav/current-surface'
  *
  * Here the cards are a DECK: the front card is fully readable, the waiting ones
  * peek out below it as narrower, darker strips. The footprint is one card height
- * plus at most 18pt of strips, no matter how many are queued. Motion follows
- * the Motion board (`deck-motion.ts`); Lite and Reduce Motion fade only.
+ * plus at most 18pt of strips, no matter how many are queued. Cards arrive and leave
+ * with plain fades (`deck-motion.ts`); only the swipe is hand-written.
  *
  * Order is FIFO (owner call): the OLDEST card holds the front slot, later
  * arrivals wait behind it in arrival order and promote forward as each leaves.
@@ -69,7 +70,6 @@ interface SlotProps {
     entry: ToastEntry;
     /** 0 is the front card. */
     depth: number;
-    reduced: boolean;
     /** The front card's measured box, which every buried card hangs below. */
     frontSize?: { width: number; height: number };
     onFrontSize: (size: { width: number; height: number }) => void;
@@ -77,7 +77,7 @@ interface SlotProps {
     leaving?: boolean;
 }
 
-function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = false }: SlotProps) {
+function ToastSlot({ entry, depth, frontSize, onFrontSize, leaving = false }: SlotProps) {
     // TWO DIFFERENT QUESTIONS, and collapsing them into one flag painted a grey
     // placeholder over every dismissal: a card on its way out still sits in the
     // top slot and must still render ITSELF while it leaves, but it is no longer
@@ -87,93 +87,29 @@ function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = fa
     // Also re-renders the cards on a theme change, so `entry.render` repaints.
     const c = useColors();
     const mode = useThemeMode();
-    const translateY = useSharedValue(0);
-    const scale = useSharedValue(1);
-    const opacity = useSharedValue(0);
+    // Opacity is only the leave and the swipe-dismiss fade; the arrival is the slot's `entering`.
+    const opacity = useSharedValue(1);
     const dragY = useSharedValue(0);
-    // What the swipe worklets read. Never render values: RNGH applies a rebuilt
-    // gesture's callbacks asynchronously, so a closed-over number can be stale.
-    const heightSV = useSharedValue(frontSize?.height ?? 0);
-    const reducedSV = useSharedValue(reduced);
     const prevDepth = useRef<number | undefined>(undefined);
-    // A card arriving into an empty deck slides by its own height, known only
-    // once it lays out, so the arrive starts from the first layout.
-    const arrivePending = useRef(false);
-
-    useEffect(() => {
-        reducedSV.value = reduced;
-    }, [reduced, reducedSV]);
-
-    const arrive = (height: number) => {
-        if (reduced) {
-            opacity.value = withTiming(1, REDUCED_FADE);
-            return;
-        }
-        const settle = { duration: TOAST_MOTION.arrive.ms, easing: EASE_SETTLE };
-        translateY.value = TOAST_MOTION.arrive.fromHeightShare * height;
-        scale.value = TOAST_MOTION.arrive.fromScale;
-        translateY.value = withTiming(0, settle);
-        scale.value = withTiming(1, settle);
-        opacity.value = withTiming(1, settle);
-    };
+    const mountedFront = useRef(depth === 0).current;
 
     useEffect(() => {
         const prev = prevDepth.current;
         prevDepth.current = depth;
         if (prev === depth) return;
 
+        // An exit clone is a fresh mount of a card the user was already looking at: it starts
+        // where that card was and only fades out.
         if (leaving) {
-            // An exit clone is a fresh mount of a card the user was already
-            // looking at: it starts where that card was and only leaves.
-            opacity.value = 1;
-            if (reduced) {
-                opacity.value = withTiming(0, REDUCED_FADE);
-                return;
-            }
-            const leave = { duration: TOAST_MOTION.leave.ms, easing: EASE_LEAVE };
-            if (depth === 0) {
-                translateY.value = withTiming(TOAST_MOTION.leave.toHeightShare * (frontSize?.height ?? 0), leave);
-            }
-            opacity.value = withTiming(0, leave);
+            opacity.value = withTiming(0, FADE_OUT);
             return;
         }
 
-        if (prev === undefined && depth === 0) {
-            arrivePending.current = true;
-            return;
+        // Rising out of its strip. The deck held it back through the leave in front of it, so
+        // its own full time starts now (owner rule).
+        if (prev !== undefined && prev !== 0 && depth === 0 && entry.duration !== null) {
+            rearm(entry.id, entry.duration);
         }
-
-        if (prev === undefined || prev === 0) {
-            // A strip fading in as its card queues.
-            if (reduced) {
-                opacity.value = withTiming(1, REDUCED_FADE);
-                return;
-            }
-            const settle = { duration: TOAST_MOTION.strip.ms, easing: EASE_SETTLE };
-            translateY.value = TOAST_MOTION.strip.fromY;
-            translateY.value = withTiming(0, settle);
-            opacity.value = withTiming(1, settle);
-            return;
-        }
-
-        if (depth === 0) {
-            // Rising out of its strip. The deck held it back through the leave
-            // in front of it, so its own full time starts now (owner rule).
-            if (entry.duration !== null) rearm(entry.id, entry.duration);
-            if (reduced) {
-                opacity.value = 0;
-                opacity.value = withTiming(1, REDUCED_FADE);
-                return;
-            }
-            const settle = { duration: TOAST_MOTION.rise.ms, easing: EASE_SETTLE };
-            translateY.value = TOAST_MOTION.rise.fromY;
-            scale.value = TOAST_MOTION.rise.fromScale;
-            opacity.value = TOAST_MOTION.rise.fromOpacity;
-            translateY.value = withTiming(0, settle);
-            scale.value = withTiming(1, settle);
-            opacity.value = withTiming(1, settle);
-        }
-        // Strip to strip: the strip simply takes its new place, as on the board.
         // eslint-disable-next-line react-hooks/exhaustive-deps -- runs on a depth change only
     }, [depth, leaving]);
 
@@ -198,16 +134,7 @@ function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = fa
                     'worklet';
                     if (finished) runOnJS(closeToast)(entry.id);
                 };
-                if (reducedSV.value) {
-                    opacity.value = withTiming(0, REDUCED_FADE, done);
-                    return;
-                }
-                const leave = { duration: TOAST_MOTION.leave.ms, easing: EASE_LEAVE };
-                dragY.value = withTiming(
-                    Math.min(dragY.value, 0) + TOAST_MOTION.leave.toHeightShare * heightSV.value,
-                    leave,
-                );
-                opacity.value = withTiming(0, leave, done);
+                opacity.value = withTiming(0, FADE_OUT, done);
                 return;
             }
             // Ease-out with no overshoot (Motion board): a spring bounced past the rest point.
@@ -216,7 +143,7 @@ function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = fa
 
     const animatedStyle = useAnimatedStyle(() => ({
         opacity: opacity.value,
-        transform: [{ translateY: translateY.value + dragY.value }, { scale: scale.value }],
+        transform: [{ translateY: dragY.value }],
     }));
 
     const d = Math.min(depth, VISIBLE_DEPTH - 1);
@@ -228,6 +155,8 @@ function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = fa
             // child is NOT centred by a parent's `alignItems`, so the transform
             // has to live out here.
             testID={leaving ? 'toast-slot-leaving' : `toast-slot-${depth}`}
+            // A leaving clone is already on screen: it only fades out.
+            entering={leaving ? undefined : appearIn()}
             style={[
                 {
                     position: 'absolute',
@@ -254,12 +183,7 @@ function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = fa
                         isFront
                             ? (event) => {
                                   const { width, height } = event.nativeEvent.layout;
-                                  heightSV.value = height;
                                   onFrontSize({ width, height });
-                                  if (arrivePending.current) {
-                                      arrivePending.current = false;
-                                      arrive(height);
-                                  }
                               }
                             : undefined
                     }
@@ -274,7 +198,13 @@ function ToastSlot({ entry, depth, reduced, frontSize, onFrontSize, leaving = fa
                         // stops `MeraToast` announcing the message a second
                         // time and stops `NotifiedToast` restarting its flight,
                         // while this slot's own opacity carries the leave.
-                        <ToastFrontProvider value={isFront}>{entry.render({ id: entry.id })}</ToastFrontProvider>
+                        <ToastFrontProvider value={isFront}>
+                            {/* A card rising out of its strip fades its content in; one that
+                                mounted at the front rides the slot's own entering. */}
+                            <Animated.View entering={mountedFront ? undefined : appearIn()}>
+                                {entry.render({ id: entry.id })}
+                            </Animated.View>
+                        </ToastFrontProvider>
                     ) : frontSize ? (
                         <View
                             testID="toast-buried-panel"
@@ -321,11 +251,10 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
     // current screen's header when it reports one, else at the safe-area top.
     const headerBottom = useCurrentSurfaceStore((st) => st.headerBottom?.y ?? 0);
     const deckTop = Math.max(insets.top, headerBottom);
-    const reduced = !useMotionAllowed();
     const [frontSize, setFrontSize] = useState<{ width: number; height: number } | undefined>(undefined);
     const [leaving, setLeaving] = useState<{ entry: ToastEntry; depth: number }[]>([]);
     const previous = useRef<ToastEntry[]>([]);
-    const leaveMs = reduced ? TOAST_MOTION.reduced.ms : TOAST_MOTION.leave.ms;
+    const leaveMs = APPEAR.out;
 
     useEffect(() => {
         const gone = previous.current
@@ -362,7 +291,6 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
                 key={entry.id}
                 entry={entry}
                 depth={index + shift}
-                reduced={reduced}
                 frontSize={frontSize}
                 onFrontSize={setFrontSize}
             />
@@ -379,8 +307,7 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
                     key={`leaving-${entry.id}`}
                     entry={entry}
                     depth={depth}
-                    reduced={reduced}
-                    frontSize={frontSize}
+                        frontSize={frontSize}
                     onFrontSize={setFrontSize}
                     leaving
                 />
@@ -417,7 +344,7 @@ export default function ToastDeck() {
             setLingering(true);
             return;
         }
-        const handle = setTimeout(() => setLingering(false), TOAST_MOTION.leave.ms + 50);
+        const handle = setTimeout(() => setLingering(false), APPEAR.out + 50);
         return () => clearTimeout(handle);
     }, [entries.length]);
 
