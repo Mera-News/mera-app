@@ -63,8 +63,20 @@ export function getNativeLanguageName(code: string | null | undefined): string |
     const match = SUPPORTED_LANGUAGES.find((l) => l.code === canonical)
         ?? SUPPORTED_LANGUAGES.find((l) => l.code === canonical.split('-')[0]);
     if (match) return match.native;
-    return getLanguageName(code);
+    return MLKIT_ENDONYMS[primarySubtag(canonical)] ?? getLanguageName(code);
 }
+
+// Every other language ML Kit translates, in itself (the browser lists them all; Hermes has no
+// Intl.DisplayNames to ask). The app's own 20 come from SUPPORTED_LANGUAGES above.
+const MLKIT_ENDONYMS: Record<string, string> = {
+    af: 'Afrikaans', be: 'Беларуская', bg: 'Български', bn: 'বাংলা', ca: 'Català', cs: 'Čeština',
+    cy: 'Cymraeg', da: 'Dansk', el: 'Ελληνικά', eo: 'Esperanto', et: 'Eesti', fa: 'فارسی', fi: 'Suomi',
+    ga: 'Gaeilge', gl: 'Galego', gu: 'ગુજરાતી', he: 'עברית', hr: 'Hrvatski', ht: 'Kreyòl ayisyen',
+    hu: 'Magyar', is: 'Íslenska', ka: 'ქართული', kn: 'ಕನ್ನಡ', lt: 'Lietuvių', lv: 'Latviešu',
+    mk: 'Македонски', mr: 'मराठी', ms: 'Bahasa Melayu', mt: 'Malti', no: 'Norsk', ro: 'Română',
+    sk: 'Slovenčina', sl: 'Slovenščina', sq: 'Shqip', sv: 'Svenska', sw: 'Kiswahili', ta: 'தமிழ்',
+    te: 'తెలుగు', tl: 'Filipino', ur: 'اردو',
+};
 
 // The app's UI-language list — drives the language picker, the endonym
 // lookup in getNativeLanguageName, and the persona agent's language name

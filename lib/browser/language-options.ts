@@ -1,12 +1,12 @@
-// The languages the page-language panel offers for one page: the app's own languages the phone
-// can translate this page's language into, the reader's own first, then those already on the
-// phone, then the rest (which need a download).
+// The languages the page-language panel offers for one page: with ML Kit every language it has,
+// on Apple's path the app's own languages the phone can translate into; the reader's own first,
+// then those already on the phone, then the rest (which need a download).
 
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
 import { nativeCode } from '@/lib/browser/translator';
 import { langPackStatus } from '@/lib/lang-packs';
-import { SUPPORTED_LANGUAGES } from '@/lib/translation-service';
-import { mlkitAvailable, mlkitCodeOf, refreshModels, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
+import { getNativeLanguageName, SUPPORTED_LANGUAGES } from '@/lib/translation-service';
+import { allModelCodes, mlkitAvailable, mlkitCodeOf, refreshModels, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 
 export interface LanguageOption {
   code: string;
@@ -32,9 +32,17 @@ export async function pageLanguageOptions(source: string, appLanguage: string): 
     if (!mlkitCodeOf(source)) return [];
     await refreshModels();
     const have = useLanguageModels.getState().states;
-    return SUPPORTED_LANGUAGES.filter((l) => primarySubtag(canon(l.code)) !== own && mlkitCodeOf(l.code) && l.code !== 'zh-Hant') // ML Kit's one Chinese model writes Simplified, so a Traditional label would mislead
-      .map((l) => ({ code: l.code as string, native: l.native as string, installed: have[mlkitCodeOf(l.code) as string] === 'onPhone' }))
-      .sort((a, b) => rank(a) - rank(b));
+    // Every language ML Kit has (owner), named in itself. One of the app's own languages keeps the
+    // app's code (zh-Hans, pt-BR) so the chip and the target read as they do elsewhere; ML Kit's one
+    // Chinese model writes Simplified, so it is never offered as Traditional.
+    const appCode = (m: string) => SUPPORTED_LANGUAGES.find((l) => l.code !== 'zh-Hant' && primarySubtag(canon(l.code)) === m)?.code ?? m;
+    return allModelCodes()
+      .filter((m) => m !== own)
+      .map((m) => {
+        const code = appCode(m);
+        return { code, native: getNativeLanguageName(code) ?? code, installed: have[m] === 'onPhone' };
+      })
+      .sort((a, b) => rank(a) - rank(b) || a.native.localeCompare(b.native));
   }
   const rows = await Promise.all(
     SUPPORTED_LANGUAGES.filter((l) => primarySubtag(canon(l.code)) !== own).map(async (l) => ({
