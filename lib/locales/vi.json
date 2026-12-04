@@ -3379,7 +3379,8 @@
       "original": "Bản gốc",
       "notOnPhone": "Chưa có trên điện thoại này",
       "getting": "Đang tải {{language}} cho điện thoại này",
-      "chipLabel": "Ngôn ngữ trang: {{language}}. Đổi ngôn ngữ"
+      "chipLabel": "Ngôn ngữ trang: {{language}}. Đổi ngôn ngữ",
+      "getFailed": "Chưa tải xong {{language}}. Hãy thử lại."
     },
     "languages": {
       "row": "Ngôn ngữ trang",

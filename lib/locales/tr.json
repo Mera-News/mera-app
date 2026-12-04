@@ -3405,7 +3405,8 @@
       "original": "Orijinal",
       "notOnPhone": "Bu telefonda henüz yok",
       "getting": "{{language}} bu telefon için indiriliyor",
-      "chipLabel": "Sayfa dili: {{language}}. Dili değiştir"
+      "chipLabel": "Sayfa dili: {{language}}. Dili değiştir",
+      "getFailed": "{{language}} indirilemedi. Tekrar dene."
     },
     "languages": {
       "row": "Sayfa dilleri",

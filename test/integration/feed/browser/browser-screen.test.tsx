@@ -41,6 +41,9 @@ const viewProps = () => (require('mera-news-browser') as any).__view.props;
 const mount = async () =>
   await render(<BrowserScreen url="https://pub.com/story?x=1" publicationName="The Pub" sourceLanguage="de" translate="1" />);
 
+// The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
+jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));
+
 beforeAll(initI18nEn);
 
 describe('BrowserScreen', () => {

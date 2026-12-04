@@ -3,6 +3,7 @@ import BrowserMenu from '@/components/custom/browser/BrowserMenu';
 import { BrowserPanel } from '@/components/custom/browser/BrowserPanel';
 import LanguageChip from '@/components/custom/browser/LanguageChip';
 import { useBrowserScreen, type BrowserParams } from '@/components/custom/browser/useBrowserScreen';
+import ToastDeck from '@/components/custom/toast/ToastDeck';
 import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
@@ -116,6 +117,8 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           <BrowserLanguagePanel pageName={b.chip.pageName} current={b.chip.current} options={b.options} onPick={b.onPick} />
         </BrowserPanel>
       ) : null}
+      {/* The root deck steps aside over the browser; this one attaches with the modal, so it paints above it. */}
+      <ToastDeck host="browser" />
     </View>
   );
 };

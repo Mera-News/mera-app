@@ -35,12 +35,12 @@ function ProgressBody({ all }: { all: boolean }) {
   );
 }
 
-function EndBody({ kind, code }: { kind: ModelOutcome['kind']; code: string | null }) {
+function EndBody({ kind, code, codes }: { kind: ModelOutcome['kind']; code: string | null; codes: string[] }) {
   const { t } = useTranslation();
   const language = nameOf(code ?? 'en');
   if (kind === 'allReady') return <MeraToast tone="success" title={t('languageDownloads.allReady')} />;
   if (kind === 'ready') return <MeraToast tone="success" title={t('languageDownloads.ready', { language })} />;
-  const retry = () => (kind === 'allFailed' ? getAllModels() : void getModel(code ?? 'en', { urgent: true }));
+  const retry = () => (kind === 'allFailed' ? getAllModels() : codes.forEach((c) => void getModel(c, { urgent: true })));
   return (
     <MeraToast
       tone="error"
@@ -50,16 +50,17 @@ function EndBody({ kind, code }: { kind: ModelOutcome['kind']; code: string | nu
   );
 }
 
-const showEnd = (kind: ModelOutcome['kind'], code: string | null) =>
+const showEnd = (kind: ModelOutcome['kind'], code: string | null, codes: string[] = []) =>
   show({
     id: LANGUAGE_DOWNLOAD_TOAST_ID,
     duration: kind === 'ready' || kind === 'allReady' ? READY_MS : null,
-    render: () => <EndBody kind={kind} code={code} />,
+    render: () => <EndBody kind={kind} code={code} codes={codes} />,
   });
 
 export default function LanguageDownloadToast() {
   const bulk = useLanguageModels((s) => s.bulkCodes.length > 0);
-  const getting = useLanguageModels((s) => Object.values(s.states).some((v) => v === 'getting'));
+  // From the run, which finishRun clears in the same block that emits the outcome: the close and the end card land in one flush.
+  const getting = useLanguageModels((s) => s.run.length > 0);
   // Also re-evaluated as the count or the named language moves, so a swiped-away card may come back.
   const progressTick = useLanguageModels((s) => `${s.bulkCodes.filter((c) => s.states[c] === 'onPhone').length}:${shownCode(s.run, s.current)}`);
   const outcome = useLanguageModels((s) => s.outcome);
@@ -84,14 +85,15 @@ export default function LanguageDownloadToast() {
   useEffect(() => {
     if (!outcome || outcome.seq === lastSeq.current) return;
     lastSeq.current = outcome.seq;
-    const away = AppState.currentState !== 'active';
+    // iOS reports 'inactive' under Control Center or a system alert, with the app still on screen.
+    const away = AppState.currentState === 'background';
     if (outcome.kind === 'allReady' && away) {
       // shortcut: iOS may suspend the app before a long Download all ends; no more is promised, and it resumes at the next launch.
       void notifyAllLanguagesReady().then((posted) => (owed.current = !posted));
       return;
     }
     if (outcome.kind === 'ready' && away) return;
-    showEnd(outcome.kind, outcome.code);
+    showEnd(outcome.kind, outcome.code, outcome.codes);
     showing.current = 'end';
   }, [outcome]);
 

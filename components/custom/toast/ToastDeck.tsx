@@ -409,12 +409,13 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
  * this deck paints under it. Toasting from inside a Modal on Android needs a
  * host mounted inside that Modal; none exists yet.
  */
-export default function ToastDeck() {
+export default function ToastDeck({ host = 'root' }: { host?: 'root' | 'browser' }) {
     const entries = useToastQueue((state) => state.entries);
-    // The browser is a native full-screen modal, and the overlay attaches to the window once, at mount: a
-    // card already up when the browser opens would sit under it. Mounting the overlay afresh on entering
-    // and leaving the browser puts it back on top. iOS only; Android paints the deck above the stack.
+    // The browser is a native full-screen modal and a root overlay attaches to the window once, so a card
+    // up while it opens would sit under it. The browser screen hosts its own deck, which attaches when
+    // the modal's view reaches the window; the root deck steps aside so there is one host at a time.
     const overBrowser = usePathname().startsWith('/logged-in/browser');
+    const idle = host === 'root' && overBrowser;
     const [lingering, setLingering] = useState(false);
     // Stay mounted through the last card's exit fade, then detach.
     useEffect(() => {
@@ -426,7 +427,7 @@ export default function ToastDeck() {
         return () => clearTimeout(handle);
     }, [entries.length]);
 
-    if (entries.length === 0 && !lingering) return null;
+    if (idle || (entries.length === 0 && !lingering)) return null;
 
     const column = <DeckColumn entries={entries} />;
     if (Platform.OS !== 'ios') return column;
@@ -436,7 +437,7 @@ export default function ToastDeck() {
         // device the accessibility tree held only the toast, and a chat
         // composer under a persistent card could not be reached at all. Only
         // the card itself is an accessibility element; everything else passes.
-        <FullWindowOverlay key={overBrowser ? 'browser' : 'app'} unstable_accessibilityContainerViewIsModal={false}>
+        <FullWindowOverlay unstable_accessibilityContainerViewIsModal={false}>
             <GestureHandlerRootView style={StyleSheet.absoluteFill} pointerEvents="box-none">
                 {column}
             </GestureHandlerRootView>

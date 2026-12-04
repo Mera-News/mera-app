@@ -3377,7 +3377,8 @@
       "original": "原文",
       "notOnPhone": "まだこの電話にありません",
       "getting": "{{language}}をこの電話に準備しています",
-      "chipLabel": "ページの言語：{{language}}。言語を変更"
+      "chipLabel": "ページの言語：{{language}}。言語を変更",
+      "getFailed": "{{language}}をダウンロードできませんでした。もう一度お試しください。"
     },
     "languages": {
       "row": "ページの言語",

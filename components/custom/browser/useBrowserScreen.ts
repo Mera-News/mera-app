@@ -11,7 +11,7 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
 import { createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
-import { getModels, mlkitAvailable, mlkitCodeOf, usesMlKit } from '@/lib/translation/language-models';
+import { getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import { bumpPageEpoch, canTranslateIntoLanguage, deviceCanTranslate, getNativeLanguageName, preparePageLanguage } from '@/lib/translation-service';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
@@ -73,6 +73,10 @@ export function useBrowserScreen(p: BrowserParams) {
   // Bumped to remount the view (and rebuild the translator) on the page the reader is on.
   const [viewKey, setViewKey] = useState(0);
   const missingPack = useRef<{ source: string; target: string } | null>(null);
+  // A download that failed: when the models land later (the toast's Try again), run what it was for.
+  const afterModels = useRef<{ codes: (string | null)[]; run: () => void } | null>(null);
+  const targetRef = useRef('');
+  const remountRef = useRef<() => void>(() => {});
   const [status, setStatus] = useState<Status | null>(null);
   const [statusVisible, setStatusVisible] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
@@ -153,6 +157,7 @@ export function useBrowserScreen(p: BrowserParams) {
         setGetting(n.code);
       } else if (n.kind === 'modelReady' || n.kind === 'getFailed') {
         setGetting(null);
+        if (n.kind === 'getFailed') afterModels.current = { codes: [mlkitCodeOf(n.source), mlkitCodeOf(targetRef.current)], run: () => remountRef.current() };
       } else {
         if (n.kind === 'cannotTranslate' && n.source) setPageSource(n.source); // this pair only: the chip stays so the reader can pick another
         say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
@@ -255,6 +260,19 @@ export function useBrowserScreen(p: BrowserParams) {
     setViewKey((k) => k + 1);
   }, []);
 
+  remountRef.current = remountPage;
+  targetRef.current = target;
+  useEffect(
+    () =>
+      useLanguageModels.subscribe(() => {
+        const a = afterModels.current;
+        if (!a || !a.codes.every(Boolean) || !modelsOnPhone(a.codes as string[])) return;
+        afterModels.current = null;
+        a.run();
+      }),
+    [],
+  );
+
   const getLanguage = useCallback(async () => {
     const pair = missingPack.current;
     if (!pair) return;
@@ -323,7 +341,7 @@ export function useBrowserScreen(p: BrowserParams) {
         } else ok = await preparePageLanguage(pageSource, code);
       } catch {}
       setGetting(null);
-      if (ok) {
+      const landed = () => {
         // The target did not change (the app language was the missing pack): remount to translate.
         if (code === target) remountPage();
         else {
@@ -331,7 +349,10 @@ export function useBrowserScreen(p: BrowserParams) {
           setStatusVisible(false);
           switchTo();
         }
-      } else if (!mlkit) say({ text: t('browser.state.cannotTranslate') });
+      };
+      if (ok) landed();
+      else if (!mlkit) say({ text: t('browser.lang.getFailed', { language: native(code) }) });
+      else afterModels.current = { codes: [mlkitCodeOf(pageSource), mlkitCodeOf(code)], run: landed };
     },
     [getting, options, pageSource, say, t, native, target, status, remountPage, appLanguage],
   );

@@ -62,6 +62,9 @@ const mountWithMissingPack = async () => {
   });
 };
 
+// The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
+jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));
+
 beforeAll(initI18nEn);
 beforeEach(() => {
   prepare.mockReset();

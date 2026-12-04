@@ -3,7 +3,7 @@
 import { act, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
-import { __resetLanguageModelsForTests } from '@/lib/translation/language-models';
+import { __resetLanguageModelsForTests, useLanguageModels } from '@/lib/translation/language-models';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -41,7 +41,7 @@ jest.mock('@/lib/lang-packs', () => ({
 }));
 jest.mock('mera-news-browser', () => {
   const R = require('react');
-  const view: { props: any } = { props: null };
+  const view: { props: any; mounts: number } = { props: null, mounts: 0 };
   return {
     __view: view,
     isBrowserAvailable: () => true,
@@ -52,15 +52,21 @@ jest.mock('mera-news-browser', () => {
     wipeAll: jest.fn(),
     BrowserView: R.forwardRef((p: any, ref: any) => {
       view.props = p;
+      R.useEffect(() => {
+        view.mounts += 1;
+      }, []);
       R.useImperativeHandle(ref, () => ({ goBack: jest.fn(), goForward: jest.fn(), reload: jest.fn(), stop: jest.fn(), setTranslationEnabled: jest.fn() }));
       return null;
     }),
   };
 });
 
-const view = () => (require('mera-news-browser') as any).__view as { props: any };
+const view = () => (require('mera-news-browser') as any).__view as { props: any; mounts: number };
 const PAGE = { url: 'https://pub.com/story', declaredLanguage: 'fr', sample: 'Bonjour' };
 const mount = () => render(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
+
+// The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
+jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));
 
 beforeAll(initI18nEn);
 beforeEach(() => {
@@ -86,5 +92,24 @@ describe('ML Kit path', () => {
     });
     expect(screen.queryByTestId('browser-status')).toBeNull();
     expect(screen.queryByText(/didn't download/)).toBeNull();
+  });
+
+  it('translates the page when the models land after a failed download', async () => {
+    await mount();
+    await waitFor(() => expect(view().props).not.toBeNull());
+    let done!: Promise<unknown>;
+    await act(async () => {
+      done = view().props.translation.resolveSource(PAGE);
+    });
+    await waitFor(() => expect(mockModels.release).not.toBeNull());
+    await act(async () => {
+      mockModels.release?.(false);
+      await done;
+    });
+    const before = view().mounts;
+    await act(async () => {
+      useLanguageModels.setState((s) => ({ states: { ...s.states, fr: 'onPhone', en: 'onPhone', de: 'onPhone' } }));
+    });
+    await waitFor(() => expect(view().mounts).toBe(before + 1));
   });
 });

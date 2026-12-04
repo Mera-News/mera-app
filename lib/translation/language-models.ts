@@ -22,6 +22,8 @@ export interface ModelOutcome {
   kind: 'ready' | 'failed' | 'allReady' | 'allFailed';
   /** The language the outcome names; null for allReady. */
   code: string | null;
+  /** Every model that failed, so Try again fetches them all (English too). */
+  codes: string[];
 }
 
 interface ModelsState {
@@ -43,7 +45,8 @@ export const useLanguageModels = create<ModelsState>(initialState);
 const set = (patch: Record<string, ModelState>) => useLanguageModels.setState((s) => ({ states: { ...s.states, ...patch } }));
 
 let outcomeSeq = 0;
-const emit = (kind: ModelOutcome['kind'], code: string | null) => useLanguageModels.setState({ outcome: { seq: ++outcomeSeq, kind, code } });
+const emit = (kind: ModelOutcome['kind'], code: string | null, codes: string[] = []) =>
+  useLanguageModels.setState({ outcome: { seq: ++outcomeSeq, kind, code, codes } });
 // What each model of the current run came to; 'en' pivots with another language, so it only names a run it is alone in.
 const results = new Map<string, boolean>();
 const nameOf = (codes: string[]) => codes.find((c) => c !== 'en') ?? codes[0];
@@ -57,7 +60,7 @@ function finishRun(): void {
     useLanguageModels.setState({ bulkCodes: [] });
   } else if (results.size > 0) {
     const failed = [...results].filter(([, ok]) => !ok).map(([c]) => c);
-    if (failed.length > 0) emit('failed', nameOf(failed));
+    if (failed.length > 0) emit('failed', nameOf(failed), failed);
     else emit('ready', nameOf([...results.keys()]));
   }
   results.clear();

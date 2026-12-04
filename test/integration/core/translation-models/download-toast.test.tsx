@@ -47,10 +47,17 @@ const Front = () => {
   const entry = useToastQueue((s) => s.entries[0]);
   return entry ? <>{entry.render({ id: entry.id })}</> : null;
 };
+const painted: boolean[] = [];
+const Watch = () => {
+  const entries = useToastQueue((s) => s.entries);
+  painted.push(entries.some((e) => e.id === LANGUAGE_DOWNLOAD_TOAST_ID));
+  return null;
+};
 const mount = () =>
   render(
     <>
       <LanguageDownloadToast />
+      <Watch />
       <Front />
     </>,
   );
@@ -124,6 +131,41 @@ describe('a single download', () => {
     expect(toast()?.duration).toBeNull();
     await act(async () => fireEvent.press(screen.getByTestId('language-downloads-retry')));
     expect(await screen.findByText(`Getting ${name('de')}`)).toBeTruthy();
+    await finish('de');
+    expect(await screen.findByText(`${name('de')} is ready`)).toBeTruthy();
+  });
+
+  it.each([['ok', finish], ['fail', fail]] as const)('keeps one card in the queue from getting to the outcome (%s)', async (_n, end) => {
+    await mount();
+    // What a deck would paint: one reading per committed render, not per store write.
+    await act(async () => void getModel('de'));
+    await screen.findByText(`Getting ${name('de')}`);
+    painted.length = 0;
+    await end('de');
+    await screen.findByText(/is ready|didn't download/);
+    expect(painted.length).toBeGreaterThan(0);
+    expect(painted.every(Boolean)).toBe(true);
+  });
+
+  it('Try again fetches every model that failed, English included', async () => {
+    mockFake.have = new Set();
+    await mount();
+    await act(async () => void getModels(['de']));
+    await fail('de');
+    await fail('en');
+    await screen.findByText(`${name('de')} didn't download`);
+    await act(async () => fireEvent.press(screen.getByTestId('language-downloads-retry')));
+    await finish('de');
+    await finish('en');
+    expect(await screen.findByText(`${name('de')} is ready`)).toBeTruthy();
+    expect(useLanguageModels.getState().states.en).toBe('onPhone');
+  });
+
+  it('counts the iOS inactive state as present: the ready card still shows', async () => {
+    await mount();
+    await act(async () => void getModel('de'));
+    await screen.findByText(`Getting ${name('de')}`);
+    await act(async () => void setAppState('inactive'));
     await finish('de');
     expect(await screen.findByText(`${name('de')} is ready`)).toBeTruthy();
   });

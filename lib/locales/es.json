@@ -3411,7 +3411,8 @@
       "original": "Original",
       "notOnPhone": "Aún no está en este teléfono",
       "getting": "Descargando {{language}} para este teléfono",
-      "chipLabel": "Idioma de la página: {{language}}. Cambiar idioma"
+      "chipLabel": "Idioma de la página: {{language}}. Cambiar idioma",
+      "getFailed": "No se descargó {{language}}. Inténtalo de nuevo."
     },
     "languages": {
       "row": "Idiomas de páginas",
