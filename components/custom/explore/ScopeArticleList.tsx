@@ -1,3 +1,4 @@
+import { articleHref } from '@/lib/navigation/article-href';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import { Appear } from '@/components/ui/appear';
@@ -207,6 +208,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
                 article={item.article}
                 similarCount={Math.max(0, item.clusterSize - 1)}
                 onPress={() => handlePress(item.article, item.stableClusterId)}
+                zoomHref={articleHref({ articleId: item.article._id, stableClusterId: item.stableClusterId })}
                 subjectExtras={{
                     origin: 'article',
                     surface: 'explore',

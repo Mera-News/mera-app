@@ -1,4 +1,5 @@
 import ArticleCompactCardBase from '@/components/custom/cards/ArticleCompactCardBase';
+import { articleHref } from '@/lib/navigation/article-href';
 import { router } from 'expo-router';
 import { Appear } from '@/components/ui/appear';
 import { Box } from '@/components/ui/box';
@@ -21,7 +22,6 @@ interface ExploreSearchResultsProps {
     readonly status: NewsSearchStatus;
     readonly hits: NewsSearchHit[];
     readonly errorKind: NewsSearchErrorKind | null;
-    readonly onPressHit: (hit: NewsSearchHit) => void;
     readonly onRetry: () => void;
     /** No device link: the idle and error states say so instead. */
     readonly offline?: boolean;
@@ -47,7 +47,6 @@ const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
     status,
     hits,
     errorKind,
-    onPressHit,
     onRetry,
     offline = false,
 }) => {
@@ -67,10 +66,10 @@ const ExploreSearchResults: React.FC<ExploreSearchResultsProps> = ({
                 pubDate={item.pubDate}
                 countryCode={alpha2ToAlpha3(item.country_code)}
                 publicationName={item.publication_name}
-                onPress={() => onPressHit(item)}
+                zoomHref={articleHref({ articleId: item._id })}
             />
         ),
-        [onPressHit],
+        [],
     );
 
     const keyExtractor = useCallback((item: NewsSearchHit) => item._id, []);

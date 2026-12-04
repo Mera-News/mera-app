@@ -6,8 +6,6 @@ import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
-import type { NewsSearchHit } from '@/lib/generated/graphql-types';
-import { useOpenArticle } from '@/lib/hooks/use-open-article';
 import { useSearchDraftHold } from '@/components/custom/world/use-search-draft-hold';
 import { useNewsSearch } from '@/lib/news-search/use-news-search';
 import { useIsConnected } from '@/lib/stores/network-store';
@@ -34,7 +32,6 @@ const SearchScreen: React.FC = () => {
     const insets = useSafeAreaInsets();
     const search = useNewsSearch();
     useSearchDraftHold(search.query);
-    const openArticle = useOpenArticle();
     const isConnected = useIsConnected();
     // The app-wide Mera button opens its generic chat here.
     useReportSurface('search');
@@ -44,10 +41,6 @@ const SearchScreen: React.FC = () => {
         if (router.canGoBack()) router.back();
         else router.replace(tabRoute('feed'));
     }, []);
-    const handlePressHit = useCallback(
-        (hit: NewsSearchHit) => openArticle({ articleId: hit._id }),
-        [openArticle],
-    );
 
     return (
         <Box className="flex-1" testID="search-screen">
@@ -75,7 +68,6 @@ const SearchScreen: React.FC = () => {
                     status={search.status}
                     hits={search.hits}
                     errorKind={search.errorKind}
-                    onPressHit={handlePressHit}
                     onRetry={search.retry}
                     offline={!isConnected}
                 />

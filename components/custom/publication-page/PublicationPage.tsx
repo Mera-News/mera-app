@@ -1,4 +1,5 @@
 import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-panel/DrillDownHeader';
+import { articleHref } from '@/lib/navigation/article-href';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import { InheritedStarHelp } from '@/components/custom/publication-preferences/PublicationControlRow';
 import SubscribeConfirmDialog from '@/components/custom/publication-preferences/SubscribeConfirmDialog';
@@ -307,6 +308,7 @@ const PublicationPage: React.FC<PublicationPageProps> = ({ publisherId, rawName,
                     if (isHistory && !openableHistoryIds.has(item._id)) return;
                     openArticle({ articleId: item._id });
                 }}
+                zoomHref={isHistory && !openableHistoryIds.has(item._id) ? undefined : articleHref({ articleId: item._id })}
                 subjectExtras={{ surface: 'detail' }}
             />
         ),
