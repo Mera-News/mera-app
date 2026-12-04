@@ -11,6 +11,7 @@ import OnboardingFlow from '@/components/custom/onboarding/OnboardingFlow';
 import { setSetting } from '@/lib/database/services/setting-service';
 import { initI18nEn } from '@/test/helpers';
 
+jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 jest.mock('@/components/custom/MeraLogo', () => ({
     __esModule: true,
     default: () => {

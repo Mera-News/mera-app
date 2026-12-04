@@ -1,12 +1,11 @@
-// The Continue every onboarding page shares: a pill centred above the bottom edge (or the keyboard).
+// The Continue every onboarding page shares: a pill centred above the bottom edge, riding the keyboard while it is up.
 // Ink when the page may move on, neutral grey when it may not. The flow draws it from the action a step registered (flow/continue.ts).
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useColors } from '@/lib/theme/tokens';
-
-import { useKeyboardHeight } from '../flow/use-keyboard-up';
 
 interface ContinueButtonProps {
     label: string;
@@ -17,9 +16,16 @@ interface ContinueButtonProps {
 export default function ContinueButton({ label, enabled, onPress }: ContinueButtonProps) {
     const colors = useColors();
     const insets = useSafeAreaInsets();
-    const keyboard = useKeyboardHeight();
+    // Follows the keyboard's real frame: Continue mounts seconds after a pick (it waits for the news), and
+    // RN's Keyboard.isVisible() can still hold the last shown height then, which floated it mid-screen.
+    // Open, the inset is taken back so the pill sits 16 above the keyboard, as before.
     return (
-        <View pointerEvents="box-none" style={[styles.wrap, { bottom: (keyboard > 0 ? keyboard : insets.bottom) + 16 }]}>
+        <KeyboardStickyView
+            pointerEvents="box-none"
+            offset={{ closed: 0, opened: insets.bottom }}
+            style={[styles.wrap, { bottom: insets.bottom + 16 }]}
+            testID="onboarding-continue-wrap"
+        >
             <Pressable
                 onPress={enabled ? onPress : undefined}
                 accessibilityRole="button"
@@ -35,7 +41,7 @@ export default function ContinueButton({ label, enabled, onPress }: ContinueButt
             >
                 <Text style={[styles.label, { color: enabled ? colors.base : colors.ink3 }]}>{label}</Text>
             </Pressable>
-        </View>
+        </KeyboardStickyView>
     );
 }
 

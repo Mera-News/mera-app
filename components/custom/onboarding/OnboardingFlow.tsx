@@ -12,7 +12,7 @@
 // Finish is local first, as before: pending hours, the done row, the step row cleared, then every
 // server call in the background, and only then the route's onComplete (Feed, feed-sync, RTL restart).
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, Keyboard, ScrollView, StyleSheet, View } from 'react-native';
+import { BackHandler, Keyboard, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -311,7 +311,8 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                     <View
                         // shortcut: pads by the keyboard on both platforms (edge to edge, nothing resizes the
                         // window); if an Android build resizes for the keyboard, this doubles the gap there.
-                        style={[styles.root, { paddingTop: insets.top, paddingBottom: keyboard }]}
+                        // Android's RN height leaves out the nav bar, which Continue's keyboard frame includes.
+                        style={[styles.root, { paddingTop: insets.top, paddingBottom: keyboard > 0 ? keyboard + (Platform.OS === 'android' ? insets.bottom : 0) : 0 }]}
                         testID="onboarding-screen"
                     >
                         <TopBar page={dotNumber(step) ?? 1} onBack={back} onSkip={onSkip} backIcon={step === 'world' ? 'language' : 'back'} />
