@@ -242,7 +242,7 @@ export function useStoryTimelineScreen({
                 setEmptyReason('quiet');
                 setHeadline(story.llmHeadline ?? story.topicText ?? story.fallbackTitle ?? '');
                 setIsLlmHeadline(!!(story.llmHeadline ?? story.topicText));
-                setHeadlineLanguage(story.llmHeadline ?? story.topicText ? story.labelLanguage : null);
+                setHeadlineLanguage((story.llmHeadline ?? story.topicText) && story.labelLanguage === 'en' ? 'en' : null);
                 setFollowedSinceMs(story.createdAt ? story.createdAt.getTime() : null);
 
                 const localSnapshots = story.memberSnapshots ?? [];

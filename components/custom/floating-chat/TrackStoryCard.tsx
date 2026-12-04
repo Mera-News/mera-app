@@ -82,7 +82,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
   const { outcomes, profileOffer = [], profileStep = null } = source;
   const status = trackCardStatus({ outcomes, dismissed: source.dismissed, superseded: source.superseded, added: profileStep === 'added' });
   const rows = proposal.actions.flatMap((a) =>
-    a.type === 'track_story' ? [{ label: a.label, key: normaliseTrackText(a.label), action: a, language: a.labelLanguage ?? null }] : [],
+    a.type === 'track_story' ? [{ label: a.label, key: normaliseTrackText(a.label), action: a, language: a.labelLanguage === 'en' ? 'en' : null }] : [],
   );
 
   const failedKeys = rows.filter((r) => outcomes[r.key] === 'failed').map((r) => r.key);
