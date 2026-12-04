@@ -213,7 +213,7 @@ const ReadTranslateActions: React.FC<ReadTranslateActionsProps> = ({
                 publisherRouteInk(support.status) === 'positive' ? colors.positive : colors.ink,
             )}
             {warnId ? (
-                <Appear rise={0}>{warningFrame(warnId)}</Appear>
+                <Appear>{warningFrame(warnId)}</Appear>
             ) : needsTranslation && reading.mayAnswer ? (
                 // The line's space is held, invisible, while the answer may come and after it says no warning
                 // (as PublicationHeader holds its score line): the blocks below the read block never move.

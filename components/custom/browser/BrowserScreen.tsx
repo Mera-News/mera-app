@@ -98,7 +98,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
         {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
         <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
       </View>
-      <Appear show={b.statusVisible} rise={0}>
+      <Appear show={b.statusVisible}>
         {b.status ? (
           <View testID="browser-status" accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, minHeight: 36 }}>
             <Text style={{ flex: 1, color: colors.ink2, fontSize: 14, lineHeight: 20 }}>{b.status.text}</Text>

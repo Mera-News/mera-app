@@ -61,7 +61,7 @@ export default function PageLanguagesStage({ onContinue }: PageLanguagesStagePro
                     {t(ml ? 'auth.firstLaunch.pageLanguages.body' : 'auth.firstLaunch.pageLanguages.bodyApple')}
                 </Text>
             </View>
-            <Appear rise={0} style={styles.bottom}>
+            <Appear style={styles.bottom}>
                 {showAll ? (
                     <Pressable
                         onPress={downloadAll}

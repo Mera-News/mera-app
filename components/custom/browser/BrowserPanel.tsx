@@ -72,10 +72,10 @@ export const BrowserPanel: React.FC<BrowserPanelProps> = ({ open, top, onClose, 
   const { height } = useWindowDimensions();
   return (
     <View pointerEvents={open ? 'auto' : 'none'} style={{ position: 'absolute', top, left: 0, right: 0, bottom: 0 }}>
-      <Appear show={open} rise={0} style={StyleSheet.absoluteFill}>
+      <Appear show={open} style={StyleSheet.absoluteFill}>
         <Pressable testID={`${testID}-scrim`} accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.45)' }]} />
       </Appear>
-      <Appear show={open} rise={8}>
+      <Appear show={open}>
         <View
           testID={testID}
           accessibilityViewIsModal={open}
