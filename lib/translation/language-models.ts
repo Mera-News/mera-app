@@ -16,9 +16,53 @@ export const MODEL_BYTES = 30_000_000;
 /** Device-local: never synced or backed up. */
 export const BULK_SETTING_KEY = 'translation_models_bulk';
 
-export const useLanguageModels = create<{ states: Record<string, ModelState>; bulk: boolean }>(() => ({ states: {}, bulk: false }));
+/** What a run of downloads came to, for the download toast. `seq` rises with every new outcome. */
+export interface ModelOutcome {
+  seq: number;
+  kind: 'ready' | 'failed' | 'allReady' | 'allFailed';
+  /** The language the outcome names; null for allReady. */
+  code: string | null;
+}
+
+interface ModelsState {
+  states: Record<string, ModelState>;
+  bulk: boolean;
+  /** The codes of the Download all in progress (done = those on the phone); empty when none runs. */
+  bulkCodes: string[];
+  /** The model downloading right now. */
+  current: string | null;
+  /** Every model asked for in the run that is going (cleared when the queue drains). */
+  run: string[];
+  outcome: ModelOutcome | null;
+}
+
+const initialState = (): ModelsState => ({ states: {}, bulk: false, bulkCodes: [], current: null, run: [], outcome: null });
+
+export const useLanguageModels = create<ModelsState>(initialState);
 
 const set = (patch: Record<string, ModelState>) => useLanguageModels.setState((s) => ({ states: { ...s.states, ...patch } }));
+
+let outcomeSeq = 0;
+const emit = (kind: ModelOutcome['kind'], code: string | null) => useLanguageModels.setState({ outcome: { seq: ++outcomeSeq, kind, code } });
+// What each model of the current run came to; 'en' pivots with another language, so it only names a run it is alone in.
+const results = new Map<string, boolean>();
+const nameOf = (codes: string[]) => codes.find((c) => c !== 'en') ?? codes[0];
+
+function finishRun(): void {
+  const { bulkCodes, states } = useLanguageModels.getState();
+  if (bulkCodes.length > 0) {
+    const missing = bulkCodes.find((c) => states[c] !== 'onPhone');
+    if (missing) emit('allFailed', missing);
+    else emit('allReady', null);
+    useLanguageModels.setState({ bulkCodes: [] });
+  } else if (results.size > 0) {
+    const failed = [...results].filter(([, ok]) => !ok).map(([c]) => c);
+    if (failed.length > 0) emit('failed', nameOf(failed));
+    else emit('ready', nameOf([...results.keys()]));
+  }
+  results.clear();
+  useLanguageModels.setState({ run: [] });
+}
 
 // The settings table reaches the database, so it loads at call time (the card graph stays jest-safe).
 const settings = () => require('@/lib/database/services/setting-service') as typeof import('@/lib/database/services/setting-service');
@@ -109,12 +153,18 @@ async function work(): Promise<void> {
     const job = jobs.get(code);
     if (!job) continue;
     job.running = true;
+    useLanguageModels.setState({ current: code });
     const ok = await download(code, live);
     if (!live()) return;
+    results.set(code, ok);
     jobs.delete(code);
     job.settle(ok);
   }
-  if (live()) working = false;
+  if (live()) {
+    working = false;
+    useLanguageModels.setState({ current: null });
+    finishRun();
+  }
 }
 
 /** `urgent`: the reader is waiting on it (a page, the feed, a tap), so it goes ahead of Download all. */
@@ -133,6 +183,7 @@ export function getModel(code: string, opts: { urgent?: boolean } = {}): Promise
   const promise = new Promise<boolean>((r) => (settle = r));
   jobs.set(code, { promise, settle, running: false });
   set({ [code]: 'getting' });
+  useLanguageModels.setState((s) => ({ run: [...s.run, code] }));
   if (opts.urgent) queue.unshift(code);
   else queue.push(code);
   void work();
@@ -156,7 +207,9 @@ async function finishBulkWhenComplete(): Promise<void> {
 }
 
 function queueMissing(): void {
-  const jobs = allModelCodes().filter((c) => useLanguageModels.getState().states[c] !== 'onPhone').map((c) => getModel(c));
+  const missing = allModelCodes().filter((c) => useLanguageModels.getState().states[c] !== 'onPhone');
+  useLanguageModels.setState({ bulkCodes: missing });
+  const jobs = missing.map((c) => getModel(c));
   void Promise.all(jobs).then(finishBulkWhenComplete, () => {});
 }
 
@@ -222,5 +275,7 @@ export const __resetLanguageModelsForTests = (): void => {
   ceilingMs = DOWNLOAD_CEILING_MS;
   foregroundWatch?.remove();
   foregroundWatch = null;
-  useLanguageModels.setState({ states: {}, bulk: false });
+  results.clear();
+  outcomeSeq = 0;
+  useLanguageModels.setState(initialState());
 };

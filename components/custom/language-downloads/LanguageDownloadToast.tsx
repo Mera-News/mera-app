@@ -1,0 +1,109 @@
+// The one toast for every ML Kit model download: pages, the feed, a language pick, Page languages Get
+// and Download all. Mounted once at the root, renders nothing itself. It reads the language-model store
+// and keeps ONE card under one id: a single download names its language on the sweeping bar, Download
+// all shows the count on a filling bar, and the end is a ready or a failed card. Swiping the card away
+// only hides it: the download goes on and the next change may show it again.
+import MeraToast from '@/components/custom/toast/MeraToast';
+import { notifyAllLanguagesReady } from '@/lib/translation/notify-all-ready';
+import { getAllModels, getModel, useLanguageModels, type ModelOutcome } from '@/lib/translation/language-models';
+import { getNativeLanguageName } from '@/lib/translation-service';
+import { close, isActive, show } from '@/lib/toast/toast-queue';
+import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AppState } from 'react-native';
+
+export const LANGUAGE_DOWNLOAD_TOAST_ID = 'language-downloads';
+const READY_MS = 2000;
+
+/** The language a single download names: the one running, and English only when it is alone ('en' pivots every pair). */
+export function shownCode(run: string[], current: string | null): string {
+  const named = run.filter((c) => c !== 'en');
+  return current && named.includes(current) ? current : (named[0] ?? 'en');
+}
+
+const nameOf = (code: string) => getNativeLanguageName(code) ?? code;
+
+function ProgressBody({ all }: { all: boolean }) {
+  const { t } = useTranslation();
+  const code = useLanguageModels((s) => shownCode(s.run, s.current));
+  const done = useLanguageModels((s) => s.bulkCodes.filter((c) => s.states[c] === 'onPhone').length);
+  const total = useLanguageModels((s) => s.bulkCodes.length);
+  return all ? (
+    <MeraToast tone="info" title={t('languageDownloads.gettingAll', { done, total })} progress={total > 0 ? done / total : 0} progressTestID="language-downloads-progress" />
+  ) : (
+    <MeraToast tone="info" title={t('languageDownloads.getting', { language: nameOf(code) })} progress progressTestID="language-downloads-progress" />
+  );
+}
+
+function EndBody({ kind, code }: { kind: ModelOutcome['kind']; code: string | null }) {
+  const { t } = useTranslation();
+  const language = nameOf(code ?? 'en');
+  if (kind === 'allReady') return <MeraToast tone="success" title={t('languageDownloads.allReady')} />;
+  if (kind === 'ready') return <MeraToast tone="success" title={t('languageDownloads.ready', { language })} />;
+  const retry = () => (kind === 'allFailed' ? getAllModels() : void getModel(code ?? 'en', { urgent: true }));
+  return (
+    <MeraToast
+      tone="error"
+      title={t('languageDownloads.failed', { language })}
+      actions={[{ label: t('browser.state.retry'), onPress: retry, testID: 'language-downloads-retry' }]}
+    />
+  );
+}
+
+const showEnd = (kind: ModelOutcome['kind'], code: string | null) =>
+  show({
+    id: LANGUAGE_DOWNLOAD_TOAST_ID,
+    duration: kind === 'ready' || kind === 'allReady' ? READY_MS : null,
+    render: () => <EndBody kind={kind} code={code} />,
+  });
+
+export default function LanguageDownloadToast() {
+  const bulk = useLanguageModels((s) => s.bulkCodes.length > 0);
+  const getting = useLanguageModels((s) => Object.values(s.states).some((v) => v === 'getting'));
+  // Also re-evaluated as the count or the named language moves, so a swiped-away card may come back.
+  const progressTick = useLanguageModels((s) => `${s.bulkCodes.filter((c) => s.states[c] === 'onPhone').length}:${shownCode(s.run, s.current)}`);
+  const outcome = useLanguageModels((s) => s.outcome);
+  const showing = useRef<'one' | 'all' | 'end' | null>(null);
+  const lastSeq = useRef(outcome?.seq ?? 0);
+  // Download all ended while the app was away and no notification went out: the toast waits for the return.
+  const owed = useRef(false);
+
+  useEffect(() => {
+    const want = bulk ? 'all' : getting ? 'one' : null;
+    if (want) {
+      if (showing.current !== want || !isActive(LANGUAGE_DOWNLOAD_TOAST_ID)) {
+        show({ id: LANGUAGE_DOWNLOAD_TOAST_ID, duration: null, render: () => <ProgressBody all={want === 'all'} /> });
+      }
+      showing.current = want;
+    } else if (showing.current && showing.current !== 'end') {
+      close(LANGUAGE_DOWNLOAD_TOAST_ID);
+      showing.current = null;
+    }
+  }, [bulk, getting, progressTick]);
+
+  useEffect(() => {
+    if (!outcome || outcome.seq === lastSeq.current) return;
+    lastSeq.current = outcome.seq;
+    const away = AppState.currentState !== 'active';
+    if (outcome.kind === 'allReady' && away) {
+      // shortcut: iOS may suspend the app before a long Download all ends; no more is promised, and it resumes at the next launch.
+      void notifyAllLanguagesReady().then((posted) => (owed.current = !posted));
+      return;
+    }
+    if (outcome.kind === 'ready' && away) return;
+    showEnd(outcome.kind, outcome.code);
+    showing.current = 'end';
+  }, [outcome]);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => {
+      if (next !== 'active' || !owed.current) return;
+      owed.current = false;
+      showEnd('allReady', null);
+      showing.current = 'end';
+    });
+    return () => sub.remove();
+  }, []);
+
+  return null;
+}

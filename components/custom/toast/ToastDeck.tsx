@@ -10,6 +10,7 @@ import { useMotionAllowed } from '@/lib/motion-gate';
 import { markExited, takeExited } from './exited-cards';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay } from 'react-native-screens';
+import { usePathname } from 'expo-router';
 import { useCurrentSurfaceStore } from '@/components/custom/nav/current-surface';
 
 /**
@@ -410,6 +411,10 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
  */
 export default function ToastDeck() {
     const entries = useToastQueue((state) => state.entries);
+    // The browser is a native full-screen modal, and the overlay attaches to the window once, at mount: a
+    // card already up when the browser opens would sit under it. Mounting the overlay afresh on entering
+    // and leaving the browser puts it back on top. iOS only; Android paints the deck above the stack.
+    const overBrowser = usePathname().startsWith('/logged-in/browser');
     const [lingering, setLingering] = useState(false);
     // Stay mounted through the last card's exit fade, then detach.
     useEffect(() => {
@@ -431,7 +436,7 @@ export default function ToastDeck() {
         // device the accessibility tree held only the toast, and a chat
         // composer under a persistent card could not be reached at all. Only
         // the card itself is an accessibility element; everything else passes.
-        <FullWindowOverlay unstable_accessibilityContainerViewIsModal={false}>
+        <FullWindowOverlay key={overBrowser ? 'browser' : 'app'} unstable_accessibilityContainerViewIsModal={false}>
             <GestureHandlerRootView style={StyleSheet.absoluteFill} pointerEvents="box-none">
                 {column}
             </GestureHandlerRootView>
