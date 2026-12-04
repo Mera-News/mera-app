@@ -35,6 +35,8 @@ interface ArticleStandaloneCompactCardProps {
    *  Link (Apple's zoom on iOS 18+). A tap then never calls `onPress`, which still opens the article for the
    *  menu's Check facts. */
   zoomHref?: Href;
+  /** With `zoomHref`: the tap's bookkeeping (no navigation), run once before the Link's push. */
+  onOpenedByLink?: () => void;
 }
 
 /**
@@ -59,6 +61,7 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
   statusLabel,
   similarCount,
   zoomHref,
+  onOpenedByLink,
 }) => {
   const publisherName =
     article.publicationSource?.publication_name ||
@@ -145,8 +148,8 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
         languageCode={article.original_language_code}
         countryCode={article.publicationSource?.country_code}
         publicationName={publisherName}
-        // With a zoom href the Link navigates on a tap; nothing else to run first.
-        onPress={zoomHref ? undefined : onPress}
+        // With a zoom href the Link navigates on a tap; only the bookkeeping runs first.
+        onPress={zoomHref ? onOpenedByLink : onPress}
         zoomHref={zoomHref}
         onLongPress={onLongPress ?? menu.open}
         metaAccessory={metaAccessory}
