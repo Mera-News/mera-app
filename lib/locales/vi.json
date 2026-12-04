@@ -338,10 +338,8 @@
   },
   "onboarding": {
     "stepOf": "Bước {{current}} / {{total}}",
-    "close": "Đóng",
     "notificationsOn": "Thông báo đang bật",
     "turnOn": "Bật thông báo",
-    "sourcesLoadError": "Không thể tải nguồn.",
     "sourcesFind": "Tìm một nguồn",
     "homeChip": "Tôi sống ở {{country}}",
     "homeChipThe": "Tôi sống ở {{country}}",
@@ -423,11 +421,8 @@
         "line": "Để tìm những tin tức quan trọng mà bạn chưa tìm kiếm, hãy thêm vài thông tin về bạn.",
         "continue": "Tiếp tục"
       },
-      "options": {
-        "asWritten": "{{text}} (đúng như tôi đã viết)"
-      },
       "recap": {
-        "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Bạn có thể thêm nữa khi vào ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",
+        "line": "Tuyệt vời! Bạn đã theo dõi {{stories}} và thêm {{facts}}. Để thêm thông tin hoặc theo dõi thêm câu chuyện, hãy chạm vào nút Mera ở bất kỳ đâu trong ứng dụng. Giờ hãy làm cho trải nghiệm này thành của riêng bạn hơn nữa.",
         "stories_one": "{{count}} câu chuyện",
         "stories_other": "{{count}} câu chuyện",
         "facts_one": "{{count}} thông tin",
@@ -696,7 +691,7 @@
     "faq": "Câu hỏi thường gặp",
     "reportBug": "Báo lỗi",
     "deleteAccountConfirmGrace": "Tài khoản của bạn sẽ được lên lịch xóa và bị xóa vĩnh viễn sau 30 ngày. Điện thoại này không thể đăng nhập lại vào tài khoản đó. Không thể hoàn tác.",
-    "deleteAccountWarningGrace": "⚠️ Sau 30 ngày, dữ liệu tài khoản của bạn sẽ bị xóa vĩnh viễn. Hồ sơ thanh toán được giữ 7 năm để phục vụ sổ sách kế toán. Không thể hoàn tác.",
+    "deleteAccountWarningGrace": "⚠️ Sau 30 ngày, dữ liệu tài khoản của bạn sẽ bị xóa vĩnh viễn. Hồ sơ thanh toán được giữ 8 năm kể từ lần thay đổi cuối cùng để phục vụ sổ sách kế toán. Không thể hoàn tác.",
     "finalConfirmationBodyGrace": "Điều này lên lịch tài khoản của bạn để xóa vĩnh viễn trong 30 ngày.",
     "accountDeletionScheduledTitle": "Xóa đã được lên lịch",
     "accountDeletionScheduledDescription": "Tài khoản của bạn sẽ bị xóa vĩnh viễn sau 30 ngày.",
@@ -1604,9 +1599,6 @@
       "deleteTopicTitle": "Xóa chủ đề?",
       "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Quốc gia"
   },
   "optimisationPlan": {
     "notificationTitle": "Tinh chỉnh bản tin hằng ngày của bạn đã sẵn sàng",

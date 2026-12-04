@@ -20,7 +20,7 @@ import { useForYouStore } from '@/lib/stores/for-you-store';
 
 import { useHeadlineGroup } from './news-fetch';
 import { buildOnboardingNewsGroups, nextShownState, type NewsGroupInput, type OnboardingNewsGroup, type ShownState } from './news-groups';
-import { isCountryRow } from './progress';
+import { isCountryRow, isCountryStepFact } from './progress';
 
 const TICK_MS = 1_000;
 const FEED_SYNC = 'feed-sync';
@@ -43,10 +43,12 @@ function useAnswers(): Answers {
     const [answers, setAnswers] = useState<Answers>(NO_ANSWERS);
     useEffect(() => {
         const sub = combineLatest([observeLocations(), observeFacts(), observeActiveStories()]).subscribe(
-            ([locations, facts, stories]) =>
+            ([locations, facts, stories]) => {
+                const country = countryOf(locations);
                 setAnswers({
-                    country: countryOf(locations),
-                    facts: facts.map((f) => ({
+                    country,
+                    // The country step's fact is the country group already.
+                    facts: facts.filter((f) => !isCountryStepFact(f, country?.code ?? null)).map((f) => ({
                         id: f.id,
                         statement: f.statement,
                         createdAt: Date.parse(f.createdAt),
@@ -60,7 +62,8 @@ function useAnswers(): Answers {
                         createdAt: s.createdAt.getTime(),
                     })),
                     at: Date.now(),
-                }),
+                });
+            },
         );
         return () => sub.unsubscribe();
     }, []);

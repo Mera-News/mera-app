@@ -152,8 +152,16 @@ describe('a story or fact page waiting on its news', () => {
         expect(screen.getAllByRole('header')).toHaveLength(1);
         expect(screen.getAllByRole('header')[0]).toHaveTextContent('A few headlines');
         const wait = screen.getByTestId('onboarding-news-loading');
-        expect(wait.props.accessibilityLabel).toBe('Fetching news (1/3)');
+        // A followed story is only fetched: no "(1/3)" stage count.
+        expect(wait.props.accessibilityLabel).toBe('Fetching news');
+        expect(screen.getByText('Fetching news')).toBeTruthy();
         expect(screen.queryByTestId('onboarding-news-scroll')).toBeNull();
+    });
+
+    it('loading a fact keeps the stage count', async () => {
+        await page({ kind: 'fact', group: group({ kind: 'fact', subject: 'I cycle to work', status: 'loading' }) });
+        expect(screen.getByTestId('onboarding-news-loading').props.accessibilityLabel).toBe('Fetching news (1/3)');
+        expect(screen.getByText('Fetching news (1/3)')).toBeTruthy();
     });
 
     it('loaded with none: the pick stays, no "Nothing yet", one centred line under it', async () => {

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 import type PublicationPreferenceModel from '@/lib/database/models/PublicationPreference';
 import type UserPublicationSubscriptionModel from '@/lib/database/models/UserPublicationSubscription';
-import { resolvePrefLevel } from '@/lib/algorithms/publication-pref-level';
+import { publisherPrefNames, resolvePrefLevel } from '@/lib/algorithms/publication-pref-level';
 import {
     observeActive,
     weightToPrefKind,
@@ -39,6 +39,8 @@ export interface TaggedPublication {
     /** More or Mute; null when only Subscribed. */
     readonly kind: PublicationPrefKind | null;
     readonly subscribed: boolean;
+    /** Every name its preference is written under, so the row's star writes without a lookup. */
+    readonly names: readonly string[];
 }
 
 type SubscriptionLike = Pick<UserPublicationSubscriptionModel, 'publisherId' | 'publisherName' | 'countryCode' | 'sourceNamesJson'>;
@@ -93,6 +95,8 @@ export function buildTaggedSources(
             countryCode: sub?.countryCode ?? null,
             kind: kind === 'deprioritize' ? null : kind,
             subscribed: !!sub,
+            // A write under part of a publication's names reaches part of its news: add the subscription's set.
+            names: sub ? publisherPrefNames(group.names, parseSourceNames(sub.sourceNamesJson)) : group.names,
         });
     }
     for (const sub of unmatched) {
@@ -103,6 +107,7 @@ export function buildTaggedSources(
             countryCode: sub.countryCode,
             kind: null,
             subscribed: true,
+            names: parseSourceNames(sub.sourceNamesJson),
         });
     }
     publications.sort((a, b) => a.displayName.localeCompare(b.displayName));

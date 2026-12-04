@@ -1,6 +1,6 @@
-// The onboarding news group builder: ordering, the cap of 5, follow/fact rules.
+// The onboarding news group builder: ordering, the card cap, follow/fact rules.
 import type { NewsArticle } from '@/lib/generated/graphql-types';
-import { buildOnboardingNewsGroups, pageGroup, type NewsGroupInput } from '@/lib/onboarding-data/news-groups';
+import { buildOnboardingNewsGroups, GROUP_CARD_CAP, pageGroup, type NewsGroupInput } from '@/lib/onboarding-data/news-groups';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 const NOW = Date.parse('2026-11-30T12:00:00Z');
@@ -40,7 +40,7 @@ function row(over: Partial<ForYouSuggestion> & { ageH?: number } = {}): ForYouSu
 }
 
 const base = (over: Partial<NewsGroupInput> = {}): NewsGroupInput => ({
-    world: { status: 'ready', articles: [1, 2, 3, 4, 5, 6, 7].map((i) => article(`w${i}`)) },
+    world: { status: 'ready', articles: Array.from({ length: GROUP_CARD_CAP + 2 }, (_, i) => article(`w${i + 1}`)) },
     country: null,
     suggestions: [],
     facts: [],
@@ -52,22 +52,22 @@ const base = (over: Partial<NewsGroupInput> = {}): NewsGroupInput => ({
 });
 
 describe('onboarding news groups', () => {
-    it('orders newest answer first, world last, and caps each group at 5', () => {
+    it('orders newest answer first, world last, and caps each group', () => {
         const groups = buildOnboardingNewsGroups(
             base({
-                country: { status: 'ready', articles: [1, 2, 3, 4, 5, 6].map((i) => article(`c${i}`)), createdAt: 100 },
+                country: { status: 'ready', articles: Array.from({ length: GROUP_CARD_CAP + 1 }, (_, i) => article(`c${i + 1}`)), createdAt: 100 },
                 stories: [{ id: 'st', label: 'Story', topicId: 't1', memberIds: [], createdAt: 200 }],
                 facts: [{ id: 'f', statement: 'Fact', createdAt: 300, topicsReadyAt: 300 }],
             }),
         );
         expect(groups.map((g) => g.key)).toEqual(['fact:f', 'follow:st', 'country', 'world']);
-        expect(groups[2].cards).toHaveLength(5);
-        expect(groups[3].cards).toHaveLength(5);
+        expect(groups[2].cards).toHaveLength(GROUP_CARD_CAP);
+        expect(groups[3].cards).toHaveLength(GROUP_CARD_CAP);
         expect(groups[3].createdAt).toBe(0);
     });
 
-    it('follow: matches the topic id, newest first, max 5; falls back to member ids; empty otherwise', () => {
-        const hits = [1, 2, 3, 4, 5, 6].map((i) => row({ ageH: i, matchedTopics: [{ topicId: 't1', text: 'x' }] }));
+    it('follow: matches the topic id, newest first, capped; falls back to member ids; empty otherwise', () => {
+        const hits = Array.from({ length: GROUP_CARD_CAP + 1 }, (_, i) => row({ ageH: i + 1, matchedTopics: [{ topicId: 't1', text: 'x' }] }));
         const other = row({ matchedTopics: [{ topicId: 't2', text: 'y' }] });
         const legacy = row({ ageH: 2 });
         const groups = buildOnboardingNewsGroups(
@@ -82,7 +82,7 @@ describe('onboarding news groups', () => {
         );
         const byKey = Object.fromEntries(groups.map((g) => [g.key, g]));
         expect(byKey['follow:a'].cards.map((c) => (c.kind === 'row' ? c.suggestion._id : ''))).toEqual(
-            hits.slice(0, 5).map((h) => h._id),
+            hits.slice(0, GROUP_CARD_CAP).map((h) => h._id),
         );
         expect(byKey['follow:b'].cards).toHaveLength(1);
         expect(byKey['follow:a'].storyId).toBe('a');
@@ -103,7 +103,7 @@ describe('onboarding news groups', () => {
             )!;
         const why = (g: ReturnType<typeof run>) => g.cards.map((c) => (c.kind === 'fact' ? [c.suggestion._id, c.why, !!c.leaving] : null));
 
-        it('shows only scored rows at Medium or above: unscored and Low ones stay out', () => {
+        it('shows every fetched row, best score first: unscored and Low ones too', () => {
             const unscored = row({ factIds: ['f'], status: 'unscored', relevance: 0, reason: '', ageH: 1 });
             const pending = row({ factIds: ['f'], status: 'reason_pending', reason: '', ageH: 2 });
             const lo = row({ factIds: ['f'], relevance: 0.5, ageH: 3 });
@@ -112,6 +112,8 @@ describe('onboarding news groups', () => {
             expect(why(g)).toEqual([
                 [hi._id, 'done', false],
                 [pending._id, 'writing', false],
+                [lo._id, 'done', false],
+                [unscored._id, 'reading', false],
             ]);
             expect(g.status).toBe('ready');
         });
@@ -126,11 +128,11 @@ describe('onboarding news groups', () => {
             expect(why(run([dropped, b, later], shown)).map((c) => c![0])).toEqual([b._id, a._id, later._id]);
         });
 
-        it('shows at most 5, the ones already shown first', () => {
-            const rows = [1, 2, 3, 4, 5, 6].map((i) => row({ factIds: ['f'], relevance: 0.6 + i / 100, ageH: i }));
+        it('shows at most the cap, the ones already shown first', () => {
+            const rows = Array.from({ length: GROUP_CARD_CAP + 1 }, (_, i) => row({ factIds: ['f'], relevance: 0.6 + (i + 1) / 100, ageH: i + 1 }));
             const shown = { [`fact:${rows[0]._id}`]: NOW - 1000 };
             const ids = run(rows, shown).cards.map((c) => (c.kind === 'fact' ? c.suggestion._id : ''));
-            expect(ids).toHaveLength(5);
+            expect(ids).toHaveLength(GROUP_CARD_CAP);
             expect(ids[0]).toBe(rows[0]._id);
         });
 
@@ -161,20 +163,24 @@ describe('onboarding news groups', () => {
             expect(at(null, null, NOW - 120_000)).toBe('empty'); // the cap
         });
 
-        it('a kept row with no note is done; a note that failed for good is discarded at any relevance', () => {
+        it('a kept row with no note and a note that failed for good both show as done', () => {
             const quiet = row({ factIds: ['f'], relevance: 0.8, reason: '' });
             const failed = row({ factIds: ['f'], status: 'reason_skipped', relevance: 0.8, reason: '' });
-            expect(why(run([quiet, failed]))).toEqual([[quiet._id, 'done', false]]);
+            expect(why(run([quiet, failed]))).toEqual([
+                [quiet._id, 'done', false],
+                [failed._id, 'done', false],
+            ]);
         });
 
-        it('a discarded card is leaving if it was shown, left out if not; an all-discarded group is empty', () => {
+        it('a shown card stays when it drops below the gate, and a Low card still shows: the group stays ready', () => {
             const shownLow = row({ factIds: ['f'], relevance: 0.2, reason: '' });
             const unseenLow = row({ factIds: ['f'], relevance: 0.1, reason: '' });
             const g = run([shownLow, unseenLow], { [`fact:${shownLow._id}`]: NOW - 1000 });
-            expect(why(g)).toEqual([[shownLow._id, 'done', true]]);
-            expect(g.status).toBe('empty');
-            const good = row({ factIds: ['f'] });
-            expect(run([shownLow, good], { [`fact:${shownLow._id}`]: NOW - 1000 }).status).toBe('ready');
+            expect(why(g)).toEqual([
+                [shownLow._id, 'done', false],
+                [unseenLow._id, 'done', false],
+            ]);
+            expect(g.status).toBe('ready');
         });
     });
 

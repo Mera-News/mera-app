@@ -20,6 +20,7 @@ import { prewarm } from '@/modules/mera-on-device-llm';
 export {
     cleanFact,
     completeFollow,
+    suggestFollowHints,
     type FactVersion,
     type FollowSuggestion,
     type OnboardingCallOptions,
@@ -171,6 +172,8 @@ export interface FactTopics {
     status: 'loading' | 'ready' | 'error';
     /** Ask for the fact's topics again (a quiet retry after they failed). */
     retry(): void;
+    /** More topics for the fact, as the chat's "Find more topics" does: how many were added, or null when it failed. */
+    findMore(skillId?: string): Promise<number | null>;
 }
 
 /** A saved fact's active topics, read only (the onboarding page shows them and offers no edit). */
@@ -200,5 +203,18 @@ export function useFactTopicSuggestions(factId: string | null, statement?: strin
             logger.warn('[onboarding-ai] topics retry failed', { error: String(error) }),
         );
     }, [factId, statement]);
-    return useMemo(() => ({ topics, status, retry }), [topics, status, retry]);
+    const findMore = useCallback(
+        async (skillId?: string): Promise<number | null> => {
+            if (!factId || !statement) return null;
+            try {
+                const out = await generateMoreAndWait(factId, statement, skillId ? { skillId } : {});
+                return out.mode === 'skipped' ? null : out.added;
+            } catch (error) {
+                logger.warn('[onboarding-ai] find more topics failed', { error: String(error) });
+                return null;
+            }
+        },
+        [factId, statement],
+    );
+    return useMemo(() => ({ topics, status, retry, findMore }), [topics, status, retry, findMore]);
 }

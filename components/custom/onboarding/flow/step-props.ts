@@ -2,6 +2,7 @@
 // the floating Continue (a step sets its action through useContinue, flow/continue.ts), the news
 // pages, Back, and the finish; an ask step owns its question, its options and its own writes.
 import type { OnboardingNews } from './deps';
+import type { HotTopics } from './hot-topics';
 import type { OnboardingCounts } from './onboarding-step';
 
 export interface StepProps {
@@ -13,9 +14,11 @@ export interface StepProps {
     nth?: 1 | 2;
     /** Move to the next page. A step calls it only after its own save resolved. */
     onDone: () => void;
-    /** For a step with inline news (country, follow): false while its news group is
-     *  still loading, so Continue stays off until the fetching is done too. */
+    /** For a step with inline news (country, follow): false until its news is on screen (cards, or an
+     *  empty or failed group), so Continue stays hidden until then. */
     newsSettled?: boolean;
+    /** The hottest stories to follow, asked once the country's headlines are in (follow pages read it). */
+    hotTopics?: HotTopics;
 }
 
 export interface NotificationsStepProps extends StepProps {

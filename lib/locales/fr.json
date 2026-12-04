@@ -358,10 +358,8 @@
   },
   "onboarding": {
     "stepOf": "Étape {{current}} sur {{total}}",
-    "close": "Fermer",
     "notificationsOn": "Les notifications sont activées",
     "turnOn": "Activer les notifications",
-    "sourcesLoadError": "Impossible de charger les sources.",
     "sourcesFind": "Trouver une publication",
     "homeChip": "Je vis en {{country}}",
     "homeChipThe": "Je vis dans {{country}}",
@@ -443,11 +441,8 @@
         "line": "Pour trouver des actualités importantes que vous ne cherchez pas encore, ajoutons quelques faits sur vous.",
         "continue": "Continuer"
       },
-      "options": {
-        "asWritten": "{{text}} (tel que je l'ai écrit)"
-      },
       "recap": {
-        "line": "Super ! Vous avez suivi {{stories}} et ajouté {{facts}}. Vous pourrez en ajouter davantage une fois dans l'application. Maintenant, rendons votre expérience encore plus à vous.",
+        "line": "Super ! Vous avez suivi {{stories}} et ajouté {{facts}}. Pour ajouter d'autres faits ou suivre d'autres histoires, touchez le bouton Mera n'importe où dans l'application. Maintenant, rendons votre expérience encore plus à vous.",
         "stories_one": "{{count}} histoire",
         "stories_other": "{{count}} histoires",
         "facts_one": "{{count}} fait",
@@ -720,7 +715,7 @@
     "faq": "FAQ",
     "reportBug": "Signaler un bug",
     "deleteAccountConfirmGrace": "Votre compte sera programmé pour suppression et supprimé définitivement après 30 jours. Ce téléphone ne pourra plus le connecter. Cette action ne peut pas être annulée.",
-    "deleteAccountWarningGrace": "⚠️ Après 30 jours, les données de votre compte sont définitivement supprimées. Les justificatifs de facturation sont conservés 7 ans pour la comptabilité. Cette action est irréversible.",
+    "deleteAccountWarningGrace": "⚠️ Après 30 jours, les données de votre compte sont définitivement supprimées. Les justificatifs de facturation sont conservés 8 ans après leur dernière modification pour la comptabilité. Cette action est irréversible.",
     "finalConfirmationBodyGrace": "Cela programme la suppression permanente de votre compte dans 30 jours.",
     "accountDeletionScheduledTitle": "Suppression programmée",
     "accountDeletionScheduledDescription": "Votre compte sera définitivement supprimé dans 30 jours.",
@@ -1639,9 +1634,6 @@
       "deleteTopicTitle": "Supprimer le sujet ?",
       "deleteTopicBody": "Mera arrête de l'utiliser pour ce fait et ne le suggérera plus. Vous pouvez le rétablir depuis « Afficher moins de »."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Pays"
   },
   "optimisationPlan": {
     "notificationTitle": "Votre optimisation quotidienne du fil est prête",

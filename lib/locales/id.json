@@ -337,10 +337,8 @@
   },
   "onboarding": {
     "stepOf": "Langkah {{current}} dari {{total}}",
-    "close": "Tutup",
     "notificationsOn": "Notifikasi aktif",
     "turnOn": "Aktifkan notifikasi",
-    "sourcesLoadError": "Tidak dapat memuat sumber.",
     "sourcesFind": "Cari publikasi",
     "homeChip": "Saya tinggal di {{country}}",
     "homeChipThe": "Saya tinggal di {{country}}",
@@ -422,11 +420,8 @@
         "line": "Untuk menemukan berita penting yang belum Anda cari, mari tambahkan beberapa fakta tentang Anda.",
         "continue": "Lanjutkan"
       },
-      "options": {
-        "asWritten": "{{text}} (seperti yang saya tulis)"
-      },
       "recap": {
-        "line": "Hebat! Anda mengikuti {{stories}} dan menambahkan {{facts}}. Anda bisa menambahkan lagi setelah Anda masuk ke aplikasi. Sekarang mari kita buat pengalaman Anda makin terasa milik Anda.",
+        "line": "Hebat! Anda mengikuti {{stories}} dan menambahkan {{facts}}. Untuk menambahkan fakta atau mengikuti cerita lainnya, ketuk tombol Mera di mana saja dalam aplikasi. Sekarang mari kita buat pengalaman Anda makin terasa milik Anda.",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}} cerita",
         "facts_other": "{{count}} fakta",
@@ -694,7 +689,7 @@
     "faq": "FAQ",
     "reportBug": "Laporkan bug",
     "deleteAccountConfirmGrace": "Akun Anda akan dijadwalkan untuk dihapus permanen setelah 30 hari. Ponsel ini tidak bisa masuk lagi ke akun ini. Tindakan ini tidak dapat dibatalkan.",
-    "deleteAccountWarningGrace": "⚠️ Setelah 30 hari, data akun Anda dihapus secara permanen. Catatan penagihan disimpan selama 7 tahun untuk pembukuan. Tindakan ini tidak dapat dibatalkan.",
+    "deleteAccountWarningGrace": "⚠️ Setelah 30 hari, data akun Anda dihapus secara permanen. Catatan penagihan disimpan selama 8 tahun sejak perubahan terakhirnya untuk pembukuan. Tindakan ini tidak dapat dibatalkan.",
     "finalConfirmationBodyGrace": "Ini menjadwalkan akun Anda untuk penghapusan permanen dalam 30 hari.",
     "accountDeletionScheduledTitle": "Penghapusan Dijadwalkan",
     "accountDeletionScheduledDescription": "Akun Anda akan dihapus permanen dalam 30 hari.",
@@ -1602,9 +1597,6 @@
       "deleteTopicTitle": "Hapus topik?",
       "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Negara"
   },
   "optimisationPlan": {
     "notificationTitle": "Penyesuaian feed harian Anda sudah siap",

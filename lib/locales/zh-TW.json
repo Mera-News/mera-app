@@ -337,10 +337,8 @@
   },
   "onboarding": {
     "stepOf": "步驟 {{current}} / {{total}}",
-    "close": "關閉",
     "notificationsOn": "通知已開啟",
     "turnOn": "開啟通知",
-    "sourcesLoadError": "無法載入來源。",
     "sourcesFind": "搜尋出版物",
     "homeChip": "我住在{{country}}",
     "homeChipThe": "我住在{{country}}",
@@ -422,11 +420,8 @@
         "line": "想找到你還沒在找、但影響很大的新聞，我們先新增一些關於你的事實吧。",
         "continue": "繼續"
       },
-      "options": {
-        "asWritten": "{{text}}（照我寫的）"
-      },
       "recap": {
-        "line": "太棒了！你已追蹤{{stories}}，也新增了{{facts}}。進入 App 後，你還能再新增更多。現在，讓我們把你的體驗變得更貼近你。",
+        "line": "太棒了！你已追蹤{{stories}}，也新增了{{facts}}。想新增更多事實或追蹤更多報導，可在 App 內任何地方點按梅拉按鈕。現在，讓我們把你的體驗變得更貼近你。",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}} 則報導",
         "facts_other": "{{count}} 項事實",
@@ -694,7 +689,7 @@
     "faq": "常見問題",
     "reportBug": "回報問題",
     "deleteAccountConfirmGrace": "你的帳號將排定刪除，30 天後會永久刪除。這支手機無法再次登入這個帳號。此操作無法復原。",
-    "deleteAccountWarningGrace": "⚠️ 30 天後，你的帳號資料將被永久移除。帳務紀錄會為記帳目的保留 7 年。此操作無法復原。",
+    "deleteAccountWarningGrace": "⚠️ 30 天後，你的帳號資料將被永久移除。帳務紀錄會為記帳目的，在最後一次變更後保留 8 年。此操作無法復原。",
     "finalConfirmationBodyGrace": "這將在30天後排定永久刪除你的帳號。",
     "accountDeletionScheduledTitle": "刪除已排定",
     "accountDeletionScheduledDescription": "你的帳號將在 30 天後被永久刪除。",
@@ -1602,9 +1597,6 @@
       "deleteTopicTitle": "刪除主題？",
       "deleteTopicBody": "梅拉不會再將此主題用於這項事實，也不會再推薦它。你可以在「減少顯示」中將它恢復。"
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "國家"
   },
   "optimisationPlan": {
     "notificationTitle": "你的每日動態調校已準備就緒",

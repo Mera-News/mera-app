@@ -11,28 +11,12 @@ import { getCountryName } from '@/lib/algorithms/country-utils';
 import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
 import logger from '@/lib/logger';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
+import { homeStatement, takesThe } from '@/lib/home-statement';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { toastManager } from '@/lib/toast-manager';
 import { hasHomeFact, useHasHomeFact } from './home-fact';
 
 export type HomeChipStatus = 'idle' | 'saving' | 'saved' | 'error';
-
-// English names that take "the". shortcut: English only and short, extend when a country reads wrong;
-// other languages carry the English text until translated.
-const TAKES_THE = new Set([
-    'Netherlands', 'United States', 'United States of America', 'United Kingdom', 'Philippines',
-    'United Arab Emirates', 'Bahamas', 'Gambia', 'Czech Republic', 'Maldives', 'Seychelles', 'Comoros',
-    'Marshall Islands', 'Solomon Islands', 'Central African Republic', 'Dominican Republic',
-    'Democratic Republic of the Congo', 'Republic of the Congo', 'Cayman Islands', 'Cook Islands',
-    'Faroe Islands', 'Turks and Caicos Islands',
-]);
-
-/** "the Netherlands" for a bare English name that takes the article, else the bare name. */
-const withArticle = (englishName: string) => (TAKES_THE.has(englishName) ? `the ${englishName}` : englishName);
-
-export function homeChipTakesThe(englishName: string): boolean {
-    return TAKES_THE.has(englishName);
-}
 
 export function useHomeCountryChip(onSaved?: (factId: string) => void) {
     const { t } = useTranslation();
@@ -60,7 +44,7 @@ export function useHomeCountryChip(onSaved?: (factId: string) => void) {
             }
             const { savedFacts } = await commitFactChoices([
                 {
-                    statement: `Lives in ${withArticle(getCountryName(alpha3))}`,
+                    statement: homeStatement(alpha3),
                     questionnaire: { attribute: CANONICAL_LOCATION_KEY },
                     skillId: 'topics/residence',
                 },
@@ -84,6 +68,6 @@ export function useHomeCountryChip(onSaved?: (factId: string) => void) {
 /** The chip's sentence, with the right grammar for the country. */
 export function homeChipLabel(t: (k: 'onboarding.homeChip' | 'onboarding.homeChipThe', o: { country: string }) => string, alpha2: string, label: string, appLanguage: string): string {
     const alpha3 = countries.alpha2ToAlpha3(alpha2);
-    const the = appLanguage === 'en' && !!alpha3 && TAKES_THE.has(getCountryName(alpha3));
+    const the = appLanguage === 'en' && !!alpha3 && takesThe(getCountryName(alpha3));
     return t(the ? 'onboarding.homeChipThe' : 'onboarding.homeChip', { country: label });
 }

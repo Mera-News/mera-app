@@ -92,7 +92,7 @@ it("a fact card writing its note stops shimmering 20 s after it was first shown"
     await waitFor(() => expect(card()).toMatchObject({ why: 'done' }));
 });
 
-it('a card Mera discards after it was shown stays, leaving, until the next answer adds a group', async () => {
+it('a shown card stays when its score later drops below the gate', async () => {
     const first = await addFact('Works as a nurse');
     const pending = row({ factIds: [first.id], relevance: 0.7 });
     await setRows([pending]);
@@ -101,12 +101,9 @@ it('a card Mera discards after it was shown stays, leaving, until the next answe
     await waitFor(() => expect(firstGroup()?.cards).toHaveLength(1));
 
     await setRows([{ ...pending, status: 'complete', relevance: 0.1 }]);
-    await waitFor(() => expect(firstGroup()?.cards[0]).toMatchObject({ leaving: true, why: 'done' }));
-    expect(firstGroup()?.status).toBe('empty');
-
-    const second = await addFact('Plays chess');
-    await waitFor(() => expect(result.current.groups[0].key).toBe(`fact:${second.id}`));
-    await waitFor(() => expect(firstGroup()?.cards).toEqual([]));
+    await waitFor(() => expect(firstGroup()?.cards[0]).toMatchObject({ why: 'done' }));
+    expect(firstGroup()?.cards[0]).not.toHaveProperty('leaving');
+    expect(firstGroup()?.status).toBe('ready');
 });
 
 it('a follow with no news keeps looking until a sync that started after it has finished', async () => {

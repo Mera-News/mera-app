@@ -51,6 +51,7 @@ import {
     skipStep,
     type OnboardingStepId,
 } from './flow/onboarding-step';
+import { useHotTopics } from './flow/hot-topics';
 import type { StepProps } from './flow/step-props';
 import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
@@ -127,6 +128,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     const counts = useOnboardingCounts();
     const onboardingNews = useOnboardingNews();
     const slots = usePickSlots();
+    const hotTopics = useHotTopics(counts?.country ?? null, onboardingNews.groups);
     const keyboard = useKeyboardHeight();
     const registry = useMemo(() => createBackRegistry(), []);
     const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -268,6 +270,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                         onBack={prev ? () => goTo(prev) : undefined}
                         testID={`onboarding-${RECAP_ID}`}
                         buttonTestID={`onboarding-${RECAP_ID}-continue`}
+                        mark="button"
                     />
                 </View>
             );
@@ -291,7 +294,10 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
         // The news page's Continue appears only once its data has settled, never over a spinner.
         const newsReady = group != null && group.status !== 'loading';
-        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone, newsSettled: inline ? newsReady : true };
+        // Country and follow show Continue only once their news is on screen (owner); an empty or failed group
+        // counts, so a reader with no news is never stuck.
+        const newsShown = group != null && (group.cards.length > 0 || group.status === 'empty' || group.status === 'error' || group.status === 'offline');
+        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone, newsSettled: inline ? newsShown : true, hotTopics };
         // The inline news appears only once the step's answer is saved: no loader before the pick.
         const inlineAnswered =
             step === 'country' ? !!counts.country :
@@ -313,11 +319,17 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                             // Country and follow: the question stays pinned at its natural height,
                             // the news scrolls underneath it once the answer is saved (the ask registers its own Continue).
                             <View style={styles.fill}>
-                                <View style={styles.inlineAsk}>
+                                {/* Natural height, but scrolls once its rows outgrow the screen (ten hot rows, large text, the keyboard). */}
+                                <ScrollView
+                                    style={styles.inlineAsk}
+                                    contentContainerStyle={styles.inlineAskContent}
+                                    keyboardShouldPersistTaps="handled"
+                                    testID={`onboarding-ask-${step}`}
+                                >
                                     <Appear key={step} rise={0}>
                                         {Ask ? <Ask {...props} /> : null}
                                     </Appear>
-                                </View>
+                                </ScrollView>
                                 {inlineAnswered ? (
                                     <NewsPage
                                         kind={inline.kind}
@@ -382,5 +394,6 @@ const styles = StyleSheet.create({
     root: { flex: 1 },
     fill: { flex: 1 },
     askContent: { paddingHorizontal: 20, paddingTop: 8 },
-    inlineAsk: { paddingHorizontal: 20, paddingTop: 8 },
+    inlineAsk: { flexGrow: 0, flexShrink: 1 },
+    inlineAskContent: { paddingHorizontal: 20, paddingTop: 8 },
 });

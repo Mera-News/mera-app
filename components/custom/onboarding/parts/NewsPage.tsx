@@ -85,6 +85,8 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
   // The three loading stages, from the same pipeline the Feed's processing card reads.
   const processing = useProcessingSnapshot();
   const stageStep = (processing.stage && STAGE_STEP[processing.stage]) ?? { key: 'onboarding.v2.news.fetching', n: 1 as const };
+  // The three stages are a fact's (find, read, write); a followed story is only fetched, so it shows no count.
+  const stageLabel = kind === 'follow' ? t('onboarding.v2.news.fetching') : `${t(stageStep.key)} (${stageStep.n}/3)`;
 
   return (
     <View style={styles.root} testID={testID}>
@@ -133,12 +135,12 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
           style={styles.center}
           accessible
           accessibilityRole="progressbar"
-          accessibilityLabel={`${t(stageStep.key)} (${stageStep.n}/3)`}
+          accessibilityLabel={stageLabel}
           testID="onboarding-news-loading"
         >
           <MeraLogo size={96} animated scrollCards />
           <Text style={[styles.stage, { color: colors.ink2 }, dir.text]}>
-            {t(stageStep.key)} ({stageStep.n}/3)
+            {stageLabel}
           </Text>
         </View>
       ) : watching ? (
@@ -215,7 +217,7 @@ export default function NewsPage({ kind, group, moment, onRetry, testID }: NewsP
           testID="onboarding-news-processing"
         >
           <Text style={[styles.pillText, { color: colors.ink }]} accessibilityRole="text">
-            {t(stageStep.key)} ({stageStep.n}/3)
+            {stageLabel}
           </Text>
         </View>
       ) : null}

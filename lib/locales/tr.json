@@ -352,10 +352,8 @@
   },
   "onboarding": {
     "stepOf": "Adım {{current}} / {{total}}",
-    "close": "Kapat",
     "notificationsOn": "Bildirimler açık",
     "turnOn": "Bildirimleri aç",
-    "sourcesLoadError": "Kaynaklar yüklenemedi.",
     "sourcesFind": "Bir yayın bulun",
     "homeChip": "{{country}} ülkesinde yaşıyorum",
     "homeChipThe": "{{country}} bölgesinde yaşıyorum",
@@ -437,11 +435,8 @@
         "line": "Henüz aramadığın etkili haberleri bulmak için hakkında birkaç bilgi ekleyelim.",
         "continue": "Devam et"
       },
-      "options": {
-        "asWritten": "{{text}} (yazdığım gibi)"
-      },
       "recap": {
-        "line": "Harika! {{stories}} takip ettin ve {{facts}} ekledin. Uygulamaya girdikten sonra daha fazlasını ekleyebilirsin. Şimdi deneyimini daha da sana ait hale getirelim.",
+        "line": "Harika! {{stories}} takip ettin ve {{facts}} ekledin. Daha fazla bilgi eklemek ya da daha fazla haber takip etmek için uygulamanın herhangi bir yerinde Mera düğmesine dokun. Şimdi deneyimini daha da sana ait hale getirelim.",
         "stories_one": "{{count}} haber",
         "stories_other": "{{count}} haber",
         "facts_one": "{{count}} bilgi",
@@ -712,7 +707,7 @@
     "faq": "SSS",
     "reportBug": "Hata bildir",
     "deleteAccountConfirmGrace": "Hesabınız 30 günlük bir bekleme süresiyle silinmek üzere planlanır. Bu telefon bu hesaba bir daha giriş yapamaz. Bu geri alınamaz.",
-    "deleteAccountWarningGrace": "⚠️ 30 gün sonra hesap verilerin kalıcı olarak kaldırılır. Faturalama kayıtları muhasebe için 7 yıl saklanır. Bu geri alınamaz.",
+    "deleteAccountWarningGrace": "⚠️ 30 gün sonra hesap verilerin kalıcı olarak kaldırılır. Faturalama kayıtları muhasebe için son değişiklikten sonra 8 yıl saklanır. Bu geri alınamaz.",
     "finalConfirmationBodyGrace": "Bu, hesabınızı 30 gün içinde kalıcı silme için planlar.",
     "accountDeletionScheduledTitle": "Silme Planlandı",
     "accountDeletionScheduledDescription": "Hesabınız 30 gün içinde kalıcı olarak silinecek.",
@@ -1628,9 +1623,6 @@
       "deleteTopicTitle": "Konu silinsin mi?",
       "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Ülke"
   },
   "optimisationPlan": {
     "notificationTitle": "Günlük akış ayarın hazır",

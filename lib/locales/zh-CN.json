@@ -337,10 +337,8 @@
   },
   "onboarding": {
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
-    "close": "关闭",
     "notificationsOn": "通知已开启",
     "turnOn": "开启通知",
-    "sourcesLoadError": "无法加载来源。",
     "sourcesFind": "查找媒体",
     "homeChip": "我住在{{country}}",
     "homeChipThe": "我住在{{country}}",
@@ -422,11 +420,8 @@
         "line": "为了找到你还没在关注、但会对你产生影响的新闻，来添加一些关于你的事实吧。",
         "continue": "继续"
       },
-      "options": {
-        "asWritten": "{{text}}（按我的写法）"
-      },
       "recap": {
-        "line": "太棒了！你关注了{{stories}}，还添加了{{facts}}。进入应用后，你还可以继续添加。现在，让我们把体验打造得更贴合你。",
+        "line": "太棒了！你关注了{{stories}}，还添加了{{facts}}。想添加更多事实或关注更多报道，可在应用内任意位置点按梅拉按钮。现在，让我们把体验打造得更贴合你。",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}} 条报道",
         "facts_other": "{{count}} 条事实",
@@ -694,7 +689,7 @@
     "faq": "常见问题",
     "reportBug": "报告问题",
     "deleteAccountConfirmGrace": "你的账号将被安排删除，并在 30 天后永久删除。这部手机无法再次登录该账号。此操作无法撤消。",
-    "deleteAccountWarningGrace": "⚠️ 30 天后，你的账户数据将被永久删除。账单记录会保留 7 年，用于记账。此操作无法撤消。",
+    "deleteAccountWarningGrace": "⚠️ 30 天后，你的账户数据将被永久删除。账单记录会在最后一次变更后保留 8 年，用于记账。此操作无法撤消。",
     "finalConfirmationBodyGrace": "这将在30天内安排您的账户永久删除。",
     "accountDeletionScheduledTitle": "删除已安排",
     "accountDeletionScheduledDescription": "你的账号将在 30 天后被永久删除。",
@@ -1602,9 +1597,6 @@
       "deleteTopicTitle": "删除主题？",
       "deleteTopicBody": "梅拉不会再将此主题用于这条事实，也不会再推荐。你可以在“减少显示”中将其恢复。"
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "国家"
   },
   "optimisationPlan": {
     "notificationTitle": "你的每日信息流调整已就绪",

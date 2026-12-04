@@ -37,4 +37,16 @@ describe('buildTaggedSources', () => {
         expect(scopes).toEqual([]);
         expect(await activePreferences()).toHaveLength(3);
     });
+
+    it('a subscribed publication carries every source name, not only the ones its preference was stored under', async () => {
+        // Chat stored the preference under one source name; the subscription knows all three.
+        await upsertPreference({ publicationName: 'Spiegel Online', weight: 0.5 });
+        await subscribe('p-spiegel', 'Der Spiegel', ['Spiegel Online', 'DER SPIEGEL', 'Spiegel International']);
+
+        const { publications } = buildTaggedSources(await activePreferences(), await activeSubscriptions());
+
+        expect(publications).toHaveLength(1);
+        // Names match case-blind (the subscription stores them lowercased).
+        expect(publications[0].names.map((n) => n.toLowerCase()).sort()).toEqual(['der spiegel', 'spiegel international', 'spiegel online']);
+    });
 });

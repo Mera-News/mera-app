@@ -1,18 +1,19 @@
 // The follow ask page (boards 53, 55): "I want to follow ___", in two stages.
-//   PICK      an empty blank shows the cycling story examples (ChatSample). As the reader types (from 3
-//             characters, about 500 ms after the last key; Return at once) the matches take their place:
-//             Mera's versions, then "(as I wrote it)", with a placeholder while they load.
-//   PICKED    a tap fills the blank and turns Continue on. No topics line or chip: a story tracks one
-//             topic, its own words, which the blank already shows (owner).
-// Nothing is saved until Continue, which follows the story and moves to its news page. Editing the blank
-// in PICKED, or Back, returns to PICK with the words kept; there is nothing to undo.
-// A later visit (this page's slot holds a story) opens on PICKED. Editing it replaces it on the next
-// Continue; the old follow goes only then, so leaving mid-edit keeps it.
+//   PICK      an empty blank shows today's hottest stories as rows to tap (flow/hot-topics.ts; the vetted
+//             examples when Mera has none). As the reader types (from 3 characters, about 500 ms after the
+//             last key; Return at once) the matches take their place: the reader's own words first, then
+//             Mera's versions shortest first, with a placeholder under them while they load. When Mera has a
+//             row with the same words, that row takes the own row's place on top.
+//   PICKED    a tap fills the blank and follows the story at once, so its news shows inline; Continue
+//             appears only once that news is on screen (newsSettled). No topics line or chip: a story tracks
+//             one topic, its own words, which the blank already shows (owner).
+// Editing the blank in PICKED, or Back, returns to PICK with the words kept; the story already followed stays.
+// A later visit (this page's slot holds a story) opens on PICKED. A new pick there follows the new story and
+// unfollows the old one as soon as the new one is saved.
 import React, { useCallback, useMemo, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import logger from '@/lib/logger';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
@@ -40,9 +41,9 @@ import PickList, { MATCH_MIN_CHARS, MATCH_PAUSE_MS, type PickRowItem } from '../
 type Stage = 'pick' | 'picked';
 type Choice = { label: string; search: string };
 
-const norm = (s: string) => s.trim().toLowerCase();
+const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 
-export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true }: StepProps) {
+export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true, hotTopics }: StepProps) {
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -131,17 +132,22 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     if (!chosen || saving) return;
     onDone();
   };
-  useContinue({
-    enabled: stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving && newsSettled,
-    onPress: () => void save(),
-  });
+  // Hidden, not greyed, until the pick's news is on screen (owner).
+  const ready = stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving && newsSettled;
+  useContinue(ready ? { enabled: true, onPress: () => void save() } : null);
 
-  // Mera's rows, shortest first, never the reader's own words (that row is below).
+  // The reader's own words first, then Mera's rows shortest first; a Mera row with the same words takes the
+  // own row's place on top, so the first row keeps its words when Mera's land.
+  const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
   const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
     .slice()
-    .sort((a, b) => a.label.length - b.label.length);
+    .sort((a, b) => Number(same(b)) - Number(same(a)) || a.label.length - b.label.length);
   const loading = cacheHit ? false : completions.loading;
+  const ownTaken = meraRows.some(same);
   const rows: PickRowItem[] = [
+    ...(ownTaken
+      ? []
+      : [{ key: 'own', label: text, onPress: () => pick({ label: text, search: text }), testID: 'onboarding-follow-pick-own' }]),
     ...meraRows.map((r, i) => ({
       key: `mera-${i}`,
       label: r.label,
@@ -149,13 +155,19 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
       onPress: () => pick({ label: r.label, search: r.search }),
       testID: `onboarding-follow-pick-${i}`,
     })),
-    {
-      key: 'own',
-      label: text,
-      onPress: () => pick({ label: text, search: text }),
-      testID: 'onboarding-follow-pick-own',
-    },
   ];
+
+  // The empty blank: today's hottest stories, minus what the reader already follows.
+  const followed = new Set(stored.map((s) => norm(s.label)));
+  const hotRows: PickRowItem[] = (hotTopics?.rows ?? [])
+    .filter((label) => !followed.has(norm(label)))
+    .map((label, i) => ({
+      key: `hot-${i}`,
+      label,
+      fromMera: !!hotTopics?.fromMera,
+      onPress: () => pick({ label, search: label }),
+      testID: `onboarding-follow-hot-${i}`,
+    }));
 
   return (
     <View style={styles.root} testID="onboarding-follow">
@@ -175,8 +187,9 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
         }}
         testID="onboarding-follow-field"
       />
-      {/* What people follow, cycling, so a reader sees what kinds of things they can follow (owner). */}
-      {stage === 'pick' && !text ? <ChatSample kind="stories" /> : null}
+      {stage === 'pick' && !text ? (
+        <PickList rows={hotRows} loading={!!hotTopics?.loading} testID="onboarding-follow-hot" />
+      ) : null}
       {matching ? (
         <PickList
           line={t('onboarding.v2.follow.pickOne')}

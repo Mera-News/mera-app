@@ -7,6 +7,7 @@
 //
 // The counts are read from the tables the answers live in, never kept on the side: a resume, or a
 // reader who was mid-way through the old wizard, sees exactly what is saved.
+import countries from 'i18n-iso-countries';
 import { useEffect, useState } from 'react';
 import { combineLatest, map, type Observable } from 'rxjs';
 
@@ -17,6 +18,8 @@ import { observeAll as observeLocations } from '@/lib/database/services/location
 import { observeActive as observeActivePrefs } from '@/lib/database/services/publication-preference-service';
 import { groupPrefRowsByPublication } from '@/lib/database/services/publisher-source-names';
 import { deleteSetting, getSetting, setSetting } from '@/lib/database/services/setting-service';
+import { homeStatement } from '@/lib/home-statement';
+import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 
 export const ONBOARDING_STEP_SETTING_KEY = 'onboarding_step';
@@ -25,7 +28,7 @@ export interface OnboardingCounts {
     /** Alpha-2 of the reader's home country, null before step 1. */
     readonly country: string | null;
     readonly follows: number;
-    /** Every fact, the place fact included (decision 7). */
+    /** The facts the fact pages added: every fact but the country step's own (it counts as `country`). */
     readonly facts: number;
     /** Publications picked as preferred (one per publication, however many source names it has). */
     readonly sources: number;
@@ -63,16 +66,31 @@ export function preferredSourceGroups(prefs: readonly PublicationPreferenceModel
     return groupPrefRowsByPublication(prefs.filter((p) => p.scopeKind == null && p.weight > 0));
 }
 
+/** "Lives in the Netherlands" for NL, or null for a code with no country. */
+export function countryFactStatement(alpha2: string): string | null {
+    const alpha3 = countries.alpha2ToAlpha3(alpha2.toUpperCase());
+    return alpha3 ? homeStatement(alpha3) : null;
+}
+
+/** The country step's home fact for this country, which the fact pages and their news leave out. */
+export function isCountryStepFact(
+    fact: { statement: string; questionnaireAttribute?: string | null },
+    country: string | null,
+): boolean {
+    return !!country && fact.questionnaireAttribute === CANONICAL_LOCATION_KEY && fact.statement === countryFactStatement(country);
+}
+
 export function countsOf(
-    facts: readonly unknown[],
+    facts: readonly { statement: string; questionnaireAttribute?: string | null }[],
     stories: readonly unknown[],
     locations: readonly LocationLike[],
     prefs: readonly PublicationPreferenceModel[],
 ): OnboardingCounts {
+    const country = homeCountryOf(locations);
     return {
-        country: homeCountryOf(locations),
+        country,
         follows: stories.length,
-        facts: facts.length,
+        facts: facts.filter((f) => !isCountryStepFact(f, country)).length,
         sources: preferredSourceGroups(prefs).length,
     };
 }

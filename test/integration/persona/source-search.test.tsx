@@ -1,11 +1,14 @@
-// Sources search at its seam: real hook and writer on the in-memory database, the server faked at GraphQL.
+// The shared source list at its seam: You > Sources and onboarding's "I read" list, the real hook and writer on
+// the in-memory database, the server faked at GraphQL.
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import React from 'react';
+import { StyleSheet } from 'react-native';
 
-import SourceSearch from '@/components/custom/publication-preferences/SourceSearch';
+import PublicationPreferencesScreen from '@/components/custom/publication-preferences/PublicationPreferencesScreen';
+import SourcesList from '@/components/custom/publication-preferences/SourcesList';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
-import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
+import { getPreferenceKind, setPreferenceKind } from '@/lib/database/services/publication-preference-service';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, mockGql, mockGqlError, server } from '@/test/helpers';
@@ -44,6 +47,10 @@ const catalogue = () =>
         }),
     );
 
+const openSources = async () => {
+    await render(<PublicationPreferencesScreen onBack={() => undefined} />);
+    await screen.findByTestId('sources-search', {}, SLOW);
+};
 const type = async (text: string) => {
     await act(async () => {
         fireEvent.changeText(screen.getByTestId('sources-search'), text);
@@ -73,11 +80,11 @@ afterEach(async () => {
     logs.restore();
 });
 
-describe('Sources search', () => {
+describe('You > Sources', () => {
     it('finds a country by its German name and opens its page with the alpha-3', async () => {
         useAppLanguageStore.setState({ appLanguage: 'de' });
         server.use(answer([]));
-        await render(<SourceSearch />);
+        await openSources();
         await type('Deutschland');
         const row = await screen.findByTestId('sources-country-DEU', {}, SLOW);
         await press(row);
@@ -89,7 +96,7 @@ describe('Sources search', () => {
 
     it('a country row has no star and no Not preferred', async () => {
         server.use(answer([]));
-        await render(<SourceSearch />);
+        await openSources();
         await type('france');
         await screen.findByTestId('sources-country-FRA', {}, SLOW);
         expect(screen.queryByTestId('sources-country-FRA-star')).toBeNull();
@@ -99,7 +106,7 @@ describe('Sources search', () => {
     it('stars and hides a publication straight from a hit', async () => {
         catalogue();
         server.use(answer([hit]));
-        await render(<SourceSearch />);
+        await openSources();
         await type('spiegel');
         await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
         await press(screen.getByTestId('sources-hit-pub-1-star'));
@@ -110,7 +117,7 @@ describe('Sources search', () => {
 
     it('does not say "no results" while a country matches', async () => {
         server.use(answer([]));
-        await render(<SourceSearch />);
+        await openSources();
         await type('france');
         await screen.findByTestId('sources-country-FRA', {}, SLOW);
         await act(async () => {
@@ -121,43 +128,87 @@ describe('Sources search', () => {
 
     it('says so when neither list has a match', async () => {
         server.use(answer([]));
-        await render(<SourceSearch />);
+        await openSources();
         await type('zzqq');
         await screen.findByText(NO_RESULTS, {}, SLOW);
     });
 
-    it('onboarding finds publications only, and says so in the field', async () => {
-        server.use(answer([hit]));
-        await render(<SourceSearch onboarding />);
-        expect(screen.getByTestId('sources-search').props.placeholder).toBe('Find a publication');
-        await type('france');
-        await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
-        expect(screen.queryByTestId('sources-country-FRA')).toBeNull();
-    });
-
-    it('Sources keeps the field that names countries', async () => {
-        server.use(answer([]));
-        await render(<SourceSearch />);
-        expect(screen.getByTestId('sources-search').props.placeholder).toBe('Find a publication or country');
-    });
-
-    it('the Sources search keeps its inline list: no floating panel', async () => {
-        server.use(answer([hit]));
-        await render(<SourceSearch />);
-        await type('spiegel');
-        await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
-        expect(screen.queryByTestId('sources-search-panel')).toBeNull();
-        expect(screen.queryByTestId('sources-search-backdrop')).toBeNull();
-    });
-
-    it('onboarding Try again reruns the query', async () => {
+    it('Try again reruns a failed search', async () => {
         server.use(mockGqlError('SearchPublishers', 'down'));
-        await render(<SourceSearch onboarding />);
+        await openSources();
         await type('spiegel');
         const retry = await screen.findByTestId('sources-search-retry', {}, SLOW);
-        expect(screen.getByText("Couldn't load sources.")).toBeTruthy();
+        expect(screen.getByText('Search is unavailable right now')).toBeTruthy();
         server.use(answer([hit]));
         await press(retry);
         await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
+    });
+
+    it('a tagged publication shows a star that writes, and its body opens the page', async () => {
+        await setPreferenceKind('Der Spiegel', 'mute');
+        await openSources();
+        const star = await screen.findByTestId(/^sources-tagged-.*-star$/, {}, SLOW);
+        await press(star);
+        await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('boost'));
+        const body = screen.getAllByTestId(/^sources-tagged-/).find((n) => !/-(star|hide|frame|subscribed)$/.test(n.props.testID));
+        await press(body!);
+        expect(router.push).toHaveBeenCalledWith({ pathname: '/logged-in/publication', params: { name: 'Der Spiegel' } });
+    });
+});
+
+describe('You > Sources, more', () => {
+    it('unstarring a tagged publication, which takes its row away, offers Undo that brings the star back', async () => {
+        const undo = jest.mocked(toastManager.showUndoToast);
+        await setPreferenceKind('Der Spiegel', 'boost');
+        await openSources();
+        await press(await screen.findByTestId(/^sources-tagged-.*-star$/, {}, SLOW));
+        await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('none'));
+        expect(undo).toHaveBeenCalledTimes(1);
+        await act(async () => undo.mock.calls[0][0].onUndo?.());
+        await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('boost'));
+    });
+
+    it('a hit names its country, so same-name publishers tell apart, to the eye and to screen readers', async () => {
+        server.use(answer([hit, { ...hit, _id: 'pub-2', country_code: 'AUT', country_name: 'Austria' }]));
+        await openSources();
+        await type('spiegel');
+        await screen.findByTestId('sources-hit-pub-2', {}, SLOW);
+        // Settings reads the row through its body button's label; the line itself is hidden from screen readers.
+        const hidden = { includeHiddenElements: true };
+        expect(screen.getByTestId('sources-hit-pub-1-country', hidden)).toHaveTextContent(/Germany/);
+        expect(screen.getByTestId('sources-hit-pub-2-country', hidden)).toHaveTextContent(/Austria/);
+        expect(screen.getByTestId('sources-hit-pub-2').props.accessibilityLabel).toContain('Austria');
+    });
+
+    it('Try again is a 44 pt target', async () => {
+        server.use(mockGqlError('SearchPublishers', 'down'));
+        await openSources();
+        await type('spiegel');
+        const retry = await screen.findByTestId('sources-search-retry', {}, SLOW);
+        // The floor sits on the wrapping View (a sm Button is ~31 pt); hitSlop carries the touch to it.
+        expect(StyleSheet.flatten(screen.getByTestId('sources-search-retry-frame').props.style)?.minHeight).toBeGreaterThanOrEqual(44);
+        expect(retry.props.hitSlop).toBeGreaterThanOrEqual(7);
+    });
+});
+
+describe('onboarding host', () => {
+    it('a hit names its country in the row and in what screen readers hear', async () => {
+        server.use(answer([hit]));
+        await render(<SourcesList query="spiegel" items={[]} host="onboarding" />);
+        const row = await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
+        expect(screen.getByTestId('sources-hit-pub-1-country')).toHaveTextContent(/Germany/);
+        expect(row.props.accessibilityLabel).toContain('Germany');
+    });
+
+    it('finds publications only, a hit tap stars it, and there is no hide', async () => {
+        server.use(answer([hit]));
+        catalogue();
+        await render(<SourcesList query="france" items={[]} host="onboarding" />);
+        const row = await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
+        expect(screen.queryByTestId('sources-country-FRA')).toBeNull();
+        expect(screen.queryByTestId('sources-hit-pub-1-hide')).toBeNull();
+        await press(row);
+        await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('boost'));
+        expect(router.push).not.toHaveBeenCalled();
     });
 });

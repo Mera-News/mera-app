@@ -17,7 +17,7 @@ const PRESS_DELAY_MS = 130;
 
 /** The visual is hidden under a childless labelled button: an icon-font glyph
  *  inside a labelled pressable still surfaces on iOS as its own StaticText. */
-const RowControl: React.FC<{
+export const RowControl: React.FC<{
     readonly testID: string;
     readonly label: string;
     readonly hint?: string;
@@ -61,14 +61,14 @@ interface PublicationControlRowProps {
     readonly onNotPreferred?: (shownAs: string) => void;
     /** Instead of those: a stored country row, which only comes off. */
     readonly onRemove?: (shownAs: string) => void;
-    /** Absent: the body is plain text, not a button (onboarding). */
+    /** Absent: the body is plain text, not a button. */
     readonly onPress?: () => void;
     readonly testID: string;
 }
 
 /**
- * The source row Sources and onboarding share: a body that opens the page, and
- * star and Not preferred as SIBLINGS of that body, because VoiceOver cannot
+ * The country page's publication row (`SourcesL2PublicationList`; Sources and onboarding draw `SourceRow`):
+ * a body that opens the page, and star and Not preferred as SIBLINGS of that body, because VoiceOver cannot
  * reach a button nested in a row.
  */
 const PublicationControlRow: React.FC<PublicationControlRowProps> = ({

@@ -354,10 +354,8 @@
   },
   "onboarding": {
     "stepOf": "Passaggio {{current}} di {{total}}",
-    "close": "Chiudi",
     "notificationsOn": "Le notifiche sono attive",
     "turnOn": "Attiva le notifiche",
-    "sourcesLoadError": "Impossibile caricare le fonti.",
     "sourcesFind": "Trova una pubblicazione",
     "homeChip": "Vivo in {{country}}",
     "homeChipThe": "Vivo in {{country}}",
@@ -439,11 +437,8 @@
         "line": "Per trovare notizie importanti che non stai ancora cercando, aggiungiamo qualche fatto su di te.",
         "continue": "Continua"
       },
-      "options": {
-        "asWritten": "{{text}} (come l'ho scritto)"
-      },
       "recap": {
-        "line": "Fantastico! Hai seguito {{stories}} e aggiunto {{facts}}. Puoi aggiungerne altri quando sei nell'app. Ora facciamo in modo che la tua esperienza sia ancora più tua.",
+        "line": "Fantastico! Hai seguito {{stories}} e aggiunto {{facts}}. Per aggiungere altri fatti o seguire altre storie, tocca il pulsante Mera in qualsiasi punto dell'app. Ora facciamo in modo che la tua esperienza sia ancora più tua.",
         "stories_one": "{{count}} storia",
         "stories_other": "{{count}} storie",
         "facts_one": "{{count}} fatto",
@@ -716,7 +711,7 @@
     "faq": "FAQ",
     "reportBug": "Segnala un bug",
     "deleteAccountConfirmGrace": "Il tuo account sarà programmato per l'eliminazione e cancellato definitivamente dopo 30 giorni. Questo telefono non può più accedervi. Non si può annullare.",
-    "deleteAccountWarningGrace": "⚠️ Dopo 30 giorni, i dati del tuo account vengono rimossi in modo permanente. I documenti di fatturazione vengono conservati per 7 anni per la contabilità. Non si può annullare.",
+    "deleteAccountWarningGrace": "⚠️ Dopo 30 giorni, i dati del tuo account vengono rimossi in modo permanente. I documenti di fatturazione vengono conservati per 8 anni dall'ultima modifica per la contabilità. Non si può annullare.",
     "finalConfirmationBodyGrace": "Questo programma il tuo account per l'eliminazione permanente tra 30 giorni.",
     "accountDeletionScheduledTitle": "Eliminazione programmata",
     "accountDeletionScheduledDescription": "Il tuo account sarà eliminato definitivamente tra 30 giorni.",
@@ -1634,9 +1629,6 @@
       "deleteTopicTitle": "Eliminare l'argomento?",
       "deleteTopicBody": "Mera smette di usarlo per questo fatto e non lo suggerirà più. Si può ripristinare da Mostra meno di."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Paese"
   },
   "optimisationPlan": {
     "notificationTitle": "Il tuo aggiornamento giornaliero del feed è pronto",

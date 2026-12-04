@@ -354,10 +354,8 @@
   },
   "onboarding": {
     "stepOf": "Etapa {{current}} de {{total}}",
-    "close": "Fechar",
     "notificationsOn": "As notificações estão ativas",
     "turnOn": "Ativar notificações",
-    "sourcesLoadError": "Não foi possível carregar fontes.",
     "sourcesFind": "Encontre uma publicação",
     "homeChip": "Eu moro em {{country}}",
     "homeChipThe": "Eu moro em {{country}}",
@@ -439,11 +437,8 @@
         "line": "Para encontrar notícias importantes que você ainda não está procurando, vamos adicionar alguns fatos sobre você.",
         "continue": "Continuar"
       },
-      "options": {
-        "asWritten": "{{text}} (como eu escrevi)"
-      },
       "recap": {
-        "line": "Incrível! Você seguiu {{stories}} e adicionou {{facts}}. Você pode adicionar mais quando estiver no app. Agora vamos deixar a sua experiência ainda mais com a sua cara.",
+        "line": "Incrível! Você seguiu {{stories}} e adicionou {{facts}}. Para adicionar mais fatos ou seguir mais histórias, toque no botão da Mera em qualquer lugar do app. Agora vamos deixar a sua experiência ainda mais com a sua cara.",
         "stories_one": "{{count}} história",
         "stories_other": "{{count}} histórias",
         "facts_one": "{{count}} fato",
@@ -716,7 +711,7 @@
     "faq": "Perguntas frequentes",
     "reportBug": "Relatar um bug",
     "deleteAccountConfirmGrace": "Sua conta será agendada para exclusão e apagada definitivamente após 30 dias. Este celular não consegue mais entrar nela. Isso não dá para desfazer.",
-    "deleteAccountWarningGrace": "⚠️ Após 30 dias, os dados da sua conta são removidos permanentemente. Os registros de cobrança são guardados por 7 anos para fins contábeis. Isso não pode ser desfeito.",
+    "deleteAccountWarningGrace": "⚠️ Após 30 dias, os dados da sua conta são removidos permanentemente. Os registros de cobrança são guardados por 8 anos após a última alteração para fins contábeis. Isso não pode ser desfeito.",
     "finalConfirmationBodyGrace": "Isto agenda sua conta para exclusão permanente em 30 dias.",
     "accountDeletionScheduledTitle": "Exclusão Agendada",
     "accountDeletionScheduledDescription": "Sua conta será excluída permanentemente em 30 dias.",
@@ -1634,9 +1629,6 @@
       "deleteTopicTitle": "Excluir tema?",
       "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "País"
   },
   "optimisationPlan": {
     "notificationTitle": "Seu ajuste diário do feed está pronto",

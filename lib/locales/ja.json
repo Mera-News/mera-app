@@ -337,10 +337,8 @@
   },
   "onboarding": {
     "stepOf": "ステップ {{current}} / {{total}}",
-    "close": "閉じる",
     "notificationsOn": "通知はオンです",
     "turnOn": "通知をオンにする",
-    "sourcesLoadError": "ソースを読み込めませんでした。",
     "sourcesFind": "公開元を検索",
     "homeChip": "{{country}}に住んでいます",
     "homeChipThe": "{{country}}に住んでいます",
@@ -422,11 +420,8 @@
         "line": "まだ探していない影響の大きいニュースを見つけるために、あなたについてのファクトを追加しましょう。",
         "continue": "続ける"
       },
-      "options": {
-        "asWritten": "{{text}}（入力したとおり）"
-      },
       "recap": {
-        "line": "すばらしいです！あなたは{{stories}}をフォローし、{{facts}}を追加しました。アプリの中で、さらに追加できます。では、あなたのアプリ体験をもっとあなたらしいものにしましょう。",
+        "line": "すばらしいです！あなたは{{stories}}をフォローし、{{facts}}を追加しました。ファクトを追加したり、ストーリーをさらにフォローしたりするには、アプリのどこからでもメラボタンをタップしてください。では、あなたのアプリ体験をもっとあなたらしいものにしましょう。",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}}件のストーリー",
         "facts_other": "{{count}}件のファクト",
@@ -694,7 +689,7 @@
     "faq": "よくある質問",
     "reportBug": "バグを報告",
     "deleteAccountConfirmGrace": "アカウントは削除予定となり、30日後に完全に削除されます。この電話からは再びサインインできません。この操作は元に戻せません。",
-    "deleteAccountWarningGrace": "⚠️ 30日後、アカウントのデータは完全に削除されます。請求記録は経理のため7年間保存されます。この操作は元に戻せません。",
+    "deleteAccountWarningGrace": "⚠️ 30日後、アカウントのデータは完全に削除されます。請求記録は経理のため、最後の変更から8年間保存されます。この操作は元に戻せません。",
     "finalConfirmationBodyGrace": "これは30日後のアカウントの永久削除をスケジュールします。",
     "accountDeletionScheduledTitle": "削除がスケジュールされました",
     "accountDeletionScheduledDescription": "アカウントは30日後に完全に削除されます。",
@@ -1602,9 +1597,6 @@
       "deleteTopicTitle": "トピックを削除しますか？",
       "deleteTopicBody": "メラはこのファクトではこのトピックを使わなくなり、再び提案することもありません。「次を減らす」から元に戻せます。"
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "国"
   },
   "optimisationPlan": {
     "notificationTitle": "毎日のフィード調整の準備ができました",

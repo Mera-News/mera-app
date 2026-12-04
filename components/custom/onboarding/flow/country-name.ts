@@ -2,9 +2,9 @@
 // Netherlands"), and in English for a stored statement (matching runs in English, decision 6).
 import countries from 'i18n-iso-countries';
 
-import { homeChipTakesThe } from '@/components/custom/home-country-chip/useHomeCountryChip';
 import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
 import { getCountryName } from '@/lib/algorithms/country-utils';
+import { takesThe } from '@/lib/home-statement';
 
 /** English name, as the server and the statements spell it. */
 export function countryEnglish(alpha2: string): string {
@@ -18,5 +18,5 @@ export function countryInSentence(alpha2: string, language: string): string {
     if (!alpha3) return alpha2;
     if (language !== 'en') return localizedCountryName(alpha3, language);
     const name = getCountryName(alpha3);
-    return homeChipTakesThe(name) ? `the ${name}` : name;
+    return takesThe(name) ? `the ${name}` : name;
 }

@@ -21,7 +21,9 @@ export {
     followedStoryId,
     unfollowOnboardingStory,
     saveOnboardingFact,
+    factChoiceFor,
 } from '@/lib/onboarding-data/answers';
+export { isCountryStepFact } from '@/lib/onboarding-data/progress';
 export { usePickSlots, writeSlot, type PickSlot } from '@/lib/onboarding-data/slots';
 export { deleteFact } from '@/lib/database/services/fact-service';
 export { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
@@ -54,6 +56,7 @@ export interface StoredFact {
     id: string;
     /** Stored in English. */
     statement: string;
+    attribute: string | null;
 }
 
 /** The reader's facts, oldest first: the fact pages read their saved answer and the idea chips skip what is saved. */
@@ -61,7 +64,7 @@ export function useStoredFacts(): StoredFact[] {
     const [rows, setRows] = useState<StoredFact[]>([]);
     useEffect(() => {
         const sub = observeFacts().subscribe((facts) =>
-            setRows([...facts].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((f) => ({ id: f.id, statement: f.statement }))),
+            setRows([...facts].sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((f) => ({ id: f.id, statement: f.statement, attribute: f.questionnaireAttribute ?? null }))),
         );
         return () => sub.unsubscribe();
     }, []);
@@ -84,6 +87,7 @@ export type OnboardingNews = ReturnType<typeof import('@/lib/onboarding-data/use
 export {
     cleanFact,
     completeFollow,
+    suggestFollowHints,
     useFactTopicSuggestions,
     useOnboardingModelReach,
     useOnboardingSuggest,

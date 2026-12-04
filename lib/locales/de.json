@@ -352,10 +352,8 @@
   },
   "onboarding": {
     "stepOf": "Schritt {{current}} von {{total}}",
-    "close": "Schließen",
     "notificationsOn": "Benachrichtigungen sind an",
     "turnOn": "Benachrichtigungen einschalten",
-    "sourcesLoadError": "Quellen konnten nicht geladen werden.",
     "sourcesFind": "Veröffentlichung suchen",
     "homeChip": "Ich wohne in {{country}}",
     "homeChipThe": "Ich wohne in {{country}}",
@@ -437,11 +435,8 @@
         "line": "Um wichtige Nachrichten zu finden, nach denen du noch nicht suchst, lass uns ein paar Fakten über dich hinzufügen.",
         "continue": "Weiter"
       },
-      "options": {
-        "asWritten": "{{text}} (so wie ich es geschrieben habe)"
-      },
       "recap": {
-        "line": "Super! Du verfolgst {{stories}} und hast {{facts}} hinzugefügt. Mehr kannst du hinzufügen, sobald du in der App bist. Jetzt machen wir dein Erlebnis noch persönlicher.",
+        "line": "Super! Du verfolgst {{stories}} und hast {{facts}} hinzugefügt. Um mehr Fakten hinzuzufügen oder mehr Geschichten zu verfolgen, tippe überall in der App auf den Mera-Button. Jetzt machen wir dein Erlebnis noch persönlicher.",
         "stories_one": "{{count}} Geschichte",
         "stories_other": "{{count}} Geschichten",
         "facts_one": "{{count}} Fakt",
@@ -712,7 +707,7 @@
     "faq": "FAQ",
     "reportBug": "Fehler melden",
     "deleteAccountConfirmGrace": "Dein Konto wird zum Löschen vorgemerkt und nach 30 Tagen endgültig gelöscht. Dieses Telefon kann sich nicht mehr damit anmelden. Das kann nicht rückgängig gemacht werden.",
-    "deleteAccountWarningGrace": "⚠️ Nach 30 Tagen werden deine Kontodaten endgültig entfernt. Abrechnungsunterlagen werden 7 Jahre lang für die Buchhaltung aufbewahrt. Das lässt sich nicht rückgängig machen.",
+    "deleteAccountWarningGrace": "⚠️ Nach 30 Tagen werden deine Kontodaten endgültig entfernt. Abrechnungsunterlagen werden nach ihrer letzten Änderung 8 Jahre lang für die Buchhaltung aufbewahrt. Das lässt sich nicht rückgängig machen.",
     "finalConfirmationBodyGrace": "Dies plant dein Konto zur permanenten Löschung in 30 Tagen.",
     "accountDeletionScheduledTitle": "Löschung geplant",
     "accountDeletionScheduledDescription": "Dein Konto wird in 30 Tagen endgültig gelöscht.",
@@ -1626,9 +1621,6 @@
       "deleteTopicTitle": "Thema löschen?",
       "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "Land"
   },
   "optimisationPlan": {
     "notificationTitle": "Deine tägliche Feed-Optimierung ist bereit",

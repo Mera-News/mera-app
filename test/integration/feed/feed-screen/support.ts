@@ -131,10 +131,20 @@ export async function arrive(rows: readonly (readonly [id: string, relevance: nu
   });
 }
 
+// Bound at load, before any fake clock: jest's fake timers also fake `process.hrtime` and `performance.now`.
+const realNow = performance.now.bind(performance);
+
 /** The session's scoring run finishes (fold readiness rule A): the fold may draw. One ms past
  *  now, so it is later than the session start even within the mount's millisecond. */
 export async function finishRun(): Promise<void> {
-  await act(() => useForYouStore.setState({ lastProcessingRunFinishedAt: Date.now() + 1 }));
+  const at = Date.now() + 1;
+  await act(() => useForYouStore.setState({ lastProcessingRunFinishedAt: at }));
+  // A session that starts in the same millisecond would read this run as its own (stamp > start):
+  // wait until the clock passes it. Bounded in real time, since a strict fake clock never moves.
+  const spinFrom = realNow();
+  while (Date.now() <= at && realNow() - spinFrom < 5) {
+    // spin
+  }
 }
 
 /** A strict fake clock: time moves only when the test says so (`jest.setSystemTime`), never in

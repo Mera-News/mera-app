@@ -337,10 +337,8 @@
   },
   "onboarding": {
     "stepOf": "{{total}}단계 중 {{current}}단계",
-    "close": "닫기",
     "notificationsOn": "알림이 켜져 있습니다",
     "turnOn": "알림 켜기",
-    "sourcesLoadError": "소스를 불러오지 못했어요.",
     "sourcesFind": "매체 찾기",
     "homeChip": "{{country}}에 살아요",
     "homeChipThe": "{{country}} 지역에 살아요",
@@ -422,11 +420,8 @@
         "line": "회원님이 아직 찾고 있지 않은 중요한 뉴스를 찾으려면, 회원님에 대한 사실을 몇 가지 추가해 볼게요.",
         "continue": "계속"
       },
-      "options": {
-        "asWritten": "{{text}} (제가 쓴 그대로)"
-      },
       "recap": {
-        "line": "멋져요! 회원님은 {{stories}}를 팔로우하고 {{facts}}를 추가하셨어요. 앱에 들어가면 더 추가할 수 있어요. 이제 메라와 함께 회원님만의 경험을 더 다듬어 볼까요?",
+        "line": "멋져요! 회원님은 {{stories}}를 팔로우하고 {{facts}}를 추가하셨어요. 사실을 더 추가하거나 스토리를 더 팔로우하려면 앱 어디에서나 메라 버튼을 탭하세요. 이제 메라와 함께 회원님만의 경험을 더 다듬어 볼까요?",
         "stories_one": "{{count}} story",
         "stories_other": "{{count}}개 스토리",
         "facts_other": "{{count}}개 사실",
@@ -694,7 +689,7 @@
     "faq": "자주 묻는 질문",
     "reportBug": "버그 신고",
     "deleteAccountConfirmGrace": "계정은 30일의 유예 기간이 지난 뒤 영구적으로 삭제되도록 예약됩니다. 이 휴대폰으로는 다시 로그인할 수 없습니다. 이 작업은 되돌릴 수 없습니다.",
-    "deleteAccountWarningGrace": "⚠️ 30일 후에는 계정 데이터가 영구적으로 삭제됩니다. 결제 기록은 장부 관리를 위해 7년간 보관됩니다. 이 작업은 되돌릴 수 없습니다.",
+    "deleteAccountWarningGrace": "⚠️ 30일 후에는 계정 데이터가 영구적으로 삭제됩니다. 결제 기록은 장부 관리를 위해 마지막 변경 후 8년간 보관됩니다. 이 작업은 되돌릴 수 없습니다.",
     "finalConfirmationBodyGrace": "계정이 30일 후 영구 삭제되도록 예약됩니다.",
     "accountDeletionScheduledTitle": "삭제 예약됨",
     "accountDeletionScheduledDescription": "계정은 30일 후 영구적으로 삭제됩니다.",
@@ -1602,9 +1597,6 @@
       "deleteTopicTitle": "토픽을 삭제할까요?",
       "deleteTopicBody": "메라는 이 사실에 대해 이 토픽을 더 이상 사용하지 않으며 다시 추천하지도 않습니다. 덜 보기에서 다시 가져올 수 있어요."
     }
-  },
-  "publicationPrefs": {
-    "scopeKindCountry": "국가"
   },
   "optimisationPlan": {
     "notificationTitle": "오늘의 피드 조정이 준비되었습니다",
