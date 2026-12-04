@@ -405,10 +405,7 @@ export interface PublicationReadingCriteriaAnswer {
   criteria: PublicationReadingCriteria | null;
 }
 
-// shortcut: the call form keeps this out of check:schema, because the installed client neither lists
-// PublicationReadingCriteria nor can mark a host news operation as private (readingCriteria is in schema.gql,
-// not news-schema.gql); switch to the tag form once the client pin carries both.
-const PUBLICATION_READING_CRITERIA = gql(`
+const PUBLICATION_READING_CRITERIA = gql`
   query PublicationReadingCriteria(
     $newsPublisherId: ID
     $name: String
@@ -431,7 +428,7 @@ const PUBLICATION_READING_CRITERIA = gql(`
       }
     }
   }
-`);
+`;
 
 /** Session latch: this server or pod does not answer the document. */
 let criteriaLatched = false;
