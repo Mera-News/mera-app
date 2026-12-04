@@ -1,11 +1,11 @@
 // The app's motion, one name per row of the FinalMotion board, so a design
 // review checks a screen against a name rather than a number someone typed.
 //
-// Rules from the board: arrive ease-out, leave ease-in and about 30% faster,
-// move across ease-in-out, springs only where a finger lets go. Reduce Motion
-// turns movement into fades. Lite = no motion at all: gate through
-// useMotionAllowed (lib/motion-gate.ts). Animate transform and opacity on the
-// UI thread, never layout.
+// Owner rule (snappy): use the library's own animation first (react-native-screens
+// transitions, Reanimated's built-in presets such as FadeIn / LinearTransition,
+// RN LayoutAnimation). Hand-written motion only where the flow needs it (a sheet's
+// rise, a modal's scale, a finger letting go), in as little code as possible;
+// decoration gets none. Enter and exit fades are components/ui/appear.
 
 import { I18nManager } from 'react-native';
 import { Easing, withSequence, withTiming } from 'react-native-reanimated';
@@ -21,8 +21,6 @@ export const EASE = {
 } as const;
 
 export const SPRING = {
-    /** Like and Not for me: the one small bounce. */
-    like: { damping: 14, stiffness: 260 },
     /** Switches and modals: a whisper of overshoot. */
     settle: { damping: 18, stiffness: 250 },
     /** A drag released (the Mera button landing in a corner). */
@@ -31,28 +29,14 @@ export const SPRING = {
 
 /** Durations in ms, keyed by the FinalMotion row they implement. */
 export const MOTION = {
-    press: { scale: 0.97, opacity: 0.88, in: 100, out: 150 },
-    pill: { duration: 240 },
-    articleOpen: { open: 380, back: 300, reduce: 200 },
-    sheet: { open: 320, close: 220, reduce: 150 },
-    smallModal: { fromScale: 0.96, toScale: 0.98, in: 220, out: 160 },
+    sheet: { open: 200, close: 150, reduce: 100 },
+    smallModal: { fromScale: 0.96, toScale: 0.98, in: 150, out: 110 },
     status: { open: 260, close: 180 },
-    cardsLand: { duration: 220, stagger: 60, max: 4, rise: 10 },
-    relatedStagger: { duration: 220, stagger: 120, rise: 8 },
-    supportSubList: { duration: 250 },
-    themeCrossfade: { duration: 300 },
+    supportSubList: { duration: 150 },
     pinShake: { offsets: [8, -8, 7, -7, 5, -5, 3, -3, 0], duration: 300 },
-    checkbox: { fill: 120, tick: 180 },
     launchLogo: { duration: 300 },
-    savedToCounter: { duration: 300 },
     shimmer: { loop: 1600, delay: 200, contentFade: 150 },
-    chat: { open: 320, close: 200, reduce: 200 },
-    /** Chat answer words fading in. */
-    wordFade: { duration: 120 },
-    /** The card note's reason resolving word by word (FinalRead #3); its chip
-     *  pops in on SPRING.like. */
-    noteReveal: { word: 250, stagger: 40 },
-    stage: { duration: 600 },
+    chat: { open: 200, close: 150, reduce: 120 },
 } as const;
 
 /** The wrong-PIN / wrong-code shake (FinalMotion): left and right, decaying,

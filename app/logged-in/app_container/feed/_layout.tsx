@@ -6,22 +6,18 @@ import { Stack } from 'expo-router';
 import { View } from 'react-native';
 
 import { useReportTabBarClearance } from '@/lib/navigation/tab-bar';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { useRestoreInProgress } from '@/lib/navigation/use-restore-state';
 import { useColors } from '@/lib/theme/tokens';
 
 export default function FeedStackLayout() {
   const colors = useColors();
-  // Lite and Reduce Motion: a push fades in place; the edge swipe still pops (lib/motion-gate.ts).
-  // A restore rebuilds the stacks with no animation.
-  // Both hooks run on every render: `a() && b()` skips b when a is false (a
-  // hook-order change the moment Lite flips).
-  const motionAllowed = useMotionAllowed();
+  // Pushes use the platform's own transition (owner: library animations). A restore rebuilds the
+  // stacks with no animation.
   const restoring = useRestoreInProgress();
   const { ref, onLayout } = useReportTabBarClearance();
   return (
     <View ref={ref} onLayout={onLayout} style={{ flex: 1 }}>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.base }, animationDuration: 200, ...(restoring ? { animation: 'none' } : motionAllowed ? null : { animation: 'fade' }) }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.base }, ...(restoring ? { animation: 'none' } : null) }}>
         <Stack.Screen name="index" />
         <Stack.Screen
           name="interest"
@@ -30,9 +26,11 @@ export default function FeedStackLayout() {
           options={({ route }) => ({
             animation: restoring
               ? 'none'
-              : !motionAllowed || (route.params as { via?: string } | undefined)?.via === 'next'
+              : (route.params as { via?: string } | undefined)?.via === 'next'
                 ? 'fade'
-                : 'slide_from_right',
+                : 'default',
+            // iOS's native fade is 500 ms untimed (owner: snappy). iOS only; Android's is 150 ms.
+            animationDuration: 150,
           })}
         />
       </Stack>

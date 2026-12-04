@@ -6,7 +6,6 @@ import { router, useNavigationContainerRef, usePathname } from 'expo-router';
 import { useEffect } from 'react';
 import { Directory, Paths } from 'expo-file-system';
 import { useThemeMode } from '@/lib/theme/tokens';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { useUserStore } from '@/lib/stores/user-store';
 import { applyLanguage } from '@/lib/i18n';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
@@ -39,9 +38,6 @@ import { startClient } from '@/lib/scheduler/start-client';
 
 export function useAppRoot() {
   const navigationRef = useNavigationContainerRef();
-  // Lite and Reduce Motion: a stack push fades in place, it never slides (owner rule).
-  const motion = useMotionAllowed();
-
   // Install-boundary safety net (S12): app/index.tsx awaits this before its
   // identity reads on the normal path, but a deep link can mount a different
   // first screen and would otherwise leave the auth-read quarantine latched
@@ -242,5 +238,5 @@ export function useAppRoot() {
     void handleInitialNotification();
   }, [isNavigationReady]);
 
-  return { motion, themeMode, navigationTheme };
+  return { themeMode, navigationTheme };
 }

@@ -1,7 +1,6 @@
 import { Stack } from 'expo-router';
 import { View } from 'react-native';
 import { useColors } from '@/lib/theme/tokens';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { useRestoreInProgress } from '@/lib/navigation/use-restore-state';
 
 import FeedbackWidgetModal from '@/components/custom/FeedbackWidgetModal';
@@ -15,14 +14,10 @@ import IdentitySwitchWatcher from '@/components/custom/auth/IdentitySwitchWatche
 
 export default function LoggedInLayout() {
   const colors = useColors();
-  // Lite and Reduce Motion: a push fades in place, it never slides (owner rule).
-  // A restore rebuilds the stack with no animation at all.
-  // A restore rebuilds the stacks with no animation.
-  // Both hooks run on every render: `a() && b()` skips b when a is false (a
-  // hook-order change the moment Lite flips).
-  const motionAllowed = useMotionAllowed();
+  // Pushes use the platform's own transition (owner: library animations). A restore rebuilds the
+  // stack with no animation at all.
   const restoring = useRestoreInProgress();
-  const push = restoring ? 'none' : motionAllowed ? 'slide_from_right' : 'fade';
+  const push = restoring ? 'none' : 'default';
   const fade = restoring ? 'none' : 'fade';
 
   return (
@@ -32,8 +27,8 @@ export default function LoggedInLayout() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.base },
           animation: push,
-          // iOS's native fade (the Lite and Reduce Motion push) is 500 ms untimed; quiet fades are 150 to 250. iOS only; the slide ignores it.
-          animationDuration: 200,
+          // iOS's native fade is 500 ms untimed (owner: snappy). iOS only; the push ignores it.
+          animationDuration: 150,
         }}
       >
         <Stack.Screen
