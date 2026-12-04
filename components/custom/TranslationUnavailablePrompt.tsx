@@ -6,10 +6,12 @@ import { useTranslation } from 'react-i18next';
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { useToast } from '@/components/ui/toast';
 import { probeLanguage } from '@/lib/hooks/use-language-switch';
+import { getModels, mlkitCodeOf, requiredModels, useLanguageModels } from '@/lib/translation/language-models';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import {
     getNativeLanguageName,
     isTranslationVerified,
+    mlkitFeed,
     noteLaunchVerifyFailed,
     TRANSLATION_STARTUP_VERIFY_TIMEOUT_MS,
     useTranslationBlocked,
@@ -64,6 +66,9 @@ const TranslationUnavailablePrompt: React.FC = () => {
     const startupProbedRef = useRef<string | null>(null);
 
     const permanent = blocked?.permanent ?? false;
+    // A launch download that failed ends the probe as dropped; its models landing later (a retry, the app
+    // coming back to the front) is what lets the verify run again.
+    const modelsOnPhone = useLanguageModels((s) => appLanguage === 'en' || requiredModels(appLanguage).every((c) => s.states[c] === 'onPhone'));
 
     // RE-VERIFY THE SAVED LANGUAGE ONCE PER LAUNCH.
     //
@@ -94,15 +99,22 @@ const TranslationUnavailablePrompt: React.FC = () => {
             // A non-permanent failure: a language this device has translated
             // into before stays blocked and is quietly re-verified on a
             // backoff; one it never has stays gated. The probe never re-runs.
-            void probeLanguage(appLanguage, TRANSLATION_STARTUP_VERIFY_TIMEOUT_MS)
+            // ML Kit: the model download is not part of the timed verify (about 60 MB would outrun
+            // its 20s). A download that fails is dropped, never a failed verify: nothing was tried.
+            const modelsReady = mlkitFeed(appLanguage)
+                ? getModels([mlkitCodeOf(appLanguage) as string]).catch(() => false)
+                : Promise.resolve(true);
+            void modelsReady
+                .then((ready) => (ready ? probeLanguage(appLanguage, TRANSLATION_STARTUP_VERIFY_TIMEOUT_MS) : 'dropped' as const))
                 .then((outcome) => {
+                    if (outcome === 'dropped' && startupProbedRef.current === appLanguage) startupProbedRef.current = null;
                     if (outcome === 'failed' || outcome === 'timeout' || outcome === 'cancelled') return noteLaunchVerifyFailed(appLanguage);
                     return undefined;
                 })
                 .catch(() => {});
         });
         return cancel;
-    }, [appLanguage, blocked]);
+    }, [appLanguage, blocked, modelsOnPhone]);
 
     useEffect(() => {
         const openId = shownToastIdRef.current;

@@ -65,7 +65,12 @@
       "privacy": "隐私政策",
       "terms": "服务条款",
       "faq": "常见问题",
-      "deviceId": "这部手机的 ID 仅用于保障你的帐号安全。"
+      "deviceId": "这部手机的 ID 仅用于保障你的帐号安全。",
+      "pageLanguages": {
+        "title": "梅拉会在这部手机上翻译每个网站。",
+        "body": "你第一次打开某种新语言的页面时，该语言会下载一次。",
+        "bodyApple": "你第一次打开某种新语言的页面时，手机会询问是否下载一次。"
+      }
     }
   },
   "account": {
@@ -312,17 +317,13 @@
     "sourceCountryGlobal": "全球",
     "sourceCountryA11y": "来源国家：{{country}}。点按显示国家，再点按国家名称查看该国的媒体。",
     "readOn": "在{{publication}}阅读",
-    "readOnGoogleTranslate": "在谷歌翻译中阅读",
     "linkUnavailable": "此链接无法安全打开，所以在这里不可用。",
     "relatedFromSubscriptions": "来自你的订阅",
     "relatedLoadFailed": "无法加载相关文章。",
-    "translateBlockedNote": "有些网站会屏蔽 Google 翻译。如果页面无法加载，请在原网站打开。",
-    "translateBlockedOn": "有些网站会屏蔽谷歌翻译。如果页面无法加载，请在{{publication}}上打开。",
     "youCameFromHere": "你是从这里进入的",
-    "howToTranslate": "如何翻译",
-    "aboutGoogleTranslate": "关于 Google 翻译",
-    "googleTranslateBody": "Google 翻译会以{{language}}显示这篇文章。页面通过 Google 打开，因此 Google 能看到你在读哪篇文章。",
-    "readOnGoogleTranslateA11y": "在谷歌翻译中阅读，在梅拉外打开"
+    "readOnGoogleTranslate": "在谷歌翻译中阅读",
+    "readOnGoogleTranslateA11y": "在谷歌翻译中阅读，在梅拉外打开",
+    "translationWarning": "此网站的部分内容可能不会被翻译。"
   },
   "sources": {
     "publishers": "出版商",
@@ -3311,5 +3312,87 @@
     "seenHint": "开启：主列表只保留您还没看过的报道。关闭：您看过的报道会留在主列表中，排在新报道之后。您阅读时，任何内容都不会移动。",
     "highTitle": "让未看过的高优先级报道保持在顶部",
     "highHint": "开启：您还没看过的高优先级报道会一直留在顶部，无论发布多久。关闭：12 小时后它会下移，24 小时后再次下移。"
+  },
+  "browser": {
+    "close": "关闭",
+    "back": "返回",
+    "more": "更多选项",
+    "secure": "安全连接",
+    "state": {
+      "translating": "正在翻译为{{language}}",
+      "cookiesRejected": "此网站已拒绝 Cookie",
+      "cookiesAccepted": "此网站已接受 Cookie",
+      "packMissing": "此页面是{{source}}。在这部手机上获取{{target}}即可翻译。",
+      "get": "获取",
+      "needsIos18": "翻译网页需要 iOS 18。",
+      "cannotTranslate": "这部手机无法翻译此页面。",
+      "popupBlocked": "已拦截一个弹窗",
+      "googleHandoff": "Google 登录会在浏览器中打开。你可能需要在这里重新登录。",
+      "loadError": "此页面没有加载成功。",
+      "retry": "重试"
+    },
+    "resume": {
+      "prompt": "订阅完成了吗？",
+      "reload": "重新加载"
+    },
+    "menu": {
+      "reload": "重新加载",
+      "openInBrowser": "在浏览器中打开",
+      "share": "分享",
+      "cookiesHere": "此处的 Cookie 提示",
+      "deleteSiteData": "删除此网站的数据",
+      "siteDataDeleted": "网站数据已删除",
+      "keptSubscribed": "因为你订阅了{{publication}}，所以保留",
+      "keptPreferred": "因为你偏好{{publication}}，所以保留",
+      "cleared": "关闭此页面时清除",
+      "shared": "这部手机无法区分网站，因此网站数据是共用的",
+      "deleteSiteTitle": "删除此网站的数据？",
+      "deleteSiteBody": "你将从{{site}}退出登录。"
+    },
+    "cookies": {
+      "title": "Cookie 提示",
+      "useDefault": "使用我的默认设置",
+      "off": "由我自己决定",
+      "reject": "拒绝可选 Cookie",
+      "accept": "接受所有 Cookie"
+    },
+    "settings": {
+      "title": "浏览器",
+      "rowSubtitle": "Cookie 提示和网站数据",
+      "keepNote": "梅拉新闻只会为你订阅或偏好的网站保留登录状态。其他网站会在你关闭页面时清除。",
+      "deleteAll": "删除所有网站数据",
+      "deleteAllConfirm": "删除所有网站数据？你将退出所有网站的登录。",
+      "deleteAllDone": "已删除所有网站数据",
+      "delete": "删除",
+      "cancel": "取消"
+    },
+    "lang": {
+      "title": "以以下语言显示此页面",
+      "original": "原文",
+      "notOnPhone": "这部手机还没有",
+      "getting": "正在为这部手机获取{{language}}",
+      "chipLabel": "页面语言：{{language}}。更改语言",
+      "getFailed": "{{language}}未能下载。请重试。"
+    },
+    "languages": {
+      "row": "页面语言",
+      "statement": "以这些语言显示的页面会在这部手机上翻译。",
+      "onPhone": "已在这部手机上",
+      "getting": "正在获取…",
+      "get": "获取",
+      "downloadAll": "下载全部语言 · {{size}}",
+      "delete": "删除{{language}}",
+      "getA11y": "获取{{language}}"
+    },
+    "bar": {
+      "translating": "正在翻译"
+    }
+  },
+  "languageDownloads": {
+    "getting": "正在获取{{language}}",
+    "gettingAll": "正在获取语言 · {{done}}/{{total}}",
+    "ready": "{{language}}已就绪",
+    "allReady": "所有语言已就绪",
+    "failed": "{{language}}未能下载"
   }
 }

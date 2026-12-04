@@ -1,0 +1,167 @@
+import BrowserLanguagePanel from '@/components/custom/browser/BrowserLanguagePanel';
+import BrowserMenu from '@/components/custom/browser/BrowserMenu';
+import { BrowserPanel } from '@/components/custom/browser/BrowserPanel';
+import LanguageChip from '@/components/custom/browser/LanguageChip';
+import TranslatingSweep from '@/components/custom/browser/TranslatingSweep';
+import { useBrowserScreen, type BrowserParams } from '@/components/custom/browser/useBrowserScreen';
+import ToastDeck from '@/components/custom/toast/ToastDeck';
+import { Appear } from '@/components/ui/appear';
+import { Text } from '@/components/ui/text';
+import { useColors } from '@/lib/theme/tokens';
+import { MaterialIcons } from '@expo/vector-icons';
+import { BrowserView } from 'mera-news-browser';
+import { useNavigation } from 'expo-router';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { I18nManager, Pressable, View } from 'react-native';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+const FRAME = 44;
+/** A swipe from the leading edge this far goes back, as on the app's other screens. */
+const EDGE_WIDTH = 24;
+const SWIPE_BACK_PX = 60;
+
+const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean }> = ({
+  testID, label, icon, onPress, disabled,
+}) => {
+  const colors = useColors();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={{ width: FRAME, height: FRAME, alignItems: 'center', justifyContent: 'center' }}
+    >
+      <MaterialIcons name={icon} size={24} color={disabled ? colors.ink3 : colors.ink} />
+    </Pressable>
+  );
+};
+
+/** Top bar (which says when the page is translating), one status line while there is something else to say, then the page. */
+const BrowserScreen: React.FC<BrowserParams> = (params) => {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const b = useBrowserScreen(params);
+  const rtl = I18nManager.isRTL;
+  // Starts only from the leading edge and only once it has moved sideways, so taps on the page are untouched.
+  const edgeSwipe = useMemo(
+    () =>
+      Gesture.Pan()
+        .runOnJS(true)
+        .withTestId('browser-edge-swipe')
+        .hitSlop(rtl ? { right: 0, width: EDGE_WIDTH } : { left: 0, width: EDGE_WIDTH })
+        .activeOffsetX(rtl ? -20 : 20)
+        .failOffsetY([-20, 20])
+        .onEnd((e) => {
+          if (e.translationX * (rtl ? -1 : 1) > SWIPE_BACK_PX) b.back();
+        }),
+    [rtl, b.back],
+  );
+  // The bar grows with Dynamic Type; panels hang from its measured bottom.
+  const [barBottom, setBarBottom] = useState(insets.top + FRAME);
+  // iOS pins a full-window overlay to the key window when it mounts before the modal is up, which leaves it under the modal for good: mount the deck once the open transition ends.
+  // The stack's transitionEnd is not in the core event map.
+  const navigation = useNavigation() as unknown as { addListener: (event: 'transitionEnd', cb: (e: { data: { closing: boolean } }) => void) => () => void };
+  const [presented, setPresented] = useState(false);
+  useEffect(() => navigation.addListener('transitionEnd', (e) => { if (!e.data.closing) setPresented(true); }), [navigation]);
+
+  return (
+    // Its own gesture root: the edge swipe lives in a full-screen modal, outside the app root's native view tree on iOS.
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
+      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }} onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
+        {/* While a page translates the bar itself says so (owner): the sweep behind, the word in place of the host. */}
+        {b.translating ? <TranslatingSweep /> : null}
+        <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={b.back} />
+        <View
+          style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}
+          accessible
+          accessibilityLabel={b.translating ? t('browser.state.translating', { language: b.translating }) : b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}
+        >
+          {b.translating ? (
+            <Text testID="browser-translating" numberOfLines={1} style={{ flexShrink: 1, color: colors.ink, fontSize: 15, lineHeight: 22 }}>
+              {t('browser.bar.translating')}
+            </Text>
+          ) : (
+            <>
+              {b.secure ? <MaterialIcons name="lock" size={14} color={colors.ink3} /> : null}
+              <Text testID="browser-host" numberOfLines={1} style={{ flexShrink: 1, color: colors.ink2, fontSize: 15, lineHeight: 22 }}>
+                {b.host}
+              </Text>
+            </>
+          )}
+        </View>
+        {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
+        <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
+      </View>
+      <Appear show={b.statusVisible} rise={0}>
+        {b.status ? (
+          <View testID="browser-status" accessibilityLiveRegion="polite" style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, minHeight: 36 }}>
+            <Text style={{ flex: 1, color: colors.ink2, fontSize: 14, lineHeight: 20 }}>{b.status.text}</Text>
+            {b.status.action ? (
+              <Pressable
+                testID="browser-status-action"
+                accessibilityRole="button"
+                onPress={() => b.onStatusAction()}
+                style={{ minHeight: FRAME, justifyContent: 'center' }}
+              >
+                <Text style={{ color: colors.ink, fontSize: 14, lineHeight: 20, fontWeight: '600' }}>
+                  {b.status.label}
+                </Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+      </Appear>
+      <GestureDetector gesture={edgeSwipe}>
+        <View testID="browser-page" style={{ flex: 1 }} importantForAccessibility={b.panel ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={!!b.panel}>
+          {b.setup ? (
+            <BrowserView
+              key={b.viewKey}
+              ref={b.view}
+              initialUrl={b.startUrl}
+              container={b.setup.container}
+              consent={b.setup.consent}
+              translation={b.translation}
+              handoffHosts={['accounts.google.com']}
+              onNavigation={b.onNavigation}
+              onExternalUrl={b.onExternalUrl}
+              onPopupBlocked={b.onPopupBlocked}
+              onLoadError={b.onLoadError}
+              onConsent={b.onConsent}
+              onTranslationState={b.onTranslationState}
+            />
+          ) : null}
+        </View>
+      </GestureDetector>
+      <BrowserPanel open={b.panel === 'menu'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-menu">
+        <BrowserMenu
+          level={b.menuLevel}
+          onLevel={b.setMenuLevel}
+          closeThen={b.closeThen}
+          host={b.host}
+          onReload={b.reload}
+          onOpenExternal={b.openExternal}
+          onShare={b.share}
+          onDeleteSiteData={b.deleteSiteData}
+          cookieOverride={b.cookieOverride}
+          onCookieMode={b.setSiteCookieMode}
+          storageLine={b.storageLine}
+        />
+      </BrowserPanel>
+      {b.chip ? (
+        <BrowserPanel open={b.panel === 'lang'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-lang-panel">
+          <BrowserLanguagePanel pageName={b.chip.pageName} current={b.chip.current} options={b.options} onPick={b.onPick} />
+        </BrowserPanel>
+      ) : null}
+      {/* The root deck steps aside over the browser; this one attaches with the modal, so it paints above it. */}
+      {presented ? <ToastDeck host="browser" /> : null}
+    </GestureHandlerRootView>
+  );
+};
+
+export default BrowserScreen;

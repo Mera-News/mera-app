@@ -32,6 +32,17 @@ export default function AppLayout() {
     const colors = useColors();
     // The one writer of the publication-star set every card reads.
     useStarredPublicationsSync();
+    // Once per launch (the call is idempotent), before any browser opens; the native module may be absent.
+    useEffect(() => {
+        const state = require('@/lib/browser/browser-state') as typeof import('@/lib/browser/browser-state');
+        // After the sweep, which spares the site of a fresh resume record, so a payment handoff's sign-in survives it.
+        void state.sweepOnBoot().then(() => state.resumeOnBoot()).catch(() => {});
+        // A Download all that did not finish carries on; a no-op when the flag is unset or ML Kit is absent.
+        const models = require('@/lib/translation/language-models') as typeof import('@/lib/translation/language-models');
+        models.resumeBulkOnLaunch();
+        // The app language's models, so the feed translates without waiting on a download inside a timed call.
+        models.getRequiredModelsOnLaunch((require('@/lib/stores/app-language-store') as typeof import('@/lib/stores/app-language-store')).useAppLanguageStore.getState().appLanguage);
+    }, []);
     const chatShown = useFloatingChatShown();
     const dot = {
         feed: useTabDot('feed'),

@@ -2,7 +2,6 @@ import * as WebBrowser from 'expo-web-browser';
 import { Platform } from 'react-native';
 
 import { REFERRER_SOURCE } from './config/branding';
-import { isSecureUrl } from '@/lib/algorithms/secure-url';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 
 // The website's supported locale codes (mirrors mera-promo-website
@@ -120,21 +119,10 @@ export async function openInAppBrowser(url: string): Promise<WebBrowser.WebBrows
  * Opens an external publisher article URL in the in-app browser with Mera's
  * UTM referrer params appended. Use this for article links; use
  * {@link openInAppBrowser} directly for first-party URLs (privacy, terms, etc.).
+ * Callers with a publication or a language use `openPublisherSite` directly.
  */
-export async function openArticleInAppBrowser(
-    url: string
-): Promise<WebBrowser.WebBrowserResult> {
-    // Defence in depth. The server already excludes insecure articles from
-    // every serving path and both detail screens refuse to render a CTA for
-    // one, so reaching this throw means a stale local row slipped past both —
-    // fail loudly rather than open a plaintext connection.
-    //
-    // The check lives HERE and not in `openInAppBrowser`: that one is also fed
-    // the server-supplied app-store URL by the native update gate, which is
-    // legitimately `itms-apps://`/`market://`, and blocking it would silently
-    // break force-update.
-    if (!isSecureUrl(url)) {
-        throw new Error('Refusing to open a non-https article URL');
-    }
-    return openInAppBrowser(appendReferrer(url));
+export async function openArticleInAppBrowser(url: string): Promise<void> {
+    // Required at call time: open-site imports this file.
+    const { openPublisherSite } = require('@/lib/browser/open-site') as typeof import('@/lib/browser/open-site');
+    return openPublisherSite({ url });
 }

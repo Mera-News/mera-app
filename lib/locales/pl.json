@@ -65,7 +65,12 @@
       "privacy": "Polityka Prywatności",
       "terms": "Warunki Korzystania",
       "faq": "FAQ",
-      "deviceId": "ID tego telefonu służy do zabezpieczenia Twojego konta."
+      "deviceId": "ID tego telefonu służy do zabezpieczenia Twojego konta.",
+      "pageLanguages": {
+        "title": "Mera News tłumaczy każdą stronę na Twoim telefonie.",
+        "body": "Gdy pierwszy raz otworzysz stronę w nowym języku, ten język pobierze się jeden raz.",
+        "bodyApple": "Gdy pierwszy raz otworzysz stronę w nowym języku, telefon zapyta, czy pobrać ten język. Wystarczy raz."
+      }
     }
   },
   "account": {
@@ -379,17 +384,13 @@
     "sourceCountryGlobal": "Cały świat",
     "sourceCountryA11y": "Kraj źródła: {{country}}. Stuknij, aby pokazać kraj, a potem stuknij jego nazwę, aby zobaczyć jego media.",
     "readOn": "Czytaj w {{publication}}",
-    "readOnGoogleTranslate": "Czytaj w Google Translate",
     "linkUnavailable": "Tego linku nie można otworzyć bezpiecznie, dlatego nie jest tu dostępny.",
     "relatedFromSubscriptions": "Z Twoich subskrypcji",
     "relatedLoadFailed": "Nie udało się wczytać powiązanych artykułów.",
-    "translateBlockedNote": "Niektóre strony blokują Tłumacza Google. Jeśli strona się nie wczyta, otwórz ją w serwisie.",
-    "translateBlockedOn": "Niektóre strony blokują Google Translate. Jeśli strona się nie wczytuje, otwórz ją w {{publication}}.",
     "youCameFromHere": "Przyszedłeś stąd",
-    "howToTranslate": "Jak przetłumaczyć",
-    "aboutGoogleTranslate": "O Tłumaczu Google",
-    "googleTranslateBody": "Tłumacz Google pokazuje ten artykuł w języku: {{language}}. Strona otwiera się przez Google, więc Google widzi, który artykuł czytasz.",
-    "readOnGoogleTranslateA11y": "Czytaj w Google Translate, otwiera się poza Mera"
+    "readOnGoogleTranslate": "Czytaj w Google Translate",
+    "readOnGoogleTranslateA11y": "Czytaj w Google Translate, otwiera się poza Mera",
+    "translationWarning": "Części tej witryny mogą pozostać nieprzetłumaczone."
   },
   "sources": {
     "publishers": "Wydawcy",
@@ -3489,5 +3490,87 @@
     "seenHint": "Włączone: na głównej liście są tylko historie, których nie widziałeś. Wyłączone: historie, które widziałeś, zostają na głównej liście, za nowymi. Podczas czytania nic się nie przesuwa.",
     "highTitle": "Trzymaj na górze niewidziane historie Wysokie",
     "highHint": "Włączone: historia Wysoka, której nie widziałeś, zostaje na górze w każdym wieku. Wyłączone: po 12 godzinach przesuwa się w dół, a po 24 godzinach jeszcze niżej."
+  },
+  "browser": {
+    "close": "Zamknij",
+    "back": "Wstecz",
+    "more": "Więcej opcji",
+    "secure": "Bezpieczne połączenie",
+    "state": {
+      "translating": "Tłumaczenie na {{language}}",
+      "cookiesRejected": "Pliki cookie odrzucone na tej stronie",
+      "cookiesAccepted": "Pliki cookie zaakceptowane na tej stronie",
+      "packMissing": "Ta strona jest w języku {{source}}. Pobierz {{target}} na ten telefon, aby ją przetłumaczyć.",
+      "get": "Pobierz",
+      "needsIos18": "Tłumaczenie stron wymaga iOS 18.",
+      "cannotTranslate": "Tej strony nie da się przetłumaczyć na tym telefonie.",
+      "popupBlocked": "Zablokowano wyskakujące okno",
+      "googleHandoff": "Logowanie przez Google otworzy się w przeglądarce. Może być konieczne ponowne zalogowanie tutaj.",
+      "loadError": "Nie udało się wczytać tej strony.",
+      "retry": "Spróbuj ponownie"
+    },
+    "resume": {
+      "prompt": "Skończyłeś subskrybować?",
+      "reload": "Odśwież"
+    },
+    "menu": {
+      "reload": "Odśwież",
+      "openInBrowser": "Otwórz w przeglądarce",
+      "share": "Udostępnij",
+      "cookiesHere": "Banery z plikami cookie tutaj",
+      "deleteSiteData": "Usuń dane tej strony",
+      "siteDataDeleted": "Dane strony usunięte",
+      "keptSubscribed": "Zachowano, bo subskrybujesz {{publication}}",
+      "keptPreferred": "Zachowano, bo wolisz {{publication}}",
+      "cleared": "Wyczyszczono po zamknięciu tej strony",
+      "shared": "Ten telefon nie potrafi rozdzielić stron, więc dane stron są wspólne",
+      "deleteSiteTitle": "Usunąć dane tej strony?",
+      "deleteSiteBody": "Wylogujesz się z {{site}}."
+    },
+    "cookies": {
+      "title": "Banery z plikami cookie",
+      "useDefault": "Użyj mojego domyślnego",
+      "off": "Zostaw mi wybór",
+      "reject": "Odrzuć opcjonalne pliki cookie",
+      "accept": "Zaakceptuj wszystkie pliki cookie"
+    },
+    "settings": {
+      "title": "Przeglądarka",
+      "rowSubtitle": "Banery z plikami cookie i dane stron",
+      "keepNote": "Mera News zachowuje logowania tylko dla stron, które subskrybujesz lub wolisz. Reszta jest czyszczona po zamknięciu strony.",
+      "deleteAll": "Usuń wszystkie dane stron",
+      "deleteAllConfirm": "Usunąć wszystkie dane stron? Wylogujesz się ze wszystkich stron.",
+      "deleteAllDone": "Wszystkie dane stron usunięte",
+      "delete": "Usuń",
+      "cancel": "Anuluj"
+    },
+    "lang": {
+      "title": "Pokaż stronę w języku",
+      "original": "Oryginał",
+      "notOnPhone": "Nie ma jeszcze na tym telefonie",
+      "getting": "Pobieranie {{language}} na ten telefon",
+      "chipLabel": "Język strony: {{language}}. Zmień język",
+      "getFailed": "Nie udało się pobrać {{language}}. Spróbuj ponownie."
+    },
+    "languages": {
+      "row": "Języki stron",
+      "statement": "Strony w tych językach tłumaczą się na tym telefonie.",
+      "onPhone": "Na tym telefonie",
+      "getting": "Pobieranie…",
+      "get": "Pobierz",
+      "downloadAll": "Pobierz wszystkie języki · {{size}}",
+      "delete": "Usuń {{language}}",
+      "getA11y": "Pobierz {{language}}"
+    },
+    "bar": {
+      "translating": "Trwa tłumaczenie"
+    }
+  },
+  "languageDownloads": {
+    "getting": "Pobieranie {{language}}",
+    "gettingAll": "Pobieranie języków · {{done}}/{{total}}",
+    "ready": "{{language}} jest gotowy",
+    "allReady": "Wszystkie języki są gotowe",
+    "failed": "Nie udało się pobrać {{language}}"
   }
 }

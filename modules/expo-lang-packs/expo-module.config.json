@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["MeraLangPacksModule"]
+  },
+  "android": {
+    "modules": ["news.mera.langpacks.MeraLangPacksModule"]
+  }
+}

@@ -33,7 +33,8 @@ import { toastManager } from '@/lib/toast-manager';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
 import { resolveUiLocale } from '@/lib/translation-service';
-import { appendReferrer, openInAppBrowser } from '@/lib/web-browser-utils';
+import { openPublisherSite } from '@/lib/browser/open-site';
+import { appendReferrer } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -188,8 +189,8 @@ const FactCheckResult: React.FC<{
 
     const openLink = React.useCallback((uri: string) => {
         if (!isSecureUrl(uri)) return;
-        // Third-party pages, not our publishers: no UTM referrer.
-        openInAppBrowser(uri).catch((err) => {
+        // Third-party pages: no publication, so the site's data is cleared on close unless it is already kept.
+        openPublisherSite({ url: uri, noReferrer: true }).catch((err) => {
             logger.captureException(err, { tags: { component: 'FactCheckPanel', method: 'openLink' } });
         });
     }, []);

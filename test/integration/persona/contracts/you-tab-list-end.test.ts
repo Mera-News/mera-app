@@ -6,6 +6,7 @@ import path from 'path';
 const PAGES = [
   'components/custom/config-mera/DisplaySettingsScreen.tsx',
   'components/custom/config-mera/FeedAlgorithmScreen.tsx',
+  'components/custom/config-mera/PageLanguagesScreen.tsx',
   'components/custom/config-mera/NotificationSettingsScreen.tsx',
   'components/custom/config-mera/MeraProtocolSettingsScreen.tsx',
   'components/custom/config-mera/ManageDataScreen.tsx',

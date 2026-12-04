@@ -103,7 +103,7 @@ function scrubEventValues(
 // never leaves the device. Three carriers, each stripped by EXACT key or exact
 // route, never by a substring of a key name (`name` as a substring would take
 // `operationName` with it):
-//  - the `PublicationProfile` query's variables (the name, country and id);
+//  - the `PublicationProfile` and `PublicationReadingCriteria` queries' variables (the name, country and id);
 //  - the page route's query string (`/logged-in/publication?name=…&country=…`)
 //    wherever it appears in a breadcrumb message or data string;
 //  - the page's website link (`homepageUrl`, and the `url` of a crumb that
@@ -112,7 +112,8 @@ function scrubEventValues(
 // native crash is already clean) and again at SEND time (beforeSend).
 // ---------------------------------------------------------------------------
 
-const PUBLICATION_PROFILE_OPERATION = 'PublicationProfile';
+/** Operation-name prefixes whose variables name a publication. */
+const PUBLICATION_OPERATIONS = ['PublicationProfile', 'PublicationReadingCriteria'] as const;
 const PUBLICATION_ROUTE = /(\/?logged-in\/publication)(?:\?[^\s"'<>]*)/g;
 const PUBLICATION_ROUTE_MENTION = /logged-in\/publication(?![-\w])/;
 /** Keys dropped from a crumb that concerns the profile query or the page. */
@@ -168,11 +169,13 @@ export interface ScrubbableCrumb {
 export function scrubPublicationPageCrumb<T extends ScrubbableCrumb>(crumb: T): T {
   if (!crumb) return crumb;
   const data = crumb.data;
+  const op = data?.operationName;
+  const message = crumb.message;
   const concernsPage =
-    (typeof data?.operationName === 'string' && data.operationName.startsWith(PUBLICATION_PROFILE_OPERATION)) ||
-    (typeof crumb.message === 'string' &&
-      (crumb.message.includes(PUBLICATION_PROFILE_OPERATION) ||
-        PUBLICATION_ROUTE_MENTION.test(crumb.message))) ||
+    PUBLICATION_OPERATIONS.some(
+      (name) => (typeof op === 'string' && op.startsWith(name)) || (typeof message === 'string' && message.includes(name)),
+    ) ||
+    (typeof message === 'string' && PUBLICATION_ROUTE_MENTION.test(message)) ||
     mentionsPublicationPage(data);
   if (typeof crumb.message === 'string') crumb.message = stripPublicationRoute(crumb.message);
   if (!data) return crumb;

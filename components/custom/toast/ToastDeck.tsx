@@ -11,6 +11,7 @@ import { APPEAR } from '@/components/ui/appear/tokens';
 import { markExited, takeExited } from './exited-cards';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FullWindowOverlay } from 'react-native-screens';
+import { usePathname } from 'expo-router';
 import { useCurrentSurfaceStore } from '@/components/custom/nav/current-surface';
 
 /**
@@ -338,8 +339,13 @@ function DeckColumn({ entries }: { entries: ToastEntry[] }) {
  * this deck paints under it. Toasting from inside a Modal on Android needs a
  * host mounted inside that Modal; none exists yet.
  */
-export default function ToastDeck() {
+export default function ToastDeck({ host = 'root' }: { host?: 'root' | 'browser' }) {
     const entries = useToastQueue((state) => state.entries);
+    // The browser is a native full-screen modal and a root overlay attaches to the window once, so a card
+    // up while it opens would sit under it. The browser screen hosts its own deck, which attaches when
+    // the modal's view reaches the window; the root deck steps aside so there is one host at a time.
+    const overBrowser = usePathname().startsWith('/logged-in/browser');
+    const idle = host === 'root' && overBrowser;
     const [lingering, setLingering] = useState(false);
     // Stay mounted through the last card's exit fade, then detach.
     useEffect(() => {
@@ -351,7 +357,7 @@ export default function ToastDeck() {
         return () => clearTimeout(handle);
     }, [entries.length]);
 
-    if (entries.length === 0 && !lingering) return null;
+    if (idle || (entries.length === 0 && !lingering)) return null;
 
     const column = <DeckColumn entries={entries} />;
     if (Platform.OS !== 'ios') return column;

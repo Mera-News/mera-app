@@ -1,0 +1,142 @@
+{
+ "en": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News keeps sign-ins only for sites you subscribe to or prefer. Others are cleared when you close the page."
+   }
+  }
+ },
+ "ar": {
+  "browser": {
+   "settings": {
+    "keepNote": "يحتفظ ميرا نيوز بتسجيلات الدخول فقط للمواقع التي تشترك فيها أو تفضّلها. تُمسح البقية عند إغلاق الصفحة."
+   }
+  }
+ },
+ "de": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News behält Anmeldungen nur für Websites, die du abonniert hast oder bevorzugst. Bei allen anderen werden sie gelöscht, wenn du die Seite schließt."
+   }
+  }
+ },
+ "es": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News conserva los inicios de sesión solo de los sitios a los que estás suscrito o que prefieres. Los demás se borran al cerrar la página."
+   }
+  }
+ },
+ "fr": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News garde vos connexions uniquement pour les sites auxquels vous êtes abonné ou que vous préférez. Les autres sont effacés à la fermeture de la page."
+   }
+  }
+ },
+ "hi": {
+  "browser": {
+   "settings": {
+    "keepNote": "मेरा न्यूज़ सिर्फ़ उन्हीं साइटों के लिए साइन-इन रखता है जिनकी आप सदस्यता लेते हैं या जिन्हें आप पसंद करते हैं। बाकी को पेज बंद करने पर हटा दिया जाता है।"
+   }
+  }
+ },
+ "id": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News hanya menyimpan tanda masuk untuk situs yang Anda langgani atau pilih. Lainnya dihapus saat Anda menutup halaman."
+   }
+  }
+ },
+ "it": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News conserva gli accessi solo per i siti a cui sei abbonato o che preferisci. Gli altri vengono cancellati quando chiudi la pagina."
+   }
+  }
+ },
+ "ja": {
+  "browser": {
+   "settings": {
+    "keepNote": "メラニュースは、購読中または優先しているサイトのログイン情報だけを残します。それ以外のサイトは、ページを閉じると消去されます。"
+   }
+  }
+ },
+ "ko": {
+  "browser": {
+   "settings": {
+    "keepNote": "메라 뉴스는 구독하거나 선호하는 사이트의 로그인만 유지해요. 다른 사이트는 페이지를 닫으면 지워져요."
+   }
+  }
+ },
+ "nl": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News bewaart inloggegevens alleen voor sites waarop je geabonneerd bent of die je verkiest. Andere worden gewist als je de pagina sluit."
+   }
+  }
+ },
+ "pl": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News zachowuje logowania tylko dla stron, które subskrybujesz lub wolisz. Reszta jest czyszczona po zamknięciu strony."
+   }
+  }
+ },
+ "pt-BR": {
+  "browser": {
+   "settings": {
+    "keepNote": "O Mera News mantém os logins só para sites que você assina ou prefere. Os outros são apagados quando você fecha a página."
+   }
+  }
+ },
+ "ru": {
+  "browser": {
+   "settings": {
+    "keepNote": "Мера Ньюс сохраняет вход только для сайтов, на которые вы подписаны или которые вы выбрали. Остальные данные удаляются, когда вы закрываете страницу."
+   }
+  }
+ },
+ "th": {
+  "browser": {
+   "settings": {
+    "keepNote": "เมร่า นิวส์ เก็บการลงชื่อเข้าใช้ไว้เฉพาะเว็บไซต์ที่คุณสมัครสมาชิกหรือเลือกไว้เท่านั้น เว็บไซต์อื่นจะถูกล้างเมื่อคุณปิดหน้า"
+   }
+  }
+ },
+ "tr": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News, oturumlarını yalnızca abone olduğun veya tercih ettiğin sitelerde saklar. Diğerleri sayfayı kapattığında silinir."
+   }
+  }
+ },
+ "uk": {
+  "browser": {
+   "settings": {
+    "keepNote": "Мера Ньюз зберігає входи лише для сайтів, на які ви підписані або які віддаєте перевагу. Решта очищується, коли ви закриваєте сторінку."
+   }
+  }
+ },
+ "vi": {
+  "browser": {
+   "settings": {
+    "keepNote": "Mera News chỉ giữ đăng nhập cho các trang bạn đã đăng ký hoặc ưu tiên. Những trang khác sẽ bị xóa khi bạn đóng trang."
+   }
+  }
+ },
+ "zh-CN": {
+  "browser": {
+   "settings": {
+    "keepNote": "梅拉新闻只会为你订阅或偏好的网站保留登录状态。其他网站会在你关闭页面时清除。"
+   }
+  }
+ },
+ "zh-TW": {
+  "browser": {
+   "settings": {
+    "keepNote": "梅拉新聞只會為你訂閱或偏好的網站保留登入狀態。其他網站會在你關閉頁面時清除。"
+   }
+  }
+ }
+}

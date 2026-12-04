@@ -1,0 +1,111 @@
+import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
+import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
+import { ScrollView } from '@/components/ui/scroll-view';
+import { Pressable } from '@/components/ui/pressable';
+import { Text } from '@/components/ui/text';
+import { deleteAllSiteData } from '@/lib/browser/browser-state';
+import type { CookieMode } from '@/lib/browser/site-keep';
+import { showDialog } from '@/lib/dialog';
+import logger from '@/lib/logger';
+import { useListEndClearance } from '@/lib/navigation/tab-bar';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
+import { toastManager } from '@/lib/toast-manager';
+import { useColors } from '@/lib/theme/tokens';
+import { mlkitAvailable, usesMlKit } from '@/lib/translation/language-models';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { MaterialIcons } from '@expo/vector-icons';
+import { capabilities } from 'mera-news-browser';
+import { router, type Href } from 'expo-router';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+const MODE_KEYS = {
+  off: 'browser.cookies.off',
+  reject: 'browser.cookies.reject',
+  accept: 'browser.cookies.accept',
+} as const satisfies Record<CookieMode, string>;
+
+/** Settings > Browser: the cookie banner default, what Mera keeps, and Delete all site data. */
+const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+  const { t } = useTranslation();
+  const colors = useColors();
+  const insets = useSafeAreaInsets();
+  const endClearance = useListEndClearance();
+  const cookieMode = useBrowserSettingsStore((s) => s.cookieMode);
+  const setCookieMode = useBrowserSettingsStore((s) => s.setCookieMode);
+  // zh-TW on iOS stays on Apple's Translation, which manages its own languages; a build without ML Kit has none to list.
+  const appLanguage = useAppLanguageStore((s) => s.appLanguage);
+  const pageLanguages = usesMlKit(appLanguage) && mlkitAvailable();
+
+  const onDeleteAll = async () => {
+    const ok = await showDialog({
+      title: t('browser.settings.deleteAll'),
+      body: t('browser.settings.deleteAllConfirm'),
+      confirmLabel: t('browser.settings.delete'),
+      cancelLabel: t('browser.settings.cancel'),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      await deleteAllSiteData();
+      toastManager.showInfo(t('browser.settings.deleteAllDone'));
+    } catch (err) {
+      logger.captureException(err, { tags: { screen: 'browser-settings' } });
+    }
+  };
+
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.base }}>
+      <View style={{ flex: 1, paddingTop: insets.top }}>
+        <DrillDownHeader title={t('browser.settings.title')} onBack={onBack} backTestID="browser-settings-back" />
+        <ScrollView
+          className="flex-1"
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: endClearance }}
+        >
+          {pageLanguages ? (
+            <Group>
+              <Row
+                testID="browser-page-languages"
+                title={t('browser.languages.row')}
+                onPress={() => router.push('/logged-in/app_container/you/page-languages' as Href)}
+              />
+            </Group>
+          ) : null}
+          <GroupLabel>{t('browser.cookies.title')}</GroupLabel>
+          <Group>
+            {(Object.keys(MODE_KEYS) as CookieMode[]).map((mode) => (
+              <Pressable
+                key={mode}
+                testID={`browser-cookie-${mode}`}
+                onPress={() => setCookieMode(mode)}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: cookieMode === mode, checked: cookieMode === mode }}
+                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: 16 }}
+              >
+                <Text style={{ flex: 1, color: colors.ink, fontSize: 16 }}>{t(MODE_KEYS[mode])}</Text>
+                {cookieMode === mode ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
+              </Pressable>
+            ))}
+          </Group>
+          <View style={{ marginTop: 12, marginBottom: 12 }}>
+            <Help>{t(capabilities().siteContainers ? 'browser.settings.keepNote' : 'browser.menu.shared')}</Help>
+          </View>
+          <Group>
+            <Row
+              testID="browser-delete-all"
+              title={t('browser.settings.deleteAll')}
+              titleColor={colors.negative}
+              hideChevron
+              onPress={onDeleteAll}
+            />
+          </Group>
+        </ScrollView>
+      </View>
+    </View>
+  );
+};
+
+export default BrowserSettingsScreen;

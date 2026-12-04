@@ -1,0 +1,1162 @@
+{
+  "en": {
+    "browser": {
+      "close": "Close",
+      "back": "Back",
+      "forward": "Forward",
+      "more": "More options",
+      "secure": "Secure connection",
+      "state": {
+        "translating": "Translating to {{language}}",
+        "translated": "Translated to {{language}}",
+        "cookiesRejected": "Cookies rejected on this site",
+        "cookiesAccepted": "Cookies accepted on this site",
+        "packMissing": "This page is in {{source}}. Get {{target}} on this phone to translate it.",
+        "get": "Get",
+        "needsIos18": "Translating pages needs iOS 18.",
+        "cannotTranslate": "This page can't be translated on this phone.",
+        "popupBlocked": "Blocked a pop-up",
+        "googleHandoff": "Google sign-in opens in your browser. You may need to sign in again here.",
+        "loadError": "This page didn't load.",
+        "retry": "Try again"
+      },
+      "resume": {
+        "prompt": "Finished subscribing?",
+        "reload": "Reload"
+      },
+      "menu": {
+        "showOriginal": "Show original",
+        "showTranslation": "Show translation",
+        "reload": "Reload",
+        "openInBrowser": "Open in browser",
+        "share": "Share",
+        "cookiesHere": "Cookie banners here",
+        "deleteSiteData": "Delete this site's data",
+        "siteDataDeleted": "Site data deleted",
+        "keptSubscribed": "Kept because you subscribe to {{publication}}",
+        "keptPreferred": "Kept because you prefer {{publication}}",
+        "cleared": "Cleared when you close this page",
+        "shared": "This phone can't keep sites apart, so site data is shared"
+      },
+      "cookies": {
+        "title": "Cookie banners",
+        "useDefault": "Use my default",
+        "off": "Leave them to me",
+        "reject": "Reject optional cookies",
+        "accept": "Accept all cookies"
+      },
+      "settings": {
+        "title": "Browser",
+        "rowSubtitle": "Cookie banners and site data",
+        "keepNote": "Mera keeps sign-ins only for sites you subscribe to or prefer. Others are cleared when you close the page.",
+        "deleteAll": "Delete all site data",
+        "deleteAllConfirm": "Delete all site data? You'll be signed out of every site.",
+        "deleteAllDone": "All site data deleted",
+        "delete": "Delete",
+        "cancel": "Cancel"
+      }
+    }
+  },
+  "ar": {
+    "browser": {
+      "close": "إغلاق",
+      "back": "رجوع",
+      "forward": "للأمام",
+      "more": "خيارات أخرى",
+      "secure": "اتصال آمن",
+      "state": {
+        "translating": "جارٍ الترجمة إلى {{language}}",
+        "translated": "تمت الترجمة إلى {{language}}",
+        "cookiesRejected": "تم رفض ملفات تعريف الارتباط في هذا الموقع",
+        "cookiesAccepted": "تم قبول ملفات تعريف الارتباط في هذا الموقع",
+        "packMissing": "هذه الصفحة بلغة {{source}}. نزّل حزمة {{target}} على هذا الهاتف لترجمتها.",
+        "get": "تنزيل",
+        "needsIos18": "ترجمة الصفحات تتطلب iOS 18.",
+        "cannotTranslate": "لا يمكن ترجمة هذه الصفحة على هذا الهاتف.",
+        "popupBlocked": "تم حظر نافذة منبثقة",
+        "googleHandoff": "يفتح تسجيل الدخول بحساب Google في متصفحك. قد تحتاج إلى تسجيل الدخول مرة أخرى هنا.",
+        "loadError": "لم تُحمَّل هذه الصفحة.",
+        "retry": "حاول مرة أخرى"
+      },
+      "resume": {
+        "prompt": "انتهيت من الاشتراك؟",
+        "reload": "إعادة التحميل"
+      },
+      "menu": {
+        "showOriginal": "عرض الأصل",
+        "showTranslation": "عرض الترجمة",
+        "reload": "إعادة التحميل",
+        "openInBrowser": "فتح في المتصفح",
+        "share": "مشاركة",
+        "cookiesHere": "نوافذ ملفات تعريف الارتباط هنا",
+        "deleteSiteData": "حذف بيانات هذا الموقع",
+        "siteDataDeleted": "تم حذف بيانات الموقع",
+        "keptSubscribed": "تم الاحتفاظ بها لأنك مشترك في {{publication}}",
+        "keptPreferred": "تم الاحتفاظ بها لأنك تفضّل {{publication}}",
+        "cleared": "تُمسح عند إغلاق هذه الصفحة",
+        "shared": "لا يستطيع هذا الهاتف فصل المواقع عن بعضها، لذلك تُشارك بيانات الموقع"
+      },
+      "cookies": {
+        "title": "نوافذ ملفات تعريف الارتباط",
+        "useDefault": "استخدم الإعداد الافتراضي",
+        "off": "دعني أقرر",
+        "reject": "رفض ملفات تعريف الارتباط الاختيارية",
+        "accept": "قبول كل ملفات تعريف الارتباط"
+      },
+      "settings": {
+        "title": "المتصفح",
+        "rowSubtitle": "نوافذ ملفات تعريف الارتباط وبيانات المواقع",
+        "keepNote": "يحتفظ ميرا بتسجيلات الدخول فقط للمواقع التي تشترك فيها أو تفضّلها. تُمسح البقية عند إغلاق الصفحة.",
+        "deleteAll": "حذف كل بيانات المواقع",
+        "deleteAllConfirm": "هل تريد حذف كل بيانات المواقع؟ سيتم تسجيل خروجك من كل موقع.",
+        "deleteAllDone": "تم حذف كل بيانات المواقع",
+        "delete": "حذف",
+        "cancel": "إلغاء"
+      }
+    }
+  },
+  "de": {
+    "browser": {
+      "close": "Schließen",
+      "back": "Zurück",
+      "forward": "Vor",
+      "more": "Weitere Optionen",
+      "secure": "Sichere Verbindung",
+      "state": {
+        "translating": "Wird auf {{language}} übersetzt",
+        "translated": "Auf {{language}} übersetzt",
+        "cookiesRejected": "Cookies auf dieser Website abgelehnt",
+        "cookiesAccepted": "Cookies auf dieser Website akzeptiert",
+        "packMissing": "Diese Seite ist auf {{source}}. Hol dir {{target}} auf dieses Telefon, um sie zu übersetzen.",
+        "get": "Holen",
+        "needsIos18": "Zum Übersetzen von Seiten brauchst du iOS 18.",
+        "cannotTranslate": "Diese Seite lässt sich auf diesem Telefon nicht übersetzen.",
+        "popupBlocked": "Ein Pop-up wurde blockiert",
+        "googleHandoff": "Die Google-Anmeldung öffnet sich in deinem Browser. Vielleicht musst du dich hier noch einmal anmelden.",
+        "loadError": "Diese Seite konnte nicht geladen werden.",
+        "retry": "Erneut versuchen"
+      },
+      "resume": {
+        "prompt": "Hast du das Abo abgeschlossen?",
+        "reload": "Neu laden"
+      },
+      "menu": {
+        "showOriginal": "Original anzeigen",
+        "showTranslation": "Übersetzung anzeigen",
+        "reload": "Neu laden",
+        "openInBrowser": "Im Browser öffnen",
+        "share": "Teilen",
+        "cookiesHere": "Cookie-Banner hier",
+        "deleteSiteData": "Daten dieser Website löschen",
+        "siteDataDeleted": "Websitedaten gelöscht",
+        "keptSubscribed": "Behalten, weil du {{publication}} abonniert hast",
+        "keptPreferred": "Behalten, weil du {{publication}} bevorzugst",
+        "cleared": "Wird gelöscht, wenn du diese Seite schließt",
+        "shared": "Dieses Telefon kann Websites nicht voneinander trennen, daher werden Websitedaten geteilt"
+      },
+      "cookies": {
+        "title": "Cookie-Banner",
+        "useDefault": "Meine Standardeinstellung verwenden",
+        "off": "Selbst entscheiden",
+        "reject": "Optionale Cookies ablehnen",
+        "accept": "Alle Cookies akzeptieren"
+      },
+      "settings": {
+        "title": "Browser",
+        "rowSubtitle": "Cookie-Banner und Websitedaten",
+        "keepNote": "Mera behält Anmeldungen nur für Websites, die du abonniert hast oder bevorzugst. Bei allen anderen werden sie gelöscht, wenn du die Seite schließt.",
+        "deleteAll": "Alle Websitedaten löschen",
+        "deleteAllConfirm": "Alle Websitedaten löschen? Du wirst auf jeder Website abgemeldet.",
+        "deleteAllDone": "Alle Websitedaten gelöscht",
+        "delete": "Löschen",
+        "cancel": "Abbrechen"
+      }
+    }
+  },
+  "es": {
+    "browser": {
+      "close": "Cerrar",
+      "back": "Atrás",
+      "forward": "Adelante",
+      "more": "Más opciones",
+      "secure": "Conexión segura",
+      "state": {
+        "translating": "Traduciendo a {{language}}",
+        "translated": "Traducido a {{language}}",
+        "cookiesRejected": "Cookies rechazadas en este sitio",
+        "cookiesAccepted": "Cookies aceptadas en este sitio",
+        "packMissing": "Esta página está en {{source}}. Descarga {{target}} en este teléfono para traducirla.",
+        "get": "Descargar",
+        "needsIos18": "Traducir páginas necesita iOS 18.",
+        "cannotTranslate": "Esta página no se puede traducir en este teléfono.",
+        "popupBlocked": "Ventana emergente bloqueada",
+        "googleHandoff": "El inicio de sesión de Google se abre en tu navegador. Puede que tengas que volver a iniciar sesión aquí.",
+        "loadError": "Esta página no se cargó.",
+        "retry": "Reintentar"
+      },
+      "resume": {
+        "prompt": "¿Terminaste de suscribirte?",
+        "reload": "Recargar"
+      },
+      "menu": {
+        "showOriginal": "Mostrar original",
+        "showTranslation": "Mostrar traducción",
+        "reload": "Recargar",
+        "openInBrowser": "Abrir en el navegador",
+        "share": "Compartir",
+        "cookiesHere": "Avisos de cookies aquí",
+        "deleteSiteData": "Eliminar los datos de este sitio",
+        "siteDataDeleted": "Datos del sitio eliminados",
+        "keptSubscribed": "Se conserva porque estás suscrito a {{publication}}",
+        "keptPreferred": "Se conserva porque prefieres {{publication}}",
+        "cleared": "Se borra al cerrar esta página",
+        "shared": "Este teléfono no puede separar los sitios, así que los datos del sitio se comparten"
+      },
+      "cookies": {
+        "title": "Avisos de cookies",
+        "useDefault": "Usar mi opción predeterminada",
+        "off": "Dejármelo a mí",
+        "reject": "Rechazar cookies opcionales",
+        "accept": "Aceptar todas las cookies"
+      },
+      "settings": {
+        "title": "Navegador",
+        "rowSubtitle": "Avisos de cookies y datos de sitios",
+        "keepNote": "Mera conserva los inicios de sesión solo de los sitios a los que estás suscrito o que prefieres. Los demás se borran al cerrar la página.",
+        "deleteAll": "Eliminar todos los datos de sitios",
+        "deleteAllConfirm": "¿Eliminar todos los datos de sitios? Cerrarás sesión en todos los sitios.",
+        "deleteAllDone": "Todos los datos de sitios eliminados",
+        "delete": "Eliminar",
+        "cancel": "Cancelar"
+      }
+    }
+  },
+  "fr": {
+    "browser": {
+      "close": "Fermer",
+      "back": "Retour",
+      "forward": "Suivant",
+      "more": "Plus d'options",
+      "secure": "Connexion sécurisée",
+      "state": {
+        "translating": "Traduction en {{language}}",
+        "translated": "Traduit en {{language}}",
+        "cookiesRejected": "Cookies refusés sur ce site",
+        "cookiesAccepted": "Cookies acceptés sur ce site",
+        "packMissing": "Cette page est en {{source}}. Ajoutez {{target}} sur ce téléphone pour la traduire.",
+        "get": "Obtenir",
+        "needsIos18": "La traduction des pages nécessite iOS 18.",
+        "cannotTranslate": "Cette page ne peut pas être traduite sur ce téléphone.",
+        "popupBlocked": "Fenêtre pop-up bloquée",
+        "googleHandoff": "La connexion Google s'ouvre dans votre navigateur. Vous devrez peut-être vous reconnecter ici.",
+        "loadError": "Cette page ne s'est pas chargée.",
+        "retry": "Réessayer"
+      },
+      "resume": {
+        "prompt": "Abonnement terminé ?",
+        "reload": "Recharger"
+      },
+      "menu": {
+        "showOriginal": "Afficher l'original",
+        "showTranslation": "Afficher la traduction",
+        "reload": "Recharger",
+        "openInBrowser": "Ouvrir dans le navigateur",
+        "share": "Partager",
+        "cookiesHere": "Bannières de cookies ici",
+        "deleteSiteData": "Supprimer les données de ce site",
+        "siteDataDeleted": "Données du site supprimées",
+        "keptSubscribed": "Conservé parce que vous êtes abonné à {{publication}}",
+        "keptPreferred": "Conservé parce que vous préférez {{publication}}",
+        "cleared": "Effacé à la fermeture de cette page",
+        "shared": "Ce téléphone ne peut pas séparer les sites, donc les données des sites sont partagées"
+      },
+      "cookies": {
+        "title": "Bannières de cookies",
+        "useDefault": "Utiliser mon choix par défaut",
+        "off": "Me laisser décider",
+        "reject": "Refuser les cookies facultatifs",
+        "accept": "Accepter tous les cookies"
+      },
+      "settings": {
+        "title": "Navigateur",
+        "rowSubtitle": "Bannières de cookies et données des sites",
+        "keepNote": "Mera garde vos connexions uniquement pour les sites auxquels vous êtes abonné ou que vous préférez. Les autres sont effacés à la fermeture de la page.",
+        "deleteAll": "Supprimer toutes les données des sites",
+        "deleteAllConfirm": "Supprimer toutes les données des sites ? Vous serez déconnecté de chaque site.",
+        "deleteAllDone": "Toutes les données des sites ont été supprimées",
+        "delete": "Supprimer",
+        "cancel": "Annuler"
+      }
+    }
+  },
+  "hi": {
+    "browser": {
+      "close": "बंद करें",
+      "back": "वापस",
+      "forward": "आगे",
+      "more": "और विकल्प",
+      "secure": "सुरक्षित कनेक्शन",
+      "state": {
+        "translating": "{{language}} में अनुवाद हो रहा है",
+        "translated": "{{language}} में अनुवाद हो गया",
+        "cookiesRejected": "इस साइट पर कुकी अस्वीकार की गईं",
+        "cookiesAccepted": "इस साइट पर कुकी स्वीकार की गईं",
+        "packMissing": "यह पेज {{source}} में है। इसका अनुवाद करने के लिए इस फ़ोन पर {{target}} लें।",
+        "get": "लें",
+        "needsIos18": "पेज का अनुवाद करने के लिए iOS 18 चाहिए।",
+        "cannotTranslate": "इस फ़ोन पर इस पेज का अनुवाद नहीं हो सकता।",
+        "popupBlocked": "एक पॉप-अप रोका गया",
+        "googleHandoff": "Google साइन-इन आपके ब्राउज़र में खुलता है। यहाँ आपको फिर से साइन इन करना पड़ सकता है।",
+        "loadError": "यह पेज लोड नहीं हुआ।",
+        "retry": "फिर से कोशिश करें"
+      },
+      "resume": {
+        "prompt": "सदस्यता ले ली?",
+        "reload": "फिर से लोड करें"
+      },
+      "menu": {
+        "showOriginal": "मूल पेज दिखाएं",
+        "showTranslation": "अनुवाद दिखाएं",
+        "reload": "फिर से लोड करें",
+        "openInBrowser": "ब्राउज़र में खोलें",
+        "share": "शेयर करें",
+        "cookiesHere": "इस पेज पर कुकी बैनर",
+        "deleteSiteData": "इस साइट का डेटा हटाएं",
+        "siteDataDeleted": "साइट का डेटा हटा दिया गया",
+        "keptSubscribed": "रखा गया, क्योंकि आप {{publication}} की सदस्यता लेते हैं",
+        "keptPreferred": "रखा गया, क्योंकि आपने {{publication}} को चुना है",
+        "cleared": "इस पेज को बंद करने पर हटा दिया जाएगा",
+        "shared": "यह फ़ोन साइटों को अलग नहीं रख सकता, इसलिए साइट का डेटा साझा है"
+      },
+      "cookies": {
+        "title": "कुकी बैनर",
+        "useDefault": "मेरी डिफ़ॉल्ट सेटिंग इस्तेमाल करें",
+        "off": "मुझ पर छोड़ दें",
+        "reject": "वैकल्पिक कुकी अस्वीकार करें",
+        "accept": "सभी कुकी स्वीकार करें"
+      },
+      "settings": {
+        "title": "ब्राउज़र",
+        "rowSubtitle": "कुकी बैनर और साइट का डेटा",
+        "keepNote": "मेरा सिर्फ़ उन्हीं साइटों के लिए साइन-इन रखता है जिनकी आप सदस्यता लेते हैं या जिन्हें आप पसंद करते हैं। बाकी को पेज बंद करने पर हटा दिया जाता है।",
+        "deleteAll": "सारा साइट डेटा हटाएं",
+        "deleteAllConfirm": "सारा साइट डेटा हटाएं? आप हर साइट से साइन आउट हो जाएंगे।",
+        "deleteAllDone": "सारा साइट डेटा हटा दिया गया",
+        "delete": "हटाएं",
+        "cancel": "रद्द करें"
+      }
+    }
+  },
+  "id": {
+    "browser": {
+      "close": "Tutup",
+      "back": "Kembali",
+      "forward": "Maju",
+      "more": "Opsi lainnya",
+      "secure": "Koneksi aman",
+      "state": {
+        "translating": "Menerjemahkan ke {{language}}",
+        "translated": "Diterjemahkan ke {{language}}",
+        "cookiesRejected": "Cookie ditolak di situs ini",
+        "cookiesAccepted": "Cookie diterima di situs ini",
+        "packMissing": "Halaman ini dalam {{source}}. Dapatkan {{target}} di ponsel ini untuk menerjemahkannya.",
+        "get": "Dapatkan",
+        "needsIos18": "Menerjemahkan halaman memerlukan iOS 18.",
+        "cannotTranslate": "Halaman ini tidak bisa diterjemahkan di ponsel ini.",
+        "popupBlocked": "Pop-up diblokir",
+        "googleHandoff": "Masuk Google dibuka di browser Anda. Anda mungkin perlu masuk lagi di sini.",
+        "loadError": "Halaman ini tidak termuat.",
+        "retry": "Coba lagi"
+      },
+      "resume": {
+        "prompt": "Sudah selesai berlangganan?",
+        "reload": "Muat ulang"
+      },
+      "menu": {
+        "showOriginal": "Tampilkan asli",
+        "showTranslation": "Tampilkan terjemahan",
+        "reload": "Muat ulang",
+        "openInBrowser": "Buka di browser",
+        "share": "Bagikan",
+        "cookiesHere": "Banner cookie di sini",
+        "deleteSiteData": "Hapus data situs ini",
+        "siteDataDeleted": "Data situs dihapus",
+        "keptSubscribed": "Disimpan karena Anda berlangganan {{publication}}",
+        "keptPreferred": "Disimpan karena Anda memilih {{publication}}",
+        "cleared": "Dihapus saat Anda menutup halaman ini",
+        "shared": "Ponsel ini tidak bisa memisahkan situs, jadi data situs dibagikan"
+      },
+      "cookies": {
+        "title": "Banner cookie",
+        "useDefault": "Pakai default saya",
+        "off": "Serahkan kepada saya",
+        "reject": "Tolak cookie opsional",
+        "accept": "Terima semua cookie"
+      },
+      "settings": {
+        "title": "Browser",
+        "rowSubtitle": "Banner cookie dan data situs",
+        "keepNote": "Mera hanya menyimpan tanda masuk untuk situs yang Anda langgani atau pilih. Lainnya dihapus saat Anda menutup halaman.",
+        "deleteAll": "Hapus semua data situs",
+        "deleteAllConfirm": "Hapus semua data situs? Anda akan keluar dari setiap situs.",
+        "deleteAllDone": "Semua data situs dihapus",
+        "delete": "Hapus",
+        "cancel": "Batal"
+      }
+    }
+  },
+  "it": {
+    "browser": {
+      "close": "Chiudi",
+      "back": "Indietro",
+      "forward": "Avanti",
+      "more": "Altre opzioni",
+      "secure": "Connessione sicura",
+      "state": {
+        "translating": "Traduzione in {{language}}",
+        "translated": "Tradotto in {{language}}",
+        "cookiesRejected": "Cookie rifiutati su questo sito",
+        "cookiesAccepted": "Cookie accettati su questo sito",
+        "packMissing": "Questa pagina è in {{source}}. Scarica {{target}} su questo telefono per tradurla.",
+        "get": "Scarica",
+        "needsIos18": "Per tradurre le pagine serve iOS 18.",
+        "cannotTranslate": "Questa pagina non può essere tradotta su questo telefono.",
+        "popupBlocked": "Pop-up bloccato",
+        "googleHandoff": "L'accesso con Google si apre nel tuo browser. Potrebbe essere necessario accedere di nuovo qui.",
+        "loadError": "Questa pagina non si è caricata.",
+        "retry": "Riprova"
+      },
+      "resume": {
+        "prompt": "Hai finito di abbonarti?",
+        "reload": "Ricarica"
+      },
+      "menu": {
+        "showOriginal": "Mostra originale",
+        "showTranslation": "Mostra traduzione",
+        "reload": "Ricarica",
+        "openInBrowser": "Apri nel browser",
+        "share": "Condividi",
+        "cookiesHere": "Banner dei cookie qui",
+        "deleteSiteData": "Elimina i dati di questo sito",
+        "siteDataDeleted": "Dati del sito eliminati",
+        "keptSubscribed": "Conservati perché sei abbonato a {{publication}}",
+        "keptPreferred": "Conservati perché preferisci {{publication}}",
+        "cleared": "Cancellati quando chiudi questa pagina",
+        "shared": "Questo telefono non può tenere separati i siti, quindi i dati del sito sono condivisi"
+      },
+      "cookies": {
+        "title": "Banner dei cookie",
+        "useDefault": "Usa il mio predefinito",
+        "off": "Lascia decidere a me",
+        "reject": "Rifiuta i cookie facoltativi",
+        "accept": "Accetta tutti i cookie"
+      },
+      "settings": {
+        "title": "Browser",
+        "rowSubtitle": "Banner dei cookie e dati dei siti",
+        "keepNote": "Mera conserva gli accessi solo per i siti a cui sei abbonato o che preferisci. Gli altri vengono cancellati quando chiudi la pagina.",
+        "deleteAll": "Elimina tutti i dati dei siti",
+        "deleteAllConfirm": "Eliminare tutti i dati dei siti? Uscirai da ogni sito.",
+        "deleteAllDone": "Tutti i dati dei siti eliminati",
+        "delete": "Elimina",
+        "cancel": "Annulla"
+      }
+    }
+  },
+  "ja": {
+    "browser": {
+      "close": "閉じる",
+      "back": "戻る",
+      "forward": "進む",
+      "more": "その他のオプション",
+      "secure": "安全な接続",
+      "state": {
+        "translating": "{{language}}に翻訳しています",
+        "translated": "{{language}}に翻訳しました",
+        "cookiesRejected": "このサイトのCookieを拒否しました",
+        "cookiesAccepted": "このサイトのCookieを許可しました",
+        "packMissing": "このページは{{source}}です。翻訳するには、この電話に{{target}}を追加してください。",
+        "get": "追加",
+        "needsIos18": "ページの翻訳にはiOS 18が必要です。",
+        "cannotTranslate": "この電話ではこのページを翻訳できません。",
+        "popupBlocked": "ポップアップをブロックしました",
+        "googleHandoff": "Googleのログインはブラウザで開きます。ここでもう一度ログインが必要になる場合があります。",
+        "loadError": "このページを読み込めませんでした。",
+        "retry": "もう一度試す"
+      },
+      "resume": {
+        "prompt": "購読の手続きは終わりましたか？",
+        "reload": "再読み込み"
+      },
+      "menu": {
+        "showOriginal": "原文を表示",
+        "showTranslation": "翻訳を表示",
+        "reload": "再読み込み",
+        "openInBrowser": "ブラウザで開く",
+        "share": "共有",
+        "cookiesHere": "このサイトのCookieバナー",
+        "deleteSiteData": "このサイトのデータを削除",
+        "siteDataDeleted": "サイトのデータを削除しました",
+        "keptSubscribed": "{{publication}}を購読しているため残しています",
+        "keptPreferred": "{{publication}}を優先しているため残しています",
+        "cleared": "このページを閉じると消去されます",
+        "shared": "この電話ではサイトを分けられないため、サイトのデータは共有されます"
+      },
+      "cookies": {
+        "title": "Cookieバナー",
+        "useDefault": "初期設定を使う",
+        "off": "自分で決める",
+        "reject": "任意のCookieを拒否",
+        "accept": "すべてのCookieを許可"
+      },
+      "settings": {
+        "title": "ブラウザ",
+        "rowSubtitle": "Cookieバナーとサイトのデータ",
+        "keepNote": "メラは、購読中または優先しているサイトのログイン情報だけを残します。それ以外のサイトは、ページを閉じると消去されます。",
+        "deleteAll": "すべてのサイトのデータを削除",
+        "deleteAllConfirm": "すべてのサイトのデータを削除しますか？すべてのサイトからログアウトされます。",
+        "deleteAllDone": "すべてのサイトのデータを削除しました",
+        "delete": "削除",
+        "cancel": "キャンセル"
+      }
+    }
+  },
+  "ko": {
+    "browser": {
+      "close": "닫기",
+      "back": "뒤로",
+      "forward": "앞으로",
+      "more": "더보기 옵션",
+      "secure": "안전한 연결",
+      "state": {
+        "translating": "{{language}}(으)로 번역하는 중",
+        "translated": "{{language}}(으)로 번역됨",
+        "cookiesRejected": "이 사이트에서 쿠키를 거부했어요",
+        "cookiesAccepted": "이 사이트에서 쿠키를 허용했어요",
+        "packMissing": "이 페이지는 {{source}}로 되어 있어요. 번역하려면 이 휴대폰에 {{target}} 언어 팩이 필요해요.",
+        "get": "받기",
+        "needsIos18": "페이지 번역에는 iOS 18이 필요해요.",
+        "cannotTranslate": "이 휴대폰에서는 이 페이지를 번역할 수 없어요.",
+        "popupBlocked": "팝업을 차단했어요",
+        "googleHandoff": "Google 로그인은 브라우저에서 열려요. 여기서 다시 로그인해야 할 수도 있어요.",
+        "loadError": "이 페이지를 불러오지 못했어요.",
+        "retry": "다시 시도"
+      },
+      "resume": {
+        "prompt": "구독을 마치셨나요?",
+        "reload": "새로고침"
+      },
+      "menu": {
+        "showOriginal": "원문 보기",
+        "showTranslation": "번역 보기",
+        "reload": "새로고침",
+        "openInBrowser": "브라우저에서 열기",
+        "share": "공유",
+        "cookiesHere": "이 사이트의 쿠키 배너",
+        "deleteSiteData": "이 사이트 데이터 삭제",
+        "siteDataDeleted": "사이트 데이터를 삭제했어요",
+        "keptSubscribed": "{{publication}}을(를) 구독 중이라 유지해요",
+        "keptPreferred": "{{publication}}을(를) 선호하셔서 유지해요",
+        "cleared": "이 페이지를 닫으면 지워져요",
+        "shared": "이 휴대폰은 사이트를 따로 구분해 저장할 수 없어서 사이트 데이터를 함께 써요"
+      },
+      "cookies": {
+        "title": "쿠키 배너",
+        "useDefault": "기본 설정 사용",
+        "off": "직접 선택할게요",
+        "reject": "선택 쿠키 거부",
+        "accept": "모든 쿠키 허용"
+      },
+      "settings": {
+        "title": "브라우저",
+        "rowSubtitle": "쿠키 배너와 사이트 데이터",
+        "keepNote": "메라는 구독하거나 선호하는 사이트의 로그인만 유지해요. 다른 사이트는 페이지를 닫으면 지워져요.",
+        "deleteAll": "모든 사이트 데이터 삭제",
+        "deleteAllConfirm": "모든 사이트 데이터를 삭제할까요? 모든 사이트에서 로그아웃돼요.",
+        "deleteAllDone": "모든 사이트 데이터를 삭제했어요",
+        "delete": "삭제",
+        "cancel": "취소"
+      }
+    }
+  },
+  "nl": {
+    "browser": {
+      "close": "Sluiten",
+      "back": "Terug",
+      "forward": "Vooruit",
+      "more": "Meer opties",
+      "secure": "Beveiligde verbinding",
+      "state": {
+        "translating": "Vertalen naar {{language}}",
+        "translated": "Vertaald naar {{language}}",
+        "cookiesRejected": "Cookies geweigerd op deze site",
+        "cookiesAccepted": "Cookies geaccepteerd op deze site",
+        "packMissing": "Deze pagina is in {{source}}. Haal {{target}} op deze telefoon op om hem te vertalen.",
+        "get": "Ophalen",
+        "needsIos18": "Pagina's vertalen vereist iOS 18.",
+        "cannotTranslate": "Deze pagina kan op deze telefoon niet worden vertaald.",
+        "popupBlocked": "Een pop-up geblokkeerd",
+        "googleHandoff": "Inloggen met Google opent in je browser. Mogelijk moet je hier opnieuw inloggen.",
+        "loadError": "Deze pagina is niet geladen.",
+        "retry": "Probeer opnieuw"
+      },
+      "resume": {
+        "prompt": "Klaar met abonneren?",
+        "reload": "Herladen"
+      },
+      "menu": {
+        "showOriginal": "Origineel tonen",
+        "showTranslation": "Vertaling tonen",
+        "reload": "Herladen",
+        "openInBrowser": "Openen in browser",
+        "share": "Delen",
+        "cookiesHere": "Cookiebanners hier",
+        "deleteSiteData": "Gegevens van deze site verwijderen",
+        "siteDataDeleted": "Sitegegevens verwijderd",
+        "keptSubscribed": "Bewaard omdat je een abonnement op {{publication}} hebt",
+        "keptPreferred": "Bewaard omdat je {{publication}} verkiest",
+        "cleared": "Gewist als je deze pagina sluit",
+        "shared": "Deze telefoon kan sites niet uit elkaar houden, dus sitegegevens worden gedeeld"
+      },
+      "cookies": {
+        "title": "Cookiebanners",
+        "useDefault": "Mijn standaard gebruiken",
+        "off": "Laat het aan mij over",
+        "reject": "Optionele cookies weigeren",
+        "accept": "Alle cookies accepteren"
+      },
+      "settings": {
+        "title": "Browser",
+        "rowSubtitle": "Cookiebanners en sitegegevens",
+        "keepNote": "Mera bewaart inloggegevens alleen voor sites waarop je geabonneerd bent of die je verkiest. Andere worden gewist als je de pagina sluit.",
+        "deleteAll": "Alle sitegegevens verwijderen",
+        "deleteAllConfirm": "Alle sitegegevens verwijderen? Je wordt uitgelogd bij elke site.",
+        "deleteAllDone": "Alle sitegegevens verwijderd",
+        "delete": "Verwijderen",
+        "cancel": "Annuleren"
+      }
+    }
+  },
+  "pl": {
+    "browser": {
+      "close": "Zamknij",
+      "back": "Wstecz",
+      "forward": "Dalej",
+      "more": "Więcej opcji",
+      "secure": "Bezpieczne połączenie",
+      "state": {
+        "translating": "Tłumaczenie na {{language}}",
+        "translated": "Przetłumaczono na {{language}}",
+        "cookiesRejected": "Pliki cookie odrzucone na tej stronie",
+        "cookiesAccepted": "Pliki cookie zaakceptowane na tej stronie",
+        "packMissing": "Ta strona jest w języku {{source}}. Pobierz {{target}} na ten telefon, aby ją przetłumaczyć.",
+        "get": "Pobierz",
+        "needsIos18": "Tłumaczenie stron wymaga iOS 18.",
+        "cannotTranslate": "Tej strony nie da się przetłumaczyć na tym telefonie.",
+        "popupBlocked": "Zablokowano wyskakujące okno",
+        "googleHandoff": "Logowanie przez Google otworzy się w przeglądarce. Może być konieczne ponowne zalogowanie tutaj.",
+        "loadError": "Nie udało się wczytać tej strony.",
+        "retry": "Spróbuj ponownie"
+      },
+      "resume": {
+        "prompt": "Skończyłeś subskrybować?",
+        "reload": "Odśwież"
+      },
+      "menu": {
+        "showOriginal": "Pokaż oryginał",
+        "showTranslation": "Pokaż tłumaczenie",
+        "reload": "Odśwież",
+        "openInBrowser": "Otwórz w przeglądarce",
+        "share": "Udostępnij",
+        "cookiesHere": "Banery z plikami cookie tutaj",
+        "deleteSiteData": "Usuń dane tej strony",
+        "siteDataDeleted": "Dane strony usunięte",
+        "keptSubscribed": "Zachowano, bo subskrybujesz {{publication}}",
+        "keptPreferred": "Zachowano, bo wolisz {{publication}}",
+        "cleared": "Wyczyszczono po zamknięciu tej strony",
+        "shared": "Ten telefon nie potrafi rozdzielić stron, więc dane stron są wspólne"
+      },
+      "cookies": {
+        "title": "Banery z plikami cookie",
+        "useDefault": "Użyj mojego domyślnego",
+        "off": "Zostaw mi wybór",
+        "reject": "Odrzuć opcjonalne pliki cookie",
+        "accept": "Zaakceptuj wszystkie pliki cookie"
+      },
+      "settings": {
+        "title": "Przeglądarka",
+        "rowSubtitle": "Banery z plikami cookie i dane stron",
+        "keepNote": "Mera zachowuje logowania tylko dla stron, które subskrybujesz lub wolisz. Reszta jest czyszczona po zamknięciu strony.",
+        "deleteAll": "Usuń wszystkie dane stron",
+        "deleteAllConfirm": "Usunąć wszystkie dane stron? Wylogujesz się ze wszystkich stron.",
+        "deleteAllDone": "Wszystkie dane stron usunięte",
+        "delete": "Usuń",
+        "cancel": "Anuluj"
+      }
+    }
+  },
+  "pt-BR": {
+    "browser": {
+      "close": "Fechar",
+      "back": "Voltar",
+      "forward": "Avançar",
+      "more": "Mais opções",
+      "secure": "Conexão segura",
+      "state": {
+        "translating": "Traduzindo para {{language}}",
+        "translated": "Traduzido para {{language}}",
+        "cookiesRejected": "Cookies recusados neste site",
+        "cookiesAccepted": "Cookies aceitos neste site",
+        "packMissing": "Esta página está em {{source}}. Baixe {{target}} neste celular para traduzi-la.",
+        "get": "Baixar",
+        "needsIos18": "Traduzir páginas precisa do iOS 18.",
+        "cannotTranslate": "Esta página não pode ser traduzida neste celular.",
+        "popupBlocked": "Pop-up bloqueado",
+        "googleHandoff": "O login do Google abre no seu navegador. Talvez você precise entrar de novo aqui.",
+        "loadError": "Esta página não carregou.",
+        "retry": "Tentar novamente"
+      },
+      "resume": {
+        "prompt": "Terminou de assinar?",
+        "reload": "Recarregar"
+      },
+      "menu": {
+        "showOriginal": "Mostrar original",
+        "showTranslation": "Mostrar tradução",
+        "reload": "Recarregar",
+        "openInBrowser": "Abrir no navegador",
+        "share": "Compartilhar",
+        "cookiesHere": "Avisos de cookies aqui",
+        "deleteSiteData": "Apagar os dados deste site",
+        "siteDataDeleted": "Dados do site apagados",
+        "keptSubscribed": "Mantido porque você assina {{publication}}",
+        "keptPreferred": "Mantido porque você prefere {{publication}}",
+        "cleared": "Apagado quando você fechar esta página",
+        "shared": "Este celular não consegue separar os sites, então os dados do site são compartilhados"
+      },
+      "cookies": {
+        "title": "Avisos de cookies",
+        "useDefault": "Usar meu padrão",
+        "off": "Deixar comigo",
+        "reject": "Recusar cookies opcionais",
+        "accept": "Aceitar todos os cookies"
+      },
+      "settings": {
+        "title": "Navegador",
+        "rowSubtitle": "Avisos de cookies e dados de sites",
+        "keepNote": "A Mera mantém os logins só para sites que você assina ou prefere. Os outros são apagados quando você fecha a página.",
+        "deleteAll": "Apagar todos os dados de sites",
+        "deleteAllConfirm": "Apagar todos os dados de sites? Você vai sair da conta em todos os sites.",
+        "deleteAllDone": "Todos os dados de sites foram apagados",
+        "delete": "Apagar",
+        "cancel": "Cancelar"
+      }
+    }
+  },
+  "ru": {
+    "browser": {
+      "close": "Закрыть",
+      "back": "Назад",
+      "forward": "Вперёд",
+      "more": "Другие действия",
+      "secure": "Защищённое соединение",
+      "state": {
+        "translating": "Перевожу на {{language}}",
+        "translated": "Переведено на {{language}}",
+        "cookiesRejected": "Файлы cookie на этом сайте отклонены",
+        "cookiesAccepted": "Файлы cookie на этом сайте приняты",
+        "packMissing": "Эта страница на языке {{source}}. Чтобы её перевести, загрузите {{target}} на этот телефон.",
+        "get": "Загрузить",
+        "needsIos18": "Для перевода страниц нужен iOS 18.",
+        "cannotTranslate": "Эту страницу нельзя перевести на этом телефоне.",
+        "popupBlocked": "Всплывающее окно заблокировано",
+        "googleHandoff": "Вход в Google откроется в браузере. Возможно, здесь придётся войти снова.",
+        "loadError": "Страница не загрузилась.",
+        "retry": "Повторить"
+      },
+      "resume": {
+        "prompt": "Оформили подписку?",
+        "reload": "Обновить"
+      },
+      "menu": {
+        "showOriginal": "Показать оригинал",
+        "showTranslation": "Показать перевод",
+        "reload": "Обновить",
+        "openInBrowser": "Открыть в браузере",
+        "share": "Поделиться",
+        "cookiesHere": "Баннеры cookie здесь",
+        "deleteSiteData": "Удалить данные этого сайта",
+        "siteDataDeleted": "Данные сайта удалены",
+        "keptSubscribed": "Сохранено, потому что вы подписаны на {{publication}}",
+        "keptPreferred": "Сохранено, потому что вы выбрали {{publication}}",
+        "cleared": "Удалится при закрытии этой страницы",
+        "shared": "На этом телефоне сайты нельзя разделить, поэтому данные сайтов общие"
+      },
+      "cookies": {
+        "title": "Баннеры cookie",
+        "useDefault": "Использовать мой выбор по умолчанию",
+        "off": "Решать самому",
+        "reject": "Отклонять необязательные cookie",
+        "accept": "Принимать все cookie"
+      },
+      "settings": {
+        "title": "Браузер",
+        "rowSubtitle": "Баннеры cookie и данные сайтов",
+        "keepNote": "Мера сохраняет вход только для сайтов, на которые вы подписаны или которые вы выбрали. Остальные данные удаляются, когда вы закрываете страницу.",
+        "deleteAll": "Удалить все данные сайтов",
+        "deleteAllConfirm": "Удалить все данные сайтов? Вы выйдете из аккаунта на каждом сайте.",
+        "deleteAllDone": "Все данные сайтов удалены",
+        "delete": "Удалить",
+        "cancel": "Отмена"
+      }
+    }
+  },
+  "th": {
+    "browser": {
+      "close": "ปิด",
+      "back": "กลับ",
+      "forward": "ไปข้างหน้า",
+      "more": "ตัวเลือกเพิ่มเติม",
+      "secure": "การเชื่อมต่อปลอดภัย",
+      "state": {
+        "translating": "กำลังแปลเป็น{{language}}",
+        "translated": "แปลเป็น{{language}}แล้ว",
+        "cookiesRejected": "ปฏิเสธคุกกี้ในเว็บไซต์นี้แล้ว",
+        "cookiesAccepted": "ยอมรับคุกกี้ในเว็บไซต์นี้แล้ว",
+        "packMissing": "หน้านี้เป็นภาษา{{source}} ดาวน์โหลดชุดภาษา{{target}}บนโทรศัพท์เครื่องนี้เพื่อแปลหน้านี้",
+        "get": "ดาวน์โหลด",
+        "needsIos18": "การแปลหน้าเว็บต้องใช้ iOS 18",
+        "cannotTranslate": "หน้านี้แปลบนโทรศัพท์เครื่องนี้ไม่ได้",
+        "popupBlocked": "บล็อกป๊อปอัปแล้ว",
+        "googleHandoff": "การลงชื่อเข้าใช้ Google จะเปิดในเบราว์เซอร์ของคุณ คุณอาจต้องลงชื่อเข้าใช้อีกครั้งที่นี่",
+        "loadError": "หน้านี้โหลดไม่สำเร็จ",
+        "retry": "ลองใหม่"
+      },
+      "resume": {
+        "prompt": "สมัครสมาชิกเสร็จแล้วใช่ไหม",
+        "reload": "โหลดซ้ำ"
+      },
+      "menu": {
+        "showOriginal": "แสดงต้นฉบับ",
+        "showTranslation": "แสดงคำแปล",
+        "reload": "โหลดซ้ำ",
+        "openInBrowser": "เปิดในเบราว์เซอร์",
+        "share": "แชร์",
+        "cookiesHere": "แบนเนอร์คุกกี้ที่นี่",
+        "deleteSiteData": "ลบข้อมูลของเว็บไซต์นี้",
+        "siteDataDeleted": "ลบข้อมูลเว็บไซต์แล้ว",
+        "keptSubscribed": "เก็บไว้เพราะคุณสมัครสมาชิก {{publication}}",
+        "keptPreferred": "เก็บไว้เพราะคุณเลือก {{publication}}",
+        "cleared": "ล้างเมื่อคุณปิดหน้านี้",
+        "shared": "โทรศัพท์เครื่องนี้แยกเว็บไซต์ออกจากกันไม่ได้ ข้อมูลเว็บไซต์จึงถูกแชร์ร่วมกัน"
+      },
+      "cookies": {
+        "title": "แบนเนอร์คุกกี้",
+        "useDefault": "ใช้ค่าเริ่มต้นของฉัน",
+        "off": "ให้ฉันจัดการเอง",
+        "reject": "ปฏิเสธคุกกี้ที่ไม่จำเป็น",
+        "accept": "ยอมรับคุกกี้ทั้งหมด"
+      },
+      "settings": {
+        "title": "เบราว์เซอร์",
+        "rowSubtitle": "แบนเนอร์คุกกี้และข้อมูลเว็บไซต์",
+        "keepNote": "เมร่าเก็บการลงชื่อเข้าใช้ไว้เฉพาะเว็บไซต์ที่คุณสมัครสมาชิกหรือเลือกไว้เท่านั้น เว็บไซต์อื่นจะถูกล้างเมื่อคุณปิดหน้า",
+        "deleteAll": "ลบข้อมูลเว็บไซต์ทั้งหมด",
+        "deleteAllConfirm": "ลบข้อมูลเว็บไซต์ทั้งหมดไหม คุณจะออกจากระบบในทุกเว็บไซต์",
+        "deleteAllDone": "ลบข้อมูลเว็บไซต์ทั้งหมดแล้ว",
+        "delete": "ลบ",
+        "cancel": "ยกเลิก"
+      }
+    }
+  },
+  "tr": {
+    "browser": {
+      "close": "Kapat",
+      "back": "Geri",
+      "forward": "İleri",
+      "more": "Diğer seçenekler",
+      "secure": "Güvenli bağlantı",
+      "state": {
+        "translating": "{{language}} diline çevriliyor",
+        "translated": "{{language}} diline çevrildi",
+        "cookiesRejected": "Bu sitede çerezler reddedildi",
+        "cookiesAccepted": "Bu sitede çerezler kabul edildi",
+        "packMissing": "Bu sayfa {{source}} dilinde. Çevirmek için bu telefona {{target}} dil paketini indir.",
+        "get": "İndir",
+        "needsIos18": "Sayfa çevirmek için iOS 18 gerekiyor.",
+        "cannotTranslate": "Bu sayfa bu telefonda çevrilemiyor.",
+        "popupBlocked": "Bir açılır pencere engellendi",
+        "googleHandoff": "Google girişi tarayıcında açılır. Burada tekrar giriş yapman gerekebilir.",
+        "loadError": "Bu sayfa yüklenemedi.",
+        "retry": "Tekrar dene"
+      },
+      "resume": {
+        "prompt": "Abone olmayı bitirdin mi?",
+        "reload": "Yeniden yükle"
+      },
+      "menu": {
+        "showOriginal": "Orijinalini göster",
+        "showTranslation": "Çeviriyi göster",
+        "reload": "Yeniden yükle",
+        "openInBrowser": "Tarayıcıda aç",
+        "share": "Paylaş",
+        "cookiesHere": "Bu sitedeki çerez pankartları",
+        "deleteSiteData": "Bu sitenin verilerini sil",
+        "siteDataDeleted": "Site verileri silindi",
+        "keptSubscribed": "{{publication}} yayınına abone olduğun için saklandı",
+        "keptPreferred": "{{publication}} yayınını tercih ettiğin için saklandı",
+        "cleared": "Bu sayfayı kapattığında silinir",
+        "shared": "Bu telefon siteleri birbirinden ayıramıyor, bu yüzden site verileri ortak tutuluyor"
+      },
+      "cookies": {
+        "title": "Çerez pankartları",
+        "useDefault": "Varsayılanımı kullan",
+        "off": "Bana bırak",
+        "reject": "İsteğe bağlı çerezleri reddet",
+        "accept": "Tüm çerezleri kabul et"
+      },
+      "settings": {
+        "title": "Tarayıcı",
+        "rowSubtitle": "Çerez pankartları ve site verileri",
+        "keepNote": "Mera, oturumlarını yalnızca abone olduğun veya tercih ettiğin sitelerde saklar. Diğerleri sayfayı kapattığında silinir.",
+        "deleteAll": "Tüm site verilerini sil",
+        "deleteAllConfirm": "Tüm site verileri silinsin mi? Her siteden çıkış yapılmış olacaksın.",
+        "deleteAllDone": "Tüm site verileri silindi",
+        "delete": "Sil",
+        "cancel": "İptal"
+      }
+    }
+  },
+  "uk": {
+    "browser": {
+      "close": "Закрити",
+      "back": "Назад",
+      "forward": "Вперед",
+      "more": "Більше варіантів",
+      "secure": "Безпечне з'єднання",
+      "state": {
+        "translating": "Перекладаємо на {{language}}",
+        "translated": "Перекладено на {{language}}",
+        "cookiesRejected": "На цьому сайті файли cookie відхилено",
+        "cookiesAccepted": "На цьому сайті файли cookie прийнято",
+        "packMissing": "Ця сторінка мовою {{source}}. Щоб перекласти її, додайте {{target}} на цей телефон.",
+        "get": "Отримати",
+        "needsIos18": "Для перекладу сторінок потрібен iOS 18.",
+        "cannotTranslate": "Цю сторінку не можна перекласти на цьому телефоні.",
+        "popupBlocked": "Заблоковано спливаюче вікно",
+        "googleHandoff": "Вхід через Google відкривається у вашому браузері. Можливо, тут доведеться увійти знову.",
+        "loadError": "Сторінка не завантажилася.",
+        "retry": "Спробувати ще раз"
+      },
+      "resume": {
+        "prompt": "Завершили підписку?",
+        "reload": "Перезавантажити"
+      },
+      "menu": {
+        "showOriginal": "Показати оригінал",
+        "showTranslation": "Показати переклад",
+        "reload": "Перезавантажити",
+        "openInBrowser": "Відкрити в браузері",
+        "share": "Поділитися",
+        "cookiesHere": "Банери з файлами cookie тут",
+        "deleteSiteData": "Видалити дані цього сайту",
+        "siteDataDeleted": "Дані сайту видалено",
+        "keptSubscribed": "Збережено, бо ви підписані на {{publication}}",
+        "keptPreferred": "Збережено, бо ви віддаєте перевагу {{publication}}",
+        "cleared": "Очиститься, коли ви закриєте цю сторінку",
+        "shared": "Цей телефон не може розділяти сайти, тому дані сайтів спільні"
+      },
+      "cookies": {
+        "title": "Банери з файлами cookie",
+        "useDefault": "Використовувати мій вибір за замовчуванням",
+        "off": "Залишити це мені",
+        "reject": "Відхиляти необов'язкові файли cookie",
+        "accept": "Прийняти всі файли cookie"
+      },
+      "settings": {
+        "title": "Браузер",
+        "rowSubtitle": "Банери з файлами cookie і дані сайтів",
+        "keepNote": "Мера зберігає входи лише для сайтів, на які ви підписані або які віддаєте перевагу. Решта очищується, коли ви закриваєте сторінку.",
+        "deleteAll": "Видалити всі дані сайтів",
+        "deleteAllConfirm": "Видалити всі дані сайтів? Ви вийдете з облікового запису на кожному сайті.",
+        "deleteAllDone": "Усі дані сайтів видалено",
+        "delete": "Видалити",
+        "cancel": "Скасувати"
+      }
+    }
+  },
+  "vi": {
+    "browser": {
+      "close": "Đóng",
+      "back": "Quay lại",
+      "forward": "Tiến tới",
+      "more": "Thêm tùy chọn",
+      "secure": "Kết nối an toàn",
+      "state": {
+        "translating": "Đang dịch sang {{language}}",
+        "translated": "Đã dịch sang {{language}}",
+        "cookiesRejected": "Đã từ chối cookie trên trang này",
+        "cookiesAccepted": "Đã chấp nhận cookie trên trang này",
+        "packMissing": "Trang này bằng {{source}}. Tải {{target}} về điện thoại này để dịch trang.",
+        "get": "Tải về",
+        "needsIos18": "Dịch trang cần iOS 18.",
+        "cannotTranslate": "Không thể dịch trang này trên điện thoại này.",
+        "popupBlocked": "Đã chặn một cửa sổ bật lên",
+        "googleHandoff": "Đăng nhập Google sẽ mở trong trình duyệt của bạn. Bạn có thể cần đăng nhập lại tại đây.",
+        "loadError": "Trang này không tải được.",
+        "retry": "Thử lại"
+      },
+      "resume": {
+        "prompt": "Đã đăng ký xong chưa?",
+        "reload": "Tải lại"
+      },
+      "menu": {
+        "showOriginal": "Hiện bản gốc",
+        "showTranslation": "Hiện bản dịch",
+        "reload": "Tải lại",
+        "openInBrowser": "Mở trong trình duyệt",
+        "share": "Chia sẻ",
+        "cookiesHere": "Banner cookie ở đây",
+        "deleteSiteData": "Xóa dữ liệu của trang này",
+        "siteDataDeleted": "Đã xóa dữ liệu trang",
+        "keptSubscribed": "Được giữ lại vì bạn đã đăng ký {{publication}}",
+        "keptPreferred": "Được giữ lại vì bạn ưu tiên {{publication}}",
+        "cleared": "Sẽ xóa khi bạn đóng trang này",
+        "shared": "Điện thoại này không thể tách riêng các trang, nên dữ liệu trang được dùng chung"
+      },
+      "cookies": {
+        "title": "Banner cookie",
+        "useDefault": "Dùng mặc định của tôi",
+        "off": "Để tôi tự quyết",
+        "reject": "Từ chối cookie không bắt buộc",
+        "accept": "Chấp nhận tất cả cookie"
+      },
+      "settings": {
+        "title": "Trình duyệt",
+        "rowSubtitle": "Banner cookie và dữ liệu trang",
+        "keepNote": "Mera chỉ giữ đăng nhập cho các trang bạn đã đăng ký hoặc ưu tiên. Những trang khác sẽ bị xóa khi bạn đóng trang.",
+        "deleteAll": "Xóa toàn bộ dữ liệu trang",
+        "deleteAllConfirm": "Xóa toàn bộ dữ liệu trang? Bạn sẽ bị đăng xuất khỏi mọi trang.",
+        "deleteAllDone": "Đã xóa toàn bộ dữ liệu trang",
+        "delete": "Xóa",
+        "cancel": "Hủy"
+      }
+    }
+  },
+  "zh-CN": {
+    "browser": {
+      "close": "关闭",
+      "back": "返回",
+      "forward": "前进",
+      "more": "更多选项",
+      "secure": "安全连接",
+      "state": {
+        "translating": "正在翻译为{{language}}",
+        "translated": "已翻译为{{language}}",
+        "cookiesRejected": "此网站已拒绝 Cookie",
+        "cookiesAccepted": "此网站已接受 Cookie",
+        "packMissing": "此页面是{{source}}。在这部手机上获取{{target}}即可翻译。",
+        "get": "获取",
+        "needsIos18": "翻译网页需要 iOS 18。",
+        "cannotTranslate": "这部手机无法翻译此页面。",
+        "popupBlocked": "已拦截一个弹窗",
+        "googleHandoff": "Google 登录会在浏览器中打开。你可能需要在这里重新登录。",
+        "loadError": "此页面没有加载成功。",
+        "retry": "重试"
+      },
+      "resume": {
+        "prompt": "订阅完成了吗？",
+        "reload": "重新加载"
+      },
+      "menu": {
+        "showOriginal": "显示原文",
+        "showTranslation": "显示译文",
+        "reload": "重新加载",
+        "openInBrowser": "在浏览器中打开",
+        "share": "分享",
+        "cookiesHere": "此处的 Cookie 提示",
+        "deleteSiteData": "删除此网站的数据",
+        "siteDataDeleted": "网站数据已删除",
+        "keptSubscribed": "因为你订阅了{{publication}}，所以保留",
+        "keptPreferred": "因为你偏好{{publication}}，所以保留",
+        "cleared": "关闭此页面时清除",
+        "shared": "这部手机无法区分网站，因此网站数据是共用的"
+      },
+      "cookies": {
+        "title": "Cookie 提示",
+        "useDefault": "使用我的默认设置",
+        "off": "由我自己决定",
+        "reject": "拒绝可选 Cookie",
+        "accept": "接受所有 Cookie"
+      },
+      "settings": {
+        "title": "浏览器",
+        "rowSubtitle": "Cookie 提示和网站数据",
+        "keepNote": "梅拉只会为你订阅或偏好的网站保留登录状态。其他网站会在你关闭页面时清除。",
+        "deleteAll": "删除所有网站数据",
+        "deleteAllConfirm": "删除所有网站数据？你将退出所有网站的登录。",
+        "deleteAllDone": "已删除所有网站数据",
+        "delete": "删除",
+        "cancel": "取消"
+      }
+    }
+  },
+  "zh-TW": {
+    "browser": {
+      "close": "關閉",
+      "back": "返回",
+      "forward": "前進",
+      "more": "更多選項",
+      "secure": "安全連線",
+      "state": {
+        "translating": "正在翻譯成{{language}}",
+        "translated": "已翻譯成{{language}}",
+        "cookiesRejected": "此網站已拒絕 Cookie",
+        "cookiesAccepted": "此網站已接受 Cookie",
+        "packMissing": "此頁面為{{source}}。請在這支手機上取得{{target}}，才能翻譯。",
+        "get": "取得",
+        "needsIos18": "翻譯頁面需要 iOS 18。",
+        "cannotTranslate": "這支手機無法翻譯此頁面。",
+        "popupBlocked": "已封鎖一個彈出視窗",
+        "googleHandoff": "Google 登入會在你的瀏覽器中開啟。你可能需要在這裡重新登入。",
+        "loadError": "這個頁面無法載入。",
+        "retry": "再試一次"
+      },
+      "resume": {
+        "prompt": "完成訂閱了嗎？",
+        "reload": "重新載入"
+      },
+      "menu": {
+        "showOriginal": "顯示原文",
+        "showTranslation": "顯示譯文",
+        "reload": "重新載入",
+        "openInBrowser": "在瀏覽器中開啟",
+        "share": "分享",
+        "cookiesHere": "此網站的 Cookie 橫幅",
+        "deleteSiteData": "刪除這個網站的資料",
+        "siteDataDeleted": "已刪除網站資料",
+        "keptSubscribed": "因為你訂閱了{{publication}}而保留",
+        "keptPreferred": "因為你偏好{{publication}}而保留",
+        "cleared": "關閉此頁面時清除",
+        "shared": "這支手機無法區分網站，因此網站資料是共用的"
+      },
+      "cookies": {
+        "title": "Cookie 橫幅",
+        "useDefault": "使用我的預設設定",
+        "off": "由我自行決定",
+        "reject": "拒絕選用 Cookie",
+        "accept": "接受所有 Cookie"
+      },
+      "settings": {
+        "title": "瀏覽器",
+        "rowSubtitle": "Cookie 橫幅與網站資料",
+        "keepNote": "梅拉只會為你訂閱或偏好的網站保留登入狀態。其他網站會在你關閉頁面時清除。",
+        "deleteAll": "刪除所有網站資料",
+        "deleteAllConfirm": "要刪除所有網站資料嗎？你將在每個網站上被登出。",
+        "deleteAllDone": "已刪除所有網站資料",
+        "delete": "刪除",
+        "cancel": "取消"
+      }
+    }
+  }
+}

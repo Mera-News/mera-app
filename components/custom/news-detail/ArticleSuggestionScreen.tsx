@@ -286,6 +286,7 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
                                     sourceLanguage={sourceLanguage}
                                     publicationName={suggestion.publication_name}
                                     onOpenUrl={handleArticleUrlPress}
+                                    publicationKey={{ rawName: suggestion.publication_name ?? '', countryCode: suggestion.country_code }}
                                 />
                             </VStack>
                         ) : insecureLink ? (

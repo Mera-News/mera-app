@@ -16,6 +16,7 @@
 // Profile, on TOPICS. A tap edits it; its replacement takes its place on Continue, the old fact goes then.
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
 import { sentenceCase } from '@/components/custom/facts/sentence-case';
+import MeraLogo from '@/components/custom/MeraLogo';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -204,6 +205,8 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const top = readings[0];
   const landing = factChoiceFor(options[0], allStored);
   const showCard = matching && !versions.loading && skippedFor !== text;
+  // Owner: while Mera writes the card (the pause after typing, then the call), its mark stands in the card's place.
+  const writingCard = matching && versions.loading && skippedFor !== text;
 
   return (
     <View style={[styles.root, frame]} testID="onboarding-facts">
@@ -244,6 +247,17 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
       )}
       {/* What people tell Mera, cycling, the same examples as an empty Profile (owner). */}
       {stage === 'pick' && !text ? <ChatSample kind="profile" /> : null}
+      {writingCard ? (
+        <View
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel={t('onboarding.v2.news.reading')}
+          style={styles.writing}
+          testID="onboarding-fact-writing"
+        >
+          <MeraLogo size={56} animated scrollCards />
+        </View>
+      ) : null}
       {showCard ? (
         <FactChoiceCard
           // A new answer is a new card: its selection starts on Mera's first reading.
@@ -300,6 +314,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
 
 const styles = StyleSheet.create({
   root: { gap: 18 },
+  writing: { alignItems: 'center', paddingVertical: 24 },
   topics: { gap: 12, paddingTop: 8 },
   faint: { fontSize: 14, lineHeight: 20 },
   retry: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },

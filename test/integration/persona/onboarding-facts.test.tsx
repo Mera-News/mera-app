@@ -95,6 +95,18 @@ beforeEach(() => {
     onDone.mockClear();
 });
 
+it("shows Mera's mark in the card's place while Mera writes it, then the card", async () => {
+    let answer: (v: unknown) => void = () => undefined;
+    mockClean.mockImplementation(() => new Promise((r) => (answer = r)));
+    await open();
+    await typeAndClose('fiets naar werk');
+    expect(await screen.findByTestId('onboarding-fact-writing')).toBeTruthy();
+    expect(screen.queryByTestId('fact-choice-add-0')).toBeNull();
+    await act(async () => answer([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]));
+    await card();
+    expect(screen.queryByTestId('onboarding-fact-writing')).toBeNull();
+});
+
 describe('find more topics', () => {
     const toFactTopics = async () => {
         mockClean.mockResolvedValue([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]);

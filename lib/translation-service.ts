@@ -1,4 +1,6 @@
-import { onTranslateTask } from 'expo-translate-text';
+import { onPrepareTranslation, onTranslateTask } from 'expo-translate-text';
+import { mlkitTranslate } from '@/lib/lang-packs';
+import { getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import * as Device from 'expo-device';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
@@ -6,6 +8,7 @@ import logger from '@/lib/logger';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
 import { getLanguageNameIn } from '@/lib/algorithms/language-names';
 import { sleep } from '@/lib/utils/sleep';
+import { langPackStatus } from '@/lib/lang-packs';
 import {
     __resetDeviceVerifiedLanguagesForTests,
     clearDeviceVerifiedLanguage,
@@ -60,8 +63,20 @@ export function getNativeLanguageName(code: string | null | undefined): string |
     const match = SUPPORTED_LANGUAGES.find((l) => l.code === canonical)
         ?? SUPPORTED_LANGUAGES.find((l) => l.code === canonical.split('-')[0]);
     if (match) return match.native;
-    return getLanguageName(code);
+    return MLKIT_ENDONYMS[primarySubtag(canonical)] ?? getLanguageName(code);
 }
+
+// Every other language ML Kit translates, in itself (the browser lists them all; Hermes has no
+// Intl.DisplayNames to ask). The app's own 20 come from SUPPORTED_LANGUAGES above.
+const MLKIT_ENDONYMS: Record<string, string> = {
+    af: 'Afrikaans', be: 'Беларуская', bg: 'Български', bn: 'বাংলা', ca: 'Català', cs: 'Čeština',
+    cy: 'Cymraeg', da: 'Dansk', el: 'Ελληνικά', eo: 'Esperanto', et: 'Eesti', fa: 'فارسی', fi: 'Suomi',
+    ga: 'Gaeilge', gl: 'Galego', gu: 'ગુજરાતી', he: 'עברית', hr: 'Hrvatski', ht: 'Kreyòl ayisyen',
+    hu: 'Magyar', is: 'Íslenska', ka: 'ქართული', kn: 'ಕನ್ನಡ', lt: 'Lietuvių', lv: 'Latviešu',
+    mk: 'Македонски', mr: 'मराठी', ms: 'Bahasa Melayu', mt: 'Malti', no: 'Norsk', ro: 'Română',
+    sk: 'Slovenčina', sl: 'Slovenščina', sq: 'Shqip', sv: 'Svenska', sw: 'Kiswahili', ta: 'தமிழ்',
+    te: 'తెలుగు', tl: 'Filipino', ur: 'اردو',
+};
 
 // The app's UI-language list — drives the language picker, the endonym
 // lookup in getNativeLanguageName, and the persona agent's language name
@@ -111,14 +126,20 @@ export function resolveUiLocale(code: string | null | undefined): string | null 
     return canonical && UI_LOCALE_CODES.has(canonical) ? canonical : null;
 }
 
-// Google Translate's `tl` (target-language) param doesn't accept the
-// script-suffixed BCP-47 codes the app uses for Chinese — it wants the
-// region-based `zh-CN` / `zh-TW`. Every other SUPPORTED_LANGUAGES code
-// passes through unchanged.
+// Google Translate's `tl` wants the region codes for Chinese, not the app's script codes.
 const GOOGLE_TRANSLATE_CODE_MAP: Record<string, string> = {
     'zh-Hans': 'zh-CN',
     'zh-Hant': 'zh-TW',
 };
+
+/**
+ * The article page through Google Translate, in the app language. Only for an article this phone
+ * cannot translate (owner): the page goes through Google, so it is the reader's tap, never a fallback.
+ */
+export function buildGoogleTranslateUrl(articleUrl: string, appLanguage: string): string {
+    const tl = GOOGLE_TRANSLATE_CODE_MAP[appLanguage] ?? appLanguage;
+    return `https://translate.google.com/translate?sl=auto&tl=${tl}&u=${encodeURIComponent(articleUrl)}`;
+}
 
 /**
  * The language code to hand the NATIVE translator, which is not always the
@@ -140,22 +161,31 @@ const GOOGLE_TRANSLATE_CODE_MAP: Record<string, string> = {
  * iOS is passed through unchanged: Apple's Translation framework takes BCP-47
  * and needs the script subtag to tell the two Chinese scripts apart.
  */
+/**
+ * The feed's native calls on iOS go to ML Kit (source 'en', the feed translates English titles)
+ * unless the reader is on Apple's path (Traditional Chinese) or this build has no ML Kit.
+ * Android keeps expo-translate-text, which runs the same ML Kit models and downloads them itself.
+ */
+export function mlkitFeed(targetLangCode: string): boolean {
+    return Platform.OS === 'ios' && usesMlKit(targetLangCode) && mlkitCodeOf(targetLangCode) !== null;
+}
+
+/**
+ * The feed never reaches this with a model missing (isNativeCallGated skips it and the launch
+ * download fetches the pair). Only the language-switch probe can: it downloads inside its own 90s call.
+ */
+async function mlkitFeedCall(input: NativeInput, targetLangCode: string): Promise<{ translatedTexts?: unknown }> {
+    const tgt = mlkitCodeOf(targetLangCode) as string;
+    if (!(await getModels(['en', tgt]))) throw new Error('Language models did not download');
+    const keys = typeof input === 'string' ? null : Object.keys(input);
+    const out = await mlkitTranslate(keys ? keys.map((k) => (input as Record<string, string>)[k]) : [input as string], 'en', tgt);
+    return { translatedTexts: keys ? Object.fromEntries(keys.map((k, i) => [k, out[i]])) : out[0] };
+}
+
 function nativeTargetLangCode(targetLangCode: string): string {
     if (Platform.OS !== 'android') return targetLangCode;
     const canonical = canonicalizeLanguageCode(targetLangCode) ?? targetLangCode;
     return primarySubtag(canonical);
-}
-
-/**
- * Build a Google Translate URL that opens the given article page translated
- * into the user's app language. `sl=auto` lets Google auto-detect the source
- * (avoids source-code mapping issues); `tl` is the app language mapped through
- * GOOGLE_TRANSLATE_CODE_MAP. Google redirects to the proxied `*.translate.goog`
- * page.
- */
-export function buildGoogleTranslateUrl(articleUrl: string, appLanguage: string): string {
-    const tl = GOOGLE_TRANSLATE_CODE_MAP[appLanguage] ?? appLanguage;
-    return `https://translate.google.com/translate?sl=auto&tl=${tl}&u=${encodeURIComponent(articleUrl)}`;
 }
 
 // Apple's on-device translation (the Translate button in the in-app Safari
@@ -268,6 +298,13 @@ export function getArticleTranslationSupport(
         return { status: 'not-translatable', reason: 'no-translator' };
     }
 
+    // ML Kit translates the page (the in-app browser), so Apple's per-language iOS table does not apply.
+    if (usesMlKit(appLanguage) && mlkitAvailable()) {
+        return mlkitCodeOf(canonical) && mlkitCodeOf(appLanguage)
+            ? { status: 'translatable' }
+            : { status: 'not-translatable', reason: 'unsupported-language' };
+    }
+
     const required = IOS_TRANSLATION_MIN_VERSION[canonical]
         ?? IOS_TRANSLATION_MIN_VERSION[primarySubtag(canonical)];
     if (required === undefined) {
@@ -328,6 +365,8 @@ export function canTranslateIntoLanguage(
         );
     }
     if (Platform.OS !== 'ios') return false;
+    // ML Kit runs on the app's minimum iOS, so Apple's per-language iOS floor does not apply.
+    if (mlkitFeed(targetLangCode)) return true;
 
     const canonical = canonicalizeLanguageCode(targetLangCode) ?? targetLangCode;
     const required = IOS_TRANSLATION_MIN_VERSION[canonical]
@@ -345,7 +384,7 @@ export function canTranslateIntoLanguage(
 // Translation availability breaker
 // ─────────────────────────────────────────────────────────────────────────────
 //
-// THE BUG THIS EXISTS FOR. Apple's `.translationTask` presents a system
+// APPLE PATH ONLY (ML Kit shows no sheet; see mlkitFeed). THE BUG THIS EXISTS FOR. Apple's `.translationTask` presents a system
 // "Download language" sheet from INSIDE the native call whenever the target
 // language's assets aren't installed (expo-translate-text's
 // ios/TranslationViews.swift). Each sheet belongs to exactly one call — the
@@ -613,6 +652,10 @@ const availabilityListeners = new Set<() => void>();
 function notifyAvailabilityChanged(): void {
     availabilityListeners.forEach((listener) => listener());
 }
+
+// The gate for an ML Kit language reads the models on the phone: a model landing lifts it, and the
+// nodes that were skipped ask again.
+useLanguageModels.subscribe(() => notifyAvailabilityChanged());
 
 function recordTranslationSuccess(targetLangCode: string): void {
     const newlyVerified = !verifiedLanguages.has(targetLangCode);
@@ -900,6 +943,9 @@ export function __resetTranslationStateForTests(): void {
 function isNativeCallGated(targetLangCode: string): boolean {
     if (Platform.OS !== 'ios') return false;
     if (targetLangCode === 'en') return false;
+    // ML Kit shows no sheet, so there is nothing to verify before asking.
+    // A missing model is a download, not a call: skip (no block, no glyph) until it lands; the models store notifies.
+    if (mlkitFeed(targetLangCode)) return !modelsOnPhone(['en', mlkitCodeOf(targetLangCode) as string]);
     return !verifiedLanguages.has(targetLangCode);
 }
 
@@ -1101,8 +1147,10 @@ function callNativeWithTimeout(
     targetLangCode: string,
     timeoutMs: number,
     ctx?: TranslationTaskContext,
+    // false for page batches: their late answers must not touch the feed's verified set, cache or abandoned map
+    feed = true,
 ): Promise<unknown> {
-    const call = onTranslateTask({
+    const call: Promise<{ translatedTexts?: unknown } | undefined> = feed && mlkitFeed(targetLangCode) ? mlkitFeedCall(input, targetLangCode) : onTranslateTask({
         input,
         // The app's canonical code is NOT always what the native translator
         // accepts — see nativeTargetLangCode. Every other use of
@@ -1130,7 +1178,7 @@ function callNativeWithTimeout(
             // handler is attached first, so on an ordinary success it runs
             // BEFORE the race settles, and that check logged every instant
             // success as late.
-            if (!timedOut) return;
+            if (!timedOut || !feed) return;
             // Landed after we gave up. Record the verification and hand each
             // text to the sink, so the next render reads it from the cache.
             const raw = result?.translatedTexts;
@@ -1163,7 +1211,7 @@ function callNativeWithTimeout(
                     new Promise((r) => setTimeout(() => r(undefined), NATIVE_SETTLE_CEILING_MS)),
                 ]);
                 ctx.holdSlotUntil(settled);
-                rememberAbandoned(input, targetLangCode, settled);
+                if (feed) rememberAbandoned(input, targetLangCode, settled);
             }
             reject(new TranslationTimeoutError(timeoutMs));
         }, timeoutMs);
@@ -1731,4 +1779,166 @@ export async function translateTexts(
         results.push(await translateText(text, targetLangCode));
     }
     return results;
+}
+
+// ---------------------------------------------------------------------------
+// Page batches (the in-app browser's on-device page translation)
+// ---------------------------------------------------------------------------
+
+/** Consecutive failed native calls for one language pair before the pair is skipped for the session. */
+const PAGE_BREAKER_FAILURES = 3;
+const PAGE_BATCH_MAX_ITEMS = 40;
+const PAGE_BATCH_MAX_CHARS = 4000;
+
+let pageEpoch = 0;
+const pageFailures = new Map<string, number>();
+const packChecks = new Map<string, Promise<boolean>>();
+
+/** A new page (or a toggle) supersedes every page batch still waiting: those resolve nulls. */
+export function bumpPageEpoch(): number {
+    pageEpoch += 1;
+    packChecks.clear(); // older epochs are never read again: their batches return before the check
+    return pageEpoch;
+}
+
+export function __resetPageTranslationForTests(): void {
+    pageEpoch = 0;
+    pageFailures.clear();
+    packChecks.clear();
+}
+
+/** Asked once per pair per epoch. Never lets the native call download a pack or show Apple's sheet. */
+function packInstalled(source: string, target: string, epoch: number): Promise<boolean> {
+    const key = `${epoch}|${source}|${target}`;
+    let check = packChecks.get(key);
+    if (!check) {
+        check = langPackStatus(source, target).then((s) => s === 'installed');
+        packChecks.set(key, check);
+    }
+    return check;
+}
+
+/**
+ * Translate one page batch with the page's REAL source language, in ONE native call through the
+ * shared one-slot queue. Resolves null per text (keep the original) when the batch is stale, the
+ * pack is not installed, the pair's breaker is open, or the call failed.
+ */
+export async function translatePageBatch(
+    texts: string[],
+    source: string,
+    target: string,
+    opts: { epoch: number; priority?: number; /** ML Kit path: codes are the app's, the models are the store's */ mlkit?: boolean },
+): Promise<(string | null)[]> {
+    const nulls = texts.map(() => null);
+    // The texts come from an untrusted page: bound what can hold the one native slot.
+    let kept = 0;
+    for (let chars = 0; kept < Math.min(texts.length, PAGE_BATCH_MAX_ITEMS); kept++) {
+        chars += texts[kept].length;
+        if (chars > PAGE_BATCH_MAX_CHARS && kept > 0) break;
+    }
+    if (kept < texts.length) {
+        const head = await translatePageBatch(texts.slice(0, kept), source, target, opts);
+        return [...head, ...texts.slice(kept).map(() => null)];
+    }
+    const pair = `${source}|${target}`;
+    // ML Kit rejects script-suffixed tags (zh-Hans), so the pack check needs the mapped codes too.
+    const src = Platform.OS === 'android' ? nativeTargetLangCode(source) : source;
+    const tgt = nativeTargetLangCode(target);
+    const stale = () => opts.epoch < pageEpoch;
+    if (texts.length === 0 || stale() || (pageFailures.get(pair) ?? 0) >= PAGE_BREAKER_FAILURES) return nulls;
+
+    // Epoch-exempt in the queue: a route change must not drop a page batch, only a newer page does.
+    const result = await enqueueTranslationTask(
+        async (ctx): Promise<(string | null)[]> => {
+            if (stale() || (pageFailures.get(pair) ?? 0) >= PAGE_BREAKER_FAILURES) return nulls;
+            const generation = getTranslationBackgroundGeneration();
+            if (opts.mlkit) {
+                const from = mlkitCodeOf(source), to = mlkitCodeOf(target);
+                // The models were fetched before the batch was asked for; never download from the slot.
+                if (!from || !to || !modelsOnPhone([from, to])) return nulls;
+                let timer: ReturnType<typeof setTimeout> | undefined;
+                try {
+                    const out = await Promise.race([
+                        mlkitTranslate(texts, from, to),
+                        new Promise<never>((_, rej) => {
+                            timer = setTimeout(() => rej(new TranslationTimeoutError(TRANSLATE_CALL_TIMEOUT_MS)), TRANSLATE_CALL_TIMEOUT_MS);
+                        }),
+                    ]);
+                    pageFailures.delete(pair);
+                    return texts.map((_, i) => (typeof out?.[i] === 'string' ? out[i] : null));
+                } catch (err) {
+                    if (isTranslationQueueActive() && getTranslationBackgroundGeneration() === generation) {
+                        pageFailures.set(pair, (pageFailures.get(pair) ?? 0) + 1);
+                        logger.warn('[TranslationService] Page batch failed', { source, target, error: err instanceof Error ? err.message : String(err) });
+                    }
+                    return nulls;
+                } finally {
+                    if (timer) clearTimeout(timer);
+                }
+            }
+            if (!(await packInstalled(src, tgt, opts.epoch))) return nulls;
+            const input: Record<string, string> = {};
+            texts.forEach((text, i) => {
+                input[String(i)] = text;
+            });
+            try {
+                const raw = await callNativeWithTimeout(
+                    input,
+                    src,
+                    target,
+                    TRANSLATE_CALL_TIMEOUT_MS,
+                    ctx,
+                    false,
+                );
+                pageFailures.delete(pair);
+                return texts.map((_, i) => keyedAnswer(raw, String(i)));
+            } catch (err) {
+                // Away from the app is not the pair's fault.
+                if (isTranslationQueueActive() && getTranslationBackgroundGeneration() === generation) {
+                    pageFailures.set(pair, (pageFailures.get(pair) ?? 0) + 1);
+                    logger.warn('[TranslationService] Page batch failed', {
+                        source,
+                        target,
+                        error: err instanceof Error ? err.message : String(err),
+                    });
+                }
+                return nulls;
+            }
+        },
+        { epoch: null, priority: opts.priority, label: 'page' },
+    );
+    return isDropped(result) ? nulls : result;
+}
+
+/** A model download can take far longer than a translation. */
+const PREPARE_CALL_TIMEOUT_MS = 180_000;
+
+/**
+ * Apple path only (Traditional Chinese on iOS; ML Kit pages use getModels). Download a page's language pair. The ONLY page-translation path allowed to show Apple's
+ * download sheet, so it runs only from the reader's tap on Get. Goes through the same one slot,
+ * so it never overlaps a translation call. True once the pair is prepared.
+ */
+export async function preparePageLanguage(source: string, target: string): Promise<boolean> {
+    const src = Platform.OS === 'android' ? nativeTargetLangCode(source) : source;
+    const tgt = nativeTargetLangCode(target);
+    try {
+        const result = await enqueueTranslationTask(
+            async (ctx) => {
+                if (Platform.OS === 'android') {
+                    // shortcut: this download holds the one translation slot for up to 180 s and nothing cancels it when the browser closes, so feed translation waits behind it; give the fetch its own lane or release it on close once measured on a device.
+                    // expo-translate-text has no prepare on Android: a translate call is what makes ML Kit fetch the model.
+                    await callNativeWithTimeout({ '0': '.' }, src, target, PREPARE_CALL_TIMEOUT_MS, ctx, false);
+                    return true;
+                }
+                return (await onPrepareTranslation({ sourceLangCode: src, targetLangCode: tgt })).status === 'prepared';
+            },
+            { epoch: null, label: 'prepare' },
+        );
+        if (isDropped(result) || !result) return false;
+        packChecks.clear(); // the next check must see the new pack
+        return true;
+    } catch (err) {
+        logger.warn('[TranslationService] Prepare failed', { source, target, error: err instanceof Error ? err.message : String(err) });
+        return false;
+    }
 }

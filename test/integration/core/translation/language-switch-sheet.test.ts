@@ -1,4 +1,4 @@
-// Settings > Language and first launch wait for Apple's download sheet the same way: the notice
+// Settings > Language and first launch wait for Apple's download sheet the same way (Traditional Chinese on iOS, the one Apple path; ML Kit shows no sheet and no notice): the notice
 // never gives up while the sheet is (or was) up, and the language is applied when the download
 // completes, however long it takes. Real translation-service, queue, app-language store, i18n and
 // DB; the native translator (expo-translate-text), AppState and the clock are the only fakes.
@@ -48,7 +48,7 @@ test('no give-up while the sheet is up, and the language applies when the downlo
     const onCommitted = jest.fn();
     const { result } = await settingsPath(onCommitted);
 
-    await act(() => result.current.sw.requestSwitch('ar'));
+    await act(() => result.current.sw.requestSwitch('zh-Hant'));
     // preview: false, so the UI strings stay where they were while the probe runs.
     expect(i18n.language).toBe('en');
     await act(flushQueue);
@@ -61,7 +61,7 @@ test('no give-up while the sheet is up, and the language applies when the downlo
         setAppState('active');
     });
     await act(() => jest.advanceTimersByTime(30_000));
-    expect(result.current.notice.noticeCode).toBe('ar');
+    expect(result.current.notice.noticeCode).toBe('zh-Hant');
     expect(result.current.sw.busy).toBe(true);
 
     // The download completes long after the no-sheet window.
@@ -69,10 +69,10 @@ test('no give-up while the sheet is up, and the language applies when the downlo
         nativeAnswers[0]({ translatedTexts: 'مرحبا' });
         await flushQueue();
     });
-    expect(useAppLanguageStore.getState().appLanguage).toBe('ar');
-    expect(i18n.language).toBe('ar');
-    expect(await getSetting('app_language')).toBe('ar');
-    expect(onCommitted).toHaveBeenCalledWith('ar', 'en');
+    expect(useAppLanguageStore.getState().appLanguage).toBe('zh-Hant');
+    expect(i18n.language).toBe('zh-Hant');
+    expect(await getSetting('app_language')).toBe('zh-Hant');
+    expect(onCommitted).toHaveBeenCalledWith('zh-Hant', 'en');
     expect(result.current.sw.busy).toBe(false);
     expect(result.current.notice.noticeCode).toBeNull();
 });
@@ -84,18 +84,18 @@ test('with no sign of a sheet the switch still waits, and applies when the downl
     const onCommitted = jest.fn();
     const { result } = await settingsPath(onCommitted);
 
-    await act(() => result.current.sw.requestSwitch('ar'));
+    await act(() => result.current.sw.requestSwitch('zh-Hant'));
     await act(flushQueue);
     await act(() => jest.advanceTimersByTime(30_000));
     expect(result.current.sw.busy).toBe(true);
-    expect(result.current.notice.noticeCode).toBe('ar');
+    expect(result.current.notice.noticeCode).toBe('zh-Hant');
 
     await act(async () => {
         nativeAnswers[0]({ translatedTexts: 'مرحبا' });
         await flushQueue();
     });
-    expect(useAppLanguageStore.getState().appLanguage).toBe('ar');
-    expect(onCommitted).toHaveBeenCalledWith('ar', 'en');
+    expect(useAppLanguageStore.getState().appLanguage).toBe('zh-Hant');
+    expect(onCommitted).toHaveBeenCalledWith('zh-Hant', 'en');
 });
 
 test('closing the sheet is a cancel: the language stays, nothing is blocked, and a retry asks again', async () => {
@@ -135,14 +135,14 @@ describe('Android (ML Kit downloads with no sheet)', () => {
         Platform.OS = os;
     });
 
-    test('the notice shows while the pack downloads, with no give-up, and the language applies when it lands', async () => {
+    test('no notice while the pack downloads, with no give-up, and the language applies when it lands', async () => {
         const onCommitted = jest.fn();
         const { result } = await settingsPath(onCommitted);
 
         await act(() => result.current.sw.requestSwitch('nl'));
         await act(flushQueue);
         await act(() => jest.advanceTimersByTime(30_000));
-        expect(result.current.notice.noticeCode).toBe('nl');
+        expect(result.current.notice.noticeCode).toBeNull(); // no sheet, so no notice
         expect(result.current.sw.busy).toBe(true);
 
         await act(async () => {

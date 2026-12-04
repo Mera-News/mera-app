@@ -6,6 +6,7 @@ import { Appear } from '@/components/ui/appear';
 import type { DeviceSignInSuccess } from '../useAuthScreen';
 import DisclaimerStage from './DisclaimerStage';
 import LanguageStage from './LanguageStage';
+import PageLanguagesStage from './PageLanguagesStage';
 
 interface FirstLaunchTrackProps {
     /** The phone can sign in; false shows the unsupported block in place of Continue. */
@@ -16,11 +17,11 @@ interface FirstLaunchTrackProps {
     onSignedIn: (result: DeviceSignInSuccess) => void;
 }
 
-type Step = 'language' | 'disclaimer';
+type Step = 'language' | 'pageLanguages' | 'disclaimer';
 
 /**
  * The first-launch track for a device with no remembered account: the language
- * list, then the disclaimer whose "I agree" is the phone sign-in. Flat ground,
+ * list, then the page-language notice, then the disclaimer whose "I agree" is the phone sign-in. Flat ground,
  * no logo, no tour. Android Back leaves the app on the language list (nothing
  * is behind it) and returns to it from the disclaimer.
  */
@@ -31,7 +32,7 @@ export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, on
         // useLanguageSwitch registers its own handler while a pick runs; it is added later, so it answers first.
         const sub = BackHandler.addEventListener('hardwareBackPress', () => {
             if (step === 'language') BackHandler.exitApp();
-            else setStep('language');
+            else setStep(step === 'disclaimer' ? 'pageLanguages' : 'language');
             return true;
         });
         return () => sub.remove();
@@ -39,7 +40,7 @@ export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, on
 
     const proceed = useCallback(async () => {
         await getStarted();
-        setStep('disclaimer');
+        setStep('pageLanguages');
     }, [getStarted]);
 
     return (
@@ -47,6 +48,8 @@ export default function FirstLaunchTrack({ canUsePhone, getStarted, starting, on
             <Appear key={step} style={styles.root}>
                 {step === 'language' ? (
                     <LanguageStage canUsePhone={canUsePhone} onContinue={proceed} starting={starting} />
+                ) : step === 'pageLanguages' ? (
+                    <PageLanguagesStage onContinue={() => setStep('disclaimer')} />
                 ) : (
                     <DisclaimerStage canUsePhone={canUsePhone} onSignedIn={onSignedIn} />
                 )}

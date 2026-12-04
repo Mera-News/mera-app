@@ -65,7 +65,12 @@
       "privacy": "プライバシーポリシー",
       "terms": "利用規約",
       "faq": "よくある質問",
-      "deviceId": "この電話のIDは、アカウントを安全に保つためだけに使われます。"
+      "deviceId": "この電話のIDは、アカウントを安全に保つためだけに使われます。",
+      "pageLanguages": {
+        "title": "メラニュースは、スマホの中のすべてのサイトを翻訳します。",
+        "body": "新しい言語のページを初めて開くとき、その言語を一度だけダウンロードします。",
+        "bodyApple": "新しい言語のページを初めて開くとき、スマホが一度だけダウンロードするか確認します。"
+      }
     }
   },
   "account": {
@@ -312,17 +317,13 @@
     "sourceCountryGlobal": "グローバル",
     "sourceCountryA11y": "発信国: {{country}}。タップで国名を表示し、国名をタップするとその国の媒体を表示します。",
     "readOn": "{{publication}}で読む",
-    "readOnGoogleTranslate": "Google 翻訳で読む",
     "linkUnavailable": "このリンクを安全に開くことができないため、ここでは利用できません。",
     "relatedFromSubscriptions": "購読中のメディアから",
     "relatedLoadFailed": "関連記事を読み込めませんでした。",
-    "translateBlockedNote": "Google 翻訳をブロックするサイトがあります。ページが開かない場合はサイトで開いてください。",
-    "translateBlockedOn": "一部のサイトはGoogle 翻訳をブロックします。読み込めない場合は、{{publication}}で開いてください。",
     "youCameFromHere": "ここから来ました",
-    "howToTranslate": "翻訳のしかた",
-    "aboutGoogleTranslate": "Google 翻訳について",
-    "googleTranslateBody": "Google 翻訳はこの記事を{{language}}で表示します。ページは Google を経由して開くため、どの記事を読んでいるかが Google に伝わります。",
-    "readOnGoogleTranslateA11y": "Google 翻訳で読む、メラの外で開きます"
+    "readOnGoogleTranslate": "Google 翻訳で読む",
+    "readOnGoogleTranslateA11y": "Google 翻訳で読む、メラの外で開きます",
+    "translationWarning": "このサイトの一部は翻訳されない場合があります。"
   },
   "sources": {
     "publishers": "出版社",
@@ -3311,5 +3312,87 @@
     "seenHint": "オン：一覧にはまだ見ていないストーリーだけが表示されます。オフ：見たストーリーも一覧に残り、新しいものの後ろに並びます。読んでいる間は何も動きません。",
     "highTitle": "まだ見ていない高優先のストーリーを上に残す",
     "highHint": "オン：まだ見ていない高優先のストーリーは、古くても一番上に残ります。オフ：12時間後に下へ移り、24時間後にはさらに下へ移ります。"
+  },
+  "browser": {
+    "close": "閉じる",
+    "back": "戻る",
+    "more": "その他のオプション",
+    "secure": "安全な接続",
+    "state": {
+      "translating": "{{language}}に翻訳しています",
+      "cookiesRejected": "このサイトのCookieを拒否しました",
+      "cookiesAccepted": "このサイトのCookieを許可しました",
+      "packMissing": "このページは{{source}}です。翻訳するには、この電話に{{target}}を追加してください。",
+      "get": "追加",
+      "needsIos18": "ページの翻訳にはiOS 18が必要です。",
+      "cannotTranslate": "この電話ではこのページを翻訳できません。",
+      "popupBlocked": "ポップアップをブロックしました",
+      "googleHandoff": "Googleのログインはブラウザで開きます。ここでもう一度ログインが必要になる場合があります。",
+      "loadError": "このページを読み込めませんでした。",
+      "retry": "もう一度試す"
+    },
+    "resume": {
+      "prompt": "購読の手続きは終わりましたか？",
+      "reload": "再読み込み"
+    },
+    "menu": {
+      "reload": "再読み込み",
+      "openInBrowser": "ブラウザで開く",
+      "share": "共有",
+      "cookiesHere": "このサイトのCookieバナー",
+      "deleteSiteData": "このサイトのデータを削除",
+      "siteDataDeleted": "サイトのデータを削除しました",
+      "keptSubscribed": "{{publication}}を購読しているため残しています",
+      "keptPreferred": "{{publication}}を優先しているため残しています",
+      "cleared": "このページを閉じると消去されます",
+      "shared": "この電話ではサイトを分けられないため、サイトのデータは共有されます",
+      "deleteSiteTitle": "このサイトのデータを削除しますか？",
+      "deleteSiteBody": "{{site}}からサインアウトされます。"
+    },
+    "cookies": {
+      "title": "Cookieバナー",
+      "useDefault": "初期設定を使う",
+      "off": "自分で決める",
+      "reject": "任意のCookieを拒否",
+      "accept": "すべてのCookieを許可"
+    },
+    "settings": {
+      "title": "ブラウザ",
+      "rowSubtitle": "Cookieバナーとサイトのデータ",
+      "keepNote": "メラニュースは、購読中または優先しているサイトのログイン情報だけを残します。それ以外のサイトは、ページを閉じると消去されます。",
+      "deleteAll": "すべてのサイトのデータを削除",
+      "deleteAllConfirm": "すべてのサイトのデータを削除しますか？すべてのサイトからログアウトされます。",
+      "deleteAllDone": "すべてのサイトのデータを削除しました",
+      "delete": "削除",
+      "cancel": "キャンセル"
+    },
+    "lang": {
+      "title": "次の言語で表示",
+      "original": "原文",
+      "notOnPhone": "まだこの電話にありません",
+      "getting": "{{language}}をこの電話に準備しています",
+      "chipLabel": "ページの言語：{{language}}。言語を変更",
+      "getFailed": "{{language}}をダウンロードできませんでした。もう一度お試しください。"
+    },
+    "languages": {
+      "row": "ページの言語",
+      "statement": "これらの言語のページは、この電話で翻訳されます。",
+      "onPhone": "この電話にあり",
+      "getting": "準備中…",
+      "get": "追加",
+      "downloadAll": "すべての言語をダウンロード · {{size}}",
+      "delete": "{{language}}を削除",
+      "getA11y": "{{language}}を追加"
+    },
+    "bar": {
+      "translating": "翻訳しています"
+    }
+  },
+  "languageDownloads": {
+    "getting": "{{language}}を準備中",
+    "gettingAll": "言語を準備中 · {{done}}/{{total}}",
+    "ready": "{{language}}の準備完了",
+    "allReady": "すべての言語の準備完了",
+    "failed": "{{language}}をダウンロードできませんでした"
   }
 }

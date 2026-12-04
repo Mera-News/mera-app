@@ -16,6 +16,7 @@ import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { checkRequirements } from '@/lib/mera-protocol-toolkit/core/systemRequirements';
 import { useColors } from '@/lib/theme/tokens';
+import { useStartupModels } from '@/lib/translation/use-startup-models';
 import {
     getNativeLanguageName,
     isTranslationVerified,
@@ -114,12 +115,15 @@ export default function SystemCheckStage({ onContinue, withLogo = true, testID =
 
     const blocked = useTranslationBlocked(appLanguage) != null;
     const verified = useSyncExternalStore(subscribeTranslationAvailability, () => isTranslationVerified(appLanguage));
-    const languageStatus = languageCheckStatus({
+    const startup = languageCheckStatus({
         appLanguage,
         verified,
         blocked,
         isPhysicalDevice: Device.isDevice !== false,
     });
+    // A launch download that failed ends the wait with a warning instead of a row that never settles.
+    const modelsFailed = useStartupModels(appLanguage, startup === 'checking').failed;
+    const languageStatus = modelsFailed ? 'needs-english' : startup;
 
     const [saving, setSaving] = useState(false);
     const ready = shown >= rowCount && languageStatus === 'passed';

@@ -36,7 +36,7 @@ export function isMotionAllowed(lite: boolean, systemReduceMotion: boolean): boo
  * import. A change needs a relaunch to reach this gate, as it does for
  * Reanimated itself.
  */
-function systemReduceMotion(): boolean {
+export function systemReduceMotion(): boolean {
     return (globalThis as { _REANIMATED_IS_REDUCED_MOTION?: boolean })._REANIMATED_IS_REDUCED_MOTION === true;
 }
 
@@ -44,7 +44,9 @@ function systemReduceMotion(): boolean {
  * Whether a loop runs: someone is looking (`useAnimationsActive`), motion is
  * allowed, and the caller has not asked for a still frame. A loop that shows
  * work in progress is no exception: Lite = no motion, and a text line beside
- * it carries the state.
+ * it carries the state. One owner exception: the browser's translating sweep
+ * (`components/custom/browser/TranslatingSweep`) runs on Lite too and stops
+ * only for Reduce Motion (`systemReduceMotion`).
  */
 export function loopRuns(onScreen: boolean, motionAllowed: boolean, still = false): boolean {
     return onScreen && motionAllowed && !still;

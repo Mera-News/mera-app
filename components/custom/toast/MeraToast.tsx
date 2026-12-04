@@ -3,6 +3,7 @@ import { tint, useColors, useThemeMode, type ThemeColors } from '@/lib/theme/tok
 import { Bell, Check, CircleAlert, Info, TriangleAlert, type LucideIcon } from 'lucide-react-native';
 import React, { useEffect } from 'react';
 import { AccessibilityInfo, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import DeterminateBar from './DeterminateBar';
 import IndeterminateBar from './IndeterminateBar';
 
 /**
@@ -41,8 +42,11 @@ export interface MeraToastProps {
     body?: string;
     /** At most two are drawn. */
     actions?: readonly ToastActionSpec[];
-    /** Work in flight: a 3px bar along the bottom edge, still under Reduce Motion and Lite. */
-    progress?: boolean;
+    /**
+     * Work in flight: a 3px bar along the bottom edge. `true` sweeps (still under Reduce Motion and
+     * Lite); a number in 0..1 fills that share, with no motion.
+     */
+    progress?: boolean | number;
     progressTestID?: string;
     /** What a screen reader hears when the card reaches the front (default: title, then body). */
     announcement?: string;
@@ -259,15 +263,26 @@ export default function MeraToast({
                         ))}
                     </View>
                 ) : null}
-                {progress ? (
+                {progress !== false ? (
                     <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }}>
-                        <IndeterminateBar
-                            width={width - 2}
-                            height={3}
-                            color={c.accentMark}
-                            trackColor={tint(c.ink, 0.06)}
-                            testID={progressTestID}
-                        />
+                        {typeof progress === 'number' ? (
+                            <DeterminateBar
+                                width={width - 2}
+                                fraction={progress}
+                                height={3}
+                                color={c.accentMark}
+                                trackColor={tint(c.ink, 0.06)}
+                                testID={progressTestID}
+                            />
+                        ) : (
+                            <IndeterminateBar
+                                width={width - 2}
+                                height={3}
+                                color={c.accentMark}
+                                trackColor={tint(c.ink, 0.06)}
+                                testID={progressTestID}
+                            />
+                        )}
                     </View>
                 ) : null}
             </View>

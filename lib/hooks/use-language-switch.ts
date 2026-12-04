@@ -8,6 +8,7 @@ import {
     TranslationProbeOutcome,
 } from '@/lib/translation-service';
 import { previewLanguage } from '@/lib/i18n';
+import { noteSwitchTarget } from '@/lib/translation/language-models';
 import logger from '@/lib/logger';
 
 /**
@@ -191,6 +192,8 @@ export function useLanguageSwitch(options: UseLanguageSwitchOptions = {}) {
     const finish = useCallback(() => {
         generationRef.current += 1;
         revertPreview();
+        // The app language is settled either way; a download still running speaks it, not the abandoned pick.
+        noteSwitchTarget(null);
         setPendingCode(null);
     }, [revertPreview]);
 
@@ -315,6 +318,7 @@ export function useLanguageSwitch(options: UseLanguageSwitchOptions = {}) {
         () => () => {
             generationRef.current += 1;
             revertPreview();
+            noteSwitchTarget(null);
         },
         [revertPreview],
     );

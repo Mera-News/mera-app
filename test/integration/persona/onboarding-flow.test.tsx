@@ -18,6 +18,7 @@ import * as notificationService from '@/lib/notification-service';
 import { initI18nEn } from '@/test/helpers';
 import { resetPickSlots } from '@/lib/onboarding-data/slots';
 
+jest.mock('react-native-keyboard-controller', () => require('react-native-keyboard-controller/jest'));
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/lib/onboarding-data/background', () => ({
     startOnboardingBackgroundWork: jest.fn(),

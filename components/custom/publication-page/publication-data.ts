@@ -26,6 +26,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 export {
     usePublicationProfile,
+    usePublicationReadingCriteria,
     type PublicationProfileKey,
 } from '@/lib/publication-profile-service';
 export { usePublicationArticles } from '@/lib/hooks/use-publication-articles';

@@ -10,6 +10,7 @@ import logger from '@/lib/logger';
 import { inlineSign } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext';
+import { openPublisherSite } from '@/lib/browser/open-site';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback } from 'react';
@@ -69,6 +70,8 @@ interface PublicationHeaderBadge {
 interface PublicationHeaderProps {
     /** The name as displayed (display name when the app language has one). */
     readonly displayName: string;
+    /** The raw publication name, which decides whether the site's data is kept. Defaults to the display name. */
+    readonly publicationName?: string;
     /** The publication's homepage; no link without one. */
     readonly homepageUrl?: string | null;
     /** "India · English · General news". Omitted when there is nothing to say. */
@@ -137,6 +140,7 @@ const ScoreArc: React.FC<{ readonly score: number }> = ({ score }) => {
  */
 const PublicationHeader: React.FC<PublicationHeaderProps> = ({
     displayName,
+    publicationName,
     homepageUrl,
     details,
     badge,
@@ -153,10 +157,10 @@ const PublicationHeader: React.FC<PublicationHeaderProps> = ({
 
     const openWebsite = useCallback(() => {
         if (!url) return;
-        openInAppBrowser(url).catch((error) => {
+        openPublisherSite({ url, publicationName: publicationName ?? displayName }).catch((error) => {
             logger.captureException(error, { tags: { screen: 'PublicationPage', method: 'openWebsite' } });
         });
-    }, [url]);
+    }, [url, publicationName, displayName]);
 
     // The score text's rendered line: the in-app scale sets lineHeight, and React Native then multiplies
     // it by the OS font scale, capped as the ui Text caps it. Reserve and the arc box use the same line,

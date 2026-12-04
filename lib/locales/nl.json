@@ -65,7 +65,12 @@
       "privacy": "Privacybeleid",
       "terms": "Servicevoorwaarden",
       "faq": "FAQ",
-      "deviceId": "Het ID van deze telefoon wordt alleen gebruikt om je account veilig te houden."
+      "deviceId": "Het ID van deze telefoon wordt alleen gebruikt om je account veilig te houden.",
+      "pageLanguages": {
+        "title": "Mera News vertaalt elke site op je telefoon.",
+        "body": "De eerste keer dat je een pagina in een nieuwe taal opent, wordt die taal één keer gedownload.",
+        "bodyApple": "De eerste keer dat je een pagina in een nieuwe taal opent, vraagt je telefoon om die taal één keer te downloaden."
+      }
     }
   },
   "account": {
@@ -327,17 +332,13 @@
     "sourceCountryGlobal": "Wereldwijd",
     "sourceCountryA11y": "Land van herkomst: {{country}}. Tik om het land te tonen en tik daarna op de naam om de media ervan te zien.",
     "readOn": "Lezen op {{publication}}",
-    "readOnGoogleTranslate": "Lezen op Google Translate",
     "linkUnavailable": "Deze link kan niet veilig worden geopend, dus is deze hier niet beschikbaar.",
     "relatedFromSubscriptions": "Uit je abonnementen",
     "relatedLoadFailed": "Gerelateerde artikelen konden niet worden geladen.",
-    "translateBlockedNote": "Sommige sites blokkeren Google Translate. Laadt de pagina niet, open hem dan op de site.",
-    "translateBlockedOn": "Sommige sites blokkeren Google Translate. Laadt het niet? Open het dan op {{publication}}.",
     "youCameFromHere": "Je kwam hiervandaan",
-    "howToTranslate": "Zo vertaal je",
-    "aboutGoogleTranslate": "Over Google Translate",
-    "googleTranslateBody": "Google Translate toont dit artikel in het {{language}}. De pagina opent via Google, dus Google kan zien welk artikel je leest.",
-    "readOnGoogleTranslateA11y": "Lezen op Google Translate, opent buiten Mera"
+    "readOnGoogleTranslate": "Lezen op Google Translate",
+    "readOnGoogleTranslateA11y": "Lezen op Google Translate, opent buiten Mera",
+    "translationWarning": "Delen van deze site worden mogelijk niet vertaald."
   },
   "sources": {
     "publishers": "Uitgevers",
@@ -3337,5 +3338,87 @@
     "seenHint": "Aan: de hoofdlijst bevat alleen verhalen die je nog niet hebt gezien. Uit: verhalen die je zag blijven in de hoofdlijst, na de nieuwe. Tijdens het lezen verschuift er niets.",
     "highTitle": "Ongeziene verhalen met prioriteit Hoog bovenaan houden",
     "highHint": "Aan: een verhaal van prioriteit Hoog dat je niet hebt gezien, blijft op elke leeftijd bovenaan. Uit: na 12 uur zakt het, en na 24 uur nog een keer."
+  },
+  "browser": {
+    "close": "Sluiten",
+    "back": "Terug",
+    "more": "Meer opties",
+    "secure": "Beveiligde verbinding",
+    "state": {
+      "translating": "Vertalen naar {{language}}",
+      "cookiesRejected": "Cookies geweigerd op deze site",
+      "cookiesAccepted": "Cookies geaccepteerd op deze site",
+      "packMissing": "Deze pagina is in {{source}}. Haal {{target}} op deze telefoon op om hem te vertalen.",
+      "get": "Ophalen",
+      "needsIos18": "Pagina's vertalen vereist iOS 18.",
+      "cannotTranslate": "Deze pagina kan op deze telefoon niet worden vertaald.",
+      "popupBlocked": "Een pop-up geblokkeerd",
+      "googleHandoff": "Inloggen met Google opent in je browser. Mogelijk moet je hier opnieuw inloggen.",
+      "loadError": "Deze pagina is niet geladen.",
+      "retry": "Probeer opnieuw"
+    },
+    "resume": {
+      "prompt": "Klaar met abonneren?",
+      "reload": "Herladen"
+    },
+    "menu": {
+      "reload": "Herladen",
+      "openInBrowser": "Openen in browser",
+      "share": "Delen",
+      "cookiesHere": "Cookiebanners hier",
+      "deleteSiteData": "Gegevens van deze site verwijderen",
+      "siteDataDeleted": "Sitegegevens verwijderd",
+      "keptSubscribed": "Bewaard omdat je een abonnement op {{publication}} hebt",
+      "keptPreferred": "Bewaard omdat je {{publication}} verkiest",
+      "cleared": "Gewist als je deze pagina sluit",
+      "shared": "Deze telefoon kan sites niet uit elkaar houden, dus sitegegevens worden gedeeld",
+      "deleteSiteTitle": "Gegevens van deze site verwijderen?",
+      "deleteSiteBody": "Je wordt uitgelogd bij {{site}}."
+    },
+    "cookies": {
+      "title": "Cookiebanners",
+      "useDefault": "Mijn standaard gebruiken",
+      "off": "Laat het aan mij over",
+      "reject": "Optionele cookies weigeren",
+      "accept": "Alle cookies accepteren"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Cookiebanners en sitegegevens",
+      "keepNote": "Mera News bewaart inloggegevens alleen voor sites waarop je geabonneerd bent of die je verkiest. Andere worden gewist als je de pagina sluit.",
+      "deleteAll": "Alle sitegegevens verwijderen",
+      "deleteAllConfirm": "Alle sitegegevens verwijderen? Je wordt uitgelogd bij elke site.",
+      "deleteAllDone": "Alle sitegegevens verwijderd",
+      "delete": "Verwijderen",
+      "cancel": "Annuleren"
+    },
+    "lang": {
+      "title": "Deze pagina tonen in",
+      "original": "Origineel",
+      "notOnPhone": "Nog niet op deze telefoon",
+      "getting": "{{language}} wordt voor deze telefoon opgehaald",
+      "chipLabel": "Paginataal: {{language}}. Taal wijzigen",
+      "getFailed": "{{language}} is niet gedownload. Probeer opnieuw."
+    },
+    "languages": {
+      "row": "Paginatalen",
+      "statement": "Pagina's in deze talen worden op deze telefoon vertaald.",
+      "onPhone": "Op deze telefoon",
+      "getting": "Downloaden…",
+      "get": "Ophalen",
+      "downloadAll": "Alle talen downloaden · {{size}}",
+      "delete": "{{language}} verwijderen",
+      "getA11y": "{{language}} ophalen"
+    },
+    "bar": {
+      "translating": "Bezig met vertalen"
+    }
+  },
+  "languageDownloads": {
+    "getting": "{{language}} wordt opgehaald",
+    "gettingAll": "Talen worden opgehaald · {{done}}/{{total}}",
+    "ready": "{{language}} is klaar",
+    "allReady": "Alle talen zijn klaar",
+    "failed": "{{language}} is niet gedownload"
   }
 }

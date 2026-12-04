@@ -65,7 +65,12 @@
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
       "faq": "FAQ",
-      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda."
+      "deviceId": "ID ponsel ini dipakai untuk menjaga keamanan akun Anda.",
+      "pageLanguages": {
+        "title": "Mera News menerjemahkan setiap situs di ponsel Anda.",
+        "body": "Saat pertama kali Anda membuka halaman dalam bahasa baru, bahasa itu diunduh sekali.",
+        "bodyApple": "Saat pertama kali Anda membuka halaman dalam bahasa baru, ponsel Anda meminta untuk mengunduhnya sekali."
+      }
     }
   },
   "account": {
@@ -312,17 +317,13 @@
     "sourceCountryGlobal": "Global",
     "sourceCountryA11y": "Negara sumber: {{country}}. Ketuk untuk menampilkan negara, lalu ketuk namanya untuk melihat publikasinya.",
     "readOn": "Baca di {{publication}}",
-    "readOnGoogleTranslate": "Baca di Google Translate",
     "linkUnavailable": "Tautan ini tidak dapat dibuka dengan aman, jadi tidak tersedia di sini.",
     "relatedFromSubscriptions": "Dari langganan Anda",
     "relatedLoadFailed": "Tidak dapat memuat artikel terkait.",
-    "translateBlockedNote": "Beberapa situs memblokir Google Terjemahan. Jika halaman tidak termuat, buka di situsnya.",
-    "translateBlockedOn": "Beberapa situs memblokir Google Terjemahan. Jika tidak termuat, buka di {{publication}}.",
     "youCameFromHere": "Anda datang dari sini",
-    "howToTranslate": "Cara menerjemahkan",
-    "aboutGoogleTranslate": "Tentang Google Terjemahan",
-    "googleTranslateBody": "Google Terjemahan menampilkan artikel ini dalam {{language}}. Halaman dibuka melalui Google, jadi Google dapat melihat artikel yang Anda baca.",
-    "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera"
+    "readOnGoogleTranslate": "Baca di Google Translate",
+    "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera",
+    "translationWarning": "Sebagian situs ini mungkin tetap tidak diterjemahkan."
   },
   "sources": {
     "publishers": "Penerbit",
@@ -3311,5 +3312,87 @@
     "seenHint": "Aktif: daftar utama hanya berisi cerita yang belum Anda lihat. Nonaktif: cerita yang sudah Anda lihat tetap di daftar utama, setelah cerita yang baru. Tidak ada yang berpindah saat Anda sedang membaca.",
     "highTitle": "Tampilkan cerita Tinggi yang belum Anda lihat di atas",
     "highHint": "Aktif: cerita Tinggi yang belum Anda lihat tetap di atas berapa pun usianya. Nonaktif: setelah 12 jam cerita itu turun, dan turun lagi setelah 24 jam."
+  },
+  "browser": {
+    "close": "Tutup",
+    "back": "Kembali",
+    "more": "Opsi lainnya",
+    "secure": "Koneksi aman",
+    "state": {
+      "translating": "Menerjemahkan ke {{language}}",
+      "cookiesRejected": "Cookie ditolak di situs ini",
+      "cookiesAccepted": "Cookie diterima di situs ini",
+      "packMissing": "Halaman ini dalam {{source}}. Dapatkan {{target}} di ponsel ini untuk menerjemahkannya.",
+      "get": "Dapatkan",
+      "needsIos18": "Menerjemahkan halaman memerlukan iOS 18.",
+      "cannotTranslate": "Halaman ini tidak bisa diterjemahkan di ponsel ini.",
+      "popupBlocked": "Pop-up diblokir",
+      "googleHandoff": "Masuk Google dibuka di browser Anda. Anda mungkin perlu masuk lagi di sini.",
+      "loadError": "Halaman ini tidak termuat.",
+      "retry": "Coba lagi"
+    },
+    "resume": {
+      "prompt": "Sudah selesai berlangganan?",
+      "reload": "Muat ulang"
+    },
+    "menu": {
+      "reload": "Muat ulang",
+      "openInBrowser": "Buka di browser",
+      "share": "Bagikan",
+      "cookiesHere": "Banner cookie di sini",
+      "deleteSiteData": "Hapus data situs ini",
+      "siteDataDeleted": "Data situs dihapus",
+      "keptSubscribed": "Disimpan karena Anda berlangganan {{publication}}",
+      "keptPreferred": "Disimpan karena Anda memilih {{publication}}",
+      "cleared": "Dihapus saat Anda menutup halaman ini",
+      "shared": "Ponsel ini tidak bisa memisahkan situs, jadi data situs dibagikan",
+      "deleteSiteTitle": "Hapus data situs ini?",
+      "deleteSiteBody": "Anda akan keluar dari {{site}}."
+    },
+    "cookies": {
+      "title": "Banner cookie",
+      "useDefault": "Pakai default saya",
+      "off": "Serahkan kepada saya",
+      "reject": "Tolak cookie opsional",
+      "accept": "Terima semua cookie"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Banner cookie dan data situs",
+      "keepNote": "Mera News hanya menyimpan tanda masuk untuk situs yang Anda langgani atau pilih. Lainnya dihapus saat Anda menutup halaman.",
+      "deleteAll": "Hapus semua data situs",
+      "deleteAllConfirm": "Hapus semua data situs? Anda akan keluar dari setiap situs.",
+      "deleteAllDone": "Semua data situs dihapus",
+      "delete": "Hapus",
+      "cancel": "Batal"
+    },
+    "lang": {
+      "title": "Tampilkan halaman ini dalam",
+      "original": "Asli",
+      "notOnPhone": "Belum ada di ponsel ini",
+      "getting": "Mengunduh {{language}} untuk ponsel ini",
+      "chipLabel": "Bahasa halaman: {{language}}. Ubah bahasa",
+      "getFailed": "{{language}} tidak terunduh. Coba lagi."
+    },
+    "languages": {
+      "row": "Bahasa halaman",
+      "statement": "Halaman dalam bahasa ini diterjemahkan di ponsel ini.",
+      "onPhone": "Ada di ponsel ini",
+      "getting": "Mengunduh…",
+      "get": "Unduh",
+      "downloadAll": "Unduh semua bahasa · {{size}}",
+      "delete": "Hapus {{language}}",
+      "getA11y": "Unduh {{language}}"
+    },
+    "bar": {
+      "translating": "Menerjemahkan"
+    }
+  },
+  "languageDownloads": {
+    "getting": "Mengunduh {{language}}",
+    "gettingAll": "Mengunduh bahasa · {{done}}/{{total}}",
+    "ready": "{{language}} sudah siap",
+    "allReady": "Semua bahasa sudah siap",
+    "failed": "{{language}} tidak terunduh"
   }
 }

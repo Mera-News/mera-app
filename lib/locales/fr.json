@@ -65,7 +65,12 @@
       "privacy": "Politique de confidentialité",
       "terms": "Conditions d'utilisation",
       "faq": "FAQ",
-      "deviceId": "L'identifiant de ce téléphone sert uniquement à protéger votre compte."
+      "deviceId": "L'identifiant de ce téléphone sert uniquement à protéger votre compte.",
+      "pageLanguages": {
+        "title": "Mera News traduit chaque site sur votre téléphone.",
+        "body": "La première fois que vous ouvrez une page dans une nouvelle langue, cette langue se télécharge une seule fois.",
+        "bodyApple": "La première fois que vous ouvrez une page dans une nouvelle langue, votre téléphone vous demande de la télécharger une seule fois."
+      }
     }
   },
   "account": {
@@ -333,17 +338,13 @@
     "sourceCountryGlobal": "International",
     "sourceCountryA11y": "Pays d'origine : {{country}}. Touchez pour afficher le pays, puis touchez son nom pour voir ses médias.",
     "readOn": "Lire sur {{publication}}",
-    "readOnGoogleTranslate": "Lire sur Google Translate",
     "linkUnavailable": "Ce lien ne peut pas être ouvert de manière sécurisée, il n'est donc pas disponible ici.",
     "relatedFromSubscriptions": "De vos abonnements",
     "relatedLoadFailed": "Impossible de charger les articles associés.",
-    "translateBlockedNote": "Certains sites bloquent Google Traduction. Si la page ne se charge pas, ouvrez-la sur le site.",
-    "translateBlockedOn": "Certains sites bloquent Google Traduction. Si la page ne se charge pas, ouvrez-la sur {{publication}}.",
     "youCameFromHere": "Vous venez d'ici",
-    "howToTranslate": "Comment traduire",
-    "aboutGoogleTranslate": "À propos de Google Traduction",
-    "googleTranslateBody": "Google Traduction affiche cet article en {{language}}. La page s'ouvre via Google, qui peut donc voir l'article que vous lisez.",
-    "readOnGoogleTranslateA11y": "Lire sur Google Translate, s'ouvre en dehors de Mera"
+    "readOnGoogleTranslate": "Lire sur Google Translate",
+    "readOnGoogleTranslateA11y": "Lire sur Google Translate, s'ouvre en dehors de Mera",
+    "translationWarning": "Certaines parties de ce site peuvent rester non traduites."
   },
   "sources": {
     "publishers": "Éditeurs",
@@ -3350,5 +3351,87 @@
     "seenHint": "Activé : la liste principale ne garde que les articles que vous n'avez pas vus. Désactivé : les articles vus restent dans la liste principale, après les nouveaux. Rien ne bouge pendant que vous lisez.",
     "highTitle": "Garder en haut les articles Élevé non vus",
     "highHint": "Activé : un article Élevé que vous n'avez pas vu reste en haut à tout âge. Désactivé : après 12 heures il descend, puis de nouveau après 24 heures."
+  },
+  "browser": {
+    "close": "Fermer",
+    "back": "Retour",
+    "more": "Plus d'options",
+    "secure": "Connexion sécurisée",
+    "state": {
+      "translating": "Traduction en {{language}}",
+      "cookiesRejected": "Cookies refusés sur ce site",
+      "cookiesAccepted": "Cookies acceptés sur ce site",
+      "packMissing": "Cette page est en {{source}}. Ajoutez {{target}} sur ce téléphone pour la traduire.",
+      "get": "Obtenir",
+      "needsIos18": "La traduction des pages nécessite iOS 18.",
+      "cannotTranslate": "Cette page ne peut pas être traduite sur ce téléphone.",
+      "popupBlocked": "Fenêtre pop-up bloquée",
+      "googleHandoff": "La connexion Google s'ouvre dans votre navigateur. Vous devrez peut-être vous reconnecter ici.",
+      "loadError": "Cette page ne s'est pas chargée.",
+      "retry": "Réessayer"
+    },
+    "resume": {
+      "prompt": "Abonnement terminé ?",
+      "reload": "Recharger"
+    },
+    "menu": {
+      "reload": "Recharger",
+      "openInBrowser": "Ouvrir dans le navigateur",
+      "share": "Partager",
+      "cookiesHere": "Bannières de cookies ici",
+      "deleteSiteData": "Supprimer les données de ce site",
+      "siteDataDeleted": "Données du site supprimées",
+      "keptSubscribed": "Conservé parce que vous êtes abonné à {{publication}}",
+      "keptPreferred": "Conservé parce que vous préférez {{publication}}",
+      "cleared": "Effacé à la fermeture de cette page",
+      "shared": "Ce téléphone ne peut pas séparer les sites, donc les données des sites sont partagées",
+      "deleteSiteTitle": "Supprimer les données de ce site ?",
+      "deleteSiteBody": "Vous serez déconnecté de {{site}}."
+    },
+    "cookies": {
+      "title": "Bannières de cookies",
+      "useDefault": "Utiliser mon choix par défaut",
+      "off": "Me laisser décider",
+      "reject": "Refuser les cookies facultatifs",
+      "accept": "Accepter tous les cookies"
+    },
+    "settings": {
+      "title": "Navigateur",
+      "rowSubtitle": "Bannières de cookies et données des sites",
+      "keepNote": "Mera News garde vos connexions uniquement pour les sites auxquels vous êtes abonné ou que vous préférez. Les autres sont effacés à la fermeture de la page.",
+      "deleteAll": "Supprimer toutes les données des sites",
+      "deleteAllConfirm": "Supprimer toutes les données des sites ? Vous serez déconnecté de chaque site.",
+      "deleteAllDone": "Toutes les données des sites ont été supprimées",
+      "delete": "Supprimer",
+      "cancel": "Annuler"
+    },
+    "lang": {
+      "title": "Afficher cette page en",
+      "original": "Original",
+      "notOnPhone": "Pas encore sur ce téléphone",
+      "getting": "Téléchargement de {{language}} pour ce téléphone",
+      "chipLabel": "Langue de la page : {{language}}. Changer de langue",
+      "getFailed": "{{language}} n'a pas été téléchargé. Réessayez."
+    },
+    "languages": {
+      "row": "Langues des pages",
+      "statement": "Les pages dans ces langues se traduisent sur ce téléphone.",
+      "onPhone": "Sur ce téléphone",
+      "getting": "Téléchargement…",
+      "get": "Obtenir",
+      "downloadAll": "Télécharger toutes les langues · {{size}}",
+      "delete": "Supprimer {{language}}",
+      "getA11y": "Obtenir {{language}}"
+    },
+    "bar": {
+      "translating": "Traduction en cours"
+    }
+  },
+  "languageDownloads": {
+    "getting": "Téléchargement de {{language}}",
+    "gettingAll": "Téléchargement des langues · {{done}}/{{total}}",
+    "ready": "{{language}} est prêt",
+    "allReady": "Toutes les langues sont prêtes",
+    "failed": "{{language}} n'a pas été téléchargé"
   }
 }

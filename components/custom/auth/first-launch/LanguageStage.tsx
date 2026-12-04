@@ -9,6 +9,7 @@ import { offeredLanguages } from '@/components/custom/auth/language-options';
 import LanguageNameList, { LanguageBanner } from '@/components/custom/auth/LanguageNameList';
 import { useLanguageDownloadNotice } from '@/components/custom/auth/use-language-download-notice';
 import { PhoneUnsupported } from '@/components/custom/auth/stages/parts';
+import DeterminateBar from '@/components/custom/toast/DeterminateBar';
 import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { Appear } from '@/components/ui/appear';
@@ -16,6 +17,8 @@ import { useToast } from '@/components/ui/toast';
 import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { downloadsSilently, getModels, mlkitCodeOf, noteSwitchTarget, runFraction, switchFraction, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
+import { useStartupModels } from '@/lib/translation/use-startup-models';
 import { useColors } from '@/lib/theme/tokens';
 import {
     getNativeLanguageName,
@@ -76,12 +79,12 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
         (r: LanguageSwitchResult) => {
             // Closing Apple's sheet is the reader's choice: back to the list, no message.
             if (r.outcome === 'cancelled') return setPicked(null);
-            // Android's pack is an ML Kit download the app starts itself: a failed or slow one is retryable.
-            if (android && (r.outcome === 'failed' || r.outcome === 'timeout')) return setFailedCode(r.code);
+            // An ML Kit pack is a download the app starts itself: a failed or slow one is retryable.
+            if (downloadsSilently(r.code) && (r.outcome === 'failed' || r.outcome === 'timeout')) return setFailedCode(r.code);
             setPicked(null);
             showMissing(r.code);
         },
-        [android, showMissing],
+        [showMissing],
     );
     const { requestSwitch, busy } = useLanguageSwitch({ preview: false, onResult });
 
@@ -98,19 +101,31 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
     }, [startup, appLanguage, busy, showMissing]);
 
     const { noticeCode } = useLanguageDownloadNotice();
+    const fraction = useLanguageModels((s) => (picked ? switchFraction(s, picked) : runFraction(s)));
+
+    // The preselected language's models download on their own at launch: a loader while they do, a retry if they fail.
+    const startupModels = useStartupModels(appLanguage, startup === 'checking');
+    // The startup failure belongs to the phone's language; once the reader picks another, its own state shows.
+    const failed = failedCode ?? (startupModels.failed && (picked === null || picked === appLanguage) ? appLanguage : null);
 
     // Locks at once, never on the delayed notice: a second tap would start a second sheet.
-    const waiting = busy || startup === 'checking';
-    const ready = picked !== null && !waiting && failedCode === null && appLanguage === picked;
+    const waiting = busy || (startup === 'checking' && !startupModels.failed);
+    const ready = picked !== null && !waiting && failed === null && appLanguage === picked;
 
     const pick = useCallback(
         (code: string) => {
             if (waiting) return;
             setFailedCode(null);
             setPicked(code);
+            // The language the phone started in, its models failed at launch: ask for them again.
+            if (code === appLanguage && startupModels.failed) return startupModels.retry();
+            // No Apple sheet on the ML Kit path: the model downloads in the background while the page turns.
+            const model = usesMlKit(code) ? mlkitCodeOf(code) : null;
+            if (code !== appLanguage) noteSwitchTarget(code);
+            if (model) void getModels([model]).catch(() => undefined); // English too: ML Kit goes through it
             if (code !== appLanguage) requestSwitch(code);
         },
-        [waiting, appLanguage, requestSwitch],
+        [waiting, appLanguage, requestSwitch, startupModels],
     );
 
     const dir = RTL_CODES.has(appLanguage) ? 'rtl' : 'ltr';
@@ -133,13 +148,13 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
             {android ? null : <LanguageBanner code={noticeCode} top={insets.top + 8} testID="auth-language-banner" />}
 
             <View style={[styles.bottom, { marginBottom: insets.bottom + 12 }]}>
-                {failedCode ? (
+                {failed ? (
                     <View style={styles.fail}>
                         <Text testID="auth-language-failed" style={[styles.faint, { color: colors.ink2, writingDirection: dir }]}>
                             {t('auth.track.downloadFailedBody')}
                         </Text>
                         <Pressable
-                            onPress={() => pick(failedCode)}
+                            onPress={() => pick(failed)}
                             accessibilityRole="button"
                             testID="auth-language-retry"
                             style={[styles.button, { backgroundColor: colors.ink }]}
@@ -166,14 +181,19 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
                     ) : (
                         <PhoneUnsupported testID="auth-begin-unsupported" />
                     )
-                ) : android && picked !== null ? (
+                ) : startupModels.pending || (picked !== null && downloadsSilently(picked)) ? (
                     <View
                         accessible
                         accessibilityRole="progressbar"
                         accessibilityLabel={t('auth.track.gettingReadyAndroid')}
+                        accessibilityValue={fraction === null ? undefined : { min: 0, max: 100, now: Math.round(fraction * 100) }}
                         testID="auth-language-loader"
                     >
-                        <IndeterminateBar width={Math.max(120, width - BAR_INSET * 2)} height={2} />
+                        {fraction === null ? (
+                            <IndeterminateBar width={Math.max(120, width - BAR_INSET * 2)} height={2} />
+                        ) : (
+                            <DeterminateBar width={Math.max(120, width - BAR_INSET * 2)} fraction={fraction} height={2} testID="auth-language-loader-bar" />
+                        )}
                     </View>
                 ) : (
                     <Text style={[styles.faint, { color: colors.ink3 }]}>{t('auth.track.chooseLanguage')}</Text>

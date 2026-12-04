@@ -1,0 +1,142 @@
+{
+ "en": {
+  "browser": {
+   "bar": {
+    "translating": "Translating"
+   }
+  }
+ },
+ "ar": {
+  "browser": {
+   "bar": {
+    "translating": "جارٍ الترجمة"
+   }
+  }
+ },
+ "de": {
+  "browser": {
+   "bar": {
+    "translating": "Wird übersetzt"
+   }
+  }
+ },
+ "es": {
+  "browser": {
+   "bar": {
+    "translating": "Traduciendo"
+   }
+  }
+ },
+ "fr": {
+  "browser": {
+   "bar": {
+    "translating": "Traduction en cours"
+   }
+  }
+ },
+ "hi": {
+  "browser": {
+   "bar": {
+    "translating": "अनुवाद हो रहा है"
+   }
+  }
+ },
+ "id": {
+  "browser": {
+   "bar": {
+    "translating": "Menerjemahkan"
+   }
+  }
+ },
+ "it": {
+  "browser": {
+   "bar": {
+    "translating": "Traduzione in corso"
+   }
+  }
+ },
+ "ja": {
+  "browser": {
+   "bar": {
+    "translating": "翻訳しています"
+   }
+  }
+ },
+ "ko": {
+  "browser": {
+   "bar": {
+    "translating": "번역 중"
+   }
+  }
+ },
+ "nl": {
+  "browser": {
+   "bar": {
+    "translating": "Bezig met vertalen"
+   }
+  }
+ },
+ "pl": {
+  "browser": {
+   "bar": {
+    "translating": "Trwa tłumaczenie"
+   }
+  }
+ },
+ "pt-BR": {
+  "browser": {
+   "bar": {
+    "translating": "Traduzindo"
+   }
+  }
+ },
+ "ru": {
+  "browser": {
+   "bar": {
+    "translating": "Перевожу"
+   }
+  }
+ },
+ "th": {
+  "browser": {
+   "bar": {
+    "translating": "กำลังแปล"
+   }
+  }
+ },
+ "tr": {
+  "browser": {
+   "bar": {
+    "translating": "Çevriliyor"
+   }
+  }
+ },
+ "uk": {
+  "browser": {
+   "bar": {
+    "translating": "Перекладаємо"
+   }
+  }
+ },
+ "vi": {
+  "browser": {
+   "bar": {
+    "translating": "Đang dịch"
+   }
+  }
+ },
+ "zh-CN": {
+  "browser": {
+   "bar": {
+    "translating": "正在翻译"
+   }
+  }
+ },
+ "zh-TW": {
+  "browser": {
+   "bar": {
+    "translating": "正在翻譯"
+   }
+  }
+ }
+}

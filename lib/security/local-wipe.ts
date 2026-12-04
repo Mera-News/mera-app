@@ -204,6 +204,14 @@ export async function wipeAllLocalUserData(
     // Never block the wipe on telemetry.
   }
 
+  // Cookies and storage of every site the in-app browser opened: the next
+  // account must not inherit a sign-in to a publisher.
+  try {
+    await require('mera-news-browser').wipeAll();
+  } catch {
+    // Module absent (older build) or nothing to wipe; never block the wipe.
+  }
+
   // The PIN store's in-memory copy of the flags we just deleted. Written via
   // setState rather than setLockEnabled(), which persists to the keychain and
   // THROWS on a write failure — that would abort the wipe right before the

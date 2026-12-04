@@ -448,6 +448,14 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
                                     sourceLanguage={sourceLanguage}
                                     publicationName={article.publicationSource?.publication_name}
                                     onOpenUrl={handleArticleUrlPress}
+                                    publicationKey={
+                                        article.publicationSource?.newsPublisherId
+                                            ? { publisherId: article.publicationSource.newsPublisherId }
+                                            : {
+                                                  rawName: article.publicationSource?.publication_name ?? '',
+                                                  countryCode: article.publicationSource?.country_code,
+                                              }
+                                    }
                                 />
                             </VStack>
                         ) : insecureLink ? (

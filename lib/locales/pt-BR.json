@@ -65,7 +65,12 @@
       "privacy": "Política de Privacidade",
       "terms": "Termos de Serviço",
       "faq": "Perguntas frequentes",
-      "deviceId": "O ID deste celular é usado para manter sua conta segura."
+      "deviceId": "O ID deste celular é usado para manter sua conta segura.",
+      "pageLanguages": {
+        "title": "A Mera News traduz todos os sites do seu celular.",
+        "body": "Na primeira vez que você abrir uma página em um novo idioma, esse idioma será baixado uma vez.",
+        "bodyApple": "Na primeira vez que você abrir uma página em um novo idioma, seu celular vai pedir para baixá-lo uma vez."
+      }
     }
   },
   "account": {
@@ -329,17 +334,13 @@
     "sourceCountryGlobal": "Mundial",
     "sourceCountryA11y": "País de origem: {{country}}. Toque para mostrar o país e depois toque no nome para ver os veículos dele.",
     "readOn": "Ler em {{publication}}",
-    "readOnGoogleTranslate": "Ler no Google Translate",
     "linkUnavailable": "Este link não pode ser aberto com segurança, então não está disponível aqui.",
     "relatedFromSubscriptions": "Das suas assinaturas",
     "relatedLoadFailed": "Não foi possível carregar os artigos relacionados.",
-    "translateBlockedNote": "Alguns sites bloqueiam o Google Tradutor. Se a página não carregar, abra no site.",
-    "translateBlockedOn": "Alguns sites bloqueiam o Google Tradutor. Se não carregar, abra em {{publication}}.",
     "youCameFromHere": "Você veio daqui",
-    "howToTranslate": "Como traduzir",
-    "aboutGoogleTranslate": "Sobre o Google Tradutor",
-    "googleTranslateBody": "O Google Tradutor mostra este artigo em {{language}}. A página abre pelo Google, então o Google pode ver qual artigo você lê.",
-    "readOnGoogleTranslateA11y": "Ler no Google Translate, abre fora da Mera"
+    "readOnGoogleTranslate": "Ler no Google Translate",
+    "readOnGoogleTranslateA11y": "Ler no Google Translate, abre fora da Mera",
+    "translationWarning": "Partes deste site podem continuar sem tradução."
   },
   "sources": {
     "publishers": "Publicadores",
@@ -3345,5 +3346,87 @@
     "seenHint": "Ativado: a lista principal mostra só as histórias que você ainda não viu. Desativado: as histórias que você viu continuam na lista principal, depois das novas. Nada se move enquanto você estiver lendo.",
     "highTitle": "Manter as histórias de prioridade Alta não vistas no topo",
     "highHint": "Ativado: uma história de prioridade Alta que você não viu fica no topo, em qualquer idade. Desativado: ela desce depois de 12 horas e de novo depois de 24."
+  },
+  "browser": {
+    "close": "Fechar",
+    "back": "Voltar",
+    "more": "Mais opções",
+    "secure": "Conexão segura",
+    "state": {
+      "translating": "Traduzindo para {{language}}",
+      "cookiesRejected": "Cookies recusados neste site",
+      "cookiesAccepted": "Cookies aceitos neste site",
+      "packMissing": "Esta página está em {{source}}. Baixe {{target}} neste celular para traduzi-la.",
+      "get": "Baixar",
+      "needsIos18": "Traduzir páginas precisa do iOS 18.",
+      "cannotTranslate": "Esta página não pode ser traduzida neste celular.",
+      "popupBlocked": "Pop-up bloqueado",
+      "googleHandoff": "O login do Google abre no seu navegador. Talvez você precise entrar de novo aqui.",
+      "loadError": "Esta página não carregou.",
+      "retry": "Tentar novamente"
+    },
+    "resume": {
+      "prompt": "Terminou de assinar?",
+      "reload": "Recarregar"
+    },
+    "menu": {
+      "reload": "Recarregar",
+      "openInBrowser": "Abrir no navegador",
+      "share": "Compartilhar",
+      "cookiesHere": "Avisos de cookies aqui",
+      "deleteSiteData": "Apagar os dados deste site",
+      "siteDataDeleted": "Dados do site apagados",
+      "keptSubscribed": "Mantido porque você assina {{publication}}",
+      "keptPreferred": "Mantido porque você prefere {{publication}}",
+      "cleared": "Apagado quando você fechar esta página",
+      "shared": "Este celular não consegue separar os sites, então os dados do site são compartilhados",
+      "deleteSiteTitle": "Apagar os dados deste site?",
+      "deleteSiteBody": "Você vai sair da conta em {{site}}."
+    },
+    "cookies": {
+      "title": "Avisos de cookies",
+      "useDefault": "Usar meu padrão",
+      "off": "Deixar comigo",
+      "reject": "Recusar cookies opcionais",
+      "accept": "Aceitar todos os cookies"
+    },
+    "settings": {
+      "title": "Navegador",
+      "rowSubtitle": "Avisos de cookies e dados de sites",
+      "keepNote": "O Mera News mantém os logins só para sites que você assina ou prefere. Os outros são apagados quando você fecha a página.",
+      "deleteAll": "Apagar todos os dados de sites",
+      "deleteAllConfirm": "Apagar todos os dados de sites? Você vai sair da conta em todos os sites.",
+      "deleteAllDone": "Todos os dados de sites foram apagados",
+      "delete": "Apagar",
+      "cancel": "Cancelar"
+    },
+    "lang": {
+      "title": "Mostrar esta página em",
+      "original": "Original",
+      "notOnPhone": "Ainda não está neste celular",
+      "getting": "Baixando {{language}} para este celular",
+      "chipLabel": "Idioma da página: {{language}}. Mudar idioma",
+      "getFailed": "Não foi possível baixar {{language}}. Tente novamente."
+    },
+    "languages": {
+      "row": "Idiomas das páginas",
+      "statement": "As páginas nestes idiomas são traduzidas neste celular.",
+      "onPhone": "Neste celular",
+      "getting": "Baixando…",
+      "get": "Baixar",
+      "downloadAll": "Baixar todos os idiomas · {{size}}",
+      "delete": "Excluir {{language}}",
+      "getA11y": "Baixar {{language}}"
+    },
+    "bar": {
+      "translating": "Traduzindo"
+    }
+  },
+  "languageDownloads": {
+    "getting": "Baixando {{language}}",
+    "gettingAll": "Baixando idiomas · {{done}}/{{total}}",
+    "ready": "{{language}} está pronto",
+    "allReady": "Todos os idiomas estão prontos",
+    "failed": "{{language}} não foi baixado"
   }
 }

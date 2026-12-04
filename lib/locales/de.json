@@ -65,7 +65,12 @@
       "privacy": "Datenschutzrichtlinie",
       "terms": "Nutzungsbedingungen",
       "faq": "FAQ",
-      "deviceId": "Die ID dieses Telefons hilft, dein Konto sicher zu halten."
+      "deviceId": "Die ID dieses Telefons hilft, dein Konto sicher zu halten.",
+      "pageLanguages": {
+        "title": "Mera News übersetzt jede Website auf deinem Telefon.",
+        "body": "Beim ersten Öffnen einer Seite in einer neuen Sprache wird diese Sprache einmal heruntergeladen.",
+        "bodyApple": "Beim ersten Öffnen einer Seite in einer neuen Sprache fragt dein Telefon, ob es die Sprache einmal herunterladen darf."
+      }
     }
   },
   "account": {
@@ -327,17 +332,13 @@
     "sourceCountryGlobal": "Weltweit",
     "sourceCountryA11y": "Herkunftsland: {{country}}. Tippen, um das Land anzuzeigen, dann auf seinen Namen tippen, um seine Medien zu sehen.",
     "readOn": "Bei {{publication}} lesen",
-    "readOnGoogleTranslate": "Bei Google Translate lesen",
     "linkUnavailable": "Dieser Link kann nicht sicher geöffnet werden, daher ist er hier nicht verfügbar.",
     "relatedFromSubscriptions": "Aus deinen Abos",
     "relatedLoadFailed": "Ähnliche Artikel konnten nicht geladen werden.",
-    "translateBlockedNote": "Manche Seiten sperren Google Übersetzer. Wenn die Seite nicht lädt, öffne sie direkt auf der Website.",
-    "translateBlockedOn": "Manche Websites blockieren Google Übersetzer. Wenn die Seite nicht lädt, öffne sie bei {{publication}}.",
     "youCameFromHere": "Von hier kamst du",
-    "howToTranslate": "So übersetzt du",
-    "aboutGoogleTranslate": "Über Google Übersetzer",
-    "googleTranslateBody": "Google Übersetzer zeigt diesen Artikel auf {{language}}. Die Seite öffnet sich über Google, daher kann Google sehen, welchen Artikel du liest.",
-    "readOnGoogleTranslateA11y": "Bei Google Translate lesen, öffnet sich außerhalb von Mera"
+    "readOnGoogleTranslate": "Bei Google Translate lesen",
+    "readOnGoogleTranslateA11y": "Bei Google Translate lesen, öffnet sich außerhalb von Mera",
+    "translationWarning": "Teile dieser Website bleiben eventuell unübersetzt."
   },
   "sources": {
     "publishers": "Herausgeber",
@@ -3337,5 +3338,87 @@
     "seenHint": "An: Die Hauptliste zeigt nur Geschichten, die du noch nicht gesehen hast. Aus: Gesehene Geschichten bleiben in der Hauptliste, nach den neuen. Während du liest, bewegt sich nichts.",
     "highTitle": "Ungesehene Geschichten mit Priorität Hoch oben halten",
     "highHint": "An: Eine Geschichte mit Priorität Hoch, die du nicht gesehen hast, bleibt in jedem Alter oben. Aus: Nach 12 Stunden wandert sie nach unten und nach 24 Stunden noch einmal."
+  },
+  "browser": {
+    "close": "Schließen",
+    "back": "Zurück",
+    "more": "Weitere Optionen",
+    "secure": "Sichere Verbindung",
+    "state": {
+      "translating": "Wird auf {{language}} übersetzt",
+      "cookiesRejected": "Cookies auf dieser Website abgelehnt",
+      "cookiesAccepted": "Cookies auf dieser Website akzeptiert",
+      "packMissing": "Diese Seite ist auf {{source}}. Hol dir {{target}} auf dieses Telefon, um sie zu übersetzen.",
+      "get": "Holen",
+      "needsIos18": "Zum Übersetzen von Seiten brauchst du iOS 18.",
+      "cannotTranslate": "Diese Seite lässt sich auf diesem Telefon nicht übersetzen.",
+      "popupBlocked": "Ein Pop-up wurde blockiert",
+      "googleHandoff": "Die Google-Anmeldung öffnet sich in deinem Browser. Vielleicht musst du dich hier noch einmal anmelden.",
+      "loadError": "Diese Seite konnte nicht geladen werden.",
+      "retry": "Erneut versuchen"
+    },
+    "resume": {
+      "prompt": "Hast du das Abo abgeschlossen?",
+      "reload": "Neu laden"
+    },
+    "menu": {
+      "reload": "Neu laden",
+      "openInBrowser": "Im Browser öffnen",
+      "share": "Teilen",
+      "cookiesHere": "Cookie-Banner hier",
+      "deleteSiteData": "Daten dieser Website löschen",
+      "siteDataDeleted": "Websitedaten gelöscht",
+      "keptSubscribed": "Behalten, weil du {{publication}} abonniert hast",
+      "keptPreferred": "Behalten, weil du {{publication}} bevorzugst",
+      "cleared": "Wird gelöscht, wenn du diese Seite schließt",
+      "shared": "Dieses Telefon kann Websites nicht voneinander trennen, daher werden Websitedaten geteilt",
+      "deleteSiteTitle": "Daten dieser Website löschen?",
+      "deleteSiteBody": "Du wirst auf {{site}} abgemeldet."
+    },
+    "cookies": {
+      "title": "Cookie-Banner",
+      "useDefault": "Meine Standardeinstellung verwenden",
+      "off": "Selbst entscheiden",
+      "reject": "Optionale Cookies ablehnen",
+      "accept": "Alle Cookies akzeptieren"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Cookie-Banner und Websitedaten",
+      "keepNote": "Mera News behält Anmeldungen nur für Websites, die du abonniert hast oder bevorzugst. Bei allen anderen werden sie gelöscht, wenn du die Seite schließt.",
+      "deleteAll": "Alle Websitedaten löschen",
+      "deleteAllConfirm": "Alle Websitedaten löschen? Du wirst auf jeder Website abgemeldet.",
+      "deleteAllDone": "Alle Websitedaten gelöscht",
+      "delete": "Löschen",
+      "cancel": "Abbrechen"
+    },
+    "lang": {
+      "title": "Diese Seite anzeigen in",
+      "original": "Original",
+      "notOnPhone": "Noch nicht auf diesem Telefon",
+      "getting": "{{language}} wird für dieses Telefon geladen",
+      "chipLabel": "Seitensprache: {{language}}. Sprache ändern",
+      "getFailed": "{{language}} wurde nicht heruntergeladen. Versuch es noch einmal."
+    },
+    "languages": {
+      "row": "Seitensprachen",
+      "statement": "Seiten in diesen Sprachen werden auf diesem Telefon übersetzt.",
+      "onPhone": "Auf diesem Telefon",
+      "getting": "Wird geladen…",
+      "get": "Holen",
+      "downloadAll": "Alle Sprachen herunterladen · {{size}}",
+      "delete": "{{language}} löschen",
+      "getA11y": "{{language}} holen"
+    },
+    "bar": {
+      "translating": "Wird übersetzt"
+    }
+  },
+  "languageDownloads": {
+    "getting": "{{language}} wird geladen",
+    "gettingAll": "Sprachen werden geladen · {{done}}/{{total}}",
+    "ready": "{{language}} ist bereit",
+    "allReady": "Alle Sprachen sind bereit",
+    "failed": "{{language}} wurde nicht heruntergeladen"
   }
 }

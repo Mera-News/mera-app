@@ -29,6 +29,18 @@ if (typeof global.structuredClone === 'undefined') {
   };
 }
 
+// Mock mera-news-browser: no native module under jest, so the browser reads as unavailable
+// until a test turns it on. `BrowserView` renders nothing.
+jest.mock('mera-news-browser', () => ({
+  isBrowserAvailable: jest.fn(() => false),
+  capabilities: jest.fn(() => ({ siteContainers: true, allFramesAtStart: true, isolatedWorld: true })),
+  siteKeyOf: jest.fn((url) => new URL(url).hostname.replace(/^www\./, '')),
+  sweep: jest.fn(async () => ({ deferred: 0 })),
+  wipeSite: jest.fn(async () => ({ deferred: false })),
+  wipeAll: jest.fn(async () => undefined),
+  BrowserView: () => null,
+}));
+
 // Mock expo-router
 jest.mock('expo-router', () => ({
   router: {
