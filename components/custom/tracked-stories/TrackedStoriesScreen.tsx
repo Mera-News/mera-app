@@ -89,6 +89,8 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
             // (pre-topic) rows still fall back to that.
             const title = item.llmHeadline ?? item.topicText ?? item.fallbackTitle;
             const isLlmHeadline = !!(item.llmHeadline ?? item.topicText);
+            // The label's own language; a fallback title is an article's, in any language (detected).
+            const titleLanguage = isLlmHeadline ? item.labelLanguage : null;
             const unseen = item.unseenCount ?? 0;
             const latest = latestMember(item.memberSnapshots, item.memberArticleIds);
             const updated = t('trackedStories.updatedAgo', {
@@ -128,6 +130,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                                 <View style={{ flex: 1, minWidth: 0 }}>
                                     <TranslatableDynamic
                                         text={title}
+                                        textLanguage={titleLanguage}
                                         numberOfLines={2}
                                         style={{ color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600' }}
                                     />

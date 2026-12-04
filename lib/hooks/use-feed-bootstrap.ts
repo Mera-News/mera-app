@@ -57,7 +57,8 @@ export function useFeedBootstrap(isFocused: boolean): FeedBootstrapState {
   const hasGeneratedTopics = useForYouStore((s) => s.hasGeneratedTopics);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // A key, resolved at render: held text would stay in the old language after a switch.
+  const [errorKey, setErrorKey] = useState<'errors.networkError' | 'errors.feedError' | null>(null);
 
   // BLUR IS NOT UNMOUNT. The bootstrap effect below re-runs on focus, so its
   // cleanup fires on every blur too. Gating the settle on that cleanup dropped
@@ -103,7 +104,7 @@ export function useFeedBootstrap(isFocused: boolean): FeedBootstrapState {
 
     inFlightUserId = userId;
     setIsLoading(true);
-    setErrorMessage(null);
+    setErrorKey(null);
 
     (async () => {
       try {
@@ -131,9 +132,7 @@ export function useFeedBootstrap(isFocused: boolean): FeedBootstrapState {
           const isNetworkError =
             error?.networkError ||
             error?.message?.includes('Network request failed');
-          setErrorMessage(
-            isNetworkError ? t('errors.networkError') : t('errors.feedError'),
-          );
+          setErrorKey(isNetworkError ? 'errors.networkError' : 'errors.feedError');
         }
       } finally {
         inFlightUserId = null;
@@ -143,5 +142,5 @@ export function useFeedBootstrap(isFocused: boolean): FeedBootstrapState {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [localUserId, session?.user?.id, isFocused, hasGeneratedTopics]);
 
-  return { isLoading, errorMessage };
+  return { isLoading, errorMessage: errorKey ? t(errorKey) : null };
 }

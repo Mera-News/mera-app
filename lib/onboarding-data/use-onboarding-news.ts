@@ -13,13 +13,12 @@ import type LocationModel from '@/lib/database/models/Location';
 import { observeFacts } from '@/lib/database/services/fact-service';
 import { observeAll as observeLocations } from '@/lib/database/services/location-service';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
-import type { NewsArticle } from '@/lib/generated/graphql-types';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 
 import { useHeadlineGroup } from './news-fetch';
-import { buildOnboardingNewsGroups, nextShownState, type NewsGroupInput, type OnboardingNewsGroup, type ShownState } from './news-groups';
+import { buildOnboardingNewsGroups, nextShownState, titleOf, type NewsGroupInput, type OnboardingNewsGroup, type ShownState } from './news-groups';
 import { isCountryRow, isCountryStepFact } from './progress';
 
 const TICK_MS = 1_000;
@@ -90,8 +89,6 @@ function useSyncedFrom(): number | null {
     else if (lastRun !== seen.lastRun) setSeen({ start: seen.start, lastRun, syncedFrom: seen.start });
     return seen.syncedFrom;
 }
-
-const titleOf = (a: NewsArticle) => a.title_en_internal_only || a.title_en || a.title;
 
 /** Whether the builder must re-run as time passes. */
 const isMoving = (groups: readonly OnboardingNewsGroup[]) =>

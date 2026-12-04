@@ -455,6 +455,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
                   (row.translateHeading ? (
                     <TranslatableDynamic
                       text={row.heading}
+                      textLanguage="en"
                       size="sm"
                       bold
                       style={styles.actionHeading}
@@ -476,6 +477,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
                   (row.translateDetail ? (
                     <TranslatableDynamic
                       text={row.detail}
+                      textLanguage="en"
                       size="sm"
                       style={styles.actionDetail}
                       onDisplayChange={noteShown(`d${idx}`)}

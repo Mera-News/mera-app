@@ -607,6 +607,7 @@ describe('deriveThreadItems', () => {
         {
           type: 'track_story',
           label: 'Sonbhadra exam protest',
+          labelLanguage: null,
           searchText: 'sonbhadra student exam result protest',
           subject,
         },
@@ -765,12 +766,14 @@ describe('deriveThreadItems', () => {
       {
         type: 'track_story',
         label: 'Sonbhadra exam protest',
+        labelLanguage: null,
         searchText: 'sonbhadra exam result protest',
         subject,
       },
       {
         type: 'track_story',
         label: 'UP exam-reform movement',
+        labelLanguage: null,
         searchText: 'uttar pradesh student exam reform',
         subject,
       },

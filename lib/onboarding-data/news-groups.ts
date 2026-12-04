@@ -197,6 +197,9 @@ export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNews
 }
 
 /** The group a news page shows: world or country by kind; follow or fact the nth oldest (1 or 2). */
+/** The English headline of a world or country article, else its own title. */
+export const titleOf = (a: NewsArticle) => a.title_en_internal_only || a.title_en || a.title;
+
 export function pageGroup(
     groups: readonly OnboardingNewsGroup[],
     kind: 'world' | 'country' | 'follow' | 'fact',

@@ -57,6 +57,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
     const colors = useColors();
     const {
         headline,
+        headlineLanguage,
         stableClusterId,
         entries,
         isLoading,
@@ -194,6 +195,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                         {!!headline && (
                             <TranslatableDynamic
                                 text={headline}
+                                textLanguage={headlineLanguage}
                                 as="heading"
                                 size="xl"
                                 numberOfLines={2}

@@ -21,7 +21,6 @@ const BASELINE: Record<string, { count: number; why: string }> = {
   'lib/revenuecat.ts': { count: 1, why: 'resolved into a toast shown at once' },
   'lib/toast-manager.ts': { count: 2, why: 'resolved into a toast shown at once; a language switch closes open toasts' },
   'lib/translation/notify-all-ready.ts': { count: 1, why: 'text of one OS notification' },
-  'lib/hooks/use-feed-bootstrap.ts': { count: 1, why: 'setErrorMessage holds resolved text (lib/hooks is outside the lang-switch unit; fix by holding a key)' },
 };
 
 const HELD = /\bset[A-Z]\w*\(\s*(?:t\(|[\w.!]+\s*\?\s*t\()|\bopenChatWith\(\s*t\(|\bi18n(?:ext)?\.t\(/g;
