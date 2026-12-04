@@ -36,6 +36,10 @@ interface ArticleCardProps {
    * boundary below skip re-rendering unchanged rows (perf item A2).
    */
   onPress: (suggestion: ForYouSuggestion) => void;
+  /** The Feed only: a tap opens the article through a zoom `Link` (iOS 18+:
+   *  Apple's zoom from the card), and this runs the open bookkeeping without
+   *  navigating. `onPress` still opens from code (a fact check asked here). */
+  onOpenedByLink?: (suggestion: ForYouSuggestion) => void;
   timestamp?: string;
   isNew?: boolean;
   // ── Action row (the small borderless CardActionBar) ────────────────────
@@ -113,6 +117,7 @@ const FEED_NOTE_LINES = 4;
 const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
   suggestion,
   onPress,
+  onOpenedByLink,
   timestamp,
   isNew = false,
   verdict = null,
@@ -332,6 +337,16 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
     />
   ) : undefined;
 
+  // The detail route reads only the id. Built here, not imported from the open
+  // hook: that one reaches the database, and this card is the Feed's row.
+  const zoomHref = useMemo(
+    () =>
+      onOpenedByLink
+        ? { pathname: '/logged-in/suggestion-detail' as const, params: { articleSuggestionId: suggestion._id } }
+        : undefined,
+    [onOpenedByLink, suggestion._id],
+  );
+
   return (
     <>
     <ArticleCardBase
@@ -355,7 +370,8 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
       read={read}
       showRecency={showRecency}
       flat={flat}
-      onPress={() => onPress(suggestion)}
+      onPress={() => (onOpenedByLink ?? onPress)(suggestion)}
+      zoomHref={zoomHref}
       similarCount={similarCount}
       similarVariant={similarVariant}
       metaRowRightReserve={metaRowRightReserve}

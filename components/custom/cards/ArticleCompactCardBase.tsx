@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable as RNPressable, View } from 'react-native';
 import { Ellipsis } from 'lucide-react-native';
 import type { AccessibilityActionEvent } from 'react-native';
+import { Link, type Href } from 'expo-router';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
 import { COMPACT_TARGET_PX } from '@/lib/images/upgrade-image-url';
 import { useColors } from '@/lib/theme/tokens';
@@ -128,6 +129,10 @@ interface ArticleCompactCardBaseProps {
    *  The seen mechanism itself is untouched. The Dashboard surfaces use this. */
   read?: boolean;
   onPress?: () => void;
+  /** Set: a tap opens this route through a `Link` with Apple's zoom from the
+   *  row (iOS 18+; elsewhere the default push), and `onPress` runs first as
+   *  bookkeeping only. It must not navigate itself. */
+  zoomHref?: Href;
   onLongPress?: () => void;
   // NOTE: there is deliberately NO `onOpenArticle` button here. A compact row
   // once carried an external-link button that opened the publisher URL
@@ -189,6 +194,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   dimmed = false,
   read = false,
   onPress,
+  zoomHref,
   onLongPress,
   metaAccessory,
   priorityAccessory,
@@ -453,10 +459,11 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
 
   if (grouped) return <View>{surface}</View>;
 
-  return (
+  const card = (
     <PressableCard
       testID={testID}
-      onPress={onPress}
+      // With a zoom Link the Link hands its own onPress down (ours, then the push).
+      onPress={zoomHref ? undefined : onPress}
       onLongPress={onLongPress}
       dimmed={!!dimmed}
       accessibilityLabel={spokenLabel}
@@ -465,6 +472,12 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
     >
       {grouped ? surface : <FlatCardSurface className="mb-3">{surface}</FlatCardSurface>}
     </PressableCard>
+  );
+  if (!zoomHref) return card;
+  return (
+    <Link href={zoomHref} push asChild onPress={onPress}>
+      <Link.AppleZoom>{card}</Link.AppleZoom>
+    </Link>
   );
 };
 

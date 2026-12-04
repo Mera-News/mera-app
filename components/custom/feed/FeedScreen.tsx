@@ -159,6 +159,7 @@ const FeedRow = React.memo(function FeedRow({
   reserveNoteSpace,
   similarCount,
   onPress,
+  onOpenedByLink,
   onVerdict,
   onAskMera,
   onSaveToggled,
@@ -188,6 +189,8 @@ const FeedRow = React.memo(function FeedRow({
   /** `FeedRowDisplay.similar`'s count, or null for no row. */
   similarCount: number | null;
   onPress: (suggestion: ForYouSuggestion) => void;
+  /** A tap's bookkeeping when the card's zoom Link navigates. */
+  onOpenedByLink: (suggestion: ForYouSuggestion) => void;
   onVerdict: (suggestion: ForYouSuggestion, verdict: Verdict) => void;
   onAskMera: (suggestion: ForYouSuggestion) => void;
   onSaveToggled: (suggestion: ForYouSuggestion, saved: boolean) => void;
@@ -226,6 +229,7 @@ const FeedRow = React.memo(function FeedRow({
       <ArticleSuggestionCompactCard
         suggestion={suggestion}
         onPress={onPress}
+        onOpenedByLink={onOpenedByLink}
         surface="for_you"
         read={seen}
         similarCount={similarCount ?? undefined}
@@ -241,6 +245,7 @@ const FeedRow = React.memo(function FeedRow({
       reserveNoteSpace={reserveNoteSpace}
       similarCount={similarCount}
       onPress={onPress}
+      onOpenedByLink={onOpenedByLink}
       similarVariant="reports"
       verdict={verdict}
       onVerdict={onVerdict}
@@ -300,6 +305,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     refreshing,
     onRefresh,
     openSuggestion,
+    markOpenedByLink,
     onVerdict,
     onAskMera,
     onSaveToggled,
@@ -376,6 +382,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         reserveNoteSpace={display.reserveNoteSpace}
         similarCount={display.similar ? display.similar.count : null}
         onPress={openSuggestion}
+        onOpenedByLink={markOpenedByLink}
         onVerdict={onVerdict}
         onAskMera={onAskMera}
         onSaveToggled={onSaveToggled}
@@ -385,7 +392,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
       />
       );
     },
-    [openSuggestion, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, fold.index, fold.seenIndex],
+    [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, fold.index, fold.seenIndex],
   );
 
   const keyExtractor = useCallback((item: FeedEntry) => item.id, []);

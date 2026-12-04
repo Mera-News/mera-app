@@ -75,7 +75,7 @@ import {
 } from './use-feedback-sheet';
 import { useIsFocused } from 'expo-router';
 import { useFeedBootstrap } from '@/lib/hooks/use-feed-bootstrap';
-import { useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
+import { useMarkSuggestionOpened, useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { PAGE_CONTENT_GAP } from '@/components/custom/nav/page-registry';
 import { useAnchorPastHeader } from '@/components/custom/feed/use-anchor-past-header';
@@ -909,6 +909,15 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     },
     [markViewedFor, openSuggestionBase],
   );
+  // A card tap: the card's zoom Link navigates, this stamps the card like `openSuggestion`.
+  const markOpenedBase = useMarkSuggestionOpened('feed');
+  const markOpenedByLink = useCallback(
+    (s: ForYouSuggestion) => {
+      markViewedFor(s);
+      markOpenedBase(s);
+    },
+    [markViewedFor, markOpenedBase],
+  );
 
   const feedAdapter: VerdictStoreAdapter = {
     // The frozen representative first: it is what the card shows, and the
@@ -1250,6 +1259,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     refreshing,
     onRefresh,
     openSuggestion,
+    markOpenedByLink,
     onVerdict,
     onAskMera,
     onSaveToggled,

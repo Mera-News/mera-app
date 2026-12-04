@@ -13,6 +13,7 @@ import { composeSpokenLabel, useArticleMetaStrings } from '@/components/custom/a
 import { VStack } from '@/components/ui/vstack';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import { type AccessibilityActionEvent } from 'react-native';
+import { Link, type Href } from 'expo-router';
 import React from 'react';
 import { useUpgradedImageSource } from '@/lib/images/use-upgraded-image-source';
 import { HERO_TARGET_PX } from '@/lib/images/upgrade-image-url';
@@ -76,6 +77,10 @@ interface ArticleCardBaseProps {
    *  surface is pixel-identical. */
   flat?: boolean;
   onPress?: () => void;
+  /** Set: a tap opens this route through a `Link` with Apple's zoom from the
+   *  card (iOS 18+; elsewhere the default push), and `onPress` runs first as
+   *  bookkeeping only. It must not navigate itself. */
+  zoomHref?: Href;
   children?: React.ReactNode;
   /** A control row pinned at the bottom of the card, below the content region
    *  (e.g. the like/dislike action bar). When omitted the card is unchanged
@@ -143,6 +148,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   showRecency = true,
   flat = false,
   onPress,
+  zoomHref,
   children,
   footer,
   testID,
@@ -298,10 +304,11 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
     </>
   );
 
-  return (
+  const card = (
     <PressableCard
       testID={testID}
-      onPress={onPress}
+      // With a zoom Link the Link hands its own onPress down (ours, then the push).
+      onPress={zoomHref ? undefined : onPress}
       dimmed={!!dimmed}
       accessibilityLabel={spokenLabel}
       accessibilityActions={accessibilityActions}
@@ -319,6 +326,12 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
         </FlatCardSurface>
       )}
     </PressableCard>
+  );
+  if (!zoomHref) return card;
+  return (
+    <Link href={zoomHref} push asChild onPress={onPress}>
+      <Link.AppleZoom>{card}</Link.AppleZoom>
+    </Link>
   );
 };
 

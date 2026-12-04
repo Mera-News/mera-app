@@ -18,6 +18,10 @@ import React, { useMemo } from 'react';
 interface ArticleSuggestionCompactCardProps {
   suggestion: ForYouSuggestion;
   onPress: (suggestion: ForYouSuggestion) => void;
+  /** The Feed only: a tap opens the article through a zoom `Link` (iOS 18+:
+   *  Apple's zoom from the row), and this runs the open bookkeeping without
+   *  navigating. `onPress` still opens from code (a fact check asked here). */
+  onOpenedByLink?: (suggestion: ForYouSuggestion) => void;
   surface?: FeedbackSurface;
   /** Dims the row (~0.55 opacity) — e.g. already-opened Earlier-zone rows. */
   dimmed?: boolean;
@@ -56,6 +60,7 @@ interface ArticleSuggestionCompactCardProps {
 const ArticleSuggestionCompactCardImpl: React.FC<ArticleSuggestionCompactCardProps> = ({
   suggestion,
   onPress,
+  onOpenedByLink,
   surface = 'triage',
   dimmed = false,
   read = false,
@@ -126,6 +131,16 @@ const ArticleSuggestionCompactCardImpl: React.FC<ArticleSuggestionCompactCardPro
       : undefined,
   });
 
+  // The detail route reads only the id. Built here, not imported from the open
+  // hook: that one reaches the database, and this row is in the card graph.
+  const zoomHref = useMemo(
+    () =>
+      onOpenedByLink
+        ? { pathname: '/logged-in/suggestion-detail' as const, params: { articleSuggestionId: suggestion._id } }
+        : undefined,
+    [onOpenedByLink, suggestion._id],
+  );
+
   return (
     <>
       <ArticleCompactCardBase
@@ -142,7 +157,8 @@ const ArticleSuggestionCompactCardImpl: React.FC<ArticleSuggestionCompactCardPro
         dimmed={dimmed || verdict != null}
         read={read}
         isNew={isNew}
-        onPress={() => onPress(suggestion)}
+        onPress={() => (onOpenedByLink ?? onPress)(suggestion)}
+        zoomHref={zoomHref}
         onLongPress={menu.open}
         priorityAccessory={priorityAccessory}
         spokenPriority={relevanceReady ? relevanceSpokenLabel(t, relevance) : null}
