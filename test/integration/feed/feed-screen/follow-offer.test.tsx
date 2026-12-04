@@ -19,7 +19,7 @@ import * as tracking from '@/lib/tracking/track-actions';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), navigate: jest.fn() }, useIsFocused: () => true }));
-jest.mock('@/lib/explore/world-pages', () => ({ useWorldPages: () => ({ pages: [] }) }));
+jest.mock('@/lib/explore/world-pages', () => ({ useWorldPages: () => ({ pages: [], countries: [] }) }));
 
 const BLANK = { origin: 'article', surface: 'follow-instead', articleId: '', title: '' } as const;
 

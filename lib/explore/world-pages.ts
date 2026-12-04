@@ -160,9 +160,11 @@ function keepIfEqual<T>(prev: T, next: T): T {
  * is focused (tabs stay mounted); browse and hidden countries are re-read on
  * focus (another screen may have changed them) and after every add or remove.
  * `loaded` turns true once locations have emitted, so a caller never fetches
- * against the device-country fallback that shows before that.
+ * against the device-country fallback that shows before that. `countries` are
+ * the reader's Places as alpha-3, sorted (never the device region), which World
+ * sends so a story prefers a copy from one of them.
  */
-export function useWorldPages(): { pages: WorldPage[]; loaded: boolean } {
+export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countries: readonly string[] } {
     const [locations, setLocations] = useState<ScopeLocationInput[]>([]);
     const [loaded, setLoaded] = useState(false);
     const [browseCountries, setBrowseCountries] = useState<string[]>([]);
@@ -212,5 +214,6 @@ export function useWorldPages(): { pages: WorldPage[]; loaded: boolean } {
         () => deriveWorldPages({ locations, deviceCountryAlpha2, browseCountries, suppressedScopeIds, storedOrder }),
         [locations, deviceCountryAlpha2, browseCountries, suppressedScopeIds, storedOrder],
     );
-    return { pages, loaded };
+    const countries = useMemo(() => [...placeAlpha3s(locations, null)].sort(), [locations]);
+    return { pages, loaded, countries };
 }

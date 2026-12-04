@@ -42,13 +42,14 @@ jest.mock('react-native-reanimated', () => {
 });
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
 jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => ({ ArticleStandaloneCompactCard: () => null }));
+let mockCountries: string[] = [];
 jest.mock('@/lib/explore/world-pages', () => {
     const scope = (id: string, label: string, a3: string | null) => ({ id, kind: id === 'world' ? 'world' : 'country', label, icon: 'flag', countryCodeAlpha3: a3 });
     const pages = [
         { id: 'world', scope: scope('world', '', null), origin: 'world' },
         { id: 'country:NL', scope: scope('country:NLD', 'Netherlands', 'NLD'), origin: 'browse' },
     ];
-    return { useWorldPages: () => ({ pages, loaded: true }), addWorldCountry: jest.fn(), removeWorldCountry: jest.fn() };
+    return { useWorldPages: () => ({ pages, loaded: true, countries: mockCountries }), addWorldCountry: jest.fn(), removeWorldCountry: jest.fn() };
 });
 jest.mock('@/lib/navigation/page-order', () => ({ setWorldPageOrder: jest.fn() }));
 jest.mock('@/components/custom/nav/TabPages', () => {
@@ -78,8 +79,8 @@ const TOPICS = [
     { __typename: 'CanonicalTopic', id: 'ct-ref', path: '/Reference', label: 'Reference', level: 1, parentId: null },
 ];
 const facet = (topicId: string, count: number) => ({ __typename: 'CanonicalTopicFacet', topicId, count });
-/** Both World documents: with the reader's language (sent first) and the one without it. */
-const WORLD_DOCS = /^GetWorldHeadlines(ForLanguage)?$/;
+/** The World documents: with the reader's countries and language, with the language, and with neither. */
+const WORLD_DOCS = /^GetWorldHeadlines(ForLanguage|ForReader)?$/;
 let facetsFor: (code: string) => unknown[];
 let sent: { code: string; ids?: string[] }[];
 
@@ -122,7 +123,10 @@ beforeEach(() => {
         code === 'NLD' ? [facet('ct-sports', 3)] : [facet('ct-politics', 4), facet('ct-sports', 2), facet('ct-ref', 9)];
     install();
 });
-afterEach(() => useAppLanguageStore.setState({ appLanguage: 'en' }));
+afterEach(() => {
+    useAppLanguageStore.setState({ appLanguage: 'en' });
+    mockCountries = [];
+});
 
 it('picking applies only after the sheet has closed, and the sheet hides Reference', async () => {
     await render(<WorldPages />);
@@ -278,4 +282,18 @@ it('an app-language change asks for a fresh first page in the new language', asy
         { op: 'GetWorldHeadlinesForLanguage', after: undefined, language: 'en' },
         { op: 'GetWorldHeadlinesForLanguage', after: undefined, language: 'fr' },
     ]);
+});
+
+it('sends the reader\'s Places with the language', async () => {
+    mockCountries = ['IND', 'NLD'];
+    const asked: { op: string; countries: unknown; language: unknown }[] = [];
+    server.use(
+        graphql.operation(({ operationName, variables }) => {
+            if (WORLD_DOCS.test(operationName)) asked.push({ op: operationName, countries: variables.countries, language: variables.language });
+            return undefined;
+        }),
+    );
+    await render(<WorldPages />);
+    await waitFor(() => expect(asked.length).toBe(1));
+    expect(asked[0]).toEqual({ op: 'GetWorldHeadlinesForReader', countries: ['IND', 'NLD'], language: 'en' });
 });

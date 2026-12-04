@@ -57,6 +57,7 @@ export function useScopeArticleList({
     windowHours,
     topicId,
     language,
+    countries,
 }: {
     scope: ExploreScope;
     enabled: boolean;
@@ -65,6 +66,8 @@ export function useScopeArticleList({
     topicId?: string | null;
     /** The reader's base language, sent with World headlines; the caller keys the list by it. */
     language?: string | null;
+    /** The reader's Places, alpha-3, sent with World headlines; the caller keys the list by them. */
+    countries?: readonly string[];
 }) {
     const isOnline = useIsOnline();
     // `isOnline` (device link + Mera reachable) already gates the empty state
@@ -114,6 +117,7 @@ export function useScopeArticleList({
                 windowHours,
                 canonicalTopicIds: topicId ? [topicId] : undefined,
                 language,
+                countries,
             });
             if (!after) {
                 setFacets(page.facets);
@@ -125,7 +129,7 @@ export function useScopeArticleList({
                 more: page.pageInfo.hasNextPage,
             };
         },
-        [scope, windowHours, topicId, language],
+        [scope, windowHours, topicId, language, countries],
     );
 
     useEffect(() => {

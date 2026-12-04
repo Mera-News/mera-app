@@ -118,6 +118,9 @@ interface ScopeArticleListProps {
     /** The reader's base language: the server picks each story's publication and the order by it
      *  (the parent keys the list by it too). */
     readonly language?: string | null;
+    /** The reader's Places, alpha-3: each story prefers a well-scored copy from one of them
+     *  (the parent keys the list by them too). */
+    readonly countries?: readonly string[];
     /** The reader's pick, by label, for the header line. With `topicId` set the
      *  line counts its stories; with `topicId` null it says the page fell back to all. */
     readonly pickLabel?: string | null;
@@ -169,6 +172,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
     bottomClearance,
     topicId,
     language,
+    countries,
     pickLabel,
     leading,
     onFacets,
@@ -195,7 +199,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
         firstLoad,
         facets,
         topicsSupported,
-    } = useScopeArticleList({ scope, enabled, windowHours, topicId, language });
+    } = useScopeArticleList({ scope, enabled, windowHours, topicId, language, countries });
 
     const answered = enabled && !isLoading && !loadFailed;
     useEffect(() => {

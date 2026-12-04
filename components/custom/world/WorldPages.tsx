@@ -48,7 +48,8 @@ const DEFAULT_WINDOW: ExploreWindowHours = 24;
  */
 export function WorldPages() {
     const { t } = useTranslation();
-    const { pages, loaded } = useWorldPages();
+    const { pages, loaded, countries } = useWorldPages();
+    const countriesKey = countries.join(',');
     const listEndClearance = useListEndClearance();
     const online = useIsOnline();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
@@ -137,11 +138,12 @@ export function WorldPages() {
             const topicId = facets ? effectivePick(pick, facets) : pick;
             return (
                 <ScopeArticleList
-                    // A window, topic or app-language change is a fresh list: new first page,
+                    // A window, topic, app-language or Places change is a fresh list: new first page,
                     // cursor and generation. The pager keys the panel by page id.
-                    key={`${hours}:${topicId ?? ''}:${language}`}
+                    key={`${hours}:${topicId ?? ''}:${language}:${countriesKey}`}
                     topicId={topicId}
                     language={language}
+                    countries={countries}
                     pickLabel={pickName}
                     leading={page.scope.kind === 'world' ? <WorldHomeRow /> : undefined}
                     onFacets={reportFacets(pageId)}
@@ -158,7 +160,7 @@ export function WorldPages() {
                 />
             );
         },
-        [pages, /* windows, setWindowFor, */ loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language],
+        [pages, /* windows, setWindowFor, */ loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey],
     );
 
     // const renderTitleChip = useCallback(
