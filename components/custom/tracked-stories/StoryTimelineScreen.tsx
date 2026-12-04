@@ -1,4 +1,5 @@
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
+import { articleHref } from '@/lib/navigation/article-href';
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
 import ExportWizardModal from '@/components/custom/saved-suggestions/ExportWizardModal';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
@@ -103,6 +104,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                     article={article}
                     similarCount={entry.copies.length}
                     onPress={() => handleArticlePress(item.articleId, stableClusterId)}
+                    zoomHref={articleHref({ articleId: item.articleId, stableClusterId, trackedStoryId })}
                     // Disowning a card: long-press (kept, matching the
                     // Followed-stories list one screen up) and the ••• menu's
                     // "Not part of this story", both through the same confirm.
@@ -123,7 +125,7 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                 />
             );
         },
-        [handleArticlePress, stableClusterId, t],
+        [handleArticlePress, stableClusterId, trackedStoryId, t],
     );
 
     const renderItem: ListRenderItem<TimelineRow> = useCallback(

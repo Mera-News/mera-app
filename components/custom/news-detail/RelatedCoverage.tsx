@@ -6,6 +6,7 @@ import { Shimmer } from '@/components/ui/shimmer';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
+import { suggestionHref } from '@/lib/navigation/article-href';
 import { useColors } from '@/lib/theme/tokens';
 import { router } from 'expo-router';
 import React, { useReducer } from 'react';
@@ -102,24 +103,28 @@ const RelatedCoverage: React.FC<RelatedCoverageProps> = ({
     if (!loading && rows.length === 0 && !error) return null;
     const shownCount = count && count > 0 ? new Intl.NumberFormat(i18n.language).format(count) : null;
 
+    // `stableClusterId` is deliberately NOT forwarded: the next hop is in
+    // the same cluster, and that id is also the read-dimming key, so the
+    // chained article would render as already read the moment it opens.
+    // A row with no suggestion opens the plain article (no reason lookup).
+    const hrefOf = (row: RelatedRow) =>
+        row.suggestionId
+            ? suggestionHref({ suggestionId: row.suggestionId, from: selfArticleId })
+            : ({
+                  pathname: '/logged-in/article-detail',
+                  params: { articleId: row.id, from: selfArticleId },
+              } as const);
+    const markOpened = (row: RelatedRow) => {
+        openedThisSession.add(row.id);
+        rerender();
+    };
     const open = (row: RelatedRow) => {
         if (row.id === fromArticleId) {
             router.back();
             return;
         }
-        openedThisSession.add(row.id);
-        rerender();
-        // `stableClusterId` is deliberately NOT forwarded: the next hop is in
-        // the same cluster, and that id is also the read-dimming key, so the
-        // chained article would render as already read the moment it opens.
-        router.push(
-            row.suggestionId
-                ? {
-                      pathname: '/logged-in/suggestion-detail',
-                      params: { articleSuggestionId: row.suggestionId, from: selfArticleId },
-                  }
-                : { pathname: '/logged-in/article-detail', params: { articleId: row.id, from: selfArticleId } },
-        );
+        markOpened(row);
+        router.push(hrefOf(row));
     };
 
     return (
@@ -161,6 +166,8 @@ const RelatedCoverage: React.FC<RelatedCoverageProps> = ({
                     <ArticleStandaloneCompactCard
                         article={row.article}
                         onPress={() => open(row)}
+                        zoomHref={row.id === fromArticleId ? undefined : hrefOf(row)}
+                        onOpenedByLink={() => markOpened(row)}
                         subjectExtras={{ surface: 'detail' }}
                         statusLabel={
                             row.id === fromArticleId
