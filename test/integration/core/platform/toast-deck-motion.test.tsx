@@ -294,7 +294,7 @@ describe('the progress bar', () => {
         await layoutFront();
         expect(screen.getByTestId('bar', { includeHiddenElements: true })).toBeTruthy();
         expect(screen.getByTestId('bar-segment', { includeHiddenElements: true })).toBeTruthy();
-        expect(mockAnims.some((a) => a.duration === 1400)).toBe(false);
+        expect(mockAnims.some((a) => a.duration === 900)).toBe(false);
     });
 
     it('with motion on, the same bar sweeps (the control for the still case)', async () => {
@@ -302,7 +302,8 @@ describe('the progress bar', () => {
         await render(<ToastDeck />);
         await layoutFront();
         expect(screen.getByTestId('bar-segment', { includeHiddenElements: true })).toBeTruthy();
-        expect(timings(1400)).toEqual([expect.objectContaining({ easing: 'linear' })]);
+        // 900 ms each way, reversed forever by withRepeat; Never, so Lite still sweeps.
+        expect(timings(900)).toEqual([expect.objectContaining({ reduceMotion: 'never' })]);
     });
 });
 
