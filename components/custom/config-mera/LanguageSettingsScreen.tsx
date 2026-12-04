@@ -2,9 +2,8 @@ import { Box } from '@/components/ui/box';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { offeredLanguages } from '@/components/custom/auth/language-options';
 import LanguageNameList, { LanguageBanner } from '@/components/custom/auth/LanguageNameList';
-import { downloadsSilently, noteSwitchTarget, runFraction, switchFraction, useLanguageModels } from '@/lib/translation/language-models';
+import { downloadsSilently, noteSwitchTarget } from '@/lib/translation/language-models';
 import { useLanguageDownloadNotice } from '@/components/custom/auth/use-language-download-notice';
-import DeterminateBar from '@/components/custom/toast/DeterminateBar';
 import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { requestRestart } from '@/lib/app-restart';
@@ -110,7 +109,6 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
 
     // The first-launch download notice: up while the language check is open.
     const { noticeCode } = useLanguageDownloadNotice();
-    const fraction = useLanguageModels((s) => (pendingCode ? switchFraction(s, pendingCode) : runFraction(s)));
 
     React.useEffect(() => {
         onBusyChange?.(busy);
@@ -160,14 +158,9 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                                     accessible
                                     accessibilityRole="progressbar"
                                     accessibilityLabel={t('auth.track.gettingReadyAndroid')}
-                                    accessibilityValue={fraction === null ? undefined : { min: 0, max: 100, now: Math.round(fraction * 100) }}
                                     testID="language-switch-loader"
                                 >
-                                    {fraction === null ? (
-                                        <IndeterminateBar width={Math.max(120, width - 80)} height={2} />
-                                    ) : (
-                                        <DeterminateBar width={Math.max(120, width - 80)} fraction={fraction} height={2} testID="language-switch-loader-bar" />
-                                    )}
+                                    <IndeterminateBar width={Math.max(120, width - 80)} height={2} />
                                 </View>
                             ) : null}
                             {/* The only way out while Back is locked. Written in the language the reader is

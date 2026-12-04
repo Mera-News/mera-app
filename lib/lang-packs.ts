@@ -13,7 +13,6 @@ interface NativeLangPacks {
   downloadedModels(): Promise<string[]>;
   downloadModel(code: string): Promise<void>;
   deleteModel(code: string): Promise<void>;
-  addListener?(event: 'onModelProgress', cb: (e: { code: string; fraction: number }) => void): { remove(): void };
   mlkitTranslate(texts: string[], source: string, target: string): Promise<string[]>;
 }
 
@@ -65,13 +64,3 @@ export const downloadModel = (code: string): Promise<void> => Promise.resolve().
 export const deleteModel = (code: string): Promise<void> => Promise.resolve().then(() => required().deleteModel(code));
 export const mlkitTranslate = (texts: string[], source: string, target: string): Promise<string[]> =>
   Promise.resolve().then(() => required().mlkitTranslate(texts, source, target));
-
-// Fractions only arrive on builds with a real progress source; elsewhere this is a no-op.
-export function subscribeModelProgress(cb: (code: string, fraction: number) => void): () => void {
-  try {
-    const sub = native()?.addListener?.('onModelProgress', (e) => cb(e.code, e.fraction));
-    return () => sub?.remove();
-  } catch {
-    return () => {};
-  }
-}

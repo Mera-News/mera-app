@@ -26,12 +26,11 @@ private func remoteModel(_ code: String) -> TranslateRemoteModel {
 }
 
 // ML Kit reports download results only through notifications, so wait for the one naming this model.
-private func download(_ code: String, onProgress: @escaping (Double) -> Void) async throws {
+private func download(_ code: String) async throws {
   let model = remoteModel(code)
   let center = NotificationCenter.default
   var tokens: [NSObjectProtocol] = []
-  var observation: NSKeyValueObservation?
-  defer { tokens.forEach { center.removeObserver($0) }; observation?.invalidate() }
+  defer { tokens.forEach { center.removeObserver($0) } }
   try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
     let lock = NSLock()
     var done = false
@@ -52,22 +51,10 @@ private func download(_ code: String, onProgress: @escaping (Double) -> Void) as
         finish(note.userInfo?[ModelDownloadUserInfoKey.error.rawValue] as? Error ?? ModelError(description: "download failed"))
       }
     })
-    let progress = ModelManager.modelManager().download(
+    ModelManager.modelManager().download(
       model,
       conditions: ModelDownloadConditions(allowsCellularAccess: true, allowsBackgroundDownloading: true)
     )
-    // KVO fires on whatever thread ML Kit uses. A progress that never moves emits nothing, so the bar stays unknown.
-    var lastFraction = 0.0
-    var lastAt = Date.distantPast
-    observation = progress.observe(\.fractionCompleted, options: [.new]) { p, _ in
-      lock.lock(); defer { lock.unlock() }
-      let f = min(max(p.fractionCompleted, 0), 1)
-      let now = Date()
-      guard f - lastFraction >= 0.01, now.timeIntervalSince(lastAt) >= 0.25 else { return }
-      lastFraction = f
-      lastAt = now
-      onProgress(f)
-    }
     // A request merged into a download an earlier process started may never post a notification of its own.
     if downloadedCodes().contains(code) { finish(nil) }
   }
@@ -89,8 +76,6 @@ private let detectionConfidenceFloor = 0.5
 public class MeraLangPacksModule: Module {
   public func definition() -> ModuleDefinition {
     Name("MeraLangPacks")
-
-    Events("onModelProgress")
 
     AsyncFunction("status") { (source: String, target: String) -> String in
       #if canImport(Translation)
@@ -126,9 +111,7 @@ public class MeraLangPacksModule: Module {
 
     AsyncFunction("downloadModel") { (code: String) in
       #if canImport(MLKitTranslate)
-      try await download(code) { [weak self] fraction in
-        self?.sendEvent("onModelProgress", ["code": code, "fraction": fraction])
-      }
+      try await download(code)
       #else
       throw ModelError(description: "ML Kit is not in this build")
       #endif

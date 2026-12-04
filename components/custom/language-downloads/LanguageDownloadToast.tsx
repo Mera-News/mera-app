@@ -5,7 +5,7 @@
 // only hides it: the download goes on and the next change may show it again.
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { notifyAllLanguagesReady } from '@/lib/translation/notify-all-ready';
-import { getAllModels, getModel, runFraction, useLanguageModels, type ModelOutcome } from '@/lib/translation/language-models';
+import { getAllModels, getModel, useLanguageModels, type ModelOutcome } from '@/lib/translation/language-models';
 import { getNativeLanguageName, resolveUiLocale } from '@/lib/translation-service';
 import { close, isActive, show } from '@/lib/toast/toast-queue';
 import React, { useEffect, useRef } from 'react';
@@ -29,14 +29,13 @@ const useToastLng = (lng: string | null) => (lng ? (resolveUiLocale(lng) ?? unde
 function ProgressBody({ all }: { all: boolean }) {
   const { t } = useTranslation();
   const lng = useToastLng(useLanguageModels((s) => s.switchTo));
-  const fraction = useLanguageModels(runFraction);
   const code = useLanguageModels((s) => shownCode(s.run, s.current));
   const done = useLanguageModels((s) => s.bulkCodes.filter((c) => s.states[c] === 'onPhone').length);
   const total = useLanguageModels((s) => s.bulkCodes.length);
   return all ? (
-    <MeraToast tone="info" title={t('languageDownloads.gettingAll', { done, total, lng })} progress={fraction ?? (total > 0 ? done / total : 0)} progressTestID="language-downloads-progress" />
+    <MeraToast tone="info" title={t('languageDownloads.gettingAll', { done, total, lng })} progress={total > 0 ? done / total : 0} progressTestID="language-downloads-progress" />
   ) : (
-    <MeraToast tone="info" title={t('languageDownloads.getting', { language: nameOf(code), lng })} progress={fraction ?? true} progressTestID="language-downloads-progress" />
+    <MeraToast tone="info" title={t('languageDownloads.getting', { language: nameOf(code), lng })} progress progressTestID="language-downloads-progress" />
   );
 }
 

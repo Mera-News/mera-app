@@ -38,8 +38,6 @@ export interface ModelsState {
   /** Every model asked for in the run that is going (cleared when the queue drains). */
   run: string[];
   outcome: ModelOutcome | null;
-  /** Latest download fraction (0..1) per model code, while it downloads. */
-  progress: Record<string, number>;
   /** The app language just picked: its download toast speaks that language, not the one being left. */
   switchTo: string | null;
 }
@@ -51,25 +49,8 @@ const initialState = (): ModelsState => ({
   current: null,
   run: [],
   outcome: null,
-  progress: {},
   switchTo: null,
 });
-
-/** How far the run (or Download all) is: models on the phone plus the share of the one downloading. Null while nothing is known. */
-export function runFraction(s: ModelsState): number | null {
-  const codes = s.bulkCodes.length > 0 ? s.bulkCodes : s.run;
-  if (codes.length === 0) return null;
-  const done = codes.filter((c) => s.states[c] === 'onPhone').length;
-  const part = s.current && codes.includes(s.current) ? s.progress[s.current] : undefined;
-  if (part === undefined && done === 0) return null;
-  return Math.min(1, (done + (part ?? 0)) / codes.length);
-}
-
-/** The switch loaders' fraction: only the models the picked language needs, so Download all's other models do not dilute it. */
-export function switchFraction(s: ModelsState, code: string): number | null {
-  const needed = requiredModels(code);
-  return runFraction({ ...s, bulkCodes: [], run: s.run.filter((c) => needed.includes(c)) });
-}
 
 export const useLanguageModels = create<ModelsState>(initialState);
 
@@ -78,15 +59,6 @@ const set = (patch: Record<string, ModelState>) => useLanguageModels.setState((s
 let outcomeSeq = 0;
 const emit = (kind: ModelOutcome['kind'], code: string | null, codes: string[] = []) =>
   useLanguageModels.setState((s) => ({ outcome: { seq: ++outcomeSeq, kind, code, codes, lng: s.switchTo } }));
-
-let unsubscribeProgress: (() => void) | null = null;
-// Lazily, on the first download: an older binary or jest has no event, and the subscribe is then a no-op.
-const watchProgress = () => {
-  unsubscribeProgress ??=
-    native.subscribeModelProgress?.((code, fraction) => {
-      if (useLanguageModels.getState().states[code] === 'getting') useLanguageModels.setState((s) => ({ progress: { ...s.progress, [code]: fraction } }));
-    }) ?? null;
-};
 
 /** Called by the two language picks before their downloads start; a model already on the phone starts no run, so it is not noted. */
 export function noteSwitchTarget(code: string | null): void {
@@ -171,13 +143,7 @@ let ceilingMs = DOWNLOAD_CEILING_MS;
 let generation = 0;
 
 async function download(code: string, live: () => boolean): Promise<boolean> {
-  const mark = (state: ModelState) => {
-    if (!live()) return;
-    useLanguageModels.setState((s) => {
-      const { [code]: _gone, ...progress } = s.progress;
-      return { states: { ...s.states, [code]: state }, progress };
-    });
-  };
+  const mark = (state: ModelState) => live() && set({ [code]: state });
   try {
     // The store may not have been read yet: never fetch what the phone already holds.
     if (!(await native.downloadedModels()).includes(code)) {
@@ -236,7 +202,6 @@ export function getModel(code: string, opts: { urgent?: boolean } = {}): Promise
     }
     return open.promise;
   }
-  watchProgress();
   let settle: (ok: boolean) => void = () => {};
   const promise = new Promise<boolean>((r) => (settle = r));
   jobs.set(code, { promise, settle, running: false });
@@ -333,8 +298,6 @@ export const __resetLanguageModelsForTests = (): void => {
   ceilingMs = DOWNLOAD_CEILING_MS;
   foregroundWatch?.remove();
   foregroundWatch = null;
-  unsubscribeProgress?.();
-  unsubscribeProgress = null;
   results.clear();
   outcomeSeq = 0;
   useLanguageModels.setState(initialState());

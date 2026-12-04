@@ -18,9 +18,6 @@ class MeraLangPacksModule : Module() {
   override fun definition() = ModuleDefinition {
     Name("MeraLangPacks")
 
-    // Declared only: RemoteModelManager.download returns a Task with no progress, so nothing is emitted.
-    Events("onModelProgress")
-
     AsyncFunction("status") { source: String, target: String, promise: Promise ->
       val from = TranslateLanguage.fromLanguageTag(source)
       val to = TranslateLanguage.fromLanguageTag(target)

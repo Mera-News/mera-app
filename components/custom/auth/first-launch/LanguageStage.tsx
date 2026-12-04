@@ -9,7 +9,6 @@ import { offeredLanguages } from '@/components/custom/auth/language-options';
 import LanguageNameList, { LanguageBanner } from '@/components/custom/auth/LanguageNameList';
 import { useLanguageDownloadNotice } from '@/components/custom/auth/use-language-download-notice';
 import { PhoneUnsupported } from '@/components/custom/auth/stages/parts';
-import DeterminateBar from '@/components/custom/toast/DeterminateBar';
 import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { Appear } from '@/components/ui/appear';
@@ -17,7 +16,7 @@ import { useToast } from '@/components/ui/toast';
 import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
-import { downloadsSilently, getModels, mlkitCodeOf, noteSwitchTarget, runFraction, switchFraction, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
+import { downloadsSilently, getModels, mlkitCodeOf, noteSwitchTarget, usesMlKit } from '@/lib/translation/language-models';
 import { useStartupModels } from '@/lib/translation/use-startup-models';
 import { useColors } from '@/lib/theme/tokens';
 import {
@@ -101,7 +100,6 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
     }, [startup, appLanguage, busy, showMissing]);
 
     const { noticeCode } = useLanguageDownloadNotice();
-    const fraction = useLanguageModels((s) => (picked ? switchFraction(s, picked) : runFraction(s)));
 
     // The preselected language's models download on their own at launch: a loader while they do, a retry if they fail.
     const startupModels = useStartupModels(appLanguage, startup === 'checking');
@@ -186,14 +184,9 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
                         accessible
                         accessibilityRole="progressbar"
                         accessibilityLabel={t('auth.track.gettingReadyAndroid')}
-                        accessibilityValue={fraction === null ? undefined : { min: 0, max: 100, now: Math.round(fraction * 100) }}
                         testID="auth-language-loader"
                     >
-                        {fraction === null ? (
-                            <IndeterminateBar width={Math.max(120, width - BAR_INSET * 2)} height={2} />
-                        ) : (
-                            <DeterminateBar width={Math.max(120, width - BAR_INSET * 2)} fraction={fraction} height={2} testID="auth-language-loader-bar" />
-                        )}
+                        <IndeterminateBar width={Math.max(120, width - BAR_INSET * 2)} height={2} />
                     </View>
                 ) : (
                     <Text style={[styles.faint, { color: colors.ink3 }]}>{t('auth.track.chooseLanguage')}</Text>

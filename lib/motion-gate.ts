@@ -44,9 +44,10 @@ export function systemReduceMotion(): boolean {
  * Whether a loop runs: someone is looking (`useAnimationsActive`), motion is
  * allowed, and the caller has not asked for a still frame. A loop that shows
  * work in progress is no exception: Lite = no motion, and a text line beside
- * it carries the state. One owner exception: the browser's translating sweep
- * (`components/custom/browser/TranslatingSweep`) runs on Lite too and stops
- * only for Reduce Motion (`systemReduceMotion`).
+ * it carries the state. Two owner exceptions run on Lite too and stop only for
+ * Reduce Motion (`systemReduceMotion`): the browser's translating sweep
+ * (`components/custom/browser/TranslatingSweep`) and the indeterminate bar
+ * (`components/custom/toast/IndeterminateBar`), because a still bar reads as stuck.
  */
 export function loopRuns(onScreen: boolean, motionAllowed: boolean, still = false): boolean {
     return onScreen && motionAllowed && !still;

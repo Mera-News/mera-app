@@ -36,7 +36,5 @@ export const fakeLanguageModelsModule = () => ({
     getModel: (c: string, o?: { urgent?: boolean }) => fakeModels.getModel(c, o),
     deleteModel: (c: string) => fakeModels.deleteModel(c),
     noteSwitchTarget: () => undefined,
-    runFraction: () => null,
-    switchFraction: () => null,
     getModels: async (c: string[]) => (await Promise.all(c.map((x) => fakeModels.getModel(x, { urgent: true })))).every(Boolean),
 });

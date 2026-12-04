@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import Animated, {
     Easing,
+    ReduceMotion,
     cancelAnimation,
     useAnimatedStyle,
     useSharedValue,
@@ -9,10 +10,10 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 import { useColors } from '@/lib/theme/tokens';
-import { useMotionAllowed } from '@/lib/motion-gate';
+import { systemReduceMotion } from '@/lib/motion-gate';
 
-/** One full sweep, left edge to past the right edge. */
-const SWEEP_MS = 1400;
+/** One pass, left end to right end; it then comes back. */
+const SWEEP_MS = 900;
 /** The moving segment, as a share of the track. */
 const SEGMENT_SHARE = 0.35;
 
@@ -33,18 +34,18 @@ export interface IndeterminateBarProps {
 }
 
 /**
- * Work in flight with no measurable progress: a segment sweeping a track,
- * forever, on the UI thread (reanimated `withRepeat`, a transform only, so no
- * layout per frame). Under the OS Reduce Motion setting the loop never starts
- * and the segment holds still in the middle of the track, which still reads as
- * "a bar" rather than an empty box. Lite mode holds it still the same way.
+ * Work in flight with no measurable progress: a segment going back and forth
+ * along a track, forever, on the UI thread (reanimated `withRepeat` reversing, a
+ * transform only). It runs on Lite phones too (owner: a still bar reads as
+ * stuck), so the timing says ReduceMotion.Never past LiteMotionConfig. Only the
+ * OS Reduce Motion setting holds the segment still in the middle.
  */
 export default function IndeterminateBar({ width, height = 3, color, trackColor, testID }: IndeterminateBarProps) {
     const c = useColors();
-    const reduceMotion = !useMotionAllowed();
+    const reduceMotion = systemReduceMotion();
     const segment = Math.round(width * SEGMENT_SHARE);
     const restX = Math.round((width - segment) / 2);
-    const x = useSharedValue(reduceMotion ? restX : -segment);
+    const x = useSharedValue(restX);
 
     useEffect(() => {
         if (reduceMotion) {
@@ -52,8 +53,14 @@ export default function IndeterminateBar({ width, height = 3, color, trackColor,
             x.value = restX;
             return;
         }
-        x.value = -segment;
-        x.value = withRepeat(withTiming(width, { duration: SWEEP_MS, easing: Easing.linear }), -1, false);
+        x.value = 0;
+        x.value = withRepeat(
+            withTiming(width - segment, { duration: SWEEP_MS, easing: Easing.inOut(Easing.quad), reduceMotion: ReduceMotion.Never }),
+            -1,
+            true,
+            undefined,
+            ReduceMotion.Never,
+        );
         return () => cancelAnimation(x);
     }, [reduceMotion, width, segment, restX, x]);
 
