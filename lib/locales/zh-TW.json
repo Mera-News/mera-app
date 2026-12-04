@@ -3361,7 +3361,8 @@
       "deleteAllConfirm": "要刪除所有網站資料嗎？你將在每個網站上被登出。",
       "deleteAllDone": "已刪除所有網站資料",
       "delete": "刪除",
-      "cancel": "取消"
+      "cancel": "取消",
+      "gpc": "要求網站不要出售或分享我的資料"
     },
     "lang": {
       "title": "以下列語言顯示此頁面",
@@ -3383,6 +3384,19 @@
     },
     "bar": {
       "translating": "正在翻譯"
+    },
+    "ask": {
+      "appStore": "這個頁面想要開啟 App Store。",
+      "googlePlay": "這個頁面想要開啟 Google Play。",
+      "whatsapp": "這個頁面想要開啟 WhatsApp。",
+      "phone": "這個頁面想要撥打電話。",
+      "messages": "這個頁面想要開啟「訊息」。",
+      "email": "這個頁面想要開啟你的電子郵件應用程式。",
+      "payment": "這個頁面想要開啟付款應用程式。",
+      "app": "這個頁面想要開啟其他應用程式。",
+      "download": "這個頁面想要下載檔案。",
+      "open": "開啟",
+      "downloadButton": "下載"
     }
   },
   "languageDownloads": {

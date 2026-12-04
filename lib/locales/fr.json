@@ -3400,7 +3400,8 @@
       "deleteAllConfirm": "Supprimer toutes les données des sites ? Vous serez déconnecté de chaque site.",
       "deleteAllDone": "Toutes les données des sites ont été supprimées",
       "delete": "Supprimer",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "gpc": "Demander aux sites de ne pas vendre ni partager mes données"
     },
     "lang": {
       "title": "Afficher cette page en",
@@ -3422,6 +3423,19 @@
     },
     "bar": {
       "translating": "Traduction en cours"
+    },
+    "ask": {
+      "appStore": "Cette page souhaite ouvrir l'App Store.",
+      "googlePlay": "Cette page souhaite ouvrir Google Play.",
+      "whatsapp": "Cette page souhaite ouvrir WhatsApp.",
+      "phone": "Cette page souhaite passer un appel téléphonique.",
+      "messages": "Cette page souhaite ouvrir Messages.",
+      "email": "Cette page souhaite ouvrir votre application de messagerie.",
+      "payment": "Cette page souhaite ouvrir une application de paiement.",
+      "app": "Cette page souhaite ouvrir une autre application.",
+      "download": "Cette page souhaite télécharger un fichier.",
+      "open": "Ouvrir",
+      "downloadButton": "Télécharger"
     }
   },
   "languageDownloads": {

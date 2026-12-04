@@ -3387,7 +3387,8 @@
       "deleteAllConfirm": "Alle sitegegevens verwijderen? Je wordt uitgelogd bij elke site.",
       "deleteAllDone": "Alle sitegegevens verwijderd",
       "delete": "Verwijderen",
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "gpc": "Vraag sites om mijn gegevens niet te verkopen of te delen"
     },
     "lang": {
       "title": "Deze pagina tonen in",
@@ -3409,6 +3410,19 @@
     },
     "bar": {
       "translating": "Bezig met vertalen"
+    },
+    "ask": {
+      "appStore": "Deze pagina wil de App Store openen.",
+      "googlePlay": "Deze pagina wil Google Play openen.",
+      "whatsapp": "Deze pagina wil WhatsApp openen.",
+      "phone": "Deze pagina wil een telefoongesprek starten.",
+      "messages": "Deze pagina wil Messages openen.",
+      "email": "Deze pagina wil je e-mailapp openen.",
+      "payment": "Deze pagina wil een betaalapp openen.",
+      "app": "Deze pagina wil een andere app openen.",
+      "download": "Deze pagina wil een bestand downloaden.",
+      "open": "Openen",
+      "downloadButton": "Downloaden"
     }
   },
   "languageDownloads": {

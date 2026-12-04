@@ -3539,7 +3539,8 @@
       "deleteAllConfirm": "Usunąć wszystkie dane stron? Wylogujesz się ze wszystkich stron.",
       "deleteAllDone": "Wszystkie dane stron usunięte",
       "delete": "Usuń",
-      "cancel": "Anuluj"
+      "cancel": "Anuluj",
+      "gpc": "Prosić strony, aby nie sprzedawały ani nie udostępniały moich danych"
     },
     "lang": {
       "title": "Pokaż stronę w języku",
@@ -3561,6 +3562,19 @@
     },
     "bar": {
       "translating": "Trwa tłumaczenie"
+    },
+    "ask": {
+      "appStore": "Ta strona chce otworzyć App Store.",
+      "googlePlay": "Ta strona chce otworzyć Google Play.",
+      "whatsapp": "Ta strona chce otworzyć WhatsApp.",
+      "phone": "Ta strona chce wykonać połączenie telefoniczne.",
+      "messages": "Ta strona chce otworzyć Messages.",
+      "email": "Ta strona chce otworzyć Twoją aplikację pocztową.",
+      "payment": "Ta strona chce otworzyć aplikację płatniczą.",
+      "app": "Ta strona chce otworzyć inną aplikację.",
+      "download": "Ta strona chce pobrać plik.",
+      "open": "Otwórz",
+      "downloadButton": "Pobierz"
     }
   },
   "languageDownloads": {

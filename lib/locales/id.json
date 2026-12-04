@@ -3361,7 +3361,8 @@
       "deleteAllConfirm": "Hapus semua data situs? Anda akan keluar dari setiap situs.",
       "deleteAllDone": "Semua data situs dihapus",
       "delete": "Hapus",
-      "cancel": "Batal"
+      "cancel": "Batal",
+      "gpc": "Minta situs untuk tidak menjual atau membagikan data saya"
     },
     "lang": {
       "title": "Tampilkan halaman ini dalam",
@@ -3383,6 +3384,19 @@
     },
     "bar": {
       "translating": "Menerjemahkan"
+    },
+    "ask": {
+      "appStore": "Halaman ini ingin membuka App Store.",
+      "googlePlay": "Halaman ini ingin membuka Google Play.",
+      "whatsapp": "Halaman ini ingin membuka WhatsApp.",
+      "phone": "Halaman ini ingin melakukan panggilan telepon.",
+      "messages": "Halaman ini ingin membuka Messages.",
+      "email": "Halaman ini ingin membuka aplikasi email kamu.",
+      "payment": "Halaman ini ingin membuka aplikasi pembayaran.",
+      "app": "Halaman ini ingin membuka aplikasi lain.",
+      "download": "Halaman ini ingin mengunduh file.",
+      "open": "Buka",
+      "downloadButton": "Unduh"
     }
   },
   "languageDownloads": {

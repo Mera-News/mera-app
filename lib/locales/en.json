@@ -3388,7 +3388,8 @@
       "deleteAllConfirm": "Delete all site data? You'll be signed out of every site.",
       "deleteAllDone": "All site data deleted",
       "delete": "Delete",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "gpc": "Ask sites not to sell or share my data"
     },
     "lang": {
       "title": "Show this page in",
@@ -3410,6 +3411,19 @@
     },
     "bar": {
       "translating": "Translating"
+    },
+    "ask": {
+      "appStore": "This page wants to open the App Store.",
+      "googlePlay": "This page wants to open Google Play.",
+      "whatsapp": "This page wants to open WhatsApp.",
+      "phone": "This page wants to make a phone call.",
+      "messages": "This page wants to open Messages.",
+      "email": "This page wants to open your email app.",
+      "payment": "This page wants to open a payment app.",
+      "app": "This page wants to open another app.",
+      "download": "This page wants to download a file.",
+      "open": "Open",
+      "downloadButton": "Download"
     }
   },
   "languageDownloads": {

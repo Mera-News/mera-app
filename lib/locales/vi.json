@@ -3363,7 +3363,8 @@
       "deleteAllConfirm": "Xóa toàn bộ dữ liệu trang? Bạn sẽ bị đăng xuất khỏi mọi trang.",
       "deleteAllDone": "Đã xóa toàn bộ dữ liệu trang",
       "delete": "Xóa",
-      "cancel": "Hủy"
+      "cancel": "Hủy",
+      "gpc": "Yêu cầu các trang web không bán hoặc chia sẻ dữ liệu của tôi"
     },
     "lang": {
       "title": "Hiển thị trang này bằng",
@@ -3385,6 +3386,19 @@
     },
     "bar": {
       "translating": "Đang dịch"
+    },
+    "ask": {
+      "appStore": "Trang này muốn mở App Store.",
+      "googlePlay": "Trang này muốn mở Google Play.",
+      "whatsapp": "Trang này muốn mở WhatsApp.",
+      "phone": "Trang này muốn thực hiện một cuộc gọi điện thoại.",
+      "messages": "Trang này muốn mở Messages.",
+      "email": "Trang này muốn mở ứng dụng email của bạn.",
+      "payment": "Trang này muốn mở một ứng dụng thanh toán.",
+      "app": "Trang này muốn mở một ứng dụng khác.",
+      "download": "Trang này muốn tải xuống một tệp.",
+      "open": "Mở",
+      "downloadButton": "Tải xuống"
     }
   },
   "languageDownloads": {

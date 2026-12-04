@@ -3387,7 +3387,8 @@
       "deleteAllConfirm": "Alle Websitedaten löschen? Du wirst auf jeder Website abgemeldet.",
       "deleteAllDone": "Alle Websitedaten gelöscht",
       "delete": "Löschen",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "gpc": "Websites bitten, meine Daten nicht zu verkaufen oder weiterzugeben"
     },
     "lang": {
       "title": "Diese Seite anzeigen in",
@@ -3409,6 +3410,19 @@
     },
     "bar": {
       "translating": "Wird übersetzt"
+    },
+    "ask": {
+      "appStore": "Diese Seite möchte den App Store öffnen.",
+      "googlePlay": "Diese Seite möchte Google Play öffnen.",
+      "whatsapp": "Diese Seite möchte WhatsApp öffnen.",
+      "phone": "Diese Seite möchte einen Anruf starten.",
+      "messages": "Diese Seite möchte Nachrichten öffnen.",
+      "email": "Diese Seite möchte deine E-Mail-App öffnen.",
+      "payment": "Diese Seite möchte eine Zahlungs-App öffnen.",
+      "app": "Diese Seite möchte eine andere App öffnen.",
+      "download": "Diese Seite möchte eine Datei herunterladen.",
+      "open": "Öffnen",
+      "downloadButton": "Herunterladen"
     }
   },
   "languageDownloads": {

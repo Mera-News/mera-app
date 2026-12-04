@@ -3361,7 +3361,8 @@
       "deleteAllConfirm": "删除所有网站数据？你将退出所有网站的登录。",
       "deleteAllDone": "已删除所有网站数据",
       "delete": "删除",
-      "cancel": "取消"
+      "cancel": "取消",
+      "gpc": "请网站不要出售或共享我的数据"
     },
     "lang": {
       "title": "以以下语言显示此页面",
@@ -3383,6 +3384,19 @@
     },
     "bar": {
       "translating": "正在翻译"
+    },
+    "ask": {
+      "appStore": "此页面想要打开 App Store。",
+      "googlePlay": "此页面想要打开 Google Play。",
+      "whatsapp": "此页面想要打开 WhatsApp。",
+      "phone": "此页面想要拨打电话。",
+      "messages": "此页面想要打开 Messages。",
+      "email": "此页面想要打开你的邮件应用。",
+      "payment": "此页面想要打开支付应用。",
+      "app": "此页面想要打开其他应用。",
+      "download": "此页面想要下载文件。",
+      "open": "打开",
+      "downloadButton": "下载"
     }
   },
   "languageDownloads": {

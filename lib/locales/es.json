@@ -3395,7 +3395,8 @@
       "deleteAllConfirm": "¿Eliminar todos los datos de sitios? Cerrarás sesión en todos los sitios.",
       "deleteAllDone": "Todos los datos de sitios eliminados",
       "delete": "Eliminar",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "gpc": "Pedir a los sitios que no vendan ni compartan mis datos"
     },
     "lang": {
       "title": "Mostrar esta página en",
@@ -3417,6 +3418,19 @@
     },
     "bar": {
       "translating": "Traduciendo"
+    },
+    "ask": {
+      "appStore": "Esta página quiere abrir la App Store.",
+      "googlePlay": "Esta página quiere abrir Google Play.",
+      "whatsapp": "Esta página quiere abrir WhatsApp.",
+      "phone": "Esta página quiere hacer una llamada.",
+      "messages": "Esta página quiere abrir Messages.",
+      "email": "Esta página quiere abrir tu app de correo.",
+      "payment": "Esta página quiere abrir una app de pago.",
+      "app": "Esta página quiere abrir otra app.",
+      "download": "Esta página quiere descargar un archivo.",
+      "open": "Abrir",
+      "downloadButton": "Descargar"
     }
   },
   "languageDownloads": {
