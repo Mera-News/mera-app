@@ -155,8 +155,6 @@ function ToastSlot({ entry, depth, frontSize, onFrontSize, leaving = false }: Sl
             // child is NOT centred by a parent's `alignItems`, so the transform
             // has to live out here.
             testID={leaving ? 'toast-slot-leaving' : `toast-slot-${depth}`}
-            // A leaving clone is already on screen: it only fades out.
-            entering={leaving ? undefined : appearIn()}
             style={[
                 {
                     position: 'absolute',
@@ -175,6 +173,10 @@ function ToastSlot({ entry, depth, frontSize, onFrontSize, leaving = false }: Sl
             // screen beside the card.
             pointerEvents="box-none"
         >
+            {/* The arrival fade sits on its own wrapper: the slot's animated style owns its
+                opacity, and a layout animation on the same view would fight it. A leaving
+                clone is already on screen: it only fades out. */}
+            <Animated.View testID="toast-slot-enter" entering={leaving ? undefined : appearIn()}>
             <GestureDetector gesture={pan}>
                 <View
                     testID={isFront ? 'toast-card' : undefined}
@@ -241,6 +243,7 @@ function ToastSlot({ entry, depth, frontSize, onFrontSize, leaving = false }: Sl
                     ) : null}
                 </View>
             </GestureDetector>
+            </Animated.View>
         </Animated.View>
     );
 }

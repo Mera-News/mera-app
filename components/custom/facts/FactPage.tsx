@@ -33,7 +33,8 @@ import { router } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, TextInput, View } from 'react-native';
-import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
+import { appearIn } from '@/components/ui/appear/presets';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRestartHold } from '@/lib/app-restart';
 import { filterStories, type Story, type StoryFilter } from './fact-page-model';
@@ -63,7 +64,6 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
     const colors = useColors();
     const themeMode = useThemeMode();
     const insets = useSafeAreaInsets();
-    const reduceMotion = useReducedMotion();
     const active = useIsFocusedSafe();
     const {
         tab,
@@ -164,7 +164,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                         </Pressable>
                     </View>
                 );
-                return isNew && !reduceMotion ? <Animated.View entering={FadeInDown.duration(260)}>{row}</Animated.View> : row;
+                return isNew ? <Animated.View entering={appearIn()}>{row}</Animated.View> : row;
             }
             const s = item.story.data;
             return (
@@ -179,7 +179,7 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
                 </View>
             );
         },
-        [knownIds, reduceMotion, topicStories, colors, t, openSuggestion, openedIds, askDeleteTopic],
+        [knownIds, topicStories, colors, t, openSuggestion, openedIds, askDeleteTopic],
     );
 
     const header = (
