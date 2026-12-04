@@ -12,17 +12,15 @@
 // while a reading session keeps its cards until the next session.
 //
 // Cost: one Feed list build per change of the suggestion pool, the opened
-// set, the Feed algorithm or the minute, shared by every caller.
+// set or the minute, shared by every caller.
 
 import { buildReadSnapshot } from '@/lib/feed-ordering/read-snapshot';
-import { readOptionsOf, type FeedAlgoPrefs } from '@/lib/feed-ordering/feed-algo';
 import { useCountsMinute } from '@/lib/hooks/use-feed-counts';
 import { buildFeedList } from '@/lib/stores/feed-list-selector';
 import { useFeedOrderStore } from '@/lib/stores/feed-order-store';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { useForYouSuggestions } from '@/lib/stores/selectors';
-import { useFeedAlgo } from '@/components/custom/feed/feed-view-prefs';
 
 export interface StoryCounts {
   /** Scored stories the Feed lists for the reader. */
@@ -35,13 +33,12 @@ const NO_EXCLUSIONS: ReadonlySet<string> = new Set();
 
 export function computeStoryCounts(
   suggestions: ForYouSuggestion[],
-  opts: { nowMs: number; openedArticleIds: ReadonlySet<string>; algo: FeedAlgoPrefs },
+  opts: { nowMs: number; openedArticleIds: ReadonlySet<string> },
 ): StoryCounts {
   const read = buildReadSnapshot(
     useFeedOrderStore.getState().cardStates,
     useOpenedStoriesStore.getState().ids,
     suggestions,
-    readOptionsOf(opts.algo),
   );
   const stories = buildFeedList(suggestions, NO_EXCLUSIONS as Set<string>, opts.nowMs, null, {
     includeReasonPending: true,
@@ -55,7 +52,6 @@ export function computeStoryCounts(
 let memo: {
   suggestions: unknown;
   opened: unknown;
-  algo: unknown;
   minute: number;
   result: StoryCounts;
 } | null = null;
@@ -68,12 +64,11 @@ export function resetStoryCountsMemoForTest(): void {
 export function useStoryCounts(): StoryCounts {
   const suggestions = useForYouSuggestions();
   const opened = useOpenedStoriesStore((s) => s.articleIds);
-  const algo = useFeedAlgo();
   const minute = useCountsMinute();
-  if (memo && memo.suggestions === suggestions && memo.opened === opened && memo.algo === algo && memo.minute === minute) {
+  if (memo && memo.suggestions === suggestions && memo.opened === opened && memo.minute === minute) {
     return memo.result;
   }
-  const result = computeStoryCounts(suggestions, { nowMs: minute, openedArticleIds: opened, algo });
-  memo = { suggestions, opened, algo, minute, result };
+  const result = computeStoryCounts(suggestions, { nowMs: minute, openedArticleIds: opened });
+  memo = { suggestions, opened, minute, result };
   return result;
 }

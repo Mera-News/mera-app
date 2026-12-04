@@ -29,13 +29,8 @@ interface AllCaughtUpCardProps {
     readonly refreshing?: boolean;
     /** The not-read divider while the read hold is on: the upgrade button, under the body. */
     readonly action?: React.ReactNode;
-    /** The Feed's states (D5/D18). Omitted: the legacy footer / divider above.
-     *  label: the "Good to know" section label over the first row below the fold.
-     *  end: the terminal card, Refresh always kept. reading: the quiet line while
-     *  the session's first run is still processing. */
-    readonly variant?: 'label' | 'end' | 'reading';
-    /** label: the seen stories' label, drawn over the first seen row below the fold. */
-    readonly seen?: boolean;
+    /** Omitted: the legacy footer / divider above. end: the terminal card, Refresh always kept. */
+    readonly variant?: 'end';
 }
 
 const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
@@ -46,7 +41,6 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
     refreshing = false,
     action,
     variant,
-    seen = false,
 }) => {
     const { t } = useTranslation();
     const { surface } = useColors();
@@ -69,31 +63,6 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
         return () => clearInterval(interval);
     }, [messages.length, animationsActive, motion, cycling]);
     const bodyText = variant === 'end' ? messages[0] : cycling ? messages[currentIndex] : body;
-
-    if (variant === 'label') {
-        return (
-            <Box testID={testID} className="px-4 pt-2 pb-3">
-                <Text
-                    testID={seen ? 'fold-seen-label' : 'fold-label'}
-                    accessible
-                    accessibilityRole="header"
-                    size="sm"
-                    className="text-ink-3 font-semibold"
-                >
-                    {t(seen ? 'feed.fold.seenLabel' : 'feed.fold.label')}
-                </Text>
-            </Box>
-        );
-    }
-    if (variant === 'reading') {
-        return (
-            <Box testID={testID} className="px-4 py-6 items-center">
-                <Text size="sm" className="text-ink-3 text-center">
-                    {t('feed.fold.stillReading')}
-                </Text>
-            </Box>
-        );
-    }
 
     const isEnd = variant === 'end';
     const headline = isEnd ? t('feed.fold.endTitle') : (title ?? t('feed.allCaughtUp'));
@@ -172,7 +141,7 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
     );
 };
 
-// Keyed by variant: the footer swaps reading / end in place, and the variants differ in style shape
+// Keyed by variant: the variants differ in style shape
 // (shadow, plate). A style that gains a CSS variable after its first render trips react-native-css-interop's
 // dev-only upgrade warning, which stringifies navigation props and crashes the Feed. A fresh mount per variant
 // keeps every instance's shape fixed from its first render.

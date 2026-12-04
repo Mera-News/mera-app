@@ -1,14 +1,13 @@
-// fold-readiness — when the Feed may draw its fold (D5). Pure reducer, latched
-// per reading session: `resetSession` starts a new state.
+// fold-readiness — when the session's first run is done. Pure reducer, latched
+// per reading session: `resetSession` starts a new state. With automatic insert
+// off, new picks are held from that moment until the next session.
 //
-// The fold says "you're up to date", so it must never show while the session's
-// first scoring run is still reading. Ready when either:
+// Ready when either:
 //   (A) a processing run finished after the session started
 //       (`lastProcessingRunFinishedAt`), or
 //   (B) nothing started scoring this session, the feed has been idle (no sync
 //       and no processing) for FOLD_IDLE_MS, and a sync ran, or the phone is
 //       offline, or FOLD_NO_SYNC_MS passed since the session started.
-// Before then the Feed shows its quiet reading line and hides Low rows.
 
 /** Idle this long before (B) applies. */
 export const FOLD_IDLE_MS = 3_000;

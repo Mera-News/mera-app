@@ -258,11 +258,8 @@
       "helpStatus": "Status penyedia AI"
     },
     "fold": {
-      "label": "Baik untuk diketahui",
-      "stillReading": "Mera masih membaca. Cerita baru akan muncul di sini.",
       "endTitle": "Itu saja untuk sekarang.",
-      "endBody": "Mera terus membaca di latar belakang. Periksa lagi nanti.",
-      "seenLabel": "Cerita yang sudah Anda lihat"
+      "endBody": "Mera terus membaca di latar belakang. Periksa lagi nanti."
     },
     "moreReports_one": "{{count}} laporan lagi",
     "moreReports_other": "{{count}} laporan lagi",
@@ -3294,21 +3291,9 @@
   },
   "feedAlgorithm": {
     "screenTitle": "Algoritma Feed",
-    "intro": "Pilih berapa lama cerita tetap ada dan bagaimana Feed Anda diurutkan. Setelah ada perubahan, Feed Anda dimulai lagi dari atas.",
-    "skippedTitle": "Yang sudah digulir dihitung sebagai sudah dibaca",
-    "skippedHint": "Cerita yang tetap di layar Anda sebentar dihitung sebagai sudah dibaca, meskipun Anda tidak membukanya.",
-    "keepTitle": "Simpan cerita penting yang terlewat",
-    "keepHint": "Cerita Darurat atau Tinggi yang belum Anda baca tetap ada selama waktu ini, dihitung sejak diterbitkan. Cerita lain hilang setelah 2 hari. Cerita yang sudah dihapus karena waktu yang lebih singkat tidak akan kembali.",
-    "keep2": "2 hari",
-    "keep3": "3 hari",
-    "keep7": "7 hari",
-    "keepA11y": "Simpan cerita penting, {{label}}",
-    "mediumTitle": "Simpan cerita Sedang yang lebih lama tetap terlihat",
-    "mediumHint": "Aktif: cerita Sedang yang belum Anda lihat tetap di daftar utama berapa pun usianya, di bawah cerita yang lebih baru. Nonaktif: setelah 12 jam cerita itu pindah ke belakang Tampilkan.",
-    "seenTitle": "Pindahkan cerita yang sudah Anda lihat ke belakang Tampilkan",
-    "seenHint": "Aktif: daftar utama hanya berisi cerita yang belum Anda lihat. Nonaktif: cerita yang sudah Anda lihat tetap di daftar utama, setelah cerita yang baru. Tidak ada yang berpindah saat Anda sedang membaca.",
-    "highTitle": "Tampilkan cerita Tinggi yang belum Anda lihat di atas",
-    "highHint": "Aktif: cerita Tinggi yang belum Anda lihat tetap di atas berapa pun usianya. Nonaktif: setelah 12 jam cerita itu turun, dan turun lagi setelah 24 jam."
+    "intro": "Pilih cara cerita baru masuk ke Feed Anda. Setelah ada perubahan, Feed Anda dimulai lagi dari atas.",
+    "autoTitle": "Tambahkan cerita baru begitu tersedia",
+    "autoHint": "Aktif: cerita baru masuk ke Feed Anda di bawah yang sedang Anda baca. Nonaktif: cerita baru menunggu hingga Anda mengetuk tombol cerita baru atau memuat ulang Feed."
   },
   "browser": {
     "close": "Tutup",

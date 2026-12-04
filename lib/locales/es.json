@@ -272,11 +272,8 @@
       "helpStatus": "Estado del proveedor de IA"
     },
     "fold": {
-      "label": "Bueno saberlo",
-      "stillReading": "Mera sigue leyendo. Las historias nuevas aparecerán aquí.",
       "endTitle": "Eso es todo por ahora.",
-      "endBody": "Mera sigue leyendo en segundo plano. Vuelve a consultar más tarde.",
-      "seenLabel": "Historias que ya viste"
+      "endBody": "Mera sigue leyendo en segundo plano. Vuelve a consultar más tarde."
     },
     "moreReports_one": "{{count}} informe más",
     "moreReports_other": "{{count}} informes más",
@@ -3328,21 +3325,9 @@
   },
   "feedAlgorithm": {
     "screenTitle": "Algoritmo del Feed",
-    "intro": "Elige cuánto tiempo permanecen las historias y cómo se ordena tu Feed. Después de un cambio, tu Feed vuelve a empezar desde arriba.",
-    "skippedTitle": "Lo que pasaste de largo cuenta como leído",
-    "skippedHint": "Una historia que estuvo en tu pantalla un momento cuenta como leída, aunque no la abriste.",
-    "keepTitle": "Conservar las noticias importantes que te perdiste",
-    "keepHint": "Cuánto tiempo se queda una historia Alta o de Emergencia que no has leído, contado desde su publicación. Todo lo demás se va después de 2 días. Las historias que se eliminan por un plazo más corto no vuelven.",
-    "keep2": "2 días",
-    "keep3": "3 días",
-    "keep7": "7 días",
-    "keepA11y": "Conservar noticias importantes, {{label}}",
-    "mediumTitle": "Mantener las historias Media antiguas a la vista",
-    "mediumHint": "Activado: una historia Media que no has visto se queda en la lista principal a cualquier edad, debajo de las más nuevas. Desactivado: después de 12 horas pasa detrás de Mostrarlas.",
-    "seenTitle": "Mover las historias que viste detrás de Mostrarlas",
-    "seenHint": "Activado: la lista principal solo tiene historias que no has visto. Desactivado: las historias que viste se quedan en la lista principal, después de las nuevas. Nada se mueve mientras lees.",
-    "highTitle": "Mantener arriba las historias Alta que no has visto",
-    "highHint": "Activado: una historia Alta que no has visto se queda arriba a cualquier edad. Desactivado: baja después de 12 horas y otra vez después de 24."
+    "intro": "Elige cómo se agregan las historias nuevas a tu Feed. Después de un cambio, tu Feed vuelve a empezar desde arriba.",
+    "autoTitle": "Agregar historias nuevas a medida que llegan",
+    "autoHint": "Activado: las historias nuevas se agregan a tu Feed debajo de lo que estás leyendo. Desactivado: esperan hasta que toques el botón de historias nuevas o actualices tu Feed."
   },
   "browser": {
     "close": "Cerrar",

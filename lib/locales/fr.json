@@ -276,11 +276,8 @@
       "helpStatus": "État du fournisseur d'IA"
     },
     "fold": {
-      "label": "Bon à savoir",
-      "stillReading": "Mera est toujours en train de lire. Les nouveaux articles apparaîtront ici.",
       "endTitle": "C'est tout pour le moment.",
-      "endBody": "Mera continue de lire en arrière-plan. Revenez plus tard.",
-      "seenLabel": "Articles que vous avez déjà vus"
+      "endBody": "Mera continue de lire en arrière-plan. Revenez plus tard."
     },
     "moreReports_one": "{{count}} autre reportage",
     "moreReports_other": "{{count}} autres reportages",
@@ -3333,21 +3330,9 @@
   },
   "feedAlgorithm": {
     "screenTitle": "Algorithme du Fil d'actu",
-    "intro": "Choisissez combien de temps les articles restent et comment votre Fil d'actu est classé. Après un changement, votre Fil d'actu repart du haut.",
-    "skippedTitle": "Un article parcouru compte comme lu",
-    "skippedHint": "Un article resté un instant à l'écran compte comme lu, même si vous ne l'avez pas ouvert.",
-    "keepTitle": "Garder les articles importants que vous avez manqués",
-    "keepHint": "Un article Élevé ou Urgence que vous n'avez pas lu reste pendant la durée choisie, à partir de sa date de publication. Les autres articles disparaissent au bout de 2 jours. Les articles retirés par un délai plus court ne reviennent pas.",
-    "keep2": "2 jours",
-    "keep3": "3 jours",
-    "keep7": "7 jours",
-    "keepA11y": "Garder les articles importants, {{label}}",
-    "mediumTitle": "Garder les anciens articles Moyen visibles",
-    "mediumHint": "Activé : un article Moyen que vous n'avez pas vu reste dans la liste principale à tout âge, sous les plus récents. Désactivé : après 12 heures, il passe derrière Les afficher.",
-    "seenTitle": "Mettre les articles vus derrière Les afficher",
-    "seenHint": "Activé : la liste principale ne garde que les articles que vous n'avez pas vus. Désactivé : les articles vus restent dans la liste principale, après les nouveaux. Rien ne bouge pendant que vous lisez.",
-    "highTitle": "Garder en haut les articles Élevé non vus",
-    "highHint": "Activé : un article Élevé que vous n'avez pas vu reste en haut à tout âge. Désactivé : après 12 heures il descend, puis de nouveau après 24 heures."
+    "intro": "Choisissez comment les nouveaux articles s'ajoutent à votre Fil d'actu. Après un changement, votre Fil d'actu repart du haut.",
+    "autoTitle": "Ajouter les nouveaux articles dès leur arrivée",
+    "autoHint": "Activé : les nouveaux articles s'ajoutent à votre Fil d'actu sous ce que vous lisez. Désactivé : ils attendent que vous appuyiez sur le bouton des nouveaux articles ou que vous actualisiez."
   },
   "browser": {
     "close": "Fermer",

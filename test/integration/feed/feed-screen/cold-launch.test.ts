@@ -3,6 +3,7 @@
 // empty snapshot froze last session's seen rows on top for the whole first session.
 import { setSetting } from '@/lib/database/services/setting-service';
 import { FEED_CARD_STATE_SETTING_KEY, FEED_ORDER_SETTING_KEY } from '@/lib/stores/feed-order-store';
+import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { setAppState } from '@/test/helpers';
 import { HIGH, act, hydrateSuggestions, renderFeed, resetFeedStores, seedComplete, waitFor } from './support';
 
@@ -33,7 +34,7 @@ it('seen High rows from the last session do not stay pinned on top after a cold 
   expect(feed.ids().slice(0, 2)).toEqual(['new1', 'new2']);
 });
 
-it('after a cold launch a card only scrolled past stays in the Feed; a tapped one folds', async () => {
+it('after a cold launch the scrolled-past cards sink below the new one, and a tapped one below them', async () => {
   await seedComplete([
     ['tapped', HIGH],
     ['past1', HIGH],
@@ -47,13 +48,14 @@ it('after a cold launch a card only scrolled past stays in the Feed; a tapped on
     JSON.stringify({ states: { tapped: ['v', at], past1: ['s', at], past2: ['s', at] } }),
   );
   await hydrateSuggestions();
+  await act(() => useOpenedStoriesStore.getState().markOpened('tapped'));
 
   const feed = await renderFeed();
   // Jest hydrates the stores before the first render, so this cannot see the pre-seed
-  // flash the seed gate in useFeedScreen prevents; it pins the fold rule on the real screen.
-  await waitFor(() => expect(feed.ids().length).toBeGreaterThan(0));
-  expect(feed.ids()).not.toContain('tapped');
+  // flash the seed gate in useFeedScreen prevents; it pins the tier order on the real screen.
+  await waitFor(() => expect(feed.ids()).toHaveLength(4));
   await act(async () => {});
-  expect(feed.ids()).toEqual(expect.arrayContaining(['new1', 'past1', 'past2']));
-  expect(feed.ids()).not.toContain('tapped');
+  expect(feed.ids()[0]).toBe('new1');
+  expect(feed.ids().slice(1, 3)).toEqual(expect.arrayContaining(['past1', 'past2']));
+  expect(feed.ids()[3]).toBe('tapped');
 });

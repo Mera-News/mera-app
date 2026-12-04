@@ -1,8 +1,8 @@
-// AllCaughtUpCard's fold variants, the "reports" row, the card-size freeze and the compact
+// AllCaughtUpCard's end variant, the "reports" row, the card-size freeze and the compact
 // row's feedback wiring.
 import { fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
-import { AccessibilityInfo, Text } from 'react-native';
+import { Text } from 'react-native';
 import AllCaughtUpCard from '@/components/custom/AllCaughtUpCard';
 import ArticleCompactCardBase from '@/components/custom/cards/ArticleCompactCardBase';
 import ArticleCardBase from '@/components/custom/cards/ArticleCardBase';
@@ -49,18 +49,6 @@ jest.mock('@/components/custom/cards/use-article-actions', () => ({
 beforeAll(initI18nEn);
 
 describe('AllCaughtUpCard Feed variants', () => {
-  it('seen label: its own header text', async () => {
-    const { getByTestId } = await render(<AllCaughtUpCard variant="label" seen />);
-    expect(getByTestId('fold-seen-label').props.children).toBe('Stories you already saw');
-    expect(getByTestId('fold-seen-label').props.accessibilityRole).toBe('header');
-  });
-  it('label: a plain header; mounting it (a virtualized cell scrolling back) announces nothing', async () => {
-    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => {});
-    const { getByTestId } = await render(<AllCaughtUpCard variant="label" />);
-    expect(getByTestId('fold-label').props.children).toBe('Good to know');
-    expect(getByTestId('fold-label').props.accessibilityRole).toBe('header');
-    expect(announce).not.toHaveBeenCalled();
-  });
   it('end: keeps Refresh without "ready to read more", with the still mindfulness line', async () => {
     const { getByTestId, getByText, queryByText } = await render(<AllCaughtUpCard variant="end" onRefresh={() => {}} />);
     expect(getByText("That's everything for now.")).toBeTruthy();
@@ -74,10 +62,6 @@ describe('AllCaughtUpCard Feed variants', () => {
     const { getByTestId, queryByTestId } = await render(<AllCaughtUpCard variant="end" {...props} onRefresh={() => {}} />);
     expect(queryByTestId('fold-held-line')).toBeNull();
     expect(getByTestId('all-caught-up-refresh')).toBeTruthy();
-  });
-  it('reading: the quiet line only', async () => {
-    const { getByText } = await render(<AllCaughtUpCard variant="reading" />);
-    expect(getByText('Mera is still reading. New stories will show up here.')).toBeTruthy();
   });
 });
 

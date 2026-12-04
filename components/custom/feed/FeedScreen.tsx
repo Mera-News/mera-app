@@ -38,11 +38,10 @@
 // feed by exactly one route: `hydrate` dropping a persisted id whose story aged
 // out of the publication window between sessions (FEED_WINDOW_MS).
 //
-// THE FOLD (D5). Medium and up render above it, Low after it under the
-// "Good to know" label (owner: a section, never a card behind a button). Before
-// the session's first run finishes the footer is a quiet reading line and Low
-// stays hidden. Once the reader is past the picks, new picks are HELD (the
-// closed pin) and the end card says so above its Refresh button. High and Emergency keep
+// Every pick renders in one list, Low inline, by priority x freshness. New picks
+// insert below the screen as they arrive (automatic insert, the default); with it
+// off, or once the reader is past every pick, they are HELD (the closed pin) behind
+// the new-stories pill. High and Emergency keep
 // the large card; Medium and Low are compact rows (D10). The empty states are
 // the counts card plus the shortcuts (FeedShortcuts).
 //
@@ -169,7 +168,7 @@ const FeedRow = React.memo(function FeedRow({
 }: {
   item: FeedListItem;
   /** Drawn above the card: the not-read divider over the first not-read card
-   *  (Show: All only), or the Good to know label over the first Low one. Never a
+   *  (Show: All only). Never a
    *  row of its own, so every row stays a story. */
   divider?: React.ReactNode;
   /** Medium and Low: the compact row (D10), frozen per session. */
@@ -289,7 +288,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     notReadDividerOn,
     scoredCount,
     allRowsCount,
-    fold,
+    held,
     liveById,
     rowSessionRef,
     arrivingIdsRef,
@@ -363,11 +362,6 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
           action={notReadDividerAction}
           testID="feed-not-read-divider"
         />
-      ) : index === fold.seenIndex ? (
-        // Only seen rows behind the fold: the seen label alone, in the fold's slot.
-        <AllCaughtUpCard variant="label" seen testID="feed-fold-seen-label" />
-      ) : index === fold.index ? (
-        <AllCaughtUpCard variant="label" testID="feed-fold-label" />
       ) : undefined;
       return (
       <FeedRow
@@ -392,14 +386,12 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
       />
       );
     },
-    [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, fold.index, fold.seenIndex],
+    [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine],
   );
 
   const keyExtractor = useCallback((item: FeedEntry) => item.id, []);
 
-  // The footer is the layout's terminal card (D5): the quiet reading line
-  // while the session's first run reads, or the end card. Held picks add their
-  // line to the end card, above Refresh.
+  // The footer is the end card, with Refresh and the add-facts line.
   //
   // Gated on a non-empty list because FlatList renders `ListFooterComponent`
   // even when `data` is empty, and an empty Feed shows the counts card and the
@@ -409,7 +401,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   }, []);
   const addFactsAction = useMemo(
     () =>
-      fold.terminal === 'end' ? (
+      (
         <Pressable
           onPress={openAddFacts}
           accessibilityRole="button"
@@ -422,24 +414,24 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
             {t('feed.noFactsBody')}
           </Text>
         </Pressable>
-      ) : undefined,
-    [fold.terminal, openAddFacts, t],
+      ),
+    [openAddFacts, t],
   );
   const listFooter = useMemo(
     () =>
       listData.length > 0 ? (
         // The list footer, never a row: a new variant fades in place.
-        <Appear key={fold.terminal} style={{ marginTop: 16 }} testID="feed-caught-up-footer">
+        <Appear style={{ marginTop: 16 }} testID="feed-caught-up-footer">
           <AllCaughtUpCard
-            variant={fold.terminal}
+            variant="end"
             onRefresh={onRefresh}
             refreshing={refreshing}
             action={addFactsAction}
-            testID={`feed-${fold.terminal}-card`}
+            testID="feed-end-card"
           />
         </Appear>
       ) : null,
-    [listData.length, fold.terminal, onRefresh, refreshing, addFactsAction],
+    [listData.length, onRefresh, refreshing, addFactsAction],
   );
 
 
@@ -473,9 +465,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     if (noFacts) return null;
     // A Show filter with nothing in it (the Feed itself has rows): its own
     // empty block, never a bare list (owner, R7).
-    // Rows held back while the first run reads are not a filter: fall
-    // through to the processing scene.
-    if (allRowsCount > 0 && fold.terminal !== 'reading') {
+    if (allRowsCount > 0) {
       return (
         <Animated.View key={show} entering={emptyEntering}>
           {show === 'picks' ? (
@@ -660,7 +650,7 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         updateCellsBatchingPeriod={50}
         removeClippedSubviews={false}
       />
-      <NewStoriesPill count={refreshing ? 0 : fold.held} onPress={onRefresh} top={headerHeight + 8} />
+      <NewStoriesPill count={refreshing ? 0 : held} onPress={onRefresh} top={headerHeight + 8} />
       {minimapOn ? (
         <FeedMinimap
           rows={minimapRows}

@@ -13,7 +13,6 @@ import {
   type FoldObservation,
 } from './fold-readiness';
 import { buildReadSnapshot } from '@/lib/feed-ordering/read-snapshot';
-import { readOptionsOf } from '@/lib/feed-ordering/feed-algo';
 import { observeAll as observeLocations } from '@/lib/database/services/location-service';
 import { useNetworkStore } from '@/lib/stores/network-store';
 import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
@@ -238,31 +237,28 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // Feed. Those never enter the order store; they are the session's not-read
   // tail (not-read-tail.ts), after every scored card.
   //
-  // A story is fronted by its highest band (D8), and the read state goes in
-  // for the 7-day keep of unread High rows (D21; read at build time, no
-  // subscription, so a seen-mark never rebuilds the list). It is rebuilt once
-  // both stores have loaded: built before, every viewed High would read unread.
+  // The read state goes in for the 7-day keep of unread High rows (read at
+  // build time, no subscription, so a seen-mark never rebuilds the list). It is
+  // rebuilt once both stores have loaded: built before, every viewed High would
+  // read unread.
   const orderHydrated = useFeedOrderStore((s) => s.hydrated);
   const openedHydrated = useOpenedStoriesStore((s) => s.hydrated);
-  // The reader's Feed algorithm (Settings > Feed algorithm): the keep and
-  // "scrolled past is read" go into the read snapshot, the fold and sink
-  // choices into the layout. A change starts a new session (below).
+  // The reader's Feed algorithm (Settings > Feed algorithm): automatic insert,
+  // or new picks held behind the pill. A change starts a new session (below).
   const algo = useFeedAlgo();
   const allCandidates = useMemo(
     () =>
       buildFeedList(suggestions, EMPTY_SET, Date.now(), userGeoLanguageCtx, {
         includeReasonPending: true,
         includeUnscored: true,
-        bandFirst: true,
         read: buildReadSnapshot(
           useFeedOrderStore.getState().cardStates,
           useOpenedStoriesStore.getState().ids,
           suggestions,
-          readOptionsOf(algo),
         ),
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [suggestions, userGeoLanguageCtx, orderHydrated, openedHydrated, algo],
+    [suggestions, userGeoLanguageCtx, orderHydrated, openedHydrated],
   );
   const allCandidatesRef = useRef(allCandidates);
   allCandidatesRef.current = allCandidates;
@@ -342,7 +338,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     (prev: FeedPin, deepestSeenId: string | null, floor: number): FeedPin => {
       const l = layoutRef.current;
       if (!l || !layoutSeededRef.current) return prev;
-      return extendPin(prev, l.above, deepestSeenId, floor, l.renderedAfterPicks, l.below.map((it) => it.id));
+      return extendPin(prev, l.above, deepestSeenId, floor, l.renderedAfterPicks);
     },
     [],
   );
@@ -477,9 +473,9 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     });
   }, []);
 
-  // ── Fold readiness (D5) ──
-  // The fold says "you're up to date", so it waits for the session's first
-  // run (fold-readiness.ts). Latched; a reset (refresh, a long background)
+  // ── First-run readiness ──
+  // With automatic insert off, new picks are held once the session's first
+  // run is done (fold-readiness.ts). Latched; a reset (refresh, a long background)
   // starts it again, a Show switch does not (no sync follows one).
   const lastProcessingRunFinishedAt = useForYouLastProcessingRunFinishedAt();
   const syncRunning = useFeedSyncRunning();
@@ -540,7 +536,6 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     tailSessionRef.current = newNotReadTailSession();
     setSessionEpoch((e) => e + 1);
     refreshPartitionSnapshot();
-    // EMPTY_PIN also collapses the fold.
     setPin(EMPTY_PIN);
     resetDeepestSeen();
     // The session boundary is the one moment a row may leave the order (the
@@ -670,12 +665,11 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   );
 
   // Display list (feed-entries `layoutFeed`): the STATIC pinned prefix, then
-  // the DYNAMIC region by tier and band; split at the FOLD (D5: Medium and up
-  // above it, Low one tap away), then the Show filter. Every rendered row is a
-  // story: the fold card is the footer, its label rides a row's divider slot.
+  // the DYNAMIC region by tier, then priority x freshness, then the Show
+  // filter. Every rendered row is a story.
   //
-  // A card still waiting for its note sinks to the end of its side of the
-  // fold, judged on the article the card SHOWS (its session-frozen
+  // A card still waiting for its note sinks below the unseen cards with one,
+  // judged on the article the card SHOWS (its session-frozen
   // representative), not the store's: the store fronts a story with a member
   // that has a note, while the card keeps its first article. `liveById` is a
   // dep so a note landing re-sorts the row up into its band.
@@ -700,10 +694,8 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
         tail: folded.tail,
         show,
         discarded: discardedShown,
-        ready: foldReadiness.ready,
-        algo,
       }),
-    [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, folded, show, discardedShown, foldReadiness.ready, algo],
+    [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, folded, show, discardedShown],
   );
   layoutRef.current = layout;
   layoutSeededRef.current = partitionSnapshot.seeded;
@@ -711,20 +703,16 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // No card before the partition snapshot is seeded: unseeded, every row reads unseen,
   // so the cards the reader opened would show and then fold away a moment later.
   const listData = useMemo(() => (partitionSnapshot.seeded ? layout.rows : []), [partitionSnapshot.seeded, layout.rows]);
-  // Every scored story this session holds, folded or not (held picks aside).
-  const scoredRows = useMemo(() => [...layout.above, ...layout.below], [layout]);
+  // Every scored story this session renders (held picks aside).
+  const scoredRows = layout.above;
 
   // The Show menu's counts: what each option RENDERS (owner: always the exact
-  // number): the rows below the fold and the not-read tail count once the
-  // session's first run is done, when they render. Discarded's only while its
-  // stories are built.
+  // number). Discarded's only while its stories are built.
   useEffect(() => {
-    const pickRows = foldReadiness.ready ? scoredRows : layout.above;
-    const counts = feedShowCounts(pickRows, folded.tail, folded.overflow, discarded?.rows ?? [], discarded?.total ?? 0);
-    if (!foldReadiness.ready) counts.all = { n: pickRows.length };
+    const counts = feedShowCounts(scoredRows, folded.tail, folded.overflow, discarded?.rows ?? [], discarded?.total ?? 0);
     const { discarded: _unbuilt, ...withoutDiscarded } = counts;
     setFeedShowCounts(discarded ? counts : withoutDiscarded);
-  }, [layout, scoredRows, foldReadiness.ready, folded, discarded]);
+  }, [scoredRows, folded, discarded]);
   useEffect(() => () => setFeedShowCounts(null), []);
   const allRowsCount = scoredRows.length + folded.tail.length;
   // The divider says "below are articles Mera hasn't read yet": only while
@@ -1177,21 +1165,12 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
       ),
     [allCandidates, folded, order, itemsById],
   );
-  const fold = useMemo(
-    () => ({
-      terminal: layout.terminal,
-      /** The first seen row below the fold, whose divider slot carries the seen label. */
-      seenIndex: layout.seenIndex,
-      /** Picks the closed pin holds until the next session. */
-      held: layout.heldCount + withheldScored,
-      /** The first row below the fold, whose divider slot carries "Good to know". */
-      index: layout.foldIndex,
-    }),
-    [layout, withheldScored],
-  );
+  /** Picks the closed pin holds until the next session. */
+  const held = layout.heldCount + withheldScored;
 
-  // Hold new picks for the whole session once the first run has finished: the Feed no
-  // longer inserts them while the reader is looking. They wait behind the NewStoriesPill
+  // With automatic insert off (Settings > Feed algorithm), hold new picks for the whole
+  // session once the first run has finished: the Feed does not insert them while the
+  // reader is looking. On (the default), picks join below the screen as they arrive. They wait behind the NewStoriesPill
   // and land only on a new session (pill tap, pull, a long background return, a Show or
   // Feed algorithm change), whose resetSession re-opens the pin and bumps `sessionEpoch`;
   // it re-closes here with the grown pick set. Keyed on the epoch, not a flag reset in
@@ -1203,16 +1182,17 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     setPin((prev) =>
       prev.closed
         ? prev
-        : { ids: [...l.above, ...l.below].map((it) => it.id), closed: true, belowIds: l.below.map((it) => it.id) },
+        : { ids: l.above.map((it) => it.id), closed: true },
     );
   }, []);
   useEffect(() => {
+    if (algo.autoInsert) return;
     if (!foldReadiness.ready || ingestedEpoch !== sessionEpoch || heldEpochRef.current === sessionEpoch) return;
     closePin(layout);
     heldEpochRef.current = sessionEpoch;
-  }, [foldReadiness.ready, layout, sessionEpoch, ingestedEpoch, closePin]);
+  }, [algo.autoInsert, foldReadiness.ready, layout, sessionEpoch, ingestedEpoch, closePin]);
 
-  // The first run of a session that opens on a screenful of stored picks (pill tap, pull,
+  // Automatic insert off only: the first run of a session that opens on a screenful of stored picks (pill tap, pull,
   // tab re-tap, long background return, cold launch with a stored feed) holds new picks
   // too, from the first ingest after the list reports rows on screen (owner): a run on a
   // backlog takes minutes, and its picks used to sort in below the screen unannounced. A
@@ -1223,7 +1203,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const fillDecidedEpochRef = useRef<number | null>(null);
   const holdFirstRunRef = useRef(() => {});
   holdFirstRunRef.current = () => {
-    if (foldReadiness.ready || !partitionSnapshot.seeded || ingestedEpoch !== sessionEpoch) return;
+    if (algo.autoInsert || foldReadiness.ready || !partitionSnapshot.seeded || ingestedEpoch !== sessionEpoch) return;
     if (fillDecidedEpochRef.current === sessionEpoch) return;
     const opened = layout.above.filter((it) => sessionStartIdsRef.current.has(it.id));
     const onScreen = opened.filter((it) => onScreenIdsRef.current.has(it.id)).length;
@@ -1240,7 +1220,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     noteHeldLine,
     notReadDividerOn,
     notReadLine,
-    fold,
+    held,
     scoredCount: scoredRows.length,
     allRowsCount,
     liveById,

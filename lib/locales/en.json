@@ -308,11 +308,8 @@
       "helpStatus": "AI provider status"
     },
     "fold": {
-      "label": "Good to know",
-      "stillReading": "Mera is still reading. New stories will show up here.",
       "endTitle": "That's everything for now.",
-      "endBody": "Mera keeps reading in the background. Check back later.",
-      "seenLabel": "Stories you already saw"
+      "endBody": "Mera keeps reading in the background. Check back later."
     },
     "moreReports_one": "{{count}} more report",
     "moreReports_other": "{{count}} more reports",
@@ -3321,21 +3318,9 @@
   },
   "feedAlgorithm": {
     "screenTitle": "Feed algorithm",
-    "intro": "Choose how long stories stay and how your Feed is ordered. After a change, your Feed starts again from the top.",
-    "skippedTitle": "Scrolled past counts as read",
-    "skippedHint": "A story that stayed on your screen for a moment counts as read, even if you did not open it.",
-    "keepTitle": "Keep important stories you missed",
-    "keepHint": "How long a High or Emergency story you have not read stays, counted from when it was published. Everything else leaves after 2 days. Stories removed by a shorter time do not come back.",
-    "keep2": "2 days",
-    "keep3": "3 days",
-    "keep7": "7 days",
-    "keepA11y": "Keep important stories, {{label}}",
-    "mediumTitle": "Keep older Medium stories in view",
-    "mediumHint": "On: a Medium story you have not seen stays in the main list at any age, below newer ones. Off: after 12 hours it moves behind Show them.",
-    "seenTitle": "Move stories you saw behind Show them",
-    "seenHint": "On: the main list holds only stories you have not seen. Off: stories you saw stay in the main list, after the new ones. Nothing moves while you are reading.",
-    "highTitle": "Keep unseen High stories on top",
-    "highHint": "On: a High story you have not seen stays at the top at any age. Off: it moves down after 12 hours and again after 24."
+    "intro": "Choose how new stories join your Feed. After a change, your Feed starts again from the top.",
+    "autoTitle": "Add new stories as they arrive",
+    "autoHint": "On: new stories join your Feed below what you are reading. Off: they wait until you tap the new stories button or refresh."
   },
   "browser": {
     "close": "Close",

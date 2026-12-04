@@ -258,11 +258,8 @@
       "helpStatus": "Trạng thái nhà cung cấp AI"
     },
     "fold": {
-      "label": "Nên biết",
-      "stillReading": "Mera vẫn đang đọc. Tin mới sẽ hiện ở đây.",
       "endTitle": "Hiện tại chỉ có vậy thôi.",
-      "endBody": "Mera tiếp tục đọc ở chế độ nền. Bạn quay lại sau nhé.",
-      "seenLabel": "Tin bạn đã xem"
+      "endBody": "Mera tiếp tục đọc ở chế độ nền. Bạn quay lại sau nhé."
     },
     "moreReports_one": "{{count}} bài viết khác",
     "moreReports_other": "{{count}} bài viết khác",
@@ -3296,21 +3293,9 @@
   },
   "feedAlgorithm": {
     "screenTitle": "Thuật toán Bảng tin",
-    "intro": "Chọn thời gian tin được giữ lại và cách Bảng tin của bạn được sắp xếp. Sau khi thay đổi, Bảng tin sẽ bắt đầu lại từ đầu.",
-    "skippedTitle": "Lướt qua được tính là đã đọc",
-    "skippedHint": "Tin nào hiện trên màn hình của bạn một lúc sẽ được tính là đã đọc, dù bạn không mở nó.",
-    "keepTitle": "Giữ lại các tin quan trọng bạn đã bỏ lỡ",
-    "keepHint": "Tin Cao hoặc Khẩn cấp mà bạn chưa đọc sẽ được giữ lại trong bao lâu, tính từ lúc tin được đăng. Các tin khác sẽ biến mất sau 2 ngày. Tin đã bị xóa do thời gian ngắn hơn sẽ không quay lại.",
-    "keep2": "2 ngày",
-    "keep3": "3 ngày",
-    "keep7": "7 ngày",
-    "keepA11y": "Giữ lại các tin quan trọng, {{label}}",
-    "mediumTitle": "Giữ các tin Trung bình cũ hơn trong danh sách",
-    "mediumHint": "Bật: tin Trung bình bạn chưa xem sẽ nằm trong danh sách chính ở mọi độ tuổi, bên dưới các tin mới hơn. Tắt: sau 12 giờ, tin đó chuyển xuống sau Hiện chúng.",
-    "seenTitle": "Chuyển các tin bạn đã xem xuống sau Hiện chúng",
-    "seenHint": "Bật: danh sách chính chỉ giữ các tin bạn chưa xem. Tắt: các tin bạn đã xem vẫn nằm trong danh sách chính, sau các tin mới. Không có gì di chuyển khi bạn đang đọc.",
-    "highTitle": "Giữ các tin Cao chưa xem ở trên cùng",
-    "highHint": "Bật: tin Cao bạn chưa xem sẽ nằm trên cùng ở mọi độ tuổi. Tắt: sau 12 giờ tin đó chuyển xuống, và sau 24 giờ lại xuống thêm."
+    "intro": "Chọn cách tin mới được thêm vào Bảng tin của bạn. Sau khi thay đổi, Bảng tin sẽ bắt đầu lại từ đầu.",
+    "autoTitle": "Thêm tin mới ngay khi có",
+    "autoHint": "Bật: tin mới sẽ được thêm vào Bảng tin, bên dưới nội dung bạn đang đọc. Tắt: tin mới sẽ chờ đến khi bạn nhấn vào nút tin mới hoặc làm mới Bảng tin."
   },
   "browser": {
     "close": "Đóng",

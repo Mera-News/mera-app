@@ -12,7 +12,6 @@ import {
   MEDIUM,
   act,
   arrive,
-  finishRun,
   hydrateSuggestions,
   renderFeed,
   resetFeedStores,
@@ -47,15 +46,14 @@ describe('ingest is insert-only', () => {
     const feed = await mountWith([['a', HIGH], ['b', MEDIUM]]);
     expect(feed.ids()).toEqual(['a', 'b']);
 
-    // A Low arrival waits below the fold (D5) until the first run is done.
+    // A Low arrival renders inline, like any pick.
     await arrive([['c', LOW]]);
-    await waitFor(() => expect(useFeedOrderStore.getState().order).toContain('c'));
-    expect(feed.ids()).toEqual(['a', 'b']);
+    await waitFor(() => expect(feed.ids()).toContain('c'));
 
     await arrive([['d', HIGH]]);
     await waitFor(() => expect(feed.ids()).toContain('d'));
-    expect(feed.ids()).toEqual(expect.arrayContaining(['a', 'b', 'd']));
-    expect(feed.ids()).toHaveLength(3);
+    expect(feed.ids()).toEqual(expect.arrayContaining(['a', 'b', 'c', 'd']));
+    expect(feed.ids()).toHaveLength(4);
     expect(useFeedOrderStore.getState().order).toHaveLength(4);
   });
 
@@ -126,26 +124,8 @@ describe('partition snapshot', () => {
     expect(feed.ids()).toEqual(before);
   });
 
-  it('pull-to-refresh re-freezes it: viewed cards go behind the fold', async () => {
+  it('pull-to-refresh re-freezes it: viewed cards sink below the unviewed ones', async () => {
     await signInFixtureAccount();
-    const feed = await mountWith(EIGHT);
-    const before = feed.ids();
-    const pinnedRow = before[0];
-    const dynamicRow = before[6];
-
-    await act(() => {
-      useFeedOrderStore.getState().markViewed(pinnedRow);
-      useFeedOrderStore.getState().markViewed(dynamicRow);
-    });
-    await act(() => feed.result.current.onRefresh());
-
-    const unviewed = before.filter((id) => id !== pinnedRow && id !== dynamicRow);
-    await waitFor(() => expect(feed.ids()).toEqual(unviewed));
-  });
-
-  it('with seen stories kept in the main list, a refresh sinks viewed cards below the unviewed ones', async () => {
-    await signInFixtureAccount();
-    setFeedAlgo({ seenBelowFold: false });
     const feed = await mountWith(EIGHT);
     const before = feed.ids();
     const pinnedRow = before[0];
@@ -173,17 +153,17 @@ describe('a Feed algorithm change', () => {
     const scrollToOffset = jest.fn();
     (feed.result.current.listRef as { current: unknown }).current = { scrollToOffset };
 
-    await act(() => setFeedAlgo({ highSinks: true }));
+    await act(() => setFeedAlgo({ autoInsert: false }));
     await act(() => new Promise((r) => requestAnimationFrame(() => r(null))));
 
-    // The viewed row went behind the fold under the re-frozen snapshot.
-    expect(feed.ids()).toEqual(before.slice(1));
+    // The viewed row sank below the unviewed ones under the re-frozen snapshot.
+    expect(feed.ids()).toEqual([...before.slice(1), before[0]]);
     expect(scrollToOffset).toHaveBeenCalledWith({ offset: 0, animated: false });
   });
 });
 
 describe('rows whose note is still being written', () => {
-  it('a reason_pending row is listed after the unseen rows on its own side of the fold', async () => {
+  it('a reason_pending row is listed after the unseen rows with a note', async () => {
     await seedComplete([['hi', HIGH], ['mid', MEDIUM], ['lo', LOW]]);
     await seedReasonPending('pend-hi', 0.95);
     await seedReasonPending('pend-lo', LOW);
@@ -192,10 +172,7 @@ describe('rows whose note is still being written', () => {
     await waitFor(() => expect(useFeedOrderStore.getState().order).toHaveLength(5));
     await act(async () => {});
 
-    // The fold splits on the band without the pending offset; on each side the pending row sinks.
-    expect(feed.ids()).toEqual(['hi', 'mid', 'pend-hi']);
-    await finishRun();
-    await waitFor(() => expect(feed.ids()).toEqual(['hi', 'mid', 'pend-hi', 'lo', 'pend-lo']));
+    expect(feed.ids()).toEqual(['hi', 'mid', 'lo', 'pend-hi', 'pend-lo']);
   });
 });
 

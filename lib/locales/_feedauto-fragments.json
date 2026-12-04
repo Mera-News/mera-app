@@ -1,0 +1,143 @@
+{
+  "_comment": "Feed algorithm: one automatic-insert switch.",
+  "ar": {
+    "feedAlgorithm": {
+      "intro": "اختر طريقة انضمام القصص الجديدة إلى خلاصتك. بعد أي تغيير، تبدأ خلاصتك من الأعلى مجددًا.",
+      "autoTitle": "أضف القصص الجديدة فور وصولها",
+      "autoHint": "مفعّل: تنضم القصص الجديدة إلى خلاصتك أسفل ما تقرأه. متوقف: تنتظر حتى تنقر على زر القصص الجديدة أو تحدّث خلاصتك."
+    }
+  },
+  "de": {
+    "feedAlgorithm": {
+      "intro": "Wähle, wie neue Geschichten in deinen Feed kommen. Nach einer Änderung beginnt dein Feed wieder ganz oben.",
+      "autoTitle": "Neue Geschichten hinzufügen, sobald sie eintreffen",
+      "autoHint": "An: Neue Geschichten erscheinen in deinem Feed unter dem, was du gerade liest. Aus: Sie warten, bis du auf „Neue Geschichten“ tippst oder deinen Feed aktualisierst."
+    }
+  },
+  "en": {
+    "feedAlgorithm": {
+      "intro": "Choose how new stories join your Feed. After a change, your Feed starts again from the top.",
+      "autoTitle": "Add new stories as they arrive",
+      "autoHint": "On: new stories join your Feed below what you are reading. Off: they wait until you tap the new stories button or refresh."
+    }
+  },
+  "es": {
+    "feedAlgorithm": {
+      "intro": "Elige cómo se agregan las historias nuevas a tu Feed. Después de un cambio, tu Feed vuelve a empezar desde arriba.",
+      "autoTitle": "Agregar historias nuevas a medida que llegan",
+      "autoHint": "Activado: las historias nuevas se agregan a tu Feed debajo de lo que estás leyendo. Desactivado: esperan hasta que toques el botón de historias nuevas o actualices tu Feed."
+    }
+  },
+  "fr": {
+    "feedAlgorithm": {
+      "intro": "Choisissez comment les nouveaux articles s'ajoutent à votre Fil d'actu. Après un changement, votre Fil d'actu repart du haut.",
+      "autoTitle": "Ajouter les nouveaux articles dès leur arrivée",
+      "autoHint": "Activé : les nouveaux articles s'ajoutent à votre Fil d'actu sous ce que vous lisez. Désactivé : ils attendent que vous appuyiez sur le bouton des nouveaux articles ou que vous actualisiez."
+    }
+  },
+  "hi": {
+    "feedAlgorithm": {
+      "intro": "चुनें कि नई स्टोरीज़ आपकी फ़ीड में कैसे जुड़ें। बदलाव के बाद आपकी फ़ीड ऊपर से फिर शुरू होगी।",
+      "autoTitle": "नई स्टोरीज़ आते ही जोड़ें",
+      "autoHint": "चालू: नई स्टोरीज़ आपकी फ़ीड में वहाँ से नीचे जुड़ती हैं जहाँ आप पढ़ रहे हैं। बंद: वे तब तक रुकी रहती हैं जब तक आप नई स्टोरीज़ वाले बटन पर टैप न करें या रीफ़्रेश न करें।"
+    }
+  },
+  "id": {
+    "feedAlgorithm": {
+      "intro": "Pilih cara cerita baru masuk ke Feed Anda. Setelah ada perubahan, Feed Anda dimulai lagi dari atas.",
+      "autoTitle": "Tambahkan cerita baru begitu tersedia",
+      "autoHint": "Aktif: cerita baru masuk ke Feed Anda di bawah yang sedang Anda baca. Nonaktif: cerita baru menunggu hingga Anda mengetuk tombol cerita baru atau memuat ulang Feed."
+    }
+  },
+  "it": {
+    "feedAlgorithm": {
+      "intro": "Scegli come vengono aggiunte le nuove storie al tuo Feed. Dopo una modifica, il tuo Feed riparte dall'inizio.",
+      "autoTitle": "Aggiungi le nuove storie appena arrivano",
+      "autoHint": "Attivo: le nuove storie vengono aggiunte al tuo Feed sotto quello che stai leggendo. Disattivato: restano in attesa finché non tocchi il pulsante delle nuove storie o aggiorni."
+    }
+  },
+  "ja": {
+    "feedAlgorithm": {
+      "intro": "新しいストーリーをフィードにどう追加するかを選べます。変更するとフィードは一番上から読み直されます。",
+      "autoTitle": "新しいストーリーを届きしだい追加",
+      "autoHint": "オン：新しいストーリーは、今読んでいる位置より下に追加されます。オフ：「新しいストーリー」ボタンをタップするか、フィードを更新するまで追加されません。"
+    }
+  },
+  "ko": {
+    "feedAlgorithm": {
+      "intro": "새 기사가 피드에 추가되는 방식을 고르세요. 변경하면 피드가 맨 위에서부터 다시 시작됩니다.",
+      "autoTitle": "새 기사가 도착하는 대로 추가",
+      "autoHint": "켜짐: 새 기사가 지금 읽고 있는 기사 아래쪽에 추가됩니다. 꺼짐: 새 기사 버튼을 탭하거나 피드를 새로고침할 때까지 추가되지 않습니다."
+    }
+  },
+  "nl": {
+    "feedAlgorithm": {
+      "intro": "Kies hoe nieuwe verhalen aan je Feed worden toegevoegd. Na een wijziging begint je Feed weer bovenaan.",
+      "autoTitle": "Nieuwe verhalen toevoegen zodra ze binnenkomen",
+      "autoHint": "Aan: nieuwe verhalen verschijnen in je Feed onder wat je aan het lezen bent. Uit: ze wachten tot je op de knop voor nieuwe verhalen tikt of ververst."
+    }
+  },
+  "pl": {
+    "feedAlgorithm": {
+      "intro": "Wybierz, jak nowe historie trafiają do Twojego Kanału. Po zmianie Kanał zaczyna się od początku.",
+      "autoTitle": "Dodawaj nowe historie na bieżąco",
+      "autoHint": "Włączone: nowe historie pojawiają się w Kanale pod tym, co właśnie czytasz. Wyłączone: czekają, aż klikniesz przycisk nowych historii lub odświeżysz Kanał."
+    }
+  },
+  "pt-BR": {
+    "feedAlgorithm": {
+      "intro": "Escolha como as novas histórias entram no seu Feed. Depois de uma mudança, o seu Feed recomeça do início.",
+      "autoTitle": "Adicionar novas histórias assim que chegarem",
+      "autoHint": "Ativado: as novas histórias entram no seu Feed abaixo do que você está lendo. Desativado: elas esperam até você tocar no botão de novas histórias ou atualizar."
+    }
+  },
+  "ru": {
+    "feedAlgorithm": {
+      "intro": "Выберите, как новые истории попадают в ленту. После изменения лента начинается сначала, с самого верха.",
+      "autoTitle": "Добавлять новые истории по мере появления",
+      "autoHint": "Вкл.: новые истории появляются в ленте ниже того, что вы читаете. Выкл.: они ждут, пока вы не нажмёте кнопку с новыми историями или не обновите ленту."
+    }
+  },
+  "th": {
+    "feedAlgorithm": {
+      "intro": "เลือกได้ว่าเรื่องใหม่จะเข้ามาในฟีดของคุณอย่างไร เมื่อคุณเปลี่ยนค่าแล้ว ฟีดจะเริ่มใหม่จากด้านบนสุด",
+      "autoTitle": "เพิ่มเรื่องใหม่ทันทีที่เข้ามา",
+      "autoHint": "เปิด: เรื่องใหม่จะเข้ามาในฟีดของคุณด้านล่างส่วนที่คุณกำลังอ่าน ปิด: เรื่องใหม่จะรอจนกว่าคุณจะแตะปุ่มเรื่องใหม่หรือรีเฟรช"
+    }
+  },
+  "tr": {
+    "feedAlgorithm": {
+      "intro": "Yeni hikayelerin Akışına nasıl ekleneceğini seç. Bir değişiklikten sonra Akışın en baştan başlar.",
+      "autoTitle": "Yeni hikayeleri geldikçe ekle",
+      "autoHint": "Açık: Yeni hikayeler, Akışında okuduğun yerin altına eklenir. Kapalı: Yeni hikayeler düğmesine dokunana veya Akışını yenileyene kadar bekler."
+    }
+  },
+  "uk": {
+    "feedAlgorithm": {
+      "intro": "Оберіть, як нові історії додаються до вашої стрічки. Після зміни стрічка починається знову з початку.",
+      "autoTitle": "Додавати нові історії одразу після появи",
+      "autoHint": "Увімкнено: нові історії додаються до стрічки під тим, що ви читаєте. Вимкнено: вони чекають, доки ви не натиснете кнопку нових історій або не оновите стрічку."
+    }
+  },
+  "vi": {
+    "feedAlgorithm": {
+      "intro": "Chọn cách tin mới được thêm vào Bảng tin của bạn. Sau khi thay đổi, Bảng tin sẽ bắt đầu lại từ đầu.",
+      "autoTitle": "Thêm tin mới ngay khi có",
+      "autoHint": "Bật: tin mới sẽ được thêm vào Bảng tin, bên dưới nội dung bạn đang đọc. Tắt: tin mới sẽ chờ đến khi bạn nhấn vào nút tin mới hoặc làm mới Bảng tin."
+    }
+  },
+  "zh-CN": {
+    "feedAlgorithm": {
+      "intro": "选择新报道如何加入您的信息流。更改后，您的信息流会从顶部重新开始。",
+      "autoTitle": "有新报道时立即添加",
+      "autoHint": "开启：新报道会加入信息流，显示在您正在阅读的内容下方。关闭：新报道会等到您点按“新报道”按钮或刷新后再显示。"
+    }
+  },
+  "zh-TW": {
+    "feedAlgorithm": {
+      "intro": "選擇新報導如何加入你的資訊流。變更後，你的資訊流會從頂端重新開始。",
+      "autoTitle": "有新報導時立即加入",
+      "autoHint": "開啟：新報導會加入你的資訊流，顯示在你正在閱讀的內容下方。關閉：新報導會等到你輕觸「新報導」按鈕或重新整理後才加入。"
+    }
+  }
+}
