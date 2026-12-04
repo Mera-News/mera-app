@@ -41,7 +41,8 @@ jest.mock('@/components/custom/toast/IndeterminateBar', () => ({ __esModule: tru
 jest.mock('@/components/custom/auth/AuthAppearanceToggle', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/lib/translation-service', () => ({
   ...jest.requireActual('@/lib/translation-service'),
-  probeTranslationLanguage: async () => 'ok',
+  // A probe downloads inside its own call, so it takes a while.
+  probeTranslationLanguage: () => new Promise((r) => setTimeout(() => r('success'), 60_000)),
 }));
 
 import LanguageStage from '@/components/custom/auth/first-launch/LanguageStage';
@@ -95,4 +96,19 @@ it('a failed startup download unlocks the list and offers a retry that downloads
   await tick(5_000);
   expect(mockFake.have).toEqual(new Set(['en', 'fr']));
   expect(screen.queryByTestId('auth-language-retry')).toBeNull();
+});
+
+it('after a failed startup download, picking another language shows its loader, not the old retry', async () => {
+  mockFake.failDownload = true;
+  mockFake.downloadMs = 10;
+  await mount();
+  await tick(5_000);
+  expect(screen.getByTestId('auth-language-retry')).toBeTruthy();
+
+  mockFake.failDownload = false;
+  mockFake.downloadMs = 60_000;
+  await fireEvent.press(screen.getByTestId('auth-language-nl'));
+  await tick(1_000);
+  expect(screen.queryByTestId('auth-language-retry')).toBeNull();
+  expect(screen.getByTestId('auth-language-loader')).toBeTruthy();
 });
