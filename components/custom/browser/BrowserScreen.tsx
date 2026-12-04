@@ -64,14 +64,14 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   );
   // The bar grows with Dynamic Type; panels hang from its measured bottom.
   const [barBottom, setBarBottom] = useState(insets.top + FRAME);
-  // iOS pins a full-window overlay to the key window when it mounts before the modal is up, which leaves it under the modal for good: mount the deck once the open transition ends.
+  // Mount the deck once the open transition ends: an overlay mounted mid-transition on iOS can land under the screen for good.
   // The stack's transitionEnd is not in the core event map.
   const navigation = useNavigation() as unknown as { addListener: (event: 'transitionEnd', cb: (e: { data: { closing: boolean } }) => void) => () => void };
   const [presented, setPresented] = useState(false);
   useEffect(() => navigation.addListener('transitionEnd', (e) => { if (!e.data.closing) setPresented(true); }), [navigation]);
 
   return (
-    // Its own gesture root: the edge swipe lives in a full-screen modal, outside the app root's native view tree on iOS.
+    // Its own gesture root, so the edge swipe never depends on how the route is presented.
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }} onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
         {/* While a page translates the bar itself says so (owner): the sweep behind, the word in place of the host. */}

@@ -165,7 +165,9 @@ export default function LoggedInLayout() {
         />
         <Stack.Screen
           name="browser"
-          options={{ headerShown: false, presentation: 'fullScreenModal', animation: fade }}
+          // Slides in from the right like the edge swipe that closes it (owner). The native swipe is off:
+          // the browser's own edge swipe goes back a page before it leaves.
+          options={{ headerShown: false, animation: restoring ? 'none' : 'slide_from_right', gestureEnabled: false }}
         />
         <Stack.Screen
           name="publication-history"
