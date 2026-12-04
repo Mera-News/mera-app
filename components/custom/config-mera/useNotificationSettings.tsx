@@ -257,6 +257,10 @@ export function useNotificationSettings({
     const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const mountedRef = useRef(true);
 
+    // saveHours is created once; it reads the live t through this ref so its toast follows a language switch.
+    const tRef = useRef(t);
+    tRef.current = t;
+
     const saveHours = useCallback(async (hours: number[]) => {
         pendingHoursRef.current = null;
         if (mountedRef.current) setSaveState('saving');
@@ -271,13 +275,13 @@ export function useNotificationSettings({
                 render: () => (
                     <MeraToast
                         tone="error"
-                        title={t('notifications.saveFailedTitle')}
-                        body={t('notifications.saveFailedDescription')}
+                        title={tRef.current('notifications.saveFailedTitle')}
+                        body={tRef.current('notifications.saveFailedDescription')}
                     />
                 ),
             });
         }
-        // toast and t stay out of the deps on purpose: the save must not be
+        // toast stays out of the deps on purpose: the save must not be
         // re-created (and its timer orphaned) on every render.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);

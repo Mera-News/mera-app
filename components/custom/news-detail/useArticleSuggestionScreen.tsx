@@ -195,7 +195,9 @@ export function useArticleSuggestionScreen({
     const savedOverride = useSavedOverride(articleSuggestionId);
     const isSaved = savedOverride ?? savedFromDb;
     const [isLoading, setIsLoading] = useState(!storeSuggestion);
-    const [error, setError] = useState<string | null>(null);
+    // Holds WHICH message, never its text: resolved at render so a language switch follows.
+    const [errorKey, setErrorKey] = useState<'storyUnavailable' | 'failedToLoad' | null>(null);
+    const error = errorKey ? t(`articleDetail.${errorKey}`) : null;
     const [showScrollToTop, setShowScrollToTop] = useState(false);
     // The tick's icon state — a pure observer of the stored rows, same hook
     // `FactCheckPanel` uses below. See ArticleDetailScreen for why two
@@ -355,7 +357,7 @@ export function useArticleSuggestionScreen({
             .then((row) => {
                 if (cancelled) return;
                 if (!row) {
-                    setError(t('articleDetail.storyUnavailable'));
+                    setErrorKey('storyUnavailable');
                     // CONFIRMED gone: neither the feed table nor the saved
                     // table holds it, so drop the stale card from the feed.
                     // This is the ONLY place that deletes. A read that THREW
@@ -379,7 +381,7 @@ export function useArticleSuggestionScreen({
                     tags: { screen: 'ArticleSuggestionScreen', method: 'loadLocal' },
                     extra: { articleSuggestionId },
                 });
-                setError(t('articleDetail.failedToLoad'));
+                setErrorKey('failedToLoad');
             })
             .finally(() => {
                 if (!cancelled) setIsLoading(false);

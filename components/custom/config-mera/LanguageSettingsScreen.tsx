@@ -52,6 +52,7 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                 body: t('language.restartDescription'),
                 cancelLabel: t('language.later'),
                 confirmLabel: t('language.restart'),
+                keepOnLanguageSwitch: true,
             }).then((restart) => {
                 // Through the one restart authority, not a bare
                 // reloadAsync(): lib/app-restart.ts holds this off while a
@@ -85,6 +86,7 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                     title: t('language.switchFailedTitle', { language }),
                     body: t('language.switchDeviceUnsupportedBody', { language }),
                     confirmLabel: t('common.ok'),
+                    keepOnLanguageSwitch: true,
                 });
                 return;
             }
@@ -93,7 +95,7 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
                 : outcome === 'language-unsupported'
                     ? t('language.switchUnsupportedBody', { language, previous: current })
                     : t('language.switchFailedBody', { language, previous: current });
-            void showDialog({ title: t('language.switchFailedTitle', { language }), body, confirmLabel: t('common.ok') });
+            void showDialog({ title: t('language.switchFailedTitle', { language }), body, confirmLabel: t('common.ok'), keepOnLanguageSwitch: true });
         },
         [t],
     );

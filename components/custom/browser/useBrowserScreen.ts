@@ -163,10 +163,14 @@ export function useBrowserScreen(p: BrowserParams) {
     [say, t, language],
   );
 
+  // The translator below is rebuilt only for a new site, level or target, so it reaches onNote through
+  // this ref: a language switch mid-page then words its notes in the new language, not the one it was built in.
+  const onNoteRef = useRef(onNote);
+  onNoteRef.current = onNote;
   const translation = useMemo(
     () =>
       p.translate === '1' && setup
-        ? createPageTranslator({ target, appLanguage, enabled: translationOn, articleUrl: p.url, sourceHint: p.sourceLanguage, onNote })
+        ? createPageTranslator({ target, appLanguage, enabled: translationOn, articleUrl: p.url, sourceHint: p.sourceLanguage, onNote: (n) => onNoteRef.current(n) })
         : undefined,
     // A new target or on/off is read live by the view; a new container, level or key remounts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -17,6 +17,8 @@ export interface DialogOptions {
     /** Omit for a one-button notice; the scrim and Back then confirm. */
     cancelLabel?: string;
     destructive?: boolean;
+    /** Stays open across an app language switch (the switch's own dialogs); every other one closes. */
+    keepOnLanguageSwitch?: boolean;
 }
 
 interface DialogRequest extends DialogOptions {
@@ -34,7 +36,24 @@ let nextId = 1;
 
 /** Shows the dialog (after any already open). Resolves true on confirm, false
  *  on cancel, a scrim tap or Back. A one-button notice always resolves true. */
+let watchingLanguage = false;
+function closeDialogsOnLanguageSwitch(): void {
+    if (watchingLanguage) return;
+    watchingLanguage = true;
+    // Required at call time: the client store reaches the database, and this module stays import-light.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { useAppLanguageStore } = require('@/lib/stores/app-language-store') as typeof import('@/lib/stores/app-language-store');
+    useAppLanguageStore.subscribe((state, prev) => {
+        if (state.appLanguage === prev.appLanguage) return;
+        // Its text was written in the language being left: settle it as dismissed.
+        for (const r of useDialogQueue.getState().queue) {
+            if (!r.keepOnLanguageSwitch) settleDialog(r.id, false);
+        }
+    });
+}
+
 export function showDialog(options: DialogOptions): Promise<boolean> {
+    closeDialogsOnLanguageSwitch();
     return new Promise((resolve) => {
         const request: DialogRequest = { ...options, id: nextId++, resolve };
         useDialogQueue.setState((s) => ({ queue: [...s.queue, request] }));
