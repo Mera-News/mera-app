@@ -299,7 +299,7 @@ export function useArticleDetailScreen({
         // offlineUnavailable empty state DOES retry, via the effect below
         // bumping retryNonce.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [articleId, t, retryNonce]);
+    }, [articleId, retryNonce]);
 
     // Auto-retry: once connectivity returns after the offlineUnavailable
     // empty state was shown, re-run the fetch effect above.

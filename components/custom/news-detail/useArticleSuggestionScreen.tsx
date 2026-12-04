@@ -338,7 +338,7 @@ export function useArticleSuggestionScreen({
     }, []);
 
     // The id this screen already purged, so a re-run of the load effect (it
-    // also depends on `storeSuggestion` and `t`) cannot delete twice.
+    // also depends on `storeSuggestion`) cannot delete twice.
     const purgedIdRef = useRef<string | null>(null);
 
     // Hydrate the suggestion from local DB if it wasn't already in the store
@@ -389,7 +389,7 @@ export function useArticleSuggestionScreen({
         return () => {
             cancelled = true;
         };
-    }, [articleSuggestionId, storeSuggestion, t]);
+    }, [articleSuggestionId, storeSuggestion]);
 
     // Same-story siblings are surfaced two ways: `localEntries` groups the
     // user's own store rows that the feed collapsed and renders them as the head

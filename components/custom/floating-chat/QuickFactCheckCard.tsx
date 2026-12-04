@@ -65,7 +65,7 @@ const QuickFactCheckCardBody: React.FC<QuickFactCheckCardProps> = ({ entry }) =>
         <View style={styles.headerRow}>
           <MaterialIcons {...DECORATIVE_ICON_A11Y} name="cloud-upload" size={16} color={colors.ink2} />
           <Text size="xs" bold style={styles.title}>
-            {entry.label}
+            {t(k(entry.label), { defaultValue: entry.label })}
           </Text>
         </View>
         <Text size="sm" style={styles.body}>

@@ -2,6 +2,7 @@
 // Rule: store an i18n key and its params, resolve at render, never store resolved text.
 // This sweeps components/ and lib/ for the two shapes that hold resolved text:
 //   - `setSomething(t('key'))` (also `setX(flag ? t(..) : ..)`): state holding a translation;
+//   - `openChatWith(t(`: chat text staged in a store;
 //   - `i18next.t(` / `i18n.t(`: a one-time resolve outside a component.
 // BASELINE is a ratchet: known sites per file with the reason each is safe. A file may not gain
 // one, and a file that reaches zero must leave the list, so it only ever shrinks.
@@ -23,7 +24,7 @@ const BASELINE: Record<string, { count: number; why: string }> = {
   'lib/hooks/use-feed-bootstrap.ts': { count: 1, why: 'setErrorMessage holds resolved text (lib/hooks is outside the lang-switch unit; fix by holding a key)' },
 };
 
-const HELD = /\bset[A-Z]\w*\(\s*(?:t\(|[\w.!]+\s*\?\s*t\()|\bi18n(?:ext)?\.t\(/g;
+const HELD = /\bset[A-Z]\w*\(\s*(?:t\(|[\w.!]+\s*\?\s*t\()|\bopenChatWith\(\s*t\(|\bi18n(?:ext)?\.t\(/g;
 
 function sourceFiles(dir: string, out: string[] = []): string[] {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -43,6 +44,7 @@ describe('text resolved outside render', () => {
   it('detects both shapes', () => {
     expect(heldTranslations("setLoadingMessage(t('chat.loadingModel'))")).toBe(1);
     expect(heldTranslations("setError(\n  isNet ? t('a') : t('b'),\n)")).toBe(1);
+    expect(heldTranslations("openChatWith(t('a'), x)")).toBe(1);
     expect(heldTranslations("toast(i18next.t('a'))")).toBe(1);
     expect(heldTranslations("setErrorKey('failedToLoad'); const x = t('a');")).toBe(0);
   });
