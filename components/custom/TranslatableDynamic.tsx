@@ -13,6 +13,7 @@ import {
     translateTextDetailed,
     useTranslationBlocked,
     useTranslationSuppressed,
+    subscribeTranslationAvailability,
     useTextTranslationFailed,
 } from '@/lib/translation-service';
 import { isTranslationQueueActive, subscribeQueueActive, visibilityPriority } from '@/lib/translation-queue';
@@ -438,7 +439,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const wantsTranslation =
         !effectiveShowOriginal
         && !!appLanguage
-        && appLanguage !== 'en'
+        && (appLanguage !== 'en' || (textSource != null && !languagesMatch(textSource, 'en')))
         && !originalIsTargetLang
         && !textIsTargetLang;
 
@@ -481,6 +482,9 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const [sawPending, setSawPending] = useState<string | null>(null);
     // Avoid firing multiple translation requests for the same (text, language) pair.
     const firedRef = useRef<string | null>(null);
+    /** Unsubscribes the one-shot re-ask owed to a skipped call (a source model still downloading). */
+    const reaskOffRef = useRef<(() => void) | null>(null);
+    useEffect(() => () => reaskOffRef.current?.(), []);
     /**
      * Last measured window-space `y`. This IS the node's visible rank, and it is
      * what orders the translation queue — the text nearest the top of the
@@ -506,7 +510,9 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const [retryToken, setRetryToken] = useState(0);
 
     // A new app language owes nothing for the old one.
+    // The latch too: a request that ended for the language the reader left (dropped or failed) must be asked again on return.
     useEffect(() => {
+        firedRef.current = null;
         setDropped(false);
     }, [appLanguage]);
 
@@ -670,6 +676,17 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
                     originalLanguage,
                     appLanguage,
                 });
+            }
+            if (result.status === 'skipped') {
+                reaskOffRef.current?.();
+                // A source model is on its way: ask again when any model lands.
+                const off = subscribeTranslationAvailability(() => {
+                    off();
+                    if (useAppLanguageStore.getState().appLanguage !== requestedLanguage) return;
+                    firedRef.current = null;
+                    setRetryToken((n) => n + 1);
+                });
+                reaskOffRef.current = off;
             }
             // Anything else (no native attempt was made) is not this text's failure.
         });

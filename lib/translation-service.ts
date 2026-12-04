@@ -1360,7 +1360,7 @@ function readySourceCode(source: string, targetLangCode: string): string | Untra
     if (!canTranslateFrom(source, targetLangCode)) return UNTRANSLATABLE;
     const code = nativeSourceCode(source, targetLangCode);
     if (mlkitFeed(targetLangCode) && !modelsOnPhone([code])) {
-        void getModel(code);
+        void getModel(code, { urgent: true });
         return SKIPPED;
     }
     return code;
@@ -1569,7 +1569,7 @@ export function translateTextDetailed(
     if (!isProbe && keySource && mlkitFeed(targetLangCode) && canTranslateIntoLanguage(targetLangCode)
         && !sameLanguage(keySource, targetLangCode) && canTranslateFrom(keySource, targetLangCode)
         && !modelsOnPhone([nativeSourceCode(keySource, targetLangCode)])) {
-        return getModel(nativeSourceCode(keySource, targetLangCode)).then((got): Promise<TranslationResult> =>
+        return getModel(nativeSourceCode(keySource, targetLangCode), { urgent: true }).then((got): Promise<TranslationResult> =>
             got ? translateTextDetailed(text, targetLangCode, options) : Promise.resolve({ status: 'skipped', text: null }));
     }
     if (isProbe) {
@@ -1631,6 +1631,8 @@ export function translateTextDetailed(
                         targetLangCode,
                         timeoutMs,
                         ctx,
+                        true,
+                        () => keySource,
                     );
                     const translated = typeof raw === 'string' ? raw : null;
                     if (translated == null && wasAway()) return DROPPED;
@@ -1783,7 +1785,11 @@ export function translateTextDetailed(
         (value): TranslationResult => {
             if (isDropped(value)) return { status: 'dropped', text: null };
             if (value === SKIPPED) return { status: 'skipped', text: null };
-            if (value === UNTRANSLATABLE) return { status: 'untranslatable', text: null };
+            if (value === UNTRANSLATABLE) {
+                // Answered: an earlier failure must not keep the glyph on a text shown as written.
+                if (!isProbe) recordTextSuccess(text, targetLangCode, keySource);
+                return { status: 'untranslatable', text: null };
+            }
             if (typeof value === 'string') {
                 if (!isProbe) recordTextSuccess(text, targetLangCode, keySource);
                 return { status: 'ok', text: value };

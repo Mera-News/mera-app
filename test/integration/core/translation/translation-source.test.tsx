@@ -8,6 +8,7 @@ import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { translateTextDetailed, __resetTranslationStateForTests } from '@/lib/translation-service';
 import { __resetLanguageModelsForTests, refreshModels } from '@/lib/translation/language-models';
 import { translationCacheKey, useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { bumpTranslationEpoch } from '@/lib/translation-queue';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/lib/logger', () => ({
@@ -21,6 +22,7 @@ const TRUTH: Record<string, string> = {
     'हिंदी शीर्षक': 'hi',
     'Dutch cabinet falls': 'en',
     'ଓଡ଼ିଆ ଶୀର୍ଷକ': 'or',
+    '日本語の見出し': 'ja',
 };
 let hold: Promise<void> | null = null;
 jest.mock('@/lib/lang-packs', () => ({
@@ -28,13 +30,14 @@ jest.mock('@/lib/lang-packs', () => ({
     langPackStatus: jest.fn(),
     detectLanguage: jest.fn(),
     // ML Kit has no Odia model.
-    mlkitLanguages: () => ['en', 'pt', 'hi', 'fr'],
+    mlkitLanguages: () => ['en', 'pt', 'hi', 'fr', 'ja'],
     downloadedModels: async () => ['en', 'pt', 'hi', 'fr'],
-    downloadModel: jest.fn(),
+    downloadModel: jest.fn().mockResolvedValue(undefined),
     mlkitTranslate: jest.fn(),
 }));
 const lp = jest.requireMock('@/lib/lang-packs') as {
     detectLanguage: jest.Mock;
+    downloadModel: jest.Mock;
     mlkitTranslate: jest.Mock;
 };
 const calls = () => lp.mlkitTranslate.mock.calls.map(([texts, source, target]) => ({ texts, source, target }));
@@ -45,6 +48,7 @@ beforeEach(async () => {
     __resetTranslationStateForTests();
     __resetLanguageModelsForTests();
     lp.detectLanguage.mockReset().mockResolvedValue(null);
+    lp.downloadModel.mockReset().mockResolvedValue(undefined);
     lp.mlkitTranslate.mockReset().mockImplementation(async (texts: string[], source: string, target: string) => {
         if (hold) await hold;
         return texts.map((t) => (TRUTH[t] === source ? `${target}:${t}` : t));
@@ -155,5 +159,60 @@ describe('the language of the cache', () => {
         await act(async () => useAppLanguageStore.setState({ cache: new Map() }));
         await waitFor(() => expect(calls()).toHaveLength(2));
         await waitFor(() => expect(screen.getByText('pt:हिंदी शीर्षक')).toBeTruthy());
+    });
+});
+
+describe('a language switch round trip', () => {
+    it('pt (queued) -> hi -> pt asks again and shows the Portuguese', async () => {
+        let release!: () => void;
+        hold = new Promise((r) => (release = r));
+        await render(
+            <>
+                <TranslatableDynamic text="हिंदी शीर्षक" textLanguage="hi" />
+                <TranslatableDynamic text="Dutch cabinet falls" textLanguage="en" />
+            </>,
+        );
+        // The first holds the one slot; the second waits behind it.
+        await waitFor(() => expect(calls()).toHaveLength(1));
+        await act(async () => {
+            useAppLanguageStore.setState({ appLanguage: 'hi', cache: new Map(), pending: new Set() });
+            bumpTranslationEpoch('language');
+        });
+        await settle();
+        await act(async () => useAppLanguageStore.setState({ appLanguage: 'pt', cache: new Map(), pending: new Set() }));
+        hold = null;
+        release();
+        await waitFor(() => expect(screen.getByText('pt:Dutch cabinet falls')).toBeTruthy());
+    });
+
+    it('a Hindi title is translated into an English app (hi -> en)', async () => {
+        useAppLanguageStore.setState({ appLanguage: 'en', cache: new Map(), pending: new Set() });
+        await render(<TranslatableDynamic text="हिंदी शीर्षक" textLanguage="hi" />);
+        await waitFor(() => expect(screen.getByText('en:हिंदी शीर्षक')).toBeTruthy());
+        expect(calls()).toEqual([{ texts: ['हिंदी शीर्षक'], source: 'hi', target: 'en' }]);
+    });
+
+    it('a detected source whose model lands later is asked again', async () => {
+        lp.detectLanguage.mockResolvedValue('ja');
+        await render(<TranslatableDynamic text="日本語の見出し" />);
+        await waitFor(() => expect(screen.getByText('pt:日本語の見出し')).toBeTruthy());
+        expect(calls().map((c) => c.source)).toEqual(['ja']);
+    });
+});
+
+describe('the ledger', () => {
+    it('an untranslatable answer clears an earlier failure', async () => {
+        const { useTextTranslationFailed } = require('@/lib/translation-service');
+        const { renderHook } = require('@testing-library/react-native');
+        lp.mlkitTranslate.mockRejectedValueOnce(new Error('boom'));
+        expect((await translateTextDetailed('Dutch cabinet falls', 'pt', { source: 'en' })).status).toBe('failed');
+        const hook = await renderHook(() => useTextTranslationFailed('Dutch cabinet falls', 'pt', 'en'));
+        expect(hook.result.current).toBe(true);
+        jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 60 * 60 * 1000);
+        lp.mlkitTranslate.mockImplementation(async (texts: string[]) => texts);
+        expect((await translateTextDetailed('Dutch cabinet falls', 'pt', { source: 'en' })).status).toBe('untranslatable');
+        await settle();
+        expect(hook.result.current).toBe(false);
+        jest.restoreAllMocks();
     });
 });
