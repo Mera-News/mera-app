@@ -3429,5 +3429,12 @@
       "delete": "Supprimer {{language}}",
       "getA11y": "Obtenir {{language}}"
     }
+  },
+  "languageDownloads": {
+    "getting": "Téléchargement de {{language}}",
+    "gettingAll": "Téléchargement des langues · {{done}}/{{total}}",
+    "ready": "{{language}} est prêt",
+    "allReady": "Toutes les langues sont prêtes",
+    "failed": "{{language}} n'a pas été téléchargé"
   }
 }

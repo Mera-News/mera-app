@@ -3390,5 +3390,12 @@
       "delete": "删除{{language}}",
       "getA11y": "获取{{language}}"
     }
+  },
+  "languageDownloads": {
+    "getting": "正在获取{{language}}",
+    "gettingAll": "正在获取语言 · {{done}}/{{total}}",
+    "ready": "{{language}}已就绪",
+    "allReady": "所有语言已就绪",
+    "failed": "{{language}}未能下载"
   }
 }

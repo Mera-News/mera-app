@@ -3416,5 +3416,12 @@
       "delete": "{{language}} verwijderen",
       "getA11y": "{{language}} ophalen"
     }
+  },
+  "languageDownloads": {
+    "getting": "{{language}} wordt opgehaald",
+    "gettingAll": "Talen worden opgehaald · {{done}}/{{total}}",
+    "ready": "{{language}} is klaar",
+    "allReady": "Alle talen zijn klaar",
+    "failed": "{{language}} is niet gedownload"
   }
 }

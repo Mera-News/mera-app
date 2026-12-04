@@ -3418,5 +3418,12 @@
       "delete": "{{language}} हटाएं",
       "getA11y": "{{language}} डाउनलोड करें"
     }
+  },
+  "languageDownloads": {
+    "getting": "{{language}} डाउनलोड हो रहा है",
+    "gettingAll": "भाषाएं डाउनलोड हो रही हैं · {{done}}/{{total}}",
+    "ready": "{{language}} तैयार है",
+    "allReady": "सभी भाषाएं तैयार हैं",
+    "failed": "{{language}} डाउनलोड नहीं हो सका"
   }
 }

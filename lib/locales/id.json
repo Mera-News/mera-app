@@ -3390,5 +3390,12 @@
       "delete": "Hapus {{language}}",
       "getA11y": "Unduh {{language}}"
     }
+  },
+  "languageDownloads": {
+    "getting": "Mengunduh {{language}}",
+    "gettingAll": "Mengunduh bahasa · {{done}}/{{total}}",
+    "ready": "{{language}} sudah siap",
+    "allReady": "Semua bahasa sudah siap",
+    "failed": "{{language}} tidak terunduh"
   }
 }

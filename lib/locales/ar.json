@@ -3699,5 +3699,12 @@
       "delete": "حذف {{language}}",
       "getA11y": "تنزيل {{language}}"
     }
+  },
+  "languageDownloads": {
+    "getting": "جارٍ تنزيل {{language}}",
+    "gettingAll": "جارٍ تنزيل اللغات · {{done}}/{{total}}",
+    "ready": "{{language}} جاهزة",
+    "allReady": "كل اللغات جاهزة",
+    "failed": "لم يكتمل تنزيل {{language}}"
   }
 }

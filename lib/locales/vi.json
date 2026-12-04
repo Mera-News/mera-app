@@ -3392,5 +3392,12 @@
       "delete": "Xóa {{language}}",
       "getA11y": "Tải {{language}} về"
     }
+  },
+  "languageDownloads": {
+    "getting": "Đang tải {{language}}",
+    "gettingAll": "Đang tải ngôn ngữ · {{done}}/{{total}}",
+    "ready": "{{language}} đã sẵn sàng",
+    "allReady": "Tất cả ngôn ngữ đã sẵn sàng",
+    "failed": "Chưa tải xong {{language}}"
   }
 }

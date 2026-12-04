@@ -3390,5 +3390,12 @@
       "delete": "{{language}} 삭제",
       "getA11y": "{{language}} 받기"
     }
+  },
+  "languageDownloads": {
+    "getting": "{{language}} 받는 중",
+    "gettingAll": "언어 받는 중 · {{done}}/{{total}}",
+    "ready": "{{language}} 준비됨",
+    "allReady": "모든 언어 준비 완료",
+    "failed": "{{language}}을(를) 받지 못했어요"
   }
 }

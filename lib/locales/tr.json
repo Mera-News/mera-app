@@ -3418,5 +3418,12 @@
       "delete": "{{language}} dilini sil",
       "getA11y": "{{language}} dilini indir"
     }
+  },
+  "languageDownloads": {
+    "getting": "{{language}} indiriliyor",
+    "gettingAll": "Diller indiriliyor · {{done}}/{{total}}",
+    "ready": "{{language}} hazır",
+    "allReady": "Tüm diller hazır",
+    "failed": "{{language}} indirilemedi"
   }
 }

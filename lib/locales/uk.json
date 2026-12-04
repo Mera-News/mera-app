@@ -3572,5 +3572,12 @@
       "delete": "Видалити {{language}}",
       "getA11y": "Отримати {{language}}"
     }
+  },
+  "languageDownloads": {
+    "getting": "Отримуємо {{language}}",
+    "gettingAll": "Отримуємо мови · {{done}}/{{total}}",
+    "ready": "{{language}} завантажено",
+    "allReady": "Усі мови готові",
+    "failed": "Не вдалося завантажити {{language}}"
   }
 }

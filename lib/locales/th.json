@@ -3391,5 +3391,12 @@
       "delete": "ลบ{{language}}",
       "getA11y": "ดาวน์โหลด{{language}}"
     }
+  },
+  "languageDownloads": {
+    "getting": "กำลังดาวน์โหลด {{language}}",
+    "gettingAll": "กำลังดาวน์โหลดภาษา · {{done}}/{{total}}",
+    "ready": "{{language}} พร้อมแล้ว",
+    "allReady": "ภาษาทั้งหมดพร้อมแล้ว",
+    "failed": "ดาวน์โหลด {{language}} ไม่สำเร็จ"
   }
 }

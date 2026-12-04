@@ -3390,5 +3390,12 @@
       "delete": "{{language}}を削除",
       "getA11y": "{{language}}を追加"
     }
+  },
+  "languageDownloads": {
+    "getting": "{{language}}を準備中",
+    "gettingAll": "言語を準備中 · {{done}}/{{total}}",
+    "ready": "{{language}}の準備完了",
+    "allReady": "すべての言語の準備完了",
+    "failed": "{{language}}をダウンロードできませんでした"
   }
 }

@@ -3568,5 +3568,12 @@
       "delete": "Usuń {{language}}",
       "getA11y": "Pobierz {{language}}"
     }
+  },
+  "languageDownloads": {
+    "getting": "Pobieranie {{language}}",
+    "gettingAll": "Pobieranie języków · {{done}}/{{total}}",
+    "ready": "{{language}} jest gotowy",
+    "allReady": "Wszystkie języki są gotowe",
+    "failed": "Nie udało się pobrać {{language}}"
   }
 }
