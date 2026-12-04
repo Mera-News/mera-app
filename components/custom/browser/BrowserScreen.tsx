@@ -11,12 +11,16 @@ import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { BrowserView } from 'mera-news-browser';
 import { useNavigation } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { I18nManager, Pressable, View } from 'react-native';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const FRAME = 44;
+/** A swipe from the leading edge this far goes back, as on the app's other screens. */
+const EDGE_WIDTH = 24;
+const SWIPE_BACK_PX = 60;
 
 const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof MaterialIcons.glyphMap; onPress: () => void; disabled?: boolean }> = ({
   testID, label, icon, onPress, disabled,
@@ -43,6 +47,21 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const b = useBrowserScreen(params);
+  const rtl = I18nManager.isRTL;
+  // Starts only from the leading edge and only once it has moved sideways, so taps on the page are untouched.
+  const edgeSwipe = useMemo(
+    () =>
+      Gesture.Pan()
+        .runOnJS(true)
+        .withTestId('browser-edge-swipe')
+        .hitSlop(rtl ? { right: 0, width: EDGE_WIDTH } : { left: 0, width: EDGE_WIDTH })
+        .activeOffsetX(rtl ? -20 : 20)
+        .failOffsetY([-20, 20])
+        .onEnd((e) => {
+          if (e.translationX * (rtl ? -1 : 1) > SWIPE_BACK_PX) b.back();
+        }),
+    [rtl, b.back],
+  );
   // The bar grows with Dynamic Type; panels hang from its measured bottom.
   const [barBottom, setBarBottom] = useState(insets.top + FRAME);
   // iOS pins a full-window overlay to the key window when it mounts before the modal is up, which leaves it under the modal for good: mount the deck once the open transition ends.
@@ -52,11 +71,12 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   useEffect(() => navigation.addListener('transitionEnd', (e) => { if (!e.data.closing) setPresented(true); }), [navigation]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
+    // Its own gesture root: the edge swipe lives in a full-screen modal, outside the app root's native view tree on iOS.
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }} onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
         {/* While a page translates the bar itself says so (owner): the sweep behind, the word in place of the host. */}
         {b.translating ? <TranslatingSweep /> : null}
-        <IconButton testID="browser-close" label={t('browser.close')} icon="close" onPress={b.close} />
+        <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={b.back} />
         <View
           style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}
           accessible
@@ -76,7 +96,6 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           )}
         </View>
         {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
-        <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={() => b.view.current?.goBack()} disabled={!b.nav.canGoBack} />
         <IconButton testID="browser-forward" label={t('browser.forward')} icon="chevron-right" onPress={() => b.view.current?.goForward()} disabled={!b.nav.canGoForward} />
         <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
       </View>
@@ -99,25 +118,27 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           </View>
         ) : null}
       </Appear>
-      <View testID="browser-page" style={{ flex: 1 }} importantForAccessibility={b.panel ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={!!b.panel}>
-        {b.setup ? (
-          <BrowserView
-            key={b.viewKey}
-            ref={b.view}
-            initialUrl={b.startUrl}
-            container={b.setup.container}
-            consent={b.setup.consent}
-            translation={b.translation}
-            handoffHosts={['accounts.google.com']}
-            onNavigation={b.onNavigation}
-            onExternalUrl={b.onExternalUrl}
-            onPopupBlocked={b.onPopupBlocked}
-            onLoadError={b.onLoadError}
-            onConsent={b.onConsent}
-            onTranslationState={b.onTranslationState}
-          />
-        ) : null}
-      </View>
+      <GestureDetector gesture={edgeSwipe}>
+        <View testID="browser-page" style={{ flex: 1 }} importantForAccessibility={b.panel ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={!!b.panel}>
+          {b.setup ? (
+            <BrowserView
+              key={b.viewKey}
+              ref={b.view}
+              initialUrl={b.startUrl}
+              container={b.setup.container}
+              consent={b.setup.consent}
+              translation={b.translation}
+              handoffHosts={['accounts.google.com']}
+              onNavigation={b.onNavigation}
+              onExternalUrl={b.onExternalUrl}
+              onPopupBlocked={b.onPopupBlocked}
+              onLoadError={b.onLoadError}
+              onConsent={b.onConsent}
+              onTranslationState={b.onTranslationState}
+            />
+          ) : null}
+        </View>
+      </GestureDetector>
       <BrowserPanel open={b.panel === 'menu'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-menu">
         <BrowserMenu
           level={b.menuLevel}
@@ -140,7 +161,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
       ) : null}
       {/* The root deck steps aside over the browser; this one attaches with the modal, so it paints above it. */}
       {presented ? <ToastDeck host="browser" /> : null}
-    </View>
+    </GestureHandlerRootView>
   );
 };
 

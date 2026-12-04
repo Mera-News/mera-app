@@ -185,17 +185,21 @@ export function useBrowserScreen(p: BrowserParams) {
     return () => sub.remove();
   }, [say, t]);
 
-  const close = useCallback(() => router.back(), []);
+  // One back for the bar's button, the edge swipe and Android's back (owner): an open panel first,
+  // then the page's own history, then out of the browser.
+  const back = useCallback(() => {
+    if (latest.current.panel) setPanel(null);
+    else if (navRef.current.canGoBack) view.current?.goBack();
+    else router.back();
+  }, []);
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (latest.current.panel) setPanel(null);
-      else if (navRef.current.canGoBack) view.current?.goBack();
-      else router.back();
+      back();
       return true;
     });
     return () => sub.remove();
-  }, []);
+  }, [back]);
 
   // Runs once, when the screen goes away.
   useEffect(
@@ -432,7 +436,7 @@ export function useBrowserScreen(p: BrowserParams) {
     menuLevel,
     setMenuLevel,
     storageLine,
-    close,
+    back,
     toggleLang,
     toggleMenu,
     onPick,

@@ -8,6 +8,9 @@ import { getSetting } from '@/lib/database/services/setting-service';
 import { BROWSER_RESUME_KEY } from '@/lib/browser/site-keep';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { initI18nEn } from '@/test/helpers';
+import { router } from 'expo-router';
+import { State } from 'react-native-gesture-handler';
+import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
   const { View } = jest.requireActual('react-native');
@@ -21,7 +24,7 @@ jest.mock('@/lib/user-context/user-geo-language-context', () => ({ useUserGeoLan
 jest.mock('@/lib/subscriptions/subscribe-flow', () => ({ holdRestartAcrossPurchase: jest.fn() }));
 jest.mock('mera-news-browser', () => {
   const R = require('react');
-  const view: { props: any } = { props: null };
+  const view: { props: any; handle: any } = { props: null, handle: { goBack: jest.fn(), goForward: jest.fn(), reload: jest.fn(), stop: jest.fn(), setTranslationEnabled: jest.fn() } };
   return {
     __view: view,
     isBrowserAvailable: () => true,
@@ -32,12 +35,13 @@ jest.mock('mera-news-browser', () => {
     wipeAll: jest.fn(),
     BrowserView: R.forwardRef((p: any, ref: any) => {
       view.props = p;
-      R.useImperativeHandle(ref, () => ({ goBack: jest.fn(), goForward: jest.fn(), reload: jest.fn(), stop: jest.fn(), setTranslationEnabled: jest.fn() }));
+      R.useImperativeHandle(ref, () => view.handle);
       return null;
     }),
   };
 });
 
+const viewHandle = () => (require('mera-news-browser') as any).__view.handle;
 const viewProps = () => (require('mera-news-browser') as any).__view.props;
 const mount = async () =>
   await renderInModal(<BrowserScreen url="https://pub.com/story?x=1" publicationName="The Pub" sourceLanguage="de" translate="1" />);
@@ -47,6 +51,67 @@ jest.mock('@/components/custom/toast/ToastDeck', () => ({ __esModule: true, defa
 jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));
 
 beforeAll(initI18nEn);
+
+// Owner: one back, top left, for the button, the leading-edge swipe and Android's back: the page's
+// history first, then out of the browser.
+describe('going back', () => {
+  const swipe = (translationX: number) =>
+    act(() =>
+      fireGestureHandler(getByGestureTestId('browser-edge-swipe'), [
+        { state: State.BEGAN, translationX: 0 },
+        { state: State.ACTIVE, translationX: 0 },
+        { state: State.ACTIVE, translationX },
+        { state: State.END, translationX },
+      ]),
+    );
+  let leave: jest.SpyInstance;
+  beforeEach(() => {
+    leave = jest.spyOn(router, 'back').mockImplementation(() => undefined);
+    viewHandle().goBack.mockClear();
+  });
+  afterEach(() => leave.mockRestore());
+
+  const navigated = async () => {
+    await waitFor(() => expect(viewProps()).not.toBeNull());
+    await act(async () => viewProps().onNavigation({ url: 'https://pub.com/b', canGoBack: true, canGoForward: false }));
+  };
+
+  it('leaves the browser from the first page', async () => {
+    await mount();
+    await waitFor(() => expect(viewProps()).not.toBeNull());
+    fireEvent.press(screen.getByTestId('browser-back'));
+    expect(leave).toHaveBeenCalledTimes(1);
+    expect(viewHandle().goBack).not.toHaveBeenCalled();
+  });
+
+  it('goes back a page first when the site has history', async () => {
+    await mount();
+    await navigated();
+    fireEvent.press(screen.getByTestId('browser-back'));
+    expect(viewHandle().goBack).toHaveBeenCalledTimes(1);
+    expect(leave).not.toHaveBeenCalled();
+  });
+
+  it('does the same on a swipe from the left edge, and ignores a short one', async () => {
+    await mount();
+    await navigated();
+    await swipe(30);
+    expect(viewHandle().goBack).not.toHaveBeenCalled();
+    await swipe(90);
+    expect(viewHandle().goBack).toHaveBeenCalledTimes(1);
+    expect(leave).not.toHaveBeenCalled();
+  });
+
+  it('closes an open panel before anything else', async () => {
+    await mount();
+    await navigated();
+    fireEvent.press(screen.getByTestId('browser-more'));
+    expect(await screen.findByTestId('browser-menu-delete')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('browser-back'));
+    expect(viewHandle().goBack).not.toHaveBeenCalled();
+    expect(leave).not.toHaveBeenCalled();
+  });
+});
 
 describe('BrowserScreen', () => {
   it('mounts its toast deck only once the modal has opened', async () => {
@@ -58,7 +123,8 @@ describe('BrowserScreen', () => {
 
   it('draws the top bar and nothing else until there is something to say', async () => {
     await mount();
-    for (const id of ['browser-close', 'browser-back', 'browser-forward', 'browser-more']) expect(screen.getByTestId(id)).toBeTruthy();
+    for (const id of ['browser-back', 'browser-forward', 'browser-more']) expect(screen.getByTestId(id)).toBeTruthy();
+    expect(screen.queryByTestId('browser-close')).toBeNull();
     expect(screen.getByTestId('browser-host').props.children).toBe('pub.com');
     expect(screen.queryByTestId('browser-status')).toBeNull();
     await waitFor(() => expect(viewProps()).not.toBeNull());
@@ -66,13 +132,13 @@ describe('BrowserScreen', () => {
     expect(viewProps().translation).toBeDefined();
   });
 
-  it('enables back and forward from the page, and shows one status line', async () => {
+  it('enables forward from the page, and shows one status line', async () => {
     await mount();
     await waitFor(() => expect(viewProps()).not.toBeNull());
-    expect(screen.getByTestId('browser-back').props.accessibilityState.disabled).toBe(true);
+    expect(screen.getByTestId('browser-forward').props.accessibilityState.disabled).toBe(true);
     const { act } = require('@testing-library/react-native');
-    await act(async () => viewProps().onNavigation({ url: 'https://pub.com/b', canGoBack: true, canGoForward: false }));
-    expect(screen.getByTestId('browser-back').props.accessibilityState.disabled).toBe(false);
+    await act(async () => viewProps().onNavigation({ url: 'https://pub.com/b', canGoBack: true, canGoForward: true }));
+    expect(screen.getByTestId('browser-forward').props.accessibilityState.disabled).toBe(false);
     await act(async () => viewProps().onPopupBlocked({ url: 'https://ads.example' }));
     expect(screen.getByTestId('browser-status')).toBeTruthy();
     expect(screen.getByText('Blocked a pop-up')).toBeTruthy();
