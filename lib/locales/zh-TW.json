@@ -3377,7 +3377,6 @@
       "original": "原文",
       "notOnPhone": "尚未在這支手機上",
       "getting": "正在為這支手機取得{{language}}",
-      "getFailed": "{{language}}無法下載。請再試一次。",
       "chipLabel": "頁面語言：{{language}}。變更語言"
     },
     "languages": {

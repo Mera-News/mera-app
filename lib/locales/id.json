@@ -3377,7 +3377,6 @@
       "original": "Asli",
       "notOnPhone": "Belum ada di ponsel ini",
       "getting": "Mengunduh {{language}} untuk ponsel ini",
-      "getFailed": "{{language}} tidak terunduh. Coba lagi.",
       "chipLabel": "Bahasa halaman: {{language}}. Ubah bahasa"
     },
     "languages": {

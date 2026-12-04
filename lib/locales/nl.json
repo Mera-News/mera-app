@@ -3403,7 +3403,6 @@
       "original": "Origineel",
       "notOnPhone": "Nog niet op deze telefoon",
       "getting": "{{language}} wordt voor deze telefoon opgehaald",
-      "getFailed": "{{language}} is niet gedownload. Probeer opnieuw.",
       "chipLabel": "Paginataal: {{language}}. Taal wijzigen"
     },
     "languages": {

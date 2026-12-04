@@ -3377,7 +3377,6 @@
       "original": "原文",
       "notOnPhone": "这部手机还没有",
       "getting": "正在为这部手机获取{{language}}",
-      "getFailed": "{{language}}未能下载。请重试。",
       "chipLabel": "页面语言：{{language}}。更改语言"
     },
     "languages": {

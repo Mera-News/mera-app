@@ -186,7 +186,7 @@ describe('picking a language', () => {
     await state({ state: 'done', source: 'fr', target: 'en' });
     await open();
     await act(async () => fireEvent.press(screen.getByTestId('browser-lang-hi')));
-    expect(await screen.findByText("हिन्दी didn't download. Try again.")).toBeTruthy();
+    expect(await screen.findByText("This page can't be translated on this phone.")).toBeTruthy();
     expect(view().props.translation.target).toBe('en');
     expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English' });
   });

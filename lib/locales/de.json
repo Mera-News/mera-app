@@ -3403,7 +3403,6 @@
       "original": "Original",
       "notOnPhone": "Noch nicht auf diesem Telefon",
       "getting": "{{language}} wird für dieses Telefon geladen",
-      "getFailed": "{{language}} wurde nicht heruntergeladen. Versuch es noch einmal.",
       "chipLabel": "Seitensprache: {{language}}. Sprache ändern"
     },
     "languages": {

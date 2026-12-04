@@ -148,17 +148,11 @@ export function useBrowserScreen(p: BrowserParams) {
         missingPack.current = { source: n.source, target: n.target };
         say({ text: t('browser.state.packMissing', { source: language(n.source), target: language(n.target) }), action: 'get', label: t('browser.state.get') }, true, 'keep');
       } else if (n.kind === 'gettingModel') {
-        // ML Kit path: no prompt and no Get, the model downloads and the page then translates.
+        // ML Kit path: no prompt, no Get and no line here; the download toast says it and the chip spins.
         setPageSource(n.source);
         setGetting(n.code);
-        say({ text: t('browser.lang.getting', { language: getNativeLanguageName(n.code) ?? n.code }) }, true, 'keep');
-      } else if (n.kind === 'modelReady') {
+      } else if (n.kind === 'modelReady' || n.kind === 'getFailed') {
         setGetting(null);
-        statusKind.current = null;
-        setStatusVisible(false);
-      } else if (n.kind === 'getFailed') {
-        setGetting(null);
-        say({ text: t('browser.lang.getFailed', { language: getNativeLanguageName(n.code) ?? n.code }) });
       } else {
         if (n.kind === 'cannotTranslate' && n.source) setPageSource(n.source); // this pair only: the chip stays so the reader can pick another
         say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
@@ -319,10 +313,11 @@ export function useBrowserScreen(p: BrowserParams) {
       if (opt?.installed || !pageSource) return switchTo();
       // Not on the phone. ML Kit downloads it and switches; on Apple's path this tap is the only way to its sheet.
       setGetting(code);
-      say({ text: t('browser.lang.getting', { language: native(code) }) }, true, 'keep');
+      const mlkit = usesMlKit(appLanguage) && mlkitAvailable();
+      if (!mlkit) say({ text: t('browser.lang.getting', { language: native(code) }) }, true, 'keep');
       let ok = false;
       try {
-        if (usesMlKit(appLanguage) && mlkitAvailable()) {
+        if (mlkit) {
           const pair = [mlkitCodeOf(pageSource), mlkitCodeOf(code)];
           ok = pair.every(Boolean) && (await getModels(pair as string[]));
         } else ok = await preparePageLanguage(pageSource, code);
@@ -336,7 +331,7 @@ export function useBrowserScreen(p: BrowserParams) {
           setStatusVisible(false);
           switchTo();
         }
-      } else say({ text: t('browser.lang.getFailed', { language: native(code) }) });
+      } else if (!mlkit) say({ text: t('browser.state.cannotTranslate') });
     },
     [getting, options, pageSource, say, t, native, target, status, remountPage, appLanguage],
   );

@@ -3686,7 +3686,6 @@
       "original": "الأصل",
       "notOnPhone": "غير متوفرة على هذا الهاتف بعد",
       "getting": "جارٍ تنزيل {{language}} لهذا الهاتف",
-      "getFailed": "لم يكتمل تنزيل {{language}}. حاول مرة أخرى.",
       "chipLabel": "لغة الصفحة: {{language}}. تغيير اللغة"
     },
     "languages": {

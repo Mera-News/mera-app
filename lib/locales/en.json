@@ -3404,7 +3404,6 @@
       "original": "Original",
       "notOnPhone": "Not on this phone yet",
       "getting": "Getting {{language}} for this phone",
-      "getFailed": "{{language}} didn't download. Try again.",
       "chipLabel": "Page language: {{language}}. Change language"
     },
     "languages": {

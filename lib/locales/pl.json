@@ -3555,7 +3555,6 @@
       "original": "Oryginał",
       "notOnPhone": "Nie ma jeszcze na tym telefonie",
       "getting": "Pobieranie {{language}} na ten telefon",
-      "getFailed": "Nie udało się pobrać {{language}}. Spróbuj ponownie.",
       "chipLabel": "Język strony: {{language}}. Zmień język"
     },
     "languages": {

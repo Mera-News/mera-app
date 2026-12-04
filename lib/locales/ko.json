@@ -3377,7 +3377,6 @@
       "original": "원문",
       "notOnPhone": "아직 이 휴대폰에 없음",
       "getting": "이 휴대폰에 {{language}} 받는 중",
-      "getFailed": "{{language}}을(를) 받지 못했어요. 다시 시도해 주세요.",
       "chipLabel": "페이지 언어: {{language}}. 언어 변경"
     },
     "languages": {

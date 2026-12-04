@@ -3405,7 +3405,6 @@
       "original": "मूल",
       "notOnPhone": "अभी इस फ़ोन पर नहीं",
       "getting": "इस फ़ोन के लिए {{language}} डाउनलोड हो रहा है",
-      "getFailed": "{{language}} डाउनलोड नहीं हो सका। फिर से कोशिश करें।",
       "chipLabel": "पेज की भाषा: {{language}}। भाषा बदलें"
     },
     "languages": {

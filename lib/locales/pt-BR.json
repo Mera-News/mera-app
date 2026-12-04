@@ -3411,7 +3411,6 @@
       "original": "Original",
       "notOnPhone": "Ainda não está neste celular",
       "getting": "Baixando {{language}} para este celular",
-      "getFailed": "Não foi possível baixar {{language}}. Tente novamente.",
       "chipLabel": "Idioma da página: {{language}}. Mudar idioma"
     },
     "languages": {
