@@ -3692,6 +3692,9 @@
       "downloadAll": "تنزيل كل اللغات · {{size}}",
       "delete": "حذف {{language}}",
       "getA11y": "تنزيل {{language}}"
+    },
+    "bar": {
+      "translating": "جارٍ الترجمة"
     }
   },
   "languageDownloads": {

@@ -3417,6 +3417,9 @@
       "downloadAll": "Scarica tutte le lingue · {{size}}",
       "delete": "Elimina {{language}}",
       "getA11y": "Scarica {{language}}"
+    },
+    "bar": {
+      "translating": "Traduzione in corso"
     }
   },
   "languageDownloads": {

@@ -3565,6 +3565,9 @@
       "downloadAll": "Завантажити всі мови · {{size}}",
       "delete": "Видалити {{language}}",
       "getA11y": "Отримати {{language}}"
+    },
+    "bar": {
+      "translating": "Перекладаємо"
     }
   },
   "languageDownloads": {

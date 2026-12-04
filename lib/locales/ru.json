@@ -3561,6 +3561,9 @@
       "downloadAll": "Загрузить все языки · {{size}}",
       "delete": "Удалить {{language}}",
       "getA11y": "Загрузить {{language}}"
+    },
+    "bar": {
+      "translating": "Перевожу"
     }
   },
   "languageDownloads": {

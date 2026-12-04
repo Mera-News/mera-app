@@ -3409,6 +3409,9 @@
       "downloadAll": "Alle talen downloaden · {{size}}",
       "delete": "{{language}} verwijderen",
       "getA11y": "{{language}} ophalen"
+    },
+    "bar": {
+      "translating": "Bezig met vertalen"
     }
   },
   "languageDownloads": {

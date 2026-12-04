@@ -3417,6 +3417,9 @@
       "downloadAll": "Baixar todos os idiomas · {{size}}",
       "delete": "Excluir {{language}}",
       "getA11y": "Baixar {{language}}"
+    },
+    "bar": {
+      "translating": "Traduzindo"
     }
   },
   "languageDownloads": {

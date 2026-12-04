@@ -22,7 +22,7 @@ import { router } from 'expo-router';
 import { capabilities, siteKeyOf, wipeSite, type BrowserViewHandle, type Container } from 'mera-news-browser';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AppState, BackHandler, Linking, Share } from 'react-native';
+import { AccessibilityInfo, AppState, BackHandler, Linking, Share } from 'react-native';
 
 export interface BrowserParams {
   url: string;
@@ -94,7 +94,9 @@ export function useBrowserScreen(p: BrowserParams) {
   const wipeOnClose = useRef(false);
   const away = useRef(false);
   const awaySubscribe = useRef(false);
-  const statusKind = useRef<'translating' | 'keep' | null>(null);
+  const statusKind = useRef<'keep' | null>(null);
+  // The bar's word changes silently: say it once per run, on both platforms (a live region is Android only).
+  const announced = useRef(false);
   // The current page, written synchronously by onNavigation: two events in one tick must each see the last.
   const navRef = useRef(nav);
   const latest = useRef({ setup, panel: null as Panel });
@@ -102,7 +104,7 @@ export function useBrowserScreen(p: BrowserParams) {
     latest.current = { setup, panel };
   }, [setup, panel]);
 
-  const say = useCallback((s: Status, sticky = false, kind: 'translating' | 'keep' | null = null) => {
+  const say = useCallback((s: Status, sticky = false, kind: 'keep' | null = null) => {
     if (timer.current) clearTimeout(timer.current);
     statusKind.current = kind;
     setStatus(s);
@@ -113,11 +115,6 @@ export function useBrowserScreen(p: BrowserParams) {
           statusKind.current = null;
           setStatusVisible(false);
         }, STATUS_MS);
-  }, []);
-  const hideTranslating = useCallback(() => {
-    if (statusKind.current !== 'translating') return;
-    statusKind.current = null;
-    setStatusVisible(false);
   }, []);
 
   const language = useCallback((code: string) => getLocalizedLanguageName(code, appLanguage) ?? code, [appLanguage]);
@@ -429,6 +426,8 @@ export function useBrowserScreen(p: BrowserParams) {
     secure: nav.url.startsWith('https:'),
     status,
     statusVisible,
+    /** The language the page is being translated into, by name, while a batch runs. */
+    translating: tstate?.state === 'translating' && chip ? language(tstate.target) : null,
     panel,
     menuLevel,
     setMenuLevel,
@@ -449,14 +448,12 @@ export function useBrowserScreen(p: BrowserParams) {
     onTranslationState: (e: { state: string; source?: string; target?: string }) => {
       if (e.source) setPageSource(e.source);
       setTstate({ state: e.state, target: e.target ?? target });
-      // A later batch never replaces a sticky line (resume) or a newer one.
       if (e.state === 'translating') {
-        if (statusKind.current !== 'keep') say({ text: t('browser.state.translating', { language: language(e.target ?? target) }) }, true, 'translating');
-      } else if (e.state === 'done') {
-        hideTranslating();
-      } else if (e.state === 'error') {
-        if (statusKind.current !== 'keep') say({ text: t('browser.state.cannotTranslate') });
-      } else hideTranslating();
+        if (!announced.current) AccessibilityInfo.announceForAccessibility(t('browser.state.translating', { language: language(e.target ?? target) }));
+        announced.current = true;
+      } else announced.current = false;
+      // Translating is said in the top bar itself; only a failure takes the status line, never over a sticky one.
+      if (e.state === 'error' && statusKind.current !== 'keep') say({ text: t('browser.state.cannotTranslate') });
     },
     onConsent: (e: { action: string; result: string }) => {
       if (e.result === 'done') say({ text: t(e.action === 'optIn' ? 'browser.state.cookiesAccepted' : 'browser.state.cookiesRejected') });

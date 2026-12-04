@@ -3410,6 +3410,9 @@
       "downloadAll": "Download all languages · {{size}}",
       "delete": "Delete {{language}}",
       "getA11y": "Get {{language}}"
+    },
+    "bar": {
+      "translating": "Translating"
     }
   },
   "languageDownloads": {

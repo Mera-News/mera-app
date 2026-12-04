@@ -1,8 +1,9 @@
-// The top bar's language chip: the page's language, or the one it is shown in. It glows while a
-// translation is shown, pulses gently while one is made, and spins while a language is fetched.
+// The top bar's language chip: the page's language, or the one it is shown in. It glows crimson while
+// a translation is shown, pulses blue with the bar's sweep while one is made (Lite too, owner; only
+// Reduce Motion stills it), and spins while a language is fetched.
 
 import { Text } from '@/components/ui/text';
-import { useMotionAllowed } from '@/lib/motion-gate';
+import { systemReduceMotion, useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useEffect, useRef } from 'react';
@@ -24,7 +25,9 @@ const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, e
   const moves = useMotionAllowed();
   const glow = useRef(new Animated.Value(mode === 'original' ? 0 : 0.35)).current;
   const lit = mode === 'translated' || mode === 'translating';
-  const pulses = mode === 'translating' && moves;
+  const translating = mode === 'translating';
+  const pulses = translating && !systemReduceMotion();
+  const hue = translating ? colors.info : colors.accentMark;
 
   useEffect(() => {
     if (!pulses) {
@@ -60,11 +63,11 @@ const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, e
           paddingVertical: 4,
           borderRadius: 16,
           borderWidth: 1,
-          borderColor: lit ? colors.accentMark : colors.line,
+          borderColor: lit ? hue : colors.line,
           overflow: 'hidden',
         }}
       >
-        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: colors.accentMark, opacity: Animated.multiply(glow, 0.3) }} />
+        <Animated.View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: hue, opacity: Animated.multiply(glow, 0.3) }} />
         {mode === 'getting' ? (
           // On Lite nothing loops: a still glyph, and the status line carries the state.
           moves ? <ActivityIndicator size="small" color={colors.ink2} style={{ transform: [{ scale: 0.7 }] }} /> : <MaterialIcons name="file-download" size={12} color={colors.ink2} />

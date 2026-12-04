@@ -3411,6 +3411,9 @@
       "downloadAll": "सभी भाषाएं डाउनलोड करें · {{size}}",
       "delete": "{{language}} हटाएं",
       "getA11y": "{{language}} डाउनलोड करें"
+    },
+    "bar": {
+      "translating": "अनुवाद हो रहा है"
     }
   },
   "languageDownloads": {

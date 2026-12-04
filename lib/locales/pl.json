@@ -3561,6 +3561,9 @@
       "downloadAll": "Pobierz wszystkie języki · {{size}}",
       "delete": "Usuń {{language}}",
       "getA11y": "Pobierz {{language}}"
+    },
+    "bar": {
+      "translating": "Trwa tłumaczenie"
     }
   },
   "languageDownloads": {

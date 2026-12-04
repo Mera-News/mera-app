@@ -3422,6 +3422,9 @@
       "downloadAll": "Télécharger toutes les langues · {{size}}",
       "delete": "Supprimer {{language}}",
       "getA11y": "Obtenir {{language}}"
+    },
+    "bar": {
+      "translating": "Traduction en cours"
     }
   },
   "languageDownloads": {

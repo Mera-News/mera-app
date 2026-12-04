@@ -2,6 +2,7 @@ import BrowserLanguagePanel from '@/components/custom/browser/BrowserLanguagePan
 import BrowserMenu from '@/components/custom/browser/BrowserMenu';
 import { BrowserPanel } from '@/components/custom/browser/BrowserPanel';
 import LanguageChip from '@/components/custom/browser/LanguageChip';
+import TranslatingSweep from '@/components/custom/browser/TranslatingSweep';
 import { useBrowserScreen, type BrowserParams } from '@/components/custom/browser/useBrowserScreen';
 import ToastDeck from '@/components/custom/toast/ToastDeck';
 import { Appear } from '@/components/ui/appear';
@@ -36,7 +37,7 @@ const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof M
   );
 };
 
-/** Top bar, one status line while there is something to say, then the page. */
+/** Top bar (which says when the page is translating), one status line while there is something else to say, then the page. */
 const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const { t } = useTranslation();
   const colors = useColors();
@@ -53,12 +54,26 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   return (
     <View style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }} onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
+        {/* While a page translates the bar itself says so (owner): the sweep behind, the word in place of the host. */}
+        {b.translating ? <TranslatingSweep /> : null}
         <IconButton testID="browser-close" label={t('browser.close')} icon="close" onPress={b.close} />
-        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }} accessible accessibilityLabel={b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}>
-          {b.secure ? <MaterialIcons name="lock" size={14} color={colors.ink3} /> : null}
-          <Text testID="browser-host" numberOfLines={1} style={{ flexShrink: 1, color: colors.ink2, fontSize: 15, lineHeight: 22 }}>
-            {b.host}
-          </Text>
+        <View
+          style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}
+          accessible
+          accessibilityLabel={b.translating ? t('browser.state.translating', { language: b.translating }) : b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}
+        >
+          {b.translating ? (
+            <Text testID="browser-translating" numberOfLines={1} style={{ flexShrink: 1, color: colors.ink, fontSize: 15, lineHeight: 22 }}>
+              {t('browser.bar.translating')}
+            </Text>
+          ) : (
+            <>
+              {b.secure ? <MaterialIcons name="lock" size={14} color={colors.ink3} /> : null}
+              <Text testID="browser-host" numberOfLines={1} style={{ flexShrink: 1, color: colors.ink2, fontSize: 15, lineHeight: 22 }}>
+                {b.host}
+              </Text>
+            </>
+          )}
         </View>
         {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
         <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={() => b.view.current?.goBack()} disabled={!b.nav.canGoBack} />

@@ -3383,6 +3383,9 @@
       "downloadAll": "Unduh semua bahasa · {{size}}",
       "delete": "Hapus {{language}}",
       "getA11y": "Unduh {{language}}"
+    },
+    "bar": {
+      "translating": "Menerjemahkan"
     }
   },
   "languageDownloads": {

@@ -3409,6 +3409,9 @@
       "downloadAll": "Alle Sprachen herunterladen · {{size}}",
       "delete": "{{language}} löschen",
       "getA11y": "{{language}} holen"
+    },
+    "bar": {
+      "translating": "Wird übersetzt"
     }
   },
   "languageDownloads": {

@@ -371,3 +371,65 @@ describe('the ••• panel', () => {
     await waitFor(() => expect(wipeSite()).toHaveBeenCalledWith('pub.com'));
   });
 });
+
+// Owner: while a page translates the top bar says so itself, the chip stays, and a blue sweep runs
+// across the bar, on Lite phones too. Only Reduce Motion stills it.
+describe('the top bar while translating', () => {
+  const { useDisplayPrefsStore } = require('@/lib/stores/display-prefs-store');
+  const { currentColors } = require('@/lib/theme/tokens');
+  const g = globalThis as { _REANIMATED_IS_REDUCED_MOTION?: boolean };
+  const layOut = () => fireEvent(screen.getByTestId('browser-translating-sweep'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height: 44 } } });
+  const chipFrame = () => screen.getByTestId('browser-lang-chip').children[0] as any;
+
+  afterEach(() => {
+    useDisplayPrefsStore.setState({ liteMode: false });
+    delete g._REANIMATED_IS_REDUCED_MOTION;
+  });
+
+  it('says Translating in place of the host, keeps the chip, and uses no status line', async () => {
+    const announce = jest.spyOn(require('react-native').AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    await mount();
+    await state({ state: 'translating', source: 'fr', target: 'de' });
+    expect(screen.getByTestId('browser-translating').props.children).toBe('Translating');
+    expect(screen.queryByTestId('browser-host')).toBeNull();
+    expect(screen.getByLabelText('Translating to German')).toBeTruthy();
+    await state({ state: 'translating', source: 'fr', target: 'de' }); // a second batch says nothing more
+    expect(announce.mock.calls.map((c) => c[0])).toEqual(['Translating to German']);
+    expect(screen.getByTestId('browser-lang-chip')).toBeTruthy();
+    expect(screen.getByTestId('browser-translating-sweep')).toBeTruthy();
+    expect(screen.queryByTestId('browser-status')).toBeNull();
+
+    await state({ state: 'done', source: 'fr', target: 'de' });
+    expect(screen.queryByTestId('browser-translating')).toBeNull();
+    expect(screen.queryByTestId('browser-translating-sweep')).toBeNull();
+    expect(screen.getByTestId('browser-host').props.children).toBe('pub.com');
+    announce.mockRestore();
+  });
+
+  it('runs the sweep on a Lite phone', async () => {
+    useDisplayPrefsStore.setState({ liteMode: true });
+    await mount();
+    await state({ state: 'translating', source: 'fr', target: 'de' });
+    await act(async () => layOut());
+    expect(screen.getByTestId('browser-translating-band')).toBeTruthy();
+  });
+
+  it('holds the bar still under Reduce Motion, and the word still says it', async () => {
+    g._REANIMATED_IS_REDUCED_MOTION = true;
+    await mount();
+    await state({ state: 'translating', source: 'fr', target: 'de' });
+    await act(async () => layOut());
+    expect(screen.queryByTestId('browser-translating-band')).toBeNull();
+    expect(screen.getByTestId('browser-translating')).toBeTruthy();
+  });
+
+  it('draws the chip blue while translating and crimson once translated', async () => {
+    await mount();
+    await state({ state: 'translating', source: 'fr', target: 'de' });
+    expect(StyleSheetFlat(chipFrame().props.style).borderColor).toBe(currentColors().info);
+    await state({ state: 'done', source: 'fr', target: 'de' });
+    expect(StyleSheetFlat(chipFrame().props.style).borderColor).toBe(currentColors().accentMark);
+  });
+});
+
+const StyleSheetFlat = (s: unknown) => require('react-native').StyleSheet.flatten(s);

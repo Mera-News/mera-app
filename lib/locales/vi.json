@@ -3385,6 +3385,9 @@
       "downloadAll": "Tải tất cả ngôn ngữ · {{size}}",
       "delete": "Xóa {{language}}",
       "getA11y": "Tải {{language}} về"
+    },
+    "bar": {
+      "translating": "Đang dịch"
     }
   },
   "languageDownloads": {

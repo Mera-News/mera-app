@@ -3383,6 +3383,9 @@
       "downloadAll": "下载全部语言 · {{size}}",
       "delete": "删除{{language}}",
       "getA11y": "获取{{language}}"
+    },
+    "bar": {
+      "translating": "正在翻译"
     }
   },
   "languageDownloads": {

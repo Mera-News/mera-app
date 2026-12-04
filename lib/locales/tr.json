@@ -3411,6 +3411,9 @@
       "downloadAll": "Tüm dilleri indir · {{size}}",
       "delete": "{{language}} dilini sil",
       "getA11y": "{{language}} dilini indir"
+    },
+    "bar": {
+      "translating": "Çevriliyor"
     }
   },
   "languageDownloads": {
