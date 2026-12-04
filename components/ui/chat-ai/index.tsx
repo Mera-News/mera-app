@@ -23,7 +23,6 @@ import React, {
   useState,
 } from 'react';
 import {
-  Animated,
   FlatList,
   Keyboard,
   type FlatListProps,
@@ -42,7 +41,6 @@ import Markdown from 'react-native-markdown-display';
 import { useTranslation } from 'react-i18next';
 import { MAX_FONT_SCALE, maxFontSizeMultiplierFor } from '@/lib/algorithms/policy';
 import { useTextScale } from '@/lib/typography/TextScaleContext';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { themedStyles, tint, useColors, useThemeMode } from '@/lib/theme/tokens';
 
 // Bubbles are flat: the user's sits on a surface fill, the assistant's is bare text.
@@ -356,19 +354,6 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
   const stopMode = busy && onStop !== undefined;
   const isSendDisabled = !stopMode && (disabled || text.trim().length === 0);
 
-  // Send and Stop crossfade on one disc; instant in Lite / Reduce Motion. RN's
-  // own Animated, not Reanimated: this kit file imports none (see
-  // MessageContent's note), and the opacity runs on the native driver.
-  const motion = useMotionAllowed();
-  const stopMix = useRef(new Animated.Value(stopMode ? 1 : 0)).current;
-  useEffect(() => {
-    if (!motion) {
-      stopMix.setValue(stopMode ? 1 : 0);
-      return;
-    }
-    Animated.timing(stopMix, { toValue: stopMode ? 1 : 0, duration: 140, useNativeDriver: true }).start();
-  }, [stopMode, motion, stopMix]);
-  const sendOpacity = stopMix.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
   const [sendPressed, setSendPressed] = useState(false);
 
   // The hide-keyboard button exists only while the keyboard is up, so the field
@@ -500,17 +485,8 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
               isSendDisabled && styles.sendDiscDisabled,
             ]}
           >
-            <Animated.View style={{ opacity: sendOpacity }}>
-              <MaterialIcons
-                name="arrow-upward"
-                size={20}
-                color={isSendDisabled ? colors.ink3 : colors.onAccent}
-                accessible={false}
-                accessibilityElementsHidden
-                importantForAccessibility="no-hide-descendants"
-              />
-            </Animated.View>
-            <Animated.View style={[StyleSheet.absoluteFill, styles.stopIcon, { opacity: stopMix }]}>
+            {stopMode ? (
+            <View style={[StyleSheet.absoluteFill, styles.stopIcon]}>
               <MaterialIcons
                 name="stop"
                 size={22}
@@ -519,7 +495,19 @@ const PromptInput = forwardRef<PromptInputHandle, PromptInputProps>(function Pro
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
               />
-            </Animated.View>
+            </View>
+            ) : (
+            <>
+              <MaterialIcons
+                name="arrow-upward"
+                size={20}
+                color={isSendDisabled ? colors.ink3 : colors.onAccent}
+                accessible={false}
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+              />
+            </>
+            )}
           </View>
         </View>
       </View>

@@ -179,7 +179,7 @@ const ModalBackdrop = React.forwardRef<
               stiffness: 250,
               opacity: {
                 type: 'timing',
-                duration: 250,
+                duration: MOTION.smallModal.in,
               },
             }
           : INSTANT

@@ -3,7 +3,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
     Platform,
     Pressable,
-    I18nManager,
     StyleSheet,
     Text,
     View,
@@ -15,6 +14,8 @@ import {
 } from 'react-native';
 import Animated, {
     Easing,
+    FadeIn,
+    FadeOut,
     LinearTransition,
     ReduceMotion,
     useAnimatedStyle,
@@ -25,7 +26,6 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { hapticSelection } from '@/lib/haptics';
-import { EASE, MOTION } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 import { MAX_FONT_SCALE } from '@/lib/algorithms/policy';
 
@@ -59,7 +59,7 @@ export interface SegmentedControlProps<T extends string> {
      * (`namesFirst`) or icons and names when they all fit `availableWidth`,
      * else icons with only the selected name (fit.ts); it never scrolls. Its selected fill is drawn INSIDE the
      * selected option, so it has exactly that option's bounds, and crossfades
-     * on a change (240 ms) instead of sliding. The host gives the haptic.
+     * on a change (150 ms) instead of sliding. The host gives the haptic.
      */
     size?: 'default' | 'header';
     /** Default size only: the track takes the full width and its options split it evenly. */
@@ -82,6 +82,7 @@ export interface SegmentedControlProps<T extends string> {
 const OPTION_HEIGHT = 36;
 const PAD = 3;
 const BORDER = 1;
+const PILL_LAYOUT = LinearTransition.duration(150);
 
 /**
  * Two or three choices on one track; the chosen side is filled orange and the
@@ -105,33 +106,8 @@ function DefaultTrack<T extends string>({
     stretch = false,
 }: SegmentedControlProps<T>) {
     const colors = useColors();
-    const reduceMotion = useReducedMotion();
     const [frames, setFrames] = useState<Record<string, { x: number; width: number }>>({});
-    const x = useSharedValue(0);
-    const width = useSharedValue(0);
-    const opacity = useSharedValue(0);
     const picked = frames[value];
-
-    useEffect(() => {
-        if (!picked) return;
-        const first = opacity.value === 0;
-        if (first || reduceMotion) {
-            // First paint lands in place; Reduce Motion fades the fill across.
-            x.value = picked.x;
-            width.value = picked.width;
-            opacity.value = first ? 1 : 0;
-            if (!first) opacity.value = withTiming(1, { duration: MOTION.pill.duration });
-            return;
-        }
-        x.value = withTiming(picked.x, { duration: MOTION.pill.duration, easing: EASE.across });
-        width.value = withTiming(picked.width, { duration: MOTION.pill.duration, easing: EASE.across });
-    }, [picked, reduceMotion, x, width, opacity]);
-
-    const fill = useAnimatedStyle(() => ({
-        width: width.value,
-        opacity: opacity.value,
-        transform: [{ translateX: x.value }],
-    }));
 
     return (
         <View
@@ -145,7 +121,14 @@ function DefaultTrack<T extends string>({
                 style,
             ]}
         >
-            <Animated.View pointerEvents="none" style={[styles.fill, { backgroundColor: colors.accent }, fill]} />
+            {picked ? (
+                // The built-in layout transition slides the pill to the new option's x and width.
+                <Animated.View
+                    layout={PILL_LAYOUT}
+                    pointerEvents="none"
+                    style={[styles.fill, { backgroundColor: colors.accent, left: picked.x - BORDER, width: picked.width }]}
+                />
+            ) : null}
             {options.map((o) => {
                 const on = o.value === value;
                 const ink = on ? colors.onAccent : colors.muted;
@@ -220,28 +203,9 @@ const PAGE_MOTION = { duration: 300, easing: Easing.out(Easing.cubic), reduceMot
 const optionReflow = LinearTransition.duration(PAGE_MOTION.duration)
     .easing(PAGE_MOTION.easing)
     .reduceMotion(ReduceMotion.Never);
-/** A label leaving scales to 0 into its own leading edge (next to its icon)
- *  as it fades; one arriving grows from there. */
-function labelIn() {
-    'worklet';
-    return {
-        initialValues: { opacity: 0, transform: [{ scale: 0 }] },
-        animations: {
-            opacity: withTiming(1, PAGE_MOTION),
-            transform: [{ scale: withTiming(1, PAGE_MOTION) }],
-        },
-    };
-}
-function labelOut() {
-    'worklet';
-    return {
-        initialValues: { opacity: 1, transform: [{ scale: 1 }] },
-        animations: {
-            opacity: withTiming(0, PAGE_MOTION),
-            transform: [{ scale: withTiming(0, PAGE_MOTION) }],
-        },
-    };
-}
+// Header labels: the built-in fade, kept in Lite (the page change is the owner's Lite exception).
+const labelIn = FadeIn.duration(150).reduceMotion(ReduceMotion.Never);
+const labelOut = FadeOut.duration(150).reduceMotion(ReduceMotion.Never);
 
 function HeaderTrack<T extends string>({
     options,
@@ -435,7 +399,7 @@ function HeaderOption<T extends string>({
             exiting={reduceMotion ? undefined : labelOut}
             numberOfLines={1}
             maxFontSizeMultiplier={MAX_FONT_SCALE.chrome}
-            style={[styles.headerLabel, styles.headerLabelShrink, styles.labelOrigin, { color: ink, fontWeight: on ? '700' : '500' }]}
+            style={[styles.headerLabel, styles.headerLabelShrink, { color: ink, fontWeight: on ? '700' : '500' }]}
         >
             {option.label}
         </Animated.Text>
@@ -500,8 +464,6 @@ const styles = StyleSheet.create({
         position: 'absolute',
         top: PAD,
         height: OPTION_HEIGHT,
-        // An absolute child starts inside the border; onLayout's x includes it.
-        left: -BORDER,
         borderRadius: OPTION_HEIGHT / 2,
     },
     // Long labels (a long locale, a large text size) ellipsize inside the gutter.
@@ -541,8 +503,6 @@ const styles = StyleSheet.create({
     // >= 1.35x the size, so Devanagari and Thai marks are never clipped.
     headerLabel: { fontSize: 15.5, lineHeight: 21 },
     headerLabelShrink: { flexShrink: 1 },
-    // The leading edge, where the label meets its icon.
-    labelOrigin: { transformOrigin: I18nManager.isRTL ? 'right center' : 'left center' },
     // Off screen and unclipped: labels measure at their natural width.
     measurer: { position: 'absolute', top: 0, left: 0, width: 4000, flexDirection: 'row', alignItems: 'flex-start', opacity: 0 },
     dot: {

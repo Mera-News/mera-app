@@ -44,18 +44,10 @@ export async function hydrateTheme(): Promise<void> {
     }
 }
 
-/** Set by ThemeCrossfade: snapshots the screen so the switch crossfades. */
-let crossfade: ((apply: () => void) => Promise<void>) | null = null;
-export function registerThemeCrossfade(run: typeof crossfade): void {
-    crossfade = run;
-}
-
-/** Light or Dark, kept on this device. Crossfades 300 ms when it can. */
+/** Light or Dark, kept on this device. The switch is instant. */
 export async function setThemeMode(mode: ThemeMode): Promise<void> {
     if (useThemeStore.getState().mode === mode) return;
-    const apply = () => useThemeStore.setState({ mode });
-    if (crossfade && THEME_SWITCH_LIVE) await crossfade(apply);
-    else apply();
+    useThemeStore.setState({ mode });
     AsyncStorage.setItem(THEME_STORAGE_KEY, mode).catch(() => undefined);
 }
 

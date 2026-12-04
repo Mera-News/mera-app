@@ -29,12 +29,10 @@ import FactsComboToast from '@/components/custom/toast/FactsComboToast';
 import ToastDeck from '@/components/custom/toast/ToastDeck';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import { DialogHost } from '@/components/ui/confirm-dialog';
-import { ThemeCrossfade } from '@/components/ui/theme-crossfade';
 import { COLORS, useThemeMode } from '@/lib/theme/tokens';
 import { hydrateTheme } from '@/lib/theme/theme-store';
 import LaunchLogoHandoff from '@/components/custom/auth/LaunchLogoHandoff';
 import { TextScaleProvider } from '@/lib/typography/TextScaleProvider';
-import { useMotionAllowed } from '@/lib/motion-gate';
 import { ReduceMotion, ReducedMotionConfig } from 'react-native-reanimated';
 import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 import '@/global.css';
@@ -100,7 +98,7 @@ import { useAppRoot } from '@/lib/hooks/use-app-root';
 // registration, no scheduler, no OTA. That is what makes the update screen
 // truly quiescent (nothing in the background).
 function AppRoot() {
-  const { motion, themeMode, navigationTheme } = useAppRoot();
+  const { themeMode, navigationTheme } = useAppRoot();
 
   return (
     <ErrorBoundary
@@ -116,9 +114,9 @@ function AppRoot() {
               screenOptions={{
                 headerShown: false,
                 contentStyle: { backgroundColor: COLORS[themeMode].base },
-                animation: motion ? 'slide_from_right' : 'fade',
-                // iOS's native fade (the Lite and Reduce Motion push) is 500 ms untimed; quiet fades are 150 to 250. iOS only; the slide ignores it.
-                animationDuration: 200,
+                animation: 'default',
+                // iOS's native fade is 500 ms untimed (owner: snappy). iOS only; the push ignores it.
+                animationDuration: 150,
               }}
             >
               <Stack.Screen
@@ -132,7 +130,7 @@ function AppRoot() {
                 name="login"
                 options={{
                   headerShown: false,
-                  animation: motion ? 'slide_from_left' : 'fade'
+                  animation: 'slide_from_left'
                 }}
               />
               <Stack.Screen
@@ -234,8 +232,6 @@ export default Sentry.wrap(function RootLayout() {
               <ToastDeck />
               {/* The app's dialogs from plain code (lib/dialog.ts); no native alerts. */}
               <DialogHost />
-              {/* The 300 ms crossfade when the theme changes. Renders nothing at rest. */}
-              <ThemeCrossfade />
             </NativeUpdateGate>
             </TextScaleProvider>
           </GluestackUIProvider>

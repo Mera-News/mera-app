@@ -3,7 +3,6 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { FadeIn, LinearTransition, useReducedMotion } from 'react-native-reanimated';
 
-import { MOTION } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 
 export type StepStatus = 'done' | 'open' | 'hidden';
@@ -31,7 +30,7 @@ export interface StepsAccordionProps {
     testID?: string;
 }
 
-const LAYOUT = LinearTransition.duration(220);
+const LAYOUT = LinearTransition.duration(150);
 const HIDDEN = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;
 
 /**
@@ -57,7 +56,7 @@ export function StepsAccordion({ steps, doneLabel, style, testID }: StepsAccordi
                     <Animated.View
                         key={step.id}
                         layout={reduceMotion ? undefined : LAYOUT}
-                        entering={reduceMotion ? undefined : FadeIn.duration(MOTION.status.open)}
+                        entering={reduceMotion ? undefined : FadeIn.duration(120)}
                         testID={testID ? `${testID}-${step.id}` : undefined}
                         style={[styles.step, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line }]}
                     >

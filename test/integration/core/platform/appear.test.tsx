@@ -1,63 +1,43 @@
-// <Appear>: an object fades in when it mounts, fades out before it unmounts when `show` is given,
-// rises only where movement is allowed, and keeps its children queryable the whole time.
-import { act, render } from '@testing-library/react-native';
+// <Appear>: Reanimated's built-in FadeIn on mount, FadeOut before unmount when `show` is given.
+// The reanimated mock runs no animation, so what is asserted is mounting and which presets are wired.
+import { render } from '@testing-library/react-native';
 import React from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { Text } from 'react-native';
 import { Appear, APPEAR } from '@/components/ui/appear';
-import { useDisplayPrefsStore } from '@/lib/stores/display-prefs-store';
 
-const styleOf = (node: { props: { style?: unknown } }) => StyleSheet.flatten(node.props.style as never) as { opacity?: number; transform?: { translateY: number }[] };
+const box = (view: { getByTestId: (id: string) => { props: Record<string, unknown> } }) => view.getByTestId('box').props;
 
-beforeEach(() => {
-  jest.useFakeTimers();
-  useDisplayPrefsStore.setState({ liteMode: false });
+it('has the snappy fade timings', () => {
+  expect(APPEAR).toEqual({ in: 120, out: 90 });
 });
-afterEach(() => jest.useRealTimers());
 
-// jest's native animation mock never moves the value, so only the starting style is read here.
-it('mounts transparent and lower', async () => {
+it('mounts with an entering fade and no exit when `show` is omitted', async () => {
   const view = await render(<Appear testID="box"><Text>hello</Text></Appear>);
   expect(view.getByText('hello')).toBeTruthy();
-  expect(styleOf(view.getByTestId('box')).opacity).toBe(0);
-  expect(styleOf(view.getByTestId('box')).transform?.[0].translateY).toBe(APPEAR.rise);
-
+  expect(box(view).entering).toBeTruthy();
+  expect(box(view).exiting).toBeUndefined();
 });
 
-it('in Lite mode it fades and never moves', async () => {
-  useDisplayPrefsStore.setState({ liteMode: true });
-  const view = await render(<Appear testID="box"><Text>hello</Text></Appear>);
-  expect(styleOf(view.getByTestId('box')).opacity).toBe(0);
-  expect(styleOf(view.getByTestId('box')).transform).toBeUndefined();
-});
-
-it('with `show`, it stays mounted for the fade out, takes no touches, then unmounts', async () => {
+it('with `show`, it has an entering and an exiting preset, and unmounts when hidden', async () => {
   const view = await render(<Appear show testID="box"><Text>hello</Text></Appear>);
-  await act(() => jest.advanceTimersByTime(APPEAR.in + 50));
+  expect(box(view).entering).toBeTruthy();
+  expect(box(view).exiting).toBeTruthy();
 
   await view.rerender(<Appear show={false} testID="box"><Text>hello</Text></Appear>);
-  expect(view.getByText('hello')).toBeTruthy();
-  expect(view.getByTestId('box').props.pointerEvents).toBe('none');
-
-  await act(() => jest.advanceTimersByTime(APPEAR.out + 50));
   expect(view.queryByText('hello')).toBeNull();
 });
 
-it('`show` false at mount renders nothing, and coming back mid-exit keeps it', async () => {
-  const view = await render(<Appear show={false} testID="box"><Text>hello</Text></Appear>);
+it('`show` false at mount renders nothing, and a later show fades in', async () => {
+  const view = await render(<Appear show={false} animateOnMount={false} testID="box"><Text>hello</Text></Appear>);
   expect(view.queryByText('hello')).toBeNull();
 
-  await view.rerender(<Appear show testID="box"><Text>hello</Text></Appear>);
-  await act(() => jest.advanceTimersByTime(APPEAR.in + 50));
-  await view.rerender(<Appear show={false} testID="box"><Text>hello</Text></Appear>);
-  await act(() => jest.advanceTimersByTime(APPEAR.out / 2));
-  await view.rerender(<Appear show testID="box"><Text>hello</Text></Appear>);
-  await act(() => jest.advanceTimersByTime(APPEAR.in + APPEAR.out));
-  await view.rerender(<Appear show testID="box"><Text>hello</Text></Appear>);
+  await view.rerender(<Appear show animateOnMount={false} testID="box"><Text>hello</Text></Appear>);
   expect(view.getByText('hello')).toBeTruthy();
-  expect(view.getByTestId('box').props.pointerEvents).not.toBe('none');
+  expect(box(view).entering).toBeTruthy();
 });
 
-it('`animateOnMount` false draws the first mount at rest', async () => {
-  const view = await render(<Appear animateOnMount={false} testID="box"><Text>hello</Text></Appear>);
-  expect(styleOf(view.getByTestId('box')).opacity).toBe(1);
+it('`animateOnMount` false skips the first enter', async () => {
+  const view = await render(<Appear show animateOnMount={false} testID="box"><Text>hello</Text></Appear>);
+  expect(box(view).entering).toBeUndefined();
+  expect(box(view).exiting).toBeTruthy();
 });
