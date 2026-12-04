@@ -123,7 +123,9 @@ describe('full motion', () => {
         await layoutFront();
         expect(mockWrites.filter((w) => typeof w === 'number')).toEqual([]);
         expect(mockAnims.filter((a) => a.kind === 'timing')).toEqual([]);
-        expect(screen.getByTestId('toast-slot-0').props.entering).toBeDefined();
+        expect(screen.getByTestId('toast-slot-enter').props.entering).toBeDefined();
+        // the slot's animated opacity must not share a view with the layout animation
+        expect(screen.getByTestId('toast-slot-0').props.entering).toBeUndefined();
     });
 
     it('leaves fading over 90 ms, and the clone is gone after it', async () => {
