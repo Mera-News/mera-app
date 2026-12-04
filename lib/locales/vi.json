@@ -3364,7 +3364,12 @@
       "deleteAllDone": "Đã xóa toàn bộ dữ liệu trang",
       "delete": "Xóa",
       "cancel": "Hủy",
-      "gpc": "Yêu cầu các trang web không bán hoặc chia sẻ dữ liệu của tôi"
+      "gpc": "Yêu cầu các trang web không bán hoặc chia sẻ dữ liệu của tôi",
+      "protectPermissions": "Chặn vị trí, camera và micrô",
+      "protectMotion": "Chặn cảm biến chuyển động",
+      "protectAsk": "Hỏi trước khi trang mở một ứng dụng khác",
+      "protectDialogs": "Giới hạn thông báo lặp lại từ trang",
+      "protectHttps": "Luôn dùng kết nối an toàn"
     },
     "lang": {
       "title": "Hiển thị trang này bằng",

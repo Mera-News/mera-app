@@ -155,3 +155,39 @@ describe('Global Privacy Control reaches the view', () => {
     await waitFor(() => expect(view().props.globalPrivacyControl).toBe(true));
   });
 });
+
+describe('safety protections reach the view', () => {
+  it('all on by default, the view gets the four it knows', () => {
+    expect(view().props.protections).toEqual({ permissions: true, motionSensors: true, dialogLimit: true, httpsUpgrade: true });
+  });
+
+  it('a switch turned off is false in the view', async () => {
+    useBrowserSettingsStore.getState().setProtection('permissions', false);
+    useBrowserSettingsStore.getState().setProtection('httpsUpgrade', false);
+    await renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" />);
+    await waitFor(() => expect(view().props.protections).toEqual({ permissions: false, motionSensors: true, dialogLimit: true, httpsUpgrade: false }));
+  });
+});
+
+describe('Ask before a page opens another app turned off', () => {
+  beforeEach(() => {
+    useBrowserSettingsStore.getState().setProtection('askBeforeOpen', false);
+  });
+
+  it('a tap-less app launch and download proceed with no panel', async () => {
+    await external({ url: 'whatsapp://send?text=hi', reason: 'scheme', userGesture: false });
+    await waitFor(() => expect(open).toHaveBeenCalledWith('whatsapp://send?text=hi'));
+    expect(screen.queryByTestId('browser-ask-open')).toBeNull();
+    await external({ url: 'market://details?id=a.b', reason: 'scheme' });
+    await waitFor(() => expect(open).toHaveBeenCalledTimes(2));
+    expect(screen.queryByTestId('browser-ask-open')).toBeNull();
+  });
+
+  it('intent:, file: and content: are still blocked', async () => {
+    for (const url of ['file:///etc/hosts', 'content://x/y', 'intent://scan#Intent;end']) {
+      await external({ url, reason: 'scheme', userGesture: false });
+    }
+    expect(open).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('browser-ask-open')).toBeNull();
+  });
+});

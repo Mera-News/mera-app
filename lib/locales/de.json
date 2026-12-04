@@ -3388,7 +3388,12 @@
       "deleteAllDone": "Alle Websitedaten gelöscht",
       "delete": "Löschen",
       "cancel": "Abbrechen",
-      "gpc": "Websites bitten, meine Daten nicht zu verkaufen oder weiterzugeben"
+      "gpc": "Websites bitten, meine Daten nicht zu verkaufen oder weiterzugeben",
+      "protectPermissions": "Standort, Kamera und Mikrofon blockieren",
+      "protectMotion": "Bewegungssensoren blockieren",
+      "protectAsk": "Nachfragen, bevor eine Seite eine andere App öffnet",
+      "protectDialogs": "Wiederholte Meldungen von Seiten begrenzen",
+      "protectHttps": "Immer sichere Verbindungen verwenden"
     },
     "lang": {
       "title": "Diese Seite anzeigen in",

@@ -3362,7 +3362,12 @@
       "deleteAllDone": "已刪除所有網站資料",
       "delete": "刪除",
       "cancel": "取消",
-      "gpc": "要求網站不要出售或分享我的資料"
+      "gpc": "要求網站不要出售或分享我的資料",
+      "protectPermissions": "封鎖位置資訊、相機和麥克風",
+      "protectMotion": "封鎖動作感應器",
+      "protectAsk": "網頁要開啟其他應用程式前先詢問",
+      "protectDialogs": "限制網頁重複顯示訊息",
+      "protectHttps": "一律使用安全連線"
     },
     "lang": {
       "title": "以下列語言顯示此頁面",

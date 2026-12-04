@@ -3540,7 +3540,12 @@
       "deleteAllDone": "Wszystkie dane stron usunięte",
       "delete": "Usuń",
       "cancel": "Anuluj",
-      "gpc": "Prosić strony, aby nie sprzedawały ani nie udostępniały moich danych"
+      "gpc": "Prosić strony, aby nie sprzedawały ani nie udostępniały moich danych",
+      "protectPermissions": "Blokuj lokalizację, aparat i mikrofon",
+      "protectMotion": "Blokuj czujniki ruchu",
+      "protectAsk": "Pytaj, zanim strona otworzy inną aplikację",
+      "protectDialogs": "Ograniczaj powtarzające się komunikaty ze stron",
+      "protectHttps": "Zawsze używaj bezpiecznych połączeń"
     },
     "lang": {
       "title": "Pokaż stronę w języku",

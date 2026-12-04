@@ -3362,7 +3362,12 @@
       "deleteAllDone": "모든 사이트 데이터를 삭제했어요",
       "delete": "삭제",
       "cancel": "취소",
-      "gpc": "사이트에 내 데이터를 판매하거나 공유하지 않도록 요청하기"
+      "gpc": "사이트에 내 데이터를 판매하거나 공유하지 않도록 요청하기",
+      "protectPermissions": "위치, 카메라, 마이크 차단",
+      "protectMotion": "동작 센서 차단",
+      "protectAsk": "페이지에서 다른 앱을 열기 전에 물어보기",
+      "protectDialogs": "반복되는 페이지 메시지 제한",
+      "protectHttps": "항상 보안 연결 사용"
     },
     "lang": {
       "title": "이 페이지를 다음 언어로 보기",

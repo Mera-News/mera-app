@@ -3388,7 +3388,12 @@
       "deleteAllDone": "Alle sitegegevens verwijderd",
       "delete": "Verwijderen",
       "cancel": "Annuleren",
-      "gpc": "Vraag sites om mijn gegevens niet te verkopen of te delen"
+      "gpc": "Vraag sites om mijn gegevens niet te verkopen of te delen",
+      "protectPermissions": "Blokkeer locatie, camera en microfoon",
+      "protectMotion": "Blokkeer bewegingssensoren",
+      "protectAsk": "Vraag het je eerst als een pagina een andere app opent",
+      "protectDialogs": "Beperk herhaalde berichten van pagina's",
+      "protectHttps": "Gebruik altijd beveiligde verbindingen"
     },
     "lang": {
       "title": "Deze pagina tonen in",

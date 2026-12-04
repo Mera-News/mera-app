@@ -266,7 +266,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const onExternalUrl = useCallback(
     (e: ExternalRequest) => {
       if (neverOpens(e.url)) return;
-      if (e.userGesture === true) return void proceed(e);
+      if (e.userGesture === true || !useBrowserSettingsStore.getState().protections.askBeforeOpen) return void proceed(e);
       if (declinedPage.current === pageKey(navRef.current.url)) return;
       setAsk({ req: e, target: askTarget(e.url, e.reason) });
       setMenuLevel('main');

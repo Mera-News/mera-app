@@ -5,7 +5,7 @@ import { Pressable } from '@/components/ui/pressable';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
 import { deleteAllSiteData } from '@/lib/browser/browser-state';
-import type { CookieMode } from '@/lib/browser/site-keep';
+import type { CookieMode, ProtectionName } from '@/lib/browser/site-keep';
 import { showDialog } from '@/lib/dialog';
 import logger from '@/lib/logger';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
@@ -19,7 +19,7 @@ import { capabilities } from 'mera-news-browser';
 import { router, type Href } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const MODE_KEYS = {
@@ -27,6 +27,14 @@ const MODE_KEYS = {
   reject: 'browser.cookies.reject',
   accept: 'browser.cookies.accept',
 } as const satisfies Record<CookieMode, string>;
+
+const PROTECTION_ROWS = [
+  { name: 'permissions', key: 'browser.settings.protectPermissions' },
+  { name: 'motionSensors', key: 'browser.settings.protectMotion', iosOnly: true },
+  { name: 'askBeforeOpen', key: 'browser.settings.protectAsk' },
+  { name: 'dialogLimit', key: 'browser.settings.protectDialogs' },
+  { name: 'httpsUpgrade', key: 'browser.settings.protectHttps', iosOnly: true },
+] as const satisfies readonly { name: ProtectionName; key: string; iosOnly?: boolean }[];
 
 /** Settings > Browser: the cookie banner default, what Mera keeps, and Delete all site data. */
 const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -38,6 +46,8 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const setCookieMode = useBrowserSettingsStore((s) => s.setCookieMode);
   const gpc = useBrowserSettingsStore((s) => s.gpc);
   const setGpc = useBrowserSettingsStore((s) => s.setGpc);
+  const protections = useBrowserSettingsStore((s) => s.protections);
+  const setProtection = useBrowserSettingsStore((s) => s.setProtection);
   // zh-TW on iOS stays on Apple's Translation, which manages its own languages; a build without ML Kit has none to list.
   const appLanguage = useAppLanguageStore((s) => s.appLanguage);
   const pageLanguages = usesMlKit(appLanguage) && mlkitAvailable();
@@ -91,6 +101,24 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                 <Text style={{ flex: 1, color: colors.ink, fontSize: 16 }}>{t(MODE_KEYS[mode])}</Text>
                 {cookieMode === mode ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
               </Pressable>
+            ))}
+          </Group>
+          <Group>
+            {PROTECTION_ROWS.filter((r) => !('iosOnly' in r) || Platform.OS === 'ios').map((r) => (
+              <Row
+                key={r.name}
+                testID={`browser-protect-${r.name}-row`}
+                title={t(r.key)}
+                trailing={
+                  <Switch
+                    testID={`browser-protect-${r.name}`}
+                    value={protections[r.name]}
+                    onToggle={(on: boolean) => setProtection(r.name, on)}
+                    size="md"
+                    accessibilityLabel={t(r.key)}
+                  />
+                }
+              />
             ))}
           </Group>
           <Group>

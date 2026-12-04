@@ -50,6 +50,9 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const insets = useSafeAreaInsets();
   const b = useBrowserScreen(params);
   const gpc = useBrowserSettingsStore((s) => s.gpc);
+  const { permissions, motionSensors, dialogLimit, httpsUpgrade } = useBrowserSettingsStore((s) => s.protections);
+  // Read when the view is built: a stable object, so a switch changed later waits for the next open.
+  const protections = useMemo(() => ({ permissions, motionSensors, dialogLimit, httpsUpgrade }), [permissions, motionSensors, dialogLimit, httpsUpgrade]);
   const rtl = I18nManager.isRTL;
   // Starts only from the leading edge and only once it has moved sideways, so taps on the page are untouched.
   const edgeSwipe = useMemo(
@@ -130,6 +133,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
               container={b.setup.container}
               consent={b.setup.consent}
               globalPrivacyControl={gpc}
+              protections={protections}
               translation={b.translation}
               handoffHosts={['accounts.google.com']}
               onNavigation={b.onNavigation}

@@ -3390,7 +3390,12 @@
       "deleteAllDone": "Tüm site verileri silindi",
       "delete": "Sil",
       "cancel": "İptal",
-      "gpc": "Sitelerden verilerimi satmamalarını veya paylaşmamalarını iste"
+      "gpc": "Sitelerden verilerimi satmamalarını veya paylaşmamalarını iste",
+      "protectPermissions": "Konumu, kamerayı ve mikrofonu engelle",
+      "protectMotion": "Hareket sensörlerini engelle",
+      "protectAsk": "Bir sayfa başka bir uygulamayı açmadan önce sor",
+      "protectDialogs": "Tekrarlanan sayfa mesajlarını sınırla",
+      "protectHttps": "Her zaman güvenli bağlantı kullan"
     },
     "lang": {
       "title": "Bu sayfayı şu dilde göster",

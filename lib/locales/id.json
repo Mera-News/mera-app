@@ -3362,7 +3362,12 @@
       "deleteAllDone": "Semua data situs dihapus",
       "delete": "Hapus",
       "cancel": "Batal",
-      "gpc": "Minta situs untuk tidak menjual atau membagikan data saya"
+      "gpc": "Minta situs untuk tidak menjual atau membagikan data saya",
+      "protectPermissions": "Blokir lokasi, kamera, dan mikrofon",
+      "protectMotion": "Blokir sensor gerak",
+      "protectAsk": "Tanya dulu sebelum halaman membuka aplikasi lain",
+      "protectDialogs": "Batasi pesan halaman yang berulang",
+      "protectHttps": "Selalu gunakan koneksi aman"
     },
     "lang": {
       "title": "Tampilkan halaman ini dalam",

@@ -3362,7 +3362,12 @@
       "deleteAllDone": "已删除所有网站数据",
       "delete": "删除",
       "cancel": "取消",
-      "gpc": "请网站不要出售或共享我的数据"
+      "gpc": "请网站不要出售或共享我的数据",
+      "protectPermissions": "禁止访问位置信息、摄像头和麦克风",
+      "protectMotion": "禁止访问运动传感器",
+      "protectAsk": "网页要打开其他应用时先询问我",
+      "protectDialogs": "限制网页重复弹出消息",
+      "protectHttps": "始终使用安全连接"
     },
     "lang": {
       "title": "以以下语言显示此页面",

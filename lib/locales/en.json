@@ -3389,7 +3389,12 @@
       "deleteAllDone": "All site data deleted",
       "delete": "Delete",
       "cancel": "Cancel",
-      "gpc": "Ask sites not to sell or share my data"
+      "gpc": "Ask sites not to sell or share my data",
+      "protectPermissions": "Block location, camera and microphone",
+      "protectMotion": "Block motion sensors",
+      "protectAsk": "Ask before a page opens another app",
+      "protectDialogs": "Limit repeated page messages",
+      "protectHttps": "Always use secure connections"
     },
     "lang": {
       "title": "Show this page in",

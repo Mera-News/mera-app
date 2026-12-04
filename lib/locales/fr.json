@@ -3401,7 +3401,12 @@
       "deleteAllDone": "Toutes les données des sites ont été supprimées",
       "delete": "Supprimer",
       "cancel": "Annuler",
-      "gpc": "Demander aux sites de ne pas vendre ni partager mes données"
+      "gpc": "Demander aux sites de ne pas vendre ni partager mes données",
+      "protectPermissions": "Bloquer la localisation, l'appareil photo et le micro",
+      "protectMotion": "Bloquer les capteurs de mouvement",
+      "protectAsk": "Demander avant qu'une page ouvre une autre appli",
+      "protectDialogs": "Limiter les messages répétés des pages",
+      "protectHttps": "Toujours utiliser des connexions sécurisées"
     },
     "lang": {
       "title": "Afficher cette page en",

@@ -2,6 +2,7 @@
 // setting, and Delete all site data. The native browser module is the faked edge.
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import React from 'react';
+import { Platform } from 'react-native';
 import BrowserSettingsScreen from '@/components/custom/config-mera/BrowserSettingsScreen';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { settleDialog, useDialogQueue } from '@/lib/dialog';
@@ -48,6 +49,58 @@ describe('Global Privacy Control setting', () => {
     fireEvent(getByTestId('browser-gpc'), 'valueChange', true);
     await waitFor(async () => expect(await getSetting('browser_gpc')).toBe('true'));
     expect(useBrowserSettingsStore.getState().gpc).toBe(true);
+  });
+});
+
+const PROTECTIONS = ['permissions', 'motionSensors', 'askBeforeOpen', 'dialogLimit', 'httpsUpgrade'] as const;
+const LABELS = {
+  permissions: 'Block location, camera and microphone',
+  motionSensors: 'Block motion sensors',
+  askBeforeOpen: 'Ask before a page opens another app',
+  dialogLimit: 'Limit repeated page messages',
+  httpsUpgrade: 'Always use secure connections',
+} as const;
+
+describe('safety protection switches', () => {
+  it('each one is on by default, persists as off, hydrates and resets', async () => {
+    const s = () => useBrowserSettingsStore.getState();
+    for (const n of PROTECTIONS) expect(s().protections[n]).toBe(true);
+    for (const n of PROTECTIONS) {
+      s().setProtection(n, false);
+      expect(s().protections[n]).toBe(false);
+      await waitFor(async () => expect(JSON.parse((await getSetting('browser_protections')) ?? '{}')[n]).toBe(false));
+      s().reset();
+      for (const m of PROTECTIONS) expect(s().protections[m]).toBe(true);
+      await s().hydrate();
+      expect(s().protections[n]).toBe(false);
+      for (const m of PROTECTIONS.filter((m) => m !== n)) expect(s().protections[m]).toBe(true);
+      s().setProtection(n, true);
+      await waitFor(async () => expect(await getSetting('browser_protections')).toBe('{}'));
+    }
+  });
+
+  it('the screen has a switch per protection, which writes the setting', async () => {
+    const { getByTestId, getByText } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    for (const n of PROTECTIONS) {
+      expect(getByText(LABELS[n])).toBeTruthy();
+      expect(getByTestId(`browser-protect-${n}`).props.value).toBe(true);
+    }
+    fireEvent(getByTestId('browser-protect-askBeforeOpen'), 'valueChange', false);
+    await waitFor(() => expect(useBrowserSettingsStore.getState().protections.askBeforeOpen).toBe(false));
+    await waitFor(async () => expect(await getSetting('browser_protections')).toBe('{"askBeforeOpen":false}'));
+  });
+
+  it('Android hides the two iOS-only rows', async () => {
+    const was = Platform.OS;
+    Platform.OS = 'android';
+    try {
+      const { queryByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+      expect(queryByTestId('browser-protect-motionSensors')).toBeNull();
+      expect(queryByTestId('browser-protect-httpsUpgrade')).toBeNull();
+      for (const n of ['permissions', 'askBeforeOpen', 'dialogLimit']) expect(queryByTestId(`browser-protect-${n}`)).toBeTruthy();
+    } finally {
+      Platform.OS = was;
+    }
   });
 });
 
