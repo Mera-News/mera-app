@@ -1,5 +1,6 @@
 import BrowserLanguagePanel from '@/components/custom/browser/BrowserLanguagePanel';
 import BrowserMenu from '@/components/custom/browser/BrowserMenu';
+import BrowserAskPanel from '@/components/custom/browser/BrowserAskPanel';
 import { BrowserPanel } from '@/components/custom/browser/BrowserPanel';
 import LanguageChip from '@/components/custom/browser/LanguageChip';
 import TranslatingSweep from '@/components/custom/browser/TranslatingSweep';
@@ -7,6 +8,7 @@ import { useBrowserScreen, type BrowserParams } from '@/components/custom/browse
 import ToastDeck from '@/components/custom/toast/ToastDeck';
 import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { BrowserView } from 'mera-news-browser';
@@ -47,6 +49,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const b = useBrowserScreen(params);
+  const gpc = useBrowserSettingsStore((s) => s.gpc);
   const rtl = I18nManager.isRTL;
   // Starts only from the leading edge and only once it has moved sideways, so taps on the page are untouched.
   const edgeSwipe = useMemo(
@@ -126,6 +129,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
               initialUrl={b.startUrl}
               container={b.setup.container}
               consent={b.setup.consent}
+              globalPrivacyControl={gpc}
               translation={b.translation}
               handoffHosts={['accounts.google.com']}
               onNavigation={b.onNavigation}
@@ -152,6 +156,9 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
           onCookieMode={b.setSiteCookieMode}
           storageLine={b.storageLine}
         />
+      </BrowserPanel>
+      <BrowserPanel open={b.panel === 'ask'} top={barBottom} onClose={() => b.answerAsk(false)} closeLabel={t('conflict.dismiss')} testID="browser-ask-panel">
+        {b.ask ? <BrowserAskPanel target={b.ask} onAnswer={b.answerAsk} /> : null}
       </BrowserPanel>
       {b.chip ? (
         <BrowserPanel open={b.panel === 'lang'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-lang-panel">

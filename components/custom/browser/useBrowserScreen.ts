@@ -8,6 +8,7 @@ import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { pageLanguageOptions, type LanguageOption } from '@/lib/browser/language-options';
 import { chooseContainer, clearResume, loadKeptSites, loadSiteModes, saveResume, saveSiteMode, settleOnClose } from '@/lib/browser/browser-state';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
+import { askTarget, neverOpens, type AskTarget } from '@/lib/browser/external-target';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
 import { createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
@@ -34,7 +35,8 @@ export interface BrowserParams {
 }
 
 export type StatusAction = 'reload' | 'get';
-export type Panel = 'menu' | 'lang' | null;
+export type Panel = 'menu' | 'lang' | 'ask' | null;
+export interface ExternalRequest { url: string; reason: 'scheme' | 'handoff' | 'download'; userGesture?: boolean }
 export type MenuLevel = 'main' | 'cookies' | 'delete';
 export interface Status { text: string; action?: StatusAction; label?: string }
 
@@ -80,6 +82,8 @@ export function useBrowserScreen(p: BrowserParams) {
   const [status, setStatus] = useState<Status | null>(null);
   const [statusVisible, setStatusVisible] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
+  // At most one pending ask per page; a new one replaces it and a navigation clears it.
+  const [ask, setAsk] = useState<{ req: ExternalRequest; target: AskTarget } | null>(null);
   const [menuLevel, setMenuLevel] = useState<MenuLevel>('main');
   // The reader's pick lasts until this browser closes: nothing is stored per site or kept after.
   const [chosen, setChosen] = useState<string | null>(null);
@@ -99,6 +103,8 @@ export function useBrowserScreen(p: BrowserParams) {
   const announced = useRef(false);
   // The current page, written synchronously by onNavigation: two events in one tick must each see the last.
   const navRef = useRef(nav);
+  const askRef = useRef(ask);
+  askRef.current = ask;
   const latest = useRef({ setup, panel: null as Panel });
   useEffect(() => {
     latest.current = { setup, panel };
@@ -228,8 +234,8 @@ export function useBrowserScreen(p: BrowserParams) {
     [],
   );
 
-  const onExternalUrl = useCallback(
-    async (e: { url: string; reason: 'scheme' | 'handoff' | 'download' }) => {
+  const proceed = useCallback(
+    async (e: ExternalRequest) => {
       if (e.reason === 'handoff') {
         say({ text: t('browser.state.googleHandoff') });
         try {
@@ -250,6 +256,27 @@ export function useBrowserScreen(p: BrowserParams) {
       });
     },
     [say, t, siteKey, p.publicationName, p.purpose],
+  );
+
+  // A tap goes through; anything the page did on its own (an older binary reports no gesture) is asked in the top bar.
+  const onExternalUrl = useCallback(
+    (e: ExternalRequest) => {
+      if (neverOpens(e.url)) return;
+      if (e.userGesture === true) return void proceed(e);
+      setAsk({ req: e, target: askTarget(e.url, e.reason) });
+      setMenuLevel('main');
+      setPanel('ask');
+    },
+    [proceed],
+  );
+  const answerAsk = useCallback(
+    (open: boolean) => {
+      const a = askRef.current;
+      setPanel(null);
+      setAsk(null);
+      if (open && a) void proceed(a.req);
+    },
+    [proceed],
   );
 
   // Remount on the current page: the translator asks for the pack again from scratch.
@@ -373,6 +400,10 @@ export function useBrowserScreen(p: BrowserParams) {
       afterModels.current = null; // a retry for the old page must not reload this one
     }
     setNav(navRef.current);
+    if (pageKey(prev.url) !== pageKey(e.url)) {
+      setAsk(null);
+      setPanel((cur) => (cur === 'ask' ? null : cur));
+    }
     // Original holds for the page it was picked on; the next page translates again.
     if (offUrl.current && pageKey(offUrl.current) !== pageKey(e.url)) {
       offUrl.current = null;
@@ -437,6 +468,8 @@ export function useBrowserScreen(p: BrowserParams) {
     /** The language the page is being translated into, by name, while a batch runs. */
     translating: tstate?.state === 'translating' && chip ? language(tstate.target) : null,
     panel,
+    ask: ask?.target ?? null,
+    answerAsk,
     menuLevel,
     setMenuLevel,
     storageLine,
