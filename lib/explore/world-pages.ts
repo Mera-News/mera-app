@@ -214,6 +214,7 @@ export function useWorldPages(): { pages: WorldPage[]; loaded: boolean; countrie
         () => deriveWorldPages({ locations, deviceCountryAlpha2, browseCountries, suppressedScopeIds, storedOrder }),
         [locations, deviceCountryAlpha2, browseCountries, suppressedScopeIds, storedOrder],
     );
-    const countries = useMemo(() => [...placeAlpha3s(locations, null)].sort(), [locations]);
+    // Home first: the client sends at most 10, keeping the first ones.
+    const countries = useMemo(() => [...placeAlpha3s(locations, null)], [locations]);
     return { pages, loaded, countries };
 }

@@ -249,7 +249,7 @@ const worldHeadlines = (c: Ctx) => {
         },
     };
 };
-for (const name of ['GetWorldHeadlinesForLanguage', 'GetWorldHeadlines']) ops.push({ kind: 'query', name, resolve: worldHeadlines });
+for (const name of ['GetWorldHeadlinesForReader', 'GetWorldHeadlinesForLanguage', 'GetWorldHeadlines']) ops.push({ kind: 'query', name, resolve: worldHeadlines });
 
 // The publisher's own articles (three per fixture outlet), newest first unless the
 // caller asks for TOP_HEADLINES, which ranks by story size.

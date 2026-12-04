@@ -241,6 +241,14 @@ describe('useWorldPages', () => {
         expect(brief(result.current.pages)).toEqual(['world:world', 'country:NL:place']);
     });
 
+    it('lists the home country first among the reader countries, so the cap of 10 never drops it', async () => {
+        for (const c of ['AR', 'AU', 'BE', 'BR', 'CA', 'CH', 'DE', 'DK', 'ES', 'FI']) await place(c, { role: 'work' });
+        await place('US');
+        const { result } = await renderHook(() => useWorldPages());
+        await waitFor(() => expect(result.current.countries).toHaveLength(11));
+        expect(result.current.countries[0]).toBe('USA');
+    });
+
     it('re-derives when a location row is added or removed underneath it', async () => {
         const { result } = await renderHook(() => useWorldPages());
         await waitFor(() => expect(result.current.loaded).toBe(true));
