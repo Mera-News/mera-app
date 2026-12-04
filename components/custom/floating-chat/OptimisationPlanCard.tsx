@@ -207,6 +207,7 @@ const OptimisationPlanCard: React.FC = () => {
                     INDICES, never any of this text. */}
                 <TranslatableDynamic
                   text={a.summary}
+                  textLanguage="en"
                   size="sm"
                   style={styles.rowLabel}
                   failedGlyph="decorative"
@@ -230,6 +231,7 @@ const OptimisationPlanCard: React.FC = () => {
               <View key={item.fingerprint} style={styles.reviewItem}>
                 <TranslatableDynamic
                   text={item.question}
+                  textLanguage="en"
                   size="sm"
                   bold
                   style={styles.question}
@@ -237,6 +239,7 @@ const OptimisationPlanCard: React.FC = () => {
                 {item.rationale.length > 0 && (
                   <TranslatableDynamic
                     text={item.rationale}
+                    textLanguage="en"
                     size="xs"
                     style={styles.rationale}
                   />
@@ -256,6 +259,7 @@ const OptimisationPlanCard: React.FC = () => {
                         </Text>
                         <TranslatableDynamic
                           text={c.title}
+                          textLanguage="en"
                           size="xs"
                           style={styles.conflictTitle}
                         />
@@ -293,6 +297,7 @@ const OptimisationPlanCard: React.FC = () => {
                       ) : (
                         <TranslatableDynamic
                           text={opt.label}
+                          textLanguage="en"
                           size="sm"
                           style={styles.rowLabel}
                           failedGlyph="decorative"

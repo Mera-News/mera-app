@@ -8,11 +8,13 @@ import { notifyAllLanguagesReady } from '@/lib/translation/notify-all-ready';
 import { getAllModels, getModel, useLanguageModels, type ModelOutcome } from '@/lib/translation/language-models';
 import { getNativeLanguageName, resolveUiLocale } from '@/lib/translation-service';
 import { close, isActive, show } from '@/lib/toast/toast-queue';
+import { keepToastAcrossLanguageSwitch } from '@/lib/toast-manager';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 
-export const LANGUAGE_DOWNLOAD_TOAST_ID = 'language-downloads';
+// Pinned: its text carries `lng: switchTo` on purpose, so a switch must not close it.
+export const LANGUAGE_DOWNLOAD_TOAST_ID = keepToastAcrossLanguageSwitch('language-downloads');
 const READY_MS = 2000;
 
 /** The language a single download names: the one running, and English only when it is alone ('en' pivots every pair). */

@@ -18,6 +18,7 @@
 // the conversation row exists, which also guarantees the thread reset in the
 // ensure-conversation effect runs before any child attaches to the session.
 
+import type { TFunction } from 'i18next';
 import { AccountService } from '@/lib/account-service';
 import { authClient } from '@/lib/auth-client';
 import {
@@ -53,11 +54,21 @@ import CloudPersonaChat from '../persona-chat/CloudPersonaChat';
 import LocalPersonaChat from '../persona-chat/LocalPersonaChat';
 import { themedStyles } from '@/lib/theme/tokens';
 
+type LoadingStep =
+  | { key: 'startingChat' | 'loadingModel' }
+  | { key: 'loadingModelProgress' | 'reloadingModel'; percent: number };
+
+function loadingStepText(t: TFunction, step: LoadingStep): string {
+  return 'percent' in step ? t(`chat.${step.key}`, { percent: step.percent }) : t(`chat.${step.key}`);
+}
+
 export default function MeraChatSession() {
   const styles = useStyles();
   const { t } = useTranslation();
   const [isInitLoading, setIsInitLoading] = useState(true);
-  const [loadingMessage, setLoadingMessage] = useState('');
+  // Holds WHICH message, never its text: the text resolves at render so a language switch mid-load follows.
+  const [loadingStep, setLoadingStep] = useState<LoadingStep | null>(null);
+  const loadingMessage = loadingStep ? loadingStepText(t, loadingStep) : '';
   const [surface, setSurface] = useState<'ONBOARDING' | 'CONFIG'>('ONBOARDING');
   const [userId, setUserId] = useState<string | null>(null);
 
@@ -97,7 +108,7 @@ export default function MeraChatSession() {
     hasInitialized.current = true;
 
     const init = async () => {
-      setLoadingMessage(t('chat.startingChat'));
+      setLoadingStep({ key: 'startingChat' });
 
       try {
         const session = await authClient.getSession();
@@ -132,11 +143,11 @@ export default function MeraChatSession() {
           const downloaded = await isModelDownloaded();
           const currentModelState = useMeraProtocolStore.getState().modelState;
           if (downloaded && currentModelState !== 'ready' && currentModelState !== 'loading') {
-            setLoadingMessage(t('chat.loadingModel'));
+            setLoadingStep({ key: 'loadingModel' });
             useMeraProtocolStore.getState().setModelState('loading');
             try {
               await initBaseModel(undefined, (progress) => {
-                setLoadingMessage(t('chat.loadingModelProgress', { percent: Math.round(progress) }));
+                setLoadingStep({ key: 'loadingModelProgress', percent: Math.round(progress) });
               });
               useMeraProtocolStore.getState().setModelState('ready');
             } catch (modelError) {
@@ -220,9 +231,9 @@ export default function MeraChatSession() {
   // Keep loadingMessage in sync when model reloads (e.g. after foreground return)
   useEffect(() => {
     if (isModelLoading && !isInitLoading) {
-      setLoadingMessage(t('chat.loadingModel'));
+      setLoadingStep({ key: 'loadingModel' });
     }
-  }, [isModelLoading, isInitLoading, t]);
+  }, [isModelLoading, isInitLoading]);
 
   // Safety timeout: if the model is stuck in 'loading' after init completes, force-dispose and reload.
   // Only fires after isInitLoading = false to avoid racing with the initial load (which can take 15-30s).
@@ -237,7 +248,7 @@ export default function MeraChatSession() {
         const store = useMeraProtocolStore.getState();
         store.setModelState('loading');
         await initBaseModel(undefined, (progress) => {
-          setLoadingMessage(t('chat.reloadingModel', { percent: Math.round(progress) }));
+          setLoadingStep({ key: 'reloadingModel', percent: Math.round(progress) });
         });
         store.setModelState('ready');
       } catch (err) {
@@ -247,7 +258,7 @@ export default function MeraChatSession() {
     }, 60_000);
 
     return () => clearTimeout(timer);
-  }, [isInitLoading, isModelLoading, t]);
+  }, [isInitLoading, isModelLoading]);
 
   // Gate children until (a) a conversation row exists and (b) its resume load
   // has landed for THAT id — so the thread never renders against a stale/empty

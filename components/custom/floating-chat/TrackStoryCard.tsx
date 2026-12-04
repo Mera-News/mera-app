@@ -82,7 +82,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
   const { outcomes, profileOffer = [], profileStep = null } = source;
   const status = trackCardStatus({ outcomes, dismissed: source.dismissed, superseded: source.superseded, added: profileStep === 'added' });
   const rows = proposal.actions.flatMap((a) =>
-    a.type === 'track_story' ? [{ label: a.label, key: normaliseTrackText(a.label), action: a }] : [],
+    a.type === 'track_story' ? [{ label: a.label, key: normaliseTrackText(a.label), action: a, language: a.labelLanguage === 'en' ? 'en' : null }] : [],
   );
 
   const failedKeys = rows.filter((r) => outcomes[r.key] === 'failed').map((r) => r.key);
@@ -181,7 +181,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
     const added = pendingGrow.doneLine ?? t('trackedStories.moreOptionsAdded', { count: pendingGrow.added });
     setTimeout(() => AccessibilityInfo.announceForAccessibility(added), ANNOUNCE_AFTER_FOCUS_MS);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pendingGrow, rows.length]);
+  }, [pendingGrow, rows.length, t]);
 
   if (status === 'dismissed') {
     return (
@@ -268,7 +268,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
     return shownFailed[r.key] ? `${labelText(r)}. ${t('feed.translationFailed')}` : labelText(r);
   };
 
-  const labelNode = (r: { label: string; key: string }, muted: boolean) => phrase.roles[r.key] && phrase.roles[r.key] !== 'subject' ? (
+  const labelNode = (r: { label: string; key: string; language?: string | null }, muted: boolean) => phrase.roles[r.key] && phrase.roles[r.key] !== 'subject' ? (
     // Their own words, never run through the translator.
     <Text size="sm" style={muted ? styles.rowTextMuted : styles.rowText}>
       {r.label}
@@ -276,6 +276,7 @@ const TrackStoryCardBody: React.FC<Props> = ({ proposal, source, onGrown }) => {
   ) : (
     <TranslatableDynamic
       text={r.label}
+      textLanguage={r.language ?? null}
       size="sm"
       style={muted ? styles.rowTextMuted : styles.rowText}
       failedGlyph="decorative"

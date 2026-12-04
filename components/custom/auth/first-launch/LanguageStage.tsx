@@ -13,6 +13,7 @@ import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { Appear } from '@/components/ui/appear';
 import { useToast } from '@/components/ui/toast';
+import { keepToastAcrossLanguageSwitch } from '@/lib/toast-manager';
 import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
@@ -65,7 +66,8 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
     const showMissing = useCallback(
         (code: string) => {
             const language = getNativeLanguageName(code) ?? code;
-            const id = `auth-language-missing-${code}`;
+            // Pinned: it explains the switch that just happened, so the switch must not close it.
+            const id = keepToastAcrossLanguageSwitch(`auth-language-missing-${code}`);
             if (toast.isActive(id)) return;
             toast.show({
                 id,

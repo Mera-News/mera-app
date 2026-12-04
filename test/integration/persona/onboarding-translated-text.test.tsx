@@ -15,7 +15,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     useAppLanguageStore.setState({ appLanguage: 'hi' });
     for (const [en, hi] of [['I cycle to work', 'मैं काम पर साइकिल चलाता हूं'], ['Dutch elections', 'डच चुनाव'], ['Amsterdam housing', 'एम्स्टर्डम आवास']]) {
-        useAppLanguageStore.getState().cacheTranslation(en, hi);
+        useAppLanguageStore.getState().cacheTranslation(en, hi, { forLanguage: 'hi', source: null });
     }
 });
 afterEach(async () => {
@@ -52,7 +52,7 @@ it('the followed story page shows the compact heading', async () => {
 });
 
 it('a news card title renders through the translator', async () => {
-    useAppLanguageStore.getState().cacheTranslation('Dutch cabinet falls', 'डच सरकार गिरी');
+    useAppLanguageStore.getState().cacheTranslation('Dutch cabinet falls', 'डच सरकार गिरी', { forLanguage: 'hi', source: 'en' });
     const card = {
         key: 'h1',
         kind: 'headline',
@@ -60,6 +60,24 @@ it('a news card title renders through the translator', async () => {
     } as unknown as React.ComponentProps<typeof CompactNewsCard>['card'];
     await render(<CompactNewsCard card={card} />);
     expect(await screen.findByText('डच सरकार गिरी')).toBeTruthy();
+});
+
+// What getWorldHeadlines really returns for a non-English story: the original title, the English
+// one as title_en_internal_only, and no title_en (it is not in the selection). A fixture that
+// carried title_en hid that the card fell back to the Odia title in every other language.
+it('an Odia headline reads from its English title, never the Odia one', async () => {
+    const odia = 'ଓଡ଼ିଶାରେ ବନ୍ୟା';
+    useAppLanguageStore.getState().cacheTranslation('Floods in Odisha', 'ओडिशा में बाढ़', { forLanguage: 'hi', source: 'en' });
+    const card = {
+        key: 'h2',
+        kind: 'headline',
+        article: { _id: 'a2', title: odia, title_en_internal_only: 'Floods in Odisha', original_language_code: 'or', pubDate: '2026-01-01T00:00:00Z', publicationSource: null },
+    } as unknown as React.ComponentProps<typeof CompactNewsCard>['card'];
+    await render(<CompactNewsCard card={card} />);
+    expect(await screen.findByText('ओडिशा में बाढ़')).toBeTruthy();
+    expect(screen.queryByText(odia)).toBeNull();
+    const asked = (jest.requireMock('expo-translate-text').onTranslateTask as jest.Mock).mock.calls.flatMap(([a]) => Object.values(a.input ?? {}).concat(a.input ?? []));
+    expect(asked).not.toContain(odia);
 });
 
 // A remembered translation flushes on a 1.5 s timer (beforeEach seeds three). Left pending when the

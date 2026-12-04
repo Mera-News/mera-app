@@ -65,6 +65,8 @@ export interface ActionRow {
    * carry prose.
    */
   translateHeading?: boolean;
+  /** `heading` is an i18n key (older persisted results hold resolved text; the default value passes it through). */
+  headingIsKey?: boolean;
   translateDetail?: boolean;
   /** Optional small pill rendered before the detail — currently the structured
    *  suppression KIND ("Category", "Publication", …). Absent for a plain
@@ -187,7 +189,7 @@ export function actionToRow(action: ProposalAction): ActionRow {
             icon: 'cloud-upload',
             labelKey: 'factCheck.actionCheckArticle',
             heading: action.label,
-            translateHeading: true,
+            headingIsKey: true,
           }
         : {
             icon: 'fact-check',
@@ -432,7 +434,10 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
         style={[styles.actions, isResolved && styles.actionsResolved]}
       >
         {proposal.actions.map((action, idx) => {
-          const row = actionToRow(action);
+          const baseRow = actionToRow(action);
+          const row = baseRow.headingIsKey
+            ? { ...baseRow, heading: t(baseRow.heading as TKey, { defaultValue: baseRow.heading }) }
+            : baseRow;
           const selected = chooseOne && idx === selectedIndex;
           const rowIcon: keyof typeof MaterialIcons.glyphMap = chooseOne
             ? selected
@@ -450,6 +455,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
                   (row.translateHeading ? (
                     <TranslatableDynamic
                       text={row.heading}
+                      textLanguage="en"
                       size="sm"
                       bold
                       style={styles.actionHeading}
@@ -471,6 +477,7 @@ const ProposalCard: React.FC<ProposalCardProps> = ({ proposal, isLast }) => {
                   (row.translateDetail ? (
                     <TranslatableDynamic
                       text={row.detail}
+                      textLanguage="en"
                       size="sm"
                       style={styles.actionDetail}
                       onDisplayChange={noteShown(`d${idx}`)}

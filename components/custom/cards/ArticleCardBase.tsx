@@ -173,7 +173,8 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
     enabled: !blurImages,
   });
 
-  const displayTitle = titleEnglish || t('feed.newsCluster');
+  // No English title: the original with its own language, never the placeholder (which is app-language copy).
+  const displayTitle = titleEnglish || titleOriginal || t('feed.newsCluster');
   // The headline exactly as displayed (it may be the original or a
   // translation), for the root's spoken label.
   const [shownTitle, setShownTitle] = React.useState<string | null>(null);

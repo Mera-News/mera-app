@@ -1,0 +1,73 @@
+// A followed story's label keeps the language it was written in: app hi -> pt -> hi shows the
+// Hindi label as written in hi and the Portuguese text in pt. Only an 'en' stamp is trusted as
+// a declared source: chat-staged labels are stamped with the app language but written in English.
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
+import React from 'react';
+import TrackedStoriesScreen from '@/components/custom/tracked-stories/TrackedStoriesScreen';
+import { trackStory } from '@/lib/database/services/tracked-story-service';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { getTranslationQueueStats } from '@/lib/translation-queue';
+import { __resetTranslationStateForTests } from '@/lib/translation-service';
+import { __resetLanguageModelsForTests, refreshModels } from '@/lib/translation/language-models';
+import { initI18nEn } from '@/test/helpers';
+
+jest.mock('@/components/custom/feed/FeedShortcuts', () => ({ __esModule: true, default: () => null }));
+jest.mock('expo-device', () => ({ __esModule: true, ...jest.requireActual('expo-device'), isDevice: true }));
+jest.mock('react-native/Libraries/Modal/Modal', () => {
+    const { View } = require('react-native');
+    return { __esModule: true, default: ({ visible, children }: { visible?: boolean; children?: React.ReactNode }) => (visible ? <View>{children}</View> : null) };
+});
+
+// The native ML Kit module is the only fake: it detects these two texts and echoes what it is given.
+jest.mock('@/lib/lang-packs', () => ({
+    __esModule: true,
+    langPackStatus: jest.fn(),
+    detectLanguage: async (t: string) => (t.startsWith('Russia') ? 'en' : 'hi'),
+    mlkitLanguages: () => ['en', 'pt', 'hi'],
+    downloadedModels: async () => ['en', 'pt', 'hi'],
+    downloadModel: jest.fn(),
+    mlkitTranslate: async (texts: string[]) => texts, // an echo: the real one does that for a wrong source
+}));
+
+const HINDI = 'एम्स्टर्डम आवास';
+const PORTUGUESE = 'Habitação em Amesterdão';
+
+beforeAll(initI18nEn);
+beforeEach(async () => {
+    __resetTranslationStateForTests();
+    __resetLanguageModelsForTests();
+    await refreshModels();
+});
+afterEach(async () => {
+    cleanup();
+    await waitFor(() => {
+        const q = getTranslationQueueStats();
+        expect(q.pending + q.inFlight).toBe(0);
+    });
+    useAppLanguageStore.setState({ appLanguage: 'en' });
+});
+
+it('an English label stamped with the app language hi is still translated into hi', async () => {
+    const ENGLISH = 'Russia Ukraine War';
+    const HINDI_TITLE = 'रूस यूक्रेन युद्ध';
+    await trackStory({ articleId: 'a2', title: 'Followed from chat', originSurface: 'chat', topicText: 'y', llmHeadline: ENGLISH, labelLanguage: 'hi' });
+    useAppLanguageStore.setState({ appLanguage: 'hi' });
+    useAppLanguageStore.getState().cacheTranslation(ENGLISH, HINDI_TITLE, { forLanguage: 'hi' });
+    await render(<TrackedStoriesScreen />);
+    expect(await screen.findByText(HINDI_TITLE)).toBeTruthy();
+    expect(screen.queryByText(ENGLISH)).toBeNull();
+});
+
+it('hi -> pt -> hi: the Hindi label is shown as written in hi, translated in pt', async () => {
+    await trackStory({ articleId: 'a1', title: 'Followed from an article', originSurface: 'detail', topicText: 'x', llmHeadline: HINDI, labelLanguage: 'hi' });
+    useAppLanguageStore.setState({ appLanguage: 'pt' });
+    // What a translation asked for source hi leaves behind.
+    useAppLanguageStore.getState().cacheTranslation(HINDI, PORTUGUESE, { forLanguage: 'pt' });
+    await render(<TrackedStoriesScreen />);
+    expect(await screen.findByText(PORTUGUESE)).toBeTruthy();
+
+    // A real switch empties the in-memory cache.
+    act(() => { useAppLanguageStore.setState({ appLanguage: 'hi', cache: new Map() }); });
+    expect(await screen.findByText(HINDI)).toBeTruthy();
+    expect(screen.queryByText(PORTUGUESE)).toBeNull();
+});

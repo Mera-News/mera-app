@@ -124,6 +124,8 @@ export function useStoryTimelineScreen({
     // one string; the disclosure must only show when the displayed text is
     // actually the LLM-generated one.
     const [isLlmHeadline, setIsLlmHeadline] = useState(false);
+    // The language the story's own label was written in (null: unknown, or a fallback title).
+    const [headlineLanguage, setHeadlineLanguage] = useState<string | null>(null);
     const [stableClusterId, setStableClusterId] = useState<string | null>(null);
     const [cards, setCards] = useState<TimelineCard[]>([]);
     // The fold is a memo over the unfolded cards and the reader's context, never
@@ -240,6 +242,7 @@ export function useStoryTimelineScreen({
                 setEmptyReason('quiet');
                 setHeadline(story.llmHeadline ?? story.topicText ?? story.fallbackTitle ?? '');
                 setIsLlmHeadline(!!(story.llmHeadline ?? story.topicText));
+                setHeadlineLanguage((story.llmHeadline ?? story.topicText) && story.labelLanguage === 'en' ? 'en' : null);
                 setFollowedSinceMs(story.createdAt ? story.createdAt.getTime() : null);
 
                 const localSnapshots = story.memberSnapshots ?? [];
@@ -428,6 +431,7 @@ export function useStoryTimelineScreen({
     return {
         headline,
         isLlmHeadline,
+        headlineLanguage,
         stableClusterId,
         cards,
         entries,

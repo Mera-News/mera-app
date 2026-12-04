@@ -13,6 +13,7 @@ import {
     translateTextDetailed,
     useTranslationBlocked,
     useTranslationSuppressed,
+    subscribeTranslationAvailability,
     useTextTranslationFailed,
 } from '@/lib/translation-service';
 import { isTranslationQueueActive, subscribeQueueActive, visibilityPriority } from '@/lib/translation-queue';
@@ -62,6 +63,13 @@ interface TranslatableProps {
      * empty.
      */
     readonly originalText?: string;
+    /**
+     * The language `text` is written in, when the caller knows it. Without it the source is
+     * `originalLanguage` when `text` fell back to `originalText`, English when `text` differs from
+     * `originalText` (the server's English title), else the service detects it. A source that is
+     * already the app language needs no translation.
+     */
+    readonly textLanguage?: string | null;
     /** BCP-47-ish code of `originalText`'s language (e.g. `hi`, `pt`). When
      *  provided and it matches the current app language, no translation runs. */
     readonly originalLanguage?: string | null;
@@ -305,13 +313,13 @@ function useReaskGate(enabled: boolean, onChange: (open: boolean, rose: boolean)
  * looking at it, and lets go otherwise: the service retries on its backoff,
  * in the one queue, only while someone holds interest. No timer here.
  */
-function useFailedTextInterest(enabled: boolean, text: string, lang: string) {
+function useFailedTextInterest(enabled: boolean, text: string, lang: string, source: string | null) {
     const releaseRef = useRef<(() => void) | null>(null);
-    const key = `${lang}::${text}`;
+    const key = `${lang}::${source ?? ''}::${text}`;
     useReaskGate(
         enabled,
         (open) => {
-            if (open && !releaseRef.current) releaseRef.current = retainTranslationInterest(text, lang);
+            if (open && !releaseRef.current) releaseRef.current = retainTranslationInterest(text, lang, source);
             if (!open && releaseRef.current) {
                 releaseRef.current();
                 releaseRef.current = null;
@@ -383,6 +391,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     text,
     originalText,
     originalLanguage,
+    textLanguage,
     as = 'text',
     size = 'md',
     className,
@@ -418,12 +427,21 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const originalIsTargetLang =
         !!originalText && languagesMatch(originalLanguage, appLanguage);
 
+    // The language `text` is written in: the caller's word, else what the original says, else null
+    // (the service detects it). Part of every cache and failure key.
+    const textSource = canonicalizeLanguageCode(
+        textLanguage
+        ?? (originalText == null ? null : text === originalText ? originalLanguage : 'en'),
+    ) ?? null;
+    const textIsTargetLang = languagesMatch(textSource, appLanguage);
+
     // The reader should see this text in their language.
     const wantsTranslation =
         !effectiveShowOriginal
         && !!appLanguage
-        && appLanguage !== 'en'
-        && !originalIsTargetLang;
+        && (appLanguage !== 'en' || (textSource != null && !languagesMatch(textSource, 'en')))
+        && !originalIsTargetLang
+        && !textIsTargetLang;
 
     // Nothing will be translated into this language right now: the OS
     // translator has given up on it (the breaker) or it is not verified yet and
@@ -436,7 +454,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const blockState = useTranslationBlocked(appLanguage);
     const translationBlocked = blockState != null && !blockState.permanent;
     // This text's own failure, kept by the service per (text, language).
-    const textFailed = useTextTranslationFailed(text, appLanguage);
+    const textFailed = useTextTranslationFailed(text, appLanguage, textSource);
 
     const needsTranslation = wantsTranslation && !translationSuppressed;
 
@@ -448,7 +466,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     // every translation anywhere (2+ per feed card). Read even while
     // suppressed: a translation already held always wins.
     const cachedTranslation = useAppLanguageStore((s) =>
-        wantsTranslation ? s.cache.get(translationCacheKey(text)) : undefined,
+        wantsTranslation ? s.cache.get(translationCacheKey(text, textSource)) : undefined,
     );
     // A request for THIS text is in flight (same per-key subscription shape as
     // above: a boolean, so only this node re-renders when it flips).
@@ -464,6 +482,9 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const [sawPending, setSawPending] = useState<string | null>(null);
     // Avoid firing multiple translation requests for the same (text, language) pair.
     const firedRef = useRef<string | null>(null);
+    /** Unsubscribes the one-shot re-ask owed to a skipped call (a source model still downloading). */
+    const reaskOffRef = useRef<(() => void) | null>(null);
+    useEffect(() => () => reaskOffRef.current?.(), []);
     /**
      * Last measured window-space `y`. This IS the node's visible rank, and it is
      * what orders the translation queue — the text nearest the top of the
@@ -489,7 +510,9 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     const [retryToken, setRetryToken] = useState(0);
 
     // A new app language owes nothing for the old one.
+    // The latch too: a request that ended for the language the reader left (dropped or failed) must be asked again on return.
     useEffect(() => {
+        firedRef.current = null;
         setDropped(false);
     }, [appLanguage]);
 
@@ -585,6 +608,16 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         setRetryToken((n) => n + 1);
     });
 
+    // A translation that was cached and is gone (evicted from the bounded cache) is owed again.
+    const hadCachedRef = useRef(false);
+    useEffect(() => {
+        if (hadCachedRef.current && cachedTranslation == null) {
+            firedRef.current = null;
+            setRetryToken((n) => n + 1);
+        }
+        hadCachedRef.current = cachedTranslation != null;
+    }, [cachedTranslation]);
+
     // Fire the translation request once we're on screen and still need one.
     useEffect(() => {
         if (!needsTranslation) return;
@@ -595,7 +628,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         const store = useAppLanguageStore.getState();
         if (store.pending.has(text)) return;
 
-        const requestKey = `${text}::${appLanguage}`;
+        const requestKey = `${text}::${appLanguage}::${textSource ?? ''}`;
         if (firedRef.current === requestKey) return;
         firedRef.current = requestKey;
 
@@ -619,19 +652,20 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         // so the headline at the top of the viewport beats the one the user has
         // already scrolled past, and both beat anything above the fold.
         translateTextDetailed(text, appLanguage, {
+            source: textSource,
             priority: visibilityPriority(lastYRef.current),
         }).then((result) => {
-            useAppLanguageStore.getState().removePending(text);
-            if (useAppLanguageStore.getState().appLanguage !== requestedLanguage) {
-                // Answer for a language the reader has left. Drop it entirely —
-                // caching it would mislabel it (see above), and the node has
-                // already re-fired for the new language.
-                return;
-            }
+            // Both are no-ops for a language the reader has left: the store checks `forLanguage`.
+            useAppLanguageStore.getState().removePending(text, requestedLanguage);
             if (result.status === 'ok' && result.text) {
-                useAppLanguageStore.getState().cacheTranslation(text, result.text);
+                useAppLanguageStore.getState().cacheTranslation(text, result.text, {
+                    forLanguage: requestedLanguage,
+                    source: textSource,
+                });
                 return;
             }
+            // Answer for a language the reader has left: the node has already re-fired for the new one.
+            if (useAppLanguageStore.getState().appLanguage !== requestedLanguage) return;
             if (result.status === 'dropped') {
                 setDropped(true);
                 return;
@@ -643,6 +677,17 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
                     appLanguage,
                 });
             }
+            if (result.status === 'skipped') {
+                reaskOffRef.current?.();
+                // A source model is on its way: ask again when any model lands.
+                const off = subscribeTranslationAvailability(() => {
+                    off();
+                    if (useAppLanguageStore.getState().appLanguage !== requestedLanguage) return;
+                    firedRef.current = null;
+                    setRetryToken((n) => n + 1);
+                });
+                reaskOffRef.current = off;
+            }
             // Anything else (no native attempt was made) is not this text's failure.
         });
     }, [
@@ -652,6 +697,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         text,
         cachedTranslation,
         originalLanguage,
+        textSource,
         retryToken,
     ]);
 
@@ -671,10 +717,10 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
         displayText = cachedTranslation;
         displayedLanguage = appLanguage;
     } else if (text) {
-        // English: an English app, or the translation is pending, failed or
-        // blocked. Never the original here: see `originalText`.
+        // `text` as written: an English app, or the translation is pending, failed, blocked or
+        // not possible. Never the original here: see `originalText`.
         displayText = text;
-        displayedLanguage = 'en';
+        displayedLanguage = textSource ?? 'en';
     } else {
         displayText = originalText ?? '';
         displayedLanguage = originalText ? originalLanguageCanonical : 'en';
@@ -684,7 +730,7 @@ const TranslatableDynamic: React.FC<TranslatableProps> = ({
     // A cached translation always wins over an earlier failure.
     const failed = wantsTranslation && !translated && (textFailed || translationBlocked);
     // While it shows, the service may retry it (its backoff, its queue).
-    useFailedTextInterest(failed && textFailed, text, appLanguage);
+    useFailedTextInterest(failed && textFailed, text, appLanguage, textSource);
 
     // Notify the parent (in an effect, never during render) whenever the
     // effective displayed text changes.

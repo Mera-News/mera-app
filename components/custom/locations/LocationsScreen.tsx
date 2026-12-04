@@ -44,9 +44,9 @@ interface Props {
 }
 
 /** Locale-formatted "until" date for a travel row's validUntil (ms epoch). */
-function formatValidUntil(ms: number): string {
+function formatValidUntil(ms: number, language: string): string {
   try {
-    return new Date(ms).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return new Date(ms).toLocaleDateString(language, { year: 'numeric', month: 'short', day: 'numeric' });
   } catch {
     return '';
   }
@@ -64,7 +64,7 @@ export const WEATHER_UI_ENABLED = false;
  */
 const LocationsScreen: React.FC<Props> = ({ onBack }) => {
   const endClearance = useListEndClearance();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const colors = useColors();
   const [locations, setLocations] = useState<LocationModel[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -152,7 +152,7 @@ const LocationsScreen: React.FC<Props> = ({ onBack }) => {
     const role = t(`locations.roles.${meta.labelKey}`);
     const sub =
       loc.role === 'travel' && loc.validUntil != null
-        ? `${role} · ${t('locations.until', { date: formatValidUntil(loc.validUntil) })}`
+        ? `${role} · ${t('locations.until', { date: formatValidUntil(loc.validUntil, i18n.language) })}`
         : role;
     return (
       <View key={loc.id} testID={`place-${loc.id}`} style={{ paddingVertical: 12, paddingLeft: 16, paddingRight: 4, gap: 10 }}>

@@ -34,7 +34,7 @@ export function CompactNewsCard({ card }: { card: Exclude<OnboardingCard, FactCa
             <ArticleCompactCardBase
                 {...common}
                 imageUrl={a.image_url}
-                titleEnglish={a.title_en ?? undefined}
+                titleEnglish={a.title_en_internal_only ?? a.title_en ?? undefined}
                 titleOriginal={a.title}
                 sourceLanguage={a.original_language_code ?? undefined}
                 pubDate={a.pubDate}

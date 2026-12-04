@@ -89,6 +89,9 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
             // (pre-topic) rows still fall back to that.
             const title = item.llmHeadline ?? item.topicText ?? item.fallbackTitle;
             const isLlmHeadline = !!(item.llmHeadline ?? item.topicText);
+            // Only an 'en' stamp is a fact: chat-staged labels carry the app language but are English.
+            // Anything else (and a fallback title, an article's in any language) is detected.
+            const titleLanguage = isLlmHeadline && item.labelLanguage === 'en' ? 'en' : null;
             const unseen = item.unseenCount ?? 0;
             const latest = latestMember(item.memberSnapshots, item.memberArticleIds);
             const updated = t('trackedStories.updatedAgo', {
@@ -128,6 +131,7 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                                 <View style={{ flex: 1, minWidth: 0 }}>
                                     <TranslatableDynamic
                                         text={title}
+                                        textLanguage={titleLanguage}
                                         numberOfLines={2}
                                         style={{ color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600' }}
                                     />

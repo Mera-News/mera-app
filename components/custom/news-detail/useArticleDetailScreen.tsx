@@ -62,7 +62,9 @@ export function useArticleDetailScreen({
     const savedOverride = useSavedOverride(article?._id ?? articleId);
     const isSaved = savedOverride ?? savedFromDb;
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    // Holds WHICH message, never its text: resolved at render so a language switch follows.
+    const [errorKey, setErrorKey] = useState<'articleUnavailable' | 'failedToLoad' | null>(null);
+    const error = errorKey ? t(`articleDetail.${errorKey}`) : null;
     // The server has no such article AND this device holds no snapshot: a definite 404, never a network failure.
     const [notFound, setNotFound] = useState(false);
     // The tick's icon state — a pure observer of the stored rows, same hook
@@ -188,7 +190,7 @@ export function useArticleDetailScreen({
     useEffect(() => {
         let cancelled = false;
         setIsLoading(true);
-        setError(null);
+        setErrorKey(null);
         setNotFound(false);
         setOfflineUnavailable(false);
         setSnapshotSource(null);
@@ -240,7 +242,7 @@ export function useArticleDetailScreen({
                         setSnapshotSource(snapshot.source);
                     } else {
                         setNotFound(true);
-                        setError(t('articleDetail.articleUnavailable'));
+                        setErrorKey('articleUnavailable');
                     }
                 })
                 .catch((err) => {
@@ -249,7 +251,7 @@ export function useArticleDetailScreen({
                         tags: { screen: 'ArticleDetailScreen', method: 'ttlSnapshotFallback' },
                         extra: { articleId },
                     });
-                    setError(t('articleDetail.articleUnavailable'));
+                    setErrorKey('articleUnavailable');
                 })
                 .finally(() => {
                     if (!cancelled) setIsLoading(false);
@@ -285,7 +287,7 @@ export function useArticleDetailScreen({
                     attemptOfflineFallback();
                     return;
                 }
-                setError(t('articleDetail.failedToLoad'));
+                setErrorKey('failedToLoad');
                 setIsLoading(false);
             });
         return () => {
@@ -297,7 +299,7 @@ export function useArticleDetailScreen({
         // offlineUnavailable empty state DOES retry, via the effect below
         // bumping retryNonce.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [articleId, t, retryNonce]);
+    }, [articleId, retryNonce]);
 
     // Auto-retry: once connectivity returns after the offlineUnavailable
     // empty state was shown, re-run the fetch effect above.

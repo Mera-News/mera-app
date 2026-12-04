@@ -195,7 +195,9 @@ export function useArticleSuggestionScreen({
     const savedOverride = useSavedOverride(articleSuggestionId);
     const isSaved = savedOverride ?? savedFromDb;
     const [isLoading, setIsLoading] = useState(!storeSuggestion);
-    const [error, setError] = useState<string | null>(null);
+    // Holds WHICH message, never its text: resolved at render so a language switch follows.
+    const [errorKey, setErrorKey] = useState<'storyUnavailable' | 'failedToLoad' | null>(null);
+    const error = errorKey ? t(`articleDetail.${errorKey}`) : null;
     const [showScrollToTop, setShowScrollToTop] = useState(false);
     // The tick's icon state — a pure observer of the stored rows, same hook
     // `FactCheckPanel` uses below. See ArticleDetailScreen for why two
@@ -336,7 +338,7 @@ export function useArticleSuggestionScreen({
     }, []);
 
     // The id this screen already purged, so a re-run of the load effect (it
-    // also depends on `storeSuggestion` and `t`) cannot delete twice.
+    // also depends on `storeSuggestion`) cannot delete twice.
     const purgedIdRef = useRef<string | null>(null);
 
     // Hydrate the suggestion from local DB if it wasn't already in the store
@@ -355,7 +357,7 @@ export function useArticleSuggestionScreen({
             .then((row) => {
                 if (cancelled) return;
                 if (!row) {
-                    setError(t('articleDetail.storyUnavailable'));
+                    setErrorKey('storyUnavailable');
                     // CONFIRMED gone: neither the feed table nor the saved
                     // table holds it, so drop the stale card from the feed.
                     // This is the ONLY place that deletes. A read that THREW
@@ -379,7 +381,7 @@ export function useArticleSuggestionScreen({
                     tags: { screen: 'ArticleSuggestionScreen', method: 'loadLocal' },
                     extra: { articleSuggestionId },
                 });
-                setError(t('articleDetail.failedToLoad'));
+                setErrorKey('failedToLoad');
             })
             .finally(() => {
                 if (!cancelled) setIsLoading(false);
@@ -387,7 +389,7 @@ export function useArticleSuggestionScreen({
         return () => {
             cancelled = true;
         };
-    }, [articleSuggestionId, storeSuggestion, t]);
+    }, [articleSuggestionId, storeSuggestion]);
 
     // Same-story siblings are surfaced two ways: `localEntries` groups the
     // user's own store rows that the feed collapsed and renders them as the head

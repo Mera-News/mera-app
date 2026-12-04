@@ -68,7 +68,7 @@ export default function NotificationSheetHost() {
                                     {new Date(note.at).toLocaleDateString(i18n.language, { day: 'numeric', month: 'short', year: 'numeric' })}
                                 </Text>
                                 {/* Release notes are free text: never through t(). */}
-                                <TranslatableDynamic text={note.message} style={{ color: c.ink, fontSize: 16, lineHeight: 24 }} />
+                                <TranslatableDynamic text={note.message} textLanguage="en" style={{ color: c.ink, fontSize: 16, lineHeight: 24 }} />
                             </View>
                         ))}
                     </ScrollView>

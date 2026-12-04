@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { sampleStories } from '@/components/custom/floating-chat/chat-samples';
-import { pageGroup } from '@/lib/onboarding-data/news-groups';
+import { pageGroup, titleOf } from '@/lib/onboarding-data/news-groups';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { translateText } from '@/lib/translation-service';
 
@@ -30,7 +30,7 @@ type Shown = { key: string; rows: string[]; fromMera: boolean };
 
 function titles(groups: OnboardingNews['groups'], kind: 'world' | 'country'): string[] {
     const cards = pageGroup(groups, kind)?.cards ?? [];
-    return cards.flatMap((c) => (c.kind === 'headline' ? [c.article.title_en || c.article.title] : [])).slice(0, HEADLINES);
+    return cards.flatMap((c) => (c.kind === 'headline' ? [titleOf(c.article)] : [])).slice(0, HEADLINES);
 }
 
 async function vettedStories(seed: number, lang: string): Promise<string[]> {

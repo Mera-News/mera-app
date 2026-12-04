@@ -2,7 +2,7 @@ import i18next from 'i18next';
 import { AccessibilityInfo } from 'react-native';
 import type React from 'react';
 import logger from '@/lib/logger';
-import { TOAST_MIN_DURATION_MS, rearm } from './toast/toast-queue';
+import { TOAST_MIN_DURATION_MS, rearm, close as closeToast, useToastQueue } from './toast/toast-queue';
 import type { ToastTone } from '@/components/custom/toast/MeraToast';
 
 // The readable floor for any toast's lifetime lives with the queue.
@@ -68,6 +68,30 @@ export const UNDONE_HOLD_MS = 1400;
 /** How long the Undo toast waits for an undo in flight before its own timer may end it. */
 const UNDO_PENDING_MS = 10000;
 
+// Toasts that stay when the app language changes (the switch's own messages, a card written
+// in a language on purpose). Everything else is closed: its text was resolved in the old one.
+const pinnedToastIds = new Set<string>();
+/** Opt a toast out of the close on a language switch. Returns the id for chaining. */
+export function keepToastAcrossLanguageSwitch(id: string): string {
+    pinnedToastIds.add(id);
+    return id;
+}
+
+let watchingLanguage = false;
+function closeToastsOnLanguageSwitch(): void {
+    if (watchingLanguage) return;
+    watchingLanguage = true;
+    // Required at call time: the client store reaches the database (card graph stays jest-safe).
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { useAppLanguageStore } = require('@/lib/stores/app-language-store') as typeof import('@/lib/stores/app-language-store');
+    useAppLanguageStore.subscribe((state, prev) => {
+        if (state.appLanguage === prev.appLanguage) return;
+        for (const { id } of useToastQueue.getState().entries) {
+            if (!pinnedToastIds.has(id)) closeToast(id);
+        }
+    });
+}
+
 class ToastManager {
     private toastInstance: ToastFunction | null = null;
     private lastErrorTime = 0;
@@ -109,6 +133,7 @@ class ToastManager {
      */
     setToastInstance(toast: ToastFunction) {
         this.toastInstance = toast;
+        closeToastsOnLanguageSwitch();
     }
 
     /**

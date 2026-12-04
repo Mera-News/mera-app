@@ -143,8 +143,8 @@ const FeedbackRequestCard: React.FC<FeedbackRequestModalProps> = ({ id, onClose 
                     ) : null}
 
                     {question && phase.kind !== 'loading' && phase.kind !== 'load-error' ? (
-                        // The question is written in English on the server;
-                        // render it in the app's language like any server text.
+                        // The server localizes it to the app language and falls back to English, so its
+                        // language is unknown here: the service detects it.
                         <TranslatableDynamic text={question} style={styles.question} />
                     ) : null}
 

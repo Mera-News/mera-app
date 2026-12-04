@@ -47,13 +47,15 @@ export default function RequestUnblockModal({
   const [feedback, setFeedback] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Holds WHICH message, never its text: resolved at render so a language switch follows.
+  const [errorKey, setErrorKey] = useState<'alreadyPending' | 'error' | null>(null);
+  const errorMessage = errorKey ? t(`floatingChat.requestUnblock.${errorKey}`) : null;
 
   const resetAndClose = () => {
     setFeedback('');
     setIsSubmitting(false);
     setSubmitted(false);
-    setErrorMessage(null);
+    setErrorKey(null);
     onClose();
   };
 
@@ -62,7 +64,7 @@ export default function RequestUnblockModal({
     if (!trimmed || isSubmitting) return;
 
     setIsSubmitting(true);
-    setErrorMessage(null);
+    setErrorKey(null);
 
     try {
       const transcript = await fetchMessagesForConversation(conversationId);
@@ -87,14 +89,14 @@ export default function RequestUnblockModal({
       // into its pending state rather than showing a hard error.
       if (/pending/i.test(message)) {
         setSubmitted(true);
-        setErrorMessage(t('floatingChat.requestUnblock.alreadyPending'));
+        setErrorKey('alreadyPending');
         onSubmitted();
       } else {
         logger.captureException(error, {
           tags: { component: 'RequestUnblockModal', method: 'handleSubmit' },
           extra: { userId },
         });
-        setErrorMessage(t('floatingChat.requestUnblock.error'));
+        setErrorKey('error');
       }
     } finally {
       setIsSubmitting(false);

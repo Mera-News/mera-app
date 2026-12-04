@@ -270,7 +270,7 @@ function ExportWizardModal<O extends object = ExportContentOptions>({
                             in the reader's language, never runtime-translated. */}
                         {item.title || item.titleOriginal ? (
                             <TranslatableDynamic
-                                text={item.title || t('feed.newsCluster')}
+                                text={item.title || item.titleOriginal || ''}
                                 originalText={item.titleOriginal}
                                 originalLanguage={item.language}
                                 size="sm"

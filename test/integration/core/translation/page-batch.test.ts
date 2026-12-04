@@ -100,7 +100,8 @@ describe('translatePageBatch', () => {
       mockOnTranslateTask.mockResolvedValue(keyed({ '0': 'Hallo' }));
 
       const feed = translateText('Feed headline', 'de');
-      await Promise.resolve();
+      // The feed call detects its source in the slot before it reaches the native module.
+      for (let i = 0; i < 10; i++) await Promise.resolve();
       const page = translatePageBatch(['Hello'], 'fr', 'de', { epoch: 0 });
       await new Promise((r) => setTimeout(r, 20));
       expect(mockOnTranslateTask).toHaveBeenCalledTimes(1);
@@ -126,7 +127,8 @@ describe('translatePageBatch', () => {
       mockOnTranslateTask.mockImplementationOnce(() => new Promise((r) => (finishFeed = r)));
 
       const feed = translateText('Feed headline', 'de');
-      await Promise.resolve();
+      // The feed call detects its source in the slot before it reaches the native module.
+      for (let i = 0; i < 10; i++) await Promise.resolve();
       const page = translatePageBatch(['Hello'], 'fr', 'de', { epoch: 0 });
       bumpPageEpoch();
       finishFeed({ translatedTexts: 'Titre' });
