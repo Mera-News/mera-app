@@ -89,7 +89,7 @@ jest.mock('@/lib/translation-service', () => {
         },
     };
 });
-const interestIn = (text: string, lang = 'mr') => mockInterest.get(mockKey(text, lang)) ?? 0;
+const interestIn = (text: string, lang = 'pt') => mockInterest.get(mockKey(text, lang)) ?? 0;
 
 // The app is in front (the queue is not paused).
 let mockQueueActive = true;
@@ -178,7 +178,7 @@ beforeEach(() => {
     mockQueueActive = true;
     page = createPageActiveSource(true);
     mockNextOutcome = () => new Promise(() => {});
-    useAppLanguageStore.setState({ appLanguage: 'mr', cache: new Map(), pending: new Set() });
+    useAppLanguageStore.setState({ appLanguage: 'pt', cache: new Map(), pending: new Set() });
 });
 
 describe('pending and failure fall back to English', () => {
@@ -238,7 +238,7 @@ describe('pending and failure fall back to English', () => {
         mockNextOutcome = async () => ({ status: 'failed' });
         await mount(detail());
         await findFailed();
-        await act(() => useAppLanguageStore.getState().cacheTranslation(EN, MR));
+        await act(() => useAppLanguageStore.getState().cacheTranslation(EN, MR, { forLanguage: 'pt', source: 'en' }));
         await waitFor(() => expect(screen.getByText(MR)).toBeTruthy());
         expect(screen.queryByTestId('translatable-failed')).toBeNull();
     });
@@ -257,15 +257,15 @@ describe('only a translation that arrives fades in', () => {
         await mount(card());
         await waitFor(() => expect(screen.getByTestId('translatable-pending')).toBeTruthy());
         await act(() => {
-            useAppLanguageStore.getState().removePending(EN);
-            useAppLanguageStore.getState().cacheTranslation(EN, MR);
+            useAppLanguageStore.getState().removePending(EN, 'pt');
+            useAppLanguageStore.getState().cacheTranslation(EN, MR, { forLanguage: 'pt', source: 'en' });
         });
         await waitFor(() => expect(screen.getByText(MR)).toBeTruthy());
         expect(fades(MR)).toBe(true);
     });
 
     it('a translation already held at mount (a row scrolled back in) is drawn at rest', async () => {
-        await act(() => useAppLanguageStore.getState().cacheTranslation(EN, MR));
+        await act(() => useAppLanguageStore.getState().cacheTranslation(EN, MR, { forLanguage: 'pt', source: 'en' }));
         await mount(card());
         expect(screen.getByText(MR)).toBeTruthy();
         await settle();
@@ -358,8 +358,8 @@ describe('re-asking', () => {
         await mount(detail());
         await findFailed();
         await act(() => {
-            useAppLanguageStore.getState().cacheTranslation(EN, MR);
-            setTextFailed(EN, 'mr', false);
+            useAppLanguageStore.getState().cacheTranslation(EN, MR, { forLanguage: 'pt', source: 'en' });
+            setTextFailed(EN, 'pt', false);
         });
         await waitFor(() => expect(screen.getByText(MR)).toBeTruthy());
         expect(screen.queryByTestId('translatable-failed', { includeHiddenElements: true })).toBeNull();
@@ -538,9 +538,9 @@ describe('the visibility check runs only for text that needs translation', () =>
         await mount(detail());
         await advance(500);
         expect(mockTranslate).not.toHaveBeenCalled();
-        await act(async () => useAppLanguageStore.setState({ appLanguage: 'mr' }));
+        await act(async () => useAppLanguageStore.setState({ appLanguage: 'pt' }));
         await advance(500);
-        expect(mockTranslate).toHaveBeenCalledWith(EN, 'mr');
+        expect(mockTranslate).toHaveBeenCalledWith(EN, 'pt');
     });
 
     it('a suppression that lifts asks for the translation without a scroll tick', async () => {
@@ -551,6 +551,6 @@ describe('the visibility check runs only for text that needs translation', () =>
         mockGated = false;
         await view.rerender(detail());
         await advance(500);
-        expect(mockTranslate).toHaveBeenCalledWith(EN, 'mr');
+        expect(mockTranslate).toHaveBeenCalledWith(EN, 'pt');
     });
 });

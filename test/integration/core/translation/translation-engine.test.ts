@@ -50,6 +50,9 @@ import {
 } from '@/lib/translation-queue';
 import { act, renderHook } from '@testing-library/react-native';
 import { DEVICE_VERIFIED_LANGUAGES_KEY, loadDeviceVerifiedLanguages } from '@/lib/translation-device-verified';
+// Required late: loading the store registers its late sink, which a test earlier in this file replaces.
+const translationCacheKey = (text: string, source: string | null) =>
+    (require('@/lib/stores/app-language-store') as typeof import('@/lib/stores/app-language-store')).translationCacheKey(text, source);
 
 /** Open the iOS gate for a language the way production does: one successful probe. */
 async function openGate(code: string): Promise<void> {
@@ -100,7 +103,7 @@ describe('a native answer that lands after the JS timeout', () => {
 
         native.resolve({ translatedTexts: 'Bonjour le monde' });
         await jest.advanceTimersByTimeAsync(0);
-        expect(sink).toHaveBeenCalledWith('Hello world', 'fr', 'Bonjour le monde');
+        expect(sink).toHaveBeenCalledWith('Hello world', 'fr', 'Bonjour le monde', null);
     });
 
     it('is cached by the app language store while the reader is still in that language', async () => {
@@ -116,7 +119,7 @@ describe('a native answer that lands after the JS timeout', () => {
         await p;
         native.resolve({ translatedTexts: 'Titre tardif' });
         await jest.advanceTimersByTimeAsync(0);
-        expect(useAppLanguageStore.getState().cache.get('Late title')).toBe('Titre tardif');
+        expect(useAppLanguageStore.getState().cache.get(translationCacheKey('Late title', null))).toBe('Titre tardif');
 
         // A switch away means the late text is for a language nobody reads now.
         useAppLanguageStore.setState({ appLanguage: 'de', cache: new Map() });
@@ -127,7 +130,7 @@ describe('a native answer that lands after the JS timeout', () => {
         await q;
         second.resolve({ translatedTexts: 'Autre titre' });
         await jest.advanceTimersByTimeAsync(0);
-        expect(useAppLanguageStore.getState().cache.get('Other title')).toBeUndefined();
+        expect(useAppLanguageStore.getState().cache.get(translationCacheKey('Other title', null))).toBeUndefined();
     });
 });
 
@@ -492,7 +495,7 @@ describe('batching a screenful into one native call', () => {
         for (let i = 7; i >= 0; i--) answers[String(i)] = `fr:Slow ${i}`;
         slow.resolve({ translatedTexts: answers });
         await jest.advanceTimersByTimeAsync(0);
-        for (const t of texts) expect(sink).toHaveBeenCalledWith(t, 'fr', `fr:${t}`);
+        for (const t of texts) expect(sink).toHaveBeenCalledWith(t, 'fr', `fr:${t}`, null);
         expect(isTranslationBlocked('fr')).toBe(false);
     });
 

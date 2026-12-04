@@ -1,6 +1,6 @@
 import { onPrepareTranslation, onTranslateTask } from 'expo-translate-text';
 import { mlkitTranslate } from '@/lib/lang-packs';
-import { getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
+import { getModel, getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import * as Device from 'expo-device';
 import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
@@ -8,7 +8,7 @@ import logger from '@/lib/logger';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
 import { getLanguageNameIn } from '@/lib/algorithms/language-names';
 import { sleep } from '@/lib/utils/sleep';
-import { langPackStatus } from '@/lib/lang-packs';
+import { detectLanguage, langPackStatus } from '@/lib/lang-packs';
 import {
     __resetDeviceVerifiedLanguagesForTests,
     clearDeviceVerifiedLanguage,
@@ -174,11 +174,11 @@ export function mlkitFeed(targetLangCode: string): boolean {
  * The feed never reaches this with a model missing (isNativeCallGated skips it and the launch
  * download fetches the pair). Only the language-switch probe can: it downloads inside its own 90s call.
  */
-async function mlkitFeedCall(input: NativeInput, targetLangCode: string): Promise<{ translatedTexts?: unknown }> {
+async function mlkitFeedCall(input: NativeInput, targetLangCode: string, sourceLangCode: string): Promise<{ translatedTexts?: unknown }> {
     const tgt = mlkitCodeOf(targetLangCode) as string;
-    if (!(await getModels(['en', tgt]))) throw new Error('Language models did not download');
+    if (!(await getModels([sourceLangCode, tgt]))) throw new Error('Language models did not download');
     const keys = typeof input === 'string' ? null : Object.keys(input);
-    const out = await mlkitTranslate(keys ? keys.map((k) => (input as Record<string, string>)[k]) : [input as string], 'en', tgt);
+    const out = await mlkitTranslate(keys ? keys.map((k) => (input as Record<string, string>)[k]) : [input as string], sourceLangCode, tgt);
     return { translatedTexts: keys ? Object.fromEntries(keys.map((k, i) => [k, out[i]])) : out[0] };
 }
 
@@ -367,8 +367,12 @@ export function canTranslateIntoLanguage(
     if (Platform.OS !== 'ios') return false;
     // ML Kit runs on the app's minimum iOS, so Apple's per-language iOS floor does not apply.
     if (mlkitFeed(targetLangCode)) return true;
+    return appleSupportsLanguage(targetLangCode, osMajorOverride);
+}
 
-    const canonical = canonicalizeLanguageCode(targetLangCode) ?? targetLangCode;
+/** Apple's per-language iOS floor, the same in both directions. */
+function appleSupportsLanguage(code: string, osMajorOverride?: number): boolean {
+    const canonical = canonicalizeLanguageCode(code) ?? code;
     const required = IOS_TRANSLATION_MIN_VERSION[canonical]
         ?? IOS_TRANSLATION_MIN_VERSION[primarySubtag(canonical)];
     if (required === undefined) return false;
@@ -482,10 +486,15 @@ const joinable = new Map<string, Promise<TranslationResult>>();
 export const TRANSLATION_RETRY_BACKOFF_MS = [30_000, 120_000, 600_000] as const;
 /** Behind every fresh request (visibilityPriority tops out near 1e5 plus the offset). */
 const RETRY_PRIORITY = 1e12;
-const textKey = (text: string, targetLangCode: string): string => `${targetLangCode}\u0000${text}`;
-const keyParts = (key: string): [string, string] => {
-    const cut = key.indexOf('\u0000');
-    return [key.slice(cut + 1), key.slice(0, cut)];
+/** The language the caller says `text` is written in, canonical; null when it is left to detection. */
+const normalizeSource = (source: string | null | undefined): string | null =>
+    source ? (canonicalizeLanguageCode(source) ?? source) : null;
+const textKey = (text: string, targetLangCode: string, source?: string | null): string =>
+    `${targetLangCode}\u0000${normalizeSource(source) ?? ''}\u0000${text}`;
+const keyParts = (key: string): [string, string, string | null] => {
+    const a = key.indexOf('\u0000');
+    const b = key.indexOf('\u0000', a + 1);
+    return [key.slice(b + 1), key.slice(0, a), key.slice(a + 1, b) || null];
 };
 
 /** Nodes visibly showing this text as failed, with their gate open. */
@@ -500,20 +509,20 @@ function notifyFailed(key: string): void {
  * True when this text's retries are spent: {@link translateTextDetailed} would
  * answer 'failed' at once, with no native call, for the rest of the session.
  */
-export function isTextFailureExhausted(text: string, targetLangCode: string): boolean {
-    return (textAttempts.get(textKey(text, targetLangCode))?.failed ?? 0) > TRANSLATION_RETRY_BACKOFF_MS.length;
+export function isTextFailureExhausted(text: string, targetLangCode: string, source?: string | null): boolean {
+    return (textAttempts.get(textKey(text, targetLangCode, source))?.failed ?? 0) > TRANSLATION_RETRY_BACKOFF_MS.length;
 }
 
 /** When the next attempt is allowed (epoch ms); null when the text has not failed or is exhausted. */
-export function getRetryDueAt(text: string, targetLangCode: string): number | null {
-    const entry = textAttempts.get(textKey(text, targetLangCode));
-    if (!entry?.lastFailed || isTextFailureExhausted(text, targetLangCode)) return null;
+export function getRetryDueAt(text: string, targetLangCode: string, source?: string | null): number | null {
+    const entry = textAttempts.get(textKey(text, targetLangCode, source));
+    if (!entry?.lastFailed || isTextFailureExhausted(text, targetLangCode, source)) return null;
     return entry.dueAt;
 }
 
 /** True while the text's last outcome is 'failed', whether it is waiting to retry or exhausted. */
-export function useTextTranslationFailed(text: string, targetLangCode: string): boolean {
-    const key = textKey(text, targetLangCode);
+export function useTextTranslationFailed(text: string, targetLangCode: string, source?: string | null): boolean {
+    const key = textKey(text, targetLangCode, source);
     return useSyncExternalStore(
         (listener) => {
             let set = failedListeners.get(key);
@@ -537,8 +546,8 @@ export function useTextTranslationFailed(text: string, targetLangCode: string): 
  * (focused, page active, queue active). Ref-counted; the returned function
  * releases. An owed retry goes into the queue the moment interest rises.
  */
-export function retainTranslationInterest(text: string, targetLangCode: string): () => void {
-    const key = textKey(text, targetLangCode);
+export function retainTranslationInterest(text: string, targetLangCode: string, source?: string | null): () => void {
+    const key = textKey(text, targetLangCode, source);
     interest.set(key, (interest.get(key) ?? 0) + 1);
     runOwedRetry(key);
     let released = false;
@@ -551,12 +560,22 @@ export function retainTranslationInterest(text: string, targetLangCode: string):
     };
 }
 
-function attemptsFor(text: string, targetLangCode: string): TextAttempts {
-    const key = textKey(text, targetLangCode);
+/** Most texts the retry ledger remembers; past it the oldest idle ones are forgotten (they may be asked afresh). */
+const MAX_TEXT_ATTEMPTS = 5000;
+
+function attemptsFor(text: string, targetLangCode: string, source?: string | null): TextAttempts {
+    const key = textKey(text, targetLangCode, source);
     let entry = textAttempts.get(key);
     if (!entry) {
         entry = { failed: 0, noBatch: false, dueAt: null, lastFailed: false, owed: false, timer: null };
         textAttempts.set(key, entry);
+        if (textAttempts.size > MAX_TEXT_ATTEMPTS) {
+            // Map order is insertion order: the oldest first. A scheduled retry or a watched text stays.
+            for (const [k, e] of textAttempts) {
+                if (textAttempts.size <= MAX_TEXT_ATTEMPTS) break;
+                if (k !== key && !e.timer && !interest.has(k)) textAttempts.delete(k);
+            }
+        }
     }
     return entry;
 }
@@ -571,9 +590,9 @@ function startAttempt(key: string): void {
 }
 
 /** A real attempt ended 'failed': count it and schedule the next step, if any. */
-function recordTextFailure(text: string, targetLangCode: string): void {
-    const key = textKey(text, targetLangCode);
-    const entry = attemptsFor(text, targetLangCode);
+function recordTextFailure(text: string, targetLangCode: string, source?: string | null): void {
+    const key = textKey(text, targetLangCode, source);
+    const entry = attemptsFor(text, targetLangCode, source);
     entry.failed += 1;
     entry.lastFailed = true;
     if (entry.timer) clearTimeout(entry.timer);
@@ -593,13 +612,14 @@ function recordTextFailure(text: string, targetLangCode: string): void {
     notifyFailed(key);
 }
 
-function recordTextSuccess(text: string, targetLangCode: string): void {
-    const key = textKey(text, targetLangCode);
+function recordTextSuccess(text: string, targetLangCode: string, source?: string | null): void {
+    const key = textKey(text, targetLangCode, source);
     const entry = textAttempts.get(key);
-    if (!entry || (!entry.lastFailed && entry.failed === 0)) return;
+    if (!entry) return;
     if (entry.timer) clearTimeout(entry.timer);
-    Object.assign(entry, { failed: 0, dueAt: null, lastFailed: false, owed: false, timer: null });
-    notifyFailed(key);
+    // Answered: the ledger forgets the text, so it does not grow with every text that ever failed once.
+    textAttempts.delete(key);
+    if (entry.lastFailed) notifyFailed(key);
 }
 
 /** Put an owed retry into the queue, if someone is looking and the app is in front. */
@@ -607,16 +627,17 @@ function runOwedRetry(key: string): void {
     const entry = textAttempts.get(key);
     if (!entry?.owed || !(interest.get(key)! > 0) || !isTranslationQueueActive()) return;
     entry.owed = false;
-    const [text, targetLangCode] = keyParts(key);
+    const [text, targetLangCode, source] = keyParts(key);
     // Epoch-exempt: a retry's gate is interest, checked again at dispatch, not
     // the route. A route change (a pop) would drop it while the row stays
     // visible, and with interest unchanged nothing would ask again.
     void translateTextDetailed(text, targetLangCode, {
+        source,
         priority: RETRY_PRIORITY,
         epochScoped: false,
         onlyWhile: () => (interest.get(key) ?? 0) > 0,
     }).then((result) => {
-        if (result.status === 'ok' && result.text != null) deliverLate(text, targetLangCode, result.text);
+        if (result.status === 'ok' && result.text != null) deliverLate(text, targetLangCode, result.text, source);
         else if (result.status === 'dropped' || result.status === 'skipped') {
             // Not an attempt: still owed, for the next rise of interest, return to
             // the front, or lift of the breaker.
@@ -751,7 +772,7 @@ function runQuietReverify(targetLangCode: string, step: number): void {
         try {
             const raw = await callNativeWithTimeout(
                 REVERIFY_SAMPLE,
-                nativeSourceLangCode(),
+                assumedSourceLangCode(),
                 targetLangCode,
                 TRANSLATE_CALL_TIMEOUT_MS,
                 ctx,
@@ -906,6 +927,7 @@ export function __resetTranslationStateForTests(): void {
     failedListeners.clear();
     joinable.clear();
     abandoned.clear();
+    detections.clear();
     blockedLanguages.clear();
     verifiedLanguages.clear();
     availabilityListeners.clear();
@@ -1079,16 +1101,16 @@ export const TRANSLATION_STARTUP_VERIFY_TIMEOUT_MS = 20_000;
  * thrown away. A setter, not an import: `app-language-store` (which owns the
  * cache) imports this module, so importing it back would close a cycle.
  */
-export type LateTranslationSink = (text: string, targetLangCode: string, translated: string) => void;
+export type LateTranslationSink = (text: string, targetLangCode: string, translated: string, source?: string | null) => void;
 let lateTranslationSink: LateTranslationSink | null = null;
 
 export function setLateTranslationSink(sink: LateTranslationSink | null): void {
     lateTranslationSink = sink;
 }
 
-function deliverLate(text: string, targetLangCode: string, translated: string): void {
+function deliverLate(text: string, targetLangCode: string, translated: string, source: string | null = null): void {
     try {
-        lateTranslationSink?.(text, targetLangCode, translated);
+        lateTranslationSink?.(text, targetLangCode, translated, source);
     } catch {
         // a cache write must never break the native completion path
     }
@@ -1111,6 +1133,9 @@ class TranslationTimeoutError extends Error {
  */
 /** One native request: a single string, or a batch keyed "0".."n-1" (see {@link runTranslationBatch}). */
 type NativeInput = string | Record<string, string>;
+/** The source each text of a native call is keyed by (the caller's, not the detected one). */
+type KeySourceOf = (text: string) => string | null;
+const NO_KEY_SOURCE: KeySourceOf = () => null;
 
 /** Read one keyed answer of a batch. Missing or not a string means that item failed. */
 function keyedAnswer(raw: unknown, key: string): string | null {
@@ -1127,12 +1152,12 @@ function keyedAnswer(raw: unknown, key: string): string | null {
  */
 const abandoned = new Map<string, Promise<string | null>>();
 
-function rememberAbandoned(input: NativeInput, targetLangCode: string, settled: Promise<unknown>): void {
+function rememberAbandoned(input: NativeInput, targetLangCode: string, settled: Promise<unknown>, keySourceOf: KeySourceOf): void {
     const texts: [string, (raw: unknown) => string | null][] = typeof input === 'string'
         ? [[input, (raw) => (typeof raw === 'string' ? raw : null)]]
         : Object.keys(input).map((key) => [input[key], (raw) => keyedAnswer(raw, key)]);
     for (const [text, answerOf] of texts) {
-        const key = textKey(text, targetLangCode);
+        const key = textKey(text, targetLangCode, keySourceOf(text));
         const answer = settled.then(answerOf);
         abandoned.set(key, answer);
         void answer.then(() => {
@@ -1149,8 +1174,9 @@ function callNativeWithTimeout(
     ctx?: TranslationTaskContext,
     // false for page batches: their late answers must not touch the feed's verified set, cache or abandoned map
     feed = true,
+    keySourceOf: KeySourceOf = NO_KEY_SOURCE,
 ): Promise<unknown> {
-    const call: Promise<{ translatedTexts?: unknown } | undefined> = feed && mlkitFeed(targetLangCode) ? mlkitFeedCall(input, targetLangCode) : onTranslateTask({
+    const call: Promise<{ translatedTexts?: unknown } | undefined> = feed && mlkitFeed(targetLangCode) ? mlkitFeedCall(input, targetLangCode, sourceLangCode) : onTranslateTask({
         input,
         // The app's canonical code is NOT always what the native translator
         // accepts — see nativeTargetLangCode. Every other use of
@@ -1194,7 +1220,7 @@ function callNativeWithTimeout(
                 texts: late.length,
             });
             recordTranslationSuccess(targetLangCode);
-            for (const [text, translated] of late) deliverLate(text, targetLangCode, translated);
+            for (const [text, translated] of late) deliverLate(text, targetLangCode, translated, keySourceOf(text));
         },
         () => {
             // Late failure: a timeout is never counted, and neither is this.
@@ -1211,7 +1237,7 @@ function callNativeWithTimeout(
                     new Promise((r) => setTimeout(() => r(undefined), NATIVE_SETTLE_CEILING_MS)),
                 ]);
                 ctx.holdSlotUntil(settled);
-                if (feed) rememberAbandoned(input, targetLangCode, settled);
+                if (feed) rememberAbandoned(input, targetLangCode, settled, keySourceOf);
             }
             reject(new TranslationTimeoutError(timeoutMs));
         }, timeoutMs);
@@ -1273,12 +1299,99 @@ function nativeCallRefused(targetLangCode: string, isProbe: boolean): boolean {
 }
 
 /**
- * The source language the native call declares. Fixed per platform, which is
- * why a batch groups by target alone: grouping by target IS grouping by the
- * (source, target) pair. See the comment at the single-call site.
+ * The source the native call declares when nothing says what the text is written in and nothing could
+ * detect it: English on iOS (this app's titles are English), 'auto' on Android (the Kotlin bridge runs its
+ * own language ID; iOS has no 'auto' and would show its own "select a language" sheet).
  */
-function nativeSourceLangCode(): string {
+function assumedSourceLangCode(): string {
     return Platform.OS === 'android' ? 'auto' : 'en';
+}
+
+/** Same language; Simplified and Traditional Chinese are two. */
+function sameLanguage(a: string, b: string): boolean {
+    const ca = canonicalizeLanguageCode(a) ?? a;
+    const cb = canonicalizeLanguageCode(b) ?? b;
+    if (ca === cb) return true;
+    const primary = primarySubtag(ca);
+    return primary !== 'zh' && primary === primarySubtag(cb);
+}
+
+/** Whether this phone's translator for the target can read the source language at all. */
+function canTranslateFrom(source: string, targetLangCode: string): boolean {
+    if (Platform.OS === 'android') return canTranslateIntoLanguage(source);
+    if (mlkitFeed(targetLangCode)) return mlkitCodeOf(source) !== null;
+    return appleSupportsLanguage(source);
+}
+
+/** The source code the native module takes: ML Kit's own on iOS ML Kit, the bare subtag on Android. */
+function nativeSourceCode(source: string, targetLangCode: string): string {
+    if (Platform.OS === 'android') return primarySubtag(canonicalizeLanguageCode(source) ?? source);
+    if (mlkitFeed(targetLangCode)) return mlkitCodeOf(source) as string;
+    return canonicalizeLanguageCode(source) ?? source;
+}
+
+const MAX_DETECTIONS = 2000;
+/** What detectLanguage said per text (null: it could not tell), bounded, oldest out first. */
+const detections = new Map<string, string | null>();
+
+async function detectSource(text: string, fresh = false): Promise<string | null> {
+    if (!fresh && detections.has(text)) return detections.get(text) as string | null;
+    const found = await detectLanguage(text.slice(0, 300));
+    const lang = found && found !== 'und' ? found : null;
+    detections.delete(text);
+    detections.set(text, lang);
+    if (detections.size > MAX_DETECTIONS) detections.delete(detections.keys().next().value as string);
+    return lang;
+}
+
+/** What a native call needs to know about the text's source. `assumed`: nothing said or detected it. */
+interface ResolvedSource {
+    readonly code: string;
+    readonly assumed: boolean;
+}
+/** The text is already in the target language: no call. */
+const SAME = Symbol('mera.translation.same');
+/** This phone cannot translate from the text's language (or the translator only echoes it): show it as written. */
+const UNTRANSLATABLE = Symbol('mera.translation.untranslatable');
+type Untranslatable = typeof UNTRANSLATABLE;
+
+/** The native code for a known source, kicking its model download when ML Kit lacks it (never awaited here: this runs in the slot). */
+function readySourceCode(source: string, targetLangCode: string): string | Untranslatable | Skipped {
+    if (!canTranslateFrom(source, targetLangCode)) return UNTRANSLATABLE;
+    const code = nativeSourceCode(source, targetLangCode);
+    if (mlkitFeed(targetLangCode) && !modelsOnPhone([code])) {
+        void getModel(code);
+        return SKIPPED;
+    }
+    return code;
+}
+
+/**
+ * Run inside the one slot, so a detection is never parallel native work. `given` is the caller's
+ * language; without one the text is detected (cached), and a text nothing can place keeps today's
+ * assumption.
+ */
+async function resolveSource(
+    text: string,
+    targetLangCode: string,
+    given: string | null,
+    isProbe: boolean,
+): Promise<ResolvedSource | typeof SAME | Untranslatable | Skipped> {
+    const lang = given ?? (isProbe ? null : await detectSource(text));
+    if (!lang) return { code: assumedSourceLangCode(), assumed: true };
+    if (sameLanguage(lang, targetLangCode)) return SAME;
+    const code = readySourceCode(lang, targetLangCode);
+    return typeof code === 'string' ? { code, assumed: false } : code;
+}
+
+/** A translator that answers with its input has not translated it. */
+const echoes = (text: string, answer: string): boolean => answer.trim() === text.trim();
+
+/** After an echo from an assumed source: a different language the text detects as now, or null. */
+async function redetectSource(text: string, targetLangCode: string, usedCode: string): Promise<string | null> {
+    const lang = await detectSource(text, true);
+    if (!lang || sameLanguage(lang, targetLangCode) || !canTranslateFrom(lang, targetLangCode)) return null;
+    return nativeSourceCode(lang, targetLangCode) === usedCode ? null : lang;
 }
 
 export type TranslationProbeOutcome =
@@ -1400,6 +1513,11 @@ export interface TranslateOptions {
      * gate is the reader's interest, not the route.
      */
     readonly onlyWhile?: () => boolean;
+    /**
+     * The language `text` is written in, when the caller knows it. Without it the service detects it
+     * inside the slot. Part of every per-text key (failures, joins, abandoned calls).
+     */
+    readonly source?: string | null;
 }
 
 /**
@@ -1408,13 +1526,16 @@ export interface TranslateOptions {
  * `skipped` is NOT a failure either: no native call was made (gate, breaker,
  * unsupported language or device), so nothing about this TEXT was learned.
  *
+ * `untranslatable` is NOT a failure either: this phone cannot translate from the text's language, or its
+ * translator only echoed the text. Show it as written, with no glyph and no retry; nothing is cached.
+ *
  * `dropped` is NOT a failure and must never be treated as one: the route moved
  * on before the call was ever made, so the text is exactly as translatable as
  * it was a moment ago. A caller that latches on `dropped` (as a naive "we tried
  * and got nothing" would) leaves the node showing English for the rest of the
  * session — see TranslatableDynamic, which clears its fired-latch on it.
  */
-export type TranslationOutcome = 'ok' | 'failed' | 'dropped' | 'skipped';
+export type TranslationOutcome = 'ok' | 'failed' | 'dropped' | 'skipped' | 'untranslatable';
 
 /** No native attempt was made: the language is gated (unverified on iOS), unsupported, the device cannot
  *  translate, or the breaker is open. Distinct from `failed`, which means a native attempt was made and its
@@ -1442,20 +1563,29 @@ export function translateTextDetailed(
     const isProbe = options.isProbe === true;
     const timeoutMs = options.timeoutMs
         ?? (isProbe ? TRANSLATION_PROBE_TIMEOUT_MS : TRANSLATE_CALL_TIMEOUT_MS);
+    const keySource = normalizeSource(options.source);
+    // A known source whose ML Kit model is not on the phone downloads through the models store, here,
+    // never from inside the slot; the call then goes on as if it had been there.
+    if (!isProbe && keySource && mlkitFeed(targetLangCode) && canTranslateIntoLanguage(targetLangCode)
+        && !sameLanguage(keySource, targetLangCode) && canTranslateFrom(keySource, targetLangCode)
+        && !modelsOnPhone([nativeSourceCode(keySource, targetLangCode)])) {
+        return getModel(nativeSourceCode(keySource, targetLangCode)).then((got): Promise<TranslationResult> =>
+            got ? translateTextDetailed(text, targetLangCode, options) : Promise.resolve({ status: 'skipped', text: null }));
+    }
     if (isProbe) {
         probeTimedOut.set(targetLangCode, false);
         probeErrors.set(targetLangCode, null);
     } else {
         // Exhausted, or asked before its retry is due: failed at once, no
         // native call, and the schedule does not move.
-        const entry = textAttempts.get(textKey(text, targetLangCode));
+        const entry = textAttempts.get(textKey(text, targetLangCode, keySource));
         if (entry?.lastFailed && (entry.dueAt == null || Date.now() < entry.dueAt)) {
             return Promise.resolve({ status: 'failed', text: null });
         }
     }
     // The same text asked again while its call is still queued or running
     // joins that call instead of queueing a second one.
-    const joinKey = isProbe ? null : textKey(text, targetLangCode);
+    const joinKey = isProbe ? null : textKey(text, targetLangCode, keySource);
     const joined = joinKey ? joinable.get(joinKey) : undefined;
     if (joined) return joined;
     // Its last call was abandoned at the timeout but is still open: take that
@@ -1466,7 +1596,7 @@ export function translateTextDetailed(
             answer == null ? { status: 'failed', text: null } : { status: 'ok', text: answer });
     }
 
-    const task = async (ctx: TranslationTaskContext): Promise<string | null | Skipped | typeof DROPPED> => {
+    const task = async (ctx: TranslationTaskContext): Promise<string | null | Skipped | Untranslatable | typeof DROPPED> => {
         // A failure that lands while the app is away, or on a call that spanned
         // a background, says nothing about the text: iOS tears translation
         // sessions down on backgrounding. It is a drop, and it never counts.
@@ -1482,145 +1612,149 @@ export function translateTextDetailed(
         // retried after failing must not count again, or a few bad strings
         // retried in a row would block the whole language for the session.
         const chargeBreaker = (message: string | null): void => {
-            if (isProbe || (textAttempts.get(textKey(text, targetLangCode))?.failed ?? 0) === 0) {
+            if (isProbe || (textAttempts.get(textKey(text, targetLangCode, keySource))?.failed ?? 0) === 0) {
                 recordTranslationFailure(targetLangCode, message);
             }
         };
 
         const retryDelays = retryDelaysFor(targetLangCode);
-        // Android's Kotlin bridge treats the literal string 'auto' as a
-        // signal to run its own silent language-ID step first — no user-
-        // facing UI. iOS has no equivalent: passing 'auto' isn't a real
-        // BCP-47 tag (Swift feeds it straight into `Locale.Language`) and
-        // fails outright, while omitting sourceLangCode (nil source) lets
-        // Apple's Translation framework auto-detect — but when it can't
-        // confidently detect the source, it presents its own disruptive
-        // native "select a language" bottom sheet. Since `text` is always
-        // meant to be English by this app's design (title_en, description_en,
-        // reason are all English-sourced fields), iOS always declares 'en'
-        // and lets a wrong assumption fail quietly through the retry/catch/
-        // log path below instead of surfacing OS UI.
-        const sourceLangCode = nativeSourceLangCode();
-        for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
-            try {
-                const raw = await callNativeWithTimeout(
-                    text,
-                    sourceLangCode,
-                    targetLangCode,
-                    timeoutMs,
-                    ctx,
-                );
-                const translated = typeof raw === 'string' ? raw : null;
-                if (translated == null && wasAway()) return DROPPED;
-                if (translated == null) {
-                    logger.warn('[TranslationService] Translation returned no text', {
+        const resolved = await resolveSource(text, targetLangCode, keySource, isProbe);
+        if (resolved === SAME) return text;
+        if (typeof resolved === 'symbol') return resolved;
+
+        const runLoop = async (sourceLangCode: string): Promise<string | null | typeof DROPPED> => {
+            for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+                try {
+                    const raw = await callNativeWithTimeout(
+                        text,
+                        sourceLangCode,
+                        targetLangCode,
+                        timeoutMs,
+                        ctx,
+                    );
+                    const translated = typeof raw === 'string' ? raw : null;
+                    if (translated == null && wasAway()) return DROPPED;
+                    if (translated == null) {
+                        logger.warn('[TranslationService] Translation returned no text', {
+                            textPreview: text.slice(0, 20),
+                            sourceLangCode,
+                            targetLangCode,
+                            attempt,
+                        });
+                        // Counts as a failure: the caller gets nothing back, so
+                        // repeating it for the next 40 strings helps no one.
+                        if (isProbe) probeErrors.set(targetLangCode, 'translator returned no text');
+                        chargeBreaker('translator returned no text');
+                    } else {
+                        recordTranslationSuccess(targetLangCode);
+                    }
+                    return translated;
+                } catch (err) {
+                    if (isProbe) {
+                        probeErrors.set(
+                            targetLangCode,
+                            err instanceof Error ? err.message : String(err),
+                        );
+                        if (err instanceof TranslationTimeoutError) {
+                            probeTimedOut.set(targetLangCode, true);
+                        }
+                    }
+                    if (wasAway()) return DROPPED;
+                    logger.warn('[TranslationService] Translation attempt failed', {
                         textPreview: text.slice(0, 20),
                         sourceLangCode,
                         targetLangCode,
                         attempt,
+                        error: err instanceof Error ? err.message : String(err),
+                        // The native module's own code (MODEL_DOWNLOAD_FAILED, LANGUAGE_ID_FAILED, ...).
+                        code: (err as { code?: string } | null)?.code,
                     });
-                    // Counts as a failure: the caller gets nothing back, so
-                    // repeating it for the next 40 strings helps no one.
-                    if (isProbe) probeErrors.set(targetLangCode, 'translator returned no text');
-                    chargeBreaker('translator returned no text');
-                } else {
-                    recordTranslationSuccess(targetLangCode);
-                }
-                return translated;
-            } catch (err) {
-                if (isProbe) {
-                    probeErrors.set(
-                        targetLangCode,
-                        err instanceof Error ? err.message : String(err),
-                    );
-                    if (err instanceof TranslationTimeoutError) {
-                        probeTimedOut.set(targetLangCode, true);
-                    }
-                }
-                if (wasAway()) return DROPPED;
-                logger.warn('[TranslationService] Translation attempt failed', {
-                    textPreview: text.slice(0, 20),
-                    sourceLangCode,
-                    targetLangCode,
-                    attempt,
-                    error: err instanceof Error ? err.message : String(err),
-                    // The native module's own code (MODEL_DOWNLOAD_FAILED, LANGUAGE_ID_FAILED, ...).
-                    code: (err as { code?: string } | null)?.code,
-                });
-                // Only a cancellation is retried: the shared controller being
-                // overwritten, or iOS tearing the session down. Any other error is
-                // the translator's answer for this text and fails at once, and a
-                // timeout is never retried (the abandoned call is still running
-                // on the shared controller and a retry would overlap it).
-                if (attempt < retryDelays.length && isTransientTranslationError(err)) {
-                    await sleep(retryDelays[attempt]);
-                } else {
-                    const message = err instanceof Error ? err.message : String(err);
-                    if (err instanceof TranslationTimeoutError) {
-                        // Expected and self-healing, not a bug: the module's own
-                        // late-success handler (callNativeWithTimeout's `call.then`)
-                        // still verifies the language if the pack finishes
-                        // downloading after we gave up, and the probe path never
-                        // blocks permanently on a timeout. A breadcrumb is the
-                        // right weight — this must never page as an error.
-                        logger.warn('[TranslationService] Translation timed out', {
-                            textPreview: text.slice(0, 20),
-                            sourceLangCode,
-                            targetLangCode,
-                            isProbe,
-                        });
-                        // A timeout never counts toward the breaker: the call may
-                        // still succeed (late sink), and a slow pack is not a
-                        // broken one.
-                        return null;
-                    } else if (isProbe && /cancelled/i.test(message)) {
-                        // A cancelled probe is the reader dismissing Apple's
-                        // download sheet: their choice, not a defect.
-                        logger.warn('[TranslationService] Language probe cancelled', {
-                            sourceLangCode,
-                            targetLangCode,
-                        });
-                    } else if (/cancelled/i.test(message)) {
-                        // The native bridge's "operation was cancelled" is NOT the
-                        // user's cancel button — that path (useLanguageSwitch.cancel)
-                        // never touches this promise. It is a native-module defect
-                        // (expo-translate-text's shared hostingController, or the OS
-                        // tearing down the translation session on backgrounding) that
-                        // cannot be fixed from this repo. Kept at warning with a
-                        // stable fingerprint so every occurrence groups into ONE
-                        // issue rather than scattering across Hermes' unreliable
-                        // culprits — this is the only signal a future native-side fix
-                        // actually worked, so it must stay captured, just off the
-                        // default error triage. Do not route this through the
-                        // generic AbortError cancellation suppression in lib/logger —
-                        // that rule is for inert cancellations nobody can act on, and
-                        // this one is actionable evidence.
-                        logger.captureException(err, {
-                            level: 'warning',
-                            fingerprint: ['translation-native-cancelled'],
-                            extra: {
-                                message: '[TranslationService] Translation failed',
+                    // Only a cancellation is retried: the shared controller being
+                    // overwritten, or iOS tearing the session down. Any other error is
+                    // the translator's answer for this text and fails at once, and a
+                    // timeout is never retried (the abandoned call is still running
+                    // on the shared controller and a retry would overlap it).
+                    if (attempt < retryDelays.length && isTransientTranslationError(err)) {
+                        await sleep(retryDelays[attempt]);
+                    } else {
+                        const message = err instanceof Error ? err.message : String(err);
+                        if (err instanceof TranslationTimeoutError) {
+                            // Expected and self-healing, not a bug: the module's own
+                            // late-success handler (callNativeWithTimeout's `call.then`)
+                            // still verifies the language if the pack finishes
+                            // downloading after we gave up, and the probe path never
+                            // blocks permanently on a timeout. A breadcrumb is the
+                            // right weight — this must never page as an error.
+                            logger.warn('[TranslationService] Translation timed out', {
                                 textPreview: text.slice(0, 20),
                                 sourceLangCode,
                                 targetLangCode,
-                            },
-                        });
-                    } else {
-                        logger.error('[TranslationService] Translation failed', err as Error, {
-                            textPreview: text.slice(0, 20),
-                            sourceLangCode,
-                            targetLangCode,
-                            // The dev console prints extras but not the error's own message.
-                            error: message,
-                            code: (err as { code?: string } | null)?.code,
-                        });
+                                isProbe,
+                            });
+                            // A timeout never counts toward the breaker: the call may
+                            // still succeed (late sink), and a slow pack is not a
+                            // broken one.
+                            return null;
+                        } else if (isProbe && /cancelled/i.test(message)) {
+                            // A cancelled probe is the reader dismissing Apple's
+                            // download sheet: their choice, not a defect.
+                            logger.warn('[TranslationService] Language probe cancelled', {
+                                sourceLangCode,
+                                targetLangCode,
+                            });
+                        } else if (/cancelled/i.test(message)) {
+                            // The native bridge's "operation was cancelled" is NOT the
+                            // user's cancel button — that path (useLanguageSwitch.cancel)
+                            // never touches this promise. It is a native-module defect
+                            // (expo-translate-text's shared hostingController, or the OS
+                            // tearing down the translation session on backgrounding) that
+                            // cannot be fixed from this repo. Kept at warning with a
+                            // stable fingerprint so every occurrence groups into ONE
+                            // issue rather than scattering across Hermes' unreliable
+                            // culprits — this is the only signal a future native-side fix
+                            // actually worked, so it must stay captured, just off the
+                            // default error triage. Do not route this through the
+                            // generic AbortError cancellation suppression in lib/logger —
+                            // that rule is for inert cancellations nobody can act on, and
+                            // this one is actionable evidence.
+                            logger.captureException(err, {
+                                level: 'warning',
+                                fingerprint: ['translation-native-cancelled'],
+                                extra: {
+                                    message: '[TranslationService] Translation failed',
+                                    textPreview: text.slice(0, 20),
+                                    sourceLangCode,
+                                    targetLangCode,
+                                },
+                            });
+                        } else {
+                            logger.error('[TranslationService] Translation failed', err as Error, {
+                                textPreview: text.slice(0, 20),
+                                sourceLangCode,
+                                targetLangCode,
+                                // The dev console prints extras but not the error's own message.
+                                error: message,
+                                code: (err as { code?: string } | null)?.code,
+                            });
+                        }
+                        chargeBreaker(message);
+                        return null;
                     }
-                    chargeBreaker(message);
-                    return null;
                 }
             }
+            return null;
+        };
+        let answer = await runLoop(resolved.code);
+        // The translator only handed the text back: wrong source, or nothing to translate. An assumed
+        // source gets one more try with the language the text now detects as; anything else is shown as written.
+        if (typeof answer === 'string' && !isProbe && echoes(text, answer)) {
+            const other = resolved.assumed ? await redetectSource(text, targetLangCode, resolved.code) : null;
+            const code = other ? readySourceCode(other, targetLangCode) : null;
+            if (typeof code === 'symbol') return code;
+            if (code) answer = await runLoop(code);
+            if (typeof answer === 'string' && echoes(text, answer)) return UNTRANSLATABLE;
         }
-        return null;
+        return answer;
     };
 
     // The probe is epoch-EXEMPT. It holds the queue for up to 90s while
@@ -1632,12 +1766,13 @@ export function translateTextDetailed(
     const epoch = isProbe || options.epochScoped === false ? null : getTranslationEpoch();
     const priority = isProbe ? PROBE_PRIORITY : (options.priority ?? 0);
     const label = `${targetLangCode}:${text.slice(0, 16)}`;
-    const batchItem: BatchItem = { text, epoch, priority, label, task, onlyWhile: options.onlyWhile };
+    const batchItem: BatchItem = { text, source: keySource, epoch, priority, label, task, onlyWhile: options.onlyWhile };
     const batch: TranslationBatchSpec<BatchItem> | undefined =
-        isProbe || textAttempts.get(textKey(text, targetLangCode))?.noBatch
+        isProbe || textAttempts.get(textKey(text, targetLangCode, keySource))?.noBatch
             ? undefined
             : {
-                key: `${targetLangCode}|${timeoutMs}`,
+                // A batch is one (source, target) pair; texts left to detection share one group and split in the slot.
+                key: `${targetLangCode}|${timeoutMs}|${keySource ?? '?'}`,
                 chars: text.length,
                 payload: batchItem,
                 run: (items, ctx) => runTranslationBatch(targetLangCode, timeoutMs, items, ctx),
@@ -1648,11 +1783,12 @@ export function translateTextDetailed(
         (value): TranslationResult => {
             if (isDropped(value)) return { status: 'dropped', text: null };
             if (value === SKIPPED) return { status: 'skipped', text: null };
+            if (value === UNTRANSLATABLE) return { status: 'untranslatable', text: null };
             if (typeof value === 'string') {
-                if (!isProbe) recordTextSuccess(text, targetLangCode);
+                if (!isProbe) recordTextSuccess(text, targetLangCode, keySource);
                 return { status: 'ok', text: value };
             }
-            if (!isProbe) recordTextFailure(text, targetLangCode);
+            if (!isProbe) recordTextFailure(text, targetLangCode, keySource);
             return { status: 'failed', text: null };
         },
         // The task body catches everything already; this is the last net so a
@@ -1677,6 +1813,8 @@ export function translateTextDetailed(
 /** What a batch needs to know about each of its texts, including how to send it alone. */
 interface BatchItem {
     readonly text: string;
+    /** The caller's source (the key), not the detected one. */
+    readonly source: string | null;
     readonly epoch: number | null;
     readonly priority: number;
     readonly label: string;
@@ -1723,37 +1861,66 @@ async function runLiveBatch(
 ): Promise<unknown[]> {
     if (nativeCallRefused(targetLangCode, false)) return items.map(() => SKIPPED);
     const generation = getTranslationBackgroundGeneration();
-    const input: Record<string, string> = {};
-    items.forEach((item, i) => {
-        input[String(i)] = item.text;
-    });
     const alone = (item: BatchItem): Promise<unknown> => {
-        attemptsFor(item.text, targetLangCode).noBatch = true;
+        attemptsFor(item.text, targetLangCode, item.source).noBatch = true;
         return enqueueTranslationTask(item.task, { epoch: item.epoch, priority: item.priority, label: item.label });
     };
-    try {
-        const raw = await callNativeWithTimeout(input, nativeSourceLangCode(), targetLangCode, timeoutMs, ctx);
-        return items.map((item, i) => {
-            const answer = keyedAnswer(raw, String(i));
-            if (answer == null) return alone(item);
-            recordTranslationSuccess(targetLangCode);
-            return answer;
-        });
-    } catch (err) {
-        if (!isTranslationQueueActive() || getTranslationBackgroundGeneration() !== generation) {
-            return items.map(() => DROPPED);
+    // Sources are settled in the slot (a detection is native work), then the texts go out one call per source.
+    const answers: unknown[] = items.map(() => DROPPED);
+    const groups = new Map<string, { assumed: boolean; at: number[] }>();
+    for (const [i, item] of items.entries()) {
+        const resolved = await resolveSource(item.text, targetLangCode, item.source, false);
+        if (resolved === SAME) answers[i] = item.text;
+        else if (typeof resolved === 'symbol') answers[i] = resolved;
+        else {
+            const group = groups.get(resolved.code) ?? { assumed: resolved.assumed, at: [] };
+            group.at.push(i);
+            groups.set(resolved.code, group);
         }
-        logger.warn('[TranslationService] Batch translation failed', {
-            targetLangCode,
-            texts: items.length,
-            error: err instanceof Error ? err.message : String(err),
-        });
-        if (err instanceof TranslationTimeoutError) {
-            for (const item of items) attemptsFor(item.text, targetLangCode).noBatch = true;
-            return items.map(() => null);
-        }
-        return items.map(alone);
     }
+    const keySourceOf: KeySourceOf = (text) => items.find((item) => item.text === text)?.source ?? null;
+    let timedOut = false;
+    for (const [code, group] of groups) {
+        const members = group.at.map((i) => items[i]);
+        // An abandoned call still holds the shared controller: nothing else goes out behind it.
+        if (timedOut) continue;
+        const input: Record<string, string> = {};
+        members.forEach((item, k) => {
+            input[String(k)] = item.text;
+        });
+        try {
+            const raw = await callNativeWithTimeout(input, code, targetLangCode, timeoutMs, ctx, true, keySourceOf);
+            for (const [k, item] of members.entries()) {
+                const answer = keyedAnswer(raw, String(k));
+                if (answer == null) answers[group.at[k]] = alone(item);
+                else if (echoes(item.text, answer)) {
+                    const other = group.assumed ? await redetectSource(item.text, targetLangCode, code) : null;
+                    answers[group.at[k]] = other ? alone(item) : UNTRANSLATABLE;
+                } else {
+                    recordTranslationSuccess(targetLangCode);
+                    answers[group.at[k]] = answer;
+                }
+            }
+        } catch (err) {
+            if (!isTranslationQueueActive() || getTranslationBackgroundGeneration() !== generation) {
+                for (const i of group.at) answers[i] = DROPPED;
+                continue;
+            }
+            logger.warn('[TranslationService] Batch translation failed', {
+                targetLangCode,
+                texts: members.length,
+                error: err instanceof Error ? err.message : String(err),
+            });
+            if (err instanceof TranslationTimeoutError) {
+                timedOut = true;
+                for (const item of members) attemptsFor(item.text, targetLangCode, item.source).noBatch = true;
+                for (const i of group.at) answers[i] = null;
+            } else {
+                for (const [k, item] of members.entries()) answers[group.at[k]] = alone(item);
+            }
+        }
+    }
+    return answers;
 }
 
 /**
