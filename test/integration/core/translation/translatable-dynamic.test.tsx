@@ -5,7 +5,6 @@
 // The translation service is faked at its edge; the store, i18n and popover are real.
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import TranslatableDynamic, { type TranslatableDisplayState } from '@/components/custom/TranslatableDynamic';
 import { createPageActiveSource, PageActiveContext } from '@/components/custom/nav/page-active';
@@ -36,6 +35,10 @@ jest.mock('react-native-reanimated', () => {
         cancelAnimation: () => {},
         withRepeat: (v: unknown) => v,
         withTiming: (v: unknown) => v,
+        // Appear's built-in fades (components/ui/appear/presets.ts), chainable like Reanimated's.
+        FadeIn: { duration() { return this; }, reduceMotion() { return this; } },
+        FadeOut: { duration() { return this; }, reduceMotion() { return this; } },
+        ReduceMotion: { Never: 'never' },
     };
 });
 
@@ -242,10 +245,10 @@ describe('pending and failure fall back to English', () => {
 });
 
 describe('only a translation that arrives fades in', () => {
-    // <Appear> is the one ancestor that carries an opacity once the text is translated.
+    // <Appear> is the one ancestor that carries an entering fade once the text is translated.
     const fades = (text: string) => {
         for (let n = screen.getByText(text).parent; n; n = n.parent) {
-            if (StyleSheet.flatten(n.props.style)?.opacity !== undefined) return true;
+            if (n.props.entering !== undefined) return true;
         }
         return false;
     };
