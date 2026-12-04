@@ -3418,13 +3418,14 @@
       "googlePlay": "Bu sayfa Google Play'i açmak istiyor.",
       "whatsapp": "Bu sayfa WhatsApp'ı açmak istiyor.",
       "phone": "Bu sayfa telefon araması yapmak istiyor.",
-      "messages": "Bu sayfa Messages'ı açmak istiyor.",
+      "messages": "Bu sayfa kısa mesaj göndermek istiyor.",
       "email": "Bu sayfa e-posta uygulamanı açmak istiyor.",
       "payment": "Bu sayfa bir ödeme uygulaması açmak istiyor.",
       "app": "Bu sayfa başka bir uygulamayı açmak istiyor.",
       "download": "Bu sayfa bir dosya indirmek istiyor.",
       "open": "Aç",
-      "downloadButton": "İndir"
+      "downloadButton": "İndir",
+      "signIn": "Bu sayfa seni Google ile oturum açtırmak istiyor."
     }
   },
   "languageDownloads": {

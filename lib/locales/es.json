@@ -3424,13 +3424,14 @@
       "googlePlay": "Esta página quiere abrir Google Play.",
       "whatsapp": "Esta página quiere abrir WhatsApp.",
       "phone": "Esta página quiere hacer una llamada.",
-      "messages": "Esta página quiere abrir Messages.",
+      "messages": "Esta página quiere enviar un mensaje de texto.",
       "email": "Esta página quiere abrir tu app de correo.",
       "payment": "Esta página quiere abrir una app de pago.",
       "app": "Esta página quiere abrir otra app.",
       "download": "Esta página quiere descargar un archivo.",
       "open": "Abrir",
-      "downloadButton": "Descargar"
+      "downloadButton": "Descargar",
+      "signIn": "Esta página quiere iniciar tu sesión con Google."
     }
   },
   "languageDownloads": {

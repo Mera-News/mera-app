@@ -17,6 +17,7 @@ const STATEMENT = {
   email: 'browser.ask.email',
   payment: 'browser.ask.payment',
   app: 'browser.ask.app',
+  signIn: 'browser.ask.signIn',
   download: 'browser.ask.download',
 } as const satisfies Record<AskTarget, string>;
 

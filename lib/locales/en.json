@@ -3417,13 +3417,14 @@
       "googlePlay": "This page wants to open Google Play.",
       "whatsapp": "This page wants to open WhatsApp.",
       "phone": "This page wants to make a phone call.",
-      "messages": "This page wants to open Messages.",
+      "messages": "This page wants to send a text message.",
       "email": "This page wants to open your email app.",
       "payment": "This page wants to open a payment app.",
       "app": "This page wants to open another app.",
       "download": "This page wants to download a file.",
       "open": "Open",
-      "downloadButton": "Download"
+      "downloadButton": "Download",
+      "signIn": "This page wants to sign you in with Google."
     }
   },
   "languageDownloads": {

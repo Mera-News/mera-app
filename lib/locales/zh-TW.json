@@ -3390,13 +3390,14 @@
       "googlePlay": "這個頁面想要開啟 Google Play。",
       "whatsapp": "這個頁面想要開啟 WhatsApp。",
       "phone": "這個頁面想要撥打電話。",
-      "messages": "這個頁面想要開啟「訊息」。",
+      "messages": "這個頁面想要傳送簡訊。",
       "email": "這個頁面想要開啟你的電子郵件應用程式。",
       "payment": "這個頁面想要開啟付款應用程式。",
       "app": "這個頁面想要開啟其他應用程式。",
       "download": "這個頁面想要下載檔案。",
       "open": "開啟",
-      "downloadButton": "下載"
+      "downloadButton": "下載",
+      "signIn": "這個頁面想要使用 Google 帳戶讓你登入。"
     }
   },
   "languageDownloads": {

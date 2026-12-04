@@ -3416,13 +3416,14 @@
       "googlePlay": "Deze pagina wil Google Play openen.",
       "whatsapp": "Deze pagina wil WhatsApp openen.",
       "phone": "Deze pagina wil een telefoongesprek starten.",
-      "messages": "Deze pagina wil Messages openen.",
+      "messages": "Deze pagina wil een sms sturen.",
       "email": "Deze pagina wil je e-mailapp openen.",
       "payment": "Deze pagina wil een betaalapp openen.",
       "app": "Deze pagina wil een andere app openen.",
       "download": "Deze pagina wil een bestand downloaden.",
       "open": "Openen",
-      "downloadButton": "Downloaden"
+      "downloadButton": "Downloaden",
+      "signIn": "Deze pagina wil je met Google inloggen."
     }
   },
   "languageDownloads": {

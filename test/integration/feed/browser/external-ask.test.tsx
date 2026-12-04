@@ -109,10 +109,29 @@ describe('asking before another app or a download', () => {
     expect(screen.queryByText('This page wants to open WhatsApp.')).toBeNull();
     expect(view().goBack).not.toHaveBeenCalled();
 
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/other', canGoBack: true, canGoForward: false }));
     await external({ url: 'whatsapp://send', reason: 'scheme', userGesture: false });
     await screen.findByText('This page wants to open WhatsApp.');
     await act(async () => view().props.onNavigation({ url: 'https://pub.com/next', canGoBack: true, canGoForward: false }));
     expect(screen.queryByText('This page wants to open WhatsApp.')).toBeNull();
+  });
+
+  it('after Not now the same page cannot ask again; a new page can', async () => {
+    await external({ url: 'itms-apps://apps.apple.com/app/id1', reason: 'scheme', userGesture: false });
+    await act(async () => fireEvent.press(await screen.findByTestId('browser-ask-notnow')));
+    await external({ url: 'itms-apps://apps.apple.com/app/id1', reason: 'scheme', userGesture: false });
+    expect(screen.queryByTestId('browser-ask-open')).toBeNull();
+    expect(open).not.toHaveBeenCalled();
+    await external({ url: 'tel:+31201234567', reason: 'scheme', userGesture: true });
+    await waitFor(() => expect(open).toHaveBeenCalledTimes(1));
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/next', canGoBack: true, canGoForward: false }));
+    await external({ url: 'whatsapp://send', reason: 'scheme', userGesture: false });
+    expect(await screen.findByText('This page wants to open WhatsApp.')).toBeTruthy();
+  });
+
+  it('a tap-less Google sign-in handoff says sign in, not another app', async () => {
+    await external({ url: 'https://accounts.google.com/o/oauth2/auth', reason: 'handoff', userGesture: false });
+    expect(await screen.findByText('This page wants to sign you in with Google.')).toBeTruthy();
   });
 
   it('never hands file:, content: or intent: to Linking, tap or not', async () => {
@@ -126,7 +145,13 @@ describe('asking before another app or a download', () => {
 });
 
 describe('Global Privacy Control reaches the view', () => {
-  it('is off by default and follows the setting', async () => {
+  it('is off by default', async () => {
     expect(view().props.globalPrivacyControl).toBe(false);
+  });
+
+  it('is on in the view when the setting is on', async () => {
+    useBrowserSettingsStore.setState({ gpc: true });
+    await renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" />);
+    await waitFor(() => expect(view().props.globalPrivacyControl).toBe(true));
   });
 });

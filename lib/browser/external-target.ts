@@ -1,6 +1,6 @@
 // What a page's open-another-app or download request is, in the words of the ask panel.
 
-export type AskTarget = 'appStore' | 'googlePlay' | 'whatsapp' | 'phone' | 'messages' | 'email' | 'payment' | 'app' | 'download';
+export type AskTarget = 'appStore' | 'googlePlay' | 'whatsapp' | 'phone' | 'messages' | 'email' | 'payment' | 'app' | 'signIn' | 'download';
 
 /** These never reach Linking, tap or not: they read the phone's own files or other apps' content. */
 const NEVER_OPEN = new Set(['file:', 'content:', 'intent:']);
@@ -11,6 +11,7 @@ export const neverOpens = (url: string): boolean => NEVER_OPEN.has(protocolOf(ur
 
 export function askTarget(url: string, reason: 'scheme' | 'handoff' | 'download'): AskTarget {
   if (reason === 'download') return 'download';
+  if (reason === 'handoff') return 'signIn';
   const p = protocolOf(url);
   if (p === 'itms-apps:' || p === 'itms-appss:' || p === 'itms:') return 'appStore';
   if (p === 'market:') return 'googlePlay';

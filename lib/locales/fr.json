@@ -3429,13 +3429,14 @@
       "googlePlay": "Cette page souhaite ouvrir Google Play.",
       "whatsapp": "Cette page souhaite ouvrir WhatsApp.",
       "phone": "Cette page souhaite passer un appel téléphonique.",
-      "messages": "Cette page souhaite ouvrir Messages.",
+      "messages": "Cette page souhaite envoyer un SMS.",
       "email": "Cette page souhaite ouvrir votre application de messagerie.",
       "payment": "Cette page souhaite ouvrir une application de paiement.",
       "app": "Cette page souhaite ouvrir une autre application.",
       "download": "Cette page souhaite télécharger un fichier.",
       "open": "Ouvrir",
-      "downloadButton": "Télécharger"
+      "downloadButton": "Télécharger",
+      "signIn": "Cette page souhaite vous connecter avec Google."
     }
   },
   "languageDownloads": {

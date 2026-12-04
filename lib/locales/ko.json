@@ -3390,13 +3390,14 @@
       "googlePlay": "이 페이지에서 Google Play를 열려고 해요.",
       "whatsapp": "이 페이지에서 WhatsApp을 열려고 해요.",
       "phone": "이 페이지에서 전화를 걸려고 해요.",
-      "messages": "이 페이지에서 Messages를 열려고 해요.",
+      "messages": "이 페이지에서 문자 메시지를 보내려고 해요.",
       "email": "이 페이지에서 이메일 앱을 열려고 해요.",
       "payment": "이 페이지에서 결제 앱을 열려고 해요.",
       "app": "이 페이지에서 다른 앱을 열려고 해요.",
       "download": "이 페이지에서 파일을 다운로드하려고 해요.",
       "open": "열기",
-      "downloadButton": "다운로드"
+      "downloadButton": "다운로드",
+      "signIn": "이 페이지에서 Google 계정으로 로그인하려고 해요."
     }
   },
   "languageDownloads": {

@@ -103,6 +103,8 @@ export function useBrowserScreen(p: BrowserParams) {
   const announced = useRef(false);
   // The current page, written synchronously by onNavigation: two events in one tick must each see the last.
   const navRef = useRef(nav);
+  // The page the reader said Not now to: it may not ask again until they leave it (a page can loop requests).
+  const declinedPage = useRef<string | null>(null);
   const askRef = useRef(ask);
   askRef.current = ask;
   const latest = useRef({ setup, panel: null as Panel });
@@ -198,8 +200,10 @@ export function useBrowserScreen(p: BrowserParams) {
   // One back for the bar's button, the edge swipe and Android's back (owner): an open panel first,
   // then the page's own history, then out of the browser.
   const back = useCallback(() => {
-    if (latest.current.panel) setPanel(null);
-    else if (navRef.current.canGoBack) view.current?.goBack();
+    if (latest.current.panel) {
+      if (latest.current.panel === 'ask') declinedPage.current = pageKey(navRef.current.url);
+      setPanel(null);
+    } else if (navRef.current.canGoBack) view.current?.goBack();
     else router.back();
   }, []);
 
@@ -263,6 +267,7 @@ export function useBrowserScreen(p: BrowserParams) {
     (e: ExternalRequest) => {
       if (neverOpens(e.url)) return;
       if (e.userGesture === true) return void proceed(e);
+      if (declinedPage.current === pageKey(navRef.current.url)) return;
       setAsk({ req: e, target: askTarget(e.url, e.reason) });
       setMenuLevel('main');
       setPanel('ask');
@@ -272,6 +277,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const answerAsk = useCallback(
     (open: boolean) => {
       const a = askRef.current;
+      if (!open) declinedPage.current = pageKey(navRef.current.url);
       setPanel(null);
       setAsk(null);
       if (open && a) void proceed(a.req);
@@ -402,6 +408,7 @@ export function useBrowserScreen(p: BrowserParams) {
     setNav(navRef.current);
     if (pageKey(prev.url) !== pageKey(e.url)) {
       setAsk(null);
+      declinedPage.current = null;
       setPanel((cur) => (cur === 'ask' ? null : cur));
     }
     // Original holds for the page it was picked on; the next page translates again.

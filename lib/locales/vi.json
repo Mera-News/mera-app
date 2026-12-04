@@ -3392,13 +3392,14 @@
       "googlePlay": "Trang này muốn mở Google Play.",
       "whatsapp": "Trang này muốn mở WhatsApp.",
       "phone": "Trang này muốn thực hiện một cuộc gọi điện thoại.",
-      "messages": "Trang này muốn mở Messages.",
+      "messages": "Trang này muốn gửi một tin nhắn văn bản.",
       "email": "Trang này muốn mở ứng dụng email của bạn.",
       "payment": "Trang này muốn mở một ứng dụng thanh toán.",
       "app": "Trang này muốn mở một ứng dụng khác.",
       "download": "Trang này muốn tải xuống một tệp.",
       "open": "Mở",
-      "downloadButton": "Tải xuống"
+      "downloadButton": "Tải xuống",
+      "signIn": "Trang này muốn đăng nhập cho bạn bằng Google."
     }
   },
   "languageDownloads": {

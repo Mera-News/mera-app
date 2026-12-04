@@ -177,4 +177,22 @@ describe('BrowserScreen', () => {
     expect(holdRestartAcrossPurchase).toHaveBeenCalledWith('browser-handoff');
     expect((holdRestartAcrossPurchase as jest.Mock).mock.invocationCallOrder[0]).toBeLessThan((Linking.openURL as jest.Mock).mock.invocationCallOrder[0]);
   });
+
+  it('a tap-less scheme handoff writes the resume record and holds the restart only after Open', async () => {
+    const seen: (string | null)[] = [];
+    jest.spyOn(Linking, 'openURL').mockImplementation(async (): Promise<any> => {
+      seen.push(await getSetting(BROWSER_RESUME_KEY));
+      return true;
+    });
+    (holdRestartAcrossPurchase as jest.Mock).mockClear();
+    await mount();
+    await waitFor(() => expect(viewProps()).not.toBeNull());
+    await act(async () => { await viewProps().onExternalUrl({ url: 'bankapp://pay', reason: 'scheme', userGesture: false }); });
+    expect(seen).toHaveLength(0);
+    expect(holdRestartAcrossPurchase).not.toHaveBeenCalled();
+    await act(async () => fireEvent.press(await screen.findByTestId('browser-ask-open')));
+    await waitFor(() => expect(seen).toHaveLength(1));
+    expect(JSON.parse(seen[0]!)).toMatchObject({ siteKey: 'pub.com', publicationName: 'The Pub' });
+    expect(holdRestartAcrossPurchase).toHaveBeenCalledWith('browser-handoff');
+  });
 });

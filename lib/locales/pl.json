@@ -3568,13 +3568,14 @@
       "googlePlay": "Ta strona chce otworzyć Google Play.",
       "whatsapp": "Ta strona chce otworzyć WhatsApp.",
       "phone": "Ta strona chce wykonać połączenie telefoniczne.",
-      "messages": "Ta strona chce otworzyć Messages.",
+      "messages": "Ta strona chce wysłać SMS-a.",
       "email": "Ta strona chce otworzyć Twoją aplikację pocztową.",
       "payment": "Ta strona chce otworzyć aplikację płatniczą.",
       "app": "Ta strona chce otworzyć inną aplikację.",
       "download": "Ta strona chce pobrać plik.",
       "open": "Otwórz",
-      "downloadButton": "Pobierz"
+      "downloadButton": "Pobierz",
+      "signIn": "Ta strona chce zalogować Cię przez Google."
     }
   },
   "languageDownloads": {

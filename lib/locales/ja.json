@@ -3390,13 +3390,14 @@
       "googlePlay": "このページが Google Play を開こうとしています。",
       "whatsapp": "このページが WhatsApp を開こうとしています。",
       "phone": "このページが電話をかけようとしています。",
-      "messages": "このページが Messages を開こうとしています。",
+      "messages": "このページがテキストメッセージを送信しようとしています。",
       "email": "このページがメールアプリを開こうとしています。",
       "payment": "このページが決済アプリを開こうとしています。",
       "app": "このページが別のアプリを開こうとしています。",
       "download": "このページがファイルをダウンロードしようとしています。",
       "open": "開く",
-      "downloadButton": "ダウンロード"
+      "downloadButton": "ダウンロード",
+      "signIn": "このページがGoogleでのログインを求めています。"
     }
   },
   "languageDownloads": {

@@ -3390,13 +3390,14 @@
       "googlePlay": "Halaman ini ingin membuka Google Play.",
       "whatsapp": "Halaman ini ingin membuka WhatsApp.",
       "phone": "Halaman ini ingin melakukan panggilan telepon.",
-      "messages": "Halaman ini ingin membuka Messages.",
+      "messages": "Halaman ini ingin mengirim pesan teks.",
       "email": "Halaman ini ingin membuka aplikasi email kamu.",
       "payment": "Halaman ini ingin membuka aplikasi pembayaran.",
       "app": "Halaman ini ingin membuka aplikasi lain.",
       "download": "Halaman ini ingin mengunduh file.",
       "open": "Buka",
-      "downloadButton": "Unduh"
+      "downloadButton": "Unduh",
+      "signIn": "Halaman ini ingin memasukkan Anda dengan Google."
     }
   },
   "languageDownloads": {
