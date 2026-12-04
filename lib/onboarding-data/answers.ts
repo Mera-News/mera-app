@@ -14,6 +14,7 @@ import { addUserLocation, deleteUserLocation } from '@/lib/database/services/loc
 import { getFacts } from '@/lib/database/services/fact-service';
 import { getAll as getAllLocations } from '@/lib/database/services/location-service';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
+import { isRelationalStatement } from '@/lib/mera-harness/core/fact-subject';
 // Deep import as useHomeCountryChip does: the barrel does not export the loop's home rules.
 import { currentHomeFact, isHomeEntry, withExactKey } from '@/lib/mera-harness/core/fact-normalise';
 import { normalizeTopicText } from '@/lib/database/services/topic-service';
@@ -37,16 +38,28 @@ export async function saveOnboardingCountry(alpha2: string): Promise<void> {
     kickOnboardingFeedSync();
 }
 
+/** A relative named before the residence verb: "My son lives in Amsterdam" is not the reader's home. */
+const RESIDENCE_VERB = /\b(?:live|lives|living|reside|resides|moved|based)\b/i;
+function namesSomeoneElse(typed: string): boolean {
+    const verb = RESIDENCE_VERB.exec(typed);
+    return isRelationalStatement(verb ? typed.slice(0, verb.index) : typed);
+}
+
 /**
  * How a reading lands on the fact page's card, by the chat loop's own rules: a home statement carries the
  * home key and replaces the reader's current home (the country step's fact, or one typed earlier).
+ * The model may drop the relative from someone else's home ("Lives in Amsterdam" for "My son lives in
+ * Amsterdam"), so the typed words and the reading's kind can each veto a home.
  */
 export function factChoiceFor(
     statement: string,
     facts: readonly { id: string; statement: string; attribute: string | null }[],
+    reading: { typed: string; skillId?: string | null },
 ): { attribute: string | null; replacesFactId: string | null } {
     const entry = withExactKey({ statement, questionnaire_attribute: '' });
-    if (!isHomeEntry(entry)) return { attribute: null, replacesFactId: null };
+    if (!isHomeEntry(entry) || reading.skillId === 'topics/family' || namesSomeoneElse(reading.typed)) {
+        return { attribute: null, replacesFactId: null };
+    }
     const home = currentHomeFact(
         facts.map((f) => ({ id: f.id, statement: f.statement, attribute: f.attribute ?? undefined })),
         statement,

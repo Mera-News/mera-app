@@ -345,6 +345,32 @@ describe('a new home', () => {
         expect(mockDelete).toHaveBeenCalledWith('fact-1');
     });
 
+    // Someone else's home is never the reader's: the model may drop the relative ("Lives in Amsterdam").
+    const expectNoReplace = async () => {
+        await card();
+        expect(screen.queryByTestId('fact-choice-replaces-0')).toBeNull();
+        await add();
+        const [choice] = mockCommit.mock.calls[0][0];
+        expect(choice.replaces).toBeUndefined();
+        expect(choice.questionnaire).toBeUndefined();
+    };
+
+    it('a relative named before the verb is not the reader’s home, whatever the reading says', async () => {
+        await addFact('Lives in Bhopal, Madhya Pradesh, India', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        mockClean.mockResolvedValue([{ display: 'My son lives in Amsterdam', statement: 'Lives in Amsterdam', skillId: 'topics/residence' }]);
+        await open();
+        await typeAndClose('My son lives in Amsterdam');
+        await expectNoReplace();
+    });
+
+    it('a reading Mera filed as family is not the reader’s home, in any language', async () => {
+        await addFact('Lives in Bhopal, Madhya Pradesh, India', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        mockClean.mockResolvedValue([{ display: 'मेरा बेटा एम्स्टर्डम में रहता है', statement: 'Lives in Amsterdam', skillId: 'topics/family' }]);
+        await open();
+        await typeAndClose('मेरा बेटा एम्स्टर्डम में रहता है');
+        await expectNoReplace();
+    });
+
     it('with no home on file it is a plain add with the home key', async () => {
         await typeHome();
         await add();

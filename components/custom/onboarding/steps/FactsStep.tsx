@@ -204,7 +204,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const readings = matching ? (versions.data ?? []) : [];
   const options = [...new Set([...readings.map((v) => v.statement), own])];
   const top = readings[0];
-  const landing = factChoiceFor(options[0], allStored);
+  const landing = factChoiceFor(options[0], allStored, { typed: text, skillId: top?.skillId });
   const showCard = matching && !versions.loading && skippedFor !== text;
   // Owner: while Mera writes the card (the pause after typing, then the call), its mark stands in the card's place.
   const writingCard = matching && versions.loading && skippedFor !== text;
