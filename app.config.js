@@ -20,7 +20,9 @@ try {
 // regenerate /ios and /android from this config.
 // The App Store lists an app's languages from the .lproj folders in its build, not from the store
 // text, so each app locale (lib/locales, Apple's codes) gets one, carrying only the app's own name.
-const IOS_LOCALES = ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant'];
+const IOS_LOCALES = ['en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt-BR', 'ru', 'th', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant',
+  // The 40 ML Kit languages added later, in Apple's codes: Norwegian is nb, Filipino is fil.
+  'af', 'be', 'bg', 'bn', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'et', 'fa', 'fi', 'fil', 'ga', 'gl', 'gu', 'he', 'hr', 'ht', 'hu', 'is', 'ka', 'kn', 'lt', 'lv', 'mk', 'mr', 'ms', 'mt', 'nb', 'ro', 'sk', 'sl', 'sq', 'sv', 'sw', 'ta', 'te', 'ur'];
 
 module.exports = ({ config }) => {
   const owner = process.env.EXPO_OWNER || config.owner;
