@@ -57,7 +57,9 @@ export function factChoiceFor(
     reading: { typed: string; skillId?: string | null },
 ): { attribute: string | null; replacesFactId: string | null } {
     const entry = withExactKey({ statement, questionnaire_attribute: '' });
-    if (!isHomeEntry(entry) || reading.skillId === 'topics/family' || namesSomeoneElse(reading.typed)) {
+    // Only a reading Mera filed as a home or an origin can be one: a trip came back as "Lives in Lisbon on holiday".
+    const notAHome = !!reading.skillId && reading.skillId !== 'topics/residence' && reading.skillId !== 'topics/origin';
+    if (!isHomeEntry(entry) || notAHome || namesSomeoneElse(reading.typed)) {
         return { attribute: null, replacesFactId: null };
     }
     const home = currentHomeFact(

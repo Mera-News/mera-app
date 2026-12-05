@@ -44,27 +44,27 @@ const LANGS: Lang[] = [
   {
     code: 'en', languageName: 'English', country: { code: 'GB', name: 'United Kingdom' }, script: LATIN, home: 'Manchester',
     headlines: ['Junior doctors announce new strike dates', 'Bank of England holds interest rates', 'Rail fares to rise in March', 'Water company fined over sewage spills', 'Premier League club sold to US investors', 'Energy price cap to fall in January', 'Housing target missed again, report says', 'Storm warning issued for the north west'],
-    followTyped: ['housing cri', 'climate ch'], placeTyped: ['ancoats', 'Manchester'], factTyped: ['work as a nurse at the royal infirmary', 'have two kids in primary school'],
+    followTyped: ['housing cri', 'climate ch'], placeTyped: ['ancoats', 'Manchester'], factTyped: ['work as a nurse at the royal infirmary', 'have two kids in primary school', 'am going to Lisbon on holiday next week', 'am moving to Leeds in March', 'my parents are visiting Lisbon next month', 'go to Leeds every month for work', 'moved to Salford last year'],
   },
   {
     code: 'nl', languageName: 'Dutch', country: { code: 'NL', name: 'Netherlands' }, script: LATIN, home: 'Amsterdam',
     headlines: ['Cabinet agrees on new housing plan', 'NS cancels trains during storm', 'Dutch central bank warns on mortgages', 'Schiphol flight cap court ruling', 'Farmers protest nitrogen rules again', 'Ajax sacks coach after defeat', 'Rents in Amsterdam rise ten percent', 'Healthcare premiums go up next year'],
-    followTyped: ['woningno', 'kunstmatige intel'], placeTyped: ['nieuw west', 'Amsterdam'], factTyped: ['werk als leraar op een basisschool', 'fiets elke dag naar de zuidas'],
+    followTyped: ['woningno', 'kunstmatige intel'], placeTyped: ['nieuw west', 'Amsterdam'], factTyped: ['werk als leraar op een basisschool', 'fiets elke dag naar de zuidas', 'ga deze zomer op vakantie naar Spanje'],
   },
   {
     code: 'hi', languageName: 'Hindi', country: { code: 'IN', name: 'India' }, script: /\p{Script=Devanagari}/u, home: 'Mumbai',
     headlines: ['Monsoon floods disrupt Mumbai local trains', 'RBI keeps repo rate unchanged', 'India wins test series against Australia', 'Onion prices rise sharply in Delhi', 'New metro line opens in Pune', 'Election commission announces state polls', 'Air pollution in Delhi reaches severe level', 'Startup layoffs continue in Bengaluru'],
-    followTyped: ['मुंबई बार', 'अंतरिक्ष अन्वेषण', 'isro chandr'], placeTyped: ['बांद्रा', 'मुंबई'], factTyped: ['बैंक में काम करता हूँ', 'रोज़ लोकल ट्रेन से ऑफिस जाता हूँ'],
+    followTyped: ['मुंबई बार', 'अंतरिक्ष अन्वेषण', 'isro chandr'], placeTyped: ['बांद्रा', 'मुंबई'], factTyped: ['बैंक में काम करता हूँ', 'रोज़ लोकल ट्रेन से ऑफिस जाता हूँ', 'Main amsterdam jaa rha holiday pr', 'mai jabalpur me rehta hu', 'agle mahine pune shift ho raha hu', 'meri maa agle hafte pune aa rahi hain'],
   },
   {
     code: 'ar', languageName: 'Arabic', country: { code: 'EG', name: 'Egypt' }, script: /\p{Script=Arabic}/u, home: 'Cairo',
     headlines: ['Egypt raises fuel prices again', 'Central bank cuts interest rate', 'New capital metro line opens', 'Bread subsidy changes announced', 'Al Ahly wins African league', 'Heatwave hits Cairo this week', 'Suez Canal revenue falls', 'Pound weakens against the dollar'],
-    followTyped: ['أسعار الخب'], placeTyped: ['الزمالك', 'القاهرة'], factTyped: ['أعمل مهندسا في شركة نفط', 'أدرس الطب في جامعة القاهرة'],
+    followTyped: ['أسعار الخب'], placeTyped: ['الزمالك', 'القاهرة'], factTyped: ['أعمل مهندسا في شركة نفط', 'أدرس الطب في جامعة القاهرة', 'سأسافر إلى دبي في إجازة الشهر القادم'],
   },
   {
     code: 'ja', languageName: 'Japanese', country: { code: 'JP', name: 'Japan' }, script: /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, home: 'Tokyo',
     headlines: ['Yen falls to new low against dollar', 'Bank of Japan raises interest rates', 'Earthquake warning lifted in Noto', 'Rice prices climb for third month', 'Shinkansen delays after heavy snow', 'Tokyo rents hit record high', 'Government plans new childcare support', 'Baseball star signs new contract'],
-    followTyped: ['円安', '人工知能'], placeTyped: ['下北沢', '東京'], factTyped: ['東京の病院で看護師として働いています', '毎日電車で通勤しています'],
+    followTyped: ['円安', '人工知能'], placeTyped: ['下北沢', '東京'], factTyped: ['東京の病院で看護師として働いています', '毎日電車で通勤しています', '来月家族で沖縄に旅行します'],
   },
 ];
 
@@ -111,6 +111,16 @@ function looseSchema(task: OnboardingTask): JsonSchema {
 }
 
 const DASH = /[–—]/;
+/** Typed facts about a trip or a coming move: never a home today (a home reading offers to replace the reader's home). */
+const NOT_A_HOME = new Set(['am going to Lisbon on holiday next week', 'am moving to Leeds in March', 'ga deze zomer op vakantie naar Spanje', 'Main amsterdam jaa rha holiday pr', 'agle mahine pune shift ho raha hu', 'سأسافر إلى دبي في إجازة الشهر القادم', '来月家族で沖縄に旅行します']);
+/** Typed facts that are the reader's home: some reading must be a residence. */
+const A_HOME = new Set(['mai jabalpur me rehta hu', 'moved to Salford last year']);
+/** Trips that still belong to another kind: every reading must keep it. */
+const KIND_KEPT: Record<string, string> = {
+  'my parents are visiting Lisbon next month': 'family',
+  'meri maa agle hafte pune aa rahi hain': 'family',
+  'go to Leeds every month for work': 'profession',
+};
 const share = (text: string, re: RegExp): number => {
   const letters = [...text].filter((ch) => /\p{L}/u.test(ch));
   return letters.length === 0 ? 0 : letters.filter((ch) => re.test(ch)).length / letters.length;
@@ -152,6 +162,8 @@ interface Row {
   /** Non-English reader: a statement that repeats the typed words was not translated. */
   statementCopiesTyped?: boolean;
   kinds?: string[];
+  /** A trip read as a home, or a home not read as one. */
+  homeWrong?: boolean;
   value: unknown;
   error?: string;
   /** The country the call was made for (English name). */
@@ -250,6 +262,11 @@ async function main(): Promise<void> {
         const typedWords = c.input.typed.toLowerCase().split(/\s+/).filter((w) => w.length > 3);
         row.statementCopiesTyped = c.lang.code !== 'en' && items.some((x) => typedWords.filter((w) => String(x.statement ?? '').toLowerCase().includes(w)).length >= 2);
         if (items.some((x) => !/^\p{Lu}/u.test(String(x.statement ?? '')))) row.kinds = [...row.kinds, 'LOWERCASE'];
+        const homeReading = items.some((x) => x.kind === 'residence' || /^lives in\b/i.test(String(x.statement ?? '')));
+        if (NOT_A_HOME.has(c.input.typed)) row.homeWrong = homeReading;
+        if (A_HOME.has(c.input.typed)) row.homeWrong = !homeReading;
+        const kept = KIND_KEPT[c.input.typed];
+        if (kept) row.homeWrong = homeReading || items.some((x) => x.kind !== kept);
       }
       rows.push(row);
       console.log(`[${c.lang.code} ${c.name} ${run}] ${r.latencyMs}ms ${row.parsed ? JSON.stringify(value) : `UNPARSED ${r.error ?? r.content.slice(0, 200)}`}`); // eslint-disable-line no-console
@@ -309,6 +326,8 @@ async function main(): Promise<void> {
   console.log(`clean fact (Latin typed): ${inv.filter((r) => (r.inventedTokens ?? []).length > 0).length} of ${inv.length} replies added a capitalised word or number`); // eslint-disable-line no-console
   const copies = rows.filter((r) => r.statementCopiesTyped !== undefined);
   console.log(`clean fact statements left untranslated: ${copies.filter((r) => r.statementCopiesTyped).length} of ${copies.length}; lowercase statement replies: ${rows.filter((r) => r.kinds?.includes('LOWERCASE')).length}`); // eslint-disable-line no-console
+  const homes = rows.filter((r) => r.homeWrong !== undefined);
+  console.log(`clean fact home reading wrong (a trip or move read as a home, a home missed, or a relative's or work trip losing its kind): ${homes.filter((r) => r.homeWrong).length} of ${homes.length} [${homes.filter((r) => r.homeWrong).map((r) => `${r.lang} ${r.case}`).join(', ')}]`); // eslint-disable-line no-console
   console.log(`spent $${spent.toFixed(4)}, ${out.dir}`); // eslint-disable-line no-console
 }
 

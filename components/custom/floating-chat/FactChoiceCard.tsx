@@ -90,6 +90,11 @@ export interface FactChoiceCardProps {
    *  to the chat store; the host replaces the card (it has no settled view of its own). */
   onResolved?: (resolution: FactChoiceResolution) => void;
   options: string[];
+  /** One per option (onboarding). `landing`: the row carries the card's attribute and replace (a home
+   *  reading); any other row saves a plain add. `skillId`: the row's own topic guideline. `asTyped`: the
+   *  reader's own words, drawn exactly as typed, since a machine translation of half-typed text reads as
+   *  nonsense. Without it every row shares the card's attribute, replace and skill, as in chat. */
+  optionRoles?: { landing: boolean; skillId: string | null; asTyped: boolean }[];
   questionnaireAttribute: string | null;
   /** The user skipped this group: render the one-line state with Undo. */
   dismissed?: boolean;
@@ -108,7 +113,8 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   groupIndex,
   groupId,
   options,
-  questionnaireAttribute,
+  optionRoles,
+  questionnaireAttribute: hostAttribute,
   dismissed = false,
   stale = false,
   replacesFactId = null,
@@ -121,6 +127,10 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   // Index 0 is Mera's preferred reading, preselected — so the unambiguous case
   // (one option) really is one tap.
   const [selected, setSelected] = useState(0);
+  const role = optionRoles?.[selected];
+  const plainPicked = role !== undefined && !role.landing;
+  const questionnaireAttribute = plainPicked ? null : hostAttribute;
+  const skillId = role ? role.skillId : topicSkillId;
   // Options whose translation failed; their glyph is decorative inside the button.
   const [failedOptions, setFailedOptions] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
@@ -185,7 +195,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
    */
   const replaceRefused =
     replaces !== null && !mayReplaceKey(questionnaireAttribute, replaces.attribute);
-  const isReplace = replacesFactId !== null && !replaceRefused;
+  const isReplace = replacesFactId !== null && !replaceRefused && !plainPicked;
   const acceptBlocked = isReplace && replaces === null;
 
   /**
@@ -251,7 +261,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
           ...(replacesFactId && isReplace && mode === 'replace-or-add' ? { replaces: replacesFactId } : {}),
           // The route the chat turn already chose, so topic generation runs
           // this fact's own guideline instead of the shipped one-size prompt.
-          ...(topicSkillId ? { skillId: topicSkillId } : {}),
+          ...(skillId ? { skillId } : {}),
         },
       ]);
       // KEEP BOTH ALREADY ANSWERED THE CONFLICT with the fact it keeps (ux2
@@ -412,14 +422,20 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
               {/* Statements are English by the agent's LANGUAGE rule and are what
                   reaches addFact. Only the RENDERING is translated — the commit
                   reads `options[selected]`, never what is drawn here. */}
-              <TranslatableDynamic
-                text={option}
-                size="sm"
-                style={styles.optionText}
-                numberOfLines={3}
-                failedGlyph="decorative"
-                onDisplayChange={(d) => setFailedOptions((m) => (!!m[option] === d.translationFailed ? m : { ...m, [option]: d.translationFailed }))}
-              />
+              {optionRoles?.[idx]?.asTyped ? (
+                <Text size="sm" style={styles.optionText} numberOfLines={3}>
+                  {option}
+                </Text>
+              ) : (
+                <TranslatableDynamic
+                  text={option}
+                  size="sm"
+                  style={styles.optionText}
+                  numberOfLines={3}
+                  failedGlyph="decorative"
+                  onDisplayChange={(d) => setFailedOptions((m) => (!!m[option] === d.translationFailed ? m : { ...m, [option]: d.translationFailed }))}
+                />
+              )}
             </GlyphSafeButton>
           );
         })}

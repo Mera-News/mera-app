@@ -113,7 +113,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     debounceMs: now === text ? 0 : MATCH_PAUSE_MS,
   });
 
-  const resolve = (forText: string, skillId: string | undefined) => async (r: FactChoiceResolution) => {
+  const resolve = (forText: string, skillOf: (statement: string) => string | undefined) => async (r: FactChoiceResolution) => {
     if (r.outcome === 'failed') {
       toastManager.showError(t('onboarding.v2.facts.saveFailed'), '');
       return;
@@ -130,7 +130,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     }
     Keyboard.dismiss();
     replaced.current = r.outcome === 'replaced' ? r.replaced : null;
-    setChoice({ statement: r.statement, skillId });
+    setChoice({ statement: r.statement, skillId: skillOf(r.statement) });
     setFactId(r.factId);
     setStage('thinking');
   };
@@ -205,7 +205,22 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const readings = matching ? (versions.data ?? []) : [];
   const options = [...new Set([...readings.map((v) => v.statement), own])];
   const top = readings[0];
-  const landing = factChoiceFor(options[0], allStored, { typed: text, skillId: top?.skillId });
+  const readingFor = (statement: string) => readings.find((v) => v.statement === statement);
+  // Each row lands on its own: only a home reading carries the home key and the replace, and the reader's
+  // words beside Mera's readings are a plain add (alone, they land as a reading would).
+  const roles = options.map((o) => {
+    const reading = readingFor(o);
+    const landing =
+      !reading && readings.length > 0
+        ? false
+        : factChoiceFor(o, allStored, { typed: text, skillId: reading?.skillId }).attribute !== null;
+    return { landing, skillId: reading?.skillId ?? null, asTyped: !reading };
+  });
+  const homeRow = roles.findIndex((r) => r.landing);
+  const landing =
+    homeRow === -1
+      ? { attribute: null, replacesFactId: null }
+      : factChoiceFor(options[homeRow], allStored, { typed: text, skillId: roles[homeRow].skillId ?? undefined });
   const showCard = matching && !versions.loading && skippedFor !== text;
   // Owner: while Mera writes the card (the pause after typing, then the call), its mark stands in the card's place.
   const writingCard = matching && versions.loading && skippedFor !== text;
@@ -266,10 +281,11 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
           key={options.join('\n')}
           groupIndex={0}
           options={options}
+          optionRoles={roles}
           questionnaireAttribute={landing.attribute}
           replacesFactId={landing.replacesFactId}
           topicSkillId={top?.skillId ?? null}
-          onResolved={resolve(text, top?.skillId)}
+          onResolved={resolve(text, (statement) => readingFor(statement)?.skillId)}
         />
       ) : null}
       {stage === 'topics' ? (
