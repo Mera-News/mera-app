@@ -15,7 +15,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     useAppLanguageStore.setState({ appLanguage: 'hi' });
     for (const [en, hi] of [['I cycle to work', 'मैं काम पर साइकिल चलाता हूं'], ['Dutch elections', 'डच चुनाव'], ['Amsterdam housing', 'एम्स्टर्डम आवास']]) {
-        useAppLanguageStore.getState().cacheTranslation(en, hi, { forLanguage: 'hi', source: null });
+        useAppLanguageStore.getState().cacheTranslation(en, hi, { forLanguage: 'hi', source: 'en' });
     }
 });
 afterEach(async () => {
