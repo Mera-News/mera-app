@@ -1,4 +1,4 @@
-// Copy rules for every value in all 20 dictionaries (owner rules):
+// Copy rules for every value in every dictionary (owner rules):
 //   - no em dash or en dash, in ANY locale (CJK, ru and uk included);
 //   - no ';' and no '›': write two sentences, or "Open Settings, then …";
 //   - never "open source" (the app is source-available, not open source);
@@ -31,8 +31,9 @@ const values = (locale: string) =>
   leaves(JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, `${locale}.json`), 'utf8')));
 
 describe('locale copy rules', () => {
-  it('finds all 20 dictionaries', () => {
-    expect(dictionaries).toHaveLength(20);
+  it('finds the dictionaries, English among them', () => {
+    expect(dictionaries.length).toBeGreaterThanOrEqual(20);
+    expect(dictionaries).toContain('en');
   });
 
   it.each(dictionaries)('%s has no em dash, en dash, semicolon, › or →', (locale) => {

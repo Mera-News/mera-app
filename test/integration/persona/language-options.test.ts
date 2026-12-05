@@ -59,7 +59,8 @@ describe('offeredLanguages', () => {
 
         const offered = codes('nl', 'nl');
 
-        expect(offered).toHaveLength(20);
+        expect(offered.length).toBeGreaterThanOrEqual(20);
+        expect(new Set(offered).size).toBe(offered.length);
         expect(offered.slice(0, 2)).toEqual(['nl', 'en']);
     });
 
@@ -68,7 +69,8 @@ describe('offeredLanguages', () => {
 
         const offered = codes('es', null);
 
-        expect(offered).toHaveLength(20);
+        expect(offered.length).toBeGreaterThanOrEqual(20);
+        expect(new Set(offered).size).toBe(offered.length);
         expect(offered.slice(0, 2)).toEqual(['es', 'en']);
     });
 

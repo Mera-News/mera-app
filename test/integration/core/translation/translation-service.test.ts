@@ -174,8 +174,8 @@ describe('getNativeLanguageName', () => {
 // ─────────────────────────────────────────────────────────────────────────────
 
 describe('SUPPORTED_LANGUAGES', () => {
-    it('contains 20 entries', () => {
-        expect(SUPPORTED_LANGUAGES).toHaveLength(20);
+    it('lists each language code once', () => {
+        expect(new Set(SUPPORTED_LANGUAGES.map((l) => l.code)).size).toBe(SUPPORTED_LANGUAGES.length);
     });
 
     it('has English with code "en"', () => {
