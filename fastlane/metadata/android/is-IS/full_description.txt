@@ -23,7 +23,7 @@ HVAÐ MERA GETUR GERT
 • Fylgjast með atburði eða stærra málefni þegar nýjar fréttir birtast frá mörgum miðlum
 • Leita á netinu að frekara samhengi um frétt
 • Sjá hvað viðurkenndar staðreyndaathugunarstofnanir hafa þegar birt um frétt
-• Lesa blöð frá 195 löndum á 109 tungumálum og nota forritið á 20 tungumálum
+• Lesa blöð frá 195 löndum á 109 tungumálum og nota forritið á 60 tungumálum
 • Skoða forsíðufréttir eftir löndum, raðaðar með einföldum reikningi: enginn gervigreind og eins fyrir alla
 • Fylgjast með stjórnvöldum, ráðuneytum, netöryggisstofnunum, seðlabönkum, bæjarstjórnum og öðrum frumheimildum
 • Stilla textastærð og gera myndir óskýrar ef þær geta verið truflandi eða óþægilegar

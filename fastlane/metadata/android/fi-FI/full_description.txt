@@ -23,7 +23,7 @@ MITÄ MERA VOI TEHDÄ
 • Seuraa tapahtumaa tai laajempaa aihetta, kun kustantajat julkaisevat uutta
 • Hae verkosta lisätietoa uutisesta
 • Katso, mitä tunnetut faktantarkistusjärjestöt ovat jo julkaisseet uutisesta
-• Lue julkaisuja 195 maasta 109 kielellä ja käytä sovellusta 20 kielellä
+• Lue julkaisuja 195 maasta 109 kielellä ja käytä sovellusta 60 kielellä
 • Selaa maailman uutisotsikoita maittain. Järjestys perustuu yksinkertaiseen laskentaan: ei tekoälyä, ja sama kaikille
 • Seuraa hallituksia, ministeriöitä, kyberturvallisuusvirastoja, keskuspankkeja, kaupunginhallintoja ja muita ensisijaisia lähteitä
 • Säädä tekstin kokoa ja sumenna kuvia, jotka saattavat häiritä tai ahdistaa

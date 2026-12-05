@@ -21,7 +21,7 @@ MIT TUD A MERA
 • Mentett cikkek, tényellenőrzések, olvasási előzmények és statisztikák megőrzése a Könyvtáramban, exportálás bármikor
 • Webes keresés a hírhez kapcsolódó háttérinformációkért
 • Elismert tényellenőrző szervezetek által a hírről közzétett anyagok megtekintése
-• Kiadványok olvasása 195 országból 109 nyelven, az alkalmazás használata 20 nyelven
+• Kiadványok olvasása 195 országból 109 nyelven, az alkalmazás használata 60 nyelven
 • A világ híreinek böngészése országonként, egyszerű számítással rangsorolva: MI nélkül, mindenki számára ugyanúgy
 • Kormányzati szervek, minisztériumok, kiberbiztonsági ügynökségek, jegybankok, városvezetések és más elsődleges források követése
 • A szöveg méretének beállítása, és a nyugtalanítónak vagy zavarónak talált képek elhomályosítása
