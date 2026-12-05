@@ -1,0 +1,1 @@
+Gyorsabb válaszok a Mera-tól, testreszabható Hírfolyam, egyszerűbb indulás és megújult megjelenés. Emellett teljesítményjavítások és hibajavítások.

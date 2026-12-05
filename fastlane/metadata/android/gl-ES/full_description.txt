@@ -1,0 +1,64 @@
+Gratuíto para empezar. Sen anuncios. Sen rastrexo.
+
+As noticias converteron un exceso.
+
+Miles de historias aparecen cada hora en distintos países, idiomas, medios e fontes oficiais. As fontes tradicionais fannche seguir desprazando sen saber se atopaches o que importa.
+
+COÑECE MERA NEWS
+
+Unha aplicación transparente con curadoría por IA que vixía o mundo por ti.
+
+Fálalle a Mera da túa profesión, lugar, intereses, empresas, mercados, políticas, viaxes ou calquera outra cousa que afecte a túa vida. Lee as noticias globais e ordena as historias segundo o seu posible impacto en ti, para que te manteñas informado sen vivir dentro dun feed.
+
+O QUE PODE FACER MERA
+
+• Descubrir historias seleccionadas pola súa relevancia e posible impacto na túa vida
+• Ver por que unha historia pode importar e cales dos teus datos coincide antes de abrila
+• Abrir Descartadas por Mera para ver as historias que Mera leu e deixou de lado
+• Construír o teu perfil dicíndolle a Mera o que importa, coas túas propias palabras
+• Axustar a prioridade de cada dato e tema do teu perfil
+• Escoller fontes preferidas ou con menor prioridade e excluír temas que non queres ver
+• Deixar que Mera che faga preguntas máis profundas e axuste o teu perfil cando cambien os teus intereses
+• Gardar artigos, comprobacións de datos, historial de lectura e estatísticas de lectura na túa Biblioteca, e exportalos cando queiras
+• Seguir un acontecemento ou un tema máis amplo a medida que aparecen novas informacións en distintos medios
+• Buscar na web máis contexto sobre unha historia
+• Ver o que xa publicaron sobre unha historia as organizacións de verificación de datos recoñecidas
+• Ler publicacións de 195 países en 109 idiomas, e usar a aplicación en 20
+• Explorar os titulares do mundo país por país, ordenados con matemáticas sinxelas: sen IA, e iguais para todos
+• Seguir a reguladores, ministerios, axencias de ciberseguridade, bancos centrais, concellos e outras fontes primarias
+• Axustar o tamaño do texto e difuminar as imaxes que che poidan resultar desagradables ou distractoras
+• Ler artigos completos nas webs dos medios
+
+PRIVACIDADE E SEGURIDADE
+
+As noticias personalizadas non deberían requirir vixilancia persoal.
+
+• O teu perfil de noticias e o teu historial de lectura gárdanse no teu teléfono, non nos servidores de Mera
+• Mera nunca che pide o teu correo electrónico. Iniciás sesión co teu teléfono
+• Como Mera non dispón desta información, non pode usala para adestrar modelos de IA nin vendela a anunciantes e intermediarios de datos
+• Mera IA funciona cifrada na Nube privada, deseñada para que Mera Labs non poida lela
+• Comproba na aplicación a certificación de hardware seguro da nube privada e vexa que probas superou
+• Protexe a aplicación cun PIN opcional
+• As razóns escritas por IA márcanse sempre de forma clara
+• O asistente identifícase como IA, non como unha persoa
+• As salvagardas integradas axudan a previr a manipulación ou o uso indebido
+
+APOIO AO XORNALISMO ORIXINAL
+
+O xornalismo require tempo e diñeiro. Mera axúdache a atopalo en lugar de substituílo. Explica por que unha historia pode importar e despois lévache ao medio orixinal para a información completa, o contexto e a atribución.
+
+Apoia os medios que valoras visitando as súas webs, vendo a súa publicidade, subscribíndote, facéndote socio ou contribuíndo directamente. Mera respecta as políticas de publicidade, rexistro, cookies e muro de pagamento dos medios.
+
+És editor?
+https://mera.news/en/for-publishers
+
+Requisitos
+Mera inicia sesión co teu teléfono, así que necesita un teléfono Android con Google Play e Google Play Protect. Non se admiten teléfonos sen Google Play nin teléfonos con root ou modificados.
+
+Política de privacidade
+https://mera.news/en/privacy
+
+Termos do servizo
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Todos os dereitos reservados.

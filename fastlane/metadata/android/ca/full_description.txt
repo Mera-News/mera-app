@@ -1,0 +1,64 @@
+Gratuïta per començar. Sense anuncis. Sense seguiment.
+
+Les notícies s'han tornat aclaparadores.
+
+Cada hora apareixen milers de notícies de països, idiomes, mitjans i fonts oficials. Els feeds tradicionals et mantenen fent scroll sense saber si has trobat el que importa.
+
+PRESENTEM MERA NEWS
+
+Una aplicació transparent, amb curació feta per IA, que vigila el món per tu.
+
+Explica a Mera la teva professió, ubicació, interessos, empreses, mercats, polítiques, plans de viatge o qualsevol altra cosa que afecti la teva vida. Llegeix notícies de tot el món i ordena les històries segons el seu impacte potencial en tu, perquè estiguis informat sense viure dins d'un feed.
+
+QUÈ POT FER MERA
+
+• Descobreix notícies seleccionades per la seva rellevància i el seu impacte potencial en la teva vida
+• Veu per què una notícia pot importar i quins dels teus fets encaixa, abans d'obrir-la
+• Obre Descartat per Mera per veure les notícies que Mera ha llegit i deixat de banda
+• Construeix el teu perfil dient a Mera què importa, amb les teves pròpies paraules
+• Ajusta la prioritat de cada fet i tema del teu perfil
+• Tria fonts preferides o de menor prioritat i exclou els temes que no vols veure
+• Deixa que Mera et faci preguntes més profundes i ajusti el teu perfil quan canviïn els teus interessos
+• Guarda articles desats, verificacions de fets, historial de lectura i estadístiques de lectura a la teva Biblioteca, i exporta-ho quan vulguis
+• Segueix un esdeveniment o un tema més ampli a mesura que els mitjans n'publiquen notícies noves
+• Cerca a la web més context sobre una notícia
+• Veu què han publicat ja sobre una notícia les organitzacions de verificació de fets reconegudes
+• Llegeix publicacions de 195 països en 109 idiomes, i usa l'app en 20
+• Navega pels titulars del Món país per país, ordenats amb matemàtica senzilla: sense IA, i igual per a tothom
+• Segueix reguladors, ministeris, agències de ciberseguretat, bancs centrals, ajuntaments i altres fonts primàries
+• Ajusta la mida del text i difumina les imatges que puguis trobar angoixants o distractores
+• Llegeix articles complets als llocs web dels mitjans
+
+PRIVACITAT I SEGURETAT
+
+Les notícies personalitzades no haurien de requerir vigilància personal.
+
+• El teu perfil de notícies i el teu historial de lectura s'emmagatzemen al teu telèfon, no als servidors de Mera
+• Mera mai no et demana el correu electrònic. Inicies sessió amb el teu telèfon
+• Com que Mera no té aquesta informació, no pot fer-la servir per entrenar models d'IA ni vendre-la a anunciants i corredors de dades
+• Mera IA s'executa xifrada a Private cloud, dissenyat perquè Mera Labs no la pugui llegir
+• Comprova a l'app l'atestació de maquinari segur del núvol privat i veu quines proves ha superat
+• Protegeix l'app amb un PIN opcional
+• Els motius escrits per IA sempre estan clarament marcats
+• L'assistent s'identifica com a IA, no com a persona
+• Les salvaguardes integrades ajuden a prevenir la manipulació o l'ús indegut
+
+DONAR SUPORT AL PERIODISME ORIGINAL
+
+El periodisme requereix temps i diners. Mera t'ajuda a trobar-lo en lloc de substituir-lo. Explica per què una notícia pot importar i després t'envia al mitjà original per a la informació completa, el context i l'atribució.
+
+Dona suport als mitjans que valores visitant-ne els llocs web, veient-ne la publicitat, subscrivint-te, fent-te soci o contribuint-hi directament. Mera respecta les polítiques de publicitat, registre, cookies i murs de pagament dels mitjans.
+
+Ets un mitjà de comunicació?
+https://mera.news/en/for-publishers
+
+Requisits
+Mera t'inicia la sessió amb el teu telèfon, així que cal un telèfon Android amb Google Play i Google Play Protect. No són compatibles els telèfons sense Google Play, ni els telèfons amb root o modificats.
+
+Política de privadesa
+https://mera.news/en/privacy
+
+Condicions del servei
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Tots els drets reservats.

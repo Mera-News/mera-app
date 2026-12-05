@@ -1,0 +1,64 @@
+Na začiatok zadarmo. Bez reklám. Bez sledovania.
+
+Správy sa stali priveľkým náporom.
+
+Každú hodinu sa objavia tisíce správ z rôznych krajín, jazykov, médií a oficiálnych zdrojov. Bežné spravodajské kanály vás držia pri scrollovaní bez toho, aby ste vedeli, či ste našli to, čo je naozaj dôležité.
+
+PREDSTAVUJEME MERA NEWS
+
+Transparentná aplikácia s výberom správ pomocou umelej inteligencie, ktorá sleduje svet namiesto vás.
+
+Povedzte Mera o svojom povolaní, mieste, záujmoch, firmách, trhoch, politikách, plánoch na cesty alebo o čomkoľvek inom, čo ovplyvňuje váš život. Mera číta svetové správy a zoraďuje ich podľa možného vplyvu na vás, aby ste boli informovaní bez toho, aby ste sa museli zdržiavať v kanáli.
+
+ČO DOKÁŽE MERA
+
+• Objavujte správy vybrané podľa ich dôležitosti a možného vplyvu na váš život
+• Pozrite si, prečo môže byť správa dôležitá a s ktorými vašimi údajmi sa zhoduje, ešte predtým, ako ju otvoríte
+• Otvorte Odložené Merou a pozrite si správy, ktoré Mera prečítala a odložila bokom
+• Vytvorte si profil tým, že Mere vlastnými slovami poviete, čo je pre vás dôležité
+• Upravte prioritu každého údaja a témy vo svojom profile
+• Vyberte si uprednostňované alebo znížene zobrazované zdroje a vylúčte témy, ktoré nechcete vidieť
+• Nechajte Mera klásť hlbšie otázky a upravovať váš profil, keď sa vaše záujmy menia
+• Uchovávajte uložené články, overovania faktov, históriu čítania a štatistiky čítania vo svojej knižnici a kedykoľvek ich exportujte
+• Sledujte udalosť alebo širšiu tému, keď sa naprieč médiami objavujú nové správy
+• Vyhľadajte na webe viac súvislostí k správe
+• Pozrite si, čo už o správe zverejnili uznávané organizácie na overovanie faktov
+• Čítajte publikácie z 195 krajín v 109 jazykoch a používajte aplikáciu v 20 jazykoch
+• Prezerajte si svetové titulky krajinu po krajine, zoradené jednoduchým výpočtom: bez umelej inteligencie a rovnaké pre každého
+• Sledujte regulačné úrady, ministerstvá, agentúry pre kybernetickú bezpečnosť, centrálne banky, mestské úrady a ďalšie primárne zdroje
+• Upravte veľkosť textu a rozmazávajte obrázky, ktoré môžu byť pre vás znepokojujúce alebo rušivé
+• Čítajte celé články na webových stránkach vydavateľov
+
+SÚKROMIE A BEZPEČNOSŤ
+
+Personalizované správy by nemali vyžadovať osobné sledovanie.
+
+• Váš profil správ a história čítania sú uložené vo vašom telefóne, nie na serveroch Mera
+• Mera nikdy nepýta vašu e-mailovú adresu. Prihlasujete sa telefónnym číslom
+• Keďže Mera tieto informácie nemá, nemôže ich použiť na trénovanie modelov umelej inteligencie ani ich predať inzerentom a sprostredkovateľom údajov
+• Mera umelá inteligencia beží zašifrovane v Private cloud, ktorý je navrhnutý tak, aby ho Mera Labs nemohla čítať
+• Overte potvrdenie bezpečného hardvéru súkromného cloudu priamo v aplikácii a pozrite si, ktoré testy prešli
+• Chráňte aplikáciu voliteľným PIN-om
+• Dôvody napísané umelou inteligenciou sú vždy jasne označené
+• Asistent sa predstaví ako umelá inteligencia, nie ako osoba
+• Vstavané ochranné mechanizmy pomáhajú predchádzať manipulácii alebo zneužitiu
+
+PODPORA PÔVODNEJ ŽURNALISTIKY
+
+Žurnalistika si vyžaduje čas a peniaze. Mera vám pomáha ju nájsť, a nie ju nahradiť. Vysvetlí, prečo môže byť správa dôležitá, a potom vás pošle k pôvodnému vydavateľovi na celé spravodajstvo, súvislosti a uvedenie autorstva.
+
+Podporte médiá, ktoré si ceníte, návštevou ich webových stránok, prezeraním ich reklamy, predplatným, členstvom alebo priamym prispievaním. Mera rešpektuje pravidlá vydavateľov týkajúce sa reklamy, registrácie, cookies a platobných múrov.
+
+Ste vydavateľ?
+https://mera.news/en/for-publishers
+
+Požiadavky
+Mera sa prihlasuje telefónnym číslom, preto potrebujete telefón s Androidom, Google Play a Google Play Protect. Telefóny bez Google Play, telefóny s root prístupom a upravené telefóny nie sú podporované.
+
+Zásady ochrany osobných údajov
+https://mera.news/en/privacy
+
+Podmienky služby
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Všetky práva vyhradené.

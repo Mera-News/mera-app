@@ -1,0 +1,1 @@
+Snabbare svar från Mera, ett anpassningsbart Flöde, en enklare start och en uppfräschad design. Dessutom prestandaförbättringar och felrättningar.

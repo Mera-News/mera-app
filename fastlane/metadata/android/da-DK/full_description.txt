@@ -1,0 +1,64 @@
+Gratis at starte. Ingen annoncer. Ingen sporing.
+
+Nyheder er blevet overvældende.
+
+Tusindvis af historier dukker op hver time på tværs af lande, sprog, medier og officielle kilder. Traditionelle feeds får dig til at scrolle videre uden at vide, om du har fundet det, der betyder noget.
+
+MØD MERA NEWS
+
+En gennemsigtig app, hvor AI udvælger nyheder, og som holder øje med verden for dig.
+
+Fortæl Mera om dit fag, din placering, dine interesser, virksomheder, markeder, politikker, rejseplaner eller alt andet, der påvirker dit liv. Mera læser globale nyheder og rangerer historier efter, hvor meget de potentielt kan påvirke dig, så du holder dig orienteret uden at leve i et feed.
+
+HVAD MERA KAN
+
+• Find historier, der er udvalgt efter relevans og mulig betydning for dit liv
+• Se hvorfor en historie kan have betydning, og hvilke af dine oplysninger den matcher, før du åbner den
+• Åbn Kasseret af Mera for at se de historier, Mera har læst og lagt til side
+• Opbyg din profil ved at fortælle Mera, hvad der betyder noget for dig, med dine egne ord
+• Justér prioriteten af hver oplysning og hvert emne i din profil
+• Vælg foretrukne eller nedprioriterede kilder, og udelad emner, du ikke vil se
+• Lad Mera stille dybere spørgsmål og justere din profil, når dine interesser ændrer sig
+• Gem artikler, faktatjek, læsehistorik og din læsestatistik i dit Bibliotek, og eksportér dem når som helst
+• Følg en begivenhed eller et bredere emne, når ny dækning dukker op på tværs af medier
+• Søg på nettet for mere baggrund om en historie
+• Se, hvad etablerede faktatjekorganisationer allerede har udgivet om en historie
+• Læs medier fra 195 lande på 109 sprog, og brug appen på 20 sprog
+• Gennemse verdensoverskrifter land for land, rangeret med simpel matematik: ingen AI, og det samme for alle
+• Følg myndigheder, ministerier, cybersikkerhedsagenturer, centralbanker, rådhuse og andre primære kilder
+• Justér tekststørrelsen, og slør billeder, du måske finder foruroligende eller distraherende
+• Læs hele artikler på mediernes hjemmesider
+
+PRIVATLIV OG SIKKERHED
+
+Personligt tilpassede nyheder bør ikke kræve personlig overvågning.
+
+• Din nyhedsprofil og læsehistorik gemmes på din telefon, ikke på Meras servere
+• Mera beder aldrig om din e-mail. Du logger ind med din telefon
+• Fordi Mera ikke har disse oplysninger, kan de ikke bruges til at træne AI-modeller eller sælges til annoncører og datamæglere
+• Mera AI kører krypteret i Private cloud, bygget så Mera Labs ikke kan læse det
+• Tjek private clouds attestation for sikker hardware i appen, og se hvilke tests der blev bestået
+• Beskyt appen med en valgfri pinkode
+• AI-skrevne begrundelser er altid tydeligt markeret
+• Assistenten oplyser, at den er AI og ikke et menneske
+• Indbyggede sikkerhedsforanstaltninger hjælper med at forhindre manipulation og misbrug
+
+STØTTE TIL ORIGINAL JOURNALISTIK
+
+Journalistik kræver tid og penge. Mera hjælper dig med at finde den i stedet for at erstatte den. Appen forklarer, hvorfor en historie kan have betydning, og sender dig derefter videre til den oprindelige udgiver for hele dækningen, baggrunden og kildeangivelsen.
+
+Støt de medier, du sætter pris på, ved at besøge deres hjemmesider, se deres annoncer, abonnere, blive medlem eller bidrage direkte. Mera respekterer mediernes regler for annoncer, registrering, cookies og betalingsmure.
+
+Er du udgiver?
+https://mera.news/en/for-publishers
+
+Krav
+Mera logger dig ind med din telefon, så der kræves en Android-telefon med Google Play og Google Play Protect. Telefoner uden Google Play samt rootede eller ændrede telefoner understøttes ikke.
+
+Privatlivspolitik
+https://mera.news/en/privacy
+
+Servicevilkår
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Alle rettigheder forbeholdes.

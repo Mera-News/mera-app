@@ -1,0 +1,64 @@
+Gratis att börja med. Inga annonser. Ingen spårning.
+
+Nyhetsflödet har blivit överväldigande.
+
+Tusentals nyheter dyker upp varje timme från länder, språk, publikationer och officiella källor. Traditionella flöden får dig att scrolla vidare utan att veta om du har hittat det som verkligen är viktigt.
+
+MÖT MERA NEWS
+
+En transparent, AI-kurerad app som bevakar världen åt dig.
+
+Berätta för Mera om ditt yrke, din plats, dina intressen, företag, marknader, policyer, resplaner eller annat som påverkar ditt liv. Mera läser globala nyheter och rankar artiklarna efter deras möjliga påverkan på dig, så att du håller dig informerad utan att leva i ett flöde.
+
+VAD MERA KAN GÖRA
+
+• Upptäck nyheter som valts ut för sin relevans och möjliga påverkan på ditt liv
+• Se varför en nyhet kan vara viktig och vilka av dina uppgifter den matchar, innan du öppnar den
+• Öppna Kasserat av Mera för att se de nyheter Mera har läst och lagt åt sidan
+• Bygg din profil genom att berätta för Mera vad som är viktigt med dina egna ord
+• Justera prioriteringen för varje uppgift och ämne i din profil
+• Välj föredragna eller nedprioriterade källor och uteslut ämnen du inte vill se
+• Låt Mera ställa djupare frågor och justera din profil när dina intressen förändras
+• Spara artiklar, faktagranskningar, läshistorik och din lässtatistik i ditt Bibliotek, och exportera dem när som helst
+• Följ en händelse eller en bredare fråga när nya rapporter publiceras i olika medier
+• Sök på webben efter mer sammanhang kring en nyhet
+• Se vad etablerade faktagranskande organisationer redan har publicerat om en nyhet
+• Läs publikationer från 195 länder på 109 språk, och använd appen på 20
+• Bläddra i Världsrubriker land för land, rankade med enkel matematik: ingen AI, och samma för alla
+• Följ myndigheter, departement, cybersäkerhetsmyndigheter, centralbanker, kommunhus och andra primärkällor
+• Justera textstorlek och gör bilder suddiga om du tycker att de är jobbiga eller distraherande
+• Läs hela artiklar på utgivarnas webbplatser
+
+INTEGRITET OCH SÄKERHET
+
+Personlig nyhetsbevakning borde inte kräva personlig övervakning.
+
+• Din nyhetsprofil och läshistorik lagras i din telefon, inte på Meras servrar
+• Mera frågar aldrig efter din e-postadress. Du loggar in med din telefon
+• Eftersom Mera inte har denna information kan Mera inte använda den för att träna AI-modeller eller sälja den till annonsörer och datamäklare
+• Mera AI körs krypterat i Private cloud, byggt så att Mera Labs inte kan läsa den
+• Kontrollera den privata molnets säkra hårdvaruattestering i appen och se vilka tester som godkändes
+• Skydda appen med en valfri PIN-kod
+• AI-skrivna motiveringar är alltid tydligt markerade
+• Assistenten identifierar sig som AI, inte som en person
+• Inbyggda skyddsmekanismer hjälper till att förhindra manipulation eller missbruk
+
+STÖD FÖR ORIGINELL JOURNALISTIK
+
+Journalistik kostar tid och pengar. Mera hjälper dig att hitta den i stället för att ersätta den. Appen förklarar varför en nyhet kan vara viktig och skickar sedan dig vidare till den ursprungliga utgivaren för hela rapporteringen, sammanhanget och källhänvisningen.
+
+Stöd de publikationer du uppskattar genom att besöka deras webbplatser, visa deras annonser, prenumerera, bli medlem eller bidra direkt. Mera respekterar utgivarnas policyer för annonser, registrering, cookies och betalväggar.
+
+Är du utgivare?
+https://mera.news/en/for-publishers
+
+Krav
+Mera loggar in dig med din telefon, så du behöver en Android-telefon med Google Play och Google Play Protect. Telefoner utan Google Play samt rootade eller modifierade telefoner stöds inte.
+
+Integritetspolicy
+https://mera.news/en/privacy
+
+Användarvillkor
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Alla rättigheter förbehållna.

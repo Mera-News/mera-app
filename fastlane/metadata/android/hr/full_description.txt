@@ -1,0 +1,64 @@
+Besplatno za početak. Bez oglasa. Bez praćenja.
+
+Vijesti su postale preopterećujuće.
+
+Svaki sat se pojave tisuće priča iz različitih zemalja, jezika, medija i službenih izvora. Klasični feedovi vas drže u listanju, a da ne znate jeste li pronašli ono što je zaista važno.
+
+UPOZNAJTE MERA NEWS
+
+Aplikacija s umjetnom inteligencijom koja odabire vijesti i transparentno prati svijet umjesto vas.
+
+Recite Mera za svoje zanimanje, lokaciju, interese, tvrtke, tržišta, politike, putne planove ili bilo što drugo što utječe na vaš život. Mera čita globalne vijesti i poreda priče prema mogućem utjecaju na vas, pa ostajete informirani, a da ne živite u feedu.
+
+ŠTO MERA MOŽE
+
+• Otkrijte priče odabrane prema relevantnosti i mogućem utjecaju na vaš život
+• Pogledajte zašto priča može biti važna i koje se vaše činjenice podudaraju s njom, prije nego je otvorite
+• Otvorite Odbačeno od strane Mera i pogledajte priče koje je Mera pročitala i odbacila
+• Izgradite svoj profil tako što Meri kažete što vam je važno vlastitim riječima
+• Prilagodite prioritet svake činjenice i teme u svom profilu
+• Odaberite preferirane ili nisko rangirane izvore i isključite teme koje ne želite vidjeti
+• Neka Mera postavi dublja pitanja i prilagodi vaš profil kako se vaši interesi mijenjaju
+• Spremajte članke, provjere činjenica, povijest čitanja i statistiku čitanja u svoju Knjižnicu i izvezite ih kad god želite
+• Pratite događaj ili širu temu dok se novi izvještaji pojavljuju kod različitih izdavača
+• Pretražite web za više konteksta o priči
+• Pogledajte što su etablirane organizacije za provjeru činjenica već objavile o priči
+• Čitajte publikacije iz 195 zemalja na 109 jezika i koristite aplikaciju na 20 jezika
+• Pregledavajte naslove Svijeta zemlju po zemlju, poredane jednostavnim izračunom: bez umjetne inteligencije i jednako za sve
+• Pratite regulatore, ministarstva, agencije za kibernetičku sigurnost, središnje banke, gradske uprave i druge primarne izvore
+• Prilagodite veličinu teksta i zamutite slike koje biste mogli smatrati uznemirujućima ili ometajućima
+• Čitajte cijele članke na web stranicama izdavača
+
+PRIVATNOST I SIGURNOST
+
+Personalizirane vijesti ne bi trebale zahtijevati osobni nadzor.
+
+• Vaš profil vijesti i povijest čitanja pohranjeni su na vašem telefonu, a ne na Merinim poslužiteljima
+• Mera nikad ne traži vašu e-adresu. Prijavljujete se telefonskim brojem
+• Budući da Mera nema te podatke, ne može ih koristiti za treniranje modela umjetne inteligencije niti ih prodavati oglašivačima i posrednicima podataka
+• Mera umjetna inteligencija radi šifrirano u Private cloudu, izrađenom tako da Mera Labs ne može čitati podatke
+• Provjerite atestaciju sigurnog hardvera privatnog oblaka u aplikaciji i pogledajte koji su testovi prošli
+• Zaštitite aplikaciju opcionalnim PIN-om
+• Razlozi koje je napisala umjetna inteligencija uvijek su jasno označeni
+• Asistent se predstavlja kao umjetna inteligencija, a ne kao osoba
+• Ugrađene zaštite pomažu spriječiti manipulaciju ili zlouporabu
+
+PODRŠKA ORIGINALNOM NOVINARSTVU
+
+Novinarstvo traži vrijeme i novac. Mera vam pomaže da ga pronađete, a ne da ga zamijeni. Objašnjava zašto priča može biti važna, zatim vas šalje izdavaču izvornika za cjelokupno izvještavanje, kontekst i navođenje autora.
+
+Podržite medije koje cijenite posjetom njihovim web stranicama, gledanjem njihovih oglasa, pretplatom, učlanjenjem ili izravnim doprinosom. Mera poštuje politike izdavača o oglasima, registraciji, kolačićima i plaćenim zidovima.
+
+Ste li izdavač?
+https://mera.news/en/for-publishers
+
+Zahtjevi
+Mera vas prijavljuje telefonom, pa je potreban Android telefon s Google Playom i Google Play Protectom. Telefoni bez Google Playa te rootani ili izmijenjeni telefoni nisu podržani.
+
+Pravila privatnosti
+https://mera.news/en/privacy
+
+Uvjeti korištenja
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Sva prava pridržana.

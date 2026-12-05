@@ -1,0 +1,64 @@
+Falas për të filluar. Pa reklama. Pa gjurmim.
+
+Lajmet janë bërë të mbingarkuara.
+
+Mijëra histori shfaqen çdo orë në shumë vende, gjuhë, botues dhe burime zyrtare. Feed-et tradicionale ju mbajnë të skroll-oni pa e ditur nëse keni gjetur atë që ka rëndësi.
+
+NJOHUNI ME MERA NEWS
+
+Një aplikacion transparent, i kuruar me AI, që monitoron botën për ju.
+
+Tregoni Mera-s për profesionin, vendndodhjen, interesat, kompanitë, tregjet, politikat, planet e udhëtimit ose çdo gjë tjetër që ndikon në jetën tuaj. Ajo lexon lajmet globale dhe i renditë historitë sipas ndikimit të mundshëm te ju, që të mbeteni të informuar pa jetuar brenda një feed-i.
+
+ÇFARË MUND TË BËJË MERA
+
+• Zbuloni histori të zgjedhura për rëndësinë dhe ndikimin e mundshëm në jetën tuaj
+• Shihni pse një histori mund të ju prekë dhe cilat fakte tuajat përputhet, para se ta hapni
+• Hapni "Të hedhura poshtë nga Mera" për të parë historitë që Mera i lexoi dhe i la mënjanë
+• Ndërtoni profilin tuaj duke i thënë Mera-s çfarë ka rëndësi me fjalët tuaja
+• Rregulloni prioritetin e çdo fakti dhe teme në profilin tuaj
+• Zgjidhni burime të preferuara ose me prioritet të ulët dhe përjashtoni temat që nuk doni të shihni
+• Lejoni Mera të bëjë pyetje më të thella dhe ta përshtatë profilin ndërsa ndryshojnë interesat tuaja
+• Ruani artikujt e ruajtur, verifikimet e fakteve, historikun e leximit dhe statistikat tuaja të leximit në Bibliotekën tuaj, dhe eksportojini kur të doni
+• Ndiqni një ngjarje ose çështje më të gjerë ndërsa dalin raporte të reja nga botues të ndryshëm
+• Kërkoni në internet për më shumë kontekst rreth një historie
+• Shihni çfarë kanë publikuar tashmë organizatat e njohura të verifikimit të fakteve për një histori
+• Lexoni botime nga 195 vende në 109 gjuhë, dhe përdorni aplikacionin në 20
+• Shfletoni titujt e Botës vend për vend, të renditur me matematikë të thjeshtë: pa AI, dhe të njëjtë për të gjithë
+• Ndiqni rregullatorët, ministritë, agjencitë e sigurisë kibernetike, bankat qendrore, bashkitë dhe burime të tjera parësore
+• Rregulloni madhësinë e tekstit dhe turbulloni imazhet që mund t'ju shqetësojnë ose distrajojnë
+• Lexoni artikuj të plotë në faqet e internetit të botuesve
+
+PRIVATËSIA DHE SIGURIA
+
+Personalizimi i lajmeve nuk duhet të kërkojë mbikëqyrje personale.
+
+• Profili juaj i lajmeve dhe historiku i leximit ruhen në telefonin tuaj, jo në serverat e Mera-s
+• Mera nuk kërkon kurrë emailin tuaj. Hyni me numrin e telefonit
+• Meqenëse Mera nuk e ka këtë informacion, nuk mund ta përdorë për të trajnuar modele AI ose për ta shitur reklamuesve dhe brokerëve të të dhënave
+• Mera AI funksionon i enkriptuar në Private cloud, i ndërtuar që Mera Labs të mos mund ta lexojë
+• Kontrolloni vërtetimin e harduerit të sigurt të private cloud-it në aplikacion dhe shihni cilat teste kanë kaluar
+• Mbroni aplikacionin me PIN opsional
+• Arsyet e shkruara nga AI shënohen gjithmonë qartë
+• Asistenti identifikohet si AI, jo si person
+• Masat e integruara mbrojtëse ndihmojnë të parandalojnë manipulimin ose keqpërdorimin
+
+MBËSHTETNI GAZETARINË ORIGJINALE
+
+Gazetaria kërkon kohë dhe para. Mera ju ndihmon ta gjeni, jo ta zëvendësoni. Shpjegon pse një histori mund të ketë rëndësi, pastaj ju dërgon te botuesi origjinal për raportimin e plotë, kontekstin dhe atribuimin.
+
+Mbështetni botimet që vlerësoni duke vizituar faqet e tyre, duke parë reklamat e tyre, duke u abonuar, duke u bërë anëtarë ose duke kontribuar drejtpërdrejt. Mera respekton politikat e botuesve për reklamat, regjistrimin, cookie-t dhe paywall-et.
+
+A jeni botues?
+https://mera.news/en/for-publishers
+
+Kërkesat
+Mera ju identifikon me numrin e telefonit, prandaj ka nevojë për një telefon Android me Google Play dhe Google Play Protect. Telefonat pa Google Play, si dhe telefonat e rootuar ose të modifikuar, nuk mbështeten.
+
+Politika e privatësisë
+https://mera.news/en/privacy
+
+Kushtet e shërbimit
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Të gjitha të drejtat e rezervuara.

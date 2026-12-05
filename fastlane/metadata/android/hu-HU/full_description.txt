@@ -1,0 +1,62 @@
+Az indulás ingyenes. Nincs reklám. Nincs követés.
+
+A hírek túlterhelővé váltak.
+
+Óránként több ezer hír jelenik meg országokban, nyelveken, kiadványokban és hivatalos forrásokban. A hagyományos hírfolyamok addig görgetnek, amíg nem tudod, megtaláltad-e, ami számít.
+
+ISMERD MEG A MERA NEWS-T
+
+Átlátható, MI-val válogatott alkalmazás, amely helyetted figyeli a világot.
+
+Mondd el a Mera-nak a szakmádat, a tartózkodási helyedet, az érdeklődési köreidet, a cégeket, piacokat, szabályozásokat, utazási terveidet vagy bármi mást, ami érint téged. A Mera átnézi a világ híreit, és aszerint rangsorolja őket, mennyire érinthetnek téged, így tájékozott maradsz anélkül, hogy egy hírfolyamban élnél.
+
+MIT TUD A MERA
+
+• Relevancia és lehetséges hatás alapján válogatott hírek felfedezése
+• Megnyitás előtt láthatod, miért lehet fontos egy hír, és melyik tényed illik hozzá
+• A Mera által félretett hírek megnyitása (Discarded by Mera), vagyis azoké, amelyeket elolvasott és félretett
+• A profilod felépítése a saját szavaiddal, és bármely tény vagy téma prioritásának módosítása
+• Előnyben részesített vagy háttérbe szorított források kiválasztása, nem kívánt témák kizárása
+• A Mera mélyebb kérdéseket tehet fel, és finomhangolhatja a profilodat, ahogy változnak az érdeklődési köreid
+• Mentett cikkek, tényellenőrzések, olvasási előzmények és statisztikák megőrzése a Könyvtáramban, exportálás bármikor
+• Webes keresés a hírhez kapcsolódó háttérinformációkért
+• Elismert tényellenőrző szervezetek által a hírről közzétett anyagok megtekintése
+• Kiadványok olvasása 195 országból 109 nyelven, az alkalmazás használata 20 nyelven
+• A világ híreinek böngészése országonként, egyszerű számítással rangsorolva: MI nélkül, mindenki számára ugyanúgy
+• Kormányzati szervek, minisztériumok, kiberbiztonsági ügynökségek, jegybankok, városvezetések és más elsődleges források követése
+• A szöveg méretének beállítása, és a nyugtalanítónak vagy zavarónak talált képek elhomályosítása
+• Teljes cikkek olvasása a kiadók weboldalain
+
+ADATVÉDELEM ÉS BIZTONSÁG
+
+A személyre szabott híreknek nem kell személyes megfigyelésen alapulniuk.
+
+• A híreidre vonatkozó profilod és olvasási előzményeid a telefonodon tárolódnak, nem a Mera szerverein
+• A Mera soha nem kéri az e-mail-címedet, a bejelentkezés telefonszámmal történik
+• Mivel nem rendelkezik ezekkel az adatokkal, nem használhatja MI-modellek tanítására, és nem adhatja el hirdetőknek vagy adatkereskedőknek
+• A Mera MI titkosítva fut a Private Cloud rendszerben, úgy kialakítva, hogy a Mera Labs ne olvashassa
+• Az alkalmazásban ellenőrizheted a Private Cloud biztonságos hardveres attesztációját, és megnézheted, mely tesztek voltak sikeresek
+• Az alkalmazás opcionális PIN-kóddal védhető
+• Az MI által írt indoklások mindig egyértelműen jelölve vannak
+• Az asszisztens MI-ként azonosítja magát, nem emberként
+• Beépített védelmi intézkedések segítenek megelőzni a manipulációt és a visszaéléseket
+
+AZ EREDETI ÚJSÁGÍRÁS TÁMOGATÁSA
+
+Az újságírás időt és pénzt igényel. A Mera abban segít, hogy megtaláld, nem pedig abban, hogy helyettesítse. Elmagyarázza, miért lehet fontos egy hír, majd az eredeti kiadóhoz irányít a teljes tudósításért és a forrásokért.
+
+Az általad értékelt kiadványokat úgy támogathatod, hogy meglátogatod a weboldalukat, megnézed a hirdetéseiket, előfizetsz, tagja leszel vagy közvetlenül hozzájárulsz. A Mera tiszteletben tartja a kiadók reklám-, regisztrációs, süti- és fizetőfal-szabályait.
+
+Kiadó vagy?
+https://mera.news/en/for-publishers
+
+Követelmények
+A bejelentkezés telefonszámmal történik, ezért Android telefonra van szükség, amelyen Google Play és Google Play Protect érhető el. A Google Play nélküli telefonok, valamint a root-olt vagy módosított telefonok nem támogatottak.
+
+Adatvédelmi irányelvek
+https://mera.news/en/privacy
+
+Szolgáltatási feltételek
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Minden jog fenntartva.

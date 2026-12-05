@@ -1,0 +1,62 @@
+Libre para magsimula. Walang ads. Walang tracking.
+
+Nakakalula na ang balita.
+
+Libu-libong kuwento ang lumalabas kada oras mula sa iba't ibang bansa, wika, publikasyon at opisyal na pinagmumulan.
+
+KILALANIN ANG MERA NEWS
+
+Isang transparent na app na may AI-curated na balita at nagbabantay sa mundo para sa iyo.
+
+Sabihin kay Mera ang iyong propesyon, lokasyon, interes, kumpanya, merkado, polisiya, plano sa biyahe o anumang nakakaapekto sa buhay mo. Binabasa nito ang balita sa buong mundo at niraranggo ang mga kuwento ayon sa posibleng epekto sa iyo, para manatili kang updated nang hindi nakakulong sa feed.
+
+ANO ANG KAYANG GAWIN NI MERA
+
+• Tumuklas ng mga kuwentong pinili batay sa kaugnayan at posibleng epekto nito sa buhay mo
+• Tingnan kung bakit mahalaga ang isang kuwento at aling impormasyon mo ang tugma, bago buksan
+• Buksan ang Tinanggihan ni Mera para makita ang mga kuwentong binasa at isinantabi ni Mera
+• Buuin ang profile mo sa pamamagitan ng pagsasabi kay Mera kung ano ang mahalaga sa iyo, sa sarili mong mga salita
+• Pumili ng paborito o ibinabang pinagmumulan at i-exclude ang mga paksang ayaw mong makita
+• Hayaan si Mera na magtanong nang mas malalim at i-tune ang profile mo habang nagbabago ang interes mo
+• I-save sa Library ang mga artikulo, fact check, kasaysayan ng pagbasa at reading stats, at i-export ang mga ito anumang oras
+• Sundan ang isang pangyayari o malawak na isyu habang lumalabas ang bagong ulat mula sa iba't ibang publisher
+• Maghanap sa web ng karagdagang konteksto tungkol sa isang kuwento
+• Tingnan kung ano na ang nailathala ng mga kilalang fact-checking organization tungkol sa isang kuwento
+• Magbasa ng publikasyon mula sa 195 bansa sa 109 na wika, at gamitin ang app sa 20 wika
+• Mag-browse ng World headlines bansa-bansa, niraranggo gamit ang simpleng math: walang AI, at pareho para sa lahat
+• Sundan ang mga regulator, ministeryo, cybersecurity agency, central bank, city hall at iba pang primary source
+• Ayusin ang laki ng text at i-blur ang mga larawang maaaring makabagabag sa iyo
+• Basahin nang buo ang mga artikulo sa website ng publisher
+
+PRIVACY AT KALIGTASAN
+
+Hindi dapat kailangan ng personalized na balita ang personal na pagmamanman.
+
+• Nakaimbak sa telepono mo ang profile at kasaysayan ng pagbasa mo, hindi sa servers ng Mera
+• Hindi kailanman hihingi ng email mo ang Mera. Sa telepono mo ka mag-sign in
+• Dahil wala ito sa Mera, hindi ito magagamit para mag-train ng AI models o ibenta sa advertiser at data broker
+• Tumatakbo ang Mera AI nang naka-encrypt sa Private cloud, na dinisenyo para hindi ito mabasa ng Mera Labs
+• Tingnan ang secure-hardware attestation ng private cloud sa app at kung aling test ang pumasa
+• Protektahan ang app gamit ang opsyonal na PIN
+• Malinaw na minarkahan ang mga dahilang isinulat ng AI
+• Kinikilala ng assistant na AI ito, hindi tao
+
+SUPORTAHAN ANG ORIHINAL NA PAMAMAHAYAG
+
+Nangangailangan ng oras at pera ang pamamahayag. Tinutulungan ka ng Mera na hanapin ito at hindi ito pinapalitan. Ipinapaliwanag nito kung bakit mahalaga ang isang kuwento, saka ka ipinapadala sa orihinal na publisher para sa buong ulat.
+
+Suportahan ang mga publikasyong pinahahalagahan mo sa pamamagitan ng pagbisita sa website nila, pagtingin sa advertising nila, pag-subscribe, pagiging miyembro o direktang pag-aambag. Iginagalang ng Mera ang polisiya ng mga publisher sa advertising, registration, cookie at paywall.
+
+Publisher ka ba?
+https://mera.news/en/for-publishers
+
+Mga Kinakailangan
+Kailangan mo ng Android phone na may Google Play at Google Play Protect para makapag-sign in sa Mera gamit ang telepono mo. Hindi suportado ang telepono na walang Google Play, rooted o binago.
+
+Privacy Policy
+https://mera.news/en/privacy
+
+Terms of Service
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Nakalaan ang lahat ng karapatan.

@@ -1,0 +1,62 @@
+Gratuit la început. Fără reclame. Fără urmărire.
+
+Știrile au devenit copleșitoare.
+
+Mii de povești apar în fiecare oră, din toate țările, în toate limbile, de la toate publicațiile și din surse oficiale. Fluxurile tradiționale te țin derulând fără să știi dacă ai găsit ce contează.
+
+CUNOAȘTE MERA NEWS
+
+O aplicație transparentă, curatoriată prin IA, care monitorizează lumea pentru tine.
+
+Spune-i lui Mera despre profesia ta, locația, interesele, companiile, piețele, politicile, planurile de călătorie sau orice altceva care îți afectează viața. Aplicația citește știrile din întreaga lume și ordonează poveștile după impactul lor potențial asupra ta, ca să rămâi informat fără să trăiești în interiorul unui flux.
+
+CE POATE FACE MERA
+
+• Descoperi povești selectate pentru relevanța și impactul lor potențial asupra vieții tale
+• Vezi de ce o poveste poate conta și ce fapte din profilul tău se potrivesc, înainte să o deschizi
+• Deschide Eliminate de Mera ca să vezi știrile pe care Mera le-a citit și le-a lăsat deoparte
+• Îți construiești profilul spunând lui Mera, în propriile cuvinte, ce contează
+• Ajustezi prioritatea fiecărui fapt și subiect din profil
+• Alegi surse preferate sau cu prioritate scăzută și excluzi subiectele pe care nu vrei să le vezi
+• Lași Mera să pună întrebări detaliate și să-ți ajusteze profilul pe măsură ce interesele tale se schimbă
+• Păstrezi articolele salvate, verificările de fapte, istoricul de citire și statisticile în Biblioteca ta și le exporți oricând
+• Urmărești un eveniment sau o problemă mai largă pe măsură ce apar reportaje noi din mai multe publicații
+• Vezi ce au publicat deja organizațiile de verificare a faptelor despre o poveste
+• Citești publicații din 195 de țări, în 109 limbi, și folosești aplicația în 20
+• Răsfoiești titlurile din Lume, țară cu țară, ordonate printr-un calcul simplu, fără IA, la fel pentru toată lumea
+• Urmărești autorități de reglementare, ministere, agenții de securitate cibernetică, bănci centrale, primării și alte surse primare
+• Citești articole complete pe site-urile editorilor
+
+CONFIDENȚIALITATE ȘI SIGURANȚĂ
+
+Știrile personalizate nu ar trebui să necesite supraveghere personală.
+
+• Profilul tău și istoricul de citire sunt stocate pe telefon, nu pe serverele Mera
+• Mera nu îți cere adresa de e-mail. Te conectezi cu numărul de telefon
+• Mera nu are aceste date, deci nu le poate folosi pentru a antrena modele de IA și nu le poate vinde agenților de publicitate sau brokerilor de date
+• Mera IA rulează criptat într-un cloud privat, construit astfel încât Mera Labs să nu o poată citi
+• Verifici în aplicație atestarea hardware a cloudului privat și testele trecute
+• Protejezi aplicația cu un PIN opțional
+• Motivele scrise de IA sunt întotdeauna marcate clar
+• Asistentul se prezintă ca IA, nu ca o persoană
+• Măsurile de protecție ajută la prevenirea manipulării sau a utilizării abuzive
+
+SUSȚINEREA JURNALISMULUI ORIGINAL
+
+Jurnalismul necesită timp și bani. Mera te ajută să-l găsești, nu să-l înlocuiască. Explică de ce o poveste poate conta, apoi te trimite la publicația originală pentru reportajul complet, context și atribuire.
+
+Susține publicațiile pe care le apreciezi vizitându-le site-urile, abonându-te sau contribuind direct. Mera respectă politicile editorilor privind reclamele, cookie-urile și paywall-urile.
+
+Ești editor?
+https://mera.news/en/for-publishers
+
+Cerințe
+Mera te conectează cu numărul de telefon, deci ai nevoie de un telefon Android cu Google Play și Google Play Protect. Telefoanele fără Google Play, precum și cele rootate sau modificate, nu sunt acceptate.
+
+Politica de confidențialitate
+https://mera.news/en/privacy
+
+Condiții de utilizare
+https://mera.news/en/terms
+
+© 2026 Mera Labs B.V. Toate drepturile rezervate.
