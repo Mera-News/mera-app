@@ -898,9 +898,7 @@
     "switchTimedOutBody": "Príprava jazyka {{language}} trvá príliš dlho, takže stále používate jazyk {{previous}}. Sťahovanie môže dokončiť na pozadí. Skúste to čoskoro znova.",
     "switchUnsupportedBody": "Táto verzia iOS nedokáže preložiť do jazyka {{language}}, takže stále používate jazyk {{previous}}.",
     "switchDeviceUnsupportedBody": "Toto zariadenie nedokáže preložiť správy do žiadneho jazyka, preto aplikácia používa angličtinu. Jazyk {{language}} by nechal správy nepreložené.",
-    "translationUnavailableOnThisDevice": "Toto zariadenie nedokáže preložiť správy do jazyka {{language}}. Zobrazuje sa angličtina.",
-    "phoneGuideBody": "Nedarí sa preložiť články do vášho jazyka? Najprv pridajte jazyk v nastaveniach telefónu.",
-    "phoneGuideWatch": "Hodinky"
+    "translationUnavailableOnThisDevice": "Toto zariadenie nedokáže preložiť správy do jazyka {{language}}. Zobrazuje sa angličtina."
   },
   "meraProtocol": {
     "attestationTitle": "Overiť atestáciu",

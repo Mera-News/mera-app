@@ -483,9 +483,7 @@
     "switchTimedOutBody": "{{language}} dilinin hazırlanması çok uzun sürüyor, bu yüzden hâlâ {{previous}} dilini kullanıyorsun. İndirme arka planda tamamlanabilir. Kısa süre sonra tekrar dene.",
     "switchUnsupportedBody": "iOS'un bu sürümü {{language}} diline çeviri yapamıyor, bu yüzden hâlâ {{previous}} dilini kullanıyorsun.",
     "switchingCancel": "Dil değiştirmeyi durdur",
-    "translationUnavailableOnThisDevice": "Bu cihaz haber makalelerini {{language}} diline çeviremiyor. Bunun yerine İngilizce gösteriliyor.",
-    "phoneGuideBody": "Makaleler dilinize çevrilemiyor mu? Önce dili telefonunuzun ayarlarından ekleyin.",
-    "phoneGuideWatch": "İzle"
+    "translationUnavailableOnThisDevice": "Bu cihaz haber makalelerini {{language}} diline çeviremiyor. Bunun yerine İngilizce gösteriliyor."
   },
   "meraProtocol": {
     "title": "Mera Protocol",

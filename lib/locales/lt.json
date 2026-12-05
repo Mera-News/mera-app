@@ -898,9 +898,7 @@
     "switchTimedOutBody": "Kalbos {{language}} paruošimas trunka per ilgai, todėl vis dar naudojate {{previous}}. Atsisiuntimas gali baigtis fone. Bandykite dar kartą netrukus.",
     "switchUnsupportedBody": "Ši iOS versija negali versti į {{language}}, todėl vis dar naudojate {{previous}}.",
     "switchDeviceUnsupportedBody": "Šis įrenginys negali versti naujienų straipsnių į jokią kalbą, todėl programėlė naudoja anglų kalbą. {{language}} straipsniai liktų neišversti.",
-    "translationUnavailableOnThisDevice": "Šis įrenginys negali versti naujienų straipsnių į {{language}}. Vietoj to rodoma anglų kalba.",
-    "phoneGuideBody": "Nepavyksta versti straipsnių į jūsų kalbą? Pirmiausia pridėkite kalbą telefono nustatymuose.",
-    "phoneGuideWatch": "Žiūrėti"
+    "translationUnavailableOnThisDevice": "Šis įrenginys negali versti naujienų straipsnių į {{language}}. Vietoj to rodoma anglų kalba."
   },
   "meraProtocol": {
     "attestationTitle": "Patikrinti atestaciją",

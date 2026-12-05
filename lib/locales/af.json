@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Om {{language}} voor te berei neem te lank, so jy gebruik steeds {{previous}}. Die aflaai kan dalk op die agtergrond klaarmaak. Probeer gou weer.",
     "switchUnsupportedBody": "Hierdie weergawe van iOS kan nie na {{language}} vertaal nie, so jy gebruik steeds {{previous}}.",
     "switchDeviceUnsupportedBody": "Hierdie toestel kan nuusartikels nie na enige taal vertaal nie, so die program gebruik Engels. {{language}} sou artikels onvertaal laat.",
-    "translationUnavailableOnThisDevice": "Hierdie toestel kan nuusartikels nie na {{language}} vertaal nie. Engels word eerder gewys.",
-    "phoneGuideBody": "Kan nie artikels in jou taal vertaal nie? Voeg eers die taal by in jou foon se instellings.",
-    "phoneGuideWatch": "Kyk"
+    "translationUnavailableOnThisDevice": "Hierdie toestel kan nuusartikels nie na {{language}} vertaal nie. Engels word eerder gewys."
   },
   "meraProtocol": {
     "attestationTitle": "Verifieer attestasie",

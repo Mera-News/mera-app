@@ -864,9 +864,7 @@
     "switchTimedOutBody": "Pregătirea limbii {{language}} durează prea mult, așa că folosești în continuare {{previous}}. Descărcarea poate se termină în fundal. Încearcă din nou în curând.",
     "switchUnsupportedBody": "Această versiune de iOS nu poate traduce în {{language}}, așa că folosești în continuare {{previous}}.",
     "switchDeviceUnsupportedBody": "Acest dispozitiv nu poate traduce articolele de știri în nicio limbă, așa că aplicația folosește engleza. {{language}} ar lăsa articolele netraduse.",
-    "translationUnavailableOnThisDevice": "Acest dispozitiv nu poate traduce articolele de știri în {{language}}. Se afișează engleza.",
-    "phoneGuideBody": "Nu poți traduce articolele în limba ta? Întâi adaugă limba în setările telefonului.",
-    "phoneGuideWatch": "Ceas"
+    "translationUnavailableOnThisDevice": "Acest dispozitiv nu poate traduce articolele de știri în {{language}}. Se afișează engleza."
   },
   "meraProtocol": {
     "attestationTitle": "Verifică atestarea",

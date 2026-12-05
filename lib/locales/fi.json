@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Kielen {{language}} valmistelu kestää liian kauan, joten käytät yhä kieltä {{previous}}. Lataus voi valmistua taustalla. Yritä pian uudelleen.",
     "switchUnsupportedBody": "Tämä iOS-versio ei voi kääntää kielelle {{language}}, joten käytät yhä kieltä {{previous}}.",
     "switchDeviceUnsupportedBody": "Tämä laite ei voi kääntää uutisartikkeleita millekään kielelle, joten sovellus käyttää englantia. Kielellä {{language}} artikkelit jäisivät kääntämättä.",
-    "translationUnavailableOnThisDevice": "Tämä laite ei voi kääntää uutisartikkeleita kielelle {{language}}. Näytämme englanniksi.",
-    "phoneGuideBody": "Eikö artikkeleita käännetä kielellesi? Lisää ensin kieli puhelimesi asetuksissa.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Tämä laite ei voi kääntää uutisartikkeleita kielelle {{language}}. Näytämme englanniksi."
   },
   "meraProtocol": {
     "attestationTitle": "Vahvista todennus",

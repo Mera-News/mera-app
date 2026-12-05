@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Masyadong matagal ang paghahanda ng {{language}}, kaya ginagamit mo pa rin ang {{previous}}. Maaaring matapos ang download sa background. Subukan muli sandali lang.",
     "switchUnsupportedBody": "Hindi kayang isalin ng bersyong ito ng iOS sa {{language}}, kaya ginagamit mo pa rin ang {{previous}}.",
     "switchDeviceUnsupportedBody": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa anumang wika, kaya Ingles ang gamit ng app. Ang {{language}} ay mag-iiwan ng mga artikulong hindi isinalin.",
-    "translationUnavailableOnThisDevice": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa {{language}}. Ingles ang ipinapakita sa halip.",
-    "phoneGuideBody": "Hindi maisalin ang mga artikulo sa iyong wika? Idagdag muna ang wika sa mga setting ng iyong telepono.",
-    "phoneGuideWatch": "Panoorin"
+    "translationUnavailableOnThisDevice": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa {{language}}. Ingles ang ipinapakita sa halip."
   },
   "meraProtocol": {
     "attestationTitle": "I-verify ang attestation",

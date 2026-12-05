@@ -539,9 +539,7 @@
     "switchTimedOutBody": "Przygotowanie tłumaczenia na język {{language}} trwa zbyt długo, więc nadal masz włączony język {{previous}}. Pobieranie może zakończyć się w tle. Spróbuj ponownie za chwilę.",
     "switchUnsupportedBody": "Ta wersja iOS nie potrafi tłumaczyć na język {{language}}, więc nadal masz włączony język {{previous}}.",
     "switchingCancel": "Anuluj zmianę języka",
-    "translationUnavailableOnThisDevice": "To urządzenie nie potrafi tłumaczyć artykułów na język {{language}}. Zamiast tego pokazujemy je w języku angielskim.",
-    "phoneGuideBody": "Nie możesz przetłumaczyć artykułów na swój język? Najpierw dodaj język w ustawieniach telefonu.",
-    "phoneGuideWatch": "Obejrzyj"
+    "translationUnavailableOnThisDevice": "To urządzenie nie potrafi tłumaczyć artykułów na język {{language}}. Zamiast tego pokazujemy je w języku angielskim."
   },
   "meraProtocol": {
     "title": "Mera Protocol",

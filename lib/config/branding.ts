@@ -34,7 +34,7 @@ export const RATE_APP_URLS =
 // <kind>-<ios|android>-<app language code>.mp4 (built in mera-social, hosted in
 // mera-infra's guides bucket). A function, not a constant, so the language is
 // the one the reader has when the guide opens.
-export type GuideVideoKind = 'translate' | 'phone-language';
+export type GuideVideoKind = 'translate';
 const GUIDE_VIDEO_BASE_URL =
   process.env.EXPO_PUBLIC_GUIDE_VIDEO_BASE_URL ||
   'https://storage.googleapis.com/mera-news-prod-guides';

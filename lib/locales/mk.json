@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Подготовката на {{language}} трае предолго, па сè уште го користиш {{previous}}. Преземањето можеби ќе заврши во позадина. Обиди се повторно наскоро.",
     "switchUnsupportedBody": "Оваа верзија на iOS не може да преведува на {{language}}, па сè уште го користиш {{previous}}.",
     "switchDeviceUnsupportedBody": "Овој уред не може да преведува вести на ниту еден јазик, па апликацијата користи англиски. {{language}} би ги оставил статиите непреведени.",
-    "translationUnavailableOnThisDevice": "Овој уред не може да преведува вести на {{language}}. Се прикажува англиски.",
-    "phoneGuideBody": "Не можат да се преведат статиите на твојот јазик? Прво додај го јазикот во поставките на телефонот.",
-    "phoneGuideWatch": "Погледни"
+    "translationUnavailableOnThisDevice": "Овој уред не може да преведува вести на {{language}}. Се прикажува англиски."
   },
   "meraProtocol": {
     "attestationTitle": "Провери атестација",

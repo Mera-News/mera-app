@@ -864,9 +864,7 @@
     "switchTimedOutBody": "Valodas {{language}} sagatavošana aizņem pārāk ilgi, tāpēc tu joprojām izmanto {{previous}}. Lejupielāde var pabeigties fonā. Mēģini drīz vēlreiz.",
     "switchUnsupportedBody": "Šī iOS versija nevar tulkot valodā {{language}}, tāpēc tu joprojām izmanto {{previous}}.",
     "switchDeviceUnsupportedBody": "Šī ierīce nevar tulkot ziņu rakstus nevienā valodā, tāpēc lietotne izmanto angļu valodu. {{language}} atstātu rakstus netulkotus.",
-    "translationUnavailableOnThisDevice": "Šī ierīce nevar tulkot ziņu rakstus valodā {{language}}. Tā vietā tiek rādīta angļu valoda.",
-    "phoneGuideBody": "Nevari tulkot rakstus savā valodā? Vispirms pievieno valodu sava tālruņa iestatījumos.",
-    "phoneGuideWatch": "Skatīties"
+    "translationUnavailableOnThisDevice": "Šī ierīce nevar tulkot ziņu rakstus valodā {{language}}. Tā vietā tiek rādīta angļu valoda."
   },
   "meraProtocol": {
     "attestationTitle": "Pārbaudīt attestāciju",

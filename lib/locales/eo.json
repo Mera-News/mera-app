@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Preparado de la {{language}} daŭras tro longe, do vi ankoraŭ uzas la {{previous}}. La elŝuto eble finiĝos en la fono. Provu denove baldaŭ.",
     "switchUnsupportedBody": "Ĉi tiu versio de iOS ne povas traduki en la {{language}}, do vi ankoraŭ uzas la {{previous}}.",
     "switchDeviceUnsupportedBody": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en iun ajn lingvon, do la aplikaĵo uzas la anglan. La {{language}} lasus artikolojn netradukitaj.",
-    "translationUnavailableOnThisDevice": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en la {{language}}. Montrata estas la angla anstataŭe.",
-    "phoneGuideBody": "Ĉu ne eblas traduki artikolojn en vian lingvon? Unue aldonu la lingvon en la agordoj de via telefono.",
-    "phoneGuideWatch": "Spekti"
+    "translationUnavailableOnThisDevice": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en la {{language}}. Montrata estas la angla anstataŭe."
   },
   "meraProtocol": {
     "attestationTitle": "Kontroli atestadon",

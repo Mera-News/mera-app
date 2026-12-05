@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Undirbúningur á {{language}} tekur of langan tíma, svo þú notar enn {{previous}}. Niðurhalið gæti klárast í bakgrunni. Reyndu aftur fljótlega.",
     "switchUnsupportedBody": "Þessi útgáfa af iOS getur ekki þýtt yfir á {{language}}, svo þú notar enn {{previous}}.",
     "switchDeviceUnsupportedBody": "Þetta tæki getur ekki þýtt fréttagreinar yfir á neitt tungumál, svo appið notar ensku. {{language}} myndi skilja greinarnar eftir óþýddar.",
-    "translationUnavailableOnThisDevice": "Þetta tæki getur ekki þýtt fréttagreinar yfir á {{language}}. Sýni ensku í staðinn.",
-    "phoneGuideBody": "Tekst ekki að þýða greinar yfir á tungumálið þitt? Bættu fyrst tungumálinu við í stillingum símans.",
-    "phoneGuideWatch": "Úr"
+    "translationUnavailableOnThisDevice": "Þetta tæki getur ekki þýtt fréttagreinar yfir á {{language}}. Sýni ensku í staðinn."
   },
   "meraProtocol": {
     "attestationTitle": "Staðfesta vottun",

@@ -864,9 +864,7 @@
     "switchTimedOutBody": "Preparar {{language}} tarda demasiado, así que seguirás usando {{previous}}. A descarga pode terminar en segundo plano. Téntao de novo en breve.",
     "switchUnsupportedBody": "Esta versión de iOS non pode traducir a {{language}}, así que seguirás usando {{previous}}.",
     "switchDeviceUnsupportedBody": "Este dispositivo non pode traducir noticias a ningún idioma, así que a app usa o inglés. {{language}} deixaría os artigos sen traducir.",
-    "translationUnavailableOnThisDevice": "Este dispositivo non pode traducir noticias a {{language}}. Mostrase o inglés.",
-    "phoneGuideBody": "Non se poden traducir os artigos ao teu idioma? Engade primeiro o idioma nos axustes do teu teléfono.",
-    "phoneGuideWatch": "Ver"
+    "translationUnavailableOnThisDevice": "Este dispositivo non pode traducir noticias a {{language}}. Mostrase o inglés."
   },
   "meraProtocol": {
     "attestationTitle": "Verificar a certificación",

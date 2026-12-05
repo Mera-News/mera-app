@@ -467,9 +467,7 @@
     "switchTimedOutBody": "Menyiapkan {{language}} memakan waktu terlalu lama, jadi kamu masih menggunakan {{previous}}. Unduhan mungkin selesai di latar belakang. Coba lagi sebentar lagi.",
     "switchUnsupportedBody": "Versi iOS ini tidak bisa menerjemahkan ke {{language}}, jadi kamu masih menggunakan {{previous}}.",
     "switchingCancel": "Hentikan pergantian bahasa",
-    "translationUnavailableOnThisDevice": "Perangkat ini tidak bisa menerjemahkan artikel berita ke {{language}}. Sebagai gantinya, artikel ditampilkan dalam bahasa Inggris.",
-    "phoneGuideBody": "Tidak bisa menerjemahkan artikel ke bahasa Anda? Tambahkan dulu bahasanya di pengaturan ponsel Anda.",
-    "phoneGuideWatch": "Tonton"
+    "translationUnavailableOnThisDevice": "Perangkat ini tidak bisa menerjemahkan artikel berita ke {{language}}. Sebagai gantinya, artikel ditampilkan dalam bahasa Inggris."
   },
   "meraProtocol": {
     "title": "Mera Protocol",

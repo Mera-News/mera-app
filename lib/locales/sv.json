@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Det tar för lång tid att förbereda {{language}}, så du använder fortfarande {{previous}}. Nedladdningen kan slutföras i bakgrunden. Försök igen strax.",
     "switchUnsupportedBody": "Den här versionen av iOS kan inte översätta till {{language}}, så du använder fortfarande {{previous}}.",
     "switchDeviceUnsupportedBody": "Den här enheten kan inte översätta nyhetsartiklar till något språk, så appen använder engelska. {{language}} skulle lämna artiklarna oöversatta.",
-    "translationUnavailableOnThisDevice": "Den här enheten kan inte översätta nyhetsartiklar till {{language}}. Engelska visas i stället.",
-    "phoneGuideBody": "Det går inte att översätta artiklar till ditt språk? Lägg först till språket i telefonens inställningar.",
-    "phoneGuideWatch": "Klocka"
+    "translationUnavailableOnThisDevice": "Den här enheten kan inte översätta nyhetsartiklar till {{language}}. Engelska visas i stället."
   },
   "meraProtocol": {
     "attestationTitle": "Verifiera attestering",

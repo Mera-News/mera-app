@@ -568,9 +568,7 @@
     "switchTimedOutBody": "يستغرق تجهيز {{language}} وقتًا طويلاً، لذا ما زلت تستخدم {{previous}}. قد يكتمل التنزيل في الخلفية. أعد المحاولة قريبًا.",
     "switchUnsupportedBody": "لا يمكن لهذا الإصدار من iOS الترجمة إلى {{language}}، لذا ما زلت تستخدم {{previous}}.",
     "switchingCancel": "إيقاف تغيير اللغة",
-    "translationUnavailableOnThisDevice": "لا يمكن لهذا الجهاز ترجمة المقالات الإخبارية إلى {{language}}. سيتم عرضها بالإنجليزية بدلاً من ذلك.",
-    "phoneGuideBody": "لا يمكنك ترجمة المقالات إلى لغتك؟ أضف اللغة أولًا في إعدادات هاتفك.",
-    "phoneGuideWatch": "شاهد"
+    "translationUnavailableOnThisDevice": "لا يمكن لهذا الجهاز ترجمة المقالات الإخبارية إلى {{language}}. سيتم عرضها بالإنجليزية بدلاً من ذلك."
   },
   "meraProtocol": {
     "title": "بروتوكول ميرا",

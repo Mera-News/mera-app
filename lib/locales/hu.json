@@ -830,9 +830,7 @@
     "switchTimedOutBody": "A {{language}} előkészítése túl sokáig tart, ezért továbbra is a {{previous}} nyelvet használod. A letöltés a háttérben befejeződhet. Próbáld újra hamarosan.",
     "switchUnsupportedBody": "Az iOS ezen verziója nem tud {{language}} nyelvre fordítani, ezért továbbra is a {{previous}} nyelvet használod.",
     "switchDeviceUnsupportedBody": "Ez az eszköz egyetlen nyelvre sem tud híreket fordítani, ezért az alkalmazás angolul fut. A {{language}} nyelv lefordítatlanul hagyná a cikkeket.",
-    "translationUnavailableOnThisDevice": "Ez az eszköz nem tud híreket fordítani erre: {{language}}. Helyette angolul látod.",
-    "phoneGuideBody": "Nem sikerül cikkeket fordítani a nyelvedre? Először add hozzá a nyelvet a telefonod beállításaiban.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Ez az eszköz nem tud híreket fordítani erre: {{language}}. Helyette angolul látod."
   },
   "meraProtocol": {
     "attestationTitle": "Hitelesítés ellenőrzése",

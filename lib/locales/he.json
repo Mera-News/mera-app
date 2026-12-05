@@ -864,9 +864,7 @@
     "switchTimedOutBody": "הכנת {{language}} לוקחת יותר מדי זמן, ולכן אתה עדיין משתמש ב{{previous}}. ההורדה עשויה להסתיים ברקע. נסה שוב בקרוב.",
     "switchUnsupportedBody": "הגרסה הזו של iOS לא יכולה לתרגם ל{{language}}, ולכן אתה עדיין משתמש ב{{previous}}.",
     "switchDeviceUnsupportedBody": "המכשיר הזה לא יכול לתרגם כתבות חדשות לאף שפה, ולכן האפליקציה משתמשת באנגלית. {{language}} היה משאיר כתבות ללא תרגום.",
-    "translationUnavailableOnThisDevice": "המכשיר הזה לא יכול לתרגם כתבות חדשות ל{{language}}. מוצגת אנגלית במקום.",
-    "phoneGuideBody": "לא מצליח לתרגם כתבות לשפה שלך? הוסף קודם את השפה בהגדרות הטלפון.",
-    "phoneGuideWatch": "צפה"
+    "translationUnavailableOnThisDevice": "המכשיר הזה לא יכול לתרגם כתבות חדשות ל{{language}}. מוצגת אנגלית במקום."
   },
   "meraProtocol": {
     "attestationTitle": "אמת את האישור",

@@ -966,9 +966,7 @@
     "switchTimedOutBody": "Mae paratoi {{language}} yn cymryd gormod o amser, felly rydych yn dal i ddefnyddio {{previous}}. Efallai y bydd y lawrlwytho yn gorffen yn y cefndir. Rhowch gynnig arall arni cyn bo hir.",
     "switchUnsupportedBody": "Ni all y fersiwn hon o iOS gyfieithu i {{language}}, felly rydych yn dal i ddefnyddio {{previous}}.",
     "switchDeviceUnsupportedBody": "Ni all y ddyfais hon gyfieithu erthyglau newyddion i unrhyw iaith, felly mae'r ap yn defnyddio Saesneg. Byddai {{language}} yn gadael erthyglau heb eu cyfieithu.",
-    "translationUnavailableOnThisDevice": "Ni all y ddyfais hon gyfieithu erthyglau newyddion i {{language}}. Dangosir Saesneg yn lle hynny.",
-    "phoneGuideBody": "Methu cyfieithu erthyglau i'ch iaith? Ychwanegwch yr iaith yng ngosodiadau eich ffôn yn gyntaf.",
-    "phoneGuideWatch": "Gwylio"
+    "translationUnavailableOnThisDevice": "Ni all y ddyfais hon gyfieithu erthyglau newyddion i {{language}}. Dangosir Saesneg yn lle hynny."
   },
   "meraProtocol": {
     "attestationTitle": "Gwirio ardystiad",

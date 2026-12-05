@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Përgatitja e {{language}} po zgjat shumë, ndaj po përdor akoma {{previous}}. Shkarkimi mund të përfundojë në sfond. Provo përsëri pak më vonë.",
     "switchUnsupportedBody": "Ky version i iOS nuk mund të përkthejë në {{language}}, ndaj po përdor akoma {{previous}}.",
     "switchDeviceUnsupportedBody": "Kjo pajisje nuk mund të përkthejë artikujt e lajmeve në asnjë gjuhë, ndaj aplikacioni përdor anglishten. {{language}} do t'i linte artikujt pa përkthim.",
-    "translationUnavailableOnThisDevice": "Kjo pajisje nuk mund të përkthejë artikujt e lajmeve në {{language}}. Po shfaqet anglishtja.",
-    "phoneGuideBody": "Nuk arrin të përkthehen artikujt në gjuhën tënde? Së pari shto gjuhën te cilësimet e telefonit.",
-    "phoneGuideWatch": "Shiko"
+    "translationUnavailableOnThisDevice": "Kjo pajisje nuk mund të përkthejë artikujt e lajmeve në {{language}}. Po shfaqet anglishtja."
   },
   "meraProtocol": {
     "attestationTitle": "Verifiko atestimin",

@@ -56,7 +56,6 @@ it('shows the current language picked, and tapping it does nothing', async () =>
     const other = screen.getAllByTestId(/^language-option-name-/).find((n) => n.props.testID !== 'language-option-name-en');
     expect(other).toBeTruthy();
     expect(color('en')).not.toBe(StyleSheet.flatten(other!.props.style).color);
-    expect(screen.getByTestId('language-phone-guide')).toBeTruthy();
 
     await fireEvent.press(screen.getByTestId('language-option-en'));
     await act(flushQueue);
@@ -78,7 +77,6 @@ it('a pick locks Back, shows the banner (the Apple sheet, zh-TW on iOS) and Canc
 
     // The picked name moves to French while it gets ready; Back is locked and the guide gives way to Cancel.
     expect(screen.getByTestId('language-option-zh-Hant').props.accessibilityState).toMatchObject({ checked: true });
-    expect(screen.queryByTestId('language-phone-guide')).toBeNull();
     await fireEvent.press(screen.getByTestId('language-back'));
     expect(onBack).not.toHaveBeenCalled();
     await act(() => jest.advanceTimersByTime(400));
@@ -98,10 +96,4 @@ it('a pick locks Back, shows the banner (the Apple sheet, zh-TW on iOS) and Canc
     expect(useAppLanguageStore.getState().appLanguage).toBe('en');
     expect(screen.getByTestId('language-option-en').props.accessibilityState).toMatchObject({ checked: true });
     expect(color('en')).toBe(COLORS.dark.ink);
-});
-
-it('opened from onboarding, the phone-language guide line is not shown', async () => {
-    await render(<LanguageSettingsScreen onBack={jest.fn()} showPhoneGuide={false} />);
-    expect(screen.getByTestId('language-option-en')).toBeTruthy();
-    expect(screen.queryByTestId('language-phone-guide')).toBeNull();
 });

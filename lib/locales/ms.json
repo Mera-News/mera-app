@@ -796,9 +796,7 @@
     "switchTimedOutBody": "Penyediaan {{language}} mengambil masa terlalu lama, jadi anda masih menggunakan {{previous}}. Muat turun mungkin selesai di latar belakang. Cuba lagi sebentar lagi.",
     "switchUnsupportedBody": "Versi iOS ini tidak dapat menterjemah ke {{language}}, jadi anda masih menggunakan {{previous}}.",
     "switchDeviceUnsupportedBody": "Peranti ini tidak dapat menterjemah artikel berita ke mana-mana bahasa, jadi aplikasi menggunakan bahasa Inggeris. {{language}} akan membiarkan artikel tidak diterjemah.",
-    "translationUnavailableOnThisDevice": "Peranti ini tidak dapat menterjemah artikel berita ke {{language}}. Bahasa Inggeris dipaparkan sebagai ganti.",
-    "phoneGuideBody": "Tidak dapat menterjemah artikel ke bahasa anda? Tambah bahasa itu dalam tetapan telefon anda dahulu.",
-    "phoneGuideWatch": "Tonton"
+    "translationUnavailableOnThisDevice": "Peranti ini tidak dapat menterjemah artikel berita ke {{language}}. Bahasa Inggeris dipaparkan sebagai ganti."
   },
   "meraProtocol": {
     "attestationTitle": "Sahkan pengesahan",

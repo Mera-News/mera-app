@@ -483,9 +483,7 @@
     "switchTimedOutBody": "Het voorbereiden van {{language}} duurt te lang, dus je gebruikt nog steeds {{previous}}. De download kan op de achtergrond nog worden voltooid. Probeer het straks opnieuw.",
     "switchUnsupportedBody": "Deze versie van iOS kan niet vertalen naar {{language}}, dus je gebruikt nog steeds {{previous}}.",
     "switchingCancel": "Taalwijziging annuleren",
-    "translationUnavailableOnThisDevice": "Dit toestel kan nieuwsartikelen niet naar {{language}} vertalen. In plaats daarvan tonen we Engels.",
-    "phoneGuideBody": "Kun je artikelen niet naar je taal vertalen? Voeg de taal eerst toe in de instellingen van je telefoon.",
-    "phoneGuideWatch": "Bekijken"
+    "translationUnavailableOnThisDevice": "Dit toestel kan nieuwsartikelen niet naar {{language}} vertalen. In plaats daarvan tonen we Engels."
   },
   "meraProtocol": {
     "title": "Mera Protocol",

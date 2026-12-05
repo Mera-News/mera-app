@@ -467,9 +467,7 @@
     "switchTimedOutBody": "การเตรียมภาษา {{language}} ใช้เวลานานเกินไป คุณจึงยังคงใช้ {{previous}} อยู่ การดาวน์โหลดอาจเสร็จสิ้นในเบื้องหลัง ลองใหม่อีกครั้งในอีกสักครู่",
     "switchUnsupportedBody": "iOS เวอร์ชันนี้ไม่สามารถแปลเป็น {{language}} ได้ คุณจึงยังคงใช้ {{previous}} อยู่",
     "switchingCancel": "หยุดการสลับภาษา",
-    "translationUnavailableOnThisDevice": "อุปกรณ์นี้ไม่สามารถแปลบทความข่าวเป็น {{language}} ได้ จึงแสดงเป็นภาษาอังกฤษแทน",
-    "phoneGuideBody": "แปลบทความเป็นภาษาของคุณไม่ได้ใช่ไหม ให้เพิ่มภาษาในการตั้งค่าโทรศัพท์ก่อน",
-    "phoneGuideWatch": "ดูวิดีโอ"
+    "translationUnavailableOnThisDevice": "อุปกรณ์นี้ไม่สามารถแปลบทความข่าวเป็น {{language}} ได้ จึงแสดงเป็นภาษาอังกฤษแทน"
   },
   "meraProtocol": {
     "title": "เมร่า โปรโตคอล",

@@ -830,9 +830,7 @@
     "switchTimedOutBody": "{{language}}-ის მომზადებას ძალიან დიდი დრო სჭირდება, ამიტომ კვლავ {{previous}}-ს იყენებთ. ჩამოტვირთვა ფონურ რეჟიმში შეიძლება დასრულდეს. სცადეთ მალე.",
     "switchUnsupportedBody": "iOS-ის ეს ვერსია ვერ თარგმნის {{language}}-ზე, ამიტომ კვლავ {{previous}}-ს იყენებთ.",
     "switchDeviceUnsupportedBody": "ეს მოწყობილობა ამბებს ვერცერთ ენაზე ვერ თარგმნის, ამიტომ აპი ინგლისურს იყენებს. {{language}} სტატიებს თარგმნის გარეშე დატოვებდა.",
-    "translationUnavailableOnThisDevice": "ეს მოწყობილობა ამბებს ვერ თარგმნის {{language}}-ზე. ნაჩვენებია ინგლისური.",
-    "phoneGuideBody": "ვერ თარგმნით სტატიებს თქვენს ენაზე? ჯერ დაამატეთ ენა თქვენი ტელეფონის პარამეტრებში.",
-    "phoneGuideWatch": "ყურება"
+    "translationUnavailableOnThisDevice": "ეს მოწყობილობა ამბებს ვერ თარგმნის {{language}}-ზე. ნაჩვენებია ინგლისური."
   },
   "meraProtocol": {
     "attestationTitle": "ატესტაციის გადამოწმება",

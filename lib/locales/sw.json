@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Kuandaa {{language}} kunachukua muda mrefu, kwa hiyo bado unatumia {{previous}}. Upakuaji unaweza kukamilika chinichini. Jaribu tena punde.",
     "switchUnsupportedBody": "Toleo hili la iOS haliwezi kutafsiri kwenda {{language}}, kwa hiyo bado unatumia {{previous}}.",
     "switchDeviceUnsupportedBody": "Kifaa hiki hakiwezi kutafsiri makala za habari kwenda lugha yoyote, kwa hiyo app inatumia Kiingereza. {{language}} ingeacha makala bila tafsiri.",
-    "translationUnavailableOnThisDevice": "Kifaa hiki hakiwezi kutafsiri makala za habari kwenda {{language}}. Kinaonyesha Kiingereza badala yake.",
-    "phoneGuideBody": "Huwezi kutafsiri makala kwenda lugha yako? Kwanza ongeza lugha hiyo kwenye mipangilio ya simu yako.",
-    "phoneGuideWatch": "Tazama"
+    "translationUnavailableOnThisDevice": "Kifaa hiki hakiwezi kutafsiri makala za habari kwenda {{language}}. Kinaonyesha Kiingereza badala yake."
   },
   "meraProtocol": {
     "attestationTitle": "Thibitisha attestation",

@@ -864,9 +864,7 @@
     "switchTimedOutBody": "Preparar {{language}} triga massa, així que encara fas servir {{previous}}. La descàrrega pot acabar en segon pla. Torna-ho a provar en breu.",
     "switchUnsupportedBody": "Aquesta versió d'iOS no pot traduir a {{language}}, així que encara fas servir {{previous}}.",
     "switchDeviceUnsupportedBody": "Aquest dispositiu no pot traduir notícies a cap idioma, així que l'aplicació fa servir l'anglès. {{language}} deixaria els articles sense traduir.",
-    "translationUnavailableOnThisDevice": "Aquest dispositiu no pot traduir notícies a {{language}}. Ara es mostra l'anglès.",
-    "phoneGuideBody": "No es poden traduir els articles al teu idioma? Primer afegeix l'idioma a la configuració del telèfon.",
-    "phoneGuideWatch": "Mira-ho"
+    "translationUnavailableOnThisDevice": "Aquest dispositiu no pot traduir notícies a {{language}}. Ara es mostra l'anglès."
   },
   "meraProtocol": {
     "attestationTitle": "Verifica l'atestació",

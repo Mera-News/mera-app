@@ -467,9 +467,7 @@
     "switchTimedOutBody": "{{language}}の準備に時間がかかりすぎているため、引き続き{{previous}}を使用しています。ダウンロードはバックグラウンドで完了する場合があります。しばらくしてからもう一度お試しください。",
     "switchUnsupportedBody": "このバージョンのiOSは{{language}}に翻訳できないため、引き続き{{previous}}を使用しています。",
     "switchingCancel": "言語の切り替えを中止",
-    "translationUnavailableOnThisDevice": "この端末はニュース記事を{{language}}に翻訳できません。代わりに英語で表示しています。",
-    "phoneGuideBody": "記事を自分の言語に翻訳できない場合は、まずスマホの設定でその言語を追加してください。",
-    "phoneGuideWatch": "動画を見る"
+    "translationUnavailableOnThisDevice": "この端末はニュース記事を{{language}}に翻訳できません。代わりに英語で表示しています。"
   },
   "meraProtocol": {
     "title": "メラ・プロトコル",

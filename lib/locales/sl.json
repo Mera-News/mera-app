@@ -898,9 +898,7 @@
     "switchTimedOutBody": "Priprava jezika {{language}} traja predolgo, zato še vedno uporabljate {{previous}}. Prenos se lahko konča v ozadju. Poskusite kmalu znova.",
     "switchUnsupportedBody": "Ta različica iOS-a ne more prevajati v {{language}}, zato še vedno uporabljate {{previous}}.",
     "switchDeviceUnsupportedBody": "Ta naprava ne more prevajati novičarskih člankov v noben jezik, zato aplikacija uporablja angleščino. {{language}} bi pustil članke neprevedene.",
-    "translationUnavailableOnThisDevice": "Ta naprava ne more prevajati novičarskih člankov v {{language}}. Namesto tega je prikazana angleščina.",
-    "phoneGuideBody": "Ali člankov ne morete prevesti v svoj jezik? Najprej dodajte jezik v nastavitvah telefona.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Ta naprava ne more prevajati novičarskih člankov v {{language}}. Namesto tega je prikazana angleščina."
   },
   "meraProtocol": {
     "attestationTitle": "Preveri atestacijo",

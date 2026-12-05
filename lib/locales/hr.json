@@ -864,9 +864,7 @@
     "switchTimedOutBody": "Priprema jezika {{language}} traje predugo, pa i dalje koristiš {{previous}}. Preuzimanje bi se moglo završiti u pozadini. Pokušaj ponovno uskoro.",
     "switchUnsupportedBody": "Ova verzija iOS-a ne može prevoditi na {{language}}, pa i dalje koristiš {{previous}}.",
     "switchDeviceUnsupportedBody": "Ovaj uređaj ne može prevoditi vijesti ni na jedan jezik, pa aplikacija koristi engleski. {{language}} bi ostavio članke neprevedene.",
-    "translationUnavailableOnThisDevice": "Ovaj uređaj ne može prevoditi vijesti na {{language}}. Prikazuje se engleski.",
-    "phoneGuideBody": "Ne možeš prevesti članke na svoj jezik? Najprije dodaj jezik u postavkama telefona.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Ovaj uređaj ne može prevoditi vijesti na {{language}}. Prikazuje se engleski."
   },
   "meraProtocol": {
     "attestationTitle": "Provjeri atestaciju",

@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Keele {{language}} ettevalmistamine võtab liiga kaua aega, seega kasutad endiselt keelt {{previous}}. Allalaadimine võib taustal lõppeda. Proovi varsti uuesti.",
     "switchUnsupportedBody": "See iOS-i versioon ei saa tõlkida keelde {{language}}, seega kasutad endiselt keelt {{previous}}.",
     "switchDeviceUnsupportedBody": "See seade ei saa uudisartikleid tõlkida ühtegi keelde, seega kasutab rakendus inglise keelt. Keel {{language}} jätaks artiklid tõlkimata.",
-    "translationUnavailableOnThisDevice": "See seade ei saa uudisartikleid tõlkida keelde {{language}}. Kuvatakse hoopis inglise keel.",
-    "phoneGuideBody": "Kas artiklite tõlkimine sinu keelde ei õnnestu? Lisa esmalt keel oma telefoni seadetes.",
-    "phoneGuideWatch": "Vaata"
+    "translationUnavailableOnThisDevice": "See seade ei saa uudisartikleid tõlkida keelde {{language}}. Kuvatakse hoopis inglise keel."
   },
   "meraProtocol": {
     "attestationTitle": "Kontrolli atesteerimist",

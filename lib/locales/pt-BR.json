@@ -487,9 +487,7 @@
     "switchTimedOutBody": "Preparar {{language}} está demorando demais, então você ainda está usando {{previous}}. O download pode terminar em segundo plano. Tente novamente em breve.",
     "switchUnsupportedBody": "Esta versão do iOS não consegue traduzir para {{language}}, então você ainda está usando {{previous}}.",
     "switchingCancel": "Parar a troca de idioma",
-    "translationUnavailableOnThisDevice": "Este dispositivo não consegue traduzir artigos de notícias para {{language}}. Mostrando em inglês.",
-    "phoneGuideBody": "Não consegue traduzir artigos para o seu idioma? Primeiro adicione o idioma nas configurações do celular.",
-    "phoneGuideWatch": "Assistir"
+    "translationUnavailableOnThisDevice": "Este dispositivo não consegue traduzir artigos de notícias para {{language}}. Mostrando em inglês."
   },
   "meraProtocol": {
     "title": "Mera Protocol",

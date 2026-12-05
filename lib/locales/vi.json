@@ -469,9 +469,7 @@
     "switchTimedOutBody": "Việc chuẩn bị {{language}} đang mất quá nhiều thời gian, vì vậy bạn vẫn đang dùng {{previous}}. Quá trình tải xuống có thể vẫn đang hoàn tất ở chế độ nền. Hãy thử lại sau ít phút.",
     "switchUnsupportedBody": "Phiên bản iOS này không thể dịch sang {{language}}, vì vậy bạn vẫn đang dùng {{previous}}.",
     "switchingCancel": "Dừng chuyển ngôn ngữ",
-    "translationUnavailableOnThisDevice": "Thiết bị này không thể dịch bài viết tin tức sang {{language}}. Đang hiển thị bằng tiếng Anh thay thế.",
-    "phoneGuideBody": "Không dịch được bài viết sang ngôn ngữ của bạn? Trước tiên, hãy thêm ngôn ngữ trong phần cài đặt điện thoại.",
-    "phoneGuideWatch": "Xem"
+    "translationUnavailableOnThisDevice": "Thiết bị này không thể dịch bài viết tin tức sang {{language}}. Đang hiển thị bằng tiếng Anh thay thế."
   },
   "meraProtocol": {
     "title": "Mera Protocol",

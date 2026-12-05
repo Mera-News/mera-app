@@ -932,9 +932,7 @@
     "switchTimedOutBody": "Tá ullmhú {{language}} ag glacadh ródhada, mar sin fós tá {{previous}} á úsáid agat. Seans go gcríochnóidh an íoslódáil sa chúlra. Bain triail eile as go luath.",
     "switchUnsupportedBody": "Ní féidir leis an leagan seo de iOS aistriú go {{language}}, mar sin fós tá {{previous}} á úsáid agat.",
     "switchDeviceUnsupportedBody": "Ní féidir leis an ghléas seo altanna nuachta a aistriú go teanga ar bith, mar sin úsáideann an aip Béarla. Ní bheadh altanna aistrithe i {{language}}.",
-    "translationUnavailableOnThisDevice": "Ní féidir leis an ghléas seo altanna nuachta a aistriú go {{language}}. Taispeántar Béarla ina ionad.",
-    "phoneGuideBody": "Ní féidir altanna a aistriú go do theanga? Cuir an teanga leis i socruithe do ghutháin ar dtús.",
-    "phoneGuideWatch": "Faire"
+    "translationUnavailableOnThisDevice": "Ní féidir leis an ghléas seo altanna nuachta a aistriú go {{language}}. Taispeántar Béarla ina ionad."
   },
   "meraProtocol": {
     "attestationTitle": "Fíoraigh an fianaise",

@@ -830,9 +830,7 @@
     "switchTimedOutBody": "Prepare {{language}} pran twòp tan, kidonk ou toujou ap itilize {{previous}}. Telechajman an ka fini nan background. Eseye ankò talè.",
     "switchUnsupportedBody": "Vèsyon iOS sa a pa ka tradui an {{language}}, kidonk ou toujou ap itilize {{previous}}.",
     "switchDeviceUnsupportedBody": "Aparèy sa a pa ka tradui atik nouvèl nan okenn lang, kidonk aplikasyon an ap itilize angle. {{language}} ta kite atik yo san tradui.",
-    "translationUnavailableOnThisDevice": "Aparèy sa a pa ka tradui atik nouvèl an {{language}}. Nou montre angle an plas.",
-    "phoneGuideBody": "Ou pa ka tradui atik yo nan lang ou? Premyèman, ajoute lang lan nan paramèt telefòn ou.",
-    "phoneGuideWatch": "Gade"
+    "translationUnavailableOnThisDevice": "Aparèy sa a pa ka tradui atik nouvèl an {{language}}. Nou montre angle an plas."
   },
   "meraProtocol": {
     "attestationTitle": "Verifye atestasyon",

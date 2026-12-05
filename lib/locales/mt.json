@@ -932,9 +932,7 @@
     "switchTimedOutBody": "It-tħejjija tal-{{language}} qed tieħu wisq żmien, għalhekk għadek tuża {{previous}}. It-tniżżil jista' jispiċċa fil-background. Erġa' pprova dalwaqt.",
     "switchUnsupportedBody": "Din il-verżjoni ta' iOS ma tistax tittraduċi għal {{language}}, għalhekk għadek tuża {{previous}}.",
     "switchDeviceUnsupportedBody": "Dan it-tagħmir ma jistax jittraduċi artikoli tal-aħbarijiet f'ebda lingwa, għalhekk l-app qed tuża l-Ingliż. {{language}} iħalli l-artikoli mhux tradotti.",
-    "translationUnavailableOnThisDevice": "Dan it-tagħmir ma jistax jittraduċi artikoli tal-aħbarijiet għal {{language}}. Qed juri l-Ingliż minflok.",
-    "phoneGuideBody": "Ma tistax tittraduċi artikoli għal lingwa tiegħek? L-ewwel żid il-lingwa fis-settings tat-telefon tiegħek.",
-    "phoneGuideWatch": "Ara"
+    "translationUnavailableOnThisDevice": "Dan it-tagħmir ma jistax jittraduċi artikoli tal-aħbarijiet għal {{language}}. Qed juri l-Ingliż minflok."
   },
   "meraProtocol": {
     "attestationTitle": "Ivverifika l-attestazzjoni",

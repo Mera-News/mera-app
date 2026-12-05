@@ -467,9 +467,7 @@
     "switchTimedOutBody": "準備{{language}}花費的時間過長,你目前仍在使用{{previous}}。下載可能仍在背景進行。請稍後再試一次。",
     "switchUnsupportedBody": "這個版本的 iOS 無法翻譯成{{language}},你目前仍在使用{{previous}}。",
     "switchingCancel": "停止切換語言",
-    "translationUnavailableOnThisDevice": "這台裝置無法將新聞文章翻譯成{{language}},將改用英文顯示。",
-    "phoneGuideBody": "無法將文章翻譯成你的語言？請先在手機設定中加入該語言。",
-    "phoneGuideWatch": "觀看"
+    "translationUnavailableOnThisDevice": "這台裝置無法將新聞文章翻譯成{{language}},將改用英文顯示。"
   },
   "meraProtocol": {
     "title": "梅拉協定",
