@@ -391,9 +391,7 @@
         "watchingNews": "Mera akan terus memantau berita untuk Anda.",
         "moreInFeed": "Ada lebih banyak berita untuk Anda di Umpan.",
         "heading": "Beberapa berita utama",
-        "fetching": "Aku ambil beritanya",
-        "scoring": "Aku nilai artikelnya",
-        "reasons": "Aku tulis alasannya"
+        "fetching": "Aku ambil beritanya"
       },
       "followIntro": {
         "line": "Yuk mulai dengan mengikuti sebuah topik. Aku akan tangkap setiap artikel yang cocok, di mana pun ia terbit.",

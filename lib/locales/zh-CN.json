@@ -391,9 +391,7 @@
         "watchingNews": "梅拉会为你持续关注新闻。",
         "moreInFeed": "信息流里还有更多新闻等着你。",
         "heading": "几条头条",
-        "fetching": "我在取新闻",
-        "scoring": "我在给文章打分",
-        "reasons": "我在写推荐理由"
+        "fetching": "我在取新闻"
       },
       "followIntro": {
         "line": "我们先从一个话题开始关注吧。我会留意每篇相关的文章，不管它发在哪里。",

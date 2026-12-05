@@ -158,7 +158,8 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
   const readSnapshot = useReadSnapshot(suggestions, openedIds);
   const allRows: FactRow[] = useMemo(() => {
     if (!snapshots) return [];
-    return buildFactRows(suggestions, snapshots, openedIds, Date.now(), DEFAULT_HARNESS_CONFIG, userGeoLanguageCtx, null, readSnapshot).rows;
+    // A scored story shows at once; its note fills in when written ("Writing a note" until then).
+    return buildFactRows(suggestions, snapshots, openedIds, Date.now(), DEFAULT_HARNESS_CONFIG, userGeoLanguageCtx, null, readSnapshot, { includeReasonPending: true }).rows;
   }, [snapshots, suggestions, openedIds, userGeoLanguageCtx, readSnapshot]);
 
   const groups: FactRowGroup[] = useMemo(() => {

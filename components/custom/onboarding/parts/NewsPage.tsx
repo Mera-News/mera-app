@@ -11,7 +11,6 @@ import MeraLogo from '@/components/custom/MeraLogo';
 import FactFeedScreen from '@/components/custom/for-you/FactFeedScreen';
 import { useProcessingSnapshot } from '@/components/custom/processing/use-processing-snapshot';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import type { ProcessingStageId } from '@/lib/services/processing-stage';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
@@ -31,16 +30,6 @@ interface NewsPageProps {
   onShownChange?: (shown: boolean) => void;
   testID: string;
 }
-
-/** The feed's six pipeline stages collapsed into the three the onboarding loader shows. */
-type StageStep = { key: 'onboarding.v2.news.fetching' | 'onboarding.v2.news.scoring' | 'onboarding.v2.news.reasons'; n: 1 | 2 | 3 };
-const STAGE_STEP: Partial<Record<ProcessingStageId, StageStep>> = {
-    fetching: { key: 'onboarding.v2.news.fetching', n: 1 },
-    downloading: { key: 'onboarding.v2.news.fetching', n: 1 },
-    grouping: { key: 'onboarding.v2.news.fetching', n: 1 },
-    analysing: { key: 'onboarding.v2.news.scoring', n: 2 },
-    summarising: { key: 'onboarding.v2.news.reasons', n: 3 },
-};
 
 /** Cards take their place in the list as priorities land: a quiet 220 ms layout
  *  transition, off in Lite and under Reduce Motion (nothing moves there). */
@@ -63,11 +52,9 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
   const inline = kind === 'follow';
   const waiting = status === 'loading' && cards.length === 0;
   const watching = status === 'empty';
-  // The three loading stages, from the same pipeline the Feed's processing card reads.
+  // Whether the feed pipeline is still working, for the fact page's settled-empty line.
   const processing = useProcessingSnapshot();
-  const stageStep = (processing.stage && STAGE_STEP[processing.stage]) ?? { key: 'onboarding.v2.news.fetching', n: 1 as const };
-  // The three stages are a fact's (find, read, write); a followed story is only fetched, so it shows no count.
-  const stageLabel = kind === 'follow' ? t('onboarding.v2.news.fetching') : `${t(stageStep.key)} (${stageStep.n}/3)`;
+  const stageLabel = t('onboarding.v2.news.fetching');
 
   const loader = (
     // A story or fact page's news comes from the feed's own reading: the moving mark says it is on its way.
@@ -79,9 +66,10 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
       testID="onboarding-news-loading"
     >
       <MeraLogo size={96} animated scrollCards />
-      <Text style={[styles.stage, { color: colors.ink2 }, dir.text]}>
-        {stageLabel}
-      </Text>
+      {/* A fact page shows the moving mark alone: no stage count (owner). */}
+      {kind === 'follow' ? (
+        <Text style={[styles.stage, { color: colors.ink2 }, dir.text]}>{stageLabel}</Text>
+      ) : null}
     </View>
   );
   // Came back with nothing: under the pick, one line saying Mera keeps at it (owner).
@@ -101,7 +89,6 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
       {t('onboarding.v2.news.moreInFeed')}
     </Text>
   );
-  const listShown = factId ? factCount > 0 : !waiting;
   // Rows on the phone but none Mera kept, and nothing reading: nothing more is coming for now.
   const settledEmpty = watching || (status === 'ready' && !processing.visible);
   const factShown = factId != null && (factCount > 0 || settledEmpty);
@@ -170,24 +157,6 @@ export default function NewsPage({ kind, group, moment, onShownChange, testID }:
           {cards.length > 0 && status !== 'loading' ? more : null}
         </ScrollView>
       )}
-      {/* The three loading steps as a floating pill while the pipeline still works on
-          this page's news (with cards already on screen the centred mark never shows).
-          Facts only (owner): a followed story's cards are its whole answer, and the pipeline
-          keeps running after them, so the pill outstayed them there. */}
-      {kind === 'fact' && processing.visible && listShown ? (
-        <View
-          pointerEvents="none"
-          style={[
-            styles.pill,
-            { bottom: insets.bottom + 76, backgroundColor: colors.surface, borderColor: colors.line },
-          ]}
-          testID="onboarding-news-processing"
-        >
-          <Text style={[styles.pillText, { color: colors.ink }]} accessibilityRole="text">
-            {stageLabel}
-          </Text>
-        </View>
-      ) : null}
     </View>
   );
 }
@@ -215,15 +184,5 @@ const styles = StyleSheet.create({
   // Inside the fact screen's list, which already ends clear of Continue.
   inList: { paddingBottom: 0 },
   more: { fontSize: 14, lineHeight: 20, textAlign: 'center', paddingTop: 20 },
-  pill: {
-    position: 'absolute',
-    alignSelf: 'center',
-    minHeight: 36,
-    paddingHorizontal: 16,
-    justifyContent: 'center',
-    borderRadius: 999,
-    borderWidth: 1,
-  },
-  pillText: { fontSize: 14, lineHeight: 20, fontWeight: '600' },
   list: { paddingTop: 4, paddingHorizontal: 24, gap: 2 },
 });

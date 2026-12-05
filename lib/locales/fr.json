@@ -412,9 +412,7 @@
         "watchingNews": "Mera continue de suivre l'actualité pour vous.",
         "moreInFeed": "Plus d'actualités pour vous dans votre Fil d'actu.",
         "heading": "Quelques titres",
-        "fetching": "Je récupère les actualités",
-        "scoring": "Je trie les articles",
-        "reasons": "J'écris les raisons"
+        "fetching": "Je récupère les actualités"
       },
       "followIntro": {
         "line": "Commençons par suivre un sujet. Je repère chaque article qui lui correspond, où qu'il soit publié.",

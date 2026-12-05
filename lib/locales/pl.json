@@ -458,9 +458,7 @@
         "watchingNews": "Mera będzie śledzić wiadomości dla ciebie.",
         "moreInFeed": "Więcej wiadomości dla ciebie znajdziesz w Strumieniu.",
         "heading": "Kilka nagłówków",
-        "fetching": "Pobieram wiadomości",
-        "scoring": "Oceniam artykuły",
-        "reasons": "Piszę powody"
+        "fetching": "Pobieram wiadomości"
       },
       "followIntro": {
         "line": "Zacznijmy od śledzenia tematu. Będę łapać każdy pasujący artykuł, gdziekolwiek się pojawi.",

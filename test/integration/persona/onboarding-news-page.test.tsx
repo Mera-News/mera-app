@@ -161,12 +161,13 @@ it('fact: the heading, the full Feed card with Mera\'s note, no action row, and 
     expect(screen.getByTestId('onboarding-news-more')).toBeTruthy();
 });
 
-it('a fact page with its cards keeps the stage pill while the pipeline runs', async () => {
-    mockSnapshot = { visible: true, stage: 'fetching' };
-    setRows([factRow('f1a')]);
+it('a fact page shows a scored story before its note, with no stage pill while the pipeline runs', async () => {
+    mockSnapshot = { visible: true, stage: 'summarising' };
+    setRows([factRow('f1a', { status: 'reason_pending', reason: '' })]);
     await page({ kind: 'fact', group: factGroup() });
     expect(screen.getByTestId('card-f1a')).toBeTruthy();
-    expect(screen.getByTestId('onboarding-news-processing')).toHaveTextContent('Fetching news (1/3)');
+    expect(screen.queryByTestId('onboarding-news-loading')).toBeNull();
+    expect(screen.queryByTestId('onboarding-news-processing')).toBeNull();
 });
 
 it('a fact page whose rows Mera has not read yet keeps the loader in the list\'s place, with no pill', async () => {
@@ -174,7 +175,7 @@ it('a fact page whose rows Mera has not read yet keeps the loader in the list\'s
     setRows([factRow('f1a', { status: 'unscored', relevance: 0, reason: '' })]);
     await page({ kind: 'fact', group: factGroup() });
     expect(screen.queryByTestId('card-f1a')).toBeNull();
-    expect(screen.getByTestId('onboarding-news-loading').props.accessibilityLabel).toBe('Scoring articles (2/3)');
+    expect(screen.getByTestId('onboarding-news-loading')).toBeTruthy();
     expect(screen.queryByTestId('onboarding-news-processing')).toBeNull();
     expect(screen.queryByTestId('onboarding-news-more')).toBeNull();
 });
@@ -222,11 +223,12 @@ describe('a story or fact page waiting on its news', () => {
         expect(screen.queryByTestId('onboarding-news-scroll')).toBeNull();
     });
 
-    it('loading a fact keeps the stage count', async () => {
+    it('loading a fact shows the moving mark alone, with no stage text', async () => {
+        mockSnapshot = { visible: true, stage: 'summarising' };
         await page({ kind: 'fact', group: factGroup({ status: 'loading' }) });
         subjectOf(screen.getAllByRole('header')[0], 'I cycle to work');
-        expect(screen.getByTestId('onboarding-news-loading').props.accessibilityLabel).toBe('Fetching news (1/3)');
-        expect(screen.getByText('Fetching news (1/3)')).toBeTruthy();
+        expect(screen.getByTestId('onboarding-news-loading').props.accessibilityLabel).toBe('Fetching news');
+        expect(screen.queryByText(/Fetching news|Writing|Scoring|\(\d\/3\)/)).toBeNull();
     });
 
     it('loaded with none: the pick stays, no "Nothing yet", one centred line under it', async () => {
