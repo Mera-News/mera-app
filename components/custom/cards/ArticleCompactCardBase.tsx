@@ -11,6 +11,8 @@ import PublicationNameButton from '@/components/custom/cards/PublicationNameButt
 import PublicationStar from '@/components/custom/cards/PublicationStar';
 import { composeSpokenLabel, useArticleMetaStrings } from '@/components/custom/article-meta-strings';
 import { Text } from '@/components/ui/text';
+import { pickDisplayTitle } from '@/lib/translation/display-title';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import { useAdaptiveLineClamp } from '@/lib/typography/useAdaptiveLineClamp';
 import React from 'react';
@@ -219,7 +221,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   const shownAge = timeLabel ?? null;
   const colors = useColors();
   const moreLabel = t('articleMenu.openA11y');
-  const displayTitle = titleEnglish || titleOriginal || '';
+  const appLanguage = useAppLanguage();
+  const pick = pickDisplayTitle({ titleEnglish, titleOriginal, originalLanguage: sourceLanguage ?? languageCode, appLanguage });
+  const displayTitle = pick?.text ?? '';
   // The headline as displayed, and the row root's EXPLICIT label: without one
   // VoiceOver read the row's text run together, icon glyphs included
   // (", 12h ago, Medium priority"). Reuses the strings the row shows, in the
@@ -322,8 +326,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
               <Box className="justify-center" style={{ flexGrow: 1, paddingVertical: HEADLINE_LINE_BOX / 2 }}>
                 <TranslatableDynamic
                   text={displayTitle}
-                  originalText={titleOriginal}
-                  originalLanguage={sourceLanguage}
+                  originalText={pick?.originalText}
+                  originalLanguage={pick?.originalLanguage}
+                  textLanguage={pick?.textLanguage}
                   size="md"
                   // No ``: 20px on 16px type (1.25) is a Latin-sized
                   // line box, and this is the most-translated text in the app —
@@ -456,6 +461,9 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
         </Box>
       </Card>
   );
+
+  // Neither English nor a language the reader knows: not shown.
+  if (!pick) return null;
 
   // A grouped row with no press is display only; with one it is its own button (the Sectioned preview).
   if (grouped && !onPress) return <View>{surface}</View>;

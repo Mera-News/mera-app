@@ -45,6 +45,7 @@ export default function Chips({ items, onPress, groupLabel, testID }: ChipsProps
                 const label = (
                     <TranslatableDynamic
                         text={item.label}
+                        textLanguage="en"
                         style={{ ...styles.text, color: on ? colors.base : colors.ink, ...dir.text }}
                         numberOfLines={1}
                         failedGlyph="decorative"

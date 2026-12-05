@@ -1309,6 +1309,8 @@ type Untranslatable = typeof UNTRANSLATABLE;
 
 /** The native code for a known source, kicking its model download when ML Kit lacks it (never awaited here: this runs in the slot). */
 function readySourceCode(source: string, targetLangCode: string): string | Untranslatable | Skipped {
+    // Outside the browser the only source is English: no model fetch for any other language.
+    if (primarySubtag(canonicalizeLanguageCode(source) ?? source) !== 'en') return UNTRANSLATABLE;
     if (!canTranslateFrom(source, targetLangCode)) return UNTRANSLATABLE;
     const code = nativeSourceCode(source, targetLangCode);
     if (mlkitFeed(targetLangCode) && !modelsOnPhone([code])) {
@@ -1329,7 +1331,8 @@ async function resolveSource(
     given: string | null,
     isProbe: boolean,
 ): Promise<ResolvedSource | typeof SAME | Untranslatable | Skipped> {
-    const lang = given ?? (isProbe ? null : await detectSource(text));
+    // No detection outside the browser: ML Kit language ID misreads short English as da/it. A text with no known source is English.
+    const lang = given ?? (isProbe ? null : 'en');
     if (!lang) return { code: assumedSourceLangCode(), assumed: true };
     if (sameLanguage(lang, targetLangCode)) return SAME;
     const code = readySourceCode(lang, targetLangCode);
@@ -1516,6 +1519,11 @@ export function translateTextDetailed(
     const timeoutMs = options.timeoutMs
         ?? (isProbe ? TRANSLATION_PROBE_TIMEOUT_MS : TRANSLATE_CALL_TIMEOUT_MS);
     const keySource = normalizeSource(options.source);
+    // Only English is translated from (the browser has its own path): any other source is shown as written, no model asked.
+    if (!isProbe && keySource && !sameLanguage(keySource, targetLangCode)
+        && primarySubtag(canonicalizeLanguageCode(keySource) ?? keySource) !== 'en') {
+        return Promise.resolve({ status: 'untranslatable', text: null });
+    }
     // A known source whose ML Kit model is not on the phone downloads through the models store, here,
     // never from inside the slot; the call then goes on as if it had been there.
     if (!isProbe && keySource && mlkitFeed(targetLangCode) && canTranslateIntoLanguage(targetLangCode)

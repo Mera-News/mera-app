@@ -70,7 +70,7 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
   const publisherName =
     article.publicationSource?.publication_name ||
     (article.source_uri ? extractDomain(article.source_uri) : 'Source');
-  const titleEnglish = article.title_en_internal_only ?? undefined;
+  const titleEnglish = article.title_en_internal_only ?? article.title_en ?? undefined;
 
   const subject = useMemo<FeedbackSubject>(
     () => ({

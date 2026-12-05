@@ -225,6 +225,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
         >
           <TranslatableDynamic
             text={answer.statement}
+            textLanguage="en"
             style={{ ...styles.statement, color: colors.ink, ...dir.text }}
             failedGlyph="decorative"
             onDisplayChange={(d) => setShownAnswer(d.displayedText)}

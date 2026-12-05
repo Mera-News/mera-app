@@ -65,10 +65,11 @@ const settle = () => act(async () => {});
 const cached = (text: string, source: string | null) => useAppLanguageStore.getState().cache.get(translationCacheKey(text, source));
 
 describe('the source reaches the translator', () => {
-    it('a Hindi text with textLanguage hi asks (hi, pt) and shows the Portuguese', async () => {
+    it('a Hindi text with textLanguage hi is shown as written: nothing is translated from Hindi', async () => {
         await render(<TranslatableDynamic text="हिंदी शीर्षक" textLanguage="hi" />);
-        await waitFor(() => expect(screen.getByText('pt:हिंदी शीर्षक')).toBeTruthy());
-        expect(calls()).toEqual([{ texts: ['हिंदी शीर्षक'], source: 'hi', target: 'pt' }]);
+        await settle();
+        expect(screen.getByText('हिंदी शीर्षक')).toBeTruthy();
+        expect(calls()).toEqual([]);
     });
 
     it('an English text beside an original asks from en', async () => {
@@ -93,24 +94,21 @@ describe('the source reaches the translator', () => {
         expect(screen.getByText('Olá')).toBeTruthy();
     });
 
-    it('with no language at all the service detects it once per text, in the slot, and remembers', async () => {
+    it('with no language at all the text is taken as English: no detection, no model for another language', async () => {
         lp.detectLanguage.mockResolvedValue('hi');
-        const first = await translateTextDetailed('हिंदी शीर्षक', 'pt');
-        const second = await translateTextDetailed('हिंदी शीर्षक', 'pt');
-        expect(first).toEqual({ status: 'ok', text: 'pt:हिंदी शीर्षक' });
-        expect(second.status).toBe('ok');
-        expect(lp.detectLanguage).toHaveBeenCalledTimes(1);
-        expect(calls().map((c) => c.source)).toEqual(['hi', 'hi']);
+        const first = await translateTextDetailed('Dutch cabinet falls', 'pt');
+        expect(first).toEqual({ status: 'ok', text: 'pt:Dutch cabinet falls' });
+        expect(lp.detectLanguage).not.toHaveBeenCalled();
+        expect(calls().map((c) => c.source)).toEqual(['en']);
     });
 
-    it('texts of two languages asked together go as one call per source', async () => {
-        lp.detectLanguage.mockImplementation(async (t: string) => TRUTH[t] ?? null);
+    it('a text whose source is not English is shown as written, with no call', async () => {
         const out = await Promise.all([
-            translateTextDetailed('हिंदी शीर्षक', 'pt'),
-            translateTextDetailed('Dutch cabinet falls', 'pt'),
+            translateTextDetailed('हिंदी शीर्षक', 'pt', { source: 'hi' }),
+            translateTextDetailed('Dutch cabinet falls', 'pt', { source: 'en' }),
         ]);
-        expect(out.map((r) => r.text)).toEqual(['pt:हिंदी शीर्षक', 'pt:Dutch cabinet falls']);
-        expect(calls().map((c) => c.source).sort()).toEqual(['en', 'hi']);
+        expect(out.map((r) => r.status)).toEqual(['untranslatable', 'ok']);
+        expect(calls().map((c) => c.source)).toEqual(['en']);
     });
 
     it('a source equal to the target is returned as ok with no native call', async () => {
@@ -128,13 +126,6 @@ describe('an echo is not a translation', () => {
         expect(cached('हिंदी शीर्षक', 'en')).toBeUndefined();
     });
 
-    it('with an assumed source it asks once more with the language the text detects as', async () => {
-        // Nothing detects it at first (the assumed English echoes), then the detector finds Hindi.
-        lp.detectLanguage.mockResolvedValueOnce(null).mockResolvedValue('hi');
-        const result = await translateTextDetailed('हिंदी शीर्षक', 'pt');
-        expect(result).toEqual({ status: 'ok', text: 'pt:हिंदी शीर्षक' });
-        expect(calls().map((c) => c.source)).toEqual(['en', 'hi']);
-    });
 });
 
 describe('the language of the cache', () => {
@@ -154,11 +145,11 @@ describe('the language of the cache', () => {
     });
 
     it('a translation evicted from the cache is asked for again', async () => {
-        await render(<TranslatableDynamic text="हिंदी शीर्षक" textLanguage="hi" />);
-        await waitFor(() => expect(screen.getByText('pt:हिंदी शीर्षक')).toBeTruthy());
+        await render(<TranslatableDynamic text="Dutch cabinet falls" textLanguage="en" />);
+        await waitFor(() => expect(screen.getByText('pt:Dutch cabinet falls')).toBeTruthy());
         await act(async () => useAppLanguageStore.setState({ cache: new Map() }));
         await waitFor(() => expect(calls()).toHaveLength(2));
-        await waitFor(() => expect(screen.getByText('pt:हिंदी शीर्षक')).toBeTruthy());
+        await waitFor(() => expect(screen.getByText('pt:Dutch cabinet falls')).toBeTruthy());
     });
 });
 
@@ -183,20 +174,6 @@ describe('a language switch round trip', () => {
         hold = null;
         release();
         await waitFor(() => expect(screen.getByText('pt:Dutch cabinet falls')).toBeTruthy());
-    });
-
-    it('a Hindi title is translated into an English app (hi -> en)', async () => {
-        useAppLanguageStore.setState({ appLanguage: 'en', cache: new Map(), pending: new Set() });
-        await render(<TranslatableDynamic text="हिंदी शीर्षक" textLanguage="hi" />);
-        await waitFor(() => expect(screen.getByText('en:हिंदी शीर्षक')).toBeTruthy());
-        expect(calls()).toEqual([{ texts: ['हिंदी शीर्षक'], source: 'hi', target: 'en' }]);
-    });
-
-    it('a detected source whose model lands later is asked again', async () => {
-        lp.detectLanguage.mockResolvedValue('ja');
-        await render(<TranslatableDynamic text="日本語の見出し" />);
-        await waitFor(() => expect(screen.getByText('pt:日本語の見出し')).toBeTruthy());
-        expect(calls().map((c) => c.source)).toEqual(['ja']);
     });
 });
 

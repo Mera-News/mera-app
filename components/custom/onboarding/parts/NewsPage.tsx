@@ -86,6 +86,7 @@ export default function NewsPage({ kind, group, moment, testID }: NewsPageProps)
           >
             <TranslatableDynamic
               text={subject}
+              textLanguage="en"
               style={{ ...styles.heading, color: colors.ink, ...dir.text }}
               failedGlyph="decorative"
             />

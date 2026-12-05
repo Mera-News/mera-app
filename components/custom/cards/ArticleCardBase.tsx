@@ -11,6 +11,8 @@ import PressableCard from '@/components/custom/cards/PressableCard';
 import FlatCardSurface from '@/components/custom/cards/FlatCardSurface';
 import { composeSpokenLabel, useArticleMetaStrings } from '@/components/custom/article-meta-strings';
 import { VStack } from '@/components/ui/vstack';
+import { pickDisplayTitle } from '@/lib/translation/display-title';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useBlurImagesStore } from '@/lib/stores/blur-images-store';
 import { type AccessibilityActionEvent } from 'react-native';
 import { Link, type Href } from 'expo-router';
@@ -174,7 +176,10 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   });
 
   // No English title: the original with its own language, never the placeholder (which is app-language copy).
-  const displayTitle = titleEnglish || titleOriginal || t('feed.newsCluster');
+  const appLanguage = useAppLanguage();
+  const pick = pickDisplayTitle({ titleEnglish, titleOriginal, originalLanguage: sourceLanguage ?? languageCode, appLanguage });
+  const hasTitle = !!(titleEnglish || titleOriginal);
+  const displayTitle = pick?.text ?? t('feed.newsCluster');
   // The headline exactly as displayed (it may be the original or a
   // translation), for the root's spoken label.
   const [shownTitle, setShownTitle] = React.useState<string | null>(null);
@@ -275,12 +280,13 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
           </Box>
           {/* No title at all: the app's own fallback copy, already in the
               reader's language, never runtime-translated. */}
-          {titleEnglish || titleOriginal ? (
+          {pick ? (
             <TranslatableDynamic
               as="heading"
               text={displayTitle}
-              originalText={titleOriginal}
-              originalLanguage={sourceLanguage}
+              originalText={pick.originalText}
+              originalLanguage={pick.originalLanguage}
+              textLanguage={pick.textLanguage}
               size="lg"
               className=""
               showToggle={false}
@@ -304,6 +310,9 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
       ) : null}
     </>
   );
+
+  // A title only in a language the reader lacks: not shown. No title at all keeps the placeholder.
+  if (hasTitle && !pick) return null;
 
   const card = (
     <PressableCard
