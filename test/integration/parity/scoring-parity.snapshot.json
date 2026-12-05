@@ -4,83 +4,69 @@
       "kind": "job:reason",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
       "system": "3a71396ee6574fe3bc6b8d53b188a895137e577c25671c6cbe05fbfbb8514b67",
-      "article": "f1cbd4b63ee4b7f7fe9b626daacc4a392c676c8521f4a77db52ea90f92d4372b",
-      "context": "4ba3ee6ba3ed7c5b80b5fd1b4741e7e363f5ddaf6d8759fb55f2bf28be09f8e7"
+      "article": "47db6e7edea7e9042ff00c68d36dd5e23d25f30036bd69188db8d5a7c578239c",
+      "context": "4a7b9c90f38507ed58a59893cd0b77bd7b5ae0974fe42faa6cf67e9d7b679c89"
     },
     {
       "kind": "job:reason",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "8b4fc635db9b358dbb85e61e5cf6755edf1f063552ddb8377b2d08d8ed820320",
-      "article": "77317c686927d13d6ab3a87bb99f7b92b5e2cc3c41ff3438ef744bd8a753bd35",
-      "context": "49ffa068459440c1d4f9344b17d0ef507c763f4223ade198ac26181c1ea683fb"
-    },
-    {
-      "kind": "job:reason",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "8b4fc635db9b358dbb85e61e5cf6755edf1f063552ddb8377b2d08d8ed820320",
-      "article": "c2c13f93c35fefdc04fae0dcbe64cf94e317498dbfaab6be28199fa5ea44a110",
-      "context": "6a07bbce3689f7cfb54678d604783875ca11b7f8f5c185f0064c19b36b29dc3b"
-    },
-    {
-      "kind": "job:reason",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "8b4fc635db9b358dbb85e61e5cf6755edf1f063552ddb8377b2d08d8ed820320",
+      "system": "fa12a1ae07956d3f6a2e2b99a3105874c18210f3474cdf11733e3856737bff6f",
       "article": "d5955a357354e90366506175eaa3cdac5fc388962b69f1d2dd48169162238514",
-      "context": "49ffa068459440c1d4f9344b17d0ef507c763f4223ade198ac26181c1ea683fb"
+      "context": "b3163880ad6dd4b81c0c2c19322a16c6198500a59d12c9408713aa1dc9044d38"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "2ecd3d6b6b159a6ffca5d2e28b7a5aafa04e475332e3ea8fd93f702db73de129",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "8867f227dff3cfd7d26054e95df7afa8cc0849ddb37091e2684334413caf3784",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "a63cb4e4d0d335ee41cc8052533d185c78a3121b5b1edef346a6297b7a92e04d",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "a914ff097bdbbcb244199f5cbb3b77b07522044176d33ac4da51f654c4a59cb9",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "b74fa2d63c81ff43751e56e3d3acc1d5d6b5be365d28a8c3b76fe1ed45cf26cd",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "d96bf777d9e43157a73704219ea9700c871f3a02edfa0b71494f7a1219684a05",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "fce9e18d098fea9d4871d8232a1ee58fc2cdb28aa741d0be26b9b38675471cd6",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "0263947ff33eccf4e61488608a2ff7c104988388da6b74187fb46aac653f789d",
+      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
       "article": "fe69f072d0a23213f9663773dbe382eb04a90af97e83b7aeac3bcee9647f7ce5",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     }
@@ -96,8 +82,8 @@
           "stableClusterId": "member-f1a"
         }
       ],
-      "relevance": 0.4,
-      "reason": "Verstappen takes pole in Abu Dhabi, which ties to I follow Formula 1 (dd07065c).",
+      "relevance": 0.07,
+      "reason": "",
       "status": "complete",
       "country_code": "AE",
       "language_code": "en",
@@ -148,8 +134,8 @@
           "stableClusterId": "member-f1b"
         }
       ],
-      "relevance": 0.4,
-      "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (78a7a702).",
+      "relevance": 0.8,
+      "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (3ffa9d0a).",
       "status": "complete",
       "country_code": null,
       "language_code": "en",
@@ -195,9 +181,9 @@
           "stableClusterId": "member-gld"
         }
       ],
-      "relevance": 0,
-      "reason": "",
-      "status": "excluded",
+      "relevance": 0.6,
+      "reason": "Gold hits record as markets slide, which ties to none (04015971).",
+      "status": "complete",
       "country_code": "US",
       "language_code": "en",
       "publication_name": "Pub gld",
@@ -211,7 +197,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": 0,
+      "rawScore": null,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -240,8 +226,8 @@
           "stableClusterId": "member-msp"
         }
       ],
-      "relevance": 0.4,
-      "reason": "MotoGP rider fined after Valencia crash, which ties to I follow Formula 1 (aabe662a).",
+      "relevance": 0.18,
+      "reason": "",
       "status": "complete",
       "country_code": "ES",
       "language_code": "en",
@@ -339,9 +325,9 @@
           "stableClusterId": "member-ten"
         }
       ],
-      "relevance": 0.8,
-      "reason": "Wimbledon raises prize money again, which ties to none (c98f03d0).",
-      "status": "complete",
+      "relevance": 0,
+      "reason": "",
+      "status": "excluded",
       "country_code": "GB",
       "language_code": "en",
       "publication_name": "Pub ten",
@@ -355,7 +341,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": null,
+      "rawScore": 0,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -384,7 +370,7 @@
           "stableClusterId": "member-utc"
         }
       ],
-      "relevance": 0.21,
+      "relevance": 0.14,
       "reason": "",
       "status": "complete",
       "country_code": "NL",
@@ -480,74 +466,10 @@
     }
   ],
   "picks": [
-    "f1a",
     "f1b",
-    "msp",
-    "ten"
+    "gld"
   ],
   "feed": [
-    {
-      "id": "f1a",
-      "suggestion": {
-        "_id": "f1a",
-        "articleId": "f1a",
-        "clusters": [
-          {
-            "clusterId": "c-f1a",
-            "confidence": 0.9,
-            "stableClusterId": "member-f1a"
-          }
-        ],
-        "relevance": 0.4,
-        "reason": "Verstappen takes pole in Abu Dhabi, which ties to I follow Formula 1 (dd07065c).",
-        "status": "complete",
-        "country_code": "AE",
-        "language_code": "en",
-        "publication_name": "Pub f1a",
-        "title_en": "Verstappen takes pole in Abu Dhabi",
-        "title_original": "Verstappen takes pole in Abu Dhabi",
-        "description_en": "Red Bull locks out the front row before the season finale.",
-        "article_url": "https://example.com/f1a",
-        "image_url": null,
-        "userTopicIds": [
-          "formula 1",
-          "motorsport"
-        ],
-        "createdAt": "2026-10-09T10:00:00.000Z",
-        "firstPubDate": "2026-10-09T09:00:00.000Z",
-        "rawScore": null,
-        "eventType": null,
-        "storyKey": null,
-        "readingScore": null,
-        "entities": [],
-        "geoTags": [],
-        "headlineScope": null,
-        "headlineCountryCode": null,
-        "matchedTopics": [
-          {
-            "topicId": "topic:formula 1",
-            "text": "formula 1"
-          },
-          {
-            "topicId": "topic:motorsport",
-            "text": "motorsport"
-          }
-        ],
-        "factIds": [
-          "fact:I follow Formula 1"
-        ],
-        "scoredAt": 1791540007650,
-        "scoreFailedAt": null,
-        "scoredWithV3": false
-      },
-      "memberCount": 1,
-      "attachedCount": 0,
-      "memberIds": [
-        "f1a"
-      ],
-      "breaking": false,
-      "score": 0.44544935907016964
-    },
     {
       "id": "f1b",
       "suggestion": {
@@ -560,8 +482,8 @@
             "stableClusterId": "member-f1b"
           }
         ],
-        "relevance": 0.4,
-        "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (78a7a702).",
+        "relevance": 0.8,
+        "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (3ffa9d0a).",
         "status": "complete",
         "country_code": null,
         "language_code": "en",
@@ -606,84 +528,27 @@
       "score": 0.44544935907016964
     },
     {
-      "id": "msp",
+      "id": "gld",
       "suggestion": {
-        "_id": "msp",
-        "articleId": "msp",
+        "_id": "gld",
+        "articleId": "gld",
         "clusters": [
           {
-            "clusterId": "c-msp",
+            "clusterId": "c-gld",
             "confidence": 0.9,
-            "stableClusterId": "member-msp"
+            "stableClusterId": "member-gld"
           }
         ],
-        "relevance": 0.4,
-        "reason": "MotoGP rider fined after Valencia crash, which ties to I follow Formula 1 (aabe662a).",
+        "relevance": 0.6,
+        "reason": "Gold hits record as markets slide, which ties to none (04015971).",
         "status": "complete",
-        "country_code": "ES",
+        "country_code": "US",
         "language_code": "en",
-        "publication_name": "Pub msp",
-        "title_en": "MotoGP rider fined after Valencia crash",
-        "title_original": "MotoGP rider fined after Valencia crash",
-        "description_en": "Stewards hand down a grid penalty for the next race.",
-        "article_url": "https://example.com/msp",
-        "image_url": null,
-        "userTopicIds": [
-          "motorsport"
-        ],
-        "createdAt": "2026-10-09T10:00:00.000Z",
-        "firstPubDate": "2026-10-09T09:00:00.000Z",
-        "rawScore": null,
-        "eventType": null,
-        "storyKey": null,
-        "readingScore": null,
-        "entities": [],
-        "geoTags": [],
-        "headlineScope": null,
-        "headlineCountryCode": null,
-        "matchedTopics": [
-          {
-            "topicId": "topic:motorsport",
-            "text": "motorsport"
-          }
-        ],
-        "factIds": [
-          "fact:I follow Formula 1"
-        ],
-        "scoredAt": 1791540007650,
-        "scoreFailedAt": null,
-        "scoredWithV3": false
-      },
-      "memberCount": 1,
-      "attachedCount": 0,
-      "memberIds": [
-        "msp"
-      ],
-      "breaking": false,
-      "score": 0.44544935907016964
-    },
-    {
-      "id": "ten",
-      "suggestion": {
-        "_id": "ten",
-        "articleId": "ten",
-        "clusters": [
-          {
-            "clusterId": "c-ten",
-            "confidence": 0.9,
-            "stableClusterId": "member-ten"
-          }
-        ],
-        "relevance": 0.8,
-        "reason": "Wimbledon raises prize money again, which ties to none (c98f03d0).",
-        "status": "complete",
-        "country_code": "GB",
-        "language_code": "en",
-        "publication_name": "Pub ten",
-        "title_en": "Wimbledon raises prize money again",
-        "title_original": "Wimbledon raises prize money again",
-        "description_en": "Singles champions will receive three million pounds.",
-        "article_url": "https://example.com/ten",
+        "publication_name": "Pub gld",
+        "title_en": "Gold hits record as markets slide",
+        "title_original": "Gold hits record as markets slide",
+        "description_en": "Investors move to safe assets after weak jobs data.",
+        "article_url": "https://example.com/gld",
         "image_url": null,
         "userTopicIds": [
           "top headline · global"
@@ -712,7 +577,7 @@
       "memberCount": 1,
       "attachedCount": 0,
       "memberIds": [
-        "ten"
+        "gld"
       ],
       "breaking": false,
       "score": 0.44544935907016964
