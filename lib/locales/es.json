@@ -349,8 +349,6 @@
   },
   "onboarding": {
     "stepOf": "Paso {{current}} de {{total}}",
-    "notificationsOn": "Las notificaciones están activadas",
-    "turnOn": "Activar notificaciones",
     "sourcesFind": "Busca una publicación",
     "homeChip": "Vivo en {{country}}",
     "homeChipThe": "Vivo en {{country}}",
@@ -402,9 +400,7 @@
       },
       "news": {
         "world": "Algunos titulares {{place}}",
-        "retry": "Reintentar",
         "reading": "Mera está leyendo",
-        "stillReading": "Mera todavía está leyendo. Los motivos aparecerán en tu Noticias.",
         "readLater": "Podrás leer esto & más cuando termines la configuración.",
         "aroundWorld": "en todo el mundo",
         "worldIntro": "Así se verán tus noticias.",
@@ -465,9 +461,6 @@
     "saveFailedTitle": "Error al guardar",
     "saveFailedDescription": "No se pudieron guardar tus preferencias. Por favor, inténtalo de nuevo.",
     "savedInline": "Guardado",
-    "selectedLabel": "Seleccionadas",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Se eliminó un hecho",
     "factRemovedBody": "Mera no encontró temas de noticias para «{{statement}}», así que eliminó este hecho. Ya no se usará en el chat ni en tu feed. Puedes volver a añadirlo con otras palabras.",
     "factRemovedAction": "Volver a añadirlo",
@@ -487,9 +480,7 @@
     "switchTimedOutBody": "Preparar {{language}} está tardando demasiado, así que sigues usando {{previous}}. La descarga podría terminar en segundo plano. Inténtalo de nuevo dentro de poco.",
     "switchUnsupportedBody": "Esta versión de iOS no puede traducir a {{language}}, así que sigues usando {{previous}}.",
     "switchingCancel": "Cancelar el cambio de idioma",
-    "translationUnavailableOnThisDevice": "Este dispositivo no puede traducir artículos de noticias a {{language}}. Se muestra en inglés en su lugar.",
-    "phoneGuideBody": "¿No puedes traducir artículos a tu idioma? Primero añade el idioma en los ajustes de tu teléfono.",
-    "phoneGuideWatch": "Ver"
+    "translationUnavailableOnThisDevice": "Este dispositivo no puede traducir artículos de noticias a {{language}}. Se muestra en inglés en su lugar."
   },
   "meraProtocol": {
     "title": "Mera Protocol",

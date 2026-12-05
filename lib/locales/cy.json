@@ -822,8 +822,6 @@
   },
   "onboarding": {
     "stepOf": "Cam {{current}} o {{total}}",
-    "notificationsOn": "Mae hysbysiadau ymlaen",
-    "turnOn": "Troi hysbysiadau ymlaen",
     "sourcesFind": "Dod o hyd i gyhoeddiad",
     "homeChip": "Rwy'n byw yn {{country}}",
     "homeChipThe": "Rwy'n byw yn {{country}}",
@@ -875,9 +873,7 @@
       },
       "news": {
         "world": "Ychydig o benawdau o {{place}}",
-        "retry": "Ceisio eto",
         "reading": "Mae Mera yn darllen",
-        "stillReading": "Mae Mera yn dal i ddarllen. Bydd y rhesymau yn eich Porthiant.",
         "moreInFeed": "Mwy o newyddion i chi yn eich Porthiant.",
         "readLater": "Gallwch ddarllen hwn a mwy unwaith y byddwch wedi gorffen y cyflwyniad.",
         "aroundWorld": "ledled y byd",
@@ -944,9 +940,6 @@
     "saveFailedTitle": "Methwyd cadw",
     "saveFailedDescription": "Methwyd cadw eich dewisiadau. Rhowch gynnig arall arni.",
     "savedInline": "Wedi'i gadw",
-    "selectedLabel": "Wedi'i ddewis",
-    "format24h": "24awr",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Tynnwyd ffaith",
     "factRemovedBody": "Ni allai Mera ddod o hyd i bynciau newyddion ar gyfer \"{{statement}}\", felly tynnodd y ffaith hon. Ni fydd yn cael ei defnyddio mewn sgwrs na'ch porthiant mwyach. Gallwch ei hychwanegu eto gyda geiriad gwahanol.",
     "factRemovedAction": "Ychwanegwch hi eto",
@@ -966,9 +959,7 @@
     "switchTimedOutBody": "Mae paratoi {{language}} yn cymryd gormod o amser, felly rydych yn dal i ddefnyddio {{previous}}. Efallai y bydd y lawrlwytho yn gorffen yn y cefndir. Rhowch gynnig arall arni cyn bo hir.",
     "switchUnsupportedBody": "Ni all y fersiwn hon o iOS gyfieithu i {{language}}, felly rydych yn dal i ddefnyddio {{previous}}.",
     "switchDeviceUnsupportedBody": "Ni all y ddyfais hon gyfieithu erthyglau newyddion i unrhyw iaith, felly mae'r ap yn defnyddio Saesneg. Byddai {{language}} yn gadael erthyglau heb eu cyfieithu.",
-    "translationUnavailableOnThisDevice": "Ni all y ddyfais hon gyfieithu erthyglau newyddion i {{language}}. Dangosir Saesneg yn lle hynny.",
-    "phoneGuideBody": "Methu cyfieithu erthyglau i'ch iaith? Ychwanegwch yr iaith yng ngosodiadau eich ffôn yn gyntaf.",
-    "phoneGuideWatch": "Gwylio"
+    "translationUnavailableOnThisDevice": "Ni all y ddyfais hon gyfieithu erthyglau newyddion i {{language}}. Dangosir Saesneg yn lle hynny."
   },
   "meraProtocol": {
     "attestationTitle": "Gwirio ardystiad",

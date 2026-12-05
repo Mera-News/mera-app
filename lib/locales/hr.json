@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "Korak {{current}} od {{total}}",
-    "notificationsOn": "Obavijesti su uključene",
-    "turnOn": "Uključi obavijesti",
     "sourcesFind": "Pronađi izvor",
     "homeChip": "Živim u {{country}}",
     "homeChipThe": "Živim u {{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "Nekoliko naslova iz {{place}}",
-        "retry": "Pokušaj ponovno",
         "reading": "Mera čita",
-        "stillReading": "Mera još čita. Razlozi će biti u tvom feedu.",
         "moreInFeed": "Još vijesti za tebe u feedu.",
         "readLater": "Ovo i još više možeš čitati kad dovršiš uvod.",
         "aroundWorld": "diljem svijeta",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "Spremanje nije uspjelo",
     "saveFailedDescription": "Postavke nisu se mogle spremiti. Pokušaj ponovno.",
     "savedInline": "Spremljeno",
-    "selectedLabel": "Odabrano",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Uklonjena je činjenica",
     "factRemovedBody": "Mera nije pronašla teme vijesti za \"{{statement}}\", pa je uklonila ovu činjenicu. Više se neće koristiti u razgovoru ni u tvom feedu. Možeš je ponovno dodati drugačijim riječima.",
     "factRemovedAction": "Dodaj ponovno",
@@ -864,9 +857,7 @@
     "switchTimedOutBody": "Priprema jezika {{language}} traje predugo, pa i dalje koristiš {{previous}}. Preuzimanje bi se moglo završiti u pozadini. Pokušaj ponovno uskoro.",
     "switchUnsupportedBody": "Ova verzija iOS-a ne može prevoditi na {{language}}, pa i dalje koristiš {{previous}}.",
     "switchDeviceUnsupportedBody": "Ovaj uređaj ne može prevoditi vijesti ni na jedan jezik, pa aplikacija koristi engleski. {{language}} bi ostavio članke neprevedene.",
-    "translationUnavailableOnThisDevice": "Ovaj uređaj ne može prevoditi vijesti na {{language}}. Prikazuje se engleski.",
-    "phoneGuideBody": "Ne možeš prevesti članke na svoj jezik? Najprije dodaj jezik u postavkama telefona.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Ovaj uređaj ne može prevoditi vijesti na {{language}}. Prikazuje se engleski."
   },
   "meraProtocol": {
     "attestationTitle": "Provjeri atestaciju",

@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Samm {{current}} / {{total}}",
-    "notificationsOn": "Teavitused on sisse lülitatud",
-    "turnOn": "Lülita teavitused sisse",
     "sourcesFind": "Leia väljaanne",
     "homeChip": "Elan riigis {{country}}",
     "homeChipThe": "Elan riigis {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Mõned pealkirjad: {{place}}",
-        "retry": "Proovi uuesti",
         "reading": "Mera loeb",
-        "stillReading": "Mera loeb veel. Põhjused ilmuvad sinu voos.",
         "moreInFeed": "Veel uudiseid sinu voos.",
         "readLater": "Seda ja muud saad lugeda, kui oled algseadistuse lõpetanud.",
         "aroundWorld": "kogu maailmas",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Salvestamine ebaõnnestus",
     "saveFailedDescription": "Eelistuste salvestamine ebaõnnestus. Palun proovi uuesti.",
     "savedInline": "Salvestatud",
-    "selectedLabel": "Valitud",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakt eemaldati",
     "factRemovedBody": "Mera ei leidnud uudisteemasid väitele \"{{statement}}\", seega eemaldas ta selle fakti. Seda ei kasutata enam vestluses ega sinu voos. Selle saab tagasi lisada teistsuguse sõnastusega.",
     "factRemovedAction": "Lisa tagasi",
@@ -830,9 +823,7 @@
     "switchTimedOutBody": "Keele {{language}} ettevalmistamine võtab liiga kaua aega, seega kasutad endiselt keelt {{previous}}. Allalaadimine võib taustal lõppeda. Proovi varsti uuesti.",
     "switchUnsupportedBody": "See iOS-i versioon ei saa tõlkida keelde {{language}}, seega kasutad endiselt keelt {{previous}}.",
     "switchDeviceUnsupportedBody": "See seade ei saa uudisartikleid tõlkida ühtegi keelde, seega kasutab rakendus inglise keelt. Keel {{language}} jätaks artiklid tõlkimata.",
-    "translationUnavailableOnThisDevice": "See seade ei saa uudisartikleid tõlkida keelde {{language}}. Kuvatakse hoopis inglise keel.",
-    "phoneGuideBody": "Kas artiklite tõlkimine sinu keelde ei õnnestu? Lisa esmalt keel oma telefoni seadetes.",
-    "phoneGuideWatch": "Vaata"
+    "translationUnavailableOnThisDevice": "See seade ei saa uudisartikleid tõlkida keelde {{language}}. Kuvatakse hoopis inglise keel."
   },
   "meraProtocol": {
     "attestationTitle": "Kontrolli atesteerimist",

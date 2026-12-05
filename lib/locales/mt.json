@@ -790,8 +790,6 @@
   },
   "onboarding": {
     "stepOf": "Pass {{current}} minn {{total}}",
-    "notificationsOn": "In-notifiki huma mixgħula",
-    "turnOn": "Ixgħel in-notifiki",
     "sourcesFind": "Sib pubblikazzjoni",
     "homeChip": "Ngħix f'{{country}}",
     "homeChipThe": "Ngħix fil-{{country}}",
@@ -843,9 +841,7 @@
       },
       "news": {
         "world": "Ftit aħbarijiet minn {{place}}",
-        "retry": "Erġa' pprova",
         "reading": "Mera qed taqra",
-        "stillReading": "Mera għadha taqra. Ir-raġunijiet se jidhru fil-Feed tiegħek.",
         "moreInFeed": "Aktar aħbarijiet għalik fil-Feed tiegħek.",
         "readLater": "Tista' taqra dan u aktar wara li tlesti l-onboarding.",
         "aroundWorld": "madwar id-dinja",
@@ -910,9 +906,6 @@
     "saveFailedTitle": "Is-salvataġġ falla",
     "saveFailedDescription": "Ma setgħux jiġu salvati l-preferenzi tiegħek. Jekk jogħġbok erġa' pprova.",
     "savedInline": "Salvat",
-    "selectedLabel": "Magħżul",
-    "format24h": "24s",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Tneħħa fatt",
     "factRemovedBody": "Mera ma setgħetx issib suġġetti tal-aħbarijiet għal \"{{statement}}\", għalhekk neħħiet dan il-fatt. Mhux se jintuża aktar fil-chat jew fil-feed tiegħek. Tista' żżid lura b'kliem differenti.",
     "factRemovedAction": "Żid lura",
@@ -932,9 +925,7 @@
     "switchTimedOutBody": "It-tħejjija tal-{{language}} qed tieħu wisq żmien, għalhekk għadek tuża {{previous}}. It-tniżżil jista' jispiċċa fil-background. Erġa' pprova dalwaqt.",
     "switchUnsupportedBody": "Din il-verżjoni ta' iOS ma tistax tittraduċi għal {{language}}, għalhekk għadek tuża {{previous}}.",
     "switchDeviceUnsupportedBody": "Dan it-tagħmir ma jistax jittraduċi artikoli tal-aħbarijiet f'ebda lingwa, għalhekk l-app qed tuża l-Ingliż. {{language}} iħalli l-artikoli mhux tradotti.",
-    "translationUnavailableOnThisDevice": "Dan it-tagħmir ma jistax jittraduċi artikoli tal-aħbarijiet għal {{language}}. Qed juri l-Ingliż minflok.",
-    "phoneGuideBody": "Ma tistax tittraduċi artikoli għal lingwa tiegħek? L-ewwel żid il-lingwa fis-settings tat-telefon tiegħek.",
-    "phoneGuideWatch": "Ara"
+    "translationUnavailableOnThisDevice": "Dan it-tagħmir ma jistax jittraduċi artikoli tal-aħbarijiet għal {{language}}. Qed juri l-Ingliż minflok."
   },
   "meraProtocol": {
     "attestationTitle": "Ivverifika l-attestazzjoni",

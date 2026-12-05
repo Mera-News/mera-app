@@ -55,8 +55,7 @@ import { useHotTopics } from './flow/hot-topics';
 import type { StepProps } from './flow/step-props';
 import { useKeyboardHeight } from './flow/use-keyboard-up';
 import { markOnboardingDone, markOnboardingStarted } from './onboarding-done';
-import { forgetMarkSpot } from './mark/mark-store';
-import StillMark from './mark/StillMark';
+import LoadingMark from './mark/LoadingMark';
 import ContinueButton from './parts/ContinueButton';
 import NewsPage from './parts/NewsPage';
 import ScopePreview from './parts/ScopePreview';
@@ -139,6 +138,8 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
 
     // The World or country list that has answered (`world`, `country:NL`): its page shows Continue.
     const [settledKey, setSettledKey] = useState<string | null>(null);
+    // The fact news page whose preview shows cards or its settled empty line (`fact1News`): its page shows Continue.
+    const [factShownStep, setFactShownStep] = useState<string | null>(null);
 
     const [step, setStep] = useState<OnboardingStepId | null>(null);
     // undefined while the row is read; null when there is none.
@@ -189,7 +190,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         } else {
             // The first page (world): back leaves onboarding for the language screen.
             // Pushed, not replaced, so the language screen's own Back returns here.
-            router.push('/logged-in/preferences/language?from=onboarding');
+            router.push('/logged-in/preferences/language');
         }
         return true;
     }, [registry, step, counts, goTo]);
@@ -220,7 +221,6 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                 logger.captureException(error, { tags: { component: 'OnboardingFlow', method: 'finish' } });
             }
             await clearOnboardingStep().catch(() => undefined);
-            forgetMarkSpot();
             void finishInBackground(userId);
             onComplete();
         },
@@ -239,7 +239,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     );
 
     function renderStep() {
-        if (!step || !counts) return <StillMark />;
+        if (!step || !counts) return <LoadingMark />;
 
         if (step === 'followIntro' || step === 'factsIntro') {
             const intro = INTROS[step];
@@ -296,8 +296,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         const nth = 'nth' in (newsMeta ?? {}) ? (newsMeta as { nth: 1 | 2 }).nth : step === 'follow2' || step === 'fact2' ? 2 : 1;
         const Ask = step === 'notifications' ? null : step in ASK_STEPS ? ASK_STEPS[step as keyof typeof ASK_STEPS] : null;
         const group = newsMeta ? pageGroup(onboardingNews.groups, newsMeta.kind, nth, slots[`${newsMeta.kind}${nth}` as PickSlot]) : undefined;
-        // The news page's Continue appears only once its data has settled, never over a spinner.
-        const newsReady = group != null && group.status !== 'loading';
+        // A fact page's Continue appears only once its preview shows cards or the settled empty line,
+        // never over the loader (the group turns ready on rows the preview does not show yet).
+        const newsReady = factShownStep === step;
         // Country and follow show Continue only once their news is on screen (owner); an empty or failed group
         // counts, so a reader with no news is never stuck.
         const newsShown = group != null && (group.cards.length > 0 || group.status === 'empty' || group.status === 'error' || group.status === 'offline');
@@ -364,6 +365,7 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                     kind={news.kind}
                                     group={group}
                                     moment={'moment' in news ? t(news.moment) : undefined}
+                                    onShownChange={(shown) => setFactShownStep(shown ? step : null)}
                                     testID={`onboarding-news-${news.id}`}
                                 />
                             </NewsScreen>

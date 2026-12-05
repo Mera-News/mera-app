@@ -1,13 +1,12 @@
-// The reminder times as chips, with a last dashed "+ Add". A tap on a chip selects it (the wheel
-// under the row edits it, owned by the step); removing is the step's link under the wheel, so
-// a chip has no x.
+// The reminder times as chips, with a last dashed "+ Add". A tap on a chip selects it; removing is
+// HourPicker's link under the wheel, so a chip has no x.
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useColors } from '@/lib/theme/tokens';
 
-import { useOnboardingDirection } from '../flow/direction';
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 
 interface HourChipsProps {
   hours: readonly number[];
@@ -37,7 +36,7 @@ export default function HourChips({ hours, selected, format, onSelect, onAdd }: 
               styles.chip,
               { borderColor: on ? colors.accentMark : colors.line, borderWidth: on ? 2 : 1 },
             ]}
-            testID={`onboarding-hour-${h}`}
+            testID={`hour-picker-${h}`}
           >
             <Text style={[styles.chipText, { color: on ? colors.ink : colors.ink2 }]}>{time}</Text>
           </Pressable>
@@ -48,7 +47,7 @@ export default function HourChips({ hours, selected, format, onSelect, onAdd }: 
         accessibilityRole="button"
         accessibilityLabel={t('onboarding.v2.notify.addA11y')}
         style={[styles.chip, { borderColor: colors.line, borderStyle: 'dashed' }]}
-        testID="onboarding-hour-add"
+        testID="hour-picker-add"
       >
         <Text style={[styles.chipText, { color: colors.ink3 }]}>{`+ ${t('onboarding.v2.notify.add')}`}</Text>
       </Pressable>

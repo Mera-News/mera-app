@@ -97,6 +97,9 @@ interface ArticleCardProps {
    *  Null/omitted: no row. */
   similarCount?: number | null;
   similarVariant?: 'similar' | 'reports';
+  /** A look-only card (onboarding's fact preview): no action row, publisher tap,
+   *  VoiceOver actions or zoom; a tap calls `onPress`, never navigates. */
+  preview?: boolean;
 }
 
 export type { ArticleCardProps };
@@ -135,6 +138,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
   notReadLine,
   similarCount,
   similarVariant,
+  preview = false,
 }) => {
   const { t } = useTranslation();
 
@@ -234,7 +238,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
   });
   menuRef.current = menu;
   const aboutSourceActions = menu.accessibilityActions.filter((a) => a.name === 'about-source');
-  const aboutSourceAction = aboutSourceActions.length > 0 ? aboutSourceActions : undefined;
+  const aboutSourceAction = aboutSourceActions.length > 0 && !preview ? aboutSourceActions : undefined;
 
 
   const status = suggestion.status;
@@ -363,7 +367,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
       languageCode={suggestion.language_code}
       publicationName={suggestion.publication_name}
       countryCode={suggestion.country_code}
-      onPublicationPress={suggestion.publication_name ? menu.openPublication : undefined}
+      onPublicationPress={suggestion.publication_name && !preview ? menu.openPublication : undefined}
       isNew={isNew}
       recyclingKey={suggestion._id}
       dimmed={dimmed}

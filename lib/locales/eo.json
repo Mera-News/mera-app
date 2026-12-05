@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Paŝo {{current}} el {{total}}",
-    "notificationsOn": "Sciigoj estas ŝaltitaj",
-    "turnOn": "Ŝalti sciigojn",
     "sourcesFind": "Trovi gazeton",
     "homeChip": "Mi loĝas en {{country}}",
     "homeChipThe": "Mi loĝas en {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Kelkaj titoloj el {{place}}",
-        "retry": "Provu denove",
         "reading": "Mera legas",
-        "stillReading": "Mera ankoraŭ legas. La kialoj aperos en via Fluo.",
         "moreInFeed": "Pli da novaĵoj por vi en via Fluo.",
         "readLater": "Vi povas legi ĉi tion kaj pli, kiam vi finos la enkondukon.",
         "aroundWorld": "ĉirkaŭ la mondo",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Konservado malsukcesis",
     "saveFailedDescription": "Ne eblis konservi viajn preferojn. Bonvolu provi denove.",
     "savedInline": "Konservita",
-    "selectedLabel": "Elektita",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakto forigita",
     "factRemovedBody": "Mera ne trovis novaĵajn temojn por \"{{statement}}\", do ĝi forigis ĉi tiun faktoon. Ĝi ne plu estos uzata en babilado aŭ en via Fluo. Vi povas aldoni ĝin denove per alia formulo.",
     "factRemovedAction": "Aldoni denove",
@@ -830,9 +823,7 @@
     "switchTimedOutBody": "Preparado de la {{language}} daŭras tro longe, do vi ankoraŭ uzas la {{previous}}. La elŝuto eble finiĝos en la fono. Provu denove baldaŭ.",
     "switchUnsupportedBody": "Ĉi tiu versio de iOS ne povas traduki en la {{language}}, do vi ankoraŭ uzas la {{previous}}.",
     "switchDeviceUnsupportedBody": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en iun ajn lingvon, do la aplikaĵo uzas la anglan. La {{language}} lasus artikolojn netradukitaj.",
-    "translationUnavailableOnThisDevice": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en la {{language}}. Montrata estas la angla anstataŭe.",
-    "phoneGuideBody": "Ĉu ne eblas traduki artikolojn en vian lingvon? Unue aldonu la lingvon en la agordoj de via telefono.",
-    "phoneGuideWatch": "Spekti"
+    "translationUnavailableOnThisDevice": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en la {{language}}. Montrata estas la angla anstataŭe."
   },
   "meraProtocol": {
     "attestationTitle": "Kontroli atestadon",

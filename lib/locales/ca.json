@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "Pas {{current}} de {{total}}",
-    "notificationsOn": "Les notificacions estan activades",
-    "turnOn": "Activa les notificacions",
     "sourcesFind": "Troba una publicació",
     "homeChip": "Visc a {{country}}",
     "homeChipThe": "Visc a {{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "Uns quants titulars de {{place}}",
-        "retry": "Torna-ho a provar",
         "reading": "Mera està llegint",
-        "stillReading": "Mera encara ho està llegint. Els motius apareixeran al teu Feed.",
         "moreInFeed": "Més notícies per a tu al teu Feed.",
         "readLater": "Pots llegir això i més quan acabis la configuració inicial.",
         "aroundWorld": "per tot el món",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "No s'ha pogut desar",
     "saveFailedDescription": "No s'han pogut desar les teves preferències. Torna-ho a provar.",
     "savedInline": "Desat",
-    "selectedLabel": "Seleccionat",
-    "format24h": "24 h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "S'ha eliminat un fet",
     "factRemovedBody": "Mera no ha trobat temes de notícies per a \"{{statement}}\", així que n'ha eliminat aquest fet. Ja no s'utilitzarà al xat ni al teu feed. Pots tornar-lo a afegir amb una altra redacció.",
     "factRemovedAction": "Torna-ho a afegir",
@@ -864,9 +857,7 @@
     "switchTimedOutBody": "Preparar {{language}} triga massa, així que encara fas servir {{previous}}. La descàrrega pot acabar en segon pla. Torna-ho a provar en breu.",
     "switchUnsupportedBody": "Aquesta versió d'iOS no pot traduir a {{language}}, així que encara fas servir {{previous}}.",
     "switchDeviceUnsupportedBody": "Aquest dispositiu no pot traduir notícies a cap idioma, així que l'aplicació fa servir l'anglès. {{language}} deixaria els articles sense traduir.",
-    "translationUnavailableOnThisDevice": "Aquest dispositiu no pot traduir notícies a {{language}}. Ara es mostra l'anglès.",
-    "phoneGuideBody": "No es poden traduir els articles al teu idioma? Primer afegeix l'idioma a la configuració del telèfon.",
-    "phoneGuideWatch": "Mira-ho"
+    "translationUnavailableOnThisDevice": "Aquest dispositiu no pot traduir notícies a {{language}}. Ara es mostra l'anglès."
   },
   "meraProtocol": {
     "attestationTitle": "Verifica l'atestació",

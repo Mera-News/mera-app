@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "Paso {{current}} de {{total}}",
-    "notificationsOn": "As notificacións están activadas",
-    "turnOn": "Activar as notificacións",
     "sourcesFind": "Atopa unha publicación",
     "homeChip": "Vivo en {{country}}",
     "homeChipThe": "Vivo no {{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "Algunhas manchetes de {{place}}",
-        "retry": "Tentar de novo",
         "reading": "Mera está lendo",
-        "stillReading": "Mera aínda está lendo. Os motivos aparecerán no teu Feed.",
         "moreInFeed": "Máis noticias para ti no teu Feed.",
         "readLater": "Podes ler esta e máis noticias cando completes a configuración inicial.",
         "aroundWorld": "por todo o mundo",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "Erro ao gardar",
     "saveFailedDescription": "Non se puideron gardar as túas preferencias. Téntao de novo.",
     "savedInline": "Gardado",
-    "selectedLabel": "Seleccionado",
-    "format24h": "24 h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Eliminouse un dato",
     "factRemovedBody": "Mera non atopou temas de noticias para \"{{statement}}\", así que eliminou este dato. Xa non se usará no chat nin no teu feed. Podes volver engadilo con outras palabras.",
     "factRemovedAction": "Engadir de novo",
@@ -864,9 +857,7 @@
     "switchTimedOutBody": "Preparar {{language}} tarda demasiado, así que seguirás usando {{previous}}. A descarga pode terminar en segundo plano. Téntao de novo en breve.",
     "switchUnsupportedBody": "Esta versión de iOS non pode traducir a {{language}}, así que seguirás usando {{previous}}.",
     "switchDeviceUnsupportedBody": "Este dispositivo non pode traducir noticias a ningún idioma, así que a app usa o inglés. {{language}} deixaría os artigos sen traducir.",
-    "translationUnavailableOnThisDevice": "Este dispositivo non pode traducir noticias a {{language}}. Mostrase o inglés.",
-    "phoneGuideBody": "Non se poden traducir os artigos ao teu idioma? Engade primeiro o idioma nos axustes do teu teléfono.",
-    "phoneGuideWatch": "Ver"
+    "translationUnavailableOnThisDevice": "Este dispositivo non pode traducir noticias a {{language}}. Mostrase o inglés."
   },
   "meraProtocol": {
     "attestationTitle": "Verificar a certificación",

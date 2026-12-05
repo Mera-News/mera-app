@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Vaihe {{current}} / {{total}}",
-    "notificationsOn": "Ilmoitukset ovat päällä",
-    "turnOn": "Ota ilmoitukset käyttöön",
     "sourcesFind": "Etsi julkaisu",
     "homeChip": "Asun maassa {{country}}",
     "homeChipThe": "Asun maassa {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Muutama uutinen paikasta {{place}}",
-        "retry": "Yritä uudelleen",
         "reading": "Mera lukee",
-        "stillReading": "Mera lukee vielä. Perustelut näkyvät Syötteessäsi.",
         "moreInFeed": "Lisää uutisia sinulle Syötteessäsi.",
         "readLater": "Voit lukea tämän ja muuta, kun olet käynyt aloituksen läpi.",
         "aroundWorld": "ympäri maailman",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Tallennus epäonnistui",
     "saveFailedDescription": "Asetustesi tallentaminen epäonnistui. Yritä uudelleen.",
     "savedInline": "Tallennettu",
-    "selectedLabel": "Valittu",
-    "format24h": "24 h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakta poistettiin",
     "factRemovedBody": "Mera ei löytänyt uutisaiheita lauseelle \"{{statement}}\", joten poistimme tämän faktan. Sitä ei enää käytetä chatissa eikä Syötteessäsi. Voit lisätä sen takaisin eri sanamuodolla.",
     "factRemovedAction": "Lisää takaisin",
@@ -830,9 +823,7 @@
     "switchTimedOutBody": "Kielen {{language}} valmistelu kestää liian kauan, joten käytät yhä kieltä {{previous}}. Lataus voi valmistua taustalla. Yritä pian uudelleen.",
     "switchUnsupportedBody": "Tämä iOS-versio ei voi kääntää kielelle {{language}}, joten käytät yhä kieltä {{previous}}.",
     "switchDeviceUnsupportedBody": "Tämä laite ei voi kääntää uutisartikkeleita millekään kielelle, joten sovellus käyttää englantia. Kielellä {{language}} artikkelit jäisivät kääntämättä.",
-    "translationUnavailableOnThisDevice": "Tämä laite ei voi kääntää uutisartikkeleita kielelle {{language}}. Näytämme englanniksi.",
-    "phoneGuideBody": "Eikö artikkeleita käännetä kielellesi? Lisää ensin kieli puhelimesi asetuksissa.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Tämä laite ei voi kääntää uutisartikkeleita kielelle {{language}}. Näytämme englanniksi."
   },
   "meraProtocol": {
     "attestationTitle": "Vahvista todennus",

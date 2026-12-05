@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Steg {{current}} av {{total}}",
-    "notificationsOn": "Varsler er på",
-    "turnOn": "Slå på varsler",
     "sourcesFind": "Finn en utgiver",
     "homeChip": "Jeg bor i {{country}}",
     "homeChipThe": "Jeg bor i {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Noen overskrifter fra {{place}}",
-        "retry": "Prøv igjen",
         "reading": "Mera leser",
-        "stillReading": "Mera leser fortsatt. Begrunnelser vises i feeden din.",
         "moreInFeed": "Mer nyheter for deg finner du i feeden din.",
         "readLater": "Du kan lese denne og mer når du har fullført oppsettet.",
         "aroundWorld": "rundt om i verden",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Lagring feilet",
     "saveFailedDescription": "Kunne ikke lagre innstillingene dine. Prøv igjen.",
     "savedInline": "Lagret",
-    "selectedLabel": "Valgt",
-    "format24h": "24t",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fjernet et faktum",
     "factRemovedBody": "Mera fant ingen nyhetsemner for \"{{statement}}\", så det faktumet ble fjernet. Det brukes ikke lenger i chat eller feeden din. Du kan legge det til igjen med annen formulering.",
     "factRemovedAction": "Legg til igjen",
@@ -830,9 +823,7 @@
     "switchTimedOutBody": "Klargjøring av {{language}} tar for lang tid, så du bruker fortsatt {{previous}}. Nedlastingen kan fullføres i bakgrunnen. Prøv igjen snart.",
     "switchUnsupportedBody": "Denne versjonen av iOS kan ikke oversette til {{language}}, så du bruker fortsatt {{previous}}.",
     "switchDeviceUnsupportedBody": "Denne enheten kan ikke oversette nyhetsartikler til noe språk, så appen bruker engelsk. Med {{language}} ville artiklene forblitt uoversatt.",
-    "translationUnavailableOnThisDevice": "Denne enheten kan ikke oversette nyhetsartikler til {{language}}. Viser engelsk i stedet.",
-    "phoneGuideBody": "Kan ikke oversette artikler til språket ditt? Legg først til språket i telefonens innstillinger.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Denne enheten kan ikke oversette nyhetsartikler til {{language}}. Viser engelsk i stedet."
   },
   "meraProtocol": {
     "attestationTitle": "Bekreft attestering",

@@ -1,11 +1,8 @@
 // The onboarding news area: the saved answers, the Feed's own rows and the two headline pages, joined
 // and handed to the pure builder (news-groups.ts). Nothing is stored: a resume rebuilds the same groups.
 //
-// Two pieces of screen state live here because the builder is pure:
-// - `shown`: when each fact card was first on screen. It starts the 20 s "still reading" clock, and a
-//   discarded card that was shown stays (leaving) until the next answer adds a group, then goes.
-// - the clock: while anything is loading, reading or writing, the builder re-runs about once a second
-//   so the 20 s and 30 s states move without timers in the builder.
+// The clock lives here because the builder is pure: while a group is loading, the builder re-runs
+// about once a second so its "nothing yet" cap moves without timers in the builder.
 import { useEffect, useMemo, useState } from 'react';
 import { combineLatest } from 'rxjs';
 
@@ -18,7 +15,7 @@ import { useSchedulerStore } from '@/lib/scheduler/scheduler-store';
 import { useForYouStore } from '@/lib/stores/for-you-store';
 
 import { useHeadlineGroup } from './news-fetch';
-import { buildOnboardingNewsGroups, nextShownState, titleOf, type NewsGroupInput, type OnboardingNewsGroup, type ShownState } from './news-groups';
+import { buildOnboardingNewsGroups, titleOf, type NewsGroupInput, type OnboardingNewsGroup } from './news-groups';
 import { isCountryRow, isCountryStepFact } from './progress';
 
 const TICK_MS = 1_000;
@@ -31,7 +28,6 @@ type Answers = Pick<NewsGroupInput, 'facts' | 'stories'> & {
 };
 
 const NO_ANSWERS: Answers = { country: null, facts: [], stories: [], at: 0 };
-const NO_MEMORY: ShownState = { shown: {}, groupKeys: [] };
 
 function countryOf(locations: readonly LocationModel[]): Answers['country'] {
     const row = locations.find(isCountryRow) ?? locations.find((l) => l.role === 'home');
@@ -91,8 +87,7 @@ function useSyncedFrom(): number | null {
 }
 
 /** Whether the builder must re-run as time passes. */
-const isMoving = (groups: readonly OnboardingNewsGroup[]) =>
-    groups.some((g) => g.status === 'loading' || g.cards.some((c) => c.kind === 'fact' && (c.why === 'reading' || c.why === 'writing')));
+const isMoving = (groups: readonly OnboardingNewsGroup[]) => groups.some((g) => g.status === 'loading');
 
 export function useOnboardingNews(): {
     groups: OnboardingNewsGroup[];
@@ -104,7 +99,6 @@ export function useOnboardingNews(): {
     // shortcut: the preview list and hot topics fetch the same first page twice; share it if onboarding load time matters
     const world = useHeadlineGroup(null);
     const country = useHeadlineGroup(answers.country?.code ?? null, answers.country !== null);
-    const [memory, setMemory] = useState<ShownState>(NO_MEMORY);
     const [clock, setClock] = useState(() => Date.now());
     const syncedFrom = useSyncedFrom();
     // An answer saved since the last tick must not read as being in the future.
@@ -121,16 +115,10 @@ export function useOnboardingNews(): {
                 facts: answers.facts,
                 stories: answers.stories,
                 now,
-                shown: memory.shown,
                 syncedFrom,
             }),
-        [world.status, world.articles, country.status, country.articles, answers, suggestions, now, memory.shown, syncedFrom],
+        [world.status, world.articles, country.status, country.articles, answers, suggestions, now, syncedFrom],
     );
-
-    // Derived state, set during render (React's "store information from previous renders" pattern):
-    // it settles in one extra render because nextShownState returns `memory` itself once nothing changes.
-    const nextMemory = nextShownState(memory, groups, now);
-    if (nextMemory !== memory) setMemory(nextMemory);
 
     const moving = isMoving(groups);
     useEffect(() => {

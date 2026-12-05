@@ -8,7 +8,8 @@ import { useColors } from '@/lib/theme/tokens';
 import { buildGoogleTranslateUrl, getArticleTranslationSupport } from '@/lib/translation-service';
 import { appendReferrer, openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useMemo } from 'react';
+import type { ArticleMenuItem } from '@/components/custom/cards/ArticleOverflowMenu';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useDisplayPublication } from '@/lib/stores/publication-display-store';
@@ -50,6 +51,33 @@ function titleCasePublication(name: string): string {
             /[A-Z]/.test(word) ? word : word.charAt(0).toUpperCase() + word.slice(1),
         )
         .join(' ');
+}
+
+/** The referrer goes on the article itself: Google carries the wrapped `u` through. */
+function openOnGoogleTranslate(articleUrl: string, appLanguage: string): void {
+    void openInAppBrowser(buildGoogleTranslateUrl(appendReferrer(articleUrl), appLanguage)).catch(() => undefined); // no browser, or a second tap while one is open
+}
+
+/**
+ * "Read on Google Translate" for the detail screens' ••• menu (owner): offered whenever the article is in
+ * another language than the app's, for a reader who wants Google's version. Not offered when the read block
+ * already shows it as a pill (this phone cannot translate the article's language).
+ */
+export function useGoogleTranslateMenuItem(articleUrl: string | null, sourceLanguage: string | null | undefined): ArticleMenuItem | null {
+    const { t } = useTranslation();
+    const appLanguage = useAppLanguage();
+    return useMemo(() => {
+        if (!articleUrl || !pageNeedsTranslation(sourceLanguage)) return null;
+        if (getArticleTranslationSupport(sourceLanguage, appLanguage).status === 'not-translatable') return null;
+        return {
+            key: 'google-translate',
+            label: t('articleDetail.readOnGoogleTranslate'),
+            a11yLabel: t('articleDetail.readOnGoogleTranslateA11y'),
+            icon: 'g-translate',
+            testID: 'menu-google-translate',
+            run: () => openOnGoogleTranslate(articleUrl, appLanguage),
+        };
+    }, [articleUrl, sourceLanguage, appLanguage, t]);
 }
 
 interface ReadTranslateActionsProps {
@@ -199,8 +227,7 @@ const ReadTranslateActions: React.FC<ReadTranslateActionsProps> = ({
                       'detail-read-google-translate',
                       'g-translate',
                       t('articleDetail.readOnGoogleTranslate'),
-                      // The referrer goes on the article itself: Google carries the wrapped `u` through.
-                      () => void openInAppBrowser(buildGoogleTranslateUrl(appendReferrer(articleUrl), appLanguage)).catch(() => undefined), // no browser, or a second tap while one is open
+                      () => openOnGoogleTranslate(articleUrl, appLanguage),
                       colors.positive,
                       t('articleDetail.readOnGoogleTranslateA11y'),
                   )

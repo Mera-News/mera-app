@@ -424,8 +424,6 @@
   },
   "onboarding": {
     "stepOf": "الخطوة {{current}} من {{total}}",
-    "notificationsOn": "الإشعارات مفعّلة",
-    "turnOn": "تشغيل الإشعارات",
     "sourcesFind": "ابحث عن منشور",
     "homeChip": "أعيش في {{country}}",
     "homeChipThe": "أعيش في {{country}}",
@@ -477,9 +475,7 @@
       },
       "news": {
         "world": "أبرز العناوين من {{place}}",
-        "retry": "إعادة المحاولة",
         "reading": "ميرا تقرأ",
-        "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
         "readLater": "تقدر تقرأ هذا & المزيد بعد ما تكمّل الإعداد.",
         "aroundWorld": "حول العالم",
         "worldIntro": "هكذا ستبدو أخبارك.",
@@ -546,9 +542,6 @@
     "saveFailedTitle": "فشل الحفظ",
     "saveFailedDescription": "فشل حفظ تفضيلاتك. يرجى المحاولة مرة أخرى.",
     "savedInline": "تم الحفظ",
-    "selectedLabel": "المحدد",
-    "format24h": "24 ساعة",
-    "formatAmPm": "ص/م",
     "factRemovedTitle": "تمت إزالة حقيقة",
     "factRemovedBody": "لم يجد ميرا مواضيع إخبارية لـ«{{statement}}»، فأزال هذه الحقيقة. لن تُستخدم في المحادثات أو في خلاصتك بعد الآن. يمكنك إضافتها مرة أخرى بصياغة مختلفة.",
     "factRemovedAction": "أعِدها",
@@ -568,9 +561,7 @@
     "switchTimedOutBody": "يستغرق تجهيز {{language}} وقتًا طويلاً، لذا ما زلت تستخدم {{previous}}. قد يكتمل التنزيل في الخلفية. أعد المحاولة قريبًا.",
     "switchUnsupportedBody": "لا يمكن لهذا الإصدار من iOS الترجمة إلى {{language}}، لذا ما زلت تستخدم {{previous}}.",
     "switchingCancel": "إيقاف تغيير اللغة",
-    "translationUnavailableOnThisDevice": "لا يمكن لهذا الجهاز ترجمة المقالات الإخبارية إلى {{language}}. سيتم عرضها بالإنجليزية بدلاً من ذلك.",
-    "phoneGuideBody": "لا يمكنك ترجمة المقالات إلى لغتك؟ أضف اللغة أولًا في إعدادات هاتفك.",
-    "phoneGuideWatch": "شاهد"
+    "translationUnavailableOnThisDevice": "لا يمكن لهذا الجهاز ترجمة المقالات الإخبارية إلى {{language}}. سيتم عرضها بالإنجليزية بدلاً من ذلك."
   },
   "meraProtocol": {
     "title": "بروتوكول ميرا",

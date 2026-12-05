@@ -1,11 +1,9 @@
 // The onboarding model area for the screens (reached through components/custom/onboarding/flow/deps.ts):
-// the debounced suggest hook, model reach, the warm-up and a fact's topic suggestions. The model tasks
+// the debounced suggest hook, model reach, the warm-up and a fact's topic status. The model tasks
 // themselves live in mera-news-client's lib/onboarding-ai and are re-exported here.
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { observeTopicsStatus } from '@/lib/database/services/fact-service';
-import { generateMoreAndWait } from '@/lib/database/services/topic-planning-service';
-import { observeByFact } from '@/lib/database/services/topic-service';
 import { isOnDeviceMode } from '@/lib/llm/on-device-gate';
 import { prewarmCloudChat, useChatReadiness } from '@/lib/llm/prewarm';
 import logger from '@/lib/logger';
@@ -168,53 +166,21 @@ export function warmOnboardingModels(): void {
 }
 
 export interface FactTopics {
-    topics: { id: string; text: string }[];
     status: 'loading' | 'ready' | 'error';
-    /** Ask for the fact's topics again (a quiet retry after they failed). */
-    retry(): void;
-    /** More topics for the fact, as the chat's "Find more topics" does: how many were added, or null when it failed. */
-    findMore(skillId?: string): Promise<number | null>;
 }
 
-/** A saved fact's active topics, read only (the onboarding page shows them and offers no edit). */
-export function useFactTopicSuggestions(factId: string | null, statement?: string): FactTopics {
-    const [topics, setTopics] = useState<{ id: string; text: string }[]>([]);
+/** Where a saved fact's topics stand; the topics card shows them. */
+export function useFactTopicSuggestions(factId: string | null): FactTopics {
     // Tagged with its fact, so a new fact never reads the last one's status for a render.
     const [stored, setStored] = useState<{ id: string; value: 'pending' | 'done' | 'error' | 'gone' } | null>(null);
 
     useEffect(() => {
-        setTopics([]);
         if (!factId) return undefined;
-        const subs = [
-            observeByFact(factId).subscribe((rows) =>
-                setTopics(rows.filter((r) => r.status === 'active' && r.weight >= 0).map((r) => ({ id: r.id, text: r.text }))),
-            ),
-            observeTopicsStatus(factId).subscribe((value) => setStored({ id: factId, value })),
-        ];
-        return () => subs.forEach((s) => s.unsubscribe());
+        const sub = observeTopicsStatus(factId).subscribe((value) => setStored({ id: factId, value }));
+        return () => sub.unsubscribe();
     }, [factId]);
 
     const value = !factId ? 'done' : stored?.id === factId ? stored.value : 'pending';
     const status: FactTopics['status'] = value === 'pending' ? 'loading' : value === 'done' ? 'ready' : 'error';
-    const retry = useCallback(() => {
-        if (!factId || !statement) return;
-        setStored({ id: factId, value: 'pending' });
-        generateMoreAndWait(factId, statement).catch((error: unknown) =>
-            logger.warn('[onboarding-ai] topics retry failed', { error: String(error) }),
-        );
-    }, [factId, statement]);
-    const findMore = useCallback(
-        async (skillId?: string): Promise<number | null> => {
-            if (!factId || !statement) return null;
-            try {
-                const out = await generateMoreAndWait(factId, statement, skillId ? { skillId } : {});
-                return out.mode === 'skipped' ? null : out.added;
-            } catch (error) {
-                logger.warn('[onboarding-ai] find more topics failed', { error: String(error) });
-                return null;
-            }
-        },
-        [factId, statement],
-    );
-    return useMemo(() => ({ topics, status, retry, findMore }), [topics, status, retry, findMore]);
+    return useMemo(() => ({ status }), [status]);
 }

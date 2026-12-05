@@ -3,14 +3,12 @@
 // and re-runs it as they change. Nothing here is stored, so a resume rebuilds the same groups.
 //
 // Groups come newest answer first, world last, at most 5 cards each (PLAN decisions 1 and 8).
-// Each news page shows one of them, picked by `pageGroup`.
+// Each news page shows one of them, picked by `pageGroup`. A fact page draws the Feed's fact screen
+// (FactFeedScreen); its group here only says whether news is on the phone yet, and seeds the outlets.
 import type { NewsArticle } from '@/lib/generated/graphql-types';
-import { bandOf } from '@/lib/news-harness/feed-select/ownership';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
 
 export const GROUP_CARD_CAP = 20;
-/** After this long on screen with no note, the shimmer stops and the headline shows alone. */
-export const WHY_TIMEOUT_MS = 20_000;
 /**
  * A follow or fact group with no rows keeps looking until a feed sync that started after its answer was
  * ready has finished (that sync asked the server and found nothing), and at most this long after the
@@ -19,15 +17,10 @@ export const WHY_TIMEOUT_MS = 20_000;
 export const NOTHING_YET_MAX_MS = 120_000;
 /** A fact's news is the feed's own window. */
 const FACT_WINDOW_MS = 48 * 60 * 60 * 1000;
-/** Mirrors `REASON_RELEVANCE_THRESHOLD`: under it a read row is discarded and gets no note. */
-const GATE = 0.4;
-
-export type WhyState = 'reading' | 'writing' | 'done' | 'timedOut';
 
 export type OnboardingCard =
     | { kind: 'headline'; key: string; article: NewsArticle }
-    | { kind: 'row'; key: string; suggestion: ForYouSuggestion }
-    | { kind: 'fact'; key: string; suggestion: ForYouSuggestion; why: WhyState; leaving?: true };
+    | { kind: 'row'; key: string; suggestion: ForYouSuggestion };
 
 export type OnboardingGroupKind = 'world' | 'country' | 'follow' | 'fact';
 export type OnboardingGroupStatus = 'loading' | 'ready' | 'empty' | 'offline' | 'error';
@@ -38,15 +31,14 @@ export type OnboardingNewsGroup = {
     subject?: string;
     /** Follow groups: the followed story's id. */
     storyId?: string;
+    /** Fact groups: the fact's id. */
+    factId?: string;
     status: OnboardingGroupStatus;
     cards: OnboardingCard[];
     createdAt: number;
 };
 
 export type HeadlinePage = { status: OnboardingGroupStatus; articles: readonly NewsArticle[] };
-
-/** Group key -> card key -> epoch ms the card was first shown. */
-export type ShownLedger = Readonly<Record<string, Readonly<Record<string, number>>>>;
 
 export type NewsGroupInput = {
     world: HeadlinePage;
@@ -58,7 +50,6 @@ export type NewsGroupInput = {
     /** Active followed stories; `topicId` null for a legacy story that has only member ids. */
     stories: readonly { id: string; label: string; topicId: string | null; memberIds: readonly string[]; createdAt: number }[];
     now: number;
-    shown: ShownLedger;
     /** When the newest feed sync seen to finish had STARTED; null until one finishes. */
     syncedFrom: number | null;
 };
@@ -66,12 +57,7 @@ export type NewsGroupInput = {
 const isTerminal = (s: ForYouSuggestion) => s.status === 'excluded' || s.status === 'already_read';
 const publishedMs = (s: ForYouSuggestion) => Date.parse(s.firstPubDate || s.createdAt) || 0;
 const newestFirst = (a: ForYouSuggestion, b: ForYouSuggestion) => publishedMs(b) - publishedMs(a);
-const hasNote = (s: ForYouSuggestion) => s.status === 'complete' && s.reason.trim() !== '';
-/** Mera left it out: under the gate with no note, or its note failed for good (Discarded on the Feed). */
-const isDiscarded = (s: ForYouSuggestion) =>
-    s.status === 'reason_skipped' || (s.status === 'complete' && s.relevance < GATE && !hasNote(s));
-/** Read and kept. A kept row with no note (Skip reasons on) has nothing more coming. */
-const isKept = (s: ForYouSuggestion) => s.status === 'complete' && !isDiscarded(s);
+const toRow = (suggestion: ForYouSuggestion): OnboardingCard => ({ kind: 'row', key: `row:${suggestion._id}`, suggestion });
 /** One card per story: the Feed shows a story once, so the preview must too. */
 const storyGroupKey = (s: ForYouSuggestion): string => {
     if (s.storyKey) return s.storyKey;
@@ -128,7 +114,7 @@ function followGroup(
             .sort(newestFirst),
     )
         .slice(0, GROUP_CARD_CAP)
-        .map((suggestion): OnboardingCard => ({ kind: 'row', key: `row:${suggestion._id}`, suggestion }));
+        .map(toRow);
     return {
         key: `follow:${story.id}`,
         kind: 'follow',
@@ -141,54 +127,27 @@ function followGroup(
     };
 }
 
-function whyOf(s: ForYouSuggestion, shownAt: number | undefined, now: number): WhyState {
-    // A discarded card fades with no line: nothing more is coming for it.
-    if (isKept(s) || isDiscarded(s)) return 'done';
-    if (shownAt !== undefined && now - shownAt >= WHY_TIMEOUT_MS) return 'timedOut';
-    return s.status === 'unscored' ? 'reading' : 'writing';
-}
-
 function factGroup(
     fact: NewsGroupInput['facts'][number],
     rows: readonly ForYouSuggestion[],
-    shown: Readonly<Record<string, number>>,
     now: number,
     syncedFrom: number | null,
 ): OnboardingNewsGroup {
-    const key = `fact:${fact.id}`;
-    const mine = rows.filter(
-        (s) => !isTerminal(s) && (s.factIds ?? []).includes(fact.id) && now - publishedMs(s) <= FACT_WINDOW_MS,
-    );
-    // Show every fetched article and keep it: a shown card never disappears, even
-    // when a later score lands below the gate. Shown cards keep first-shown order;
-    // new ones queue behind, best score first.
-    const shownAt = (s: ForYouSuggestion) => shown[`fact:${s._id}`];
-    const stay = mine
-        .filter((s) => shownAt(s) !== undefined)
-        .sort((a, b) => shownAt(a)! - shownAt(b)! || b.relevance - a.relevance || newestFirst(a, b));
-    const fresh = mine
-        .filter((s) => shownAt(s) === undefined)
-        .sort((a, b) => b.relevance - a.relevance || newestFirst(a, b));
-    const live = onePerStory([...stay, ...fresh]).slice(0, GROUP_CARD_CAP);
-    const toCard = (s: ForYouSuggestion): OnboardingCard => ({
-        kind: 'fact',
-        key: `fact:${s._id}`,
-        suggestion: s,
-        why: whyOf(s, shown[`fact:${s._id}`], now),
-    });
-    const cards = live.map((s) => toCard(s));
-    const status = live.length
-        ? 'ready'
-        : noRowsStatus(fact.topicsReadyAt, fact.createdAt, syncedFrom, now);
-    return { key, kind: 'fact', subject: fact.statement, status, cards, createdAt: fact.createdAt };
+    const cards = onePerStory(
+        rows
+            .filter((s) => !isTerminal(s) && (s.factIds ?? []).includes(fact.id) && now - publishedMs(s) <= FACT_WINDOW_MS)
+            .sort(newestFirst),
+    )
+        .slice(0, GROUP_CARD_CAP)
+        .map(toRow);
+    const status = cards.length ? 'ready' : noRowsStatus(fact.topicsReadyAt, fact.createdAt, syncedFrom, now);
+    return { key: `fact:${fact.id}`, kind: 'fact', factId: fact.id, subject: fact.statement, status, cards, createdAt: fact.createdAt };
 }
 
 export function buildOnboardingNewsGroups(input: NewsGroupInput): OnboardingNewsGroup[] {
     const groups: OnboardingNewsGroup[] = [
         ...input.stories.map((s) => followGroup(s, input.suggestions, input.now, input.syncedFrom)),
-        ...input.facts.map((f) =>
-            factGroup(f, input.suggestions, input.shown[`fact:${f.id}`] ?? {}, input.now, input.syncedFrom),
-        ),
+        ...input.facts.map((f) => factGroup(f, input.suggestions, input.now, input.syncedFrom)),
     ];
     if (input.country) groups.push(headlineGroup('country', input.country, input.country.createdAt, input.country.subject));
     groups.sort((a, b) => b.createdAt - a.createdAt);
@@ -211,34 +170,4 @@ export function pageGroup(
     if (kind === 'world' || kind === 'country') return ofKind[0];
     const held = id ? ofKind.find((g) => (g.kind === 'follow' ? g.storyId === id : g.key === `fact:${id}`)) : undefined;
     return held ?? [...ofKind].sort((a, b) => a.createdAt - b.createdAt)[nth - 1];
-}
-
-/** What the screen remembers between builds: when each fact card was first shown, and which groups it has seen. */
-export type ShownState = { readonly shown: ShownLedger; readonly groupKeys: readonly string[] };
-
-/**
- * The next screen memory after a build, or `prev` itself when nothing changed. A fact card gets its
- * first-shown time once; when a group the screen had not seen appears, leaving cards are forgotten,
- * so the next build drops them.
- */
-export function nextShownState(prev: ShownState, groups: readonly OnboardingNewsGroup[], now: number): ShownState {
-    const keys = groups.map((g) => g.key);
-    const added = keys.some((k) => !prev.groupKeys.includes(k));
-    let changed = added;
-    const shown: Record<string, Record<string, number>> = {};
-    for (const g of groups) {
-        const ledger: Record<string, number> = { ...(prev.shown[g.key] ?? {}) };
-        for (const c of g.cards) {
-            if (c.kind !== 'fact') continue;
-            if (added && c.leaving) {
-                delete ledger[c.key];
-                changed = true;
-            } else if (ledger[c.key] === undefined) {
-                ledger[c.key] = now;
-                changed = true;
-            }
-        }
-        if (Object.keys(ledger).length) shown[g.key] = ledger;
-    }
-    return changed ? { shown, groupKeys: keys } : prev;
 }

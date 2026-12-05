@@ -4,6 +4,7 @@
 // cards, detail screens and the standalone card. New surfaces should render
 // CardActionBar directly rather than growing a fourth copy.
 import type { ArchiveMenuItem } from '@/components/custom/cards/use-archive-menu-item';
+import { useGoogleTranslateMenuItem } from '@/components/custom/news-detail/ReadTranslateActions';
 import { Box } from '@/components/ui/box';
 import CardActionBar, { type ActionPlate } from '@/components/custom/cards/CardActionBar';
 import { useArticleMenu } from '@/components/custom/cards/use-article-menu';
@@ -63,6 +64,8 @@ interface ArticleFeedbackPromptProps {
     publicationName?: string | null;
     /** The detail screens' top row draws the actions as circles on this plate (DetailTopBar). */
     plate?: ActionPlate;
+    /** The article's link and language: the ••• menu offers Read on Google Translate when it is in another language. */
+    googleTranslate?: { articleUrl: string; sourceLanguage: string | null };
 }
 
 /**
@@ -96,6 +99,7 @@ export const ArticleFeedbackPrompt: React.FC<ArticleFeedbackPromptProps> = ({
     article,
     save,
     archiveItem,
+    googleTranslate,
     track,
     share,
     factCheck,
@@ -186,6 +190,7 @@ export const ArticleFeedbackPrompt: React.FC<ArticleFeedbackPromptProps> = ({
         );
     }, [ensureResolved]);
 
+    const googleTranslateItem = useGoogleTranslateMenuItem(googleTranslate?.articleUrl ?? null, googleTranslate?.sourceLanguage);
     const menu = useArticleMenu({
         subject: menuSubject,
         onCheckFacts:
@@ -196,6 +201,7 @@ export const ArticleFeedbackPrompt: React.FC<ArticleFeedbackPromptProps> = ({
                   }
                 : undefined,
         archiveItem,
+        extraItems: googleTranslateItem ? [googleTranslateItem] : undefined,
         onVerdictRecorded: () => setVerdict('dislike'),
         resolveVerdictSubject,
         onFeedbackChat: handleFeedbackChat,

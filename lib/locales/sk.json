@@ -758,8 +758,6 @@
   },
   "onboarding": {
     "stepOf": "Krok {{current}} z {{total}}",
-    "notificationsOn": "Upozornenia sú zapnuté",
-    "turnOn": "Zapnúť upozornenia",
     "sourcesFind": "Nájsť médium",
     "homeChip": "Žijem v {{country}}",
     "homeChipThe": "Žijem v {{country}}",
@@ -811,9 +809,7 @@
       },
       "news": {
         "world": "Pár titulkov z {{place}}",
-        "retry": "Skúsiť znova",
         "reading": "Mera číta",
-        "stillReading": "Mera stále číta. Dôvody uvidíte vo svojom prehľade.",
         "moreInFeed": "Ďalšie správy pre vás nájdete vo svojom kanáli.",
         "readLater": "Túto správu a ďalšie si môžete prečítať, keď dokončíte úvod.",
         "aroundWorld": "po celom svete",
@@ -876,9 +872,6 @@
     "saveFailedTitle": "Ukladanie zlyhalo",
     "saveFailedDescription": "Vaše nastavenia sa nepodarilo uložiť. Skúste to prosím znova.",
     "savedInline": "Uložené",
-    "selectedLabel": "Vybrané",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakt bol odstránený",
     "factRemovedBody": "Mera nenašla témy správ pre \"{{statement}}\", a preto tento fakt odstránila. Už sa nebude používať v chate ani vo vašom kanáli. Môžete ho pridať späť s iným znením.",
     "factRemovedAction": "Pridať späť",
@@ -898,9 +891,7 @@
     "switchTimedOutBody": "Príprava jazyka {{language}} trvá príliš dlho, takže stále používate jazyk {{previous}}. Sťahovanie môže dokončiť na pozadí. Skúste to čoskoro znova.",
     "switchUnsupportedBody": "Táto verzia iOS nedokáže preložiť do jazyka {{language}}, takže stále používate jazyk {{previous}}.",
     "switchDeviceUnsupportedBody": "Toto zariadenie nedokáže preložiť správy do žiadneho jazyka, preto aplikácia používa angličtinu. Jazyk {{language}} by nechal správy nepreložené.",
-    "translationUnavailableOnThisDevice": "Toto zariadenie nedokáže preložiť správy do jazyka {{language}}. Zobrazuje sa angličtina.",
-    "phoneGuideBody": "Nedarí sa preložiť články do vášho jazyka? Najprv pridajte jazyk v nastaveniach telefónu.",
-    "phoneGuideWatch": "Hodinky"
+    "translationUnavailableOnThisDevice": "Toto zariadenie nedokáže preložiť správy do jazyka {{language}}. Zobrazuje sa angličtina."
   },
   "meraProtocol": {
     "attestationTitle": "Overiť atestáciu",

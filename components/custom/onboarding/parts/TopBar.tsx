@@ -10,7 +10,9 @@ import { useColors } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
 import { DOT_COUNT } from '../flow/onboarding-step';
-import { ROUND_SIZE } from './RoundButton';
+
+/** The 44 pt touch frame of the top bar's controls (and the message screens' back). */
+export const ROUND_SIZE = 44;
 
 interface TopBarProps {
     /** 1 to 7. */

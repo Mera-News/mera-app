@@ -77,7 +77,7 @@ export function readOnboardingStep(): Promise<OnboardingStepId | null> {
 }
 
 export { useOnboardingNews } from '@/lib/onboarding-data/use-onboarding-news';
-export type { OnboardingCard, OnboardingNewsGroup, WhyState } from '@/lib/onboarding-data/news-groups';
+export type { OnboardingCard, OnboardingNewsGroup } from '@/lib/onboarding-data/news-groups';
 export type OnboardingNews = ReturnType<typeof import('@/lib/onboarding-data/use-onboarding-news').useOnboardingNews>;
 
 // ── Model area (B) ────────────────────────────────────────────────────────────

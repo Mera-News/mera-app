@@ -758,8 +758,6 @@
   },
   "onboarding": {
     "stepOf": "Korak {{current}} od {{total}}",
-    "notificationsOn": "Obvestila so vklopljena",
-    "turnOn": "Vklopi obvestila",
     "sourcesFind": "Poiščite medij",
     "homeChip": "Živim v {{country}}",
     "homeChipThe": "Živim v {{country}}",
@@ -811,9 +809,7 @@
       },
       "news": {
         "world": "Nekaj naslovov iz {{place}}",
-        "retry": "Poskusi znova",
         "reading": "Mera bere",
-        "stillReading": "Mera še bere. Razlogi bodo v vašem viru.",
         "moreInFeed": "Več novic za vas je v vašem viru.",
         "readLater": "To in več lahko preberete, ko zaključite uvod.",
         "aroundWorld": "po svetu",
@@ -876,9 +872,6 @@
     "saveFailedTitle": "Shranjevanje ni uspelo",
     "saveFailedDescription": "Nastavitev ni bilo mogoče shraniti. Poskusite znova.",
     "savedInline": "Shranjeno",
-    "selectedLabel": "Izbrano",
-    "format24h": "24 h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Dejstvo odstranjeno",
     "factRemovedBody": "Mera za \"{{statement}}\" ni našla novičarskih tem, zato je to dejstvo odstranila. Ne bo se več uporabljalo v klepetu ali viru. Dodate ga lahko znova z drugačnim zapisom.",
     "factRemovedAction": "Dodaj znova",
@@ -898,9 +891,7 @@
     "switchTimedOutBody": "Priprava jezika {{language}} traja predolgo, zato še vedno uporabljate {{previous}}. Prenos se lahko konča v ozadju. Poskusite kmalu znova.",
     "switchUnsupportedBody": "Ta različica iOS-a ne more prevajati v {{language}}, zato še vedno uporabljate {{previous}}.",
     "switchDeviceUnsupportedBody": "Ta naprava ne more prevajati novičarskih člankov v noben jezik, zato aplikacija uporablja angleščino. {{language}} bi pustil članke neprevedene.",
-    "translationUnavailableOnThisDevice": "Ta naprava ne more prevajati novičarskih člankov v {{language}}. Namesto tega je prikazana angleščina.",
-    "phoneGuideBody": "Ali člankov ne morete prevesti v svoj jezik? Najprej dodajte jezik v nastavitvah telefona.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "Ta naprava ne more prevajati novičarskih člankov v {{language}}. Namesto tega je prikazana angleščina."
   },
   "meraProtocol": {
     "attestationTitle": "Preveri atestacijo",

@@ -6,6 +6,8 @@ import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '../../..');
 const DIRS = ['components/custom/onboarding', 'components/custom/auth/first-launch'];
+// The hour picker moved out of onboarding (Settings shares it) but still renders there.
+const FILES = ['HourChips', 'HourPicker', 'HourWheel'].map((f) => path.join(ROOT, 'components/custom/notifications', `${f}.tsx`));
 
 function files(dir: string): string[] {
     return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -16,7 +18,7 @@ function files(dir: string): string[] {
 
 it('every fontSize with a lineHeight has a line height of at least 1.4 times the size', () => {
     const tight: string[] = [];
-    for (const file of DIRS.flatMap((d) => files(path.join(ROOT, d)))) {
+    for (const file of [...DIRS.flatMap((d) => files(path.join(ROOT, d))), ...FILES]) {
         const src = fs.readFileSync(file, 'utf8');
         const consts = Object.fromEntries([...src.matchAll(/const (\w+) = (\d+);/g)].map((m) => [m[1], Number(m[2])]));
         const value = (v: string) => (/^\d+$/.test(v) ? Number(v) : consts[v]);

@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Hakbang {{current}} ng {{total}}",
-    "notificationsOn": "Naka-on ang mga notification",
-    "turnOn": "I-on ang mga notification",
     "sourcesFind": "Maghanap ng publikasyon",
     "homeChip": "Nakatira ako sa {{country}}",
     "homeChipThe": "Nakatira ako sa {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Ilang headline mula sa {{place}}",
-        "retry": "Subukan ulit",
         "reading": "Nagbabasa ang Mera",
-        "stillReading": "Patuloy pa ring binabasa ng Mera. Ipapakita ang mga dahilan sa iyong Feed.",
         "moreInFeed": "May higit pang balita para sa iyo sa iyong Feed.",
         "readLater": "Mababasa mo ito at iba pa kapag natapos mo na ang onboarding.",
         "aroundWorld": "sa buong mundo",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Hindi Na-save",
     "saveFailedDescription": "Hindi na-save ang iyong mga kagustuhan. Subukan muli.",
     "savedInline": "Na-save",
-    "selectedLabel": "Napili",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Naalis ang isang katotohanan",
     "factRemovedBody": "Hindi makahanap ang Mera ng mga paksa ng balita para sa \"{{statement}}\", kaya inalis nito ang katotohanang ito. Hindi na ito gagamitin sa chat o sa iyong feed. Maaari mo itong idagdag muli gamit ang ibang pagkakasulat.",
     "factRemovedAction": "Idagdag muli",
@@ -830,9 +823,7 @@
     "switchTimedOutBody": "Masyadong matagal ang paghahanda ng {{language}}, kaya ginagamit mo pa rin ang {{previous}}. Maaaring matapos ang download sa background. Subukan muli sandali lang.",
     "switchUnsupportedBody": "Hindi kayang isalin ng bersyong ito ng iOS sa {{language}}, kaya ginagamit mo pa rin ang {{previous}}.",
     "switchDeviceUnsupportedBody": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa anumang wika, kaya Ingles ang gamit ng app. Ang {{language}} ay mag-iiwan ng mga artikulong hindi isinalin.",
-    "translationUnavailableOnThisDevice": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa {{language}}. Ingles ang ipinapakita sa halip.",
-    "phoneGuideBody": "Hindi maisalin ang mga artikulo sa iyong wika? Idagdag muna ang wika sa mga setting ng iyong telepono.",
-    "phoneGuideWatch": "Panoorin"
+    "translationUnavailableOnThisDevice": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa {{language}}. Ingles ang ipinapakita sa halip."
   },
   "meraProtocol": {
     "attestationTitle": "I-verify ang attestation",

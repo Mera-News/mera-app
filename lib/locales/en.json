@@ -698,8 +698,6 @@
   },
   "onboarding": {
     "stepOf": "Step {{current}} of {{total}}",
-    "notificationsOn": "Notifications are on",
-    "turnOn": "Turn on notifications",
     "sourcesFind": "Find a publication",
     "homeChip": "I live in {{country}}",
     "homeChipThe": "I live in the {{country}}",
@@ -751,9 +749,7 @@
       },
       "news": {
         "world": "A few headlines from {{place}}",
-        "retry": "Try again",
         "reading": "Mera is reading",
-        "stillReading": "Mera is still reading. Reasons will be in your Feed.",
         "moreInFeed": "More news for you in your Feed.",
         "readLater": "You can read this & more once you've completed onboarding.",
         "aroundWorld": "around the world",
@@ -812,9 +808,6 @@
     "saveFailedTitle": "Save Failed",
     "saveFailedDescription": "Failed to save your preferences. Please try again.",
     "savedInline": "Saved",
-    "selectedLabel": "Selected",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Removed a fact",
     "factRemovedBody": "Mera couldn't find news topics for \"{{statement}}\", so it removed this fact. It won't be used in chat or your feed anymore. You can add it back with different wording.",
     "factRemovedAction": "Add it back",
@@ -834,9 +827,7 @@
     "switchTimedOutBody": "Preparing {{language}} is taking too long, so you're still using {{previous}}. The download may finish in the background. Try again shortly.",
     "switchUnsupportedBody": "This version of iOS can't translate into {{language}}, so you're still using {{previous}}.",
     "switchDeviceUnsupportedBody": "This device can't translate news articles into any language, so the app is using English. {{language}} would leave articles untranslated.",
-    "translationUnavailableOnThisDevice": "This device can't translate news articles into {{language}}. Showing English instead.",
-    "phoneGuideBody": "Unable to translate articles into your language? First add the language in your phone's settings.",
-    "phoneGuideWatch": "Watch"
+    "translationUnavailableOnThisDevice": "This device can't translate news articles into {{language}}. Showing English instead."
   },
   "meraProtocol": {
     "attestationTitle": "Verify attestation",

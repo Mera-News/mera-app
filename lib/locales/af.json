@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Stap {{current}} van {{total}}",
-    "notificationsOn": "Kennisgewings is aan",
-    "turnOn": "Skakel kennisgewings aan",
     "sourcesFind": "Vind 'n publikasie",
     "homeChip": "Ek woon in {{country}}",
     "homeChipThe": "Ek woon in die {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "'n Paar opskrifte uit {{place}}",
-        "retry": "Probeer weer",
         "reading": "Mera lees tans",
-        "stillReading": "Mera lees steeds. Redes sal in jou Voer verskyn.",
         "moreInFeed": "Meer nuus vir jou in jou Voer.",
         "readLater": "Jy kan hierdie en meer lees sodra jy die inleiding voltooi het.",
         "aroundWorld": "regoor die wêreld",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Stoor misluk",
     "saveFailedDescription": "Kon nie jou voorkeure stoor nie. Probeer asseblief weer.",
     "savedInline": "Gestoor",
-    "selectedLabel": "Gekies",
-    "format24h": "24u",
-    "formatAmPm": "vm/nm",
     "factRemovedTitle": "'n Feit is verwyder",
     "factRemovedBody": "Mera kon nie nuusonderwerpe vir \"{{statement}}\" vind nie, so het dit hierdie feit verwyder. Dit sal nie meer in klets of jou voer gebruik word nie. Jy kan dit weer byvoeg met ander woorde.",
     "factRemovedAction": "Voeg dit weer by",
@@ -830,9 +823,7 @@
     "switchTimedOutBody": "Om {{language}} voor te berei neem te lank, so jy gebruik steeds {{previous}}. Die aflaai kan dalk op die agtergrond klaarmaak. Probeer gou weer.",
     "switchUnsupportedBody": "Hierdie weergawe van iOS kan nie na {{language}} vertaal nie, so jy gebruik steeds {{previous}}.",
     "switchDeviceUnsupportedBody": "Hierdie toestel kan nuusartikels nie na enige taal vertaal nie, so die program gebruik Engels. {{language}} sou artikels onvertaal laat.",
-    "translationUnavailableOnThisDevice": "Hierdie toestel kan nuusartikels nie na {{language}} vertaal nie. Engels word eerder gewys.",
-    "phoneGuideBody": "Kan nie artikels in jou taal vertaal nie? Voeg eers die taal by in jou foon se instellings.",
-    "phoneGuideWatch": "Kyk"
+    "translationUnavailableOnThisDevice": "Hierdie toestel kan nuusartikels nie na {{language}} vertaal nie. Engels word eerder gewys."
   },
   "meraProtocol": {
     "attestationTitle": "Verifieer attestasie",

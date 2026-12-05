@@ -332,8 +332,6 @@
   },
   "onboarding": {
     "stepOf": "ステップ {{current}} / {{total}}",
-    "notificationsOn": "通知はオンです",
-    "turnOn": "通知をオンにする",
     "sourcesFind": "公開元を検索",
     "homeChip": "{{country}}に住んでいます",
     "homeChipThe": "{{country}}に住んでいます",
@@ -385,9 +383,7 @@
       },
       "news": {
         "world": "{{place}}の主要ニュース",
-        "retry": "もう一度試す",
         "reading": "メラが読んでいます",
-        "stillReading": "メラはまだ読んでいます。理由はフィードに表示されます。",
         "readLater": "セットアップが終わったら、これ&もっと読めるようになるよ。",
         "aroundWorld": "世界中",
         "worldIntro": "ニュースはこのように表示されます。",
@@ -445,9 +441,6 @@
     "saveFailedTitle": "保存に失敗しました",
     "saveFailedDescription": "設定の保存に失敗しました。もう一度お試しください。",
     "savedInline": "保存しました",
-    "selectedLabel": "選択中",
-    "format24h": "24時間制",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "ファクトを削除しました",
     "factRemovedBody": "メラは「{{statement}}」に関するニュースのトピックを見つけられなかったため、このファクトを削除しました。このファクトは、チャットやフィードでもう使われません。違う言い方で、もう一度追加できます。",
     "factRemovedAction": "もう一度追加する",
@@ -467,9 +460,7 @@
     "switchTimedOutBody": "{{language}}の準備に時間がかかりすぎているため、引き続き{{previous}}を使用しています。ダウンロードはバックグラウンドで完了する場合があります。しばらくしてからもう一度お試しください。",
     "switchUnsupportedBody": "このバージョンのiOSは{{language}}に翻訳できないため、引き続き{{previous}}を使用しています。",
     "switchingCancel": "言語の切り替えを中止",
-    "translationUnavailableOnThisDevice": "この端末はニュース記事を{{language}}に翻訳できません。代わりに英語で表示しています。",
-    "phoneGuideBody": "記事を自分の言語に翻訳できない場合は、まずスマホの設定でその言語を追加してください。",
-    "phoneGuideWatch": "動画を見る"
+    "translationUnavailableOnThisDevice": "この端末はニュース記事を{{language}}に翻訳できません。代わりに英語で表示しています。"
   },
   "meraProtocol": {
     "title": "メラ・プロトコル",
