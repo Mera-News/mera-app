@@ -17,6 +17,11 @@ import { initI18nEn } from '@/test/helpers';
 import { resetPickSlots } from '@/lib/onboarding-data/slots';
 
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+// Translation passes text through, tagged, so a test can tell a translated row from one drawn as typed.
+jest.mock('@/components/custom/TranslatableDynamic', () => {
+    const { Text } = require('react-native');
+    return { __esModule: true, default: ({ text }: { text: string }) => <Text testID={`translated:${text}`}>{text}</Text> };
+});
 
 type Commit = { statement: string; skillId?: string; questionnaire?: { attribute?: string }; replaces?: string };
 const mockCommit = jest.fn(async (choices: Commit[]) => ({
@@ -282,6 +287,18 @@ describe('the readings', () => {
         expect(mockCommit).toHaveBeenCalledWith([expect.objectContaining({ statement: 'Commute to zuidas daily' })]);
     });
 
+    it('the reader’s own words show exactly as typed, never through translation', async () => {
+        mockClean.mockResolvedValue([{ display: 'Main Amsterdam holiday par ja raha hoon', statement: 'Is going to Amsterdam on holiday', skillId: 'topics/generic' }]);
+        await open();
+        await typeAndClose('Main amsterdam jaa rha holiday pr');
+        await card();
+        // The rows' visuals sit under a labelled button, hidden from screen readers.
+        const hidden = { includeHiddenElements: true };
+        expect(screen.getByTestId('translated:Is going to Amsterdam on holiday', hidden)).toBeTruthy();
+        expect(screen.getByText('Main amsterdam jaa rha holiday pr', hidden)).toBeTruthy();
+        expect(screen.queryByTestId('translated:Main amsterdam jaa rha holiday pr', hidden)).toBeNull();
+    });
+
     it('with Mera unreachable the card holds only the words as written, and no call is made', async () => {
         mockState.reach = 'none';
         await open();
@@ -369,6 +386,49 @@ describe('a new home', () => {
         await open();
         await typeAndClose('मेरा बेटा एम्स्टर्डम में रहता है');
         await expectNoReplace();
+    });
+
+    it('a trip Mera filed as generic is not the reader’s home, even when it reads "Lives in"', async () => {
+        await addFact('Lives in Wright Town, Jabalpur', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        mockClean.mockResolvedValue([{ display: 'I am going to Lisbon on holiday', statement: 'Lives in Lisbon on holiday next week', skillId: 'topics/generic' }]);
+        await open();
+        await typeAndClose('am going to Lisbon on holiday next week');
+        await expectNoReplace();
+    });
+
+    it('the reader’s own words beside a home reading save a plain add: no home key, nothing replaced', async () => {
+        await addFact('Lives in Wright Town, Jabalpur', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        mockClean.mockResolvedValue([{ display: 'मैं एम्स्टर्डम में रहता हूँ', statement: 'Lives in Amsterdam', skillId: 'topics/residence' }]);
+        await open();
+        await typeAndClose('Main amsterdam jaa rha holiday pr');
+        expect(await screen.findByTestId('fact-choice-replaces-0')).toBeTruthy();
+        await fireEvent.press(screen.getByTestId('fact-choice-option-0-1'));
+        expect(screen.queryByTestId('fact-choice-replaces-0')).toBeNull();
+        await act(async () => fireEvent.press(screen.getByTestId('fact-choice-add-0')));
+        const [choice] = mockCommit.mock.calls[0][0];
+        expect(choice.statement).toBe('Main amsterdam jaa rha holiday pr');
+        expect(choice.replaces).toBeUndefined();
+        expect(choice.questionnaire).toBeUndefined();
+        // Nor Mera's home guideline: the trip would get home topics.
+        expect(choice.skillId).toBeUndefined();
+    });
+
+    it('a second reading that is no home saves a plain add with its own skill, beside a home reading', async () => {
+        await addFact('Lives in Wright Town, Jabalpur', undefined, { attribute: CANONICAL_LOCATION_KEY });
+        mockClean.mockResolvedValue([
+            { display: 'मैं एम्स्टर्डम में रहता हूँ', statement: 'Lives in Amsterdam', skillId: 'topics/residence' },
+            { display: 'मैं छुट्टी पर एम्स्टर्डम जा रहा हूँ', statement: 'Is going to Amsterdam on holiday', skillId: 'topics/generic' },
+        ]);
+        await open();
+        await typeAndClose('Main amsterdam jaa rha holiday pr');
+        expect(await screen.findByTestId('fact-choice-replaces-0')).toBeTruthy();
+        await fireEvent.press(screen.getByTestId('fact-choice-option-0-1'));
+        expect(screen.queryByTestId('fact-choice-replaces-0')).toBeNull();
+        await act(async () => fireEvent.press(screen.getByTestId('fact-choice-add-0')));
+        const [choice] = mockCommit.mock.calls[0][0];
+        expect(choice).toMatchObject({ statement: 'Is going to Amsterdam on holiday', skillId: 'topics/generic' });
+        expect(choice.replaces).toBeUndefined();
+        expect(choice.questionnaire).toBeUndefined();
     });
 
     it('with no home on file it is a plain add with the home key', async () => {
