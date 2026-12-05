@@ -174,10 +174,10 @@ describe('find more topics', () => {
 });
 
 describe('the empty blank', () => {
-    it('shows the cycling profile examples under it, and Continue is off', async () => {
+    it('shows the cycling profile examples under it, and Continue is hidden', async () => {
         await open();
         expect(await screen.findByTestId('chat-sample')).toBeTruthy();
-        expect(action).toMatchObject({ enabled: false });
+        expect(action).toBeNull();
     });
 });
 
@@ -217,7 +217,7 @@ describe('the readings', () => {
         expect(mockCommit).toHaveBeenCalledWith([expect.objectContaining({ statement: 'I cycle to work', skillId: 'topics/commute' })]);
         expect(mockCommit.mock.calls[0][0][0].replaces).toBeUndefined();
         expect(screen.getByTestId('onboarding-thinking')).toBeTruthy();
-        expect(action).toMatchObject({ enabled: false });
+        expect(action).toBeNull();
         await toTopics();
         expect(screen.getByText('Mera will track these for you')).toBeTruthy();
         expect(screen.getByText('Amsterdam housing')).toBeTruthy();
@@ -250,7 +250,7 @@ describe('the readings', () => {
         expect(action).toMatchObject({ enabled: true });
     });
 
-    it('editing after the topics show deletes the fact, turns Continue off and brings the card back', async () => {
+    it('editing after the topics show deletes the fact, hides Continue and brings the card back', async () => {
         await open();
         await typeAndClose('commute to Zuidas');
         await add();
@@ -258,7 +258,7 @@ describe('the readings', () => {
         expect(action).toMatchObject({ enabled: true });
         await typeAndClose('commute to Sloterdijk');
         await waitFor(() => expect(mockDelete).toHaveBeenCalledWith('fact-1'));
-        expect(action).toMatchObject({ enabled: false });
+        expect(action).toBeNull();
         expect(await card()).toBeTruthy();
     });
 
@@ -397,7 +397,7 @@ describe('a later visit', () => {
         await open(1, 1);
         await fireEvent.press(await screen.findByTestId('onboarding-fact-answered'));
         expect(input().props.value).toBe('I cycle to work');
-        expect(action).toMatchObject({ enabled: false });
+        expect(action).toBeNull();
 
         await typeAndClose('commute to Zuidas');
         await add();

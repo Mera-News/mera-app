@@ -165,10 +165,6 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     }
     onDone();
   };
-  useContinue({
-    enabled: stage === 'topics' && (keepSaved ? !!answer : factId !== null),
-    onPress: () => void confirm(),
-  });
   const frame = useThinkingFrame(stage === 'thinking');
 
   // "Find more topics", as in the chat: the line under the chips says what came of it.
@@ -198,6 +194,11 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     setMoreResult(line);
     AccessibilityInfo.announceForAccessibility(line);
   };
+  // Hidden, not greyed, until the fact's topics are in (owner): an error still shows it, so nobody is stuck.
+  const topicsIn = stage === 'topics' && topics.status !== 'loading' && !findingMore;
+  useContinue(
+    topicsIn && (keepSaved ? !!answer : factId !== null) ? { enabled: true, onPress: () => void confirm() } : null,
+  );
 
   // Mera's readings, then the words as written (owner: always on the card), each once.
   const own = sentenceCase(text);
