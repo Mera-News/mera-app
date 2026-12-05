@@ -332,8 +332,6 @@
   },
   "onboarding": {
     "stepOf": "第 {{current}} 步，共 {{total}} 步",
-    "notificationsOn": "通知已开启",
-    "turnOn": "开启通知",
     "sourcesFind": "查找媒体",
     "homeChip": "我住在{{country}}",
     "homeChipThe": "我住在{{country}}",
@@ -385,9 +383,7 @@
       },
       "news": {
         "world": "来自{{place}}的几条头条",
-        "retry": "重试",
         "reading": "梅拉正在阅读",
-        "stillReading": "梅拉仍在阅读。理由会显示在你的信息流中。",
         "readLater": "等你完成设置，就能读这篇 & 更多内容。",
         "aroundWorld": "世界各地",
         "worldIntro": "这就是你的新闻会呈现的样子。",
@@ -445,9 +441,6 @@
     "saveFailedTitle": "保存失败",
     "saveFailedDescription": "无法保存您的偏好设置，请重试。",
     "savedInline": "已保存",
-    "selectedLabel": "已选",
-    "format24h": "24小时制",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "已移除一条事实",
     "factRemovedBody": "梅拉找不到与“{{statement}}”相关的新闻主题，因此已移除这条事实。它不会再用于聊天或你的信息流。你可以用不同的措辞重新添加。",
     "factRemovedAction": "重新添加",

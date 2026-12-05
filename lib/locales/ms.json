@@ -662,8 +662,6 @@
   },
   "onboarding": {
     "stepOf": "Langkah {{current}} daripada {{total}}",
-    "notificationsOn": "Pemberitahuan dihidupkan",
-    "turnOn": "Hidupkan pemberitahuan",
     "sourcesFind": "Cari penerbitan",
     "homeChip": "Saya tinggal di {{country}}",
     "homeChipThe": "Saya tinggal di {{country}}",
@@ -715,9 +713,7 @@
       },
       "news": {
         "world": "Beberapa tajuk daripada {{place}}",
-        "retry": "Cuba lagi",
         "reading": "Mera sedang membaca",
-        "stillReading": "Mera masih membaca. Sebabnya akan muncul dalam Suapan anda.",
         "moreInFeed": "Lebih banyak berita untuk anda dalam Suapan anda.",
         "readLater": "Anda boleh membaca ini dan lebih banyak lagi selepas selesai pengenalan.",
         "aroundWorld": "di seluruh dunia",
@@ -774,9 +770,6 @@
     "saveFailedTitle": "Simpan Gagal",
     "saveFailedDescription": "Gagal menyimpan keutamaan anda. Sila cuba lagi.",
     "savedInline": "Disimpan",
-    "selectedLabel": "Dipilih",
-    "format24h": "24j",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakta dibuang",
     "factRemovedBody": "Mera tidak dapat mencari topik berita untuk \"{{statement}}\", jadi fakta ini telah dibuang. Ia tidak akan digunakan dalam sembang atau suapan anda lagi. Anda boleh menambahnya semula dengan ayat yang berbeza.",
     "factRemovedAction": "Tambah semula",

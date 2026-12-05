@@ -347,8 +347,6 @@
   },
   "onboarding": {
     "stepOf": "Stap {{current}} van {{total}}",
-    "notificationsOn": "Meldingen staan aan",
-    "turnOn": "Meldingen aanzetten",
     "sourcesFind": "Zoek een publicatie",
     "homeChip": "Ik woon in {{country}}",
     "homeChipThe": "Ik woon in de {{country}}",
@@ -400,9 +398,7 @@
       },
       "news": {
         "world": "Enkele topkoppen {{place}}",
-        "retry": "Opnieuw proberen",
         "reading": "Mera leest",
-        "stillReading": "Mera leest nog steeds. De redenen staan in je Feed.",
         "readLater": "Je kunt dit & meer lezen als je de introductie hebt afgerond.",
         "aroundWorld": "over de hele wereld",
         "worldIntro": "Zo ziet je nieuws eruit.",
@@ -461,9 +457,6 @@
     "saveFailedTitle": "Opslaan mislukt",
     "saveFailedDescription": "Voorkeuren opslaan mislukt. Probeer het opnieuw.",
     "savedInline": "Opgeslagen",
-    "selectedLabel": "Gekozen",
-    "format24h": "24u",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Feit verwijderd",
     "factRemovedBody": "Mera kon geen nieuwsonderwerpen vinden voor „{{statement}}”, dus heeft Mera dit feit verwijderd. Het wordt niet meer gebruikt in chat of in je feed. Je kunt het opnieuw toevoegen met andere bewoording.",
     "factRemovedAction": "Opnieuw toevoegen",

@@ -5,9 +5,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
+import { rememberPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
 import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
 import type { NewsPublisher } from '@/lib/generated/graphql-types';
 import logger from '@/lib/logger';
+import { fetchPublicationProfile, PublicationProfileUnsupportedError } from '@/lib/publication-profile-service';
 import SourceService from '@/lib/source-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 
@@ -18,7 +20,8 @@ export const OUTLET_CAP = 12;
 const FILL_PAGE = 40;
 
 export type Outlet = { id: string; name: string; countryCode: string };
-type Seed = { name: string; language: string | null };
+/** A publication name seen on a card, with the country its source publishes from. */
+export type Seed = { name: string; country: string | null };
 
 const outletOf = (p: { _id: string; name: string; country_code: string }): Outlet => ({
   id: p._id,
@@ -26,20 +29,21 @@ const outletOf = (p: { _id: string; name: string; country_code: string }): Outle
   countryCode: p.country_code,
 });
 
-/** Publication names on the phone's onboarding cards, first-seen order, in the reader's language only. */
-export function seedNames(groups: OnboardingNews['groups'], languageBase: string | null): string[] {
-  const seeds: Seed[] = [];
+/** Publications on the phone's onboarding cards, first-seen order, in the reader's language only. */
+export function seedNames(groups: OnboardingNews['groups'], languageBase: string | null): Seed[] {
+  const seeds: (Seed & { language: string | null })[] = [];
   for (const g of groups) {
     for (const c of g.cards) {
       if (c.kind === 'headline') {
-        const name = c.article.publicationSource?.publication_name;
-        if (name) seeds.push({ name, language: c.article.original_language_code ?? null });
+        const source = c.article.publicationSource;
+        if (source?.publication_name)
+          seeds.push({ name: source.publication_name, country: source.country_code || null, language: c.article.original_language_code ?? null });
       } else if (c.suggestion.publication_name) {
-        seeds.push({ name: c.suggestion.publication_name, language: c.suggestion.language_code });
+        seeds.push({ name: c.suggestion.publication_name, country: c.suggestion.country_code, language: c.suggestion.language_code });
       }
     }
   }
-  return seeds.filter((s) => baseLang(s.language) === languageBase).map((s) => s.name);
+  return seeds.filter((s) => baseLang(s.language) === languageBase).map(({ name, country }) => ({ name, country }));
 }
 
 const publishesIn = (p: NewsPublisher, languageBase: string | null) =>
@@ -80,13 +84,15 @@ export function useOutlets(
   country: string,
   news: OnboardingNews,
 ): { outlets: Outlet[]; loading: boolean } {
-  const languageBase = baseLang(useAppLanguage());
-  const names = useMemo(() => seedNames(news.groups, languageBase), [news.groups, languageBase]);
-  const namesKey = names.join('\n');
+  const appLanguage = useAppLanguage();
+  const languageBase = baseLang(appLanguage);
+  const seeds = useMemo(() => seedNames(news.groups, languageBase), [news.groups, languageBase]);
+  const names = useMemo(() => seeds.map((s) => s.name), [seeds]);
+  const seedsKey = seeds.map((s) => `${s.name}\t${s.country ?? ''}`).join('\n');
   const [fill, setFill] = useState<readonly NewsPublisher[]>([]);
   // Search only what the fill did not have, so wait until the fill has answered (or failed).
   const [filled, setFilled] = useState(!country);
-  // A seen name found by search, keyed by its normalized name; a miss is kept as null so it is not asked twice.
+  // A seen name found by lookup, keyed by its normalized name; a miss is kept as null so it is not asked twice.
   const [found, setFound] = useState<ReadonlyMap<string, Outlet | null>>(new Map());
 
   useEffect(() => {
@@ -107,6 +113,8 @@ export function useOutlets(
   }, [country]);
 
   const mounted = useRef(true);
+  // A server without publicationProfile answers every lookup the same way: stop asking.
+  const unsupported = useRef(false);
   useEffect(() => {
     mounted.current = true;
     return () => {
@@ -117,32 +125,31 @@ export function useOutlets(
   useEffect(() => {
     if (!filled) return;
     const inFill = new Set(fill.map((p) => normalizePrefName(p.name)));
-    // Each lookup is a server-side text scan: one per distinct name, at most the cap per mount.
+    // One indexed lookup per distinct name, at most the cap per mount.
     const asked = new Set(found.keys());
-    for (const name of namesKey ? namesKey.split('\n') : []) {
+    for (const line of seedsKey ? seedsKey.split('\n') : []) {
+      if (unsupported.current) break;
+      const [name, country] = line.split('\t');
       const key = normalizePrefName(name);
-      if (inFill.has(key) || asked.has(key) || name.trim().length < 2) continue;
+      // The profile needs the source's country to find it by name; a card with none cannot resolve.
+      if (!country || inFill.has(key) || asked.has(key) || name.trim().length < 2) continue;
       if (asked.size >= OUTLET_CAP) break;
       asked.add(key);
-      // The headline carries a source, not its publisher: ask the search for the publisher by name.
       setFound((m) => new Map(m).set(key, null));
-      SourceService.searchPublishers({ query: name.trim(), first: 5 })
-        .then((res) => {
-          // A source is often named unlike its publisher ("The Daily Planet" under "Planet Media Group").
-          const hit = res.publishers?.find(
-            (p) =>
-              normalizePrefName(p.name) === key ||
-              p.matchingSources.some((s) => normalizePrefName(s.publication_name) === key),
-          );
-          if (mounted.current && hit) setFound((m) => new Map(m).set(key, outletOf(hit)));
+      fetchPublicationProfile({ rawName: name.trim(), countryCode: country }, appLanguage)
+        .then((p) => {
+          if (!p) return;
+          rememberPublisherSourceNames(p.newsPublisherId, p.sourceNames);
+          if (mounted.current) setFound((m) => new Map(m).set(key, { id: p.newsPublisherId, name: p.name, countryCode: p.countryCode }));
         })
-        .catch((error) =>
-          logger.warn('[onboarding] outlet lookup failed', { error: String(error) }),
-        );
+        .catch((error) => {
+          if (error instanceof PublicationProfileUnsupportedError) unsupported.current = true;
+          else logger.warn('[onboarding] outlet lookup failed', { error: String(error) });
+        });
     }
     // `found` is read for what was already asked; adding it would re-run on every answer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [namesKey, fill, filled]);
+  }, [seedsKey, fill, filled, appLanguage]);
 
   const outlets = useMemo(() => {
     const known = new Map<string, Outlet>();

@@ -399,8 +399,6 @@
   },
   "onboarding": {
     "stepOf": "Krok {{current}} z {{total}}",
-    "notificationsOn": "Powiadomienia są włączone",
-    "turnOn": "Włącz powiadomienia",
     "sourcesFind": "Szukaj wydawcy",
     "homeChip": "Mieszkam w {{country}}",
     "homeChipThe": "Mieszkam w {{country}}",
@@ -452,9 +450,7 @@
       },
       "news": {
         "world": "Najważniejsze nagłówki {{place}}",
-        "retry": "Spróbuj ponownie",
         "reading": "Mera czyta",
-        "stillReading": "Mera wciąż czyta. Uzasadnienia pojawią się w Twoim Strumieniu.",
         "readLater": "To i więcej przeczytasz po zakończeniu konfiguracji.",
         "aroundWorld": "na całym świecie",
         "worldIntro": "Tak będą wyglądać twoje wiadomości.",
@@ -517,9 +513,6 @@
     "saveFailedTitle": "Zapis nieudany",
     "saveFailedDescription": "Nie udało się zapisać preferencji. Spróbuj ponownie.",
     "savedInline": "Zapisano",
-    "selectedLabel": "Wybrane",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Usunięto fakt",
     "factRemovedBody": "Mera nie znalazła tematów z wiadomości dla „{{statement}}”, więc usunęła ten fakt. Nie będzie on już używany w czacie ani w Twoim feedzie. Możesz dodać go ponownie, ale innymi słowami.",
     "factRemovedAction": "Dodaj z powrotem",

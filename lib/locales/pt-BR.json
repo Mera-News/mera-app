@@ -349,8 +349,6 @@
   },
   "onboarding": {
     "stepOf": "Etapa {{current}} de {{total}}",
-    "notificationsOn": "As notificações estão ativas",
-    "turnOn": "Ativar notificações",
     "sourcesFind": "Encontre uma publicação",
     "homeChip": "Eu moro em {{country}}",
     "homeChipThe": "Eu moro em {{country}}",
@@ -402,9 +400,7 @@
       },
       "news": {
         "world": "Algumas manchetes {{place}}",
-        "retry": "Tentar novamente",
         "reading": "A Mera está lendo",
-        "stillReading": "A Mera ainda está lendo. Os motivos vão aparecer no seu Feed.",
         "readLater": "Você pode ler isso & mais depois de terminar a configuração.",
         "aroundWorld": "do mundo todo",
         "worldIntro": "Veja como suas notícias vão ficar.",
@@ -465,9 +461,6 @@
     "saveFailedTitle": "Falha ao Salvar",
     "saveFailedDescription": "Falha ao salvar suas preferências. Por favor, tente novamente.",
     "savedInline": "Salvo",
-    "selectedLabel": "Selecionados",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fato removido",
     "factRemovedBody": "A Mera não encontrou temas de notícias para \"{{statement}}\", então removeu este fato. Ele não será mais usado no chat nem no seu feed. Você pode adicioná-lo de novo com outras palavras.",
     "factRemovedAction": "Adicionar de volta",

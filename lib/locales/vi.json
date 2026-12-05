@@ -333,8 +333,6 @@
   },
   "onboarding": {
     "stepOf": "Bước {{current}} / {{total}}",
-    "notificationsOn": "Thông báo đang bật",
-    "turnOn": "Bật thông báo",
     "sourcesFind": "Tìm một nguồn",
     "homeChip": "Tôi sống ở {{country}}",
     "homeChipThe": "Tôi sống ở {{country}}",
@@ -386,9 +384,7 @@
       },
       "news": {
         "world": "Vài tiêu đề nổi bật từ {{place}}",
-        "retry": "Thử lại",
         "reading": "Mera đang đọc",
-        "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",
         "readLater": "Mình sẽ giữ lại bài này & nhiều bài khác. Đọc được ngay khi bạn xong phần thiết lập.",
         "aroundWorld": "khắp thế giới",
         "worldIntro": "Đây là cách tin tức của bạn sẽ hiển thị.",
@@ -447,9 +443,6 @@
     "saveFailedTitle": "Lưu thất bại",
     "saveFailedDescription": "Không thể lưu tùy chọn của bạn. Vui lòng thử lại.",
     "savedInline": "Đã lưu",
-    "selectedLabel": "Đã chọn",
-    "format24h": "24h",
-    "formatAmPm": "SA/CH",
     "factRemovedTitle": "Đã xóa một dữ kiện",
     "factRemovedBody": "Mera không tìm thấy chủ đề tin tức nào cho “{{statement}}”, nên Mera đã xóa dữ kiện này. Dữ kiện này sẽ không còn được dùng trong trò chuyện hay nguồn tin của bạn nữa. Bạn có thể thêm lại với cách diễn đạt khác.",
     "factRemovedAction": "Thêm lại",

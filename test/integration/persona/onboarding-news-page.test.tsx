@@ -1,12 +1,13 @@
-// One onboarding news page (follow and fact; World and country show the World tab's list): its heading with the subject on a highlighter, compact cards (full ones on a fact page), Mera's note on a
-// fact's cards, the waiting states, and a tap that opens nothing.
+// One onboarding news page (follow and fact; World and country show the World tab's list): its heading, a
+// follow's compact cards, a fact's Feed fact screen as a preview, the waiting states, and a tap that opens nothing.
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import type { OnboardingNewsGroup } from '@/components/custom/onboarding/flow/deps';
 import NewsPage from '@/components/custom/onboarding/parts/NewsPage';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
+import { useForYouStore } from '@/lib/stores/for-you-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn } from '@/test/helpers';
 import { currentColors } from '@/lib/theme/tokens';
@@ -48,7 +49,10 @@ afterEach(() => jest.restoreAllMocks());
 // The heading carries its subject as plain text: no highlighter (owner).
 const subjectOf = (heading: ReturnType<typeof screen.getByText>, text: string) => {
     expect(heading).toHaveTextContent(new RegExp(text));
-    expect(JSON.stringify(screen.toJSON())).not.toContain(highlight());
+    type Node = { props: { style?: unknown }; children?: (Node | string)[] };
+    const walk = (n: Node | string): Node[] => (typeof n === 'string' ? [] : [n, ...(n.children ?? []).flatMap(walk)]);
+    for (const node of walk(heading as unknown as Node))
+        expect(JSON.stringify(StyleSheet.flatten(node.props.style as never) ?? {})).not.toContain(highlight());
 };
 // A follow or fact subject is translated text, which can draw a shimmer View while it translates: a
 // View must never sit inside a Text, so these headings are a header row of Texts, not one Text.
@@ -96,35 +100,106 @@ it('a followed story with its cards shows no stage pill while the pipeline runs'
     expect(screen.queryByTestId('onboarding-news-processing')).toBeNull();
 });
 
+// A fact page shows the fact screen the reader opens from the Feed, as a preview: its cards come from the
+// For You store, grouped by the Feed's own selector, under the fact's section (snapshots faked at the hook).
+const NOW = Date.now();
+const factRow = (id: string, extra: Partial<ForYouSuggestion> = {}) =>
+    row(id, {
+        status: 'complete',
+        reason: 'You cycle this route every day.',
+        clusters: [],
+        userTopicIds: [],
+        matchedTopics: [{ topicId: 't1', text: 'cycling' }],
+        factIds: ['f1'],
+        firstPubDate: new Date(NOW - 3_600_000).toISOString(),
+        createdAt: new Date(NOW - 3_600_000).toISOString(),
+        ...extra,
+    });
+jest.mock('@/components/custom/for-you/use-section-snapshots', () => ({
+    useSectionSnapshots: () => ({
+        topics: new Map([['t1', { factId: 'f1', weight: 0.8, highPriority: false, status: 'active' }]]),
+        facts: new Map([['f1', { weight: 1, createdAtMs: 100, statement: 'I cycle to work' }]]),
+        locations: new Map(),
+        factStatements: new Map([['f1', 'I cycle to work']]),
+        hasTopics: true,
+    }),
+}));
+const factGroup = (over: Partial<OnboardingNewsGroup> = {}) =>
+    group({ key: 'fact:f1', kind: 'fact', factId: 'f1', subject: 'I cycle to work', ...over });
+const setRows = (rows: ForYouSuggestion[]) => useForYouStore.setState({ suggestions: rows });
+afterEach(() => setRows([]));
+
+it('fact: two copies of one story sharing a cluster id but not a story key show as one card', async () => {
+    // The ship story: two outlets, two titles, one server cluster, no story key.
+    const ship = { clusters: [{ clusterId: 'c-ship', stableClusterId: null, confidence: 0.9 }] } as unknown as Partial<ForYouSuggestion>;
+    setRows([
+        factRow('ship-a', { ...ship, title_en: 'Container ship runs aground in the Westerschelde' }),
+        factRow('ship-b', { ...ship, title_en: 'Antwerp port traffic halted after vessel grounding' }),
+    ]);
+    await page({ kind: 'fact', group: factGroup() });
+    const shown = ['ship-a', 'ship-b'].filter((id) => screen.queryByTestId(`card-${id}`));
+    expect(shown).toHaveLength(1);
+});
+
+it('fact: the heading, the full Feed card with Mera\'s note, no action row, and a tap that only says read later', async () => {
+    const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
+    setRows([factRow('f1a')]);
+    await page({ kind: 'fact', group: factGroup() });
+    rowHeading('I cycle to work');
+    expect(screen.queryAllByTestId('compact-card-footer')).toHaveLength(0);
+    expect(screen.getByTestId('card-reason')).toHaveTextContent(/You cycle this route every day/);
+    for (const action of ['card-action-dislike', 'card-action-save', 'card-action-share', 'card-action-more'])
+        expect(screen.queryByTestId(action)).toBeNull();
+    // The fact screen's own header and Next footer belong to the Feed: the question is the header here.
+    expect(screen.queryByTestId('fact-feed-header')).toBeNull();
+    const card = screen.getByTestId('card-f1a');
+    const at = { nativeEvent: { pageX: 10, pageY: 10 } };
+    await fireEvent(card, 'pressIn', at);
+    await fireEvent(card, 'pressOut', at);
+    await fireEvent.press(card);
+    expect(info).toHaveBeenCalledWith("You can read this & more once you've completed onboarding.");
+    expect(screen.getByTestId('onboarding-news-more')).toBeTruthy();
+});
+
 it('a fact page with its cards keeps the stage pill while the pipeline runs', async () => {
     mockSnapshot = { visible: true, stage: 'fetching' };
-    await page({
-        kind: 'fact',
-        group: group({ key: 'fact:f', kind: 'fact', subject: 'I cycle to work', cards: [{ kind: 'fact', key: 'f1', suggestion: row('f1'), why: 'done' }] }),
-    });
+    setRows([factRow('f1a')]);
+    await page({ kind: 'fact', group: factGroup() });
+    expect(screen.getByTestId('card-f1a')).toBeTruthy();
     expect(screen.getByTestId('onboarding-news-processing')).toHaveTextContent('Fetching news (1/3)');
 });
 
-it('fact: the fact heading, the statement, Mera’s note and the still-reading line', async () => {
-    await page({
-        kind: 'fact',
-        group: group({
-            key: 'fact:f',
-            kind: 'fact',
-            subject: 'I cycle to work',
-            cards: [
-                { kind: 'fact', key: 'f1', suggestion: row('f1', { reason: 'You cycle this route every day.' }), why: 'done' },
-                { kind: 'fact', key: 'f3', suggestion: row('f3'), why: 'timedOut' },
-            ],
-        }),
-    });
-    rowHeading('I cycle to work');
-    expect(screen.queryByText(/Sample news for/)).toBeNull();
-    subjectOf(screen.getAllByRole('header')[0], 'I cycle to work');
-    // A fact page keeps its full cards: no compact rows.
-    expect(screen.queryAllByTestId('compact-card-footer')).toHaveLength(0);
-    expect(screen.getAllByTestId('onboarding-why')).toHaveLength(1);
-    expect(screen.getByText('Mera is still reading. Reasons will be in your Feed.')).toBeTruthy();
+it('a fact page whose rows Mera has not read yet keeps the loader in the list\'s place, with no pill', async () => {
+    mockSnapshot = { visible: true, stage: 'analysing' };
+    setRows([factRow('f1a', { status: 'unscored', relevance: 0, reason: '' })]);
+    await page({ kind: 'fact', group: factGroup() });
+    expect(screen.queryByTestId('card-f1a')).toBeNull();
+    expect(screen.getByTestId('onboarding-news-loading').props.accessibilityLabel).toBe('Scoring articles (2/3)');
+    expect(screen.queryByTestId('onboarding-news-processing')).toBeNull();
+    expect(screen.queryByTestId('onboarding-news-more')).toBeNull();
+});
+
+// Continue rides on this: a group turns ready on rows the preview does not show yet, so the flow must not
+// show Continue over the loader.
+it('a fact page reports shown only once its preview has a card or the keep-watching line, never over the loader', async () => {
+    const shown = jest.fn();
+    mockSnapshot = { visible: true, stage: 'analysing' };
+    setRows([factRow('f1a', { status: 'unscored', relevance: 0, reason: '' })]);
+    await page({ kind: 'fact', group: factGroup(), onShownChange: shown });
+    expect(screen.getByTestId('onboarding-news-loading')).toBeTruthy();
+    expect(shown).not.toHaveBeenCalledWith(true);
+    await act(async () => setRows([factRow('f1a')]));
+    await screen.findByTestId('card-f1a');
+    expect(shown).toHaveBeenLastCalledWith(true);
+});
+
+it('a fact page whose rows Mera read and left out, with nothing reading, says Mera keeps watching', async () => {
+    mockSnapshot = { visible: false, stage: null };
+    setRows([factRow('f1a', { relevance: 0.1, reason: '' })]);
+    await page({ kind: 'fact', group: factGroup() });
+    expect(screen.queryByTestId('card-f1a')).toBeNull();
+    expect(screen.queryByTestId('onboarding-news-loading')).toBeNull();
+    expect(screen.getByTestId('onboarding-news-watching')).toHaveTextContent('Mera will keep watching the news for you.');
 });
 
 it('a tap opens nothing and says the article can be read in the app', async () => {
@@ -148,7 +223,8 @@ describe('a story or fact page waiting on its news', () => {
     });
 
     it('loading a fact keeps the stage count', async () => {
-        await page({ kind: 'fact', group: group({ kind: 'fact', subject: 'I cycle to work', status: 'loading' }) });
+        await page({ kind: 'fact', group: factGroup({ status: 'loading' }) });
+        subjectOf(screen.getAllByRole('header')[0], 'I cycle to work');
         expect(screen.getByTestId('onboarding-news-loading').props.accessibilityLabel).toBe('Fetching news (1/3)');
         expect(screen.getByText('Fetching news (1/3)')).toBeTruthy();
     });
@@ -162,7 +238,7 @@ describe('a story or fact page waiting on its news', () => {
         const line = screen.getByTestId('onboarding-news-watching');
         expect(line).toHaveTextContent('Mera will keep watching this story for you.');
         expect(StyleSheet.flatten(line.props.style)).toMatchObject({ textAlign: 'center' });
-        await view.rerender(<NewsPage kind="fact" testID="t" group={group({ kind: 'fact', subject: 'I cycle to work', status: 'empty' })} />);
+        await view.rerender(<NewsPage kind="fact" testID="t" group={factGroup({ status: 'empty' })} />);
         expect(screen.getByTestId('onboarding-news-watching')).toHaveTextContent('Mera will keep watching the news for you.');
     });
 });

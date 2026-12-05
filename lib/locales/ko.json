@@ -332,8 +332,6 @@
   },
   "onboarding": {
     "stepOf": "{{total}}단계 중 {{current}}단계",
-    "notificationsOn": "알림이 켜져 있습니다",
-    "turnOn": "알림 켜기",
     "sourcesFind": "매체 찾기",
     "homeChip": "{{country}}에 살아요",
     "homeChipThe": "{{country}} 지역에 살아요",
@@ -385,9 +383,7 @@
       },
       "news": {
         "world": "{{place}}의 주요 헤드라인 몇 개",
-        "retry": "다시 시도",
         "reading": "메라가 읽는 중",
-        "stillReading": "메라가 아직 읽고 있어요. 이유는 피드에 나타날 거예요.",
         "readLater": "온보딩을 마치면 이 기사와 다른 기사도 읽을 수 있어요.",
         "aroundWorld": "전 세계",
         "worldIntro": "회원님의 뉴스는 이렇게 보이게 될 거예요.",
@@ -445,9 +441,6 @@
     "saveFailedTitle": "저장 실패",
     "saveFailedDescription": "환경설정을 저장하지 못했습니다. 다시 시도해 주세요.",
     "savedInline": "저장됨",
-    "selectedLabel": "선택됨",
-    "format24h": "24시간",
-    "formatAmPm": "오전/오후",
     "factRemovedTitle": "사실을 삭제했어요",
     "factRemovedBody": "“{{statement}}”에 관한 뉴스 토픽을 찾지 못해서 메라가 이 사실을 삭제했어요. 이 사실은 이제 채팅이나 피드에 더 이상 쓰이지 않아요. 다른 표현으로 다시 추가할 수 있어요.",
     "factRemovedAction": "다시 추가하기",

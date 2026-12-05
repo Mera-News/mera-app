@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "{{current}}. lépés a(z) {{total}}-ból",
-    "notificationsOn": "Az értesítések be vannak kapcsolva",
-    "turnOn": "Értesítések bekapcsolása",
     "sourcesFind": "Kiadvány keresése",
     "homeChip": "Itt élek: {{country}}",
     "homeChipThe": "Itt élek: {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Néhány főcím innen: {{place}}",
-        "retry": "Próbáld újra",
         "reading": "A Mera olvas",
-        "stillReading": "A Mera még olvassa a híreket. Az okokat a hírfolyamodban találod majd.",
         "moreInFeed": "Több hír vár rád a hírfolyamodban.",
         "readLater": "Ezt és még többet elolvashatsz, miután befejezted a bevezetést.",
         "aroundWorld": "szerte a világon",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Mentés sikertelen",
     "saveFailedDescription": "Nem sikerült elmenteni a beállításaidat. Próbáld újra.",
     "savedInline": "Mentve",
-    "selectedLabel": "Kiválasztva",
-    "format24h": "24 óra",
-    "formatAmPm": "de./du.",
     "factRemovedTitle": "Egy tény eltávolítva",
     "factRemovedBody": "A Mera nem talált hírtémákat ehhez: „{{statement}}”, ezért eltávolította ezt a tényt. Többé nem használja a csevegésben vagy a hírfolyamban. Más megfogalmazással újra hozzáadhatod.",
     "factRemovedAction": "Vissza hozzáadás",

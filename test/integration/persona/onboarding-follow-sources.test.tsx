@@ -201,7 +201,7 @@ describe('follow ask page', () => {
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-0'));
         expect(field().props.value).toBe('Formula 1');
         expect(screen.queryByText('Mera will track these for you')).toBeNull();
-        expect(screen.queryByTestId('onboarding-topics')).toBeNull();
+        expect(screen.queryByTestId('chat-topics-card')).toBeNull();
         // The pick saves at once so the inline news can show; Continue waits for it.
         await waitFor(() => expect(mockFollow).toHaveBeenCalledWith({ label: 'Formula 1', searchText: 'Formula 1 racing' }));
         await waitFor(() => expect(action).toMatchObject({ enabled: true }));
@@ -332,50 +332,6 @@ describe('sources step', () => {
             answer({ newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: [], pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 } } });
         });
         await waitFor(() => expect(screen.queryByTestId('onboarding-mastheads-loading')).toBeNull());
-    });
-
-    it('lists the outlets seen so far in the reader language first, then the country fill without duplicates', async () => {
-        server.use(
-            mockGql('GetNewsPublishers', {
-                newsPublishers: {
-                    __typename: 'NewsPublishersResponse',
-                    newsPublishers: [publisher('p-alpha', 'Alpha Post', 'en'), publisher('p-daily', 'Daily Tribune', 'en'), publisher('p-beta', 'Beta Zeitung', 'de'), publisher('pub-1', 'Der Spiegel', 'en')],
-                    pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 },
-                },
-            }),
-            mockGql('SearchPublishers', (v) => ({
-                searchPublishers: {
-                    __typename: 'PublisherSearchResponse',
-                    publishers: [{ ...hit, _id: `p-${String(v.query).split(' ')[0].toLowerCase()}`, name: String(v.query) }],
-                    pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 5 },
-                },
-            })),
-        );
-        // A German headline from a publisher that is in the fill is not "seen in my language".
-        await mount(SourcesStep, newsWith(seen('Seen Elsewhere', 'en'), seen('Daily Tribune', 'en-GB'), seen('Beta Zeitung', 'de')));
-        await waitFor(() => expect(mastheadIds()).toEqual(['p-seen', 'p-daily', 'p-alpha', 'pub-1']), { timeout: 4000 });
-    });
-
-    it('a seen source named unlike its publisher still finds it, and a name seen twice is asked once', async () => {
-        const asked: string[] = [];
-        server.use(
-            mockGql('GetNewsPublishers', {
-                newsPublishers: { __typename: 'NewsPublishersResponse', newsPublishers: [], pageInfo: { __typename: 'CursorPageInfo', endCursor: null, hasNextPage: false, pageSize: 40 } },
-            }),
-            mockGql('SearchPublishers', (v) => {
-                asked.push(String(v.query));
-                return {
-                    searchPublishers: {
-                        __typename: 'PublisherSearchResponse',
-                        publishers: [{ ...hit, _id: 'p-planet', name: 'Planet Media Group', matchingSources: [source('The Daily Planet', 'en')] }],
-                        pageInfo: { __typename: 'PageInfo', endCursor: null, hasNextPage: false, pageSize: 5 },
-                    },
-                };
-            }),
-        );
-        await mount(SourcesStep, newsWith(seen('The Daily Planet', 'en'), { ...seen('The Daily Planet', 'en'), key: 'h:again' }));
-        await waitFor(() => expect(mastheadIds()).toEqual(['p-planet']), { timeout: 4000 });
-        expect(asked).toEqual(['The Daily Planet']);
     });
 
     it('a tap anywhere on a masthead row stars it, a second tap unstars it', async () => {

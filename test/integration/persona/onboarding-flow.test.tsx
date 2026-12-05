@@ -71,8 +71,10 @@ jest.mock('@/components/custom/onboarding/steps/FactsStep', () => mockAsk((c) =>
 jest.mock('@/components/custom/onboarding/steps/SourcesStep', () => mockAsk(() => true));
 jest.mock('@/components/custom/onboarding/parts/NewsPage', () => ({
     __esModule: true,
-    default: ({ testID, moment }: { testID: string; moment?: string }) => {
+    // A fact page reports its preview as shown at once (cards or the settled empty line), so Continue shows.
+    default: ({ testID, moment, onShownChange }: { testID: string; moment?: string; onShownChange?: (shown: boolean) => void }) => {
         const { Text: T, View: V } = jest.requireActual('react-native');
+        jest.requireActual('react').useEffect(() => onShownChange?.(true), [onShownChange]);
         return (
             <V testID={testID}>
                 <T testID="stub-moment">{moment ?? ''}</T>

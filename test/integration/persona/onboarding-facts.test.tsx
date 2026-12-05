@@ -12,6 +12,7 @@ import { createBackRegistry, OnboardingBackContext } from '@/components/custom/o
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import FactsStep from '@/components/custom/onboarding/steps/FactsStep';
 import { addFact } from '@/lib/database/services/fact-service';
+import { createTopics, getByFact } from '@/lib/database/services/topic-service';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
 import { initI18nEn } from '@/test/helpers';
 import { resetPickSlots } from '@/lib/onboarding-data/slots';
@@ -35,9 +36,9 @@ jest.mock('@/lib/chat-tools/fact-commit', () => ({
 const mockSave = jest.fn(async (_statement: string, _opts?: object) => ({ factId: 'restored' }));
 const mockDelete = jest.fn(async (_id: string) => undefined);
 const mockClean = jest.fn(async (): Promise<unknown> => null);
-const mockState = { reach: 'cloud', topicsStatus: 'ready' };
+const mockState = { reach: 'cloud', topicsStatus: 'done' };
 const mockRetry = jest.fn();
-const mockFindMore = jest.fn(async (_skillId?: string): Promise<number | null> => 2);
+const mockGenerate = jest.fn(async (..._args: unknown[]): Promise<unknown> => ({ mode: 'inline', added: 2 }));
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
@@ -46,14 +47,22 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
         deleteFact: (id: string) => mockDelete(id),
         cleanFact: () => mockClean(),
         useOnboardingModelReach: () => mockState.reach,
-        useFactTopicSuggestions: (factId: string | null) => ({
-            topics: factId && mockState.topicsStatus !== 'error' ? [{ id: 't1', text: 'Amsterdam housing' }] : [],
-            status: factId ? mockState.topicsStatus : 'loading',
-            retry: mockRetry,
-            findMore: (skillId?: string) => mockFindMore(skillId),
-        }),
     };
 });
+// The topics are real rows on the in-memory database; the fact row itself is faked by the commit above, so
+// its generation status and the model calls behind Retry and Find more are faked at their seams.
+jest.mock('@/lib/database/services/fact-service', () => ({
+    ...jest.requireActual('@/lib/database/services/fact-service'),
+    observeTopicsStatus: () => require('rxjs').of(mockState.topicsStatus),
+}));
+jest.mock('@/lib/database/services/topic-planning-service', () => ({
+    ...jest.requireActual('@/lib/database/services/topic-planning-service'),
+    generateMoreAndWait: (...args: unknown[]) => mockGenerate(...args),
+}));
+jest.mock('@/lib/chat-tools/tool-handlers', () => ({
+    ...jest.requireActual('@/lib/chat-tools/tool-handlers'),
+    retryTopicGeneration: (...args: unknown[]) => mockRetry(...args),
+}));
 
 const NEWS = { groups: [], anyLoading: false, retry: () => undefined, shownHeadlineTitles: () => [] };
 const counts = (facts: number) => ({ country: 'NL', follows: 3, facts, sources: 0 });
@@ -75,7 +84,7 @@ const typeAndClose = async (text: string) => {
     await fireEvent(input(), 'submitEditing');
 };
 const pressContinue = () => act(async () => action!.onPress());
-const toTopics = () => screen.findByTestId('onboarding-topics', undefined, { timeout: 4000 });
+const toTopics = () => screen.findByTestId('chat-topics-card', undefined, { timeout: 4000 });
 const card = () => screen.findByTestId('fact-choice-add-0', undefined, { timeout: 4000 });
 /** Tap a reading on the card (0 is preselected), then Add. */
 const add = async (option = 0) => {
@@ -86,7 +95,8 @@ const add = async (option = 0) => {
 
 jest.setTimeout(30000);
 beforeAll(initI18nEn);
-beforeEach(() => {
+beforeEach(async () => {
+    await createTopics([{ factId: 'fact-1', text: 'Amsterdam housing', weight: 1 }]);
     resetPickSlots();
     action = null;
     mockSave.mockClear();
@@ -94,9 +104,9 @@ beforeEach(() => {
     mockDelete.mockClear();
     mockClean.mockReset().mockResolvedValue(null);
     mockState.reach = 'cloud';
-    mockState.topicsStatus = 'ready';
+    mockState.topicsStatus = 'done';
     mockRetry.mockClear();
-    mockFindMore.mockReset().mockResolvedValue(2);
+    mockGenerate.mockReset().mockResolvedValue({ mode: 'inline', added: 2 });
     onDone.mockClear();
 });
 
@@ -125,7 +135,7 @@ it("shows Mera's mark in the card's place while Mera writes it, then the card", 
     expect(screen.queryByTestId('onboarding-fact-writing')).toBeNull();
 });
 
-describe('find more topics', () => {
+describe('the fact\u2019s topics', () => {
     const toFactTopics = async () => {
         mockClean.mockResolvedValue([{ display: 'Ik fiets naar mijn werk', statement: 'I cycle to work', skillId: 'topics/commute' }]);
         await open();
@@ -133,22 +143,55 @@ describe('find more topics', () => {
         await add();
         await toTopics();
     };
+    // A deleted topic is staged (pending_delete_at) until its undo window closes.
+    const activeTopics = async () =>
+        (await getByFact('fact-1')).filter((t) => t.status === 'active' && !t.pendingDeleteAt).map((t) => t.text).sort();
 
-    it('the chat’s pill sits under the topics, asks with the fact’s skill and says what it added', async () => {
+    it('a topic can be deleted with Undo, the last one stays, and Find more adds topics', async () => {
+        await createTopics([{ factId: 'fact-1', text: 'Amsterdam metro', weight: 1 }]);
         await toFactTopics();
-        const pill = screen.getByTestId('onboarding-topics-more');
+        const [housing, metro] = (await getByFact('fact-1')).sort((x, y) => x.text.localeCompare(y.text));
+
+        const remove = await screen.findByTestId(`chat-topic-chip-remove-${housing.id}`);
+        await act(async () => fireEvent.press(remove));
+        await waitFor(async () => expect(await activeTopics()).toEqual(['Amsterdam metro']));
+        // The one left cannot go: a fact needs a topic to bring news.
+        expect(screen.queryByTestId(`chat-topic-chip-remove-${metro.id}`)).toBeNull();
+        await act(async () => fireEvent.press(screen.getByTestId(`chat-topic-chip-undo-${housing.id}`)));
+        await waitFor(async () => expect(await activeTopics()).toEqual(['Amsterdam housing', 'Amsterdam metro']));
+        expect(await screen.findByTestId(`chat-topic-chip-remove-${metro.id}`)).toBeTruthy();
+
+        // Find more asks with the fact's skill; Continue hides while it runs.
+        let finish: () => void = () => undefined;
+        mockGenerate.mockImplementationOnce(
+            () =>
+                new Promise((resolve) => {
+                    finish = () => {
+                        void createTopics([{ factId: 'fact-1', text: 'Amsterdam bike lanes', weight: 1 }]).then(() =>
+                            resolve({ mode: 'inline', added: 1 }),
+                        );
+                    };
+                }),
+        );
+        const pill = screen.getByTestId('chat-topics-more-fact-1');
         expect(pill.props.accessibilityLabel).toBe('Find more topics');
-        await act(async () => fireEvent.press(pill));
-        expect(mockFindMore).toHaveBeenCalledWith('topics/commute');
-        expect(await screen.findByText('Added 2 topics')).toBeTruthy();
+        expect(action).toMatchObject({ enabled: true });
+        // Not awaited: the press waits for the run, which waits for finish() below.
+        await act(async () => void fireEvent.press(pill));
+        expect(mockGenerate).toHaveBeenCalledWith('fact-1', 'I cycle to work', { skillId: 'topics/commute' });
+        expect(action).toBeNull();
+        await act(async () => finish());
+        expect(await screen.findByText('Added 1 topic')).toBeTruthy();
+        expect(await screen.findByText('Amsterdam bike lanes')).toBeTruthy();
+        expect(action).toMatchObject({ enabled: true });
     });
 
     it('says when there is nothing new, and when it failed', async () => {
         await toFactTopics();
-        mockFindMore.mockResolvedValueOnce(0).mockResolvedValueOnce(null);
-        await act(async () => fireEvent.press(screen.getByTestId('onboarding-topics-more')));
+        mockGenerate.mockResolvedValueOnce({ mode: 'queued', added: 0 }).mockResolvedValueOnce({ mode: 'skipped', added: 0 });
+        await act(async () => fireEvent.press(screen.getByTestId('chat-topics-more-fact-1')));
         expect(await screen.findByText('Nothing new to add right now')).toBeTruthy();
-        await act(async () => fireEvent.press(screen.getByTestId('onboarding-topics-more')));
+        await act(async () => fireEvent.press(screen.getByTestId('chat-topics-more-fact-1')));
         expect(await screen.findByText("Couldn't find topics. Try again.")).toBeTruthy();
     });
 
@@ -156,8 +199,8 @@ describe('find more topics', () => {
         const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility');
         await toFactTopics();
         let answer: (added: number) => void = () => undefined;
-        mockFindMore.mockImplementationOnce(() => new Promise((resolve) => (answer = resolve)));
-        await act(async () => fireEvent.press(screen.getByTestId('onboarding-topics-more')));
+        mockGenerate.mockImplementationOnce(() => new Promise((resolve) => (answer = (added) => resolve({ mode: 'inline', added }))));
+        await act(async () => void fireEvent.press(screen.getByTestId('chat-topics-more-fact-1')));
         // The reader edits the blank (the fact goes) and adds a new version.
         mockCommit.mockResolvedValueOnce({ savedFacts: [{ id: 'fact-2', statement: 'I cycle home' }], conflicts: [] });
         await typeAndClose('fiets naar huis');
@@ -166,15 +209,22 @@ describe('find more topics', () => {
         await act(async () => answer(5));
         expect(screen.queryByText('Added 5 topics')).toBeNull();
         expect(announce).not.toHaveBeenCalled();
-        expect(screen.getByTestId('onboarding-topics-more').props.accessibilityLabel).toBe('Find more topics');
+        expect(screen.getByTestId('chat-topics-more-fact-2').props.accessibilityState).toMatchObject({ disabled: false });
+        expect(action).toMatchObject({ enabled: true });
         announce.mockRestore();
     });
 
-    it('is not offered while the topics failed (the quiet retry shows instead)', async () => {
+    it('is not offered while the topics failed (the retry shows instead)', async () => {
         mockState.topicsStatus = 'error';
-        await toFactTopics().catch(() => undefined);
-        await screen.findByTestId('onboarding-topics-retry', undefined, { timeout: 4000 });
-        expect(screen.queryByTestId('onboarding-topics-more')).toBeNull();
+        await toFactTopics();
+        expect(await screen.findByTestId('chat-topics-retry')).toBeTruthy();
+        expect(screen.queryByTestId('chat-topics-more-fact-1')).toBeNull();
+    });
+
+    it('shows none of the chat\u2019s own lines', async () => {
+        await toFactTopics();
+        expect(screen.queryByTestId('chat-topics-header-fact-1')).toBeNull();
+        expect(screen.queryByTestId('chat-topics-saved-fact-1')).toBeNull();
     });
 });
 
@@ -250,8 +300,8 @@ describe('the readings', () => {
         await open();
         await typeAndClose('have a pet');
         await add();
-        await fireEvent.press(await screen.findByTestId('onboarding-topics-retry', undefined, { timeout: 4000 }));
-        expect(mockRetry).toHaveBeenCalled();
+        await fireEvent.press(await screen.findByTestId('chat-topics-retry', undefined, { timeout: 4000 }));
+        expect(mockRetry).toHaveBeenCalledWith('fact-1', 'Have a pet', undefined);
         expect(action).toMatchObject({ enabled: true });
     });
 

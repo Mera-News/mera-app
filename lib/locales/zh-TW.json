@@ -332,8 +332,6 @@
   },
   "onboarding": {
     "stepOf": "步驟 {{current}} / {{total}}",
-    "notificationsOn": "通知已開啟",
-    "turnOn": "開啟通知",
     "sourcesFind": "搜尋出版物",
     "homeChip": "我住在{{country}}",
     "homeChipThe": "我住在{{country}}",
@@ -385,9 +383,7 @@
       },
       "news": {
         "world": "來自{{place}}的頭條新聞",
-        "retry": "再試一次",
         "reading": "梅拉正在閱讀",
-        "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",
         "readLater": "等你完成設定，就能讀這篇 & 更多內容。",
         "aroundWorld": "世界各地",
         "worldIntro": "你的新聞看起來會是這樣。",
@@ -445,9 +441,6 @@
     "saveFailedTitle": "儲存失敗",
     "saveFailedDescription": "無法儲存您的偏好設定，請再試一次。",
     "savedInline": "已儲存",
-    "selectedLabel": "已選",
-    "format24h": "24 小時制",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "已移除一項事實",
     "factRemovedBody": "梅拉找不到與「{{statement}}」相關的新聞主題，所以移除了這項事實。它之後不會再用於聊天或你的資訊流。你可以換個說法重新加回。",
     "factRemovedAction": "重新加回",

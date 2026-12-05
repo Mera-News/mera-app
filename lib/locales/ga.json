@@ -790,8 +790,6 @@
   },
   "onboarding": {
     "stepOf": "Céim {{current}} de {{total}}",
-    "notificationsOn": "Tá fógraí ar siúl",
-    "turnOn": "Cas ar fhógraí",
     "sourcesFind": "Aimsigh foilseachán",
     "homeChip": "Tá mé i {{country}}",
     "homeChipThe": "Tá mé sa {{country}}",
@@ -843,9 +841,7 @@
       },
       "news": {
         "world": "Cúpla ceannlíne ó {{place}}",
-        "retry": "Bain triail eile as",
         "reading": "Tá Mera ag léamh",
-        "stillReading": "Tá Mera fós ag léamh. Beidh na cúiseanna i do Fhotha.",
         "moreInFeed": "Tuilleadh nuachta duit i do Fhotha.",
         "readLater": "Is féidir leat seo agus tuilleadh a léamh nuair a bheidh an socrú tosaigh críochnaithe agat.",
         "aroundWorld": "timpeall an domhain",
@@ -910,9 +906,6 @@
     "saveFailedTitle": "Theip ar an sábháil",
     "saveFailedDescription": "Theip ar do roghanna a shábháil. Bain triail eile as, le do thoil.",
     "savedInline": "Sábháilte",
-    "selectedLabel": "Roghnaithe",
-    "format24h": "24u",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fíric bainte",
     "factRemovedBody": "Ní raibh Mera in ann topaicí nuachta a aimsiú do \"{{statement}}\", mar sin bhain sé an fhíric seo. Ní úsáidfear í sa chomhrá ná i do Fhotha a thuilleadh. Is féidir leat í a chur ar ais le focail eile.",
     "factRemovedAction": "Cuir ar ais í",

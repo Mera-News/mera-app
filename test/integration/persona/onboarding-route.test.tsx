@@ -8,6 +8,8 @@ import Onboarding from '@/app/logged-in/onboarding';
 import { setSetting } from '@/lib/database/services/setting-service';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
 
+// The loading state's moving logo crashes under the reanimated mock (as in reauth-gate.test.tsx).
+jest.mock('@/components/custom/auth/LaunchLogo', () => ({ __esModule: true, default: () => null }));
 let finish: (() => void) | undefined;
 jest.mock('@/components/custom/onboarding/OnboardingScreen', () => ({
   __esModule: true,

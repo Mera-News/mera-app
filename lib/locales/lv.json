@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "{{current}}. solis no {{total}}",
-    "notificationsOn": "Paziņojumi ir ieslēgti",
-    "turnOn": "Ieslēgt paziņojumus",
     "sourcesFind": "Atrast izdevumu",
     "homeChip": "Es dzīvoju: {{country}}",
     "homeChipThe": "Es dzīvoju: {{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "Daži virsraksti no {{place}}",
-        "retry": "Mēģināt vēlreiz",
         "reading": "Mera lasa",
-        "stillReading": "Mera vēl lasa. Iemesli būs tavā plūsmā.",
         "moreInFeed": "Vairāk ziņu tavai plūsmai.",
         "readLater": "Šo un citas ziņas vari lasīt, kad būsi pabeidzis iepazīstināšanu.",
         "aroundWorld": "visā pasaulē",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "Saglabāšana neizdevās",
     "saveFailedDescription": "Neizdevās saglabāt tavus iestatījumus. Lūdzu, mēģini vēlreiz.",
     "savedInline": "Saglabāts",
-    "selectedLabel": "Atlasīts",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakts noņemts",
     "factRemovedBody": "Mera nevarēja atrast ziņu tēmas priekš \"{{statement}}\", tāpēc šo faktu noņēma. Tas vairs netiks izmantots tērzēšanā vai tavā plūsmā. Vari to pievienot atpakaļ citādi formulētu.",
     "factRemovedAction": "Pievienot atpakaļ",

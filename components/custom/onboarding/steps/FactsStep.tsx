@@ -7,9 +7,9 @@
 //             words.
 //   THINKING  the card's commit saved the fact, which starts its topics and the feed sync (topics exist
 //             only for a saved fact); Mera's mark shows until they land, at least 800 ms.
-//   TOPICS    "Mera will track these" with the fact's topics, and Continue on. Under the chips, the chat's
-//             "Find more topics" pill asks for more and says what it added. If they failed, a quiet retry,
-//             and Continue still goes on (the fact is saved; its topics come with the next run).
+//   TOPICS    "Mera will track these" with the chat's topics card in its onboarding mode: chips that can be
+//             deleted with Undo (never the last), and "Find more topics". If they failed, its retry, and
+//             Continue still goes on (the fact is saved; its topics come with the next run).
 // Editing the blank in TOPICS, or Back, deletes the fact just saved and returns to PICK with the words; a
 // home it replaced is put back.
 // A later visit (this page's slot holds a fact) shows the stored statement through translation, as on
@@ -17,11 +17,12 @@
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
 import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import MeraLogo from '@/components/custom/MeraLogo';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import { Keyboard, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import ChatSample from '@/components/custom/floating-chat/ChatSample';
+import ChatTopicsCard from '@/components/custom/floating-chat/ChatTopicsCard';
 import { FactChoiceCard, type FactChoiceResolution } from '@/components/custom/floating-chat/FactChoiceCard';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import logger from '@/lib/logger';
@@ -47,7 +48,6 @@ import {
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
 import BlankSentence from '../parts/BlankSentence';
-import Chips from '../parts/Chips';
 import { MATCH_MIN_CHARS, MATCH_PAUSE_MS } from '../parts/PickList';
 import ThinkingMark, { useThinkingDone, useThinkingFrame } from '../parts/ThinkingMark';
 
@@ -99,7 +99,9 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const text = typed.trim();
   const keepSaved = !editing;
   const matching = stage === 'pick' && text.length >= 2;
-  const topics = useFactTopicSuggestions(keepSaved ? (answer?.id ?? null) : factId, keepSaved ? answer?.statement : choice?.statement);
+  const shownFactId = keepSaved ? (answer?.id ?? null) : factId;
+  const shownStatement = keepSaved ? answer?.statement : choice?.statement;
+  const topics = useFactTopicSuggestions(shownFactId);
 
   // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
   // cancels the one in flight, so only the latest answer shows.
@@ -167,33 +169,8 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   };
   const frame = useThinkingFrame(stage === 'thinking');
 
-  // "Find more topics", as in the chat: the line under the chips says what came of it.
+  // Reported by the topics card; a replaced fact's card reports false as it goes.
   const [findingMore, setFindingMore] = useState(false);
-  const [moreResult, setMoreResult] = useState<string | null>(null);
-  // A new fact starts with no result line and no ask in flight.
-  const [resultFor, setResultFor] = useState(factId);
-  if (resultFor !== factId) {
-    setResultFor(factId);
-    setMoreResult(null);
-    setFindingMore(false);
-  }
-  // The fact on screen now (undefined once the page is gone): an answer for another fact says nothing.
-  const factNow = useRef<string | null | undefined>(factId);
-  factNow.current = factId;
-  useEffect(() => () => void (factNow.current = undefined), []);
-  const moreLabel = topics.topics.length === 0 ? t('chatTopics.findTopics') : t('chatTopics.findMore');
-  const findMore = async () => {
-    if (findingMore) return;
-    const askedFor = factId;
-    setFindingMore(true);
-    setMoreResult(null);
-    const added = await topics.findMore(keepSaved ? undefined : choice?.skillId);
-    if (factNow.current !== askedFor) return;
-    const line = added === null ? t('chatTopics.moreFailed') : added > 0 ? t('chatTopics.added', { count: added }) : t('chatTopics.nothingNew');
-    setFindingMore(false);
-    setMoreResult(line);
-    AccessibilityInfo.announceForAccessibility(line);
-  };
   // Hidden, not greyed, until the fact's topics are in (owner): an error still shows it, so nobody is stuck.
   const topicsIn = stage === 'topics' && topics.status !== 'loading' && !findingMore;
   useContinue(
@@ -292,37 +269,15 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
       {stage === 'topics' ? (
         <View style={styles.topics}>
           <Text style={[styles.faint, { color: colors.ink3 }, dir.text]}>{t('onboarding.v2.topics.line')}</Text>
-          {topics.status === 'error' ? (
-            // Quiet: Continue stays on, and the fact's topics come with the next run anyway.
-            <Pressable onPress={topics.retry} accessibilityRole="button" style={styles.retry} testID="onboarding-topics-retry">
-              <Text style={[styles.faint, styles.retryText, { color: colors.ink2 }]}>{t('onboarding.v2.news.retry')}</Text>
-            </Pressable>
-          ) : (
-            <Chips items={topics.topics.map((tp) => ({ key: tp.id, label: tp.text }))} testID="onboarding-topics" />
-          )}
-          {topics.status === 'ready' ? (
-            <>
-              {moreResult && !findingMore ? (
-                <Text style={[styles.faint, { color: colors.ink2 }, dir.text]} testID="onboarding-topics-more-result">
-                  {moreResult}
-                </Text>
-              ) : null}
-              {/* The chat's optional pill: a thin neutral outline, a 44 pt frame around a ~30 pt pill. */}
-              <Pressable
-                onPress={() => void findMore()}
-                disabled={findingMore}
-                hitSlop={8}
-                style={[styles.moreButton, dir.flip ? { alignSelf: dir.rtl ? 'flex-end' : 'flex-start' } : null]}
-                accessibilityRole="button"
-                accessibilityState={{ disabled: findingMore }}
-                accessibilityLabel={findingMore ? t('chatTopics.findingMore') : moreLabel}
-                testID="onboarding-topics-more"
-              >
-                <View style={[styles.morePill, { borderColor: colors.line }]}>
-                  <Text style={[styles.moreText, { color: colors.ink3 }]}>{findingMore ? t('chatTopics.findingMore') : moreLabel}</Text>
-                </View>
-              </Pressable>
-            </>
+          {shownFactId && shownStatement ? (
+            <ChatTopicsCard
+              key={shownFactId}
+              factId={shownFactId}
+              factStatement={shownStatement}
+              topicSkillId={keepSaved ? undefined : choice?.skillId}
+              onboarding
+              onFindingMoreChange={setFindingMore}
+            />
           ) : null}
         </View>
       ) : null}
@@ -336,11 +291,6 @@ const styles = StyleSheet.create({
   writing: { alignItems: 'center', paddingVertical: 24 },
   topics: { gap: 12, paddingTop: 8 },
   faint: { fontSize: 14, lineHeight: 20 },
-  retry: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  retryText: { textDecorationLine: 'underline' },
-  moreButton: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-  morePill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
-  moreText: { fontSize: 13, lineHeight: 19 },
   // The Question size of the blank it stands in for.
   statement: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
 });

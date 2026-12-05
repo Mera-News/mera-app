@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Hapi {{current}} nga {{total}}",
-    "notificationsOn": "Njoftimet janë aktive",
-    "turnOn": "Aktivizo njoftimet",
     "sourcesFind": "Gjej një publikim",
     "homeChip": "Jetoj në {{country}}",
     "homeChipThe": "Jetoj në {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Disa tituj nga {{place}}",
-        "retry": "Provo përsëri",
         "reading": "Mera po lexon",
-        "stillReading": "Mera ende po lexon. Arsyet do të shfaqen në Feed-in tënd.",
         "moreInFeed": "Më shumë lajme për ty në Feed-in tënd.",
         "readLater": "Mund ta lexosh këtë dhe më shumë pasi të kesh përfunduar konfigurimin.",
         "aroundWorld": "nëpër botë",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Ruajtja dështoi",
     "saveFailedDescription": "Nuk u arrit ruajtja e preferencave të tua. Provo përsëri.",
     "savedInline": "U ruajt",
-    "selectedLabel": "E zgjedhur",
-    "format24h": "24 orë",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "U hoq një fakt",
     "factRemovedBody": "Mera nuk gjeti tema lajmesh për \"{{statement}}\", ndaj e hoqi këtë fakt. Nuk do të përdoret më në bisedë ose në Feed. Mund ta rishtosh me fjalë të tjera.",
     "factRemovedAction": "Shtoje përsëri",

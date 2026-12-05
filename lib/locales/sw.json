@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Hatua {{current}} kati ya {{total}}",
-    "notificationsOn": "Arifa zimewashwa",
-    "turnOn": "Washa arifa",
     "sourcesFind": "Tafuta chapisho",
     "homeChip": "Ninaishi {{country}}",
     "homeChipThe": "Ninaishi {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Habari chache kutoka {{place}}",
-        "retry": "Jaribu tena",
         "reading": "Mera inasoma",
-        "stillReading": "Mera bado inasoma. Sababu zitaonekana kwenye mlisho wako.",
         "moreInFeed": "Habari zaidi kwa ajili yako ziko kwenye Mlisho wako.",
         "readLater": "Unaweza kusoma hii na zaidi mara tu utakapomaliza hatua za kuanza.",
         "aroundWorld": "kote duniani",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Kuhifadhi Kumeshindwa",
     "saveFailedDescription": "Imeshindwa kuhifadhi mapendeleo yako. Tafadhali jaribu tena.",
     "savedInline": "Imehifadhiwa",
-    "selectedLabel": "Imechaguliwa",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Taarifa moja imeondolewa",
     "factRemovedBody": "Mera haikupata mada za habari za \"{{statement}}\", kwa hiyo imeondoa taarifa hii. Haitatumika tena kwenye mazungumzo au Mlisho wako. Unaweza kuiongeza tena kwa maneno tofauti.",
     "factRemovedAction": "Iongeze tena",

@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Steg {{current}} av {{total}}",
-    "notificationsOn": "Notiser är på",
-    "turnOn": "Slå på notiser",
     "sourcesFind": "Hitta en publikation",
     "homeChip": "Jag bor i {{country}}",
     "homeChipThe": "Jag bor i {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Några rubriker från {{place}}",
-        "retry": "Försök igen",
         "reading": "Mera läser",
-        "stillReading": "Mera läser fortfarande. Skälen kommer att finnas i ditt flöde.",
         "moreInFeed": "Mer nyheter för dig finns i ditt flöde.",
         "readLater": "Du kan läsa detta och mer när du har slutfört introduktionen.",
         "aroundWorld": "runt om i världen",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Sparandet misslyckades",
     "saveFailedDescription": "Det gick inte att spara dina inställningar. Försök igen.",
     "savedInline": "Sparat",
-    "selectedLabel": "Vald",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Ett faktum togs bort",
     "factRemovedBody": "Mera kunde inte hitta nyhetsämnen för \"{{statement}}\", så det här faktumet togs bort. Det används inte längre i chatten eller i ditt flöde. Du kan lägga till det igen med annan formulering.",
     "factRemovedAction": "Lägg till igen",

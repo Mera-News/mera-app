@@ -349,8 +349,6 @@
   },
   "onboarding": {
     "stepOf": "Passaggio {{current}} di {{total}}",
-    "notificationsOn": "Le notifiche sono attive",
-    "turnOn": "Attiva le notifiche",
     "sourcesFind": "Trova una pubblicazione",
     "homeChip": "Vivo in {{country}}",
     "homeChipThe": "Vivo in {{country}}",
@@ -402,9 +400,7 @@
       },
       "news": {
         "world": "Alcuni titoli {{place}}",
-        "retry": "Riprova",
         "reading": "Mera sta leggendo",
-        "stillReading": "Mera sta ancora leggendo. I motivi saranno nelle tue Notizie.",
         "readLater": "Puoi leggere questo & altro quando hai finito la configurazione.",
         "aroundWorld": "in tutto il mondo",
         "worldIntro": "Ecco come saranno le tue notizie.",
@@ -465,9 +461,6 @@
     "saveFailedTitle": "Salvataggio non riuscito",
     "saveFailedDescription": "Impossibile salvare le preferenze. Per favore riprova.",
     "savedInline": "Salvato",
-    "selectedLabel": "Selezionati",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fatto rimosso",
     "factRemovedBody": "Mera non ha trovato argomenti per «{{statement}}», quindi ha rimosso questo fatto. Non verrà più usato in chat né nel tuo feed. Puoi aggiungerlo di nuovo con parole diverse.",
     "factRemovedAction": "Aggiungilo di nuovo",

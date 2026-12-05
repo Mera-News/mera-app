@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "Paso {{current}} de {{total}}",
-    "notificationsOn": "As notificacións están activadas",
-    "turnOn": "Activar as notificacións",
     "sourcesFind": "Atopa unha publicación",
     "homeChip": "Vivo en {{country}}",
     "homeChipThe": "Vivo no {{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "Algunhas manchetes de {{place}}",
-        "retry": "Tentar de novo",
         "reading": "Mera está lendo",
-        "stillReading": "Mera aínda está lendo. Os motivos aparecerán no teu Feed.",
         "moreInFeed": "Máis noticias para ti no teu Feed.",
         "readLater": "Podes ler esta e máis noticias cando completes a configuración inicial.",
         "aroundWorld": "por todo o mundo",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "Erro ao gardar",
     "saveFailedDescription": "Non se puideron gardar as túas preferencias. Téntao de novo.",
     "savedInline": "Gardado",
-    "selectedLabel": "Seleccionado",
-    "format24h": "24 h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Eliminouse un dato",
     "factRemovedBody": "Mera non atopou temas de noticias para \"{{statement}}\", así que eliminou este dato. Xa non se usará no chat nin no teu feed. Podes volver engadilo con outras palabras.",
     "factRemovedAction": "Engadir de novo",

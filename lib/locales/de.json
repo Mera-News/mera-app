@@ -347,8 +347,6 @@
   },
   "onboarding": {
     "stepOf": "Schritt {{current}} von {{total}}",
-    "notificationsOn": "Benachrichtigungen sind an",
-    "turnOn": "Benachrichtigungen einschalten",
     "sourcesFind": "Veröffentlichung suchen",
     "homeChip": "Ich wohne in {{country}}",
     "homeChipThe": "Ich wohne in {{country}}",
@@ -400,9 +398,7 @@
       },
       "news": {
         "world": "Ein paar Schlagzeilen {{place}}",
-        "retry": "Erneut versuchen",
         "reading": "Mera liest",
-        "stillReading": "Mera liest noch. Die Gründe stehen in deinen Nachrichten.",
         "readLater": "Das und mehr kannst du lesen, sobald du die Einrichtung abgeschlossen hast.",
         "aroundWorld": "rund um die Welt",
         "worldIntro": "So sehen deine Nachrichten aus.",
@@ -461,9 +457,6 @@
     "saveFailedTitle": "Speichern fehlgeschlagen",
     "saveFailedDescription": "Deine Einstellungen konnten nicht gespeichert werden. Bitte versuche es erneut.",
     "savedInline": "Gespeichert",
-    "selectedLabel": "Ausgewählt",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakt entfernt",
     "factRemovedBody": "Mera konnte keine Nachrichtenthemen zu „{{statement}}“ finden und hat diesen Fakt deshalb entfernt. Er wird im Chat und in deinem Feed nicht mehr verwendet. Du kannst ihn mit einer anderen Formulierung wieder hinzufügen.",
     "factRemovedAction": "Wieder hinzufügen",

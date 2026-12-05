@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "Pasul {{current}} din {{total}}",
-    "notificationsOn": "Notificările sunt active",
-    "turnOn": "Activează notificările",
     "sourcesFind": "Găsește o publicație",
     "homeChip": "Locuiesc în {{country}}",
     "homeChipThe": "Locuiesc în {{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "Câteva titluri din {{place}}",
-        "retry": "Încearcă din nou",
         "reading": "Mera citește",
-        "stillReading": "Mera încă citește. Motivele vor apărea în feed-ul tău.",
         "moreInFeed": "Mai multe știri pentru tine în feed-ul tău.",
         "readLater": "Poți citi asta și altele după ce termini configurarea.",
         "aroundWorld": "din toată lumea",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "Salvarea a eșuat",
     "saveFailedDescription": "Nu s-au putut salva preferințele. Încearcă din nou.",
     "savedInline": "Salvat",
-    "selectedLabel": "Selectat",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Un fapt a fost eliminat",
     "factRemovedBody": "Mera nu a găsit subiecte de știri pentru „{{statement}}”, așa că a eliminat acest fapt. Nu va mai fi folosit în chat sau în feed. Îl poți adăuga din nou, cu altă formulare.",
     "factRemovedAction": "Adaugă-l din nou",

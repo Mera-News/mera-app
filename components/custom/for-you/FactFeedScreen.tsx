@@ -70,6 +70,17 @@ interface FactFeedScreenProps {
   /** Arrived through the previous section's "Next" row: the screen crossfades
    *  in and moves screen-reader focus to the new title. */
   arrivedFromNext?: boolean;
+  /** Preview mode (onboarding): the same list with no header, Next footer, visit
+   *  tracking or card actions; a card tap calls this and never navigates. */
+  onPreviewPress?: () => void;
+  /** Preview: what the list shows while it has no story (the host's own waiting state). */
+  previewEmpty?: React.ReactElement | null;
+  /** Preview: the list's footer. */
+  previewFooter?: React.ReactElement | null;
+  /** Preview: how many stories the list shows, so the host can tell its waiting state from a list. */
+  onPreviewCount?: (count: number) => void;
+  /** Preview: the list's bottom padding (the host's own floating controls). */
+  bottomClearance?: number;
 }
 
 /**
@@ -78,7 +89,17 @@ interface FactFeedScreenProps {
  * story shows the newest member (so the card's timestamp is the newest member's
  * pubDate).
  */
-const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arrivedFromNext = false }) => {
+const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
+  factId,
+  statement,
+  arrivedFromNext = false,
+  onPreviewPress,
+  previewEmpty,
+  previewFooter,
+  onPreviewCount,
+  bottomClearance,
+}) => {
+  const preview = !!onPreviewPress;
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const colors = useColors();
@@ -106,6 +127,8 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
   // (both on entry and again on unmount, so a long dwell still advances the
   // clock). Keyed by factId so navigating between fact feeds re-runs it.
   useEffect(() => {
+    // A preview is not a visit: it would hide the NEW badges of the reader's first real one.
+    if (preview) return undefined;
     let cancelled = false;
     void useSectionVisitsStore.getState().hydrate().then(() => {
       if (cancelled) return;
@@ -116,7 +139,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
       cancelled = true;
       useSectionVisitsStore.getState().markVisited(factId);
     };
-  }, [factId]);
+  }, [factId, preview]);
 
   // The user's geo/language context (home/other countries + app language) —
   // makes representative election tier-aware. Null while loading/on failure,
@@ -150,6 +173,10 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
         (a.data._id < b.data._id ? -1 : a.data._id > b.data._id ? 1 : 0),
     );
   }, [allRows, factId]);
+
+  useEffect(() => {
+    onPreviewCount?.(groups.length);
+  }, [onPreviewCount, groups.length]);
 
   // The NEXT fact, in Interests order, skipping sections with no stories
   // (Interests does not draw them, owner decision), so tapping the footer
@@ -262,6 +289,17 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
 
   const renderItem = useCallback(
     ({ item }: { item: FactRowGroup }) => {
+      if (onPreviewPress) {
+        return (
+          <ArticleSuggestionCard
+            suggestion={item.data}
+            onPress={onPreviewPress}
+            read={isSuggestionOpened(item.data, openedIds)}
+            flat
+            preview
+          />
+        );
+      }
       const rec = verdicts[item.data.articleId];
       const verdict = rec?.verdict ?? null;
       return (
@@ -281,15 +319,14 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
         />
       );
     },
-    [handlePress, markOpenedByLink, openedIds, prevVisitMs, verdicts, onVerdict, onAskMera, feedbackHandlers],
+    [handlePress, markOpenedByLink, openedIds, prevVisitMs, verdicts, onVerdict, onAskMera, feedbackHandlers, onPreviewPress],
   );
 
   // "Jump from one fact feed list to the next" (r14 #6), in the NEXT section's
   // gradient (N13). Renders on an empty section too: that is exactly when
   // hopping onward is most useful. With no section with stories left, it
   // offers the way back.
-  const listFooter =
-    nextFact && nextFactTitle ? (
+  const listFooter = preview ? previewFooter : nextFact && nextFactTitle ? (
       <NextSectionFooter
         kind="next"
         factId={nextFact.factId}
@@ -308,7 +345,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
   // Nothing until this section's snapshot has loaded: during a "Next" hop the
   // new screen mounts with no snapshot, and "all caught up" flashed for a
   // fifth of a second before the section's real content or empty state.
-  const listEmpty = snapshots === null ? null : thisRow?.emptyReason ? (
+  const listEmpty = preview ? previewEmpty : snapshots === null ? null : thisRow?.emptyReason ? (
     <ForYouEmptyState
       icon={thisRow.emptyReason === 'awaiting-first-run' ? 'hourglass-empty' : 'search'}
       body={
@@ -332,6 +369,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
 
       {/* In normal flow with nothing scrolling under it, so no fill: the
           HStack below owns the divider. */}
+      {preview ? null : (
       <Box
         testID="fact-feed-header"
         // In normal flow at the top of the screen: its height IS its bottom.
@@ -395,13 +433,20 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({ factId, statement, arri
           </View>
         </HStack>
       </Box>
+      )}
       <View style={{ flex: 1 }}>
       <FlatList
         data={groups}
         keyExtractor={(g) => g.data._id}
         renderItem={renderItem}
         // Clear of the Mera button (derived; see tab-bar.ts).
-        contentContainerStyle={{ paddingHorizontal: 12, paddingTop: 16, paddingBottom: listEndClearance }}
+        // A preview's empty state fills the list's place (flexGrow).
+        contentContainerStyle={{
+          paddingHorizontal: 12,
+          paddingTop: 16,
+          paddingBottom: bottomClearance ?? listEndClearance,
+          ...(preview ? { flexGrow: 1 } : null),
+        }}
         showsVerticalScrollIndicator={false}
         // Rows below the first screen ask for their translation only when a
         // tick finds them on screen (lib/visibility-tick).

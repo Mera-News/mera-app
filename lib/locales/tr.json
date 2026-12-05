@@ -347,8 +347,6 @@
   },
   "onboarding": {
     "stepOf": "Adım {{current}} / {{total}}",
-    "notificationsOn": "Bildirimler açık",
-    "turnOn": "Bildirimleri aç",
     "sourcesFind": "Bir yayın bulun",
     "homeChip": "{{country}} ülkesinde yaşıyorum",
     "homeChipThe": "{{country}} bölgesinde yaşıyorum",
@@ -400,9 +398,7 @@
       },
       "news": {
         "world": "{{place}} öne çıkan birkaç başlık",
-        "retry": "Tekrar dene",
         "reading": "Mera okuyor",
-        "stillReading": "Mera hâlâ okuyor. Nedenler Akış'ında görünecek.",
         "readLater": "Bunu & daha fazlasını kurulumu bitirdiğinde okuyabilirsin.",
         "aroundWorld": "dünyanın dört bir yanından",
         "worldIntro": "Haberlerin böyle görünecek.",
@@ -461,9 +457,6 @@
     "saveFailedTitle": "Kaydetme Başarısız",
     "saveFailedDescription": "Tercihler kaydedilemedi. Lütfen tekrar dene.",
     "savedInline": "Kaydedildi",
-    "selectedLabel": "Seçili",
-    "format24h": "24 saat",
-    "formatAmPm": "ÖÖ/ÖS",
     "factRemovedTitle": "Bir bilgi kaldırıldı",
     "factRemovedBody": "Mera, “{{statement}}” için haber konusu bulamadığından bu bilgiyi kaldırdı. Bu bilgi artık sohbette ve akışında kullanılmayacak. İstersen farklı bir ifadeyle yeniden ekleyebilirsin.",
     "factRemovedAction": "Yeniden ekle",

@@ -17,14 +17,14 @@ import Animated from 'react-native-reanimated';
 import { appearIn } from '@/components/ui/appear/presets';
 
 import { useMotionAllowed } from '@/lib/motion-gate';
+import { MERA_BUTTON_SIZE } from '@/lib/navigation/tab-bar';
 import { useColors, useThemeMode } from '@/lib/theme/tokens';
 
 import { useOnboardingDirection } from '../flow/direction';
-import { ROUND_SIZE } from '../parts/RoundButton';
+import { ROUND_SIZE } from '../parts/TopBar';
 
 const LINE = 36;
-/** The floating Mera button's own size: a 38 pt mark in a 62 pt disc. */
-const DISC = 62;
+/** The floating Mera button's own mark size in its disc. */
 const DISC_MARK = 38;
 
 interface MessageStepProps {
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
     back: { width: ROUND_SIZE, height: ROUND_SIZE, alignItems: 'center', justifyContent: 'center', marginStart: -12 },
     body: { flex: 1, justifyContent: 'center', gap: 28 },
     mark: { alignSelf: 'center' },
-    disc: { width: DISC, height: DISC, borderRadius: DISC / 2, alignItems: 'center', justifyContent: 'center' },
+    disc: { width: MERA_BUTTON_SIZE, height: MERA_BUTTON_SIZE, borderRadius: MERA_BUTTON_SIZE / 2, alignItems: 'center', justifyContent: 'center' },
     line: { fontSize: 24, lineHeight: LINE, fontWeight: '600', textAlign: 'center' },
     button: { minHeight: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
     buttonText: { fontSize: 17, lineHeight: 26, fontWeight: '600' },

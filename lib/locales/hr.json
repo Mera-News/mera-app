@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "Korak {{current}} od {{total}}",
-    "notificationsOn": "Obavijesti su uključene",
-    "turnOn": "Uključi obavijesti",
     "sourcesFind": "Pronađi izvor",
     "homeChip": "Živim u {{country}}",
     "homeChipThe": "Živim u {{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "Nekoliko naslova iz {{place}}",
-        "retry": "Pokušaj ponovno",
         "reading": "Mera čita",
-        "stillReading": "Mera još čita. Razlozi će biti u tvom feedu.",
         "moreInFeed": "Još vijesti za tebe u feedu.",
         "readLater": "Ovo i još više možeš čitati kad dovršiš uvod.",
         "aroundWorld": "diljem svijeta",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "Spremanje nije uspjelo",
     "saveFailedDescription": "Postavke nisu se mogle spremiti. Pokušaj ponovno.",
     "savedInline": "Spremljeno",
-    "selectedLabel": "Odabrano",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Uklonjena je činjenica",
     "factRemovedBody": "Mera nije pronašla teme vijesti za \"{{statement}}\", pa je uklonila ovu činjenicu. Više se neće koristiti u razgovoru ni u tvom feedu. Možeš je ponovno dodati drugačijim riječima.",
     "factRemovedAction": "Dodaj ponovno",

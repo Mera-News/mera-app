@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Etap {{current}} sou {{total}}",
-    "notificationsOn": "Notifikasyon yo aktive",
-    "turnOn": "Aktive notifikasyon yo",
     "sourcesFind": "Jwenn yon piblikasyon",
     "homeChip": "Mwen rete nan {{country}}",
     "homeChipThe": "Mwen rete nan {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Gen kèk tit nouvèl soti nan {{place}}",
-        "retry": "Eseye ankò",
         "reading": "Mera ap li",
-        "stillReading": "Mera toujou ap li. Rezon yo ap parèt nan Feed ou.",
         "moreInFeed": "Plis nouvèl pou ou nan Feed ou.",
         "readLater": "Ou ka li sa a ak plis bagay lè ou fini konfigirasyon an.",
         "aroundWorld": "toupatou nan lemonn",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Anrejistreman echwe",
     "saveFailedDescription": "Nou pa t ka sove preferans ou yo. Tanpri eseye ankò.",
     "savedInline": "Anrejistre",
-    "selectedLabel": "Chwazi",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Yon enfòmasyon retire",
     "factRemovedBody": "Mera pa t jwenn sijè nouvèl pou \"{{statement}}\", kidonk li retire enfòmasyon sa a. Li p ap itilize ankò nan chat oswa nan Feed ou. Ou ka remete li ak yon lòt fason pou di l.",
     "factRemovedAction": "Remete l",

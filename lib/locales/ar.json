@@ -424,8 +424,6 @@
   },
   "onboarding": {
     "stepOf": "الخطوة {{current}} من {{total}}",
-    "notificationsOn": "الإشعارات مفعّلة",
-    "turnOn": "تشغيل الإشعارات",
     "sourcesFind": "ابحث عن منشور",
     "homeChip": "أعيش في {{country}}",
     "homeChipThe": "أعيش في {{country}}",
@@ -477,9 +475,7 @@
       },
       "news": {
         "world": "أبرز العناوين من {{place}}",
-        "retry": "إعادة المحاولة",
         "reading": "ميرا تقرأ",
-        "stillReading": "ما زالت ميرا تقرأ. ستظهر أسبابها في خلاصتك.",
         "readLater": "تقدر تقرأ هذا & المزيد بعد ما تكمّل الإعداد.",
         "aroundWorld": "حول العالم",
         "worldIntro": "هكذا ستبدو أخبارك.",
@@ -546,9 +542,6 @@
     "saveFailedTitle": "فشل الحفظ",
     "saveFailedDescription": "فشل حفظ تفضيلاتك. يرجى المحاولة مرة أخرى.",
     "savedInline": "تم الحفظ",
-    "selectedLabel": "المحدد",
-    "format24h": "24 ساعة",
-    "formatAmPm": "ص/م",
     "factRemovedTitle": "تمت إزالة حقيقة",
     "factRemovedBody": "لم يجد ميرا مواضيع إخبارية لـ«{{statement}}»، فأزال هذه الحقيقة. لن تُستخدم في المحادثات أو في خلاصتك بعد الآن. يمكنك إضافتها مرة أخرى بصياغة مختلفة.",
     "factRemovedAction": "أعِدها",

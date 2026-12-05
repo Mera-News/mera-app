@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Samm {{current}} / {{total}}",
-    "notificationsOn": "Teavitused on sisse lülitatud",
-    "turnOn": "Lülita teavitused sisse",
     "sourcesFind": "Leia väljaanne",
     "homeChip": "Elan riigis {{country}}",
     "homeChipThe": "Elan riigis {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Mõned pealkirjad: {{place}}",
-        "retry": "Proovi uuesti",
         "reading": "Mera loeb",
-        "stillReading": "Mera loeb veel. Põhjused ilmuvad sinu voos.",
         "moreInFeed": "Veel uudiseid sinu voos.",
         "readLater": "Seda ja muud saad lugeda, kui oled algseadistuse lõpetanud.",
         "aroundWorld": "kogu maailmas",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Salvestamine ebaõnnestus",
     "saveFailedDescription": "Eelistuste salvestamine ebaõnnestus. Palun proovi uuesti.",
     "savedInline": "Salvestatud",
-    "selectedLabel": "Valitud",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakt eemaldati",
     "factRemovedBody": "Mera ei leidnud uudisteemasid väitele \"{{statement}}\", seega eemaldas ta selle fakti. Seda ei kasutata enam vestluses ega sinu voos. Selle saab tagasi lisada teistsuguse sõnastusega.",
     "factRemovedAction": "Lisa tagasi",

@@ -332,8 +332,6 @@
   },
   "onboarding": {
     "stepOf": "Langkah {{current}} dari {{total}}",
-    "notificationsOn": "Notifikasi aktif",
-    "turnOn": "Aktifkan notifikasi",
     "sourcesFind": "Cari publikasi",
     "homeChip": "Saya tinggal di {{country}}",
     "homeChipThe": "Saya tinggal di {{country}}",
@@ -385,9 +383,7 @@
       },
       "news": {
         "world": "Beberapa berita utama {{place}}",
-        "retry": "Coba lagi",
         "reading": "Mera sedang membaca",
-        "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",
         "readLater": "Kamu bisa baca ini & lebih banyak lagi setelah pengenalan selesai.",
         "aroundWorld": "di seluruh dunia",
         "worldIntro": "Begini tampilan berita Anda nanti.",
@@ -445,9 +441,6 @@
     "saveFailedTitle": "Gagal Menyimpan",
     "saveFailedDescription": "Gagal menyimpan preferensi Anda. Silakan coba lagi.",
     "savedInline": "Tersimpan",
-    "selectedLabel": "Dipilih",
-    "format24h": "24 jam",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakta dihapus",
     "factRemovedBody": "Mera tidak bisa menemukan topik berita untuk \"{{statement}}\", jadi Mera menghapus fakta ini. Fakta ini tidak akan dipakai lagi di chat atau feed Anda. Anda bisa menambahkannya kembali dengan kata-kata yang berbeda.",
     "factRemovedAction": "Tambahkan lagi",

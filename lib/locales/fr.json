@@ -353,8 +353,6 @@
   },
   "onboarding": {
     "stepOf": "Étape {{current}} sur {{total}}",
-    "notificationsOn": "Les notifications sont activées",
-    "turnOn": "Activer les notifications",
     "sourcesFind": "Trouver une publication",
     "homeChip": "Je vis en {{country}}",
     "homeChipThe": "Je vis dans {{country}}",
@@ -406,9 +404,7 @@
       },
       "news": {
         "world": "Principaux titres {{place}}",
-        "retry": "Réessayer",
         "reading": "Mera lit",
-        "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",
         "readLater": "Tu pourras lire ça & bien plus une fois l'accueil terminé.",
         "aroundWorld": "autour du monde",
         "worldIntro": "Voici à quoi ressembleront vos actualités.",
@@ -469,9 +465,6 @@
     "saveFailedTitle": "Échec de l'enregistrement",
     "saveFailedDescription": "Impossible d'enregistrer vos préférences. Veuillez réessayer.",
     "savedInline": "Enregistré",
-    "selectedLabel": "Sélectionnées",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fait supprimé",
     "factRemovedBody": "Mera n'a pas trouvé de sujets d'actualité pour « {{statement}} », alors il a supprimé ce fait. Il ne sera plus utilisé dans le chat ni dans votre fil. Vous pouvez le rajouter avec une formulation différente.",
     "factRemovedAction": "Le rajouter",

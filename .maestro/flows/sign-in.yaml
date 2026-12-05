@@ -69,13 +69,9 @@ appId: ${APP_ID}
     visible:
       id: "onboarding-follow-pick-own"
     timeout: 30000
-# A tap fills the blank; Mera's mark, then the story's topic, then Continue follows it.
+# A tap fills the blank; the story's news, then Continue follows it (a follow shows no topics).
 - tapOn:
     id: "onboarding-follow-pick-own"
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-topics"
-    timeout: 30000
 - extendedWaitUntil:
     visible:
       id: "onboarding-continue"
@@ -103,7 +99,7 @@ appId: ${APP_ID}
     timeout: 30000
 - tapOn:
     id: "onboarding-facts-intro-continue"
-# Fact 1: type it, close the keyboard, tap the reader's own words.
+# Fact 1: type it, close the keyboard, Add the reading the fact card has picked.
 - extendedWaitUntil:
     visible:
       id: "onboarding-fact-input"
@@ -114,14 +110,14 @@ appId: ${APP_ID}
 - pressKey: Enter
 - extendedWaitUntil:
     visible:
-      id: "onboarding-fact-pick-own"
+      id: "fact-choice-add-0"
     timeout: 30000
 - tapOn:
-    id: "onboarding-fact-pick-own"
-# The tap saves the fact; its topics show, then Continue.
+    id: "fact-choice-add-0"
+# Add saves the fact; its topics card shows, then Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-topics"
+      id: "chat-topics-card"
     timeout: 60000
 - extendedWaitUntil:
     visible:
@@ -160,14 +156,14 @@ appId: ${APP_ID}
 # Notifications: one step up the wheel, Save (the first Save asks for the permission), then Continue.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-hour-wheel"
+      id: "hour-picker-wheel"
     timeout: 30000
 - swipe:
     from:
-      id: "onboarding-hour-wheel"
+      id: "hour-picker-wheel"
     direction: UP
 - tapOn:
-    id: "onboarding-hour-save"
+    id: "hour-picker-save"
 # Android 13 and later ask for the notification permission; any answer keeps the hour.
 - tapOn:
     text: "Allow"

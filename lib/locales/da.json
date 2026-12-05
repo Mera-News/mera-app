@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Trin {{current}} af {{total}}",
-    "notificationsOn": "Notifikationer er slået til",
-    "turnOn": "Slå notifikationer til",
     "sourcesFind": "Find en publikation",
     "homeChip": "Jeg bor i {{country}}",
     "homeChipThe": "Jeg bor i {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Et par overskrifter fra {{place}}",
-        "retry": "Prøv igen",
         "reading": "Mera læser",
-        "stillReading": "Mera læser stadig. Begrundelserne vises i dit feed.",
         "moreInFeed": "Flere nyheder til dig i dit feed.",
         "readLater": "Du kan læse dette og mere, når du har gennemført introduktionen.",
         "aroundWorld": "rundt om i verden",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Lagring mislykkedes",
     "saveFailedDescription": "Dine præferencer kunne ikke gemmes. Prøv igen.",
     "savedInline": "Gemt",
-    "selectedLabel": "Valgt",
-    "format24h": "24t",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fjernede en oplysning",
     "factRemovedBody": "Mera kunne ikke finde nyhedsemner for \"{{statement}}\", så oplysningen blev fjernet. Den bruges ikke længere i chatten eller dit feed. Du kan tilføje den igen med andre ord.",
     "factRemovedAction": "Tilføj den igen",

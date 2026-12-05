@@ -25,6 +25,11 @@
 //     `UNDO_WINDOW_MS` is imported; the local timer only decides how long the
 //     Undo affordance is offered, and if it never fires the service still
 //     commits on its own clock, on app start and on foreground.
+//
+// ONBOARDING MODE (`onboarding`): the fact page's topics. Always open, no header (the page's question is the
+// header), none of the chat's own lines (failed, saved hint, the empty lines), and no "see what to save" button,
+// which would leave the onboarding route. Retry sits in the body, Find more hides on error, and the last chip
+// cannot be deleted: a fact with no topic brings no news.
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
@@ -78,9 +83,18 @@ export interface ChatTopicsCardProps {
   factStatement: string;
   /** The guideline the chat turn chose; absent, the job derives one. */
   topicSkillId?: string;
+  onboarding?: boolean;
+  /** True while Find more runs, false when it ends or the card goes. */
+  onFindingMoreChange?: (busy: boolean) => void;
 }
 
-const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, topicSkillId }) => {
+const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
+  factId,
+  factStatement,
+  topicSkillId,
+  onboarding = false,
+  onFindingMoreChange,
+}) => {
   const styles = useStyles();
   const colors = useColors();
   const { t } = useTranslation();
@@ -96,7 +110,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
   const undoTimers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
   const [status, setStatus] = useState<'pending' | 'done' | 'error' | 'gone'>('pending');
   const [offerRetry, setOfferRetry] = useState(false);
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(onboarding);
   /** Saw this fact generating while mounted, so its finish is live news. A
    *  card mounted already done (history, a reopened chat) stays collapsed. */
   const sawPendingRef = useRef(false);
@@ -111,6 +125,15 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
   /** The topics the first read found. Only a chip that arrives AFTER it pops
    *  in, so a reopened chat or a recycled list row never replays the fade. */
   const baselineIds = useRef<ReadonlySet<string> | null>(null);
+  // Onboarding keys the card by fact, so an answer can land after a replaced fact's card is gone.
+  const mountedRef = useRef(true);
+  useEffect(() => () => void (mountedRef.current = false), []);
+  // The chat still announces a result after its panel closed, as it always did.
+  const announce = (line: string) => {
+    if (mountedRef.current || !onboarding) AccessibilityInfo.announceForAccessibility(line);
+  };
+  const findingMoreChange = useRef(onFindingMoreChange);
+  findingMoreChange.current = onFindingMoreChange;
 
   // One live subscription per fact; rows are merged into a single list keyed by
   // fact so the round-robin below can see each fact's own order.
@@ -163,6 +186,12 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
     });
     return () => sub.unsubscribe();
   }, [factId]);
+
+  useEffect(() => {
+    if (!isFindingMore) return undefined;
+    findingMoreChange.current?.(true);
+    return () => findingMoreChange.current?.(false);
+  }, [isFindingMore]);
 
   // An escape hatch, not a state change: see OFFER_RETRY_AFTER_MS.
   useEffect(() => {
@@ -225,9 +254,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
       );
       await deleteTopicWithDecline(chip.id, { undoWindowMs });
       setPendingDelete((prev) => [...prev, { chip, index }]);
-      AccessibilityInfo.announceForAccessibility(
-        `${t('chatTopics.removed')}. ${t('topicPlan.undo')}`,
-      );
+      announce(`${t('chatTopics.removed')}. ${t('topicPlan.undo')}`);
 
       const timer = setTimeout(() => dropPending(chip.id), undoWindowMs);
       undoTimers.current.set(chip.id, timer);
@@ -272,7 +299,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
       setIsFindingMore(false);
     }
     setMoreResult(line);
-    AccessibilityInfo.announceForAccessibility(line);
+    announce(line);
   };
 
   const handleRetry = async () => {
@@ -291,6 +318,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
   // Empty with the chat closed: the fact waits for this tap, and nothing else on
   // the card may spend a model call first.
   const askRemoval =
+    !onboarding &&
     empty && status === 'done' && (fact?.metadata as Record<string, unknown> | undefined)?.[TOPICS_ASK_REMOVAL] === true;
   const handleAskRemoval = async () => {
     if (removingRef.current) return;
@@ -313,6 +341,23 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
   //    collapsed would turn a quiet "we're on it" into a demand for attention,
   //    which is the whole thing this layout is trying not to do.
   const showSlowRetry = status === 'pending' && offerRetry;
+  const liveCount = visible.filter((c) => !isPendingDelete(c.id)).length;
+
+  const retryButton = (testID: string) => (
+    <Pressable
+      onPress={handleRetry}
+      disabled={isRetrying}
+      hitSlop={16}
+      style={styles.retryButton}
+      accessibilityRole="button"
+      accessibilityLabel={t('floatingChat.topicGenRetry')}
+      testID={testID}
+    >
+      <Text size="xs" bold style={styles.retryText}>
+        {t('floatingChat.topicGenRetry')}
+      </Text>
+    </Pressable>
+  );
 
   const statusWord =
     status === 'pending'
@@ -340,6 +385,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
           (a glyph inside a labelled button surfaced as its own StaticText),
           and Retry is its SIBLING. Nested inside the toggle, Retry was never
           reachable by VoiceOver. */}
+      {!onboarding && (
       <View style={styles.headerOuter}>
         <GlyphSafeButton
           onPress={() => {
@@ -425,22 +471,9 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
             </Text>
           )}
         </GlyphSafeButton>
-        {status === 'error' && (
-          <Pressable
-            onPress={handleRetry}
-            disabled={isRetrying}
-            hitSlop={16}
-            style={styles.retryButton}
-            accessibilityRole="button"
-            accessibilityLabel={t('floatingChat.topicGenRetry')}
-            testID="chat-topics-retry"
-          >
-            <Text size="xs" bold style={styles.retryText}>
-              {t('floatingChat.topicGenRetry')}
-            </Text>
-          </Pressable>
-        )}
+        {status === 'error' && retryButton('chat-topics-retry')}
       </View>
+      )}
 
       {askRemoval && (
         <Pressable
@@ -469,28 +502,15 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
                 label={t('chatTopics.finding')}
                 testID={`chat-topics-status-${factId}`}
               />
-              {showSlowRetry && (
-                <Pressable
-                  onPress={handleRetry}
-                  disabled={isRetrying}
-                  hitSlop={16}
-                  style={styles.retryButton}
-                  accessibilityRole="button"
-                  accessibilityLabel={t('floatingChat.topicGenRetry')}
-                  testID="chat-topics-retry-slow"
-                >
-                  <Text size="xs" bold style={styles.retryText}>
-                    {t('floatingChat.topicGenRetry')}
-                  </Text>
-                </Pressable>
-              )}
+              {showSlowRetry && retryButton('chat-topics-retry-slow')}
             </View>
           )}
+          {onboarding && status === 'error' && retryButton('chat-topics-retry')}
 
           {empty ? (
             // Not on error: the header already says it failed, and "Saved. No
             // topics to add right now." beside it read as a contradiction.
-            status !== 'pending' && status !== 'error' && (
+            !onboarding && status !== 'pending' && status !== 'error' && (
               <Text size="xs" style={styles.statusText} testID="chat-topics-empty">
                 {fact && promisesRemoval(fact) ? t('chatTopics.emptyDeletable') : t('chatTopics.none')}
               </Text>
@@ -502,6 +522,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
                 // New chips fade in.
                 const fresh = baselineIds.current !== null && !baselineIds.current.has(chip.id);
                 const entering = fresh ? appearIn() : undefined;
+                const lastOne = onboarding && !removing && liveCount <= 1;
                 return (
                   <Animated.View
                     key={chip.id}
@@ -522,7 +543,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
                       }}
                       numberOfLines={1}
                     />
-                    <GlyphSafeButton
+                    {!lastOne && <GlyphSafeButton
                       onPress={() => (removing ? handleUndoRemove(chip) : handleRemove(chip))}
                       disabled={busyId === chip.id}
                       hitSlop={16}
@@ -536,7 +557,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
                         size={14}
                         color={colors.ink2}
                       />
-                    </GlyphSafeButton>
+                    </GlyphSafeButton>}
                   </Animated.View>
                 );
               })}
@@ -547,7 +568,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
               saved: the user may keep adding facts or close the chat. The ✕
               is a plain text character drawn like the header Close; the
               spoken label says "Close" instead of reading the character. */}
-          {status === 'done' && !empty && (
+          {!onboarding && status === 'done' && !empty && (
             <Text
               size="xs"
               style={styles.savedHint}
@@ -567,7 +588,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
               thin neutral outline, not the accent pill that read as the next
               required step. The 44pt touch frame is a number (NativeWind rem
               is 14); the pill inside it is about 30pt. */}
-          <Pressable
+          {!(onboarding && status === 'error') && <Pressable
             onPress={handleFindMore}
             disabled={isFindingMore}
             hitSlop={8}
@@ -582,7 +603,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({ factId, factStatement, 
                 {isFindingMore ? t('chatTopics.findingMore') : moreLabel}
               </Text>
             </View>
-          </Pressable>
+          </Pressable>}
         </View>
       )}
     </Animated.View>

@@ -1,6 +1,6 @@
 import OnboardingFlow from "@/components/custom/onboarding/OnboardingFlow";
 import { Box } from "@/components/ui/box";
-import StillMark from "@/components/custom/onboarding/mark/StillMark";
+import LoadingMark from "@/components/custom/onboarding/mark/LoadingMark";
 import IdentitySwitchFailedScreen from "@/components/custom/auth/IdentitySwitchFailedScreen";
 import { useOnboardingGate } from "@/components/custom/onboarding/useOnboardingGate";
 import { useColors } from "@/lib/theme/tokens";
@@ -60,9 +60,9 @@ const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ userId, sessionUser
 
     if (isCheckingOnboarding) {
         return (
-            // The mark held where the disclaimer left it, so sign-in to onboarding reads as one mark.
+            // The launch gate's big working logo, so sign-in to onboarding reads as one moving mark.
             <Box className="flex-1" style={{ backgroundColor: colors.base }}>
-                <StillMark />
+                <LoadingMark />
             </Box>
         );
     }

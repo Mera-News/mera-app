@@ -758,8 +758,6 @@
   },
   "onboarding": {
     "stepOf": "{{current}} žingsnis iš {{total}}",
-    "notificationsOn": "Pranešimai įjungti",
-    "turnOn": "Įjungti pranešimus",
     "sourcesFind": "Rask leidinį",
     "homeChip": "Gyvenu šalyje: {{country}}",
     "homeChipThe": "Gyvenu šalyje: {{country}}",
@@ -811,9 +809,7 @@
       },
       "news": {
         "world": "Keletas antraštių iš {{place}}",
-        "retry": "Bandyti dar kartą",
         "reading": "Mera skaito",
-        "stillReading": "Mera vis dar skaito. Priežastys bus jūsų sraute.",
         "moreInFeed": "Daugiau naujienų jums rasite skiltyje Srautas.",
         "readLater": "Galėsite skaityti šį ir daugiau, kai baigsite pradinį nustatymą.",
         "aroundWorld": "visame pasaulyje",
@@ -876,9 +872,6 @@
     "saveFailedTitle": "Išsaugoti nepavyko",
     "saveFailedDescription": "Nepavyko išsaugoti nuostatų. Bandykite dar kartą.",
     "savedInline": "Išsaugota",
-    "selectedLabel": "Pasirinkta",
-    "format24h": "24 val.",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Pašalintas faktas",
     "factRemovedBody": "Mera nerado naujienų temų faktui „{{statement}}“, todėl jį pašalino. Jis nebebus naudojamas pokalbiuose ar jūsų sraute. Galite jį vėl pridėti kitais žodžiais.",
     "factRemovedAction": "Pridėti atgal",

@@ -694,8 +694,6 @@
   },
   "onboarding": {
     "stepOf": "Skref {{current}} af {{total}}",
-    "notificationsOn": "Tilkynningar eru kveiktar",
-    "turnOn": "Kveikja á tilkynningum",
     "sourcesFind": "Finna miðil",
     "homeChip": "Ég bý í {{country}}",
     "homeChipThe": "Ég bý í {{country}}",
@@ -747,9 +745,7 @@
       },
       "news": {
         "world": "Nokkrar fyrirsagnir frá {{place}}",
-        "retry": "Reyna aftur",
         "reading": "Mera er að lesa",
-        "stillReading": "Mera er enn að lesa. Ástæðurnar birtast í straumnum þínum.",
         "moreInFeed": "Fleiri fréttir fyrir þig í straumnum þínum.",
         "readLater": "Þú getur lesið þetta og meira þegar þú hefur klárað uppsetninguna.",
         "aroundWorld": "um allan heim",
@@ -808,9 +804,6 @@
     "saveFailedTitle": "Vistun mistókst",
     "saveFailedDescription": "Ekki tókst að vista stillingarnar þínar. Reyndu aftur.",
     "savedInline": "Vistað",
-    "selectedLabel": "Valið",
-    "format24h": "24klst",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fjarlægði staðreynd",
     "factRemovedBody": "Mera fann engin fréttaefni fyrir \"{{statement}}\", svo staðreyndin var fjarlægð. Hún verður ekki notuð í spjalli eða straumnum framar. Þú getur bætt henni við aftur með öðru orðalagi.",
     "factRemovedAction": "Bæta henni aftur við",

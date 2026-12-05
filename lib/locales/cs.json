@@ -758,8 +758,6 @@
   },
   "onboarding": {
     "stepOf": "Krok {{current}} z {{total}}",
-    "notificationsOn": "Oznámení jsou zapnutá",
-    "turnOn": "Zapnout oznámení",
     "sourcesFind": "Najít zdroj",
     "homeChip": "Bydlím v {{country}}",
     "homeChipThe": "Bydlím v {{country}}",
@@ -811,9 +809,7 @@
       },
       "news": {
         "world": "Pár titulků z {{place}}",
-        "retry": "Zkusit znovu",
         "reading": "Mera čte",
-        "stillReading": "Mera stále čte. Důvody se objeví ve vašem kanálu.",
         "moreInFeed": "Další zprávy pro vás najdete v kanálu.",
         "readLater": "Toto a další si budete moci přečíst, až dokončíte úvodní nastavení.",
         "aroundWorld": "po celém světě",
@@ -876,9 +872,6 @@
     "saveFailedTitle": "Uložení se nezdařilo",
     "saveFailedDescription": "Vaše předvolby se nepodařilo uložit. Zkuste to prosím znovu.",
     "savedInline": "Uloženo",
-    "selectedLabel": "Vybráno",
-    "format24h": "24h",
-    "formatAmPm": "AM/PM",
     "factRemovedTitle": "Fakt byl odebrán",
     "factRemovedBody": "Mera nenašla žádná zpravodajská témata pro \"{{statement}}\", a proto tento fakt odebrala. Už se nebude používat v chatu ani v kanálu. Můžete jej přidat zpět s jinou formulací.",
     "factRemovedAction": "Přidat zpět",

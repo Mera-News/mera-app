@@ -76,7 +76,7 @@ interface PublicationProfileResult {
 }
 
 /** The server does not know `publicationProfile` (an app ahead of its server). */
-class PublicationProfileUnsupportedError extends Error {
+export class PublicationProfileUnsupportedError extends Error {
   readonly unsupported = true as const;
   constructor() {
     super('publicationProfile is not supported by this server');
@@ -214,8 +214,8 @@ function profileVariables(key: PublicationProfileKey, language: string): QueryPu
   return vars;
 }
 
-/** The network half of the default ports. Exported for tests. */
-async function fetchPublicationProfile(
+/** The network half of the default ports; onboarding's outlets ask it directly. */
+export async function fetchPublicationProfile(
   key: PublicationProfileKey,
   appLanguage: string,
 ): Promise<PublicationProfile | null> {

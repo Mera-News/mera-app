@@ -726,8 +726,6 @@
   },
   "onboarding": {
     "stepOf": "שלב {{current}} מתוך {{total}}",
-    "notificationsOn": "ההתראות פועלות",
-    "turnOn": "הפעלת התראות",
     "sourcesFind": "מצא כלי תקשורת",
     "homeChip": "אני גר ב{{country}}",
     "homeChipThe": "אני גר ב{{country}}",
@@ -779,9 +777,7 @@
       },
       "news": {
         "world": "כמה כותרות מ{{place}}",
-        "retry": "נסה שוב",
         "reading": "מירה קוראת",
-        "stillReading": "מירה עדיין קוראת. הסיבות יופיעו בפיד שלך.",
         "moreInFeed": "עוד חדשות בשבילך בפיד שלך.",
         "readLater": "אפשר לקרוא את זה ועוד אחרי שתסיים את ההכרות.",
         "aroundWorld": "ברחבי העולם",
@@ -842,9 +838,6 @@
     "saveFailedTitle": "השמירה נכשלה",
     "saveFailedDescription": "לא ניתן היה לשמור את ההעדפות שלך. נסה שוב.",
     "savedInline": "נשמר",
-    "selectedLabel": "נבחר",
-    "format24h": "24 שעות",
-    "formatAmPm": "לפנה״צ/אחה״צ",
     "factRemovedTitle": "עובדה הוסרה",
     "factRemovedBody": "מירה לא מצאה נושאי חדשות עבור \"{{statement}}\", לכן הסירה את העובדה. היא לא תשמש עוד בצ'אט או בפיד שלך. אפשר להוסיף אותה שוב בניסוח אחר.",
     "factRemovedAction": "הוסף שוב",
