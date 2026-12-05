@@ -54,15 +54,16 @@ import {
   useFeedViewPrefs,
 } from './feed-view-prefs';
 import {
-  buildDiscardedStories,
   feedShowCounts,
+  newestFirst,
   foldNotReadTail,
   newNotReadTailSession,
   showsNotReadDivider,
   type NotReadTailSession,
 } from './not-read-tail';
 import { setNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
-import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
+import { isDiscardedVisible, isNotRead } from '@/lib/feed-ordering/pending-visibility';
+import { FEED_WINDOW_MS } from '@/lib/stores/fact-rows-selector';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useReadHeld } from '@/components/custom/cards/use-read-held';
@@ -138,6 +139,9 @@ const SESSION_RESUME_AFTER_MS = 5 * 60 * 1000;
 // for NEW ids inside `ingest`.
 const EMPTY_SET: Set<string> = new Set();
 const NO_ROWS: readonly FeedListItem[] = [];
+const NO_IDS: ReadonlySet<string> = new Set();
+// Every fetched article Mera has not read is listed (owner), not only those it tried and failed on.
+const SHOW_EVERY_NOT_READ = () => true;
 
 /**
  * How many withheld stories the next session's ingest would add as new cards.
@@ -246,19 +250,20 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // The reader's Feed algorithm (Settings > Feed algorithm): automatic insert,
   // or new picks held behind the pill. A change starts a new session (below).
   const algo = useFeedAlgo();
+  // One read snapshot for the Feed's list and its Discarded section, so the two agree.
+  const readSnap = useMemo(
+    () => buildReadSnapshot(useFeedOrderStore.getState().cardStates, useOpenedStoriesStore.getState().ids, suggestions),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [suggestions, orderHydrated, openedHydrated],
+  );
   const allCandidates = useMemo(
     () =>
       buildFeedList(suggestions, EMPTY_SET, Date.now(), userGeoLanguageCtx, {
         includeReasonPending: true,
         includeUnscored: true,
-        read: buildReadSnapshot(
-          useFeedOrderStore.getState().cardStates,
-          useOpenedStoriesStore.getState().ids,
-          suggestions,
-        ),
+        read: readSnap,
       }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [suggestions, userGeoLanguageCtx, orderHydrated, openedHydrated],
+    [suggestions, userGeoLanguageCtx, readSnap],
   );
   const allCandidatesRef = useRef(allCandidates);
   allCandidatesRef.current = allCandidates;
@@ -267,7 +272,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const tailSessionRef = useRef<NotReadTailSession>(newNotReadTailSession());
   const folded = useMemo(
     () => {
-      const fold = foldNotReadTail(tailSessionRef.current, allCandidates);
+      const fold = foldNotReadTail(tailSessionRef.current, allCandidates, undefined, SHOW_EVERY_NOT_READ);
       // The tail keeps a row that left the pool, so a hide has to reach it here.
       return { ...fold, tail: fold.tail.filter((it) => !isMutedPublication(it.suggestion.publication_name, userGeoLanguageCtx)) };
     },
@@ -280,10 +285,59 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // (to count it); null otherwise.
   const show = useFeedShow();
   const showMenuOpen = useFeedShowCountsStore((s) => s.menuOpen);
-  const wantDiscarded = show === 'discarded' || showMenuOpen;
-  const discarded = useMemo(
-    () => (wantDiscarded ? buildDiscardedStories(suggestions, userGeoLanguageCtx) : null),
-    [wantDiscarded, suggestions, userGeoLanguageCtx],
+  // Under All too: its stories are the collapsed Discarded section at the list's end.
+  const wantDiscarded = show === 'discarded' || show === 'all' || showMenuOpen;
+  // shortcut: discarded grouping runs on every rebuild under All, ~9 ms at 1.7k rows; build it once in buildFeedList's attachToGroups pass if it shows on a device
+  const discarded = useMemo(() => {
+    if (!wantDiscarded) return null;
+    // The client's buildDiscardedStories, plus the read snapshot the Feed's own list is built with.
+    const rows = buildFeedList(suggestions, EMPTY_SET, Date.now(), userGeoLanguageCtx, { onlyDiscarded: true, read: readSnap }).sort(
+      newestFirst,
+    );
+    return { rows, total: rows.length };
+  }, [wantDiscarded, suggestions, userGeoLanguageCtx, readSnap]);
+  // Under All, a not-read story leaves the list once every one of its articles is one Mera read
+  // and discarded, or a copy attached behind another card. Nothing else moves it: an opened, held,
+  // aged or excluded row stays where it is, as the tail always kept it. FeedScreen holds a leaving
+  // story a second, flies it down and calls `onLeaveGone`; it is then off the tail and counts in
+  // Discarded, for as long as it would still leave (a row read again as relevant comes back).
+  const [goneTail, setGoneTail] = useState<{ epoch: number; ids: ReadonlySet<string> }>({ epoch: 0, ids: NO_IDS });
+  const gone = goneTail.epoch === sessionEpoch ? goneTail.ids : NO_IDS;
+  const onLeaveGone = useCallback(
+    (id: string) =>
+      setGoneTail((g) => {
+        const cur = g.epoch === sessionEpoch ? g.ids : NO_IDS;
+        return cur.has(id) ? g : { epoch: sessionEpoch, ids: new Set(cur).add(id) };
+      }),
+    [sessionEpoch],
+  );
+  const departing = useMemo(() => {
+    if (show !== 'all') return NO_IDS;
+    const byArticle = new Map(suggestions.map((s) => [s.articleId, s]));
+    const attached = new Set(allCandidates.flatMap((c) => c.memberIds.slice(c.memberIds.length - (c.attachedCount ?? 0))));
+    const cutoff = Date.now() - FEED_WINDOW_MS;
+    const departs = (m: string) => {
+      const row = byArticle.get(m);
+      return attached.has(m) || (!!row && isDiscardedVisible(row, cutoff));
+    };
+    const out = new Set<string>();
+    for (const it of folded.tail) if (it.memberIds.every(departs)) out.add(it.id);
+    return out.size > 0 ? out : NO_IDS;
+  }, [show, suggestions, allCandidates, folded]);
+  const tail = useMemo(
+    () => (gone.size > 0 ? folded.tail.filter((it) => !(gone.has(it.id) && departing.has(it.id))) : folded.tail),
+    [folded, gone, departing],
+  );
+  const leavingIds = useMemo(() => {
+    const out = new Set([...departing].filter((id) => !gone.has(id)));
+    return out.size > 0 ? out : NO_IDS;
+  }, [departing, gone]);
+  // The Discarded section is closed at the start of every session (a Show switch is one).
+  const [discardedOpenEpoch, setDiscardedOpenEpoch] = useState<number | null>(null);
+  const discardedOpen = discardedOpenEpoch === sessionEpoch;
+  const toggleDiscarded = useCallback(
+    () => setDiscardedOpenEpoch((e) => (e === sessionEpoch ? null : sessionEpoch)),
+    [sessionEpoch],
   );
   // What the order store sees: scored stories only, minus the ones the tail
   // holds this session (a story never shows twice).
@@ -429,6 +483,14 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
 
   const { viewabilityConfigCallbackPairs, flushSkips, deepestSeenIdRef, resetDeepestSeen, registerRow, rowNode } =
     useVisibleIndex(renderedIdsRef, seenBandRef, onScreenChangedRef);
+
+  // A story that starts leaving off screen goes at once: nobody would see it hold or fly.
+  const startedLeavingRef = useRef<ReadonlySet<string>>(NO_IDS);
+  useEffect(() => {
+    const before = startedLeavingRef.current;
+    startedLeavingRef.current = leavingIds;
+    for (const id of leavingIds) if (!before.has(id) && !onScreenIdsRef.current.has(id)) onLeaveGone(id);
+  }, [leavingIds, onLeaveGone]);
 
   // The list ref forwards to the underlying FlatList, so the re-tap's
   // scroll-to-top and the refresh reset can reach it. The raw offset mirror
@@ -691,11 +753,11 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
         awaitingNote: (it) => isAwaitingNote(displayedSuggestionOf(it, liveById, rowSessionRef.current)),
         ctx: userGeoLanguageCtx,
         pin,
-        tail: folded.tail,
+        tail,
         show,
         discarded: discardedShown,
       }),
-    [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, folded, show, discardedShown],
+    [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, tail, show, discardedShown],
   );
   layoutRef.current = layout;
   layoutSeededRef.current = partitionSnapshot.seeded;
@@ -708,19 +770,37 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
 
   // The Show menu's counts: what each option RENDERS (owner: always the exact
   // number). Discarded's only while its stories are built.
+  const countDiscarded = show === 'discarded' || showMenuOpen;
   useEffect(() => {
-    const counts = feedShowCounts(scoredRows, folded.tail, folded.overflow, discarded?.rows ?? [], discarded?.total ?? 0);
+    const counts = feedShowCounts(scoredRows, tail, folded.overflow, discarded?.rows ?? [], discarded?.total ?? 0);
     const { discarded: _unbuilt, ...withoutDiscarded } = counts;
-    setFeedShowCounts(discarded ? counts : withoutDiscarded);
-  }, [scoredRows, folded, discarded]);
+    setFeedShowCounts(discarded && countDiscarded ? counts : withoutDiscarded);
+  }, [scoredRows, tail, folded, discarded, countDiscarded]);
   useEffect(() => () => setFeedShowCounts(null), []);
-  const allRowsCount = scoredRows.length + folded.tail.length;
+  const allRowsCount = scoredRows.length + tail.length;
+  // The collapsed section at the end of All: discarded stories not on the list, a leaving one
+  // only once it has gone.
+  const discardedSection = useMemo(() => {
+    if (show !== 'all' || !discarded) return { rows: NO_ROWS, count: 0 };
+    const listed = new Set(layout.rows.map((it) => it.id));
+    // Every article a tail card holds or shows, leaving ones included: never listed twice.
+    const onTail = new Set(
+      tail.flatMap((it) => [...it.memberIds, displayedSuggestionOf(it, liveById, rowSessionRef.current).articleId]),
+    );
+    const rows = discarded.rows.filter((d) => !listed.has(d.id) && !d.memberIds.some((m) => onTail.has(m)));
+    return { rows, count: rows.length };
+  }, [show, discarded, layout.rows, tail, liveById]);
   // The divider says "below are articles Mera hasn't read yet": only while
   // one tail card still shows one (live rows, so a read lifts it at once).
-  const notReadDividerOn = useMemo(
-    () => showsNotReadDivider(folded.tail, (it) => displayedSuggestionOf(it, liveById, rowSessionRef.current)),
-    [folded, liveById],
+  const liveDividerOn = useMemo(
+    () => showsNotReadDivider(tail, (it) => displayedSuggestionOf(it, liveById, rowSessionRef.current)),
+    [tail, liveById],
   );
+  // Once shown, the Unread header stays for the session (its count goes live, to 0): dropping it
+  // when the last unread card is read moved every card below it.
+  const [dividerEpoch, setDividerEpoch] = useState(-1);
+  if (liveDividerOn && dividerEpoch !== sessionEpoch) setDividerEpoch(sessionEpoch);
+  const notReadDividerOn = liveDividerOn || dividerEpoch === sessionEpoch;
   listDataRef.current = listData;
   renderedIdsRef.current = useMemo(() => listData.map((it) => it.id), [listData]);
 
@@ -1154,17 +1234,20 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // pill names the ones that would land as new cards, so the bar's story count
   // equals the picks plus the pill. The opened set is read, not subscribed
   // (see FeedRow): an open blurs the Feed, and the next candidates change re-reads it.
-  const withheldScored = useMemo(
-    () =>
-      countWithheldArrivals(
-        allCandidates.filter((c) => !isNotRead(c.suggestion)),
-        folded.withheld,
-        order,
-        itemsById,
-        useOpenedStoriesStore.getState().articleIds,
-      ),
-    [allCandidates, folded, order, itemsById],
-  );
+  // A withheld story still on screen as a tail card (Mera read it there) is not new: it stays out.
+  const withheldScored = useMemo(() => {
+    const tailMembers = new Set(tail.flatMap((it) => it.memberIds));
+    const arriving = new Set(
+      allCandidates.filter((c) => folded.withheld.has(c.id) && !c.memberIds.some((m) => tailMembers.has(m))).map((c) => c.id),
+    );
+    return countWithheldArrivals(
+      allCandidates.filter((c) => !isNotRead(c.suggestion)),
+      arriving,
+      order,
+      itemsById,
+      useOpenedStoriesStore.getState().articleIds,
+    );
+  }, [allCandidates, folded, tail, order, itemsById]);
   /** Picks the closed pin holds until the next session. */
   const held = layout.heldCount + withheldScored;
 
@@ -1220,6 +1303,11 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     noteHeldLine,
     notReadDividerOn,
     notReadLine,
+    leavingIds,
+    onLeaveGone,
+    discardedSection,
+    discardedOpen,
+    toggleDiscarded,
     held,
     scoredCount: scoredRows.length,
     allRowsCount,

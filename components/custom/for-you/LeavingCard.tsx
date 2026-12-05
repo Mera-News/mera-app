@@ -5,19 +5,22 @@ import { useWindowDimensions } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 /**
- * The wrapper every story row on the fact screen renders through, so a story
+ * The wrapper every story row on the fact screen (and every not-read row on
+ * the Feed) renders through, so a story
  * that starts leaving keeps its mounted card (no image reload, no new
  * translation). While `leaving`, the story stays in its place for a second,
  * then flies off the bottom of the screen while its slot closes, so the cards
  * below move up. With motion off (Lite or Reduce Motion) it fades and
  * collapses quickly instead. `onGone(id)` runs when the slot has closed.
  */
-const LeavingCard: React.FC<{ id: string; leaving: boolean; onGone: (id: string) => void; children: React.ReactNode }> = ({
-  id,
-  leaving,
-  onGone,
-  children,
-}) => {
+const LeavingCard: React.FC<{
+  id: string;
+  leaving: boolean;
+  onGone: (id: string) => void;
+  /** The wrapper's testID while leaving. */
+  testID?: string;
+  children: React.ReactNode;
+}> = ({ id, leaving, onGone, testID = 'fact-feed-leaving', children }) => {
   const motion = useMotionAllowed();
   const screenHeight = useWindowDimensions().height;
   const measured = useRef(0);
@@ -57,7 +60,7 @@ const LeavingCard: React.FC<{ id: string; leaving: boolean; onGone: (id: string)
 
   return (
     <Animated.View
-      testID={leaving ? 'fact-feed-leaving' : undefined}
+      testID={leaving ? testID : undefined}
       style={[slot, motion ? null : { overflow: 'hidden' }]}
       onLayout={(e) => {
         if (!started.current) measured.current = e.nativeEvent.layout.height;

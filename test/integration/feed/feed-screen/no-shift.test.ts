@@ -1,5 +1,5 @@
-// Nothing on screen moves when picks arrive (owner, MERA-APP-8T), and the Feed shows only what
-// Mera has read (owner): a row still waiting for its first read never renders. A new pick lands
+// Nothing on screen moves when picks arrive (owner, MERA-APP-8T). Every fetched article shows
+// (owner): one Mera has not read yet is listed after the picks. A new pick lands
 // at least one screen of cards past the last card on screen, or at the end of the list. Driven
 // through useFeedScreen with the real stores and the list's own viewability pairs.
 import { loadSuggestions } from '@/lib/database/services/article-suggestion-reads';
@@ -72,31 +72,32 @@ function expectNoShift(feed: Feed, before: readonly string[], shown: readonly st
   if (at >= 0) expect(at).toBeGreaterThanOrEqual(lastShown + 1 + shown.length);
 }
 
-it('a row Mera has not read never renders, and a pick arriving after it lands at the end', async () => {
+it('a row Mera has not read renders after the picks, and an arriving pick moves nothing on screen', async () => {
   await seedComplete([['p1', HIGH], ['p2', HIGH]]);
   await seedNotRead(['u1', 'u2', 'u3', 'u4']);
   await hydrateSuggestions();
   const feed = await renderFeed();
-  await waitFor(() => expect(feed.ids()).toEqual(['p1', 'p2']));
-  await act(async () => {});
-  expect(feed.ids()).toEqual(['p1', 'p2']);
+  await waitFor(() => expect(feed.ids()).toEqual(['p1', 'p2', 'u1', 'u2', 'u3', 'u4']));
+  const before = feed.ids();
 
   await onScreen(feed, ['p1', 'p2']);
   await pickArrives('hot');
 
-  expect(feed.ids()).toEqual(['p1', 'p2', 'hot']);
+  expectNoShift(feed, before, ['p1', 'p2'], 'hot');
 });
 
-it('cold start: rows waiting for their first read show nothing, and the first pick appears', async () => {
+it('cold start: rows waiting for their first read show at once, and the first pick moves none on screen', async () => {
   await seedNotRead(['u1', 'u2', 'u3', 'u4', 'u5']);
   await hydrateSuggestions();
   const feed = await renderFeed();
-  await act(async () => {});
-  expect(feed.ids()).toEqual([]);
+  await waitFor(() => expect(feed.ids()).toEqual(['u1', 'u2', 'u3', 'u4', 'u5']));
+  const before = feed.ids();
 
+  const shown = before.slice(0, 3);
+  await onScreen(feed, shown);
   await pickArrives('hot');
 
-  await waitFor(() => expect(feed.ids()).toEqual(['hot']));
+  expectNoShift(feed, before, shown, 'hot');
 });
 
 it('short cards: a pick lands a whole screen of cards below the last card on screen', async () => {
@@ -132,28 +133,25 @@ it('a pick may join the end of a short list: nothing on screen moves', async () 
   expect(feed.ids()).toEqual([...before, 'hot']);
 });
 
-describe('rows Mera tried and that stayed unscored (score_failed_at)', () => {
-  it('render after the picks; a row never tried does not', async () => {
+describe('rows Mera has not read', () => {
+  it('render after the picks, tried or not', async () => {
     await seedComplete([['p1', HIGH], ['p2', HIGH]]);
     await seedNotRead(['tried', 'waiting']);
     await markTriedUnscored(['tried']);
     await hydrateSuggestions();
     const feed = await renderFeed();
     await finishRun();
-    await waitFor(() => expect(feed.ids()).toEqual(['p1', 'p2', 'tried']));
-    await act(async () => {});
-    expect(feed.ids()).toEqual(['p1', 'p2', 'tried']);
+    await waitFor(() => expect(feed.ids()).toEqual(['p1', 'p2', 'tried', 'waiting']));
   });
 
-  it('a row stamped after mount joins the end, behind the picks', async () => {
+  it('a row fetched after mount joins the end, behind the picks', async () => {
     await seedComplete([['p1', HIGH]]);
-    await seedNotRead(['later']);
     await hydrateSuggestions();
     const feed = await renderFeed();
     await finishRun();
     await waitFor(() => expect(feed.ids()).toEqual(['p1']));
 
-    await markTriedUnscored(['later']);
+    await seedNotRead(['later']);
     await act(async () => {
       await hydrateSuggestions();
     });

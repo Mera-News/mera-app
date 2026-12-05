@@ -1,0 +1,259 @@
+// FeedScreen's side of the Unread section (the list itself is useFeedScreen's, see
+// unread-section.test.ts, so the hook is faked here with the shape it returns): the header over the
+// first not-read card names how many articles Mera has not read, a leaving card holds a second and
+// then goes, the Discarded section is collapsed at the end, and the held state keeps its upgrade.
+import React from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+
+import FeedScreen from '@/components/custom/feed/FeedScreen';
+import { newFeedRowSession } from '@/components/custom/feed/feed-row-display';
+import { setNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
+import type { FeedListItem } from '@/lib/stores/feed-list-selector';
+import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
+import { initI18nEn } from '@/test/helpers';
+
+let mockMotion = true;
+jest.mock('@/lib/motion-gate', () => ({ ...jest.requireActual('@/lib/motion-gate'), useMotionAllowed: () => mockMotion }));
+let mockUpgradeFrom: 'starter' | 'individual' | null = null;
+jest.mock('@/components/custom/for-you/ReadHoldUpgradeButton', () => {
+  const R = jest.requireActual('react');
+  const { View } = jest.requireActual('react-native');
+  return {
+    __esModule: true,
+    default: (p: { testID?: string }) => R.createElement(View, { testID: p.testID }),
+    useUpgradeFrom: () => mockUpgradeFrom,
+  };
+});
+jest.mock('@/components/custom/for-you/DashboardStatsCard', () => ({ useStatsCardItem: () => null }));
+jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+jest.mock('expo-router', () => {
+  const Link = ({ children }: { children: React.ReactElement }) => children;
+  Link.AppleZoom = ({ children }: { children: React.ReactElement }) => children;
+  const nav = jest.requireActual('expo-router/react-navigation');
+  return {
+    __esModule: true,
+    Link,
+    router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => false },
+    useRouter: () => ({ push: jest.fn() }),
+    usePathname: () => '/',
+    useLocalSearchParams: () => ({}),
+    useSegments: () => [],
+    useFocusEffect: () => {},
+    useIsFocused: () => true,
+    useNavigation: nav.useNavigation,
+    useRoute: nav.useRoute,
+  };
+});
+
+const TITLES: Record<string, string> = {
+  pick: 'Parliament approves coastal flood barrier funding',
+  u1: 'Ferry strike disrupts the island crossings',
+  u2: 'Glacier retreat measured at record pace',
+  d1: 'Chess federation reverses its ruling on rapid titles',
+};
+const row = (id: string, extra: Partial<ForYouSuggestion> = {}) =>
+  ({
+    _id: id,
+    articleId: id,
+    status: 'complete',
+    relevance: 0.9,
+    reason: 'You cross on this ferry.',
+    title_en: TITLES[id],
+    title_original: null,
+    language_code: 'en',
+    country_code: 'NL',
+    publication_name: `Paper ${id}`,
+    image_url: null,
+    clusters: [],
+    userTopicIds: [],
+    matchedTopics: [],
+    firstPubDate: new Date().toISOString(),
+    createdAt: new Date().toISOString(),
+    ...extra,
+  }) as unknown as ForYouSuggestion;
+const item = (s: ForYouSuggestion): FeedListItem =>
+  ({ id: s._id, suggestion: s, memberCount: 1, attachedCount: 0, memberIds: [s._id], breaking: false, score: 1 }) as FeedListItem;
+
+const pick = item(row('pick'));
+const u1 = item(row('u1', { status: 'unscored', relevance: 0, reason: '' }));
+const u2 = item(row('u2', { status: 'unscored', relevance: 0, reason: '' }));
+const d1 = item(row('d1', { relevance: 0.1, reason: '' }));
+
+let mockFeed: Record<string, unknown>;
+jest.mock('@/components/custom/feed/useFeedScreen', () => ({ useFeedScreen: () => mockFeed }));
+const onLeaveGone = jest.fn();
+const toggleDiscarded = jest.fn();
+function feed(over: Record<string, unknown> = {}) {
+  const listData = [pick, u1, u2];
+  mockFeed = {
+    listRef: { current: null },
+    listData,
+    picksCount: 1,
+    show: 'all',
+    noteHeldLine: undefined,
+    notReadLine: undefined,
+    notReadDividerOn: true,
+    leavingIds: new Set<string>(),
+    onLeaveGone,
+    discardedSection: { rows: [], count: 0 },
+    discardedOpen: false,
+    toggleDiscarded,
+    scoredCount: 1,
+    allRowsCount: 3,
+    held: 0,
+    liveById: new Map([pick, u1, u2, d1].map((it) => [it.id, it.suggestion])),
+    rowSessionRef: { current: newFeedRowSession() },
+    arrivingIdsRef: { current: new Set() },
+    arrivalMotion: false,
+    newSince: null,
+    registerRow: () => () => {},
+    viewabilityConfigCallbackPairs: undefined,
+    onScrollToIndexFailed: () => {},
+    onScroll: undefined,
+    pastHeader: false,
+    onListHeaderLayout: () => {},
+    flushSkips: () => {},
+    refreshing: false,
+    onRefresh: () => {},
+    openSuggestion: () => {},
+    markOpenedByLink: () => {},
+    onVerdict: () => {},
+    onAskMera: () => {},
+    onSaveToggled: () => {},
+    feedbackHandlers: {},
+    warmup: 'ready',
+    isLoading: false,
+    errorMessage: null,
+    noFacts: false,
+    isFeedProcessing: false,
+    lastProcessingRunFinishedAt: 1,
+    emptyHere: false,
+    hasRows: true,
+    issue: null,
+    minimapOn: false,
+    minimapRows: [],
+    minimapFirst: 0,
+    minimapLast: 0,
+    jumpToRow: () => {},
+    headerHeight: 0,
+    windowHeight: 800,
+    ...over,
+  };
+}
+const header = { scrollHandler: () => {}, headerHeight: 0, hidden: { value: 0 }, reveal: jest.fn() } as never;
+const show = () => render(<FeedScreen active header={header} />);
+const advance = (ms: number) => act(async () => void jest.advanceTimersByTime(ms));
+const HIDDEN = { includeHiddenElements: true };
+
+beforeAll(initI18nEn);
+beforeEach(() => {
+  mockMotion = true;
+  mockUpgradeFrom = null;
+  onLeaveGone.mockClear();
+  toggleDiscarded.mockClear();
+  setNotReadWaiting(2);
+  jest.useFakeTimers();
+});
+afterEach(() => {
+  setNotReadWaiting(null);
+  jest.useRealTimers();
+});
+
+it('the Unread header over the first not-read card names how many articles Mera has not read', async () => {
+  feed();
+  await show();
+  expect(screen.getByTestId('feed-not-read-divider')).toHaveTextContent(/2 articles Mera hasn't read/);
+  expect(screen.queryByTestId('feed-tail-upgrade')).toBeNull();
+});
+
+it('while reading is held, the header keeps the count and the upgrade button', async () => {
+  mockUpgradeFrom = 'starter';
+  setNotReadWaiting(3);
+  feed();
+  await show();
+  expect(screen.getByTestId('feed-not-read-divider')).toHaveTextContent(/3 articles Mera hasn't read/);
+  expect(screen.getByTestId('feed-tail-upgrade')).toBeTruthy();
+});
+
+it('with no picks there is no Unread header', async () => {
+  feed({ listData: [u1, u2], picksCount: 0, scoredCount: 0 });
+  await show();
+  expect(screen.queryByTestId('feed-not-read-divider')).toBeNull();
+});
+
+it('a leaving card stays a second, hidden from screen readers, then flies off and is gone', async () => {
+  feed({ leavingIds: new Set(['u1']) });
+  await show();
+  const wrapper = screen.getByTestId('feed-leaving', HIDDEN);
+  expect(wrapper.props.accessibilityElementsHidden).toBe(true);
+  expect(screen.getByTestId('card-u1', HIDDEN)).toBeTruthy();
+  await advance(1400);
+  expect(onLeaveGone).not.toHaveBeenCalled();
+  await advance(100);
+  expect(onLeaveGone).toHaveBeenCalledWith('u1');
+  // The header stays where it was: it is never part of the leaving card.
+  expect(screen.getByTestId('feed-not-read-divider')).toBeTruthy();
+});
+
+it('with motion off, a leaving card fades out quicker', async () => {
+  mockMotion = false;
+  feed({ leavingIds: new Set(['u1']) });
+  await show();
+  await advance(1150);
+  expect(onLeaveGone).toHaveBeenCalledWith('u1');
+});
+
+it('the Discarded section is collapsed at the end, a tap asks the session to open it, and open it lists faded cards', async () => {
+  // Two stories, so the opened section is inside the list's first render window (4 rows).
+  feed({ listData: [pick, u1], discardedSection: { rows: [d1], count: 1 } });
+  const view = await show();
+  const toggle = screen.getByTestId('feed-discarded-toggle');
+  expect(toggle).toHaveTextContent(/Discarded by Mera · 1/);
+  expect(toggle.props.accessibilityState).toMatchObject({ expanded: false });
+  expect(screen.queryByTestId('card-d1')).toBeNull();
+  await fireEvent.press(toggle);
+  expect(toggleDiscarded).toHaveBeenCalledTimes(1);
+  feed({ listData: [pick, u1], discardedSection: { rows: [d1], count: 1 }, discardedOpen: true });
+  await view.rerender(<FeedScreen active header={header} />);
+  expect(screen.getByTestId('feed-discarded-toggle').props.accessibilityState).toMatchObject({ expanded: true });
+  expect(screen.getByTestId('card-d1')).toBeTruthy();
+  expect(screen.getByTestId('feed-discarded-row').props.style).toMatchObject({ opacity: 0.6 });
+});
+
+it('an empty list keeps its empty state: no Discarded section is added to it', async () => {
+  feed({ listData: [], picksCount: 0, scoredCount: 0, allRowsCount: 0, hasRows: false, isLoading: true, discardedSection: { rows: [d1], count: 1 } });
+  await show();
+  expect(screen.getByTestId('feed-loading')).toBeTruthy();
+  expect(screen.queryByTestId('feed-discarded-toggle')).toBeNull();
+});
+
+it('the Unread header shows a live 0 once every unread article is read', async () => {
+  setNotReadWaiting(0);
+  feed();
+  await show();
+  expect(screen.getByTestId('feed-not-read-divider')).toHaveTextContent(/0 articles Mera hasn't read/);
+});
+
+it('an earlier cell paints over the cells below it, so a leaving card flies over them', async () => {
+  feed();
+  await show();
+  // The list passes its props through to its scroll view, where the cell style function is visible.
+  const cellStyle = screen.getByTestId('feed-list').props.CellRendererComponentStyle as (a: { item: unknown; index: number }) => { zIndex: number };
+  const z = (index: number) => cellStyle({ item: pick, index }).zIndex;
+  expect(z(0)).toBeGreaterThan(z(1));
+  expect(z(1)).toBeGreaterThan(z(2));
+  expect(z(2)).toBeGreaterThan(0);
+});
+
+it('no Discarded section when nothing is discarded', async () => {
+  feed();
+  await show();
+  expect(screen.queryByTestId('feed-discarded-toggle')).toBeNull();
+});
+
+it("the end card's add-facts line shrinks to the card and wraps instead of running past it", async () => {
+  feed();
+  await show();
+  const line = screen.getByText(/Tap the Mera button and tell it about your life/);
+  expect(line).toHaveStyle({ flexShrink: 1 });
+});

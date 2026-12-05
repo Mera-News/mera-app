@@ -91,6 +91,10 @@ import { PendingFollowOffer } from '@/components/custom/notifications/HygieneSug
 import { setFeedShow } from '@/components/custom/feed/feed-view-prefs';
 import { showsProcessingScene, useNotReadWaiting } from '@/components/custom/for-you/feed-status-card';
 import ReadHoldUpgradeButton, { useUpgradeFrom } from '@/components/custom/for-you/ReadHoldUpgradeButton';
+import LeavingCard from '@/components/custom/for-you/LeavingCard';
+import { useLeaveFallback } from '@/components/custom/for-you/fact-list-rows';
+import { useMotionAllowed } from '@/lib/motion-gate';
+import { MaterialIcons } from '@expo/vector-icons';
 import { formatCount } from '@/lib/algorithms/format-count';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
@@ -117,7 +121,7 @@ import { useOpenedStoriesStore } from '@/lib/stores/opened-stories-store';
 import { MOTION } from '@/lib/motion';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
-import React, { useCallback, useMemo } from 'react';
+import React, { useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, RefreshControl, View } from 'react-native';
 import { useIsFocused } from 'expo-router';
@@ -130,6 +134,12 @@ import { appearIn, appearOut } from '@/components/ui/appear/presets';
 /** Gap between the collapsing header's bottom edge and the first card.
  *  Matches the Interests page's (`DashboardSectionsFeed`, +12). */
 const CONTENT_TOP_GAP = PAGE_CONTENT_GAP;
+
+/** The Discarded section's toggle row, after every story. Not a story: told apart by identity,
+ *  cast so the list keeps its one row type (the minimap and scrollToIndex only index the stories
+ *  before it). */
+const DISCARDED_HEADER = { id: 'feed-discarded-header' } as FeedEntry;
+const cellZIndex = ({ index }: { index: number }) => ({ zIndex: Math.max(1, 100_000 - index) });
 
 // ── Arrival transition ──────────────────────────────────────────────────────
 //
@@ -286,6 +296,11 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     noteHeldLine,
     notReadLine,
     notReadDividerOn,
+    leavingIds,
+    onLeaveGone,
+    discardedSection,
+    discardedOpen,
+    toggleDiscarded,
     scoredCount,
     allRowsCount,
     held,
@@ -333,8 +348,11 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
   const upgradeFrom = useUpgradeFrom();
   const notReadCount = useNotReadWaiting();
   const appLanguage = useAppLanguage();
-  const tailUpgrade = upgradeFrom !== null && notReadCount != null && notReadCount > 0;
-  const notReadDivider = tailUpgrade
+  const hasNotRead = notReadCount != null && notReadCount > 0;
+  const tailUpgrade = upgradeFrom !== null && hasNotRead;
+  // The Unread section's header names how many articles it holds, live (0 once all are read: it
+  // stays for the session).
+  const notReadDivider = notReadCount != null
     ? t('feed.notRead.upgradeTitle', { count: notReadCount, formatted: formatCount(notReadCount, appLanguage) })
     : t('feed.notRead.divider');
   // The ratio comes from the server's plan sizes; unknown sizes show no line.
@@ -346,14 +364,66 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
     : null;
   const notReadDividerBody = tailUpgrade && upgradeRatio != null
     ? t(upgradeFrom === 'individual' ? 'feed.notRead.upgradeBodyIndividual' : 'feed.notRead.upgradeBodyStarter', { count: upgradeRatio })
-    : undefined;
+    : notReadCount != null && !tailUpgrade
+      ? t('feed.notRead.divider')
+      : undefined;
   const notReadDividerAction = useMemo(
     () => (tailUpgrade ? <ReadHoldUpgradeButton testID="feed-tail-upgrade" align="center" /> : undefined),
     [tailUpgrade],
   );
+  // A not-read story Mera discards flies down and its slot closes (LeavingCard); this drops it
+  // even when its row never mounted. Then it is listed in the collapsed Discarded section.
+  const motion = useMotionAllowed();
+  const leavingList = useMemo(() => [...leavingIds], [leavingIds]);
+  useLeaveFallback(leavingList, motion, onLeaveGone);
+  // Never on an empty list: the list's empty state (skeleton, processing card, shortcuts, a filter's
+  // empty block) would give way to a lone section.
+  const rows = useMemo(
+    () =>
+      discardedSection.count === 0 || listData.length === 0
+        ? listData
+        : [...listData, DISCARDED_HEADER, ...(discardedOpen ? discardedSection.rows : [])],
+    [listData, discardedSection, discardedOpen],
+  );
+  // What only some cells need, read through a ref so `renderItem` (and so every mounted card's
+  // props) stays the same when a story starts leaving or the section opens; `extraData` re-runs
+  // the cells, and only a cell whose own value changed renders anything new.
+  const cellState = useMemo(
+    () => ({ leavingIds, discardedOpen, discardedCount: discardedSection.count, stories: listData.length }),
+    [leavingIds, discardedOpen, discardedSection.count, listData.length],
+  );
+  const cellStateRef = useRef(cellState);
+  cellStateRef.current = cellState;
   const renderItem = useCallback(
     ({ item, index }: { item: FeedEntry; index: number }) => {
+      const cells = cellStateRef.current;
+      if (item === DISCARDED_HEADER) {
+        const open = cells.discardedOpen;
+        const label = `${t('feed.show.discarded')} · ${cells.discardedCount}`;
+        return (
+          <Pressable
+            testID="feed-discarded-toggle"
+            onPress={toggleDiscarded}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            accessibilityState={{ expanded: open }}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginTop: 8 }}
+          >
+            <Text size="sm" className="text-ink-2">{label}</Text>
+            <MaterialIcons
+              name={open ? 'expand-less' : 'expand-more'}
+              size={22}
+              color={colors.ink2}
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            />
+          </Pressable>
+        );
+      }
       const display = resolveFeedRowDisplay(item, liveById, rowSessionRef.current);
+      const discardedRow = index > cells.stories;
+      const tailRow = show === 'all' && index >= picksCount && !discardedRow;
       const atDivider = show === 'all' && notReadDividerOn && index === picksCount && picksCount > 0;
       const divider = atDivider ? (
         <AllCaughtUpCard
@@ -363,10 +433,11 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
           testID="feed-not-read-divider"
         />
       ) : undefined;
-      return (
+      const row = (
       <FeedRow
         item={item}
-        divider={divider}
+        // A tail row's divider sits outside its leaving wrapper, so it never leaves with it.
+        divider={tailRow ? undefined : divider}
         // Picks lead the rows; the not-read tail after them keeps the large
         // card and its not-read line.
         compact={display.compact && index < picksCount}
@@ -381,12 +452,23 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
         onAskMera={onAskMera}
         onSaveToggled={onSaveToggled}
         feedbackHandlers={feedbackHandlers}
-        arrives={arrivalMotion && arrivingIdsRef.current.has(item.id)}
+        arrives={!discardedRow && arrivalMotion && arrivingIdsRef.current.has(item.id)}
         registerRow={registerRow}
       />
       );
+      // Faded on purpose, as on the fact screen: the contrast floor does not apply to discarded cards.
+      if (discardedRow) return <View testID="feed-discarded-row" style={{ opacity: 0.6 }}>{row}</View>;
+      if (!tailRow) return row;
+      return (
+        <>
+          {divider ?? null}
+          <LeavingCard id={item.id} leaving={cells.leavingIds.has(item.id)} onGone={onLeaveGone} testID="feed-leaving">
+            {row}
+          </LeavingCard>
+        </>
+      );
     },
-    [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine],
+    [openSuggestion, markOpenedByLink, onVerdict, onAskMera, onSaveToggled, feedbackHandlers, arrivalMotion, registerRow, liveById, rowSessionRef, arrivingIdsRef, show, picksCount, notReadDivider, notReadDividerBody, notReadDividerAction, notReadDividerOn, noteHeldLine, notReadLine, onLeaveGone, toggleDiscarded, t, colors.ink2],
   );
 
   const keyExtractor = useCallback((item: FeedEntry) => item.id, []);
@@ -410,7 +492,8 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
           style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44 }}
         >
           <MeraLogo size={28} animated={false} />
-          <Text size="sm" className="text-ink-2 text-center">
+          {/* Shrinks to the card beside the mark, so it wraps instead of running past the edge. */}
+          <Text size="sm" className="text-ink-2 text-center" style={{ flexShrink: 1 }}>
             {t('feed.noFactsBody')}
           </Text>
         </Pressable>
@@ -532,8 +615,12 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
       <Animated.FlatList
         ref={listRef}
         testID="feed-list"
-        data={listData}
+        data={rows}
+        extraData={cellState}
         keyExtractor={keyExtractor}
+        // Each cell paints over the ones below it, so a leaving card flies over the cards it
+        // passes instead of under them (later siblings paint on top by default).
+        CellRendererComponentStyle={cellZIndex}
         renderItem={renderItem}
         viewabilityConfigCallbackPairs={viewabilityConfigCallbackPairs}
         onScrollToIndexFailed={onScrollToIndexFailed}

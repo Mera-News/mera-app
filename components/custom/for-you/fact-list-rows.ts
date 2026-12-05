@@ -78,6 +78,35 @@ export function withLeaving(groups: FactRowGroup[], leaving: Leaving[]): FactLis
 }
 
 /**
+ * One fallback timer per leaving id, started when it starts leaving: the list
+ * drops it after `leaveFallbackMs` even if its LeavingCard never mounted.
+ * Shared by the fact screen and the Feed.
+ */
+export function useLeaveFallback(leaving: readonly string[], motion: boolean, onGone: (id: string) => void): void {
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  const leavingKey = leaving.join();
+  useEffect(() => {
+    const live = new Set(leavingKey ? leavingKey.split(',') : []);
+    for (const [id, timer] of timers.current) {
+      if (!live.has(id)) {
+        clearTimeout(timer);
+        timers.current.delete(id);
+      }
+    }
+    for (const id of live) {
+      if (!timers.current.has(id)) timers.current.set(id, setTimeout(() => onGone(id), leaveFallbackMs(motion)));
+    }
+  }, [leavingKey, motion, onGone]);
+  useEffect(() => {
+    const map = timers.current;
+    return () => {
+      map.forEach(clearTimeout);
+      map.clear();
+    };
+  }, []);
+}
+
+/**
  * The list items for one fact screen. A story that leaves every shown card
  * stays as a leaving item until `onGone(id)` or the fallback timer; a
  * discarded story it covers is not in the Discarded section meanwhile.
@@ -104,28 +133,7 @@ export function useFactListItems(
   }
   const onGone = useCallback((id: string) => setTrack((t) => ({ ...t, leaving: t.leaving.filter((l) => l.id !== id) })), []);
 
-  // One fallback timer per leaving story, started when it starts leaving.
-  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
-  const leavingKey = cur.leaving.map((l) => l.id).join();
-  useEffect(() => {
-    const live = new Set(leavingKey ? leavingKey.split(',') : []);
-    for (const [id, timer] of timers.current) {
-      if (!live.has(id)) {
-        clearTimeout(timer);
-        timers.current.delete(id);
-      }
-    }
-    for (const id of live) {
-      if (!timers.current.has(id)) timers.current.set(id, setTimeout(() => onGone(id), leaveFallbackMs(motion)));
-    }
-  }, [leavingKey, motion, onGone]);
-  useEffect(() => {
-    const map = timers.current;
-    return () => {
-      map.forEach(clearTimeout);
-      map.clear();
-    };
-  }, []);
+  useLeaveFallback(cur.leaving.map((l) => l.id), motion, onGone);
 
   const main = withLeaving(groups, cur.leaving);
   const leavingIds = new Set(cur.leaving.flatMap((l) => l.ids));

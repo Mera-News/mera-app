@@ -292,8 +292,8 @@ describe('automatic insert off: new picks wait behind the pill', () => {
   });
 });
 
-describe('the pill names scored tail rows', () => {
-  it('a tried row scored later is announced by the pill', async () => {
+describe('the pill and tail rows Mera reads in place', () => {
+  it('a tried row scored later stays in place and is not announced: it is already on screen', async () => {
     const feed = await mountWith([['h', HIGH], ['m', MEDIUM]], () => seedTried(['t1']));
     await waitFor(() => expect(feed.ids()).toEqual(['h', 'm', 't1']));
 
@@ -306,7 +306,7 @@ describe('the pill names scored tail rows', () => {
 
     // It keeps its tail slot this session and lands as a pick on the next.
     expect(feed.ids()).toEqual(['h', 'm', 't1']);
-    expect(held(feed)).toBe(1);
+    expect(held(feed)).toBe(0);
   });
 
   /** Seven Medium picks and a tried t1 in the tail, the reader at the top; then Mera scores t1 High. */
@@ -330,11 +330,11 @@ describe('the pill names scored tail rows', () => {
   it.each([
     ['a pill tap', (feed: Feed) => feed.result.current.onRefresh()],
     ['a Show switch', () => setFeedShow('picks')],
-  ])('%s lands the scored tail row the pill announced', async (_label, change) => {
+  ])('%s lands the tail row Mera read in place as a pick', async (_label, change) => {
     await signInFixtureAccount();
     const feed = await mountWithScoredTail();
     await scoreTried('t1', HIGH);
-    expect(held(feed)).toBe(1);
+    expect(held(feed)).toBe(0);
 
     await act(async () => change(feed));
     await waitFor(() => expect(feed.ids()).toContain('t1'));
