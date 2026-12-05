@@ -22,6 +22,9 @@ jest.mock('@/components/ui/gluestack-ui-provider', () => ({ GluestackUIProvider:
 jest.mock('@/lib/translation/language-models', () => require('./browser/fake-language-models').fakeLanguageModelsModule());
 jest.mock('@/modules/mera-device-attest', () => ({ ...jest.requireActual('@/modules/mera-device-attest'), isSupported: () => Promise.resolve(false) }));
 
+// French is the phone's language, so it is listed first (the list only renders its first rows).
+jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'fr', regionCode: 'FR', languageTag: 'fr-FR' }] }));
+
 beforeAll(initI18nEn);
 beforeEach(() => {
     (Platform as { OS: string }).OS = 'ios';

@@ -2,6 +2,14 @@
 import { localizedCountryName, searchSourceCountries } from '@/components/custom/publication-preferences/country-search';
 
 describe('searchSourceCountries', () => {
+    it('names countries in a language the library has, and in English where it has none', () => {
+        expect(localizedCountryName('DEU', 'af')).toBe('Duitsland');
+        expect(localizedCountryName('DEU', 'no')).toBe('Tyskland');
+        expect(localizedCountryName('DEU', 'eo')).toBe('Germany');
+        expect(localizedCountryName('DEU', 'tl')).toBe('Germany');
+        expect(searchSourceCountries('germany', 'te').map((c) => c.alpha3)).toContain('DEU');
+    });
+
     it('finds Germany by its German name when the app is German', () => {
         const hit = searchSourceCountries('Deutschland', 'de')[0];
         expect(hit).toMatchObject({ alpha2: 'DE', alpha3: 'DEU', name: 'Deutschland' });

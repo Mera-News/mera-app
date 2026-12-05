@@ -10,15 +10,15 @@ import { AccessibilityInfo, FlatList, Pressable, StyleSheet, Text, View, type St
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { Appear } from '@/components/ui/appear';
-import i18n from '@/lib/i18n';
+import i18n, { ensureLocale } from '@/lib/i18n';
+import { RTL_LANGUAGES } from '@/lib/supported-languages';
 import { useColors } from '@/lib/theme/tokens';
 
-const RTL_CODES = new Set(['ar', 'he']);
 /** How far the list's own ends fade into the page. */
 const FADE = 32;
 
 interface LanguageNameListProps {
-    readonly languages: readonly { code: string; native: string }[];
+    readonly languages: readonly { code: string; endonym: string; accessibilityLanguage: string }[];
     readonly picked: string | null;
     /** No picks while true (a switch or a check is running). */
     readonly locked: boolean;
@@ -47,7 +47,8 @@ export default function LanguageNameList({ languages, picked, locked, onPick, te
                             onPress={() => onPick(item.code)}
                             accessibilityRole="radio"
                             accessibilityState={{ checked: chosen }}
-                            accessibilityLabel={item.native}
+                            accessibilityLabel={item.endonym}
+                            accessibilityLanguage={item.accessibilityLanguage}
                             testID={`${testIDPrefix}-${item.code}`}
                             style={styles.row}
                         >
@@ -55,7 +56,7 @@ export default function LanguageNameList({ languages, picked, locked, onPick, te
                                 testID={`${testIDPrefix}-name-${item.code}`}
                                 style={[styles.name, { color: picked === null || chosen ? colors.ink : colors.ink3 }]}
                             >
-                                {item.native}
+                                {item.endonym}
                             </Text>
                         </Pressable>
                     );
@@ -70,6 +71,7 @@ export default function LanguageNameList({ languages, picked, locked, onPick, te
 export function LanguageBanner({ code, top, testID }: { readonly code: string | null; readonly top: number; readonly testID: string }) {
     const colors = useColors();
     if (!code) return null;
+    ensureLocale(code);
     const lt = i18n.getFixedT(code);
     return (
         <Appear
@@ -78,7 +80,7 @@ export function LanguageBanner({ code, top, testID }: { readonly code: string | 
             style={[styles.banner, { top, backgroundColor: colors.surface, borderColor: colors.line }]}
             testID={testID}
         >
-            <Text style={[styles.bannerText, { color: colors.ink, writingDirection: RTL_CODES.has(code) ? 'rtl' : 'ltr' }]}>
+            <Text style={[styles.bannerText, { color: colors.ink, writingDirection: RTL_LANGUAGES.has(code) ? 'rtl' : 'ltr' }]}>
                 {lt('auth.firstLaunch.iosBanner')}
             </Text>
         </Appear>

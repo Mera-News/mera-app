@@ -9,13 +9,12 @@ import { AppScheduler } from "@/lib/scheduler/AppScheduler";
 import { effectiveSessionUserId, readPendingAuthUserId } from "@/lib/security/identity-gate";
 import { requestRestart } from "@/lib/app-restart";
 import { useAppLanguageStore } from "@/lib/stores/app-language-store";
+import { RTL_LANGUAGES } from "@/lib/supported-languages";
 import { useColors } from "@/lib/theme/tokens";
 import { Redirect, router } from "expo-router";
 import { I18nManager } from "react-native";
 import { useCallback, useEffect, useState } from "react";
 
-/** The languages lib/i18n lays out right to left. */
-const RTL_LANGUAGES = new Set(["ar", "he"]);
 /** Long enough for the Feed route to commit, so the restart is not blocked. */
 const RTL_RESTART_AFTER_MS = 1000;
 

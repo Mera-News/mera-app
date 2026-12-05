@@ -231,6 +231,14 @@ describe('withAppLanguage', () => {
     expect(withAppLanguage('https://mera.news/terms')).toBe('https://mera.news/de/terms');
   });
 
+  it('sends an app language the site lacks to the English site', () => {
+    for (const code of ['bn', 'af', 'fa', 'tl', 'no']) {
+      setLang(code);
+      expect(webLocaleFor(code)).toBe('en');
+      expect(withAppLanguage('https://mera.news/privacy')).toBe('https://mera.news/en/privacy');
+    }
+  });
+
   it('keeps a #fragment after the path', () => {
     setLang('zh-TW');
     expect(withAppLanguage('https://mera.news/faq#no-email')).toBe('https://mera.news/zh-Hant/faq#no-email');

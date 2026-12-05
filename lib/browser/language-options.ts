@@ -5,7 +5,8 @@
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
 import { nativeCode } from '@/lib/browser/translator';
 import { langPackStatus } from '@/lib/lang-packs';
-import { getNativeLanguageName, SUPPORTED_LANGUAGES } from '@/lib/translation-service';
+import { getNativeLanguageName } from '@/lib/translation-service';
+import { SUPPORTED_LANGUAGES } from '@/lib/supported-languages';
 import { allModelCodes, mlkitAvailable, mlkitCodeOf, refreshModels, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 
 export interface LanguageOption {
@@ -47,7 +48,7 @@ export async function pageLanguageOptions(source: string, appLanguage: string): 
   const rows = await Promise.all(
     SUPPORTED_LANGUAGES.filter((l) => primarySubtag(canon(l.code)) !== own).map(async (l) => ({
       code: l.code as string,
-      native: l.native as string,
+      native: l.endonym as string,
       status: await langPackStatus(nativeCode(source), nativeCode(l.code)),
     })),
   );

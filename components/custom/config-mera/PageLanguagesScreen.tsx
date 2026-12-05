@@ -7,7 +7,8 @@ import { Text } from '@/components/ui/text';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useColors } from '@/lib/theme/tokens';
-import { SUPPORTED_LANGUAGES, getNativeLanguageName } from '@/lib/translation-service';
+import { getNativeLanguageName } from '@/lib/translation-service';
+import { findSupportedLanguage } from '@/lib/supported-languages';
 import {
   allModelCodes,
   deleteModel,
@@ -27,8 +28,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /** The language's name in its own script: the app's own endonym, else the platform's. */
 function endonym(code: string): string {
-  const own = SUPPORTED_LANGUAGES.find((l) => l.code === code || l.code.split('-')[0] === code);
-  if (own) return own.native;
+  const own = findSupportedLanguage(code);
+  if (own) return own.endonym;
   try {
     return new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? getNativeLanguageName(code) ?? code;
   } catch {

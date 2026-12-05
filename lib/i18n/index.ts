@@ -2,67 +2,100 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { I18nManager } from 'react-native';
 
-import ar from '@/lib/locales/ar.json';
-import de from '@/lib/locales/de.json';
 import en from '@/lib/locales/en.json';
-import es from '@/lib/locales/es.json';
-import fr from '@/lib/locales/fr.json';
-import hi from '@/lib/locales/hi.json';
-import id from '@/lib/locales/id.json';
-import it from '@/lib/locales/it.json';
-import ja from '@/lib/locales/ja.json';
-import ko from '@/lib/locales/ko.json';
-import nl from '@/lib/locales/nl.json';
-import pl from '@/lib/locales/pl.json';
-import ptBR from '@/lib/locales/pt-BR.json';
-import ru from '@/lib/locales/ru.json';
-import th from '@/lib/locales/th.json';
-import tr from '@/lib/locales/tr.json';
-import uk from '@/lib/locales/uk.json';
-import vi from '@/lib/locales/vi.json';
-import zhCN from '@/lib/locales/zh-CN.json';
-import zhTW from '@/lib/locales/zh-TW.json';
+import { RTL_LANGUAGES } from '@/lib/supported-languages';
 
-export { SUPPORTED_LANGUAGES as APP_LANGUAGES } from '@/lib/translation-service';
-export type { SupportedLanguage as AppLanguage } from '@/lib/translation-service';
+export { SUPPORTED_LANGUAGES as APP_LANGUAGES } from '@/lib/supported-languages';
+export type { SupportedLanguage as AppLanguage } from '@/lib/supported-languages';
 
-// RTL languages in iOS's translation list
-const RTL_LANGUAGES = new Set(['ar', 'he']);
+// Every dictionary but English loads on first use: 60 bundles parsed at launch cost start-up time
+// for languages one reader in sixty uses. Keyed by app-language code; the file name differs for
+// pt, zh-Hans and zh-Hant. Metro needs each require to be a literal path.
+const LOCALE_LOADERS: Record<string, () => object> = {
+    af: () => require('../locales/af.json'),
+    ar: () => require('../locales/ar.json'),
+    be: () => require('../locales/be.json'),
+    bg: () => require('../locales/bg.json'),
+    bn: () => require('../locales/bn.json'),
+    ca: () => require('../locales/ca.json'),
+    cs: () => require('../locales/cs.json'),
+    cy: () => require('../locales/cy.json'),
+    da: () => require('../locales/da.json'),
+    de: () => require('../locales/de.json'),
+    el: () => require('../locales/el.json'),
+    eo: () => require('../locales/eo.json'),
+    es: () => require('../locales/es.json'),
+    et: () => require('../locales/et.json'),
+    fa: () => require('../locales/fa.json'),
+    fi: () => require('../locales/fi.json'),
+    fr: () => require('../locales/fr.json'),
+    ga: () => require('../locales/ga.json'),
+    gl: () => require('../locales/gl.json'),
+    gu: () => require('../locales/gu.json'),
+    he: () => require('../locales/he.json'),
+    hi: () => require('../locales/hi.json'),
+    hr: () => require('../locales/hr.json'),
+    ht: () => require('../locales/ht.json'),
+    hu: () => require('../locales/hu.json'),
+    id: () => require('../locales/id.json'),
+    is: () => require('../locales/is.json'),
+    it: () => require('../locales/it.json'),
+    ja: () => require('../locales/ja.json'),
+    ka: () => require('../locales/ka.json'),
+    kn: () => require('../locales/kn.json'),
+    ko: () => require('../locales/ko.json'),
+    lt: () => require('../locales/lt.json'),
+    lv: () => require('../locales/lv.json'),
+    mk: () => require('../locales/mk.json'),
+    mr: () => require('../locales/mr.json'),
+    ms: () => require('../locales/ms.json'),
+    mt: () => require('../locales/mt.json'),
+    nl: () => require('../locales/nl.json'),
+    no: () => require('../locales/no.json'),
+    pl: () => require('../locales/pl.json'),
+    pt: () => require('../locales/pt-BR.json'),
+    ro: () => require('../locales/ro.json'),
+    ru: () => require('../locales/ru.json'),
+    sk: () => require('../locales/sk.json'),
+    sl: () => require('../locales/sl.json'),
+    sq: () => require('../locales/sq.json'),
+    sv: () => require('../locales/sv.json'),
+    sw: () => require('../locales/sw.json'),
+    ta: () => require('../locales/ta.json'),
+    te: () => require('../locales/te.json'),
+    th: () => require('../locales/th.json'),
+    tl: () => require('../locales/tl.json'),
+    tr: () => require('../locales/tr.json'),
+    uk: () => require('../locales/uk.json'),
+    ur: () => require('../locales/ur.json'),
+    vi: () => require('../locales/vi.json'),
+    'zh-Hans': () => require('../locales/zh-CN.json'),
+    'zh-Hant': () => require('../locales/zh-TW.json'),
+};
 
-// Resources are keyed by iOS translation codes so a single `appLanguage` drives
-// both i18next and the on-device translator. Codes without a JSON file fall
-// back to English via `fallbackLng`.
+// Resources are keyed by app-language code so a single `appLanguage` drives both i18next and the
+// on-device translator. A code with no dictionary falls back to English via `fallbackLng`.
 i18n.use(initReactI18next).init({
     compatibilityJSON: 'v4',
-    resources: {
-        en:        { translation: en },
-        ar:        { translation: ar },
-        nl:        { translation: nl },
-        fr:        { translation: fr },
-        de:        { translation: de },
-        hi:        { translation: hi },
-        id:        { translation: id },
-        it:        { translation: it },
-        ja:        { translation: ja },
-        ko:        { translation: ko },
-        'zh-Hans': { translation: zhCN },
-        'zh-Hant': { translation: zhTW },
-        pl:        { translation: pl },
-        pt:        { translation: ptBR },
-        ru:        { translation: ru },
-        es:        { translation: es },
-        th:        { translation: th },
-        tr:        { translation: tr },
-        uk:        { translation: uk },
-        vi:        { translation: vi },
-    },
+    resources: { en: { translation: en } },
     lng: 'en',
     fallbackLng: 'en',
     interpolation: { escapeValue: false },
 });
 
 /**
- * Apply a language to i18n and handle RTL layout for Arabic/Hebrew.
+ * Load a language's UI strings into i18next (idempotent, synchronous). Call it before anything
+ * asks i18next for that language: `changeLanguage`, `getFixedT(code)` or `t(key, { lng })`.
+ * A code with no dictionary does nothing and reads English.
+ */
+export function ensureLocale(code: string): void {
+    if (i18n.hasResourceBundle(code, 'translation')) return;
+    const load = LOCALE_LOADERS[code];
+    if (load) i18n.addResourceBundle(code, 'translation', load(), true, false);
+}
+
+/**
+ * Apply a language to i18n and handle RTL layout for right-to-left languages.
  * Call this after hydrating the app-language store.
  * For RTL changes the caller must trigger an app reload (see `needsRtlRestart`).
  *
@@ -73,6 +106,7 @@ i18n.use(initReactI18next).init({
  * on a phone set to Arabic (the native default allows RTL from the phone).
  */
 export function applyLanguage(lang: string): void {
+    ensureLocale(lang);
     i18n.changeLanguage(lang);
     const isRTL = RTL_LANGUAGES.has(lang);
     I18nManager.allowRTL(isRTL);
@@ -105,13 +139,14 @@ export function needsRtlRestart(lang: string): boolean {
  *    language the user is actually on, which is what makes the revert trivial:
  *    re-apply the store's value and the preview is undone.
  *
- * Resources are bundled statically, so this lands synchronously — verified,
+ * Dictionaries are bundled and loaded synchronously, so this lands synchronously — verified,
  * and relied upon by the failure alerts, which are built immediately after the
  * revert and must come out in the language the user was returned to.
  *
  * See `lib/hooks/use-language-switch.ts` for the state machine that owns this.
  */
 export function previewLanguage(lang: string): void {
+    ensureLocale(lang);
     i18n.changeLanguage(lang);
 }
 

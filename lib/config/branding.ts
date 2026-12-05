@@ -38,9 +38,15 @@ export type GuideVideoKind = 'translate' | 'phone-language';
 const GUIDE_VIDEO_BASE_URL =
   process.env.EXPO_PUBLIC_GUIDE_VIDEO_BASE_URL ||
   'https://storage.googleapis.com/mera-news-prod-guides';
+// The guides exist in these 20 languages; every other app language plays the English video.
+const GUIDE_VIDEO_LANGUAGES = new Set([
+  'en', 'ar', 'zh-Hans', 'zh-Hant', 'nl', 'fr', 'de', 'hi', 'id', 'it',
+  'ja', 'ko', 'pl', 'pt', 'ru', 'es', 'th', 'tr', 'uk', 'vi',
+]);
 export function guideVideoUrl(kind: GuideVideoKind, appLanguage: string): string {
   const platform = Platform.OS === 'android' ? 'android' : 'ios';
-  return `${GUIDE_VIDEO_BASE_URL}/${kind}-${platform}-${appLanguage}.mp4`;
+  const language = GUIDE_VIDEO_LANGUAGES.has(appLanguage) ? appLanguage : 'en';
+  return `${GUIDE_VIDEO_BASE_URL}/${kind}-${platform}-${language}.mp4`;
 }
 
 // utm_source value appended to publisher article URLs so publishers can

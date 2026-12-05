@@ -23,7 +23,9 @@ const APP_TO_WEB_LOCALE: Record<string, string> = {
 
 /** The website locale segment for an app language code. */
 export function webLocaleFor(appLanguage: string): string {
-    return APP_TO_WEB_LOCALE[appLanguage] ?? appLanguage;
+    const web = APP_TO_WEB_LOCALE[appLanguage] ?? appLanguage;
+    // The site has 20 languages; every other app language reads the English site.
+    return WEB_LOCALES.has(web) ? web : 'en';
 }
 
 /**

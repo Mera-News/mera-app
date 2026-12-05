@@ -1,6 +1,6 @@
 import { Box } from '@/components/ui/box';
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
-import { offeredLanguages } from '@/components/custom/auth/language-options';
+import { offeredLanguages, phoneLanguages } from '@/components/custom/auth/language-options';
 import LanguageNameList, { LanguageBanner } from '@/components/custom/auth/LanguageNameList';
 import { downloadsSilently, noteSwitchTarget } from '@/lib/translation/language-models';
 import { useLanguageDownloadNotice } from '@/components/custom/auth/use-language-download-notice';
@@ -8,7 +8,7 @@ import IndeterminateBar from '@/components/custom/toast/IndeterminateBar';
 import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { requestRestart } from '@/lib/app-restart';
 import { needsRtlRestart } from '@/lib/i18n';
-import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { useLanguageSwitch, LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import VideoPlayerModal from '@/components/custom/VideoPlayerModal';
 import { Text } from '@/components/ui/text';
@@ -34,9 +34,9 @@ const LanguageSettingsScreen: React.FC<LanguageSettingsScreenProps> = ({ onBack,
     const insets = useSafeAreaInsets();
     const { t } = useTranslation();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
-    const phone = useMemo(() => phoneLanguage(), []);
+    const phones = useMemo(() => phoneLanguages(), []);
     // The app's own language stays listed even where the phone cannot translate into it.
-    const languages = useMemo(() => offeredLanguages(phone, appLanguage), [phone, appLanguage]);
+    const languages = useMemo(() => offeredLanguages(phones, appLanguage), [phones, appLanguage]);
     const { width } = useWindowDimensions();
     const colors = useColors();
     const [guideOpen, setGuideOpen] = useState(false);

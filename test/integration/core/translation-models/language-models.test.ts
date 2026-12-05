@@ -67,6 +67,7 @@ import {
   __resetLanguageModelsForTests,
   __setDownloadCeilingForTests,
   getModels,
+  mlkitCodeOf,
   deleteModel,
   getAllModels,
   getModel,
@@ -256,6 +257,21 @@ describe('the download queue', () => {
     expect(await stuck).toBe(false);
     expect(useLanguageModels.getState().states.de).toBe('missing');
     expect(await next).toBe(true);
+  });
+});
+
+describe('the app codes of the 40 added languages reach ML Kit', () => {
+  it('maps Norwegian, Filipino, Hebrew and both Chinese scripts to the model ML Kit has', () => {
+    fake.languages = ['en', 'he', 'no', 'tl', 'zh', 'bn'];
+    expect(mlkitCodeOf('no')).toBe('no');
+    expect(mlkitCodeOf('nb-NO')).toBe('no');
+    expect(mlkitCodeOf('tl')).toBe('tl');
+    expect(mlkitCodeOf('fil-PH')).toBe('tl');
+    expect(mlkitCodeOf('he')).toBe('he');
+    expect(mlkitCodeOf('zh-Hans')).toBe('zh');
+    expect(mlkitCodeOf('zh-Hant')).toBe('zh');
+    expect(mlkitCodeOf('bn')).toBe('bn');
+    fake.languages = ['ar', 'de', 'el', 'en', 'fr', 'nl', 'zh'];
   });
 });
 

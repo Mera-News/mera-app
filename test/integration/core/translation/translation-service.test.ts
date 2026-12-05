@@ -18,13 +18,13 @@ beforeEach(() => {
     mockOnTranslateTask.mockReset();
 });
 
+import { SUPPORTED_LANGUAGES } from '@/lib/supported-languages';
 import {
     getLanguageName,
     getNativeLanguageName,
     getArticleTranslatableStatus,
     getArticleTranslationSupport,
     resolveUiLocale,
-    SUPPORTED_LANGUAGES,
     translateText,
     translateTexts,
     canTranslateIntoLanguage,
@@ -151,8 +151,8 @@ describe('getNativeLanguageName', () => {
     });
 
     it('falls back to getLanguageName for codes not in SUPPORTED_LANGUAGES', () => {
-        // 'ca' (Catalan) is not in SUPPORTED_LANGUAGES but is in the ISO library
-        const result = getNativeLanguageName('ca');
+        // 'yue' (Cantonese) is not in SUPPORTED_LANGUAGES but is in the ISO library
+        const result = getNativeLanguageName('yue');
         // Should return the English name (Catalan) or null if not in library
         expect(typeof result === 'string' || result === null).toBe(true);
     });
@@ -181,14 +181,14 @@ describe('SUPPORTED_LANGUAGES', () => {
     it('has English with code "en"', () => {
         const en = SUPPORTED_LANGUAGES.find((l) => l.code === 'en');
         expect(en).toBeDefined();
-        expect(en!.native).toBe('English');
+        expect(en!.endonym).toBe('English');
     });
 
-    it('all entries have code, name, and native fields', () => {
+    it('all entries have code, name, and endonym fields', () => {
         for (const lang of SUPPORTED_LANGUAGES) {
             expect(typeof lang.code).toBe('string');
             expect(typeof lang.name).toBe('string');
-            expect(typeof lang.native).toBe('string');
+            expect(typeof lang.endonym).toBe('string');
         }
     });
 });
@@ -199,6 +199,11 @@ describe('SUPPORTED_LANGUAGES', () => {
 
 describe('resolveUiLocale', () => {
     it('passes through a code the app has UI strings for', () => {
+        expect(resolveUiLocale('bn')).toBe('bn'); // Bengali stays Bengali, never a neighbouring code
+        expect(resolveUiLocale('nb-NO')).toBe('no');
+        expect(resolveUiLocale('fil')).toBe('tl');
+        expect(resolveUiLocale('iw')).toBe('he');
+        expect(resolveUiLocale('fa')).toBe('fa');
         expect(resolveUiLocale('hi')).toBe('hi');
         expect(resolveUiLocale('de')).toBe('de');
     });
@@ -220,7 +225,7 @@ describe('resolveUiLocale', () => {
     it('returns null for feed languages with no bundle — NOT "en"', () => {
         // fallbackLng would silently answer English for these, which is why
         // callers need the null instead of just handing the code to i18next.
-        for (const code of ['or', 'bn', 'ta', 'fa', 'el', 'he', 'yue']) {
+        for (const code of ['or', 'yue', 'zzz']) {
             expect(resolveUiLocale(code)).toBeNull();
         }
     });

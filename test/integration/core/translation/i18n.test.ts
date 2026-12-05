@@ -4,7 +4,7 @@
 // a forceRTL write never changes it, it only takes effect at the next launch.
 import { I18nManager } from 'react-native';
 
-import i18n, { applyLanguage, previewLanguage, needsRtlRestart, APP_LANGUAGES } from '@/lib/i18n';
+import i18n, { applyLanguage, ensureLocale, previewLanguage, needsRtlRestart, APP_LANGUAGES } from '@/lib/i18n';
 
 let isRTL = false;
 let forceRTL: jest.SpyInstance;
@@ -47,26 +47,32 @@ describe('i18n initialisation', () => {
   });
 
   it('has resources for Arabic', () => {
+    ensureLocale('ar');
     expect(i18n.hasResourceBundle('ar', 'translation')).toBe(true);
   });
 
   it('has resources for French', () => {
+    ensureLocale('fr');
     expect(i18n.hasResourceBundle('fr', 'translation')).toBe(true);
   });
 
   it('has resources for German', () => {
+    ensureLocale('de');
     expect(i18n.hasResourceBundle('de', 'translation')).toBe(true);
   });
 
   it('has resources for Spanish', () => {
+    ensureLocale('es');
     expect(i18n.hasResourceBundle('es', 'translation')).toBe(true);
   });
 
   it('has resources for Chinese Hans (zh-Hans)', () => {
+    ensureLocale('zh-Hans');
     expect(i18n.hasResourceBundle('zh-Hans', 'translation')).toBe(true);
   });
 
   it('has resources for Portuguese (pt)', () => {
+    ensureLocale('pt');
     expect(i18n.hasResourceBundle('pt', 'translation')).toBe(true);
   });
 
@@ -81,6 +87,7 @@ describe('i18n initialisation', () => {
   // changing the active language. Asserted here against the REAL instance —
   // the hook's own test mocks react-i18next, so it cannot prove this.
   it('honours a per-call lng override without changing the active language', () => {
+    ensureLocale('hi');
     expect(i18n.language).toBe('en');
 
     const hi = i18n.t('articleDetail.shareVia', {
@@ -106,6 +113,8 @@ describe('i18n initialisation', () => {
       opts?: Record<string, unknown>,
     ) => string;
     const opts = { downloadUrl: 'https://mera.news' };
+    ensureLocale('hi');
+    ensureLocale('zh-Hant');
 
     expect(t('articleDetail.shareVia', { ...opts, lng: 'hi' }))
       .toBe(i18n.t('articleDetail.shareVia', { ...opts, lng: 'hi' }));
@@ -119,6 +128,31 @@ describe('i18n initialisation', () => {
   it('falls back to English for an lng with no bundle (why resolveUiLocale returns null)', () => {
     const odia = i18n.t('common.cancel', { lng: 'or' });
     expect(odia).toBe('Cancel');
+  });
+});
+
+describe('ensureLocale', () => {
+  it('loads a dictionary on first use and leaves the active language alone', () => {
+    expect(i18n.hasResourceBundle('ja', 'translation')).toBe(false);
+    ensureLocale('ja');
+    expect(i18n.hasResourceBundle('ja', 'translation')).toBe(true);
+    expect(i18n.t('common.cancel', { lng: 'ja' })).not.toBe('Cancel');
+    expect(i18n.language).toBe('en');
+  });
+
+  it('is idempotent and ignores a code with no dictionary', () => {
+    ensureLocale('ko');
+    i18n.addResourceBundle('ko', 'translation', { marker: 'kept' }, true, true);
+    ensureLocale('ko');
+    expect(i18n.getResource('ko', 'translation', 'marker')).toBe('kept');
+    ensureLocale('or');
+    expect(i18n.hasResourceBundle('or', 'translation')).toBe(false);
+  });
+
+  it('serves a language whose dictionary is still empty from English', () => {
+    ensureLocale('af');
+    expect(i18n.hasResourceBundle('af', 'translation')).toBe(true);
+    expect(i18n.t('common.cancel', { lng: 'af' })).toBe(i18n.t('common.cancel', { lng: 'en' }));
   });
 });
 
@@ -144,6 +178,15 @@ describe('applyLanguage', () => {
     await applyLanguage('ar');
     expect(allowRTL).toHaveBeenLastCalledWith(true);
     expect(forceRTL).toHaveBeenLastCalledWith(true);
+  });
+
+  it('writes both RTL flags on for Persian, Hebrew and Urdu, off for Bengali', async () => {
+    for (const code of ['fa', 'he', 'ur']) {
+      await applyLanguage(code);
+      expect(forceRTL).toHaveBeenLastCalledWith(true);
+    }
+    await applyLanguage('bn');
+    expect(forceRTL).toHaveBeenLastCalledWith(false);
   });
 
   it('en -> ar -> en in one LTR-started process leaves the flags off (isRTL stays frozen at false)', async () => {
@@ -226,7 +269,7 @@ describe('APP_LANGUAGES re-export', () => {
   });
 
   it('each entry has a code property', () => {
-    // APP_LANGUAGES is an array of objects with {code, name, native}
+    // APP_LANGUAGES is an array of objects with {code, name, endonym}
     const first = APP_LANGUAGES[0] as any;
     expect(typeof first.code).toBe('string');
   });

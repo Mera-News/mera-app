@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import AuthAppearanceToggle from '@/components/custom/auth/AuthAppearanceToggle';
-import { offeredLanguages } from '@/components/custom/auth/language-options';
+import { offeredLanguages, phoneLanguages } from '@/components/custom/auth/language-options';
 import LanguageNameList, { LanguageBanner } from '@/components/custom/auth/LanguageNameList';
 import { useLanguageDownloadNotice } from '@/components/custom/auth/use-language-download-notice';
 import { PhoneUnsupported } from '@/components/custom/auth/stages/parts';
@@ -16,7 +16,8 @@ import { useToast } from '@/components/ui/toast';
 import { keepToastAcrossLanguageSwitch } from '@/lib/toast-manager';
 import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
-import { phoneLanguage, useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { RTL_LANGUAGES } from '@/lib/supported-languages';
 import { downloadsSilently, getModels, mlkitCodeOf, noteSwitchTarget, usesMlKit } from '@/lib/translation/language-models';
 import { useStartupModels } from '@/lib/translation/use-startup-models';
 import { useColors } from '@/lib/theme/tokens';
@@ -27,7 +28,6 @@ import {
     useTranslationBlocked,
 } from '@/lib/translation-service';
 
-const RTL_CODES = new Set(['ar', 'he']);
 const BAR_INSET = 40;
 /** The list box starts under the theme toggle's row. */
 const LIST_TOP = 72;
@@ -55,8 +55,8 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
     const insets = useSafeAreaInsets();
     const { width } = useWindowDimensions();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
-    const phone = useMemo(() => phoneLanguage(), []);
-    const languages = useMemo(() => offeredLanguages(phone, null), [phone]);
+    const phones = useMemo(() => phoneLanguages(), []);
+    const languages = useMemo(() => offeredLanguages(phones, null), [phones]);
     const toast = useToast();
     const android = Platform.OS === 'android';
 
@@ -128,7 +128,7 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
         [waiting, appLanguage, requestSwitch, startupModels],
     );
 
-    const dir = RTL_CODES.has(appLanguage) ? 'rtl' : 'ltr';
+    const dir = RTL_LANGUAGES.has(appLanguage) ? 'rtl' : 'ltr';
 
     return (
         <View style={styles.root} testID="auth-language-stage">

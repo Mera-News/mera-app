@@ -4,7 +4,7 @@ import React from 'react';
 import { Dimensions, StyleSheet } from 'react-native';
 import DataMeterCard from '@/components/custom/config-mera/DataMeterCard';
 import { readLocalDataSizes } from '@/lib/database/local-data-size';
-import i18n from '@/lib/i18n';
+import i18n, { ensureLocale } from '@/lib/i18n';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('@/lib/database/local-data-size', () => ({ readLocalDataSizes: jest.fn() }));
@@ -82,6 +82,7 @@ describe('DataMeterCard at the largest text and in Arabic', () => {
     });
 
     it('in Arabic uses the phonetic brand and the locale digits, and the hide rules still hold', async () => {
+        ensureLocale('ar');
         await i18n.changeLanguage('ar');
         read.mockResolvedValue(sizes);
         await render(<DataMeterCard />);

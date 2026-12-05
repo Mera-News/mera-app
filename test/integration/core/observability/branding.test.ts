@@ -79,6 +79,12 @@ describe('config/branding — default values (iOS)', () => {
     expect(guideVideoUrl('phone-language', 'zh-Hant')).toBe('https://storage.googleapis.com/mera-news-prod-guides/phone-language-ios-zh-Hant.mp4');
   });
 
+  it('guideVideoUrl plays the English video for an app language with no guide', () => {
+    mockPlatformBranding.OS = 'ios';
+    const { guideVideoUrl } = require('@/lib/config/branding');
+    expect(guideVideoUrl('translate', 'bn')).toBe('https://storage.googleapis.com/mera-news-prod-guides/translate-ios-en.mp4');
+  });
+
   it('guideVideoUrl names android on Android', () => {
     mockPlatformBranding.OS = 'android';
     const { guideVideoUrl } = require('@/lib/config/branding');

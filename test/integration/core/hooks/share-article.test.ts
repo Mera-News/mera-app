@@ -108,8 +108,8 @@ describe('useShareArticle', () => {
     useAppLanguageStore.setState({ appLanguage: 'de' });
     await i18n.changeLanguage('de');
 
-    // 'sw' (Swahili) ships no UI strings: the sharer's own language wins over English.
-    await tap({ url: URL_, titleEnglish: 'T', displayedTitle: 'Kichwa', displayedLanguage: 'sw' });
+    // 'or' (Odia) ships no UI strings: the sharer's own language wins over English.
+    await tap({ url: URL_, titleEnglish: 'T', displayedTitle: 'Kichwa', displayedLanguage: 'or' });
 
     expect(share.mock.calls[0][0].message).toBe(`Kichwa\n\n${TAGGED}\n\n${FOOTER_DE}`);
   });

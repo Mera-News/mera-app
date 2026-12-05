@@ -149,6 +149,7 @@ describe('registerForPushNotificationsAsync', () => {
       await i18n.changeLanguage('en');
       await run(registerForPushNotificationsAsync());
       n.setNotificationChannelAsync.mockClear();
+      require('@/lib/i18n').ensureLocale('de');
       await i18n.changeLanguage('de');
       expect(n.setNotificationChannelAsync).toHaveBeenCalledTimes(1);
       const [id, channel] = n.setNotificationChannelAsync.mock.calls[0];

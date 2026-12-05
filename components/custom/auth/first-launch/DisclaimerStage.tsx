@@ -11,6 +11,7 @@ import { FAQ_URL, PRIVACY_URL, TERMS_URL } from '@/lib/config/branding';
 import type { DeviceSignInFailureReason } from '@/lib/device-auth';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { RTL_LANGUAGES } from '@/lib/supported-languages';
 import { useColors } from '@/lib/theme/tokens';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 
@@ -20,7 +21,6 @@ import MeraLogo from '@/components/custom/MeraLogo';
 import { signInWithPhone, type DeviceSignInSuccess } from '../useAuthScreen';
 
 const LINKS_DELAY_MS = 2500;
-const RTL_CODES = new Set(['ar', 'he']);
 
 interface DisclaimerStageProps {
     canUsePhone: boolean;
@@ -39,7 +39,7 @@ export default function DisclaimerStage({ canUsePhone, onSignedIn }: DisclaimerS
     const colors = useColors();
     const insets = useSafeAreaInsets();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
-    const dir = RTL_CODES.has(appLanguage) ? 'rtl' : 'ltr';
+    const dir = RTL_LANGUAGES.has(appLanguage) ? 'rtl' : 'ltr';
 
     const motion = useMotionAllowed();
     const [more, setMore] = useState(!motion);

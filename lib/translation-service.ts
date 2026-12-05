@@ -6,6 +6,8 @@ import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import logger from '@/lib/logger';
 import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
+import { findSupportedLanguage, normalizeCode } from '@/lib/supported-languages';
+import { ensureLocale } from '@/lib/i18n';
 import { getLanguageNameIn } from '@/lib/algorithms/language-names';
 import { sleep } from '@/lib/utils/sleep';
 import { detectLanguage, langPackStatus } from '@/lib/lang-packs';
@@ -45,7 +47,7 @@ export function getLanguageName(code: string | null | undefined): string | null 
 /**
  * Resolve a language code to its endonym (the language's name written in
  * that language itself), e.g. "fr" → "Français", "ja" → "日本語". Looks up
- * the curated SUPPORTED_LANGUAGES list first; falls back to the English
+ * the shared SUPPORTED_LANGUAGES list first; falls back to the English
  * name from getLanguageName if no endonym is available; returns null if
  * the code is unknown.
  *
@@ -56,74 +58,24 @@ export function getLanguageName(code: string | null | undefined): string | null 
  */
 export function getNativeLanguageName(code: string | null | undefined): string | null {
     if (!code) return null;
-    // Canonicalize first, so 'zh-TW' resolves to the Traditional entry
+    // normalizeCode keeps the Chinese script, so 'zh-TW' resolves to the Traditional entry
     // rather than matching 'zh-Hans' on the bare primary subtag.
-    const canonical = canonicalizeLanguageCode(code);
-    if (!canonical) return null;
-    const match = SUPPORTED_LANGUAGES.find((l) => l.code === canonical)
-        ?? SUPPORTED_LANGUAGES.find((l) => l.code === canonical.split('-')[0]);
-    if (match) return match.native;
-    return MLKIT_ENDONYMS[primarySubtag(canonical)] ?? getLanguageName(code);
+    return findSupportedLanguage(code)?.endonym ?? getLanguageName(code);
 }
 
-// Every other language ML Kit translates, in itself (the browser lists them all; Hermes has no
-// Intl.DisplayNames to ask). The app's own 20 come from SUPPORTED_LANGUAGES above.
-const MLKIT_ENDONYMS: Record<string, string> = {
-    af: 'Afrikaans', be: 'Беларуская', bg: 'Български', bn: 'বাংলা', ca: 'Català', cs: 'Čeština',
-    cy: 'Cymraeg', da: 'Dansk', el: 'Ελληνικά', eo: 'Esperanto', et: 'Eesti', fa: 'فارسی', fi: 'Suomi',
-    ga: 'Gaeilge', gl: 'Galego', gu: 'ગુજરાતી', he: 'עברית', hr: 'Hrvatski', ht: 'Kreyòl ayisyen',
-    hu: 'Magyar', is: 'Íslenska', ka: 'ქართული', kn: 'ಕನ್ನಡ', lt: 'Lietuvių', lv: 'Latviešu',
-    mk: 'Македонски', mr: 'मराठी', ms: 'Bahasa Melayu', mt: 'Malti', no: 'Norsk', ro: 'Română',
-    sk: 'Slovenčina', sl: 'Slovenščina', sq: 'Shqip', sv: 'Svenska', sw: 'Kiswahili', ta: 'தமிழ்',
-    te: 'తెలుగు', tl: 'Filipino', ur: 'اردو',
-};
-
-// The app's UI-language list — drives the language picker, the endonym
-// lookup in getNativeLanguageName, and the persona agent's language name
-// resolution. NOT the set used to decide whether the OS can translate a
-// given article (that's platform-specific — see
-// {IOS,ANDROID}_TRANSLATION_SOURCE_CODES below).
-export const SUPPORTED_LANGUAGES = [
-    { code: 'ar', name: 'Arabic', native: 'العربية' },
-    { code: 'zh-Hans', name: 'Chinese (Simplified)', native: '简体中文' },
-    { code: 'zh-Hant', name: 'Chinese (Traditional)', native: '繁體中文' },
-    { code: 'nl', name: 'Dutch', native: 'Nederlands' },
-    { code: 'en', name: 'English', native: 'English' },
-    { code: 'fr', name: 'French', native: 'Français' },
-    { code: 'de', name: 'German', native: 'Deutsch' },
-    { code: 'hi', name: 'Hindi', native: 'हिन्दी' },
-    { code: 'id', name: 'Indonesian', native: 'Bahasa Indonesia' },
-    { code: 'it', name: 'Italian', native: 'Italiano' },
-    { code: 'ja', name: 'Japanese', native: '日本語' },
-    { code: 'ko', name: 'Korean', native: '한국어' },
-    { code: 'pl', name: 'Polish', native: 'Polski' },
-    { code: 'pt', name: 'Portuguese', native: 'Português' },
-    { code: 'ru', name: 'Russian', native: 'Русский' },
-    { code: 'es', name: 'Spanish', native: 'Español' },
-    { code: 'th', name: 'Thai', native: 'ไทย' },
-    { code: 'tr', name: 'Turkish', native: 'Türkçe' },
-    { code: 'uk', name: 'Ukrainian', native: 'Українська' },
-    { code: 'vi', name: 'Vietnamese', native: 'Tiếng Việt' },
-] as const;
-
-export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
-
-const UI_LOCALE_CODES = new Set<string>(SUPPORTED_LANGUAGES.map((l) => l.code));
-
 /**
- * Resolve an arbitrary feed language code to the i18next resource key for it,
- * or null when the app ships no UI strings in that language. Mirrors the
- * `resources` keys in `lib/i18n/index.ts`, which are exactly the
- * SUPPORTED_LANGUAGES codes.
+ * Resolve an arbitrary feed language code to the app-language code it belongs to, or null when
+ * the app offers no UI language for it. Loads that language's UI strings first, so the caller can
+ * hand the code to `t(key, { lng })` at once.
  *
  * The null matters: i18n is configured with `fallbackLng: 'en'`, so asking
- * `t(key, { lng })` for a language with no bundle silently returns English.
- * Only ~20 of the ~75 languages that actually appear in the feed have one, so
- * callers need to distinguish "no bundle" from "English" themselves.
+ * `t(key, { lng })` for a language the app does not offer silently returns English. Callers
+ * need to distinguish "not an app language" from "English" themselves.
  */
 export function resolveUiLocale(code: string | null | undefined): string | null {
-    const canonical = canonicalizeLanguageCode(code);
-    return canonical && UI_LOCALE_CODES.has(canonical) ? canonical : null;
+    const normalized = normalizeCode(code);
+    if (normalized) ensureLocale(normalized);
+    return normalized;
 }
 
 // Google Translate's `tl` wants the region codes for Chinese, not the app's script codes.

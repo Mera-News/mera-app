@@ -4,7 +4,8 @@
 import { Platform } from 'react-native';
 // Loaded here, not lazily by the setup's beforeEach: test/helpers/screen.ts registers RNTL hooks on first import.
 import '@/test/helpers';
-import { offeredLanguages } from '@/components/custom/auth/language-options';
+import { getLocales } from 'expo-localization';
+import { offeredLanguages, phoneLanguages } from '@/components/custom/auth/language-options';
 import { __resetOSMajorCacheForTests } from '@/lib/translation-service';
 
 // A getter, so translation-service reads whatever OS version the case set when it first asks.
@@ -79,5 +80,35 @@ describe('offeredLanguages', () => {
 
         expect(codes('de', null)).toEqual(['en']);
         expect(codes('de', 'de')).toEqual(['de', 'en']);
+    });
+});
+
+describe('offeredLanguages order', () => {
+    it('lists every phone language in the phone\'s order, then English, then the rest by English name', () => {
+        (Platform as { OS: string }).OS = 'android';
+        jest.mocked(getLocales).mockReturnValue([
+            { languageTag: 'nb-NO' },
+            { languageTag: 'fil-PH' },
+        ] as never);
+
+        const offered = offeredLanguages(phoneLanguages(), null);
+
+        expect(phoneLanguages()).toEqual(['no', 'tl']);
+        expect(offered.slice(0, 3).map((l) => l.code)).toEqual(['no', 'tl', 'en']);
+        expect(offered[3].code).toBe('af');
+        expect(offered.find((l) => l.code === 'no')).toMatchObject({ endonym: 'Norsk', accessibilityLanguage: 'nb' });
+        expect(offered.find((l) => l.code === 'tl')?.accessibilityLanguage).toBe('fil');
+        expect(offered.find((l) => l.code === 'zh-Hant')?.accessibilityLanguage).toBe('zh-Hant');
+        expect(offered.find((l) => l.code === 'bn')?.accessibilityLanguage).toBe('bn');
+    });
+
+    it('lists a phone language once and skips one the app does not offer', () => {
+        jest.mocked(getLocales).mockReturnValue([
+            { languageTag: 'de-DE' },
+            { languageTag: 'de-AT' },
+            { languageTag: 'yue-HK' },
+        ] as never);
+
+        expect(phoneLanguages()).toEqual(['de']);
     });
 });
