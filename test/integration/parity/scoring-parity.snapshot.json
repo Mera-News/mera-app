@@ -3,70 +3,84 @@
     {
       "kind": "job:reason",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "3a71396ee6574fe3bc6b8d53b188a895137e577c25671c6cbe05fbfbb8514b67",
-      "article": "47db6e7edea7e9042ff00c68d36dd5e23d25f30036bd69188db8d5a7c578239c",
-      "context": "4a7b9c90f38507ed58a59893cd0b77bd7b5ae0974fe42faa6cf67e9d7b679c89"
+      "system": "c049e1430b3ed1074c74419227dd3f0f02c8b3a4a6a806e1ab52865a1e199583",
+      "article": "77317c686927d13d6ab3a87bb99f7b92b5e2cc3c41ff3438ef744bd8a753bd35",
+      "context": "d0f7f18c7ef298c4e0acd7282bcff000674a257052f38910e15fdc6903105076"
     },
     {
       "kind": "job:reason",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "fa12a1ae07956d3f6a2e2b99a3105874c18210f3474cdf11733e3856737bff6f",
+      "system": "c049e1430b3ed1074c74419227dd3f0f02c8b3a4a6a806e1ab52865a1e199583",
       "article": "d5955a357354e90366506175eaa3cdac5fc388962b69f1d2dd48169162238514",
-      "context": "b3163880ad6dd4b81c0c2c19322a16c6198500a59d12c9408713aa1dc9044d38"
+      "context": "a954acc6b5516b5840478a5a8b0b4c4ad97dfce6d20d0bb753037a6781f4344f"
+    },
+    {
+      "kind": "job:reason",
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "system": "c9ecc849862ae705e175352550c092666f149ea1e98156c1a55334255e114d8e",
+      "article": "bd98507e87fce7d1fbbda57a5021ac625f3ca1d42b701f27609807d7ea338c46",
+      "context": "d0f7f18c7ef298c4e0acd7282bcff000674a257052f38910e15fdc6903105076"
+    },
+    {
+      "kind": "job:reason",
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "system": "c9ecc849862ae705e175352550c092666f149ea1e98156c1a55334255e114d8e",
+      "article": "f1cbd4b63ee4b7f7fe9b626daacc4a392c676c8521f4a77db52ea90f92d4372b",
+      "context": "4ba3ee6ba3ed7c5b80b5fd1b4741e7e363f5ddaf6d8759fb55f2bf28be09f8e7"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "2ecd3d6b6b159a6ffca5d2e28b7a5aafa04e475332e3ea8fd93f702db73de129",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "8867f227dff3cfd7d26054e95df7afa8cc0849ddb37091e2684334413caf3784",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "a63cb4e4d0d335ee41cc8052533d185c78a3121b5b1edef346a6297b7a92e04d",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "a914ff097bdbbcb244199f5cbb3b77b07522044176d33ac4da51f654c4a59cb9",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "b74fa2d63c81ff43751e56e3d3acc1d5d6b5be365d28a8c3b76fe1ed45cf26cd",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "d96bf777d9e43157a73704219ea9700c871f3a02edfa0b71494f7a1219684a05",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "fce9e18d098fea9d4871d8232a1ee58fc2cdb28aa741d0be26b9b38675471cd6",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "4fc0ce15103c6289cbcfeb462e3847e06ee66ee0b7cef089db8e23e3b1f45707",
+      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
       "article": "fe69f072d0a23213f9663773dbe382eb04a90af97e83b7aeac3bcee9647f7ce5",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     }
@@ -82,7 +96,7 @@
           "stableClusterId": "member-f1a"
         }
       ],
-      "relevance": 0.07,
+      "relevance": 0.39,
       "reason": "",
       "status": "complete",
       "country_code": "AE",
@@ -134,8 +148,8 @@
           "stableClusterId": "member-f1b"
         }
       ],
-      "relevance": 0.8,
-      "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (3ffa9d0a).",
+      "relevance": 0.6,
+      "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (6de57ae6).",
       "status": "complete",
       "country_code": null,
       "language_code": "en",
@@ -181,9 +195,9 @@
           "stableClusterId": "member-gld"
         }
       ],
-      "relevance": 0.6,
-      "reason": "Gold hits record as markets slide, which ties to none (04015971).",
-      "status": "complete",
+      "relevance": 0,
+      "reason": "",
+      "status": "excluded",
       "country_code": "US",
       "language_code": "en",
       "publication_name": "Pub gld",
@@ -197,7 +211,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": null,
+      "rawScore": 0,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -226,8 +240,8 @@
           "stableClusterId": "member-msp"
         }
       ],
-      "relevance": 0.18,
-      "reason": "",
+      "relevance": 0.6,
+      "reason": "MotoGP rider fined after Valencia crash, which ties to I follow Formula 1 (ea9c831c).",
       "status": "complete",
       "country_code": "ES",
       "language_code": "en",
@@ -273,9 +287,9 @@
           "stableClusterId": "member-nhs"
         }
       ],
-      "relevance": 0,
-      "reason": "",
-      "status": "excluded",
+      "relevance": 0.6,
+      "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (b911b312).",
+      "status": "complete",
       "country_code": "NL",
       "language_code": "en",
       "publication_name": "Pub nhs",
@@ -290,7 +304,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": 0,
+      "rawScore": null,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -325,9 +339,9 @@
           "stableClusterId": "member-ten"
         }
       ],
-      "relevance": 0,
-      "reason": "",
-      "status": "excluded",
+      "relevance": 0.8,
+      "reason": "Wimbledon raises prize money again, which ties to none (f13d1beb).",
+      "status": "complete",
       "country_code": "GB",
       "language_code": "en",
       "publication_name": "Pub ten",
@@ -341,7 +355,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": 0,
+      "rawScore": null,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -370,7 +384,7 @@
           "stableClusterId": "member-utc"
         }
       ],
-      "relevance": 0.14,
+      "relevance": 0.31,
       "reason": "",
       "status": "complete",
       "country_code": "NL",
@@ -467,7 +481,9 @@
   ],
   "picks": [
     "f1b",
-    "gld"
+    "msp",
+    "nhs",
+    "ten"
   ],
   "feed": [
     {
@@ -482,8 +498,8 @@
             "stableClusterId": "member-f1b"
           }
         ],
-        "relevance": 0.8,
-        "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (3ffa9d0a).",
+        "relevance": 0.6,
+        "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (6de57ae6).",
         "status": "complete",
         "country_code": null,
         "language_code": "en",
@@ -528,27 +544,146 @@
       "score": 0.44544935907016964
     },
     {
-      "id": "gld",
+      "id": "msp",
       "suggestion": {
-        "_id": "gld",
-        "articleId": "gld",
+        "_id": "msp",
+        "articleId": "msp",
         "clusters": [
           {
-            "clusterId": "c-gld",
+            "clusterId": "c-msp",
             "confidence": 0.9,
-            "stableClusterId": "member-gld"
+            "stableClusterId": "member-msp"
           }
         ],
         "relevance": 0.6,
-        "reason": "Gold hits record as markets slide, which ties to none (04015971).",
+        "reason": "MotoGP rider fined after Valencia crash, which ties to I follow Formula 1 (ea9c831c).",
         "status": "complete",
-        "country_code": "US",
+        "country_code": "ES",
         "language_code": "en",
-        "publication_name": "Pub gld",
-        "title_en": "Gold hits record as markets slide",
-        "title_original": "Gold hits record as markets slide",
-        "description_en": "Investors move to safe assets after weak jobs data.",
-        "article_url": "https://example.com/gld",
+        "publication_name": "Pub msp",
+        "title_en": "MotoGP rider fined after Valencia crash",
+        "title_original": "MotoGP rider fined after Valencia crash",
+        "description_en": "Stewards hand down a grid penalty for the next race.",
+        "article_url": "https://example.com/msp",
+        "image_url": null,
+        "userTopicIds": [
+          "motorsport"
+        ],
+        "createdAt": "2026-10-09T10:00:00.000Z",
+        "firstPubDate": "2026-10-09T09:00:00.000Z",
+        "rawScore": null,
+        "eventType": null,
+        "storyKey": null,
+        "readingScore": null,
+        "entities": [],
+        "geoTags": [],
+        "headlineScope": null,
+        "headlineCountryCode": null,
+        "matchedTopics": [
+          {
+            "topicId": "topic:motorsport",
+            "text": "motorsport"
+          }
+        ],
+        "factIds": [
+          "fact:I follow Formula 1"
+        ],
+        "scoredAt": 1791540007650,
+        "scoreFailedAt": null,
+        "scoredWithV3": false
+      },
+      "memberCount": 1,
+      "attachedCount": 0,
+      "memberIds": [
+        "msp"
+      ],
+      "breaking": false,
+      "score": 0.44544935907016964
+    },
+    {
+      "id": "nhs",
+      "suggestion": {
+        "_id": "nhs",
+        "articleId": "nhs",
+        "clusters": [
+          {
+            "clusterId": "c-nhs",
+            "confidence": 0.9,
+            "stableClusterId": "member-nhs"
+          }
+        ],
+        "relevance": 0.6,
+        "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (b911b312).",
+        "status": "complete",
+        "country_code": "NL",
+        "language_code": "en",
+        "publication_name": "Pub nhs",
+        "title_en": "Dutch hospitals short of night nurses",
+        "title_original": "Dutch hospitals short of night nurses",
+        "description_en": "Unions warn of burnout as winter admissions climb.",
+        "article_url": "https://example.com/nhs",
+        "image_url": null,
+        "userTopicIds": [
+          "dutch healthcare",
+          "top headline · country"
+        ],
+        "createdAt": "2026-10-09T10:00:00.000Z",
+        "firstPubDate": "2026-10-09T09:00:00.000Z",
+        "rawScore": null,
+        "eventType": null,
+        "storyKey": null,
+        "readingScore": null,
+        "entities": [],
+        "geoTags": [],
+        "headlineScope": "COUNTRY",
+        "headlineCountryCode": "NL",
+        "matchedTopics": [
+          {
+            "topicId": "topic:dutch healthcare",
+            "text": "dutch healthcare"
+          },
+          {
+            "topicId": null,
+            "text": "top headline · country"
+          }
+        ],
+        "factIds": [
+          "fact:Works as a nurse in Utrecht"
+        ],
+        "scoredAt": 1791540002450,
+        "scoreFailedAt": null,
+        "scoredWithV3": false
+      },
+      "memberCount": 1,
+      "attachedCount": 0,
+      "memberIds": [
+        "nhs"
+      ],
+      "breaking": false,
+      "score": 0.44544935907016964
+    },
+    {
+      "id": "ten",
+      "suggestion": {
+        "_id": "ten",
+        "articleId": "ten",
+        "clusters": [
+          {
+            "clusterId": "c-ten",
+            "confidence": 0.9,
+            "stableClusterId": "member-ten"
+          }
+        ],
+        "relevance": 0.8,
+        "reason": "Wimbledon raises prize money again, which ties to none (f13d1beb).",
+        "status": "complete",
+        "country_code": "GB",
+        "language_code": "en",
+        "publication_name": "Pub ten",
+        "title_en": "Wimbledon raises prize money again",
+        "title_original": "Wimbledon raises prize money again",
+        "description_en": "Singles champions will receive three million pounds.",
+        "article_url": "https://example.com/ten",
         "image_url": null,
         "userTopicIds": [
           "top headline · global"
@@ -577,7 +712,7 @@
       "memberCount": 1,
       "attachedCount": 0,
       "memberIds": [
-        "gld"
+        "ten"
       ],
       "breaking": false,
       "score": 0.44544935907016964

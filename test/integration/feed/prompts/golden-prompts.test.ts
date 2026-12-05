@@ -192,11 +192,13 @@ describe('golden — measured prompt sizes', () => {
     // trip expiry, family bands, anchors; paid for in bytes by the Jersey worked
     // example and every spaced em dash in the base, so the headline relevance
     // prompt still fits the 90% wire cap below.
-    expect(estimateTokens(CLOUD_RELEVANCE_SYSTEM_PROMPT)).toBe(4666);
-    expect(estimateTokens(CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT)).toBe(7308);
+    // named tier (0.40 to 0.55, shown): relevance and reason grew; the shared base was
+    // tightened to pay for it, so both headline prompts shrank and keep the 90% wire cap.
+    expect(estimateTokens(CLOUD_RELEVANCE_SYSTEM_PROMPT)).toBe(4821);
+    expect(estimateTokens(CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT)).toBe(7271);
     // ux1: +43 for RULE_NAME_BAN, which names the rubric label in every spelling.
-    expect(estimateTokens(CLOUD_REASON_SYSTEM_PROMPT)).toBe(5613);
-    expect(estimateTokens(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT)).toBe(7092);
+    expect(estimateTokens(CLOUD_REASON_SYSTEM_PROMPT)).toBe(5825);
+    expect(estimateTokens(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT)).toBe(7067);
   });
 
   // The four above were the only pinned prompts. These four were not pinned by
@@ -213,7 +215,7 @@ describe('golden — measured prompt sizes', () => {
   //     eval:golden scores relevance and never runs a reason prompt at all. An
   //     unmeasured path with no pin is one where a change ships invisibly.
   it('pins the estimated token size of the prompts nothing else guards', () => {
-    expect(estimateTokens(CLOUD_V3_NOTE_SYSTEM_PROMPT)).toBe(1901);
+    expect(estimateTokens(CLOUD_V3_NOTE_SYSTEM_PROMPT)).toBe(1889);
     expect(estimateTokens(CLOUD_FEED_VERIFIER_SYSTEM_PROMPT)).toBe(1537);
     expect(estimateTokens(LOCAL_RELEVANCE_SYSTEM_PROMPT)).toBe(1119);
     expect(estimateTokens(LOCAL_REASON_SYSTEM_PROMPT)).toBe(1580);
@@ -284,12 +286,12 @@ describe('golden — measured prompt sizes', () => {
     // The tripwire. A number moving here means a prompt grew; check it against
     // the cap above before re-pinning.
     expect(SHIPPED_SYSTEM_PROMPTS.map(([n, p]) => `${n} ${wire(p)}`)).toEqual([
-      'CLOUD_RELEVANCE_SYSTEM_PROMPT 37596',
-      'CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT 58880',
-      'CLOUD_REASON_SYSTEM_PROMPT 45216',
-      'CLOUD_HEADLINE_REASON_SYSTEM_PROMPT 57154',
+      'CLOUD_RELEVANCE_SYSTEM_PROMPT 38858',
+      'CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT 58598',
+      'CLOUD_REASON_SYSTEM_PROMPT 46922',
+      'CLOUD_HEADLINE_REASON_SYSTEM_PROMPT 56962',
       'CLOUD_FEED_VERIFIER_SYSTEM_PROMPT 12512',
-      'CLOUD_V3_NOTE_SYSTEM_PROMPT 15444',
+      'CLOUD_V3_NOTE_SYSTEM_PROMPT 15342',
       'LOCAL_RELEVANCE_SYSTEM_PROMPT 9232',
       'LOCAL_REASON_SYSTEM_PROMPT 12964',
     ]);
@@ -302,7 +304,7 @@ describe('golden — measured prompt sizes', () => {
     // archive; the arm's description carries the warning. Since the retention
     // rubric (D20.6) the pre-geo arms are "current base minus the geo rule",
     // no longer byte-exact to what shipped, and still over the cap.
-    expect(wire(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT_PRE_GEO)).toBe(65926);
+    expect(wire(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT_PRE_GEO)).toBe(65794);
     expect(wire(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT_PRE_GEO)).toBeGreaterThan(CAP);
   });
 
