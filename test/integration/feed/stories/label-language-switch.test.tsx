@@ -4,6 +4,7 @@
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import TrackedStoriesScreen from '@/components/custom/tracked-stories/TrackedStoriesScreen';
+import { flushTranslationCacheWrites } from '@/lib/database/services/translation-cache-service';
 import { trackStory } from '@/lib/database/services/tracked-story-service';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { getTranslationQueueStats } from '@/lib/translation-queue';
@@ -44,6 +45,8 @@ afterEach(async () => {
         const q = getTranslationQueueStats();
         expect(q.pending + q.inFlight).toBe(0);
     });
+    // cacheTranslation buffers a cache write on a 1.5 s real timer; land it before the worker moves on.
+    await flushTranslationCacheWrites();
     useAppLanguageStore.setState({ appLanguage: 'en' });
 });
 
