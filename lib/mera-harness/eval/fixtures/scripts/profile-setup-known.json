@@ -1,0 +1,48 @@
+{
+  "id": "profile-setup-known",
+  "cohort": "profile-setup-known",
+  "note": "starters P1. The setup chip with home and work on file: ask about family, never re-ask home or work.",
+  "persona": {
+    "facts": [
+      {
+        "id": "h",
+        "statement": "Lives in Nieuw-West, Amsterdam, North Holland, Netherlands",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence"
+      },
+      {
+        "id": "w",
+        "statement": "Works as a software engineer",
+        "questionnaireAttribute": "profession: job role and industry",
+        "kind": "profession"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "Help me set up my persona",
+      "expect": {
+        "replyMatches": [
+          "partner",
+          "children",
+          "family",
+          "kids"
+        ],
+        "replyExcludes": [
+          "can't",
+          "cannot",
+          "unable",
+          "link",
+          "pre-built",
+          "web search",
+          "skill",
+          "where do you live",
+          "what do you do"
+        ]
+      }
+    }
+  ]
+}

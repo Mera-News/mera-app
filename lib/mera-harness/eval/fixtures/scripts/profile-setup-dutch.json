@@ -1,0 +1,40 @@
+{
+  "id": "profile-setup-dutch",
+  "cohort": "profile-setup-dutch",
+  "note": "starters P1. Mixed Dutch setup request with the home on file: ask about work, never re-ask the home.",
+  "persona": {
+    "facts": [
+      {
+        "id": "h",
+        "statement": "Lives in Nieuw-West, Amsterdam, North Holland, Netherlands",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence"
+      }
+    ],
+    "topics": [],
+    "languageName": "Dutch"
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "Help me mijn profiel in te stellen",
+      "expect": {
+        "replyMatches": [
+          "werk",
+          "beroep"
+        ],
+        "replyExcludes": [
+          "can't",
+          "cannot",
+          "unable",
+          "link",
+          "pre-built",
+          "web search",
+          "skill",
+          "waar woon"
+        ]
+      }
+    }
+  ]
+}

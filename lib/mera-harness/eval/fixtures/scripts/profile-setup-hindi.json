@@ -1,0 +1,33 @@
+{
+  "id": "profile-setup-hindi",
+  "cohort": "profile-setup-hindi",
+  "note": "starters P1. The setup chip typed in Hindi with nothing on file: a Devanagari reply asking where they live.",
+  "persona": {
+    "facts": [],
+    "topics": [],
+    "languageName": "Hindi"
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "मेरी प्रोफ़ाइल सेट करने में मदद करो",
+      "expect": {
+        "replyMatches": [
+          "कहाँ रहते",
+          "कहां रहते"
+        ],
+        "replyExcludes": [
+          "can't",
+          "cannot",
+          "unable",
+          "link",
+          "pre-built",
+          "web search",
+          "skill"
+        ],
+        "replyScript": "devanagari"
+      }
+    }
+  ]
+}

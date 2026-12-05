@@ -1,0 +1,31 @@
+{
+  "id": "profile-setup-empty",
+  "cohort": "profile-setup-empty",
+  "note": "starters P1. The Profile chat's setup chip with nothing on file: no refusal, no link boilerplate, one question about where they live.",
+  "persona": {
+    "facts": [],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "Help me set up my persona",
+      "expect": {
+        "replyMatches": [
+          "where do you live",
+          "where you live"
+        ],
+        "replyExcludes": [
+          "can't",
+          "cannot",
+          "unable",
+          "link",
+          "pre-built",
+          "web search",
+          "skill"
+        ]
+      }
+    }
+  ]
+}
