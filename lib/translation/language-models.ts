@@ -40,6 +40,8 @@ export interface ModelsState {
   outcome: ModelOutcome | null;
   /** The app language just picked: its download toast speaks that language, not the one being left. */
   switchTo: string | null;
+  /** A screen that shows the download itself (first launch's language list) holds the download toast back. */
+  quiet: boolean;
 }
 
 const initialState = (): ModelsState => ({
@@ -50,6 +52,7 @@ const initialState = (): ModelsState => ({
   run: [],
   outcome: null,
   switchTo: null,
+  quiet: false,
 });
 
 export const useLanguageModels = create<ModelsState>(initialState);

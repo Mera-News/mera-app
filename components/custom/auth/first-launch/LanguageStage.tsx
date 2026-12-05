@@ -18,7 +18,7 @@ import { languageCheckStatus } from '@/lib/algorithms/system-check';
 import { useLanguageSwitch, type LanguageSwitchResult } from '@/lib/hooks/use-language-switch';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { RTL_LANGUAGES } from '@/lib/supported-languages';
-import { downloadsSilently, getModels, mlkitCodeOf, noteSwitchTarget, usesMlKit } from '@/lib/translation/language-models';
+import { downloadsSilently, getModels, mlkitCodeOf, noteSwitchTarget, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import { useStartupModels } from '@/lib/translation/use-startup-models';
 import { useColors } from '@/lib/theme/tokens';
 import {
@@ -59,6 +59,12 @@ export default function LanguageStage({ canUsePhone, onContinue, starting }: Lan
     const languages = useMemo(() => offeredLanguages(phones, null), [phones]);
     const toast = useToast();
     const android = Platform.OS === 'android';
+
+    // The list shows its own loader, Continue and retry, so the download toast stays out of this screen.
+    useEffect(() => {
+        useLanguageModels.setState({ quiet: true });
+        return () => useLanguageModels.setState({ quiet: false });
+    }, []);
 
     const [picked, setPicked] = useState<string | null>(null);
     const [failedCode, setFailedCode] = useState<string | null>(null);

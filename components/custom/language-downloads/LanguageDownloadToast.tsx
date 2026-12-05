@@ -72,13 +72,14 @@ export default function LanguageDownloadToast() {
   // Also re-evaluated as the count or the named language moves, so a swiped-away card may come back.
   const progressTick = useLanguageModels((s) => `${s.bulkCodes.filter((c) => s.states[c] === 'onPhone').length}:${shownCode(s.run, s.current)}`);
   const outcome = useLanguageModels((s) => s.outcome);
+  const quiet = useLanguageModels((s) => s.quiet);
   const showing = useRef<'one' | 'all' | 'end' | null>(null);
   const lastSeq = useRef(outcome?.seq ?? 0);
   // Download all ended while the app was away and no notification went out: the toast waits for the return.
   const owed = useRef(false);
 
   useEffect(() => {
-    const want = bulk ? 'all' : getting ? 'one' : null;
+    const want = quiet ? null : bulk ? 'all' : getting ? 'one' : null;
     if (want) {
       if (showing.current !== want || !isActive(LANGUAGE_DOWNLOAD_TOAST_ID)) {
         show({ id: LANGUAGE_DOWNLOAD_TOAST_ID, duration: null, render: () => <ProgressBody all={want === 'all'} /> });
@@ -88,11 +89,12 @@ export default function LanguageDownloadToast() {
       close(LANGUAGE_DOWNLOAD_TOAST_ID);
       showing.current = null;
     }
-  }, [bulk, getting, progressTick]);
+  }, [bulk, getting, progressTick, quiet]);
 
   useEffect(() => {
     if (!outcome || outcome.seq === lastSeq.current) return;
     lastSeq.current = outcome.seq;
+    if (quiet) return;
     // iOS reports 'inactive' under Control Center or a system alert, with the app still on screen.
     const away = AppState.currentState === 'background';
     if (outcome.kind === 'allReady' && away) {
@@ -103,7 +105,7 @@ export default function LanguageDownloadToast() {
     if (outcome.kind === 'ready' && away) return;
     showEnd(outcome.kind, outcome.code, outcome.codes, outcome.lng);
     showing.current = 'end';
-  }, [outcome]);
+  }, [outcome, quiet]);
 
   useEffect(() => {
     const sub = AppState.addEventListener('change', (next) => {
