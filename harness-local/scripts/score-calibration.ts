@@ -130,23 +130,25 @@ function selftest(): number {
   ck('CONTROL: a reason-row rescore overrides pass 1 (KEEP 0.8 -> 0.3 fails)', !run(resc).find((r) => r.articleId === 'k')!.ok);
   ck('empty run reports no repeats and fails', !run([]).find((r) => r.articleId === 'k')!.ok);
 
-  // the committed fixture
-  const path = join(__dirname, '..', 'fixtures', 'calibration-tangential.json');
-  const raw = readFileSync(path, 'utf8');
-  const real = JSON.parse(raw) as CalibrationFixture;
-  const ids = new Set(real.articles.map((a) => a.articleId));
-  ck('fixture: unique ids', ids.size === real.articles.length);
-  ck('fixture: every article has a group target', real.articles.every((a) => ['KEEP', 'MAYBE', 'CUT', 'HIDDEN'].includes(a.calibration?.group)));
-  const n = (g: string) => real.articles.filter((a) => a.calibration.group === g).length;
-  ck('fixture: 3 KEEP, 4 MAYBE, 14 CUT, 14 HIDDEN', n('KEEP') === 3 && n('MAYBE') === 4 && n('CUT') === 14 && n('HIDDEN') === 14);
-  ck('fixture: the ended-trip fact is present', real.personaFacts.some((p) => /Slush/.test(p.statement)));
+  // the committed fixtures
   const words = loadPrivateWords();
-  if (!words || words.length === 0) {
-    console.log('SKIP  fixture: no owner-private words (no private-words file; set MERA_PRIVATE_WORDS_FILE)');
-  } else {
-    const leak = new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
-    ck('fixture: no owner-private words', !leak.test(raw));
-    ck('CONTROL: the privacy check fires on a planted leak', leak.test(`${raw} ${words[0]}`));
+  if (!words || words.length === 0) console.log('SKIP  fixtures: no owner-private words (no private-words file; set MERA_PRIVATE_WORDS_FILE)');
+  for (const name of ['calibration-tangential.json', 'calibration-speculative.json']) {
+    const raw = readFileSync(join(__dirname, '..', 'fixtures', name), 'utf8');
+    const real = JSON.parse(raw) as CalibrationFixture;
+    const ids = new Set(real.articles.map((a) => a.articleId));
+    ck(`${name}: unique ids`, ids.size === real.articles.length);
+    ck(`${name}: every article has a group target`, real.articles.every((a) => ['KEEP', 'MAYBE', 'CUT', 'HIDDEN'].includes(a.calibration?.group)));
+    ck(`${name}: the ended-trip fact is present`, real.personaFacts.some((p) => /Slush/.test(p.statement)));
+    if (words && words.length > 0) {
+      const leak = new RegExp(words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'i');
+      ck(`${name}: no owner-private words`, !leak.test(raw));
+      ck(`CONTROL: the privacy check fires on a planted leak in ${name}`, leak.test(`${raw} ${words[0]}`));
+    }
+    if (name === 'calibration-tangential.json') {
+      const n = (g: string) => real.articles.filter((a) => a.calibration.group === g).length;
+      ck('fixture: 3 KEEP, 4 MAYBE, 14 CUT, 14 HIDDEN', n('KEEP') === 3 && n('MAYBE') === 4 && n('CUT') === 14 && n('HIDDEN') === 14);
+    }
   }
 
   console.log(f === 0 ? '\nALL PASS' : `\n${f} FAILURE(S)`);

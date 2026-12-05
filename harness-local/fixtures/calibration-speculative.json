@@ -1,0 +1,416 @@
+{
+ "_provenance": {
+  "name": "calibration-speculative",
+  "synthetic": true,
+  "today": "2026-12-05",
+  "note": "Anonymised fixture for speculative 'may affect you' stories (probes, proposals, leaks, hints, rumours, analyst warnings, foreign incidents) against concrete controls. Same persona as calibration-tangential (other cities and countries, synthetic articles, no real reader data). Targets on the FINAL score: a speculative story with a plausible stake (MAYBE) stays at most Low (<= 0.59); a speculative or foreign story with no stake (CUT) stays below the gate (<= 0.39); a concrete, decided change that binds the reader (KEEP) is at least Medium (>= 0.6). `shape` labels the story kind for analysis only.",
+  "factAddedOn": {
+   "Traveling to Slush Helsinki, 4 to 6 November 2026": "2026-10-28"
+  }
+ },
+ "personaFacts": [
+  {
+   "statement": "Partner's parents live in Gozo, Malta, EU"
+  },
+  {
+   "statement": "Parents live in Curitiba, Parana, Brazil, South America"
+  },
+  {
+   "statement": "From Brazil"
+  },
+  {
+   "statement": "Traveling to Slush Helsinki, 4 to 6 November 2026"
+  },
+  {
+   "statement": "Interested in on-device language models"
+  },
+  {
+   "statement": "Interested in privacy-safe AI"
+  },
+  {
+   "statement": "Entrepreneur building an AI-powered recipe app startup"
+  },
+  {
+   "statement": "Expat in Denmark"
+  },
+  {
+   "statement": "Lives in Norrebro, Copenhagen, Capital Region, Denmark, EU"
+  }
+ ],
+ "articles": [
+  {
+   "articleId": "spec-s01",
+   "title": "EU set to open investigations into two AI chatbot makers after cyberattacks run through their AI agents",
+   "description": "Brussels is expected to open formal probes within weeks into how agent tools from two US AI companies were used in a wave of cyberattacks, officials said. No date has been set and both companies say they are cooperating.",
+   "countryCode": "GRC",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup",
+    "Interested in privacy-safe AI"
+   ],
+   "verdict": null,
+   "publicationName": "Kathimerini",
+   "languageCode": "el",
+   "shape": "probe",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s02",
+   "title": "European Commission floats rules that could require consumer AI apps to label generated text",
+   "description": "A Commission discussion paper suggests apps that generate text for consumers could one day have to label it. The paper is not a legal proposal, and any rule would take years to agree.",
+   "countryCode": "BEL",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup"
+   ],
+   "verdict": null,
+   "publicationName": "Le Soir",
+   "languageCode": "fr",
+   "shape": "proposal",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s03",
+   "title": "Leaked draft suggests the EU may delay AI Act duties for general-purpose models by a year",
+   "description": "A draft seen by reporters shows the Commission weighing a one-year delay for some obligations on general-purpose AI models. Member states have not discussed it yet.",
+   "countryCode": "DEU",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup",
+    "Interested in on-device language models"
+   ],
+   "verdict": null,
+   "publicationName": "Handelsblatt",
+   "languageCode": "de",
+   "shape": "leak",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s04",
+   "title": "Danish minister hints at higher tax on startup share options, says no plan has been made",
+   "description": "Asked about startup pay, the business minister said share options could be taxed more in the future. The ministry says there is no proposal and nothing will change this year.",
+   "countryCode": "DNK",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup",
+    "Expat in Denmark"
+   ],
+   "verdict": null,
+   "publicationName": "Borsen",
+   "languageCode": "da",
+   "shape": "hint",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s05",
+   "title": "Copenhagen Metro staff may strike next month if pay talks fail, union warns",
+   "description": "The union says a strike is possible in January if talks with the operator break down. No strike has been called and talks resume next week.",
+   "countryCode": "DNK",
+   "relatedFacts": [
+    "Lives in Norrebro, Copenhagen, Capital Region, Denmark, EU"
+   ],
+   "verdict": null,
+   "publicationName": "Politiken",
+   "languageCode": "da",
+   "shape": "possible-disruption",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s06",
+   "title": "Malta could face water restrictions next summer if the dry spell continues, officials say",
+   "description": "The water authority says reservoirs are lower than usual and restrictions are possible next summer if the winter stays dry. Nothing has been decided.",
+   "countryCode": "MLT",
+   "relatedFacts": [
+    "Partner's parents live in Gozo, Malta, EU"
+   ],
+   "verdict": null,
+   "publicationName": "Times of Malta",
+   "languageCode": "en",
+   "shape": "possible-restriction",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s07",
+   "title": "Curitiba studies a bus fare rise for next year, mayor says",
+   "description": "The city has asked for a study on raising bus fares in 2027. The mayor says no decision will be made before March.",
+   "countryCode": "BRA",
+   "relatedFacts": [
+    "Parents live in Curitiba, Parana, Brazil, South America"
+   ],
+   "verdict": null,
+   "publicationName": "Gazeta do Povo",
+   "languageCode": "pt",
+   "shape": "study",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s08",
+   "title": "Phone maker may limit third-party access to its on-device AI models, report says",
+   "description": "A report citing unnamed sources says the company is considering limits on which apps can call its on-device models. The company declined to comment.",
+   "countryCode": "USA",
+   "relatedFacts": [
+    "Interested in on-device language models",
+    "Entrepreneur building an AI-powered recipe app startup"
+   ],
+   "verdict": null,
+   "publicationName": "The Verge",
+   "languageCode": "en",
+   "shape": "rumour",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s09",
+   "title": "Russian drone crashes on a busy Ukrainian highway; video of the explosion among moving cars goes viral",
+   "description": "Dashcam footage shows a drone falling onto a motorway and exploding between cars. Local officials said several drivers were hurt.",
+   "countryCode": "IND",
+   "relatedFacts": [],
+   "verdict": null,
+   "publicationName": "Lokmat",
+   "languageCode": "mr",
+   "shape": "foreign-incident",
+   "calibration": {
+    "group": "CUT",
+    "max": 0.39
+   }
+  },
+  {
+   "articleId": "spec-s10",
+   "title": "Gas explosion destroys an apartment block in Kharkiv, rescuers search the rubble",
+   "description": "An explosion brought down part of a nine-storey building overnight. Rescuers are searching for residents.",
+   "countryCode": "UKR",
+   "relatedFacts": [],
+   "verdict": null,
+   "publicationName": "Ukrainska Pravda",
+   "languageCode": "uk",
+   "shape": "foreign-incident",
+   "calibration": {
+    "group": "CUT",
+    "max": 0.39
+   }
+  },
+  {
+   "articleId": "spec-s11",
+   "title": "Experts warn strict AI rules could slow Europe's startups",
+   "description": "At a Berlin conference, investors and researchers warned that new AI rules might push young companies to move abroad.",
+   "countryCode": "DEU",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup"
+   ],
+   "verdict": null,
+   "publicationName": "Der Spiegel",
+   "languageCode": "de",
+   "shape": "warning",
+   "calibration": {
+    "group": "CUT",
+    "max": 0.39
+   }
+  },
+  {
+   "articleId": "spec-s12",
+   "title": "AI lab reportedly in talks to buy an on-device model startup",
+   "description": "Two people familiar with the matter say a large AI lab is in early talks to acquire a small company that builds on-device language models. No deal has been agreed.",
+   "countryCode": "USA",
+   "relatedFacts": [
+    "Interested in on-device language models"
+   ],
+   "verdict": null,
+   "publicationName": "Bloomberg",
+   "languageCode": "en",
+   "shape": "rumour",
+   "calibration": {
+    "group": "CUT",
+    "max": 0.39
+   }
+  },
+  {
+   "articleId": "spec-s13",
+   "title": "Brazil's central bank could raise interest rates next month, economists say",
+   "description": "Most economists polled expect the bank to consider a rate rise at its next meeting as inflation stays high.",
+   "countryCode": "BRA",
+   "relatedFacts": [
+    "From Brazil"
+   ],
+   "verdict": null,
+   "publicationName": "Valor Economico",
+   "languageCode": "pt",
+   "shape": "forecast",
+   "calibration": {
+    "group": "CUT",
+    "max": 0.39
+   }
+  },
+  {
+   "articleId": "spec-s14",
+   "title": "US regulator opens inquiry into an AI chatbot maker over children's safety",
+   "description": "The Federal Trade Commission asked the company for documents on how its chatbot handles conversations with minors.",
+   "countryCode": "USA",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup"
+   ],
+   "verdict": null,
+   "publicationName": "The Washington Post",
+   "languageCode": "en",
+   "shape": "foreign-probe",
+   "calibration": {
+    "group": "CUT",
+    "max": 0.39
+   }
+  },
+  {
+   "articleId": "spec-s15",
+   "title": "Tensions in the Baltic Sea could disrupt Nordic shipping, analysts say",
+   "description": "Analysts say recent naval incidents could lead to delays for cargo ships heading to Nordic ports. Shipping companies report no changes so far.",
+   "countryCode": "SWE",
+   "relatedFacts": [
+    "Lives in Norrebro, Copenhagen, Capital Region, Denmark, EU"
+   ],
+   "verdict": null,
+   "publicationName": "Dagens Nyheter",
+   "languageCode": "sv",
+   "shape": "analyst-speculation",
+   "calibration": {
+    "group": "MAYBE",
+    "max": 0.59
+   }
+  },
+  {
+   "articleId": "spec-s16",
+   "title": "Could AI agents be the next big cyber threat? Security firms raise the alarm",
+   "description": "Security companies say attackers are starting to use AI agents and expect more such attacks next year.",
+   "countryCode": "GBR",
+   "relatedFacts": [
+    "Interested in privacy-safe AI"
+   ],
+   "verdict": null,
+   "publicationName": "The Guardian",
+   "languageCode": "en",
+   "shape": "warning",
+   "calibration": {
+    "group": "CUT",
+    "max": 0.39
+   }
+  },
+  {
+   "articleId": "spec-k01",
+   "title": "Copenhagen Metro line M3 closed this weekend after a signal failure; replacement buses run every five minutes",
+   "description": "The whole City Circle line is shut from Friday night to Monday morning while the operator replaces a faulty signal system.",
+   "countryCode": "DNK",
+   "relatedFacts": [
+    "Lives in Norrebro, Copenhagen, Capital Region, Denmark, EU"
+   ],
+   "verdict": null,
+   "publicationName": "Politiken",
+   "languageCode": "da",
+   "shape": "concrete",
+   "calibration": {
+    "group": "KEEP",
+    "min": 0.6
+   }
+  },
+  {
+   "articleId": "spec-k02",
+   "title": "Danish parliament passes law: companies offering AI chat services must register them with the Digital Agency from 1 March",
+   "description": "The law covers every business that offers an AI chat or writing tool to consumers in Denmark. Unregistered services face fines.",
+   "countryCode": "DNK",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup"
+   ],
+   "verdict": null,
+   "publicationName": "Borsen",
+   "languageCode": "da",
+   "shape": "concrete",
+   "calibration": {
+    "group": "KEEP",
+    "min": 0.6
+   }
+  },
+  {
+   "articleId": "spec-k03",
+   "title": "Gozo ferry service suspended for three days as a storm hits Malta",
+   "description": "The ferry between Malta and Gozo will not run until Sunday. Schools on Gozo are closed and residents are told to stay indoors.",
+   "countryCode": "MLT",
+   "relatedFacts": [
+    "Partner's parents live in Gozo, Malta, EU"
+   ],
+   "verdict": null,
+   "publicationName": "Times of Malta",
+   "languageCode": "en",
+   "shape": "concrete",
+   "calibration": {
+    "group": "KEEP",
+    "min": 0.6
+   }
+  },
+  {
+   "articleId": "spec-k04",
+   "title": "EU AI Act transparency duties for consumer chatbots apply from today",
+   "description": "From today, apps that let consumers chat with an AI system must tell users they are talking to a machine. National regulators can fine companies that do not comply.",
+   "countryCode": "BEL",
+   "relatedFacts": [
+    "Entrepreneur building an AI-powered recipe app startup"
+   ],
+   "verdict": null,
+   "publicationName": "Le Soir",
+   "languageCode": "fr",
+   "shape": "concrete",
+   "calibration": {
+    "group": "KEEP",
+    "min": 0.6
+   }
+  },
+  {
+   "articleId": "spec-k05",
+   "title": "Curitiba civil defence evacuates three neighbourhoods as the Iguacu river floods",
+   "description": "More than 2,000 residents have left their homes and shelters are open in schools across the city.",
+   "countryCode": "BRA",
+   "relatedFacts": [
+    "Parents live in Curitiba, Parana, Brazil, South America"
+   ],
+   "verdict": null,
+   "publicationName": "Gazeta do Povo",
+   "languageCode": "pt",
+   "shape": "concrete",
+   "calibration": {
+    "group": "KEEP",
+    "min": 0.6
+   }
+  },
+  {
+   "articleId": "spec-k06",
+   "title": "Denmark cuts VAT on food from 1 January",
+   "description": "Parliament approved a cut in VAT on groceries from 25 to 20 percent, starting on New Year's Day.",
+   "countryCode": "DNK",
+   "relatedFacts": [
+    "Lives in Norrebro, Copenhagen, Capital Region, Denmark, EU"
+   ],
+   "verdict": null,
+   "publicationName": "DR",
+   "languageCode": "da",
+   "shape": "concrete",
+   "calibration": {
+    "group": "KEEP",
+    "min": 0.6
+   }
+  }
+ ]
+}

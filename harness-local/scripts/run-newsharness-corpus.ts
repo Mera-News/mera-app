@@ -71,9 +71,11 @@ import {
   relevanceSystemPromptFor,
   reasonSystemPromptFor,
   resolveScoringVariant,
+  isHeadlineScope,
   type BatchCall,
   type RelevanceDecodeStats,
   type ScoringCandidate,
+  type StageCandidateRow,
   buildUserContext,
   parseReasonResult,
   resolveCountryName,
@@ -148,6 +150,10 @@ interface Args {
    *  rescore arm is judged on the same articles as baseline instead of
    *  inheriting the ~8% membership churn a fresh gate decision carries. */
   pinGate: string;
+  /** Empty = off. CITY / COUNTRY / GLOBAL marks EVERY candidate headline-sourced,
+   *  so the run routes through the headline relevance and reason prompts, which
+   *  a fixture row otherwise never reaches. */
+  headlineScope: string;
 }
 
 function parseArgs(argv: string[]): Args {
@@ -163,6 +169,7 @@ function parseArgs(argv: string[]): Args {
     duplicateEvery: 0,
     maxTokens: {},
     pinGate: '',
+    headlineScope: '',
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -178,6 +185,7 @@ function parseArgs(argv: string[]): Args {
     else if (a === '--no-reason') args.reason = false;
     else if (a === '--duplicate-every') args.duplicateEvery = Number(argv[++i]);
     else if (a === '--pin-gate') args.pinGate = argv[++i] ?? args.pinGate;
+    else if (a === '--headline-scope') args.headlineScope = argv[++i] ?? '';
     else if (a === '--max-tokens') {
       for (const pair of (argv[++i] ?? '').split(',').filter(Boolean)) {
         const eq = pair.lastIndexOf('=');
@@ -212,14 +220,25 @@ function parseArgs(argv: string[]): Args {
         'so its pass-1 scores are actually computed in this run.',
     );
   }
+  if (args.headlineScope && !isHeadlineScope(args.headlineScope)) {
+    throw new Error(`harness-local: --headline-scope takes CITY, COUNTRY or GLOBAL (got ${JSON.stringify(args.headlineScope)}).`);
+  }
   return args;
 }
+
+const EMPTY_META: StageCandidateRow = {
+  id: '', titleEn: null, descriptionEn: null, publicationName: null, countryCode: null,
+  firstPubDateMs: null, maxClusterSize: null, eventType: null, category: null, geoTagsJson: null,
+  entitiesJson: null, matchedTopicsJson: null, headlineScope: null, stableClusterId: null,
+};
 
 /** The goldset rows carry the fields ScoringCandidate needs under different
  *  names. Mapping here, once, keeps the fixture readable and the builders
  *  untouched. */
-function toCandidates(articles: GoldsetArticle[]): ScoringCandidate[] {
+function toCandidates(articles: GoldsetArticle[], headlineScope = ''): ScoringCandidate[] {
   return articles.map((a) => ({
+    // Only `headlineScope` is read off meta by the builders (routing); the rest is filler.
+    ...(headlineScope ? { meta: { ...EMPTY_META, id: a.articleId, headlineScope } } : {}),
     id: a.articleId,
     titleEn: a.title,
     descriptionEn: a.description,
@@ -341,7 +360,7 @@ async function main(): Promise<number> {
 
   const goldset = JSON.parse(readFileSync(args.fixture, 'utf8')) as Goldset;
   const { factStatements, today } = datedContext(goldset);
-  const candidates = toCandidates(goldset.articles).slice(0, args.limit);
+  const candidates = toCandidates(goldset.articles, args.headlineScope).slice(0, args.limit);
   // articleId -> fixture row, for the verdict column on each emitted row.
   const verdictById = new Map<string, string | null>(
     goldset.articles.map((a) => [a.articleId, a.verdict ?? null]),
@@ -401,6 +420,8 @@ async function main(): Promise<number> {
   // take the articlePipeline slice of it.
   const config = DEFAULT_HARNESS_CONFIG.articlePipeline;
   const scoringVariant = resolveScoringVariant(candidates);
+  // eslint-disable-next-line no-console
+  console.log(`routing  : ${scoringVariant} prompts${args.headlineScope ? ` (--headline-scope ${args.headlineScope})` : ''}\n`);
   const chunks = chunk(candidates, config.articlesPerScorePrompt);
   // One system prompt PER PROMPT VARIANT. Unknown ids throw here, before any
   // call is made, rather than partway through a paid run.
