@@ -1,8 +1,8 @@
 // The languages the one language list offers (LanguageNameList.tsx):
 // English and those this phone can translate into (owner rule: a language the
 // phone cannot translate into is never offered). Order: every language the
-// phone is set to, in the phone's own order, then English, then the rest by
-// English name. Settings passes the language the app is IN as `current`, so
+// phone is set to, in the phone's own order, then the rest (English included) by
+// number of speakers (SPEAKER_ORDER). Settings passes the language the app is IN as `current`, so
 // it is always listed: a reader never finds their own language missing.
 // First launch passes null, so its list stays strictly filtered.
 import { getLocales } from 'expo-localization';
@@ -11,6 +11,14 @@ import { canTranslateIntoLanguage } from '@/lib/translation-service';
 
 // VoiceOver names languages by Apple's codes, which differ from ours for two of them.
 const APPLE_CODES: Record<string, string> = { no: 'nb', tl: 'fil' };
+
+// approx. total speakers (L1+L2), Ethnologue-style estimates; order only
+export const SPEAKER_ORDER = [
+    'en', 'zh-Hans', 'hi', 'es', 'ar', 'fr', 'bn', 'pt', 'ru', 'ur', 'id', 'de', 'ja', 'mr', 'te', 'tr', 'ta', 'vi',
+    'tl', 'ko', 'sw', 'fa', 'ms', 'it', 'th', 'gu', 'kn', 'pl', 'uk', 'zh-Hant', 'nl', 'ro', 'af', 'el', 'hu', 'ht',
+    'sv', 'cs', 'he', 'ca', 'bg', 'sq', 'da', 'fi', 'sk', 'no', 'be', 'hr', 'ka', 'gl', 'lt', 'eo', 'ga', 'sl', 'lv',
+    'mk', 'et', 'cy', 'mt', 'is',
+];
 
 /** The phone's languages as app-language codes, in the phone's order, each once. */
 export function phoneLanguages(): string[] {
@@ -25,7 +33,10 @@ export function offeredLanguages(phones: string | readonly string[], current: st
     );
     const rank = (code: string) => {
         const i = phoneList.indexOf(code);
-        return i >= 0 ? i : code === 'en' ? phoneList.length : phoneList.length + 1;
+        if (i >= 0) return i;
+        const s = SPEAKER_ORDER.indexOf(code);
+        // A code missing from SPEAKER_ORDER sorts last; the stable sort keeps SUPPORTED_LANGUAGES' English-name order.
+        return phoneList.length + (s >= 0 ? s : SPEAKER_ORDER.length);
     };
     return offered
         .map((l) => ({ code: l.code, endonym: l.endonym, accessibilityLanguage: APPLE_CODES[l.code] ?? l.code }))

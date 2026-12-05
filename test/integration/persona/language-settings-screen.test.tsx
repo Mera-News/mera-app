@@ -8,6 +8,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { initI18nEn, setAppState, useFakeClock } from '@/test/helpers';
 import LanguageSettingsScreen from '@/components/custom/config-mera/LanguageSettingsScreen';
+import { getLocales } from 'expo-localization';
 import i18n from '@/lib/i18n';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { COLORS } from '@/lib/theme/tokens';
@@ -67,6 +68,8 @@ it('shows the current language picked, and tapping it does nothing', async () =>
 
 it('a pick locks Back, shows the banner (the Apple sheet, zh-TW on iOS) and Cancel, and Cancel leaves the language as it was', async () => {
     const onBack = jest.fn();
+    // Phone languages lead the list, which keeps Traditional Chinese inside the rendered window.
+    jest.mocked(getLocales).mockReturnValue([{ languageTag: 'zh-Hant-TW' }] as never);
     await render(<LanguageSettingsScreen onBack={onBack} />);
 
     await fireEvent.press(screen.getByTestId('language-option-zh-Hant'));

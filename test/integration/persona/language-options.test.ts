@@ -5,7 +5,8 @@ import { Platform } from 'react-native';
 // Loaded here, not lazily by the setup's beforeEach: test/helpers/screen.ts registers RNTL hooks on first import.
 import '@/test/helpers';
 import { getLocales } from 'expo-localization';
-import { offeredLanguages, phoneLanguages } from '@/components/custom/auth/language-options';
+import { SUPPORTED_LANGUAGES } from '@/lib/supported-languages';
+import { SPEAKER_ORDER, offeredLanguages, phoneLanguages } from '@/components/custom/auth/language-options';
 import { __resetOSMajorCacheForTests } from '@/lib/translation-service';
 
 // A getter, so translation-service reads whatever OS version the case set when it first asks.
@@ -39,10 +40,10 @@ describe('offeredLanguages', () => {
 
         it('offers English and what the phone can translate into, phone first, English second', () => {
             expect(codes('de', 'de')).toEqual([
-                'de', 'en', 'ar', 'zh-Hans', 'zh-Hant', 'fr', 'it', 'ja', 'ko', 'pt', 'ru', 'es',
+                'de', 'en', 'zh-Hans', 'es', 'ar', 'fr', 'pt', 'ru', 'ja', 'ko', 'it', 'zh-Hant',
             ]);
             expect(codes('en', 'en')).toEqual([
-                'en', 'ar', 'zh-Hans', 'zh-Hant', 'fr', 'de', 'it', 'ja', 'ko', 'pt', 'ru', 'es',
+                'en', 'zh-Hans', 'es', 'ar', 'fr', 'pt', 'ru', 'de', 'ja', 'ko', 'it', 'zh-Hant',
             ]);
         });
 
@@ -84,7 +85,7 @@ describe('offeredLanguages', () => {
 });
 
 describe('offeredLanguages order', () => {
-    it('lists every phone language in the phone\'s order, then English, then the rest by English name', () => {
+    it('lists every phone language in the phone\'s order, then the rest by number of speakers', () => {
         (Platform as { OS: string }).OS = 'android';
         jest.mocked(getLocales).mockReturnValue([
             { languageTag: 'nb-NO' },
@@ -94,8 +95,9 @@ describe('offeredLanguages order', () => {
         const offered = offeredLanguages(phoneLanguages(), null);
 
         expect(phoneLanguages()).toEqual(['no', 'tl']);
-        expect(offered.slice(0, 3).map((l) => l.code)).toEqual(['no', 'tl', 'en']);
-        expect(offered[3].code).toBe('af');
+        const order = offered.map((l) => l.code);
+        expect(order.slice(0, 7)).toEqual(['no', 'tl', 'en', 'zh-Hans', 'hi', 'es', 'ar']);
+        expect(order.slice(-2)).toEqual(['mt', 'is']);
         expect(offered.find((l) => l.code === 'no')).toMatchObject({ endonym: 'Norsk', accessibilityLanguage: 'nb' });
         expect(offered.find((l) => l.code === 'tl')?.accessibilityLanguage).toBe('fil');
         expect(offered.find((l) => l.code === 'zh-Hant')?.accessibilityLanguage).toBe('zh-Hant');
@@ -110,5 +112,11 @@ describe('offeredLanguages order', () => {
         ] as never);
 
         expect(phoneLanguages()).toEqual(['de']);
+    });
+});
+
+describe('SPEAKER_ORDER', () => {
+    it('covers every supported language exactly once', () => {
+        expect([...SPEAKER_ORDER].sort()).toEqual(SUPPORTED_LANGUAGES.map((l) => l.code).sort());
     });
 });

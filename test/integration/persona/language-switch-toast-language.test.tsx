@@ -8,7 +8,7 @@ const platform = Platform as { OS: string };
 const mockFake = { have: new Set<string>(['en']), gates: new Map<string, { ok: () => void; fail: () => void }>() };
 jest.mock('@/lib/lang-packs', () => ({
   __esModule: true,
-  mlkitLanguages: () => ['en', 'hi', 'nl'],
+  mlkitLanguages: () => ['en', 'hi', 'es'],
   downloadedModels: async () => [...mockFake.have],
   downloadModel: (code: string) =>
     new Promise<void>((resolve, reject) => {
@@ -49,7 +49,7 @@ const Front = () => {
 const flush = async () => {
   for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
 };
-const nl = () => getNativeLanguageName('nl') ?? 'nl';
+const nl = () => getNativeLanguageName('es') ?? 'es';
 const mount = () =>
   render(
     <>
@@ -74,9 +74,9 @@ beforeEach(async () => {
 
 it('a cancelled switch leaves the progress toast in the language the reader is in', async () => {
   await mount();
-  await fireEvent.press(screen.getByTestId('language-option-nl'));
+  await fireEvent.press(screen.getByTestId('language-option-es'));
   await act(flush);
-  expect(screen.getByText(i18n.t('languageDownloads.getting', { language: nl(), lng: 'nl' }))).toBeTruthy();
+  expect(screen.getByText(i18n.t('languageDownloads.getting', { language: nl(), lng: 'es' }))).toBeTruthy();
 
   await fireEvent.press(screen.getByTestId('language-switch-cancel'));
   await act(flush);
@@ -86,10 +86,10 @@ it('a cancelled switch leaves the progress toast in the language the reader is i
 
 it('a failed switch shows the failure card and Try again in the language the reader is in', async () => {
   await mount();
-  await fireEvent.press(screen.getByTestId('language-option-nl'));
+  await fireEvent.press(screen.getByTestId('language-option-es'));
   await act(flush);
   await act(async () => {
-    mockFake.gates.get('nl')?.fail();
+    mockFake.gates.get('es')?.fail();
     await flush();
   });
   expect(useAppLanguageStore.getState().appLanguage).toBe('hi');

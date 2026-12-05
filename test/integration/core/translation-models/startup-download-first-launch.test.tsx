@@ -13,7 +13,7 @@ jest.mock('expo-modules-core', () => ({
   requireOptionalNativeModule: (n: string) =>
     n === 'MeraLangPacks'
       ? {
-          mlkitLanguages: () => ['en', 'fr', 'nl'],
+          mlkitLanguages: () => ['en', 'fr', 'es'],
           downloadedModels: async () => [...mockFake.have],
           async downloadModel(code: string) {
             await new Promise((r) => setTimeout(r, mockFake.downloadMs));
@@ -107,7 +107,7 @@ it('after a failed startup download, picking another language shows its loader, 
 
   mockFake.failDownload = false;
   mockFake.downloadMs = 60_000;
-  await fireEvent.press(screen.getByTestId('auth-language-nl'));
+  await fireEvent.press(screen.getByTestId('auth-language-es'));
   await tick(1_000);
   expect(screen.queryByTestId('auth-language-retry')).toBeNull();
   expect(screen.getByTestId('auth-language-loader')).toBeTruthy();
