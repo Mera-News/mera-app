@@ -10,7 +10,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const LOCALES_DIR = path.resolve(__dirname, '../../../../lib/locales');
-const NON_LATIN = new Set(['ar', 'hi', 'ja', 'ko', 'ru', 'uk', 'th', 'zh-CN', 'zh-TW']);
+const NON_LATIN = new Set(['ar', 'hi', 'ja', 'ko', 'ru', 'uk', 'th', 'zh-CN', 'zh-TW',
+  // MLKit locales; brand forms (app / assistant) live in .state/mlkit-langs/brand-forms.json:
+  // be Мера Ньюз/Мера, bg Мера Нюз/Мера, bn মেরা নিউজ/মেরা, el Μέρα Νιουζ/Μέρα, fa میرا نیوز/میرا,
+  // gu મેરા ન્યૂઝ/મેરા, he מירה ניוז/מירה, ka მერა ნიუზი/მერა, kn ಮೇರಾ ನ್ಯೂಸ್/ಮೇರಾ, mk Мера Њуз/Мера,
+  // mr मेरा न्यूज/मेरा, ta மேரா நியூஸ்/மேரா, te మేరా న్యూస్/మేరా, ur میرا نیوز/میرا
+  'be', 'bg', 'bn', 'el', 'fa', 'gu', 'he', 'ka', 'kn', 'mk', 'mr', 'ta', 'te', 'ur',
+]);
 const KEEP_LATIN = /Mera Labs B\.V\.|https?:\/\/\S+|[\w.+-]*mera\.news\S*|[\w.+-]+@[\w.-]+/gi;
 
 function leaves(obj: unknown, prefix = '', out: [string, string][] = []): [string, string][] {
