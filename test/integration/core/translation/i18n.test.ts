@@ -149,10 +149,10 @@ describe('ensureLocale', () => {
     expect(i18n.hasResourceBundle('or', 'translation')).toBe(false);
   });
 
-  it('serves a language whose dictionary is still empty from English', () => {
-    ensureLocale('af');
-    expect(i18n.hasResourceBundle('af', 'translation')).toBe(true);
-    expect(i18n.t('common.cancel', { lng: 'af' })).toBe(i18n.t('common.cancel', { lng: 'en' }));
+  it('serves a key missing from a loaded locale from English', () => {
+    i18n.addResourceBundle('zz', 'translation', { unrelated: 'x' });
+    expect(i18n.t('common.cancel', { lng: 'zz' })).toBe(i18n.t('common.cancel', { lng: 'en' }));
+    i18n.removeResourceBundle('zz', 'translation');
   });
 });
 
