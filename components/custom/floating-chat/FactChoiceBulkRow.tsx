@@ -178,9 +178,9 @@ const FactChoiceBulkRow: React.FC<FactChoiceBulkRowProps> = ({
             accessibilityRole="button"
             accessibilityState={{ disabled: busy }}
             accessibilityLabel={t('factChoice.replaceAllA11y', { count: groups.length })}
-            style={[styles.button, styles.tapTarget, busy ? styles.buttonDisabled : styles.buttonDestructive]}
+            style={[styles.button, styles.tapTarget, busy ? styles.buttonDisabled : styles.buttonUpdate]}
           >
-            <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.destructiveLabel]}>
+            <Text style={[styles.buttonLabel, busy ? styles.disabledLabel : styles.updateLabel]}>
               {t('factChoice.replaceAll')}
             </Text>
           </Pressable>
@@ -215,7 +215,6 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingVertical: 6,
   },
   tapTarget: { minHeight: 48, paddingHorizontal: 18 },
-  replaceText: { color: c.negative },
 }));
 
 export default FactChoiceBulkRow;

@@ -58,8 +58,8 @@ function contradicts(a: string | null, b: string | null): boolean {
   const norm = (x: string | null) => (x ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
   return norm(a) === norm(b);
 }
-// The red already used by the blocked banner in ChatThread. Paired with the
-// word "Replace" and the no-undo sentence: never colour alone.
+// Updating is shown in blue, not red (owner), paired with the word "Update"
+// and the no-undo sentence: never colour alone.
 // The overlap label on a Keep both card: readable (~9:1 on the card) and
 // deliberately not the destructive tint.
 
@@ -473,7 +473,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
       {isReplace && !canKeepBoth && !stale && (
         <View style={styles.replaceBox} testID={`fact-choice-replaces-${groupIndex}`}>
           <View style={styles.replaceHeader}>
-            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="warning-amber" size={16} color={colors.negative} />
+            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="info-outline" size={16} color={colors.info} />
             <Text size="xs" bold style={styles.replaceLabel}>
               {replaces ? t('factChoice.replacesLabel') : null}
             </Text>
@@ -510,7 +510,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
         </Text>
       ) : isReplace ? (
         // STACKED, so German-length labels never squeeze. Owner order (ux2):
-        // Replace (outlined, destructive tint), Keep both (the one filled,
+        // Update (outlined, blue), Keep both (the one filled,
         // safe choice), Skip as plain text.
         <View style={styles.buttonStack}>
           <Pressable
@@ -519,9 +519,9 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
             disabled={busy || acceptBlocked}
             accessibilityRole="button"
             accessibilityState={{ disabled: busy || acceptBlocked }}
-            style={[styles.button, (busy || acceptBlocked) ? styles.buttonDisabled : styles.buttonDestructive]}
+            style={[styles.button, (busy || acceptBlocked) ? styles.buttonDisabled : styles.buttonUpdate]}
           >
-            <Text style={[styles.buttonLabel, (busy || acceptBlocked) ? styles.disabledLabel : styles.destructiveLabel]}>
+            <Text style={[styles.buttonLabel, (busy || acceptBlocked) ? styles.disabledLabel : styles.updateLabel]}>
               {t('factChoice.replace')}
             </Text>
           </Pressable>
@@ -619,11 +619,11 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     borderTopColor: c.surfaceRaised,
   },
   replaceHeader: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  replaceLabel: { color: c.negative },
+  replaceLabel: { color: c.info },
   overlapLabel: { color: c.ink },
   replaceStatement: { color: c.ink, marginLeft: 22 },
   replaceDetail: { color: c.ink2, marginLeft: 22 },
-  replaceWarning: { color: c.negative, marginLeft: 22, marginTop: 2 },
+  replaceWarning: { color: c.info, marginLeft: 22, marginTop: 2 },
   rows: { gap: 6 },
   optionRow: {
     flexDirection: 'row',
@@ -642,7 +642,6 @@ const useStyles = themedStyles((c) => StyleSheet.create({
   optionText: { flex: 1, color: c.ink },
   buttonRow: { flexDirection: 'row', gap: 10, marginTop: 2 },
   buttonStack: { gap: 8, marginTop: 2 },
-  replaceButtonText: { color: c.negative },
   skipText: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 16, minHeight: 44, justifyContent: 'center' },
   skipLabel: { color: c.ink },
 }));

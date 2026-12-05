@@ -27,6 +27,9 @@ export function chatCardStyles(c: ThemeColors) {
     secondaryLabel: { color: c.ink },
     buttonDestructive: { backgroundColor: 'transparent', borderWidth: 1, borderColor: c.negative },
     destructiveLabel: { color: c.negative },
+    // Updating a fact (replace) is not a delete: blue, never the destructive red (owner).
+    buttonUpdate: { backgroundColor: 'transparent', borderWidth: 1, borderColor: c.info },
+    updateLabel: { color: c.info },
     buttonDisabled: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.line },
     disabledLabel: { color: c.ink3 },
     chip: { backgroundColor: 'transparent', borderWidth: 1, borderColor: c.line },
