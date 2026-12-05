@@ -11,6 +11,17 @@ import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
+import LeavingCard from '@/components/custom/for-you/LeavingCard';
+import { useFactListItems, type FactListItem } from '@/components/custom/for-you/fact-list-rows';
+import { readHoldSentenceKey } from '@/components/custom/for-you/card-state';
+import { useReadHeld } from '@/components/custom/cards/use-read-held';
+import { limitUnlockTime } from '@/components/custom/cards/reset-time';
+import { noteHeldLineKey, notReadLineKey } from '@/components/custom/cards/not-read-line';
+import { formatCount } from '@/lib/algorithms/format-count';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { isNotRead } from '@/lib/feed-ordering/pending-visibility';
+import { useMotionAllowed } from '@/lib/motion-gate';
+import { resetDayWord } from '@/lib/subscription/read-hold';
 import { useMarkSuggestionOpened, useOpenSuggestion } from '@/lib/hooks/use-open-suggestion';
 import {
   buildFactRows,
@@ -158,8 +169,13 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
   const readSnapshot = useReadSnapshot(suggestions, openedIds);
   const allRows: FactRow[] = useMemo(() => {
     if (!snapshots) return [];
-    // A scored story shows at once; its note fills in when written ("Writing a note" until then).
-    return buildFactRows(suggestions, snapshots, openedIds, Date.now(), DEFAULT_HARNESS_CONFIG, userGeoLanguageCtx, null, readSnapshot, { includeReasonPending: true }).rows;
+    // Every fetched story shows at once, newest first: an unread one says so, a scored one has its
+    // chip (and "Writing a note" until the note lands); one Mera discarded is listed apart.
+    return buildFactRows(suggestions, snapshots, openedIds, Date.now(), DEFAULT_HARNESS_CONFIG, userGeoLanguageCtx, null, readSnapshot, {
+      includeReasonPending: true,
+      includeUnscored: true,
+      withDiscarded: true,
+    }).rows;
   }, [snapshots, suggestions, openedIds, userGeoLanguageCtx, readSnapshot]);
 
   const groups: FactRowGroup[] = useMemo(() => {
@@ -175,6 +191,34 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
     );
   }, [allRows, factId]);
 
+  const discarded: FactRowGroup[] = useMemo(() => allRows.find((r) => r.factId === factId)?.discarded ?? [], [allRows, factId]);
+  const [discardedOpen, setDiscardedOpen] = useState(false);
+  const rowById = useMemo(() => new Map(suggestions.map((s) => [s._id, s])), [suggestions]);
+  const rowOf = useCallback((id: string) => rowById.get(id), [rowById]);
+  const motion = useMotionAllowed();
+  const { items, onGone } = useFactListItems(factId, groups, discarded, discardedOpen, preview, rowOf, motion);
+  const hasMainRows = items.some((it) => it.kind === 'group');
+
+  // The reading hold, read once for the whole list (the cards take it as lines).
+  const readHeld = useReadHeld();
+  const appLanguage = useAppLanguage();
+  // Articles, as the copy says: each unread story's front and its unread copies.
+  const unreadCount = useMemo(
+    () => groups.filter((g) => isNotRead(g.data)).reduce((n, g) => n + 1 + g.members.filter(isNotRead).length, 0),
+    [groups],
+  );
+  const unlockTime = limitUnlockTime(readHeld.resetAt);
+  const notReadLine = readHeld.held ? t(notReadLineKey({ held: true, resetAt: readHeld.resetAt }), { time: unlockTime }) : undefined;
+  const noteHeldLine = readHeld.held ? t(noteHeldLineKey({ resetAt: readHeld.resetAt }), { time: unlockTime }) : undefined;
+  const holdLine =
+    readHeld.held && unreadCount > 0
+      ? t(readHoldSentenceKey(resetDayWord(readHeld.resetAt ?? Date.now()), unreadCount), {
+          count: unreadCount,
+          formatted: formatCount(unreadCount, appLanguage),
+          time: unlockTime,
+        })
+      : null;
+
   useEffect(() => {
     onPreviewCount?.(groups.length);
   }, [onPreviewCount, groups.length]);
@@ -186,7 +230,8 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
   const nextFact = useMemo(() => {
     const idx = allRows.findIndex((r) => r.factId === factId);
     if (idx === -1) return null;
-    return allRows.slice(idx + 1).find((r) => r.groups.length > 0) ?? null;
+    // Scored stories only: Interests does not draw a section of unread ones.
+    return allRows.slice(idx + 1).find((r) => r.groups.some((g) => !isNotRead(g.data))) ?? null;
   }, [allRows, factId]);
 
   const nextFactTitle = nextFact ? sectionTitle(t, nextFact) : null;
@@ -288,14 +333,16 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
     onOpenSuggestion: handlePress,
   });
 
-  const renderItem = useCallback(
-    ({ item }: { item: FactRowGroup }) => {
+  const renderCard = useCallback(
+    (item: FactRowGroup, discardedItem = false) => {
       if (onPreviewPress) {
         return (
           <ArticleSuggestionCard
             suggestion={item.data}
             onPress={onPreviewPress}
             read={isSuggestionOpened(item.data, openedIds)}
+            notReadLine={notReadLine}
+            noteHeldLine={noteHeldLine}
             flat
             preview
           />
@@ -313,14 +360,53 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
           onAskMera={onAskMera}
           feedbackHandlers={feedbackHandlers}
           read={isSuggestionOpened(item.data, openedIds)}
+          notReadLine={notReadLine}
+          noteHeldLine={noteHeldLine}
           // NEW pill only for stories that became visible since the last visit —
           // and never on a first-ever visit (prevVisitMs 0).
-          isNew={prevVisitMs != null && prevVisitMs > 0 && item.addedMs > prevVisitMs}
+          isNew={!discardedItem && prevVisitMs != null && prevVisitMs > 0 && item.addedMs > prevVisitMs}
           flat
         />
       );
     },
-    [handlePress, markOpenedByLink, openedIds, prevVisitMs, verdicts, onVerdict, onAskMera, feedbackHandlers, onPreviewPress],
+    [handlePress, markOpenedByLink, openedIds, prevVisitMs, verdicts, onVerdict, onAskMera, feedbackHandlers, onPreviewPress, notReadLine, noteHeldLine],
+  );
+
+  const renderItem = useCallback(
+    ({ item }: { item: FactListItem }) => {
+      if (item.kind === 'discarded-header') {
+        const label = `${t('feed.show.discarded')} · ${item.count}`;
+        return (
+          <Pressable
+            testID="fact-feed-discarded-toggle"
+            onPress={() => setDiscardedOpen((o) => !o)}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            accessibilityState={{ expanded: discardedOpen }}
+            className="w-full flex-row items-center justify-between py-3"
+          >
+            <Text size="sm" className="text-ink-2">{label}</Text>
+            <MaterialIcons
+              name={discardedOpen ? 'expand-less' : 'expand-more'}
+              size={22}
+              color={colors.ink2}
+              accessible={false}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            />
+          </Pressable>
+        );
+      }
+      // Faded on purpose, the owner's design: the contrast floor does not apply to discarded cards.
+      if (item.kind === 'discarded') return <View style={{ opacity: 0.6 }}>{renderCard(item.group, true)}</View>;
+      // One wrapper for every story row, so a row that starts leaving keeps its mounted card.
+      return (
+        <LeavingCard id={item.key} leaving={item.leaving} onGone={onGone}>
+          {renderCard(item.group)}
+        </LeavingCard>
+      );
+    },
+    [renderCard, discardedOpen, onGone, t, colors.ink2],
   );
 
   // "Jump from one fact feed list to the next" (r14 #6), in the NEXT section's
@@ -332,7 +418,7 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
         kind="next"
         factId={nextFact.factId}
         title={nextFactTitle}
-        count={nextFact.groups.length}
+        count={nextFact.groups.filter((g) => !isNotRead(g.data)).length}
         translateTitle={!isHeadlineSectionId(nextFact.factId)}
         onPress={goToNextFact}
       />
@@ -437,8 +523,21 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
       )}
       <View style={{ flex: 1 }}>
       <FlatList
-        data={groups}
-        keyExtractor={(g) => g.data._id}
+        data={items}
+        keyExtractor={(it) => it.key}
+        ListHeaderComponent={
+          holdLine || (!hasMainRows && items.length > 0 && listEmpty) ? (
+            <>
+              {holdLine ? (
+                <Text size="sm" className="text-ink-2 pb-3" testID="fact-feed-hold-line">
+                  {holdLine}
+                </Text>
+              ) : null}
+              {/* Every story discarded: the empty line still shows, above the Discarded section. */}
+              {!hasMainRows && items.length > 0 ? listEmpty : null}
+            </>
+          ) : undefined
+        }
         renderItem={renderItem}
         // Clear of the Mera button (derived; see tab-bar.ts).
         // A preview's empty state fills the list's place (flexGrow).

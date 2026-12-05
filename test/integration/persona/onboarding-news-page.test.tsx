@@ -170,26 +170,25 @@ it('a fact page shows a scored story before its note, with no stage pill while t
     expect(screen.queryByTestId('onboarding-news-processing')).toBeNull();
 });
 
-it('a fact page whose rows Mera has not read yet keeps the loader in the list\'s place, with no pill', async () => {
+it('a fact page lists a row Mera has not read yet with the not-read line, with no loader and no pill', async () => {
     mockSnapshot = { visible: true, stage: 'analysing' };
     setRows([factRow('f1a', { status: 'unscored', relevance: 0, reason: '' })]);
     await page({ kind: 'fact', group: factGroup() });
-    expect(screen.queryByTestId('card-f1a')).toBeNull();
-    expect(screen.getByTestId('onboarding-news-loading')).toBeTruthy();
+    expect(screen.getByTestId('card-f1a')).toBeTruthy();
+    expect(screen.getByTestId('card-not-read')).toBeTruthy();
+    expect(screen.queryByTestId('onboarding-news-loading')).toBeNull();
     expect(screen.queryByTestId('onboarding-news-processing')).toBeNull();
-    expect(screen.queryByTestId('onboarding-news-more')).toBeNull();
 });
 
-// Continue rides on this: a group turns ready on rows the preview does not show yet, so the flow must not
-// show Continue over the loader.
+// Continue rides on this: the loader shows only while the list has no row at all.
 it('a fact page reports shown only once its preview has a card or the keep-watching line, never over the loader', async () => {
     const shown = jest.fn();
     mockSnapshot = { visible: true, stage: 'analysing' };
-    setRows([factRow('f1a', { status: 'unscored', relevance: 0, reason: '' })]);
+    setRows([]);
     await page({ kind: 'fact', group: factGroup(), onShownChange: shown });
     expect(screen.getByTestId('onboarding-news-loading')).toBeTruthy();
     expect(shown).not.toHaveBeenCalledWith(true);
-    await act(async () => setRows([factRow('f1a')]));
+    await act(async () => setRows([factRow('f1a', { status: 'unscored', relevance: 0, reason: '' })]));
     await screen.findByTestId('card-f1a');
     expect(shown).toHaveBeenLastCalledWith(true);
 });
