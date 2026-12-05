@@ -473,7 +473,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
       {isReplace && !canKeepBoth && !stale && (
         <View style={styles.replaceBox} testID={`fact-choice-replaces-${groupIndex}`}>
           <View style={styles.replaceHeader}>
-            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="info-outline" size={16} color={colors.info} />
+            <MaterialIcons {...DECORATIVE_ICON_A11Y} name="warning-amber" size={16} color={colors.info} />
             <Text size="xs" bold style={styles.replaceLabel}>
               {replaces ? t('factChoice.replacesLabel') : null}
             </Text>
