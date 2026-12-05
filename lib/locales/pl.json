@@ -452,10 +452,6 @@
       },
       "news": {
         "world": "Najważniejsze nagłówki {{place}}",
-        "country": "Najważniejsze wiadomości: {{country}}",
-        "empty": "Mera dalej szuka.",
-        "offline": "Wiadomości pojawią się, gdy wrócisz do sieci.",
-        "error": "Nie udało się wczytać wiadomości.",
         "retry": "Spróbuj ponownie",
         "reading": "Mera czyta",
         "stillReading": "Mera wciąż czyta. Uzasadnienia pojawią się w Twoim Strumieniu.",

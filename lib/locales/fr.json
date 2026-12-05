@@ -406,10 +406,6 @@
       },
       "news": {
         "world": "Principaux titres {{place}}",
-        "country": "Principaux titres pour {{country}}",
-        "empty": "Mera continuera de chercher.",
-        "offline": "Les actualités apparaîtront quand vous serez de nouveau en ligne.",
-        "error": "Impossible de charger les actualités.",
         "retry": "Réessayer",
         "reading": "Mera lit",
         "stillReading": "Mera lit toujours. Les raisons seront dans votre Fil d'actu.",

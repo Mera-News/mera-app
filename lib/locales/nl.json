@@ -400,10 +400,6 @@
       },
       "news": {
         "world": "Enkele topkoppen {{place}}",
-        "country": "Enkele topkoppen uit {{country}}",
-        "empty": "Mera blijft zoeken.",
-        "offline": "Nieuws verschijnt zodra je weer online bent.",
-        "error": "Het nieuws kon niet worden geladen.",
         "retry": "Opnieuw proberen",
         "reading": "Mera leest",
         "stillReading": "Mera leest nog steeds. De redenen staan in je Feed.",

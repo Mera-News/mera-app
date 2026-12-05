@@ -751,10 +751,6 @@
       },
       "news": {
         "world": "A few headlines from {{place}}",
-        "country": "A few headlines from {{country}}",
-        "empty": "Mera will keep looking.",
-        "offline": "News will appear when you're back online.",
-        "error": "Couldn't load the news.",
         "retry": "Try again",
         "reading": "Mera is reading",
         "stillReading": "Mera is still reading. Reasons will be in your Feed.",

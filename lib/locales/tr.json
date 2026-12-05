@@ -400,10 +400,6 @@
       },
       "news": {
         "world": "{{place}} öne çıkan birkaç başlık",
-        "country": "{{country}} öne çıkan birkaç başlık",
-        "empty": "Mera aramaya devam edecek.",
-        "offline": "Çevrimiçi olduğunda haberler burada görünecek.",
-        "error": "Haberler yüklenemedi.",
         "retry": "Tekrar dene",
         "reading": "Mera okuyor",
         "stillReading": "Mera hâlâ okuyor. Nedenler Akış'ında görünecek.",

@@ -385,10 +385,6 @@
       },
       "news": {
         "world": "來自{{place}}的頭條新聞",
-        "country": "{{country}}的頭條新聞",
-        "empty": "梅拉會繼續尋找。",
-        "offline": "你重新連上網路後，新聞就會出現。",
-        "error": "無法載入新聞。",
         "retry": "再試一次",
         "reading": "梅拉正在閱讀",
         "stillReading": "梅拉仍在閱讀。理由會出現在你的資訊流中。",

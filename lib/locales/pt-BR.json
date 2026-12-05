@@ -402,10 +402,6 @@
       },
       "news": {
         "world": "Algumas manchetes {{place}}",
-        "country": "Algumas manchetes de {{country}}",
-        "empty": "A Mera vai continuar procurando.",
-        "offline": "As notícias vão aparecer quando você voltar a ficar online.",
-        "error": "Não foi possível carregar as notícias.",
         "retry": "Tentar novamente",
         "reading": "A Mera está lendo",
         "stillReading": "A Mera ainda está lendo. Os motivos vão aparecer no seu Feed.",

@@ -402,10 +402,6 @@
       },
       "news": {
         "world": "Alcuni titoli {{place}}",
-        "country": "Alcuni titoli da {{country}}",
-        "empty": "Mera continuerà a cercare.",
-        "offline": "Le notizie compariranno quando torni online.",
-        "error": "Non è stato possibile caricare le notizie.",
         "retry": "Riprova",
         "reading": "Mera sta leggendo",
         "stillReading": "Mera sta ancora leggendo. I motivi saranno nelle tue Notizie.",

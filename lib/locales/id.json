@@ -385,10 +385,6 @@
       },
       "news": {
         "world": "Beberapa berita utama {{place}}",
-        "country": "Beberapa berita utama dari {{country}}",
-        "empty": "Mera akan terus mencari.",
-        "offline": "Berita akan muncul saat Anda kembali online.",
-        "error": "Tidak dapat memuat berita.",
         "retry": "Coba lagi",
         "reading": "Mera sedang membaca",
         "stillReading": "Mera masih membaca. Alasannya akan ada di Umpan Anda.",

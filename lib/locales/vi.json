@@ -386,10 +386,6 @@
       },
       "news": {
         "world": "Vài tiêu đề nổi bật từ {{place}}",
-        "country": "Vài tiêu đề nổi bật từ {{country}}",
-        "empty": "Mera sẽ tiếp tục tìm.",
-        "offline": "Tin tức sẽ hiện khi bạn trực tuyến trở lại.",
-        "error": "Ứng dụng không thể tải tin tức.",
         "retry": "Thử lại",
         "reading": "Mera đang đọc",
         "stillReading": "Mera vẫn đang đọc. Lý do sẽ hiện trong Bảng tin của bạn.",

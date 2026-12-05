@@ -400,10 +400,6 @@
       },
       "news": {
         "world": "Ein paar Schlagzeilen {{place}}",
-        "country": "Ein paar Schlagzeilen aus {{country}}",
-        "empty": "Mera sucht weiter.",
-        "offline": "Nachrichten erscheinen, sobald du wieder online bist.",
-        "error": "Die Nachrichten konnten nicht geladen werden.",
         "retry": "Erneut versuchen",
         "reading": "Mera liest",
         "stillReading": "Mera liest noch. Die Gründe stehen in deinen Nachrichten.",
