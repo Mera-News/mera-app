@@ -37,6 +37,9 @@ interface ArticleStandaloneCompactCardProps {
   zoomHref?: Href;
   /** With `zoomHref`: the tap's bookkeeping (no navigation), run once before the Link's push. */
   onOpenedByLink?: () => void;
+  /** A look-only row (onboarding's World preview): no •••, long press, publisher tap, VoiceOver actions,
+   *  menu or zoom; a tap calls `onPress`. The action hooks still run (rules of hooks). */
+  preview?: boolean;
 }
 
 /**
@@ -62,6 +65,7 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
   similarCount,
   zoomHref,
   onOpenedByLink,
+  preview = false,
 }) => {
   const publisherName =
     article.publicationSource?.publication_name ||
@@ -149,20 +153,20 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
         countryCode={article.publicationSource?.country_code}
         publicationName={publisherName}
         // With a zoom href the Link navigates on a tap; only the bookkeeping runs first.
-        onPress={zoomHref ? onOpenedByLink : onPress}
-        zoomHref={zoomHref}
-        onLongPress={onLongPress ?? menu.open}
+        onPress={zoomHref && !preview ? onOpenedByLink : onPress}
+        zoomHref={preview ? undefined : zoomHref}
+        onLongPress={preview ? undefined : onLongPress ?? menu.open}
         metaAccessory={metaAccessory}
         testID={testID}
-        onOverflow={menu.open}
-        onPublicationPress={subject.publicationName ? menu.openPublication : undefined}
-        accessibilityActions={menu.accessibilityActions}
-        onAccessibilityAction={menu.onAccessibilityAction}
+        onOverflow={preview ? undefined : menu.open}
+        onPublicationPress={!preview && subject.publicationName ? menu.openPublication : undefined}
+        accessibilityActions={preview ? undefined : menu.accessibilityActions}
+        onAccessibilityAction={preview ? undefined : menu.onAccessibilityAction}
         timeLabel={timeLabel}
         statusLabel={statusLabel}
         similarCount={similarCount}
       />
-      {menu.element}
+      {preview ? null : menu.element}
     </>
   );
 };

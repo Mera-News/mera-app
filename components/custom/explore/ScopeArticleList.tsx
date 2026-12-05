@@ -13,7 +13,7 @@ import { useTabBarClearance } from '@/lib/navigation/tab-bar';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, StyleSheet, View, type ListRenderItem } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler } from 'react-native-reanimated';
@@ -96,8 +96,9 @@ interface ScopeArticleListProps {
     readonly headerHeight?: number;
     /** The tab's collapsible-header worklet scroll handler — composed
      *  here with this list's own scroll-tick handler via
-     *  `useComposedEventHandler` (mirrors DashboardSectionsFeed). */
-    readonly scrollHandler: ReturnType<typeof useAnimatedScrollHandler>;
+     *  `useComposedEventHandler` (mirrors DashboardSectionsFeed). Absent outside
+     *  a tab (onboarding has no collapsing header). */
+    readonly scrollHandler?: ReturnType<typeof useAnimatedScrollHandler>;
     /** False while this page is a warmed or cached neighbour in the World
      *  pager window: it still fetches its first page once, so arriving
      *  shows it at once, but it paginates and takes the tab-press refresh only
@@ -129,7 +130,15 @@ interface ScopeArticleListProps {
     /** A row above the stories, inside the list header (World's home chip row). */
     readonly leading?: React.ReactNode;
     readonly onFacets?: (facets: readonly CanonicalTopicFacet[] | null, topicsSupported: boolean, active: boolean) => void;
+    /** Preview mode (onboarding): every card renders with `preview` and a tap calls this instead of
+     *  opening the article, so the host route is never left. */
+    readonly onPreviewPress?: () => void;
+    /** Called once per mount when the first load settles: rows, none, failed (or hung past
+     *  HUNG_LOAD_MS), or no device link. A late answer after a hang fires nothing more. */
+    readonly onSettled?: (status: ScopeListStatus) => void;
 }
+
+export type ScopeListStatus = 'ready' | 'empty' | 'error' | 'offline';
 
 /**
  * A World page's article list (World or one country). DIRECT server-paginated
@@ -176,6 +185,8 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
     pickLabel,
     leading,
     onFacets,
+    onPreviewPress,
+    onSettled,
 }) => {
     const { t } = useTranslation();
     const colors = useColors();
@@ -206,13 +217,30 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
         onFacets?.(answered ? facets : null, topicsSupported, active);
     }, [answered, facets, topicsSupported, active, onFacets]);
 
+    const settledRef = useRef(false);
+    useEffect(() => {
+        if (settledRef.current || !onSettled || !enabled) return;
+        if (isLoading && !loadHung) return;
+        settledRef.current = true;
+        onSettled(
+            headlines.length > 0
+                ? 'ready'
+                : !isConnected
+                    ? 'offline'
+                    : isLoading || loadFailed || !isOnline
+                        ? 'error'
+                        : 'empty',
+        );
+    }, [onSettled, enabled, isLoading, loadHung, headlines.length, isConnected, loadFailed, isOnline]);
+
     const renderItem: ListRenderItem<TopHeadline> = useCallback(
         ({ item }) => (
             <ArticleStandaloneCompactCard
                 article={item.article}
                 similarCount={Math.max(0, item.clusterSize - 1)}
-                onPress={() => handlePress(item.article, item.stableClusterId)}
-                zoomHref={articleHref({ articleId: item.article._id, stableClusterId: item.stableClusterId })}
+                preview={!!onPreviewPress}
+                onPress={onPreviewPress ?? (() => handlePress(item.article, item.stableClusterId))}
+                zoomHref={onPreviewPress ? undefined : articleHref({ articleId: item.article._id, stableClusterId: item.stableClusterId })}
                 subjectExtras={{
                     origin: 'article',
                     surface: 'explore',
@@ -221,7 +249,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
                 }}
             />
         ),
-        [handlePress, scope.id],
+        [handlePress, scope.id, onPreviewPress],
     );
 
     const keyExtractor = useCallback(
@@ -328,7 +356,7 @@ const ScopeArticleList: React.FC<ScopeArticleListProps> = ({
             lastOffsetShared.value = e.contentOffset.y;
         },
     });
-    const onScroll = useComposedEventHandler([scrollHandler, tickHandler]);
+    const onScroll = useComposedEventHandler([scrollHandler ?? null, tickHandler]);
 
     return (
         <Animated.FlatList
