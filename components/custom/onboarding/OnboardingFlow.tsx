@@ -59,6 +59,7 @@ import { forgetMarkSpot } from './mark/mark-store';
 import StillMark from './mark/StillMark';
 import ContinueButton from './parts/ContinueButton';
 import NewsPage from './parts/NewsPage';
+import ScopePreview from './parts/ScopePreview';
 import TopBar from './parts/TopBar';
 import { flushPendingNotificationHours, savePendingNotificationHours } from './pending-notification-hours';
 import CountryStep from './steps/CountryStep';
@@ -93,14 +94,14 @@ const ASK_STEPS = {
     sources: SourcesStep,
 } as const;
 
-/** The dedicated news pages (world and the two fact pages) and the page they show. */
+/** The dedicated fact news pages and the page they show (the world page is the World list, ScopePreview). */
 const NEWS_PAGES = {
-    world: { kind: 'world', id: 'world' },
     fact1News: { kind: 'fact', id: 'fact1', nth: 1, moment: 'onboarding.v2.moments.firstFact' },
     fact2News: { kind: 'fact', id: 'fact2', nth: 2, moment: 'onboarding.v2.moments.secondFact' },
 } as const;
 
-/** News rendered inline under the question on country and follow pages (no dedicated page). */
+/** News rendered inline under the question on country and follow pages (no dedicated page). The
+ *  country's is the World list for that country (ScopePreview). */
 const INLINE_NEWS = {
     // No success line: "Mera knows where you live" read as creepy (owner).
     country: { kind: 'country', id: 'country' },
@@ -135,6 +136,9 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
     // The floating Continue: the page on screen registers its action here (null: no Continue).
     const [action, setAction] = useState<ContinueAction | null>(null);
     const continueRegistry = useMemo(() => ({ set: setAction }), []);
+
+    // The World or country list that has answered (`world`, `country:NL`): its page shows Continue.
+    const [settledKey, setSettledKey] = useState<string | null>(null);
 
     const [step, setStep] = useState<OnboardingStepId | null>(null);
     // undefined while the row is read; null when there is none.
@@ -297,7 +301,11 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
         // Country and follow show Continue only once their news is on screen (owner); an empty or failed group
         // counts, so a reader with no news is never stuck.
         const newsShown = group != null && (group.cards.length > 0 || group.status === 'empty' || group.status === 'error' || group.status === 'offline');
-        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone, newsSettled: inline ? newsShown : true, hotTopics };
+        // World and country show Continue once their list has answered (ready, empty, error or offline;
+        // the list reports a load hung past 15 s as error), keyed so a new country waits for its own list.
+        const previewKey = step === 'world' ? 'world' : step === 'country' ? `country:${counts.country ?? ''}` : null;
+        const previewSettled = previewKey !== null && settledKey === previewKey;
+        const props: StepProps = { userId, counts, news: onboardingNews, nth, onDone, newsSettled: step === 'country' ? previewSettled : inline ? newsShown : true, hotTopics };
         // The inline news appears only once the step's answer is saved: no loader before the pick.
         const inlineAnswered =
             step === 'country' ? !!counts.country :
@@ -331,23 +339,31 @@ export default function OnboardingFlow({ userId, onComplete }: OnboardingFlowPro
                                         {Ask ? <Ask {...props} /> : null}
                                     </Appear>
                                 </ScrollView>
-                                {inlineAnswered ? (
+                                {inlineAnswered && inline.kind === 'country' ? (
+                                    <ScopePreview
+                                        country={counts.country}
+                                        onSettled={() => setSettledKey(previewKey)}
+                                        testID="onboarding-news-country"
+                                    />
+                                ) : inlineAnswered && inline.kind !== 'country' ? (
                                     <NewsPage
                                         kind={inline.kind}
                                         group={group}
                                         moment={'moment' in inline ? t(inline.moment) : undefined}
-                                        onRetry={onboardingNews.retry}
                                         testID={`onboarding-news-${inline.id}`}
                                     />
                                 ) : null}
                             </View>
+                        ) : step === 'world' ? (
+                            <NewsScreen key={step} onNext={onDone} ready={previewSettled}>
+                                <ScopePreview country={null} onSettled={() => setSettledKey('world')} testID="onboarding-news-world" />
+                            </NewsScreen>
                         ) : news ? (
                             <NewsScreen key={step} onNext={onDone} ready={newsReady}>
                                 <NewsPage
                                     kind={news.kind}
                                     group={group}
                                     moment={'moment' in news ? t(news.moment) : undefined}
-                                    onRetry={onboardingNews.retry}
                                     testID={`onboarding-news-${news.id}`}
                                 />
                             </NewsScreen>

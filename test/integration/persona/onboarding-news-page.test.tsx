@@ -1,5 +1,5 @@
-// One onboarding news page: its heading with the subject on a highlighter, compact cards (full ones on a fact page), Mera's note on a
-// fact's cards, the loading, empty and error states, and a tap that opens nothing.
+// One onboarding news page (follow and fact; World and country show the World tab's list): its heading with the subject on a highlighter, compact cards (full ones on a fact page), Mera's note on a
+// fact's cards, the waiting states, and a tap that opens nothing.
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
@@ -28,10 +28,9 @@ const row = (id: string, extra: Partial<ForYouSuggestion> = {}) =>
         ...extra,
     }) as ForYouSuggestion;
 
-const headline = (id: string) => ({ kind: 'headline', key: id, article: { _id: id, title: `World ${id}`, pubDate: new Date().toISOString() } as never }) as const;
-const group = (over: Partial<OnboardingNewsGroup>): OnboardingNewsGroup => ({ key: 'g', kind: 'world', status: 'ready', createdAt: 0, cards: [], ...over });
+const group = (over: Partial<OnboardingNewsGroup>): OnboardingNewsGroup => ({ key: 'g', kind: 'follow', status: 'ready', createdAt: 0, cards: [], ...over });
 const page = (props: Partial<React.ComponentProps<typeof NewsPage>> & { kind: React.ComponentProps<typeof NewsPage>['kind'] }) =>
-    render(<NewsPage group={undefined} onRetry={jest.fn()} testID={`onboarding-news-${props.kind}`} {...props} />);
+    render(<NewsPage group={undefined} testID={`onboarding-news-${props.kind}`} {...props} />);
 
 // The moving mark's shared clock needs the real reanimated; the loading test reads its wrapper.
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
@@ -67,29 +66,6 @@ const highlight = () => {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(currentColors().accentMark.slice(i, i + 2), 16));
     return `rgba(${r}, ${g}, ${b}, 0.38)`;
 };
-
-it('world: the heading holds "around the world" on a highlighter, no world line, every card compact', async () => {
-    await page({ kind: 'world', group: group({ cards: [headline('w1'), headline('w2'), headline('w3')] }) });
-    // A line above the title says why the page is here.
-    expect(screen.getByText("Here's how your news will look.")).toBeTruthy();
-    const heading = screen.getByText('A few headlines from around the world');
-    expect(heading.props.accessibilityRole).toBe('header');
-    expect(StyleSheet.flatten(heading.props.style)).toMatchObject({ fontSize: 26, lineHeight: 37, fontWeight: '700' });
-    subjectOf(heading, 'around the world');
-    expect(screen.queryByText('Tap Continue to tell Mera where you live.')).toBeNull();
-    expect(screen.getByTestId('onboarding-news-scroll')).toBeTruthy();
-    expect(screen.getAllByTestId(/^onboarding-card-/)).toHaveLength(3);
-    expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(3);
-});
-
-it('country: the country in the app language is highlighted, every card compact', async () => {
-    await page({ kind: 'country', group: group({ key: 'country', kind: 'country', subject: 'NL', cards: [headline('c1'), headline('c2')] }) });
-    const heading = screen.getByText('A few headlines');
-    expect(screen.queryByText("Here's how your news will look.")).toBeNull();
-    expect(heading.props.accessibilityRole).toBe('header');
-    expect(StyleSheet.flatten(heading.props.style)).toMatchObject({ fontSize: 17, lineHeight: 24, fontWeight: '600' });
-    expect(screen.getAllByTestId('compact-card-footer')).toHaveLength(2);
-});
 
 it('follow: the story itself on a highlighter right under the success line, no "Sample news for", compact cards', async () => {
     await page({
@@ -151,21 +127,10 @@ it('fact: the fact heading, the statement, Mera’s note and the still-reading l
     expect(screen.getByText('Mera is still reading. Reasons will be in your Feed.')).toBeTruthy();
 });
 
-it('loading, empty, offline and error states; retry calls onRetry', async () => {
-    const onRetry = jest.fn();
-    const view = await page({ kind: 'world', onRetry });
-    expect(screen.getByLabelText('Mera is reading')).toBeTruthy();
-    await view.rerender(<NewsPage kind="world" testID="t" onRetry={onRetry} group={group({ status: 'offline' })} />);
-    expect(screen.getByText("News will appear when you're back online.")).toBeTruthy();
-    await view.rerender(<NewsPage kind="world" testID="t" onRetry={onRetry} group={group({ status: 'error' })} />);
-    await fireEvent.press(screen.getByTestId('onboarding-news-retry'));
-    expect(onRetry).toHaveBeenCalledTimes(1);
-});
-
 it('a tap opens nothing and says the article can be read in the app', async () => {
     const info = jest.spyOn(toastManager, 'showInfo').mockImplementation(() => undefined);
-    await page({ kind: 'world', group: group({ cards: [headline('w1')] }) });
-    await fireEvent.press(screen.getByTestId('onboarding-card-w1'));
+    await page({ kind: 'follow', group: group({ kind: 'follow', subject: 'Dutch elections', cards: [{ kind: 'row', key: 'r1', suggestion: row('r1') }] }) });
+    await fireEvent.press(screen.getByTestId('onboarding-card-r1'));
     expect(info).toHaveBeenCalledWith("You can read this & more once you've completed onboarding.");
 });
 
@@ -197,7 +162,7 @@ describe('a story or fact page waiting on its news', () => {
         const line = screen.getByTestId('onboarding-news-watching');
         expect(line).toHaveTextContent('Mera will keep watching this story for you.');
         expect(StyleSheet.flatten(line.props.style)).toMatchObject({ textAlign: 'center' });
-        await view.rerender(<NewsPage kind="fact" testID="t" onRetry={jest.fn()} group={group({ kind: 'fact', subject: 'I cycle to work', status: 'empty' })} />);
+        await view.rerender(<NewsPage kind="fact" testID="t" group={group({ kind: 'fact', subject: 'I cycle to work', status: 'empty' })} />);
         expect(screen.getByTestId('onboarding-news-watching')).toHaveTextContent('Mera will keep watching the news for you.');
     });
 });

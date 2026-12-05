@@ -24,30 +24,17 @@ function useReadLater() {
     return () => toastManager.showInfo(t('onboarding.v2.news.readLater'));
 }
 
-/** World, country and follow pages: the compact card. */
-export function CompactNewsCard({ card }: { card: Exclude<OnboardingCard, FactCard> }) {
+type RowCard = Extract<OnboardingCard, { kind: 'row' }>;
+
+/** A follow page: the compact card for a Feed row. */
+export function CompactNewsCard({ card }: { card: RowCard }) {
     const readLater = useReadLater();
-    const common = { testID: `onboarding-card-${cardKey(card)}`, recyclingKey: cardKey(card), onPress: readLater };
-    if (card.kind === 'headline') {
-        const a = card.article;
-        return (
-            <ArticleCompactCardBase
-                {...common}
-                imageUrl={a.image_url}
-                titleEnglish={a.title_en_internal_only ?? a.title_en ?? undefined}
-                titleOriginal={a.title}
-                sourceLanguage={a.original_language_code ?? undefined}
-                pubDate={a.pubDate}
-                languageCode={a.original_language_code}
-                countryCode={a.publicationSource?.country_code}
-                publicationName={a.publicationSource?.publication_name ?? null}
-            />
-        );
-    }
     const s = card.suggestion;
     return (
         <ArticleCompactCardBase
-            {...common}
+            testID={`onboarding-card-${cardKey(card)}`}
+            recyclingKey={cardKey(card)}
+            onPress={readLater}
             imageUrl={s.image_url}
             titleEnglish={s.title_en}
             titleOriginal={s.title_original ?? undefined}

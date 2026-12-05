@@ -80,6 +80,24 @@ jest.mock('@/components/custom/onboarding/parts/NewsPage', () => ({
         );
     },
 }));
+// World and country render the World tab's list; this stand-in answers onSettled with mockSettle once per
+// mount (null: never answers) and shows the page header the flow hands it.
+let mockSettle: 'ready' | 'empty' | 'error' | 'offline' | null = 'empty';
+let mockListProps: { scope: { id: string }; onPreviewPress?: () => void }[] = [];
+jest.mock('@/components/custom/explore/ScopeArticleList', () => ({
+    __esModule: true,
+    default: function StubList(props: { scope: { id: string }; leading?: React.ReactNode; onSettled?: (s: string) => void }) {
+        const { useEffect } = jest.requireActual('react');
+        const { View: V } = jest.requireActual('react-native');
+        const { onSettled } = props;
+        mockListProps.push(props as never);
+        // Once per mount, like the real list.
+        useEffect(() => {
+            if (mockSettle) onSettled?.(mockSettle);
+        }, []); // eslint-disable-line react-hooks/exhaustive-deps
+        return <V testID={`stub-list-${props.scope.id}`}>{props.leading}</V>;
+    },
+}));
 // The flow gates a news page's Continue on the group being settled; the flow test has no real feed rows,
 // so pageGroup answers mockGroup (an empty group unless a test sets another). An empty country group also
 // sends the hot stories straight to the vetted examples, so no model is asked here.
@@ -100,6 +118,8 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     resetPickSlots();
     mockGroup = EMPTY_GROUP;
+    mockSettle = 'empty';
+    mockListProps = [];
     backHandlers = [];
     jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
         backHandlers.push(handler);
@@ -174,7 +194,7 @@ describe('the page order', () => {
         // Country and follow show their news inline; fact pages keep a dedicated news page.
         await to('onboarding-news-country');
         // No success line here: "Mera knows where you live" read as creepy (owner).
-        expect(screen.getByTestId('stub-moment').props.children).toBe('');
+        expect(screen.queryByTestId('stub-moment')).toBeNull();
         await to('onboarding-follow-intro');
         await fireEvent.press(screen.getByTestId('onboarding-follow-intro-continue'));
         await screen.findByTestId('onboarding-news-follow1');
@@ -201,11 +221,12 @@ describe('the page order', () => {
         expect(await getSetting('onboarding_step')).toBe('notifications');
     }, 30000);
 
-    it('the floating Continue is off until an ask step enables it', async () => {
+    it('the country page has no Continue until a country is saved and its list answers', async () => {
         await setSetting('onboarding_step', 'country');
         await open();
         await screen.findByTestId('onboarding-screen');
-        expect(continueState()).toEqual({ disabled: true });
+        // Unanswered, the country shows no news, so no Continue either.
+        expect(screen.queryByTestId('onboarding-continue')).toBeNull();
         await act(async () => {
             await saveOnboardingCountry('NL');
         });
@@ -223,14 +244,43 @@ describe('the page order', () => {
             ['failed', { status: 'error', cards: [] }, true],
             ['offline', { status: 'offline', cards: [] }, true],
         ];
-        it.each(states)('country, news %s', async (_label, group, shown) => {
-            mockGroup = group;
+        it.each([
+            ['not answered yet', null, false],
+            ['ready', 'ready', true],
+            ['empty', 'empty', true],
+            ['failed', 'error', true],
+            ['offline', 'offline', true],
+        ] as const)('country, list %s', async (_label, settle, shown) => {
+            mockSettle = settle;
             await saveOnboardingCountry('NL');
             await setSetting('onboarding_step', 'country');
             await open();
             await screen.findByTestId('onboarding-news-country');
             await act(async () => undefined);
             expect(!!screen.queryByTestId('onboarding-continue')).toBe(shown);
+        });
+        it.each([
+            ['not answered yet', null, false],
+            ['ready', 'ready', true],
+            ['offline', 'offline', true],
+        ] as const)('world, list %s', async (_label, settle, shown) => {
+            mockSettle = settle;
+            await setSetting('onboarding_step', 'world');
+            await open();
+            await screen.findByTestId('onboarding-news-world');
+            await act(async () => undefined);
+            expect(!!screen.queryByTestId('onboarding-continue')).toBe(shown);
+        });
+        it('a new country hides Continue until its own list answers', async () => {
+            await saveOnboardingCountry('NL');
+            await setSetting('onboarding_step', 'country');
+            await open();
+            await screen.findByTestId('onboarding-continue');
+            mockSettle = null;
+            await act(async () => {
+                await saveOnboardingCountry('DE');
+            });
+            await waitFor(() => expect(screen.queryByTestId('onboarding-continue')).toBeNull());
         });
         it.each(states)('follow, news %s', async (_label, group, shown) => {
             mockGroup = group;
@@ -261,11 +311,14 @@ describe('the page order', () => {
         expect(screen.getByTestId('onboarding-ask-follow1').props.keyboardShouldPersistTaps).toBe('handled');
     });
 
-    it('the world page has no success line', async () => {
+    it('the world page shows the World list with its intro and no success line', async () => {
         await setSetting('onboarding_step', 'world');
         await open();
         await screen.findByTestId('onboarding-news-world');
-        expect(screen.getByTestId('stub-moment').props.children).toBe('');
+        expect(screen.getByText("Here's how your news will look.")).toBeTruthy();
+        expect(screen.queryByTestId('stub-moment')).toBeNull();
+        expect(mockListProps.at(-1)?.scope.id).toBe('world');
+        expect(typeof mockListProps.at(-1)?.onPreviewPress).toBe('function');
     });
 
     it('the dots read 7 pages', async () => {

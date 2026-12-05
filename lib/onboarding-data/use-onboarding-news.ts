@@ -97,11 +97,11 @@ const isMoving = (groups: readonly OnboardingNewsGroup[]) =>
 export function useOnboardingNews(): {
     groups: OnboardingNewsGroup[];
     anyLoading: boolean;
-    retry: () => void;
     shownHeadlineTitles: (kind?: 'world' | 'country') => string[];
 } {
     const answers = useAnswers();
     const suggestions = useForYouStore((s) => s.suggestions);
+    // shortcut: the preview list and hot topics fetch the same first page twice; share it if onboarding load time matters
     const world = useHeadlineGroup(null);
     const country = useHeadlineGroup(answers.country?.code ?? null, answers.country !== null);
     const [memory, setMemory] = useState<ShownState>(NO_MEMORY);
@@ -139,16 +139,6 @@ export function useOnboardingNews(): {
         return () => clearInterval(id);
     }, [moving]);
 
-    const retryWorld = world.retry;
-    const retryCountry = country.retry;
-    const retry = useMemo(
-        () => () => {
-            retryWorld();
-            retryCountry();
-        },
-        [retryWorld, retryCountry],
-    );
-
     const shownHeadlineTitles = useMemo(
         () => (kind?: 'world' | 'country') =>
             groups
@@ -158,5 +148,5 @@ export function useOnboardingNews(): {
         [groups],
     );
 
-    return { groups, anyLoading: moving, retry, shownHeadlineTitles };
+    return { groups, anyLoading: moving, shownHeadlineTitles };
 }
