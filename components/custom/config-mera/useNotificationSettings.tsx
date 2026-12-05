@@ -14,22 +14,12 @@ const AUTO_SAVE_DELAY_MS = 800;
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 interface UseNotificationSettingsOptions {
+    /** Onboarding reads only the on/off state and never saves hours (the step owns them). */
     isOnboarding: boolean;
-    initialHours: number[];
-    onHoursChange?: (hours: number[]) => void;
-    onEnabledChange?: (on: boolean) => void;
-    enableRequest?: number;
     toast: ReturnType<typeof useToast>;
 }
 
-export function useNotificationSettings({
-    isOnboarding,
-    initialHours,
-    onHoursChange,
-    onEnabledChange,
-    enableRequest,
-    toast,
-}: UseNotificationSettingsOptions) {
+export function useNotificationSettings({ isOnboarding, toast }: UseNotificationSettingsOptions) {
     const { t } = useTranslation();
     const [isLoading, setIsLoading] = useState(!isOnboarding);
     const [saveState, setSaveState] = useState<SaveState>('idle');
@@ -38,9 +28,7 @@ export function useNotificationSettings({
     const [notificationsEnabled, setNotificationsEnabled] = useState(false);
     // The phone refused notifications for Mera: only phone settings can undo it.
     const [osRefused, setOsRefused] = useState(false);
-    const [selectedHours, setSelectedHours] = useState<number[]>(initialHours);
-    // The first status read has landed (before it, "off" is only a default).
-    const [statusKnown, setStatusKnown] = useState(false);
+    const [selectedHours, setSelectedHours] = useState<number[]>([]);
 
     // Load all notification settings on mount (preferences mode only)
     useEffect(() => {
@@ -71,8 +59,6 @@ export function useNotificationSettings({
             void readOsRefused(!!userPersona?.notificationsEnabled);
         } catch {
             // Silently handle
-        } finally {
-            setStatusKnown(true);
         }
     };
 
@@ -102,7 +88,6 @@ export function useNotificationSettings({
             });
         } finally {
             setIsLoading(false);
-            setStatusKnown(true);
         }
     };
 
@@ -230,23 +215,6 @@ export function useNotificationSettings({
         }
     };
 
-    // Report every settled on/off state (not while a toggle is in flight).
-    const onEnabledChangeRef = useRef(onEnabledChange);
-    onEnabledChangeRef.current = onEnabledChange;
-    useEffect(() => {
-        if (statusKnown && !isEnabling && !isDisabling) onEnabledChangeRef.current?.(notificationsEnabled);
-    }, [statusKnown, isEnabling, isDisabling, notificationsEnabled]);
-
-    // A new nonce value asks for the turn-on flow; the first value is not a request.
-    const lastEnableRequest = useRef(enableRequest);
-    useEffect(() => {
-        if (enableRequest === lastEnableRequest.current) return;
-        lastEnableRequest.current = enableRequest;
-        if (!notificationsEnabled && !isEnabling) void handleEnableNotifications();
-        // handleEnableNotifications is re-created per render; the nonce alone triggers this.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [enableRequest]);
-
     // ── Auto-save (preferences mode) ────────────────────────────────────
     //
     // The hours save on their own, AUTO_SAVE_DELAY_MS after the last change.
@@ -298,7 +266,6 @@ export function useNotificationSettings({
 
     const handleHoursChange = (hours: number[]) => {
         setSelectedHours(hours);
-        onHoursChange?.(hours);
         if (isOnboarding || !notificationsEnabled) return;
         if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
         if (hours.length === 0) {

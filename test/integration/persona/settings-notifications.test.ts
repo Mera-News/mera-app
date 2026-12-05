@@ -75,7 +75,7 @@ const toastTitles = () =>
 
 type Options = Partial<Parameters<typeof useNotificationSettings>[0]>;
 async function mount(options: Options = {}) {
-    const props = { isOnboarding: false, initialHours: [] as number[], toast: toastApi, ...options };
+    const props = { isOnboarding: false, toast: toastApi, ...options };
     const hook = await renderHook((p: Options) => useNotificationSettings({ ...props, ...p }), { initialProps: {} as Options });
     if (!props.isOnboarding) await waitFor(() => expect(hook.result.current.isLoading).toBe(false));
     return hook;
@@ -122,10 +122,10 @@ describe('notification settings', () => {
             expect(result.current.osRefused).toBe(false);
         });
 
-        it('a persona with no window keeps the hours it was given', async () => {
+        it('a persona with no window starts with no hours', async () => {
             serverPersona({ window: [] });
-            const { result } = await mount({ initialHours: [9] });
-            expect(result.current.selectedHours).toEqual([9]);
+            const { result } = await mount();
+            expect(result.current.selectedHours).toEqual([]);
         });
 
         it('off + the phone has refused notifications: osRefused', async () => {
@@ -155,14 +155,11 @@ describe('notification settings', () => {
 
         it('onboarding mode reads only the enabled flag and is never "loading"', async () => {
             serverPersona({ notificationsEnabled: true, window: [3] });
-            const onEnabledChange = jest.fn();
-            const { result } = await mount({ isOnboarding: true, initialHours: [9], onEnabledChange });
+            const { result } = await mount({ isOnboarding: true });
 
             expect(result.current.isLoading).toBe(false);
             await waitFor(() => expect(result.current.notificationsEnabled).toBe(true));
-            expect(result.current.selectedHours).toEqual([9]);
-            // Reported once the first read has landed, and again on each settled change.
-            await waitFor(() => expect(onEnabledChange).toHaveBeenLastCalledWith(true));
+            expect(result.current.selectedHours).toEqual([]);
         });
     });
 
@@ -260,11 +257,10 @@ describe('notification settings', () => {
             expect(sent[0].preferredNotificationWindow).toEqual([10, 11].map(toUtc));
         });
 
-        it('with notifications off nothing is saved, but the caller is told', async () => {
+        it('with notifications off nothing is saved, but the hours are kept', async () => {
             serverPersona({ notificationsEnabled: false });
             const sent = recordWindows();
-            const onHoursChange = jest.fn();
-            const { result } = await mount({ onHoursChange });
+            const { result } = await mount();
             useFakeClock(NOW);
 
             await act(() => result.current.handleHoursChange([6]));
@@ -272,7 +268,6 @@ describe('notification settings', () => {
                 await jest.advanceTimersByTimeAsync(AUTO_SAVE_DELAY_MS * 2);
             });
 
-            expect(onHoursChange).toHaveBeenCalledWith([6]);
             expect(result.current.selectedHours).toEqual([6]);
             expect(sent).toEqual([]);
         });
@@ -385,31 +380,6 @@ describe('notification settings', () => {
             expect(result.current.notificationsEnabled).toBe(false);
             expect(result.current.osRefused).toBe(false);
             expect(toastTitles()).toEqual(['Setup Failed']);
-        });
-
-        it('a new enableRequest nonce runs the turn-on flow; the first value is not a request', async () => {
-            const sent = recordMutation('UpdateNotificationsEnabled', 'updateNotificationsEnabled');
-            const { result, rerender } = await mount({ enableRequest: 1 });
-            await new Promise((r) => setTimeout(r, 30));
-            expect(sent).toEqual([]);
-
-            await rerender({ enableRequest: 2 });
-
-            await waitFor(() => expect(sent).toHaveLength(1));
-            await waitFor(() => expect(result.current.notificationsEnabled).toBe(true));
-        });
-
-        it('onEnabledChange reports each settled state, not the one in flight', async () => {
-            recordMutation('UpdateNotificationsEnabled', 'updateNotificationsEnabled');
-            const onEnabledChange = jest.fn();
-            const { result } = await mount({ onEnabledChange });
-            await waitFor(() => expect(onEnabledChange).toHaveBeenLastCalledWith(false));
-
-            await act(async () => {
-                await result.current.handleEnableNotifications();
-            });
-
-            await waitFor(() => expect(onEnabledChange).toHaveBeenLastCalledWith(true));
         });
     });
 

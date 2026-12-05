@@ -15,7 +15,7 @@ import {
 
 import { useColors } from '@/lib/theme/tokens';
 
-import { useOnboardingDirection } from '../flow/direction';
+import { useOnboardingDirection } from '@/components/custom/onboarding/flow/direction';
 
 const ROW = 44;
 const VISIBLE = 5;

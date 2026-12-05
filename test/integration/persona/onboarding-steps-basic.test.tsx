@@ -167,13 +167,13 @@ describe('notifications', () => {
     return onFinish;
   };
   const turn = (name: 'increment' | 'decrement') =>
-    fireEvent(screen.getByTestId('onboarding-hour-wheel'), 'accessibilityAction', { nativeEvent: { actionName: name } });
-  const chips = () => screen.queryAllByTestId(/^onboarding-hour-\d+$/);
-  const save = () => screen.getByTestId('onboarding-hour-save');
+    fireEvent(screen.getByTestId('hour-picker-wheel'), 'accessibilityAction', { nativeEvent: { actionName: name } });
+  const chips = () => screen.queryAllByTestId(/^hour-picker-\d+$/);
+  const save = () => screen.getByTestId('hour-picker-save');
 
   it('opens on the wheel with Save off until a time is picked, and no Continue yet', async () => {
     await open();
-    expect(screen.getByTestId('onboarding-hour-wheel')).toBeTruthy();
+    expect(screen.getByTestId('hour-picker-wheel')).toBeTruthy();
     expect(save().props.accessibilityState).toMatchObject({ disabled: true });
     expect(chips()).toHaveLength(0);
     expect(action).toBeNull();
@@ -185,14 +185,14 @@ describe('notifications', () => {
     const onFinish = await open();
     await turn('increment');
     await act(async () => fireEvent.press(save()));
-    expect(chips().map((c) => c.props.testID)).toEqual(['onboarding-hour-9']);
+    expect(chips().map((c) => c.props.testID)).toEqual(['hour-picker-9']);
     expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
-    expect(screen.queryByTestId('onboarding-hour-wheel')).toBeNull();
+    expect(screen.queryByTestId('hour-picker-wheel')).toBeNull();
 
     // "+ Add" reopens the wheel on the next free hour; a second Save asks nothing.
-    await fireEvent.press(screen.getByTestId('onboarding-hour-add'));
+    await fireEvent.press(screen.getByTestId('hour-picker-add'));
     await act(async () => fireEvent.press(save()));
-    expect(chips().map((c) => c.props.testID)).toEqual(['onboarding-hour-9', 'onboarding-hour-10']);
+    expect(chips().map((c) => c.props.testID)).toEqual(['hour-picker-9', 'hour-picker-10']);
     expect(mockSettings.handleEnableNotifications).toHaveBeenCalledTimes(1);
 
     expect(action).toMatchObject({ enabled: true });
@@ -204,7 +204,7 @@ describe('notifications', () => {
     await open();
     await turn('increment');
     await act(async () => fireEvent.press(save()));
-    await fireEvent.press(screen.getByTestId('onboarding-hour-9'));
+    await fireEvent.press(screen.getByTestId('hour-picker-9'));
     await fireEvent.press(screen.getByText('Remove 09:00'));
     expect(chips()).toHaveLength(0);
   });
@@ -216,7 +216,6 @@ describe('notifications', () => {
     await act(async () => fireEvent.press(save()));
     expect(mockSettings.handleEnableNotifications).not.toHaveBeenCalled();
     expect(screen.getByText('Notifications are off for Mera News in your phone settings.')).toBeTruthy();
-    expect(screen.queryByTestId('onboarding-open-settings')).toBeNull();
     await act(async () => action?.onPress());
     expect(onFinish).toHaveBeenCalledWith([9]);
   });
