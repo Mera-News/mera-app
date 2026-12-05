@@ -154,6 +154,7 @@ const ArticleSuggestionScreen: React.FC<ArticleSuggestionScreenProps> = ({
     // The article's actions sit in the floating top row (owner placement), only with a link to open.
     const actions = articleUrl ? (
         <ArticleFeedbackPrompt
+            googleTranslate={{ articleUrl, sourceLanguage }}
             plate={suggestion.image_url ? 'dark' : 'surface'}
             // See ArticleDetailScreen — hidden entirely
             // on a locked free-tier plan (the server

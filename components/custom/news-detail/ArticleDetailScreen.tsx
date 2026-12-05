@@ -294,6 +294,7 @@ const ArticleDetailScreen: React.FC<ArticleDetailScreenProps> = ({
     // The article's actions sit in the floating top row (owner placement), only with a link to open.
     const actions = articleUrl ? (
         <ArticleFeedbackPrompt
+            googleTranslate={{ articleUrl, sourceLanguage }}
             plate={article.image_url ? 'dark' : 'surface'}
             // Hidden entirely on a locked free-tier plan
             // (the server resolvers are behind
