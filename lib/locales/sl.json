@@ -1,1 +1,3567 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Ste brez povezave. Prikazujemo shranjene novice, medtem ko poskušamo znova.",
+    "offlineBannerInternetDown": "Ni dostopa do interneta. Prikazujemo shranjene novice, medtem ko poskušamo znova.",
+    "offlineBannerServerDown": "Počasna ali ni povezave z Mera. Prikazujemo shranjene novice, medtem ko poskušamo znova.",
+    "home": "Domov",
+    "beta": "Beta",
+    "cancel": "Prekliči",
+    "delete": "Izbriši",
+    "save": "Shrani",
+    "back": "Nazaj",
+    "loading": "Nalaganje...",
+    "tryAgain": "Poskusi znova",
+    "next": "Naprej",
+    "done": "Končano",
+    "retry": "Poskusi znova",
+    "ok": "V redu",
+    "goBack": "Pojdi nazaj",
+    "articles": "Članki",
+    "saving": "Shranjevanje...",
+    "copy": "Kopiraj",
+    "today": "Danes",
+    "yesterday": "Včeraj",
+    "dontAskAgain": "Ne sprašuj več"
+  },
+  "auth": {
+    "faq": "Pogosta vprašanja",
+    "identitySwitchFailedTitle": "Preklop računa ni uspel",
+    "identitySwitchFailedBody": "Podatki drugega računa so še vedno v tej napravi. Mera jih mora izbrisati, preden lahko nadaljujete, a tokrat brisanje ni uspelo.",
+    "identitySwitchFailedWhy": "Še nič ni izbrisanega. Ti podatki pripadajo drugemu računu, njihovo brisanje pa jih za vedno odstrani iz tega telefona, razen če je ta račun naredil varnostno kopijo. Vaš račun se začne na novo, ko je naprava čista.",
+    "identitySwitchFailedExhausted": "Tudi to ni uspelo. Odjavite se in začnite znova, da počistite to napravo.",
+    "identitySwitchRetry": "Poskusi znova",
+    "identitySwitchSignOut": "Odjava in ponovni začetek",
+    "deviceSignInWorking": "Prijavljamo vas",
+    "deviceSignInFailed": "Nekaj je šlo narobe. Poskusite znova.",
+    "deviceSignInDenied": "Te naprave nismo mogli preveriti. Poskusite znova.",
+    "tryAgain": "Poskusi znova",
+    "continue": "Nadaljuj",
+    "sourceCode": "Izvorna koda",
+    "differentAccount": {
+      "title": "Se prijavim s tem telefonom?",
+      "continue": "Odstrani in nadaljuj",
+      "useEmail": "Obdrži moj račun",
+      "bodyGeneric": "Izbrisali bomo vse, kar Mera hrani na tem telefonu za ta račun. Račun sam ni izbrisan. Ste prepričani?"
+    },
+    "track": {
+      "beforeYouStart": "Preden začnete",
+      "chooseLanguage": "Izberite jezik",
+      "notHereBody": "Prenesite jezikovni paket ali uporabite enega od jezikov, ki so že tukaj.",
+      "notHereTitle": "{{language}} še ni v tem telefonu",
+      "gettingReadyAndroid": "Prenašamo zdaj. Ostanite v Mera, to traja trenutek.",
+      "downloadFailedBody": "Prenos ni bil dokončan. Preverite povezavo in poskusite znova."
+    },
+    "phoneCheckTemporary": "Trenutno ne moremo preveriti tega telefona. Poskusite znova čez minuto.",
+    "phoneUnsupportedAndroid": "Mera za prijavo potrebuje Google Play v tem telefonu. Telefoni brez njega niso podprti.",
+    "phoneUnsupportedIos": "Ta iPhone ne more uporabljati prijave s telefonom.",
+    "supportedPhones": "Podprti telefoni",
+    "phoneNotSupported": "Ta telefon ni podprt",
+    "deviceNotBound": "Ta telefon ni povezan z vašim računom. Vrnite se in stopite v stik s podporo ali ponastavite ta telefon.",
+    "firstLaunch": {
+      "iosBanner": "Tapnite Prenesi in počakajte, da se konča.",
+      "disclaimerBody": "Živjo, jaz sem Mera in iščem novice, ki so pomembne za vas, medtem ko vaše zasebne podatke hranim v vašem telefonu.",
+      "disclaimerTerms": "Z izbiro Strinjam se sprejemate Pogoje uporabe in Politiko zasebnosti.",
+      "agree": "Strinjam se",
+      "privacy": "Politika zasebnosti",
+      "terms": "Pogoji uporabe",
+      "faq": "Pogosta vprašanja",
+      "deviceId": "ID tega telefona se uporablja za varovanje vašega računa."
+    }
+  },
+  "account": {
+    "contactSupport": "Kontaktirajte podporo"
+  },
+  "subscription": {
+    "viewPlans": "Poglej načrte",
+    "managePlan": "Upravljaj načrt",
+    "activatedTitle": "{{plan}} je aktiven",
+    "activatedBody": "Vaš prilagojen vir, nadzorna plošča, sledene zgodbe in klepet so pripravljeni.",
+    "planPromo": "Promocijski",
+    "planStarter": "Začetni",
+    "planIndividual": "Osebni",
+    "planProfessional": "Profesionalni",
+    "renewsOn": "Obnovi se",
+    "expiresOn": "Poteče",
+    "perMonth": "/mesec",
+    "lifetime": "Doživljenjski",
+    "customerCenter": "Upravljaj / prekliči naročnino",
+    "freePlan": "Brezplačen načrt",
+    "active": "Aktivno",
+    "planPending": "{{plan}} · aktivira se",
+    "analysedForYou": "Prebral Mera",
+    "available24h": "Na voljo, zadnjih 24 ur",
+    "discarded": "Zavrženo",
+    "promoEndsNoRenew": "Promocijski dostop · konča se {{date}}, ne bo se obnovil",
+    "relevantSoFar": "Doslej pomembno",
+    "billedAppStore": "Zaračunano prek App Store. Naročnino lahko kadarkoli prekličete v svojem Apple računu.",
+    "billedPlayStore": "Zaračunano prek Google Play. Naročnino lahko kadarkoli prekličete v svojem Google računu.",
+    "confirmingTitle": "Potrjujemo vaš nakup",
+    "confirmingBody": "To običajno traja nekaj sekund. Lahko ostanete tukaj.",
+    "confirmTimeoutTitle": "Nakupa še nismo mogli potrditi",
+    "confirmTimeoutBody": "Če ste plačali, se obrnite na podporo in zadevo bomo uredili.",
+    "checkAgain": "Preveri znova",
+    "invoicesAppStore": "Mera vam ne more poslati e-pošte, zato Apple pošilja vaše račune na e-poštni naslov v vašem Apple računu.",
+    "invoicesPlayStore": "Mera vam ne more poslati e-pošte, zato Google Play pošilja vaše račune na e-poštni naslov v vašem Google računu.",
+    "planBack": "Vaš načrt je spet tukaj.",
+    "restoreNoneApple": "Na tem Apple računu ni bilo najdenega načrta.",
+    "restoreNoneGoogle": "Na tem Google računu ni bilo najdenega načrta.",
+    "restoreFailedAppStore": "Ni bilo mogoče doseči App Store. Poskusite znova.",
+    "restoreFailedPlayStore": "Ni bilo mogoče doseči Google Play. Poskusite znova.",
+    "redeemCode": "Unovči kodo"
+  },
+  "feed": {
+    "allCaughtUp": "Ste na tekočem z vsem, kar vas zadeva.",
+    "pullDownToRetry": "Povlecite navzdol za ponovni poskus",
+    "offlineCached": "Brez povezave: prikazujemo shranjeno vsebino",
+    "newBadge": "NOVO",
+    "newsCluster": "Skupina novic",
+    "justNow": "Pravkar",
+    "minutesAgo": "pred {{count}} min",
+    "hoursAgo": "pred {{count}} h",
+    "daysAgo": "pred {{count}} d",
+    "mindfulness": [
+      "Čas je, da odložiš telefon.",
+      "Vzemi si nekaj globokih vdihov.",
+      "Za nekaj časa odmakni pogled od zaslona.",
+      "Raztegni telo in sprosti mišice.",
+      "Razmisli, da zapreš to aplikacijo in greš ven.",
+      "Popij nekaj vode.",
+      "Daj očem odmor od telefona.",
+      "Pokliči nekoga, ki ti je pomemben.",
+      "Odloži napravo in naredi nekaj ustvarjalnega.",
+      "Danes se zahvali za to, kar imaš.",
+      "Čas za odmor od zaslona.",
+      "Poslušaj svojo najljubšo glasbo.",
+      "Morda je čas, da telefon odložiš stran.",
+      "Premakni telo, kakor ti najbolj ustreza.",
+      "Telefon bo tu tudi kasneje. Bodi zdaj prisoten."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Današnje članke nalagam v tvoj telefon…",
+            "Pripravljam današnje zgodbe zate…"
+          ],
+          "amberSubline": "Prosim, pusti ta zaslon odprt."
+        },
+        "downloading": {
+          "headlines": [
+            "Prenašam današnje članke v tvoj telefon.",
+            "Članki najprej pridejo v tvoj telefon, preden se kaj izbere zate."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Ista zgodba se pogosto pojavi na desetih mestih hkrati.",
+            "Izbiram eno različico vsake zgodbe, da tvoj vir ni ponavljajoč."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Urejam tvoj vir.",
+            "Skoraj gotovo. Prve kartice se bodo pojavile same od sebe."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Iščem današnje novice",
+        "downloading": "Prenašam članke",
+        "grouping": "Združujem podvojene zgodbe",
+        "analysing": "Analiziram pomembnost",
+        "summarising": "Pišem tvoje razloge",
+        "preparing": "Pripravljam tvoj vir"
+      },
+      "downloadProgress": "Preneseno {{done}} od {{total}} člankov",
+      "chunks": {
+        "ready": "Končanih {{ready}} od {{total}} paketov analize"
+      },
+      "stageA11y": "Korak {{index}} od {{total}}: {{name}}",
+      "readingProgress": "Berem {{done}} od {{total}} zate",
+      "onDeviceReading": "Mera bere novice v tem telefonu.",
+      "writingReasons": "Pišem kratko opombo za vsako pomembno zgodbo."
+    },
+    "syncToast": {
+      "relevanceTitle": "Računam pomembnost",
+      "reasonsTitle": "Pišem razloge zate",
+      "onDeviceTitle": "Ocenjujem v tvojem telefonu",
+      "completedTitle": "Vse je končano",
+      "completedMessage": "Tvoj vir je pripravljen"
+    },
+    "analysingProgress": "Analiziram {{done}} od {{total}} člankov",
+    "statsPublishedPending_one": "{{formatted}} članek je bil objavljen v zadnjih 24 urah.",
+    "statsPublishedPending_two": "{{formatted}} članka sta bila objavljena v zadnjih 24 urah.",
+    "statsPublishedPending_few": "{{formatted}} članki so bili objavljeni v zadnjih 24 urah.",
+    "statsPublishedPending_other": "{{formatted}} člankov je bilo objavljenih v zadnjih 24 urah.",
+    "statsPublished_one": "{{formatted}} članek je bil objavljen v zadnjih 24 urah,",
+    "statsPublished_two": "{{formatted}} članka sta bila objavljena v zadnjih 24 urah,",
+    "statsPublished_few": "{{formatted}} članki so bili objavljeni v zadnjih 24 urah,",
+    "statsPublished_other": "{{formatted}} člankov je bilo objavljenih v zadnjih 24 urah,",
+    "statsAnalysed_one": "{{formatted}} članek je bil analiziran zate,",
+    "statsAnalysed_two": "{{formatted}} članka sta bila analizirana zate,",
+    "statsAnalysed_few": "{{formatted}} članki so bili analizirani zate,",
+    "statsAnalysed_other": "{{formatted}} člankov je bilo analiziranih zate,",
+    "statsRead_one": "in prebrano imaš {{formatted}}.",
+    "statsRead_two": "in prebrano imaš {{formatted}}.",
+    "statsRead_few": "in prebrano imaš {{formatted}}.",
+    "statsRead_other": "in prebrano imaš {{formatted}}.",
+    "loadingA11y": "Nalagam tvoj vir",
+    "reasonWritingA11y": "razlog se piše",
+    "findingStories": "Iščem tvoje zgodbe",
+    "findingStoriesBody": "Prikažejo se tukaj, takoj ko bodo pripravljene",
+    "processingOffline": "Brez povezave si. Tvoje zgodbe se prikažejo, ko se spet povežeš.",
+    "forYouTitle": "Zate",
+    "newStoriesBelowA11y": "Nove zgodbe spodaj",
+    "noFactsBody": "Tapni gumb Mera in ji povej nekaj o svojem življenju. Poišče novice, ki vplivajo nate.",
+    "noteWait": "Prosim, počakaj, medtem ko Mera piše razlog.",
+    "opened": "Odprto",
+    "statsSyncAnalysing_one": "{{formatted}} članek se analizira zate,",
+    "statsSyncAnalysing_two": "{{formatted}} članka se analizirata zate,",
+    "statsSyncAnalysing_few": "{{formatted}} članki se analizirajo zate,",
+    "statsSyncAnalysing_other": "{{formatted}} člankov se analizira zate,",
+    "statsSyncFrom_one": "iz {{formatted}} članka, objavljenega v zadnjih 24 urah.",
+    "statsSyncFrom_two": "iz {{formatted}} člankov, objavljenih v zadnjih 24 urah.",
+    "statsSyncFrom_few": "iz {{formatted}} člankov, objavljenih v zadnjih 24 urah.",
+    "statsSyncFrom_other": "iz {{formatted}} člankov, objavljenih v zadnjih 24 urah.",
+    "statsZeroFetched": "Mera zaenkrat še ni mogla prenesti nobenega članka. Še naprej bo poskušala. Če se to ponavlja, se obrni na podporo.",
+    "statsZeroAnalysedTail": "vendar Mera zaenkrat zate še ni mogla analizirati nobenega. Še naprej bo poskušala. Če se to ponavlja, se obrni na podporo.",
+    "statsZeroRelevantTail": "vendar se zaenkrat nobeden ne zdi pomemben. Preglej svoj profil ali se obrni na podporo.",
+    "view": {
+      "a11y": "Pogled: {{view}}. Spremeni pogled",
+      "continuous": "Neprekinjen vir",
+      "sectioned": "Vir po razdelkih",
+      "title": "Pogled"
+    },
+    "syncFailed": {
+      "start": "Osveževanje tvojega vira se ni začelo. Povleci navzdol in poskusi znova.",
+      "fetch": "Iskanje novih člankov ni uspelo. Povleci navzdol in poskusi znova.",
+      "check": "Našel sem nove članke, vendar nisem mogel preveriti, kateri so novi. Povleci navzdol in poskusi znova.",
+      "download": "Našel sem nove članke, vendar jih nisem mogel prenesti. Povleci navzdol in poskusi znova.",
+      "score": "Novi članki so preneseni, vendar nisem mogel ugotoviti, kateri so zate pomembni. Povleci navzdol in poskusi znova.",
+      "storage": "Novi članki so preneseni, vendar jih nisem mogel shraniti v tvoj telefon. Povleci navzdol in poskusi znova.",
+      "session": "Vira ni bilo mogoče osvežiti, ker je tvoja seja potekla. Za nadaljevanje se znova prijavi."
+    },
+    "notRead": {
+      "line": "Mera tega še ni prebrala.",
+      "a11y": "Mera tega še ni prebrala",
+      "divider": "To je vse, kar je Mera izbrala. Spodaj so članki, ki jih Mera še ni prebrala.",
+      "heldToday": "Mera tega še ni prebrala, ker je današnje branje porabljeno. Mera bo spet brala danes ob {{time}}.",
+      "heldTomorrow": "Mera tega še ni prebrala, ker je današnje branje porabljeno. Mera bo spet brala jutri ob {{time}}.",
+      "upgradeTitle_one": "{{formatted}} članek, ki ga Mera še ni prebrala",
+      "upgradeTitle_two": "{{formatted}} članka, ki ju Mera še ni prebrala",
+      "upgradeTitle_few": "{{formatted}} članki, ki jih Mera še ni prebrala",
+      "upgradeTitle_other": "{{formatted}} člankov, ki jih Mera še ni prebrala",
+      "upgradeBodyStarter_one": "Starter bere {{count}}-krat manj kot Individual na dan.",
+      "upgradeBodyStarter_two": "Starter bere {{count}}-krat manj kot Individual na dan.",
+      "upgradeBodyStarter_few": "Starter bere {{count}}-krat manj kot Individual na dan.",
+      "upgradeBodyStarter_other": "Starter bere {{count}}-krat manj kot Individual na dan.",
+      "upgradeBodyIndividual_one": "Professional bere {{count}}-krat več na dan.",
+      "upgradeBodyIndividual_two": "Professional bere {{count}}-krat več na dan.",
+      "upgradeBodyIndividual_few": "Professional bere {{count}}-krat več na dan.",
+      "upgradeBodyIndividual_other": "Professional bere {{count}}-krat več na dan."
+    },
+    "show": {
+      "title": "Prikaži",
+      "all": "Vse",
+      "picks": "Izbire, ki jih naredi Mera",
+      "unread": "Mera jih še ni prebrala",
+      "a11y": "Prikazujem {{show}}",
+      "sectionedNote": "Na voljo v neprekinjenem pogledu",
+      "announce_one": "Prikazujem {{show}}, {{formatted}} članek",
+      "announce_two": "Prikazujem {{show}}, {{formatted}} članka",
+      "announce_few": "Prikazujem {{show}}, {{formatted}} članke",
+      "announce_other": "Prikazujem {{show}}, {{formatted}} člankov",
+      "emptyPicks": "Mera zate zaenkrat še ni nič izbrala.",
+      "emptyUnread": "Mera je tukaj vse prebrala.",
+      "showAll": "Pokaži vse članke",
+      "discarded": "Mera je zavrgla",
+      "emptyDiscarded": "V zadnjih 48 urah ni bilo nič zavrženega.",
+      "optionA11y_one": "{{show}}, {{formatted}} zgodba",
+      "optionA11y_two": "{{show}}, {{formatted}} zgodbi",
+      "optionA11y_few": "{{show}}, {{formatted}} zgodbe",
+      "optionA11y_other": "{{show}}, {{formatted}} zgodb"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera je porabila današnje branje. Spodaj je še {{formatted}} neprebran članek. Mera bo spet brala danes ob {{time}}.",
+      "waitingToday_two": "Mera je porabila današnje branje. Spodaj sta še {{formatted}} neprebrana članka. Mera bo spet brala danes ob {{time}}.",
+      "waitingToday_few": "Mera je porabila današnje branje. Spodaj so še {{formatted}} neprebrani članki. Mera bo spet brala danes ob {{time}}.",
+      "waitingToday_other": "Mera je porabila današnje branje. Spodaj je še {{formatted}} neprebranih člankov. Mera bo spet brala danes ob {{time}}.",
+      "waitingTomorrow_one": "Mera je porabila današnje branje. Spodaj je še {{formatted}} neprebran članek. Mera bo spet brala jutri ob {{time}}.",
+      "waitingTomorrow_two": "Mera je porabila današnje branje. Spodaj sta še {{formatted}} neprebrana članka. Mera bo spet brala jutri ob {{time}}.",
+      "waitingTomorrow_few": "Mera je porabila današnje branje. Spodaj so še {{formatted}} neprebrani članki. Mera bo spet brala jutri ob {{time}}.",
+      "waitingTomorrow_other": "Mera je porabila današnje branje. Spodaj je še {{formatted}} neprebranih člankov. Mera bo spet brala jutri ob {{time}}.",
+      "bodyToday": "Mera je porabila današnje branje. Mera bo spet brala danes ob {{time}}.",
+      "bodyTomorrow": "Mera je porabila današnje branje. Mera bo spet brala jutri ob {{time}}.",
+      "publishedToday_one": "{{formatted}} članek je bil objavljen danes.",
+      "publishedToday_two": "{{formatted}} članka sta bila objavljena danes.",
+      "publishedToday_few": "{{formatted}} članki so bili objavljeni danes.",
+      "publishedToday_other": "{{formatted}} člankov je bilo objavljenih danes.",
+      "readKept_one": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki je pomembna.",
+      "readKept_two": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki sta pomembni.",
+      "readKept_few": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki so pomembne.",
+      "readKept_other": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki so pomembne.",
+      "upsell_one": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
+      "upsell_two": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
+      "upsell_few": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
+      "upsell_other": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
+      "tryIndividual_one": "Preizkusite Individual brezplačno {{count}} dan",
+      "tryIndividual_two": "Preizkusite Individual brezplačno {{count}} dni",
+      "tryIndividual_few": "Preizkusite Individual brezplačno {{count}} dni",
+      "tryIndividual_other": "Preizkusite Individual brezplačno {{count}} dni"
+    },
+    "noteHeldToday": "Današnje branje je porabljeno, zato bo Mera ta razlog zapisal po {{time}} danes.",
+    "noteHeldTomorrow": "Današnje branje je porabljeno, zato bo Mera ta razlog zapisal po {{time}} jutri.",
+    "noteState": {
+      "writing": "Zapisovanje razloga",
+      "failed": "Razloga ni bilo mogoče zapisati",
+      "off": "Razlogi so izklopljeni v nastavitvah",
+      "paused": "Razlogi so danes začasno ustavljeni",
+      "discarded": "Mera je zavrgla"
+    },
+    "readyForMore": "Ste pripravljeni na več branja?",
+    "refreshFeedAction": "Osvežite svoj vir",
+    "translationFailed": "Prevajanje ni uspelo. Znova zaženite aplikacijo.",
+    "similarArticles_one": "{{count}} podoben članek",
+    "similarArticles_two": "{{count}} podobna članka",
+    "similarArticles_few": "{{count}} podobni članki",
+    "similarArticles_other": "{{count}} podobnih člankov",
+    "outage": {
+      "title": "Zasebna umetna inteligenca Mera je trenutno nedosegljiva.",
+      "pausedLabel": "Zaustavljeno",
+      "workingLabel": "Deluje",
+      "laneScoring": "izbira novih člankov",
+      "laneChat": "klepet",
+      "laneTopics": "nove teme",
+      "working": "spremljane zgodbe, Svet, iskanje, shranjeno in vaš vir",
+      "followedStories": "Spremljane zgodbe",
+      "world": "Svet",
+      "helpA11y": "Zakaj je to zaustavljeno?",
+      "helpTitle": "Zakaj je to zaustavljeno?",
+      "helpBody": "Mera uporablja le šifrirano umetno inteligenco in ne bo prešla na AI, ki ne more zagotoviti zasebnosti vaših podatkov.",
+      "helpWorking": "Še vedno deluje: spremljane zgodbe, Svet, iskanje, shranjeno in preverjanje dejstev.",
+      "helpBack": "Vrne se samodejno.",
+      "helpStatus": "Stanje ponudnika AI"
+    },
+    "fold": {
+      "endTitle": "To je za zdaj vse.",
+      "endBody": "Mera bere v ozadju. Preverite znova kasneje."
+    },
+    "moreReports_one": "{{count}} poročilo več",
+    "moreReports_two": "{{count}} poročili več",
+    "moreReports_few": "{{count}} poročila več",
+    "moreReports_other": "{{count}} poročil več",
+    "homeChipHint": "Povejte Mera, kje živite, da zaženete svoj vir.",
+    "statsStories_one": "{{formatted}} zgodba za vas,",
+    "statsStories_two": "{{formatted}} zgodbi za vas,",
+    "statsStories_few": "{{formatted}} zgodbe za vas,",
+    "statsStories_other": "{{formatted}} zgodb za vas,",
+    "statsSyncStories_one": "{{formatted}} zgodba za vas doslej.",
+    "statsSyncStories_two": "{{formatted}} zgodbi za vas doslej.",
+    "statsSyncStories_few": "{{formatted}} zgodbe za vas doslej.",
+    "statsSyncStories_other": "{{formatted}} zgodb za vas doslej.",
+    "newStoriesPill_one": "{{count}} nova zgodba",
+    "newStoriesPill_two": "{{count}} novi zgodbi",
+    "newStoriesPill_few": "{{count}} nove zgodbe",
+    "newStoriesPill_other": "{{count}} novih zgodb",
+    "newStoriesPillA11y_one": "Pokaži {{count}} novo zgodbo",
+    "newStoriesPillA11y_two": "Pokaži {{count}} novi zgodbi",
+    "newStoriesPillA11y_few": "Pokaži {{count}} nove zgodbe",
+    "newStoriesPillA11y_other": "Pokaži {{count}} novih zgodb",
+    "bar": {
+      "stories_one": "{{formatted}} zgodba za vas",
+      "stories_two": "{{formatted}} zgodbi za vas",
+      "stories_few": "{{formatted}} zgodbe za vas",
+      "stories_other": "{{formatted}} zgodb za vas",
+      "cantReach": "Novic ni mogoče naložiti"
+    }
+  },
+  "relevance": {
+    "emergency": "Nujno",
+    "high": "Visoka",
+    "medium": "Srednja",
+    "low": "Nizka",
+    "irrelevant": "Nepomembno",
+    "unprocessed": "Neobdelano",
+    "a11yEmergency": "Nujno",
+    "a11yHigh": "Visoka prioriteta",
+    "a11yMedium": "Srednja prioriteta",
+    "a11yLow": "Nizka prioriteta"
+  },
+  "aiDisclosure": {
+    "caption": "Opomba, ustvarjena z AI",
+    "short": "Ustvarjeno z AI",
+    "listNote": "Nekatere naslove zgodb tukaj je ustvarila AI",
+    "allStoryTitles": "Vse naslove zgodb je napisala AI"
+  },
+  "articleDetail": {
+    "readArticle": "Preberite članek",
+    "readOn": "Preberite na {{publication}}",
+    "relatedArticles": "Sorodno poročanje",
+    "articleUnavailable": "Ta članek ni več na voljo",
+    "storyUnavailable": "Ta zgodba ni več na voljo",
+    "failedToLoad": "Članka ni bilo mogoče naložiti",
+    "articleNotFound": "Članka ni bilo mogoče najti",
+    "offlineUnavailable": "Ste brez povezave, ta članek pa ni shranjen za branje brez povezave",
+    "share": "Deli",
+    "shareVia": "Deljeno prek {{downloadUrl}}",
+    "sourceCountryGlobal": "Po svetu",
+    "sourceCountryA11y": "Država vira: {{country}}. Tapnite, da prikažete državo, nato tapnite njen naziv, da si ogledate njene medije.",
+    "linkUnavailable": "Te povezave ni mogoče varno odpreti, zato tukaj ni na voljo.",
+    "relatedFromSubscriptions": "Iz vaših naročnin",
+    "relatedLoadFailed": "Sorodnih člankov ni bilo mogoče naložiti.",
+    "youCameFromHere": "Prišli ste od tukaj",
+    "readOnGoogleTranslate": "Preberite v Google Prevajalniku",
+    "readOnGoogleTranslateA11y": "Preberite v Google Prevajalniku, odpre se zunaj Mera",
+    "translationWarning": "Deli tega spletnega mesta morda ostanejo neprevedeni."
+  },
+  "factCheck": {
+    "actionA11y": "Poiščite objavljena preverjanja dejstev o tej zgodbi",
+    "claimProposalTitle": "Preverim to trditev?",
+    "actionCheckClaim": "Preveri to trditev",
+    "actionCheckArticle": "Preveri celoten članek",
+    "optionWholeArticle": "Celoten članek",
+    "chatSeed": "Kaj je v tej zgodbi mogoče preveriti?",
+    "chipQuickFactCheck": "Hitro preverjanje dejstev",
+    "quickRunning": "Iskanje po spletu…",
+    "quickAnswered": "Tukaj je, kaj je našlo hitro iskanje po spletu:",
+    "quickNothingFound": "Iskanje o tem ni ničesar našlo. To še ne pomeni, da je neresnično. Morda je le novo, nišno ali slabo pokrito na spletu.",
+    "quickCouldNotSearch": "Mera zdaj ni mogla iskati po spletu, zato to ni odgovor. Poskusite čez trenutek znova.",
+    "quickFailed": "Mera je našla nekaj informacij, vendar tokrat ni mogla sestaviti odgovora. Poskusite čez trenutek znova.",
+    "quickDisclaimer": "To je hitro iskanje po spletu, ne preverjanje organizacije za preverjanje dejstev, in ni shranjeno. Za temeljito preverjanje z navedenimi viri izberite \"Celoten članek\".",
+    "quickArticleSending": "Pošiljanje zahteve…",
+    "quickArticleRequested": "Zahteva poslana. Mera bo preverila celoten članek, rezultat pa se pojavi pod Preverjanja dejstev v Knjižnici.",
+    "quickArticleFailed": "Mera ne more potrditi, da je zahteva uspela. Poskusite znova čez trenutek.",
+    "title": "Preverjanja dejstev",
+    "explainer": "Mera sama ne preverja novic. Poišče, kar so o tej zgodbi že objavile uveljavljene organizacije za preverjanje dejstev.",
+    "checking": "Iščem objavljena preverjanja dejstev…",
+    "queued": "To preverjanje še teče v ozadju. Članek lahko zapustite.",
+    "queuedHint": "Ko bo pripravljeno, se rezultat prikaže tukaj in pod Preverjanja dejstev v Knjižnici.",
+    "stillChecking": "To traja dlje kot običajno. Še vedno teče v ozadju, zato se kasneje vrnite pod Preverjanja dejstev v Knjižnici.",
+    "blocked": "Te zgodbe ni bilo mogoče poiskati.",
+    "checkedByRelatedNote": "Ti rezultati prihajajo iz iskanja po ključnih besedah in se morda nanašajo na drugo zgodbo. Odprite enega, da preverite.",
+    "noCheckedBy": "Nismo našli objavljenega preverjanja dejstev o tej zgodbi. To še ne pomeni, da je zgodba napačna. Večina zgodb nikoli ni preverjena.",
+    "checkedByUnavailable": "Nismo mogli preveriti, ali je organizacija za preverjanje dejstev objavila o tej zgodbi. To ni isto kot da nihče ni objavil. Spodaj je, kar je našlo širše iskanje.",
+    "searchFoundEmpty": "Iskanje ni vrnilo dovolj, da bi Mera tukaj lahko povzela.",
+    "organisationA11y": "Odpri preverjanje dejstev organizacije {{organisation}}, ocena {{rating}}, v brskalniku aplikacije",
+    "citationA11y": "Odpri vir {{source}} v brskalniku aplikacije",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Preverjanje dejstev je zahtevano. Preveri za rezultat",
+    "actionA11yDone": "Preverjanje dejstev je pripravljeno. Rezultat je prikazan spodaj",
+    "claimsHeading": "Preverjene trditve",
+    "citationsHeading": "Uporabljeni viri",
+    "noCitations": "To preverjanje ni navedlo nobene določene strani. To ni neuspešno iskanje, vendar povzetku zaupajte previdneje.",
+    "disclaimer": "To je lastna razlaga spletnega iskanja, ki jo je ustvarila Mera z umetno inteligenco. Lahko je napačna ali nepopolna, zato preberite vire, preden se zanesete nanjo.",
+    "dashboard": {
+      "listTitle": "Preverjanja dejstev",
+      "untitled": "Zgodba brez naslova",
+      "deleteA11y": "Izbriši to preverjanje dejstev",
+      "openA11y": "Odpri ta članek",
+      "articleGone": "Članek je potekel, zato ga ni mogoče odpreti. Najdeno preverjanje dejstev je shranjeno tukaj.",
+      "couldNotCheck": "Nismo mogli preveriti, kdo je o tem objavil. Tapnite, da vidite, kaj je iskanje vendarle našlo.",
+      "noneFound": "Objavljenih preverjanj dejstev ni bilo mogoče najti"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Skladno z viri",
+        "detail": "Viri, ki jih je našlo iskanje, v glavnem trdijo isto. To ni dokaz, da je res, le da ni bilo najdeno nič, kar bi temu nasprotovalo."
+      },
+      "disputed": {
+        "label": "Viri se ne strinjajo",
+        "detail": "Iskanje je našlo vire, ki nasprotujejo delom te zgodbe. Preberite jih in presodite sami."
+      },
+      "unsupported": {
+        "label": "Podpore ni bilo najdene",
+        "detail": "Iskanje ni našlo ničesar, kar bi to podprlo. To lahko pomeni le, da je zgodba nova ali specifična, ne pomeni pa, da je napačna."
+      },
+      "mixed": {
+        "label": "Delno skladno",
+        "detail": "Nekateri deli se ujemajo z najdenim, drugi ne. Opombe po posameznih trditvah povedo, kateri."
+      },
+      "unverifiable": {
+        "label": "Ni mogoče potrditi",
+        "detail": "Iskanje ni našlo dovolj, da bi to potrdilo ali ovrglo. To ni ugotovitev, da je napačno."
+      },
+      "unknown": {
+        "label": "Ni jasnega odgovora",
+        "detail": "Iskanje je končano brez sklepa, ki bi ga lahko povzeli. Viri spodaj so tisti, ki jih je pregledalo."
+      }
+    },
+    "assessment": {
+      "supported": "Podprto z viri",
+      "disputed": "Viri se ne strinjajo",
+      "unsupported": "Podpore ni bilo najdene",
+      "unverifiable": "Ni mogoče potrditi",
+      "unknown": "Nejasno"
+    },
+    "collapseA11y": "Skrij to preverjanje dejstev",
+    "expandA11y": "Pokaži to preverjanje dejstev",
+    "notify": {
+      "title": "Preverjanje dejstev je pripravljeno",
+      "bodyFound": "Preverjevalci dejstev so objavili o \"{{title}}\".",
+      "bodyNone": "Za \"{{title}}\" še ni objavljenih preverjanj dejstev.",
+      "bodyUnavailable": "Mera ni mogla dokončati preverjanja za \"{{title}}\".",
+      "open": "Odpri članek",
+      "bodyFoundUntitled": "Preverjevalci dejstev so objavili o članku, ki ste ga zahtevali.",
+      "bodyNoneUntitled": "Za članek, ki ste ga zahtevali, še ni objavljenih preverjanj dejstev.",
+      "bodyUnavailableUntitled": "Mera ni mogla dokončati preverjanja članka, ki ste ga zahtevali."
+    },
+    "panelTitle": "Preverjanje dejstev",
+    "publishedHeading": "Objavljena preverjanja dejstev",
+    "meraFoundHeading": "Kaj je našla Mera",
+    "sourcesCount_one": "{{count}} vir",
+    "sourcesCount_two": "{{count}} vira",
+    "sourcesCount_few": "{{count}} viri",
+    "sourcesCount_other": "{{count}} virov",
+    "showMoreSources": "Pokaži še {{count}}",
+    "again": "Preveri znova",
+    "checkedRecently": "Nedavno preverjeno",
+    "againHint": "Preverjevalci dejstev pogosto objavijo nekaj dni po zgodbi. Ponovno preverjanje poišče kaj novega.",
+    "share": {
+      "aiSummary": "Povzetek umetne inteligence Mera (napisala umetna inteligenca, lahko je napačen)",
+      "sources": "Viri",
+      "rated": "{{organisation}}: {{rating}}",
+      "ratedSaid": "{{organisation}}: {{rating}}: „{{summary}}“",
+      "footer": "Preverjeno {{date}}. Deljeno prek {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Založniki",
+    "noPublishers": "Za to državo ni založnikov",
+    "noArticlesFound": "Članki niso bili najdeni",
+    "topHeadlines": "Glavne novice",
+    "badgeGovernment": "Vir vlade",
+    "badgeRegulator": "Uradna agencija"
+  },
+  "tabs": {
+    "deck": "Vir",
+    "profile": "Profil",
+    "settings": "Nastavitve",
+    "world": "Svet",
+    "library": "Knjižnica",
+    "you": "Vi",
+    "exploreTitle": "Raziskuj"
+  },
+  "swipeFeed": {
+    "askMera": "Vprašaj Mera",
+    "chatHandoffDislike": "Ta zgodba mi ni bila všeč: {{path}}.",
+    "chatHandoffDislikeNoPath": "Ta zgodba mi ni bila všeč. Pomagaj mi, da bo takih manj."
+  },
+  "explore": {
+    "serverUnavailable": "Mera trenutno ni dosegljiva. Poskusite znova čez trenutek.",
+    "searchNotSubscribed": "Iskanje zahteva aktiven paket",
+    "window": {
+      "label24": "24 h",
+      "label48": "48 h",
+      "a11y24": "Zgodbe iz zadnjih 24 ur",
+      "a11y48": "Zgodbe iz zadnjih 48 ur",
+      "label6": "6 h",
+      "label12": "12 h",
+      "a11y6": "Zgodbe iz zadnjih 6 ur",
+      "a11y12": "Zgodbe iz zadnjih 12 ur"
+    },
+    "topicFilter": {
+      "pill": "Vse",
+      "pillA11y": "Filter tem, {{topic}}. Dvakrat tapnite za spremembo.",
+      "clearA11y": "Počisti filter tem",
+      "sheetTitle": "Pokaži zgodbe o",
+      "all": "Vse teme",
+      "fallback": "Trenutno ni zgodb o temi {{topic}}, zato je prikazano vse.",
+      "count_one": "{{count}} zgodba o temi {{topic}}",
+      "count_two": "{{count}} zgodbi o temi {{topic}}",
+      "count_few": "{{count}} zgodbe o temi {{topic}}",
+      "count_other": "{{count}} zgodb o temi {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Umetnost in zabava",
+      "autos_vehicles": "Avtomobili in vozila",
+      "beauty_fitness": "Lepota in fitnes",
+      "books_literature": "Knjige in literatura",
+      "business_industrial": "Posel",
+      "computers_electronics": "Računalniki in elektronika",
+      "finance": "Finance",
+      "food_drink": "Hrana in pijača",
+      "games": "Igre",
+      "health": "Zdravje",
+      "hobbies_leisure": "Hobiji in prosti čas",
+      "home_garden": "Dom in vrt",
+      "internet_telecom": "Internet in telekomunikacije",
+      "jobs_education": "Zaposlitev in izobraževanje",
+      "law_government": "Politika in vlada",
+      "news": "Splošne novice",
+      "people_society": "Ljudje in družba",
+      "pets_animals": "Hišni ljubljenčki in živali",
+      "real_estate": "Nepremičnine",
+      "science": "Znanost",
+      "sensitive_subjects": "Konflikti in nesreče",
+      "shopping": "Nakupovanje",
+      "sports": "Šport",
+      "travel_transportation": "Potovanja in promet"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Naslovi iz sveta",
+    "headlineSectionCountry": "Naslovi iz {{country}}",
+    "nextSection": "Naslednje: {{title}}",
+    "sectionPrefix": "Novice o:",
+    "emptySection": {
+      "awaiting": "Iščemo zgodbe o tem. Prikazale se bodo po naslednjem osveževanju.",
+      "none": "Tukaj še ni zgodbe, ki bi se dovolj ujemala za prikaz."
+    },
+    "sectionViewAll_one": "Poglej {{count}} zgodbo",
+    "sectionViewAll_two": "Poglej {{count}} zgodbi",
+    "sectionViewAll_few": "Poglej {{count}} zgodbe",
+    "sectionViewAll_other": "Poglej vseh {{count}} zgodb"
+  },
+  "feedStatus": {
+    "idle": "Posodobljeno",
+    "stage": "Faza",
+    "cloudProgress": "Ocenjevanje v oblaku",
+    "expandA11y": "Pokaži podrobnosti stanja vira",
+    "modeProcessing": "Posodabljamo tvoj vir",
+    "modeError": "Težava z virom",
+    "modeLimited": "Mera je danes porabila branje",
+    "syncDoneA11y": "Tvoj vir je posodobljen.",
+    "collapseA11y": "Skrij podrobnosti stanja vira",
+    "deviceProgress": "Ocenjevanje v napravi",
+    "published": "Objavljeno",
+    "analysed": "Analizirano",
+    "relevant": "Za zdaj pomembno",
+    "lastProcessed": "Nazadnje obdelano",
+    "funnelPublished": "Objavljeno danes",
+    "funnelRead": "Prebral Mera",
+    "funnelKept": "Vredno tvojega časa",
+    "funnelWaiting": "Čaka na Mera",
+    "readsAgain": "Mera spet bere ob {{time}}.",
+    "readsAgainOrIndividual": "Mera spet bere ob {{time}}, ali pa zdaj s paketom Individual.",
+    "tryNow": "Preizkusi zdaj",
+    "seePlans": "Poglej pakete",
+    "readOnPhone": "Namesto tega preberi na tem telefonu",
+    "readingAgainA11y": "Mera spet bere."
+  },
+  "trackedStories": {
+    "followChatIntro": "Povej mi, kaj bi rad spremljal, in jaz to nastavim.",
+    "emptyTitle": "Še ni spremljanih zgodb",
+    "title": "Spremljane zgodbe",
+    "trackAction": "Spremljaj zgodbo",
+    "untrackAction": "Preneha spremljati",
+    "updatesBadge": "{{count}} novih",
+    "updatesBadge_one": "{{count}} nova",
+    "updatesBadge_other": "{{count}} novih",
+    "endedLabel": "Končano",
+    "emptyCta": "Pojdi na vir",
+    "trackChatSeed": "Rad bi spremljal to zgodbo.",
+    "alreadyTrackingTitle": "To že spremljaš",
+    "alreadyTrackingBody": "Te zgodbe ne moreš spremljati dvakrat. Če prenehaš, se izbriše vse, kar je bilo zanjo shranjeno.",
+    "goToStoryAction": "Pojdi na zgodbo",
+    "removeMemberAction": "Ne sodi v to zgodbo",
+    "removeMemberConfirmTitle": "Odstranim ta članek?",
+    "removeMemberConfirmBody": "Ta članek se odstrani iz časovnice zgodbe. Mera še naprej spremlja samo zgodbo.",
+    "timelineLoadFailed": "Zgodbe ni bilo mogoče naložiti. Povleci navzdol in poskusi znova.",
+    "deleteFailed": "Spremljanja te zgodbe ni bilo mogoče ustaviti. Poskusi znova.",
+    "removeFailed": "Tega članka ni bilo mogoče odstraniti iz zgodbe. Poskusi znova.",
+    "emptyBodyMera": "Spremljaj, kar ti je všeč: ekipo, umetnika, dolgo zgodbo. To je brezplačno in neomejeno, spremljanih zgodb pa ne bere nobena umetna inteligenca. Za začetek tapni gumb Mera.",
+    "followedSince": "Spremljaš od {{date}}",
+    "learnAbout": "Spoznaj zgodbe",
+    "nextNote": "Mera tukaj dodaja nova poročila, ko se zgodba razvija.",
+    "stopFollowing": "Preneha spremljati",
+    "stopFollowingConfirmBody": "Mera tukaj preneha dodajati poročila in odstrani, kar je shranila za to zgodbo.",
+    "stopFollowingConfirmTitle": "Želiš prenehati spremljati to zgodbo?",
+    "updatedAgo": "posodobljeno {{time}}",
+    "articlesCount_one": "{{count}} članek",
+    "articlesCount_two": "{{count}} članka",
+    "articlesCount_few": "{{count}} članki",
+    "articlesCount_other": "{{count}} člankov",
+    "cardTitle": "Izberi zgodbe za spremljanje",
+    "moreOptions": "Več možnosti",
+    "moreOptionsLoading": "Iščemo več možnosti",
+    "moreOptionsAdded_one": "Dodana je 1 možnost",
+    "moreOptionsAdded_two": "Dodani sta {{count}} možnosti",
+    "moreOptionsAdded_few": "Dodane so {{count}} možnosti",
+    "moreOptionsAdded_other": "Dodanih je {{count}} možnosti",
+    "moreOptionsNone": "Za to zgodbo ni novih možnosti",
+    "moreOptionsFailed": "Dodatnih možnosti ni bilo mogoče naložiti. Poskusi znova.",
+    "follow": "Spremljaj",
+    "followTicked_one": "Spremljaj 1 zgodbo",
+    "followTicked_two": "Spremljaj {{count}} zgodbi",
+    "followTicked_few": "Spremljaj {{count}} zgodbe",
+    "followTicked_other": "Spremljaj {{count}} zgodb",
+    "tryAgain": "Poskusi znova",
+    "rowFollowing": "Spremljam",
+    "rowAlready": "Že spremljam",
+    "rowFailed": "Ni uspelo",
+    "followingAll_one": "Spremljate {{count}} zgodbo",
+    "followingAll_two": "Spremljate {{count}} zgodbi",
+    "followingAll_few": "Spremljate {{count}} zgodbe",
+    "followingAll_other": "Spremljate {{count}} zgodb",
+    "followingSome_one": "Spremljate {{done}} od {{count}} zgodbe",
+    "followingSome_two": "Spremljate {{done}} od {{count}} zgodbi",
+    "followingSome_few": "Spremljate {{done}} od {{count}} zgodb",
+    "followingSome_other": "Spremljate {{done}} od {{count}} zgodb",
+    "followFailedAll": "Teh zgodb ni bilo mogoče spremljati. Preveri povezavo in poskusi znova.",
+    "optionsExpired": "Možnosti so potekle",
+    "followingBusy": "Spremljam…",
+    "seeFollowedStories": "Poglej spremljane zgodbe",
+    "wideNetLine": "Nekateri članki tukaj morda ne ustrezajo.",
+    "wideNetTitle": "Nekateri članki morda ne ustrezajo",
+    "wideNetBody": "Mera išče široko, zato so nekateri članki tukaj morda le ohlapno povezani. Raje vam pokažemo enega več, kot da zgrešimo tistega, ki je pomemben.",
+    "wideNetRemove": "Če ga želite odstraniti, odprite njegov meni in izberite {{action}}.",
+    "wideNetShowLess": "Pokaži manj",
+    "composerPlaceholder": "Na kaj naj pazim?",
+    "followCardLine": "To je dobra zgodba za spremljanje. Označite, kaj želite, in novi članki se bodo pojavili v Spremljanih zgodbah.",
+    "addToProfile": "Raje dodaj v moj profil",
+    "impactQuestion": "Preden ga dodam, kako vas to zadeva? Mera AI to uporablja, da ugotovi, koliko je članek pomemben za vas. Če vas osebno ne zadeva, priporočam, da ga preprosto spremljate kot zgodbo.",
+    "addAnyway": "Vseeno dodaj",
+    "addedToProfile": "Dodano v vaš profil",
+    "optionAsWritten": "{{phrase}}, kot ste napisali",
+    "optionSpellingFixed": "{{phrase}}, s popravljenim črkovanjem",
+    "regenerateWithWeb": "Ustvari znova z iskanjem po spletu",
+    "regenerateLoading": "Iščem nove možnosti na spletu",
+    "regenerateDone": "Možnosti so posodobljene iz spleta"
+  },
+  "notificationCenter": {
+    "title": "Obvestila",
+    "empty": "Vse je pregledano",
+    "dailyLimitTitle": "Mera je porabila današnje branje",
+    "dailyLimitBody": "Mera spet bere zate po dnevni ponastavitvi.",
+    "emptyBody": "Vse, kar potrebuje vašo pozornost, na primer čiščenje profila ali vprašanje od Mera, se prikaže tukaj.",
+    "settingsLink": "Nastavitve obvestil",
+    "help": {
+      "title": "O obvestilih",
+      "body": "Mera tukaj pušča zapiske o vašem viru: pripravljeno je preverjanje dejstev, ki ste ga zahtevali, vaše dnevno prilagajanje vira, nasveti za urejanje ali prilagajanje profila in vprašanja ekipe Mera. Hranijo se samo na tem telefonu 90 dni, pika pa pomeni, da nekaj ni prebrano. Obvestila o novicah se tukaj ne prikažejo. Njihove čase nastavite v Nastavitvah, pod Obvestila."
+    },
+    "ageNow": "zdaj",
+    "ageMinutes": "{{n}} min",
+    "ageHours": "{{n}} h",
+    "ageDays": "{{n}} d",
+    "update": {
+      "availableTitle": "Posodobitev je pripravljena",
+      "availableBody": "Znova zaženite zdaj ali pa se bo Mera posodobila, ko jo naslednjič odprete.",
+      "restart": "Znova zaženi",
+      "updatedTitle": "Mera je posodobljena",
+      "updatedBody": "Tapnite, da si ogledate, kaj je novega.",
+      "notesTitle": "Kaj je novega",
+      "notesEmpty": "Popravki in izboljšave.",
+      "seeWhatsNew": "Poglej, kaj je novega",
+      "heldDraft": "Pošljite ali izbrišite, kar ste vpisali, nato tapnite Znova zaženi.",
+      "heldReply": "Mera bo pripravljena na ponovni zagon, ko se ta odgovor konča.",
+      "heldBusy": "Dokončajte, kar delate, nato tapnite Znova zaženi.",
+      "storyGone": "Ta zgodba ni več na voljo.",
+      "publicationGone": "Ta medij ni več na voljo.",
+      "notNow": "Ne zdaj"
+    },
+    "rowUnreadA11y": "{{title}}, neprebrano, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "drug jezik",
+    "showOriginal": "Pokaži original",
+    "showTranslation": "Pokaži prevod"
+  },
+  "onboarding": {
+    "stepOf": "Korak {{current}} od {{total}}",
+    "notificationsOn": "Obvestila so vklopljena",
+    "turnOn": "Vklopi obvestila",
+    "sourcesFind": "Poiščite medij",
+    "homeChip": "Živim v {{country}}",
+    "homeChipThe": "Živim v {{country}}",
+    "v2": {
+      "top": {
+        "back": "Nazaj",
+        "step": "Korak {{current}} od {{total}}",
+        "skip": "Preskoči",
+        "hideKeyboard": "Skrij tipkovnico",
+        "continue": "Naprej"
+      },
+      "country": {
+        "sentence": "Živim v {blank}",
+        "field": "Država",
+        "noMatch": "Države ni mogoče najti",
+        "saveFailed": "Vaše države ni bilo mogoče shraniti. Poskusite znova."
+      },
+      "follow": {
+        "sentence": "Želim spremljati {blank}",
+        "field": "Zgodba za spremljanje",
+        "pickOne": "Izberite tisto, ki jo mislite.",
+        "saveFailed": "Tega ni bilo mogoče spremljati. Poskusite drugo.",
+        "sentenceMore": "Dodajmo še eno. Želim spremljati {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Predlaga Mera",
+        "sentence": "O meni: {blank}",
+        "field": "Dejstvo o vas",
+        "saveFailed": "Tega dejstva ni bilo mogoče shraniti. Poskusite znova.",
+        "sentenceMore": "Dodajmo še eno. O meni: {blank}"
+      },
+      "sources": {
+        "sentence": "Mediji, ki jim zaupam, {blank}",
+        "field": "Medij, ki ga berete",
+        "cantFind": "Ne najdete medija, ki ga berete? Novi se dodajajo ves čas, v aplikaciji pa lahko zaprosite za enega.",
+        "pickA11y": "Dodaj {{name}} med vire",
+        "unpickA11y": "Odstrani {{name}} iz virov",
+        "placeholder": "medij"
+      },
+      "notify": {
+        "sentence": "Opomni me, naj nadoknadim svoje novice ob",
+        "add": "Dodaj",
+        "addA11y": "Dodaj čas",
+        "remove": "Odstrani {{time}}",
+        "hour": "Ura",
+        "denied": "Obvestila za Mera News so v nastavitvah telefona izklopljena.",
+        "chipA11y": "{{time}}, uredi",
+        "chipEditingA11y": "{{time}}, urejanje"
+      },
+      "news": {
+        "world": "Nekaj naslovov iz {{place}}",
+        "retry": "Poskusi znova",
+        "reading": "Mera bere",
+        "stillReading": "Mera še bere. Razlogi bodo v vašem viru.",
+        "moreInFeed": "Več novic za vas je v vašem viru.",
+        "readLater": "To in več lahko preberete, ko zaključite uvod.",
+        "aroundWorld": "po svetu",
+        "heading": "Nekaj naslovov",
+        "fetching": "Pridobivanje novic",
+        "scoring": "Ocenjevanje člankov",
+        "reasons": "Pisanje razlogov",
+        "worldIntro": "Tako bodo videti vaše novice.",
+        "watchingStory": "Mera bo to zgodbo namesto vas še naprej spremljala.",
+        "watchingNews": "Mera bo namesto vas še naprej spremljala novice."
+      },
+      "followIntro": {
+        "line": "Začnimo s sledenjem zgodbi. Ujel bom vsak članek, ki se ujema z njo, ne glede na to, kje je objavljen.",
+        "continue": "Nadaljuj"
+      },
+      "moments": {
+        "firstFollow": "Super, sledite prvi zgodbi!",
+        "firstFact": "Super, dodali ste prvo dejstvo!",
+        "secondFollow": "Super, sledite drugi zgodbi!",
+        "secondFact": "Super, dodali ste drugo dejstvo!"
+      },
+      "factsIntro": {
+        "line": "Da najdemo pomembne novice, ki jih še ne iščete, dodajmo nekaj podatkov o vas.",
+        "continue": "Nadaljuj"
+      },
+      "recap": {
+        "line": "Odlično! Sledili ste {{stories}} in dodali {{facts}}. Za dodajanje več dejstev ali sledenje več zgodbam tapnite gumb Mera kjerkoli v aplikaciji. Zdaj naj bo vaša izkušnja še bolj vaša.",
+        "stories_one": "{{count}} zgodba",
+        "stories_two": "{{count}} zgodbi",
+        "stories_few": "{{count}} zgodbe",
+        "stories_other": "{{count}} zgodb",
+        "facts_one": "{{count}} dejstvo",
+        "facts_two": "{{count}} dejstvi",
+        "facts_few": "{{count}} dejstva",
+        "facts_other": "{{count}} dejstev",
+        "continue": "Nadaljuj"
+      },
+      "topics": {
+        "line": "Mera bo to namesto vas spremljala",
+        "thinking": "Mera išče teme"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Obvestila",
+    "permissionDenied": "Če ste prej zavrnili dovoljenja za obvestila, jih boste morali omogočiti v nastavitvah naprave.",
+    "openDeviceSettings": "Odpri nastavitve naprave",
+    "loadFailedTitle": "Nalaganje ni uspelo",
+    "loadFailedDescription": "Nastavitev obvestil ni bilo mogoče naložiti.",
+    "permissionRequiredTitle": "Potrebno dovoljenje",
+    "permissionRequiredDescription": "V nastavitvah naprave v aplikaciji Mera omogočite obvestila.",
+    "setupFailedTitle": "Nastavitev ni uspela",
+    "setupFailedDescription": "Prijava na potisna obvestila ni mogoča. Poskusite znova.",
+    "enabledTitle": "Obvestila so omogočena",
+    "enabledDescription": "Zdaj boste prejemali prilagojene novice.",
+    "disabledTitle": "Obvestila so onemogočena",
+    "disabledDescription": "Potisnih obvestil ne boste več prejemali.",
+    "updateFailedTitle": "Posodobitev ni uspela",
+    "updateFailedDescription": "Obvestil ni bilo mogoče onemogočiti. Poskusite znova.",
+    "saveFailedTitle": "Shranjevanje ni uspelo",
+    "saveFailedDescription": "Nastavitev ni bilo mogoče shraniti. Poskusite znova.",
+    "savedInline": "Shranjeno",
+    "selectedLabel": "Izbrano",
+    "format24h": "24 h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Dejstvo odstranjeno",
+    "factRemovedBody": "Mera za \"{{statement}}\" ni našla novičarskih tem, zato je to dejstvo odstranila. Ne bo se več uporabljalo v klepetu ali viru. Dodate ga lahko znova z drugačnim zapisom.",
+    "factRemovedAction": "Dodaj znova",
+    "factRemovedDraft": "Zapomni si o meni: {{statement}}"
+  },
+  "language": {
+    "title": "Jezik",
+    "restartRequired": "Potreben je ponovni zagon aplikacije",
+    "restartDescription": "Aplikacija se mora znova zagnati, da se uporabi sprememba jezika.",
+    "restart": "Znova zaženi",
+    "later": "Pozneje",
+    "translationUnavailableTitle": "Prevod ni na voljo",
+    "translationUnsupportedOnThisIos": "Vaša različica iOS-a ne more prevajati v {{language}}, zato je prikazana angleščina. Posodobitev iOS-a bo to omogočila.",
+    "switchingCancel": "Ustavi preklop jezika",
+    "switchFailedTitle": "Preklop v {{language}} ni uspel",
+    "switchFailedBody": "Paketa prevodov za {{language}} ni bilo mogoče pripraviti, zato še vedno uporabljate {{previous}}. Morda se še prenaša. Poskusite čez nekaj trenutkov.",
+    "switchTimedOutBody": "Priprava jezika {{language}} traja predolgo, zato še vedno uporabljate {{previous}}. Prenos se lahko konča v ozadju. Poskusite kmalu znova.",
+    "switchUnsupportedBody": "Ta različica iOS-a ne more prevajati v {{language}}, zato še vedno uporabljate {{previous}}.",
+    "switchDeviceUnsupportedBody": "Ta naprava ne more prevajati novičarskih člankov v noben jezik, zato aplikacija uporablja angleščino. {{language}} bi pustil članke neprevedene.",
+    "translationUnavailableOnThisDevice": "Ta naprava ne more prevajati novičarskih člankov v {{language}}. Namesto tega je prikazana angleščina.",
+    "phoneGuideBody": "Ali člankov ne morete prevesti v svoj jezik? Najprej dodajte jezik v nastavitvah telefona.",
+    "phoneGuideWatch": "Watch"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Preveri atestacijo",
+    "attestationVerifyButton": "Zaženi preverjanje",
+    "attestationVerifying": "Preverjanje…",
+    "attestationRerun": "Zaženi znova",
+    "attestationVerdictFailed": "Preverjanje ni uspelo",
+    "attestationVerdictIncomplete": "Delno preverjeno",
+    "attestationVerdictVerified": "Preverjeno",
+    "attestationVerdictFailedDetail": "Nekaj ni bilo v redu. Vaši podatki so še vedno šifrirani, vendar strojne opreme ni bilo mogoče potrditi.",
+    "attestationVerdictIncompleteDetail": "Vsa preverjanja, ki jih izvajamo, so uspela. Nekatera preverjanja se sploh ne izvedejo, zato so spodaj navedena kot nepreverjena.",
+    "attestationError": "Poročila o atestaciji ni bilo mogoče pridobiti. Preverite povezavo in poskusite znova.",
+    "attestationNotRunYet": "Še ni zagnano.",
+    "attestationFailOpenNotice": "Ti rezultati so prikazani zaradi preglednosti in zaenkrat ničesar ne blokirajo.",
+    "attestationCheckQuoteStructure": "Poročilo je pravilno oblikovano za Intel TDX",
+    "attestationCheckReportDataKey": "Šifrirni ključ je vključen v poročilo",
+    "attestationCheckFreshness": "Poročilo je sveže (ni ponovitev)",
+    "attestationCheckSigningAlgo": "Podpisni algoritem se ujema s ključem",
+    "attestationCheckQeReportSignature": "Omogočajoči enklav za poročila je podpisal Intel",
+    "attestationCheckAttestationKeyBinding": "Podpisni ključ je vezan na omogočajoči enklav",
+    "attestationCheckQuoteSignature": "Podpis poročila je veljaven",
+    "attestationCheckPckChain": "Intelova potrdilna veriga je veljavna",
+    "attestationCheckRootCaPin": "Veriga se opira na Intelovo korensko potrdilo",
+    "attestationCheckTcbStatus": "Raven popravkov platforme je posodobljena",
+    "attestationCheckGpuAttestation": "Atestacija grafičnih procesorjev",
+    "attestationNotCheckedLabel": "ni preverjeno",
+    "attestationGpuNotice": "Podpisani rezultat podjetja NVIDIA kaže, da so na to preverjanje odgovorile pristne grafične kartice NVIDIA. Ne kaže pa, da so te grafične kartice priključene na varno strojno opremo.",
+    "attestationScopeNotice": "To preverja oblak AI, ki ga Mera trenutno uporablja. Uspeh tukaj ne zajema vsake zahteve, ki jo Mera naredi.",
+    "title": "Mera protokol",
+    "webSearchTitle": "Spletno iskanje v klepetu",
+    "extractedMetadataPanelHeading": "Izluščeni metapodatki",
+    "extractedMetadataEventTypeLabel": "Vrsta dogodka",
+    "extractedMetadataPlacesLabel": "Kraji",
+    "extractedMetadataEntitiesLabel": "Entitete",
+    "extractedMetadataCaption": "Umetna inteligenca je izluščila, ni preverjeno dejstvo",
+    "ramLabel": "6 GB+ RAM",
+    "iosVersion": "iOS 16 ali novejši",
+    "androidVersion": "Android 10 ali novejši",
+    "chipLabel": "Čip A15 ali novejši",
+    "modeUpdatedOnDeviceTitle": "Preklopljeno na napravo",
+    "modeUpdatedOnDeviceDescription": "Mera AI zdaj deluje v vašem telefonu. Novice še vedno prihajajo s strežnikov Mera.",
+    "modeUpdatedCloudTitle": "Preklopljeno na oblak",
+    "modeUpdatedCloudDescription": "Mera Protocol zdaj uporablja obdelavo v oblaku s šifriranjem od konca do konca.",
+    "settingUpdateFailedTitle": "Posodobitev ni uspela",
+    "settingUpdateFailedDescription": "Načina obdelave ni bilo mogoče posodobiti. Poskusite znova.",
+    "deleteFailedTitle": "Brisanje ni uspelo",
+    "deleteFailedDescription": "Model ni bil izbrisan. Poskusite znova.",
+    "loadFailedDescription": "Nastavitev Mera Protocol ni bilo mogoče naložiti.",
+    "loadFailedTitle": "Nalaganje ni uspelo",
+    "speedTitle": "Hitrost v tej napravi",
+    "speedResetNote": "Izmerjeno med zadnjo sinhronizacijo. Počisti se, ko se aplikacija znova zažene.",
+    "bgRefreshTitle": "Osvežitev v ozadju",
+    "bgRefreshCloudIos": "Mera pridobi nove članke, medtem ko je aplikacija zaprta, in jih začne za vas razvrščati. Telefon odloči, kdaj se to zgodi. Morda ne deluje v načinu varčevanja z energijo ali če je osveževanje aplikacij v ozadju izklopljeno. Porablja nekaj baterije in prenosa podatkov ter del dnevnega branja, ki ga Mera pripravi za vas. To ne spremeni varnostnega kopiranja. Nič se ne deli preko tega, kar Mera že uporablja, ko je aplikacija odprta.",
+    "bgRefreshCloudAndroid": "Mera pridobi nove članke, medtem ko je aplikacija zaprta, in jih začne za vas razvrščati. Telefon odloči, kdaj se to zgodi. Morda ne deluje, kadar je vklopljen varčevalnik baterije. Porablja nekaj baterije in prenosa podatkov ter del dnevnega branja, ki ga Mera pripravi za vas. To ne spremeni varnostnega kopiranja. Nič se ne deli preko tega, kar Mera že uporablja, ko je aplikacija odprta.",
+    "bgRefreshOnDevice": "Mera pridobi nove članke, medtem ko je aplikacija zaprta. Vaš telefon jih razvrsti, ko odprete aplikacijo. Porablja nekaj baterije in prenosa podatkov. To ne spremeni varnostnega kopiranja.",
+    "cantRun": "Ta telefon tega ne zmore",
+    "chatGroup": "Klepet",
+    "encrypted": "Šifrirano. Mera tega ne more brati.",
+    "webSearchShort": "Iz telefona gredo ven samo iskalne besede, prek strežnika Mera. Iskalnik nikoli ne izve, kdo ste.",
+    "whileClosed": "Medtem ko je Mera zaprta",
+    "modelRowReady": "{{name}}, {{size}}, preneseno",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licenca: Apache 2.0",
+    "downloadAction": "Prenesi ({{size}})",
+    "downloadingOf": "Prenašanje {{done}} od {{total}} GB",
+    "cancelDownloadAction": "Prekliči prenos",
+    "tryAgain": "Poskusi znova",
+    "cellularTitle": "Prenesem prek mobilnih podatkov?",
+    "cellularBody": "To porabi {{size}} podatkov.",
+    "cellularConfirm": "Prenesi",
+    "cellularWait": "Počakaj na Wi-Fi",
+    "freeUpToDownload": "Sprosti {{size}}, da lahko prenesete.",
+    "errorFinish": "Prenos ni bil dokončan. Poskusite znova.",
+    "errorFile": "Del prenosa ni prispel pravilno. Poskusite znova.",
+    "errorSpace": "Ni dovolj prostora. Sprostite {{size}} in poskusite znova.",
+    "speedRanking": "Razvrščanje: {{seconds}} s na članek",
+    "speedNotes": "Razlogi: {{seconds}} s na članek",
+    "nativeDeviceNotEligible": "Ta telefon ne podpira {{name}}.",
+    "nativeNotEnabled": "Za uporabo vklopite {{name}} v nastavitvah.",
+    "nativeNotReady": "{{name}} se še pripravlja. Poskusite znova pozneje.",
+    "nativeAppLanguage": "{{name}} za zdaj ne podpira trenutnega jezika aplikacije Mera.",
+    "nativeDeviceLanguage": "{{name}} še ne podpira jezika te naprave.",
+    "nativeOsTooOld": "{{name}} potrebuje novejšo različico programske opreme tega telefona.",
+    "nativeUnknown": "{{name}} trenutno ni na voljo.",
+    "speedLoad": "Čas nalaganja: {{seconds}} s",
+    "speedRefused_one": "{{name}} je zavrnil {{count}} zahtevo",
+    "speedRefused_two": "{{name}} je zavrnil {{count}} zahtevi",
+    "speedRefused_few": "{{name}} je zavrnil {{count}} zahteve",
+    "speedRefused_other": "{{name}} je zavrnil {{count}} zahtev",
+    "modelsWaitingNative": "Mera uporablja zasebni oblak, dokler {{name}} ni pripravljen.",
+    "relevanceTitle": "Model pomembnosti Mera",
+    "modelQueued": "Čaka na prenos",
+    "deleteModelTitle": "Izbrišem {{name}}?",
+    "deleteRelevanceBody": "To odstrani model ({{size}}) iz tega telefona. Mera bo uporabljala zasebni oblak.",
+    "nativeNeedsUpdate": "{{name}} potrebuje posodobitev sistema. Poiščite posodobitve v nastavitvah.",
+    "builtInReady": "Pripravljeno v tem telefonu",
+    "builtInRequirement": "{{name}} v tem telefonu",
+    "notesGroup": "Razlogi",
+    "skipNotesTitle": "Preskoči razloge",
+    "skipNotesHelp": "Mera razvršča vaše novice, ne da bi zapisala, zakaj je vsak članek v vašem viru. Novi članki se prikažejo hitreje.",
+    "fallbackNoticeTitle": "Mera za zdaj uporablja zasebni oblak",
+    "fallbackNoticeBody": "V tem telefonu trenutno ni na voljo. Odprite nastavitve, nato Mera Protocol, da vidite razlog.",
+    "howRuns": "Kako Mera deluje",
+    "helpLabel": "O temi {{topic}}",
+    "inUseCloud": "Mera uporablja zasebni oblak, dokler to ni nastavljeno.",
+    "onPhoneIntro": "Mera AI deluje v tem telefonu, z neomejenim branjem.",
+    "stepModelTitle": "Mera AI za ta telefon",
+    "stepOnTitle": "Delovanje v tem telefonu",
+    "stepChatTitle": "Klepet Mera",
+    "turnOn": "Vklopi",
+    "chatInCloudTitle": "Uporabi zasebni oblak za klepet",
+    "chatInCloudNote": "Zmogljivejši model za klepet, z iskanjem po spletu in preverjanjem dejstev. Deluje v zasebnem oblaku, šifrirano, zato Mera tega ne more brati. Vaš vir ostane v tem telefonu.",
+    "webSearchLine": "Iz telefona gredo ven samo iskalne besede.",
+    "helpWebSearchOff": "Če to izklopite, klepet Mera ne bo iskal po spletu.",
+    "skipNotesLine": "Novi članki se prikažejo hitreje.",
+    "bgRefreshLine": "Prejema nove članke, medtem ko je Mera zaprta.",
+    "cantRunHelpTitle": "Kaj potrebuje možnost Na tem telefonu",
+    "cantRunHelpIntro": "Možnost Na tem telefonu potrebuje vse to. Mera še naprej deluje v zasebnem oblaku.",
+    "thisPhoneValue": "Ta telefon: {{value}}",
+    "checkMet": "izpolnjeno",
+    "checkNotMet": "ni izpolnjeno",
+    "helpModesCloud": "Zasebni oblak: Mera AI deluje na varnih strežnikih, šifrirano, zato Mera ne more brati vaših podatkov. Vaš paket določa, koliko Mera bere vsak dan.",
+    "helpModesPhone": "V tem telefonu: Mera AI deluje v vašem telefonu, branje pa je neomejeno. Novice še vedno prihajajo s strežnikov Mera. To je v beta različici.",
+    "helpModesVerify": "Preveri potrditev preverja podpis Intel na poročilu oblaka in to, da so vaši podatki šifrirani s ključem iz tega poročila.",
+    "attestationCheckDeployedSoftware": "Proxy ustreza javni konfiguraciji NEAR",
+    "attestationDeployedSoftwareNotice": "To prikazuje, katero sliko proxyja je NEAR po navedbah namestil. Ne prikazuje, kaj ta programska oprema počne z vašimi podatki.",
+    "attestationStatusPassed": "uspešno",
+    "attestationStatusFailed": "neuspešno",
+    "attestationModelError": "Poročila za ta model ni bilo mogoče pridobiti.",
+    "attestationDetailsTitle": "Podrobnosti",
+    "attestationDetailCheckedAt": "Preverjeno ob",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Šifrirni ključ",
+    "attestationDetailAlgorithm": "Algoritem",
+    "attestationDetailComposeHash": "Zgoščena vrednost Compose",
+    "attestationDetailOsImageHash": "Zgoščena vrednost slike OS (prijavljeno, ni preverjeno)",
+    "attestationDetailPatchLevel": "Raven popravkov sistema",
+    "attestationDetailGpuCount": "GPU",
+    "attestationDetailProxyImage": "Slika posrednika",
+    "attestationDetailComposeFile": "Datoteka Compose",
+    "attestationDetailComposeTag": "Oznaka Compose",
+    "attestationDetailComposeCommit": "Commit Compose",
+    "attestationCopyDetails": "Kopiraj podrobnosti",
+    "attestationCopied": "Kopirano",
+    "providers": {
+      "openA11y": "Odpri spletno stran {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Izvozi zgodovino branja",
+    "exportHistoryDescription": "Zadnjih 30 dni v formatu JSON: članki, publikacije in povprečni čas od objave do branja",
+    "exportHistorySubject": "Moja zgodovina branja v Mera (JSON)",
+    "exporting": "Izvažam…",
+    "exportHistoryEmptyTitle": "Za izvoz še ni podatkov",
+    "exportHistoryEmptyDescription": "V zadnjih 30 dneh nisi prebral nobenega članka.",
+    "factsModalDescription": "Izbriše dejstva, ki si jih dodal, in teme, ustvarjene iz njih. Gredo tudi kraji, shranjeni z dejstvi. Kraji, ki si jih dodal ročno, ostanejo. Tvoja dejstva so shranjena v tej napravi, ne na strežnikih Mera. Fraze tem se pošljejo, ko pridobiš novice, in se shranijo na naših strežnikih brez uporabniškega ID-ja, zato tam ni nič, kar bi kazalo, da so bile tvoje. Tudi tvoj vir člankov se izbriše, ker je zgrajen iz teh tem.",
+    "viewingHistoryModalDescription": "Izbriše lokalni dnevnik člankov, ki si jih odprl. Kartica „Publikacije, ki jih bereš“ na zavihku Viri in zgodovina po posameznih publikacijah se ponastavita na prazno. Zgodbe, ki si jih prebral, se lahko spet pojavijo v tvojem viru. Nič drugega ni prizadeto in podatki na strežnikih se ne spremenijo, ker jih strežniki Mera nikoli niso imeli.",
+    "deletedTitle": "Podatki izbrisani",
+    "deletedDescription": "Izbrani podatki so bili uspešno izbrisani.",
+    "errorTitle": "Napaka",
+    "errorDescription": "Podatkov ni bilo mogoče izbrisati. Poskusi znova.",
+    "keeps": {
+      "title": "Kaj Mera hrani o tebi",
+      "plan": "Tvoj paket. Računi iz App Store ali Google Play se hranijo, dokler to zahteva zakon.",
+      "signInRecordIos": "Zapis prijave za ta telefon, izbrisan skupaj z računom. Preverjanje Applea, da je to pristna aplikacija, se ne hrani.",
+      "signInRecordAndroid": "Zapis prijave za ta telefon, ne ID tvojega telefona, izbrisan skupaj z računom. Preverjanje Googla, da je to pristna aplikacija, se ne hrani.",
+      "signInRecordGeneric": "Zapis prijave za ta telefon, izbrisan skupaj z računom. Preverjanje Applea ali Googla, da je to pristna aplikacija, se ne hrani.",
+      "usage": "Koliko šifriranega besedila je Mera vsak dan poslala v obdelavo za tebe in v koliko zahtevkih (nikoli samega besedila), koliko člankov je bilo vsak dan poslanih na ta telefon, kdaj si dosegel dnevno branje svojega paketa in kateri dnevi si uporabljal Mera. Hrani se 90 dni. Prijave ne hranijo naslova IP ali podrobnosti brskalnika.",
+      "topics": "Fraze tem, shranjene samo z njihovim besedilom brez povezave s tabo, izbrisane po 14 dneh neuporabe.",
+      "privacyLink": "Preberi politiko zasebnosti"
+    },
+    "backupHint": "Šifrirana kopija, da novi telefon ne začne od nič",
+    "clearHistoryHint": "Na tem telefonu",
+    "clearHistoryTitle": "Počisti zgodovino branja",
+    "clearProfileHint": "Tvoja dejstva, njihove teme in kraji, shranjeni z njimi",
+    "clearProfileTitle": "Počisti profil",
+    "deleteAccountHint": "Tvoj račun in vse, kar Mera hrani na tem telefonu. Naročnina v trgovini ostane aktivna, dokler je ne prekličeš v App Store ali Google Play. Tega ni mogoče razveljaviti.",
+    "deleteGroup": "Izbriši",
+    "exportHint": "Zadnjih 30 dni, v formatu JSON",
+    "intro": "Shrani kopijo tega, kar Mera hrani na tem telefonu, si to oglej, vzemi s seboj ali izbriši.",
+    "lookAndTake": "Oglej si in vzemi",
+    "askBeforeTopicDelete": "Vprašaj pred brisanjem teme",
+    "askBeforeTopicDeleteHint": "Mera te vsakič vpraša za potrditev, ko izbrišeš temo iz enega od tvojih dejstev.",
+    "exportHistoryWindowNote_one": "Ta izvoz zajema samo zadnji {{count}} dan branja. Starejši vnosi se iz te naprave samodejno izbrišejo in nikoli niso bili poslani na strežnike Mera.",
+    "exportHistoryWindowNote_two": "Ta izvoz zajema samo zadnja {{count}} dneva branja. Starejši vnosi se iz te naprave samodejno izbrišejo in nikoli niso bili poslani na strežnike Mera.",
+    "exportHistoryWindowNote_few": "Ta izvoz zajema samo zadnje {{count}} dni branja. Starejši vnosi se iz te naprave samodejno izbrišejo in nikoli niso bili poslani na strežnike Mera.",
+    "exportHistoryWindowNote_other": "Ta izvoz zajema samo zadnjih {{count}} dni branja. Starejši vnosi se iz te naprave samodejno izbrišejo in nikoli niso bili poslani na strežnike Mera.",
+    "meterTitle": "Podatki na tem telefonu",
+    "meterLine": "Mera uporablja {{used}}. {{free}} prostega prostora na tem telefonu.",
+    "meterUsedOnly": "Mera uporablja {{used}}.",
+    "meterDatabase": "Članki in profil",
+    "meterBackup": "Varnostna kopija"
+  },
+  "backup": {
+    "title": "Varnostna kopija",
+    "errorTitle": "Nekaj je šlo narobe",
+    "errorDescription": "To ni uspelo. Preveri povezavo in poskusi znova.",
+    "working": "Delam…",
+    "continue": "Nadaljuj",
+    "offDescription": "Šifrirana kopija tvojega profila, shranjenih člankov in zgodovine, da novi telefon ne začne od nič. Odpre jo samo tvoja obnovitvena koda.",
+    "adoptTitle": "Vnesi obnovitveno kodo",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Ta koda ni pravilna",
+    "codeWrong": "Preveri jo znova. Vsak znak šteje, razen presledkov in velikih črk.",
+    "codeTitle": "Tvoja obnovitvena koda",
+    "codeDescription": "Zapiši jo in shrani na varno mesto. Je edino, s čimer se da odpreti tvoja kopija. Če jo izgubiš, tvojih podatkov ne more obnoviti nihče, tudi mi ne.",
+    "shareCode": "Deli ali shrani kodo",
+    "codeSaved": "Obnovitveno kodo sem shranil",
+    "whereTitle": "Kje jo hraniti",
+    "whereDescription": "Kopija je v vsakem primeru šifrirana. To določa samo, kdo jo shranjuje.",
+    "icloud": "iCloud",
+    "icloudReady": "Uporablja tvoj prostor v iCloudu",
+    "icloudUnavailable": "Za uporabo se na tej napravi prijavi v iCloud",
+    "icloudHiddenFolder": "V zasebnem prostoru iCloud te aplikacije, ne v tvojih datotekah iCloud Drive",
+    "drive": "Google Drive",
+    "driveReady": "Uporablja tvoj prostor na Google Drive",
+    "driveConnect": "Tapni, da povežeš svoj Google račun",
+    "driveHiddenFolder": "V skritem prostoru aplikacij na Drive. Ne boš ga videl med datotekami, le v nastavitvah Drive, Upravljanje aplikacij.",
+    "driveFailedTitle": "Google Drive ni bilo mogoče povezati",
+    "driveFailed": "Google te ni mogel prijaviti. Poskusi znova čez trenutek.",
+    "driveMisconfigured": "Prijava z Google ni nastavljena za to različico aplikacije.",
+    "drivePlayServices": "Za uporabo Drive ta naprava potrebuje posodobljene Google Play storitve.",
+    "whenTitle": "Kako pogosto",
+    "cadence": {
+      "off": "Izklopljeno",
+      "daily": "Vsak dan",
+      "weekly": "Vsak teden",
+      "manual": "Samo ko tapnem"
+    },
+    "cadenceHint": {
+      "daily": "Približno enkrat na dan, običajno ponoči",
+      "weekly": "Približno enkrat na teden, običajno ponoči",
+      "manual": "Nič se ne zažene samo od sebe"
+    },
+    "statusProvider": "Varnostno kopiranje v {{provider}}",
+    "statusLast": "Zadnja kopija {{when}}",
+    "statusNever": "Še nobena kopija ni shranjena",
+    "statusStale": "Tvoja zadnja kopija je stara {{days}} dni. Shrani novo.",
+    "runNow": "Varnostno kopiraj zdaj",
+    "runNowHint": "Uporabi, če samodejna kopija ni tekla",
+    "restore": "Obnovi iz varnostne kopije",
+    "restoreEmpty": "Tukaj ni varnostnih kopij. Če si prej uporabljal drug Google ali iCloud račun, se prijavi z njim.",
+    "restoreConfirmTitle": "Zamenjam podatke na tej napravi?",
+    "restoreConfirmDescription": "Tvoja dejstva, teme, shranjeni članki in zgodovina branja na tem telefonu bodo zamenjani s tem, kar je v kopiji. Tvoji klepeti ostanejo, kakršni so. Tega ne moreš razveljaviti. Tvoj račun in naročnina nista prizadeta.",
+    "restoreConfirmAction": "Zamenjaj",
+    "turnOff": "Izklopi varnostno kopiranje",
+    "turnOffConfirm": "Kopiranje se ustavi in ta naprava pozabi tvojo obnovitveno kodo. Kopije, ki si jih že shranil, ostanejo, kjer so, za njihovo ponovno odpiranje pa boš potreboval kodo, ki si jo zapisal.",
+    "turnOffAction": "Izklopi",
+    "doneTitle": "Varnostno kopiranje je končano",
+    "doneDescription_one": "{{count}} element shranjen.",
+    "doneDescription_two": "{{count}} elementa shranjena.",
+    "doneDescription_few": "{{count}} elementi shranjeni.",
+    "doneDescription_other": "Shranjenih je {{count}} elementov.",
+    "restoredTitle": "Obnovitev je končana",
+    "restoredDescription_one": "{{count}} element obnovljen na tej napravi.",
+    "restoredDescription_two": "{{count}} elementa obnovljena na tej napravi.",
+    "restoredDescription_few": "{{count}} elementi obnovljeni na tej napravi.",
+    "restoredDescription_other": "{{count}} elementov obnovljenih na tej napravi.",
+    "backgroundRestricted": "Osveževanje aplikacije v ozadju je izklopljeno, zato se varnostne kopije ne morejo izvesti samodejno. Uporabite Varnostno kopiranje zdaj ali ga vklopite v nastavitvah naprave.",
+    "restoreWhereTitle": "Kje je vaša varnostna kopija",
+    "restoreWhereDescription": "Izberite, kje ste jo shranili. Preden se kaj zamenja, boste videli, kaj je tam.",
+    "restartNeeded": "Vaši podatki so se vrnili. Zaprite in znova odprite aplikacijo, da jih vidite.",
+    "statusFromCloud": "Zadnja varnostna kopija {{when}}, najdena v {{provider}}",
+    "statusFailed": "Zadnja varnostna kopija ni uspela {{when}}",
+    "accepted": "Sprejeto",
+    "change": "Spremeni",
+    "codeSavedHint": "Shranjeno. Tapnite Prikaži, da ga znova vidite.",
+    "finish": "Dokončaj nastavitev",
+    "foundDate": "Varnostna kopija z dne {{date}}",
+    "foundIn": "Najdeno v {{place}}",
+    "restoreBody": "Nov telefon? Obnovite prej ustvarjeno varnostno kopijo. Potrebujete obnovitveno kodo.",
+    "restoreCodeHint": "Kodo, ki ste si jo zapisali, ko ste nastavljali varnostno kopiranje.",
+    "restoreReplaces": "Zamenja profil, shranjene članke in zgodovino na tem telefonu.",
+    "restoringHint": "Ostanite z aplikacijo Mera na Wi-Fi omrežju. To traja minuto ali dve.",
+    "restoringTitle": "Obnavljanje vaših podatkov",
+    "schedule": "Urnik: {{cadence}}",
+    "show": "Prikaži",
+    "startRestoring": "Začni obnavljanje",
+    "stepSaved": "Shranjeno",
+    "where": "Kje",
+    "restoreSourceIcloud": "Varnostne kopije, ustvarjene na iPhonu, prijavljenem v ta iCloud",
+    "restoreSourceDrive": "Varnostne kopije, ustvarjene na katerem koli telefonu, iPhonu ali Androidu"
+  },
+  "preferences": {
+    "notifications": "Obvestila",
+    "meraProtocol": "Protokol Mera",
+    "privacyPolicy": "Pravilnik o zasebnosti",
+    "termsOfService": "Pogoji uporabe",
+    "contentPolicy": "Pravilnik o vsebini",
+    "support": "Pogovor s podporo",
+    "faq": "Pogosta vprašanja",
+    "reportBug": "Prijavi napako",
+    "deleteAccount": "Izbriši račun",
+    "logout": "Odjava",
+    "signOutModalTitle": "Odjava",
+    "signOutConfirm": "Odjava izbriše vse, kar je shranjeno v tej napravi: vaše shranjene članke, zgodovino branja, spremljane zgodbe in prilagoditve. Za uporabo aplikacije Mera se boste morali znova prijaviti.",
+    "signOut": "Odjava",
+    "continue": "Nadaljuj",
+    "finalConfirmation": "Zadnja potrditev",
+    "absolutelySure": "Ste popolnoma prepričani?",
+    "yesDeleteAccount": "Da, izbriši račun",
+    "deletionFailedTitle": "Brisanje ni uspelo",
+    "deletionFailedDescription": "Pri brisanju računa je prišlo do težave. Poskusite znova.",
+    "deleteAccountConfirmGrace": "Vaš račun bo načrtovan za brisanje in po 30 dneh izbrisan dokončno. Ta telefon se vanj ne bo mogel več prijaviti. Tega ne boste mogli razveljaviti.",
+    "deleteAccountWarningGrace": "⚠️ Po 30 dneh bodo podatki vašega računa trajno odstranjeni. Zapisi o plačilih se zaradi knjigovodstva hranijo 8 let po zadnji spremembi. Tega ne boste mogli razveljaviti.",
+    "finalConfirmationBodyGrace": "S tem bo vaš račun načrtovan za trajno brisanje čez 30 dni.",
+    "accountDeletionScheduledTitle": "Brisanje je načrtovano",
+    "accountDeletionScheduledDescription": "Vaš račun bo trajno izbrisan čez 30 dni.",
+    "signedOutTitle": "Odjavljeni ste",
+    "signedOutDescription": "Uspešno ste se odjavili.",
+    "logoutFailedTitle": "Odjava ni uspela",
+    "logoutFailedDescription": "Pri odjavi je prišlo do težave. Poskusite znova.",
+    "rateApp": "Ocenite Mera News"
+  },
+  "settings": {
+    "groupHelp": "Pomoč",
+    "groupAccount": "Račun",
+    "languageRow": "Jezik"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Dejstvo izbrisano",
+    "factDeletedDescription": "Dejstvo in njegove spremljane teme so odstranjeni.",
+    "deleteFailedTitle": "Brisanje ni uspelo",
+    "deleteFailedDescription": "Dejstva ni bilo mogoče izbrisati. Poskusite znova.",
+    "deleteFactTitle": "Izbriši dejstvo",
+    "deleteFactConfirm": "Ali res želite izbrisati to dejstvo?",
+    "deleteFactWarning": "Izbrisane bodo tudi njegove teme in zgodbe, ki so jih našle, Mera pa o njem ne bo več iskala novic.",
+    "yesDelete": "Da, izbriši",
+    "addTopic": "Dodaj temo",
+    "addTopicDescription": "Vnesite temo, ki jo želite spremljati za to dejstvo. Aplikacija poišče novice glede na vašo temo in glede na dejstvo oceni, ali so pomembne.",
+    "addTopicPlaceholder": "npr. regulacija umetne inteligence v Evropi",
+    "adding": "Dodajanje...",
+    "generateMoreTopicsFailedTitle": "Ustvarjanje tem ni uspelo",
+    "generateMoreTopicsFailedDescription": "Novih tem ni bilo mogoče ustvariti. Poskusite znova.",
+    "starterPlan": "Začetni paket",
+    "individualPlan": "Individualni paket",
+    "professionalPlan": "Profesionalni paket",
+    "retryTopicGeneration": "Poskusi znova"
+  },
+  "errors": {
+    "somethingWentWrong": "Nekaj je šlo narobe",
+    "unexpectedError": "Prišlo je do nepričakovane napake. Poskusite znova.",
+    "failedToLoad": "Nalaganje ni uspelo",
+    "errorLoadingContent": "Napaka pri nalaganju vsebine",
+    "networkError": "Ni mogoče vzpostaviti povezave s strežnikom. Preverite povezavo in poskusite znova.",
+    "feedError": "Vašega vira ni bilo mogoče naložiti. Poskusite znova.",
+    "accountRestricted": "Račun je omejen",
+    "accountRestrictedDescription": "Vaš račun je omejen. Stopite v stik s podporo.",
+    "scoring": {
+      "offline": {
+        "title": "Ste brez povezave",
+        "message": "Strežnika ne moremo doseči, da bi vam izbrali novice. Preverite povezavo: vaš vir se bo samodejno posodobil, ko boste spet na spletu."
+      },
+      "server": {
+        "title": "Storitev ni na voljo",
+        "message": "Do storitve novic ni bilo mogoče dostopati. Običajno je to kratkotrajno, še naprej bomo poskušali in vaš vir se bo posodobil samodejno."
+      },
+      "generic": {
+        "title": "Vira ni bilo mogoče posodobiti",
+        "message": "Pri izbiranju novic za vas je nekaj šlo narobe. Še naprej bomo poskušali, če se težava ponavlja, povlecite navzdol za osvežitev."
+      }
+    },
+    "accountRestrictedContact": "Pišite podpori",
+    "networkErrorBody": "Ni mogoče vzpostaviti povezave. Preverite internetno povezavo.",
+    "networkErrorTitle": "Napaka omrežja"
+  },
+  "download": {
+    "modelDownloading": "Prenašanje modelov Mera",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Prenos je končan",
+    "failedTitle": "Prenos ni uspel",
+    "failedConnection": "Preverite povezavo in poskusite znova.",
+    "failedServer": "Na strežniku za prenos je prišlo do težave. Poskusite znova pozneje.",
+    "failedDamaged": "Prenos je bil poškodovan. Poskusite znova.",
+    "onDeviceReady": "Mera zdaj deluje na tem telefonu.",
+    "failedSpace": "Na tem telefonu ni dovolj prostora. Sprostite prostor in poskusite znova.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Model za ustreznost Mera je zdaj na tem telefonu."
+  },
+  "chat": {
+    "startingChat": "Začenjam klepet...",
+    "loadingModel": "Nalagam model umetne inteligence...",
+    "loadingModelProgress": "Nalagam model umetne inteligence... {{percent}} %",
+    "reloadingModel": "Ponovno nalagam model umetne inteligence... {{percent}} %",
+    "inferenceError": "Trenutno ne moremo doseči storitve Mera. Poskusite znova čez trenutek.",
+    "send": "Pošlji",
+    "streamingLabels": {
+      "adaptingFeed": "Prilagajam vir",
+      "analyzing": "Analiziram",
+      "buildingProfile": "Gradim profil",
+      "calibrating": "Umerjam",
+      "connectingDots": "Povezujem",
+      "contextualizing": "Postavljam v kontekst",
+      "detectingPatterns": "Iščem vzorce",
+      "discoveringThemes": "Odkrivam teme",
+      "evaluatingSignals": "Ocenjujem signale",
+      "learningPreferences": "Spoznavam želje",
+      "mappingInterests": "Preslikavam zanimanja",
+      "optimizing": "Optimiziram",
+      "personalizing": "Personaliziram",
+      "processing": "Obdelujem",
+      "refiningTaste": "Natančneje določam okus",
+      "synthesizing": "Sintetiziram",
+      "tuningRelevance": "Uglašujem ustreznost",
+      "understanding": "Razumem",
+      "updatingModel": "Posodabljam model",
+      "weighingTopics": "Tehtam teme"
+    },
+    "hideKeyboard": "Skrij tipkovnico",
+    "stop": "Ustavi",
+    "stopped": "Ustavljeno",
+    "replyLeakFallback": "Razumem. Želiš še kaj dodati?",
+    "replyProcessFallback": "Oprosti, tega nisem uspel obdelati. Lahko poveš še enkrat?",
+    "cloudOnlyNotice": "Za to potrebuješ zasebni oblak Mera. Preklopiš lahko v Nastavitvah, v razdelku Mera Protocol.",
+    "onDeviceBetaNote": "Na tem telefonu je v beta različici, zato so odgovori lahko počasnejši ali manj natančni.",
+    "statusWarming": "Segrevam",
+    "statusReady": "Pripravljeno",
+    "statusError": "Napaka",
+    "turnNoAnswer": "Tega nisem mogel narediti. Poskusi vprašati drugače.",
+    "turnFailed": "Ni uspelo do konca. Poskusi znova.",
+    "tryingAgain": "Poskušam znova",
+    "factRemovedLine": "Odstranil sem {{facts}}, ker nisem našel novičarskih tem. Kaj naj namesto tega shranim?",
+    "turnInterrupted": "Odgovor Mera se je ustavil, ko si zapustil aplikacijo.",
+    "replyUnfinished": "Ni dokončano"
+  },
+  "personaChat": {
+    "introMessage": "Živjo, jaz sem Mera.\n\nPovej mi o svojem življenju: kje živiš, kaj delaš, komu si blizu. Poiskal bom novice, ki vplivajo nate. Vse drugo, kar te zanima, lahko spremljamo kot zgodbe.\n\nDeli toliko, kolikor želiš. Kar mi poveš, ostane na tem telefonu. Razen tebe nihče nima dostopa do tvojih podatkov."
+  },
+  "floatingChat": {
+    "close": "Zapri",
+    "title": "Mera",
+    "aboutThisStory": "O TEJ ZGODBI",
+    "earlierConversation": "Prejšnji pogovor",
+    "factSavedTitle": "Shranjeno v tvoj profil",
+    "factDeletedTitle": "Odstranjeno iz tvojega profila",
+    "factUpdatedTitle": "Nastavitve posodobljene",
+    "chipAddLocation": "Dodaj, kje živim",
+    "chipAddLocationMessage": "Želim ti povedati, kje živim",
+    "chipShowFacts": "Pokaži moje podatke",
+    "chipShowFactsMessage": "Kaj zdaj veš o meni?",
+    "chipHelpSetup": "Pomagaj mi nastaviti",
+    "chipHelpSetupMessage": "Pomagaj mi nastaviti moj profil",
+    "chipDataHandling": "Kako ravnate s mojimi podatki?",
+    "chipDataHandlingMessage": "Kako Mera ravna z mojimi podatki?",
+    "newChat": "Nov klepet",
+    "inputPlaceholder": "Vpiši sporočilo...",
+    "viewPreviousMessages": "Poglej prejšnja sporočila",
+    "requestUnblock": {
+      "button": "Zahtevaj odblokiranje",
+      "pendingButton": "Čaka na pregled",
+      "refreshButton": "Osveži",
+      "modalTitle": "Zahteva za odblokiranje računa",
+      "warningText": "Zgodovina klepeta, ki je privedla do blokade, bo poslana naši ekipi v pregled. Če bo kršitev ocenjena kot resna, je lahko tvoj račun ukinjen. Spodaj razloži, kaj se je zgodilo.",
+      "feedbackPlaceholder": "Povej nam, kaj se je zgodilo in zakaj bi moral biti račun odblokiran...",
+      "submit": "Pošlji zahtevo",
+      "submitting": "Pošiljam...",
+      "submittedConfirmation": "Zahteva je poslana in čaka na pregled. Stanje bomo ponovno preverili, ko tapneš Osveži.",
+      "alreadyPending": "Zahteva za odblokiranje že čaka na pregled.",
+      "error": "Zahteve ni bilo mogoče poslati. Poskusi znova."
+    },
+    "topicGenFailed": "Za to ni bilo mogoče ustvariti tem.",
+    "topicGenRetry": "Poskusi znova",
+    "aiUsageNoticeGeneral": "Mera se lahko moti, zato preveri vse pomembno.",
+    "factDeletePendingTitle": "Bo odstranjeno iz tvojega profila",
+    "saveAsWritten": "Shrani, kot sem napisal",
+    "factDeleteRemove": "Odstrani",
+    "factDeleteKeep": "Ohrani",
+    "factDeleteKept": "Nič ni bilo odstranjeno.",
+    "topicsSavedHint": "Teme so shranjene! Povej mi še kaj o svojem življenju ali tapni {{close}}, da začneš raziskovati.",
+    "guidelinesAfter": ". Če opazi zlorabo, za tvoj račun začasno ustavi uporabo, dokler ne zahtevaš pregleda.",
+    "guidelinesBefore": "Pogovarjaš se z Mera, umetno inteligenco, ne z osebo. Mera upošteva ",
+    "guidelinesLink": "smernice za vsebino",
+    "aiSubtitle": "Umetna inteligenca, ne oseba",
+    "aboutTitle": "O Mera",
+    "mayMistakes": "Mera se lahko moti, zato pomembne novice preveri pri viru.",
+    "cardWaitingHint": "Tapni eno od možnosti zgoraj ali vpiši da",
+    "cardCancelled": "V redu, nič se ni spremenilo",
+    "changeUndone": "Razveljavljeno",
+    "cardTapHint": "Tapni eno od možnosti zgoraj."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Tovrstnih člankov ne želim: \"{{title}}\". Pomagaj mi prilagoditi predloge.",
+    "intro": "Kaj lahko storim zate? Lahko ti razložim, zakaj si dobil ta predlog, ali pa ti pomagam dobiti boljše.",
+    "introArticle": "Kako vam lahko pomagam? Pomagam vam prilagoditi predloge novic glede na ta članek.",
+    "introLikeTuning": "Ta zgodba vam je všeč. Povejte mi več in prilagodil bom vaš vir.",
+    "introDislikeTuning": "Ta zgodba vam ni všeč. Povejte mi, zakaj, in prilagodil bom vaš vir.",
+    "chipWhy": "Zakaj vidim ta predlog?",
+    "chipWhyMessage": "Zakaj vidim ta predlog?",
+    "chipDontWant": "Tega predloga ne želim",
+    "chipDontWantMessage": "Tega predloga ne želim. Kaj naj spremenimo, da takšni članki ne bodo več prikazani?",
+    "chipMoreLikeThis": "Želim si več takšnih",
+    "chipMoreLikeThisMessage": "Želim si več člankov, kot je ta. Naj to dodam v moj profil ali spremljam to kot zgodbo?",
+    "proposalTitle": "Predlagane spremembe",
+    "expectedEffects": "Pričakovani učinek",
+    "proposalConfirm": "Da, naredi",
+    "proposalCancel": "Ne zdaj",
+    "proposalApplied": "Spremembe so uveljavljene",
+    "proposalCancelled": "Preklicano",
+    "proposalExpired": "Ta predlog ni več aktiven",
+    "actionAddFact": "Dodaj dejstvo",
+    "actionUpdateFact": "Posodobi dejstvo",
+    "actionDeleteFact": "Odstrani dejstvo",
+    "actionAddTopics": "Dodaj teme",
+    "actionRemoveTopics": "Odstrani teme",
+    "actionFeatureRequest": "Pošlji predlog za funkcijo ekipi Mera",
+    "actionShowLessTopic": "Prikaži manj o temi",
+    "actionShowMoreTopic": "Prikaži več o temi",
+    "actionDownRank": "Zniži uvrstitev teme",
+    "actionPublicationBoost": "Označi medij kot želen",
+    "actionPublicationDeprioritize": "Prikaži manj iz medija",
+    "actionPublicationMute": "Označi medij kot neželen",
+    "actionSourceScopeBoost": "Raje vidim vire iz države",
+    "actionSourceScopeDeprioritize": "Prikaži manj virov iz države",
+    "actionSuppress": "Izloči besedno zvezo",
+    "actionPinTopic": "Pripni temo",
+    "actionUnpinTopic": "Odpni temo",
+    "actionRetireTopic": "Upokoji temo",
+    "actionRetireSuppression": "Odstrani filter",
+    "chooseOneHint": "Izberite eno možnost",
+    "actionSetFactPlaces": "Spremeni, od kod prihajajo novice za to"
+  },
+  "publicationVisits": {
+    "badge_one": "Zadnjih 30 dni ste obiskali {{publication}} enkrat.",
+    "badge_two": "Zadnjih 30 dni ste obiskali {{publication}} dvakrat.",
+    "badge_few": "Zadnjih 30 dni ste obiskali {{publication}} {{count}}-krat.",
+    "badge_other": "Zadnjih 30 dni ste obiskali {{publication}} {{count}}-krat.",
+    "tooltipA11y": "O zgodovini branja",
+    "tooltipIntro": "Mera spremlja vaše navade branja namesto vas. Ta zapis hranimo v vaši napravi, strežniki Mera ga nikoli ne vidijo.",
+    "tooltipLink": "Vso zgodovino branja si oglejte tukaj."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Shranjeno",
+    "removedToastTitle": "Odstranjeno",
+    "saveAction": "Shrani",
+    "removeAction": "Odstrani iz shranjenih",
+    "savedToastMessage": "Dodano v Preberi kasneje",
+    "removedToastMessage": "Odstranjeno iz shranjenih",
+    "emptyTitle": "Še nič ni shranjeno",
+    "archiveAction": "Arhiviraj",
+    "moveToArchive": "Premakni v Arhiv",
+    "moveToReadLater": "Premakni v Preberi kasneje",
+    "movedToArchive": "Premaknjeno v Arhiv",
+    "movedToReadLater": "Premaknjeno v Preberi kasneje",
+    "archivedToastMessage": "Dodano v Arhiv",
+    "removeShort": "Odstrani"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Potrebna je posodobitev",
+    "updateRequiredBody": "Za nadaljevanje posodobite Mera na najnovejšo različico.",
+    "updateCta": "Posodobi"
+  },
+  "feedback": {
+    "submitButtonLabel": "Pošlji",
+    "cancelButtonLabel": "Prekliči",
+    "messageLabel": "Opis",
+    "messagePlaceholder": "Kaj je napaka? Kaj ste pričakovali?",
+    "isRequiredLabel": "(obvezno)",
+    "successMessageText": "Hvala za vaše mnenje!",
+    "addScreenshotButtonLabel": "Dodaj posnetek zaslona",
+    "removeScreenshotButtonLabel": "Odstrani posnetek zaslona",
+    "captureScreenshotButtonLabel": "Posnemi zaslon",
+    "errorTitle": "Napaka",
+    "formError": "Izpolnite vsa obvezna polja.",
+    "captureScreenshotError": "Posnetka zaslona ni bilo mogoče narediti.",
+    "genericError": "Povratne informacije ni mogoče poslati zaradi nepričakovane napake."
+  },
+  "observability": {
+    "title": "Opazovanje",
+    "noteTitle": "Vaši podatki, na vaši napravi",
+    "noteBody": "Ta zaslon neposredno bere lokalno bazo podatkov Mera na napravi. To so podatki, iz katerih se gradi vaš vir, prikazani tukaj za pregled in odpravljanje napak. Strežniki Mera ne shranjujejo vaših dejstev, zgodovine branja ali predlogov, ki iz njih nastanejo.",
+    "noteExceptions": "Izjeme: profil vašega računa (prijava, paket, obvestila, jezik) se sinhronizira z vašim računom Mera, odgovori, ki jih pošljete ekipi Mera, pa se hranijo skupaj z njim, in če je vklopljena oblačna umetna inteligenca, se vaša dejstva pred pošiljanjem za ocenjevanje in preverjanje tem šifrirajo na tej napravi.",
+    "noteFooter": "Vrednosti tukaj so surove in namenjene diagnostiki. Vrstice vira se samodejno izbrišejo po 48 urah. Dejstva, predpomnilnik vira in zgodovino ogledov lahko izbrišete v razdelku Upravljanje podatkov.",
+    "articles": "Članki",
+    "relevant": "Pomembno",
+    "unscored": "Brez ocene",
+    "scheduler": "Načrtovalnik",
+    "dbTables": "Vaši podatki",
+    "table": "",
+    "rowsStatus": "Število",
+    "schedulerTasks": "Opravila v ozadju",
+    "task": "Opravilo",
+    "status": "Stanje",
+    "lastRun": "Zadnji zagon",
+    "progress": "Napredek",
+    "noTasksYet": "Še ni registriranih opravil",
+    "feed": "Vir novic",
+    "feedFunnel": "Lijak vira",
+    "protocol": "Umetna inteligenca na napravi",
+    "system": "Sistem",
+    "settings": "Nastavitve",
+    "noSettings": "Ni nastavitev",
+    "notLoaded": "Ni naloženo",
+    "never": "Nikoli",
+    "running": "{{count}} v teku",
+    "failed": "{{count}} neuspelih",
+    "pending": "{{count}} na čakanju"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} od {{total}} vrstic · {{cols}} stolpcev",
+    "rowsAndCols": "{{rows}} vrstic · {{cols}} stolpcev",
+    "tableEmpty": "Tabela je prazna",
+    "loadMore": "Naloži naslednjih {{count}}",
+    "allRowsLoaded": "Naloženih je vseh {{count}} vrstic"
+  },
+  "sync": {
+    "fetchingTopics": "Iščem današnje novice za vaše teme…",
+    "checkingForUpdates": "Preverjam posodobitve…",
+    "downloadingArticles": "Prenašam članke…",
+    "savingArticles": "Shranjujem članke…",
+    "analyzingRelevance": "Analiziram pomembnost…",
+    "upToDate": "Vaš vir je posodobljen",
+    "waitingForConnection": "Čakam na povezavo…",
+    "serverUnavailable": "Strežnik ni na voljo: kmalu poskusim znova",
+    "sessionExpired": "Seja je potekla: prijavite se znova",
+    "noTopics": "Dodajte teme, da boste videli novice",
+    "storageFull": "Sprostite prostor v napravi in poskusite znova",
+    "syncFailed": "Najnovejših vsebin ni bilo mogoče naložiti. Povlecite za osvežitev."
+  },
+  "personaAudit": {
+    "title": "Spremembe vašega profila",
+    "empty": "Še ni sprememb. Ko Mera prilagaja vaš profil, se vsaka sprememba prikaže tukaj.",
+    "revertedBadge": "Razveljavljeno",
+    "revertConfirmTitle": "Razveljavim to spremembo?",
+    "revertConfirmBody": "Profil se bo vrnil v stanje pred spremembo.",
+    "revertConfirmCta": "Razveljavi",
+    "revertSuccessTitle": "Sprememba razveljavljena",
+    "revertSuccessBody": "Vaš profil je spet takšen, kot je bil.",
+    "revertFailedTitle": "Ni bilo mogoče razveljaviti",
+    "revertFailedBody": "Te spremembe trenutno ni mogoče razveljaviti.",
+    "sources": {
+      "nudge": "Predlog",
+      "chat": "Klepet",
+      "feedback": "Povratne informacije",
+      "digest": "Povzetek",
+      "slider": "Ročno",
+      "migration": "Nastavitev",
+      "user": "Vi",
+      "llm": "Samodejno zaznano",
+      "unknown": "Sistem"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Prilagojena teža teme",
+      "setFactWeight": "Prilagojena teža zanimanja",
+      "setLocationWeight": "Prilagojena teža lokacije",
+      "addTopic": "Dodana tema",
+      "addNegativeTopic": "Tema utišana",
+      "retireTopic": "Odstranjena tema",
+      "suppressTopic": "Tema skrita",
+      "addSuppression": "Dodan filter",
+      "setHighPriority": "Nastavljena prednost",
+      "setPublicationPref": "Nastavitev za medij",
+      "nudgeSubscribePublication": "Predlog za medij",
+      "nudgeBrowseRelated": "Predlog sorodne teme",
+      "reassignTopic": "Teme preusmerjena",
+      "mergeFacts": "Združena zanimanja",
+      "revertChange": "Razveljavljena sprememba",
+      "unknown": "Sprememba profila",
+      "hygieneDeleteFact": "Odstranjeno zanimanje",
+      "addLocation": "Dodana lokacija",
+      "deleteLocation": "Odstranjena lokacija",
+      "retireSuppression": "Odstranjen filter",
+      "setSourceScopePref": "Prilagojen obseg virov",
+      "migrateFact": "Preneseno zanimanje",
+      "setScoringOverride": "Prilagojeno razvrščanje zgodb",
+      "setFactPlaces": "Spremenjen vir novic",
+      "setFactNewsStopped": "Novice za zanimanje ustavljene"
+    },
+    "summary": {
+      "added": "Dodano: {{name}}",
+      "removed": "Odstranjeno: {{name}}",
+      "muted": "Utišano: {{name}}",
+      "countsMore": "{{name}} šteje več",
+      "countsLess": "{{name}} šteje manj",
+      "pinned": "Pripeto: {{name}}",
+      "unpinned": "Odpeto: {{name}}",
+      "notInterested": "Ni me zanima {{name}}",
+      "showingAgain": "Spet prikazujem {{name}}",
+      "moreFrom": "Več iz {{name}}",
+      "cleared": "Nastavitev za {{name}} je počiščena",
+      "moreSourcesFrom": "Več virov iz {{name}}",
+      "fewerSourcesFrom": "Manj virov iz {{name}}",
+      "clearedSourcesFrom": "Nastavitev za vire iz {{name}} je počiščena",
+      "carriedOver": "Preneseno: {{name}}",
+      "undone": "Razveljavljeno: {{change}}",
+      "placesSet": "Spremenjen vir novic za {{name}}",
+      "newsStopped": "Novice za {{name}} ustavljene",
+      "preferred": "{{name}} nastavljen kot Prednostni",
+      "notPreferred": "{{name}} nastavljen kot Neprednostni",
+      "preferredSourcesFrom": "Viri iz {{name}} nastavljeni kot Prednostni"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Prilagodi Mera svojemu okusu",
+    "notificationBody": "Razvrščanje Mera v napravi se je v zadnjem času {{count}}-krat razšlo z lastno presojo. Ponovno kalibrirajte, da odpravite razliko.",
+    "recalibrateChip": "Ponovno kalibriraj zdaj",
+    "chatIntro": "V zadnjem času dvomim o tem, kako razvrščam vaše novice. Naj ponovno kalibriram razvrščanje, da bo bolje ustrezalo vašemu okusu? Tapnite \"Ponovno kalibriraj zdaj\" in ga bom prilagodil. Razveljavite lahko kadarkoli.",
+    "confirmChip": "Ponovno kalibriraj zdaj",
+    "runningBody": "Ponovno kalibriram vaše razvrščanje…",
+    "successTitle": "Ponovno kalibrirano",
+    "successBody": "Razvrščanje sem prilagodil, da bolje ustreza vašemu okusu.",
+    "noChangeBody": "Vaše razvrščanje je že dobro uglašeno: sprememb ni treba.",
+    "failedBody": "Ponovne kalibracije zdaj nisem mogel dokončati. Poskusil bom pozneje.",
+    "actionRecalibrate": "Ponovno uglasi ocenjevanje pomembnosti"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Ne prikazuj nikoli tega medija?",
+    "confirmMuteBody": "Člankov iz {{publication}} ne boste več videli. To lahko kadarkoli razveljavite.",
+    "undoneTitle": "Sprememba razveljavljena",
+    "followStory": "Spremljaj to zgodbo",
+    "confirmMuteBodyUnnamed": "Člankov iz tega medija ne boste več videli. To lahko kadarkoli razveljavite.",
+    "menu": {
+      "title": "Kaj ni v redu s to zgodbo?",
+      "again": "Še kaj?",
+      "pickAnother": "Izberi drug razlog ali pritisni Končano.",
+      "factSubtitle": "Mera je to pokazala zaradi: {{fact}}",
+      "rowProfile": "Moj profil potrebuje spremembo",
+      "rowNotAbout": "Ta zgodba ni o »{{fact}}«",
+      "rowPlace": "Napačen kraj zame",
+      "rowSite": "Težava s spletiščem {{site}}",
+      "profileTitle": "Kaj naj se spremeni glede »{{fact}}«?",
+      "mattersLess": "Zdaj me to manj zanima",
+      "detailsWrong": "Moji podatki so napačni ali zastareli",
+      "lessTitle": "Koliko novic za »{{fact}}«?",
+      "showLess": "Pokaži mi za to manj",
+      "onlyBig": "Za to pokaži samo velike novice",
+      "stopNews": "Ustavi novice za to",
+      "placeTitle": "Od kod naj prihajajo novice za »{{fact}}«?",
+      "placeNote": "Ta zgodba je iz {{site}}, spletišča v državi {{country}}.",
+      "anyCountry": "Katera koli država je v redu",
+      "placeOnly": "Samo {{place}}",
+      "chooseCountry": "Izberi državo",
+      "willRecheck": "Mera bo to znova preverila",
+      "siteTitle": "O {{site}}",
+      "paywalled": "Ne morem brati, za plačilnim zidom je",
+      "noTrust": "Ne zaupam mu",
+      "trustTitle": "Ne zaupaš {{site}}",
+      "trustNever": "Nikoli ne pokaži {{site}}",
+      "hardToUse": "Spletišče je težko uporabljati",
+      "reportTitle": "Naj tudi Mera Labs izve za {{site}}?",
+      "reportYes": "Da, pošlji Mera Labs",
+      "reportNo": "Ne, hvala",
+      "reportFootnote": "Pošljeta se samo spletišče in tvoj razlog. Nič o tebi.",
+      "alsoTell": "Povej tudi Mera Labs",
+      "tellMera": "Povej Mera",
+      "tellRoot": "Povej s svojimi besedami",
+      "tellProfile": "Povej Mera, kaj se je spremenilo",
+      "tellPlace": "Vpiši mesto, regijo ali državo",
+      "tellSite": "Povej Mera, kaj je šlo narobe s spletiščem",
+      "tellTrust": "Povej Mera, zakaj ne zaupaš",
+      "tellReport": "Dodaj, kar želiš, za Mera Labs",
+      "answerMistake": "Zabeleženo kot napaka, ki jo je naredila Mera",
+      "answerA11y": "{{row}}, odgovor: {{answer}}",
+      "iconLabel": "Kaj ni v redu s to zgodbo?",
+      "iconGiven": "Povratna informacija oddana",
+      "toastSaved": "Povratna informacija shranjena",
+      "prefillIntro": "Mera mi je pokazala zgodbo, ki ne ustreza.",
+      "prefillWhat": "Kaj je šlo narobe: {{reason}}",
+      "prefillStory": "Zgodba iz: {{site}}, {{country}}, v jeziku {{language}}.",
+      "prefillChecked": "Preveril: {{scorer}}",
+      "scorerPhone": "ta telefon",
+      "scorerCloud": "oblak Mera",
+      "sheetHint": "Izpolnili smo to za tebe. Spremeni, kar želiš, nato pritisni Pošlji.",
+      "sheetWhat": "Kaj se je zgodilo",
+      "sheetNot": "Ni vključeno: sama zgodba, tvoja dejstva ali tvoj račun.",
+      "toastChanges_one": "{{count}} sprememba shranjena",
+      "toastChanges_two": "{{count}} spremembi shranjeni",
+      "toastChanges_few": "{{count}} spremembe shranjene",
+      "toastChanges_other": "{{count}} sprememb shranjenih",
+      "toastMistakes_one": "Zabeležena je napaka, ki jo je naredila Mera",
+      "toastMistakes_two": "Zabeleženi sta napaki, ki ju je naredila Mera",
+      "toastMistakes_few": "Zabeležene so napake, ki jih je naredila Mera",
+      "toastMistakes_other": "Zabeleženih je {{count}} napak, ki jih je naredila Mera",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Manj za to",
+      "answerBigOnly": "Samo velike novice",
+      "answerStopped": "Za to ni več novic",
+      "answerPaywalled": "Za plačilnim zidom",
+      "answerSent": "{{answer}} · Poslano Mera Labs",
+      "toastMistakeCount_one": "{{count}} napaka zabeležena",
+      "toastMistakeCount_two": "{{count}} napaki zabeleženi",
+      "toastMistakeCount_few": "{{count}} napake zabeležene",
+      "toastMistakeCount_other": "{{count}} napak zabeleženih",
+      "prefillReasonNotAbout": "Zgodba ne ustreza zanimanju, za katero je bila prikazana",
+      "prefillStoryNoLanguage": "Zgodba iz: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Zgodba iz: {{site}}, v jeziku {{language}}.",
+      "prefillStorySiteOnly": "Zgodba iz: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Teme za spremljanje",
+    "loading": "Nalaganje tem…",
+    "generating": "Ustvarjanje tem…",
+    "generateMore": "Ustvari več",
+    "generatingMore": "Ustvarjanje…",
+    "save": "Shrani",
+    "discard": "Zavrzi",
+    "discardConfirm": "Ja, zavrzi",
+    "discardWarning": "To odstrani dejstvo in vse njegove teme. Tega ne moreš razveljaviti.",
+    "saveAll": "Shrani vse ({{count}})",
+    "discardAll": "Zavrzi vse",
+    "discardAllWarning_one": "To odstrani {{count}} dejstvo in vse njegove teme. Tega ne moreš razveljaviti.",
+    "discardAllWarning_two": "To odstrani {{count}} dejstvi in vse njuni teme. Tega ne moreš razveljaviti.",
+    "discardAllWarning_few": "To odstrani {{count}} dejstva in vse njihove teme. Tega ne moreš razveljaviti.",
+    "discardAllWarning_other": "To odstrani {{count}} dejstev in vse njihove teme. Tega ne moreš razveljaviti.",
+    "delete": "Odstrani temo",
+    "undo": "Razveljavi",
+    "settledTitle": "Teme shranjene",
+    "settledSummary": "Za to dejstvo je aktivnih {{count}} tem.",
+    "discardedTitle": "Zavrženo",
+    "discardedSummary": "To dejstvo in njegove teme so odstranjeni.",
+    "resolveBeforeContinuing": "Pred nadaljevanjem izberi dejanje."
+  },
+  "factChoice": {
+    "titleSingle": "Dodam to v tvoj profil?",
+    "titleChoose": "Kaj si mislil?",
+    "add": "Dodaj",
+    "dismiss": "Preskoči",
+    "dismissedTitle": "Ni dodano",
+    "dismissedSummary": "Ničesar ni bilo shranjeno. Povej Mera, kaj si mislil, in poskusi znova.",
+    "expired": "To je iz prejšnjega pogovora, zato ni več mogoče dodati.",
+    "resolveBeforeContinuing": "Izberi razlago ali pritisni Preskoči, preden nadaljuješ.",
+    "addAll": "Dodaj vse ({{count}})",
+    "skipAll": "Preskoči vse",
+    "addAllA11y": "Dodaj vseh {{count}} predlogov",
+    "skipAllA11y": "Preskoči vseh {{count}} predlogov",
+    "titleReplace": "Želite zamenjati to dejstvo?",
+    "replace": "Zamenjaj",
+    "replacesLabel": "Zamenja",
+    "replacesTopics_one": "in njegovo 1 temo",
+    "replacesTopics_two": "in njegovi 2 temi",
+    "replacesTopics_few": "in njegove {{count}} teme",
+    "replacesTopics_other": "in njegovih {{count}} tem",
+    "replacesNoUndo": "Zamenjava odstrani staro dejstvo in njegove teme. Tega ne morete razveljaviti.",
+    "replacesLoading": "Preverjamo, kaj to zamenja",
+    "replacesUnavailable": "Mera zdaj ne more prikazati, kaj bi to odstranilo. Poskusite znova čez trenutek.",
+    "keepBoth": "Obdrži oba",
+    "titleAlsoAdd": "Želite dodati tudi to?",
+    "pendingHint": "Izberite eno od možnosti zgoraj ali vpišite odgovor.",
+    "overlapsLabel": "Prekriva se z",
+    "overlapsReplaceNote": "Zamenjava bi to odstranila skupaj z njegovimi temami.",
+    "replaceAll": "Zamenjaj vse",
+    "keepAll": "Obdrži vse",
+    "replaceAllA11y": "Zamenjaj z vsemi {{count}} predlogi",
+    "keepAllA11y": "Obdrži svoja dejstva in dodaj vseh {{count}} predlogov"
+  },
+  "conflict": {
+    "title": "Možen konflikt",
+    "newLabel": "Novo",
+    "existingLabel": "Obstoječe",
+    "keepBoth": "Obdrži oba",
+    "keepBothPreview": "Obe dejstvi ostaneta v vašem profilu.",
+    "replaceOld": "Zamenjaj staro",
+    "replaceOldPreview": "Odstrani: {{statement}}",
+    "merge": "Združi v enega",
+    "mergePreview": "Eno dejstvo: {{statement}}",
+    "dismiss": "Opusti",
+    "dismissPreview": "Brez sprememb.",
+    "mergeEditLabel": "Uredi združeno dejstvo",
+    "mergePlaceholder": "Združena trditev",
+    "mergeCancel": "Prekliči",
+    "mergeApply": "Uporabi združitev",
+    "statusKeptBoth": "Obdržana oba dejstva",
+    "statusReplaced": "Staro dejstvo zamenjano",
+    "statusMerged": "Združeno v eno dejstvo",
+    "statusDismissed": "Opuščeno"
+  },
+  "hygiene": {
+    "notificationTitle": "Želite urediti svoj profil?",
+    "notificationBody_one": "Mera je za vaš profil našla {{count}} čiščenje.",
+    "notificationBody_two": "Mera je za vaš profil našla {{count}} čiščenji.",
+    "notificationBody_few": "Mera je za vaš profil našla {{count}} čiščenja.",
+    "notificationBody_other": "Mera je za vaš profil našla {{count}} čiščenj.",
+    "reviewChip": "Preglej",
+    "accept": "Sprejmi",
+    "reject": "Opusti",
+    "effectTooBroad": "Zmanjša težo tega dejstva, da pritegne manj zgodb, ki niso povezane.",
+    "effectStaleTopic": "Upokoji to tiho temo.",
+    "effectStaleFact": "Odstrani to dejstvo. Nobena od njegovih tem ni več aktivna.",
+    "effectIncoherentTopics": "Zamenja te teme z boljšimi za to dejstvo.",
+    "appliedTitle": "Čiščenje uporabljeno",
+    "appliedBody": "Vaš profil je urejen. Za pregled si oglejte dnevnik sprememb.",
+    "applyFailedTitle": "Čiščenja ni bilo mogoče uporabiti",
+    "applyFailedBody": "Poskusite znova kasneje.",
+    "effectLocationConflict": "Obdrži novejši kraj in odstrani starejšega.",
+    "keepBoth": "Obdrži oba",
+    "merge": "Združi",
+    "mergeNote": "Združitev odstrani drugo dejstvo. Tega ni mogoče razveljaviti.",
+    "titleDuplicate": "Dve dejstvi povesta skoraj isto stvar",
+    "titleIncoherentTopics": "Nekatere teme se ne ujemajo s tem dejstvom",
+    "titleLocationConflict": "Dva kraja se ne ujemata",
+    "titleStaleFact": "Dejstvo nima več aktivnih tem",
+    "titleStaleTopic": "Tema je utihnila",
+    "titleTooBroad": "Eno dejstvo prinaša preveč",
+    "titleFollowInstead": "Zgodba za spremljanje",
+    "effectFollowInstead": "Spremljane zgodbe so brezplačne in jih nobena AI ne bere.",
+    "keepFact": "Obdrži kot dejstvo",
+    "followInsteadTopicMoves": "Nove članke o {{topic}} bomo prestavili v Spremljane zgodbe namesto v vaš vir.",
+    "followInsteadFactGoes": "{{fact}} bo zapustil vaš profil, tega ne morete razveljaviti. Nove članke o {{topic}} bomo prestavili v Spremljane zgodbe.",
+    "followInsteadDoneTitle": "Spremljate {{topic}}",
+    "followInsteadDoneBody": "Novi članki se bodo prikazali v Spremljanih zgodbah.",
+    "followInsteadNotificationTitle": "Zgodba za spremljanje",
+    "followInsteadNotificationBody": "Mera je našla nekaj, kar ustreza Spremljanim zgodbam.",
+    "summary": {
+      "duplicate": "{{fact}} ponavlja {{other}}",
+      "locationConflict": "{{fact}} in {{other}} navajata različna kraja",
+      "staleFact": "{{fact}} nima več aktivnih tem",
+      "tooBroad": "{{fact}} je zelo splošno",
+      "incoherentTopics_one": "{{count}} tema pod {{fact}} se ne ujema z njim: {{topics}}",
+      "incoherentTopics_two": "{{count}} teme pod {{fact}} se ne ujemata z njim: {{topics}}",
+      "incoherentTopics_few": "{{count}} teme pod {{fact}} se ne ujemajo z njim: {{topics}}",
+      "incoherentTopics_other": "{{count}} tem pod {{fact}} se ne ujema z njim: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" zapolnjuje vaš vir. Ali ga želite spremljati kot zgodbo?",
+      "followInsteadNoStake": "O {{topic}} je veliko novic, vendar nobena ne spremeni ničesar zate, zato jo vaš vir preskoči. Ali jo želite spremljati kot zgodbo, da jo boste videli vso?",
+      "staleTopicNoFeed_one": "Iz teme {{topic}} v vaš vir ni prišlo nič v {{count}} tednu. Prišlo je iz vašega profila: {{fact}}. Ga želite odstraniti?",
+      "staleTopicNoFeed_two": "Iz teme {{topic}} v vaš vir ni prišlo nič v {{count}} tednih. Prišlo je iz vašega profila: {{fact}}. Ga želite odstraniti?",
+      "staleTopicNoFeed_few": "Iz teme {{topic}} v vaš vir ni prišlo nič v {{count}} tednih. Prišlo je iz vašega profila: {{fact}}. Ga želite odstraniti?",
+      "staleTopicNoFeed_other": "Iz teme {{topic}} v vaš vir ni prišlo nič v {{count}} tednih. Prišlo je iz vašega profila: {{fact}}. Ga želite odstraniti?"
+    }
+  },
+  "locations": {
+    "title": "Kraji",
+    "empty": "Dodajte kraje, ki so vam pomembni",
+    "add": "Dodaj kraj",
+    "addFirst": "Dodaj kraj",
+    "addTitle": "Dodaj kraj",
+    "addManualTitle": "Dodaj ročno",
+    "searchPlaceholder": "Iskanje mesta",
+    "searchCountries": "Iskanje držav",
+    "noMatches": "Ni najdenih ustreznih krajev",
+    "searchUnavailable": "Iskanje trenutno ni na voljo: poskusite znova čez trenutek.",
+    "addManuallyCta": "Ne najdete? Dodajte ročno",
+    "cityLabel": "Mesto",
+    "cityPlaceholder": "Vnesite ime mesta",
+    "countryLabel": "Država",
+    "selectCountry": "Izberite državo",
+    "roleLabel": "Kaj vam pomeni ta kraj?",
+    "weightLabel": "Koliko naj vpliva na vaš vir?",
+    "change": "Spremeni",
+    "saveCta": "Shrani kraj",
+    "until": "Do {{date}}",
+    "roles": {
+      "home": "Dom",
+      "travel": "Potovanje",
+      "family": "Družina",
+      "partnerFamily": "Partnerjeva družina",
+      "interest": "Zanimanje",
+      "work": "Delo"
+    },
+    "weight": {
+      "low": "Nizko",
+      "medium": "Srednje",
+      "high": "Visoko"
+    },
+    "toastUpdatedTitle": "Obstoječi kraj posodobljen",
+    "toastUpdatedBody": "Ta kraj je bil že shranjen, zato smo ga posodobili.",
+    "saveFailedTitle": "Kraja ni bilo mogoče shraniti",
+    "saveFailedBody": "Poskusite znova.",
+    "deleteConfirmTitle": "Odstranim ta kraj?",
+    "deleteConfirmBody": "Ne bo več vplival na vaš vir in se ne bo več pojavljal v Svetu.",
+    "deleteFailedTitle": "Kraja ni bilo mogoče odstraniti",
+    "deleteFailedBody": "Poskusite znova.",
+    "footnote": "Koliko lokalnih novic prinaša vsak kraj. Kraj lahko odstranite ali preimenujete v meniju •••.",
+    "intro": "Kraji prihajajo iz vaših dejstev. Dodajte enega tukaj ali povejte asistentki Mera, kako je kraj povezan z vami.",
+    "menuA11y": "Možnosti za {{place}}",
+    "relabel": "Preimenuj",
+    "remove": "Odstrani",
+    "useForWeather": "Uporabi za vreme"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategorija",
+      "event_type": "Vrsta zgodbe",
+      "entity": "Oseba ali stvar",
+      "place": "Kraj",
+      "publication": "Vir",
+      "topic": "Tema"
+    },
+    "cardExemptLabel": "Filtrirali ste \"{{filter}}\". Prikazujemo jo, ker gre za veliko novico."
+  },
+  "headlineDepth": {
+    "title": "Glavni naslovi",
+    "subtitle": "Koliko Mera prebere za vas",
+    "intro": "Mera prebere najpomembnejše zgodbe v vsakem razdelku in izbere tiste, ki so pomembne za vas. Povečajte razdelek, če želite videti več, ali ga znižajte, da bo bolj strnjeno.",
+    "worldwide": "Po svetu",
+    "optionLabel": "Prvih {{n}}",
+    "usingDefault": "Uporabljam standardnih {{n}}.",
+    "customised": "Spremenjeno glede na standardnih {{n}}. Izberite {{n}} znova, da se vrnete.",
+    "saveFailedTitle": "Tega ni bilo mogoče shraniti",
+    "saveFailedBody": "Vaša sprememba ni bila shranjena. Poskusite znova."
+  },
+  "profile": {
+    "updatingAllFacts": "Posodabljam vsa dejstva",
+    "pleaseWait": "Počakajte"
+  },
+  "facts": {
+    "screenTitle": "Dejstva",
+    "screenSubtitle": "Vaš profil zajema tisto, kar vas zadeva. Vse ostalo samo spremljajte. Tapnite dejstvo, da vidite njegove teme in zgodbe.",
+    "addFact": "Dodaj dejstvo",
+    "page": {
+      "edit": "Uredi",
+      "howMuch": "Koliko šteje",
+      "impactfulEmpty": "Za to dejstvo v zadnjih 48 urah še ni zgodb.",
+      "impactfulHint": "Zgodbe, ki jih je Mera izbrala za vas zaradi tega dejstva.",
+      "menuA11y": "Uredi ali izbriši to dejstvo",
+      "new": "Novo",
+      "nextInterest": "Naslednje dejstvo",
+      "reach_one": "{{count}} zgodba v zadnjih 48 urah",
+      "reach_two": "{{count}} zgodbi v zadnjih 48 urah",
+      "reach_few": "{{count}} zgodbe v zadnjih 48 urah",
+      "reach_other": "{{count}} zgodb v zadnjih 48 urah",
+      "recentTab": "Nedavni članki",
+      "removeChipA11y": "Odstrani {{text}}",
+      "showLessHint": "Mera o tem prikazuje manj zgodb. Odstranite eno, da jo spet vidite kot prej.",
+      "showLessOf": "Prikaži manj o",
+      "showLessPlaceholder": "Dodaj temo",
+      "stillLooking": "Mera išče več tem",
+      "storyCount_one": "{{count}} zgodba",
+      "storyCount_two": "{{count}} zgodbi",
+      "storyCount_few": "{{count}} zgodbe",
+      "storyCount_other": "{{count}} zgodb",
+      "suggestMore": "Predlagaj več",
+      "title": "Dejstvo",
+      "topicsTab": "Teme",
+      "filterAll": "Vse",
+      "filterSuggested": "Predlagano",
+      "filterDiscarded": "Zavrženo",
+      "filterA11y": "Prikaži zgodbe: {{filter}}",
+      "allHint": "Vsaka zgodba, ki jo je to dejstvo našlo v zadnjih 48 urah.",
+      "discardedHint": "Najdeno prek tega dejstva in izpuščeno iz vašega vira: ni pomembno, skrito z vašimi filtri ali že prebrano.",
+      "discardedEmpty": "Za to dejstvo še ni nič izpuščenega iz vašega vira.",
+      "deleteTopicA11y": "Izbriši {{topic}}",
+      "deleteTopicTitle": "Izbrišem temo?",
+      "deleteTopicBody": "Mera je ne bo več uporabljal za to dejstvo in je ne bo več predlagal. Vrnete jo lahko prek Prikaži manj o."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Dnevna nastavitev vira je pripravljena",
+    "notificationBody": "Mera je pregledal vaše nedavne všečke in nevšečke ter pripravil {{count}} prilagoditev.",
+    "reviewChip": "Preglej načrt",
+    "cardTitle": "Dnevna nastavitev vira",
+    "cardSubtitle": "Preglejte spremembe in uveljavite tiste, s katerimi se strinjate.",
+    "autoSection": "Nastavitve",
+    "reviewSection": "Potrebuje vaš vnos",
+    "conflictsLabel": "Vpliva tudi na zgodbe, ki ste jih všečkali:",
+    "apply": "Uveljavi načrt",
+    "notNow": "Ne zdaj",
+    "discard": "Zavrzi načrt",
+    "discardConfirm": "Zavrzem ta načrt? Ti predlogi se ne bodo vrnili.",
+    "discardConfirmYes": "Zavrzi",
+    "discardConfirmNo": "Obdrži",
+    "appliedToast": "Uveljavljenih sprememb: {{count}}",
+    "appliedTitle": "Vir nastavljen",
+    "empty": "Trenutno ni ničesar za nastaviti.",
+    "optionApply": "Uveljavi",
+    "optionSkip": "Preskoči"
+  },
+  "pin": {
+    "lockTitle": "Mera je zaklenjena",
+    "incorrect": "Napačna koda PIN. Poskusite znova.",
+    "lockedTryAgain": "Preveč poskusov. Poskusite znova čez {{time}}",
+    "forgot": "Pozabili PIN?",
+    "forgotTitle": "Ste pozabili PIN?",
+    "forgotBody": "Znova se prijavite s svojim računom, da nastavite nov PIN.",
+    "forgotOffline": "Za ponastavitev PIN-a je potrebna internetna povezava, da lahko pošljemo prijavno kodo. Povežite se z internetom in poskusite znova.",
+    "forgotConfirm": "Znova se prijavi",
+    "setupTitle": "Izberite 4-mestno kodo PIN",
+    "setupSubtitle": "Z njo boste odprli Mera na tem telefonu.",
+    "confirmTitle": "Vnesite jo znova",
+    "mismatch": "Kodi PIN se nista ujemali. Začnite znova.",
+    "startOver": "Začni znova"
+  },
+  "security": {
+    "requirePinTitle": "Zahtevaj PIN",
+    "lockEnabledTitle": "Odklepanje s PIN-om vklopljeno",
+    "lockEnabledDescription": "Ob odprtju Mera boste vnesli svojo kodo PIN.",
+    "lockDisabledTitle": "Odklepanje s PIN-om izklopljeno",
+    "lockDisabledDescription": "Mera se bo odprla brez kode PIN. Vaša koda PIN je bila odstranjena.",
+    "changePin": "Spremeni PIN",
+    "verifyCurrentTitle": "Vnesite trenutni PIN",
+    "verifyCurrentSubtitle": "Za nadaljevanje potrdite trenutni PIN",
+    "pinChangedTitle": "PIN posodobljen",
+    "pinChangedDescription": "Vaš PIN je bil spremenjen.",
+    "blurImagesTitle": "Zamegli slike"
+  },
+  "display": {
+    "screenTitle": "Prikaz",
+    "sectionText": "Besedilo",
+    "sectionVisuals": "Vizualni elementi",
+    "textSizeTitle": "Velikost besedila",
+    "textSizeDescription": "Velja poleg privzete velikosti besedila v vašem telefonu.",
+    "textSizePreviewHeadline": "Trgi se stabilizirajo, ko se pogovori nadaljujejo",
+    "textSizePreviewBody": "Kratek vzorec besedila, prikazan v izbrani velikosti.",
+    "textSizeA11y": "Velikost besedila, {{label}}",
+    "textSizeStepCompact": "Kompaktna",
+    "textSizeStepDefault": "Privzeta",
+    "textSizeStepLarge": "Velika",
+    "textSizeStepLarger": "Večja",
+    "sectionStartup": "Ob odprtju Mera",
+    "startupTabA11y": "Zavihek ob zagonu, {{label}}",
+    "liteModeTitle": "Lahki način",
+    "liteModeDescription": "Mirnejše ozadje in manj učinkov. Bolj prijazno do starejših telefonov in baterije.",
+    "appearanceDark": "Temno",
+    "appearanceHint": "Začne se tako, kot je nastavljen vaš telefon. Vaša izbira ostane.",
+    "appearanceLight": "Svetlo",
+    "appearanceTitle": "Videz",
+    "blurHint": "V celotni aplikaciji zmehča slike člankov.",
+    "minimapHint": "Trak kratkih črt na levi strani vira: bele za kartice, ki ste jih videli, oranžne za nove. Povlecite ga za skok.",
+    "minimapTitle": "Zemljevid vira",
+    "openOn": "Odpri na",
+    "sectionFeed": "Vir",
+    "meraButtonTitle": "Gumb Mera",
+    "meraButtonHint": "Izberite barvo lebdečega gumba Mera. Ostane enaka v svetlem in temnem načinu."
+  },
+  "freeTier": {
+    "seePlans": "Oglejte si načrte"
+  },
+  "consent": {
+    "title": "Preden nadaljujete",
+    "body": "Posodobili smo Pogoje uporabe in Politiko zasebnosti. Preglejte ju in sprejmite, če želite še naprej uporabljati Mera.",
+    "termsLink": "Pogoji uporabe",
+    "privacyLink": "Politika zasebnosti",
+    "accept": "Strinjam se in nadaljujem",
+    "accepting": "Shranjujem…",
+    "errorDescription": "Preverite povezavo in poskusite znova.",
+    "retry": "Poskusi znova",
+    "welcomeBody": "Tapnite »Strinjam se in nadaljujem«, da sprejmete naše Pogoje uporabe in Politiko zasebnosti.",
+    "deviceNotice": {
+      "appAttest": "Mera vas prijavi s tem telefonom. Apple potrdi, da gre za pristno aplikacijo Mera na pravem iPhonu, da prepreči lažne račune. Dokler imate račun, hranimo zapis o prijavi.",
+      "playIntegrity": "Mera vas prijavi s tem telefonom. Google potrdi, da gre za pristno aplikacijo Mera na pravem Android telefonu, da prepreči lažne račune. Hranimo zapis o prijavi, ne ID-ja vašega telefona.",
+      "generic": "Mera vas prijavi s tem telefonom. Dokler imate račun, hranimo zapis o prijavi za ta telefon."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Kako deluje Mera",
+    "menuTitle": "Spoznajte Mera",
+    "menuSubtitle": "Kratki vodniki o tem, kako ta aplikacija razmišlja. Začnite kjer koli.",
+    "sectionBasic": "Začnite tukaj",
+    "sectionAdvanced": "Poglobite se",
+    "progress": "{{done}} od {{total}} opravljenih",
+    "advancedLockedTitle": "Poglobite se",
+    "advancedLockedBody_one": "Dokončajte še {{count}} vodnik in odprli se bodo napredni.",
+    "advancedLockedBody_two": "Dokončajte še {{count}} vodnika in odprli se bodo napredni.",
+    "advancedLockedBody_few": "Dokončajte še {{count}} vodnike in odprli se bodo napredni.",
+    "advancedLockedBody_other": "Dokončajte še {{count}} vodnikov in odprli se bodo napredni.",
+    "slideCount_one": "{{count}} kartica",
+    "slideCount_two": "{{count}} kartici",
+    "slideCount_few": "{{count}} kartice",
+    "slideCount_other": "{{count}} kartic",
+    "completedBadge": "Opravljeno",
+    "empty": "Tukaj še ni ničesar.",
+    "close": "Zapri",
+    "skip": "Preskoči",
+    "back": "Nazaj",
+    "next": "Naprej",
+    "done": "Končano",
+    "continueAnyway": "Vseeno nadaljuj",
+    "slideProgress": "Kartica {{current}} od {{total}}",
+    "askMera": "Vprašajte Mera",
+    "chatIntro": "Vprašajte me karkoli o tem, kako deluje Mera. Lahko razložim, vendar tukaj ničesar ne morem spremeniti.",
+    "hintReveal": "Tapnite vsakega.",
+    "hintRevealSome": "Tapnite vsaj {{count}}.",
+    "hintChoose": "Izberite eno.",
+    "hintSort": "Tapnite kartico, nato tapnite, kam sodi.",
+    "hintSortPick": "Zdaj tapnite, kam sodi.",
+    "hintBeforeAfter": "Tapnite, da jo obrnete.",
+    "beforeLabel": "Kratka različica",
+    "afterLabel": "Kaj je v resnici res",
+    "sortDone": "To so vsi.",
+    "chapters": {
+      "facts": {
+        "title": "Vaša dejstva oblikujejo vaš vir",
+        "subtitle": "Vaš profil je za to, kar vpliva na vas. Ostalo samo spremljajte.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Dejstvo je ena resnična vrstica",
+            "body": "Vaš profil je za to, kar vpliva na vas, zato je dejstvo ena resnična vrstica o vašem življenju. »Sem medicinska sestra.« »Živim v Ljubljani.« »Imam majhnega otroka.« Kratko in resnično. To je celotna zamisel.",
+            "ask": "Kaj v Mera šteje kot dejstvo?"
+          },
+          "where-from": {
+            "headline": "Od kod prihajajo dejstva",
+            "body": "Nikoli vam ni treba izpolniti obrazca.",
+            "steps": {
+              "0": "Pogovarjate se z Mera, ta pa prisluhne trajnim podatkom.",
+              "1": "Povete neposredno: »Preselil sem se v Lizbono.«",
+              "2": "Dodajate ali odstranjujete jih sami na zavihku Vi."
+            }
+          },
+          "to-topics": {
+            "headline": "Dejstva postanejo stvari, ki jih iščemo",
+            "body": "»Sem medicinska sestra« se spremeni v iskalne fraze: kadrovska zasedba bolnišnic, plače medicinskih sester, zdravstvena politika. Te fraze gredo ven iskat novice. Nato umetna inteligenca Mera prebere, kar se vrne, glede na vaša dejstva in ugotovi, kakšen vpliv ima to na vas."
+          },
+          "sort-them": {
+            "headline": "Kaj od tega je dejstvo?",
+            "body": "Tapni karto, nato tapni, kam spada.",
+            "sort": {
+              "buckets": {
+                "fact": "Dejstvo",
+                "not-fact": "Ni dejstvo"
+              },
+              "cards": {
+                "nurse": "Sem medicinska sestra",
+                "utrecht": "Živim v Utrechtu",
+                "headline": "Tista zgodba o stavki na železnici",
+                "mood": "Danes mi je dolgčas"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Nekatera dejstva so pomembnejša od drugih",
+            "body": "Na zavihku Ti odpri svoja dejstva in tapni katero koli, ki ga Mera o tebi ve, da povečaš ali zmanjšaš njegovo težo, ga preoblikuješ ali odstraniš. Zmanjšanje je nežnejše kot brisanje, in ponavadi je to boljši prvi korak.",
+            "ask": "Kako spremenim, kako pomembno je eno od mojih dejstev?"
+          },
+          "your-profile": {
+            "body": "Vse, kar Mera uporablja, da najde, kaj vpliva nate, na enem mestu. Tapni vsakega.",
+            "headline": "Tvoj profil",
+            "reveal": {
+              "facts": {
+                "label": "Dejstva",
+                "text": "Resnične trditve o tem, kaj vpliva nate. Vsaka najde svoje teme."
+              },
+              "places": {
+                "label": "Kraji",
+                "text": "Kje živiš, delaš in potuješ. Prinašajo lokalne novice in dodajo svoje države v razdelek Svet."
+              },
+              "show-less": {
+                "label": "Pokaži manj o",
+                "text": "Teme, ki si jih zavrnil znotraj dejstva. Mera pokaže manj zgodb o njih."
+              },
+              "sources": {
+                "label": "Viri",
+                "text": "Mediji, ki jih raje bereš, tisti, ki si jih skril iz vira, in tisti, za katere plačuješ."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Tvoj profil je za to, kar vpliva nate. Vse drugo samo spremljaj.",
+            "headline": "Profil ali zgodba?",
+            "reveal": {
+              "follow": {
+                "label": "Všeč mi je Formula 1",
+                "text": "Ne vpliva nate, zato jo preprosto spremljaj. Spremljanje je brezplačno in neomejeno, nobena umetna inteligenca pa ne bere spremljanih zgodb."
+              },
+              "profile": {
+                "label": "Grem v Monako",
+                "text": "To vpliva nate, zato gre v tvoj profil. Umetna inteligenca Mera bere novice glede na to in ugotovi, kakšen vpliv ima na tvoje potovanje."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Branje tvojega vira",
+        "subtitle": "Tu žive dnevne zgodbe in kako se premikajo.",
+        "slides": {
+          "two-lists": {
+            "headline": "Dva pogleda, en vir",
+            "body": "Vir prikazuje zgodbe, ki jih je Mera izbrala zate. Neprekinjen vir je en dolg seznam, najbolj relevantne so na vrhu. Razdelkovan vir združi iste zgodbe po dejstvu. Zgodbe, ki so en podrsaj stran, hranijo razvijajoče se zgodbe, ki jih spremljaš.",
+            "ask": "Kakšna je razlika med neprekinjenim in razdelkovanim virom?"
+          },
+          "nothing-removed": {
+            "headline": "Nič se nikoli ne odstrani",
+            "body": "Prebereš kartico, in ta ne izgine. Potone. Je en neprekinjen seznam, ne razdelki, odrezani z ločilnimi črtami. Kartice se tiho pomikajo navzdol mimo novejših, ko bereš.",
+            "steps": {
+              "0": "Vodilne: vse, kar še nisi videl.",
+              "1": "Naslednje: videno, a ne odprto.",
+              "2": "Najnižje: že prebrano. Brez ločilne črte, le nižje mesto na istem seznamu."
+            },
+            "beforeAfter": {
+              "before": "Preden jo prebereš: kartica je zgoraj med vsem, kar je novo.",
+              "after": "Potem ko jo prebereš: ista kartica, še vedno tu, le razvrščena niže na seznamu. Pomakni se navzdol in jo lahko kadar koli znova prebereš."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "„Prebrano“ pomeni več, kot misliš",
+            "body": "Tapni vsaj dvakrat, da vidiš, kaj šteje.",
+            "reveal": {
+              "open": {
+                "label": "Odpiranje",
+                "text": "Preskok na celotno zgodbo šteje, kar ni presenečenje."
+              },
+              "dwell": {
+                "label": "Samo gledanje",
+                "text": "Kartica, ki na zaslonu lepo počiva eno in pol sekunde, prav tako šteje. Hitro podrsanje mimo ne."
+              },
+              "act": {
+                "label": "Ukrepanje",
+                "text": "Palec gor, shranjevanje, spremljanje zgodbe ali pošiljanje zgodbe Mera štejejo kot branje."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Vrstni red med branjem ostane na mestu",
+            "body": "Mera vrstni red izračuna enkrat, ko odpreš aplikacijo ali povlečeš za osvežitev, nato ga pusti pri miru. Nič se ne prerazporedi pod tvojim palcem sredi seznama."
+          },
+          "why-this-one": {
+            "headline": "Zakaj prav ta?",
+            "body": "Vsaka kartica ima kratek stavek, ki pove, zakaj je prišla do tebe, in besedo, kako pomembna se zdi. Če se razlog zdi napačen, je to najbolj koristna stvar, ki jo lahko poveš aplikaciji Mera.",
+            "ask": "Od kod prihaja razlog pod zgodbo?"
+          },
+          "quiet-by-design": {
+            "headline": "Namerno tih vir",
+            "body": "Mera med branjem ne šteje na tebe. Tapni oba, da vidiš, kako vsak pogled ostane tih.",
+            "ask": "Zakaj vir ne prikazuje, koliko zgodb je prispelo?",
+            "reveal": {
+              "feed": {
+                "label": "Vir",
+                "text": "Gumb Mera se premika, medtem ko Mera bere, sicer miruje. Je edini znak, da se kaj prenaša."
+              },
+              "continuous": {
+                "label": "Neprekinjen vir",
+                "text": "Ikona Mera zgoraj spremeni barvo, medtem ko Mera bere, sicer miruje. Je edini znak, da se kaj prenaša."
+              },
+              "sectioned": {
+                "label": "Razdelkovan vir",
+                "text": "Iste zgodbe, združene po dejstvu, po en razdelek za vsako dejstvo v tvojem profilu, z neprebranimi zgodbami najprej."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Konec novic je v redu",
+            "body": "Ko ni nič novega, Mera to pove in preneha. Seznama ne bo polnila, da bi te držala pri pomikanju. Vse, kar si že prebral, je še vedno spodaj, če želiš."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Učenje Mera",
+        "subtitle": "Dva palca, en razlog in razveljavitev.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Dva palca",
+            "body": "Vsaka zgodba ima „Všeč mi je“ in „Ni zame“. So najhitreje tapnjeni, a sami po sebi najmanj koristni."
+          },
+          "bare-thumb": {
+            "headline": "Palec sam po sebi se zavrže",
+            "body": "To ljudi preseneti, zato je vredno povedati jasno.",
+            "steps": {
+              "0": "Tapneš palec.",
+              "1": "Odpre se majhna kartica in vpraša, o čem je bilo.",
+              "2": "Če ne poveš nič, se nič ne shrani."
+            },
+            "ask": "Zakaj palec navzdol sam po sebi ničesar ne spremeni?"
+          },
+          "the-reason": {
+            "headline": "Razlog je koristen del",
+            "body": "Kateri od teh dejansko spremeni tvoj vir?",
+            "choose": {
+              "just-thumb": {
+                "label": "Palec navzdol in nič drugega",
+                "feedback": "Nič se ne spremeni. Mera ne more ugotoviti, ali je šlo za temo, vir ali le za danes."
+              },
+              "thumb-plus-reason": {
+                "label": "Palec navzdol in „preveč o tem nogometnem klubu“",
+                "feedback": "To je pravi. Zdaj je nekaj konkretnega, na kar je mogoče ukrepati."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Razveljavitev je vedno tu",
+            "body": "Vsaka sprememba, narejena iz povratnih informacij, prikaže kratko potrditev z gumbom Razveljavi zraven. Tapni ga in je, kot da se nič ni zgodilo."
+          },
+          "it-adds-up": {
+            "headline": "Majhni popravki premagajo velike",
+            "body": "Ni treba popraviti celotnega profila v enem sedenju. Dva ali trije iskreni popravki skozi teden premaknejo vir dlje kot ena dolga seja.",
+            "ask": "Kako hitro se moje povratne informacije pokažejo v viru?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Tvoja zasebnost",
+        "subtitle": "Kaj zapusti ta telefon in kaj nikoli.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Del o tebi se hrani tukaj",
+            "body": "Tvoja dejstva, zgodbe, ki jih spremljaš, tvoji kraji in vse, kar si prebral, živijo na tem telefonu. Strežniki aplikacije Mera ne hranijo kopije, zato odjava izbriše tvoj profil. Na novem telefonu ti Varnostno kopiranje lahko vrne profil."
+          },
+          "what-leaves": {
+            "headline": "Kaj dejansko odide",
+            "body": "Glavne stvari in zakaj gre vsaka ven.",
+            "steps": {
+              "0": "Kratke tematske fraze, da je kaj za ujemanje zgodb.",
+              "1": "Kako se prijaviš, to je ta telefon, in na katerem paketu si.",
+              "2": "Članki, ki jih telefon zahteva, in šifrirano besedilo, ki ga Mera pošlje, da ga prebere zate, šteto na dan za uporabo tvojega paketa."
+            },
+            "ask": "Kaj aplikacija pošlje na tvoje strežnike?"
+          },
+          "cloud-is-default": {
+            "headline": "Privzeto je šifrirani oblak",
+            "body": "Branje dneva novic zahteva kar nekaj razmišljanja, in večina telefonov bi raje ne. Zato to delo iz škatle poteka v oblaku.",
+            "beforeAfter": {
+              "before": "Različica, ki bi ti jo radi povedali: tvoj telefon počne vse, vedno.",
+              "after": "Kar je dejansko res: privzeto razmišljanje poteka v oblaku, šifrirano na tem telefonu in odprto samo znotraj zaprtega okolja. Obdelava na napravi je stikalo, ki ga lahko preklopiš. Raje to povemo, kot da predpostaviš."
+            }
+          },
+          "on-device-option": {
+            "headline": "Na napravi, če želiš",
+            "body": "Odpri Nastavitve, nato Protokol Mera, da premakneš obdelavo na ta telefon. Umetna inteligenca, ki bere tvoje novice, potem teče tukaj in ne v oblaku. Tvoje tematske fraze še vedno odidejo po novice, prijava pa še vedno potrebuje ta telefon. Najprej prenese model, potrebuje precej nov telefon in je opazno počasnejša, prav zato ni privzeta."
+          },
+          "what-we-keep": {
+            "headline": "Kaj pa hranimo",
+            "body": "Katere načrte uporabljate. Dnevno število člankov, poslanih vam, koliko šifriranega besedila je Mera poslala v branje za vas in v koliko zahtevah (nikoli samega besedila), kdaj ste dosegli dnevno branje po svojem načrtu ter na katere dni ste uporabljali Mera, hranjeno 90 dni. Vaši časi obvestil, jezik in izbira obdelave. Odgovori, ki jih pošljete na vprašanja ekipe Mera. Zapis prijave za ta telefon, ki se izbriše skupaj z vašim računom. Fraze tem se shranjujejo samo po besedilu, brez zapisa o tem, kdo jih je zahteval, in se izbrišejo po štirinajstih dneh neuporabe.",
+            "ask": "Kaj Mera hrani o meni na svojih strežnikih?"
+          }
+        }
+      },
+      "following": {
+        "title": "Sledenje zgodbi",
+        "subtitle": "Ohranite eno zgodbo pred očmi, ko se razvija.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Za vse drugo, kar vam je všeč",
+            "body": "Ekipa, umetnik, volitve, nevihta. Sledite jim enkrat in novi članki se zberejo na enem mestu. Sledenje je brezplačno in neomejeno, za sledene zgodbe pa ne bere nobena umetna inteligenca."
+          },
+          "two-ways-in": {
+            "headline": "Dva načina za začetek",
+            "body": "Oba vodita na isto mesto.",
+            "steps": {
+              "0": "Pri članku odprite meni ••• in tapnite Sledi tej zgodbi.",
+              "1": "Ali tapnite gumb Mera in povejte, kaj želite spremljati."
+            },
+            "ask": "Kako sledim zgodbi?"
+          },
+          "pick-the-scope": {
+            "headline": "Kako širok naj bo?",
+            "body": "Mera ponuja tri ali štiri obsege, vi pa tapnete enega. Ničesar ne sledite, dokler tega ne storite. Kaj bi izbrali za sodni primer?",
+            "choose": {
+              "narrow": {
+                "label": "Samo ta proces",
+                "feedback": "Ozko in tiho. Dobili boste sodbo in malo več."
+              },
+              "medium": {
+                "label": "Ta proces in pritožbe okoli njega",
+                "feedback": "Dobra sredina. To večina ljudi želi najbolj."
+              },
+              "wide": {
+                "label": "Celoten škandal, iz katerega je nastal",
+                "feedback": "Široko. Dobili boste veliko, tudi stvari, ki so le rahlo povezane."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Zbira, ne nadleguje",
+            "body": "Novi razvoji se zbirajo na časovnici zgodbe z majhnim številom ob njej. Če zgodba potihne, Mera to pove, namesto da bi izmislila posodobitev, ki bi zapolnila prostor."
+          },
+          "stop-following": {
+            "headline": "Prenehanje je en tap",
+            "body": "Odprite zgodbo in prenehajte slediti. Zbrana časovnica gre z njo, zato je dobro vedeti, da je to brisanje in ne pavza, če ste želeli le odmor.",
+            "ask": "Kaj se zgodi s časovnico, če preneham slediti zgodbi?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Svet",
+        "subtitle": "Iste naslovnice, ki jih dobijo vsi drugi.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Namenoma ni o vas",
+            "body": "Svet je edino mesto, kjer Mera ne uporablja vašega profila. Tukaj ničesar ne ocenjujemo za vas, ni razlogov in iz tega, kar tukaj odprete, se nič ne uči. Samo to, s čim vodijo redakcije posamezne države. Objava, ki je prikazana pri vsaki zgodbi, in vrstni red sta odvisna od vašega jezika in ocene branja.",
+            "ask": "Zakaj Svet ni prilagojen?"
+          },
+          "the-chips": {
+            "headline": "Ena stran za vsako državo",
+            "body": "Mera zgradi strani za vas, lahko pa jih spremenite.",
+            "steps": {
+              "0": "Svet je prvi, razen če ga premaknete.",
+              "1": "Nato vaša država in države vaših krajev, po njih pa vsaka država, ki ste jo dodali sami."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Dodajanje države",
+            "body": "Kje dodate državo v Svet?",
+            "choose": {
+              "places": {
+                "label": "Vaši kraji",
+                "feedback": "Vaši kraji sami dodajo svoje države. Za katero koli drugo državo pritisnite in zadržite ime strani v glavi Sveta."
+              },
+              "sources": {
+                "label": "Dolg pritisk na ime strani Sveta",
+                "feedback": "Prav. Pritisnite in zadržite ime strani, nato poiščite državo in jo dodajte."
+              },
+              "settings": {
+                "label": "Nastavitve",
+                "feedback": "Ne. Nastavitve so stran zavihka Vi, države pa tam niso."
+              }
+            }
+          },
+          "search": {
+            "headline": "Iskanje novic",
+            "body": "Ikona iskanja v glavi Sveta pregleda nedavne naslovnice, približno zadnja dva dneva, ne arhiva. Namenjena je vprašanju „kaj se je zgodilo s tisto stvarjo“, ne raziskovanju."
+          },
+          "hide-a-chip": {
+            "headline": "Preveč držav",
+            "body": "Pritisnite in zadržite ime strani, nato tapnite x pri državi, da skrijete njeno stran. Če država prihaja iz enega od vaših krajev, kraj ostane v vašem profilu in odide samo stran.",
+            "ask": "Kako odstranim stran države iz Sveta?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Izbira virov",
+        "subtitle": "Zvezdice, značke in skrivanje vira v vašem viru.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Kje so viri",
+            "body": "En zaslon za vsako objavo, ki ste jo izbrali.",
+            "steps": {
+              "0": "Zavihek Vi, nato Viri.",
+              "1": "„Ni prednostno“ v meniju ••• članka začne veljati takoj, z možnostjo Razveljavi, nato se objava prikaže v Viri."
+            },
+            "ask": "Kje upravljam, katere vire vidim?"
+          },
+          "the-two-badges": {
+            "headline": "Obstajata le dve znački",
+            "body": "Tapnite vsako, da vidite, kaj pomeni in kaj odsotnost ene ne pomeni.",
+            "reveal": {
+              "government": {
+                "label": "Vir vlade",
+                "text": "Založnik je državni organ. Vredno je vedeti, ko berete uradno izjavo o uradni zadevi."
+              },
+              "regulator": {
+                "label": "Uradna agencija",
+                "text": "Regulator ali javna agencija: zdravstveni organ, odbor za varnost prometa, centralna banka."
+              },
+              "everything-else": {
+                "label": "Brez značke",
+                "text": "Vse drugo, kar je skoraj vse. Ni ocena kakovosti, njena odsotnost pa ne pove nič slabega o založniku."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Označite objavo z zvezdico",
+            "body": "Odprite državo in vsaka objava ima zvezdico. Zvezdica jo premakne više v vašem viru.",
+            "ask": "Kakšna je razlika med Prednostno in Ni prednostno?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Ni prednostno jo skrije iz vira",
+            "body": "Če objavo označite kot Ni prednostno, njene zgodbe zapustijo vaš vir. Svet in sorodne zgodbe jih lahko še vedno prikažejo. Tapnite vsako kartico in jo postavite tja, kamor sodi.",
+            "steps": {
+              "0": "Zvezdica: prikaže se više.",
+              "1": "Ni prednostno: skrito v vašem viru.",
+              "2": "Katero koli od teh lahko počistite v Viri."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Prikaže se više",
+                "gone": "Skrito v vašem viru"
+              },
+              "cards": {
+                "down-arrow": "Zvezdica",
+                "mute": "Ni prednostno"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtriranje stvari",
+        "subtitle": "Kako „ne zanima me“ dejansko deluje.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Trije razdelki na enem zaslonu",
+            "body": "Zaslon Ne zanima me hrani vse, kar ste Mera prosili, naj zadrži.",
+            "steps": {
+              "0": "Besede in stvari, ki ste jih skrili.",
+              "1": "Teme, ki jih vidite manj.",
+              "2": "Viri, ki ste jih označili kot Ni prednostno."
+            },
+            "ask": "Kje lahko vidim vse, kar sem filtriral?"
+          },
+          "exact-match": {
+            "headline": "Filter ujame eno stvar natančno",
+            "body": "Filtri niso iskanja. Filter za kraj ujame ta kraj, filter za vir ujame ta vir. Primerjajo natančno vrednost z enim poljem zgodbe, kar jih naredi predvidljive, in prav zato je naslednja kartica pomembna."
+          },
+          "made-from-a-story": {
+            "headline": "Od kod prihajajo natančni filtri",
+            "body": "Želite nehati slišati o določenem kraju. Kaj dejansko deluje?",
+            "choose": {
+              "type-it": {
+                "label": "Vpišite ime kraja v zaslon filtrov",
+                "feedback": "To se shrani kot besede in ne kot kraj. Uporabno, vendar bolj ohlapno, kot ste mislili."
+              },
+              "from-an-article": {
+                "label": "Povejte o zgodbi, ki si jo ogledujete",
+                "feedback": "Da. Povejte Mera v klepetu ali uporabite kartico za povratne informacije na sami zgodbi. Filter se ustvari iz resničnega kraja te zgodbe, zato se natančno ujema."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Vpisani filtri so besede",
+            "body": "Dodate ga lahko ročno in je res uporaben: ujame frazo, kjerkoli se pojavi. Ne more pa biti kraj ali vir, saj se ime, ki ga vpišete, skoraj nikoli ne ujema natančno s shranjenim."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Nekateri zbledijo, nekateri ostanejo",
+            "body": "Odvisno je od tega, kako odločno ste povedali, ne od tega, od kod prihaja.",
+            "beforeAfter": {
+              "before": "Mehak filter, „malo manj tega“, se po tridesetih dneh umakne. Okusi se spremenijo.",
+              "after": "Trden filter (trdo stikalo, ko filter dodate ročno, ali utišanje vira) nima poteka in ostane, dokler ga sami ne odstranite."
+            },
+            "ask": "Ali se stvari, ki jih filtriram, kdaj vrnejo?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Pogovor z Mera",
+        "subtitle": "Najhitrejši način za spremembo skoraj česarkoli.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera je na vsaki strani",
+            "body": "Okrogel gumb Mera spodaj desno odpre klepet, ki se začne na strani, na kateri ste.",
+            "ask": "Kje najdem klepet z Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Začni tako, da vprašaš, kaj ve",
+            "body": "\"Kaj veš o meni?\" ti pokaže seznam, na katerem dejansko deluje. Najhitreje tako odkriješ eno zastarelo dejstvo, ki že mesec tiho vpliva na tvoj vir."
+          },
+          "say-it-plainly": {
+            "headline": "Povej tako, kot bi povedal človeku",
+            "body": "Brez ukazov in posebne sintakse. Tapni nekaj primerov.",
+            "steps": {
+              "0": "Poveš preprosto.",
+              "1": "Mera ugotovi, katere nastavitve to pomenijo.",
+              "2": "Potrdiš ali pa ne."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Manj nogometa, prosim\"",
+                "text": "Mera to pretvori v temo, ki jo zmanjša, in ti pokaže spremembo, preden se karkoli uporabi."
+              },
+              "more-of": {
+                "label": "\"Začel sem kolesariti\"",
+                "text": "To postane novo dejstvo in nekaj stvari, ki jih je vredno poiskati."
+              },
+              "moved": {
+                "label": "\"Preselil sem se v Lizbono\"",
+                "text": "Stari kraj se umakne, novi se doda, običajno kot en predlog, ki ga potrdiš enkrat."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Nič se ne zgodi, dokler ne tapneš",
+            "body": "Ko Mera odloči, da se nekaj mora spremeniti, spremembo pripravi kot kartico in se ustavi. Kaj pa se zgodi, če namesto tapanja na kartico napišeš \"da, naredi\"?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Spremembo uveljavi",
+                "feedback": "Ne. Napisano strinjanje tukaj ne šteje kot soglasje. Soglasje je tap."
+              },
+              "waits-for-your-tap": {
+                "label": "Nič. Kartica še vedno čaka",
+                "feedback": "Prav. Kartica ponavadi ponuja izbiro obsega, ki jo lahko izbereš samo ti, zato čaka na tvoj tap."
+              }
+            },
+            "ask": "Zakaj Mera ni uveljavila spremembe, s katero sem se strinjal?"
+          },
+          "written-down": {
+            "headline": "Vsaka sprememba je zapisana",
+            "body": "Uveljavljene spremembe se zabeležijo s tem, kakšne so bile prej, kakšne so postale in od kod so prišle: iz klepeta, povratnih informacij, predloga ali od tebe. Nič, kar Mera naredi s tvojim profilom, ni skrito."
+          },
+          "take-it-back": {
+            "headline": "In večino lahko povrneš nazaj",
+            "body": "Zapis si oglej tako, da odpreš Nastavitve, nato Mera Protocol, nato Dnevnik sprememb persone.",
+            "beforeAfter": {
+              "before": "Sprememba teže, dodana tema ali odstranjen filter: pri teh je gumb Povrni, ki vse vrne točno v prejšnje stanje.",
+              "after": "Nekaterih ni mogoče razveljaviti, in to je tudi napisano: brisanje dejstva med čiščenjem ali odstranitev kraja zavrže podatke, ki bi bili potrebni za obnovo. Ti so v dnevniku brez gumba Povrni."
+            },
+            "ask": "Kako razveljavim nekaj, kar je Mera spremenila v mojem profilu?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Zaslon Mera Protocol",
+        "subtitle": "Nekaj stikal in kaj vsako od njih dejansko počne.",
+        "slides": {
+          "one-screen": {
+            "headline": "Kje so stikala",
+            "body": "Do njih prideš z nekaj tapi od koder koli v aplikaciji.",
+            "steps": {
+              "0": "Zavihek Ti, nato Nastavitve.",
+              "1": "Mera Protocol."
+            },
+            "ask": "Kje je zaslon Mera Protocol?"
+          },
+          "processing-mode": {
+            "headline": "Način obdelave",
+            "body": "Tu se odvija razmišljanje. Tapni obe.",
+            "reveal": {
+              "cloud": {
+                "label": "Oblak (privzeto)",
+                "text": "Tvoji podatki so na tem telefonu šifrirani, odprti samo znotraj zaprtega okolja in ponovno šifrirani na poti nazaj. Hitro je in deluje na vsakem telefonu. Aplikacija pred vsako zahtevo ne preverja okolja pri proizvajalcu čipa, kar naša pogosta vprašanja jasno povedo. To preverjanje lahko opraviš sam v Nastavitvah pod Mera Protocol."
+              },
+              "on-device": {
+                "label": "Na napravi",
+                "text": "Umetna inteligenca deluje tukaj namesto v oblaku. Tvoje tematske fraze še vedno odidejo, da pridobijo novice, in se shranijo brez imena. Najprej prenese model, potrebuje dokaj nov telefon in je opazno počasnejša."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Vnašanje šuma, še v gradnji",
+            "body": "Pošiljanje izmišljenih tem skupaj s tvojimi pravimi bi naredilo fraze, ki prihajajo z tvojega telefona, težje razumljive kot portret ene osebe. To je del Mera Protocola, ki ga še gradimo: še ni narejen, zato zanj ni nastavitve in trenutno nič ne dopolnjuje tega, kar telefon pošilja. Raje ti to povemo, kot da bi predpostavljal zaščito, ki je nimaš."
+          },
+          "web-search": {
+            "headline": "Spletno iskanje v klepetu",
+            "body": "Privzeto vklopljeno. Ko je vklopljeno, Mera med pogovorom lahko kaj poišče. Kaj odide s tvojega telefona, ko to naredi?",
+            "choose": {
+              "whole-question": {
+                "label": "Celotno tvoje sporočilo",
+                "feedback": "Ne. In ko je stikalo izklopljeno, orodje za iskanje modelu sploh ni ponujeno, zato ne stane nič."
+              },
+              "search-words-only": {
+                "label": "Samo iskalne besede",
+                "feedback": "Prav. Besede, za katere se je odločilo, da jih bo iskalo, nič drugega."
+              }
+            },
+            "ask": "Kaj odide z mojega telefona, ko je spletno iskanje v klepetu vklopljeno?"
+          },
+          "the-change-log": {
+            "headline": "Tudi dnevnik sprememb je tukaj",
+            "body": "Dnevnik sprememb persone je na istem zaslonu. Vsaka sprememba profila po vrsti, najnovejša najprej, pri tistih, ki jih je mogoče razveljaviti, pa je gumb Povrni. Če se je tvoj vir premaknil nekam čudno, tukaj izveš, kdaj se je to zgodilo.",
+            "ask": "Kako vidim, kaj je spreminjalo moj profil?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Začni ga iz menija ••• pri članku ali prosi Mera, naj preveri trditev. Traja nekaj časa, pika na Knjižnici pa ti pove, kdaj je končano.",
+            "headline": "Preverjanje dejstev traja"
+          },
+          "history": {
+            "body": "Zgodovina prikazuje objave, ki si jih odprl na njihovih straneh, in kako pogosto se vračaš k njim. Ostane na tem telefonu.",
+            "headline": "Kje bereš"
+          },
+          "saved": {
+            "body": "Tapni zaznamek pri katerem koli članku, da ga obdržiš. Shranjeni članki ostanejo na tem telefonu, dokler jih ne odstraniš.",
+            "headline": "Shranjeno ostane tukaj"
+          },
+          "stats": {
+            "body": "Statistika šteje samo to, kar Mera že hrani na tem telefonu. Zanjo se ne spremlja nič.",
+            "headline": "Tvojih zadnjih 30 dni"
+          }
+        },
+        "subtitle": "Kaj shranjuješ, preverjaš in odpiraš.",
+        "title": "Tvoja knjižnica"
+      },
+      "welcome": {
+        "title": "Dobrodošel v Mera",
+        "subtitle": "Kaj je ta aplikacija, v eni minuti.",
+        "slides": {
+          "what": {
+            "headline": "Aplikacija za novice, ki se začne pri tebi",
+            "body": "Večina aplikacij za novice se začne z novicami in upa, da se kaj od tega ujema. Mera se začne pri tebi in nato poišče zgodbe, ki se dotikajo tvojega življenja."
+          },
+          "not-a-timeline": {
+            "headline": "Ni časovnica",
+            "body": "Tu nič ni urejeno po tem, kaj je priljubljeno ali kaj je prišlo nazadnje. Poskusi uganiti, kaj določa vrstni red.",
+            "choose": {
+              "popular": {
+                "label": "Kar večina ljudi bere",
+                "feedback": "Ne tukaj. Priljubljenost so tuje novice."
+              },
+              "yours": {
+                "label": "Koliko se dotika tvojega življenja",
+                "feedback": "To je to. Vse ostalo je samo za izenačitev."
+              },
+              "newest": {
+                "label": "Kar je prišlo nazadnje",
+                "feedback": "Blizu. Nove zgodbe res pristanejo visoko, a to, da so nove, ni tisto, kar jim da prvo mesto."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Trije koraki, in to je celotna aplikacija",
+            "body": "Res je tako kratka.",
+            "steps": {
+              "0": "Poveš nekaj resničnih stvari o svojem življenju.",
+              "1": "Mera jih pretvori v stvari, ki jih je vredno poiskati.",
+              "2": "Prebere dnevne novice in obdrži tiste, ki vplivajo nate."
+            }
+          },
+          "matching": {
+            "headline": "Tvoje življenje, ne tvoji kliki",
+            "body": "Medicinska sestra v majhnem mestu in medicinska sestra v prestolnici tukaj dobita različne novice. Ne zato, ker je ena od njiju tapnila več, ampak zato, ker do njiju dejansko pridejo različne stvari."
+          },
+          "stays-here": {
+            "headline": "Ostane na tem telefonu",
+            "body": "Tapni vsakega, da vidiš, kaj to pomeni.",
+            "reveal": {
+              "about-you": {
+                "label": "Kaj ve o tebi",
+                "text": "Tvoja dejstva, zgodbe, ki jim slediš, in to, kar si prebral, so zapisani na ta telefon in tam ostanejo. Strežniki Mera ne hranijo nobene kopije."
+              },
+              "what-leaves": {
+                "label": "Kaj dejansko odide",
+                "text": "Kratke tematske fraze, na primer \"zdravstveno osebje v bolnišnici\". Strežniki Mera jih shranijo brez imena ali računa, zato nič ne beleži, da je fraza prišla od tebe."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Pripravljen, ko si ti",
+            "body": "Mera te bo vprašala nekaj stvari. Napačnih odgovorov ni, vse pa lahko kasneje spremeniš."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Odpiranje podpore",
+    "supportId": "ID podpore: {{id}}",
+    "copySupportId": "Kopiraj ID podpore",
+    "copied": "Kopirano",
+    "saveHint": "Shrani ta ID. Podpora lahko z njim najde tvoj račun.",
+    "mailFailedTitle": "Poštne aplikacije ni bilo mogoče odpreti",
+    "mailFailedBody": "Kopiraj naš naslov za podporo in nam pošlji e-pošto iz katere koli poštne aplikacije.",
+    "copyAddress": "Kopiraj naslov"
+  },
+  "videoPlayer": {
+    "closeA11y": "Zapri video",
+    "openInBrowser": "Odpri v brskalniku",
+    "playbackError": "Videa ni bilo mogoče predvajati."
+  },
+  "subscriptions": {
+    "searchTooShort": "Vpišite vsaj 2 znaka",
+    "searchInFlight": "Iščem",
+    "searchNoResults": "Tega objavitelja še nimamo.",
+    "searchError": "Iskanje trenutno ni na voljo.",
+    "confirmTitle": "Ste se naročili na {{publisher}}?",
+    "confirmBody": "Objavi {{publisher}} bomo v vašem viru dali več teže in prikazali njihovo poročanje o zgodbah, ki jih pokrivajo.",
+    "confirmYes": "Da, naročen/a sem",
+    "confirmNo": "Še ne",
+    "added": "Med naročnine smo dodali: {{publisher}}",
+    "removed": "Odstranjeno: {{publisher}} iz vaših naročnin",
+    "coversThisStory": "Vaša naročnina pokriva to zgodbo.",
+    "subscribeAt": "Naročite se pri: {{publisher}}",
+    "opensPublisherSite": "Odpre lastno spletno mesto objavitelja {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Moja statistika branja v Mera",
+    "sharingUnavailable": "Deljenje na tej napravi ni na voljo.",
+    "shareFailed": "To ni uspelo. Poskusite znova.",
+    "card": {
+      "countriesRest": "ostalo",
+      "flagsMore": "+{{n}} več",
+      "hoursShort": "{{n}} h",
+      "heatLegendLess": "manj",
+      "heatLegendMore": "več",
+      "rhythmWeekdays": "P,T,S,Č,P,S,N",
+      "privacyMine": "Štelo se je v mojem telefonu. Nič ni odšlo ven.",
+      "windowLine": "{{label}} · zadnjih 30 dni",
+      "daysCount_one": "{{count}} dan",
+      "daysCount_two": "{{count}} dneva",
+      "daysCount_few": "{{count}} dnevi",
+      "daysCount_other": "{{count}} dni"
+    },
+    "preview": {
+      "position": "{{index}} od {{total}}",
+      "title": "Predogled"
+    }
+  },
+  "chatTopics": {
+    "none": "Shranjeno. Zdaj ni tem za dodajanje.",
+    "removed": "Odstranjeno",
+    "accordionTitle": "Teme za:",
+    "finding": "Iščem teme",
+    "findMore": "Poišči več tem",
+    "findingMore": "Iščem več",
+    "goneTombstone": "Ta dejstva ni več, zato so izginile tudi njegove teme.",
+    "expandA11y": "Pokaži teme",
+    "collapseA11y": "Skrij teme",
+    "accordionTitlePending": "Iščem teme za:",
+    "pendingA11y": "Teme se iščejo",
+    "readyA11y": "Teme so pripravljene",
+    "failedA11y": "Teme ni bilo mogoče najti",
+    "emptyDeletable": "Tem še ni. Mera bo danes poskušala znova in odstranila to dejstvo, če ne najde nobene.",
+    "failed": "Teme ni bilo mogoče najti.",
+    "added_one": "Dodana 1 tema",
+    "added_two": "Dodani 2 temi",
+    "added_few": "Dodane {{count}} teme",
+    "added_other": "Dodanih {{count}} tem",
+    "nothingNew": "Zdaj ni nič novega za dodati",
+    "moreFailed": "Teme ni bilo mogoče najti. Poskusite znova.",
+    "findTopics": "Poišči teme",
+    "seeWhatToSave": "Poglejte, kaj shraniti namesto tega",
+    "seeWhatToSaveA11y": "Poglejte, kaj shraniti namesto \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Razmišljam o tem, kar ste povedali",
+    "loadSkill": "Preverjam, kako obravnavati {{topic}}",
+    "loadSkillGeneric": "Preverjam, kako obravnavati to",
+    "findSimilarFacts": "Iščem, kar ste mi že povedali",
+    "lookupPlace": "Preverjam območje: {{query}}",
+    "writeUp": "Pripravljam za vaš pregled",
+    "removing": "Odstranjujem, kar ste želeli odstraniti",
+    "asking": "Postavljam vam vprašanje",
+    "working": "Delam na tem",
+    "legCapSentence": "To je zahtevalo več korakov, kot jih Mera lahko naenkrat opravi. Vprašajte znova, da nadaljujem.",
+    "interrupted": "To je bilo prekinjeno. Vprašajte znova, da nadaljujem.",
+    "summaryFailed": "Nekaj ni delovalo",
+    "statePending": "v teku",
+    "stateDone": "opravljeno",
+    "stateError": "neuspelo",
+    "consequence": {
+      "generic": "Ta korak ni bil dokončan",
+      "interrupted": "To ni bilo dokončano",
+      "lookupPlace": "Tega območja ni bilo mogoče preveriti, zato je Mera uporabila, kar je že vedela",
+      "findSimilarFacts": "Ni bilo mogoče preveriti, kaj ste mi že povedali, zato se lahko kaj ponovi",
+      "loadSkill": "Navodil ni bilo mogoče naložiti, zato je Mera uporabila svoj splošni pristop",
+      "writeUp": "Tega ni bilo mogoče zapisati, zato ni bilo nič dodano",
+      "removing": "Tega ni bilo mogoče odstraniti, zato je še vedno tu"
+    },
+    "noRouteSentence": "Mera ni mogla ugotoviti, za kaj gre. Poskusite povedati drugače.",
+    "noProposalSentence": "Mera iz tega ni našla ničesar za dodati.",
+    "unknownToolSentence": "Nekaj je šlo narobe na Mera strani. Vprašajte znova, da nadaljujem.",
+    "malformedChoiceSentence": "Mera vam ni mogla pokazati možnosti. Vprašajte znova, da nadaljujem.",
+    "doneInSteps_one": "Opravljeno v {{count}} koraku",
+    "doneInSteps_two": "Opravljeno v {{count}} korakih",
+    "doneInSteps_few": "Opravljeno v {{count}} korakih",
+    "doneInSteps_other": "Opravljeno v {{count}} korakih",
+    "doneInStepsShow_one": "Opravljeno v {{count}} koraku, pokaži korake",
+    "doneInStepsShow_two": "Opravljeno v {{count}} korakih, pokaži korake",
+    "doneInStepsShow_few": "Opravljeno v {{count}} korakih, pokaži korake",
+    "doneInStepsShow_other": "Opravljeno v {{count}} korakih, pokaži korake",
+    "proposeChanges": "Pripravljam spremembo",
+    "applyProposal": "Uvajam spremembo, na katero ste pristali",
+    "cancelProposal": "Pustim, kot je bilo",
+    "proposeTrack": "Pripravljam zgodbo za spremljanje",
+    "proposeFactCheck": "Pripravljam preverjanje dejstev",
+    "searchNews": "Pregledujem novice",
+    "cardRefused": "Tega ni bilo mogoče najti, zato se ni nič spremenilo"
+  },
+  "skillPhrase": {
+    "residence": "kje živite",
+    "work": "vaše delo",
+    "interests": "kaj vam je všeč",
+    "origin": "od kod ste",
+    "family": "vaša družina",
+    "feedTuning": "vaš vir",
+    "followStory": "zgodbo za spremljanje"
+  },
+  "askChoice": {
+    "answeredA11y": "že odgovorjeno",
+    "saveAll": "Shrani vse",
+    "somethingElse": "Nekaj drugega"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Zbiram, kar Mera že ve o vas.",
+      "Sestavljam vaše vprašanje."
+    ],
+    "queued": [
+      "Vaša zahteva je na vrsti na vašem telefonu."
+    ],
+    "securing": [
+      "Vaše sporočilo šifriramo, da ga lahko prebere samo model v njegovem zaupanja vrednem okolju.",
+      "Vaše besede se na telefonu šifrirajo, preden odidejo ven."
+    ],
+    "attesting": [
+      "Vzpostavljamo varno povezavo med vami in modelom v zaupanja vrednem okolju.",
+      "Ključ dobivamo iz zaupanja vrednega okolja modela, zato ga lahko to sporočilo prebere samo model."
+    ],
+    "thinking": [
+      "Model bere vaše sporočilo.",
+      "Išče najboljši odgovor."
+    ],
+    "retrying": [
+      "To traja dlje kot običajno. Poskušamo drugo varno pot.",
+      "Še vedno delam na tem. Hvala za potrpljenje."
+    ],
+    "deviceLoading": [
+      "Model nalagam v vaš telefon.",
+      "Prvi odgovor traja malo dlje, medtem ko se model nalaga."
+    ],
+    "devicePreparing": [
+      "Pripravljam telefon za odgovor."
+    ],
+    "deviceThinking": [
+      "Razmišljam o tem na vašem telefonu."
+    ],
+    "webSearch": [
+      "Iščem po spletu prek strežnika Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Izvozi shranjene članke",
+    "title": "Izvozi shranjeno",
+    "step1Heading": "Izberite članke",
+    "step2Heading": "Kaj vključiti",
+    "step3Heading": "Izberite obliko",
+    "selectAll": "Izberi vse",
+    "selectedCount": "Izbranih: {{count}}",
+    "includeReason": "Vključi razlog od Mera",
+    "includeReasonHint": "Enovrstični razlog, ki pojasni, zakaj je vsak članek prišel v vaš vir. Samostojno shranjeni članki ga nimajo.",
+    "formatMarkdown": "Seznam v Markdownu",
+    "formatMarkdownHint": "Berljiv seznam, primeren za zapiske in dokumente.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Strukturirani podatki, primerni za skripte in preglednice.",
+    "shareDialogTitle": "Izvozi shranjene članke",
+    "failedTitle": "Izvoz ni uspel",
+    "failedMessage": "Nič ni bilo izvoženo. Poskusite znova.",
+    "docTitle": "Shranjeni članki",
+    "docExported": "Izvoženo {{date}}",
+    "docReasonLabel": "Zakaj ga je Mera izbrala",
+    "includeImage": "Vključi povezavo do slike",
+    "includeImageHint": "Povezava do slike vsakega članka, kjer jo ima."
+  },
+  "tabExplainer": {
+    "close": "Razumem",
+    "feed": {
+      "privacy": "Vrstni red se določa na tem telefonu. Zapis o tem, katere zgodbe odprete, ostane na tem telefonu."
+    },
+    "stories": {
+      "privacy": "Zgodbe, ki jim sledite, se hranijo na tem telefonu."
+    },
+    "sourcesLink": "Oglejte si vse vire, ki jih bere Mera"
+  },
+  "articleMenu": {
+    "openA11y": "Več dejanj",
+    "following": "Sledite tej zgodbi",
+    "checkFacts": "Preverjanje dejstev",
+    "fewerFrom": "Manj od {{source}}",
+    "undo": "Razveljavi",
+    "reportBug": "Prijavi napako",
+    "actionFailed": "Ni uspelo. Poskusite znova.",
+    "aboutSource": "O tem viru",
+    "liveChat": "Klepet v živo",
+    "liveChatSub": "Oseba iz ekipe Mera",
+    "sourceSub": "O {{source}} ali ga skrijte iz vira",
+    "support": "Podpora",
+    "supportSub": "Prijava napake, klepet v živo, pogosta vprašanja, vadnica",
+    "tutorial": "Vadnica",
+    "notPreferred": "Ni prednostno",
+    "notPreferredDone": "{{publisher}} je skrit iz vašega vira"
+  },
+  "storyExport": {
+    "shareA11y": "Izvozi to zgodbo",
+    "shareDialogTitle": "Izvozi zgodbo",
+    "includeReasonHint": "Enovrstični razlog, ki pojasni, zakaj je vsak članek prišel v vaš vir. Nekateri članki ga morda nimajo."
+  },
+  "systemCheck": {
+    "title": "Preverjanje telefona",
+    "subtitle": "Nekaj sekund, da Mera tukaj dobro deluje.",
+    "aiTitle": "Umetna inteligenca v napravi",
+    "settingsTitle": "Sistemsko preverjanje",
+    "settingsDescription": "Oglejte si, kako Mera deluje na tem telefonu, in preverite jezikovni paket.",
+    "aiCloud": "Še ni na tem telefonu. Mera uporablja zasebni oblak.",
+    "liteOff": "Lahki način izklopljen",
+    "liteOn": "Lahki način vklopljen",
+    "phoneSupportedLine": "Ta telefon je podprt",
+    "translationFor": "Prevod je na voljo za {{language}}",
+    "aiSupported": "Podprto na tem telefonu"
+  },
+  "feedbackRequest": {
+    "title": "Vprašanje od Mera",
+    "placeholder": "Vpišite odgovor",
+    "answerLabel": "Vaš odgovor",
+    "submit": "Strinjam se in pošljem",
+    "disclaimer": "Vaš odgovor se s številko vašega uporabniškega računa in podatki o naročnini pošlje Mera.",
+    "counter": "{{current}} od {{max}} znakov",
+    "thanks": "Hvala za odgovor",
+    "alreadyAnswered": "Na to vprašanje ste že odgovorili",
+    "closed": "To vprašanje je zaprto",
+    "error": "Odgovor ni bil poslan. Poskusite znova.",
+    "offline": "Brez povezave ste. Povežite se z internetom in poskusite znova.",
+    "loadError": "Vprašanja ni bilo mogoče naložiti. Poskusite znova.",
+    "retry": "Poskusi znova",
+    "close": "Zapri",
+    "drawerAnswered": "Odgovorjeno",
+    "drawerClosed": "Zaprto"
+  },
+  "publicationPage": {
+    "latest": "Najnovejše",
+    "noLatest": "Od tega vira ni nedavnih člankov.",
+    "noTopHeadlines": "Trenutno ni glavnih naslovov od tega vira. Poskusite Najnovejše.",
+    "notFound": "O tem viru še nimamo več podrobnosti.",
+    "offlineHint": "Povežite se, da vidite vse podrobnosti",
+    "loadError": "Podrobnosti ni bilo mogoče naložiti",
+    "newsLoadError": "Člankov ni bilo mogoče naložiti",
+    "websiteA11y": "Odpri {{host}}",
+    "aboutSourceA11y": "O {{source}}",
+    "history": "Zgodovina",
+    "historyEmpty": "V zadnjih 30 dneh tukaj ni obiskov.",
+    "openedCount_one": "V zadnjih 30 dneh ste odprli {{publisher}} enkrat.",
+    "openedCount_two": "V zadnjih 30 dneh ste odprli {{publisher}} dvakrat.",
+    "openedCount_few": "V zadnjih 30 dneh ste odprli {{publisher}} {{count}}-krat.",
+    "openedCount_other": "V zadnjih 30 dneh ste odprli {{publisher}} {{count}}-krat.",
+    "openedOn": "Odprto {{date}}",
+    "openedToday": "Odprto danes",
+    "openedYesterday": "Odprto včeraj",
+    "supportLine": "Dobro poročanje traja, ko ga bralci podpirajo.",
+    "visitsLabel": "Vaši obiski v zadnjih 30 dneh",
+    "subscribed": "Naročeno",
+    "preferred": "Prednostno",
+    "notPreferred": "Ni prednostno",
+    "preferA11y": "Daj prednost {{publisher}}",
+    "notPreferA11y": "Označi {{publisher}} kot manj zaželenega",
+    "notPreferHint": "Skrije njegove članke v viru",
+    "includedWith": "Vključeno v {{country}}",
+    "includedWithA11y": "Prednostno, vključeno v {{country}}",
+    "includedWithHelp": "Vključeno v {{country}}. Če želite to spremeniti, odstranite {{country}} v razdelku Viri.",
+    "readingScore": "Ocena branja na telefonu {{score}}/100",
+    "readingScoreA11y": "Ocena branja na telefonu {{score}} od 100",
+    "readingScoreHint": "Odpre poročilo na mera.news v angleščini."
+  },
+  "nav": {
+    "page": {
+      "stories": "Zgodbe",
+      "saved": "Shranjeno",
+      "stats": "Dejavnost"
+    },
+    "rearrangeA11y": "Preuredi strani {{tab}}",
+    "pillA11y": "{{label}}, {{index}} od {{count}}",
+    "pillNewA11y": "{{label}}, nove posodobitve, {{index}} od {{count}}",
+    "arrange": {
+      "hint": "Povlecite za preurejanje. Prva stran je tista, kjer se odpre {{tab}}.",
+      "moveEarlier": "Premakni više",
+      "moveLater": "Premakni niže",
+      "saved": "Vrstni red shranjen",
+      "removeA11y": "Odstrani {{name}}",
+      "addPlaceholder": "Dodajte državo",
+      "add": "Dodaj",
+      "addA11y": "Dodaj {{name}}",
+      "noMatch": "Za {{query}} ni najdene države"
+    },
+    "explainerA11y": "O strani {{page}}",
+    "learnMore": "Več o tem",
+    "tabNewA11y": "{{label}}, nove posodobitve"
+  },
+  "feedShortcuts": {
+    "header": "Medtem ko Mera bere",
+    "world1": "Oglejte si, kaj se dogaja v svetu zdaj",
+    "world2": "Največje zgodbe zdaj, enake za vse",
+    "country1": "Naslovi danes v {{country}}",
+    "country2": "Največje zgodbe v {{country}} zdaj",
+    "saved1": "Preberite članek, ki ste ga shranili za kasneje",
+    "saved2": "Preberite, kar ste shranili za kasneje",
+    "stories1": "Oglejte si, kaj je novega v zgodbah, ki jim sledite",
+    "stories2": "Nadoknadite zgodbe, ki jim sledite",
+    "storiesInvite": "Sledite zgodbi in ostanite na tekočem",
+    "tutorials": "Vodniki",
+    "tutorials1": "Oglejte si, kako deluje Mera, v nekaj kratkih diapozitivih"
+  },
+  "interests": {
+    "emptyTitle": "Mera o vas še ne ve ničesar",
+    "learnAbout": "Preberite, kaj je v vašem profilu",
+    "backToInterests": "Nazaj na vaš vir",
+    "findingStories": "Mera išče zgodbe za to dejstvo. Prve se prikažejo tukaj čez nekaj sekund."
+  },
+  "world": {
+    "gathering": "Zbiramo današnje novice iz {{country}}. Prve zgodbe se prikažejo čez nekaj sekund.",
+    "emptyWindow": "V zadnjih {{hours}} urah ni največjih zgodb iz {{country}}.",
+    "emptyWindowWorld": "V zadnjih {{hours}} urah ni največjih zgodb.",
+    "showWider": "Pokaži 48 ur",
+    "offline": "Brez povezave ste. Strani o svetu in iskanje potrebujejo povezavo.",
+    "arrange": {
+      "placesNote": "{{country}} prihaja iz vaših krajev. Če ga odstranite, se njegova stran skrije. Vaši kraji ostanejo. Poiščite ga tukaj, če ga želite vrniti."
+    },
+    "search": {
+      "placeholder": "Iščite vse novice",
+      "empty": "Iščite novice, ki jih je Mera našla v zadnjih 48 urah.",
+      "count_one": "{{count}} zgodba",
+      "count_two": "{{count}} zgodbi",
+      "count_few": "{{count}} zgodbe",
+      "count_other": "{{count}} zgodb",
+      "errorRetry": "Trenutno ni mogoče iskati.",
+      "noMatch": "Novic za to v zadnjih 48 urah ni.",
+      "noMatchTry": "Preverite črkovanje ali poskusite z manj besedami.",
+      "privacy": "Mera vaših iskanj ne povezuje z vašim računom."
+    },
+    "explainer": {
+      "window": "Preklopnik časa določa, kako daleč nazaj stran gleda: 6, 12, 24 ali 48 ur. Vsak seznam šteje le članke, objavljene v tem oknu.",
+      "justMath": "Gre zgolj za računanje. Nobena umetna inteligenca ne razvršča te strani. Vsi vidijo iste zgodbe. Prikazana publikacija za vsako in vrstni red sta odvisna od vašega jezika in ocene branja. Vsa druga poročila so pod Sorodno poročanje."
+    },
+    "homeRow": "Želite novice od tam, kjer živite?"
+  },
+  "library": {
+    "saved": {
+      "export": "Izvozi",
+      "emptyBody": "Tapnite zaznamek na katerem koli članku, da ga shranite tukaj. Shranjeni članki ostanejo v tem telefonu, dokler jih ne odstranite.",
+      "learn": "Več o Shranjenem",
+      "readLater": "Za kasneje",
+      "archive": "Arhiv",
+      "groupTitle": "Razvrsti po",
+      "groupA11y": "Razvrsti po: {{group}}",
+      "groupNewest": "Datum shranitve",
+      "groupPriority": "Prednost",
+      "groupNoPriority": "Brez prednosti",
+      "groupOther": "Drugo",
+      "emptyArchiveTitle": "Še nič v arhivu",
+      "emptyArchiveBody": "Tapnite zaznamek na shranjenem članku in izberite Arhiv ali uporabite meni •••. Arhivirani članki ostanejo v tem telefonu, dokler jih ne odstranite.",
+      "openArchive": "Odpri arhiv"
+    },
+    "checks": {
+      "emptyTitle": "Še ni preverjanj dejstev",
+      "checking": "To preverjajo preverjevalci dejstev",
+      "count_one": "{{count}} preverjanje dejstev",
+      "count_two": "{{count}} preverjanji dejstev",
+      "count_few": "{{count}} preverjanja dejstev",
+      "count_other": "{{count}} preverjanj dejstev",
+      "emptyBodyMenu": "Pri katerem koli članku odprite meni ••• in tapnite Preveri dejstva. Ali pa prosite Mera, naj preveri trditev. Rezultati se prikažejo tukaj.",
+      "learn": "Več o preverjanju dejstev",
+      "new": "Novo",
+      "checkedAge": "Preverjeno {{age}}",
+      "askedAge": "Vprašano {{age}}",
+      "moreOrganisations": "+{{count}} več"
+    },
+    "visited": {
+      "emptyTitle": "Še ni publikacij"
+    },
+    "stats": {
+      "share": "Deli",
+      "counted": "Šteto v tem telefonu. Nič ni odšlo od tu.",
+      "days": "Dnevi branja",
+      "daysLine": "od zadnjih {{days}} dni",
+      "followedLine_one": "spremljana zgodba",
+      "followedLine_two": "spremljani zgodbi",
+      "followedLine_few": "spremljane zgodbe",
+      "followedLine_other": "spremljanih zgodb",
+      "fresh": "Kako sveže",
+      "freshLine_one": "Polovica tistega, kar ste odprli, je bila stara manj kot {{count}} ura",
+      "freshLine_two": "Polovica tistega, kar ste odprli, je bila stara manj kot {{count}} uri",
+      "freshLine_few": "Polovica tistega, kar ste odprli, je bila stara manj kot {{count}} ure",
+      "freshLine_other": "Polovica tistega, kar ste odprli, je bila stara manj kot {{count}} ur",
+      "languages": "Jeziki",
+      "now": "Prav zdaj",
+      "opened": "Odprto pri viru",
+      "publications": "Publikacije",
+      "pubsInCountries_one": "publikacija v {{count}} državi",
+      "pubsInCountries_two": "publikaciji v {{count}} državah",
+      "pubsInCountries_few": "publikacije v {{count}} državah",
+      "pubsInCountries_other": "publikacij v {{count}} državah",
+      "savedLine_one": "članek shranjen",
+      "savedLine_two": "članka shranjena",
+      "savedLine_few": "članki shranjeni",
+      "savedLine_other": "člankov shranjenih",
+      "title": "Zadnjih 30 dni",
+      "top": "Najpogosteje odprto",
+      "topLine": "nato {{second}} in {{third}}",
+      "topLineOne": "nato {{second}}",
+      "emptyTitle": "Še ni česa šteti",
+      "emptyBody": "Odprite članke pri viru, shranite jih ali sledite zgodbam, in vaših zadnjih 30 dni se prikaže tukaj.",
+      "learn": "Preberi o statistiki",
+      "freshLineDays_one": "polovica tega, kar ste odprli, je bila mlajša od {{count}} dan",
+      "freshLineDays_two": "polovica tega, kar ste odprli, je bila mlajša od {{count}} dneva",
+      "freshLineDays_few": "polovica tega, kar ste odprli, je bila mlajša od {{count}} dnevi",
+      "freshLineDays_other": "polovica tega, kar ste odprli, je bila mlajša od {{count}} dni",
+      "languagesLine_one": "jezik, v katerem berete",
+      "languagesLine_two": "jezika, v katerih berete",
+      "languagesLine_few": "jeziki, v katerih berete",
+      "languagesLine_other": "jezikov, v katerih berete",
+      "openedLine_one": "članek odprt na lastni strani",
+      "openedLine_two": "članka odprta na lastnih straneh",
+      "openedLine_few": "članki odprti na lastnih straneh",
+      "openedLine_other": "člankov odprtih na lastnih straneh",
+      "pubInCountries_one": "medij v {{count}} državi",
+      "pubInCountries_two": "medija v {{count}} državah",
+      "pubInCountries_few": "mediji v {{count}} državah",
+      "pubInCountries_other": "medijev v {{count}} državah"
+    },
+    "history": {
+      "colLastRead": "Nazadnje prebrano",
+      "colPublication": "Medij",
+      "colVisits": "Obiski",
+      "emptyBody": "Ko odprete članek na njegovi strani, se medij prikaže tukaj skupaj s tem, kako pogosto se vračate.",
+      "footnote": "Tapnite enega, da vidite, kaj ste tam brali, in da se naročite ali ga podprete.",
+      "intro": "Pri viru, v zadnjih 30 dneh, najprej najbolj obiskani. Shranjeno v tem telefonu.",
+      "learn": "Preberi o zgodovini",
+      "title": "Mediji, ki ste jih odprli"
+    },
+    "activity": {
+      "supportTitle": "Poročanje, ki vam je pomembno",
+      "supportBody": "To so založniki, na katere se najbolj zanašate. Novice so lahko brezplačne za branje, a poročanje nikoli ni brezplačno. Če želite, da še naprej poročajo za vas, razmislite o naročnini pri tistih, ki jo ponujajo. Hvala.",
+      "countriesTitle": "Kje berete",
+      "countriesHint": "Tapnite državo, da vidite njene medije.",
+      "colCountry": "Država",
+      "colArticles": "Članki",
+      "logTitle": "Kaj ste odprli",
+      "showAllDays": "Pokaži vse dni",
+      "freshIntro": "Kako star je bil vsak članek, ko ste ga odprli.",
+      "freshNoteAll": "To pove, kako sveža je bila zgodba, ne koliko časa ste jo brali.",
+      "band": {
+        "hour": "Mlajši od ene ure",
+        "sixHours": "1 do 6 ur",
+        "day": "6 do 24 ur",
+        "threeDays": "1 do 3 dni",
+        "older": "Starejši"
+      },
+      "allPublications_one": "Ta {{count}} medij, ki ste ga odprli",
+      "allPublications_two": "Ta {{count}} medija, ki ste ju odprli",
+      "allPublications_few": "Ti {{count}} mediji, ki ste jih odprli",
+      "allPublications_other": "Vseh {{count}} medijev, ki ste jih odprli",
+      "visits_one": "{{count}} obisk",
+      "visits_two": "{{count}} obiska",
+      "visits_few": "{{count}} obiski",
+      "visits_other": "{{count}} obiskov",
+      "articles_one": "{{count}} članek",
+      "articles_two": "{{count}} članka",
+      "articles_few": "{{count}} članki",
+      "articles_other": "{{count}} člankov",
+      "languagesIntro_one": "Ta {{count}} jezik vsebin, ki ste jih odprli v zadnjih 30 dneh. Tapnite ga, da vidite te članke.",
+      "languagesIntro_two": "Ta {{count}} jezika vsebin, ki ste jih odprli v zadnjih 30 dneh. Tapnite enega, da vidite te članke.",
+      "languagesIntro_few": "Ti {{count}} jeziki vsebin, ki ste jih odprli v zadnjih 30 dneh. Tapnite enega, da vidite te članke.",
+      "languagesIntro_other": "Vseh {{count}} jezikov vsebin, ki ste jih odprli v zadnjih 30 dneh. Tapnite enega, da vidite te članke.",
+      "logIntro_one": "{{count}} članek pri viru v zadnjih 30 dneh. Tapnite dan, če želite videti samo ta dan.",
+      "logIntro_two": "{{count}} članka pri viru v zadnjih 30 dneh. Tapnite dan, če želite videti samo ta dan.",
+      "logIntro_few": "{{count}} članki pri viru v zadnjih 30 dneh. Tapnite dan, če želite videti samo ta dan.",
+      "logIntro_other": "{{count}} člankov pri viru v zadnjih 30 dneh. Tapnite dan, če želite videti samo ta dan.",
+      "freshNote_one": "Šteje {{sampled}} od vašega {{count}} članka: preostali {{missing}} nimajo časa objave. To pove, kako sveža je bila zgodba, ne koliko časa ste jo brali.",
+      "freshNote_two": "Šteje {{sampled}} od vaših {{count}} člankov: ostala {{missing}} nimata časa objave. To pove, kako sveža je bila zgodba, ne koliko časa ste jo brali.",
+      "freshNote_few": "Šteje {{sampled}} od vaših {{count}} člankov: ostali {{missing}} nimajo časa objave. To pove, kako sveža je bila zgodba, ne koliko časa ste jo brali.",
+      "freshNote_other": "Šteje {{sampled}} od vaših {{count}} člankov: ostalih {{missing}} nima časa objave. To pove, kako sveža je bila zgodba, ne koliko časa ste jo brali."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Dejstva",
+      "places": "Kraji",
+      "sources": "Viri",
+      "viewAll": "Poglej vseh {{count}}",
+      "factsEmpty": "Še nič. Povejte Mera o svojem življenju in se bo prikazalo tukaj.",
+      "placesEmpty": "Še nobenih krajev",
+      "addCity": "Dodaj mesto",
+      "sourcesEmpty": "Nič prilagojenega. Mera obravnava vse vire enako.",
+      "adjusted_one": "{{count}} prilagojen",
+      "adjusted_two": "{{count}} prilagojena",
+      "adjusted_few": "{{count}} prilagojeni",
+      "adjusted_other": "{{count}} prilagojenih",
+      "changes": "Spremembe vašega profila",
+      "subtitle": "Kaj Mera ve o vas. Shranjeno je v tem telefonu.",
+      "topicCount_one": "{{count}} tema",
+      "topicCount_two": "{{count}} temi",
+      "topicCount_few": "{{count}} teme",
+      "topicCount_other": "{{count}} tem"
+    },
+    "sources": {
+      "title": "Viri",
+      "find": "Poiščite medij ali državo",
+      "footnote": "Tapnite enega, da ga spremenite. »Ni prednostno« v meniju ••• pri članku pride prav tako sem.",
+      "empty": "Še niste izbrali nobenih virov. Poiščite medij, da ga določite kot prednostnega ali ga skrijete iz vira. »Ni prednostno« v meniju ••• pri članku pride prav tako sem.",
+      "countryCleared": "{{country}} ni več prednostna",
+      "saveError": "Tega ni bilo mogoče shraniti. Poskusite znova.",
+      "addedFromLink": "Dodano med prednostne vire",
+      "addFromLinkFailed": "Tega medija ni bilo mogoče dodati. Poiščite ga raje v Viri."
+    },
+    "settings": {
+      "yourPlan": "Vaš načrt",
+      "usageOffline": "Poraba se prikaže, ko ste na spletu",
+      "appLock": "Zaklep aplikacije",
+      "backupOff": "Varnostna kopija izklopljena",
+      "backupOn": "Varnostna kopija vklopljena",
+      "developer": "Razvijalec",
+      "developerHint": "V vrstici različice prikaže Observability in gradnjo.",
+      "developerMode": "Razvijalski način",
+      "developerOn": "Razvijalski način vklopljen",
+      "groupGeneral": "Splošno",
+      "groupPrivacy": "Zasebnost in varnost",
+      "observabilityHint": "Kaj hrani baza podatkov v napravi, za odpravljanje napak",
+      "off": "Izklopljeno",
+      "on": "Vklopljeno",
+      "onThisPhone": "V tem telefonu",
+      "privateCloud": "Zasebni oblak",
+      "signedInPhone": "Prijavljeni s tem telefonom",
+      "version": "Različica {{version}} · Mera Labs B.V.",
+      "yourData": "Vaši podatki",
+      "readingToday": "Branje Mera danes",
+      "readingUsed": "{{percent}} porabljeno",
+      "readingDone": "Za danes končano",
+      "resetsTodayAt": "Ponastavi se danes ob {{time}}",
+      "resetsTomorrowAt": "Ponastavi se jutri ob {{time}}",
+      "lastUpdated": "Nazadnje posodobljeno {{time}}",
+      "newPlanApplies": "Vaš novi načrt velja takoj.",
+      "restorePurchases": "Obnovi nakupe",
+      "processingMode": "Način obdelave",
+      "unlimited": "Neomejeno",
+      "onThisPhoneCloudChat": "V tem telefonu + klepet v oblaku"
+    },
+    "notifications": {
+      "push": "Potisna obvestila",
+      "when": "Kdaj lahko Mera pošilja obvestila",
+      "offLine": "Mera vam ne bo pošiljala ničesar. Vklopite to, če želite izbrati, kdaj lahko pošilja.",
+      "zeroTimes": "Izberite čas, sicer Mera ne bo pošiljala nobenih obvestil."
+    },
+    "fact": {
+      "places": {
+        "about": "Kraji",
+        "notSet": "Še ni nastavljeno",
+        "addCountry": "Dodaj državo",
+        "anywhere": "Kjerkoli",
+        "remove": "Odstrani {{place}}",
+        "search": "Išči države",
+        "noCountry": "Države ni bilo mogoče najti",
+        "blocs": {
+          "EU": "Evropska unija",
+          "EEA": "Evropski gospodarski prostor",
+          "EFTA": "Evropska zveza za prosto trgovino",
+          "UK": "Združeno kraljestvo",
+          "Europe": "Evropa",
+          "Asia": "Azija",
+          "Africa": "Afrika",
+          "North America": "Severna Amerika",
+          "South America": "Južna Amerika",
+          "Oceania": "Oceanija",
+          "Antarctica": "Antarktika"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Želim več novic o",
+      "addHome": "Dodaj, kje živim"
+    },
+    "askNews": "Imam vprašanje o novicah",
+    "interest": {
+      "change": "Spremeni to dejstvo",
+      "remove": "Odstrani to dejstvo"
+    },
+    "stories": {
+      "follow": "Spremljaj zgodbo",
+      "name": "Želim slediti zgodbi"
+    },
+    "world": {
+      "family": "Kraj, ki mi je pomemben, je",
+      "behind": "Kaj stoji za naslovom, ki sem ga videl?"
+    },
+    "checks": {
+      "claim": "Preveri trditev",
+      "quote": "Ali je ta citat pristen?"
+    },
+    "library": {
+      "likeToRead": "Rad berem o"
+    },
+    "facts": {
+      "change": "Spremeni moja dejstva",
+      "remove": "Odstrani dejstvo"
+    },
+    "sources": {
+      "whoBehind": "Kdo stoji za objavo?",
+      "whatFollow": "Rad berem o"
+    },
+    "settings": {
+      "whatCanYouDo": "Kaj znaš?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Premakni zgoraj levo",
+    "moveTopRight": "Premakni zgoraj desno",
+    "moveBottomLeft": "Premakni spodaj levo",
+    "moveBottomRight": "Premakni spodaj desno",
+    "answerReady": "Mera, odgovor je pripravljen",
+    "tooltipNew": "Povejte Mera o sebi",
+    "working": "Mera dela na vaši zahtevi",
+    "tooltipStories": "Tapnite me, če želite slediti zgodbi"
+  },
+  "meraIntro": {
+    "feed": "Ste na svojem viru. Povejte mi, kaj vas zadeva, navedite nekaj, za kar želite slediti, ali me vprašajte karkoli o novicah.",
+    "interest": "Ta stran prikazuje eno od vaših dejstev. Tukaj ga lahko spremenite ali odstranite.",
+    "world": "Vprašajte me o naslovu ali mi povejte državo, iz katere želite novice.",
+    "checks": "Povejte mi trditev, ki ste jo videli, in jo bom preveril na spletu.",
+    "checksNoWeb": "Spletno iskanje v klepetu je izklopljeno, zato trenutno ne morem preverjati trditev. Lahko ga vklopite v nastavitvah.",
+    "library": "Vprašajte me karkoli o novicah ali mi povejte, za kaj bi radi sledili.",
+    "facts": "Pregledujete svoja dejstva. Kaj bi radi spremenili?",
+    "sources": "Vprašajte me o objavi ali mi povejte, za kaj bi radi sledili.",
+    "settings": "Vprašajte me, kaj znam, ali kako Mera ravna s vašimi podatki.",
+    "onDevice": {
+      "feed": "Ste na svojem viru. Povejte mi, za kaj radi sledite, in prilagodil bom, kaj se prikazuje tukaj.",
+      "library": "Povejte mi, kaj radi berete, in to bom upošteval pri vašem viru.",
+      "world": "Povejte mi, kateri kraji so vam pomembni, in to bom upošteval pri vašem viru.",
+      "sources": "Povejte mi, komu sledite, in to bom upošteval pri vašem viru."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Spremeni moje dejstvo \"{{statement}}\" v ",
+    "removeInterest": "Odstrani moje dejstvo \"{{statement}}\"",
+    "followStory": "Obveščaj me o "
+  },
+  "appLock": {
+    "forgot": "Ste pozabili PIN? Ponovno se prijavite in nastavite nov PIN.",
+    "intro": "Ob vsakem odpiranju Mera na tem telefonu zahtevaj PIN."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Novice, izbrane za vas na podlagi dejstev, ki jih Mera pozna o vas. Vsaka kartica pove, katero dejstvo jo je prineslo in zakaj je tukaj.",
+      "p2": "Neprekinjeni vir prikazuje vse zgodbe v enem seznamu. Razdeljeni vir združi enake zgodbe po dejstvih. Zgodbe vsebujejo tiste, ki jim sledite."
+    },
+    "stories": {
+      "p1": "Zgodbe, za katere ste se odločili slediti. Vsaka zbira nove članke, ko se razvija, in prikaže, kaj je novega, odkar ste nazadnje pogledali.",
+      "p2": "Zgodbi sledite z gumbom Mera ali iz članka. Sledenje tukaj lahko kadar koli ustavite."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Pri prijavi na tem telefonu je nekaj šlo narobe. Obrnite se na podporo ali ponastavite ta telefon in se znova prijavite.",
+    "noEmailTitle": "Pri vašem računu je težava",
+    "contactSupport": "Obrnite se na podporo",
+    "resetPhone": "Ponastavi ta telefon in se znova prijavi",
+    "resetTitle": "Ponastavim ta telefon?",
+    "resetBody": "S tem se odjavite in izbrišete podatke Mere na tem telefonu, vključno z vsem, kar ste povedali Mera. Vaš račun ni izbrisan, preneseni modeli umetne inteligence ostanejo. Če uporabljate varnostno kopijo, vam vaša obnovitvena koda vrne podatke.",
+    "resetConfirm": "Ponastavi",
+    "signIn": "Prijava s tem telefonom",
+    "signInBody": "Pri prijavi na tem telefonu je nekaj šlo narobe. Vaši podatki tukaj so varni. Ponovno se prijavite ali se obrnite na podporo."
+  },
+  "relatedSort": {
+    "relevance": "Najboljše ujemanje",
+    "oldest": "Najprej najstarejše",
+    "newest": "Najprej najnovejše"
+  },
+  "kevChat": {
+    "askIntent": "Kaj bi radi naredili?",
+    "askFact": "Katero dejstvo mislite?",
+    "askTopic": "Katero temo mislite?",
+    "persona": {
+      "share": "Dodaj to kot novo dejstvo",
+      "remove": "Odstrani shranjeno dejstvo",
+      "correct": "Posodobi shranjeno dejstvo",
+      "chat": "Samo klepetam"
+    },
+    "card": {
+      "agree": "Uveljavi spremembo",
+      "decline": "Pusti, kot je"
+    },
+    "article": {
+      "answer": "Odgovori na vprašanje",
+      "follow": "Spremljaj to zgodbo",
+      "less": "Prikaži manj takega",
+      "more": "Prikaži več takega",
+      "mute": "Označi to objavo kot Ni prednostno"
+    },
+    "follow": {
+      "follow": "Spremljaj zgodbo",
+      "other": "Vprašaj kaj drugega"
+    },
+    "reply": {
+      "pickOnCard": "Na kartici se dotaknite tiste, ki jo želite.",
+      "saveFailed": "Nisem razumel. Ali bi lahko povedali drugače?",
+      "alreadyKnown": "To že imam v vašem profilu.",
+      "removeCard": "Dotaknite se Odstrani za potrditev ali Ohrani, če želite pustiti.",
+      "notFound": "Tega nisem našel v vašem profilu.",
+      "applied": "Gotovo.",
+      "cancelled": "V redu, pustil sem, kot je.",
+      "ack": "Ni problema.",
+      "chat": "Oprostite, na tem telefonu tega ne morem odgovoriti. Poskusite vprašati drugače.",
+      "followFailed": "Kateri članek želite spremljati?",
+      "changeCard": "Dotaknite se kartice za potrditev spremembe."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Izvozi preverjanja dejstev",
+    "step1Heading": "Izberite preverjanja dejstev",
+    "includeIntro": "Vsak izvoz vedno vsebuje naslov, založnika, povezavo do članka ter oceno vsakega preverjevalca dejstev s povezavo.",
+    "includeClaimsHint": "Vsaka trditev z oceno.",
+    "includeSummary": "Mera AI povzetek",
+    "includeSummaryHint": "V datoteki je označen kot napisan z umetno inteligenco.",
+    "includeSourcesHint": "Vsaka povezava, ki jo je iskanje uporabilo.",
+    "stillChecking": "Še vedno preverjamo",
+    "shareDialogTitle": "Izvozi preverjanja dejstev"
+  },
+  "chatSample": {
+    "profileLabel": "Primer profila",
+    "storiesLabel": "Primer člankov"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoritem vira",
+    "intro": "Izberite, kako novi članki pridejo v vaš vir. Po spremembi se vaš vir začne znova od vrha.",
+    "autoTitle": "Dodaj nove članke, ko prispejo",
+    "autoHint": "Vklopljeno: novi članki se dodajo v vaš vir pod tem, kar berete. Izklopljeno: počakajo, dokler se ne dotaknete gumba za nove članke ali osvežite."
+  },
+  "browser": {
+    "close": "Zapri",
+    "back": "Nazaj",
+    "more": "Več možnosti",
+    "secure": "Varna povezava",
+    "state": {
+      "translating": "Prevajanje v {{language}}",
+      "cookiesRejected": "Piškotki zavrnjeni na tem spletnem mestu",
+      "cookiesAccepted": "Piškotki sprejeti na tem spletnem mestu",
+      "packMissing": "Ta stran je v jeziku {{source}}. Za prevod namestite {{target}} na ta telefon.",
+      "get": "Namesti",
+      "needsIos18": "Prevajanje strani zahteva iOS 18.",
+      "cannotTranslate": "Te strani na tem telefonu ni mogoče prevesti.",
+      "popupBlocked": "Blokirano pojavno okno",
+      "googleHandoff": "Prijava v Google se odpre v vašem brskalniku. Morda se boste tukaj morali znova prijaviti.",
+      "loadError": "Stran se ni naložila.",
+      "retry": "Poskusi znova"
+    },
+    "resume": {
+      "prompt": "Ste končali z naročanjem?",
+      "reload": "Ponovno naloži"
+    },
+    "menu": {
+      "reload": "Ponovno naloži",
+      "openInBrowser": "Odpri v brskalniku",
+      "share": "Deli",
+      "cookiesHere": "Obvestila o piškotkih tukaj",
+      "deleteSiteData": "Izbriši podatke tega spletnega mesta",
+      "siteDataDeleted": "Podatki spletnega mesta izbrisani",
+      "keptSubscribed": "Ohranjeno, ker se naročate na {{publication}}",
+      "keptPreferred": "Ohranjeno, ker imate raje {{publication}}",
+      "cleared": "Počisti se, ko zaprete to stran",
+      "shared": "Ta telefon ne more ločiti spletnih mest, zato so podatki spletnih mest skupni",
+      "deleteSiteTitle": "Izbrišem podatke tega spletnega mesta?",
+      "deleteSiteBody": "Odjavljeni boste iz {{site}}."
+    },
+    "cookies": {
+      "title": "Obvestila o piškotkih",
+      "useDefault": "Uporabi moje privzete",
+      "off": "Prepustite meni",
+      "reject": "Zavrni izbirne piškotke",
+      "accept": "Sprejmi vse piškotke"
+    },
+    "settings": {
+      "title": "Brskalnik",
+      "rowSubtitle": "Obvestila o piškotkih in podatki spletnih mest",
+      "keepNote": "Mera News ohrani prijave samo za spletna mesta, na katera se naročate ali jih imate raje. Ostala se počistijo, ko zaprete stran.",
+      "deleteAll": "Izbriši vse podatke spletnih mest",
+      "deleteAllConfirm": "Izbrišem vse podatke spletnih mest? Odjavljeni boste iz vseh spletnih mest.",
+      "deleteAllDone": "Vsi podatki spletnih mest izbrisani",
+      "delete": "Izbriši",
+      "cancel": "Prekliči",
+      "gpc": "Prosi spletna mesta, naj ne prodajajo ali delijo mojih podatkov",
+      "protectPermissions": "Blokiraj lokacijo, kamero in mikrofon",
+      "protectMotion": "Blokiraj senzorje gibanja",
+      "protectAsk": "Vprašaj, preden stran odpre drugo aplikacijo",
+      "protectDialogs": "Omeji ponavljajoča se sporočila strani",
+      "protectHttps": "Vedno uporabi varne povezave"
+    },
+    "lang": {
+      "title": "Pokaži to stran v",
+      "original": "Izvirnik",
+      "notOnPhone": "Še ni na tem telefonu",
+      "getting": "Nameščam {{language}} za ta telefon",
+      "chipLabel": "Jezik strani: {{language}}. Spremeni jezik",
+      "getFailed": "{{language}} se ni prenesel. Poskusite znova."
+    },
+    "languages": {
+      "row": "Jeziki strani",
+      "statement": "Strani v teh jezikih se prevajajo na tem telefonu.",
+      "onPhone": "Na tem telefonu",
+      "getting": "Nameščam…",
+      "get": "Namesti",
+      "downloadAll": "Prenesi vse jezike · {{size}}",
+      "delete": "Izbriši {{language}}",
+      "getA11y": "Namesti {{language}}"
+    },
+    "bar": {
+      "translating": "Prevajanje"
+    },
+    "ask": {
+      "appStore": "Ta stran želi odpreti App Store.",
+      "googlePlay": "Ta stran želi odpreti Google Play.",
+      "whatsapp": "Ta stran želi odpreti WhatsApp.",
+      "phone": "Ta stran želi opraviti telefonski klic.",
+      "messages": "Ta stran želi poslati sporočilo SMS.",
+      "email": "Ta stran želi odpreti vašo e-poštno aplikacijo.",
+      "payment": "Ta stran želi odpreti aplikacijo za plačilo.",
+      "app": "Ta stran želi odpreti drugo aplikacijo.",
+      "download": "Ta stran želi prenesti datoteko.",
+      "open": "Odpri",
+      "downloadButton": "Prenesi",
+      "signIn": "Ta stran se želi prijaviti z vašim Google računom."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Prenašam {{language}}",
+    "gettingAll": "Prenašam jezike · {{done}}/{{total}}",
+    "ready": "{{language}} je pripravljen",
+    "allReady": "Vsi jeziki so pripravljeni",
+    "failed": "{{language}} ni bil prenesen"
+  }
+}

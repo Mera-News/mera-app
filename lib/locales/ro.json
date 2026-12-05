@@ -1,1 +1,3493 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Ești offline. Afișăm știrile salvate, iar noi continuăm să încercăm.",
+    "offlineBannerInternetDown": "Nu există acces la internet. Afișăm știrile salvate, iar noi continuăm să încercăm.",
+    "offlineBannerServerDown": "Conexiune lentă sau fără conexiune la Mera. Afișăm știrile salvate, iar noi continuăm să încercăm.",
+    "home": "Acasă",
+    "beta": "Beta",
+    "cancel": "Anulează",
+    "delete": "Șterge",
+    "save": "Salvează",
+    "back": "Înapoi",
+    "loading": "Se încarcă...",
+    "tryAgain": "Te rugăm să încerci din nou",
+    "next": "Înainte",
+    "done": "Gata",
+    "retry": "Reîncearcă",
+    "ok": "OK",
+    "goBack": "Mergi înapoi",
+    "articles": "Articole",
+    "saving": "Se salvează...",
+    "copy": "Copiază",
+    "today": "Azi",
+    "yesterday": "Ieri",
+    "dontAskAgain": "Nu mai întreba"
+  },
+  "auth": {
+    "faq": "Întrebări frecvente",
+    "identitySwitchFailedTitle": "Nu am putut finaliza schimbarea contului",
+    "identitySwitchFailedBody": "Pe acest dispozitiv mai există date dintr-un alt cont. Mera trebuie să le șteargă înainte să poți continua, iar ștergerea nu a reușit de data aceasta.",
+    "identitySwitchFailedWhy": "Nu s-a șters încă nimic. Datele aparțin celuilalt cont, iar ștergerea le scoate definitiv de pe acest telefon, dacă acel cont nu a făcut o copie de rezervă. Contul tău va începe de la zero după ce dispozitivul este curățat.",
+    "identitySwitchFailedExhausted": "Tot nu a funcționat. Deconectează-te și începe din nou pentru a curăța acest dispozitiv.",
+    "identitySwitchRetry": "Încearcă din nou",
+    "identitySwitchSignOut": "Deconectează-te și începe din nou",
+    "deviceSignInWorking": "Te conectăm",
+    "deviceSignInFailed": "Ceva n-a mers bine. Încearcă din nou.",
+    "deviceSignInDenied": "Nu am putut verifica acest dispozitiv. Încearcă din nou.",
+    "tryAgain": "Încearcă din nou",
+    "continue": "Continuă",
+    "sourceCode": "Cod sursă",
+    "differentAccount": {
+      "title": "Te conectezi cu acest telefon?",
+      "continue": "Șterge și continuă",
+      "useEmail": "Păstrează contul meu",
+      "bodyGeneric": "Vom șterge tot ce păstrează Mera pe acest telefon pentru acest cont. Contul în sine nu se șterge. Ești sigur?"
+    },
+    "track": {
+      "beforeYouStart": "Înainte să începi",
+      "chooseLanguage": "Alege limba ta",
+      "notHereBody": "Descarcă pachetul de limbă sau folosește una dintre limbile deja disponibile aici.",
+      "notHereTitle": "{{language}} nu este încă pe acest telefon",
+      "gettingReadyAndroid": "Se descarcă acum. Lasă Mera deschisă, durează puțin.",
+      "downloadFailedBody": "Descărcarea nu s-a terminat. Verifică conexiunea și încearcă din nou."
+    },
+    "phoneCheckTemporary": "Nu am putut verifica acest telefon acum. Încearcă din nou peste un minut.",
+    "phoneUnsupportedAndroid": "Mera are nevoie de Google Play pe acest telefon ca să te conecteze. Telefoanele fără el nu sunt acceptate.",
+    "phoneUnsupportedIos": "Acest iPhone nu poate folosi conectarea prin telefon.",
+    "supportedPhones": "Telefoane compatibile",
+    "phoneNotSupported": "Acest telefon nu este compatibil",
+    "deviceNotBound": "Acest telefon nu este legat de contul tău. Întoarce-te ca să contactezi suportul sau resetează acest telefon.",
+    "firstLaunch": {
+      "iosBanner": "Atinge Descarcă și așteaptă până se termină.",
+      "disclaimerBody": "Salut, sunt Mera, și găsesc știrile care contează pentru tine, păstrând datele tale private pe telefon.",
+      "disclaimerTerms": "Atingând Sunt de acord, accepți Termenii de utilizare și Politica de confidențialitate.",
+      "agree": "Sunt de acord",
+      "privacy": "Politica de confidențialitate",
+      "terms": "Termeni de utilizare",
+      "faq": "Întrebări frecvente",
+      "deviceId": "ID-ul acestui telefon este folosit ca să-ți păstrăm contul în siguranță."
+    }
+  },
+  "account": {
+    "contactSupport": "Vorbește cu suportul"
+  },
+  "subscription": {
+    "viewPlans": "Vezi planurile",
+    "managePlan": "Gestionează planul",
+    "activatedTitle": "{{plan}} este activ",
+    "activatedBody": "Feed-ul tău personalizat, tabloul de bord, poveștile urmărite și chatul sunt gata.",
+    "planPromo": "Promo",
+    "planStarter": "Starter",
+    "planIndividual": "Individual",
+    "planProfessional": "Profesional",
+    "renewsOn": "Se reînnoiește pe",
+    "expiresOn": "Expiră pe",
+    "perMonth": "/lună",
+    "lifetime": "Pe viață",
+    "customerCenter": "Gestionează / anulează abonamentul",
+    "freePlan": "Plan gratuit",
+    "active": "Activ",
+    "planPending": "{{plan}} · se activează",
+    "analysedForYou": "Citit de Mera",
+    "available24h": "Disponibil, ultimele 24 de ore",
+    "discarded": "Eliminat",
+    "promoEndsNoRenew": "Acces promo · se termină pe {{date}}, nu se reînnoiește",
+    "relevantSoFar": "Relevant până acum",
+    "billedAppStore": "Facturat prin App Store. Poți anula oricând din contul tău Apple.",
+    "billedPlayStore": "Facturat prin Google Play. Poți anula oricând din contul tău Google.",
+    "confirmingTitle": "Confirmăm achiziția ta",
+    "confirmingBody": "De obicei durează câteva secunde. Poți rămâne aici.",
+    "confirmTimeoutTitle": "Nu am putut confirma încă achiziția ta",
+    "confirmTimeoutBody": "Dacă ai plătit, contactează suportul și rezolvăm noi.",
+    "checkAgain": "Verifică din nou",
+    "invoicesAppStore": "Mera nu îți poate trimite e-mailuri, așa că Apple îți trimite chitanțele și facturile la adresa de e-mail din Contul Apple.",
+    "invoicesPlayStore": "Mera nu îți poate trimite e-mailuri, așa că Google Play îți trimite chitanțele la adresa de e-mail din Contul Google.",
+    "planBack": "Planul tău a revenit.",
+    "restoreNoneApple": "Nu am găsit niciun plan pe acest Cont Apple.",
+    "restoreNoneGoogle": "Nu am găsit niciun plan pe acest Cont Google.",
+    "restoreFailedAppStore": "Nu am putut ajunge la App Store. Încearcă din nou.",
+    "restoreFailedPlayStore": "Nu am putut ajunge la Google Play. Încearcă din nou.",
+    "redeemCode": "Folosește un cod"
+  },
+  "feed": {
+    "allCaughtUp": "Ai citit tot ce te afectează.",
+    "pullDownToRetry": "Trage în jos ca să reîncerci",
+    "offlineCached": "Offline: afișăm conținutul salvat",
+    "newBadge": "NOU",
+    "newsCluster": "Grup de știri",
+    "justNow": "Chiar acum",
+    "minutesAgo": "acum {{count}} min",
+    "hoursAgo": "acum {{count}} h",
+    "daysAgo": "acum {{count}} z",
+    "mindfulness": [
+      "E timpul să pui telefonul deoparte.",
+      "Fă câteva respirații adânci.",
+      "Ia o pauză de la ecran pentru puțin timp.",
+      "Întinde-ți corpul și relaxează-ți mușchii.",
+      "Gândește-te să închizi aplicația și să ieși afară.",
+      "Bea niște apă și rămâi hidratat.",
+      "Dă ochilor o pauză de la telefon.",
+      "Sună pe cineva la care ții.",
+      "Lasă dispozitivul jos și fă ceva creativ.",
+      "Gândește-te la lucrurile pentru care ești recunoscător azi.",
+      "E timpul pentru o pauză de ecran.",
+      "Ascultă muzica ta preferată.",
+      "Poate e momentul să lași telefonul deoparte.",
+      "Mișcă-ți corpul, cum te simți mai bine.",
+      "Telefonul va fi aici și mai târziu. Fii prezent acum."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Aducem articolele de azi pe telefonul tău…",
+            "Pregătim știrile de azi pentru tine…"
+          ],
+          "amberSubline": "Te rugăm să lași acest ecran deschis."
+        },
+        "downloading": {
+          "headlines": [
+            "Descărcăm articolele de azi pe telefonul tău.",
+            "Articolele ajung mai întâi pe telefonul tău, înainte să fie ales ceva pentru tine."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Aceeași știre apare adesea în zeci de locuri deodată.",
+            "Alegem o singură versiune din fiecare știre, ca feedul tău să nu fie repetitiv."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Ordonăm feedul tău.",
+            "Aproape gata. Primele carduri vor apărea singure."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Căutăm știrile de azi",
+        "downloading": "Descărcăm articolele",
+        "grouping": "Grupăm știrile duplicate",
+        "analysing": "Analizăm relevanța",
+        "summarising": "Scriem motivele tale",
+        "preparing": "Pregătim feedul tău"
+      },
+      "downloadProgress": "{{done}} din {{total}} articole descărcate",
+      "chunks": {
+        "ready": "{{ready}} din {{total}} loturi de analiză terminate"
+      },
+      "stageA11y": "Pasul {{index}} din {{total}}: {{name}}",
+      "readingProgress": "Citim {{done}} din {{total}} pentru tine",
+      "onDeviceReading": "Mera citește știrile pe acest telefon.",
+      "writingReasons": "Scriem o scurtă notă pentru fiecare știre relevantă."
+    },
+    "syncToast": {
+      "relevanceTitle": "Calculăm relevanța",
+      "reasonsTitle": "Scriem motivele pentru tine",
+      "onDeviceTitle": "Evaluăm pe telefonul tău",
+      "completedTitle": "Gata",
+      "completedMessage": "Feedul tău este gata"
+    },
+    "analysingProgress": "Analizăm {{done}} din {{total}} articole",
+    "statsPublishedPending_one": "{{formatted}} articol a fost publicat în ultimele 24 de ore.",
+    "statsPublishedPending_few": "{{formatted}} articole au fost publicate în ultimele 24 de ore.",
+    "statsPublishedPending_other": "{{formatted}} de articole au fost publicate în ultimele 24 de ore.",
+    "statsPublished_one": "{{formatted}} articol a fost publicat în ultimele 24 de ore,",
+    "statsPublished_few": "{{formatted}} articole au fost publicate în ultimele 24 de ore,",
+    "statsPublished_other": "{{formatted}} de articole au fost publicate în ultimele 24 de ore,",
+    "statsAnalysed_one": "{{formatted}} a fost analizat pentru tine,",
+    "statsAnalysed_few": "{{formatted}} articole au fost analizate pentru tine,",
+    "statsAnalysed_other": "{{formatted}} de articole au fost analizate pentru tine,",
+    "statsRead_one": "și ai citit {{formatted}}.",
+    "statsRead_few": "și ai citit {{formatted}}.",
+    "statsRead_other": "și ai citit {{formatted}}.",
+    "loadingA11y": "Se încarcă feedul tău",
+    "reasonWritingA11y": "se scrie motivul",
+    "findingStories": "Căutăm știrile tale",
+    "findingStoriesBody": "Apar aici imediat ce sunt gata",
+    "processingOffline": "Ești offline. Știrile tale ajung când revii online.",
+    "forYouTitle": "Pentru tine",
+    "newStoriesBelowA11y": "Știri noi mai jos",
+    "noFactsBody": "Atinge butonul Mera și spune-i despre viața ta. Găsește știrile care te afectează.",
+    "noteWait": "Te rugăm să aștepți cât timp Mera scrie motivul.",
+    "opened": "Deschis",
+    "statsSyncAnalysing_one": "{{formatted}} articol este analizat pentru tine,",
+    "statsSyncAnalysing_few": "{{formatted}} articole sunt analizate pentru tine,",
+    "statsSyncAnalysing_other": "{{formatted}} de articole sunt analizate pentru tine,",
+    "statsSyncFrom_one": "din {{formatted}} articol publicat în ultimele 24 de ore.",
+    "statsSyncFrom_few": "din {{formatted}} articole publicate în ultimele 24 de ore.",
+    "statsSyncFrom_other": "din {{formatted}} de articole publicate în ultimele 24 de ore.",
+    "statsZeroFetched": "Mera nu a putut aduce încă niciun articol. Va continua să încerce. Dacă se repetă, contactează suportul.",
+    "statsZeroAnalysedTail": "dar Mera nu a putut analiza încă niciunul pentru tine. Va continua să încerce. Dacă se repetă, contactează suportul.",
+    "statsZeroRelevantTail": "dar niciunul nu pare relevant deocamdată. Verifică profilul tău sau contactează suportul.",
+    "view": {
+      "a11y": "Vizualizare: {{view}}. Schimbă vizualizarea",
+      "continuous": "Feed continuu",
+      "sectioned": "Feed pe secțiuni",
+      "title": "Vizualizare"
+    },
+    "syncFailed": {
+      "start": "Nu am putut începe reîmprospătarea feedului tău. Trage în jos pentru a încerca din nou.",
+      "fetch": "Nu am putut căuta articole noi. Trage în jos pentru a încerca din nou.",
+      "check": "Am găsit articole noi, dar nu am putut verifica care sunt noi. Trage în jos pentru a încerca din nou.",
+      "download": "Am găsit articole noi, dar nu le-am putut descărca. Trage în jos pentru a încerca din nou.",
+      "score": "Am descărcat articole noi, dar nu am putut stabili care contează pentru tine. Trage în jos pentru a încerca din nou.",
+      "storage": "Am descărcat articole noi, dar nu le-am putut salva pe telefonul tău. Trage în jos pentru a încerca din nou.",
+      "session": "Nu am putut reîmprospăta feedul tău pentru că sesiunea a expirat. Autentifică-te din nou pentru a continua."
+    },
+    "notRead": {
+      "line": "Mera nu a citit încă acest articol.",
+      "a11y": "Necitit de Mera încă",
+      "divider": "Acestea sunt toate articolele alese de Mera. Mai jos sunt articole pe care Mera nu le-a citit încă.",
+      "heldToday": "Mera nu a citit acest articol pentru că citirea de azi s-a epuizat. Mera citește din nou azi la {{time}}.",
+      "heldTomorrow": "Mera nu a citit acest articol pentru că citirea de azi s-a epuizat. Mera citește din nou mâine la {{time}}.",
+      "upgradeTitle_one": "{{formatted}} articol pe care Mera nu l-a citit",
+      "upgradeTitle_few": "{{formatted}} articole pe care Mera nu le-a citit",
+      "upgradeTitle_other": "{{formatted}} de articole pe care Mera nu le-a citit",
+      "upgradeBodyStarter_one": "Starter citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
+      "upgradeBodyStarter_few": "Starter citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
+      "upgradeBodyStarter_other": "Starter citește de {{count}} ori mai puțin decât Individual în fiecare zi.",
+      "upgradeBodyIndividual_one": "Professional citește de {{count}} ori mai mult în fiecare zi.",
+      "upgradeBodyIndividual_few": "Professional citește de {{count}} ori mai mult în fiecare zi.",
+      "upgradeBodyIndividual_other": "Professional citește de {{count}} ori mai mult în fiecare zi."
+    },
+    "show": {
+      "title": "Arată",
+      "all": "Toate",
+      "picks": "Alegerile Mera",
+      "unread": "Necitite de Mera",
+      "a11y": "Se arată {{show}}",
+      "sectionedNote": "Disponibil în vizualizarea continuă",
+      "announce_one": "Se arată {{show}}, {{formatted}} articol",
+      "announce_few": "Se arată {{show}}, {{formatted}} articole",
+      "announce_other": "Se arată {{show}}, {{formatted}} de articole",
+      "emptyPicks": "Mera nu a ales încă nimic pentru tine.",
+      "emptyUnread": "Mera a citit tot ce este aici.",
+      "showAll": "Arată toate articolele",
+      "discarded": "Eliminate de Mera",
+      "emptyDiscarded": "Nimic eliminat în ultimele 48 de ore.",
+      "optionA11y_one": "{{show}}, {{formatted}} știre",
+      "optionA11y_few": "{{show}}, {{formatted}} știri",
+      "optionA11y_other": "{{show}}, {{formatted}} de știri"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera a folosit citirea de azi. {{formatted}} articol de mai jos încă nu a fost citit. Mera citește din nou azi la {{time}}.",
+      "waitingToday_few": "Mera a folosit citirea de azi. {{formatted}} articole de mai jos încă nu au fost citite. Mera citește din nou azi la {{time}}.",
+      "waitingToday_other": "Mera a folosit citirea de azi. {{formatted}} de articole de mai jos încă nu au fost citite. Mera citește din nou azi la {{time}}.",
+      "waitingTomorrow_one": "Mera a folosit citirea de azi. {{formatted}} articol de mai jos încă nu a fost citit. Mera citește din nou mâine la {{time}}.",
+      "waitingTomorrow_few": "Mera a folosit citirea de azi. {{formatted}} articole de mai jos încă nu au fost citite. Mera citește din nou mâine la {{time}}.",
+      "waitingTomorrow_other": "Mera a folosit citirea de azi. {{formatted}} de articole de mai jos încă nu au fost citite. Mera citește din nou mâine la {{time}}.",
+      "bodyToday": "Mera a folosit citirea de azi. Mera citește din nou azi la {{time}}.",
+      "bodyTomorrow": "Mera a folosit citirea de azi. Mera citește din nou mâine la {{time}}.",
+      "publishedToday_one": "{{formatted}} articol a fost publicat azi.",
+      "publishedToday_few": "{{formatted}} articole au fost publicate azi.",
+      "publishedToday_other": "{{formatted}} de articole au fost publicate azi.",
+      "readKept_one": "Mera a citit {{read}} și a păstrat doar {{formatted}} care contează pentru tine.",
+      "readKept_few": "Mera a citit {{read}} și a păstrat doar {{formatted}} care contează pentru tine.",
+      "readKept_other": "Mera a citit {{read}} și a păstrat doar {{formatted}} care contează pentru tine.",
+      "upsell_one": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
+      "upsell_few": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
+      "upsell_other": "Fă upgrade ca să economisești și mai mult timp, lăsând Mera să citească și {{formatted}}.",
+      "tryIndividual_one": "Încearcă Individual gratuit timp de {{count}} zi",
+      "tryIndividual_few": "Încearcă Individual gratuit timp de {{count}} zile",
+      "tryIndividual_other": "Încearcă Individual gratuit timp de {{count}} de zile"
+    },
+    "noteHeldToday": "Lectura de azi s-a terminat, așa că Mera va scrie acest motiv după {{time}} azi.",
+    "noteHeldTomorrow": "Lectura de azi s-a terminat, așa că Mera va scrie acest motiv după {{time}} mâine.",
+    "noteState": {
+      "writing": "Se scrie motivul",
+      "failed": "Motivul nu a putut fi scris",
+      "off": "Motivele sunt dezactivate în Setări",
+      "paused": "Motivele sunt oprite pentru azi",
+      "discarded": "Eliminat de Mera"
+    },
+    "readyForMore": "Ești gata să citești mai mult?",
+    "refreshFeedAction": "Actualizează fluxul",
+    "translationFailed": "Traducerea a eșuat. Repornește aplicația.",
+    "similarArticles_one": "{{count}} articol similar",
+    "similarArticles_few": "{{count}} articole similare",
+    "similarArticles_other": "{{count}} de articole similare",
+    "outage": {
+      "title": "AI-ul privat al Mera este momentan indisponibil.",
+      "pausedLabel": "În pauză",
+      "workingLabel": "Funcționează",
+      "laneScoring": "alegeri de articole noi",
+      "laneChat": "chat",
+      "laneTopics": "subiecte noi",
+      "working": "subiecte urmărite, Lume, Căutare, Salvate, Fluxul tău",
+      "followedStories": "Subiecte urmărite",
+      "world": "Lume",
+      "helpA11y": "De ce este în pauză?",
+      "helpTitle": "De ce este în pauză?",
+      "helpBody": "Mera folosește doar AI criptat și nu trece la un AI care nu poate păstra datele tale private.",
+      "helpWorking": "Încă funcționează: subiectele urmărite, Lume, Căutare, Salvate și verificările de fapte.",
+      "helpBack": "Revine de la sine.",
+      "helpStatus": "Starea furnizorului AI"
+    },
+    "fold": {
+      "endTitle": "Atât e tot pentru moment.",
+      "endBody": "Mera continuă să citească în fundal. Revino mai târziu."
+    },
+    "moreReports_one": "{{count}} raport în plus",
+    "moreReports_few": "{{count}} rapoarte în plus",
+    "moreReports_other": "{{count}} de rapoarte în plus",
+    "homeChipHint": "Spune-i lui Mera unde locuiești ca să-ți pornești fluxul.",
+    "statsStories_one": "{{formatted}} știre pentru tine,",
+    "statsStories_few": "{{formatted}} știri pentru tine,",
+    "statsStories_other": "{{formatted}} de știri pentru tine,",
+    "statsSyncStories_one": "{{formatted}} știre pentru tine până acum.",
+    "statsSyncStories_few": "{{formatted}} știri pentru tine până acum.",
+    "statsSyncStories_other": "{{formatted}} de știri pentru tine până acum.",
+    "newStoriesPill_one": "{{count}} știre nouă",
+    "newStoriesPill_few": "{{count}} știri noi",
+    "newStoriesPill_other": "{{count}} de știri noi",
+    "newStoriesPillA11y_one": "Afișează {{count}} știre nouă",
+    "newStoriesPillA11y_few": "Afișează {{count}} știri noi",
+    "newStoriesPillA11y_other": "Afișează {{count}} de știri noi",
+    "bar": {
+      "stories_one": "{{formatted}} știre pentru tine",
+      "stories_few": "{{formatted}} știri pentru tine",
+      "stories_other": "{{formatted}} de știri pentru tine",
+      "cantReach": "Nu ne putem conecta la știri"
+    }
+  },
+  "relevance": {
+    "emergency": "Urgență",
+    "high": "Ridicată",
+    "medium": "Medie",
+    "low": "Scăzută",
+    "irrelevant": "Irelevant",
+    "unprocessed": "Neprocesat",
+    "a11yEmergency": "Urgență",
+    "a11yHigh": "Prioritate ridicată",
+    "a11yMedium": "Prioritate medie",
+    "a11yLow": "Prioritate scăzută"
+  },
+  "aiDisclosure": {
+    "caption": "Notă generată de AI",
+    "short": "Generat de AI",
+    "listNote": "Unele titluri de știri de aici sunt generate de AI",
+    "allStoryTitles": "Toate titlurile știrilor sunt scrise de AI"
+  },
+  "articleDetail": {
+    "readArticle": "Citește articolul",
+    "readOn": "Citește pe {{publication}}",
+    "relatedArticles": "Acoperire conexă",
+    "articleUnavailable": "Acest articol nu mai este disponibil",
+    "storyUnavailable": "Acest subiect nu mai este disponibil",
+    "failedToLoad": "Articolul nu a putut fi încărcat",
+    "articleNotFound": "Articolul nu a fost găsit",
+    "offlineUnavailable": "Ești offline, iar articolul nu este salvat pentru citire offline",
+    "share": "Distribuie",
+    "shareVia": "Distribuit prin {{downloadUrl}}",
+    "sourceCountryGlobal": "Global",
+    "sourceCountryA11y": "Țara sursei: {{country}}. Atinge pentru a afișa țara, apoi atinge numele ei pentru a vedea publicațiile.",
+    "linkUnavailable": "Acest link nu poate fi deschis în siguranță, așa că nu este disponibil aici.",
+    "relatedFromSubscriptions": "Din abonamentele tale",
+    "relatedLoadFailed": "Nu am putut încărca articolele conexe.",
+    "youCameFromHere": "Ai venit de aici",
+    "readOnGoogleTranslate": "Citește pe Google Translate",
+    "readOnGoogleTranslateA11y": "Citește pe Google Translate, se deschide în afara Mera",
+    "translationWarning": "Unele părți ale acestui site pot rămâne netraduse."
+  },
+  "factCheck": {
+    "actionA11y": "Caută verificări de fapte publicate despre acest subiect",
+    "claimProposalTitle": "Verifici această afirmație?",
+    "actionCheckClaim": "Verifică această afirmație",
+    "actionCheckArticle": "Verifică întregul articol",
+    "optionWholeArticle": "Întregul articol",
+    "chatSeed": "Ce poate fi verificat în acest subiect?",
+    "chipQuickFactCheck": "Verificare rapidă",
+    "quickRunning": "Caut pe web…",
+    "quickAnswered": "Iată ce a găsit o căutare rapidă pe web:",
+    "quickNothingFound": "Căutarea nu a găsit nimic despre asta. Nu înseamnă că este fals. Poate fi doar nou, de nișă sau puțin acoperit online.",
+    "quickCouldNotSearch": "Mera nu a putut căuta pe web chiar acum, așa că nu este un răspuns. Încearcă din nou peste puțin.",
+    "quickFailed": "Mera a găsit unele informații, dar de data asta nu a putut formula un răspuns. Încearcă din nou peste puțin.",
+    "quickDisclaimer": "Aceasta este o căutare rapidă pe web, nu o verificare făcută de o organizație de verificare a faptelor, și nu se salvează. Pentru o verificare amănunțită cu surse citate, alege „Întregul articol”.",
+    "quickArticleSending": "Trimit cererea…",
+    "quickArticleRequested": "Cerere trimisă. Mera va verifica întregul articol, iar rezultatul apare la Verificări de fapte din Bibliotecă.",
+    "quickArticleFailed": "Mera nu a putut confirma că cererea a fost trimisă. Încearcă din nou peste puțin timp.",
+    "title": "Verificări de fapte",
+    "explainer": "Mera nu verifică singură știrile. Caută ce au publicat deja organizațiile de verificare a faptelor despre acest subiect.",
+    "checking": "Se caută verificările publicate…",
+    "queued": "Această verificare continuă în fundal. Poți părăsi articolul.",
+    "queuedHint": "Când este gata, rezultatul apare aici și la Verificări de fapte din Bibliotecă.",
+    "stillChecking": "Durează mai mult decât de obicei. Rulează în continuare în fundal, așa că revino mai târziu la Verificări de fapte din Bibliotecă.",
+    "blocked": "Acest subiect nu a putut fi căutat.",
+    "checkedByRelatedNote": "Acestea provin dintr-o căutare după cuvinte cheie și pot privi o altă poveste. Deschide una pentru a verifica.",
+    "noCheckedBy": "Nu am găsit nicio verificare publicată despre acest subiect. Asta nu înseamnă că știrea este greșită. Majoritatea știrilor nu sunt niciodată verificate.",
+    "checkedByUnavailable": "Nu am putut verifica dacă vreo organizație de verificare a faptelor a publicat despre acest subiect. Asta este altceva decât dacă nimeni n-a publicat. Mai jos este ce a găsit căutarea mai largă.",
+    "searchFoundEmpty": "Căutarea nu a adus suficient material pe care Mera să-l poată rezuma aici.",
+    "organisationA11y": "Deschide verificarea de fapte a {{organisation}}, evaluată ca {{rating}}, în browserul din aplicație",
+    "citationA11y": "Deschide sursa {{source}} în browserul din aplicație",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Verificare de fapte cerută. Verifică pentru rezultat",
+    "actionA11yDone": "Verificare de fapte gata. Rezultatul este afișat mai jos",
+    "claimsHeading": "Afirmații verificate",
+    "citationsHeading": "Surse consultate",
+    "noCitations": "Această verificare nu a citat pagini specifice. Nu înseamnă că s-a eșuat căutarea, dar tratează rezumatul cu mai multă prudență.",
+    "disclaimer": "Aceasta este interpretarea proprie a Mera a unei căutări pe web, scrisă de AI. Poate fi greșită sau incompletă, așa că citește sursele înainte să te bazezi pe ea.",
+    "dashboard": {
+      "listTitle": "Verificări de fapte",
+      "untitled": "Poveste fără titlu",
+      "deleteA11y": "Șterge această verificare de fapte",
+      "openA11y": "Deschide acest articol",
+      "articleGone": "Articolul a expirat, așa că nu poate fi deschis. Verificarea de fapte pe care am găsit-o este păstrată aici.",
+      "couldNotCheck": "Nu am putut verifica cine a publicat despre asta. Atinge pentru a vedea ce a găsit totuși căutarea.",
+      "noneFound": "Nu s-au găsit verificări de fapte publicate"
+    },
+    "verdict": {
+      "supported": {
+        "label": "În concordanță cu sursele",
+        "detail": "Sursele găsite spun, în linii mari, același lucru. Asta nu dovedește că este adevărat, doar că nu s-a găsit nimic care să-l contrazică."
+      },
+      "disputed": {
+        "label": "Sursele nu sunt de acord",
+        "detail": "Căutarea a găsit surse care contrazic unele părți din această știre. Citește-le și formează-ți singur o părere."
+      },
+      "unsupported": {
+        "label": "Nicio susținere găsită",
+        "detail": "Căutarea nu a găsit nimic care să susțină asta. Poate înseamnă doar că subiectul este nou sau de nișă, și nu că este fals."
+      },
+      "mixed": {
+        "label": "Parțial în concordanță",
+        "detail": "Unele părți se potrivesc cu ce a găsit căutarea, iar altele nu. Notele afirmație cu afirmație spun care."
+      },
+      "unverifiable": {
+        "label": "Nu s-a putut confirma",
+        "detail": "Căutarea nu a găsit suficient pentru a confirma sau contrazice această știre. Nu este o constatare că ar fi greșită."
+      },
+      "unknown": {
+        "label": "Niciun răspuns clar",
+        "detail": "Căutarea s-a încheiat fără o concluzie pe care să o putem rezuma. Sursele de mai jos sunt cele pe care le-a analizat."
+      }
+    },
+    "assessment": {
+      "supported": "Susținută de surse",
+      "disputed": "Sursele nu sunt de acord",
+      "unsupported": "Nicio susținere găsită",
+      "unverifiable": "Nu s-a putut confirma",
+      "unknown": "Neclar"
+    },
+    "collapseA11y": "Ascunde această verificare de fapte",
+    "expandA11y": "Arată această verificare de fapte",
+    "notify": {
+      "title": "Verificare de fapte gata",
+      "bodyFound": "Verificatorii de fapte au publicat despre „{{title}}”.",
+      "bodyNone": "Încă nu există verificări de fapte publicate pentru „{{title}}”.",
+      "bodyUnavailable": "Mera nu a putut termina verificarea pentru „{{title}}”.",
+      "open": "Deschide articolul",
+      "bodyFoundUntitled": "Verificatorii de fapte au publicat despre articolul pe care l-ai cerut.",
+      "bodyNoneUntitled": "Încă nu există verificări de fapte publicate pentru articolul pe care l-ai cerut.",
+      "bodyUnavailableUntitled": "Mera nu a putut termina verificarea articolului pe care l-ai cerut."
+    },
+    "panelTitle": "Verificare de fapte",
+    "publishedHeading": "Verificări de fapte publicate",
+    "meraFoundHeading": "Ce a găsit Mera",
+    "sourcesCount_one": "{{count}} sursă",
+    "sourcesCount_few": "{{count}} surse",
+    "sourcesCount_other": "{{count}} de surse",
+    "showMoreSources": "Arată încă {{count}}",
+    "again": "Verifică din nou",
+    "checkedRecently": "Verificat recent",
+    "againHint": "Verificatorii publică adesea câteva zile după o știre. Verificarea din nou caută orice este nou.",
+    "share": {
+      "aiSummary": "Rezumatul AI al Mera (scris de AI, poate fi greșit)",
+      "sources": "Surse",
+      "rated": "{{organisation}} a evaluat-o ca {{rating}}",
+      "ratedSaid": "{{organisation}} a evaluat-o ca {{rating}}: „{{summary}}”",
+      "footer": "Verificat {{date}}. Distribuit prin {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Editori",
+    "noPublishers": "Nu există editori pentru această țară",
+    "noArticlesFound": "Nu s-au găsit articole",
+    "topHeadlines": "Titluri principale",
+    "badgeGovernment": "Sursă guvernamentală",
+    "badgeRegulator": "Agenție oficială"
+  },
+  "tabs": {
+    "deck": "Flux",
+    "profile": "Profil",
+    "settings": "Setări",
+    "world": "Lume",
+    "library": "Bibliotecă",
+    "you": "Tu",
+    "exploreTitle": "Explorează"
+  },
+  "swipeFeed": {
+    "askMera": "Întreabă Mera",
+    "chatHandoffDislike": "Nu mi-a plăcut această știre: {{path}}.",
+    "chatHandoffDislikeNoPath": "Nu mi-a plăcut această știre. Ajută-mă să primesc mai puține de acest fel."
+  },
+  "explore": {
+    "serverUnavailable": "Mera nu poate fi contactată acum: încearcă din nou peste puțin timp.",
+    "searchNotSubscribed": "Căutarea necesită un plan activ",
+    "window": {
+      "label24": "24 h",
+      "label48": "48 h",
+      "a11y24": "Știri din ultimele 24 de ore",
+      "a11y48": "Știri din ultimele 48 de ore",
+      "label6": "6 h",
+      "label12": "12 h",
+      "a11y6": "Știri din ultimele 6 ore",
+      "a11y12": "Știri din ultimele 12 ore"
+    },
+    "topicFilter": {
+      "pill": "Toate",
+      "pillA11y": "Filtru de subiecte, {{topic}}. Atinge de două ori pentru a schimba.",
+      "clearA11y": "Șterge filtrul de subiecte",
+      "sheetTitle": "Arată știri despre",
+      "all": "Toate subiectele",
+      "fallback": "Nu sunt știri despre {{topic}} acum, așa că apar toate subiectele.",
+      "count_one": "{{count}} știre despre {{topic}}",
+      "count_few": "{{count}} știri despre {{topic}}",
+      "count_other": "{{count}} de știri despre {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Arte și divertisment",
+      "autos_vehicles": "Mașini și vehicule",
+      "beauty_fitness": "Frumusețe și fitness",
+      "books_literature": "Cărți și literatură",
+      "business_industrial": "Afaceri",
+      "computers_electronics": "Calculatoare și electronice",
+      "finance": "Finanțe",
+      "food_drink": "Mâncare și băuturi",
+      "games": "Jocuri",
+      "health": "Sănătate",
+      "hobbies_leisure": "Hobby-uri și timp liber",
+      "home_garden": "Casă și grădină",
+      "internet_telecom": "Internet și telecomunicații",
+      "jobs_education": "Locuri de muncă și educație",
+      "law_government": "Politică și guvernare",
+      "news": "Știri generale",
+      "people_society": "Oameni și societate",
+      "pets_animals": "Animale de companie și animale",
+      "real_estate": "Imobiliare",
+      "science": "Știință",
+      "sensitive_subjects": "Conflicte și dezastre",
+      "shopping": "Cumpărături",
+      "sports": "Sport",
+      "travel_transportation": "Călătorii și transport"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Titluri din lume",
+    "headlineSectionCountry": "Titluri din {{country}}",
+    "nextSection": "Urmează: {{title}}",
+    "sectionPrefix": "Știri despre:",
+    "emptySection": {
+      "awaiting": "Caut știri despre asta. Apar după următoarea actualizare.",
+      "none": "Nicio știre de aici nu se potrivește încă suficient de bine ca să fie afișată."
+    },
+    "sectionViewAll_one": "Vezi {{count}} știre",
+    "sectionViewAll_few": "Vezi toate cele {{count}} știri",
+    "sectionViewAll_other": "Vezi toate cele {{count}} de știri"
+  },
+  "feedStatus": {
+    "idle": "La zi",
+    "stage": "Etapă",
+    "cloudProgress": "Evaluare în cloud",
+    "expandA11y": "Arată detaliile stării fluxului",
+    "modeProcessing": "Se actualizează fluxul tău",
+    "modeError": "Problemă cu fluxul",
+    "modeLimited": "Mera a folosit lectura de astăzi",
+    "syncDoneA11y": "Fluxul tău este la zi.",
+    "collapseA11y": "Ascunde detaliile stării fluxului",
+    "deviceProgress": "Evaluare pe dispozitiv",
+    "published": "Publicate",
+    "analysed": "Analizate",
+    "relevant": "Relevante până acum",
+    "lastProcessed": "Ultima procesare",
+    "funnelPublished": "Publicate azi",
+    "funnelRead": "Citite de Mera",
+    "funnelKept": "Merită timpul tău",
+    "funnelWaiting": "Se așteaptă Mera",
+    "readsAgain": "Mera citește din nou la {{time}}.",
+    "readsAgainOrIndividual": "Mera citește din nou la {{time}}, sau acum cu Individual.",
+    "tryNow": "Încearcă acum",
+    "seePlans": "Vezi planurile",
+    "readOnPhone": "Citește pe acest telefon",
+    "readingAgainA11y": "Mera citește din nou."
+  },
+  "trackedStories": {
+    "followChatIntro": "Spune-mi ce vrei să urmărești și eu o configurez.",
+    "emptyTitle": "Nicio poveste urmărită încă",
+    "title": "Povești urmărite",
+    "trackAction": "Urmărește povestea",
+    "untrackAction": "Oprește urmărirea",
+    "updatesBadge": "{{count}} noi",
+    "updatesBadge_one": "{{count}} nou",
+    "updatesBadge_other": "{{count}} noi",
+    "endedLabel": "Încheiată",
+    "emptyCta": "Mergi la Flux",
+    "trackChatSeed": "Vreau să urmăresc această poveste.",
+    "alreadyTrackingTitle": "Deja urmărești asta",
+    "alreadyTrackingBody": "Nu poți urmări această poveste de două ori. Dacă oprești urmărirea, se șterge tot ce a fost salvat pentru ea.",
+    "goToStoryAction": "Mergi la poveste",
+    "removeMemberAction": "Nu face parte din această poveste",
+    "removeMemberConfirmTitle": "Ștergi acest articol?",
+    "removeMemberConfirmBody": "Articolul este scos din cronologia poveștii. Mera continuă să urmărească povestea în sine.",
+    "timelineLoadFailed": "Nu am putut încărca această poveste. Trage în jos ca să încerci din nou.",
+    "deleteFailed": "Nu am putut opri urmărirea acestei povești. Încearcă din nou.",
+    "removeFailed": "Nu am putut scoate acest articol din poveste. Încearcă din nou.",
+    "emptyBodyMera": "Urmărește orice vrei: o echipă, un artist, o poveste de lungă durată. Este gratuit și nelimitat, iar nicio IA nu citește poveștile urmărite. Atinge butonul Mera ca să începi.",
+    "followedSince": "Urmărită din {{date}}",
+    "learnAbout": "Află despre Povești",
+    "nextNote": "Mera adaugă aici noi articole pe măsură ce povestea se dezvoltă.",
+    "stopFollowing": "Oprește urmărirea",
+    "stopFollowingConfirmBody": "Mera nu mai adaugă articole aici și șterge ce a salvat pentru această poveste.",
+    "stopFollowingConfirmTitle": "Oprești urmărirea acestei povești?",
+    "updatedAgo": "actualizată {{time}}",
+    "articlesCount_one": "{{count}} articol",
+    "articlesCount_few": "{{count}} articole",
+    "articlesCount_other": "{{count}} de articole",
+    "cardTitle": "Alege povești de urmărit",
+    "moreOptions": "Mai multe opțiuni",
+    "moreOptionsLoading": "Caut mai multe opțiuni",
+    "moreOptionsAdded_one": "A fost adăugată 1 opțiune nouă",
+    "moreOptionsAdded_few": "Au fost adăugate {{count}} opțiuni noi",
+    "moreOptionsAdded_other": "Au fost adăugate {{count}} de opțiuni noi",
+    "moreOptionsNone": "Nu există opțiuni noi pentru această poveste",
+    "moreOptionsFailed": "Nu am putut încărca mai multe opțiuni. Încearcă din nou.",
+    "follow": "Urmărește",
+    "followTicked_one": "Urmărește 1 poveste",
+    "followTicked_few": "Urmărește {{count}} povești",
+    "followTicked_other": "Urmărește {{count}} de povești",
+    "tryAgain": "Încearcă din nou",
+    "rowFollowing": "Urmărești",
+    "rowAlready": "Deja urmărești",
+    "rowFailed": "Nu am putut urmări",
+    "followingAll_one": "Urmărești 1 poveste",
+    "followingAll_few": "Urmărești {{count}} povești",
+    "followingAll_other": "Urmărești {{count}} de povești",
+    "followingSome_one": "{{done}} din {{count}} poveste",
+    "followingSome_few": "{{done}} din {{count}} povești",
+    "followingSome_other": "{{done}} din {{count}} de povești",
+    "followFailedAll": "Nu am putut urmări aceste povești. Verifică conexiunea și încearcă din nou.",
+    "optionsExpired": "Opțiunile au expirat",
+    "followingBusy": "Se urmărește…",
+    "seeFollowedStories": "Vezi poveștile urmărite",
+    "wideNetLine": "Unele articole de aici s-ar putea să nu se potrivească.",
+    "wideNetTitle": "Unele articole s-ar putea să nu se potrivească",
+    "wideNetBody": "Mera strânge un număr mare de articole, așa că unele de aici pot fi doar vag legate de subiect. Preferăm să-ți arătăm unul în plus decât să ratăm unul important.",
+    "wideNetRemove": "Ca să elimini unul, deschide meniul lui și alege {{action}}.",
+    "wideNetShowLess": "Arată mai puțin",
+    "composerPlaceholder": "Ce ar trebui să urmăresc?",
+    "followCardLine": "Acesta merită urmărit. Bifează ce vrei și articolele noi ajung în Povești urmărite.",
+    "addToProfile": "Adaugă în profilul meu",
+    "impactQuestion": "Înainte să-l adaug, cum te afectează? AI-ul Mera folosește asta ca să-și dea seama cât de important este un articol pentru tine. Dacă nu te afectează personal, îți recomand să-l urmărești doar ca poveste.",
+    "addAnyway": "Adaugă oricum",
+    "addedToProfile": "Adăugat în profilul tău",
+    "optionAsWritten": "{{phrase}}, cum ai scris",
+    "optionSpellingFixed": "{{phrase}}, cu greșelile de scriere corectate",
+    "regenerateWithWeb": "Regenerează cu căutare pe web",
+    "regenerateLoading": "Se caută pe web opțiuni noi",
+    "regenerateDone": "Opțiuni actualizate de pe web"
+  },
+  "notificationCenter": {
+    "title": "Notificări",
+    "empty": "Ești la zi",
+    "dailyLimitTitle": "Mera a folosit lectura de azi",
+    "dailyLimitBody": "Mera citește din nou pentru tine după resetarea zilnică.",
+    "emptyBody": "Orice are nevoie de tine, cum ar fi o curățare a profilului sau o întrebare de la Mera, apare aici.",
+    "settingsLink": "Setări notificări",
+    "help": {
+      "title": "Despre notificări",
+      "body": "Mera lasă aici notițe despre feed-ul tău: o verificare a faptelor pe care ai cerut-o este gata, reglajul zilnic al feed-ului, sfaturi ca să-ți curăți sau ajustezi profilul și întrebări de la echipa Mera. Sunt păstrate doar pe telefonul acesta timp de 90 de zile, iar un punct înseamnă că ceva nu a fost citit. Alertele de știri nu apar aici. Orele lor le setezi în Setări, la Notificări."
+    },
+    "ageNow": "acum",
+    "ageMinutes": "{{n}} min",
+    "ageHours": "{{n}} h",
+    "ageDays": "{{n}} z",
+    "update": {
+      "availableTitle": "Actualizare gata",
+      "availableBody": "Repornește acum, sau Mera se va actualiza data viitoare când o deschizi.",
+      "restart": "Repornește",
+      "updatedTitle": "Mera a fost actualizat",
+      "updatedBody": "Atinge ca să vezi ce e nou.",
+      "notesTitle": "Ce e nou",
+      "notesEmpty": "Corecturi și îmbunătățiri.",
+      "seeWhatsNew": "Vezi ce e nou",
+      "heldDraft": "Trimite sau șterge ce ai scris, apoi atinge Repornește.",
+      "heldReply": "Mera va fi gata de repornire când se termină acest răspuns.",
+      "heldBusy": "Termină ce faci, apoi atinge Repornește.",
+      "storyGone": "Povestea aceasta nu mai este disponibilă.",
+      "publicationGone": "Publicația aceasta nu mai este disponibilă.",
+      "notNow": "Nu acum"
+    },
+    "rowUnreadA11y": "{{title}}, necitit, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "o altă limbă",
+    "showOriginal": "Arată originalul",
+    "showTranslation": "Arată traducerea"
+  },
+  "onboarding": {
+    "stepOf": "Pasul {{current}} din {{total}}",
+    "notificationsOn": "Notificările sunt active",
+    "turnOn": "Activează notificările",
+    "sourcesFind": "Găsește o publicație",
+    "homeChip": "Locuiesc în {{country}}",
+    "homeChipThe": "Locuiesc în {{country}}",
+    "v2": {
+      "top": {
+        "back": "Înapoi",
+        "step": "Pasul {{current}} din {{total}}",
+        "skip": "Sari peste",
+        "hideKeyboard": "Ascunde tastatura",
+        "continue": "Continuă"
+      },
+      "country": {
+        "sentence": "Locuiesc în {blank}",
+        "field": "Țară",
+        "noMatch": "Nu am găsit nicio țară",
+        "saveFailed": "Nu am putut salva țara. Încearcă din nou."
+      },
+      "follow": {
+        "sentence": "Vreau să urmăresc {blank}",
+        "field": "O poveste de urmărit",
+        "pickOne": "Alege-o pe cea la care te referi.",
+        "saveFailed": "Nu am putut urmări asta. Încearcă altceva.",
+        "sentenceMore": "Hai să mai adăugăm una. Vreau să urmăresc {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Sugerat de Mera",
+        "sentence": "Despre mine: {blank}",
+        "field": "Un lucru despre tine",
+        "saveFailed": "Nu am putut salva acest fapt. Încearcă din nou.",
+        "sentenceMore": "Hai să mai adăugăm unul. Despre mine: {blank}"
+      },
+      "sources": {
+        "sentence": "Publicații în care am încredere {blank}",
+        "field": "O publicație pe care o citești",
+        "cantFind": "Nu găsești o publicație pe care o citești? Se adaugă mereu altele noi, iar în aplicație poți cere una.",
+        "pickA11y": "Adaugă {{name}} la sursele tale",
+        "unpickA11y": "Elimină {{name}} din sursele tale",
+        "placeholder": "o publicație"
+      },
+      "notify": {
+        "sentence": "Amintește-mi să-mi citesc știrile la",
+        "add": "Adaugă",
+        "addA11y": "Adaugă o oră",
+        "remove": "Elimină {{time}}",
+        "hour": "Oră",
+        "denied": "Notificările sunt dezactivate pentru Mera News în setările telefonului.",
+        "chipA11y": "{{time}}, editează",
+        "chipEditingA11y": "{{time}}, se editează"
+      },
+      "news": {
+        "world": "Câteva titluri din {{place}}",
+        "retry": "Încearcă din nou",
+        "reading": "Mera citește",
+        "stillReading": "Mera încă citește. Motivele vor apărea în feed-ul tău.",
+        "moreInFeed": "Mai multe știri pentru tine în feed-ul tău.",
+        "readLater": "Poți citi asta și altele după ce termini configurarea.",
+        "aroundWorld": "din toată lumea",
+        "heading": "Câteva titluri",
+        "fetching": "Se preiau știrile",
+        "scoring": "Se evaluează articolele",
+        "reasons": "Se scriu motivele",
+        "worldIntro": "Iată cum vor arăta știrile tale.",
+        "watchingStory": "Mera va urmări în continuare acest subiect pentru tine.",
+        "watchingNews": "Mera va urmări în continuare știrile pentru tine."
+      },
+      "followIntro": {
+        "line": "Hai să începem cu urmărirea unui subiect. Voi găsi fiecare articol care se potrivește, oriunde a fost publicat.",
+        "continue": "Continuă"
+      },
+      "moments": {
+        "firstFollow": "Minunat, ai urmărit primul subiect!",
+        "firstFact": "Minunat, ai adăugat primul fapt!",
+        "secondFollow": "Minunat, ai urmărit al doilea subiect!",
+        "secondFact": "Minunat, ai adăugat al doilea fapt!"
+      },
+      "factsIntro": {
+        "line": "Ca să găsim știri importante pe care încă nu le cauți, hai să adăugăm câteva fapte despre tine.",
+        "continue": "Continuă"
+      },
+      "recap": {
+        "line": "Minunat! Ai urmărit {{stories}} și ai adăugat {{facts}}. Ca să adaugi mai multe fapte sau să urmărești mai multe subiecte, atinge butonul Mera oriunde în aplicație. Acum hai să facem experiența și mai a ta.",
+        "stories_one": "{{count}} poveste",
+        "stories_few": "{{count}} povești",
+        "stories_other": "{{count}} de povești",
+        "facts_one": "{{count}} fapt",
+        "facts_few": "{{count}} fapte",
+        "facts_other": "{{count}} de fapte",
+        "continue": "Continuă"
+      },
+      "topics": {
+        "line": "Mera va urmări acestea pentru tine",
+        "thinking": "Mera caută subiecte"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notificări",
+    "permissionDenied": "Dacă ai refuzat anterior permisiunile pentru notificări, va trebui să le activezi din setările dispozitivului.",
+    "openDeviceSettings": "Deschide setările dispozitivului",
+    "loadFailedTitle": "Încărcarea a eșuat",
+    "loadFailedDescription": "Nu s-au putut încărca setările pentru notificări.",
+    "permissionRequiredTitle": "Este necesară permisiunea",
+    "permissionRequiredDescription": "Activează notificările în aplicația Setări a dispozitivului, la Mera.",
+    "setupFailedTitle": "Configurarea a eșuat",
+    "setupFailedDescription": "Nu s-a putut înregistra pentru notificările push. Încearcă din nou.",
+    "enabledTitle": "Notificările sunt activate",
+    "enabledDescription": "Acum vei primi actualizări de știri personalizate!",
+    "disabledTitle": "Notificările sunt dezactivate",
+    "disabledDescription": "Nu vei mai primi notificări push.",
+    "updateFailedTitle": "Actualizarea a eșuat",
+    "updateFailedDescription": "Nu s-au putut dezactiva notificările. Încearcă din nou.",
+    "saveFailedTitle": "Salvarea a eșuat",
+    "saveFailedDescription": "Nu s-au putut salva preferințele. Încearcă din nou.",
+    "savedInline": "Salvat",
+    "selectedLabel": "Selectat",
+    "format24h": "24h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Un fapt a fost eliminat",
+    "factRemovedBody": "Mera nu a găsit subiecte de știri pentru „{{statement}}”, așa că a eliminat acest fapt. Nu va mai fi folosit în chat sau în feed. Îl poți adăuga din nou, cu altă formulare.",
+    "factRemovedAction": "Adaugă-l din nou",
+    "factRemovedDraft": "Ține minte despre mine: {{statement}}"
+  },
+  "language": {
+    "title": "Limbă",
+    "restartRequired": "Este necesară repornirea aplicației",
+    "restartDescription": "Aplicația trebuie repornită pentru a aplica schimbarea limbii.",
+    "restart": "Repornește acum",
+    "later": "Mai târziu",
+    "translationUnavailableTitle": "Traducerea nu este disponibilă",
+    "translationUnsupportedOnThisIos": "Versiunea ta de iOS nu poate traduce în {{language}}, așa că se afișează engleza. Actualizarea iOS va activa această opțiune.",
+    "switchingCancel": "Oprește schimbarea limbii",
+    "switchFailedTitle": "Nu s-a putut trece la {{language}}",
+    "switchFailedBody": "Pachetul de traducere pentru {{language}} nu a putut fi pregătit, așa că folosești în continuare {{previous}}. Poate încă se descarcă. Încearcă din nou peste puțin timp.",
+    "switchTimedOutBody": "Pregătirea limbii {{language}} durează prea mult, așa că folosești în continuare {{previous}}. Descărcarea poate se termină în fundal. Încearcă din nou în curând.",
+    "switchUnsupportedBody": "Această versiune de iOS nu poate traduce în {{language}}, așa că folosești în continuare {{previous}}.",
+    "switchDeviceUnsupportedBody": "Acest dispozitiv nu poate traduce articolele de știri în nicio limbă, așa că aplicația folosește engleza. {{language}} ar lăsa articolele netraduse.",
+    "translationUnavailableOnThisDevice": "Acest dispozitiv nu poate traduce articolele de știri în {{language}}. Se afișează engleza.",
+    "phoneGuideBody": "Nu poți traduce articolele în limba ta? Întâi adaugă limba în setările telefonului.",
+    "phoneGuideWatch": "Ceas"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Verifică atestarea",
+    "attestationVerifyButton": "Rulează verificarea",
+    "attestationVerifying": "Se verifică…",
+    "attestationRerun": "Rulează din nou",
+    "attestationVerdictFailed": "Verificarea a eșuat",
+    "attestationVerdictIncomplete": "Parțial verificat",
+    "attestationVerdictVerified": "Verificat",
+    "attestationVerdictFailedDetail": "Ceva nu a trecut verificarea. Datele tale sunt în continuare criptate, dar hardware-ul nu a putut fi confirmat.",
+    "attestationVerdictIncompleteDetail": "Fiecare verificare pe care o facem a trecut. Unele verificări nu sunt deloc efectuate și sunt listate mai jos ca neverificate.",
+    "attestationError": "Nu s-a putut obține un raport de atestare. Verifică conexiunea și încearcă din nou.",
+    "attestationNotRunYet": "Nu a fost rulată încă.",
+    "attestationFailOpenNotice": "Aceste rezultate sunt afișate pentru transparență și nu blochează încă nimic.",
+    "attestationCheckQuoteStructure": "Citatul are o structură corectă Intel TDX",
+    "attestationCheckReportDataKey": "Cheia de criptare este inclusă în citat",
+    "attestationCheckFreshness": "Citatul este proaspăt (nu este o reluare)",
+    "attestationCheckSigningAlgo": "Algoritmul de semnare se potrivește cu cheia",
+    "attestationCheckQeReportSignature": "Enclava de citare este semnată de Intel",
+    "attestationCheckAttestationKeyBinding": "Cheia de semnare este legată de enclava de citare",
+    "attestationCheckQuoteSignature": "Semnătura citatului este validă",
+    "attestationCheckPckChain": "Lanțul de certificate Intel este valid",
+    "attestationCheckRootCaPin": "Lanțul se ancorează în certificatul rădăcină Intel",
+    "attestationCheckTcbStatus": "Nivelul de patch al platformei este actual",
+    "attestationCheckGpuAttestation": "Atestarea GPU",
+    "attestationNotCheckedLabel": "neverificat",
+    "attestationGpuNotice": "Rezultatul semnat de NVIDIA arată că GPU-uri NVIDIA autentice au răspuns la această verificare. Nu arată că aceste GPU-uri sunt conectate la hardware-ul securizat.",
+    "attestationScopeNotice": "Aceasta verifică AI-ul din cloud pe care Mera îl folosește acum. Un rezultat bun aici nu acoperă fiecare cerere pe care o face Mera.",
+    "title": "Protocolul Mera",
+    "webSearchTitle": "Căutare pe web în chat",
+    "extractedMetadataPanelHeading": "Metadate extrase",
+    "extractedMetadataEventTypeLabel": "Tipul evenimentului",
+    "extractedMetadataPlacesLabel": "Locuri",
+    "extractedMetadataEntitiesLabel": "Entități",
+    "extractedMetadataCaption": "Extras de AI, nu este un fapt verificat",
+    "ramLabel": "6 GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "Cip A15 sau mai nou",
+    "modeUpdatedOnDeviceTitle": "Trecut pe telefon",
+    "modeUpdatedOnDeviceDescription": "Mera AI rulează acum pe telefonul tău. Știrile vin în continuare de pe serverele Mera.",
+    "modeUpdatedCloudTitle": "Trecut în cloud",
+    "modeUpdatedCloudDescription": "Mera Protocol folosește acum procesarea în cloud, criptată de la un capăt la altul.",
+    "settingUpdateFailedTitle": "Actualizarea nu a reușit",
+    "settingUpdateFailedDescription": "Nu am reușit să actualizăm modul de procesare. Încearcă din nou.",
+    "deleteFailedTitle": "Nu s-a putut șterge",
+    "deleteFailedDescription": "Modelul nu a fost șters. Încearcă din nou.",
+    "loadFailedDescription": "Nu am putut încărca setările Mera Protocol.",
+    "loadFailedTitle": "Încărcarea nu a reușit",
+    "speedTitle": "Viteza pe acest telefon",
+    "speedResetNote": "Măsurat la ultima sincronizare. Se resetează când aplicația repornește.",
+    "bgRefreshTitle": "Reîmprospătare în fundal",
+    "bgRefreshCloudIos": "Mera primește articole noi cât timp aplicația este închisă și începe să le clasifice pentru tine. Telefonul tău decide când se întâmplă asta. Poate să nu ruleze în modul Economisire energie sau când Reîmprospătarea în fundal este oprită. Consumă puțină baterie și trafic de date, precum și o parte din lectura zilnică a Mera pentru tine. Asta nu schimbă Backup-ul. Nu se trimite nimic în plus față de ce folosește deja Mera când aplicația este deschisă.",
+    "bgRefreshCloudAndroid": "Mera primește articole noi cât timp aplicația este închisă și începe să le clasifice pentru tine. Telefonul tău decide când se întâmplă asta. Poate să nu ruleze când Economisirea bateriei este activată. Consumă puțină baterie și trafic de date, precum și o parte din lectura zilnică a Mera pentru tine. Asta nu schimbă Backup-ul. Nu se trimite nimic în plus față de ce folosește deja Mera când aplicația este deschisă.",
+    "bgRefreshOnDevice": "Mera primește articole noi cât timp aplicația este închisă. Telefonul tău le clasifică atunci când deschizi aplicația. Consumă puțină baterie și trafic de date. Asta nu schimbă Backup-ul.",
+    "cantRun": "Acest telefon nu o poate rula",
+    "chatGroup": "Chat",
+    "encrypted": "Criptat. Mera nu îl poate citi.",
+    "webSearchShort": "Doar cuvintele căutării părăsesc telefonul, prin serverul Mera. Motorul de căutare nu află niciodată cine ești.",
+    "whileClosed": "Cât timp Mera este închisă",
+    "modelRowReady": "{{name}}, {{size}}, descărcat",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licență: Apache 2.0",
+    "downloadAction": "Descarcă ({{size}})",
+    "downloadingOf": "Se descarcă {{done}} din {{total}} GB",
+    "cancelDownloadAction": "Anulează descărcarea",
+    "tryAgain": "Încearcă din nou",
+    "cellularTitle": "Descarci pe date mobile?",
+    "cellularBody": "Asta consumă {{size}} din trafic.",
+    "cellularConfirm": "Descarcă",
+    "cellularWait": "Așteaptă Wi-Fi",
+    "freeUpToDownload": "Eliberează {{size}} ca să descarci.",
+    "errorFinish": "Descărcarea nu s-a terminat. Încearcă din nou.",
+    "errorFile": "O parte din descărcare nu a ajuns corect. Încearcă din nou.",
+    "errorSpace": "Nu este suficient spațiu. Eliberează {{size}} și încearcă din nou.",
+    "speedRanking": "Clasificare: {{seconds}} s per articol",
+    "speedNotes": "Motive: {{seconds}} s per articol",
+    "nativeDeviceNotEligible": "Acest telefon nu acceptă {{name}}.",
+    "nativeNotEnabled": "Activează {{name}} în Setări ca să-l folosești.",
+    "nativeNotReady": "{{name}} încă se pregătește. Încearcă mai târziu.",
+    "nativeAppLanguage": "{{name}} nu acceptă încă limba actuală a Mera.",
+    "nativeDeviceLanguage": "{{name}} nu acceptă încă limba acestui telefon.",
+    "nativeOsTooOld": "{{name}} are nevoie de o versiune mai nouă a software-ului acestui telefon.",
+    "nativeUnknown": "{{name}} nu este disponibil momentan.",
+    "speedLoad": "Timp de încărcare: {{seconds}} s",
+    "speedRefused_one": "{{name}} a refuzat {{count}} cerere",
+    "speedRefused_few": "{{name}} a refuzat {{count}} cereri",
+    "speedRefused_other": "{{name}} a refuzat {{count}} de cereri",
+    "modelsWaitingNative": "Mera folosește cloud privat până când {{name}} este gata.",
+    "relevanceTitle": "Model de relevanță Mera",
+    "modelQueued": "În așteptare pentru descărcare",
+    "deleteModelTitle": "Ștergi {{name}}?",
+    "deleteRelevanceBody": "Asta îl elimină ({{size}}) de pe acest telefon. Mera va folosi cloud privat.",
+    "nativeNeedsUpdate": "{{name}} are nevoie de o actualizare de sistem. Caută actualizări în Setări.",
+    "builtInReady": "Gata pe acest telefon",
+    "builtInRequirement": "{{name}} pe acest telefon",
+    "notesGroup": "Motive",
+    "skipNotesTitle": "Omite motivele",
+    "skipNotesHelp": "Mera clasifică știrile fără să scrie de ce fiecare articol apare în Feed-ul tău. Articolele noi apar mai repede.",
+    "fallbackNoticeTitle": "Mera folosește cloud privat deocamdată",
+    "fallbackNoticeBody": "Pe acest telefon nu este disponibil momentan. Deschide Setări, apoi Mera Protocol, ca să vezi motivul.",
+    "howRuns": "Cum rulează Mera",
+    "helpLabel": "Despre {{topic}}",
+    "inUseCloud": "Mera folosește cloud privat până când este configurat asta.",
+    "onPhoneIntro": "Mera AI rulează pe acest telefon, cu lectură nelimitată.",
+    "stepModelTitle": "Mera AI pentru acest telefon",
+    "stepOnTitle": "Rulează pe acest telefon",
+    "stepChatTitle": "Chat Mera",
+    "turnOn": "Activează",
+    "chatInCloudTitle": "Folosește cloud privat pentru chat",
+    "chatInCloudNote": "Un model mai capabil pentru chat, cu căutare pe web și verificări de fapte. Rulează în cloud privat, criptat, deci Mera nu îl poate citi. Feed-ul tău rămâne pe acest telefon.",
+    "webSearchLine": "Doar cuvintele căutării părăsesc telefonul.",
+    "helpWebSearchOff": "Dezactivează asta și chatul Mera nu va căuta pe web.",
+    "skipNotesLine": "Articolele noi apar mai repede.",
+    "bgRefreshLine": "Primește articole noi cât timp Mera este închisă.",
+    "cantRunHelpTitle": "Ce cere Pe acest telefon",
+    "cantRunHelpIntro": "Pe acest telefon are nevoie de toate acestea. Mera continuă să ruleze în cloud privat.",
+    "thisPhoneValue": "Acest telefon: {{value}}",
+    "checkMet": "îndeplinit",
+    "checkNotMet": "neîndeplinit",
+    "helpModesCloud": "Cloud privat: Mera AI rulează pe servere sigure, criptat, deci Mera nu îți poate citi datele. Planul tău stabilește cât citește Mera pe zi.",
+    "helpModesPhone": "Pe acest telefon: Mera AI rulează pe telefonul tău, iar lectura este nelimitată. Știrile vin în continuare de pe serverele Mera. Aceasta este în Beta.",
+    "helpModesVerify": "Verifică atestarea confirmă semnătura Intel din raportul cloudului și că datele tale sunt criptate cu cheia din acel raport.",
+    "attestationCheckDeployedSoftware": "Proxy-ul corespunde configurației publice a NEAR",
+    "attestationDeployedSoftwareNotice": "Aici se arată ce imagine de proxy spune NEAR că a instalat. Nu arată ce face software-ul acela cu datele tale.",
+    "attestationStatusPassed": "trecut",
+    "attestationStatusFailed": "eșuat",
+    "attestationModelError": "Nu am putut prelua raportul acestui model.",
+    "attestationDetailsTitle": "Detalii",
+    "attestationDetailCheckedAt": "Verificat la",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Cheie de criptare",
+    "attestationDetailAlgorithm": "Algoritm",
+    "attestationDetailComposeHash": "Hash Compose",
+    "attestationDetailOsImageHash": "Hash-ul imaginii OS (raportat, nerevizuit)",
+    "attestationDetailPatchLevel": "Nivel de patch al platformei",
+    "attestationDetailGpuCount": "GPU-uri",
+    "attestationDetailProxyImage": "Imagine proxy",
+    "attestationDetailComposeFile": "Fișier Compose",
+    "attestationDetailComposeTag": "Etichetă Compose",
+    "attestationDetailComposeCommit": "Commit Compose",
+    "attestationCopyDetails": "Copiază detaliile",
+    "attestationCopied": "Copiat",
+    "providers": {
+      "openA11y": "Deschide site-ul {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Exportă istoricul de citire",
+    "exportHistoryDescription": "Ultimele 30 de zile, în JSON: articole, publicații și timpul mediu de la publicare până la citire",
+    "exportHistorySubject": "Istoricul meu de citire Mera (JSON)",
+    "exporting": "Se exportă…",
+    "exportHistoryEmptyTitle": "Nimic de exportat încă",
+    "exportHistoryEmptyDescription": "Nu ai citit niciun articol în ultimele 30 de zile.",
+    "factsModalDescription": "Șterge faptele pe care le-ai adăugat și subiectele generate din ele. Locurile salvate împreună cu faptele tale se șterg și ele. Locurile adăugate manual rămân. Faptele tale sunt stocate pe acest dispozitiv, nu pe serverele Mera. Expresiile de subiect sunt trimise când aduci știri și sunt păstrate în cache pe serverele noastre fără ID de utilizator, așa că nimic de acolo nu arată că ele au fost ale tale. Fluxul de articole se șterge și el, deoarece este construit din aceste subiecte.",
+    "viewingHistoryModalDescription": "Șterge jurnalul local al articolelor pe care le-ai deschis. Cardul „Publicațiile pe care le-ai citit” din fila Surse și istoricul pe publicație vor reveni la gol. Poveștile citite pot apărea din nou în Fluxul tău. Nimic altceva nu este afectat, iar datele de pe server nu sunt atinse, deoarece serverele Mera nu au avut niciodată aceste date.",
+    "deletedTitle": "Date șterse",
+    "deletedDescription": "Datele selectate au fost șterse cu succes.",
+    "errorTitle": "Eroare",
+    "errorDescription": "Nu s-au putut șterge datele. Încearcă din nou.",
+    "keeps": {
+      "title": "Ce păstrează Mera despre tine",
+      "plan": "Abonamentul tău. Înregistrările de facturare din App Store sau Google Play sunt păstrate atât timp cât impune legea.",
+      "signInRecordIos": "O înregistrare de autentificare pentru acest telefon, ștearsă odată cu contul tău. Verificarea Apple că aplicația este cea reală nu este păstrată.",
+      "signInRecordAndroid": "O înregistrare de autentificare pentru acest telefon, nu ID-ul telefonului tău, ștearsă odată cu contul tău. Verificarea Google că aplicația este cea reală nu este păstrată.",
+      "signInRecordGeneric": "O înregistrare de autentificare pentru acest telefon, ștearsă odată cu contul tău. Verificarea Apple sau Google că aplicația este cea reală nu este păstrată.",
+      "usage": "Cât text criptat a trimis Mera spre a fi citit pentru tine în fiecare zi și în câte cereri (niciodată textul în sine), câte articole au fost trimise pe acest telefon în fiecare zi, când ai atins citirea zilnică a abonamentului tău și în ce zile ai folosit Mera. Este păstrat timp de 90 de zile. Autentificările nu păstrează adresa IP sau detaliile browserului.",
+      "topics": "Expresii de subiect, stocate doar prin textul lor, fără nimic care să le lege de tine, și șterse după 14 zile neutilizate.",
+      "privacyLink": "Citește politica de confidențialitate"
+    },
+    "backupHint": "O copie criptată, ca un telefon nou să nu pornească de la zero",
+    "clearHistoryHint": "Pe acest telefon",
+    "clearHistoryTitle": "Șterge istoricul de citire",
+    "clearProfileHint": "Faptele tale, subiectele lor și locurile salvate împreună cu ele",
+    "clearProfileTitle": "Șterge profilul",
+    "deleteAccountHint": "Contul tău și tot ce păstrează Mera pe acest telefon. Un abonament din magazin continuă să ruleze până îl anulezi în App Store sau Google Play. Această acțiune nu poate fi anulată.",
+    "deleteGroup": "Șterge",
+    "exportHint": "Ultimele 30 de zile, în JSON",
+    "intro": "Fă o copie de rezervă a ceea ce păstrează Mera pe acest telefon, uită-te la ea, ia-o cu tine sau șterge-o.",
+    "lookAndTake": "Uită-te și ia",
+    "askBeforeTopicDelete": "Întreabă înainte de a șterge un subiect",
+    "askBeforeTopicDeleteHint": "Mera îți cere confirmarea de fiecare dată când ștergi un subiect dintr-unul dintre faptele tale.",
+    "exportHistoryWindowNote_one": "Acest export acoperă doar ultima zi de citire. Intrările mai vechi sunt șterse automat de pe acest dispozitiv și nu au fost trimise niciodată serverelor Mera.",
+    "exportHistoryWindowNote_few": "Acest export acoperă doar ultimele {{count}} zile de citire. Intrările mai vechi sunt șterse automat de pe acest dispozitiv și nu au fost trimise niciodată serverelor Mera.",
+    "exportHistoryWindowNote_other": "Acest export acoperă doar ultimele {{count}} de zile de citire. Intrările mai vechi sunt șterse automat de pe acest dispozitiv și nu au fost trimise niciodată serverelor Mera.",
+    "meterTitle": "Date pe acest telefon",
+    "meterLine": "Mera folosește {{used}}. {{free}} liberi pe acest telefon.",
+    "meterUsedOnly": "Mera folosește {{used}}.",
+    "meterDatabase": "Articole și profil",
+    "meterBackup": "Copie de rezervă"
+  },
+  "backup": {
+    "title": "Copie de rezervă",
+    "errorTitle": "Ceva n-a mers",
+    "errorDescription": "Nu a funcționat. Verifică conexiunea și încearcă din nou.",
+    "working": "Se lucrează…",
+    "continue": "Continuă",
+    "offDescription": "O copie criptată a profilului, a articolelor salvate și a istoricului tău, ca un telefon nou să nu pornească de la zero. Doar codul tău de recuperare o poate deschide.",
+    "adoptTitle": "Introdu codul de recuperare",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Codul nu este corect",
+    "codeWrong": "Verifică-l din nou. Fiecare caracter contează, în afară de spații și majuscule.",
+    "codeTitle": "Codul tău de recuperare",
+    "codeDescription": "Notează-l și păstrează-l într-un loc sigur. Este singurul lucru care poate deschide copia ta de rezervă. Dacă îl pierzi, nimeni nu îți poate recupera datele, nici noi.",
+    "shareCode": "Trimite sau salvează codul",
+    "codeSaved": "Mi-am salvat codul de recuperare",
+    "whereTitle": "Unde să o păstrezi",
+    "whereDescription": "Copia este criptată în orice caz. Aici se decide doar cine o stochează.",
+    "icloud": "iCloud",
+    "icloudReady": "Folosește spațiul tău din iCloud",
+    "icloudUnavailable": "Conectează-te la iCloud pe acest dispozitiv ca să folosești asta",
+    "icloudHiddenFolder": "În spațiul privat iCloud al acestei aplicații, nu în fișierele tale din iCloud Drive",
+    "drive": "Google Drive",
+    "driveReady": "Folosește spațiul tău din Google Drive",
+    "driveConnect": "Atinge ca să îți conectezi contul Google",
+    "driveHiddenFolder": "În spațiul ascuns al aplicațiilor din Drive. Nu îl vei vedea printre fișierele tale, doar în setările Drive, Gestionează aplicațiile.",
+    "driveFailedTitle": "Nu s-a putut conecta Google Drive",
+    "driveFailed": "Google nu te-a putut autentifica. Încearcă din nou peste puțin timp.",
+    "driveMisconfigured": "Autentificarea Google nu este configurată pentru această versiune a aplicației.",
+    "drivePlayServices": "Acest dispozitiv are nevoie de serviciile Google Play actualizate ca să folosească Drive.",
+    "whenTitle": "Cât de des",
+    "cadence": {
+      "off": "Oprit",
+      "daily": "În fiecare zi",
+      "weekly": "În fiecare săptămână",
+      "manual": "Doar când apăs"
+    },
+    "cadenceHint": {
+      "daily": "Aproximativ o dată pe zi, de obicei peste noapte",
+      "weekly": "Aproximativ o dată pe săptămână, de obicei peste noapte",
+      "manual": "Nimic nu rulează de la sine"
+    },
+    "statusProvider": "Se face copia de rezervă în {{provider}}",
+    "statusLast": "Ultima copie de rezervă {{when}}",
+    "statusNever": "Nicio copie de rezervă salvată încă",
+    "statusStale": "Ultima ta copie de rezervă are {{days}} zile. Salvează una nouă.",
+    "runNow": "Fă copia de rezervă acum",
+    "runNowHint": "Folosește asta dacă copia automată nu a rulat",
+    "restore": "Restaurează dintr-o copie de rezervă",
+    "restoreEmpty": "Nu s-au găsit copii de rezervă aici. Dacă ai folosit înainte alt cont Google sau alt cont iCloud, conectează-te cu acela.",
+    "restoreConfirmTitle": "Înlocuiești datele de pe acest dispozitiv?",
+    "restoreConfirmDescription": "Faptele, subiectele, articolele salvate și istoricul de citire de pe acest telefon vor fi înlocuite cu ce este în copia de rezervă. Conversațiile tale rămân cum sunt. Nu poți anula asta. Contul și abonamentul tău nu sunt afectate.",
+    "restoreConfirmAction": "Înlocuiește",
+    "turnOff": "Oprește copia de rezervă",
+    "turnOffConfirm": "Copiile de rezervă se opresc, iar acest dispozitiv uită codul tău de recuperare. Copiile deja salvate rămân unde sunt, iar ca să le deschizi din nou vei avea nevoie de codul pe care l-ai notat.",
+    "turnOffAction": "Oprește",
+    "doneTitle": "Copia de rezervă este gata",
+    "doneDescription_one": "{{count}} element salvat.",
+    "doneDescription_few": "{{count}} elemente salvate.",
+    "doneDescription_other": "{{count}} de elemente salvate.",
+    "restoredTitle": "Restaurare finalizată",
+    "restoredDescription_one": "{{count}} element restaurat pe acest dispozitiv.",
+    "restoredDescription_few": "{{count}} elemente restaurate pe acest dispozitiv.",
+    "restoredDescription_other": "{{count}} de elemente restaurate pe acest dispozitiv.",
+    "backgroundRestricted": "Actualizarea în fundal este dezactivată, așa că backup-urile nu pot rula singure. Apasă Fă backup acum sau activeaz-o din setările dispozitivului.",
+    "restoreWhereTitle": "Unde este backup-ul tău",
+    "restoreWhereDescription": "Alege locul unde l-ai salvat. Vei vedea ce există acolo înainte ca ceva să fie înlocuit.",
+    "restartNeeded": "Datele tale sunt înapoi. Închide și redeschide aplicația ca să le vezi.",
+    "statusFromCloud": "Ultimul backup {{when}}, găsit în {{provider}}",
+    "statusFailed": "Ultimul backup a eșuat pe {{when}}",
+    "accepted": "Acceptat",
+    "change": "Schimbă",
+    "codeSavedHint": "Salvat. Atinge Arată ca să-l vezi din nou.",
+    "finish": "Finalizează configurarea",
+    "foundDate": "Backup din {{date}}",
+    "foundIn": "Găsit în {{place}}",
+    "restoreBody": "Telefon nou? Readu un backup făcut înainte. Ai nevoie de codul de recuperare.",
+    "restoreCodeHint": "Codul pe care l-ai notat când ai configurat backup-ul.",
+    "restoreReplaces": "Înlocuiește profilul, articolele salvate și istoricul de pe acest telefon.",
+    "restoringHint": "Ține Mera deschisă pe Wi-Fi. Durează un minut sau două.",
+    "restoringTitle": "Se restaurează datele tale",
+    "schedule": "Program: {{cadence}}",
+    "show": "Arată",
+    "startRestoring": "Începe restaurarea",
+    "stepSaved": "Salvat",
+    "where": "Unde",
+    "restoreSourceIcloud": "Backup-uri făcute pe un iPhone conectat la acest iCloud",
+    "restoreSourceDrive": "Backup-uri făcute pe orice telefon, iPhone sau Android"
+  },
+  "preferences": {
+    "notifications": "Notificări",
+    "meraProtocol": "Mera Protocol",
+    "privacyPolicy": "Politica de confidențialitate",
+    "termsOfService": "Termeni și condiții",
+    "contentPolicy": "Politica de conținut",
+    "support": "Vorbește cu suportul",
+    "faq": "Întrebări frecvente",
+    "reportBug": "Raportează o eroare",
+    "deleteAccount": "Șterge contul",
+    "logout": "Deconectare",
+    "signOutModalTitle": "Deconectare",
+    "signOutConfirm": "Dacă te deconectezi, se șterge tot ce este salvat pe acest dispozitiv: articolele salvate, istoricul de citire, subiectele urmărite și personalizarea. Va trebui să te conectezi din nou ca să folosești Mera.",
+    "signOut": "Deconectează-te",
+    "continue": "Continuă",
+    "finalConfirmation": "Confirmare finală",
+    "absolutelySure": "Ești absolut sigur?",
+    "yesDeleteAccount": "Da, șterge contul",
+    "deletionFailedTitle": "Ștergerea a eșuat",
+    "deletionFailedDescription": "A apărut o problemă la ștergerea contului. Te rugăm să încerci din nou.",
+    "deleteAccountConfirmGrace": "Contul tău va fi programat pentru ștergere și șters definitiv după 30 de zile. Acest telefon nu se mai poate conecta la el. Nu poți anula această acțiune.",
+    "deleteAccountWarningGrace": "⚠️ După 30 de zile, datele contului tău sunt șterse definitiv. Înregistrările de facturare se păstrează 8 ani după ultima modificare, din motive contabile. Nu poți anula această acțiune.",
+    "finalConfirmationBodyGrace": "Contul tău va fi programat pentru ștergere definitivă în 30 de zile.",
+    "accountDeletionScheduledTitle": "Ștergere programată",
+    "accountDeletionScheduledDescription": "Contul tău va fi șters definitiv în 30 de zile.",
+    "signedOutTitle": "Deconectat",
+    "signedOutDescription": "Te-ai deconectat cu succes.",
+    "logoutFailedTitle": "Deconectarea a eșuat",
+    "logoutFailedDescription": "A apărut o problemă la deconectare. Te rugăm să încerci din nou.",
+    "rateApp": "Evaluează Mera News"
+  },
+  "settings": {
+    "groupHelp": "Ajutor",
+    "groupAccount": "Cont",
+    "languageRow": "Limbă"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Fapt șters",
+    "factDeletedDescription": "Faptul și subiectele urmărite au fost eliminate.",
+    "deleteFailedTitle": "Ștergerea a eșuat",
+    "deleteFailedDescription": "Nu am putut șterge faptul. Te rugăm să încerci din nou.",
+    "deleteFactTitle": "Șterge faptul",
+    "deleteFactConfirm": "Sigur vrei să ștergi acest fapt?",
+    "deleteFactWarning": "Subiectele lui și știrile găsite pentru ele se șterg și ele, iar Mera nu mai caută știri despre el.",
+    "yesDelete": "Da, șterge",
+    "addTopic": "Adaugă subiect",
+    "addTopicDescription": "Introdu subiectul pe care vrei să-l urmărești pentru acest fapt. Aplicația găsește știri pe baza subiectului tău și înțelege relevanța lor în raport cu faptul.",
+    "addTopicPlaceholder": "ex. reglementarea IA în Europa",
+    "adding": "Se adaugă...",
+    "generateMoreTopicsFailedTitle": "Generarea subiectelor a eșuat",
+    "generateMoreTopicsFailedDescription": "Nu am putut genera subiecte noi. Te rugăm să încerci din nou.",
+    "starterPlan": "Planul Starter",
+    "individualPlan": "Planul Individual",
+    "professionalPlan": "Planul Profesional",
+    "retryTopicGeneration": "Reîncearcă"
+  },
+  "errors": {
+    "somethingWentWrong": "Ceva nu a mers bine",
+    "unexpectedError": "A apărut o eroare neașteptată. Te rugăm să încerci din nou.",
+    "failedToLoad": "Nu s-a putut încărca",
+    "errorLoadingContent": "Eroare la încărcarea conținutului",
+    "networkError": "Nu ne putem conecta la server. Verifică conexiunea și încearcă din nou.",
+    "feedError": "Nu am putut încărca fluxul tău. Te rugăm să încerci din nou.",
+    "accountRestricted": "Cont restricționat",
+    "accountRestrictedDescription": "Contul tău a fost restricționat. Te rugăm să contactezi suportul.",
+    "scoring": {
+      "offline": {
+        "title": "Ești offline",
+        "message": "Nu putem ajunge la server ca să alegem știri pentru tine. Verifică conexiunea: fluxul tău se va actualiza singur când revii online."
+      },
+      "server": {
+        "title": "Serviciu indisponibil",
+        "message": "Nu am putut ajunge la serviciul de știri. De obicei e scurt: continuăm să încercăm, iar fluxul tău se va actualiza singur."
+      },
+      "generic": {
+        "title": "Nu am putut actualiza fluxul",
+        "message": "Ceva nu a mers bine la alegerea știrilor pentru tine. Continuăm să încercăm: trage în jos pentru reîmprospătare dacă persistă."
+      }
+    },
+    "accountRestrictedContact": "Scrie suportului",
+    "networkErrorBody": "Nu ne putem conecta. Verifică, te rog, conexiunea la internet.",
+    "networkErrorTitle": "Eroare de rețea"
+  },
+  "download": {
+    "modelDownloading": "Se descarcă modelele Mera",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Descărcare finalizată",
+    "failedTitle": "Descărcarea a eșuat",
+    "failedConnection": "Verifică conexiunea și încearcă din nou.",
+    "failedServer": "Serverul de descărcare a avut o problemă. Încearcă din nou mai târziu.",
+    "failedDamaged": "Descărcarea s-a defectat. Încearcă din nou.",
+    "onDeviceReady": "Mera rulează acum pe acest telefon.",
+    "failedSpace": "Nu e suficient spațiu pe acest telefon. Eliberează spațiu și încearcă din nou.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Modelul de relevanță Mera este pe acest telefon."
+  },
+  "chat": {
+    "startingChat": "Se pornește conversația...",
+    "loadingModel": "Se încarcă modelul AI...",
+    "loadingModelProgress": "Se încarcă modelul AI... {{percent}}%",
+    "reloadingModel": "Se reîncarcă modelul AI... {{percent}}%",
+    "inferenceError": "Momentan avem probleme să ajungem la serviciul Mera. Încearcă din nou peste puțin timp.",
+    "send": "Trimite",
+    "streamingLabels": {
+      "adaptingFeed": "Se adaptează fluxul",
+      "analyzing": "Se analizează",
+      "buildingProfile": "Se construiește profilul",
+      "calibrating": "Se calibrează",
+      "connectingDots": "Se leagă punctele",
+      "contextualizing": "Se contextualizează",
+      "detectingPatterns": "Se detectează tipare",
+      "discoveringThemes": "Se descoperă teme",
+      "evaluatingSignals": "Se evaluează semnalele",
+      "learningPreferences": "Se învață preferințele",
+      "mappingInterests": "Se mapează interesele",
+      "optimizing": "Se optimizează",
+      "personalizing": "Se personalizează",
+      "processing": "Se procesează",
+      "refiningTaste": "Se rafinează gustul",
+      "synthesizing": "Se sintetizează",
+      "tuningRelevance": "Se ajustează relevanța",
+      "understanding": "Se înțelege",
+      "updatingModel": "Se actualizează modelul",
+      "weighingTopics": "Se cântăresc subiectele"
+    },
+    "hideKeyboard": "Ascunde tastatura",
+    "stop": "Oprește",
+    "stopped": "Oprit",
+    "replyLeakFallback": "Am înțeles. Mai vrei să adaugi ceva?",
+    "replyProcessFallback": "Scuze, nu am reușit. Poți să spui din nou?",
+    "cloudOnlyNotice": "Asta necesită cloudul privat Mera. Poți schimba din Setări, la Mera Protocol.",
+    "onDeviceBetaNote": "Pe acest telefon este în Beta, deci răspunsurile pot fi mai lente sau mai puțin precise.",
+    "statusWarming": "Se pregătește",
+    "statusReady": "Gata",
+    "statusError": "Eroare",
+    "turnNoAnswer": "Nu am putut face asta. Încearcă să întrebi altfel.",
+    "turnFailed": "Nu s-a terminat. Încearcă din nou.",
+    "tryingAgain": "Se încearcă din nou",
+    "factRemovedLine": "Am șters {{facts}} pentru că nu am găsit subiecte de știri. Ce vrei să salvez în loc?",
+    "turnInterrupted": "Răspunsul Mera s-a oprit când ai părăsit aplicația.",
+    "replyUnfinished": "Nefinalizat"
+  },
+  "personaChat": {
+    "introMessage": "Salut, sunt Mera.\n\nSpune-mi despre viața ta: unde locuiești, ce faci, la cine ții. Îți voi găsi știrile care te privesc. Orice altceva vrei, putem urmări ca subiecte.\n\nÎmpărtășește cât vrei sau cât de puțin vrei. Ce îmi spui rămâne pe acest telefon. Nimeni nu are acces la datele tale decât tu."
+  },
+  "floatingChat": {
+    "close": "Închide",
+    "title": "Mera",
+    "aboutThisStory": "DESPRE ACEASTĂ POVESTE",
+    "earlierConversation": "Conversație anterioară",
+    "factSavedTitle": "Salvat în persona ta",
+    "factDeletedTitle": "Șters din persona ta",
+    "factUpdatedTitle": "Preferințe actualizate",
+    "chipAddLocation": "Adaugă unde locuiesc",
+    "chipAddLocationMessage": "Vreau să-ți spun unde locuiesc",
+    "chipShowFacts": "Arată-mi datele mele",
+    "chipShowFactsMessage": "Ce știi acum despre mine?",
+    "chipHelpSetup": "Ajută-mă să configurez",
+    "chipHelpSetupMessage": "Ajută-mă să configurez persona mea",
+    "chipDataHandling": "Cum sunt tratate datele mele?",
+    "chipDataHandlingMessage": "Cum tratează Mera datele mele?",
+    "newChat": "Conversație nouă",
+    "inputPlaceholder": "Scrie un mesaj...",
+    "viewPreviousMessages": "Vezi mesajele anterioare",
+    "requestUnblock": {
+      "button": "Cere deblocare",
+      "pendingButton": "În așteptare",
+      "refreshButton": "Reîmprospătează",
+      "modalTitle": "Cere deblocarea contului",
+      "warningText": "Istoricul conversației care a dus la blocare va fi trimis echipei noastre pentru verificare. Dacă încălcarea se dovedește gravă, contul tău poate fi închis. Explică mai jos ce s-a întâmplat.",
+      "feedbackPlaceholder": "Spune-ne ce s-a întâmplat și de ce contul tău ar trebui deblocat...",
+      "submit": "Trimite cererea",
+      "submitting": "Se trimite...",
+      "submittedConfirmation": "Cererea ta a fost trimisă și așteaptă verificarea. Vom verifica din nou starea ta când apeși Reîmprospătează.",
+      "alreadyPending": "Ai deja o cerere de deblocare în așteptarea verificării.",
+      "error": "Nu am putut trimite cererea. Încearcă din nou."
+    },
+    "topicGenFailed": "Nu am putut genera subiecte pentru asta.",
+    "topicGenRetry": "Reîncearcă",
+    "aiUsageNoticeGeneral": "Mera poate greși, așa că verifică tot ce este important.",
+    "factDeletePendingTitle": "Va fi șters din persona ta",
+    "saveAsWritten": "Salvează așa cum am scris",
+    "factDeleteRemove": "Șterge",
+    "factDeleteKeep": "Păstrează",
+    "factDeleteKept": "Nu s-a șters nimic.",
+    "topicsSavedHint": "Subiecte salvate! Spune-mi mai mult despre viața ta sau apasă {{close}} ca să începi să explorezi.",
+    "guidelinesAfter": ". Dacă detectează abuz, îți suspendă contul până ceri o reevaluare.",
+    "guidelinesBefore": "Vorbești cu Mera, o IA, nu cu o persoană. Mera respectă ",
+    "guidelinesLink": "regulile de conținut",
+    "aiSubtitle": "O IA, nu o persoană",
+    "aboutTitle": "Despre Mera",
+    "mayMistakes": "Mera poate greși, așa că verifică știrile importante la sursă.",
+    "cardWaitingHint": "Apasă o opțiune de mai sus sau scrie da",
+    "cardCancelled": "Bine, nu s-a schimbat nimic",
+    "changeUndone": "Anulat",
+    "cardTapHint": "Apasă o opțiune de mai sus."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Nu vreau articole ca acesta: \"{{title}}\". Ajută-mă să ajustez sugestiile.",
+    "intro": "Ce pot face pentru tine? Pot să-ți explic de ce ai primit această sugestie sau să te ajut să primești sugestii mai bune.",
+    "introArticle": "Cu ce te pot ajuta? Pot să te ajut să ajustezi sugestiile de știri pe baza acestui articol.",
+    "introLikeTuning": "Ți-a plăcut această știre. Spune-mi mai multe și îți voi ajusta fluxul.",
+    "introDislikeTuning": "Nu ți-a plăcut această știre. Spune-mi de ce și îți voi ajusta fluxul.",
+    "chipWhy": "De ce am primit această sugestie?",
+    "chipWhyMessage": "De ce am primit această sugestie?",
+    "chipDontWant": "Nu vreau această sugestie",
+    "chipDontWantMessage": "Nu vreau această sugestie. Ce ar trebui să schimbăm ca să nu mai primesc articole ca acesta?",
+    "chipMoreLikeThis": "Vreau mai multe de genul acesta",
+    "chipMoreLikeThisMessage": "Vreau mai multe articole ca acesta. Ar trebui să adaug ceva în profilul meu sau să urmăresc subiectul ca pe o poveste?",
+    "proposalTitle": "Modificări propuse",
+    "expectedEffects": "Efect așteptat",
+    "proposalConfirm": "Da, fă-o",
+    "proposalCancel": "Nu acum",
+    "proposalApplied": "Modificările au fost aplicate",
+    "proposalCancelled": "Anulat",
+    "proposalExpired": "Această propunere nu mai este activă",
+    "actionAddFact": "Adaugă informație",
+    "actionUpdateFact": "Actualizează informația",
+    "actionDeleteFact": "Elimină informația",
+    "actionAddTopics": "Adaugă subiecte",
+    "actionRemoveTopics": "Elimină subiecte",
+    "actionFeatureRequest": "Trimite o cerere de funcționalitate echipei Mera",
+    "actionShowLessTopic": "Arată mai puțin dintr-un subiect",
+    "actionShowMoreTopic": "Arată mai mult dintr-un subiect",
+    "actionDownRank": "Coboară un subiect în clasament",
+    "actionPublicationBoost": "Marchează o publicație ca preferată",
+    "actionPublicationDeprioritize": "Arată mai puțin dintr-o publicație",
+    "actionPublicationMute": "Marchează o publicație ca nepreferată",
+    "actionSourceScopeBoost": "Preferă sursele dintr-o țară",
+    "actionSourceScopeDeprioritize": "Arată mai puțin din sursele dintr-o țară",
+    "actionSuppress": "Filtrează o expresie",
+    "actionPinTopic": "Fixează un subiect",
+    "actionUnpinTopic": "Anulează fixarea unui subiect",
+    "actionRetireTopic": "Retrage un subiect",
+    "actionRetireSuppression": "Elimină un filtru",
+    "chooseOneHint": "Alege o opțiune",
+    "actionSetFactPlaces": "Schimbă de unde vin știrile pentru asta"
+  },
+  "publicationVisits": {
+    "badge_one": "Ai vizitat {{publication}} o dată în ultimele 30 de zile",
+    "badge_few": "Ai vizitat {{publication}} de {{count}} ori în ultimele 30 de zile",
+    "badge_other": "Ai vizitat {{publication}} de {{count}} de ori în ultimele 30 de zile",
+    "tooltipA11y": "Despre istoricul de citire",
+    "tooltipIntro": "Mera ține evidența obiceiurilor tale de citire. Această evidență rămâne pe dispozitivul tău, iar serverele Mera nu o văd niciodată.",
+    "tooltipLink": "Vezi aici tot istoricul tău de citire."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Salvat",
+    "removedToastTitle": "Eliminat",
+    "saveAction": "Salvează",
+    "removeAction": "Elimină din salvate",
+    "savedToastMessage": "Adăugat la Citește mai târziu",
+    "removedToastMessage": "Eliminat din salvate",
+    "emptyTitle": "Nimic salvat încă",
+    "archiveAction": "Arhivează",
+    "moveToArchive": "Mută în Arhivă",
+    "moveToReadLater": "Mută în Citește mai târziu",
+    "movedToArchive": "Mutat în Arhivă",
+    "movedToReadLater": "Mutat în Citește mai târziu",
+    "archivedToastMessage": "Adăugat în Arhivă",
+    "removeShort": "Elimină"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Este necesară actualizarea",
+    "updateRequiredBody": "Actualizează Mera la ultima versiune ca să continui.",
+    "updateCta": "Actualizează"
+  },
+  "feedback": {
+    "submitButtonLabel": "Trimite",
+    "cancelButtonLabel": "Anulează",
+    "messageLabel": "Descriere",
+    "messagePlaceholder": "Care este problema? Ce așteptai?",
+    "isRequiredLabel": "(obligatoriu)",
+    "successMessageText": "Mulțumim pentru feedback!",
+    "addScreenshotButtonLabel": "Adaugă o captură de ecran",
+    "removeScreenshotButtonLabel": "Elimină captura de ecran",
+    "captureScreenshotButtonLabel": "Fă o captură de ecran",
+    "errorTitle": "Eroare",
+    "formError": "Completează toate câmpurile obligatorii.",
+    "captureScreenshotError": "Nu s-a putut face captura de ecran.",
+    "genericError": "Feedbackul nu a putut fi trimis din cauza unei erori neașteptate."
+  },
+  "observability": {
+    "title": "Observabilitate",
+    "noteTitle": "Datele tale, pe dispozitivul tău",
+    "noteBody": "Acest ecran citește direct baza de date de pe dispozitiv a Mera. Sunt datele care construiesc fluxul tău, afișate aici pentru vizibilitate și depanare. Serverele Mera nu stochează informațiile tale, istoricul tău de citire sau sugestiile construite din ele.",
+    "noteExceptions": "Excepții: profilul tău de cont (autentificare, plan, notificări, limbă) se sincronizează cu contul tău Mera, răspunsurile pe care le trimiți echipei Mera sunt păstrate împreună cu acesta, iar când AI în cloud este activat, informațiile tale sunt criptate pe acest dispozitiv înainte de a fi trimise pentru evaluare și verificarea subiectelor.",
+    "noteFooter": "Valorile de aici sunt brute și de diagnostic. Rândurile din flux se șterg singure după 48 de ore. Îți poți șterge informațiile, memoria cache a fluxului și istoricul vizualizărilor din Gestionare date.",
+    "articles": "Articole",
+    "relevant": "Relevante",
+    "unscored": "Neevaluate",
+    "scheduler": "Programator",
+    "dbTables": "Datele tale",
+    "table": "",
+    "rowsStatus": "Număr",
+    "schedulerTasks": "Sarcini în fundal",
+    "task": "Sarcină",
+    "status": "Stare",
+    "lastRun": "Ultima rulare",
+    "progress": "Progres",
+    "noTasksYet": "Nicio sarcină înregistrată încă",
+    "feed": "Flux de știri",
+    "feedFunnel": "Pâlnia fluxului",
+    "protocol": "AI pe dispozitiv",
+    "system": "Sistem",
+    "settings": "Setări",
+    "noSettings": "Nicio setare",
+    "notLoaded": "Neîncărcat",
+    "never": "Niciodată",
+    "running": "{{count}} în curs",
+    "failed": "{{count}} eșuate",
+    "pending": "{{count}} în așteptare"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} din {{total}} rânduri · {{cols}} coloane",
+    "rowsAndCols": "{{rows}} rânduri · {{cols}} coloane",
+    "tableEmpty": "Tabelul este gol",
+    "loadMore": "Încarcă următoarele {{count}}",
+    "allRowsLoaded": "Toate cele {{count}} rânduri au fost încărcate"
+  },
+  "sync": {
+    "fetchingTopics": "Caut știrile de azi pentru subiectele tale…",
+    "checkingForUpdates": "Verific dacă sunt actualizări…",
+    "downloadingArticles": "Descarc articolele…",
+    "savingArticles": "Salvez articolele…",
+    "analyzingRelevance": "Analizez relevanța…",
+    "upToDate": "Feedul tău este la zi",
+    "waitingForConnection": "Aștept conexiunea…",
+    "serverUnavailable": "Serverul nu este disponibil: încerc din nou în scurt timp",
+    "sessionExpired": "Sesiunea a expirat: te rugăm să te conectezi din nou",
+    "noTopics": "Adaugă subiecte ca să vezi știrile tale",
+    "storageFull": "Eliberează spațiu de stocare de pe dispozitiv și încearcă din nou",
+    "syncFailed": "Nu am putut încărca cel mai recent conținut. Trage în jos pentru a reîmprospăta."
+  },
+  "personaAudit": {
+    "title": "Modificări ale profilului tău",
+    "empty": "Nicio modificare încă. Pe măsură ce Mera îți ajustează profilul, fiecare modificare apare aici.",
+    "revertedBadge": "Anulat",
+    "revertConfirmTitle": "Anulezi această modificare?",
+    "revertConfirmBody": "Profilul tău revine la cum era înainte de această modificare.",
+    "revertConfirmCta": "Anulează",
+    "revertSuccessTitle": "Modificare anulată",
+    "revertSuccessBody": "Profilul tău a revenit la cum era.",
+    "revertFailedTitle": "Nu am putut anula",
+    "revertFailedBody": "Această modificare nu poate fi anulată acum.",
+    "sources": {
+      "nudge": "Sugestie",
+      "chat": "Chat",
+      "feedback": "Feedback",
+      "digest": "Rezumat",
+      "slider": "Manual",
+      "migration": "Configurare",
+      "user": "Tu",
+      "llm": "Detectat automat",
+      "unknown": "Sistem"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Ai ajustat ponderea subiectului",
+      "setFactWeight": "Ai ajustat ponderea interesului",
+      "setLocationWeight": "Ai ajustat ponderea locației",
+      "addTopic": "Subiect adăugat",
+      "addNegativeTopic": "Subiect pus pe mut",
+      "retireTopic": "Subiect eliminat",
+      "suppressTopic": "Subiect ascuns",
+      "addSuppression": "Filtru adăugat",
+      "setHighPriority": "Prioritate setată",
+      "setPublicationPref": "Preferință pentru publicație",
+      "nudgeSubscribePublication": "Sugestie de publicație",
+      "nudgeBrowseRelated": "Sugestie de subiect asemănător",
+      "reassignTopic": "Subiect reatribuit",
+      "mergeFacts": "Interese combinate",
+      "revertChange": "Ai anulat o modificare",
+      "unknown": "Modificare a profilului",
+      "hygieneDeleteFact": "Interes eliminat",
+      "addLocation": "Locație adăugată",
+      "deleteLocation": "Locație eliminată",
+      "retireSuppression": "Ai eliminat un filtru",
+      "setSourceScopePref": "Ai ajustat aria unei surse",
+      "migrateFact": "Interes preluat",
+      "setScoringOverride": "Ai ajustat modul în care sunt clasate știrile tale",
+      "setFactPlaces": "Ai schimbat de unde vin știrile",
+      "setFactNewsStopped": "Au fost oprite știrile pentru un interes"
+    },
+    "summary": {
+      "added": "Adăugat {{name}}",
+      "removed": "Eliminat {{name}}",
+      "muted": "Pus pe mut {{name}}",
+      "countsMore": "{{name}} contează mai mult",
+      "countsLess": "{{name}} contează mai puțin",
+      "pinned": "Fixat {{name}}",
+      "unpinned": "Nefixat {{name}}",
+      "notInterested": "Nu ești interesat de {{name}}",
+      "showingAgain": "Afișăm din nou {{name}}",
+      "moreFrom": "Mai multe de la {{name}}",
+      "cleared": "Ai șters setarea pentru {{name}}",
+      "moreSourcesFrom": "Mai multe surse de la {{name}}",
+      "fewerSourcesFrom": "Mai puține surse de la {{name}}",
+      "clearedSourcesFrom": "Ai șters setarea pentru sursele de la {{name}}",
+      "carriedOver": "Preluat {{name}}",
+      "undone": "Anulat: {{change}}",
+      "placesSet": "Ai schimbat de unde vin știrile pentru {{name}}",
+      "newsStopped": "Au fost oprite știrile pentru {{name}}",
+      "preferred": "{{name}} a fost setat ca Preferat",
+      "notPreferred": "{{name}} a fost setat ca Nepreferat",
+      "preferredSourcesFrom": "Sursele de la {{name}} au fost setate ca Preferate"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Ajustează Mera după gustul tău",
+    "notificationBody": "Clasarea de pe dispozitiv a Mera nu a fost de acord cu propria judecată de {{count}} ori recent. Recalibrează ca să închizi diferența.",
+    "recalibrateChip": "Recalibrează acum",
+    "chatIntro": "Mi-am pus tot mai multe întrebări despre cum îți clasez știrile. Vrei să le recalibrez ca scorul meu să se potrivească mai bine cu gustul tău? Apasă „Recalibrează acum” și o ajustez. Poți oricând să anulezi.",
+    "confirmChip": "Recalibrează acum",
+    "runningBody": "Recalibrez clasarea ta…",
+    "successTitle": "Recalibrat",
+    "successBody": "Mi-am ajustat clasarea ca să se potrivească mai bine cu gustul tău.",
+    "noChangeBody": "Clasarea ta arată deja bine ajustată: nu este nevoie de modificări.",
+    "failedBody": "Nu am reușit să termin recalibrarea chiar acum. O voi încerca din nou mai târziu.",
+    "actionRecalibrate": "Reajustează scorul de relevanță"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Nu mai vrei să vezi această publicație?",
+    "confirmMuteBody": "Nu vei mai vedea articole de la {{publication}}. Poți anula oricând.",
+    "undoneTitle": "Modificare anulată",
+    "followStory": "Urmărește această poveste",
+    "confirmMuteBodyUnnamed": "Nu vei mai vedea articole de la această publicație. Poți anula oricând.",
+    "menu": {
+      "title": "Ce nu este în regulă cu această poveste?",
+      "again": "Altceva?",
+      "pickAnother": "Alege alt motiv sau atinge Gata.",
+      "factSubtitle": "Mera ți-a arătat asta din cauza: {{fact}}",
+      "rowProfile": "Profilul meu trebuie schimbat",
+      "rowNotAbout": "Articolul nu este despre \"{{fact}}\"",
+      "rowPlace": "Locul greșit pentru mine",
+      "rowSite": "Problemă cu {{site}}",
+      "profileTitle": "Ce ar trebui să se schimbe la \"{{fact}}\"?",
+      "mattersLess": "Acum mă interesează mai puțin",
+      "detailsWrong": "Datele mele sunt greșite sau învechite",
+      "lessTitle": "Câte știri pentru \"{{fact}}\"?",
+      "showLess": "Arată-mi mai puține pentru asta",
+      "onlyBig": "Arată doar știrile mari pentru asta",
+      "stopNews": "Oprește știrile pentru asta",
+      "placeTitle": "De unde ar trebui să vină știrile pentru \"{{fact}}\"?",
+      "placeNote": "Articolul este de la {{site}}, un site din {{country}}.",
+      "anyCountry": "Orice țară este bună",
+      "placeOnly": "Doar {{place}}",
+      "chooseCountry": "Alege o țară",
+      "willRecheck": "Mera va verifica din nou",
+      "siteTitle": "Despre {{site}}",
+      "paywalled": "Nu pot să-l citesc, are paywall",
+      "noTrust": "Nu am încredere în el",
+      "trustTitle": "Nu ai încredere în {{site}}",
+      "trustNever": "Nu mai arăta niciodată {{site}}",
+      "hardToUse": "Site-ul este greu de folosit",
+      "reportTitle": "Să anunțăm și Mera Labs despre {{site}}?",
+      "reportYes": "Da, trimite-o către Mera Labs",
+      "reportNo": "Nu, mulțumesc",
+      "reportFootnote": "Se trimit doar site-ul și motivul tău. Nimic despre tine.",
+      "alsoTell": "Spune și Mera Labs",
+      "tellMera": "Spune-i lui Mera",
+      "tellRoot": "Spune cu propriile cuvinte",
+      "tellProfile": "Spune-i lui Mera ce s-a schimbat",
+      "tellPlace": "Numește un oraș, un stat sau o țară",
+      "tellSite": "Spune-i lui Mera ce n-a mers cu site-ul",
+      "tellTrust": "Spune-i lui Mera de ce nu ai încredere în el",
+      "tellReport": "Adaugă orice pentru Mera Labs",
+      "answerMistake": "Notat ca greșeală a lui Mera",
+      "answerA11y": "{{row}}, răspuns: {{answer}}",
+      "iconLabel": "Ce nu e în regulă cu articolul ăsta?",
+      "iconGiven": "Feedback trimis",
+      "toastSaved": "Feedback salvat",
+      "prefillIntro": "Mera mi-a arătat un articol care nu se potrivește.",
+      "prefillWhat": "Ce n-a mers: {{reason}}",
+      "prefillStory": "Articol de la: {{site}}, {{country}}, în {{language}}.",
+      "prefillChecked": "Verificat de: {{scorer}}",
+      "scorerPhone": "telefonul ăsta",
+      "scorerCloud": "cloud-ul lui Mera",
+      "sheetHint": "Am completat asta pentru tine. Schimbă orice vrei, apoi atinge Trimite.",
+      "sheetWhat": "Ce s-a întâmplat",
+      "sheetNot": "Nu sunt incluse: articolul în sine, datele tale sau contul tău.",
+      "toastChanges_one": "{{count}} schimbare salvată",
+      "toastChanges_few": "{{count}} schimbări salvate",
+      "toastChanges_other": "{{count}} de schimbări salvate",
+      "toastMistakes_one": "Greșeală a lui Mera notată",
+      "toastMistakes_few": "{{count}} greșeli ale lui Mera notate",
+      "toastMistakes_other": "{{count}} de greșeli ale lui Mera notate",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Mai puțin pentru asta",
+      "answerBigOnly": "Doar știri mari",
+      "answerStopped": "Nicio știre în plus pentru asta",
+      "answerPaywalled": "Are paywall",
+      "answerSent": "{{answer}} · Trimis către Mera Labs",
+      "toastMistakeCount_one": "{{count}} greșeală notată",
+      "toastMistakeCount_few": "{{count}} greșeli notate",
+      "toastMistakeCount_other": "{{count}} de greșeli notate",
+      "prefillReasonNotAbout": "Articolul nu se potrivește cu interesul pentru care a fost arătat",
+      "prefillStoryNoLanguage": "Articol de la: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Articol de la: {{site}}, în {{language}}.",
+      "prefillStorySiteOnly": "Articol de la: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Subiectele pe care le urmăresc",
+    "loading": "Se încarcă subiectele…",
+    "generating": "Se generează subiectele…",
+    "generateMore": "Generează mai multe",
+    "generatingMore": "Se generează…",
+    "save": "Salvează",
+    "discard": "Renunță",
+    "discardConfirm": "Da, renunță",
+    "discardWarning": "Asta șterge informația și toate subiectele ei. Nu poți anula.",
+    "saveAll": "Salvează tot ({{count}})",
+    "discardAll": "Renunță la tot",
+    "discardAllWarning_one": "Asta șterge {{count}} informație și toate subiectele ei. Nu poți anula.",
+    "discardAllWarning_few": "Asta șterge {{count}} informații și toate subiectele lor. Nu poți anula.",
+    "discardAllWarning_other": "Asta șterge {{count}} de informații și toate subiectele lor. Nu poți anula.",
+    "delete": "Șterge subiectul",
+    "undo": "Anulează",
+    "settledTitle": "Subiecte salvate",
+    "settledSummary": "{{count}} subiecte active pentru această informație.",
+    "discardedTitle": "Renunțat",
+    "discardedSummary": "Informația și subiectele ei au fost șterse.",
+    "resolveBeforeContinuing": "Alege o acțiune înainte să continui."
+  },
+  "factChoice": {
+    "titleSingle": "Adaugi asta la persona ta?",
+    "titleChoose": "Care dintre ele ai vrut să spui?",
+    "add": "Adaugă",
+    "dismiss": "Sari peste",
+    "dismissedTitle": "Neadăugat",
+    "dismissedSummary": "Nimic nu a fost salvat. Spune-i lui Mera ce ai vrut să spui și va încerca din nou.",
+    "expired": "Asta vine dintr-un chat mai vechi, așa că nu mai poate fi adăugat.",
+    "resolveBeforeContinuing": "Alege o variantă sau atinge Sari peste înainte să continui.",
+    "addAll": "Adaugă tot ({{count}})",
+    "skipAll": "Sari peste tot",
+    "addAllA11y": "Adaugă toate cele {{count}} sugestii",
+    "skipAllA11y": "Sari peste toate cele {{count}} sugestii",
+    "titleReplace": "Înlocuiești acest fapt?",
+    "replace": "Înlocuiește",
+    "replacesLabel": "Înlocuiește",
+    "replacesTopics_one": "și 1 subiect al lui",
+    "replacesTopics_few": "și {{count}} subiecte ale lui",
+    "replacesTopics_other": "și {{count}} de subiecte ale lui",
+    "replacesNoUndo": "Înlocuirea elimină faptul vechi și subiectele lui. Nu poți anula această acțiune.",
+    "replacesLoading": "Verificăm ce înlocuiește acesta",
+    "replacesUnavailable": "Mera nu poate arăta acum ce ar elimina asta. Încearcă din nou peste puțin timp.",
+    "keepBoth": "Păstrează ambele",
+    "titleAlsoAdd": "Adaugi și pe acesta?",
+    "pendingHint": "Alege o opțiune de mai sus sau scrie răspunsul tău.",
+    "overlapsLabel": "Se suprapune cu",
+    "overlapsReplaceNote": "Înlocuirea l-ar elimina pe acesta și subiectele lui.",
+    "replaceAll": "Înlocuiește tot",
+    "keepAll": "Păstrează tot",
+    "replaceAllA11y": "Înlocuiește cu toate cele {{count}} sugestii",
+    "keepAllA11y": "Păstrează faptele tale și adaugă toate cele {{count}} sugestii"
+  },
+  "conflict": {
+    "title": "Posibil conflict",
+    "newLabel": "Nou",
+    "existingLabel": "Existent",
+    "keepBoth": "Păstrează ambele",
+    "keepBothPreview": "Ambele fapte rămân în profilul tău.",
+    "replaceOld": "Înlocuiește-l pe cel vechi",
+    "replaceOldPreview": "Elimină: {{statement}}",
+    "merge": "Unește într-unul",
+    "mergePreview": "Un singur fapt: {{statement}}",
+    "dismiss": "Renunță",
+    "dismissPreview": "Nicio modificare.",
+    "mergeEditLabel": "Editează faptul unit",
+    "mergePlaceholder": "Enunțul unit",
+    "mergeCancel": "Anulează",
+    "mergeApply": "Aplică unirea",
+    "statusKeptBoth": "Ambele fapte au fost păstrate",
+    "statusReplaced": "Faptul vechi a fost înlocuit",
+    "statusMerged": "Unit într-un singur fapt",
+    "statusDismissed": "Ignorat"
+  },
+  "hygiene": {
+    "notificationTitle": "Cureți profilul?",
+    "notificationBody_one": "Mera a găsit {{count}} curățare pentru profilul tău.",
+    "notificationBody_few": "Mera a găsit {{count}} curățări pentru profilul tău.",
+    "notificationBody_other": "Mera a găsit {{count}} de curățări pentru profilul tău.",
+    "reviewChip": "Verifică",
+    "accept": "Acceptă",
+    "reject": "Renunță",
+    "effectTooBroad": "Scade greutatea acestui fapt, ca să aducă mai puține știri fără legătură.",
+    "effectStaleTopic": "Retrage acest subiect liniștit.",
+    "effectStaleFact": "Elimină acest fapt. Niciunul dintre subiectele lui nu mai este activ.",
+    "effectIncoherentTopics": "Înlocuiește aceste subiecte cu altele mai potrivite pentru acest fapt.",
+    "appliedTitle": "Curățare aplicată",
+    "appliedBody": "Profilul tău a fost curățat. Vezi jurnalul de modificări pentru a verifica.",
+    "applyFailedTitle": "Nu am putut aplica curățarea",
+    "applyFailedBody": "Încearcă din nou mai târziu.",
+    "effectLocationConflict": "Păstrează locul mai recent și îl elimină pe cel mai vechi.",
+    "keepBoth": "Păstrează ambele",
+    "merge": "Unește",
+    "mergeNote": "Unirea elimină al doilea fapt. Nu poate fi anulată.",
+    "titleDuplicate": "Două fapte spun aproape același lucru",
+    "titleIncoherentTopics": "Unele subiecte nu se potrivesc cu acest fapt",
+    "titleLocationConflict": "Două locuri nu se potrivesc",
+    "titleStaleFact": "Un fapt nu mai are subiecte active",
+    "titleStaleTopic": "Un subiect a devenit liniștit",
+    "titleTooBroad": "Un fapt aduce prea multe",
+    "titleFollowInstead": "O știre de urmărit",
+    "effectFollowInstead": "Știrile urmărite sunt gratuite, iar AI-ul nu le citește.",
+    "keepFact": "Păstrează-l ca fapt",
+    "followInsteadTopicMoves": "Articolele noi despre {{topic}} vor merge la Știri urmărite, în loc de Feed-ul tău.",
+    "followInsteadFactGoes": "{{fact}} va părăsi profilul tău, iar asta nu poate fi anulat. Articolele noi despre {{topic}} vor merge la Știri urmărite.",
+    "followInsteadDoneTitle": "Urmărești {{topic}}",
+    "followInsteadDoneBody": "Articolele noi ajung în Știri urmărite.",
+    "followInsteadNotificationTitle": "O știre de urmărit",
+    "followInsteadNotificationBody": "Mera a găsit ceva potrivit pentru Știri urmărite.",
+    "summary": {
+      "duplicate": "{{fact}} repetă {{other}}",
+      "locationConflict": "{{fact}} și {{other}} numesc locuri diferite",
+      "staleFact": "{{fact}} nu mai are subiecte active",
+      "tooBroad": "{{fact}} este foarte larg",
+      "incoherentTopics_one": "{{count}} subiect de sub {{fact}} nu i se potrivește: {{topics}}",
+      "incoherentTopics_few": "{{count}} subiecte de sub {{fact}} nu i se potrivesc: {{topics}}",
+      "incoherentTopics_other": "{{count}} de subiecte de sub {{fact}} nu i se potrivesc: {{topics}}",
+      "followInsteadFlood": "„{{topic}}” umple Feed-ul tău. Vrei să-l urmărești ca știre?",
+      "followInsteadNoStake": "Sunt multe știri despre {{topic}}, dar niciuna nu schimbă ceva pentru tine, așa că Feed-ul le sare. Vrei să le urmărești ca știre ca să le vezi pe toate?",
+      "staleTopicNoFeed_one": "Nimic despre {{topic}} nu a ajuns în Feed-ul tău în {{count}} săptămână. Venea din profilul tău: {{fact}}. Îl eliminăm?",
+      "staleTopicNoFeed_few": "Nimic despre {{topic}} nu a ajuns în Feed-ul tău în {{count}} săptămâni. Venea din profilul tău: {{fact}}. Îl eliminăm?",
+      "staleTopicNoFeed_other": "Nimic despre {{topic}} nu a ajuns în Feed-ul tău în {{count}} de săptămâni. Venea din profilul tău: {{fact}}. Îl eliminăm?"
+    }
+  },
+  "locations": {
+    "title": "Locuri",
+    "empty": "Adaugă locurile care te interesează",
+    "add": "Adaugă un loc",
+    "addFirst": "Adaugă un loc",
+    "addTitle": "Adaugă un loc",
+    "addManualTitle": "Adaugă manual",
+    "searchPlaceholder": "Caută un oraș",
+    "searchCountries": "Caută țări",
+    "noMatches": "Nu am găsit locuri potrivite",
+    "searchUnavailable": "Căutarea nu este disponibilă acum: încearcă din nou peste puțin timp.",
+    "addManuallyCta": "Nu-l găsești? Adaugă manual",
+    "cityLabel": "Oraș",
+    "cityPlaceholder": "Scrie numele unui oraș",
+    "countryLabel": "Țară",
+    "selectCountry": "Alege o țară",
+    "roleLabel": "Ce înseamnă locul acesta pentru tine?",
+    "weightLabel": "Cât de mult să influențeze Feed-ul tău?",
+    "change": "Schimbă",
+    "saveCta": "Salvează locul",
+    "until": "Până la {{date}}",
+    "roles": {
+      "home": "Acasă",
+      "travel": "Călătorii",
+      "family": "Familie",
+      "partnerFamily": "Familia partenerului",
+      "interest": "Interes",
+      "work": "Muncă"
+    },
+    "weight": {
+      "low": "Scăzut",
+      "medium": "Mediu",
+      "high": "Ridicat"
+    },
+    "toastUpdatedTitle": "Locul existent a fost actualizat",
+    "toastUpdatedBody": "Locul acesta era deja salvat, așa că l-am actualizat.",
+    "saveFailedTitle": "Locul nu a putut fi salvat",
+    "saveFailedBody": "Te rugăm să încerci din nou.",
+    "deleteConfirmTitle": "Ștergi acest loc?",
+    "deleteConfirmBody": "Nu va mai influența fluxul tău și nu va mai apărea în Lume.",
+    "deleteFailedTitle": "Locul nu a putut fi șters",
+    "deleteFailedBody": "Te rugăm să încerci din nou.",
+    "footnote": "Cât de multe știri locale aduce fiecare loc. Șterge sau redenumește un loc din meniul •••.",
+    "intro": "Locurile vin din faptele tale. Adaugă unul aici sau spune-i lui Mera cum se raportează un loc la tine.",
+    "menuA11y": "Opțiuni pentru {{place}}",
+    "relabel": "Redenumește",
+    "remove": "Șterge",
+    "useForWeather": "Folosește pentru vreme"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Categorie",
+      "event_type": "Tip de știre",
+      "entity": "Persoană sau lucru",
+      "place": "Loc",
+      "publication": "Sursă",
+      "topic": "Subiect"
+    },
+    "cardExemptLabel": "Ai filtrat „{{filter}}”. O afișăm pentru că este o știre importantă."
+  },
+  "headlineDepth": {
+    "title": "Titluri principale",
+    "subtitle": "Câte citește Mera pentru tine",
+    "intro": "Mera citește cele mai importante știri din fiecare secțiune, apoi alege pe cele care contează pentru tine. Mărește o secțiune ca să vezi mai multe, sau micșoreaz-o ca să rămână totul mai strâns.",
+    "worldwide": "Global",
+    "optionLabel": "Primele {{n}}",
+    "usingDefault": "Folosești valoarea standard, {{n}}.",
+    "customised": "Schimbat față de valoarea standard, {{n}}. Alege din nou {{n}} ca să revii.",
+    "saveFailedTitle": "Nu am putut salva",
+    "saveFailedBody": "Modificarea nu a fost salvată. Încearcă din nou."
+  },
+  "profile": {
+    "updatingAllFacts": "Actualizez toate faptele",
+    "pleaseWait": "Te rugăm să aștepți"
+  },
+  "facts": {
+    "screenTitle": "Fapte",
+    "screenSubtitle": "Profilul tău cuprinde ce te afectează. Restul doar urmărești. Atinge un fapt ca să vezi subiectele și știrile lui.",
+    "addFact": "Adaugă un fapt",
+    "page": {
+      "edit": "Editează",
+      "howMuch": "Cât contează",
+      "impactfulEmpty": "Încă nu există știri pentru acest fapt în ultimele 48 de ore.",
+      "impactfulHint": "Știri alese de Mera pentru tine din cauza acestui fapt.",
+      "menuA11y": "Editează sau șterge acest fapt",
+      "new": "Nou",
+      "nextInterest": "Următorul fapt",
+      "reach_one": "{{count}} știre în ultimele 48 de ore",
+      "reach_few": "{{count}} știri în ultimele 48 de ore",
+      "reach_other": "{{count}} de știri în ultimele 48 de ore",
+      "recentTab": "Articole recente",
+      "removeChipA11y": "Elimină {{text}}",
+      "showLessHint": "Mera arată mai puține știri despre acestea. Elimină una ca să o vezi ca înainte.",
+      "showLessOf": "Arată mai puțin din",
+      "showLessPlaceholder": "Adaugă un subiect",
+      "stillLooking": "Mera caută mai multe subiecte",
+      "storyCount_one": "{{count}} știre",
+      "storyCount_few": "{{count}} știri",
+      "storyCount_other": "{{count}} de știri",
+      "suggestMore": "Sugerează mai multe",
+      "title": "Fapt",
+      "topicsTab": "Subiecte",
+      "filterAll": "Toate",
+      "filterSuggested": "Sugerate",
+      "filterDiscarded": "Eliminate",
+      "filterA11y": "Arată știrile {{filter}}",
+      "allHint": "Fiecare știre găsită de acest fapt în ultimele 48 de ore.",
+      "discardedHint": "Găsite prin acest fapt și lăsate afară din flux: irelevante, ascunse de filtrele tale sau deja citite.",
+      "discardedEmpty": "Nimic lăsat afară din flux pentru acest fapt încă.",
+      "deleteTopicA11y": "Șterge {{topic}}",
+      "deleteTopicTitle": "Ștergi subiectul?",
+      "deleteTopicBody": "Mera nu-l mai folosește pentru acest fapt și nu-l va mai sugera. Îl poți readuce din Arată mai puțin din."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Ajustarea zilnică a fluxului tău este gata",
+    "notificationBody": "Mera ți-a analizat aprecierile și respingerile recente și a pregătit {{count}} ajustări.",
+    "reviewChip": "Vezi planul",
+    "cardTitle": "Ajustarea zilnică a fluxului",
+    "cardSubtitle": "Verifică modificările și aplică-le pe cele cu care ești de acord.",
+    "autoSection": "Ajustări",
+    "reviewSection": "Necesită părerea ta",
+    "conflictsLabel": "Afectează și știrile care ți-au plăcut:",
+    "apply": "Aplică planul",
+    "notNow": "Nu acum",
+    "discard": "Renunță la plan",
+    "discardConfirm": "Renunți la acest plan? Aceste sugestii nu vor mai reveni.",
+    "discardConfirmYes": "Renunță",
+    "discardConfirmNo": "Păstrează",
+    "appliedToast": "{{count}} modificări aplicate",
+    "appliedTitle": "Flux ajustat",
+    "empty": "Nimic de ajustat acum.",
+    "optionApply": "Aplică",
+    "optionSkip": "Sari peste"
+  },
+  "pin": {
+    "lockTitle": "Mera este blocată",
+    "incorrect": "PIN incorect. Încearcă din nou.",
+    "lockedTryAgain": "Prea multe încercări. Încearcă din nou peste {{time}}",
+    "forgot": "Ai uitat PIN-ul?",
+    "forgotTitle": "Ai uitat PIN-ul?",
+    "forgotBody": "Autentifică-te din nou cu contul tău ca să setezi un PIN nou.",
+    "forgotOffline": "Resetarea PIN-ului necesită o conexiune la internet pentru a trimite un cod de autentificare. Conectează-te la internet și încearcă din nou.",
+    "forgotConfirm": "Autentifică-te din nou",
+    "setupTitle": "Alege un PIN de 4 cifre",
+    "setupSubtitle": "Îl vei folosi ca să deschizi Mera pe acest telefon.",
+    "confirmTitle": "Introdu-l din nou",
+    "mismatch": "PIN-urile nu se potrivesc. Încearcă din nou.",
+    "startOver": "Reia de la început"
+  },
+  "security": {
+    "requirePinTitle": "Cere PIN",
+    "lockEnabledTitle": "Deblocare cu PIN activată",
+    "lockEnabledDescription": "Vei introduce PIN-ul când deschizi Mera.",
+    "lockDisabledTitle": "Deblocare cu PIN dezactivată",
+    "lockDisabledDescription": "Mera se va deschide fără PIN. PIN-ul tău a fost eliminat.",
+    "changePin": "Schimbă PIN-ul",
+    "verifyCurrentTitle": "Introdu PIN-ul actual",
+    "verifyCurrentSubtitle": "Confirmă PIN-ul actual ca să continui",
+    "pinChangedTitle": "PIN actualizat",
+    "pinChangedDescription": "PIN-ul tău a fost schimbat.",
+    "blurImagesTitle": "Estompează imaginile"
+  },
+  "display": {
+    "screenTitle": "Afișare",
+    "sectionText": "Text",
+    "sectionVisuals": "Elemente vizuale",
+    "textSizeTitle": "Dimensiunea textului",
+    "textSizeDescription": "Se aplică peste dimensiunea textului setată pe telefonul tău.",
+    "textSizePreviewHeadline": "Piețele se stabilizează pe măsură ce negocierile reiau",
+    "textSizePreviewBody": "Un scurt exemplu de text, afișat la dimensiunea pe care ai ales-o.",
+    "textSizeA11y": "Dimensiunea textului, {{label}}",
+    "textSizeStepCompact": "Compactă",
+    "textSizeStepDefault": "Implicită",
+    "textSizeStepLarge": "Mare",
+    "textSizeStepLarger": "Mai mare",
+    "sectionStartup": "Când se deschide Mera",
+    "startupTabA11y": "Fila de pornire, {{label}}",
+    "liteModeTitle": "Mod lite",
+    "liteModeDescription": "Fundaluri mai liniștite și mai puține efecte. Mai ușor pentru telefoanele vechi și pentru baterie.",
+    "appearanceDark": "Întunecat",
+    "appearanceHint": "Pornește conform setării telefonului. Alegerea ta rămâne salvată.",
+    "appearanceLight": "Luminos",
+    "appearanceTitle": "Aspect",
+    "blurHint": "Estompează imaginile articolelor în toată aplicația.",
+    "minimapHint": "O bandă de linii scurte în stânga Fluxului: albe pentru cardurile pe care le-ai văzut, portocalii pentru cele noi. Trage de ea ca să sari.",
+    "minimapTitle": "Minihartă a fluxului",
+    "openOn": "Se deschide pe",
+    "sectionFeed": "Flux",
+    "meraButtonTitle": "Butonul Mera",
+    "meraButtonHint": "Alege culoarea butonului Mera plutitor. Rămâne aceeași în modul luminos și în cel întunecat."
+  },
+  "freeTier": {
+    "seePlans": "Vezi planurile"
+  },
+  "consent": {
+    "title": "Înainte să continui",
+    "body": "Am actualizat Termenii de utilizare și Politica de confidențialitate. Te rugăm să le citești și să le accepți ca să poți folosi în continuare Mera.",
+    "termsLink": "Termenii de utilizare",
+    "privacyLink": "Politica de confidențialitate",
+    "accept": "Sunt de acord și continui",
+    "accepting": "Se salvează…",
+    "errorDescription": "Verifică conexiunea și încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "welcomeBody": "Apasă pe „Sunt de acord și continui” ca să accepți Termenii de utilizare și Politica de confidențialitate.",
+    "deviceNotice": {
+      "appAttest": "Mera te conectează cu acest telefon. Apple confirmă că este aplicația Mera reală, pe un iPhone real, ca să oprească conturile false. Păstrăm un registru de conectare cât timp ai un cont.",
+      "playIntegrity": "Mera te conectează cu acest telefon. Google confirmă că este aplicația Mera reală, pe un telefon Android real, ca să oprească conturile false. Păstrăm un registru de conectare, nu ID-ul telefonului tău.",
+      "generic": "Mera te conectează cu acest telefon. Păstrăm un registru de conectare pentru acest telefon cât timp ai un cont."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Cum funcționează Mera",
+    "menuTitle": "Află despre Mera",
+    "menuSubtitle": "Ghiduri scurte despre cum gândește această aplicație. Începe de oriunde.",
+    "sectionBasic": "Începe aici",
+    "sectionAdvanced": "Mergi mai departe",
+    "progress": "{{done}} din {{total}} terminate",
+    "advancedLockedTitle": "Mergi mai departe",
+    "advancedLockedBody_one": "Termină încă un ghid și se deschid cele avansate.",
+    "advancedLockedBody_few": "Termină încă {{count}} ghiduri și se deschid cele avansate.",
+    "advancedLockedBody_other": "Termină încă {{count}} de ghiduri și se deschid cele avansate.",
+    "slideCount_one": "{{count}} card",
+    "slideCount_few": "{{count}} carduri",
+    "slideCount_other": "{{count}} de carduri",
+    "completedBadge": "Gata",
+    "empty": "Nimic aici încă.",
+    "close": "Închide",
+    "skip": "Sari peste",
+    "back": "Înapoi",
+    "next": "Înainte",
+    "done": "Gata",
+    "continueAnyway": "Continuă oricum",
+    "slideProgress": "Cardul {{current}} din {{total}}",
+    "askMera": "Întreabă Mera",
+    "chatIntro": "Întreabă-mă orice despre cum funcționează Mera. Pot explica, dar de aici nu pot schimba nimic.",
+    "hintReveal": "Atinge fiecare.",
+    "hintRevealSome": "Atinge cel puțin {{count}}.",
+    "hintChoose": "Alege unul.",
+    "hintSort": "Atinge un card, apoi atinge locul unde aparține.",
+    "hintSortPick": "Acum atinge locul unde aparține.",
+    "hintBeforeAfter": "Atinge ca să îl întorci.",
+    "beforeLabel": "Varianta scurtă",
+    "afterLabel": "Ce este de fapt adevărat",
+    "sortDone": "Asta e tot.",
+    "chapters": {
+      "facts": {
+        "title": "Faptele tale modelează fluxul tău",
+        "subtitle": "Profilul tău este pentru ce te afectează. Restul doar urmărești.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Un fapt este o propoziție adevărată",
+            "body": "Profilul tău este pentru ce te afectează, deci un fapt este o propoziție adevărată despre viața ta. „Sunt asistentă medicală.” „Locuiesc în Utrecht.” „Am un copil mic.” Scurt și adevărat. Asta este toată ideea.",
+            "ask": "Ce contează ca fapt în Mera?"
+          },
+          "where-from": {
+            "headline": "De unde vin faptele",
+            "body": "Nu trebuie să completezi niciodată un formular.",
+            "steps": {
+              "0": "Vorbești cu Mera și ea ascultă lucrurile care rămân valabile.",
+              "1": "Îi spui direct: „M-am mutat la Lisabona.”",
+              "2": "Le adaugi sau le ștergi singur în fila Tu."
+            }
+          },
+          "to-topics": {
+            "headline": "Faptele devin lucruri de căutat",
+            "body": "„Sunt asistentă medicală” se transformă în expresii de căutare: personal în spitale, salarii în nursing, politici de sănătate. Aceste expresii pornesc ca să găsească știri. Apoi AI-ul Mera citește ce vine înapoi față de faptele tale și află ce impact are asupra ta."
+          },
+          "sort-them": {
+            "headline": "Care dintre acestea este un fapt?",
+            "body": "Atinge un card, apoi atinge locul unde îi este locul.",
+            "sort": {
+              "buckets": {
+                "fact": "Un fapt",
+                "not-fact": "Nu este un fapt"
+              },
+              "cards": {
+                "nurse": "Lucrez ca asistent medical",
+                "utrecht": "Locuiesc în Utrecht",
+                "headline": "Povestea aceea cu greva de trenuri",
+                "mood": "Azi mă plictisesc"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Unele fapte contează mai mult decât altele",
+            "body": "În fila Tu, deschide faptele tale și atinge orice știe Mera despre tine ca să crești sau să scazi cât contează, să le reformulezi sau să le ștergi. Dezactivarea este mai blândă decât ștergerea și, de obicei, este mai bună prima mutare.",
+            "ask": "Cum schimb cât de important este unul dintre faptele mele?"
+          },
+          "your-profile": {
+            "body": "Tot ce folosește Mera ca să afle ce te afectează, într-un singur loc. Atinge fiecare element.",
+            "headline": "Profilul tău",
+            "reveal": {
+              "facts": {
+                "label": "Fapte",
+                "text": "Propoziții adevărate despre ce te afectează. Fiecare găsește propriile teme."
+              },
+              "places": {
+                "label": "Locuri",
+                "text": "Unde locuiești, lucrezi și călătorești. Acestea aduc știri locale și își adaugă țările în Lume."
+              },
+              "show-less": {
+                "label": "Mai puțin despre",
+                "text": "Teme pe care le-ai dezactivat în interiorul unui fapt. Mera arată mai puține povești despre ele."
+              },
+              "sources": {
+                "label": "Surse",
+                "text": "Publicațiile pe care le preferi, cele pe care le-ai ascuns din feed și cele pentru care plătești."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Profilul tău este pentru ce te afectează. Restul, doar urmărești.",
+            "headline": "Profil sau poveste?",
+            "reveal": {
+              "follow": {
+                "label": "Îmi place Formula 1",
+                "text": "Nu te afectează, așa că doar o urmărești. Urmărirea este gratuită și nelimitată, iar nicio inteligență artificială nu citește poveștile urmărite."
+              },
+              "profile": {
+                "label": "Merg la Monaco",
+                "text": "Asta te afectează, așa că intră în profilul tău. AI-ul Mera citește știrile în raport cu asta și calculează impactul asupra călătoriei tale."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Citirea feedului tău",
+        "subtitle": "Aici trăiesc poveștile zilei și aici se mișcă.",
+        "slides": {
+          "two-lists": {
+            "headline": "Două moduri de vizualizare, un singur Feed",
+            "body": "Feedul arată poveștile pe care Mera le-a ales pentru tine. Feedul continuu este o listă lungă, cu cele mai relevante aproape de început. Feedul pe secțiuni grupează aceleași povești după fapt. Poveștile, dintr-un gest de glisare, păstrează poveștile în dezvoltare pe care le urmărești.",
+            "ask": "Care este diferența dintre feedul continuu și cel pe secțiuni?"
+          },
+          "nothing-removed": {
+            "headline": "Nimic nu dispare niciodată",
+            "body": "Citești un card și nu dispare. Coboară. Este o listă continuă, nu secțiuni tăiate de separatoare. Cardurile se mută încet în jos, sub cele mai noi, pe măsură ce derulezi.",
+            "steps": {
+              "0": "Principale: tot ce nu ai văzut încă.",
+              "1": "Următoarele: văzute, dar nedeschise.",
+              "2": "Cele mai de jos: deja citite. Fără separator, doar o poziție mai jos în aceeași listă."
+            },
+            "beforeAfter": {
+              "before": "Înainte să-l citești: cardul stă sus, împreună cu tot ce este nou.",
+              "after": "După ce l-ai citit: același card, încă acolo, doar sortat mai jos în listă. Derulează în jos și îl poți citi din nou oricând vrei."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "„Citit” înseamnă mai mult decât crezi",
+            "body": "Atinge cel puțin două ca să vezi ce contează.",
+            "reveal": {
+              "open": {
+                "label": "Deschiderea lui",
+                "text": "Atingerea până la povestea completă contează, ceea ce nu este o surpriză."
+              },
+              "dwell": {
+                "label": "Doar privitul",
+                "text": "Un card care stă bine pe ecran o secundă și jumătate contează și el. O derulare rapidă pe lângă el nu contează."
+              },
+              "act": {
+                "label": "Acțiunea asupra lui",
+                "text": "Un deget în sus, o salvare, urmărirea poveștii sau trimiterea ei către Mera contează toate drept citite."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Ordinea rămâne fixă cât timp citești",
+            "body": "Mera calculează ordinea o singură dată, când deschizi aplicația sau tragi în jos pentru reîmprospătare, apoi o lasă în pace. Nimic nu se rearanjează sub degetul tău la jumătatea listei."
+          },
+          "why-this-one": {
+            "headline": "De ce acesta?",
+            "body": "Fiecare card are o scurtă explicație despre motivul pentru care a ajuns la tine și un cuvânt despre cât de important pare. Dacă un motiv pare greșit, asta este cea mai utilă informație pe care i-o poți da Mera.",
+            "ask": "De unde vine motivul de sub o poveste?"
+          },
+          "quiet-by-design": {
+            "headline": "Un feed liniștit, intenționat",
+            "body": "Mera nu îți numără nimic în timp ce citești. Atinge ambele ca să vezi cum rămâne fiecare vizualizare liniștită.",
+            "ask": "De ce Feedul nu arată câte știri au sosit?",
+            "reveal": {
+              "feed": {
+                "label": "Feedul",
+                "text": "Butonul Mera se mișcă în timp ce Mera citește și stă nemișcat în rest. Este singurul semn că ceva este adus."
+              },
+              "continuous": {
+                "label": "Feedul continuu",
+                "text": "Pictograma Mera din partea de sus își schimbă culoarea în timp ce Mera citește și rămâne nemișcată în rest. Este singurul semn că ceva este adus."
+              },
+              "sectioned": {
+                "label": "Feedul pe secțiuni",
+                "text": "Aceleași povești grupate după fapt, câte o secțiune pentru fiecare fapt din profilul tău, cu poveștile necitite primele."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Că s-a terminat e în regulă",
+            "body": "Când nu mai este nimic nou, Mera o spune și se oprește. Nu va umple lista ca să te țină în derulare. Tot ce ai citit deja rămâne mai jos, dacă vrei să-l vezi."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Să o înveți pe Mera",
+        "subtitle": "Două degete, un motiv și o anulare.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Două degete",
+            "body": "Fiecare poveste are un „Îmi place” și un „Nu mă interesează”. Sunt cel mai rapid lucru de atins și, singure, cel mai puțin utile."
+          },
+          "bare-thumb": {
+            "headline": "Un deget singur este aruncat",
+            "body": "Asta surprinde oamenii, așa că merită spus clar.",
+            "steps": {
+              "0": "Atingi un deget.",
+              "1": "Se deschide un card mic și te întreabă despre ce a fost vorba.",
+              "2": "Dacă nu spui nimic, nu se salvează nimic."
+            },
+            "ask": "De ce un deget în jos, singur, nu schimbă nimic?"
+          },
+          "the-reason": {
+            "headline": "Motivul este partea utilă",
+            "body": "Care dintre acestea schimbă cu adevărat feedul tău?",
+            "choose": {
+              "just-thumb": {
+                "label": "Un deget în jos și nimic altceva",
+                "feedback": "Nu se schimbă nimic. Mera nu poate spune dacă a fost vorba de subiect, de sursă sau doar de ziua de azi."
+              },
+              "thumb-plus-reason": {
+                "label": "Un deget în jos plus „prea mult despre clubul ăsta de fotbal”",
+                "feedback": "Asta e. Acum există ceva concret după care să acționeze."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Anularea este mereu la îndemână",
+            "body": "Fiecare schimbare făcută din feedback afișează o scurtă confirmare, cu o opțiune Anulează alături. Atinge-o și e ca și cum nimic nu s-ar fi întâmplat."
+          },
+          "it-adds-up": {
+            "headline": "Corecturile mici bat pe cele mari",
+            "body": "Nu trebuie să îți repari tot profilul dintr-o dată. Două sau trei corecturi sincere pe parcursul unei săptămâni mută feedul mai mult decât o sesiune lungă.",
+            "ask": "Cât de repede apare feedback-ul meu în feed?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Confidențialitatea ta",
+        "subtitle": "Ce iese din acest telefon și ce nu iese niciodată.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Partea despre tine rămâne aici",
+            "body": "Faptele tale, poveștile pe care le urmărești, locurile tale și tot ce ai citit trăiesc pe acest telefon. Serverele Mera nu păstrează nicio copie, de aceea deconectarea îți șterge profilul. Pe un telefon nou, Backup îl poate aduce înapoi."
+          },
+          "what-leaves": {
+            "headline": "Ce iese de fapt",
+            "body": "Lucrurile principale și motivul pentru care iese fiecare.",
+            "steps": {
+              "0": "Scurte expresii despre subiecte, ca să existe ceva după care să potrivim poveștile.",
+              "1": "Cum te conectezi, adică acest telefon, și ce plan ai.",
+              "2": "Articolele pe care le cere telefonul tău și textul criptat pe care Mera îl trimite ca să fie citit pentru tine, numărate pe zi pentru a aplica planul tău."
+            },
+            "ask": "Ce trimite aplicația către serverele voastre?"
+          },
+          "cloud-is-default": {
+            "headline": "Implicit este cloud-ul criptat",
+            "body": "Citirea unei zile de știri cere destul de multă gândire, iar majoritatea telefoanelor ar prefera să nu facă asta. Așa că, din start, această muncă se face în cloud.",
+            "beforeAfter": {
+              "before": "Varianta pe care ne-ar plăcea să ți-o spunem: telefonul tău face totul, mereu.",
+              "after": "Ce este adevărat: implicit, gândirea se face în cloud, criptată pe acest telefon și deschisă doar într-un mediu izolat. Procesarea pe dispozitiv este un comutator pe care îl poți activa. Preferăm să spunem asta decât să lăsăm să presupui."
+            }
+          },
+          "on-device-option": {
+            "headline": "Pe dispozitiv, dacă o vrei",
+            "body": "Deschide Setări, apoi Mera Protocol, ca să muți procesarea pe acest telefon. AI-ul care citește știrile tale va rula atunci aici, nu în cloud. Expresiile tale despre subiecte tot ies ca să aducă știri, iar conectarea tot necesită acest telefon. Mai întâi descarcă un model, cere un telefon destul de recent și este vizibil mai lent, ceea ce explică exact de ce nu este implicit."
+          },
+          "what-we-keep": {
+            "headline": "Ce păstrăm noi",
+            "body": "Ce plan ai. Un număr zilnic al articolelor trimise ție, cât text criptat a trimis Mera ca să fie citit pentru tine și în câte cereri (niciodată textul în sine), când ai atins citirea zilnică a planului tău și în ce zile ai folosit Mera, păstrate 90 de zile. Orele notificărilor, limba și alegerea de prelucrare. Răspunsurile pe care le trimiți la întrebările echipei Mera. O înregistrare de autentificare pentru acest telefon, ștearsă odată cu contul tău. Expresiile de subiect sunt salvate în cache doar după text, fără nimic care să înregistreze cine le-a cerut, și sunt șterse după paisprezece zile nefolosite.",
+            "ask": "Ce stochează Mera despre mine pe serverele sale?"
+          }
+        }
+      },
+      "following": {
+        "title": "Urmărirea unei povești",
+        "subtitle": "Păstrează o poveste în atenție pe măsură ce se desfășoară.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Pentru orice altceva îți place",
+            "body": "O echipă, un artist, o alegere, o furtună. Urmărește-l o dată și articolele noi se adună într-un singur loc. Urmărirea este gratuită și nelimitată, iar niciun AI nu citește poveștile urmărite."
+          },
+          "two-ways-in": {
+            "headline": "Două moduri de a începe",
+            "body": "Ambele duc în același loc.",
+            "steps": {
+              "0": "Pe un articol, deschide meniul ••• și atinge Urmărește povestea aceasta.",
+              "1": "Sau atinge butonul Mera și spune ce vrei să urmărești."
+            },
+            "ask": "Cum urmăresc o poveste?"
+          },
+          "pick-the-scope": {
+            "headline": "Cât de larg să fie?",
+            "body": "Mera oferă trei sau patru domenii și tu atingi unul. Nimic nu este urmărit până nu alegi. Pe care l-ai alege pentru un proces în instanță?",
+            "choose": {
+              "narrow": {
+                "label": "Doar procesul acesta",
+                "feedback": "Restrâns și liniștit. Vei primi sentința și puțin altceva."
+              },
+              "medium": {
+                "label": "Procesul acesta și apelurile din jurul lui",
+                "feedback": "Un bun echilibru. Acesta este cel pe care îl vor cei mai mulți."
+              },
+              "wide": {
+                "label": "Întregul scandal din care a ieșit",
+                "feedback": "Larg. Vei primi multe, inclusiv lucruri doar vag legate."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Adună, nu agasează",
+            "body": "Evoluțiile noi se strâng pe cronologia poveștii, cu un mic număr alături. Dacă povestea se liniștește, Mera spune asta, în loc să inventeze o actualizare ca să umple spațiul."
+          },
+          "stop-following": {
+            "headline": "Oprirea se face dintr-o atingere",
+            "body": "Deschide povestea și oprește urmărirea. Cronologia adunată pleacă odată cu ea, așa că, dacă voiai doar o pauză, merită să știi că este o ștergere, nu o pauză.",
+            "ask": "Ce se întâmplă cu cronologia dacă opresc urmărirea unei povești?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Lume",
+        "subtitle": "Aceleași titluri pe care le primesc toți ceilalți.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Intenționat fără personalizare",
+            "body": "Lumea este singurul loc unde Mera nu folosește profilul tău. Nimic de aici nu este punctat pentru tine, nu există motive, iar din ce deschizi aici nu se învață nimic. Doar ce pun în prim-plan redacțiile fiecărei țări. Publicația afișată pentru fiecare poveste și ordinea depind de limba ta și de scorul de lectură.",
+            "ask": "De ce Lumea nu este personalizată?"
+          },
+          "the-chips": {
+            "headline": "O pagină pentru fiecare țară",
+            "body": "Mera îți construiește paginile, iar tu le poți schimba.",
+            "steps": {
+              "0": "Lumea vine prima, dacă nu o muți tu.",
+              "1": "Apoi propria ta țară și țările locurilor tale, iar după acestea orice țară adăugată de tine."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Adăugarea unei țări",
+            "body": "Unde adaugi o țară în Lume?",
+            "choose": {
+              "places": {
+                "label": "Locurile tale",
+                "feedback": "Locurile tale își adaugă singure țările. Pentru orice altă țară, apasă și ține apăsat pe numele unei pagini din antetul Lumii."
+              },
+              "sources": {
+                "label": "Apăsare lungă pe numele unei pagini din Lume",
+                "feedback": "Corect. Apasă și ține apăsat pe numele unei pagini, apoi caută țara și adaug-o."
+              },
+              "settings": {
+                "label": "Setări",
+                "feedback": "Nu. Setările sunt o pagină din fila Tu, iar țările nu sunt acolo."
+              }
+            }
+          },
+          "search": {
+            "headline": "Căutarea în știri",
+            "body": "Pictograma de căutare din antetul Lumii caută în titlurile recente, cam din ultimele două zile, nu într-o arhivă. Este pentru „ce s-a întâmplat cu chestia aceea”, nu pentru cercetare."
+          },
+          "hide-a-chip": {
+            "headline": "Prea multe țări",
+            "body": "Apasă și ține apăsat pe numele unei pagini, apoi atinge x-ul de lângă o țară ca să ascunzi pagina ei. Dacă țara vine dintr-unul dintre locurile tale, locul rămâne în profilul tău și dispare doar pagina.",
+            "ask": "Cum scot o pagină de țară din Lume?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Alegerea surselor tale",
+        "subtitle": "Stele, insigne și ascunderea unei surse din fluxul tău.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Unde stau sursele",
+            "body": "Un singur ecran pentru fiecare publicație pe care ai ales-o.",
+            "steps": {
+              "0": "Fila Tu, apoi Surse.",
+              "1": "„Nepreferat” din meniul ••• al unui articol intră în vigoare imediat, cu Anulează, iar publicația apare apoi în Surse."
+            },
+            "ask": "Unde îmi gestionez sursele pe care le văd?"
+          },
+          "the-two-badges": {
+            "headline": "Există doar două insigne",
+            "body": "Atinge fiecare ca să vezi ce înseamnă și ce nu înseamnă lipsa uneia.",
+            "reveal": {
+              "government": {
+                "label": "Sursă guvernamentală",
+                "text": "Editorul este un organism guvernamental. Merită știut când citești o declarație oficială despre un lucru oficial."
+              },
+              "regulator": {
+                "label": "Agenție oficială",
+                "text": "Un regulator sau o agenție publică: o autoritate sanitară, un consiliu de siguranță în transporturi, o bancă centrală."
+              },
+              "everything-else": {
+                "label": "Fără nicio insignă",
+                "text": "Tot restul, adică aproape tot. Nu este o evaluare a calității, iar lipsa ei nu spune nimic rău despre un editor."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Pune o stea unei publicații",
+            "body": "Deschide o țară și fiecare publicație are o stea. O stea o mută mai sus în fluxul tău.",
+            "ask": "Care este diferența dintre Preferat și Nepreferat?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Nepreferat o ascunde din flux",
+            "body": "Marchează o publicație ca Nepreferat și poveștile ei dispar din fluxul tău. Lumea și poveștile conexe le pot arăta totuși. Atinge fiecare card și pune-l unde îi este locul.",
+            "steps": {
+              "0": "Stea: afișat mai sus.",
+              "1": "Nepreferat: ascuns din fluxul tău.",
+              "2": "Poți șterge oricare dintre ele din Surse."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Afișat mai sus",
+                "gone": "Ascuns din fluxul tău"
+              },
+              "cards": {
+                "down-arrow": "Steaua",
+                "mute": "Nepreferat"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtrarea lucrurilor nedorite",
+        "subtitle": "Cum funcționează de fapt „nu mă interesează”.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Trei rafturi pe un singur ecran",
+            "body": "Ecranul Nu mă interesează ține tot ce i-ai cerut Mera să țină deoparte.",
+            "steps": {
+              "0": "Cuvinte și lucruri pe care le-ai ascuns.",
+              "1": "Subiecte pe care le vezi mai rar.",
+              "2": "Surse marcate ca Nepreferat."
+            },
+            "ask": "Unde pot vedea tot ce am filtrat?"
+          },
+          "exact-match": {
+            "headline": "Un filtru potrivește exact un lucru",
+            "body": "Filtrele nu sunt căutări. Un filtru de loc potrivește locul respectiv, iar un filtru de sursă potrivește sursa respectivă. Ele compară o valoare exactă cu un singur câmp al unei povești, ceea ce le face previzibile, și tocmai de aceea contează următorul card."
+          },
+          "made-from-a-story": {
+            "headline": "De unde vin cele precise",
+            "body": "Vrei să nu mai auzi despre un anumit loc. Ce funcționează cu adevărat?",
+            "choose": {
+              "type-it": {
+                "label": "Scrie numele locului în ecranul filtrelor",
+                "feedback": "Asta se salvează ca cuvinte, nu ca loc. Util, dar mai vag decât ai vrut."
+              },
+              "from-an-article": {
+                "label": "Spune-o despre o poveste pe care o citești",
+                "feedback": "Da. Spune-i Mera în chat sau folosește cardul de feedback de pe poveste. Filtrul este creat din locul real al poveștii, deci se potrivește exact."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Filtrele scrise sunt cuvinte",
+            "body": "Poți adăuga unul de mână și este cu adevărat util: prinde o expresie oriunde apare. Nu poate fi însă un loc sau o sursă, pentru că un nume scris de tine ar corespunde aproape niciodată exact celui salvat."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Unele se estompează, altele rămân",
+            "body": "Depinde cât de ferm ai spus-o, nu de unde a venit.",
+            "beforeAfter": {
+              "before": "Un filtru moale, „un pic mai puțin din asta”, se retrage după treizeci de zile. Gusturile se schimbă.",
+              "after": "Unul ferm (comutatorul tare când adaugi un filtru de mână sau când ai pus o sursă pe mut) nu expiră deloc și rămâne până îl scoți tu."
+            },
+            "ask": "Revin vreodată lucrurile pe care le filtrez?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Vorbind cu Mera",
+        "subtitle": "Cel mai rapid mod de a schimba aproape orice.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera este pe fiecare pagină",
+            "body": "Butonul rotund Mera din dreapta jos deschide chatul, pornind de la pagina pe care ești.",
+            "ask": "Unde găsesc conversația cu Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Începe întrebând ce știe",
+            "body": "„Ce știi despre mine?” îți arată lista pe care chiar lucrează. Este cel mai rapid mod de a găsi faptul vechi care îți influențează discret feedul de o lună."
+          },
+          "say-it-plainly": {
+            "headline": "Spune-o așa cum i-ai spune unei persoane",
+            "body": "Fără comenzi, fără sintaxă. Atinge câteva exemple.",
+            "steps": {
+              "0": "Spui pe șleau.",
+              "1": "Mera își dă seama ce setări înseamnă asta.",
+              "2": "Confirmi sau nu."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "„Mai puțin fotbal, te rog”",
+                "text": "Mera transformă asta într-un subiect dezactivat și îți arată schimbarea înainte de a o aplica."
+              },
+              "more-of": {
+                "label": "„Am început să merg cu bicicleta”",
+                "text": "Asta devine un fapt nou și câteva lucruri de căutat."
+              },
+              "moved": {
+                "label": "„M-am mutat în Lisabona”",
+                "text": "Locul vechi se retrage și cel nou se adaugă, de obicei ca o singură propunere pe care o confirmi o dată."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Nimic nu se întâmplă până nu atingi",
+            "body": "Când Mera decide că ceva ar trebui schimbat, pune schimbarea pe un card și se oprește. Deci ce se întâmplă dacă scrii „da, fă-o” în loc să atingi cardul?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Aplică schimbarea",
+                "feedback": "Nu. Acordul scris nu înseamnă aici consimțământ. Consimțământul este atingerea."
+              },
+              "waits-for-your-tap": {
+                "label": "Nimic. Cardul rămâne acolo și așteaptă",
+                "feedback": "Corect. Cardul oferă de obicei o alegere de domeniu pe care doar tu o poți face, așa că așteaptă atingerea ta."
+              }
+            },
+            "ask": "De ce Mera nu a aplicat schimbarea la care am spus da?"
+          },
+          "written-down": {
+            "headline": "Fiecare schimbare este notată",
+            "body": "Schimbările aplicate sunt înregistrate cu ce era înainte, ce a devenit și de unde a venit: conversație, feedback, o sugestie sau tu. Nimic din ce face Mera cu profilul tău nu este invizibil."
+          },
+          "take-it-back": {
+            "headline": "Și cea mai mare parte se poate anula",
+            "body": "Ca să vezi înregistrarea, deschide Setări, apoi Protocolul Mera, apoi Jurnalul modificărilor profilului.",
+            "beforeAfter": {
+              "before": "O schimbare de pondere, un subiect adăugat, un filtru eliminat: acestea au un buton Revino care readuce lucrurile exact cum erau.",
+              "after": "Câteva nu pot fi anulate și o spun: ștergerea unui fapt în timpul unei curățări sau eliminarea unui loc aruncă ce ar fi fost necesar pentru a-l restaura. Acestea rămân în jurnal fără buton Revino alături."
+            },
+            "ask": "Cum anulez ceva ce a schimbat Mera la profilul meu?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Ecranul Protocolul Mera",
+        "subtitle": "Câteva comutatoare și ce face fiecare cu adevărat.",
+        "slides": {
+          "one-screen": {
+            "headline": "Unde sunt comutatoarele",
+            "body": "Câteva atingeri de oriunde din aplicație.",
+            "steps": {
+              "0": "Fila Tu, apoi Setări.",
+              "1": "Protocolul Mera."
+            },
+            "ask": "Unde este ecranul Protocolul Mera?"
+          },
+          "processing-mode": {
+            "headline": "Modul de procesare",
+            "body": "Aici se întâmplă gândirea. Atinge ambele.",
+            "reveal": {
+              "cloud": {
+                "label": "Cloud (implicit)",
+                "text": "Datele tale sunt criptate pe acest telefon, deschise doar într-o enclavă sigilată și criptate din nou la întoarcere. Rapid și funcționează pe orice telefon. Aplicația nu verifică enclava la producătorul cipului înainte de fiecare cerere, lucru pe care FAQ-ul nostru îl spune clar. Poți face singur verificarea în Setări, sub Protocolul Mera."
+              },
+              "on-device": {
+                "label": "Pe dispozitiv",
+                "text": "AI-ul rulează aici, în loc de cloud. Expresiile tale de subiect tot pleacă pentru a aduce știri și sunt stocate fără niciun nume atașat. Mai întâi descarcă un model, cere un telefon destul de recent și este vizibil mai lent."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Injectarea de zgomot, încă în construcție",
+            "body": "Trimiterea de subiecte inventate alături de cele reale ar face mai greu de citit expresiile care sosesc de la telefonul tău ca portret al unei singure persoane. Este partea din Protocolul Mera pe care încă o construim: nu este gata, deci nu există setare pentru ea și nimic nu completează acum ce trimite telefonul tău. Preferăm să ți-o spunem decât să lăsăm să presupui o protecție pe care nu o ai."
+          },
+          "web-search": {
+            "headline": "Căutare web în conversație",
+            "body": "Activată implicit. Cu ea pornită, Mera poate căuta ceva în timpul conversației. Ce pleacă de pe telefonul tău atunci?",
+            "choose": {
+              "whole-question": {
+                "label": "Întregul tău mesaj",
+                "feedback": "Nu. Și cât timp comutatorul este oprit, instrumentul de căutare nu este nici măcar oferit modelului, deci nu costă nimic."
+              },
+              "search-words-only": {
+                "label": "Doar cuvintele de căutare",
+                "feedback": "Corect. Cuvintele pe care le-a ales să le caute, și nimic altceva."
+              }
+            },
+            "ask": "Ce pleacă de pe telefonul meu când căutarea web în conversație este pornită?"
+          },
+          "the-change-log": {
+            "headline": "Jurnalul de schimbări este și aici",
+            "body": "Jurnalul modificărilor profilului, pe același ecran. Fiecare schimbare la profilul tău, în ordine, cea mai nouă prima, cu Revino la cele care pot fi anulate. Dacă feedul tău a ajuns undeva ciudat, aici afli când s-a întâmplat.",
+            "ask": "Cum văd ce a schimbat profilul meu?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Pornește una din meniul ••• al unui articol sau cere-i Mera să verifice o afirmație. Durează puțin, iar un punct pe Biblioteca te anunță când s-a terminat.",
+            "headline": "Verificările durează puțin"
+          },
+          "history": {
+            "body": "Istoricul listează publicațiile pe care le-ai deschis direct pe site-ul lor și cât de des revii la ele. Rămâne pe acest telefon.",
+            "headline": "Unde citești"
+          },
+          "saved": {
+            "body": "Atinge marcajul de pe orice articol ca să-l păstrezi. Articolele salvate rămân pe acest telefon până le elimini.",
+            "headline": "Salvatele rămân aici"
+          },
+          "stats": {
+            "body": "Statisticile numără doar ce păstrează deja Mera pe acest telefon. Nimic nu este urmărit ca să le facă.",
+            "headline": "Ultimele tale 30 de zile"
+          }
+        },
+        "subtitle": "Ce păstrezi, verifici și deschizi.",
+        "title": "Biblioteca ta"
+      },
+      "welcome": {
+        "title": "Bine ai venit la Mera",
+        "subtitle": "Ce este această aplicație, în un minut.",
+        "slides": {
+          "what": {
+            "headline": "O aplicație de știri care începe cu tine",
+            "body": "Majoritatea aplicațiilor de știri încep cu știrile și sperând că o parte se potrivește. Mera începe cu tine, apoi caută poveștile care te ating."
+          },
+          "not-a-timeline": {
+            "headline": "Nu o cronologie",
+            "body": "Nimic aici nu este ordonat după ce este popular sau după ce a sosit ultimul. Ghicește ce decide ordinea.",
+            "choose": {
+              "popular": {
+                "label": "Ce citesc cei mai mulți",
+                "feedback": "Nu aici. Popularitatea este treaba altcuiva."
+              },
+              "yours": {
+                "label": "Cât te atinge în viață",
+                "feedback": "Exact. Restul este doar o departajare."
+              },
+              "newest": {
+                "label": "Ce a sosit ultimul",
+                "feedback": "Aproape. Poveștile noi ajung sus, dar a fi nou nu este ce le aduce sus."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Trei pași, și asta e toată aplicația",
+            "body": "Chiar este atât de scurt.",
+            "steps": {
+              "0": "Spui câteva lucruri adevărate despre viața ta.",
+              "1": "Mera le transformă în lucruri de căutat.",
+              "2": "Citește știrile zilei și păstrează ce te afectează."
+            }
+          },
+          "matching": {
+            "headline": "Viața ta, nu clicurile tale",
+            "body": "O asistentă medicală dintr-un oraș mic și una din capitală primesc aici știri diferite. Nu pentru că una a dat mai multe clicuri, ci pentru că ajung la ele lucruri diferite."
+          },
+          "stays-here": {
+            "headline": "Rămâne pe acest telefon",
+            "body": "Atinge fiecare ca să vezi ce înseamnă.",
+            "reveal": {
+              "about-you": {
+                "label": "Ce știe despre tine",
+                "text": "Faptele tale, poveștile pe care le urmărești și ce ai citit sunt scrise pe acest telefon și rămân acolo. Serverele Mera nu păstrează nicio copie."
+              },
+              "what-leaves": {
+                "label": "Ce pleacă cu adevărat",
+                "text": "Expresii scurte de subiect, precum „personal în spital”. Serverele Mera le stochează fără nume sau cont, așa că nimic nu înregistrează că expresia a venit de la tine."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Gata când ești tu",
+            "body": "Mera te va întreba câteva lucruri. Nu există răspunsuri greșite, iar orice poți schimba mai târziu."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Se deschide asistența",
+    "supportId": "ID-ul de asistență: {{id}}",
+    "copySupportId": "Copiază ID-ul de asistență",
+    "copied": "Copiat",
+    "saveHint": "Salvează acest ID. Asistența poate găsi contul tău cu ajutorul lui.",
+    "mailFailedTitle": "Nu am putut deschide aplicația de e-mail",
+    "mailFailedBody": "Copiază adresa noastră de asistență și trimite-ne un e-mail din orice aplicație de e-mail.",
+    "copyAddress": "Copiază adresa"
+  },
+  "videoPlayer": {
+    "closeA11y": "Închide videoclipul",
+    "openInBrowser": "Deschide în browser",
+    "playbackError": "Nu am putut reda videoclipul."
+  },
+  "subscriptions": {
+    "searchTooShort": "Scrie cel puțin 2 caractere",
+    "searchInFlight": "Se caută",
+    "searchNoResults": "Încă nu avem acest editor",
+    "searchError": "Căutarea nu este disponibilă momentan",
+    "confirmTitle": "Te-ai abonat la {{publisher}}?",
+    "confirmBody": "Îi vom acorda {{publisher}} mai multă greutate în fluxul tău și vom afișa acoperirea lor la știrile pe care le relatează.",
+    "confirmYes": "Da, mă abonez",
+    "confirmNo": "Nu încă",
+    "added": "Am adăugat {{publisher}} la abonamentele tale",
+    "removed": "Am eliminat {{publisher}} din abonamentele tale",
+    "coversThisStory": "Abonamentul tău acoperă această știre.",
+    "subscribeAt": "Abonează-te la {{publisher}}",
+    "opensPublisherSite": "Se deschide site-ul propriu al {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Statisticile mele de lectură Mera",
+    "sharingUnavailable": "Partajarea nu este disponibilă pe acest dispozitiv.",
+    "shareFailed": "Nu a funcționat. Încearcă din nou.",
+    "card": {
+      "countriesRest": "restul",
+      "flagsMore": "+{{n}} în plus",
+      "hoursShort": "{{n}} h",
+      "heatLegendLess": "mai puțin",
+      "heatLegendMore": "mai mult",
+      "rhythmWeekdays": "L,M,M,J,V,S,D",
+      "privacyMine": "Numărat pe telefonul meu. Nimic nu a plecat de acolo.",
+      "windowLine": "{{label}} · ultimele 30 de zile",
+      "daysCount_one": "{{count}} zi",
+      "daysCount_few": "{{count}} zile",
+      "daysCount_other": "{{count}} de zile"
+    },
+    "preview": {
+      "position": "{{index}} din {{total}}",
+      "title": "Previzualizare"
+    }
+  },
+  "chatTopics": {
+    "none": "Salvat. Nu sunt subiecte de adăugat momentan.",
+    "removed": "Eliminat",
+    "accordionTitle": "Subiecte pentru:",
+    "finding": "Caut subiecte",
+    "findMore": "Caută mai multe subiecte",
+    "findingMore": "Caut mai multe",
+    "goneTombstone": "Această informație a fost eliminată, deci subiectele ei au dispărut și ele.",
+    "expandA11y": "Arată subiectele",
+    "collapseA11y": "Ascunde subiectele",
+    "accordionTitlePending": "Caut subiecte pentru:",
+    "pendingA11y": "Subiectele sunt în curs de căutare",
+    "readyA11y": "Subiectele sunt gata",
+    "failedA11y": "Subiectele nu au putut fi găsite",
+    "emptyDeletable": "Încă nu există subiecte. Mera va mai încerca azi și va elimina această informație dacă nu găsește niciunul.",
+    "failed": "Nu am putut găsi subiecte.",
+    "added_one": "Am adăugat 1 subiect",
+    "added_few": "Am adăugat {{count}} subiecte",
+    "added_other": "Am adăugat {{count}} de subiecte",
+    "nothingNew": "Nimic nou de adăugat momentan",
+    "moreFailed": "Nu am putut găsi subiecte. Încearcă din nou.",
+    "findTopics": "Caută subiecte",
+    "seeWhatToSave": "Vezi ce să salvezi în schimb",
+    "seeWhatToSaveA11y": "Vezi ce să salvezi în schimbul lui \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Mă gândesc la ce ai spus",
+    "loadSkill": "Verific cum să tratez {{topic}}",
+    "loadSkillGeneric": "Verific cum să tratez asta",
+    "findSimilarFacts": "Caut lucruri pe care mi le-ai spus deja",
+    "lookupPlace": "Verific zona: {{query}}",
+    "writeUp": "Scriu ce ai cerut ca să verifici",
+    "removing": "Elimin ce mi-ai cerut să elimin",
+    "asking": "Îți pun o întrebare",
+    "working": "Lucrez la asta",
+    "legCapSentence": "Asta a cerut mai mulți pași decât poate Mera deodată. Întreabă din nou ca să continui.",
+    "interrupted": "Asta a fost întreruptă. Întreabă din nou ca să continui.",
+    "summaryFailed": "Ceva nu a funcționat",
+    "statePending": "în desfășurare",
+    "stateDone": "gata",
+    "stateError": "eșuat",
+    "consequence": {
+      "generic": "Pasul nu s-a încheiat",
+      "interrupted": "Asta nu s-a încheiat",
+      "lookupPlace": "Nu am putut verifica zona, așa că Mera a folosit ce știa deja",
+      "findSimilarFacts": "Nu am putut verifica ce mi-ai spus deja, așa că s-ar putea să fie o repetiție",
+      "loadSkill": "Nu am putut încărca ghidajul, așa că Mera a folosit abordarea sa generală",
+      "writeUp": "Nu am putut scrie asta, așa că nu s-a adăugat nimic",
+      "removing": "Nu am putut elimina asta, așa că e încă acolo"
+    },
+    "noRouteSentence": "Mera nu și-a dat seama despre ce era vorba. Încearcă să spui altfel.",
+    "noProposalSentence": "Mera nu a găsit nimic de adăugat din asta.",
+    "unknownToolSentence": "Ceva nu a mers bine din partea Mera. Întreabă din nou ca să continui.",
+    "malformedChoiceSentence": "Mera nu ți-a putut arăta opțiunile. Întreabă din nou ca să continui.",
+    "doneInSteps_one": "Gata în {{count}} pas",
+    "doneInSteps_few": "Gata în {{count}} pași",
+    "doneInSteps_other": "Gata în {{count}} de pași",
+    "doneInStepsShow_one": "Gata în {{count}} pas, arată pașii",
+    "doneInStepsShow_few": "Gata în {{count}} pași, arată pașii",
+    "doneInStepsShow_other": "Gata în {{count}} de pași, arată pașii",
+    "proposeChanges": "Pregătesc schimbarea",
+    "applyProposal": "Fac schimbarea pe care ai acceptat-o",
+    "cancelProposal": "Las lucrurile cum erau",
+    "proposeTrack": "Pregătesc știrea de urmărit",
+    "proposeFactCheck": "Pregătesc verificarea faptelor",
+    "searchNews": "Caut prin știri",
+    "cardRefused": "Nu am găsit asta, așa că nu s-a schimbat nimic"
+  },
+  "skillPhrase": {
+    "residence": "unde locuiești",
+    "work": "munca ta",
+    "interests": "ce îți place",
+    "origin": "de unde ești",
+    "family": "familia ta",
+    "feedTuning": "fluxul tău",
+    "followStory": "știrea de urmărit"
+  },
+  "askChoice": {
+    "answeredA11y": "deja răspuns",
+    "saveAll": "Salvează tot",
+    "somethingElse": "Altceva"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Adun ce știe deja Mera despre tine.",
+      "Formulez întrebarea ta."
+    ],
+    "queued": [
+      "Cererea ta este următoarea în coadă pe telefonul tău."
+    ],
+    "securing": [
+      "Criptăm mesajul tău, ca să-l poată citi doar modelul din mediul lui de încredere.",
+      "Cuvintele tale sunt criptate pe telefon înainte să plece."
+    ],
+    "attesting": [
+      "Se stabilește o conexiune sigură între tine și model, într-un mediu de încredere.",
+      "Se primește cheia din mediul de încredere al modelului, ca doar modelul să poată citi asta."
+    ],
+    "thinking": [
+      "Modelul îți citește mesajul.",
+      "Se caută cel mai bun răspuns."
+    ],
+    "retrying": [
+      "Durează mai mult decât de obicei. Încercăm o altă rută sigură.",
+      "Încă lucrăm la asta. Mulțumim că aștepți."
+    ],
+    "deviceLoading": [
+      "Se încarcă modelul pe telefonul tău.",
+      "Primul răspuns durează puțin mai mult, cât se încarcă."
+    ],
+    "devicePreparing": [
+      "Se pregătește telefonul tău ca să răspundă."
+    ],
+    "deviceThinking": [
+      "Se gândește la asta pe telefonul tău."
+    ],
+    "webSearch": [
+      "Căutăm pe web prin serverul Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Exportă articolele salvate",
+    "title": "Exportă salvate",
+    "step1Heading": "Alege articolele",
+    "step2Heading": "Ce să includem",
+    "step3Heading": "Alege un format",
+    "selectAll": "Selectează tot",
+    "selectedCount": "{{count}} selectate",
+    "includeReason": "Include motivul Mera",
+    "includeReasonHint": "Motivul pe un rând care explică de ce a ajuns fiecare articol în fluxul tău. Articolele salvate separat nu au unul.",
+    "formatMarkdown": "Listă Markdown",
+    "formatMarkdownHint": "O listă ușor de citit, bună pentru notițe și documente.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Date structurate, bune pentru scripturi și tabele.",
+    "shareDialogTitle": "Exportă articolele salvate",
+    "failedTitle": "Exportul nu a reușit",
+    "failedMessage": "Nu s-a exportat nimic. Te rugăm să încerci din nou.",
+    "docTitle": "Articole salvate",
+    "docExported": "Exportat pe {{date}}",
+    "docReasonLabel": "De ce l-a ales Mera",
+    "includeImage": "Include link-ul imaginii",
+    "includeImageHint": "Un link către imaginea fiecărui articol, acolo unde există una."
+  },
+  "tabExplainer": {
+    "close": "Am înțeles",
+    "feed": {
+      "privacy": "Ordinea se calculează pe acest telefon. Istoricul poveștilor pe care le deschizi rămâne pe acest telefon."
+    },
+    "stories": {
+      "privacy": "Poveștile pe care le urmărești sunt păstrate pe acest telefon."
+    },
+    "sourcesLink": "Vezi toate sursele citite de Mera"
+  },
+  "articleMenu": {
+    "openA11y": "Mai multe acțiuni",
+    "following": "Urmărești această poveste",
+    "checkFacts": "Verifică faptele",
+    "fewerFrom": "Mai puține de la {{source}}",
+    "undo": "Anulează",
+    "reportBug": "Raportează o problemă",
+    "actionFailed": "Nu a funcționat. Încearcă din nou.",
+    "aboutSource": "Despre această sursă",
+    "liveChat": "Chat live",
+    "liveChatSub": "O persoană din echipa Mera",
+    "sourceSub": "Despre {{source}}, sau ascunde-o din flux",
+    "support": "Suport",
+    "supportSub": "Raportează o problemă, chat live, întrebări frecvente, tutorial",
+    "tutorial": "Tutorial",
+    "notPreferred": "Nepreferat",
+    "notPreferredDone": "{{publisher}} este ascuns din fluxul tău"
+  },
+  "storyExport": {
+    "shareA11y": "Exportă această poveste",
+    "shareDialogTitle": "Exportă povestea",
+    "includeReasonHint": "Motivul pe un rând care explică de ce a ajuns fiecare articol în fluxul tău. Unele articole pot să nu aibă unul."
+  },
+  "systemCheck": {
+    "title": "Verificăm telefonul",
+    "subtitle": "Câteva secunde, ca Mera să meargă bine aici.",
+    "aiTitle": "AI pe dispozitiv",
+    "settingsTitle": "Verificare sistem",
+    "settingsDescription": "Vezi cum rulează Mera pe acest telefon și verifică pachetul tău de limbă.",
+    "aiCloud": "Nu este încă pe acest telefon. Mera folosește cloudul privat.",
+    "liteOff": "Modul lite dezactivat",
+    "liteOn": "Modul lite activat",
+    "phoneSupportedLine": "Acest telefon este compatibil",
+    "translationFor": "Traducere disponibilă pentru {{language}}",
+    "aiSupported": "Compatibil pe acest telefon"
+  },
+  "feedbackRequest": {
+    "title": "O întrebare de la Mera",
+    "placeholder": "Scrie răspunsul tău",
+    "answerLabel": "Răspunsul tău",
+    "submit": "Sunt de acord și trimit",
+    "disclaimer": "Răspunsul tău se trimite la Mera împreună cu ID-ul tău de utilizator și detaliile abonamentului.",
+    "counter": "{{current}} din {{max}} caractere",
+    "thanks": "Mulțumim pentru răspuns",
+    "alreadyAnswered": "Ai răspuns deja la aceasta",
+    "closed": "Această întrebare s-a închis",
+    "error": "Răspunsul nu s-a trimis. Încearcă din nou.",
+    "offline": "Ești offline. Conectează-te la internet și încearcă din nou.",
+    "loadError": "Întrebarea nu s-a încărcat. Încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "close": "Închide",
+    "drawerAnswered": "Răspuns",
+    "drawerClosed": "Închis"
+  },
+  "publicationPage": {
+    "latest": "Cele mai noi",
+    "noLatest": "Niciun articol recent de la această sursă.",
+    "noTopHeadlines": "Nicio știre importantă de la această sursă acum. Încearcă Cele mai noi.",
+    "notFound": "Nu avem încă mai multe detalii despre această sursă.",
+    "offlineHint": "Conectează-te ca să vezi toate detaliile",
+    "loadError": "Nu s-au putut încărca detaliile",
+    "newsLoadError": "Nu s-au putut încărca articolele",
+    "websiteA11y": "Deschide {{host}}",
+    "aboutSourceA11y": "Despre {{source}}",
+    "history": "Istoric",
+    "historyEmpty": "Nicio vizită aici în ultimele 30 de zile.",
+    "openedCount_one": "Ai deschis {{publisher}} o dată în ultimele 30 de zile.",
+    "openedCount_few": "Ai deschis {{publisher}} de {{count}} ori în ultimele 30 de zile.",
+    "openedCount_other": "Ai deschis {{publisher}} de {{count}} de ori în ultimele 30 de zile.",
+    "openedOn": "Deschis pe {{date}}",
+    "openedToday": "Deschis azi",
+    "openedYesterday": "Deschis ieri",
+    "supportLine": "Jurnalismul bun dăinuie când cititorii îl susțin.",
+    "visitsLabel": "Vizitele tale în ultimele 30 de zile",
+    "subscribed": "Abonat",
+    "preferred": "Preferat",
+    "notPreferred": "Nepreferat",
+    "preferA11y": "Preferă {{publisher}}",
+    "notPreferA11y": "Marchează {{publisher}} ca nepreferat",
+    "notPreferHint": "Ascunde articolele sale din fluxul tău.",
+    "includedWith": "Inclus cu {{country}}",
+    "includedWithA11y": "Preferat, inclus cu {{country}}",
+    "includedWithHelp": "Inclus cu {{country}}. Ca să schimbi asta, elimină {{country}} din Surse.",
+    "readingScore": "Scor de citire pe telefon {{score}}/100",
+    "readingScoreA11y": "Scor de citire pe telefon {{score}} din 100",
+    "readingScoreHint": "Deschide raportul de pe mera.news, în engleză."
+  },
+  "nav": {
+    "page": {
+      "stories": "Povești",
+      "saved": "Salvate",
+      "stats": "Activitate"
+    },
+    "rearrangeA11y": "Rearanjează paginile {{tab}}",
+    "pillA11y": "{{label}}, {{index}} din {{count}}",
+    "pillNewA11y": "{{label}}, noutăți, {{index}} din {{count}}",
+    "arrange": {
+      "hint": "Trage pentru a reordona. Prima pagină este locul unde se deschide {{tab}}.",
+      "moveEarlier": "Mută mai devreme",
+      "moveLater": "Mută mai târziu",
+      "saved": "Ordine salvată",
+      "removeA11y": "Elimină {{name}}",
+      "addPlaceholder": "Adaugă o țară",
+      "add": "Adaugă",
+      "addA11y": "Adaugă {{name}}",
+      "noMatch": "Nu am găsit nicio țară pentru {{query}}"
+    },
+    "explainerA11y": "Despre {{page}}",
+    "learnMore": "Află mai multe",
+    "tabNewA11y": "{{label}}, noutăți"
+  },
+  "feedShortcuts": {
+    "header": "Cât timp citește Mera",
+    "world1": "Vezi ce se întâmplă acum în lume",
+    "world2": "Cele mai importante știri de acum, la fel pentru toată lumea",
+    "country1": "Principalele titluri din {{country}} astăzi",
+    "country2": "Cele mai importante știri din {{country}} chiar acum",
+    "saved1": "Reia un articol pe care l-ai salvat pentru mai târziu",
+    "saved2": "Citește ce ai păstrat pentru mai târziu",
+    "stories1": "Vezi ce e nou în poveștile pe care le urmărești",
+    "stories2": "Ține-te la curent cu poveștile pe care le urmărești",
+    "storiesInvite": "Urmărește o poveste ca să fii la curent",
+    "tutorials": "Tutoriale",
+    "tutorials1": "Vezi cum funcționează Mera în câteva slide-uri scurte"
+  },
+  "interests": {
+    "emptyTitle": "Mera nu știe încă nimic despre tine",
+    "learnAbout": "Află ce intră în profilul tău",
+    "backToInterests": "Înapoi la feedul tău",
+    "findingStories": "Mera caută povești pentru acest fapt. Primele apar aici în câteva secunde."
+  },
+  "world": {
+    "gathering": "Adun știrile de azi din {{country}}. Primele povești apar în câteva secunde.",
+    "emptyWindow": "Nicio știre importantă din {{country}} în ultimele {{hours}} ore.",
+    "emptyWindowWorld": "Nicio știre importantă în ultimele {{hours}} ore.",
+    "showWider": "Arată 48 de ore",
+    "offline": "Ești offline. Paginile despre lume și căutarea au nevoie de conexiune.",
+    "arrange": {
+      "placesNote": "{{country}} vine din locurile tale. Dacă o elimini, pagina ei se ascunde. Locurile tale rămân. Caută-o aici ca s-o aduci înapoi."
+    },
+    "search": {
+      "placeholder": "Caută toate știrile",
+      "empty": "Caută știri pe care Mera le-a găsit în ultimele 48 de ore.",
+      "count_one": "{{count}} poveste",
+      "count_few": "{{count}} povești",
+      "count_other": "{{count}} de povești",
+      "errorRetry": "Nu pot căuta acum.",
+      "noMatch": "Nicio știre nu se potrivește în ultimele 48 de ore.",
+      "noMatchTry": "Verifică ortografia sau încearcă mai puține cuvinte.",
+      "privacy": "Mera nu leagă căutările tale de contul tău."
+    },
+    "explainer": {
+      "window": "Comutatorul de timp stabilește cât de în urmă se uită pagina: 6, 12, 24 sau 48 de ore. Fiecare listă numără doar articolele publicate în acel interval.",
+      "justMath": "Doar calcul. Niciun AI nu clasează această pagină. Toată lumea vede aceleași povești. Publicația afișată pentru fiecare și ordinea depind de limba ta și de scorul de citire. Orice alt raport se află la Acoperire conexă."
+    },
+    "homeRow": "Vrei știri de unde locuiești?"
+  },
+  "library": {
+    "saved": {
+      "export": "Exportă",
+      "emptyBody": "Atinge marcajul de pe orice articol ca să-l păstrezi aici. Articolele salvate rămân pe telefon până le elimini.",
+      "learn": "Află despre Salvate",
+      "readLater": "Citește mai târziu",
+      "archive": "Arhivă",
+      "groupTitle": "Grupează după",
+      "groupA11y": "Grupează după {{group}}",
+      "groupNewest": "Data salvării",
+      "groupPriority": "Prioritate",
+      "groupNoPriority": "Fără prioritate",
+      "groupOther": "Altele",
+      "emptyArchiveTitle": "Nimic arhivat încă",
+      "emptyArchiveBody": "Atinge marcajul de pe un articol salvat și alege Arhivă, sau folosește meniul •••. Articolele arhivate rămân pe telefon până le elimini.",
+      "openArchive": "Deschide Arhiva"
+    },
+    "checks": {
+      "emptyTitle": "Nicio verificare a faptelor încă",
+      "checking": "Verific asta cu verificatorii de fapte",
+      "count_one": "{{count}} verificare a faptelor",
+      "count_few": "{{count}} verificări ale faptelor",
+      "count_other": "{{count}} de verificări ale faptelor",
+      "emptyBodyMenu": "Pe orice articol, deschide meniul ••• și atinge Verificare a faptelor. Sau cere-i lui Mera să verifice o afirmație. Rezultatele ajung aici.",
+      "learn": "Află despre Verificările faptelor",
+      "new": "Nou",
+      "checkedAge": "Verificat {{age}}",
+      "askedAge": "Întrebat {{age}}",
+      "moreOrganisations": "+{{count}} în plus"
+    },
+    "visited": {
+      "emptyTitle": "Nicio publicație încă"
+    },
+    "stats": {
+      "share": "Trimite",
+      "counted": "Numărat pe acest telefon. Nimic nu a plecat de aici.",
+      "days": "Zile în care ai citit",
+      "daysLine": "din ultimele {{days}} zile",
+      "followedLine_one": "poveste urmărită",
+      "followedLine_few": "povești urmărite",
+      "followedLine_other": "de povești urmărite",
+      "fresh": "Cât de proaspăt",
+      "freshLine_one": "jumătate din ce ai deschis avea sub {{count}} oră",
+      "freshLine_few": "jumătate din ce ai deschis avea sub {{count}} ore",
+      "freshLine_other": "jumătate din ce ai deschis avea sub {{count}} de ore",
+      "languages": "Limbi",
+      "now": "Chiar acum",
+      "opened": "Deschis la sursă",
+      "publications": "Publicații",
+      "pubsInCountries_one": "publicație în {{count}} țară",
+      "pubsInCountries_few": "publicații în {{count}} țări",
+      "pubsInCountries_other": "de publicații în {{count}} de țări",
+      "savedLine_one": "articol salvat",
+      "savedLine_few": "articole salvate",
+      "savedLine_other": "articole salvate",
+      "title": "Ultimele 30 de zile",
+      "top": "Cele mai deschise",
+      "topLine": "apoi {{second}} și {{third}}",
+      "topLineOne": "apoi {{second}}",
+      "emptyTitle": "Nimic de numărat încă",
+      "emptyBody": "Deschide articole la sursa lor, salvează-le sau urmărește subiecte, iar ultimele 30 de zile apar aici.",
+      "learn": "Află despre Statistici",
+      "freshLineDays_one": "jumătate din ce ai deschis avea sub {{count}} zi vechime",
+      "freshLineDays_few": "jumătate din ce ai deschis avea sub {{count}} zile vechime",
+      "freshLineDays_other": "jumătate din ce ai deschis avea sub {{count}} de zile vechime",
+      "languagesLine_one": "limbă în care citești",
+      "languagesLine_few": "limbi în care citești",
+      "languagesLine_other": "de limbi în care citești",
+      "openedLine_one": "articol deschis pe propriul site",
+      "openedLine_few": "articole deschise pe propriul site",
+      "openedLine_other": "de articole deschise pe propriul site",
+      "pubInCountries_one": "publicație în {{count}} țară",
+      "pubInCountries_few": "publicație în {{count}} țări",
+      "pubInCountries_other": "publicație în {{count}} de țări"
+    },
+    "history": {
+      "colLastRead": "Ultima citire",
+      "colPublication": "Publicație",
+      "colVisits": "Vizite",
+      "emptyBody": "Când deschizi un articol pe site-ul lui, publicația apare aici, cu cât de des te întorci la ea.",
+      "footnote": "Atinge una ca să vezi ce ai citit acolo și să te abonezi sau să o susții.",
+      "intro": "La sursă, în ultimele 30 de zile, cele mai vizitate primele. Păstrat pe acest telefon.",
+      "learn": "Află despre Istoric",
+      "title": "Publicațiile pe care le-ai deschis"
+    },
+    "activity": {
+      "supportTitle": "Jurnalismul care contează pentru tine",
+      "supportBody": "Acestea sunt editurile de care depinzi cel mai mult. Știrile pot fi citite gratuit, dar raportarea nu este niciodată gratuită. Dacă vrei să continue să relateze pentru tine, ia în considerare un abonament la cele care îl oferă. Mulțumim.",
+      "countriesTitle": "Unde citești",
+      "countriesHint": "Atinge o țară ca să vezi publicațiile ei.",
+      "colCountry": "Țară",
+      "colArticles": "Articole",
+      "logTitle": "Ce ai deschis",
+      "showAllDays": "Arată toate zilele",
+      "freshIntro": "Cât de vechi era fiecare articol când l-ai deschis.",
+      "freshNoteAll": "Aceasta arată cât de nouă era o știre, nu cât de mult ai citit-o.",
+      "band": {
+        "hour": "Mai nou de o oră",
+        "sixHours": "1 până la 6 ore",
+        "day": "6 până la 24 de ore",
+        "threeDays": "1 până la 3 zile",
+        "older": "Mai vechi"
+      },
+      "allPublications_one": "{{count}} publicație pe care ai deschis-o",
+      "allPublications_few": "Cele {{count}} publicații pe care le-ai deschis",
+      "allPublications_other": "Toate cele {{count}} de publicații pe care le-ai deschis",
+      "visits_one": "{{count}} vizită",
+      "visits_few": "{{count}} vizite",
+      "visits_other": "{{count}} de vizite",
+      "articles_one": "{{count}} articol",
+      "articles_few": "{{count}} articole",
+      "articles_other": "{{count}} de articole",
+      "languagesIntro_one": "{{count}} limbă a articolelor pe care le-ai deschis în ultimele 30 de zile. Atinge-o ca să vezi acele articole.",
+      "languagesIntro_few": "{{count}} limbi ale articolelor deschise în ultimele 30 de zile. Atinge una ca să vezi acele articole.",
+      "languagesIntro_other": "{{count}} de limbi ale articolelor deschise în ultimele 30 de zile. Atinge una ca să vezi acele articole.",
+      "logIntro_one": "{{count}} articol la sursă în ultimele 30 de zile. Atinge o zi ca să vezi doar ziua aceea.",
+      "logIntro_few": "{{count}} articole la sursă în ultimele 30 de zile. Atinge o zi ca să vezi doar ziua aceea.",
+      "logIntro_other": "{{count}} de articole la sursă în ultimele 30 de zile. Atinge o zi ca să vezi doar ziua aceea.",
+      "freshNote_one": "Numără {{sampled}} din {{count}} articol: restul de {{missing}} nu avea oră de publicare. Aceasta arată cât de nouă era o știre, nu cât de mult ai citit-o.",
+      "freshNote_few": "Numără {{sampled}} din {{count}} articole: restul de {{missing}} nu aveau oră de publicare. Aceasta arată cât de nouă era o știre, nu cât de mult ai citit-o.",
+      "freshNote_other": "Numără {{sampled}} din {{count}} de articole: restul de {{missing}} nu aveau oră de publicare. Aceasta arată cât de nouă era o știre, nu cât de mult ai citit-o."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Fapte",
+      "places": "Locuri",
+      "sources": "Surse",
+      "viewAll": "Vezi toate cele {{count}}",
+      "factsEmpty": "Nimic încă. Spune-i lui Mera despre viața ta și apare aici.",
+      "placesEmpty": "Niciun loc încă",
+      "addCity": "Adaugă un oraș",
+      "sourcesEmpty": "Niciuna ajustată. Mera tratează fiecare sursă la fel.",
+      "adjusted_one": "{{count}} ajustată",
+      "adjusted_few": "{{count}} ajustate",
+      "adjusted_other": "{{count}} ajustate",
+      "changes": "Modificări ale profilului tău",
+      "subtitle": "Ce știe Mera despre tine. Rămâne pe acest telefon.",
+      "topicCount_one": "{{count}} subiect",
+      "topicCount_few": "{{count}} subiecte",
+      "topicCount_other": "{{count}} de subiecte"
+    },
+    "sources": {
+      "title": "Surse",
+      "find": "Caută o publicație sau o țară",
+      "footnote": "Atinge una ca s-o schimbi. „Nu preferat” din meniul ••• al unui articol ajunge și aici.",
+      "empty": "Nu ai ales încă nicio sursă. Caută o publicație ca s-o preferi sau s-o ascunzi din fluxul tău. „Nu preferat” din meniul ••• al unui articol ajunge și aici.",
+      "countryCleared": "{{country}} nu mai este preferată",
+      "saveError": "Nu s-a putut salva. Încearcă din nou.",
+      "addedFromLink": "Adăugată la sursele preferate",
+      "addFromLinkFailed": "Nu s-a putut adăuga publicația. Găsește-o în Surse în schimb."
+    },
+    "settings": {
+      "yourPlan": "Planul tău",
+      "usageOffline": "Utilizarea apare când ești online",
+      "appLock": "Blocarea aplicației",
+      "backupOff": "Backup dezactivat",
+      "backupOn": "Backup activat",
+      "developer": "Dezvoltator",
+      "developerHint": "Arată Observabilitatea și versiunea build-ului pe linia versiunii.",
+      "developerMode": "Modul dezvoltator",
+      "developerOn": "Modul dezvoltator activat",
+      "groupGeneral": "General",
+      "groupPrivacy": "Confidențialitate și securitate",
+      "observabilityHint": "Ce conține baza de date de pe dispozitiv, pentru depanare",
+      "off": "Dezactivat",
+      "on": "Activat",
+      "onThisPhone": "Pe acest telefon",
+      "privateCloud": "Cloud privat",
+      "signedInPhone": "Conectat cu acest telefon",
+      "version": "Versiunea {{version}} · Mera Labs B.V.",
+      "yourData": "Datele tale",
+      "readingToday": "Lectura lui Mera azi",
+      "readingUsed": "{{percent}} folosit",
+      "readingDone": "Gata pentru azi",
+      "resetsTodayAt": "Se resetează azi la {{time}}",
+      "resetsTomorrowAt": "Se resetează mâine la {{time}}",
+      "lastUpdated": "Ultima actualizare {{time}}",
+      "newPlanApplies": "Noul tău plan se aplică acum.",
+      "restorePurchases": "Restabilește achizițiile",
+      "processingMode": "Mod de procesare",
+      "unlimited": "Nelimitat",
+      "onThisPhoneCloudChat": "Pe acest telefon + chat în cloud"
+    },
+    "notifications": {
+      "push": "Notificări push",
+      "when": "Când te poate notifica Mera",
+      "offLine": "Mera nu îți trimite nimic. Activează asta ca să alegi când poate trimite.",
+      "zeroTimes": "Alege o oră, altfel Mera nu îți va trimite notificări."
+    },
+    "fact": {
+      "places": {
+        "about": "Locuri",
+        "notSet": "Nesetat încă",
+        "addCountry": "Adaugă o țară",
+        "anywhere": "Oriunde",
+        "remove": "Elimină {{place}}",
+        "search": "Caută țări",
+        "noCountry": "Nu am găsit nicio țară",
+        "blocs": {
+          "EU": "Uniunea Europeană",
+          "EEA": "Spațiul Economic European",
+          "EFTA": "Asociația Europeană a Liberului Schimb",
+          "UK": "Regatul Unit",
+          "Europe": "Europa",
+          "Asia": "Asia",
+          "Africa": "Africa",
+          "North America": "America de Nord",
+          "South America": "America de Sud",
+          "Oceania": "Oceania",
+          "Antarctica": "Antarctica"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Vreau mai multe știri despre",
+      "addHome": "Adaugă unde locuiesc"
+    },
+    "askNews": "Am o întrebare despre știri",
+    "interest": {
+      "change": "Schimbă acest fapt",
+      "remove": "Elimină acest fapt"
+    },
+    "stories": {
+      "follow": "Urmărește o poveste",
+      "name": "Vreau să țin pasul cu o poveste"
+    },
+    "world": {
+      "family": "Un loc care mă interesează este",
+      "behind": "Ce e în spatele unui titlu pe care l-am văzut?"
+    },
+    "checks": {
+      "claim": "Verifică o afirmație",
+      "quote": "Citatul ăsta e real?"
+    },
+    "library": {
+      "likeToRead": "Îmi place să citesc despre"
+    },
+    "facts": {
+      "change": "Schimbă faptele mele",
+      "remove": "Elimină un fapt"
+    },
+    "sources": {
+      "whoBehind": "Cine stă în spatele unei publicații?",
+      "whatFollow": "Îmi place să citesc despre"
+    },
+    "settings": {
+      "whatCanYouDo": "Ce poți face?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Mută sus stânga",
+    "moveTopRight": "Mută sus dreapta",
+    "moveBottomLeft": "Mută jos stânga",
+    "moveBottomRight": "Mută jos dreapta",
+    "answerReady": "Mera, un răspuns este gata",
+    "tooltipNew": "Spune-i lui Mera despre tine",
+    "working": "Mera lucrează la cererea ta",
+    "tooltipStories": "Atinge-mă ca să urmărești o poveste"
+  },
+  "meraIntro": {
+    "feed": "Ești în Feed-ul tău. Spune-mi ce te afectează, numește ceva ce vrei să urmărești sau întreabă-mă orice despre știri.",
+    "interest": "Pagina asta arată unul dintre faptele tale. Îl poți schimba sau elimina aici.",
+    "world": "Întreabă-mă despre un titlu sau spune-mi o țară de la care vrei știri.",
+    "checks": "Spune-mi o afirmație pe care ai văzut-o și o voi căuta pe web.",
+    "checksNoWeb": "Căutarea pe web în chat este dezactivată, așa că nu pot verifica afirmații acum. O poți activa din Setări.",
+    "library": "Întreabă-mă orice despre știri sau spune-mi ce vrei să urmărești.",
+    "facts": "Vezi faptele tale. Ce ai vrea să schimbi?",
+    "sources": "Întreabă-mă despre o publicație sau spune-mi ce vrei să urmărești.",
+    "settings": "Întreabă-mă ce pot face sau cum se ocupă Mera de datele tale.",
+    "onDevice": {
+      "feed": "Ești în Feed-ul tău. Spune-mi ce îți place să urmărești și voi ajusta ce apare aici.",
+      "library": "Spune-mi ce îți place să citești și voi ține cont de asta pentru Feed-ul tău.",
+      "world": "Spune-mi ce locuri contează pentru tine și le voi ține minte pentru Feed-ul tău.",
+      "sources": "Spune-mi ce urmărești și voi ține cont de asta pentru Feed-ul tău."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Schimbă faptul meu \"{{statement}}\" în ",
+    "removeInterest": "Elimină faptul meu \"{{statement}}\"",
+    "followStory": "Ține-mă la curent cu "
+  },
+  "appLock": {
+    "forgot": "Ți-ai uitat PIN-ul? Conectează-te din nou și setează un PIN nou.",
+    "intro": "Cere un PIN de fiecare dată când se deschide Mera pe acest telefon."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Știri alese pentru tine din faptele pe care Mera le știe despre tine. Fiecare card arată ce fapt l-a adus și de ce e aici.",
+      "p2": "Feed-ul continuu arată toate poveștile într-o singură listă. Feed-ul pe secțiuni grupează aceleași povești după fapt. Poveștile păstrează cele pe care le urmărești."
+    },
+    "stories": {
+      "p1": "Povești pe care ai ales să le urmărești. Fiecare adună articole noi pe măsură ce se dezvoltă și arată ce e nou de când te-ai uitat ultima dată.",
+      "p2": "Urmărește o poveste din butonul Mera sau dintr-un articol. Poți opri urmărirea oricând de aici."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Ceva nu a mers la conectarea pe acest telefon. Contactează suportul sau resetează telefonul și conectează-te din nou.",
+    "noEmailTitle": "Există o problemă cu contul tău",
+    "contactSupport": "Contactează suportul",
+    "resetPhone": "Resetează telefonul și conectează-te din nou",
+    "resetTitle": "Resetezi telefonul?",
+    "resetBody": "Asta te deconectează și șterge datele Mera de pe acest telefon, inclusiv ce i-ai spus Merei. Contul tău nu se șterge, iar modelele AI descărcate rămân. Dacă folosești backup, codul de recuperare îți readuce datele.",
+    "resetConfirm": "Resetează",
+    "signIn": "Conectează-te cu acest telefon",
+    "signInBody": "Ceva nu a mers la conectarea pe acest telefon. Datele tale de aici sunt în siguranță. Conectează-te din nou sau contactează suportul."
+  },
+  "relatedSort": {
+    "relevance": "Cea mai bună potrivire",
+    "oldest": "Cele mai vechi primele",
+    "newest": "Cele mai noi primele"
+  },
+  "kevChat": {
+    "askIntent": "Ce ai vrea să faci?",
+    "askFact": "La ce fapt te referi?",
+    "askTopic": "La ce subiect te referi?",
+    "persona": {
+      "share": "Adaugă asta ca fapt nou",
+      "remove": "Elimină un fapt salvat",
+      "correct": "Actualizează un fapt salvat",
+      "chat": "Doar discutăm"
+    },
+    "card": {
+      "agree": "Aplică modificarea",
+      "decline": "Lasă cum este"
+    },
+    "article": {
+      "answer": "Răspunde la o întrebare",
+      "follow": "Urmărește povestea asta",
+      "less": "Arată mai puțin de acest fel",
+      "more": "Arată mai mult de acest fel",
+      "mute": "Marchează această publicație ca Nepreferată"
+    },
+    "follow": {
+      "follow": "Urmărește o poveste",
+      "other": "Întreabă ceva altceva"
+    },
+    "reply": {
+      "pickOnCard": "Atinge cel pe care îl vrei de pe card.",
+      "saveFailed": "Nu am reușit să înțeleg. Poți spune altfel?",
+      "alreadyKnown": "Am deja asta în profilul tău.",
+      "removeCard": "Atinge Elimină ca să confirmi sau Păstrează ca să lași cum este.",
+      "notFound": "Nu am găsit asta în profilul tău.",
+      "applied": "Gata.",
+      "cancelled": "Bine, am lăsat cum era.",
+      "ack": "Oricând.",
+      "chat": "Îmi pare rău, nu pot răspunde la asta pe acest telefon. Încearcă să întrebi altfel.",
+      "followFailed": "Ce știre vrei să urmărești?",
+      "changeCard": "Atinge cardul ca să confirmi schimbarea."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Exportă verificările de fapte",
+    "step1Heading": "Alege verificările de fapte",
+    "includeIntro": "Fiecare export conține mereu titlul, publicația, linkul articolului și evaluarea fiecărui verificator de fapte, cu linkul ei.",
+    "includeClaimsHint": "Fiecare afirmație cu evaluarea ei.",
+    "includeSummary": "Rezumatul AI al Mera",
+    "includeSummaryHint": "În fișier este marcat ca fiind scris de AI.",
+    "includeSourcesHint": "Fiecare link folosit de căutare.",
+    "stillChecking": "Încă se verifică",
+    "shareDialogTitle": "Exportă verificările de fapte"
+  },
+  "chatSample": {
+    "profileLabel": "Profil de exemplu",
+    "storiesLabel": "Știri de exemplu"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoritmul fluxului",
+    "intro": "Alege cum se adaugă știrile noi în flux. După o schimbare, fluxul tău începe din nou de sus.",
+    "autoTitle": "Adaugă știrile noi pe măsură ce sosesc",
+    "autoHint": "Pornit: știrile noi se adaugă în flux sub ce citești. Oprit: așteaptă până atingi butonul pentru știri noi sau reîmprospătezi."
+  },
+  "browser": {
+    "close": "Închide",
+    "back": "Înapoi",
+    "more": "Mai multe opțiuni",
+    "secure": "Conexiune sigură",
+    "state": {
+      "translating": "Se traduce în {{language}}",
+      "cookiesRejected": "Cookie-urile au fost refuzate pe acest site",
+      "cookiesAccepted": "Cookie-urile au fost acceptate pe acest site",
+      "packMissing": "Această pagină este în {{source}}. Obține {{target}} pe acest telefon ca să o traduci.",
+      "get": "Obține",
+      "needsIos18": "Traducerea paginilor necesită iOS 18.",
+      "cannotTranslate": "Această pagină nu poate fi tradusă pe acest telefon.",
+      "popupBlocked": "Am blocat o fereastră pop-up",
+      "googleHandoff": "Autentificarea Google se deschide în browserul tău. S-ar putea să trebuiască să te autentifici din nou aici.",
+      "loadError": "Pagina nu s-a încărcat.",
+      "retry": "Încearcă din nou"
+    },
+    "resume": {
+      "prompt": "Ai terminat abonarea?",
+      "reload": "Reîncarcă"
+    },
+    "menu": {
+      "reload": "Reîncarcă",
+      "openInBrowser": "Deschide în browser",
+      "share": "Distribuie",
+      "cookiesHere": "Bannerele pentru cookie-uri aici",
+      "deleteSiteData": "Șterge datele acestui site",
+      "siteDataDeleted": "Datele site-ului au fost șterse",
+      "keptSubscribed": "Păstrate pentru că ești abonat la {{publication}}",
+      "keptPreferred": "Păstrate pentru că preferi {{publication}}",
+      "cleared": "Șterse când închizi această pagină",
+      "shared": "Acest telefon nu poate păstra site-urile separat, așa că datele site-urilor sunt comune",
+      "deleteSiteTitle": "Ștergi datele acestui site?",
+      "deleteSiteBody": "Vei fi deconectat de la {{site}}."
+    },
+    "cookies": {
+      "title": "Bannere pentru cookie-uri",
+      "useDefault": "Folosește setarea mea implicită",
+      "off": "Lasă-le în seama mea",
+      "reject": "Refuză cookie-urile opționale",
+      "accept": "Acceptă toate cookie-urile"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Bannere pentru cookie-uri și datele site-urilor",
+      "keepNote": "Mera News păstrează autentificările doar pentru site-urile la care ești abonat sau pe care le preferi. Celelalte se șterg când închizi pagina.",
+      "deleteAll": "Șterge toate datele site-urilor",
+      "deleteAllConfirm": "Ștergi toate datele site-urilor? Vei fi deconectat de pe fiecare site.",
+      "deleteAllDone": "Toate datele site-urilor au fost șterse",
+      "delete": "Șterge",
+      "cancel": "Anulează",
+      "gpc": "Cere site-urilor să nu vândă sau să nu distribuie datele mele",
+      "protectPermissions": "Blochează locația, camera și microfonul",
+      "protectMotion": "Blochează senzorii de mișcare",
+      "protectAsk": "Întreabă înainte ca o pagină să deschidă altă aplicație",
+      "protectDialogs": "Limitează mesajele repetate ale paginii",
+      "protectHttps": "Folosește mereu conexiuni sigure"
+    },
+    "lang": {
+      "title": "Arată această pagină în",
+      "original": "Original",
+      "notOnPhone": "Nu este încă pe acest telefon",
+      "getting": "Se obține {{language}} pentru acest telefon",
+      "chipLabel": "Limba paginii: {{language}}. Schimbă limba",
+      "getFailed": "{{language}} nu s-a descărcat. Încearcă din nou."
+    },
+    "languages": {
+      "row": "Limbile paginilor",
+      "statement": "Paginile în aceste limbi se traduc pe acest telefon.",
+      "onPhone": "Pe acest telefon",
+      "getting": "Se obține…",
+      "get": "Obține",
+      "downloadAll": "Descarcă toate limbile · {{size}}",
+      "delete": "Șterge {{language}}",
+      "getA11y": "Obține {{language}}"
+    },
+    "bar": {
+      "translating": "Se traduce"
+    },
+    "ask": {
+      "appStore": "Această pagină vrea să deschidă App Store.",
+      "googlePlay": "Această pagină vrea să deschidă Google Play.",
+      "whatsapp": "Această pagină vrea să deschidă WhatsApp.",
+      "phone": "Această pagină vrea să facă un apel telefonic.",
+      "messages": "Această pagină vrea să trimită un mesaj text.",
+      "email": "Această pagină vrea să deschidă aplicația ta de e-mail.",
+      "payment": "Această pagină vrea să deschidă o aplicație de plată.",
+      "app": "Această pagină vrea să deschidă altă aplicație.",
+      "download": "Această pagină vrea să descarce un fișier.",
+      "open": "Deschide",
+      "downloadButton": "Descarcă",
+      "signIn": "Pagina aceasta vrea să te conecteze cu Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Se descarcă {{language}}",
+    "gettingAll": "Se descarcă limbile · {{done}}/{{total}}",
+    "ready": "{{language}} este gata",
+    "allReady": "Toate limbile sunt gata",
+    "failed": "{{language}} nu s-a descărcat"
+  }
+}

@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Offline ka. Ipinapakita ang mga naka-save na balita, at patuloy naming susubukan.",
+    "offlineBannerInternetDown": "Walang internet. Ipinapakita ang mga naka-save na balita, at patuloy naming susubukan.",
+    "offlineBannerServerDown": "Mabagal o walang koneksyon sa Mera. Ipinapakita ang mga naka-save na balita, at patuloy naming susubukan.",
+    "home": "Home",
+    "beta": "Beta",
+    "cancel": "Kanselahin",
+    "delete": "Burahin",
+    "save": "I-save",
+    "back": "Bumalik",
+    "loading": "Naglo-load...",
+    "tryAgain": "Subukan ulit",
+    "next": "Susunod",
+    "done": "Tapos na",
+    "retry": "Subukan muli",
+    "ok": "OK",
+    "goBack": "Bumalik",
+    "articles": "Mga artikulo",
+    "saving": "Sine-save...",
+    "copy": "Kopyahin",
+    "today": "Ngayon",
+    "yesterday": "Kahapon",
+    "dontAskAgain": "Huwag nang tanungin ulit"
+  },
+  "auth": {
+    "faq": "FAQ",
+    "identitySwitchFailedTitle": "Hindi namin natapos ang pagpalit ng account",
+    "identitySwitchFailedBody": "May data pa ng ibang account sa device na ito. Kailangan itong burahin ng Mera bago ka makapagpatuloy, at hindi ito gumana ngayon.",
+    "identitySwitchFailedWhy": "Wala pang nabubura. Sa ibang account ang data na iyon, at kapag binura, mawawala na ito sa telepono na ito, maliban kung may backup ang account na iyon. Magsisimula nang bago ang sa iyo kapag malinis na ang device na ito.",
+    "identitySwitchFailedExhausted": "Hindi pa rin ito gumana. Mag-sign out at magsimula ulit para mabura ang device na ito.",
+    "identitySwitchRetry": "Subukan ulit",
+    "identitySwitchSignOut": "Mag-sign out at magsimula ulit",
+    "deviceSignInWorking": "Sini-sign in ka na",
+    "deviceSignInFailed": "May nangyaring mali. Subukan ulit.",
+    "deviceSignInDenied": "Hindi namin ma-verify ang device na ito. Subukan ulit.",
+    "tryAgain": "Subukan ulit",
+    "continue": "Magpatuloy",
+    "sourceCode": "Source code",
+    "differentAccount": {
+      "title": "Mag-sign in gamit ang telepono na ito?",
+      "continue": "Alisin at magpatuloy",
+      "useEmail": "Panatilihin ang account ko",
+      "bodyGeneric": "Buburahin namin ang lahat ng itinatago ng Mera sa telepono na ito para sa account na ito. Hindi made-delete ang mismong account. Sigurado ka ba?"
+    },
+    "track": {
+      "beforeYouStart": "Bago ka magsimula",
+      "chooseLanguage": "Piliin ang iyong wika",
+      "notHereBody": "I-download ang language pack, o gamitin ang isa sa mga wikang nandito na.",
+      "notHereTitle": "Wala pa sa telepono na ito ang {{language}}",
+      "gettingReadyAndroid": "Dina-download na ngayon. Panatilihing bukas ang Mera, may kaunting hintay ito.",
+      "downloadFailedBody": "Hindi natapos ang download. Tingnan ang koneksyon mo at subukan ulit."
+    },
+    "phoneCheckTemporary": "Hindi namin ma-check ang telepono na ito ngayon. Subukan ulit sa loob ng isang minuto.",
+    "phoneUnsupportedAndroid": "Kailangan ng Mera ang Google Play sa telepono na ito para ma-sign in ka. Hindi sinusuportahan ang mga telepono na wala nito.",
+    "phoneUnsupportedIos": "Hindi magagamit ng iPhone na ito ang phone sign-in.",
+    "supportedPhones": "Mga sinusuportahang telepono",
+    "phoneNotSupported": "Hindi sinusuportahan ang telepono na ito",
+    "deviceNotBound": "Hindi naka-link ang telepono na ito sa account mo. Bumalik para makipag-ugnayan sa support o i-reset ang telepono na ito.",
+    "firstLaunch": {
+      "iosBanner": "I-tap ang Download at hintayin itong matapos.",
+      "disclaimerBody": "Hi, ako si Mera, at hinahanap ko ang mga balitang mahalaga sa iyo habang nananatili sa telepono mo ang iyong pribadong data.",
+      "disclaimerTerms": "Sa pag-tap ng Sumasang-ayon ako, tinatanggap mo ang Terms of use at Privacy policy.",
+      "agree": "Sumasang-ayon ako",
+      "privacy": "Privacy policy",
+      "terms": "Terms of use",
+      "faq": "FAQ",
+      "deviceId": "Ginagamit ang ID ng telepono na ito para mapanatiling ligtas ang account mo."
+    }
+  },
+  "account": {
+    "contactSupport": "Makipag-usap sa support"
+  },
+  "subscription": {
+    "viewPlans": "Tingnan ang mga plano",
+    "managePlan": "Pamahalaan ang plano",
+    "activatedTitle": "Aktibo na ang {{plan}}",
+    "activatedBody": "Handa na ang iyong personalized na feed, dashboard, mga sinusundang kuwento, at chat.",
+    "planPromo": "Promo",
+    "planStarter": "Starter",
+    "planIndividual": "Individual",
+    "planProfessional": "Professional",
+    "renewsOn": "Mare-renew sa",
+    "expiresOn": "Mag-e-expire sa",
+    "perMonth": "/buwan",
+    "lifetime": "Habambuhay",
+    "customerCenter": "Pamahalaan / kanselahin ang subscription",
+    "freePlan": "Libreng plano",
+    "active": "Aktibo",
+    "planPending": "{{plan}} · ina-activate",
+    "analysedForYou": "Binasa ng Mera",
+    "available24h": "Available, nitong nakaraang 24 oras",
+    "discarded": "Itinapon",
+    "promoEndsNoRenew": "Promo access · mag-e-end sa {{date}}, hindi ito mare-renew",
+    "relevantSoFar": "Kaugnay hanggang ngayon",
+    "billedAppStore": "Sinisingil sa pamamagitan ng App Store. Puwede mong kanselahin anumang oras sa iyong Apple account.",
+    "billedPlayStore": "Sinisingil sa pamamagitan ng Google Play. Puwede mong kanselahin anumang oras sa iyong Google account.",
+    "confirmingTitle": "Kinukumpirma ang binili mo",
+    "confirmingBody": "Karaniwang ilang segundo lang ito. Puwede kang manatili rito.",
+    "confirmTimeoutTitle": "Hindi pa namin makumpirma ang binili mo",
+    "confirmTimeoutBody": "Kung nagbayad ka, makipag-usap sa support at aayusin namin ito.",
+    "checkAgain": "Tingnan ulit",
+    "invoicesAppStore": "Walang paraan ang Mera para mag-email sa iyo, kaya ipinapadala ng Apple ang iyong resibo at invoice sa email sa iyong Apple Account.",
+    "invoicesPlayStore": "Walang paraan ang Mera para mag-email sa iyo, kaya ipinapadala ng Google Play ang iyong resibo sa email sa iyong Google Account.",
+    "planBack": "Bumalik ang plano mo.",
+    "restoreNoneApple": "Walang nakitang plano sa Apple Account na ito.",
+    "restoreNoneGoogle": "Walang nakitang plano sa Google Account na ito.",
+    "restoreFailedAppStore": "Hindi maabot ang App Store. Subukan ulit.",
+    "restoreFailedPlayStore": "Hindi maabot ang Google Play. Subukan ulit.",
+    "redeemCode": "I-redeem ang code"
+  },
+  "feed": {
+    "allCaughtUp": "Nabasa mo na ang lahat ng nakakaapekto sa iyo.",
+    "pullDownToRetry": "Hilahin pababa para subukan ulit",
+    "offlineCached": "Offline: ipinapakita ang naka-cache na content",
+    "newBadge": "BAGO",
+    "newsCluster": "Grupo ng Balita",
+    "justNow": "Ngayon lang",
+    "minutesAgo": "{{count}}m ang nakalipas",
+    "hoursAgo": "{{count}}h ang nakalipas",
+    "daysAgo": "{{count}}d ang nakalipas",
+    "mindfulness": [
+      "Oras na para itabi muna ang telepono.",
+      "Huminga ka muna nang malalim.",
+      "Lumayo ka muna sa screen sandali.",
+      "Mag-unat ka at paluwagin ang mga kalamnan mo.",
+      "Isipin mo kung isara muna ang app na ito at lumabas.",
+      "Uminom ka ng tubig at panatilihing hydrated ang katawan.",
+      "Bigyan ng pahinga ang mga mata mo sa telepono.",
+      "Tawagan ang taong mahalaga sa iyo.",
+      "Ibaba muna ang device at gumawa ng bagay na malikhain.",
+      "Magpasalamat ka sa mga bagay na meron ka ngayon.",
+      "Oras na para magpahinga sa screen.",
+      "Makinig sa paborito mong musika.",
+      "Baka oras na para itabi muna ang telepono.",
+      "Galawin ang katawan mo, sa paraang gusto mo.",
+      "Naghihintay pa rin ang telepono mamaya. Ngayon, sa iyo muna ang atensyon mo."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Kinukuha ang mga artikulo ngayong araw sa telepono mo…",
+            "Inihahanda na ang mga balita ngayong araw para sa iyo…"
+          ],
+          "amberSubline": "Pakibukas lang itong screen."
+        },
+        "downloading": {
+          "headlines": [
+            "Dinadala ang mga artikulo ngayong araw sa telepono mo.",
+            "Unang pumupunta ang mga artikulo sa telepono mo bago pumili ng para sa iyo."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Madalas lumabas ang parehong balita sa maraming lugar nang sabay-sabay.",
+            "Pumipili ng isang bersyon ng bawat balita para hindi paulit-ulit ang feed mo."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Inaayos na ang feed mo.",
+            "Malapit na. Lalabas nang kusa ang mga unang card."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Hinahanap ang balita ngayon",
+        "downloading": "Dinadownload ang mga artikulo",
+        "grouping": "Pinagsasama ang magkaparehong balita",
+        "analysing": "Sinusuri ang kaugnayan",
+        "summarising": "Sinusulat ang mga dahilan mo",
+        "preparing": "Inihahanda ang feed mo"
+      },
+      "downloadProgress": "{{done}} sa {{total}} na artikulo ang na-download",
+      "chunks": {
+        "ready": "{{ready}} sa {{total}} na batch ng pagsusuri ang tapos na"
+      },
+      "stageA11y": "Hakbang {{index}} sa {{total}}: {{name}}",
+      "readingProgress": "Binabasa ni Mera ang {{done}} sa {{total}} para sa iyo",
+      "onDeviceReading": "Binabasa ni Mera ang balita sa telepono na ito.",
+      "writingReasons": "Sumusulat ng maikling paliwanag para sa bawat kaugnay na balita."
+    },
+    "syncToast": {
+      "relevanceTitle": "Kinakalkula ang kaugnayan",
+      "reasonsTitle": "Sinusulat ang mga dahilan para sa iyo",
+      "onDeviceTitle": "Ini-score sa telepono mo",
+      "completedTitle": "Tapos na",
+      "completedMessage": "Handa na ang feed mo"
+    },
+    "analysingProgress": "Sinusuri ang {{done}} sa {{total}} na artikulo",
+    "statsPublishedPending_one": "{{formatted}} artikulo ang na-publish sa nakalipas na 24 oras.",
+    "statsPublishedPending_other": "{{formatted}} na artikulo ang na-publish sa nakalipas na 24 oras.",
+    "statsPublished_one": "{{formatted}} artikulo ang na-publish sa nakalipas na 24 oras,",
+    "statsPublished_other": "{{formatted}} na artikulo ang na-publish sa nakalipas na 24 oras,",
+    "statsAnalysed_one": "Sinuri na ang {{formatted}} para sa iyo,",
+    "statsAnalysed_other": "Sinuri na ang {{formatted}} para sa iyo,",
+    "statsRead_one": "at nabasa mo ang {{formatted}}.",
+    "statsRead_other": "at nabasa mo ang {{formatted}}.",
+    "loadingA11y": "Nilo-load ang feed mo",
+    "reasonWritingA11y": "sinusulat ang dahilan",
+    "findingStories": "Hinahanap ang mga balita mo",
+    "findingStoriesBody": "Lilitaw dito agad kapag handa na ang mga ito",
+    "processingOffline": "Offline ka. Darating ang mga balita mo kapag nakakonekta ka na ulit.",
+    "forYouTitle": "Para sa iyo",
+    "newStoriesBelowA11y": "May bagong balita sa ibaba",
+    "noFactsBody": "I-tap ang Mera button at ikuwento ang tungkol sa buhay mo. Hahanapin nito ang balitang nakaaapekto sa iyo.",
+    "noteWait": "Pakihintay habang sinusulat ni Mera ang dahilan.",
+    "opened": "Nabuksan",
+    "statsSyncAnalysing_one": "{{formatted}} artikulo ang sinusuri para sa iyo,",
+    "statsSyncAnalysing_other": "{{formatted}} na artikulo ang sinusuri para sa iyo,",
+    "statsSyncFrom_one": "mula sa {{formatted}} artikulong na-publish sa nakalipas na 24 oras.",
+    "statsSyncFrom_other": "mula sa {{formatted}} na artikulong na-publish sa nakalipas na 24 oras.",
+    "statsZeroFetched": "Wala pang nakuhang artikulo si Mera. Patuloy itong susubok. Kung paulit-ulit ito, makipag-ugnayan sa support.",
+    "statsZeroAnalysedTail": "pero wala pang nasuring artikulo para sa iyo si Mera. Patuloy itong susubok. Kung paulit-ulit ito, makipag-ugnayan sa support.",
+    "statsZeroRelevantTail": "pero wala pang mukhang kaugnay. Suriin ang profile mo o makipag-ugnayan sa support.",
+    "view": {
+      "a11y": "View: {{view}}. Baguhin ang view",
+      "continuous": "Tuloy-tuloy na feed",
+      "sectioned": "Naka-seksiyong feed",
+      "title": "View"
+    },
+    "syncFailed": {
+      "start": "Hindi masimulan ang pag-refresh ng Feed mo. Hilahin pababa para subukan ulit.",
+      "fetch": "Hindi makahanap ng bagong artikulo. Hilahin pababa para subukan ulit.",
+      "check": "Nakakita ng bagong artikulo, pero hindi masuri kung alin ang bago. Hilahin pababa para subukan ulit.",
+      "download": "Nakakita ng bagong artikulo, pero hindi ma-download. Hilahin pababa para subukan ulit.",
+      "score": "Na-download ang mga bagong artikulo, pero hindi malaman kung alin ang mahalaga sa iyo. Hilahin pababa para subukan ulit.",
+      "storage": "Na-download ang mga bagong artikulo, pero hindi mai-save sa telepono mo. Hilahin pababa para subukan ulit.",
+      "session": "Hindi ma-refresh ang Feed mo dahil nag-expire ang session mo. Mag-sign in ulit para magpatuloy."
+    },
+    "notRead": {
+      "line": "Hindi pa ito nabasa ni Mera.",
+      "a11y": "Hindi pa nababasa ni Mera",
+      "divider": "Ito na ang lahat ng pinili ni Mera. Sa ibaba ang mga artikulong hindi pa nababasa ni Mera.",
+      "heldToday": "Hindi pa ito nabasa ni Mera dahil ubos na ang pagbasa para ngayon. Magbabasa ulit si Mera ngayong araw ng {{time}}.",
+      "heldTomorrow": "Hindi pa ito nabasa ni Mera dahil ubos na ang pagbasa para ngayon. Magbabasa ulit si Mera bukas ng {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikulong hindi pa nababasa ni Mera",
+      "upgradeTitle_other": "{{formatted}} na artikulong hindi pa nababasa ni Mera",
+      "upgradeBodyStarter_one": "Mas kaunti ng {{count}} beses ang nababasa ng Starter kada araw kumpara sa Individual.",
+      "upgradeBodyStarter_other": "Mas kaunti ng {{count}} beses ang nababasa ng Starter kada araw kumpara sa Individual.",
+      "upgradeBodyIndividual_one": "Mas maraming {{count}} beses ang nababasa ng Professional kada araw.",
+      "upgradeBodyIndividual_other": "Mas maraming {{count}} beses ang nababasa ng Professional kada araw."
+    },
+    "show": {
+      "title": "Ipakita",
+      "all": "Lahat",
+      "picks": "Mga pinili ni Mera",
+      "unread": "Hindi pa nababasa ni Mera",
+      "a11y": "Ipinapakita ang {{show}}",
+      "sectionedNote": "Makikita sa Tuloy-tuloy na view",
+      "announce_one": "Ipinapakita ang {{show}}, {{formatted}} artikulo",
+      "announce_other": "Ipinapakita ang {{show}}, {{formatted}} na artikulo",
+      "emptyPicks": "Wala pang napili si Mera para sa iyo.",
+      "emptyUnread": "Nabasa na ni Mera ang lahat dito.",
+      "showAll": "Ipakita ang lahat ng artikulo",
+      "discarded": "Itinapon ni Mera",
+      "emptyDiscarded": "Walang itinapon sa nakaraang 48 oras.",
+      "optionA11y_one": "{{show}}, {{formatted}} balita",
+      "optionA11y_other": "{{show}}, {{formatted}} na balita"
+    },
+    "readHold": {
+      "waitingToday_one": "Ginamit na ni Mera ang pagbasa ngayong araw. {{formatted}} artikulo sa ibaba ang hindi pa nababasa. Magbabasa ulit si Mera ngayong araw ng {{time}}.",
+      "waitingToday_other": "Ginamit na ni Mera ang pagbasa ngayong araw. {{formatted}} na artikulo sa ibaba ang hindi pa nababasa. Magbabasa ulit si Mera ngayong araw ng {{time}}.",
+      "waitingTomorrow_one": "Ginamit na ni Mera ang pagbasa ngayong araw. {{formatted}} artikulo sa ibaba ang hindi pa nababasa. Magbabasa ulit si Mera bukas ng {{time}}.",
+      "waitingTomorrow_other": "Ginamit na ni Mera ang pagbasa ngayong araw. {{formatted}} na artikulo sa ibaba ang hindi pa nababasa. Magbabasa ulit si Mera bukas ng {{time}}.",
+      "bodyToday": "Ginamit na ni Mera ang pagbasa ngayong araw. Magbabasa ulit si Mera ngayong araw ng {{time}}.",
+      "bodyTomorrow": "Ginamit na ni Mera ang pagbasa ngayong araw. Magbabasa ulit si Mera bukas ng {{time}}.",
+      "publishedToday_one": "{{formatted}} artikulo ang na-publish ngayong araw.",
+      "publishedToday_other": "{{formatted}} na artikulo ang na-publish ngayong araw.",
+      "readKept_one": "Nabasa ni Mera ang {{read}} at isa lang ang itinago niyang mahalaga sa iyo.",
+      "readKept_other": "Nabasa ni Mera ang {{read}} at {{formatted}} lang ang itinago niyang mahalaga sa iyo.",
+      "upsell_one": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
+      "upsell_other": "Mag-upgrade para mas makatipid ka pa sa oras kapag pinabasa mo rin kay Mera ang {{formatted}}.",
+      "tryIndividual_one": "Subukan ang Individual nang libre sa loob ng {{count}} araw",
+      "tryIndividual_other": "Subukan ang Individual nang libre sa loob ng {{count}} araw"
+    },
+    "noteHeldToday": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} ngayong araw.",
+    "noteHeldTomorrow": "Ubos na ang basa ngayong araw, kaya isusulat ni Mera ang dahilan na ito pagkatapos ng {{time}} bukas.",
+    "noteState": {
+      "writing": "Isinusulat ang dahilan",
+      "failed": "Hindi naisulat ang dahilan",
+      "off": "Naka-off ang mga dahilan sa Settings",
+      "paused": "Naka-pause ang mga dahilan ngayong araw",
+      "discarded": "Tinanggal ni Mera"
+    },
+    "readyForMore": "Handa ka na bang magbasa pa?",
+    "refreshFeedAction": "I-refresh ang iyong feed",
+    "translationFailed": "Nabigo ang pagsasalin. I-restart ang app.",
+    "similarArticles_one": "{{count}} katulad na artikulo",
+    "similarArticles_other": "{{count}} na katulad na artikulo",
+    "outage": {
+      "title": "Pansamantalang hindi available ang pribadong AI ng Mera.",
+      "pausedLabel": "Naka-pause",
+      "workingLabel": "Gumagana",
+      "laneScoring": "pagpili ng bagong artikulo",
+      "laneChat": "chat",
+      "laneTopics": "mga bagong paksa",
+      "working": "mga sinusundang kwento, World, Search, Saved, at iyong Feed",
+      "followedStories": "Mga sinusundang kwento",
+      "world": "World",
+      "helpA11y": "Bakit naka-pause ito?",
+      "helpTitle": "Bakit naka-pause ito?",
+      "helpBody": "Encrypted AI lang ang ginagamit ng Mera, at hindi ito lilipat sa AI na hindi kayang panatilihing pribado ang iyong data.",
+      "helpWorking": "Gumagana pa rin: mga sinusundang kwento, World, Search, Saved, at fact check.",
+      "helpBack": "Babalik ito nang kusa.",
+      "helpStatus": "Katayuan ng AI provider"
+    },
+    "fold": {
+      "endTitle": "Iyon lang muna ang lahat.",
+      "endBody": "Patuloy na nagbabasa ang Mera sa background. Bumalik ka na lang mamaya."
+    },
+    "moreReports_one": "{{count}} pang ulat",
+    "moreReports_other": "{{count}} pang ulat",
+    "homeChipHint": "Sabihin kay Mera kung saan ka nakatira para masimulan ang iyong feed.",
+    "statsStories_one": "{{formatted}} kwento para sa iyo,",
+    "statsStories_other": "{{formatted}} na kwento para sa iyo,",
+    "statsSyncStories_one": "{{formatted}} kwento para sa iyo sa ngayon.",
+    "statsSyncStories_other": "{{formatted}} na kwento para sa iyo sa ngayon.",
+    "newStoriesPill_one": "{{count}} bagong kwento",
+    "newStoriesPill_other": "{{count}} bagong kwento",
+    "newStoriesPillA11y_one": "Ipakita ang {{count}} bagong kwento",
+    "newStoriesPillA11y_other": "Ipakita ang {{count}} bagong kwento",
+    "bar": {
+      "stories_one": "{{formatted}} kwento para sa iyo",
+      "stories_other": "{{formatted}} na kwento para sa iyo",
+      "cantReach": "Hindi maabot ang balita"
+    }
+  },
+  "relevance": {
+    "emergency": "Emergency",
+    "high": "Mataas",
+    "medium": "Katamtaman",
+    "low": "Mababa",
+    "irrelevant": "Hindi mahalaga",
+    "unprocessed": "Hindi pa naproseso",
+    "a11yEmergency": "Emergency",
+    "a11yHigh": "Mataas na prayoridad",
+    "a11yMedium": "Katamtamang prayoridad",
+    "a11yLow": "Mababang prayoridad"
+  },
+  "aiDisclosure": {
+    "caption": "Tala na gawa ng AI",
+    "short": "Gawa ng AI",
+    "listNote": "Ang ilang headline ng kwento rito ay gawa ng AI",
+    "allStoryTitles": "Isinulat ng AI ang lahat ng pamagat ng kwento"
+  },
+  "articleDetail": {
+    "readArticle": "Basahin ang artikulo",
+    "readOn": "Basahin sa {{publication}}",
+    "relatedArticles": "Kaugnay na balita",
+    "articleUnavailable": "Hindi na available ang artikulong ito",
+    "storyUnavailable": "Hindi na available ang kwentong ito",
+    "failedToLoad": "Hindi na-load ang artikulo",
+    "articleNotFound": "Hindi nahanap ang artikulo",
+    "offlineUnavailable": "Offline ka at hindi naka-save ang artikulong ito para sa offline na pagbabasa",
+    "share": "Ibahagi",
+    "shareVia": "Ibinahagi sa pamamagitan ng {{downloadUrl}}",
+    "sourceCountryGlobal": "Buong mundo",
+    "sourceCountryA11y": "Bansa ng pinagmulan: {{country}}. I-tap para ipakita ang bansa, pagkatapos i-tap ang pangalan nito para makita ang mga publikasyon nito.",
+    "linkUnavailable": "Hindi ligtas na mabubuksan ang link na ito, kaya hindi ito available dito.",
+    "relatedFromSubscriptions": "Mula sa iyong mga subscription",
+    "relatedLoadFailed": "Hindi na-load ang mga kaugnay na artikulo.",
+    "youCameFromHere": "Dito ka nanggaling",
+    "readOnGoogleTranslate": "Basahin sa Google Translate",
+    "readOnGoogleTranslateA11y": "Basahin sa Google Translate, bubukas sa labas ng Mera",
+    "translationWarning": "Maaaring may mga bahagi ng site na ito na hindi pa naisasalin."
+  },
+  "factCheck": {
+    "actionA11y": "Maghanap ng nailathalang fact check tungkol sa kwentong ito",
+    "claimProposalTitle": "I-fact check ang pahayag na ito?",
+    "actionCheckClaim": "Suriin ang pahayag na ito",
+    "actionCheckArticle": "Suriin ang buong artikulo",
+    "optionWholeArticle": "Ang buong artikulo",
+    "chatSeed": "Ano ang maaaring i-fact check sa kwentong ito?",
+    "chipQuickFactCheck": "Mabilis na fact check",
+    "quickRunning": "Naghahanap sa web…",
+    "quickAnswered": "Ito ang nakita ng mabilis na paghahanap sa web:",
+    "quickNothingFound": "Walang nakitang tungkol dito ang paghahanap. Hindi ibig sabihin na mali ito, maaaring bago lang ito, espesyal, o hindi pa gaanong nababalita online.",
+    "quickCouldNotSearch": "Hindi makapaghanap sa web si Mera ngayon, kaya hindi ito sagot. Subukan ulit sa susunod na sandali.",
+    "quickFailed": "Nakakita si Mera ng ilang impormasyon pero hindi nakabuo ng sagot sa pagkakataong ito. Subukan ulit sa susunod na sandali.",
+    "quickDisclaimer": "Mabilis na paghahanap ito sa web, hindi pagsusuri ng isang fact-checking organisasyon, at hindi ito nise-save. Para sa masusing pagsusuri na may nakapangalang sanggunian, piliin ang \"Ang buong artikulo\".",
+    "quickArticleSending": "Ipinapadala ang kahilingan…",
+    "quickArticleRequested": "Naipadala na ang request. Susuriin ng Mera ang buong artikulo, at lalabas ang resulta sa ilalim ng Fact checks sa Library.",
+    "quickArticleFailed": "Hindi makumpirma ng Mera na naipadala ang request. Subukan ulit maya-maya.",
+    "title": "Mga fact check",
+    "explainer": "Hindi mismo nagfa-fact-check ang Mera ng balita. Naghahanap ito ng mga fact check na nailathala na ng mga kilalang organisasyon tungkol sa kuwentong ito.",
+    "checking": "Naghahanap ng mga nailathalang fact check…",
+    "queued": "Patuloy na tumatakbo sa background ang check na ito. Puwede mo nang iwan ang artikulo.",
+    "queuedHint": "Kapag handa na, lalabas dito ang resulta at sa ilalim ng Fact checks sa Library.",
+    "stillChecking": "Mas matagal ito kaysa karaniwan. Tumatakbo pa rin ito sa background, kaya balikan na lang mamaya sa ilalim ng Fact checks sa Library.",
+    "blocked": "Hindi maisagawa ang paghahanap para sa kuwentong ito.",
+    "checkedByRelatedNote": "Galing ito sa keyword search kaya maaaring tungkol sa ibang kuwento. Buksan ang isa para masuri.",
+    "noCheckedBy": "Wala kaming nakitang nailathalang fact check tungkol sa kuwentong ito. Hindi ibig sabihin nito na mali ang kuwento. Karamihan ng kuwento ay hindi kailanman na-fact-check.",
+    "checkedByUnavailable": "Hindi namin matiyak kung may nailathalang fact check ang alinmang organisasyon tungkol sa kuwentong ito. Iba ito sa walang naglathala. Nasa ibaba ang nakita ng mas malawak na paghahanap.",
+    "searchFoundEmpty": "Kulang ang nakuha sa paghahanap para mabuod ng Mera dito.",
+    "organisationA11y": "Buksan ang fact check ng {{organisation}}, na may rating na {{rating}}, sa in-app browser",
+    "citationA11y": "Buksan ang source na {{source}} sa in-app browser",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Hiniling ang fact check. Tingnan para sa resulta",
+    "actionA11yDone": "Handa na ang fact check. Nasa ibaba ang resulta",
+    "claimsHeading": "Mga claim na sinuri",
+    "citationsHeading": "Mga source na kinonsulta",
+    "noCitations": "Walang tinukoy na partikular na pahina ang check na ito. Hindi ito nabigong paghahanap, pero mag-ingat sa buod.",
+    "disclaimer": "Sariling pagbasa ito ng Mera sa web search, isinulat ng AI. Puwedeng mali o kulang ito, kaya basahin muna ang mga source bago umasa dito.",
+    "dashboard": {
+      "listTitle": "Mga fact check",
+      "untitled": "Walang pamagat na kuwento",
+      "deleteA11y": "Burahin ang fact check na ito",
+      "openA11y": "Buksan ang artikulong ito",
+      "articleGone": "Nag-expire na ang artikulo kaya hindi na ito mabubuksan. Nandito pa rin ang fact check na nakita namin.",
+      "couldNotCheck": "Hindi namin matingnan kung sino ang nagpublish tungkol dito. I-tap para makita kung ano ang nakita ng paghahanap.",
+      "noneFound": "Walang nakitang nailathalang fact check"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Tugma sa mga source",
+        "detail": "Halos pareho ang sinasabi ng mga source na nakita ng paghahanap. Hindi ito patunay na totoo, ibig lang sabihin ay walang nakitang sumasalungat dito."
+      },
+      "disputed": {
+        "label": "Nagkakasalungatan ang mga source",
+        "detail": "May nakitang source ang paghahanap na sumasalungat sa ilang bahagi ng kuwentong ito. Basahin ang mga ito at ikaw ang humusga."
+      },
+      "unsupported": {
+        "label": "Walang nakitang suporta",
+        "detail": "Walang nakitang sumusuporta rito sa paghahanap. Maaaring bago lang o napakaespesipiko ng kuwento, at hindi ito nangangahulugang mali."
+      },
+      "mixed": {
+        "label": "Bahagyang tugma",
+        "detail": "May mga bahaging tugma sa nakita ng paghahanap at may mga hindi. Sinasabi ng mga tala sa bawat claim kung alin."
+      },
+      "unverifiable": {
+        "label": "Hindi makumpirma",
+        "detail": "Hindi sapat ang nakita ng paghahanap para kumpirmahin o tutulan ang kuwentong ito. Hindi ito pagtukoy na mali ito."
+      },
+      "unknown": {
+        "label": "Walang malinaw na sagot",
+        "detail": "Natapos ang paghahanap nang walang konklusyong maibubuod namin. Ang mga source sa ibaba ang tiningnan nito."
+      }
+    },
+    "assessment": {
+      "supported": "Suportado ng mga source",
+      "disputed": "Nagkakasalungatan ang mga source",
+      "unsupported": "Walang nakitang suporta",
+      "unverifiable": "Hindi makumpirma",
+      "unknown": "Hindi malinaw"
+    },
+    "collapseA11y": "Itago ang fact check na ito",
+    "expandA11y": "Ipakita ang fact check na ito",
+    "notify": {
+      "title": "Handa na ang fact check",
+      "bodyFound": "Nagpublish ang mga fact checker tungkol sa \"{{title}}\".",
+      "bodyNone": "Wala pang nailathalang fact check para sa \"{{title}}\".",
+      "bodyUnavailable": "Hindi natapos ng Mera ang pag-check sa \"{{title}}\".",
+      "open": "Buksan ang artikulo",
+      "bodyFoundUntitled": "Nagpublish ang mga fact checker tungkol sa artikulong hiniling mo.",
+      "bodyNoneUntitled": "Wala pang nailathalang fact check para sa artikulong hiniling mo.",
+      "bodyUnavailableUntitled": "Hindi natapos ng Mera ang pag-check sa artikulong hiniling mo."
+    },
+    "panelTitle": "Fact check",
+    "publishedHeading": "Mga nailathalang fact check",
+    "meraFoundHeading": "Ang nakita ng Mera",
+    "sourcesCount_one": "{{count}} source",
+    "sourcesCount_other": "{{count}} na source",
+    "showMoreSources": "Ipakita ang {{count}} pa",
+    "again": "I-fact check ulit",
+    "checkedRecently": "Kamakailang na-check",
+    "againHint": "Kadalasang nagpapublish ang mga fact-checker ilang araw pagkatapos ng kuwento. Ang pag-check ulit ay naghahanap ng anumang bago.",
+    "share": {
+      "aiSummary": "Buod ng AI ng Mera (isinulat ng AI, puwedeng mali)",
+      "sources": "Mga source",
+      "rated": "Binigyan ito ng {{organisation}} ng rating na {{rating}}",
+      "ratedSaid": "Binigyan ito ng {{organisation}} ng rating na {{rating}}: “{{summary}}”",
+      "footer": "Na-check noong {{date}}. Ibinahagi sa pamamagitan ng {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Mga publisher",
+    "noPublishers": "Walang publisher para sa bansang ito",
+    "noArticlesFound": "Walang nakitang artikulo",
+    "topHeadlines": "Mga pangunahing balita",
+    "badgeGovernment": "Source ng gobyerno",
+    "badgeRegulator": "Opisyal na ahensya"
+  },
+  "tabs": {
+    "deck": "Feed",
+    "profile": "Profile",
+    "settings": "Mga setting",
+    "world": "Mundo",
+    "library": "Library",
+    "you": "Ikaw",
+    "exploreTitle": "Tuklasin"
+  },
+  "swipeFeed": {
+    "askMera": "Tanungin ang Mera",
+    "chatHandoffDislike": "Hindi ko nagustuhan ang kuwentong ito: {{path}}.",
+    "chatHandoffDislikeNoPath": "Hindi ko nagustuhan ang kuwentong ito. Tulungan mo akong makakita ng mas kaunting ganito."
+  },
+  "explore": {
+    "serverUnavailable": "Hindi maabot ang Mera ngayon: subukan ulit maya-maya.",
+    "searchNotSubscribed": "Kailangan ng aktibong plan para sa paghahanap",
+    "window": {
+      "label24": "24h",
+      "label48": "48h",
+      "a11y24": "Mga kuwento mula sa nakaraang 24 na oras",
+      "a11y48": "Mga kuwento mula sa nakaraang 48 na oras",
+      "label6": "6h",
+      "label12": "12h",
+      "a11y6": "Mga kuwento mula sa nakaraang 6 na oras",
+      "a11y12": "Mga kuwento mula sa nakaraang 12 na oras"
+    },
+    "topicFilter": {
+      "pill": "Lahat",
+      "pillA11y": "Filter ng paksa, {{topic}}. I-double tap para baguhin.",
+      "clearA11y": "Burahin ang filter ng paksa",
+      "sheetTitle": "Ipakita ang mga kuwento tungkol sa",
+      "all": "Lahat ng paksa",
+      "fallback": "Wala pang kuwento tungkol sa {{topic}} dito ngayon, kaya ipinapakita ang lahat ng paksa.",
+      "count_one": "{{count}} kuwento tungkol sa {{topic}}",
+      "count_other": "{{count}} na kuwento tungkol sa {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Sining at aliwan",
+      "autos_vehicles": "Sasakyan at mga behikulo",
+      "beauty_fitness": "Kagandahan at fitness",
+      "books_literature": "Libro at panitikan",
+      "business_industrial": "Negosyo",
+      "computers_electronics": "Kompyuter at elektronika",
+      "finance": "Pananalapi",
+      "food_drink": "Pagkain at inumin",
+      "games": "Laro",
+      "health": "Kalusugan",
+      "hobbies_leisure": "Libangan at pahinga",
+      "home_garden": "Bahay at hardin",
+      "internet_telecom": "Internet at telekomunikasyon",
+      "jobs_education": "Trabaho at edukasyon",
+      "law_government": "Pulitika at gobyerno",
+      "news": "Pangkalahatang balita",
+      "people_society": "Mga tao at lipunan",
+      "pets_animals": "Alagang hayop at hayop",
+      "real_estate": "Real estate",
+      "science": "Agham",
+      "sensitive_subjects": "Gulo at sakuna",
+      "shopping": "Pamimili",
+      "sports": "Isports",
+      "travel_transportation": "Biyahe at transportasyon"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Mga headline mula sa buong mundo",
+    "headlineSectionCountry": "Mga headline mula sa {{country}}",
+    "nextSection": "Susunod: {{title}}",
+    "sectionPrefix": "Mga balita tungkol sa:",
+    "emptySection": {
+      "awaiting": "Hinahanap pa ang mga kuwento tungkol dito. Lilitaw ang mga ito pagkatapos ng susunod na pag-refresh.",
+      "none": "Wala pang kuwento rito na sapat ang kaugnayan para maipakita."
+    },
+    "sectionViewAll_one": "Tingnan ang {{count}} kuwento",
+    "sectionViewAll_other": "Tingnan ang lahat ng {{count}} kuwento"
+  },
+  "feedStatus": {
+    "idle": "Updated na",
+    "stage": "Yugto",
+    "cloudProgress": "Pagmamarka sa cloud",
+    "expandA11y": "Ipakita ang detalye ng status ng feed",
+    "modeProcessing": "Ina-update ang iyong feed",
+    "modeError": "May problema sa feed",
+    "modeLimited": "Nagamit na ni Mera ang pagbasa ngayong araw",
+    "syncDoneA11y": "Updated na ang iyong feed.",
+    "collapseA11y": "Itago ang detalye ng status ng feed",
+    "deviceProgress": "Pagmamarka sa device",
+    "published": "Nailathala",
+    "analysed": "Nasuri",
+    "relevant": "Kaugnay hanggang ngayon",
+    "lastProcessed": "Huling naproseso",
+    "funnelPublished": "Nailathala ngayong araw",
+    "funnelRead": "Nabasa ni Mera",
+    "funnelKept": "Sulit ang oras mo",
+    "funnelWaiting": "Naghihintay kay Mera",
+    "readsAgain": "Babasahin ulit ni Mera sa {{time}}.",
+    "readsAgainOrIndividual": "Babasahin ulit ni Mera sa {{time}}, o ngayon na kasama ang Individual.",
+    "tryNow": "Subukan ngayon",
+    "seePlans": "Tingnan ang mga plano",
+    "readOnPhone": "Magbasa sa telepono na ito sa halip",
+    "readingAgainA11y": "Nagbabasa ulit si Mera."
+  },
+  "trackedStories": {
+    "followChatIntro": "Sabihin mo sa akin kung ano ang gusto mong sundan at ako na ang mag-aayos nito.",
+    "emptyTitle": "Wala ka pang sinusundang kuwento",
+    "title": "Mga sinusundang kuwento",
+    "trackAction": "Sundan ang kuwento",
+    "untrackAction": "Itigil ang pagsunod",
+    "updatesBadge": "{{count}} bago",
+    "updatesBadge_one": "{{count}} bago",
+    "updatesBadge_other": "{{count}} bago",
+    "endedLabel": "Tapos na",
+    "emptyCta": "Pumunta sa Feed",
+    "trackChatSeed": "Gusto kong sundan ang kuwentong ito.",
+    "alreadyTrackingTitle": "Sinusundan mo na ito",
+    "alreadyTrackingBody": "Hindi mo puwedeng sundan nang dalawang beses ang kuwentong ito. Kapag itinigil mo ang pagsunod, mabubura ang lahat ng naka-save para dito.",
+    "goToStoryAction": "Pumunta sa kuwento",
+    "removeMemberAction": "Hindi bahagi ng kuwentong ito",
+    "removeMemberConfirmTitle": "Alisin ang artikulong ito?",
+    "removeMemberConfirmBody": "Aalisin ang artikulong ito sa timeline ng kuwento. Patuloy na susundan ni Mera ang mismong kuwento.",
+    "timelineLoadFailed": "Hindi na-load ang kuwentong ito. Hilahin pababa para subukan ulit.",
+    "deleteFailed": "Hindi naitigil ang pagsunod sa kuwentong ito. Subukan ulit.",
+    "removeFailed": "Hindi naalis ang artikulong ito sa kuwento. Subukan ulit.",
+    "emptyBodyMera": "Sundan ang kahit anong gusto mo: isang koponan, isang artista, o isang kuwentong matagal nang nangyayari. Libre ito at walang limitasyon, at walang AI na bumabasa sa mga sinusundang kuwento. I-tap ang button ng Mera para magsimula.",
+    "followedSince": "Sinusundan mula {{date}}",
+    "learnAbout": "Alamin ang tungkol sa Mga Kuwento",
+    "nextNote": "Idinadagdag ni Mera dito ang mga bagong balita habang umuusad ang kuwento.",
+    "stopFollowing": "Itigil ang pagsunod",
+    "stopFollowingConfirmBody": "Titigil na si Mera sa pagdagdag ng balita rito at tatanggalin ang naka-save niya para sa kuwentong ito.",
+    "stopFollowingConfirmTitle": "Itigil ang pagsunod sa kuwentong ito?",
+    "updatedAgo": "na-update {{time}}",
+    "articlesCount_one": "{{count}} artikulo",
+    "articlesCount_other": "{{count}} na artikulo",
+    "cardTitle": "Pumili ng kuwentong susundan",
+    "moreOptions": "Higit pang opsyon",
+    "moreOptionsLoading": "Naghahanap ng higit pang opsyon",
+    "moreOptionsAdded_one": "Nakadagdag ng 1 opsyon",
+    "moreOptionsAdded_other": "Nakadagdag ng {{count}} na opsyon",
+    "moreOptionsNone": "Walang bagong opsyon para sa kuwentong ito",
+    "moreOptionsFailed": "Hindi na-load ang higit pang opsyon. Subukan ulit.",
+    "follow": "Sundan",
+    "followTicked_one": "Sundan ang 1 kuwento",
+    "followTicked_other": "Sundan ang {{count}} kuwento",
+    "tryAgain": "Subukan ulit",
+    "rowFollowing": "Sinusundan",
+    "rowAlready": "Sinusundan na",
+    "rowFailed": "Hindi naisundan",
+    "followingAll_one": "Sinusundan ang 1 kuwento",
+    "followingAll_other": "Sinusundan ang {{count}} kuwento",
+    "followingSome_one": "Sinusundan na ang {{done}} sa {{count}} kuwento",
+    "followingSome_other": "Sinusundan na ang {{done}} sa {{count}} na kuwento",
+    "followFailedAll": "Hindi masundan ang mga kuwentong ito. Tingnan ang koneksyon mo at subukan ulit.",
+    "optionsExpired": "Nag-expire na ang mga opsyon",
+    "followingBusy": "Sinusundan…",
+    "seeFollowedStories": "Tingnan ang mga sinusundang kuwento",
+    "wideNetLine": "Maaaring hindi bagay ang ilang artikulo rito.",
+    "wideNetTitle": "Maaaring hindi bagay ang ilang artikulo",
+    "wideNetBody": "Malawak ang sakop ng Mera, kaya maaaring medyo malayo sa paksa ang ilang artikulo rito. Mas gusto naming magpakita ng isang dagdag kaysa makaligtaan ang isang mahalaga.",
+    "wideNetRemove": "Para mag-alis ng isa, buksan ang menu nito at piliin ang {{action}}.",
+    "wideNetShowLess": "Magpakita nang mas kaunti",
+    "composerPlaceholder": "Ano ang dapat kong bantayan?",
+    "followCardLine": "Magandang sundan ito. Piliin ang gusto mo at mapupunta sa Mga sinusundang kuwento ang mga bagong artikulo.",
+    "addToProfile": "Idagdag na lang sa profile ko",
+    "impactQuestion": "Bago ko ito idagdag, paano ka naaapektuhan nito? Ginagamit ito ng AI ng Mera para malaman kung gaano kahalaga sa iyo ang isang artikulo. Kung hindi ka personal na naaapektuhan, mas mainam na sundan na lang ito bilang kuwento.",
+    "addAnyway": "Idagdag pa rin",
+    "addedToProfile": "Naidagdag sa iyong profile",
+    "optionAsWritten": "{{phrase}}, gaya ng isinulat mo",
+    "optionSpellingFixed": "{{phrase}}, may naayos na spelling",
+    "regenerateWithWeb": "Gumawa ulit gamit ang paghahanap sa web",
+    "regenerateLoading": "Naghahanap sa web ng bagong opsyon",
+    "regenerateDone": "Na-update ang mga opsyon mula sa web"
+  },
+  "notificationCenter": {
+    "title": "Mga notification",
+    "empty": "Wala ka nang kailangang tingnan",
+    "dailyLimitTitle": "Nagamit na ng Mera ang pagbasa ngayong araw",
+    "dailyLimitBody": "Magbabasa ulit para sa iyo ang Mera pagkatapos ng araw-araw na pag-reset.",
+    "emptyBody": "Dito lalabas ang anumang kailangan ng atensyon mo, gaya ng paglilinis ng profile o tanong mula sa Mera.",
+    "settingsLink": "Mga setting ng notification",
+    "help": {
+      "title": "Tungkol sa mga notification",
+      "body": "Nag-iiwan ang Mera ng mga tala rito tungkol sa iyong feed: handa na ang fact check na hiniling mo, ang iyong pang-araw-araw na pag-ayos ng feed, mga tip para linisin o ayusin ang profile mo, at mga tanong mula sa team ng Mera. Itinatabi lang ang mga ito sa telepono mo nang 90 araw, at may tuldok kapag may hindi pa nababasa. Hindi lumalabas dito ang mga alerto ng balita. Itinatakda mo ang oras nila sa Settings, sa ilalim ng Notifications."
+    },
+    "ageNow": "ngayon",
+    "ageMinutes": "{{n}}m",
+    "ageHours": "{{n}}o",
+    "ageDays": "{{n}}a",
+    "update": {
+      "availableTitle": "Handa na ang update",
+      "availableBody": "I-restart ngayon, o ia-update ng Mera sa susunod mong pagbukas nito.",
+      "restart": "I-restart",
+      "updatedTitle": "Na-update ang Mera",
+      "updatedBody": "I-tap para makita ang mga bago.",
+      "notesTitle": "Mga bago",
+      "notesEmpty": "Mga ayos at pagpapabuti.",
+      "seeWhatsNew": "Tingnan ang mga bago",
+      "heldDraft": "Ipadala o burahin ang tinype mo, saka i-tap ang I-restart.",
+      "heldReply": "Handa nang mag-restart ang Mera kapag natapos ang sagot na ito.",
+      "heldBusy": "Tapusin ang ginagawa mo, saka i-tap ang I-restart.",
+      "storyGone": "Hindi na available ang kuwentong iyon.",
+      "publicationGone": "Hindi na available ang publikasyong iyon.",
+      "notNow": "Hindi muna"
+    },
+    "rowUnreadA11y": "{{title}}, hindi pa nababasa, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "ibang wika",
+    "showOriginal": "Ipakita ang orihinal",
+    "showTranslation": "Ipakita ang salin"
+  },
+  "onboarding": {
+    "stepOf": "Hakbang {{current}} ng {{total}}",
+    "notificationsOn": "Naka-on ang mga notification",
+    "turnOn": "I-on ang mga notification",
+    "sourcesFind": "Maghanap ng publikasyon",
+    "homeChip": "Nakatira ako sa {{country}}",
+    "homeChipThe": "Nakatira ako sa {{country}}",
+    "v2": {
+      "top": {
+        "back": "Bumalik",
+        "step": "Hakbang {{current}} ng {{total}}",
+        "skip": "Laktawan",
+        "hideKeyboard": "Itago ang keyboard",
+        "continue": "Magpatuloy"
+      },
+      "country": {
+        "sentence": "Nakatira ako sa {blank}",
+        "field": "Bansa",
+        "noMatch": "Walang nahanap na bansa",
+        "saveFailed": "Hindi na-save ang bansa mo. Subukan ulit."
+      },
+      "follow": {
+        "sentence": "Gusto kong sundan ang {blank}",
+        "field": "Kuwentong susundan",
+        "pickOne": "Piliin ang tinutukoy mo.",
+        "saveFailed": "Hindi ito nasundan. Subukan ang iba.",
+        "sentenceMore": "Magdagdag pa tayo ng isa. Gusto kong sundan ang {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Iminungkahi ng Mera",
+        "sentence": "Tungkol sa akin: {blank}",
+        "field": "Isang bagay tungkol sa iyo",
+        "saveFailed": "Hindi na-save ang detalyeng ito. Subukan ulit.",
+        "sentenceMore": "Magdagdag pa tayo ng isa. Tungkol sa akin: {blank}"
+      },
+      "sources": {
+        "sentence": "Mga publikasyong pinagkakatiwalaan ko {blank}",
+        "field": "Isang publikasyong binabasa mo",
+        "cantFind": "Hindi mo mahanap ang publikasyong binabasa mo? Madalas may idinadagdag na bago, at maaari kang humiling ng isa sa app.",
+        "pickA11y": "Idagdag ang {{name}} sa iyong mga source",
+        "unpickA11y": "Alisin ang {{name}} sa iyong mga source",
+        "placeholder": "isang publikasyon"
+      },
+      "notify": {
+        "sentence": "Paalalahanan mo ako na basahin ang balita ko nang",
+        "add": "Idagdag",
+        "addA11y": "Magdagdag ng oras",
+        "remove": "Alisin ang {{time}}",
+        "hour": "Oras",
+        "denied": "Naka-off ang mga notification para sa Mera News sa settings ng telepono mo.",
+        "chipA11y": "{{time}}, i-edit",
+        "chipEditingA11y": "{{time}}, ini-edit"
+      },
+      "news": {
+        "world": "Ilang headline mula sa {{place}}",
+        "retry": "Subukan ulit",
+        "reading": "Nagbabasa ang Mera",
+        "stillReading": "Patuloy pa ring binabasa ng Mera. Ipapakita ang mga dahilan sa iyong Feed.",
+        "moreInFeed": "May higit pang balita para sa iyo sa iyong Feed.",
+        "readLater": "Mababasa mo ito at iba pa kapag natapos mo na ang onboarding.",
+        "aroundWorld": "sa buong mundo",
+        "heading": "Ilang pamagat ng balita",
+        "fetching": "Kinukuha ang balita",
+        "scoring": "Sinusuri ang mga artikulo",
+        "reasons": "Sinusulat ang mga dahilan",
+        "worldIntro": "Ganito ang magiging itsura ng iyong balita.",
+        "watchingStory": "Babantayan ng Mera ang kuwentong ito para sa iyo.",
+        "watchingNews": "Babantayan ng Mera ang balita para sa iyo."
+      },
+      "followIntro": {
+        "line": "Magsimula tayo sa pagsunod sa isang kuwento. Hahanapin ko ang bawat artikulong tungkol dito, saanman ito nailathala.",
+        "continue": "Magpatuloy"
+      },
+      "moments": {
+        "firstFollow": "Ang galing, nakasunod ka na sa iyong unang kuwento!",
+        "firstFact": "Ang galing, naidagdag mo na ang iyong unang katotohanan!",
+        "secondFollow": "Ang galing, nakasunod ka na sa iyong pangalawang kuwento!",
+        "secondFact": "Ang galing, naidagdag mo na ang iyong pangalawang katotohanan!"
+      },
+      "factsIntro": {
+        "line": "Para makahanap ng mahahalagang balitang hindi mo pa hinahanap, magdagdag tayo ng ilang impormasyon tungkol sa iyo.",
+        "continue": "Magpatuloy"
+      },
+      "recap": {
+        "line": "Ang galing! Sinundan mo ang {{stories}} at nagdagdag ka ng {{facts}}. Para magdagdag pa ng katotohanan o sumunod pa ng kuwento, pindutin ang Mera button saanman sa app. Ngayon, gawin nating mas sa iyo pa ang iyong karanasan.",
+        "stories_one": "{{count}} kuwento",
+        "stories_other": "{{count}} na kuwento",
+        "facts_one": "{{count}} katotohanan",
+        "facts_other": "{{count}} na katotohanan",
+        "continue": "Magpatuloy"
+      },
+      "topics": {
+        "line": "Ito ang babantayan ng Mera para sa iyo",
+        "thinking": "Naghahanap ng mga paksa ang Mera"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Mga Notipikasyon",
+    "permissionDenied": "Kung dati mong tinanggihan ang pahintulot sa notipikasyon, kailangan mo itong i-enable sa mga setting ng iyong device.",
+    "openDeviceSettings": "Buksan ang Mga Setting ng Device",
+    "loadFailedTitle": "Hindi Na-load",
+    "loadFailedDescription": "Hindi na-load ang mga setting ng notipikasyon.",
+    "permissionRequiredTitle": "Kailangan ang Pahintulot",
+    "permissionRequiredDescription": "Pakiusap, i-enable ang mga notipikasyon sa Settings ng iyong device sa ilalim ng Mera.",
+    "setupFailedTitle": "Hindi Nakumpleto ang Setup",
+    "setupFailedDescription": "Hindi makapagparehistro para sa push notification. Pakisubukang muli.",
+    "enabledTitle": "Naka-enable ang Mga Notipikasyon",
+    "enabledDescription": "Makakatanggap ka na ngayon ng mga personalized na update sa balita!",
+    "disabledTitle": "Naka-disable ang Mga Notipikasyon",
+    "disabledDescription": "Hindi ka na makakatanggap ng push notification.",
+    "updateFailedTitle": "Hindi Na-update",
+    "updateFailedDescription": "Hindi na-disable ang mga notipikasyon. Pakisubukang muli.",
+    "saveFailedTitle": "Hindi Na-save",
+    "saveFailedDescription": "Hindi na-save ang iyong mga kagustuhan. Pakisubukang muli.",
+    "savedInline": "Na-save",
+    "selectedLabel": "Napili",
+    "format24h": "24h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Naalis ang isang katotohanan",
+    "factRemovedBody": "Hindi makahanap ang Mera ng mga paksa ng balita para sa \"{{statement}}\", kaya inalis nito ang katotohanang ito. Hindi na ito gagamitin sa chat o sa iyong feed. Maaari mo itong idagdag muli gamit ang ibang pagkakasulat.",
+    "factRemovedAction": "Idagdag muli",
+    "factRemovedDraft": "Tandaan ito tungkol sa akin: {{statement}}"
+  },
+  "language": {
+    "title": "Wika",
+    "restartRequired": "Kailangang I-restart ang App",
+    "restartDescription": "Kailangang i-restart ang app para mailapat ang pagbabago ng wika.",
+    "restart": "I-restart Ngayon",
+    "later": "Mamaya",
+    "translationUnavailableTitle": "Hindi available ang pagsasalin",
+    "translationUnsupportedOnThisIos": "Hindi kayang isalin ng iyong bersyon ng iOS sa {{language}}, kaya Ingles ang ipinapakita. Kapag na-update ang iOS, magiging available ito.",
+    "switchingCancel": "Itigil ang pagpapalit ng wika",
+    "switchFailedTitle": "Hindi mapalitan sa {{language}}",
+    "switchFailedBody": "Hindi maihanda ang pack ng pagsasalin sa {{language}}, kaya ginagamit mo pa rin ang {{previous}}. Maaaring nagda-download pa ito. Subukan muli sa maya-maya.",
+    "switchTimedOutBody": "Masyadong matagal ang paghahanda ng {{language}}, kaya ginagamit mo pa rin ang {{previous}}. Maaaring matapos ang download sa background. Subukan muli sandali lang.",
+    "switchUnsupportedBody": "Hindi kayang isalin ng bersyong ito ng iOS sa {{language}}, kaya ginagamit mo pa rin ang {{previous}}.",
+    "switchDeviceUnsupportedBody": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa anumang wika, kaya Ingles ang gamit ng app. Ang {{language}} ay mag-iiwan ng mga artikulong hindi isinalin.",
+    "translationUnavailableOnThisDevice": "Hindi kayang isalin ng device na ito ang mga artikulo ng balita sa {{language}}. Ingles ang ipinapakita sa halip.",
+    "phoneGuideBody": "Hindi maisalin ang mga artikulo sa iyong wika? Idagdag muna ang wika sa mga setting ng iyong telepono.",
+    "phoneGuideWatch": "Panoorin"
+  },
+  "meraProtocol": {
+    "attestationTitle": "I-verify ang attestation",
+    "attestationVerifyButton": "Patakbuhin ang verification",
+    "attestationVerifying": "Bine-verify…",
+    "attestationRerun": "Patakbuhin muli",
+    "attestationVerdictFailed": "Hindi nag-verify",
+    "attestationVerdictIncomplete": "Bahagyang na-verify",
+    "attestationVerdictVerified": "Na-verify",
+    "attestationVerdictFailedDetail": "May hindi pumasa sa pagsusuri. Naka-encrypt pa rin ang iyong data, pero hindi makumpirma ang hardware.",
+    "attestationVerdictIncompleteDetail": "Pumasa ang bawat pagsusuring ginagawa namin. May ilang pagsusuring hindi ginagawa, at nakalista ang mga ito sa ibaba bilang hindi sinuri.",
+    "attestationError": "Hindi makakuha ng attestation report. Suriin ang iyong koneksyon at subukan muli.",
+    "attestationNotRunYet": "Hindi pa napapatakbo.",
+    "attestationFailOpenNotice": "Ipinapakita ang mga resultang ito para sa transparency at wala pa itong hinaharang.",
+    "attestationCheckQuoteStructure": "Maayos ang estruktura ng quote ng Intel TDX",
+    "attestationCheckReportDataKey": "Nakalagay ang encryption key sa loob ng quote",
+    "attestationCheckFreshness": "Bago ang quote (hindi replay)",
+    "attestationCheckSigningAlgo": "Tugma ang signing algorithm sa key",
+    "attestationCheckQeReportSignature": "Pinirmahan ng quoting enclave ang Intel",
+    "attestationCheckAttestationKeyBinding": "Naka-bind ang signing key sa quoting enclave",
+    "attestationCheckQuoteSignature": "Valid ang signature ng quote",
+    "attestationCheckPckChain": "Valid ang certificate chain ng Intel",
+    "attestationCheckRootCaPin": "Nakakabit ang chain sa root certificate ng Intel",
+    "attestationCheckTcbStatus": "Kasalukuyan ang patch level ng platform",
+    "attestationCheckGpuAttestation": "Attestation ng GPU",
+    "attestationNotCheckedLabel": "hindi sinuri",
+    "attestationGpuNotice": "Ipinapakita ng pirmadong resulta ng NVIDIA na sumagot sa pagsusuring ito ang mga tunay na GPU ng NVIDIA. Hindi nito ipinapakita na nakakabit ang mga GPU na iyon sa secure na hardware.",
+    "attestationScopeNotice": "Sinusuri nito ang cloud AI na ginagamit ng Mera ngayon. Hindi sakop ng pagpasa dito ang bawat request na ginagawa ng Mera.",
+    "title": "Mera Protocol",
+    "webSearchTitle": "Paghahanap sa web sa chat",
+    "extractedMetadataPanelHeading": "Nakuhang Metadata",
+    "extractedMetadataEventTypeLabel": "Uri ng pangyayari",
+    "extractedMetadataPlacesLabel": "Mga lugar",
+    "extractedMetadataEntitiesLabel": "Mga entity",
+    "extractedMetadataCaption": "Kinuha ng AI, hindi pa beripikadong impormasyon",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15 chip o mas bago",
+    "modeUpdatedOnDeviceTitle": "Lumipat sa on-device",
+    "modeUpdatedOnDeviceDescription": "Tumatakbo na ngayon ang Mera AI sa phone mo. Galing pa rin sa mga server ng Mera ang balita.",
+    "modeUpdatedCloudTitle": "Lumipat sa cloud",
+    "modeUpdatedCloudDescription": "Gumagamit na ngayon ang Mera Protocol ng naka-encrypt na end-to-end na cloud inference.",
+    "settingUpdateFailedTitle": "Nabigo ang Pag-update",
+    "settingUpdateFailedDescription": "Hindi na-update ang processing mode. Subukan ulit.",
+    "deleteFailedTitle": "Hindi na-delete",
+    "deleteFailedDescription": "Hindi nabura ang model. Subukan ulit.",
+    "loadFailedDescription": "Hindi na-load ang settings ng Mera Protocol.",
+    "loadFailedTitle": "Nabigo ang Pag-load",
+    "speedTitle": "Bilis sa device na ito",
+    "speedResetNote": "Sinukat noong huli kang nag-sync. Mawawala ito kapag nag-restart ang app.",
+    "bgRefreshTitle": "Pag-refresh sa background",
+    "bgRefreshCloudIos": "Kumukuha ang Mera ng mga bagong artikulo habang sarado ang app at sinisimulan itong i-rank para sa iyo. Ang phone mo ang nagpapasya kung kailan ito mangyayari. Maaaring hindi ito tumakbo sa Low Power Mode o kapag naka-off ang Background App Refresh. Gumagamit ito ng kaunting baterya at data, at bahagi ng pang-araw-araw na pagbabasa ng Mera para sa iyo. Hindi nito binabago ang Backup. Walang ibinabahaging lampas sa ginagamit na ng Mera kapag bukas ang app.",
+    "bgRefreshCloudAndroid": "Kumukuha ang Mera ng mga bagong artikulo habang sarado ang app at sinisimulan itong i-rank para sa iyo. Ang phone mo ang nagpapasya kung kailan ito mangyayari. Maaaring hindi ito tumakbo kapag naka-on ang Battery Saver. Gumagamit ito ng kaunting baterya at data, at bahagi ng pang-araw-araw na pagbabasa ng Mera para sa iyo. Hindi nito binabago ang Backup. Walang ibinabahaging lampas sa ginagamit na ng Mera kapag bukas ang app.",
+    "bgRefreshOnDevice": "Kumukuha ang Mera ng mga bagong artikulo habang sarado ang app. Ira-rank ito ng phone mo kapag binuksan mo ang app. Gumagamit ito ng kaunting baterya at data. Hindi nito binabago ang Backup.",
+    "cantRun": "Hindi kayang patakbuhin ng phone na ito",
+    "chatGroup": "Chat",
+    "encrypted": "Naka-encrypt. Hindi ito mabasa ng Mera.",
+    "webSearchShort": "Ang mga salita lang sa paghahanap ang lumalabas sa phone mo, sa pamamagitan ng server ng Mera. Hindi kailanman nalalaman ng search engine kung sino ka.",
+    "whileClosed": "Habang sarado ang Mera",
+    "modelRowReady": "{{name}}, {{size}}, na-download",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Lisensya: Apache 2.0",
+    "downloadAction": "I-download ({{size}})",
+    "downloadingOf": "Dina-download ang {{done}} sa {{total}} GB",
+    "cancelDownloadAction": "Kanselahin ang download",
+    "tryAgain": "Subukan ulit",
+    "cellularTitle": "I-download gamit ang mobile data?",
+    "cellularBody": "Gagamit ito ng {{size}} na data.",
+    "cellularConfirm": "I-download",
+    "cellularWait": "Hintayin ang Wi-Fi",
+    "freeUpToDownload": "Magbakante ng {{size}} para ma-download.",
+    "errorFinish": "Hindi natapos ang download. Subukan ulit.",
+    "errorFile": "May bahagi ng download na hindi tama ang pagdating. Subukan ulit.",
+    "errorSpace": "Kulang ang espasyo. Magbakante ng {{size}} at subukan ulit.",
+    "speedRanking": "Pag-rank: {{seconds}} s bawat artikulo",
+    "speedNotes": "Mga dahilan: {{seconds}} s bawat artikulo",
+    "nativeDeviceNotEligible": "Hindi sinusuportahan ng phone na ito ang {{name}}.",
+    "nativeNotEnabled": "I-on ang {{name}} sa Settings para magamit ito.",
+    "nativeNotReady": "Naghahanda pa ang {{name}}. Subukan ulit mamaya.",
+    "nativeAppLanguage": "Hindi pa sinusuportahan ng {{name}} ang kasalukuyang wika ng Mera.",
+    "nativeDeviceLanguage": "Hindi pa sinusuportahan ng {{name}} ang wika ng phone na ito.",
+    "nativeOsTooOld": "Kailangan ng {{name}} ng mas bagong bersyon ng software ng phone na ito.",
+    "nativeUnknown": "Hindi available ang {{name}} ngayon.",
+    "speedLoad": "Oras ng pag-load: {{seconds}} s",
+    "speedRefused_one": "Tinanggihan ng {{name}} ang {{count}} request",
+    "speedRefused_other": "Tinanggihan ng {{name}} ang {{count}} na request",
+    "modelsWaitingNative": "Gumagamit ang Mera ng Private cloud hanggang maging handa ang {{name}}.",
+    "relevanceTitle": "Model ng kaugnayan ng Mera",
+    "modelQueued": "Naghihintay na ma-download",
+    "deleteModelTitle": "I-delete ang {{name}}?",
+    "deleteRelevanceBody": "Aalisin nito ang {{size}} sa phone na ito. Gagamit ang Mera ng Private cloud.",
+    "nativeNeedsUpdate": "Kailangan ng {{name}} ng system update. Tingnan ang mga update sa Settings.",
+    "builtInReady": "Handa na sa phone na ito",
+    "builtInRequirement": "{{name}} sa phone na ito",
+    "notesGroup": "Mga dahilan",
+    "skipNotesTitle": "Laktawan ang mga dahilan",
+    "skipNotesHelp": "Ira-rank ng Mera ang balita mo nang hindi isinusulat kung bakit nasa Feed mo ang bawat artikulo. Mas mabilis lumabas ang mga bagong artikulo.",
+    "fallbackNoticeTitle": "Gumagamit muna ang Mera ng Private cloud",
+    "fallbackNoticeBody": "Hindi available ngayon ang opsyong Sa phone na ito. Buksan ang Settings, saka ang Mera Protocol, para makita kung bakit.",
+    "howRuns": "Paano tumatakbo ang Mera",
+    "helpLabel": "Tungkol sa {{topic}}",
+    "inUseCloud": "Gumagamit ang Mera ng Private cloud hanggang maayos ito.",
+    "onPhoneIntro": "Tumatakbo ang Mera AI sa phone na ito, at walang limitasyon ang pagbabasa.",
+    "stepModelTitle": "Mera AI para sa phone na ito",
+    "stepOnTitle": "Patakbuhin sa phone na ito",
+    "stepChatTitle": "Chat ng Mera",
+    "turnOn": "I-on",
+    "chatInCloudTitle": "Gamitin ang Private cloud para sa chat",
+    "chatInCloudNote": "Mas malakas na model para sa chat, na may web search at fact check. Tumatakbo ito sa Private cloud, naka-encrypt, kaya hindi ito mabasa ng Mera. Nananatili sa phone mo ang feed mo.",
+    "webSearchLine": "Ang mga salita lang sa paghahanap ang lumalabas sa phone mo.",
+    "helpWebSearchOff": "Kapag i-off ito, hindi maghahanap sa web ang Mera chat.",
+    "skipNotesLine": "Mas mabilis lumabas ang mga bagong artikulo.",
+    "bgRefreshLine": "Kumukuha ng mga bagong artikulo habang sarado ang Mera.",
+    "cantRunHelpTitle": "Ano ang kailangan ng Sa phone na ito",
+    "cantRunHelpIntro": "Kailangan ng Sa phone na ito ang lahat ng ito. Patuloy na tatakbo ang Mera sa Private cloud.",
+    "thisPhoneValue": "Phone na ito: {{value}}",
+    "checkMet": "natugunan",
+    "checkNotMet": "hindi natugunan",
+    "helpModesCloud": "Private cloud: Tumatakbo ang Mera AI sa mga secure na server, naka-encrypt, kaya hindi nababasa ng Mera ang data mo. Itinatakda ng plan mo kung gaano karaming babasahin ng Mera kada araw.",
+    "helpModesPhone": "Sa phone na ito: Tumatakbo ang Mera AI sa phone mo, at walang limitasyon ang pagbabasa. Galing pa rin sa mga server ng Mera ang balita. Nasa Beta ito.",
+    "helpModesVerify": "Tinitingnan ng Verify attestation ang signature ng Intel sa report ng cloud, at tinitiyak na naka-encrypt ang data mo gamit ang key na nasa report na iyon.",
+    "attestationCheckDeployedSoftware": "Tugma ang proxy sa pampublikong configuration ng NEAR",
+    "attestationDeployedSoftwareNotice": "Ipinapakita nito kung aling proxy image ang sinabi ng NEAR na in-install nito. Hindi nito ipinapakita kung ano ang ginagawa ng software na iyon sa data mo.",
+    "attestationStatusPassed": "pumasa",
+    "attestationStatusFailed": "bigo",
+    "attestationModelError": "Hindi makuha ang report ng model na ito.",
+    "attestationDetailsTitle": "Mga detalye",
+    "attestationDetailCheckedAt": "Sinuri noong",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Encryption key",
+    "attestationDetailAlgorithm": "Algorithm",
+    "attestationDetailComposeHash": "Compose hash",
+    "attestationDetailOsImageHash": "OS image hash (iniulat, hindi sinuri)",
+    "attestationDetailPatchLevel": "Antas ng patch ng platform",
+    "attestationDetailGpuCount": "GPU",
+    "attestationDetailProxyImage": "Proxy image",
+    "attestationDetailComposeFile": "Compose file",
+    "attestationDetailComposeTag": "Compose tag",
+    "attestationDetailComposeCommit": "Compose commit",
+    "attestationCopyDetails": "Kopyahin ang detalye",
+    "attestationCopied": "Nakopya",
+    "providers": {
+      "openA11y": "Buksan ang website ng {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "I-export ang kasaysayan ng pagbasa",
+    "exportHistoryDescription": "Huling 30 araw bilang JSON: mga artikulo, publikasyon, at average na oras mula sa paglathala hanggang sa pagbasa",
+    "exportHistorySubject": "Kasaysayan ng pagbasa ko sa Mera (JSON)",
+    "exporting": "Ine-export…",
+    "exportHistoryEmptyTitle": "Wala pang made-export",
+    "exportHistoryEmptyDescription": "Wala kang nabasang artikulo sa nakalipas na 30 araw.",
+    "factsModalDescription": "Buburahin nito ang mga katotohanang idinagdag mo at ang mga paksang nabuo mula sa mga ito. Mabubura rin ang mga lugar na na-save kasama ng iyong mga katotohanan. Mananatili ang mga lugar na idinagdag mo nang manu-mano. Nakaimbak sa device na ito ang iyong mga katotohanan, hindi sa mga server ng Mera. Ipinapadala ang mga parirala ng paksa kapag kumukuha ng balita at naka-cache ang mga ito sa aming mga server nang walang user ID, kaya walang nagtatala roon na sa iyo ang mga ito. Mabubura rin ang iyong feed ng artikulo, dahil nabuo ito mula sa mga paksang ito.",
+    "viewingHistoryModalDescription": "Buburahin nito ang lokal na talaan ng mga artikulong binuksan mo. Mare-reset sa walang laman ang card na \"Mga publikasyong binabasa mo\" sa tab na Sources at ang kasaysayan bawat publikasyon. Maaaring lumitaw muli sa Feed mo ang mga kuwentong nabasa mo. Walang ibang maaapektuhan, at walang server data na gagalawin, dahil hindi kailanman nasa mga server ng Mera ang datos na ito.",
+    "deletedTitle": "Nabura ang Data",
+    "deletedDescription": "Matagumpay nang nabura ang piniling data.",
+    "errorTitle": "Error",
+    "errorDescription": "Hindi nabura ang data. Pakisubukan ulit.",
+    "keeps": {
+      "title": "Ano ang itinatago ng Mera tungkol sa iyo",
+      "plan": "Ang plano mo. Itinatago ang mga tala ng bayad mula sa App Store o Google Play hangga't hinihingi ng batas.",
+      "signInRecordIos": "Tala ng pag-sign in para sa telepono na ito, na mabubura kasama ng account mo. Hindi itinatago ang pagsusuri ng Apple na totoo ang app na ito.",
+      "signInRecordAndroid": "Tala ng pag-sign in para sa telepono na ito, hindi ang ID ng telepono mo, na mabubura kasama ng account mo. Hindi itinatago ang pagsusuri ng Google na totoo ang app na ito.",
+      "signInRecordGeneric": "Tala ng pag-sign in para sa telepono na ito, na mabubura kasama ng account mo. Hindi itinatago ang pagsusuri ng Apple o Google na totoo ang app na ito.",
+      "usage": "Kung gaano karaming naka-encrypt na teksto ang ipinadala ng Mera para basahin para sa iyo bawat araw at sa ilang kahilingan (hindi kailanman ang mismong teksto), ilang artikulo ang ipinadala sa telepono na ito bawat araw, kailan mo naabot ang araw-araw na pagbasa ng plano mo, at aling mga araw mo ginamit ang Mera. Itinatago ito nang 90 araw. Walang IP address o detalye ng browser na itinatago sa pag-sign in.",
+      "topics": "Mga parirala ng paksa, na itinatago sa sarili nilang teksto lamang na walang anumang nag-uugnay sa iyo, at nabubura pagkalipas ng 14 na araw na hindi ginagamit.",
+      "privacyLink": "Basahin ang patakaran sa privacy"
+    },
+    "backupHint": "Naka-encrypt na kopya, para hindi magsimula sa wala ang bagong telepono",
+    "clearHistoryHint": "Sa telepono na ito",
+    "clearHistoryTitle": "Burahin ang kasaysayan ng pagbasa",
+    "clearProfileHint": "Ang mga katotohanan mo, ang kanilang mga paksa at ang mga lugar na naka-save kasama nila",
+    "clearProfileTitle": "Burahin ang profile",
+    "deleteAccountHint": "Ang account mo at lahat ng itinatago ng Mera sa telepono na ito. Patuloy na tatakbo ang subscription sa store hanggang kanselahin mo ito sa App Store o Google Play. Hindi na ito mababawi.",
+    "deleteGroup": "Burahin",
+    "exportHint": "Huling 30 araw, bilang JSON",
+    "intro": "I-back up ang itinatago ng Mera sa telepono na ito, tingnan ito, dalhin, o burahin.",
+    "lookAndTake": "Tingnan at kunin",
+    "askBeforeTopicDelete": "Magtanong bago magburá ng paksa",
+    "askBeforeTopicDeleteHint": "Hihingi ng kumpirmasyon ang Mera tuwing buburahin mo ang paksa mula sa isa sa iyong mga katotohanan.",
+    "exportHistoryWindowNote_one": "Ang export na ito ay sumasaklaw lamang sa huling {{count}} araw ng pagbasa. Awtomatikong nabubura sa device na ito ang mas lumang entry at hindi kailanman ipinadala sa mga server ng Mera.",
+    "exportHistoryWindowNote_other": "Ang export na ito ay sumasaklaw lamang sa huling {{count}} na araw ng pagbasa. Awtomatikong nabubura sa device na ito ang mas lumang entry at hindi kailanman ipinadala sa mga server ng Mera.",
+    "meterTitle": "Data sa telepono na ito",
+    "meterLine": "Gumagamit ang Mera ng {{used}}. {{free}} ang libre sa telepono na ito.",
+    "meterUsedOnly": "Gumagamit ang Mera ng {{used}}.",
+    "meterDatabase": "Mga artikulo at profile",
+    "meterBackup": "Kopya ng backup"
+  },
+  "backup": {
+    "title": "Backup",
+    "errorTitle": "May nangyaring mali",
+    "errorDescription": "Hindi ito gumana. Suriin ang koneksyon mo at subukan ulit.",
+    "working": "Ginagawa…",
+    "continue": "Magpatuloy",
+    "offDescription": "Naka-encrypt na kopya ng profile, mga naka-save na artikulo at kasaysayan mo, para hindi magsimula sa wala ang bagong telepono. Ang recovery code mo lang ang makakapagbukas nito.",
+    "adoptTitle": "Ilagay ang recovery code mo",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Mali ang code na iyan",
+    "codeWrong": "Tingnan ulit. Mahalaga ang bawat character maliban sa spacing at malalaking titik.",
+    "codeTitle": "Ang recovery code mo",
+    "codeDescription": "Isulat ito at itago sa ligtas na lugar. Ito lang ang makakapagbukas ng backup mo. Kung mawala ito, walang makakabawi ng data mo, kasama kami.",
+    "shareCode": "Ibahagi o i-save ang code",
+    "codeSaved": "Na-save ko na ang recovery code ko",
+    "whereTitle": "Saan itatago",
+    "whereDescription": "Naka-encrypt ang kopya sa alinmang paraan. Ang pagpipiliang ito ay nagpapasya lang kung sino ang mag-iimbak nito.",
+    "icloud": "iCloud",
+    "icloudReady": "Gumagamit ng storage mo sa iCloud",
+    "icloudUnavailable": "Mag-sign in sa iCloud sa device na ito para magamit ito",
+    "icloudHiddenFolder": "Nasa pribadong storage ng iCloud ng app na ito, hindi sa mga file ng iCloud Drive mo",
+    "drive": "Google Drive",
+    "driveReady": "Gumagamit ng storage mo sa Google Drive",
+    "driveConnect": "I-tap para ikonekta ang Google account mo",
+    "driveHiddenFolder": "Nasa nakatagong app storage ng Drive. Hindi mo ito makikita sa mga file mo, makikita lang sa Drive settings, Manage apps.",
+    "driveFailedTitle": "Hindi maikonekta ang Google Drive",
+    "driveFailed": "Hindi ka napapasok ng Google. Subukan ulit sa sandali.",
+    "driveMisconfigured": "Hindi naka-set up ang Google Sign-In para sa build na ito ng app.",
+    "drivePlayServices": "Kailangan ng device na ito ng updated na Google Play services para magamit ang Drive.",
+    "whenTitle": "Gaano kadalas",
+    "cadence": {
+      "off": "Naka-off",
+      "daily": "Araw-araw",
+      "weekly": "Lingguhan",
+      "manual": "Kapag ako mismo ang nag-tap lang"
+    },
+    "cadenceHint": {
+      "daily": "Mga isang beses sa isang araw, kadalasan sa gabi",
+      "weekly": "Mga isang beses sa isang linggo, kadalasan sa gabi",
+      "manual": "Walang tatakbo nang kusa"
+    },
+    "statusProvider": "Nagba-back up sa {{provider}}",
+    "statusLast": "Huling backup {{when}}",
+    "statusNever": "Wala pang na-save na backup",
+    "statusStale": "Ang huling backup mo ay {{days}} araw na ang nakalipas. Mag-save ng bagong kopya.",
+    "runNow": "Mag-back up ngayon",
+    "runNowHint": "Gamitin ito kung hindi tumakbo ang awtomatikong backup",
+    "restore": "Ibalik mula sa backup",
+    "restoreEmpty": "Walang nakitang backup dito. Kung gumamit ka ng ibang Google account o iCloud account dati, mag-sign in sa iyon.",
+    "restoreConfirmTitle": "Palitan ang data sa device na ito?",
+    "restoreConfirmDescription": "Papalitan ng laman ng backup ang mga katotohanan, paksa, naka-save na artikulo at kasaysayan ng pagbasa mo sa telepono na ito. Mananatili ang mga chat mo. Hindi ito mababawi. Hindi maaapektuhan ang account at subscription mo.",
+    "restoreConfirmAction": "Palitan",
+    "turnOff": "I-off ang backup",
+    "turnOffConfirm": "Hihinto ang mga backup at makakalimutan ng device na ito ang recovery code mo. Mananatili kung nasaan ang mga kopyang na-save mo na, at kakailanganin mo ang code na isinulat mo para mabuksan ulit ang mga ito.",
+    "turnOffAction": "I-off",
+    "doneTitle": "Kumpleto na ang backup",
+    "doneDescription_one": "Na-save ang {{count}} item.",
+    "doneDescription_other": "Na-save ang {{count}} na item.",
+    "restoredTitle": "Kumpleto ang pagbabalik",
+    "restoredDescription_one": "Naibalik ang {{count}} item sa device na ito.",
+    "restoredDescription_other": "Naibalik ang {{count}} na item sa device na ito.",
+    "backgroundRestricted": "Naka-off ang Background App Refresh, kaya hindi tatakbo nang mag-isa ang mga backup. Gamitin ang I-back up ngayon, o i-on ito sa settings ng device mo.",
+    "restoreWhereTitle": "Nasaan ang backup mo",
+    "restoreWhereDescription": "Piliin kung saan mo ito na-save. Makikita mo muna kung ano ang laman bago may mapalitan.",
+    "restartNeeded": "Bumalik na ang data mo. Isara at buksan ulit ang app para makita ito.",
+    "statusFromCloud": "Huling backup {{when}}, nasa {{provider}}",
+    "statusFailed": "Pumalpak ang huling backup noong {{when}}",
+    "accepted": "Tinanggap",
+    "change": "Baguhin",
+    "codeSavedHint": "Na-save na. I-tap ang Ipakita para makita ulit.",
+    "finish": "Tapusin ang setup",
+    "foundDate": "Backup mula {{date}}",
+    "foundIn": "Nakita sa {{place}}",
+    "restoreBody": "Bagong telepono? Ibalik ang backup na ginawa mo dati. Kailangan mo ang recovery code nito.",
+    "restoreCodeHint": "Ang code na isinulat mo noong i-set up ang backup.",
+    "restoreReplaces": "Papalitan nito ang profile, mga naka-save na artikulo at history sa telepono na ito.",
+    "restoringHint": "Manatiling bukas ang Mera sa Wi-Fi. Aabutin ito ng isa o dalawang minuto.",
+    "restoringTitle": "Ibinabalik ang data mo",
+    "schedule": "Iskedyul: {{cadence}}",
+    "show": "Ipakita",
+    "startRestoring": "Simulan ang pagbabalik",
+    "stepSaved": "Na-save",
+    "where": "Saan",
+    "restoreSourceIcloud": "Mga backup na ginawa sa iPhone na naka-sign in sa iCloud na ito",
+    "restoreSourceDrive": "Mga backup na ginawa sa kahit anong telepono, iPhone man o Android"
+  },
+  "preferences": {
+    "notifications": "Mga notification",
+    "meraProtocol": "Mera Protocol",
+    "privacyPolicy": "Patakaran sa Privacy",
+    "termsOfService": "Mga Tuntunin ng Serbisyo",
+    "contentPolicy": "Patakaran sa Nilalaman",
+    "support": "Makipag-usap sa support",
+    "faq": "FAQ",
+    "reportBug": "Mag-ulat ng bug",
+    "deleteAccount": "Burahin ang account",
+    "logout": "Mag-log out",
+    "signOutModalTitle": "Mag-sign out",
+    "signOutConfirm": "Buburahin ng pag-sign out ang lahat ng naka-store sa device na ito: ang mga naka-save na artikulo, reading history, mga sinusubaybayang kuwento at personalization. Kailangan mong mag-sign in ulit para magamit ang Mera.",
+    "signOut": "Mag-sign out",
+    "continue": "Magpatuloy",
+    "finalConfirmation": "Huling kumpirmasyon",
+    "absolutelySure": "Sigurado ka ba talaga?",
+    "yesDeleteAccount": "Oo, burahin ang account",
+    "deletionFailedTitle": "Hindi nabura",
+    "deletionFailedDescription": "May problema sa pagbura ng account mo. Pakisubukan ulit.",
+    "deleteAccountConfirmGrace": "Iiskedyul ang account mo para burahin nang tuluyan pagkalipas ng 30 araw. Hindi na makapag-sign in dito ang telepono na ito. Hindi ito mababawi.",
+    "deleteAccountWarningGrace": "⚠️ Pagkalipas ng 30 araw, permanenteng made-delete ang data ng account mo. Itatago ang mga billing record nang 8 taon mula sa huli nilang pagbabago, para sa bookkeeping. Hindi ito mababawi.",
+    "finalConfirmationBodyGrace": "Iiskedyul nito ang permanenteng pagbura ng account mo sa loob ng 30 araw.",
+    "accountDeletionScheduledTitle": "Naka-iskedyul ang pagbura",
+    "accountDeletionScheduledDescription": "Permanenteng mabubura ang account mo sa loob ng 30 araw.",
+    "signedOutTitle": "Naka-sign out",
+    "signedOutDescription": "Matagumpay kang naka-sign out.",
+    "logoutFailedTitle": "Hindi nakapag-log out",
+    "logoutFailedDescription": "May problema sa pag-sign out. Pakisubukan ulit.",
+    "rateApp": "I-rate ang Mera News"
+  },
+  "settings": {
+    "groupHelp": "Tulong",
+    "groupAccount": "Account",
+    "languageRow": "Wika"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Nabura ang fact",
+    "factDeletedDescription": "Tinanggal na ang fact at ang mga sinusubaybayang topic nito.",
+    "deleteFailedTitle": "Hindi nabura",
+    "deleteFailedDescription": "Hindi mabura ang fact. Pakisubukan ulit.",
+    "deleteFactTitle": "Burahin ang fact",
+    "deleteFactConfirm": "Sigurado ka bang gusto mong burahin ang fact na ito?",
+    "deleteFactWarning": "Mabubura rin ang mga topic nito at ang mga kuwentong nahanap nila, at titigil na ang Mera sa paghahanap ng balita tungkol dito.",
+    "yesDelete": "Oo, burahin",
+    "addTopic": "Magdagdag ng topic",
+    "addTopicDescription": "Pakilagay ang topic na gusto mong subaybayan para sa fact na ito. Maghahanap ang App ng balita batay sa topic mo at uunawain ang kaugnayan nito base sa fact.",
+    "addTopicPlaceholder": "hal. regulasyon sa AI sa Europe",
+    "adding": "Dinadagdag...",
+    "generateMoreTopicsFailedTitle": "Hindi nakagawa ng topic",
+    "generateMoreTopicsFailedDescription": "Hindi makagawa ng bagong topic. Pakisubukan ulit.",
+    "starterPlan": "Starter Plan",
+    "individualPlan": "Individual Plan",
+    "professionalPlan": "Professional Plan",
+    "retryTopicGeneration": "Subukan ulit"
+  },
+  "errors": {
+    "somethingWentWrong": "May nangyaring mali",
+    "unexpectedError": "May hindi inaasahang error. Pakisubukan ulit.",
+    "failedToLoad": "Hindi na-load",
+    "errorLoadingContent": "May error sa pag-load ng content",
+    "networkError": "Hindi makakonekta sa server. Tingnan ang koneksyon mo at subukan ulit.",
+    "feedError": "Hindi ma-load ang feed mo. Pakisubukan ulit.",
+    "accountRestricted": "Limitado ang Account",
+    "accountRestrictedDescription": "Nilimitahan ang account mo. Pakikontak ang support.",
+    "scoring": {
+      "offline": {
+        "title": "Offline ka",
+        "message": "Hindi namin maabot ang server para pumili ng balita para sa iyo. Tingnan ang koneksyon mo. Awtomatikong mahahabol ng feed mo ang lahat kapag bumalik ka online."
+      },
+      "server": {
+        "title": "Hindi available ang serbisyo",
+        "message": "Hindi namin maabot ang news service. Kadalasan panandalian lang ito. Patuloy kaming susubok at awtomatikong mag-a-update ang feed mo."
+      },
+      "generic": {
+        "title": "Hindi ma-update ang feed mo",
+        "message": "May nangyaring mali habang pumipili ng balita para sa iyo. Patuloy kaming susubok. Hilahin pababa para mag-refresh kung magpapatuloy ito."
+      }
+    },
+    "accountRestrictedContact": "Mag-message sa support",
+    "networkErrorBody": "Hindi makakonekta. Pakitingnan ang internet connection mo.",
+    "networkErrorTitle": "Error sa Network"
+  },
+  "download": {
+    "modelDownloading": "Dina-download ang mga Mera model",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Kumpleto ang download",
+    "failedTitle": "Pumalpak ang download",
+    "failedConnection": "Tingnan ang koneksyon mo at subukan ulit.",
+    "failedServer": "May problema ang download server. Subukan ulit mamaya.",
+    "failedDamaged": "Sira ang na-download. Subukan ulit.",
+    "onDeviceReady": "Tumatakbo na ang Mera sa phone na ito.",
+    "failedSpace": "Kulang ang espasyo sa phone na ito. Magbakante ng espasyo at subukan ulit.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Nasa phone na ang Mera relevance model."
+  },
+  "chat": {
+    "startingChat": "Sinisimulan ang chat...",
+    "loadingModel": "Nilo-load ang AI model...",
+    "loadingModelProgress": "Nilo-load ang AI model... {{percent}}%",
+    "reloadingModel": "Nire-reload ang AI model... {{percent}}%",
+    "inferenceError": "Nahihirapan kaming maabot ang Mera inference service ngayon. Subukan ulit maya-maya.",
+    "send": "Ipadala",
+    "streamingLabels": {
+      "adaptingFeed": "Inaangkop ang feed",
+      "analyzing": "Sinusuri",
+      "buildingProfile": "Binubuo ang profile",
+      "calibrating": "Kinakalibrate",
+      "connectingDots": "Pinag-uugnay ang mga detalye",
+      "contextualizing": "Inilalagay sa konteksto",
+      "detectingPatterns": "Tinutukoy ang mga pattern",
+      "discoveringThemes": "Hinahanap ang mga tema",
+      "evaluatingSignals": "Sinusuri ang mga signal",
+      "learningPreferences": "Inaalam ang mga gusto mo",
+      "mappingInterests": "Minamapa ang mga interes",
+      "optimizing": "Ina-optimize",
+      "personalizing": "Ginagawang para sa iyo",
+      "processing": "Pinoproseso",
+      "refiningTaste": "Pinapino ang panlasa",
+      "synthesizing": "Pinagsasama-sama",
+      "tuningRelevance": "Inaayos ang relevance",
+      "understanding": "Inuunawa",
+      "updatingModel": "Ina-update ang model",
+      "weighingTopics": "Tinitimbang ang mga paksa"
+    },
+    "hideKeyboard": "Itago ang keyboard",
+    "stop": "Itigil",
+    "stopped": "Itinigil",
+    "replyLeakFallback": "Sige, naintindihan ko. May gusto ka pa bang idagdag?",
+    "replyProcessFallback": "Pasensya na, hindi ko naintindihan. Puwede mo bang ulitin?",
+    "cloudOnlyNotice": "Kailangan ito ng private cloud ng Mera. Puwede kang magpalit sa Settings, sa ilalim ng Mera Protocol.",
+    "onDeviceBetaNote": "Beta pa ang nasa phone na ito, kaya maaaring mas mabagal o hindi gaanong tumpak ang mga sagot.",
+    "statusWarming": "Nag-iinit pa",
+    "statusReady": "Handa na",
+    "statusError": "Error",
+    "turnNoAnswer": "Hindi ko iyon nagawa. Subukang magtanong sa ibang paraan.",
+    "turnFailed": "Hindi natapos iyon. Subukan ulit.",
+    "tryingAgain": "Sinusubukan ulit",
+    "factRemovedLine": "Inalis ko ang {{facts}} dahil hindi ko mahanap ang mga paksa ng balita. Ano ang gusto mong i-save sa halip?",
+    "turnInterrupted": "Huminto ang sagot ng Mera nang umalis ka sa app.",
+    "replyUnfinished": "Hindi pa tapos"
+  },
+  "personaChat": {
+    "introMessage": "Hi, ako si Mera.\n\nIkwento mo sa akin ang buhay mo: saan ka nakatira, ano ang trabaho mo, sino ang mahalaga sa iyo. Hahanapin ko ang mga balitang nakakaapekto sa iyo. Anumang gusto mo pang sundan, puwede natin itong subaybayan bilang mga kuwento.\n\nIkwento mo ang gusto mo, marami man o kaunti. Ang sinabi mo ay mananatili sa phone na ito. Walang ibang makaka-access ng data mo kundi ikaw."
+  },
+  "floatingChat": {
+    "close": "Isara",
+    "title": "Mera",
+    "aboutThisStory": "TUNGKOL SA KUWENTONG ITO",
+    "earlierConversation": "Naunang usapan",
+    "factSavedTitle": "Na-save sa iyong persona",
+    "factDeletedTitle": "Inalis sa iyong persona",
+    "factUpdatedTitle": "Na-update ang mga kagustuhan",
+    "chipAddLocation": "Idagdag kung saan ako nakatira",
+    "chipAddLocationMessage": "Gusto kong sabihin sa iyo kung saan ako nakatira",
+    "chipShowFacts": "Ipakita ang mga alam mo sa akin",
+    "chipShowFactsMessage": "Ano ang alam mo sa akin ngayon?",
+    "chipHelpSetup": "Tulungan akong mag-set up",
+    "chipHelpSetupMessage": "Tulungan akong i-set up ang aking persona",
+    "chipDataHandling": "Paano hinahawakan ang data ko?",
+    "chipDataHandlingMessage": "Paano hinahawakan ng Mera ang data ko?",
+    "newChat": "Bagong chat",
+    "inputPlaceholder": "Mag-type ng mensahe...",
+    "viewPreviousMessages": "Tingnan ang mga naunang mensahe",
+    "requestUnblock": {
+      "button": "Humiling ng unblock",
+      "pendingButton": "Naghihintay ng review",
+      "refreshButton": "I-refresh",
+      "modalTitle": "Humiling ng pag-unblock ng account",
+      "warningText": "Ang chat history na humantong sa block na ito ay ipapadala sa aming team para sa review. Kapag natukoy na malubha ang paglabag, maaaring i-terminate ang account mo. Pakipaliwanag sa ibaba kung ano ang nangyari.",
+      "feedbackPlaceholder": "Sabihin sa amin kung ano ang nangyari at kung bakit dapat i-unblock ang account mo...",
+      "submit": "Ipadala ang request",
+      "submitting": "Ipinapadala...",
+      "submittedConfirmation": "Naipadala na ang request mo at naghihintay ng review. Muli naming susuriin ang status mo kapag tinap mo ang Refresh.",
+      "alreadyPending": "May unblock request ka na naghihintay ng review.",
+      "error": "Hindi naipadala ang request mo. Subukan ulit."
+    },
+    "topicGenFailed": "Hindi ko nagawang gumawa ng mga paksa para dito.",
+    "topicGenRetry": "Subukan ulit",
+    "aiUsageNoticeGeneral": "Maaaring magkamali ang Mera, kaya i-check ang anumang mahalaga.",
+    "factDeletePendingTitle": "Aalisin sa iyong persona",
+    "saveAsWritten": "I-save kung paano ko isinulat",
+    "factDeleteRemove": "Alisin",
+    "factDeleteKeep": "Itago",
+    "factDeleteKept": "Walang inalis.",
+    "topicsSavedHint": "Na-save ang mga paksa! Ikwento mo pa sa akin ang buhay mo, o tapikin ang {{close}} para magsimulang mag-explore.",
+    "guidelinesAfter": ". Kapag may nakitang maling paggamit, pansamantalang pinapahinto ang account mo hanggang humiling ka ng review.",
+    "guidelinesBefore": "Nakikipag-usap ka kay Mera, isang AI, hindi tao. Sinusunod ni Mera ang ",
+    "guidelinesLink": "content guidelines",
+    "aiSubtitle": "AI, hindi tao",
+    "aboutTitle": "Tungkol kay Mera",
+    "mayMistakes": "Maaaring magkamali si Mera, kaya i-check ang mahahalagang balita sa pinagmulan.",
+    "cardWaitingHint": "Tapikin ang isang opsyon sa itaas, o mag-type ng oo",
+    "cardCancelled": "Sige, walang nagbago",
+    "changeUndone": "Binawi",
+    "cardTapHint": "Tapikin ang isang opsyon sa itaas."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Ayoko ng mga artikulong ganito: \"{{title}}\". Tulungan mo akong ayusin ang mga mungkahi ko.",
+    "intro": "Ano ang maitutulong ko sa iyo? Maipapaliwanag ko kung bakit mo natanggap ang mungkahing ito, o matutulungan kitang makakuha ng mas magagandang mungkahi.",
+    "introArticle": "Ano ang maitutulong ko sa iyo? Matutulungan kitang i-adjust ang mga suggestion mo sa balita base sa artikulong ito.",
+    "introLikeTuning": "Nagustuhan mo ang balitang ito. Sabihin mo pa sa akin at ia-adjust ko ang feed mo.",
+    "introDislikeTuning": "Hindi mo nagustuhan ang balitang ito. Sabihin mo kung bakit at ia-adjust ko ang feed mo.",
+    "chipWhy": "Bakit ko natanggap ang suggestion na ito?",
+    "chipWhyMessage": "Bakit ko natanggap ang suggestion na ito?",
+    "chipDontWant": "Ayoko ng suggestion na ito",
+    "chipDontWantMessage": "Ayoko ng suggestion na ito. Ano ang dapat nating baguhin para hindi na ako makatanggap ng ganitong artikulo?",
+    "chipMoreLikeThis": "Gusto ko pa ng ganito",
+    "chipMoreLikeThisMessage": "Gusto ko pa ng mga artikulong katulad nito. Dapat ko bang idagdag ito sa profile ko, o i-follow bilang story?",
+    "proposalTitle": "Mga iminungkahing pagbabago",
+    "expectedEffects": "Inaasahang epekto",
+    "proposalConfirm": "Oo, gawin mo",
+    "proposalCancel": "Huwag muna",
+    "proposalApplied": "Naipatupad na ang mga pagbabago",
+    "proposalCancelled": "Nakansela",
+    "proposalExpired": "Hindi na aktibo ang mungkahing ito",
+    "actionAddFact": "Magdagdag ng fact",
+    "actionUpdateFact": "I-update ang fact",
+    "actionDeleteFact": "Alisin ang fact",
+    "actionAddTopics": "Magdagdag ng mga paksa",
+    "actionRemoveTopics": "Alisin ang mga paksa",
+    "actionFeatureRequest": "Ipadala ang feature request sa team ng Mera",
+    "actionShowLessTopic": "Ipakita nang mas kaunti ang isang paksa",
+    "actionShowMoreTopic": "Ipakita nang mas marami ang isang paksa",
+    "actionDownRank": "Ibaba ang ranggo ng isang paksa",
+    "actionPublicationBoost": "Markahan ang isang publikasyon bilang Preferred",
+    "actionPublicationDeprioritize": "Ipakita nang mas kaunti ang isang publikasyon",
+    "actionPublicationMute": "Markahan ang isang publikasyon bilang Not preferred",
+    "actionSourceScopeBoost": "Unahin ang mga source mula sa isang bansa",
+    "actionSourceScopeDeprioritize": "Ipakita nang mas kaunti ang mga source mula sa isang bansa",
+    "actionSuppress": "I-filter out ang isang parirala",
+    "actionPinTopic": "I-pin ang isang paksa",
+    "actionUnpinTopic": "I-unpin ang isang paksa",
+    "actionRetireTopic": "Itigil ang isang paksa",
+    "actionRetireSuppression": "Alisin ang isang filter",
+    "chooseOneHint": "Pumili ng isa",
+    "actionSetFactPlaces": "Baguhin kung saan galing ang balita para dito"
+  },
+  "publicationVisits": {
+    "badge_one": "Binisita mo ang {{publication}} minsan sa nakalipas na 30 araw",
+    "badge_other": "Binisita mo ang {{publication}} {{count}} beses sa nakalipas na 30 araw",
+    "tooltipA11y": "Tungkol sa kasaysayan ng pagbasa",
+    "tooltipIntro": "Sinusubaybayan ng Mera ang mga gawi mo sa pagbasa para sa iyo. Nasa device mo ang talaang iyon, at hindi ito nakikita ng mga server ng Mera.",
+    "tooltipLink": "Tingnan dito ang lahat ng kasaysayan ng pagbasa mo."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Na-save",
+    "removedToastTitle": "Inalis",
+    "saveAction": "I-save",
+    "removeAction": "Alisin sa naka-save",
+    "savedToastMessage": "Idinagdag sa Basahin mamaya",
+    "removedToastMessage": "Inalis sa naka-save",
+    "emptyTitle": "Wala pang naka-save",
+    "archiveAction": "I-archive",
+    "moveToArchive": "Ilipat sa Archive",
+    "moveToReadLater": "Ilipat sa Basahin mamaya",
+    "movedToArchive": "Nailipat sa Archive",
+    "movedToReadLater": "Nailipat sa Basahin mamaya",
+    "archivedToastMessage": "Idinagdag sa Archive",
+    "removeShort": "Alisin"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Kailangan ng update",
+    "updateRequiredBody": "Pakiupdate ang Mera sa pinakabagong bersyon para magpatuloy.",
+    "updateCta": "I-update"
+  },
+  "feedback": {
+    "submitButtonLabel": "Ipadala",
+    "cancelButtonLabel": "Kanselahin",
+    "messageLabel": "Paglalarawan",
+    "messagePlaceholder": "Ano ang bug? Ano ang inaasahan mo?",
+    "isRequiredLabel": "(kailangan)",
+    "successMessageText": "Salamat sa feedback mo!",
+    "addScreenshotButtonLabel": "Magdagdag ng screenshot",
+    "removeScreenshotButtonLabel": "Alisin ang screenshot",
+    "captureScreenshotButtonLabel": "Kumuha ng screenshot",
+    "errorTitle": "Error",
+    "formError": "Pakisagutan ang lahat ng kailangang field.",
+    "captureScreenshotError": "Hindi nakuha ang screenshot.",
+    "genericError": "Hindi maipadala ang feedback dahil sa hindi inaasahang error."
+  },
+  "observability": {
+    "title": "Observability",
+    "noteTitle": "Ang data mo, nasa device mo",
+    "noteBody": "Direktang binabasa ng screen na ito ang on-device database ng Mera. Ito ang data na bumubuo ng feed mo, ipinapakita rito para makita at ma-debug. Hindi iniimbak ng mga server ng Mera ang mga fact mo, ang kasaysayan ng pagbasa mo, o ang mga suggestion na galing dito.",
+    "noteExceptions": "Mga eksepsyon: naka-sync sa account mo ng Mera ang profile ng account mo (sign-in, plan, notification, wika), kasama ng mga sagot na ipinapadala mo sa team ng Mera, at kapag naka-on ang cloud AI, ine-encrypt ang mga fact mo sa device na ito bago ipadala para sa scoring at pagsusuri ng paksa.",
+    "noteFooter": "Raw at pang-diagnostic ang mga value dito. Awtomatikong nabubura ang mga row ng feed pagkalipas ng 48 oras. Maaari mong burahin ang mga fact mo, feed cache, at kasaysayan ng panonood sa Manage Data.",
+    "articles": "Mga artikulo",
+    "relevant": "Kaugnay",
+    "unscored": "Hindi na-score",
+    "scheduler": "Scheduler",
+    "dbTables": "Ang data mo",
+    "table": "",
+    "rowsStatus": "Bilang",
+    "schedulerTasks": "Mga background task",
+    "task": "Task",
+    "status": "Status",
+    "lastRun": "Huling takbo",
+    "progress": "Progress",
+    "noTasksYet": "Wala pang nakarehistrong task",
+    "feed": "Feed ng balita",
+    "feedFunnel": "Funnel ng feed",
+    "protocol": "On-device AI",
+    "system": "System",
+    "settings": "Settings",
+    "noSettings": "Walang settings",
+    "notLoaded": "Hindi pa na-load",
+    "never": "Hindi kailanman",
+    "running": "{{count}} ang tumatakbo",
+    "failed": "{{count}} ang pumalya",
+    "pending": "{{count}} ang naghihintay"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} sa {{total}} na row · {{cols}} na column",
+    "rowsAndCols": "{{rows}} na row · {{cols}} na column",
+    "tableEmpty": "Walang laman ang table",
+    "loadMore": "I-load ang susunod na {{count}}",
+    "allRowsLoaded": "Na-load na ang lahat ng {{count}} na row"
+  },
+  "sync": {
+    "fetchingTopics": "Hinahanap ang mga balita ngayong araw para sa mga paksa mo…",
+    "checkingForUpdates": "Tinitingnan kung may update…",
+    "downloadingArticles": "Dina-download ang mga artikulo…",
+    "savingArticles": "Sine-save ang mga artikulo…",
+    "analyzingRelevance": "Sinusuri ang kaugnayan…",
+    "upToDate": "Kumpleto na ang feed mo",
+    "waitingForConnection": "Naghihintay ng koneksyon…",
+    "serverUnavailable": "Hindi available ang server: susubukan ulit maya-maya",
+    "sessionExpired": "Nag-expire na ang session: mag-sign in ulit, pakiusap",
+    "noTopics": "Magdagdag ng mga paksa para makita ang balita mo",
+    "storageFull": "Magbakante ng storage ng device at subukan ulit",
+    "syncFailed": "Hindi namin na-load ang pinakabagong content. Hilahin pababa para mag-refresh."
+  },
+  "personaAudit": {
+    "title": "Mga pagbabago sa profile mo",
+    "empty": "Wala pang pagbabago. Habang ina-adjust ng Mera ang profile mo, lalabas dito ang bawat pagbabago.",
+    "revertedBadge": "Binawi",
+    "revertConfirmTitle": "I-undo ang pagbabagong ito?",
+    "revertConfirmBody": "Ibabalik nito ang profile mo sa dating ayos bago ang pagbabago.",
+    "revertConfirmCta": "I-undo",
+    "revertSuccessTitle": "Na-undo ang pagbabago",
+    "revertSuccessBody": "Balik na sa dati ang profile mo.",
+    "revertFailedTitle": "Hindi mabawi",
+    "revertFailedBody": "Hindi maibabalik ang pagbabagong ito sa ngayon.",
+    "sources": {
+      "nudge": "Mungkahi",
+      "chat": "Chat",
+      "feedback": "Feedback",
+      "digest": "Digest",
+      "slider": "Manual",
+      "migration": "Setup",
+      "user": "Ikaw",
+      "llm": "Awtomatikong natukoy",
+      "unknown": "System"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Binago ang bigat ng paksa",
+      "setFactWeight": "Binago ang bigat ng interes",
+      "setLocationWeight": "Binago ang bigat ng lokasyon",
+      "addTopic": "Nagdagdag ng paksa",
+      "addNegativeTopic": "Na-mute na paksa",
+      "retireTopic": "Inalis na paksa",
+      "suppressTopic": "Itinago ang paksa",
+      "addSuppression": "Nagdagdag ng pagtatago",
+      "setHighPriority": "Itinakdang mataas ang priority",
+      "setPublicationPref": "Kagustuhan sa publikasyon",
+      "nudgeSubscribePublication": "Mungkahi sa publikasyon",
+      "nudgeBrowseRelated": "Mungkahi ng kaugnay na paksa",
+      "reassignTopic": "Inilipat na paksa",
+      "mergeFacts": "Pinagsamang interes",
+      "revertChange": "Binawi ang isang pagbabago",
+      "unknown": "Pagbabago sa persona",
+      "hygieneDeleteFact": "Inalis na impormasyon",
+      "addLocation": "Nagdagdag ng lokasyon",
+      "deleteLocation": "Inalis na lokasyon",
+      "retireSuppression": "Inalis ang isang filter",
+      "setSourceScopePref": "Binago ang saklaw ng source",
+      "migrateFact": "Dinala ang isang interes",
+      "setScoringOverride": "Ini-tune kung paano niraranggo ang mga balita mo",
+      "setFactPlaces": "Binago kung saan galing ang balita",
+      "setFactNewsStopped": "Itinigil ang balita para sa isang interes"
+    },
+    "summary": {
+      "added": "Dinagdag ang {{name}}",
+      "removed": "Inalis ang {{name}}",
+      "muted": "Na-mute ang {{name}}",
+      "countsMore": "Mas tinitimbang ang {{name}}",
+      "countsLess": "Mas kaunti ang bigat ng {{name}}",
+      "pinned": "Na-pin ang {{name}}",
+      "unpinned": "Na-unpin ang {{name}}",
+      "notInterested": "Hindi interesado sa {{name}}",
+      "showingAgain": "Ipinapakita ulit ang {{name}}",
+      "moreFrom": "Higit pa mula sa {{name}}",
+      "cleared": "Inalis ang setting mo para sa {{name}}",
+      "moreSourcesFrom": "Higit pang source mula sa {{name}}",
+      "fewerSourcesFrom": "Mas kaunting source mula sa {{name}}",
+      "clearedSourcesFrom": "Inalis ang setting mo para sa mga source mula sa {{name}}",
+      "carriedOver": "Dinala ang {{name}}",
+      "undone": "Na-undo: {{change}}",
+      "placesSet": "Binago kung saan galing ang balita para sa {{name}}",
+      "newsStopped": "Itinigil ang balita para sa {{name}}",
+      "preferred": "Itinakda ang {{name}} bilang Preferred",
+      "notPreferred": "Itinakda ang {{name}} bilang Not preferred",
+      "preferredSourcesFrom": "Itinakda ang mga source mula sa {{name}} bilang Preferred"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "I-tune ang Mera ayon sa panlasa mo",
+    "notificationBody": "Nagkaiba kamakailan ang on-device ranking ng Mera at ang sarili nitong paghusga, {{count}} beses. I-recalibrate para mapunan ang agwat.",
+    "recalibrateChip": "I-recalibrate ngayon",
+    "chatIntro": "Nitong mga nakaraan, pinag-iisipan ko kung tama ang pagraranggo ko sa balita mo. Gusto mo bang i-recalibrate ko para mas tumugma ang scoring ko sa panlasa mo? I-tap ang \"I-recalibrate ngayon\" at ita-tune ko ito. Puwede mo itong i-undo anumang oras.",
+    "confirmChip": "I-recalibrate ngayon",
+    "runningBody": "Nire-recalibrate ang ranking mo…",
+    "successTitle": "Na-recalibrate",
+    "successBody": "Ini-tune ko ang ranking ko para mas tumugma sa panlasa mo.",
+    "noChangeBody": "Mukhang maayos na ang ranking mo: walang kailangang baguhin.",
+    "failedBody": "Hindi ko natapos ang recalibration ngayon. Susubukan ko ulit mamaya.",
+    "actionRecalibrate": "I-re-tune ang relevance scoring"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Huwag nang ipakita ang publikasyong ito?",
+    "confirmMuteBody": "Hindi ka na makakakita ng artikulo mula sa {{publication}}. Puwede mo itong i-undo anumang oras.",
+    "undoneTitle": "Na-undo ang pagbabago",
+    "followStory": "Sundan ang balitang ito",
+    "confirmMuteBodyUnnamed": "Hindi ka na makakakita ng artikulo mula sa publikasyong ito. Puwede mo itong i-undo anumang oras.",
+    "menu": {
+      "title": "Ano ang mali sa balitang ito?",
+      "again": "May iba pa ba?",
+      "pickAnother": "Pumili ng ibang dahilan, o pindutin ang Tapos na.",
+      "factSubtitle": "Ipinakita ito ni Mera dahil sa: {{fact}}",
+      "rowProfile": "Kailangang baguhin ang profile ko",
+      "rowNotAbout": "Hindi tungkol sa \"{{fact}}\" ang balitang ito",
+      "rowPlace": "Maling lugar para sa akin",
+      "rowSite": "May problema sa {{site}}",
+      "profileTitle": "Ano ang dapat baguhin tungkol sa \"{{fact}}\"?",
+      "mattersLess": "Hindi na gaanong mahalaga sa akin ito ngayon",
+      "detailsWrong": "Mali o luma na ang mga detalye ko",
+      "lessTitle": "Gaano karaming balita para sa \"{{fact}}\"?",
+      "showLess": "Ipakita sa akin nang mas kaunti ito",
+      "onlyBig": "Malalaking balita lang ang ipakita para dito",
+      "stopNews": "Itigil ang balita para dito",
+      "placeTitle": "Saan dapat manggaling ang balita para sa \"{{fact}}\"?",
+      "placeNote": "Galing ang balitang ito sa {{site}}, isang site sa {{country}}.",
+      "anyCountry": "Ayos lang kahit anong bansa",
+      "placeOnly": "{{place}} lang",
+      "chooseCountry": "Pumili ng bansa",
+      "willRecheck": "Susuriin ulit ito ni Mera",
+      "siteTitle": "Tungkol sa {{site}}",
+      "paywalled": "Hindi ko mabasa, may bayad ang pagbasa",
+      "noTrust": "Hindi ako nagtitiwala dito",
+      "trustTitle": "Hindi ka nagtitiwala sa {{site}}",
+      "trustNever": "Huwag nang ipakita ang {{site}}",
+      "hardToUse": "Mahirap gamitin ang site",
+      "reportTitle": "Ipaalam din ba sa Mera Labs ang tungkol sa {{site}}?",
+      "reportYes": "Oo, ipadala sa Mera Labs",
+      "reportNo": "Hindi na, salamat",
+      "reportFootnote": "Ang site at ang dahilan mo lang ang ipapadala. Walang impormasyon tungkol sa iyo.",
+      "alsoTell": "Sabihan din ang Mera Labs",
+      "tellMera": "Sabihan si Mera",
+      "tellRoot": "Sabihin sa sarili mong salita",
+      "tellProfile": "Sabihin kay Mera kung ano ang nagbago",
+      "tellPlace": "Magbanggit ng lungsod, probinsya o bansa",
+      "tellSite": "Sabihin kay Mera kung ano ang mali sa site",
+      "tellTrust": "Sabihin kay Mera kung bakit hindi ka nagtitiwala dito",
+      "tellReport": "Magdagdag ng kahit ano para sa Mera Labs",
+      "answerMistake": "Itinala bilang pagkakamali ni Mera",
+      "answerA11y": "{{row}}, sinagot: {{answer}}",
+      "iconLabel": "Ano ang mali sa balitang ito?",
+      "iconGiven": "Naipadala na ang feedback",
+      "toastSaved": "Na-save ang feedback",
+      "prefillIntro": "Nagpakita sa akin si Mera ng balitang hindi akma.",
+      "prefillWhat": "Ang mali: {{reason}}",
+      "prefillStory": "Balita mula sa: {{site}}, {{country}}, sa {{language}}.",
+      "prefillChecked": "Sinuri ng: {{scorer}}",
+      "scorerPhone": "ang telepono na ito",
+      "scorerCloud": "ang cloud ni Mera",
+      "sheetHint": "Pinunan na namin ito para sa iyo. Baguhin ang kahit ano, saka pindutin ang Ipadala.",
+      "sheetWhat": "Ang nangyari",
+      "sheetNot": "Hindi kasama: ang mismong balita, ang mga datos mo, o ang account mo.",
+      "toastChanges_one": "{{count}} pagbabago ang na-save",
+      "toastChanges_other": "{{count}} na pagbabago ang na-save",
+      "toastMistakes_one": "Naitala ang pagkakamali ni Mera",
+      "toastMistakes_other": "{{count}} sa mga pagkakamali ni Mera ang naitala",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Mas kaunti para dito",
+      "answerBigOnly": "Malalaking balita lang",
+      "answerStopped": "Wala nang balita para dito",
+      "answerPaywalled": "May bayad ang pagbasa",
+      "answerSent": "{{answer}} · Naipadala sa Mera Labs",
+      "toastMistakeCount_one": "{{count}} pagkakamali ang naitala",
+      "toastMistakeCount_other": "{{count}} na pagkakamali ang naitala",
+      "prefillReasonNotAbout": "Hindi akma ang balita sa interes na pinagbatayan nito",
+      "prefillStoryNoLanguage": "Balita mula sa: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Balita mula sa: {{site}}, sa {{language}}.",
+      "prefillStorySiteOnly": "Balita mula sa: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Mga paksang susubaybayan ko",
+    "loading": "Nilo-load ang mga paksa…",
+    "generating": "Gumagawa ng mga paksa…",
+    "generateMore": "Gumawa pa",
+    "generatingMore": "Gumagawa…",
+    "save": "I-save",
+    "discard": "Itapon",
+    "discardConfirm": "Oo, itapon",
+    "discardWarning": "Mabubura nito ang datos at lahat ng paksa nito. Hindi na ito mababawi.",
+    "saveAll": "I-save lahat ({{count}})",
+    "discardAll": "Itapon lahat",
+    "discardAllWarning_one": "Mabubura nito ang {{count}} datos at lahat ng paksa nito. Hindi na ito mababawi.",
+    "discardAllWarning_other": "Mabubura nito ang {{count}} na datos at lahat ng paksa nila. Hindi na ito mababawi.",
+    "delete": "Alisin ang paksa",
+    "undo": "I-undo",
+    "settledTitle": "Na-save ang mga paksa",
+    "settledSummary": "{{count}} na paksa ang aktibo para sa datos na ito.",
+    "discardedTitle": "Itinapon",
+    "discardedSummary": "Inalis ang datos na ito at ang mga paksa nito.",
+    "resolveBeforeContinuing": "Pumili muna ng aksyon bago magpatuloy."
+  },
+  "factChoice": {
+    "titleSingle": "Idagdag ito sa iyong persona?",
+    "titleChoose": "Alin ang ibig mong sabihin?",
+    "add": "Idagdag",
+    "dismiss": "Laktawan",
+    "dismissedTitle": "Hindi naidagdag",
+    "dismissedSummary": "Walang na-save. Sabihin kay Mera ang ibig mong sabihin at susubukan niya ulit.",
+    "expired": "Galing ito sa naunang chat, kaya hindi na ito maidadagdag.",
+    "resolveBeforeContinuing": "Pumili ng kahulugan, o pindutin ang Laktawan, bago magpatuloy.",
+    "addAll": "Idagdag lahat ({{count}})",
+    "skipAll": "Laktawan lahat",
+    "addAllA11y": "Idagdag ang lahat ng {{count}} mungkahi",
+    "skipAllA11y": "Laktawan ang lahat ng {{count}} mungkahi",
+    "titleReplace": "Palitan ang fact na ito?",
+    "replace": "Palitan",
+    "replacesLabel": "Papalitan",
+    "replacesTopics_one": "at ang 1 topic nito",
+    "replacesTopics_other": "at ang {{count}} na topic nito",
+    "replacesNoUndo": "Tatanggalin ng pagpapalit ang lumang fact at ang mga topic nito. Hindi na ito maibabalik.",
+    "replacesLoading": "Tinitingnan kung ano ang papalitan nito",
+    "replacesUnavailable": "Hindi maipakita ng Mera kung ano ang matatanggal nito ngayon. Subukan ulit maya-maya.",
+    "keepBoth": "Panatilihin ang dalawa",
+    "titleAlsoAdd": "Idagdag din ito?",
+    "pendingHint": "Pumili ng opsyon sa itaas, o i-type ang sagot mo.",
+    "overlapsLabel": "Nagkakapareho sa",
+    "overlapsReplaceNote": "Matatanggal ito at ang mga topic nito kapag pinalitan.",
+    "replaceAll": "Palitan lahat",
+    "keepAll": "Panatilihin lahat",
+    "replaceAllA11y": "Palitan gamit ang lahat ng {{count}} mungkahi",
+    "keepAllA11y": "Panatilihin ang mga fact mo at idagdag ang lahat ng {{count}} mungkahi"
+  },
+  "conflict": {
+    "title": "Posibleng salungatan",
+    "newLabel": "Bago",
+    "existingLabel": "Umiiral",
+    "keepBoth": "Panatilihin ang dalawa",
+    "keepBothPreview": "Mananatili ang dalawang fact sa profile mo.",
+    "replaceOld": "Palitan ang luma",
+    "replaceOldPreview": "Tatanggalin: {{statement}}",
+    "merge": "Pagsamahin sa isa",
+    "mergePreview": "Isang fact: {{statement}}",
+    "dismiss": "Huwag pansinin",
+    "dismissPreview": "Walang babaguhin.",
+    "mergeEditLabel": "I-edit ang pinagsamang fact",
+    "mergePlaceholder": "Pinagsamang pahayag",
+    "mergeCancel": "Kanselahin",
+    "mergeApply": "Ilapat ang pagsasama",
+    "statusKeptBoth": "Pinanatili ang dalawang fact",
+    "statusReplaced": "Pinalitan ang lumang fact",
+    "statusMerged": "Pinagsama sa isang fact",
+    "statusDismissed": "Hindi pinansin"
+  },
+  "hygiene": {
+    "notificationTitle": "Ayusin ang profile mo?",
+    "notificationBody_one": "Nakakita ang Mera ng {{count}} paglilinis para sa profile mo.",
+    "notificationBody_other": "Nakakita ang Mera ng {{count}} na paglilinis para sa profile mo.",
+    "reviewChip": "Suriin",
+    "accept": "Tanggapin",
+    "reject": "Huwag pansinin",
+    "effectTooBroad": "Pinababa nito ang bigat ng fact na ito para mas kaunting kwentong wala sa paksa ang kuhanin.",
+    "effectStaleTopic": "Inaalis nito ang tahimik na topic na ito.",
+    "effectStaleFact": "Tatanggalin nito ang fact na ito. Wala nang aktibong topic ang mga ito.",
+    "effectIncoherentTopics": "Papalitan nito ang mga topic na ito ng mas angkop para sa fact na ito.",
+    "appliedTitle": "Naipatupad ang paglilinis",
+    "appliedBody": "Naayos ang profile mo. Tingnan ang change log para suriin.",
+    "applyFailedTitle": "Hindi maipatupad ang paglilinis",
+    "applyFailedBody": "Pakisubukan ulit mamaya.",
+    "effectLocationConflict": "Itinatago nito ang mas bagong lugar at tinatanggal ang mas luma.",
+    "keepBoth": "Panatilihin ang dalawa",
+    "merge": "Pagsamahin",
+    "mergeNote": "Tatanggalin ng pagsasama ang pangalawang fact. Hindi ito maibabalik.",
+    "titleDuplicate": "Magkapareho halos ang sinasabi ng dalawang fact",
+    "titleIncoherentTopics": "May ilang topic na hindi bagay sa fact na ito",
+    "titleLocationConflict": "Magkaiba ang sinasabi ng dalawang lugar",
+    "titleStaleFact": "Wala nang aktibong topic ang isang fact",
+    "titleStaleTopic": "Tahimik na ang isang topic",
+    "titleTooBroad": "Masyadong malawak ang isang fact",
+    "titleFollowInstead": "Isang kwentong puwede mong sundan",
+    "effectFollowInstead": "Libre ang mga sinusundang kwento, at walang AI na bumabasa sa mga ito.",
+    "keepFact": "Panatilihin bilang fact",
+    "followInsteadTopicMoves": "Mapupunta sa Mga sinusundang kwento ang mga bagong artikulo tungkol sa {{topic}} sa halip na sa Feed mo.",
+    "followInsteadFactGoes": "Aalis sa profile mo ang {{fact}}, at hindi ito maibabalik. Mapupunta sa Mga sinusundang kwento ang mga bagong artikulo tungkol sa {{topic}}.",
+    "followInsteadDoneTitle": "Sinusundan na ang {{topic}}",
+    "followInsteadDoneBody": "Mapupunta sa Mga sinusundang kwento ang mga bagong artikulo.",
+    "followInsteadNotificationTitle": "Isang kwentong puwede mong sundan",
+    "followInsteadNotificationBody": "Nakakita ang Mera ng bagay na bagay sa Mga sinusundang kwento.",
+    "summary": {
+      "duplicate": "Inuulit ng {{fact}} ang {{other}}",
+      "locationConflict": "Magkaiba ang lugar na binabanggit ng {{fact}} at {{other}}",
+      "staleFact": "Wala nang aktibong topic ang {{fact}}",
+      "tooBroad": "Napakalawak ng {{fact}}",
+      "incoherentTopics_one": "Ang {{count}} topic sa ilalim ng {{fact}} ay hindi bagay dito: {{topics}}",
+      "incoherentTopics_other": "Ang {{count}} na topic sa ilalim ng {{fact}} ay hindi bagay dito: {{topics}}",
+      "followInsteadFlood": "Pinupuno ng \"{{topic}}\" ang feed mo. Sundan na lang ito bilang kwento?",
+      "followInsteadNoStake": "Maraming balita tungkol sa {{topic}}, pero wala sa mga ito ang nakakaapekto sa iyo, kaya nilalaktawan ito ng Feed mo. Sundan ito bilang kwento para makita lahat?",
+      "staleTopicNoFeed_one": "Walang lumabas mula sa {{topic}} sa Feed mo sa loob ng {{count}} linggo. Galing ito sa profile mo: {{fact}}. Tanggalin?",
+      "staleTopicNoFeed_other": "Walang lumabas mula sa {{topic}} sa Feed mo sa loob ng {{count}} na linggo. Galing ito sa profile mo: {{fact}}. Tanggalin?"
+    }
+  },
+  "locations": {
+    "title": "Mga lugar",
+    "empty": "Magdagdag ng mga lugar na mahalaga sa iyo",
+    "add": "Magdagdag ng lugar",
+    "addFirst": "Magdagdag ng lugar",
+    "addTitle": "Magdagdag ng lugar",
+    "addManualTitle": "Idagdag nang manu-mano",
+    "searchPlaceholder": "Maghanap ng lungsod",
+    "searchCountries": "Maghanap ng mga bansa",
+    "noMatches": "Walang nahanap na tugmang lugar",
+    "searchUnavailable": "Hindi available ang paghahanap ngayon. Subukan ulit maya-maya.",
+    "addManuallyCta": "Hindi mo makita? Idagdag nang manu-mano",
+    "cityLabel": "Lungsod",
+    "cityPlaceholder": "Ilagay ang pangalan ng lungsod",
+    "countryLabel": "Bansa",
+    "selectCountry": "Pumili ng bansa",
+    "roleLabel": "Ano ang lugar na ito sa iyo?",
+    "weightLabel": "Gaano ito dapat humubog sa feed mo?",
+    "change": "Baguhin",
+    "saveCta": "I-save ang lugar",
+    "until": "Hanggang {{date}}",
+    "roles": {
+      "home": "Bahay",
+      "travel": "Paglalakbay",
+      "family": "Pamilya",
+      "partnerFamily": "Pamilya ng partner",
+      "interest": "Interes",
+      "work": "Trabaho"
+    },
+    "weight": {
+      "low": "Mababa",
+      "medium": "Katamtaman",
+      "high": "Mataas"
+    },
+    "toastUpdatedTitle": "Na-update ang umiiral na lugar",
+    "toastUpdatedBody": "Na-save na ang lugar na iyon, kaya na-update namin ito.",
+    "saveFailedTitle": "Hindi na-save ang lugar",
+    "saveFailedBody": "Pakisubukan ulit.",
+    "deleteConfirmTitle": "Alisin ang lugar na ito?",
+    "deleteConfirmBody": "Hindi na nito mahuhubog ang feed mo at hindi na ito lalabas sa World.",
+    "deleteFailedTitle": "Hindi maalis ang lugar",
+    "deleteFailedBody": "Pakisubukan ulit.",
+    "footnote": "Gaano karaming lokal na balita ang dala ng bawat lugar. Alisin o palitan ang label ng lugar sa menu nitong •••.",
+    "intro": "Galing sa mga fact mo ang mga lugar. Magdagdag ng isa rito, o sabihin kay Mera kung paano konektado sa iyo ang isang lugar.",
+    "menuA11y": "Mga opsyon para sa {{place}}",
+    "relabel": "Palitan ang label",
+    "remove": "Alisin",
+    "useForWeather": "Gamitin para sa panahon"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategorya",
+      "event_type": "Uri ng balita",
+      "entity": "Tao o bagay",
+      "place": "Lugar",
+      "publication": "Pinagmulan",
+      "topic": "Paksa"
+    },
+    "cardExemptLabel": "Na-filter mo ang \"{{filter}}\". Ipinapakita pa rin ito dahil malaking balita ito."
+  },
+  "headlineDepth": {
+    "title": "Mga pangunahing balita",
+    "subtitle": "Ilan ang binabasa ng Mera para sa iyo",
+    "intro": "Binabasa ng Mera ang pinakamalalaking balita sa bawat seksyon, saka pumipili ng mga mahalaga sa iyo. Itaas ang isang seksyon para makakita ng higit pa, o ibaba ito para mas maikli ang listahan.",
+    "worldwide": "Pandaigdig",
+    "optionLabel": "Nangungunang {{n}}",
+    "usingDefault": "Gamit ang karaniwang {{n}}.",
+    "customised": "Binago mula sa karaniwang {{n}}. Piliin ulit ang {{n}} para bumalik.",
+    "saveFailedTitle": "Hindi na-save iyon",
+    "saveFailedBody": "Hindi na-save ang pagbabago mo. Subukan ulit."
+  },
+  "profile": {
+    "updatingAllFacts": "Ina-update ang lahat ng fact",
+    "pleaseWait": "Pakihintay"
+  },
+  "facts": {
+    "screenTitle": "Mga Fact",
+    "screenSubtitle": "Para sa mga bagay na nakakaapekto sa iyo ang profile mo. Sundan lang ang iba. I-tap ang isang fact para makita ang mga paksa at kwento nito.",
+    "addFact": "Magdagdag ng fact",
+    "page": {
+      "edit": "I-edit",
+      "howMuch": "Gaano ito kahalaga",
+      "impactfulEmpty": "Wala pang kwento para sa fact na ito sa nakalipas na 48 oras.",
+      "impactfulHint": "Mga kwentong pinili ng Mera para sa iyo dahil sa fact na ito.",
+      "menuA11y": "I-edit o burahin ang fact na ito",
+      "new": "Bago",
+      "nextInterest": "Susunod na fact",
+      "reach_one": "{{count}} kwento sa nakalipas na 48 oras",
+      "reach_other": "{{count}} na kwento sa nakalipas na 48 oras",
+      "recentTab": "Mga kamakailang artikulo",
+      "removeChipA11y": "Alisin ang {{text}}",
+      "showLessHint": "Mas kaunting kwento ang ipinapakita ng Mera tungkol dito. Alisin ang isa para makita itong muli gaya ng dati.",
+      "showLessOf": "Ipakita nang mas kaunti ang",
+      "showLessPlaceholder": "Magdagdag ng paksa",
+      "stillLooking": "Naghahanap pa ang Mera ng mga paksa",
+      "storyCount_one": "{{count}} kwento",
+      "storyCount_other": "{{count}} na kwento",
+      "suggestMore": "Magmungkahi pa",
+      "title": "Fact",
+      "topicsTab": "Mga paksa",
+      "filterAll": "Lahat",
+      "filterSuggested": "Iminungkahi",
+      "filterDiscarded": "Itinapon",
+      "filterA11y": "Ipakita ang mga kwentong {{filter}}",
+      "allHint": "Bawat kwentong nahanap ng fact na ito sa nakalipas na 48 oras.",
+      "discardedHint": "Nahanap sa pamamagitan ng fact na ito pero inalis sa feed mo. Hindi ito kaugnay, nakatago ng mga filter mo, o nabasa na.",
+      "discardedEmpty": "Wala pang inalis sa feed mo para sa fact na ito.",
+      "deleteTopicA11y": "Burahin ang {{topic}}",
+      "deleteTopicTitle": "Burahin ang paksa?",
+      "deleteTopicBody": "Titigil na ang Mera sa paggamit nito para sa fact na ito at hindi na ito imumungkahi. Maibabalik mo ito mula sa Ipakita nang mas kaunti ang."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Handa na ang iyong pang-araw-araw na pag-aayos ng feed",
+    "notificationBody": "Tiningnan ng Mera ang mga kamakailang like at dislike mo, at naghanda ng {{count}} na pagbabago.",
+    "reviewChip": "Suriin ang plano",
+    "cardTitle": "Pang-araw-araw na pag-aayos ng feed",
+    "cardSubtitle": "Suriin ang mga pagbabago at ilapat ang mga sang-ayon ka.",
+    "autoSection": "Mga pag-aayos",
+    "reviewSection": "Kailangan ang input mo",
+    "conflictsLabel": "Nakakaapekto rin sa mga kwentong nagustuhan mo:",
+    "apply": "Ilapat ang plano",
+    "notNow": "Hindi muna",
+    "discard": "Itapon ang plano",
+    "discardConfirm": "Itapon ang planong ito? Hindi na babalik ang mga mungkahing ito.",
+    "discardConfirmYes": "Itapon",
+    "discardConfirmNo": "Itago",
+    "appliedToast": "{{count}} na pagbabago ang nailapat",
+    "appliedTitle": "Naayos na ang feed",
+    "empty": "Walang kailangang ayusin sa ngayon.",
+    "optionApply": "Ilapat",
+    "optionSkip": "Laktawan"
+  },
+  "pin": {
+    "lockTitle": "Naka-lock ang Mera",
+    "incorrect": "Maling PIN. Subukan ulit.",
+    "lockedTryAgain": "Masyadong maraming pagsubok. Subukan ulit sa loob ng {{time}}",
+    "forgot": "Nakalimutan ang PIN?",
+    "forgotTitle": "Nakalimutan ang PIN mo?",
+    "forgotBody": "Mag-sign in ulit gamit ang account mo para magtakda ng bagong PIN.",
+    "forgotOffline": "Kailangan ng koneksyon sa internet para mapalitan ang PIN mo, dahil magpapadala ito ng sign-in code. Kumonekta sa internet at subukan ulit.",
+    "forgotConfirm": "Mag-sign in ulit",
+    "setupTitle": "Pumili ng 4-digit na PIN",
+    "setupSubtitle": "Gagamitin mo ito para buksan ang Mera sa telepono na ito.",
+    "confirmTitle": "Ilagay ulit",
+    "mismatch": "Hindi nagtugma ang mga PIN. Subukan ulit.",
+    "startOver": "Magsimula ulit"
+  },
+  "security": {
+    "requirePinTitle": "Kailangan ng PIN",
+    "lockEnabledTitle": "Naka-on ang PIN lock",
+    "lockEnabledDescription": "Ilalagay mo ang PIN mo kapag bubuksan mo ang Mera.",
+    "lockDisabledTitle": "Naka-off ang PIN lock",
+    "lockDisabledDescription": "Bubuksan ang Mera nang walang PIN. Naalis na ang PIN mo.",
+    "changePin": "Palitan ang PIN",
+    "verifyCurrentTitle": "Ilagay ang kasalukuyang PIN",
+    "verifyCurrentSubtitle": "Kumpirmahin ang kasalukuyang PIN mo para magpatuloy",
+    "pinChangedTitle": "Na-update ang PIN",
+    "pinChangedDescription": "Napalitan na ang PIN mo.",
+    "blurImagesTitle": "Labuin ang mga larawan"
+  },
+  "display": {
+    "screenTitle": "Display",
+    "sectionText": "Teksto",
+    "sectionVisuals": "Mga visual",
+    "textSizeTitle": "Laki ng teksto",
+    "textSizeDescription": "Idaragdag ito sa laki ng teksto ng telepono mo.",
+    "textSizePreviewHeadline": "Steady ang merkado habang nagpapatuloy ang usapan",
+    "textSizePreviewBody": "Maikling halimbawa ng teksto, ipinapakita sa laking pinili mo.",
+    "textSizeA11y": "Laki ng teksto, {{label}}",
+    "textSizeStepCompact": "Compact",
+    "textSizeStepDefault": "Default",
+    "textSizeStepLarge": "Malaki",
+    "textSizeStepLarger": "Mas malaki",
+    "sectionStartup": "Kapag bumukas ang Mera",
+    "startupTabA11y": "Tab sa pagbukas, {{label}}",
+    "liteModeTitle": "Lite mode",
+    "liteModeDescription": "Mas kalmadong background at mas kaunting effects. Mas magaan sa mas lumang telepono at baterya.",
+    "appearanceDark": "Dark",
+    "appearanceHint": "Susunod ito sa setting ng telepono mo. Mananatili ang pipiliin mo.",
+    "appearanceLight": "Light",
+    "appearanceTitle": "Itsura",
+    "blurHint": "Pinapalambot ang mga larawan ng artikulo sa buong app.",
+    "minimapHint": "Isang guhit ng maiikling linya sa kaliwa ng Feed: puti para sa mga card na nakita mo na, orange para sa mga bago. I-drag ito para tumalon.",
+    "minimapTitle": "Minimap ng Feed",
+    "openOn": "Magbukas sa",
+    "sectionFeed": "Feed",
+    "meraButtonTitle": "Mera button",
+    "meraButtonHint": "Pumili ng kulay ng lumulutang na Mera button. Pareho ito sa light at dark mode."
+  },
+  "freeTier": {
+    "seePlans": "Tingnan ang mga plano"
+  },
+  "consent": {
+    "title": "Bago ka magpatuloy",
+    "body": "Na-update namin ang Terms of Service at Privacy Policy. Pakibasa at tanggapin ang mga ito para patuloy na magamit ang Mera.",
+    "termsLink": "Terms of Service",
+    "privacyLink": "Privacy Policy",
+    "accept": "Sumang-ayon at magpatuloy",
+    "accepting": "Sine-save…",
+    "errorDescription": "Pakitingnan ang koneksyon mo at subukan ulit.",
+    "retry": "Subukan ulit",
+    "welcomeBody": "I-tap ang \"Sumang-ayon at magpatuloy\" para tanggapin ang aming Terms of Service at Privacy Policy.",
+    "deviceNotice": {
+      "appAttest": "Pinapapasok ka ng Mera gamit ang teleponong ito. Kinukumpirma ng Apple na totoong Mera app ito sa totoong iPhone, para pigilan ang mga pekeng account. Nag-iingat kami ng sign-in record habang may account ka.",
+      "playIntegrity": "Pinapapasok ka ng Mera gamit ang teleponong ito. Kinukumpirma ng Google na totoong Mera app ito sa totoong Android phone, para pigilan ang mga pekeng account. Nag-iingat kami ng sign-in record, hindi ang ID ng telepono mo.",
+      "generic": "Pinapapasok ka ng Mera gamit ang teleponong ito. Nag-iingat kami ng sign-in record para sa teleponong ito habang may account ka."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Paano gumagana ang Mera",
+    "menuTitle": "Alamin ang tungkol sa Mera",
+    "menuSubtitle": "Maikling gabay kung paano nag-iisip ang app na ito. Magsimula kahit saan.",
+    "sectionBasic": "Magsimula dito",
+    "sectionAdvanced": "Lumalim pa",
+    "progress": "{{done}} sa {{total}} ang tapos",
+    "advancedLockedTitle": "Lumalim pa",
+    "advancedLockedBody_one": "Tapusin pa ang {{count}} gabay at mabubuksan na ang mga advanced.",
+    "advancedLockedBody_other": "Tapusin pa ang {{count}} na gabay at mabubuksan na ang mga advanced.",
+    "slideCount_one": "{{count}} card",
+    "slideCount_other": "{{count}} na card",
+    "completedBadge": "Tapos na",
+    "empty": "Wala pa rito.",
+    "close": "Isara",
+    "skip": "Laktawan",
+    "back": "Bumalik",
+    "next": "Susunod",
+    "done": "Tapos na",
+    "continueAnyway": "Magpatuloy pa rin",
+    "slideProgress": "Card {{current}} sa {{total}}",
+    "askMera": "Itanong kay Mera",
+    "chatIntro": "Itanong mo sa akin ang kahit ano tungkol sa paggana ng Mera. Maipapaliwanag ko, pero wala akong mababago mula rito.",
+    "hintReveal": "I-tap ang bawat isa.",
+    "hintRevealSome": "I-tap ang hindi bababa sa {{count}}.",
+    "hintChoose": "Pumili ng isa.",
+    "hintSort": "I-tap ang isang card, saka i-tap kung saan ito nababagay.",
+    "hintSortPick": "Ngayon, i-tap kung saan ito nababagay.",
+    "hintBeforeAfter": "I-tap para baligtarin.",
+    "beforeLabel": "Ang maikling bersyon",
+    "afterLabel": "Ang totoo talaga",
+    "sortDone": "Iyon na ang lahat.",
+    "chapters": {
+      "facts": {
+        "title": "Hinuhubog ng mga fact mo ang feed mo",
+        "subtitle": "Para sa mga nakakaapekto sa iyo ang profile mo. Sundan mo na lang ang iba.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Ang fact ay isang totoong linya",
+            "body": "Para sa mga nakakaapekto sa iyo ang profile mo, kaya ang fact ay isang totoong linya tungkol sa buhay mo. \"Nurse ako.\" \"Nakatira ako sa Utrecht.\" \"May maliit akong anak.\" Maikli at totoo. Iyon lang ang buong ideya.",
+            "ask": "Ano ang binibilang na fact sa Mera?"
+          },
+          "where-from": {
+            "headline": "Saan galing ang mga fact",
+            "body": "Hindi mo kailangang punan ang kahit anong form.",
+            "steps": {
+              "0": "Kausap mo ang Mera at pinakikinggan nito ang mga bagay na tumatagal.",
+              "1": "Sinasabi mo nang diretso: \"Lumipat ako sa Lisbon.\"",
+              "2": "Ikaw mismo ang nagdaragdag o nag-aalis sa You tab."
+            }
+          },
+          "to-topics": {
+            "headline": "Ang mga fact ay nagiging mga bagay na hahanapin",
+            "body": "Ang \"Nurse ako\" ay nagiging mga search phrase: hospital staffing, nursing pay, health policy. Ipinapadala ang mga phrase na iyon para maghanap ng balita. Pagkatapos, binabasa ng AI ng Mera ang mga lumabas laban sa mga fact mo at tinutukoy ang epekto nito sa iyo."
+          },
+          "sort-them": {
+            "headline": "Alin dito ang fact?",
+            "body": "I-tap ang isang card, saka i-tap kung saan ito nababagay.",
+            "sort": {
+              "buckets": {
+                "fact": "Isang katotohanan",
+                "not-fact": "Hindi katotohanan"
+              },
+              "cards": {
+                "nurse": "Nars ako",
+                "utrecht": "Nakatira ako sa Utrecht",
+                "headline": "Ang balita tungkol sa welga ng tren",
+                "mood": "Nababagot ako ngayon"
+              }
+            }
+          },
+          "importance": {
+            "headline": "May mga katotohanang mas mahalaga kaysa sa iba",
+            "body": "Sa You tab, buksan ang iyong mga katotohanan at i-tap ang anumang alam ng Mera tungkol sa iyo para itaas o ibaba kung gaano ito kahalaga, baguhin ang pagkakasulat, o alisin ito. Mas banayad ang pagpapababa kaysa pagbura, at kadalasan ito ang mas magandang unang hakbang.",
+            "ask": "Paano ko babaguhin kung gaano kahalaga ang isa sa mga katotohanan ko?"
+          },
+          "your-profile": {
+            "body": "Lahat ng ginagamit ng Mera para malaman kung ano ang nakakaapekto sa iyo, nasa iisang lugar. I-tap ang bawat isa.",
+            "headline": "Ang iyong profile",
+            "reveal": {
+              "facts": {
+                "label": "Mga katotohanan",
+                "text": "Mga totoong pahayag tungkol sa nakakaapekto sa iyo. Bawat isa ay may sarili nitong mga paksa."
+              },
+              "places": {
+                "label": "Mga lugar",
+                "text": "Kung saan ka nakatira, nagtatrabaho at bumibiyahe. Nagdadala ang mga ito ng lokal na balita at idinadagdag ang kanilang mga bansa sa World."
+              },
+              "show-less": {
+                "label": "Bawasan ang makita ang",
+                "text": "Mga paksang tinanggihan mo sa loob ng isang katotohanan. Mas kaunting kuwento tungkol sa mga ito ang ipapakita ng Mera."
+              },
+              "sources": {
+                "label": "Mga pinagmumulan",
+                "text": "Mga publikasyong gusto mo, ang mga itinago mo sa iyong feed, at ang mga binabayaran mo."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Ang iyong profile ay para sa mga bagay na nakakaapekto sa iyo. Ang iba, sundan mo lang.",
+            "headline": "Profile o kuwento?",
+            "reveal": {
+              "follow": {
+                "label": "Gusto ko ang Formula 1",
+                "text": "Hindi ito nakakaapekto sa iyo, kaya sundan mo lang. Libre at walang limitasyon ang pagsunod, at walang AI na bumabasa sa mga sinusundang kuwento."
+              },
+              "profile": {
+                "label": "Pupunta ako sa Monaco",
+                "text": "Nakakaapekto ito sa iyo, kaya nasa profile mo ito. Binabasa ng AI ng Mera ang balita batay dito at kinukuwenta ang epekto sa biyahe mo."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Pagbasa sa iyong Feed",
+        "subtitle": "Dito nakatira ang mga kuwento ng araw, at kung paano sila gumagalaw.",
+        "slides": {
+          "two-lists": {
+            "headline": "Dalawang view, isang Feed",
+            "body": "Ipinapakita ng Feed ang mga kuwentong pinili ng Mera para sa iyo. Ang Tuloy-tuloy na feed ay isang mahabang listahan, na ang pinakakaugnay ay nasa itaas. Ang Hinating feed ay pinagpapangkat ang parehong mga kuwento ayon sa katotohanan. Ang Mga kuwento, isang swipe lang ang layo, ay naglalaman ng mga patuloy na nagbabagong kuwentong sinusundan mo.",
+            "ask": "Ano ang pagkakaiba ng Tuloy-tuloy na feed at Hinating feed?"
+          },
+          "nothing-removed": {
+            "headline": "Walang tinatanggal kailanman",
+            "body": "Kapag binasa mo ang isang card, hindi ito nawawala. Lumulubog ito. Isa itong tuloy-tuloy na listahan, hindi mga seksyong pinutol ng mga hangganan. Dahan-dahang bumababa ang mga card lampas sa mas bago habang nagba-browse ka.",
+            "steps": {
+              "0": "Nangunguna: lahat ng hindi mo pa nakikita.",
+              "1": "Susunod: nakita na, pero hindi pa binubuksan.",
+              "2": "Pinakailalim: nabasa na. Walang hangganan, mas mababang pwesto lang sa parehong listahan."
+            },
+            "beforeAfter": {
+              "before": "Bago mo basahin: nasa itaas ang card kasama ng lahat ng bago.",
+              "after": "Pagkatapos mong basahin: ang parehong card, nandoon pa rin, pero mas nasa ibaba na ng listahan. Mag-scroll pababa at mababasa mo ulit ito anumang oras."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "Mas malawak ang \"nabasa\" kaysa sa inaakala mo",
+            "body": "I-tap nang kahit dalawa para makita kung ano ang binibilang.",
+            "reveal": {
+              "open": {
+                "label": "Pagbubukas nito",
+                "text": "Binibilang ang pag-tap para buksan ang buong kuwento, na hindi nakakagulat."
+              },
+              "dwell": {
+                "label": "Pagtingin lang",
+                "text": "Binibilang din ang card na nakatigil nang maayos sa screen mo nang isa at kalahating segundo. Hindi binibilang ang mabilis na scroll."
+              },
+              "act": {
+                "label": "Pagkilos dito",
+                "text": "Binibilang na nabasa ang pag-thumbs up, pag-save, pagsunod sa kuwento, o pagpapadala nito sa Mera."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Nananatili ang ayos habang nagbabasa ka",
+            "body": "Minsan lang kinukuwenta ng Mera ang ayos, kapag binuksan mo ang app o hinila pababa para mag-refresh, at pagkatapos ay iniiwan na ito. Walang nagre-rearrange sa sarili nito sa gitna ng listahan habang nagsi-scroll ka."
+          },
+          "why-this-one": {
+            "headline": "Bakit ito?",
+            "body": "May maikling linya ang bawat card na nagsasabi kung bakit ito nakarating sa iyo, at isang salita kung gaano ito kahalaga. Kapag mali ang isang dahilan, iyon ang pinakamahalagang bagay na masasabi mo sa Mera.",
+            "ask": "Saan galing ang dahilan sa ilalim ng isang kuwento?"
+          },
+          "quiet-by-design": {
+            "headline": "Tahimik na feed, sadya",
+            "body": "Hindi nagbibilang ang Mera sa harap mo habang nagbabasa ka. I-tap ang dalawa para makita kung paano nananatiling tahimik ang bawat view.",
+            "ask": "Bakit hindi ipinapakita ng Feed kung ilang kuwento ang dumating?",
+            "reveal": {
+              "feed": {
+                "label": "Ang Feed",
+                "text": "Gumagalaw ang Mera button habang nagbabasa ang Mera at nananatiling nakatigil sa iba pang oras. Ito lang ang senyales na may kinukuha."
+              },
+              "continuous": {
+                "label": "Tuloy-tuloy na feed",
+                "text": "Nagbabago ng kulay ang Mera icon sa itaas habang nagbabasa ang Mera at nananatiling nakatigil sa iba pang oras. Ito lang ang senyales na may kinukuha."
+              },
+              "sectioned": {
+                "label": "Hinating feed",
+                "text": "Ang parehong mga kuwento na pinagpapangkat ayon sa katotohanan, may isang seksyon para sa bawat katotohanan sa iyong profile, at ang mga hindi pa nabasa ang nasa unahan."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Ayos lang kapag naubos na",
+            "body": "Kapag wala nang bagong natitira, sinasabi ito ng Mera at huminto. Hindi nito pupunuin ang listahan para lang mapanatili kang nagsi-scroll. Nasa ibaba pa rin ang lahat ng nabasa mo na, kung gusto mo itong balikan."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Pagtuturo sa Mera",
+        "subtitle": "Dalawang thumbs, isang dahilan, at isang undo.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Dalawang thumbs",
+            "body": "Bawat kuwento ay may \"Gusto ko ito\" at \"Hindi para sa akin\". Sila ang pinakamabilis i-tap, pero sa sarili nila ang pinakakaunting silbi."
+          },
+          "bare-thumb": {
+            "headline": "Ang thumb na mag-isa ay itinatapon",
+            "body": "Nakakagulat ito sa maraming tao, kaya sabihin natin nang diretso.",
+            "steps": {
+              "0": "I-tap mo ang thumb.",
+              "1": "May maliit na card na bumubukas at nagtatanong kung tungkol saan ito.",
+              "2": "Kung wala kang sabihin, walang naka-save."
+            },
+            "ask": "Bakit walang nababago kapag thumbs down lang?"
+          },
+          "the-reason": {
+            "headline": "Ang dahilan ang mahalagang bahagi",
+            "body": "Alin dito ang talagang nagbabago sa feed mo?",
+            "choose": {
+              "just-thumb": {
+                "label": "Thumbs down at wala nang iba",
+                "feedback": "Walang nagbabago. Hindi masabi ng Mera kung ang paksa, ang pinagmulan, o ang araw mismo ang dahilan."
+              },
+              "thumb-plus-reason": {
+                "label": "Thumbs down at \"sobrang dami tungkol sa football club na ito\"",
+                "feedback": "Ito ang tama. Ngayon, may tiyak na bagay na pwedeng aksyunan."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Laging nandiyan ang undo",
+            "body": "Bawat pagbabagong ginawa mula sa feedback ay nagpapakita ng maikling kumpirmasyon na may Undo sa tabi. I-tap iyon at para bang walang nangyari."
+          },
+          "it-adds-up": {
+            "headline": "Mas malaki ang epekto ng maliliit na pagwawasto",
+            "body": "Hindi mo kailangang ayusin ang buong profile mo sa iisang upuan. Ang dalawa o tatlong tapat na pagwawasto sa loob ng isang linggo ay mas nakakaapekto sa feed kaysa sa isang mahabang sesyon.",
+            "ask": "Gaano kabilis lumalabas ang feedback ko sa feed?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Ang iyong privacy",
+        "subtitle": "Ano ang umaalis sa phone na ito, at ano ang hindi kailanman.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Ang bahaging tungkol sa iyo ay dito itinatago",
+            "body": "Nasa phone na ito ang iyong mga katotohanan, mga kuwentong sinusundan mo, mga lugar mo, at lahat ng nabasa mo. Walang kopyang itinatago ang mga server ng Mera, kaya nabubura ang profile mo kapag nag-sign out ka. Sa bagong phone, maibabalik ito ng Backup."
+          },
+          "what-leaves": {
+            "headline": "Ano talaga ang lumalabas",
+            "body": "Ang pangunahing mga bagay, at kung bakit lumalabas ang bawat isa.",
+            "steps": {
+              "0": "Maiikling parirala ng paksa, para may mapagtatapatan ang mga kuwento.",
+              "1": "Paano ka nag-sign in, na ang phone na ito, at aling plan ang gamit mo.",
+              "2": "Ang mga artikulong hinihingi ng phone mo, at ang naka-encrypt na teksto na ipinapadala ng Mera para basahin para sa iyo, binibilang kada araw para ipatupad ang plan mo."
+            },
+            "ask": "Ano ang ipinapadala ng app sa mga server ninyo?"
+          },
+          "cloud-is-default": {
+            "headline": "Ang default ay naka-encrypt na cloud",
+            "body": "Nangangailangan ng malaking pag-iisip ang pagbabasa ng balita sa buong araw, at ayaw itong gawin ng karamihan ng phone. Kaya sa simula, sa cloud ginagawa ang trabahong iyon.",
+            "beforeAfter": {
+              "before": "Ang bersyon na gusto naming sabihin sa iyo: ang phone mo ang gumagawa ng lahat, palagi.",
+              "after": "Ang totoo: bilang default, sa cloud nangyayari ang pag-iisip, naka-encrypt habang nasa phone na ito at binubuksan lang sa loob ng selyadong enclave. Ang on-device ay switch na pwede mong i-on. Mas gusto naming sabihin ito kaysa hayaan kang magpalagay."
+            }
+          },
+          "on-device-option": {
+            "headline": "On-device, kung gusto mo",
+            "body": "Buksan ang Settings, saka ang Mera Protocol, para ilipat ang pagproseso sa phone na ito. Ang AI na bumabasa ng balita mo ay tatakbo na dito imbes na sa cloud. Ipinapadala pa rin ang mga parirala ng paksa para kumuha ng balita, at kailangan pa rin ng phone na ito para mag-sign in. Kailangan munang mag-download ng model, nangangailangan ng medyo bagong phone, at mas mabagal nang kapansin-pansin, kaya hindi ito ang default."
+          },
+          "what-we-keep": {
+            "headline": "Ang mga itinatago namin",
+            "body": "Anong plano ka. Bilang kada araw ng artikulong ipinadala sa iyo, gaano karaming naka-encrypt na teksto ang ipinadala ng Mera para basahin para sa iyo at sa ilang kahilingan (hindi kailanman ang mismong teksto), kailan mo naabot ang pang-araw-araw na pagbasa ng iyong plano, at aling mga araw mo ginamit ang Mera, na itinatago nang 90 araw. Ang oras ng iyong mga abiso, wika at pagpili sa pagproseso. Mga sagot na ipinadala mo sa mga tanong ng Mera team. Isang talaan ng pag-sign in para sa telepono na ito, na buburahin kasama ng iyong account. Ang mga paksang parirala ay naka-cache batay lamang sa kanilang teksto, walang nagtatala kung sino ang nagtanong, at inaalis pagkalipas ng labing-apat na araw na hindi ginagamit.",
+            "ask": "Ano ang iniimbak ng Mera tungkol sa akin sa kanilang mga server?"
+          }
+        }
+      },
+      "following": {
+        "title": "Pagsunod sa isang kuwento",
+        "subtitle": "Panatilihing nakikita ang isang kuwento habang umuusad ito.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Para sa anumang iba pang gusto mo",
+            "body": "Isang koponan, isang artista, isang halalan, isang bagyo. Sundan ito minsan at magtitipon ang mga bagong artikulo sa iisang lugar. Libre at walang limitasyon ang pagsunod, at walang AI na bumabasa ng mga sinusundang kuwento."
+          },
+          "two-ways-in": {
+            "headline": "Dalawang paraan para magsimula",
+            "body": "Pareho silang nauuwi sa iisang lugar.",
+            "steps": {
+              "0": "Sa isang artikulo, buksan ang menu na ••• at i-tap ang Sundan ang kuwentong ito.",
+              "1": "O i-tap ang Mera na button at sabihin kung ano ang gusto mong subaybayan."
+            },
+            "ask": "Paano ko susundan ang isang kuwento?"
+          },
+          "pick-the-scope": {
+            "headline": "Gaano ito kalawak?",
+            "body": "Nag-aalok ang Mera ng tatlo o apat na saklaw at pipili ka ng isa. Walang sinusundan hangga't hindi ka pumipili. Alin ang pipiliin mo para sa isang kaso sa korte?",
+            "choose": {
+              "narrow": {
+                "label": "Ang paglilitis lang na ito",
+                "feedback": "Makitid at tahimik. Makukuha mo ang hatol at kaunti pa lang."
+              },
+              "medium": {
+                "label": "Ang paglilitis na ito at ang mga apela dito",
+                "feedback": "Magandang gitna. Ito ang gusto ng karamihan."
+              },
+              "wide": {
+                "label": "Ang buong iskandalong pinanggalingan nito",
+                "feedback": "Malawak. Makakakuha ka ng marami, kasama ang mga bagay na maluwag lang ang kaugnayan."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Nagtitipon, hindi nangungulit",
+            "body": "Ang mga bagong pangyayari ay nagtitipon sa sariling timeline ng kuwento na may maliit na bilang sa tabi. Kapag tumahimik ang kuwento, sasabihin ito ng Mera sa halip na mag-imbento ng update para punan ang espasyo."
+          },
+          "stop-following": {
+            "headline": "Isang tap lang para huminto",
+            "body": "Buksan ang kuwento at ihinto ang pagsunod. Kasama nitong mawawala ang naipong timeline, kaya kung pahinga lang ang gusto mo, tandaan na burahin ito at hindi pansamantalang itigil.",
+            "ask": "Ano ang mangyayari sa timeline kapag tumigil ako sa pagsunod sa isang kuwento?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Mundo",
+        "subtitle": "Ang parehong mga balita na nakukuha ng lahat.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Sadyang hindi tungkol sa iyo",
+            "body": "Ang Mundo ang tanging lugar na hindi ginagamit ng Mera ang iyong profile. Walang iskor para sa iyo rito, walang dahilan, at walang natututunan mula sa mga binubuksan mo rito. Ang ipinapakita lang ay kung ano ang inuuna ng mga pahayagan ng bawat bansa. Ang pahayagang nakalagay sa bawat kuwento at ang ayos nito ay nakadepende sa iyong wika at sa iskor ng pagbasa.",
+            "ask": "Bakit hindi personalized ang Mundo?"
+          },
+          "the-chips": {
+            "headline": "Isang pahina bawat bansa",
+            "body": "Ginagawa ng Mera ang mga pahina para sa iyo, at maaari mo itong baguhin.",
+            "steps": {
+              "0": "Nauuna ang Mundo maliban kung ililipat mo ito.",
+              "1": "Sumunod ang sarili mong bansa at ang mga bansa ng iyong mga lugar, at pagkatapos nito, anumang bansang idinagdag mo mismo."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Pagdaragdag ng bansa",
+            "body": "Saan ka nagdaragdag ng bansa sa Mundo?",
+            "choose": {
+              "places": {
+                "label": "Ang iyong mga lugar",
+                "feedback": "Awtomatikong idinadagdag ng iyong mga lugar ang kanilang mga bansa. Para sa anumang ibang bansa, pindutin nang matagal ang pangalan ng pahina sa header ng Mundo."
+              },
+              "sources": {
+                "label": "Mahabang pindot sa pangalan ng pahina sa Mundo",
+                "feedback": "Tama. Pindutin nang matagal ang pangalan ng pahina, pagkatapos hanapin ang bansa at idagdag ito."
+              },
+              "settings": {
+                "label": "Mga setting",
+                "feedback": "Hindi. Ang Mga setting ay pahina ng tab na Ikaw, at wala roon ang mga bansa."
+              }
+            }
+          },
+          "search": {
+            "headline": "Paghahanap ng balita",
+            "body": "Ang icon ng paghahanap sa header ng Mundo ay tumitingin sa mga kamakailang balita, mga huling dalawang araw lang, hindi sa archive. Para ito sa \"ano ang nangyari sa bagay na iyon\", hindi para sa pananaliksik."
+          },
+          "hide-a-chip": {
+            "headline": "Napakaraming bansa",
+            "body": "Pindutin nang matagal ang pangalan ng pahina, pagkatapos i-tap ang x sa isang bansa para itago ang pahina nito. Kung galing sa isa sa iyong mga lugar ang bansa, mananatili ang lugar sa iyong profile at aalisin lang ang pahina.",
+            "ask": "Paano ko aalisin ang pahina ng bansa sa Mundo?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Pagpili ng iyong mga pinagmulan",
+        "subtitle": "Mga bituin, badge, at pagtatago ng pinagmulan sa iyong feed.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Nasaan ang mga pinagmulan",
+            "body": "Isang screen para sa bawat pahayagang pinili mo.",
+            "steps": {
+              "0": "Ang tab na Ikaw, pagkatapos ang Mga pinagmulan.",
+              "1": "Ang \"Hindi gusto\" sa menu na ••• ng isang artikulo ay agad na nagkakabisa, kasama ang I-undo, at lalabas pagkatapos ang pahayagan sa Mga pinagmulan."
+            },
+            "ask": "Saan ko mapamamahalaan kung aling mga pinagmulan ang nakikita ko?"
+          },
+          "the-two-badges": {
+            "headline": "Dalawa lang ang badge",
+            "body": "I-tap ang bawat isa para makita kung ano ang ibig sabihin nito, at kung ano ang hindi ibig sabihin ng kawalan nito.",
+            "reveal": {
+              "government": {
+                "label": "Pinagmulan ng gobyerno",
+                "text": "Ang naglalathala ay isang ahensya ng gobyerno. Mabuting malaman ito kapag binabasa mo ang opisyal na pahayag tungkol sa opisyal na bagay."
+              },
+              "regulator": {
+                "label": "Opisyal na ahensya",
+                "text": "Isang regulator o pampublikong ahensya: isang awtoridad sa kalusugan, isang lupon ng kaligtasan sa transportasyon, o isang sentral na bangko."
+              },
+              "everything-else": {
+                "label": "Walang badge",
+                "text": "Ang lahat ng iba pa, na halos lahat na. Hindi ito rating ng kalidad, at ang kawalan nito ay hindi nangangahulugang masama ang isang tagapaglathala."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Bituin ang isang pahayagan",
+            "body": "Buksan ang isang bansa at may bituin ang bawat pahayagan. Itinataas ng bituin ang pahayagan sa iyong feed.",
+            "ask": "Ano ang pagkakaiba ng Gusto at Hindi gusto?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Ang Hindi gusto ay itinatago ito sa iyong feed",
+            "body": "Kapag minarkahan mong Hindi gusto ang isang pahayagan, mawawala ang mga kuwento nito sa iyong feed. Maaari pa rin itong lumabas sa Mundo at sa mga kaugnay na kuwento. I-tap ang bawat card at ilagay ito sa tamang lugar.",
+            "steps": {
+              "0": "Bituin: mas mataas ang pagpapakita.",
+              "1": "Hindi gusto: nakatago sa iyong feed.",
+              "2": "Maaari mong alisin ang alinman sa dalawa sa Mga pinagmulan."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Mas mataas ang pagpapakita",
+                "gone": "Nakatago sa iyong feed"
+              },
+              "cards": {
+                "down-arrow": "Ang bituin",
+                "mute": "Hindi gusto"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Pag-filter ng mga bagay na ayaw mo",
+        "subtitle": "Paano talaga gumagana ang \"hindi interesado\".",
+        "slides": {
+          "three-shelves": {
+            "headline": "Tatlong istante sa iisang screen",
+            "body": "Nasa screen ng Hindi interesado ang lahat ng hiniling mong ilayo ng Mera.",
+            "steps": {
+              "0": "Mga salita at bagay na itinago mo.",
+              "1": "Mga paksang nakikita mo nang mas kaunti.",
+              "2": "Mga pinagmulang minarkahan mong Hindi gusto."
+            },
+            "ask": "Saan ko makikita ang lahat ng na-filter ko?"
+          },
+          "exact-match": {
+            "headline": "Eksaktong tumutugma ang filter sa isang bagay",
+            "body": "Hindi paghahanap ang mga filter. Ang filter ng lugar ay tumutugma sa lugar na iyon, at ang filter ng pinagmulan ay tumutugma sa pinagmulang iyon. Ikinukumpara nila ang eksaktong halaga sa isang field ng kuwento, kaya predictable sila, at ito rin ang dahilan kung bakit mahalaga ang susunod na card."
+          },
+          "made-from-a-story": {
+            "headline": "Saan galing ang mga tumpak na filter",
+            "body": "Gusto mong tumigil sa pagkarinig tungkol sa isang partikular na lugar. Ano ba talaga ang gumagana?",
+            "choose": {
+              "type-it": {
+                "label": "I-type ang pangalan ng lugar sa screen ng filter",
+                "feedback": "Naitatago iyon bilang mga salita at hindi bilang lugar. Kapaki-pakinabang, pero mas maluwag kaysa sa gusto mo."
+              },
+              "from-an-article": {
+                "label": "Sabihin ito tungkol sa kuwentong binabasa mo",
+                "feedback": "Oo. Sabihin sa Mera sa chat, o gamitin ang feedback card sa mismong kuwento. Ang filter ay galing sa totoong lugar ng kuwentong iyon, kaya eksaktong tumutugma ito."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Ang na-type na filter ay mga salita lang",
+            "body": "Maaari kang magdagdag ng isa nang mano-mano at tunay itong kapaki-pakinabang: nahuhuli nito ang isang parirala saanman ito lumitaw. Hindi lang ito maaaring maging lugar o pinagmulan, dahil bihirang tumugma nang eksakto sa naka-imbak na pangalan ang pangalang na-type mo."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "May kumukupas, may nananatili",
+            "body": "Nakadepende ito sa kung gaano ka kadiin ang pagkakasabi, hindi sa kung saan ito galing.",
+            "beforeAfter": {
+              "before": "Ang malambot na filter, \"kaunti lang nito\", ay tumatabi pagkalipas ng tatlumpung araw. Nagbabago ang panlasa.",
+              "after": "Ang matigas na filter (ang hard switch kapag nagdagdag ka ng filter nang mano-mano, o pag-mute ng pinagmulan) ay walang expiry at mananatili hanggang ikaw mismo ang mag-alis nito."
+            },
+            "ask": "Bumabalik ba ang mga bagay na na-filter ko?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Pakikipag-usap sa Mera",
+        "subtitle": "Ang pinakamabilis na paraan para baguhin halos anuman.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Nasa bawat pahina ang Mera",
+            "body": "Binubuksan ng bilog na Mera na button sa ibabang kanan ang chat, na nagsisimula sa pahinang kinaroroonan mo.",
+            "ask": "Saan ko mahahanap ang chat kay Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Magsimula sa pagtatanong kung ano ang alam nito",
+            "body": "\"Ano ang alam mo tungkol sa akin?\" ay magbibigay sa iyo ng listahang talagang ginagamit nito. Ito ang pinakamabilis na paraan para mahanap ang isang lumang impormasyon na tahimik na nagpapabago ng iyong feed sa loob ng isang buwan."
+          },
+          "say-it-plainly": {
+            "headline": "Sabihin ito gaya ng pakikipag-usap sa tao",
+            "body": "Walang utos, walang espesyal na format. I-tap ang ilang halimbawa.",
+            "steps": {
+              "0": "Sinasabi mo ito nang diretso.",
+              "1": "Inaalam ni Mera kung anong mga setting ang ibig sabihin nito.",
+              "2": "Kinukumpirma mo ito, o hindi."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Mas kaunting football, pakiusap\"",
+                "text": "Ginagawang pinatay na paksa ni Mera ang sinabi mo at ipinapakita ang pagbabago bago ito ilapat."
+              },
+              "more-of": {
+                "label": "\"Nagsimula na akong magbisikleta\"",
+                "text": "Nagiging bagong impormasyon ito, kasama ang ilang bagay na puwede mong hanapin."
+              },
+              "moved": {
+                "label": "\"Lumipat ako sa Lisbon\"",
+                "text": "Inaalis ang dating lugar at idinaragdag ang bago, karaniwan bilang isang panukala na kukumpirmahin mo nang isang beses."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Walang mangyayari hangga't hindi ka nagta-tap",
+            "body": "Kapag nagpasya si Mera na may dapat baguhin, inihahanda nito ang pagbabago bilang isang card at humihinto. Kaya ano ang mangyayari kung mag-type ka ng \"oo, gawin mo\" sa halip na i-tap ang card?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Ilalapat nito ang pagbabago",
+                "feedback": "Hindi. Ang pag-type ng pagsang-ayon ay hindi pahintulot dito. Ang tap ang pahintulot."
+              },
+              "waits-for-your-tap": {
+                "label": "Wala. Nakaupo pa rin doon ang card at naghihintay",
+                "feedback": "Tama. Karaniwang nag-aalok ang card ng pagpili ng saklaw na ikaw lang ang makapagpapasya, kaya naghihintay ito sa tap mo."
+              }
+            },
+            "ask": "Bakit hindi inilapat ni Mera ang pagbabagong sinang-ayunan ko?"
+          },
+          "written-down": {
+            "headline": "Nakasulat ang bawat pagbabago",
+            "body": "Ang mga inilapat na pagbabago ay itinatala kasama ang dating halaga, ang naging bago, at kung saan galing ang pagbabago: chat, feedback, mungkahi, o ikaw. Walang ginagawa si Mera sa iyong profile na hindi nakikita."
+          },
+          "take-it-back": {
+            "headline": "At karamihan dito ay maibabalik",
+            "body": "Para makita ang talaan, buksan ang Settings, pagkatapos ang Mera Protocol, pagkatapos ang Persona change log.",
+            "beforeAfter": {
+              "before": "Ang pagbabago sa timbang, idinagdag na paksa, o tinanggal na filter: may kasamang Ibalik na ibinabalik ang mga bagay eksakto sa dati.",
+              "after": "May ilang hindi na maibabalik at sinasabi ito: ang pagbura ng impormasyon habang naglilinis, o ang pag-alis ng lugar, ay nagtatapon ng kailangan para maibalik ito. Nasa talaan ang mga iyon na walang Ibalik sa tabi."
+            },
+            "ask": "Paano ko babawiin ang isang bagay na binago ni Mera sa aking profile?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Ang screen ng Mera Protocol",
+        "subtitle": "Ilang switch, at kung ano talaga ang ginagawa ng bawat isa.",
+        "slides": {
+          "one-screen": {
+            "headline": "Nasaan ang mga switch",
+            "body": "Ilang tap lang mula sa kahit saang bahagi ng app.",
+            "steps": {
+              "0": "Ang tab na Ikaw, pagkatapos ang Settings.",
+              "1": "Mera Protocol."
+            },
+            "ask": "Nasaan ang screen ng Mera Protocol?"
+          },
+          "processing-mode": {
+            "headline": "Paraan ng pagproseso",
+            "body": "Dito nangyayari ang pag-iisip. I-tap ang dalawa.",
+            "reveal": {
+              "cloud": {
+                "label": "Cloud (ang default)",
+                "text": "Naka-encrypt ang iyong data sa telepono na ito, binubuksan lamang sa loob ng selyadong enclave, at muling ini-encrypt pabalik. Mabilis, at gumagana sa anumang telepono. Hindi chine-check ng app ang enclave sa chip maker bago ang bawat request, at sinasabi ito nang malinaw ng aming FAQ. Maaari mo itong i-check nang mag-isa sa Settings, sa ilalim ng Mera Protocol."
+              },
+              "on-device": {
+                "label": "On-device",
+                "text": "Tumatakbo rito ang AI sa halip na sa cloud. Ang mga paksang parirala mo ay ipinapadala pa rin para kumuha ng balita at iniimbak nang walang pangalang nakakabit. Kailangang mag-download muna ng modelo, nangangailangan ng medyo bagong telepono, at kapansin-pansing mas mabagal."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Noise injection, ginagawa pa lang",
+            "body": "Ang pagpapadala ng mga kathang-isip na paksa kasama ng iyong totoong paksa ay magpapahirap basahin ang mga parirala mula sa iyong telepono bilang larawan ng isang tao. Ito ang bahagi ng Mera Protocol na ginagawa pa namin: hindi pa ito tapos, kaya walang setting para dito at wala pang pumupuno sa ipinapadala ng iyong telepono ngayon. Mas gusto naming sabihin ito sa iyo kaysa hayaan kang isipin na may proteksyong wala ka."
+          },
+          "web-search": {
+            "headline": "Paghahanap sa web sa chat",
+            "body": "Naka-on bilang default. Kapag naka-on, puwedeng maghanap si Mera sa gitna ng usapan. Ano ang lumalabas sa telepono mo kapag ginawa nito iyon?",
+            "choose": {
+              "whole-question": {
+                "label": "Ang buong mensahe mo",
+                "feedback": "Hindi. At kapag naka-off ang switch, hindi man lang ibinibigay sa modelo ang search tool, kaya wala itong gastos."
+              },
+              "search-words-only": {
+                "label": "Ang mga salita lang sa paghahanap",
+                "feedback": "Tama. Ang mga salitang pinili nitong hanapin, at wala nang iba."
+              }
+            },
+            "ask": "Ano ang lumalabas sa telepono ko kapag naka-on ang paghahanap sa web sa chat?"
+          },
+          "the-change-log": {
+            "headline": "Nandito rin ang talaan ng pagbabago",
+            "body": "Persona change log, sa parehong screen. Bawat pagbabago sa iyong profile ayon sa pagkakasunod-sunod, pinakabago muna, may Ibalik sa mga maaaring bawiin. Kung may kakaibang direksyon ang feed mo, dito mo malalaman kung kailan ito nangyari.",
+            "ask": "Paano ko makikita kung ano ang bumabago sa aking profile?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Simulan ito mula sa ••• menu ng artikulo, o hilingin kay Mera na i-check ang isang pahayag. Matagal ito, at ipapakita ng tuldok sa Library kapag tapos na.",
+            "headline": "Matagal ang fact check"
+          },
+          "history": {
+            "body": "Nakalista sa History ang mga publikasyong binuksan mo sa mismong site nila, at kung gaano kadalas kang bumabalik. Nananatili ito sa telepono na ito.",
+            "headline": "Saan ka bumabasa"
+          },
+          "saved": {
+            "body": "I-tap ang bookmark sa anumang artikulo para itago ito. Nananatili sa telepono na ito ang mga naka-save na artikulo hanggang tanggalin mo.",
+            "headline": "Nananatili rito ang na-save"
+          },
+          "stats": {
+            "body": "Ang Stats ay binibilang lamang ang nasa telepono na ito na na-iimbak na ni Mera. Walang sinusubaybayan para lang dito.",
+            "headline": "Ang huling 30 araw mo"
+          }
+        },
+        "subtitle": "Ang iyong itinatago, sinusuri at binubuksan.",
+        "title": "Ang iyong Library"
+      },
+      "welcome": {
+        "title": "Maligayang pagdating sa Mera",
+        "subtitle": "Ano ang app na ito, sa loob ng isang minuto.",
+        "slides": {
+          "what": {
+            "headline": "Isang news app na nagsisimula sa iyo",
+            "body": "Karamihan sa news app ay nagsisimula sa balita at umaasang may kasya roon. Nagsisimula si Mera sa iyo, pagkatapos ay hahanapin ang mga kwentong tumatama sa buhay mo."
+          },
+          "not-a-timeline": {
+            "headline": "Hindi timeline",
+            "body": "Walang ayos dito ayon sa kung ano ang sikat o kung ano ang pinakahuling dumating. Hulaan mo kung ano ang nagpapasya ng ayos.",
+            "choose": {
+              "popular": {
+                "label": "Kung ano ang binabasa ng karamihan",
+                "feedback": "Hindi dito. Ang pagiging sikat ay balita ng iba."
+              },
+              "yours": {
+                "label": "Gaano ito tumatama sa buhay mo",
+                "feedback": "Ayun na. Ang iba pa ay tiebreak lang."
+              },
+              "newest": {
+                "label": "Kung ano ang pinakahuling dumating",
+                "feedback": "Malapit na. Pumapasok nga sa itaas ang mga bagong kwento, pero ang pagiging bago ay hindi ang nagpapaangat sa kanila."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Tatlong hakbang, at buo na ang app",
+            "body": "Ganito talaga kaikli.",
+            "steps": {
+              "0": "Sabihin mo ang ilang totoong bagay tungkol sa buhay mo.",
+              "1": "Ginagawa ito ni Mera na mga bagay na hahanapin.",
+              "2": "Binabasa nito ang balita ng araw at itinatabi ang nakakaapekto sa iyo."
+            }
+          },
+          "matching": {
+            "headline": "Ang buhay mo, hindi ang mga click mo",
+            "body": "Ang isang nars sa maliit na bayan at isang nars sa malaking lungsod ay magkaibang balita ang makukuha rito. Hindi dahil mas marami ang na-tap ng isa, kundi dahil magkaiba talaga ang mga bagay na umaabot sa kanila."
+          },
+          "stays-here": {
+            "headline": "Nananatili ito sa telepono na ito",
+            "body": "I-tap ang bawat isa para makita kung ano ang ibig sabihin nito.",
+            "reveal": {
+              "about-you": {
+                "label": "Ano ang alam nito tungkol sa iyo",
+                "text": "Ang iyong mga impormasyon, mga kwentong sinusundan mo, at mga nabasa mo ay nakasulat sa telepono na ito at doon nananatili. Walang kopya nito ang mga server ni Mera."
+              },
+              "what-leaves": {
+                "label": "Ano talaga ang umaalis",
+                "text": "Maiikling paksang parirala, gaya ng \"hospital staffing\". Iniimbak ito ng mga server ni Mera nang walang pangalan o account, kaya walang nagtatala na galing sa iyo ang parirala."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Handa ka na kapag handa ka na",
+            "body": "Magtatanong si Mera ng ilang bagay. Walang maling sagot, at puwede mong baguhin ang anuman sa ibang pagkakataon."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Binubuksan ang suporta",
+    "supportId": "Support ID: {{id}}",
+    "copySupportId": "Kopyahin ang support ID",
+    "copied": "Nakopya",
+    "saveHint": "I-save ang ID na ito. Sa pamamagitan nito, mahahanap ng suporta ang iyong account.",
+    "mailFailedTitle": "Hindi mabuksan ang iyong mail app",
+    "mailFailedBody": "Kopyahin ang aming support address at magpadala ng email mula sa anumang mail app.",
+    "copyAddress": "Kopyahin ang address"
+  },
+  "videoPlayer": {
+    "closeA11y": "Isara ang video",
+    "openInBrowser": "Buksan sa browser",
+    "playbackError": "Hindi ma-play ang video."
+  },
+  "subscriptions": {
+    "searchTooShort": "Mag-type ng hindi bababa sa 2 character",
+    "searchInFlight": "Naghahanap",
+    "searchNoResults": "Wala pa kaming publisher na ito",
+    "searchError": "Hindi available ang paghahanap ngayon",
+    "confirmTitle": "Nag-subscribe ka ba sa {{publisher}}?",
+    "confirmBody": "Bibigyan namin ng mas malaking puwesto ang {{publisher}} sa feed mo at ipapakita ang coverage nila sa mga balitang sila ang nag-ulat.",
+    "confirmYes": "Oo, nag-subscribe ako",
+    "confirmNo": "Hindi pa",
+    "added": "Dinagdag ang {{publisher}} sa mga subscription mo",
+    "removed": "Tinanggal ang {{publisher}} sa mga subscription mo",
+    "coversThisStory": "Sakop ng subscription mo ang balitang ito.",
+    "subscribeAt": "Mag-subscribe sa {{publisher}}",
+    "opensPublisherSite": "Binubuksan ang sariling site ng {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Ang mga reading stats ko sa Mera",
+    "sharingUnavailable": "Hindi available ang pag-share sa device na ito.",
+    "shareFailed": "Hindi gumana. Subukan ulit.",
+    "card": {
+      "countriesRest": "iba pa",
+      "flagsMore": "+{{n}} pa",
+      "hoursShort": "{{n}}h",
+      "heatLegendLess": "kaunti",
+      "heatLegendMore": "marami",
+      "rhythmWeekdays": "L,M,M,H,B,S,L",
+      "privacyMine": "Binilang sa phone ko. Walang umalis dito.",
+      "windowLine": "{{label}} · nakaraang 30 araw",
+      "daysCount_one": "{{count}} araw",
+      "daysCount_other": "{{count}} na araw"
+    },
+    "preview": {
+      "position": "{{index}} sa {{total}}",
+      "title": "Preview"
+    }
+  },
+  "chatTopics": {
+    "none": "Na-save. Walang paksang idadagdag ngayon.",
+    "removed": "Tinanggal",
+    "accordionTitle": "Mga paksa para sa:",
+    "finding": "Hinahanap ang mga paksa",
+    "findMore": "Maghanap pa ng paksa",
+    "findingMore": "Naghahanap pa",
+    "goneTombstone": "Tinanggal ang fact na ito, kaya nawala na rin ang mga paksa nito.",
+    "expandA11y": "Ipakita ang mga paksa",
+    "collapseA11y": "Itago ang mga paksa",
+    "accordionTitlePending": "Hinahanap ang mga paksa para sa:",
+    "pendingA11y": "Hinahanap ang mga paksa",
+    "readyA11y": "Handa na ang mga paksa",
+    "failedA11y": "Hindi nahanap ang mga paksa",
+    "emptyDeletable": "Wala pang paksa. Susubukan ulit ito ni Mera ngayong araw at tatanggalin ang fact na ito kung wala itong makita.",
+    "failed": "Hindi nahanap ang mga paksa.",
+    "added_one": "Nakadagdag ng 1 paksa",
+    "added_other": "Nakadagdag ng {{count}} na paksa",
+    "nothingNew": "Wala pang bagong idadagdag ngayon",
+    "moreFailed": "Hindi nahanap ang mga paksa. Subukan ulit.",
+    "findTopics": "Maghanap ng paksa",
+    "seeWhatToSave": "Tingnan kung ano ang i-save sa halip",
+    "seeWhatToSaveA11y": "Tingnan kung ano ang i-save sa halip na \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Iniisip ang sinabi mo",
+    "loadSkill": "Tinitingnan kung paano haharapin ang {{topic}}",
+    "loadSkillGeneric": "Tinitingnan kung paano ito haharapin",
+    "findSimilarFacts": "Hinahanap ang mga bagay na nasabi mo na sa akin",
+    "lookupPlace": "Tinitingnan ang lugar: {{query}}",
+    "writeUp": "Isinusulat para ma-check mo",
+    "removing": "Tinatanggal ang hiniling mong tanggalin",
+    "asking": "Nagtatanong sa iyo",
+    "working": "Ginagawa na",
+    "legCapSentence": "Mas maraming hakbang ito kaysa sa kaya ni Mera nang sabay-sabay. Magtanong ulit para magpatuloy.",
+    "interrupted": "Naputol ito. Magtanong ulit para magpatuloy.",
+    "summaryFailed": "May hindi gumana",
+    "statePending": "ginagawa pa",
+    "stateDone": "tapos na",
+    "stateError": "hindi natuloy",
+    "consequence": {
+      "generic": "Hindi natapos ang hakbang na iyon",
+      "interrupted": "Hindi ito natapos",
+      "lookupPlace": "Hindi na-check ang lugar na iyon, kaya ginamit ni Mera ang alam na niya",
+      "findSimilarFacts": "Hindi na-check ang mga nasabi mo na, kaya baka may pag-uulit",
+      "loadSkill": "Hindi nakuha ang gabay nito, kaya ginamit ni Mera ang pangkalahatang paraan niya",
+      "writeUp": "Hindi naisulat iyon, kaya walang idinagdag",
+      "removing": "Hindi natanggal iyon, kaya nandoon pa rin"
+    },
+    "noRouteSentence": "Hindi malaman ni Mera kung tungkol saan iyon. Subukang sabihin ito sa ibang paraan.",
+    "noProposalSentence": "Walang nahanap si Mera na idadagdag mula doon.",
+    "unknownToolSentence": "May nangyaring mali sa panig ni Mera. Magtanong ulit para magpatuloy.",
+    "malformedChoiceSentence": "Hindi maipakita ni Mera ang mga pagpipilian. Magtanong ulit para magpatuloy.",
+    "doneInSteps_one": "Tapos sa {{count}} hakbang",
+    "doneInSteps_other": "Tapos sa {{count}} na hakbang",
+    "doneInStepsShow_one": "Tapos sa {{count}} hakbang, ipakita ang mga hakbang",
+    "doneInStepsShow_other": "Tapos sa {{count}} na hakbang, ipakita ang mga hakbang",
+    "proposeChanges": "Inihahanda ang pagbabago",
+    "applyProposal": "Ginagawa ang pagbabagong napagkasunduan natin",
+    "cancelProposal": "Iiwan itong gaya ng dati",
+    "proposeTrack": "Inihahanda ang balitang susundan",
+    "proposeFactCheck": "Inihahanda ang fact check",
+    "searchNews": "Tinitingnan ang mga balita",
+    "cardRefused": "Hindi iyon nahanap, kaya walang nagbago"
+  },
+  "skillPhrase": {
+    "residence": "kung saan ka nakatira",
+    "work": "ang trabaho mo",
+    "interests": "ang mga gusto mo",
+    "origin": "kung saan ka galing",
+    "family": "ang pamilya mo",
+    "feedTuning": "ang feed mo",
+    "followStory": "ang balitang susundan"
+  },
+  "askChoice": {
+    "answeredA11y": "nasagot na",
+    "saveAll": "I-save lahat",
+    "somethingElse": "Iba pa"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Tinitipon ang alam na ni Mera tungkol sa iyo.",
+      "Binubuo ang tanong mo."
+    ],
+    "queued": [
+      "Susunod na ang hiling mo sa phone mo."
+    ],
+    "securing": [
+      "Ine-encrypt ang mensahe mo para ang modelo lang sa pinagkakatiwalaang kapaligiran nito ang makakabasa nito.",
+      "Naka-encrypt na ang mga salita mo sa telepono mo bago ito umalis."
+    ],
+    "attesting": [
+      "Gumagawa ng ligtas na koneksyon sa pagitan mo at ng modelo sa pinagkakatiwalaang kapaligiran.",
+      "Kinukuha ang susi mula sa pinagkakatiwalaang kapaligiran ng modelo, para ang modelo lang ang makabasa nito."
+    ],
+    "thinking": [
+      "Binabasa ng modelo ang mensahe mo.",
+      "Pinag-iisipan ang pinakamagandang sagot."
+    ],
+    "retrying": [
+      "Mas matagal ito kaysa karaniwan. Sinusubukan ang ibang ligtas na ruta.",
+      "Ginagawa pa rin. Salamat sa paghihintay."
+    ],
+    "deviceLoading": [
+      "Nilo-load ang modelo sa telepono mo.",
+      "Mas matagal nang kaunti ang unang sagot habang nilo-load ito."
+    ],
+    "devicePreparing": [
+      "Inihahanda ang telepono mo para sumagot."
+    ],
+    "deviceThinking": [
+      "Pinag-iisipan ito sa telepono mo."
+    ],
+    "webSearch": [
+      "Naghahanap sa web sa pamamagitan ng server ni Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "I-export ang mga naka-save na artikulo",
+    "title": "I-export ang naka-save",
+    "step1Heading": "Pumili ng mga artikulo",
+    "step2Heading": "Ano ang isasama",
+    "step3Heading": "Pumili ng format",
+    "selectAll": "Piliin lahat",
+    "selectedCount": "{{count}} ang napili",
+    "includeReason": "Isama ang dahilan ni Mera",
+    "includeReasonHint": "Ang isang linyang paliwanag kung bakit lumabas ang bawat artikulo sa feed mo. Ang mga na-save nang hiwalay ay walang ganito.",
+    "formatMarkdown": "Listahan sa Markdown",
+    "formatMarkdownHint": "Madaling basahin na listahan, mainam para sa mga tala at dokumento.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Istrakturadong data, mainam para sa mga script at spreadsheet.",
+    "shareDialogTitle": "I-export ang mga naka-save na artikulo",
+    "failedTitle": "Hindi na-export",
+    "failedMessage": "Walang na-export. Pakisubukan ulit.",
+    "docTitle": "Mga naka-save na artikulo",
+    "docExported": "Na-export noong {{date}}",
+    "docReasonLabel": "Bakit ito pinili ni Mera",
+    "includeImage": "Isama ang link ng larawan",
+    "includeImageHint": "Link sa larawan ng bawat artikulo, kung mayroon."
+  },
+  "tabExplainer": {
+    "close": "Sige",
+    "feed": {
+      "privacy": "Sa telepono mo ginagawa ang pagkakasunod-sunod. Ang talaan ng mga kwentong binubuksan mo ay nananatili sa telepono mo."
+    },
+    "stories": {
+      "privacy": "Ang mga kwentong sinusundan mo ay nakatago sa telepono mo."
+    },
+    "sourcesLink": "Tingnan ang lahat ng pinagmumulan na binabasa ni Mera"
+  },
+  "articleMenu": {
+    "openA11y": "Iba pang aksyon",
+    "following": "Sinusundan ang kwentong ito",
+    "checkFacts": "Pag-fact check",
+    "fewerFrom": "Mas kaunti mula kay {{source}}",
+    "undo": "I-undo",
+    "reportBug": "Mag-ulat ng bug",
+    "actionFailed": "Hindi ito gumana. Subukan ulit.",
+    "aboutSource": "Tungkol sa pinagmulang ito",
+    "liveChat": "Live chat",
+    "liveChatSub": "Isang tao mula sa team ng Mera",
+    "sourceSub": "Tungkol kay {{source}}, o itago ito sa feed mo",
+    "support": "Suporta",
+    "supportSub": "Mag-ulat ng bug, live chat, FAQ, tutorial",
+    "tutorial": "Tutorial",
+    "notPreferred": "Hindi gusto",
+    "notPreferredDone": "Nakatago na sa feed mo ang {{publisher}}"
+  },
+  "storyExport": {
+    "shareA11y": "I-export ang kwentong ito",
+    "shareDialogTitle": "I-export ang kwento",
+    "includeReasonHint": "Ang isang linyang paliwanag kung bakit lumabas ang bawat artikulo sa feed mo. Maaaring walang ganito ang ilang artikulo."
+  },
+  "systemCheck": {
+    "title": "Chinicheck ang telepono mo",
+    "subtitle": "Ilang segundo lang, para gumana nang maayos dito ang Mera.",
+    "aiTitle": "AI sa device",
+    "settingsTitle": "Pagsusuri ng system",
+    "settingsDescription": "Tingnan kung paano tumatakbo ang Mera sa telepono na ito at suriin ang language pack mo.",
+    "aiCloud": "Wala pa sa telepono na ito. Gumagamit ang Mera ng pribadong cloud.",
+    "liteOff": "Naka-off ang Lite mode",
+    "liteOn": "Naka-on ang Lite mode",
+    "phoneSupportedLine": "Suportado ang telepono na ito",
+    "translationFor": "Available ang pagsasalin para sa {{language}}",
+    "aiSupported": "Suportado sa telepono na ito"
+  },
+  "feedbackRequest": {
+    "title": "Isang tanong mula sa Mera",
+    "placeholder": "I-type ang sagot mo",
+    "answerLabel": "Ang sagot mo",
+    "submit": "Sang-ayon at ipadala",
+    "disclaimer": "Ipapadala ang sagot mo kay Mera kasama ang user ID at detalye ng subscription mo.",
+    "counter": "{{current}} sa {{max}} na character",
+    "thanks": "Salamat sa sagot mo",
+    "alreadyAnswered": "Nasagot mo na ang tanong na ito",
+    "closed": "Sarado na ang tanong na ito",
+    "error": "Hindi naipadala ang sagot mo. Subukan ulit.",
+    "offline": "Offline ka. Kumonekta sa internet at subukan ulit.",
+    "loadError": "Hindi na-load ang tanong na ito. Subukan ulit.",
+    "retry": "Subukan ulit",
+    "close": "Isara",
+    "drawerAnswered": "Nasagot",
+    "drawerClosed": "Sarado"
+  },
+  "publicationPage": {
+    "latest": "Pinakabago",
+    "noLatest": "Walang kamakailang artikulo mula sa pinagmulang ito.",
+    "noTopHeadlines": "Walang pangunahing balita mula sa pinagmulang ito ngayon. Subukan ang Pinakabago.",
+    "notFound": "Wala pa kaming mas detalyadong impormasyon tungkol sa pinagmulang ito.",
+    "offlineHint": "Kumonekta para makita ang buong detalye",
+    "loadError": "Hindi na-load ang mga detalye",
+    "newsLoadError": "Hindi na-load ang mga artikulo",
+    "websiteA11y": "Buksan ang {{host}}",
+    "aboutSourceA11y": "Tungkol kay {{source}}",
+    "history": "Kasaysayan",
+    "historyEmpty": "Walang bisita dito sa nakalipas na 30 araw.",
+    "openedCount_one": "Binuksan mo ang {{publisher}} minsan sa nakalipas na 30 araw.",
+    "openedCount_other": "Binuksan mo ang {{publisher}} nang {{count}} beses sa nakalipas na 30 araw.",
+    "openedOn": "Binuksan noong {{date}}",
+    "openedToday": "Binuksan ngayon",
+    "openedYesterday": "Binuksan kahapon",
+    "supportLine": "Tumatagal ang magandang pamamahayag kapag sinusuportahan ito ng mga mambabasa.",
+    "visitsLabel": "Mga bisita mo sa nakalipas na 30 araw",
+    "subscribed": "Naka-subscribe",
+    "preferred": "Gusto",
+    "notPreferred": "Hindi gusto",
+    "preferA11y": "Gawing paborito ang {{publisher}}",
+    "notPreferA11y": "Markahan ang {{publisher}} bilang hindi paborito",
+    "notPreferHint": "Itinatago ang mga artikulo nito sa iyong feed",
+    "includedWith": "Kasama sa {{country}}",
+    "includedWithA11y": "Paborito, kasama sa {{country}}",
+    "includedWithHelp": "Kasama sa {{country}}. Para baguhin ito, alisin ang {{country}} sa Sources.",
+    "readingScore": "Iskor sa pagbasa sa telepono {{score}}/100",
+    "readingScoreA11y": "Iskor sa pagbasa sa telepono na {{score}} sa 100",
+    "readingScoreHint": "Binubuksan ang ulat sa mera.news, sa Ingles."
+  },
+  "nav": {
+    "page": {
+      "stories": "Mga Kuwento",
+      "saved": "Naka-save",
+      "stats": "Aktibidad"
+    },
+    "rearrangeA11y": "Ayusin muli ang mga pahina ng {{tab}}",
+    "pillA11y": "{{label}}, {{index}} sa {{count}}",
+    "pillNewA11y": "{{label}}, may bagong update, {{index}} sa {{count}}",
+    "arrange": {
+      "hint": "I-drag para ayusin ang pagkakasunod. Doon nagbubukas ang {{tab}} sa unang pahina.",
+      "moveEarlier": "Ilipat pauna",
+      "moveLater": "Ilipat pahuli",
+      "saved": "Na-save ang pagkakasunod",
+      "removeA11y": "Alisin ang {{name}}",
+      "addPlaceholder": "Magdagdag ng bansa",
+      "add": "Idagdag",
+      "addA11y": "Idagdag ang {{name}}",
+      "noMatch": "Walang bansang nahanap para sa {{query}}"
+    },
+    "explainerA11y": "Tungkol sa {{page}}",
+    "learnMore": "Alamin pa",
+    "tabNewA11y": "{{label}}, may bagong update"
+  },
+  "feedShortcuts": {
+    "header": "Habang binabasa ni Mera",
+    "world1": "Tingnan ang nangyayari sa mundo ngayon",
+    "world2": "Ang pinakamalalaking kuwento ngayon, pareho para sa lahat",
+    "country1": "Mga pangunahing balita sa {{country}} ngayong araw",
+    "country2": "Ang pinakamalalaking kuwento sa {{country}} ngayon",
+    "saved1": "Balikan ang artikulong na-save mo para mamaya",
+    "saved2": "Basahin ang mga itinabi mo para mamaya",
+    "stories1": "Tingnan kung ano ang bago sa mga kuwentong sinusundan mo",
+    "stories2": "Habulin ang mga kuwentong sinusundan mo",
+    "storiesInvite": "Sundan ang isang kuwento para manatiling updated",
+    "tutorials": "Mga tutorial",
+    "tutorials1": "Tingnan kung paano gumagana ang Mera sa ilang maiikling slide"
+  },
+  "interests": {
+    "emptyTitle": "Hindi pa kilala ni Mera ang tungkol sa iyo",
+    "learnAbout": "Alamin kung ano ang nasa iyong profile",
+    "backToInterests": "Bumalik sa iyong Feed",
+    "findingStories": "Hinahanap ni Mera ang mga kuwento para sa paksang ito. Lalabas ang unang mga kuwento dito sa loob ng ilang segundo."
+  },
+  "world": {
+    "gathering": "Kinakalap ang balita ngayong araw mula sa {{country}}. Lalabas ang unang mga kuwento sa loob ng ilang segundo.",
+    "emptyWindow": "Walang pangunahing kuwento mula sa {{country}} sa nakalipas na {{hours}} oras.",
+    "emptyWindowWorld": "Walang pangunahing kuwento sa nakalipas na {{hours}} oras.",
+    "showWider": "Ipakita ang 48 oras",
+    "offline": "Offline ka. Kailangan ng koneksyon ang mga pahina ng mundo at paghahanap.",
+    "arrange": {
+      "placesNote": "Galing sa iyong mga lugar ang {{country}}. Ang pag-alis nito ay nagtatago ng pahina nito. Mananatili ang iyong mga lugar. Hanapin ito dito para maibalik."
+    },
+    "search": {
+      "placeholder": "Maghanap ng lahat ng balita",
+      "empty": "Maghanap ng balitang nahanap ng Mera sa nakalipas na 48 oras.",
+      "count_one": "{{count}} kuwento",
+      "count_other": "{{count}} na kuwento",
+      "errorRetry": "Hindi makapaghanap ngayon.",
+      "noMatch": "Walang balitang tumutugma dito sa nakalipas na 48 oras.",
+      "noMatchTry": "Suriin ang spelling, o subukan ang mas kaunting salita.",
+      "privacy": "Hindi iniuugnay ng Mera ang iyong mga paghahanap sa iyong account."
+    },
+    "explainer": {
+      "window": "Itinatakda ng time switch kung gaano kalayo ang nakikita ng pahina: 6, 12, 24 o 48 oras. Binibilang lang ng bawat listahan ang mga artikulong nailathala sa loob ng saklaw na iyon.",
+      "justMath": "Matematika lang. Walang AI na nagra-rank sa pahinang ito. Pareho ang nakikita ng lahat na kuwento. Ang publikasyong ipinapakita para sa bawat isa, at ang pagkakasunod, ay nakadepende sa iyong wika at sa iskor sa pagbasa. Ang iba pang ulat ay nasa ilalim ng Related coverage."
+    },
+    "homeRow": "Gusto mo ba ng balita mula sa lugar mo?"
+  },
+  "library": {
+    "saved": {
+      "export": "I-export",
+      "emptyBody": "I-tap ang bookmark sa anumang artikulo para itago ito dito. Mananatili sa telepono ang mga naka-save na artikulo hanggang alisin mo ang mga ito.",
+      "learn": "Alamin ang tungkol sa Naka-save",
+      "readLater": "Basahin mamaya",
+      "archive": "I-archive",
+      "groupTitle": "Pagpangkatin ayon sa",
+      "groupA11y": "Pagpangkatin ayon sa {{group}}",
+      "groupNewest": "Petsa ng pag-save",
+      "groupPriority": "Prayoridad",
+      "groupNoPriority": "Walang prayoridad",
+      "groupOther": "Iba pa",
+      "emptyArchiveTitle": "Wala pang naka-archive",
+      "emptyArchiveBody": "I-tap ang bookmark sa naka-save na artikulo at piliin ang Archive, o gamitin ang menu na •••. Mananatili sa telepono ang mga naka-archive hanggang alisin mo ang mga ito.",
+      "openArchive": "Buksan ang Archive"
+    },
+    "checks": {
+      "emptyTitle": "Wala pang fact check",
+      "checking": "Sinusuri ito ng mga fact checker",
+      "count_one": "{{count}} fact check",
+      "count_other": "{{count}} na fact check",
+      "emptyBodyMenu": "Sa anumang artikulo, buksan ang menu na ••• at i-tap ang Fact check. O hilingin kay Mera na suriin ang isang claim. Dito lalabas ang mga resulta.",
+      "learn": "Alamin ang tungkol sa Fact checks",
+      "new": "Bago",
+      "checkedAge": "Sinuri {{age}} ang nakalipas",
+      "askedAge": "Tinanong {{age}} ang nakalipas",
+      "moreOrganisations": "+{{count}} pa"
+    },
+    "visited": {
+      "emptyTitle": "Wala pang publikasyon"
+    },
+    "stats": {
+      "share": "Ibahagi",
+      "counted": "Binilang sa telepono na ito. Walang lumabas dito.",
+      "days": "Mga araw na binasa mo",
+      "daysLine": "sa nakalipas na {{days}} araw",
+      "followedLine_one": "kuwentong sinundan",
+      "followedLine_other": "kuwentong sinundan",
+      "fresh": "Gaano kabago",
+      "freshLine_one": "kalahati ng binuksan mo ay wala pang {{count}} oras ang tanda",
+      "freshLine_other": "kalahati ng binuksan mo ay wala pang {{count}} na oras ang tanda",
+      "languages": "Mga wika",
+      "now": "Ngayon",
+      "opened": "Binuksan sa pinagmulan",
+      "publications": "Mga publikasyon",
+      "pubsInCountries_one": "publikasyon sa {{count}} bansa",
+      "pubsInCountries_other": "publikasyon sa {{count}} na bansa",
+      "savedLine_one": "artikulo ang na-save",
+      "savedLine_other": "mga artikulo ang na-save",
+      "title": "Ang huling 30 araw mo",
+      "top": "Pinakabinuksan",
+      "topLine": "tapos {{second}} at {{third}}",
+      "topLineOne": "tapos {{second}}",
+      "emptyTitle": "Wala pang mabibilang",
+      "emptyBody": "Buksan ang mga artikulo sa mismong pinagmulan nila, i-save ang mga ito o sundan ang mga kuwento, at lalabas dito ang huling 30 araw mo.",
+      "learn": "Alamin ang tungkol sa Stats",
+      "freshLineDays_one": "mas bago sa {{count}} araw ang kalahati ng binuksan mo",
+      "freshLineDays_other": "mas bago sa {{count}} na araw ang kalahati ng binuksan mo",
+      "languagesLine_one": "wikang binasa mo",
+      "languagesLine_other": "mga wikang binasa mo",
+      "openedLine_one": "artikulong binuksan sa sarili nitong site",
+      "openedLine_other": "mga artikulong binuksan sa sarili nilang site",
+      "pubInCountries_one": "publikasyon sa {{count}} bansa",
+      "pubInCountries_other": "mga publikasyon sa {{count}} na bansa"
+    },
+    "history": {
+      "colLastRead": "Huling nabasa",
+      "colPublication": "Publikasyon",
+      "colVisits": "Mga pagbisita",
+      "emptyBody": "Kapag nagbukas ka ng artikulo sa site nito, lalabas dito ang publikasyon, kasama kung gaano kadalas mo itong binabalikan.",
+      "footnote": "I-tap ang isa para makita kung ano ang binasa mo roon, at para mag-subscribe o suportahan ito.",
+      "intro": "Sa pinagmulan, sa huling 30 araw, ang pinakabinisita muna. Nakatago ito sa telepono mo.",
+      "learn": "Alamin ang tungkol sa History",
+      "title": "Mga publikasyong binuksan mo"
+    },
+    "activity": {
+      "supportTitle": "Ang pag-uulat na mahalaga sa iyo",
+      "supportBody": "Ito ang mga publisher na lubos mong inaasahan. Libre basahin ang balita, pero hindi libre ang paggawa nito. Kung gusto mong magpatuloy sila sa pag-uulat para sa iyo, isaalang-alang mong mag-subscribe sa mga nag-aalok nito. Salamat.",
+      "countriesTitle": "Saan ka bumabasa",
+      "countriesHint": "I-tap ang isang bansa para makita ang mga publikasyon nito.",
+      "colCountry": "Bansa",
+      "colArticles": "Mga artikulo",
+      "logTitle": "Ang mga binuksan mo",
+      "showAllDays": "Ipakita ang lahat ng araw",
+      "freshIntro": "Gaano katanda ang bawat artikulo noong binuksan mo ito.",
+      "freshNoteAll": "Ito ay kung gaano kabago ang kuwento, hindi kung gaano katagal mo itong binasa.",
+      "band": {
+        "hour": "Wala pang isang oras ang tanda",
+        "sixHours": "1 hanggang 6 na oras",
+        "day": "6 hanggang 24 na oras",
+        "threeDays": "1 hanggang 3 araw",
+        "older": "Mas matanda"
+      },
+      "allPublications_one": "Ang {{count}} publikasyong binuksan mo",
+      "allPublications_other": "Lahat ng {{count}} publikasyong binuksan mo",
+      "visits_one": "{{count}} pagbisita",
+      "visits_other": "{{count}} na pagbisita",
+      "articles_one": "{{count}} artikulo",
+      "articles_other": "{{count}} na artikulo",
+      "languagesIntro_one": "Ang {{count}} wika ng binuksan mo sa huling 30 araw. I-tap ito para makita ang mga artikulong iyon.",
+      "languagesIntro_other": "Ang {{count}} na wika ng binuksan mo sa huling 30 araw. I-tap ang isa para makita ang mga artikulong iyon.",
+      "logIntro_one": "{{count}} artikulo sa pinagmulan sa huling 30 araw. I-tap ang isang araw para makita lang ang araw na iyon.",
+      "logIntro_other": "{{count}} na artikulo sa pinagmulan sa huling 30 araw. I-tap ang isang araw para makita lang ang araw na iyon.",
+      "freshNote_one": "Binibilang ang {{sampled}} sa {{count}} mong artikulo: ang {{missing}} pang iba ay walang petsa ng paglathala. Ito ay kung gaano kabago ang kuwento, hindi kung gaano katagal mo itong binasa.",
+      "freshNote_other": "Binibilang ang {{sampled}} sa {{count}} na artikulo mo: ang {{missing}} pang iba ay walang petsa ng paglathala. Ito ay kung gaano kabago ang kuwento, hindi kung gaano katagal mo itong binasa."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Mga katotohanan",
+      "places": "Mga lugar",
+      "sources": "Mga pinagmulan",
+      "viewAll": "Tingnan ang lahat ng {{count}}",
+      "factsEmpty": "Wala pa. Sabihin mo kay Mera ang tungkol sa buhay mo at lalabas ito rito.",
+      "placesEmpty": "Wala pang lugar",
+      "addCity": "Magdagdag ng lungsod",
+      "sourcesEmpty": "Walang inayos. Pareho ang trato ni Mera sa bawat pinagmulan.",
+      "adjusted_one": "{{count}} ang naayos",
+      "adjusted_other": "{{count}} ang naayos",
+      "changes": "Mga pagbabago sa profile mo",
+      "subtitle": "Ang alam ni Mera tungkol sa iyo. Nananatili ito sa telepono mo.",
+      "topicCount_one": "{{count}} paksa",
+      "topicCount_other": "{{count}} na paksa"
+    },
+    "sources": {
+      "title": "Mga pinagmulan",
+      "find": "Maghanap ng publikasyon o bansa",
+      "footnote": "I-tap ang isa para baguhin ito. Lalabas din dito ang \"Hindi gusto\" mula sa ••• menu ng artikulo.",
+      "empty": "Wala ka pang napiling pinagmulan. Maghanap ng publikasyon para piliin ito o itago sa feed mo. Lalabas din dito ang \"Hindi gusto\" mula sa ••• menu ng artikulo.",
+      "countryCleared": "Hindi na gusto ang {{country}}",
+      "saveError": "Hindi na-save iyon. Subukan ulit.",
+      "addedFromLink": "Idinagdag sa mga gusto mong pinagmulan",
+      "addFromLinkFailed": "Hindi maidagdag ang publikasyong iyon. Hanapin mo na lang sa Mga pinagmulan."
+    },
+    "settings": {
+      "yourPlan": "Ang plano mo",
+      "usageOffline": "Lalabas ang paggamit kapag online ka",
+      "appLock": "Lock ng app",
+      "backupOff": "Naka-off ang backup",
+      "backupOn": "Naka-on ang backup",
+      "developer": "Developer",
+      "developerHint": "Ipinapakita ang Observability at ang build sa linya ng bersyon.",
+      "developerMode": "Developer mode",
+      "developerOn": "Naka-on ang developer mode",
+      "groupGeneral": "Pangkalahatan",
+      "groupPrivacy": "Privacy at seguridad",
+      "observabilityHint": "Ano ang laman ng database sa telepono, para sa debugging",
+      "off": "Off",
+      "on": "On",
+      "onThisPhone": "Sa telepono na ito",
+      "privateCloud": "Pribadong cloud",
+      "signedInPhone": "Naka-sign in gamit ang telepono na ito",
+      "version": "Bersyon {{version}} · Mera Labs B.V.",
+      "yourData": "Ang data mo",
+      "readingToday": "Pagbasa ng Mera ngayong araw",
+      "readingUsed": "{{percent}} na ang nagamit",
+      "readingDone": "Tapos na para sa araw na ito",
+      "resetsTodayAt": "Magre-reset ngayong araw sa {{time}}",
+      "resetsTomorrowAt": "Magre-reset bukas sa {{time}}",
+      "lastUpdated": "Huling na-update {{time}}",
+      "newPlanApplies": "Ilalapat na ang bago mong plano.",
+      "restorePurchases": "Ibalik ang mga binili",
+      "processingMode": "Mode ng pagproseso",
+      "unlimited": "Walang limitasyon",
+      "onThisPhoneCloudChat": "Sa telepono na ito + cloud chat"
+    },
+    "notifications": {
+      "push": "Mga push notification",
+      "when": "Kailan puwedeng magpadala ng notification si Mera",
+      "offLine": "Hindi magpapadala sa iyo ng kahit ano si Mera. I-on ito para mapili kung kailan puwede.",
+      "zeroTimes": "Pumili ng oras, o hindi magpapadala si Mera ng anumang abiso."
+    },
+    "fact": {
+      "places": {
+        "about": "Mga lugar",
+        "notSet": "Hindi pa naitatakda",
+        "addCountry": "Magdagdag ng bansa",
+        "anywhere": "Kahit saan",
+        "remove": "Alisin ang {{place}}",
+        "search": "Maghanap ng mga bansa",
+        "noCountry": "Walang nahanap na bansa",
+        "blocs": {
+          "EU": "Unyong Europeo",
+          "EEA": "Europeong Ekonomikong Lugar",
+          "EFTA": "Europeong Asosasyon ng Malayang Kalakalan",
+          "UK": "United Kingdom",
+          "Europe": "Europa",
+          "Asia": "Asya",
+          "Africa": "Aprika",
+          "North America": "Hilagang Amerika",
+          "South America": "Timog Amerika",
+          "Oceania": "Oceania",
+          "Antarctica": "Antarktika"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Gusto ko pa ng balita tungkol sa",
+      "addHome": "Idagdag kung saan ako nakatira"
+    },
+    "askNews": "May tanong ako tungkol sa balita",
+    "interest": {
+      "change": "Baguhin ang impormasyong ito",
+      "remove": "Alisin ang impormasyong ito"
+    },
+    "stories": {
+      "follow": "Sundan ang isang kuwento",
+      "name": "Gusto kong subaybayan ang isang kuwento"
+    },
+    "world": {
+      "family": "Isang lugar na mahalaga sa akin ay",
+      "behind": "Ano ang nasa likod ng isang headline na nakita ko?"
+    },
+    "checks": {
+      "claim": "Suriin ang isang pahayag",
+      "quote": "Totoo ba ang sipi na ito?"
+    },
+    "library": {
+      "likeToRead": "Gusto kong magbasa tungkol sa"
+    },
+    "facts": {
+      "change": "Baguhin ang mga impormasyon ko",
+      "remove": "Alisin ang isang impormasyon"
+    },
+    "sources": {
+      "whoBehind": "Sino ang nasa likod ng isang publikasyon?",
+      "whatFollow": "Gusto kong magbasa tungkol sa"
+    },
+    "settings": {
+      "whatCanYouDo": "Ano ang kaya mong gawin?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Ilipat sa kaliwang itaas",
+    "moveTopRight": "Ilipat sa kanang itaas",
+    "moveBottomLeft": "Ilipat sa kaliwang ibaba",
+    "moveBottomRight": "Ilipat sa kanang ibaba",
+    "answerReady": "Mera, handa na ang sagot",
+    "tooltipNew": "Sabihin kay Mera ang tungkol sa iyo",
+    "working": "Ginagawa ni Mera ang hiling mo",
+    "tooltipStories": "Pindutin ako para sundan ang isang kuwento"
+  },
+  "meraIntro": {
+    "feed": "Nasa Feed ka. Sabihin mo sa akin kung ano ang nakakaapekto sa iyo, magbanggit ng bagay na susundan, o magtanong ng kahit ano tungkol sa balita.",
+    "interest": "Ipinapakita ng pahinang ito ang isa sa mga impormasyon mo. Puwede mo itong baguhin o alisin dito.",
+    "world": "Magtanong tungkol sa isang headline, o sabihin ang bansang gusto mong makita ang balita.",
+    "checks": "Sabihin mo sa akin ang isang pahayag na nakita mo at hahanapin ko ito sa web.",
+    "checksNoWeb": "Naka-off ang paghahanap sa web sa chat, kaya hindi ko muna mahanap ang mga pahayag. Puwede mo itong i-on sa Settings.",
+    "library": "Magtanong ng kahit ano tungkol sa balita, o sabihin kung ano ang gusto mong sundan.",
+    "facts": "Tinitingnan mo ang mga impormasyon mo. Ano ang gusto mong baguhin?",
+    "sources": "Magtanong tungkol sa isang publikasyon, o sabihin kung ano ang gusto mong sundan.",
+    "settings": "Itanong mo sa akin kung ano ang kaya kong gawin, o kung paano hinahawakan ni Mera ang data mo.",
+    "onDevice": {
+      "feed": "Nasa Feed ka. Sabihin mo kung ano ang gusto mong sundan at iaayon ko ang lalabas dito.",
+      "library": "Sabihin mo kung ano ang gusto mong basahin at tatandaan ko ito para sa Feed mo.",
+      "world": "Sabihin mo kung aling mga lugar ang mahalaga sa iyo at tatandaan ko ang mga ito para sa Feed mo.",
+      "sources": "Sabihin mo kung ano ang sinusundan mo at tatandaan ko ito para sa Feed mo."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Baguhin ang impormasyon kong \"{{statement}}\" para maging ",
+    "removeInterest": "Alisin ang impormasyon kong \"{{statement}}\"",
+    "followStory": "Panatilihin akong updated sa "
+  },
+  "appLock": {
+    "forgot": "Nakalimutan ang PIN mo? Mag-sign in ulit at magtakda ng bagong PIN.",
+    "intro": "Humingi ng PIN sa bawat pagbukas ni Mera sa telepono na ito."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Balitang pinili para sa iyo mula sa mga impormasyong alam ni Mera tungkol sa iyo. Sinasabi ng bawat card kung aling impormasyon ang nagdala nito at kung bakit ito nandito.",
+      "p2": "Ipinapakita ng tuloy-tuloy na feed ang bawat kuwento sa iisang listahan. Pinagsasama-sama ng sectioned feed ang magkakatulad na kuwento ayon sa impormasyon. Nandito naman sa Stories ang mga sinusundan mo."
+    },
+    "stories": {
+      "p1": "Mga kuwentong pinili mong sundan. Patuloy na nangongolekta ng bagong artikulo ang bawat isa habang umuunlad ito, at ipinapakita kung ano ang bago mula noong huli mong tiningnan.",
+      "p2": "Sundan ang isang kuwento mula sa Mera button o mula sa isang artikulo. Puwede mo itong ihinto ang pagsunod dito anumang oras."
+    }
+  },
+  "gate": {
+    "noEmailBody": "May nangyaring mali habang nagsa-sign in sa telepono na ito. Makipag-ugnayan sa support, o i-reset ang telepono at mag-sign in ulit.",
+    "noEmailTitle": "May problema sa account mo",
+    "contactSupport": "Makipag-ugnayan sa support",
+    "resetPhone": "I-reset ang telepono na ito at mag-sign in ulit",
+    "resetTitle": "I-reset ang telepono na ito?",
+    "resetBody": "Mag-si-sign out ka at buburahin ang data ni Mera sa telepono na ito, kasama ang mga sinabi mo kay Mera. Hindi made-delete ang account mo at mananatili ang mga na-download na AI model. Kung gumagamit ka ng backup, ibabalik ng recovery code mo ang data mo.",
+    "resetConfirm": "I-reset",
+    "signIn": "Mag-sign in gamit ang telepono na ito",
+    "signInBody": "May nangyaring mali habang nagsa-sign in sa telepono na ito. Ligtas ang data mo rito. Mag-sign in ulit, o makipag-ugnayan sa support."
+  },
+  "relatedSort": {
+    "relevance": "Pinakatugma",
+    "oldest": "Pinakalumang una",
+    "newest": "Pinakabago muna"
+  },
+  "kevChat": {
+    "askIntent": "Ano ang gusto mong gawin?",
+    "askFact": "Aling impormasyon ang ibig mong sabihin?",
+    "askTopic": "Aling paksa ang ibig mong sabihin?",
+    "persona": {
+      "share": "Idagdag ito bilang bagong impormasyon",
+      "remove": "Mag-alis ng naka-save na impormasyon",
+      "correct": "I-update ang naka-save na impormasyon",
+      "chat": "Chat lang"
+    },
+    "card": {
+      "agree": "Ilapat ang pagbabago",
+      "decline": "Iwan kung ano na ito"
+    },
+    "article": {
+      "answer": "Sagutin ang tanong",
+      "follow": "Sundan ang kuwentong ito",
+      "less": "Ipakita nang mas kaunti ang ganito",
+      "more": "Ipakita nang mas marami ang ganito",
+      "mute": "Markahan ang publikasyong ito bilang Hindi gusto"
+    },
+    "follow": {
+      "follow": "Sundan ang isang kuwento",
+      "other": "Magtanong ng iba"
+    },
+    "reply": {
+      "pickOnCard": "I-tap ang gusto mo sa card.",
+      "saveFailed": "Hindi ko naintindihan iyon. Puwede mo bang sabihin sa ibang paraan?",
+      "alreadyKnown": "Nasa profile mo na iyan.",
+      "removeCard": "I-tap ang Alisin para kumpirmahin, o ang Panatilihin para iwan ito.",
+      "notFound": "Hindi ko makita iyon sa profile mo.",
+      "applied": "Tapos na.",
+      "cancelled": "Sige, iniwan ko na ito gaya ng dati.",
+      "ack": "Kahit kailan.",
+      "chat": "Pasensya na, hindi ko masagot iyan sa phone na ito. Subukan mong magtanong sa ibang paraan.",
+      "followFailed": "Aling kuwento ang gusto mong sundan?",
+      "changeCard": "I-tap ang card para kumpirmahin ang pagbabago."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "I-export ang mga fact check",
+    "step1Heading": "Pumili ng mga fact check",
+    "includeIntro": "Palaging kasama sa bawat export ang headline, publication, link ng artikulo, at rating ng bawat fact-checker kasama ang link nito.",
+    "includeClaimsHint": "Bawat claim kasama ang assessment nito.",
+    "includeSummary": "AI summary ni Mera",
+    "includeSummaryHint": "Nakalagay sa file na isinulat ng AI.",
+    "includeSourcesHint": "Bawat link na ginamit ng paghahanap.",
+    "stillChecking": "Tinitingnan pa",
+    "shareDialogTitle": "I-export ang mga fact check"
+  },
+  "chatSample": {
+    "profileLabel": "Halimbawang profile",
+    "storiesLabel": "Halimbawang mga kuwento"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algorithm ng feed",
+    "intro": "Piliin kung paano sasama ang mga bagong kuwento sa Feed mo. Pagkatapos ng pagbabago, magsisimulang muli ang Feed mo mula sa itaas.",
+    "autoTitle": "Idagdag ang mga bagong kuwento habang dumarating",
+    "autoHint": "Naka-on: sumasama ang mga bagong kuwento sa Feed mo sa ibaba ng binabasa mo. Naka-off: maghihintay sila hanggang i-tap mo ang button ng bagong kuwento o i-refresh."
+  },
+  "browser": {
+    "close": "Isara",
+    "back": "Bumalik",
+    "more": "Higit pang opsyon",
+    "secure": "Ligtas na koneksyon",
+    "state": {
+      "translating": "Isinasalin sa {{language}}",
+      "cookiesRejected": "Tinanggihan ang cookies sa site na ito",
+      "cookiesAccepted": "Tinanggap ang cookies sa site na ito",
+      "packMissing": "Nasa {{source}} ang pahinang ito. Kumuha ng {{target}} sa phone na ito para maisalin ito.",
+      "get": "Kumuha",
+      "needsIos18": "Kailangan ng iOS 18 para maisalin ang mga pahina.",
+      "cannotTranslate": "Hindi maisasalin ang pahinang ito sa phone na ito.",
+      "popupBlocked": "Na-block ang isang pop-up",
+      "googleHandoff": "Magbubukas ang Google sign-in sa browser mo. Maaaring kailanganin mong mag-sign in ulit dito.",
+      "loadError": "Hindi na-load ang pahinang ito.",
+      "retry": "Subukan ulit"
+    },
+    "resume": {
+      "prompt": "Tapos ka na bang mag-subscribe?",
+      "reload": "I-reload"
+    },
+    "menu": {
+      "reload": "I-reload",
+      "openInBrowser": "Buksan sa browser",
+      "share": "Ibahagi",
+      "cookiesHere": "Mga cookie banner dito",
+      "deleteSiteData": "Burahin ang data ng site na ito",
+      "siteDataDeleted": "Nabura ang data ng site",
+      "keptSubscribed": "Itinago dahil naka-subscribe ka sa {{publication}}",
+      "keptPreferred": "Itinago dahil mas gusto mo ang {{publication}}",
+      "cleared": "Mabubura kapag isinara mo ang pahinang ito",
+      "shared": "Hindi kayang paghiwalayin ng phone na ito ang mga site, kaya shared ang data ng site",
+      "deleteSiteTitle": "Burahin ang data ng site na ito?",
+      "deleteSiteBody": "Mao-sign out ka sa {{site}}."
+    },
+    "cookies": {
+      "title": "Mga cookie banner",
+      "useDefault": "Gamitin ang default ko",
+      "off": "Ako na ang bahala",
+      "reject": "Tanggihan ang opsyonal na cookies",
+      "accept": "Tanggapin lahat ng cookies"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Mga cookie banner at data ng site",
+      "keepNote": "Itinatago lang ng Mera News ang mga sign-in para sa mga site na sini-subscribe mo o gusto mo. Ang iba ay mabubura kapag isinara mo ang pahina.",
+      "deleteAll": "Burahin ang lahat ng data ng site",
+      "deleteAllConfirm": "Burahin ang lahat ng data ng site? Mao-sign out ka sa bawat site.",
+      "deleteAllDone": "Nabura na ang lahat ng data ng site",
+      "delete": "Burahin",
+      "cancel": "Kanselahin",
+      "gpc": "Hilingin sa mga site na huwag ibenta o ibahagi ang data ko",
+      "protectPermissions": "I-block ang lokasyon, camera at mikropono",
+      "protectMotion": "I-block ang motion sensors",
+      "protectAsk": "Magtanong bago magbukas ng ibang app ang isang pahina",
+      "protectDialogs": "Limitahan ang paulit-ulit na mensahe ng pahina",
+      "protectHttps": "Laging gumamit ng secure na koneksyon"
+    },
+    "lang": {
+      "title": "Ipakita ang pahinang ito sa",
+      "original": "Orihinal",
+      "notOnPhone": "Wala pa sa phone na ito",
+      "getting": "Kinukuha ang {{language}} para sa phone na ito",
+      "chipLabel": "Wika ng pahina: {{language}}. Baguhin ang wika",
+      "getFailed": "Hindi na-download ang {{language}}. Subukan ulit."
+    },
+    "languages": {
+      "row": "Mga wika ng pahina",
+      "statement": "Ang mga pahina sa mga wikang ito ay naisasalin sa phone na ito.",
+      "onPhone": "Nasa phone na ito",
+      "getting": "Kinukuha…",
+      "get": "Kumuha",
+      "downloadAll": "I-download lahat ng wika · {{size}}",
+      "delete": "Burahin ang {{language}}",
+      "getA11y": "Kumuha ng {{language}}"
+    },
+    "bar": {
+      "translating": "Isinasalin"
+    },
+    "ask": {
+      "appStore": "Gustong magbukas ng pahinang ito ng App Store.",
+      "googlePlay": "Gustong magbukas ng pahinang ito ng Google Play.",
+      "whatsapp": "Gustong magbukas ng pahinang ito ng WhatsApp.",
+      "phone": "Gustong tumawag ng pahinang ito.",
+      "messages": "Gustong magpadala ng text message ng pahinang ito.",
+      "email": "Gustong buksan ng pahinang ito ang email app mo.",
+      "payment": "Gustong magbukas ng payment app ng pahinang ito.",
+      "app": "Gustong magbukas ng ibang app ng pahinang ito.",
+      "download": "Gustong mag-download ng file ng pahinang ito.",
+      "open": "Buksan",
+      "downloadButton": "I-download",
+      "signIn": "Gusto ng pahinang ito na mag-sign in ka gamit ang Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Kinukuha ang {{language}}",
+    "gettingAll": "Kinukuha ang mga wika · {{done}}/{{total}}",
+    "ready": "Handa na ang {{language}}",
+    "allReady": "Handa na ang lahat ng wika",
+    "failed": "Hindi na-download ang {{language}}"
+  }
+}

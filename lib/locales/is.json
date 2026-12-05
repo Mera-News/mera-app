@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Þú ert án nettengingar. Við sýnum vistaðar fréttir og höldum áfram að reyna.",
+    "offlineBannerInternetDown": "Ekkert netsamband. Við sýnum vistaðar fréttir og höldum áfram að reyna.",
+    "offlineBannerServerDown": "Hægt eða ekkert samband við Mera. Við sýnum vistaðar fréttir og höldum áfram að reyna.",
+    "home": "Heim",
+    "beta": "Beta",
+    "cancel": "Hætta við",
+    "delete": "Eyða",
+    "save": "Vista",
+    "back": "Til baka",
+    "loading": "Hleð...",
+    "tryAgain": "Reyndu aftur",
+    "next": "Næst",
+    "done": "Lokið",
+    "retry": "Reyna aftur",
+    "ok": "OK",
+    "goBack": "Fara til baka",
+    "articles": "Greinar",
+    "saving": "Vista...",
+    "copy": "Afrita",
+    "today": "Í dag",
+    "yesterday": "Í gær",
+    "dontAskAgain": "Ekki spyrja aftur"
+  },
+  "auth": {
+    "faq": "Algengar spurningar",
+    "identitySwitchFailedTitle": "Við náðum ekki að skipta um aðgang",
+    "identitySwitchFailedBody": "Gögn úr öðrum aðgangi eru enn í þessu tæki. Mera þarf að hreinsa þau áður en þú getur haldið áfram, og það tókst ekki í þetta skipti.",
+    "identitySwitchFailedWhy": "Ekkert hefur verið eytt enn. Gögnin tilheyra hinum aðganginum, og hreinsun fjarlægir þau úr þessum síma fyrir fullt og allt nema sá aðgangur hafi tekið afrit. Þinn aðgangur byrjar upp á nýtt þegar tækið er hreint.",
+    "identitySwitchFailedExhausted": "Það virkaði enn ekki. Skráðu þig út og byrjaðu upp á nýtt til að hreinsa tækið.",
+    "identitySwitchRetry": "Reyndu aftur",
+    "identitySwitchSignOut": "Skráðu þig út og byrjaðu upp á nýtt",
+    "deviceSignInWorking": "Við skráum þig inn",
+    "deviceSignInFailed": "Eitthvað fór úrskeiðis. Reyndu aftur.",
+    "deviceSignInDenied": "Við gátum ekki staðfest þetta tæki. Reyndu aftur.",
+    "tryAgain": "Reyndu aftur",
+    "continue": "Halda áfram",
+    "sourceCode": "Frumkóði",
+    "differentAccount": {
+      "title": "Skrá inn með þessum síma?",
+      "continue": "Fjarlægja og halda áfram",
+      "useEmail": "Halda aðganginum mínum",
+      "bodyGeneric": "Við eyðum öllu sem Mera geymir í þessum síma fyrir þennan aðgang. Aðgangurinn sjálfur er ekki eyddur. Ertu viss?"
+    },
+    "track": {
+      "beforeYouStart": "Áður en þú byrjar",
+      "chooseLanguage": "Veldu tungumál",
+      "notHereBody": "Sæktu tungumálapakkann, eða notaðu eitthvert þeirra tungumála sem þegar eru hér.",
+      "notHereTitle": "{{language}} er ekki komið í þennan síma ennþá",
+      "gettingReadyAndroid": "Sæki núna. Haltu Mera opnu, þetta tekur smá stund.",
+      "downloadFailedBody": "Niðurhalinu lauk ekki. Athugaðu tenginguna og reyndu aftur."
+    },
+    "phoneCheckTemporary": "Við gátum ekki athugað þennan síma núna. Reyndu aftur eftir smá stund.",
+    "phoneUnsupportedAndroid": "Mera þarf Google Play í þessum síma til að skrá þig inn. Símar án þess eru ekki studdir.",
+    "phoneUnsupportedIos": "Þessi iPhone getur ekki notað innskráningu með síma.",
+    "supportedPhones": "Studdir símar",
+    "phoneNotSupported": "Þessi sími er ekki studdur",
+    "deviceNotBound": "Þessi sími er ekki tengdur aðganginum þínum. Farðu til baka til að hafa samband við þjónustuver eða endurstilltu þennan síma.",
+    "firstLaunch": {
+      "iosBanner": "Ýttu á Sækja og bíddu þar til því lýkur.",
+      "disclaimerBody": "Hæ, ég er Mera, og ég finn fréttirnar sem skipta þig máli og held einkagögnunum þínum í símanum þínum.",
+      "disclaimerTerms": "Með því að ýta á Ég samþykki samþykkir þú notkunarskilmálana og persónuverndarstefnuna.",
+      "agree": "Ég samþykki",
+      "privacy": "Persónuverndarstefna",
+      "terms": "Notkunarskilmálar",
+      "faq": "Algengar spurningar",
+      "deviceId": "Auðkenni þessa síma er notað til að halda aðganginum þínum öruggum."
+    }
+  },
+  "account": {
+    "contactSupport": "Hafðu samband við þjónustuver"
+  },
+  "subscription": {
+    "viewPlans": "Skoða áskriftir",
+    "managePlan": "Stjórna áskrift",
+    "activatedTitle": "{{plan}} er virk",
+    "activatedBody": "Persónulegi straumurinn þinn, mælaborðið, fylgdar fréttir og spjallið eru tilbúin.",
+    "planPromo": "Kynning",
+    "planStarter": "Byrjendaáskrift",
+    "planIndividual": "Einstaklingsáskrift",
+    "planProfessional": "Fagáskrift",
+    "renewsOn": "Endurnýjast",
+    "expiresOn": "Rennur út",
+    "perMonth": "/mánuði",
+    "lifetime": "Ævilangt",
+    "customerCenter": "Stjórna / hætta við áskrift",
+    "freePlan": "Ókeypis áskrift",
+    "active": "Virk",
+    "planPending": "{{plan}} · er að virkjast",
+    "analysedForYou": "Lesið af Mera",
+    "available24h": "Tiltækt, síðasta sólarhring",
+    "discarded": "Hent",
+    "promoEndsNoRenew": "Kynningaraðgangur · rennur út {{date}}, endurnýjast ekki",
+    "relevantSoFar": "Mikilvægt hingað til",
+    "billedAppStore": "Greitt í gegnum App Store. Þú getur hætt hvenær sem er í Apple-aðganginum þínum.",
+    "billedPlayStore": "Greitt í gegnum Google Play. Þú getur hætt hvenær sem er í Google-aðganginum þínum.",
+    "confirmingTitle": "Staðfestum kaupin þín",
+    "confirmingBody": "Þetta tekur venjulega nokkrar sekúndur. Þú getur beðið hér.",
+    "confirmTimeoutTitle": "Við gátum ekki staðfest kaupin þín ennþá",
+    "confirmTimeoutBody": "Ef þú greiddir, hafðu samband við þjónustuver og við leysum málið.",
+    "checkAgain": "Athuga aftur",
+    "invoicesAppStore": "Mera getur ekki sent þér tölvupóst, svo Apple sendir kvittanir og reikninga á netfangið á Apple-aðgangnum þínum.",
+    "invoicesPlayStore": "Mera getur ekki sent þér tölvupóst, svo Google Play sendir kvittanir á netfangið á Google-aðgangnum þínum.",
+    "planBack": "Áskriftin þín er komin aftur.",
+    "restoreNoneApple": "Engin áskrift fannst á þessum Apple-aðgangi.",
+    "restoreNoneGoogle": "Engin áskrift fannst á þessum Google-aðgangi.",
+    "restoreFailedAppStore": "Náði ekki sambandi við App Store. Reyndu aftur.",
+    "restoreFailedPlayStore": "Náði ekki sambandi við Google Play. Reyndu aftur.",
+    "redeemCode": "Innleystu kóða"
+  },
+  "feed": {
+    "allCaughtUp": "Þú ert búin/n að sjá allt sem hefur áhrif á þig.",
+    "pullDownToRetry": "Dragðu niður til að reyna aftur",
+    "offlineCached": "Án nettengingar: sýni vistað efni.",
+    "newBadge": "NÝTT",
+    "newsCluster": "Fréttahópur",
+    "justNow": "Rétt í þessu",
+    "minutesAgo": "fyrir {{count}} mín.",
+    "hoursAgo": "fyrir {{count}} klst.",
+    "daysAgo": "fyrir {{count}} d.",
+    "mindfulness": [
+      "Kominn tími til að leggja símann frá sér.",
+      "Taktu nokkur djúp andartök.",
+      "Farðu frá skjánum í smá stund.",
+      "Teygðu úr líkamanum og slakaðu á vöðvunum.",
+      "Íhugaðu að loka appinu og fara út.",
+      "Fáðu þér vatn og drekktu nóg.",
+      "Gefðu augunum hvíld frá símanum.",
+      "Hringdu í einhvern sem þér þykir vænt um.",
+      "Legðu tækið frá þér og gerðu eitthvað skapandi.",
+      "Staldraðu við og hugsaðu um eitthvað sem gleður þig í dag.",
+      "Kominn tími á skjáhlé.",
+      "Hlustaðu á uppáhaldstónlistina þína.",
+      "Kannski er kominn tími til að leggja símann til hliðar.",
+      "Hreyfðu líkamann, hvernig sem þér líður best.",
+      "Síminn verður hér seinna. Vertu núna."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Sæki greinar dagsins í símann þinn…",
+            "Undirbý fréttir dagsins fyrir þig…"
+          ],
+          "amberSubline": "Vinsamlegast hafðu þennan skjá opinn."
+        },
+        "downloading": {
+          "headlines": [
+            "Sæki greinar dagsins í símann þinn.",
+            "Greinarnar koma fyrst í símann þinn, áður en nokkuð er valið fyrir þig."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Sama fréttin birtist oft á tugum staða í einu.",
+            "Velur eina útgáfu af hverri frétt svo straumurinn verði ekki endurtekinn."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Raða straumnum þínum.",
+            "Næstum því komið. Fyrstu spjöldin birtast sjálf."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Finn fréttir dagsins",
+        "downloading": "Sæki greinar",
+        "grouping": "Flokka tvíteknar fréttir",
+        "analysing": "Greini mikilvægi",
+        "summarising": "Skrifa skýringar fyrir þig",
+        "preparing": "Undirbý strauminn þinn"
+      },
+      "downloadProgress": "{{done}} af {{total}} greinum sóttar",
+      "chunks": {
+        "ready": "{{ready}} af {{total}} greiningarlotum lokið"
+      },
+      "stageA11y": "Skref {{index}} af {{total}}: {{name}}",
+      "readingProgress": "Mera les {{done}} af {{total}} fyrir þig",
+      "onDeviceReading": "Mera er að lesa fréttirnar í þessum síma.",
+      "writingReasons": "Skrifa stutta skýringu fyrir hverja viðeigandi frétt."
+    },
+    "syncToast": {
+      "relevanceTitle": "Reikna mikilvægi",
+      "reasonsTitle": "Skrifa skýringar fyrir þig",
+      "onDeviceTitle": "Metið í símanum þínum",
+      "completedTitle": "Allt tilbúið",
+      "completedMessage": "Straumurinn þinn er tilbúinn"
+    },
+    "analysingProgress": "Greini {{done}} af {{total}} greinum",
+    "statsPublishedPending_one": "{{formatted}} grein var birt síðasta sólarhringinn.",
+    "statsPublishedPending_other": "{{formatted}} greinar voru birtar síðasta sólarhringinn.",
+    "statsPublished_one": "{{formatted}} grein var birt síðasta sólarhringinn,",
+    "statsPublished_other": "{{formatted}} greinar voru birtar síðasta sólarhringinn,",
+    "statsAnalysed_one": "{{formatted}} var greind fyrir þig,",
+    "statsAnalysed_other": "{{formatted}} voru greindar fyrir þig,",
+    "statsRead_one": "og þú hefur lesið {{formatted}}.",
+    "statsRead_other": "og þú hefur lesið {{formatted}}.",
+    "loadingA11y": "Hleð straumnum þínum",
+    "reasonWritingA11y": "skýring er skrifuð",
+    "findingStories": "Finn fréttirnar þínar",
+    "findingStoriesBody": "Þær birtast hér um leið og þær eru tilbúnar",
+    "processingOffline": "Þú ert án nettengingar. Fréttirnar þínar berast þegar þú tengist aftur.",
+    "forYouTitle": "Fyrir þig",
+    "newStoriesBelowA11y": "Nýjar fréttir fyrir neðan",
+    "noFactsBody": "Ýttu á Mera hnappinn og segðu frá lífi þínu. Mera finnur fréttirnar sem varða þig.",
+    "noteWait": "Vinsamlegast bíddu á meðan Mera skrifar skýringuna.",
+    "opened": "Opnað",
+    "statsSyncAnalysing_one": "{{formatted}} grein er verið að greina fyrir þig,",
+    "statsSyncAnalysing_other": "{{formatted}} greinar eru verið að greina fyrir þig,",
+    "statsSyncFrom_one": "úr {{formatted}} grein sem birt var síðasta sólarhringinn.",
+    "statsSyncFrom_other": "úr {{formatted}} greinum sem birtar voru síðasta sólarhringinn.",
+    "statsZeroFetched": "Mera gat ekki sótt neinar greinar enn. Appið heldur áfram að reyna. Ef þetta heldur áfram, hafðu samband við þjónustuverið.",
+    "statsZeroAnalysedTail": "en Mera gat ekki greint neinar fyrir þig enn. Appið heldur áfram að reyna. Ef þetta heldur áfram, hafðu samband við þjónustuverið.",
+    "statsZeroRelevantTail": "en engin virðist mikilvæg enn. Skoðaðu prófílinn þinn eða hafðu samband við þjónustuverið.",
+    "view": {
+      "a11y": "Sýn: {{view}}. Breyta sýn",
+      "continuous": "Samfelldur straumur",
+      "sectioned": "Straumur í köflum",
+      "title": "Sýn"
+    },
+    "syncFailed": {
+      "start": "Ekki tókst að byrja að endurnýja strauminn þinn. Dragðu niður til að reyna aftur.",
+      "fetch": "Ekki tókst að leita að nýjum greinum. Dragðu niður til að reyna aftur.",
+      "check": "Fann nýjar greinar, en ekki tókst að athuga hverjar eru nýjar. Dragðu niður til að reyna aftur.",
+      "download": "Fann nýjar greinar, en ekki tókst að sækja þær. Dragðu niður til að reyna aftur.",
+      "score": "Sótti nýjar greinar, en ekki tókst að finna út hverjar skipta þig máli. Dragðu niður til að reyna aftur.",
+      "storage": "Sótti nýjar greinar, en ekki tókst að vista þær í símanum þínum. Dragðu niður til að reyna aftur.",
+      "session": "Ekki tókst að endurnýja strauminn þinn því innskráningin rann út. Skráðu þig inn aftur til að halda áfram."
+    },
+    "notRead": {
+      "line": "Mera hefur ekki lesið þetta enn.",
+      "a11y": "Mera hefur ekki lesið þetta enn",
+      "divider": "Þetta er allt sem Mera valdi. Hér fyrir neðan eru greinar sem Mera hefur ekki lesið enn.",
+      "heldToday": "Mera hefur ekki lesið þetta því lestrarkvóti dagsins er uppurinn. Mera les aftur í dag klukkan {{time}}.",
+      "heldTomorrow": "Mera hefur ekki lesið þetta því lestrarkvóti dagsins er uppurinn. Mera les aftur á morgun klukkan {{time}}.",
+      "upgradeTitle_one": "{{formatted}} grein sem Mera hefur ekki lesið",
+      "upgradeTitle_other": "{{formatted}} greinar sem Mera hefur ekki lesið",
+      "upgradeBodyStarter_one": "Starter les {{count}} sinnum minna en Individual á dag.",
+      "upgradeBodyStarter_other": "Starter les {{count}} sinnum minna en Individual á dag.",
+      "upgradeBodyIndividual_one": "Professional les {{count}} sinnum meira á dag.",
+      "upgradeBodyIndividual_other": "Professional les {{count}} sinnum meira á dag."
+    },
+    "show": {
+      "title": "Sýna",
+      "all": "Allt",
+      "picks": "Úrval Mera",
+      "unread": "Ólesið af Mera",
+      "a11y": "Sýni {{show}}",
+      "sectionedNote": "Fáanlegt í samfellda straumnum",
+      "announce_one": "Sýni {{show}}, {{formatted}} grein",
+      "announce_other": "Sýni {{show}}, {{formatted}} greinar",
+      "emptyPicks": "Mera hefur ekki valið neitt fyrir þig enn.",
+      "emptyUnread": "Mera hefur lesið allt hér.",
+      "showAll": "Sýna allar greinar",
+      "discarded": "Hent af Mera",
+      "emptyDiscarded": "Ekkert var fellt út síðustu 48 klukkustundir.",
+      "optionA11y_one": "{{show}}, {{formatted}} frétt",
+      "optionA11y_other": "{{show}}, {{formatted}} fréttir"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera hefur notað lestur dagsins. {{formatted}} grein hér fyrir neðan er enn ólesin. Mera les aftur í dag klukkan {{time}}.",
+      "waitingToday_other": "Mera hefur notað lestur dagsins. {{formatted}} greinar hér fyrir neðan eru enn ólesnar. Mera les aftur í dag klukkan {{time}}.",
+      "waitingTomorrow_one": "Mera hefur notað lestur dagsins. {{formatted}} grein hér fyrir neðan er enn ólesin. Mera les aftur á morgun klukkan {{time}}.",
+      "waitingTomorrow_other": "Mera hefur notað lestur dagsins. {{formatted}} greinar hér fyrir neðan eru enn ólesnar. Mera les aftur á morgun klukkan {{time}}.",
+      "bodyToday": "Mera hefur notað lestur dagsins. Mera les aftur í dag klukkan {{time}}.",
+      "bodyTomorrow": "Mera hefur notað lestur dagsins. Mera les aftur á morgun klukkan {{time}}.",
+      "publishedToday_one": "{{formatted}} grein var birt í dag.",
+      "publishedToday_other": "{{formatted}} greinar voru birtar í dag.",
+      "readKept_one": "Mera las {{read}} og hélt eftir aðeins {{formatted}} sem skiptir þig máli.",
+      "readKept_other": "Mera las {{read}} og hélt eftir aðeins {{formatted}} sem skipta þig máli.",
+      "upsell_one": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} frétt.",
+      "upsell_other": "Uppfærðu til að spara enn meiri tíma með því að láta Mera lesa líka {{formatted}} fréttir.",
+      "tryIndividual_one": "Prófaðu Individual ókeypis í {{count}} dag",
+      "tryIndividual_other": "Prófaðu Individual ókeypis í {{count}} daga"
+    },
+    "noteHeldToday": "Lestrarkvótinn fyrir í dag er búinn, svo Mera skrifar þessa ástæðu eftir {{time}} í dag.",
+    "noteHeldTomorrow": "Lestrarkvótinn fyrir í dag er búinn, svo Mera skrifar þessa ástæðu eftir {{time}} á morgun.",
+    "noteState": {
+      "writing": "Skrifar ástæðuna",
+      "failed": "Tókst ekki að skrifa ástæðuna",
+      "off": "Ástæður slökktar í stillingum",
+      "paused": "Ástæður í bið fyrir í dag",
+      "discarded": "Hent af Mera"
+    },
+    "readyForMore": "Ertu tilbúinn að lesa meira?",
+    "refreshFeedAction": "Endurhlaða straumnum þínum",
+    "translationFailed": "Þýðing mistókst. Endurræstu forritið.",
+    "similarArticles_one": "{{count}} svipuð grein",
+    "similarArticles_other": "{{count}} svipaðar greinar",
+    "outage": {
+      "title": "Einkagervigreind Mera er óvirk í bili.",
+      "pausedLabel": "Í bið",
+      "workingLabel": "Virkt",
+      "laneScoring": "val á nýjum greinum",
+      "laneChat": "spjall",
+      "laneTopics": "ný umfjöllunarefni",
+      "working": "fylgdar sögur, Heimur, Leit, Vistað, straumurinn þinn",
+      "followedStories": "Fylgdar sögur",
+      "world": "Heimur",
+      "helpA11y": "Af hverju er þetta í bið?",
+      "helpTitle": "Af hverju er þetta í bið?",
+      "helpBody": "Mera notar eingöngu dulkóðaða gervigreind og skiptir ekki yfir í gervigreind sem getur ekki haldið gögnunum þínum einkamálum.",
+      "helpWorking": "Virkar enn: fylgdar sögur, Heimur, Leit, Vistað og staðreyndarathuganir.",
+      "helpBack": "Það kemur aftur af sjálfu sér.",
+      "helpStatus": "Staða gervigreindarveitu"
+    },
+    "fold": {
+      "endTitle": "Þetta er allt í bili.",
+      "endBody": "Mera heldur áfram að lesa í bakgrunni. Kíktu aftur síðar."
+    },
+    "moreReports_one": "{{count}} skýrsla í viðbót",
+    "moreReports_other": "{{count}} skýrslur í viðbót",
+    "homeChipHint": "Segðu Mera hvar þú býrð til að hefja strauminn þinn.",
+    "statsStories_one": "{{formatted}} frétt fyrir þig,",
+    "statsStories_other": "{{formatted}} fréttir fyrir þig,",
+    "statsSyncStories_one": "{{formatted}} frétt fyrir þig hingað til.",
+    "statsSyncStories_other": "{{formatted}} fréttir fyrir þig hingað til.",
+    "newStoriesPill_one": "{{count}} ný frétt",
+    "newStoriesPill_other": "{{count}} nýjar fréttir",
+    "newStoriesPillA11y_one": "Sýna {{count}} nýja frétt",
+    "newStoriesPillA11y_other": "Sýna {{count}} nýjar fréttir",
+    "bar": {
+      "stories_one": "{{formatted}} frétt fyrir þig",
+      "stories_other": "{{formatted}} fréttir fyrir þig",
+      "cantReach": "Næ ekki sambandi við fréttirnar"
+    }
+  },
+  "relevance": {
+    "emergency": "Brýnt",
+    "high": "Hátt",
+    "medium": "Miðlungs",
+    "low": "Lágt",
+    "irrelevant": "Ómarktækt",
+    "unprocessed": "Ekki unnið úr",
+    "a11yEmergency": "Brýnt",
+    "a11yHigh": "Há forgangsröðun",
+    "a11yMedium": "Miðlungs forgangsröðun",
+    "a11yLow": "Lág forgangsröðun"
+  },
+  "aiDisclosure": {
+    "caption": "Athugasemd: skrifað af gervigreind",
+    "short": "Skrifað af gervigreind",
+    "listNote": "Sumar fyrirsagnir frétta hér eru skrifaðar af gervigreind",
+    "allStoryTitles": "Allar fyrirsagnir frétta eru skrifaðar af gervigreind"
+  },
+  "articleDetail": {
+    "readArticle": "Lesa greinina",
+    "readOn": "Lesa á {{publication}}",
+    "relatedArticles": "Tengd umfjöllun",
+    "articleUnavailable": "Þessi grein er ekki lengur aðgengileg",
+    "storyUnavailable": "Þessi frétt er ekki lengur aðgengileg",
+    "failedToLoad": "Tókst ekki að hlaða greininni",
+    "articleNotFound": "Greinin fannst ekki",
+    "offlineUnavailable": "Þú ert án nettengingar og þessi grein er ekki vistuð til lestrar án nettengingar",
+    "share": "Deila",
+    "shareVia": "Deilt í gegnum {{downloadUrl}}",
+    "sourceCountryGlobal": "Um allan heim",
+    "sourceCountryA11y": "Land heimildar: {{country}}. Ýttu til að birta landið, ýttu svo á nafn þess til að sjá útgáfurnar þess.",
+    "linkUnavailable": "Ekki er hægt að opna þennan hlekk á öruggan hátt, svo hann er ekki aðgengilegur hér.",
+    "relatedFromSubscriptions": "Úr áskriftunum þínum",
+    "relatedLoadFailed": "Tókst ekki að hlaða tengdum greinum.",
+    "youCameFromHere": "Þú komst héðan",
+    "readOnGoogleTranslate": "Lesa á Google Translate",
+    "readOnGoogleTranslateA11y": "Lesa á Google Translate, opnast utan Mera",
+    "translationWarning": "Hlutar þessarar síðu gætu verið óþýddir."
+  },
+  "factCheck": {
+    "actionA11y": "Leita að birtum staðreyndarathugunum á þessari frétt",
+    "claimProposalTitle": "Staðreyndarathuga þessa fullyrðingu?",
+    "actionCheckClaim": "Athuga þessa fullyrðingu",
+    "actionCheckArticle": "Athuga alla greinina",
+    "optionWholeArticle": "Öll greinin",
+    "chatSeed": "Hvað er hægt að staðreyndarathuga í þessari frétt?",
+    "chipQuickFactCheck": "Snögg staðreyndarathugun",
+    "quickRunning": "Leita á vefnum…",
+    "quickAnswered": "Hér er það sem snögg vefleit fann:",
+    "quickNothingFound": "Leitin skilaði engu um þetta. Það þýðir ekki að það sé rangt. Það gæti bara verið nýtt, sértækt eða lítið fjallað um á netinu.",
+    "quickCouldNotSearch": "Mera gat ekki leitað á vefnum núna, svo þetta er ekki svar. Reyndu aftur eftir smástund.",
+    "quickFailed": "Mera fann einhverjar upplýsingar en gat ekki sett saman svar að þessu sinni. Reyndu aftur eftir smástund.",
+    "quickDisclaimer": "Þetta er snögg vefleit, ekki athugun frá staðreyndarathugunarstofnun, og hún er ekki vistuð. Fyrir ítarlega athugun með nefndum heimildum, veldu \"Öll greinin\".",
+    "quickArticleSending": "Sendi beiðnina…",
+    "quickArticleRequested": "Beiðni send. Mera athugar alla greinina, og niðurstaðan birtist undir Staðreyndaathuganir í Safni.",
+    "quickArticleFailed": "Mera gat ekki staðfest að beiðnin skilaði sér. Reyndu aftur eftir smá stund.",
+    "title": "Staðreyndaathuganir",
+    "explainer": "Mera staðreyndaprófar ekki fréttirnar sjálft. Það leitar að því sem viðurkenndar staðreyndaprófunarstofur hafa þegar birt um þessa frétt.",
+    "checking": "Leita að birtum staðreyndaathugunum…",
+    "queued": "Þessi athugun heldur áfram í bakgrunni. Þú mátt yfirgefa greinina.",
+    "queuedHint": "Þegar hún er tilbúin birtist niðurstaðan hér og undir Staðreyndaathuganir í Safni.",
+    "stillChecking": "Þetta tekur lengri tíma en venjulega. Athugunin heldur áfram í bakgrunni, svo kíktu aftur síðar undir Staðreyndaathuganir í Safni.",
+    "blocked": "Ekki var hægt að leita að þessari frétt.",
+    "checkedByRelatedNote": "Þessar niðurstöður koma úr leit eftir lykilorðum og gætu átt við aðra frétt. Opnaðu eina til að athuga.",
+    "noCheckedBy": "Við fundum enga birta staðreyndaathugun um þessa frétt. Það þýðir ekki að fréttin sé röng. Flestar fréttir eru aldrei staðreyndaprófaðar.",
+    "checkedByUnavailable": "Við gátum ekki athugað hvort staðreyndaprófunarstofa hafi birt um þessa frétt. Það er ekki sama og að enginn hafi birt. Hér fyrir neðan er það sem víðtækari leitin fann.",
+    "searchFoundEmpty": "Leitin skilaði ekki nægu efni til að Mera gæti tekið saman hér.",
+    "organisationA11y": "Opna staðreyndaathugun {{organisation}}, metin {{rating}}, í innbyggða vafranum",
+    "citationA11y": "Opna heimildina {{source}} í innbyggða vafranum",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Staðreyndaathugun var beðið um. Athugaðu hvort niðurstaðan sé komin",
+    "actionA11yDone": "Staðreyndaathugun tilbúin. Niðurstaðan birtist hér fyrir neðan",
+    "claimsHeading": "Staðhæfingar sem voru athugaðar",
+    "citationsHeading": "Heimildir sem var leitað í",
+    "noCitations": "Þessi athugun vitnaði ekki í neinar ákveðnar síður. Það er ekki misheppnuð leit, en taktu samantektinni með meiri varúð.",
+    "disclaimer": "Þetta er túlkun Mera á vefleit, skrifuð af gervigreind. Hún getur verið röng eða ófullkomin, svo lestu heimildirnar áður en þú treystir henni.",
+    "dashboard": {
+      "listTitle": "Staðreyndaathuganir",
+      "untitled": "Frétt án titils",
+      "deleteA11y": "Eyða þessari staðreyndaathugun",
+      "openA11y": "Opna þessa grein",
+      "articleGone": "Greinin er runnin út og því ekki hægt að opna hana. Staðreyndaathugunin sem við fundum er geymd hér.",
+      "couldNotCheck": "Við gátum ekki athugað hver hefur birt um þetta. Ýttu til að sjá hvað leitin fann.",
+      "noneFound": "Engar birtar staðreyndaathuganir fundust"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Í samræmi við heimildir",
+        "detail": "Heimildirnar sem leitin fann segja í grófum dráttum það sama. Það er ekki sönnun um að þetta sé satt, aðeins að ekkert sem stangast á við það fannst."
+      },
+      "disputed": {
+        "label": "Heimildir eru ósammála",
+        "detail": "Leitin fann heimildir sem stangast á við hluta þessarar fréttar. Lestu þær og myndaðu þér sjálfstæða skoðun."
+      },
+      "unsupported": {
+        "label": "Engar stoðir fundust",
+        "detail": "Leitin fann ekkert sem styður þetta. Það getur einfaldlega þýtt að fréttin sé ný eða sértæk, og það gerir hana ekki ranga."
+      },
+      "mixed": {
+        "label": "Að hluta í samræmi",
+        "detail": "Sumir hlutar passa við það sem leitin fann og aðrir ekki. Athugasemdirnar við hverja staðhæfingu segja hvaða hlutar það eru."
+      },
+      "unverifiable": {
+        "label": "Ekki hægt að staðfesta",
+        "detail": "Leitin fann ekki nóg til að staðfesta eða hrekja þessa frétt. Það er ekki niðurstaða um að hún sé röng."
+      },
+      "unknown": {
+        "label": "Ekkert skýrt svar",
+        "detail": "Leitin kláraðist án niðurstöðu sem við getum tekið saman. Heimildirnar hér fyrir neðan eru þær sem hún skoðaði."
+      }
+    },
+    "assessment": {
+      "supported": "Studd af heimildum",
+      "disputed": "Heimildir eru ósammála",
+      "unsupported": "Engar stoðir fundust",
+      "unverifiable": "Ekki hægt að staðfesta",
+      "unknown": "Óljóst"
+    },
+    "collapseA11y": "Fela þessa staðreyndaathugun",
+    "expandA11y": "Sýna þessa staðreyndaathugun",
+    "notify": {
+      "title": "Staðreyndaathugun tilbúin",
+      "bodyFound": "Staðreyndaprófarar hafa birt um \"{{title}}\".",
+      "bodyNone": "Engar birtar staðreyndaathuganir enn fyrir \"{{title}}\".",
+      "bodyUnavailable": "Mera gat ekki lokið við að athuga \"{{title}}\".",
+      "open": "Opna grein",
+      "bodyFoundUntitled": "Staðreyndaprófarar hafa birt um greinina sem þú baðst um.",
+      "bodyNoneUntitled": "Engar birtar staðreyndaathuganir enn fyrir greinina sem þú baðst um.",
+      "bodyUnavailableUntitled": "Mera gat ekki lokið við að athuga greinina sem þú baðst um."
+    },
+    "panelTitle": "Staðreyndaathugun",
+    "publishedHeading": "Birtar staðreyndaathuganir",
+    "meraFoundHeading": "Það sem Mera fann",
+    "sourcesCount_one": "{{count}} heimild",
+    "sourcesCount_other": "{{count}} heimildir",
+    "showMoreSources": "Sýna {{count}} til viðbótar",
+    "again": "Athuga aftur",
+    "checkedRecently": "Athugað nýlega",
+    "againHint": "Staðreyndaprófarar birta oft nokkrum dögum eftir frétt. Ef þú athugar aftur leitarðu að öllu nýju.",
+    "share": {
+      "aiSummary": "Samantekt Mera með gervigreind (skrifuð af gervigreind, getur verið röng)",
+      "sources": "Heimildir",
+      "rated": "{{organisation}} mat hana {{rating}}",
+      "ratedSaid": "{{organisation}} mat hana {{rating}}: “{{summary}}”",
+      "footer": "Athugað {{date}}. Deilt í gegnum {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Útgefendur",
+    "noPublishers": "Engir útgefendur fyrir þetta land",
+    "noArticlesFound": "Engar greinar fundust",
+    "topHeadlines": "Helstu fyrirsagnir",
+    "badgeGovernment": "Opinber heimild",
+    "badgeRegulator": "Opinber stofnun"
+  },
+  "tabs": {
+    "deck": "Straumur",
+    "profile": "Prófíll",
+    "settings": "Stillingar",
+    "world": "Heimurinn",
+    "library": "Safn",
+    "you": "Þú",
+    "exploreTitle": "Skoða"
+  },
+  "swipeFeed": {
+    "askMera": "Spyrja Mera",
+    "chatHandoffDislike": "Mér líkaði ekki þessi frétt: {{path}}.",
+    "chatHandoffDislikeNoPath": "Mér líkaði ekki þessi frétt. Hjálpaðu mér að fá færri svipaðar."
+  },
+  "explore": {
+    "serverUnavailable": "Ekki næst í Mera eins og er: reyndu aftur eftir smá stund.",
+    "searchNotSubscribed": "Leit krefst virkrar áskriftar",
+    "window": {
+      "label24": "24klst",
+      "label48": "48klst",
+      "a11y24": "Fréttir frá síðustu 24 klukkustundum",
+      "a11y48": "Fréttir frá síðustu 48 klukkustundum",
+      "label6": "6klst",
+      "label12": "12klst",
+      "a11y6": "Fréttir frá síðustu 6 klukkustundum",
+      "a11y12": "Fréttir frá síðustu 12 klukkustundum"
+    },
+    "topicFilter": {
+      "pill": "Allt",
+      "pillA11y": "Efnissía, {{topic}}. Tvítaktu til að breyta.",
+      "clearA11y": "Hreinsa efnissíu",
+      "sheetTitle": "Sýna fréttir um",
+      "all": "Öll efni",
+      "fallback": "Engar {{topic}} fréttir eru hér í augnablikinu, svo þetta sýnir öll efni.",
+      "count_one": "{{count}} frétt um {{topic}}",
+      "count_other": "{{count}} fréttir um {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Listir og afþreying",
+      "autos_vehicles": "Bílar og farartæki",
+      "beauty_fitness": "Snyrting og líkamsrækt",
+      "books_literature": "Bækur og bókmenntir",
+      "business_industrial": "Viðskipti",
+      "computers_electronics": "Tölvur og raftæki",
+      "finance": "Fjármál",
+      "food_drink": "Matur og drykkur",
+      "games": "Leikir",
+      "health": "Heilsa",
+      "hobbies_leisure": "Áhugamál og tómstundir",
+      "home_garden": "Heimili og garður",
+      "internet_telecom": "Netið og fjarskipti",
+      "jobs_education": "Störf og menntun",
+      "law_government": "Stjórnmál og stjórnsýsla",
+      "news": "Almennar fréttir",
+      "people_society": "Fólk og samfélag",
+      "pets_animals": "Gæludýr og dýr",
+      "real_estate": "Fasteignir",
+      "science": "Vísindi",
+      "sensitive_subjects": "Átök og hamfarir",
+      "shopping": "Verslun",
+      "sports": "Íþróttir",
+      "travel_transportation": "Ferðalög og samgöngur"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Fréttir úr heiminum",
+    "headlineSectionCountry": "Fréttir frá {{country}}",
+    "nextSection": "Næst: {{title}}",
+    "sectionPrefix": "Fréttir um:",
+    "emptySection": {
+      "awaiting": "Ég leita að fréttum um þetta. Þær birtast eftir næstu uppfærslu.",
+      "none": "Engin frétt hér passar nógu vel til að sýna enn."
+    },
+    "sectionViewAll_one": "Skoða {{count}} frétt",
+    "sectionViewAll_other": "Skoða allar {{count}} fréttir"
+  },
+  "feedStatus": {
+    "idle": "Uppfært",
+    "stage": "Stig",
+    "cloudProgress": "Stigagjöf í skýinu",
+    "expandA11y": "Sýna upplýsingar um stöðu straumsins",
+    "modeProcessing": "Uppfærir strauminn þinn",
+    "modeError": "Vandamál með strauminn",
+    "modeLimited": "Mera hefur notað lestur dagsins",
+    "syncDoneA11y": "Straumurinn þinn er uppfærður.",
+    "collapseA11y": "Fela upplýsingar um stöðu straumsins",
+    "deviceProgress": "Stigagjöf í tækinu",
+    "published": "Birt",
+    "analysed": "Greint",
+    "relevant": "Viðeigandi hingað til",
+    "lastProcessed": "Síðast unnið úr",
+    "funnelPublished": "Birt í dag",
+    "funnelRead": "Lesið af Mera",
+    "funnelKept": "Þess virði að lesa",
+    "funnelWaiting": "Bíður eftir Mera",
+    "readsAgain": "Mera les aftur klukkan {{time}}.",
+    "readsAgainOrIndividual": "Mera les aftur klukkan {{time}}, eða núna með Individual.",
+    "tryNow": "Prófa núna",
+    "seePlans": "Skoða áætlanir",
+    "readOnPhone": "Lesa í þessum síma í staðinn",
+    "readingAgainA11y": "Mera er að lesa aftur."
+  },
+  "trackedStories": {
+    "followChatIntro": "Segðu mér hvað þú vilt fylgjast með, þá set ég það upp.",
+    "emptyTitle": "Engar sögur í eftirliti enn",
+    "title": "Sögur sem þú fylgist með",
+    "trackAction": "Fylgjast með sögu",
+    "untrackAction": "Hætta að fylgjast með",
+    "updatesBadge": "{{count}} nýjar",
+    "updatesBadge_one": "{{count}} ný",
+    "updatesBadge_other": "{{count}} nýjar",
+    "endedLabel": "Lokið",
+    "emptyCta": "Fara í straum",
+    "trackChatSeed": "Mig langar að fylgjast með þessari sögu.",
+    "alreadyTrackingTitle": "Þú fylgist nú þegar með þessu",
+    "alreadyTrackingBody": "Þú getur ekki fylgst með þessari sögu tvisvar. Ef þú hættir að fylgjast með henni er öllu sem var vistað fyrir hana eytt.",
+    "goToStoryAction": "Fara í söguna",
+    "removeMemberAction": "Ekki hluti af þessari sögu",
+    "removeMemberConfirmTitle": "Fjarlægja þessa grein?",
+    "removeMemberConfirmBody": "Þessi grein er fjarlægð af tímalínu sögunnar. Mera heldur áfram að fylgjast með sögunni sjálfri.",
+    "timelineLoadFailed": "Ekki tókst að hlaða þessari sögu. Dragðu niður til að reyna aftur.",
+    "deleteFailed": "Ekki tókst að hætta að fylgjast með þessari sögu. Reyndu aftur.",
+    "removeFailed": "Ekki tókst að fjarlægja þessa grein úr sögunni. Reyndu aftur.",
+    "emptyBodyMera": "Fylgstu með hverju sem er: liði, listamanni, langvarandi sögu. Það er ókeypis og ótakmarkað, og engin gervigreind les sögur sem þú fylgist með. Ýttu á Mera hnappinn til að byrja.",
+    "followedSince": "Fylgist með síðan {{date}}",
+    "learnAbout": "Lærðu um sögur",
+    "nextNote": "Mera bætir nýrri umfjöllun við hér þegar sagan þróast.",
+    "stopFollowing": "Hætta að fylgjast með",
+    "stopFollowingConfirmBody": "Mera hættir að bæta umfjöllun við hér og fjarlægir það sem var vistað fyrir þessa sögu.",
+    "stopFollowingConfirmTitle": "Hætta að fylgjast með þessari sögu?",
+    "updatedAgo": "uppfært {{time}}",
+    "articlesCount_one": "{{count}} grein",
+    "articlesCount_other": "{{count}} greinar",
+    "cardTitle": "Veldu sögur til að fylgjast með",
+    "moreOptions": "Fleiri valkostir",
+    "moreOptionsLoading": "Finn fleiri valkosti",
+    "moreOptionsAdded_one": "Bætti við 1 valkosti",
+    "moreOptionsAdded_other": "Bætti við {{count}} valkostum",
+    "moreOptionsNone": "Engir nýir valkostir fyrir þessa sögu",
+    "moreOptionsFailed": "Ekki tókst að hlaða fleiri valkostum. Reyndu aftur.",
+    "follow": "Fylgjast með",
+    "followTicked_one": "Fylgjast með 1 sögu",
+    "followTicked_other": "Fylgjast með {{count}} sögum",
+    "tryAgain": "Reyna aftur",
+    "rowFollowing": "Fylgist með",
+    "rowAlready": "Fylgist nú þegar með",
+    "rowFailed": "Tókst ekki að fylgjast með",
+    "followingAll_one": "Fylgist með 1 frétt",
+    "followingAll_other": "Fylgist með {{count}} fréttum",
+    "followingSome_one": "Fylgist með {{done}} af {{count}} frétt",
+    "followingSome_other": "Fylgist með {{done}} af {{count}} fréttum",
+    "followFailedAll": "Tókst ekki að fylgjast með þessum fréttum. Athugaðu nettenginguna og reyndu aftur.",
+    "optionsExpired": "Valmöguleikar runnir út",
+    "followingBusy": "Fylgist með…",
+    "seeFollowedStories": "Sjá fréttir sem þú fylgist með",
+    "wideNetLine": "Sumar greinar hér passa kannski ekki.",
+    "wideNetTitle": "Sumar greinar passa kannski ekki",
+    "wideNetBody": "Mera leitar víða, svo sumar greinar hér tengjast kannski aðeins lauslega. Við viljum frekar sýna þér eina aukalega en missa af einni sem skiptir máli.",
+    "wideNetRemove": "Til að fjarlægja eina skaltu opna valmyndina hennar og velja {{action}}.",
+    "wideNetShowLess": "Sýna minna",
+    "composerPlaceholder": "Hverju á ég að fylgjast með?",
+    "followCardLine": "Þetta er gott að fylgjast með. Merktu það sem þú vilt og nýjar greinar lenda í Fréttum sem þú fylgist með.",
+    "addToProfile": "Bæta við prófílinn minn í staðinn",
+    "impactQuestion": "Áður en ég bæti þessu við, hvernig hefur þetta áhrif á þig? Gervigreind Mera notar þetta til að átta sig á hversu mikilvæg grein er fyrir þig. Ef þetta snertir þig ekki persónulega mæli ég með því að fylgjast einfaldlega með þessu sem frétt.",
+    "addAnyway": "Bæta því við samt",
+    "addedToProfile": "Bætt við prófílinn þinn",
+    "optionAsWritten": "{{phrase}}, eins og þú skrifaðir það",
+    "optionSpellingFixed": "{{phrase}}, með leiðréttri stafsetningu",
+    "regenerateWithWeb": "Endurgera með vefleit",
+    "regenerateLoading": "Leita á vefnum að nýjum valmöguleikum",
+    "regenerateDone": "Valmöguleikar uppfærðir af vefnum"
+  },
+  "notificationCenter": {
+    "title": "Tilkynningar",
+    "empty": "Ekkert nýtt í bili",
+    "dailyLimitTitle": "Mera hefur notað lestur dagsins",
+    "dailyLimitBody": "Mera les fyrir þig aftur eftir daglega endurstillingu.",
+    "emptyBody": "Allt sem þarf á þér að halda, eins og hreinsun á prófíl eða spurning frá Mera, birtist hér.",
+    "settingsLink": "Stillingar tilkynninga",
+    "help": {
+      "title": "Um tilkynningar",
+      "body": "Mera skilur eftir minnispunkta hér um straumið þitt: staðreyndaathugun sem þú baðst um er tilbúin, daglega yfirferð straumsins, ráð til að taka til eða stilla prófílinn og spurningar frá teymi Mera. Þeir eru geymdir aðeins í þessum síma í 90 daga, og punktur þýðir að eitthvað er ólesið. Fréttaviðvaranir birtast ekki hér. Þú stillir tímana þeirra í Stillingum, undir Tilkynningar."
+    },
+    "ageNow": "núna",
+    "ageMinutes": "{{n}} mín",
+    "ageHours": "{{n}} klst.",
+    "ageDays": "{{n}} d.",
+    "update": {
+      "availableTitle": "Uppfærsla tilbúin",
+      "availableBody": "Endurræstu núna, eða Mera uppfærist næst þegar þú opnar appið.",
+      "restart": "Endurræsa",
+      "updatedTitle": "Mera uppfært",
+      "updatedBody": "Ýttu til að sjá hvað er nýtt.",
+      "notesTitle": "Hvað er nýtt",
+      "notesEmpty": "Lagfæringar og endurbætur.",
+      "seeWhatsNew": "Sjá hvað er nýtt",
+      "heldDraft": "Sendu eða hreinsaðu það sem þú skrifaðir, og ýttu svo á Endurræsa.",
+      "heldReply": "Mera verður tilbúið til endurræsingar þegar þetta svar klárast.",
+      "heldBusy": "Ljúktu við það sem þú ert að gera, og ýttu svo á Endurræsa.",
+      "storyGone": "Sú frétt er ekki lengur aðgengileg.",
+      "publicationGone": "Sá miðill er ekki lengur aðgengilegur.",
+      "notNow": "Ekki núna"
+    },
+    "rowUnreadA11y": "{{title}}, ólesið, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "annað tungumál",
+    "showOriginal": "Sýna frumtexta",
+    "showTranslation": "Sýna þýðingu"
+  },
+  "onboarding": {
+    "stepOf": "Skref {{current}} af {{total}}",
+    "notificationsOn": "Tilkynningar eru kveiktar",
+    "turnOn": "Kveikja á tilkynningum",
+    "sourcesFind": "Finna miðil",
+    "homeChip": "Ég bý í {{country}}",
+    "homeChipThe": "Ég bý í {{country}}",
+    "v2": {
+      "top": {
+        "back": "Til baka",
+        "step": "Skref {{current}} af {{total}}",
+        "skip": "Sleppa",
+        "hideKeyboard": "Fela lyklaborð",
+        "continue": "Halda áfram"
+      },
+      "country": {
+        "sentence": "Ég bý í {blank}",
+        "field": "Land",
+        "noMatch": "Ekkert land fannst",
+        "saveFailed": "Tókst ekki að vista landið þitt. Reyndu aftur."
+      },
+      "follow": {
+        "sentence": "Ég vil fylgjast með {blank}",
+        "field": "Frétt til að fylgjast með",
+        "pickOne": "Veldu þá sem þú átt við.",
+        "saveFailed": "Tókst ekki að fylgjast með því. Prófaðu annað.",
+        "sentenceMore": "Bætum við einu í viðbót. Ég vil fylgjast með {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Stungið upp á af Mera",
+        "sentence": "Um mig: {blank}",
+        "field": "Staðreynd um þig",
+        "saveFailed": "Tókst ekki að vista þessa staðreynd. Reyndu aftur.",
+        "sentenceMore": "Bætum við einu í viðbót. Um mig: {blank}"
+      },
+      "sources": {
+        "sentence": "Fjölmiðlar sem ég treysti {blank}",
+        "field": "Miðill sem þú lest",
+        "cantFind": "Finnurðu ekki miðil sem þú lest? Nýir bætast við reglulega, og þú getur beðið um einn í appinu.",
+        "pickA11y": "Bæta {{name}} við heimildir þínar",
+        "unpickA11y": "Fjarlægja {{name}} úr heimildum þínum",
+        "placeholder": "miðill"
+      },
+      "notify": {
+        "sentence": "Minntu mig á að fylgjast með fréttum kl.",
+        "add": "Bæta við",
+        "addA11y": "Bæta við tíma",
+        "remove": "Fjarlægja {{time}}",
+        "hour": "Klukkustund",
+        "denied": "Tilkynningar eru slökktar fyrir Mera News í stillingum símans.",
+        "chipA11y": "{{time}}, breyta",
+        "chipEditingA11y": "{{time}}, er í breytingu"
+      },
+      "news": {
+        "world": "Nokkrar fyrirsagnir frá {{place}}",
+        "retry": "Reyna aftur",
+        "reading": "Mera er að lesa",
+        "stillReading": "Mera er enn að lesa. Ástæðurnar birtast í straumnum þínum.",
+        "moreInFeed": "Fleiri fréttir fyrir þig í straumnum þínum.",
+        "readLater": "Þú getur lesið þetta og meira þegar þú hefur klárað uppsetninguna.",
+        "aroundWorld": "um allan heim",
+        "heading": "Nokkrar fyrirsagnir",
+        "fetching": "Sæki fréttir",
+        "scoring": "Gef greinum einkunn",
+        "reasons": "Skrifa ástæður",
+        "worldIntro": "Svona munu fréttirnar þínar líta út.",
+        "watchingStory": "Mera mun fylgjast með þessari frétt fyrir þig.",
+        "watchingNews": "Mera mun fylgjast með fréttunum fyrir þig."
+      },
+      "followIntro": {
+        "line": "Byrjum á að fylgja frétt. Ég finn allar greinar sem passa við hana, hvar sem þær eru birtar.",
+        "continue": "Halda áfram"
+      },
+      "moments": {
+        "firstFollow": "Frábært, þú fylgdist með fyrstu frétt þinni!",
+        "firstFact": "Frábært, þú bættir við fyrstu staðreynd þinni!",
+        "secondFollow": "Frábært, þú fylgdist með annarri frétt þinni!",
+        "secondFact": "Frábært, þú bættir við annarri staðreynd þinni!"
+      },
+      "factsIntro": {
+        "line": "Til að finna mikilvægar fréttir sem þú ert ekki enn að leita að, skulum við bæta við nokkrum staðreyndum um þig.",
+        "continue": "Halda áfram"
+      },
+      "recap": {
+        "line": "Frábært! Þú fylgdist með {{stories}} og bættir við {{facts}}. Til að bæta við fleiri staðreyndum eða fylgjast með fleiri fréttum, ýttu á Mera hnappinn hvar sem er í appinu. Nú gerum við upplifunina enn persónulegri.",
+        "stories_one": "{{count}} frétt",
+        "stories_other": "{{count}} fréttir",
+        "facts_one": "{{count}} staðreynd",
+        "facts_other": "{{count}} staðreyndir",
+        "continue": "Halda áfram"
+      },
+      "topics": {
+        "line": "Mera mun fylgjast með þessu fyrir þig",
+        "thinking": "Mera er að finna efni"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Tilkynningar",
+    "permissionDenied": "Ef þú hafnaðir tilkynningaheimildum áður, þarftu að virkja þær í stillingum tækisins.",
+    "openDeviceSettings": "Opna stillingar tækis",
+    "loadFailedTitle": "Hleðsla mistókst",
+    "loadFailedDescription": "Ekki tókst að hlaða stillingum tilkynninga.",
+    "permissionRequiredTitle": "Heimild krafist",
+    "permissionRequiredDescription": "Vinsamlegast virkjaðu tilkynningar í Stillingar appi tækisins undir Mera.",
+    "setupFailedTitle": "Uppsetning mistókst",
+    "setupFailedDescription": "Ekki tókst að skrá sig fyrir ýtitilkynningar. Reyndu aftur.",
+    "enabledTitle": "Tilkynningar virkar",
+    "enabledDescription": "Þú færð nú persónulegar fréttauppfærslur!",
+    "disabledTitle": "Tilkynningar óvirkar",
+    "disabledDescription": "Þú færð ekki lengur ýtitilkynningar.",
+    "updateFailedTitle": "Uppfærsla mistókst",
+    "updateFailedDescription": "Ekki tókst að slökkva á tilkynningum. Reyndu aftur.",
+    "saveFailedTitle": "Vistun mistókst",
+    "saveFailedDescription": "Ekki tókst að vista stillingarnar þínar. Reyndu aftur.",
+    "savedInline": "Vistað",
+    "selectedLabel": "Valið",
+    "format24h": "24klst",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Fjarlægði staðreynd",
+    "factRemovedBody": "Mera fann engin fréttaefni fyrir \"{{statement}}\", svo staðreyndin var fjarlægð. Hún verður ekki notuð í spjalli eða straumnum framar. Þú getur bætt henni við aftur með öðru orðalagi.",
+    "factRemovedAction": "Bæta henni aftur við",
+    "factRemovedDraft": "Mundu þetta um mig: {{statement}}"
+  },
+  "language": {
+    "title": "Tungumál",
+    "restartRequired": "Endurræsa þarf appið",
+    "restartDescription": "Appið þarf að endurræsa til að breyting á tungumáli taki gildi.",
+    "restart": "Endurræsa núna",
+    "later": "Síðar",
+    "translationUnavailableTitle": "Þýðing ekki tiltæk",
+    "translationUnsupportedOnThisIos": "Útgáfan þín af iOS getur ekki þýtt yfir á {{language}}, svo enska er sýnd í staðinn. Ef þú uppfærir iOS verður það mögulegt.",
+    "switchingCancel": "Hætta við að skipta um tungumál",
+    "switchFailedTitle": "Tókst ekki að skipta yfir í {{language}}",
+    "switchFailedBody": "Ekki tókst að undirbúa þýðingarpakkann fyrir {{language}}, svo þú notar enn {{previous}}. Hann gæti enn verið í niðurhali. Reyndu aftur eftir smá stund.",
+    "switchTimedOutBody": "Undirbúningur á {{language}} tekur of langan tíma, svo þú notar enn {{previous}}. Niðurhalið gæti klárast í bakgrunni. Reyndu aftur fljótlega.",
+    "switchUnsupportedBody": "Þessi útgáfa af iOS getur ekki þýtt yfir á {{language}}, svo þú notar enn {{previous}}.",
+    "switchDeviceUnsupportedBody": "Þetta tæki getur ekki þýtt fréttagreinar yfir á neitt tungumál, svo appið notar ensku. {{language}} myndi skilja greinarnar eftir óþýddar.",
+    "translationUnavailableOnThisDevice": "Þetta tæki getur ekki þýtt fréttagreinar yfir á {{language}}. Sýni ensku í staðinn.",
+    "phoneGuideBody": "Tekst ekki að þýða greinar yfir á tungumálið þitt? Bættu fyrst tungumálinu við í stillingum símans.",
+    "phoneGuideWatch": "Watch"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Staðfesta vottun",
+    "attestationVerifyButton": "Keyra staðfestingu",
+    "attestationVerifying": "Staðfesti…",
+    "attestationRerun": "Keyra aftur",
+    "attestationVerdictFailed": "Staðfesting mistókst",
+    "attestationVerdictIncomplete": "Að hluta staðfest",
+    "attestationVerdictVerified": "Staðfest",
+    "attestationVerdictFailedDetail": "Eitthvað stóðst ekki athugun. Gögnin þín eru enn dulkóðuð, en ekki tókst að staðfesta vélbúnaðinn.",
+    "attestationVerdictIncompleteDetail": "Allar athuganir sem við gerum stóðust. Sumar athuganir eru alls ekki framkvæmdar og eru taldar upp hér að neðan sem ekki athugaðar.",
+    "attestationError": "Ekki tókst að sækja vottunarskýrslu. Athugaðu tenginguna og reyndu aftur.",
+    "attestationNotRunYet": "Ekki keyrt enn.",
+    "attestationFailOpenNotice": "Þessar niðurstöður eru sýndar til gagnsæis og stöðva ekki neitt enn.",
+    "attestationCheckQuoteStructure": "Tilvitnun er rétt uppbyggð Intel TDX",
+    "attestationCheckReportDataKey": "Dulkóðunarlykill festur inni í tilvitnuninni",
+    "attestationCheckFreshness": "Tilvitnun er fersk (ekki endurspilun)",
+    "attestationCheckSigningAlgo": "Undirritunaraðferð passar við lykilinn",
+    "attestationCheckQeReportSignature": "Tilvitnunarhólf undirritað af Intel",
+    "attestationCheckAttestationKeyBinding": "Undirritunarlykill tengdur tilvitnunarhólfinu",
+    "attestationCheckQuoteSignature": "Undirskrift tilvitnunar er gild",
+    "attestationCheckPckChain": "Vottorðakeðja Intel er gild",
+    "attestationCheckRootCaPin": "Keðjan tengist rótarvottorði Intel",
+    "attestationCheckTcbStatus": "Plásturstig vettvangs er uppfært",
+    "attestationCheckGpuAttestation": "Vottun GPU",
+    "attestationNotCheckedLabel": "ekki athugað",
+    "attestationGpuNotice": "Undirrituð niðurstaða NVIDIA sýnir að ekta NVIDIA GPU svöruðu þessari athugun. Hún sýnir ekki að þessir GPU séu tengdir öruggum vélbúnaði.",
+    "attestationScopeNotice": "Þetta athugar gervigreindarskýið sem Mera notar núna. Staðist hér þýðir ekki að það nái yfir allar beiðnir sem Mera gerir.",
+    "title": "Mera samskiptareglur",
+    "webSearchTitle": "Vefleit í spjalli",
+    "extractedMetadataPanelHeading": "Útdregin lýsigögn",
+    "extractedMetadataEventTypeLabel": "Tegund atburðar",
+    "extractedMetadataPlacesLabel": "Staðir",
+    "extractedMetadataEntitiesLabel": "Einingar",
+    "extractedMetadataCaption": "Gervigreind dró þetta út, ekki staðfest staðreynd",
+    "ramLabel": "6GB+ vinnsluminni",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15 flís eða nýrri",
+    "modeUpdatedOnDeviceTitle": "Skipt yfir í keyrslu í síma",
+    "modeUpdatedOnDeviceDescription": "Mera AI keyrir núna í símanum þínum. Fréttirnar koma áfram frá netþjónum Mera.",
+    "modeUpdatedCloudTitle": "Skipt yfir í ský",
+    "modeUpdatedCloudDescription": "Mera Protocol notar nú skýjavinnslu með enda-í-enda dulkóðun.",
+    "settingUpdateFailedTitle": "Uppfærsla mistókst",
+    "settingUpdateFailedDescription": "Ekki tókst að uppfæra vinnsluhaminn. Reyndu aftur.",
+    "deleteFailedTitle": "Ekki tókst að eyða",
+    "deleteFailedDescription": "Líkaninu var ekki eytt. Reyndu aftur.",
+    "loadFailedDescription": "Ekki tókst að hlaða stillingum Mera Protocol.",
+    "loadFailedTitle": "Hleðsla mistókst",
+    "speedTitle": "Hraði í þessu tæki",
+    "speedResetNote": "Mælt við síðustu samstillingu. Hverfur þegar forritið endurræsist.",
+    "bgRefreshTitle": "Endurnýjun í bakgrunni",
+    "bgRefreshCloudIos": "Mera sækir nýjar greinar meðan forritið er lokað og byrjar að raða þeim fyrir þig. Síminn ákveður hvenær þetta gerist. Það gæti ekki keyrt í orkusparnaðarham eða þegar endurnýjun í bakgrunni er slökkt. Notar smá rafhlöðu og gagnamagn, og hluta af daglegum lestri Mera fyrir þig. Þetta breytir ekki öryggisafriti. Ekkert er deilt umfram það sem Mera notar nú þegar þegar forritið er opið.",
+    "bgRefreshCloudAndroid": "Mera sækir nýjar greinar meðan forritið er lokað og byrjar að raða þeim fyrir þig. Síminn ákveður hvenær þetta gerist. Það gæti ekki keyrt þegar rafhlöðusparnaður er á. Notar smá rafhlöðu og gagnamagn, og hluta af daglegum lestri Mera fyrir þig. Þetta breytir ekki öryggisafriti. Ekkert er deilt umfram það sem Mera notar nú þegar þegar forritið er opið.",
+    "bgRefreshOnDevice": "Mera sækir nýjar greinar meðan forritið er lokað. Síminn raðar þeim þegar þú opnar forritið. Notar smá rafhlöðu og gagnamagn. Þetta breytir ekki öryggisafriti.",
+    "cantRun": "Þessi sími getur ekki keyrt það",
+    "chatGroup": "Spjall",
+    "encrypted": "Dulkóðað. Mera getur ekki lesið það.",
+    "webSearchShort": "Aðeins leitarorðin fara úr símanum þínum, í gegnum netþjón Mera. Leitarvélin fær aldrei að vita hver þú ert.",
+    "whileClosed": "Meðan Mera er lokað",
+    "modelRowReady": "{{name}}, {{size}}, sótt",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Leyfi: Apache 2.0",
+    "downloadAction": "Sækja ({{size}})",
+    "downloadingOf": "Sæki {{done}} af {{total}} GB",
+    "cancelDownloadAction": "Hætta við niðurhal",
+    "tryAgain": "Reyna aftur",
+    "cellularTitle": "Sækja um farsímagögn?",
+    "cellularBody": "Þetta notar {{size}} af gagnamagni.",
+    "cellularConfirm": "Sækja",
+    "cellularWait": "Bíða eftir Wi-Fi",
+    "freeUpToDownload": "Losaðu {{size}} til að sækja.",
+    "errorFinish": "Niðurhalinu lauk ekki. Reyndu aftur.",
+    "errorFile": "Hluti af niðurhalinu barst ekki rétt. Reyndu aftur.",
+    "errorSpace": "Ekki nóg pláss. Losaðu {{size}} og reyndu aftur.",
+    "speedRanking": "Röðun: {{seconds}} s á grein",
+    "speedNotes": "Ástæður: {{seconds}} s á grein",
+    "nativeDeviceNotEligible": "Þessi sími styður ekki {{name}}.",
+    "nativeNotEnabled": "Kveiktu á {{name}} í stillingum til að nota það.",
+    "nativeNotReady": "{{name}} er enn að undirbúa sig. Reyndu aftur síðar.",
+    "nativeAppLanguage": "{{name}} styður ekki tungumál Mera eins og er.",
+    "nativeDeviceLanguage": "{{name}} styður ekki tungumál þessa síma enn sem komið er.",
+    "nativeOsTooOld": "{{name}} þarf nýrri útgáfu af hugbúnaði þessa síma.",
+    "nativeUnknown": "{{name}} er ekki tiltækt eins og er.",
+    "speedLoad": "Hleðslutími: {{seconds}} s",
+    "speedRefused_one": "{{name}} hafnaði {{count}} beiðni",
+    "speedRefused_other": "{{name}} hafnaði {{count}} beiðnum",
+    "modelsWaitingNative": "Mera notar einkaský þar til {{name}} er tilbúið.",
+    "relevanceTitle": "Mera líkan fyrir mikilvægi",
+    "modelQueued": "Bíður eftir niðurhali",
+    "deleteModelTitle": "Eyða {{name}}?",
+    "deleteRelevanceBody": "Þetta fjarlægir það ({{size}}) úr þessum síma. Mera notar þá einkaský.",
+    "nativeNeedsUpdate": "{{name}} þarf kerfisuppfærslu. Athugaðu uppfærslur í stillingum.",
+    "builtInReady": "Tilbúið í þessum síma",
+    "builtInRequirement": "{{name}} í þessum síma",
+    "notesGroup": "Ástæður",
+    "skipNotesTitle": "Sleppa ástæðum",
+    "skipNotesHelp": "Mera raðar fréttunum þínum án þess að skrifa af hverju hver grein er í straumnum þínum. Nýjar greinar birtast hraðar.",
+    "fallbackNoticeTitle": "Mera notar einkaský í bili",
+    "fallbackNoticeBody": "Í þessum síma er ekki tiltækt eins og er. Opnaðu stillingar, síðan Mera Protocol, til að sjá af hverju.",
+    "howRuns": "Hvernig Mera keyrir",
+    "helpLabel": "Um {{topic}}",
+    "inUseCloud": "Mera notar einkaský þar til þetta er sett upp.",
+    "onPhoneIntro": "Mera AI keyrir í þessum síma, með ótakmörkuðum lestri.",
+    "stepModelTitle": "Mera AI fyrir þennan síma",
+    "stepOnTitle": "Keyra í þessum síma",
+    "stepChatTitle": "Mera spjall",
+    "turnOn": "Kveikja",
+    "chatInCloudTitle": "Nota einkaský fyrir spjall",
+    "chatInCloudNote": "Öflugra líkan fyrir spjall, með vefleit og staðreyndaathugunum. Það keyrir í einkaskýi, dulkóðað, svo Mera getur ekki lesið það. Straumurinn þinn er áfram í þessum síma.",
+    "webSearchLine": "Aðeins leitarorðin fara úr símanum þínum.",
+    "helpWebSearchOff": "Slökktu á þessu og Mera spjall leitar ekki á vefnum.",
+    "skipNotesLine": "Nýjar greinar birtast hraðar.",
+    "bgRefreshLine": "Sækir nýjar greinar meðan Mera er lokað.",
+    "cantRunHelpTitle": "Það sem þessi sími þarf",
+    "cantRunHelpIntro": "Þessi sími þarf allt þetta. Mera heldur áfram að keyra í einkaskýi.",
+    "thisPhoneValue": "Þessi sími: {{value}}",
+    "checkMet": "uppfyllt",
+    "checkNotMet": "ekki uppfyllt",
+    "helpModesCloud": "Einkaský: Mera AI keyrir á öruggum netþjónum, dulkóðað, svo Mera getur ekki lesið gögnin þín. Áskriftin þín ákveður hversu mikið Mera les á hverjum degi.",
+    "helpModesPhone": "Í þessum síma: Mera AI keyrir í símanum þínum og lestur er ótakmarkaður. Fréttirnar koma áfram frá netþjónum Mera. Þetta er í beta-prófun.",
+    "helpModesVerify": "Staðfesta vottun athugar undirskrift Intel á skýrslu skýsins, og að gögnin þín séu dulkóðuð með lyklinum í þeirri skýrslu.",
+    "attestationCheckDeployedSoftware": "Proxy samsvarar opinberri stillingu NEAR",
+    "attestationDeployedSoftwareNotice": "Þetta sýnir hvaða proxy-mynd NEAR segist hafa sett upp. Það sýnir ekki hvað hugbúnaðurinn gerir við gögnin þín.",
+    "attestationStatusPassed": "staðist",
+    "attestationStatusFailed": "mistókst",
+    "attestationModelError": "Ekki tókst að sækja skýrslu fyrir þetta líkan.",
+    "attestationDetailsTitle": "Upplýsingar",
+    "attestationDetailCheckedAt": "Athugað kl.",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Dulkóðunarlykill",
+    "attestationDetailAlgorithm": "Reiknirit",
+    "attestationDetailComposeHash": "Compose hash",
+    "attestationDetailOsImageHash": "OS image hash (tilkynnt, ekki athuguð)",
+    "attestationDetailPatchLevel": "Öryggisuppfærsla kerfis",
+    "attestationDetailGpuCount": "GPU-einingar",
+    "attestationDetailProxyImage": "Proxy-mynd",
+    "attestationDetailComposeFile": "Compose-skrá",
+    "attestationDetailComposeTag": "Compose-merki",
+    "attestationDetailComposeCommit": "Compose-breyting",
+    "attestationCopyDetails": "Afrita upplýsingar",
+    "attestationCopied": "Afritað",
+    "providers": {
+      "openA11y": "Opna vefsíðu {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Flytja út lestrarsögu",
+    "exportHistoryDescription": "Síðustu 30 dagar sem JSON: greinar, útgefendur og meðaltími frá birtingu til lestrar",
+    "exportHistorySubject": "Lestrarsagan mín í Mera (JSON)",
+    "exporting": "Flyt út…",
+    "exportHistoryEmptyTitle": "Ekkert til að flytja út enn",
+    "exportHistoryEmptyDescription": "Þú hefur ekki lesið neinar greinar síðustu 30 daga.",
+    "factsModalDescription": "Eyðir staðreyndunum sem þú hefur bætt við og umfjöllunarefnunum sem búin eru til úr þeim. Staðir sem vistaðir eru með staðreyndunum fara líka. Staðir sem þú bættir við handvirkt haldast. Staðreyndirnar þínar eru geymdar í þessu tæki, ekki á netþjónum Mera. Efnisorð eru send þegar þú sækir fréttir og geymd á okkar netþjónum án notandaauðkennis, svo ekkert þar skráir að þau hafi verið þín. Straumurinn þinn af greinum er líka eytt, því hann er byggður á þessum efnisorðum.",
+    "viewingHistoryModalDescription": "Eyðir staðbundinni skrá yfir greinar sem þú hefur opnað. Kortið „Útgefendur sem þú hefur lesið“ á flipanum Heimildir og sagan fyrir hvern útgefanda verða tóm. Fréttir sem þú hefur lesið geta birst aftur í straumnum þínum. Ekkert annað breytist og engum gögnum á netþjónum er snert, því netþjónar Mera hafa aldrei haft þessi gögn.",
+    "deletedTitle": "Gögn eydd",
+    "deletedDescription": "Völdu gögnin hafa verið eydd.",
+    "errorTitle": "Villa",
+    "errorDescription": "Ekki tókst að eyða gögnum. Reyndu aftur.",
+    "keeps": {
+      "title": "Það sem Mera geymir um þig",
+      "plan": "Áskriftin þín. Greiðslugögn frá App Store eða Google Play eru geymd eins lengi og lög krefjast.",
+      "signInRecordIos": "Innskráningarskrá fyrir þennan síma, eytt með aðgangnum þínum. Athugun Apple á að þetta sé raunverulega forritið er ekki geymd.",
+      "signInRecordAndroid": "Innskráningarskrá fyrir þennan síma, ekki auðkenni símans, eytt með aðgangnum þínum. Athugun Google á að þetta sé raunverulega forritið er ekki geymd.",
+      "signInRecordGeneric": "Innskráningarskrá fyrir þennan síma, eytt með aðgangnum þínum. Athugun Apple eða Google á að þetta sé raunverulega forritið er ekki geymd.",
+      "usage": "Hversu mikinn dulkóðaðan texta Mera sendi til lestrar fyrir þig á hverjum degi og í hversu mörgum beiðnum (aldrei texta sjálfan), hversu margar greinar voru sendar í þennan síma á hverjum degi, hvenær þú náðir daglegum lestrarmörkum áskriftarinnar og hvaða daga þú notaðir Mera. Geymt í 90 daga. Innskráningar geyma hvorki IP-tölu né upplýsingar um vafra.",
+      "topics": "Efnisorð, geymd eingöngu eftir texta þeirra án nokkurs sem tengir þau við þig, og eytt eftir 14 daga án notkunar.",
+      "privacyLink": "Lestu persónuverndarstefnuna"
+    },
+    "backupHint": "Dulkóðað afrit, svo nýr sími byrji ekki frá grunni",
+    "clearHistoryHint": "Í þessum síma",
+    "clearHistoryTitle": "Hreinsa lestrarsögu",
+    "clearProfileHint": "Staðreyndirnar þínar, efnisorð þeirra og staðirnir sem vistaðir eru með þeim",
+    "clearProfileTitle": "Hreinsa prófíl",
+    "deleteAccountHint": "Aðgangurinn þinn og allt sem Mera geymir í þessum síma. Áskrift í versluninni heldur áfram þar til þú segir henni upp í App Store eða Google Play. Ekki er hægt að afturkalla þetta.",
+    "deleteGroup": "Eyða",
+    "exportHint": "Síðustu 30 dagar, sem JSON",
+    "intro": "Afritaðu það sem Mera geymir í þessum síma, skoðaðu það, taktu það með þér eða eyddu því.",
+    "lookAndTake": "Skoða og taka",
+    "askBeforeTopicDelete": "Spyrja áður en efnisorð er eytt",
+    "askBeforeTopicDeleteHint": "Mera biður þig um staðfestingu í hvert skipti sem þú eyðir efnisorði úr einni af staðreyndunum þínum.",
+    "exportHistoryWindowNote_one": "Þessi útflutningur nær aðeins yfir síðasta {{count}} dag lestrar. Eldri færslur eru eyddar úr þessu tæki sjálfkrafa og voru aldrei sendar á netþjóna Mera.",
+    "exportHistoryWindowNote_other": "Þessi útflutningur nær aðeins yfir síðustu {{count}} daga lestrar. Eldri færslur eru eyddar úr þessu tæki sjálfkrafa og voru aldrei sendar á netþjóna Mera.",
+    "meterTitle": "Gögn í þessum síma",
+    "meterLine": "Mera notar {{used}}. {{free}} laust í þessum síma.",
+    "meterUsedOnly": "Mera notar {{used}}.",
+    "meterDatabase": "Greinar og prófíll",
+    "meterBackup": "Afrit"
+  },
+  "backup": {
+    "title": "Afrit",
+    "errorTitle": "Eitthvað fór úrskeiðis",
+    "errorDescription": "Það gekk ekki. Athugaðu tenginguna og reyndu aftur.",
+    "working": "Vinn…",
+    "continue": "Halda áfram",
+    "offDescription": "Dulkóðað afrit af prófílnum þínum, vistuðum greinum og sögu, svo nýr sími byrji ekki frá grunni. Aðeins batakóðinn þinn opnar það.",
+    "adoptTitle": "Settu inn batakóðann þinn",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Kóðinn er ekki réttur",
+    "codeWrong": "Athugaðu hann aftur. Hver stafur skiptir máli, nema bil og stórir stafir.",
+    "codeTitle": "Batakóðinn þinn",
+    "codeDescription": "Skrifaðu þetta niður og geymdu það á öruggum stað. Þetta er það eina sem getur opnað afritið þitt. Ef þú týnir því getur enginn endurheimt gögnin þín, ekki einu sinni við.",
+    "shareCode": "Deila eða vista kóðann",
+    "codeSaved": "Ég hef vistað batakóðann minn",
+    "whereTitle": "Hvar á að geyma það",
+    "whereDescription": "Afritið er dulkóðað hvort sem er. Þetta ræður aðeins hver geymir það.",
+    "icloud": "iCloud",
+    "icloudReady": "Notar iCloud-geymsluna þína",
+    "icloudUnavailable": "Skráðu þig inn á iCloud í þessu tæki til að nota þetta",
+    "icloudHiddenFolder": "Í einkageymslu iCloud fyrir þetta forrit, ekki í iCloud Drive skrám þínum",
+    "drive": "Google Drive",
+    "driveReady": "Notar Google Drive-geymsluna þína",
+    "driveConnect": "Ýttu til að tengja Google-aðganginn þinn",
+    "driveHiddenFolder": "Í falinni forritageymslu Drive. Þú sérð það ekki meðal skráa þinna, aðeins undir stillingum Drive, Stjórna forritum.",
+    "driveFailedTitle": "Ekki tókst að tengja Google Drive",
+    "driveFailed": "Google gat ekki skráð þig inn. Reyndu aftur eftir stutta stund.",
+    "driveMisconfigured": "Google-innskráning er ekki sett upp fyrir þessa útgáfu forritsins.",
+    "drivePlayServices": "Þetta tæki þarf uppfærða Google Play þjónustu til að nota Drive.",
+    "whenTitle": "Hversu oft",
+    "cadence": {
+      "off": "Slökkt",
+      "daily": "Á hverjum degi",
+      "weekly": "Í hverri viku",
+      "manual": "Aðeins þegar ég ýti"
+    },
+    "cadenceHint": {
+      "daily": "Um það bil einu sinni á dag, venjulega yfir nótt",
+      "weekly": "Um það bil einu sinni í viku, venjulega yfir nótt",
+      "manual": "Ekkert keyrir af sjálfu sér"
+    },
+    "statusProvider": "Tek afrit í {{provider}}",
+    "statusLast": "Síðasta afrit {{when}}",
+    "statusNever": "Ekkert afrit vistað enn",
+    "statusStale": "Síðasta afritið þitt er {{days}} daga gamalt. Vistaðu nýtt afrit.",
+    "runNow": "Taka afrit núna",
+    "runNowHint": "Notaðu þetta ef sjálfvirka afritið hefur ekki keyrt",
+    "restore": "Endurheimta úr afriti",
+    "restoreEmpty": "Engin afrit fundust hér. Ef þú notaðir annan Google-aðgang eða iCloud-aðgang áður, skráðu þig inn með honum í staðinn.",
+    "restoreConfirmTitle": "Skipta út gögnunum í þessu tæki?",
+    "restoreConfirmDescription": "Staðreyndirnar þínar, efnisorð, vistaðar greinar og lestrarsaga í þessum síma verða skipt út fyrir það sem er í afritinu. Spjallin þín haldast eins og þau eru. Ekki er hægt að afturkalla þetta. Aðgangurinn þinn og áskriftin verða ekki fyrir áhrifum.",
+    "restoreConfirmAction": "Skipta út",
+    "turnOff": "Slökkva á afritun",
+    "turnOffConfirm": "Afritun hættir og þetta tæki gleymir batakóðanum þínum. Afrit sem þú hefur þegar vistað haldast þar sem þau eru, og þú þarft kóðann sem þú skrifaðir niður til að opna þau aftur.",
+    "turnOffAction": "Slökkva",
+    "doneTitle": "Afriti lokið",
+    "doneDescription_one": "{{count}} atriði vistað.",
+    "doneDescription_other": "{{count}} atriði vistuð.",
+    "restoredTitle": "Endurheimt lokið",
+    "restoredDescription_one": "{{count}} atriði endurheimt á þetta tæki.",
+    "restoredDescription_other": "{{count}} atriði endurheimt á þetta tæki.",
+    "backgroundRestricted": "Bakgrunnsuppfærsla forrita er slökkt, svo öryggisafrit geta ekki keyrt sjálf. Notaðu Taka öryggisafrit núna, eða kveiktu á því í stillingum tækisins.",
+    "restoreWhereTitle": "Hvar er öryggisafritið þitt",
+    "restoreWhereDescription": "Veldu hvar þú vistaðir það. Þú sérð hvað er þar áður en nokkru er skipt út.",
+    "restartNeeded": "Gögnin þín eru komin aftur. Lokaðu forritinu og opnaðu það aftur til að sjá þau.",
+    "statusFromCloud": "Síðasta öryggisafrit {{when}}, fannst í {{provider}}",
+    "statusFailed": "Síðasta öryggisafrit mistókst {{when}}",
+    "accepted": "Samþykkt",
+    "change": "Breyta",
+    "codeSavedHint": "Vistað. Ýttu á Sýna til að sjá það aftur.",
+    "finish": "Ljúka uppsetningu",
+    "foundDate": "Öryggisafrit frá {{date}}",
+    "foundIn": "Fannst í {{place}}",
+    "restoreBody": "Nýr sími? Sæktu öryggisafrit sem þú bjóst til áður. Þú þarft endurheimtarkóðann þess.",
+    "restoreCodeHint": "Kóðinn sem þú skrifaðir niður þegar þú settir upp öryggisafrit.",
+    "restoreReplaces": "Skiptir út prófílnum, vistuðum greinum og ferli á þessum síma.",
+    "restoringHint": "Haltu Mera opnu á Wi-Fi. Þetta tekur eina eða tvær mínútur.",
+    "restoringTitle": "Endurheimti gögnin þín",
+    "schedule": "Áætlun: {{cadence}}",
+    "show": "Sýna",
+    "startRestoring": "Hefja endurheimt",
+    "stepSaved": "Vistað",
+    "where": "Hvar",
+    "restoreSourceIcloud": "Öryggisafrit gerð á iPhone sem er skráður inn á þetta iCloud",
+    "restoreSourceDrive": "Öryggisafrit gerð á hvaða síma sem er, iPhone eða Android"
+  },
+  "preferences": {
+    "notifications": "Tilkynningar",
+    "meraProtocol": "Mera samskiptareglur",
+    "privacyPolicy": "Persónuverndarstefna",
+    "termsOfService": "Notkunarskilmálar",
+    "contentPolicy": "Efnisstefna",
+    "support": "Hafa samband við þjónustuver",
+    "faq": "Algengar spurningar",
+    "reportBug": "Tilkynna villu",
+    "deleteAccount": "Eyða aðgangi",
+    "logout": "Skrá út",
+    "signOutModalTitle": "Skrá út",
+    "signOutConfirm": "Með útskráningu eyðist allt sem geymt er á þessu tæki: vistaðar greinar, lestrarferill, raktar fréttir og sérstillingar. Þú þarft að skrá þig inn aftur til að nota Mera.",
+    "signOut": "Skrá út",
+    "continue": "Halda áfram",
+    "finalConfirmation": "Lokastaðfesting",
+    "absolutelySure": "Ertu alveg viss?",
+    "yesDeleteAccount": "Já, eyða aðgangi",
+    "deletionFailedTitle": "Eyðing mistókst",
+    "deletionFailedDescription": "Villa kom upp við að eyða aðganginum þínum. Reyndu aftur.",
+    "deleteAccountConfirmGrace": "Aðgangurinn þinn verður settur á áætlun um eyðingu og eyddur endanlega eftir 30 daga. Þessi sími getur ekki skráð sig inn á hann aftur. Ekki er hægt að afturkalla þetta.",
+    "deleteAccountWarningGrace": "⚠️ Eftir 30 daga eru gögn aðgangsins varanlega fjarlægð. Reikningsgögn eru geymd í 8 ár eftir síðustu breytingu, vegna bókhalds. Ekki er hægt að afturkalla þetta.",
+    "finalConfirmationBodyGrace": "Þetta setur aðganginn þinn á áætlun um varanlega eyðingu eftir 30 daga.",
+    "accountDeletionScheduledTitle": "Eyðing á áætlun",
+    "accountDeletionScheduledDescription": "Aðgangurinn þinn verður eyddur varanlega eftir 30 daga.",
+    "signedOutTitle": "Skráð út",
+    "signedOutDescription": "Þú hefur verið skráð út.",
+    "logoutFailedTitle": "Útskráning mistókst",
+    "logoutFailedDescription": "Villa kom upp við útskráningu. Reyndu aftur.",
+    "rateApp": "Gefa Mera News einkunn"
+  },
+  "settings": {
+    "groupHelp": "Hjálp",
+    "groupAccount": "Aðgangur",
+    "languageRow": "Tungumál"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Staðreynd eytt",
+    "factDeletedDescription": "Staðreyndinni og efnisflokkum hennar hefur verið eytt.",
+    "deleteFailedTitle": "Eyðing mistókst",
+    "deleteFailedDescription": "Ekki tókst að eyða staðreyndinni. Reyndu aftur.",
+    "deleteFactTitle": "Eyða staðreynd",
+    "deleteFactConfirm": "Ertu viss um að þú viljir eyða þessari staðreynd?",
+    "deleteFactWarning": "Efnisflokkar hennar og fréttirnar sem þeir fundu fara líka, og Mera hættir að leita að fréttum um hana.",
+    "yesDelete": "Já, eyða",
+    "addTopic": "Bæta við efnisflokki",
+    "addTopicDescription": "Sláðu inn efnisflokkinn sem þú vilt fylgjast með fyrir þessa staðreynd. Forritið finnur fréttir út frá efnisflokknum og metur mikilvægi þeirra út frá staðreyndinni.",
+    "addTopicPlaceholder": "t.d. gervigreindarreglur í Evrópu",
+    "adding": "Bæti við...",
+    "generateMoreTopicsFailedTitle": "Myndun efnisflokka mistókst",
+    "generateMoreTopicsFailedDescription": "Ekki tókst að búa til nýja efnisflokka. Reyndu aftur.",
+    "starterPlan": "Byrjendaáskrift",
+    "individualPlan": "Einstaklingsáskrift",
+    "professionalPlan": "Fagáskrift",
+    "retryTopicGeneration": "Reyna aftur"
+  },
+  "errors": {
+    "somethingWentWrong": "Eitthvað fór úrskeiðis",
+    "unexpectedError": "Óvænt villa kom upp. Reyndu aftur.",
+    "failedToLoad": "Ekki tókst að hlaða",
+    "errorLoadingContent": "Villa við hleðslu efnis",
+    "networkError": "Ekki tókst að tengjast þjóninum. Athugaðu tenginguna þína og reyndu aftur.",
+    "feedError": "Ekki tókst að hlaða straumnum þínum. Reyndu aftur.",
+    "accountRestricted": "Aðgangur takmarkaður",
+    "accountRestrictedDescription": "Aðgangurinn þinn hefur verið takmarkaður. Hafðu samband við þjónustuver.",
+    "scoring": {
+      "offline": {
+        "title": "Þú ert án nettengingar",
+        "message": "Við getum ekki náð í þjóninn til að velja fréttir fyrir þig. Athugaðu tenginguna þína, straumurinn uppfærist sjálfkrafa þegar þú kemst aftur á netið."
+      },
+      "server": {
+        "title": "Þjónusta ekki tiltæk",
+        "message": "Við náðum ekki sambandi við fréttaþjónustuna. Þetta er yfirleitt stutt. Við höldum áfram að reyna og straumurinn uppfærist sjálfkrafa."
+      },
+      "generic": {
+        "title": "Ekki tókst að uppfæra strauminn þinn",
+        "message": "Eitthvað fór úrskeiðis við val á fréttum fyrir þig. Við höldum áfram að reyna, dragðu niður til að endurnýja ef þetta heldur áfram."
+      }
+    },
+    "accountRestrictedContact": "Senda þjónustuveri skilaboð",
+    "networkErrorBody": "Ekki tókst að tengjast. Athugaðu nettenginguna þína.",
+    "networkErrorTitle": "Netvilla"
+  },
+  "download": {
+    "modelDownloading": "Sæki Mera líkön",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Niðurhali lokið",
+    "failedTitle": "Niðurhal mistókst",
+    "failedConnection": "Athugaðu tenginguna og reyndu aftur.",
+    "failedServer": "Niðurhalsþjónninn lenti í vandræðum. Reyndu aftur síðar.",
+    "failedDamaged": "Niðurhalið skemmdist. Reyndu aftur.",
+    "onDeviceReady": "Mera keyrir nú í þessum síma.",
+    "failedSpace": "Ekki nóg pláss í þessum síma. Losaðu um pláss og reyndu aftur.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Mera mikilvægislíkanið er komið í þennan síma."
+  },
+  "chat": {
+    "startingChat": "Byrja spjall...",
+    "loadingModel": "Hleð gervigreindarlíkani...",
+    "loadingModelProgress": "Hleð gervigreindarlíkani... {{percent}}%",
+    "reloadingModel": "Endurhleð gervigreindarlíkani... {{percent}}%",
+    "inferenceError": "Við eigum í erfiðleikum með að ná sambandi við Mera greiningarþjónustuna núna. Reyndu aftur eftir smástund.",
+    "send": "Senda",
+    "streamingLabels": {
+      "adaptingFeed": "Aðlaga straum",
+      "analyzing": "Greini",
+      "buildingProfile": "Byggi upp snið",
+      "calibrating": "Kvarða",
+      "connectingDots": "Tengi saman punkta",
+      "contextualizing": "Set í samhengi",
+      "detectingPatterns": "Greini mynstur",
+      "discoveringThemes": "Finn þemu",
+      "evaluatingSignals": "Met merki",
+      "learningPreferences": "Læri óskir",
+      "mappingInterests": "Kortleggi áhugasvið",
+      "optimizing": "Fínstilli",
+      "personalizing": "Sérsníð",
+      "processing": "Vinn úr",
+      "refiningTaste": "Fínstilli smekk",
+      "synthesizing": "Dreg saman",
+      "tuningRelevance": "Stilli mikilvægi",
+      "understanding": "Skil",
+      "updatingModel": "Uppfæri líkan",
+      "weighingTopics": "Vega efni"
+    },
+    "hideKeyboard": "Fela lyklaborð",
+    "stop": "Stöðva",
+    "stopped": "Stöðvað",
+    "replyLeakFallback": "Skil. Viltu bæta einhverju öðru við?",
+    "replyProcessFallback": "Því miður, ég náði ekki þessu. Gætirðu sagt það aftur?",
+    "cloudOnlyNotice": "Þetta krefst einkaskýjar Mera. Þú getur skipt um í Stillingum, undir Mera-samskiptareglur.",
+    "onDeviceBetaNote": "Í þessum síma er þetta í beta prófun, svo svör geta verið hægari eða ónákvæmari.",
+    "statusWarming": "Hita upp",
+    "statusReady": "Tilbúið",
+    "statusError": "Villa",
+    "turnNoAnswer": "Ég gat ekki gert þetta. Prófaðu að spyrja á annan hátt.",
+    "turnFailed": "Þetta kláraðist ekki. Reyndu aftur.",
+    "tryingAgain": "Reyni aftur",
+    "factRemovedLine": "Ég fjarlægði {{facts}} því ég fann engin fréttaefni. Hvað viltu að ég visti í staðinn?",
+    "turnInterrupted": "Svar Mera stöðvaðist þegar þú fórst úr forritinu.",
+    "replyUnfinished": "Ekki lokið"
+  },
+  "personaChat": {
+    "introMessage": "Hæ, ég er Mera.\n\nSegðu mér frá lífi þínu: hvar þú býrð, hvað þú gerir og hverjum þú hugsar um. Ég finn fréttirnar sem snerta þig. Annað sem þú vilt fylgjast með getum við fylgt eftir sem fréttaefni.\n\nDeildu eins miklu eða litlu og þú vilt. Það sem þú segir mér er áfram í þessum síma. Enginn hefur aðgang að gögnunum þínum nema þú."
+  },
+  "floatingChat": {
+    "close": "Loka",
+    "title": "Mera",
+    "aboutThisStory": "UM ÞESSA FRÉTT",
+    "earlierConversation": "Fyrra samtal",
+    "factSavedTitle": "Vistað í sniðinu þínu",
+    "factDeletedTitle": "Fjarlægt úr sniðinu þínu",
+    "factUpdatedTitle": "Óskir uppfærðar",
+    "chipAddLocation": "Bæta við hvar ég bý",
+    "chipAddLocationMessage": "Mig langar að segja þér hvar ég bý",
+    "chipShowFacts": "Sýna upplýsingarnar mínar",
+    "chipShowFactsMessage": "Hvað veistu núna um mig?",
+    "chipHelpSetup": "Hjálpaðu mér að setja upp",
+    "chipHelpSetupMessage": "Hjálpaðu mér að setja upp sniðið mitt",
+    "chipDataHandling": "Hvernig er farið með gögnin mín?",
+    "chipDataHandlingMessage": "Hvernig fer Mera með gögnin mín?",
+    "newChat": "Nýtt spjall",
+    "inputPlaceholder": "Skrifaðu skilaboð...",
+    "viewPreviousMessages": "Skoða fyrri skilaboð",
+    "requestUnblock": {
+      "button": "Biðja um opnun",
+      "pendingButton": "Bíður yfirferðar",
+      "refreshButton": "Endurnýja",
+      "modalTitle": "Biðja um opnun aðgangs",
+      "warningText": "Spjallferillinn sem leiddi til þessarar lokunar verður sendur til teymisins okkar til yfirferðar. Ef brotið reynist alvarlegt gæti aðgangnum þínum verið lokað. Útskýrðu hvað gerðist hér að neðan.",
+      "feedbackPlaceholder": "Segðu okkur hvað gerðist og af hverju aðgangurinn þinn ætti að vera opnaður...",
+      "submit": "Senda beiðni",
+      "submitting": "Sendi...",
+      "submittedConfirmation": "Beiðnin þín hefur verið send og bíður yfirferðar. Við tökum stöðuna aftur þegar þú ýtir á Endurnýja.",
+      "alreadyPending": "Þú ert nú þegar með beiðni um opnun sem bíður yfirferðar.",
+      "error": "Ekki tókst að senda beiðnina. Reyndu aftur."
+    },
+    "topicGenFailed": "Ekki tókst að búa til efnisflokka fyrir þetta.",
+    "topicGenRetry": "Reyna aftur",
+    "aiUsageNoticeGeneral": "Mera getur gert mistök, svo athugaðu allt sem skiptir máli.",
+    "factDeletePendingTitle": "Verður fjarlægt úr sniðinu þínu",
+    "saveAsWritten": "Vista eins og ég skrifaði",
+    "factDeleteRemove": "Fjarlægja",
+    "factDeleteKeep": "Halda",
+    "factDeleteKept": "Ekkert var fjarlægt.",
+    "topicsSavedHint": "Efnisflokkar vistaðir! Segðu mér meira um lífið þitt, eða ýttu á {{close}} til að byrja að skoða.",
+    "guidelinesAfter": ". Ef Mera greinir misnotkun frystir það aðganginn þinn þar til þú biður um endurskoðun.",
+    "guidelinesBefore": "Þú ert að tala við Mera, gervigreind en ekki manneskju. Mera fylgir ",
+    "guidelinesLink": "efnisreglum",
+    "aiSubtitle": "Gervigreind, ekki manneskja",
+    "aboutTitle": "Um Mera",
+    "mayMistakes": "Mera getur gert mistök, svo athugaðu mikilvægar fréttir hjá upprunanum.",
+    "cardWaitingHint": "Ýttu á valkost hér að ofan, eða skrifaðu já",
+    "cardCancelled": "Allt í lagi, ekkert breyttist",
+    "changeUndone": "Afturkallað",
+    "cardTapHint": "Ýttu á valkost hér að ofan."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Ég vil ekki greinar eins og þessa: \"{{title}}\". Hjálpaðu mér að laga tillögurnar mínar.",
+    "intro": "Hvað get ég gert fyrir þig? Ég get útskýrt af hverju þú fékkst þessa tillögu, eða hjálpað þér að fá betri tillögur.",
+    "introArticle": "Hvað get ég gert fyrir þig? Ég get hjálpað þér að stilla fréttatillögurnar út frá þessari grein.",
+    "introLikeTuning": "Þér líkaði þessi frétt. Segðu mér meira og ég stilli straumInn þinn.",
+    "introDislikeTuning": "Þér líkaði ekki þessi frétt. Segðu mér af hverju og ég stilli straumnum þínum.",
+    "chipWhy": "Af hverju fékk ég þessa tillögu?",
+    "chipWhyMessage": "Af hverju fékk ég þessa tillögu?",
+    "chipDontWant": "Ég vil ekki þessa tillögu",
+    "chipDontWantMessage": "Ég vil ekki þessa tillögu. Hvað ættum við að breyta svo ég hætti að fá greinar eins og þessa?",
+    "chipMoreLikeThis": "Ég vil fleira svipað þessu",
+    "chipMoreLikeThisMessage": "Ég vil fleiri greinar eins og þessa. Ætti ég að bæta einhverju í prófílinn minn, eða fylgjast með þessu sem frétt?",
+    "proposalTitle": "Tillögur um breytingar",
+    "expectedEffects": "Væntanleg áhrif",
+    "proposalConfirm": "Já, gera það",
+    "proposalCancel": "Ekki núna",
+    "proposalApplied": "Breytingar hafa verið gerðar",
+    "proposalCancelled": "Hætt við",
+    "proposalExpired": "Þessi tillaga er ekki lengur virk",
+    "actionAddFact": "Bæta við staðreynd",
+    "actionUpdateFact": "Uppfæra staðreynd",
+    "actionDeleteFact": "Fjarlægja staðreynd",
+    "actionAddTopics": "Bæta við efnisflokkum",
+    "actionRemoveTopics": "Fjarlægja efnisflokka",
+    "actionFeatureRequest": "Senda beiðni um eiginleika til Mera teymisins",
+    "actionShowLessTopic": "Sjá minna af efnisflokki",
+    "actionShowMoreTopic": "Sjá meira af efnisflokki",
+    "actionDownRank": "Lækka efnisflokk í röðun",
+    "actionPublicationBoost": "Merkja útgáfu sem valda",
+    "actionPublicationDeprioritize": "Sjá minna frá útgáfu",
+    "actionPublicationMute": "Merkja útgáfu sem ekki valda",
+    "actionSourceScopeBoost": "Hafa forgang á heimildum frá landi",
+    "actionSourceScopeDeprioritize": "Sjá minna frá heimildum í landi",
+    "actionSuppress": "Sía út orðasamband",
+    "actionPinTopic": "Festa efnisflokk",
+    "actionUnpinTopic": "Losa efnisflokk",
+    "actionRetireTopic": "Hætta við efnisflokk",
+    "actionRetireSuppression": "Fjarlægja síu",
+    "chooseOneHint": "Veldu einn valkost",
+    "actionSetFactPlaces": "Breyta hvaðan fréttir um þetta koma"
+  },
+  "publicationVisits": {
+    "badge_one": "Þú hefur heimsótt {{publication}} einu sinni síðustu 30 daga",
+    "badge_other": "Þú hefur heimsótt {{publication}} {{count}} sinnum síðustu 30 daga",
+    "tooltipA11y": "Um lesferil",
+    "tooltipIntro": "Mera heldur utan um lestrarvenjur þínar fyrir þig. Þessi skrá er geymd í tækinu þínu og netþjónar Mera sjá hana aldrei.",
+    "tooltipLink": "Sjá allan lesferil þinn hér."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Vistað",
+    "removedToastTitle": "Fjarlægt",
+    "saveAction": "Vista",
+    "removeAction": "Fjarlægja úr vistuðu",
+    "savedToastMessage": "Bætt við Lesa síðar",
+    "removedToastMessage": "Fjarlægt úr vistuðu",
+    "emptyTitle": "Ekkert vistað ennþá",
+    "archiveAction": "Geyma",
+    "moveToArchive": "Færa í geymslu",
+    "moveToReadLater": "Færa í Lesa síðar",
+    "movedToArchive": "Fært í geymslu",
+    "movedToReadLater": "Fært í Lesa síðar",
+    "archivedToastMessage": "Bætt við geymslu",
+    "removeShort": "Fjarlægja"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Uppfærsla krafist",
+    "updateRequiredBody": "Uppfærðu Mera í nýjustu útgáfu til að halda áfram.",
+    "updateCta": "Uppfæra"
+  },
+  "feedback": {
+    "submitButtonLabel": "Senda",
+    "cancelButtonLabel": "Hætta við",
+    "messageLabel": "Lýsing",
+    "messagePlaceholder": "Hver er villan? Hverju bjóstu við?",
+    "isRequiredLabel": "(krafist)",
+    "successMessageText": "Takk fyrir endurgjöfina!",
+    "addScreenshotButtonLabel": "Bæta við skjámynd",
+    "removeScreenshotButtonLabel": "Fjarlægja skjámynd",
+    "captureScreenshotButtonLabel": "Taka skjámynd",
+    "errorTitle": "Villa",
+    "formError": "Fylltu út alla nauðsynlega reiti.",
+    "captureScreenshotError": "Tókst ekki að taka skjámynd.",
+    "genericError": "Ekki tókst að senda endurgjöf vegna óvæntrar villu."
+  },
+  "observability": {
+    "title": "Eftirlit",
+    "noteTitle": "Gögnin þín, í tækinu þínu",
+    "noteBody": "Þessi skjár les beint úr gagnagrunni Mera í tækinu. Þetta eru gögnin sem byggja upp strauminn þinn, sýnd hér til glöggvunar og villuleitar. Netþjónar Mera geyma ekki staðreyndir þínar, lesferil þinn né tillögurnar sem byggðar eru á þeim.",
+    "noteExceptions": "Undantekningar: aðgangsprófíllinn þinn (innskráning, áskrift, tilkynningar, tungumál) er samstilltur við Mera aðganginn þinn, svör sem þú sendir til Mera teymisins geymast með honum, og þegar gervigreind í skýi er kveikt eru staðreyndir þínar dulkóðaðar í tækinu áður en þær eru sendar til stigagjafar og efnisathugana.",
+    "noteFooter": "Gildin hér eru hrá og ætluð til greiningar. Línur straumsins hreinsast sjálfkrafa eftir 48 klukkustundir. Þú getur eytt staðreyndum þínum, skyndiminni straumsins og skoðunarferli í Stjórna gögnum.",
+    "articles": "Greinar",
+    "relevant": "Viðeigandi",
+    "unscored": "Án stigagjafar",
+    "scheduler": "Tímaáætlun",
+    "dbTables": "Gögnin þín",
+    "table": "",
+    "rowsStatus": "Fjöldi",
+    "schedulerTasks": "Bakgrunnsverkefni",
+    "task": "Verkefni",
+    "status": "Staða",
+    "lastRun": "Síðast keyrt",
+    "progress": "Framvinda",
+    "noTasksYet": "Engin verkefni skráð ennþá",
+    "feed": "Fréttastraumur",
+    "feedFunnel": "Trekt straumsins",
+    "protocol": "Gervigreind í tæki",
+    "system": "Kerfi",
+    "settings": "Stillingar",
+    "noSettings": "Engar stillingar",
+    "notLoaded": "Ekki hlaðið",
+    "never": "Aldrei",
+    "running": "{{count}} í gangi",
+    "failed": "{{count}} mistókst",
+    "pending": "{{count}} í bið"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} af {{total}} línum · {{cols}} dálkar",
+    "rowsAndCols": "{{rows}} línur · {{cols}} dálkar",
+    "tableEmpty": "Taflan er tóm",
+    "loadMore": "Hlaða næstu {{count}}",
+    "allRowsLoaded": "Allar {{count}} línur hlaðnar"
+  },
+  "sync": {
+    "fetchingTopics": "Finn fréttir dagsins fyrir efnin þín…",
+    "checkingForUpdates": "Athuga með uppfærslur…",
+    "downloadingArticles": "Sæki greinar…",
+    "savingArticles": "Vista greinar…",
+    "analyzingRelevance": "Greini mikilvægi…",
+    "upToDate": "Straumurinn þinn er uppfærður",
+    "waitingForConnection": "Bíð eftir tengingu…",
+    "serverUnavailable": "Þjónn ekki tiltækur: reyni aftur fljótlega",
+    "sessionExpired": "Setan er runnin út: skráðu þig inn aftur",
+    "noTopics": "Bættu við efnum til að sjá fréttirnar þínar",
+    "storageFull": "Losaðu um geymslupláss í tækinu og reyndu aftur",
+    "syncFailed": "Við gátum ekki sótt nýjasta efnið. Dragðu niður til að endurhlaða."
+  },
+  "personaAudit": {
+    "title": "Breytingar á prófílnum þínum",
+    "empty": "Engar breytingar enn. Þegar Mera stillir prófílinn þinn birtast allar breytingar hér.",
+    "revertedBadge": "Afturkallað",
+    "revertConfirmTitle": "Afturkalla þessa breytingu?",
+    "revertConfirmBody": "Þetta setur prófílinn þinn aftur eins og hann var fyrir breytinguna.",
+    "revertConfirmCta": "Afturkalla",
+    "revertSuccessTitle": "Breyting afturkölluð",
+    "revertSuccessBody": "Prófíllinn þinn er kominn aftur eins og hann var.",
+    "revertFailedTitle": "Ekki tókst að afturkalla",
+    "revertFailedBody": "Ekki er hægt að afturkalla þessa breytingu núna.",
+    "sources": {
+      "nudge": "Tillaga",
+      "chat": "Spjall",
+      "feedback": "Endurgjöf",
+      "digest": "Samantekt",
+      "slider": "Handvirkt",
+      "migration": "Uppsetning",
+      "user": "Þú",
+      "llm": "Sjálfvirkt greint",
+      "unknown": "Kerfi"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Stillti vægi efnis",
+      "setFactWeight": "Stillti vægi áhugamáls",
+      "setLocationWeight": "Stillti vægi staðsetningar",
+      "addTopic": "Bætti við efni",
+      "addNegativeTopic": "Þagaði efni",
+      "retireTopic": "Fjarlægði efni",
+      "suppressTopic": "Felldi niður efni",
+      "addSuppression": "Bætti við síu",
+      "setHighPriority": "Setti forgang",
+      "setPublicationPref": "Stilling miðils",
+      "nudgeSubscribePublication": "Tillaga um miðil",
+      "nudgeBrowseRelated": "Tillaga um tengt efni",
+      "reassignTopic": "Færði efni",
+      "mergeFacts": "Sameinaði áhugamál",
+      "revertChange": "Afturkallaði breytingu",
+      "unknown": "Breyting á prófíl",
+      "hygieneDeleteFact": "Fjarlægði atriði",
+      "addLocation": "Bætti við staðsetningu",
+      "deleteLocation": "Fjarlægði staðsetningu",
+      "retireSuppression": "Fjarlægði síu",
+      "setSourceScopePref": "Stillti umfang heimilda",
+      "migrateFact": "Flutti áhugamál yfir",
+      "setScoringOverride": "Stillti hvernig fréttir eru raðaðar",
+      "setFactPlaces": "Breytti hvaðan fréttir koma",
+      "setFactNewsStopped": "Hætti fréttum fyrir áhugamál"
+    },
+    "summary": {
+      "added": "Bætti við {{name}}",
+      "removed": "Fjarlægði {{name}}",
+      "muted": "Þagaði {{name}}",
+      "countsMore": "{{name}} vegur meira",
+      "countsLess": "{{name}} vegur minna",
+      "pinned": "Festi {{name}}",
+      "unpinned": "Losaði festingu á {{name}}",
+      "notInterested": "Hef ekki áhuga á {{name}}",
+      "showingAgain": "Sýni {{name}} aftur",
+      "moreFrom": "Meira frá {{name}}",
+      "cleared": "Hreinsaði stillinguna þína fyrir {{name}}",
+      "moreSourcesFrom": "Fleiri heimildir frá {{name}}",
+      "fewerSourcesFrom": "Færri heimildir frá {{name}}",
+      "clearedSourcesFrom": "Hreinsaði stillinguna þína fyrir heimildir frá {{name}}",
+      "carriedOver": "Flutti {{name}} yfir",
+      "undone": "Afturkallað: {{change}}",
+      "placesSet": "Breytti hvaðan fréttir um {{name}} koma",
+      "newsStopped": "Hætti fréttum um {{name}}",
+      "preferred": "Setti {{name}} sem valið",
+      "notPreferred": "Setti {{name}} sem ekki valið",
+      "preferredSourcesFrom": "Setti heimildir frá {{name}} sem valdar"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Stilltu Mera eftir þínum smekk",
+    "notificationBody": "Röðun Mera í tækinu var ósammála eigin mati {{count}} sinnum nýlega. Endurstilltu til að loka bilinu.",
+    "recalibrateChip": "Endurstilla núna",
+    "chatIntro": "Ég hef verið að efast um hvernig ég raða fréttunum þínum undanfarið. Viltu að ég endurstilli svo stigagjöfin mín passi betur við smekkinn þinn? Ýttu á \"Endurstilla núna\" og ég stilli hana. Þú getur alltaf afturkallað það.",
+    "confirmChip": "Endurstilla núna",
+    "runningBody": "Endurstilli röðunina þína…",
+    "successTitle": "Endurstillt",
+    "successBody": "Ég stillti röðunina mína betur eftir smekk þínum.",
+    "noChangeBody": "Röðunin þín lítur þegar vel út: engar breytingar þarf.",
+    "failedBody": "Ég náði ekki að ljúka endurstillingu núna. Ég reyni aftur síðar.",
+    "actionRecalibrate": "Stilla mikilvægisstigagjöf aftur"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Viltu aldrei sjá þennan miðil?",
+    "confirmMuteBody": "Þú sérð ekki greinar frá {{publication}} aftur. Þú getur afturkallað þetta hvenær sem er.",
+    "undoneTitle": "Breyting afturkölluð",
+    "followStory": "Fylgstu með þessari frétt",
+    "confirmMuteBodyUnnamed": "Þú sérð ekki greinar frá þessum miðli aftur. Þú getur afturkallað þetta hvenær sem er.",
+    "menu": {
+      "title": "Hvað er að þessari frétt?",
+      "again": "Eitthvað fleira?",
+      "pickAnother": "Veldu aðra ástæðu, eða ýttu á Lokið.",
+      "factSubtitle": "Mera sýndi þetta vegna: {{fact}}",
+      "rowProfile": "Prófíllinn minn þarf breytingu",
+      "rowNotAbout": "Þessi frétt er ekki um \"{{fact}}\"",
+      "rowPlace": "Röng staðsetning fyrir mig",
+      "rowSite": "Vandamál með {{site}}",
+      "profileTitle": "Hverju ætti að breyta varðandi \"{{fact}}\"?",
+      "mattersLess": "Þetta skiptir mig minna máli núna",
+      "detailsWrong": "Upplýsingarnar mínar eru rangar eða úreltar",
+      "lessTitle": "Hversu miklar fréttir um \"{{fact}}\"?",
+      "showLess": "Sýndu mér minna af þessu",
+      "onlyBig": "Sýndu aðeins stórar fréttir um þetta",
+      "stopNews": "Hættu fréttum um þetta",
+      "placeTitle": "Hvaðan ættu fréttir um \"{{fact}}\" að koma?",
+      "placeNote": "Þessi frétt er frá {{site}}, vef í {{country}}.",
+      "anyCountry": "Hvaða land sem er",
+      "placeOnly": "Aðeins {{place}}",
+      "chooseCountry": "Veldu land",
+      "willRecheck": "Mera mun athuga þetta aftur",
+      "siteTitle": "Um {{site}}",
+      "paywalled": "Ég get ekki lesið þetta, það er áskriftarmúr",
+      "noTrust": "Ég treysti þessu ekki",
+      "trustTitle": "Þú treystir ekki {{site}}",
+      "trustNever": "Sýndu aldrei {{site}}",
+      "hardToUse": "Vefurinn er erfiður í notkun",
+      "reportTitle": "Viltu líka láta Mera Labs vita um {{site}}?",
+      "reportYes": "Já, senda til Mera Labs",
+      "reportNo": "Nei takk",
+      "reportFootnote": "Aðeins vefurinn og ástæðan þín eru send. Ekkert um þig.",
+      "alsoTell": "Segðu Mera Labs líka frá",
+      "tellMera": "Segðu Mera frá",
+      "tellRoot": "Segðu það með þínum eigin orðum",
+      "tellProfile": "Segðu Mera hvað breyttist",
+      "tellPlace": "Nefndu borg, hérað eða land",
+      "tellSite": "Segðu Mera hvað fór úrskeiðis á vefnum",
+      "tellTrust": "Segðu Mera af hverju þú treystir honum ekki",
+      "tellReport": "Bættu við öllu sem þú vilt fyrir Mera Labs",
+      "answerMistake": "Skráð sem mistök hjá Mera",
+      "answerA11y": "{{row}}, svarað: {{answer}}",
+      "iconLabel": "Hvað er að þessari frétt?",
+      "iconGiven": "Athugasemd send",
+      "toastSaved": "Athugasemd vistuð",
+      "prefillIntro": "Mera sýndi mér frétt sem passar ekki.",
+      "prefillWhat": "Hvað fór úrskeiðis: {{reason}}",
+      "prefillStory": "Frétt frá: {{site}}, {{country}}, á {{language}}.",
+      "prefillChecked": "Yfirfarið af: {{scorer}}",
+      "scorerPhone": "þessum síma",
+      "scorerCloud": "skýi Mera",
+      "sheetHint": "Við fylltum þetta út fyrir þig. Breyttu því sem þú vilt og ýttu svo á Senda.",
+      "sheetWhat": "Hvað gerðist",
+      "sheetNot": "Ekki innifalið: fréttin sjálf, upplýsingarnar þínar eða aðgangurinn þinn.",
+      "toastChanges_one": "{{count}} breyting vistuð",
+      "toastChanges_other": "{{count}} breytingar vistaðar",
+      "toastMistakes_one": "Mistök Mera skráð",
+      "toastMistakes_other": "{{count}} mistök Mera skráð",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Minna af þessu",
+      "answerBigOnly": "Aðeins stórar fréttir",
+      "answerStopped": "Engar fleiri fréttir um þetta",
+      "answerPaywalled": "Áskriftarmúr",
+      "answerSent": "{{answer}} · Sent til Mera Labs",
+      "toastMistakeCount_one": "{{count}} mistök skráð",
+      "toastMistakeCount_other": "{{count}} mistök skráð",
+      "prefillReasonNotAbout": "Fréttin passar ekki við áhugamálið sem hún var sýnd fyrir",
+      "prefillStoryNoLanguage": "Frétt frá: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Frétt frá: {{site}}, á {{language}}.",
+      "prefillStorySiteOnly": "Frétt frá: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Efni sem ég fylgist með",
+    "loading": "Hleð efni…",
+    "generating": "Bý til efni…",
+    "generateMore": "Búa til fleiri",
+    "generatingMore": "Bý til…",
+    "save": "Vista",
+    "discard": "Henda",
+    "discardConfirm": "Já, henda",
+    "discardWarning": "Þetta fjarlægir staðreyndina og allt efni hennar. Ekki er hægt að afturkalla þetta.",
+    "saveAll": "Vista allt ({{count}})",
+    "discardAll": "Henda öllu",
+    "discardAllWarning_one": "Þetta fjarlægir {{count}} staðreynd og allt efni hennar. Ekki er hægt að afturkalla þetta.",
+    "discardAllWarning_other": "Þetta fjarlægir {{count}} staðreyndir og allt efni þeirra. Ekki er hægt að afturkalla þetta.",
+    "delete": "Fjarlægja efni",
+    "undo": "Afturkalla",
+    "settledTitle": "Efni vistað",
+    "settledSummary": "{{count}} efni virkt fyrir þessa staðreynd.",
+    "discardedTitle": "Hent",
+    "discardedSummary": "Þessi staðreynd og efni hennar voru fjarlægð.",
+    "resolveBeforeContinuing": "Veldu aðgerð áður en þú heldur áfram."
+  },
+  "factChoice": {
+    "titleSingle": "Bæta þessu við persónuna þína?",
+    "titleChoose": "Hvað meintirðu?",
+    "add": "Bæta við",
+    "dismiss": "Sleppa",
+    "dismissedTitle": "Ekki bætt við",
+    "dismissedSummary": "Ekkert var vistað. Segðu Mera hvað þú meintir og það reynir aftur.",
+    "expired": "Þetta er úr fyrra spjalli, svo ekki er hægt að bæta þessu við lengur.",
+    "resolveBeforeContinuing": "Veldu túlkun, eða ýttu á Sleppa, áður en þú heldur áfram.",
+    "addAll": "Bæta öllu við ({{count}})",
+    "skipAll": "Sleppa öllu",
+    "addAllA11y": "Bæta öllum {{count}} tillögum við",
+    "skipAllA11y": "Sleppa öllum {{count}} tillögum",
+    "titleReplace": "Skipta þessari staðreynd út?",
+    "replace": "Skipta út",
+    "replacesLabel": "Kemur í stað",
+    "replacesTopics_one": "og 1 efni",
+    "replacesTopics_other": "og {{count}} efni",
+    "replacesNoUndo": "Að skipta út fjarlægir gömlu staðreyndina og efni hennar. Þetta er ekki hægt að afturkalla.",
+    "replacesLoading": "Athuga hvað þetta kemur í stað",
+    "replacesUnavailable": "Mera getur ekki sýnt hvað þetta myndi fjarlægja eins og er. Reyndu aftur eftir smástund.",
+    "keepBoth": "Halda báðum",
+    "titleAlsoAdd": "Bæta þessu líka við?",
+    "pendingHint": "Veldu valkost hér fyrir ofan, eða skrifaðu svarið þitt.",
+    "overlapsLabel": "Skarast við",
+    "overlapsReplaceNote": "Að skipta út myndi fjarlægja hana og efni hennar.",
+    "replaceAll": "Skipta öllu út",
+    "keepAll": "Halda öllu",
+    "replaceAllA11y": "Skipta út með öllum {{count}} tillögum",
+    "keepAllA11y": "Halda staðreyndunum þínum og bæta við öllum {{count}} tillögum"
+  },
+  "conflict": {
+    "title": "Hugsanlegur árekstur",
+    "newLabel": "Nýtt",
+    "existingLabel": "Fyrir",
+    "keepBoth": "Halda báðum",
+    "keepBothPreview": "Báðar staðreyndirnar haldast í prófílnum þínum.",
+    "replaceOld": "Skipta út gamla",
+    "replaceOldPreview": "Fjarlægir: {{statement}}",
+    "merge": "Sameina í eitt",
+    "mergePreview": "Ein staðreynd: {{statement}}",
+    "dismiss": "Hunsa",
+    "dismissPreview": "Engar breytingar.",
+    "mergeEditLabel": "Breyta sameinuðu staðreyndinni",
+    "mergePlaceholder": "Sameinuð fullyrðing",
+    "mergeCancel": "Hætta við",
+    "mergeApply": "Staðfesta sameiningu",
+    "statusKeptBoth": "Héldum báðum staðreyndum",
+    "statusReplaced": "Skiptum út gömlu staðreyndinni",
+    "statusMerged": "Sameinað í eina staðreynd",
+    "statusDismissed": "Hunsað"
+  },
+  "hygiene": {
+    "notificationTitle": "Taka prófílinn þinn til?",
+    "notificationBody_one": "Mera fann {{count}} hreinsun fyrir prófílinn þinn.",
+    "notificationBody_other": "Mera fann {{count}} hreinsanir fyrir prófílinn þinn.",
+    "reviewChip": "Yfirfara",
+    "accept": "Samþykkja",
+    "reject": "Hunsa",
+    "effectTooBroad": "Lækkar vægi þessarar staðreyndar svo hún dragi inn færri fréttir sem varða annað.",
+    "effectStaleTopic": "Hættir við þetta rólega efni.",
+    "effectStaleFact": "Fjarlægir þessa staðreynd. Engin efni hennar eru lengur virk.",
+    "effectIncoherentTopics": "Skiptir þessum efnum út fyrir betri efni fyrir þessa staðreynd.",
+    "appliedTitle": "Hreinsun framkvæmd",
+    "appliedBody": "Prófíllinn þinn var tekinn til. Skoðaðu breytingaskrána til að yfirfara.",
+    "applyFailedTitle": "Tókst ekki að framkvæma hreinsun",
+    "applyFailedBody": "Reyndu aftur síðar.",
+    "effectLocationConflict": "Heldur nýrri staðsetningunni og fjarlægir þá eldri.",
+    "keepBoth": "Halda báðum",
+    "merge": "Sameina",
+    "mergeNote": "Sameining fjarlægir seinni staðreyndina. Ekki er hægt að afturkalla þetta.",
+    "titleDuplicate": "Tvær staðreyndir segja nánast það sama",
+    "titleIncoherentTopics": "Sum efni passa ekki við þessa staðreynd",
+    "titleLocationConflict": "Tveir staðir stangast á",
+    "titleStaleFact": "Staðreynd hefur engin virk efni eftir",
+    "titleStaleTopic": "Efni hefur orðið rólegt",
+    "titleTooBroad": "Ein staðreynd dregur inn of mikið",
+    "titleFollowInstead": "Frétt til að fylgjast með",
+    "effectFollowInstead": "Fylgdar fréttir eru ókeypis og ekkert gervigreindarkerfi les þær.",
+    "keepFact": "Halda henni sem staðreynd",
+    "followInsteadTopicMoves": "Nýjar greinar um {{topic}} fara í Fylgdar fréttir í stað Straumsins þíns.",
+    "followInsteadFactGoes": "{{fact}} fer úr prófílnum þínum og þú getur ekki afturkallað það. Nýjar greinar um {{topic}} fara í Fylgdar fréttir.",
+    "followInsteadDoneTitle": "Fylgist með {{topic}}",
+    "followInsteadDoneBody": "Nýjar greinar lenda í Fylgdum fréttum.",
+    "followInsteadNotificationTitle": "Frétt til að fylgjast með",
+    "followInsteadNotificationBody": "Mera fann eitthvað sem hentar Fylgdum fréttum.",
+    "summary": {
+      "duplicate": "{{fact}} endurtekur {{other}}",
+      "locationConflict": "{{fact}} og {{other}} nefna mismunandi staði",
+      "staleFact": "{{fact}} hefur engin virk efni eftir",
+      "tooBroad": "{{fact}} er mjög víð",
+      "incoherentTopics_one": "{{count}} efni undir {{fact}} passar ekki við það: {{topics}}",
+      "incoherentTopics_other": "{{count}} efni undir {{fact}} passa ekki við það: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" fyllir Strauminn þinn. Viltu fylgjast með því sem frétt?",
+      "followInsteadNoStake": "Mikið er af fréttum um {{topic}}, en engin þeirra breytir neinu fyrir þig, svo Straumurinn sleppir þeim. Viltu fylgjast með því sem frétt til að sjá allt?",
+      "staleTopicNoFeed_one": "Ekkert um {{topic}} hefur birst í straumnum þínum í 1 viku. Það kom úr prófílnum þínum: {{fact}}. Viltu fjarlægja það?",
+      "staleTopicNoFeed_other": "Ekkert um {{topic}} hefur birst í straumnum þínum í {{count}} vikur. Það kom úr prófílnum þínum: {{fact}}. Viltu fjarlægja það?"
+    }
+  },
+  "locations": {
+    "title": "Staðir",
+    "empty": "Bættu við stöðum sem skipta þig máli",
+    "add": "Bæta við stað",
+    "addFirst": "Bæta við stað",
+    "addTitle": "Bæta við stað",
+    "addManualTitle": "Bæta við handvirkt",
+    "searchPlaceholder": "Leita að borg",
+    "searchCountries": "Leita að löndum",
+    "noMatches": "Engir staðir fundust",
+    "searchUnavailable": "Leit er ekki tiltæk eins og er: reyndu aftur eftir smástund.",
+    "addManuallyCta": "Finnurðu ekki staðinn? Bættu honum við handvirkt",
+    "cityLabel": "Borg",
+    "cityPlaceholder": "Skrifaðu nafn borgar",
+    "countryLabel": "Land",
+    "selectCountry": "Veldu land",
+    "roleLabel": "Hvað er þessi staður fyrir þig?",
+    "weightLabel": "Hversu mikið á hann að móta strauminn þinn?",
+    "change": "Breyta",
+    "saveCta": "Vista stað",
+    "until": "Til {{date}}",
+    "roles": {
+      "home": "Heima",
+      "travel": "Ferðalög",
+      "family": "Fjölskylda",
+      "partnerFamily": "Fjölskylda maka",
+      "interest": "Áhugamál",
+      "work": "Vinna"
+    },
+    "weight": {
+      "low": "Lágt",
+      "medium": "Miðlungs",
+      "high": "Hátt"
+    },
+    "toastUpdatedTitle": "Uppfærði staðinn sem var til",
+    "toastUpdatedBody": "Þessi staður var þegar vistaður. Við uppfærðum hann.",
+    "saveFailedTitle": "Tókst ekki að vista staðinn",
+    "saveFailedBody": "Reyndu aftur.",
+    "deleteConfirmTitle": "Fjarlægja þennan stað?",
+    "deleteConfirmBody": "Hann hefur ekki lengur áhrif á fréttastrauminn þinn og birtist ekki í World.",
+    "deleteFailedTitle": "Tókst ekki að fjarlægja staðinn",
+    "deleteFailedBody": "Reyndu aftur.",
+    "footnote": "Hversu mikið af staðbundnum fréttum hver staður gefur. Fjarlægðu eða endurnefndu stað úr ••• valmyndinni.",
+    "intro": "Staðir koma úr staðreyndunum þínum. Bættu einum við hér, eða segðu Mera hvernig staður tengist þér.",
+    "menuA11y": "Valkostir fyrir {{place}}",
+    "relabel": "Endurnefna",
+    "remove": "Fjarlægja",
+    "useForWeather": "Nota fyrir veður"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Flokkur",
+      "event_type": "Tegund frétta",
+      "entity": "Manneskja eða hlutur",
+      "place": "Staður",
+      "publication": "Heimild",
+      "topic": "Efni"
+    },
+    "cardExemptLabel": "Þú síaðir \"{{filter}}\", en við sýnum þetta því þetta eru stórfréttir."
+  },
+  "headlineDepth": {
+    "title": "Helstu fyrirsagnir",
+    "subtitle": "Hversu margar Mera les fyrir þig",
+    "intro": "Mera les stærstu fréttirnar í hverjum flokki og velur þær sem skipta þig máli. Hækkaðu flokk til að sjá fleiri, eða lækkaðu hann til að hafa hlutina þéttari.",
+    "worldwide": "Um allan heim",
+    "optionLabel": "Efstu {{n}}",
+    "usingDefault": "Notar venjulegt gildi, {{n}}.",
+    "customised": "Breytt frá venjulegu gildi, {{n}}. Veldu {{n}} aftur til að fara til baka.",
+    "saveFailedTitle": "Tókst ekki að vista það",
+    "saveFailedBody": "Breytingin þín var ekki vistuð. Reyndu aftur."
+  },
+  "profile": {
+    "updatingAllFacts": "Uppfæri allar staðreyndir",
+    "pleaseWait": "Vinsamlegast bíddu"
+  },
+  "facts": {
+    "screenTitle": "Staðreyndir",
+    "screenSubtitle": "Prófíllinn þinn snýst um það sem hefur áhrif á þig. Annað fylgirðu bara. Ýttu á staðreynd til að sjá efni og fréttir um hana.",
+    "addFact": "Bæta við staðreynd",
+    "page": {
+      "edit": "Breyta",
+      "howMuch": "Hversu mikið hún vegur",
+      "impactfulEmpty": "Engar fréttir um þessa staðreynd síðustu 48 klukkustundir enn sem komið er.",
+      "impactfulHint": "Fréttir sem Mera valdi fyrir þig vegna þessarar staðreyndar.",
+      "menuA11y": "Breyta eða eyða þessari staðreynd",
+      "new": "Nýtt",
+      "nextInterest": "Næsta staðreynd",
+      "reach_one": "{{count}} frétt síðustu 48 klukkustundir",
+      "reach_other": "{{count}} fréttir síðustu 48 klukkustundir",
+      "recentTab": "Nýlegar greinar",
+      "removeChipA11y": "Fjarlægja {{text}}",
+      "showLessHint": "Mera sýnir færri fréttir um þetta. Fjarlægðu eitt til að sjá það eins og áður.",
+      "showLessOf": "Sýna minna af",
+      "showLessPlaceholder": "Bæta við efni",
+      "stillLooking": "Mera leitar að fleiri efnum",
+      "storyCount_one": "{{count}} frétt",
+      "storyCount_other": "{{count}} fréttir",
+      "suggestMore": "Stinga upp á fleiri",
+      "title": "Staðreynd",
+      "topicsTab": "Efni",
+      "filterAll": "Allt",
+      "filterSuggested": "Tillögur",
+      "filterDiscarded": "Sleppt",
+      "filterA11y": "Sýna {{filter}} fréttir",
+      "allHint": "Hver einasta frétt sem þessi staðreynd fann síðustu 48 klukkustundir.",
+      "discardedHint": "Fundust í gegnum þessa staðreynd en sleppt úr straumnum þínum: ekki viðeigandi, falin af síunum þínum, eða þegar lesin.",
+      "discardedEmpty": "Ekkert hefur verið sleppt úr straumnum þínum fyrir þessa staðreynd enn sem komið er.",
+      "deleteTopicA11y": "Eyða {{topic}}",
+      "deleteTopicTitle": "Eyða efni?",
+      "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Daglega straumstillingin þín er tilbúin",
+    "notificationBody": "Mera fór yfir nýlegar líkanir og mislíkanir hjá þér og raðaði upp {{count}} breytingum.",
+    "reviewChip": "Skoða áætlun",
+    "cardTitle": "Daglega straumstillingin",
+    "cardSubtitle": "Skoðaðu breytingarnar og settu í gang það sem þú samþykkir.",
+    "autoSection": "Stillingar",
+    "reviewSection": "Þarf álit þitt",
+    "conflictsLabel": "Hefur líka áhrif á fréttir sem þér líkaði:",
+    "apply": "Beita áætlun",
+    "notNow": "Ekki núna",
+    "discard": "Henda áætlun",
+    "discardConfirm": "Henda þessari áætlun? Þessar tillögur koma ekki aftur.",
+    "discardConfirmYes": "Henda",
+    "discardConfirmNo": "Geyma",
+    "appliedToast": "{{count}} breytingar settar í gang",
+    "appliedTitle": "Straumurinn stilltur",
+    "empty": "Ekkert til að stilla eins og er.",
+    "optionApply": "Beita",
+    "optionSkip": "Sleppa"
+  },
+  "pin": {
+    "lockTitle": "Mera er læst",
+    "incorrect": "Rangt PIN-númer. Reyndu aftur.",
+    "lockedTryAgain": "Of margar tilraunir. Reyndu aftur eftir {{time}}",
+    "forgot": "Gleymdirðu PIN-númerinu?",
+    "forgotTitle": "Gleymdirðu PIN-númerinu?",
+    "forgotBody": "Skráðu þig inn aftur með reikningnum þínum til að setja nýtt PIN-númer.",
+    "forgotOffline": "Til að endurstilla PIN-númerið þarf nettengingu til að senda innskráningarkóða. Tengdu þig við netið og reyndu aftur.",
+    "forgotConfirm": "Skráðu þig inn aftur",
+    "setupTitle": "Veldu 4 stafa PIN-númer",
+    "setupSubtitle": "Þú notar það til að opna Mera í þessum síma.",
+    "confirmTitle": "Sláðu það inn aftur",
+    "mismatch": "PIN-númerin pössuðu ekki saman. Byrjaðu aftur.",
+    "startOver": "Byrja aftur"
+  },
+  "security": {
+    "requirePinTitle": "Krefjast PIN-númers",
+    "lockEnabledTitle": "PIN-opnun kveikt",
+    "lockEnabledDescription": "Þú slærð inn PIN-númerið þegar þú opnar Mera.",
+    "lockDisabledTitle": "PIN-opnun slökkt",
+    "lockDisabledDescription": "Mera opnast án PIN-númers. PIN-númerinu þínu hefur verið eytt.",
+    "changePin": "Breyta PIN-númeri",
+    "verifyCurrentTitle": "Sláðu inn núverandi PIN-númer",
+    "verifyCurrentSubtitle": "Staðfestu núverandi PIN-númer til að halda áfram",
+    "pinChangedTitle": "PIN-númeri breytt",
+    "pinChangedDescription": "PIN-númerinu þínu hefur verið breytt.",
+    "blurImagesTitle": "Þoka myndir"
+  },
+  "display": {
+    "screenTitle": "Skjár",
+    "sectionText": "Texti",
+    "sectionVisuals": "Myndefni",
+    "textSizeTitle": "Textastærð",
+    "textSizeDescription": "Bætist ofan á textastærð símans.",
+    "textSizePreviewHeadline": "Markaðir stöðugir þegar viðræður hefjast aftur",
+    "textSizePreviewBody": "Stutt sýnishorn af meginmáli, í þeirri stærð sem þú valdir.",
+    "textSizeA11y": "Textastærð, {{label}}",
+    "textSizeStepCompact": "Þétt",
+    "textSizeStepDefault": "Sjálfgefið",
+    "textSizeStepLarge": "Stórt",
+    "textSizeStepLarger": "Stærra",
+    "sectionStartup": "Þegar Mera opnast",
+    "startupTabA11y": "Upphafsflipi, {{label}}",
+    "liteModeTitle": "Léttur hamur",
+    "liteModeDescription": "Rólegri bakgrunnur og færri brellur. Léttara fyrir eldri síma og rafhlöðu.",
+    "appearanceDark": "Dökkt",
+    "appearanceHint": "Byrjar eins og síminn er stilltur. Valið þitt helst.",
+    "appearanceLight": "Ljóst",
+    "appearanceTitle": "Útlit",
+    "blurHint": "Mýkir myndir með greinum í öllu forritinu.",
+    "minimapHint": "Ræma af stuttum línum vinstra megin við Straumið: hvítt fyrir spjöld sem þú hefur séð, appelsínugult fyrir ný. Dragðu hana til að hoppa.",
+    "minimapTitle": "Smákort af Straumi",
+    "openOn": "Opna á",
+    "sectionFeed": "Straumur",
+    "meraButtonTitle": "Mera-hnappur",
+    "meraButtonHint": "Veldu lit fljótandi Mera-hnappsins. Hann helst eins í ljósum og dökkum ham."
+  },
+  "freeTier": {
+    "seePlans": "Sjá áskriftir"
+  },
+  "consent": {
+    "title": "Áður en þú heldur áfram",
+    "body": "Við höfum uppfært skilmála þjónustunnar og persónuverndarstefnuna. Skoðaðu þá og samþykktu til að halda áfram að nota Mera.",
+    "termsLink": "Skilmálar þjónustunnar",
+    "privacyLink": "Persónuverndarstefna",
+    "accept": "Samþykkja og halda áfram",
+    "accepting": "Vista…",
+    "errorDescription": "Athugaðu nettenginguna og reyndu aftur.",
+    "retry": "Reyna aftur",
+    "welcomeBody": "Ýttu á \"Samþykkja og halda áfram\" til að samþykkja skilmála þjónustunnar og persónuverndarstefnuna.",
+    "deviceNotice": {
+      "appAttest": "Mera skráir þig inn með þessum síma. Apple staðfestir að þetta sé raunverulega Mera-forritið í alvöru iPhone, til að stöðva falsaða aðganga. Við geymum innskráningarskrá meðan þú átt aðgang.",
+      "playIntegrity": "Mera skráir þig inn með þessum síma. Google staðfestir að þetta sé raunverulega Mera-forritið í alvöru Android síma, til að stöðva falsaða aðganga. Við geymum innskráningarskrá, ekki auðkenni símans.",
+      "generic": "Mera skráir þig inn með þessum síma. Við geymum innskráningarskrá fyrir þennan síma meðan þú átt aðgang."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Hvernig Mera virkar",
+    "menuTitle": "Kynntu þér Mera",
+    "menuSubtitle": "Stuttar leiðbeiningar um hvernig forritið hugsar. Byrjaðu hvar sem er.",
+    "sectionBasic": "Byrjaðu hér",
+    "sectionAdvanced": "Farðu dýpra",
+    "progress": "{{done}} af {{total}} lokið",
+    "advancedLockedTitle": "Farðu dýpra",
+    "advancedLockedBody_one": "Ljúktu við {{count}} leiðbeiningu í viðbót og þær háþróuðu opnast.",
+    "advancedLockedBody_other": "Ljúktu við {{count}} leiðbeiningar í viðbót og þær háþróuðu opnast.",
+    "slideCount_one": "{{count}} spjald",
+    "slideCount_other": "{{count}} spjöld",
+    "completedBadge": "Lokið",
+    "empty": "Ekkert hér ennþá.",
+    "close": "Loka",
+    "skip": "Sleppa",
+    "back": "Til baka",
+    "next": "Næst",
+    "done": "Lokið",
+    "continueAnyway": "Halda áfram samt",
+    "slideProgress": "Spjald {{current}} af {{total}}",
+    "askMera": "Spyrja Mera",
+    "chatIntro": "Spurðu mig hvað sem er um hvernig Mera virkar. Ég get útskýrt, en ég get ekki breytt neinu héðan.",
+    "hintReveal": "Ýttu á hvert þeirra.",
+    "hintRevealSome": "Ýttu á að minnsta kosti {{count}}.",
+    "hintChoose": "Veldu eitt.",
+    "hintSort": "Ýttu á spjald, ýttu svo þar sem það á heima.",
+    "hintSortPick": "Ýttu nú þar sem það á heima.",
+    "hintBeforeAfter": "Ýttu til að snúa því við.",
+    "beforeLabel": "Stutta útgáfan",
+    "afterLabel": "Það sem er raunverulega satt",
+    "sortDone": "Þetta eru þau öll.",
+    "chapters": {
+      "facts": {
+        "title": "Staðreyndir þínar móta strauminn þinn",
+        "subtitle": "Prófíllinn þinn er fyrir það sem snertir þig. Annað fylgirðu bara.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Staðreynd er ein sönn setning",
+            "body": "Prófíllinn þinn er fyrir það sem snertir þig, svo staðreynd er ein sönn setning um líf þitt. \"Ég er hjúkrunarfræðingur.\" \"Ég bý í Utrecht.\" \"Ég á lítið barn.\" Stutt og sönn. Það er öll hugmyndin.",
+            "ask": "Hvað telst sem staðreynd í Mera?"
+          },
+          "where-from": {
+            "headline": "Hvaðan staðreyndir koma",
+            "body": "Þú þarft aldrei að fylla út eyðublað.",
+            "steps": {
+              "0": "Þú talar við Mera og það hlustar eftir því sem varir.",
+              "1": "Þú segir það beinum orðum: \"Ég flutti til Lissabon.\"",
+              "2": "Þú getur bætt þeim við eða eytt þeim á flipanum Þú."
+            }
+          },
+          "to-topics": {
+            "headline": "Staðreyndir verða að efni til að leita að",
+            "body": "\"Ég er hjúkrunarfræðingur\" verður að leitarorðum: mönnun á sjúkrahúsum, laun hjúkrunarfræðinga, heilbrigðisstefna. Þessi orð eru send út til að finna fréttir. Síðan les gervigreind Mera það sem kemur til baka með tilliti til staðreynda þinna og metur áhrifin á þig."
+          },
+          "sort-them": {
+            "headline": "Hver af þessum er staðreynd?",
+            "body": "Pikkaðu á spjald og pikkaðu svo þar sem það á heima.",
+            "sort": {
+              "buckets": {
+                "fact": "Staðreynd",
+                "not-fact": "Ekki staðreynd"
+              },
+              "cards": {
+                "nurse": "Ég er hjúkrunarfræðingur",
+                "utrecht": "Ég bý í Utrecht",
+                "headline": "Fréttin um lestarverkfallið",
+                "mood": "Mér leiðist í dag"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Sumar staðreyndir skipta meira máli en aðrar",
+            "body": "Á flipanum Þú opnar þú staðreyndirnar þínar og pikkar á það sem Mera veit um þig til að hækka eða lækka vægi þess, orða það upp á nýtt eða fjarlægja það. Að lækka vægi er mildara en að eyða, og oftast betra fyrsta skref.",
+            "ask": "Hvernig breyti ég því hversu mikilvæg ein af staðreyndunum mínum er?"
+          },
+          "your-profile": {
+            "body": "Allt sem Mera notar til að finna það sem hefur áhrif á þig, á einum stað. Pikkaðu á hvert atriði.",
+            "headline": "Prófíllinn þinn",
+            "reveal": {
+              "facts": {
+                "label": "Staðreyndir",
+                "text": "Réttar setningar um það sem hefur áhrif á þig. Hver og ein finnur sín eigin umfjöllunarefni."
+              },
+              "places": {
+                "label": "Staðir",
+                "text": "Þar sem þú býrð, vinnur og ferðast. Þeir færa þér staðbundnar fréttir og bæta löndum sínum við Heimurinn."
+              },
+              "show-less": {
+                "label": "Sjá minna af",
+                "text": "Umfjöllunarefni sem þú afþakkaðir innan staðreyndar. Mera sýnir færri fréttir um þau."
+              },
+              "sources": {
+                "label": "Heimildir",
+                "text": "Miðlar sem þú kýst, þeir sem þú faldir úr straumnum þínum og þeir sem þú borgar fyrir."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Prófíllinn þinn er fyrir það sem hefur áhrif á þig. Allt annað fylgir þú bara.",
+            "headline": "Prófíll eða frétt?",
+            "reveal": {
+              "follow": {
+                "label": "Mér finnst Formúla 1 skemmtileg",
+                "text": "Hún hefur ekki áhrif á þig, svo þú fylgist með henni bara. Að fylgja er ókeypis og ótakmarkað, og engin gervigreind les fréttir sem þú fylgist með."
+              },
+              "profile": {
+                "label": "Ég er að fara til Mónakó",
+                "text": "Þetta hefur áhrif á þig, svo það fer í prófílinn þinn. Gervigreind Mera les fréttirnar með tilliti til þess og reiknar út áhrifin á ferðina þína."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Að lesa straumnum",
+        "subtitle": "Þar sem fréttir dagsins eru, og hvernig þær færast til.",
+        "slides": {
+          "two-lists": {
+            "headline": "Tvær sýnir, einn straumur",
+            "body": "Straumurinn sýnir fréttirnar sem Mera valdi fyrir þig. Samfelldur straumur er einn langur listi, með þær mikilvægustu efst. Skiptur straumur raðar sömu fréttum eftir staðreynd. Fréttir, með því að strjúka til hliðar, geymir þær fréttir í þróun sem þú fylgist með.",
+            "ask": "Hver er munurinn á samfelldum og skiptum straumi?"
+          },
+          "nothing-removed": {
+            "headline": "Engu er nokkurn tímann eytt",
+            "body": "Lesirðu spjald hverfur það ekki. Það sekkur. Þetta er einn samfelldur listi, ekki hlutar skornir í sundur af skilrúmum. Spjöld reka hægt niður fyrir þau nýrri þegar þú flettir.",
+            "steps": {
+              "0": "Fremst: allt sem þú hefur ekki séð enn.",
+              "1": "Næst: séð, en ekki opnað.",
+              "2": "Neðst: þegar lesið. Engin skil, bara neðar á sama lista."
+            },
+            "beforeAfter": {
+              "before": "Áður en þú last það: spjaldið situr efst ásamt öllu öðru nýju.",
+              "after": "Eftir að þú last það: sama spjaldið, enn til staðar, bara raðað neðar á listann. Skrunaðu niður og þú getur lesið það aftur hvenær sem þú vilt."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "„Lesið“ nær lengra en þú heldur",
+            "body": "Pikkaðu á minnst tvennt til að sjá hvað telst með.",
+            "reveal": {
+              "open": {
+                "label": "Opna það",
+                "text": "Að opna alla fréttina telst með, sem kemur ekki á óvart."
+              },
+              "dwell": {
+                "label": "Bara að horfa",
+                "text": "Spjald sem situr almennilega á skjánum í eina og hálfa sekúndu telst líka. Hröð skrun framhjá gerir það ekki."
+              },
+              "act": {
+                "label": "Bregðast við því",
+                "text": "Þumall, vistun, að fylgja fréttinni eða senda hana á Mera telst allt sem lesið."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Röðin helst kyrr meðan þú lest",
+            "body": "Mera reiknar út röðina einu sinni, þegar þú opnar appið eða dregur niður til að endurnýja, og lætur hana síðan í friði. Ekkert raðast upp á nýtt undir þumlinum þínum hálfa leið niður listann."
+          },
+          "why-this-one": {
+            "headline": "Af hverju þessi?",
+            "body": "Hvert spjald ber stutta línu sem segir af hverju það barst þér, og orð um hversu mikilvægt það virðist vera. Ef ástæðan virðist röng er það gagnlegasta sem þú getur sagt Mera.",
+            "ask": "Hvaðan kemur ástæðan undir frétt?"
+          },
+          "quiet-by-design": {
+            "headline": "Rólegur straumur af ásettu ráði",
+            "body": "Mera telur ekki fyrir þér meðan þú lest. Pikkaðu á bæði til að sjá hvernig hvor sýn helst róleg.",
+            "ask": "Af hverju sýnir straumurinn ekki hversu margar fréttir komu inn?",
+            "reveal": {
+              "feed": {
+                "label": "Straumurinn",
+                "text": "Mera-hnappurinn hreyfist meðan Mera les og er kyrr annars. Það er eina merkið um að eitthvað sé sótt."
+              },
+              "continuous": {
+                "label": "Samfelldur straumur",
+                "text": "Mera-táknið efst breytir um lit meðan Mera les og er kyrrt annars. Það er eina merkið um að eitthvað sé sótt."
+              },
+              "sectioned": {
+                "label": "Skiptur straumur",
+                "text": "Sömu fréttir raðaðar eftir staðreynd, einn hluti fyrir hverja staðreynd í prófílnum þínum, með ólesnar fréttir fyrst."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Það er allt í lagi að klárast",
+            "body": "Þegar ekkert nýtt er eftir segir Mera það og hættir. Hann fyllir ekki listann til að halda þér að skruna. Allt sem þú hefur þegar lesið er enn neðar, ef þú vilt það."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Kenna Mera",
+        "subtitle": "Tveir þumlar, ein ástæða og afturköllun.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Tveir þumlar",
+            "body": "Hver frétt hefur „Mér líkar þetta“ og „Ekki fyrir mig“. Þetta er það fljótlegasta að pikka á, og eitt og sér það minnst gagnlega."
+          },
+          "bare-thumb": {
+            "headline": "Þumall einn og sér er hent",
+            "body": "Þetta kemur fólki á óvart, svo rétt er að segja það skýrt.",
+            "steps": {
+              "0": "Þú pikkar á þumal.",
+              "1": "Lítið spjald opnast og spyr hvað það var um.",
+              "2": "Segir þú ekkert, þá er ekkert vistað."
+            },
+            "ask": "Af hverju breytir þumall niður einn og sér engu?"
+          },
+          "the-reason": {
+            "headline": "Ástæðan er gagnlegi hlutinn",
+            "body": "Hvað af þessu breytir straumnum þínum í raun?",
+            "choose": {
+              "just-thumb": {
+                "label": "Þumall niður og ekkert annað",
+                "feedback": "Ekkert breytist. Mera getur ekki greint hvort það var efnið, miðillinn eða bara dagurinn."
+              },
+              "thumb-plus-reason": {
+                "label": "Þumall niður og „of mikið um þetta fótboltalið“",
+                "feedback": "Það er rétta leiðin. Nú er eitthvað sérstakt til að bregðast við."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Afturköllun er alltaf við höndina",
+            "body": "Hver breyting sem gerð er út frá endurgjöf sýnir stutta staðfestingu með Afturkalla við hliðina. Pikkaðu á hana og það er eins og ekkert hafi gerst."
+          },
+          "it-adds-up": {
+            "headline": "Litlar leiðréttingar skila meiru en stórar",
+            "body": "Þú þarft ekki að laga allan prófílinn í einni lotu. Tvær eða þrjár hreinskilnar leiðréttingar yfir viku færa strauminn lengra en ein löng lota gerir nokkru sinni.",
+            "ask": "Hversu fljótt birtist endurgjöfin mín í straumnum?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Persónuvernd þín",
+        "subtitle": "Hvað fer úr þessum síma og hvað aldrei.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Hlutinn um þig er geymdur hér",
+            "body": "Staðreyndirnar þínar, fréttirnar sem þú fylgist með, staðirnir þínir og allt sem þú hefur lesið eru geymt í þessum síma. Þjónar Mera geyma ekkert afrit, þess vegna eyðir útskráning prófílnum þínum. Í nýjum síma getur Afritun fært hann til baka."
+          },
+          "what-leaves": {
+            "headline": "Hvað fer í raun út",
+            "body": "Helstu atriðin, og af hverju hvert þeirra fer út.",
+            "steps": {
+              "0": "Stuttar efnisfrasar, svo það sé eitthvað til að bera fréttir saman við.",
+              "1": "Hvernig þú skráir þig inn, sem er þessi sími, og hvaða áskrift þú ert með.",
+              "2": "Greinarnar sem síminn þinn biður um, og dulkóðaði textinn sem Mera sendir til að vera lesinn fyrir þig, taldur á dag til að beita áskriftinni þinni."
+            },
+            "ask": "Hvað sendir appið á þjóna þína?"
+          },
+          "cloud-is-default": {
+            "headline": "Sjálfgefið er dulkóðað ský",
+            "body": "Að lesa heilan dag af fréttum krefst talsverðrar hugsunar, og flestir símar vildu helst sleppa því. Þess vegna fer sú vinna sjálfgefið fram í skýinu.",
+            "beforeAfter": {
+              "before": "Útgáfan sem við vildum helst segja þér: síminn þinn gerir þetta allt, alltaf.",
+              "after": "Það sem er í raun satt: sjálfgefið fer hugsunin fram í skýinu, dulkóðuð í þessum síma og opnuð aðeins innan lokaðs hólfs. Rofi í stillingunum gerir þér kleift að breyta þessu. Við viljum frekar segja það en láta þig gera ráð fyrir öðru."
+            }
+          },
+          "on-device-option": {
+            "headline": "Í tækinu, ef þú vilt",
+            "body": "Opnaðu Stillingar, og síðan Mera samskiptareglur, til að færa vinnsluna yfir í þennan síma. Gervigreindin sem les fréttirnar þínar keyrir þá hér í stað þess að vera í skýinu. Efnisfrasarnir þínir fara samt út til að sækja fréttir, og innskráning krefst enn þessa síma. Fyrst þarf að sækja líkan, það þarf tiltölulega nýjan síma og það er merkjanlega hægara, sem er einmitt ástæðan fyrir því að það er ekki sjálfgefið."
+          },
+          "what-we-keep": {
+            "headline": "Það sem við geymum",
+            "body": "Hvaða áskrift þú ert með. Fjöldi greina sem sendar hafa verið til þín á hverjum degi, hversu mikinn dulkóðaðan texta Mera sendi til lestrar fyrir þig og í hversu mörgum beiðnum (aldrei textann sjálfan), hvenær þú náðir daglegum lestrarmörkum áskriftarinnar og hvaða daga þú notaðir Mera, geymt í 90 daga. Tilkynningatímar þínir, tungumál og val á vinnslu. Svör sem þú sendir við spurningum Mera teymisins. Innskráningarskrá fyrir þennan síma, eytt með aðganginum þínum. Efnisorð eru geymd í skyndiminni aðeins eftir textanum, án þess að nokkuð skrái hver spurði um þau, og þeim er eytt eftir fjórtán daga án notkunar.",
+            "ask": "Hvað geymir Mera um mig á þjónum sínum?"
+          }
+        }
+      },
+      "following": {
+        "title": "Að fylgjast með frétt",
+        "subtitle": "Haltu einni frétt í sjónmáli þegar hún þróast.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Fyrir allt annað sem þér líkar",
+            "body": "Lið, listamaður, kosningar, stormur. Fylgstu með því einu sinni og nýjar greinar safnast saman á einum stað. Að fylgjast með er ókeypis og ótakmarkað og engin gervigreind les fréttir sem þú fylgist með."
+          },
+          "two-ways-in": {
+            "headline": "Tvær leiðir til að byrja",
+            "body": "Báðar leiðir enda á sama stað.",
+            "steps": {
+              "0": "Opnaðu ••• valmyndina á grein og pikkaðu á Fylgjast með þessari frétt.",
+              "1": "Eða pikkaðu á Mera hnappinn og segðu hvað þú vilt fylgjast með."
+            },
+            "ask": "Hvernig fylgist ég með frétt?"
+          },
+          "pick-the-scope": {
+            "headline": "Hversu víð á hún að vera?",
+            "body": "Mera býður upp á þrjár eða fjórar stærðir og þú pikkar á eina. Ekkert er fylgt eftir fyrr en þú gerir það. Hvaða myndir þú velja fyrir dómsmál?",
+            "choose": {
+              "narrow": {
+                "label": "Bara þessi réttarhöld",
+                "feedback": "Þröngt og rólegt. Þú færð dóminn og lítið annað."
+              },
+              "medium": {
+                "label": "Þessi réttarhöld og áfrýjanirnar í kringum þau",
+                "feedback": "Gott millivegur. Þetta er sá sem flestir vilja."
+              },
+              "wide": {
+                "label": "Allt hneykslið sem það kom upp úr",
+                "feedback": "Víð. Þú færð mikið, þar á meðal hluti sem tengjast aðeins lauslega."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Það safnar, það nöldrar ekki",
+            "body": "Nýjar þróanir safnast á tímalínu fréttarinnar með litlum fjölda við hliðina. Ef fréttin þagnar segir Mera það frekar en að búa til uppfærslu til að fylla í eyðuna."
+          },
+          "stop-following": {
+            "headline": "Að hætta er einn smellur",
+            "body": "Opnaðu fréttina og hættu að fylgjast með. Safnaða tímalínan fer með, svo ef þú vildir bara taka hlé er gott að vita að þetta er eyðing en ekki bið.",
+            "ask": "Hvað gerist við tímalínuna ef ég hætti að fylgjast með frétt?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Heimurinn",
+        "subtitle": "Sömu fyrirsagnir og allir aðrir fá.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Viljandi ekki um þig",
+            "body": "Heimurinn er eini staðurinn þar sem Mera notar ekki prófílinn þinn. Ekkert hér er metið fyrir þig, það eru engar ástæður gefnar og ekkert er lært af því sem þú opnar hér. Bara það sem fréttastofur hvers lands eru með í forsíðu. Miðillinn sem birtist fyrir hverja frétt og röðin fer eftir tungumálinu þínu og lestrarskorinu.",
+            "ask": "Af hverju er Heimurinn ekki sérsniðinn?"
+          },
+          "the-chips": {
+            "headline": "Ein síða fyrir hvert land",
+            "body": "Mera býr síðurnar til fyrir þig og þú getur breytt þeim.",
+            "steps": {
+              "0": "Heimurinn kemur fyrst nema þú færir hann.",
+              "1": "Síðan land þitt og lönd staðanna þinna, og á eftir þeim þau lönd sem þú hefur bætt við handvirkt."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Að bæta við landi",
+            "body": "Hvar bætir þú landi við Heiminn?",
+            "choose": {
+              "places": {
+                "label": "Staðirnir þínir",
+                "feedback": "Staðirnir þínir bæta löndum sínum við sjálfkrafa. Fyrir önnur lönd, haltu inni nafni síðu í haus Heimsins."
+              },
+              "sources": {
+                "label": "Löng ýting á nafn síðu í Heiminum",
+                "feedback": "Rétt. Haltu inni nafni síðu, leitaðu síðan að landinu og bættu því við."
+              },
+              "settings": {
+                "label": "Stillingar",
+                "feedback": "Nei. Stillingar er síða á Þú-flipanum og lönd eru ekki þar."
+              }
+            }
+          },
+          "search": {
+            "headline": "Leit í fréttum",
+            "body": "Leitartáknið í haus Heimsins leitar í nýlegum fyrirsögnum, um síðustu tvo daga, ekki í safni. Það er fyrir „hvað gerðist með þetta“, ekki fyrir rannsóknir."
+          },
+          "hide-a-chip": {
+            "headline": "Of mörg lönd",
+            "body": "Haltu inni nafni síðu og pikkaðu síðan á x við land til að fela síðu þess. Ef landið kemur frá einum af stöðunum þínum helst staðurinn í prófílnum þínum og aðeins síðan fer.",
+            "ask": "Hvernig fjarlægi ég landssíðu úr Heiminum?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Að velja heimildir",
+        "subtitle": "Stjörnur, merki og að fela heimild úr straumnum þínum.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Hvar heimildir eru",
+            "body": "Einn skjár fyrir hvern miðil sem þú valdir.",
+            "steps": {
+              "0": "Þú-flipinn, síðan Heimildir.",
+              "1": "„Ekki valið“ í ••• valmynd greinar tekur gildi strax, með Afturkalla, og miðillinn birtist þá í Heimildum."
+            },
+            "ask": "Hvar stjórna ég hvaða heimildir ég sé?"
+          },
+          "the-two-badges": {
+            "headline": "Aðeins tvö merki eru til",
+            "body": "Pikkaðu á hvert þeirra til að sjá hvað það þýðir og hvað það þýðir ekki að það vanti.",
+            "reveal": {
+              "government": {
+                "label": "Stjórnvaldsheimild",
+                "text": "Útgefandinn er stjórnvaldsstofnun. Gott að vita þegar þú lest opinbera yfirlýsingu um opinbert málefni."
+              },
+              "regulator": {
+                "label": "Opinber stofnun",
+                "text": "Eftirlitsaðili eða opinber stofnun: heilbrigðisyfirvöld, samgönguöryggisnefnd, seðlabanki."
+              },
+              "everything-else": {
+                "label": "Ekkert merki",
+                "text": "Allt annað, sem er nánast allt. Það er ekki gæðamat og það að merki vanti segir ekkert slæmt um útgefanda."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Stjörnumerktu miðil",
+            "body": "Opnaðu land og hver miðill er með stjörnu. Stjarna færir hann ofar í strauminn þinn.",
+            "ask": "Hver er munurinn á „Valið“ og „Ekki valið“?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Ekki valið felur hann úr straumnum þínum",
+            "body": "Merktu miðil sem Ekki valið og fréttir hans hverfa úr straumnum þínum. Heimurinn og tengdar fréttir geta samt sýnt þær. Pikkaðu á hvert spjald og settu það þar sem það á heima.",
+            "steps": {
+              "0": "Stjarna: sýnt ofar.",
+              "1": "Ekki valið: falið úr straumnum þínum.",
+              "2": "Þú getur hreinsað hvort sem er í Heimildum."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Sýnt ofar",
+                "gone": "Falið úr straumnum þínum"
+              },
+              "cards": {
+                "down-arrow": "Stjarnan",
+                "mute": "Ekki valið"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Sía út hluti",
+        "subtitle": "Hvernig „ekki áhugavert“ virkar í raun.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Þrjár hillur á einum skjá",
+            "body": "Skjárinn Ekki áhugavert geymir allt sem þú hefur beðið Mera um að halda frá þér.",
+            "steps": {
+              "0": "Orð og hlutir sem þú hefur falið.",
+              "1": "Efni sem þú sérð minna af.",
+              "2": "Heimildir sem þú merktir Ekki valið."
+            },
+            "ask": "Hvar get ég séð allt sem ég hef síað út?"
+          },
+          "exact-match": {
+            "headline": "Sía passar nákvæmlega við eitt",
+            "body": "Síur eru ekki leit. Staðarsía passar við þann stað og heimildarsía passar við þá heimild. Þær bera nákvæmt gildi saman við eitt svið fréttar, sem gerir þær fyrirsjáanlegar, og það er einmitt þess vegna sem næsta spjald skiptir máli."
+          },
+          "made-from-a-story": {
+            "headline": "Hvaðan þær nákvæmu koma",
+            "body": "Þú vilt hætta að heyra um einhvern tiltekinn stað. Hvað virkar í raun?",
+            "choose": {
+              "type-it": {
+                "label": "Skrifa staðarnafnið inn á síunarskjáinn",
+                "feedback": "Það er geymt sem orð en ekki sem staður. Gagnlegt, en víðara en þú ætlaðir."
+              },
+              "from-an-article": {
+                "label": "Segja það um frétt sem þú ert að skoða",
+                "feedback": "Já. Segðu Mera það í spjallinu eða notaðu endurgjöfarspjaldið á fréttinni sjálfri. Síunin er búin til út frá raunverulegum stað fréttarinnar, svo hún passar nákvæmlega."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Skrifaðar síur eru orð",
+            "body": "Þú getur bætt einni við handvirkt og hún er raunverulega gagnleg: hún grípur orðasamband hvar sem það kemur fyrir. Hún getur bara ekki verið staður eða heimild, því nafn sem þú skrifaðir myndi nánast aldrei passa nákvæmlega við það sem er geymt."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Sumar dofna, aðrar standa",
+            "body": "Það fer eftir því hversu fast þú sagðir það, ekki hvaðan það kom.",
+            "beforeAfter": {
+              "before": "Mjúk sía, „aðeins minna af þessu“, víkur eftir þrjátíu daga. Smekkur breytist.",
+              "after": "Hörð sía (harði rofinn þegar þú bætir síu við handvirkt, eða þöggun heimildar) rennur aldrei út og stendur þar til þú fjarlægir hana sjálf."
+            },
+            "ask": "Koma það sem ég sía út einhvern tíma aftur?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Að tala við Mera",
+        "subtitle": "Hraðasta leiðin til að breyta nánast öllu.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera er á öllum síðum",
+            "body": "Hnappurinn Mera neðst hægra megin opnar spjallið, byrjandi á síðunni sem þú ert á.",
+            "ask": "Hvar finn ég spjallið við Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Byrjaðu á að spyrja hvað það veit",
+            "body": "\"Hvað veistu um mig?\" sýnir þér listann sem það vinnur í raun eftir. Þetta er fljótlegasta leiðin til að finna eina úrelta staðreynd sem hefur laumast um í straumnum þínum í mánuð."
+          },
+          "say-it-plainly": {
+            "headline": "Segðu það eins og við manneskju",
+            "body": "Engar skipanir, engin sérstök setningafræði. Ýttu á nokkur dæmi.",
+            "steps": {
+              "0": "Þú segir það einfaldlega.",
+              "1": "Mera finnur út hvaða stillingar það þýðir.",
+              "2": "Þú staðfestir eða gerir það ekki."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Minna af fótbolta, takk\"",
+                "text": "Mera breytir því í efni sem er slökkt á og sýnir þér breytinguna áður en hún er tekin í gildi."
+              },
+              "more-of": {
+                "label": "\"Ég er farinn að hjóla\"",
+                "text": "Það verður að nýrri staðreynd, og nokkrum atriðum til að leita að."
+              },
+              "moved": {
+                "label": "\"Ég flutti til Lissabon\"",
+                "text": "Gamli staðurinn er felldur úr gildi og nýi bættur við, venjulega sem ein tillaga sem þú staðfestir einu sinni."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Ekkert gerist fyrr en þú ýtir",
+            "body": "Þegar Mera ákveður að eitthvað eigi að breytast, setur það breytinguna upp sem spjald og stoppar. Hvað gerist ef þú skrifar \"já, gerðu það\" í staðinn fyrir að ýta á spjaldið?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Það tekur breytinguna gildi",
+                "feedback": "Nei. Skrifað samþykki telst ekki samþykki hér. Snertingin er það."
+              },
+              "waits-for-your-tap": {
+                "label": "Ekkert. Spjaldið bíður enn þar",
+                "feedback": "Rétt. Spjaldið býður venjulega upp á val um umfang sem aðeins þú getur tekið, svo það bíður eftir snertingunni."
+              }
+            },
+            "ask": "Af hverju setti Mera ekki breytinguna í gildi sem ég sagði já við?"
+          },
+          "written-down": {
+            "headline": "Hver breyting er skráð",
+            "body": "Breytingar sem hafa verið gerðar eru skráðar með því hvernig var áður, hvernig hún varð og hvaðan breytingin kom: spjalli, endurgjöf, tillögu eða þér. Ekkert sem Mera gerir við prófílinn þinn er ósýnilegt."
+          },
+          "take-it-back": {
+            "headline": "Og flest af þessu er hægt að taka til baka",
+            "body": "Til að sjá skrána, opnaðu Stillingar, síðan Mera-samskiptareglur, síðan Breytingaskrá persónu.",
+            "beforeAfter": {
+              "before": "Breyting á vægi, bætt við efni, sía sem þú fjarlægðir: þessu fylgir Afturkalla sem setur hlutina aftur nákvæmlega eins og þeir voru.",
+              "after": "Fáeinar breytingar er ekki hægt að afturkalla og það kemur fram: að eyða staðreynd við hreinsun, eða fjarlægja stað, hendir því sem þyrfti til að endurheimta hana. Þær eru í skránni án Afturkalla við hlið sér."
+            },
+            "ask": "Hvernig afturkalla ég einhverju sem Mera breytti í prófílnum mínum?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Skjárinn Mera-samskiptareglur",
+        "subtitle": "Nokkrir rofar, og hvað hver þeirra gerir í raun.",
+        "slides": {
+          "one-screen": {
+            "headline": "Hvar rofarnir eru",
+            "body": "Nokkrir smellir hvaðan sem er í appinu.",
+            "steps": {
+              "0": "Þú-flipinn, síðan Stillingar.",
+              "1": "Mera-samskiptareglur."
+            },
+            "ask": "Hvar er skjárinn Mera-samskiptareglur?"
+          },
+          "processing-mode": {
+            "headline": "Vinnsluhamur",
+            "body": "Hér fer hugsunin fram. Ýttu á bæði.",
+            "reveal": {
+              "cloud": {
+                "label": "Ský (sjálfgefið)",
+                "text": "Gögnin þín eru dulkóðuð í þessum síma, opnuð aðeins inni í lokuðu umhverfi og dulkóðuð aftur á leiðinni til baka. Hratt, og virkar í hvaða síma sem er. Appið athugar ekki umhverfið hjá framleiðanda flíssins áður en hver beiðni er send, sem Algengar spurningar okkar segja berum orðum. Þú getur gert þá athugun sjálf/ur í Stillingum, undir Mera-samskiptareglur."
+              },
+              "on-device": {
+                "label": "Í tæki",
+                "text": "Gervigreindin keyrir hér í stað skýsins. Efnisorðin þín fara samt út til að sækja fréttir og eru geymd án nafns. Fyrst er líkan sótt, það þarf frekar nýlegan síma og er merkjanlega hægara."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Hávaðainnspýting, enn í smíðum",
+            "body": "Að senda uppdiktuð efni með raunverulegu efninu þínu myndi gera erfiðara að lesa orðin sem berast úr símanum þínum sem mynd af einni manneskju. Þetta er sá hluti Mera-samskiptareglnanna sem við erum enn að smíða: hann er ekki tilbúinn, svo það er engin stilling fyrir hann og ekkert fyllir upp í það sem síminn þinn sendir í dag. Við viljum frekar segja þér það en láta þig halda að þú hafir vörn sem þú hefur ekki."
+          },
+          "web-search": {
+            "headline": "Vefleit í spjalli",
+            "body": "Sjálfgefið kveikt. Með henni getur Mera flett upp einhverju á meðan á samtali stendur. Hvað fer úr símanum þínum þegar það gerist?",
+            "choose": {
+              "whole-question": {
+                "label": "Öll skilaboðin þín",
+                "feedback": "Nei. Og meðan rofinn er slökktur er leitarverkfærið ekki einu sinni boðið líkaninu, svo það kostar ekkert."
+              },
+              "search-words-only": {
+                "label": "Aðeins leitarorðin",
+                "feedback": "Rétt. Orðin sem það ákvað að leita að, og ekkert annað."
+              }
+            },
+            "ask": "Hvað fer úr símanum mínum þegar vefleit í spjalli er kveikt?"
+          },
+          "the-change-log": {
+            "headline": "Breytingaskráin er líka hér",
+            "body": "Breytingaskrá persónu, á sama skjá. Hver breyting á prófílnum þínum í röð, nýjasta fyrst, með Afturkalla við þær sem hægt er að afturkalla. Ef straumurinn þinn hefur færst eitthvert skrýtið, hér kemstu að því hvenær það gerðist.",
+            "ask": "Hvernig sé ég hvað hefur verið að breyta prófílnum mínum?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Byrjaðu á einni úr ••• valmynd greinar, eða biddu Mera um að athuga fullyrðingu. Það tekur smá tíma og punktur á Safninu segir þér þegar það er búið.",
+            "headline": "Staðreyndaathuganir taka smá tíma"
+          },
+          "history": {
+            "body": "Saga sýnir útgáfurnar sem þú opnaðir á eigin vefsvæði þeirra, og hversu oft þú snýrð aftur. Hún er geymd í þessum síma.",
+            "headline": "Hvar þú last"
+          },
+          "saved": {
+            "body": "Ýttu á bókamerkið á hvaða grein sem er til að geyma hana. Vistaðar greinar eru í þessum síma þar til þú fjarlægir þær.",
+            "headline": "Vistað helst hér"
+          },
+          "stats": {
+            "body": "Tölfræði telur aðeins það sem Mera geymir nú þegar í þessum síma. Ekkert er rakið til að búa hana til.",
+            "headline": "Síðustu 30 dagar"
+          }
+        },
+        "subtitle": "Það sem þú geymir, athugar og opnar.",
+        "title": "Safnið þitt"
+      },
+      "welcome": {
+        "title": "Velkomin í Mera",
+        "subtitle": "Hvað þetta app er, á einni mínútu.",
+        "slides": {
+          "what": {
+            "headline": "Fréttaapp sem byrjar á þér",
+            "body": "Flest fréttaöpp byrja á fréttunum og vona að eitthvað af þeim passi. Mera byrjar á þér, og leitar síðan að sögunum sem snerta líf þitt."
+          },
+          "not-a-timeline": {
+            "headline": "Ekki tímalína",
+            "body": "Ekkert hér er raðað eftir því hvað er vinsælt eða hvað kom síðast. Giskaðu á hvað ræður röðinni.",
+            "choose": {
+              "popular": {
+                "label": "Það sem flestir eru að lesa",
+                "feedback": "Ekki hér. Vinsældir eru fréttir einhvers annars."
+              },
+              "yours": {
+                "label": "Hversu mikið það snertir líf þitt",
+                "feedback": "Einmitt. Allt annað skiptir aðeins máli þegar jafnt er."
+              },
+              "newest": {
+                "label": "Það sem kom síðast inn",
+                "feedback": "Nálægt. Nýjar sögur lenda vissulega ofarlega, en það að vera nýr er ekki það sem kemur þeim efst."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Þrjú skref, og það er allt appið",
+            "body": "Þetta er í raun svona stutt.",
+            "steps": {
+              "0": "Þú segir nokkra sanna hluti um líf þitt.",
+              "1": "Mera breytir þeim í efni til að leita að.",
+              "2": "Það les fréttir dagsins og heldur því sem varðar þig."
+            }
+          },
+          "matching": {
+            "headline": "Líf þitt, ekki smellirnir þínir",
+            "body": "Hjúkrunarfræðingur í litlum bæ og hjúkrunarfræðingur í höfuðborg fá mismunandi fréttir hér. Ekki af því að annar þeirra hafi ýtt oftar, heldur af því að mismunandi hlutir ná í raun til þeirra."
+          },
+          "stays-here": {
+            "headline": "Það helst í þessum síma",
+            "body": "Ýttu á hvert og eitt til að sjá hvað það þýðir.",
+            "reveal": {
+              "about-you": {
+                "label": "Það sem það veit um þig",
+                "text": "Staðreyndirnar þínar, sögurnar sem þú fylgist með og það sem þú hefur lesið eru skrifuð í þennan síma og haldast þar. Netþjónar Mera geyma ekkert afrit af þeim."
+              },
+              "what-leaves": {
+                "label": "Það sem raunverulega fer út",
+                "text": "Stutt efnisorð, eins og \"manneklu á sjúkrahúsum\". Netþjónar Mera geyma þau án nafns eða aðgangs, svo ekkert skráir að orðið hafi komið frá þér."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Tilbúin/n þegar þú ert",
+            "body": "Mera spyr þig nokkurra spurninga. Það eru engin röng svör, og þú getur breytt öllu síðar."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Opna þjónustu",
+    "supportId": "Stuðningsauðkenni: {{id}}",
+    "copySupportId": "Afrita stuðningsauðkenni",
+    "copied": "Afritað",
+    "saveHint": "Vistaðu þetta auðkenni. Þjónustan getur fundið aðganginn þinn með því.",
+    "mailFailedTitle": "Tókst ekki að opna póstforritið",
+    "mailFailedBody": "Afritaðu netfang þjónustunnar okkar og sendu okkur tölvupóst úr hvaða póstforriti sem er.",
+    "copyAddress": "Afrita netfang"
+  },
+  "videoPlayer": {
+    "closeA11y": "Loka myndbandi",
+    "openInBrowser": "Opna í vafra",
+    "playbackError": "Ekki tókst að spila myndbandið."
+  },
+  "subscriptions": {
+    "searchTooShort": "Skrifaðu að minnsta kosti 2 stafi",
+    "searchInFlight": "Leita",
+    "searchNoResults": "Við erum ekki með þennan miðil ennþá",
+    "searchError": "Leitin er ekki í boði eins og er",
+    "confirmTitle": "Ertu áskrifandi að {{publisher}}?",
+    "confirmBody": "Við gefum {{publisher}} meira vægi í straumnum þínum og sýnum efni þeirra þegar þeir fjalla um fréttir.",
+    "confirmYes": "Já, ég er áskrifandi",
+    "confirmNo": "Ekki ennþá",
+    "added": "Bætti {{publisher}} við áskriftirnar þínar",
+    "removed": "Fjarlægði {{publisher}} úr áskriftunum þínum",
+    "coversThisStory": "Áskriftin þín nær yfir þessa frétt.",
+    "subscribeAt": "Gerast áskrifandi hjá {{publisher}}",
+    "opensPublisherSite": "Opnar vefsvæði {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Lestrartölfræðin mín í Mera",
+    "sharingUnavailable": "Deiling er ekki í boði í þessu tæki.",
+    "shareFailed": "Þetta virkaði ekki. Reyndu aftur.",
+    "card": {
+      "countriesRest": "annað",
+      "flagsMore": "+{{n}} til viðbótar",
+      "hoursShort": "{{n}} klst",
+      "heatLegendLess": "minna",
+      "heatLegendMore": "meira",
+      "rhythmWeekdays": "M,Þ,M,F,F,L,S",
+      "privacyMine": "Talið í símanum mínum. Ekkert fór þaðan.",
+      "windowLine": "{{label}} · síðustu 30 daga",
+      "daysCount_one": "{{count}} dagur",
+      "daysCount_other": "{{count}} dagar"
+    },
+    "preview": {
+      "position": "{{index}} af {{total}}",
+      "title": "Forskoðun"
+    }
+  },
+  "chatTopics": {
+    "none": "Vistað. Engin efni til að bæta við eins og er.",
+    "removed": "Fjarlægt",
+    "accordionTitle": "Efni fyrir:",
+    "finding": "Finn efni",
+    "findMore": "Finna fleiri efni",
+    "findingMore": "Finn fleiri",
+    "goneTombstone": "Þessi staðreynd var fjarlægð, svo efnin hennar eru líka horfin.",
+    "expandA11y": "Sýna efni",
+    "collapseA11y": "Fela efni",
+    "accordionTitlePending": "Finn efni fyrir:",
+    "pendingA11y": "Verið er að finna efni",
+    "readyA11y": "Efni tilbúið",
+    "failedA11y": "Ekki tókst að finna efni",
+    "emptyDeletable": "Engin efni ennþá. Mera heldur áfram að reyna í dag og fjarlægir þessa staðreynd ef ekkert finnst.",
+    "failed": "Ekki tókst að finna efni.",
+    "added_one": "Bætti við 1 efni",
+    "added_other": "Bætti við {{count}} efnum",
+    "nothingNew": "Ekkert nýtt til að bæta við eins og er",
+    "moreFailed": "Ekki tókst að finna efni. Reyndu aftur.",
+    "findTopics": "Finna efni",
+    "seeWhatToSave": "Sjá hvað á frekar að vista",
+    "seeWhatToSaveA11y": "Sjá hvað á frekar að vista í stað \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Hugsa um það sem þú sagðir",
+    "loadSkill": "Athuga hvernig á að fást við {{topic}}",
+    "loadSkillGeneric": "Athuga hvernig á að fást við þetta",
+    "findSimilarFacts": "Leita að því sem þú hefur þegar sagt mér",
+    "lookupPlace": "Athuga svæðið: {{query}}",
+    "writeUp": "Skrifa það upp svo þú getir yfirfarið það",
+    "removing": "Fjarlægi það sem þú baðst mig um að fjarlægja",
+    "asking": "Legg spurningu fyrir þig",
+    "working": "Vinn í þessu",
+    "legCapSentence": "Þetta tók fleiri skref en Mera getur gert í einu. Spurðu aftur til að halda áfram.",
+    "interrupted": "Þetta var truflað. Spurðu aftur til að halda áfram.",
+    "summaryFailed": "Eitthvað virkaði ekki",
+    "statePending": "í vinnslu",
+    "stateDone": "lokið",
+    "stateError": "mistókst",
+    "consequence": {
+      "generic": "Þessu skrefi lauk ekki",
+      "interrupted": "Þessu lauk ekki",
+      "lookupPlace": "Ekki tókst að athuga svæðið, svo Mera notaði það sem það vissi þegar",
+      "findSimilarFacts": "Ekki tókst að athuga það sem þú hafðir þegar sagt, svo gæti verið endurtekning",
+      "loadSkill": "Ekki tókst að sækja leiðbeiningarnar, svo Mera notaði almenna nálgun sína",
+      "writeUp": "Ekki tókst að skrifa það upp, svo ekkert var bætt við",
+      "removing": "Ekki tókst að fjarlægja það, svo það er enn til staðar"
+    },
+    "noRouteSentence": "Mera gat ekki séð um hvað þetta snerist. Prófaðu að segja það á annan hátt.",
+    "noProposalSentence": "Mera fann ekkert til að bæta við út frá þessu.",
+    "unknownToolSentence": "Eitthvað fór úrskeiðis hjá Mera. Spurðu aftur til að halda áfram.",
+    "malformedChoiceSentence": "Mera gat ekki sýnt þér valkostina. Spurðu aftur til að halda áfram.",
+    "doneInSteps_one": "Lokið í {{count}} skrefi",
+    "doneInSteps_other": "Lokið í {{count}} skrefum",
+    "doneInStepsShow_one": "Lokið í {{count}} skrefi, sýna skref",
+    "doneInStepsShow_other": "Lokið í {{count}} skrefum, sýna skref",
+    "proposeChanges": "Set upp breytinguna",
+    "applyProposal": "Geri breytinguna sem þú samþykktir",
+    "cancelProposal": "Læt það vera eins og það var",
+    "proposeTrack": "Set upp fréttina sem á að fylgja",
+    "proposeFactCheck": "Set upp staðreyndaskoðunina",
+    "searchNews": "Skoða fréttirnar",
+    "cardRefused": "Ekki tókst að finna það, svo engu var breytt"
+  },
+  "skillPhrase": {
+    "residence": "hvar þú býrð",
+    "work": "vinnuna þína",
+    "interests": "það sem þér líkar",
+    "origin": "hvaðan þú ert",
+    "family": "fjölskylduna þína",
+    "feedTuning": "straumurinn þinn",
+    "followStory": "fréttina sem á að fylgja"
+  },
+  "askChoice": {
+    "answeredA11y": "þegar svarað",
+    "saveAll": "Vista allt",
+    "somethingElse": "Eitthvað annað"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Safna saman því sem Mera veit nú þegar um þig.",
+      "Set spurninguna þína saman."
+    ],
+    "queued": [
+      "Beiðnin þín er næst í röðinni í símanum þínum."
+    ],
+    "securing": [
+      "Dulkóða skilaboðin þín svo aðeins líkanið í traustu umhverfi þess geti lesið þau.",
+      "Orðin þín eru dulkóðuð í símanum áður en þau fara af stað."
+    ],
+    "attesting": [
+      "Kemur á öruggri tengingu milli þín og líkansins í traustu umhverfi.",
+      "Sækir lykilinn frá traustu umhverfi líkansins, svo aðeins líkanið geti lesið þetta."
+    ],
+    "thinking": [
+      "Líkanið er að lesa skilaboðin þín.",
+      "Finnur besta svarið."
+    ],
+    "retrying": [
+      "Þetta tekur lengri tíma en venjulega. Prófar aðra örugga leið.",
+      "Vinnur enn í þessu. Takk fyrir biðina."
+    ],
+    "deviceLoading": [
+      "Hleður líkaninu inn í símann þinn.",
+      "Fyrsta svarið tekur aðeins lengri tíma meðan líkanið hleðst."
+    ],
+    "devicePreparing": [
+      "Undirbýr símann þinn til að svara."
+    ],
+    "deviceThinking": [
+      "Hugsar málið í símanum þínum."
+    ],
+    "webSearch": [
+      "Leitar á vefnum í gegnum þjón Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Flytja út vistaðar greinar",
+    "title": "Flytja út vistað",
+    "step1Heading": "Veldu greinar",
+    "step2Heading": "Hvað á að fylgja með",
+    "step3Heading": "Veldu snið",
+    "selectAll": "Velja allt",
+    "selectedCount": "{{count}} valið",
+    "includeReason": "Hafa með ástæðu Mera",
+    "includeReasonHint": "Eins línu skýring á því af hverju hver grein komst í strauminn þinn. Vistaðar greinar án straums hafa hana ekki.",
+    "formatMarkdown": "Markdown-listi",
+    "formatMarkdownHint": "Læsilegur listi, hentar vel í glósur og skjöl.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Skipulögð gögn, henta vel í forrit og töflureikna.",
+    "shareDialogTitle": "Flytja út vistaðar greinar",
+    "failedTitle": "Útflutningur mistókst",
+    "failedMessage": "Ekkert var flutt út. Reyndu aftur.",
+    "docTitle": "Vistaðar greinar",
+    "docExported": "Flutt út {{date}}",
+    "docReasonLabel": "Af hverju Mera valdi hana",
+    "includeImage": "Hafa með hlekk á mynd",
+    "includeImageHint": "Hlekkur á mynd hverrar greinar, þar sem hún er til."
+  },
+  "tabExplainer": {
+    "close": "Skilið",
+    "feed": {
+      "privacy": "Röðin er reiknuð út í þessum síma. Skráin yfir það hvaða fréttir þú opnar er geymd í þessum síma."
+    },
+    "stories": {
+      "privacy": "Fréttirnar sem þú fylgist með eru geymdar í þessum síma."
+    },
+    "sourcesLink": "Sjá alla miðla sem Mera les"
+  },
+  "articleMenu": {
+    "openA11y": "Fleiri aðgerðir",
+    "following": "Fylgist með þessari frétt",
+    "checkFacts": "Staðreyndaathugun",
+    "fewerFrom": "Færri frá {{source}}",
+    "undo": "Afturkalla",
+    "reportBug": "Tilkynna villu",
+    "actionFailed": "Það virkaði ekki. Reyndu aftur.",
+    "aboutSource": "Um þennan miðil",
+    "liveChat": "Spjall í beinni",
+    "liveChatSub": "Manneskja úr Mera teyminu",
+    "sourceSub": "Um {{source}}, eða fela hann í straumnum þínum",
+    "support": "Aðstoð",
+    "supportSub": "Tilkynna villu, spjall í beinni, algengar spurningar, kennsla",
+    "tutorial": "Kennsla",
+    "notPreferred": "Ekki í uppáhaldi",
+    "notPreferredDone": "{{publisher}} er falinn í straumnum þínum"
+  },
+  "storyExport": {
+    "shareA11y": "Flytja út þessa frétt",
+    "shareDialogTitle": "Flytja út frétt",
+    "includeReasonHint": "Eins línu skýring á því af hverju hver grein komst í strauminn þinn. Sumar greinar hafa hana kannski ekki."
+  },
+  "systemCheck": {
+    "title": "Athuga símann þinn",
+    "subtitle": "Nokkrar sekúndur, svo Mera virki vel hér.",
+    "aiTitle": "Gervigreind í tæki",
+    "settingsTitle": "Kerfisathugun",
+    "settingsDescription": "Sjáðu hvernig Mera keyrir í þessum síma og athugaðu tungumálapakkann þinn.",
+    "aiCloud": "Ekki komið í þennan síma enn. Mera notar einkaský.",
+    "liteOff": "Léttur hamur slökktur",
+    "liteOn": "Léttur hamur kveiktur",
+    "phoneSupportedLine": "Þessi sími er studdur",
+    "translationFor": "Þýðing í boði fyrir {{language}}",
+    "aiSupported": "Stutt í þessum síma"
+  },
+  "feedbackRequest": {
+    "title": "Spurning frá Mera",
+    "placeholder": "Skrifaðu svarið þitt",
+    "answerLabel": "Svarið þitt",
+    "submit": "Samþykkja og senda",
+    "disclaimer": "Svarið þitt er sent til Mera ásamt notandaauðkenninu þínu og upplýsingum um áskrift.",
+    "counter": "{{current}} af {{max}} stöfum",
+    "thanks": "Takk fyrir svarið",
+    "alreadyAnswered": "Þú hefur þegar svarað þessari",
+    "closed": "Þessari spurningu er lokið",
+    "error": "Svarið þitt sendist ekki. Reyndu aftur.",
+    "offline": "Þú ert án nettengingar. Tengstu við netið og reyndu aftur.",
+    "loadError": "Þessi spurning hlóðst ekki. Reyndu aftur.",
+    "retry": "Reyna aftur",
+    "close": "Loka",
+    "drawerAnswered": "Svarað",
+    "drawerClosed": "Lokað"
+  },
+  "publicationPage": {
+    "latest": "Nýjast",
+    "noLatest": "Engar nýlegar greinar frá þessum miðli.",
+    "noTopHeadlines": "Engar helstu fyrirsagnir frá þessum miðli í augnablikinu. Prófaðu Nýjast.",
+    "notFound": "Við höfum ekki fleiri upplýsingar um þennan miðil enn.",
+    "offlineHint": "Tengstu til að sjá allar upplýsingar",
+    "loadError": "Ekki tókst að hlaða upplýsingum",
+    "newsLoadError": "Ekki tókst að hlaða greinum",
+    "websiteA11y": "Opna {{host}}",
+    "aboutSourceA11y": "Um {{source}}",
+    "history": "Saga",
+    "historyEmpty": "Engar heimsóknir hér síðustu 30 daga.",
+    "openedCount_one": "Þú opnaðir {{publisher}} einu sinni síðustu 30 daga.",
+    "openedCount_other": "Þú opnaðir {{publisher}} {{count}} sinnum síðustu 30 daga.",
+    "openedOn": "Opnað {{date}}",
+    "openedToday": "Opnað í dag",
+    "openedYesterday": "Opnað í gær",
+    "supportLine": "Góð fréttamennska endist þegar lesendur styðja hana.",
+    "visitsLabel": "Heimsóknir þínar síðustu 30 daga",
+    "subscribed": "Í áskrift",
+    "preferred": "Í uppáhaldi",
+    "notPreferred": "Ekki í uppáhaldi",
+    "preferA11y": "Forgangsraða {{publisher}}",
+    "notPreferA11y": "Merkja {{publisher}} sem óæskilegt",
+    "notPreferHint": "Felur greinar þess í straumnum þínum.",
+    "includedWith": "Fylgir með {{country}}",
+    "includedWithA11y": "Í forgangi, fylgir með {{country}}",
+    "includedWithHelp": "Fylgir með {{country}}. Til að breyta því þarftu að fjarlægja {{country}} í Heimildum.",
+    "readingScore": "Lestrareinkunn í síma {{score}}/100",
+    "readingScoreA11y": "Lestrareinkunn í síma {{score}} af 100",
+    "readingScoreHint": "Opnar skýrsluna á mera.news, á ensku."
+  },
+  "nav": {
+    "page": {
+      "stories": "Sögur",
+      "saved": "Vistað",
+      "stats": "Virkni"
+    },
+    "rearrangeA11y": "Raða {{tab}} síðum upp á nýtt",
+    "pillA11y": "{{label}}, {{index}} af {{count}}",
+    "pillNewA11y": "{{label}}, nýjar uppfærslur, {{index}} af {{count}}",
+    "arrange": {
+      "hint": "Dragðu til að raða upp á nýtt. Fyrsta síðan er þar sem {{tab}} opnast.",
+      "moveEarlier": "Færa framar",
+      "moveLater": "Færa aftar",
+      "saved": "Röð vistuð",
+      "removeA11y": "Fjarlægja {{name}}",
+      "addPlaceholder": "Bæta við landi",
+      "add": "Bæta við",
+      "addA11y": "Bæta við {{name}}",
+      "noMatch": "Ekkert land fannst fyrir {{query}}"
+    },
+    "explainerA11y": "Um {{page}}",
+    "learnMore": "Frekari upplýsingar",
+    "tabNewA11y": "{{label}}, nýjar uppfærslur"
+  },
+  "feedShortcuts": {
+    "header": "Á meðan Mera les",
+    "world1": "Sjáðu hvað er að gerast í heiminum núna",
+    "world2": "Stærstu fréttirnar núna, eins fyrir alla",
+    "country1": "Helstu fyrirsagnir í {{country}} í dag",
+    "country2": "Stærstu fréttirnar í {{country}} núna",
+    "saved1": "Taktu upp grein sem þú vistaðir til að lesa síðar",
+    "saved2": "Lestu það sem þú geymdir til seinni tíma",
+    "stories1": "Sjáðu hvað er nýtt í sögunum sem þú fylgist með",
+    "stories2": "Kynntu þér sögurnar sem þú fylgist með",
+    "storiesInvite": "Fylgstu með sögu til að vera með",
+    "tutorials": "Kennsluefni",
+    "tutorials1": "Sjáðu hvernig Mera virkar á nokkrum stuttum skyggnum"
+  },
+  "interests": {
+    "emptyTitle": "Mera veit ekkert um þig ennþá",
+    "learnAbout": "Kynntu þér hvað fer í prófílinn þinn",
+    "backToInterests": "Til baka í strauminn þinn",
+    "findingStories": "Mera er að finna fréttir um þetta atriði. Þær fyrstu birtast hér eftir nokkrar sekúndur."
+  },
+  "world": {
+    "gathering": "Safna fréttum dagsins frá {{country}}. Fyrstu fréttirnar birtast eftir nokkrar sekúndur.",
+    "emptyWindow": "Engar helstu fréttir frá {{country}} síðustu {{hours}} klukkustundirnar.",
+    "emptyWindowWorld": "Engar helstu fréttir síðustu {{hours}} klukkustundirnar.",
+    "showWider": "Sýna 48 klukkustundir",
+    "offline": "Þú ert án nettengingar. Heimssíður og leit þurfa tengingu.",
+    "arrange": {
+      "placesNote": "{{country}} kemur frá stöðunum þínum. Ef þú fjarlægir það felur það síðuna. Staðirnir þínir haldast. Leitaðu að því hér til að fá það aftur."
+    },
+    "search": {
+      "placeholder": "Leita í öllum fréttum",
+      "empty": "Leitaðu í fréttum sem Mera fann síðustu 48 klukkustundir.",
+      "count_one": "{{count}} frétt",
+      "count_other": "{{count}} fréttir",
+      "errorRetry": "Ekki tókst að leita núna.",
+      "noMatch": "Engar fréttir passa við þetta síðustu 48 klukkustundir.",
+      "noMatchTry": "Athugaðu stafsetninguna eða prófaðu færri orð.",
+      "privacy": "Mera tengir ekki leitirnar þínar við reikninginn þinn."
+    },
+    "explainer": {
+      "window": "Tímarofinn stillir hversu langt aftur síðan nær: 6, 12, 24 eða 48 klukkustundir. Hver listi telur aðeins greinar sem birtust innan þess tímabils.",
+      "justMath": "Bara reikningur. Engin gervigreind raðar þessari síðu. Allir sjá sömu fréttirnar. Útgáfan sem sýnd er fyrir hverja og röðin fara eftir tungumáli þínu og lestrareinkunn. Allar aðrar skýrslur eru undir Tengd umfjöllun."
+    },
+    "homeRow": "Viltu fréttir frá þar sem þú býrð?"
+  },
+  "library": {
+    "saved": {
+      "export": "Flytja út",
+      "emptyBody": "Pikkaðu á bókamerkið á hvaða grein sem er til að geyma hana hér. Vistaðar greinar haldast í þessum síma þar til þú fjarlægir þær.",
+      "learn": "Kynntu þér Vistað",
+      "readLater": "Lesa síðar",
+      "archive": "Geymsla",
+      "groupTitle": "Flokka eftir",
+      "groupA11y": "Flokka eftir {{group}}",
+      "groupNewest": "Dagsetning vistunar",
+      "groupPriority": "Forgangur",
+      "groupNoPriority": "Enginn forgangur",
+      "groupOther": "Annað",
+      "emptyArchiveTitle": "Ekkert geymt ennþá",
+      "emptyArchiveBody": "Pikkaðu á bókamerkið á vistaðri grein og veldu Geymsla, eða notaðu ••• valmyndina. Geymdar greinar haldast í þessum síma þar til þú fjarlægir þær.",
+      "openArchive": "Opna geymslu"
+    },
+    "checks": {
+      "emptyTitle": "Engar staðreyndaathuganir ennþá",
+      "checking": "Athuga þetta með staðreyndaprófurum",
+      "count_one": "{{count}} staðreyndaathugun",
+      "count_other": "{{count}} staðreyndaathuganir",
+      "emptyBodyMenu": "Opnaðu ••• valmyndina á hvaða grein sem er og pikkaðu á Staðreyndaathugun. Eða biddu Mera um að athuga fullyrðingu. Niðurstöðurnar birtast hér.",
+      "learn": "Kynntu þér staðreyndaathuganir",
+      "new": "Nýtt",
+      "checkedAge": "Athugað {{age}}",
+      "askedAge": "Spurt {{age}}",
+      "moreOrganisations": "+{{count}} til viðbótar"
+    },
+    "visited": {
+      "emptyTitle": "Engar útgáfur ennþá"
+    },
+    "stats": {
+      "share": "Deila",
+      "counted": "Talið í þessum síma. Ekkert fór héðan.",
+      "days": "Dagar sem þú last",
+      "daysLine": "af síðustu {{days}} dögum",
+      "followedLine_one": "saga fylgt",
+      "followedLine_other": "sögur fylgt",
+      "fresh": "Hversu fersk",
+      "freshLine_one": "helmingur þess sem þú opnaðir var yngri en {{count}} klukkustund",
+      "freshLine_other": "helmingur þess sem þú opnaðir var yngri en {{count}} klukkustundir",
+      "languages": "Tungumál",
+      "now": "Núna",
+      "opened": "Opnað við uppruna",
+      "publications": "Útgáfur",
+      "pubsInCountries_one": "útgáfa í {{count}} landi",
+      "pubsInCountries_other": "útgáfur í {{count}} löndum",
+      "savedLine_one": "grein vistuð",
+      "savedLine_other": "greinar vistaðar",
+      "title": "Síðustu 30 dagar",
+      "top": "Mest opnað",
+      "topLine": "síðan {{second}} og {{third}}",
+      "topLineOne": "síðan {{second}}",
+      "emptyTitle": "Ekkert að telja enn",
+      "emptyBody": "Opnaðu greinar hjá upprunanum, vistaðu þær eða fylgdu fréttum, og síðustu 30 dagar birtast hér.",
+      "learn": "Lestu meira um tölfræði",
+      "freshLineDays_one": "helmingur þess sem þú opnaðir var yngri en {{count}} dags gamall",
+      "freshLineDays_other": "helmingur þess sem þú opnaðir var yngri en {{count}} daga gamall",
+      "languagesLine_one": "tungumál sem þú lest á",
+      "languagesLine_other": "tungumál sem þú lest á",
+      "openedLine_one": "grein opnuð á eigin vefsvæði",
+      "openedLine_other": "greinar opnaðar á eigin vefsvæðum",
+      "pubInCountries_one": "útgefandi í {{count}} landi",
+      "pubInCountries_other": "útgefandi í {{count}} löndum"
+    },
+    "history": {
+      "colLastRead": "Síðast lesið",
+      "colPublication": "Útgefandi",
+      "colVisits": "Heimsóknir",
+      "emptyBody": "Þegar þú opnar grein á vefsvæði hennar birtist útgefandinn hér, ásamt því hversu oft þú hefur farið aftur þangað.",
+      "footnote": "Pikkaðu á einn til að sjá hvað þú last þar og til að gerast áskrifandi eða styðja hann.",
+      "intro": "Hjá upprunanum, síðustu 30 daga, mest heimsótt fyrst. Geymt í þessum síma.",
+      "learn": "Lestu meira um sögu",
+      "title": "Útgefendur sem þú opnaðir"
+    },
+    "activity": {
+      "supportTitle": "Fréttaflutningurinn sem skiptir þig máli",
+      "supportBody": "Þetta eru útgefendurnir sem þú treystir mest á. Fréttir má lesa ókeypis, en fréttaflutningur er aldrei ókeypis. Ef þú vilt að þeir haldi áfram að segja þér fréttir, íhugaðu að gerast áskrifandi að þeim sem bjóða það. Takk.",
+      "countriesTitle": "Hvar þú lest",
+      "countriesHint": "Pikkaðu á land til að sjá útgefendur þess.",
+      "colCountry": "Land",
+      "colArticles": "Greinar",
+      "logTitle": "Það sem þú opnaðir",
+      "showAllDays": "Sýna alla daga",
+      "freshIntro": "Hversu gömul hver grein var þegar þú opnaðir hana.",
+      "freshNoteAll": "Þetta sýnir hversu fersk frétt var, ekki hversu lengi þú last hana.",
+      "band": {
+        "hour": "Yngri en klukkustundar gömul",
+        "sixHours": "1 til 6 klukkustunda",
+        "day": "6 til 24 klukkustunda",
+        "threeDays": "1 til 3 daga",
+        "older": "Eldri"
+      },
+      "allPublications_one": "{{count}} útgefandi sem þú opnaðir",
+      "allPublications_other": "Allir {{count}} útgefendur sem þú opnaðir",
+      "visits_one": "{{count}} heimsókn",
+      "visits_other": "{{count}} heimsóknir",
+      "articles_one": "{{count}} grein",
+      "articles_other": "{{count}} greinar",
+      "languagesIntro_one": "{{count}} tungumál þess sem þú opnaðir síðustu 30 daga. Pikkaðu á það til að sjá þessar greinar.",
+      "languagesIntro_other": "{{count}} tungumál þess sem þú opnaðir síðustu 30 daga. Pikkaðu á eitt til að sjá þessar greinar.",
+      "logIntro_one": "{{count}} grein hjá upprunanum síðustu 30 daga. Pikkaðu á dag til að sjá aðeins þann dag.",
+      "logIntro_other": "{{count}} greinar hjá upprunanum síðustu 30 daga. Pikkaðu á dag til að sjá aðeins þann dag.",
+      "freshNote_one": "Telur {{sampled}} af {{count}} grein. Hún hafði ekki birtingartíma. Þetta sýnir hversu fersk frétt var, ekki hversu lengi þú last hana.",
+      "freshNote_other": "Telur {{sampled}} af {{count}} grein þinni: hinar {{missing}} höfðu ekki birtingartíma. Þetta sýnir hversu fersk frétt var, ekki hversu lengi þú last hana."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Staðreyndir",
+      "places": "Staðir",
+      "sources": "Heimildir",
+      "viewAll": "Sjá allar {{count}}",
+      "factsEmpty": "Ekkert enn. Segðu Mera frá lífi þínu og það birtist hér.",
+      "placesEmpty": "Engir staðir enn",
+      "addCity": "Bæta við borg",
+      "sourcesEmpty": "Engar stillingar. Mera meðhöndlar allar heimildir eins.",
+      "adjusted_one": "{{count}} stillt",
+      "adjusted_other": "{{count}} stilltar",
+      "changes": "Breytingar á prófílnum þínum",
+      "subtitle": "Það sem Mera veit um þig. Það er geymt í þessum síma.",
+      "topicCount_one": "{{count}} efni",
+      "topicCount_other": "{{count}} efni"
+    },
+    "sources": {
+      "title": "Heimildir",
+      "find": "Finndu útgefanda eða land",
+      "footnote": "Pikkaðu á eina til að breyta henni. \"Ekki valið\" í ••• valmynd greinar birtist líka hér.",
+      "empty": "Þú hefur ekki valið neinar heimildir enn. Leitaðu að útgefanda til að velja hann eða fela hann í straumnum. \"Ekki valið\" í ••• valmynd greinar birtist líka hér.",
+      "countryCleared": "{{country}} er ekki lengur valið",
+      "saveError": "Gat ekki vistað það. Reyndu aftur.",
+      "addedFromLink": "Bætt við valdar heimildir",
+      "addFromLinkFailed": "Gat ekki bætt útgefandanum við. Finndu hann í Heimildum í staðinn."
+    },
+    "settings": {
+      "yourPlan": "Áskriftin þín",
+      "usageOffline": "Notkun birtist þegar þú ert nettengdur",
+      "appLock": "Læsing á appi",
+      "backupOff": "Öryggisafrit slökkt",
+      "backupOn": "Öryggisafrit kveikt",
+      "developer": "Forritari",
+      "developerHint": "Sýnir Observability og smíðina í útgáfulínunni.",
+      "developerMode": "Forritarahamur",
+      "developerOn": "Forritarahamur kveikt",
+      "groupGeneral": "Almennt",
+      "groupPrivacy": "Friðhelgi og öryggi",
+      "observabilityHint": "Það sem gagnagrunnurinn í símanum geymir, til villuleitar",
+      "off": "Slökkt",
+      "on": "Kveikt",
+      "onThisPhone": "Í þessum síma",
+      "privateCloud": "Einkaský",
+      "signedInPhone": "Skráð inn með þessum síma",
+      "version": "Útgáfa {{version}} · Mera Labs B.V.",
+      "yourData": "Gögnin þín",
+      "readingToday": "Lestur Mera í dag",
+      "readingUsed": "{{percent}} notað",
+      "readingDone": "Lokið í dag",
+      "resetsTodayAt": "Endurstillist í dag kl. {{time}}",
+      "resetsTomorrowAt": "Endurstillist á morgun kl. {{time}}",
+      "lastUpdated": "Síðast uppfært {{time}}",
+      "newPlanApplies": "Nýja áskriftin þín gildir núna.",
+      "restorePurchases": "Endurheimta kaup",
+      "processingMode": "Vinnsluhamur",
+      "unlimited": "Ótakmarkað",
+      "onThisPhoneCloudChat": "Í þessum síma + skýjaspjall"
+    },
+    "notifications": {
+      "push": "Ýtitilkynningar",
+      "when": "Hvenær Mera getur sent tilkynningar",
+      "offLine": "Mera sendir þér ekkert. Kveiktu á þessu til að velja hvenær það getur sent.",
+      "zeroTimes": "Veldu tíma, annars sendir Mera engar tilkynningar."
+    },
+    "fact": {
+      "places": {
+        "about": "Staðir",
+        "notSet": "Ekki stillt enn",
+        "addCountry": "Bæta við landi",
+        "anywhere": "Hvar sem er",
+        "remove": "Fjarlægja {{place}}",
+        "search": "Leita í löndum",
+        "noCountry": "Ekkert land fannst",
+        "blocs": {
+          "EU": "Evrópusambandið",
+          "EEA": "Evrópska efnahagssvæðið",
+          "EFTA": "Fríverslunarsamtök Evrópu",
+          "UK": "Bretland",
+          "Europe": "Evrópa",
+          "Asia": "Asía",
+          "Africa": "Afríka",
+          "North America": "Norður-Ameríka",
+          "South America": "Suður-Ameríka",
+          "Oceania": "Eyjaálfa",
+          "Antarctica": "Suðurskautslandið"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Mig langar í fleiri fréttir um",
+      "addHome": "Bæta við þar sem ég bý"
+    },
+    "askNews": "Mig langar að spyrja um frétt",
+    "interest": {
+      "change": "Breyta þessari staðreynd",
+      "remove": "Fjarlægja þessa staðreynd"
+    },
+    "stories": {
+      "follow": "Fylgjast með frétt",
+      "name": "Mig langar að fylgjast með máli"
+    },
+    "world": {
+      "family": "Staður sem mér þykir vænt um er",
+      "behind": "Hvað liggur á bak við fyrirsögn sem ég sá?"
+    },
+    "checks": {
+      "claim": "Athuga fullyrðingu",
+      "quote": "Er þessi tilvitnun raunveruleg?"
+    },
+    "library": {
+      "likeToRead": "Mig langar að lesa um"
+    },
+    "facts": {
+      "change": "Breyta staðreyndum mínum",
+      "remove": "Fjarlægja staðreynd"
+    },
+    "sources": {
+      "whoBehind": "Hver stendur á bak við útgáfu?",
+      "whatFollow": "Mig langar að lesa um"
+    },
+    "settings": {
+      "whatCanYouDo": "Hvað getur þú gert?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Færa efst til vinstri",
+    "moveTopRight": "Færa efst til hægri",
+    "moveBottomLeft": "Færa neðst til vinstri",
+    "moveBottomRight": "Færa neðst til hægri",
+    "answerReady": "Mera, svar er tilbúið",
+    "tooltipNew": "Segðu Mera frá þér",
+    "working": "Mera vinnur að beiðni þinni",
+    "tooltipStories": "Ýttu hér til að fylgjast með frétt"
+  },
+  "meraIntro": {
+    "feed": "Þú ert á Straumnum þínum. Segðu mér hvað hefur áhrif á þig, nefndu eitthvað sem þú vilt fylgjast með, eða spurðu mig um hvað sem er í fréttum.",
+    "interest": "Þessi síða sýnir eina af staðreyndunum þínum. Þú getur breytt henni eða fjarlægt hana hér.",
+    "world": "Spurðu mig um fyrirsögn, eða segðu mér hvaða land þú vilt fá fréttir frá.",
+    "checks": "Segðu mér frá fullyrðingu sem þú hefur séð, og ég fletti henni upp á vefnum.",
+    "checksNoWeb": "Vefleit í spjalli er slökkt, svo ég get ekki flett upp fullyrðingum núna. Þú getur kveikt á henni í stillingum.",
+    "library": "Spurðu mig um hvað sem er í fréttum, eða segðu mér hvað þú vilt fylgjast með.",
+    "facts": "Þú ert að skoða staðreyndirnar þínar. Hverju viltu breyta?",
+    "sources": "Spurðu mig um útgáfu, eða segðu mér hvað þú vilt fylgjast með.",
+    "settings": "Spurðu mig hvað ég get gert, eða hvernig Mera meðhöndlar gögnin þín.",
+    "onDevice": {
+      "feed": "Þú ert á Straumnum þínum. Segðu mér hvað þú vilt fylgjast með og ég stilli það sem birtist hér.",
+      "library": "Segðu mér hvað þú vilt lesa og ég geymi það í huga fyrir Strauminn þinn.",
+      "world": "Segðu mér hvaða staðir skipta þig máli og ég geymi þá í huga fyrir Strauminn þinn.",
+      "sources": "Segðu mér hvað þú fylgist með og ég geymi það í huga fyrir Strauminn þinn."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Breyta staðreynd minni \"{{statement}}\" í ",
+    "removeInterest": "Fjarlægja staðreynd mína \"{{statement}}\"",
+    "followStory": "Haltu mér uppfærðum um "
+  },
+  "appLock": {
+    "forgot": "Gleymdirðu PIN-númerinu? Skráðu þig inn aftur og stilltu nýtt PIN-númer.",
+    "intro": "Biddu um PIN-númer í hvert skipti sem Mera opnast í þessum síma."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Fréttir valdar fyrir þig út frá staðreyndum sem Mera veit um þig. Hvert spjald segir hvaða staðreynd kom henni hingað og af hverju hún er þar.",
+      "p2": "Samfelldur straumur sýnir allar fréttir á einum lista. Skiptur straumur raðar sömu fréttum eftir staðreynd. Sögur geymir þær sem þú fylgist með."
+    },
+    "stories": {
+      "p1": "Sögur sem þú valdir að fylgjast með. Hver og ein safnar nýjum greinum eftir því sem málið þróast og sýnir hvað er nýtt síðan þú last hana síðast.",
+      "p2": "Fylgstu með sögu með Mera-hnappinum eða úr grein. Þú getur hætt að fylgjast með henni hér hvenær sem er."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Eitthvað fór úrskeiðis við innskráningu í þessum síma. Hafðu samband við þjónustuver, eða endurstilltu þennan síma og skráðu þig inn aftur.",
+    "noEmailTitle": "Það er vandamál með aðganginn þinn",
+    "contactSupport": "Hafa samband við þjónustuver",
+    "resetPhone": "Endurstilla þennan síma og skrá sig inn aftur",
+    "resetTitle": "Endurstilla þennan síma?",
+    "resetBody": "Þetta skráir þig út og hreinsar gögn Mera í þessum síma, þar með talið það sem þú hefur sagt Mera. Aðgangurinn þinn er ekki eytt og niðurhalin gervigreindarlíkön haldast. Ef þú notar öryggisafrit koma gögnin þín aftur með endurheimtarkóðanum þínum.",
+    "resetConfirm": "Endurstilla",
+    "signIn": "Skrá inn með þessum síma",
+    "signInBody": "Eitthvað fór úrskeiðis við innskráningu í þessum síma. Gögnin þín hér eru örugg. Skráðu þig inn aftur eða hafðu samband við þjónustuver."
+  },
+  "relatedSort": {
+    "relevance": "Besta samsvörun",
+    "oldest": "Elstu fyrst",
+    "newest": "Nýjustu fyrst"
+  },
+  "kevChat": {
+    "askIntent": "Hvað viltu gera?",
+    "askFact": "Hvaða staðreynd meinarðu?",
+    "askTopic": "Hvaða efni meinarðu?",
+    "persona": {
+      "share": "Bæta þessu við sem nýrri staðreynd",
+      "remove": "Fjarlægja vista staðreynd",
+      "correct": "Uppfæra vista staðreynd",
+      "chat": "Bara spjalla"
+    },
+    "card": {
+      "agree": "Staðfesta breytinguna",
+      "decline": "Láta það vera eins og það er"
+    },
+    "article": {
+      "answer": "Svara spurningu",
+      "follow": "Fylgjast með þessari frétt",
+      "less": "Sýna minna af þessu",
+      "more": "Sýna meira af þessu",
+      "mute": "Merkja þessa útgáfu sem Ekki valin"
+    },
+    "follow": {
+      "follow": "Fylgjast með frétt",
+      "other": "Spyrja um eitthvað annað"
+    },
+    "reply": {
+      "pickOnCard": "Ýttu á þann sem þú vilt á kortinu.",
+      "saveFailed": "Ég náði þessu ekki. Gætirðu sagt það á annan hátt?",
+      "alreadyKnown": "Ég er nú þegar með þetta í prófílnum þínum.",
+      "removeCard": "Ýttu á Fjarlægja til að staðfesta, eða á Halda til að skilja það eftir.",
+      "notFound": "Ég fann þetta ekki í prófílnum þínum.",
+      "applied": "Lokið.",
+      "cancelled": "Allt í lagi, ég skildi þetta eftir eins og það er.",
+      "ack": "Hvenær sem er.",
+      "chat": "Því miður, ég gat ekki svarað þessu í þessum síma. Prófaðu að spyrja á annan hátt.",
+      "followFailed": "Hvaða frétt vilt þú fylgjast með?",
+      "changeCard": "Ýttu á kortið til að staðfesta breytinguna."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Flytja út staðreyndaprófanir",
+    "step1Heading": "Veldu staðreyndaprófanir",
+    "includeIntro": "Hver útflutningur inniheldur alltaf fyrirsögnina, útgefandann, hlekkinn á greinina og einkunn hvers staðreyndaprófara ásamt hlekk hennar.",
+    "includeClaimsHint": "Hver fullyrðing ásamt mati hennar.",
+    "includeSummary": "Samantekt Mera með gervigreind",
+    "includeSummaryHint": "Merkt sem skrifuð af gervigreind í skránni.",
+    "includeSourcesHint": "Sérhver hlekkur sem leitin notaði.",
+    "stillChecking": "Enn í skoðun",
+    "shareDialogTitle": "Flytja út staðreyndaprófanir"
+  },
+  "chatSample": {
+    "profileLabel": "Dæmi um prófíl",
+    "storiesLabel": "Dæmi um fréttir"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Reiknirit straumsins",
+    "intro": "Veldu hvernig nýjar fréttir bætast við strauminn þinn. Eftir breytingu byrjar straumurinn þinn aftur efst.",
+    "autoTitle": "Bæta við nýjum fréttum um leið og þær berast",
+    "autoHint": "Kveikt: nýjar fréttir bætast við strauminn fyrir neðan það sem þú ert að lesa. Slökkt: þær bíða þar til þú ýtir á hnappinn fyrir nýjar fréttir eða endurhleður."
+  },
+  "browser": {
+    "close": "Loka",
+    "back": "Til baka",
+    "more": "Fleiri valkostir",
+    "secure": "Örugg tenging",
+    "state": {
+      "translating": "Þýðir yfir á {{language}}",
+      "cookiesRejected": "Vafrakökum hafnað á þessari síðu",
+      "cookiesAccepted": "Vafrakökum samþykkt á þessari síðu",
+      "packMissing": "Þessi síða er á {{source}}. Sæktu {{target}} í þennan síma til að þýða hana.",
+      "get": "Sækja",
+      "needsIos18": "Þýðing síðna krefst iOS 18.",
+      "cannotTranslate": "Ekki er hægt að þýða þessa síðu í þessum síma.",
+      "popupBlocked": "Lokaði fyrir sprettiglugga",
+      "googleHandoff": "Innskráning hjá Google opnast í vafranum þínum. Þú gætir þurft að skrá þig inn aftur hér.",
+      "loadError": "Þessi síða hlóðst ekki.",
+      "retry": "Reyna aftur"
+    },
+    "resume": {
+      "prompt": "Varstu búin(n) að gerast áskrifandi?",
+      "reload": "Endurhlaða"
+    },
+    "menu": {
+      "reload": "Endurhlaða",
+      "openInBrowser": "Opna í vafra",
+      "share": "Deila",
+      "cookiesHere": "Vafrakökuborðar hér",
+      "deleteSiteData": "Eyða gögnum þessarar síðu",
+      "siteDataDeleted": "Gögnum síðunnar eytt",
+      "keptSubscribed": "Geymt því þú ert áskrifandi að {{publication}}",
+      "keptPreferred": "Geymt því þú kýst {{publication}}",
+      "cleared": "Hreinsað þegar þú lokar þessari síðu",
+      "shared": "Þessi sími getur ekki haldið síðum aðskildum, þannig að gögn síðna eru deild",
+      "deleteSiteTitle": "Eyða gögnum þessarar síðu?",
+      "deleteSiteBody": "Þú verður skráð(ur) út af {{site}}."
+    },
+    "cookies": {
+      "title": "Vafrakökuborðar",
+      "useDefault": "Nota sjálfgefið val",
+      "off": "Leyfa mér að ráða",
+      "reject": "Hafna valfrjálsum vafrakökum",
+      "accept": "Samþykkja allar vafrakökur"
+    },
+    "settings": {
+      "title": "Vafri",
+      "rowSubtitle": "Vafrakökuborðar og gögn síðna",
+      "keepNote": "Mera News geymir innskráningar aðeins fyrir síður sem þú ert áskrifandi að eða kýst. Hinar eru hreinsaðar þegar þú lokar síðunni.",
+      "deleteAll": "Eyða öllum gögnum síðna",
+      "deleteAllConfirm": "Eyða öllum gögnum síðna? Þú verður skráð(ur) út af öllum síðum.",
+      "deleteAllDone": "Öllum gögnum síðna eytt",
+      "delete": "Eyða",
+      "cancel": "Hætta við",
+      "gpc": "Biðja síður um að selja ekki eða deila gögnum mínum",
+      "protectPermissions": "Loka á staðsetningu, myndavél og hljóðnema",
+      "protectMotion": "Loka á hreyfiskynjara",
+      "protectAsk": "Spyrja áður en síða opnar annað forrit",
+      "protectDialogs": "Takmarka endurteknar skilaboð síðna",
+      "protectHttps": "Nota alltaf öruggar tengingar"
+    },
+    "lang": {
+      "title": "Sýna þessa síðu á",
+      "original": "Upprunalegt",
+      "notOnPhone": "Ekki í þessum síma ennþá",
+      "getting": "Sæki {{language}} fyrir þennan síma",
+      "chipLabel": "Tungumál síðu: {{language}}. Breyta tungumáli",
+      "getFailed": "{{language}} sótti ekki. Reyndu aftur."
+    },
+    "languages": {
+      "row": "Tungumál síðna",
+      "statement": "Síður á þessum tungumálum þýðast í þessum síma.",
+      "onPhone": "Í þessum síma",
+      "getting": "Sæki…",
+      "get": "Sækja",
+      "downloadAll": "Sækja öll tungumál · {{size}}",
+      "delete": "Eyða {{language}}",
+      "getA11y": "Sækja {{language}}"
+    },
+    "bar": {
+      "translating": "Þýði"
+    },
+    "ask": {
+      "appStore": "Þessi síða vill opna App Store.",
+      "googlePlay": "Þessi síða vill opna Google Play.",
+      "whatsapp": "Þessi síða vill opna WhatsApp.",
+      "phone": "Þessi síða vill hringja símtal.",
+      "messages": "Þessi síða vill senda textaskilaboð.",
+      "email": "Þessi síða vill opna tölvupóstforritið þitt.",
+      "payment": "Þessi síða vill opna greiðsluforrit.",
+      "app": "Þessi síða vill opna annað forrit.",
+      "download": "Þessi síða vill sækja skrá.",
+      "open": "Opna",
+      "downloadButton": "Sækja",
+      "signIn": "Þessi síða vill skrá þig inn með Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Sæki {{language}}",
+    "gettingAll": "Sæki tungumál · {{done}}/{{total}}",
+    "ready": "{{language}} er tilbúið",
+    "allReady": "Öll tungumál eru tilbúin",
+    "failed": "Ekki tókst að sækja {{language}}"
+  }
+}

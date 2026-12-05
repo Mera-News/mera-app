@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Je jashtë linje. Po shfaq lajmet e ruajtura, dhe do të vazhdojmë të provojmë.",
+    "offlineBannerInternetDown": "Nuk ka qasje në internet. Po shfaq lajmet e ruajtura, dhe do të vazhdojmë të provojmë.",
+    "offlineBannerServerDown": "Lidhje e ngadaltë ose pa lidhje me Mera. Po shfaq lajmet e ruajtura, dhe do të vazhdojmë të provojmë.",
+    "home": "Kryefaqja",
+    "beta": "Beta",
+    "cancel": "Anulo",
+    "delete": "Fshi",
+    "save": "Ruaj",
+    "back": "Mbrapa",
+    "loading": "Po ngarkohet...",
+    "tryAgain": "Provo përsëri, ju lutem",
+    "next": "Para",
+    "done": "U bë",
+    "retry": "Provo sërish",
+    "ok": "OK",
+    "goBack": "Kthehu",
+    "articles": "Artikujt",
+    "saving": "Po ruhet...",
+    "copy": "Kopjo",
+    "today": "Sot",
+    "yesterday": "Dje",
+    "dontAskAgain": "Mos pyet përsëri"
+  },
+  "auth": {
+    "faq": "Pyetje të shpeshta",
+    "identitySwitchFailedTitle": "Nuk arritëm ta kryejmë ndërrimin e llogarisë",
+    "identitySwitchFailedBody": "Të dhënat e një llogarie tjetër janë akoma në këtë pajisje. Mera duhet t'i fshijë para se të vazhdosh, dhe fshirja nuk funksionoi këtë herë.",
+    "identitySwitchFailedWhy": "Asgjë nuk është fshirë ende. Ato të dhëna i përkasin llogarisë tjetër, dhe fshirja i heq përfundimisht nga ky telefon, përveç nëse ajo llogari ka bërë kopje rezervë. Jotja fillon nga e para pasi pajisja të jetë e pastër.",
+    "identitySwitchFailedExhausted": "Prapë nuk funksionoi. Dil nga llogaria dhe fillo nga e para për të pastruar këtë pajisje.",
+    "identitySwitchRetry": "Provo përsëri",
+    "identitySwitchSignOut": "Dil dhe fillo nga e para",
+    "deviceSignInWorking": "Po të hyjmë në llogari",
+    "deviceSignInFailed": "Diçka shkoi keq. Provo përsëri.",
+    "deviceSignInDenied": "Nuk arritëm ta verifikojmë këtë pajisje. Provo përsëri.",
+    "tryAgain": "Provo përsëri",
+    "continue": "Vazhdo",
+    "sourceCode": "Kodi burimor",
+    "differentAccount": {
+      "title": "Të hyjmë me këtë telefon?",
+      "continue": "Hiq dhe vazhdo",
+      "useEmail": "Mbaj llogarinë time",
+      "bodyGeneric": "Do të fshijmë gjithçka që Mera mban në këtë telefon për këtë llogari. Vetë llogaria nuk fshihet. A je i sigurt?"
+    },
+    "track": {
+      "beforeYouStart": "Para se të fillosh",
+      "chooseLanguage": "Zgjidh gjuhën tënde",
+      "notHereBody": "Shkarko paketën e gjuhës, ose përdor një nga gjuhët që janë tashmë këtu.",
+      "notHereTitle": "{{language}} nuk është ende në këtë telefon",
+      "gettingReadyAndroid": "Po shkarkohet tani. Mbaje Mera hapur, kjo merr pak kohë.",
+      "downloadFailedBody": "Shkarkimi nuk u përfundua. Kontrollo lidhjen dhe provo përsëri."
+    },
+    "phoneCheckTemporary": "Nuk arritëm ta kontrollojmë këtë telefon tani. Provo përsëri pas një minute.",
+    "phoneUnsupportedAndroid": "Mera ka nevojë për Google Play në këtë telefon për të të hyrë. Telefonat pa të nuk mbështeten.",
+    "phoneUnsupportedIos": "Ky iPhone nuk mund të përdorë hyrjen me telefon.",
+    "supportedPhones": "Telefonat e mbështetur",
+    "phoneNotSupported": "Ky telefon nuk mbështetet",
+    "deviceNotBound": "Ky telefon nuk është i lidhur me llogarinë tënde. Kthehu për të kontaktuar mbështetjen ose rivendos këtë telefon.",
+    "firstLaunch": {
+      "iosBanner": "Trokit Shkarko dhe prit deri sa të përfundojë.",
+      "disclaimerBody": "Përshëndetje, unë jam Mera, dhe gjej lajmet që kanë rëndësi për ty, duke mbajtur të dhënat e tua private në telefonin tënd.",
+      "disclaimerTerms": "Duke trokitur Pranoj, pranon Kushtet e përdorimit dhe Politikën e privatësisë.",
+      "agree": "Pranoj",
+      "privacy": "Politika e privatësisë",
+      "terms": "Kushtet e përdorimit",
+      "faq": "Pyetje të shpeshta",
+      "deviceId": "ID-ja e këtij telefoni përdoret për ta mbajtur llogarinë tënde të sigurt."
+    }
+  },
+  "account": {
+    "contactSupport": "Bisedo me mbështetjen"
+  },
+  "subscription": {
+    "viewPlans": "Shiko planet",
+    "managePlan": "Menaxho planin",
+    "activatedTitle": "{{plan}} është aktiv",
+    "activatedBody": "Rrjedha jote e personalizuar, paneli, historitë e ndjekura dhe biseda janë gati.",
+    "planPromo": "Promocion",
+    "planStarter": "Fillestar",
+    "planIndividual": "Individual",
+    "planProfessional": "Profesional",
+    "renewsOn": "Rinovohet më",
+    "expiresOn": "Skadon më",
+    "perMonth": "/muaj",
+    "lifetime": "Përgjithmonë",
+    "customerCenter": "Menaxho / anulo abonimin",
+    "freePlan": "Plani falas",
+    "active": "Aktiv",
+    "planPending": "{{plan}} · po aktivizohet",
+    "analysedForYou": "Lexuar nga Mera",
+    "available24h": "E disponueshme, 24 orët e fundit",
+    "discarded": "Hedhur",
+    "promoEndsNoRenew": "Qasje promocionale · mbaron më {{date}}, nuk rinovohet",
+    "relevantSoFar": "Me rëndësi deri tani",
+    "billedAppStore": "Faturohet përmes App Store. Mund ta anulosh në çdo kohë te llogaria jote Apple.",
+    "billedPlayStore": "Faturohet përmes Google Play. Mund ta anulosh në çdo kohë te llogaria jote Google.",
+    "confirmingTitle": "Po konfirmojmë blerjen tënde",
+    "confirmingBody": "Kjo zakonisht zgjat disa sekonda. Mund të qëndrosh këtu.",
+    "confirmTimeoutTitle": "Nuk arritëm ta konfirmojmë blerjen tënde akoma",
+    "confirmTimeoutBody": "Nëse ke paguar, bisedo me mbështetjen dhe do ta zgjidhim.",
+    "checkAgain": "Kontrollo përsëri",
+    "invoicesAppStore": "Mera nuk mund të të dërgojë email, ndaj Apple i dërgon faturat dhe kuitancat në email-in e llogarisë sate Apple.",
+    "invoicesPlayStore": "Mera nuk mund të të dërgojë email, ndaj Google Play i dërgon kuitancat në email-in e llogarisë sate Google.",
+    "planBack": "Plani yt u kthye.",
+    "restoreNoneApple": "Nuk u gjet asnjë plan në këtë llogari Apple.",
+    "restoreNoneGoogle": "Nuk u gjet asnjë plan në këtë llogari Google.",
+    "restoreFailedAppStore": "Nuk u arrit App Store. Provo përsëri.",
+    "restoreFailedPlayStore": "Nuk u arrit Google Play. Provo përsëri.",
+    "redeemCode": "Përdor një kod"
+  },
+  "feed": {
+    "allCaughtUp": "Je në rregull me çdo gjë që të prek.",
+    "pullDownToRetry": "Tërhiq poshtë për të provuar përsëri",
+    "offlineCached": "Jashtë linje: po shfaq përmbajtjen e ruajtur",
+    "newBadge": "E RE",
+    "newsCluster": "Grup lajmesh",
+    "justNow": "Tani",
+    "minutesAgo": "{{count}} min më parë",
+    "hoursAgo": "{{count}} orë më parë",
+    "daysAgo": "{{count}} ditë më parë",
+    "mindfulness": [
+      "Është koha ta lësh telefonin mënjanë.",
+      "Merr disa frymëmarrje të thella.",
+      "Largohu pak nga ekrani.",
+      "Shtrije trupin dhe lehtëso muskujt.",
+      "Mbyll këtë aplikacion dhe dil jashtë.",
+      "Pi pak ujë dhe mbaje trupin të hidratuar.",
+      "Jepi pak pushim syve nga telefoni.",
+      "Telefono dikë që të intereson.",
+      "Lëre pajisjen mënjanë dhe bëj diçka krijuese.",
+      "Mendo për gjërat për të cilat je mirënjohës sot.",
+      "Është koha për një pushim nga ekrani.",
+      "Dëgjo muzikën tënde të preferuar.",
+      "Ndoshta është koha ta lësh telefonin mënjanë.",
+      "Lëviz trupin, ashtu si të ndihesh më mirë.",
+      "Telefoni do të jetë këtu më vonë. Ji i pranishëm tani."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Po sjellim artikujt e sotëm në telefonin tënd…",
+            "Po i përgatisim lajmet e sotme për ty…"
+          ],
+          "amberSubline": "Ju lutemi mbajeni këtë ekran të hapur."
+        },
+        "downloading": {
+          "headlines": [
+            "Po i shkarkojmë artikujt e sotëm në telefonin tënd.",
+            "Artikujt vijnë fillimisht në telefonin tënd, para se të zgjidhet diçka për ty."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "E njëjta lajm shpesh publikohet njëherësh në dhjetëra vende.",
+            "Zgjedhim një version të çdo lajmi, që feed-i yt të mos përsëritet."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Po e rregullojmë feed-in tënd.",
+            "Pothuajse gati. Kartelat e para do të shfaqen vetë."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Po gjejmë lajmet e sotme",
+        "downloading": "Po shkarkojmë artikujt",
+        "grouping": "Po grupojmë lajmet e dyfishuara",
+        "analysing": "Po analizojmë rëndësinë",
+        "summarising": "Po shkruajmë arsyet e tua",
+        "preparing": "Po përgatisim feed-in tënd"
+      },
+      "downloadProgress": "{{done}} nga {{total}} artikuj të shkarkuar",
+      "chunks": {
+        "ready": "{{ready}} nga {{total}} grupe analize të përfunduara"
+      },
+      "stageA11y": "Hapi {{index}} nga {{total}}: {{name}}",
+      "readingProgress": "Mera po lexon {{done}} nga {{total}} për ty",
+      "onDeviceReading": "Mera po lexon lajmet në këtë telefon.",
+      "writingReasons": "Po shkruajmë një shënim të shkurtër për çdo lajm të rëndësishëm."
+    },
+    "syncToast": {
+      "relevanceTitle": "Po llogarisim rëndësinë",
+      "reasonsTitle": "Po shkruajmë arsyet për ty",
+      "onDeviceTitle": "Po vlerësojmë në telefonin tënd",
+      "completedTitle": "U krye",
+      "completedMessage": "Feed-i yt është gati"
+    },
+    "analysingProgress": "Po analizojmë {{done}} nga {{total}} artikuj",
+    "statsPublishedPending_one": "{{formatted}} artikull u publikua në 24 orët e fundit.",
+    "statsPublishedPending_other": "{{formatted}} artikuj u publikuan në 24 orët e fundit.",
+    "statsPublished_one": "{{formatted}} artikull u publikua në 24 orët e fundit,",
+    "statsPublished_other": "{{formatted}} artikuj u publikuan në 24 orët e fundit,",
+    "statsAnalysed_one": "{{formatted}} u analizua për ty,",
+    "statsAnalysed_other": "{{formatted}} u analizuan për ty,",
+    "statsRead_one": "dhe ke lexuar {{formatted}}.",
+    "statsRead_other": "dhe ke lexuar {{formatted}}.",
+    "loadingA11y": "Po ngarkohet feed-i yt",
+    "reasonWritingA11y": "po shkruhet arsyeja",
+    "findingStories": "Po gjejmë lajmet e tua",
+    "findingStoriesBody": "Shfaqen këtu sapo të jenë gati",
+    "processingOffline": "Je jashtë linje. Lajmet e tua arrijnë sapo të rilidhesh me internetin.",
+    "forYouTitle": "Për ty",
+    "newStoriesBelowA11y": "Lajme të reja më poshtë",
+    "noFactsBody": "Prek butonin Mera dhe më trego për jetën tënde. Ajo gjen lajmet që të prekin.",
+    "noteWait": "Ju lutemi prisni derisa Mera të shkruajë arsyen.",
+    "opened": "Hapur",
+    "statsSyncAnalysing_one": "{{formatted}} artikull po analizohet për ty,",
+    "statsSyncAnalysing_other": "{{formatted}} artikuj po analizohen për ty,",
+    "statsSyncFrom_one": "nga {{formatted}} i publikuar në 24 orët e fundit.",
+    "statsSyncFrom_other": "nga {{formatted}} të publikuar në 24 orët e fundit.",
+    "statsZeroFetched": "Mera nuk arriti të marrë asnjë artikull ende. Do të vazhdojë të provojë. Nëse kjo ndodh vazhdimisht, kontakto mbështetjen.",
+    "statsZeroAnalysedTail": "por Mera nuk arriti të analizojë asnjë për ty ende. Do të vazhdojë të provojë. Nëse kjo ndodh vazhdimisht, kontakto mbështetjen.",
+    "statsZeroRelevantTail": "por asnjë nuk duket i rëndësishëm ende. Shiko profilin tënd ose kontakto mbështetjen.",
+    "view": {
+      "a11y": "Pamja: {{view}}. Ndrysho pamjen",
+      "continuous": "Feed i vazhdueshëm",
+      "sectioned": "Feed i ndarë sipas seksioneve",
+      "title": "Pamja"
+    },
+    "syncFailed": {
+      "start": "Nuk u arrit të nisë rifreskimi i Feed-it. Tërhiq poshtë për të provuar përsëri.",
+      "fetch": "Nuk u arrit të kërkohen artikuj të rinj. Tërhiq poshtë për të provuar përsëri.",
+      "check": "U gjetën artikuj të rinj, por nuk u arrit të kontrollohet cilët janë të rinj. Tërhiq poshtë për të provuar përsëri.",
+      "download": "U gjetën artikuj të rinj, por nuk u arrit t'i shkarkojmë. Tërhiq poshtë për të provuar përsëri.",
+      "score": "U shkarkuan artikuj të rinj, por nuk u arrit të kuptohet cilët kanë rëndësi për ty. Tërhiq poshtë për të provuar përsëri.",
+      "storage": "U shkarkuan artikuj të rinj, por nuk u arrit t'i ruajmë në telefonin tënd. Tërhiq poshtë për të provuar përsëri.",
+      "session": "Nuk u arrit të rifreskohet Feed-i yt sepse sesioni skadoi. Hyr përsëri për të vazhduar."
+    },
+    "notRead": {
+      "line": "Mera nuk e ka lexuar këtë ende.",
+      "a11y": "Nuk është lexuar ende nga Mera",
+      "divider": "Kjo është gjithçka që zgjodhi Mera. Më poshtë janë artikuj që Mera nuk i ka lexuar ende.",
+      "heldToday": "Mera nuk e ka lexuar këtë sepse leximi i sotëm është përdorur. Mera lexon përsëri sot në {{time}}.",
+      "heldTomorrow": "Mera nuk e ka lexuar këtë sepse leximi i sotëm është përdorur. Mera lexon përsëri nesër në {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikull që Mera nuk e ka lexuar",
+      "upgradeTitle_other": "{{formatted}} artikuj që Mera nuk i ka lexuar",
+      "upgradeBodyStarter_one": "Starter lexon {{count}} herë më pak se Individual çdo ditë.",
+      "upgradeBodyStarter_other": "Starter lexon {{count}} herë më pak se Individual çdo ditë.",
+      "upgradeBodyIndividual_one": "Professional lexon {{count}} herë më shumë çdo ditë.",
+      "upgradeBodyIndividual_other": "Professional lexon {{count}} herë më shumë çdo ditë."
+    },
+    "show": {
+      "title": "Shfaq",
+      "all": "Të gjitha",
+      "picks": "Zgjedhjet e Mera",
+      "unread": "Të palexuara nga Mera",
+      "a11y": "Duke shfaqur {{show}}",
+      "sectionedNote": "E disponueshme në pamjen e vazhdueshme",
+      "announce_one": "Duke shfaqur {{show}}, {{formatted}} artikull",
+      "announce_other": "Duke shfaqur {{show}}, {{formatted}} artikuj",
+      "emptyPicks": "Mera nuk ka zgjedhur ende asgjë për ty.",
+      "emptyUnread": "Mera ka lexuar gjithçka këtu.",
+      "showAll": "Shfaq të gjithë artikujt",
+      "discarded": "Hedhur poshtë nga Mera",
+      "emptyDiscarded": "Asgjë nuk është hedhur poshtë në 48 orët e fundit.",
+      "optionA11y_one": "{{show}}, {{formatted}} lajm",
+      "optionA11y_other": "{{show}}, {{formatted}} lajme"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera ka përdorur leximin e sotëm. {{formatted}} artikull më poshtë është ende i palexuar. Mera lexon përsëri sot në {{time}}.",
+      "waitingToday_other": "Mera ka përdorur leximin e sotëm. {{formatted}} artikuj më poshtë janë ende të palexuar. Mera lexon përsëri sot në {{time}}.",
+      "waitingTomorrow_one": "Mera ka përdorur leximin e sotëm. {{formatted}} artikull më poshtë është ende i palexuar. Mera lexon përsëri nesër në {{time}}.",
+      "waitingTomorrow_other": "Mera ka përdorur leximin e sotëm. {{formatted}} artikuj më poshtë janë ende të palexuar. Mera lexon përsëri nesër në {{time}}.",
+      "bodyToday": "Mera ka përdorur leximin e sotëm. Mera lexon përsëri sot në {{time}}.",
+      "bodyTomorrow": "Mera ka përdorur leximin e sotëm. Mera lexon përsëri nesër në {{time}}.",
+      "publishedToday_one": "{{formatted}} artikull u publikua sot.",
+      "publishedToday_other": "{{formatted}} artikuj u publikuan sot.",
+      "readKept_one": "Mera lexoi {{read}} dhe mbajti vetëm {{formatted}} që të intereson.",
+      "readKept_other": "Mera lexoi {{read}} dhe mbajti vetëm {{formatted}} që të interesojnë.",
+      "upsell_one": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}.",
+      "upsell_other": "Përmirëso planin për të kursyer edhe më shumë kohë, duke e lënë Mera të lexojë edhe {{formatted}}.",
+      "tryIndividual_one": "Provo Individual falas për {{count}} ditë",
+      "tryIndividual_other": "Provo Individual falas për {{count}} ditë"
+    },
+    "noteHeldToday": "Leximi i sotëm është shfrytëzuar, ndaj Mera do të shkruajë arsyen pas {{time}} sot.",
+    "noteHeldTomorrow": "Leximi i sotëm është shfrytëzuar, ndaj Mera do të shkruajë arsyen pas {{time}} nesër.",
+    "noteState": {
+      "writing": "Po shkruhet arsyeja",
+      "failed": "Arsyeja nuk u shkrua dot",
+      "off": "Arsyet janë çaktivizuar në Cilësime",
+      "paused": "Arsyet janë pezulluar për sot",
+      "discarded": "Hedhur poshtë nga Mera"
+    },
+    "readyForMore": "A je gati të lexosh më shumë?",
+    "refreshFeedAction": "Rifresko lajmet e tua",
+    "translationFailed": "Përkthimi dështoi. Rinis aplikacionin.",
+    "similarArticles_one": "{{count}} artikull i ngjashëm",
+    "similarArticles_other": "{{count}} artikuj të ngjashëm",
+    "outage": {
+      "title": "AI-ja private e Mera është e padisponueshme për momentin.",
+      "pausedLabel": "Pezulluar",
+      "workingLabel": "Në punë",
+      "laneScoring": "zgjedhjet e artikujve të rinj",
+      "laneChat": "biseda",
+      "laneTopics": "temat e reja",
+      "working": "historitë e ndjekura, Bota, Kërkimi, Të ruajturat, feed-i yt",
+      "followedStories": "Historitë e ndjekura",
+      "world": "Bota",
+      "helpA11y": "Pse është pezulluar kjo?",
+      "helpTitle": "Pse është pezulluar kjo?",
+      "helpBody": "Mera përdor vetëm AI të enkriptuar, dhe nuk kalon te një AI që nuk mund të mbajë të dhënat tuaja private.",
+      "helpWorking": "Vazhdojnë të punojnë: historitë e ndjekura, Bota, Kërkimi, Të ruajturat dhe verifikimet e fakteve.",
+      "helpBack": "Kthehet vetë.",
+      "helpStatus": "Statusi i ofruesit të AI"
+    },
+    "fold": {
+      "endTitle": "Kaq është për tani.",
+      "endBody": "Mera vazhdon të lexojë në sfond. Kthehu më vonë."
+    },
+    "moreReports_one": "{{count}} raport tjetër",
+    "moreReports_other": "{{count}} raporte të tjera",
+    "homeChipHint": "Thuaji Mera ku jeton për të nisur feed-in tënd.",
+    "statsStories_one": "{{formatted}} lajm për ty,",
+    "statsStories_other": "{{formatted}} lajme për ty,",
+    "statsSyncStories_one": "{{formatted}} lajm për ty deri tani.",
+    "statsSyncStories_other": "{{formatted}} lajme për ty deri tani.",
+    "newStoriesPill_one": "{{count}} lajm i ri",
+    "newStoriesPill_other": "{{count}} lajme të reja",
+    "newStoriesPillA11y_one": "Shfaq {{count}} lajm të ri",
+    "newStoriesPillA11y_other": "Shfaq {{count}} lajme të reja",
+    "bar": {
+      "stories_one": "{{formatted}} lajm për ty",
+      "stories_other": "{{formatted}} lajme për ty",
+      "cantReach": "Nuk mund të arrihen lajmet"
+    }
+  },
+  "relevance": {
+    "emergency": "Emergjencë",
+    "high": "I lartë",
+    "medium": "Mesatar",
+    "low": "I ulët",
+    "irrelevant": "Jo i rëndësishëm",
+    "unprocessed": "I papërpunuar",
+    "a11yEmergency": "Emergjencë",
+    "a11yHigh": "Prioritet i lartë",
+    "a11yMedium": "Prioritet mesatar",
+    "a11yLow": "Prioritet i ulët"
+  },
+  "aiDisclosure": {
+    "caption": "Shënim i gjeneruar nga AI",
+    "short": "I gjeneruar nga AI",
+    "listNote": "Disa tituj lajmesh këtu janë të gjeneruar nga AI",
+    "allStoryTitles": "Të gjithë titujt e lajmeve shkruhen nga AI"
+  },
+  "articleDetail": {
+    "readArticle": "Lexo artikullin",
+    "readOn": "Lexo në {{publication}}",
+    "relatedArticles": "Mbulim i lidhur",
+    "articleUnavailable": "Ky artikull nuk është më i disponueshëm",
+    "storyUnavailable": "Kjo histori nuk është më e disponueshme",
+    "failedToLoad": "Artikulli nuk u ngarkua",
+    "articleNotFound": "Artikulli nuk u gjet",
+    "offlineUnavailable": "Je jashtë linje dhe ky artikull nuk është ruajtur për lexim pa internet",
+    "share": "Ndaj",
+    "shareVia": "Ndarë përmes {{downloadUrl}}",
+    "sourceCountryGlobal": "Në mbarë botën",
+    "sourceCountryA11y": "Vendi i burimit: {{country}}. Prek për të shfaqur vendin, pastaj prek emrin e tij për të parë botimet e tij.",
+    "linkUnavailable": "Kjo lidhje nuk mund të hapet në mënyrë të sigurt, ndaj nuk është e disponueshme këtu.",
+    "relatedFromSubscriptions": "Nga abonimet e tua",
+    "relatedLoadFailed": "Nuk u ngarkuan artikujt e lidhur.",
+    "youCameFromHere": "Ke ardhur nga këtu",
+    "readOnGoogleTranslate": "Lexo në Google Translate",
+    "readOnGoogleTranslateA11y": "Lexo në Google Translate, hapet jashtë Mera",
+    "translationWarning": "Disa pjesë të kësaj faqeje mund të mbeten të pa përkthyera."
+  },
+  "factCheck": {
+    "actionA11y": "Kërko verifikime faktesh të publikuara për këtë histori",
+    "claimProposalTitle": "Të verifikohet ky pohim me fakte?",
+    "actionCheckClaim": "Verifiko këtë pohim",
+    "actionCheckArticle": "Verifiko të gjithë artikullin",
+    "optionWholeArticle": "I gjithë artikulli",
+    "chatSeed": "Çfarë mund të verifikohet me fakte në këtë histori?",
+    "chipQuickFactCheck": "Verifikim i shpejtë",
+    "quickRunning": "Po kërkohet në internet…",
+    "quickAnswered": "Ja çfarë gjeti një kërkim i shpejtë në internet:",
+    "quickNothingFound": "Kërkimi nuk gjeti asgjë për këtë. Kjo nuk do të thotë që është e rreme. Mund të jetë thjesht e re, specifike ose jo e mbuluar gjerësisht në internet.",
+    "quickCouldNotSearch": "Mera nuk mundi të kërkojë në internet tani, ndaj kjo nuk është një përgjigje. Provo përsëri pas pak.",
+    "quickFailed": "Mera gjeti disa informacione, por nuk mundi të formojë një përgjigje këtë herë. Provo përsëri pas pak.",
+    "quickDisclaimer": "Ky është një kërkim i shpejtë në internet, jo një verifikim nga një organizatë e verifikimit të fakteve, dhe nuk ruhet. Për një verifikim të plotë me burime të emërtuara, zgjidh \"I gjithë artikulli\".",
+    "quickArticleSending": "Po dërgohet kërkesa…",
+    "quickArticleRequested": "Kërkesa u dërgua. Mera do ta kontrollojë të gjithë artikullin, dhe rezultati shfaqet te Verifikimet e fakteve në Bibliotekë.",
+    "quickArticleFailed": "Mera nuk mundi të konfirmojë që kërkesa u dërgua. Provo përsëri pas pak.",
+    "title": "Verifikimet e fakteve",
+    "explainer": "Mera vetë nuk verifikon lajmet. Ajo kërkon atë që organizatat e njohura të verifikimit të fakteve kanë botuar tashmë për këtë histori.",
+    "checking": "Duke kërkuar verifikime të botuara…",
+    "queued": "Ky kontroll vazhdon në sfond. Mund ta lësh artikullin.",
+    "queuedHint": "Kur të jetë gati, rezultati shfaqet këtu dhe te Verifikimet e fakteve në Bibliotekë.",
+    "stillChecking": "Kjo po zgjat më shumë se zakonisht. Vazhdon në sfond, kështu që kthehu më vonë te Verifikimet e fakteve në Bibliotekë.",
+    "blocked": "Kjo histori nuk mundi të kërkohej.",
+    "checkedByRelatedNote": "Këto vijnë nga një kërkim me fjalë kyçe dhe mund të jenë për një histori tjetër. Hap një për ta kontrolluar.",
+    "noCheckedBy": "Nuk gjetëm asnjë verifikim fakti të botuar për këtë histori. Kjo nuk do të thotë që historia është e gabuar. Shumica e historive nuk verifikohen kurrë.",
+    "checkedByUnavailable": "Nuk mundëm të kontrollonim nëse ndonjë organizatë verifikimi ka botuar për këtë histori. Kjo është e ndryshme nga të mos ketë botuar askush. Më poshtë është ajo që gjeti kërkimi më i gjerë.",
+    "searchFoundEmpty": "Kërkimi nuk ofroi mjaft materiale që Mera të përmbledhë këtu.",
+    "organisationA11y": "Hap verifikimin e faktit të {{organisation}}, me vlerësim {{rating}}, në shfletuesin brenda aplikacionit",
+    "citationA11y": "Hap burimin {{source}} në shfletuesin brenda aplikacionit",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Verifikimi i faktit u kërkua. Kontrollo për rezultatin",
+    "actionA11yDone": "Verifikimi i faktit është gati. Rezultati shfaqet më poshtë",
+    "claimsHeading": "Pretendimet e kontrolluara",
+    "citationsHeading": "Burimet e konsultuara",
+    "noCitations": "Ky kontroll nuk citoi faqe specifike. Kjo nuk është një kërkim i dështuar, por trajto përmbledhjen me më shumë kujdes.",
+    "disclaimer": "Ky është leximi i Mera-s mbi një kërkim në internet, i shkruar nga AI. Mund të jetë i gabuar ose i paplotë, kështu që lexo burimet para se ta besosh.",
+    "dashboard": {
+      "listTitle": "Verifikimet e fakteve",
+      "untitled": "Histori pa titull",
+      "deleteA11y": "Fshi këtë verifikim fakti",
+      "openA11y": "Hap këtë artikull",
+      "articleGone": "Artikulli ka skaduar, kështu që nuk mund të hapet. Verifikimi i faktit që gjetëm mbahet këtu.",
+      "couldNotCheck": "Nuk mundëm të kontrollonim kush ka botuar për këtë. Prek për të parë se çfarë gjeti kërkimi.",
+      "noneFound": "Nuk u gjetën verifikime fakti të botuara"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Në përputhje me burimet",
+        "detail": "Burimet që gjeti kërkimi thonë pothuajse të njëjtën gjë. Kjo nuk është provë që është e vërtetë, vetëm që nuk u gjet asgjë që e kundërshton."
+      },
+      "disputed": {
+        "label": "Burimet nuk pajtohen",
+        "detail": "Kërkimi gjeti burime që kundërshtojnë pjesë të kësaj historie. Lexoji dhe gjykoje vetë."
+      },
+      "unsupported": {
+        "label": "Nuk u gjet mbështetje",
+        "detail": "Kërkimi nuk gjeti asgjë që e mbështet këtë. Kjo mund të thotë thjesht që historia është e re ose e veçantë, dhe nuk do të thotë që është e rreme."
+      },
+      "mixed": {
+        "label": "Pjesërisht në përputhje",
+        "detail": "Disa pjesë përputhen me atë që gjeti kërkimi dhe disa jo. Shënimet pretendim për pretendim tregojnë cilat."
+      },
+      "unverifiable": {
+        "label": "Nuk u konfirmua",
+        "detail": "Kërkimi nuk gjeti mjaft për ta konfirmuar ose kundërshtuar këtë histori. Kjo nuk është një gjetje që është e gabuar."
+      },
+      "unknown": {
+        "label": "Pa përgjigje të qartë",
+        "detail": "Kërkimi përfundoi pa një përfundim që mund ta përmbledhim. Burimet më poshtë janë ato që shqyrtoi."
+      }
+    },
+    "assessment": {
+      "supported": "Mbështetur nga burimet",
+      "disputed": "Burimet nuk pajtohen",
+      "unsupported": "Nuk u gjet mbështetje",
+      "unverifiable": "Nuk u konfirmua",
+      "unknown": "E paqartë"
+    },
+    "collapseA11y": "Fshih këtë verifikim fakti",
+    "expandA11y": "Shfaq këtë verifikim fakti",
+    "notify": {
+      "title": "Verifikimi i faktit është gati",
+      "bodyFound": "Verifikuesit e fakteve kanë botuar për \"{{title}}\".",
+      "bodyNone": "Ende nuk ka verifikime fakti të botuara për \"{{title}}\".",
+      "bodyUnavailable": "Mera nuk mundi ta përfundonte kontrollimin e \"{{title}}\".",
+      "open": "Hap artikullin",
+      "bodyFoundUntitled": "Verifikuesit e fakteve kanë botuar për artikullin që kërkove.",
+      "bodyNoneUntitled": "Ende nuk ka verifikime fakti të botuara për artikullin që kërkove.",
+      "bodyUnavailableUntitled": "Mera nuk mundi ta përfundonte kontrollimin e artikullit që kërkove."
+    },
+    "panelTitle": "Verifikimi i faktit",
+    "publishedHeading": "Verifikime fakti të botuara",
+    "meraFoundHeading": "Çfarë gjeti Mera",
+    "sourcesCount_one": "{{count}} burim",
+    "sourcesCount_other": "{{count}} burime",
+    "showMoreSources": "Shfaq {{count}} të tjera",
+    "again": "Verifiko përsëri",
+    "checkedRecently": "Kontrolluar së fundmi",
+    "againHint": "Verifikuesit e fakteve shpesh botojnë disa ditë pas një historie. Kontrolli përsëri kërkon çdo gjë të re.",
+    "share": {
+      "aiSummary": "Përmbledhja me AI e Mera-s (e shkruar nga AI, mund të jetë e gabuar)",
+      "sources": "Burimet",
+      "rated": "{{organisation}} e vlerësoi {{rating}}",
+      "ratedSaid": "{{organisation}} e vlerësoi {{rating}}: “{{summary}}”",
+      "footer": "Kontrolluar më {{date}}. Ndarë përmes {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Botuesit",
+    "noPublishers": "Nuk ka botues për këtë vend",
+    "noArticlesFound": "Nuk u gjetën artikuj",
+    "topHeadlines": "Titujt kryesorë",
+    "badgeGovernment": "Burim qeveritar",
+    "badgeRegulator": "Agjenci zyrtare"
+  },
+  "tabs": {
+    "deck": "Lajme",
+    "profile": "Profili",
+    "settings": "Cilësimet",
+    "world": "Bota",
+    "library": "Biblioteka",
+    "you": "Ti",
+    "exploreTitle": "Eksploro"
+  },
+  "swipeFeed": {
+    "askMera": "Pyet Mera-n",
+    "chatHandoffDislike": "Nuk më pëlqeu kjo histori: {{path}}.",
+    "chatHandoffDislikeNoPath": "Nuk më pëlqeu kjo histori. Ndihmomë të shoh më pak si ajo."
+  },
+  "explore": {
+    "serverUnavailable": "Mera nuk mund të arrihet tani: provo përsëri pas pak.",
+    "searchNotSubscribed": "Kërkimi kërkon një plan aktiv",
+    "window": {
+      "label24": "24 orë",
+      "label48": "48 orë",
+      "a11y24": "Lajmet e 24 orëve të fundit",
+      "a11y48": "Lajmet e 48 orëve të fundit",
+      "label6": "6 orë",
+      "label12": "12 orë",
+      "a11y6": "Lajmet e 6 orëve të fundit",
+      "a11y12": "Lajmet e 12 orëve të fundit"
+    },
+    "topicFilter": {
+      "pill": "Të gjitha",
+      "pillA11y": "Filtri i temave, {{topic}}. Trokit dy herë për ta ndryshuar.",
+      "clearA11y": "Pastro filtrin e temës",
+      "sheetTitle": "Shfaq historitë për",
+      "all": "Të gjitha temat",
+      "fallback": "Nuk ka lajme për {{topic}} tani, ndaj këtu shfaqen të gjitha temat.",
+      "count_one": "{{count}} lajm për {{topic}}",
+      "count_other": "{{count}} lajme për {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Arte dhe argëtim",
+      "autos_vehicles": "Makina dhe automjete",
+      "beauty_fitness": "Bukuri dhe fitnes",
+      "books_literature": "Libra dhe letërsi",
+      "business_industrial": "Biznes",
+      "computers_electronics": "Kompjuterë dhe elektronikë",
+      "finance": "Financa",
+      "food_drink": "Ushqim dhe pije",
+      "games": "Lojëra",
+      "health": "Shëndetësi",
+      "hobbies_leisure": "Hobi dhe kohë e lirë",
+      "home_garden": "Shtëpi dhe kopsht",
+      "internet_telecom": "Interneti dhe telekomunikacioni",
+      "jobs_education": "Punë dhe arsim",
+      "law_government": "Politikë dhe qeverisje",
+      "news": "Lajme të përgjithshme",
+      "people_society": "Njerëz dhe shoqëri",
+      "pets_animals": "Kafshë shtëpiake dhe kafshë",
+      "real_estate": "Pasuri të paluajtshme",
+      "science": "Shkencë",
+      "sensitive_subjects": "Konflikte dhe katastrofa",
+      "shopping": "Blerje",
+      "sports": "Sport",
+      "travel_transportation": "Udhëtime dhe transport"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Titujt nga bota",
+    "headlineSectionCountry": "Titujt nga {{country}}",
+    "nextSection": "Më pas: {{title}}",
+    "sectionPrefix": "Lajme për:",
+    "emptySection": {
+      "awaiting": "Po kërkojmë lajme për këtë. Do të shfaqen pas përditësimit të radhës.",
+      "none": "Asnjë lajm këtu nuk përputhet mjaft për t'u shfaqur."
+    },
+    "sectionViewAll_one": "Shiko {{count}} lajm",
+    "sectionViewAll_other": "Shiko të gjitha {{count}} lajmet"
+  },
+  "feedStatus": {
+    "idle": "E përditësuar",
+    "stage": "Faza",
+    "cloudProgress": "Vlerësimi në cloud",
+    "expandA11y": "Shfaq detajet e statusit të feed-it",
+    "modeProcessing": "Po përditësojmë feed-in tënd",
+    "modeError": "Problem me feed-in",
+    "modeLimited": "Mera e ka përdorur leximin e sotëm",
+    "syncDoneA11y": "Feed-i yt është i përditësuar.",
+    "collapseA11y": "Fshih detajet e statusit të feed-it",
+    "deviceProgress": "Vlerësimi në pajisje",
+    "published": "Të publikuara",
+    "analysed": "Të analizuara",
+    "relevant": "Të rëndësishme deri tani",
+    "lastProcessed": "Përpunuar për herë të fundit",
+    "funnelPublished": "Të publikuara sot",
+    "funnelRead": "Lexuar nga Mera",
+    "funnelKept": "Me vlerë për kohën tënde",
+    "funnelWaiting": "Duke pritur Mera",
+    "readsAgain": "Mera lexon përsëri në {{time}}.",
+    "readsAgainOrIndividual": "Mera lexon përsëri në {{time}}, ose tani me Individual.",
+    "tryNow": "Provo tani",
+    "seePlans": "Shiko planet",
+    "readOnPhone": "Lexo në këtë telefon",
+    "readingAgainA11y": "Mera po lexon përsëri."
+  },
+  "trackedStories": {
+    "followChatIntro": "Më thuaj çfarë dëshiron të ndjekësh dhe unë do ta konfiguroj.",
+    "emptyTitle": "Asnjë histori e ndjekur ende",
+    "title": "Histori të ndjekura",
+    "trackAction": "Ndiq historinë",
+    "untrackAction": "Ndal ndjekjen",
+    "updatesBadge": "{{count}} të reja",
+    "updatesBadge_one": "{{count}} e re",
+    "updatesBadge_other": "{{count}} të reja",
+    "endedLabel": "Përfunduar",
+    "emptyCta": "Shko te Feed",
+    "trackChatSeed": "Dua ta ndjek këtë histori.",
+    "alreadyTrackingTitle": "Po e ndjek tashmë këtë",
+    "alreadyTrackingBody": "Nuk mund ta ndjek këtë histori dy herë. Heqja e ndjekjes do të fshijë gjithçka të ruajtur për të.",
+    "goToStoryAction": "Shko te historia",
+    "removeMemberAction": "Nuk është pjesë e kësaj historie",
+    "removeMemberConfirmTitle": "Të hiqet ky artikull?",
+    "removeMemberConfirmBody": "Ky artikull hiqet nga kronologjia e historisë. Mera vazhdon ta ndjekë vetë historinë.",
+    "timelineLoadFailed": "Nuk u ngarkua kjo histori. Tërhiq poshtë për të provuar përsëri.",
+    "deleteFailed": "Nuk u ndal ndjekja e kësaj historie. Provo përsëri.",
+    "removeFailed": "Nuk u hoq ky artikull nga historia. Provo përsëri.",
+    "emptyBodyMera": "Ndiq çfarëdo që të pëlqen: një ekip, një artist, një histori që zgjat. Është falas dhe pa limit, dhe asnjë AI nuk lexon historitë e ndjekura. Prek butonin Mera për të filluar.",
+    "followedSince": "Ndjekur që nga {{date}}",
+    "learnAbout": "Mëso për Historitë",
+    "nextNote": "Mera shton këtu mbulimin e ri ndërsa historia zhvillohet.",
+    "stopFollowing": "Ndal ndjekjen",
+    "stopFollowingConfirmBody": "Mera ndalon shtimin e mbulimit këtu dhe heq atë që ruajti për këtë histori.",
+    "stopFollowingConfirmTitle": "Të ndalet ndjekja e kësaj historie?",
+    "updatedAgo": "përditësuar {{time}}",
+    "articlesCount_one": "{{count}} artikull",
+    "articlesCount_other": "{{count}} artikuj",
+    "cardTitle": "Zgjidh historitë për t'i ndjekur",
+    "moreOptions": "Më shumë opsione",
+    "moreOptionsLoading": "Po gjejmë më shumë opsione",
+    "moreOptionsAdded_one": "U shtua 1 opsion tjetër",
+    "moreOptionsAdded_other": "U shtuan {{count}} opsione të tjera",
+    "moreOptionsNone": "Nuk ka opsione të reja për këtë histori",
+    "moreOptionsFailed": "Nuk u ngarkuan më shumë opsione. Provo përsëri.",
+    "follow": "Ndiq",
+    "followTicked_one": "Ndiq 1 histori",
+    "followTicked_other": "Ndiq {{count}} histori",
+    "tryAgain": "Provo përsëri",
+    "rowFollowing": "Duke ndjekur",
+    "rowAlready": "Tashmë e ndjekur",
+    "rowFailed": "Nuk mund të ndiqet",
+    "followingAll_one": "Po ndjek 1 histori",
+    "followingAll_other": "Po ndjek {{count}} histori",
+    "followingSome_one": "Po ndjek {{done}} nga {{count}} histori",
+    "followingSome_other": "Po ndjek {{done}} nga {{count}} histori",
+    "followFailedAll": "Nuk mund t'i ndjek këto histori. Kontrollo lidhjen dhe provo përsëri.",
+    "optionsExpired": "Opsionet kanë skaduar",
+    "followingBusy": "Duke ndjekur…",
+    "seeFollowedStories": "Shiko historitë e ndjekura",
+    "wideNetLine": "Disa artikuj këtu mund të mos përshtaten.",
+    "wideNetTitle": "Disa artikuj mund të mos përshtaten",
+    "wideNetBody": "Mera kap një rreth të gjerë, ndaj disa artikuj këtu mund të jenë vetëm pak të lidhur. Preferojmë t'ju shfaqim një shtesë se sa të humbasim një që ka rëndësi.",
+    "wideNetRemove": "Për ta hequr, hap menynë e tij dhe zgjidh {{action}}.",
+    "wideNetShowLess": "Shfaq më pak",
+    "composerPlaceholder": "Çfarë duhet të ndjek?",
+    "followCardLine": "Kjo është e mirë për ta ndjekur. Shëno atë që do dhe artikujt e rinj shkojnë te Historitë e ndjekura.",
+    "addToProfile": "Shtoje në profilin tim në vend të kësaj",
+    "impactQuestion": "Para se ta shtoj, si të prek ty? AI-ja e Mera e përdor këtë për të llogaritur sa rëndësi ka një artikull për ty. Nëse nuk të prek personalisht, të rekomandoj ta ndjekësh thjesht si histori.",
+    "addAnyway": "Shtoje gjithsesi",
+    "addedToProfile": "U shtua në profilin tënd",
+    "optionAsWritten": "{{phrase}}, siç e shkrove",
+    "optionSpellingFixed": "{{phrase}}, me drejtshkrimin e korrigjuar",
+    "regenerateWithWeb": "Rigjenero me kërkim në web",
+    "regenerateLoading": "Po kërkoj në web opsione të reja",
+    "regenerateDone": "Opsionet u përditësuan nga web"
+  },
+  "notificationCenter": {
+    "title": "Njoftimet",
+    "empty": "Ke parë gjithçka",
+    "dailyLimitTitle": "Mera e ka përdorur leximin e sotëm",
+    "dailyLimitBody": "Mera lexon për ty përsëri pas rivendosjes ditore.",
+    "emptyBody": "Çdo gjë që kërkon vëmendjen tënde, si pastrimi i profilit ose një pyetje nga Mera, shfaqet këtu.",
+    "settingsLink": "Cilësimet e njoftimeve",
+    "help": {
+      "title": "Rreth njoftimeve",
+      "body": "Mera lë shënime këtu për feed-in tënd: një verifikim fakti që ke kërkuar është gati, rregullimi ditor i feed-it, këshilla për të pastruar ose përshtatur profilin, dhe pyetje nga ekipi i Mera. Ato mbahen vetëm në këtë telefon për 90 ditë, dhe një pikë do të thotë se ka diçka të palexuar. Njoftimet për lajme nuk shfaqen këtu. Oraret e tyre i vendos te Cilësimet, nën Njoftimet."
+    },
+    "ageNow": "tani",
+    "ageMinutes": "{{n}}min",
+    "ageHours": "{{n}}o",
+    "ageDays": "{{n}}d",
+    "update": {
+      "availableTitle": "Përditësimi është gati",
+      "availableBody": "Rinis tani, ose Mera do të përditësohet herën tjetër që e hap.",
+      "restart": "Rinis",
+      "updatedTitle": "Mera u përditësua",
+      "updatedBody": "Prek për të parë çfarë është e re.",
+      "notesTitle": "Çfarë është e re",
+      "notesEmpty": "Rregullime dhe përmirësime.",
+      "seeWhatsNew": "Shiko çfarë është e re",
+      "heldDraft": "Dërgo ose pastro atë që ke shkruar, pastaj prek Rinis.",
+      "heldReply": "Mera do të jetë gati të rinisë kur të mbarojë kjo përgjigje.",
+      "heldBusy": "Mbaro atë që po bën, pastaj prek Rinis.",
+      "storyGone": "Ajo histori nuk është më e disponueshme.",
+      "publicationGone": "Ai publikim nuk është më i disponueshëm.",
+      "notNow": "Jo tani"
+    },
+    "rowUnreadA11y": "{{title}}, e palexuar, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "një gjuhë tjetër",
+    "showOriginal": "Shfaq origjinalin",
+    "showTranslation": "Shfaq përkthimin"
+  },
+  "onboarding": {
+    "stepOf": "Hapi {{current}} nga {{total}}",
+    "notificationsOn": "Njoftimet janë aktive",
+    "turnOn": "Aktivizo njoftimet",
+    "sourcesFind": "Gjej një publikim",
+    "homeChip": "Jetoj në {{country}}",
+    "homeChipThe": "Jetoj në {{country}}",
+    "v2": {
+      "top": {
+        "back": "Mbrapa",
+        "step": "Hapi {{current}} nga {{total}}",
+        "skip": "Kalo",
+        "hideKeyboard": "Fshih tastierën",
+        "continue": "Vazhdo"
+      },
+      "country": {
+        "sentence": "Jetoj në {blank}",
+        "field": "Vendi",
+        "noMatch": "Nuk u gjet asnjë vend",
+        "saveFailed": "Nuk mundëm ta ruajmë vendin tënd. Provo përsëri."
+      },
+      "follow": {
+        "sentence": "Dua të ndjek {blank}",
+        "field": "Një histori për të ndjekur",
+        "pickOne": "Zgjidh atë që ke parasysh.",
+        "saveFailed": "Nuk mundëm ta ndjekim këtë. Provo një tjetër.",
+        "sentenceMore": "Le të shtojmë edhe një. Dua të ndjek {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Sugjeruar nga Mera",
+        "sentence": "Për mua: {blank}",
+        "field": "Një fakt për ty",
+        "saveFailed": "Nuk mundëm ta ruajmë këtë fakt. Provo përsëri.",
+        "sentenceMore": "Le të shtojmë edhe një. Për mua: {blank}"
+      },
+      "sources": {
+        "sentence": "Publikimet që besoj {blank}",
+        "field": "Një publikim që lexon",
+        "cantFind": "Nuk gjen një publikim që lexon? Të rinj shtohen vazhdimisht dhe mund ta kërkosh në aplikacion.",
+        "pickA11y": "Shto {{name}} te burimet e tua",
+        "unpickA11y": "Hiq {{name}} nga burimet e tua",
+        "placeholder": "një publikim"
+      },
+      "notify": {
+        "sentence": "Më kujto të lexoj lajmet e mia në",
+        "add": "Shto",
+        "addA11y": "Shto një orë",
+        "remove": "Hiq {{time}}",
+        "hour": "Ora",
+        "denied": "Njoftimet janë të fikura për Mera News te cilësimet e telefonit.",
+        "chipA11y": "{{time}}, ndrysho",
+        "chipEditingA11y": "{{time}}, duke ndryshuar"
+      },
+      "news": {
+        "world": "Disa tituj nga {{place}}",
+        "retry": "Provo përsëri",
+        "reading": "Mera po lexon",
+        "stillReading": "Mera ende po lexon. Arsyet do të shfaqen në Feed-in tënd.",
+        "moreInFeed": "Më shumë lajme për ty në Feed-in tënd.",
+        "readLater": "Mund ta lexosh këtë dhe më shumë pasi të kesh përfunduar konfigurimin.",
+        "aroundWorld": "nëpër botë",
+        "heading": "Disa tituj",
+        "fetching": "Po marr lajmet",
+        "scoring": "Po vlerësoj artikujt",
+        "reasons": "Po shkruaj arsyet",
+        "worldIntro": "Ja si do të duken lajmet e tua.",
+        "watchingStory": "Mera do ta ndjekë këtë histori për ty.",
+        "watchingNews": "Mera do t'i ndjekë lajmet për ty."
+      },
+      "followIntro": {
+        "line": "Le të fillojmë duke ndjekur një histori, unë do të gjej çdo artikull që përputhet me të, kudo që është publikuar.",
+        "continue": "Vazhdo"
+      },
+      "moments": {
+        "firstFollow": "Shkëlqyeshëm, ndoqe historinë e parë!",
+        "firstFact": "Shkëlqyeshëm, shtove faktin e parë!",
+        "secondFollow": "Shkëlqyeshëm, ndoqe historinë e dytë!",
+        "secondFact": "Shkëlqyeshëm, shtove faktin e dytë!"
+      },
+      "factsIntro": {
+        "line": "Për të gjetur lajme me ndikim që nuk i kërkon ende, le të shtojmë disa fakte për ty.",
+        "continue": "Vazhdo"
+      },
+      "recap": {
+        "line": "Shkëlqyeshëm! Ndoqe {{stories}} dhe shtove {{facts}}. Për të shtuar më shumë fakte ose për të ndjekur më shumë histori, prek butonin Mera kudo në aplikacion. Tani le ta bëjmë përvojën edhe më tëndën.",
+        "stories_one": "{{count}} histori",
+        "stories_other": "{{count}} histori",
+        "facts_one": "{{count}} fakt",
+        "facts_other": "{{count}} fakte",
+        "continue": "Vazhdo"
+      },
+      "topics": {
+        "line": "Mera do t'i ndjekë këto për ty",
+        "thinking": "Mera po gjen tema"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Njoftimet",
+    "permissionDenied": "Nëse më parë ke refuzuar lejet për njoftime, do t'i aktivizosh në cilësimet e pajisjes.",
+    "openDeviceSettings": "Hap cilësimet e pajisjes",
+    "loadFailedTitle": "Ngarkimi dështoi",
+    "loadFailedDescription": "Nuk u arrit të ngarkohen cilësimet e njoftimeve.",
+    "permissionRequiredTitle": "Nevojitet leje",
+    "permissionRequiredDescription": "Të lutem aktivizo njoftimet në aplikacionin Cilësimet e pajisjes tënde, te Mera.",
+    "setupFailedTitle": "Konfigurimi dështoi",
+    "setupFailedDescription": "Nuk u arrit regjistrimi për njoftime push. Provo përsëri.",
+    "enabledTitle": "Njoftimet u aktivizuan",
+    "enabledDescription": "Tani do të marrësh përditësime lajmesh të personalizuara!",
+    "disabledTitle": "Njoftimet u çaktivizuan",
+    "disabledDescription": "Nuk do të marrësh më njoftime push.",
+    "updateFailedTitle": "Përditësimi dështoi",
+    "updateFailedDescription": "Nuk u arrit çaktivizimi i njoftimeve. Provo përsëri.",
+    "saveFailedTitle": "Ruajtja dështoi",
+    "saveFailedDescription": "Nuk u arrit ruajtja e preferencave të tua. Provo përsëri.",
+    "savedInline": "U ruajt",
+    "selectedLabel": "E zgjedhur",
+    "format24h": "24 orë",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "U hoq një fakt",
+    "factRemovedBody": "Mera nuk gjeti tema lajmesh për \"{{statement}}\", ndaj e hoqi këtë fakt. Nuk do të përdoret më në bisedë ose në Feed. Mund ta rishtosh me fjalë të tjera.",
+    "factRemovedAction": "Shtoje përsëri",
+    "factRemovedDraft": "Mbaje mend për mua: {{statement}}"
+  },
+  "language": {
+    "title": "Gjuha",
+    "restartRequired": "Nevojitet rinisje e aplikacionit",
+    "restartDescription": "Aplikacioni duhet të rinisë për të zbatuar ndryshimin e gjuhës.",
+    "restart": "Rinis tani",
+    "later": "Më vonë",
+    "translationUnavailableTitle": "Përkthimi nuk është i disponueshëm",
+    "translationUnsupportedOnThisIos": "Versioni yt i iOS nuk mund të përkthejë në {{language}}, ndaj shfaqet anglishtja. Përditësimi i iOS do ta aktivizojë.",
+    "switchingCancel": "Ndalo ndryshimin e gjuhës",
+    "switchFailedTitle": "Nuk u arrit të kalohet në {{language}}",
+    "switchFailedBody": "Paketa e përkthimit për {{language}} nuk u përgatit, ndaj po përdor akoma {{previous}}. Mund të jetë ende duke u shkarkuar. Provo përsëri pas pak.",
+    "switchTimedOutBody": "Përgatitja e {{language}} po zgjat shumë, ndaj po përdor akoma {{previous}}. Shkarkimi mund të përfundojë në sfond. Provo përsëri pak më vonë.",
+    "switchUnsupportedBody": "Ky version i iOS nuk mund të përkthejë në {{language}}, ndaj po përdor akoma {{previous}}.",
+    "switchDeviceUnsupportedBody": "Kjo pajisje nuk mund të përkthejë artikujt e lajmeve në asnjë gjuhë, ndaj aplikacioni përdor anglishten. {{language}} do t'i linte artikujt pa përkthim.",
+    "translationUnavailableOnThisDevice": "Kjo pajisje nuk mund të përkthejë artikujt e lajmeve në {{language}}. Po shfaqet anglishtja.",
+    "phoneGuideBody": "Nuk arrin të përkthehen artikujt në gjuhën tënde? Së pari shto gjuhën te cilësimet e telefonit.",
+    "phoneGuideWatch": "Shiko"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Verifiko atestimin",
+    "attestationVerifyButton": "Ekzekuto verifikimin",
+    "attestationVerifying": "Duke verifikuar…",
+    "attestationRerun": "Ekzekuto përsëri",
+    "attestationVerdictFailed": "Verifikimi dështoi",
+    "attestationVerdictIncomplete": "Pjesërisht i verifikuar",
+    "attestationVerdictVerified": "I verifikuar",
+    "attestationVerdictFailedDetail": "Diçka nuk u kontrollua me sukses. Të dhënat e tua janë ende të enkriptuara, por harduerit nuk mund t'i konfirmohet.",
+    "attestationVerdictIncompleteDetail": "Çdo kontroll që kryejmë kaloi. Disa kontrolle nuk kryhen fare, dhe ato renditen më poshtë si të pakontrolluara.",
+    "attestationError": "Nuk u mor dot raporti i atestimit. Kontrollo lidhjen dhe provo përsëri.",
+    "attestationNotRunYet": "Nuk është ekzekutuar ende.",
+    "attestationFailOpenNotice": "Këto rezultate shfaqen për transparencë dhe nuk bllokojnë asgjë për momentin.",
+    "attestationCheckQuoteStructure": "Citimi është në formë të saktë Intel TDX",
+    "attestationCheckReportDataKey": "Çelësi i enkriptimit është i përfshirë brenda citimit",
+    "attestationCheckFreshness": "Citimi është i ri (jo ri-luajtje)",
+    "attestationCheckSigningAlgo": "Algoritmi i nënshkrimit përputhet me çelësin",
+    "attestationCheckQeReportSignature": "Enklava e citimit është nënshkruar nga Intel",
+    "attestationCheckAttestationKeyBinding": "Çelësi i nënshkrimit është i lidhur me enklavën e citimit",
+    "attestationCheckQuoteSignature": "Nënshkrimi i citimit është i vlefshëm",
+    "attestationCheckPckChain": "Zinxhiri i certifikatave të Intel është i vlefshëm",
+    "attestationCheckRootCaPin": "Zinxhiri lidhet me certifikatën rrënjë të Intel",
+    "attestationCheckTcbStatus": "Niveli i përditësimit të platformës është aktual",
+    "attestationCheckGpuAttestation": "Atestimi i GPU",
+    "attestationNotCheckedLabel": "nuk u kontrollua",
+    "attestationGpuNotice": "Rezultati i nënshkruar nga NVIDIA tregon që GPU-të e vërteta NVIDIA u përgjigjën këtij kontrolli. Nuk tregon se ato GPU janë të lidhura me harduerin e sigurt.",
+    "attestationScopeNotice": "Kjo kontrollon shërbimin e AI në cloud që Mera përdor tani. Një rezultat i kaluar këtu nuk mbulon çdo kërkesë që Mera bën.",
+    "title": "Protokolli Mera",
+    "webSearchTitle": "Kërkimi në internet në bisedë",
+    "extractedMetadataPanelHeading": "Metadata e nxjerrë",
+    "extractedMetadataEventTypeLabel": "Lloji i ngjarjes",
+    "extractedMetadataPlacesLabel": "Vendet",
+    "extractedMetadataEntitiesLabel": "Entitetet",
+    "extractedMetadataCaption": "Nxjerrë me AI, jo fakt i verifikuar",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "Çip A15 ose më i ri",
+    "modeUpdatedOnDeviceTitle": "U kalua në në pajisje",
+    "modeUpdatedOnDeviceDescription": "Mera AI tani funksionon në telefonin tënd. Lajmet vazhdojnë të vijnë nga serverët e Mera.",
+    "modeUpdatedCloudTitle": "U kalua në cloud",
+    "modeUpdatedCloudDescription": "Mera Protocol tani përdor përpunim në cloud me enkriptim end-to-end.",
+    "settingUpdateFailedTitle": "Përditësimi dështoi",
+    "settingUpdateFailedDescription": "Nuk u arrit të përditësohej mënyra e përpunimit. Provo përsëri.",
+    "deleteFailedTitle": "Nuk u fshi",
+    "deleteFailedDescription": "Modeli nuk u fshi. Provo përsëri.",
+    "loadFailedDescription": "Nuk u arrit të ngarkoheshin cilësimet e Mera Protocol.",
+    "loadFailedTitle": "Ngarkimi dështoi",
+    "speedTitle": "Shpejtësia në këtë pajisje",
+    "speedResetNote": "Matur gjatë sinkronizimit të fundit. Pastrohet kur aplikacioni rifillon.",
+    "bgRefreshTitle": "Përditësim në sfond",
+    "bgRefreshCloudIos": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur dhe fillon t'i renditë për ty. Telefoni yt vendos kur ndodh kjo. Mund të mos funksionojë në Low Power Mode ose kur Background App Refresh është i fikur. Përdor pak bateri dhe të dhëna, dhe pjesë të leximit ditor të Mera për ty. Kjo nuk e ndryshon Backup. Asgjë nuk ndahet përtej asaj që Mera already përdor kur aplikacioni është i hapur.",
+    "bgRefreshCloudAndroid": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur dhe fillon t'i renditë për ty. Telefoni yt vendos kur ndodh kjo. Mund të mos funksionojë kur Battery Saver është i ndezur. Përdor pak bateri dhe të dhëna, dhe pjesë të leximit ditor të Mera për ty. Kjo nuk e ndryshon Backup. Asgjë nuk ndahet përtej asaj që Mera already përdor kur aplikacioni është i hapur.",
+    "bgRefreshOnDevice": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur. Telefoni yt i renditë kur hapet aplikacioni. Përdor pak bateri dhe të dhëna. Kjo nuk e ndryshon Backup.",
+    "cantRun": "Ky telefon nuk e mban dot",
+    "chatGroup": "Biseda",
+    "encrypted": "I enkriptuar. Mera nuk mund ta lexojë.",
+    "webSearchShort": "Vetëm fjalët e kërkimit largohen nga telefoni yt, përmes serverit të Mera. Motori i kërkimit nuk mëson kurrë kush je.",
+    "whileClosed": "Kur Mera është e mbyllur",
+    "modelRowReady": "{{name}}, {{size}}, i shkarkuar",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licenca: Apache 2.0",
+    "downloadAction": "Shkarko ({{size}})",
+    "downloadingOf": "Po shkarkohet {{done}} nga {{total}} GB",
+    "cancelDownloadAction": "Anulo shkarkimin",
+    "tryAgain": "Provo përsëri",
+    "cellularTitle": "Të shkarkohet me të dhëna mobile?",
+    "cellularBody": "Kjo përdor {{size}} të dhëna.",
+    "cellularConfirm": "Shkarko",
+    "cellularWait": "Prit Wi-Fi",
+    "freeUpToDownload": "Liro {{size}} për të shkarkuar.",
+    "errorFinish": "Shkarkimi nuk u përfundua. Provo përsëri.",
+    "errorFile": "Një pjesë e shkarkimit nuk arriti saktë. Provo përsëri.",
+    "errorSpace": "Nuk ka hapësirë të mjaftueshme. Liro {{size}} dhe provo përsëri.",
+    "speedRanking": "Renditja: {{seconds}} s për artikull",
+    "speedNotes": "Arsyet: {{seconds}} s për artikull",
+    "nativeDeviceNotEligible": "Ky telefon nuk e mbështet {{name}}.",
+    "nativeNotEnabled": "Ndiz {{name}} në Cilësime për ta përdorur.",
+    "nativeNotReady": "{{name}} ende po përgatitet. Provo më vonë.",
+    "nativeAppLanguage": "{{name}} ende nuk e mbështet gjuhën aktuale të Mera.",
+    "nativeDeviceLanguage": "{{name}} ende nuk e mbështet gjuhën e këtij telefoni.",
+    "nativeOsTooOld": "{{name}} kërkon një version më të ri të softuerit të këtij telefoni.",
+    "nativeUnknown": "{{name}} nuk është i disponueshëm tani.",
+    "speedLoad": "Koha e ngarkimit: {{seconds}} s",
+    "speedRefused_one": "{{name}} refuzoi {{count}} kërkesë",
+    "speedRefused_other": "{{name}} refuzoi {{count}} kërkesa",
+    "modelsWaitingNative": "Mera përdor Private cloud derisa {{name}} të jetë gati.",
+    "relevanceTitle": "Modeli i rëndësisë së Mera",
+    "modelQueued": "Në pritje për shkarkim",
+    "deleteModelTitle": "Të fshihet {{name}}?",
+    "deleteRelevanceBody": "Kjo e heq ({{size}}) nga ky telefon. Mera do të përdorë Private cloud.",
+    "nativeNeedsUpdate": "{{name}} kërkon një përditësim të sistemit. Kontrollo për përditësime në Cilësime.",
+    "builtInReady": "Gati në këtë telefon",
+    "builtInRequirement": "{{name}} në këtë telefon",
+    "notesGroup": "Arsyet",
+    "skipNotesTitle": "Kalo arsyet",
+    "skipNotesHelp": "Mera i renditë lajmet e tua pa shkruar pse secili artikull është në Feed. Artikujt e rinj shfaqen më shpejt.",
+    "fallbackNoticeTitle": "Mera përdor Private cloud për tani",
+    "fallbackNoticeBody": "Në këtë telefon nuk është i disponueshëm tani. Hap Cilësimet, pastaj Mera Protocol, për të parë arsyen.",
+    "howRuns": "Si funksionon Mera",
+    "helpLabel": "Rreth {{topic}}",
+    "inUseCloud": "Mera përdor Private cloud derisa kjo të konfigurohet.",
+    "onPhoneIntro": "Mera AI funksionon në këtë telefon, me lexim të pakufizuar.",
+    "stepModelTitle": "Mera AI për këtë telefon",
+    "stepOnTitle": "Funksiono në këtë telefon",
+    "stepChatTitle": "Biseda me Mera",
+    "turnOn": "Ndiz",
+    "chatInCloudTitle": "Përdor Private cloud për bisedën",
+    "chatInCloudNote": "Një model më i aftë për bisedën, me kërkim në web dhe kontroll faktesh. Funksionon në Private cloud, i enkriptuar, kështu që Mera nuk mund ta lexojë. Feed-i yt mbetet në këtë telefon.",
+    "webSearchLine": "Vetëm fjalët e kërkimit largohen nga telefoni yt.",
+    "helpWebSearchOff": "Fike këtë dhe biseda me Mera nuk do të kërkojë në web.",
+    "skipNotesLine": "Artikujt e rinj shfaqen më shpejt.",
+    "bgRefreshLine": "Merr artikuj të rinj kur Mera është e mbyllur.",
+    "cantRunHelpTitle": "Çfarë kërkon On this phone",
+    "cantRunHelpIntro": "On this phone kërkon të gjitha këto. Mera vazhdon të funksionojë në Private cloud.",
+    "thisPhoneValue": "Ky telefon: {{value}}",
+    "checkMet": "plotësohet",
+    "checkNotMet": "nuk plotësohet",
+    "helpModesCloud": "Private cloud: Mera AI funksionon në serverë të sigurt, i enkriptuar, kështu që Mera nuk mund ta lexojë të dhënat e tua. Plani yt cakton sa lexon Mera çdo ditë.",
+    "helpModesPhone": "Në këtë telefon: Mera AI funksionon në telefonin tënd, dhe leximi është i pakufizuar. Lajmet vazhdojnë të vijnë nga serverët e Mera. Kjo është në Beta.",
+    "helpModesVerify": "Verify attestation kontrollon nënshkrimin e Intel mbi raportin e cloud-it, dhe që të dhënat e tua janë enkriptuar me çelësin në atë raport.",
+    "attestationCheckDeployedSoftware": "Proxy përputhet me konfigurimin publik të NEAR",
+    "attestationDeployedSoftwareNotice": "Kjo tregon cilin imazh proxy NEAR thotë se instaloi. Nuk tregon çfarë bën ai softuer me të dhënat e tua.",
+    "attestationStatusPassed": "kaloi",
+    "attestationStatusFailed": "dështoi",
+    "attestationModelError": "Nuk u arrit të merrej raporti i këtij modeli.",
+    "attestationDetailsTitle": "Detajet",
+    "attestationDetailCheckedAt": "Kontrolluar më",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Çelësi i enkriptimit",
+    "attestationDetailAlgorithm": "Algoritmi",
+    "attestationDetailComposeHash": "Compose hash",
+    "attestationDetailOsImageHash": "Hash i imazhit të OS (i raportuar, nuk kontrollohet)",
+    "attestationDetailPatchLevel": "Niveli i arnimit të platformës",
+    "attestationDetailGpuCount": "GPU",
+    "attestationDetailProxyImage": "Imazhi i proxy-t",
+    "attestationDetailComposeFile": "Skedari compose",
+    "attestationDetailComposeTag": "Etiketa compose",
+    "attestationDetailComposeCommit": "Commit-i compose",
+    "attestationCopyDetails": "Kopjo detajet",
+    "attestationCopied": "U kopjua",
+    "providers": {
+      "openA11y": "Hap faqen e {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Eksporto historikun e leximit",
+    "exportHistoryDescription": "30 ditët e fundit në JSON: artikujt, botuesit dhe koha mesatare nga publikimi deri te leximi",
+    "exportHistorySubject": "Historiku im i leximit në Mera (JSON)",
+    "exporting": "Duke eksportuar…",
+    "exportHistoryEmptyTitle": "Ende nuk ka asgjë për eksportim",
+    "exportHistoryEmptyDescription": "Nuk ke lexuar asnjë artikull në 30 ditët e fundit.",
+    "factsModalDescription": "Fshin faktet që ke shtuar dhe temat e krijuara prej tyre. Vendet e ruajtura me faktet tua fshihen gjithashtu. Vendet që ke shtuar vetë mbeten. Faktet ruhen në këtë pajisje, jo në serverat e Mera. Frazat e temave dërgohen kur merr lajmet dhe ruhen në serverat tanë pa ID përdoruesi, kështu që asgjë atje nuk tregon se ishin tuajat. Edhe feedi i artikujve fshihet, sepse ndërtohet nga këto tema.",
+    "viewingHistoryModalDescription": "Fshin regjistrin lokal të artikujve që ke hapur. Kartela \"Botuesit që ke lexuar\" në skedën Burimet dhe historiku për çdo botues do të rifillojnë bosh. Lajmet që ke lexuar mund të shfaqen përsëri në Feed. Asgjë tjetër nuk preket dhe të dhënat në server nuk preken, sepse serverat e Mera nuk i kanë pasur kurrë këto të dhëna.",
+    "deletedTitle": "Të dhënat u fshinë",
+    "deletedDescription": "Të dhënat e zgjedhura u fshinë me sukses.",
+    "errorTitle": "Gabim",
+    "errorDescription": "Fshirja e të dhënave dështoi. Provo përsëri.",
+    "keeps": {
+      "title": "Çfarë mban Mera për ty",
+      "plan": "Planin tënd. Regjistrimet e pagesave nga App Store ose Google Play mbahen për aq kohë sa e kërkon ligji.",
+      "signInRecordIos": "Një regjistrim hyrjeje për këtë telefon, që fshihet me llogarinë tënde. Verifikimi i Apple që ky është aplikacioni i vërtetë nuk mbahet.",
+      "signInRecordAndroid": "Një regjistrim hyrjeje për këtë telefon, jo ID-në e telefonit, që fshihet me llogarinë tënde. Verifikimi i Google që ky është aplikacioni i vërtetë nuk mbahet.",
+      "signInRecordGeneric": "Një regjistrim hyrjeje për këtë telefon, që fshihet me llogarinë tënde. Verifikimi i Apple ose Google që ky është aplikacioni i vërtetë nuk mbahet.",
+      "usage": "Sa tekst i enkriptuar Mera ka dërguar për t'u lexuar për ty çdo ditë dhe në sa kërkesa (kurrë vetë tekstin), sa artikuj janë dërguar në këtë telefon çdo ditë, kur ke arritur leximin ditor të planit tënd dhe cilave ditë ke përdorur Mera. Mbahet 90 ditë. Hyrjet nuk ruajnë adresën IP apo detajet e shfletuesit.",
+      "topics": "Frazat e temave, të ruajtura vetëm me tekstin e tyre pa asgjë që t'i lidhë me ty, dhe fshihen pas 14 ditësh pa u përdorur.",
+      "privacyLink": "Lexo politikën e privatësisë"
+    },
+    "backupHint": "Një kopje e enkriptuar, që një telefon i ri të mos nisë nga zero",
+    "clearHistoryHint": "Në këtë telefon",
+    "clearHistoryTitle": "Fshi historikun e leximit",
+    "clearProfileHint": "Faktet e tua, temat e tyre dhe vendet e ruajtura me to",
+    "clearProfileTitle": "Fshi profilin",
+    "deleteAccountHint": "Llogaria jote dhe gjithçka që Mera mban në këtë telefon. Një abonim në dyqan vazhdon deri sa ta anulosh në App Store ose Google Play. Kjo nuk mund të zhbëhet.",
+    "deleteGroup": "Fshi",
+    "exportHint": "30 ditët e fundit, në JSON",
+    "intro": "Ruaj kopje të asaj që Mera mban në këtë telefon, shiko, merr me vete ose fshi.",
+    "lookAndTake": "Shiko dhe merr",
+    "askBeforeTopicDelete": "Pyet para se të fshihet një temë",
+    "askBeforeTopicDeleteHint": "Mera të kërkon konfirmim sa herë fshin një temë nga një nga faktet e tua.",
+    "exportHistoryWindowNote_one": "Ky eksport mbulon vetëm {{count}} ditë leximi të fundit. Hyrjet më të vjetra fshihen automatikisht nga kjo pajisje dhe nuk janë dërguar kurrë në serverat e Mera.",
+    "exportHistoryWindowNote_other": "Ky eksport mbulon vetëm {{count}} ditët e fundit të leximit. Hyrjet më të vjetra fshihen automatikisht nga kjo pajisje dhe nuk janë dërguar kurrë në serverat e Mera.",
+    "meterTitle": "Të dhënat në këtë telefon",
+    "meterLine": "Mera përdor {{used}}. {{free}} të lira në këtë telefon.",
+    "meterUsedOnly": "Mera përdor {{used}}.",
+    "meterDatabase": "Artikujt dhe profili",
+    "meterBackup": "Kopja rezervë"
+  },
+  "backup": {
+    "title": "Kopja rezervë",
+    "errorTitle": "Diçka shkoi keq",
+    "errorDescription": "Nuk funksionoi. Kontrollo lidhjen dhe provo përsëri.",
+    "working": "Duke punuar…",
+    "continue": "Vazhdo",
+    "offDescription": "Një kopje e enkriptuar e profilit, artikujve të ruajtur dhe historikut, që një telefon i ri të mos nisë nga zero. Vetëm kodi yt i rikuperimit e hap.",
+    "adoptTitle": "Shkruaj kodin tënd të rikuperimit",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Ky kod nuk është i saktë",
+    "codeWrong": "Kontrollo përsëri. Çdo karakter ka rëndësi, përveç hapësirave dhe shkronjave të mëdha.",
+    "codeTitle": "Kodi yt i rikuperimit",
+    "codeDescription": "Shkruaje dhe ruaje në një vend të sigurt. Është e vetmja gjë që mund ta hapë kopjen tënde. Nëse e humbet, askush nuk mund t'i rikuperojë të dhënat, as ne.",
+    "shareCode": "Ndaj ose ruaj kodin",
+    "codeSaved": "E kam ruajtur kodin tim të rikuperimit",
+    "whereTitle": "Ku ta mbash",
+    "whereDescription": "Kopja është e enkriptuar në çdo rast. Kjo vendos vetëm kush e ruan.",
+    "icloud": "iCloud",
+    "icloudReady": "Përdor hapësirën tënde në iCloud",
+    "icloudUnavailable": "Hyr në iCloud në këtë pajisje për ta përdorur këtë",
+    "icloudHiddenFolder": "Në hapësirën private të iCloud të këtij aplikacioni, jo te skedarët e iCloud Drive",
+    "drive": "Google Drive",
+    "driveReady": "Përdor hapësirën tënde në Google Drive",
+    "driveConnect": "Prek për të lidhur llogarinë tënde Google",
+    "driveHiddenFolder": "Në hapësirën e fshehur të aplikacioneve në Drive. Nuk do ta shohësh mes skedarëve, vetëm te Cilësimet e Drive, Menaxho aplikacionet.",
+    "driveFailedTitle": "Nuk u lidh Google Drive",
+    "driveFailed": "Google nuk arriti të të hyjë në llogari. Provo përsëri pas pak.",
+    "driveMisconfigured": "Hyrja me Google nuk është konfiguruar për këtë version të aplikacionit.",
+    "drivePlayServices": "Kjo pajisje ka nevojë për Google Play services të përditësuar për të përdorur Drive.",
+    "whenTitle": "Sa shpesh",
+    "cadence": {
+      "off": "Joaktive",
+      "daily": "Çdo ditë",
+      "weekly": "Çdo javë",
+      "manual": "Vetëm kur prek unë"
+    },
+    "cadenceHint": {
+      "daily": "Afërsisht një herë në ditë, zakonisht gjatë natës",
+      "weekly": "Afërsisht një herë në javë, zakonisht gjatë natës",
+      "manual": "Asgjë nuk nis vetë"
+    },
+    "statusProvider": "Duke ruajtur kopjen në {{provider}}",
+    "statusLast": "Kopja e fundit {{when}}",
+    "statusNever": "Ende nuk ka kopje të ruajtur",
+    "statusStale": "Kopja jote e fundit është {{days}} ditë e vjetër. Ruaj një kopje të re.",
+    "runNow": "Rezervo tani",
+    "runNowHint": "Përdore nëse kopja automatike nuk është ekzekutuar",
+    "restore": "Rikthe nga një kopje rezervë",
+    "restoreEmpty": "Nuk u gjetën kopje këtu. Nëse më parë ke përdorur një llogari tjetër Google ose iCloud, hyr me atë.",
+    "restoreConfirmTitle": "Të zëvendësohen të dhënat në këtë pajisje?",
+    "restoreConfirmDescription": "Faktet, temat, artikujt e ruajtur dhe historiku i leximit në këtë telefon do të zëvendësohen me ato që janë në kopje. Bisedat e tua mbeten si janë. Nuk mund ta zhbësh këtë. Llogaria dhe abonimi yt nuk preken.",
+    "restoreConfirmAction": "Zëvendëso",
+    "turnOff": "Çaktivizo kopjen rezervë",
+    "turnOffConfirm": "Kopjet ndalen dhe kjo pajisje harron kodin tënd të rikuperimit. Kopjet që ke ruajtur tashmë mbeten aty ku janë, dhe do të të duhet kodi që shkrove për t'i hapur sërish.",
+    "turnOffAction": "Çaktivizo",
+    "doneTitle": "Kopja rezervë u krijua",
+    "doneDescription_one": "{{count}} artikull u ruajt.",
+    "doneDescription_other": "{{count}} artikuj u ruajtën.",
+    "restoredTitle": "Rikthimi përfundoi",
+    "restoredDescription_one": "{{count}} artikull u rikthye në këtë pajisje.",
+    "restoredDescription_other": "{{count}} artikuj u rikthyen në këtë pajisje.",
+    "backgroundRestricted": "Përditësimi në sfond është i fikur, ndaj kopjet rezervë nuk mund të funksionojnë vetvetiu. Përdor Rezervo tani, ose aktivizoje në cilësimet e pajisjes.",
+    "restoreWhereTitle": "Ku është kopja jote rezervë",
+    "restoreWhereDescription": "Zgjidh ku e ruajte. Do të shohësh çfarë ka aty para se të zëvendësohet diçka.",
+    "restartNeeded": "Të dhënat e tua u kthyen. Mbyll dhe rihap aplikacionin për t'i parë.",
+    "statusFromCloud": "Kopja e fundit {{when}}, e gjetur në {{provider}}",
+    "statusFailed": "Kopja e fundit dështoi më {{when}}",
+    "accepted": "Pranuar",
+    "change": "Ndrysho",
+    "codeSavedHint": "U ruajt. Prek Shfaq për ta parë përsëri.",
+    "finish": "Përfundo konfigurimin",
+    "foundDate": "Kopja nga {{date}}",
+    "foundIn": "E gjetur në {{place}}",
+    "restoreBody": "Telefon i ri? Rikthe një kopje rezervë që e ke bërë më parë. Të duhet kodi i rikuperimit.",
+    "restoreCodeHint": "Kodi që shkrove kur e konfiguroje kopjen rezervë.",
+    "restoreReplaces": "Zëvendëson profilin, artikujt e ruajtur dhe historikun në këtë telefon.",
+    "restoringHint": "Mbaje Mera hapur në Wi-Fi. Kjo zgjat një ose dy minuta.",
+    "restoringTitle": "Po rikthehen të dhënat e tua",
+    "schedule": "Orari: {{cadence}}",
+    "show": "Shfaq",
+    "startRestoring": "Fillo rikthimin",
+    "stepSaved": "U ruajt",
+    "where": "Ku",
+    "restoreSourceIcloud": "Kopjet e bëra në një iPhone të hyrë me këtë iCloud",
+    "restoreSourceDrive": "Kopjet e bëra në çdo telefon, iPhone ose Android"
+  },
+  "preferences": {
+    "notifications": "Njoftimet",
+    "meraProtocol": "Protokolli Mera",
+    "privacyPolicy": "Politika e privatësisë",
+    "termsOfService": "Kushtet e shërbimit",
+    "contentPolicy": "Politika e përmbajtjes",
+    "support": "Fol me mbështetjen",
+    "faq": "Pyetje të shpeshta",
+    "reportBug": "Raporto një gabim",
+    "deleteAccount": "Fshi llogarinë",
+    "logout": "Dil",
+    "signOutModalTitle": "Dil nga llogaria",
+    "signOutConfirm": "Daljen nga llogaria fshin gjithçka të ruajtur në këtë pajisje: artikujt e ruajtur, historikun e leximit, temat e ndjekura dhe personalizimin. Do të duhet të hysh përsëri për të përdorur Mera.",
+    "signOut": "Dil",
+    "continue": "Vazhdo",
+    "finalConfirmation": "Konfirmimi final",
+    "absolutelySure": "Je plotësisht i sigurt?",
+    "yesDeleteAccount": "Po, fshi llogarinë",
+    "deletionFailedTitle": "Fshirja dështoi",
+    "deletionFailedDescription": "Pati një problem gjatë fshirjes së llogarisë. Provo përsëri.",
+    "deleteAccountConfirmGrace": "Llogaria jote do të planifikohet për fshirje dhe do të fshihet përfundimisht pas 30 ditësh. Ky telefon nuk mund të hyjë më në të. Këtë nuk mund ta zhbësh.",
+    "deleteAccountWarningGrace": "⚠️ Pas 30 ditësh, të dhënat e llogarisë hiqen përgjithmonë. Regjistrat e faturimit mbahen 8 vjet pas ndryshimit të fundit, për kontabilitet. Këtë nuk mund ta zhbësh.",
+    "finalConfirmationBodyGrace": "Kjo e planifikon llogarinë tënde për fshirje përfundimtare pas 30 ditësh.",
+    "accountDeletionScheduledTitle": "Fshirja u planifikua",
+    "accountDeletionScheduledDescription": "Llogaria jote do të fshihet përgjithmonë pas 30 ditësh.",
+    "signedOutTitle": "Dole nga llogaria",
+    "signedOutDescription": "Ke dalë nga llogaria me sukses.",
+    "logoutFailedTitle": "Dalja dështoi",
+    "logoutFailedDescription": "Pati një problem gjatë daljes nga llogaria. Provo përsëri.",
+    "rateApp": "Vlerëso Mera News"
+  },
+  "settings": {
+    "groupHelp": "Ndihmë",
+    "groupAccount": "Llogaria",
+    "languageRow": "Gjuha"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Fakti u fshi",
+    "factDeletedDescription": "Fakti dhe temat e ndjekura të tij u hoqën.",
+    "deleteFailedTitle": "Fshirja dështoi",
+    "deleteFailedDescription": "Nuk u fshi dot fakti. Provo përsëri.",
+    "deleteFactTitle": "Fshi faktin",
+    "deleteFactConfirm": "Je i sigurt që dëshiron ta fshish këtë fakt?",
+    "deleteFactWarning": "Temat e tij dhe lajmet që ato gjetën do të fshihen gjithashtu, dhe Mera pushon së kërkuari lajme për të.",
+    "yesDelete": "Po, fshi",
+    "addTopic": "Shto temë",
+    "addTopicDescription": "Shkruaj temën që dëshiron të ndjekësh për këtë fakt. Aplikacioni gjen lajme bazuar në temën tënde dhe kupton rëndësinë e saj bazuar në fakt.",
+    "addTopicPlaceholder": "p.sh. Rregullimi i AI-së në Evropë",
+    "adding": "Po shtohet...",
+    "generateMoreTopicsFailedTitle": "Gjenerimi i temave dështoi",
+    "generateMoreTopicsFailedDescription": "Nuk u gjeneruan dot tema të reja. Provo përsëri.",
+    "starterPlan": "Plani Starter",
+    "individualPlan": "Plani Individual",
+    "professionalPlan": "Plani Profesional",
+    "retryTopicGeneration": "Provo përsëri"
+  },
+  "errors": {
+    "somethingWentWrong": "Diçka shkoi keq",
+    "unexpectedError": "Ndodhi një gabim i papritur. Provo përsëri.",
+    "failedToLoad": "Ngarkimi dështoi",
+    "errorLoadingContent": "Gabim gjatë ngarkimit të përmbajtjes",
+    "networkError": "Nuk mund të lidhemi me serverin. Kontrollo lidhjen dhe provo përsëri.",
+    "feedError": "Nuk u ngarkua dot rrjedha jote. Provo përsëri.",
+    "accountRestricted": "Llogaria e kufizuar",
+    "accountRestrictedDescription": "Llogaria jote është kufizuar. Kontakto mbështetjen.",
+    "scoring": {
+      "offline": {
+        "title": "Je jashtë linje",
+        "message": "Nuk mund të arrijmë serverin për të zgjedhur lajme për ty. Kontrollo lidhjen: rrjedha jote do të përditësohet vetvetiu sapo të kthehesh online."
+      },
+      "server": {
+        "title": "Shërbimi nuk është i disponueshëm",
+        "message": "Nuk arritëm të lidhemi me shërbimin e lajmeve. Kjo zakonisht zgjat pak: do të vazhdojmë të provojmë dhe rrjedha jote do të përditësohet vetvetiu."
+      },
+      "generic": {
+        "title": "Nuk u përditësua rrjedha jote",
+        "message": "Diçka shkoi keq gjatë zgjedhjes së lajmeve për ty. Do të vazhdojmë të provojmë, tërhiq poshtë për rifreskim nëse vazhdon."
+      }
+    },
+    "accountRestrictedContact": "Dërgo mesazh te mbështetja",
+    "networkErrorBody": "Nuk mund të lidhemi. Kontrollo lidhjen tënde me internetin.",
+    "networkErrorTitle": "Gabim rrjeti"
+  },
+  "download": {
+    "modelDownloading": "Po shkarkohen modelet e Mera",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Shkarkimi u përfundua",
+    "failedTitle": "Shkarkimi dështoi",
+    "failedConnection": "Kontrollo lidhjen dhe provo përsëri.",
+    "failedServer": "Serveri i shkarkimit pati një problem. Provo më vonë.",
+    "failedDamaged": "Shkarkimi u dëmtua. Provo përsëri.",
+    "onDeviceReady": "Mera tani funksionon në këtë telefon.",
+    "failedSpace": "Nuk ka hapësirë të mjaftueshme në këtë telefon. Liro hapësirë dhe provo përsëri.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Modeli i rëndësisë së Mera është në këtë telefon."
+  },
+  "chat": {
+    "startingChat": "Duke nisur bisedën...",
+    "loadingModel": "Duke ngarkuar modelin e AI...",
+    "loadingModelProgress": "Duke ngarkuar modelin e AI... {{percent}}%",
+    "reloadingModel": "Duke ringarkuar modelin e AI... {{percent}}%",
+    "inferenceError": "Tani kemi probleme për t'u lidhur me shërbimin e Mera. Provo përsëri pas pak.",
+    "send": "Dërgo",
+    "streamingLabels": {
+      "adaptingFeed": "Duke përshtatur lajmet",
+      "analyzing": "Duke analizuar",
+      "buildingProfile": "Duke ndërtuar profilin",
+      "calibrating": "Duke kalibruar",
+      "connectingDots": "Duke lidhur pikat",
+      "contextualizing": "Duke vendosur në kontekst",
+      "detectingPatterns": "Duke zbuluar modele",
+      "discoveringThemes": "Duke zbuluar tema",
+      "evaluatingSignals": "Duke vlerësuar sinjalet",
+      "learningPreferences": "Duke mësuar preferencat",
+      "mappingInterests": "Duke hartuar interesat",
+      "optimizing": "Duke optimizuar",
+      "personalizing": "Duke personalizuar",
+      "processing": "Duke përpunuar",
+      "refiningTaste": "Duke rafinuar preferencat",
+      "synthesizing": "Duke sintetizuar",
+      "tuningRelevance": "Duke rregulluar rëndësinë",
+      "understanding": "Duke kuptuar",
+      "updatingModel": "Duke përditësuar modelin",
+      "weighingTopics": "Duke peshuar temat"
+    },
+    "hideKeyboard": "Fshih tastierën",
+    "stop": "Ndalo",
+    "stopped": "U ndal",
+    "replyLeakFallback": "E kuptova. Dëshiron të shtosh diçka tjetër?",
+    "replyProcessFallback": "Më falni, nuk arrita ta përpunoj. Mund ta thoni përsëri?",
+    "cloudOnlyNotice": "Kjo kërkon cloud-in privat të Mera. Mund ta ndryshosh në Cilësimet, te Mera Protocol.",
+    "onDeviceBetaNote": "Në këtë telefon është në Beta, kështu që përgjigjet mund të jenë më të ngadalta ose më pak të sakta.",
+    "statusWarming": "Duke u ngrohur",
+    "statusReady": "Gati",
+    "statusError": "Gabim",
+    "turnNoAnswer": "Nuk e arrita dot këtë. Provo ta pyesësh ndryshe.",
+    "turnFailed": "Nuk u përfundua. Provo përsëri.",
+    "tryingAgain": "Duke provuar përsëri",
+    "factRemovedLine": "Hoqa {{facts}} sepse nuk gjeta tema lajmesh. Çfarë dëshiron të ruaj në vend të kësaj?",
+    "turnInterrupted": "Përgjigja e Mera u ndal kur dole nga aplikacioni.",
+    "replyUnfinished": "Nuk u përfundua"
+  },
+  "personaChat": {
+    "introMessage": "Përshëndetje, unë jam Mera.\n\nMë trego për jetën tënde: ku jeton, çfarë bën, me kë ke lidhje. Do të gjej lajmet që të prekin. Çfarëdo tjetër të intereson, mund ta ndjekim si histori.\n\nNdaj sa të duash, pak ose shumë. Ajo që më thua mbetet në këtë telefon. Askush tjetër nuk ka qasje te të dhënat e tua përveç teje."
+  },
+  "floatingChat": {
+    "close": "Mbyll",
+    "title": "Mera",
+    "aboutThisStory": "PËR KËTË HISTORI",
+    "earlierConversation": "Biseda më herët",
+    "factSavedTitle": "U ruajt te personi yt",
+    "factDeletedTitle": "U hoq nga personi yt",
+    "factUpdatedTitle": "Preferencat u përditësuan",
+    "chipAddLocation": "Shto ku jetoj",
+    "chipAddLocationMessage": "Dua të të them ku jetoj",
+    "chipShowFacts": "Shfaq faktet e mia",
+    "chipShowFactsMessage": "Çfarë di tani për mua?",
+    "chipHelpSetup": "Më ndihmo ta konfiguroj",
+    "chipHelpSetupMessage": "Më ndihmo ta konfiguroj personin tim",
+    "chipDataHandling": "Si trajtohen të dhënat e mia?",
+    "chipDataHandlingMessage": "Si i trajton Mera të dhënat e mia?",
+    "newChat": "Bisedë e re",
+    "inputPlaceholder": "Shkruaj një mesazh...",
+    "viewPreviousMessages": "Shiko mesazhet e mëparshme",
+    "requestUnblock": {
+      "button": "Kërko zhbllokim",
+      "pendingButton": "Në pritje të shqyrtimit",
+      "refreshButton": "Rifresko",
+      "modalTitle": "Kërko zhbllokimin e llogarisë",
+      "warningText": "Historia e bisedës që çoi në këtë bllokim do t'i dërgohet ekipit tonë për shqyrtim. Nëse shkelja gjendet e rëndë, llogaria jote mund të mbyllet. Shpjego më poshtë çfarë ndodhi.",
+      "feedbackPlaceholder": "Na thuaj çfarë ndodhi dhe pse llogaria jote duhet të zhbllokohet...",
+      "submit": "Dërgo kërkesën",
+      "submitting": "Duke dërguar...",
+      "submittedConfirmation": "Kërkesa jote u dërgua dhe është në pritje të shqyrtimit. Do ta rikontrollojmë statusin kur prek Rifresko.",
+      "alreadyPending": "Ke tashmë një kërkesë zhbllokimi në pritje të shqyrtimit.",
+      "error": "Nuk u dërgua kërkesa. Provo përsëri."
+    },
+    "topicGenFailed": "Nuk u gjeneruan tema për këtë.",
+    "topicGenRetry": "Provo përsëri",
+    "aiUsageNoticeGeneral": "Mera mund të gabojë, kështu që kontrollo çdo gjë të rëndësishme.",
+    "factDeletePendingTitle": "Do të hiqet nga personi yt",
+    "saveAsWritten": "Ruaj ashtu si e shkrova",
+    "factDeleteRemove": "Hiq",
+    "factDeleteKeep": "Mbaj",
+    "factDeleteKept": "Asgjë nuk u hoq.",
+    "topicsSavedHint": "Temat u ruajtën! Më trego më shumë për jetën tënde, ose prek {{close}} për të filluar eksplorimin.",
+    "guidelinesAfter": ". Nëse vë re keqpërdorim, ajo ndalon llogarinë tënde derisa të kërkosh shqyrtim.",
+    "guidelinesBefore": "Po flet me Mera, një AI, jo me një person. Mera ndjek ",
+    "guidelinesLink": "udhëzimet e përmbajtjes",
+    "aiSubtitle": "Një AI, jo një person",
+    "aboutTitle": "Rreth Mera",
+    "mayMistakes": "Mera mund të gabojë, kështu që kontrollo lajmet e rëndësishme te burimi.",
+    "cardWaitingHint": "Prek një opsion më sipër, ose shkruaj po",
+    "cardCancelled": "Në rregull, asgjë nuk u ndryshua",
+    "changeUndone": "U zhbë",
+    "cardTapHint": "Prek një opsion më sipër."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Nuk dua artikuj si ky: \"{{title}}\". Më ndihmo të rregulloj sugjerimet e mia.",
+    "intro": "Çfarë mund të bëj për ty? Mund të shpjegoj pse e more këtë sugjerim, ose të ndihmoj të marrësh sugjerime më të mira.",
+    "introArticle": "Çfarë mund të bëj për ty? Mund të të ndihmoj të përshtatësh sugjerimet e lajmeve sipas këtij artikulli.",
+    "introLikeTuning": "Ky lajm të pëlqeu. Trego më shumë dhe unë do t'i përshtat lajmet e tua.",
+    "introDislikeTuning": "Ky lajm nuk të pëlqeu. Trego pse dhe unë do t'i përshtat lajmet e tua.",
+    "chipWhy": "Pse e mora këtë sugjerim?",
+    "chipWhyMessage": "Pse e mora këtë sugjerim?",
+    "chipDontWant": "Nuk dua këtë sugjerim",
+    "chipDontWantMessage": "Nuk dua këtë sugjerim. Çfarë duhet ndryshuar që të mos më shfaqen më artikuj si ky?",
+    "chipMoreLikeThis": "Dua më shumë si ky",
+    "chipMoreLikeThisMessage": "Dua më shumë artikuj si ky. Duhet ta shtoj diçka te profili im, apo ta ndjek si temë?",
+    "proposalTitle": "Ndryshimet e propozuara",
+    "expectedEffects": "Efekti i pritshëm",
+    "proposalConfirm": "Po, bëje",
+    "proposalCancel": "Jo tani",
+    "proposalApplied": "Ndryshimet u aplikuan",
+    "proposalCancelled": "U anulua",
+    "proposalExpired": "Ky propozim nuk është më aktiv",
+    "actionAddFact": "Shto fakt",
+    "actionUpdateFact": "Përditëso faktin",
+    "actionDeleteFact": "Hiq faktin",
+    "actionAddTopics": "Shto tema",
+    "actionRemoveTopics": "Hiq temat",
+    "actionFeatureRequest": "Dërgo kërkesë për funksion te ekipi i Mera",
+    "actionShowLessTopic": "Shiko më pak nga një temë",
+    "actionShowMoreTopic": "Shiko më shumë nga një temë",
+    "actionDownRank": "Ul renditjen e një teme",
+    "actionPublicationBoost": "Shëno një botues si të preferuar",
+    "actionPublicationDeprioritize": "Shiko më pak nga një botues",
+    "actionPublicationMute": "Shëno një botues si të papreferuar",
+    "actionSourceScopeBoost": "Prefero burime nga një vend",
+    "actionSourceScopeDeprioritize": "Shiko më pak nga burime të një vendi",
+    "actionSuppress": "Filtro një frazë",
+    "actionPinTopic": "Fikso një temë",
+    "actionUnpinTopic": "Hiq fiksimin e një teme",
+    "actionRetireTopic": "Hiq një temë",
+    "actionRetireSuppression": "Hiq një filtër",
+    "chooseOneHint": "Zgjidh një opsion",
+    "actionSetFactPlaces": "Ndrysho nga ku vijnë lajmet për këtë"
+  },
+  "publicationVisits": {
+    "badge_one": "E ke vizituar {{publication}} një herë në 30 ditët e fundit",
+    "badge_other": "E ke vizituar {{publication}} {{count}} herë në 30 ditët e fundit",
+    "tooltipA11y": "Rreth historikut të leximit",
+    "tooltipIntro": "Mera ruan për ty modelet e leximit. Ky regjistër mbahet në pajisjen tënde dhe serverat e Mera nuk e shohin kurrë.",
+    "tooltipLink": "Shiko të gjithë historikun e leximit këtu."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "U ruajt",
+    "removedToastTitle": "U hoq",
+    "saveAction": "Ruaj",
+    "removeAction": "Hiq nga të ruajturat",
+    "savedToastMessage": "U shtua te Lexo më vonë",
+    "removedToastMessage": "U hoq nga të ruajturat",
+    "emptyTitle": "Asgjë e ruajtur ende",
+    "archiveAction": "Arkivo",
+    "moveToArchive": "Zhvendos te Arkivi",
+    "moveToReadLater": "Zhvendos te Lexo më vonë",
+    "movedToArchive": "U zhvendos te Arkivi",
+    "movedToReadLater": "U zhvendos te Lexo më vonë",
+    "archivedToastMessage": "U shtua te Arkivi",
+    "removeShort": "Hiq"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Nevojitet përditësim",
+    "updateRequiredBody": "Të lutem përditëso Mera në versionin më të fundit për të vazhduar.",
+    "updateCta": "Përditëso"
+  },
+  "feedback": {
+    "submitButtonLabel": "Dërgo",
+    "cancelButtonLabel": "Anulo",
+    "messageLabel": "Përshkrimi",
+    "messagePlaceholder": "Cili është problemi? Çfarë prisje?",
+    "isRequiredLabel": "(e detyrueshme)",
+    "successMessageText": "Faleminderit për komentin!",
+    "addScreenshotButtonLabel": "Shto një pamje ekrani",
+    "removeScreenshotButtonLabel": "Hiq pamjen e ekranit",
+    "captureScreenshotButtonLabel": "Bëj një pamje ekrani",
+    "errorTitle": "Gabim",
+    "formError": "Plotëso të gjitha fushat e detyrueshme.",
+    "captureScreenshotError": "Pamja e ekranit nuk u bë dot.",
+    "genericError": "Komentin nuk e dërgova dot për shkak të një gabimi të papritur."
+  },
+  "observability": {
+    "title": "Vëzhgueshmëria",
+    "noteTitle": "Të dhënat e tua, në pajisjen tënde",
+    "noteBody": "Ky ekran lexon drejtpërdrejt bazën e të dhënave të Mera në pajisje. Këto janë të dhënat që ndërtojnë lajmet e tua, të shfaqura këtu për transparencë dhe gjetjen e gabimeve. Serverat e Mera nuk ruajnë faktet e tua, historikun e leximit apo sugjerimet e ndërtuara prej tyre.",
+    "noteExceptions": "Përjashtime: profili yt i llogarisë (hyrja, plani, njoftimet, gjuha) sinkronizohet me llogarinë tënde Mera, përgjigjet që i dërgon ekipit të Mera mbahen bashkë me të, dhe kur AI në cloud është i aktivizuar, faktet e tua enkriptohen në këtë pajisje përpara se të dërgohen për vlerësim dhe kontroll temash.",
+    "noteFooter": "Vlerat këtu janë të papërpunuara dhe diagnostikuese. Rreshtat e lajmeve pastrohen vetë pas 48 orësh. Mund të fshish faktet, memorien e lajmeve dhe historikun e shikimit nga Menaxho të dhënat.",
+    "articles": "Artikujt",
+    "relevant": "Të përshtatshme",
+    "unscored": "Pa vlerësim",
+    "scheduler": "Planifikuesi",
+    "dbTables": "Të dhënat e tua",
+    "table": "",
+    "rowsStatus": "Numri",
+    "schedulerTasks": "Detyrat në sfond",
+    "task": "Detyra",
+    "status": "Gjendja",
+    "lastRun": "Ekzekutimi i fundit",
+    "progress": "Progresi",
+    "noTasksYet": "Asnjë detyrë e regjistruar ende",
+    "feed": "Lajmet",
+    "feedFunnel": "Filtrimi i lajmeve",
+    "protocol": "AI në pajisje",
+    "system": "Sistemi",
+    "settings": "Cilësimet",
+    "noSettings": "Pa cilësime",
+    "notLoaded": "Nuk u ngarkua",
+    "never": "Kurrë",
+    "running": "{{count}} në punë",
+    "failed": "{{count}} dështuan",
+    "pending": "{{count}} në pritje"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} nga {{total}} rreshta · {{cols}} kolona",
+    "rowsAndCols": "{{rows}} rreshta · {{cols}} kolona",
+    "tableEmpty": "Tabela është bosh",
+    "loadMore": "Ngarko {{count}} të tjerët",
+    "allRowsLoaded": "U ngarkuan të gjitha {{count}} rreshtat"
+  },
+  "sync": {
+    "fetchingTopics": "Po gjejmë lajmet e sotme për temat e tua…",
+    "checkingForUpdates": "Po kontrollojmë për përditësime…",
+    "downloadingArticles": "Po shkarkojmë artikujt…",
+    "savingArticles": "Po ruajmë artikujt…",
+    "analyzingRelevance": "Po analizojmë rëndësinë…",
+    "upToDate": "Feed-i yt është i përditësuar",
+    "waitingForConnection": "Po presim lidhjen…",
+    "serverUnavailable": "Serveri nuk është në dispozicion: provojmë përsëri pak më vonë",
+    "sessionExpired": "Sesioni ka skaduar: hyr përsëri, ju lutem",
+    "noTopics": "Shto tema për të parë lajmet e tua",
+    "storageFull": "Liro hapësirën e pajisjes dhe provo përsëri",
+    "syncFailed": "Nuk arritëm të ngarkojmë përmbajtjen më të fundit. Tërhiq poshtë për ta rifreskuar."
+  },
+  "personaAudit": {
+    "title": "Ndryshimet në profilin tënd",
+    "empty": "Ende nuk ka ndryshime. Ndërsa Mera e përshtat profilin tënd, çdo ndryshim do të shfaqet këtu.",
+    "revertedBadge": "Kthyer",
+    "revertConfirmTitle": "Ta zhbësh këtë ndryshim?",
+    "revertConfirmBody": "Kjo e kthen profilin tënd si ishte përpara ndryshimit.",
+    "revertConfirmCta": "Zhbëj",
+    "revertSuccessTitle": "Ndryshimi u zhbë",
+    "revertSuccessBody": "Profili yt është kthyer si ishte.",
+    "revertFailedTitle": "Nuk mundëm ta kthejmë",
+    "revertFailedBody": "Ky ndryshim nuk mund të kthehet tani.",
+    "sources": {
+      "nudge": "Sugjerim",
+      "chat": "Biseda",
+      "feedback": "Reagim",
+      "digest": "Përmbledhja",
+      "slider": "Manuale",
+      "migration": "Konfigurimi",
+      "user": "Ti",
+      "llm": "Zbulim automatik",
+      "unknown": "Sistemi"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Rregulloi peshën e temës",
+      "setFactWeight": "Rregulloi peshën e interesit",
+      "setLocationWeight": "Rregulloi peshën e vendndodhjes",
+      "addTopic": "Shtove një temë",
+      "addNegativeTopic": "Heshtove një temë",
+      "retireTopic": "Hoqe një temë",
+      "suppressTopic": "Fshehe një temë",
+      "addSuppression": "Shtove një fshehje",
+      "setHighPriority": "Vendose prioritetin",
+      "setPublicationPref": "Preferenca e botuesit",
+      "nudgeSubscribePublication": "Sugjerim për botuesin",
+      "nudgeBrowseRelated": "Sugjerim për temë të ngjashme",
+      "reassignTopic": "Ricaktove temën",
+      "mergeFacts": "Bashkove interesat",
+      "revertChange": "Zhbove një ndryshim",
+      "unknown": "Ndryshim në profil",
+      "hygieneDeleteFact": "Hoqe një interes",
+      "addLocation": "Shtove një vendndodhje",
+      "deleteLocation": "Hoqe një vendndodhje",
+      "retireSuppression": "Hoqe një filtër",
+      "setSourceScopePref": "Rregulloi një fushë burimesh",
+      "migrateFact": "Solle një interes",
+      "setScoringOverride": "Rregulloi renditjen e lajmeve të tua",
+      "setFactPlaces": "Ndryshove burimin e lajmeve",
+      "setFactNewsStopped": "Ndala lajmet për një interes"
+    },
+    "summary": {
+      "added": "Shtove {{name}}",
+      "removed": "Hoqe {{name}}",
+      "muted": "Heshtove {{name}}",
+      "countsMore": "{{name}} numërohet më shumë",
+      "countsLess": "{{name}} numërohet më pak",
+      "pinned": "Fiksove {{name}}",
+      "unpinned": "Hoqe fiksimin e {{name}}",
+      "notInterested": "Nuk je i interesuar për {{name}}",
+      "showingAgain": "Po shfaqim përsëri {{name}}",
+      "moreFrom": "Më shumë nga {{name}}",
+      "cleared": "Hoqe cilësimin tënd për {{name}}",
+      "moreSourcesFrom": "Më shumë burime nga {{name}}",
+      "fewerSourcesFrom": "Më pak burime nga {{name}}",
+      "clearedSourcesFrom": "Hoqe cilësimin tënd për burimet nga {{name}}",
+      "carriedOver": "Solle {{name}}",
+      "undone": "Zhbërë: {{change}}",
+      "placesSet": "Ndryshove burimin e lajmeve për {{name}}",
+      "newsStopped": "Ndala lajmet për {{name}}",
+      "preferred": "Vendose {{name}} si të preferuar",
+      "notPreferred": "Vendose {{name}} si të papreferuar",
+      "preferredSourcesFrom": "Vendose burimet nga {{name}} si të preferuara"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Përshtate Mera sipas shijes sate",
+    "notificationBody": "Renditja e Mera-s në pajisje u kundërshtua me gjykimin e vet {{count}} herë kohët e fundit. Rikalibroje për ta mbyllur hendekun.",
+    "recalibrateChip": "Rikalibro tani",
+    "chatIntro": "Kohët e fundit kam dyshuar në mënyrën si i renditi lajmet e tua. Do që të rikalibroj renditjen time që të përputhet më mirë me shijen tënde? Shtyp \"Rikalibro tani\" dhe unë do ta përshtat. Gjithmonë mund ta zhbësh.",
+    "confirmChip": "Rikalibro tani",
+    "runningBody": "Po rikalibroj renditjen tënde…",
+    "successTitle": "U rikalibrua",
+    "successBody": "E përshtata renditjen time që të përputhet më mirë me shijen tënde.",
+    "noChangeBody": "Renditja jote tashmë duket e mirë e përshtatur: nuk nevojiten ndryshime.",
+    "failedBody": "Nuk arrita ta përfundoj rikalibrimin tani. Do ta provoj përsëri më vonë.",
+    "actionRecalibrate": "Rregullo përsëri pikimin e rëndësisë"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Të mos shfaqet kurrë ky botues?",
+    "confirmMuteBody": "Nuk do t'i shohësh më artikujt nga {{publication}}. Mund ta zhbësh këtë kurdo.",
+    "undoneTitle": "Ndryshimi u zhbë",
+    "followStory": "Ndiq këtë histori",
+    "confirmMuteBodyUnnamed": "Nuk do t'i shohësh më artikujt nga ky botues. Mund ta zhbësh këtë kurdo.",
+    "menu": {
+      "title": "Çfarë nuk shkon me këtë histori?",
+      "again": "Diçka tjetër?",
+      "pickAnother": "Zgjidh një arsye tjetër, ose trokit Mbaro.",
+      "factSubtitle": "Mera e shfaqi këtë për shkak të: {{fact}}",
+      "rowProfile": "Profili im ka nevojë për ndryshim",
+      "rowNotAbout": "Ky lajm nuk flet për \"{{fact}}\"",
+      "rowPlace": "Vend i gabuar për mua",
+      "rowSite": "Problem me {{site}}",
+      "profileTitle": "Çfarë duhet të ndryshojë për \"{{fact}}\"?",
+      "mattersLess": "Kjo më intereson më pak tani",
+      "detailsWrong": "Të dhënat e mia janë të gabuara ose të vjetra",
+      "lessTitle": "Sa lajme për \"{{fact}}\"?",
+      "showLess": "Më shfaq më pak për këtë",
+      "onlyBig": "Shfaq vetëm lajme të mëdha për këtë",
+      "stopNews": "Ndalo lajmet për këtë",
+      "placeTitle": "Nga ku duhet të vijnë lajmet për \"{{fact}}\"?",
+      "placeNote": "Ky lajm është nga {{site}}, një faqe në {{country}}.",
+      "anyCountry": "Çdo vend është në rregull",
+      "placeOnly": "Vetëm {{place}}",
+      "chooseCountry": "Zgjidh një vend",
+      "willRecheck": "Mera do ta kontrollojë këtë përsëri",
+      "siteTitle": "Rreth {{site}}",
+      "paywalled": "Nuk mund ta lexoj, është me pagesë",
+      "noTrust": "Nuk i besoj",
+      "trustTitle": "Nuk i beson {{site}}",
+      "trustNever": "Mos e shfaq kurrë {{site}}",
+      "hardToUse": "Faqja është e vështirë për t'u përdorur",
+      "reportTitle": "Të njoftojmë Mera Labs edhe për {{site}}?",
+      "reportYes": "Po, dërgoje te Mera Labs",
+      "reportNo": "Jo, faleminderit",
+      "reportFootnote": "Dërgohen vetëm faqja dhe arsyeja jote. Asgjë tjetër për ty.",
+      "alsoTell": "Tregoji gjithashtu Mera Labs",
+      "tellMera": "Tregoji Mera",
+      "tellRoot": "Thuaje me fjalët e tua",
+      "tellProfile": "Trego Mera çfarë ndryshoi",
+      "tellPlace": "Emëro një qytet, shtet ose vend",
+      "tellSite": "Trego Mera çfarë shkoi keq me faqen",
+      "tellTrust": "Trego Mera pse nuk i beson",
+      "tellReport": "Shto çfarë do për Mera Labs",
+      "answerMistake": "Regjistruar si gabim i Mera",
+      "answerA11y": "{{row}}, u përgjigj: {{answer}}",
+      "iconLabel": "Çfarë nuk shkon me këtë lajm?",
+      "iconGiven": "Komenti u dha",
+      "toastSaved": "Komenti u ruajt",
+      "prefillIntro": "Mera më shfaqi një lajm që nuk përshtatet.",
+      "prefillWhat": "Çfarë shkoi keq: {{reason}}",
+      "prefillStory": "Lajm nga: {{site}}, {{country}}, në {{language}}.",
+      "prefillChecked": "Kontrolluar nga: {{scorer}}",
+      "scorerPhone": "ky telefon",
+      "scorerCloud": "reja e Mera",
+      "sheetHint": "E plotësuam për ty. Ndrysho çfarëdo, pastaj trokit Dërgo.",
+      "sheetWhat": "Çfarë ndodhi",
+      "sheetNot": "Nuk përfshihet: vetë lajmi, faktet e tua ose llogaria jote.",
+      "toastChanges_one": "{{count}} ndryshim u ruajt",
+      "toastChanges_other": "{{count}} ndryshime u ruajtën",
+      "toastMistakes_one": "Gabimi i Mera u regjistrua",
+      "toastMistakes_other": "{{count}} gabime të Mera u regjistruan",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Më pak për këtë",
+      "answerBigOnly": "Vetëm lajme të mëdha",
+      "answerStopped": "Pa më lajme për këtë",
+      "answerPaywalled": "Me pagesë",
+      "answerSent": "{{answer}} · U dërgua te Mera Labs",
+      "toastMistakeCount_one": "{{count}} gabim u regjistrua",
+      "toastMistakeCount_other": "{{count}} gabime u regjistruan",
+      "prefillReasonNotAbout": "Lajmi nuk përputhet me interesin për të cilin u shfaq",
+      "prefillStoryNoLanguage": "Lajm nga: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Lajm nga: {{site}}, në {{language}}.",
+      "prefillStorySiteOnly": "Lajm nga: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Temat që do ndjek",
+    "loading": "Duke ngarkuar temat…",
+    "generating": "Duke krijuar temat…",
+    "generateMore": "Krijo më shumë",
+    "generatingMore": "Duke krijuar…",
+    "save": "Ruaj",
+    "discard": "Hidh",
+    "discardConfirm": "Po, hidhe",
+    "discardWarning": "Kjo heq faktin dhe të gjitha temat e tij. Nuk mund ta zhbësh.",
+    "saveAll": "Ruaj të gjitha ({{count}})",
+    "discardAll": "Hidh të gjitha",
+    "discardAllWarning_one": "Kjo heq {{count}} fakt dhe të gjitha temat e tij. Nuk mund ta zhbësh.",
+    "discardAllWarning_other": "Kjo heq {{count}} fakte dhe të gjitha temat e tyre. Nuk mund ta zhbësh.",
+    "delete": "Hiq temën",
+    "undo": "Zhbëj",
+    "settledTitle": "Temat u ruajtën",
+    "settledSummary": "{{count}} tema aktive për këtë fakt.",
+    "discardedTitle": "U hodhën",
+    "discardedSummary": "Ky fakt dhe temat e tij u hoqën.",
+    "resolveBeforeContinuing": "Ju lutem zgjidh një veprim para se të vazhdosh."
+  },
+  "factChoice": {
+    "titleSingle": "Ta shtoj këtë te profili yt?",
+    "titleChoose": "Cilin e ke pasur parasysh?",
+    "add": "Shto",
+    "dismiss": "Kalo",
+    "dismissedTitle": "Nuk u shtua",
+    "dismissedSummary": "Asgjë nuk u ruajt. Trego Mera çfarë ke pasur parasysh dhe do ta provojë përsëri.",
+    "expired": "Kjo vjen nga një bisedë e mëparshme, ndaj nuk mund të shtohet më.",
+    "resolveBeforeContinuing": "Zgjidh një kuptim, ose trokit Kalo, para se të vazhdosh.",
+    "addAll": "Shto të gjitha ({{count}})",
+    "skipAll": "Kalo të gjitha",
+    "addAllA11y": "Shto të gjitha {{count}} sugjerimet",
+    "skipAllA11y": "Kalo të gjitha {{count}} sugjerimet",
+    "titleReplace": "Ta zëvendësoj këtë fakt?",
+    "replace": "Zëvendëso",
+    "replacesLabel": "Zëvendëson",
+    "replacesTopics_one": "dhe 1 temën e tij",
+    "replacesTopics_other": "dhe {{count}} temat e tij",
+    "replacesNoUndo": "Zëvendësimi heq faktin e vjetër dhe temat e tij. Këtë nuk mund ta zhbësh.",
+    "replacesLoading": "Po kontrollohet çfarë zëvendëson ky",
+    "replacesUnavailable": "Mera nuk mund të tregojë tani çfarë do të hiqte kjo. Provo përsëri pas pak.",
+    "keepBoth": "Mbaji të dyja",
+    "titleAlsoAdd": "Ta shtoj edhe këtë?",
+    "pendingHint": "Zgjidh një opsion më lart, ose shkruaj përgjigjen tënde.",
+    "overlapsLabel": "Mbivendoset me",
+    "overlapsReplaceNote": "Zëvendësimi do ta heqë atë dhe temat e tij.",
+    "replaceAll": "Zëvendëso të gjitha",
+    "keepAll": "Mbaji të gjitha",
+    "replaceAllA11y": "Zëvendëso me të gjitha {{count}} sugjerimet",
+    "keepAllA11y": "Mbaji faktet e tua dhe shto të gjitha {{count}} sugjerimet"
+  },
+  "conflict": {
+    "title": "Konflikt i mundshëm",
+    "newLabel": "E re",
+    "existingLabel": "Ekzistuese",
+    "keepBoth": "Mbaji të dyja",
+    "keepBothPreview": "Të dy faktet mbeten në profilin tënd.",
+    "replaceOld": "Zëvendëso të vjetrën",
+    "replaceOldPreview": "Heq: {{statement}}",
+    "merge": "Bashkoji në një",
+    "mergePreview": "Një fakt: {{statement}}",
+    "dismiss": "Shpërfill",
+    "dismissPreview": "Pa ndryshime.",
+    "mergeEditLabel": "Redakto faktin e bashkuar",
+    "mergePlaceholder": "Deklarata e bashkuar",
+    "mergeCancel": "Anulo",
+    "mergeApply": "Apliko bashkimin",
+    "statusKeptBoth": "U mbajtën të dy faktet",
+    "statusReplaced": "Fakti i vjetër u zëvendësua",
+    "statusMerged": "U bashkua në një fakt",
+    "statusDismissed": "U shpërfill"
+  },
+  "hygiene": {
+    "notificationTitle": "Të pastrojmë profilin tënd?",
+    "notificationBody_one": "Mera gjeti {{count}} pastrim për profilin tënd.",
+    "notificationBody_other": "Mera gjeti {{count}} pastrime për profilin tënd.",
+    "reviewChip": "Shqyrto",
+    "accept": "Prano",
+    "reject": "Shpërfill",
+    "effectTooBroad": "Ul peshën e këtij fakti që të tërheqë më pak lajme jashtë temës.",
+    "effectStaleTopic": "Tërheq nga përdorimi këtë temë të qetë.",
+    "effectStaleFact": "Heq këtë fakt. Asnjë nga temat e tij nuk është më aktive.",
+    "effectIncoherentTopics": "Zëvendëson këto tema me tema më të mira për këtë fakt.",
+    "appliedTitle": "Pastrimi u aplikua",
+    "appliedBody": "Profili yt u pastrua. Shiko regjistrin e ndryshimeve për ta shqyrtuar.",
+    "applyFailedTitle": "Pastrimi nuk u aplikua",
+    "applyFailedBody": "Provo përsëri më vonë.",
+    "effectLocationConflict": "Mban vendin më të ri dhe heq më të vjetrin.",
+    "keepBoth": "Mbaji të dyja",
+    "merge": "Bashko",
+    "mergeNote": "Bashkimi heq faktin e dytë. Kjo nuk mund të zhbëhet.",
+    "titleDuplicate": "Dy fakte thonë pothuajse të njëjtën gjë",
+    "titleIncoherentTopics": "Disa tema nuk përshtaten me këtë fakt",
+    "titleLocationConflict": "Dy vende nuk përputhen",
+    "titleStaleFact": "Një fakt nuk ka më tema aktive",
+    "titleStaleTopic": "Një temë është qetësuar",
+    "titleTooBroad": "Një fakt sjell shumë",
+    "titleFollowInstead": "Një histori për ta ndjekur",
+    "effectFollowInstead": "Historitë e ndjekura janë falas, dhe asnjë AI nuk i lexon.",
+    "keepFact": "Mbaje si fakt",
+    "followInsteadTopicMoves": "Artikujt e rinj për {{topic}} do të shkojnë te Historitë e ndjekura në vend të Feed-it tënd.",
+    "followInsteadFactGoes": "{{fact}} do të largohet nga profili yt, dhe këtë nuk mund ta zhbësh. Artikujt e rinj për {{topic}} do të shkojnë te Historitë e ndjekura.",
+    "followInsteadDoneTitle": "Po ndjek {{topic}}",
+    "followInsteadDoneBody": "Artikujt e rinj shfaqen te Historitë e ndjekura.",
+    "followInsteadNotificationTitle": "Një histori për ta ndjekur",
+    "followInsteadNotificationBody": "Mera gjeti diçka që i përshtatet Historive të ndjekura.",
+    "summary": {
+      "duplicate": "{{fact}} përsërit {{other}}",
+      "locationConflict": "{{fact}} dhe {{other}} emërtojnë vende të ndryshme",
+      "staleFact": "{{fact}} nuk ka më tema aktive",
+      "tooBroad": "{{fact}} është shumë e gjerë",
+      "incoherentTopics_one": "{{count}} temë nën {{fact}} nuk i përshtatet: {{topics}}",
+      "incoherentTopics_other": "{{count}} tema nën {{fact}} nuk i përshtaten: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" po mbush Feed-in tënd. A ta ndjek si histori?",
+      "followInsteadNoStake": "Ka shumë lajme për {{topic}}, por asnjë prej tyre nuk ndryshon asgjë për ty, kështu që Feed-i yt e kalon. A ta ndjek si histori për t'i parë të gjitha?",
+      "staleTopicNoFeed_one": "Asgjë nga {{topic}} nuk ka arritur në Feed-in tënd në {{count}} javë. Ajo erdhi nga profili yt: {{fact}}. Ta heqim?",
+      "staleTopicNoFeed_other": "Asgjë nga {{topic}} nuk ka arritur në Feed-in tënd në {{count}} javë. Ajo erdhi nga profili yt: {{fact}}. Ta heqim?"
+    }
+  },
+  "locations": {
+    "title": "Vendet",
+    "empty": "Shto vendet që të interesojnë",
+    "add": "Shto një vend",
+    "addFirst": "Shto një vend",
+    "addTitle": "Shto një vend",
+    "addManualTitle": "Shto manualisht",
+    "searchPlaceholder": "Kërko një qytet",
+    "searchCountries": "Kërko shtete",
+    "noMatches": "Nuk u gjet asnjë vend",
+    "searchUnavailable": "Kërkimi nuk është i disponueshëm tani: provo përsëri pas pak.",
+    "addManuallyCta": "Nuk e gjen? Shto manualisht",
+    "cityLabel": "Qyteti",
+    "cityPlaceholder": "Shkruaj emrin e një qyteti",
+    "countryLabel": "Shteti",
+    "selectCountry": "Zgjidh një shtet",
+    "roleLabel": "Çfarë është ky vend për ty?",
+    "weightLabel": "Sa duhet të ndikojë te Feed-i yt?",
+    "change": "Ndrysho",
+    "saveCta": "Ruaj vendin",
+    "until": "Deri më {{date}}",
+    "roles": {
+      "home": "Shtëpia",
+      "travel": "Udhëtim",
+      "family": "Familja",
+      "partnerFamily": "Familja e partnerit",
+      "interest": "Interes",
+      "work": "Puna"
+    },
+    "weight": {
+      "low": "E ulët",
+      "medium": "Mesatare",
+      "high": "E lartë"
+    },
+    "toastUpdatedTitle": "Vendi ekzistues u përditësua",
+    "toastUpdatedBody": "Ky vend ishte ruajtur tashmë, ndaj e përditësuam.",
+    "saveFailedTitle": "Vendi nuk u ruajt",
+    "saveFailedBody": "Provo përsëri.",
+    "deleteConfirmTitle": "Të hiqet ky vend?",
+    "deleteConfirmBody": "Nuk do të ndikojë më në feed-in tënd dhe nuk do të shfaqet te Bota.",
+    "deleteFailedTitle": "Vendi nuk u hoq",
+    "deleteFailedBody": "Provo përsëri.",
+    "footnote": "Sa lajme lokale sjell secili vend. Hiq ose ri-etiketo një vend nga menuja •••.",
+    "intro": "Vendet vijnë nga faktet e tua. Shto një këtu, ose trego Mera si lidhet një vend me ty.",
+    "menuA11y": "Opsionet për {{place}}",
+    "relabel": "Ri-etiketo",
+    "remove": "Hiq",
+    "useForWeather": "Përdore për motin"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategoria",
+      "event_type": "Lloji i lajmit",
+      "entity": "Person ose gjë",
+      "place": "Vend",
+      "publication": "Burimi",
+      "topic": "Temë"
+    },
+    "cardExemptLabel": "Ke filtruar \"{{filter}}\". E shfaqim sepse është lajm i madh."
+  },
+  "headlineDepth": {
+    "title": "Titujt kryesorë",
+    "subtitle": "Sa lajme lexon Mera për ty",
+    "intro": "Mera lexon historitë më të mëdha në çdo seksion, pastaj zgjedh ato që kanë rëndësi për ty. Ngri një seksion për të parë më shumë, ose ul për ta mbajtur të shkurtër.",
+    "worldwide": "Në botë",
+    "optionLabel": "Top {{n}}",
+    "usingDefault": "Po përdor standardin {{n}}.",
+    "customised": "Ndryshuar nga standardi {{n}}. Zgjidh {{n}} përsëri për t'u kthyer.",
+    "saveFailedTitle": "Nuk u ruajt",
+    "saveFailedBody": "Ndryshimi yt nuk u ruajt. Provo përsëri."
+  },
+  "profile": {
+    "updatingAllFacts": "Po përditësojmë të gjitha faktet",
+    "pleaseWait": "Prit pak, ju lutem"
+  },
+  "facts": {
+    "screenTitle": "Faktet",
+    "screenSubtitle": "Profili yt është për ato që të prekin. Për të tjerat, thjesht ndiq. Trokit një fakt për të parë temat dhe historitë e tij.",
+    "addFact": "Shto një fakt",
+    "page": {
+      "edit": "Ndrysho",
+      "howMuch": "Sa peshon",
+      "impactfulEmpty": "Ende nuk ka histori për këtë fakt në 48 orët e fundit.",
+      "impactfulHint": "Histori që Mera zgjodhi për ty për shkak të këtij fakti.",
+      "menuA11y": "Ndrysho ose fshi këtë fakt",
+      "new": "Të reja",
+      "nextInterest": "Fakti tjetër",
+      "reach_one": "{{count}} histori në 48 orët e fundit",
+      "reach_other": "{{count}} histori në 48 orët e fundit",
+      "recentTab": "Artikujt e fundit",
+      "removeChipA11y": "Hiq {{text}}",
+      "showLessHint": "Mera shfaq më pak histori për këto. Hiq një për ta parë si më parë.",
+      "showLessOf": "Shfaq më pak nga",
+      "showLessPlaceholder": "Shto një temë",
+      "stillLooking": "Mera po kërkon më shumë tema",
+      "storyCount_one": "{{count}} histori",
+      "storyCount_other": "{{count}} histori",
+      "suggestMore": "Sugjero më shumë",
+      "title": "Fakti",
+      "topicsTab": "Temat",
+      "filterAll": "Të gjitha",
+      "filterSuggested": "Të sugjeruara",
+      "filterDiscarded": "Të hedhura",
+      "filterA11y": "Shfaq histori {{filter}}",
+      "allHint": "Çdo histori që ky fakt gjeti në 48 orët e fundit.",
+      "discardedHint": "Gjetur përmes këtij fakti dhe lënë jashtë feed-it tënd: jo e rëndësishme, e fshehur nga filtrat e tu, ose tashmë e lexuar.",
+      "discardedEmpty": "Asgjë e lënë jashtë feed-it për këtë fakt ende.",
+      "deleteTopicA11y": "Fshi {{topic}}",
+      "deleteTopicTitle": "Të fshihet tema?",
+      "deleteTopicBody": "Mera pushon ta përdorë për këtë fakt dhe nuk do ta sugjerojë përsëri. Mund ta kthesh nga Shfaq më pak nga."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Rregullimi ditor i feed-it është gati",
+    "notificationBody": "Mera shqyrtoi pëlqimet dhe mospëlqimet e tua të fundit dhe përgatiti {{count}} ndryshime.",
+    "reviewChip": "Shqyrto planin",
+    "cardTitle": "Rregullimi ditor i feed-it",
+    "cardSubtitle": "Shqyrto ndryshimet dhe apliko ato me të cilat pajtohesh.",
+    "autoSection": "Rregullime",
+    "reviewSection": "Kërkon kontributin tënd",
+    "conflictsLabel": "Prek gjithashtu histori që ke pëlqyer:",
+    "apply": "Apliko planin",
+    "notNow": "Jo tani",
+    "discard": "Hidh planin",
+    "discardConfirm": "Të hidhet ky plan? Këto sugjerime nuk do të kthehen.",
+    "discardConfirmYes": "Hidh",
+    "discardConfirmNo": "Mbaj",
+    "appliedToast": "{{count}} ndryshime u aplikuan",
+    "appliedTitle": "Feed-i u rregullua",
+    "empty": "Asgjë për të rregulluar tani.",
+    "optionApply": "Apliko",
+    "optionSkip": "Kalo"
+  },
+  "pin": {
+    "lockTitle": "Mera është e kyçur",
+    "incorrect": "PIN i gabuar. Provo përsëri.",
+    "lockedTryAgain": "Shumë tentativa. Provo përsëri pas {{time}}",
+    "forgot": "Harrove PIN-in?",
+    "forgotTitle": "Harrove PIN-in?",
+    "forgotBody": "Hyr përsëri me llogarinë tënde për të vendosur një PIN të ri.",
+    "forgotOffline": "Rivendosja e PIN-it kërkon lidhje interneti për të dërguar një kod hyrjeje. Lidhu me internetin dhe provo përsëri.",
+    "forgotConfirm": "Hyr përsëri",
+    "setupTitle": "Zgjidh një PIN me 4 shifra",
+    "setupSubtitle": "Do ta përdorësh për të hapur Mera në këtë telefon.",
+    "confirmTitle": "Shkruaje përsëri",
+    "mismatch": "PIN-et nuk përputhen. Fillo përsëri.",
+    "startOver": "Fillo përsëri"
+  },
+  "security": {
+    "requirePinTitle": "Kërko PIN",
+    "lockEnabledTitle": "Shkyçja me PIN aktive",
+    "lockEnabledDescription": "Do ta shkruash PIN-in kur hap Mera.",
+    "lockDisabledTitle": "Shkyçja me PIN joaktive",
+    "lockDisabledDescription": "Mera do të hapet pa PIN. PIN-i yt u hoq.",
+    "changePin": "Ndrysho PIN-in",
+    "verifyCurrentTitle": "Shkruaj PIN-in aktual",
+    "verifyCurrentSubtitle": "Konfirmo PIN-in aktual për të vazhduar",
+    "pinChangedTitle": "PIN-i u përditësua",
+    "pinChangedDescription": "PIN-i yt u ndryshua.",
+    "blurImagesTitle": "Turbullo imazhet"
+  },
+  "display": {
+    "screenTitle": "Ekrani",
+    "sectionText": "Teksti",
+    "sectionVisuals": "Pamja",
+    "textSizeTitle": "Madhësia e tekstit",
+    "textSizeDescription": "Zbatohet mbi madhësinë e tekstit të telefonit tënd.",
+    "textSizePreviewHeadline": "Tregjet qëndrojnë të qëndrueshme ndërsa bisedimet rifillojnë",
+    "textSizePreviewBody": "Një mostër e shkurtër e tekstit, e shfaqur në madhësinë që zgjodhe.",
+    "textSizeA11y": "Madhësia e tekstit, {{label}}",
+    "textSizeStepCompact": "Kompakte",
+    "textSizeStepDefault": "E parazgjedhur",
+    "textSizeStepLarge": "E madhe",
+    "textSizeStepLarger": "Më e madhe",
+    "sectionStartup": "Kur hapet Mera",
+    "startupTabA11y": "Skeda e nisjes, {{label}}",
+    "liteModeTitle": "Modaliteti i thjeshtë",
+    "liteModeDescription": "Sfond më i qetë dhe më pak efekte. Më i lehtë për telefonat e vjetër dhe baterinë.",
+    "appearanceDark": "E errët",
+    "appearanceHint": "Fillon ashtu si është telefoni yt. Zgjedhja jote mbetet.",
+    "appearanceLight": "E ndritshme",
+    "appearanceTitle": "Pamja",
+    "blurHint": "Zbut imazhet e artikujve në të gjithë aplikacionin.",
+    "minimapHint": "Një shirit me rreshta të shkurtër në anën e majtë të Feed: të bardhë për kartat që ke parë, portokalli për ato të reja. Tërhiqe për të kaluar.",
+    "minimapTitle": "Minihartë e Feed",
+    "openOn": "Hapu te",
+    "sectionFeed": "Feed",
+    "meraButtonTitle": "Butoni Mera",
+    "meraButtonHint": "Zgjidh ngjyrën e butonit lundrues Mera. Mbetet e njëjtë në modalitetin e ndritshëm dhe të errët."
+  },
+  "freeTier": {
+    "seePlans": "Shiko planet"
+  },
+  "consent": {
+    "title": "Para se të vazhdosh",
+    "body": "Kemi përditësuar Kushtet e Shërbimit dhe Politikën e Privatësisë. Të lutem lexoji dhe pranoji për të vazhduar të përdorësh Mera.",
+    "termsLink": "Kushtet e Shërbimit",
+    "privacyLink": "Politika e Privatësisë",
+    "accept": "Pranoj dhe vazhdo",
+    "accepting": "Duke ruajtur…",
+    "errorDescription": "Kontrollo lidhjen dhe provo përsëri.",
+    "retry": "Provo përsëri",
+    "welcomeBody": "Trokit \"Pranoj dhe vazhdo\" për të pranuar Kushtet e Shërbimit dhe Politikën e Privatësisë.",
+    "deviceNotice": {
+      "appAttest": "Mera të identifikon me këtë telefon. Apple konfirmon që është aplikacioni i vërtetë Mera në një iPhone të vërtetë, për të ndaluar llogaritë e rreme. Ruajmë një regjistër hyrjesh për sa kohë ke një llogari.",
+      "playIntegrity": "Mera të identifikon me këtë telefon. Google konfirmon që është aplikacioni i vërtetë Mera në një telefon Android të vërtetë, për të ndaluar llogaritë e rreme. Ruajmë një regjistër hyrjesh, jo ID-në e telefonit tënd.",
+      "generic": "Mera të identifikon me këtë telefon. Ruajmë një regjistër hyrjesh për këtë telefon për sa kohë ke një llogari."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Si funksionon Mera",
+    "menuTitle": "Mëso për Mera",
+    "menuSubtitle": "Udhëzues të shkurtër për mënyrën si mendon kjo aplikacion. Nis nga çdo pjesë.",
+    "sectionBasic": "Nis këtu",
+    "sectionAdvanced": "Thellohu",
+    "progress": "{{done}} nga {{total}} të përfunduar",
+    "advancedLockedTitle": "Thellohu",
+    "advancedLockedBody_one": "Përfundo {{count}} udhëzues tjetër dhe hapen ata të avancuar.",
+    "advancedLockedBody_other": "Përfundo {{count}} udhëzues të tjerë dhe hapen ata të avancuar.",
+    "slideCount_one": "{{count}} kartë",
+    "slideCount_other": "{{count}} karta",
+    "completedBadge": "E përfunduar",
+    "empty": "Asgjë këtu ende.",
+    "close": "Mbyll",
+    "skip": "Kalo",
+    "back": "Mbrapa",
+    "next": "Tjetra",
+    "done": "E kryer",
+    "continueAnyway": "Vazhdo gjithsesi",
+    "slideProgress": "Kartela {{current}} nga {{total}}",
+    "askMera": "Pyet Mera",
+    "chatIntro": "Pyet çfarëdo për mënyrën si funksionon Mera. Mund të shpjegoj, por nga këtu nuk mund të ndryshoj asgjë.",
+    "hintReveal": "Trokit mbi secilin.",
+    "hintRevealSome": "Trokit të paktën {{count}}.",
+    "hintChoose": "Zgjidh një.",
+    "hintSort": "Trokit një kartë, pastaj trokit ku i takon.",
+    "hintSortPick": "Tani trokit ku i takon.",
+    "hintBeforeAfter": "Trokit për ta kthyer.",
+    "beforeLabel": "Versioni i shkurtër",
+    "afterLabel": "Çfarë është vërtet",
+    "sortDone": "Kaq të gjitha.",
+    "chapters": {
+      "facts": {
+        "title": "Faktet e tua formojnë feed-in",
+        "subtitle": "Profili yt është për atë që të prek. Të tjerat, thjesht ndiq.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Një fakt është një rresht i vërtetë",
+            "body": "Profili yt është për atë që të prek, kështu që një fakt është një rresht i vërtetë për jetën tënde. \"Jam infermiere.\" \"Jetoj në Utrecht.\" \"Kam një fëmijë të vogël.\" I shkurtër dhe i vërtetë. Kjo është ideja e tërë.",
+            "ask": "Çfarë konsiderohet fakt në Mera?"
+          },
+          "where-from": {
+            "headline": "Nga vijnë faktet",
+            "body": "Nuk duhet kurrë të plotësosh një formular.",
+            "steps": {
+              "0": "Flet me Mera dhe ajo dëgjon pjesët e qëndrueshme.",
+              "1": "Ia thua drejtpërdrejt: \"U zhvendosa në Lisbonë.\"",
+              "2": "I shton ose heq vetë në skedën Ti."
+            }
+          },
+          "to-topics": {
+            "headline": "Faktet bëhen gjëra për të kërkuar",
+            "body": "\"Jam infermiere\" kthehet në fraza kërkimi: staf spitalor, paga e infermierëve, politikë shëndetësore. Ato fraza dërgohen për të gjetur lajme. Pastaj AI-ja e Mera lexon atë që kthehet krahasuar me faktet e tua dhe llogarit ndikimin te ti."
+          },
+          "sort-them": {
+            "headline": "Cili nga këto është një fakt?",
+            "body": "Prek një kartë, pastaj prek vendin ku i takon.",
+            "sort": {
+              "buckets": {
+                "fact": "Një fakt",
+                "not-fact": "Jo fakt"
+              },
+              "cards": {
+                "nurse": "Unë jam infermiere",
+                "utrecht": "Unë jetoj në Utrecht",
+                "headline": "Ajo histori për grevën e trenave",
+                "mood": "Sot jam i mërzitur"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Disa fakte kanë më shumë peshë se të tjerat",
+            "body": "Në skedën Ti, hap faktet e tua dhe prek çdo gjë që Mera di për ty për ta rritur ose ulur peshën e saj, ta riformulosh ose ta heqësh. Ulja e peshës së diçkaje është më e butë se fshirja e saj, dhe zakonisht është hapi i parë më i mirë.",
+            "ask": "Si ndryshoj sa e rëndësishëm është një nga faktet e mia?"
+          },
+          "your-profile": {
+            "body": "Gjithçka që Mera përdor për të gjetur çfarë të prek, në një vend. Prek secilën.",
+            "headline": "Profili yt",
+            "reveal": {
+              "facts": {
+                "label": "Fakte",
+                "text": "Pohime të vërteta për atë që të prek. Secili gjen temat e veta."
+              },
+              "places": {
+                "label": "Vende",
+                "text": "Ku jeton, punon dhe udhëton. Ato sjellin lajme lokale dhe shtojnë vendet e tyre te Bota."
+              },
+              "show-less": {
+                "label": "Shiko më pak nga",
+                "text": "Tema që ke refuzuar brenda një fakti. Mera tregon më pak histori për to."
+              },
+              "sources": {
+                "label": "Burime",
+                "text": "Botimet që preferon, ato që i fshehe nga feed-i yt dhe ato për të cilat paguan."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Profili yt është për atë që të prek. Çdo gjë tjetër, thjesht ndiqe.",
+            "headline": "Profil apo histori?",
+            "reveal": {
+              "follow": {
+                "label": "Më pëlqen Formula 1",
+                "text": "Nuk të prek, prandaj thjesht ndiqe. Ndjekja është falas dhe e pakufizuar, dhe asnjë AI nuk lexon historitë e ndjekura."
+              },
+              "profile": {
+                "label": "Do të shkoj në Monako",
+                "text": "Kjo të prek, prandaj shkon në profilin tënd. AI e Mera-s lexon lajmet me këtë në mendje dhe llogarit ndikimin në udhëtimin tënd."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Duke lexuar Feed-in tënd",
+        "subtitle": "Ku jetojnë historitë e ditës dhe si lëvizin.",
+        "slides": {
+          "two-lists": {
+            "headline": "Dy pamje, një Feed",
+            "body": "Feed-i tregon historitë që Mera zgjodhi për ty. Feed i vazhdueshëm është një listë e gjatë, më e rëndësishmja është afër kreut. Feed i ndarë në seksione grupon të njëjtat histori sipas faktit. Historitë, një rrëshqitje larg, mbajnë historitë në zhvillim që ndjek.",
+            "ask": "Cila është dallimi mes Feed-it të vazhdueshëm dhe Feed-it të ndarë në seksione?"
+          },
+          "nothing-removed": {
+            "headline": "Asgjë nuk hiqet kurrë",
+            "body": "Kur lexon një kartë, ajo nuk zhduket. Zbret. Është një listë e vazhdueshme, jo seksione të ndara nga vija. Kartat zbresin ngadalë poshtë atyre më të reja ndërsa vazhdon të lexosh.",
+            "steps": {
+              "0": "Kryesuese: çdo gjë që nuk e ke parë ende.",
+              "1": "Më pas: e parë, por jo e hapur.",
+              "2": "Më poshtë: tashmë e lexuar. Pa vijë ndarëse, thjesht një vend më poshtë në të njëjtën listë."
+            },
+            "beforeAfter": {
+              "before": "Para se ta lexosh: kartela qëndron lart me gjithë të tjerat që janë të reja.",
+              "after": "Pasi e lexon: e njëjta kartelë, ende këtu, thjesht e renditur më poshtë në listë. Shko poshtë dhe mund ta lexosh përsëri kur të duash."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Lexuar\" është më i gjerë nga sa mendon",
+            "body": "Prek të paktën dy për të parë çfarë llogaritet.",
+            "reveal": {
+              "open": {
+                "label": "Hapja e saj",
+                "text": "Klikimi për në historinë e plotë llogaritet, gjë që s'është surpriz."
+              },
+              "dwell": {
+                "label": "Thjesht shikimi",
+                "text": "Një kartë që qëndron mirë në ekranin tënd për një sekondë e gjysmë llogaritet gjithashtu. Një rrëshqitje e shpejtë pa u ndalur jo."
+              },
+              "act": {
+                "label": "Veprimi mbi të",
+                "text": "Një pëlqim, një ruajtje, ndjekja e historisë ose dërgimi te Mera llogariten si të lexuara."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Renditja qëndron e palëvizur ndërsa lexon",
+            "body": "Mera e llogarit renditjen një herë, kur hap aplikacionin ose tërheq poshtë për rifreskim, dhe pastaj e lë kështu. Asgjë nuk rirenditet nën gishtin tënd në mes të listës."
+          },
+          "why-this-one": {
+            "headline": "Pse pikërisht kjo?",
+            "body": "Çdo kartelë ka një rresht të shkurtër që thotë pse të arriti, dhe një fjalë për sa e rëndësishme duket. Nëse një arsye duket e gabuar, kjo është gjëja më e dobishme që mund t'i thuash Mera-s.",
+            "ask": "Nga vjen arsyeja që qëndron nën një histori?"
+          },
+          "quiet-by-design": {
+            "headline": "Një feed i qetë qëllimisht",
+            "body": "Mera nuk numëron kundër teje ndërsa lexon. Prek të dyja për të parë si mbetet i qetë secili pamje.",
+            "ask": "Pse Feed-i nuk tregon sa histori erdhën?",
+            "reveal": {
+              "feed": {
+                "label": "Feed-i",
+                "text": "Butoni Mera lëviz ndërsa Mera lexon dhe qëndron i palëvizur pjesën tjetër të kohës. Është i vetmi shenjë që po merret diçka."
+              },
+              "continuous": {
+                "label": "Feed i vazhdueshëm",
+                "text": "Ikona Mera lart ndryshon ngjyrë ndërsa Mera lexon dhe qëndron e palëvizur pjesën tjetër të kohës. Është e vetmja shenjë që po merret diçka."
+              },
+              "sectioned": {
+                "label": "Feed i ndarë në seksione",
+                "text": "Të njëjtat histori të grupuara sipas faktit, një seksion për çdo fakt në profilin tënd, me historitë e palexuara të parat."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Mbarimi është në rregull",
+            "body": "Kur nuk mbetet asgjë e re, Mera e thotë dhe ndalon. Nuk do ta mbushë listën për të të mbajtur duke rrëshqitur. Gjithçka që ke lexuar tashmë është ende më poshtë, nëse e dëshiron."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Duke mësuar Mera-n",
+        "subtitle": "Dy gishta, një arsye dhe një zhbërje.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Dy gishta",
+            "body": "Çdo histori ka një \"Më pëlqen\" dhe një \"Jo për mua\". Janë gjënë më të shpejtë për t'u prekur, dhe vetëm vetë janë më pak të dobishme."
+          },
+          "bare-thumb": {
+            "headline": "Një gisht vetëm hidhet poshtë",
+            "body": "Kjo habit njerëzit, prandaj vlen ta themi qartë.",
+            "steps": {
+              "0": "Prek një gisht.",
+              "1": "Hapet një kartelë e vogël dhe pyet për çfarë ishte.",
+              "2": "Nëse nuk thua asgjë, asgjë nuk ruhet."
+            },
+            "ask": "Pse një gisht poshtë vetëm nuk ndryshon asgjë?"
+          },
+          "the-reason": {
+            "headline": "Arsyeja është pjesa e dobishme",
+            "body": "Cila nga këto ndryshon me të vërtetë Feed-in tënd?",
+            "choose": {
+              "just-thumb": {
+                "label": "Një gisht poshtë dhe asgjë tjetër",
+                "feedback": "Asgjë nuk ndryshon. Mera nuk mund të dallojë nëse ishte tema, burimi, apo thjesht sot."
+              },
+              "thumb-plus-reason": {
+                "label": "Një gisht poshtë plus \"shumë për këtë klub futbolli\"",
+                "feedback": "Ky është ai. Tani ka diçka specifike për të vepruar."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Zhbërja është gjithmonë aty",
+            "body": "Çdo ndryshim i bërë nga reagimi shfaq një konfirmim të shkurtër me një Zhbëj pranë. Prek atë dhe është sikur të mos ketë ndodhur asgjë."
+          },
+          "it-adds-up": {
+            "headline": "Korrigjimet e vogla fitojnë ndaj atyre të mëdha",
+            "body": "Nuk duhet ta rregullosh gjithë profilin në një seancë. Dy ose tre korrigjime të sinqerta gjatë një jave e zhvendosin Feed-in më larg se sa një seancë e gjatë.",
+            "ask": "Sa shpejt shfaqet reagimi im në feed?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privatësia jote",
+        "subtitle": "Çfarë del nga ky telefon, dhe çfarë nuk del kurrë.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Pjesa për ty mbahet këtu",
+            "body": "Faktet e tua, historitë që ndjek, vendet e tua dhe gjithçka që ke lexuar jetojnë në këtë telefon. Serverët e Mera-s nuk mbajnë kopje, prandaj dalja nga llogaria fshin profilin tënd. Në një telefon të ri, Backup mund ta kthejë."
+          },
+          "what-leaves": {
+            "headline": "Çfarë del vërtet",
+            "body": "Gjërat kryesore, dhe pse del secila.",
+            "steps": {
+              "0": "Fraza të shkurtra për temat, që të ketë me çfarë të përputhen historitë.",
+              "1": "Si hyn në llogari, që është ky telefon, dhe cilin plan ke.",
+              "2": "Artikujt që kërkon telefoni yt, dhe teksti i enkriptuar që Mera dërgon për t'u lexuar për ty, i numëruar për ditë për të zbatuar planin tënd."
+            },
+            "ask": "Çfarë dërgon aplikacioni te serverët tuaj?"
+          },
+          "cloud-is-default": {
+            "headline": "Parazgjedhja është cloud i enkriptuar",
+            "body": "Leximi i lajmeve të një dite kërkon mjaft mendim, dhe shumica e telefonave preferojnë të mos e bëjnë. Prandaj nga kutia puna bëhet në cloud.",
+            "beforeAfter": {
+              "before": "Versioni që do të donim të të thoshim: telefoni yt bën gjithçka, gjithmonë.",
+              "after": "Ajo që është vërtet e vërtetë: si parazgjedhje mendimi bëhet në cloud, i enkriptuar në këtë telefon dhe i hapur vetëm brenda një enklave të mbyllur. Përpunimi në pajisje është një çelës që mund ta ndryshosh. Preferojmë ta themi këtë sesa ta lëmë të supozosh."
+            }
+          },
+          "on-device-option": {
+            "headline": "Në pajisje, nëse e dëshiron",
+            "body": "Hap Cilësimet, pastaj Mera Protocol, për ta zhvendosur përpunimin në këtë telefon. AI që lexon lajmet e tua atëherë punon këtu në vend që në cloud. Frazat e tua për temat dalin prapëseprapë për të marrë lajme, dhe hyrja në llogari ende kërkon këtë telefon. Së pari shkarkon një model, kërkon një telefon mjaft të ri dhe është dukshëm më i ngadaltë, prandaj nuk është parazgjedhja."
+          },
+          "what-we-keep": {
+            "headline": "Çfarë mbajmë vërtet",
+            "body": "Cili plan ke. Një numërim për çdo ditë të artikujve që të janë dërguar, sa tekst i enkriptuar Mera ka dërguar për t'u lexuar për ty dhe në sa kërkesa (kurrë vetë teksti), kur ke arritur leximin ditor të planit, dhe cilat ditë ke përdorur Mera, të ruajtura për 90 ditë. Oraret e njoftimeve, gjuha dhe zgjedhja e përpunimit. Përgjigjet që i dërgon te pyetjet e ekipit të Mera. Një regjistrim hyrjeje për këtë telefon, që fshihet me llogarinë tënde. Frazat e temave ruhen në memorie vetëm me tekstin e tyre, pa asgjë që regjistron kush i ka kërkuar, dhe fshihen pas katërmbëdhjetë ditësh pa u përdorur.",
+            "ask": "Çfarë ruan Mera për mua në serverat e saj?"
+          }
+        }
+      },
+      "following": {
+        "title": "Ndjekja e një historie",
+        "subtitle": "Mbaje një histori të dukshme ndërsa zhvillohet.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Për çdo gjë tjetër që të pëlqen",
+            "body": "Një ekip, një artist, një zgjedhje, një stuhi. Ndiqe një herë dhe artikujt e rinj mblidhen në një vend. Ndjekja është falas dhe e pakufizuar, dhe asnjë AI nuk lexon historitë e ndjekura."
+          },
+          "two-ways-in": {
+            "headline": "Dy mënyra për të filluar",
+            "body": "Të dyja të çojnë në të njëjtin vend.",
+            "steps": {
+              "0": "Te një artikull, hap menunë ••• dhe prek Ndiq këtë histori.",
+              "1": "Ose prek butonin Mera dhe thuaj çfarë dëshiron të ndjekësh."
+            },
+            "ask": "Si ndjek një histori?"
+          },
+          "pick-the-scope": {
+            "headline": "Sa e gjerë duhet të jetë?",
+            "body": "Mera ofron tre ose katër shtrirje dhe ti prek një. Asgjë nuk ndiqet derisa ta bësh. Cilën do zgjidhnje për një çështje gjyqësore?",
+            "choose": {
+              "narrow": {
+                "label": "Vetëm ky proces",
+                "feedback": "E ngushtë dhe e qetë. Do marrësh vendimin dhe pak më shumë."
+              },
+              "medium": {
+                "label": "Ky proces dhe apelimet rreth tij",
+                "feedback": "Një mesatare e mirë. Kjo është ajo që dëshirojnë shumica."
+              },
+              "wide": {
+                "label": "Gjithë skandali nga doli",
+                "feedback": "E gjerë. Do marrësh shumë, përfshirë gjëra vetëm pak të lidhura."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Mblidh, nuk të shqetëson",
+            "body": "Zhvillimet e reja mblidhen në kronologjinë e vetë historisë me një numërues të vogël pranë. Nëse historia heshtet, Mera e thotë këtë në vend që të shpikë një përditësim për të mbushur hapësirën."
+          },
+          "stop-following": {
+            "headline": "Ndalimi është një prekje",
+            "body": "Hap historinë dhe ndal ndjekjen. Kronologjia e mbledhur shkon me të, prandaj nëse dëshiron vetëm një pushim, vlen ta dish që kjo është fshirje e jo pauzë.",
+            "ask": "Çfarë ndodh me kronologjinë nëse ndal ndjekjen e një historie?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Bota",
+        "subtitle": "Të njëjtat lajme kryesore që marrin të gjithë të tjerët.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Qëllimisht pa përshtatje për ty",
+            "body": "Bota është i vetmi vend ku Mera nuk e përdor profilin tënd. Asgjë këtu nuk vlerësohet për ty, nuk ka arsye, dhe asgjë nuk mësohet nga ajo që hap këtu. Vetëm ajo me çfarë po nisin redaksitë e çdo vendi. Burimi i shfaqur për çdo histori dhe rendi varen nga gjuha jote dhe pikëzimi i lexueshmërisë.",
+            "ask": "Pse Bota nuk është e personalizuar?"
+          },
+          "the-chips": {
+            "headline": "Një faqe për çdo vend",
+            "body": "Mera i ndërton faqet për ty, dhe ti mund t'i ndryshosh.",
+            "steps": {
+              "0": "Bota vjen e para përveç nëse e zhvendos.",
+              "1": "Pastaj vendi yt dhe vendet e vendeve të tua, dhe pas tyre çdo vend që ke shtuar vetë."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Shtimi i një vendi",
+            "body": "Ku shton një vend te Bota?",
+            "choose": {
+              "places": {
+                "label": "Vendet e tua",
+                "feedback": "Vendet e tua shtojnë vendet e tyre vetë. Për çdo vend tjetër, mbaj shtypur emrin e një faqeje në krye të Botës."
+              },
+              "sources": {
+                "label": "Një shtypje e gjatë mbi emrin e një faqeje të Botës",
+                "feedback": "Saktë. Mbaj shtypur emrin e faqes, pastaj kërko vendin dhe shtoje."
+              },
+              "settings": {
+                "label": "Cilësimet",
+                "feedback": "Jo. Cilësimet është një faqe e skedës Ti, dhe vendet nuk janë atje."
+              }
+            }
+          },
+          "search": {
+            "headline": "Kërkimi i lajmeve",
+            "body": "Ikona e kërkimit në krye të Botës shikon titujt e fundit, rreth dy ditët e fundit, jo një arkiv. Është për \"çfarë ndodhi me atë gjënë\", jo për kërkime."
+          },
+          "hide-a-chip": {
+            "headline": "Shumë vende",
+            "body": "Mbaj shtypur emrin e një faqeje, pastaj prek x te një vend për ta fshehur faqen e tij. Nëse vendi vjen nga një nga vendet e tua, vendi mbetet në profilin tënd dhe vetëm faqja largohet.",
+            "ask": "Si heq një faqe vendi nga Bota?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Zgjedhja e burimeve",
+        "subtitle": "Yje, etiketa dhe fshehja e një burimi nga rrjedha jote.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Ku jetojnë burimet",
+            "body": "Një ekran për çdo botues që ke zgjedhur.",
+            "steps": {
+              "0": "Skeda Ti, pastaj Burimet.",
+              "1": "\"Jo e preferuar\" në menunë ••• të një artikulli hyn në fuqi menjëherë, me Anulo, dhe botuesi shfaqet më pas te Burimet."
+            },
+            "ask": "Ku menaxhoj cilët burime shoh?"
+          },
+          "the-two-badges": {
+            "headline": "Ekzistojnë vetëm dy etiketa",
+            "body": "Prek secilën për të parë çfarë do të thotë, dhe çfarë nuk do të thotë mungesa e saj.",
+            "reveal": {
+              "government": {
+                "label": "Burim qeveritar",
+                "text": "Botuesi është një organ qeveritar. Vlen ta dish kur po lexon një deklaratë zyrtare për një çështje zyrtare."
+              },
+              "regulator": {
+                "label": "Agjenci zyrtare",
+                "text": "Një rregullator ose agjenci publike: një autoritet shëndetësor, një bord sigurie transporti, një bankë qendrore."
+              },
+              "everything-else": {
+                "label": "Pa asnjë etiketë",
+                "text": "Gjithçka tjetër, që është pothuajse gjithçka. Nuk është një vlerësim cilësie, dhe mungesa e saj nuk thotë asgjë të keqe për një botues."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Vëri yll një botuesi",
+            "body": "Hap një vend dhe çdo botues ka një yll. Një yll e ngre lart në rrjedhën tënde.",
+            "ask": "Cili është ndryshimi midis të preferuarit dhe jo të preferuarit?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Jo e preferuar e fsheh nga rrjedha jote",
+            "body": "Shëno një botues si Jo e preferuar dhe historitë e tij largohen nga rrjedha jote. Bota dhe historitë e lidhura mund t'i shfaqin prapëseprapë. Prek çdo kartelë dhe vendose atje ku i takon.",
+            "steps": {
+              "0": "Yll: shfaqet më lart.",
+              "1": "Jo e preferuar: fshehur nga rrjedha jote.",
+              "2": "Mund ta pastrosh secilën nga Burimet."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Shfaqet më lart",
+                "gone": "Fshehur nga rrjedha jote"
+              },
+              "cards": {
+                "down-arrow": "Ylli",
+                "mute": "Jo e preferuar"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtrimi i gjërave",
+        "subtitle": "Si funksionon në të vërtetë \"nuk më intereson\".",
+        "slides": {
+          "three-shelves": {
+            "headline": "Tre raste në një ekran",
+            "body": "Ekrani Nuk më intereson mban gjithçka që i ke kërkuar Mera ta mbajë larg.",
+            "steps": {
+              "0": "Fjalë dhe gjëra që i ke fshehur.",
+              "1": "Tema që i sheh më rrallë.",
+              "2": "Burime që i shënove si Jo e preferuar."
+            },
+            "ask": "Ku mund të shoh gjithçka që kam filtruar?"
+          },
+          "exact-match": {
+            "headline": "Një filtër përputhet saktësisht me një gjë",
+            "body": "Filtrat nuk janë kërkime. Një filtër vendi përputhet me atë vend, dhe një filtër burimi përputhet me atë burim. Ata krahasojnë një vlerë të saktë me një fushë të historisë, gjë që i bën të parashikueshëm, dhe gjithashtu e bën kartën tjetër të rëndësishme."
+          },
+          "made-from-a-story": {
+            "headline": "Nga vijnë ato të sakta",
+            "body": "Dëshiron të pushosh së dëgjuari për një vend të caktuar. Çfarë funksionon vërtet?",
+            "choose": {
+              "type-it": {
+                "label": "Shkruaj emrin e vendit te ekrani i filtrit",
+                "feedback": "Kjo ruhet si fjalë e jo si vend. E dobishme, por më e lirë nga ajo që do."
+              },
+              "from-an-article": {
+                "label": "Thuaje për një histori që po shikon",
+                "feedback": "Po. Thuaji Mera në bisedë, ose përdor kartën e reagimit te vetë historia. Filtri krijohet nga vendi real i asaj historie, kështu përputhet saktësisht."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Filtrat e shkruar janë fjalë",
+            "body": "Mund të shtosh një me dorë dhe është me të vërtetë i dobishëm: kap një shprehje kudo që del. Thjesht nuk mund të jetë vend ose burim, sepse një emër i shkruar prej teje gjithmonë do të përputhej me atë të ruajtur."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Disa zbehen, disa mbeten",
+            "body": "Varet nga sa fort e the, jo nga ku erdhi.",
+            "beforeAfter": {
+              "before": "Një filtër i butë, \"pak më pak nga kjo\", hapet mënjanë pas tridhjetë ditësh. Shijet ndryshojnë.",
+              "after": "Një filtër i fortë (ndërrimi i fortë kur shton një filtër me dorë, ose heshtja e një burimi) nuk ka skadim fare dhe mbetet derisa ta heqësh vetë."
+            },
+            "ask": "A kthehen ndonjëherë gjërat që filtroj?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Bisedë me Mera",
+        "subtitle": "Mënyra më e shpejtë për të ndryshuar pothuajse çdo gjë.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera është në çdo faqe",
+            "body": "Butoni i rrumbullakët Mera në këndin e poshtëm djathtas hap bisedën, duke filluar nga faqja ku je.",
+            "ask": "Ku e gjej bisedën me Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Fillo duke pyetur çfarë di",
+            "body": "„Çfarë di për mua?“ të jep listën me të cilën po punon në të vërtetë. Është mënyra më e shpejtë për të gjetur faktin e vjetëruar që po e shtrembëron lajmet e tua prej një muaji pa u vënë re."
+          },
+          "say-it-plainly": {
+            "headline": "Thuaje ashtu siç do t’i thoje një personi",
+            "body": "Pa komanda, pa sintaksë. Prek disa shembuj.",
+            "steps": {
+              "0": "Thua gjithçka thjesht.",
+              "1": "Mera e kupton se cilat cilësime do të thotë kjo.",
+              "2": "Ti konfirmon, ose nuk konfirmon."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "„Më pak futboll, ju lutem“",
+                "text": "Mera e kthen këtë në një temë të ulur dhe të tregon ndryshimin para se të aplikohet ndonjë gjë."
+              },
+              "more-of": {
+                "label": "„Kam filluar të ngas biçikletë“",
+                "text": "Kjo bëhet një fakt i ri, dhe disa gjëra për të kërkuar."
+              },
+              "moved": {
+                "label": "„U transferova në Lisbonë“",
+                "text": "Vendi i vjetër hiqet dhe shtohet ai i ri, zakonisht si një propozim që e konfirmon një herë."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Asgjë nuk ndodh derisa të prekësh",
+            "body": "Kur Mera vendos që diçka duhet të ndryshojë, e përgatit ndryshimin si një kartelë dhe ndalon. Pra çfarë ndodh nëse shkruan „po, bëje“ në vend që të prekësh kartelën?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Ai e aplikon ndryshimin",
+                "feedback": "Jo. Pajtimi i shkruar nuk është pëlqim këtu. Pëlqimi është prekja."
+              },
+              "waits-for-your-tap": {
+                "label": "Asgjë. Kartela ende është aty dhe pret",
+                "feedback": "Saktë. Kartela zakonisht ofron një zgjedhje të fushëveprimit që vetëm ti mund ta bësh, prandaj pret prekjen tënde."
+              }
+            },
+            "ask": "Pse Mera nuk e aplikoi ndryshimin që pranova?"
+          },
+          "written-down": {
+            "headline": "Çdo ndryshim shkruhet",
+            "body": "Ndryshimet e aplikuara regjistrohen me gjendjen para, gjendjen pas dhe burimin e ndryshimit: bisedë, reagim, sugjerim ose ti. Asgjë që Mera i bën profilit tënd nuk është e padukshme."
+          },
+          "take-it-back": {
+            "headline": "Dhe shumica e tyre mund të kthehen mbrapsht",
+            "body": "Për të parë regjistrin, hap Cilësimet, pastaj Protokollin Mera, pastaj Regjistrin e ndryshimeve të personës.",
+            "beforeAfter": {
+              "before": "Një ndryshim peshe, një temë e shtuar, një filtër që hoqe: këto kanë një Kthe mbrapsht që i vendos gjërat saktësisht si ishin.",
+              "after": "Disa nuk mund të zhbëhen dhe e thonë këtë: fshirja e një fakti gjatë pastrimit, ose heqja e një vendi, hedh poshtë atë që do të duhej për ta rikthyer. Ato qëndrojnë në regjistër pa një Kthe mbrapsht pranë."
+            },
+            "ask": "Si e zhbëj diçka që Mera ndryshoi në profilin tim?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Ekrani i Protokollit Mera",
+        "subtitle": "Disa çelës, dhe çfarë bën vërtet secili.",
+        "slides": {
+          "one-screen": {
+            "headline": "Ku janë çelësat",
+            "body": "Disa prekje nga kudo në aplikacion.",
+            "steps": {
+              "0": "Skeda Ti, pastaj Cilësimet.",
+              "1": "Protokolli Mera."
+            },
+            "ask": "Ku është ekrani i Protokollit Mera?"
+          },
+          "processing-mode": {
+            "headline": "Mënyra e përpunimit",
+            "body": "Aty ku ndodh mendimi. Prek të dyja.",
+            "reveal": {
+              "cloud": {
+                "label": "Cloud (parazgjedhja)",
+                "text": "Të dhënat e tua enkriptohen në këtë telefon, hapen vetëm brenda një enklave të mbyllur, dhe enkriptohen përsëri në rrugën e kthimit. E shpejtë, dhe funksionon në çdo telefon. Aplikacioni nuk e verifikon enklavën me prodhuesin e çipit përpara çdo kërkese, gjë që FAQ-ja jonë e thotë hapur. Ti mund ta kontrollosh vetë këtë në Cilësimet, te Protokolli Mera."
+              },
+              "on-device": {
+                "label": "Në pajisje",
+                "text": "AI-ja punon këtu në vend që në cloud. Frazat e temave të tua dalin përsëri për të marrë lajme dhe ruhen pa emër të lidhur. Së pari shkarkon një model, kërkon një telefon mjaft të ri, dhe është dukshëm më i ngadaltë."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Zhurma e injektuar, ende në ndërtim",
+            "body": "Dërgimi i temave të shpikura së bashku me ato reale do ta bënte më të vështirë leximin e frazave që vijnë nga telefoni yt si portret i një personi. Kjo është pjesa e Protokollit Mera që ende po e ndërtojmë: nuk është gati, pra nuk ka cilësim për të dhe asgjë nuk mbush atë që dërgon telefoni yt sot. Preferojmë t’ua themi këtë sesa t’ju lëmë të supozoni një mbrojtje që nuk e keni."
+          },
+          "web-search": {
+            "headline": "Kërkimi në internet në bisedë",
+            "body": "Aktiv si parazgjedhje. Kur është i ndezur, Mera mund të kërkojë diçka gjatë bisedës. Çfarë del nga telefoni yt kur e bën këtë?",
+            "choose": {
+              "whole-question": {
+                "label": "Mesazhi yt i plotë",
+                "feedback": "Jo. Dhe kur çelësi është i fikur, mjeti i kërkimit as nuk i ofrohet modelit, kështu që nuk kushton asgjë."
+              },
+              "search-words-only": {
+                "label": "Vetëm fjalët e kërkimit",
+                "feedback": "Saktë. Fjalët që vendosi të kërkojë, dhe asgjë tjetër."
+              }
+            },
+            "ask": "Çfarë del nga telefoni im kur kërkimi në internet në bisedë është i ndezur?"
+          },
+          "the-change-log": {
+            "headline": "Regjistri i ndryshimeve gjendet edhe këtu",
+            "body": "Regjistri i ndryshimeve të personës, në të njëjtin ekran. Çdo ndryshim i profilit tënd në rend, më i riu i pari, me një Kthe mbrapsht te ato që mund të zhbëhen. Nëse feed-i yt ka shkuar diku çuditërisht, këtu zbulon se kur ndodhi.",
+            "ask": "Si shoh çfarë ka ndryshuar profilin tim?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Fillo një nga menyja ••• e një artikulli, ose kërko nga Mera të kontrollojë një pretendim. Kjo zgjat pak, dhe një pikë te Biblioteka të tregon kur ka përfunduar.",
+            "headline": "Verifikimet e fakteve zgjasin pak"
+          },
+          "history": {
+            "body": "Historiku liston publikimet që hape në faqen e tyre, dhe sa shpesh kthehesh tek ato. Ai mbetet në këtë telefon.",
+            "headline": "Ku lexon"
+          },
+          "saved": {
+            "body": "Prek shënuesin te çdo artikull për ta mbajtur. Artikujt e ruajtur mbeten në këtë telefon derisa t’i heqësh.",
+            "headline": "Të ruajturat qëndrojnë këtu"
+          },
+          "stats": {
+            "body": "Statistikat numërojnë vetëm atë që Mera e mban tashmë në këtë telefon. Asgjë nuk gjurmohet për t’i krijuar ato.",
+            "headline": "Ditët e tua të fundit 30"
+          }
+        },
+        "subtitle": "Çfarë ruan, kontrollon dhe hap.",
+        "title": "Biblioteka jote"
+      },
+      "welcome": {
+        "title": "Mirë se erdhe në Mera",
+        "subtitle": "Çfarë është ky aplikacion, në një minutë.",
+        "slides": {
+          "what": {
+            "headline": "Një aplikacion lajmesh që fillon me ty",
+            "body": "Shumica e aplikacioneve të lajmeve fillojnë me lajmet dhe shpresojnë që diçka prej tyre të përshtatet. Mera fillon me ty, pastaj kërkon historitë që prekin jetën tënde."
+          },
+          "not-a-timeline": {
+            "headline": "Jo një kronologji",
+            "body": "Asgjë këtu nuk renditet sipas asaj që është e popullarizuar apo sipas asaj që erdhi e fundit. Hamendëso se çfarë vendos renditjen.",
+            "choose": {
+              "popular": {
+                "label": "Atë që lexon shumica",
+                "feedback": "Jo këtu. Popullariteti është lajm i dikujt tjetër."
+              },
+              "yours": {
+                "label": "Sa prek jetën tënde",
+                "feedback": "Ja ku është. Çdo gjë tjetër është vetëm për barazim."
+              },
+              "newest": {
+                "label": "Atë që erdhi e fundit",
+                "feedback": "Afër. Lajmet e reja zbresin afër kreut, por të qenit i ri nuk është ajo që e fiton kreun."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Tre hapa, dhe kjo është e gjithë aplikacioni",
+            "body": "Është me të vërtetë kaq e shkurtër.",
+            "steps": {
+              "0": "Thua disa gjëra të vërteta për jetën tënde.",
+              "1": "Mera i kthen ato në gjëra për të kërkuar.",
+              "2": "Lexon lajmet e ditës dhe mban ato që të prekin."
+            }
+          },
+          "matching": {
+            "headline": "Jeta jote, jo klikimet e tua",
+            "body": "Një infermiere në një qytet të vogël dhe një infermiere në një kryeqytet marrin lajme të ndryshme këtu. Jo sepse njëra prek më shumë, por sepse gjëra të ndryshme i arrijnë vërtet."
+          },
+          "stays-here": {
+            "headline": "Qëndron në këtë telefon",
+            "body": "Prek secilin për të parë çfarë do të thotë.",
+            "reveal": {
+              "about-you": {
+                "label": "Çfarë di për ty",
+                "text": "Faktet e tua, historitë që ndjek dhe ato që ke lexuar shkruhen në këtë telefon dhe qëndrojnë aty. Serverët e Mera nuk mbajnë asnjë kopje të tyre."
+              },
+              "what-leaves": {
+                "label": "Çfarë del vërtet",
+                "text": "Fraza të shkurtra temash, si „mungesa e stafit në spital“. Serverët e Mera i ruajnë pa emër ose llogari, kështu që asgjë nuk regjistron se fraza erdhi nga ti."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Gati kur të jesh ti",
+            "body": "Mera do të të pyesë disa gjëra. Nuk ka përgjigje të gabuara, dhe çdo gjë mund ta ndryshosh më vonë."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Po hapet mbështetja",
+    "supportId": "ID e mbështetjes: {{id}}",
+    "copySupportId": "Kopjo ID-në e mbështetjes",
+    "copied": "U kopjua",
+    "saveHint": "Ruaje këtë ID. Mbështetja mund ta gjejë llogarinë tënde me të.",
+    "mailFailedTitle": "Nuk u hap aplikacioni yt i postës",
+    "mailFailedBody": "Kopjo adresën tonë të mbështetjes dhe na dërgo një email nga çdo aplikacion postë.",
+    "copyAddress": "Kopjo adresën"
+  },
+  "videoPlayer": {
+    "closeA11y": "Mbyll videon",
+    "openInBrowser": "Hap në shfletues",
+    "playbackError": "Videoja nuk mund të luhej."
+  },
+  "subscriptions": {
+    "searchTooShort": "Shkruaj të paktën 2 karaktere",
+    "searchInFlight": "Duke kërkuar",
+    "searchNoResults": "Ende nuk e kemi këtë botues",
+    "searchError": "Kërkimi nuk është i disponueshëm tani",
+    "confirmTitle": "A u abonove te {{publisher}}?",
+    "confirmBody": "Do t'i japim {{publisher}} më shumë peshë në feed-in tënd dhe do t'i shfaqim mbulimet e tyre për lajmet që raportojnë ata.",
+    "confirmYes": "Po, u abonova",
+    "confirmNo": "Jo ende",
+    "added": "U shtua {{publisher}} te abonimet e tua",
+    "removed": "U hoq {{publisher}} nga abonimet e tua",
+    "coversThisStory": "Abonimi yt mbulon këtë lajm.",
+    "subscribeAt": "Abonohu te {{publisher}}",
+    "opensPublisherSite": "Hapet faqja e vetë {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Statistikat e mia të leximit në Mera",
+    "sharingUnavailable": "Ndarja nuk është e disponueshme në këtë pajisje.",
+    "shareFailed": "Nuk funksionoi. Provo përsëri.",
+    "card": {
+      "countriesRest": "të tjerët",
+      "flagsMore": "+{{n}} të tjera",
+      "hoursShort": "{{n}}h",
+      "heatLegendLess": "më pak",
+      "heatLegendMore": "më shumë",
+      "rhythmWeekdays": "H,M,M,E,P,S,D",
+      "privacyMine": "Numëruar në telefonin tim. Asgjë nuk doli prej tij.",
+      "windowLine": "{{label}} · 30 ditët e fundit",
+      "daysCount_one": "{{count}} ditë",
+      "daysCount_other": "{{count}} ditë"
+    },
+    "preview": {
+      "position": "{{index}} nga {{total}}",
+      "title": "Pamja paraprake"
+    }
+  },
+  "chatTopics": {
+    "none": "U ruajt. Nuk ka tema për të shtuar tani.",
+    "removed": "U hoq",
+    "accordionTitle": "Tema për:",
+    "finding": "Duke gjetur tema",
+    "findMore": "Gjej më shumë tema",
+    "findingMore": "Duke gjetur më shumë",
+    "goneTombstone": "Ky fakt u hoq, kështu që temat e tij gjithashtu u hoqën.",
+    "expandA11y": "Shfaq temat",
+    "collapseA11y": "Fshih temat",
+    "accordionTitlePending": "Duke gjetur tema për:",
+    "pendingA11y": "Temat po gjenden",
+    "readyA11y": "Temat janë gati",
+    "failedA11y": "Temat nuk mund të gjenden",
+    "emptyDeletable": "Ende pa tema. Mera do të vazhdojë të provojë sot dhe do ta heqë këtë fakt nëse nuk gjen asnjë.",
+    "failed": "Nuk mund të gjeta tema.",
+    "added_one": "U shtua 1 temë",
+    "added_other": "U shtuan {{count}} tema",
+    "nothingNew": "Asgjë e re për të shtuar tani",
+    "moreFailed": "Nuk mund të gjeta tema. Provo përsëri.",
+    "findTopics": "Gjej tema",
+    "seeWhatToSave": "Shiko çfarë të ruash në vend të kësaj",
+    "seeWhatToSaveA11y": "Shiko çfarë të ruash në vend të \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Duke menduar për atë që the",
+    "loadSkill": "Duke kontrolluar si të trajtohet {{topic}}",
+    "loadSkillGeneric": "Duke kontrolluar si të trajtohet kjo",
+    "findSimilarFacts": "Duke kërkuar gjëra që më ke thënë tashmë",
+    "lookupPlace": "Duke kontrolluar zonën: {{query}}",
+    "writeUp": "Duke e përgatitur për ta kontrolluar",
+    "removing": "Duke hequr atë që më kërkove të heq",
+    "asking": "Po të bëj një pyetje",
+    "working": "Po punoj në këtë",
+    "legCapSentence": "Kjo kërkoi më shumë hapa se sa mund të bëjë Mera njëherësh. Pyet përsëri për të vazhduar.",
+    "interrupted": "Kjo u ndërpre. Pyet përsëri për të vazhduar.",
+    "summaryFailed": "Diçka nuk funksionoi",
+    "statePending": "në progres",
+    "stateDone": "e kryer",
+    "stateError": "dështoi",
+    "consequence": {
+      "generic": "Ky hap nuk u përfundua",
+      "interrupted": "Kjo nuk u përfundua",
+      "lookupPlace": "Nuk u kontrollua zona, ndaj Mera përdori atë që dinte tashmë",
+      "findSimilarFacts": "Nuk u kontrollua çfarë më ke thënë tashmë, ndaj mund të ketë përsëritje",
+      "loadSkill": "Nuk u ngarkua udhëzimi i saj, ndaj Mera përdori qasjen e saj të përgjithshme",
+      "writeUp": "Nuk u përgatit, ndaj asgjë nuk u shtua",
+      "removing": "Nuk u hoq, ndaj është ende aty"
+    },
+    "noRouteSentence": "Mera nuk arriti të kuptojë për çfarë ishte ajo. Provo ta thuash ndryshe.",
+    "noProposalSentence": "Mera nuk gjeti asgjë për të shtuar nga kjo.",
+    "unknownToolSentence": "Diçka shkoi keq nga ana e Mera. Pyet përsëri për të vazhduar.",
+    "malformedChoiceSentence": "Mera nuk mundi t'i shfaqë opsionet. Pyet përsëri për të vazhduar.",
+    "doneInSteps_one": "U krye në {{count}} hap",
+    "doneInSteps_other": "U krye në {{count}} hapa",
+    "doneInStepsShow_one": "U krye në {{count}} hap, shfaq hapat",
+    "doneInStepsShow_other": "U krye në {{count}} hapa, shfaq hapat",
+    "proposeChanges": "Duke përgatitur ndryshimin",
+    "applyProposal": "Duke bërë ndryshimin që pranove",
+    "cancelProposal": "Po e lë ashtu si ishte",
+    "proposeTrack": "Duke përgatitur lajmin për ta ndjekur",
+    "proposeFactCheck": "Duke përgatitur verifikimin e faktit",
+    "searchNews": "Duke kërkuar në lajme",
+    "cardRefused": "Nuk u gjet, ndaj asgjë nuk ndryshoi"
+  },
+  "skillPhrase": {
+    "residence": "vendin ku jeton",
+    "work": "punën tënde",
+    "interests": "atë që të pëlqen",
+    "origin": "vendin nga vjen",
+    "family": "familjen tënde",
+    "feedTuning": "feed-in tënd",
+    "followStory": "lajmin për ta ndjekur"
+  },
+  "askChoice": {
+    "answeredA11y": "u përgjigj tashmë",
+    "saveAll": "Ruaji të gjitha",
+    "somethingElse": "Diçka tjetër"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Po mbledh atë që Mera di tashmë për ty.",
+      "Po e përpiloj pyetjen tënde."
+    ],
+    "queued": [
+      "Kërkesa jote është e radhës në telefonin tënd."
+    ],
+    "securing": [
+      "Po e enkriptoj mesazhin tënd, që vetëm modeli në mjedisin e tij të besuar ta lexojë.",
+      "Fjalët e tua enkriptohen në telefonin tënd para se të largohen."
+    ],
+    "attesting": [
+      "Po krijoj një lidhje të sigurt midis teje dhe modelit në një mjedis të besuar.",
+      "Po e marr çelësin nga mjedisi i besuar i modelit, që vetëm modeli ta lexojë këtë."
+    ],
+    "thinking": [
+      "Modeli po e lexon mesazhin tënd.",
+      "Po punon për përgjigjen më të mirë."
+    ],
+    "retrying": [
+      "Po zgjat më shumë se zakonisht. Po provoj një rrugë tjetër të sigurt.",
+      "Po punoj akoma. Faleminderit që pret."
+    ],
+    "deviceLoading": [
+      "Po e ngarkoj modelin në telefonin tënd.",
+      "Përgjigja e parë zgjat pak më shumë ndërsa ngarkohet."
+    ],
+    "devicePreparing": [
+      "Po e përgatis telefonin tënd për t'iu përgjigjur."
+    ],
+    "deviceThinking": [
+      "Po e mendon në telefonin tënd."
+    ],
+    "webSearch": [
+      "Po kërkoj në web përmes serverit të Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Eksporto artikujt e ruajtur",
+    "title": "Eksporto të ruajturat",
+    "step1Heading": "Zgjidh artikujt",
+    "step2Heading": "Çfarë të përfshihet",
+    "step3Heading": "Zgjidh formatin",
+    "selectAll": "Zgjidh të gjitha",
+    "selectedCount": "{{count}} të zgjedhura",
+    "includeReason": "Përfshi arsyen e Mera",
+    "includeReasonHint": "Arsyeja në një rresht që shpjegon pse çdo artikull arriti në feed-in tënd. Ruajtjet e veçanta nuk e kanë një të tillë.",
+    "formatMarkdown": "Listë Markdown",
+    "formatMarkdownHint": "Një listë e lexueshme, e mirë për shënime dhe dokumente.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Të dhëna të strukturuara, të mira për skripta dhe fletëllogaritëse.",
+    "shareDialogTitle": "Eksporto artikujt e ruajtur",
+    "failedTitle": "Eksportimi dështoi",
+    "failedMessage": "Asgjë nuk u eksportua. Provo përsëri.",
+    "docTitle": "Artikujt e ruajtur",
+    "docExported": "Eksportuar {{date}}",
+    "docReasonLabel": "Pse Mera e zgjodhi",
+    "includeImage": "Përfshi lidhjen e imazhit",
+    "includeImageHint": "Një lidhje me imazhin e secilit artikull, aty ku ka."
+  },
+  "tabExplainer": {
+    "close": "E kuptova",
+    "feed": {
+      "privacy": "Rendi llogaritet në këtë telefon. Regjistri i historive që hap qëndron në këtë telefon."
+    },
+    "stories": {
+      "privacy": "Historitë që ndjek ruhen në këtë telefon."
+    },
+    "sourcesLink": "Shiko çdo burim që lexon Mera"
+  },
+  "articleMenu": {
+    "openA11y": "Më shumë veprime",
+    "following": "Po ndjek këtë histori",
+    "checkFacts": "Kontroll faktesh",
+    "fewerFrom": "Më pak nga {{source}}",
+    "undo": "Anulo",
+    "reportBug": "Raporto një gabim",
+    "actionFailed": "Nuk funksionoi. Provo përsëri.",
+    "aboutSource": "Rreth këtij burimi",
+    "liveChat": "Bisedë live",
+    "liveChatSub": "Një person nga ekipi i Mera",
+    "sourceSub": "Rreth {{source}}, ose fshihe nga feed-i yt",
+    "support": "Mbështetje",
+    "supportSub": "Raporto një gabim, bisedë live, PSH, udhëzues",
+    "tutorial": "Udhëzues",
+    "notPreferred": "Jo i preferuar",
+    "notPreferredDone": "{{publisher}} është fshehur nga feed-i yt"
+  },
+  "storyExport": {
+    "shareA11y": "Eksporto këtë histori",
+    "shareDialogTitle": "Eksporto historinë",
+    "includeReasonHint": "Arsyeja në një rresht që shpjegon pse çdo artikull arriti në feed-in tënd. Disa artikuj mund të mos e kenë një të tillë."
+  },
+  "systemCheck": {
+    "title": "Po kontrollojmë telefonin tënd",
+    "subtitle": "Disa sekonda, që Mera të punojë mirë këtu.",
+    "aiTitle": "AI në pajisje",
+    "settingsTitle": "Kontroll i sistemit",
+    "settingsDescription": "Shiko si punon Mera në këtë telefon dhe kontrollo paketën e gjuhës.",
+    "aiCloud": "Jo ende në këtë telefon. Mera përdor cloud privat.",
+    "liteOff": "Modaliteti Lite i fikur",
+    "liteOn": "Modaliteti Lite i ndezur",
+    "phoneSupportedLine": "Ky telefon mbështetet",
+    "translationFor": "Përkthimi i disponueshëm për {{language}}",
+    "aiSupported": "Mbështetet në këtë telefon"
+  },
+  "feedbackRequest": {
+    "title": "Një pyetje nga Mera",
+    "placeholder": "Shkruaj përgjigjen tënde",
+    "answerLabel": "Përgjigja jote",
+    "submit": "Pranoj dhe dërgo",
+    "disclaimer": "Përgjigja jote dërgohet te Mera me ID-në e përdoruesit dhe detajet e abonimit.",
+    "counter": "{{current}} nga {{max}} karaktere",
+    "thanks": "Faleminderit për përgjigjen",
+    "alreadyAnswered": "E ke përgjigjur tashmë këtë",
+    "closed": "Kjo pyetje është mbyllur",
+    "error": "Përgjigja nuk u dërgua. Provo përsëri.",
+    "offline": "Je offline. Lidhu me internetin dhe provo përsëri.",
+    "loadError": "Kjo pyetje nuk u ngarkua. Provo përsëri.",
+    "retry": "Provo përsëri",
+    "close": "Mbyll",
+    "drawerAnswered": "U përgjigj",
+    "drawerClosed": "Mbyllur"
+  },
+  "publicationPage": {
+    "latest": "Më të fundit",
+    "noLatest": "Asnjë artikull i fundit nga ky burim.",
+    "noTopHeadlines": "Asnjë titull kryesor nga ky burim tani. Provo Më të fundit.",
+    "notFound": "Nuk kemi ende më shumë detaje për këtë burim.",
+    "offlineHint": "Lidhu për të parë detajet e plota",
+    "loadError": "Detajet nuk u ngarkuan",
+    "newsLoadError": "Artikujt nuk u ngarkuan",
+    "websiteA11y": "Hap {{host}}",
+    "aboutSourceA11y": "Rreth {{source}}",
+    "history": "Historia",
+    "historyEmpty": "Asnjë vizitë këtu në 30 ditët e fundit.",
+    "openedCount_one": "E hapët {{publisher}} një herë në 30 ditët e fundit.",
+    "openedCount_other": "E hapët {{publisher}} {{count}} herë në 30 ditët e fundit.",
+    "openedOn": "Hapur më {{date}}",
+    "openedToday": "Hapur sot",
+    "openedYesterday": "Hapur dje",
+    "supportLine": "Raportimi i mirë zgjat kur lexuesit e mbështesin.",
+    "visitsLabel": "Vizitat e tua në 30 ditët e fundit",
+    "subscribed": "Me abonim",
+    "preferred": "E preferuar",
+    "notPreferred": "Jo e preferuar",
+    "preferA11y": "Prefero {{publisher}}",
+    "notPreferA11y": "Shëno {{publisher}} si jo të preferuar",
+    "notPreferHint": "Fsheh artikujt e tij nga feed-i yt",
+    "includedWith": "Përfshirë me {{country}}",
+    "includedWithA11y": "I preferuar, përfshirë me {{country}}",
+    "includedWithHelp": "Përfshirë me {{country}}. Për ta ndryshuar, hiq {{country}} te Burimet.",
+    "readingScore": "Pikët e leximit në telefon {{score}}/100",
+    "readingScoreA11y": "Pikët e leximit në telefon {{score}} nga 100",
+    "readingScoreHint": "Hap raportin në mera.news, në anglisht."
+  },
+  "nav": {
+    "page": {
+      "stories": "Histori",
+      "saved": "Të ruajtura",
+      "stats": "Aktiviteti"
+    },
+    "rearrangeA11y": "Rirendit faqet e {{tab}}",
+    "pillA11y": "{{label}}, {{index}} nga {{count}}",
+    "pillNewA11y": "{{label}}, përditësime të reja, {{index}} nga {{count}}",
+    "arrange": {
+      "hint": "Tërhiq për ta rirenditur. Faqja e parë është ku hapet {{tab}}.",
+      "moveEarlier": "Zhvendose më herët",
+      "moveLater": "Zhvendose më vonë",
+      "saved": "Renditja u ruajt",
+      "removeA11y": "Hiq {{name}}",
+      "addPlaceholder": "Shto një vend",
+      "add": "Shto",
+      "addA11y": "Shto {{name}}",
+      "noMatch": "Nuk u gjet asnjë vend për {{query}}"
+    },
+    "explainerA11y": "Rreth {{page}}",
+    "learnMore": "Mëso më shumë",
+    "tabNewA11y": "{{label}}, përditësime të reja"
+  },
+  "feedShortcuts": {
+    "header": "Ndërsa Mera lexon",
+    "world1": "Shiko çfarë po ndodh tani në botë",
+    "world2": "Historitë më të mëdha tani, të njëjta për të gjithë",
+    "country1": "Titujt kryesorë në {{country}} sot",
+    "country2": "Historitë më të mëdha në {{country}} tani",
+    "saved1": "Merr një artikull që ke ruajtur për më vonë",
+    "saved2": "Lexo atë që ke lënë për më vonë",
+    "stories1": "Shiko çfarë ka të re në historitë që ndjek",
+    "stories2": "Kapu me historitë që ndjek",
+    "storiesInvite": "Ndiq një histori për t'u përditësuar",
+    "tutorials": "Udhëzues",
+    "tutorials1": "Shiko si funksionon Mera në disa faqe të shkurtra"
+  },
+  "interests": {
+    "emptyTitle": "Mera ende nuk di asgjë për ty",
+    "learnAbout": "Mëso çfarë përfshihet në profilin tënd",
+    "backToInterests": "Kthehu te feed-i yt",
+    "findingStories": "Mera po kërkon histori për këtë fakt. Të parat shfaqen këtu brenda pak sekondash."
+  },
+  "world": {
+    "gathering": "Po mblidhen lajmet e sotme nga {{country}}. Historitë e para shfaqen brenda pak sekondash.",
+    "emptyWindow": "Nuk ka histori kryesore nga {{country}} në {{hours}} orët e fundit.",
+    "emptyWindowWorld": "Nuk ka histori kryesore në {{hours}} orët e fundit.",
+    "showWider": "Shfaq 48 orët",
+    "offline": "Je offline. Faqet e botës dhe kërkimi kanë nevojë për lidhje.",
+    "arrange": {
+      "placesNote": "{{country}} vjen nga vendet e tua. Heqja e saj fsheh faqen e saj. Vendet e tua mbeten. Kërko për të këtu për ta kthyer."
+    },
+    "search": {
+      "placeholder": "Kërko në të gjitha lajmet",
+      "empty": "Kërko lajme që Mera gjeti në 48 orët e fundit.",
+      "count_one": "{{count}} histori",
+      "count_other": "{{count}} histori",
+      "errorRetry": "Nuk mund të kërkojmë tani.",
+      "noMatch": "Nuk ka lajme që përputhen me këtë në 48 orët e fundit.",
+      "noMatchTry": "Kontrollo drejtshkrimin, ose provo më pak fjalë.",
+      "privacy": "Mera nuk i lidh kërkimet e tua me llogarinë tënde."
+    },
+    "explainer": {
+      "window": "Ndërrimi i kohës përcakton sa prapa shikon faqja: 6, 12, 24 ose 48 orë. Çdo listë numëron vetëm artikujt e publikuar brenda kësaj periudhe.",
+      "justMath": "Thjesht matematikë. Asnjë AI nuk e rendit këtë faqe. Të gjithë shohin të njëjtat histori. Publikimi i shfaqur për secilën dhe radha varen nga gjuha jote dhe pikët e leximit. Çdo raportim tjetër është te Mbulimi i lidhur."
+    },
+    "homeRow": "Do lajme nga vendi ku jeton?"
+  },
+  "library": {
+    "saved": {
+      "export": "Eksporto",
+      "emptyBody": "Prek shenjën e faqeruajtjes në çdo artikull për ta mbajtur këtu. Artikujt e ruajtur qëndrojnë në këtë telefon deri sa t'i heqësh.",
+      "learn": "Mëso për të ruajturat",
+      "readLater": "Lexo më vonë",
+      "archive": "Arkivo",
+      "groupTitle": "Grupo sipas",
+      "groupA11y": "Grupo sipas {{group}}",
+      "groupNewest": "Data e ruajtjes",
+      "groupPriority": "Prioriteti",
+      "groupNoPriority": "Pa prioritet",
+      "groupOther": "Tjetër",
+      "emptyArchiveTitle": "Asgjë e arkivuar ende",
+      "emptyArchiveBody": "Prek shenjën e faqeruajtjes te një artikull i ruajtur dhe zgjidh Arkivo, ose përdor menynë •••. Artikujt e arkivuar qëndrojnë në këtë telefon deri sa t'i heqësh.",
+      "openArchive": "Hap Arkivin"
+    },
+    "checks": {
+      "emptyTitle": "Ende pa verifikime faktesh",
+      "checking": "Po e verifikojmë këtë me verifikuesit e fakteve",
+      "count_one": "{{count}} verifikim fakti",
+      "count_other": "{{count}} verifikime faktesh",
+      "emptyBodyMenu": "Në çdo artikull, hap menynë ••• dhe prek Verifiko faktin. Ose kërko nga Mera të verifikojë një pretendim. Rezultatet vijnë këtu.",
+      "learn": "Mëso për verifikimet e fakteve",
+      "new": "E re",
+      "checkedAge": "Verifikuar {{age}}",
+      "askedAge": "Pyetur {{age}}",
+      "moreOrganisations": "+{{count}} të tjera"
+    },
+    "visited": {
+      "emptyTitle": "Ende pa publikime"
+    },
+    "stats": {
+      "share": "Ndaj",
+      "counted": "Numëruar në këtë telefon. Asgjë nuk doli prej tij.",
+      "days": "Ditët që lexove",
+      "daysLine": "nga {{days}} ditët e fundit",
+      "followedLine_one": "histori e ndjekur",
+      "followedLine_other": "histori të ndjekura",
+      "fresh": "Sa të freskëta",
+      "freshLine_one": "gjysma e asaj që hape ishte nën 1 orë e vjetër",
+      "freshLine_other": "gjysma e asaj që hape ishte nën {{count}} orë e vjetër",
+      "languages": "Gjuhët",
+      "now": "Tani",
+      "opened": "Hapur te burimi",
+      "publications": "Publikimet",
+      "pubsInCountries_one": "publikim në {{count}} vend",
+      "pubsInCountries_other": "publikime në {{count}} vende",
+      "savedLine_one": "artikull i ruajtur",
+      "savedLine_other": "artikuj të ruajtur",
+      "title": "30 ditët e fundit",
+      "top": "Më të hapurit",
+      "topLine": "pastaj {{second}} dhe {{third}}",
+      "topLineOne": "pastaj {{second}}",
+      "emptyTitle": "Ende asgjë për të numëruar",
+      "emptyBody": "Hap artikujt te burimi i tyre, ruaji ata ose ndiq historitë, dhe 30 ditët e fundit do të shfaqen këtu.",
+      "learn": "Mëso rreth Statistikave",
+      "freshLineDays_one": "gjysma e asaj që hape ishte nën {{count}} ditë e vjetër",
+      "freshLineDays_other": "gjysma e asaj që hape ishte nën {{count}} ditë të vjetra",
+      "languagesLine_one": "gjuhë që lexove",
+      "languagesLine_other": "gjuhë që lexove",
+      "openedLine_one": "artikull i hapur në faqen e vet",
+      "openedLine_other": "artikuj të hapur në faqen e tyre",
+      "pubInCountries_one": "botues në {{count}} vend",
+      "pubInCountries_other": "botues në {{count}} vende"
+    },
+    "history": {
+      "colLastRead": "Lexuar për herë të fundit",
+      "colPublication": "Botuesi",
+      "colVisits": "Vizita",
+      "emptyBody": "Kur hap një artikull në faqen e tij, botuesi shfaqet këtu, me sa shpesh kthehesh tek ai.",
+      "footnote": "Prek një për të parë çfarë lexove atje, dhe për t'u abonuar ose për ta mbështetur.",
+      "intro": "Te burimi, në 30 ditët e fundit, më të vizituarit parë. Ruhet në këtë telefon.",
+      "learn": "Mëso rreth Historikut",
+      "title": "Botuesit që hape"
+    },
+    "activity": {
+      "supportTitle": "Gazetaria që ka rëndësi për ty",
+      "supportBody": "Këta janë botuesit mbi të cilët mbështetesh më shumë. Lajmet mund të lexohen falas, por gazetaria nuk është kurrë falas. Nëse dëshiron që ata të vazhdojnë të raportojnë për ty, mendo të abonohesh tek ata që e ofrojnë këtë. Faleminderit.",
+      "countriesTitle": "Ku lexon",
+      "countriesHint": "Prek një vend për të parë botuesit e tij.",
+      "colCountry": "Vendi",
+      "colArticles": "Artikujt",
+      "logTitle": "Çfarë hape",
+      "showAllDays": "Shfaq të gjitha ditët",
+      "freshIntro": "Sa e vjetër ishte secili artikull kur e hape.",
+      "freshNoteAll": "Kjo tregon sa e re ishte një histori, jo sa kohë e lexove.",
+      "band": {
+        "hour": "Më pak se një orë e vjetër",
+        "sixHours": "1 deri në 6 orë",
+        "day": "6 deri në 24 orë",
+        "threeDays": "1 deri në 3 ditë",
+        "older": "Më të vjetra"
+      },
+      "allPublications_one": "Botuesi {{count}} që hape",
+      "allPublications_other": "Të gjithë {{count}} botuesit që hape",
+      "visits_one": "{{count}} vizitë",
+      "visits_other": "{{count}} vizita",
+      "articles_one": "{{count}} artikull",
+      "articles_other": "{{count}} artikuj",
+      "languagesIntro_one": "Gjuha {{count}} e asaj që hape në 30 ditët e fundit. Prek atë për të parë ato artikuj.",
+      "languagesIntro_other": "Gjuhët {{count}} të asaj që hape në 30 ditët e fundit. Prek një për të parë ato artikuj.",
+      "logIntro_one": "{{count}} artikull te burimi në 30 ditët e fundit. Prek një ditë për të parë vetëm atë ditë.",
+      "logIntro_other": "{{count}} artikuj te burimi në 30 ditët e fundit. Prek një ditë për të parë vetëm atë ditë.",
+      "freshNote_one": "Numëron {{sampled}} nga {{count}} artikull: {{missing}} tjetër nuk kishte kohë publikimi. Kjo tregon sa e re ishte një histori, jo sa kohë e lexove.",
+      "freshNote_other": "Numëron {{sampled}} nga {{count}} artikuj: {{missing}} të tjerë nuk kishin kohë publikimi. Kjo tregon sa e re ishte një histori, jo sa kohë e lexove."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Fakte",
+      "places": "Vende",
+      "sources": "Burime",
+      "viewAll": "Shiko të gjithë {{count}}",
+      "factsEmpty": "Asgjë ende. Tregoji Mera për jetën tënde dhe do të shfaqet këtu.",
+      "placesEmpty": "Asnjë vend ende",
+      "addCity": "Shto një qytet",
+      "sourcesEmpty": "Asnjë nuk është rregulluar. Mera i trajton të gjithë burimet njësoj.",
+      "adjusted_one": "{{count}} i rregulluar",
+      "adjusted_other": "{{count}} të rregulluar",
+      "changes": "Ndryshimet në profilin tënd",
+      "subtitle": "Ç'di Mera për ty. Ruhet në këtë telefon.",
+      "topicCount_one": "{{count}} temë",
+      "topicCount_other": "{{count}} tema"
+    },
+    "sources": {
+      "title": "Burime",
+      "find": "Gjej një botues ose vend",
+      "footnote": "Prek një për ta ndryshuar. \"Nuk preferohet\" në menynë ••• të një artikulli shfaqet edhe këtu.",
+      "empty": "Ende nuk ke zgjedhur asnjë burim. Kërko një botues për ta preferuar ose për ta fshehur nga feed-i yt. \"Nuk preferohet\" në menynë ••• të një artikulli shfaqet edhe këtu.",
+      "countryCleared": "{{country}} nuk preferohet më",
+      "saveError": "Nuk u ruajt. Provo përsëri.",
+      "addedFromLink": "U shtua te burimet e preferuara",
+      "addFromLinkFailed": "Nuk u shtua ky botues. Gjeje në Burime në vend të kësaj."
+    },
+    "settings": {
+      "yourPlan": "Plani yt",
+      "usageOffline": "Përdorimi shfaqet kur je në internet",
+      "appLock": "Kyçja e aplikacionit",
+      "backupOff": "Rezervimi joaktiv",
+      "backupOn": "Rezervimi aktiv",
+      "developer": "Zhvilluesi",
+      "developerHint": "Shfaq Vëzhgueshmërinë dhe ndërtimin në rreshtin e versionit.",
+      "developerMode": "Modaliteti i zhvilluesit",
+      "developerOn": "Modaliteti i zhvilluesit aktiv",
+      "groupGeneral": "Të përgjithshme",
+      "groupPrivacy": "Privatësia dhe siguria",
+      "observabilityHint": "Çfarë mban baza e të dhënave në pajisje, për diagnostikim",
+      "off": "Joaktiv",
+      "on": "Aktiv",
+      "onThisPhone": "Në këtë telefon",
+      "privateCloud": "Cloud privat",
+      "signedInPhone": "Hyrë me këtë telefon",
+      "version": "Versioni {{version}} · Mera Labs B.V.",
+      "yourData": "Të dhënat e tua",
+      "readingToday": "Leximi i Mera sot",
+      "readingUsed": "{{percent}} të përdorura",
+      "readingDone": "Përfunduar për sot",
+      "resetsTodayAt": "Rifillon sot në {{time}}",
+      "resetsTomorrowAt": "Rifillon nesër në {{time}}",
+      "lastUpdated": "Përditësuar për herë të fundit {{time}}",
+      "newPlanApplies": "Plani yt i ri zbatohet tani.",
+      "restorePurchases": "Rikthe blerjet",
+      "processingMode": "Mënyra e përpunimit",
+      "unlimited": "Pa kufi",
+      "onThisPhoneCloudChat": "Në këtë telefon + biseda në cloud"
+    },
+    "notifications": {
+      "push": "Njoftimet push",
+      "when": "Kur mund të të njoftojë Mera",
+      "offLine": "Mera nuk do të të dërgojë asgjë. Ndiz këtë për të zgjedhur kur mund të njoftojë.",
+      "zeroTimes": "Zgjidh një orë, përndryshe Mera nuk do të dërgojë asnjë njoftim."
+    },
+    "fact": {
+      "places": {
+        "about": "Vendet",
+        "notSet": "Nuk është vendosur ende",
+        "addCountry": "Shto një shtet",
+        "anywhere": "Kudo",
+        "remove": "Hiq {{place}}",
+        "search": "Kërko shtetet",
+        "noCountry": "Nuk u gjet asnjë shtet",
+        "blocs": {
+          "EU": "Bashkimi Evropian",
+          "EEA": "Zona Ekonomike Evropiane",
+          "EFTA": "Shoqata Evropiane e Tregtisë së Lirë",
+          "UK": "Mbretëria e Bashkuar",
+          "Europe": "Evropa",
+          "Asia": "Azia",
+          "Africa": "Afrika",
+          "North America": "Amerika e Veriut",
+          "South America": "Amerika e Jugut",
+          "Oceania": "Oqeania",
+          "Antarctica": "Antarktida"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Dua më shumë lajme për",
+      "addHome": "Shto ku banoj"
+    },
+    "askNews": "Kam një pyetje për lajmet",
+    "interest": {
+      "change": "Ndrysho këtë fakt",
+      "remove": "Hiq këtë fakt"
+    },
+    "stories": {
+      "follow": "Ndiq një histori",
+      "name": "Dua të ndjek një histori"
+    },
+    "world": {
+      "family": "Një vend që më intereson është",
+      "behind": "Çfarë qëndron pas një titulli që pashë?"
+    },
+    "checks": {
+      "claim": "Verifiko një pretendim",
+      "quote": "A është real ky citim?"
+    },
+    "library": {
+      "likeToRead": "Më pëlqen të lexoj për"
+    },
+    "facts": {
+      "change": "Ndrysho faktet e mia",
+      "remove": "Hiq një fakt"
+    },
+    "sources": {
+      "whoBehind": "Kush qëndron pas një botimi?",
+      "whatFollow": "Më pëlqen të lexoj për"
+    },
+    "settings": {
+      "whatCanYouDo": "Çfarë mund të bësh?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Zhvendos lart majtas",
+    "moveTopRight": "Zhvendos lart djathtas",
+    "moveBottomLeft": "Zhvendos poshtë majtas",
+    "moveBottomRight": "Zhvendos poshtë djathtas",
+    "answerReady": "Mera, një përgjigje është gati",
+    "tooltipNew": "Trego Mera-s për veten",
+    "working": "Mera po punon te kërkesa jote",
+    "tooltipStories": "Prek për të ndjekur një histori"
+  },
+  "meraIntro": {
+    "feed": "Je te Feed-i yt. Më trego çfarë të prek, emërto diçka për ndjekje, ose më pyet çdo gjë për lajmet.",
+    "interest": "Kjo faqe shfaq një nga faktet e tua. Mund ta ndryshosh ose ta heqësh këtu.",
+    "world": "Pyeme për një titull, ose më trego një shtet nga i cili dëshiron lajme.",
+    "checks": "Më trego një pretendim që ke parë dhe do ta kërkoj në internet.",
+    "checksNoWeb": "Kërkimi në web në bisedë është i fikur, prandaj tani nuk mund të verifikoj pretendime. Mund ta ndezësh te Cilësimet.",
+    "library": "Pyeme çdo gjë për lajmet, ose më trego çfarë do të ndjekësh.",
+    "facts": "Po shikon faktet e tua. Çfarë do të ndryshosh?",
+    "sources": "Pyeme për një botim, ose më trego çfarë do të ndjekësh.",
+    "settings": "Pyeme çfarë mund të bëj, ose si e trajton Mera të dhënat e tua.",
+    "onDevice": {
+      "feed": "Je te Feed-i yt. Më trego çfarë të pëlqen të ndjekësh dhe do ta rregulloj atë që shfaqet këtu.",
+      "library": "Më trego çfarë të pëlqen të lexosh dhe do ta mbaj parasysh për Feed-in tënd.",
+      "world": "Më trego cilat vende të interesojnë dhe do t'i mbaj parasysh për Feed-in tënd.",
+      "sources": "Më trego çfarë ndjek dhe do ta mbaj parasysh për Feed-in tënd."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Ndrysho faktin tim \"{{statement}}\" në ",
+    "removeInterest": "Hiq faktin tim \"{{statement}}\"",
+    "followStory": "Më mbaj të përditësuar për "
+  },
+  "appLock": {
+    "forgot": "E harrove PIN-in? Hyr përsëri dhe vendos një PIN të ri.",
+    "intro": "Kërko një PIN çdo herë që Mera hapet në këtë telefon."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Lajme të zgjedhura për ty nga faktet që Mera di për ty. Çdo kartelë tregon cili fakt e solli dhe pse është këtu.",
+      "p2": "Feed i vazhdueshëm shfaq çdo histori në një listë. Feed me seksione grupon të njëjtat histori sipas faktit. Historitë mban ato që ndjek."
+    },
+    "stories": {
+      "p1": "Histori që zgjodhe të ndjekësh. Çdo histori mbledh artikuj të rinj ndërsa zhvillohet, dhe tregon çfarë është e re që nga hera e fundit që e shikove.",
+      "p2": "Ndiq një histori nga butoni Mera ose nga një artikull. Pushoje së ndjekuri këtu në çdo kohë."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Diçka shkoi keq gjatë hyrjes në këtë telefon. Kontakto mbështetjen, ose rivendos këtë telefon dhe hyr përsëri.",
+    "noEmailTitle": "Ka një problem me llogarinë tënde",
+    "contactSupport": "Kontakto mbështetjen",
+    "resetPhone": "Rivendos këtë telefon dhe hyr përsëri",
+    "resetTitle": "Të rivendosim këtë telefon?",
+    "resetBody": "Kjo të nxjerr nga llogaria dhe pastron të dhënat e Mera-s në këtë telefon, përfshirë atë që i ke thënë Mera-s. Llogaria jote nuk fshihet dhe modelet AI të shkarkuara mbeten. Nëse përdor rezervimin, kodi yt i rimarrjes të kthen të dhënat.",
+    "resetConfirm": "Rivendos",
+    "signIn": "Hyr me këtë telefon",
+    "signInBody": "Diçka shkoi keq gjatë hyrjes në këtë telefon. Të dhënat e tua këtu janë të sigurta. Hyr përsëri, ose kontakto mbështetjen."
+  },
+  "relatedSort": {
+    "relevance": "Përputhja më e mirë",
+    "oldest": "Më të vjetrat fillimisht",
+    "newest": "Më të rejat fillimisht"
+  },
+  "kevChat": {
+    "askIntent": "Çfarë do të dëshironi të bëni?",
+    "askFact": "Cilin fakt keni parasysh?",
+    "askTopic": "Cilën temë keni parasysh?",
+    "persona": {
+      "share": "Shto këtë si fakt të ri",
+      "remove": "Hiq një fakt të ruajtur",
+      "correct": "Përditëso një fakt të ruajtur",
+      "chat": "Thjesht po bisedoj"
+    },
+    "card": {
+      "agree": "Apliko ndryshimin",
+      "decline": "Lëri ashtu siç është"
+    },
+    "article": {
+      "answer": "Përgjigju një pyetjeje",
+      "follow": "Ndiq këtë histori",
+      "less": "Shfaq më pak si kjo",
+      "more": "Shfaq më shumë si kjo",
+      "mute": "Shëno këtë botim si Jo i preferuar"
+    },
+    "follow": {
+      "follow": "Ndiq një histori",
+      "other": "Pyet për diçka tjetër"
+    },
+    "reply": {
+      "pickOnCard": "Prek atë që dëshiron në kartelë.",
+      "saveFailed": "Nuk e kuptova. Mund ta thuash ndryshe?",
+      "alreadyKnown": "E kam tashmë në profilin tënd.",
+      "removeCard": "Prek Hiq për ta konfirmuar, ose Mbaje për ta lënë ashtu.",
+      "notFound": "Nuk e gjeta këtë në profilin tënd.",
+      "applied": "U bë.",
+      "cancelled": "Në rregull, e lë ashtu si është.",
+      "ack": "Kur të duash.",
+      "chat": "Më fal, nuk mund ta përgjigjem këtë në këtë telefon. Provo ta pyesësh ndryshe.",
+      "followFailed": "Cilën lajm dëshiron ta ndjekësh?",
+      "changeCard": "Prek kartelën për ta konfirmuar ndryshimin."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Eksporto verifikimet e fakteve",
+    "step1Heading": "Zgjidh verifikimet e fakteve",
+    "includeIntro": "Çdo eksport përfshin gjithmonë titullin, botuesin, lidhjen e artikullit dhe vlerësimin e çdo verifikuesi të fakteve me lidhjen e tij.",
+    "includeClaimsHint": "Çdo pretendim me vlerësimin e tij.",
+    "includeSummary": "Përmbledhja me AI e Mera",
+    "includeSummaryHint": "Në skedar shënohet si e shkruar nga AI.",
+    "includeSourcesHint": "Çdo lidhje që përdori kërkimi.",
+    "stillChecking": "Ende duke e verifikuar",
+    "shareDialogTitle": "Eksporto verifikimet e fakteve"
+  },
+  "chatSample": {
+    "profileLabel": "Profil shembull",
+    "storiesLabel": "Lajme shembull"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoritmi i feed-it",
+    "intro": "Zgjidh si hyjnë lajmet e reja në Feed-in tënd. Pas një ndryshimi, Feed-i nisët sërish nga fillimi.",
+    "autoTitle": "Shto lajmet e reja sapo arrijnë",
+    "autoHint": "Aktiv: lajmet e reja hyjnë në Feed-in poshtë asaj që po lexon. Joaktiv: presin derisa të prekësh butonin e lajmeve të reja ose të rifreskosh."
+  },
+  "browser": {
+    "close": "Mbyll",
+    "back": "Mbrapa",
+    "more": "Opsione të tjera",
+    "secure": "Lidhje e sigurt",
+    "state": {
+      "translating": "Po përkthehet në {{language}}",
+      "cookiesRejected": "Cookies u refuzuan në këtë faqe",
+      "cookiesAccepted": "Cookies u pranuan në këtë faqe",
+      "packMissing": "Kjo faqe është në {{source}}. Shkarko {{target}} në këtë telefon për ta përkthyer.",
+      "get": "Shkarko",
+      "needsIos18": "Përkthimi i faqeve kërkon iOS 18.",
+      "cannotTranslate": "Kjo faqe nuk mund të përkthehet në këtë telefon.",
+      "popupBlocked": "U bllokua një dritare pop-up",
+      "googleHandoff": "Hyrja me Google hapet në shfletuesin tënd. Mund të duhet të hyrësh përsëri këtu.",
+      "loadError": "Kjo faqe nuk u hap.",
+      "retry": "Provo përsëri"
+    },
+    "resume": {
+      "prompt": "Përfundove abonimin?",
+      "reload": "Rifresko"
+    },
+    "menu": {
+      "reload": "Rifresko",
+      "openInBrowser": "Hap në shfletues",
+      "share": "Ndaj",
+      "cookiesHere": "Banderolat e cookies këtu",
+      "deleteSiteData": "Fshi të dhënat e kësaj faqeje",
+      "siteDataDeleted": "Të dhënat e faqes u fshinë",
+      "keptSubscribed": "U mbajtën sepse je abonuar në {{publication}}",
+      "keptPreferred": "U mbajtën sepse e preferon {{publication}}",
+      "cleared": "Fshihen kur mbyll këtë faqe",
+      "shared": "Ky telefon nuk mund t'i ndajë faqet, ndaj të dhënat e faqes ndahen",
+      "deleteSiteTitle": "Të fshihen të dhënat e kësaj faqeje?",
+      "deleteSiteBody": "Do të dalësh nga llogaria në {{site}}."
+    },
+    "cookies": {
+      "title": "Banderola cookies",
+      "useDefault": "Përdor parazgjedhjen time",
+      "off": "Më lër mua të vendos",
+      "reject": "Refuzo cookies opsionale",
+      "accept": "Prano të gjitha cookies"
+    },
+    "settings": {
+      "title": "Shfletuesi",
+      "rowSubtitle": "Banderola cookies dhe të dhëna faqesh",
+      "keepNote": "Mera News i mban hyrjet vetëm për faqet ku je abonuar ose që i preferon. Të tjerat fshihen kur mbyll faqen.",
+      "deleteAll": "Fshi të gjitha të dhënat e faqeve",
+      "deleteAllConfirm": "Të fshihen të gjitha të dhënat e faqeve? Do të dalësh nga llogaria në çdo faqe.",
+      "deleteAllDone": "Të gjitha të dhënat e faqeve u fshinë",
+      "delete": "Fshi",
+      "cancel": "Anulo",
+      "gpc": "Kërko nga faqet të mos shesin ose ndajnë të dhënat e mia",
+      "protectPermissions": "Blloko vendndodhjen, kamerën dhe mikrofonin",
+      "protectMotion": "Blloko sensorët e lëvizjes",
+      "protectAsk": "Pyet përpara që një faqe të hapë një aplikacion tjetër",
+      "protectDialogs": "Kufizo mesazhet e përsëritura të faqes",
+      "protectHttps": "Përdor gjithmonë lidhje të sigurta"
+    },
+    "lang": {
+      "title": "Shfaq këtë faqe në",
+      "original": "Origjinali",
+      "notOnPhone": "Ende jo në këtë telefon",
+      "getting": "Po shkarkohet {{language}} për këtë telefon",
+      "chipLabel": "Gjuha e faqes: {{language}}. Ndrysho gjuhën",
+      "getFailed": "{{language}} nuk u shkarkua. Provo përsëri."
+    },
+    "languages": {
+      "row": "Gjuhët e faqeve",
+      "statement": "Faqet në këto gjuhë përkthehen në këtë telefon.",
+      "onPhone": "Në këtë telefon",
+      "getting": "Po shkarkohet…",
+      "get": "Shkarko",
+      "downloadAll": "Shkarko të gjitha gjuhët · {{size}}",
+      "delete": "Fshi {{language}}",
+      "getA11y": "Shkarko {{language}}"
+    },
+    "bar": {
+      "translating": "Po përkthehet"
+    },
+    "ask": {
+      "appStore": "Kjo faqe dëshiron të hapë App Store.",
+      "googlePlay": "Kjo faqe dëshiron të hapë Google Play.",
+      "whatsapp": "Kjo faqe dëshiron të hapë WhatsApp.",
+      "phone": "Kjo faqe dëshiron të bëjë një telefonatë.",
+      "messages": "Kjo faqe dëshiron të dërgojë një mesazh.",
+      "email": "Kjo faqe dëshiron të hapë aplikacionin e email-it tënd.",
+      "payment": "Kjo faqe dëshiron të hapë një aplikacion pagesash.",
+      "app": "Kjo faqe dëshiron të hapë një aplikacion tjetër.",
+      "download": "Kjo faqe dëshiron të shkarkojë një skedar.",
+      "open": "Hap",
+      "downloadButton": "Shkarko",
+      "signIn": "Kjo faqe dëshiron të të identifikojë me Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Po shkarkoj {{language}}",
+    "gettingAll": "Po shkarkoj gjuhët · {{done}}/{{total}}",
+    "ready": "{{language}} është gati",
+    "allReady": "Të gjitha gjuhët janë gati",
+    "failed": "{{language}} nuk u shkarkua"
+  }
+}

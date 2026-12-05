@@ -1,1 +1,3345 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Anda luar talian. Menunjukkan berita yang disimpan, dan kami akan terus mencuba.",
+    "offlineBannerInternetDown": "Tiada akses internet. Menunjukkan berita yang disimpan, dan kami akan terus mencuba.",
+    "offlineBannerServerDown": "Sambungan perlahan atau tiada sambungan ke Mera. Menunjukkan berita yang disimpan, dan kami akan terus mencuba.",
+    "home": "Laman utama",
+    "beta": "Beta",
+    "cancel": "Batal",
+    "delete": "Padam",
+    "save": "Simpan",
+    "back": "Kembali",
+    "loading": "Memuatkan...",
+    "tryAgain": "Sila cuba lagi",
+    "next": "Seterusnya",
+    "done": "Selesai",
+    "retry": "Cuba lagi",
+    "ok": "OK",
+    "goBack": "Kembali",
+    "articles": "Artikel",
+    "saving": "Menyimpan...",
+    "copy": "Salin",
+    "today": "Hari ini",
+    "yesterday": "Semalam",
+    "dontAskAgain": "Jangan tanya lagi"
+  },
+  "auth": {
+    "faq": "Soalan lazim",
+    "identitySwitchFailedTitle": "Kami tidak dapat menyelesaikan pertukaran akaun",
+    "identitySwitchFailedBody": "Data akaun lain masih ada pada peranti ini. Mera perlu memadamkannya sebelum anda boleh teruskan, dan percubaan memadamkannya tidak berjaya kali ini.",
+    "identitySwitchFailedWhy": "Tiada apa-apa dipadam lagi. Data itu milik akaun lain, dan memadamkannya akan membuangnya daripada telefon ini selamanya melainkan akaun itu pernah membuat sandaran. Data anda akan bermula semula sebaik peranti ini kosong.",
+    "identitySwitchFailedExhausted": "Masih tidak berjaya. Log keluar dan mulakan semula untuk mengosongkan peranti ini.",
+    "identitySwitchRetry": "Cuba lagi",
+    "identitySwitchSignOut": "Log keluar dan mulakan semula",
+    "deviceSignInWorking": "Sedang log masuk anda",
+    "deviceSignInFailed": "Ada yang tidak kena. Cuba lagi.",
+    "deviceSignInDenied": "Kami tidak dapat mengesahkan peranti ini. Cuba lagi.",
+    "tryAgain": "Cuba lagi",
+    "continue": "Teruskan",
+    "sourceCode": "Kod sumber",
+    "differentAccount": {
+      "title": "Log masuk dengan telefon ini?",
+      "continue": "Buang dan teruskan",
+      "useEmail": "Simpan akaun saya",
+      "bodyGeneric": "Kami akan memadamkan semua yang Mera simpan pada telefon ini untuk akaun ini. Akaun itu sendiri tidak dipadam. Anda pasti?"
+    },
+    "track": {
+      "beforeYouStart": "Sebelum anda mula",
+      "chooseLanguage": "Pilih bahasa anda",
+      "notHereBody": "Muat turun pek bahasa, atau gunakan salah satu bahasa yang sudah ada di sini.",
+      "notHereTitle": "{{language}} belum ada pada telefon ini",
+      "gettingReadyAndroid": "Sedang dimuat turun sekarang. Biarkan Mera terbuka, ini mengambil sedikit masa.",
+      "downloadFailedBody": "Muat turun tidak selesai. Semak sambungan anda dan cuba lagi."
+    },
+    "phoneCheckTemporary": "Kami tidak dapat menyemak telefon ini buat masa ini. Cuba lagi dalam seminit.",
+    "phoneUnsupportedAndroid": "Mera memerlukan Google Play pada telefon ini untuk log masuk anda. Telefon tanpa Google Play tidak disokong.",
+    "phoneUnsupportedIos": "iPhone ini tidak boleh menggunakan log masuk telefon.",
+    "supportedPhones": "Telefon yang disokong",
+    "phoneNotSupported": "Telefon ini tidak disokong",
+    "deviceNotBound": "Telefon ini tidak dipautkan dengan akaun anda. Kembali untuk hubungi sokongan atau tetapkan semula telefon ini.",
+    "firstLaunch": {
+      "iosBanner": "Ketik Muat turun dan tunggu sehingga selesai.",
+      "disclaimerBody": "Hai, saya Mera, dan saya cari berita yang penting untuk anda sambil menyimpan data peribadi anda pada telefon anda.",
+      "disclaimerTerms": "Dengan mengetik Saya setuju, anda menerima Syarat penggunaan dan Dasar privasi.",
+      "agree": "Saya setuju",
+      "privacy": "Dasar privasi",
+      "terms": "Syarat penggunaan",
+      "faq": "Soalan lazim",
+      "deviceId": "ID telefon ini digunakan untuk memastikan akaun anda selamat."
+    }
+  },
+  "account": {
+    "contactSupport": "Hubungi sokongan"
+  },
+  "subscription": {
+    "viewPlans": "Lihat pelan",
+    "managePlan": "Urus pelan",
+    "activatedTitle": "{{plan}} sudah aktif",
+    "activatedBody": "Suapan peribadi, papan pemuka, cerita yang diikuti dan sembang anda sudah sedia.",
+    "planPromo": "Promosi",
+    "planStarter": "Pemula",
+    "planIndividual": "Individu",
+    "planProfessional": "Profesional",
+    "renewsOn": "Diperbaharui pada",
+    "expiresOn": "Tamat pada",
+    "perMonth": "/bulan",
+    "lifetime": "Seumur hidup",
+    "customerCenter": "Urus / batal langganan",
+    "freePlan": "Pelan percuma",
+    "active": "Aktif",
+    "planPending": "{{plan}} · sedang diaktifkan",
+    "analysedForYou": "Dibaca oleh Mera",
+    "available24h": "Tersedia, 24 jam terakhir",
+    "discarded": "Dibuang",
+    "promoEndsNoRenew": "Akses promosi · tamat {{date}}, tidak akan diperbaharui",
+    "relevantSoFar": "Setakat ini berkaitan",
+    "billedAppStore": "Dibilkan melalui App Store. Batalkan bila-bila masa dalam Akaun Apple anda.",
+    "billedPlayStore": "Dibilkan melalui Google Play. Batalkan bila-bila masa dalam Akaun Google anda.",
+    "confirmingTitle": "Mengesahkan pembelian anda",
+    "confirmingBody": "Ini biasanya mengambil masa beberapa saat. Anda boleh kekal di sini.",
+    "confirmTimeoutTitle": "Kami belum dapat mengesahkan pembelian anda",
+    "confirmTimeoutBody": "Jika anda sudah membayar, hubungi sokongan dan kami akan menyelesaikannya.",
+    "checkAgain": "Semak semula",
+    "invoicesAppStore": "Mera tidak boleh menghantar e-mel kepada anda, jadi Apple menghantar resit dan invois anda ke e-mel pada Akaun Apple anda.",
+    "invoicesPlayStore": "Mera tidak boleh menghantar e-mel kepada anda, jadi Google Play menghantar resit anda ke e-mel pada Akaun Google anda.",
+    "planBack": "Pelan anda telah kembali.",
+    "restoreNoneApple": "Tiada pelan ditemui pada Akaun Apple ini.",
+    "restoreNoneGoogle": "Tiada pelan ditemui pada Akaun Google ini.",
+    "restoreFailedAppStore": "Tidak dapat mencapai App Store. Cuba lagi.",
+    "restoreFailedPlayStore": "Tidak dapat mencapai Google Play. Cuba lagi.",
+    "redeemCode": "Tebus kod"
+  },
+  "feed": {
+    "allCaughtUp": "Anda sudah tahu semua yang memberi kesan kepada anda.",
+    "pullDownToRetry": "Tarik ke bawah untuk cuba lagi",
+    "offlineCached": "Luar talian: menunjukkan kandungan yang disimpan",
+    "newBadge": "BARU",
+    "newsCluster": "Kluster Berita",
+    "justNow": "Baru sahaja",
+    "minutesAgo": "{{count}}m lalu",
+    "hoursAgo": "{{count}}j lalu",
+    "daysAgo": "{{count}}h lalu",
+    "mindfulness": [
+      "Masa untuk letakkan telefon anda.",
+      "Tarik nafas dalam-dalam.",
+      "Jauhkan diri daripada skrin sebentar.",
+      "Regangkan badan dan lemaskan otot anda.",
+      "Pertimbangkan untuk tutup aplikasi ini dan keluar ke luar.",
+      "Minum air dan pastikan badan terhidrat.",
+      "Beri mata anda rehat daripada telefon.",
+      "Telefon seseorang yang anda sayangi.",
+      "Letakkan peranti dan buat sesuatu yang kreatif.",
+      "Bersyukur dengan hari ini.",
+      "Masa untuk rehat skrin.",
+      "Dengar muzik kegemaran anda.",
+      "Mungkin sudah tiba masanya untuk ketepikan telefon.",
+      "Gerakkan badan anda, ikut apa yang rasa selesa.",
+      "Telefon anda akan ada nanti. Hadir sepenuhnya sekarang."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Sedang mengambil artikel hari ini ke telefon anda…",
+            "Sedang menyediakan berita hari ini untuk anda…"
+          ],
+          "amberSubline": "Sila biarkan skrin ini terbuka."
+        },
+        "downloading": {
+          "headlines": [
+            "Menarik artikel hari ini ke telefon anda.",
+            "Artikel sampai ke telefon anda dahulu, sebelum apa-apa dipilih untuk anda."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Cerita yang sama selalunya tersiar di banyak tempat sekali gus.",
+            "Memilih satu versi bagi setiap cerita supaya suapan anda tidak berulang."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Menyusun suapan anda.",
+            "Hampir siap. Kad pertama akan muncul dengan sendirinya."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Mencari berita hari ini",
+        "downloading": "Memuat turun artikel",
+        "grouping": "Mengumpulkan cerita yang berganda",
+        "analysing": "Menganalisis kaitan",
+        "summarising": "Menulis sebab anda",
+        "preparing": "Menyediakan suapan anda"
+      },
+      "downloadProgress": "{{done}} daripada {{total}} artikel telah dimuat turun",
+      "chunks": {
+        "ready": "{{ready}} daripada {{total}} kumpulan analisis selesai"
+      },
+      "stageA11y": "Langkah {{index}} daripada {{total}}: {{name}}",
+      "readingProgress": "Membaca {{done}} daripada {{total}} untuk anda",
+      "onDeviceReading": "Mera sedang membaca berita pada telefon ini.",
+      "writingReasons": "Menulis nota ringkas untuk setiap cerita yang berkaitan."
+    },
+    "syncToast": {
+      "relevanceTitle": "Mengira kaitan",
+      "reasonsTitle": "Menulis sebab untuk anda",
+      "onDeviceTitle": "Memberi markah pada telefon anda",
+      "completedTitle": "Siap semua",
+      "completedMessage": "Suapan anda sudah sedia"
+    },
+    "analysingProgress": "Menganalisis {{done}} daripada {{total}} artikel",
+    "statsPublishedPending_other": "{{formatted}} artikel telah disiarkan dalam 24 jam lepas.",
+    "statsPublished_other": "{{formatted}} artikel telah disiarkan dalam 24 jam lepas,",
+    "statsAnalysed_other": "{{formatted}} telah dianalisis untuk anda,",
+    "statsRead_other": "dan anda telah membaca {{formatted}}.",
+    "loadingA11y": "Memuatkan suapan anda",
+    "reasonWritingA11y": "sebab sedang ditulis",
+    "findingStories": "Mencari cerita anda",
+    "findingStoriesBody": "Cerita muncul di sini sebaik sahaja sedia",
+    "processingOffline": "Anda di luar talian. Cerita anda akan tiba sebaik sahaja anda kembali dalam talian.",
+    "forYouTitle": "Untuk anda",
+    "newStoriesBelowA11y": "Cerita baharu di bawah",
+    "noFactsBody": "Ketik butang Mera dan beritahunya tentang kehidupan anda. Ia akan mencari berita yang memberi kesan kepada anda.",
+    "noteWait": "Sila tunggu sementara Mera menulis sebabnya.",
+    "opened": "Dibuka",
+    "statsSyncAnalysing_other": "{{formatted}} artikel sedang dianalisis untuk anda,",
+    "statsSyncFrom_other": "daripada {{formatted}} yang disiarkan dalam 24 jam lepas.",
+    "statsZeroFetched": "Mera belum dapat mengambil sebarang artikel lagi. Ia akan terus mencuba. Jika ini berterusan, hubungi sokongan.",
+    "statsZeroAnalysedTail": "tetapi Mera belum dapat menganalisis mana-mana untuk anda lagi. Ia akan terus mencuba. Jika ini berterusan, hubungi sokongan.",
+    "statsZeroRelevantTail": "tetapi belum ada yang nampak berkaitan lagi. Semak profil anda atau hubungi sokongan.",
+    "view": {
+      "a11y": "Paparan: {{view}}. Tukar paparan",
+      "continuous": "Suapan berterusan",
+      "sectioned": "Suapan mengikut bahagian",
+      "title": "Paparan"
+    },
+    "syncFailed": {
+      "start": "Tidak dapat mula menyegarkan Suapan anda. Tarik ke bawah untuk cuba semula.",
+      "fetch": "Tidak dapat mencari artikel baharu. Tarik ke bawah untuk cuba semula.",
+      "check": "Artikel baharu dijumpai, tetapi tidak dapat menyemak yang mana baharu. Tarik ke bawah untuk cuba semula.",
+      "download": "Artikel baharu dijumpai, tetapi tidak dapat dimuat turun. Tarik ke bawah untuk cuba semula.",
+      "score": "Artikel baharu telah dimuat turun, tetapi tidak dapat menentukan yang mana penting untuk anda. Tarik ke bawah untuk cuba semula.",
+      "storage": "Artikel baharu telah dimuat turun, tetapi tidak dapat disimpan pada telefon anda. Tarik ke bawah untuk cuba semula.",
+      "session": "Tidak dapat menyegarkan Suapan anda kerana sesi anda telah tamat. Log masuk semula untuk meneruskan."
+    },
+    "notRead": {
+      "line": "Mera belum membaca ini lagi.",
+      "a11y": "Belum dibaca oleh Mera",
+      "divider": "Itu semua yang Mera pilih. Di bawah ialah artikel yang Mera belum baca lagi.",
+      "heldToday": "Mera belum membaca ini kerana bacaan hari ini sudah habis digunakan. Mera akan membaca semula hari ini pada {{time}}.",
+      "heldTomorrow": "Mera belum membaca ini kerana bacaan hari ini sudah habis digunakan. Mera akan membaca semula esok pada {{time}}.",
+      "upgradeTitle_other": "{{formatted}} artikel yang Mera belum baca",
+      "upgradeBodyStarter_other": "Starter membaca {{count}} kali kurang daripada Individual setiap hari.",
+      "upgradeBodyIndividual_other": "Professional membaca {{count}} kali lebih banyak setiap hari."
+    },
+    "show": {
+      "title": "Papar",
+      "all": "Semua",
+      "picks": "Pilihan Mera",
+      "unread": "Belum dibaca oleh Mera",
+      "a11y": "Memaparkan {{show}}",
+      "sectionedNote": "Tersedia dalam paparan Berterusan",
+      "announce_other": "Memaparkan {{show}}, {{formatted}} artikel",
+      "emptyPicks": "Mera belum memilih apa-apa untuk anda lagi.",
+      "emptyUnread": "Mera telah membaca semua di sini.",
+      "showAll": "Papar semua artikel",
+      "discarded": "Dibuang oleh Mera",
+      "emptyDiscarded": "Tiada apa yang dibuang dalam 48 jam lepas.",
+      "optionA11y_other": "{{show}}, {{formatted}} cerita"
+    },
+    "readHold": {
+      "waitingToday_other": "Mera telah menggunakan bacaan hari ini. {{formatted}} artikel di bawah masih belum dibaca. Mera akan membaca semula hari ini pada {{time}}.",
+      "waitingTomorrow_other": "Mera telah menggunakan bacaan hari ini. {{formatted}} artikel di bawah masih belum dibaca. Mera akan membaca semula esok pada {{time}}.",
+      "bodyToday": "Mera telah menggunakan bacaan hari ini. Mera akan membaca semula hari ini pada {{time}}.",
+      "bodyTomorrow": "Mera telah menggunakan bacaan hari ini. Mera akan membaca semula esok pada {{time}}.",
+      "publishedToday_other": "{{formatted}} artikel telah disiarkan hari ini.",
+      "readKept_other": "Mera membaca {{read}} dan hanya menyimpan {{formatted}} yang penting untuk anda.",
+      "upsell_other": "Naik taraf untuk menjimatkan lebih banyak masa dengan membenarkan Mera membaca {{formatted}} juga.",
+      "tryIndividual_other": "Cuba Individual percuma selama {{count}} hari"
+    },
+    "noteHeldToday": "Bacaan hari ini sudah habis, jadi Mera akan menulis sebab ini selepas {{time}} hari ini.",
+    "noteHeldTomorrow": "Bacaan hari ini sudah habis, jadi Mera akan menulis sebab ini selepas {{time}} esok.",
+    "noteState": {
+      "writing": "Menulis sebab",
+      "failed": "Tidak dapat menulis sebab",
+      "off": "Sebab dimatikan dalam Tetapan",
+      "paused": "Sebab dijeda untuk hari ini",
+      "discarded": "Dibuang oleh Mera"
+    },
+    "readyForMore": "Sudah bersedia untuk membaca lebih banyak?",
+    "refreshFeedAction": "Muat semula suapan anda",
+    "translationFailed": "Terjemahan gagal. Mulakan semula aplikasi.",
+    "similarArticles_other": "{{count}} artikel serupa",
+    "outage": {
+      "title": "AI persendirian Mera tidak tersedia buat masa ini.",
+      "pausedLabel": "Dijeda",
+      "workingLabel": "Berfungsi",
+      "laneScoring": "pilihan artikel baharu",
+      "laneChat": "sembang",
+      "laneTopics": "topik baharu",
+      "working": "cerita yang diikuti, Dunia, Carian, Disimpan, Suapan anda",
+      "followedStories": "Cerita yang diikuti",
+      "world": "Dunia",
+      "helpA11y": "Kenapa ini dijeda?",
+      "helpTitle": "Kenapa ini dijeda?",
+      "helpBody": "Mera hanya menggunakan AI yang disulitkan, dan tidak akan bertukar kepada AI yang tidak dapat memastikan data anda kekal peribadi.",
+      "helpWorking": "Masih berfungsi: cerita yang diikuti, Dunia, Carian, Disimpan dan semakan fakta.",
+      "helpBack": "Ia akan kembali sendiri.",
+      "helpStatus": "Status pembekal AI"
+    },
+    "fold": {
+      "endTitle": "Itu sahaja buat masa ini.",
+      "endBody": "Mera terus membaca di latar belakang. Semak semula nanti."
+    },
+    "moreReports_other": "{{count}} laporan lagi",
+    "homeChipHint": "Beritahu Mera di mana anda tinggal untuk mula suapan anda.",
+    "statsStories_other": "{{formatted}} cerita untuk anda,",
+    "statsSyncStories_other": "{{formatted}} cerita untuk anda setakat ini.",
+    "newStoriesPill_other": "{{count}} cerita baharu",
+    "newStoriesPillA11y_other": "Tunjukkan {{count}} cerita baharu",
+    "bar": {
+      "stories_other": "{{formatted}} cerita untuk anda",
+      "cantReach": "Tidak dapat mencapai berita"
+    }
+  },
+  "relevance": {
+    "emergency": "Kecemasan",
+    "high": "Tinggi",
+    "medium": "Sederhana",
+    "low": "Rendah",
+    "irrelevant": "Tidak relevan",
+    "unprocessed": "Belum diproses",
+    "a11yEmergency": "Kecemasan",
+    "a11yHigh": "Keutamaan tinggi",
+    "a11yMedium": "Keutamaan sederhana",
+    "a11yLow": "Keutamaan rendah"
+  },
+  "aiDisclosure": {
+    "caption": "Nota dijana AI",
+    "short": "Dijana AI",
+    "listNote": "Sebahagian tajuk berita di sini dijana AI",
+    "allStoryTitles": "Semua tajuk cerita ditulis oleh AI"
+  },
+  "articleDetail": {
+    "readArticle": "Baca Artikel",
+    "readOn": "Baca di {{publication}}",
+    "relatedArticles": "Liputan berkaitan",
+    "articleUnavailable": "Artikel ini tidak lagi tersedia",
+    "storyUnavailable": "Cerita ini tidak lagi tersedia",
+    "failedToLoad": "Gagal memuatkan artikel",
+    "articleNotFound": "Artikel tidak dijumpai",
+    "offlineUnavailable": "Anda luar talian dan artikel ini tidak disimpan untuk dibaca luar talian",
+    "share": "Kongsi",
+    "shareVia": "Dikongsi melalui {{downloadUrl}}",
+    "sourceCountryGlobal": "Seluruh dunia",
+    "sourceCountryA11y": "Negara sumber: {{country}}. Ketik untuk tunjukkan negara, kemudian ketik namanya untuk melihat penerbitannya.",
+    "linkUnavailable": "Pautan ini tidak boleh dibuka dengan selamat, jadi ia tidak tersedia di sini.",
+    "relatedFromSubscriptions": "Daripada langganan anda",
+    "relatedLoadFailed": "Tidak dapat memuatkan artikel berkaitan.",
+    "youCameFromHere": "Anda datang dari sini",
+    "readOnGoogleTranslate": "Baca di Google Translate",
+    "readOnGoogleTranslateA11y": "Baca di Google Translate, dibuka di luar Mera",
+    "translationWarning": "Sebahagian laman ini mungkin kekal tidak diterjemahkan."
+  },
+  "factCheck": {
+    "actionA11y": "Cari semakan fakta yang diterbitkan untuk cerita ini",
+    "claimProposalTitle": "Semak fakta dakwaan ini?",
+    "actionCheckClaim": "Semak dakwaan ini",
+    "actionCheckArticle": "Semak keseluruhan artikel",
+    "optionWholeArticle": "Keseluruhan artikel",
+    "chatSeed": "Apa yang boleh disemak faktanya dalam cerita ini?",
+    "chipQuickFactCheck": "Semakan fakta pantas",
+    "quickRunning": "Mencari di web…",
+    "quickAnswered": "Inilah yang dijumpai oleh carian web pantas:",
+    "quickNothingFound": "Carian tidak menemui apa-apa tentang ini. Itu tidak bermakna ia palsu. Ia mungkin baharu, khusus, atau tidak banyak dilaporkan dalam talian.",
+    "quickCouldNotSearch": "Mera tidak dapat mencari di web sebentar tadi, jadi ini bukan jawapan. Cuba lagi sebentar.",
+    "quickFailed": "Mera menemui sedikit maklumat tetapi tidak dapat menyusun jawapan kali ini. Cuba lagi sebentar.",
+    "quickDisclaimer": "Ini ialah carian web pantas, bukan semakan oleh organisasi semakan fakta, dan ia tidak disimpan. Untuk semakan menyeluruh dengan sumber yang dinamakan, pilih \"Keseluruhan artikel\".",
+    "quickArticleSending": "Menghantar permintaan…",
+    "quickArticleRequested": "Permintaan dihantar. Mera akan menyemak keseluruhan artikel, dan hasilnya akan muncul di bawah Semakan fakta dalam Pustaka.",
+    "quickArticleFailed": "Mera tidak dapat mengesahkan permintaan anda berjaya dihantar. Cuba lagi sebentar lagi.",
+    "title": "Semakan fakta",
+    "explainer": "Mera tidak menyemak fakta berita itu sendiri. Mera mencari apa yang telah diterbitkan oleh organisasi semakan fakta yang diiktiraf mengenai cerita ini.",
+    "checking": "Mencari semakan fakta yang telah diterbitkan…",
+    "queued": "Semakan ini terus berjalan di latar belakang. Anda boleh meninggalkan artikel ini.",
+    "queuedHint": "Apabila sedia, hasilnya dipaparkan di sini dan di bawah Semakan fakta dalam Pustaka.",
+    "stillChecking": "Ini mengambil masa lebih lama daripada biasa. Semakan masih berjalan di latar belakang, jadi semak semula kemudian di bawah Semakan fakta dalam Pustaka.",
+    "blocked": "Cerita ini tidak dapat dicari.",
+    "checkedByRelatedNote": "Ini datang daripada carian kata kunci dan mungkin berkaitan dengan cerita lain. Buka satu untuk menyemaknya.",
+    "noCheckedBy": "Kami tidak menemui semakan fakta yang diterbitkan mengenai cerita ini. Itu tidak bermakna cerita ini salah. Kebanyakan cerita tidak pernah disemak fakta.",
+    "checkedByUnavailable": "Kami tidak dapat menyemak sama ada organisasi semakan fakta telah menerbitkan mengenai cerita ini. Itu berbeza daripada tiada sesiapa yang menerbitkannya. Di bawah ialah apa yang dijumpai oleh carian yang lebih luas.",
+    "searchFoundEmpty": "Carian tidak menemui cukup maklumat untuk Mera ringkaskan di sini.",
+    "organisationA11y": "Buka semakan fakta {{organisation}}, dinilai {{rating}}, dalam pelayar dalam aplikasi",
+    "citationA11y": "Buka sumber {{source}} dalam pelayar dalam aplikasi",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Semakan fakta diminta. Semak untuk hasilnya",
+    "actionA11yDone": "Semakan fakta sedia. Hasilnya ditunjukkan di bawah",
+    "claimsHeading": "Dakwaan yang disemak",
+    "citationsHeading": "Sumber yang dirujuk",
+    "noCitations": "Semakan ini tidak memetik mana-mana halaman khusus. Ini bukan carian yang gagal, tetapi berhati-hatilah dengan ringkasan ini.",
+    "disclaimer": "Ini ialah tafsiran Mera sendiri terhadap carian web, ditulis oleh AI. Ia boleh salah atau tidak lengkap, jadi baca sumber sebelum bergantung padanya.",
+    "dashboard": {
+      "listTitle": "Semakan fakta",
+      "untitled": "Cerita tanpa tajuk",
+      "deleteA11y": "Padam semakan fakta ini",
+      "openA11y": "Buka artikel ini",
+      "articleGone": "Artikel ini telah tamat tempoh, jadi tidak boleh dibuka. Semakan fakta yang kami temui disimpan di sini.",
+      "couldNotCheck": "Kami tidak dapat menyemak siapa yang telah menerbitkan mengenai ini. Ketik untuk melihat apa yang dijumpai oleh carian.",
+      "noneFound": "Tiada semakan fakta yang diterbitkan ditemui"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Selaras dengan sumber",
+        "detail": "Sumber yang dijumpai oleh carian kebanyakannya menyatakan perkara yang sama. Itu bukan bukti ia benar, hanya bermakna tiada apa yang bercanggah dengannya ditemui."
+      },
+      "disputed": {
+        "label": "Sumber tidak sependapat",
+        "detail": "Carian menemui sumber yang bercanggah dengan sebahagian cerita ini. Baca sumber tersebut dan buat penilaian sendiri."
+      },
+      "unsupported": {
+        "label": "Tiada sokongan ditemui",
+        "detail": "Carian tidak menemui apa-apa yang menyokong perkara ini. Itu mungkin hanya bermakna cerita ini baharu atau khusus, dan ia tidak bermakna ia palsu."
+      },
+      "mixed": {
+        "label": "Sebahagiannya selaras",
+        "detail": "Sebahagian bahagian selaras dengan apa yang dijumpai carian dan sebahagian tidak. Nota mengikut dakwaan menerangkan yang mana."
+      },
+      "unverifiable": {
+        "label": "Tidak dapat disahkan",
+        "detail": "Carian tidak menemui cukup maklumat untuk mengesahkan atau menafikan cerita ini. Ini bukan penemuan bahawa ia salah."
+      },
+      "unknown": {
+        "label": "Tiada jawapan yang jelas",
+        "detail": "Carian selesai tanpa kesimpulan yang boleh kami ringkaskan. Sumber di bawah ialah apa yang ia semak."
+      }
+    },
+    "assessment": {
+      "supported": "Disokong oleh sumber",
+      "disputed": "Sumber tidak sependapat",
+      "unsupported": "Tiada sokongan ditemui",
+      "unverifiable": "Tidak dapat disahkan",
+      "unknown": "Tidak jelas"
+    },
+    "collapseA11y": "Sembunyikan semakan fakta ini",
+    "expandA11y": "Tunjukkan semakan fakta ini",
+    "notify": {
+      "title": "Semakan fakta sedia",
+      "bodyFound": "Pemeriksa fakta telah menerbitkan mengenai \"{{title}}\".",
+      "bodyNone": "Belum ada semakan fakta yang diterbitkan untuk \"{{title}}\".",
+      "bodyUnavailable": "Mera tidak dapat menyelesaikan semakan \"{{title}}\".",
+      "open": "Buka artikel",
+      "bodyFoundUntitled": "Pemeriksa fakta telah menerbitkan mengenai artikel yang anda tanyakan.",
+      "bodyNoneUntitled": "Belum ada semakan fakta yang diterbitkan untuk artikel yang anda tanyakan.",
+      "bodyUnavailableUntitled": "Mera tidak dapat menyelesaikan semakan artikel yang anda tanyakan."
+    },
+    "panelTitle": "Semakan fakta",
+    "publishedHeading": "Semakan fakta yang diterbitkan",
+    "meraFoundHeading": "Apa yang Mera jumpa",
+    "sourcesCount_other": "{{count}} sumber",
+    "showMoreSources": "Tunjuk {{count}} lagi",
+    "again": "Semak semula fakta",
+    "checkedRecently": "Baru disemak",
+    "againHint": "Pemeriksa fakta sering menerbitkan beberapa hari selepas sesuatu cerita. Menyemak semula mencari apa-apa yang baharu.",
+    "share": {
+      "aiSummary": "Ringkasan AI Mera (ditulis oleh AI, boleh salah)",
+      "sources": "Sumber",
+      "rated": "{{organisation}} menilainya {{rating}}",
+      "ratedSaid": "{{organisation}} menilainya {{rating}}: “{{summary}}”",
+      "footer": "Disemak {{date}}. Dikongsi melalui {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Penerbit",
+    "noPublishers": "Tiada penerbit untuk negara ini",
+    "noArticlesFound": "Tiada artikel ditemui",
+    "topHeadlines": "Tajuk utama",
+    "badgeGovernment": "Sumber kerajaan",
+    "badgeRegulator": "Agensi rasmi"
+  },
+  "tabs": {
+    "deck": "Suapan",
+    "profile": "Profil",
+    "settings": "Tetapan",
+    "world": "Dunia",
+    "library": "Pustaka",
+    "you": "Anda",
+    "exploreTitle": "Teroka"
+  },
+  "swipeFeed": {
+    "askMera": "Tanya Mera",
+    "chatHandoffDislike": "Saya tidak suka cerita ini: {{path}}.",
+    "chatHandoffDislikeNoPath": "Saya tidak suka cerita ini. Bantu saya supaya cerita seperti ini kurang muncul."
+  },
+  "explore": {
+    "serverUnavailable": "Mera tidak dapat dicapai sekarang: cuba lagi sebentar lagi.",
+    "searchNotSubscribed": "Carian memerlukan pelan yang aktif",
+    "window": {
+      "label24": "24j",
+      "label48": "48j",
+      "a11y24": "Berita dari 24 jam terakhir",
+      "a11y48": "Berita dari 48 jam terakhir",
+      "label6": "6j",
+      "label12": "12j",
+      "a11y6": "Berita dari 6 jam terakhir",
+      "a11y12": "Berita dari 12 jam terakhir"
+    },
+    "topicFilter": {
+      "pill": "Semua",
+      "pillA11y": "Penapis topik, {{topic}}. Ketik dua kali untuk menukar.",
+      "clearA11y": "Kosongkan penapis topik",
+      "sheetTitle": "Tunjukkan berita tentang",
+      "all": "Semua topik",
+      "fallback": "Tiada cerita {{topic}} di sini buat masa ini, jadi ini memaparkan semua topik.",
+      "count_other": "{{count}} cerita tentang {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Seni dan hiburan",
+      "autos_vehicles": "Kereta dan kenderaan",
+      "beauty_fitness": "Kecantikan dan kecergasan",
+      "books_literature": "Buku dan kesusasteraan",
+      "business_industrial": "Perniagaan",
+      "computers_electronics": "Komputer dan elektronik",
+      "finance": "Kewangan",
+      "food_drink": "Makanan dan minuman",
+      "games": "Permainan",
+      "health": "Kesihatan",
+      "hobbies_leisure": "Hobi dan masa lapang",
+      "home_garden": "Rumah dan taman",
+      "internet_telecom": "Internet dan telekomunikasi",
+      "jobs_education": "Kerja dan pendidikan",
+      "law_government": "Politik dan kerajaan",
+      "news": "Berita umum",
+      "people_society": "Orang ramai dan masyarakat",
+      "pets_animals": "Haiwan peliharaan dan haiwan",
+      "real_estate": "Hartanah",
+      "science": "Sains",
+      "sensitive_subjects": "Konflik dan bencana",
+      "shopping": "Membeli-belah",
+      "sports": "Sukan",
+      "travel_transportation": "Perjalanan dan pengangkutan"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Tajuk berita dari seluruh dunia",
+    "headlineSectionCountry": "Tajuk berita dari {{country}}",
+    "nextSection": "Seterusnya: {{title}}",
+    "sectionPrefix": "Berita tentang:",
+    "emptySection": {
+      "awaiting": "Sedang mencari cerita tentang ini. Ia akan muncul selepas kemas kini seterusnya.",
+      "none": "Tiada cerita di sini lagi yang cukup sepadan untuk dipaparkan."
+    },
+    "sectionViewAll_other": "Lihat semua {{count}} cerita"
+  },
+  "feedStatus": {
+    "idle": "Sudah dikemas kini",
+    "stage": "Peringkat",
+    "cloudProgress": "Penilaian awan",
+    "expandA11y": "Tunjukkan butiran status suapan",
+    "modeProcessing": "Mengemas kini suapan anda",
+    "modeError": "Masalah suapan",
+    "modeLimited": "Mera telah guna bacaan hari ini",
+    "syncDoneA11y": "Suapan anda sudah dikemas kini.",
+    "collapseA11y": "Sembunyikan butiran status suapan",
+    "deviceProgress": "Penilaian pada peranti",
+    "published": "Diterbitkan",
+    "analysed": "Dianalisis",
+    "relevant": "Setakat ini berkaitan",
+    "lastProcessed": "Terakhir diproses",
+    "funnelPublished": "Diterbitkan hari ini",
+    "funnelRead": "Dibaca oleh Mera",
+    "funnelKept": "Berbaloi masa anda",
+    "funnelWaiting": "Menunggu Mera",
+    "readsAgain": "Mera akan membaca semula pada {{time}}.",
+    "readsAgainOrIndividual": "Mera akan membaca semula pada {{time}}, atau sekarang dengan Individual.",
+    "tryNow": "Cuba sekarang",
+    "seePlans": "Lihat pelan",
+    "readOnPhone": "Baca pada telefon ini sebaliknya",
+    "readingAgainA11y": "Mera sedang membaca semula."
+  },
+  "trackedStories": {
+    "followChatIntro": "Beritahu saya apa yang anda mahu ikuti dan saya akan sediakannya.",
+    "emptyTitle": "Belum ada cerita yang diikuti",
+    "title": "Cerita yang diikuti",
+    "trackAction": "Ikuti cerita",
+    "untrackAction": "Berhenti mengikuti",
+    "updatesBadge": "{{count}} baharu",
+    "updatesBadge_one": "{{count}} baharu",
+    "updatesBadge_other": "{{count}} baharu",
+    "endedLabel": "Tamat",
+    "emptyCta": "Pergi ke Suapan",
+    "trackChatSeed": "Saya mahu mengikuti cerita ini.",
+    "alreadyTrackingTitle": "Anda sudah mengikuti ini",
+    "alreadyTrackingBody": "Anda tidak boleh mengikuti cerita ini dua kali. Berhenti mengikutinya akan memadam semua yang disimpan untuknya.",
+    "goToStoryAction": "Pergi ke cerita",
+    "removeMemberAction": "Bukan sebahagian daripada cerita ini",
+    "removeMemberConfirmTitle": "Alih keluar artikel ini?",
+    "removeMemberConfirmBody": "Artikel ini akan dialih keluar daripada garis masa cerita. Mera terus mengikuti cerita itu sendiri.",
+    "timelineLoadFailed": "Tidak dapat memuatkan cerita ini. Tarik ke bawah untuk cuba semula.",
+    "deleteFailed": "Tidak dapat berhenti mengikuti cerita ini. Cuba lagi.",
+    "removeFailed": "Tidak dapat mengalih keluar artikel ini daripada cerita. Cuba lagi.",
+    "emptyBodyMera": "Ikuti apa sahaja yang anda suka: pasukan, artis, atau cerita yang berlarutan. Ia percuma dan tanpa had, dan tiada AI membaca cerita yang diikuti. Ketik butang Mera untuk mula.",
+    "followedSince": "Diikuti sejak {{date}}",
+    "learnAbout": "Ketahui tentang Cerita",
+    "nextNote": "Mera menambah liputan baharu di sini apabila cerita itu berkembang.",
+    "stopFollowing": "Berhenti mengikuti",
+    "stopFollowingConfirmBody": "Mera berhenti menambah liputan di sini dan mengalih keluar apa yang disimpannya untuk cerita ini.",
+    "stopFollowingConfirmTitle": "Berhenti mengikuti cerita ini?",
+    "updatedAgo": "dikemas kini {{time}}",
+    "articlesCount_other": "{{count}} artikel",
+    "cardTitle": "Pilih cerita untuk diikuti",
+    "moreOptions": "Lagi pilihan",
+    "moreOptionsLoading": "Mencari lagi pilihan",
+    "moreOptionsAdded_other": "Ditambah {{count}} pilihan lagi",
+    "moreOptionsNone": "Tiada pilihan baharu untuk cerita ini",
+    "moreOptionsFailed": "Tidak dapat memuatkan lagi pilihan. Cuba lagi.",
+    "follow": "Ikuti",
+    "followTicked_other": "Ikuti {{count}} cerita",
+    "tryAgain": "Cuba lagi",
+    "rowFollowing": "Mengikuti",
+    "rowAlready": "Sudah diikuti",
+    "rowFailed": "Tidak dapat mengikuti",
+    "followingAll_other": "Mengikuti {{count}} cerita",
+    "followingSome_other": "Mengikuti {{done}} daripada {{count}} cerita",
+    "followFailedAll": "Tidak dapat mengikuti cerita ini. Semak sambungan anda dan cuba lagi.",
+    "optionsExpired": "Pilihan telah tamat tempoh",
+    "followingBusy": "Mengikuti…",
+    "seeFollowedStories": "Lihat cerita yang diikuti",
+    "wideNetLine": "Sebahagian artikel di sini mungkin tidak sesuai.",
+    "wideNetTitle": "Sebahagian artikel mungkin tidak sesuai",
+    "wideNetBody": "Mera mengumpulkan banyak berita, jadi beberapa artikel di sini mungkin hanya berkaitan secara longgar. Kami lebih suka menunjukkan satu tambahan daripada terlepas satu yang penting.",
+    "wideNetRemove": "Untuk membuang satu, buka menunya dan pilih {{action}}.",
+    "wideNetShowLess": "Tunjuk kurang",
+    "composerPlaceholder": "Apa yang patut saya pantau?",
+    "followCardLine": "Cerita ini sesuai untuk diikuti. Tandakan apa yang anda mahu dan artikel baharu akan masuk ke Cerita yang diikuti.",
+    "addToProfile": "Tambah ke profil saya sebaliknya",
+    "impactQuestion": "Sebelum saya tambah, bagaimana ini memberi kesan kepada anda? AI Mera menggunakan maklumat ini untuk menentukan sejauh mana sesebuah artikel penting untuk anda. Jika ia tidak menjejaskan anda secara peribadi, saya cadangkan supaya anda hanya mengikutinya sebagai cerita.",
+    "addAnyway": "Tambah juga",
+    "addedToProfile": "Ditambah ke profil anda",
+    "optionAsWritten": "{{phrase}}, seperti yang anda tulis",
+    "optionSpellingFixed": "{{phrase}}, dengan ejaan dibetulkan",
+    "regenerateWithWeb": "Jana semula dengan carian web",
+    "regenerateLoading": "Mencari pilihan baharu di web",
+    "regenerateDone": "Pilihan dikemas kini daripada web"
+  },
+  "notificationCenter": {
+    "title": "Pemberitahuan",
+    "empty": "Anda sudah tidak ketinggalan apa-apa",
+    "dailyLimitTitle": "Mera sudah guna bacaan hari ini",
+    "dailyLimitBody": "Mera akan membaca untuk anda semula selepas tetapan semula harian.",
+    "emptyBody": "Apa-apa yang memerlukan perhatian anda, seperti pembersihan profil atau soalan daripada Mera, akan muncul di sini.",
+    "settingsLink": "Tetapan pemberitahuan",
+    "help": {
+      "title": "Tentang pemberitahuan",
+      "body": "Mera meninggalkan nota di sini tentang suapan anda: semakan fakta yang anda minta sudah sedia, penalaan harian suapan anda, tip untuk mengemas atau menala profil anda, dan soalan daripada pasukan Mera. Nota ini hanya disimpan pada telefon ini selama 90 hari, dan titik bermaksud ada sesuatu yang belum dibaca. Amaran berita tidak muncul di sini. Anda tetapkan masanya dalam Tetapan, di bawah Pemberitahuan."
+    },
+    "ageNow": "sekarang",
+    "ageMinutes": "{{n}}m",
+    "ageHours": "{{n}}j",
+    "ageDays": "{{n}}h",
+    "update": {
+      "availableTitle": "Kemas kini sedia",
+      "availableBody": "Mulakan semula sekarang, atau Mera akan mengemas kini pada kali seterusnya anda membukanya.",
+      "restart": "Mulakan semula",
+      "updatedTitle": "Mera telah dikemas kini",
+      "updatedBody": "Ketik untuk lihat apa yang baharu.",
+      "notesTitle": "Apa yang baharu",
+      "notesEmpty": "Pembetulan dan penambahbaikan.",
+      "seeWhatsNew": "Lihat apa yang baharu",
+      "heldDraft": "Hantar atau kosongkan apa yang anda taip, kemudian ketik Mulakan semula.",
+      "heldReply": "Mera akan sedia untuk dimulakan semula apabila jawapan ini selesai.",
+      "heldBusy": "Selesaikan apa yang anda buat, kemudian ketik Mulakan semula.",
+      "storyGone": "Cerita itu tidak lagi tersedia.",
+      "publicationGone": "Penerbitan itu tidak lagi tersedia.",
+      "notNow": "Bukan sekarang"
+    },
+    "rowUnreadA11y": "{{title}}, belum dibaca, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "bahasa lain",
+    "showOriginal": "Tunjuk yang asal",
+    "showTranslation": "Tunjuk terjemahan"
+  },
+  "onboarding": {
+    "stepOf": "Langkah {{current}} daripada {{total}}",
+    "notificationsOn": "Pemberitahuan dihidupkan",
+    "turnOn": "Hidupkan pemberitahuan",
+    "sourcesFind": "Cari penerbitan",
+    "homeChip": "Saya tinggal di {{country}}",
+    "homeChipThe": "Saya tinggal di {{country}}",
+    "v2": {
+      "top": {
+        "back": "Kembali",
+        "step": "Langkah {{current}} daripada {{total}}",
+        "skip": "Langkau",
+        "hideKeyboard": "Sembunyikan papan kekunci",
+        "continue": "Teruskan"
+      },
+      "country": {
+        "sentence": "Saya tinggal di {blank}",
+        "field": "Negara",
+        "noMatch": "Tiada negara ditemui",
+        "saveFailed": "Tidak dapat menyimpan negara anda. Cuba lagi."
+      },
+      "follow": {
+        "sentence": "Saya mahu mengikuti {blank}",
+        "field": "Cerita untuk diikuti",
+        "pickOne": "Pilih yang anda maksudkan.",
+        "saveFailed": "Tidak dapat mengikuti itu. Cuba yang lain.",
+        "sentenceMore": "Mari tambah satu lagi. Saya mahu mengikuti {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Dicadangkan oleh Mera",
+        "sentence": "Tentang saya: {blank}",
+        "field": "Fakta tentang anda",
+        "saveFailed": "Tidak dapat menyimpan fakta ini. Cuba lagi.",
+        "sentenceMore": "Mari tambah satu lagi. Tentang saya: {blank}"
+      },
+      "sources": {
+        "sentence": "Penerbitan yang saya percaya {blank}",
+        "field": "Penerbitan yang anda baca",
+        "cantFind": "Tidak jumpa penerbitan yang anda baca? Yang baharu sentiasa ditambah, dan anda boleh minta satu dalam aplikasi.",
+        "pickA11y": "Tambah {{name}} ke sumber anda",
+        "unpickA11y": "Buang {{name}} daripada sumber anda",
+        "placeholder": "penerbitan"
+      },
+      "notify": {
+        "sentence": "Ingatkan saya untuk mengikuti berita saya pada",
+        "add": "Tambah",
+        "addA11y": "Tambah masa",
+        "remove": "Buang {{time}}",
+        "hour": "Jam",
+        "denied": "Pemberitahuan dimatikan untuk Mera News dalam tetapan telefon anda.",
+        "chipA11y": "{{time}}, sunting",
+        "chipEditingA11y": "{{time}}, menyunting"
+      },
+      "news": {
+        "world": "Beberapa tajuk daripada {{place}}",
+        "retry": "Cuba lagi",
+        "reading": "Mera sedang membaca",
+        "stillReading": "Mera masih membaca. Sebabnya akan muncul dalam Suapan anda.",
+        "moreInFeed": "Lebih banyak berita untuk anda dalam Suapan anda.",
+        "readLater": "Anda boleh membaca ini dan lebih banyak lagi selepas selesai pengenalan.",
+        "aroundWorld": "di seluruh dunia",
+        "heading": "Beberapa tajuk utama",
+        "fetching": "Mengambil berita",
+        "scoring": "Menilai artikel",
+        "reasons": "Menulis sebab",
+        "worldIntro": "Begini rupa berita anda.",
+        "watchingStory": "Mera akan terus memantau cerita ini untuk anda.",
+        "watchingNews": "Mera akan terus memantau berita untuk anda."
+      },
+      "followIntro": {
+        "line": "Mari mula dengan mengikuti satu cerita. Saya akan menangkap setiap artikel yang sepadan, di mana sahaja ia diterbitkan.",
+        "continue": "Teruskan"
+      },
+      "moments": {
+        "firstFollow": "Hebat, anda telah mengikuti cerita pertama anda!",
+        "firstFact": "Hebat, anda telah menambah fakta pertama anda!",
+        "secondFollow": "Hebat, anda telah mengikuti cerita kedua anda!",
+        "secondFact": "Hebat, anda telah menambah fakta kedua anda!"
+      },
+      "factsIntro": {
+        "line": "Untuk mencari berita penting yang belum anda cari, mari tambah beberapa fakta tentang anda.",
+        "continue": "Teruskan"
+      },
+      "recap": {
+        "line": "Hebat! Anda telah mengikuti {{stories}} dan menambah {{facts}}. Untuk menambah lebih banyak fakta atau mengikuti lebih banyak cerita, ketik butang Mera di mana-mana dalam aplikasi. Sekarang mari jadikan pengalaman anda lebih peribadi.",
+        "stories_other": "{{count}} cerita",
+        "facts_other": "{{count}} fakta",
+        "continue": "Teruskan"
+      },
+      "topics": {
+        "line": "Mera akan menjejaki ini untuk anda",
+        "thinking": "Mera sedang mencari topik"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Pemberitahuan",
+    "permissionDenied": "Jika anda sebelum ini menolak kebenaran pemberitahuan, anda perlu mengaktifkannya dalam tetapan peranti anda.",
+    "openDeviceSettings": "Buka Tetapan Peranti",
+    "loadFailedTitle": "Gagal Memuatkan",
+    "loadFailedDescription": "Gagal memuatkan tetapan pemberitahuan.",
+    "permissionRequiredTitle": "Kebenaran Diperlukan",
+    "permissionRequiredDescription": "Sila aktifkan pemberitahuan dalam aplikasi Tetapan peranti anda di bawah Mera.",
+    "setupFailedTitle": "Persediaan Gagal",
+    "setupFailedDescription": "Tidak dapat mendaftar untuk pemberitahuan tolak. Sila cuba lagi.",
+    "enabledTitle": "Pemberitahuan Diaktifkan",
+    "enabledDescription": "Anda kini akan menerima kemas kini berita yang diperibadikan!",
+    "disabledTitle": "Pemberitahuan Dinyahaktifkan",
+    "disabledDescription": "Anda tidak lagi akan menerima pemberitahuan tolak.",
+    "updateFailedTitle": "Kemas Kini Gagal",
+    "updateFailedDescription": "Gagal menyahaktifkan pemberitahuan. Sila cuba lagi.",
+    "saveFailedTitle": "Simpan Gagal",
+    "saveFailedDescription": "Gagal menyimpan keutamaan anda. Sila cuba lagi.",
+    "savedInline": "Disimpan",
+    "selectedLabel": "Dipilih",
+    "format24h": "24j",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Fakta dibuang",
+    "factRemovedBody": "Mera tidak dapat mencari topik berita untuk \"{{statement}}\", jadi fakta ini telah dibuang. Ia tidak akan digunakan dalam sembang atau suapan anda lagi. Anda boleh menambahnya semula dengan ayat yang berbeza.",
+    "factRemovedAction": "Tambah semula",
+    "factRemovedDraft": "Ingat perkara ini tentang saya: {{statement}}"
+  },
+  "language": {
+    "title": "Bahasa",
+    "restartRequired": "Mula Semula Aplikasi Diperlukan",
+    "restartDescription": "Aplikasi perlu dimulakan semula untuk menggunakan perubahan bahasa.",
+    "restart": "Mula Semula Sekarang",
+    "later": "Kemudian",
+    "translationUnavailableTitle": "Terjemahan tidak tersedia",
+    "translationUnsupportedOnThisIos": "Versi iOS anda tidak dapat menterjemah ke {{language}}, jadi bahasa Inggeris dipaparkan sebagai ganti. Mengemas kini iOS akan membolehkannya.",
+    "switchingCancel": "Hentikan pertukaran bahasa",
+    "switchFailedTitle": "Tidak dapat bertukar ke {{language}}",
+    "switchFailedBody": "Pek terjemahan {{language}} tidak dapat disediakan, jadi anda masih menggunakan {{previous}}. Ia mungkin masih sedang dimuat turun. Cuba lagi sebentar nanti.",
+    "switchTimedOutBody": "Penyediaan {{language}} mengambil masa terlalu lama, jadi anda masih menggunakan {{previous}}. Muat turun mungkin selesai di latar belakang. Cuba lagi sebentar lagi.",
+    "switchUnsupportedBody": "Versi iOS ini tidak dapat menterjemah ke {{language}}, jadi anda masih menggunakan {{previous}}.",
+    "switchDeviceUnsupportedBody": "Peranti ini tidak dapat menterjemah artikel berita ke mana-mana bahasa, jadi aplikasi menggunakan bahasa Inggeris. {{language}} akan membiarkan artikel tidak diterjemah.",
+    "translationUnavailableOnThisDevice": "Peranti ini tidak dapat menterjemah artikel berita ke {{language}}. Bahasa Inggeris dipaparkan sebagai ganti.",
+    "phoneGuideBody": "Tidak dapat menterjemah artikel ke bahasa anda? Tambah bahasa itu dalam tetapan telefon anda dahulu.",
+    "phoneGuideWatch": "Tonton"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Sahkan pengesahan",
+    "attestationVerifyButton": "Jalankan pengesahan",
+    "attestationVerifying": "Mengesahkan…",
+    "attestationRerun": "Jalankan semula",
+    "attestationVerdictFailed": "Pengesahan gagal",
+    "attestationVerdictIncomplete": "Disahkan sebahagian",
+    "attestationVerdictVerified": "Disahkan",
+    "attestationVerdictFailedDetail": "Ada sesuatu yang tidak sah. Data anda masih disulitkan, tetapi perkakasan tidak dapat disahkan.",
+    "attestationVerdictIncompleteDetail": "Setiap semakan yang kami jalankan telah lulus. Ada semakan yang tidak dijalankan langsung, dan ia disenaraikan di bawah sebagai tidak disemak.",
+    "attestationError": "Tidak dapat mengambil laporan pengesahan. Semak sambungan anda dan cuba lagi.",
+    "attestationNotRunYet": "Belum dijalankan.",
+    "attestationFailOpenNotice": "Keputusan ini dipaparkan untuk ketelusan dan belum menyekat apa-apa.",
+    "attestationCheckQuoteStructure": "Petikan (quote) berstruktur betul sebagai Intel TDX",
+    "attestationCheckReportDataKey": "Kunci penyulitan dikomitkan dalam petikan",
+    "attestationCheckFreshness": "Petikan adalah baharu (bukan ulangan)",
+    "attestationCheckSigningAlgo": "Algoritma tandatangan sepadan dengan kunci",
+    "attestationCheckQeReportSignature": "Enklaf penjana petikan ditandatangani oleh Intel",
+    "attestationCheckAttestationKeyBinding": "Kunci tandatangan diikat kepada enklaf penjana petikan",
+    "attestationCheckQuoteSignature": "Tandatangan petikan sah",
+    "attestationCheckPckChain": "Rantai sijil Intel sah",
+    "attestationCheckRootCaPin": "Rantai disambungkan kepada sijil akar Intel",
+    "attestationCheckTcbStatus": "Tahap tampalan platform adalah terkini",
+    "attestationCheckGpuAttestation": "Pengesahan GPU",
+    "attestationNotCheckedLabel": "tidak disemak",
+    "attestationGpuNotice": "Keputusan bertandatangan NVIDIA menunjukkan GPU NVIDIA tulen menjawab semakan ini. Ia tidak menunjukkan GPU tersebut dipasang pada perkakasan selamat.",
+    "attestationScopeNotice": "Ini menyemak AI awan yang Mera gunakan sekarang. Lulus di sini tidak meliputi setiap permintaan yang Mera buat.",
+    "title": "Protokol Mera",
+    "webSearchTitle": "Carian web dalam sembang",
+    "extractedMetadataPanelHeading": "Metadata yang diekstrak",
+    "extractedMetadataEventTypeLabel": "Jenis acara",
+    "extractedMetadataPlacesLabel": "Tempat",
+    "extractedMetadataEntitiesLabel": "Entiti",
+    "extractedMetadataCaption": "Diekstrak oleh AI, bukan fakta yang disahkan",
+    "ramLabel": "RAM 6GB+",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "Cip A15 atau lebih baharu",
+    "modeUpdatedOnDeviceTitle": "Beralih ke pada telefon",
+    "modeUpdatedOnDeviceDescription": "Mera AI kini berjalan pada telefon anda. Berita masih datang dari pelayan Mera.",
+    "modeUpdatedCloudTitle": "Beralih ke awan",
+    "modeUpdatedCloudDescription": "Protokol Mera kini menggunakan inferens awan yang disulitkan hujung ke hujung.",
+    "settingUpdateFailedTitle": "Kemas kini gagal",
+    "settingUpdateFailedDescription": "Gagal mengemas kini mod pemprosesan. Sila cuba lagi.",
+    "deleteFailedTitle": "Tidak dapat memadam",
+    "deleteFailedDescription": "Model tidak dipadam. Cuba lagi.",
+    "loadFailedDescription": "Gagal memuatkan tetapan Protokol Mera.",
+    "loadFailedTitle": "Muat gagal",
+    "speedTitle": "Kelajuan pada telefon ini",
+    "speedResetNote": "Diukur semasa penyegerakan terakhir anda. Dikosongkan apabila apl dimulakan semula.",
+    "bgRefreshTitle": "Segar semula latar belakang",
+    "bgRefreshCloudIos": "Mera mendapat artikel baharu semasa apl ditutup dan mula menyusunnya untuk anda. Telefon anda menentukan bila ini berlaku. Ia mungkin tidak berjalan dalam Mod Kuasa Rendah atau apabila Segarkan Apl Latar Belakang dimatikan. Ia menggunakan sebahagian bateri dan data, serta sebahagian bacaan harian Mera untuk anda. Ini tidak mengubah Sandaran. Tiada data dikongsi melebihi apa yang Mera sedia gunakan semasa apl dibuka.",
+    "bgRefreshCloudAndroid": "Mera mendapat artikel baharu semasa apl ditutup dan mula menyusunnya untuk anda. Telefon anda menentukan bila ini berlaku. Ia mungkin tidak berjalan apabila Penjimat Bateri dihidupkan. Ia menggunakan sebahagian bateri dan data, serta sebahagian bacaan harian Mera untuk anda. Ini tidak mengubah Sandaran. Tiada data dikongsi melebihi apa yang Mera sedia gunakan semasa apl dibuka.",
+    "bgRefreshOnDevice": "Mera mendapat artikel baharu semasa apl ditutup. Telefon anda menyusunnya apabila anda membuka apl. Ia menggunakan sedikit bateri dan data. Ini tidak mengubah Sandaran.",
+    "cantRun": "Telefon ini tidak dapat menjalankannya",
+    "chatGroup": "Sembang",
+    "encrypted": "Disulitkan. Mera tidak dapat membacanya.",
+    "webSearchShort": "Hanya perkataan carian yang keluar dari telefon anda, melalui pelayan Mera. Enjin carian tidak tahu siapa anda.",
+    "whileClosed": "Semasa Mera ditutup",
+    "modelRowReady": "{{name}}, {{size}}, dimuat turun",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Lesen: Apache 2.0",
+    "downloadAction": "Muat turun ({{size}})",
+    "downloadingOf": "Memuat turun {{done}} daripada {{total}} GB",
+    "cancelDownloadAction": "Batal muat turun",
+    "tryAgain": "Cuba lagi",
+    "cellularTitle": "Muat turun menggunakan data mudah alih?",
+    "cellularBody": "Ini menggunakan {{size}} data.",
+    "cellularConfirm": "Muat turun",
+    "cellularWait": "Tunggu Wi-Fi",
+    "freeUpToDownload": "Kosongkan {{size}} untuk memuat turun.",
+    "errorFinish": "Muat turun tidak selesai. Cuba lagi.",
+    "errorFile": "Sebahagian muat turun tidak sampai dengan betul. Cuba lagi.",
+    "errorSpace": "Ruang tidak mencukupi. Kosongkan {{size}} dan cuba lagi.",
+    "speedRanking": "Susunan: {{seconds}} s setiap artikel",
+    "speedNotes": "Sebab: {{seconds}} s setiap artikel",
+    "nativeDeviceNotEligible": "Telefon ini tidak menyokong {{name}}.",
+    "nativeNotEnabled": "Hidupkan {{name}} dalam Tetapan untuk menggunakannya.",
+    "nativeNotReady": "{{name}} masih bersedia. Cuba lagi nanti.",
+    "nativeAppLanguage": "{{name}} belum menyokong bahasa Mera semasa.",
+    "nativeDeviceLanguage": "{{name}} belum menyokong bahasa telefon ini.",
+    "nativeOsTooOld": "{{name}} memerlukan versi perisian telefon ini yang lebih baharu.",
+    "nativeUnknown": "{{name}} tidak tersedia buat masa ini.",
+    "speedLoad": "Masa muat: {{seconds}} s",
+    "speedRefused_other": "{{name}} menolak {{count}} permintaan",
+    "modelsWaitingNative": "Mera menggunakan Awan persendirian sehingga {{name}} sedia.",
+    "relevanceTitle": "Model perkaitan Mera",
+    "modelQueued": "Menunggu untuk dimuat turun",
+    "deleteModelTitle": "Padam {{name}}?",
+    "deleteRelevanceBody": "Ini membuang {{size}} daripada telefon ini. Mera akan menggunakan Awan persendirian.",
+    "nativeNeedsUpdate": "{{name}} memerlukan kemas kini sistem. Semak kemas kini dalam Tetapan.",
+    "builtInReady": "Sedia pada telefon ini",
+    "builtInRequirement": "{{name}} pada telefon ini",
+    "notesGroup": "Sebab",
+    "skipNotesTitle": "Langkau sebab",
+    "skipNotesHelp": "Mera menyusun berita anda tanpa menulis sebab setiap artikel berada dalam Suapan anda. Artikel baharu muncul lebih cepat.",
+    "fallbackNoticeTitle": "Mera menggunakan Awan persendirian buat masa ini",
+    "fallbackNoticeBody": "Pada telefon ini tidak tersedia buat masa ini. Buka Tetapan, kemudian Protokol Mera, untuk melihat sebabnya.",
+    "howRuns": "Cara Mera berjalan",
+    "helpLabel": "Mengenai {{topic}}",
+    "inUseCloud": "Mera menggunakan Awan persendirian sehingga ini disediakan.",
+    "onPhoneIntro": "Mera AI berjalan pada telefon ini, dengan bacaan tanpa had.",
+    "stepModelTitle": "Mera AI untuk telefon ini",
+    "stepOnTitle": "Jalankan pada telefon ini",
+    "stepChatTitle": "Sembang Mera",
+    "turnOn": "Hidupkan",
+    "chatInCloudTitle": "Guna Awan persendirian untuk sembang",
+    "chatInCloudNote": "Model yang lebih mampu untuk sembang, dengan carian web dan semakan fakta. Ia berjalan dalam Awan persendirian, disulitkan, jadi Mera tidak dapat membacanya. Suapan anda kekal pada telefon ini.",
+    "webSearchLine": "Hanya perkataan carian yang keluar dari telefon anda.",
+    "helpWebSearchOff": "Matikan ini dan Sembang Mera tidak akan mencari di web.",
+    "skipNotesLine": "Artikel baharu muncul lebih cepat.",
+    "bgRefreshLine": "Mendapat artikel baharu semasa Mera ditutup.",
+    "cantRunHelpTitle": "Apa yang diperlukan oleh Pada telefon ini",
+    "cantRunHelpIntro": "Pada telefon ini memerlukan semua ini. Mera terus berjalan dalam Awan persendirian.",
+    "thisPhoneValue": "Telefon ini: {{value}}",
+    "checkMet": "dipenuhi",
+    "checkNotMet": "tidak dipenuhi",
+    "helpModesCloud": "Awan persendirian: Mera AI berjalan pada pelayan selamat, disulitkan, jadi Mera tidak dapat membaca data anda. Pelan anda menentukan berapa banyak Mera membaca setiap hari.",
+    "helpModesPhone": "Pada telefon ini: Mera AI berjalan pada telefon anda, dan bacaan tidak terhad. Berita masih datang dari pelayan Mera. Ciri ini dalam Beta.",
+    "helpModesVerify": "Sahkan pengesahan menyemak tandatangan Intel pada laporan awan, dan bahawa data anda disulitkan kepada kunci dalam laporan itu.",
+    "attestationCheckDeployedSoftware": "Proksi sepadan dengan konfigurasi awam NEAR",
+    "attestationDeployedSoftwareNotice": "Ini menunjukkan imej proksi yang NEAR katakan telah dipasangnya. Ia tidak menunjukkan apa yang dilakukan perisian itu terhadap data anda.",
+    "attestationStatusPassed": "lulus",
+    "attestationStatusFailed": "gagal",
+    "attestationModelError": "Tidak dapat mengambil laporan model ini.",
+    "attestationDetailsTitle": "Butiran",
+    "attestationDetailCheckedAt": "Disemak pada",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Kunci penyulitan",
+    "attestationDetailAlgorithm": "Algoritma",
+    "attestationDetailComposeHash": "Hash compose",
+    "attestationDetailOsImageHash": "Hash imej OS (dilaporkan, tidak disemak)",
+    "attestationDetailPatchLevel": "Tahap tampalan platform",
+    "attestationDetailGpuCount": "GPU",
+    "attestationDetailProxyImage": "Imej proksi",
+    "attestationDetailComposeFile": "Fail compose",
+    "attestationDetailComposeTag": "Tag compose",
+    "attestationDetailComposeCommit": "Commit compose",
+    "attestationCopyDetails": "Salin butiran",
+    "attestationCopied": "Disalin",
+    "providers": {
+      "openA11y": "Buka laman web {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Eksport sejarah bacaan",
+    "exportHistoryDescription": "30 hari terakhir dalam format JSON: artikel, penerbitan, dan purata masa dari penerbitan hingga dibaca",
+    "exportHistorySubject": "Sejarah bacaan Mera saya (JSON)",
+    "exporting": "Mengeksport…",
+    "exportHistoryEmptyTitle": "Tiada apa untuk dieksport lagi",
+    "exportHistoryEmptyDescription": "Anda tidak membaca sebarang artikel dalam 30 hari terakhir.",
+    "factsModalDescription": "Memadam fakta yang anda tambah dan topik yang dijana daripadanya. Tempat yang disimpan bersama fakta anda turut dipadam. Tempat yang anda tambah secara manual kekal. Fakta anda disimpan pada peranti ini, bukan pada pelayan Mera. Frasa topik dihantar apabila anda mendapatkan berita dan disimpan dalam cache pada pelayan kami tanpa ID pengguna, jadi tiada rekod di situ yang menunjukkan ia milik anda. Suapan artikel anda turut dipadam kerana ia dibina daripada topik ini.",
+    "viewingHistoryModalDescription": "Memadam log tempatan artikel yang telah anda buka. Kad \"Penerbitan yang anda baca\" pada tab Sumber dan sejarah setiap penerbitan akan ditetapkan semula kepada kosong. Cerita yang telah anda baca mungkin muncul semula dalam Suapan anda. Tiada perkara lain yang terjejas, dan tiada data pelayan disentuh kerana pelayan Mera tidak pernah menyimpan data ini.",
+    "deletedTitle": "Data Dipadam",
+    "deletedDescription": "Data yang dipilih telah berjaya dipadam.",
+    "errorTitle": "Ralat",
+    "errorDescription": "Gagal memadam data. Sila cuba lagi.",
+    "keeps": {
+      "title": "Apa yang Mera simpan tentang anda",
+      "plan": "Pelan anda. Rekod pembayaran daripada App Store atau Google Play disimpan selagi undang-undang memerlukannya.",
+      "signInRecordIos": "Rekod log masuk untuk telefon ini, dipadam bersama akaun anda. Semakan Apple bahawa ini aplikasi yang sah tidak disimpan.",
+      "signInRecordAndroid": "Rekod log masuk untuk telefon ini, bukan ID telefon anda, dipadam bersama akaun anda. Semakan Google bahawa ini aplikasi yang sah tidak disimpan.",
+      "signInRecordGeneric": "Rekod log masuk untuk telefon ini, dipadam bersama akaun anda. Semakan Apple atau Google bahawa ini aplikasi yang sah tidak disimpan.",
+      "usage": "Berapa banyak teks disulitkan yang Mera hantar untuk dibaca bagi pihak anda setiap hari dan dalam berapa permintaan (bukan teks itu sendiri), berapa banyak artikel dihantar ke telefon ini setiap hari, bila anda mencapai bacaan harian pelan anda, dan hari mana anda menggunakan Mera. Disimpan selama 90 hari. Log masuk tidak menyimpan alamat IP atau butiran pelayar.",
+      "topics": "Frasa topik, disimpan mengikut teksnya sahaja tanpa sebarang pautan kepada anda, dan dipadam selepas 14 hari tidak digunakan.",
+      "privacyLink": "Baca dasar privasi"
+    },
+    "backupHint": "Salinan disulitkan, supaya telefon baharu tidak bermula dari sifar",
+    "clearHistoryHint": "Pada telefon ini",
+    "clearHistoryTitle": "Kosongkan sejarah bacaan",
+    "clearProfileHint": "Fakta anda, topiknya dan tempat yang disimpan bersamanya",
+    "clearProfileTitle": "Kosongkan profil",
+    "deleteAccountHint": "Akaun anda dan semua yang Mera simpan pada telefon ini. Langganan kedai akan terus berjalan sehingga anda membatalkannya dalam App Store atau Google Play. Tindakan ini tidak boleh dibatalkan.",
+    "deleteGroup": "Padam",
+    "exportHint": "30 hari terakhir, dalam format JSON",
+    "intro": "Sandarkan apa yang Mera simpan pada telefon ini, lihat, bawa bersama anda, atau padamkannya.",
+    "lookAndTake": "Lihat dan bawa",
+    "askBeforeTopicDelete": "Tanya sebelum memadam topik",
+    "askBeforeTopicDeleteHint": "Mera meminta anda mengesahkan setiap kali anda memadam topik daripada salah satu fakta anda.",
+    "exportHistoryWindowNote_other": "Eksport ini hanya meliputi {{count}} hari terakhir bacaan. Entri yang lebih lama dipadam secara automatik daripada peranti ini dan tidak pernah dihantar ke pelayan Mera.",
+    "meterTitle": "Data pada telefon ini",
+    "meterLine": "Mera menggunakan {{used}}. {{free}} percuma pada telefon ini.",
+    "meterUsedOnly": "Mera menggunakan {{used}}.",
+    "meterDatabase": "Artikel dan profil",
+    "meterBackup": "Salinan sandaran"
+  },
+  "backup": {
+    "title": "Sandaran",
+    "errorTitle": "Ada sesuatu yang tidak kena",
+    "errorDescription": "Itu tidak berjaya. Semak sambungan anda dan cuba lagi.",
+    "working": "Sedang memproses…",
+    "continue": "Teruskan",
+    "offDescription": "Salinan disulitkan bagi profil, artikel tersimpan dan sejarah anda, supaya telefon baharu tidak bermula dari sifar. Hanya kod pemulihan anda boleh membukanya.",
+    "adoptTitle": "Masukkan kod pemulihan anda",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Kod itu tidak betul",
+    "codeWrong": "Semak sekali lagi. Setiap aksara penting kecuali jarak dan huruf besar.",
+    "codeTitle": "Kod pemulihan anda",
+    "codeDescription": "Tulis ini dan simpan di tempat yang selamat. Ini satu-satunya perkara yang boleh membuka sandaran anda. Jika anda kehilangannya, tiada sesiapa boleh memulihkan data anda, termasuk kami.",
+    "shareCode": "Kongsi atau simpan kod",
+    "codeSaved": "Saya telah menyimpan kod pemulihan saya",
+    "whereTitle": "Di mana hendak menyimpannya",
+    "whereDescription": "Salinan itu disulitkan dengan cara apa pun. Ini hanya menentukan siapa yang menyimpannya.",
+    "icloud": "iCloud",
+    "icloudReady": "Menggunakan storan iCloud anda",
+    "icloudUnavailable": "Log masuk ke iCloud pada peranti ini untuk menggunakan ini",
+    "icloudHiddenFolder": "Dalam storan iCloud peribadi aplikasi ini, bukan dalam fail iCloud Drive anda",
+    "drive": "Google Drive",
+    "driveReady": "Menggunakan storan Google Drive anda",
+    "driveConnect": "Ketik untuk menyambungkan akaun Google anda",
+    "driveHiddenFolder": "Dalam storan tersembunyi aplikasi Drive. Anda tidak akan melihatnya antara fail anda, hanya di bawah tetapan Drive, Urus aplikasi.",
+    "driveFailedTitle": "Tidak dapat menyambung Google Drive",
+    "driveFailed": "Google tidak dapat log masuk anda. Cuba lagi sebentar.",
+    "driveMisconfigured": "Log Masuk Google tidak disediakan untuk versi aplikasi ini.",
+    "drivePlayServices": "Peranti ini memerlukan perkhidmatan Google Play yang terkini untuk menggunakan Drive.",
+    "whenTitle": "Kekerapan",
+    "cadence": {
+      "off": "Mati",
+      "daily": "Setiap hari",
+      "weekly": "Setiap minggu",
+      "manual": "Hanya apabila saya ketik"
+    },
+    "cadenceHint": {
+      "daily": "Kira-kira sekali sehari, biasanya pada waktu malam",
+      "weekly": "Kira-kira sekali seminggu, biasanya pada waktu malam",
+      "manual": "Tiada apa berjalan secara sendiri"
+    },
+    "statusProvider": "Membuat sandaran ke {{provider}}",
+    "statusLast": "Sandaran terakhir {{when}}",
+    "statusNever": "Belum ada sandaran disimpan",
+    "statusStale": "Sandaran terakhir anda berusia {{days}} hari. Simpan salinan baharu.",
+    "runNow": "Buat sandaran sekarang",
+    "runNowHint": "Gunakan ini jika sandaran automatik belum berjalan",
+    "restore": "Pulihkan daripada sandaran",
+    "restoreEmpty": "Tiada sandaran dijumpai di sini. Jika anda sebelum ini menggunakan akaun Google atau iCloud yang berbeza, log masuk dengan akaun itu sebaliknya.",
+    "restoreConfirmTitle": "Gantikan data pada peranti ini?",
+    "restoreConfirmDescription": "Fakta, topik, artikel tersimpan dan sejarah bacaan anda pada telefon ini akan digantikan dengan apa yang ada dalam sandaran. Sembang anda kekal seperti sedia ada. Anda tidak boleh membatalkan ini. Akaun dan langganan anda tidak terjejas.",
+    "restoreConfirmAction": "Gantikan",
+    "turnOff": "Matikan sandaran",
+    "turnOffConfirm": "Sandaran akan berhenti dan peranti ini melupakan kod pemulihan anda. Salinan yang telah anda simpan kekal di tempatnya, dan anda memerlukan kod yang anda tulis untuk membukanya semula.",
+    "turnOffAction": "Matikan",
+    "doneTitle": "Sandaran selesai",
+    "doneDescription_other": "{{count}} item disimpan.",
+    "restoredTitle": "Pemulihan selesai",
+    "restoredDescription_other": "{{count}} item dipulihkan ke peranti ini.",
+    "backgroundRestricted": "Segarkan Apl di Latar Belakang dimatikan, jadi sandaran tidak boleh berjalan sendiri. Gunakan Sandar sekarang, atau hidupkannya dalam tetapan peranti anda.",
+    "restoreWhereTitle": "Di manakah sandaran anda",
+    "restoreWhereDescription": "Pilih tempat anda menyimpannya. Anda akan melihat apa yang ada di situ sebelum apa-apa diganti.",
+    "restartNeeded": "Data anda sudah kembali. Tutup dan buka semula apl untuk melihatnya.",
+    "statusFromCloud": "Sandaran terakhir {{when}}, ditemui dalam {{provider}}",
+    "statusFailed": "Sandaran terakhir gagal pada {{when}}",
+    "accepted": "Diterima",
+    "change": "Tukar",
+    "codeSavedHint": "Disimpan. Ketik Tunjuk untuk melihatnya semula.",
+    "finish": "Selesaikan persediaan",
+    "foundDate": "Sandaran dari {{date}}",
+    "foundIn": "Ditemui dalam {{place}}",
+    "restoreBody": "Telefon baharu? Bawa balik sandaran yang anda buat sebelum ini. Anda perlukan kod pemulihannya.",
+    "restoreCodeHint": "Kod yang anda tulis semasa menyediakan sandaran.",
+    "restoreReplaces": "Menggantikan profil, artikel yang disimpan dan sejarah pada telefon ini.",
+    "restoringHint": "Biarkan Mera terbuka pada Wi-Fi. Ini mengambil masa satu atau dua minit.",
+    "restoringTitle": "Memulihkan data anda",
+    "schedule": "Jadual: {{cadence}}",
+    "show": "Tunjuk",
+    "startRestoring": "Mula memulihkan",
+    "stepSaved": "Disimpan",
+    "where": "Di mana",
+    "restoreSourceIcloud": "Sandaran yang dibuat pada iPhone yang log masuk ke iCloud ini",
+    "restoreSourceDrive": "Sandaran yang dibuat pada mana-mana telefon, iPhone atau Android"
+  },
+  "preferences": {
+    "notifications": "Pemberitahuan",
+    "meraProtocol": "Protokol Mera",
+    "privacyPolicy": "Dasar Privasi",
+    "termsOfService": "Syarat Perkhidmatan",
+    "contentPolicy": "Dasar Kandungan",
+    "support": "Hubungi sokongan",
+    "faq": "Soalan Lazim",
+    "reportBug": "Laporkan pepijat",
+    "deleteAccount": "Padam akaun",
+    "logout": "Log keluar",
+    "signOutModalTitle": "Log Keluar",
+    "signOutConfirm": "Log keluar akan memadam semua yang disimpan pada peranti ini: artikel yang disimpan, sejarah bacaan, cerita yang dijejak dan pemperibadian. Anda perlu log masuk semula untuk guna Mera.",
+    "signOut": "Log Keluar",
+    "continue": "Teruskan",
+    "finalConfirmation": "Pengesahan Akhir",
+    "absolutelySure": "Adakah anda pasti sepenuhnya?",
+    "yesDeleteAccount": "Ya, Padam Akaun",
+    "deletionFailedTitle": "Pemadaman Gagal",
+    "deletionFailedDescription": "Berlaku masalah semasa memadam akaun anda. Sila cuba lagi.",
+    "deleteAccountConfirmGrace": "Akaun anda akan dijadualkan untuk dipadam dan dipadam sepenuhnya selepas 30 hari. Telefon ini tidak boleh log masuk ke dalamnya lagi. Anda tidak boleh buat asal tindakan ini.",
+    "deleteAccountWarningGrace": "⚠️ Selepas 30 hari, data akaun anda akan dibuang secara kekal. Rekod pembilan disimpan selama 8 tahun selepas kali terakhir ia berubah, untuk tujuan perakaunan. Anda tidak boleh buat asal tindakan ini.",
+    "finalConfirmationBodyGrace": "Ini menjadualkan akaun anda untuk dipadam secara kekal dalam 30 hari.",
+    "accountDeletionScheduledTitle": "Pemadaman Dijadualkan",
+    "accountDeletionScheduledDescription": "Akaun anda akan dipadam secara kekal dalam 30 hari.",
+    "signedOutTitle": "Sudah Log Keluar",
+    "signedOutDescription": "Anda telah berjaya log keluar.",
+    "logoutFailedTitle": "Log Keluar Gagal",
+    "logoutFailedDescription": "Berlaku masalah semasa log keluar. Sila cuba lagi.",
+    "rateApp": "Nilai Mera News"
+  },
+  "settings": {
+    "groupHelp": "Bantuan",
+    "groupAccount": "Akaun",
+    "languageRow": "Bahasa"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Fakta Dipadam",
+    "factDeletedDescription": "Fakta dan topik yang dijejaknya telah dibuang.",
+    "deleteFailedTitle": "Pemadaman Gagal",
+    "deleteFailedDescription": "Fakta tidak dapat dipadam. Sila cuba lagi.",
+    "deleteFactTitle": "Padam Fakta",
+    "deleteFactConfirm": "Adakah anda pasti mahu memadam fakta ini?",
+    "deleteFactWarning": "Topiknya dan cerita yang ditemuinya juga akan hilang, dan Mera berhenti mencari berita tentangnya.",
+    "yesDelete": "Ya, Padam",
+    "addTopic": "Tambah topik",
+    "addTopicDescription": "Sila masukkan topik yang anda mahu jejaki untuk fakta ini. Apl ini mencari berita berdasarkan topik anda dan memahami kaitannya berdasarkan fakta tersebut.",
+    "addTopicPlaceholder": "cth. Peraturan AI di Eropah",
+    "adding": "Menambah...",
+    "generateMoreTopicsFailedTitle": "Penjanaan topik gagal",
+    "generateMoreTopicsFailedDescription": "Topik baharu tidak dapat dijana. Sila cuba lagi.",
+    "starterPlan": "Pelan Permulaan",
+    "individualPlan": "Pelan Individu",
+    "professionalPlan": "Pelan Profesional",
+    "retryTopicGeneration": "Cuba lagi"
+  },
+  "errors": {
+    "somethingWentWrong": "Ada sesuatu yang tidak kena",
+    "unexpectedError": "Kami menghadapi ralat tidak dijangka. Sila cuba lagi.",
+    "failedToLoad": "Gagal dimuatkan",
+    "errorLoadingContent": "Ralat semasa memuatkan kandungan",
+    "networkError": "Tidak dapat menyambung ke pelayan. Semak sambungan anda dan cuba lagi.",
+    "feedError": "Suapan anda tidak dapat dimuatkan. Sila cuba lagi.",
+    "accountRestricted": "Akaun Disekat",
+    "accountRestrictedDescription": "Akaun anda telah disekat. Sila hubungi sokongan.",
+    "scoring": {
+      "offline": {
+        "title": "Anda di luar talian",
+        "message": "Kami tidak dapat mencapai pelayan untuk memilih berita untuk anda. Semak sambungan anda, suapan akan dikemas kini sendiri apabila anda kembali dalam talian."
+      },
+      "server": {
+        "title": "Perkhidmatan tidak tersedia",
+        "message": "Kami tidak dapat mencapai perkhidmatan berita. Ini biasanya sekejap, kami akan terus mencuba dan suapan anda akan dikemas kini sendiri."
+      },
+      "generic": {
+        "title": "Suapan anda tidak dapat dikemas kini",
+        "message": "Ada sesuatu yang tidak kena semasa memilih berita untuk anda. Kami akan terus mencuba, tarik ke bawah untuk muat semula jika masalah berterusan."
+      }
+    },
+    "accountRestrictedContact": "Hantar mesej kepada sokongan",
+    "networkErrorBody": "Tidak dapat menyambung. Sila semak sambungan internet anda.",
+    "networkErrorTitle": "Ralat Rangkaian"
+  },
+  "download": {
+    "modelDownloading": "Memuat turun model Mera",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Muat turun selesai",
+    "failedTitle": "Muat turun gagal",
+    "failedConnection": "Semak sambungan anda dan cuba lagi.",
+    "failedServer": "Pelayan muat turun ada masalah. Cuba lagi kemudian.",
+    "failedDamaged": "Muat turun itu rosak. Cuba lagi.",
+    "onDeviceReady": "Mera kini berjalan pada telefon ini.",
+    "failedSpace": "Ruang pada telefon ini tidak mencukupi. Kosongkan ruang dan cuba lagi.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Model perkaitan Mera sudah ada pada telefon ini."
+  },
+  "chat": {
+    "startingChat": "Memulakan sembang...",
+    "loadingModel": "Memuatkan model AI...",
+    "loadingModelProgress": "Memuatkan model AI... {{percent}}%",
+    "reloadingModel": "Memuat semula model AI... {{percent}}%",
+    "inferenceError": "Kami sedang menghadapi masalah untuk berhubung dengan perkhidmatan inferens Mera sekarang. Sila cuba lagi sebentar lagi.",
+    "send": "Hantar",
+    "streamingLabels": {
+      "adaptingFeed": "Menyesuaikan suapan",
+      "analyzing": "Menganalisis",
+      "buildingProfile": "Membina profil",
+      "calibrating": "Menentukur",
+      "connectingDots": "Menghubungkan titik",
+      "contextualizing": "Menilai konteks",
+      "detectingPatterns": "Mengesan corak",
+      "discoveringThemes": "Mencari tema",
+      "evaluatingSignals": "Menilai isyarat",
+      "learningPreferences": "Mempelajari pilihan",
+      "mappingInterests": "Memetakan minat",
+      "optimizing": "Mengoptimumkan",
+      "personalizing": "Memperibadikan",
+      "processing": "Memproses",
+      "refiningTaste": "Memperhalusi citarasa",
+      "synthesizing": "Mensintesis",
+      "tuningRelevance": "Menala perkaitan",
+      "understanding": "Memahami",
+      "updatingModel": "Mengemas kini model",
+      "weighingTopics": "Menimbang topik"
+    },
+    "hideKeyboard": "Sembunyikan papan kekunci",
+    "stop": "Henti",
+    "stopped": "Dihentikan",
+    "replyLeakFallback": "Baik. Ada apa-apa lagi yang ingin anda tambah?",
+    "replyProcessFallback": "Maaf, saya tidak dapat memprosesnya. Boleh anda ulang?",
+    "cloudOnlyNotice": "Ini memerlukan awan persendirian Mera. Anda boleh tukar dalam Tetapan, di bawah Protokol Mera.",
+    "onDeviceBetaNote": "Pada telefon ini masih Beta, jadi jawapan mungkin lebih perlahan atau kurang tepat.",
+    "statusWarming": "Sedang dipanaskan",
+    "statusReady": "Sedia",
+    "statusError": "Ralat",
+    "turnNoAnswer": "Saya tidak dapat melakukannya. Cuba tanya dengan cara lain.",
+    "turnFailed": "Itu tidak selesai. Cuba lagi.",
+    "tryingAgain": "Mencuba semula",
+    "factRemovedLine": "Saya membuang {{facts}} kerana saya tidak dapat mencari topik berita. Apa yang anda mahu saya simpan sebagai gantinya?",
+    "turnInterrupted": "Jawapan Mera terhenti apabila anda keluar dari aplikasi.",
+    "replyUnfinished": "Belum selesai"
+  },
+  "personaChat": {
+    "introMessage": "Hai, saya Mera.\n\nCeritakan tentang kehidupan anda: di mana anda tinggal, apa kerja anda, siapa yang anda sayangi. Saya akan cari berita yang memberi kesan kepada anda. Apa-apa lagi yang anda suka, kita boleh ikuti sebagai cerita.\n\nKongsi sebanyak atau sedikit yang anda mahu. Apa yang anda ceritakan kekal pada telefon ini. Tiada sesiapa mempunyai akses kepada data anda kecuali anda."
+  },
+  "floatingChat": {
+    "close": "Tutup",
+    "title": "Mera",
+    "aboutThisStory": "TENTANG CERITA INI",
+    "earlierConversation": "Perbualan sebelum ini",
+    "factSavedTitle": "Disimpan ke persona anda",
+    "factDeletedTitle": "Dibuang daripada persona anda",
+    "factUpdatedTitle": "Pilihan dikemas kini",
+    "chipAddLocation": "Tambah di mana saya tinggal",
+    "chipAddLocationMessage": "Saya mahu beritahu anda di mana saya tinggal",
+    "chipShowFacts": "Tunjukkan fakta saya",
+    "chipShowFactsMessage": "Apa yang anda tahu tentang saya setakat ini?",
+    "chipHelpSetup": "Bantu saya sediakan",
+    "chipHelpSetupMessage": "Bantu saya sediakan persona saya",
+    "chipDataHandling": "Bagaimana data saya diuruskan?",
+    "chipDataHandlingMessage": "Bagaimana Mera menguruskan data saya?",
+    "newChat": "Sembang baharu",
+    "inputPlaceholder": "Taip mesej...",
+    "viewPreviousMessages": "Lihat mesej sebelumnya",
+    "requestUnblock": {
+      "button": "Minta nyahsekat",
+      "pendingButton": "Menunggu semakan",
+      "refreshButton": "Muat semula",
+      "modalTitle": "Minta nyahsekat akaun",
+      "warningText": "Sejarah sembang yang membawa kepada sekatan ini akan dihantar kepada pasukan kami untuk semakan. Jika pelanggaran didapati serius, akaun anda mungkin ditamatkan. Sila terangkan apa yang berlaku di bawah.",
+      "feedbackPlaceholder": "Beritahu kami apa yang berlaku dan mengapa akaun anda patut dinyahsekat...",
+      "submit": "Hantar permintaan",
+      "submitting": "Menghantar...",
+      "submittedConfirmation": "Permintaan anda telah dihantar dan sedang menunggu semakan. Kami akan menyemak semula status anda apabila anda ketik Muat semula.",
+      "alreadyPending": "Anda sudah mempunyai permintaan nyahsekat yang sedang menunggu semakan.",
+      "error": "Permintaan anda tidak dapat dihantar. Sila cuba lagi."
+    },
+    "topicGenFailed": "Topik untuk ini tidak dapat dijana.",
+    "topicGenRetry": "Cuba lagi",
+    "aiUsageNoticeGeneral": "Mera boleh membuat kesilapan, jadi semak apa-apa yang penting.",
+    "factDeletePendingTitle": "Akan dibuang daripada persona anda",
+    "saveAsWritten": "Simpan seperti yang saya tulis",
+    "factDeleteRemove": "Buang",
+    "factDeleteKeep": "Simpan",
+    "factDeleteKept": "Tiada apa yang dibuang.",
+    "topicsSavedHint": "Topik disimpan! Ceritakan lebih lanjut tentang kehidupan anda, atau ketik {{close}} untuk mula meneroka.",
+    "guidelinesAfter": ". Jika ia mengesan salah guna, ia akan menghentikan akaun anda sehingga anda minta semakan.",
+    "guidelinesBefore": "Anda sedang bercakap dengan Mera, AI, bukan orang. Mera mematuhi ",
+    "guidelinesLink": "garis panduan kandungan",
+    "aiSubtitle": "AI, bukan orang",
+    "aboutTitle": "Tentang Mera",
+    "mayMistakes": "Mera mungkin membuat kesilapan, jadi semak berita penting di sumbernya.",
+    "cardWaitingHint": "Ketik pilihan di atas, atau taip ya",
+    "cardCancelled": "Baik, tiada yang berubah",
+    "changeUndone": "Dibatalkan",
+    "cardTapHint": "Ketik pilihan di atas."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Saya tidak mahu artikel seperti ini: \"{{title}}\". Bantu saya laraskan cadangan saya.",
+    "intro": "Apa yang boleh saya bantu? Saya boleh terangkan kenapa anda menerima cadangan ini, atau bantu anda mendapat yang lebih baik.",
+    "introArticle": "Apa yang boleh saya bantu? Saya boleh membantu menala cadangan berita anda berdasarkan artikel ini.",
+    "introLikeTuning": "Anda suka cerita ini. Beritahu saya lebih lanjut dan saya akan menala suapan anda.",
+    "introDislikeTuning": "Anda tidak suka cerita ini. Beritahu saya sebabnya dan saya akan menala suapan anda.",
+    "chipWhy": "Mengapa saya menerima cadangan ini?",
+    "chipWhyMessage": "Mengapa saya menerima cadangan ini?",
+    "chipDontWant": "Saya tidak mahu cadangan ini",
+    "chipDontWantMessage": "Saya tidak mahu cadangan ini. Apa yang patut kita ubah supaya saya berhenti menerima artikel seperti ini?",
+    "chipMoreLikeThis": "Saya mahu lebih seperti ini",
+    "chipMoreLikeThisMessage": "Saya mahu lebih banyak artikel seperti ini. Patutkah saya tambah sesuatu pada profil saya, atau ikuti sebagai cerita?",
+    "proposalTitle": "Perubahan yang dicadangkan",
+    "expectedEffects": "Kesan dijangka",
+    "proposalConfirm": "Ya, buat",
+    "proposalCancel": "Jangan sekarang",
+    "proposalApplied": "Perubahan telah digunakan",
+    "proposalCancelled": "Dibatalkan",
+    "proposalExpired": "Cadangan ini tidak lagi aktif",
+    "actionAddFact": "Tambah fakta",
+    "actionUpdateFact": "Kemas kini fakta",
+    "actionDeleteFact": "Alih keluar fakta",
+    "actionAddTopics": "Tambah topik",
+    "actionRemoveTopics": "Alih keluar topik",
+    "actionFeatureRequest": "Hantar permintaan ciri kepada pasukan Mera",
+    "actionShowLessTopic": "Tunjuk kurang topik",
+    "actionShowMoreTopic": "Tunjuk lebih topik",
+    "actionDownRank": "Turunkan kedudukan topik",
+    "actionPublicationBoost": "Tandakan penerbitan sebagai Diutamakan",
+    "actionPublicationDeprioritize": "Tunjuk kurang daripada penerbitan",
+    "actionPublicationMute": "Tandakan penerbitan sebagai Tidak diutamakan",
+    "actionSourceScopeBoost": "Utamakan sumber dari sebuah negara",
+    "actionSourceScopeDeprioritize": "Tunjuk kurang daripada sumber di sebuah negara",
+    "actionSuppress": "Tapis keluar frasa",
+    "actionPinTopic": "Semat topik",
+    "actionUnpinTopic": "Nyahsemat topik",
+    "actionRetireTopic": "Tamatkan topik",
+    "actionRetireSuppression": "Alih keluar penapis",
+    "chooseOneHint": "Pilih satu pilihan",
+    "actionSetFactPlaces": "Tukar dari mana berita untuk ini datang"
+  },
+  "publicationVisits": {
+    "badge_other": "Anda telah melawat {{publication}} {{count}} kali dalam 30 hari lepas",
+    "tooltipA11y": "Tentang sejarah bacaan",
+    "tooltipIntro": "Mera menjejaki corak bacaan anda untuk anda. Rekod itu disimpan pada peranti anda, dan pelayan Mera tidak pernah melihatnya.",
+    "tooltipLink": "Lihat semua sejarah bacaan anda di sini."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Disimpan",
+    "removedToastTitle": "Dialih keluar",
+    "saveAction": "Simpan",
+    "removeAction": "Alih keluar daripada disimpan",
+    "savedToastMessage": "Ditambah ke Baca kemudian",
+    "removedToastMessage": "Dialih keluar daripada disimpan",
+    "emptyTitle": "Belum ada apa-apa disimpan",
+    "archiveAction": "Arkib",
+    "moveToArchive": "Alih ke Arkib",
+    "moveToReadLater": "Alih ke Baca kemudian",
+    "movedToArchive": "Dialih ke Arkib",
+    "movedToReadLater": "Dialih ke Baca kemudian",
+    "archivedToastMessage": "Ditambah ke Arkib",
+    "removeShort": "Alih keluar"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Kemas kini diperlukan",
+    "updateRequiredBody": "Sila kemas kini Mera ke versi terkini untuk meneruskan.",
+    "updateCta": "Kemas kini"
+  },
+  "feedback": {
+    "submitButtonLabel": "Hantar",
+    "cancelButtonLabel": "Batal",
+    "messageLabel": "Penerangan",
+    "messagePlaceholder": "Apakah pepijatnya? Apa yang anda jangkakan?",
+    "isRequiredLabel": "(diperlukan)",
+    "successMessageText": "Terima kasih atas maklum balas anda!",
+    "addScreenshotButtonLabel": "Tambah tangkapan skrin",
+    "removeScreenshotButtonLabel": "Alih keluar tangkapan skrin",
+    "captureScreenshotButtonLabel": "Ambil tangkapan skrin",
+    "errorTitle": "Ralat",
+    "formError": "Sila isi semua medan yang diperlukan.",
+    "captureScreenshotError": "Gagal mengambil tangkapan skrin.",
+    "genericError": "Tidak dapat menghantar maklum balas kerana ralat yang tidak dijangka."
+  },
+  "observability": {
+    "title": "Pemerhatian",
+    "noteTitle": "Data anda, pada peranti anda",
+    "noteBody": "Skrin ini membaca pangkalan data Mera pada peranti secara terus. Ini ialah data yang membina suapan anda, dipaparkan di sini untuk keterlihatan dan penyahpepijatan. Pelayan Mera tidak menyimpan fakta anda, sejarah bacaan anda, atau cadangan yang dibina daripadanya.",
+    "noteExceptions": "Pengecualian: profil akaun anda (log masuk, pelan, pemberitahuan, bahasa) disegerakkan ke akaun Mera anda, jawapan yang anda hantar kepada pasukan Mera disimpan bersamanya, dan apabila AI awan dihidupkan, fakta anda disulitkan pada peranti ini sebelum dihantar untuk penilaian dan semakan topik.",
+    "noteFooter": "Nilai di sini adalah mentah dan untuk diagnosis. Baris suapan dikosongkan sendiri selepas 48 jam. Anda boleh memadam fakta, cache suapan dan sejarah tontonan anda daripada Urus Data.",
+    "articles": "Artikel",
+    "relevant": "Relevan",
+    "unscored": "Tidak dinilai",
+    "scheduler": "Penjadual",
+    "dbTables": "Data anda",
+    "table": "",
+    "rowsStatus": "Kiraan",
+    "schedulerTasks": "Tugas latar belakang",
+    "task": "Tugas",
+    "status": "Status",
+    "lastRun": "Larian terakhir",
+    "progress": "Kemajuan",
+    "noTasksYet": "Belum ada tugas didaftarkan",
+    "feed": "Suapan berita",
+    "feedFunnel": "Corong suapan",
+    "protocol": "AI pada peranti",
+    "system": "Sistem",
+    "settings": "Tetapan",
+    "noSettings": "Tiada tetapan",
+    "notLoaded": "Belum dimuatkan",
+    "never": "Tidak pernah",
+    "running": "{{count}} sedang berjalan",
+    "failed": "{{count}} gagal",
+    "pending": "{{count}} menunggu"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} daripada {{total}} baris · {{cols}} lajur",
+    "rowsAndCols": "{{rows}} baris · {{cols}} lajur",
+    "tableEmpty": "Jadual kosong",
+    "loadMore": "Muat {{count}} seterusnya",
+    "allRowsLoaded": "Semua {{count}} baris telah dimuat"
+  },
+  "sync": {
+    "fetchingTopics": "Mencari berita hari ini untuk topik anda…",
+    "checkingForUpdates": "Menyemak kemas kini…",
+    "downloadingArticles": "Memuat turun artikel…",
+    "savingArticles": "Menyimpan artikel…",
+    "analyzingRelevance": "Menganalisis kaitan…",
+    "upToDate": "Suapan anda sudah terkini",
+    "waitingForConnection": "Menunggu sambungan…",
+    "serverUnavailable": "Pelayan tidak tersedia: akan cuba semula sebentar lagi",
+    "sessionExpired": "Sesi tamat: sila log masuk semula",
+    "noTopics": "Tambah topik untuk melihat berita anda",
+    "storageFull": "Kosongkan storan peranti dan cuba lagi",
+    "syncFailed": "Kami tidak dapat memuat kandungan terkini. Tarik ke bawah untuk muat semula."
+  },
+  "personaAudit": {
+    "title": "Perubahan pada profil anda",
+    "empty": "Tiada perubahan lagi. Semasa Mera menala profil anda, setiap perubahan akan dipaparkan di sini.",
+    "revertedBadge": "Dibatalkan",
+    "revertConfirmTitle": "Batalkan perubahan ini?",
+    "revertConfirmBody": "Ini akan mengembalikan profil anda kepada keadaan sebelum perubahan ini.",
+    "revertConfirmCta": "Batalkan",
+    "revertSuccessTitle": "Perubahan dibatalkan",
+    "revertSuccessBody": "Profil anda sudah kembali seperti sebelumnya.",
+    "revertFailedTitle": "Tidak dapat membatalkan",
+    "revertFailedBody": "Perubahan ini tidak boleh dibatalkan buat masa ini.",
+    "sources": {
+      "nudge": "Cadangan",
+      "chat": "Sembang",
+      "feedback": "Maklum balas",
+      "digest": "Ringkasan",
+      "slider": "Manual",
+      "migration": "Persediaan",
+      "user": "Anda",
+      "llm": "Dikesan automatik",
+      "unknown": "Sistem"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Melaraskan berat topik",
+      "setFactWeight": "Melaraskan berat minat",
+      "setLocationWeight": "Melaraskan berat lokasi",
+      "addTopic": "Topik ditambah",
+      "addNegativeTopic": "Topik dibisukan",
+      "retireTopic": "Topik dialih keluar",
+      "suppressTopic": "Topik disekat",
+      "addSuppression": "Sekatan ditambah",
+      "setHighPriority": "Menetapkan keutamaan",
+      "setPublicationPref": "Keutamaan penerbitan",
+      "nudgeSubscribePublication": "Cadangan penerbitan",
+      "nudgeBrowseRelated": "Cadangan topik berkaitan",
+      "reassignTopic": "Topik ditugaskan semula",
+      "mergeFacts": "Minat digabungkan",
+      "revertChange": "Perubahan dibatalkan",
+      "unknown": "Perubahan persona",
+      "hygieneDeleteFact": "Fakta dialih keluar",
+      "addLocation": "Lokasi ditambah",
+      "deleteLocation": "Lokasi dialih keluar",
+      "retireSuppression": "Penapis dialih keluar",
+      "setSourceScopePref": "Melaraskan skop sumber",
+      "migrateFact": "Minat dibawa ke hadapan",
+      "setScoringOverride": "Menala cara berita anda disusun",
+      "setFactPlaces": "Menukar dari mana berita datang",
+      "setFactNewsStopped": "Berita untuk minat dihentikan"
+    },
+    "summary": {
+      "added": "Ditambah {{name}}",
+      "removed": "Dialih keluar {{name}}",
+      "muted": "Dibisukan {{name}}",
+      "countsMore": "{{name}} dikira lebih",
+      "countsLess": "{{name}} dikira kurang",
+      "pinned": "Disemat {{name}}",
+      "unpinned": "Nyahsemat {{name}}",
+      "notInterested": "Tidak berminat dengan {{name}}",
+      "showingAgain": "Memaparkan {{name}} semula",
+      "moreFrom": "Lebih banyak daripada {{name}}",
+      "cleared": "Tetapan anda untuk {{name}} dikosongkan",
+      "moreSourcesFrom": "Lebih banyak sumber daripada {{name}}",
+      "fewerSourcesFrom": "Kurang sumber daripada {{name}}",
+      "clearedSourcesFrom": "Tetapan anda untuk sumber daripada {{name}} dikosongkan",
+      "carriedOver": "{{name}} dibawa ke hadapan",
+      "undone": "Dibatalkan: {{change}}",
+      "placesSet": "Lokasi berita untuk {{name}} ditukar",
+      "newsStopped": "Berita untuk {{name}} dihentikan",
+      "preferred": "{{name}} ditetapkan sebagai Diutamakan",
+      "notPreferred": "{{name}} ditetapkan sebagai Tidak diutamakan",
+      "preferredSourcesFrom": "Sumber daripada {{name}} ditetapkan sebagai Diutamakan"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Selaraskan Mera mengikut citarasa anda",
+    "notificationBody": "Kedudukan pada peranti Mera berbeza dengan pertimbangannya sendiri {{count}} kali kebelakangan ini. Tentukur semula untuk menutup jurang ini.",
+    "recalibrateChip": "Tentukur semula sekarang",
+    "chatIntro": "Saya asyik meragui cara saya menyusun berita anda kebelakangan ini. Mahu saya tentukur semula supaya pemarkahan saya lebih sepadan dengan citarasa anda? Ketik \"Tentukur semula sekarang\" dan saya akan melarasnya. Anda sentiasa boleh membatalkannya.",
+    "confirmChip": "Tentukur semula sekarang",
+    "runningBody": "Menentukur semula kedudukan anda…",
+    "successTitle": "Ditentukur semula",
+    "successBody": "Saya telah melaraskan kedudukan saya supaya lebih sepadan dengan citarasa anda.",
+    "noChangeBody": "Kedudukan anda sudah kelihatan baik. Tiada perubahan diperlukan.",
+    "failedBody": "Saya tidak dapat menyelesaikan penentukuran semula sebentar tadi. Saya akan cuba lagi nanti.",
+    "actionRecalibrate": "Tala semula pemarkahan kaitan"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Jangan tunjukkan penerbitan ini lagi?",
+    "confirmMuteBody": "Anda tidak akan melihat artikel daripada {{publication}} lagi. Anda boleh membatalkannya bila-bila masa.",
+    "undoneTitle": "Perubahan dibatalkan",
+    "followStory": "Ikuti cerita ini",
+    "confirmMuteBodyUnnamed": "Anda tidak akan melihat artikel daripada penerbitan ini lagi. Anda boleh membatalkannya bila-bila masa.",
+    "menu": {
+      "title": "Apa yang tidak kena dengan cerita ini?",
+      "again": "Ada apa-apa lagi?",
+      "pickAnother": "Pilih sebab lain, atau ketik Selesai.",
+      "factSubtitle": "Mera tunjuk ini kerana: {{fact}}",
+      "rowProfile": "Profil saya perlu diubah",
+      "rowNotAbout": "Berita ini tidak berkaitan dengan \"{{fact}}\"",
+      "rowPlace": "Tempat yang salah untuk saya",
+      "rowSite": "Masalah dengan {{site}}",
+      "profileTitle": "Apa yang perlu diubah tentang \"{{fact}}\"?",
+      "mattersLess": "Ini kurang penting bagi saya sekarang",
+      "detailsWrong": "Butiran saya salah atau sudah lapuk",
+      "lessTitle": "Berapa banyak berita untuk \"{{fact}}\"?",
+      "showLess": "Tunjuk saya kurang untuk ini",
+      "onlyBig": "Tunjuk berita besar sahaja untuk ini",
+      "stopNews": "Henti berita untuk ini",
+      "placeTitle": "Dari mana berita untuk \"{{fact}}\" patut datang?",
+      "placeNote": "Berita ini dari {{site}}, laman di {{country}}.",
+      "anyCountry": "Mana-mana negara tidak mengapa",
+      "placeOnly": "{{place}} sahaja",
+      "chooseCountry": "Pilih negara",
+      "willRecheck": "Mera akan semak ini semula",
+      "siteTitle": "Tentang {{site}}",
+      "paywalled": "Saya tidak dapat baca, ia berbayar",
+      "noTrust": "Saya tidak percaya laman ini",
+      "trustTitle": "Anda tidak percaya {{site}}",
+      "trustNever": "Jangan tunjuk {{site}} langsung",
+      "hardToUse": "Laman ini susah digunakan",
+      "reportTitle": "Beritahu Mera Labs tentang {{site}} juga?",
+      "reportYes": "Ya, hantar kepada Mera Labs",
+      "reportNo": "Tidak perlu",
+      "reportFootnote": "Hanya laman dan sebab anda dihantar. Tiada apa-apa tentang anda.",
+      "alsoTell": "Beritahu Mera Labs juga",
+      "tellMera": "Beritahu Mera",
+      "tellRoot": "Nyatakan dengan kata-kata anda sendiri",
+      "tellProfile": "Beritahu Mera apa yang berubah",
+      "tellPlace": "Namakan bandar, negeri atau negara",
+      "tellSite": "Beritahu Mera apa yang tidak kena dengan laman ini",
+      "tellTrust": "Beritahu Mera kenapa anda tidak percaya laman ini",
+      "tellReport": "Tambah apa-apa untuk Mera Labs",
+      "answerMistake": "Dicatat sebagai kesilapan Mera",
+      "answerA11y": "{{row}}, dijawab: {{answer}}",
+      "iconLabel": "Apa yang tidak kena dengan berita ini?",
+      "iconGiven": "Maklum balas diberi",
+      "toastSaved": "Maklum balas disimpan",
+      "prefillIntro": "Mera tunjuk saya berita yang tidak sesuai.",
+      "prefillWhat": "Apa yang tidak kena: {{reason}}",
+      "prefillStory": "Berita dari: {{site}}, {{country}}, dalam {{language}}.",
+      "prefillChecked": "Disemak oleh: {{scorer}}",
+      "scorerPhone": "telefon ini",
+      "scorerCloud": "awan Mera",
+      "sheetHint": "Kami isi ini untuk anda. Tukar apa-apa, kemudian ketik Hantar.",
+      "sheetWhat": "Apa yang berlaku",
+      "sheetNot": "Tidak termasuk: berita itu sendiri, fakta anda, atau akaun anda.",
+      "toastChanges_other": "{{count}} perubahan disimpan",
+      "toastMistakes_other": "{{count}} kesilapan Mera dicatat",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Kurang untuk ini",
+      "answerBigOnly": "Berita besar sahaja",
+      "answerStopped": "Tiada lagi berita untuk ini",
+      "answerPaywalled": "Berbayar",
+      "answerSent": "{{answer}} · Dihantar kepada Mera Labs",
+      "toastMistakeCount_other": "{{count}} kesilapan dicatat",
+      "prefillReasonNotAbout": "Berita ini tidak sesuai dengan minat yang ditunjukkan",
+      "prefillStoryNoLanguage": "Berita dari: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Berita dari: {{site}}, dalam {{language}}.",
+      "prefillStorySiteOnly": "Berita dari: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Topik yang saya akan jejaki",
+    "loading": "Memuatkan topik…",
+    "generating": "Menjana topik…",
+    "generateMore": "Jana lagi",
+    "generatingMore": "Menjana…",
+    "save": "Simpan",
+    "discard": "Buang",
+    "discardConfirm": "Ya, buang",
+    "discardWarning": "Ini memadamkan fakta dan semua topiknya. Anda tidak boleh buat asal.",
+    "saveAll": "Simpan semua ({{count}})",
+    "discardAll": "Buang semua",
+    "discardAllWarning_other": "Ini memadamkan {{count}} fakta dan semua topiknya. Anda tidak boleh buat asal.",
+    "delete": "Alih keluar topik",
+    "undo": "Buat asal",
+    "settledTitle": "Topik disimpan",
+    "settledSummary": "{{count}} topik aktif untuk fakta ini.",
+    "discardedTitle": "Dibuang",
+    "discardedSummary": "Fakta ini dan topiknya telah dialih keluar.",
+    "resolveBeforeContinuing": "Sila pilih tindakan sebelum meneruskan."
+  },
+  "factChoice": {
+    "titleSingle": "Tambah ini ke persona anda?",
+    "titleChoose": "Yang mana satu maksud anda?",
+    "add": "Tambah",
+    "dismiss": "Langkau",
+    "dismissedTitle": "Tidak ditambah",
+    "dismissedSummary": "Tiada apa disimpan. Beritahu Mera maksud anda dan ia akan cuba lagi.",
+    "expired": "Ini daripada sembang terdahulu, jadi tidak boleh ditambah lagi.",
+    "resolveBeforeContinuing": "Pilih satu bacaan, atau ketik Langkau, sebelum meneruskan.",
+    "addAll": "Tambah semua ({{count}})",
+    "skipAll": "Langkau semua",
+    "addAllA11y": "Tambah semua {{count}} cadangan",
+    "skipAllA11y": "Langkau semua {{count}} cadangan",
+    "titleReplace": "Gantikan fakta ini?",
+    "replace": "Gantikan",
+    "replacesLabel": "Menggantikan",
+    "replacesTopics_other": "dan {{count}} topiknya",
+    "replacesNoUndo": "Gantikan akan membuang fakta lama dan topiknya. Anda tidak boleh membatalkan tindakan ini.",
+    "replacesLoading": "Menyemak apa yang akan digantikan",
+    "replacesUnavailable": "Mera tidak dapat menunjukkan apa yang akan dibuang sekarang. Cuba lagi sebentar.",
+    "keepBoth": "Simpan kedua-duanya",
+    "titleAlsoAdd": "Tambah ini juga?",
+    "pendingHint": "Pilih satu pilihan di atas, atau taip jawapan anda.",
+    "overlapsLabel": "Bertindih dengan",
+    "overlapsReplaceNote": "Gantikan akan membuangnya dan topiknya.",
+    "replaceAll": "Gantikan semua",
+    "keepAll": "Simpan semua",
+    "replaceAllA11y": "Gantikan dengan kesemua {{count}} cadangan",
+    "keepAllA11y": "Simpan fakta anda dan tambah kesemua {{count}} cadangan"
+  },
+  "conflict": {
+    "title": "Kemungkinan konflik",
+    "newLabel": "Baharu",
+    "existingLabel": "Sedia ada",
+    "keepBoth": "Simpan kedua-duanya",
+    "keepBothPreview": "Kedua-dua fakta kekal dalam profil anda.",
+    "replaceOld": "Gantikan yang lama",
+    "replaceOldPreview": "Akan dibuang: {{statement}}",
+    "merge": "Gabungkan jadi satu",
+    "mergePreview": "Satu fakta: {{statement}}",
+    "dismiss": "Ketepikan",
+    "dismissPreview": "Tiada perubahan.",
+    "mergeEditLabel": "Sunting fakta yang digabungkan",
+    "mergePlaceholder": "Kenyataan gabungan",
+    "mergeCancel": "Batal",
+    "mergeApply": "Guna gabungan",
+    "statusKeptBoth": "Kedua-dua fakta disimpan",
+    "statusReplaced": "Fakta lama digantikan",
+    "statusMerged": "Digabungkan jadi satu fakta",
+    "statusDismissed": "Diketepikan"
+  },
+  "hygiene": {
+    "notificationTitle": "Kemas profil anda?",
+    "notificationBody_other": "Mera menjumpai {{count}} pembersihan untuk profil anda.",
+    "reviewChip": "Semak",
+    "accept": "Terima",
+    "reject": "Ketepikan",
+    "effectTooBroad": "Mengurangkan pemberat fakta ini supaya ia menarik lebih sedikit berita yang tidak berkaitan.",
+    "effectStaleTopic": "Menamatkan topik senyap ini.",
+    "effectStaleFact": "Membuang fakta ini. Tiada topiknya yang aktif lagi.",
+    "effectIncoherentTopics": "Menggantikan topik ini dengan yang lebih sesuai untuk fakta ini.",
+    "appliedTitle": "Pembersihan dilaksanakan",
+    "appliedBody": "Profil anda telah dikemas. Lihat log perubahan untuk semakan.",
+    "applyFailedTitle": "Tidak dapat melaksanakan pembersihan",
+    "applyFailedBody": "Sila cuba lagi kemudian.",
+    "effectLocationConflict": "Mengekalkan tempat yang lebih baharu dan membuang yang lebih lama.",
+    "keepBoth": "Simpan kedua-duanya",
+    "merge": "Gabung",
+    "mergeNote": "Gabung akan membuang fakta kedua. Tindakan ini tidak boleh dibatalkan.",
+    "titleDuplicate": "Dua fakta menyatakan hampir perkara yang sama",
+    "titleIncoherentTopics": "Sebahagian topik tidak sesuai dengan fakta ini",
+    "titleLocationConflict": "Dua tempat tidak sepadan",
+    "titleStaleFact": "Fakta ini tidak mempunyai topik aktif lagi",
+    "titleStaleTopic": "Satu topik sudah senyap",
+    "titleTooBroad": "Satu fakta membawa terlalu banyak",
+    "titleFollowInstead": "Cerita untuk diikuti",
+    "effectFollowInstead": "Cerita yang diikuti adalah percuma, dan tiada AI membacanya.",
+    "keepFact": "Simpan sebagai fakta",
+    "followInsteadTopicMoves": "Artikel baharu tentang {{topic}} akan pergi ke Cerita diikuti dan bukan Suapan anda.",
+    "followInsteadFactGoes": "{{fact}} akan keluar daripada profil anda, dan anda tidak boleh membatalkannya. Artikel baharu tentang {{topic}} akan pergi ke Cerita diikuti.",
+    "followInsteadDoneTitle": "Mengikuti {{topic}}",
+    "followInsteadDoneBody": "Artikel baharu akan masuk ke Cerita diikuti.",
+    "followInsteadNotificationTitle": "Cerita untuk diikuti",
+    "followInsteadNotificationBody": "Mera menjumpai sesuatu yang sesuai untuk Cerita diikuti.",
+    "summary": {
+      "duplicate": "{{fact}} mengulangi {{other}}",
+      "locationConflict": "{{fact}} dan {{other}} menyebut tempat yang berbeza",
+      "staleFact": "{{fact}} tidak mempunyai topik aktif lagi",
+      "tooBroad": "{{fact}} terlalu luas",
+      "incoherentTopics_other": "{{count}} topik di bawah {{fact}} tidak sesuai dengannya: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" memenuhi suapan anda. Ikuti sebagai cerita?",
+      "followInsteadNoStake": "Banyak berita tentang {{topic}}, tetapi tiada yang mengubah apa-apa untuk anda, jadi Suapan anda melangkauinya. Ikuti sebagai cerita untuk melihat semuanya?",
+      "staleTopicNoFeed_other": "Tiada apa-apa daripada {{topic}} sampai ke Suapan anda dalam {{count}} minggu. Ia datang daripada profil anda: {{fact}}. Buangkan?"
+    }
+  },
+  "locations": {
+    "title": "Tempat",
+    "empty": "Tambah tempat yang anda ambil berat",
+    "add": "Tambah tempat",
+    "addFirst": "Tambah tempat",
+    "addTitle": "Tambah tempat",
+    "addManualTitle": "Tambah secara manual",
+    "searchPlaceholder": "Cari bandar",
+    "searchCountries": "Cari negara",
+    "noMatches": "Tiada tempat yang sepadan dijumpai",
+    "searchUnavailable": "Carian tidak tersedia sekarang: cuba lagi sebentar.",
+    "addManuallyCta": "Tak jumpa? Tambah secara manual",
+    "cityLabel": "Bandar",
+    "cityPlaceholder": "Masukkan nama bandar",
+    "countryLabel": "Negara",
+    "selectCountry": "Pilih negara",
+    "roleLabel": "Tempat ini bagi anda ialah apa?",
+    "weightLabel": "Sejauh mana ia patut membentuk suapan anda?",
+    "change": "Tukar",
+    "saveCta": "Simpan tempat",
+    "until": "Sehingga {{date}}",
+    "roles": {
+      "home": "Rumah",
+      "travel": "Perjalanan",
+      "family": "Keluarga",
+      "partnerFamily": "Keluarga pasangan",
+      "interest": "Minat",
+      "work": "Kerja"
+    },
+    "weight": {
+      "low": "Rendah",
+      "medium": "Sederhana",
+      "high": "Tinggi"
+    },
+    "toastUpdatedTitle": "Tempat sedia ada dikemas kini",
+    "toastUpdatedBody": "Tempat itu sudah disimpan, jadi kami telah mengemas kininya.",
+    "saveFailedTitle": "Tidak dapat menyimpan tempat",
+    "saveFailedBody": "Sila cuba lagi.",
+    "deleteConfirmTitle": "Alih keluar tempat ini?",
+    "deleteConfirmBody": "Tempat ini tidak lagi akan membentuk suapan anda atau muncul dalam Dunia.",
+    "deleteFailedTitle": "Tidak dapat mengalih keluar tempat",
+    "deleteFailedBody": "Sila cuba lagi.",
+    "footnote": "Berapa banyak berita tempatan yang dibawa oleh setiap tempat. Alih keluar atau namakan semula tempat dari menu •••.",
+    "intro": "Tempat datang daripada fakta anda. Tambah satu di sini, atau beritahu Mera bagaimana sesuatu tempat berkaitan dengan anda.",
+    "menuA11y": "Pilihan untuk {{place}}",
+    "relabel": "Namakan semula",
+    "remove": "Alih keluar",
+    "useForWeather": "Guna untuk cuaca"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategori",
+      "event_type": "Jenis berita",
+      "entity": "Orang atau perkara",
+      "place": "Tempat",
+      "publication": "Sumber",
+      "topic": "Topik"
+    },
+    "cardExemptLabel": "Anda menapis \"{{filter}}\", tetapi ia dipaparkan kerana ini berita utama"
+  },
+  "headlineDepth": {
+    "title": "Tajuk utama",
+    "subtitle": "Berapa banyak yang Mera baca untuk anda",
+    "intro": "Mera membaca berita terbesar dalam setiap bahagian. Kemudian ia memilih yang penting bagi anda. Naikkan bahagian untuk lihat lebih banyak, atau turunkan untuk kekalkan ringkas.",
+    "worldwide": "Seluruh dunia",
+    "optionLabel": "Teratas {{n}}",
+    "usingDefault": "Menggunakan {{n}} standard.",
+    "customised": "Diubah daripada {{n}} standard. Pilih {{n}} sekali lagi untuk kembali.",
+    "saveFailedTitle": "Tidak dapat menyimpan itu",
+    "saveFailedBody": "Perubahan anda tidak disimpan. Cuba lagi."
+  },
+  "profile": {
+    "updatingAllFacts": "Mengemas kini semua fakta",
+    "pleaseWait": "Sila tunggu"
+  },
+  "facts": {
+    "screenTitle": "Fakta",
+    "screenSubtitle": "Profil anda untuk perkara yang memberi kesan kepada anda. Selain itu, cuma ikut sahaja. Ketik fakta untuk melihat topik dan beritanya.",
+    "addFact": "Tambah fakta",
+    "page": {
+      "edit": "Sunting",
+      "howMuch": "Sejauh mana ia memberi kesan",
+      "impactfulEmpty": "Belum ada berita untuk fakta ini dalam 48 jam terakhir.",
+      "impactfulHint": "Berita yang Mera pilih untuk anda kerana fakta ini.",
+      "menuA11y": "Sunting atau padam fakta ini",
+      "new": "Baharu",
+      "nextInterest": "Fakta seterusnya",
+      "reach_other": "{{count}} berita dalam 48 jam terakhir",
+      "recentTab": "Artikel terkini",
+      "removeChipA11y": "Alih keluar {{text}}",
+      "showLessHint": "Mera menunjukkan kurang berita tentang ini. Alih keluar satu untuk melihatnya seperti dahulu.",
+      "showLessOf": "Tunjuk kurang tentang",
+      "showLessPlaceholder": "Tambah topik",
+      "stillLooking": "Mera sedang mencari lebih banyak topik",
+      "storyCount_other": "{{count}} berita",
+      "suggestMore": "Cadang lagi",
+      "title": "Fakta",
+      "topicsTab": "Topik",
+      "filterAll": "Semua",
+      "filterSuggested": "Dicadangkan",
+      "filterDiscarded": "Dibuang",
+      "filterA11y": "Tunjuk berita {{filter}}",
+      "allHint": "Setiap berita yang fakta ini temui dalam 48 jam terakhir.",
+      "discardedHint": "Ditemui melalui fakta ini dan tidak dimasukkan ke dalam suapan anda: tidak relevan, disembunyikan oleh penapis anda, atau sudah dibaca.",
+      "discardedEmpty": "Belum ada yang dikeluarkan daripada suapan anda untuk fakta ini.",
+      "deleteTopicA11y": "Padam {{topic}}",
+      "deleteTopicTitle": "Padam topik?",
+      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Penalaan suapan harian anda sudah sedia",
+    "notificationBody": "Mera menyemak suka dan tidak suka anda baru-baru ini dan menyediakan {{count}} pelarasan.",
+    "reviewChip": "Semak pelan",
+    "cardTitle": "Penalaan suapan harian",
+    "cardSubtitle": "Semak perubahan dan guna yang anda setuju.",
+    "autoSection": "Penalaan",
+    "reviewSection": "Perlukan input anda",
+    "conflictsLabel": "Turut menjejaskan berita yang anda suka:",
+    "apply": "Guna pelan",
+    "notNow": "Bukan sekarang",
+    "discard": "Buang pelan",
+    "discardConfirm": "Buang pelan ini? Cadangan ini tidak akan kembali.",
+    "discardConfirmYes": "Buang",
+    "discardConfirmNo": "Simpan",
+    "appliedToast": "{{count}} perubahan digunakan",
+    "appliedTitle": "Suapan ditala",
+    "empty": "Tiada apa untuk ditala sekarang.",
+    "optionApply": "Guna",
+    "optionSkip": "Langkau"
+  },
+  "pin": {
+    "lockTitle": "Mera dikunci",
+    "incorrect": "PIN salah. Cuba lagi.",
+    "lockedTryAgain": "Terlalu banyak percubaan. Cuba lagi dalam {{time}}",
+    "forgot": "Lupa PIN?",
+    "forgotTitle": "Lupa PIN anda?",
+    "forgotBody": "Log masuk semula dengan akaun anda untuk tetapkan PIN baharu.",
+    "forgotOffline": "Menetapkan semula PIN memerlukan sambungan internet untuk hantar kod log masuk. Sambung ke internet dan cuba lagi.",
+    "forgotConfirm": "Log masuk semula",
+    "setupTitle": "Pilih PIN 4 digit",
+    "setupSubtitle": "Anda akan guna PIN ini untuk buka Mera di telefon ini.",
+    "confirmTitle": "Masukkan semula",
+    "mismatch": "PIN tidak sepadan. Mula semula.",
+    "startOver": "Mula semula"
+  },
+  "security": {
+    "requirePinTitle": "Perlukan PIN",
+    "lockEnabledTitle": "Buka kunci PIN dihidupkan",
+    "lockEnabledDescription": "Anda akan masukkan PIN apabila buka Mera.",
+    "lockDisabledTitle": "Buka kunci PIN dimatikan",
+    "lockDisabledDescription": "Mera akan dibuka tanpa PIN. PIN anda telah dibuang.",
+    "changePin": "Tukar PIN",
+    "verifyCurrentTitle": "Masukkan PIN semasa",
+    "verifyCurrentSubtitle": "Sahkan PIN semasa anda untuk teruskan",
+    "pinChangedTitle": "PIN dikemas kini",
+    "pinChangedDescription": "PIN anda telah ditukar.",
+    "blurImagesTitle": "Kaburkan gambar"
+  },
+  "display": {
+    "screenTitle": "Paparan",
+    "sectionText": "Teks",
+    "sectionVisuals": "Visual",
+    "textSizeTitle": "Saiz teks",
+    "textSizeDescription": "Digunakan di atas saiz teks telefon anda.",
+    "textSizePreviewHeadline": "Pasaran stabil apabila rundingan disambung semula",
+    "textSizePreviewBody": "Contoh ringkas teks badan, dipaparkan pada saiz yang anda pilih.",
+    "textSizeA11y": "Saiz teks, {{label}}",
+    "textSizeStepCompact": "Padat",
+    "textSizeStepDefault": "Lalai",
+    "textSizeStepLarge": "Besar",
+    "textSizeStepLarger": "Lebih besar",
+    "sectionStartup": "Apabila Mera dibuka",
+    "startupTabA11y": "Tab permulaan, {{label}}",
+    "liteModeTitle": "Mod ringan",
+    "liteModeDescription": "Latar belakang lebih tenang dan kurang kesan. Lebih mudah untuk telefon lama dan bateri.",
+    "appearanceDark": "Gelap",
+    "appearanceHint": "Bermula mengikut tetapan telefon anda. Pilihan anda akan kekal.",
+    "appearanceLight": "Terang",
+    "appearanceTitle": "Penampilan",
+    "blurHint": "Melembutkan gambar artikel di seluruh aplikasi.",
+    "minimapHint": "Jalur garisan pendek di sebelah kiri Suapan: putih untuk kad yang telah anda lihat, oren untuk kad baharu. Seret untuk melompat.",
+    "minimapTitle": "Peta mini suapan",
+    "openOn": "Buka pada",
+    "sectionFeed": "Suapan",
+    "meraButtonTitle": "Butang Mera",
+    "meraButtonHint": "Pilih warna butang Mera terapung. Ia kekal sama dalam mod terang dan gelap."
+  },
+  "freeTier": {
+    "seePlans": "Lihat pelan"
+  },
+  "consent": {
+    "title": "Sebelum anda teruskan",
+    "body": "Kami telah mengemas kini Syarat Perkhidmatan dan Dasar Privasi. Sila semak dan terima untuk terus guna Mera.",
+    "termsLink": "Syarat Perkhidmatan",
+    "privacyLink": "Dasar Privasi",
+    "accept": "Setuju dan teruskan",
+    "accepting": "Menyimpan…",
+    "errorDescription": "Sila semak sambungan anda dan cuba lagi.",
+    "retry": "Cuba lagi",
+    "welcomeBody": "Ketik \"Setuju dan teruskan\" untuk menerima Syarat Perkhidmatan dan Dasar Privasi kami.",
+    "deviceNotice": {
+      "appAttest": "Mera log masuk anda dengan telefon ini. Apple mengesahkan ia aplikasi Mera yang sebenar pada iPhone sebenar, untuk menghalang akaun palsu. Kami simpan rekod log masuk selagi anda ada akaun.",
+      "playIntegrity": "Mera log masuk anda dengan telefon ini. Google mengesahkan ia aplikasi Mera yang sebenar pada telefon Android sebenar, untuk menghalang akaun palsu. Kami simpan rekod log masuk, bukan ID telefon anda.",
+      "generic": "Mera log masuk anda dengan telefon ini. Kami simpan rekod log masuk untuk telefon ini selagi anda ada akaun."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Cara Mera berfungsi",
+    "menuTitle": "Ketahui tentang Mera",
+    "menuSubtitle": "Panduan ringkas tentang cara aplikasi ini berfikir. Mula di mana-mana.",
+    "sectionBasic": "Mula di sini",
+    "sectionAdvanced": "Lebih mendalam",
+    "progress": "{{done}} daripada {{total}} selesai",
+    "advancedLockedTitle": "Lebih mendalam",
+    "advancedLockedBody_other": "Selesaikan {{count}} lagi panduan dan yang lanjutan akan dibuka.",
+    "slideCount_other": "{{count}} kad",
+    "completedBadge": "Selesai",
+    "empty": "Tiada apa-apa di sini lagi.",
+    "close": "Tutup",
+    "skip": "Langkau",
+    "back": "Kembali",
+    "next": "Seterusnya",
+    "done": "Selesai",
+    "continueAnyway": "Teruskan juga",
+    "slideProgress": "Kad {{current}} daripada {{total}}",
+    "askMera": "Tanya Mera",
+    "chatIntro": "Tanya saya apa sahaja tentang cara Mera berfungsi. Saya boleh menerangkan, tetapi saya tidak boleh mengubah apa-apa dari sini.",
+    "hintReveal": "Ketik setiap satu.",
+    "hintRevealSome": "Ketik sekurang-kurangnya {{count}}.",
+    "hintChoose": "Pilih satu.",
+    "hintSort": "Ketik satu kad, kemudian ketik tempat ia tergolong.",
+    "hintSortPick": "Sekarang ketik tempat ia tergolong.",
+    "hintBeforeAfter": "Ketik untuk membaliknya.",
+    "beforeLabel": "Versi ringkas",
+    "afterLabel": "Apa yang sebenarnya benar",
+    "sortDone": "Itu semuanya.",
+    "chapters": {
+      "facts": {
+        "title": "Fakta anda membentuk suapan anda",
+        "subtitle": "Profil anda untuk perkara yang memberi kesan kepada anda. Selebihnya, cuma ikut.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Fakta ialah satu baris yang benar",
+            "body": "Profil anda untuk perkara yang memberi kesan kepada anda, jadi fakta ialah satu baris yang benar tentang kehidupan anda. \"Saya jururawat.\" \"Saya tinggal di Utrecht.\" \"Saya ada anak kecil.\" Ringkas dan benar. Itulah keseluruhan idea ini.",
+            "ask": "Apa yang dikira sebagai fakta dalam Mera?"
+          },
+          "where-from": {
+            "headline": "Dari mana fakta datang",
+            "body": "Anda tidak perlu mengisi borang.",
+            "steps": {
+              "0": "Anda bercakap dengan Mera dan ia mendengar perkara yang kekal.",
+              "1": "Anda beritahunya terus: \"Saya berpindah ke Lisbon.\"",
+              "2": "Anda tambah atau buang sendiri di tab Anda."
+            }
+          },
+          "to-topics": {
+            "headline": "Fakta menjadi perkara untuk dicari",
+            "body": "\"Saya jururawat\" bertukar menjadi frasa carian: kakitangan hospital, gaji jururawat, dasar kesihatan. Frasa itu dihantar untuk mencari berita. Kemudian AI Mera membaca apa yang kembali berbanding fakta anda dan mengira kesan kepada anda."
+          },
+          "sort-them": {
+            "headline": "Yang manakah fakta?",
+            "body": "Ketik kad, kemudian ketik tempat ia tergolong.",
+            "sort": {
+              "buckets": {
+                "fact": "Fakta",
+                "not-fact": "Bukan fakta"
+              },
+              "cards": {
+                "nurse": "Saya seorang jururawat",
+                "utrecht": "Saya tinggal di Utrecht",
+                "headline": "Cerita pemogokan kereta api itu",
+                "mood": "Saya bosan hari ini"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Ada fakta yang lebih penting daripada yang lain",
+            "body": "Pada tab Anda, buka fakta Anda dan ketik mana-mana yang Mera tahu tentang Anda untuk menaikkan atau menurunkan kepentingannya, menulis semula, atau membuangnya. Menurunkan sesuatu lebih lembut daripada memadamkannya, dan biasanya itu langkah pertama yang lebih baik.",
+            "ask": "Bagaimana saya menukar tahap kepentingan salah satu fakta saya?"
+          },
+          "your-profile": {
+            "body": "Semua yang Mera gunakan untuk mencari perkara yang memberi kesan kepada Anda, di satu tempat. Ketik setiap satu.",
+            "headline": "Profil Anda",
+            "reveal": {
+              "facts": {
+                "label": "Fakta",
+                "text": "Ayat benar tentang perkara yang memberi kesan kepada Anda. Setiap satu mencari topiknya sendiri."
+              },
+              "places": {
+                "label": "Tempat",
+                "text": "Tempat Anda tinggal, bekerja dan melancong. Ia membawa berita tempatan dan menambah negara mereka ke Dunia."
+              },
+              "show-less": {
+                "label": "Kurangkan",
+                "text": "Topik yang Anda tolak dalam fakta. Mera menunjukkan lebih sedikit berita mengenainya."
+              },
+              "sources": {
+                "label": "Sumber",
+                "text": "Penerbitan yang Anda pilih, yang Anda sembunyikan daripada suapan Anda, dan yang Anda bayar."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Profil Anda untuk perkara yang memberi kesan kepada Anda. Selebihnya, cuma ikut sahaja.",
+            "headline": "Profil atau cerita?",
+            "reveal": {
+              "follow": {
+                "label": "Saya suka Formula 1",
+                "text": "Ia tidak memberi kesan kepada Anda, jadi cuma ikut sahaja. Mengikut adalah percuma dan tanpa had, dan tiada AI membaca cerita yang diikuti."
+              },
+              "profile": {
+                "label": "Saya akan pergi ke Monaco",
+                "text": "Ini memberi kesan kepada Anda, jadi ia masuk ke dalam profil Anda. AI Mera membaca berita berdasarkannya dan mengira kesan terhadap perjalanan Anda."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Membaca Suapan Anda",
+        "subtitle": "Tempat berita hari ini tinggal, dan cara ia bergerak.",
+        "slides": {
+          "two-lists": {
+            "headline": "Dua paparan, satu Suapan",
+            "body": "Suapan menunjukkan berita yang Mera pilih untuk Anda. Suapan berterusan ialah satu senarai panjang, yang paling relevan berada di bahagian atas. Suapan berbahagian mengumpulkan berita yang sama mengikut fakta. Berita, dengan leret sahaja, menyimpan berita yang sedang berkembang yang Anda ikuti.",
+            "ask": "Apakah perbezaan antara Suapan berterusan dan Suapan berbahagian?"
+          },
+          "nothing-removed": {
+            "headline": "Tiada apa yang dibuang",
+            "body": "Baca kad dan ia tidak hilang. Ia tenggelam. Ia ialah satu senarai berterusan, bukan bahagian yang dipotong oleh pembahagi. Kad perlahan-lahan beralih ke bawah melepasi kad yang lebih baru apabila Anda meneruskan.",
+            "steps": {
+              "0": "Utama: semua yang belum Anda lihat.",
+              "1": "Seterusnya: sudah dilihat, tetapi belum dibuka.",
+              "2": "Terendah: sudah dibaca. Tiada pembahagi, hanya kedudukan yang lebih rendah dalam senarai yang sama."
+            },
+            "beforeAfter": {
+              "before": "Sebelum Anda membacanya: kad berada di atas bersama semua yang baharu.",
+              "after": "Selepas Anda membacanya: kad yang sama, masih ada, cuma disusun lebih jauh ke bawah senarai. Tatal ke bawah dan Anda boleh membacanya semula bila-bila masa."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Baca\" lebih luas daripada yang Anda sangka",
+            "body": "Ketik sekurang-kurangnya dua untuk melihat apa yang dikira.",
+            "reveal": {
+              "open": {
+                "label": "Membukanya",
+                "text": "Mengetik untuk membuka cerita penuh dikira, yang tidak mengejutkan."
+              },
+              "dwell": {
+                "label": "Sekadar melihat",
+                "text": "Kad yang berada betul-betul di skrin Anda selama satu setengah saat turut dikira. Tatal laju melepasinya tidak dikira."
+              },
+              "act": {
+                "label": "Bertindak balas",
+                "text": "Jari naik, simpan, mengikut cerita, atau menghantarnya kepada Mera semuanya dikira sebagai dibaca."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Susunan kekal tetap semasa Anda membaca",
+            "body": "Mera mengira susunan sekali, apabila Anda membuka aplikasi atau menarik ke bawah untuk muat semula, dan kemudian membiarkannya. Tiada apa yang menyusun semula di bawah jari Anda di tengah senarai."
+          },
+          "why-this-one": {
+            "headline": "Kenapa yang ini?",
+            "body": "Setiap kad membawa baris ringkas yang menerangkan sebab ia sampai kepada Anda, dan satu perkataan untuk betapa penting ia kelihatan. Jika sebab nampak salah, itulah perkara paling berguna yang boleh Anda beritahu Mera.",
+            "ask": "Dari mana datangnya sebab di bawah sesuatu cerita?"
+          },
+          "quiet-by-design": {
+            "headline": "Suapan yang senyap dengan sengaja",
+            "body": "Mera tidak mengira-ngira kepada Anda semasa Anda membaca. Ketik kedua-duanya untuk melihat bagaimana setiap paparan kekal senyap.",
+            "ask": "Kenapa Suapan tidak menunjukkan berapa banyak berita yang masuk?",
+            "reveal": {
+              "feed": {
+                "label": "Suapan",
+                "text": "Butang Mera bergerak semasa Mera membaca dan kekal diam pada masa lain. Ia satu-satunya tanda bahawa sesuatu sedang diambil."
+              },
+              "continuous": {
+                "label": "Suapan berterusan",
+                "text": "Ikon Mera di atas bertukar warna semasa Mera membaca dan kekal diam pada masa lain. Ia satu-satunya tanda bahawa sesuatu sedang diambil."
+              },
+              "sectioned": {
+                "label": "Suapan berbahagian",
+                "text": "Berita yang sama dikumpulkan mengikut fakta, satu bahagian untuk setiap fakta dalam profil Anda, dengan berita yang belum dibaca di hadapan."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Kehabisan berita tidak mengapa",
+            "body": "Apabila tiada lagi yang baharu, Mera memberitahu Anda dan berhenti. Ia tidak akan mengisi senarai untuk membuat Anda terus tatal. Semua yang sudah Anda baca masih ada di bawah, jika Anda mahu."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Mengajar Mera",
+        "subtitle": "Dua jari, satu sebab, dan buat asal.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Dua jari",
+            "body": "Setiap cerita ada \"Saya suka\" dan \"Tidak sesuai untuk saya\". Ia paling pantas untuk diketik, dan secara sendirian ia paling kurang berguna."
+          },
+          "bare-thumb": {
+            "headline": "Jari sahaja dibuang",
+            "body": "Ini mengejutkan ramai orang, jadi wajar dinyatakan dengan jelas.",
+            "steps": {
+              "0": "Anda mengetik jari.",
+              "1": "Kad kecil dibuka dan bertanya tentang apa ia.",
+              "2": "Jika tiada apa dikatakan, tiada apa yang disimpan."
+            },
+            "ask": "Kenapa jari ke bawah sahaja tidak mengubah apa-apa?"
+          },
+          "the-reason": {
+            "headline": "Sebab itulah bahagian yang berguna",
+            "body": "Yang manakah sebenarnya mengubah suapan Anda?",
+            "choose": {
+              "just-thumb": {
+                "label": "Jari ke bawah sahaja",
+                "feedback": "Tiada yang berubah. Mera tidak dapat memberitahu sama ada ia tentang subjek, sumber, atau hanya hari ini."
+              },
+              "thumb-plus-reason": {
+                "label": "Jari ke bawah serta \"terlalu banyak tentang kelab bola sepak ini\"",
+                "feedback": "Itu yang betul. Sekarang ada sesuatu yang khusus untuk dilakukan."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Buat asal sentiasa ada di sini",
+            "body": "Setiap perubahan daripada maklum balas menunjukkan pengesahan ringkas dengan Buat asal di sebelahnya. Ketik itu dan seolah-olah tiada apa yang berlaku."
+          },
+          "it-adds-up": {
+            "headline": "Pembetulan kecil lebih baik daripada yang besar",
+            "body": "Anda tidak perlu membetulkan keseluruhan profil Anda dalam satu sesi. Dua atau tiga pembetulan jujur sepanjang minggu menggerakkan suapan lebih jauh daripada satu sesi panjang.",
+            "ask": "Berapa cepat maklum balas saya muncul dalam suapan?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privasi Anda",
+        "subtitle": "Apa yang keluar dari telefon ini, dan apa yang tidak pernah keluar.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Bahagian tentang Anda disimpan di sini",
+            "body": "Fakta Anda, cerita yang Anda ikuti, tempat Anda dan semua yang Anda baca tinggal di telefon ini. Pelayan Mera tidak menyimpan salinan, sebab itu log keluar memadamkan profil Anda. Pada telefon baharu, Sandaran boleh memulihkannya."
+          },
+          "what-leaves": {
+            "headline": "Apa yang sebenarnya keluar",
+            "body": "Perkara utama, dan sebab setiap satu keluar.",
+            "steps": {
+              "0": "Frasa topik pendek, supaya ada sesuatu untuk dipadankan dengan cerita.",
+              "1": "Cara Anda log masuk, iaitu telefon ini, dan pelan yang Anda gunakan.",
+              "2": "Artikel yang diminta oleh telefon Anda, dan teks disulitkan yang Mera hantar untuk dibaca bagi pihak Anda, dikira setiap hari untuk menggunakan pelan Anda."
+            },
+            "ask": "Apakah yang dihantar aplikasi ini ke pelayan Anda?"
+          },
+          "cloud-is-default": {
+            "headline": "Lalai ialah awan yang disulitkan",
+            "body": "Membaca berita sehari memerlukan banyak pemikiran, dan kebanyakan telefon lebih suka tidak melakukannya. Jadi secara lalai, kerja itu berlaku di awan.",
+            "beforeAfter": {
+              "before": "Versi yang kami ingin beritahu Anda: telefon Anda melakukan semuanya, sentiasa.",
+              "after": "Apa yang benar: secara lalai pemikiran berlaku di awan, disulitkan di telefon ini dan dibuka hanya dalam enklaf yang tertutup. Pada-peranti ialah suis yang boleh Anda hidupkan. Kami lebih suka menyatakannya daripada membiarkan Anda menganggapnya."
+            }
+          },
+          "on-device-option": {
+            "headline": "Pada-peranti, jika Anda mahukannya",
+            "body": "Buka Tetapan, kemudian Protokol Mera, untuk memindahkan pemprosesan ke telefon ini. AI yang membaca berita Anda kemudian berjalan di sini dan bukan di awan. Frasa topik Anda masih keluar untuk mengambil berita, dan log masuk masih memerlukan telefon ini. Ia memuat turun model dahulu, memerlukan telefon yang agak baharu, dan agak perlahan, itulah sebabnya ia bukan lalai."
+          },
+          "what-we-keep": {
+            "headline": "Apa yang kami simpan",
+            "body": "Pelan yang anda guna. Bilangan artikel harian yang dihantar kepada anda, berapa banyak teks disulitkan yang Mera hantar untuk dibaca bagi pihak anda dan dalam berapa banyak permintaan (teks itu sendiri tidak pernah), bila anda mencapai had bacaan harian pelan anda, dan hari mana anda menggunakan Mera, disimpan selama 90 hari. Masa pemberitahuan anda, bahasa dan pilihan pemprosesan anda. Jawapan yang anda hantar kepada soalan pasukan Mera. Rekod log masuk untuk telefon ini, dipadam bersama akaun anda. Frasa topik disimpan dalam cache mengikut teks sahaja, tanpa apa-apa yang merekodkan siapa yang memintanya, dan dibuang selepas empat belas hari tidak digunakan.",
+            "ask": "Apa yang Mera simpan tentang saya di pelayannya?"
+          }
+        }
+      },
+      "following": {
+        "title": "Mengikuti cerita",
+        "subtitle": "Pantau satu cerita sambil ia berkembang.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Untuk apa-apa lagi yang anda suka",
+            "body": "Satu pasukan, seorang artis, satu pilihan raya, satu ribut. Ikuti sekali dan artikel baharu terkumpul di satu tempat. Mengikuti adalah percuma dan tanpa had, dan tiada AI membaca cerita yang diikuti."
+          },
+          "two-ways-in": {
+            "headline": "Dua cara untuk mula",
+            "body": "Kedua-duanya berakhir di tempat yang sama.",
+            "steps": {
+              "0": "Pada artikel, buka menu ••• dan ketik Ikuti cerita ini.",
+              "1": "Atau ketik butang Mera dan beritahu apa yang anda mahu ikuti."
+            },
+            "ask": "Bagaimana saya mengikuti cerita?"
+          },
+          "pick-the-scope": {
+            "headline": "Sejauh mana ia patut?",
+            "body": "Mera menawarkan tiga atau empat skop dan anda ketik satu. Tiada apa-apa diikuti sehingga anda berbuat demikian. Yang mana anda akan pilih untuk kes mahkamah?",
+            "choose": {
+              "narrow": {
+                "label": "Hanya perbicaraan ini",
+                "feedback": "Sempit dan senyap. Anda akan dapat keputusan dan tidak banyak lagi."
+              },
+              "medium": {
+                "label": "Perbicaraan ini dan rayuan di sekitarnya",
+                "feedback": "Pertengahan yang baik. Ini yang paling ramai orang mahu."
+              },
+              "wide": {
+                "label": "Seluruh skandal tempat ia muncul",
+                "feedback": "Luas. Anda akan dapat banyak, termasuk perkara yang hanya berkaitan secara longgar."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Ia mengumpul, ia tidak mengganggu",
+            "body": "Perkembangan baharu terkumpul pada garis masa cerita itu sendiri dengan kiraan kecil di sebelahnya. Jika cerita menjadi senyap, Mera memberitahu begitu dan tidak mereka-reka kemas kini untuk mengisi ruang."
+          },
+          "stop-following": {
+            "headline": "Berhenti mengikuti hanya satu ketikan",
+            "body": "Buka cerita dan berhenti mengikuti. Garis masa yang terkumpul turut dipadam, jadi jika anda hanya mahu berehat, perlu tahu ini ialah pemadaman dan bukan jeda.",
+            "ask": "Apa yang berlaku kepada garis masa jika saya berhenti mengikuti cerita?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Dunia",
+        "subtitle": "Tajuk berita yang sama seperti semua orang lain dapat.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Sengaja tidak tentang anda",
+            "body": "Dunia ialah satu-satunya tempat Mera tidak menggunakan profil anda. Tiada apa di sini dinilai untuk anda, tiada sebab diberi, dan tiada apa dipelajari daripada apa yang anda buka di sini. Hanya apa yang diutamakan oleh bilik berita setiap negara. Penerbitan yang dipaparkan untuk setiap cerita, dan susunannya, bergantung pada bahasa anda dan skor bacaan.",
+            "ask": "Mengapa Dunia tidak diperibadikan?"
+          },
+          "the-chips": {
+            "headline": "Satu halaman bagi setiap negara",
+            "body": "Mera membina halaman untuk anda, dan anda boleh mengubahnya.",
+            "steps": {
+              "0": "Dunia datang dahulu melainkan anda mengalihkannya.",
+              "1": "Kemudian negara anda sendiri dan negara tempat-tempat anda, dan selepas itu, mana-mana negara yang anda tambah sendiri."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Menambah negara",
+            "body": "Di mana anda menambah negara ke Dunia?",
+            "choose": {
+              "places": {
+                "label": "Tempat anda",
+                "feedback": "Tempat anda menambah negaranya sendiri. Bagi mana-mana negara lain, tekan dan tahan nama halaman dalam pengepala Dunia."
+              },
+              "sources": {
+                "label": "Tekan lama pada nama halaman Dunia",
+                "feedback": "Betul. Tekan dan tahan nama halaman, kemudian cari negara itu dan tambahkannya."
+              },
+              "settings": {
+                "label": "Tetapan",
+                "feedback": "Tidak. Tetapan ialah halaman dalam tab Anda, dan negara tidak ada di sana."
+              }
+            }
+          },
+          "search": {
+            "headline": "Mencari berita",
+            "body": "Ikon carian dalam pengepala Dunia mencari tajuk berita terkini, lebih kurang dua hari terakhir, bukan arkib. Ia untuk \"apa yang berlaku dengan perkara itu\", bukan untuk penyelidikan."
+          },
+          "hide-a-chip": {
+            "headline": "Terlalu banyak negara",
+            "body": "Tekan dan tahan nama halaman, kemudian ketik x pada sesebuah negara untuk menyembunyikan halamannya. Jika negara itu datang daripada salah satu tempat anda, tempat itu kekal dalam profil anda dan hanya halamannya yang hilang.",
+            "ask": "Bagaimana saya mengalih keluar halaman negara daripada Dunia?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Memilih sumber anda",
+        "subtitle": "Bintang, lencana, dan menyembunyikan sumber daripada suapan anda.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Di mana sumber berada",
+            "body": "Satu skrin untuk setiap penerbitan yang anda pilih.",
+            "steps": {
+              "0": "Tab Anda, kemudian Sumber.",
+              "1": "\"Tidak diutamakan\" dalam menu ••• artikel berkuat kuasa serta-merta, dengan Buat asal, dan penerbitan itu kemudian dipaparkan dalam Sumber."
+            },
+            "ask": "Di mana saya mengurus sumber mana yang saya lihat?"
+          },
+          "the-two-badges": {
+            "headline": "Hanya dua lencana wujud",
+            "body": "Ketik setiap satu untuk melihat maksudnya, dan apa yang ketiadaan satu daripadanya tidak bermaksud.",
+            "reveal": {
+              "government": {
+                "label": "Sumber kerajaan",
+                "text": "Penerbit ialah badan kerajaan. Berguna untuk diketahui apabila anda membaca kenyataan rasmi tentang perkara rasmi."
+              },
+              "regulator": {
+                "label": "Agensi rasmi",
+                "text": "Pengawal selia atau agensi awam: pihak berkuasa kesihatan, badan keselamatan pengangkutan, bank pusat."
+              },
+              "everything-else": {
+                "label": "Tiada lencana langsung",
+                "text": "Semua yang lain, yang hampir semuanya. Ia bukan penarafan kualiti, dan ketiadaannya tidak menyatakan apa-apa buruk tentang penerbit."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Bintangkan penerbitan",
+            "body": "Buka negara dan setiap penerbitan ada bintang. Bintang menggerakkannya lebih tinggi dalam suapan anda.",
+            "ask": "Apa bezanya antara Diutamakan dan Tidak diutamakan?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Tidak diutamakan menyembunyikannya daripada suapan anda",
+            "body": "Tandakan penerbitan sebagai Tidak diutamakan dan ceritanya hilang daripada suapan anda. Dunia dan cerita berkaitan masih boleh menunjukkannya. Ketik setiap kad dan letakkannya di tempat yang sepatutnya.",
+            "steps": {
+              "0": "Bintang: dipaparkan lebih tinggi.",
+              "1": "Tidak diutamakan: disembunyikan daripada suapan anda.",
+              "2": "Anda boleh mengosongkan mana-mana satu daripadanya dalam Sumber."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Dipaparkan lebih tinggi",
+                "gone": "Disembunyikan daripada suapan anda"
+              },
+              "cards": {
+                "down-arrow": "Bintang",
+                "mute": "Tidak diutamakan"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Menapis perkara keluar",
+        "subtitle": "Bagaimana \"tidak berminat\" sebenarnya berfungsi.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Tiga rak pada satu skrin",
+            "body": "Skrin Tidak berminat memegang semua yang anda minta Mera tahan.",
+            "steps": {
+              "0": "Perkataan dan perkara yang anda sembunyikan.",
+              "1": "Topik yang anda lihat kurang.",
+              "2": "Sumber yang anda tandakan Tidak diutamakan."
+            },
+            "ask": "Di mana saya boleh melihat semua yang saya tapis keluar?"
+          },
+          "exact-match": {
+            "headline": "Penapis memadankan satu perkara dengan tepat",
+            "body": "Penapis bukan carian. Penapis tempat memadankan tempat itu, dan penapis sumber memadankan sumber itu. Ia membandingkan nilai tepat dengan satu medan cerita, yang menjadikannya boleh diramal, dan juga menjadikan kad seterusnya penting."
+          },
+          "made-from-a-story": {
+            "headline": "Dari mana yang tepat itu datang",
+            "body": "Anda mahu berhenti mendengar tentang satu tempat tertentu. Apa yang sebenarnya berkesan?",
+            "choose": {
+              "type-it": {
+                "label": "Taip nama tempat dalam skrin penapis",
+                "feedback": "Itu disimpan sebagai perkataan dan bukan sebagai tempat. Berguna, tetapi lebih longgar daripada yang anda maksudkan."
+              },
+              "from-an-article": {
+                "label": "Katakannya tentang cerita yang sedang anda lihat",
+                "feedback": "Ya. Beritahu Mera dalam sembang, atau guna kad maklum balas pada cerita itu sendiri. Penapis dicipta daripada tempat sebenar cerita itu, jadi ia sepadan dengan tepat."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Penapis yang ditaip ialah perkataan",
+            "body": "Anda boleh menambah satu dengan tangan dan ia benar-benar berguna: ia menangkap frasa di mana-mana ia muncul. Ia tidak boleh menjadi tempat atau sumber, kerana nama yang anda taip hampir tidak akan sepadan dengan tepat dengan yang disimpan."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Sesetengah pudar, sesetengah kekal",
+            "body": "Ia bergantung pada betapa tegas anda menyatakannya, bukan pada dari mana ia datang.",
+            "beforeAfter": {
+              "before": "Penapis lembut, \"sedikit kurang tentang ini\", ketepi selepas tiga puluh hari. Selera berubah.",
+              "after": "Penapis tegas (suis keras apabila anda menambah penapis dengan tangan, atau senyapkan sumber) tidak mempunyai tarikh luput langsung dan kekal sehingga anda mengalih keluarnya sendiri."
+            },
+            "ask": "Adakah perkara yang saya tapis keluar pernah kembali?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Bercakap dengan Mera",
+        "subtitle": "Cara terpantas untuk menukar hampir apa sahaja.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera ada di setiap halaman",
+            "body": "Butang Mera bulat di sudut kanan bawah membuka sembang, bermula dari halaman yang sedang anda lihat.",
+            "ask": "Di mana saya boleh cari sembang dengan Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Mulakan dengan bertanya apa yang diketahuinya",
+            "body": "\"Apa yang kamu tahu tentang saya?\" akan menunjukkan senarai yang sebenarnya digunakannya. Ini cara terpantas untuk mengesan satu fakta lapuk yang diam-diam telah mengubah suapan anda selama sebulan."
+          },
+          "say-it-plainly": {
+            "headline": "Cakap seperti yang anda akan cakap kepada orang",
+            "body": "Tiada arahan, tiada sintaks. Ketik beberapa contoh.",
+            "steps": {
+              "0": "Anda cakap dengan jelas.",
+              "1": "Mera mengenal pasti tetapan yang dimaksudkan.",
+              "2": "Anda sahkan, atau anda tidak."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Kurangkan bola sepak, tolong\"",
+                "text": "Mera menukarkannya kepada topik yang dikurangkan dan menunjukkan perubahan itu sebelum apa-apa dikenakan."
+              },
+              "more-of": {
+                "label": "\"Saya dah mula berbasikal\"",
+                "text": "Ini menjadi fakta baharu, serta beberapa perkara untuk dicari."
+              },
+              "moved": {
+                "label": "\"Saya dah pindah ke Lisbon\"",
+                "text": "Tempat lama dibuang dan tempat baharu ditambah, biasanya sebagai satu cadangan yang anda sahkan sekali."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Tiada apa berlaku sehingga anda ketik",
+            "body": "Apabila Mera memutuskan sesuatu patut berubah, ia menyediakan perubahan itu sebagai kad dan berhenti. Jadi apa yang berlaku jika anda taip \"ya, buatlah\" dan bukannya ketik kad itu?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Ia mengenakan perubahan itu",
+                "feedback": "Tidak. Persetujuan yang ditaip tidak dikira sebagai kebenaran di sini. Ketikan itulah kebenarannya."
+              },
+              "waits-for-your-tap": {
+                "label": "Tiada apa-apa. Kad itu masih ada dan menunggu",
+                "feedback": "Betul. Kad itu biasanya menawarkan pilihan skop yang hanya anda boleh buat, jadi ia menunggu ketikan anda."
+              }
+            },
+            "ask": "Kenapa Mera tidak mengenakan perubahan yang saya kata ya?"
+          },
+          "written-down": {
+            "headline": "Setiap perubahan dicatat",
+            "body": "Perubahan yang dikenakan direkod dengan keadaan sebelumnya, keadaan selepasnya, dan sumber perubahan itu: sembang, maklum balas, cadangan, atau anda. Tiada apa yang Mera lakukan pada profil anda tidak kelihatan."
+          },
+          "take-it-back": {
+            "headline": "Dan kebanyakannya boleh dibatalkan",
+            "body": "Untuk melihat rekod, buka Tetapan, kemudian Protokol Mera, kemudian Log perubahan persona.",
+            "beforeAfter": {
+              "before": "Perubahan berat, topik yang ditambah, atau penapis yang anda buang: ini mempunyai Buat asal yang mengembalikan semuanya tepat seperti sebelumnya.",
+              "after": "Beberapa perubahan tidak boleh dibatalkan dan ia menyatakannya: memadam fakta semasa pembersihan, atau membuang tempat, membuang maklumat yang diperlukan untuk memulihkannya. Ini kekal dalam log tanpa Buat asal di sebelahnya."
+            },
+            "ask": "Bagaimana saya buat asal sesuatu yang Mera ubah tentang profil saya?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Skrin Protokol Mera",
+        "subtitle": "Beberapa suis, dan apa sebenarnya setiap satu lakukan.",
+        "slides": {
+          "one-screen": {
+            "headline": "Di mana suisnya",
+            "body": "Beberapa ketikan dari mana-mana sahaja dalam aplikasi.",
+            "steps": {
+              "0": "Tab Anda, kemudian Tetapan.",
+              "1": "Protokol Mera."
+            },
+            "ask": "Di mana skrin Protokol Mera?"
+          },
+          "processing-mode": {
+            "headline": "Mod pemprosesan",
+            "body": "Di sinilah pemikiran berlaku. Ketik kedua-duanya.",
+            "reveal": {
+              "cloud": {
+                "label": "Awan (lalai)",
+                "text": "Data anda disulitkan pada telefon ini, dibuka hanya di dalam enklaf berselamat, dan disulitkan semula semasa dikembalikan. Pantas, dan berfungsi pada mana-mana telefon. Aplikasi tidak menyemak enklaf dengan pembuat cip sebelum setiap permintaan, seperti yang dinyatakan secara terbuka dalam FAQ kami. Anda boleh menjalankan semakan itu sendiri dalam Tetapan, di bawah Protokol Mera."
+              },
+              "on-device": {
+                "label": "Pada peranti",
+                "text": "AI berjalan di sini dan bukannya di awan. Frasa topik anda masih dihantar untuk mendapatkan berita dan disimpan tanpa nama dilampirkan. Ia memuat turun model dahulu, memerlukan telefon yang agak baharu, dan jauh lebih perlahan."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Suntikan hingar, masih dibina",
+            "body": "Menghantar topik rekaan bersama topik sebenar anda akan menjadikan frasa yang sampai dari telefon anda lebih sukar dibaca sebagai potret seorang individu. Ini bahagian Protokol Mera yang masih kami bina: ia belum siap, jadi tiada tetapan untuknya dan tiada apa yang menambah hingar pada apa yang telefon anda hantar hari ini. Kami lebih suka memberitahu anda begitu daripada membiarkan anda menganggap perlindungan yang sebenarnya tiada."
+          },
+          "web-search": {
+            "headline": "Carian web dalam sembang",
+            "body": "Dihidupkan secara lalai. Apabila ia hidup, Mera boleh mencari sesuatu semasa perbualan. Apakah yang meninggalkan telefon anda apabila ia berbuat demikian?",
+            "choose": {
+              "whole-question": {
+                "label": "Seluruh mesej anda",
+                "feedback": "Tidak. Dan semasa suis dimatikan, alat carian pun tidak ditawarkan kepada model, jadi ia tidak menelan kos langsung."
+              },
+              "search-words-only": {
+                "label": "Hanya perkataan carian",
+                "feedback": "Betul. Perkataan yang ia putuskan untuk dicari, dan tiada yang lain."
+              }
+            },
+            "ask": "Apakah yang meninggalkan telefon saya apabila carian web dalam sembang dihidupkan?"
+          },
+          "the-change-log": {
+            "headline": "Log perubahan juga ada di sini",
+            "body": "Log perubahan persona, pada skrin yang sama. Setiap perubahan pada profil anda mengikut susunan, terbaharu dahulu, dengan Buat asal pada yang boleh dibatalkan. Jika suapan anda telah menyimpang ke arah yang pelik, di sinilah anda tahu bila ia berlaku.",
+            "ask": "Bagaimana saya lihat apa yang telah mengubah profil saya?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Mulakan dari menu ••• artikel, atau minta Mera menyemak sesuatu dakwaan. Ia mengambil masa, dan titik pada Perpustakaan memberitahu anda bila ia selesai.",
+            "headline": "Semakan fakta mengambil masa"
+          },
+          "history": {
+            "body": "Sejarah menyenaraikan penerbitan yang anda buka di laman mereka sendiri, dan kekerapan anda kembali. Ia kekal pada telefon ini.",
+            "headline": "Tempat anda membaca"
+          },
+          "saved": {
+            "body": "Ketik penanda buku pada mana-mana artikel untuk menyimpannya. Artikel yang disimpan kekal pada telefon ini sehingga anda membuangnya.",
+            "headline": "Yang disimpan kekal di sini"
+          },
+          "stats": {
+            "body": "Statistik hanya mengira apa yang Mera sudah simpan pada telefon ini. Tiada apa dijejak untuk membuatnya.",
+            "headline": "30 hari terakhir anda"
+          }
+        },
+        "subtitle": "Apa yang anda simpan, semak dan buka.",
+        "title": "Perpustakaan Anda"
+      },
+      "welcome": {
+        "title": "Selamat datang ke Mera",
+        "subtitle": "Apa aplikasi ini, dalam satu minit.",
+        "slides": {
+          "what": {
+            "headline": "Aplikasi berita yang bermula dengan anda",
+            "body": "Kebanyakan aplikasi berita bermula dengan berita dan berharap sebahagian daripadanya sesuai. Mera bermula dengan anda, kemudian mencari cerita yang menyentuh kehidupan anda."
+          },
+          "not-a-timeline": {
+            "headline": "Bukan garis masa",
+            "body": "Tiada apa di sini disusun mengikut apa yang popular atau apa yang paling baru tiba. Cuba agak apa yang menentukan susunan.",
+            "choose": {
+              "popular": {
+                "label": "Apa yang kebanyakan orang baca",
+                "feedback": "Bukan di sini. Populariti ialah berita orang lain."
+              },
+              "yours": {
+                "label": "Sejauh mana ia menyentuh kehidupan anda",
+                "feedback": "Itulah dia. Yang lain hanya sebagai penentu jika seri."
+              },
+              "newest": {
+                "label": "Apa yang baru masuk",
+                "feedback": "Hampir. Cerita baharu memang muncul berhampiran atas, tetapi menjadi baharu bukan yang menyebabkan ia di atas."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Tiga langkah, dan itu keseluruhan aplikasi",
+            "body": "Ia memang sependek ini.",
+            "steps": {
+              "0": "Anda cakap beberapa perkara benar tentang kehidupan anda.",
+              "1": "Mera menukarkannya kepada perkara untuk dicari.",
+              "2": "Ia membaca berita hari ini dan menyimpan apa yang memberi kesan kepada anda."
+            }
+          },
+          "matching": {
+            "headline": "Kehidupan anda, bukan klik anda",
+            "body": "Seorang jururawat di bandar kecil dan seorang jururawat di ibu kota mendapat berita yang berbeza di sini. Bukan kerana salah seorang daripada mereka mengetik lebih banyak, tetapi kerana perkara yang berbeza benar-benar sampai kepada mereka."
+          },
+          "stays-here": {
+            "headline": "Ia kekal pada telefon ini",
+            "body": "Ketik setiap satu untuk melihat maksudnya.",
+            "reveal": {
+              "about-you": {
+                "label": "Apa yang diketahuinya tentang anda",
+                "text": "Fakta anda, cerita yang anda ikuti dan apa yang anda telah baca ditulis pada telefon ini dan kekal di situ. Pelayan Mera tidak menyimpan salinannya."
+              },
+              "what-leaves": {
+                "label": "Apa yang sebenarnya keluar",
+                "text": "Frasa topik pendek, seperti \"kakitangan hospital\". Pelayan Mera menyimpannya tanpa nama atau akaun, jadi tiada rekod bahawa frasa itu datang daripada anda."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Sedia apabila anda sedia",
+            "body": "Mera akan bertanya beberapa perkara kepada anda. Tiada jawapan salah, dan anda boleh menukar apa-apa kemudian."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Membuka sokongan",
+    "supportId": "ID sokongan: {{id}}",
+    "copySupportId": "Salin ID sokongan",
+    "copied": "Disalin",
+    "saveHint": "Simpan ID ini. Sokongan boleh mencari akaun anda dengannya.",
+    "mailFailedTitle": "Tidak dapat membuka aplikasi mel anda",
+    "mailFailedBody": "Salin alamat sokongan kami dan hantar e-mel dari mana-mana aplikasi mel.",
+    "copyAddress": "Salin alamat"
+  },
+  "videoPlayer": {
+    "closeA11y": "Tutup video",
+    "openInBrowser": "Buka dalam pelayar",
+    "playbackError": "Tidak dapat memainkan video."
+  },
+  "subscriptions": {
+    "searchTooShort": "Taip sekurang-kurangnya 2 aksara",
+    "searchInFlight": "Mencari",
+    "searchNoResults": "Kami belum ada penerbit ini.",
+    "searchError": "Carian tidak tersedia buat masa ini.",
+    "confirmTitle": "Adakah anda melanggan {{publisher}}?",
+    "confirmBody": "Kami akan memberi {{publisher}} lebih keutamaan dalam suapan anda dan menunjukkan liputan mereka pada berita yang mereka laporkan.",
+    "confirmYes": "Ya, saya melanggan",
+    "confirmNo": "Belum lagi",
+    "added": "{{publisher}} ditambah ke langganan anda",
+    "removed": "{{publisher}} dibuang daripada langganan anda",
+    "coversThisStory": "Langganan anda meliputi berita ini.",
+    "subscribeAt": "Langgan di {{publisher}}",
+    "opensPublisherSite": "Dibuka di laman {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Statistik bacaan Mera saya",
+    "sharingUnavailable": "Perkongsian tidak tersedia pada peranti ini.",
+    "shareFailed": "Tidak berjaya. Cuba lagi.",
+    "card": {
+      "countriesRest": "lain-lain",
+      "flagsMore": "+{{n}} lagi",
+      "hoursShort": "{{n}}j",
+      "heatLegendLess": "kurang",
+      "heatLegendMore": "lebih",
+      "rhythmWeekdays": "I,S,R,K,J,S,A",
+      "privacyMine": "Dikira pada telefon saya. Tiada apa yang keluar.",
+      "windowLine": "{{label}} · 30 hari terakhir",
+      "daysCount_other": "{{count}} hari"
+    },
+    "preview": {
+      "position": "{{index}} daripada {{total}}",
+      "title": "Pratonton"
+    }
+  },
+  "chatTopics": {
+    "none": "Disimpan. Tiada topik untuk ditambah buat masa ini.",
+    "removed": "Dibuang",
+    "accordionTitle": "Topik untuk:",
+    "finding": "Mencari topik",
+    "findMore": "Cari lebih banyak topik",
+    "findingMore": "Mencari lagi",
+    "goneTombstone": "Fakta ini telah dibuang, jadi topiknya turut hilang.",
+    "expandA11y": "Tunjuk topik",
+    "collapseA11y": "Sembunyi topik",
+    "accordionTitlePending": "Mencari topik untuk:",
+    "pendingA11y": "Topik sedang dicari",
+    "readyA11y": "Topik sedia",
+    "failedA11y": "Topik tidak dapat dicari",
+    "emptyDeletable": "Belum ada topik. Mera akan terus cuba hari ini dan akan membuang fakta ini jika tiada topik ditemui.",
+    "failed": "Tidak dapat mencari topik.",
+    "added_other": "{{count}} topik ditambah",
+    "nothingNew": "Tiada yang baharu untuk ditambah buat masa ini",
+    "moreFailed": "Tidak dapat mencari topik. Cuba lagi.",
+    "findTopics": "Cari topik",
+    "seeWhatToSave": "Lihat apa yang patut disimpan",
+    "seeWhatToSaveA11y": "Lihat apa yang patut disimpan sebagai ganti \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Memikirkan apa yang anda kata",
+    "loadSkill": "Menyemak cara mengendalikan {{topic}}",
+    "loadSkillGeneric": "Menyemak cara mengendalikan perkara ini",
+    "findSimilarFacts": "Mencari perkara yang sudah anda beritahu saya",
+    "lookupPlace": "Menyemak kawasan: {{query}}",
+    "writeUp": "Menulis untuk anda semak",
+    "removing": "Membuang apa yang anda minta",
+    "asking": "Mengemukakan soalan kepada anda",
+    "working": "Sedang diusahakan",
+    "legCapSentence": "Itu memerlukan lebih banyak langkah daripada yang Mera boleh buat sekali gus. Tanya semula untuk teruskan.",
+    "interrupted": "Ini terganggu. Tanya semula untuk teruskan.",
+    "summaryFailed": "Ada sesuatu yang tidak berjaya",
+    "statePending": "sedang berjalan",
+    "stateDone": "selesai",
+    "stateError": "gagal",
+    "consequence": {
+      "generic": "Langkah itu tidak selesai",
+      "interrupted": "Ini tidak selesai",
+      "lookupPlace": "Tidak dapat menyemak kawasan itu, jadi Mera menggunakan apa yang sedia diketahui",
+      "findSimilarFacts": "Tidak dapat menyemak apa yang sudah anda beritahu, jadi mungkin ada pengulangan",
+      "loadSkill": "Tidak dapat memuatkan panduannya, jadi Mera menggunakan pendekatan umumnya",
+      "writeUp": "Tidak dapat menulisnya, jadi tiada apa yang ditambah",
+      "removing": "Tidak dapat membuangnya, jadi ia masih ada"
+    },
+    "noRouteSentence": "Mera tidak dapat mengetahui apa yang dimaksudkan. Cuba cakap dengan cara lain.",
+    "noProposalSentence": "Mera tidak menemui apa-apa untuk ditambah daripada itu.",
+    "unknownToolSentence": "Ada masalah di pihak Mera. Tanya semula untuk teruskan.",
+    "malformedChoiceSentence": "Mera tidak dapat menunjukkan pilihan kepada anda. Tanya semula untuk teruskan.",
+    "doneInSteps_other": "Selesai dalam {{count}} langkah",
+    "doneInStepsShow_other": "Selesai dalam {{count}} langkah, tunjuk langkah",
+    "proposeChanges": "Menyediakan perubahan",
+    "applyProposal": "Membuat perubahan yang anda setujui",
+    "cancelProposal": "Membiarkannya seperti asal",
+    "proposeTrack": "Menyediakan berita untuk diikuti",
+    "proposeFactCheck": "Menyediakan semakan fakta",
+    "searchNews": "Melihat berita",
+    "cardRefused": "Tidak dapat mencarinya, jadi tiada apa yang berubah"
+  },
+  "skillPhrase": {
+    "residence": "tempat tinggal anda",
+    "work": "kerja anda",
+    "interests": "apa yang anda suka",
+    "origin": "tempat asal anda",
+    "family": "keluarga anda",
+    "feedTuning": "suapan anda",
+    "followStory": "berita untuk diikuti"
+  },
+  "askChoice": {
+    "answeredA11y": "sudah dijawab",
+    "saveAll": "Simpan semua",
+    "somethingElse": "Sesuatu yang lain"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Mengumpulkan apa yang Mera sudah tahu tentang anda.",
+      "Menyusun soalan anda."
+    ],
+    "queued": [
+      "Permintaan anda ialah yang seterusnya dalam giliran pada telefon anda."
+    ],
+    "securing": [
+      "Menyulitkan mesej anda supaya hanya model dalam persekitaran tepercayanya dapat membacanya.",
+      "Kata-kata anda disulitkan pada telefon anda sebelum dihantar."
+    ],
+    "attesting": [
+      "Mewujudkan sambungan selamat antara anda dan model dalam persekitaran tepercaya.",
+      "Mendapatkan kunci daripada persekitaran tepercaya model, supaya hanya model dapat membaca ini."
+    ],
+    "thinking": [
+      "Model sedang membaca mesej anda.",
+      "Sedang mencari jawapan terbaik."
+    ],
+    "retrying": [
+      "Ini mengambil masa lebih lama daripada biasa. Mencuba laluan selamat yang lain.",
+      "Masih berusaha. Terima kasih kerana menunggu."
+    ],
+    "deviceLoading": [
+      "Memuatkan model pada telefon anda.",
+      "Jawapan pertama mengambil sedikit masa lebih lama semasa model dimuatkan."
+    ],
+    "devicePreparing": [
+      "Menyediakan telefon anda untuk menjawab."
+    ],
+    "deviceThinking": [
+      "Sedang memikirkannya pada telefon anda."
+    ],
+    "webSearch": [
+      "Mencari di web melalui pelayan Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Eksport artikel yang disimpan",
+    "title": "Eksport yang disimpan",
+    "step1Heading": "Pilih artikel",
+    "step2Heading": "Apa yang hendak dimasukkan",
+    "step3Heading": "Pilih format",
+    "selectAll": "Pilih semua",
+    "selectedCount": "{{count}} dipilih",
+    "includeReason": "Masukkan sebab Mera",
+    "includeReasonHint": "Sebab satu baris yang menerangkan mengapa setiap artikel sampai ke suapan anda. Simpanan berdiri sendiri tidak mempunyainya.",
+    "formatMarkdown": "Senarai Markdown",
+    "formatMarkdownHint": "Senarai yang mudah dibaca, sesuai untuk nota dan dokumen.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Data berstruktur, sesuai untuk skrip dan hamparan.",
+    "shareDialogTitle": "Eksport artikel yang disimpan",
+    "failedTitle": "Eksport gagal",
+    "failedMessage": "Tiada apa yang dieksport. Sila cuba lagi.",
+    "docTitle": "Artikel yang disimpan",
+    "docExported": "Dieksport pada {{date}}",
+    "docReasonLabel": "Mengapa Mera memilihnya",
+    "includeImage": "Masukkan pautan imej",
+    "includeImageHint": "Pautan ke gambar setiap artikel, jika ada."
+  },
+  "tabExplainer": {
+    "close": "Faham",
+    "feed": {
+      "privacy": "Susunan dikira pada telefon ini. Rekod cerita yang anda buka kekal pada telefon ini."
+    },
+    "stories": {
+      "privacy": "Cerita yang anda ikuti disimpan pada telefon ini."
+    },
+    "sourcesLink": "Lihat setiap sumber yang dibaca Mera"
+  },
+  "articleMenu": {
+    "openA11y": "Tindakan lain",
+    "following": "Mengikuti cerita ini",
+    "checkFacts": "Semak fakta",
+    "fewerFrom": "Kurangkan dari {{source}}",
+    "undo": "Buat asal",
+    "reportBug": "Laporkan ralat",
+    "actionFailed": "Itu tidak berjaya. Cuba lagi.",
+    "aboutSource": "Tentang sumber ini",
+    "liveChat": "Sembang langsung",
+    "liveChatSub": "Seseorang daripada pasukan Mera",
+    "sourceSub": "Tentang {{source}}, atau sembunyikannya daripada suapan anda",
+    "support": "Sokongan",
+    "supportSub": "Laporkan ralat, sembang langsung, Soalan Lazim, tutorial",
+    "tutorial": "Tutorial",
+    "notPreferred": "Tidak diutamakan",
+    "notPreferredDone": "{{publisher}} disembunyikan daripada suapan anda"
+  },
+  "storyExport": {
+    "shareA11y": "Eksport cerita ini",
+    "shareDialogTitle": "Eksport cerita",
+    "includeReasonHint": "Sebab satu baris yang menerangkan mengapa setiap artikel sampai ke suapan anda. Sesetengah artikel mungkin tidak mempunyainya."
+  },
+  "systemCheck": {
+    "title": "Menyemak telefon anda",
+    "subtitle": "Beberapa saat sahaja, supaya Mera berjalan lancar di sini.",
+    "aiTitle": "AI pada peranti",
+    "settingsTitle": "Semakan sistem",
+    "settingsDescription": "Lihat cara Mera berjalan pada telefon ini dan semak pek bahasa anda.",
+    "aiCloud": "Belum ada pada telefon ini. Mera menggunakan awan persendirian.",
+    "liteOff": "Mod ringan dimatikan",
+    "liteOn": "Mod ringan dihidupkan",
+    "phoneSupportedLine": "Telefon ini disokong",
+    "translationFor": "Terjemahan tersedia untuk {{language}}",
+    "aiSupported": "Disokong pada telefon ini"
+  },
+  "feedbackRequest": {
+    "title": "Soalan daripada Mera",
+    "placeholder": "Taip jawapan anda",
+    "answerLabel": "Jawapan anda",
+    "submit": "Setuju dan hantar",
+    "disclaimer": "Jawapan anda dihantar kepada Mera bersama ID pengguna dan butiran langganan anda.",
+    "counter": "{{current}} daripada {{max}} aksara",
+    "thanks": "Terima kasih atas jawapan anda",
+    "alreadyAnswered": "Anda sudah menjawab soalan ini",
+    "closed": "Soalan ini telah ditutup",
+    "error": "Jawapan anda tidak dapat dihantar. Cuba lagi.",
+    "offline": "Anda di luar talian. Sambung ke internet dan cuba lagi.",
+    "loadError": "Soalan ini tidak dapat dimuatkan. Cuba lagi.",
+    "retry": "Cuba lagi",
+    "close": "Tutup",
+    "drawerAnswered": "Dijawab",
+    "drawerClosed": "Ditutup"
+  },
+  "publicationPage": {
+    "latest": "Terkini",
+    "noLatest": "Tiada artikel terkini daripada sumber ini.",
+    "noTopHeadlines": "Tiada tajuk utama daripada sumber ini buat masa ini. Cuba Terkini.",
+    "notFound": "Kami belum mempunyai butiran lanjut tentang sumber ini.",
+    "offlineHint": "Sambung untuk melihat butiran penuh",
+    "loadError": "Butiran tidak dapat dimuatkan",
+    "newsLoadError": "Artikel tidak dapat dimuatkan",
+    "websiteA11y": "Buka {{host}}",
+    "aboutSourceA11y": "Tentang {{source}}",
+    "history": "Sejarah",
+    "historyEmpty": "Tiada lawatan di sini dalam 30 hari lepas.",
+    "openedCount_other": "Anda membuka {{publisher}} {{count}} kali dalam 30 hari lepas.",
+    "openedOn": "Dibuka pada {{date}}",
+    "openedToday": "Dibuka hari ini",
+    "openedYesterday": "Dibuka semalam",
+    "supportLine": "Laporan yang baik bertahan apabila pembaca menyokongnya.",
+    "visitsLabel": "Lawatan anda dalam 30 hari lepas",
+    "subscribed": "Dilanggan",
+    "preferred": "Diutamakan",
+    "notPreferred": "Tidak diutamakan",
+    "preferA11y": "Utamakan {{publisher}}",
+    "notPreferA11y": "Tandakan {{publisher}} sebagai tidak diutamakan",
+    "notPreferHint": "Menyembunyikan artikelnya daripada suapan anda",
+    "includedWith": "Termasuk dengan {{country}}",
+    "includedWithA11y": "Diutamakan, termasuk dengan {{country}}",
+    "includedWithHelp": "Termasuk dengan {{country}}. Untuk menukarnya, alih keluar {{country}} dalam Sumber.",
+    "readingScore": "Skor bacaan telefon {{score}}/100",
+    "readingScoreA11y": "Skor bacaan telefon {{score}} daripada 100",
+    "readingScoreHint": "Membuka laporan di mera.news, dalam bahasa Inggeris."
+  },
+  "nav": {
+    "page": {
+      "stories": "Cerita",
+      "saved": "Disimpan",
+      "stats": "Aktiviti"
+    },
+    "rearrangeA11y": "Susun semula halaman {{tab}}",
+    "pillA11y": "{{label}}, {{index}} daripada {{count}}",
+    "pillNewA11y": "{{label}}, kemas kini baharu, {{index}} daripada {{count}}",
+    "arrange": {
+      "hint": "Seret untuk menyusun semula. Halaman pertama ialah tempat {{tab}} dibuka.",
+      "moveEarlier": "Alih lebih awal",
+      "moveLater": "Alih lebih lewat",
+      "saved": "Susunan disimpan",
+      "removeA11y": "Alih keluar {{name}}",
+      "addPlaceholder": "Tambah negara",
+      "add": "Tambah",
+      "addA11y": "Tambah {{name}}",
+      "noMatch": "Tiada negara ditemui untuk {{query}}"
+    },
+    "explainerA11y": "Mengenai {{page}}",
+    "learnMore": "Ketahui lebih lanjut",
+    "tabNewA11y": "{{label}}, kemas kini baharu"
+  },
+  "feedShortcuts": {
+    "header": "Semasa Mera membaca",
+    "world1": "Lihat apa yang berlaku di dunia sekarang",
+    "world2": "Cerita terbesar sekarang, sama untuk semua orang",
+    "country1": "Tajuk utama di {{country}} hari ini",
+    "country2": "Cerita terbesar di {{country}} sekarang",
+    "saved1": "Sambung semula artikel yang anda simpan untuk kemudian",
+    "saved2": "Baca apa yang anda simpan untuk kemudian",
+    "stories1": "Lihat apa yang baharu dalam cerita yang anda ikuti",
+    "stories2": "Kejar cerita yang anda ikuti",
+    "storiesInvite": "Ikuti cerita untuk terus mengikutinya",
+    "tutorials": "Tutorial",
+    "tutorials1": "Lihat cara Mera berfungsi dalam beberapa slaid ringkas"
+  },
+  "interests": {
+    "emptyTitle": "Mera belum mengenali anda lagi",
+    "learnAbout": "Ketahui apa yang ada dalam profil anda",
+    "backToInterests": "Kembali ke Suapan anda",
+    "findingStories": "Mera sedang mencari cerita untuk fakta ini. Yang pertama akan muncul di sini dalam beberapa saat."
+  },
+  "world": {
+    "gathering": "Mengumpulkan berita hari ini dari {{country}}. Cerita pertama akan muncul dalam beberapa saat.",
+    "emptyWindow": "Tiada cerita utama dari {{country}} dalam {{hours}} jam terakhir.",
+    "emptyWindowWorld": "Tiada cerita utama dalam {{hours}} jam terakhir.",
+    "showWider": "Tunjuk 48 jam",
+    "offline": "Anda di luar talian. Halaman dunia dan carian memerlukan sambungan.",
+    "arrange": {
+      "placesNote": "{{country}} datang daripada tempat anda. Mengalih keluarnya menyembunyikan halamannya. Tempat anda kekal. Cari di sini untuk mengembalikannya."
+    },
+    "search": {
+      "placeholder": "Cari semua berita",
+      "empty": "Cari berita yang Mera temui dalam 48 jam terakhir.",
+      "count_other": "{{count}} cerita",
+      "errorRetry": "Tidak dapat mencari sekarang.",
+      "noMatch": "Tiada berita sepadan dalam 48 jam terakhir.",
+      "noMatchTry": "Semak ejaan, atau cuba kurangkan perkataan.",
+      "privacy": "Mera tidak mengaitkan carian anda dengan akaun anda."
+    },
+    "explainer": {
+      "window": "Suis masa menetapkan sejauh mana halaman melihat ke belakang: 6, 12, 24 atau 48 jam. Setiap senarai hanya mengira artikel yang diterbitkan dalam tempoh itu.",
+      "justMath": "Hanya pengiraan. Tiada AI menyusun halaman ini. Semua orang melihat cerita yang sama. Penerbitan yang ditunjukkan untuk setiap cerita, dan susunannya, bergantung pada bahasa anda dan skor bacaan. Setiap laporan lain ada di bawah Liputan berkaitan."
+    },
+    "homeRow": "Mahu berita dari tempat anda tinggal?"
+  },
+  "library": {
+    "saved": {
+      "export": "Eksport",
+      "emptyBody": "Ketik penanda pada mana-mana artikel untuk menyimpannya di sini. Artikel yang disimpan kekal pada telefon ini sehingga anda mengalih keluarnya.",
+      "learn": "Ketahui tentang Disimpan",
+      "readLater": "Baca kemudian",
+      "archive": "Arkib",
+      "groupTitle": "Kumpulkan mengikut",
+      "groupA11y": "Kumpulkan mengikut {{group}}",
+      "groupNewest": "Tarikh disimpan",
+      "groupPriority": "Keutamaan",
+      "groupNoPriority": "Tiada keutamaan",
+      "groupOther": "Lain-lain",
+      "emptyArchiveTitle": "Belum ada yang diarkibkan",
+      "emptyArchiveBody": "Ketik penanda pada artikel yang disimpan dan pilih Arkib, atau guna menu •••. Artikel yang diarkibkan kekal pada telefon ini sehingga anda mengalih keluarnya.",
+      "openArchive": "Buka Arkib"
+    },
+    "checks": {
+      "emptyTitle": "Belum ada semakan fakta",
+      "checking": "Sedang menyemak ini dengan pemeriksa fakta",
+      "count_other": "{{count}} semakan fakta",
+      "emptyBodyMenu": "Pada mana-mana artikel, buka menu ••• dan ketik Semak fakta. Atau minta Mera menyemak sesuatu dakwaan. Keputusan akan muncul di sini.",
+      "learn": "Ketahui tentang Semakan fakta",
+      "new": "Baharu",
+      "checkedAge": "Disemak {{age}}",
+      "askedAge": "Ditanya {{age}}",
+      "moreOrganisations": "+{{count}} lagi"
+    },
+    "visited": {
+      "emptyTitle": "Belum ada penerbitan"
+    },
+    "stats": {
+      "share": "Kongsi",
+      "counted": "Dikira pada telefon ini. Tiada apa yang keluar daripadanya.",
+      "days": "Hari anda membaca",
+      "daysLine": "daripada {{days}} hari terakhir",
+      "followedLine_other": "cerita diikuti",
+      "fresh": "Kesegaran",
+      "freshLine_other": "separuh daripada apa yang anda buka berusia kurang daripada {{count}} jam",
+      "languages": "Bahasa",
+      "now": "Sekarang",
+      "opened": "Dibuka di sumber",
+      "publications": "Penerbitan",
+      "pubsInCountries_other": "penerbitan di {{count}} negara",
+      "savedLine_other": "artikel disimpan",
+      "title": "30 hari terakhir anda",
+      "top": "Paling banyak dibuka",
+      "topLine": "kemudian {{second}} dan {{third}}",
+      "topLineOne": "kemudian {{second}}",
+      "emptyTitle": "Belum ada apa-apa untuk dikira",
+      "emptyBody": "Buka artikel di sumbernya, simpan atau ikuti cerita, dan 30 hari terakhir anda akan dipaparkan di sini.",
+      "learn": "Ketahui tentang Statistik",
+      "freshLineDays_other": "separuh daripada yang anda buka berusia kurang daripada {{count}} hari",
+      "languagesLine_other": "bahasa yang anda baca",
+      "openedLine_other": "artikel dibuka di laman sendiri",
+      "pubInCountries_other": "penerbitan di {{count}} negara"
+    },
+    "history": {
+      "colLastRead": "Kali terakhir dibaca",
+      "colPublication": "Penerbitan",
+      "colVisits": "Lawatan",
+      "emptyBody": "Apabila anda membuka artikel di laman sumbernya, penerbitan itu akan dipaparkan di sini, beserta kekerapan anda kembali ke sana.",
+      "footnote": "Ketik satu untuk melihat apa yang anda baca di sana, dan untuk melanggan atau menyokongnya.",
+      "intro": "Di sumbernya, dalam 30 hari terakhir, yang paling banyak dilawati dahulu. Disimpan pada telefon ini.",
+      "learn": "Ketahui tentang Sejarah",
+      "title": "Penerbitan yang anda buka"
+    },
+    "activity": {
+      "supportTitle": "Liputan yang penting bagi anda",
+      "supportBody": "Ini ialah penerbit yang paling anda harapkan. Berita boleh dibaca secara percuma, tetapi liputannya tidak pernah percuma. Jika anda mahu mereka terus membuat liputan untuk anda, pertimbangkan untuk melanggan yang menawarkannya. Terima kasih.",
+      "countriesTitle": "Tempat anda membaca",
+      "countriesHint": "Ketik sebuah negara untuk melihat penerbitannya.",
+      "colCountry": "Negara",
+      "colArticles": "Artikel",
+      "logTitle": "Apa yang anda buka",
+      "showAllDays": "Tunjukkan semua hari",
+      "freshIntro": "Berapa lama usia setiap artikel ketika anda membukanya.",
+      "freshNoteAll": "Ini menunjukkan betapa barunya sesuatu cerita, bukan berapa lama anda membacanya.",
+      "band": {
+        "hour": "Kurang daripada sejam",
+        "sixHours": "1 hingga 6 jam",
+        "day": "6 hingga 24 jam",
+        "threeDays": "1 hingga 3 hari",
+        "older": "Lebih lama"
+      },
+      "allPublications_other": "Semua {{count}} penerbitan yang anda buka",
+      "visits_other": "{{count}} lawatan",
+      "articles_other": "{{count}} artikel",
+      "languagesIntro_other": "{{count}} bahasa bagi apa yang anda buka dalam 30 hari terakhir. Ketik satu untuk melihat artikel tersebut.",
+      "logIntro_other": "{{count}} artikel di sumbernya dalam 30 hari terakhir. Ketik satu hari untuk melihat hari itu sahaja.",
+      "freshNote_other": "Mengira {{sampled}} daripada {{count}} artikel anda: {{missing}} yang lain tiada masa siar. Ini menunjukkan betapa barunya sesuatu cerita, bukan berapa lama anda membacanya."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Fakta",
+      "places": "Tempat",
+      "sources": "Sumber",
+      "viewAll": "Lihat semua {{count}}",
+      "factsEmpty": "Belum ada apa-apa. Beritahu Mera tentang kehidupan anda dan ia akan dipaparkan di sini.",
+      "placesEmpty": "Belum ada tempat",
+      "addCity": "Tambah bandar",
+      "sourcesEmpty": "Tiada yang diselaraskan. Mera melayan semua sumber sama rata.",
+      "adjusted_other": "{{count}} diselaraskan",
+      "changes": "Perubahan pada profil anda",
+      "subtitle": "Apa yang Mera tahu tentang anda. Ia disimpan pada telefon ini.",
+      "topicCount_other": "{{count}} topik"
+    },
+    "sources": {
+      "title": "Sumber",
+      "find": "Cari penerbitan atau negara",
+      "footnote": "Ketik satu untuk menukarnya. \"Tidak diutamakan\" dalam menu ••• artikel juga akan muncul di sini.",
+      "empty": "Anda belum memilih sebarang sumber lagi. Cari penerbitan untuk mengutamakannya atau menyembunyikannya daripada suapan anda. \"Tidak diutamakan\" dalam menu ••• artikel juga akan muncul di sini.",
+      "countryCleared": "{{country}} tidak lagi diutamakan",
+      "saveError": "Tidak dapat menyimpan. Cuba lagi.",
+      "addedFromLink": "Ditambah pada sumber yang diutamakan anda",
+      "addFromLinkFailed": "Tidak dapat menambah penerbitan itu. Cari dalam Sumber sebaliknya."
+    },
+    "settings": {
+      "yourPlan": "Pelan anda",
+      "usageOffline": "Penggunaan dipaparkan apabila anda dalam talian",
+      "appLock": "Kunci aplikasi",
+      "backupOff": "Sandaran dimatikan",
+      "backupOn": "Sandaran dihidupkan",
+      "developer": "Pembangun",
+      "developerHint": "Menunjukkan Pemerhatian dan binaan dalam baris versi.",
+      "developerMode": "Mod pembangun",
+      "developerOn": "Mod pembangun dihidupkan",
+      "groupGeneral": "Umum",
+      "groupPrivacy": "Privasi dan keselamatan",
+      "observabilityHint": "Apa yang ada dalam pangkalan data peranti, untuk penyahpepijatan",
+      "off": "Mati",
+      "on": "Hidup",
+      "onThisPhone": "Pada telefon ini",
+      "privateCloud": "Awan persendirian",
+      "signedInPhone": "Log masuk dengan telefon ini",
+      "version": "Versi {{version}} · Mera Labs B.V.",
+      "yourData": "Data anda",
+      "readingToday": "Bacaan Mera hari ini",
+      "readingUsed": "{{percent}} digunakan",
+      "readingDone": "Selesai untuk hari ini",
+      "resetsTodayAt": "Ditetapkan semula hari ini pada {{time}}",
+      "resetsTomorrowAt": "Ditetapkan semula esok pada {{time}}",
+      "lastUpdated": "Kemas kini terakhir {{time}}",
+      "newPlanApplies": "Pelan baharu anda berkuat kuasa sekarang.",
+      "restorePurchases": "Pulihkan pembelian",
+      "processingMode": "Mod pemprosesan",
+      "unlimited": "Tanpa had",
+      "onThisPhoneCloudChat": "Pada telefon ini + sembang awan"
+    },
+    "notifications": {
+      "push": "Pemberitahuan tolak",
+      "when": "Bila Mera boleh beritahu anda",
+      "offLine": "Mera tidak akan hantar apa-apa kepada anda. Hidupkan ini untuk pilih bila ia boleh memberitahu.",
+      "zeroTimes": "Pilih masa, atau Mera tidak akan hantar sebarang notis."
+    },
+    "fact": {
+      "places": {
+        "about": "Tempat",
+        "notSet": "Belum ditetapkan",
+        "addCountry": "Tambah negara",
+        "anywhere": "Di mana-mana",
+        "remove": "Alih keluar {{place}}",
+        "search": "Cari negara",
+        "noCountry": "Tiada negara dijumpai",
+        "blocs": {
+          "EU": "Kesatuan Eropah",
+          "EEA": "Kawasan Ekonomi Eropah",
+          "EFTA": "Persatuan Perdagangan Bebas Eropah",
+          "UK": "United Kingdom",
+          "Europe": "Eropah",
+          "Asia": "Asia",
+          "Africa": "Afrika",
+          "North America": "Amerika Utara",
+          "South America": "Amerika Selatan",
+          "Oceania": "Oceania",
+          "Antarctica": "Antartika"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Saya mahu lebih banyak berita tentang",
+      "addHome": "Tambah tempat saya tinggal"
+    },
+    "askNews": "Saya ada soalan tentang berita",
+    "interest": {
+      "change": "Tukar fakta ini",
+      "remove": "Alih keluar fakta ini"
+    },
+    "stories": {
+      "follow": "Ikuti satu cerita",
+      "name": "Saya mahu terus mengikuti satu cerita"
+    },
+    "world": {
+      "family": "Tempat yang saya ambil berat ialah",
+      "behind": "Apa di sebalik tajuk yang saya lihat?"
+    },
+    "checks": {
+      "claim": "Semak satu dakwaan",
+      "quote": "Adakah petikan ini benar?"
+    },
+    "library": {
+      "likeToRead": "Saya suka membaca tentang"
+    },
+    "facts": {
+      "change": "Tukar fakta saya",
+      "remove": "Alih keluar satu fakta"
+    },
+    "sources": {
+      "whoBehind": "Siapa di sebalik penerbitan ini?",
+      "whatFollow": "Saya suka membaca tentang"
+    },
+    "settings": {
+      "whatCanYouDo": "Apa yang boleh anda buat?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Alih ke kiri atas",
+    "moveTopRight": "Alih ke kanan atas",
+    "moveBottomLeft": "Alih ke kiri bawah",
+    "moveBottomRight": "Alih ke kanan bawah",
+    "answerReady": "Mera, jawapan sudah sedia",
+    "tooltipNew": "Beritahu Mera tentang anda",
+    "working": "Mera sedang memproses permintaan anda",
+    "tooltipStories": "Ketik saya untuk ikuti satu cerita"
+  },
+  "meraIntro": {
+    "feed": "Anda berada di Suapan anda. Beritahu saya apa yang memberi kesan kepada anda, namakan sesuatu untuk diikuti, atau tanya apa sahaja tentang berita.",
+    "interest": "Halaman ini menunjukkan salah satu fakta anda. Anda boleh menukar atau mengalih keluarkannya di sini.",
+    "world": "Tanya saya tentang satu tajuk, atau beritahu saya negara yang anda mahu berita daripadanya.",
+    "checks": "Beritahu saya dakwaan yang anda lihat dan saya akan mencarinya di web.",
+    "checksNoWeb": "Carian web dalam sembang dimatikan, jadi saya tidak boleh semak dakwaan sekarang. Anda boleh menghidupkannya dalam Tetapan.",
+    "library": "Tanya saya tentang apa sahaja dalam berita, atau beritahu saya apa yang anda mahu ikuti.",
+    "facts": "Anda sedang melihat fakta anda. Apa yang anda mahu tukar?",
+    "sources": "Tanya saya tentang satu penerbitan, atau beritahu saya apa yang anda mahu ikuti.",
+    "settings": "Tanya saya apa yang saya boleh buat, atau bagaimana Mera mengendalikan data anda.",
+    "onDevice": {
+      "feed": "Anda berada di Suapan anda. Beritahu saya apa yang anda suka ikuti dan saya akan laraskan apa yang muncul di sini.",
+      "library": "Beritahu saya apa yang anda suka baca dan saya akan simpan dalam ingatan untuk Suapan anda.",
+      "world": "Beritahu saya tempat mana yang penting bagi anda dan saya akan simpan dalam ingatan untuk Suapan anda.",
+      "sources": "Beritahu saya apa yang anda ikuti dan saya akan simpan dalam ingatan untuk Suapan anda."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Tukar fakta saya \"{{statement}}\" kepada ",
+    "removeInterest": "Alih keluar fakta saya \"{{statement}}\"",
+    "followStory": "Kemas kini saya tentang "
+  },
+  "appLock": {
+    "forgot": "Lupa PIN anda? Log masuk semula dan tetapkan PIN baharu.",
+    "intro": "Minta PIN setiap kali Mera dibuka pada telefon ini."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Berita dipilih untuk anda daripada fakta yang Mera tahu tentang anda. Setiap kad menunjukkan fakta mana yang membawanya dan sebabnya ia ada di sini.",
+      "p2": "Suapan berterusan menunjukkan setiap cerita dalam satu senarai. Suapan berbahagian mengumpulkan cerita yang sama mengikut fakta. Cerita menyimpan cerita yang anda ikuti."
+    },
+    "stories": {
+      "p1": "Cerita yang anda pilih untuk diikuti. Setiap satu terus mengumpul artikel baharu apabila ia berkembang, dan menunjukkan apa yang baharu sejak kali terakhir anda melihatnya.",
+      "p2": "Ikuti cerita dari butang Mera atau dari artikel. Berhenti mengikutinya di sini pada bila-bila masa."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Sesuatu tidak kena semasa log masuk pada telefon ini. Hubungi sokongan, atau tetapkan semula telefon ini dan log masuk semula.",
+    "noEmailTitle": "Ada masalah dengan akaun anda",
+    "contactSupport": "Hubungi sokongan",
+    "resetPhone": "Tetapkan semula telefon ini dan log masuk semula",
+    "resetTitle": "Tetapkan semula telefon ini?",
+    "resetBody": "Ini akan log keluar anda dan memadam data Mera pada telefon ini, termasuk apa yang telah anda beritahu Mera. Akaun anda tidak dipadam, dan model AI yang dimuat turun kekal. Jika anda guna sandaran, kod pemulihan anda akan memulihkan data anda.",
+    "resetConfirm": "Tetapkan semula",
+    "signIn": "Log masuk dengan telefon ini",
+    "signInBody": "Sesuatu tidak kena semasa log masuk pada telefon ini. Data anda di sini selamat. Log masuk semula, atau hubungi sokongan."
+  },
+  "relatedSort": {
+    "relevance": "Padanan terbaik",
+    "oldest": "Terlama dahulu",
+    "newest": "Terbaru dahulu"
+  },
+  "kevChat": {
+    "askIntent": "Apa yang anda mahu buat?",
+    "askFact": "Fakta yang mana anda maksudkan?",
+    "askTopic": "Topik yang mana anda maksudkan?",
+    "persona": {
+      "share": "Tambah ini sebagai fakta baharu",
+      "remove": "Alih keluar fakta yang disimpan",
+      "correct": "Kemas kini fakta yang disimpan",
+      "chat": "Sekadar berbual"
+    },
+    "card": {
+      "agree": "Guna perubahan",
+      "decline": "Biarkan seperti sedia ada"
+    },
+    "article": {
+      "answer": "Jawab soalan",
+      "follow": "Ikuti cerita ini",
+      "less": "Tunjuk kurang seperti ini",
+      "more": "Tunjuk lebih seperti ini",
+      "mute": "Tandakan penerbitan ini Tidak diutamakan"
+    },
+    "follow": {
+      "follow": "Ikuti satu cerita",
+      "other": "Tanya sesuatu yang lain"
+    },
+    "reply": {
+      "pickOnCard": "Ketik yang anda mahu pada kad.",
+      "saveFailed": "Saya tidak faham. Boleh cuba cakap dengan cara lain?",
+      "alreadyKnown": "Saya sudah ada maklumat itu dalam profil anda.",
+      "removeCard": "Ketik Buang untuk sahkan, atau Simpan untuk biarkan.",
+      "notFound": "Saya tidak jumpa itu dalam profil anda.",
+      "applied": "Selesai.",
+      "cancelled": "Okey, saya biarkannya seperti sedia ada.",
+      "ack": "Sama-sama.",
+      "chat": "Maaf, saya tidak dapat jawab itu pada telefon ini. Cuba tanya dengan cara lain.",
+      "followFailed": "Berita mana yang anda mahu ikuti?",
+      "changeCard": "Ketik kad untuk sahkan perubahan."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Eksport semakan fakta",
+    "step1Heading": "Pilih semakan fakta",
+    "includeIntro": "Setiap eksport sentiasa mengandungi tajuk, penerbit, pautan artikel dan penilaian setiap pemeriksa fakta beserta pautannya.",
+    "includeClaimsHint": "Setiap dakwaan beserta penilaiannya.",
+    "includeSummary": "Ringkasan AI Mera",
+    "includeSummaryHint": "Dilabel sebagai ditulis oleh AI dalam fail.",
+    "includeSourcesHint": "Setiap pautan yang digunakan carian.",
+    "stillChecking": "Masih menyemak",
+    "shareDialogTitle": "Eksport semakan fakta"
+  },
+  "chatSample": {
+    "profileLabel": "Contoh profil",
+    "storiesLabel": "Contoh berita"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoritma suapan",
+    "intro": "Pilih cara berita baharu masuk ke Suapan anda. Selepas perubahan, Suapan anda akan bermula semula dari atas.",
+    "autoTitle": "Tambah berita baharu apabila tiba",
+    "autoHint": "Hidup: berita baharu masuk ke Suapan anda di bawah apa yang anda sedang baca. Mati: ia menunggu sehingga anda ketik butang berita baharu atau muat semula."
+  },
+  "browser": {
+    "close": "Tutup",
+    "back": "Kembali",
+    "more": "Lagi pilihan",
+    "secure": "Sambungan selamat",
+    "state": {
+      "translating": "Menterjemah ke {{language}}",
+      "cookiesRejected": "Kuki ditolak di laman ini",
+      "cookiesAccepted": "Kuki diterima di laman ini",
+      "packMissing": "Halaman ini dalam {{source}}. Dapatkan {{target}} pada telefon ini untuk menterjemahkannya.",
+      "get": "Dapatkan",
+      "needsIos18": "Menterjemah halaman memerlukan iOS 18.",
+      "cannotTranslate": "Halaman ini tidak boleh diterjemah pada telefon ini.",
+      "popupBlocked": "Pop timbul disekat",
+      "googleHandoff": "Log masuk Google dibuka dalam pelayar anda. Anda mungkin perlu log masuk semula di sini.",
+      "loadError": "Halaman ini tidak dimuatkan.",
+      "retry": "Cuba lagi"
+    },
+    "resume": {
+      "prompt": "Sudah habis melanggan?",
+      "reload": "Muat semula"
+    },
+    "menu": {
+      "reload": "Muat semula",
+      "openInBrowser": "Buka dalam pelayar",
+      "share": "Kongsi",
+      "cookiesHere": "Sepanduk kuki di sini",
+      "deleteSiteData": "Padam data laman ini",
+      "siteDataDeleted": "Data laman dipadam",
+      "keptSubscribed": "Disimpan kerana anda melanggan {{publication}}",
+      "keptPreferred": "Disimpan kerana anda lebih suka {{publication}}",
+      "cleared": "Dipadam apabila anda tutup halaman ini",
+      "shared": "Telefon ini tidak dapat asingkan laman, jadi data laman dikongsi",
+      "deleteSiteTitle": "Padam data laman ini?",
+      "deleteSiteBody": "Anda akan log keluar daripada {{site}}."
+    },
+    "cookies": {
+      "title": "Sepanduk kuki",
+      "useDefault": "Guna lalai saya",
+      "off": "Serahkan kepada saya",
+      "reject": "Tolak kuki pilihan",
+      "accept": "Terima semua kuki"
+    },
+    "settings": {
+      "title": "Pelayar",
+      "rowSubtitle": "Sepanduk kuki dan data laman",
+      "keepNote": "Mera News hanya menyimpan log masuk untuk laman yang anda langgan atau lebih suka. Yang lain dipadam apabila anda tutup halaman.",
+      "deleteAll": "Padam semua data laman",
+      "deleteAllConfirm": "Padam semua data laman? Anda akan log keluar daripada setiap laman.",
+      "deleteAllDone": "Semua data laman dipadam",
+      "delete": "Padam",
+      "cancel": "Batal",
+      "gpc": "Minta laman supaya tidak menjual atau berkongsi data saya",
+      "protectPermissions": "Sekat lokasi, kamera dan mikrofon",
+      "protectMotion": "Sekat sensor gerakan",
+      "protectAsk": "Tanya dahulu sebelum halaman membuka aplikasi lain",
+      "protectDialogs": "Hadkan mesej halaman yang berulang",
+      "protectHttps": "Sentiasa guna sambungan selamat"
+    },
+    "lang": {
+      "title": "Tunjuk halaman ini dalam",
+      "original": "Asal",
+      "notOnPhone": "Belum ada pada telefon ini",
+      "getting": "Mendapatkan {{language}} untuk telefon ini",
+      "chipLabel": "Bahasa halaman: {{language}}. Tukar bahasa",
+      "getFailed": "{{language}} tidak dimuat turun. Cuba lagi."
+    },
+    "languages": {
+      "row": "Bahasa halaman",
+      "statement": "Halaman dalam bahasa ini diterjemah pada telefon ini.",
+      "onPhone": "Pada telefon ini",
+      "getting": "Mendapatkan…",
+      "get": "Dapatkan",
+      "downloadAll": "Muat turun semua bahasa · {{size}}",
+      "delete": "Padam {{language}}",
+      "getA11y": "Dapatkan {{language}}"
+    },
+    "bar": {
+      "translating": "Menterjemah"
+    },
+    "ask": {
+      "appStore": "Halaman ini mahu membuka App Store.",
+      "googlePlay": "Halaman ini mahu membuka Google Play.",
+      "whatsapp": "Halaman ini mahu membuka WhatsApp.",
+      "phone": "Halaman ini mahu membuat panggilan telefon.",
+      "messages": "Halaman ini mahu menghantar mesej teks.",
+      "email": "Halaman ini mahu membuka aplikasi e-mel anda.",
+      "payment": "Halaman ini mahu membuka aplikasi pembayaran.",
+      "app": "Halaman ini mahu membuka aplikasi lain.",
+      "download": "Halaman ini mahu memuat turun fail.",
+      "open": "Buka",
+      "downloadButton": "Muat turun",
+      "signIn": "Halaman ini mahu log masuk anda dengan Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Memuat turun {{language}}",
+    "gettingAll": "Memuat turun bahasa · {{done}}/{{total}}",
+    "ready": "{{language}} sudah sedia",
+    "allReady": "Semua bahasa sudah sedia",
+    "failed": "{{language}} gagal dimuat turun"
+  }
+}

@@ -1,1 +1,3567 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Esate neprisijungę. Rodomos išsaugotos naujienos, o mes toliau bandysime.",
+    "offlineBannerInternetDown": "Nėra interneto ryšio. Rodomos išsaugotos naujienos, o mes toliau bandysime.",
+    "offlineBannerServerDown": "Lėtas ryšys su Mera arba ryšio nėra. Rodomos išsaugotos naujienos, o mes toliau bandysime.",
+    "home": "Pradžia",
+    "beta": "Beta",
+    "cancel": "Atšaukti",
+    "delete": "Ištrinti",
+    "save": "Išsaugoti",
+    "back": "Atgal",
+    "loading": "Kraunama...",
+    "tryAgain": "Bandykite dar kartą",
+    "next": "Toliau",
+    "done": "Atlikta",
+    "retry": "Bandyti dar kartą",
+    "ok": "Gerai",
+    "goBack": "Grįžti",
+    "articles": "Straipsniai",
+    "saving": "Išsaugoma...",
+    "copy": "Kopijuoti",
+    "today": "Šiandien",
+    "yesterday": "Vakar",
+    "dontAskAgain": "Nebeklausti"
+  },
+  "auth": {
+    "faq": "DUK",
+    "identitySwitchFailedTitle": "Nepavyko perjungti paskyrų",
+    "identitySwitchFailedBody": "Šiame įrenginyje vis dar yra kitos paskyros duomenų. Mera turi juos išvalyti, kad galėtumėte tęsti, o šį kartą valymas nepavyko.",
+    "identitySwitchFailedWhy": "Dar nieko neištrinta. Tie duomenys priklauso kitai paskyrai, o jų išvalymas pašalins juos iš šio telefono visam laikui, nebent ta paskyra turi atsarginę kopiją. Jūsų duomenys pradės naujai, kai įrenginys bus išvalytas.",
+    "identitySwitchFailedExhausted": "Vis dar nepavyko. Atsijunkite ir pradėkite iš naujo, kad išvalytumėte šį įrenginį.",
+    "identitySwitchRetry": "Bandyti dar kartą",
+    "identitySwitchSignOut": "Atsijungti ir pradėti iš naujo",
+    "deviceSignInWorking": "Jus prisijungiame",
+    "deviceSignInFailed": "Kažkas nepavyko. Bandykite dar kartą.",
+    "deviceSignInDenied": "Nepavyko patvirtinti šio įrenginio. Bandykite dar kartą.",
+    "tryAgain": "Bandyti dar kartą",
+    "continue": "Tęsti",
+    "sourceCode": "Pirminis kodas",
+    "differentAccount": {
+      "title": "Prisijungti su šiuo telefonu?",
+      "continue": "Pašalinti ir tęsti",
+      "useEmail": "Palikti mano paskyrą",
+      "bodyGeneric": "Ištrinsime viską, ką Mera šiame telefone saugo šiai paskyrai. Pati paskyra neištrinama. Ar tikrai?"
+    },
+    "track": {
+      "beforeYouStart": "Prieš pradedant",
+      "chooseLanguage": "Pasirinkite kalbą",
+      "notHereBody": "Atsisiųskite kalbos paketą arba naudokite vieną iš jau esančių kalbų.",
+      "notHereTitle": "{{language}} šiame telefone dar nėra",
+      "gettingReadyAndroid": "Atsisiunčiama dabar. Palikite Mera atidarytą, tai užtruks akimirką.",
+      "downloadFailedBody": "Atsisiuntimas nebaigtas. Patikrinkite ryšį ir bandykite dar kartą."
+    },
+    "phoneCheckTemporary": "Šiuo metu nepavyko patikrinti šio telefono. Bandykite po minutės.",
+    "phoneUnsupportedAndroid": "Mera prisijungimui šiame telefone reikia Google Play. Telefonai be jo nepalaikomi.",
+    "phoneUnsupportedIos": "Šiuo iPhone negalima naudoti prisijungimo per telefoną.",
+    "supportedPhones": "Palaikomi telefonai",
+    "phoneNotSupported": "Šis telefonas nepalaikomas",
+    "deviceNotBound": "Šis telefonas nesusietas su jūsų paskyra. Grįžkite, kad susisiektumėte su palaikymo komanda, arba iš naujo nustatykite šį telefoną.",
+    "firstLaunch": {
+      "iosBanner": "Palieskite Atsisiųsti ir palaukite, kol baigsis.",
+      "disclaimerBody": "Sveiki, aš Mera. Randu jums svarbias naujienas, o jūsų asmeniniai duomenys lieka jūsų telefone.",
+      "disclaimerTerms": "Paliesdami Sutinku, priimate Naudojimo sąlygas ir Privatumo politiką.",
+      "agree": "Sutinku",
+      "privacy": "Privatumo politika",
+      "terms": "Naudojimo sąlygos",
+      "faq": "DUK",
+      "deviceId": "Šio telefono ID naudojamas jūsų paskyrai apsaugoti."
+    }
+  },
+  "account": {
+    "contactSupport": "Susisiekti su palaikymu"
+  },
+  "subscription": {
+    "viewPlans": "Peržiūrėti planus",
+    "managePlan": "Tvarkyti planą",
+    "activatedTitle": "{{plan}} aktyvus",
+    "activatedBody": "Jūsų asmeninis srautas, skydelis, sekamos istorijos ir pokalbis paruošti.",
+    "planPromo": "Akcija",
+    "planStarter": "Pradedančiojo",
+    "planIndividual": "Individualus",
+    "planProfessional": "Profesionalus",
+    "renewsOn": "Atnaujinama",
+    "expiresOn": "Baigiasi",
+    "perMonth": "/mėn.",
+    "lifetime": "Visam laikui",
+    "customerCenter": "Tvarkyti / atšaukti prenumeratą",
+    "freePlan": "Nemokamas planas",
+    "active": "Aktyvus",
+    "planPending": "{{plan}} · aktyvinama",
+    "analysedForYou": "Perskaitė Mera",
+    "available24h": "Prieinama, per pastarąsias 24 valandas",
+    "discarded": "Atmesta",
+    "promoEndsNoRenew": "Akcijos prieiga · baigiasi {{date}}, neatnaujinama",
+    "relevantSoFar": "Kol kas aktualu",
+    "billedAppStore": "Mokama per App Store. Galite atšaukti bet kada savo Apple paskyroje.",
+    "billedPlayStore": "Mokama per Google Play. Galite atšaukti bet kada savo Google paskyroje.",
+    "confirmingTitle": "Patvirtinamas jūsų pirkimas",
+    "confirmingBody": "Tai paprastai trunka kelias sekundes. Galite likti čia.",
+    "confirmTimeoutTitle": "Dar nepavyko patvirtinti jūsų pirkimo",
+    "confirmTimeoutBody": "Jei sumokėjote, susisiekite su palaikymu, ir viską sutvarkysime.",
+    "checkAgain": "Tikrinti dar kartą",
+    "invoicesAppStore": "Mera negali siųsti jums el. laiškų, todėl Apple siunčia kvitus ir sąskaitas faktūras el. pašto adresu, nurodytu jūsų Apple paskyroje.",
+    "invoicesPlayStore": "Mera negali siųsti jums el. laiškų, todėl Google Play siunčia kvitus el. pašto adresu, nurodytu jūsų Google paskyroje.",
+    "planBack": "Jūsų planas vėl aktyvus.",
+    "restoreNoneApple": "Šioje Apple paskyroje plano nerasta.",
+    "restoreNoneGoogle": "Šioje Google paskyroje plano nerasta.",
+    "restoreFailedAppStore": "Nepavyko pasiekti App Store. Bandykite dar kartą.",
+    "restoreFailedPlayStore": "Nepavyko pasiekti Google Play. Bandykite dar kartą.",
+    "redeemCode": "Panaudoti kodą"
+  },
+  "feed": {
+    "allCaughtUp": "Viskas, kas jus paveikia, jau peržiūrėta.",
+    "pullDownToRetry": "Patraukite žemyn, kad bandytumėte dar kartą",
+    "offlineCached": "Neprisijungta: rodomas talpykloje išsaugotas turinys",
+    "newBadge": "NAUJA",
+    "newsCluster": "Naujienų grupė",
+    "justNow": "Ką tik",
+    "minutesAgo": "prieš {{count}} min.",
+    "hoursAgo": "prieš {{count}} val.",
+    "daysAgo": "prieš {{count}} d.",
+    "mindfulness": [
+      "Laikas padėti telefoną į šalį.",
+      "Giliai įkvėpkite kelis kartus.",
+      "Truputį nutolkite nuo ekrano.",
+      "Pasitempkite ir atpalaiduokite raumenis.",
+      "Pagalvokite apie šios programėlės uždarymą ir išėjimą į lauką.",
+      "Išgerkite vandens ir palaikykite organizmą drėgną.",
+      "Duokite akims pailsėti nuo telefono.",
+      "Paskambinkite žmogui, kuris jums brangus.",
+      "Padėkite įrenginį ir užsiimkite kuo nors kūrybiškai.",
+      "Pagalvokite, dėl ko šiandien esate dėkingi.",
+      "Laikas pailsėti nuo ekrano.",
+      "Paklausykite mėgstamos muzikos.",
+      "Galbūt laikas atidėti telefoną.",
+      "Judėkite, kaip jums patogu.",
+      "Telefonas bus čia ir vėliau. Dabar būkite čia."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Šiandienos straipsniai kraunami į jūsų telefoną…",
+            "Šiandienos naujienos ruošiamos jums…"
+          ],
+          "amberSubline": "Prašome palikti šį ekraną atidarytą."
+        },
+        "downloading": {
+          "headlines": [
+            "Šiandienos straipsniai atsisiunčiami į jūsų telefoną.",
+            "Straipsniai pirmiausia patenka į jūsų telefoną, o tik tada parenkama, ką matysite."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Ta pati naujiena dažnai pasirodo iškart keliose vietose.",
+            "Kiekvienos naujienos paliekame vieną versiją, kad jūsų srautas nesikartotų."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Sudedame jūsų srautą į tvarką.",
+            "Jau beveik. Pirmosios kortelės pasirodys savaime."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Ieškome šiandienos naujienų",
+        "downloading": "Atsisiunčiami straipsniai",
+        "grouping": "Grupuojami pasikartojantys straipsniai",
+        "analysing": "Vertinamas aktualumas",
+        "summarising": "Rašomos jūsų priežastys",
+        "preparing": "Ruošiamas jūsų srautas"
+      },
+      "downloadProgress": "Atsisiųsta {{done}} iš {{total}} straipsnių",
+      "chunks": {
+        "ready": "Baigta {{ready}} iš {{total}} analizės dalių"
+      },
+      "stageA11y": "{{index}} žingsnis iš {{total}}: {{name}}",
+      "readingProgress": "Skaitoma {{done}} iš {{total}} jums",
+      "onDeviceReading": "Mera skaito naujienas šiame telefone.",
+      "writingReasons": "Rašoma trumpa pastaba apie kiekvieną aktualų straipsnį."
+    },
+    "syncToast": {
+      "relevanceTitle": "Skaičiuojamas aktualumas",
+      "reasonsTitle": "Rašomos priežastys jums",
+      "onDeviceTitle": "Vertinama jūsų telefone",
+      "completedTitle": "Viskas baigta",
+      "completedMessage": "Jūsų srautas paruoštas"
+    },
+    "analysingProgress": "Analizuojama {{done}} iš {{total}} straipsnių",
+    "statsPublishedPending_one": "Per pastarąsias 24 valandas paskelbtas {{formatted}} straipsnis.",
+    "statsPublishedPending_few": "Per pastarąsias 24 valandas paskelbti {{formatted}} straipsniai.",
+    "statsPublishedPending_many": "Per pastarąsias 24 valandas paskelbta {{formatted}} straipsnių.",
+    "statsPublishedPending_other": "Per pastarąsias 24 valandas paskelbta {{formatted}} straipsnių.",
+    "statsPublished_one": "Per pastarąsias 24 valandas paskelbtas {{formatted}} straipsnis,",
+    "statsPublished_few": "Per pastarąsias 24 valandas paskelbti {{formatted}} straipsniai,",
+    "statsPublished_many": "Per pastarąsias 24 valandas paskelbta {{formatted}} straipsnių,",
+    "statsPublished_other": "Per pastarąsias 24 valandas paskelbta {{formatted}} straipsnių,",
+    "statsAnalysed_one": "Jums išanalizuotas {{formatted}} straipsnis,",
+    "statsAnalysed_few": "Jums išanalizuoti {{formatted}} straipsniai,",
+    "statsAnalysed_many": "Jums išanalizuota {{formatted}} straipsnių,",
+    "statsAnalysed_other": "Jums išanalizuota {{formatted}} straipsnių,",
+    "statsRead_one": "ir perskaitėte {{formatted}} straipsnį.",
+    "statsRead_few": "ir perskaitėte {{formatted}} straipsnius.",
+    "statsRead_many": "ir perskaitėte {{formatted}} straipsnių.",
+    "statsRead_other": "ir perskaitėte {{formatted}} straipsnių.",
+    "loadingA11y": "Įkeliamas jūsų srautas",
+    "reasonWritingA11y": "rašoma priežastis",
+    "findingStories": "Ieškome jūsų naujienų",
+    "findingStoriesBody": "Jos pasirodys čia, kai tik bus paruoštos",
+    "processingOffline": "Esate neprisijungę. Naujienos pasirodys, kai vėl būsite prisijungę.",
+    "forYouTitle": "Jums",
+    "newStoriesBelowA11y": "Naujienos žemiau",
+    "noFactsBody": "Paspauskite Mera mygtuką ir papasakokite apie savo gyvenimą. Ji suras naujienas, kurios jus veikia.",
+    "noteWait": "Palaukite, kol Mera parašys priežastį.",
+    "opened": "Atidaryta",
+    "statsSyncAnalysing_one": "Jums analizuojamas {{formatted}} straipsnis,",
+    "statsSyncAnalysing_few": "Jums analizuojami {{formatted}} straipsniai,",
+    "statsSyncAnalysing_many": "Jums analizuojama {{formatted}} straipsnių,",
+    "statsSyncAnalysing_other": "Jums analizuojama {{formatted}} straipsnių,",
+    "statsSyncFrom_one": "iš {{formatted}} per pastarąsias 24 valandas paskelbto straipsnio.",
+    "statsSyncFrom_few": "iš {{formatted}} per pastarąsias 24 valandas paskelbtų straipsnių.",
+    "statsSyncFrom_many": "iš {{formatted}} per pastarąsias 24 valandas paskelbtų straipsnių.",
+    "statsSyncFrom_other": "iš {{formatted}} per pastarąsias 24 valandas paskelbtų straipsnių.",
+    "statsZeroFetched": "Mera dar nepavyko gauti nė vieno straipsnio. Ji bandys toliau. Jei taip vyksta nuolat, kreipkitės į pagalbos tarnybą.",
+    "statsZeroAnalysedTail": "bet Mera dar negalėjo jums išanalizuoti nė vieno. Ji bandys toliau. Jei taip vyksta nuolat, kreipkitės į pagalbos tarnybą.",
+    "statsZeroRelevantTail": "bet kol kas nė vienas neatrodo aktualus. Peržiūrėkite savo profilį arba kreipkitės į pagalbos tarnybą.",
+    "view": {
+      "a11y": "Rodinys: {{view}}. Keisti rodinį",
+      "continuous": "Nenutrūkstamas srautas",
+      "sectioned": "Srautas pagal skyrius",
+      "title": "Rodinys"
+    },
+    "syncFailed": {
+      "start": "Nepavyko pradėti jūsų srauto atnaujinimo. Patraukite žemyn, kad bandytumėte dar kartą.",
+      "fetch": "Nepavyko ieškoti naujų straipsnių. Patraukite žemyn, kad bandytumėte dar kartą.",
+      "check": "Rasta naujų straipsnių, bet nepavyko patikrinti, kurie iš jų nauji. Patraukite žemyn, kad bandytumėte dar kartą.",
+      "download": "Rasta naujų straipsnių, bet nepavyko jų atsisiųsti. Patraukite žemyn, kad bandytumėte dar kartą.",
+      "score": "Atsisiųsti nauji straipsniai, bet nepavyko suprasti, kurie jums svarbūs. Patraukite žemyn, kad bandytumėte dar kartą.",
+      "storage": "Atsisiųsti nauji straipsniai, bet nepavyko jų išsaugoti telefone. Patraukite žemyn, kad bandytumėte dar kartą.",
+      "session": "Nepavyko atnaujinti srauto, nes baigėsi jūsų sesija. Prisijunkite dar kartą, kad tęstumėte."
+    },
+    "notRead": {
+      "line": "Mera dar nepaskaitė to.",
+      "a11y": "Mera dar neperskaitė",
+      "divider": "Tai viskas, ką Mera atrinko. Žemiau yra straipsnių, kurių Mera dar neperskaitė.",
+      "heldToday": "Mera to dar neskaitė, nes šiandienos skaitymo limitas jau išnaudotas. Mera vėl skaitys šiandien {{time}}.",
+      "heldTomorrow": "Mera to dar neskaitė, nes šiandienos skaitymo limitas jau išnaudotas. Mera vėl skaitys rytoj {{time}}.",
+      "upgradeTitle_one": "{{formatted}} straipsnis, kurio Mera dar neperskaitė",
+      "upgradeTitle_few": "{{formatted}} straipsniai, kurių Mera dar neperskaitė",
+      "upgradeTitle_many": "{{formatted}} straipsnių, kurių Mera dar neperskaitė",
+      "upgradeTitle_other": "{{formatted}} straipsnių, kurių Mera dar neperskaitė",
+      "upgradeBodyStarter_one": "Starter skaito {{count}} kartą mažiau nei Individual kasdien.",
+      "upgradeBodyStarter_few": "Starter skaito {{count}} kartus mažiau nei Individual kasdien.",
+      "upgradeBodyStarter_many": "Starter skaito {{count}} kartų mažiau nei Individual kasdien.",
+      "upgradeBodyStarter_other": "Starter skaito {{count}} kartų mažiau nei Individual kasdien.",
+      "upgradeBodyIndividual_one": "Professional skaito {{count}} kartą daugiau kasdien.",
+      "upgradeBodyIndividual_few": "Professional skaito {{count}} kartus daugiau kasdien.",
+      "upgradeBodyIndividual_many": "Professional skaito {{count}} kartų daugiau kasdien.",
+      "upgradeBodyIndividual_other": "Professional skaito {{count}} kartų daugiau kasdien."
+    },
+    "show": {
+      "title": "Rodyti",
+      "all": "Visi",
+      "picks": "Mera pasirinkimai",
+      "unread": "Mera neperskaitė",
+      "a11y": "Rodoma: {{show}}",
+      "sectionedNote": "Galima nenutrūkstamame rodinyje",
+      "announce_one": "Rodoma: {{show}}, {{formatted}} straipsnis",
+      "announce_few": "Rodoma: {{show}}, {{formatted}} straipsniai",
+      "announce_many": "Rodoma: {{show}}, {{formatted}} straipsnių",
+      "announce_other": "Rodoma: {{show}}, {{formatted}} straipsnių",
+      "emptyPicks": "Mera dar nieko jums nepasirinko.",
+      "emptyUnread": "Mera čia viską yra perskaičiusi.",
+      "showAll": "Rodyti visus straipsnius",
+      "discarded": "Mera atmetė",
+      "emptyDiscarded": "Per pastarąsias 48 valandas nieko neatmesta.",
+      "optionA11y_one": "{{show}}, {{formatted}} naujiena",
+      "optionA11y_few": "{{show}}, {{formatted}} naujienos",
+      "optionA11y_many": "{{show}}, {{formatted}} naujienų",
+      "optionA11y_other": "{{show}}, {{formatted}} naujienų"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnis žemiau dar neperskaitytas. Mera vėl skaitys šiandien {{time}}.",
+      "waitingToday_few": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsniai žemiau dar neperskaityti. Mera vėl skaitys šiandien {{time}}.",
+      "waitingToday_many": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnių žemiau dar neperskaityta. Mera vėl skaitys šiandien {{time}}.",
+      "waitingToday_other": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnių žemiau dar neperskaityta. Mera vėl skaitys šiandien {{time}}.",
+      "waitingTomorrow_one": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnis žemiau dar neperskaytas. Mera vėl skaitys rytoj {{time}}.",
+      "waitingTomorrow_few": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsniai žemiau dar neperskaityti. Mera vėl skaitys rytoj {{time}}.",
+      "waitingTomorrow_many": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnių žemiau dar neperskaityta. Mera vėl skaitys rytoj {{time}}.",
+      "waitingTomorrow_other": "Mera jau panaudojo šiandienos skaitymą. {{formatted}} straipsnių žemiau dar neperskaityta. Mera vėl skaitys rytoj {{time}}.",
+      "bodyToday": "Mera jau panaudojo šiandienos skaitymą. Mera vėl skaitys šiandien {{time}}.",
+      "bodyTomorrow": "Mera jau panaudojo šiandienos skaitymą. Mera vėl skaitys rytoj {{time}}.",
+      "publishedToday_one": "Šiandien paskelbtas {{formatted}} straipsnis.",
+      "publishedToday_few": "Šiandien paskelbti {{formatted}} straipsniai.",
+      "publishedToday_many": "Šiandien paskelbta {{formatted}} straipsnių.",
+      "publishedToday_other": "Šiandien paskelbta {{formatted}} straipsnių.",
+      "readKept_one": "Mera perskaitė {{read}} ir paliko tik {{formatted}}, kuris jums svarbus.",
+      "readKept_few": "Mera perskaitė {{read}} ir paliko tik {{formatted}}, kurie jums svarbūs.",
+      "readKept_many": "Mera perskaitė {{read}} ir paliko tik {{formatted}}, kurie jums svarbūs.",
+      "readKept_other": "Mera perskaitė {{read}} ir paliko tik {{formatted}}, kurie jums svarbūs.",
+      "upsell_one": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
+      "upsell_few": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
+      "upsell_many": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
+      "upsell_other": "Atnaujinkite, kad sutaupytumėte dar daugiau laiko, leisdami Mera perskaityti ir {{formatted}}.",
+      "tryIndividual_one": "Išbandykite Individual nemokamai {{count}} dieną",
+      "tryIndividual_few": "Išbandykite Individual nemokamai {{count}} dienas",
+      "tryIndividual_many": "Išbandykite Individual nemokamai {{count}} dienos",
+      "tryIndividual_other": "Išbandykite Individual nemokamai {{count}} dienų"
+    },
+    "noteHeldToday": "Šiandienos skaitymo limitas išnaudotas, todėl Mera šiandien po {{time}} parašys šią priežastį.",
+    "noteHeldTomorrow": "Šiandienos skaitymo limitas išnaudotas, todėl Mera rytoj po {{time}} parašys šią priežastį.",
+    "noteState": {
+      "writing": "Rašoma priežastis",
+      "failed": "Priežasties parašyti nepavyko",
+      "off": "Priežastys išjungtos nustatymuose",
+      "paused": "Priežastys šiandien pristabdytos",
+      "discarded": "Atmetė Mera"
+    },
+    "readyForMore": "Ar norite skaityti daugiau?",
+    "refreshFeedAction": "Atnaujinti srautą",
+    "translationFailed": "Vertimas nepavyko. Paleiskite programėlę iš naujo.",
+    "similarArticles_one": "{{count}} panašus straipsnis",
+    "similarArticles_few": "{{count}} panašūs straipsniai",
+    "similarArticles_many": "{{count}} panašių straipsnių",
+    "similarArticles_other": "{{count}} panašių straipsnių",
+    "outage": {
+      "title": "Mera privatus DI kol kas neveikia.",
+      "pausedLabel": "Pristabdyta",
+      "workingLabel": "Veikia",
+      "laneScoring": "naujų straipsnių atranka",
+      "laneChat": "pokalbis",
+      "laneTopics": "naujos temos",
+      "working": "sekamos istorijos, Pasaulis, Paieška, Išsaugoti, jūsų Srautas",
+      "followedStories": "Sekamos istorijos",
+      "world": "Pasaulis",
+      "helpA11y": "Kodėl tai pristabdyta?",
+      "helpTitle": "Kodėl tai pristabdyta?",
+      "helpBody": "Mera naudoja tik šifruotą DI ir nepereis prie DI, kuris negali išlaikyti jūsų duomenų privačiais.",
+      "helpWorking": "Vis dar veikia: sekamos istorijos, Pasaulis, Paieška, Išsaugoti ir faktų patikrinimai.",
+      "helpBack": "Jis grįš savaime.",
+      "helpStatus": "DI teikėjo būsena"
+    },
+    "fold": {
+      "endTitle": "Šiuo metu viskas.",
+      "endBody": "Mera toliau skaito fone. Patikrinkite vėliau."
+    },
+    "moreReports_one": "dar {{count}} pranešimas",
+    "moreReports_few": "dar {{count}} pranešimai",
+    "moreReports_many": "dar {{count}} pranešimų",
+    "moreReports_other": "dar {{count}} pranešimų",
+    "homeChipHint": "Nurodykite Mera, kur gyvenate, kad pradėtumėte srautą.",
+    "statsStories_one": "{{formatted}} istorija jums,",
+    "statsStories_few": "{{formatted}} istorijos jums,",
+    "statsStories_many": "{{formatted}} istorijų jums,",
+    "statsStories_other": "{{formatted}} istorijų jums,",
+    "statsSyncStories_one": "{{formatted}} istorija jums kol kas.",
+    "statsSyncStories_few": "{{formatted}} istorijos jums kol kas.",
+    "statsSyncStories_many": "{{formatted}} istorijų jums kol kas.",
+    "statsSyncStories_other": "{{formatted}} istorijų jums kol kas.",
+    "newStoriesPill_one": "{{count}} nauja istorija",
+    "newStoriesPill_few": "{{count}} naujos istorijos",
+    "newStoriesPill_many": "{{count}} naujų istorijų",
+    "newStoriesPill_other": "{{count}} naujų istorijų",
+    "newStoriesPillA11y_one": "Rodyti {{count}} naują istoriją",
+    "newStoriesPillA11y_few": "Rodyti {{count}} naujas istorijas",
+    "newStoriesPillA11y_many": "Rodyti {{count}} naujų istorijų",
+    "newStoriesPillA11y_other": "Rodyti {{count}} naujų istorijų",
+    "bar": {
+      "stories_one": "{{formatted}} istorija jums",
+      "stories_few": "{{formatted}} istorijos jums",
+      "stories_many": "{{formatted}} istorijų jums",
+      "stories_other": "{{formatted}} istorijų jums",
+      "cantReach": "Nepavyksta pasiekti naujienų"
+    }
+  },
+  "relevance": {
+    "emergency": "Skubu",
+    "high": "Aukšta",
+    "medium": "Vidutinė",
+    "low": "Žema",
+    "irrelevant": "Nesvarbu",
+    "unprocessed": "Neapdorota",
+    "a11yEmergency": "Skubu",
+    "a11yHigh": "Aukštas prioritetas",
+    "a11yMedium": "Vidutinis prioritetas",
+    "a11yLow": "Žemas prioritetas"
+  },
+  "aiDisclosure": {
+    "caption": "DI sugeneruota pastaba",
+    "short": "DI sugeneruota",
+    "listNote": "Kai kurias čia pateiktas istorijų antraštes sugeneravo DI",
+    "allStoryTitles": "Visas istorijų pavadinimus parašė DI"
+  },
+  "articleDetail": {
+    "readArticle": "Skaityti straipsnį",
+    "readOn": "Skaityti {{publication}}",
+    "relatedArticles": "Susijusi apžvalga",
+    "articleUnavailable": "Šis straipsnis nebepasiekiamas",
+    "storyUnavailable": "Ši istorija nebepasiekiama",
+    "failedToLoad": "Nepavyko įkelti straipsnio",
+    "articleNotFound": "Straipsnis nerastas",
+    "offlineUnavailable": "Esate neprisijungę, o šis straipsnis neišsaugotas skaitymui neprisijungus",
+    "share": "Bendrinti",
+    "shareVia": "Bendrinta per {{downloadUrl}}",
+    "sourceCountryGlobal": "Visame pasaulyje",
+    "sourceCountryA11y": "Šaltinio šalis: {{country}}. Bakstelėkite, kad parodytumėte šalį, tada bakstelėkite jos pavadinimą, kad pamatytumėte jos leidinius.",
+    "linkUnavailable": "Šios nuorodos negalima saugiai atidaryti, todėl čia ji nepasiekiama.",
+    "relatedFromSubscriptions": "Iš jūsų prenumeratų",
+    "relatedLoadFailed": "Nepavyko įkelti susijusių straipsnių.",
+    "youCameFromHere": "Atėjote iš čia",
+    "readOnGoogleTranslate": "Skaityti per Google Translate",
+    "readOnGoogleTranslateA11y": "Skaityti per Google Translate, atsidaro už Mera ribų",
+    "translationWarning": "Kai kurios šios svetainės dalys gali likti neišverstos."
+  },
+  "factCheck": {
+    "actionA11y": "Ieškoti paskelbtų faktų patikrinimų apie šią istoriją",
+    "claimProposalTitle": "Patikrinti šį teiginį?",
+    "actionCheckClaim": "Patikrinti šį teiginį",
+    "actionCheckArticle": "Patikrinti visą straipsnį",
+    "optionWholeArticle": "Visas straipsnis",
+    "chatSeed": "Ką šioje istorijoje galima patikrinti?",
+    "chipQuickFactCheck": "Greitas faktų patikrinimas",
+    "quickRunning": "Ieškoma internete…",
+    "quickAnswered": "Štai ką rado greita paieška internete:",
+    "quickNothingFound": "Paieška apie tai nieko nerado. Tai dar nereiškia, kad tai melas. Galbūt tai tiesiog nauja, siaura arba internete plačiai nenušviesta.",
+    "quickCouldNotSearch": "Mera šiuo metu negalėjo ieškoti internete, todėl tai nėra atsakymas. Bandykite po akimirkos.",
+    "quickFailed": "Mera rado kažkokios informacijos, bet šį kartą nepavyko suformuluoti atsakymo. Bandykite po akimirkos.",
+    "quickDisclaimer": "Tai greita paieška internete, o ne faktų patikrinimo organizacijos atlikta patikra, ir ji neišsaugoma. Norėdami išsamios patikros su nurodytais šaltiniais, pasirinkite „Visas straipsnis“.",
+    "quickArticleSending": "Siunčiama užklausa…",
+    "quickArticleRequested": "Užklausa išsiųsta. Mera patikrins visą straipsnį, o rezultatas atsiras skiltyje Faktų patikros Bibliotekoje.",
+    "quickArticleFailed": "Mera nepavyko patvirtinti, kad užklausa išsiųsta. Pabandyk dar kartą po akimirkos.",
+    "title": "Faktų patikros",
+    "explainer": "Mera pati netikrina naujienų. Ji ieško, ką apie šią istoriją jau yra paskelbusios patikrintos faktų tikrinimo organizacijos.",
+    "checking": "Ieškoma paskelbtų faktų patikrų…",
+    "queued": "Ši patikra vyksta fone. Straipsnį gali uždaryti.",
+    "queuedHint": "Kai bus baigta, rezultatas bus rodomas čia ir skiltyje Faktų patikros Bibliotekoje.",
+    "stillChecking": "Tai trunka ilgiau nei įprastai. Patikra vis dar vyksta fone, todėl vėliau pasitikrink skiltyje Faktų patikros Bibliotekoje.",
+    "blocked": "Šios istorijos ieškoti nepavyko.",
+    "checkedByRelatedNote": "Tai rasta pagal raktinių žodžių paiešką, todėl gali būti susiję su kita istorija. Atidaryk, kad patikrintum.",
+    "noCheckedBy": "Šiai istorijai paskelbtos faktų patikros nerasta. Tai nereiškia, kad istorija neteisinga. Dauguma istorijų niekada netikrinamos.",
+    "checkedByUnavailable": "Negalėjome patikrinti, ar kokia nors faktų tikrinimo organizacija yra paskelbusi apie šią istoriją. Tai kitas dalykas nei tai, kad niekas nepaskelbė. Žemiau yra tai, ką rado platesnė paieška.",
+    "searchFoundEmpty": "Paieškos rezultatų nepakako, kad Mera čia galėtų apibendrinti.",
+    "organisationA11y": "Atidaryti {{organisation}} faktų patikrą, įvertinimas {{rating}}, programos naršyklėje",
+    "citationA11y": "Atidaryti šaltinį {{source}} programos naršyklėje",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Faktų patikra užklausta. Patikrink, ar jau yra rezultatas",
+    "actionA11yDone": "Faktų patikra paruošta. Rezultatas rodomas žemiau",
+    "claimsHeading": "Patikrinti teiginiai",
+    "citationsHeading": "Peržiūrėti šaltiniai",
+    "noCitations": "Šioje patikroje nenurodyta jokių konkrečių puslapių. Tai nėra nesėkminga paieška, bet santraukai verta skirti daugiau atsargumo.",
+    "disclaimer": "Tai Mera pačios žiniatinklio paieškos vertinimas, parašytas DI. Jis gali būti klaidingas ar neišsamus, todėl prieš remdamasis juo perskaityk šaltinius.",
+    "dashboard": {
+      "listTitle": "Faktų patikros",
+      "untitled": "Istorija be pavadinimo",
+      "deleteA11y": "Ištrinti šią faktų patikrą",
+      "openA11y": "Atidaryti šį straipsnį",
+      "articleGone": "Straipsnio galiojimas baigėsi, todėl jo atidaryti negalima. Rasta faktų patikra išsaugota čia.",
+      "couldNotCheck": "Negalėjome patikrinti, kas apie tai yra paskelbęs. Palietęs pamatysi, ką paieška vis dėlto rado.",
+      "noneFound": "Paskelbtų faktų patikrų nerasta"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Atitinka šaltinius",
+        "detail": "Paieškoje rasti šaltiniai sako beveik tą patį. Tai dar nėra įrodymas, kad tai tiesa, tik tai, kad nerasta nieko prieštaraujančio."
+      },
+      "disputed": {
+        "label": "Šaltiniai nesutampa",
+        "detail": "Paieška atrado šaltinių, prieštaraujančių kai kurioms šios istorijos dalims. Perskaityk juos ir pats nuspręsk."
+      },
+      "unsupported": {
+        "label": "Paramos nerasta",
+        "detail": "Paieška nieko nerado, kas tai patvirtintų. Tai gali reikšti tik tai, kad istorija nauja ar siaura, ir tai nereiškia, kad ji melaginga."
+      },
+      "mixed": {
+        "label": "Iš dalies atitinka",
+        "detail": "Kai kurios dalys sutampa su tuo, ką rado paieška, o kai kurios ne. Teiginių pastabose nurodyta, kurios."
+      },
+      "unverifiable": {
+        "label": "Nepavyko patvirtinti",
+        "detail": "Paieška nerado pakankamai, kad patvirtintų ar paneigtų šią istoriją. Tai nėra išvada, kad ji neteisinga."
+      },
+      "unknown": {
+        "label": "Aiškaus atsakymo nėra",
+        "detail": "Paieška baigėsi be išvados, kurią galėtume apibendrinti. Žemiau yra šaltiniai, kuriuos ji peržiūrėjo."
+      }
+    },
+    "assessment": {
+      "supported": "Patvirtinta šaltiniais",
+      "disputed": "Šaltiniai nesutampa",
+      "unsupported": "Paramos nerasta",
+      "unverifiable": "Nepavyko patvirtinti",
+      "unknown": "Neaiški"
+    },
+    "collapseA11y": "Paslėpti šią faktų patikrą",
+    "expandA11y": "Rodyti šią faktų patikrą",
+    "notify": {
+      "title": "Faktų patikra paruošta",
+      "bodyFound": "Faktų tikrintojai paskelbė apie „{{title}}“.",
+      "bodyNone": "Apie „{{title}}“ paskelbtų faktų patikrų kol kas nėra.",
+      "bodyUnavailable": "Mera nepavyko baigti tikrinti „{{title}}“.",
+      "open": "Atidaryti straipsnį",
+      "bodyFoundUntitled": "Faktų tikrintojai paskelbė apie straipsnį, dėl kurio prašei.",
+      "bodyNoneUntitled": "Apie straipsnį, dėl kurio prašei, paskelbtų faktų patikrų kol kas nėra.",
+      "bodyUnavailableUntitled": "Mera nepavyko baigti tikrinti straipsnio, dėl kurio prašei."
+    },
+    "panelTitle": "Faktų patikra",
+    "publishedHeading": "Paskelbtos faktų patikros",
+    "meraFoundHeading": "Ką rado Mera",
+    "sourcesCount_one": "{{count}} šaltinis",
+    "sourcesCount_few": "{{count}} šaltiniai",
+    "sourcesCount_many": "{{count}} šaltinio",
+    "sourcesCount_other": "{{count}} šaltinių",
+    "showMoreSources": "Rodyti dar {{count}}",
+    "again": "Tikrinti dar kartą",
+    "checkedRecently": "Neseniai patikrinta",
+    "againHint": "Faktų tikrintojai dažnai paskelbia praėjus kelioms dienoms po istorijos. Tikrinimas dar kartą ieško, ar nėra kas nauja.",
+    "share": {
+      "aiSummary": "Mera DI santrauka (parašyta DI, gali būti klaidinga)",
+      "sources": "Šaltiniai",
+      "rated": "{{organisation}} įvertino kaip {{rating}}",
+      "ratedSaid": "{{organisation}} įvertino kaip {{rating}}: „{{summary}}“",
+      "footer": "Patikrinta {{date}}. Bendrinta per {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Leidėjai",
+    "noPublishers": "Šiai šaliai leidėjų nėra",
+    "noArticlesFound": "Straipsnių nerasta",
+    "topHeadlines": "Svarbiausios antraštės",
+    "badgeGovernment": "Vyriausybės šaltinis",
+    "badgeRegulator": "Oficiali agentūra"
+  },
+  "tabs": {
+    "deck": "Srautas",
+    "profile": "Profilis",
+    "settings": "Nustatymai",
+    "world": "Pasaulis",
+    "library": "Biblioteka",
+    "you": "Tu",
+    "exploreTitle": "Naršyti"
+  },
+  "swipeFeed": {
+    "askMera": "Klausti Mera",
+    "chatHandoffDislike": "Man nepatiko ši istorija: {{path}}.",
+    "chatHandoffDislikeNoPath": "Man nepatiko ši istorija. Padėk man matyti jų mažiau."
+  },
+  "explore": {
+    "serverUnavailable": "Su Mera dabar susisiekti negalima: pabandyk dar kartą po akimirkos.",
+    "searchNotSubscribed": "Paieškai reikia aktyvaus plano",
+    "window": {
+      "label24": "24 val.",
+      "label48": "48 val.",
+      "a11y24": "Istorijos iš paskutinių 24 valandų",
+      "a11y48": "Istorijos iš paskutinių 48 valandų",
+      "label6": "6 val.",
+      "label12": "12 val.",
+      "a11y6": "Istorijos iš paskutinių 6 valandų",
+      "a11y12": "Istorijos iš paskutinių 12 valandų"
+    },
+    "topicFilter": {
+      "pill": "Visi",
+      "pillA11y": "Temos filtras, {{topic}}. Dukart bakstelėk, kad pakeistum.",
+      "clearA11y": "Išvalyti temos filtrą",
+      "sheetTitle": "Rodyti istorijas apie",
+      "all": "Visos temos",
+      "fallback": "Čia dabar nėra straipsnių apie {{topic}}, todėl rodomos visos temos.",
+      "count_one": "{{count}} straipsnis apie {{topic}}",
+      "count_few": "{{count}} straipsniai apie {{topic}}",
+      "count_many": "{{count}} straipsnio apie {{topic}}",
+      "count_other": "{{count}} straipsnių apie {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Menas ir pramogos",
+      "autos_vehicles": "Automobiliai ir transporto priemonės",
+      "beauty_fitness": "Grožis ir fitnesas",
+      "books_literature": "Knygos ir literatūra",
+      "business_industrial": "Verslas",
+      "computers_electronics": "Kompiuteriai ir elektronika",
+      "finance": "Finansai",
+      "food_drink": "Maistas ir gėrimai",
+      "games": "Žaidimai",
+      "health": "Sveikata",
+      "hobbies_leisure": "Pomėgiai ir laisvalaikis",
+      "home_garden": "Namai ir sodas",
+      "internet_telecom": "Internetas ir telekomunikacijos",
+      "jobs_education": "Darbas ir švietimas",
+      "law_government": "Politika ir valdžia",
+      "news": "Bendros naujienos",
+      "people_society": "Žmonės ir visuomenė",
+      "pets_animals": "Augintiniai ir gyvūnai",
+      "real_estate": "Nekilnojamasis turtas",
+      "science": "Mokslas",
+      "sensitive_subjects": "Konfliktai ir nelaimės",
+      "shopping": "Apsipirkimas",
+      "sports": "Sportas",
+      "travel_transportation": "Kelionės ir transportas"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Pagrindinės naujienos pasaulyje",
+    "headlineSectionCountry": "Pagrindinės naujienos: {{country}}",
+    "nextSection": "Toliau: {{title}}",
+    "sectionPrefix": "Naujienos apie:",
+    "emptySection": {
+      "awaiting": "Ieškau straipsnių apie tai. Jie pasirodys po kito atnaujinimo.",
+      "none": "Čia dar nėra straipsnio, kuris pakankamai tiksliai atitiktų temą, kad būtų rodomas."
+    },
+    "sectionViewAll_one": "Peržiūrėti {{count}} straipsnį",
+    "sectionViewAll_few": "Peržiūrėti {{count}} straipsnius",
+    "sectionViewAll_many": "Peržiūrėti {{count}} straipsnio",
+    "sectionViewAll_other": "Peržiūrėti visus {{count}} straipsnių"
+  },
+  "feedStatus": {
+    "idle": "Atnaujinta",
+    "stage": "Etapas",
+    "cloudProgress": "Vertinimas debesyje",
+    "expandA11y": "Rodyti srauto būsenos informaciją",
+    "modeProcessing": "Atnaujinamas jūsų srautas",
+    "modeError": "Srauto problema",
+    "modeLimited": "Mera šiandienos skaitymą jau panaudojo",
+    "syncDoneA11y": "Jūsų srautas atnaujintas.",
+    "collapseA11y": "Slėpti srauto būsenos informaciją",
+    "deviceProgress": "Vertinimas įrenginyje",
+    "published": "Paskelbta",
+    "analysed": "Išanalizuota",
+    "relevant": "Kol kas aktualu",
+    "lastProcessed": "Paskutinį kartą apdorota",
+    "funnelPublished": "Šiandien paskelbta",
+    "funnelRead": "Perskaitė Mera",
+    "funnelKept": "Verta jūsų laiko",
+    "funnelWaiting": "Laukia Mera",
+    "readsAgain": "Mera skaitys dar kartą {{time}}.",
+    "readsAgainOrIndividual": "Mera skaitys dar kartą {{time}}, arba dabar su Individual.",
+    "tryNow": "Bandyti dabar",
+    "seePlans": "Žiūrėti planus",
+    "readOnPhone": "Vietoj to skaityti šiame telefone",
+    "readingAgainA11y": "Mera skaito dar kartą."
+  },
+  "trackedStories": {
+    "followChatIntro": "Pasakykite, ką norite sekti, ir aš viską nustatysiu.",
+    "emptyTitle": "Kol kas nesekama jokių istorijų",
+    "title": "Sekamos istorijos",
+    "trackAction": "Sekti istoriją",
+    "untrackAction": "Nebesekti",
+    "updatesBadge": "{{count}} naujų",
+    "updatesBadge_one": "{{count}} naujas",
+    "updatesBadge_other": "{{count}} naujų",
+    "endedLabel": "Baigta",
+    "emptyCta": "Eiti į srautą",
+    "trackChatSeed": "Noriu sekti šią istoriją.",
+    "alreadyTrackingTitle": "Šią istoriją jau sekate",
+    "alreadyTrackingBody": "Tos pačios istorijos sekti du kartus negalima. Nustojus ją sekti, visa jai išsaugota informacija bus ištrinta.",
+    "goToStoryAction": "Eiti į istoriją",
+    "removeMemberAction": "Nėra šios istorijos dalis",
+    "removeMemberConfirmTitle": "Pašalinti šį straipsnį?",
+    "removeMemberConfirmBody": "Šis straipsnis bus pašalintas iš istorijos laiko juostos. Mera toliau seka pačią istoriją.",
+    "timelineLoadFailed": "Nepavyko įkelti šios istorijos. Patraukite žemyn, kad bandytumėte dar kartą.",
+    "deleteFailed": "Nepavyko nustoti sekti šios istorijos. Bandykite dar kartą.",
+    "removeFailed": "Nepavyko pašalinti šio straipsnio iš istorijos. Bandykite dar kartą.",
+    "emptyBodyMera": "Sekite ką tik norite: komandą, atlikėją ar ilgai besitęsiančią istoriją. Tai nemokama ir neribota, o sekamų istorijų niekas dirbtinis intelektas neskaito. Norėdami pradėti, palieskite Mera mygtuką.",
+    "followedSince": "Sekama nuo {{date}}",
+    "learnAbout": "Sužinokite apie Istorijas",
+    "nextNote": "Kai istorija vystysis, Mera čia pridės naujų straipsnių.",
+    "stopFollowing": "Nebesekti",
+    "stopFollowingConfirmBody": "Mera čia nebepridės straipsnių ir pašalins tai, ką išsaugojo šiai istorijai.",
+    "stopFollowingConfirmTitle": "Nebesekti šios istorijos?",
+    "updatedAgo": "atnaujinta {{time}}",
+    "articlesCount_one": "{{count}} straipsnis",
+    "articlesCount_few": "{{count}} straipsniai",
+    "articlesCount_many": "{{count}} straipsnio",
+    "articlesCount_other": "{{count}} straipsnių",
+    "cardTitle": "Pasirinkite istorijas, kurias sekti",
+    "moreOptions": "Daugiau parinkčių",
+    "moreOptionsLoading": "Ieškoma daugiau parinkčių",
+    "moreOptionsAdded_one": "Pridėta 1 parinktis",
+    "moreOptionsAdded_few": "Pridėtos {{count}} parinktys",
+    "moreOptionsAdded_many": "Pridėta {{count}} parinkties",
+    "moreOptionsAdded_other": "Pridėta {{count}} parinkčių",
+    "moreOptionsNone": "Šiai istorijai naujų parinkčių nėra",
+    "moreOptionsFailed": "Nepavyko įkelti daugiau parinkčių. Bandykite dar kartą.",
+    "follow": "Sekti",
+    "followTicked_one": "Sekti 1 istoriją",
+    "followTicked_few": "Sekti {{count}} istorijas",
+    "followTicked_many": "Sekti {{count}} istorijos",
+    "followTicked_other": "Sekti {{count}} istorijų",
+    "tryAgain": "Bandyti dar kartą",
+    "rowFollowing": "Seka",
+    "rowAlready": "Jau seki",
+    "rowFailed": "Nepavyko sekti",
+    "followingAll_one": "Seki 1 istoriją",
+    "followingAll_few": "Seki {{count}} istorijas",
+    "followingAll_many": "Seki {{count}} istorijos",
+    "followingAll_other": "Seki {{count}} istorijų",
+    "followingSome_one": "Seki {{done}} iš {{count}} istorijos",
+    "followingSome_few": "Seki {{done}} iš {{count}} istorijų",
+    "followingSome_many": "Seki {{done}} iš {{count}} istorijos",
+    "followingSome_other": "Seki {{done}} iš {{count}} istorijų",
+    "followFailedAll": "Nepavyko sekti šių istorijų. Patikrink ryšį ir bandyk dar kartą.",
+    "optionsExpired": "Pasiūlymai nebegalioja",
+    "followingBusy": "Seka…",
+    "seeFollowedStories": "Peržiūrėti sekamas istorijas",
+    "wideNetLine": "Kai kurie čia esantys straipsniai gali nebūti tinkami.",
+    "wideNetTitle": "Kai kurie straipsniai gali nebūti tinkami",
+    "wideNetBody": "Mera ieško plačiai, todėl keletas straipsnių čia gali būti tik silpnai susiję. Geriau parodysime vieną papildomą, nei praleisime tą, kuris svarbus.",
+    "wideNetRemove": "Norėdamas pašalinti, atidaryk jo meniu ir pasirink {{action}}.",
+    "wideNetShowLess": "Rodyti mažiau",
+    "composerPlaceholder": "Ką man reikėtų stebėti?",
+    "followCardLine": "Šią verta sekti. Pažymėk, ko nori, ir nauji straipsniai atsidurs skiltyje Sekamos istorijos.",
+    "addToProfile": "Vietoj to pridėti prie profilio",
+    "impactQuestion": "Prieš pridedant, kaip tai veikia tave? Mera dirbtinis intelektas pagal tai nustato, kiek straipsnis tau svarbus. Jei tai tavęs asmeniškai neliečia, siūlau tiesiog sekti tai kaip istoriją.",
+    "addAnyway": "Vis tiek pridėti",
+    "addedToProfile": "Pridėta prie tavo profilio",
+    "optionAsWritten": "{{phrase}}, kaip parašei",
+    "optionSpellingFixed": "{{phrase}}, su ištaisyta rašyba",
+    "regenerateWithWeb": "Generuoti iš naujo su paieška internete",
+    "regenerateLoading": "Ieškoma naujų pasiūlymų internete",
+    "regenerateDone": "Pasiūlymai atnaujinti iš interneto"
+  },
+  "notificationCenter": {
+    "title": "Pranešimai",
+    "empty": "Viskas perskaityta",
+    "dailyLimitTitle": "Mera jau panaudojo šiandienos skaitymą",
+    "dailyLimitBody": "Mera vėl skaitys tau po kasdienio atstatymo.",
+    "emptyBody": "Viskas, kas reikalauja tavo dėmesio, pvz., profilio tvarkymas ar klausimas iš Mera, čia pasirodys.",
+    "settingsLink": "Pranešimų nustatymai",
+    "help": {
+      "title": "Apie pranešimus",
+      "body": "Čia Mera palieka pastabas apie tavo srautą: paprašytas faktų patikrinimas jau paruoštas, kasdienis srauto sureguliavimas, patarimai, kaip sutvarkyti ar pritaikyti profilį, ir klausimai iš Mera komandos. Jos saugomos tik šiame telefone 90 dienų, o taškas reiškia, kad yra neperskaitytų. Naujienų įspėjimų čia nematysi. Jų laikus nustatai Nustatymuose, skiltyje Pranešimai."
+    },
+    "ageNow": "dabar",
+    "ageMinutes": "{{n}} min.",
+    "ageHours": "{{n}} val.",
+    "ageDays": "{{n}} d.",
+    "update": {
+      "availableTitle": "Atnaujinimas paruoštas",
+      "availableBody": "Paleisk iš naujo dabar arba Mera atsinaujins kitą kartą, kai ją atidarysi.",
+      "restart": "Paleisti iš naujo",
+      "updatedTitle": "Mera atnaujinta",
+      "updatedBody": "Palietęs sužinok, kas naujo.",
+      "notesTitle": "Kas naujo",
+      "notesEmpty": "Pataisymai ir patobulinimai.",
+      "seeWhatsNew": "Peržiūrėti, kas naujo",
+      "heldDraft": "Išsiųsk arba išvalyk tai, ką parašei, tada palieskite Paleisti iš naujo.",
+      "heldReply": "Mera bus pasirengusi paleisti iš naujo, kai baigsis šis atsakymas.",
+      "heldBusy": "Baik, ką darai, tada palieskite Paleisti iš naujo.",
+      "storyGone": "Ši istorija nebepasiekiama.",
+      "publicationGone": "Šis leidinys nebepasiekiamas.",
+      "notNow": "Ne dabar"
+    },
+    "rowUnreadA11y": "{{title}}, neperskaityta, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "kita kalba",
+    "showOriginal": "Rodyti originalą",
+    "showTranslation": "Rodyti vertimą"
+  },
+  "onboarding": {
+    "stepOf": "{{current}} žingsnis iš {{total}}",
+    "notificationsOn": "Pranešimai įjungti",
+    "turnOn": "Įjungti pranešimus",
+    "sourcesFind": "Rask leidinį",
+    "homeChip": "Gyvenu šalyje: {{country}}",
+    "homeChipThe": "Gyvenu šalyje: {{country}}",
+    "v2": {
+      "top": {
+        "back": "Atgal",
+        "step": "{{current}} žingsnis iš {{total}}",
+        "skip": "Praleisti",
+        "hideKeyboard": "Paslėpti klaviatūrą",
+        "continue": "Tęsti"
+      },
+      "country": {
+        "sentence": "Gyvenu šalyje {blank}",
+        "field": "Šalis",
+        "noMatch": "Šalis nerasta",
+        "saveFailed": "Nepavyko išsaugoti šalies. Bandyk dar kartą."
+      },
+      "follow": {
+        "sentence": "Noriu sekti {blank}",
+        "field": "Istorija, kurią sekti",
+        "pickOne": "Pasirink tą, kurį turi omenyje.",
+        "saveFailed": "Nepavyko to sekti. Bandyk kitą.",
+        "sentenceMore": "Pridėkime dar vieną. Noriu sekti {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Mera siūlo",
+        "sentence": "Apie mane: {blank}",
+        "field": "Faktas apie tave",
+        "saveFailed": "Nepavyko išsaugoti šio fakto. Bandyk dar kartą.",
+        "sentenceMore": "Pridėkime dar vieną. Apie mane: {blank}"
+      },
+      "sources": {
+        "sentence": "Leidiniai, kuriais pasitikiu {blank}",
+        "field": "Leidinys, kurį skaitai",
+        "cantFind": "Neranda leidinio, kurį skaitai? Nuolat pridedami nauji, o programoje gali paprašyti vieno.",
+        "pickA11y": "Pridėti {{name}} prie šaltinių",
+        "unpickA11y": "Pašalinti {{name}} iš šaltinių",
+        "placeholder": "leidinys"
+      },
+      "notify": {
+        "sentence": "Priminti man pasižiūrėti naujienas",
+        "add": "Pridėti",
+        "addA11y": "Pridėti laiką",
+        "remove": "Pašalinti {{time}}",
+        "hour": "Valanda",
+        "denied": "Mera News pranešimai išjungti tavo telefono nustatymuose.",
+        "chipA11y": "{{time}}, redaguoti",
+        "chipEditingA11y": "{{time}}, redaguojama"
+      },
+      "news": {
+        "world": "Keletas antraštių iš {{place}}",
+        "retry": "Bandyti dar kartą",
+        "reading": "Mera skaito",
+        "stillReading": "Mera vis dar skaito. Priežastys bus jūsų Srautas skiltyje.",
+        "moreInFeed": "Daugiau naujienų jums rasite skiltyje Srautas.",
+        "readLater": "Galėsite skaityti šį ir daugiau, kai baigsite pradinį nustatymą.",
+        "aroundWorld": "visame pasaulyje",
+        "heading": "Keletas antraščių",
+        "fetching": "Gaunamos naujienos",
+        "scoring": "Vertinami straipsniai",
+        "reasons": "Rašomos priežastys",
+        "worldIntro": "Štai kaip atrodys jūsų naujienos.",
+        "watchingStory": "Mera ir toliau stebės šią istoriją jums.",
+        "watchingNews": "Mera ir toliau stebės naujienas jums."
+      },
+      "followIntro": {
+        "line": "Pradėkime nuo istorijos sekimo, Mera surinks kiekvieną ją atitinkantį straipsnį, kur tik jis būtų paskelbtas.",
+        "continue": "Tęsti"
+      },
+      "moments": {
+        "firstFollow": "Puiku, sekėte pirmą istoriją!",
+        "firstFact": "Puiku, pridėjote pirmą faktą!",
+        "secondFollow": "Puiku, sekėte antrą istoriją!",
+        "secondFact": "Puiku, pridėjote antrą faktą!"
+      },
+      "factsIntro": {
+        "line": "Norint rasti jums svarbias naujienas, kurių dar nesiekiate, pridėkite keletą faktų apie save.",
+        "continue": "Tęsti"
+      },
+      "recap": {
+        "line": "Puiku! Sekėte {{stories}} ir pridėjote {{facts}}. Norėdami pridėti daugiau faktų arba sekti daugiau istorijų, bet kuriuo metu palieskite Mera mygtuką programėlėje. Dabar padarykime, kad patirtis taptų dar labiau jūsų.",
+        "stories_one": "{{count}} istorija",
+        "stories_few": "{{count}} istorijos",
+        "stories_many": "{{count}} istorijos",
+        "stories_other": "{{count}} istorijų",
+        "facts_one": "{{count}} faktas",
+        "facts_few": "{{count}} faktai",
+        "facts_many": "{{count}} fakto",
+        "facts_other": "{{count}} faktų",
+        "continue": "Tęsti"
+      },
+      "topics": {
+        "line": "Mera stebės šias temas jums",
+        "thinking": "Mera ieško temų"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Pranešimai",
+    "permissionDenied": "Jei anksčiau uždraudėte pranešimų leidimus, turėsite juos įjungti įrenginio nustatymuose.",
+    "openDeviceSettings": "Atidaryti įrenginio nustatymus",
+    "loadFailedTitle": "Įkelti nepavyko",
+    "loadFailedDescription": "Nepavyko įkelti pranešimų nustatymų.",
+    "permissionRequiredTitle": "Reikalingas leidimas",
+    "permissionRequiredDescription": "Įjunkite pranešimus įrenginio nustatymų programėlėje, skiltyje Mera.",
+    "setupFailedTitle": "Nustatyti nepavyko",
+    "setupFailedDescription": "Nepavyko užregistruoti pranešimų. Bandykite dar kartą.",
+    "enabledTitle": "Pranešimai įjungti",
+    "enabledDescription": "Dabar gausite jums pritaikytus naujienų atnaujinimus!",
+    "disabledTitle": "Pranešimai išjungti",
+    "disabledDescription": "Nebegausite pranešimų.",
+    "updateFailedTitle": "Atnaujinti nepavyko",
+    "updateFailedDescription": "Nepavyko išjungti pranešimų. Bandykite dar kartą.",
+    "saveFailedTitle": "Išsaugoti nepavyko",
+    "saveFailedDescription": "Nepavyko išsaugoti nuostatų. Bandykite dar kartą.",
+    "savedInline": "Išsaugota",
+    "selectedLabel": "Pasirinkta",
+    "format24h": "24 val.",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Pašalintas faktas",
+    "factRemovedBody": "Mera nerado naujienų temų faktui „{{statement}}“, todėl jį pašalino. Jis nebebus naudojamas pokalbiuose ar jūsų sraute. Galite jį vėl pridėti kitais žodžiais.",
+    "factRemovedAction": "Pridėti atgal",
+    "factRemovedDraft": "Prisimink apie mane: {{statement}}"
+  },
+  "language": {
+    "title": "Kalba",
+    "restartRequired": "Reikia iš naujo paleisti programėlę",
+    "restartDescription": "Kad pritaikytų kalbos pakeitimą, programėlę reikia paleisti iš naujo.",
+    "restart": "Paleisti iš naujo dabar",
+    "later": "Vėliau",
+    "translationUnavailableTitle": "Vertimas nepasiekiamas",
+    "translationUnsupportedOnThisIos": "Jūsų iOS versija negali versti į {{language}}, todėl rodoma anglų kalba. Atnaujinus iOS, ši funkcija taps prieinama.",
+    "switchingCancel": "Nutraukti kalbos keitimą",
+    "switchFailedTitle": "Nepavyko perjungti į {{language}}",
+    "switchFailedBody": "Kalbos {{language}} vertimo paketo paruošti nepavyko, todėl vis dar naudojate {{previous}}. Gali būti, kad jis dar atsisiunčiamas. Bandykite dar kartą po akimirkos.",
+    "switchTimedOutBody": "Kalbos {{language}} paruošimas trunka per ilgai, todėl vis dar naudojate {{previous}}. Atsisiuntimas gali baigtis fone. Bandykite dar kartą netrukus.",
+    "switchUnsupportedBody": "Ši iOS versija negali versti į {{language}}, todėl vis dar naudojate {{previous}}.",
+    "switchDeviceUnsupportedBody": "Šis įrenginys negali versti naujienų straipsnių į jokią kalbą, todėl programėlė naudoja anglų kalbą. {{language}} straipsniai liktų neišversti.",
+    "translationUnavailableOnThisDevice": "Šis įrenginys negali versti naujienų straipsnių į {{language}}. Vietoj to rodoma anglų kalba.",
+    "phoneGuideBody": "Nepavyksta versti straipsnių į jūsų kalbą? Pirmiausia pridėkite kalbą telefono nustatymuose.",
+    "phoneGuideWatch": "Žiūrėti"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Patikrinti atestaciją",
+    "attestationVerifyButton": "Vykdyti patikrinimą",
+    "attestationVerifying": "Tikrinama…",
+    "attestationRerun": "Vykdyti dar kartą",
+    "attestationVerdictFailed": "Patikrinimas nepavyko",
+    "attestationVerdictIncomplete": "Iš dalies patikrinta",
+    "attestationVerdictVerified": "Patikrinta",
+    "attestationVerdictFailedDetail": "Kai kas nepatikrinta. Jūsų duomenys vis dar užšifruoti, bet techninės įrangos patvirtinti nepavyko.",
+    "attestationVerdictIncompleteDetail": "Visi atliekami patikrinimai išlaikyti. Kai kurie patikrinimai neatliekami visai, jie nurodyti žemiau kaip nepatikrinti.",
+    "attestationError": "Nepavyko gauti atestacijos ataskaitos. Patikrinkite ryšį ir bandykite dar kartą.",
+    "attestationNotRunYet": "Dar nevykdyta.",
+    "attestationFailOpenNotice": "Šie rezultatai rodomi skaidrumo sumetimais ir kol kas nieko neblokuoja.",
+    "attestationCheckQuoteStructure": "Citata yra tinkamai suformuota Intel TDX",
+    "attestationCheckReportDataKey": "Šifravimo raktas įtrauktas į citatą",
+    "attestationCheckFreshness": "Citata nauja (ne pakartojimas)",
+    "attestationCheckSigningAlgo": "Parašo algoritmas atitinka raktą",
+    "attestationCheckQeReportSignature": "Citavimo anklavą pasirašė Intel",
+    "attestationCheckAttestationKeyBinding": "Parašo raktas susietas su citavimo anklavu",
+    "attestationCheckQuoteSignature": "Citatos parašas galioja",
+    "attestationCheckPckChain": "Intel sertifikatų grandinė galioja",
+    "attestationCheckRootCaPin": "Grandinė remiasi Intel šakniniu sertifikatu",
+    "attestationCheckTcbStatus": "Platformos pataisų lygis dabartinis",
+    "attestationCheckGpuAttestation": "GPU atestacija",
+    "attestationNotCheckedLabel": "nepatikrinta",
+    "attestationGpuNotice": "NVIDIA pasirašytas rezultatas rodo, kad į šį patikrinimą atsakė tikri NVIDIA GPU. Tai nerodo, kad šie GPU yra prijungti prie saugios įrangos.",
+    "attestationScopeNotice": "Tai tikrina debesies DI, kurį Mera šiuo metu naudoja. Čia išlaikytas patikrinimas nereiškia, kad visos Mera užklausos yra apsaugotos.",
+    "title": "Mera protokolas",
+    "webSearchTitle": "Žiniatinklio paieška pokalbyje",
+    "extractedMetadataPanelHeading": "Išgauti metaduomenys",
+    "extractedMetadataEventTypeLabel": "Įvykio tipas",
+    "extractedMetadataPlacesLabel": "Vietos",
+    "extractedMetadataEntitiesLabel": "Subjektai",
+    "extractedMetadataCaption": "DI išgauta, nepatikrintas faktas",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15 lustas ar naujesnis",
+    "modeUpdatedOnDeviceTitle": "Perjungta į įrenginį",
+    "modeUpdatedOnDeviceDescription": "Mera DI dabar veikia tavo telefone. Naujienos vis dar ateina iš Mera serverių.",
+    "modeUpdatedCloudTitle": "Perjungta į debesį",
+    "modeUpdatedCloudDescription": "Mera protokolas dabar naudoja visapusiškai šifruotą debesies apdorojimą.",
+    "settingUpdateFailedTitle": "Atnaujinti nepavyko",
+    "settingUpdateFailedDescription": "Nepavyko atnaujinti apdorojimo režimo. Bandyk dar kartą.",
+    "deleteFailedTitle": "Nepavyko ištrinti",
+    "deleteFailedDescription": "Modelis neištrintas. Bandyk dar kartą.",
+    "loadFailedDescription": "Nepavyko įkelti Mera protokolo nustatymų.",
+    "loadFailedTitle": "Įkelti nepavyko",
+    "speedTitle": "Greitis šiame įrenginyje",
+    "speedResetNote": "Išmatuota paskutinės sinchronizacijos metu. Išsivalo, kai programa paleidžiama iš naujo.",
+    "bgRefreshTitle": "Atnaujinimas fone",
+    "bgRefreshCloudIos": "Mera gauna naujus straipsnius, kai programa uždaryta, ir pradeda juos rikiuoti tau. Kada tai vyksta, nusprendžia tavo telefonas. Gali neveikti Mažo energijos režimu arba kai išjungtas programų atnaujinimas fone. Naudoja šiek tiek baterijos ir duomenų bei dalį Mera kasdienio skaitymo tau. Tai nekeičia atsarginės kopijos. Be to, ką Mera jau naudoja, kai programa atidaryta, nieko daugiau nesidalijama.",
+    "bgRefreshCloudAndroid": "Mera gauna naujus straipsnius, kai programa uždaryta, ir pradeda juos rikiuoti tau. Kada tai vyksta, nusprendžia tavo telefonas. Gali neveikti, kai įjungtas Akumuliatoriaus taupymas. Naudoja šiek tiek baterijos ir duomenų bei dalį Mera kasdienio skaitymo tau. Tai nekeičia atsarginės kopijos. Be to, ką Mera jau naudoja, kai programa atidaryta, nieko daugiau nesidalijama.",
+    "bgRefreshOnDevice": "Mera gauna naujus straipsnius, kai programa uždaryta. Tavo telefonas juos rikiuoja, kai atidarai programą. Naudoja šiek tiek baterijos ir duomenų. Tai nekeičia atsarginės kopijos.",
+    "cantRun": "Šis telefonas to nepaleidžia",
+    "chatGroup": "Pokalbis",
+    "encrypted": "Užšifruota. Mera negali jos skaityti.",
+    "webSearchShort": "Iš tavo telefono išeina tik paieškos žodžiai, per Mera serverį. Paieškos sistema niekada nesužino, kas tu esi.",
+    "whileClosed": "Kol Mera uždaryta",
+    "modelRowReady": "{{name}}, {{size}}, atsisiųsta",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licencija: Apache 2.0",
+    "downloadAction": "Atsisiųsti ({{size}})",
+    "downloadingOf": "Atsisiunčiama {{done}} iš {{total}} GB",
+    "cancelDownloadAction": "Atšaukti atsisiuntimą",
+    "tryAgain": "Bandyti dar kartą",
+    "cellularTitle": "Atsisiųsti per mobilųjį ryšį?",
+    "cellularBody": "Tai sunaudos {{size}} duomenų.",
+    "cellularConfirm": "Atsisiųsti",
+    "cellularWait": "Palaukti Wi-Fi",
+    "freeUpToDownload": "Atlaisvink {{size}}, kad galėtum atsisiųsti.",
+    "errorFinish": "Atsisiuntimas nebaigtas. Bandyk dar kartą.",
+    "errorFile": "Dalis atsisiuntimo neatėjo teisingai. Bandyk dar kartą.",
+    "errorSpace": "Nepakanka vietos. Atlaisvink {{size}} ir bandyk dar kartą.",
+    "speedRanking": "Rikiavimas: {{seconds}} s vienam straipsniui",
+    "speedNotes": "Priežastys: {{seconds}} s vienam straipsniui",
+    "nativeDeviceNotEligible": "Šis telefonas nepalaiko {{name}}.",
+    "nativeNotEnabled": "Įjunk {{name}} Nustatymuose, kad galėtum naudoti.",
+    "nativeNotReady": "{{name}} dar ruošiasi. Bandyk vėliau.",
+    "nativeAppLanguage": "{{name}} dar nepalaiko dabartinės Mera kalbos.",
+    "nativeDeviceLanguage": "{{name}} dar nepalaiko šio telefono kalbos.",
+    "nativeOsTooOld": "{{name}} reikia naujesnės šio telefono programinės įrangos versijos.",
+    "nativeUnknown": "{{name}} šiuo metu nepasiekiama.",
+    "speedLoad": "Įkėlimo laikas: {{seconds}} s",
+    "speedRefused_one": "{{name}} atmetė {{count}} užklausą",
+    "speedRefused_few": "{{name}} atmetė {{count}} užklausas",
+    "speedRefused_many": "{{name}} atmetė {{count}} užklausos",
+    "speedRefused_other": "{{name}} atmetė {{count}} užklausų",
+    "modelsWaitingNative": "Mera naudoja privatų debesį, kol {{name}} bus paruoštas.",
+    "relevanceTitle": "Mera aktualumo modelis",
+    "modelQueued": "Laukia atsisiuntimo",
+    "deleteModelTitle": "Ištrinti {{name}}?",
+    "deleteRelevanceBody": "Tai pašalins jį ({{size}}) iš šio telefono. Mera naudos privatų debesį.",
+    "nativeNeedsUpdate": "{{name}} reikia sistemos atnaujinimo. Patikrink atnaujinimus Nustatymuose.",
+    "builtInReady": "Paruošta šiame telefone",
+    "builtInRequirement": "{{name}} šiame telefone",
+    "notesGroup": "Priežastys",
+    "skipNotesTitle": "Praleisti priežastis",
+    "skipNotesHelp": "Mera rikiuoja tavo naujienas, neaiškindama, kodėl kiekvienas straipsnis yra tavo sraute. Nauji straipsniai pasirodo greičiau.",
+    "fallbackNoticeTitle": "Mera kol kas naudoja privatų debesį",
+    "fallbackNoticeBody": "Šiame telefone šiuo metu nepasiekiama. Atidaryk Nustatymus, tada Mera protokolą, kad pamatytum kodėl.",
+    "howRuns": "Kaip veikia Mera",
+    "helpLabel": "Apie {{topic}}",
+    "inUseCloud": "Mera naudoja privatų debesį, kol tai nesukonfigūruota.",
+    "onPhoneIntro": "Mera DI veikia šiame telefone, su neribotu skaitymu.",
+    "stepModelTitle": "Mera DI šiam telefonui",
+    "stepOnTitle": "Veikti šiame telefone",
+    "stepChatTitle": "Mera pokalbis",
+    "turnOn": "Įjungti",
+    "chatInCloudTitle": "Pokalbiui naudoti privatų debesį",
+    "chatInCloudNote": "Pajėgesnis pokalbių modelis, su paieška internete ir faktų tikrinimu. Jis veikia privačiame debese, užšifruotas, todėl Mera negali jo skaityti. Tavo srautas lieka šiame telefone.",
+    "webSearchLine": "Iš tavo telefono išeina tik paieškos žodžiai.",
+    "helpWebSearchOff": "Išjunk tai, ir Mera pokalbis neieškos internete.",
+    "skipNotesLine": "Nauji straipsniai pasirodo greičiau.",
+    "bgRefreshLine": "Gauna naujus straipsnius, kai Mera uždaryta.",
+    "cantRunHelpTitle": "Ko reikia šiam telefonui",
+    "cantRunHelpIntro": "Šiam telefonui reikia visų šių dalykų. Mera toliau veiks privačiame debese.",
+    "thisPhoneValue": "Šis telefonas: {{value}}",
+    "checkMet": "įvykdyta",
+    "checkNotMet": "neįvykdyta",
+    "helpModesCloud": "Privatus debesis: Mera DI veikia saugiuose serveriuose, užšifruotai, todėl Mera negali skaityti tavo duomenų. Tavo planas nustato, kiek Mera per dieną perskaito.",
+    "helpModesPhone": "Šiame telefone: Mera DI veikia tavo telefone, skaitymas neribotas. Naujienos vis dar ateina iš Mera serverių. Tai beta versija.",
+    "helpModesVerify": "Patikrinti atestaciją tikrina Intel parašą ant debesies ataskaitos ir ar tavo duomenys užšifruoti raktu iš tos ataskaitos.",
+    "attestationCheckDeployedSoftware": "Tarpinis serveris atitinka NEAR viešą konfigūraciją",
+    "attestationDeployedSoftwareNotice": "Čia rodoma, kokį tarpinio serverio vaizdą NEAR sako įdiegęs. Tai nerodo, ką ta programinė įranga daro su tavo duomenimis.",
+    "attestationStatusPassed": "išlaikyta",
+    "attestationStatusFailed": "nepavyko",
+    "attestationModelError": "Nepavyko gauti šio modelio ataskaitos.",
+    "attestationDetailsTitle": "Išsamiau",
+    "attestationDetailCheckedAt": "Patikrinta",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Šifravimo raktas",
+    "attestationDetailAlgorithm": "Algoritmas",
+    "attestationDetailComposeHash": "Compose maiša",
+    "attestationDetailOsImageHash": "OS vaizdo maiša (pranešta, nepatikrinta)",
+    "attestationDetailPatchLevel": "Platformos pataisų lygis",
+    "attestationDetailGpuCount": "GPU",
+    "attestationDetailProxyImage": "Tarpinio serverio vaizdas",
+    "attestationDetailComposeFile": "Compose failas",
+    "attestationDetailComposeTag": "Compose žymė",
+    "attestationDetailComposeCommit": "Compose commit",
+    "attestationCopyDetails": "Kopijuoti išsamią informaciją",
+    "attestationCopied": "Nukopijuota",
+    "providers": {
+      "openA11y": "Atidaryti {{provider}} svetainę"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Eksportuoti skaitymo istoriją",
+    "exportHistoryDescription": "Paskutinių 30 dienų duomenys JSON formatu: straipsniai, leidiniai ir vidutinis laikas nuo publikavimo iki skaitymo",
+    "exportHistorySubject": "Mano Mera skaitymo istorija (JSON)",
+    "exporting": "Eksportuojama…",
+    "exportHistoryEmptyTitle": "Kol kas nėra ką eksportuoti",
+    "exportHistoryEmptyDescription": "Per pastarąsias 30 dienų neskaitėte jokių straipsnių.",
+    "factsModalDescription": "Bus išvalyti jūsų pridėti faktai ir iš jų sugeneruotos temos. Kartu pašalinamos ir vietos, išsaugotos su faktais. Vietos, kurias pridėjote rankiniu būdu, lieka. Jūsų faktai saugomi šiame įrenginyje, o ne Mera serveriuose. Temų frazės siunčiamos gaunant naujienas ir saugomos mūsų serveriuose be naudotojo ID, todėl ten nieko nerodo, kad jos buvo jūsų. Jūsų straipsnių srautas taip pat išvalomas, nes jis sudarytas iš šių temų.",
+    "viewingHistoryModalDescription": "Bus išvalytas vietinis atidarytų straipsnių žurnalas. Skirtuko Šaltiniai kortelė „Leidiniai, kuriuos skaitote“ ir kiekvieno leidinio istorija bus iš naujo tuščios. Jau perskaityti straipsniai gali vėl pasirodyti jūsų sraute. Nieko kito neveikia, o serverių duomenims nepaliečiama, nes Mera serveriuose šių duomenų niekada nebuvo.",
+    "deletedTitle": "Duomenys ištrinti",
+    "deletedDescription": "Pasirinkti duomenys sėkmingai išvalyti.",
+    "errorTitle": "Klaida",
+    "errorDescription": "Nepavyko ištrinti duomenų. Bandykite dar kartą.",
+    "keeps": {
+      "title": "Ką Mera apie jus saugo",
+      "plan": "Jūsų planas. Mokėjimo įrašai iš App Store ar Google Play saugomi tiek, kiek reikalauja įstatymai.",
+      "signInRecordIos": "Šio telefono prisijungimo įrašas, ištrinamas kartu su paskyra. Apple patikra, ar tai tikroji programa, nesaugoma.",
+      "signInRecordAndroid": "Šio telefono prisijungimo įrašas, bet ne jūsų telefono ID, ištrinamas kartu su paskyra. Google patikra, ar tai tikroji programa, nesaugoma.",
+      "signInRecordGeneric": "Šio telefono prisijungimo įrašas, ištrinamas kartu su paskyra. Apple ar Google patikra, ar tai tikroji programa, nesaugoma.",
+      "usage": "Kiek užšifruoto teksto Mera kasdien išsiuntė jums perskaityti ir kiek kartų (pats tekstas niekada nesaugomas), kiek straipsnių kasdien buvo išsiųsta į šį telefoną, kada pasiekėte dienos skaitymo limitą pagal savo planą ir kuriomis dienomis naudojotės Mera. Saugoma 90 dienų. Prisijungimuose nesaugomas IP adresas ar naršyklės duomenys.",
+      "topics": "Temų frazės, saugomos tik pagal jų tekstą be jokio ryšio su jumis, ir ištrinamos po 14 dienų, jei nebuvo naudojamos.",
+      "privacyLink": "Skaitykite privatumo politiką"
+    },
+    "backupHint": "Šifruota kopija, kad naujas telefonas nepradėtų nuo nulio",
+    "clearHistoryHint": "Šiame telefone",
+    "clearHistoryTitle": "Išvalyti skaitymo istoriją",
+    "clearProfileHint": "Jūsų faktai, jų temos ir su jais išsaugotos vietos",
+    "clearProfileTitle": "Išvalyti profilį",
+    "deleteAccountHint": "Jūsų paskyra ir viskas, ką Mera saugo šiame telefone. Prenumerata App Store ar Google Play veikia, kol ją atšaukiate ten. Šio veiksmo atšaukti negalima.",
+    "deleteGroup": "Ištrinti",
+    "exportHint": "Paskutinių 30 dienų, JSON formatu",
+    "intro": "Sukurkite šiame telefone saugomų Mera duomenų kopiją, peržiūrėkite juos, pasiimkite su savimi arba ištrinkite.",
+    "lookAndTake": "Peržiūrėti ir pasiimti",
+    "askBeforeTopicDelete": "Klausti prieš ištrinant temą",
+    "askBeforeTopicDeleteHint": "Mera prašo patvirtinti kiekvieną kartą, kai ištrinate temą iš vieno iš jūsų faktų.",
+    "exportHistoryWindowNote_one": "Šiame eksporte yra tik paskutinę {{count}} dieną skaitymo duomenys. Senesni įrašai automatiškai ištrinami iš šio įrenginio ir niekada nebuvo siųsti Mera serveriams.",
+    "exportHistoryWindowNote_few": "Šiame eksporte yra tik paskutines {{count}} dienas skaitymo duomenys. Senesni įrašai automatiškai ištrinami iš šio įrenginio ir niekada nebuvo siųsti Mera serveriams.",
+    "exportHistoryWindowNote_many": "Šiame eksporte yra tik paskutinių {{count}} dienų skaitymo duomenys. Senesni įrašai automatiškai ištrinami iš šio įrenginio ir niekada nebuvo siųsti Mera serveriams.",
+    "exportHistoryWindowNote_other": "Šiame eksporte yra tik paskutinių {{count}} dienų skaitymo duomenys. Senesni įrašai automatiškai ištrinami iš šio įrenginio ir niekada nebuvo siųsti Mera serveriams.",
+    "meterTitle": "Duomenys šiame telefone",
+    "meterLine": "Mera naudoja {{used}}. Laisva vieta šiame telefone: {{free}}.",
+    "meterUsedOnly": "Mera naudoja {{used}}.",
+    "meterDatabase": "Straipsniai ir profilis",
+    "meterBackup": "Atsarginė kopija"
+  },
+  "backup": {
+    "title": "Atsarginė kopija",
+    "errorTitle": "Kažkas nepavyko",
+    "errorDescription": "Nepavyko. Patikrinkite ryšį ir bandykite dar kartą.",
+    "working": "Vykdoma…",
+    "continue": "Tęsti",
+    "offDescription": "Šifruota jūsų profilio, išsaugotų straipsnių ir istorijos kopija, kad naujas telefonas nepradėtų nuo nulio. Ją atidaro tik jūsų atkūrimo kodas.",
+    "adoptTitle": "Įveskite atkūrimo kodą",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Šis kodas neteisingas",
+    "codeWrong": "Patikrinkite dar kartą. Svarbus kiekvienas simbolis, išskyrus tarpus ir raidžių dydį.",
+    "codeTitle": "Jūsų atkūrimo kodas",
+    "codeDescription": "Užsirašykite jį ir laikykite saugioje vietoje. Tai vienintelis dalykas, kuris gali atidaryti jūsų atsarginę kopiją. Jei jį pamesite, niekas, net ir mes, negalės atkurti jūsų duomenų.",
+    "shareCode": "Bendrinti arba išsaugoti kodą",
+    "codeSaved": "Išsaugojau savo atkūrimo kodą",
+    "whereTitle": "Kur laikyti",
+    "whereDescription": "Kopija vis tiek užšifruota. Tai nusprendžia tik tai, kas ją saugo.",
+    "icloud": "iCloud",
+    "icloudReady": "Naudoja jūsų iCloud saugyklą",
+    "icloudUnavailable": "Prisijunkite prie iCloud šiame įrenginyje, kad tai naudotumėte",
+    "icloudHiddenFolder": "Šios programos privačioje iCloud saugykloje, o ne jūsų iCloud Drive failuose",
+    "drive": "Google Drive",
+    "driveReady": "Naudoja jūsų Google Drive saugyklą",
+    "driveConnect": "Palieskite, kad prijungtumėte savo Google paskyrą",
+    "driveHiddenFolder": "Drive paslėptoje programų saugykloje. Jos nematysite tarp failų, tik Drive nustatymuose, Tvarkyti programas.",
+    "driveFailedTitle": "Nepavyko prijungti Google Drive",
+    "driveFailed": "Google nepavyko jūsų prijungti. Bandykite po akimirkos.",
+    "driveMisconfigured": "Google prisijungimas nesukonfigūruotas šiai programos versijai.",
+    "drivePlayServices": "Šiam įrenginiui reikia naujausių Google Play paslaugų, kad galėtumėte naudoti Drive.",
+    "whenTitle": "Kaip dažnai",
+    "cadence": {
+      "off": "Išjungta",
+      "daily": "Kas dieną",
+      "weekly": "Kas savaitę",
+      "manual": "Tik kai paliečiu"
+    },
+    "cadenceHint": {
+      "daily": "Maždaug kartą per dieną, paprastai naktį",
+      "weekly": "Maždaug kartą per savaitę, paprastai naktį",
+      "manual": "Niekas nevyksta savaime"
+    },
+    "statusProvider": "Kuriama atsarginė kopija į {{provider}}",
+    "statusLast": "Paskutinė atsarginė kopija {{when}}",
+    "statusNever": "Atsarginė kopija dar neišsaugota",
+    "statusStale": "Jūsų paskutinei atsarginei kopijai {{days}} dienų. Išsaugokite naują kopiją.",
+    "runNow": "Kurti atsarginę kopiją dabar",
+    "runNowHint": "Naudokite tai, jei automatinė atsarginė kopija nebuvo paleista",
+    "restore": "Atkurti iš atsarginės kopijos",
+    "restoreEmpty": "Čia atsarginių kopijų nerasta. Jei anksčiau naudojote kitą Google ar iCloud paskyrą, prisijunkite su ja.",
+    "restoreConfirmTitle": "Pakeisti šiame įrenginyje esančius duomenis?",
+    "restoreConfirmDescription": "Jūsų faktai, temos, išsaugoti straipsniai ir skaitymo istorija šiame telefone bus pakeisti tuo, kas yra atsarginėje kopijoje. Jūsų pokalbiai lieka tokie, kokie yra. To atšaukti negalima. Jūsų paskyros ir prenumeratos tai nepaveikia.",
+    "restoreConfirmAction": "Pakeisti",
+    "turnOff": "Išjungti atsarginę kopiją",
+    "turnOffConfirm": "Atsarginės kopijos sustos, o šis įrenginys pamirš jūsų atkūrimo kodą. Jau išsaugotos kopijos liks ten, kur yra, ir norint jas vėl atidaryti, reikės kodo, kurį užsirašėte.",
+    "turnOffAction": "Išjungti",
+    "doneTitle": "Atsarginė kopija baigta",
+    "doneDescription_one": "{{count}} elementas išsaugotas.",
+    "doneDescription_few": "{{count}} elementai išsaugoti.",
+    "doneDescription_many": "{{count}} elemento išsaugoti.",
+    "doneDescription_other": "{{count}} elementų išsaugota.",
+    "restoredTitle": "Atkūrimas baigtas",
+    "restoredDescription_one": "{{count}} elementas atkurtas į šį įrenginį.",
+    "restoredDescription_few": "{{count}} elementai atkurti į šį įrenginį.",
+    "restoredDescription_many": "{{count}} elemento atkurti į šį įrenginį.",
+    "restoredDescription_other": "{{count}} elementų atkurta į šį įrenginį.",
+    "backgroundRestricted": "Veikiant fone atnaujinimas išjungtas, todėl atsarginės kopijos negali veikti savaime. Naudok „Kurti dabar“ arba įjunk šią funkciją įrenginio nustatymuose.",
+    "restoreWhereTitle": "Kur yra tavo atsarginė kopija",
+    "restoreWhereDescription": "Pasirink, kur ją išsaugojai. Prieš ką nors pakeisdamas, pamatysi, kas ten yra.",
+    "restartNeeded": "Tavo duomenys grįžo. Uždaryk ir vėl atidaryk programėlę, kad juos pamatytum.",
+    "statusFromCloud": "Paskutinė atsarginė kopija {{when}}, rasta {{provider}}",
+    "statusFailed": "Paskutinė atsarginė kopija nepavyko {{when}}",
+    "accepted": "Priimta",
+    "change": "Keisti",
+    "codeSavedHint": "Išsaugota. Palietęs Rodyti, galėsi vėl ją pamatyti.",
+    "finish": "Baigti sąranką",
+    "foundDate": "Atsarginė kopija iš {{date}}",
+    "foundIn": "Rasta: {{place}}",
+    "restoreBody": "Naujas telefonas? Atkurk anksčiau sukurtą atsarginę kopiją. Tam reikės atkūrimo kodo.",
+    "restoreCodeHint": "Kodas, kurį užsirašei kurdamas atsarginę kopiją.",
+    "restoreReplaces": "Pakeičia profilį, išsaugotus straipsnius ir istoriją šiame telefone.",
+    "restoringHint": "Palik Mera atidarytą prijungus Wi-Fi. Tai užtruks minutę ar dvi.",
+    "restoringTitle": "Atkuriami tavo duomenys",
+    "schedule": "Tvarkaraštis: {{cadence}}",
+    "show": "Rodyti",
+    "startRestoring": "Pradėti atkūrimą",
+    "stepSaved": "Išsaugota",
+    "where": "Kur",
+    "restoreSourceIcloud": "Atsarginės kopijos, sukurtos iPhone, prisijungus prie šios iCloud paskyros",
+    "restoreSourceDrive": "Atsarginės kopijos, sukurtos bet kuriame telefone, iPhone ar Android"
+  },
+  "preferences": {
+    "notifications": "Pranešimai",
+    "meraProtocol": "Mera protokolas",
+    "privacyPolicy": "Privatumo politika",
+    "termsOfService": "Naudojimo sąlygos",
+    "contentPolicy": "Turinio politika",
+    "support": "Kreiptis į palaikymą",
+    "faq": "DUK",
+    "reportBug": "Pranešti apie klaidą",
+    "deleteAccount": "Ištrinti paskyrą",
+    "logout": "Atsijungti",
+    "signOutModalTitle": "Atsijungimas",
+    "signOutConfirm": "Atsijungus iš šio įrenginio ištrinama viskas, kas čia saugoma: išsaugoti straipsniai, skaitymo istorija, sekamos temos ir personalizavimas. Norint vėl naudoti Mera, reikės prisijungti.",
+    "signOut": "Atsijungti",
+    "continue": "Tęsti",
+    "finalConfirmation": "Galutinis patvirtinimas",
+    "absolutelySure": "Ar tikrai esi visiškai tikras?",
+    "yesDeleteAccount": "Taip, ištrinti paskyrą",
+    "deletionFailedTitle": "Ištrinti nepavyko",
+    "deletionFailedDescription": "Trynimo metu kilo problema. Bandyk dar kartą.",
+    "deleteAccountConfirmGrace": "Paskyra bus pažymėta ištrynimui ir po 30 dienų ištrinta visam laikui. Šis telefonas nebegalės su ja prisijungti. Šio veiksmo atšaukti negalėsi.",
+    "deleteAccountWarningGrace": "⚠️ Po 30 dienų paskyros duomenys bus ištrinti visam laikui. Mokėjimo įrašai saugomi 8 metus nuo paskutinio pakeitimo, apskaitos tikslais. Šio veiksmo atšaukti negalėsi.",
+    "finalConfirmationBodyGrace": "Tai nustato paskyros ištrynimą visam laikui po 30 dienų.",
+    "accountDeletionScheduledTitle": "Ištrynimas suplanuotas",
+    "accountDeletionScheduledDescription": "Tavo paskyra bus visam laikui ištrinta po 30 dienų.",
+    "signedOutTitle": "Atsijungta",
+    "signedOutDescription": "Sėkmingai atsijungei.",
+    "logoutFailedTitle": "Atsijungti nepavyko",
+    "logoutFailedDescription": "Atsijungiant kilo problema. Bandyk dar kartą.",
+    "rateApp": "Įvertink Mera News"
+  },
+  "settings": {
+    "groupHelp": "Pagalba",
+    "groupAccount": "Paskyra",
+    "languageRow": "Kalba"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Faktas ištrintas",
+    "factDeletedDescription": "Faktas ir jo sekamos temos pašalinti.",
+    "deleteFailedTitle": "Ištrinti nepavyko",
+    "deleteFailedDescription": "Nepavyko ištrinti fakto. Bandyk dar kartą.",
+    "deleteFactTitle": "Ištrinti faktą",
+    "deleteFactConfirm": "Ar tikrai nori ištrinti šį faktą?",
+    "deleteFactWarning": "Jo temos ir jų rasti straipsniai taip pat bus ištrinti, o Mera nebeieškos naujienų apie tai.",
+    "yesDelete": "Taip, ištrinti",
+    "addTopic": "Pridėti temą",
+    "addTopicDescription": "Įvesk temą, kurią norėtum sekti šiam faktui. Programėlė ieško naujienų pagal tavo temą ir supranta jos svarbą pagal faktą.",
+    "addTopicPlaceholder": "pvz., DI reguliavimas Europoje",
+    "adding": "Pridedama...",
+    "generateMoreTopicsFailedTitle": "Temų generavimas nepavyko",
+    "generateMoreTopicsFailedDescription": "Nepavyko sugeneruoti naujų temų. Bandyk dar kartą.",
+    "starterPlan": "Pradžios planas",
+    "individualPlan": "Individualus planas",
+    "professionalPlan": "Profesionalus planas",
+    "retryTopicGeneration": "Bandyti dar kartą"
+  },
+  "errors": {
+    "somethingWentWrong": "Kažkas nutiko",
+    "unexpectedError": "Įvyko netikėta klaida. Bandyk dar kartą.",
+    "failedToLoad": "Nepavyko įkelti",
+    "errorLoadingContent": "Įkeliant turinį įvyko klaida",
+    "networkError": "Nepavyko prisijungti prie serverio. Patikrink ryšį ir bandyk dar kartą.",
+    "feedError": "Nepavyko įkelti tavo srauto. Bandyk dar kartą.",
+    "accountRestricted": "Paskyra apribota",
+    "accountRestrictedDescription": "Tavo paskyra apribota. Kreipkis į palaikymą.",
+    "scoring": {
+      "offline": {
+        "title": "Esi neprisijungęs",
+        "message": "Negalime pasiekti serverio, kad parinktume tau naujienas. Patikrink ryšį: srautas atsinaujins savaime, kai vėl būsi prisijungęs."
+      },
+      "server": {
+        "title": "Paslauga nepasiekiama",
+        "message": "Nepavyko pasiekti naujienų paslaugos. Paprastai tai trumpam: toliau bandysime, o srautas atsinaujins savaime."
+      },
+      "generic": {
+        "title": "Nepavyko atnaujinti srauto",
+        "message": "Parenkant naujienas kilo problema. Bandysime toliau, o jei problema kartosis, patraukk žemyn, kad atnaujintum."
+      }
+    },
+    "accountRestrictedContact": "Rašyti palaikymui",
+    "networkErrorBody": "Nepavyko prisijungti. Patikrink interneto ryšį.",
+    "networkErrorTitle": "Tinklo klaida"
+  },
+  "download": {
+    "modelDownloading": "Atsisiunčiami Mera modeliai",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Atsisiuntimas baigtas",
+    "failedTitle": "Atsisiuntimas nepavyko",
+    "failedConnection": "Patikrinkite ryšį ir bandykite dar kartą.",
+    "failedServer": "Atsisiuntimo serveryje kilo problema. Bandykite vėliau.",
+    "failedDamaged": "Atsisiuntimas sugadintas. Bandykite dar kartą.",
+    "onDeviceReady": "Mera dabar veikia šiame telefone.",
+    "failedSpace": "Šiame telefone nepakanka vietos. Atlaisvinkite vietos ir bandykite dar kartą.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Mera aktualumo modelis įrašytas į šį telefoną."
+  },
+  "chat": {
+    "startingChat": "Pradedamas pokalbis...",
+    "loadingModel": "Įkeliamas DI modelis...",
+    "loadingModelProgress": "Įkeliamas DI modelis... {{percent}}%",
+    "reloadingModel": "Iš naujo įkeliamas DI modelis... {{percent}}%",
+    "inferenceError": "Šiuo metu nepavyksta pasiekti Mera apdorojimo paslaugos. Bandykite po akimirkos.",
+    "send": "Siųsti",
+    "streamingLabels": {
+      "adaptingFeed": "Pritaikomas srautas",
+      "analyzing": "Analizuojama",
+      "buildingProfile": "Kuriamas profilis",
+      "calibrating": "Kalibruojama",
+      "connectingDots": "Jungiami faktai",
+      "contextualizing": "Pateikiamas kontekstas",
+      "detectingPatterns": "Aptinkami dėsningumai",
+      "discoveringThemes": "Ieškoma temų",
+      "evaluatingSignals": "Vertinami signalai",
+      "learningPreferences": "Mokomasi pageidavimų",
+      "mappingInterests": "Susiejami interesai",
+      "optimizing": "Optimizuojama",
+      "personalizing": "Personalizuojama",
+      "processing": "Apdorojama",
+      "refiningTaste": "Tikslinami skoniai",
+      "synthesizing": "Apibendrinama",
+      "tuningRelevance": "Derinamas aktualumas",
+      "understanding": "Suprantama",
+      "updatingModel": "Atnaujinamas modelis",
+      "weighingTopics": "Svarstomos temos"
+    },
+    "hideKeyboard": "Paslėpti klaviatūrą",
+    "stop": "Sustabdyti",
+    "stopped": "Sustabdyta",
+    "replyLeakFallback": "Supratau. Ar norėtumėte dar ką nors pridėti?",
+    "replyProcessFallback": "Atsiprašau, to neapdorojau. Galite pakartoti?",
+    "cloudOnlyNotice": "Tam reikia Mera privataus debesies. Galite pakeisti nustatymuose, skiltyje Mera protokolas.",
+    "onDeviceBetaNote": "Šiame telefone veikia beta versija, todėl atsakymai gali būti lėtesni arba mažiau tikslūs.",
+    "statusWarming": "Įšildoma",
+    "statusReady": "Paruošta",
+    "statusError": "Klaida",
+    "turnNoAnswer": "Negalėjau to padaryti. Pabandykite kitaip paklausti.",
+    "turnFailed": "Nepavyko baigti. Bandykite dar kartą.",
+    "tryingAgain": "Bandoma dar kartą",
+    "factRemovedLine": "Pašalinau {{facts}}, nes nepavyko rasti naujienų temų. Ką norėtumėte, kad išsaugočiau vietoj to?",
+    "turnInterrupted": "Mera atsakymas sustojo, kai išėjote iš programos.",
+    "replyUnfinished": "Nebaigta"
+  },
+  "personaChat": {
+    "introMessage": "Labas, aš Mera.\n\nPapasakokite apie savo gyvenimą: kur gyvenate, ką veikiate, kuo rūpinatės. Surasiu naujienas, kurios jus liečia. Bet ką kita, ką norite sekti, galime sekti kaip istorijas.\n\nDalinkitės tiek, kiek norite. Tai, ką man pasakysite, lieka šiame telefone. Prie jūsų duomenų, be jūsų, neturi prieigos niekas."
+  },
+  "floatingChat": {
+    "close": "Uždaryti",
+    "title": "Mera",
+    "aboutThisStory": "APIE ŠIĄ ISTORIJĄ",
+    "earlierConversation": "Ankstesnis pokalbis",
+    "factSavedTitle": "Įrašyta į jūsų profilį",
+    "factDeletedTitle": "Pašalinta iš jūsų profilio",
+    "factUpdatedTitle": "Pageidavimai atnaujinti",
+    "chipAddLocation": "Pridėti, kur gyvenu",
+    "chipAddLocationMessage": "Noriu jums pasakyti, kur gyvenu",
+    "chipShowFacts": "Rodyti mano faktus",
+    "chipShowFactsMessage": "Ką dabar apie mane žinote?",
+    "chipHelpSetup": "Padėkite man nustatyti",
+    "chipHelpSetupMessage": "Padėkite man nustatyti mano profilį",
+    "chipDataHandling": "Kaip tvarkomi mano duomenys?",
+    "chipDataHandlingMessage": "Kaip Mera tvarko mano duomenis?",
+    "newChat": "Naujas pokalbis",
+    "inputPlaceholder": "Rašykite žinutę...",
+    "viewPreviousMessages": "Peržiūrėti ankstesnes žinutes",
+    "requestUnblock": {
+      "button": "Prašyti atblokavimo",
+      "pendingButton": "Laukiama peržiūros",
+      "refreshButton": "Atnaujinti",
+      "modalTitle": "Prašyti paskyros atblokavimo",
+      "warningText": "Pokalbio istorija, dėl kurios paskyra buvo užblokuota, bus išsiųsta mūsų komandai peržiūrėti. Jei pažeidimas bus rastas rimtas, jūsų paskyra gali būti panaikinta. Žemiau paaiškinkite, kas nutiko.",
+      "feedbackPlaceholder": "Papasakokite, kas nutiko ir kodėl jūsų paskyrą reikėtų atblokuoti...",
+      "submit": "Pateikti prašymą",
+      "submitting": "Pateikiama...",
+      "submittedConfirmation": "Jūsų prašymas pateiktas ir laukia peržiūros. Kai paspausite Atnaujinti, patikrinsime jūsų būseną iš naujo.",
+      "alreadyPending": "Jūsų atblokavimo prašymas jau laukia peržiūros.",
+      "error": "Nepavyko pateikti prašymo. Bandykite dar kartą."
+    },
+    "topicGenFailed": "Šiam dalykui nepavyko sugeneruoti temų.",
+    "topicGenRetry": "Bandyti dar kartą",
+    "aiUsageNoticeGeneral": "Mera gali klysti, todėl patikrinkite viską, kas svarbu.",
+    "factDeletePendingTitle": "Bus pašalinta iš jūsų profilio",
+    "saveAsWritten": "Išsaugoti taip, kaip parašiau",
+    "factDeleteRemove": "Pašalinti",
+    "factDeleteKeep": "Palikti",
+    "factDeleteKept": "Nieko nepašalinta.",
+    "topicsSavedHint": "Temos išsaugotos! Papasakokite daugiau apie savo gyvenimą arba paspauskite {{close}}, kad pradėtumėte naršyti.",
+    "guidelinesAfter": ". Jei pastebi netinkamą naudojimą, ji sustabdo jūsų paskyrą, kol prašysite peržiūros.",
+    "guidelinesBefore": "Kalbatės su Mera, DI, o ne su žmogumi. Mera laikosi ",
+    "guidelinesLink": "turinio gairių",
+    "aiSubtitle": "DI, o ne žmogus",
+    "aboutTitle": "Apie Mera",
+    "mayMistakes": "Mera gali klysti, todėl svarbias naujienas patikrinkite šaltinyje.",
+    "cardWaitingHint": "Bakstelėkite parinktį viršuje arba įrašykite taip",
+    "cardCancelled": "Gerai, niekas nepasikeitė",
+    "changeUndone": "Atšaukta",
+    "cardTapHint": "Bakstelėkite parinktį viršuje."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Nenoriu tokių straipsnių: \"{{title}}\". Padėkite man pakeisti pasiūlymus.",
+    "intro": "Kuo galiu jums padėti? Galiu paaiškinti, kodėl gavote šį pasiūlymą, arba padėti gauti geresnių.",
+    "introArticle": "Kuo galiu padėti? Galiu padėti pritaikyti naujienų pasiūlymus pagal šį straipsnį.",
+    "introLikeTuning": "Tau patiko ši naujiena. Papasakok daugiau, ir aš pritaikysiu tavo srautą.",
+    "introDislikeTuning": "Tau ši naujiena nepatiko. Pasakyk kodėl, ir aš pritaikysiu tavo srautą.",
+    "chipWhy": "Kodėl gavau šį pasiūlymą?",
+    "chipWhyMessage": "Kodėl gavau šį pasiūlymą?",
+    "chipDontWant": "Nenoriu šio pasiūlymo",
+    "chipDontWantMessage": "Nenoriu šio pasiūlymo. Ką turėtume pakeisti, kad nebegaučiau panašių straipsnių?",
+    "chipMoreLikeThis": "Noriu daugiau panašaus",
+    "chipMoreLikeThisMessage": "Noriu daugiau straipsnių panašių į šį. Ar turėčiau kažką pridėti prie savo profilio, ar sekti tai kaip temą?",
+    "proposalTitle": "Siūlomi pakeitimai",
+    "expectedEffects": "Numatomas poveikis",
+    "proposalConfirm": "Taip, daryk",
+    "proposalCancel": "Ne dabar",
+    "proposalApplied": "Pakeitimai pritaikyti",
+    "proposalCancelled": "Atšaukta",
+    "proposalExpired": "Šis pasiūlymas nebegalioja",
+    "actionAddFact": "Pridėti faktą",
+    "actionUpdateFact": "Atnaujinti faktą",
+    "actionDeleteFact": "Pašalinti faktą",
+    "actionAddTopics": "Pridėti temas",
+    "actionRemoveTopics": "Pašalinti temas",
+    "actionFeatureRequest": "Siųsti funkcijos pasiūlymą Mera komandai",
+    "actionShowLessTopic": "Rodyti mažiau temos",
+    "actionShowMoreTopic": "Rodyti daugiau temos",
+    "actionDownRank": "Nuleisti temos reitingą",
+    "actionPublicationBoost": "Pažymėti leidinį kaip pageidaujamą",
+    "actionPublicationDeprioritize": "Rodyti mažiau iš leidinio",
+    "actionPublicationMute": "Pažymėti leidinį kaip nepageidaujamą",
+    "actionSourceScopeBoost": "Teikti pirmenybę šalies šaltiniams",
+    "actionSourceScopeDeprioritize": "Rodyti mažiau šalies šaltinių",
+    "actionSuppress": "Filtruoti frazę",
+    "actionPinTopic": "Prisegti temą",
+    "actionUnpinTopic": "Atsegti temą",
+    "actionRetireTopic": "Atsisakyti temos",
+    "actionRetireSuppression": "Pašalinti filtrą",
+    "chooseOneHint": "Pasirink vieną variantą",
+    "actionSetFactPlaces": "Pakeisti, iš kur ateina naujienos apie tai"
+  },
+  "publicationVisits": {
+    "badge_one": "Per paskutines 30 dienų lankeisi {{publication}} vieną kartą",
+    "badge_few": "Per paskutines 30 dienų lankeisi {{publication}} {{count}} kartus",
+    "badge_many": "Per paskutines 30 dienų lankeisi {{publication}} {{count}} kartų",
+    "badge_other": "Per paskutines 30 dienų lankeisi {{publication}} {{count}} kartų",
+    "tooltipA11y": "Apie skaitymo istoriją",
+    "tooltipIntro": "Mera stebi tavo skaitymo įpročius. Šie duomenys saugomi tavo įrenginyje, ir Mera serveriai jų niekada nemato.",
+    "tooltipLink": "Čia gali peržiūrėti visą savo skaitymo istoriją."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Išsaugota",
+    "removedToastTitle": "Pašalinta",
+    "saveAction": "Išsaugoti",
+    "removeAction": "Pašalinti iš išsaugotų",
+    "savedToastMessage": "Pridėta prie Skaityti vėliau",
+    "removedToastMessage": "Pašalinta iš išsaugotų",
+    "emptyTitle": "Kol kas nieko neišsaugota",
+    "archiveAction": "Archyvuoti",
+    "moveToArchive": "Perkelti į archyvą",
+    "moveToReadLater": "Perkelti į Skaityti vėliau",
+    "movedToArchive": "Perkelta į archyvą",
+    "movedToReadLater": "Perkelta į Skaityti vėliau",
+    "archivedToastMessage": "Pridėta į archyvą",
+    "removeShort": "Pašalinti"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Reikia atnaujinti",
+    "updateRequiredBody": "Norėdamas tęsti, atnaujink Mera iki naujausios versijos.",
+    "updateCta": "Atnaujinti"
+  },
+  "feedback": {
+    "submitButtonLabel": "Siųsti",
+    "cancelButtonLabel": "Atšaukti",
+    "messageLabel": "Aprašymas",
+    "messagePlaceholder": "Kas nutiko? Ko tikėjaisi?",
+    "isRequiredLabel": "(privaloma)",
+    "successMessageText": "Ačiū už atsiliepimą!",
+    "addScreenshotButtonLabel": "Pridėti ekrano nuotrauką",
+    "removeScreenshotButtonLabel": "Pašalinti ekrano nuotrauką",
+    "captureScreenshotButtonLabel": "Padaryti ekrano nuotrauką",
+    "errorTitle": "Klaida",
+    "formError": "Užpildyk visus privalomus laukus.",
+    "captureScreenshotError": "Nepavyko padaryti ekrano nuotraukos.",
+    "genericError": "Atsiliepimo nepavyko išsiųsti dėl netikėtos klaidos."
+  },
+  "observability": {
+    "title": "Stebėjimas",
+    "noteTitle": "Tavo duomenys, tavo įrenginyje",
+    "noteBody": "Šis ekranas tiesiogiai skaito Mera įrenginyje esančią duomenų bazę. Tai duomenys, kuriais kuriamas tavo srautas, čia rodomi matomumui ir klaidų paieškai. Mera serveriai nesaugo tavo faktų, skaitymo istorijos ar iš jų sukurtų pasiūlymų.",
+    "noteExceptions": "Išimtys: tavo paskyros profilis (prisijungimas, planas, pranešimai, kalba) sinchronizuojamas su tavo Mera paskyra, atsakymai, kuriuos siunti Mera komandai, saugomi kartu su ja, o kai įjungtas debesies DI, tavo faktai prieš siunčiant vertinimui ir temų tikrinimui užšifruojami šiame įrenginyje.",
+    "noteFooter": "Čia rodomos reikšmės yra neapdorotos ir skirtos diagnostikai. Srauto įrašai išsivalo patys po 48 valandų. Savo faktus, srauto talpyklą ir peržiūrų istoriją gali ištrinti skiltyje Tvarkyti duomenis.",
+    "articles": "Straipsniai",
+    "relevant": "Aktualūs",
+    "unscored": "Neįvertinti",
+    "scheduler": "Planuoklis",
+    "dbTables": "Tavo duomenys",
+    "table": "",
+    "rowsStatus": "Kiekis",
+    "schedulerTasks": "Foninės užduotys",
+    "task": "Užduotis",
+    "status": "Būsena",
+    "lastRun": "Paskutinis paleidimas",
+    "progress": "Eiga",
+    "noTasksYet": "Užduočių dar nėra",
+    "feed": "Naujienų srautas",
+    "feedFunnel": "Srauto piltuvas",
+    "protocol": "Įrenginio DI",
+    "system": "Sistema",
+    "settings": "Nustatymai",
+    "noSettings": "Nustatymų nėra",
+    "notLoaded": "Neįkelta",
+    "never": "Niekada",
+    "running": "{{count}} vykdoma",
+    "failed": "{{count}} nepavyko",
+    "pending": "{{count}} laukia"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} iš {{total}} eilučių · {{cols}} stulp.",
+    "rowsAndCols": "{{rows}} eilučių · {{cols}} stulp.",
+    "tableEmpty": "Lentelė tuščia",
+    "loadMore": "Įkelti kitus {{count}}",
+    "allRowsLoaded": "Įkelta visos eilutės ({{count}})"
+  },
+  "sync": {
+    "fetchingTopics": "Ieškome šiandienos naujienų pagal jūsų temas…",
+    "checkingForUpdates": "Tikriname, ar yra naujinimų…",
+    "downloadingArticles": "Atsisiunčiame straipsnius…",
+    "savingArticles": "Išsaugome straipsnius…",
+    "analyzingRelevance": "Analizuojame, kas aktualu…",
+    "upToDate": "Jūsų srautas atnaujintas",
+    "waitingForConnection": "Laukiame ryšio…",
+    "serverUnavailable": "Serveris nepasiekiamas: netrukus bandysime dar kartą",
+    "sessionExpired": "Sesija baigėsi: prisijunkite dar kartą",
+    "noTopics": "Pridėkite temų, kad matytumėte naujienas",
+    "storageFull": "Atlaisvinkite įrenginio saugyklą ir bandykite dar kartą",
+    "syncFailed": "Nepavyko įkelti naujausio turinio. Patraukite, kad atnaujintumėte."
+  },
+  "personaAudit": {
+    "title": "Profilio pakeitimai",
+    "empty": "Pakeitimų dar nėra. Kai Mera koreguos jūsų profilį, kiekvienas pakeitimas bus rodomas čia.",
+    "revertedBadge": "Atšaukta",
+    "revertConfirmTitle": "Atšaukti šį pakeitimą?",
+    "revertConfirmBody": "Profilis bus grąžintas į tokią būseną, kokia buvo prieš pakeitimą.",
+    "revertConfirmCta": "Atšaukti",
+    "revertSuccessTitle": "Pakeitimas atšauktas",
+    "revertSuccessBody": "Jūsų profilis vėl toks, koks buvo.",
+    "revertFailedTitle": "Nepavyko atšaukti",
+    "revertFailedBody": "Šio pakeitimo dabar atšaukti negalima.",
+    "sources": {
+      "nudge": "Pasiūlymas",
+      "chat": "Pokalbis",
+      "feedback": "Atsiliepimas",
+      "digest": "Apžvalga",
+      "slider": "Rankiniu būdu",
+      "migration": "Sąranka",
+      "user": "Jūs",
+      "llm": "Nustatyta automatiškai",
+      "unknown": "Sistema"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Pakeistas temos svoris",
+      "setFactWeight": "Pakeistas domėjimosi svoris",
+      "setLocationWeight": "Pakeistas vietos svoris",
+      "addTopic": "Pridėta tema",
+      "addNegativeTopic": "Tema nutildyta",
+      "retireTopic": "Pašalinta tema",
+      "suppressTopic": "Tema paslėpta",
+      "addSuppression": "Pridėtas paslėpimas",
+      "setHighPriority": "Nustatytas prioritetas",
+      "setPublicationPref": "Leidinio nuostata",
+      "nudgeSubscribePublication": "Leidinio pasiūlymas",
+      "nudgeBrowseRelated": "Susijusios temos pasiūlymas",
+      "reassignTopic": "Tema priskirta iš naujo",
+      "mergeFacts": "Sujungtos domėjimosi sritys",
+      "revertChange": "Atšauktas pakeitimas",
+      "unknown": "Profilio pakeitimas",
+      "hygieneDeleteFact": "Pašalintas faktas",
+      "addLocation": "Pridėta vieta",
+      "deleteLocation": "Pašalinta vieta",
+      "retireSuppression": "Pašalintas filtras",
+      "setSourceScopePref": "Pakeista šaltinių sritis",
+      "migrateFact": "Perkelta sritis",
+      "setScoringOverride": "Pakeistas naujienų reitingavimas",
+      "setFactPlaces": "Pakeista, iš kur ateina naujienos",
+      "setFactNewsStopped": "Sustabdytos naujienos sričiai"
+    },
+    "summary": {
+      "added": "Pridėta: {{name}}",
+      "removed": "Pašalinta: {{name}}",
+      "muted": "Nutildyta: {{name}}",
+      "countsMore": "{{name}} dabar svarbiau",
+      "countsLess": "{{name}} dabar mažiau svarbu",
+      "pinned": "Prisegta: {{name}}",
+      "unpinned": "Atsegta: {{name}}",
+      "notInterested": "Nedomina {{name}}",
+      "showingAgain": "Vėl rodoma: {{name}}",
+      "moreFrom": "Daugiau iš: {{name}}",
+      "cleared": "Panaikinta jūsų nuostata: {{name}}",
+      "moreSourcesFrom": "Daugiau šaltinių iš: {{name}}",
+      "fewerSourcesFrom": "Mažiau šaltinių iš: {{name}}",
+      "clearedSourcesFrom": "Panaikinta jūsų nuostata šaltiniams iš: {{name}}",
+      "carriedOver": "Perkelta: {{name}}",
+      "undone": "Atšaukta: {{change}}",
+      "placesSet": "Pakeista, iš kur ateina {{name}} naujienos",
+      "newsStopped": "Sustabdytos {{name}} naujienos",
+      "preferred": "{{name}} pažymėta kaip pageidaujama",
+      "notPreferred": "{{name}} pažymėta kaip nepageidaujama",
+      "preferredSourcesFrom": "Šaltiniai iš {{name}} pažymėti kaip pageidaujami"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Pritaikykite Mera savo skoniui",
+    "notificationBody": "Mera naujienų reitingavimas neseniai {{count}} kartų nesutapo su jos pačios įvertinimu. Pakoreguokite, kad sumažintume skirtumą.",
+    "recalibrateChip": "Koreguoti dabar",
+    "chatIntro": "Pastaruoju metu abejoju, kaip reitinguoju jūsų naujienas. Ar norite, kad perkalibruočiau, kad mano vertinimas geriau atitiktų jūsų skonį? Spustelėkite „Koreguoti dabar“ ir aš tai sureguliuosiu. Visada galite tai atšaukti.",
+    "confirmChip": "Koreguoti dabar",
+    "runningBody": "Koreguojame jūsų reitingavimą…",
+    "successTitle": "Perkalibruota",
+    "successBody": "Sureguliavau reitingavimą, kad geriau atitiktų jūsų skonį.",
+    "noChangeBody": "Jūsų reitingavimas jau atrodo gerai sureguliuotas: pakeitimų nereikia.",
+    "failedBody": "Šiuo metu nepavyko baigti kalibravimo. Bandysiu vėliau.",
+    "actionRecalibrate": "Iš naujo sureguliuoti aktualumo vertinimą"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Neberodyti šio leidinio?",
+    "confirmMuteBody": "Nebematysite straipsnių iš {{publication}}. Tai galite bet kada atšaukti.",
+    "undoneTitle": "Pakeitimas atšauktas",
+    "followStory": "Sekti šią istoriją",
+    "confirmMuteBodyUnnamed": "Nebematysite straipsnių iš šio leidinio. Tai galite bet kada atšaukti.",
+    "menu": {
+      "title": "Kas negerai su šia naujiena?",
+      "again": "Dar ko nors?",
+      "pickAnother": "Pasirink kitą priežastį arba paspausk Atlikta.",
+      "factSubtitle": "Mera tai parodė dėl: {{fact}}",
+      "rowProfile": "Mano profilį reikia pakeisti",
+      "rowNotAbout": "Ši istorija nesusijusi su „{{fact}}“",
+      "rowPlace": "Netinkama vieta man",
+      "rowSite": "Problema su {{site}}",
+      "profileTitle": "Kas turėtų pasikeisti dėl „{{fact}}“?",
+      "mattersLess": "Dabar tai man rūpi mažiau",
+      "detailsWrong": "Mano duomenys neteisingi arba pasenę",
+      "lessTitle": "Kiek naujienų dėl „{{fact}}“?",
+      "showLess": "Rodyk man šio mažiau",
+      "onlyBig": "Šiam rodyk tik didelės naujienas",
+      "stopNews": "Sustabdyk naujienas šiam",
+      "placeTitle": "Iš kur turėtų ateiti naujienos dėl „{{fact}}“?",
+      "placeNote": "Ši istorija iš {{site}}, svetainės šalyje {{country}}.",
+      "anyCountry": "Tinka bet kuri šalis",
+      "placeOnly": "Tik {{place}}",
+      "chooseCountry": "Pasirink šalį",
+      "willRecheck": "Mera tai patikrins dar kartą",
+      "siteTitle": "Apie {{site}}",
+      "paywalled": "Negaliu perskaityti, yra mokama prenumerata",
+      "noTrust": "Nepasitikiu ja",
+      "trustTitle": "Tu nepasitiki {{site}}",
+      "trustNever": "Niekada nerodyk {{site}}",
+      "hardToUse": "Svetainė nepatogi naudoti",
+      "reportTitle": "Ar taip pat pranešti Mera Labs apie {{site}}?",
+      "reportYes": "Taip, siųsti Mera Labs",
+      "reportNo": "Ne, ačiū",
+      "reportFootnote": "Siunčiama tik svetainė ir tavo priežastis. Apie tave nieko.",
+      "alsoTell": "Taip pat pasakyk Mera Labs",
+      "tellMera": "Pasakyk Mera",
+      "tellRoot": "Pasakyk savais žodžiais",
+      "tellProfile": "Pasakyk Mera, kas pasikeitė",
+      "tellPlace": "Įvardyk miestą, regioną arba šalį",
+      "tellSite": "Pasakyk Mera, kas nutiko su svetaine",
+      "tellTrust": "Pasakyk Mera, kodėl tuo nepasitiki",
+      "tellReport": "Pridėk ką nors Mera Labs",
+      "answerMistake": "Užfiksuota kaip Mera klaida",
+      "answerA11y": "{{row}}, atsakyta: {{answer}}",
+      "iconLabel": "Kas negerai su šia istorija?",
+      "iconGiven": "Atsiliepimas pateiktas",
+      "toastSaved": "Atsiliepimas įrašytas",
+      "prefillIntro": "Mera man parodė istoriją, kuri netinka.",
+      "prefillWhat": "Kas nutiko: {{reason}}",
+      "prefillStory": "Istorija iš: {{site}}, {{country}}, kalba: {{language}}.",
+      "prefillChecked": "Patikrino: {{scorer}}",
+      "scorerPhone": "šis telefonas",
+      "scorerCloud": "Mera debesis",
+      "sheetHint": "Užpildėme tai už tave. Pakeisk, ką nori, tada paspausk Siųsti.",
+      "sheetWhat": "Kas nutiko",
+      "sheetNot": "Neįtraukta: pati istorija, tavo faktai ar paskyra.",
+      "toastChanges_one": "{{count}} pakeitimas įrašytas",
+      "toastChanges_few": "{{count}} pakeitimai įrašyti",
+      "toastChanges_many": "{{count}} pakeitimų įrašyta",
+      "toastChanges_other": "{{count}} pakeitimų įrašyta",
+      "toastMistakes_one": "Užfiksuota Mera klaida",
+      "toastMistakes_few": "Užfiksuotos {{count}} Mera klaidos",
+      "toastMistakes_many": "Užfiksuota {{count}} Mera klaidų",
+      "toastMistakes_other": "Užfiksuota {{count}} Mera klaidų",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Mažiau šiam",
+      "answerBigOnly": "Tik didelės naujienos",
+      "answerStopped": "Daugiau naujienų šiam nebus",
+      "answerPaywalled": "Mokama prenumerata",
+      "answerSent": "{{answer}} · Išsiųsta Mera Labs",
+      "toastMistakeCount_one": "{{count}} klaida užfiksuota",
+      "toastMistakeCount_few": "{{count}} klaidos užfiksuotos",
+      "toastMistakeCount_many": "{{count}} klaidų užfiksuota",
+      "toastMistakeCount_other": "{{count}} klaidų užfiksuota",
+      "prefillReasonNotAbout": "Istorija netinka pomėgiui, pagal kurį buvo parodyta",
+      "prefillStoryNoLanguage": "Istorija iš: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Istorija iš: {{site}}, kalba: {{language}}.",
+      "prefillStorySiteOnly": "Istorija iš: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Temos, kurias seksiu",
+    "loading": "Kraunamos temos…",
+    "generating": "Kuriamos temos…",
+    "generateMore": "Sukurk daugiau",
+    "generatingMore": "Kuriama…",
+    "save": "Įrašyti",
+    "discard": "Atmesti",
+    "discardConfirm": "Taip, atmesk",
+    "discardWarning": "Tai pašalins faktą ir visas jo temas. To atšaukti neįmanoma.",
+    "saveAll": "Įrašyti visus ({{count}})",
+    "discardAll": "Atmesti visus",
+    "discardAllWarning_one": "Tai pašalins {{count}} faktą ir visas jo temas. To atšaukti neįmanoma.",
+    "discardAllWarning_few": "Tai pašalins {{count}} faktus ir visas jų temas. To atšaukti neįmanoma.",
+    "discardAllWarning_many": "Tai pašalins {{count}} faktų ir visas jų temas. To atšaukti neįmanoma.",
+    "discardAllWarning_other": "Tai pašalins {{count}} faktų ir visas jų temas. To atšaukti neįmanoma.",
+    "delete": "Pašalink temą",
+    "undo": "Atšaukti",
+    "settledTitle": "Temos įrašytos",
+    "settledSummary": "Šiam faktui aktyvios temos: {{count}}.",
+    "discardedTitle": "Atmesta",
+    "discardedSummary": "Šis faktas ir jo temos pašalinti.",
+    "resolveBeforeContinuing": "Prieš tęsiant, pasirink veiksmą."
+  },
+  "factChoice": {
+    "titleSingle": "Pridėti tai prie tavo profilio?",
+    "titleChoose": "Ką turėjai omenyje?",
+    "add": "Pridėti",
+    "dismiss": "Praleisti",
+    "dismissedTitle": "Nepridėta",
+    "dismissedSummary": "Nieko neįrašyta. Pasakyk Mera, ką turėjai omenyje, ir ji bandys dar kartą.",
+    "expired": "Tai iš ankstesnio pokalbio, todėl dabar pridėti nebegalima.",
+    "resolveBeforeContinuing": "Prieš tęsiant, pasirink variantą arba paspausk Praleisti.",
+    "addAll": "Pridėti visus ({{count}})",
+    "skipAll": "Praleisti visus",
+    "addAllA11y": "Pridėti visus {{count}} pasiūlymus",
+    "skipAllA11y": "Praleisti visus {{count}} pasiūlymus",
+    "titleReplace": "Pakeisti šį faktą?",
+    "replace": "Pakeisti",
+    "replacesLabel": "Pakeičia",
+    "replacesTopics_one": "ir jo {{count}} tema",
+    "replacesTopics_few": "ir jo {{count}} temos",
+    "replacesTopics_many": "ir jo {{count}} temos",
+    "replacesTopics_other": "ir jo {{count}} temų",
+    "replacesNoUndo": "Pakeitus pašalinamas senas faktas ir jo temos. Šio veiksmo atšaukti negalima.",
+    "replacesLoading": "Tikrinama, ką tai pakeis",
+    "replacesUnavailable": "„Mera“ dabar negali parodyti, ką tai pašalintų. Pabandykite po akimirkos.",
+    "keepBoth": "Palikti abu",
+    "titleAlsoAdd": "Pridėti ir tai?",
+    "pendingHint": "Pasirinkite vieną parinktį aukščiau arba įveskite atsakymą.",
+    "overlapsLabel": "Sutampa su",
+    "overlapsReplaceNote": "Pakeitus jis ir jo temos bus pašalinti.",
+    "replaceAll": "Pakeisti visus",
+    "keepAll": "Palikti visus",
+    "replaceAllA11y": "Pakeisti visais {{count}} pasiūlymais",
+    "keepAllA11y": "Palikti savo faktus ir pridėti visus {{count}} pasiūlymų"
+  },
+  "conflict": {
+    "title": "Galimas prieštaravimas",
+    "newLabel": "Naujas",
+    "existingLabel": "Esamas",
+    "keepBoth": "Palikti abu",
+    "keepBothPreview": "Abu faktai liks jūsų profilyje.",
+    "replaceOld": "Pakeisti senąjį",
+    "replaceOldPreview": "Pašalinama: {{statement}}",
+    "merge": "Sujungti į vieną",
+    "mergePreview": "Vienas faktas: {{statement}}",
+    "dismiss": "Atmesti",
+    "dismissPreview": "Pakeitimų nebus.",
+    "mergeEditLabel": "Redaguoti sujungtą faktą",
+    "mergePlaceholder": "Sujungtas teiginys",
+    "mergeCancel": "Atšaukti",
+    "mergeApply": "Taikyti sujungimą",
+    "statusKeptBoth": "Palikti abu faktai",
+    "statusReplaced": "Senas faktas pakeistas",
+    "statusMerged": "Sujungta į vieną faktą",
+    "statusDismissed": "Atmesta"
+  },
+  "hygiene": {
+    "notificationTitle": "Sutvarkyti profilį?",
+    "notificationBody_one": "„Mera“ rado {{count}} profilio tvarkymo pasiūlymą.",
+    "notificationBody_few": "„Mera“ rado {{count}} profilio tvarkymo pasiūlymus.",
+    "notificationBody_many": "„Mera“ rado {{count}} profilio tvarkymo pasiūlymus.",
+    "notificationBody_other": "„Mera“ rado {{count}} profilio tvarkymo pasiūlymų.",
+    "reviewChip": "Peržiūrėti",
+    "accept": "Priimti",
+    "reject": "Atmesti",
+    "effectTooBroad": "Sumažina šio fakto svorį, kad į jūsų naujienas patektų mažiau nesusijusių straipsnių.",
+    "effectStaleTopic": "Išjungia šią nebeaktyvią temą.",
+    "effectStaleFact": "Pašalina šį faktą. Nė viena jo tema nebeaktyvi.",
+    "effectIncoherentTopics": "Pakeičia šias temas geresnėmis šiam faktui.",
+    "appliedTitle": "Tvarkymas atliktas",
+    "appliedBody": "Jūsų profilis sutvarkytas. Pakeitimus galite peržiūrėti pakeitimų žurnale.",
+    "applyFailedTitle": "Nepavyko pritaikyti tvarkymo",
+    "applyFailedBody": "Bandykite vėliau.",
+    "effectLocationConflict": "Palieka naujesnę vietą, o senesnę pašalina.",
+    "keepBoth": "Palikti abu",
+    "merge": "Sujungti",
+    "mergeNote": "Sujungiant antrasis faktas pašalinamas. Tai neatšaukiama.",
+    "titleDuplicate": "Du faktai sako beveik tą patį",
+    "titleIncoherentTopics": "Kai kurios temos netinka šiam faktui",
+    "titleLocationConflict": "Dvi vietos nesutampa",
+    "titleStaleFact": "Faktui nebeliko aktyvių temų",
+    "titleStaleTopic": "Tema nutilo",
+    "titleTooBroad": "Vienas faktas įtraukia per daug",
+    "titleFollowInstead": "Istorija, kurią verta sekti",
+    "effectFollowInstead": "Sekamos istorijos nemokamos, jų neskaito joks DI.",
+    "keepFact": "Palikti kaip faktą",
+    "followInsteadTopicMoves": "Nauji straipsniai apie {{topic}} bus rodomi skiltyje Sekamos istorijos, o ne Sraute.",
+    "followInsteadFactGoes": "{{fact}} pasitrauks iš jūsų profilio, to atšaukti nebus galima. Nauji straipsniai apie {{topic}} bus rodomi skiltyje Sekamos istorijos.",
+    "followInsteadDoneTitle": "Sekama: {{topic}}",
+    "followInsteadDoneBody": "Nauji straipsniai pasirodys skiltyje Sekamos istorijos.",
+    "followInsteadNotificationTitle": "Istorija, kurią verta sekti",
+    "followInsteadNotificationBody": "„Mera“ rado ką nors, kas tinka skiltyje Sekamos istorijos.",
+    "summary": {
+      "duplicate": "{{fact}} kartoja {{other}}",
+      "locationConflict": "{{fact}} ir {{other}} nurodo skirtingas vietas",
+      "staleFact": "{{fact}} nebeturi aktyvių temų",
+      "tooBroad": "{{fact}} labai platus",
+      "incoherentTopics_one": "{{count}} tema po {{fact}} jai netinka: {{topics}}",
+      "incoherentTopics_few": "{{count}} temos po {{fact}} joms netinka: {{topics}}",
+      "incoherentTopics_many": "{{count}} temos po {{fact}} joms netinka: {{topics}}",
+      "incoherentTopics_other": "{{count}} temų po {{fact}} joms netinka: {{topics}}",
+      "followInsteadFlood": "„{{topic}}“ užpildo jūsų srautą. Sekti tai kaip istoriją?",
+      "followInsteadNoStake": "Apie {{topic}} yra daug naujienų, bet nė viena nepakeičia nieko jums, todėl Srautas jas praleidžia. Sekti tai kaip istoriją, kad matytumėte viską?",
+      "staleTopicNoFeed_one": "Iš {{topic}} į jūsų Srautą per {{count}} savaitę nepateko nieko. Ši tema atsirado iš jūsų profilio: {{fact}}. Pašalinti ją?",
+      "staleTopicNoFeed_few": "Iš {{topic}} į jūsų Srautą per {{count}} savaites nepateko nieko. Ši tema atsirado iš jūsų profilio: {{fact}}. Pašalinti ją?",
+      "staleTopicNoFeed_many": "Iš {{topic}} į jūsų Srautą per {{count}} savaites nepateko nieko. Ši tema atsirado iš jūsų profilio: {{fact}}. Pašalinti ją?",
+      "staleTopicNoFeed_other": "Iš {{topic}} į jūsų Srautą per {{count}} savaičių nepateko nieko. Ši tema atsirado iš jūsų profilio: {{fact}}. Pašalinti ją?"
+    }
+  },
+  "locations": {
+    "title": "Vietos",
+    "empty": "Pridėkite vietas, kurios jums svarbios",
+    "add": "Pridėti vietą",
+    "addFirst": "Pridėti vietą",
+    "addTitle": "Pridėti vietą",
+    "addManualTitle": "Pridėti rankiniu būdu",
+    "searchPlaceholder": "Ieškoti miesto",
+    "searchCountries": "Ieškoti šalių",
+    "noMatches": "Atitinkamų vietų nerasta",
+    "searchUnavailable": "Paieška dabar nepasiekiama: bandykite po akimirkos.",
+    "addManuallyCta": "Neradote? Pridėkite rankiniu būdu",
+    "cityLabel": "Miestas",
+    "cityPlaceholder": "Įveskite miesto pavadinimą",
+    "countryLabel": "Šalis",
+    "selectCountry": "Pasirinkite šalį",
+    "roleLabel": "Kas jums ši vieta?",
+    "weightLabel": "Kiek turėtų lemti jūsų srautą?",
+    "change": "Keisti",
+    "saveCta": "Išsaugoti vietą",
+    "until": "Iki {{date}}",
+    "roles": {
+      "home": "Namai",
+      "travel": "Kelionės",
+      "family": "Šeima",
+      "partnerFamily": "Partnerio šeima",
+      "interest": "Interesas",
+      "work": "Darbas"
+    },
+    "weight": {
+      "low": "Žemas",
+      "medium": "Vidutinis",
+      "high": "Aukštas"
+    },
+    "toastUpdatedTitle": "Atnaujinta esama vieta",
+    "toastUpdatedBody": "Ši vieta jau buvo išsaugota, todėl ją atnaujinome.",
+    "saveFailedTitle": "Vietos išsaugoti nepavyko",
+    "saveFailedBody": "Bandykite dar kartą.",
+    "deleteConfirmTitle": "Pašalinti šią vietą?",
+    "deleteConfirmBody": "Ji nebeturės įtakos jūsų srautui ir nebebus rodoma skiltyje Pasaulis.",
+    "deleteFailedTitle": "Vietos pašalinti nepavyko",
+    "deleteFailedBody": "Bandykite dar kartą.",
+    "footnote": "Kiek vietinių naujienų atneša kiekviena vieta. Vietą galite pašalinti arba pervadinti meniu •••.",
+    "intro": "Vietos atsiranda iš jūsų faktų. Čia galite pridėti naują arba pasakyti Mera, kaip vieta susijusi su jumis.",
+    "menuA11y": "Parinktys: {{place}}",
+    "relabel": "Pervadinti",
+    "remove": "Pašalinti",
+    "useForWeather": "Naudoti orams"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategorija",
+      "event_type": "Naujienos rūšis",
+      "entity": "Asmuo arba dalykas",
+      "place": "Vieta",
+      "publication": "Šaltinis",
+      "topic": "Tema"
+    },
+    "cardExemptLabel": "Filtravote \"{{filter}}\". Rodoma, nes tai svarbi naujiena."
+  },
+  "headlineDepth": {
+    "title": "Pagrindinės antraštės",
+    "subtitle": "Kiek Mera skaito jums",
+    "intro": "Mera skaito didžiausias naujienas kiekvienoje skiltyje, o tada parenka tas, kurios jums svarbios. Padidinkite skiltį, kad matytumėte daugiau, arba sumažinkite, kad būtų glausčiau.",
+    "worldwide": "Visame pasaulyje",
+    "optionLabel": "Pirmosios {{n}}",
+    "usingDefault": "Naudojama standartinė {{n}} reikšmė.",
+    "customised": "Pakeista iš standartinės {{n}} reikšmės. Pasirinkite {{n}} dar kartą, kad grįžtumėte.",
+    "saveFailedTitle": "Nepavyko to išsaugoti",
+    "saveFailedBody": "Jūsų pakeitimas neišsaugotas. Bandykite dar kartą."
+  },
+  "profile": {
+    "updatingAllFacts": "Atnaujinami visi faktai",
+    "pleaseWait": "Palaukite"
+  },
+  "facts": {
+    "screenTitle": "Faktai",
+    "screenSubtitle": "Jūsų profilis skirtas tam, kas jus veikia. Viską kita tiesiog sekite. Palieskite faktą, kad pamatytumėte jo temas ir naujienas.",
+    "addFact": "Pridėti faktą",
+    "page": {
+      "edit": "Redaguoti",
+      "howMuch": "Kiek tai svarbu",
+      "impactfulEmpty": "Per paskutines 48 valandas šiam faktui naujienų dar nėra.",
+      "impactfulHint": "Naujienos, kurias Mera parinko jums dėl šio fakto.",
+      "menuA11y": "Redaguoti arba ištrinti šį faktą",
+      "new": "Naujas",
+      "nextInterest": "Kitas faktas",
+      "reach_one": "{{count}} naujiena per paskutines 48 valandas",
+      "reach_few": "{{count}} naujienos per paskutines 48 valandas",
+      "reach_many": "{{count}} naujienos per paskutines 48 valandas",
+      "reach_other": "{{count}} naujienų per paskutines 48 valandas",
+      "recentTab": "Naujausi straipsniai",
+      "removeChipA11y": "Pašalinti: {{text}}",
+      "showLessHint": "Mera rodo mažiau naujienų apie tai. Pašalinkite vieną, kad vėl matytumėte kaip anksčiau.",
+      "showLessOf": "Rodyti mažiau apie",
+      "showLessPlaceholder": "Pridėti temą",
+      "stillLooking": "Mera ieško daugiau temų",
+      "storyCount_one": "{{count}} naujiena",
+      "storyCount_few": "{{count}} naujienos",
+      "storyCount_many": "{{count}} naujienos",
+      "storyCount_other": "{{count}} naujienų",
+      "suggestMore": "Siūlyti daugiau",
+      "title": "Faktas",
+      "topicsTab": "Temos",
+      "filterAll": "Visos",
+      "filterSuggested": "Siūlomos",
+      "filterDiscarded": "Atmestos",
+      "filterA11y": "Rodyti {{filter}} naujienas",
+      "allHint": "Kiekviena naujiena, kurią šis faktas rado per paskutines 48 valandas.",
+      "discardedHint": "Rasta per šį faktą, bet nerodoma jūsų sraute: neaktuali, paslėpta filtrais arba jau perskaityta.",
+      "discardedEmpty": "Dėl šio fakto kol kas nieko nepaslėpta nuo jūsų srauto.",
+      "deleteTopicA11y": "Ištrinti: {{topic}}",
+      "deleteTopicTitle": "Ištrinti temą?",
+      "deleteTopicBody": "Mera nebenaudos jos šiam faktui ir nebesiūlys jos dar kartą. Ją galite grąžinti skiltyje Rodyti mažiau apie."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Jūsų kasdienis srauto patobulinimas paruoštas",
+    "notificationBody": "Mera peržiūrėjo jūsų naujausius patiktukus ir nepatiktukus bei paruošė {{count}} pakeitimus.",
+    "reviewChip": "Peržiūrėti planą",
+    "cardTitle": "Kasdienis srauto patobulinimas",
+    "cardSubtitle": "Peržiūrėkite pakeitimus ir pritaikykite tuos, su kuriais sutinkate.",
+    "autoSection": "Patobulinimai",
+    "reviewSection": "Reikia jūsų nuomonės",
+    "conflictsLabel": "Taip pat paveikia naujienas, kurios jums patiko:",
+    "apply": "Taikyti planą",
+    "notNow": "Ne dabar",
+    "discard": "Atmesti planą",
+    "discardConfirm": "Atmesti šį planą? Šie siūlymai nebegrįš.",
+    "discardConfirmYes": "Atmesti",
+    "discardConfirmNo": "Palikti",
+    "appliedToast": "Pritaikyta pakeitimų: {{count}}",
+    "appliedTitle": "Srautas patobulintas",
+    "empty": "Šiuo metu nieko patobulinti nereikia.",
+    "optionApply": "Taikyti",
+    "optionSkip": "Praleisti"
+  },
+  "pin": {
+    "lockTitle": "Mera užrakinta",
+    "incorrect": "Neteisingas PIN. Bandykite dar kartą.",
+    "lockedTryAgain": "Per daug bandymų. Bandykite dar kartą po {{time}}",
+    "forgot": "Pamiršote PIN?",
+    "forgotTitle": "Pamiršote PIN?",
+    "forgotBody": "Prisijunkite prie savo paskyros iš naujo, kad nustatytumėte naują PIN.",
+    "forgotOffline": "PIN atstatymui reikia interneto ryšio, kad būtų išsiųstas prisijungimo kodas. Prisijunkite prie interneto ir bandykite dar kartą.",
+    "forgotConfirm": "Prisijungti iš naujo",
+    "setupTitle": "Pasirink 4 skaitmenų PIN kodą",
+    "setupSubtitle": "Pagal jį atidarysi Mera šiame telefone.",
+    "confirmTitle": "Įvesk dar kartą",
+    "mismatch": "PIN kodai nesutapo. Pradėk iš naujo.",
+    "startOver": "Pradėti iš naujo"
+  },
+  "security": {
+    "requirePinTitle": "Reikalauti PIN kodo",
+    "lockEnabledTitle": "PIN kodo atrakinimas įjungtas",
+    "lockEnabledDescription": "Atidarydamas Mera įvesi PIN kodą.",
+    "lockDisabledTitle": "PIN kodo atrakinimas išjungtas",
+    "lockDisabledDescription": "Mera atsidarys be PIN kodo. Tavo PIN kodas pašalintas.",
+    "changePin": "Keisti PIN kodą",
+    "verifyCurrentTitle": "Įvesk dabartinį PIN kodą",
+    "verifyCurrentSubtitle": "Patvirtink dabartinį PIN kodą, kad tęstum.",
+    "pinChangedTitle": "PIN kodas atnaujintas",
+    "pinChangedDescription": "Tavo PIN kodas pakeistas.",
+    "blurImagesTitle": "Išblukinti nuotraukas"
+  },
+  "display": {
+    "screenTitle": "Ekranas",
+    "sectionText": "Tekstas",
+    "sectionVisuals": "Vaizdai",
+    "textSizeTitle": "Teksto dydis",
+    "textSizeDescription": "Veikia kartu su tavo telefono teksto dydžiu.",
+    "textSizePreviewHeadline": "Rinkos stabilizuojasi atnaujinus derybas",
+    "textSizePreviewBody": "Trumpas pagrindinio teksto pavyzdys, rodomas pasirinktu dydžiu.",
+    "textSizeA11y": "Teksto dydis, {{label}}",
+    "textSizeStepCompact": "Kompaktiškas",
+    "textSizeStepDefault": "Numatytasis",
+    "textSizeStepLarge": "Didelis",
+    "textSizeStepLarger": "Didesnis",
+    "sectionStartup": "Kai atidaromas Mera",
+    "startupTabA11y": "Pradžios skirtukas, {{label}}",
+    "liteModeTitle": "Lengvasis režimas",
+    "liteModeDescription": "Ramesni fonai ir mažiau efektų. Lengviau senesniems telefonams ir baterijai.",
+    "appearanceDark": "Tamsus",
+    "appearanceHint": "Pradeda taip, kaip nustatytas telefonas. Tavo pasirinkimas išsaugomas.",
+    "appearanceLight": "Šviesus",
+    "appearanceTitle": "Išvaizda",
+    "blurHint": "Visoje programoje sušvelnina straipsnių nuotraukas.",
+    "minimapHint": "Trumpų linijų juosta kairėje Srauto pusėje. Baltos linijos rodo matytas korteles, oranžinės naujas. Vilk ją, kad peršoktum.",
+    "minimapTitle": "Srauto mini žemėlapis",
+    "openOn": "Atidaryti su",
+    "sectionFeed": "Srautas",
+    "meraButtonTitle": "Mera mygtukas",
+    "meraButtonHint": "Pasirink plaukiojančio Mera mygtuko spalvą. Ji išlieka ta pati šviesiame ir tamsiame režime."
+  },
+  "freeTier": {
+    "seePlans": "Žiūrėti planus"
+  },
+  "consent": {
+    "title": "Prieš tęsiant",
+    "body": "Atnaujinome naudojimo sąlygas ir privatumo politiką. Peržiūrėk ir sutik, kad galėtum toliau naudotis Mera.",
+    "termsLink": "Naudojimo sąlygos",
+    "privacyLink": "Privatumo politika",
+    "accept": "Sutinku ir tęsti",
+    "accepting": "Išsaugoma…",
+    "errorDescription": "Patikrink ryšį ir bandyk dar kartą.",
+    "retry": "Bandyti dar kartą",
+    "welcomeBody": "Spustelėk „Sutinku ir tęsti“, kad priimtum mūsų naudojimo sąlygas ir privatumo politiką.",
+    "deviceNotice": {
+      "appAttest": "Mera prisijungia su šiuo telefonu. Apple patvirtina, kad tai tikra Mera programa tikrame iPhone, kad būtų sustabdytos netikros paskyros. Kol turi paskyrą, saugome prisijungimo įrašą.",
+      "playIntegrity": "Mera prisijungia su šiuo telefonu. Google patvirtina, kad tai tikra Mera programa tikrame Android telefone, kad būtų sustabdytos netikros paskyros. Saugome prisijungimo įrašą, o ne tavo telefono ID.",
+      "generic": "Mera prisijungia su šiuo telefonu. Kol turi paskyrą, saugome šio telefono prisijungimo įrašą."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Kaip veikia Mera",
+    "menuTitle": "Sužinok apie Mera",
+    "menuSubtitle": "Trumpi vadovai, kaip mąsto ši programa. Pradėk bet kur.",
+    "sectionBasic": "Pradėk čia",
+    "sectionAdvanced": "Gilesnis žinojimas",
+    "progress": "Atlikta: {{done}} iš {{total}}",
+    "advancedLockedTitle": "Gilesnis žinojimas",
+    "advancedLockedBody_one": "Baik dar {{count}} vadovą ir atsidarys pažengusieji.",
+    "advancedLockedBody_few": "Baik dar {{count}} vadovus ir atsidarys pažengusieji.",
+    "advancedLockedBody_many": "Baik dar {{count}} vadovų ir atsidarys pažengusieji.",
+    "advancedLockedBody_other": "Baik dar {{count}} vadovų ir atsidarys pažengusieji.",
+    "slideCount_one": "{{count}} kortelė",
+    "slideCount_few": "{{count}} kortelės",
+    "slideCount_many": "{{count}} kortelių",
+    "slideCount_other": "{{count}} kortelių",
+    "completedBadge": "Atlikta",
+    "empty": "Čia kol kas nieko nėra.",
+    "close": "Uždaryti",
+    "skip": "Praleisti",
+    "back": "Atgal",
+    "next": "Toliau",
+    "done": "Atlikta",
+    "continueAnyway": "Vis tiek tęsti",
+    "slideProgress": "Kortelė {{current}} iš {{total}}",
+    "askMera": "Klausk Mera",
+    "chatIntro": "Klausk manęs bet ko apie tai, kaip veikia Mera. Galiu paaiškinti, bet iš čia nieko pakeisti negaliu.",
+    "hintReveal": "Spustelėk kiekvieną.",
+    "hintRevealSome": "Spustelėk bent {{count}}.",
+    "hintChoose": "Pasirink vieną.",
+    "hintSort": "Spustelėk kortelę, tada spustelėk, kur ji priklauso.",
+    "hintSortPick": "Dabar spustelėk, kur ji priklauso.",
+    "hintBeforeAfter": "Spustelėk, kad apverstum.",
+    "beforeLabel": "Trumpa versija",
+    "afterLabel": "Kas iš tikrųjų tiesa",
+    "sortDone": "Štai visos.",
+    "chapters": {
+      "facts": {
+        "title": "Tavo faktai formuoja tavo srautą",
+        "subtitle": "Tavo profilis skirtas tam, kas veikia tave. Viską kita tiesiog sek.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Faktas yra viena teisinga eilutė",
+            "body": "Tavo profilis skirtas tam, kas veikia tave, todėl faktas yra viena teisinga eilutė apie tavo gyvenimą. „Esu slaugytoja.“ „Gyvenu Utrechte.“ „Turiu mažą vaiką.“ Trumpa ir teisinga. Visa idėja tokia.",
+            "ask": "Kas Mera laikoma faktu?"
+          },
+          "where-from": {
+            "headline": "Iš kur atsiranda faktai",
+            "body": "Niekada nereikia pildyti formos.",
+            "steps": {
+              "0": "Kalbi su Mera, o ji klausosi ilgalaikių dalykų.",
+              "1": "Pasakai tiesiai: „Persikrausčiau į Lisabona.“",
+              "2": "Pridedi arba pašalini juos pats Tavo skirtuke."
+            }
+          },
+          "to-topics": {
+            "headline": "Faktai tampa temomis, kurių ieškoti",
+            "body": "„Esu slaugytoja“ virsta paieškos frazėmis: ligoninių darbuotojų trūkumas, slaugytojų atlyginimai, sveikatos politika. Tos frazės siunčiamos ieškoti naujienų. Tada Mera dirbtinis intelektas perskaito, ką grąžino paieška, palygina su tavo faktais ir nustato poveikį tau."
+          },
+          "sort-them": {
+            "headline": "Kuris iš šių yra faktas?",
+            "body": "Palieskite kortelę, tada palieskite, kur ji priklauso.",
+            "sort": {
+              "buckets": {
+                "fact": "Faktas",
+                "not-fact": "Ne faktas"
+              },
+              "cards": {
+                "nurse": "Aš esu slaugytoja",
+                "utrecht": "Aš gyvenu Utrechte",
+                "headline": "Ta istorija apie traukinių streiką",
+                "mood": "Šiandien man nuobodu"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Kai kurie faktai svarbesni nei kiti",
+            "body": "Skirtuke Tu atidarykite savo faktus ir palieskite bet ką, ką Mera apie jus žino, kad padidintumėte ar sumažintumėte, kiek tai svarbu, perrašytumėte arba pašalintumėte. Sumažinti svarbą švelniau nei ištrinti, ir dažniausiai tai geresnis pirmas žingsnis.",
+            "ask": "Kaip pakeisti, kiek svarbus man yra vienas iš mano faktų?"
+          },
+          "your-profile": {
+            "body": "Viskas, ką Mera naudoja, kad surastų, kas jus veikia, vienoje vietoje. Palieskite kiekvieną.",
+            "headline": "Jūsų profilis",
+            "reveal": {
+              "facts": {
+                "label": "Faktai",
+                "text": "Tikri teiginiai apie tai, kas jus veikia. Kiekvienas iš jų randa savo temas."
+              },
+              "places": {
+                "label": "Vietos",
+                "text": "Kur gyvenate, dirbate ir keliaujate. Jos atneša vietines naujienas ir prideda savo šalis prie skilties Pasaulis."
+              },
+              "show-less": {
+                "label": "Rodyti mažiau",
+                "text": "Temos, kurias išjungėte fakto viduje. Mera rodo mažiau istorijų apie jas."
+              },
+              "sources": {
+                "label": "Šaltiniai",
+                "text": "Leidiniai, kuriuos pasirenkate, tie, kuriuos paslėpėte iš srauto, ir tie, kuriems mokate."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Jūsų profilis skirtas tam, kas jus veikia. Viską kitą tiesiog sekite.",
+            "headline": "Profilis ar istorija?",
+            "reveal": {
+              "follow": {
+                "label": "Man patinka Formulė 1",
+                "text": "Tai jūsų neveikia, todėl tiesiog sekite. Sekti nemokama ir neribota, o dirbtinis intelektas sekamų istorijų neskaito."
+              },
+              "profile": {
+                "label": "Vykstu į Monaką",
+                "text": "Tai jus veikia, todėl tai patenka į jūsų profilį. Mera dirbtinis intelektas skaito naujienas pagal tai ir išsiaiškina poveikį jūsų kelionei."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Srauto skaitymas",
+        "subtitle": "Čia gyvena dienos istorijos ir čia jos juda.",
+        "slides": {
+          "two-lists": {
+            "headline": "Du rodiniai, vienas srautas",
+            "body": "Sraute rodomos istorijos, kurias Mera parinko jums. Nuolatinis srautas yra vienas ilgas sąrašas, svarbiausios istorijos viršuje. Skirstytas srautas sugrupuoja tas pačias istorijas pagal faktą. Istorijos, pabraukus į šoną, rodo sekamas besivystančias istorijas.",
+            "ask": "Kuo skiriasi nuolatinis ir skirstytas srautas?"
+          },
+          "nothing-removed": {
+            "headline": "Niekas niekada nepašalinama",
+            "body": "Perskaitus kortelę ji nedingsta. Ji nusileidžia žemyn. Tai vienas nuolatinis sąrašas, o ne skyriai, atskirti skyrikliais. Kortelės tyliai nusileidžia žemiau naujesnių, kai slinkite.",
+            "steps": {
+              "0": "Pirmaujantys: viskas, ko dar nematėte.",
+              "1": "Toliau: matyta, bet neatidaryta.",
+              "2": "Žemiausi: jau perskaityta. Be skyriklio, tik žemesnė vieta tame pačiame sąraše."
+            },
+            "beforeAfter": {
+              "before": "Prieš skaitant: kortelė stovi viršuje kartu su visu kitu nauju.",
+              "after": "Perskaičius: ta pati kortelė vis dar čia, tik surikiuota žemiau sąraše. Slinkite žemyn ir galite ją perskaityti bet kada."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "„Perskaityta“ apima daugiau, nei manote",
+            "body": "Palieskite bent du, kad pamatytumėte, kas skaičiuojama.",
+            "reveal": {
+              "open": {
+                "label": "Atidarymas",
+                "text": "Pereiti prie visos istorijos skaičiuojama, tai nenustebina."
+              },
+              "dwell": {
+                "label": "Tiesiog žiūrėjimas",
+                "text": "Kortelė, kuri tinkamai stovi ekrane pusantros sekundės, taip pat skaičiuojama. Greitas perslinkimas pro ją ne."
+              },
+              "act": {
+                "label": "Veikimas",
+                "text": "Pirštas aukštyn, išsaugojimas, istorijos sekimas ar siuntimas Merai, visa tai skaičiuojama kaip perskaityta."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Tvarka išlieka, kol skaitote",
+            "body": "Mera tvarką nustato vieną kartą, kai atidarote programėlę arba patraukiate žemyn atnaujinti, ir tada jos nebeliečia. Nieko nesiperkelia po jūsų pirštu sąrašo viduryje."
+          },
+          "why-this-one": {
+            "headline": "Kodėl būtent ši?",
+            "body": "Kiekviena kortelė turi trumpą eilutę, sakančią, kodėl ji pasiekė jus, ir žodį, kiek ji, atrodo, svarbi. Jei priežastis atrodo neteisinga, tai vienintelis naudingiausias dalykas, ką galite pasakyti Merai.",
+            "ask": "Iš kur atsiranda priežastis po istorija?"
+          },
+          "quiet-by-design": {
+            "headline": "Tylus srautas tyčia",
+            "body": "Mera neskaičiuoja jums skaitant. Palieskite abu, kad pamatytumėte, kaip kiekvienas rodinys išlieka tylus.",
+            "ask": "Kodėl srautas nerodo, kiek istorijų atkeliavo?",
+            "reveal": {
+              "feed": {
+                "label": "Srautas",
+                "text": "Mera mygtukas juda, kol Mera skaito, o likusį laiką stovi vietoje. Tai vienintelis ženklas, kad kažkas atsisiunčiama."
+              },
+              "continuous": {
+                "label": "Nuolatinis srautas",
+                "text": "Viršuje esanti Mera piktograma keičia spalvą, kol Mera skaito, o likusį laiką stovi vietoje. Tai vienintelis ženklas, kad kažkas atsisiunčiama."
+              },
+              "sectioned": {
+                "label": "Skirstytas srautas",
+                "text": "Tos pačios istorijos sugrupuotos pagal faktą, po vieną skyrių kiekvienam faktui jūsų profilyje, o neperskaitytos istorijos pirmos."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Baigti yra gerai",
+            "body": "Kai nebelieka nieko naujo, Mera tai pasako ir sustoja. Ji neužpildys sąrašo, kad jus įtrauktų slinkti. Viskas, ką jau perskaitėte, vis dar žemiau, jei norite."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Mokome Mera",
+        "subtitle": "Du pirštai, viena priežastis ir atšaukimas.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Du pirštai",
+            "body": "Kiekviena istorija turi „Man patinka“ ir „Ne man“. Tai greičiausia palietimo galimybė, o savaime mažiausiai naudinga."
+          },
+          "bare-thumb": {
+            "headline": "Pirštas be priežasties išmetamas",
+            "body": "Tai nustebina žmones, todėl verta pasakyti aiškiai.",
+            "steps": {
+              "0": "Pakeliate pirštą.",
+              "1": "Atsidaro maža kortelė ir klausia, apie ką tai buvo.",
+              "2": "Nieko nesakote, ir niekas neišsaugoma."
+            },
+            "ask": "Kodėl vien pirštas žemyn nieko nepakeičia?"
+          },
+          "the-reason": {
+            "headline": "Priežastis yra naudingoji dalis",
+            "body": "Kuris iš šių tikrai pakeičia jūsų srautą?",
+            "choose": {
+              "just-thumb": {
+                "label": "Pirštas žemyn ir nieko daugiau",
+                "feedback": "Niekas nesikeičia. Mera negali pasakyti, ar tai buvo tema, šaltinis, ar tiesiog šiandien."
+              },
+              "thumb-plus-reason": {
+                "label": "Pirštas žemyn ir „per daug apie šią futbolo komandą“",
+                "feedback": "Štai tas. Dabar yra kas konkretaus, pagal ką veikti."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Atšaukimas visada čia pat",
+            "body": "Kiekvienas pakeitimas, padarytas pagal atsiliepimą, rodo trumpą patvirtinimą su šalia esančiu Atšaukti. Palieskite jį, ir atrodys, lyg nieko nebūtų įvykę."
+          },
+          "it-adds-up": {
+            "headline": "Maži pataisymai nugali didelius",
+            "body": "Nereikia pataisyti viso profilio vienu kartu. Du ar trys sąžiningi pataisymai per savaitę pastumia srautą toliau nei vienas ilgas seansas.",
+            "ask": "Kaip greitai mano atsiliepimas atsispindi sraute?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Jūsų privatumas",
+        "subtitle": "Kas palieka šį telefoną ir ko niekada nepalieka.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Apie jus esanti dalis laikoma čia",
+            "body": "Jūsų faktai, sekamos istorijos, vietos ir viskas, ką perskaitėte, gyvena šiame telefone. Mera serveriai kopijos nesaugo, todėl atsijungus jūsų profilis ištrinamas. Naujame telefone Atsarginė kopija gali jį atkurti."
+          },
+          "what-leaves": {
+            "headline": "Kas iš tikrųjų išeina",
+            "body": "Pagrindiniai dalykai ir kodėl kiekvienas jų išeina.",
+            "steps": {
+              "0": "Trumpos temų frazės, kad būtų su kuo suderinti istorijas.",
+              "1": "Kaip prisijungiate, tai yra šis telefonas, ir kuriame plane esate.",
+              "2": "Straipsniai, kuriuos jūsų telefonas prašo, ir šifruotas tekstas, kurį Mera siunčia perskaitymui, skaičiuojamas kiekvieną dieną pagal jūsų planą."
+            },
+            "ask": "Ką programėlė siunčia į jūsų serverius?"
+          },
+          "cloud-is-default": {
+            "headline": "Numatytasis būdas yra šifruotas debesis",
+            "body": "Dienos naujienų skaitymas reikalauja nemažai mąstymo, o dauguma telefonų to nenori. Todėl iš karto tas darbas vyksta debesyje.",
+            "beforeAfter": {
+              "before": "Versija, kurią norėtume jums papasakoti: jūsų telefonas daro viską, visada.",
+              "after": "Kas iš tiesų teisinga: pagal numatytuosius nustatymus mąstymas vyksta debesyje, šifruotas šiame telefone ir atidaromas tik užantspauduotoje aplinkoje. Įrenginyje veikiantis režimas yra jungiklis, kurį galite įjungti. Geriau pasakysime tai, nei leisime jums manyti kitaip."
+            }
+          },
+          "on-device-option": {
+            "headline": "Įrenginyje, jei norite",
+            "body": "Atidarykite Nustatymus, tada Mera protokolas, kad perkeltumėte apdorojimą į šį telefoną. Dirbtinis intelektas, skaitantis jūsų naujienas, tada veikia čia, o ne debesyje. Temų frazės vis tiek išeina naujienoms gauti, o prisijungimui vis dar reikia šio telefono. Pirmiausia atsisiunčiamas modelis, reikia gana naujo telefono, ir jis akivaizdžiai lėtesnis, todėl tai ir nėra numatytasis."
+          },
+          "what-we-keep": {
+            "headline": "Ką mes iš tiesų saugome",
+            "body": "Koks tavo planas. Per dieną išsiųstų straipsnių skaičius, kiek šifruoto teksto Mera išsiuntė, kad jis būtų perskaitytas tavo vardu, ir per kiek užklausų (paties teksto niekada), kada pasiekei savo plano dienos skaitymo ribą ir kurias dienas naudojaisi Mera, saugoma 90 dienų. Tavo pranešimų laikai, kalba ir apdorojimo pasirinkimas. Atsakymai, kuriuos siunti į Mera komandos klausimus. Prisijungimo įrašas šiam telefonui, ištrinamas kartu su paskyra. Temų frazės talpinamos tik pagal savo tekstą, be įrašo apie tai, kas jas paprašė, ir pašalinamos, jei nenaudojamos keturiolika dienų.",
+            "ask": "Ką Mera apie mane saugo savo serveriuose?"
+          }
+        }
+      },
+      "following": {
+        "title": "Istorijos sekimas",
+        "subtitle": "Stebėk vieną istoriją, kol ji vystosi.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Bet kas kita, kas tau patinka",
+            "body": "Komanda, menininkas, rinkimai, audra. Seki kartą, ir nauji straipsniai susirinks vienoje vietoje. Sekimas nemokamas ir neribotas, o sekamų istorijų DI neskaito."
+          },
+          "two-ways-in": {
+            "headline": "Du būdai pradėti",
+            "body": "Abu veda į tą pačią vietą.",
+            "steps": {
+              "0": "Atidaryk straipsnį, paspausk meniu ••• ir pasirink Sekti šią istoriją.",
+              "1": "Arba paspausk Mera mygtuką ir pasakyk, ką nori sekti."
+            },
+            "ask": "Kaip sekti istoriją?"
+          },
+          "pick-the-scope": {
+            "headline": "Kokia turi būti apimtis?",
+            "body": "Mera siūlo tris ar keturias apimtis, o tu pasirenki vieną. Kol nepasirinksi, nieko nesekama. Kurią pasirinktum teismo bylai?",
+            "choose": {
+              "narrow": {
+                "label": "Tik šis teismas",
+                "feedback": "Siaura ir tylu. Gausi nuosprendį ir beveik nieko daugiau."
+              },
+              "medium": {
+                "label": "Šis teismas ir su juo susijusios apeliacijos",
+                "feedback": "Geras vidurys. Būtent šią dažniausiai ir nori žmonės."
+              },
+              "wide": {
+                "label": "Visas skandalas, iš kurio ji kilo",
+                "feedback": "Plati. Gausi daug, įskaitant tai, kas tik silpnai susiję."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Renka, bet nespaudžia",
+            "body": "Nauji įvykiai susirenka istorijos paties laiko juostoje, šalia su mažu skaičiumi. Jei istorija nurimsta, Mera tai pasako, o ne išgalvoja naujienos, kad užpildytų tuštumą."
+          },
+          "stop-following": {
+            "headline": "Nustoti sekti vienu paspaudimu",
+            "body": "Atidaryk istoriją ir nustok sekti. Kartu dingsta ir surinkta laiko juosta, todėl jei tik nori pertraukos, verta žinoti, kad tai ištrynimas, o ne pauzė.",
+            "ask": "Kas nutinka laiko juostai, jei nustoju sekti istoriją?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Pasaulis",
+        "subtitle": "Tos pačios antraštės, kurias gauna visi kiti.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Tyčia ne apie tave",
+            "body": "Pasaulis yra vienintelė vieta, kur Mera nenaudoja tavo profilio. Čia niekas nevertinama pagal tave, nėra priežasčių ir nieko nemokomasi iš to, ką čia atidarai. Tik tai, ką kiekvienos šalies redakcijos rodo pirmiausia. Kiekvienai istorijai rodomas leidinys ir tvarka priklauso nuo tavo kalbos ir skaitymo įvertinimo.",
+            "ask": "Kodėl Pasaulis nepersonalizuotas?"
+          },
+          "the-chips": {
+            "headline": "Po puslapį kiekvienai šaliai",
+            "body": "Mera sukuria puslapius tau, o tu gali juos keisti.",
+            "steps": {
+              "0": "Pasaulis rodomas pirmas, nebent perkelsi jį.",
+              "1": "Tada tavo šalis ir tavo vietų šalys, o po jų bet kuri šalis, kurią pats pridėjai."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Šalies pridėjimas",
+            "body": "Kur pridedi šalį į Pasaulį?",
+            "choose": {
+              "places": {
+                "label": "Tavo vietos",
+                "feedback": "Tavo vietos pačios prideda savo šalis. Kitai šaliai paspausk ir palaikyk puslapio pavadinimą Pasaulio antraštėje."
+              },
+              "sources": {
+                "label": "Ilgas paspaudimas ant Pasaulio puslapio pavadinimo",
+                "feedback": "Teisingai. Paspausk ir palaikyk puslapio pavadinimą, tada ieškok šalies ir ją pridėk."
+              },
+              "settings": {
+                "label": "Nustatymai",
+                "feedback": "Ne. Nustatymai yra skirtuko Tu puslapis, o šalių ten nėra."
+              }
+            }
+          },
+          "search": {
+            "headline": "Naujienų paieška",
+            "body": "Paieškos piktograma Pasaulio antraštėje ieško tarp naujausių antraščių, maždaug paskutinių dviejų dienų, o ne archyve. Ji skirta klausimui „kas nutiko su tuo dalyku“, o ne tyrimui."
+          },
+          "hide-a-chip": {
+            "headline": "Per daug šalių",
+            "body": "Paspausk ir palaikyk puslapio pavadinimą, tada paspausk x ties šalimi, kad paslėptum jos puslapį. Jei šalis kilusi iš vienos tavo vietų, vieta lieka tavo profilyje ir pašalinamas tik puslapis.",
+            "ask": "Kaip pašalinti šalies puslapį iš Pasaulio?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Šaltinių pasirinkimas",
+        "subtitle": "Žvaigždutės, ženkliukai ir šaltinio slėpimas iš tavo srauto.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Kur gyvena šaltiniai",
+            "body": "Vienas ekranas kiekvienam pasirinktam leidiniui.",
+            "steps": {
+              "0": "Skirtukas Tu, tada Šaltiniai.",
+              "1": "„Nepageidaujama“ straipsnio meniu ••• įsigalioja iš karto, su Atšaukti, o leidinys tada rodomas Šaltiniuose."
+            },
+            "ask": "Kur tvarkyti, kuriuos šaltinius matau?"
+          },
+          "the-two-badges": {
+            "headline": "Egzistuoja tik du ženkliukai",
+            "body": "Paspausk kiekvieną, kad pamatytum, ką jis reiškia ir ko nereiškia jo nebuvimas.",
+            "reveal": {
+              "government": {
+                "label": "Vyriausybės šaltinis",
+                "text": "Leidėjas yra valstybės institucija. Verta žinoti, kai skaitai oficialų pareiškimą apie oficialius dalykus."
+              },
+              "regulator": {
+                "label": "Oficiali agentūra",
+                "text": "Reguliatorius ar valstybinė agentūra: sveikatos institucija, transporto saugos taryba, centrinis bankas."
+              },
+              "everything-else": {
+                "label": "Jokio ženkliuko",
+                "text": "Viskas kita, o tai beveik viskas. Tai nėra kokybės įvertinimas, o jo nebuvimas nieko blogo nesako apie leidėją."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Pažymėk leidinį žvaigždute",
+            "body": "Atidaryk šalį, ir kiekvienas leidinys turi žvaigždutę. Žvaigždutė pakelia jį aukščiau tavo sraute.",
+            "ask": "Kuo skiriasi Pageidaujama ir Nepageidaujama?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Nepageidaujama paslepia iš srauto",
+            "body": "Pažymėk leidinį Nepageidaujama, ir jo straipsniai išnyks iš tavo srauto. Pasaulis ir susiję straipsniai vis tiek gali juos rodyti. Paspausk kiekvieną kortelę ir padėk ją ten, kur jai vieta.",
+            "steps": {
+              "0": "Žvaigždutė: rodoma aukščiau.",
+              "1": "Nepageidaujama: paslėpta iš tavo srauto.",
+              "2": "Bet kurį iš jų gali panaikinti Šaltiniuose."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Rodoma aukščiau",
+                "gone": "Paslėpta iš srauto"
+              },
+              "cards": {
+                "down-arrow": "Žvaigždutė",
+                "mute": "Nepageidaujama"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Dalykų filtravimas",
+        "subtitle": "Kaip iš tikrųjų veikia „nedomina“.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Trys lentynos viename ekrane",
+            "body": "Ekrane Nedomina yra viskas, ką esi paprašęs Mera sulaikyti.",
+            "steps": {
+              "0": "Žodžiai ir dalykai, kuriuos paslėpei.",
+              "1": "Temos, kurias matai rečiau.",
+              "2": "Šaltiniai, pažymėti kaip Nepageidaujama."
+            },
+            "ask": "Kur matyti visa, ką atsijojau?"
+          },
+          "exact-match": {
+            "headline": "Filtras atitinka vieną dalyką tiksliai",
+            "body": "Filtrai nėra paieška. Vietos filtras atitinka tą vietą, o šaltinio filtras tą šaltinį. Jie palygina tikslią reikšmę su vienu straipsnio lauku, todėl jie nuspėjami, o būtent todėl svarbi kita kortelė."
+          },
+          "made-from-a-story": {
+            "headline": "Iš kur atsiranda tiksliausi",
+            "body": "Nori nebegirdėti apie vieną konkrečią vietą. Kas iš tikrųjų veikia?",
+            "choose": {
+              "type-it": {
+                "label": "Įrašyti vietovės pavadinimą filtro ekrane",
+                "feedback": "Tai įrašoma kaip žodžiai, o ne kaip vieta. Naudinga, bet platesnė, nei norėjai."
+              },
+              "from-an-article": {
+                "label": "Pasakyk apie straipsnį, kurį žiūri",
+                "feedback": "Taip. Pasakyk Mera pokalbyje arba naudok grįžtamojo ryšio kortelę pačiame straipsnyje. Filtras sukuriamas iš tikros to straipsnio vietos, todėl jis tiksliai sutampa."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Įrašyti filtrai yra žodžiai",
+            "body": "Ranka gali pridėti vieną, ir jis tikrai naudingas: pagauna frazę, kur ji beatsirastų. Tik jis negali būti vieta ar šaltinis, nes įvestas vardas beveik niekada tiksliai nesutaptų su įrašytu."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Vieni išblėsta, kiti lieka",
+            "body": "Priklauso nuo to, kaip tvirtai tai pasakei, o ne nuo to, iš kur tai kilo.",
+            "beforeAfter": {
+              "before": "Švelnus filtras, „šito šiek tiek mažiau“, po trisdešimties dienų pasitraukia. Skoniai keičiasi.",
+              "after": "Tvirtas filtras (kietasis jungiklis, kai filtrą pridedi ranka, arba šaltinio nutildymas) neturi galiojimo pabaigos ir lieka, kol pats jo nepašalinsi."
+            },
+            "ask": "Ar tai, ką atsijojau, kada nors grįžta?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Pokalbis su Mera",
+        "subtitle": "Greičiausias būdas pakeisti beveik bet ką.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera yra kiekviename puslapyje",
+            "body": "Apvalus Mera mygtukas apatiniame dešiniajame kampe atidaro pokalbį, pradedant nuo puslapio, kuriame esi.",
+            "ask": "Kur rasti pokalbį su Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Pradėk nuo klausimo, ką ji žino",
+            "body": "„Ką tu apie mane žinai?“ parodo sąrašą, pagal kurį ji iš tikrųjų dirba. Tai greičiausias būdas pastebėti vieną pasenusį faktą, kuris jau mėnesį tyliai lenkia tavo naujienų srautą."
+          },
+          "say-it-plainly": {
+            "headline": "Sakyk taip, kaip sakytum žmogui",
+            "body": "Jokių komandų, jokios sintaksės. Paliesk kelis pavyzdžius.",
+            "steps": {
+              "0": "Tu sakai paprastai.",
+              "1": "Mera išsiaiškina, kokie nustatymai tai reiškia.",
+              "2": "Tu patvirtini arba ne."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "„Mažiau futbolo, prašau“",
+                "text": "Mera tai paverčia išjungta tema ir parodo pakeitimą, prieš jį pritaikydama."
+              },
+              "more-of": {
+                "label": "„Pradėjau važinėti dviračiu“",
+                "text": "Tai tampa nauju faktu ir keliais dalykais, kuriuos verta pasidomėti."
+              },
+              "moved": {
+                "label": "„Persikrausčiau į Lisaboną“",
+                "text": "Senoji vieta pašalinama, o nauja pridedama, paprastai kaip vienas pasiūlymas, kurį patvirtini vienu kartu."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Nieko nevyksta, kol nepaspausi",
+            "body": "Kai Mera nusprendžia, kad kažką reikia pakeisti, ji paruošia pakeitimą kaip kortelę ir sustoja. Tad kas nutiks, jei parašysi „taip, daryk“ vietoj kortelės paspaudimo?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Ji pritaiko pakeitimą",
+                "feedback": "Ne. Čia rašytinis sutikimas nėra patvirtinimas. Patvirtina paspaudimas."
+              },
+              "waits-for-your-tap": {
+                "label": "Nieko. Kortelė tiesiog lieka laukti",
+                "feedback": "Teisingai. Kortelėje paprastai siūlomas taikymo pasirinkimas, kurį gali padaryti tik tu, todėl ji laukia paspaudimo."
+              }
+            },
+            "ask": "Kodėl Mera nepritaikė pakeitimo, su kuriuo sutikau?"
+          },
+          "written-down": {
+            "headline": "Kiekvienas pakeitimas užrašomas",
+            "body": "Pritaikyti pakeitimai įrašomi su tuo, kas buvo anksčiau, kas tapo, ir iš kur pakeitimas atėjo: pokalbio, atsiliepimo, pasiūlymo ar tavęs. Nieko, ką Mera daro su tavo profiliu, nepaslepiama."
+          },
+          "take-it-back": {
+            "headline": "Ir didžiąją dalį galima atšaukti",
+            "body": "Norint pamatyti įrašą, atidaryk Nustatymai, tada Mera protokolas, tada Profilio pakeitimų žurnalas.",
+            "beforeAfter": {
+              "before": "Svorio pakeitimas, pridėta tema, pašalintas filtras: prie šių yra Atšaukti, kuris grąžina viską tiksliai taip, kaip buvo.",
+              "after": "Kai kurių negalima atšaukti, ir apie tai pasakoma: pašalinus faktą valymo metu arba pašalinus vietą, prarandama tai, kas reikalinga atkurti. Tokie įrašai žurnale pateikiami be Atšaukti mygtuko."
+            },
+            "ask": "Kaip atšaukti tai, ką Mera pakeitė mano profilyje?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Mera protokolo ekranas",
+        "subtitle": "Keli jungikliai ir tai, ką kiekvienas iš jų iš tikrųjų daro.",
+        "slides": {
+          "one-screen": {
+            "headline": "Kur yra jungikliai",
+            "body": "Kelių paspaudimų atstumu nuo bet kurios programos vietos.",
+            "steps": {
+              "0": "Skirtukas „Jūs“, tada Nustatymai.",
+              "1": "Mera protokolas."
+            },
+            "ask": "Kur yra Mera protokolo ekranas?"
+          },
+          "processing-mode": {
+            "headline": "Apdorojimo režimas",
+            "body": "Čia vyksta mąstymas. Paspausk abu.",
+            "reveal": {
+              "cloud": {
+                "label": "Debesis (numatytasis)",
+                "text": "Tavo duomenys šiame telefone užšifruojami, atveriami tik uždarame anklave ir vėl užšifruojami grįžtant. Greita ir veikia bet kuriame telefone. Programa prieš kiekvieną užklausą neteikia anklavo patikros gamintojui, ką mūsų DUK atvirai nurodo. Tokią patikrą gali atlikti pats Nustatymuose, skiltyje Mera protokolas."
+              },
+              "on-device": {
+                "label": "Įrenginyje",
+                "text": "DI veikia čia, o ne debesyje. Tavo temų frazės vis tiek siunčiamos naujienoms gauti ir saugomos be jokio vardo. Pirmiausia atsisiunčiamas modelis, reikia gana naujo telefono, ir veikia žymiai lėčiau."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Triukšmo įterpimas, dar kuriamas",
+            "body": "Siunčiant išgalvotas temas kartu su tikrosiomis, būtų sunkiau iš telefono atkeliaujančias frazes perskaityti kaip vieno žmogaus portretą. Tai dalis Mera protokolo, kurią dar kuriame: ji dar nepadaryta, todėl jai nėra nustatymo ir šiandien niekas neužpildo to, ką siunčia telefonas. Geriau tai pasakyti, nei leisti tau manyti, kad turi apsaugą, kurios neturi."
+          },
+          "web-search": {
+            "headline": "Interneto paieška pokalbyje",
+            "body": "Įjungta pagal numatymą. Kai ji įjungta, Mera gali ką nors paieškoti pokalbio metu. Kas išeina iš telefono, kai ji tai daro?",
+            "choose": {
+              "whole-question": {
+                "label": "Visa tavo žinutė",
+                "feedback": "Ne. Kai jungiklis išjungtas, paieškos įrankis modeliui net nepasiūlomas, todėl nekainuoja nieko."
+              },
+              "search-words-only": {
+                "label": "Tik paieškos žodžiai",
+                "feedback": "Teisingai. Žodžiai, kuriuos ji nusprendė ieškoti, ir nieko daugiau."
+              }
+            },
+            "ask": "Kas išeina iš mano telefono, kai pokalbio interneto paieška įjungta?"
+          },
+          "the-change-log": {
+            "headline": "Pakeitimų žurnalas taip pat čia",
+            "body": "Profilio pakeitimų žurnalas yra tame pačiame ekrane. Kiekvienas tavo profilio pakeitimas eilės tvarka, naujausias viršuje, o prie tų, kuriuos galima atšaukti, yra Atšaukti. Jei tavo srautas nuklydo kažkur keistai, čia sužinosi, kada tai įvyko.",
+            "ask": "Kaip pamatyti, kas keitė mano profilį?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Pradėk iš straipsnio meniu ••• arba paprašyk Mera patikrinti teiginį. Tai užtrunka, o taškas ant Bibliotekos parodo, kada viskas baigta.",
+            "headline": "Faktų tikrinimas užtrunka"
+          },
+          "history": {
+            "body": "Istorijoje rodomi leidiniai, kuriuos atidarei jų pačių svetainėje, ir kaip dažnai į juos grįži. Ji lieka šiame telefone.",
+            "headline": "Kur skaitei"
+          },
+          "saved": {
+            "body": "Palietęs žymeklį ties bet kuriuo straipsniu, jį išsaugosi. Išsaugoti straipsniai lieka šiame telefone, kol juos pašalinsi.",
+            "headline": "Išsaugoti lieka čia"
+          },
+          "stats": {
+            "body": "Statistika skaičiuoja tik tai, ką Mera jau saugo šiame telefone. Jai sudaryti nieko nesekama.",
+            "headline": "Tavo paskutinės 30 dienų"
+          }
+        },
+        "subtitle": "Ką išsaugai, patikrini ir atidarai.",
+        "title": "Tavo biblioteka"
+      },
+      "welcome": {
+        "title": "Sveiki atvykę į Mera",
+        "subtitle": "Kas yra ši programa, per vieną minutę.",
+        "slides": {
+          "what": {
+            "headline": "Naujienų programa, kuri prasideda nuo tavęs",
+            "body": "Dauguma naujienų programų prasideda nuo naujienų ir tikisi, kad dalis jų tiks. Mera prasideda nuo tavęs, o tada ieško istorijų, kurios liečia tavo gyvenimą."
+          },
+          "not-a-timeline": {
+            "headline": "Ne laiko juosta",
+            "body": "Čia niekas nerikiuojama pagal tai, kas populiaru, ar pagal tai, kas atkeliavo paskutinis. Pabandyk atspėti, kas nustato tvarką.",
+            "choose": {
+              "popular": {
+                "label": "Tai, ką dauguma žmonių skaito",
+                "feedback": "Ne čia. Populiarumas yra kito žmogaus naujiena."
+              },
+              "yours": {
+                "label": "Kiek tai liečia tavo gyvenimą",
+                "feedback": "Štai ir taip. Visa kita tėra tik atsarginis kriterijus."
+              },
+              "newest": {
+                "label": "Tai, kas atkeliavo paskutinė",
+                "feedback": "Beveik. Naujos istorijos tikrai patenka į viršų, bet į viršų jas lemia ne naujumas."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Trys žingsniai, ir tai visa programa",
+            "body": "Ji tikrai tokia trumpa.",
+            "steps": {
+              "0": "Pasakai keletą tiesų apie savo gyvenimą.",
+              "1": "Mera paverčia jas į dalykus, kuriuos verta pasidomėti.",
+              "2": "Ji perskaito dienos naujienas ir palieka tai, kas tave veikia."
+            }
+          },
+          "matching": {
+            "headline": "Tavo gyvenimas, ne tavo paspaudimai",
+            "body": "Slaugytoja mažame miestelyje ir slaugytoja sostinėje čia gauna skirtingas naujienas. Ne todėl, kad viena iš jų daugiau spaudė, o todėl, kad joms iš tiesų pasiekia skirtingi dalykai."
+          },
+          "stays-here": {
+            "headline": "Lieka šiame telefone",
+            "body": "Paspausk kiekvieną, kad pamatytum, ką tai reiškia.",
+            "reveal": {
+              "about-you": {
+                "label": "Ką ji apie tave žino",
+                "text": "Tavo faktai, istorijos, kurias seki, ir tai, ką esi perskaitęs, įrašomi į šį telefoną ir lieka čia. Mera serveriuose jų kopijos nesaugomos."
+              },
+              "what-leaves": {
+                "label": "Kas iš tikrųjų išeina",
+                "text": "Trumpos temų frazės, pavyzdžiui, „ligoninės personalas“. Mera serveriai jas saugo be vardo ar paskyros, todėl niekas neįrašo, kad frazė atėjo iš tavęs."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Pasiruošęs, kai tu",
+            "body": "Mera tave paklaus kelių dalykų. Teisingų ar neteisingų atsakymų nėra, o bet ką galėsi pakeisti vėliau."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Atidaromas palaikymas",
+    "supportId": "Palaikymo ID: {{id}}",
+    "copySupportId": "Kopijuoti palaikymo ID",
+    "copied": "Nukopijuota",
+    "saveHint": "Išsaugok šį ID. Palaikymo komanda pagal jį gali rasti tavo paskyrą.",
+    "mailFailedTitle": "Nepavyko atidaryti pašto programos",
+    "mailFailedBody": "Nukopijuok mūsų palaikymo adresą ir parašyk el. laišką iš bet kurios pašto programos.",
+    "copyAddress": "Kopijuoti adresą"
+  },
+  "videoPlayer": {
+    "closeA11y": "Uždaryti vaizdo įrašą",
+    "openInBrowser": "Atidaryti naršyklėje",
+    "playbackError": "Vaizdo įrašo nepavyko paleisti."
+  },
+  "subscriptions": {
+    "searchTooShort": "Įveskite bent 2 simbolius",
+    "searchInFlight": "Ieškoma",
+    "searchNoResults": "Šio leidėjo dar neturime",
+    "searchError": "Paieška šiuo metu nepasiekiama",
+    "confirmTitle": "Ar prenumeruojate {{publisher}}?",
+    "confirmBody": "Suteiksime {{publisher}} daugiau svorio jūsų sraute ir rodysime jų pranešimus apie naujienas, kurias jie parengia.",
+    "confirmYes": "Taip, prenumeruoju",
+    "confirmNo": "Dar ne",
+    "added": "Pridėta {{publisher}} į jūsų prenumeratas",
+    "removed": "Pašalinta {{publisher}} iš jūsų prenumeratų",
+    "coversThisStory": "Jūsų prenumerata apima šią naujieną.",
+    "subscribeAt": "Prenumeruokite {{publisher}}",
+    "opensPublisherSite": "Atidaro {{publisher}} svetainę"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Mano Mera skaitymo statistika",
+    "sharingUnavailable": "Šiame įrenginyje dalijimasis nepasiekiamas.",
+    "shareFailed": "Nepavyko. Bandykite dar kartą.",
+    "card": {
+      "countriesRest": "kita",
+      "flagsMore": "+{{n}} daugiau",
+      "hoursShort": "{{n}} val.",
+      "heatLegendLess": "mažiau",
+      "heatLegendMore": "daugiau",
+      "rhythmWeekdays": "P,A,T,K,P,Š,S",
+      "privacyMine": "Suskaičiuota mano telefone. Niekas nepaliko įrenginio.",
+      "windowLine": "{{label}} · per paskutines 30 dienų",
+      "daysCount_one": "{{count}} diena",
+      "daysCount_few": "{{count}} dienos",
+      "daysCount_many": "{{count}} dienos",
+      "daysCount_other": "{{count}} dienų"
+    },
+    "preview": {
+      "position": "{{index}} iš {{total}}",
+      "title": "Peržiūra"
+    }
+  },
+  "chatTopics": {
+    "none": "Išsaugota. Šiuo metu temų pridėti nereikia.",
+    "removed": "Pašalinta",
+    "accordionTitle": "Temos:",
+    "finding": "Ieškoma temų",
+    "findMore": "Rasti daugiau temų",
+    "findingMore": "Ieškoma daugiau",
+    "goneTombstone": "Šis faktas pašalintas, todėl ir jo temos dingo.",
+    "expandA11y": "Rodyti temas",
+    "collapseA11y": "Slėpti temas",
+    "accordionTitlePending": "Ieškoma temų:",
+    "pendingA11y": "Temos ieškomos",
+    "readyA11y": "Temos paruoštos",
+    "failedA11y": "Temų nepavyko rasti",
+    "emptyDeletable": "Temų dar nėra. Mera šiandien bandys dar kartą, o jei nieko nerras, šį faktą pašalins.",
+    "failed": "Temų nepavyko rasti.",
+    "added_one": "Pridėta {{count}} tema",
+    "added_few": "Pridėtos {{count}} temos",
+    "added_many": "Pridėtos {{count}} temos",
+    "added_other": "Pridėta {{count}} temų",
+    "nothingNew": "Šiuo metu nėra ko pridėti",
+    "moreFailed": "Temų nepavyko rasti. Bandykite dar kartą.",
+    "findTopics": "Rasti temas",
+    "seeWhatToSave": "Pažiūrėkite, ką verta išsaugoti",
+    "seeWhatToSaveA11y": "Pažiūrėkite, ką išsaugoti vietoj \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Galvojama apie tai, ką sakėte",
+    "loadSkill": "Tikrinama, kaip tvarkyti {{topic}}",
+    "loadSkillGeneric": "Tikrinama, kaip tai tvarkyti",
+    "findSimilarFacts": "Ieškoma to, ką jau esate man papasakoję",
+    "lookupPlace": "Tikrinama vietovė: {{query}}",
+    "writeUp": "Rašoma, kad galėtumėte patikrinti",
+    "removing": "Šalinama tai, ką paprašėte pašalinti",
+    "asking": "Klausiama jūsų",
+    "working": "Dirbama",
+    "legCapSentence": "Tam prireikė daugiau žingsnių, nei Mera gali atlikti iš karto. Klauskite dar kartą, kad tęstume.",
+    "interrupted": "Tai buvo nutraukta. Klauskite dar kartą, kad tęstume.",
+    "summaryFailed": "Kažkas neveikė",
+    "statePending": "vykdoma",
+    "stateDone": "atlikta",
+    "stateError": "nepavyko",
+    "consequence": {
+      "generic": "Šis žingsnis nebaigtas",
+      "interrupted": "Tai nebaigta",
+      "lookupPlace": "Nepavyko patikrinti vietovės, todėl Mera naudojo tai, ką jau žinojo",
+      "findSimilarFacts": "Nepavyko patikrinti, ką jau esate papasakoję, todėl gali būti kartojimasis",
+      "loadSkill": "Nepavyko įkelti patarimų, todėl Mera naudojo bendrą metodą",
+      "writeUp": "Nepavyko tai užrašyti, todėl nieko nepridėta",
+      "removing": "Nepavyko to pašalinti, todėl tai vis dar yra"
+    },
+    "noRouteSentence": "Mera nesuprato, apie ką tai. Pabandykite pasakyti kitaip.",
+    "noProposalSentence": "Mera iš to nerado ko pridėti.",
+    "unknownToolSentence": "Mera pusėje kažkas nutiko. Klauskite dar kartą, kad tęstume.",
+    "malformedChoiceSentence": "Mera nepavyko parodyti pasirinkimų. Klauskite dar kartą, kad tęstume.",
+    "doneInSteps_one": "Atlikta per {{count}} žingsnį",
+    "doneInSteps_few": "Atlikta per {{count}} žingsnius",
+    "doneInSteps_many": "Atlikta per {{count}} žingsnius",
+    "doneInSteps_other": "Atlikta per {{count}} žingsnių",
+    "doneInStepsShow_one": "Atlikta per {{count}} žingsnį, rodyti žingsnius",
+    "doneInStepsShow_few": "Atlikta per {{count}} žingsnius, rodyti žingsnius",
+    "doneInStepsShow_many": "Atlikta per {{count}} žingsnius, rodyti žingsnius",
+    "doneInStepsShow_other": "Atlikta per {{count}} žingsnių, rodyti žingsnius",
+    "proposeChanges": "Ruošiamas pakeitimas",
+    "applyProposal": "Daromas pakeitimas, dėl kurio sutarėte",
+    "cancelProposal": "Paliekama, kaip buvo",
+    "proposeTrack": "Ruošiama naujiena, kurią sekti",
+    "proposeFactCheck": "Ruošiamas faktų tikrinimas",
+    "searchNews": "Peržiūrimos naujienos",
+    "cardRefused": "Nepavyko to rasti, todėl niekas nepasikeitė"
+  },
+  "skillPhrase": {
+    "residence": "kur gyvenate",
+    "work": "jūsų darbas",
+    "interests": "tai, kas jums patinka",
+    "origin": "kur esate kilę",
+    "family": "jūsų šeima",
+    "feedTuning": "jūsų srautas",
+    "followStory": "naujiena, kurią sekti"
+  },
+  "askChoice": {
+    "answeredA11y": "jau atsakyta",
+    "saveAll": "Išsaugoti visus",
+    "somethingElse": "Kas kita"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Renkama tai, ką Mera jau žino apie jus.",
+      "Formuluojamas jūsų klausimas."
+    ],
+    "queued": [
+      "Jūsų užklausa jūsų telefone laukia eilėje."
+    ],
+    "securing": [
+      "Šifruojama jūsų žinutė, kad ją galėtų perskaityti tik modelis patikimoje aplinkoje.",
+      "Jūsų žodžiai užšifruojami telefone, prieš jiems išeinant."
+    ],
+    "attesting": [
+      "Kuriamas saugus ryšys tarp jūsų ir modelio patikimoje aplinkoje.",
+      "Gaunamas raktas iš modelio patikimos aplinkos, todėl šią žinutę gali perskaityti tik modelis."
+    ],
+    "thinking": [
+      "Modelis skaito jūsų žinutę.",
+      "Ieškoma geriausio atsakymo."
+    ],
+    "retrying": [
+      "Tai trunka ilgiau nei įprastai. Bandomas kitas saugus maršrutas.",
+      "Vis dar dirbame. Ačiū, kad palaukėte."
+    ],
+    "deviceLoading": [
+      "Modelis įkeliamas į jūsų telefoną.",
+      "Pirmas atsakymas užtrunka šiek tiek ilgiau, kol modelis įsikelia."
+    ],
+    "devicePreparing": [
+      "Telefonas ruošiamas atsakyti."
+    ],
+    "deviceThinking": [
+      "Telefonas apgalvoja atsakymą."
+    ],
+    "webSearch": [
+      "Ieškoma žiniatinklyje per Mera serverį…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Eksportuoti išsaugotus straipsnius",
+    "title": "Eksportuoti išsaugotus",
+    "step1Heading": "Pasirinkite straipsnius",
+    "step2Heading": "Ką įtraukti",
+    "step3Heading": "Pasirinkite formatą",
+    "selectAll": "Pasirinkti visus",
+    "selectedCount": "Pasirinkta: {{count}}",
+    "includeReason": "Įtraukti Mera priežastį",
+    "includeReasonHint": "Viena eilutė, paaiškinanti, kodėl kiekvienas straipsnis pateko į jūsų srautą. Atskirai išsaugoti straipsniai jos neturi.",
+    "formatMarkdown": "Markdown sąrašas",
+    "formatMarkdownHint": "Lengvai skaitomas sąrašas, tinka užrašams ir dokumentams.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Struktūruoti duomenys, tinka skriptams ir skaičiuoklėms.",
+    "shareDialogTitle": "Eksportuoti išsaugotus straipsnius",
+    "failedTitle": "Eksportuoti nepavyko",
+    "failedMessage": "Nieko neeksportuota. Bandykite dar kartą.",
+    "docTitle": "Išsaugoti straipsniai",
+    "docExported": "Eksportuota {{date}}",
+    "docReasonLabel": "Kodėl Mera jį pasirinko",
+    "includeImage": "Įtraukti nuorodą į nuotrauką",
+    "includeImageHint": "Nuoroda į kiekvieno straipsnio nuotrauką, jei ji yra."
+  },
+  "tabExplainer": {
+    "close": "Supratau",
+    "feed": {
+      "privacy": "Tvarka apskaičiuojama šiame telefone. Įrašas apie tai, kuriuos straipsnius atidarote, lieka šiame telefone."
+    },
+    "stories": {
+      "privacy": "Sekamos istorijos laikomos šiame telefone."
+    },
+    "sourcesLink": "Žiūrėkite visus šaltinius, kuriuos skaito Mera"
+  },
+  "articleMenu": {
+    "openA11y": "Daugiau veiksmų",
+    "following": "Sekama ši istorija",
+    "checkFacts": "Faktų tikrinimas",
+    "fewerFrom": "Rodyti mažiau iš {{source}}",
+    "undo": "Anuliuoti",
+    "reportBug": "Pranešti apie klaidą",
+    "actionFailed": "Nepavyko. Bandykite dar kartą.",
+    "aboutSource": "Apie šį šaltinį",
+    "liveChat": "Tiesioginis pokalbis",
+    "liveChatSub": "Žmogus iš Mera komandos",
+    "sourceSub": "Apie {{source}} arba paslėpti jį iš srauto",
+    "support": "Pagalba",
+    "supportSub": "Pranešti apie klaidą, tiesioginis pokalbis, DUK, pamoka",
+    "tutorial": "Pamoka",
+    "notPreferred": "Nepageidaujama",
+    "notPreferredDone": "{{publisher}} paslėptas iš jūsų srauto"
+  },
+  "storyExport": {
+    "shareA11y": "Eksportuoti šią istoriją",
+    "shareDialogTitle": "Eksportuoti istoriją",
+    "includeReasonHint": "Viena eilutė, paaiškinanti, kodėl kiekvienas straipsnis pateko į jūsų srautą. Kai kurie straipsniai jos gali neturėti."
+  },
+  "systemCheck": {
+    "title": "Tikrinamas jūsų telefonas",
+    "subtitle": "Kelios sekundės, kad Mera čia veiktų sklandžiai.",
+    "aiTitle": "AI įrenginyje",
+    "settingsTitle": "Sistemos patikra",
+    "settingsDescription": "Sužinokite, kaip Mera veikia šiame telefone, ir patikrinkite kalbos paketą.",
+    "aiCloud": "Dar ne šiame telefone. Mera naudoja privatų debesį.",
+    "liteOff": "Lengvasis režimas išjungtas",
+    "liteOn": "Lengvasis režimas įjungtas",
+    "phoneSupportedLine": "Šis telefonas palaikomas",
+    "translationFor": "Vertimas galimas kalbai: {{language}}",
+    "aiSupported": "Palaikoma šiame telefone"
+  },
+  "feedbackRequest": {
+    "title": "Klausimas iš Mera",
+    "placeholder": "Įveskite atsakymą",
+    "answerLabel": "Jūsų atsakymas",
+    "submit": "Sutinku ir pateikti",
+    "disclaimer": "Jūsų atsakymas siunčiamas Mera kartu su jūsų naudotojo ID ir prenumeratos duomenimis.",
+    "counter": "{{current}} iš {{max}} simbolių",
+    "thanks": "Ačiū už atsakymą",
+    "alreadyAnswered": "Į šį klausimą jau atsakėte",
+    "closed": "Šis klausimas uždarytas",
+    "error": "Jūsų atsakymas neišsiųstas. Bandykite dar kartą.",
+    "offline": "Esate neprisijungę. Prisijunkite prie interneto ir bandykite dar kartą.",
+    "loadError": "Šio klausimo nepavyko įkelti. Bandykite dar kartą.",
+    "retry": "Bandyti dar kartą",
+    "close": "Uždaryti",
+    "drawerAnswered": "Atsakyta",
+    "drawerClosed": "Uždaryta"
+  },
+  "publicationPage": {
+    "latest": "Naujausi",
+    "noLatest": "Iš šio šaltinio naujausių straipsnių nėra.",
+    "noTopHeadlines": "Šiuo metu iš šio šaltinio pagrindinių antraščių nėra. Pabandykite skyrių Naujausi.",
+    "notFound": "Apie šį šaltinį dar neturime daugiau informacijos.",
+    "offlineHint": "Prisijunkite, kad pamatytumėte visą informaciją",
+    "loadError": "Nepavyko įkelti informacijos",
+    "newsLoadError": "Nepavyko įkelti straipsnių",
+    "websiteA11y": "Atidaryti {{host}}",
+    "aboutSourceA11y": "Apie {{source}}",
+    "history": "Istorija",
+    "historyEmpty": "Per paskutines 30 dienų čia apsilankymų nebuvo.",
+    "openedCount_one": "Per paskutines 30 dienų atidarėte {{publisher}} vieną kartą.",
+    "openedCount_few": "Per paskutines 30 dienų atidarėte {{publisher}} {{count}} kartus.",
+    "openedCount_many": "Per paskutines 30 dienų atidarėte {{publisher}} {{count}} kartų.",
+    "openedCount_other": "Per paskutines 30 dienų atidarėte {{publisher}} {{count}} kartų.",
+    "openedOn": "Atidaryta {{date}}",
+    "openedToday": "Atidaryta šiandien",
+    "openedYesterday": "Atidaryta vakar",
+    "supportLine": "Geri straipsniai išlieka, kai skaitytojai juos palaiko.",
+    "visitsLabel": "Jūsų apsilankymai per paskutines 30 dienų",
+    "subscribed": "Prenumeruojama",
+    "preferred": "Pageidaujama",
+    "notPreferred": "Nepageidaujama",
+    "preferA11y": "Teikti pirmenybę {{publisher}}",
+    "notPreferA11y": "Pažymėti {{publisher}} kaip nepageidaujamą",
+    "notPreferHint": "Paslepia jo straipsnius jūsų sraute",
+    "includedWith": "Įtraukta su {{country}}",
+    "includedWithA11y": "Pageidaujama, įtraukta su {{country}}",
+    "includedWithHelp": "Įtraukta su {{country}}. Norėdami tai pakeisti, pašalinkite {{country}} skiltyje Šaltiniai.",
+    "readingScore": "Telefono skaitymo įvertis {{score}}/100",
+    "readingScoreA11y": "Telefono skaitymo įvertis {{score}} iš 100",
+    "readingScoreHint": "Atidaro ataskaitą mera.news svetainėje, anglų kalba."
+  },
+  "nav": {
+    "page": {
+      "stories": "Istorijos",
+      "saved": "Išsaugota",
+      "stats": "Veikla"
+    },
+    "rearrangeA11y": "Pertvarkyti {{tab}} puslapius",
+    "pillA11y": "{{label}}, {{index}} iš {{count}}",
+    "pillNewA11y": "{{label}}, nauji atnaujinimai, {{index}} iš {{count}}",
+    "arrange": {
+      "hint": "Vilkite, kad pakeistumėte tvarką. Pirmasis puslapis yra tas, kuriame atsidaro {{tab}}.",
+      "moveEarlier": "Perkelti aukščiau",
+      "moveLater": "Perkelti žemiau",
+      "saved": "Tvarka išsaugota",
+      "removeA11y": "Pašalinti {{name}}",
+      "addPlaceholder": "Pridėkite šalį",
+      "add": "Pridėti",
+      "addA11y": "Pridėti {{name}}",
+      "noMatch": "Šalis pagal {{query}} nerasta"
+    },
+    "explainerA11y": "Apie {{page}}",
+    "learnMore": "Sužinoti daugiau",
+    "tabNewA11y": "{{label}}, nauji atnaujinimai"
+  },
+  "feedShortcuts": {
+    "header": "Kol Mera skaito",
+    "world1": "Pažiūrėkite, kas šiuo metu vyksta pasaulyje",
+    "world2": "Didžiausios dabartinės istorijos, vienodos visiems",
+    "country1": "Svarbiausios {{country}} antraštės šiandien",
+    "country2": "Didžiausios dabartinės istorijos {{country}}",
+    "saved1": "Perskaitykite straipsnį, kurį išsaugojote vėliau",
+    "saved2": "Skaitykite tai, ką atidėjote vėliau",
+    "stories1": "Pažiūrėkite, kas naujo jūsų sekamose istorijose",
+    "stories2": "Susipažinkite su istorijomis, kurias sekate",
+    "storiesInvite": "Sekite istoriją, kad būtumėte informuoti",
+    "tutorials": "Pamokos",
+    "tutorials1": "Pažiūrėkite, kaip veikia Mera, keliose trumpose skaidrėse"
+  },
+  "interests": {
+    "emptyTitle": "Mera dar nieko apie jus nežino",
+    "learnAbout": "Sužinokite, kas įeina į jūsų profilį",
+    "backToInterests": "Grįžti į jūsų srautą",
+    "findingStories": "Mera ieško istorijų šiam faktui. Pirmosios pasirodys čia po kelių sekundžių."
+  },
+  "world": {
+    "gathering": "Renkamos šiandienos naujienos iš {{country}}. Pirmosios istorijos pasirodys po kelių sekundžių.",
+    "emptyWindow": "Per paskutines {{hours}} val. nėra svarbiausių istorijų iš {{country}}.",
+    "emptyWindowWorld": "Per paskutines {{hours}} val. nėra svarbiausių istorijų.",
+    "showWider": "Rodyti 48 val.",
+    "offline": "Esate neprisijungę. Pasaulio puslapiams ir paieškai reikia ryšio.",
+    "arrange": {
+      "placesNote": "{{country}} atsirado iš jūsų vietų. Pašalinus ją, jos puslapis paslepiamas. Jūsų vietos lieka. Ieškokite čia, kad grąžintumėte."
+    },
+    "search": {
+      "placeholder": "Ieškoti visų naujienų",
+      "empty": "Ieškokite naujienų, kurias Mera rado per paskutines 48 val.",
+      "count_one": "{{count}} istorija",
+      "count_few": "{{count}} istorijos",
+      "count_many": "{{count}} istorijos",
+      "count_other": "{{count}} istorijų",
+      "errorRetry": "Šiuo metu nepavyko ieškoti.",
+      "noMatch": "Per paskutines 48 val. šiam paieškos užklausimui naujienų nerasta.",
+      "noMatchTry": "Patikrinkite rašybą arba įveskite mažiau žodžių.",
+      "privacy": "Mera nesieja jūsų paieškų su jūsų paskyra."
+    },
+    "explainer": {
+      "window": "Laiko perjungiklis nustato, kiek atgal puslapis žiūri: 6, 12, 24 arba 48 valandas. Kiekviename sąraše skaičiuojami tik per tą laikotarpį paskelbti straipsniai.",
+      "justMath": "Tai tik skaičiavimai. Šio puslapio nerikiuoja jokia DI. Visi mato tas pačias istorijas. Kiekvienai rodoma publikacija ir tvarka priklauso nuo jūsų kalbos ir skaitymo įverčio. Visi kiti pranešimai yra skiltyje Susijusi aprėptis."
+    },
+    "homeRow": "Norite naujienų iš vietos, kurioje gyvenate?"
+  },
+  "library": {
+    "saved": {
+      "export": "Eksportuoti",
+      "emptyBody": "Palieskite žymeklį bet kuriame straipsnyje, kad jis būtų čia. Išsaugoti straipsniai lieka šiame telefone, kol juos pašalinsite.",
+      "learn": "Sužinokite apie Išsaugota",
+      "readLater": "Skaityti vėliau",
+      "archive": "Archyvas",
+      "groupTitle": "Grupuoti pagal",
+      "groupA11y": "Grupuoti pagal {{group}}",
+      "groupNewest": "Išsaugojimo data",
+      "groupPriority": "Prioritetas",
+      "groupNoPriority": "Be prioriteto",
+      "groupOther": "Kita",
+      "emptyArchiveTitle": "Archyvuota dar nieko nėra",
+      "emptyArchiveBody": "Palieskite išsaugoto straipsnio žymeklį ir pasirinkite Archyvas arba naudokite meniu •••. Archyvuoti straipsniai lieka šiame telefone, kol juos pašalinsite.",
+      "openArchive": "Atidaryti archyvą"
+    },
+    "checks": {
+      "emptyTitle": "Faktų tikrinimų dar nėra",
+      "checking": "Tikrinama su faktų tikrintojais",
+      "count_one": "{{count}} faktų tikrinimas",
+      "count_few": "{{count}} faktų tikrinimai",
+      "count_many": "{{count}} faktų tikrinimo",
+      "count_other": "{{count}} faktų tikrinimų",
+      "emptyBodyMenu": "Bet kuriame straipsnyje atidarykite meniu ••• ir palieskite Tikrinti faktus. Arba paprašykite Mera patikrinti teiginį. Rezultatai atsiras čia.",
+      "learn": "Sužinokite apie Faktų tikrinimus",
+      "new": "Naujas",
+      "checkedAge": "Patikrinta {{age}}",
+      "askedAge": "Paklausta {{age}}",
+      "moreOrganisations": "+{{count}} daugiau"
+    },
+    "visited": {
+      "emptyTitle": "Publikacijų dar nėra"
+    },
+    "stats": {
+      "share": "Bendrinti",
+      "counted": "Skaičiuojama šiame telefone. Niekas nepaliko telefono.",
+      "days": "Dienos, kai skaitėte",
+      "daysLine": "iš paskutinių {{days}} dienų",
+      "followedLine_one": "sekama istorija",
+      "followedLine_few": "sekamos istorijos",
+      "followedLine_many": "sekamos istorijos",
+      "followedLine_other": "sekamų istorijų",
+      "fresh": "Kaip šviežia",
+      "freshLine_one": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} val.",
+      "freshLine_few": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} val.",
+      "freshLine_many": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} val.",
+      "freshLine_other": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} val.",
+      "languages": "Kalbos",
+      "now": "Dabar",
+      "opened": "Atidaryta šaltinyje",
+      "publications": "Publikacijos",
+      "pubsInCountries_one": "publikacija {{count}} šalyje",
+      "pubsInCountries_few": "publikacijos {{count}} šalyse",
+      "pubsInCountries_many": "publikacijos {{count}} šalyse",
+      "pubsInCountries_other": "publikacijų {{count}} šalyse",
+      "savedLine_one": "straipsnis įrašytas",
+      "savedLine_few": "straipsniai įrašyti",
+      "savedLine_many": "straipsnių įrašyta",
+      "savedLine_other": "straipsnių įrašyta",
+      "title": "Jūsų paskutinių 30 dienų",
+      "top": "Dažniausiai atidaryta",
+      "topLine": "tada {{second}} ir {{third}}",
+      "topLineOne": "tada {{second}}",
+      "emptyTitle": "Dar nėra ką skaičiuoti",
+      "emptyBody": "Atidarykite straipsnius šaltinyje, įrašykite juos arba sekite istorijas, ir jūsų paskutinių 30 dienų veikla bus rodoma čia.",
+      "learn": "Sužinoti apie statistiką",
+      "freshLineDays_one": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} diena",
+      "freshLineDays_few": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} dienos",
+      "freshLineDays_many": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} dienų",
+      "freshLineDays_other": "pusė to, ką atidarėte, buvo jaunesnė nei {{count}} dienų",
+      "languagesLine_one": "kalba, kuria skaitote",
+      "languagesLine_few": "kalbos, kuriomis skaitote",
+      "languagesLine_many": "kalbų, kuriomis skaitote",
+      "languagesLine_other": "kalbų, kuriomis skaitote",
+      "openedLine_one": "straipsnis atidarytas jo paties svetainėje",
+      "openedLine_few": "straipsniai atidaryti savo svetainėse",
+      "openedLine_many": "straipsnių atidaryta savo svetainėse",
+      "openedLine_other": "straipsnių atidaryta savo svetainėse",
+      "pubInCountries_one": "leidinys {{count}} šalyje",
+      "pubInCountries_few": "leidiniai {{count}} šalyse",
+      "pubInCountries_many": "leidinių {{count}} šalių",
+      "pubInCountries_other": "leidinių {{count}} šalių"
+    },
+    "history": {
+      "colLastRead": "Paskutinis skaitymas",
+      "colPublication": "Leidinys",
+      "colVisits": "Apsilankymai",
+      "emptyBody": "Kai atidarote straipsnį jo svetainėje, leidinys rodomas čia kartu su tuo, kaip dažnai į jį grįžtate.",
+      "footnote": "Palieskite vieną, kad pamatytumėte, ką ten skaitėte, ir galėtumėte prenumeruoti ar paremti.",
+      "intro": "Šaltinyje, per paskutines 30 dienų, pirmiausia rodomi dažniausiai lankyti. Saugoma šiame telefone.",
+      "learn": "Sužinoti apie istoriją",
+      "title": "Atidaryti leidiniai"
+    },
+    "activity": {
+      "supportTitle": "Žurnalistika, kuri jums svarbi",
+      "supportBody": "Tai leidėjai, kuriais labiausiai pasitikite. Naujienas galima skaityti nemokamai, bet jų rašyti nemokama niekada nėra. Jei norite, kad jie toliau rašytų jums, apsvarstykite prenumeratą tų, kurie ją siūlo. Ačiū.",
+      "countriesTitle": "Kur skaitote",
+      "countriesHint": "Palieskite šalį, kad pamatytumėte jos leidinius.",
+      "colCountry": "Šalis",
+      "colArticles": "Straipsniai",
+      "logTitle": "Ką atidarėte",
+      "showAllDays": "Rodyti visas dienas",
+      "freshIntro": "Kokio amžiaus buvo kiekvienas straipsnis, kai jį atidarėte.",
+      "freshNoteAll": "Tai rodo, kokia nauja buvo istorija, o ne kiek laiko ją skaitėte.",
+      "band": {
+        "hour": "Jaunesnis nei valanda",
+        "sixHours": "Nuo 1 iki 6 valandų",
+        "day": "Nuo 6 iki 24 valandų",
+        "threeDays": "Nuo 1 iki 3 dienų",
+        "older": "Senesni"
+      },
+      "allPublications_one": "Jūsų atidarytas {{count}} leidinys",
+      "allPublications_few": "Jūsų atidaryti {{count}} leidiniai",
+      "allPublications_many": "Visi {{count}} jūsų atidarytų leidinių",
+      "allPublications_other": "Visi {{count}} jūsų atidarytų leidinių",
+      "visits_one": "{{count}} apsilankymas",
+      "visits_few": "{{count}} apsilankymai",
+      "visits_many": "{{count}} apsilankymų",
+      "visits_other": "{{count}} apsilankymų",
+      "articles_one": "{{count}} straipsnis",
+      "articles_few": "{{count}} straipsniai",
+      "articles_many": "{{count}} straipsnių",
+      "articles_other": "{{count}} straipsnių",
+      "languagesIntro_one": "{{count}} kalba iš to, ką atidarėte per paskutines 30 dienų. Palieskite ją, kad pamatytumėte tuos straipsnius.",
+      "languagesIntro_few": "{{count}} kalbos iš to, ką atidarėte per paskutines 30 dienų. Palieskite vieną, kad pamatytumėte tuos straipsnius.",
+      "languagesIntro_many": "{{count}} kalbų iš to, ką atidarėte per paskutines 30 dienų. Palieskite vieną, kad pamatytumėte tuos straipsnius.",
+      "languagesIntro_other": "{{count}} kalbų iš to, ką atidarėte per paskutines 30 dienų. Palieskite vieną, kad pamatytumėte tuos straipsnius.",
+      "logIntro_one": "{{count}} straipsnis šaltinyje per paskutines 30 dienų. Palieskite dieną, kad pamatytumėte tik ją.",
+      "logIntro_few": "{{count}} straipsniai šaltinyje per paskutines 30 dienų. Palieskite dieną, kad pamatytumėte tik ją.",
+      "logIntro_many": "{{count}} straipsnių šaltinyje per paskutines 30 dienų. Palieskite dieną, kad pamatytumėte tik ją.",
+      "logIntro_other": "{{count}} straipsnių šaltinyje per paskutines 30 dienų. Palieskite dieną, kad pamatytumėte tik ją.",
+      "freshNote_one": "Skaičiuojama {{sampled}} iš {{count}} straipsnio: kitas {{missing}} neturėjo paskelbimo laiko. Tai rodo, kokia nauja buvo istorija, o ne kiek laiko ją skaitėte.",
+      "freshNote_few": "Skaičiuojama {{sampled}} iš {{count}} straipsnių: kiti {{missing}} neturėjo paskelbimo laiko. Tai rodo, kokia nauja buvo istorija, o ne kiek laiko ją skaitėte.",
+      "freshNote_many": "Skaičiuojama {{sampled}} iš {{count}} straipsnių: kiti {{missing}} neturėjo paskelbimo laiko. Tai rodo, kokia nauja buvo istorija, o ne kiek laiko ją skaitėte.",
+      "freshNote_other": "Skaičiuojama {{sampled}} iš {{count}} straipsnių: kiti {{missing}} neturėjo paskelbimo laiko. Tai rodo, kokia nauja buvo istorija, o ne kiek laiko ją skaitėte."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Faktai",
+      "places": "Vietos",
+      "sources": "Šaltiniai",
+      "viewAll": "Rodyti visus {{count}}",
+      "factsEmpty": "Kol kas nieko. Papasakokite Mera apie savo gyvenimą, ir tai bus rodoma čia.",
+      "placesEmpty": "Vietų dar nėra",
+      "addCity": "Pridėti miestą",
+      "sourcesEmpty": "Nepakoreguota nė vieno. Mera vienodai traktuoja visus šaltinius.",
+      "adjusted_one": "{{count}} pakoreguotas",
+      "adjusted_few": "{{count}} pakoreguoti",
+      "adjusted_many": "{{count}} pakoreguotų",
+      "adjusted_other": "{{count}} pakoreguotų",
+      "changes": "Profilio pakeitimai",
+      "subtitle": "Ką Mera žino apie jus. Tai saugoma šiame telefone.",
+      "topicCount_one": "{{count}} tema",
+      "topicCount_few": "{{count}} temos",
+      "topicCount_many": "{{count}} temų",
+      "topicCount_other": "{{count}} temų"
+    },
+    "sources": {
+      "title": "Šaltiniai",
+      "find": "Raskite leidinį ar šalį",
+      "footnote": "Palieskite vieną, kad jį pakeistumėte. Straipsnio ••• meniu pasirinkimas „Nepageidaujamas“ taip pat atsiduria čia.",
+      "empty": "Dar nepasirinkote jokių šaltinių. Ieškokite leidinio, kad jam teiktumėte pirmenybę arba jį paslėptumėte iš srauto. Straipsnio ••• meniu pasirinkimas „Nepageidaujamas“ taip pat atsiduria čia.",
+      "countryCleared": "{{country}} nebeturi pirmenybės",
+      "saveError": "Nepavyko įrašyti. Bandykite dar kartą.",
+      "addedFromLink": "Pridėta prie jūsų pageidaujamų šaltinių",
+      "addFromLinkFailed": "Nepavyko pridėti šio leidinio. Raskite jį skiltyje Šaltiniai."
+    },
+    "settings": {
+      "yourPlan": "Jūsų planas",
+      "usageOffline": "Naudojimas rodomas, kai esate prisijungę",
+      "appLock": "Programos užraktas",
+      "backupOff": "Atsarginė kopija išjungta",
+      "backupOn": "Atsarginė kopija įjungta",
+      "developer": "Kūrėjas",
+      "developerHint": "Versijos eilutėje rodo Observability ir sukūrimo informaciją.",
+      "developerMode": "Kūrėjo režimas",
+      "developerOn": "Kūrėjo režimas įjungtas",
+      "groupGeneral": "Bendra",
+      "groupPrivacy": "Privatumas ir sauga",
+      "observabilityHint": "Ką laiko duomenų bazė įrenginyje, derinimui",
+      "off": "Išjungta",
+      "on": "Įjungta",
+      "onThisPhone": "Šiame telefone",
+      "privateCloud": "Privatus debesis",
+      "signedInPhone": "Prisijungta su šiuo telefonu",
+      "version": "Versija {{version}} · Mera Labs B.V.",
+      "yourData": "Jūsų duomenys",
+      "readingToday": "Mera skaitymas šiandien",
+      "readingUsed": "Panaudota {{percent}}",
+      "readingDone": "Šiandienai baigta",
+      "resetsTodayAt": "Atsinaujina šiandien {{time}}",
+      "resetsTomorrowAt": "Atsinaujina rytoj {{time}}",
+      "lastUpdated": "Paskutinį kartą atnaujinta {{time}}",
+      "newPlanApplies": "Jūsų naujas planas taikomas jau dabar.",
+      "restorePurchases": "Atkurti pirkinius",
+      "processingMode": "Apdorojimo režimas",
+      "unlimited": "Neribota",
+      "onThisPhoneCloudChat": "Šiame telefone + pokalbis debesyje"
+    },
+    "notifications": {
+      "push": "Pranešimai",
+      "when": "Kada Mera gali tau pranešti",
+      "offLine": "Mera tau nieko nesiųs. Įjunk šį nustatymą, kad galėtum pasirinkti, kada ji gali pranešti.",
+      "zeroTimes": "Pasirink laiką, kitaip Mera nesiųs jokių pranešimų."
+    },
+    "fact": {
+      "places": {
+        "about": "Vietos",
+        "notSet": "Dar nenustatyta",
+        "addCountry": "Pridėti šalį",
+        "anywhere": "Bet kur",
+        "remove": "Pašalinti {{place}}",
+        "search": "Ieškoti šalių",
+        "noCountry": "Šalis nerasta",
+        "blocs": {
+          "EU": "Europos Sąjunga",
+          "EEA": "Europos ekonominė erdvė",
+          "EFTA": "Europos laisvosios prekybos asociacija",
+          "UK": "Jungtinė Karalystė",
+          "Europe": "Europa",
+          "Asia": "Azija",
+          "Africa": "Afrika",
+          "North America": "Šiaurės Amerika",
+          "South America": "Pietų Amerika",
+          "Oceania": "Okeanija",
+          "Antarctica": "Antarktida"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Noriu daugiau naujienų apie",
+      "addHome": "Pridėti, kur gyvenu"
+    },
+    "askNews": "Turiu klausimą apie naujienas",
+    "interest": {
+      "change": "Pakeisti šį faktą",
+      "remove": "Pašalinti šį faktą"
+    },
+    "stories": {
+      "follow": "Sekti istoriją",
+      "name": "Noriu sekti istoriją"
+    },
+    "world": {
+      "family": "Vieta, kuri man rūpi, yra",
+      "behind": "Kas slypi už antraštės, kurią mačiau?"
+    },
+    "checks": {
+      "claim": "Patikrinti teiginį",
+      "quote": "Ar ši citata tikra?"
+    },
+    "library": {
+      "likeToRead": "Man patinka skaityti apie"
+    },
+    "facts": {
+      "change": "Pakeisti mano faktus",
+      "remove": "Pašalinti faktą"
+    },
+    "sources": {
+      "whoBehind": "Kas stovi už šio leidinio?",
+      "whatFollow": "Man patinka skaityti apie"
+    },
+    "settings": {
+      "whatCanYouDo": "Ką tu gali daryti?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Perkelti į viršutinį kairįjį kampą",
+    "moveTopRight": "Perkelti į viršutinį dešinįjį kampą",
+    "moveBottomLeft": "Perkelti į apatinį kairįjį kampą",
+    "moveBottomRight": "Perkelti į apatinį dešinįjį kampą",
+    "answerReady": "Mera, atsakymas paruoštas",
+    "tooltipNew": "Papasakok Mera apie save",
+    "working": "Mera dirba prie tavo užklausos",
+    "tooltipStories": "Paspausk, kad sektum istoriją"
+  },
+  "meraIntro": {
+    "feed": "Esi savo sraute. Papasakok, kas tave veikia, nurodyk, ką sekti, arba klausk bet ko apie naujienas.",
+    "interest": "Šiame puslapyje rodomas vienas tavo faktų. Čia gali jį pakeisti arba pašalinti.",
+    "world": "Klausk apie antraštę arba pasakyk šalį, iš kurios nori naujienų.",
+    "checks": "Papasakok apie teiginį, kurį matei, ir aš jį patikrinsiu internete.",
+    "checksNoWeb": "Interneto paieška pokalbyje išjungta, todėl dabar negaliu patikrinti teiginių. Ją gali įjungti nustatymuose.",
+    "library": "Klausk apie bet kurią naujieną arba pasakyk, ką norėtum sekti.",
+    "facts": "Dabar žiūri į savo faktus. Ką norėtum pakeisti?",
+    "sources": "Klausk apie leidinį arba pasakyk, ką norėtum sekti.",
+    "settings": "Klausk, ką aš galiu daryti, arba kaip Mera tvarko tavo duomenis.",
+    "onDevice": {
+      "feed": "Esi savo sraute. Papasakok, ką mėgsti sekti, ir aš pritaikysiu, ką čia rodysiu.",
+      "library": "Papasakok, ką mėgsti skaityti, ir aš tai prisiminsiu tavo sraute.",
+      "world": "Papasakok, kurios vietos tau svarbios, ir aš jas prisiminsiu tavo sraute.",
+      "sources": "Papasakok, ką seki, ir aš tai prisiminsiu tavo sraute."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Pakeisti mano faktą \"{{statement}}\" į ",
+    "removeInterest": "Pašalinti mano faktą \"{{statement}}\"",
+    "followStory": "Praneški man apie "
+  },
+  "appLock": {
+    "forgot": "Pamiršai PIN kodą? Prisijunk iš naujo ir nustatyk naują PIN kodą.",
+    "intro": "Prašyti PIN kodo kiekvieną kartą, kai Mera atsidaro šiame telefone."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Naujienos parinktos pagal faktus, kuriuos Mera apie tave žino. Kiekvienoje kortelėje nurodyta, kuris faktas ją atvedė ir kodėl ji čia.",
+      "p2": "Nepertraukiamas srautas rodo visas istorijas viename sąraše. Srautas pagal skyrius sugrupuoja tas pačias istorijas pagal faktus. Istorijos laiko tas, kurias seki."
+    },
+    "stories": {
+      "p1": "Istorijos, kurias pasirinkai sekti. Kiekviena toliau renka naujus straipsnius, kai vystosi, ir rodo, kas naujo nuo tavo paskutinio apsilankymo.",
+      "p2": "Istoriją gali sekti iš Mera mygtuko arba iš straipsnio. Bet kada gali nustoti ją sekti čia."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Prisijungiant šiame telefone kažkas nepavyko. Susisiek su palaikymo komanda arba iš naujo nustatyk šį telefoną ir prisijunk dar kartą.",
+    "noEmailTitle": "Su tavo paskyra yra problema",
+    "contactSupport": "Susisiekti su palaikymu",
+    "resetPhone": "Iš naujo nustatyti šį telefoną ir prisijungti",
+    "resetTitle": "Iš naujo nustatyti šį telefoną?",
+    "resetBody": "Tai tave atjungs ir ištrins Mera duomenis šiame telefone, įskaitant tai, ką esi papasakojęs Mera. Tavo paskyra neištrinama, o atsisiųsti DI modeliai lieka. Jei naudoji atsarginę kopiją, atkūrimo kodas grąžins tavo duomenis.",
+    "resetConfirm": "Iš naujo nustatyti",
+    "signIn": "Prisijungti su šiuo telefonu",
+    "signInBody": "Prisijungiant šiame telefone kažkas nepavyko. Tavo duomenys čia saugūs. Prisijunk dar kartą arba susisiek su palaikymo komanda."
+  },
+  "relatedSort": {
+    "relevance": "Geriausias atitikimas",
+    "oldest": "Seniausi pirmi",
+    "newest": "Naujausi pirmi"
+  },
+  "kevChat": {
+    "askIntent": "Ką nori daryti?",
+    "askFact": "Kurį faktą turi omenyje?",
+    "askTopic": "Kurią temą turi omenyje?",
+    "persona": {
+      "share": "Pridėti tai kaip naują faktą",
+      "remove": "Pašalinti išsaugotą faktą",
+      "correct": "Atnaujinti išsaugotą faktą",
+      "chat": "Tiesiog pasikalbėti"
+    },
+    "card": {
+      "agree": "Taikyti pakeitimą",
+      "decline": "Palikti kaip yra"
+    },
+    "article": {
+      "answer": "Atsakyti į klausimą",
+      "follow": "Sekti šią istoriją",
+      "less": "Rodyti mažiau panašaus",
+      "more": "Rodyti daugiau panašaus",
+      "mute": "Pažymėti šį leidinį kaip nepageidaujamą"
+    },
+    "follow": {
+      "follow": "Sekti istoriją",
+      "other": "Paklausti ko nors kito"
+    },
+    "reply": {
+      "pickOnCard": "Kortelėje palieskite norimą variantą.",
+      "saveFailed": "Nepavyko suprasti. Ar galėtumėte pasakyti kitaip?",
+      "alreadyKnown": "Tai jau yra jūsų profilyje.",
+      "removeCard": "Palieskite Pašalinti, kad patvirtintumėte, arba Palikti, kad liktų.",
+      "notFound": "Nerandu to jūsų profilyje.",
+      "applied": "Atlikta.",
+      "cancelled": "Gerai, palikau viską, kaip buvo.",
+      "ack": "Visada prašom.",
+      "chat": "Atsiprašau, šiame telefone to atsakyti negaliu. Pabandykite paklausti kitaip.",
+      "followFailed": "Kurią naujieną norėtumėte sekti?",
+      "changeCard": "Palieskite kortelę, kad patvirtintumėte pakeitimą."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Eksportuoti faktų tikrinimus",
+    "step1Heading": "Pasirinkite faktų tikrinimus",
+    "includeIntro": "Kiekviename eksporte visada yra antraštė, leidinys, straipsnio nuoroda ir kiekvieno faktų tikrintojo įvertinimas su nuoroda.",
+    "includeClaimsHint": "Kiekvienas teiginys su jo įvertinimu.",
+    "includeSummary": "Mera dirbtinio intelekto santrauka",
+    "includeSummaryHint": "Faile pažymėta kaip parašyta dirbtinio intelekto.",
+    "includeSourcesHint": "Kiekviena nuoroda, kurią naudojo paieška.",
+    "stillChecking": "Dar tikrinama",
+    "shareDialogTitle": "Eksportuoti faktų tikrinimus"
+  },
+  "chatSample": {
+    "profileLabel": "Pavyzdinis profilis",
+    "storiesLabel": "Pavyzdinės naujienos"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Srauto algoritmas",
+    "intro": "Pasirinkite, kaip naujos naujienos patenka į jūsų srautą. Pakeitus, srautas vėl prasideda nuo viršaus.",
+    "autoTitle": "Pridėti naujas naujienas, kai jos atkeliauja",
+    "autoHint": "Įjungta: naujos naujienos patenka į srautą žemiau to, ką skaitote. Išjungta: jos laukia, kol paspausite naujų naujienų mygtuką arba atnaujinsite."
+  },
+  "browser": {
+    "close": "Uždaryti",
+    "back": "Atgal",
+    "more": "Daugiau parinkčių",
+    "secure": "Saugus ryšys",
+    "state": {
+      "translating": "Verčiama į {{language}}",
+      "cookiesRejected": "Šioje svetainėje slapukai atmesti",
+      "cookiesAccepted": "Šioje svetainėje slapukai priimti",
+      "packMissing": "Šis puslapis yra kalba: {{source}}. Įdiekite {{target}} šiame telefone, kad jį išverstumėte.",
+      "get": "Įdiegti",
+      "needsIos18": "Puslapių vertimui reikia iOS 18.",
+      "cannotTranslate": "Šio puslapio šiame telefone išversti negalima.",
+      "popupBlocked": "Užblokavo iššokantį langą",
+      "googleHandoff": "Google prisijungimas atsidaro jūsų naršyklėje. Gali tekti vėl prisijungti čia.",
+      "loadError": "Šis puslapis neįsikėlė.",
+      "retry": "Bandyti dar kartą"
+    },
+    "resume": {
+      "prompt": "Ar baigėte prenumeruoti?",
+      "reload": "Įkelti iš naujo"
+    },
+    "menu": {
+      "reload": "Įkelti iš naujo",
+      "openInBrowser": "Atidaryti naršyklėje",
+      "share": "Bendrinti",
+      "cookiesHere": "Slapukų langai čia",
+      "deleteSiteData": "Ištrinti šios svetainės duomenis",
+      "siteDataDeleted": "Svetainės duomenys ištrinti",
+      "keptSubscribed": "Palikta, nes prenumeruojate {{publication}}",
+      "keptPreferred": "Palikta, nes renkatės {{publication}}",
+      "cleared": "Ištrinama, kai uždarote šį puslapį",
+      "shared": "Šis telefonas negali atskirti svetainių, todėl svetainės duomenys bendrinami",
+      "deleteSiteTitle": "Ištrinti šios svetainės duomenis?",
+      "deleteSiteBody": "Būsite atjungti nuo {{site}}."
+    },
+    "cookies": {
+      "title": "Slapukų langai",
+      "useDefault": "Naudoti mano numatytuosius",
+      "off": "Palikti man",
+      "reject": "Atmesti neprivalomus slapukus",
+      "accept": "Priimti visus slapukus"
+    },
+    "settings": {
+      "title": "Naršyklė",
+      "rowSubtitle": "Slapukų langai ir svetainių duomenys",
+      "keepNote": "Mera News palieka prisijungimus tik svetainėms, kurias prenumeruojate arba renkatės. Kitais atvejais jie ištrinami, kai uždarote puslapį.",
+      "deleteAll": "Ištrinti visus svetainių duomenis",
+      "deleteAllConfirm": "Ištrinti visus svetainių duomenis? Būsite atjungti nuo visų svetainių.",
+      "deleteAllDone": "Visi svetainių duomenys ištrinti",
+      "delete": "Ištrinti",
+      "cancel": "Atšaukti",
+      "gpc": "Prašyti svetainių neparduoti ir nebendrinti mano duomenų",
+      "protectPermissions": "Blokuoti vietovę, kamerą ir mikrofoną",
+      "protectMotion": "Blokuoti judesio jutiklius",
+      "protectAsk": "Klausti prieš tai, kai puslapis atidaro kitą programą",
+      "protectDialogs": "Riboti pasikartojančius puslapio pranešimus",
+      "protectHttps": "Visada naudoti saugius ryšius"
+    },
+    "lang": {
+      "title": "Rodyti šį puslapį kalba",
+      "original": "Originalas",
+      "notOnPhone": "Dar nėra šiame telefone",
+      "getting": "Diegiama {{language}} šiam telefonui",
+      "chipLabel": "Puslapio kalba: {{language}}. Keisti kalbą",
+      "getFailed": "{{language}} neatsisiuntė. Bandykite dar kartą."
+    },
+    "languages": {
+      "row": "Puslapių kalbos",
+      "statement": "Puslapiai šiomis kalbomis verčiami šiame telefone.",
+      "onPhone": "Šiame telefone",
+      "getting": "Diegiama…",
+      "get": "Įdiegti",
+      "downloadAll": "Atsisiųsti visas kalbas · {{size}}",
+      "delete": "Ištrinti {{language}}",
+      "getA11y": "Įdiegti {{language}}"
+    },
+    "bar": {
+      "translating": "Verčiama"
+    },
+    "ask": {
+      "appStore": "Šis puslapis nori atidaryti App Store.",
+      "googlePlay": "Šis puslapis nori atidaryti Google Play.",
+      "whatsapp": "Šis puslapis nori atidaryti WhatsApp.",
+      "phone": "Šis puslapis nori paskambinti telefonu.",
+      "messages": "Šis puslapis nori išsiųsti tekstinę žinutę.",
+      "email": "Šis puslapis nori atidaryti jūsų el. pašto programą.",
+      "payment": "Šis puslapis nori atidaryti mokėjimo programą.",
+      "app": "Šis puslapis nori atidaryti kitą programą.",
+      "download": "Šis puslapis nori atsisiųsti failą.",
+      "open": "Atidaryti",
+      "downloadButton": "Atsisiųsti",
+      "signIn": "Šis puslapis nori prisijungti prie tavęs per Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Atsisiunčiama {{language}}",
+    "gettingAll": "Atsisiunčiamos kalbos · {{done}}/{{total}}",
+    "ready": "{{language}} paruošta",
+    "allReady": "Visos kalbos paruoštos",
+    "failed": "Nepavyko atsisiųsti {{language}}"
+  }
+}

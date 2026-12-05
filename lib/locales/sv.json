@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Du är offline. Visar sparade nyheter, och vi fortsätter att försöka.",
+    "offlineBannerInternetDown": "Ingen internetanslutning. Visar sparade nyheter, och vi fortsätter att försöka.",
+    "offlineBannerServerDown": "Långsam eller ingen anslutning till Mera. Visar sparade nyheter, och vi fortsätter att försöka.",
+    "home": "Hem",
+    "beta": "Beta",
+    "cancel": "Avbryt",
+    "delete": "Ta bort",
+    "save": "Spara",
+    "back": "Tillbaka",
+    "loading": "Laddar...",
+    "tryAgain": "Försök igen",
+    "next": "Nästa",
+    "done": "Klar",
+    "retry": "Försök igen",
+    "ok": "OK",
+    "goBack": "Gå tillbaka",
+    "articles": "Artiklar",
+    "saving": "Sparar...",
+    "copy": "Kopiera",
+    "today": "Idag",
+    "yesterday": "Igår",
+    "dontAskAgain": "Fråga inte igen"
+  },
+  "auth": {
+    "faq": "Vanliga frågor",
+    "identitySwitchFailedTitle": "Vi kunde inte byta konto",
+    "identitySwitchFailedBody": "Ett annat kontos data finns fortfarande på den här enheten. Mera måste rensa den innan du kan gå vidare, och det gick inte den här gången.",
+    "identitySwitchFailedWhy": "Ingenting har raderats än. Datan tillhör det andra kontot, och om du rensar den tas den bort från telefonen för gott om kontot inte har en säkerhetskopia. Din data börjar på nytt när enheten är ren.",
+    "identitySwitchFailedExhausted": "Det fungerade fortfarande inte. Logga ut och börja om för att rensa enheten.",
+    "identitySwitchRetry": "Försök igen",
+    "identitySwitchSignOut": "Logga ut och börja om",
+    "deviceSignInWorking": "Loggar in dig",
+    "deviceSignInFailed": "Något gick fel. Försök igen.",
+    "deviceSignInDenied": "Vi kunde inte verifiera den här enheten. Försök igen.",
+    "tryAgain": "Försök igen",
+    "continue": "Fortsätt",
+    "sourceCode": "Källkod",
+    "differentAccount": {
+      "title": "Logga in med den här telefonen?",
+      "continue": "Ta bort och fortsätt",
+      "useEmail": "Behåll mitt konto",
+      "bodyGeneric": "Vi rensar allt Mera sparar på den här telefonen för det här kontot. Själva kontot raderas inte. Är du säker?"
+    },
+    "track": {
+      "beforeYouStart": "Innan du börjar",
+      "chooseLanguage": "Välj ditt språk",
+      "notHereBody": "Ladda ner språkpaketet, eller använd ett av språken som redan finns här.",
+      "notHereTitle": "{{language}} finns inte på telefonen än",
+      "gettingReadyAndroid": "Laddar ner nu. Håll Mera öppen, det tar en stund.",
+      "downloadFailedBody": "Nedladdningen blev inte klar. Kontrollera anslutningen och försök igen."
+    },
+    "phoneCheckTemporary": "Vi kunde inte kontrollera telefonen just nu. Försök igen om en minut.",
+    "phoneUnsupportedAndroid": "Mera behöver Google Play på telefonen för att logga in dig. Telefoner utan det stöds inte.",
+    "phoneUnsupportedIos": "Den här iPhonen kan inte använda telefoninloggning.",
+    "supportedPhones": "Telefoner som stöds",
+    "phoneNotSupported": "Den här telefonen stöds inte",
+    "deviceNotBound": "Den här telefonen är inte kopplad till ditt konto. Gå tillbaka för att kontakta support eller återställ telefonen.",
+    "firstLaunch": {
+      "iosBanner": "Tryck på Ladda ner och vänta tills det är klart.",
+      "disclaimerBody": "Hej, jag är Mera, och jag hittar nyheterna som är viktiga för dig medan dina privata uppgifter stannar i telefonen.",
+      "disclaimerTerms": "Genom att trycka på Jag godkänner accepterar du användarvillkoren och integritetspolicyn.",
+      "agree": "Jag godkänner",
+      "privacy": "Integritetspolicy",
+      "terms": "Användarvillkor",
+      "faq": "Vanliga frågor",
+      "deviceId": "Telefonens ID används för att hålla ditt konto säkert."
+    }
+  },
+  "account": {
+    "contactSupport": "Kontakta support"
+  },
+  "subscription": {
+    "viewPlans": "Visa abonnemang",
+    "managePlan": "Hantera abonnemang",
+    "activatedTitle": "{{plan}} är aktiv",
+    "activatedBody": "Ditt personliga flöde, din översikt, följda berättelser och chatt är redo.",
+    "planPromo": "Kampanj",
+    "planStarter": "Starter",
+    "planIndividual": "Individuell",
+    "planProfessional": "Professionell",
+    "renewsOn": "Förnyas den",
+    "expiresOn": "Upphör den",
+    "perMonth": "/månad",
+    "lifetime": "Livstid",
+    "customerCenter": "Hantera / avsluta prenumeration",
+    "freePlan": "Gratisabonnemang",
+    "active": "Aktiv",
+    "planPending": "{{plan}} · aktiveras",
+    "analysedForYou": "Läst av Mera",
+    "available24h": "Tillgänglig, senaste 24 timmarna",
+    "discarded": "Kasserad",
+    "promoEndsNoRenew": "Kampanjåtkomst · slutar {{date}}, förnyas inte",
+    "relevantSoFar": "Relevant hittills",
+    "billedAppStore": "Faktureras via App Store. Du kan avsluta när som helst på ditt Apple-konto.",
+    "billedPlayStore": "Faktureras via Google Play. Du kan avsluta när som helst på ditt Google-konto.",
+    "confirmingTitle": "Bekräftar ditt köp",
+    "confirmingBody": "Det tar oftast några sekunder. Du kan vänta här.",
+    "confirmTimeoutTitle": "Vi kunde inte bekräfta ditt köp än",
+    "confirmTimeoutBody": "Om du har betalat, kontakta support så löser vi det.",
+    "checkAgain": "Kontrollera igen",
+    "invoicesAppStore": "Mera kan inte skicka mejl till dig, så Apple skickar dina kvitton och fakturor till mejladressen på ditt Apple-konto.",
+    "invoicesPlayStore": "Mera kan inte skicka mejl till dig, så Google Play skickar dina kvitton till mejladressen på ditt Google-konto.",
+    "planBack": "Ditt abonnemang är tillbaka.",
+    "restoreNoneApple": "Inget abonnemang hittades på det här Apple-kontot.",
+    "restoreNoneGoogle": "Inget abonnemang hittades på det här Google-kontot.",
+    "restoreFailedAppStore": "Kunde inte nå App Store. Försök igen.",
+    "restoreFailedPlayStore": "Kunde inte nå Google Play. Försök igen.",
+    "redeemCode": "Lös in en kod"
+  },
+  "feed": {
+    "allCaughtUp": "Du har koll på allt som påverkar dig.",
+    "pullDownToRetry": "Dra nedåt för att försöka igen",
+    "offlineCached": "Offline: visar sparat innehåll",
+    "newBadge": "NYTT",
+    "newsCluster": "Nyhetskluster",
+    "justNow": "Just nu",
+    "minutesAgo": "{{count}} min sedan",
+    "hoursAgo": "{{count}} tim sedan",
+    "daysAgo": "{{count}} d sedan",
+    "mindfulness": [
+      "Dags att lägga undan telefonen.",
+      "Ta några djupa andetag.",
+      "Ta en paus från skärmen en stund.",
+      "Sträck på kroppen och lossa på musklerna.",
+      "Fundera på att stänga appen och gå ut.",
+      "Drick lite vatten.",
+      "Ge ögonen en paus från telefonen.",
+      "Ring någon du bryr dig om.",
+      "Lägg ifrån dig enheten och gör något kreativt.",
+      "Öva på tacksamhet för dagen.",
+      "Dags för en skärmpaus.",
+      "Lyssna på din favoritmusik.",
+      "Kanske är det dags att lägga telefonen åt sidan.",
+      "Rör på kroppen, på det sätt som känns bra.",
+      "Telefonen finns kvar senare. Var närvarande nu."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Hämtar dagens artiklar till din telefon…",
+            "Förbereder dagens nyheter åt dig…"
+          ],
+          "amberSubline": "Håll gärna den här skärmen öppen."
+        },
+        "downloading": {
+          "headlines": [
+            "Hämtar dagens artiklar till din telefon.",
+            "Artiklarna kommer till din telefon först, innan något väljs ut åt dig."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Samma nyhet dyker ofta upp på en mängd ställen samtidigt.",
+            "Vi väljer en version av varje nyhet så att ditt flöde inte blir repetitivt."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Ordnar ditt flöde.",
+            "Nästan klart. De första korten visas av sig själva."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Letar efter dagens nyheter",
+        "downloading": "Hämtar artiklar",
+        "grouping": "Grupperar dubbletter",
+        "analysing": "Analyserar relevans",
+        "summarising": "Skriver dina skäl",
+        "preparing": "Förbereder ditt flöde"
+      },
+      "downloadProgress": "{{done}} av {{total}} artiklar hämtade",
+      "chunks": {
+        "ready": "{{ready}} av {{total}} analysomgångar klara"
+      },
+      "stageA11y": "Steg {{index}} av {{total}}: {{name}}",
+      "readingProgress": "Läser {{done}} av {{total}} åt dig",
+      "onDeviceReading": "Mera läser nyheterna på den här telefonen.",
+      "writingReasons": "Skriver en kort notering för varje relevant nyhet."
+    },
+    "syncToast": {
+      "relevanceTitle": "Beräknar relevans",
+      "reasonsTitle": "Skriver skäl åt dig",
+      "onDeviceTitle": "Poängsätter på din telefon",
+      "completedTitle": "Klart",
+      "completedMessage": "Ditt flöde är klart"
+    },
+    "analysingProgress": "Analyserar {{done}} av {{total}} artiklar",
+    "statsPublishedPending_one": "{{formatted}} artikel publicerades de senaste 24 timmarna.",
+    "statsPublishedPending_other": "{{formatted}} artiklar publicerades de senaste 24 timmarna.",
+    "statsPublished_one": "{{formatted}} artikel publicerades de senaste 24 timmarna,",
+    "statsPublished_other": "{{formatted}} artiklar publicerades de senaste 24 timmarna,",
+    "statsAnalysed_one": "{{formatted}} analyserades åt dig,",
+    "statsAnalysed_other": "{{formatted}} analyserades åt dig,",
+    "statsRead_one": "och du har läst {{formatted}}.",
+    "statsRead_other": "och du har läst {{formatted}}.",
+    "loadingA11y": "Laddar ditt flöde",
+    "reasonWritingA11y": "skäl skrivs",
+    "findingStories": "Letar efter dina nyheter",
+    "findingStoriesBody": "De visas här så snart de är klara",
+    "processingOffline": "Du är offline. Dina nyheter kommer när du är uppkopplad igen.",
+    "forYouTitle": "För dig",
+    "newStoriesBelowA11y": "Nya nyheter nedanför",
+    "noFactsBody": "Tryck på Mera-knappen och berätta om ditt liv. Då hittar den nyheterna som påverkar dig.",
+    "noteWait": "Vänta medan Mera skriver skälet.",
+    "opened": "Öppnad",
+    "statsSyncAnalysing_one": "{{formatted}} artikel analyseras åt dig,",
+    "statsSyncAnalysing_other": "{{formatted}} artiklar analyseras åt dig,",
+    "statsSyncFrom_one": "från {{formatted}} artikel publicerad de senaste 24 timmarna.",
+    "statsSyncFrom_other": "från {{formatted}} artiklar publicerade de senaste 24 timmarna.",
+    "statsZeroFetched": "Mera kunde inte hämta några artiklar ännu. Den fortsätter att försöka. Om det här fortsätter, kontakta supporten.",
+    "statsZeroAnalysedTail": "men Mera kunde inte analysera några åt dig ännu. Den fortsätter att försöka. Om det här fortsätter, kontakta supporten.",
+    "statsZeroRelevantTail": "men ingen verkar relevant ännu. Granska din profil eller kontakta supporten.",
+    "view": {
+      "a11y": "Vy: {{view}}. Ändra vy",
+      "continuous": "Löpande flöde",
+      "sectioned": "Flöde indelat i avsnitt",
+      "title": "Vy"
+    },
+    "syncFailed": {
+      "start": "Det gick inte att börja uppdatera ditt flöde. Dra nedåt för att försöka igen.",
+      "fetch": "Det gick inte att leta efter nya artiklar. Dra nedåt för att försöka igen.",
+      "check": "Nya artiklar hittades, men det gick inte att kontrollera vilka som är nya. Dra nedåt för att försöka igen.",
+      "download": "Nya artiklar hittades, men det gick inte att hämta dem. Dra nedåt för att försöka igen.",
+      "score": "Nya artiklar hämtades, men det gick inte att avgöra vilka som är viktiga för dig. Dra nedåt för att försöka igen.",
+      "storage": "Nya artiklar hämtades, men det gick inte att spara dem på din telefon. Dra nedåt för att försöka igen.",
+      "session": "Det gick inte att uppdatera ditt flöde eftersom din session har gått ut. Logga in igen för att fortsätta."
+    },
+    "notRead": {
+      "line": "Mera har inte läst den här ännu.",
+      "a11y": "Mera har inte läst den här ännu",
+      "divider": "Där är allt Mera valde ut. Nedan visas artiklar som Mera inte har läst ännu.",
+      "heldToday": "Mera har inte läst den här eftersom dagens läsning är slut. Mera läser igen idag kl. {{time}}.",
+      "heldTomorrow": "Mera har inte läst den här eftersom dagens läsning är slut. Mera läser igen i morgon kl. {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikel som Mera inte har läst",
+      "upgradeTitle_other": "{{formatted}} artiklar som Mera inte har läst",
+      "upgradeBodyStarter_one": "Starter läser {{count}} gång mindre än Individual varje dag.",
+      "upgradeBodyStarter_other": "Starter läser {{count}} gånger mindre än Individual varje dag.",
+      "upgradeBodyIndividual_one": "Professional läser {{count}} gång mer varje dag.",
+      "upgradeBodyIndividual_other": "Professional läser {{count}} gånger mer varje dag."
+    },
+    "show": {
+      "title": "Visa",
+      "all": "Alla",
+      "picks": "Meras val",
+      "unread": "Inte lästa av Mera",
+      "a11y": "Visar {{show}}",
+      "sectionedNote": "Finns i den löpande vyn",
+      "announce_one": "Visar {{show}}, {{formatted}} artikel",
+      "announce_other": "Visar {{show}}, {{formatted}} artiklar",
+      "emptyPicks": "Mera har inte valt något åt dig ännu.",
+      "emptyUnread": "Mera har läst allt här.",
+      "showAll": "Visa alla artiklar",
+      "discarded": "Kasserad av Mera",
+      "emptyDiscarded": "Inget kasserat de senaste 48 timmarna.",
+      "optionA11y_one": "{{show}}, {{formatted}} nyhet",
+      "optionA11y_other": "{{show}}, {{formatted}} nyheter"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera har använt dagens läsning. {{formatted}} artikel nedan är fortfarande oläst. Mera läser igen idag kl. {{time}}.",
+      "waitingToday_other": "Mera har använt dagens läsning. {{formatted}} artiklar nedan är fortfarande olästa. Mera läser igen idag kl. {{time}}.",
+      "waitingTomorrow_one": "Mera har använt dagens läsning. {{formatted}} artikel nedan är fortfarande oläst. Mera läser igen i morgon kl. {{time}}.",
+      "waitingTomorrow_other": "Mera har använt dagens läsning. {{formatted}} artiklar nedan är fortfarande olästa. Mera läser igen i morgon kl. {{time}}.",
+      "bodyToday": "Mera har använt dagens läsning. Mera läser igen idag kl. {{time}}.",
+      "bodyTomorrow": "Mera har använt dagens läsning. Mera läser igen i morgon kl. {{time}}.",
+      "publishedToday_one": "{{formatted}} artikel publicerades idag.",
+      "publishedToday_other": "{{formatted}} artiklar publicerades idag.",
+      "readKept_one": "Mera läste {{read}} och behöll bara {{formatted}} som är viktigt för dig.",
+      "readKept_other": "Mera läste {{read}} och behöll bara {{formatted}} som är viktiga för dig.",
+      "upsell_one": "Uppgradera för att spara ännu mer tid genom att låta Mera läsa även {{formatted}}.",
+      "upsell_other": "Uppgradera för att spara ännu mer tid genom att låta Mera läsa även {{formatted}}.",
+      "tryIndividual_one": "Prova Individual gratis i {{count}} dag",
+      "tryIndividual_other": "Prova Individual gratis i {{count}} dagar"
+    },
+    "noteHeldToday": "Dagens läsning är slut, så Mera skriver den här anledningen efter {{time}} idag.",
+    "noteHeldTomorrow": "Dagens läsning är slut, så Mera skriver den här anledningen efter {{time}} imorgon.",
+    "noteState": {
+      "writing": "Skriver anledningen",
+      "failed": "Kunde inte skriva anledningen",
+      "off": "Anledningar avstängda i inställningarna",
+      "paused": "Anledningar pausade för idag",
+      "discarded": "Kasserad av Mera"
+    },
+    "readyForMore": "Är du redo att läsa mer?",
+    "refreshFeedAction": "Uppdatera ditt flöde",
+    "translationFailed": "Översättningen misslyckades. Starta om appen.",
+    "similarArticles_one": "{{count}} liknande artikel",
+    "similarArticles_other": "{{count}} liknande artiklar",
+    "outage": {
+      "title": "Meras privata AI är nere just nu.",
+      "pausedLabel": "Pausad",
+      "workingLabel": "Igång",
+      "laneScoring": "nya artikelval",
+      "laneChat": "chatt",
+      "laneTopics": "nya ämnen",
+      "working": "bevakade händelser, Världen, Sök, Sparade, ditt flöde",
+      "followedStories": "Bevakade händelser",
+      "world": "Världen",
+      "helpA11y": "Varför är det pausat?",
+      "helpTitle": "Varför är det pausat?",
+      "helpBody": "Mera använder bara krypterad AI och byter inte till en AI som inte kan hålla dina uppgifter privata.",
+      "helpWorking": "Fortfarande igång: bevakade händelser, Världen, Sök, Sparade och faktakontroller.",
+      "helpBack": "Det kommer tillbaka av sig självt.",
+      "helpStatus": "AI-leverantörens status"
+    },
+    "fold": {
+      "endTitle": "Det var allt för nu.",
+      "endBody": "Mera fortsätter läsa i bakgrunden. Kika tillbaka senare."
+    },
+    "moreReports_one": "{{count}} rapport till",
+    "moreReports_other": "{{count}} rapporter till",
+    "homeChipHint": "Berätta för Mera var du bor för att starta ditt flöde.",
+    "statsStories_one": "{{formatted}} artikel för dig,",
+    "statsStories_other": "{{formatted}} artiklar för dig,",
+    "statsSyncStories_one": "{{formatted}} artikel för dig hittills.",
+    "statsSyncStories_other": "{{formatted}} artiklar för dig hittills.",
+    "newStoriesPill_one": "{{count}} ny artikel",
+    "newStoriesPill_other": "{{count}} nya artiklar",
+    "newStoriesPillA11y_one": "Visa {{count}} ny artikel",
+    "newStoriesPillA11y_other": "Visa {{count}} nya artiklar",
+    "bar": {
+      "stories_one": "{{formatted}} artikel för dig",
+      "stories_other": "{{formatted}} artiklar för dig",
+      "cantReach": "Kan inte nå nyheterna"
+    }
+  },
+  "relevance": {
+    "emergency": "Akut",
+    "high": "Hög",
+    "medium": "Med",
+    "low": "Låg",
+    "irrelevant": "Irrelevant",
+    "unprocessed": "Obearbetad",
+    "a11yEmergency": "Akut",
+    "a11yHigh": "Hög prioritet",
+    "a11yMedium": "Medelhög prioritet",
+    "a11yLow": "Låg prioritet"
+  },
+  "aiDisclosure": {
+    "caption": "Anteckning om AI-genererat innehåll",
+    "short": "AI-genererat",
+    "listNote": "Vissa rubriker här är AI-genererade",
+    "allStoryTitles": "Alla artikelrubriker är skrivna av AI"
+  },
+  "articleDetail": {
+    "readArticle": "Läs artikeln",
+    "readOn": "Läs på {{publication}}",
+    "relatedArticles": "Relaterad bevakning",
+    "articleUnavailable": "Den här artikeln är inte längre tillgänglig",
+    "storyUnavailable": "Den här händelsen är inte längre tillgänglig",
+    "failedToLoad": "Kunde inte läsa in artikeln",
+    "articleNotFound": "Artikeln hittades inte",
+    "offlineUnavailable": "Du är offline och den här artikeln är inte sparad för läsning offline",
+    "share": "Dela",
+    "shareVia": "Delad via {{downloadUrl}}",
+    "sourceCountryGlobal": "Världen",
+    "sourceCountryA11y": "Källans land: {{country}}. Tryck för att visa landet, tryck sedan på namnet för att se dess publikationer.",
+    "linkUnavailable": "Den här länken kan inte öppnas säkert, så den är inte tillgänglig här.",
+    "relatedFromSubscriptions": "Från dina prenumerationer",
+    "relatedLoadFailed": "Kunde inte läsa in relaterade artiklar.",
+    "youCameFromHere": "Du kom hit ifrån",
+    "readOnGoogleTranslate": "Läs på Google Översätt",
+    "readOnGoogleTranslateA11y": "Läs på Google Översätt, öppnas utanför Mera",
+    "translationWarning": "Delar av den här sajten kan vara oöversatta."
+  },
+  "factCheck": {
+    "actionA11y": "Sök efter publicerade faktakontroller om den här händelsen",
+    "claimProposalTitle": "Faktakontrollera påståendet?",
+    "actionCheckClaim": "Kontrollera påståendet",
+    "actionCheckArticle": "Kontrollera hela artikeln",
+    "optionWholeArticle": "Hela artikeln",
+    "chatSeed": "Vad i den här händelsen kan faktakontrolleras?",
+    "chipQuickFactCheck": "Snabb faktakontroll",
+    "quickRunning": "Söker på webben…",
+    "quickAnswered": "Det här hittade en snabb webbsökning:",
+    "quickNothingFound": "Sökningen gav inget om detta. Det betyder inte att det är falskt. Det kan bara vara nytt, nischat eller inte särskilt täckt på nätet.",
+    "quickCouldNotSearch": "Mera kunde inte söka på webben just nu, så det här är inget svar. Försök igen om en stund.",
+    "quickFailed": "Mera hittade viss information men kunde inte sammanställa ett svar den här gången. Försök igen om en stund.",
+    "quickDisclaimer": "Det här är en snabb webbsökning, inte en kontroll av en faktakontrollorganisation, och den sparas inte. För en grundlig kontroll med namngivna källor, välj \"Hela artikeln\".",
+    "quickArticleSending": "Skickar förfrågan…",
+    "quickArticleRequested": "Begäran skickad. Mera granskar hela artikeln, och resultatet visas under Faktagranskningar i Biblioteket.",
+    "quickArticleFailed": "Mera kunde inte bekräfta att begäran gick igenom. Försök igen om en stund.",
+    "title": "Faktagranskningar",
+    "explainer": "Mera faktagranskar inte nyheterna själv. Den söker efter det som etablerade faktagranskande organisationer redan har publicerat om just den här historien.",
+    "checking": "Söker efter publicerade faktagranskningar…",
+    "queued": "Den här kontrollen fortsätter att köra i bakgrunden. Du kan lämna artikeln.",
+    "queuedHint": "När den är klar visas resultatet här och under Faktagranskningar i Biblioteket.",
+    "stillChecking": "Det tar längre tid än vanligt. Kontrollen pågår fortfarande i bakgrunden, så titta igen senare under Faktagranskningar i Biblioteket.",
+    "blocked": "Den här historien kunde inte sökas efter.",
+    "checkedByRelatedNote": "Dessa kommer från en nyckelordssökning och kan handla om en annan historia. Öppna en för att kontrollera.",
+    "noCheckedBy": "Vi hittade ingen publicerad faktagranskning om den här historien. Det betyder inte att historien är fel. De flesta nyheter faktagranskas aldrig.",
+    "checkedByUnavailable": "Vi kunde inte kontrollera om någon faktagranskande organisation har publicerat om den här historien. Det är något annat än att ingen har gjort det. Nedan är vad den bredare sökningen hittade.",
+    "searchFoundEmpty": "Sökningen gav inte tillräckligt med underlag för Mera att sammanfatta här.",
+    "organisationA11y": "Öppna {{organisation}}s faktagranskning, betygsatt {{rating}}, i appens webbläsare",
+    "citationA11y": "Öppna källan {{source}} i appens webbläsare",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Faktagranskning begärd. Kontrollera för resultatet",
+    "actionA11yDone": "Faktagranskningen är klar. Resultatet visas nedan",
+    "claimsHeading": "Kontrollerade påståenden",
+    "citationsHeading": "Använda källor",
+    "noCitations": "Den här kontrollen hänvisade inte till några specifika sidor. Sökningen misslyckades inte, men läs sammanfattningen med extra försiktighet.",
+    "disclaimer": "Det här är Meras egen tolkning av en webbsökning, skriven av AI. Den kan vara fel eller ofullständig, så läs källorna innan du litar på den.",
+    "dashboard": {
+      "listTitle": "Faktagranskningar",
+      "untitled": "Historia utan titel",
+      "deleteA11y": "Ta bort den här faktagranskningen",
+      "openA11y": "Öppna den här artikeln",
+      "articleGone": "Artikeln har gått ut, så den går inte att öppna. Faktagranskningen vi hittade finns kvar här.",
+      "couldNotCheck": "Vi kunde inte kontrollera vem som har publicerat om detta. Tryck för att se vad sökningen ändå hittade.",
+      "noneFound": "Inga publicerade faktagranskningar hittades"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Stämmer med källorna",
+        "detail": "Källorna som sökningen hittade säger i stort sett samma sak. Det är inget bevis för att det är sant, bara att ingenting som motsäger det hittades."
+      },
+      "disputed": {
+        "label": "Källorna går isär",
+        "detail": "Sökningen hittade källor som motsäger delar av den här historien. Läs dem och bedöm själv."
+      },
+      "unsupported": {
+        "label": "Inget stöd hittades",
+        "detail": "Sökningen hittade inget som bekräftar detta. Det kan helt enkelt betyda att historien är ny eller nischad, och det gör den inte falsk."
+      },
+      "mixed": {
+        "label": "Delvis i linje",
+        "detail": "Vissa delar stämmer med det sökningen hittade och andra gör det inte. Anteckningarna för varje påstående visar vilka."
+      },
+      "unverifiable": {
+        "label": "Kunde inte bekräftas",
+        "detail": "Sökningen hittade inte tillräckligt för att bekräfta eller motsäga historien. Det är inte ett besked om att den är fel."
+      },
+      "unknown": {
+        "label": "Inget tydligt svar",
+        "detail": "Sökningen avslutades utan en slutsats vi kan sammanfatta. Källorna nedan är de som den tittade på."
+      }
+    },
+    "assessment": {
+      "supported": "Stöds av källor",
+      "disputed": "Källorna går isär",
+      "unsupported": "Inget stöd hittades",
+      "unverifiable": "Kunde inte bekräftas",
+      "unknown": "Oklart"
+    },
+    "collapseA11y": "Dölj den här faktagranskningen",
+    "expandA11y": "Visa den här faktagranskningen",
+    "notify": {
+      "title": "Faktagranskningen är klar",
+      "bodyFound": "Faktagranskare har publicerat om \"{{title}}\".",
+      "bodyNone": "Inga publicerade faktagranskningar än om \"{{title}}\".",
+      "bodyUnavailable": "Mera kunde inte slutföra kontrollen av \"{{title}}\".",
+      "open": "Öppna artikeln",
+      "bodyFoundUntitled": "Faktagranskare har publicerat om artikeln du frågade om.",
+      "bodyNoneUntitled": "Inga publicerade faktagranskningar än om artikeln du frågade om.",
+      "bodyUnavailableUntitled": "Mera kunde inte slutföra kontrollen av artikeln du frågade om."
+    },
+    "panelTitle": "Faktagranskning",
+    "publishedHeading": "Publicerade faktagranskningar",
+    "meraFoundHeading": "Det Mera hittade",
+    "sourcesCount_one": "{{count}} källa",
+    "sourcesCount_other": "{{count}} källor",
+    "showMoreSources": "Visa {{count}} till",
+    "again": "Faktagranska igen",
+    "checkedRecently": "Nyligen kontrollerad",
+    "againHint": "Faktagranskare publicerar ofta några dagar efter en händelse. Om du kontrollerar igen letar den efter något nytt.",
+    "share": {
+      "aiSummary": "Meras AI-sammanfattning (skriven av AI, kan vara fel)",
+      "sources": "Källor",
+      "rated": "{{organisation}} betygsatte den {{rating}}",
+      "ratedSaid": "{{organisation}} betygsatte den {{rating}}: “{{summary}}”",
+      "footer": "Kontrollerad {{date}}. Delad via {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Utgivare",
+    "noPublishers": "Inga utgivare för det här landet",
+    "noArticlesFound": "Inga artiklar hittades",
+    "topHeadlines": "Största rubrikerna",
+    "badgeGovernment": "Statlig källa",
+    "badgeRegulator": "Officiell myndighet"
+  },
+  "tabs": {
+    "deck": "Flöde",
+    "profile": "Profil",
+    "settings": "Inställningar",
+    "world": "Världen",
+    "library": "Bibliotek",
+    "you": "Du",
+    "exploreTitle": "Utforska"
+  },
+  "swipeFeed": {
+    "askMera": "Fråga Mera",
+    "chatHandoffDislike": "Jag gillade inte den här historien: {{path}}.",
+    "chatHandoffDislikeNoPath": "Jag gillade inte den här historien. Hjälp mig att se färre sådana."
+  },
+  "explore": {
+    "serverUnavailable": "Mera går inte att nå just nu. Försök igen om en stund.",
+    "searchNotSubscribed": "Sökning kräver ett aktivt abonnemang",
+    "window": {
+      "label24": "24 h",
+      "label48": "48 h",
+      "a11y24": "Nyheter från de senaste 24 timmarna",
+      "a11y48": "Nyheter från de senaste 48 timmarna",
+      "label6": "6 h",
+      "label12": "12 h",
+      "a11y6": "Nyheter från de senaste 6 timmarna",
+      "a11y12": "Nyheter från de senaste 12 timmarna"
+    },
+    "topicFilter": {
+      "pill": "Alla",
+      "pillA11y": "Ämnesfilter, {{topic}}. Dubbeltryck för att ändra.",
+      "clearA11y": "Rensa ämnesfilter",
+      "sheetTitle": "Visa nyheter om",
+      "all": "Alla ämnen",
+      "fallback": "Inga nyheter om {{topic}} just nu, så här visas alla ämnen.",
+      "count_one": "{{count}} nyhet om {{topic}}",
+      "count_other": "{{count}} nyheter om {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Konst och nöje",
+      "autos_vehicles": "Bilar och fordon",
+      "beauty_fitness": "Skönhet och träning",
+      "books_literature": "Böcker och litteratur",
+      "business_industrial": "Näringsliv",
+      "computers_electronics": "Datorer och elektronik",
+      "finance": "Ekonomi",
+      "food_drink": "Mat och dryck",
+      "games": "Spel",
+      "health": "Hälsa",
+      "hobbies_leisure": "Hobby och fritid",
+      "home_garden": "Hem och trädgård",
+      "internet_telecom": "Internet och telekom",
+      "jobs_education": "Jobb och utbildning",
+      "law_government": "Politik och förvaltning",
+      "news": "Allmänna nyheter",
+      "people_society": "Människor och samhälle",
+      "pets_animals": "Husdjur och djur",
+      "real_estate": "Fastigheter",
+      "science": "Vetenskap",
+      "sensitive_subjects": "Konflikter och katastrofer",
+      "shopping": "Shopping",
+      "sports": "Sport",
+      "travel_transportation": "Resor och transport"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Rubriker från världen",
+    "headlineSectionCountry": "Rubriker från {{country}}",
+    "nextSection": "Nästa: {{title}}",
+    "sectionPrefix": "Nyheter om:",
+    "emptySection": {
+      "awaiting": "Letar efter nyheter om detta. De dyker upp efter nästa uppdatering.",
+      "none": "Ingen nyhet här passar tillräckligt bra än för att visas."
+    },
+    "sectionViewAll_one": "Visa {{count}} nyhet",
+    "sectionViewAll_other": "Visa alla {{count}} nyheter"
+  },
+  "feedStatus": {
+    "idle": "Uppdaterat",
+    "stage": "Steg",
+    "cloudProgress": "Poängsätter i molnet",
+    "expandA11y": "Visa detaljer om flödesstatus",
+    "modeProcessing": "Uppdaterar ditt flöde",
+    "modeError": "Problem med flödet",
+    "modeLimited": "Mera har använt dagens läsning",
+    "syncDoneA11y": "Ditt flöde är uppdaterat.",
+    "collapseA11y": "Dölj detaljer om flödesstatus",
+    "deviceProgress": "Poängsätter på enheten",
+    "published": "Publicerade",
+    "analysed": "Analyserade",
+    "relevant": "Relevanta hittills",
+    "lastProcessed": "Senast bearbetad",
+    "funnelPublished": "Publicerade idag",
+    "funnelRead": "Lästa av Mera",
+    "funnelKept": "Värda din tid",
+    "funnelWaiting": "Väntar på Mera",
+    "readsAgain": "Mera läser igen kl. {{time}}.",
+    "readsAgainOrIndividual": "Mera läser igen kl. {{time}}, eller nu med Individual.",
+    "tryNow": "Testa nu",
+    "seePlans": "Se abonnemang",
+    "readOnPhone": "Läs på den här telefonen i stället",
+    "readingAgainA11y": "Mera läser igen."
+  },
+  "trackedStories": {
+    "followChatIntro": "Berätta vad du vill följa, så fixar jag det.",
+    "emptyTitle": "Inga berättelser följs ännu",
+    "title": "Följda berättelser",
+    "trackAction": "Följ berättelse",
+    "untrackAction": "Sluta följa",
+    "updatesBadge": "{{count}} nya",
+    "updatesBadge_one": "{{count}} ny",
+    "updatesBadge_other": "{{count}} nya",
+    "endedLabel": "Avslutad",
+    "emptyCta": "Gå till flödet",
+    "trackChatSeed": "Jag vill följa den här berättelsen.",
+    "alreadyTrackingTitle": "Du följer redan den här",
+    "alreadyTrackingBody": "Du kan inte följa samma berättelse två gånger. Om du slutar följa den raderas allt som sparats för den.",
+    "goToStoryAction": "Gå till berättelsen",
+    "removeMemberAction": "Hör inte till den här berättelsen",
+    "removeMemberConfirmTitle": "Ta bort den här artikeln?",
+    "removeMemberConfirmBody": "Artikeln tas bort från berättelsens tidslinje. Mera fortsätter att följa berättelsen i sig.",
+    "timelineLoadFailed": "Det gick inte att ladda den här berättelsen. Dra nedåt för att försöka igen.",
+    "deleteFailed": "Det gick inte att sluta följa berättelsen. Försök igen.",
+    "removeFailed": "Det gick inte att ta bort artikeln från berättelsen. Försök igen.",
+    "emptyBodyMera": "Följ vad du vill: ett lag, en artist, en långvarig historia. Det är gratis och obegränsat, och ingen AI läser följda berättelser. Tryck på Mera-knappen för att börja.",
+    "followedSince": "Följs sedan {{date}}",
+    "learnAbout": "Läs mer om Berättelser",
+    "nextNote": "Mera lägger till ny bevakning här när berättelsen utvecklas.",
+    "stopFollowing": "Sluta följa",
+    "stopFollowingConfirmBody": "Mera slutar lägga till bevakning här och tar bort det som sparats för berättelsen.",
+    "stopFollowingConfirmTitle": "Vill du sluta följa berättelsen?",
+    "updatedAgo": "uppdaterad {{time}}",
+    "articlesCount_one": "{{count}} artikel",
+    "articlesCount_other": "{{count}} artiklar",
+    "cardTitle": "Välj berättelser att följa",
+    "moreOptions": "Fler alternativ",
+    "moreOptionsLoading": "Letar efter fler alternativ",
+    "moreOptionsAdded_one": "Lade till 1 alternativ till",
+    "moreOptionsAdded_other": "Lade till {{count}} alternativ till",
+    "moreOptionsNone": "Inga nya alternativ för den här berättelsen",
+    "moreOptionsFailed": "Det gick inte att ladda fler alternativ. Försök igen.",
+    "follow": "Följ",
+    "followTicked_one": "Följ 1 berättelse",
+    "followTicked_other": "Följ {{count}} berättelser",
+    "tryAgain": "Försök igen",
+    "rowFollowing": "Följer",
+    "rowAlready": "Följer redan",
+    "rowFailed": "Kunde inte följa",
+    "followingAll_one": "Följer 1 berättelse",
+    "followingAll_other": "Följer {{count}} berättelser",
+    "followingSome_one": "Följer {{done}} av {{count}} berättelse",
+    "followingSome_other": "Följer {{done}} av {{count}} berättelser",
+    "followFailedAll": "Kunde inte följa dessa berättelser. Kontrollera din anslutning och försök igen.",
+    "optionsExpired": "Alternativen har gått ut",
+    "followingBusy": "Följer…",
+    "seeFollowedStories": "Visa berättelser du följer",
+    "wideNetLine": "Några artiklar här kanske inte passar.",
+    "wideNetTitle": "Vissa artiklar kanske inte passar",
+    "wideNetBody": "Mera söker brett, så några artiklar här kan vara bara löst kopplade. Vi visar hellre en extra än missar en som är viktig.",
+    "wideNetRemove": "Om du vill ta bort en, öppna dess meny och välj {{action}}.",
+    "wideNetShowLess": "Visa mindre",
+    "composerPlaceholder": "Vad ska jag hålla koll på?",
+    "followCardLine": "Den här är bra att följa. Markera det du vill ha så hamnar nya artiklar under Följda berättelser.",
+    "addToProfile": "Lägg till i min profil istället",
+    "impactQuestion": "Innan jag lägger till den, hur påverkar den dig? Meras AI använder det för att avgöra hur viktig en artikel är för dig. Om den inte påverkar dig personligen rekommenderar jag att du bara följer den som en berättelse.",
+    "addAnyway": "Lägg till ändå",
+    "addedToProfile": "Tillagd i din profil",
+    "optionAsWritten": "{{phrase}}, som du skrev det",
+    "optionSpellingFixed": "{{phrase}}, med rättad stavning",
+    "regenerateWithWeb": "Generera om med webbsökning",
+    "regenerateLoading": "Söker på webben efter nya alternativ",
+    "regenerateDone": "Alternativen uppdaterades från webben"
+  },
+  "notificationCenter": {
+    "title": "Notiser",
+    "empty": "Du har inget nytt",
+    "dailyLimitTitle": "Mera har använt dagens läsning",
+    "dailyLimitBody": "Mera läser för dig igen efter den dagliga återställningen.",
+    "emptyBody": "Allt som kräver din uppmärksamhet, som en profilrensning eller en fråga från Mera, visas här.",
+    "settingsLink": "Aviseringsinställningar",
+    "help": {
+      "title": "Om notiser",
+      "body": "Mera lämnar anteckningar här om ditt flöde: en faktakontroll du bett om är klar, din dagliga flödesjustering, tips för att städa upp eller finjustera din profil och frågor från Mera-teamet. De sparas bara på den här telefonen i 90 dagar, och en prick betyder att något är oläst. Nyhetsaviseringar visas inte här. Du ställer in deras tider i Inställningar, under Notiser."
+    },
+    "ageNow": "nu",
+    "ageMinutes": "{{n}} min",
+    "ageHours": "{{n}} t",
+    "ageDays": "{{n}} d",
+    "update": {
+      "availableTitle": "Uppdatering klar",
+      "availableBody": "Starta om nu, eller så uppdaterar Mera nästa gång du öppnar appen.",
+      "restart": "Starta om",
+      "updatedTitle": "Mera uppdaterades",
+      "updatedBody": "Tryck för att se vad som är nytt.",
+      "notesTitle": "Vad är nytt",
+      "notesEmpty": "Rättelser och förbättringar.",
+      "seeWhatsNew": "Se vad som är nytt",
+      "heldDraft": "Skicka eller rensa det du skrev, och tryck sedan på Starta om.",
+      "heldReply": "Mera är redo att starta om när svaret är klart.",
+      "heldBusy": "Avsluta det du gör, och tryck sedan på Starta om.",
+      "storyGone": "Den berättelsen finns inte längre.",
+      "publicationGone": "Den publikationen finns inte längre.",
+      "notNow": "Inte nu"
+    },
+    "rowUnreadA11y": "{{title}}, oläst, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "ett annat språk",
+    "showOriginal": "Visa original",
+    "showTranslation": "Visa översättning"
+  },
+  "onboarding": {
+    "stepOf": "Steg {{current}} av {{total}}",
+    "notificationsOn": "Notiser är på",
+    "turnOn": "Slå på notiser",
+    "sourcesFind": "Hitta en publikation",
+    "homeChip": "Jag bor i {{country}}",
+    "homeChipThe": "Jag bor i {{country}}",
+    "v2": {
+      "top": {
+        "back": "Tillbaka",
+        "step": "Steg {{current}} av {{total}}",
+        "skip": "Hoppa över",
+        "hideKeyboard": "Dölj tangentbordet",
+        "continue": "Fortsätt"
+      },
+      "country": {
+        "sentence": "Jag bor i {blank}",
+        "field": "Land",
+        "noMatch": "Inget land hittades",
+        "saveFailed": "Kunde inte spara ditt land. Försök igen."
+      },
+      "follow": {
+        "sentence": "Jag vill följa {blank}",
+        "field": "En berättelse att följa",
+        "pickOne": "Välj den du menar.",
+        "saveFailed": "Kunde inte följa den. Prova en annan.",
+        "sentenceMore": "Låt oss lägga till en till. Jag vill följa {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Föreslagen av Mera",
+        "sentence": "Om mig: {blank}",
+        "field": "Ett faktum om dig",
+        "saveFailed": "Kunde inte spara det här faktumet. Försök igen.",
+        "sentenceMore": "Låt oss lägga till en till. Om mig: {blank}"
+      },
+      "sources": {
+        "sentence": "Publikationer jag litar på {blank}",
+        "field": "En publikation du läser",
+        "cantFind": "Hittar du inte en publikation du läser? Nya läggs till hela tiden, och du kan be om en i appen.",
+        "pickA11y": "Lägg till {{name}} i dina källor",
+        "unpickA11y": "Ta bort {{name}} från dina källor",
+        "placeholder": "en publikation"
+      },
+      "notify": {
+        "sentence": "Påminn mig om att ta del av nyheterna kl.",
+        "add": "Lägg till",
+        "addA11y": "Lägg till en tid",
+        "remove": "Ta bort {{time}}",
+        "hour": "Timme",
+        "denied": "Notiser är avstängda för Mera News i telefonens inställningar.",
+        "chipA11y": "{{time}}, redigera",
+        "chipEditingA11y": "{{time}}, redigerar"
+      },
+      "news": {
+        "world": "Några rubriker från {{place}}",
+        "retry": "Försök igen",
+        "reading": "Mera läser",
+        "stillReading": "Mera läser fortfarande. Skälen kommer att finnas i ditt flöde.",
+        "moreInFeed": "Mer nyheter för dig finns i ditt flöde.",
+        "readLater": "Du kan läsa detta och mer när du har slutfört introduktionen.",
+        "aroundWorld": "runt om i världen",
+        "heading": "Några rubriker",
+        "fetching": "Hämtar nyheter",
+        "scoring": "Poängsätter artiklar",
+        "reasons": "Skriver skäl",
+        "worldIntro": "Så här kommer dina nyheter att se ut.",
+        "watchingStory": "Mera kommer att fortsätta bevaka den här historien åt dig.",
+        "watchingNews": "Mera kommer att fortsätta bevaka nyheterna åt dig."
+      },
+      "followIntro": {
+        "line": "Låt oss börja med att följa en berättelse, så fångar jag upp varje artikel som matchar den, var den än publiceras.",
+        "continue": "Fortsätt"
+      },
+      "moments": {
+        "firstFollow": "Fantastiskt, du följde din första historia!",
+        "firstFact": "Fantastiskt, du lade till ditt första faktum!",
+        "secondFollow": "Fantastiskt, du följde din andra historia!",
+        "secondFact": "Fantastiskt, du lade till ditt andra faktum!"
+      },
+      "factsIntro": {
+        "line": "För att hitta viktiga nyheter som du ännu inte letar efter, låt oss lägga till några fakta om dig.",
+        "continue": "Fortsätt"
+      },
+      "recap": {
+        "line": "Fantastiskt! Du följde {{stories}} och lade till {{facts}}. Vill du lägga till fler fakta eller följa fler historier trycker du på Mera-knappen var som helst i appen. Nu gör vi din upplevelse ännu mer din egen.",
+        "stories_one": "{{count}} historia",
+        "stories_other": "{{count}} historier",
+        "facts_one": "{{count}} faktum",
+        "facts_other": "{{count}} fakta",
+        "continue": "Fortsätt"
+      },
+      "topics": {
+        "line": "Mera kommer att bevaka dessa åt dig",
+        "thinking": "Mera letar efter ämnen"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Aviseringar",
+    "permissionDenied": "Om du tidigare nekat behörighet för aviseringar behöver du aktivera dem i enhetens inställningar.",
+    "openDeviceSettings": "Öppna enhetsinställningar",
+    "loadFailedTitle": "Inläsningen misslyckades",
+    "loadFailedDescription": "Det gick inte att läsa in inställningarna för aviseringar.",
+    "permissionRequiredTitle": "Behörighet krävs",
+    "permissionRequiredDescription": "Aktivera aviseringar i appen Inställningar på enheten, under Mera.",
+    "setupFailedTitle": "Konfigurationen misslyckades",
+    "setupFailedDescription": "Det gick inte att registrera dig för pushaviseringar. Försök igen.",
+    "enabledTitle": "Aviseringar aktiverade",
+    "enabledDescription": "Du får nu personliga nyhetsuppdateringar!",
+    "disabledTitle": "Aviseringar inaktiverade",
+    "disabledDescription": "Du kommer inte längre att få pushaviseringar.",
+    "updateFailedTitle": "Uppdateringen misslyckades",
+    "updateFailedDescription": "Det gick inte att stänga av aviseringar. Försök igen.",
+    "saveFailedTitle": "Sparandet misslyckades",
+    "saveFailedDescription": "Det gick inte att spara dina inställningar. Försök igen.",
+    "savedInline": "Sparat",
+    "selectedLabel": "Vald",
+    "format24h": "24h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Ett faktum togs bort",
+    "factRemovedBody": "Mera kunde inte hitta nyhetsämnen för \"{{statement}}\", så det här faktumet togs bort. Det används inte längre i chatten eller i ditt flöde. Du kan lägga till det igen med annan formulering.",
+    "factRemovedAction": "Lägg till igen",
+    "factRemovedDraft": "Kom ihåg detta om mig: {{statement}}"
+  },
+  "language": {
+    "title": "Språk",
+    "restartRequired": "Appen måste startas om",
+    "restartDescription": "Appen behöver starta om för att språkändringen ska gälla.",
+    "restart": "Starta om nu",
+    "later": "Senare",
+    "translationUnavailableTitle": "Översättning inte tillgänglig",
+    "translationUnsupportedOnThisIos": "Din version av iOS kan inte översätta till {{language}}, så engelska visas i stället. Om du uppdaterar iOS blir det möjligt.",
+    "switchingCancel": "Avbryt språkbytet",
+    "switchFailedTitle": "Det gick inte att byta till {{language}}",
+    "switchFailedBody": "Språkpaketet för {{language}} kunde inte förberedas, så du använder fortfarande {{previous}}. Det kan fortfarande laddas ner. Försök igen om en stund.",
+    "switchTimedOutBody": "Det tar för lång tid att förbereda {{language}}, så du använder fortfarande {{previous}}. Nedladdningen kan slutföras i bakgrunden. Försök igen strax.",
+    "switchUnsupportedBody": "Den här versionen av iOS kan inte översätta till {{language}}, så du använder fortfarande {{previous}}.",
+    "switchDeviceUnsupportedBody": "Den här enheten kan inte översätta nyhetsartiklar till något språk, så appen använder engelska. {{language}} skulle lämna artiklarna oöversatta.",
+    "translationUnavailableOnThisDevice": "Den här enheten kan inte översätta nyhetsartiklar till {{language}}. Engelska visas i stället.",
+    "phoneGuideBody": "Det går inte att översätta artiklar till ditt språk? Lägg först till språket i telefonens inställningar.",
+    "phoneGuideWatch": "Watch"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Verifiera attestering",
+    "attestationVerifyButton": "Kör verifiering",
+    "attestationVerifying": "Verifierar…",
+    "attestationRerun": "Kör igen",
+    "attestationVerdictFailed": "Verifieringen misslyckades",
+    "attestationVerdictIncomplete": "Delvis verifierad",
+    "attestationVerdictVerified": "Verifierad",
+    "attestationVerdictFailedDetail": "Något stämde inte. Dina data är fortfarande krypterade, men hårdvaran kunde inte bekräftas.",
+    "attestationVerdictIncompleteDetail": "Alla kontroller vi gör godkändes. Vissa kontroller görs inte alls, och de visas nedan som ej kontrollerade.",
+    "attestationError": "Det gick inte att hämta en attesteringsrapport. Kontrollera anslutningen och försök igen.",
+    "attestationNotRunYet": "Inte kört ännu.",
+    "attestationFailOpenNotice": "Resultaten visas för insyn och blockerar inget ännu.",
+    "attestationCheckQuoteStructure": "Quote har korrekt Intel TDX-struktur",
+    "attestationCheckReportDataKey": "Krypteringsnyckeln är inbäddad i quote",
+    "attestationCheckFreshness": "Quote är färsk (inte en upprepning)",
+    "attestationCheckSigningAlgo": "Signeringsalgoritmen matchar nyckeln",
+    "attestationCheckQeReportSignature": "Quoting enclave signerad av Intel",
+    "attestationCheckAttestationKeyBinding": "Signeringsnyckeln kopplad till quoting enclave",
+    "attestationCheckQuoteSignature": "Quote-signaturen är giltig",
+    "attestationCheckPckChain": "Intels certifikatkedja är giltig",
+    "attestationCheckRootCaPin": "Kedjan är förankrad i Intels rotcertifikat",
+    "attestationCheckTcbStatus": "Plattformens patchnivå är aktuell",
+    "attestationCheckGpuAttestation": "GPU-attestering",
+    "attestationNotCheckedLabel": "ej kontrollerad",
+    "attestationGpuNotice": "NVIDIAs signerade resultat visar att äkta NVIDIA-GPU:er svarade på den här kontrollen. Det visar inte att dessa GPU:er är kopplade till den säkra hårdvaran.",
+    "attestationScopeNotice": "Det här kontrollerar den molnbaserade AI som Mera använder just nu. Ett godkänt resultat här täcker inte varje förfrågan som Mera gör.",
+    "title": "Mera Protocol",
+    "webSearchTitle": "Webbsökning i chatten",
+    "extractedMetadataPanelHeading": "Extraherad metadata",
+    "extractedMetadataEventTypeLabel": "Händelsetyp",
+    "extractedMetadataPlacesLabel": "Platser",
+    "extractedMetadataEntitiesLabel": "Entiteter",
+    "extractedMetadataCaption": "AI-extraherat, inte bekräftad fakta",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15-chip eller nyare",
+    "modeUpdatedOnDeviceTitle": "Bytte till på enheten",
+    "modeUpdatedOnDeviceDescription": "Mera AI körs nu i din telefon. Nyheterna kommer fortfarande från Meras servrar.",
+    "modeUpdatedCloudTitle": "Bytte till moln",
+    "modeUpdatedCloudDescription": "Mera Protocol använder nu krypterad molnbearbetning från början till slut.",
+    "settingUpdateFailedTitle": "Uppdateringen misslyckades",
+    "settingUpdateFailedDescription": "Det gick inte att uppdatera bearbetningsläget. Försök igen.",
+    "deleteFailedTitle": "Det gick inte att ta bort",
+    "deleteFailedDescription": "Modellen togs inte bort. Försök igen.",
+    "loadFailedDescription": "Det gick inte att läsa in inställningarna för Mera Protocol.",
+    "loadFailedTitle": "Inläsningen misslyckades",
+    "speedTitle": "Hastighet på den här enheten",
+    "speedResetNote": "Mätt vid din senaste synkning. Rensas när appen startas om.",
+    "bgRefreshTitle": "Uppdatering i bakgrunden",
+    "bgRefreshCloudIos": "Mera hämtar nya artiklar medan appen är stängd och börjar rangordna dem åt dig. Din telefon bestämmer när det sker. Det kanske inte körs i energisparläget eller när Uppdatera appar i bakgrunden är avstängt. Använder lite batteri och data, och en del av Meras dagliga läsning för dig. Detta ändrar inte säkerhetskopian. Inget delas utöver det Mera redan använder när appen är öppen.",
+    "bgRefreshCloudAndroid": "Mera hämtar nya artiklar medan appen är stängd och börjar rangordna dem åt dig. Din telefon bestämmer när det sker. Det kanske inte körs när batterisparläget är på. Använder lite batteri och data, och en del av Meras dagliga läsning för dig. Detta ändrar inte säkerhetskopian. Inget delas utöver det Mera redan använder när appen är öppen.",
+    "bgRefreshOnDevice": "Mera hämtar nya artiklar medan appen är stängd. Din telefon rangordnar dem när du öppnar appen. Använder lite batteri och data. Detta ändrar inte säkerhetskopian.",
+    "cantRun": "Den här telefonen klarar inte det",
+    "chatGroup": "Chatt",
+    "encrypted": "Krypterat. Mera kan inte läsa det.",
+    "webSearchShort": "Bara sökorden lämnar din telefon, via Meras server. Sökmotorn får aldrig veta vem du är.",
+    "whileClosed": "När Mera är stängd",
+    "modelRowReady": "{{name}}, {{size}}, nedladdad",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licens: Apache 2.0",
+    "downloadAction": "Ladda ner ({{size}})",
+    "downloadingOf": "Laddar ner {{done}} av {{total}} GB",
+    "cancelDownloadAction": "Avbryt nedladdningen",
+    "tryAgain": "Försök igen",
+    "cellularTitle": "Ladda ner via mobildata?",
+    "cellularBody": "Detta använder {{size}} data.",
+    "cellularConfirm": "Ladda ner",
+    "cellularWait": "Vänta på Wi-Fi",
+    "freeUpToDownload": "Frigör {{size}} för att ladda ner.",
+    "errorFinish": "Nedladdningen blev inte klar. Försök igen.",
+    "errorFile": "En del av nedladdningen kom inte fram korrekt. Försök igen.",
+    "errorSpace": "Inte tillräckligt med utrymme. Frigör {{size}} och försök igen.",
+    "speedRanking": "Rangordning: {{seconds}} s per artikel",
+    "speedNotes": "Skäl: {{seconds}} s per artikel",
+    "nativeDeviceNotEligible": "Den här telefonen stöder inte {{name}}.",
+    "nativeNotEnabled": "Aktivera {{name}} i Inställningar för att använda det.",
+    "nativeNotReady": "{{name}} håller fortfarande på att förberedas. Försök igen senare.",
+    "nativeAppLanguage": "{{name}} stöder inte Meras språk just nu.",
+    "nativeDeviceLanguage": "{{name}} stöder inte telefonens språk ännu.",
+    "nativeOsTooOld": "{{name}} kräver en nyare version av telefonens programvara.",
+    "nativeUnknown": "{{name}} är inte tillgänglig just nu.",
+    "speedLoad": "Laddningstid: {{seconds}} s",
+    "speedRefused_one": "{{name}} avvisade {{count}} förfrågan",
+    "speedRefused_other": "{{name}} avvisade {{count}} förfrågningar",
+    "modelsWaitingNative": "Mera använder Privat moln tills {{name}} är klar.",
+    "relevanceTitle": "Mera relevansmodell",
+    "modelQueued": "Väntar på nedladdning",
+    "deleteModelTitle": "Ta bort {{name}}?",
+    "deleteRelevanceBody": "Detta tar bort den ({{size}}) från telefonen. Mera använder Privat moln.",
+    "nativeNeedsUpdate": "{{name}} kräver en systemuppdatering. Sök efter uppdateringar i Inställningar.",
+    "builtInReady": "Klart på den här telefonen",
+    "builtInRequirement": "{{name}} på den här telefonen",
+    "notesGroup": "Skäl",
+    "skipNotesTitle": "Hoppa över skäl",
+    "skipNotesHelp": "Mera rangordnar dina nyheter utan att skriva varför varje artikel finns i ditt flöde. Nya artiklar visas snabbare.",
+    "fallbackNoticeTitle": "Mera använder Privat moln just nu",
+    "fallbackNoticeBody": "På den här telefonen är inte tillgänglig just nu. Öppna Inställningar och sedan Mera Protocol för att se varför.",
+    "howRuns": "Så kör Mera",
+    "helpLabel": "Om {{topic}}",
+    "inUseCloud": "Mera använder Privat moln tills detta är konfigurerat.",
+    "onPhoneIntro": "Mera AI körs på den här telefonen, med obegränsad läsning.",
+    "stepModelTitle": "Mera AI för den här telefonen",
+    "stepOnTitle": "Kör på den här telefonen",
+    "stepChatTitle": "Mera-chatt",
+    "turnOn": "Slå på",
+    "chatInCloudTitle": "Använd Privat moln för chatt",
+    "chatInCloudNote": "En mer kapabel modell för chatt, med webbsökning och faktakontroller. Den körs i Privat moln, krypterad, så Mera kan inte läsa den. Ditt flöde stannar på den här telefonen.",
+    "webSearchLine": "Bara sökorden lämnar din telefon.",
+    "helpWebSearchOff": "Stäng av detta så söker inte Mera-chatten på webben.",
+    "skipNotesLine": "Nya artiklar visas snabbare.",
+    "bgRefreshLine": "Hämtar nya artiklar medan Mera är stängd.",
+    "cantRunHelpTitle": "Det som krävs för På den här telefonen",
+    "cantRunHelpIntro": "På den här telefonen kräver alla dessa. Mera fortsätter köra i Privat moln.",
+    "thisPhoneValue": "Den här telefonen: {{value}}",
+    "checkMet": "uppfylld",
+    "checkNotMet": "inte uppfylld",
+    "helpModesCloud": "Privat moln: Mera AI körs på säkra servrar, krypterat, så Mera kan inte läsa dina data. Din plan avgör hur mycket Mera läser varje dag.",
+    "helpModesPhone": "På den här telefonen: Mera AI körs i din telefon, och läsningen är obegränsad. Nyheterna kommer fortfarande från Meras servrar. Detta är i beta.",
+    "helpModesVerify": "Verifiera attestering kontrollerar Intels signatur på molnets rapport, och att dina data är krypterade till nyckeln i den rapporten.",
+    "attestationCheckDeployedSoftware": "Proxyn matchar NEARs publika konfiguration",
+    "attestationDeployedSoftwareNotice": "Detta visar vilken proxy-avbild NEAR säger att de installerat. Det visar inte vad programvaran gör med dina data.",
+    "attestationStatusPassed": "godkänd",
+    "attestationStatusFailed": "misslyckades",
+    "attestationModelError": "Det gick inte att hämta rapporten för den här modellen.",
+    "attestationDetailsTitle": "Detaljer",
+    "attestationDetailCheckedAt": "Kontrollerad",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Krypteringsnyckel",
+    "attestationDetailAlgorithm": "Algoritm",
+    "attestationDetailComposeHash": "Compose-hash",
+    "attestationDetailOsImageHash": "Hash för OS-avbild (rapporterad, inte kontrollerad)",
+    "attestationDetailPatchLevel": "Plattformens patchnivå",
+    "attestationDetailGpuCount": "GPU:er",
+    "attestationDetailProxyImage": "Proxyavbild",
+    "attestationDetailComposeFile": "Compose-fil",
+    "attestationDetailComposeTag": "Compose-tagg",
+    "attestationDetailComposeCommit": "Compose-commit",
+    "attestationCopyDetails": "Kopiera uppgifterna",
+    "attestationCopied": "Kopierat",
+    "providers": {
+      "openA11y": "Öppna webbplatsen för {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Exportera läshistorik",
+    "exportHistoryDescription": "Senaste 30 dagarna som JSON: artiklar, publikationer och genomsnittlig tid från publicering till läsning",
+    "exportHistorySubject": "Min läshistorik i Mera (JSON)",
+    "exporting": "Exporterar…",
+    "exportHistoryEmptyTitle": "Inget att exportera än",
+    "exportHistoryEmptyDescription": "Du har inte läst några artiklar de senaste 30 dagarna.",
+    "factsModalDescription": "Rensar fakta du har lagt till och ämnena som skapats av dem. Platser som sparats med dina fakta tas också bort. Platser du har lagt till manuellt finns kvar. Dina fakta lagras på den här enheten, inte på Meras servrar. Ämnesfraser skickas när du hämtar nyheter och cachas på våra servrar utan användar-ID, så det finns inget där som visar att de var dina. Ditt artikelflöde rensas också, eftersom det bygger på dessa ämnen.",
+    "viewingHistoryModalDescription": "Rensar den lokala loggen över artiklar du har öppnat. Kortet \"Publikationer du har läst\" under fliken Källor och historiken per publikation nollställs. Berättelser du har läst kan visas i ditt flöde igen. Inget annat påverkas, och inga serveruppgifter berörs, eftersom Meras servrar aldrig hade de här uppgifterna.",
+    "deletedTitle": "Data raderad",
+    "deletedDescription": "Den valda datan har rensats.",
+    "errorTitle": "Fel",
+    "errorDescription": "Det gick inte att radera datan. Försök igen.",
+    "keeps": {
+      "title": "Det här sparar Mera om dig",
+      "plan": "Din plan. Faktureringsuppgifter från App Store eller Google Play sparas så länge lagen kräver.",
+      "signInRecordIos": "En inloggningspost för den här telefonen, raderas med ditt konto. Apples kontroll att det här är den riktiga appen sparas inte.",
+      "signInRecordAndroid": "En inloggningspost för den här telefonen, inte telefonens ID, raderas med ditt konto. Googles kontroll att det här är den riktiga appen sparas inte.",
+      "signInRecordGeneric": "En inloggningspost för den här telefonen, raderas med ditt konto. Apples eller Googles kontroll att det här är den riktiga appen sparas inte.",
+      "usage": "Hur mycket krypterad text Mera skickade för att läsas åt dig varje dag och i hur många förfrågningar (aldrig själva texten), hur många artiklar som skickades till den här telefonen varje dag, när du nådde din plans dagliga läsning och vilka dagar du använde Mera. Sparas i 90 dagar. Inloggningar sparar ingen IP-adress eller webbläsaruppgifter.",
+      "topics": "Ämnesfraser, lagrade enbart med sin text och utan koppling till dig, och raderas efter 14 dagar utan användning.",
+      "privacyLink": "Läs integritetspolicyn"
+    },
+    "backupHint": "En krypterad kopia, så att en ny telefon inte börjar från noll",
+    "clearHistoryHint": "På den här telefonen",
+    "clearHistoryTitle": "Rensa läshistorik",
+    "clearProfileHint": "Dina fakta, deras ämnen och platserna sparade med dem",
+    "clearProfileTitle": "Rensa profil",
+    "deleteAccountHint": "Ditt konto och allt Mera sparar på den här telefonen. En prenumeration i butiken fortsätter att löpa tills du avslutar den i App Store eller Google Play. Detta kan inte ångras.",
+    "deleteGroup": "Radera",
+    "exportHint": "Senaste 30 dagarna, som JSON",
+    "intro": "Säkerhetskopiera det Mera sparar på den här telefonen, titta på det, ta med det eller radera det.",
+    "lookAndTake": "Titta och ta med",
+    "askBeforeTopicDelete": "Fråga innan ett ämne raderas",
+    "askBeforeTopicDeleteHint": "Mera ber dig bekräfta varje gång du raderar ett ämne från ett av dina fakta.",
+    "exportHistoryWindowNote_one": "Den här exporten täcker bara den senaste {{count}} dagen med läsning. Äldre poster raderas automatiskt från den här enheten och har aldrig skickats till Meras servrar.",
+    "exportHistoryWindowNote_other": "Den här exporten täcker bara de senaste {{count}} dagarna med läsning. Äldre poster raderas automatiskt från den här enheten och har aldrig skickats till Meras servrar.",
+    "meterTitle": "Data på den här telefonen",
+    "meterLine": "Mera använder {{used}}. {{free}} är ledigt på den här telefonen.",
+    "meterUsedOnly": "Mera använder {{used}}.",
+    "meterDatabase": "Artiklar och profil",
+    "meterBackup": "Säkerhetskopia"
+  },
+  "backup": {
+    "title": "Säkerhetskopia",
+    "errorTitle": "Något gick fel",
+    "errorDescription": "Det funkade inte. Kontrollera anslutningen och försök igen.",
+    "working": "Arbetar…",
+    "continue": "Fortsätt",
+    "offDescription": "En krypterad kopia av din profil, sparade artiklar och historik, så att en ny telefon inte börjar från noll. Bara din återställningskod kan öppna den.",
+    "adoptTitle": "Ange din återställningskod",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Den koden stämmer inte",
+    "codeWrong": "Kontrollera den igen. Varje tecken spelar roll, utom mellanslag och versaler.",
+    "codeTitle": "Din återställningskod",
+    "codeDescription": "Skriv ner den här och förvara den på ett säkert ställe. Det är det enda som kan öppna din säkerhetskopia. Om du tappar bort den kan ingen återställa dina uppgifter, inte ens vi.",
+    "shareCode": "Dela eller spara koden",
+    "codeSaved": "Jag har sparat min återställningskod",
+    "whereTitle": "Var den ska förvaras",
+    "whereDescription": "Kopian är krypterad oavsett. Det här avgör bara vem som lagrar den.",
+    "icloud": "iCloud",
+    "icloudReady": "Använder ditt iCloud-utrymme",
+    "icloudUnavailable": "Logga in på iCloud på den här enheten för att använda det här",
+    "icloudHiddenFolder": "I appens privata iCloud-lagring, inte bland filerna i iCloud Drive",
+    "drive": "Google Drive",
+    "driveReady": "Använder ditt Google Drive-utrymme",
+    "driveConnect": "Tryck för att ansluta ditt Google-konto",
+    "driveHiddenFolder": "I Drives dolda applagring. Du ser den inte bland dina filer, bara under Drive-inställningar, Hantera appar.",
+    "driveFailedTitle": "Det gick inte att ansluta Google Drive",
+    "driveFailed": "Google kunde inte logga in dig. Försök igen om en stund.",
+    "driveMisconfigured": "Google-inloggning är inte konfigurerad för den här versionen av appen.",
+    "drivePlayServices": "Den här enheten behöver en uppdaterad version av Google Play-tjänster för att använda Drive.",
+    "whenTitle": "Hur ofta",
+    "cadence": {
+      "off": "Av",
+      "daily": "Varje dag",
+      "weekly": "Varje vecka",
+      "manual": "Bara när jag trycker"
+    },
+    "cadenceHint": {
+      "daily": "Ungefär en gång om dagen, oftast under natten",
+      "weekly": "Ungefär en gång i veckan, oftast under natten",
+      "manual": "Ingenting körs av sig självt"
+    },
+    "statusProvider": "Säkerhetskopierar till {{provider}}",
+    "statusLast": "Senaste säkerhetskopia {{when}}",
+    "statusNever": "Ingen säkerhetskopia sparad ännu",
+    "statusStale": "Din senaste säkerhetskopia är {{days}} dagar gammal. Spara en ny kopia.",
+    "runNow": "Säkerhetskopiera nu",
+    "runNowHint": "Använd detta om den automatiska säkerhetskopieringen inte har körts",
+    "restore": "Återställ från en säkerhetskopia",
+    "restoreEmpty": "Inga säkerhetskopior hittades här. Om du tidigare använde ett annat Google-konto eller iCloud-konto, logga in med det istället.",
+    "restoreConfirmTitle": "Ersätta datan på den här enheten?",
+    "restoreConfirmDescription": "Dina fakta, ämnen, sparade artiklar och läshistorik på den här telefonen ersätts med det som finns i säkerhetskopian. Dina chattar förblir som de är. Du kan inte ångra det här. Ditt konto och din prenumeration påverkas inte.",
+    "restoreConfirmAction": "Ersätt",
+    "turnOff": "Stäng av säkerhetskopiering",
+    "turnOffConfirm": "Säkerhetskopieringen stoppas och enheten glömmer din återställningskod. Kopior du redan har sparat finns kvar där de är, och du behöver koden du skrev ner för att öppna dem igen.",
+    "turnOffAction": "Stäng av",
+    "doneTitle": "Säkerhetskopieringen är klar",
+    "doneDescription_one": "{{count}} objekt sparades.",
+    "doneDescription_other": "{{count}} objekt sparades.",
+    "restoredTitle": "Återställningen är klar",
+    "restoredDescription_one": "{{count}} objekt återställdes till den här enheten.",
+    "restoredDescription_other": "{{count}} objekt återställdes till den här enheten.",
+    "backgroundRestricted": "Uppdatera i bakgrunden är avstängt, så säkerhetskopior kan inte köras av sig själva. Använd Säkerhetskopiera nu, eller slå på det i enhetens inställningar.",
+    "restoreWhereTitle": "Var finns din säkerhetskopia",
+    "restoreWhereDescription": "Välj var du sparade den. Du ser vad som finns där innan något ersätts.",
+    "restartNeeded": "Dina data är tillbaka. Stäng och öppna appen igen för att se dem.",
+    "statusFromCloud": "Senaste säkerhetskopia {{when}}, hittad i {{provider}}",
+    "statusFailed": "Senaste säkerhetskopian misslyckades {{when}}",
+    "accepted": "Godkänd",
+    "change": "Ändra",
+    "codeSavedHint": "Sparad. Tryck på Visa för att se den igen.",
+    "finish": "Slutför konfigurationen",
+    "foundDate": "Säkerhetskopia från {{date}}",
+    "foundIn": "Hittad i {{place}}",
+    "restoreBody": "Ny telefon? Hämta tillbaka en säkerhetskopia du gjort tidigare. Du behöver dess återställningskod.",
+    "restoreCodeHint": "Koden du skrev ner när du ställde in säkerhetskopiering.",
+    "restoreReplaces": "Ersätter profilen, sparade artiklar och historiken på den här telefonen.",
+    "restoringHint": "Håll Mera öppen på Wi-Fi. Det tar en minut eller två.",
+    "restoringTitle": "Återställer dina data",
+    "schedule": "Schema: {{cadence}}",
+    "show": "Visa",
+    "startRestoring": "Starta återställningen",
+    "stepSaved": "Sparad",
+    "where": "Var",
+    "restoreSourceIcloud": "Säkerhetskopior gjorda på en iPhone inloggad med den här iCloud-kontot",
+    "restoreSourceDrive": "Säkerhetskopior gjorda på vilken telefon som helst, iPhone eller Android"
+  },
+  "preferences": {
+    "notifications": "Aviseringar",
+    "meraProtocol": "Mera-protokollet",
+    "privacyPolicy": "Integritetspolicy",
+    "termsOfService": "Användarvillkor",
+    "contentPolicy": "Innehållspolicy",
+    "support": "Prata med supporten",
+    "faq": "Vanliga frågor",
+    "reportBug": "Rapportera ett fel",
+    "deleteAccount": "Radera konto",
+    "logout": "Logga ut",
+    "signOutModalTitle": "Logga ut",
+    "signOutConfirm": "Om du loggar ut raderas allt som sparats på den här enheten: dina sparade artiklar, läshistorik, bevakade ämnen och anpassning. Du behöver logga in igen för att använda Mera.",
+    "signOut": "Logga ut",
+    "continue": "Fortsätt",
+    "finalConfirmation": "Slutlig bekräftelse",
+    "absolutelySure": "Är du helt säker?",
+    "yesDeleteAccount": "Ja, radera kontot",
+    "deletionFailedTitle": "Radering misslyckades",
+    "deletionFailedDescription": "Något gick fel när kontot skulle raderas. Försök igen.",
+    "deleteAccountConfirmGrace": "Ditt konto schemaläggs för radering och tas bort permanent efter 30 dagar. Den här telefonen kan inte logga in på det igen. Du kan inte ångra detta.",
+    "deleteAccountWarningGrace": "⚠️ Efter 30 dagar tas dina kontouppgifter bort permanent. Faktureringsuppgifter sparas i 8 år efter senaste ändring, för bokföringens skull. Du kan inte ångra detta.",
+    "finalConfirmationBodyGrace": "Detta schemalägger ditt konto för permanent radering om 30 dagar.",
+    "accountDeletionScheduledTitle": "Radering schemalagd",
+    "accountDeletionScheduledDescription": "Ditt konto raderas permanent om 30 dagar.",
+    "signedOutTitle": "Utloggad",
+    "signedOutDescription": "Du har loggats ut.",
+    "logoutFailedTitle": "Utloggningen misslyckades",
+    "logoutFailedDescription": "Något gick fel när du skulle logga ut. Försök igen.",
+    "rateApp": "Betygsätt Mera News"
+  },
+  "settings": {
+    "groupHelp": "Hjälp",
+    "groupAccount": "Konto",
+    "languageRow": "Språk"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Faktan raderad",
+    "factDeletedDescription": "Faktan och dess bevakade ämnen har tagits bort.",
+    "deleteFailedTitle": "Radering misslyckades",
+    "deleteFailedDescription": "Det gick inte att radera faktan. Försök igen.",
+    "deleteFactTitle": "Radera fakta",
+    "deleteFactConfirm": "Är du säker på att du vill radera den här faktan?",
+    "deleteFactWarning": "Dess ämnen och de nyheter de hittat tas också bort, och Mera slutar leta efter nyheter om den.",
+    "yesDelete": "Ja, radera",
+    "addTopic": "Lägg till ämne",
+    "addTopicDescription": "Skriv in ämnet du vill bevaka för den här faktan. Appen hittar nyheter utifrån ditt ämne och bedömer relevansen utifrån faktan.",
+    "addTopicPlaceholder": "t.ex. AI-reglering i Europa",
+    "adding": "Lägger till...",
+    "generateMoreTopicsFailedTitle": "Det gick inte att skapa ämnen",
+    "generateMoreTopicsFailedDescription": "Det gick inte att skapa nya ämnen. Försök igen.",
+    "starterPlan": "Startpaketet",
+    "individualPlan": "Individpaketet",
+    "professionalPlan": "Proffspaketet",
+    "retryTopicGeneration": "Försök igen"
+  },
+  "errors": {
+    "somethingWentWrong": "Något gick fel",
+    "unexpectedError": "Ett oväntat fel uppstod. Försök igen.",
+    "failedToLoad": "Det gick inte att läsa in",
+    "errorLoadingContent": "Fel vid inläsning av innehåll",
+    "networkError": "Det går inte att ansluta till servern. Kontrollera anslutningen och försök igen.",
+    "feedError": "Det gick inte att läsa in ditt flöde. Försök igen.",
+    "accountRestricted": "Kontot är begränsat",
+    "accountRestrictedDescription": "Ditt konto har begränsats. Kontakta supporten.",
+    "scoring": {
+      "offline": {
+        "title": "Du är offline",
+        "message": "Vi kan inte nå servern för att välja nyheter åt dig. Kontrollera anslutningen: ditt flöde uppdateras av sig självt när du är online igen."
+      },
+      "server": {
+        "title": "Tjänsten är inte tillgänglig",
+        "message": "Vi kunde inte nå nyhetstjänsten. Det brukar vara kortvarigt: vi fortsätter försöka och ditt flöde uppdateras av sig självt."
+      },
+      "generic": {
+        "title": "Det gick inte att uppdatera ditt flöde",
+        "message": "Något gick fel när nyheter skulle väljas åt dig. Vi fortsätter försöka, dra ner för att uppdatera om det fortsätter."
+      }
+    },
+    "accountRestrictedContact": "Skicka meddelande till supporten",
+    "networkErrorBody": "Det går inte att ansluta. Kontrollera din internetanslutning.",
+    "networkErrorTitle": "Nätverksfel"
+  },
+  "download": {
+    "modelDownloading": "Hämtar Mera-modeller",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Hämtningen är klar",
+    "failedTitle": "Hämtningen misslyckades",
+    "failedConnection": "Kontrollera din anslutning och försök igen.",
+    "failedServer": "Nedladdningsservern har problem. Försök igen senare.",
+    "failedDamaged": "Nedladdningen blev skadad. Försök igen.",
+    "onDeviceReady": "Mera körs nu på den här telefonen.",
+    "failedSpace": "Det finns inte tillräckligt med utrymme på telefonen. Frigör utrymme och försök igen.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Meras relevansmodell finns nu på den här telefonen."
+  },
+  "chat": {
+    "startingChat": "Startar chatt...",
+    "loadingModel": "Laddar AI-modell...",
+    "loadingModelProgress": "Laddar AI-modell... {{percent}}%",
+    "reloadingModel": "Laddar om AI-modell... {{percent}}%",
+    "inferenceError": "Vi har problem att nå Meras inferenstjänst just nu. Försök igen om en stund.",
+    "send": "Skicka",
+    "streamingLabels": {
+      "adaptingFeed": "Anpassar flödet",
+      "analyzing": "Analyserar",
+      "buildingProfile": "Bygger profil",
+      "calibrating": "Kalibrerar",
+      "connectingDots": "Kopplar ihop",
+      "contextualizing": "Sätter in i sammanhang",
+      "detectingPatterns": "Hittar mönster",
+      "discoveringThemes": "Upptäcker teman",
+      "evaluatingSignals": "Utvärderar signaler",
+      "learningPreferences": "Lär sig dina preferenser",
+      "mappingInterests": "Kartlägger intressen",
+      "optimizing": "Optimerar",
+      "personalizing": "Anpassar",
+      "processing": "Bearbetar",
+      "refiningTaste": "Finslipar smaken",
+      "synthesizing": "Sammanfattar",
+      "tuningRelevance": "Justerar relevans",
+      "understanding": "Förstår",
+      "updatingModel": "Uppdaterar modellen",
+      "weighingTopics": "Väger ämnen"
+    },
+    "hideKeyboard": "Dölj tangentbordet",
+    "stop": "Stoppa",
+    "stopped": "Stoppad",
+    "replyLeakFallback": "Okej. Finns det något mer du vill lägga till?",
+    "replyProcessFallback": "Ledsen, jag hann inte med det. Kan du säga det igen?",
+    "cloudOnlyNotice": "Det här kräver Meras privata moln. Du kan byta i Inställningar, under Mera Protocol.",
+    "onDeviceBetaNote": "Det här på telefonen är i beta, så svaren kan vara långsammare eller mindre träffsäkra.",
+    "statusWarming": "Värmer upp",
+    "statusReady": "Klar",
+    "statusError": "Fel",
+    "turnNoAnswer": "Jag kunde inte göra det. Försök fråga på ett annat sätt.",
+    "turnFailed": "Det blev inte klart. Försök igen.",
+    "tryingAgain": "Försöker igen",
+    "factRemovedLine": "Jag tog bort {{facts}} eftersom jag inte hittade några nyhetsämnen. Vad vill du att jag sparar istället?",
+    "turnInterrupted": "Meras svar stoppades när du lämnade appen.",
+    "replyUnfinished": "Inte klart"
+  },
+  "personaChat": {
+    "introMessage": "Hej, jag är Mera.\n\nBerätta om ditt liv: var du bor, vad du gör, vilka du bryr dig om. Jag hittar nyheterna som påverkar dig. Allt annat du vill följa kan vi göra till berättelser.\n\nDela så mycket eller så lite du vill. Det du berättar stannar på den här telefonen. Ingen har tillgång till din data förutom du."
+  },
+  "floatingChat": {
+    "close": "Stäng",
+    "title": "Mera",
+    "aboutThisStory": "OM DEN HÄR HISTORIEN",
+    "earlierConversation": "Tidigare konversation",
+    "factSavedTitle": "Sparat i din persona",
+    "factDeletedTitle": "Borttaget från din persona",
+    "factUpdatedTitle": "Preferenser uppdaterade",
+    "chipAddLocation": "Lägg till var jag bor",
+    "chipAddLocationMessage": "Jag vill berätta var jag bor",
+    "chipShowFacts": "Visa mina fakta",
+    "chipShowFactsMessage": "Vad vet du just nu om mig?",
+    "chipHelpSetup": "Hjälp mig att komma igång",
+    "chipHelpSetupMessage": "Hjälp mig att ställa in min persona",
+    "chipDataHandling": "Hur hanteras min data?",
+    "chipDataHandlingMessage": "Hur hanterar Mera min data?",
+    "newChat": "Ny chatt",
+    "inputPlaceholder": "Skriv ett meddelande...",
+    "viewPreviousMessages": "Visa tidigare meddelanden",
+    "requestUnblock": {
+      "button": "Begär avblockering",
+      "pendingButton": "Väntar på granskning",
+      "refreshButton": "Uppdatera",
+      "modalTitle": "Begär avblockering av konto",
+      "warningText": "Chatthistoriken som ledde till blockeringen skickas till vårt team för granskning. Om överträdelsen bedöms som allvarlig kan ditt konto avslutas. Förklara nedan vad som hände.",
+      "feedbackPlaceholder": "Berätta vad som hände och varför ditt konto ska avblockeras...",
+      "submit": "Skicka begäran",
+      "submitting": "Skickar...",
+      "submittedConfirmation": "Din begäran har skickats och väntar på granskning. Vi kontrollerar din status igen när du trycker på Uppdatera.",
+      "alreadyPending": "Du har redan en avblockeringsbegäran som väntar på granskning.",
+      "error": "Det gick inte att skicka din begäran. Försök igen."
+    },
+    "topicGenFailed": "Det gick inte att skapa ämnen för detta.",
+    "topicGenRetry": "Försök igen",
+    "aiUsageNoticeGeneral": "Mera kan göra misstag, så kontrollera allt viktigt.",
+    "factDeletePendingTitle": "Tas bort från din persona",
+    "saveAsWritten": "Spara som jag skrev",
+    "factDeleteRemove": "Ta bort",
+    "factDeleteKeep": "Behåll",
+    "factDeleteKept": "Ingenting togs bort.",
+    "topicsSavedHint": "Ämnena är sparade! Berätta mer om ditt liv, eller tryck på {{close}} för att börja utforska.",
+    "guidelinesAfter": ". Om den upptäcker missbruk pausas ditt konto tills du begär en granskning.",
+    "guidelinesBefore": "Du pratar med Mera, en AI, inte en person. Mera följer ",
+    "guidelinesLink": "riktlinjerna för innehåll",
+    "aiSubtitle": "En AI, inte en person",
+    "aboutTitle": "Om Mera",
+    "mayMistakes": "Mera kan göra misstag, så kontrollera viktiga nyheter i källan.",
+    "cardWaitingHint": "Tryck på ett alternativ ovan, eller skriv ja",
+    "cardCancelled": "Okej, inget ändrades",
+    "changeUndone": "Ångrad",
+    "cardTapHint": "Tryck på ett alternativ ovan."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Jag vill inte ha artiklar som den här: \"{{title}}\". Hjälp mig att justera mina förslag.",
+    "intro": "Vad kan jag göra för dig? Jag kan förklara varför du fick det här förslaget, eller hjälpa dig få bättre förslag.",
+    "introArticle": "Vad kan jag hjälpa dig med? Jag kan hjälpa dig att justera dina nyhetsförslag utifrån den här artikeln.",
+    "introLikeTuning": "Du gillade den här artikeln. Berätta mer så justerar jag ditt flöde.",
+    "introDislikeTuning": "Du gillade inte den här artikeln. Berätta varför så justerar jag ditt flöde.",
+    "chipWhy": "Varför fick jag det här förslaget?",
+    "chipWhyMessage": "Varför fick jag det här förslaget?",
+    "chipDontWant": "Jag vill inte ha det här förslaget",
+    "chipDontWantMessage": "Jag vill inte ha det här förslaget. Vad kan vi ändra så att jag slutar få artiklar som den här?",
+    "chipMoreLikeThis": "Jag vill ha mer sånt här",
+    "chipMoreLikeThisMessage": "Jag vill ha fler artiklar som den här. Ska jag lägga till något i min profil, eller följa det som en story?",
+    "proposalTitle": "Föreslagna ändringar",
+    "expectedEffects": "Förväntad effekt",
+    "proposalConfirm": "Ja, gör det",
+    "proposalCancel": "Inte nu",
+    "proposalApplied": "Ändringarna är gjorda",
+    "proposalCancelled": "Avbrutet",
+    "proposalExpired": "Det här förslaget gäller inte längre",
+    "actionAddFact": "Lägg till fakta",
+    "actionUpdateFact": "Uppdatera fakta",
+    "actionDeleteFact": "Ta bort fakta",
+    "actionAddTopics": "Lägg till ämnen",
+    "actionRemoveTopics": "Ta bort ämnen",
+    "actionFeatureRequest": "Skicka en funktionsförfrågan till Mera-teamet",
+    "actionShowLessTopic": "Visa mindre av ett ämne",
+    "actionShowMoreTopic": "Visa mer av ett ämne",
+    "actionDownRank": "Sänk ett ämne i rangordningen",
+    "actionPublicationBoost": "Markera en publikation som föredragen",
+    "actionPublicationDeprioritize": "Visa mindre från en publikation",
+    "actionPublicationMute": "Markera en publikation som inte föredragen",
+    "actionSourceScopeBoost": "Föredra källor från ett land",
+    "actionSourceScopeDeprioritize": "Visa mindre från källor i ett land",
+    "actionSuppress": "Filtrera bort en fras",
+    "actionPinTopic": "Fäst ett ämne",
+    "actionUnpinTopic": "Lossa ett ämne",
+    "actionRetireTopic": "Avsluta ett ämne",
+    "actionRetireSuppression": "Ta bort ett filter",
+    "chooseOneHint": "Välj ett alternativ",
+    "actionSetFactPlaces": "Ändra varifrån nyheter om detta kommer"
+  },
+  "publicationVisits": {
+    "badge_one": "Du har besökt {{publication}} en gång de senaste 30 dagarna",
+    "badge_other": "Du har besökt {{publication}} {{count}} gånger de senaste 30 dagarna",
+    "tooltipA11y": "Om läshistorik",
+    "tooltipIntro": "Mera håller koll på dina läsvanor åt dig. Den historiken sparas på din enhet, och Meras servrar ser den aldrig.",
+    "tooltipLink": "Se all din läshistorik här."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Sparad",
+    "removedToastTitle": "Borttagen",
+    "saveAction": "Spara",
+    "removeAction": "Ta bort från sparade",
+    "savedToastMessage": "Tillagd i Läs senare",
+    "removedToastMessage": "Borttagen från sparade",
+    "emptyTitle": "Inget sparat än",
+    "archiveAction": "Arkivera",
+    "moveToArchive": "Flytta till Arkiv",
+    "moveToReadLater": "Flytta till Läs senare",
+    "movedToArchive": "Flyttad till Arkiv",
+    "movedToReadLater": "Flyttad till Läs senare",
+    "archivedToastMessage": "Tillagd i Arkiv",
+    "removeShort": "Ta bort"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Uppdatering krävs",
+    "updateRequiredBody": "Uppdatera Mera till den senaste versionen för att fortsätta.",
+    "updateCta": "Uppdatera"
+  },
+  "feedback": {
+    "submitButtonLabel": "Skicka",
+    "cancelButtonLabel": "Avbryt",
+    "messageLabel": "Beskrivning",
+    "messagePlaceholder": "Vad är felet? Vad väntade du dig?",
+    "isRequiredLabel": "(obligatorisk)",
+    "successMessageText": "Tack för din feedback!",
+    "addScreenshotButtonLabel": "Lägg till en skärmbild",
+    "removeScreenshotButtonLabel": "Ta bort skärmbilden",
+    "captureScreenshotButtonLabel": "Ta en skärmbild",
+    "errorTitle": "Fel",
+    "formError": "Fyll i alla obligatoriska fält.",
+    "captureScreenshotError": "Det gick inte att ta skärmbilden.",
+    "genericError": "Det gick inte att skicka feedback på grund av ett oväntat fel."
+  },
+  "observability": {
+    "title": "Observabilitet",
+    "noteTitle": "Dina data, på din enhet",
+    "noteBody": "Den här skärmen läser Meras databas på enheten direkt. Det är datan som bygger ditt flöde, visad här för insyn och felsökning. Meras servrar lagrar inte dina fakta, din läshistorik eller förslagen som byggs av dem.",
+    "noteExceptions": "Undantag: din kontoprofil (inloggning, abonnemang, aviseringar, språk) synkas till ditt Mera-konto, svar du skickar till Mera-teamet sparas där, och när molnbaserad AI är påslagen krypteras dina fakta på enheten innan de skickas för poängsättning och ämneskontroller.",
+    "noteFooter": "Värdena här är råa och diagnostiska. Flödesrader rensas automatiskt efter 48 timmar. Du kan radera dina fakta, flödescache och visningshistorik under Hantera data.",
+    "articles": "Artiklar",
+    "relevant": "Relevanta",
+    "unscored": "Ej poängsatta",
+    "scheduler": "Schemaläggare",
+    "dbTables": "Dina data",
+    "table": "",
+    "rowsStatus": "Antal",
+    "schedulerTasks": "Bakgrundsuppgifter",
+    "task": "Uppgift",
+    "status": "Status",
+    "lastRun": "Senaste körning",
+    "progress": "Framsteg",
+    "noTasksYet": "Inga uppgifter registrerade än",
+    "feed": "Nyhetsflöde",
+    "feedFunnel": "Flödestratt",
+    "protocol": "AI på enheten",
+    "system": "System",
+    "settings": "Inställningar",
+    "noSettings": "Inga inställningar",
+    "notLoaded": "Inte inlästa",
+    "never": "Aldrig",
+    "running": "{{count}} igång",
+    "failed": "{{count}} misslyckades",
+    "pending": "{{count}} väntar"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} av {{total}} rader · {{cols}} kolumner",
+    "rowsAndCols": "{{rows}} rader · {{cols}} kolumner",
+    "tableEmpty": "Tabellen är tom",
+    "loadMore": "Ladda nästa {{count}}",
+    "allRowsLoaded": "Alla {{count}} rader har lästs in"
+  },
+  "sync": {
+    "fetchingTopics": "Hittar dagens nyheter för dina ämnen…",
+    "checkingForUpdates": "Letar efter uppdateringar…",
+    "downloadingArticles": "Hämtar artiklar…",
+    "savingArticles": "Sparar artiklar…",
+    "analyzingRelevance": "Analyserar relevans…",
+    "upToDate": "Ditt flöde är uppdaterat",
+    "waitingForConnection": "Väntar på anslutning…",
+    "serverUnavailable": "Servern är inte tillgänglig, försöker igen snart",
+    "sessionExpired": "Sessionen har gått ut, logga in igen",
+    "noTopics": "Lägg till ämnen för att se dina nyheter",
+    "storageFull": "Frigör lagringsutrymme på enheten och försök igen",
+    "syncFailed": "Vi kunde inte hämta det senaste innehållet. Dra ner för att uppdatera."
+  },
+  "personaAudit": {
+    "title": "Ändringar i din profil",
+    "empty": "Inga ändringar än. När Mera justerar din profil visas varje ändring här.",
+    "revertedBadge": "Ångrad",
+    "revertConfirmTitle": "Ångra den här ändringen?",
+    "revertConfirmBody": "Din profil återställs till hur den var innan ändringen.",
+    "revertConfirmCta": "Ångra",
+    "revertSuccessTitle": "Ändringen ångrad",
+    "revertSuccessBody": "Din profil är tillbaka som den var.",
+    "revertFailedTitle": "Kunde inte återställa",
+    "revertFailedBody": "Den här ändringen kan inte återställas just nu.",
+    "sources": {
+      "nudge": "Förslag",
+      "chat": "Chatt",
+      "feedback": "Feedback",
+      "digest": "Sammanfattning",
+      "slider": "Manuell",
+      "migration": "Installation",
+      "user": "Du",
+      "llm": "Identifierad automatiskt",
+      "unknown": "System"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Justerade ämnesvikt",
+      "setFactWeight": "Justerade intressevikt",
+      "setLocationWeight": "Justerade platsvikt",
+      "addTopic": "Lade till ämne",
+      "addNegativeTopic": "Tystade ämne",
+      "retireTopic": "Tog bort ämne",
+      "suppressTopic": "Dolde ämne",
+      "addSuppression": "Lade till filter",
+      "setHighPriority": "Satte prioritet",
+      "setPublicationPref": "Inställning för publikation",
+      "nudgeSubscribePublication": "Förslag om publikation",
+      "nudgeBrowseRelated": "Förslag om relaterat ämne",
+      "reassignTopic": "Flyttade ämne",
+      "mergeFacts": "Slog ihop intressen",
+      "revertChange": "Ångrade en ändring",
+      "unknown": "Ändring i profilen",
+      "hygieneDeleteFact": "Tog bort intresse",
+      "addLocation": "Lade till plats",
+      "deleteLocation": "Tog bort plats",
+      "retireSuppression": "Tog bort ett filter",
+      "setSourceScopePref": "Justerade källurval",
+      "migrateFact": "Förde över ett intresse",
+      "setScoringOverride": "Justerade hur dina nyheter rankas",
+      "setFactPlaces": "Ändrade varifrån nyheterna kommer",
+      "setFactNewsStopped": "Slutade visa nyheter för ett intresse"
+    },
+    "summary": {
+      "added": "Lade till {{name}}",
+      "removed": "Tog bort {{name}}",
+      "muted": "Tystade {{name}}",
+      "countsMore": "{{name}} räknas mer",
+      "countsLess": "{{name}} räknas mindre",
+      "pinned": "Fäst {{name}}",
+      "unpinned": "Lossade {{name}}",
+      "notInterested": "Inte intresserad av {{name}}",
+      "showingAgain": "Visar {{name}} igen",
+      "moreFrom": "Mer från {{name}}",
+      "cleared": "Rensade din inställning för {{name}}",
+      "moreSourcesFrom": "Fler källor från {{name}}",
+      "fewerSourcesFrom": "Färre källor från {{name}}",
+      "clearedSourcesFrom": "Rensade din inställning för källor från {{name}}",
+      "carriedOver": "Förde över {{name}}",
+      "undone": "Ångrad: {{change}}",
+      "placesSet": "Ändrade varifrån nyheterna om {{name}} kommer",
+      "newsStopped": "Slutade visa nyheter om {{name}}",
+      "preferred": "Satte {{name}} som Föredragen",
+      "notPreferred": "Satte {{name}} som Inte föredragen",
+      "preferredSourcesFrom": "Satte källor från {{name}} som Föredragna"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Ställ in Mera efter din smak",
+    "notificationBody": "Meras rankning på enheten har nyligen avvikit från dess egen bedömning {{count}} gånger. Kalibrera om för att täppa till gapet.",
+    "recalibrateChip": "Kalibrera om nu",
+    "chatIntro": "Jag har tvekat om hur jag rankar dina nyheter på sistone. Vill du att jag kalibrerar om så att min poängsättning bättre stämmer med din smak? Tryck på \"Kalibrera om nu\" så justerar jag den. Du kan alltid ångra.",
+    "confirmChip": "Kalibrera om nu",
+    "runningBody": "Kalibrerar om din rankning…",
+    "successTitle": "Omkalibrerad",
+    "successBody": "Jag justerade min rankning så den bättre stämmer med din smak.",
+    "noChangeBody": "Din rankning ser redan bra ut, så inga ändringar behövs.",
+    "failedBody": "Jag kunde inte slutföra omkalibreringen just nu. Jag försöker igen senare.",
+    "actionRecalibrate": "Justera relevansbedömningen igen"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Vill du aldrig se den här publikationen?",
+    "confirmMuteBody": "Du kommer inte att se artiklar från {{publication}} igen. Du kan ångra det när som helst.",
+    "undoneTitle": "Ändringen ångrad",
+    "followStory": "Följ den här historien",
+    "confirmMuteBodyUnnamed": "Du kommer inte att se artiklar från den här publikationen igen. Du kan ångra det när som helst.",
+    "menu": {
+      "title": "Vad är fel med den här historien?",
+      "again": "Något mer?",
+      "pickAnother": "Välj en annan anledning, eller tryck på Klar.",
+      "factSubtitle": "Mera visade detta på grund av: {{fact}}",
+      "rowProfile": "Min profil behöver ändras",
+      "rowNotAbout": "Den här artikeln handlar inte om \"{{fact}}\"",
+      "rowPlace": "Fel plats för mig",
+      "rowSite": "Problem med {{site}}",
+      "profileTitle": "Vad ska ändras för \"{{fact}}\"?",
+      "mattersLess": "Det här är mindre viktigt för mig nu",
+      "detailsWrong": "Mina uppgifter är fel eller föråldrade",
+      "lessTitle": "Hur mycket nyheter om \"{{fact}}\"?",
+      "showLess": "Visa mig mindre om det här",
+      "onlyBig": "Visa bara stora nyheter om det här",
+      "stopNews": "Sluta visa nyheter om det här",
+      "placeTitle": "Varifrån ska nyheter om \"{{fact}}\" komma?",
+      "placeNote": "Den här artikeln är från {{site}}, en sajt i {{country}}.",
+      "anyCountry": "Vilket land som helst är bra",
+      "placeOnly": "Bara {{place}}",
+      "chooseCountry": "Välj ett land",
+      "willRecheck": "Mera kollar det här igen",
+      "siteTitle": "Om {{site}}",
+      "paywalled": "Jag kan inte läsa den, den är bakom betalvägg",
+      "noTrust": "Jag litar inte på den",
+      "trustTitle": "Du litar inte på {{site}}",
+      "trustNever": "Visa aldrig {{site}}",
+      "hardToUse": "Sajten är svår att använda",
+      "reportTitle": "Ska Mera Labs också få veta om {{site}}?",
+      "reportYes": "Ja, skicka till Mera Labs",
+      "reportNo": "Nej tack",
+      "reportFootnote": "Bara sajten och din anledning skickas. Inget om dig.",
+      "alsoTell": "Berätta också för Mera Labs",
+      "tellMera": "Berätta för Mera",
+      "tellRoot": "Säg det med egna ord",
+      "tellProfile": "Berätta för Mera vad som ändrats",
+      "tellPlace": "Ange en stad, region eller ett land",
+      "tellSite": "Berätta för Mera vad som gick fel med sajten",
+      "tellTrust": "Berätta för Mera varför du inte litar på den",
+      "tellReport": "Lägg till något för Mera Labs",
+      "answerMistake": "Noterat som Meras misstag",
+      "answerA11y": "{{row}}, svarat: {{answer}}",
+      "iconLabel": "Vad är fel med den här artikeln?",
+      "iconGiven": "Feedback skickad",
+      "toastSaved": "Feedback sparad",
+      "prefillIntro": "Mera visade mig en artikel som inte passar.",
+      "prefillWhat": "Vad som gick fel: {{reason}}",
+      "prefillStory": "Artikel från: {{site}}, {{country}}, på {{language}}.",
+      "prefillChecked": "Kontrollerad av: {{scorer}}",
+      "scorerPhone": "den här telefonen",
+      "scorerCloud": "Meras moln",
+      "sheetHint": "Vi har fyllt i det här åt dig. Ändra vad du vill och tryck sedan på Skicka.",
+      "sheetWhat": "Vad som hände",
+      "sheetNot": "Inte med: artikeln i sig, dina uppgifter eller ditt konto.",
+      "toastChanges_one": "{{count}} ändring sparad",
+      "toastChanges_other": "{{count}} ändringar sparade",
+      "toastMistakes_one": "Meras misstag noterat",
+      "toastMistakes_other": "{{count}} av Meras misstag noterade",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Mindre om det här",
+      "answerBigOnly": "Bara stora nyheter",
+      "answerStopped": "Inga fler nyheter om det här",
+      "answerPaywalled": "Betalvägg",
+      "answerSent": "{{answer}} · Skickat till Mera Labs",
+      "toastMistakeCount_one": "{{count}} misstag noterat",
+      "toastMistakeCount_other": "{{count}} misstag noterade",
+      "prefillReasonNotAbout": "Artikeln passar inte det intresse den visades för",
+      "prefillStoryNoLanguage": "Artikel från: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Artikel från: {{site}}, på {{language}}.",
+      "prefillStorySiteOnly": "Artikel från: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Ämnen jag bevakar",
+    "loading": "Laddar ämnen…",
+    "generating": "Skapar ämnen…",
+    "generateMore": "Skapa fler",
+    "generatingMore": "Skapar…",
+    "save": "Spara",
+    "discard": "Kasta",
+    "discardConfirm": "Ja, kasta",
+    "discardWarning": "Det här tar bort faktan och alla dess ämnen. Det går inte att ångra.",
+    "saveAll": "Spara alla ({{count}})",
+    "discardAll": "Kasta alla",
+    "discardAllWarning_one": "Det här tar bort {{count}} fakta och alla dess ämnen. Det går inte att ångra.",
+    "discardAllWarning_other": "Det här tar bort {{count}} fakta och alla deras ämnen. Det går inte att ångra.",
+    "delete": "Ta bort ämne",
+    "undo": "Ångra",
+    "settledTitle": "Ämnen sparade",
+    "settledSummary": "{{count}} ämnen aktiva för det här faktumet.",
+    "discardedTitle": "Kastat",
+    "discardedSummary": "Det här faktumet och dess ämnen togs bort.",
+    "resolveBeforeContinuing": "Välj en åtgärd innan du fortsätter."
+  },
+  "factChoice": {
+    "titleSingle": "Lägga till detta i din persona?",
+    "titleChoose": "Vilket menade du?",
+    "add": "Lägg till",
+    "dismiss": "Hoppa över",
+    "dismissedTitle": "Inte tillagd",
+    "dismissedSummary": "Inget sparades. Berätta för Mera vad du menade så försöker den igen.",
+    "expired": "Det här är från ett tidigare chattsamtal, så det kan inte längre läggas till.",
+    "resolveBeforeContinuing": "Välj en tolkning, eller tryck på Hoppa över, innan du fortsätter.",
+    "addAll": "Lägg till alla ({{count}})",
+    "skipAll": "Hoppa över alla",
+    "addAllA11y": "Lägg till alla {{count}} förslag",
+    "skipAllA11y": "Hoppa över alla {{count}} förslag",
+    "titleReplace": "Ersätta den här faktan?",
+    "replace": "Ersätt",
+    "replacesLabel": "Ersätter",
+    "replacesTopics_one": "och dess 1 ämne",
+    "replacesTopics_other": "och dess {{count}} ämnen",
+    "replacesNoUndo": "Ersätt tar bort den gamla faktan och dess ämnen. Du kan inte ångra det.",
+    "replacesLoading": "Kollar vad det här ersätter",
+    "replacesUnavailable": "Mera kan inte visa vad det här skulle ta bort just nu. Försök igen om en stund.",
+    "keepBoth": "Behåll båda",
+    "titleAlsoAdd": "Lägg till den här också?",
+    "pendingHint": "Välj ett alternativ ovan eller skriv ditt svar.",
+    "overlapsLabel": "Överlappar med",
+    "overlapsReplaceNote": "Ersätt skulle ta bort den och dess ämnen.",
+    "replaceAll": "Ersätt alla",
+    "keepAll": "Behåll alla",
+    "replaceAllA11y": "Ersätt med alla {{count}} förslag",
+    "keepAllA11y": "Behåll dina fakta och lägg till alla {{count}} förslag"
+  },
+  "conflict": {
+    "title": "Möjlig konflikt",
+    "newLabel": "Ny",
+    "existingLabel": "Befintlig",
+    "keepBoth": "Behåll båda",
+    "keepBothPreview": "Båda fakta finns kvar i din profil.",
+    "replaceOld": "Ersätt den gamla",
+    "replaceOldPreview": "Tar bort: {{statement}}",
+    "merge": "Slå ihop till en",
+    "mergePreview": "Ett fakta: {{statement}}",
+    "dismiss": "Avfärda",
+    "dismissPreview": "Inga ändringar.",
+    "mergeEditLabel": "Redigera det sammanslagna faktat",
+    "mergePlaceholder": "Sammanslagen formulering",
+    "mergeCancel": "Avbryt",
+    "mergeApply": "Använd sammanslagning",
+    "statusKeptBoth": "Behöll båda fakta",
+    "statusReplaced": "Ersatte det gamla faktat",
+    "statusMerged": "Slog ihop till ett fakta",
+    "statusDismissed": "Avfärdad"
+  },
+  "hygiene": {
+    "notificationTitle": "Städa upp din profil?",
+    "notificationBody_one": "Mera hittade {{count}} sak att städa i din profil.",
+    "notificationBody_other": "Mera hittade {{count}} saker att städa i din profil.",
+    "reviewChip": "Granska",
+    "accept": "Godkänn",
+    "reject": "Avfärda",
+    "effectTooBroad": "Sänker vikten på det här faktat så att det drar in färre artiklar som inte har med saken att göra.",
+    "effectStaleTopic": "Pensionerar det här tysta ämnet.",
+    "effectStaleFact": "Tar bort det här faktat. Inget av dess ämnen är aktivt längre.",
+    "effectIncoherentTopics": "Ersätter de här ämnena med bättre för det här faktat.",
+    "appliedTitle": "Städningen är klar",
+    "appliedBody": "Din profil har städats upp. Se ändringsloggen för att granska.",
+    "applyFailedTitle": "Kunde inte använda städningen",
+    "applyFailedBody": "Försök igen senare.",
+    "effectLocationConflict": "Behåller den nyare platsen och tar bort den äldre.",
+    "keepBoth": "Behåll båda",
+    "merge": "Slå ihop",
+    "mergeNote": "Sammanslagning tar bort det andra faktat. Det går inte att ångra.",
+    "titleDuplicate": "Två fakta säger nästan samma sak",
+    "titleIncoherentTopics": "Vissa ämnen passar inte det här faktat",
+    "titleLocationConflict": "Två platser stämmer inte överens",
+    "titleStaleFact": "Ett fakta har inga aktiva ämnen kvar",
+    "titleStaleTopic": "Ett ämne har blivit tyst",
+    "titleTooBroad": "Ett fakta drar in för mycket",
+    "titleFollowInstead": "En historia att följa",
+    "effectFollowInstead": "Följda historier är gratis, och ingen AI läser dem.",
+    "keepFact": "Behåll det som fakta",
+    "followInsteadTopicMoves": "Nya artiklar om {{topic}} hamnar under Följda historier i stället för i ditt flöde.",
+    "followInsteadFactGoes": "{{fact}} lämnar din profil, och det går inte att ångra. Nya artiklar om {{topic}} hamnar under Följda historier.",
+    "followInsteadDoneTitle": "Följer {{topic}}",
+    "followInsteadDoneBody": "Nya artiklar hamnar under Följda historier.",
+    "followInsteadNotificationTitle": "En historia att följa",
+    "followInsteadNotificationBody": "Mera hittade något som passar Följda historier.",
+    "summary": {
+      "duplicate": "{{fact}} upprepar {{other}}",
+      "locationConflict": "{{fact}} och {{other}} nämner olika platser",
+      "staleFact": "{{fact}} har inga aktiva ämnen kvar",
+      "tooBroad": "{{fact}} är väldigt brett",
+      "incoherentTopics_one": "{{count}} ämne under {{fact}} passar inte: {{topics}}",
+      "incoherentTopics_other": "{{count}} ämnen under {{fact}} passar inte: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" fyller ditt flöde. Vill du följa det som en historia i stället?",
+      "followInsteadNoStake": "Det finns mycket nyheter om {{topic}}, men ingen av dem påverkar dig, så ditt flöde hoppar över dem. Vill du följa det som en historia för att se allt?",
+      "staleTopicNoFeed_one": "Ingenting om {{topic}} har nått ditt flöde på {{count}} vecka. Det kom från din profil: {{fact}}. Ta bort det?",
+      "staleTopicNoFeed_other": "Ingenting om {{topic}} har nått ditt flöde på {{count}} veckor. Det kom från din profil: {{fact}}. Ta bort det?"
+    }
+  },
+  "locations": {
+    "title": "Platser",
+    "empty": "Lägg till platser du bryr dig om",
+    "add": "Lägg till en plats",
+    "addFirst": "Lägg till en plats",
+    "addTitle": "Lägg till en plats",
+    "addManualTitle": "Lägg till manuellt",
+    "searchPlaceholder": "Sök efter en stad",
+    "searchCountries": "Sök länder",
+    "noMatches": "Hittade inga matchande platser",
+    "searchUnavailable": "Sökningen går inte just nu. Försök igen om en stund.",
+    "addManuallyCta": "Hittar du inte? Lägg till manuellt",
+    "cityLabel": "Stad",
+    "cityPlaceholder": "Skriv ett stadsnamn",
+    "countryLabel": "Land",
+    "selectCountry": "Välj ett land",
+    "roleLabel": "Vad är den här platsen för dig?",
+    "weightLabel": "Hur mycket ska den påverka ditt flöde?",
+    "change": "Ändra",
+    "saveCta": "Spara plats",
+    "until": "Till {{date}}",
+    "roles": {
+      "home": "Hem",
+      "travel": "Resa",
+      "family": "Familj",
+      "partnerFamily": "Partnerns familj",
+      "interest": "Intresse",
+      "work": "Jobb"
+    },
+    "weight": {
+      "low": "Låg",
+      "medium": "Medel",
+      "high": "Hög"
+    },
+    "toastUpdatedTitle": "Uppdaterade befintlig plats",
+    "toastUpdatedBody": "Den platsen var redan sparad, så vi uppdaterade den.",
+    "saveFailedTitle": "Kunde inte spara platsen",
+    "saveFailedBody": "Försök igen.",
+    "deleteConfirmTitle": "Ta bort den här platsen?",
+    "deleteConfirmBody": "Den påverkar inte ditt flöde längre och visas inte i Världen.",
+    "deleteFailedTitle": "Kunde inte ta bort platsen",
+    "deleteFailedBody": "Försök igen.",
+    "footnote": "Hur mycket lokala nyheter varje plats ger. Ta bort eller byt namn på en plats via menyn •••.",
+    "intro": "Platserna kommer från dina fakta. Lägg till en här, eller berätta för Mera hur en plats hänger ihop med dig.",
+    "menuA11y": "Alternativ för {{place}}",
+    "relabel": "Byt namn",
+    "remove": "Ta bort",
+    "useForWeather": "Använd för väder"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategori",
+      "event_type": "Typ av nyhet",
+      "entity": "Person eller sak",
+      "place": "Plats",
+      "publication": "Källa",
+      "topic": "Ämne"
+    },
+    "cardExemptLabel": "Du filtrerade bort \"{{filter}}\". Vi visar den ändå eftersom det är en stor nyhet."
+  },
+  "headlineDepth": {
+    "title": "Toppnyheter",
+    "subtitle": "Hur många Mera läser för dig",
+    "intro": "Mera läser de största nyheterna i varje avsnitt och väljer ut de som är viktiga för dig. Höj ett avsnitt för att se fler, eller sänk det för att hålla det kort.",
+    "worldwide": "Världen",
+    "optionLabel": "Topp {{n}}",
+    "usingDefault": "Använder standardvärdet {{n}}.",
+    "customised": "Ändrat från standardvärdet {{n}}. Välj {{n}} igen för att gå tillbaka.",
+    "saveFailedTitle": "Kunde inte spara det",
+    "saveFailedBody": "Ändringen sparades inte. Försök igen."
+  },
+  "profile": {
+    "updatingAllFacts": "Uppdaterar alla fakta",
+    "pleaseWait": "Vänta lite"
+  },
+  "facts": {
+    "screenTitle": "Fakta",
+    "screenSubtitle": "Din profil är till för sådant som påverkar dig. Allt annat följer du bara. Tryck på ett faktum för att se dess ämnen och nyheter.",
+    "addFact": "Lägg till ett faktum",
+    "page": {
+      "edit": "Redigera",
+      "howMuch": "Hur mycket det betyder",
+      "impactfulEmpty": "Inga nyheter om det här faktumet de senaste 48 timmarna ännu.",
+      "impactfulHint": "Nyheter Mera valt åt dig på grund av det här faktumet.",
+      "menuA11y": "Redigera eller ta bort det här faktumet",
+      "new": "Nytt",
+      "nextInterest": "Nästa faktum",
+      "reach_one": "{{count}} nyhet de senaste 48 timmarna",
+      "reach_other": "{{count}} nyheter de senaste 48 timmarna",
+      "recentTab": "Senaste artiklarna",
+      "removeChipA11y": "Ta bort {{text}}",
+      "showLessHint": "Mera visar färre nyheter om dessa. Ta bort ett för att se det som förut.",
+      "showLessOf": "Visa mindre av",
+      "showLessPlaceholder": "Lägg till ett ämne",
+      "stillLooking": "Mera letar efter fler ämnen",
+      "storyCount_one": "{{count}} nyhet",
+      "storyCount_other": "{{count}} nyheter",
+      "suggestMore": "Föreslå fler",
+      "title": "Faktum",
+      "topicsTab": "Ämnen",
+      "filterAll": "Alla",
+      "filterSuggested": "Föreslagna",
+      "filterDiscarded": "Kasserade",
+      "filterA11y": "Visa {{filter}} nyheter",
+      "allHint": "Varje nyhet det här faktumet hittade de senaste 48 timmarna.",
+      "discardedHint": "Hittade via det här faktumet men utelämnade från ditt flöde: inte relevanta, dolda av dina filter eller redan lästa.",
+      "discardedEmpty": "Inget har utelämnats från ditt flöde för det här faktumet ännu.",
+      "deleteTopicA11y": "Ta bort {{topic}}",
+      "deleteTopicTitle": "Ta bort ämnet?",
+      "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Din dagliga flödesjustering är klar",
+    "notificationBody": "Mera gick igenom dina senaste gilla- och ogilla-val och förberedde {{count}} justeringar.",
+    "reviewChip": "Granska plan",
+    "cardTitle": "Daglig flödesjustering",
+    "cardSubtitle": "Granska ändringarna och använd dem du godkänner.",
+    "autoSection": "Justeringar",
+    "reviewSection": "Behöver ditt svar",
+    "conflictsLabel": "Påverkar även nyheter du gillade:",
+    "apply": "Använd planen",
+    "notNow": "Inte nu",
+    "discard": "Kasta planen",
+    "discardConfirm": "Kasta den här planen? Förslagen kommer inte tillbaka.",
+    "discardConfirmYes": "Kasta",
+    "discardConfirmNo": "Behåll",
+    "appliedToast": "{{count}} ändringar tillämpades",
+    "appliedTitle": "Flödet är justerat",
+    "empty": "Inget att justera just nu.",
+    "optionApply": "Använd",
+    "optionSkip": "Hoppa över"
+  },
+  "pin": {
+    "lockTitle": "Mera är låst",
+    "incorrect": "Fel PIN-kod. Försök igen.",
+    "lockedTryAgain": "För många försök. Försök igen om {{time}}",
+    "forgot": "Glömt PIN-koden?",
+    "forgotTitle": "Glömt din PIN-kod?",
+    "forgotBody": "Logga in igen med ditt konto för att ange en ny PIN-kod.",
+    "forgotOffline": "Att återställa PIN-koden kräver en internetanslutning för att skicka en inloggningskod. Anslut till internet och försök igen.",
+    "forgotConfirm": "Logga in igen",
+    "setupTitle": "Välj en 4-siffrig PIN-kod",
+    "setupSubtitle": "Du använder den för att öppna Mera på den här telefonen.",
+    "confirmTitle": "Ange den igen",
+    "mismatch": "PIN-koderna stämde inte överens. Börja om.",
+    "startOver": "Börja om"
+  },
+  "security": {
+    "requirePinTitle": "Kräv PIN-kod",
+    "lockEnabledTitle": "PIN-upplåsning på",
+    "lockEnabledDescription": "Du anger din PIN-kod när du öppnar Mera.",
+    "lockDisabledTitle": "PIN-upplåsning av",
+    "lockDisabledDescription": "Mera öppnas utan PIN-kod. Din PIN-kod har tagits bort.",
+    "changePin": "Byt PIN-kod",
+    "verifyCurrentTitle": "Ange nuvarande PIN-kod",
+    "verifyCurrentSubtitle": "Bekräfta din nuvarande PIN-kod för att fortsätta",
+    "pinChangedTitle": "PIN-koden uppdaterad",
+    "pinChangedDescription": "Din PIN-kod har ändrats.",
+    "blurImagesTitle": "Gör bilder suddiga"
+  },
+  "display": {
+    "screenTitle": "Skärm",
+    "sectionText": "Text",
+    "sectionVisuals": "Visuella effekter",
+    "textSizeTitle": "Textstorlek",
+    "textSizeDescription": "Gäller utöver telefonens egna textstorlek.",
+    "textSizePreviewHeadline": "Börserna stabila när samtalen återupptas",
+    "textSizePreviewBody": "En kort textexempel, visat i den storlek du valt.",
+    "textSizeA11y": "Textstorlek, {{label}}",
+    "textSizeStepCompact": "Kompakt",
+    "textSizeStepDefault": "Standard",
+    "textSizeStepLarge": "Stor",
+    "textSizeStepLarger": "Större",
+    "sectionStartup": "När Mera öppnas",
+    "startupTabA11y": "Startflik, {{label}}",
+    "liteModeTitle": "Lättläge",
+    "liteModeDescription": "Lugnare bakgrunder och färre effekter. Snällare mot äldre telefoner och batteriet.",
+    "appearanceDark": "Mörkt",
+    "appearanceHint": "Startar som telefonen är inställd. Ditt val sparas.",
+    "appearanceLight": "Ljust",
+    "appearanceTitle": "Utseende",
+    "blurHint": "Mjukar upp artikelbilder i hela appen.",
+    "minimapHint": "En remsa med korta streck längs vänstra kanten av flödet: vita för kort du sett, orange för nya. Dra för att hoppa.",
+    "minimapTitle": "Flödeskarta",
+    "openOn": "Öppna på",
+    "sectionFeed": "Flöde",
+    "meraButtonTitle": "Mera-knappen",
+    "meraButtonHint": "Välj färg för den flytande Mera-knappen. Den är densamma i ljust och mörkt läge."
+  },
+  "freeTier": {
+    "seePlans": "Se abonnemang"
+  },
+  "consent": {
+    "title": "Innan du fortsätter",
+    "body": "Vi har uppdaterat våra användarvillkor och vår integritetspolicy. Läs igenom dem och godkänn för att fortsätta använda Mera.",
+    "termsLink": "Användarvillkor",
+    "privacyLink": "Integritetspolicy",
+    "accept": "Godkänn och fortsätt",
+    "accepting": "Sparar…",
+    "errorDescription": "Kontrollera din anslutning och försök igen.",
+    "retry": "Försök igen",
+    "welcomeBody": "Tryck på \"Godkänn och fortsätt\" för att acceptera våra användarvillkor och integritetspolicy.",
+    "deviceNotice": {
+      "appAttest": "Mera loggar in dig med den här telefonen. Apple bekräftar att det är den riktiga Mera-appen på en riktig iPhone, för att stoppa falska konton. Vi sparar en inloggningslogg så länge du har ett konto.",
+      "playIntegrity": "Mera loggar in dig med den här telefonen. Google bekräftar att det är den riktiga Mera-appen på en riktig Android-telefon, för att stoppa falska konton. Vi sparar en inloggningslogg, inte din telefons ID.",
+      "generic": "Mera loggar in dig med den här telefonen. Vi sparar en inloggningslogg för telefonen så länge du har ett konto."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Så fungerar Mera",
+    "menuTitle": "Lär dig om Mera",
+    "menuSubtitle": "Korta guider om hur appen tänker. Börja var du vill.",
+    "sectionBasic": "Börja här",
+    "sectionAdvanced": "Fördjupa dig",
+    "progress": "{{done}} av {{total}} klara",
+    "advancedLockedTitle": "Fördjupa dig",
+    "advancedLockedBody_one": "Slutför {{count}} guide till så öppnas de avancerade.",
+    "advancedLockedBody_other": "Slutför {{count}} guider till så öppnas de avancerade.",
+    "slideCount_one": "{{count}} kort",
+    "slideCount_other": "{{count}} kort",
+    "completedBadge": "Klar",
+    "empty": "Inget här än.",
+    "close": "Stäng",
+    "skip": "Hoppa över",
+    "back": "Tillbaka",
+    "next": "Nästa",
+    "done": "Klar",
+    "continueAnyway": "Fortsätt ändå",
+    "slideProgress": "Kort {{current}} av {{total}}",
+    "askMera": "Fråga Mera",
+    "chatIntro": "Fråga mig vad som helst om hur Mera fungerar. Jag kan förklara, men jag kan inte ändra något härifrån.",
+    "hintReveal": "Tryck på var och en.",
+    "hintRevealSome": "Tryck på minst {{count}}.",
+    "hintChoose": "Välj ett.",
+    "hintSort": "Tryck på ett kort och sedan där det hör hemma.",
+    "hintSortPick": "Tryck nu där det hör hemma.",
+    "hintBeforeAfter": "Tryck för att vända på den.",
+    "beforeLabel": "Den korta versionen",
+    "afterLabel": "Vad som faktiskt är sant",
+    "sortDone": "Där är de alla.",
+    "chapters": {
+      "facts": {
+        "title": "Dina fakta formar ditt flöde",
+        "subtitle": "Din profil är till för det som påverkar dig. Allt annat följer du bara.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Ett faktum är en sann rad",
+            "body": "Din profil är till för det som påverkar dig, så ett faktum är en sann rad om ditt liv. \"Jag är sjuksköterska.\" \"Jag bor i Utrecht.\" \"Jag har ett litet barn.\" Kort och sant. Det är hela idén.",
+            "ask": "Vad räknas som ett faktum i Mera?"
+          },
+          "where-from": {
+            "headline": "Var fakta kommer ifrån",
+            "body": "Du behöver aldrig fylla i ett formulär.",
+            "steps": {
+              "0": "Du pratar med Mera och den lyssnar efter det som varar.",
+              "1": "Du säger det rakt ut: \"Jag flyttade till Lissabon.\"",
+              "2": "Du lägger till eller tar bort dem själv under fliken Du."
+            }
+          },
+          "to-topics": {
+            "headline": "Fakta blir saker att leta efter",
+            "body": "\"Jag är sjuksköterska\" blir sökfraser: bemanning på sjukhus, sjuksköterskelöner, hälsopolitik. De fraserna skickas ut för att hitta nyheter. Sedan läser Meras AI vad som kommer tillbaka mot dina fakta och räknar ut effekten för dig."
+          },
+          "sort-them": {
+            "headline": "Vilket av dessa är ett faktum?",
+            "body": "Tryck på ett kort och tryck sedan på där det hör hemma.",
+            "sort": {
+              "buckets": {
+                "fact": "Ett faktum",
+                "not-fact": "Inte ett faktum"
+              },
+              "cards": {
+                "nurse": "Jag är sjuksköterska",
+                "utrecht": "Jag bor i Utrecht",
+                "headline": "Historien om tågstrejken",
+                "mood": "Jag är uttråkad idag"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Vissa fakta väger tyngre än andra",
+            "body": "I fliken Du öppnar du dina fakta och trycker på allt Mera vet om dig för att höja eller sänka hur mycket det väger, skriva om det eller ta bort det. Att dra ner på något är mildare än att radera det, och brukar vara det bättre första steget.",
+            "ask": "Hur ändrar jag hur viktigt ett av mina fakta är?"
+          },
+          "your-profile": {
+            "body": "Allt Mera använder för att hitta det som påverkar dig, på ett ställe. Tryck på var och en.",
+            "headline": "Din profil",
+            "reveal": {
+              "facts": {
+                "label": "Fakta",
+                "text": "Sanna påståenden om vad som påverkar dig. Varje ett hittar sina egna ämnen."
+              },
+              "places": {
+                "label": "Platser",
+                "text": "Där du bor, jobbar och reser. De ger lokala nyheter och lägger till sina länder under Världen."
+              },
+              "show-less": {
+                "label": "Visa mindre av",
+                "text": "Ämnen du har tackat nej till inuti ett faktum. Mera visar färre artiklar om dem."
+              },
+              "sources": {
+                "label": "Källor",
+                "text": "Publikationer du föredrar, de du dolt från ditt flöde och de du betalar för."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Din profil är för det som påverkar dig. Allt annat följer du bara.",
+            "headline": "Profil eller berättelse?",
+            "reveal": {
+              "follow": {
+                "label": "Jag gillar Formel 1",
+                "text": "Det påverkar inte dig, så du följer det bara. Att följa är gratis och obegränsat, och ingen AI läser de artiklar du följer."
+              },
+              "profile": {
+                "label": "Jag ska åka till Monaco",
+                "text": "Det här påverkar dig, så det hamnar i din profil. Meras AI läser nyheterna mot det och räknar ut effekten på din resa."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Läsa ditt flöde",
+        "subtitle": "Här finns dagens artiklar och hur de rör sig.",
+        "slides": {
+          "two-lists": {
+            "headline": "Två vyer, ett flöde",
+            "body": "Flödet visar artiklarna Mera valt ut åt dig. Kontinuerligt flöde är en enda lång lista, med det mest relevanta högst upp. Sektionsflöde grupperar samma artiklar efter faktum. Berättelser, ett svep bort, behåller de pågående händelser du följer.",
+            "ask": "Vad är skillnaden mellan Kontinuerligt flöde och Sektionsflöde?"
+          },
+          "nothing-removed": {
+            "headline": "Inget tas bort någonsin",
+            "body": "Läser du ett kort försvinner det inte. Det sjunker. Det är en sammanhängande lista, inte sektioner avskurna av skiljelinjer. Kort glider tyst neråt förbi de nyare när du scrollar.",
+            "steps": {
+              "0": "Främst: allt du inte sett ännu.",
+              "1": "Härnäst: sett, men inte öppnat.",
+              "2": "Längst ner: redan läst. Ingen skiljelinje, bara en lägre plats i samma lista."
+            },
+            "beforeAfter": {
+              "before": "Innan du läst det: kortet sitter högst upp tillsammans med allt annat nytt.",
+              "after": "Efter att du läst det: samma kort finns kvar, bara sorterat längre ner i listan. Scrolla neråt så kan du läsa det igen när du vill."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Läst\" är bredare än du tror",
+            "body": "Tryck på minst två för att se vad som räknas.",
+            "reveal": {
+              "open": {
+                "label": "Öppna den",
+                "text": "Att trycka sig vidare till hela artikeln räknas, vilket inte är någon överraskning."
+              },
+              "dwell": {
+                "label": "Bara titta",
+                "text": "Ett kort som ligger still på skärmen i en och en halv sekund räknas också. Ett snabbt scrollande förbi gör det inte."
+              },
+              "act": {
+                "label": "Agera på den",
+                "text": "En tumme, en sparning, att följa berättelsen eller att skicka den till Mera räknas alla som läst."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Ordningen står still medan du läser",
+            "body": "Mera räknar ut ordningen en gång, när du öppnar appen eller drar ner för att uppdatera, och låter den sedan vara. Ingenting ordnar om sig under tummen mitt i listan."
+          },
+          "why-this-one": {
+            "headline": "Varför just den här?",
+            "body": "Varje kort har en kort rad som förklarar varför det nådde dig, och ett ord för hur viktigt det verkar vara. Om en förklaring verkar fel är det det mest användbara du kan berätta för Mera.",
+            "ask": "Var kommer skälet under en artikel ifrån?"
+          },
+          "quiet-by-design": {
+            "headline": "Ett lugnt flöde med avsikt",
+            "body": "Mera räknar inte på dig medan du läser. Tryck på båda för att se hur varje vy förblir lugn.",
+            "ask": "Varför visar flödet inte hur många artiklar som kom in?",
+            "reveal": {
+              "feed": {
+                "label": "Flödet",
+                "text": "Mera-knappen rör sig medan Mera läser och står still resten av tiden. Det är det enda tecknet på att något hämtas."
+              },
+              "continuous": {
+                "label": "Kontinuerligt flöde",
+                "text": "Mera-ikonen högst upp byter färg medan Mera läser och står still resten av tiden. Det är det enda tecknet på att något hämtas."
+              },
+              "sectioned": {
+                "label": "Sektionsflöde",
+                "text": "Samma artiklar grupperade efter faktum, en sektion för varje faktum i din profil, med olästa artiklar först."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Att ta slut är lugnt",
+            "body": "När inget nytt finns kvar säger Mera det och slutar. Den fyller inte listan för att få dig att fortsätta scrolla. Allt du redan läst finns kvar nedanför, om du vill ha det."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Lär upp Mera",
+        "subtitle": "Två tummar, ett skäl och en ångra.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Två tummar",
+            "body": "Varje artikel har en \"Gillar\" och en \"Inte för mig\". De är det snabbaste att trycka på, och på egen hand det minst användbara."
+          },
+          "bare-thumb": {
+            "headline": "En tumme på egen hand kastas bort",
+            "body": "Det här överraskar folk, så det är värt att säga rakt ut.",
+            "steps": {
+              "0": "Du trycker på en tumme.",
+              "1": "Ett litet kort öppnas och frågar vad det handlade om.",
+              "2": "Säger du inget sparas ingenting."
+            },
+            "ask": "Varför ändrar en tumme ner på egen hand ingenting?"
+          },
+          "the-reason": {
+            "headline": "Skälet är det användbara",
+            "body": "Vilket av dessa ändrar faktiskt ditt flöde?",
+            "choose": {
+              "just-thumb": {
+                "label": "En tumme ner och inget annat",
+                "feedback": "Ingenting ändras. Mera kan inte avgöra om det var ämnet, källan eller bara just idag."
+              },
+              "thumb-plus-reason": {
+                "label": "En tumme ner plus \"för mycket om den fotbollsklubben\"",
+                "feedback": "Det är den. Nu finns något specifikt att agera på."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Ångra finns alltid där",
+            "body": "Varje ändring som görs utifrån din återkoppling visar en kort bekräftelse med en Ångra bredvid. Tryck på den så är det som om ingenting hänt."
+          },
+          "it-adds-up": {
+            "headline": "Små rättelser slår stora",
+            "body": "Du behöver inte fixa hela din profil på en gång. Två eller tre ärliga rättelser under en vecka flyttar flödet längre än ett långt pass någonsin gör.",
+            "ask": "Hur snart syns min återkoppling i flödet?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Din integritet",
+        "subtitle": "Vad som lämnar den här telefonen, och vad som aldrig gör det.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Delen om dig sparas här",
+            "body": "Dina fakta, de berättelser du följer, dina platser och allt du läst finns på den här telefonen. Meras servrar sparar ingen kopia, vilket är varför utloggning raderar din profil. På en ny telefon kan Backup återställa den."
+          },
+          "what-leaves": {
+            "headline": "Vad som faktiskt skickas ut",
+            "body": "De viktigaste sakerna, och varför var och en skickas.",
+            "steps": {
+              "0": "Korta ämnesfraser, så att det finns något att matcha artiklar mot.",
+              "1": "Hur du loggar in, vilket är den här telefonen, och vilket abonnemang du har.",
+              "2": "Artiklarna din telefon hämtar, och den krypterade text Mera skickar för att läsas åt dig, räknad per dag för att tillämpa ditt abonnemang."
+            },
+            "ask": "Vad skickar appen till era servrar?"
+          },
+          "cloud-is-default": {
+            "headline": "Standard är krypterat moln",
+            "body": "Att läsa en dags nyheter kräver en hel del tänkande, och de flesta telefoner vill helst slippa. Så från början sker det arbetet i molnet.",
+            "beforeAfter": {
+              "before": "Versionen vi gärna vill berätta: din telefon gör allt, alltid.",
+              "after": "Det som faktiskt är sant: som standard sker tänkandet i molnet, krypterat på den här telefonen och öppnas bara inuti en förseglad enklav. På enheten är en knapp du kan slå på. Vi vill hellre säga det än låta dig anta något annat."
+            }
+          },
+          "on-device-option": {
+            "headline": "På enheten, om du vill",
+            "body": "Öppna Inställningar och sedan Mera Protokoll för att flytta bearbetningen till den här telefonen. AI:n som läser dina nyheter körs då här i stället för i molnet. Dina ämnesfraser skickas fortfarande ut för att hämta nyheter, och inloggning kräver fortfarande den här telefonen. Den laddar först ner en modell, kräver en ganska ny telefon och är märkbart långsammare, vilket är precis varför det inte är standard."
+          },
+          "what-we-keep": {
+            "headline": "Det vi faktiskt sparar",
+            "body": "Vilket abonnemang du har. Ett antal per dag av artiklar som skickats till dig, hur mycket krypterad text Mera skickat för att läsas åt dig och i hur många anrop (aldrig själva texten), när du nått din plans dagliga läsning och vilka dagar du använde Mera, sparat i 90 dagar. Dina aviseringstider, språk och val av bearbetning. Svar du skickat till frågorna från Mera-teamet. En inloggningspost för den här telefonen, raderad tillsammans med ditt konto. Ämnesfraserna sparas i cache enbart utifrån sin text, utan något som registrerar vem som frågade efter dem, och tas bort efter fjorton dagar utan användning.",
+            "ask": "Vad sparar Mera om mig på sina servrar?"
+          }
+        }
+      },
+      "following": {
+        "title": "Följa en händelse",
+        "subtitle": "Håll en händelse i sikte när den utvecklas.",
+        "slides": {
+          "what-it-is": {
+            "headline": "För allt annat du gillar",
+            "body": "Ett lag, en artist, ett val, en storm. Följ det en gång så samlas nya artiklar på ett ställe. Att följa är gratis och obegränsat, och ingen AI läser de följda händelserna."
+          },
+          "two-ways-in": {
+            "headline": "Två sätt att börja",
+            "body": "Båda leder till samma ställe.",
+            "steps": {
+              "0": "På en artikel öppnar du menyn ••• och trycker på Följ den här händelsen.",
+              "1": "Eller tryck på Mera-knappen och säg vad du vill hålla koll på."
+            },
+            "ask": "Hur följer jag en händelse?"
+          },
+          "pick-the-scope": {
+            "headline": "Hur brett ska det vara?",
+            "body": "Mera erbjuder tre eller fyra omfång och du trycker på ett. Ingenting följs förrän du gör det. Vilket skulle du välja för en rättegång?",
+            "choose": {
+              "narrow": {
+                "label": "Just den här rättegången",
+                "feedback": "Snävt och lugnt. Du får domen och inte mycket mer."
+              },
+              "medium": {
+                "label": "Den här rättegången och överklagandena kring den",
+                "feedback": "En bra mitt emellan. Det här är det de flesta vill ha."
+              },
+              "wide": {
+                "label": "Hela skandalen den kom ur",
+                "feedback": "Brett. Du får mycket, även sådant som bara löst hänger ihop."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Den samlar, den tjatar inte",
+            "body": "Nya händelser samlas på berättelsens egen tidslinje med en liten räknare bredvid. Om berättelsen tystnar säger Mera det i stället för att hitta på en uppdatering för att fylla tomrummet."
+          },
+          "stop-following": {
+            "headline": "Att sluta följa är ett tryck",
+            "body": "Öppna berättelsen och sluta följ. Den samlade tidslinjen försvinner med den, så om du bara ville ta en paus är det bra att veta att det här är en radering och inte en paus.",
+            "ask": "Vad händer med tidslinjen om jag slutar följa en händelse?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Världen",
+        "subtitle": "Samma rubriker som alla andra får.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Medvetet inte om dig",
+            "body": "Världen är den enda plats där Mera inte använder din profil. Inget här poängsätts för dig, det finns inga skäl, och inget lärs av vad du öppnar här. Bara vad varje lands redaktioner har som förstasida. Vilken publikation som visas för varje händelse, och ordningen, beror på ditt språk och läspoängen.",
+            "ask": "Varför är Världen inte personlig?"
+          },
+          "the-chips": {
+            "headline": "En sida per land",
+            "body": "Mera bygger sidorna åt dig, och du kan ändra dem.",
+            "steps": {
+              "0": "Världen kommer först om du inte flyttar den.",
+              "1": "Sedan ditt eget land och länderna för dina platser, och efter dem alla länder du lagt till själv."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Lägga till ett land",
+            "body": "Var lägger du till ett land i Världen?",
+            "choose": {
+              "places": {
+                "label": "Dina platser",
+                "feedback": "Dina platser lägger till deras länder av sig själva. För alla andra länder håller du in ett sidnamn i Världens rubrik."
+              },
+              "sources": {
+                "label": "Ett långt tryck på ett sidnamn i Världen",
+                "feedback": "Rätt. Håll in ett sidnamn, sök sedan efter landet och lägg till det."
+              },
+              "settings": {
+                "label": "Inställningar",
+                "feedback": "Nej. Inställningar är en sida under fliken Du, och länder finns inte där."
+              }
+            }
+          },
+          "search": {
+            "headline": "Sök i nyheterna",
+            "body": "Sökikonen i Världens rubrik letar bland de senaste rubrikerna, ungefär de senaste två dagarna, inte i ett arkiv. Den är till för \"vad hände med den där grejen\", inte för research."
+          },
+          "hide-a-chip": {
+            "headline": "För många länder",
+            "body": "Håll in ett sidnamn och tryck sedan på x vid ett land för att dölja dess sida. Om landet kommer från en av dina platser finns platsen kvar i din profil och bara sidan försvinner.",
+            "ask": "Hur tar jag bort en landssida från Världen?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Välj dina källor",
+        "subtitle": "Stjärnor, märken och att dölja en källa från ditt flöde.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Var källorna finns",
+            "body": "En skärm för varje publikation du valde.",
+            "steps": {
+              "0": "Fliken Du, sedan Källor.",
+              "1": "\"Inte prioriterad\" i en artikels meny ••• gäller direkt, med Ångra, och publikationen visas sedan i Källor."
+            },
+            "ask": "Var hanterar jag vilka källor jag ser?"
+          },
+          "the-two-badges": {
+            "headline": "Det finns bara två märken",
+            "body": "Tryck på var och en för att se vad den betyder, och vad avsaknaden av ett märke inte betyder.",
+            "reveal": {
+              "government": {
+                "label": "Myndighetskälla",
+                "text": "Utgivaren är ett statligt organ. Bra att veta när du läser ett officiellt uttalande om en officiell sak."
+              },
+              "regulator": {
+                "label": "Officiell myndighet",
+                "text": "En tillsynsmyndighet eller offentlig myndighet: en hälsomyndighet, en säkerhetsnämnd för transport, en centralbank."
+              },
+              "everything-else": {
+                "label": "Inget märke alls",
+                "text": "Allt annat, vilket är nästan allt. Det är inte ett kvalitetsbetyg, och avsaknaden säger inget dåligt om en utgivare."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Stjärnmärk en publikation",
+            "body": "Öppna ett land så har varje publikation en stjärna. En stjärna flyttar den högre upp i ditt flöde.",
+            "ask": "Vad är skillnaden mellan Prioriterad och Inte prioriterad?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Inte prioriterad döljer den från ditt flöde",
+            "body": "Markera en publikation som Inte prioriterad och dess artiklar lämnar ditt flöde. Världen och relaterade artiklar kan fortfarande visa dem. Tryck på varje kort och placera det där det hör hemma.",
+            "steps": {
+              "0": "Stjärna: visas högre upp.",
+              "1": "Inte prioriterad: dold från ditt flöde.",
+              "2": "Du kan ta bort endera i Källor."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Visas högre upp",
+                "gone": "Dold från ditt flöde"
+              },
+              "cards": {
+                "down-arrow": "Stjärnan",
+                "mute": "Inte prioriterad"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtrera bort saker",
+        "subtitle": "Hur \"inte intresserad\" faktiskt fungerar.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Tre hyllor på en skärm",
+            "body": "Skärmen Inte intresserad innehåller allt du bett Mera hålla tillbaka.",
+            "steps": {
+              "0": "Ord och saker du dolt.",
+              "1": "Ämnen du ser mindre av.",
+              "2": "Källor du markerat som Inte prioriterad."
+            },
+            "ask": "Var kan jag se allt jag filtrerat bort?"
+          },
+          "exact-match": {
+            "headline": "Ett filter matchar en sak exakt",
+            "body": "Filter är inga sökningar. Ett platsfilter matchar den platsen, och ett källfilter matchar den källan. De jämför ett exakt värde mot ett fält i en artikel, vilket gör dem förutsägbara, och det gör också att nästa kort spelar roll."
+          },
+          "made-from-a-story": {
+            "headline": "Var de precisa kommer ifrån",
+            "body": "Du vill sluta höra om en viss plats. Vad fungerar faktiskt?",
+            "choose": {
+              "type-it": {
+                "label": "Skriv platsnamnet i filterskärmen",
+                "feedback": "Det sparas som ord snarare än som en plats. Användbart, men lösare än du menade."
+              },
+              "from-an-article": {
+                "label": "Säg det om en artikel du tittar på",
+                "feedback": "Ja. Berätta för Mera i chatten, eller använd feedbackkortet på artikeln. Filtret skapas från artikelns verkliga plats, så det stämmer exakt."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Skrivna filter är ord",
+            "body": "Du kan lägga till ett för hand och det är verkligen användbart: det fångar en fras var den än dyker upp. Det kan bara inte vara en plats eller en källa, eftersom ett namn du skrivit nästan aldrig skulle stämma exakt med det sparade."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Vissa bleknar, vissa stannar",
+            "body": "Det beror på hur bestämt du sa det, inte på var det kom ifrån.",
+            "beforeAfter": {
+              "before": "Ett mjukt filter, \"lite mindre av detta\", träder åt sidan efter trettio dagar. Smaken förändras.",
+              "after": "Ett fast filter (den hårda omkopplaren när du lägger till ett filter för hand, eller när du tystar en källa) har inget utgångsdatum alls och stannar tills du själv tar bort det."
+            },
+            "ask": "Kommer det jag filtrerat bort någonsin tillbaka?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Prata med Mera",
+        "subtitle": "Det snabbaste sättet att ändra nästan vad som helst.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera finns på varje sida",
+            "body": "Den runda Mera-knappen nere till höger öppnar chatten, med början från sidan du är på.",
+            "ask": "Var hittar jag chatten med Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Börja med att fråga vad den vet",
+            "body": "\"Vad vet du om mig?\" ger dig listan som den faktiskt utgår från. Det är snabbaste sättet att hitta det enda inaktuella faktum som tyst har styrt ditt flöde i en månad."
+          },
+          "say-it-plainly": {
+            "headline": "Säg det som du skulle säga till en person",
+            "body": "Inga kommandon, ingen syntax. Tryck på ett par exempel.",
+            "steps": {
+              "0": "Du säger det med egna ord.",
+              "1": "Mera räknar ut vilka inställningar det innebär.",
+              "2": "Du bekräftar, eller så gör du inte det."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Mindre fotboll, tack\"",
+                "text": "Mera omvandlar det till ett ämne som nedprioriteras och visar dig ändringen innan något tillämpas."
+              },
+              "more-of": {
+                "label": "\"Jag har börjat cykla\"",
+                "text": "Det blir ett nytt faktum, och några saker att leta efter."
+              },
+              "moved": {
+                "label": "\"Jag flyttade till Lissabon\"",
+                "text": "Den gamla platsen tas bort och den nya läggs till, vanligtvis som ett förslag som du bekräftar en gång."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Ingenting händer förrän du trycker",
+            "body": "När Mera bestämmer att något ska ändras lägger den upp ändringen som ett kort och stannar där. Så vad händer om du skriver \"ja, gör det\" i stället för att trycka på kortet?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Den tillämpar ändringen",
+                "feedback": "Nej. En skriven bekräftelse räknas inte som samtycke här. Det gör trycket."
+              },
+              "waits-for-your-tap": {
+                "label": "Ingenting. Kortet ligger kvar och väntar",
+                "feedback": "Rätt. Kortet erbjuder oftast ett val av omfattning som bara du kan göra, så det väntar på ditt tryck."
+              }
+            },
+            "ask": "Varför tillämpade inte Mera ändringen som jag sa ja till?"
+          },
+          "written-down": {
+            "headline": "Varje ändring antecknas",
+            "body": "Tillämpade ändringar sparas med vad det var innan, vad det blev och varifrån ändringen kom: chatten, feedback, ett förslag eller du. Inget Mera gör med din profil är osynligt."
+          },
+          "take-it-back": {
+            "headline": "Och det mesta kan tas tillbaka",
+            "body": "För att se loggen öppnar du Inställningar, sedan Mera-protokollen, sedan Ändringslogg för profilen.",
+            "beforeAfter": {
+              "before": "En viktändring, ett tillagt ämne eller ett filter som du tog bort: de här har en Ångra-knapp som återställer allt exakt som det var.",
+              "after": "Några går inte att ångra, och det står det: att ta bort ett faktum vid en städning, eller ta bort en plats, slänger det som behövs för att återställa den. De finns kvar i loggen utan någon Ångra-knapp bredvid."
+            },
+            "ask": "Hur ångrar jag något som Mera ändrade i min profil?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Skärmen Mera-protokollen",
+        "subtitle": "Några reglage, och vad var och ett faktiskt gör.",
+        "slides": {
+          "one-screen": {
+            "headline": "Var reglagen finns",
+            "body": "Några tryck var som helst i appen.",
+            "steps": {
+              "0": "Fliken Du, sedan Inställningar.",
+              "1": "Mera-protokollen."
+            },
+            "ask": "Var finns skärmen för Mera-protokollen?"
+          },
+          "processing-mode": {
+            "headline": "Bearbetningsläge",
+            "body": "Här sker tänkandet. Tryck på båda.",
+            "reveal": {
+              "cloud": {
+                "label": "Moln (standard)",
+                "text": "Dina data krypteras på den här telefonen, öppnas bara inne i en förseglad enklav och krypteras igen på vägen tillbaka. Snabbt, och fungerar på alla telefoner. Appen kontrollerar inte enklaven hos chiptillverkaren inför varje förfrågan, vilket vår FAQ säger rakt ut. Du kan göra den kontrollen själv i Inställningar, under Mera-protokollen."
+              },
+              "on-device": {
+                "label": "På enheten",
+                "text": "AI:n körs här i stället för i molnet. Dina ämnesfraser skickas fortfarande ut för att hämta nyheter och lagras utan något namn kopplat. Först laddas en modell ner, den kräver en ganska ny telefon och den är märkbart långsammare."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Brusinjektion, som fortfarande byggs",
+            "body": "Att skicka med påhittade ämnen vid sidan av dina riktiga skulle göra det svårare att läsa av frasernas porträtt av en och samma person. Det är en del av Mera-protokollen som vi fortfarande bygger: den är inte klar än, så det finns ingen inställning för den och ingenting fyller ut det din telefon skickar idag. Vi vill hellre säga det än låta dig tro att du har ett skydd som du inte har."
+          },
+          "web-search": {
+            "headline": "Webbsökning i chatten",
+            "body": "Påslagen som standard. När den är på kan Mera slå upp något mitt i samtalet. Vad lämnar telefonen när det sker?",
+            "choose": {
+              "whole-question": {
+                "label": "Hela ditt meddelande",
+                "feedback": "Nej. När reglaget är av erbjuds sökverktyget inte ens till modellen, så det kostar ingenting alls."
+              },
+              "search-words-only": {
+                "label": "Bara sökorden",
+                "feedback": "Rätt. Orden den bestämde sig för att söka på, och inget annat."
+              }
+            },
+            "ask": "Vad lämnar min telefon när webbsökning i chatten är på?"
+          },
+          "the-change-log": {
+            "headline": "Ändringsloggen finns här också",
+            "body": "Ändringslogg för profilen, på samma skärm. Varje ändring i din profil i ordning, nyast först, med en Ångra-knapp på de som kan tas tillbaka. Om ditt flöde har glidit iväg åt något konstigt är det här du tar reda på när det hände.",
+            "ask": "Hur ser jag vad som har ändrat min profil?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Starta en från en artikels ••• meny, eller be Mera kontrollera ett påstående. Det tar en stund, och en prick på Biblioteket säger till när den är klar.",
+            "headline": "Faktagranskningar tar en stund"
+          },
+          "history": {
+            "body": "Historiken visar de publikationer som du öppnade på deras egen sajt, och hur ofta du går tillbaka. Den stannar på den här telefonen.",
+            "headline": "Var du läste"
+          },
+          "saved": {
+            "body": "Tryck på bokmärket på valfri artikel för att spara den. Sparade artiklar ligger kvar på den här telefonen tills du tar bort dem.",
+            "headline": "Sparat finns kvar här"
+          },
+          "stats": {
+            "body": "Statistiken räknar bara det Mera redan sparar på den här telefonen. Ingenting spåras för att skapa den.",
+            "headline": "De senaste 30 dagarna"
+          }
+        },
+        "subtitle": "Det du sparar, kontrollerar och öppnar.",
+        "title": "Ditt bibliotek"
+      },
+      "welcome": {
+        "title": "Välkommen till Mera",
+        "subtitle": "Vad appen är, på en minut.",
+        "slides": {
+          "what": {
+            "headline": "En nyhetsapp som börjar med dig",
+            "body": "De flesta nyhetsappar börjar med nyheterna och hoppas att något av det passar. Mera börjar med dig och letar sedan efter de berättelser som berör ditt liv."
+          },
+          "not-a-timeline": {
+            "headline": "Inte en tidslinje",
+            "body": "Inget här sorteras efter vad som är populärt eller efter vad som kom in senast. Gissa vad som avgör ordningen.",
+            "choose": {
+              "popular": {
+                "label": "Det de flesta läser just nu",
+                "feedback": "Inte här. Popularitet är någon annans nyhet."
+              },
+              "yours": {
+                "label": "Hur mycket det berör ditt liv",
+                "feedback": "Precis. Allt annat är bara en utjämning vid lika poäng."
+              },
+              "newest": {
+                "label": "Det som kom in senast",
+                "feedback": "Nära. Nya berättelser hamnar visserligen högt, men att vara ny är inte det som tar dem överst."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Tre steg, och det är hela appen",
+            "body": "Den är verkligen så kort.",
+            "steps": {
+              "0": "Du berättar några sanna saker om ditt liv.",
+              "1": "Mera omvandlar dem till saker att leta efter.",
+              "2": "Den läser dagens nyheter och behåller det som påverkar dig."
+            }
+          },
+          "matching": {
+            "headline": "Ditt liv, inte dina klick",
+            "body": "En sjuksköterska i en liten stad och en sjuksköterska i en huvudstad får olika nyheter här. Inte för att en av dem tryckte mer, utan för att olika saker faktiskt når dem."
+          },
+          "stays-here": {
+            "headline": "Det stannar på den här telefonen",
+            "body": "Tryck på var och en för att se vad det betyder.",
+            "reveal": {
+              "about-you": {
+                "label": "Vad den vet om dig",
+                "text": "Dina fakta, berättelserna du följer och det du har läst skrivs till den här telefonen och stannar där. Meras servrar sparar ingen kopia av dem."
+              },
+              "what-leaves": {
+                "label": "Vad som faktiskt lämnar",
+                "text": "Korta ämnesfraser, som \"sjukhusbemanning\". Meras servrar lagrar dem utan namn eller konto, så ingenting registrerar att en fras kom från dig."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Redo när du är det",
+            "body": "Mera kommer att fråga dig några saker. Det finns inga fel svar, och du kan ändra allt senare."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Öppnar support",
+    "supportId": "Support-ID: {{id}}",
+    "copySupportId": "Kopiera support-ID",
+    "copied": "Kopierat",
+    "saveHint": "Spara det här ID:t. Supporten kan hitta ditt konto med det.",
+    "mailFailedTitle": "Kunde inte öppna din e-postapp",
+    "mailFailedBody": "Kopiera vår supportadress och skicka ett mejl från valfri e-postapp.",
+    "copyAddress": "Kopiera adress"
+  },
+  "videoPlayer": {
+    "closeA11y": "Stäng video",
+    "openInBrowser": "Öppna i webbläsaren",
+    "playbackError": "Videon kunde inte spelas upp."
+  },
+  "subscriptions": {
+    "searchTooShort": "Skriv minst 2 tecken",
+    "searchInFlight": "Söker",
+    "searchNoResults": "Vi har inte den här utgivaren än",
+    "searchError": "Sökningen går inte just nu",
+    "confirmTitle": "Prenumererar du på {{publisher}}?",
+    "confirmBody": "Vi ger {{publisher}} mer utrymme i ditt flöde och visar deras bevakning av nyheter de rapporterar om.",
+    "confirmYes": "Ja, jag prenumererar",
+    "confirmNo": "Inte än",
+    "added": "Lade till {{publisher}} i dina prenumerationer",
+    "removed": "Tog bort {{publisher}} från dina prenumerationer",
+    "coversThisStory": "Din prenumeration täcker den här nyheten.",
+    "subscribeAt": "Prenumerera hos {{publisher}}",
+    "opensPublisherSite": "Öppnar {{publisher}}s egna webbplats"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Mina lässtatistik i Mera",
+    "sharingUnavailable": "Delning finns inte på den här enheten.",
+    "shareFailed": "Det gick inte. Försök igen.",
+    "card": {
+      "countriesRest": "övriga",
+      "flagsMore": "+{{n}} till",
+      "hoursShort": "{{n}} t",
+      "heatLegendLess": "mindre",
+      "heatLegendMore": "mer",
+      "rhythmWeekdays": "M,T,O,T,F,L,S",
+      "privacyMine": "Räknat i min telefon. Inget lämnade den.",
+      "windowLine": "{{label}} · senaste 30 dagarna",
+      "daysCount_one": "{{count}} dag",
+      "daysCount_other": "{{count}} dagar"
+    },
+    "preview": {
+      "position": "{{index}} av {{total}}",
+      "title": "Förhandsvisning"
+    }
+  },
+  "chatTopics": {
+    "none": "Sparat. Inga ämnen att lägga till just nu.",
+    "removed": "Borttaget",
+    "accordionTitle": "Ämnen för:",
+    "finding": "Hittar ämnen",
+    "findMore": "Hitta fler ämnen",
+    "findingMore": "Hittar fler",
+    "goneTombstone": "Det här faktumet togs bort, så dess ämnen är borta också.",
+    "expandA11y": "Visa ämnen",
+    "collapseA11y": "Dölj ämnen",
+    "accordionTitlePending": "Hittar ämnen för:",
+    "pendingA11y": "Ämnen hittas",
+    "readyA11y": "Ämnen klara",
+    "failedA11y": "Ämnen kunde inte hittas",
+    "emptyDeletable": "Inga ämnen än. Mera fortsätter att försöka idag och tar bort det här faktumet om inga hittas.",
+    "failed": "Kunde inte hitta ämnen.",
+    "added_one": "Lade till 1 ämne",
+    "added_other": "Lade till {{count}} ämnen",
+    "nothingNew": "Inget nytt att lägga till just nu",
+    "moreFailed": "Kunde inte hitta ämnen. Försök igen.",
+    "findTopics": "Hitta ämnen",
+    "seeWhatToSave": "Se vad du kan spara istället",
+    "seeWhatToSaveA11y": "Se vad du kan spara istället för \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Funderar på vad du sa",
+    "loadSkill": "Kollar hur {{topic}} ska hanteras",
+    "loadSkillGeneric": "Kollar hur det här ska hanteras",
+    "findSimilarFacts": "Letar efter sånt du redan har berättat",
+    "lookupPlace": "Kollar området: {{query}}",
+    "writeUp": "Skriver ihop det så att du kan kontrollera",
+    "removing": "Tar bort det du bad mig ta bort",
+    "asking": "Ställer en fråga till dig",
+    "working": "Jobbar på det",
+    "legCapSentence": "Det tog fler steg än Mera klarar på en gång. Fråga igen för att fortsätta.",
+    "interrupted": "Det här avbröts. Fråga igen för att fortsätta.",
+    "summaryFailed": "Något gick fel",
+    "statePending": "pågår",
+    "stateDone": "klar",
+    "stateError": "misslyckades",
+    "consequence": {
+      "generic": "Steget blev inte klart",
+      "interrupted": "Det här blev inte klart",
+      "lookupPlace": "Kunde inte kolla området, så Mera använde det som redan var känt",
+      "findSimilarFacts": "Kunde inte kolla det du redan har berättat, så det kan finnas en dubblett",
+      "loadSkill": "Kunde inte ladda vägledningen, så Mera använde sitt vanliga sätt",
+      "writeUp": "Kunde inte skriva ihop det, så inget lades till",
+      "removing": "Kunde inte ta bort det, så det finns kvar"
+    },
+    "noRouteSentence": "Mera kunde inte förstå vad det handlade om. Försök säga det på ett annat sätt.",
+    "noProposalSentence": "Mera hittade inget att lägga till utifrån det.",
+    "unknownToolSentence": "Något gick fel på Meras sida. Fråga igen för att fortsätta.",
+    "malformedChoiceSentence": "Mera kunde inte visa alternativen. Fråga igen för att fortsätta.",
+    "doneInSteps_one": "Klart på {{count}} steg",
+    "doneInSteps_other": "Klart på {{count}} steg",
+    "doneInStepsShow_one": "Klart på {{count}} steg, visa steg",
+    "doneInStepsShow_other": "Klart på {{count}} steg, visa steg",
+    "proposeChanges": "Förbereder ändringen",
+    "applyProposal": "Gör ändringen du gick med på",
+    "cancelProposal": "Lämnar det som det var",
+    "proposeTrack": "Förbereder nyheten att följa",
+    "proposeFactCheck": "Förbereder faktakollen",
+    "searchNews": "Söker bland nyheterna",
+    "cardRefused": "Kunde inte hitta det, så inget ändrades"
+  },
+  "skillPhrase": {
+    "residence": "var du bor",
+    "work": "ditt jobb",
+    "interests": "vad du gillar",
+    "origin": "var du kommer ifrån",
+    "family": "din familj",
+    "feedTuning": "ditt flöde",
+    "followStory": "nyheten att följa"
+  },
+  "askChoice": {
+    "answeredA11y": "redan besvarad",
+    "saveAll": "Spara alla",
+    "somethingElse": "Något annat"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Samlar in det Mera redan vet om dig.",
+      "Formulerar din fråga."
+    ],
+    "queued": [
+      "Din begäran är nästa i kö på din telefon."
+    ],
+    "securing": [
+      "Krypterar ditt meddelande så att bara modellen i dess betrodda miljö kan läsa det.",
+      "Dina ord krypteras på telefonen innan de lämnar den."
+    ],
+    "attesting": [
+      "Upprättar en säker anslutning mellan dig och modellen i en betrodd miljö.",
+      "Hämtar nyckeln från modellens betrodda miljö, så att bara modellen kan läsa det här."
+    ],
+    "thinking": [
+      "Modellen läser ditt meddelande.",
+      "Tar fram det bästa svaret."
+    ],
+    "retrying": [
+      "Det här tar längre tid än vanligt. Provar en annan säker väg.",
+      "Jobbar fortfarande på det. Tack för att du väntar."
+    ],
+    "deviceLoading": [
+      "Laddar modellen på din telefon.",
+      "Det första svaret tar lite längre tid medan modellen laddas."
+    ],
+    "devicePreparing": [
+      "Förbereder telefonen för att svara."
+    ],
+    "deviceThinking": [
+      "Tänker igenom det på din telefon."
+    ],
+    "webSearch": [
+      "Söker på webben via Meras server…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Exportera sparade artiklar",
+    "title": "Exportera sparade",
+    "step1Heading": "Välj artiklar",
+    "step2Heading": "Vad som ska med",
+    "step3Heading": "Välj format",
+    "selectAll": "Markera alla",
+    "selectedCount": "{{count}} valda",
+    "includeReason": "Inkludera Meras skäl",
+    "includeReasonHint": "Den korta förklaringen till varför varje artikel hamnade i ditt flöde. Fristående sparade artiklar har ingen.",
+    "formatMarkdown": "Markdownlista",
+    "formatMarkdownHint": "En läsbar lista, bra för anteckningar och dokument.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Strukturerad data, bra för skript och kalkylblad.",
+    "shareDialogTitle": "Exportera sparade artiklar",
+    "failedTitle": "Exporten misslyckades",
+    "failedMessage": "Inget exporterades. Försök igen.",
+    "docTitle": "Sparade artiklar",
+    "docExported": "Exporterad {{date}}",
+    "docReasonLabel": "Varför Mera valde den",
+    "includeImage": "Inkludera bildlänk",
+    "includeImageHint": "En länk till varje artikels bild, där en finns."
+  },
+  "tabExplainer": {
+    "close": "Okej",
+    "feed": {
+      "privacy": "Ordningen räknas ut på den här telefonen. Historiken över vilka nyheter du öppnar finns kvar på den här telefonen."
+    },
+    "stories": {
+      "privacy": "Berättelserna du följer sparas på den här telefonen."
+    },
+    "sourcesLink": "Se alla källor Mera läser"
+  },
+  "articleMenu": {
+    "openA11y": "Fler åtgärder",
+    "following": "Följer den här berättelsen",
+    "checkFacts": "Faktakontroll",
+    "fewerFrom": "Färre från {{source}}",
+    "undo": "Ångra",
+    "reportBug": "Rapportera ett fel",
+    "actionFailed": "Det gick inte. Försök igen.",
+    "aboutSource": "Om källan",
+    "liveChat": "Livechatt",
+    "liveChatSub": "En person från Mera-teamet",
+    "sourceSub": "Om {{source}}, eller dölj den i ditt flöde",
+    "support": "Support",
+    "supportSub": "Rapportera ett fel, livechatt, vanliga frågor, genomgång",
+    "tutorial": "Genomgång",
+    "notPreferred": "Inte prioriterad",
+    "notPreferredDone": "{{publisher}} är dold i ditt flöde"
+  },
+  "storyExport": {
+    "shareA11y": "Exportera den här berättelsen",
+    "shareDialogTitle": "Exportera berättelse",
+    "includeReasonHint": "Den korta förklaringen till varför varje artikel hamnade i ditt flöde. Vissa artiklar kanske saknar en."
+  },
+  "systemCheck": {
+    "title": "Kontrollerar telefonen",
+    "subtitle": "Några sekunder, så att Mera fungerar bra här.",
+    "aiTitle": "AI på enheten",
+    "settingsTitle": "Systemkontroll",
+    "settingsDescription": "Se hur Mera körs på den här telefonen och kontrollera ditt språkpaket.",
+    "aiCloud": "Inte på den här telefonen ännu. Mera använder den privata molnet.",
+    "liteOff": "Lätt läge av",
+    "liteOn": "Lätt läge på",
+    "phoneSupportedLine": "Den här telefonen stöds",
+    "translationFor": "Översättning finns för {{language}}",
+    "aiSupported": "Stöds på den här telefonen"
+  },
+  "feedbackRequest": {
+    "title": "En fråga från Mera",
+    "placeholder": "Skriv ditt svar",
+    "answerLabel": "Ditt svar",
+    "submit": "Godkänn och skicka",
+    "disclaimer": "Ditt svar skickas till Mera tillsammans med ditt användar-ID och dina prenumerationsuppgifter.",
+    "counter": "{{current}} av {{max}} tecken",
+    "thanks": "Tack för ditt svar",
+    "alreadyAnswered": "Du har redan svarat på den här",
+    "closed": "Den här frågan är stängd",
+    "error": "Ditt svar skickades inte. Försök igen.",
+    "offline": "Du är offline. Anslut till internet och försök igen.",
+    "loadError": "Frågan laddades inte. Försök igen.",
+    "retry": "Försök igen",
+    "close": "Stäng",
+    "drawerAnswered": "Besvarad",
+    "drawerClosed": "Stängd"
+  },
+  "publicationPage": {
+    "latest": "Senaste",
+    "noLatest": "Inga nya artiklar från den här källan.",
+    "noTopHeadlines": "Inga huvudrubriker från den här källan just nu. Prova Senaste.",
+    "notFound": "Vi har inte mer information om den här källan ännu.",
+    "offlineHint": "Anslut för att se all information",
+    "loadError": "Det gick inte att ladda informationen",
+    "newsLoadError": "Det gick inte att ladda artiklarna",
+    "websiteA11y": "Öppna {{host}}",
+    "aboutSourceA11y": "Om {{source}}",
+    "history": "Historik",
+    "historyEmpty": "Inga besök här de senaste 30 dagarna.",
+    "openedCount_one": "Du öppnade {{publisher}} en gång de senaste 30 dagarna.",
+    "openedCount_other": "Du öppnade {{publisher}} {{count}} gånger de senaste 30 dagarna.",
+    "openedOn": "Öppnad {{date}}",
+    "openedToday": "Öppnad idag",
+    "openedYesterday": "Öppnad igår",
+    "supportLine": "Bra journalistik består när läsarna stöder den.",
+    "visitsLabel": "Dina besök de senaste 30 dagarna",
+    "subscribed": "Prenumererar",
+    "preferred": "Prioriterad",
+    "notPreferred": "Inte prioriterad",
+    "preferA11y": "Föredra {{publisher}}",
+    "notPreferA11y": "Markera {{publisher}} som inte föredragen",
+    "notPreferHint": "Döljer dess artiklar i ditt flöde",
+    "includedWith": "Ingår med {{country}}",
+    "includedWithA11y": "Föredragen, ingår med {{country}}",
+    "includedWithHelp": "Ingår med {{country}}. Om du vill ändra detta, ta bort {{country}} under Källor.",
+    "readingScore": "Läspoäng för telefon {{score}}/100",
+    "readingScoreA11y": "Läspoäng för telefon {{score}} av 100",
+    "readingScoreHint": "Öppnar rapporten på mera.news, på engelska."
+  },
+  "nav": {
+    "page": {
+      "stories": "Berättelser",
+      "saved": "Sparat",
+      "stats": "Aktivitet"
+    },
+    "rearrangeA11y": "Ordna om {{tab}}-sidor",
+    "pillA11y": "{{label}}, {{index}} av {{count}}",
+    "pillNewA11y": "{{label}}, nya uppdateringar, {{index}} av {{count}}",
+    "arrange": {
+      "hint": "Dra för att ordna om. Den första sidan är där {{tab}} öppnas.",
+      "moveEarlier": "Flytta tidigare",
+      "moveLater": "Flytta senare",
+      "saved": "Ordningen sparad",
+      "removeA11y": "Ta bort {{name}}",
+      "addPlaceholder": "Lägg till ett land",
+      "add": "Lägg till",
+      "addA11y": "Lägg till {{name}}",
+      "noMatch": "Inget land hittades för {{query}}"
+    },
+    "explainerA11y": "Om {{page}}",
+    "learnMore": "Läs mer",
+    "tabNewA11y": "{{label}}, nya uppdateringar"
+  },
+  "feedShortcuts": {
+    "header": "Medan Mera läser",
+    "world1": "Se vad som händer i världen just nu",
+    "world2": "De största nyheterna just nu, desamma för alla",
+    "country1": "Dagens viktigaste rubriker i {{country}}",
+    "country2": "De största nyheterna i {{country}} just nu",
+    "saved1": "Plocka upp en artikel du sparade till senare",
+    "saved2": "Läs det du sparade till senare",
+    "stories1": "Se vad som är nytt i berättelserna du följer",
+    "stories2": "Ta igen det du missat i berättelserna du följer",
+    "storiesInvite": "Följ en berättelse för att hålla dig uppdaterad",
+    "tutorials": "Genomgångar",
+    "tutorials1": "Se hur Mera fungerar på några korta bilder"
+  },
+  "interests": {
+    "emptyTitle": "Mera vet inget om dig än",
+    "learnAbout": "Läs om vad som finns i din profil",
+    "backToInterests": "Tillbaka till ditt flöde",
+    "findingStories": "Mera letar efter berättelser om den här faktan. De första dyker upp här om några sekunder."
+  },
+  "world": {
+    "gathering": "Samlar dagens nyheter från {{country}}. De första nyheterna dyker upp om några sekunder.",
+    "emptyWindow": "Inga viktigaste nyheter från {{country}} de senaste {{hours}} timmarna.",
+    "emptyWindowWorld": "Inga viktigaste nyheter de senaste {{hours}} timmarna.",
+    "showWider": "Visa 48 timmar",
+    "offline": "Du är offline. Världssidor och sökning kräver en anslutning.",
+    "arrange": {
+      "placesNote": "{{country}} kommer från dina platser. Om du tar bort det döljs sidan. Dina platser finns kvar. Sök efter det här för att få tillbaka det."
+    },
+    "search": {
+      "placeholder": "Sök i alla nyheter",
+      "empty": "Sök bland nyheter Mera hittat de senaste 48 timmarna.",
+      "count_one": "{{count}} nyhet",
+      "count_other": "{{count}} nyheter",
+      "errorRetry": "Det gick inte att söka just nu.",
+      "noMatch": "Inga nyheter matchar detta de senaste 48 timmarna.",
+      "noMatchTry": "Kontrollera stavningen eller prova färre ord.",
+      "privacy": "Mera kopplar inte dina sökningar till ditt konto."
+    },
+    "explainer": {
+      "window": "Tidsväljaren anger hur långt tillbaka sidan tittar: 6, 12, 24 eller 48 timmar. Varje lista räknar bara artiklar som publicerats inom det intervallet.",
+      "justMath": "Bara matematik. Ingen AI rangordnar den här sidan. Alla ser samma nyheter. Publikationen som visas för varje, och ordningen, beror på ditt språk och läspoängen. Alla andra rapporter finns under Relaterad bevakning."
+    },
+    "homeRow": "Vill du ha nyheter från där du bor?"
+  },
+  "library": {
+    "saved": {
+      "export": "Exportera",
+      "emptyBody": "Tryck på bokmärket på en artikel för att spara den här. Sparade artiklar finns kvar på telefonen tills du tar bort dem.",
+      "learn": "Läs om Sparat",
+      "readLater": "Läs senare",
+      "archive": "Arkiv",
+      "groupTitle": "Gruppera efter",
+      "groupA11y": "Gruppera efter {{group}}",
+      "groupNewest": "Datum sparat",
+      "groupPriority": "Prioritet",
+      "groupNoPriority": "Ingen prioritet",
+      "groupOther": "Övrigt",
+      "emptyArchiveTitle": "Inget arkiverat ännu",
+      "emptyArchiveBody": "Tryck på bokmärket på en sparad artikel och välj Arkiv, eller använd menyn •••. Arkiverade artiklar finns kvar på telefonen tills du tar bort dem.",
+      "openArchive": "Öppna arkivet"
+    },
+    "checks": {
+      "emptyTitle": "Inga faktakontroller än",
+      "checking": "Kontrollerar detta med faktagranskare",
+      "count_one": "{{count}} faktakontroll",
+      "count_other": "{{count}} faktakontroller",
+      "emptyBodyMenu": "På valfri artikel, öppna menyn ••• och tryck på Faktakontroll. Eller be Mera kontrollera ett påstående. Resultaten hamnar här.",
+      "learn": "Läs om Faktakontroller",
+      "new": "Ny",
+      "checkedAge": "Kontrollerad {{age}}",
+      "askedAge": "Frågad {{age}}",
+      "moreOrganisations": "+{{count}} till"
+    },
+    "visited": {
+      "emptyTitle": "Inga publikationer än"
+    },
+    "stats": {
+      "share": "Dela",
+      "counted": "Räknat på den här telefonen. Ingenting lämnade den.",
+      "days": "Dagar du läste",
+      "daysLine": "av de senaste {{days}} dagarna",
+      "followedLine_one": "bevakad nyhet",
+      "followedLine_other": "bevakade nyheter",
+      "fresh": "Hur färskt",
+      "freshLine_one": "hälften av det du öppnade var under {{count}} timme gammalt",
+      "freshLine_other": "hälften av det du öppnade var under {{count}} timmar gammalt",
+      "languages": "Språk",
+      "now": "Just nu",
+      "opened": "Öppnat vid källan",
+      "publications": "Publikationer",
+      "pubsInCountries_one": "publikation i {{count}} land",
+      "pubsInCountries_other": "publikationer i {{count}} länder",
+      "savedLine_one": "artikel sparad",
+      "savedLine_other": "artiklar sparade",
+      "title": "Dina senaste 30 dagar",
+      "top": "Mest öppnade",
+      "topLine": "sedan {{second}} och {{third}}",
+      "topLineOne": "sedan {{second}}",
+      "emptyTitle": "Inget att räkna än",
+      "emptyBody": "Öppna artiklar hos källan, spara dem eller följ berättelser, så visas dina senaste 30 dagar här.",
+      "learn": "Läs mer om Statistik",
+      "freshLineDays_one": "hälften av det du öppnade var under {{count}} dag gammal",
+      "freshLineDays_other": "hälften av det du öppnade var under {{count}} dagar gammal",
+      "languagesLine_one": "språk du läste på",
+      "languagesLine_other": "språk du läste på",
+      "openedLine_one": "artikel öppnad på sin egen sajt",
+      "openedLine_other": "artiklar öppnade på deras egna sajter",
+      "pubInCountries_one": "publikation i {{count}} land",
+      "pubInCountries_other": "publikation i {{count}} länder"
+    },
+    "history": {
+      "colLastRead": "Senast läst",
+      "colPublication": "Publikation",
+      "colVisits": "Besök",
+      "emptyBody": "När du öppnar en artikel på dess sajt visas publikationen här, med hur ofta du går tillbaka.",
+      "footnote": "Tryck på en för att se vad du läst där och för att prenumerera eller stödja den.",
+      "intro": "Hos källan, under de senaste 30 dagarna, mest besökta först. Sparas på den här telefonen.",
+      "learn": "Läs mer om Historik",
+      "title": "Publikationer du öppnat"
+    },
+    "activity": {
+      "supportTitle": "Journalistiken som betyder något för dig",
+      "supportBody": "Det här är de utgivare du förlitar dig mest på. Nyheter kan vara gratis att läsa men de är aldrig gratis att producera. Om du vill att de ska fortsätta rapportera för dig, överväg att prenumerera på de som erbjuder det. Tack.",
+      "countriesTitle": "Var du läser",
+      "countriesHint": "Tryck på ett land för att se dess publikationer.",
+      "colCountry": "Land",
+      "colArticles": "Artiklar",
+      "logTitle": "Det du öppnade",
+      "showAllDays": "Visa alla dagar",
+      "freshIntro": "Hur gammal varje artikel var när du öppnade den.",
+      "freshNoteAll": "Det här visar hur ny en berättelse var, inte hur länge du läste den.",
+      "band": {
+        "hour": "Yngre än en timme",
+        "sixHours": "1 till 6 timmar",
+        "day": "6 till 24 timmar",
+        "threeDays": "1 till 3 dagar",
+        "older": "Äldre"
+      },
+      "allPublications_one": "Den {{count}} publikation du öppnade",
+      "allPublications_other": "Alla {{count}} publikationer du öppnade",
+      "visits_one": "{{count}} besök",
+      "visits_other": "{{count}} besök",
+      "articles_one": "{{count}} artikel",
+      "articles_other": "{{count}} artiklar",
+      "languagesIntro_one": "Det {{count}} språket i det du öppnade de senaste 30 dagarna. Tryck på det för att se de artiklarna.",
+      "languagesIntro_other": "De {{count}} språken i det du öppnade de senaste 30 dagarna. Tryck på ett för att se de artiklarna.",
+      "logIntro_one": "{{count}} artikel hos källan under de senaste 30 dagarna. Tryck på en dag för att bara se den dagen.",
+      "logIntro_other": "{{count}} artiklar hos källan under de senaste 30 dagarna. Tryck på en dag för att bara se den dagen.",
+      "freshNote_one": "Räknar {{sampled}} av dina {{count}} artikel: de övriga {{missing}} saknade publiceringstid. Det här visar hur ny en berättelse var, inte hur länge du läste den.",
+      "freshNote_other": "Räknar {{sampled}} av dina {{count}} artiklar: de övriga {{missing}} saknade publiceringstid. Det här visar hur ny en berättelse var, inte hur länge du läste den."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Fakta",
+      "places": "Platser",
+      "sources": "Källor",
+      "viewAll": "Visa alla {{count}}",
+      "factsEmpty": "Inget ännu. Berätta för Mera om ditt liv så visas det här.",
+      "placesEmpty": "Inga platser ännu",
+      "addCity": "Lägg till en stad",
+      "sourcesEmpty": "Inga justerade. Mera behandlar alla källor lika.",
+      "adjusted_one": "{{count}} justerad",
+      "adjusted_other": "{{count}} justerade",
+      "changes": "Ändringar i din profil",
+      "subtitle": "Det Mera vet om dig. Det stannar på den här telefonen.",
+      "topicCount_one": "{{count}} ämne",
+      "topicCount_other": "{{count}} ämnen"
+    },
+    "sources": {
+      "title": "Källor",
+      "find": "Hitta en publikation eller ett land",
+      "footnote": "Tryck på en för att ändra den. \"Inte prioriterad\" i en artikels ••• meny hamnar här också.",
+      "empty": "Du har inte valt några källor ännu. Sök efter en publikation för att prioritera den eller dölja den i ditt flöde. \"Inte prioriterad\" i en artikels ••• meny hamnar här också.",
+      "countryCleared": "{{country}} är inte längre prioriterat",
+      "saveError": "Det gick inte att spara. Försök igen.",
+      "addedFromLink": "Tillagd bland dina prioriterade källor",
+      "addFromLinkFailed": "Det gick inte att lägga till publikationen. Hitta den under Källor i stället."
+    },
+    "settings": {
+      "yourPlan": "Din plan",
+      "usageOffline": "Användningen visas när du är online",
+      "appLock": "Applås",
+      "backupOff": "Säkerhetskopiering av",
+      "backupOn": "Säkerhetskopiering på",
+      "developer": "Utvecklare",
+      "developerHint": "Visar Observability och bygget på versionsraden.",
+      "developerMode": "Utvecklarläge",
+      "developerOn": "Utvecklarläge på",
+      "groupGeneral": "Allmänt",
+      "groupPrivacy": "Integritet och säkerhet",
+      "observabilityHint": "Vad databasen på enheten innehåller, för felsökning",
+      "off": "Av",
+      "on": "På",
+      "onThisPhone": "På den här telefonen",
+      "privateCloud": "Privat moln",
+      "signedInPhone": "Inloggad med den här telefonen",
+      "version": "Version {{version}} · Mera Labs B.V.",
+      "yourData": "Dina data",
+      "readingToday": "Meras läsning idag",
+      "readingUsed": "{{percent}} använt",
+      "readingDone": "Klart för idag",
+      "resetsTodayAt": "Återställs idag kl. {{time}}",
+      "resetsTomorrowAt": "Återställs imorgon kl. {{time}}",
+      "lastUpdated": "Senast uppdaterad {{time}}",
+      "newPlanApplies": "Din nya plan gäller nu.",
+      "restorePurchases": "Återställ köp",
+      "processingMode": "Bearbetningsläge",
+      "unlimited": "Obegränsat",
+      "onThisPhoneCloudChat": "I telefonen + molnchatt"
+    },
+    "notifications": {
+      "push": "Pushnotiser",
+      "when": "När Mera kan meddela dig",
+      "offLine": "Mera skickar dig inget. Slå på detta för att välja när den får skicka.",
+      "zeroTimes": "Välj en tid, annars skickar Mera inga aviseringar."
+    },
+    "fact": {
+      "places": {
+        "about": "Platser",
+        "notSet": "Inte angett ännu",
+        "addCountry": "Lägg till ett land",
+        "anywhere": "Var som helst",
+        "remove": "Ta bort {{place}}",
+        "search": "Sök länder",
+        "noCountry": "Inget land hittades",
+        "blocs": {
+          "EU": "Europeiska unionen",
+          "EEA": "Europeiska ekonomiska samarbetsområdet",
+          "EFTA": "Europeiska frihandelssammanslutningen",
+          "UK": "Storbritannien",
+          "Europe": "Europa",
+          "Asia": "Asien",
+          "Africa": "Afrika",
+          "North America": "Nordamerika",
+          "South America": "Sydamerika",
+          "Oceania": "Oceanien",
+          "Antarctica": "Antarktis"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Jag vill ha mer nyheter om",
+      "addHome": "Lägg till var jag bor"
+    },
+    "askNews": "Jag har en fråga om nyheterna",
+    "interest": {
+      "change": "Ändra det här faktumet",
+      "remove": "Ta bort det här faktumet"
+    },
+    "stories": {
+      "follow": "Följ en berättelse",
+      "name": "Jag vill hålla koll på en berättelse"
+    },
+    "world": {
+      "family": "En plats jag bryr mig om är",
+      "behind": "Vad ligger bakom en rubrik jag såg?"
+    },
+    "checks": {
+      "claim": "Kontrollera ett påstående",
+      "quote": "Är det här citatet äkta?"
+    },
+    "library": {
+      "likeToRead": "Jag läser gärna om"
+    },
+    "facts": {
+      "change": "Ändra mina fakta",
+      "remove": "Ta bort ett faktum"
+    },
+    "sources": {
+      "whoBehind": "Vem står bakom en publikation?",
+      "whatFollow": "Jag läser gärna om"
+    },
+    "settings": {
+      "whatCanYouDo": "Vad kan du göra?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Flytta till övre vänstra hörnet",
+    "moveTopRight": "Flytta till övre högra hörnet",
+    "moveBottomLeft": "Flytta till nedre vänstra hörnet",
+    "moveBottomRight": "Flytta till nedre högra hörnet",
+    "answerReady": "Mera, ett svar är klart",
+    "tooltipNew": "Berätta för Mera om dig",
+    "working": "Mera arbetar på din förfrågan",
+    "tooltipStories": "Tryck här för att följa en berättelse"
+  },
+  "meraIntro": {
+    "feed": "Du är i ditt flöde. Berätta vad som påverkar dig, nämn något att följa, eller fråga mig vad som helst om nyheterna.",
+    "interest": "Den här sidan visar ett av dina fakta. Du kan ändra eller ta bort det här.",
+    "world": "Fråga mig om en rubrik, eller berätta vilket land du vill ha nyheter från.",
+    "checks": "Berätta vilket påstående du har sett så slår jag upp det på webben.",
+    "checksNoWeb": "Webbsökning i chatten är av, så jag kan inte slå upp påståenden just nu. Du kan slå på den i inställningarna.",
+    "library": "Fråga mig om vad som helst i nyheterna, eller berätta vad du vill följa.",
+    "facts": "Du tittar på dina fakta. Vad vill du ändra?",
+    "sources": "Fråga mig om en publikation, eller berätta vad du vill följa.",
+    "settings": "Fråga mig vad jag kan göra, eller hur Mera hanterar dina uppgifter.",
+    "onDevice": {
+      "feed": "Du är i ditt flöde. Berätta vad du gillar att följa så justerar jag vad som visas här.",
+      "library": "Berätta vad du gillar att läsa så tar jag med det i tankarna för ditt flöde.",
+      "world": "Berätta vilka platser som betyder något för dig så tar jag med dem i tankarna för ditt flöde.",
+      "sources": "Berätta vad du följer så tar jag med det i tankarna för ditt flöde."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Ändra mitt faktum \"{{statement}}\" till ",
+    "removeInterest": "Ta bort mitt faktum \"{{statement}}\"",
+    "followStory": "Håll mig uppdaterad om "
+  },
+  "appLock": {
+    "forgot": "Glömt din PIN-kod? Logga in igen och ange en ny PIN-kod.",
+    "intro": "Be om en PIN-kod varje gång Mera öppnas på den här telefonen."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Nyheter som valts ut åt dig utifrån de fakta Mera känner till om dig. Varje kort visar vilket faktum som gjorde att den visas och varför den finns där.",
+      "p2": "Löpande flöde visar alla berättelser i en lista. Indelat flöde grupperar samma berättelser efter faktum. Berättelser innehåller de du följer."
+    },
+    "stories": {
+      "p1": "Berättelser du valt att följa. Varje berättelse samlar nya artiklar allteftersom den utvecklas och visar vad som är nytt sedan du senast tittade.",
+      "p2": "Följ en berättelse från Mera-knappen eller från en artikel. Sluta följa den här när som helst."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Något gick fel när du loggade in på den här telefonen. Kontakta supporten, eller återställ telefonen och logga in igen.",
+    "noEmailTitle": "Det är ett problem med ditt konto",
+    "contactSupport": "Kontakta supporten",
+    "resetPhone": "Återställ telefonen och logga in igen",
+    "resetTitle": "Återställa telefonen?",
+    "resetBody": "Detta loggar ut dig och rensar Meras data på telefonen, inklusive det du har berättat för Mera. Ditt konto raderas inte och nedladdade AI-modeller finns kvar. Om du använder säkerhetskopiering får du tillbaka dina data med din återställningskod.",
+    "resetConfirm": "Återställ",
+    "signIn": "Logga in med den här telefonen",
+    "signInBody": "Något gick fel när du loggade in på den här telefonen. Dina data här är säkra. Logga in igen eller kontakta supporten."
+  },
+  "relatedSort": {
+    "relevance": "Bäst matchning",
+    "oldest": "Äldst först",
+    "newest": "Nyast först"
+  },
+  "kevChat": {
+    "askIntent": "Vad vill du göra?",
+    "askFact": "Vilket faktum menar du?",
+    "askTopic": "Vilket ämne menar du?",
+    "persona": {
+      "share": "Lägg till som ett nytt faktum",
+      "remove": "Ta bort ett sparat faktum",
+      "correct": "Uppdatera ett sparat faktum",
+      "chat": "Bara chatta"
+    },
+    "card": {
+      "agree": "Tillämpa ändringen",
+      "decline": "Låt den vara som den är"
+    },
+    "article": {
+      "answer": "Besvara en fråga",
+      "follow": "Följ den här berättelsen",
+      "less": "Visa mindre sånt här",
+      "more": "Visa mer sånt här",
+      "mute": "Markera den här publikationen som Inte önskad"
+    },
+    "follow": {
+      "follow": "Följ en berättelse",
+      "other": "Fråga om något annat"
+    },
+    "reply": {
+      "pickOnCard": "Tryck på den du vill ha på kortet.",
+      "saveFailed": "Jag fick inte med mig det. Kan du säga det på ett annat sätt?",
+      "alreadyKnown": "Det har jag redan i din profil.",
+      "removeCard": "Tryck på Ta bort för att bekräfta, eller på Behåll för att låta det vara.",
+      "notFound": "Jag kunde inte hitta det i din profil.",
+      "applied": "Klart.",
+      "cancelled": "Okej, jag lämnade det som det är.",
+      "ack": "När som helst.",
+      "chat": "Tyvärr kunde jag inte svara på det i den här telefonen. Försök fråga på ett annat sätt.",
+      "followFailed": "Vilken nyhet vill du följa?",
+      "changeCard": "Tryck på kortet för att bekräfta ändringen."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Exportera faktagranskningar",
+    "step1Heading": "Välj faktagranskningar",
+    "includeIntro": "Varje export innehåller alltid rubriken, utgivaren, länken till artikeln och varje faktagranskares betyg med länk.",
+    "includeClaimsHint": "Varje påstående med dess bedömning.",
+    "includeSummary": "Meras AI-sammanfattning",
+    "includeSummaryHint": "Märkt som skriven av AI i filen.",
+    "includeSourcesHint": "Varje länk som sökningen använde.",
+    "stillChecking": "Granskas fortfarande",
+    "shareDialogTitle": "Exportera faktagranskningar"
+  },
+  "chatSample": {
+    "profileLabel": "Exempelprofil",
+    "storiesLabel": "Exempelnyheter"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Flödesalgoritm",
+    "intro": "Välj hur nya nyheter kommer in i ditt flöde. Efter en ändring börjar ditt flöde om från början.",
+    "autoTitle": "Lägg till nya nyheter när de kommer",
+    "autoHint": "På: nya nyheter visas i ditt flöde under det du läser. Av: de väntar tills du trycker på knappen för nya nyheter eller uppdaterar."
+  },
+  "browser": {
+    "close": "Stäng",
+    "back": "Tillbaka",
+    "more": "Fler alternativ",
+    "secure": "Säker anslutning",
+    "state": {
+      "translating": "Översätter till {{language}}",
+      "cookiesRejected": "Cookies avvisade på den här webbplatsen",
+      "cookiesAccepted": "Cookies godkända på den här webbplatsen",
+      "packMissing": "Den här sidan är på {{source}}. Hämta {{target}} på telefonen för att översätta den.",
+      "get": "Hämta",
+      "needsIos18": "För att översätta sidor krävs iOS 18.",
+      "cannotTranslate": "Den här sidan kan inte översättas på telefonen.",
+      "popupBlocked": "Blockerade en popup-ruta",
+      "googleHandoff": "Google-inloggningen öppnas i din webbläsare. Du kan behöva logga in igen här.",
+      "loadError": "Sidan lästes inte in.",
+      "retry": "Försök igen"
+    },
+    "resume": {
+      "prompt": "Klar med prenumerationen?",
+      "reload": "Ladda om"
+    },
+    "menu": {
+      "reload": "Ladda om",
+      "openInBrowser": "Öppna i webbläsaren",
+      "share": "Dela",
+      "cookiesHere": "Cookie-banners här",
+      "deleteSiteData": "Ta bort den här webbplatsens data",
+      "siteDataDeleted": "Webbplatsdata borttagen",
+      "keptSubscribed": "Behållen eftersom du prenumererar på {{publication}}",
+      "keptPreferred": "Behållen eftersom du föredrar {{publication}}",
+      "cleared": "Rensas när du stänger den här sidan",
+      "shared": "Telefonen kan inte hålla webbplatser åtskilda, så webbplatsdata delas",
+      "deleteSiteTitle": "Ta bort den här webbplatsens data?",
+      "deleteSiteBody": "Du loggas ut från {{site}}."
+    },
+    "cookies": {
+      "title": "Cookie-banners",
+      "useDefault": "Använd min standard",
+      "off": "Låt mig välja",
+      "reject": "Avvisa valfria cookies",
+      "accept": "Godkänn alla cookies"
+    },
+    "settings": {
+      "title": "Webbläsare",
+      "rowSubtitle": "Cookie-banners och webbplatsdata",
+      "keepNote": "Mera News behåller bara inloggningar för webbplatser du prenumererar på eller föredrar. Övriga rensas när du stänger sidan.",
+      "deleteAll": "Ta bort all webbplatsdata",
+      "deleteAllConfirm": "Ta bort all webbplatsdata? Du loggas ut från alla webbplatser.",
+      "deleteAllDone": "All webbplatsdata borttagen",
+      "delete": "Ta bort",
+      "cancel": "Avbryt",
+      "gpc": "Be webbplatser att inte sälja eller dela mina uppgifter",
+      "protectPermissions": "Blockera plats, kamera och mikrofon",
+      "protectMotion": "Blockera rörelsesensorer",
+      "protectAsk": "Fråga innan en sida öppnar en annan app",
+      "protectDialogs": "Begränsa upprepade meddelanden från sidor",
+      "protectHttps": "Använd alltid säkra anslutningar"
+    },
+    "lang": {
+      "title": "Visa den här sidan på",
+      "original": "Original",
+      "notOnPhone": "Inte på telefonen ännu",
+      "getting": "Hämtar {{language}} till telefonen",
+      "chipLabel": "Sidspråk: {{language}}. Ändra språk",
+      "getFailed": "{{language}} hämtades inte. Försök igen."
+    },
+    "languages": {
+      "row": "Sidspråk",
+      "statement": "Sidor på de här språken översätts på telefonen.",
+      "onPhone": "På telefonen",
+      "getting": "Hämtar…",
+      "get": "Hämta",
+      "downloadAll": "Hämta alla språk · {{size}}",
+      "delete": "Ta bort {{language}}",
+      "getA11y": "Hämta {{language}}"
+    },
+    "bar": {
+      "translating": "Översätter"
+    },
+    "ask": {
+      "appStore": "Den här sidan vill öppna App Store.",
+      "googlePlay": "Den här sidan vill öppna Google Play.",
+      "whatsapp": "Den här sidan vill öppna WhatsApp.",
+      "phone": "Den här sidan vill ringa ett samtal.",
+      "messages": "Den här sidan vill skicka ett sms.",
+      "email": "Den här sidan vill öppna din e-postapp.",
+      "payment": "Den här sidan vill öppna en betalapp.",
+      "app": "Den här sidan vill öppna en annan app.",
+      "download": "Den här sidan vill ladda ner en fil.",
+      "open": "Öppna",
+      "downloadButton": "Ladda ner",
+      "signIn": "Den här sidan vill logga in dig med Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Hämtar {{language}}",
+    "gettingAll": "Hämtar språk · {{done}}/{{total}}",
+    "ready": "{{language}} är klart",
+    "allReady": "Alla språk är klara",
+    "failed": "{{language}} kunde inte laddas ner"
+  }
+}

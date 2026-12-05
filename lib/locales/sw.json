@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Huna mtandao. Tunaonyesha habari zilizohifadhiwa, na tutaendelea kujaribu.",
+    "offlineBannerInternetDown": "Hakuna ufikiaji wa intaneti. Tunaonyesha habari zilizohifadhiwa, na tutaendelea kujaribu.",
+    "offlineBannerServerDown": "Muunganisho ni wa polepole au hakuna kabisa kwa Mera. Tunaonyesha habari zilizohifadhiwa, na tutaendelea kujaribu.",
+    "home": "Nyumbani",
+    "beta": "Beta",
+    "cancel": "Ghairi",
+    "delete": "Futa",
+    "save": "Hifadhi",
+    "back": "Rudi",
+    "loading": "Inapakia...",
+    "tryAgain": "Tafadhali jaribu tena",
+    "next": "Ifuatayo",
+    "done": "Imekamilika",
+    "retry": "Jaribu tena",
+    "ok": "Sawa",
+    "goBack": "Rudi nyuma",
+    "articles": "Makala",
+    "saving": "Inahifadhi...",
+    "copy": "Nakili",
+    "today": "Leo",
+    "yesterday": "Jana",
+    "dontAskAgain": "Usiniulize tena"
+  },
+  "auth": {
+    "faq": "Maswali Yanayoulizwa Mara Kwa Mara",
+    "identitySwitchFailedTitle": "Hatukuweza kumaliza kubadilisha akaunti",
+    "identitySwitchFailedBody": "Data ya akaunti nyingine bado iko kwenye kifaa hiki. Mera inapaswa kuifuta kabla hujaendelea, na kuifuta hakukufanikiwa wakati huu.",
+    "identitySwitchFailedWhy": "Bado hakuna kilichofutwa. Data hiyo ni ya akaunti nyingine, na kuifuta kunaiondoa kwenye simu hii kabisa isipokuwa akaunti hiyo ilihifadhi nakala. Yako itaanza upya mara kifaa hiki kitakapokuwa safi.",
+    "identitySwitchFailedExhausted": "Bado haikufanya kazi. Toka kisha uanze upya ili kusafisha kifaa hiki.",
+    "identitySwitchRetry": "Jaribu tena",
+    "identitySwitchSignOut": "Toka kisha uanze upya",
+    "deviceSignInWorking": "Tunakuingiza",
+    "deviceSignInFailed": "Kuna tatizo. Jaribu tena.",
+    "deviceSignInDenied": "Hatukuweza kuthibitisha kifaa hiki. Jaribu tena.",
+    "tryAgain": "Jaribu tena",
+    "continue": "Endelea",
+    "sourceCode": "Msimbo wa chanzo",
+    "differentAccount": {
+      "title": "Ingia kwa kutumia simu hii?",
+      "continue": "Ondoa na uendelee",
+      "useEmail": "Weka akaunti yangu",
+      "bodyGeneric": "Tutafuta kila kitu ambacho Mera huhifadhi kwenye simu hii kwa akaunti hii. Akaunti yenyewe haifutwi. Una uhakika?"
+    },
+    "track": {
+      "beforeYouStart": "Kabla ya kuanza",
+      "chooseLanguage": "Chagua lugha yako",
+      "notHereBody": "Pakua kifurushi cha lugha, au tumia mojawapo ya lugha zilizopo hapa tayari.",
+      "notHereTitle": "{{language}} bado haipo kwenye simu hii",
+      "gettingReadyAndroid": "Inapakuliwa sasa. Weka Mera wazi, hii inachukua muda kidogo.",
+      "downloadFailedBody": "Upakuaji haukukamilika. Angalia muunganisho wako kisha ujaribu tena."
+    },
+    "phoneCheckTemporary": "Hatukuweza kukagua simu hii kwa sasa. Jaribu tena baada ya dakika moja.",
+    "phoneUnsupportedAndroid": "Mera inahitaji Google Play kwenye simu hii ili kukuingiza. Simu zisizo nayo hazitumiki.",
+    "phoneUnsupportedIos": "iPhone hii haiwezi kutumia kuingia kwa simu.",
+    "supportedPhones": "Simu zinazotumika",
+    "phoneNotSupported": "Simu hii haitumiki",
+    "deviceNotBound": "Simu hii haijaunganishwa na akaunti yako. Rudi ili uwasiliane na msaada au uweke upya simu hii.",
+    "firstLaunch": {
+      "iosBanner": "Gusa Pakua na usubiri hadi ikamilike.",
+      "disclaimerBody": "Habari, mimi ni Mera, na ninatafuta habari zinazokuhusu huku nikiweka data yako binafsi kwenye simu yako.",
+      "disclaimerTerms": "Kwa kugusa Nakubali, unakubali Sharti za matumizi na Sera ya faragha.",
+      "agree": "Nakubali",
+      "privacy": "Sera ya faragha",
+      "terms": "Sharti za matumizi",
+      "faq": "Maswali (FAQ)",
+      "deviceId": "Kitambulisho cha simu hii hutumika kulinda akaunti yako."
+    }
+  },
+  "account": {
+    "contactSupport": "Zungumza na msaada"
+  },
+  "subscription": {
+    "viewPlans": "Tazama mipango",
+    "managePlan": "Simamia mpango",
+    "activatedTitle": "{{plan}} imewashwa",
+    "activatedBody": "Mpasho wako binafsi, dashibodi, hadithi unazofuata na mazungumzo yako yako tayari.",
+    "planPromo": "Promosheni",
+    "planStarter": "Mwanzo",
+    "planIndividual": "Binafsi",
+    "planProfessional": "Kitaalamu",
+    "renewsOn": "Itasasishwa tarehe",
+    "expiresOn": "Itaisha tarehe",
+    "perMonth": "/mwezi",
+    "lifetime": "Maisha yote",
+    "customerCenter": "Simamia / ghairi usajili",
+    "freePlan": "Mpango wa bure",
+    "active": "Inatumika",
+    "planPending": "{{plan}} · inawashwa",
+    "analysedForYou": "Imesomwa na Mera",
+    "available24h": "Inapatikana, masaa 24 yaliyopita",
+    "discarded": "Imetupwa",
+    "promoEndsNoRenew": "Ufikiaji wa promosheni · unaisha {{date}}, hautasasishwa",
+    "relevantSoFar": "Muhimu hadi sasa",
+    "billedAppStore": "Malipo yanafanywa kupitia App Store. Unaweza kughairi wakati wowote kwenye akaunti yako ya Apple.",
+    "billedPlayStore": "Malipo yanafanywa kupitia Google Play. Unaweza kughairi wakati wowote kwenye akaunti yako ya Google.",
+    "confirmingTitle": "Tunathibitisha ununuzi wako",
+    "confirmingBody": "Hii huchukua sekunde chache. Unaweza kubaki hapa.",
+    "confirmTimeoutTitle": "Bado hatujaweza kuthibitisha ununuzi wako",
+    "confirmTimeoutBody": "Ikiwa umelipa, wasiliana na msaada nasi tutalitatua.",
+    "checkAgain": "Angalia tena",
+    "invoicesAppStore": "Mera haina njia ya kukutumia barua pepe, kwa hiyo Apple hutuma risiti na ankara zako kwenye barua pepe iliyo kwenye Akaunti yako ya Apple.",
+    "invoicesPlayStore": "Mera haina njia ya kukutumia barua pepe, kwa hiyo Google Play hutuma risiti zako kwenye barua pepe iliyo kwenye Akaunti yako ya Google.",
+    "planBack": "Mpango wako umerudi.",
+    "restoreNoneApple": "Hakuna mpango uliopatikana kwenye Akaunti hii ya Apple.",
+    "restoreNoneGoogle": "Hakuna mpango uliopatikana kwenye Akaunti hii ya Google.",
+    "restoreFailedAppStore": "Imeshindikana kufikia App Store. Jaribu tena.",
+    "restoreFailedPlayStore": "Imeshindikana kufikia Google Play. Jaribu tena.",
+    "redeemCode": "Tumia msimbo"
+  },
+  "feed": {
+    "allCaughtUp": "Umepata kila kitu kinachokuhusu.",
+    "pullDownToRetry": "Vuta chini ili ujaribu tena",
+    "offlineCached": "Huna mtandao: unaona maudhui yaliyohifadhiwa",
+    "newBadge": "MPYA",
+    "newsCluster": "Kundi la Habari",
+    "justNow": "Sasa hivi",
+    "minutesAgo": "dakika {{count}} zilizopita",
+    "hoursAgo": "saa {{count}} zilizopita",
+    "daysAgo": "siku {{count}} zilizopita",
+    "mindfulness": [
+      "Muda wa kuweka simu pembeni.",
+      "Vuta pumzi ndefu kidogo.",
+      "Toka kwenye skrini kwa muda kidogo.",
+      "Nyoosha mwili wako na legeza misuli yako.",
+      "Fikiria kufunga programu hii na kutoka nje.",
+      "Kunywa maji ili mwili ubaki na unyevu.",
+      "Wape macho yako mapumziko kutoka kwenye simu.",
+      "Mpigie simu mtu unayemjali.",
+      "Weka kifaa chini ufanye kitu cha ubunifu.",
+      "Shukuru kwa kile ulichonacho leo.",
+      "Ni wakati wa mapumziko kutoka kwenye skrini.",
+      "Sikiliza muziki unaoupenda.",
+      "Labda ni wakati wa kuweka simu pembeni.",
+      "Sogeza mwili wako, kwa jinsi unavyojisikia vizuri.",
+      "Simu yako itakuwepo baadaye. Kuwa hapa sasa hivi."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Inaleta makala za leo kwenye simu yako…",
+            "Tunaandaa habari za leo kwa ajili yako…"
+          ],
+          "amberSubline": "Tafadhali usifunge skrini hii."
+        },
+        "downloading": {
+          "headlines": [
+            "Inavuta makala za leo kwenye simu yako.",
+            "Makala zinakuja kwenye simu yako kwanza, kabla ya chochote kuchaguliwa kwa ajili yako."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Habari ile ile mara nyingi huchapishwa sehemu nyingi kwa wakati mmoja.",
+            "Tunachagua toleo moja la kila habari ili mlisho wako usijirudie."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Tunapanga mlisho wako.",
+            "Karibu tumefika. Kadi za kwanza zitaonekana zenyewe."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Kutafuta habari za leo",
+        "downloading": "Kupakua makala",
+        "grouping": "Kukusanya habari zinazofanana",
+        "analysing": "Kuchambua umuhimu",
+        "summarising": "Kuandika sababu zako",
+        "preparing": "Kuandaa mlisho wako"
+      },
+      "downloadProgress": "Makala {{done}} kati ya {{total}} zimepakuliwa",
+      "chunks": {
+        "ready": "Vikundi {{ready}} kati ya {{total}} vya uchambuzi vimekamilika"
+      },
+      "stageA11y": "Hatua {{index}} kati ya {{total}}: {{name}}",
+      "readingProgress": "Mera inasoma {{done}} kati ya {{total}} kwa ajili yako",
+      "onDeviceReading": "Mera inasoma habari kwenye simu hii.",
+      "writingReasons": "Inaandika maelezo mafupi kwa kila habari husika."
+    },
+    "syncToast": {
+      "relevanceTitle": "Inahesabu umuhimu",
+      "reasonsTitle": "Inaandika sababu kwa ajili yako",
+      "onDeviceTitle": "Inapima kwenye simu yako",
+      "completedTitle": "Imekamilika",
+      "completedMessage": "Mlisho wako uko tayari"
+    },
+    "analysingProgress": "Inachambua makala {{done}} kati ya {{total}}",
+    "statsPublishedPending_one": "Makala {{formatted}} ilichapishwa ndani ya saa 24 zilizopita.",
+    "statsPublishedPending_other": "Makala {{formatted}} zilichapishwa ndani ya saa 24 zilizopita.",
+    "statsPublished_one": "Makala {{formatted}} ilichapishwa ndani ya saa 24 zilizopita,",
+    "statsPublished_other": "Makala {{formatted}} zilichapishwa ndani ya saa 24 zilizopita,",
+    "statsAnalysed_one": "{{formatted}} imechambuliwa kwa ajili yako,",
+    "statsAnalysed_other": "{{formatted}} zimechambuliwa kwa ajili yako,",
+    "statsRead_one": "na umesoma {{formatted}}.",
+    "statsRead_other": "na umesoma {{formatted}}.",
+    "loadingA11y": "Inapakia mlisho wako",
+    "reasonWritingA11y": "sababu inaandikwa",
+    "findingStories": "Tunatafuta habari zako",
+    "findingStoriesBody": "Zitaonekana hapa mara tu zitakapokuwa tayari",
+    "processingOffline": "Huna mtandao. Habari zako zitafika ukirudi mtandaoni.",
+    "forYouTitle": "Kwa ajili yako",
+    "newStoriesBelowA11y": "Habari mpya chini",
+    "noFactsBody": "Gusa kitufe cha Mera na umwambie kuhusu maisha yako. Kitapata habari zinazokuhusu.",
+    "noteWait": "Tafadhali subiri Mera iandike sababu.",
+    "opened": "Imefunguliwa",
+    "statsSyncAnalysing_one": "{{formatted}} makala inachambuliwa kwa ajili yako,",
+    "statsSyncAnalysing_other": "{{formatted}} makala zinachambuliwa kwa ajili yako,",
+    "statsSyncFrom_one": "kutoka {{formatted}} zilizochapishwa ndani ya saa 24 zilizopita.",
+    "statsSyncFrom_other": "kutoka {{formatted}} zilizochapishwa ndani ya saa 24 zilizopita.",
+    "statsZeroFetched": "Mera bado haijaweza kupata makala yoyote. Itaendelea kujaribu. Hili likiendelea, wasiliana na huduma kwa wateja.",
+    "statsZeroAnalysedTail": "lakini Mera bado haijaweza kuchambua yoyote kwa ajili yako. Itaendelea kujaribu. Hili likiendelea, wasiliana na huduma kwa wateja.",
+    "statsZeroRelevantTail": "lakini bado hakuna inayoonekana kuwa na umuhimu. Kagua wasifu wako au wasiliana na huduma kwa wateja.",
+    "view": {
+      "a11y": "Mwonekano: {{view}}. Badilisha mwonekano",
+      "continuous": "Mlisho endelevu",
+      "sectioned": "Mlisho wa sehemu",
+      "title": "Mwonekano"
+    },
+    "syncFailed": {
+      "start": "Imeshindikana kuanza kuonyesha upya mlisho wako. Vuta chini ili ujaribu tena.",
+      "fetch": "Imeshindikana kutafuta makala mpya. Vuta chini ili ujaribu tena.",
+      "check": "Makala mpya zimepatikana, lakini imeshindikana kukagua zipi ni mpya. Vuta chini ili ujaribu tena.",
+      "download": "Makala mpya zimepatikana, lakini imeshindikana kuzipakua. Vuta chini ili ujaribu tena.",
+      "score": "Makala mpya zimepakuliwa, lakini imeshindikana kubaini zipi zinakujali. Vuta chini ili ujaribu tena.",
+      "storage": "Makala mpya zimepakuliwa, lakini imeshindikana kuzihifadhi kwenye simu yako. Vuta chini ili ujaribu tena.",
+      "session": "Imeshindikana kuonyesha upya mlisho wako kwa sababu kipindi chako kimeisha. Ingia tena ili uendelee."
+    },
+    "notRead": {
+      "line": "Mera bado haijasoma hii.",
+      "a11y": "Mera bado haijasoma",
+      "divider": "Hizo ndizo zote Mera ilizochagua. Hapa chini kuna makala ambazo Mera bado haijasoma.",
+      "heldToday": "Mera haijasoma hii kwa sababu usomaji wa leo umeisha. Mera itasoma tena leo saa {{time}}.",
+      "heldTomorrow": "Mera haijasoma hii kwa sababu usomaji wa leo umeisha. Mera itasoma tena kesho saa {{time}}.",
+      "upgradeTitle_one": "Makala {{formatted}} ambayo Mera haijasoma",
+      "upgradeTitle_other": "Makala {{formatted}} ambazo Mera haijasoma",
+      "upgradeBodyStarter_one": "Starter inasoma mara {{count}} chini ya Individual kila siku.",
+      "upgradeBodyStarter_other": "Starter inasoma mara {{count}} chini ya Individual kila siku.",
+      "upgradeBodyIndividual_one": "Professional inasoma mara {{count}} zaidi kila siku.",
+      "upgradeBodyIndividual_other": "Professional inasoma mara {{count}} zaidi kila siku."
+    },
+    "show": {
+      "title": "Onyesha",
+      "all": "Zote",
+      "picks": "Chaguo za Mera",
+      "unread": "Ambazo Mera haijasoma",
+      "a11y": "Inaonyesha {{show}}",
+      "sectionedNote": "Inapatikana kwenye mwonekano endelevu",
+      "announce_one": "Inaonyesha {{show}}, makala {{formatted}}",
+      "announce_other": "Inaonyesha {{show}}, makala {{formatted}}",
+      "emptyPicks": "Mera bado haijakuchagulia chochote.",
+      "emptyUnread": "Mera imesoma kila kitu hapa.",
+      "showAll": "Onyesha makala zote",
+      "discarded": "Zilizotupwa na Mera",
+      "emptyDiscarded": "Hakuna kilichotupwa katika saa 48 zilizopita.",
+      "optionA11y_one": "{{show}}, habari {{formatted}}",
+      "optionA11y_other": "{{show}}, habari {{formatted}}"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena leo saa {{time}}.",
+      "waitingToday_other": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena leo saa {{time}}.",
+      "waitingTomorrow_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena kesho saa {{time}}.",
+      "waitingTomorrow_other": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena kesho saa {{time}}.",
+      "bodyToday": "Mera imetumia usomaji wa leo. Mera itasoma tena leo saa {{time}}.",
+      "bodyTomorrow": "Mera imetumia usomaji wa leo. Mera itasoma tena kesho saa {{time}}.",
+      "publishedToday_one": "Makala {{formatted}} ilichapishwa leo.",
+      "publishedToday_other": "Makala {{formatted}} zilichapishwa leo.",
+      "readKept_one": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu inayokuhusu.",
+      "readKept_other": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu zinazokuhusu.",
+      "upsell_one": "Boresha ili uokoe muda zaidi kwa kumruhusu Mera asome {{formatted}} pia.",
+      "upsell_other": "Boresha ili uokoe muda zaidi kwa kumruhusu Mera asome {{formatted}} pia.",
+      "tryIndividual_one": "Jaribu Individual bila malipo kwa siku {{count}}",
+      "tryIndividual_other": "Jaribu Individual bila malipo kwa siku {{count}}"
+    },
+    "noteHeldToday": "Kusoma kwa leo kumeisha, kwa hivyo Mera ataandika sababu hii baada ya {{time}} leo.",
+    "noteHeldTomorrow": "Kusoma kwa leo kumeisha, kwa hivyo Mera ataandika sababu hii baada ya {{time}} kesho.",
+    "noteState": {
+      "writing": "Inaandika sababu",
+      "failed": "Imeshindwa kuandika sababu",
+      "off": "Sababu zimezimwa kwenye Mipangilio",
+      "paused": "Sababu zimesimamishwa kwa leo",
+      "discarded": "Imetupwa na Mera"
+    },
+    "readyForMore": "Uko tayari kusoma zaidi?",
+    "refreshFeedAction": "Onyesha upya mlisho wako",
+    "translationFailed": "Tafsiri imeshindwa. Anzisha upya programu.",
+    "similarArticles_one": "Makala {{count}} inayofanana",
+    "similarArticles_other": "Makala {{count}} zinazofanana",
+    "outage": {
+      "title": "AI ya faragha ya Mera haifanyi kazi kwa sasa.",
+      "pausedLabel": "Imesimamishwa",
+      "workingLabel": "Inafanya kazi",
+      "laneScoring": "uteuzi wa makala mpya",
+      "laneChat": "mazungumzo",
+      "laneTopics": "mada mpya",
+      "working": "habari zilizofuatwa, Dunia, Tafuta, Zilizohifadhiwa, Mlisho wako",
+      "followedStories": "Habari zilizofuatwa",
+      "world": "Dunia",
+      "helpA11y": "Kwa nini hii imesimamishwa?",
+      "helpTitle": "Kwa nini hii imesimamishwa?",
+      "helpBody": "Mera hutumia AI iliyosimbwa pekee, na haitabadili kwenda AI isiyoweza kulinda data yako kwa faragha.",
+      "helpWorking": "Bado inafanya kazi: habari zilizofuatwa, Dunia, Tafuta, Zilizohifadhiwa na ukaguzi wa ukweli.",
+      "helpBack": "Itarudi yenyewe.",
+      "helpStatus": "Hali ya mtoa huduma wa AI"
+    },
+    "fold": {
+      "endTitle": "Hiyo ndiyo yote kwa sasa.",
+      "endBody": "Mera inaendelea kusoma chinichini. Rudi baadaye."
+    },
+    "moreReports_one": "Ripoti {{count}} zaidi",
+    "moreReports_other": "Ripoti {{count}} zaidi",
+    "homeChipHint": "Mwambie Mera unapoishi ili kuanza mlisho wako.",
+    "statsStories_one": "habari {{formatted}} kwa ajili yako,",
+    "statsStories_other": "habari {{formatted}} kwa ajili yako,",
+    "statsSyncStories_one": "Habari {{formatted}} kwa ajili yako hadi sasa.",
+    "statsSyncStories_other": "Habari {{formatted}} kwa ajili yako hadi sasa.",
+    "newStoriesPill_one": "Habari {{count}} mpya",
+    "newStoriesPill_other": "Habari {{count}} mpya",
+    "newStoriesPillA11y_one": "Onyesha habari {{count}} mpya",
+    "newStoriesPillA11y_other": "Onyesha habari {{count}} mpya",
+    "bar": {
+      "stories_one": "Habari {{formatted}} kwa ajili yako",
+      "stories_other": "Habari {{formatted}} kwa ajili yako",
+      "cantReach": "Haiwezi kufikia habari"
+    }
+  },
+  "relevance": {
+    "emergency": "Dharura",
+    "high": "Juu",
+    "medium": "Wastani",
+    "low": "Chini",
+    "irrelevant": "Haihusiani",
+    "unprocessed": "Haijashughulikiwa",
+    "a11yEmergency": "Dharura",
+    "a11yHigh": "Kipaumbele cha juu",
+    "a11yMedium": "Kipaumbele cha kati",
+    "a11yLow": "Kipaumbele cha chini"
+  },
+  "aiDisclosure": {
+    "caption": "Dokezo lililoandikwa na AI",
+    "short": "Imeandikwa na AI",
+    "listNote": "Baadhi ya vichwa vya habari hapa vimeandikwa na AI",
+    "allStoryTitles": "Vichwa vyote vya habari vimeandikwa na AI"
+  },
+  "articleDetail": {
+    "readArticle": "Soma Makala",
+    "readOn": "Soma kwenye {{publication}}",
+    "relatedArticles": "Habari zinazohusiana",
+    "articleUnavailable": "Makala hii haipatikani tena",
+    "storyUnavailable": "Habari hii haipatikani tena",
+    "failedToLoad": "Imeshindwa kupakia makala",
+    "articleNotFound": "Makala haijapatikana",
+    "offlineUnavailable": "Uko nje ya mtandao na makala hii haijahifadhiwa kwa kusoma nje ya mtandao",
+    "share": "Shiriki",
+    "shareVia": "Imeshirikiwa kupitia {{downloadUrl}}",
+    "sourceCountryGlobal": "Duniani kote",
+    "sourceCountryA11y": "Nchi ya chanzo: {{country}}. Gusa ili uonyeshe nchi, kisha gusa jina lake ili uone machapisho yake.",
+    "linkUnavailable": "Kiungo hiki hakiwezi kufunguliwa kwa usalama, kwa hivyo hakipatikani hapa.",
+    "relatedFromSubscriptions": "Kutoka kwenye usajili wako",
+    "relatedLoadFailed": "Imeshindwa kupakia makala zinazohusiana.",
+    "youCameFromHere": "Ulitoka hapa",
+    "readOnGoogleTranslate": "Soma kwenye Google Translate",
+    "readOnGoogleTranslateA11y": "Soma kwenye Google Translate, inafunguka nje ya Mera",
+    "translationWarning": "Sehemu za tovuti hii zinaweza kubaki bila kutafsiriwa."
+  },
+  "factCheck": {
+    "actionA11y": "Tafuta ukaguzi wa ukweli uliochapishwa kuhusu habari hii",
+    "claimProposalTitle": "Kagua ukweli wa dai hili?",
+    "actionCheckClaim": "Kagua dai hili",
+    "actionCheckArticle": "Kagua makala nzima",
+    "optionWholeArticle": "Makala nzima",
+    "chatSeed": "Ni nini kinaweza kukaguliwa kwa ukweli katika habari hii?",
+    "chipQuickFactCheck": "Ukaguzi wa haraka wa ukweli",
+    "quickRunning": "Inatafuta mtandaoni…",
+    "quickAnswered": "Hiki ndicho ambacho utafutaji wa haraka mtandaoni umepata:",
+    "quickNothingFound": "Utafutaji haukupata chochote kuhusu hili. Hiyo haimaanishi kuwa si kweli. Huenda ni mpya, ya kipekee, au haijaripotiwa sana mtandaoni.",
+    "quickCouldNotSearch": "Mera haikuweza kutafuta mtandaoni sasa hivi, kwa hivyo hii si jibu. Jaribu tena baada ya muda mfupi.",
+    "quickFailed": "Mera imepata taarifa fulani lakini haikuweza kutengeneza jibu wakati huu. Jaribu tena baada ya muda mfupi.",
+    "quickDisclaimer": "Hii ni utafutaji wa haraka mtandaoni, si ukaguzi wa shirika la kukagua ukweli, na haihifadhiwi. Kwa ukaguzi kamili wenye vyanzo vilivyotajwa, chagua \"Makala nzima\".",
+    "quickArticleSending": "Inatuma ombi…",
+    "quickArticleRequested": "Ombi limetumwa. Mera itakagua makala yote, na matokeo yataonekana chini ya Ukaguzi wa ukweli katika Maktaba.",
+    "quickArticleFailed": "Mera haikuweza kuthibitisha kwamba ombi limefika. Jaribu tena baada ya muda mfupi.",
+    "title": "Ukaguzi wa ukweli",
+    "explainer": "Mera haikagui ukweli wa habari yenyewe. Inatafuta kile ambacho mashirika yanayotambulika ya kukagua ukweli tayari yamechapisha kuhusu habari hii.",
+    "checking": "Inatafuta ukaguzi wa ukweli uliochapishwa…",
+    "queued": "Ukaguzi huu unaendelea chinichini. Unaweza kuondoka kwenye makala.",
+    "queuedHint": "Likiwa tayari, matokeo yataonekana hapa na chini ya Ukaguzi wa ukweli katika Maktaba.",
+    "stillChecking": "Hii inachukua muda mrefu kuliko kawaida. Bado inaendelea chinichini, kwa hiyo rudi baadaye chini ya Ukaguzi wa ukweli katika Maktaba.",
+    "blocked": "Habari hii haikuweza kutafutwa.",
+    "checkedByRelatedNote": "Haya yanatokana na utafutaji wa maneno muhimu na yanaweza kuhusu habari tofauti. Fungua moja ili ukague.",
+    "noCheckedBy": "Hatukupata ukaguzi wa ukweli uliochapishwa kuhusu habari hii. Hilo halimaanishi kwamba habari si sahihi. Habari nyingi hazikaguliwi kamwe.",
+    "checkedByUnavailable": "Hatukuweza kukagua kama shirika la kukagua ukweli limechapisha kuhusu habari hii. Hilo ni tofauti na kukosekana kwa uchapishaji. Chini ni kile ambacho utafutaji mpana ulipata.",
+    "searchFoundEmpty": "Hakukuwa na taarifa za kutosha kutoka kwa utafutaji ambazo Mera inaweza kufupisha hapa.",
+    "organisationA11y": "Fungua ukaguzi wa ukweli wa {{organisation}}, uliokadiriwa {{rating}}, kwenye kivinjari cha ndani ya programu",
+    "citationA11y": "Fungua chanzo {{source}} kwenye kivinjari cha ndani ya programu",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Ukaguzi wa ukweli umeombwa. Angalia matokeo",
+    "actionA11yDone": "Ukaguzi wa ukweli uko tayari. Matokeo yanaonekana hapa chini",
+    "claimsHeading": "Madai yaliyokaguliwa",
+    "citationsHeading": "Vyanzo vilivyotumika",
+    "noCitations": "Ukaguzi huu haukutaja kurasa mahususi. Hilo si utafutaji ulioshindwa, lakini chukulia muhtasari huu kwa tahadhari zaidi.",
+    "disclaimer": "Huu ni usomaji wa Mera wa utafutaji wa wavuti, ulioandikwa na AI. Unaweza kuwa si sahihi au kamili, kwa hiyo soma vyanzo kabla ya kuutegemea.",
+    "dashboard": {
+      "listTitle": "Ukaguzi wa ukweli",
+      "untitled": "Habari isiyo na jina",
+      "deleteA11y": "Futa ukaguzi huu wa ukweli",
+      "openA11y": "Fungua makala hii",
+      "articleGone": "Makala imeisha muda wake, kwa hiyo haiwezi kufunguliwa. Ukaguzi wa ukweli tuliopata umehifadhiwa hapa.",
+      "couldNotCheck": "Hatukuweza kukagua ni nani aliyechapisha kuhusu hili. Gusa ili uone kile ambacho utafutaji ulipata.",
+      "noneFound": "Hakuna ukaguzi wa ukweli uliochapishwa uliopatikana"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Inalingana na vyanzo",
+        "detail": "Vyanzo ambavyo utafutaji ulipata vinasema kitu kinachofanana kwa ujumla. Hilo si uthibitisho kwamba ni kweli, bali ni kwamba hakuna kinachopingana nacho kilichopatikana."
+      },
+      "disputed": {
+        "label": "Vyanzo havikubaliani",
+        "detail": "Utafutaji ulipata vyanzo vinavyopingana na sehemu fulani za habari hii. Visome na uamue mwenyewe."
+      },
+      "unsupported": {
+        "label": "Hakuna uungwaji mkono uliopatikana",
+        "detail": "Utafutaji haukupata chochote kinachothibitisha hili. Hilo linaweza kumaanisha tu kwamba habari ni mpya au ya kipekee, na halimaanishi kuwa si kweli."
+      },
+      "mixed": {
+        "label": "Inalingana kwa sehemu",
+        "detail": "Baadhi ya sehemu zinalingana na kile utafutaji ulipata na baadhi hazilingani. Maelezo ya kila dai yanaonyesha ni zipi."
+      },
+      "unverifiable": {
+        "label": "Haikuweza kuthibitishwa",
+        "detail": "Utafutaji haukupata taarifa za kutosha kuthibitisha au kupinga habari hii. Hii si ishara kwamba ni ya uongo."
+      },
+      "unknown": {
+        "label": "Hakuna jibu wazi",
+        "detail": "Utafutaji ulimalizika bila hitimisho tunaloweza kufupisha. Vyanzo vilivyo hapa chini ndivyo ulivyotazama."
+      }
+    },
+    "assessment": {
+      "supported": "Inaungwa mkono na vyanzo",
+      "disputed": "Vyanzo havikubaliani",
+      "unsupported": "Hakuna uungwaji mkono uliopatikana",
+      "unverifiable": "Haikuweza kuthibitishwa",
+      "unknown": "Haijulikani wazi"
+    },
+    "collapseA11y": "Ficha ukaguzi huu wa ukweli",
+    "expandA11y": "Onyesha ukaguzi huu wa ukweli",
+    "notify": {
+      "title": "Ukaguzi wa ukweli uko tayari",
+      "bodyFound": "Wakaguzi wa ukweli wamechapisha kuhusu \"{{title}}\".",
+      "bodyNone": "Bado hakuna ukaguzi wa ukweli uliochapishwa kuhusu \"{{title}}\".",
+      "bodyUnavailable": "Mera haikuweza kumaliza kukagua \"{{title}}\".",
+      "open": "Fungua makala",
+      "bodyFoundUntitled": "Wakaguzi wa ukweli wamechapisha kuhusu makala uliyoomba.",
+      "bodyNoneUntitled": "Bado hakuna ukaguzi wa ukweli uliochapishwa kuhusu makala uliyoomba.",
+      "bodyUnavailableUntitled": "Mera haikuweza kumaliza kukagua makala uliyoomba."
+    },
+    "panelTitle": "Ukaguzi wa ukweli",
+    "publishedHeading": "Ukaguzi wa ukweli uliochapishwa",
+    "meraFoundHeading": "Kile Mera ilichopata",
+    "sourcesCount_one": "{{count}} chanzo",
+    "sourcesCount_other": "{{count}} vyanzo",
+    "showMoreSources": "Onyesha {{count}} zaidi",
+    "again": "Kagua tena ukweli",
+    "checkedRecently": "Imekaguliwa hivi karibuni",
+    "againHint": "Wakaguzi wa ukweli mara nyingi huchapisha siku chache baada ya habari. Kukagua tena kunatafuta chochote kipya.",
+    "share": {
+      "aiSummary": "Muhtasari wa AI wa Mera (umeandikwa na AI, unaweza kuwa si sahihi)",
+      "sources": "Vyanzo",
+      "rated": "{{organisation}} ilikadiria kuwa {{rating}}",
+      "ratedSaid": "{{organisation}} ilikadiria kuwa {{rating}}: “{{summary}}”",
+      "footer": "Imekaguliwa {{date}}. Imeshirikiwa kupitia {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Wachapishaji",
+    "noPublishers": "Hakuna wachapishaji kwa nchi hii",
+    "noArticlesFound": "Hakuna makala zilizopatikana",
+    "topHeadlines": "Vichwa vikuu vya habari",
+    "badgeGovernment": "Chanzo cha serikali",
+    "badgeRegulator": "Wakala rasmi"
+  },
+  "tabs": {
+    "deck": "Mlisho",
+    "profile": "Wasifu",
+    "settings": "Mipangilio",
+    "world": "Dunia",
+    "library": "Maktaba",
+    "you": "Wewe",
+    "exploreTitle": "Gundua"
+  },
+  "swipeFeed": {
+    "askMera": "Uliza Mera",
+    "chatHandoffDislike": "Sikupenda habari hii: {{path}}.",
+    "chatHandoffDislikeNoPath": "Sikupenda habari hii. Nisaidie nipate habari chache zinazofanana nayo."
+  },
+  "explore": {
+    "serverUnavailable": "Mera haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
+    "searchNotSubscribed": "Utafutaji unahitaji mpango unaotumika",
+    "window": {
+      "label24": "saa 24",
+      "label48": "saa 48",
+      "a11y24": "Habari za saa 24 zilizopita",
+      "a11y48": "Habari za saa 48 zilizopita",
+      "label6": "saa 6",
+      "label12": "saa 12",
+      "a11y6": "Habari za saa 6 zilizopita",
+      "a11y12": "Habari za saa 12 zilizopita"
+    },
+    "topicFilter": {
+      "pill": "Zote",
+      "pillA11y": "Kichujio cha mada, {{topic}}. Gusa mara mbili ili ubadilishe.",
+      "clearA11y": "Futa kichujio cha mada",
+      "sheetTitle": "Onyesha habari kuhusu",
+      "all": "Mada zote",
+      "fallback": "Hakuna habari za {{topic}} hapa kwa sasa, kwa hiyo hii inaonyesha mada zote.",
+      "count_one": "Habari {{count}} kuhusu {{topic}}",
+      "count_other": "Habari {{count}} kuhusu {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Sanaa na burudani",
+      "autos_vehicles": "Magari na vyombo vya usafiri",
+      "beauty_fitness": "Urembo na mazoezi",
+      "books_literature": "Vitabu na fasihi",
+      "business_industrial": "Biashara",
+      "computers_electronics": "Kompyuta na vifaa vya kielektroniki",
+      "finance": "Fedha",
+      "food_drink": "Chakula na vinywaji",
+      "games": "Michezo ya kubahatisha",
+      "health": "Afya",
+      "hobbies_leisure": "Mapendeleo na starehe",
+      "home_garden": "Nyumba na bustani",
+      "internet_telecom": "Intaneti na mawasiliano",
+      "jobs_education": "Kazi na elimu",
+      "law_government": "Siasa na serikali",
+      "news": "Habari za jumla",
+      "people_society": "Watu na jamii",
+      "pets_animals": "Wanyama vipenzi",
+      "real_estate": "Mali isiyohamishika",
+      "science": "Sayansi",
+      "sensitive_subjects": "Migogoro na majanga",
+      "shopping": "Ununuzi",
+      "sports": "Michezo",
+      "travel_transportation": "Safari na usafiri"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Habari kutoka duniani",
+    "headlineSectionCountry": "Habari kutoka {{country}}",
+    "nextSection": "Ijayo: {{title}}",
+    "sectionPrefix": "Habari kuhusu:",
+    "emptySection": {
+      "awaiting": "Tunatafuta habari kuhusu hili. Zitaonekana baada ya kuonyesha upya ijayo.",
+      "none": "Bado hakuna habari hapa inayolingana vya kutosha kuonyeshwa."
+    },
+    "sectionViewAll_one": "Tazama habari {{count}}",
+    "sectionViewAll_other": "Tazama habari zote {{count}}"
+  },
+  "feedStatus": {
+    "idle": "Imesasishwa",
+    "stage": "Hatua",
+    "cloudProgress": "Upangaji wa wingu",
+    "expandA11y": "Onyesha maelezo ya hali ya mlisho",
+    "modeProcessing": "Inasasisha mlisho wako",
+    "modeError": "Tatizo la mlisho",
+    "modeLimited": "Mera ametumia usomaji wa leo",
+    "syncDoneA11y": "Mlisho wako umesasishwa.",
+    "collapseA11y": "Ficha maelezo ya hali ya mlisho",
+    "deviceProgress": "Upangaji kwenye kifaa",
+    "published": "Imechapishwa",
+    "analysed": "Imechambuliwa",
+    "relevant": "Zinazofaa hadi sasa",
+    "lastProcessed": "Ilichakatwa mara ya mwisho",
+    "funnelPublished": "Zilizochapishwa leo",
+    "funnelRead": "Zilizosomwa na Mera",
+    "funnelKept": "Zinastahili muda wako",
+    "funnelWaiting": "Zinasubiri Mera",
+    "readsAgain": "Mera atasoma tena saa {{time}}.",
+    "readsAgainOrIndividual": "Mera atasoma tena saa {{time}}, au sasa hivi kwa Individual.",
+    "tryNow": "Jaribu sasa",
+    "seePlans": "Angalia mipango",
+    "readOnPhone": "Soma kwenye simu hii badala yake",
+    "readingAgainA11y": "Mera anasoma tena."
+  },
+  "trackedStories": {
+    "followChatIntro": "Niambie unachotaka kufuatilia nami nitakiweka.",
+    "emptyTitle": "Hakuna hadithi unazofuatilia bado",
+    "title": "Hadithi zilizofuatiliwa",
+    "trackAction": "Fuatilia hadithi",
+    "untrackAction": "Acha kufuatilia",
+    "updatesBadge": "Mpya {{count}}",
+    "updatesBadge_one": "Mpya {{count}}",
+    "updatesBadge_other": "Mpya {{count}}",
+    "endedLabel": "Imekwisha",
+    "emptyCta": "Nenda kwenye Mlisho",
+    "trackChatSeed": "Nataka kufuatilia hadithi hii.",
+    "alreadyTrackingTitle": "Tayari unafuatilia hii",
+    "alreadyTrackingBody": "Huwezi kufuatilia hadithi hii mara mbili. Kuacha kuifuatilia kutafuta kila kilichohifadhiwa kwa ajili yake.",
+    "goToStoryAction": "Nenda kwenye hadithi",
+    "removeMemberAction": "Si sehemu ya hadithi hii",
+    "removeMemberConfirmTitle": "Ondoa makala hii?",
+    "removeMemberConfirmBody": "Makala hii itaondolewa kwenye ratiba ya hadithi. Mera ataendelea kufuatilia hadithi yenyewe.",
+    "timelineLoadFailed": "Imeshindwa kupakia hadithi hii. Vuta chini ili ujaribu tena.",
+    "deleteFailed": "Imeshindwa kuacha kufuatilia hadithi hii. Jaribu tena.",
+    "removeFailed": "Imeshindwa kuondoa makala hii kwenye hadithi. Jaribu tena.",
+    "emptyBodyMera": "Fuatilia chochote unachopenda: timu, msanii, au hadithi inayodumu kwa muda mrefu. Ni bure na bila kikomo, na hakuna AI inayosoma hadithi zinazofuatiliwa. Gusa kitufe cha Mera ili uanze.",
+    "followedSince": "Unafuatilia tangu {{date}}",
+    "learnAbout": "Jifunze kuhusu Stories",
+    "nextNote": "Mera ataongeza habari mpya hapa hadithi inavyoendelea.",
+    "stopFollowing": "Acha kufuatilia",
+    "stopFollowingConfirmBody": "Mera ataacha kuongeza habari hapa na ataondoa alichohifadhi kwa hadithi hii.",
+    "stopFollowingConfirmTitle": "Acha kufuatilia hadithi hii?",
+    "updatedAgo": "imesasishwa {{time}}",
+    "articlesCount_one": "Makala {{count}}",
+    "articlesCount_other": "Makala {{count}}",
+    "cardTitle": "Chagua hadithi za kufuatilia",
+    "moreOptions": "Chaguo zaidi",
+    "moreOptionsLoading": "Tunatafuta chaguo zaidi",
+    "moreOptionsAdded_one": "Chaguo 1 zaidi limeongezwa",
+    "moreOptionsAdded_other": "Chaguo {{count}} zaidi zimeongezwa",
+    "moreOptionsNone": "Hakuna chaguo jipya kwa hadithi hii",
+    "moreOptionsFailed": "Imeshindwa kupakia chaguo zaidi. Jaribu tena.",
+    "follow": "Fuatilia",
+    "followTicked_one": "Fuatilia hadithi 1",
+    "followTicked_other": "Fuatilia hadithi {{count}}",
+    "tryAgain": "Jaribu tena",
+    "rowFollowing": "Unafuatilia",
+    "rowAlready": "Tayari unafuatilia",
+    "rowFailed": "Imeshindwa kufuatilia",
+    "followingAll_one": "Unafuatilia habari 1",
+    "followingAll_other": "Unafuatilia habari {{count}}",
+    "followingSome_one": "Unafuatilia {{done}} kati ya {{count}} habari",
+    "followingSome_other": "Unafuatilia {{done}} kati ya {{count}} habari",
+    "followFailedAll": "Habari hizi haziwezi kufuatiliwa. Angalia muunganisho wako kisha ujaribu tena.",
+    "optionsExpired": "Chaguo zimeisha muda",
+    "followingBusy": "Inafuatilia…",
+    "seeFollowedStories": "Tazama habari zinazofuatiliwa",
+    "wideNetLine": "Baadhi ya makala hapa huenda zisilingane.",
+    "wideNetTitle": "Baadhi ya makala huenda zisilingane",
+    "wideNetBody": "Mera hutafuta kwa upana, kwa hiyo makala chache hapa huenda zikahusiana kidogo tu. Tungependa kukuonyesha moja zaidi kuliko kukosa moja muhimu.",
+    "wideNetRemove": "Ili kuondoa moja, fungua menyu yake kisha uchague {{action}}.",
+    "wideNetShowLess": "Onyesha machache",
+    "composerPlaceholder": "Nifuatilie nini?",
+    "followCardLine": "Hii inafaa kufuatiliwa. Chagua unachotaka na makala mpya zitaonekana kwenye Habari zinazofuatiliwa.",
+    "addToProfile": "Ongeza kwenye wasifu wangu badala yake",
+    "impactQuestion": "Kabla sijaiongeza, hili linakuathiri vipi? AI ya Mera hutumia hili kubaini makala inakuhusu kiasi gani. Ikiwa haikuathiri moja kwa moja, ningependekeza ufuatilie tu kama habari.",
+    "addAnyway": "Ongeza hata hivyo",
+    "addedToProfile": "Imeongezwa kwenye wasifu wako",
+    "optionAsWritten": "{{phrase}}, kama ulivyoandika",
+    "optionSpellingFixed": "{{phrase}}, herufi zimerekebishwa",
+    "regenerateWithWeb": "Tengeneza upya kwa kutafuta mtandaoni",
+    "regenerateLoading": "Inatafuta chaguo mpya mtandaoni",
+    "regenerateDone": "Chaguo zimesasishwa kutoka mtandaoni"
+  },
+  "notificationCenter": {
+    "title": "Arifa",
+    "empty": "Hakuna jipya kwa sasa",
+    "dailyLimitTitle": "Mera imemaliza usomaji wa leo",
+    "dailyLimitBody": "Mera itakusomea tena baada ya kuweka upya kila siku.",
+    "emptyBody": "Chochote kinachohitaji umakini wako, kama usafishaji wa wasifu au swali kutoka kwa Mera, kitaonekana hapa.",
+    "settingsLink": "Mipangilio ya arifa",
+    "help": {
+      "title": "Kuhusu arifa",
+      "body": "Mera huacha maelezo hapa kuhusu mlisho wako: ukaguzi wa ukweli uliouomba uko tayari, marekebisho ya kila siku ya mlisho wako, vidokezo vya kupanga au kurekebisha wasifu wako, na maswali kutoka timu ya Mera. Yanahifadhiwa kwenye simu hii pekee kwa siku 90, na nukta inaonyesha kuna kitu ambacho hakijasomwa. Tahadhari za habari hazionekani hapa. Unaweka muda wake kwenye Mipangilio, chini ya Arifa."
+    },
+    "ageNow": "sasa",
+    "ageMinutes": "{{n}}dk",
+    "ageHours": "{{n}}sa",
+    "ageDays": "{{n}}si",
+    "update": {
+      "availableTitle": "Sasisho liko tayari",
+      "availableBody": "Anzisha upya sasa, au Mera itasasisha wakati mwingine utakapoifungua.",
+      "restart": "Anzisha upya",
+      "updatedTitle": "Mera imesasishwa",
+      "updatedBody": "Gusa ili uone kilicho kipya.",
+      "notesTitle": "Kipya ni nini",
+      "notesEmpty": "Marekebisho na maboresho.",
+      "seeWhatsNew": "Tazama kilicho kipya",
+      "heldDraft": "Tuma au futa ulichoandika, kisha gusa Anzisha upya.",
+      "heldReply": "Mera itakuwa tayari kuanzishwa upya jibu hili likikamilika.",
+      "heldBusy": "Maliza unachofanya, kisha gusa Anzisha upya.",
+      "storyGone": "Habari hiyo haipatikani tena.",
+      "publicationGone": "Chapisho hilo halipatikani tena.",
+      "notNow": "Sio sasa"
+    },
+    "rowUnreadA11y": "{{title}}, haijasomwa, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "lugha nyingine",
+    "showOriginal": "Onyesha asili",
+    "showTranslation": "Onyesha tafsiri"
+  },
+  "onboarding": {
+    "stepOf": "Hatua {{current}} kati ya {{total}}",
+    "notificationsOn": "Arifa zimewashwa",
+    "turnOn": "Washa arifa",
+    "sourcesFind": "Tafuta chapisho",
+    "homeChip": "Ninaishi {{country}}",
+    "homeChipThe": "Ninaishi {{country}}",
+    "v2": {
+      "top": {
+        "back": "Rudi",
+        "step": "Hatua {{current}} kati ya {{total}}",
+        "skip": "Ruka",
+        "hideKeyboard": "Ficha kibodi",
+        "continue": "Endelea"
+      },
+      "country": {
+        "sentence": "Ninaishi {blank}",
+        "field": "Nchi",
+        "noMatch": "Hakuna nchi iliyopatikana",
+        "saveFailed": "Imeshindwa kuhifadhi nchi yako. Jaribu tena."
+      },
+      "follow": {
+        "sentence": "Nataka kufuatilia {blank}",
+        "field": "Habari ya kufuatilia",
+        "pickOne": "Chagua ile unayomaanisha.",
+        "saveFailed": "Imeshindwa kufuatilia hiyo. Jaribu nyingine.",
+        "sentenceMore": "Tuongeze moja zaidi. Nataka kufuatilia {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Imependekezwa na Mera",
+        "sentence": "Kuhusu mimi: {blank}",
+        "field": "Ukweli kukuhusu",
+        "saveFailed": "Imeshindwa kuhifadhi ukweli huu. Jaribu tena.",
+        "sentenceMore": "Tuongeze moja zaidi. Kuhusu mimi: {blank}"
+      },
+      "sources": {
+        "sentence": "Machapisho ninayoamini {blank}",
+        "field": "Chapisho unalosoma",
+        "cantFind": "Huoni chapisho unalosoma? Mapya huongezwa kila wakati, na unaweza kuomba moja kwenye programu.",
+        "pickA11y": "Ongeza {{name}} kwenye vyanzo vyako",
+        "unpickA11y": "Ondoa {{name}} kwenye vyanzo vyako",
+        "placeholder": "chapisho"
+      },
+      "notify": {
+        "sentence": "Nikumbushe kusoma habari zangu saa",
+        "add": "Ongeza",
+        "addA11y": "Ongeza muda",
+        "remove": "Ondoa {{time}}",
+        "hour": "Saa",
+        "denied": "Arifa zimezimwa kwa Mera News kwenye mipangilio ya simu yako.",
+        "chipA11y": "{{time}}, hariri",
+        "chipEditingA11y": "{{time}}, inahaririwa"
+      },
+      "news": {
+        "world": "Habari chache kutoka {{place}}",
+        "retry": "Jaribu tena",
+        "reading": "Mera inasoma",
+        "stillReading": "Mera bado inasoma. Sababu zitaonekana kwenye Feed yako.",
+        "moreInFeed": "Habari zaidi kwa ajili yako ziko kwenye Feed yako.",
+        "readLater": "Unaweza kusoma hii na zaidi mara tu utakapomaliza hatua za kuanza.",
+        "aroundWorld": "kote duniani",
+        "heading": "Vichwa vichache vya habari",
+        "fetching": "Inapakua habari",
+        "scoring": "Inapima makala",
+        "reasons": "Inaandika sababu",
+        "worldIntro": "Hivi ndivyo habari zako zitakavyoonekana.",
+        "watchingStory": "Mera itaendelea kufuatilia habari hii kwa ajili yako.",
+        "watchingNews": "Mera itaendelea kufuatilia habari kwa ajili yako."
+      },
+      "followIntro": {
+        "line": "Tuanze kwa kufuata habari moja, nami nitapata kila makala inayolingana nayo popote ilipochapishwa.",
+        "continue": "Endelea"
+      },
+      "moments": {
+        "firstFollow": "Vizuri sana, umefuata habari yako ya kwanza!",
+        "firstFact": "Vizuri sana, umeongeza taarifa yako ya kwanza!",
+        "secondFollow": "Vizuri sana, umefuata habari yako ya pili!",
+        "secondFact": "Vizuri sana, umeongeza taarifa yako ya pili!"
+      },
+      "factsIntro": {
+        "line": "Ili kupata habari muhimu ambazo bado hujazitafuta, tuongeze taarifa kukuhusu.",
+        "continue": "Endelea"
+      },
+      "recap": {
+        "line": "Vizuri sana! Umefuata {{stories}} na umeongeza {{facts}}. Ili kuongeza taarifa zaidi au kufuata habari zaidi, gusa kitufe cha Mera popote kwenye app. Sasa tufanye uzoefu wako uwe wako zaidi.",
+        "stories_one": "{{count}} habari",
+        "stories_other": "{{count}} habari",
+        "facts_one": "{{count}} taarifa",
+        "facts_other": "{{count}} taarifa",
+        "continue": "Endelea"
+      },
+      "topics": {
+        "line": "Mera itafuatilia haya kwa ajili yako",
+        "thinking": "Mera inatafuta mada"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Arifa",
+    "permissionDenied": "Ikiwa hapo awali ulikataa ruhusa za arifa, utahitaji kuziwasha kwenye mipangilio ya kifaa chako.",
+    "openDeviceSettings": "Fungua Mipangilio ya Kifaa",
+    "loadFailedTitle": "Kupakia Kumeshindwa",
+    "loadFailedDescription": "Imeshindwa kupakia mipangilio ya arifa.",
+    "permissionRequiredTitle": "Ruhusa Inahitajika",
+    "permissionRequiredDescription": "Tafadhali washa arifa kwenye programu ya Mipangilio ya kifaa chako chini ya Mera.",
+    "setupFailedTitle": "Usanidi Umeshindwa",
+    "setupFailedDescription": "Imeshindwa kujisajili kwa arifa za push. Tafadhali jaribu tena.",
+    "enabledTitle": "Arifa Zimewashwa",
+    "enabledDescription": "Sasa utapokea taarifa za habari zilizobinafsishwa!",
+    "disabledTitle": "Arifa Zimezimwa",
+    "disabledDescription": "Hutapokea tena arifa za push.",
+    "updateFailedTitle": "Usasishaji Umeshindwa",
+    "updateFailedDescription": "Imeshindwa kuzima arifa. Tafadhali jaribu tena.",
+    "saveFailedTitle": "Kuhifadhi Kumeshindwa",
+    "saveFailedDescription": "Imeshindwa kuhifadhi mapendeleo yako. Tafadhali jaribu tena.",
+    "savedInline": "Imehifadhiwa",
+    "selectedLabel": "Imechaguliwa",
+    "format24h": "24h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Taarifa moja imeondolewa",
+    "factRemovedBody": "Mera haikupata mada za habari za \"{{statement}}\", kwa hiyo imeondoa taarifa hii. Haitatumika tena kwenye mazungumzo au Feed yako. Unaweza kuiongeza tena kwa maneno tofauti.",
+    "factRemovedAction": "Iongeze tena",
+    "factRemovedDraft": "Kumbuka kuhusu mimi: {{statement}}"
+  },
+  "language": {
+    "title": "Lugha",
+    "restartRequired": "Inahitaji Kuanzisha Upya App",
+    "restartDescription": "App inahitaji kuanzishwa upya ili kutumia mabadiliko ya lugha.",
+    "restart": "Anzisha Upya Sasa",
+    "later": "Baadaye",
+    "translationUnavailableTitle": "Tafsiri haipatikani",
+    "translationUnsupportedOnThisIos": "Toleo lako la iOS haliwezi kutafsiri kwenda {{language}}, kwa hiyo Kiingereza kinaonyeshwa badala yake. Kusasisha iOS kutaiwezesha.",
+    "switchingCancel": "Acha kubadilisha lugha",
+    "switchFailedTitle": "Imeshindwa kubadili kwenda {{language}}",
+    "switchFailedBody": "Kifurushi cha tafsiri cha {{language}} hakikuweza kuandaliwa, kwa hiyo bado unatumia {{previous}}. Huenda bado kinapakuliwa. Jaribu tena baada ya muda mfupi.",
+    "switchTimedOutBody": "Kuandaa {{language}} kunachukua muda mrefu, kwa hiyo bado unatumia {{previous}}. Upakuaji unaweza kukamilika chinichini. Jaribu tena punde.",
+    "switchUnsupportedBody": "Toleo hili la iOS haliwezi kutafsiri kwenda {{language}}, kwa hiyo bado unatumia {{previous}}.",
+    "switchDeviceUnsupportedBody": "Kifaa hiki hakiwezi kutafsiri makala za habari kwenda lugha yoyote, kwa hiyo app inatumia Kiingereza. {{language}} ingeacha makala bila tafsiri.",
+    "translationUnavailableOnThisDevice": "Kifaa hiki hakiwezi kutafsiri makala za habari kwenda {{language}}. Kinaonyesha Kiingereza badala yake.",
+    "phoneGuideBody": "Huwezi kutafsiri makala kwenda lugha yako? Kwanza ongeza lugha hiyo kwenye mipangilio ya simu yako.",
+    "phoneGuideWatch": "Tazama"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Thibitisha attestation",
+    "attestationVerifyButton": "Endesha uthibitishaji",
+    "attestationVerifying": "Inathibitisha…",
+    "attestationRerun": "Endesha tena",
+    "attestationVerdictFailed": "Uthibitishaji umeshindwa",
+    "attestationVerdictIncomplete": "Imethibitishwa kwa sehemu",
+    "attestationVerdictVerified": "Imethibitishwa",
+    "attestationVerdictFailedDetail": "Kuna kitu hakikukaguliwa ipasavyo. Data yako bado imesimbwa kwa njia fiche, lakini vifaa havikuweza kuthibitishwa.",
+    "attestationVerdictIncompleteDetail": "Kila ukaguzi tunaofanya umepita. Baadhi ya ukaguzi haufanywi kabisa, na hizo zimeorodheshwa hapa chini kama hazijakaguliwa.",
+    "attestationError": "Haikuweza kupata ripoti ya attestation. Angalia muunganisho wako kisha ujaribu tena.",
+    "attestationNotRunYet": "Bado haijaendeshwa.",
+    "attestationFailOpenNotice": "Matokeo haya yanaonyeshwa kwa uwazi na bado hayazuii chochote.",
+    "attestationCheckQuoteStructure": "Quote ina muundo sahihi wa Intel TDX",
+    "attestationCheckReportDataKey": "Ufunguo wa usimbaji umewekwa ndani ya quote",
+    "attestationCheckFreshness": "Quote ni mpya (si marudio)",
+    "attestationCheckSigningAlgo": "Algorithm ya kutia sahihi inalingana na ufunguo",
+    "attestationCheckQeReportSignature": "Quoting enclave imetiwa sahihi na Intel",
+    "attestationCheckAttestationKeyBinding": "Ufunguo wa kutia sahihi umefungwa kwenye quoting enclave",
+    "attestationCheckQuoteSignature": "Sahihi ya quote ni halali",
+    "attestationCheckPckChain": "Mnyororo wa vyeti vya Intel ni halali",
+    "attestationCheckRootCaPin": "Mnyororo unaunganishwa na cheti cha mizizi cha Intel",
+    "attestationCheckTcbStatus": "Kiwango cha marekebisho ya jukwaa ni cha sasa",
+    "attestationCheckGpuAttestation": "Attestation ya GPU",
+    "attestationNotCheckedLabel": "haijakaguliwa",
+    "attestationGpuNotice": "Matokeo yaliyosainiwa na NVIDIA yanaonyesha kwamba GPU halisi za NVIDIA zilijibu ukaguzi huu. Hayaonyeshi kwamba GPU hizo zimeunganishwa kwenye vifaa salama.",
+    "attestationScopeNotice": "Hii inakagua AI ya wingu ambayo Mera inatumia sasa. Kupita hapa hakufuniki kila ombi ambalo Mera inatuma.",
+    "title": "Itifaki ya Mera",
+    "webSearchTitle": "Utafutaji wa wavuti kwenye mazungumzo",
+    "extractedMetadataPanelHeading": "Metadata Iliyotolewa",
+    "extractedMetadataEventTypeLabel": "Aina ya tukio",
+    "extractedMetadataPlacesLabel": "Maeneo",
+    "extractedMetadataEntitiesLabel": "Vyombo",
+    "extractedMetadataCaption": "Imetolewa na AI, si ukweli uliothibitishwa",
+    "ramLabel": "RAM 6GB+",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "Chip ya A15 au mpya zaidi",
+    "modeUpdatedOnDeviceTitle": "Imebadilishwa hadi kwenye simu",
+    "modeUpdatedOnDeviceDescription": "Mera AI sasa inafanya kazi kwenye simu yako. Habari bado zinatoka kwenye seva za Mera.",
+    "modeUpdatedCloudTitle": "Imebadilishwa hadi wingu",
+    "modeUpdatedCloudDescription": "Itifaki ya Mera sasa inatumia uchakataji wa wingu uliosimbwa kutoka mwisho hadi mwisho.",
+    "settingUpdateFailedTitle": "Sasisho Limeshindwa",
+    "settingUpdateFailedDescription": "Imeshindwa kusasisha hali ya uchakataji. Tafadhali jaribu tena.",
+    "deleteFailedTitle": "Imeshindwa kufuta",
+    "deleteFailedDescription": "Modeli haikufutwa. Jaribu tena.",
+    "loadFailedDescription": "Imeshindwa kupakia mipangilio ya Itifaki ya Mera.",
+    "loadFailedTitle": "Upakiaji Umeshindwa",
+    "speedTitle": "Kasi kwenye kifaa hiki",
+    "speedResetNote": "Imepimwa wakati wa usawazishaji wako wa mwisho. Hufutwa programu inapoanzishwa upya.",
+    "bgRefreshTitle": "Kuonyesha upya chinichini",
+    "bgRefreshCloudIos": "Mera hupata makala mpya programu ikiwa imefungwa na huanza kuzipanga kwa ajili yako. Simu yako ndiyo huamua wakati hili linatokea. Huenda lisifanye kazi katika Hali ya Nguvu Ndogo au wakati Kuonyesha Upya Programu Chinichini kimezimwa. Hutumia betri na data kidogo, pamoja na sehemu ya usomaji wa kila siku wa Mera kwa ajili yako. Hii haibadilishi Hifadhi nakala. Hakuna kinachoshirikiwa zaidi ya kile Mera tayari hutumia programu ikiwa wazi.",
+    "bgRefreshCloudAndroid": "Mera hupata makala mpya programu ikiwa imefungwa na huanza kuzipanga kwa ajili yako. Simu yako ndiyo huamua wakati hili linatokea. Huenda lisifanye kazi Kiokoa Betri kikiwa kimewashwa. Hutumia betri na data kidogo, pamoja na sehemu ya usomaji wa kila siku wa Mera kwa ajili yako. Hii haibadilishi Hifadhi nakala. Hakuna kinachoshirikiwa zaidi ya kile Mera tayari hutumia programu ikiwa wazi.",
+    "bgRefreshOnDevice": "Mera hupata makala mpya programu ikiwa imefungwa. Simu yako huyapanga unapofungua programu. Hutumia betri na data kidogo. Hii haibadilishi Hifadhi nakala.",
+    "cantRun": "Simu hii haiwezi kuiendesha",
+    "chatGroup": "Mazungumzo",
+    "encrypted": "Imesimbwa. Mera haiwezi kuisoma.",
+    "webSearchShort": "Maneno ya utafutaji pekee ndiyo hutoka kwenye simu yako, kupitia seva ya Mera. Injini ya utafutaji haijui wewe ni nani kamwe.",
+    "whileClosed": "Wakati Mera imefungwa",
+    "modelRowReady": "{{name}}, {{size}}, imepakuliwa",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Leseni: Apache 2.0",
+    "downloadAction": "Pakua ({{size}})",
+    "downloadingOf": "Inapakua {{done}} kati ya {{total}} GB",
+    "cancelDownloadAction": "Ghairi upakuaji",
+    "tryAgain": "Jaribu tena",
+    "cellularTitle": "Pakua kwa data ya simu?",
+    "cellularBody": "Hii itatumia {{size}} za data.",
+    "cellularConfirm": "Pakua",
+    "cellularWait": "Subiri Wi-Fi",
+    "freeUpToDownload": "Fungua {{size}} ili kupakua.",
+    "errorFinish": "Upakuaji haukukamilika. Jaribu tena.",
+    "errorFile": "Sehemu ya upakuaji haikufika ipasavyo. Jaribu tena.",
+    "errorSpace": "Nafasi haitoshi. Fungua {{size}} kisha ujaribu tena.",
+    "speedRanking": "Kupanga: sekunde {{seconds}} kwa kila makala",
+    "speedNotes": "Sababu: sekunde {{seconds}} kwa kila makala",
+    "nativeDeviceNotEligible": "Simu hii haiungi mkono {{name}}.",
+    "nativeNotEnabled": "Washa {{name}} kwenye Mipangilio ili kuitumia.",
+    "nativeNotReady": "{{name}} bado inajiandaa. Jaribu tena baadaye.",
+    "nativeAppLanguage": "{{name}} bado haiungi mkono lugha ya sasa ya Mera.",
+    "nativeDeviceLanguage": "{{name}} bado haiungi mkono lugha ya simu hii.",
+    "nativeOsTooOld": "{{name}} inahitaji toleo jipya la programu ya simu hii.",
+    "nativeUnknown": "{{name}} haipatikani kwa sasa.",
+    "speedLoad": "Muda wa kupakia: sekunde {{seconds}}",
+    "speedRefused_one": "{{name}} ilikataa ombi {{count}}",
+    "speedRefused_other": "{{name}} ilikataa maombi {{count}}",
+    "modelsWaitingNative": "Mera inatumia Wingu la Faragha hadi {{name}} itakapokuwa tayari.",
+    "relevanceTitle": "Modeli ya umuhimu ya Mera",
+    "modelQueued": "Inasubiri kupakuliwa",
+    "deleteModelTitle": "Futa {{name}}?",
+    "deleteRelevanceBody": "Hii itaondoa ({{size}}) kwenye simu hii. Mera itatumia Wingu la Faragha.",
+    "nativeNeedsUpdate": "{{name}} inahitaji sasisho la mfumo. Angalia masasisho kwenye Mipangilio.",
+    "builtInReady": "Tayari kwenye simu hii",
+    "builtInRequirement": "{{name}} kwenye simu hii",
+    "notesGroup": "Sababu",
+    "skipNotesTitle": "Ruka sababu",
+    "skipNotesHelp": "Mera hupanga habari zako bila kuandika kwa nini kila makala iko kwenye Mlisho wako. Makala mpya huonekana haraka zaidi.",
+    "fallbackNoticeTitle": "Mera inatumia Wingu la Faragha kwa sasa",
+    "fallbackNoticeBody": "Kwenye simu hii haipatikani kwa sasa. Fungua Mipangilio, kisha Itifaki ya Mera, ili uone sababu.",
+    "howRuns": "Mera inavyofanya kazi",
+    "helpLabel": "Kuhusu {{topic}}",
+    "inUseCloud": "Mera inatumia Wingu la Faragha hadi hili lisanidiwe.",
+    "onPhoneIntro": "Mera AI inafanya kazi kwenye simu hii, na usomaji hauna kikomo.",
+    "stepModelTitle": "Mera AI kwa simu hii",
+    "stepOnTitle": "Endesha kwenye simu hii",
+    "stepChatTitle": "Mazungumzo ya Mera",
+    "turnOn": "Washa",
+    "chatInCloudTitle": "Tumia Wingu la Faragha kwa mazungumzo",
+    "chatInCloudNote": "Modeli yenye uwezo zaidi kwa mazungumzo, yenye utafutaji wa wavuti na ukaguzi wa ukweli. Inafanya kazi kwenye Wingu la Faragha, imesimbwa, kwa hiyo Mera haiwezi kuisoma. Mlisho wako unabaki kwenye simu hii.",
+    "webSearchLine": "Maneno ya utafutaji pekee ndiyo hutoka kwenye simu yako.",
+    "helpWebSearchOff": "Ukizima hili, Mazungumzo ya Mera hayatatafuta wavuti.",
+    "skipNotesLine": "Makala mpya huonekana haraka zaidi.",
+    "bgRefreshLine": "Hupata makala mpya Mera ikiwa imefungwa.",
+    "cantRunHelpTitle": "Kinachohitajika na Kwenye simu hii",
+    "cantRunHelpIntro": "Kwenye simu hii inahitaji vyote hivi. Mera itaendelea kufanya kazi kwenye Wingu la Faragha.",
+    "thisPhoneValue": "Simu hii: {{value}}",
+    "checkMet": "imetimizwa",
+    "checkNotMet": "haijatimizwa",
+    "helpModesCloud": "Wingu la Faragha: Mera AI inafanya kazi kwenye seva salama, imesimbwa, kwa hiyo Mera haiwezi kusoma data yako. Mpango wako huamua kiasi cha usomaji wa Mera kila siku.",
+    "helpModesPhone": "Kwenye simu hii: Mera AI inafanya kazi kwenye simu yako, na usomaji hauna kikomo. Habari bado zinatoka kwenye seva za Mera. Hii iko katika Beta.",
+    "helpModesVerify": "Thibitisha uthibitisho hukagua sahihi ya Intel kwenye ripoti ya wingu, na kwamba data yako imesimbwa kwa ufunguo ulio kwenye ripoti hiyo.",
+    "attestationCheckDeployedSoftware": "Proksi inalingana na usanidi wa umma wa NEAR",
+    "attestationDeployedSoftwareNotice": "Hii inaonyesha picha ya proksi ambayo NEAR inasema imesakinisha. Haionyeshi programu hiyo inafanya nini na data yako.",
+    "attestationStatusPassed": "imefaulu",
+    "attestationStatusFailed": "imeshindwa",
+    "attestationModelError": "Imeshindwa kupata ripoti ya modeli hii.",
+    "attestationDetailsTitle": "Maelezo",
+    "attestationDetailCheckedAt": "Imekaguliwa saa",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Ufunguo wa usimbaji",
+    "attestationDetailAlgorithm": "Algoriti",
+    "attestationDetailComposeHash": "Compose hash",
+    "attestationDetailOsImageHash": "Hash ya picha ya OS (imeripotiwa, haijakaguliwa)",
+    "attestationDetailPatchLevel": "Kiwango cha kiraka cha mfumo",
+    "attestationDetailGpuCount": "GPU",
+    "attestationDetailProxyImage": "Picha ya proksi",
+    "attestationDetailComposeFile": "Faili ya compose",
+    "attestationDetailComposeTag": "Lebo ya compose",
+    "attestationDetailComposeCommit": "Commit ya compose",
+    "attestationCopyDetails": "Nakili maelezo",
+    "attestationCopied": "Imenakiliwa",
+    "providers": {
+      "openA11y": "Fungua tovuti ya {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Hamisha historia ya kusoma",
+    "exportHistoryDescription": "Siku 30 zilizopita kama JSON: makala, machapisho, na wastani wa muda kutoka uchapishaji hadi kusoma",
+    "exportHistorySubject": "Historia yangu ya kusoma ya Mera (JSON)",
+    "exporting": "Inahamisha…",
+    "exportHistoryEmptyTitle": "Hakuna cha kuhamisha bado",
+    "exportHistoryEmptyDescription": "Hujasoma makala yoyote katika siku 30 zilizopita.",
+    "factsModalDescription": "Hufuta ukweli ulioongeza na mada zilizotengenezwa kutoka kwake. Maeneo yaliyohifadhiwa pamoja na ukweli wako pia yatafutwa. Maeneo uliyoongeza mwenyewe yatabaki. Ukweli wako umehifadhiwa kwenye kifaa hiki, si kwenye seva za Mera. Misemo ya mada hutumwa unapopakua habari na kuhifadhiwa kwenye seva zetu bila kitambulisho cha mtumiaji, kwa hiyo hakuna kinachoonyesha kuwa ilikuwa yako. Mlisho wa makala yako pia utafutwa, kwa kuwa umejengwa kutoka kwenye mada hizi.",
+    "viewingHistoryModalDescription": "Hufuta kumbukumbu ya ndani ya makala ulizofungua. Kadi ya \"Machapisho uliyokuwa ukisoma\" kwenye kichupo cha Vyanzo, pamoja na historia ya kila chapisho, zitarudi kuwa tupu. Habari ulizosoma zinaweza kuonekana tena kwenye Mlisho wako. Hakuna kingine kinachoathirika, na data yoyote ya seva haiguswi, kwa kuwa seva za Mera hazijawahi kuwa na data hii.",
+    "deletedTitle": "Data Imefutwa",
+    "deletedDescription": "Data uliyochagua imefutwa kwa mafanikio.",
+    "errorTitle": "Hitilafu",
+    "errorDescription": "Imeshindwa kufuta data. Tafadhali jaribu tena.",
+    "keeps": {
+      "title": "Mera inachohifadhi kukuhusu",
+      "plan": "Mpango wako. Rekodi za malipo kutoka App Store au Google Play huhifadhiwa kwa muda ambao sheria inahitaji.",
+      "signInRecordIos": "Rekodi ya kuingia kwa simu hii, itafutwa pamoja na akaunti yako. Ukaguzi wa Apple wa kuthibitisha kuwa hii ni programu halisi hauhifadhiwi.",
+      "signInRecordAndroid": "Rekodi ya kuingia kwa simu hii, si kitambulisho cha simu yako, itafutwa pamoja na akaunti yako. Ukaguzi wa Google wa kuthibitisha kuwa hii ni programu halisi hauhifadhiwi.",
+      "signInRecordGeneric": "Rekodi ya kuingia kwa simu hii, itafutwa pamoja na akaunti yako. Ukaguzi wa Apple au Google wa kuthibitisha kuwa hii ni programu halisi hauhifadhiwi.",
+      "usage": "Kiasi cha maandishi yaliyosimbwa ambayo Mera ilituma kusomwa kwa ajili yako kila siku na katika maombi mangapi (si maandishi yenyewe), makala ngapi zilitumwa kwenye simu hii kila siku, wakati ulipofikia usomaji wa kila siku wa mpango wako, na siku ulizotumia Mera. Huhifadhiwa kwa siku 90. Kuingia hakuhifadhi anwani ya IP wala taarifa za kivinjari.",
+      "topics": "Misemo ya mada, ikihifadhiwa kwa maandishi yake pekee bila chochote kinachokuunganisha nayo, na hufutwa baada ya siku 14 bila kutumika.",
+      "privacyLink": "Soma sera ya faragha"
+    },
+    "backupHint": "Nakala iliyosimbwa, ili simu mpya isianzie kwenye sifuri",
+    "clearHistoryHint": "Kwenye simu hii",
+    "clearHistoryTitle": "Futa historia ya kusoma",
+    "clearProfileHint": "Ukweli wako, mada zake, na maeneo yaliyohifadhiwa pamoja nazo",
+    "clearProfileTitle": "Futa wasifu",
+    "deleteAccountHint": "Akaunti yako na kila kitu ambacho Mera inahifadhi kwenye simu hii. Usajili wa duka unaendelea hadi uughairi kwenye App Store au Google Play. Hii haiwezi kutenduliwa.",
+    "deleteGroup": "Futa",
+    "exportHint": "Siku 30 zilizopita, kama JSON",
+    "intro": "Hifadhi nakala ya kile Mera inachohifadhi kwenye simu hii, kitazame, kichukue nawe, au ukifute.",
+    "lookAndTake": "Tazama na uchukue",
+    "askBeforeTopicDelete": "Uliza kabla ya kufuta mada",
+    "askBeforeTopicDeleteHint": "Mera inakuomba uthibitishe kila unapofuta mada kutoka kwenye moja ya ukweli wako.",
+    "exportHistoryWindowNote_one": "Hamisho hili linahusu siku {{count}} ya kusoma pekee. Ingizo za zamani hufutwa kiotomatiki kwenye kifaa hiki na hazikuwahi kutumwa kwenye seva za Mera.",
+    "exportHistoryWindowNote_other": "Hamisho hili linahusu siku {{count}} za kusoma pekee. Ingizo za zamani hufutwa kiotomatiki kwenye kifaa hiki na hazikuwahi kutumwa kwenye seva za Mera.",
+    "meterTitle": "Data kwenye simu hii",
+    "meterLine": "Mera inatumia {{used}}. {{free}} bila malipo kwenye simu hii.",
+    "meterUsedOnly": "Mera inatumia {{used}}.",
+    "meterDatabase": "Makala na wasifu",
+    "meterBackup": "Nakala ya akiba"
+  },
+  "backup": {
+    "title": "Nakala ya akiba",
+    "errorTitle": "Kuna kitu kimeenda vibaya",
+    "errorDescription": "Haikufanya kazi. Angalia muunganisho wako kisha ujaribu tena.",
+    "working": "Inafanya kazi…",
+    "continue": "Endelea",
+    "offDescription": "Nakala iliyosimbwa ya wasifu wako, makala na historia ulizohifadhi, ili simu mpya isianzie kwenye sifuri. Ni msimbo wako wa urejeshaji pekee unaoweza kuifungua.",
+    "adoptTitle": "Weka msimbo wako wa urejeshaji",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Msimbo huo si sahihi",
+    "codeWrong": "Angalia tena. Kila herufi ina umuhimu isipokuwa nafasi na herufi kubwa.",
+    "codeTitle": "Msimbo wako wa urejeshaji",
+    "codeDescription": "Andika hili na uliweke mahali salama. Ndilo pekee linaloweza kufungua nakala yako. Usipoliweka, hakuna mtu, hata sisi, anayeweza kurejesha data yako.",
+    "shareCode": "Shiriki au hifadhi msimbo",
+    "codeSaved": "Nimehifadhi msimbo wangu wa urejeshaji",
+    "whereTitle": "Pa kuhifadhi",
+    "whereDescription": "Nakala imesimbwa kwa njia yoyote. Hii inaamua tu nani ataihifadhi.",
+    "icloud": "iCloud",
+    "icloudReady": "Hutumia hifadhi yako ya iCloud",
+    "icloudUnavailable": "Ingia kwenye iCloud kwenye kifaa hiki ili kutumia hii",
+    "icloudHiddenFolder": "Kwenye hifadhi binafsi ya iCloud ya programu hii, si kwenye faili zako za iCloud Drive",
+    "drive": "Google Drive",
+    "driveReady": "Hutumia hifadhi yako ya Google Drive",
+    "driveConnect": "Gusa ili kuunganisha akaunti yako ya Google",
+    "driveHiddenFolder": "Kwenye hifadhi iliyofichwa ya programu ya Drive. Hutaiona miongoni mwa faili zako, bali chini ya mipangilio ya Drive, Dhibiti programu.",
+    "driveFailedTitle": "Imeshindwa kuunganisha Google Drive",
+    "driveFailed": "Google haikuweza kukuingiza. Jaribu tena baada ya muda mfupi.",
+    "driveMisconfigured": "Kuingia kwa Google hakujawekwa kwa toleo hili la programu.",
+    "drivePlayServices": "Kifaa hiki kinahitaji huduma za Google Play zilizosasishwa ili kutumia Drive.",
+    "whenTitle": "Mara ngapi",
+    "cadence": {
+      "off": "Imezimwa",
+      "daily": "Kila siku",
+      "weekly": "Kila wiki",
+      "manual": "Ninapogusa tu"
+    },
+    "cadenceHint": {
+      "daily": "Takriban mara moja kwa siku, kwa kawaida usiku",
+      "weekly": "Takriban mara moja kwa wiki, kwa kawaida usiku",
+      "manual": "Hakuna kinachofanyika chenyewe"
+    },
+    "statusProvider": "Inahifadhi nakala kwenye {{provider}}",
+    "statusLast": "Nakala ya mwisho {{when}}",
+    "statusNever": "Bado hakuna nakala iliyohifadhiwa",
+    "statusStale": "Nakala yako ya mwisho ina umri wa siku {{days}}. Hifadhi nakala mpya.",
+    "runNow": "Hifadhi nakala sasa",
+    "runNowHint": "Tumia hii ikiwa nakala ya kiotomatiki haijafanya kazi",
+    "restore": "Rejesha kutoka nakala ya akiba",
+    "restoreEmpty": "Hakuna nakala zilizopatikana hapa. Ikiwa ulitumia akaunti tofauti ya Google au iCloud hapo awali, ingia kwa hiyo badala yake.",
+    "restoreConfirmTitle": "Badilisha data kwenye kifaa hiki?",
+    "restoreConfirmDescription": "Ukweli wako, mada, makala ulizohifadhi na historia ya kusoma kwenye simu hii vitabadilishwa na vilivyomo kwenye nakala. Mazungumzo yako yatabaki kama yalivyo. Huwezi kutengua hili. Akaunti yako na usajili wako hazitaathirika.",
+    "restoreConfirmAction": "Badilisha",
+    "turnOff": "Zima nakala ya akiba",
+    "turnOffConfirm": "Nakala zitasimama na kifaa hiki kitasahau msimbo wako wa urejeshaji. Nakala ulizokwisha hifadhi zitabaki zilipo, nawe utahitaji msimbo ulioandika ili kuzifungua tena.",
+    "turnOffAction": "Zima",
+    "doneTitle": "Nakala ya akiba imekamilika",
+    "doneDescription_one": "Kipengee {{count}} kimehifadhiwa.",
+    "doneDescription_other": "Vipengee {{count}} vimehifadhiwa.",
+    "restoredTitle": "Urejeshaji umekamilika",
+    "restoredDescription_one": "Kipengee {{count}} kimerejeshwa kwenye kifaa hiki.",
+    "restoredDescription_other": "Vipengee {{count}} vimerejeshwa kwenye kifaa hiki.",
+    "backgroundRestricted": "Kuonyesha upya programu chinichini kumezimwa, kwa hiyo nakala rudufu haziwezi kufanyika zenyewe. Tumia Hifadhi sasa, au iwashe kwenye mipangilio ya kifaa chako.",
+    "restoreWhereTitle": "Nakala yako rudufu iko wapi",
+    "restoreWhereDescription": "Chagua mahali ulipoihifadhi. Utaona kilichomo kabla ya chochote kubadilishwa.",
+    "restartNeeded": "Data yako imerudi. Funga programu kisha uifungue tena ili uione.",
+    "statusFromCloud": "Nakala rudufu ya mwisho {{when}}, imepatikana kwenye {{provider}}",
+    "statusFailed": "Nakala rudufu ya mwisho ilishindwa tarehe {{when}}",
+    "accepted": "Imekubaliwa",
+    "change": "Badilisha",
+    "codeSavedHint": "Imehifadhiwa. Gusa Onyesha ili uione tena.",
+    "finish": "Maliza usanidi",
+    "foundDate": "Nakala rudufu kutoka {{date}}",
+    "foundIn": "Imepatikana kwenye {{place}}",
+    "restoreBody": "Simu mpya? Rejesha nakala rudufu uliyotengeneza awali. Utahitaji msimbo wake wa urejeshaji.",
+    "restoreCodeHint": "Msimbo uliouandika ulipoweka nakala rudufu.",
+    "restoreReplaces": "Itabadilisha wasifu, makala zilizohifadhiwa na historia kwenye simu hii.",
+    "restoringHint": "Weka Mera wazi ukiwa kwenye Wi-Fi. Hii huchukua dakika moja au mbili.",
+    "restoringTitle": "Inarejesha data yako",
+    "schedule": "Ratiba: {{cadence}}",
+    "show": "Onyesha",
+    "startRestoring": "Anza kurejesha",
+    "stepSaved": "Imehifadhiwa",
+    "where": "Wapi",
+    "restoreSourceIcloud": "Nakala rudufu zilizotengenezwa kwenye iPhone iliyoingia kwenye iCloud hii",
+    "restoreSourceDrive": "Nakala rudufu zilizotengenezwa kwenye simu yoyote, iPhone au Android"
+  },
+  "preferences": {
+    "notifications": "Arifa",
+    "meraProtocol": "Itifaki ya Mera",
+    "privacyPolicy": "Sera ya Faragha",
+    "termsOfService": "Masharti ya Huduma",
+    "contentPolicy": "Sera ya Maudhui",
+    "support": "Zungumza na msaada",
+    "faq": "Maswali yanayoulizwa mara kwa mara",
+    "reportBug": "Ripoti hitilafu",
+    "deleteAccount": "Futa akaunti",
+    "logout": "Toka",
+    "signOutModalTitle": "Toka",
+    "signOutConfirm": "Kutoka kunafuta kila kitu kilichohifadhiwa kwenye kifaa hiki: makala zako zilizohifadhiwa, historia ya kusoma, hadithi unazofuatilia na mapendeleo yako. Utahitaji kuingia tena ili kutumia Mera.",
+    "signOut": "Toka",
+    "continue": "Endelea",
+    "finalConfirmation": "Uthibitisho wa mwisho",
+    "absolutelySure": "Una uhakika kabisa?",
+    "yesDeleteAccount": "Ndiyo, futa akaunti",
+    "deletionFailedTitle": "Ufutaji umeshindwa",
+    "deletionFailedDescription": "Kulikuwa na tatizo la kufuta akaunti yako. Tafadhali jaribu tena.",
+    "deleteAccountConfirmGrace": "Akaunti yako itapangwa kufutwa na itafutwa kabisa baada ya siku 30. Simu hii haitaweza kuingia tena ndani yake. Huwezi kurudisha hatua hii.",
+    "deleteAccountWarningGrace": "⚠️ Baada ya siku 30, data ya akaunti yako itaondolewa kabisa. Rekodi za malipo huhifadhiwa kwa miaka 8 baada ya mabadiliko ya mwisho, kwa ajili ya uhasibu. Huwezi kurudisha hatua hii.",
+    "finalConfirmationBodyGrace": "Hii inapanga akaunti yako kufutwa kabisa baada ya siku 30.",
+    "accountDeletionScheduledTitle": "Ufutaji umepangwa",
+    "accountDeletionScheduledDescription": "Akaunti yako itafutwa kabisa baada ya siku 30.",
+    "signedOutTitle": "Umetoka",
+    "signedOutDescription": "Umetoka kwenye akaunti kwa mafanikio.",
+    "logoutFailedTitle": "Kutoka kumeshindwa",
+    "logoutFailedDescription": "Kulikuwa na tatizo la kutoka. Tafadhali jaribu tena.",
+    "rateApp": "Kadiria Mera News"
+  },
+  "settings": {
+    "groupHelp": "Msaada",
+    "groupAccount": "Akaunti",
+    "languageRow": "Lugha"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Ukweli umefutwa",
+    "factDeletedDescription": "Ukweli huo na mada zake zilizofuatiliwa zimeondolewa.",
+    "deleteFailedTitle": "Ufutaji umeshindwa",
+    "deleteFailedDescription": "Haikuweza kufuta ukweli huo. Tafadhali jaribu tena.",
+    "deleteFactTitle": "Futa ukweli",
+    "deleteFactConfirm": "Una uhakika unataka kufuta ukweli huu?",
+    "deleteFactWarning": "Mada zake na habari zilizopatikana nazo pia zitaondoka, na Mera itaacha kutafuta habari kuhusu hilo.",
+    "yesDelete": "Ndiyo, futa",
+    "addTopic": "Ongeza mada",
+    "addTopicDescription": "Tafadhali weka mada unayotaka kufuatilia kwa ukweli huu. Programu hutafuta habari kulingana na mada yako na kuelewa umuhimu wake kulingana na ukweli huo.",
+    "addTopicPlaceholder": "mfano Udhibiti wa AI Ulaya",
+    "adding": "Inaongeza...",
+    "generateMoreTopicsFailedTitle": "Kutengeneza mada kumeshindwa",
+    "generateMoreTopicsFailedDescription": "Haikuweza kutengeneza mada mpya. Tafadhali jaribu tena.",
+    "starterPlan": "Mpango wa Mwanzo",
+    "individualPlan": "Mpango wa Binafsi",
+    "professionalPlan": "Mpango wa Kitaalamu",
+    "retryTopicGeneration": "Jaribu tena"
+  },
+  "errors": {
+    "somethingWentWrong": "Kuna tatizo lililotokea",
+    "unexpectedError": "Tumekutana na hitilafu isiyotarajiwa. Tafadhali jaribu tena.",
+    "failedToLoad": "Imeshindwa kupakia",
+    "errorLoadingContent": "Hitilafu wakati wa kupakia maudhui",
+    "networkError": "Haiwezi kuunganisha kwenye seva. Angalia muunganisho wako kisha ujaribu tena.",
+    "feedError": "Haikuweza kupakia mlisho wako. Tafadhali jaribu tena.",
+    "accountRestricted": "Akaunti Imezuiwa",
+    "accountRestrictedDescription": "Akaunti yako imezuiwa. Tafadhali wasiliana na msaada.",
+    "scoring": {
+      "offline": {
+        "title": "Huna mtandao",
+        "message": "Hatuwezi kufikia seva ili kuchagua habari kwa ajili yako. Angalia muunganisho wako: mlisho wako utajisasisha wenyewe mara utakapokuwa mtandaoni tena."
+      },
+      "server": {
+        "title": "Huduma haipatikani",
+        "message": "Hatukuweza kufikia huduma ya habari. Hili kwa kawaida ni la muda mfupi: tutaendelea kujaribu na mlisho wako utasasishwa wenyewe."
+      },
+      "generic": {
+        "title": "Imeshindwa kusasisha mlisho wako",
+        "message": "Kuna tatizo lililotokea wakati wa kuchagua habari kwa ajili yako. Tutaendelea kujaribu: vuta chini ili kuonyesha upya ikiwa tatizo litaendelea."
+      }
+    },
+    "accountRestrictedContact": "Tuma ujumbe kwa msaada",
+    "networkErrorBody": "Haiwezi kuunganisha. Tafadhali angalia muunganisho wako wa intaneti.",
+    "networkErrorTitle": "Hitilafu ya Mtandao"
+  },
+  "download": {
+    "modelDownloading": "Inapakua miundo ya Mera",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Upakuaji umekamilika",
+    "failedTitle": "Upakuaji umeshindwa",
+    "failedConnection": "Angalia muunganisho wako kisha ujaribu tena.",
+    "failedServer": "Seva ya upakuaji ina tatizo. Jaribu tena baadaye.",
+    "failedDamaged": "Upakuaji umeharibika. Jaribu tena.",
+    "onDeviceReady": "Mera sasa inafanya kazi kwenye simu hii.",
+    "failedSpace": "Hakuna nafasi ya kutosha kwenye simu hii. Futa nafasi kisha ujaribu tena.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Modeli ya umuhimu ya Mera sasa iko kwenye simu hii."
+  },
+  "chat": {
+    "startingChat": "Inaanzisha mazungumzo...",
+    "loadingModel": "Inapakia modeli ya AI...",
+    "loadingModelProgress": "Inapakia modeli ya AI... {{percent}}%",
+    "reloadingModel": "Inapakia upya modeli ya AI... {{percent}}%",
+    "inferenceError": "Kwa sasa tuna shida kufikia huduma ya Mera. Tafadhali jaribu tena baada ya muda kidogo.",
+    "send": "Tuma",
+    "streamingLabels": {
+      "adaptingFeed": "Inarekebisha mpangilio",
+      "analyzing": "Inachambua",
+      "buildingProfile": "Inajenga wasifu",
+      "calibrating": "Inarekebisha",
+      "connectingDots": "Inaunganisha mambo",
+      "contextualizing": "Inaweka muktadha",
+      "detectingPatterns": "Inatambua mifumo",
+      "discoveringThemes": "Inagundua mada",
+      "evaluatingSignals": "Inapima ishara",
+      "learningPreferences": "Inajifunza mapendeleo",
+      "mappingInterests": "Inapanga maslahi",
+      "optimizing": "Inaboresha",
+      "personalizing": "Inabinafsisha",
+      "processing": "Inachakata",
+      "refiningTaste": "Inaboresha ladha",
+      "synthesizing": "Inaunganisha taarifa",
+      "tuningRelevance": "Inarekebisha umuhimu",
+      "understanding": "Inaelewa",
+      "updatingModel": "Inasasisha modeli",
+      "weighingTopics": "Inapima mada"
+    },
+    "hideKeyboard": "Ficha kibodi",
+    "stop": "Simamisha",
+    "stopped": "Imesimamishwa",
+    "replyLeakFallback": "Sawa, nimekupata. Kuna kitu kingine ungependa kuongeza?",
+    "replyProcessFallback": "Samahani, sikuweza kulielewa hilo. Unaweza kulisema tena?",
+    "cloudOnlyNotice": "Hili linahitaji wingu binafsi la Mera. Unaweza kubadilisha katika Mipangilio, chini ya Itifaki ya Mera.",
+    "onDeviceBetaNote": "Kwenye simu hii iko katika Beta, kwa hiyo majibu yanaweza kuchelewa au yasiwe sahihi kabisa.",
+    "statusWarming": "Inajiandaa",
+    "statusReady": "Tayari",
+    "statusError": "Hitilafu",
+    "turnNoAnswer": "Sikuweza kufanya hilo. Jaribu kuuliza kwa njia nyingine.",
+    "turnFailed": "Hilo halikukamilika. Jaribu tena.",
+    "tryingAgain": "Inajaribu tena",
+    "factRemovedLine": "Nimeondoa {{facts}} kwa sababu sikuweza kupata mada za habari. Ungependa nihifadhi nini badala yake?",
+    "turnInterrupted": "Jibu la Mera lilisimama ulipotoka kwenye programu.",
+    "replyUnfinished": "Haijakamilika"
+  },
+  "personaChat": {
+    "introMessage": "Habari, mimi ni Mera.\n\nNiambie kuhusu maisha yako: unapoishi, kazi unayofanya, watu unaowajali. Nitakutafutia habari zinazokuhusu. Chochote kingine unachotaka, tunaweza kukifuatilia kama hadithi.\n\nShiriki kiasi chochote unachotaka. Unachoniambia kinabaki kwenye simu hii. Hakuna mtu anayeweza kufikia data yako isipokuwa wewe."
+  },
+  "floatingChat": {
+    "close": "Funga",
+    "title": "Mera",
+    "aboutThisStory": "KUHUSU HABARI HII",
+    "earlierConversation": "Mazungumzo ya awali",
+    "factSavedTitle": "Imehifadhiwa kwenye wasifu wako",
+    "factDeletedTitle": "Imeondolewa kwenye wasifu wako",
+    "factUpdatedTitle": "Mapendeleo yamesasishwa",
+    "chipAddLocation": "Ongeza ninapoishi",
+    "chipAddLocationMessage": "Nataka kukuambia ninapoishi",
+    "chipShowFacts": "Onyesha taarifa zangu",
+    "chipShowFactsMessage": "Kwa sasa unajua nini kunihusu?",
+    "chipHelpSetup": "Nisaidie kuweka",
+    "chipHelpSetupMessage": "Nisaidie kuweka wasifu wangu",
+    "chipDataHandling": "Data yangu inashughulikiwaje?",
+    "chipDataHandlingMessage": "Mera inashughulikiaje data yangu?",
+    "newChat": "Mazungumzo mapya",
+    "inputPlaceholder": "Andika ujumbe...",
+    "viewPreviousMessages": "Ona ujumbe wa awali",
+    "requestUnblock": {
+      "button": "Omba kufunguliwa",
+      "pendingButton": "Inasubiri ukaguzi",
+      "refreshButton": "Onyesha upya",
+      "modalTitle": "Omba kufunguliwa kwa akaunti",
+      "warningText": "Historia ya mazungumzo iliyosababisha kufungiwa huku itatumwa kwa timu yetu kwa ukaguzi. Ikibainika kuwa ukiukaji ni mkubwa, akaunti yako inaweza kufungwa kabisa. Tafadhali eleza kilichotokea hapa chini.",
+      "feedbackPlaceholder": "Tuambie kilichotokea na kwa nini akaunti yako inapaswa kufunguliwa...",
+      "submit": "Tuma ombi",
+      "submitting": "Inatuma...",
+      "submittedConfirmation": "Ombi lako limetumwa na linasubiri ukaguzi. Tutakagua hali yako upya utakapogusa Onyesha upya.",
+      "alreadyPending": "Tayari una ombi la kufunguliwa linalosubiri ukaguzi.",
+      "error": "Imeshindikana kutuma ombi lako. Tafadhali jaribu tena."
+    },
+    "topicGenFailed": "Imeshindikana kutengeneza mada kwa hili.",
+    "topicGenRetry": "Jaribu tena",
+    "aiUsageNoticeGeneral": "Mera inaweza kufanya makosa, kwa hiyo kagua chochote muhimu.",
+    "factDeletePendingTitle": "Itaondolewa kwenye wasifu wako",
+    "saveAsWritten": "Hifadhi kama nilivyoandika",
+    "factDeleteRemove": "Ondoa",
+    "factDeleteKeep": "Weka",
+    "factDeleteKept": "Hakuna kilichoondolewa.",
+    "topicsSavedHint": "Mada zimehifadhiwa! Niambie zaidi kuhusu maisha yako, au gusa {{close}} ili kuanza kuchunguza.",
+    "guidelinesAfter": ". Ikiona matumizi mabaya, inasimamisha akaunti yako hadi uombe ukaguzi.",
+    "guidelinesBefore": "Unazungumza na Mera, AI, si mtu. Mera hufuata ",
+    "guidelinesLink": "miongozo ya maudhui",
+    "aiSubtitle": "AI, si mtu",
+    "aboutTitle": "Kuhusu Mera",
+    "mayMistakes": "Mera inaweza kufanya makosa, kwa hiyo hakikisha habari muhimu kwenye chanzo chake.",
+    "cardWaitingHint": "Gusa chaguo lililo juu, au andika ndiyo",
+    "cardCancelled": "Sawa, hakuna kilichobadilika",
+    "changeUndone": "Imerudishwa",
+    "cardTapHint": "Gusa chaguo lililo juu."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Sitaki makala kama hii: \"{{title}}\". Nisaidie kurekebisha mapendekezo yangu.",
+    "intro": "Ninaweza kukusaidia nini? Ninaweza kueleza kwa nini ulipokea pendekezo hili, au kukusaidia upate mapendekezo bora zaidi.",
+    "introArticle": "Naweza kukusaidiaje? Naweza kukusaidia kurekebisha mapendekezo yako ya habari kulingana na makala hii.",
+    "introLikeTuning": "Umependa habari hii. Niambie zaidi nami nitarekebisha mlisho wako.",
+    "introDislikeTuning": "Hukupenda habari hii. Niambie kwa nini nami nitarekebisha mlisho wako.",
+    "chipWhy": "Kwa nini nilipokea pendekezo hili?",
+    "chipWhyMessage": "Kwa nini nilipokea pendekezo hili?",
+    "chipDontWant": "Sitaki pendekezo hili",
+    "chipDontWantMessage": "Sitaki pendekezo hili. Tubadilishe nini ili nisiendelee kupokea makala kama hii?",
+    "chipMoreLikeThis": "Nataka zaidi kama hii",
+    "chipMoreLikeThisMessage": "Nataka makala zaidi kama hii. Je, niongeze kitu kwenye wasifu wangu, au nifuate kama hadithi?",
+    "proposalTitle": "Mabadiliko yaliyopendekezwa",
+    "expectedEffects": "Athari inayotarajiwa",
+    "proposalConfirm": "Ndiyo, fanya",
+    "proposalCancel": "Sasa hivi hapana",
+    "proposalApplied": "Mabadiliko yametumika",
+    "proposalCancelled": "Imeghairiwa",
+    "proposalExpired": "Pendekezo hili halitumiki tena",
+    "actionAddFact": "Ongeza taarifa",
+    "actionUpdateFact": "Sasisha taarifa",
+    "actionDeleteFact": "Ondoa taarifa",
+    "actionAddTopics": "Ongeza mada",
+    "actionRemoveTopics": "Ondoa mada",
+    "actionFeatureRequest": "Tuma ombi la kipengele kwa timu ya Mera",
+    "actionShowLessTopic": "Onyesha mada hii kidogo",
+    "actionShowMoreTopic": "Onyesha mada hii zaidi",
+    "actionDownRank": "Shusha cheo cha mada",
+    "actionPublicationBoost": "Weka chapisho kama Linalopendelewa",
+    "actionPublicationDeprioritize": "Onyesha kidogo kutoka kwa chapisho",
+    "actionPublicationMute": "Weka chapisho kama Lisilopendelewa",
+    "actionSourceScopeBoost": "Pendelea vyanzo kutoka nchi",
+    "actionSourceScopeDeprioritize": "Onyesha kidogo kutoka vyanzo vya nchi",
+    "actionSuppress": "Chuja neno au kifungu",
+    "actionPinTopic": "Bandika mada",
+    "actionUnpinTopic": "Ondoa bandiko la mada",
+    "actionRetireTopic": "Staafu mada",
+    "actionRetireSuppression": "Ondoa kichujio",
+    "chooseOneHint": "Chagua chaguo moja",
+    "actionSetFactPlaces": "Badilisha mahali habari hii inapotoka"
+  },
+  "publicationVisits": {
+    "badge_one": "Umesoma {{publication}} mara moja katika siku 30 zilizopita",
+    "badge_other": "Umesoma {{publication}} mara {{count}} katika siku 30 zilizopita",
+    "tooltipA11y": "Kuhusu historia ya kusoma",
+    "tooltipIntro": "Mera hufuatilia mazoea yako ya kusoma kwa ajili yako. Rekodi hiyo huhifadhiwa kwenye kifaa chako, na seva za Mera hazioni kamwe.",
+    "tooltipLink": "Ona historia yako yote ya kusoma hapa."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Imehifadhiwa",
+    "removedToastTitle": "Imeondolewa",
+    "saveAction": "Hifadhi",
+    "removeAction": "Ondoa kwenye zilizohifadhiwa",
+    "savedToastMessage": "Imeongezwa kwenye Soma baadaye",
+    "removedToastMessage": "Imeondolewa kwenye zilizohifadhiwa",
+    "emptyTitle": "Hakuna kilichohifadhiwa bado",
+    "archiveAction": "Hifadhi kumbukumbu",
+    "moveToArchive": "Hamishia kwenye Kumbukumbu",
+    "moveToReadLater": "Hamishia kwenye Soma baadaye",
+    "movedToArchive": "Imehamishiwa kwenye Kumbukumbu",
+    "movedToReadLater": "Imehamishiwa kwenye Soma baadaye",
+    "archivedToastMessage": "Imeongezwa kwenye Kumbukumbu",
+    "removeShort": "Ondoa"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Sasisho linahitajika",
+    "updateRequiredBody": "Tafadhali sasisha Mera hadi toleo la hivi karibuni ili uendelee.",
+    "updateCta": "Sasisha"
+  },
+  "feedback": {
+    "submitButtonLabel": "Tuma",
+    "cancelButtonLabel": "Ghairi",
+    "messageLabel": "Maelezo",
+    "messagePlaceholder": "Hitilafu ni nini? Ulitarajia nini?",
+    "isRequiredLabel": "(inahitajika)",
+    "successMessageText": "Asante kwa maoni yako!",
+    "addScreenshotButtonLabel": "Ongeza picha ya skrini",
+    "removeScreenshotButtonLabel": "Ondoa picha ya skrini",
+    "captureScreenshotButtonLabel": "Piga picha ya skrini",
+    "errorTitle": "Hitilafu",
+    "formError": "Tafadhali jaza sehemu zote zinazohitajika.",
+    "captureScreenshotError": "Imeshindwa kupiga picha ya skrini.",
+    "genericError": "Haiwezekani kutuma maoni kutokana na hitilafu isiyotarajiwa."
+  },
+  "observability": {
+    "title": "Uangalizi",
+    "noteTitle": "Data yako, kwenye kifaa chako",
+    "noteBody": "Skrini hii inasoma moja kwa moja hifadhidata ya Mera iliyo kwenye kifaa. Hii ndiyo data inayojenga mlisho wako, inaonyeshwa hapa kwa uwazi na kwa utatuzi. Seva za Mera hazihifadhi taarifa zako, historia yako ya kusoma, wala mapendekezo yanayojengwa kutokana nazo.",
+    "noteExceptions": "Isipokuwa: wasifu wa akaunti yako (kuingia, mpango, arifa, lugha) husawazishwa kwenye akaunti yako ya Mera, majibu unayotuma kwa timu ya Mera yanahifadhiwa nayo, na AI ya wingu ikiwashwa, taarifa zako husimbwa fiche kwenye kifaa hiki kabla ya kutumwa kwa ukadiriaji na ukaguzi wa mada.",
+    "noteFooter": "Thamani zilizopo hapa ni ghafi na za uchunguzi. Safu za mlisho hujifuta zenyewe baada ya saa 48. Unaweza kufuta taarifa zako, akiba ya mlisho na historia ya kutazama kutoka Dhibiti Data.",
+    "articles": "Makala",
+    "relevant": "Zinazohusika",
+    "unscored": "Hazijapimwa",
+    "scheduler": "Ratiba",
+    "dbTables": "Data yako",
+    "table": "",
+    "rowsStatus": "Idadi",
+    "schedulerTasks": "Kazi za usuli",
+    "task": "Kazi",
+    "status": "Hali",
+    "lastRun": "Mara ya mwisho kuendeshwa",
+    "progress": "Maendeleo",
+    "noTasksYet": "Hakuna kazi zilizosajiliwa bado",
+    "feed": "Mlisho wa habari",
+    "feedFunnel": "Mfuatano wa mlisho",
+    "protocol": "AI ya kifaani",
+    "system": "Mfumo",
+    "settings": "Mipangilio",
+    "noSettings": "Hakuna mipangilio",
+    "notLoaded": "Haijapakiwa",
+    "never": "Kamwe",
+    "running": "{{count}} zinaendelea",
+    "failed": "{{count}} zimeshindwa",
+    "pending": "{{count}} zinasubiri"
+  },
+  "tableDetail": {
+    "rowsOfCols": "Mistari {{rows}} kati ya {{total}} · Safu wima {{cols}}",
+    "rowsAndCols": "Mistari {{rows}} · Safu wima {{cols}}",
+    "tableEmpty": "Jedwali halina kitu",
+    "loadMore": "Pakia {{count}} zifuatazo",
+    "allRowsLoaded": "Mistari yote {{count}} imepakiwa"
+  },
+  "sync": {
+    "fetchingTopics": "Inatafuta habari za leo kwa mada zako…",
+    "checkingForUpdates": "Inakagua masasisho…",
+    "downloadingArticles": "Inapakua makala…",
+    "savingArticles": "Inahifadhi makala…",
+    "analyzingRelevance": "Inachambua umuhimu…",
+    "upToDate": "Mlisho wako umesasishwa",
+    "waitingForConnection": "Inasubiri muunganisho…",
+    "serverUnavailable": "Seva haipatikani: tunajaribu tena hivi punde",
+    "sessionExpired": "Muda wa kipindi umeisha: tafadhali ingia tena",
+    "noTopics": "Ongeza mada ili uone habari zako",
+    "storageFull": "Futa nafasi kwenye kifaa chako kisha ujaribu tena",
+    "syncFailed": "Hatukuweza kupakia maudhui ya hivi karibuni. Vuta chini ili uonyeshe upya."
+  },
+  "personaAudit": {
+    "title": "Mabadiliko kwenye wasifu wako",
+    "empty": "Hakuna mabadiliko bado. Mera inaporekebisha wasifu wako, kila mabadiliko yataonekana hapa.",
+    "revertedBadge": "Yamerudishwa",
+    "revertConfirmTitle": "Ghairi mabadiliko haya?",
+    "revertConfirmBody": "Hii itarudisha wasifu wako jinsi ulivyokuwa kabla ya mabadiliko.",
+    "revertConfirmCta": "Ghairi",
+    "revertSuccessTitle": "Mabadiliko yameghairiwa",
+    "revertSuccessBody": "Wasifu wako umerudi jinsi ulivyokuwa.",
+    "revertFailedTitle": "Imeshindwa kurudisha",
+    "revertFailedBody": "Mabadiliko haya hayawezi kurudishwa kwa sasa.",
+    "sources": {
+      "nudge": "Pendekezo",
+      "chat": "Mazungumzo",
+      "feedback": "Maoni",
+      "digest": "Muhtasari",
+      "slider": "Mwenyewe",
+      "migration": "Usanidi",
+      "user": "Wewe",
+      "llm": "Imegunduliwa kiotomatiki",
+      "unknown": "Mfumo"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Umerekebisha uzito wa mada",
+      "setFactWeight": "Umerekebisha uzito wa maslahi",
+      "setLocationWeight": "Umerekebisha uzito wa eneo",
+      "addTopic": "Umeongeza mada",
+      "addNegativeTopic": "Umenyamazisha mada",
+      "retireTopic": "Umeondoa mada",
+      "suppressTopic": "Umezuia mada",
+      "addSuppression": "Umeongeza kizuizi",
+      "setHighPriority": "Umeweka kipaumbele",
+      "setPublicationPref": "Mapendeleo ya chapisho",
+      "nudgeSubscribePublication": "Pendekezo la chapisho",
+      "nudgeBrowseRelated": "Pendekezo la mada husika",
+      "reassignTopic": "Umepanga upya mada",
+      "mergeFacts": "Umeunganisha maslahi",
+      "revertChange": "Umeghairi mabadiliko",
+      "unknown": "Mabadiliko ya wasifu",
+      "hygieneDeleteFact": "Umeondoa taarifa",
+      "addLocation": "Umeongeza eneo",
+      "deleteLocation": "Umeondoa eneo",
+      "retireSuppression": "Umeondoa kichujio",
+      "setSourceScopePref": "Umerekebisha wigo wa chanzo",
+      "migrateFact": "Imehamishwa maslahi",
+      "setScoringOverride": "Umebadilisha jinsi habari zako zinavyopangwa",
+      "setFactPlaces": "Umebadilisha mahali habari zinapotoka",
+      "setFactNewsStopped": "Umesimamisha habari za maslahi"
+    },
+    "summary": {
+      "added": "Imeongeza {{name}}",
+      "removed": "Imeondoa {{name}}",
+      "muted": "Imenyamazisha {{name}}",
+      "countsMore": "{{name}} inahesabiwa zaidi",
+      "countsLess": "{{name}} inahesabiwa kidogo",
+      "pinned": "Imebandika {{name}}",
+      "unpinned": "Imeondoa bandiko la {{name}}",
+      "notInterested": "Hupendezwi na {{name}}",
+      "showingAgain": "Inaonyesha {{name}} tena",
+      "moreFrom": "Zaidi kutoka {{name}}",
+      "cleared": "Imefuta mpangilio wako wa {{name}}",
+      "moreSourcesFrom": "Vyanzo zaidi kutoka {{name}}",
+      "fewerSourcesFrom": "Vyanzo vichache kutoka {{name}}",
+      "clearedSourcesFrom": "Imefuta mpangilio wako wa vyanzo kutoka {{name}}",
+      "carriedOver": "Imehamishwa {{name}}",
+      "undone": "Imeghairiwa: {{change}}",
+      "placesSet": "Imebadilisha mahali habari za {{name}} zinapotoka",
+      "newsStopped": "Habari za {{name}} zimesimamishwa",
+      "preferred": "Imeweka {{name}} kama Inapendelewa",
+      "notPreferred": "Imeweka {{name}} kama Isiyopendelewa",
+      "preferredSourcesFrom": "Imeweka vyanzo kutoka {{name}} kama Vinavyopendelewa"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Mfanyie Mera marekebisho kulingana na ladha yako",
+    "notificationBody": "Mpangilio wa Mera kwenye kifaa umepingana na hukumu yake yenyewe mara {{count}} hivi karibuni. Rekebisha ili kuziba pengo hilo.",
+    "recalibrateChip": "Rekebisha sasa",
+    "chatIntro": "Nimekuwa nikijiuliza kuhusu jinsi ninavyopanga habari zako hivi karibuni. Je, unataka nirekebishe ili alama zangu zilingane vyema na ladha yako? Bonyeza \"Rekebisha sasa\" nami nitazirekebisha. Unaweza kughairi wakati wowote.",
+    "confirmChip": "Rekebisha sasa",
+    "runningBody": "Inarekebisha upangaji wako…",
+    "successTitle": "Imerekebishwa",
+    "successBody": "Nimerekebisha upangaji wangu ili ulingane vyema na ladha yako.",
+    "noChangeBody": "Upangaji wako tayari unaonekana umerekebishwa vizuri: hakuna mabadiliko yanayohitajika.",
+    "failedBody": "Sikuweza kumaliza kurekebisha sasa hivi. Nitajaribu tena baadaye.",
+    "actionRecalibrate": "Rekebisha upya alama za umuhimu"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Usiwahi kuonyesha chapisho hili?",
+    "confirmMuteBody": "Hutaona makala kutoka {{publication}} tena. Unaweza kughairi wakati wowote.",
+    "undoneTitle": "Mabadiliko yameghairiwa",
+    "followStory": "Fuata habari hii",
+    "confirmMuteBodyUnnamed": "Hutaona makala kutoka chapisho hili tena. Unaweza kughairi wakati wowote.",
+    "menu": {
+      "title": "Kuna tatizo gani na habari hii?",
+      "again": "Kuna kingine?",
+      "pickAnother": "Chagua sababu nyingine, au gusa Nimemaliza.",
+      "factSubtitle": "Mera ilionyesha hii kwa sababu ya: {{fact}}",
+      "rowProfile": "Wasifu wangu unahitaji mabadiliko",
+      "rowNotAbout": "Habari hii haihusu \"{{fact}}\"",
+      "rowPlace": "Mahali pasipofaa kwangu",
+      "rowSite": "Tatizo na {{site}}",
+      "profileTitle": "Kuhusu \"{{fact}}\", nini kibadilike?",
+      "mattersLess": "Hili sasa linanijali kidogo",
+      "detailsWrong": "Maelezo yangu si sahihi au yamepitwa na wakati",
+      "lessTitle": "Habari ngapi kwa \"{{fact}}\"?",
+      "showLess": "Nionyeshe kidogo kuhusu hili",
+      "onlyBig": "Nionyeshe habari kubwa tu kuhusu hili",
+      "stopNews": "Simamisha habari za hili",
+      "placeTitle": "Habari za \"{{fact}}\" zitoke wapi?",
+      "placeNote": "Habari hii ni kutoka {{site}}, tovuti ya {{country}}.",
+      "anyCountry": "Nchi yoyote inafaa",
+      "placeOnly": "{{place}} pekee",
+      "chooseCountry": "Chagua nchi",
+      "willRecheck": "Mera itaangalia hili tena",
+      "siteTitle": "Kuhusu {{site}}",
+      "paywalled": "Siwezi kuisoma, inahitaji malipo",
+      "noTrust": "Siiamini",
+      "trustTitle": "Hauiamini {{site}}",
+      "trustNever": "Usiwahi kuonyesha {{site}}",
+      "hardToUse": "Tovuti ni ngumu kutumia",
+      "reportTitle": "Pia umjulishe Mera Labs kuhusu {{site}}?",
+      "reportYes": "Ndiyo, tuma kwa Mera Labs",
+      "reportNo": "Hapana, asante",
+      "reportFootnote": "Tovuti na sababu yako pekee ndizo zinazotumwa. Hakuna chochote kukuhusu.",
+      "alsoTell": "Pia mwambie Mera Labs",
+      "tellMera": "Mwambie Mera",
+      "tellRoot": "Eleza kwa maneno yako mwenyewe",
+      "tellProfile": "Mwambie Mera kilichobadilika",
+      "tellPlace": "Taja jiji, jimbo au nchi",
+      "tellSite": "Mwambie Mera kilichoenda vibaya kwenye tovuti",
+      "tellTrust": "Mwambie Mera kwa nini hauiamini",
+      "tellReport": "Ongeza chochote kwa Mera Labs",
+      "answerMistake": "Imerekodiwa kama kosa la Mera",
+      "answerA11y": "{{row}}, imejibiwa: {{answer}}",
+      "iconLabel": "Kuna tatizo gani na habari hii?",
+      "iconGiven": "Maoni yametolewa",
+      "toastSaved": "Maoni yamehifadhiwa",
+      "prefillIntro": "Mera ilinionyesha habari ambayo haifai.",
+      "prefillWhat": "Kilichoenda vibaya: {{reason}}",
+      "prefillStory": "Habari kutoka: {{site}}, {{country}}, kwa {{language}}.",
+      "prefillChecked": "Imekaguliwa na: {{scorer}}",
+      "scorerPhone": "simu hii",
+      "scorerCloud": "wingu la Mera",
+      "sheetHint": "Tumejaza haya kwa ajili yako. Badilisha chochote, kisha gusa Tuma.",
+      "sheetWhat": "Kilichotokea",
+      "sheetNot": "Havijajumuishwa: habari yenyewe, ukweli wako, au akaunti yako.",
+      "toastChanges_one": "Badiliko {{count}} limehifadhiwa",
+      "toastChanges_other": "Mabadiliko {{count}} yamehifadhiwa",
+      "toastMistakes_one": "Kosa la Mera limerekodiwa",
+      "toastMistakes_other": "Makosa {{count}} ya Mera yamerekodiwa",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Kidogo kwa hili",
+      "answerBigOnly": "Habari kubwa tu",
+      "answerStopped": "Habari zaidi za hili hazitaonyeshwa",
+      "answerPaywalled": "Inahitaji malipo",
+      "answerSent": "{{answer}} · Imetumwa kwa Mera Labs",
+      "toastMistakeCount_one": "Kosa {{count}} limerekodiwa",
+      "toastMistakeCount_other": "Makosa {{count}} yamerekodiwa",
+      "prefillReasonNotAbout": "Habari haiendani na mada iliyoonyeshwa",
+      "prefillStoryNoLanguage": "Habari kutoka: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Habari kutoka: {{site}}, kwa {{language}}.",
+      "prefillStorySiteOnly": "Habari kutoka: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Mada nitakazofuatilia",
+    "loading": "Inapakia mada…",
+    "generating": "Inatengeneza mada…",
+    "generateMore": "Tengeneza zaidi",
+    "generatingMore": "Inatengeneza…",
+    "save": "Hifadhi",
+    "discard": "Tupa",
+    "discardConfirm": "Ndiyo, tupa",
+    "discardWarning": "Hii itaondoa ukweli huu na mada zake zote. Huwezi kurudisha hili.",
+    "saveAll": "Hifadhi zote ({{count}})",
+    "discardAll": "Tupa zote",
+    "discardAllWarning_one": "Hii itaondoa ukweli {{count}} na mada zake zote. Huwezi kurudisha hili.",
+    "discardAllWarning_other": "Hii itaondoa ukweli {{count}} na mada zao zote. Huwezi kurudisha hili.",
+    "delete": "Ondoa mada",
+    "undo": "Tendua",
+    "settledTitle": "Mada zimehifadhiwa",
+    "settledSummary": "Mada {{count}} zinatumika kwa ukweli huu.",
+    "discardedTitle": "Zimetupwa",
+    "discardedSummary": "Ukweli huu na mada zake zimeondolewa.",
+    "resolveBeforeContinuing": "Tafadhali chagua hatua kabla ya kuendelea."
+  },
+  "factChoice": {
+    "titleSingle": "Ongeza hili kwenye wasifu wako?",
+    "titleChoose": "Ulimaanisha lipi?",
+    "add": "Ongeza",
+    "dismiss": "Ruka",
+    "dismissedTitle": "Haijaongezwa",
+    "dismissedSummary": "Hakuna kilichohifadhiwa. Mwambie Mera ulimaanisha nini nayo itajaribu tena.",
+    "expired": "Hii ni kutoka mazungumzo ya awali, kwa hiyo haiwezi kuongezwa tena.",
+    "resolveBeforeContinuing": "Chagua maana moja, au gusa Ruka, kabla ya kuendelea.",
+    "addAll": "Ongeza zote ({{count}})",
+    "skipAll": "Ruka zote",
+    "addAllA11y": "Ongeza mapendekezo yote {{count}}",
+    "skipAllA11y": "Ruka mapendekezo yote {{count}}",
+    "titleReplace": "Ubadilishe ukweli huu?",
+    "replace": "Badilisha",
+    "replacesLabel": "Inachukua nafasi ya",
+    "replacesTopics_one": "na mada yake 1",
+    "replacesTopics_other": "na mada zake {{count}}",
+    "replacesNoUndo": "Kubadilisha kunaondoa ukweli wa zamani na mada zake. Huwezi kurudisha hili.",
+    "replacesLoading": "Inaangalia kinachobadilishwa",
+    "replacesUnavailable": "Mera haiwezi kuonyesha kinachoweza kuondolewa kwa sasa. Jaribu tena baadaye kidogo.",
+    "keepBoth": "Weka zote mbili",
+    "titleAlsoAdd": "Pia uongeze hili?",
+    "pendingHint": "Chagua chaguo hapo juu, au andika jibu lako.",
+    "overlapsLabel": "Inafanana na",
+    "overlapsReplaceNote": "Kubadilisha kungeiondoa pamoja na mada zake.",
+    "replaceAll": "Badilisha zote",
+    "keepAll": "Weka zote",
+    "replaceAllA11y": "Badilisha kwa mapendekezo yote {{count}}",
+    "keepAllA11y": "Weka ukweli wako na uongeze mapendekezo yote {{count}}"
+  },
+  "conflict": {
+    "title": "Huenda kuna mgongano",
+    "newLabel": "Mpya",
+    "existingLabel": "Iliyopo",
+    "keepBoth": "Weka zote mbili",
+    "keepBothPreview": "Ukweli wote wawili utabaki kwenye wasifu wako.",
+    "replaceOld": "Badilisha ya zamani",
+    "replaceOldPreview": "Inaondoa: {{statement}}",
+    "merge": "Unganisha kuwa moja",
+    "mergePreview": "Ukweli mmoja: {{statement}}",
+    "dismiss": "Ondoa tahadhari",
+    "dismissPreview": "Hakuna mabadiliko.",
+    "mergeEditLabel": "Hariri ukweli uliounganishwa",
+    "mergePlaceholder": "Kauli iliyounganishwa",
+    "mergeCancel": "Ghairi",
+    "mergeApply": "Tumia muunganisho",
+    "statusKeptBoth": "Ukweli wote wawili umebaki",
+    "statusReplaced": "Ukweli wa zamani umebadilishwa",
+    "statusMerged": "Umeunganishwa kuwa ukweli mmoja",
+    "statusDismissed": "Imeondolewa"
+  },
+  "hygiene": {
+    "notificationTitle": "Ungependa kupanga wasifu wako?",
+    "notificationBody_one": "Mera imepata usafi {{count}} kwa wasifu wako.",
+    "notificationBody_other": "Mera imepata usafi {{count}} kwa wasifu wako.",
+    "reviewChip": "Kagua",
+    "accept": "Kubali",
+    "reject": "Ondoa",
+    "effectTooBroad": "Inapunguza uzito wa ukweli huu ili ulete hadithi chache zisizohusu.",
+    "effectStaleTopic": "Inaondoa mada hii iliyotulia.",
+    "effectStaleFact": "Inaondoa ukweli huu. Hakuna mada zake zinazotumika tena.",
+    "effectIncoherentTopics": "Inabadilisha mada hizi kwa zinazofaa zaidi kwa ukweli huu.",
+    "appliedTitle": "Usafi umetekelezwa",
+    "appliedBody": "Wasifu wako umepangwa. Angalia kumbukumbu ya mabadiliko kukagua.",
+    "applyFailedTitle": "Imeshindwa kutekeleza usafi",
+    "applyFailedBody": "Tafadhali jaribu tena baadaye.",
+    "effectLocationConflict": "Inaweka mahali pa karibuni na kuondoa mahali pa zamani.",
+    "keepBoth": "Weka zote mbili",
+    "merge": "Unganisha",
+    "mergeNote": "Kuunganisha kunaondoa ukweli wa pili. Hii haiwezi kurudishwa.",
+    "titleDuplicate": "Ukweli wawili unasema karibu kitu kile kile",
+    "titleIncoherentTopics": "Baadhi ya mada haziendani na ukweli huu",
+    "titleLocationConflict": "Sehemu mbili hazikubaliani",
+    "titleStaleFact": "Ukweli una mada zisizotumika tena",
+    "titleStaleTopic": "Mada moja imetulia",
+    "titleTooBroad": "Ukweli mmoja unaleta mengi mno",
+    "titleFollowInstead": "Hadithi ya kufuata",
+    "effectFollowInstead": "Hadithi unazofuata ni bure, na hakuna AI inayozisoma.",
+    "keepFact": "Weka kama ukweli",
+    "followInsteadTopicMoves": "Makala mapya kuhusu {{topic}} yataenda kwenye Hadithi zinazofuatwa badala ya Mlisho wako.",
+    "followInsteadFactGoes": "{{fact}} utaondoka kwenye wasifu wako, na huwezi kurudisha hilo. Makala mapya kuhusu {{topic}} yataenda kwenye Hadithi zinazofuatwa.",
+    "followInsteadDoneTitle": "Unafuata {{topic}}",
+    "followInsteadDoneBody": "Makala mapya yanaingia kwenye Hadithi zinazofuatwa.",
+    "followInsteadNotificationTitle": "Hadithi ya kufuata",
+    "followInsteadNotificationBody": "Mera imepata kitu kinachofaa Hadithi zinazofuatwa.",
+    "summary": {
+      "duplicate": "{{fact}} inarudia {{other}}",
+      "locationConflict": "{{fact}} na {{other}} zinataja sehemu tofauti",
+      "staleFact": "{{fact}} haina mada zinazotumika tena",
+      "tooBroad": "{{fact}} ni pana sana",
+      "incoherentTopics_one": "Mada {{count}} chini ya {{fact}} haiendani nacho: {{topics}}",
+      "incoherentTopics_other": "Mada {{count}} chini ya {{fact}} haziendani nacho: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" inajaza mlisho wako. Ungependa kuifuata kama hadithi?",
+      "followInsteadNoStake": "Kuna habari nyingi kuhusu {{topic}}, lakini hakuna inayobadilisha kitu kwako, kwa hiyo Mlisho wako unairuka. Ungependa kuifuata kama hadithi ili uone zote?",
+      "staleTopicNoFeed_one": "Hakuna kitu kutoka {{topic}} kilichofika kwenye Mlisho wako kwa wiki {{count}}. Kilitoka kwenye wasifu wako: {{fact}}. Ungependa kukiondoa?",
+      "staleTopicNoFeed_other": "Hakuna kitu kutoka {{topic}} kilichofika kwenye Mlisho wako kwa wiki {{count}}. Kilitoka kwenye wasifu wako: {{fact}}. Ungependa kukiondoa?"
+    }
+  },
+  "locations": {
+    "title": "Maeneo",
+    "empty": "Ongeza maeneo unayojali",
+    "add": "Ongeza eneo",
+    "addFirst": "Ongeza eneo",
+    "addTitle": "Ongeza eneo",
+    "addManualTitle": "Ongeza kwa mkono",
+    "searchPlaceholder": "Tafuta jiji",
+    "searchCountries": "Tafuta nchi",
+    "noMatches": "Hakuna maeneo yanayolingana",
+    "searchUnavailable": "Utafutaji haupatikani kwa sasa: jaribu tena baadaye kidogo.",
+    "addManuallyCta": "Huioni? Ongeza kwa mkono",
+    "cityLabel": "Jiji",
+    "cityPlaceholder": "Weka jina la jiji",
+    "countryLabel": "Nchi",
+    "selectCountry": "Chagua nchi",
+    "roleLabel": "Eneo hili ni nini kwako?",
+    "weightLabel": "Linapaswa kuathiri mlisho wako kiasi gani?",
+    "change": "Badilisha",
+    "saveCta": "Hifadhi eneo",
+    "until": "Hadi {{date}}",
+    "roles": {
+      "home": "Nyumbani",
+      "travel": "Usafiri",
+      "family": "Familia",
+      "partnerFamily": "Familia ya mwenzi wako",
+      "interest": "Mambo yanayokuvutia",
+      "work": "Kazi"
+    },
+    "weight": {
+      "low": "Chini",
+      "medium": "Wastani",
+      "high": "Juu"
+    },
+    "toastUpdatedTitle": "Mahali palisasishwa",
+    "toastUpdatedBody": "Mahali hapo tayari palikuwa limehifadhiwa, kwa hiyo tumelisasisha.",
+    "saveFailedTitle": "Imeshindwa kuhifadhi mahali",
+    "saveFailedBody": "Tafadhali jaribu tena.",
+    "deleteConfirmTitle": "Ondoa mahali hapa?",
+    "deleteConfirmBody": "Halitaathiri tena mlisho wako wala halitaonekana kwenye Dunia.",
+    "deleteFailedTitle": "Imeshindwa kuondoa mahali",
+    "deleteFailedBody": "Tafadhali jaribu tena.",
+    "footnote": "Kiasi cha habari za eneo kila mahali kinacholeta. Ondoa au badilisha lebo ya mahali kupitia menyu ya •••.",
+    "intro": "Mahali panatokana na taarifa zako. Ongeza hapa, au mwambie Mera jinsi mahali hapo kinavyohusiana nawe.",
+    "menuA11y": "Chaguo za {{place}}",
+    "relabel": "Badilisha lebo",
+    "remove": "Ondoa",
+    "useForWeather": "Tumia kwa hali ya hewa"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategoria",
+      "event_type": "Aina ya habari",
+      "entity": "Mtu au kitu",
+      "place": "Mahali",
+      "publication": "Chanzo",
+      "topic": "Mada"
+    },
+    "cardExemptLabel": "Umechuja \"{{filter}}\". Inaonyeshwa kwa sababu ni habari kuu."
+  },
+  "headlineDepth": {
+    "title": "Habari kuu za juu",
+    "subtitle": "Mera anasoma habari ngapi kwa ajili yako",
+    "intro": "Mera anasoma habari kubwa zaidi katika kila sehemu, kisha anachagua zile zinazokuhusu. Ongeza sehemu ili uone zaidi, au punguza ili kubaki na habari chache.",
+    "worldwide": "Duniani kote",
+    "optionLabel": "Kuu {{n}}",
+    "usingDefault": "Kinatumia kiwango cha kawaida cha {{n}}.",
+    "customised": "Kimebadilishwa kutoka kiwango cha kawaida cha {{n}}. Chagua {{n}} tena ili urudi.",
+    "saveFailedTitle": "Imeshindwa kuhifadhi hilo",
+    "saveFailedBody": "Mabadiliko yako hayakuhifadhiwa. Jaribu tena."
+  },
+  "profile": {
+    "updatingAllFacts": "Inasasisha taarifa zote",
+    "pleaseWait": "Tafadhali subiri"
+  },
+  "facts": {
+    "screenTitle": "Taarifa",
+    "screenSubtitle": "Wasifu wako ni kwa mambo yanayokugusa. Mengine yote, fuata tu. Gusa taarifa ili uone mada na habari zake.",
+    "addFact": "Ongeza taarifa",
+    "page": {
+      "edit": "Hariri",
+      "howMuch": "Inavyoathiri kiasi gani",
+      "impactfulEmpty": "Bado hakuna habari za taarifa hii katika saa 48 zilizopita.",
+      "impactfulHint": "Habari ambazo Mera amekuchagulia kwa sababu ya taarifa hii.",
+      "menuA11y": "Hariri au futa taarifa hii",
+      "new": "Mpya",
+      "nextInterest": "Taarifa inayofuata",
+      "reach_one": "Habari {{count}} katika saa 48 zilizopita",
+      "reach_other": "Habari {{count}} katika saa 48 zilizopita",
+      "recentTab": "Makala za hivi karibuni",
+      "removeChipA11y": "Ondoa {{text}}",
+      "showLessHint": "Mera anaonyesha habari chache kuhusu hizi. Ondoa moja ili uone kama awali.",
+      "showLessOf": "Onyesha kidogo cha",
+      "showLessPlaceholder": "Ongeza mada",
+      "stillLooking": "Mera bado anatafuta mada zaidi",
+      "storyCount_one": "Habari {{count}}",
+      "storyCount_other": "Habari {{count}}",
+      "suggestMore": "Pendekeza zaidi",
+      "title": "Taarifa",
+      "topicsTab": "Mada",
+      "filterAll": "Zote",
+      "filterSuggested": "Zilizopendekezwa",
+      "filterDiscarded": "Zilizotupwa",
+      "filterA11y": "Onyesha habari {{filter}}",
+      "allHint": "Kila habari ambayo taarifa hii imepata katika saa 48 zilizopita.",
+      "discardedHint": "Zilipatikana kupitia taarifa hii lakini hazikuingia kwenye mlisho wako: si muhimu, zimefichwa na vichujio vyako, au tayari umezisoma.",
+      "discardedEmpty": "Hakuna kilichoachwa nje ya mlisho wako kwa taarifa hii bado.",
+      "deleteTopicA11y": "Futa {{topic}}",
+      "deleteTopicTitle": "Futa mada?",
+      "deleteTopicBody": "Mera ataacha kuitumia kwa taarifa hii na hatapendekeza tena. Unaweza kuirudisha kutoka Onyesha kidogo cha."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Mpango wako wa kila siku wa mlisho uko tayari",
+    "notificationBody": "Mera amepitia zile ulizopenda na usizopenda hivi karibuni, na amepanga marekebisho {{count}}.",
+    "reviewChip": "Kagua mpango",
+    "cardTitle": "Marekebisho ya kila siku ya mlisho",
+    "cardSubtitle": "Kagua mabadiliko na utumie yale unayokubaliana nayo.",
+    "autoSection": "Marekebisho",
+    "reviewSection": "Inahitaji maoni yako",
+    "conflictsLabel": "Pia inaathiri habari ulizopenda:",
+    "apply": "Tumia mpango",
+    "notNow": "Sio sasa",
+    "discard": "Tupa mpango",
+    "discardConfirm": "Tupa mpango huu? Mapendekezo haya hayatarudi.",
+    "discardConfirmYes": "Tupa",
+    "discardConfirmNo": "Weka",
+    "appliedToast": "Mabadiliko {{count}} yametumika",
+    "appliedTitle": "Mlisho umerekebishwa",
+    "empty": "Hakuna cha kurekebisha kwa sasa.",
+    "optionApply": "Tumia",
+    "optionSkip": "Ruka"
+  },
+  "pin": {
+    "lockTitle": "Mera amefungwa",
+    "incorrect": "PIN si sahihi. Jaribu tena.",
+    "lockedTryAgain": "Majaribio mengi sana. Jaribu tena baada ya {{time}}",
+    "forgot": "Umesahau PIN?",
+    "forgotTitle": "Umesahau PIN yako?",
+    "forgotBody": "Ingia tena kwa akaunti yako ili uweke PIN mpya.",
+    "forgotOffline": "Kuweka upya PIN yako kunahitaji muunganisho wa intaneti ili kutuma msimbo wa kuingia. Unganisha kwenye intaneti kisha ujaribu tena.",
+    "forgotConfirm": "Ingia tena",
+    "setupTitle": "Chagua PIN ya tarakimu 4",
+    "setupSubtitle": "Utaitumia kufungua Mera kwenye simu hii.",
+    "confirmTitle": "Iweke tena",
+    "mismatch": "PIN hazifanani. Anza tena.",
+    "startOver": "Anza upya"
+  },
+  "security": {
+    "requirePinTitle": "Hitaji PIN",
+    "lockEnabledTitle": "Kufungua kwa PIN kumewashwa",
+    "lockEnabledDescription": "Utaweka PIN yako unapofungua Mera.",
+    "lockDisabledTitle": "Kufungua kwa PIN kumezimwa",
+    "lockDisabledDescription": "Mera itafunguka bila PIN. PIN yako imeondolewa.",
+    "changePin": "Badilisha PIN",
+    "verifyCurrentTitle": "Weka PIN ya sasa",
+    "verifyCurrentSubtitle": "Thibitisha PIN yako ya sasa ili uendelee",
+    "pinChangedTitle": "PIN imesasishwa",
+    "pinChangedDescription": "PIN yako imebadilishwa.",
+    "blurImagesTitle": "Fifisha picha"
+  },
+  "display": {
+    "screenTitle": "Onyesho",
+    "sectionText": "Maandishi",
+    "sectionVisuals": "Picha na mwonekano",
+    "textSizeTitle": "Ukubwa wa maandishi",
+    "textSizeDescription": "Hutumika juu ya ukubwa wa maandishi wa simu yako.",
+    "textSizePreviewHeadline": "Masoko yanatulia huku mazungumzo yakiendelea",
+    "textSizePreviewBody": "Sampuli fupi ya maandishi ya mwili, yanayoonyeshwa kwa ukubwa uliochagua.",
+    "textSizeA11y": "Ukubwa wa maandishi, {{label}}",
+    "textSizeStepCompact": "Fupi",
+    "textSizeStepDefault": "Kawaida",
+    "textSizeStepLarge": "Kubwa",
+    "textSizeStepLarger": "Kubwa zaidi",
+    "sectionStartup": "Mera inapofunguka",
+    "startupTabA11y": "Kichupo cha kuanzia, {{label}}",
+    "liteModeTitle": "Hali nyepesi",
+    "liteModeDescription": "Mandharinyuma tulivu na athari chache. Ni rahisi zaidi kwa simu za zamani na betri.",
+    "appearanceDark": "Giza",
+    "appearanceHint": "Huanza kama simu yako ilivyowekwa. Chaguo lako hubaki.",
+    "appearanceLight": "Mwanga",
+    "appearanceTitle": "Mwonekano",
+    "blurHint": "Hufifisha picha za habari kwenye programu nzima.",
+    "minimapHint": "Mstari wa mistari mifupi upande wa kushoto wa Mlisho: nyeupe kwa kadi ulizoziona, chungwa kwa mpya. Buruta ili kuruka.",
+    "minimapTitle": "Ramani ndogo ya Mlisho",
+    "openOn": "Fungua kwenye",
+    "sectionFeed": "Mlisho",
+    "meraButtonTitle": "Kitufe cha Mera",
+    "meraButtonHint": "Chagua rangi ya kitufe kinachoelea cha Mera. Kinabaki kile kile katika hali ya mwanga na giza."
+  },
+  "freeTier": {
+    "seePlans": "Ona mipango"
+  },
+  "consent": {
+    "title": "Kabla ya kuendelea",
+    "body": "Tumesasisha Masharti ya Huduma na Sera ya Faragha. Tafadhali yapitie na ukubali ili uendelee kutumia Mera.",
+    "termsLink": "Masharti ya Huduma",
+    "privacyLink": "Sera ya Faragha",
+    "accept": "Kubali na uendelee",
+    "accepting": "Inahifadhi…",
+    "errorDescription": "Tafadhali angalia muunganisho wako kisha ujaribu tena.",
+    "retry": "Jaribu tena",
+    "welcomeBody": "Gusa \"Kubali na uendelee\" ili ukubali Masharti yetu ya Huduma na Sera ya Faragha.",
+    "deviceNotice": {
+      "appAttest": "Mera inakuingiza kwa kutumia simu hii. Apple inathibitisha kuwa ni programu halisi ya Mera kwenye iPhone halisi, ili kuzuia akaunti bandia. Tunahifadhi rekodi ya kuingia wakati una akaunti.",
+      "playIntegrity": "Mera inakuingiza kwa kutumia simu hii. Google inathibitisha kuwa ni programu halisi ya Mera kwenye simu halisi ya Android, ili kuzuia akaunti bandia. Tunahifadhi rekodi ya kuingia, si kitambulisho cha simu yako.",
+      "generic": "Mera inakuingiza kwa kutumia simu hii. Tunahifadhi rekodi ya kuingia kwa simu hii wakati una akaunti."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Mera inavyofanya kazi",
+    "menuTitle": "Jifunze kuhusu Mera",
+    "menuSubtitle": "Miongozo mifupi ya jinsi programu hii inavyofikiri. Anza popote.",
+    "sectionBasic": "Anza hapa",
+    "sectionAdvanced": "Ingia kwa undani",
+    "progress": "{{done}} kati ya {{total}} zimekamilika",
+    "advancedLockedTitle": "Ingia kwa undani",
+    "advancedLockedBody_one": "Maliza mwongozo {{count}} zaidi na zile za kina zitafunguka.",
+    "advancedLockedBody_other": "Maliza miongozo {{count}} zaidi na zile za kina zitafunguka.",
+    "slideCount_one": "kadi {{count}}",
+    "slideCount_other": "kadi {{count}}",
+    "completedBadge": "Imekamilika",
+    "empty": "Hakuna kitu hapa bado.",
+    "close": "Funga",
+    "skip": "Ruka",
+    "back": "Rudi",
+    "next": "Endelea",
+    "done": "Imekamilika",
+    "continueAnyway": "Endelea hata hivyo",
+    "slideProgress": "Kadi {{current}} kati ya {{total}}",
+    "askMera": "Muulize Mera",
+    "chatIntro": "Niulize chochote kuhusu jinsi Mera inavyofanya kazi. Ninaweza kueleza, lakini siwezi kubadilisha chochote kutoka hapa.",
+    "hintReveal": "Gusa kila moja.",
+    "hintRevealSome": "Gusa angalau {{count}}.",
+    "hintChoose": "Chagua moja.",
+    "hintSort": "Gusa kadi, kisha gusa mahali inapostahili.",
+    "hintSortPick": "Sasa gusa mahali inapostahili.",
+    "hintBeforeAfter": "Gusa ili kuipindua.",
+    "beforeLabel": "Toleo fupi",
+    "afterLabel": "Kinachokuwa kweli",
+    "sortDone": "Hizo ndizo zote.",
+    "chapters": {
+      "facts": {
+        "title": "Ukweli wako huunda mlisho wako",
+        "subtitle": "Wasifu wako ni kwa mambo yanayokuhusu. Mengine, fuata tu.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Ukweli ni mstari mmoja wa kweli",
+            "body": "Wasifu wako ni kwa yanayokuathiri, kwa hiyo ukweli ni mstari mmoja wa kweli kuhusu maisha yako. \"Mimi ni muuguzi.\" \"Ninaishi Utrecht.\" \"Nina mtoto mdogo.\" Fupi na wa kweli. Hiyo ndiyo dhana nzima.",
+            "ask": "Ni nini kinachohesabiwa kama ukweli katika Mera?"
+          },
+          "where-from": {
+            "headline": "Ukweli unatoka wapi",
+            "body": "Hutalazimika kamwe kujaza fomu.",
+            "steps": {
+              "0": "Unazungumza na Mera nayo inasikiliza mambo yanayodumu.",
+              "1": "Unaliambia wazi: \"Nilihamia Lisbon.\"",
+              "2": "Unayaongeza au kuyaondoa mwenyewe kwenye kichupo cha Wewe."
+            }
+          },
+          "to-topics": {
+            "headline": "Ukweli unageuka kuwa mambo ya kutafuta",
+            "body": "\"Mimi ni muuguzi\" hugeuka kuwa maneno ya kutafuta: upungufu wa wauguzi hospitalini, malipo ya uuguzi, sera ya afya. Maneno hayo hutumwa kutafuta habari. Kisha AI ya Mera inasoma yanayorudi dhidi ya ukweli wako na kubaini athari kwako."
+          },
+          "sort-them": {
+            "headline": "Ipi kati ya hizi ni ukweli?",
+            "body": "Gusa kadi, kisha gusa mahali inapopaswa kuwa.",
+            "sort": {
+              "buckets": {
+                "fact": "Ukweli",
+                "not-fact": "Si ukweli"
+              },
+              "cards": {
+                "nurse": "Mimi ni muuguzi",
+                "utrecht": "Ninaishi Utrecht",
+                "headline": "Ile habari ya mgomo wa treni",
+                "mood": "Nimechoka leo"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Baadhi ya ukweli una uzito zaidi kuliko mwingine",
+            "body": "Kwenye kichupo cha You, fungua ukweli wako kisha gusa chochote ambacho Mera inakijua kukuhusu ili kuongeza au kupunguza uzito wake, kukiandika upya, au kukiondoa. Kupunguza uzito ni laini kuliko kufuta, na mara nyingi ndiyo hatua bora ya kwanza.",
+            "ask": "Ninawezaje kubadilisha jinsi ukweli mmoja ulivyo muhimu?"
+          },
+          "your-profile": {
+            "body": "Kila kitu Mera inachotumia kupata yanayokuathiri, sehemu moja. Gusa kila kimoja.",
+            "headline": "Wasifu wako",
+            "reveal": {
+              "facts": {
+                "label": "Ukweli",
+                "text": "Mistari ya kweli kuhusu yanayokuathiri. Kila mmoja hupata mada zake."
+              },
+              "places": {
+                "label": "Maeneo",
+                "text": "Unapoishi, kufanya kazi na kusafiri. Yanaleta habari za eneo lako na kuongeza nchi zao kwenye Dunia."
+              },
+              "show-less": {
+                "label": "Onyesha kidogo cha",
+                "text": "Mada ulizokataa ndani ya ukweli. Mera inaonyesha hadithi chache kuzihusu."
+              },
+              "sources": {
+                "label": "Vyanzo",
+                "text": "Machapisho unayopendelea, yale uliyoficha kwenye mipasho yako, na yale unayolipia."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Wasifu wako ni kwa yanayokuathiri. Kila kitu kingine, fuata tu.",
+            "headline": "Wasifu au hadithi?",
+            "reveal": {
+              "follow": {
+                "label": "Napenda Formula 1",
+                "text": "Haikuathiri, kwa hiyo fuata tu. Kufuata ni bure na hakuna kikomo, na hakuna AI inayosoma hadithi unazofuata."
+              },
+              "profile": {
+                "label": "Ninaenda Monaco",
+                "text": "Hili linakuathiri, kwa hiyo linaingia kwenye wasifu wako. AI ya Mera inasoma habari dhidi yake na kukokotoa athari kwenye safari yako."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Kusoma Mipasho yako",
+        "subtitle": "Ndipo habari za siku zinapokaa, na jinsi zinavyosonga.",
+        "slides": {
+          "two-lists": {
+            "headline": "Mionekano miwili, mpasho mmoja",
+            "body": "Mpasho unaonyesha habari ambazo Mera imekuchagulia. Mpasho endelevu ni orodha moja ndefu, yenye zinazohusiana zaidi juu. Mpasho uliogawanywa unakusanya habari zile zile kwa ukweli. Habari, kwa kutelezesha kidole tu, zina hadithi zinazoendelea unazofuata.",
+            "ask": "Tofauti kati ya Mpasho endelevu na Mpasho uliogawanywa ni ipi?"
+          },
+          "nothing-removed": {
+            "headline": "Hakuna kinachoondolewa kamwe",
+            "body": "Soma kadi na haitoweki. Inazama chini. Ni orodha moja endelevu, si sehemu zilizokatwa na mistari. Kadi hushuka polepole chini ya zile mpya unavyoendelea.",
+            "steps": {
+              "0": "Vinavyoongoza: kila kitu ambacho hujakiona bado.",
+              "1": "Kinachofuata: kimeonekana, lakini hakijafunguliwa.",
+              "2": "Cha chini kabisa: tayari kimesomwa. Hakuna mstari wa kugawanya, ni nafasi ya chini tu kwenye orodha ile ile."
+            },
+            "beforeAfter": {
+              "before": "Kabla ya kuisoma: kadi iko juu pamoja na kila kitu kingine kipya.",
+              "after": "Baada ya kuisoma: kadi ile ile bado ipo, imepangwa tu chini zaidi kwenye orodha. Shuka chini na unaweza kuisoma tena wakati wowote."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Kusoma\" ni pana kuliko unavyofikiri",
+            "body": "Gusa angalau mbili ili uone kinachohesabiwa.",
+            "reveal": {
+              "open": {
+                "label": "Kuifungua",
+                "text": "Kugusa ili kufungua habari kamili kunahesabiwa, jambo ambalo si la kushangaza."
+              },
+              "dwell": {
+                "label": "Kuangalia tu",
+                "text": "Kadi inayokaa vizuri kwenye skrini yako kwa sekunde moja na nusu pia inahesabiwa. Kutelezesha haraka bila kusimama hakuhesabiwi."
+              },
+              "act": {
+                "label": "Kuchukua hatua",
+                "text": "Kidole gumba, kuhifadhi, kufuata habari, au kuituma kwa Mera vyote vinahesabiwa kama kusoma."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Mpangilio unabaki pale unaposoma",
+            "body": "Mera inapanga mpangilio mara moja, unapofungua programu au kuvuta chini kuonyesha upya, kisha unauacha. Hakuna kinachojipanga upya chini ya kidole chako katikati ya orodha."
+          },
+          "why-this-one": {
+            "headline": "Kwa nini hii?",
+            "body": "Kila kadi ina mstari mfupi unaoeleza kwa nini imekufikia, na neno la jinsi inavyoonekana kuwa muhimu. Sababu ikionekana si sahihi, hiyo ndiyo kitu muhimu zaidi unachoweza kumwambia Mera.",
+            "ask": "Sababu iliyo chini ya habari inatoka wapi?"
+          },
+          "quiet-by-design": {
+            "headline": "Mpasho tulivu kwa makusudi",
+            "body": "Mera haikuhesabu wakati unasoma. Gusa zote mbili ili kuona jinsi kila mtazamo unavyobaki tulivu.",
+            "ask": "Kwa nini Mpasho hauonyeshi habari ngapi zimeingia?",
+            "reveal": {
+              "feed": {
+                "label": "Mpasho",
+                "text": "Kitufe cha Mera kinasogea wakati Mera inasoma na kubaki kimya wakati mwingine wote. Ndicho ishara pekee kwamba kuna kitu kinachopakuliwa."
+              },
+              "continuous": {
+                "label": "Mpasho endelevu",
+                "text": "Ikoni ya Mera juu inabadilisha rangi wakati Mera inasoma na kubaki kimya wakati mwingine wote. Ndicho ishara pekee kwamba kuna kitu kinachopakuliwa."
+              },
+              "sectioned": {
+                "label": "Mpasho uliogawanywa",
+                "text": "Habari zile zile zilizopangwa kwa ukweli, sehemu moja kwa kila ukweli kwenye wasifu wako, na habari ambazo hazijasomwa kwanza."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Kuishiwa ni sawa",
+            "body": "Habari mpya zikiisha, Mera inasema hivyo na inaacha. Haitajaza orodha ili uendelee kutelezesha. Kila kitu ulichokwisha kusoma bado kipo chini, ukitaka."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Kumfundisha Mera",
+        "subtitle": "Vidole gumba viwili, sababu moja, na kurudisha nyuma.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Vidole gumba viwili",
+            "body": "Kila habari ina \"Ninaipenda\" na \"Si kwa ajili yangu\". Ndiyo vitu vya haraka zaidi kugusa, na peke yake ndivyo visivyo na msaada zaidi."
+          },
+          "bare-thumb": {
+            "headline": "Kidole gumba peke yake hutupwa",
+            "body": "Hili linawashangaza watu, kwa hiyo linafaa kusemwa wazi.",
+            "steps": {
+              "0": "Unagusa kidole gumba.",
+              "1": "Kadi ndogo inafunguka na kuuliza kilihusu nini.",
+              "2": "Usipoeleza chochote, hakuna kinachohifadhiwa."
+            },
+            "ask": "Kwa nini kidole gumba chini peke yake hakibadilishi chochote?"
+          },
+          "the-reason": {
+            "headline": "Sababu ndiyo sehemu muhimu",
+            "body": "Ipi kati ya hizi inabadilisha kweli mpasho wako?",
+            "choose": {
+              "just-thumb": {
+                "label": "Kidole gumba chini na si kingine",
+                "feedback": "Hakuna kinachobadilika. Mera haiwezi kujua kama ilikuwa mada, chanzo, au siku ya leo tu."
+              },
+              "thumb-plus-reason": {
+                "label": "Kidole gumba chini pamoja na \"mada nyingi sana kuhusu klabu hii ya soka\"",
+                "feedback": "Hii ndiyo sahihi. Sasa kuna kitu mahususi cha kuchukulia hatua."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Kurudisha nyuma kiko hapo kila wakati",
+            "body": "Kila mabadiliko yanayotokana na maoni yanaonyesha uthibitisho mfupi na Rudisha pembeni yake. Gusa hilo na ni kana kwamba hakuna kilichotokea."
+          },
+          "it-adds-up": {
+            "headline": "Marekebisho madogo yanashinda makubwa",
+            "body": "Huhitaji kurekebisha wasifu wako wote kwa mkupuo mmoja. Marekebisho mawili au matatu ya kweli katika wiki moja yanasogeza mpasho zaidi kuliko kikao kimoja kirefu kinavyowahi kufanya.",
+            "ask": "Maoni yangu yataonekana kwenye mpasho baada ya muda gani?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Faragha yako",
+        "subtitle": "Kinachotoka kwenye simu hii, na kisichotoka kamwe.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Sehemu kukuhusu inahifadhiwa hapa",
+            "body": "Ukweli wako, hadithi unazofuata, maeneo yako na kila ulichosoma vinaishi kwenye simu hii. Seva za Mera hazihifadhi nakala, ndiyo maana kutoka kwenye akaunti hufuta wasifu wako. Kwenye simu mpya, Backup inaweza kuurejesha."
+          },
+          "what-leaves": {
+            "headline": "Kinachotoka kweli",
+            "body": "Mambo makuu, na kwa nini kila moja linatoka.",
+            "steps": {
+              "0": "Vifungu vifupi vya mada, ili kuwe na kitu cha kulinganisha habari nacho.",
+              "1": "Jinsi unavyoingia, ambayo ni simu hii, na mpango gani uko nao.",
+              "2": "Makala ambayo simu yako inaomba, na maandishi yaliyosimbwa ambayo Mera inatuma ili yasomwe kwa ajili yako, yakihesabiwa kila siku kulingana na mpango wako."
+            },
+            "ask": "Programu inatuma nini kwenye seva zake?"
+          },
+          "cloud-is-default": {
+            "headline": "Chaguo-msingi ni wingu lililosimbwa",
+            "body": "Kusoma habari za siku nzima kunahitaji kufikiri sana, na simu nyingi hazipendi kufanya hivyo. Kwa hiyo mara ya kwanza, kazi hiyo hufanyika kwenye wingu.",
+            "beforeAfter": {
+              "before": "Toleo ambalo tungependa kukuambia: simu yako inafanya yote, kila wakati.",
+              "after": "Kilicho kweli: kwa chaguo-msingi kufikiri kunafanyika kwenye wingu, kimesimbwa kwenye simu hii na kufunguliwa ndani ya eneo lililofungwa tu. Hali ya kwenye kifaa ni swichi unayoweza kuwasha. Tungependa kulisema hili kuliko kukuacha ukidhani."
+            }
+          },
+          "on-device-option": {
+            "headline": "Kwenye kifaa, ukitaka",
+            "body": "Fungua Mipangilio, kisha Mera Protocol, ili kuhamisha uchakataji kwenye simu hii. AI inayosoma habari zako itaendeshwa hapa badala ya wingu. Mada zako bado zinatoka kuchukua habari, na kuingia bado kunahitaji simu hii. Kwanza inapakua modeli, inahitaji simu mpya kiasi, na ni polepole kwa kiasi kinachoonekana, ndiyo maana si chaguo-msingi."
+          },
+          "what-we-keep": {
+            "headline": "Tunachohifadhi",
+            "body": "Mpango wako upi. Idadi ya makala kwa siku zilizotumwa kwako, kiasi cha maandishi yaliyosimbwa ambayo Mera ilituma ili yasomwe kwa ajili yako na katika maombi mangapi (si maandishi yenyewe kamwe), wakati ulipofikia usomaji wa kila siku wa mpango wako, na siku ulizotumia Mera, zikihifadhiwa kwa siku 90. Nyakati zako za arifa, lugha na chaguo lako la usindikaji. Majibu unayotuma kwa maswali ya timu ya Mera. Rekodi ya kuingia kwa simu hii, itakayofutwa pamoja na akaunti yako. Maneno ya mada yanahifadhiwa kwa maandishi yake pekee, bila chochote kinachorekodi aliyeyaomba, na yanaondolewa baada ya siku kumi na nne bila kutumika.",
+            "ask": "Mera huhifadhi nini kuhusu mimi kwenye seva zake?"
+          }
+        }
+      },
+      "following": {
+        "title": "Kufuata habari",
+        "subtitle": "Weka hadithi moja mbele yako inavyoendelea.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Kwa kitu kingine chochote unachopenda",
+            "body": "Timu, msanii, uchaguzi, dhoruba. Ukifuata mara moja, makala mpya hukusanywa mahali pamoja. Kufuata ni bure na hakuna kikomo, na hakuna AI inayosoma hadithi unazofuata."
+          },
+          "two-ways-in": {
+            "headline": "Njia mbili za kuanza",
+            "body": "Zote mbili hufika mahali pamoja.",
+            "steps": {
+              "0": "Kwenye makala, fungua menyu ya ••• kisha gusa Fuata hadithi hii.",
+              "1": "Au gusa kitufe cha Mera useme unachotaka kufuatilia."
+            },
+            "ask": "Ninawezaje kufuata hadithi?"
+          },
+          "pick-the-scope": {
+            "headline": "Inapaswa kuwa pana kiasi gani?",
+            "body": "Mera inatoa chaguo tatu au nne za upana na wewe unagusa moja. Hakuna kinachofuatwa hadi ufanye hivyo. Ungechagua nini kwa kesi mahakamani?",
+            "choose": {
+              "narrow": {
+                "label": "Kesi hii tu",
+                "feedback": "Finyu na tulivu. Utapata hukumu na mambo mengine machache sana."
+              },
+              "medium": {
+                "label": "Kesi hii na rufaa zake",
+                "feedback": "Ni katikati nzuri. Hii ndiyo watu wengi wanataka."
+              },
+              "wide": {
+                "label": "Kashfa nzima iliyoibuka nayo",
+                "feedback": "Pana. Utapata mengi, pamoja na mambo yanayohusiana kwa mbali tu."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Hukusanya, haikusumbui",
+            "body": "Maendeleo mapya hukusanywa kwenye ratiba ya hadithi yenyewe na hesabu ndogo kando yake. Hadithi ikinyamaza, Mera inasema hivyo badala ya kubuni sasisho la kujaza nafasi."
+          },
+          "stop-following": {
+            "headline": "Kuacha ni gusa moja",
+            "body": "Fungua hadithi kisha acha kufuata. Ratiba iliyokusanywa huondoka nayo, kwa hiyo ukitaka mapumziko tu ni vyema kujua kwamba hiki ni kufuta, si kusitisha.",
+            "ask": "Ratiba itakuwaje nikiacha kufuata hadithi?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Dunia",
+        "subtitle": "Habari zilezile ambazo kila mtu anapata.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Makusudi, haihusu wasifu wako",
+            "body": "Dunia ndiyo sehemu pekee ambapo Mera haitumii wasifu wako. Hakuna kinachopimwa kwa ajili yako hapa, hakuna sababu zinazoonyeshwa, na hakuna kinachojifunza kutokana na unachofungua hapa. Ni kile tu ambacho vyumba vya habari vya kila nchi vinaongoza navyo. Chombo cha habari kinachoonyeshwa kwa kila hadithi, pamoja na mpangilio, hutegemea lugha yako na alama ya usomaji.",
+            "ask": "Kwa nini Dunia haibinafsishwi?"
+          },
+          "the-chips": {
+            "headline": "Ukurasa mmoja kwa kila nchi",
+            "body": "Mera inatengeneza kurasa hizi kwa ajili yako, na unaweza kuzibadilisha.",
+            "steps": {
+              "0": "Dunia inakuja kwanza isipokuwa ukiisogeza.",
+              "1": "Kisha nchi yako mwenyewe na nchi za maeneo yako, na baada ya hizo, nchi yoyote uliyoongeza mwenyewe."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Kuongeza nchi",
+            "body": "Unaongezaje nchi kwenye Dunia?",
+            "choose": {
+              "places": {
+                "label": "Maeneo yako",
+                "feedback": "Maeneo yako huongeza nchi zao zenyewe. Kwa nchi nyingine yoyote, bonyeza kwa muda mrefu jina la ukurasa kwenye kichwa cha Dunia."
+              },
+              "sources": {
+                "label": "Bonyeza kwa muda mrefu jina la ukurasa wa Dunia",
+                "feedback": "Sahihi. Bonyeza kwa muda mrefu jina la ukurasa, kisha tafuta nchi na uiongeze."
+              },
+              "settings": {
+                "label": "Mipangilio",
+                "feedback": "Hapana. Mipangilio ni ukurasa wa kichupo cha Wewe, na nchi hazipo hapo."
+              }
+            }
+          },
+          "search": {
+            "headline": "Kutafuta habari",
+            "body": "Ikoni ya utafutaji kwenye kichwa cha Dunia hutafuta habari za hivi karibuni, takriban siku mbili zilizopita, si kumbukumbu. Ni kwa ajili ya “kilichotokea na jambo hilo”, si kwa utafiti."
+          },
+          "hide-a-chip": {
+            "headline": "Nchi nyingi mno",
+            "body": "Bonyeza kwa muda mrefu jina la ukurasa, kisha gusa x kwenye nchi ili kuficha ukurasa wake. Ikiwa nchi inatoka kwenye mojawapo ya maeneo yako, eneo hilo linabaki kwenye wasifu wako na ukurasa pekee ndio unaondoka.",
+            "ask": "Ninawezaje kuondoa ukurasa wa nchi kutoka Dunia?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Kuchagua vyanzo vyako",
+        "subtitle": "Nyota, beji, na kuficha chanzo kutoka mlisho wako.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Vyanzo vinapatikana wapi",
+            "body": "Skrini moja kwa kila chombo cha habari ulichochagua.",
+            "steps": {
+              "0": "Kichupo cha Wewe, kisha Vyanzo.",
+              "1": "“Si kipendwa” kwenye menyu ya ••• ya makala inaanza mara moja, pamoja na Tendua, kisha chombo hicho kinaonekana kwenye Vyanzo."
+            },
+            "ask": "Ninasimamiaje vyanzo ninavyoona?"
+          },
+          "the-two-badges": {
+            "headline": "Beji mbili pekee zipo",
+            "body": "Gusa kila moja kuona maana yake, na kile ambacho kutokuwepo kwake hakimaanishi.",
+            "reveal": {
+              "government": {
+                "label": "Chanzo cha serikali",
+                "text": "Mchapishaji ni chombo cha serikali. Inafaa kujua unaposoma taarifa rasmi kuhusu jambo rasmi."
+              },
+              "regulator": {
+                "label": "Wakala rasmi",
+                "text": "Mdhibiti au wakala wa umma: mamlaka ya afya, bodi ya usalama wa usafiri, au benki kuu."
+              },
+              "everything-else": {
+                "label": "Hakuna beji kabisa",
+                "text": "Kila kitu kingine, ambacho ni karibu kila kitu. Si kipimo cha ubora, na kutokuwepo kwake hakumaanishi chochote kibaya kuhusu mchapishaji."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Weka nyota kwenye chombo cha habari",
+            "body": "Fungua nchi na kila chombo cha habari kina nyota. Nyota huleta chombo hicho juu zaidi kwenye mlisho wako.",
+            "ask": "Tofauti kati ya Kipendwa na Si kipendwa ni nini?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Si kipendwa huficha kwenye mlisho wako",
+            "body": "Weka chombo cha habari kuwa Si kipendwa na habari zake zinaondoka kwenye mlisho wako. Dunia na habari zinazohusiana bado zinaweza kuzionyesha. Gusa kila kadi uiweke mahali pake.",
+            "steps": {
+              "0": "Nyota: inaonyeshwa juu zaidi.",
+              "1": "Si kipendwa: imefichwa kwenye mlisho wako.",
+              "2": "Unaweza kuondoa yoyote kati ya hizo mbili kwenye Vyanzo."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Inaonyeshwa juu zaidi",
+                "gone": "Imefichwa kwenye mlisho wako"
+              },
+              "cards": {
+                "down-arrow": "Nyota",
+                "mute": "Si kipendwa"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Kuchuja mambo",
+        "subtitle": "“Sitaki kuona” kinavyofanya kazi kweli.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Rafu tatu kwenye skrini moja",
+            "body": "Skrini ya Sitaki kuona ina kila kitu ulichomwomba Mera kuzuia.",
+            "steps": {
+              "0": "Maneno na mambo uliyoficha.",
+              "1": "Mada unazoona kidogo.",
+              "2": "Vyanzo ulivyoweka kuwa Si kipendwa."
+            },
+            "ask": "Ninaweza kuona wapi kila kitu nilichochuja?"
+          },
+          "exact-match": {
+            "headline": "Kichujio kinalingana na kitu kimoja hasa",
+            "body": "Vichujio si utafutaji. Kichujio cha mahali hulingana na mahali hapo, na kichujio cha chanzo hulingana na chanzo hicho. Hulinganisha thamani kamili na sehemu moja ya habari, jambo linalovifanya vitabirike, na pia ndicho kinachofanya kadi inayofuata iwe muhimu."
+          },
+          "made-from-a-story": {
+            "headline": "Vichujio sahihi vinatoka wapi",
+            "body": "Unataka kuacha kusikia kuhusu mahali fulani hasa. Ni kipi kinachofanya kazi kweli?",
+            "choose": {
+              "type-it": {
+                "label": "Andika jina la mahali kwenye skrini ya kichujio",
+                "feedback": "Hilo huhifadhiwa kama maneno badala ya mahali. Ni muhimu, lakini ni pana kuliko ulivyokusudia."
+              },
+              "from-an-article": {
+                "label": "Sema kuhusu makala unayoitazama",
+                "feedback": "Ndiyo. Mwambie Mera kwenye mazungumzo, au tumia kadi ya maoni kwenye habari yenyewe. Kichujio kinatengenezwa kutoka mahali halisi pa habari hiyo, kwa hiyo kinalingana kabisa."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Vichujio vilivyoandikwa ni maneno tu",
+            "body": "Unaweza kuongeza kimoja kwa mkono na ni cha manufaa kweli: kinakamata kifungu cha maneno popote kinapotokea. Hakiwezi kuwa mahali au chanzo, kwa sababu jina ulilolichapa halingelingana kabisa na lililohifadhiwa."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Vingine hufifia, vingine hubaki",
+            "body": "Inategemea jinsi ulivyosema kwa uthabiti, si mahali kilipotoka.",
+            "beforeAfter": {
+              "before": "Kichujio laini, “kidogo tu cha hiki”, huacha nafasi baada ya siku thelathini. Ladha hubadilika.",
+              "after": "Kichujio kigumu (swichi ngumu unapoongeza kichujio kwa mkono, au kunyamazisha chanzo) hakina tarehe ya mwisho kabisa na hubaki hadi uiondoe mwenyewe."
+            },
+            "ask": "Je, vitu ninavyochuja huwahi kurudi?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Kuzungumza na Mera",
+        "subtitle": "Njia ya haraka zaidi ya kubadilisha karibu chochote.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera iko kila ukurasa",
+            "body": "Kitufe cha duara cha Mera chini kulia hufungua mazungumzo, kikianzia ukurasa ulioko.",
+            "ask": "Ninapataje mazungumzo na Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Anza kwa kuuliza anachojua",
+            "body": "“Unanijua nini?” hukupa orodha anayoitumia kweli. Ndiyo njia ya haraka ya kuona ukweli mmoja uliopitwa na wakati ambao umekuwa ukipotosha mpasho wako kimya kimya kwa mwezi mzima."
+          },
+          "say-it-plainly": {
+            "headline": "Sema kama unavyomwambia mtu",
+            "body": "Hakuna amri, wala sintaksia. Gusa mifano michache.",
+            "steps": {
+              "0": "Unasema kwa lugha ya kawaida.",
+              "1": "Mera anagundua ni mipangilio gani inayomaanisha hilo.",
+              "2": "Unathibitisha, au hutathibitisha."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "“Mpira wa miguu kidogo, tafadhali”",
+                "text": "Mera anageuza hilo kuwa mada iliyopunguzwa na anakuonyesha mabadiliko kabla ya kuyatumia."
+              },
+              "more-of": {
+                "label": "“Nimeanza kuendesha baiskeli”",
+                "text": "Hilo linakuwa ukweli mpya, pamoja na mambo machache ya kutafuta."
+              },
+              "moved": {
+                "label": "“Nimehamia Lisbon”",
+                "text": "Mahali pa zamani panaondolewa na papya panaongezwa, kwa kawaida kama pendekezo moja unalothibitisha mara moja."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Hakuna kinachotokea hadi uguse",
+            "body": "Mera akiamua kwamba jambo fulani linapaswa kubadilika, huliweka kama kadi na kusimama. Kwa hiyo nini kitatokea ukiandika “ndiyo, fanya” badala ya kugusa kadi?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Inatumia mabadiliko",
+                "feedback": "Haitumii. Kukubali kwa maandishi hapa si ridhaa. Ridhaa ni kugusa."
+              },
+              "waits-for-your-tap": {
+                "label": "Hakuna. Kadi bado iko pale ikisubiri",
+                "feedback": "Sahihi. Kadi kwa kawaida hutoa chaguo la upeo ambalo wewe pekee unaweza kulichagua, kwa hiyo inasubiri kugusa kwako."
+              }
+            },
+            "ask": "Kwa nini Mera hakutumia mabadiliko niliyokubali?"
+          },
+          "written-down": {
+            "headline": "Kila mabadiliko yameandikwa",
+            "body": "Mabadiliko yaliyotumika yanarekodiwa pamoja na yalivyokuwa kabla, yalivyokuwa baadaye, na yalikotoka: mazungumzo, maoni, pendekezo, au wewe. Hakuna kitu Mera anachofanya kwenye wasifu wako kisichoonekana."
+          },
+          "take-it-back": {
+            "headline": "Na mengi yanaweza kurejeshwa",
+            "body": "Ili kuona rekodi, fungua Mipangilio, kisha Itifaki ya Mera, kisha Rekodi ya mabadiliko ya wasifu.",
+            "beforeAfter": {
+              "before": "Mabadiliko ya uzito, mada iliyoongezwa, au kichujio ulichoondoa: haya yana Rejesha linalorudisha mambo kama yalivyokuwa kabisa.",
+              "after": "Mengine hayawezi kutenduliwa na yanasema hivyo: kufuta ukweli wakati wa usafishaji, au kuondoa mahali, kunatupa kile ambacho kingehitajika kukirejesha. Hayo yanabaki kwenye rekodi bila Rejesha kando yake."
+            },
+            "ask": "Ninawezaje kutengua kitu ambacho Mera amebadilisha kuhusu wasifu wangu?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Skrini ya Itifaki ya Mera",
+        "subtitle": "Swichi chache, na kila moja inafanya nini hasa.",
+        "slides": {
+          "one-screen": {
+            "headline": "Swichi zilipo",
+            "body": "Gusa mara chache kutoka popote ndani ya programu.",
+            "steps": {
+              "0": "Kichupo cha Wewe, kisha Mipangilio.",
+              "1": "Itifaki ya Mera."
+            },
+            "ask": "Skrini ya Itifaki ya Mera iko wapi?"
+          },
+          "processing-mode": {
+            "headline": "Hali ya uchakataji",
+            "body": "Hapa ndipo kufikiri hufanyika. Gusa zote mbili.",
+            "reveal": {
+              "cloud": {
+                "label": "Wingu (chaguo-msingi)",
+                "text": "Data yako imesimbwa fiche kwenye simu hii, inafunguliwa ndani ya eneo lililofungwa pekee, kisha inasimbwa tena njiani kurudi. Ni ya haraka na inafanya kazi kwenye simu yoyote. Programu haikagui eneo hilo na mtengenezaji wa chipu kabla ya kila ombi, jambo ambalo Maswali yetu yanalitaja wazi. Unaweza kukagua hilo mwenyewe katika Mipangilio, chini ya Itifaki ya Mera."
+              },
+              "on-device": {
+                "label": "Kwenye kifaa",
+                "text": "AI inafanya kazi hapa badala ya wingu. Misemo yako ya mada bado inatumwa kuchukua habari na inahifadhiwa bila jina lililoambatishwa. Kwanza inapakua modeli, inahitaji simu ya kisasa kiasi, na ni polepole kwa kiasi kikubwa."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Kuongeza kelele, bado kinajengwa",
+            "body": "Kutuma mada za kubuni pamoja na zako halisi kungefanya misemo inayotoka kwenye simu yako iwe vigumu kusomeka kama picha ya mtu mmoja. Ni sehemu ya Itifaki ya Mera ambayo bado tunaijenga: haijakamilika bado, kwa hiyo hakuna mpangilio wake na hakuna kinachoongeza kelele kwa kile simu yako inatuma leo. Tunapendelea kukuambia hilo kuliko kukuacha udhani una ulinzi ambao huna."
+          },
+          "web-search": {
+            "headline": "Utafutaji wa wavuti kwenye mazungumzo",
+            "body": "Imewashwa kwa chaguo-msingi. Ikiwa imewashwa, Mera anaweza kutafuta kitu katikati ya mazungumzo. Nini kinatoka kwenye simu yako anapofanya hivyo?",
+            "choose": {
+              "whole-question": {
+                "label": "Ujumbe wako wote",
+                "feedback": "Hapana. Na swichi ikiwa imezimwa, zana ya utafutaji haitolewi hata kwa modeli, kwa hiyo haigharimu chochote kabisa."
+              },
+              "search-words-only": {
+                "label": "Maneno ya utafutaji pekee",
+                "feedback": "Sahihi. Maneno aliyoamua kutafuta, na hakuna kingine."
+              }
+            },
+            "ask": "Nini kinatoka kwenye simu yangu utafutaji wa wavuti kwenye mazungumzo ukiwa umewashwa?"
+          },
+          "the-change-log": {
+            "headline": "Rekodi ya mabadiliko pia iko hapa",
+            "body": "Rekodi ya mabadiliko ya wasifu, kwenye skrini hiyo hiyo. Kila mabadiliko ya wasifu wako kwa mpangilio, mapya kwanza, pamoja na Rejesha kwenye yale yanayoweza kutenduliwa. Ikiwa mpasho wako umeelekea mahali pa ajabu, hapa ndipo utajua ilitokea lini.",
+            "ask": "Ninawezaje kuona kitu kinachobadilisha wasifu wangu?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Anzisha moja kutoka kwenye menyu ya ••• ya makala, au muulize Mera akague dai. Inachukua muda, na nukta kwenye Maktaba inakuambia itakapokamilika.",
+            "headline": "Ukaguzi wa ukweli huchukua muda"
+          },
+          "history": {
+            "body": "Historia inaorodhesha machapisho uliyofungua kwenye tovuti zao wenyewe, na mara ngapi unarudi. Inabaki kwenye simu hii.",
+            "headline": "Mahali unaposoma"
+          },
+          "saved": {
+            "body": "Gusa alama ya kitabu kwenye makala yoyote ili kuihifadhi. Makala zilizohifadhiwa zinabaki kwenye simu hii hadi uziondoe.",
+            "headline": "Vilivyohifadhiwa vinabaki hapa"
+          },
+          "stats": {
+            "body": "Takwimu zinahesabu tu kile ambacho Mera tayari anahifadhi kwenye simu hii. Hakuna kinachofuatiliwa ili kuzitengeneza.",
+            "headline": "Siku zako 30 zilizopita"
+          }
+        },
+        "subtitle": "Unachohifadhi, unachokagua na unachofungua.",
+        "title": "Maktaba yako"
+      },
+      "welcome": {
+        "title": "Karibu Mera",
+        "subtitle": "Programu hii ni nini, kwa dakika moja.",
+        "slides": {
+          "what": {
+            "headline": "Programu ya habari inayoanza na wewe",
+            "body": "Programu nyingi za habari huanza na habari na kutumaini baadhi yake itakufaa. Mera anaanza na wewe, kisha anatafuta hadithi zinazogusa maisha yako."
+          },
+          "not-a-timeline": {
+            "headline": "Si ratiba ya matukio",
+            "body": "Hakuna kitu hapa kilichopangwa kwa kile kinachovuma au kile kilichofika mwisho. Jaribu kukisia kinachoamua mpangilio.",
+            "choose": {
+              "popular": {
+                "label": "Kile watu wengi wanachosoma",
+                "feedback": "Si hapa. Umaarufu ni habari ya mtu mwingine."
+              },
+              "yours": {
+                "label": "Kinavyogusa maisha yako",
+                "feedback": "Hiyo ndiyo. Kila kitu kingine ni kuvunja sare tu."
+              },
+              "newest": {
+                "label": "Kilichofika mwisho",
+                "feedback": "Karibu. Hadithi mpya kweli huonekana juu, lakini kuwa mpya si kinachoipa nafasi ya juu."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Hatua tatu, na hiyo ndiyo programu nzima",
+            "body": "Ni fupi kiasi hicho kweli.",
+            "steps": {
+              "0": "Unasema mambo machache ya kweli kuhusu maisha yako.",
+              "1": "Mera anayageuza kuwa mambo ya kutafuta.",
+              "2": "Anasoma habari za siku na kubakiza zinazokuathiri."
+            }
+          },
+          "matching": {
+            "headline": "Maisha yako, si mibofyo yako",
+            "body": "Muuguzi wa mji mdogo na muuguzi wa mji mkuu wanapata habari tofauti hapa. Si kwa sababu mmoja aligusa zaidi, bali kwa sababu mambo tofauti kweli yanawafikia."
+          },
+          "stays-here": {
+            "headline": "Inabaki kwenye simu hii",
+            "body": "Gusa kila moja kuona maana yake.",
+            "reveal": {
+              "about-you": {
+                "label": "Inachojua kukuhusu",
+                "text": "Ukweli wako, hadithi unazofuata na kile ulichosoma vimeandikwa kwenye simu hii na vinabaki hapo. Seva za Mera hazihifadhi nakala yake."
+              },
+              "what-leaves": {
+                "label": "Kinachotoka kweli",
+                "text": "Misemo mifupi ya mada, kama “uhaba wa wafanyakazi hospitalini”. Seva za Mera zinazihifadhi bila jina au akaunti, kwa hiyo hakuna kinachorekodi kwamba msemo ulitoka kwako."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Tayari unapokuwa tayari",
+            "body": "Mera atakuuliza mambo kadhaa. Hakuna majibu mabaya, na unaweza kubadilisha chochote baadaye."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Kufungua usaidizi",
+    "supportId": "Kitambulisho cha usaidizi: {{id}}",
+    "copySupportId": "Nakili kitambulisho cha usaidizi",
+    "copied": "Imenakiliwa",
+    "saveHint": "Hifadhi kitambulisho hiki. Usaidizi unaweza kupata akaunti yako kwa kutumia hicho.",
+    "mailFailedTitle": "Imeshindikana kufungua programu yako ya barua",
+    "mailFailedBody": "Nakili anwani yetu ya usaidizi kishaututumie barua pepe kutoka programu yoyote ya barua.",
+    "copyAddress": "Nakili anwani"
+  },
+  "videoPlayer": {
+    "closeA11y": "Funga video",
+    "openInBrowser": "Fungua kwenye kivinjari",
+    "playbackError": "Imeshindwa kucheza video."
+  },
+  "subscriptions": {
+    "searchTooShort": "Andika angalau herufi 2",
+    "searchInFlight": "Inatafuta",
+    "searchNoResults": "Bado hatuna mchapishaji huyu",
+    "searchError": "Utafutaji haupatikani kwa sasa",
+    "confirmTitle": "Je, umejiunga na {{publisher}}?",
+    "confirmBody": "Tutampa {{publisher}} uzito zaidi kwenye mpasho wako na kuonyesha habari zao kwenye hadithi wanazoripoti.",
+    "confirmYes": "Ndiyo, nimejiunga",
+    "confirmNo": "Bado",
+    "added": "Tumeongeza {{publisher}} kwenye usajili wako",
+    "removed": "Tumeondoa {{publisher}} kwenye usajili wako",
+    "coversThisStory": "Usajili wako unagharamia hadithi hii.",
+    "subscribeAt": "Jiandikishe kwa {{publisher}}",
+    "opensPublisherSite": "Inafungua tovuti ya {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Takwimu zangu za kusoma kwenye Mera",
+    "sharingUnavailable": "Kushiriki hakupatikani kwenye kifaa hiki.",
+    "shareFailed": "Hilo halikufanya kazi. Jaribu tena.",
+    "card": {
+      "countriesRest": "nyingine",
+      "flagsMore": "+{{n}} zaidi",
+      "hoursShort": "{{n}}s",
+      "heatLegendLess": "kidogo",
+      "heatLegendMore": "zaidi",
+      "rhythmWeekdays": "J,J,J,A,I,J,J",
+      "privacyMine": "Nimehesabu kwenye simu yangu. Hakuna kilichotoka.",
+      "windowLine": "{{label}} · siku 30 zilizopita",
+      "daysCount_one": "siku {{count}}",
+      "daysCount_other": "siku {{count}}"
+    },
+    "preview": {
+      "position": "{{index}} kati ya {{total}}",
+      "title": "Onyesho la kukagua"
+    }
+  },
+  "chatTopics": {
+    "none": "Imehifadhiwa. Hakuna mada za kuongeza kwa sasa.",
+    "removed": "Imeondolewa",
+    "accordionTitle": "Mada za:",
+    "finding": "Inatafuta mada",
+    "findMore": "Tafuta mada zaidi",
+    "findingMore": "Inatafuta zaidi",
+    "goneTombstone": "Ukweli huu uliondolewa, kwa hiyo mada zake pia zimetoweka.",
+    "expandA11y": "Onyesha mada",
+    "collapseA11y": "Ficha mada",
+    "accordionTitlePending": "Inatafuta mada za:",
+    "pendingA11y": "Mada zinatafutwa",
+    "readyA11y": "Mada ziko tayari",
+    "failedA11y": "Mada hazikupatikana",
+    "emptyDeletable": "Bado hakuna mada. Mera ataendelea kujaribu leo, na ataondoa ukweli huu ikiwa hatapata yoyote.",
+    "failed": "Imeshindwa kupata mada.",
+    "added_one": "Mada 1 imeongezwa",
+    "added_other": "Mada {{count}} zimeongezwa",
+    "nothingNew": "Hakuna jipya la kuongeza kwa sasa",
+    "moreFailed": "Imeshindwa kupata mada. Jaribu tena.",
+    "findTopics": "Tafuta mada",
+    "seeWhatToSave": "Angalia cha kuhifadhi badala yake",
+    "seeWhatToSaveA11y": "Angalia cha kuhifadhi badala ya \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Nafikiria ulichosema",
+    "loadSkill": "Naangalia jinsi ya kushughulikia {{topic}}",
+    "loadSkillGeneric": "Naangalia jinsi ya kushughulikia hili",
+    "findSimilarFacts": "Natafuta mambo uliyoshaniambia",
+    "lookupPlace": "Naangalia eneo: {{query}}",
+    "writeUp": "Naandaa maandishi kwa ajili yako uyakague",
+    "removing": "Naondoa ulichoniomba niondoe",
+    "asking": "Nakuuliza swali",
+    "working": "Ninalishughulikia",
+    "legCapSentence": "Hilo lilichukua hatua nyingi zaidi ya Mera anavyoweza kufanya kwa mara moja. Uliza tena ili kuendelea.",
+    "interrupted": "Hili lilisimamishwa. Uliza tena ili kuendelea.",
+    "summaryFailed": "Kuna kitu hakikufanya kazi",
+    "statePending": "inaendelea",
+    "stateDone": "imekamilika",
+    "stateError": "imeshindwa",
+    "consequence": {
+      "generic": "Hatua hiyo haikukamilika",
+      "interrupted": "Hili halikukamilika",
+      "lookupPlace": "Sikuweza kuangalia eneo hilo, kwa hiyo Mera alitumia alichokuwa tayari anakijua",
+      "findSimilarFacts": "Sikuweza kuangalia ulichoshaniambia, kwa hiyo huenda kuna marudio",
+      "loadSkill": "Sikuweza kupakia mwongozo wake, kwa hiyo Mera alitumia njia yake ya kawaida",
+      "writeUp": "Sikuweza kuandika hilo, kwa hiyo hakuna kilichoongezwa",
+      "removing": "Sikuweza kuliondoa hilo, kwa hiyo bado lipo"
+    },
+    "noRouteSentence": "Mera hakuweza kujua hilo lilihusu nini. Jaribu kulisema kwa namna nyingine.",
+    "noProposalSentence": "Mera hakupata chochote cha kuongeza kutokana na hilo.",
+    "unknownToolSentence": "Kuna tatizo upande wa Mera. Uliza tena ili kuendelea.",
+    "malformedChoiceSentence": "Mera hakuweza kukuonyesha chaguo. Uliza tena ili kuendelea.",
+    "doneInSteps_one": "Imekamilika kwa hatua {{count}}",
+    "doneInSteps_other": "Imekamilika kwa hatua {{count}}",
+    "doneInStepsShow_one": "Imekamilika kwa hatua {{count}}, onyesha hatua",
+    "doneInStepsShow_other": "Imekamilika kwa hatua {{count}}, onyesha hatua",
+    "proposeChanges": "Naandaa mabadiliko",
+    "applyProposal": "Ninafanya mabadiliko uliyokubali",
+    "cancelProposal": "Naacha kama ilivyokuwa",
+    "proposeTrack": "Naandaa hadithi ya kufuatilia",
+    "proposeFactCheck": "Naandaa uhakiki wa ukweli",
+    "searchNews": "Naangalia habari",
+    "cardRefused": "Sikupata hicho, kwa hiyo hakuna kilichobadilika"
+  },
+  "skillPhrase": {
+    "residence": "mahali unapoishi",
+    "work": "kazi yako",
+    "interests": "unachopenda",
+    "origin": "unakotoka",
+    "family": "familia yako",
+    "feedTuning": "mpasho wako",
+    "followStory": "hadithi ya kufuatilia"
+  },
+  "askChoice": {
+    "answeredA11y": "imeshajibiwa",
+    "saveAll": "Hifadhi yote",
+    "somethingElse": "Kitu kingine"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Nakusanya kile ambacho Mera tayari anakujua.",
+      "Naandaa swali lako."
+    ],
+    "queued": [
+      "Ombi lako ndilo linalofuata kwenye simu yako."
+    ],
+    "securing": [
+      "Tunasimba ujumbe wako ili modeli iliyo katika mazingira yake ya kuaminika pekee ndiyo iweze kuusoma.",
+      "Maneno yako yanasimbwa kwenye simu yako kabla hayajatoka."
+    ],
+    "attesting": [
+      "Tunaanzisha muunganisho salama kati yako na modeli katika mazingira ya kuaminika.",
+      "Tunapata ufunguo kutoka kwenye mazingira ya kuaminika ya modeli, ili modeli pekee iweze kusoma hili."
+    ],
+    "thinking": [
+      "Modeli inasoma ujumbe wako.",
+      "Inatafuta jibu bora zaidi."
+    ],
+    "retrying": [
+      "Hii inachukua muda mrefu kuliko kawaida. Tunajaribu njia nyingine salama.",
+      "Bado tunaishughulikia. Asante kwa kusubiri."
+    ],
+    "deviceLoading": [
+      "Tunapakia modeli kwenye simu yako.",
+      "Jibu la kwanza huchukua muda kidogo zaidi wakati modeli inapakia."
+    ],
+    "devicePreparing": [
+      "Tunaiandaa simu yako ili ijibu."
+    ],
+    "deviceThinking": [
+      "Inafikiria jibu kwenye simu yako."
+    ],
+    "webSearch": [
+      "Inatafuta mtandaoni kupitia seva ya Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Hamisha makala zilizohifadhiwa",
+    "title": "Hamisha zilizohifadhiwa",
+    "step1Heading": "Chagua makala",
+    "step2Heading": "Nini cha kujumuisha",
+    "step3Heading": "Chagua muundo",
+    "selectAll": "Chagua zote",
+    "selectedCount": "{{count}} zimechaguliwa",
+    "includeReason": "Jumuisha sababu ya Mera",
+    "includeReasonHint": "Sababu ya mstari mmoja inayoeleza kwa nini kila makala ilifika kwenye mlisho wako. Makala zilizohifadhiwa peke yake hazina sababu hii.",
+    "formatMarkdown": "Orodha ya Markdown",
+    "formatMarkdownHint": "Orodha inayosomeka, nzuri kwa madokezo na hati.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Data iliyopangwa, nzuri kwa skripti na lahajedwali.",
+    "shareDialogTitle": "Hamisha makala zilizohifadhiwa",
+    "failedTitle": "Uhamishaji umeshindwa",
+    "failedMessage": "Hakuna kilichohamishwa. Tafadhali jaribu tena.",
+    "docTitle": "Makala zilizohifadhiwa",
+    "docExported": "Imehamishwa {{date}}",
+    "docReasonLabel": "Kwa nini Mera ilichagua hii",
+    "includeImage": "Jumuisha kiungo cha picha",
+    "includeImageHint": "Kiungo cha picha ya kila makala, pale inapokuwa nayo."
+  },
+  "tabExplainer": {
+    "close": "Nimeelewa",
+    "feed": {
+      "privacy": "Mpangilio unahesabiwa kwenye simu hii. Rekodi ya habari unazofungua inabaki kwenye simu hii."
+    },
+    "stories": {
+      "privacy": "Habari unazofuata zinahifadhiwa kwenye simu hii."
+    },
+    "sourcesLink": "Tazama kila chanzo ambacho Mera inasoma"
+  },
+  "articleMenu": {
+    "openA11y": "Vitendo zaidi",
+    "following": "Unafuatilia habari hii",
+    "checkFacts": "Kukagua ukweli",
+    "fewerFrom": "Habari chache kutoka {{source}}",
+    "undo": "Tendua",
+    "reportBug": "Ripoti hitilafu",
+    "actionFailed": "Hilo halikufanya kazi. Jaribu tena.",
+    "aboutSource": "Kuhusu chanzo hiki",
+    "liveChat": "Mazungumzo ya moja kwa moja",
+    "liveChatSub": "Mtu kutoka timu ya Mera",
+    "sourceSub": "Kuhusu {{source}}, au ikifiche kwenye mlisho wako",
+    "support": "Msaada",
+    "supportSub": "Ripoti hitilafu, mazungumzo ya moja kwa moja, maswali yanayoulizwa mara kwa mara, mafunzo",
+    "tutorial": "Mafunzo",
+    "notPreferred": "Hupendelewi",
+    "notPreferredDone": "{{publisher}} imefichwa kwenye mlisho wako"
+  },
+  "storyExport": {
+    "shareA11y": "Hamisha habari hii",
+    "shareDialogTitle": "Hamisha habari",
+    "includeReasonHint": "Sababu ya mstari mmoja inayoeleza kwa nini kila makala ilifika kwenye mlisho wako. Baadhi ya makala huenda zisiwe nayo."
+  },
+  "systemCheck": {
+    "title": "Tunakagua simu yako",
+    "subtitle": "Sekunde chache, ili Mera ifanye kazi vizuri hapa.",
+    "aiTitle": "AI ya kwenye kifaa",
+    "settingsTitle": "Ukaguzi wa mfumo",
+    "settingsDescription": "Angalia jinsi Mera inavyofanya kazi kwenye simu hii na ukague kifurushi chako cha lugha.",
+    "aiCloud": "Bado haipo kwenye simu hii. Mera inatumia wingu la faragha.",
+    "liteOff": "Hali nyepesi imezimwa",
+    "liteOn": "Hali nyepesi imewashwa",
+    "phoneSupportedLine": "Simu hii inaungwa mkono",
+    "translationFor": "Tafsiri inapatikana kwa {{language}}",
+    "aiSupported": "Inaungwa mkono kwenye simu hii"
+  },
+  "feedbackRequest": {
+    "title": "Swali kutoka Mera",
+    "placeholder": "Andika jibu lako",
+    "answerLabel": "Jibu lako",
+    "submit": "Kubali na tuma",
+    "disclaimer": "Jibu lako linatumwa kwa Mera pamoja na kitambulisho chako cha mtumiaji na taarifa za usajili.",
+    "counter": "herufi {{current}} kati ya {{max}}",
+    "thanks": "Asante kwa jibu lako",
+    "alreadyAnswered": "Umeshajibu swali hili",
+    "closed": "Swali hili limefungwa",
+    "error": "Jibu lako halikutumwa. Jaribu tena.",
+    "offline": "Huna mtandao. Unganisha kwenye intaneti kisha ujaribu tena.",
+    "loadError": "Swali hili halikupakia. Jaribu tena.",
+    "retry": "Jaribu tena",
+    "close": "Funga",
+    "drawerAnswered": "Imejibiwa",
+    "drawerClosed": "Imefungwa"
+  },
+  "publicationPage": {
+    "latest": "Mpya zaidi",
+    "noLatest": "Hakuna makala za hivi karibuni kutoka chanzo hiki.",
+    "noTopHeadlines": "Hakuna habari kuu kutoka chanzo hiki kwa sasa. Jaribu Mpya zaidi.",
+    "notFound": "Bado hatuna maelezo zaidi kuhusu chanzo hiki.",
+    "offlineHint": "Unganisha ili uone maelezo kamili",
+    "loadError": "Imeshindwa kupakia maelezo",
+    "newsLoadError": "Imeshindwa kupakia makala",
+    "websiteA11y": "Fungua {{host}}",
+    "aboutSourceA11y": "Kuhusu {{source}}",
+    "history": "Historia",
+    "historyEmpty": "Hakuna ziara hapa katika siku 30 zilizopita.",
+    "openedCount_one": "Ulifungua {{publisher}} mara moja katika siku 30 zilizopita.",
+    "openedCount_other": "Ulifungua {{publisher}} mara {{count}} katika siku 30 zilizopita.",
+    "openedOn": "Imefunguliwa {{date}}",
+    "openedToday": "Imefunguliwa leo",
+    "openedYesterday": "Imefunguliwa jana",
+    "supportLine": "Habari bora hudumu wasomaji wanapoziunga mkono.",
+    "visitsLabel": "Ziara zako katika siku 30 zilizopita",
+    "subscribed": "Umejiandikisha",
+    "preferred": "Unapendelewa",
+    "notPreferred": "Hupendelewi",
+    "preferA11y": "Pendelea {{publisher}}",
+    "notPreferA11y": "Weka {{publisher}} kama isiyopendelewa",
+    "notPreferHint": "Huficha makala zake kwenye mlisho wako",
+    "includedWith": "Imejumuishwa na {{country}}",
+    "includedWithA11y": "Inapendelewa, imejumuishwa na {{country}}",
+    "includedWithHelp": "Imejumuishwa na {{country}}. Ili kubadilisha hili, ondoa {{country}} kwenye Vyanzo.",
+    "readingScore": "Alama ya usomaji wa simu {{score}}/100",
+    "readingScoreA11y": "Alama ya usomaji wa simu {{score}} kati ya 100",
+    "readingScoreHint": "Hufungua ripoti kwenye mera.news, kwa Kiingereza."
+  },
+  "nav": {
+    "page": {
+      "stories": "Habari",
+      "saved": "Zilizohifadhiwa",
+      "stats": "Shughuli"
+    },
+    "rearrangeA11y": "Panga upya kurasa za {{tab}}",
+    "pillA11y": "{{label}}, {{index}} kati ya {{count}}",
+    "pillNewA11y": "{{label}}, masasisho mapya, {{index}} kati ya {{count}}",
+    "arrange": {
+      "hint": "Buruta ili upange upya. Ukurasa wa kwanza ndio {{tab}} inapofunguka.",
+      "moveEarlier": "Sogeza mbele",
+      "moveLater": "Sogeza nyuma",
+      "saved": "Mpangilio umehifadhiwa",
+      "removeA11y": "Ondoa {{name}}",
+      "addPlaceholder": "Ongeza nchi",
+      "add": "Ongeza",
+      "addA11y": "Ongeza {{name}}",
+      "noMatch": "Hakuna nchi iliyopatikana kwa {{query}}"
+    },
+    "explainerA11y": "Kuhusu {{page}}",
+    "learnMore": "Jifunze zaidi",
+    "tabNewA11y": "{{label}}, masasisho mapya"
+  },
+  "feedShortcuts": {
+    "header": "Wakati Mera inasoma",
+    "world1": "Angalia kinachotokea duniani sasa hivi",
+    "world2": "Habari kubwa zaidi sasa hivi, zile zile kwa kila mtu",
+    "country1": "Habari kuu za {{country}} leo",
+    "country2": "Habari kubwa zaidi za {{country}} sasa hivi",
+    "saved1": "Chukua makala uliyohifadhi kusoma baadaye",
+    "saved2": "Soma ulichohifadhi kwa baadaye",
+    "stories1": "Angalia kilicho kipya kwenye habari unazofuata",
+    "stories2": "Pata habari za hivi karibuni za unazofuata",
+    "storiesInvite": "Fuata habari ili uendelee kupata taarifa",
+    "tutorials": "Mafunzo",
+    "tutorials1": "Ona jinsi Mera inavyofanya kazi kwenye slaidi chache fupi"
+  },
+  "interests": {
+    "emptyTitle": "Mera bado hakujui",
+    "learnAbout": "Jifunze kinachoingia kwenye wasifu wako",
+    "backToInterests": "Rudi kwenye Mlisho wako",
+    "findingStories": "Mera inatafuta habari za ukweli huu. Za kwanza zitaonekana hapa ndani ya sekunde chache."
+  },
+  "world": {
+    "gathering": "Inakusanya habari za leo kutoka {{country}}. Habari za kwanza zitaonekana ndani ya sekunde chache.",
+    "emptyWindow": "Hakuna habari kuu kutoka {{country}} katika saa {{hours}} zilizopita.",
+    "emptyWindowWorld": "Hakuna habari kuu katika saa {{hours}} zilizopita.",
+    "showWider": "Onyesha saa 48",
+    "offline": "Upo nje ya mtandao. Kurasa za dunia na utafutaji zinahitaji muunganisho.",
+    "arrange": {
+      "placesNote": "{{country}} inatoka kwenye maeneo yako. Kuiondoa kunaficha ukurasa wake. Maeneo yako yanabaki. Itafute hapa ili kuirudisha."
+    },
+    "search": {
+      "placeholder": "Tafuta habari zote",
+      "empty": "Tafuta habari ambazo Mera imepata katika saa 48 zilizopita.",
+      "count_one": "habari {{count}}",
+      "count_other": "habari {{count}}",
+      "errorRetry": "Haikuweza kutafuta sasa hivi.",
+      "noMatch": "Hakuna habari zinazolingana na hii katika saa 48 zilizopita.",
+      "noMatchTry": "Angalia tahajia, au jaribu maneno machache.",
+      "privacy": "Mera haihusishi utafutaji wako na akaunti yako."
+    },
+    "explainer": {
+      "window": "Swichi ya muda inaweka umbali wa nyuma ukurasa unaangalia: saa 6, 12, 24 au 48. Kila orodha inahesabu makala zilizochapishwa ndani ya muda huo pekee.",
+      "justMath": "Ni hesabu tu. Hakuna AI inayopanga ukurasa huu. Kila mtu anaona habari zile zile. Chapisho linaloonyeshwa kwa kila habari, pamoja na mpangilio, vinategemea lugha yako na alama ya usomaji. Ripoti nyingine zote ziko chini ya Habari zinazohusiana."
+    },
+    "homeRow": "Unataka habari kutoka unapoishi?"
+  },
+  "library": {
+    "saved": {
+      "export": "Hamisha",
+      "emptyBody": "Gusa alama ya kuhifadhi kwenye makala yoyote ili uiweke hapa. Makala zilizohifadhiwa zinabaki kwenye simu hii hadi uziondoe.",
+      "learn": "Jifunze kuhusu Zilizohifadhiwa",
+      "readLater": "Soma baadaye",
+      "archive": "Kumbukumbu",
+      "groupTitle": "Panga kwa",
+      "groupA11y": "Panga kwa {{group}}",
+      "groupNewest": "Tarehe ya kuhifadhi",
+      "groupPriority": "Kipaumbele",
+      "groupNoPriority": "Bila kipaumbele",
+      "groupOther": "Nyingine",
+      "emptyArchiveTitle": "Hakuna kilichowekwa kumbukumbu bado",
+      "emptyArchiveBody": "Gusa alama ya kuhifadhi kwenye makala iliyohifadhiwa kisha chagua Kumbukumbu, au tumia menyu ya •••. Makala zilizowekwa kumbukumbu zinabaki kwenye simu hii hadi uziondoe.",
+      "openArchive": "Fungua Kumbukumbu"
+    },
+    "checks": {
+      "emptyTitle": "Hakuna ukaguzi wa ukweli bado",
+      "checking": "Inakagua hili na wakaguzi wa ukweli",
+      "count_one": "ukaguzi {{count}} wa ukweli",
+      "count_other": "ukaguzi {{count}} wa ukweli",
+      "emptyBodyMenu": "Kwenye makala yoyote, fungua menyu ya ••• kisha gusa Ukaguzi wa ukweli. Au muulize Mera ikague dai. Matokeo yataonekana hapa.",
+      "learn": "Jifunze kuhusu Ukaguzi wa ukweli",
+      "new": "Mpya",
+      "checkedAge": "Imekaguliwa {{age}}",
+      "askedAge": "Imeulizwa {{age}}",
+      "moreOrganisations": "+{{count}} zaidi"
+    },
+    "visited": {
+      "emptyTitle": "Hakuna machapisho bado"
+    },
+    "stats": {
+      "share": "Shiriki",
+      "counted": "Imehesabiwa kwenye simu hii. Hakuna kitu kilichotoka.",
+      "days": "Siku ulizosoma",
+      "daysLine": "kati ya siku {{days}} zilizopita",
+      "followedLine_one": "habari moja imefuatwa",
+      "followedLine_other": "habari zimefuatwa",
+      "fresh": "Ubichi",
+      "freshLine_one": "nusu ya ulichofungua ilikuwa chini ya saa {{count}} iliyopita",
+      "freshLine_other": "nusu ya ulichofungua ilikuwa chini ya saa {{count}} zilizopita",
+      "languages": "Lugha",
+      "now": "Sasa hivi",
+      "opened": "Imefunguliwa kwenye chanzo",
+      "publications": "Machapisho",
+      "pubsInCountries_one": "chapisho katika nchi {{count}}",
+      "pubsInCountries_other": "machapisho katika nchi {{count}}",
+      "savedLine_one": "makala imehifadhiwa",
+      "savedLine_other": "makala zimehifadhiwa",
+      "title": "Siku 30 zilizopita",
+      "top": "Zilizofunguliwa zaidi",
+      "topLine": "kisha {{second}} na {{third}}",
+      "topLineOne": "kisha {{second}}",
+      "emptyTitle": "Bado hakuna cha kuhesabu",
+      "emptyBody": "Fungua makala kwenye chanzo chake, zihifadhi au fuatilia habari, kisha siku 30 zilizopita zitaonekana hapa.",
+      "learn": "Jifunze kuhusu Takwimu",
+      "freshLineDays_one": "nusu ya ulichofungua kilikuwa chini ya siku {{count}} tangu kuchapishwa",
+      "freshLineDays_other": "nusu ya ulichofungua kilikuwa chini ya siku {{count}} tangu kuchapishwa",
+      "languagesLine_one": "lugha uliyosoma",
+      "languagesLine_other": "lugha ulizosoma",
+      "openedLine_one": "makala uliyofungua kwenye tovuti yake yenyewe",
+      "openedLine_other": "makala ulizofungua kwenye tovuti zake zenyewe",
+      "pubInCountries_one": "chapisho katika nchi {{count}}",
+      "pubInCountries_other": "machapisho katika nchi {{count}}"
+    },
+    "history": {
+      "colLastRead": "Kusoma mara ya mwisho",
+      "colPublication": "Chapisho",
+      "colVisits": "Ziara",
+      "emptyBody": "Unapofungua makala kwenye tovuti yake, chapisho litaonekana hapa, pamoja na mara ngapi unarudi.",
+      "footnote": "Gusa mmoja kuona ulichosoma hapo, na kujiandikisha au kulisaidia.",
+      "intro": "Kwenye chanzo, katika siku 30 za mwisho, zinazotembelewa zaidi kwanza. Zinahifadhiwa kwenye simu hii.",
+      "learn": "Jifunze kuhusu Historia",
+      "title": "Machapisho uliyofungua"
+    },
+    "activity": {
+      "supportTitle": "Habari unazozithamini",
+      "supportBody": "Hawa ndio wachapishaji unaowategemea zaidi. Habari zinaweza kusomwa bure, lakini kuziripoti si bure kamwe. Ukitaka waendelee kuripoti kwa ajili yako, fikiria kujiandikisha kwa wale wanaotoa huduma hiyo. Asante.",
+      "countriesTitle": "Mahali unapousomea",
+      "countriesHint": "Gusa nchi kuona machapisho yake.",
+      "colCountry": "Nchi",
+      "colArticles": "Makala",
+      "logTitle": "Ulichofungua",
+      "showAllDays": "Onyesha siku zote",
+      "freshIntro": "Kila makala ilikuwa na umri gani ulipoifungua.",
+      "freshNoteAll": "Hii ni habari mpya kiasi gani, si muda gani uliisoma.",
+      "band": {
+        "hour": "Chini ya saa moja tangu kuchapishwa",
+        "sixHours": "Saa 1 hadi 6",
+        "day": "Saa 6 hadi 24",
+        "threeDays": "Siku 1 hadi 3",
+        "older": "Za zamani zaidi"
+      },
+      "allPublications_one": "Chapisho {{count}} ulilofungua",
+      "allPublications_other": "Machapisho yote {{count}} uliyofungua",
+      "visits_one": "ziara {{count}}",
+      "visits_other": "ziara {{count}}",
+      "articles_one": "makala {{count}}",
+      "articles_other": "makala {{count}}",
+      "languagesIntro_one": "Lugha {{count}} ya ulichofungua katika siku 30 zilizopita. Gusa ili kuona makala hizo.",
+      "languagesIntro_other": "Lugha {{count}} za ulichofungua katika siku 30 zilizopita. Gusa moja kuona makala hizo.",
+      "logIntro_one": "Makala {{count}} kwenye chanzo katika siku 30 zilizopita. Gusa siku kuona siku hiyo pekee.",
+      "logIntro_other": "Makala {{count}} kwenye chanzo katika siku 30 zilizopita. Gusa siku kuona siku hiyo pekee.",
+      "freshNote_one": "Inahesabu {{sampled}} kati ya makala {{count}} yako: nyingine {{missing}} hazikuwa na muda wa kuchapishwa. Hii ni habari mpya kiasi gani, si muda gani uliisoma.",
+      "freshNote_other": "Inahesabu {{sampled}} kati ya makala {{count}} zako: nyingine {{missing}} hazikuwa na muda wa kuchapishwa. Hii ni habari mpya kiasi gani, si muda gani uliisoma."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Mambo",
+      "places": "Maeneo",
+      "sources": "Vyanzo",
+      "viewAll": "Ona zote {{count}}",
+      "factsEmpty": "Bado hakuna kitu. Mwambie Mera kuhusu maisha yako nayo itaonekana hapa.",
+      "placesEmpty": "Bado hakuna maeneo",
+      "addCity": "Ongeza jiji",
+      "sourcesEmpty": "Hakuna kilichorekebishwa. Mera inavichukulia vyanzo vyote sawa.",
+      "adjusted_one": "{{count}} kimerekebishwa",
+      "adjusted_other": "{{count}} zimerekebishwa",
+      "changes": "Mabadiliko kwenye wasifu wako",
+      "subtitle": "Mera inachojua kukuhusu. Kinakaa kwenye simu hii.",
+      "topicCount_one": "mada {{count}}",
+      "topicCount_other": "mada {{count}}"
+    },
+    "sources": {
+      "title": "Vyanzo",
+      "find": "Tafuta chapisho au nchi",
+      "footnote": "Gusa moja kuibadilisha. \"Hapendelewi\" kwenye menyu ya ••• ya makala pia huishia hapa.",
+      "empty": "Bado hujachagua chanzo chochote. Tafuta chapisho ili kulipendelea au kulificha kwenye mlisho wako. \"Hapendelewi\" kwenye menyu ya ••• ya makala pia huishia hapa.",
+      "countryCleared": "{{country}} haipendelewi tena",
+      "saveError": "Hatukuweza kuhifadhi hilo. Jaribu tena.",
+      "addedFromLink": "Imeongezwa kwenye vyanzo unavyopendelea",
+      "addFromLinkFailed": "Hatukuweza kuongeza chapisho hilo. Litafute kwenye Vyanzo badala yake."
+    },
+    "settings": {
+      "yourPlan": "Mpango wako",
+      "usageOffline": "Matumizi yanaonekana ukiwa mtandaoni",
+      "appLock": "Kufuli ya programu",
+      "backupOff": "Hifadhi nakala imezimwa",
+      "backupOn": "Hifadhi nakala imewashwa",
+      "developer": "Msanidi",
+      "developerHint": "Inaonyesha Uchunguzi na toleo la muundo kwenye mstari wa toleo.",
+      "developerMode": "Hali ya msanidi",
+      "developerOn": "Hali ya msanidi imewashwa",
+      "groupGeneral": "Jumla",
+      "groupPrivacy": "Faragha na usalama",
+      "observabilityHint": "Kilichomo kwenye hifadhidata ya simu, kwa ajili ya kurekebisha hitilafu",
+      "off": "Imezimwa",
+      "on": "Imewashwa",
+      "onThisPhone": "Kwenye simu hii",
+      "privateCloud": "Wingu binafsi",
+      "signedInPhone": "Umeingia ukitumia simu hii",
+      "version": "Toleo {{version}} · Mera Labs B.V.",
+      "yourData": "Data yako",
+      "readingToday": "Usomaji wa Mera leo",
+      "readingUsed": "{{percent}} imetumika",
+      "readingDone": "Imekamilika kwa leo",
+      "resetsTodayAt": "Inaweka upya leo saa {{time}}",
+      "resetsTomorrowAt": "Inaweka upya kesho saa {{time}}",
+      "lastUpdated": "Imesasishwa mara ya mwisho {{time}}",
+      "newPlanApplies": "Mpango wako mpya unaanza sasa.",
+      "restorePurchases": "Rejesha manunuzi",
+      "processingMode": "Hali ya uchakataji",
+      "unlimited": "Bila kikomo",
+      "onThisPhoneCloudChat": "Kwenye simu hii + mazungumzo ya wingu"
+    },
+    "notifications": {
+      "push": "Arifa za papo hapo",
+      "when": "Wakati Mera inaweza kukuarifu",
+      "offLine": "Mera haitakutumia chochote. Washa hii ili uchague wakati inaweza kutuma.",
+      "zeroTimes": "Chagua muda, au Mera haitatuma arifa zozote."
+    },
+    "fact": {
+      "places": {
+        "about": "Maeneo",
+        "notSet": "Bado haijawekwa",
+        "addCountry": "Ongeza nchi",
+        "anywhere": "Popote",
+        "remove": "Ondoa {{place}}",
+        "search": "Tafuta nchi",
+        "noCountry": "Hakuna nchi iliyopatikana",
+        "blocs": {
+          "EU": "Umoja wa Ulaya",
+          "EEA": "Eneo la Uchumi la Ulaya",
+          "EFTA": "Chama cha Biashara Huria cha Ulaya",
+          "UK": "Uingereza",
+          "Europe": "Ulaya",
+          "Asia": "Asia",
+          "Africa": "Afrika",
+          "North America": "Amerika Kaskazini",
+          "South America": "Amerika Kusini",
+          "Oceania": "Oceania",
+          "Antarctica": "Antaktika"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Nataka habari zaidi kuhusu",
+      "addHome": "Ongeza mahali ninapoishi"
+    },
+    "askNews": "Nina swali kuhusu habari",
+    "interest": {
+      "change": "Badilisha ukweli huu",
+      "remove": "Ondoa ukweli huu"
+    },
+    "stories": {
+      "follow": "Fuatilia hadithi",
+      "name": "Nataka kufuatilia hadithi"
+    },
+    "world": {
+      "family": "Mahali ninapojali ni",
+      "behind": "Nini nyuma ya kichwa cha habari nilichoona?"
+    },
+    "checks": {
+      "claim": "Hakiki dai",
+      "quote": "Je, nukuu hii ni ya kweli?"
+    },
+    "library": {
+      "likeToRead": "Napenda kusoma kuhusu"
+    },
+    "facts": {
+      "change": "Badilisha ukweli wangu",
+      "remove": "Ondoa ukweli"
+    },
+    "sources": {
+      "whoBehind": "Nani yuko nyuma ya chapisho hili?",
+      "whatFollow": "Napenda kusoma kuhusu"
+    },
+    "settings": {
+      "whatCanYouDo": "Unaweza kufanya nini?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Hamisha juu kushoto",
+    "moveTopRight": "Hamisha juu kulia",
+    "moveBottomLeft": "Hamisha chini kushoto",
+    "moveBottomRight": "Hamisha chini kulia",
+    "answerReady": "Mera, jibu liko tayari",
+    "tooltipNew": "Mwambie Mera kuhusu wewe",
+    "working": "Mera inashughulikia ombi lako",
+    "tooltipStories": "Bonyeza hapa ili kufuatilia hadithi"
+  },
+  "meraIntro": {
+    "feed": "Uko kwenye Mlisho wako. Niambie kinachokuathiri, taja kitu cha kufuatilia, au uniulize chochote kuhusu habari.",
+    "interest": "Ukurasa huu unaonyesha mojawapo ya ukweli wako. Unaweza kuubadilisha au kuuondoa hapa.",
+    "world": "Niulize kuhusu kichwa cha habari, au niambie nchi unayotaka habari zake.",
+    "checks": "Niambie dai ulilolona nami nitalitafuta mtandaoni.",
+    "checksNoWeb": "Utafutaji wa wavuti kwenye mazungumzo umezimwa, kwa hivyo siwezi kutafuta madai sasa hivi. Unaweza kuuwasha kwenye Mipangilio.",
+    "library": "Niulize chochote kuhusu habari, au niambie unachotaka kufuatilia.",
+    "facts": "Unaangalia ukweli wako. Ungependa kubadilisha nini?",
+    "sources": "Niulize kuhusu chapisho, au niambie unachotaka kufuatilia.",
+    "settings": "Niulize ninaweza kufanya nini, au jinsi Mera inavyoshughulikia data yako.",
+    "onDevice": {
+      "feed": "Uko kwenye Mlisho wako. Niambie unachopenda kufuatilia nami nitarekebisha kile kinachoonekana hapa.",
+      "library": "Niambie unachopenda kusoma nami nitakikumbuka kwa Mlisho wako.",
+      "world": "Niambie maeneo yanayokujali nami nitayakumbuka kwa Mlisho wako.",
+      "sources": "Niambie unachofuatilia nami nitakikumbuka kwa Mlisho wako."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Badilisha ukweli wangu \"{{statement}}\" kuwa ",
+    "removeInterest": "Ondoa ukweli wangu \"{{statement}}\"",
+    "followStory": "Nijulishe mara kwa mara kuhusu "
+  },
+  "appLock": {
+    "forgot": "Umesahau PIN yako? Ingia tena na uweke PIN mpya.",
+    "intro": "Uliza PIN kila mara Mera inapofunguka kwenye simu hii."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Habari zilizochaguliwa kwa ajili yako kutokana na ukweli ambao Mera inakujua nao. Kila kadi inaonyesha ukweli uliolete na kwa nini iko hapa.",
+      "p2": "Mlisho endelevu unaonyesha hadithi zote kwenye orodha moja. Mlisho uliogawanywa unapanga hadithi zile zile kwa ukweli. Hadithi zinashikilia zile unazofuatilia."
+    },
+    "stories": {
+      "p1": "Hadithi ulizochagua kufuatilia. Kila moja huendelea kukusanya makala mpya inapobadilika, na inaonyesha kilicho kipya tangu ulipoangalia mara ya mwisho.",
+      "p2": "Fuatilia hadithi kutoka kitufe cha Mera au kutoka makala. Acha kuifuatilia hapa wakati wowote."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Kuna hitilafu wakati wa kuingia kwenye simu hii. Wasiliana na usaidizi, au weka upya simu hii kisha uingie tena.",
+    "noEmailTitle": "Kuna tatizo na akaunti yako",
+    "contactSupport": "Wasiliana na usaidizi",
+    "resetPhone": "Weka upya simu hii kisha uingie tena",
+    "resetTitle": "Weka upya simu hii?",
+    "resetBody": "Hatua hii inakutoa kwenye akaunti na kufuta data ya Mera kwenye simu hii, ikijumuisha ulichomwambia Mera. Akaunti yako haifutwi, na miundo ya AI iliyopakuliwa itabaki. Ukitumia nakala rudufu, msimbo wako wa urejeshaji utarudisha data yako.",
+    "resetConfirm": "Weka upya",
+    "signIn": "Ingia kwa simu hii",
+    "signInBody": "Kuna hitilafu wakati wa kuingia kwenye simu hii. Data yako hapa iko salama. Ingia tena, au wasiliana na usaidizi."
+  },
+  "relatedSort": {
+    "relevance": "Inayolingana zaidi",
+    "oldest": "Ya zamani kwanza",
+    "newest": "Mpya kwanza"
+  },
+  "kevChat": {
+    "askIntent": "Ungependa kufanya nini?",
+    "askFact": "Unamaanisha ukweli upi?",
+    "askTopic": "Unamaanisha mada ipi?",
+    "persona": {
+      "share": "Ongeza hii kama ukweli mpya",
+      "remove": "Ondoa ukweli uliohifadhiwa",
+      "correct": "Sasisha ukweli uliohifadhiwa",
+      "chat": "Napiga gumzo tu"
+    },
+    "card": {
+      "agree": "Tekeleza mabadiliko",
+      "decline": "Iache kama ilivyo"
+    },
+    "article": {
+      "answer": "Jibu swali",
+      "follow": "Fuatilia hadithi hii",
+      "less": "Onyesha kidogo kama hiki",
+      "more": "Onyesha zaidi kama hiki",
+      "mute": "Weka chapisho hiki kama Hakipendelewi"
+    },
+    "follow": {
+      "follow": "Fuatilia hadithi",
+      "other": "Uliza kitu kingine"
+    },
+    "reply": {
+      "pickOnCard": "Gusa unachotaka kwenye kadi.",
+      "saveFailed": "Sikuelewa hilo. Je, unaweza kulisema kwa njia nyingine?",
+      "alreadyKnown": "Tayari nina hilo kwenye wasifu wako.",
+      "removeCard": "Gusa Ondoa ili uthibitishe, au Weka ili uache.",
+      "notFound": "Sikuweza kupata hilo kwenye wasifu wako.",
+      "applied": "Imekamilika.",
+      "cancelled": "Sawa, nimeacha kama ilivyo.",
+      "ack": "Karibu wakati wowote.",
+      "chat": "Samahani, siwezi kujibu hilo kwenye simu hii. Jaribu kuuliza kwa njia nyingine.",
+      "followFailed": "Ungependa kufuata habari ipi?",
+      "changeCard": "Gusa kadi ili uthibitishe mabadiliko."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Hamisha ukaguzi wa ukweli",
+    "step1Heading": "Chagua ukaguzi wa ukweli",
+    "includeIntro": "Kila faili daima lina kichwa cha habari, mchapishaji, kiungo cha makala na tathmini ya kila mkaguzi wa ukweli pamoja na kiungo chake.",
+    "includeClaimsHint": "Kila dai pamoja na tathmini yake.",
+    "includeSummary": "Muhtasari wa AI wa Mera",
+    "includeSummaryHint": "Umewekwa alama kuwa umeandikwa na AI kwenye faili.",
+    "includeSourcesHint": "Kila kiungo ambacho utafutaji ulitumia.",
+    "stillChecking": "Bado inakaguliwa",
+    "shareDialogTitle": "Hamisha ukaguzi wa ukweli"
+  },
+  "chatSample": {
+    "profileLabel": "Wasifu wa mfano",
+    "storiesLabel": "Habari za mfano"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoriti ya mpasho",
+    "intro": "Chagua jinsi habari mpya zinavyoingia kwenye Mpasho wako. Baada ya mabadiliko, Mpasho wako unaanza upya kutoka juu.",
+    "autoTitle": "Ongeza habari mpya zinapowasili",
+    "autoHint": "Ikiwashwa: habari mpya zinaingia kwenye Mpasho wako chini ya unachosoma. Ikizimwa: zinasubiri hadi ugonge kitufe cha habari mpya au uonyeshe upya."
+  },
+  "browser": {
+    "close": "Funga",
+    "back": "Rudi nyuma",
+    "more": "Chaguo zaidi",
+    "secure": "Muunganisho salama",
+    "state": {
+      "translating": "Inatafsiri kwenda {{language}}",
+      "cookiesRejected": "Vidakuzi vimekataliwa kwenye tovuti hii",
+      "cookiesAccepted": "Vidakuzi vimekubaliwa kwenye tovuti hii",
+      "packMissing": "Ukurasa huu uko kwenye {{source}}. Pata {{target}} kwenye simu hii ili kuutafsiri.",
+      "get": "Pata",
+      "needsIos18": "Kutafsiri kurasa kunahitaji iOS 18.",
+      "cannotTranslate": "Ukurasa huu hauwezi kutafsiriwa kwenye simu hii.",
+      "popupBlocked": "Dirisha ibukizi limezuiwa",
+      "googleHandoff": "Kuingia kwa Google kunafunguka kwenye kivinjari chako. Huenda ukahitaji kuingia tena hapa.",
+      "loadError": "Ukurasa huu haukupakia.",
+      "retry": "Jaribu tena"
+    },
+    "resume": {
+      "prompt": "Umemaliza kujiandikisha?",
+      "reload": "Pakia upya"
+    },
+    "menu": {
+      "reload": "Pakia upya",
+      "openInBrowser": "Fungua kwenye kivinjari",
+      "share": "Shiriki",
+      "cookiesHere": "Mabango ya vidakuzi hapa",
+      "deleteSiteData": "Futa data ya tovuti hii",
+      "siteDataDeleted": "Data ya tovuti imefutwa",
+      "keptSubscribed": "Imehifadhiwa kwa sababu umejisajili kwa {{publication}}",
+      "keptPreferred": "Imehifadhiwa kwa sababu unapendelea {{publication}}",
+      "cleared": "Itafutwa utakapofunga ukurasa huu",
+      "shared": "Simu hii haiwezi kutenganisha tovuti, kwa hiyo data ya tovuti inashirikiwa",
+      "deleteSiteTitle": "Futa data ya tovuti hii?",
+      "deleteSiteBody": "Utatolewa kwenye akaunti yako ya {{site}}."
+    },
+    "cookies": {
+      "title": "Mabango ya vidakuzi",
+      "useDefault": "Tumia chaguo langu la kawaida",
+      "off": "Niachie mimi",
+      "reject": "Kataa vidakuzi vya hiari",
+      "accept": "Kubali vidakuzi vyote"
+    },
+    "settings": {
+      "title": "Kivinjari",
+      "rowSubtitle": "Mabango ya vidakuzi na data ya tovuti",
+      "keepNote": "Mera News huhifadhi kuingia kwenye tovuti unazojisajili au unazopendelea pekee. Nyingine hufutwa unapofunga ukurasa.",
+      "deleteAll": "Futa data yote ya tovuti",
+      "deleteAllConfirm": "Futa data yote ya tovuti? Utatolewa kwenye kila tovuti.",
+      "deleteAllDone": "Data yote ya tovuti imefutwa",
+      "delete": "Futa",
+      "cancel": "Ghairi",
+      "gpc": "Waombe tovuti zisiuze au kushiriki data yangu",
+      "protectPermissions": "Zuia eneo, kamera na maikrofoni",
+      "protectMotion": "Zuia vitambuzi vya mwendo",
+      "protectAsk": "Uliza kabla ukurasa haujafungua programu nyingine",
+      "protectDialogs": "Punguza ujumbe unaorudiwa wa ukurasa",
+      "protectHttps": "Tumia muunganisho salama kila wakati"
+    },
+    "lang": {
+      "title": "Onyesha ukurasa huu kwa",
+      "original": "Asili",
+      "notOnPhone": "Bado haipo kwenye simu hii",
+      "getting": "Inapata {{language}} kwa simu hii",
+      "chipLabel": "Lugha ya ukurasa: {{language}}. Badilisha lugha",
+      "getFailed": "{{language}} haikupakuliwa. Jaribu tena."
+    },
+    "languages": {
+      "row": "Lugha za kurasa",
+      "statement": "Kurasa katika lugha hizi hutafsiriwa kwenye simu hii.",
+      "onPhone": "Kwenye simu hii",
+      "getting": "Inapata…",
+      "get": "Pata",
+      "downloadAll": "Pakua lugha zote · {{size}}",
+      "delete": "Futa {{language}}",
+      "getA11y": "Pata {{language}}"
+    },
+    "bar": {
+      "translating": "Inatafsiri"
+    },
+    "ask": {
+      "appStore": "Ukurasa huu unataka kufungua App Store.",
+      "googlePlay": "Ukurasa huu unataka kufungua Google Play.",
+      "whatsapp": "Ukurasa huu unataka kufungua WhatsApp.",
+      "phone": "Ukurasa huu unataka kupiga simu.",
+      "messages": "Ukurasa huu unataka kutuma ujumbe mfupi.",
+      "email": "Ukurasa huu unataka kufungua programu yako ya barua pepe.",
+      "payment": "Ukurasa huu unataka kufungua programu ya malipo.",
+      "app": "Ukurasa huu unataka kufungua programu nyingine.",
+      "download": "Ukurasa huu unataka kupakua faili.",
+      "open": "Fungua",
+      "downloadButton": "Pakua",
+      "signIn": "Ukurasa huu unataka kukuingiza kwenye akaunti yako ya Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Inapakua {{language}}",
+    "gettingAll": "Inapakua lugha · {{done}}/{{total}}",
+    "ready": "{{language}} iko tayari",
+    "allReady": "Lugha zote ziko tayari",
+    "failed": "{{language}} haikupakuliwa"
+  }
+}
