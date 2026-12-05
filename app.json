@@ -2,7 +2,7 @@
   "expo": {
     "name": "Mera",
     "slug": "meraapp",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "orientation": "portrait",
     "runtimeVersion": {
       "policy": "appVersion"
