@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Ou pa konekte. Nou montre nouvèl ki sove yo, e n ap kontinye eseye.",
+    "offlineBannerInternetDown": "Pa gen aksè entènèt. Nou montre nouvèl ki sove yo, e n ap kontinye eseye.",
+    "offlineBannerServerDown": "Koneksyon an lent oswa pa gen koneksyon ditou ak Mera. Nou montre nouvèl ki sove yo, e n ap kontinye eseye.",
+    "home": "Akèy",
+    "beta": "Beta",
+    "cancel": "Anile",
+    "delete": "Efase",
+    "save": "Sove",
+    "back": "Retounen",
+    "loading": "Ap chaje...",
+    "tryAgain": "Tanpri eseye ankò",
+    "next": "Suivan",
+    "done": "Fini",
+    "retry": "Eseye ankò",
+    "ok": "OK",
+    "goBack": "Retounen",
+    "articles": "Atik",
+    "saving": "Ap sove...",
+    "copy": "Kopye",
+    "today": "Jodi a",
+    "yesterday": "Yè",
+    "dontAskAgain": "Pa mande m ankò"
+  },
+  "auth": {
+    "faq": "Kesyon ki pose souvan",
+    "identitySwitchFailedTitle": "Nou pa t rive fini chanje kont yo",
+    "identitySwitchFailedBody": "Done yon lòt kont yo toujou sou aparèy sa a. Mera dwe efase yo anvan ou ka ale pi lwen, e efasman an pa t mache fwa sa a.",
+    "identitySwitchFailedWhy": "Itilize pa gen anyen ki efase toujou. Done sa yo se pou lòt kont lan, e efase yo retire yo nan telefòn sa a pou toujou sof si kont lan te fè yon sovgad. Pa ou ap kòmanse fre lè aparèy la fin pwòp.",
+    "identitySwitchFailedExhausted": "Sa toujou pa mache. Dekonekte epi rekòmanse pou efase aparèy sa a.",
+    "identitySwitchRetry": "Eseye ankò",
+    "identitySwitchSignOut": "Dekonekte epi rekòmanse",
+    "deviceSignInWorking": "Nou ap konekte ou",
+    "deviceSignInFailed": "Gen yon erè. Eseye ankò.",
+    "deviceSignInDenied": "Nou pa t kapab verifye aparèy sa a. Eseye ankò.",
+    "tryAgain": "Eseye ankò",
+    "continue": "Kontinye",
+    "sourceCode": "Kòd sous",
+    "differentAccount": {
+      "title": "Konekte ak telefòn sa a?",
+      "continue": "Retire epi kontinye",
+      "useEmail": "Kenbe kont mwen an",
+      "bodyGeneric": "N ap efase tout sa Mera konsève sou telefòn sa a pou kont sa a. Kont lan menm pa efase. Ou sèten?"
+    },
+    "track": {
+      "beforeYouStart": "Anvan ou kòmanse",
+      "chooseLanguage": "Chwazi lang ou",
+      "notHereBody": "Telechaje pake lang lan, oswa itilize youn nan lang ki deja la yo.",
+      "notHereTitle": "{{language}} poko nan telefòn sa a",
+      "gettingReadyAndroid": "N ap telechaje kounye a. Kite Mera louvri, sa pran yon ti moman.",
+      "downloadFailedBody": "Telechajman an pa t fini. Verifye koneksyon ou epi eseye ankò."
+    },
+    "phoneCheckTemporary": "Nou pa t kapab verifye telefòn sa a kounye a. Eseye ankò nan yon minit.",
+    "phoneUnsupportedAndroid": "Mera bezwen Google Play sou telefòn sa a pou konekte w. Telefòn ki pa gen li pa sipòte.",
+    "phoneUnsupportedIos": "Iphone sa a pa ka itilize konneksyon pa telefòn.",
+    "supportedPhones": "Telefòn ki sipòte",
+    "phoneNotSupported": "Telefòn sa a pa sipòte",
+    "deviceNotBound": "Telefòn sa a pa lye ak kont ou. Retounen pou kontakte sipò oswa reyinisyalize telefòn sa a.",
+    "firstLaunch": {
+      "iosBanner": "Tape Telechaje epi tann jouk li fini.",
+      "disclaimerBody": "Bonjou, mwen se Mera, e mwen jwenn nouvèl ki enpòtan pou ou pandan m kenbe done prive ou yo sou telefòn ou.",
+      "disclaimerTerms": "Lè ou tape Mwen dakò, ou aksepte Kondisyon itilizasyon yo ak Politik konfidansyalite a.",
+      "agree": "Mwen dakò",
+      "privacy": "Politik konfidansyalite",
+      "terms": "Kondisyon itilizasyon",
+      "faq": "Kesyon ki pose souvan",
+      "deviceId": "ID telefòn sa a itilize pou kenbe kont ou an an sekirite."
+    }
+  },
+  "account": {
+    "contactSupport": "Pale ak sipò"
+  },
+  "subscription": {
+    "viewPlans": "Gade plan yo",
+    "managePlan": "Jere plan an",
+    "activatedTitle": "{{plan}} aktif",
+    "activatedBody": "Fil pèsonalize ou, tablo bò a, istwa ou swiv yo ak chat la pare.",
+    "planPromo": "Pwomosyon",
+    "planStarter": "Komansman",
+    "planIndividual": "Endividyèl",
+    "planProfessional": "Pwofesyonèl",
+    "renewsOn": "Ap renouvle sou",
+    "expiresOn": "Ekspire sou",
+    "perMonth": "/mwa",
+    "lifetime": "Pou tout tan",
+    "customerCenter": "Jere / anile abònman",
+    "freePlan": "Plan gratis",
+    "active": "Aktif",
+    "planPending": "{{plan}} · ap aktive",
+    "analysedForYou": "Mera li l",
+    "available24h": "Disponib, 24 dènye è yo",
+    "discarded": "Jete",
+    "promoEndsNoRenew": "Aksè pwomosyon · fini {{date}}, li p ap renouvle",
+    "relevantSoFar": "Enpòtan jouk koulye a",
+    "billedAppStore": "Yo fakire w atravè App Store. Ou ka anile nenpòt lè nan kont Apple ou.",
+    "billedPlayStore": "Yo fakire w atravè Google Play. Ou ka anile nenpòt lè nan kont Google ou.",
+    "confirmingTitle": "N ap konfime achat ou",
+    "confirmingBody": "Sa pran anjeneral yon ti kannsèt. Ou ka rete la.",
+    "confirmTimeoutTitle": "Nou pa t kapab konfime achat ou ankò",
+    "confirmTimeoutBody": "Si ou te peye, pale ak sipò epi n ap regle sa.",
+    "checkAgain": "Verifye ankò",
+    "invoicesAppStore": "Mera pa gen fason pou voye ou imèl, kidonk Apple voye resi ak fakti ou yo nan imèl ki sou Kont Apple ou an.",
+    "invoicesPlayStore": "Mera pa gen fason pou voye ou imèl, kidonk Google Play voye resi ou yo nan imèl ki sou Kont Google ou an.",
+    "planBack": "Plan ou an tounen.",
+    "restoreNoneApple": "Nou pa jwenn okenn plan sou Kont Apple sa a.",
+    "restoreNoneGoogle": "Nou pa jwenn okenn plan sou Kont Google sa a.",
+    "restoreFailedAppStore": "Nou pa t kapab rive jwenn App Store. Eseye ankò.",
+    "restoreFailedPlayStore": "Nou pa t kapab rive jwenn Google Play. Eseye ankò.",
+    "redeemCode": "Itilize yon kòd"
+  },
+  "feed": {
+    "allCaughtUp": "Ou gen tout sa ki enpòtan pou ou.",
+    "pullDownToRetry": "Tire anba pou eseye ankò",
+    "offlineCached": "Ofliy: montre kontni ki sove",
+    "newBadge": "NEW",
+    "newsCluster": "Gwoup nouvèl",
+    "justNow": "Jis kounye a",
+    "minutesAgo": "Sa gen {{count}} minit",
+    "hoursAgo": "Sa gen {{count}} è",
+    "daysAgo": "Sa gen {{count}} jou",
+    "mindfulness": [
+      "Lè pou w poze telefòn nan.",
+      "Pran kèk gwo souf.",
+      "Kite ekran an pou yon ti moman.",
+      "Etire kò w epi detann misk yo.",
+      "Panse pou w fèmen aplikasyon sa a epi ale deyò.",
+      "Bwè kèk dlo pou kò w rete byen.",
+      "Bay je w yon repo ak telefòn nan.",
+      "Rele yon moun ou renmen.",
+      "Poze aparèy la epi fè yon bagay kreyatif.",
+      "Pratike rekonesans pou jodi a.",
+      "Lè pou yon repo ekran.",
+      "Koute mizik ou renmen an.",
+      "Petèt lè pou mete telefòn nan apa.",
+      "Bouje kò w jan sa santi bon pou ou.",
+      "Telefòn nan ap la pita. Pran tan pou ou kounye a."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Ap chaje atik jodi a sou telefòn ou…",
+            "Ap prepare istwa jodi a pou ou…"
+          ],
+          "amberSubline": "Tanpri kite ekran sa a louvri."
+        },
+        "downloading": {
+          "headlines": [
+            "Ap tire atik jodi a sou telefòn ou.",
+            "Atik yo rive sou telefòn ou an premye, anvan okenn chwa fèt pou ou."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Menm istwa a souvan parèt nan yon douzèn kote an menm tan.",
+            "Nou chwazi yon vèsyon pou chak istwa pou fil nouvèl ou pa repete."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Ap mete fil nouvèl ou an lòd.",
+            "Prèske fini. Premye kat yo ap parèt poukont yo."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Ap chèche nouvèl jodi a",
+        "downloading": "Ap telechaje atik yo",
+        "grouping": "Ap grupe istwa ki repete",
+        "analysing": "Ap analize enpòtans",
+        "summarising": "Ap ekri rezon yo",
+        "preparing": "Ap prepare fil nouvèl ou"
+      },
+      "downloadProgress": "{{done}} sou {{total}} atik telechaje",
+      "chunks": {
+        "ready": "{{ready}} sou {{total}} lo analiz fini"
+      },
+      "stageA11y": "Etap {{index}} sou {{total}}: {{name}}",
+      "readingProgress": "Mera ap li {{done}} sou {{total}} pou ou",
+      "onDeviceReading": "Mera ap li nouvèl yo sou telefòn sa a.",
+      "writingReasons": "Ap ekri yon ti not pou chak istwa ki gen rapò."
+    },
+    "syncToast": {
+      "relevanceTitle": "Ap kalkile enpòtans",
+      "reasonsTitle": "Ap ekri rezon pou ou",
+      "onDeviceTitle": "Ap nòte sou telefòn ou",
+      "completedTitle": "Tout fini",
+      "completedMessage": "Fil nouvèl ou an pare"
+    },
+    "analysingProgress": "Ap analize {{done}} sou {{total}} atik",
+    "statsPublishedPending_one": "{{formatted}} atik te pibliye nan 24 dènye èdtan yo.",
+    "statsPublishedPending_other": "{{formatted}} atik yo te pibliye nan 24 dènye èdtan yo.",
+    "statsPublished_one": "{{formatted}} atik te pibliye nan 24 dènye èdtan yo,",
+    "statsPublished_other": "{{formatted}} atik yo te pibliye nan 24 dènye èdtan yo,",
+    "statsAnalysed_one": "{{formatted}} te analize pou ou,",
+    "statsAnalysed_other": "{{formatted}} yo te analize pou ou,",
+    "statsRead_one": "epi ou li {{formatted}}.",
+    "statsRead_other": "epi ou li {{formatted}}.",
+    "loadingA11y": "Ap chaje fil nouvèl ou",
+    "reasonWritingA11y": "rezon an ap ekri",
+    "findingStories": "Ap chèche istwa ou yo",
+    "findingStoriesBody": "Yo parèt isit la lè yo pare",
+    "processingOffline": "Ou pa konekte. Istwa ou yo ap rive lè ou retounen sou entènèt.",
+    "forYouTitle": "Pou ou",
+    "newStoriesBelowA11y": "Nouvo istwa anba a",
+    "noFactsBody": "Peze bouton Mera a epi di li sou lavi ou. Li jwenn nouvèl ki afekte ou.",
+    "noteWait": "Tanpri tann pandan Mera ap ekri rezon an.",
+    "opened": "Louvri",
+    "statsSyncAnalysing_one": "{{formatted}} atik ap analize pou ou,",
+    "statsSyncAnalysing_other": "{{formatted}} atik yo ap analize pou ou,",
+    "statsSyncFrom_one": "sot nan {{formatted}} ki pibliye nan 24 dènye èdtan yo.",
+    "statsSyncFrom_other": "sot nan {{formatted}} ki pibliye nan 24 dènye èdtan yo.",
+    "statsZeroFetched": "Mera pa t ka chaje okenn atik toujou. Li ap kontinye eseye. Si sa kontinye rive, kontakte sipò.",
+    "statsZeroAnalysedTail": "men Mera pa t ka analize okenn pou ou toujou. Li ap kontinye eseye. Si sa kontinye rive, kontakte sipò.",
+    "statsZeroRelevantTail": "men pa gen youn ki sanble ki gen rapò toujou. Revize pwofil ou oswa kontakte sipò.",
+    "view": {
+      "a11y": "Vi: {{view}}. Chanje vi a",
+      "continuous": "Fil kontinyèl",
+      "sectioned": "Fil ki divize an seksyon",
+      "title": "Vi"
+    },
+    "syncFailed": {
+      "start": "Nou pa t ka kòmanse rafrechi fil nouvèl ou. Gwote pou eseye ankò.",
+      "fetch": "Nou pa t ka chèche nouvo atik. Gwote pou eseye ankò.",
+      "check": "Nou jwenn nouvo atik, men nou pa t ka tcheke ki sa ki nouvo. Gwote pou eseye ankò.",
+      "download": "Nou jwenn nouvo atik, men nou pa t ka telechaje yo. Gwote pou eseye ankò.",
+      "score": "Nou telechaje nouvo atik, men nou pa t ka konprann ki sa ki enpòtan pou ou. Gwote pou eseye ankò.",
+      "storage": "Nou telechaje nouvo atik, men nou pa t ka sove yo sou telefòn ou. Gwote pou eseye ankò.",
+      "session": "Nou pa t ka rafrechi fil nouvèl ou paske sesyon ou a fini. Konekte ankò pou kontinye."
+    },
+    "notRead": {
+      "line": "Mera poko li sa a.",
+      "a11y": "Mera poko li sa a",
+      "divider": "Sa a se tout sa Mera chwazi. Anba a gen atik Mera poko li.",
+      "heldToday": "Mera pa li sa a paske lekti jodi a fini. Mera li ankò jodi a {{time}}.",
+      "heldTomorrow": "Mera pa li sa a paske lekti jodi a fini. Mera li ankò demen a {{time}}.",
+      "upgradeTitle_one": "{{formatted}} atik Mera poko li",
+      "upgradeTitle_other": "{{formatted}} atik Mera poko li",
+      "upgradeBodyStarter_one": "Starter li {{count}} fwa mwens pase Individual chak jou.",
+      "upgradeBodyStarter_other": "Starter li {{count}} fwa mwens pase Individual chak jou.",
+      "upgradeBodyIndividual_one": "Professional li {{count}} fwa plis chak jou.",
+      "upgradeBodyIndividual_other": "Professional li {{count}} fwa plis chak jou."
+    },
+    "show": {
+      "title": "Montre",
+      "all": "Tout",
+      "picks": "Chwa Mera yo",
+      "unread": "Mera poko li",
+      "a11y": "Ap montre {{show}}",
+      "sectionedNote": "Disponib nan vi kontinyèl la",
+      "announce_one": "Ap montre {{show}}, {{formatted}} atik",
+      "announce_other": "Ap montre {{show}}, {{formatted}} atik",
+      "emptyPicks": "Mera poko chwazi anyen pou ou.",
+      "emptyUnread": "Mera li tout bagay ki la a.",
+      "showAll": "Montre tout atik yo",
+      "discarded": "Mera te jete",
+      "emptyDiscarded": "Pa gen anyen ki jete nan 48 dènye èdtan yo.",
+      "optionA11y_one": "{{show}}, {{formatted}} istwa",
+      "optionA11y_other": "{{show}}, {{formatted}} istwa"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera fin itilize lekti jodi a. {{formatted}} atik anba a poko li. Mera li ankò jodi a {{time}}.",
+      "waitingToday_other": "Mera fin itilize lekti jodi a. {{formatted}} atik anba yo poko li. Mera li ankò jodi a {{time}}.",
+      "waitingTomorrow_one": "Mera fin itilize lekti jodi a. {{formatted}} atik anba a poko li. Mera li ankò demen a {{time}}.",
+      "waitingTomorrow_other": "Mera fin itilize lekti jodi a. {{formatted}} atik anba yo poko li. Mera li ankò demen a {{time}}.",
+      "bodyToday": "Mera fin itilize lekti jodi a. Mera li ankò jodi a {{time}}.",
+      "bodyTomorrow": "Mera fin itilize lekti jodi a. Mera li ankò demen a {{time}}.",
+      "publishedToday_one": "{{formatted}} atik te pibliye jodi a.",
+      "publishedToday_other": "{{formatted}} atik yo te pibliye jodi a.",
+      "readKept_one": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou.",
+      "readKept_other": "Mera li {{read}} epi li sove sèlman {{formatted}} ki enpòtan pou ou.",
+      "upsell_one": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
+      "upsell_other": "Pran yon abònman pou ou sove plis tan lè w kite Mera li {{formatted}} tou.",
+      "tryIndividual_one": "Eseye Individual gratis pandan {{count}} jou",
+      "tryIndividual_other": "Eseye Individual gratis pandan {{count}} jou"
+    },
+    "noteHeldToday": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} jodi a.",
+    "noteHeldTomorrow": "Lekti jodi a fini, kidonk Mera ap ekri rezon sa a apre {{time}} demen.",
+    "noteState": {
+      "writing": "Ap ekri rezon an",
+      "failed": "Pa t kapab ekri rezon an",
+      "off": "Rezon yo fèmen nan Paramèt yo",
+      "paused": "Rezon yo sispann pou jodi a",
+      "discarded": "Mera jete l"
+    },
+    "readyForMore": "Ou pare pou li plis?",
+    "refreshFeedAction": "Rafrechi fil nouvèl ou an",
+    "translationFailed": "Tradiksyon an echwe. Redemare aplikasyon an.",
+    "similarArticles_one": "{{count}} atik ki sanble",
+    "similarArticles_other": "{{count}} atik ki sanble yo",
+    "outage": {
+      "title": "IA prive Mera a pa mache pou kounye a.",
+      "pausedLabel": "Sispann",
+      "workingLabel": "Ap mache",
+      "laneScoring": "chwa nouvo atik yo",
+      "laneChat": "chat la",
+      "laneTopics": "nouvo sijè yo",
+      "working": "istwa ou swiv yo, Monn lan, Rechèch, Sovgade yo, ak Fil ou an",
+      "followedStories": "Istwa ou swiv yo",
+      "world": "Monn lan",
+      "helpA11y": "Poukisa sa sispann?",
+      "helpTitle": "Poukisa sa sispann?",
+      "helpBody": "Mera sèvi sèlman ak IA ki chifre, epi li p ap chanje pou yon IA ki pa ka kenbe done ou prive.",
+      "helpWorking": "Sa ki toujou ap mache: istwa ou swiv yo, Monn lan, Rechèch, Sovgade yo ak verifikasyon fè yo.",
+      "helpBack": "Li ap retounen poukont li.",
+      "helpStatus": "Estati founisè IA a"
+    },
+    "fold": {
+      "endTitle": "Sa se tout pou kounye a.",
+      "endBody": "Mera kontinye li nan background lan. Tcheke ankò pita."
+    },
+    "moreReports_one": "{{count}} lòt rapò",
+    "moreReports_other": "{{count}} lòt rapò yo",
+    "homeChipHint": "Di Mera kote w ap viv pou kòmanse fil nouvèl ou an.",
+    "statsStories_one": "{{formatted}} istwa pou ou,",
+    "statsStories_other": "{{formatted}} istwa pou ou,",
+    "statsSyncStories_one": "{{formatted}} istwa pou ou jouk kounye a.",
+    "statsSyncStories_other": "{{formatted}} istwa pou ou jouk kounye a.",
+    "newStoriesPill_one": "{{count}} nouvo istwa",
+    "newStoriesPill_other": "{{count}} nouvo istwa yo",
+    "newStoriesPillA11y_one": "Montre {{count}} nouvo istwa",
+    "newStoriesPillA11y_other": "Montre {{count}} nouvo istwa yo",
+    "bar": {
+      "stories_one": "{{formatted}} istwa pou ou",
+      "stories_other": "{{formatted}} istwa pou ou",
+      "cantReach": "Pa ka jwenn nouvèl yo"
+    }
+  },
+  "relevance": {
+    "emergency": "Ijans",
+    "high": "Wo",
+    "medium": "Mwayen",
+    "low": "Ba",
+    "irrelevant": "Pa enpòtan",
+    "unprocessed": "Pa trete",
+    "a11yEmergency": "Ijans",
+    "a11yHigh": "Priyorite wo",
+    "a11yMedium": "Priyorite mwayen",
+    "a11yLow": "Priyorite ba"
+  },
+  "aiDisclosure": {
+    "caption": "Nòt ki fèt pa IA",
+    "short": "Fèt pa IA",
+    "listNote": "Gen kèk tit istwa isit la ki fèt pa IA",
+    "allStoryTitles": "IA ekri tout tit istwa yo"
+  },
+  "articleDetail": {
+    "readArticle": "Li atik la",
+    "readOn": "Li sou {{publication}}",
+    "relatedArticles": "Lòt atik ki gen rapò",
+    "articleUnavailable": "Atik sa a pa disponib ankò",
+    "storyUnavailable": "Istwa sa a pa disponib ankò",
+    "failedToLoad": "Pa t kapab chaje atik la",
+    "articleNotFound": "Atik la pa jwenn",
+    "offlineUnavailable": "Ou pa konekte e atik sa a pa sove pou li san entènèt",
+    "share": "Pataje",
+    "shareVia": "Pataje atravè {{downloadUrl}}",
+    "sourceCountryGlobal": "Atravè mond lan",
+    "sourceCountryA11y": "Peyi sous la: {{country}}. Peze pou montre peyi a, epi peze non li pou wè piblikasyon li yo.",
+    "linkUnavailable": "Lyen sa a pa ka louvri ak sekirite, kidonk li pa disponib isit la.",
+    "relatedFromSubscriptions": "Depi abònman ou yo",
+    "relatedLoadFailed": "Pa t kapab chaje atik ki gen rapò yo.",
+    "youCameFromHere": "Ou sot isit la",
+    "readOnGoogleTranslate": "Li sou Google Translate",
+    "readOnGoogleTranslateA11y": "Li sou Google Translate, sa louvri deyò Mera",
+    "translationWarning": "Gen kèk pati nan sit sa a ki ka rete pa tradwi."
+  },
+  "factCheck": {
+    "actionA11y": "Chèche verifikasyon ki pibliye sou istwa sa a",
+    "claimProposalTitle": "Verifye reklamasyon sa a?",
+    "actionCheckClaim": "Verifye reklamasyon sa a",
+    "actionCheckArticle": "Verifye tout atik la",
+    "optionWholeArticle": "Tout atik la",
+    "chatSeed": "Ki pati nan istwa sa a ki ka verifye?",
+    "chipQuickFactCheck": "Verifikasyon rapid",
+    "quickRunning": "Ap fè rechèch sou entènèt…",
+    "quickAnswered": "Men sa yon rechèch rapid sou entènèt te jwenn:",
+    "quickNothingFound": "Rechèch la pa jwenn anyen sou sa. Sa pa vle di se fo. Li ka jis nouvo, rare, oswa pa pale de l anpil sou entènèt.",
+    "quickCouldNotSearch": "Mera pa t kapab fè rechèch sou entènèt kounye a, kidonk sa a pa yon repons. Eseye ankò nan yon moman.",
+    "quickFailed": "Mera jwenn kèk enfòmasyon men li pa t kapab fè yon repons fwa sa a. Eseye ankò nan yon moman.",
+    "quickDisclaimer": "Sa a se yon rechèch rapid sou entènèt, pa yon verifikasyon yon òganizasyon verifikasyon, epi li pa sove. Pou yon verifikasyon konplè ak sous ki nonmen, chwazi \"Tout atik la\".",
+    "quickArticleSending": "Ap voye demann lan…",
+    "quickArticleRequested": "Demann lan voye. Mera ap verifye tout atik la, e rezilta a parèt anba Verifikasyon fè nan Bibliyotèk la.",
+    "quickArticleFailed": "Mera pa t kapab konfime demann lan te ale. Eseye ankò nan yon ti moman.",
+    "title": "Verifikasyon fè",
+    "explainer": "Mera pa verifye nouvèl la tèt li. Li chèche sa gwoup verifikasyon fyab yo deja pibliye sou istwa sa a.",
+    "checking": "Ap chèche verifikasyon ki pibliye yo…",
+    "queued": "Verifikasyon sa a kontinye mache nan background. Ou ka kite atik la.",
+    "queuedHint": "Lè li pare, rezilta a parèt isit la ak anba Verifikasyon fè nan Bibliyotèk la.",
+    "stillChecking": "Sa pran plis tan pase dabitid. Li kontinye mache nan background, kidonk tcheke pita anba Verifikasyon fè nan Bibliyotèk la.",
+    "blocked": "Pa t posib chache istwa sa a.",
+    "checkedByRelatedNote": "Sa yo soti nan yon rechèch mo kle e yo ka konsène yon lòt istwa. Louvri youn pou verifye.",
+    "noCheckedBy": "Nou pa jwenn okenn verifikasyon pibliye sou istwa sa a. Sa pa vle di istwa a fo. Pifò istwa pa janm verifye.",
+    "checkedByUnavailable": "Nou pa t kapab verifye si yon òganizasyon verifikasyon pibliye sou istwa sa a. Sa diferan de pa gen pèsonn ki pibliye. Anba a se sa rechèch pi laj la te jwenn.",
+    "searchFoundEmpty": "Rechèch la pa t bay ase bagay pou Mera fè yon rezime isit la.",
+    "organisationA11y": "Louvri verifikasyon {{organisation}} an, ki note {{rating}}, nan navigatè andedan aplikasyon an",
+    "citationA11y": "Louvri sous {{source}} nan navigatè andedan aplikasyon an",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Verifikasyon demande. Tcheke pou wè rezilta a",
+    "actionA11yDone": "Verifikasyon pare. Rezilta a parèt anba a",
+    "claimsHeading": "Afimasyon yo verifye",
+    "citationsHeading": "Sous yo konsilte",
+    "noCitations": "Verifikasyon sa a pa site okenn paj espesifik. Sa pa yon rechèch ki echwe, men pran rezime a ak plis prekosyon.",
+    "disclaimer": "Sa a se pwòp lekti Mera sou yon rechèch entènèt, ekri pa IA. Li ka erone oswa enkonplè, kidonk li sous yo anvan ou fye ou sou li.",
+    "dashboard": {
+      "listTitle": "Verifikasyon fè",
+      "untitled": "Istwa san tit",
+      "deleteA11y": "Efase verifikasyon sa a",
+      "openA11y": "Louvri atik sa a",
+      "articleGone": "Atik la ekspire, kidonk pa ka louvri. Verifikasyon nou jwenn lan kenbe isit la.",
+      "couldNotCheck": "Nou pa t kapab tcheke ki moun ki pibliye sou sa. Tape pou wè sa rechèch la te jwenn.",
+      "noneFound": "Pa jwenn okenn verifikasyon pibliye"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Konsistan ak sous yo",
+        "detail": "Sous rechèch la jwenn yo di plis oswa mwens menm bagay la. Sa pa prèv li vrè, sèlman yo pa jwenn anyen ki kontredi l."
+      },
+      "disputed": {
+        "label": "Sous yo pa dakò",
+        "detail": "Rechèch la jwenn sous ki kontredi kèk pati nan istwa sa a. Li yo epi jije tèt ou."
+      },
+      "unsupported": {
+        "label": "Pa jwenn sipò",
+        "detail": "Rechèch la pa jwenn anyen ki sipòte sa. Sa ka vle di istwa a nouvo oswa ti kras konnen, epi sa pa fè l fo."
+      },
+      "mixed": {
+        "label": "Pati konsistan",
+        "detail": "Gen kèk pati ki konfòm ak sa rechèch la jwenn e kèk ki pa konfòm. Nòt pou chak afimasyon di ki sa."
+      },
+      "unverifiable": {
+        "label": "Pa t kapab konfime",
+        "detail": "Rechèch la pa jwenn ase pou konfime oswa kontredi istwa sa a. Sa pa yon jwenn ke li mal."
+      },
+      "unknown": {
+        "label": "Pa gen repons klè",
+        "detail": "Rechèch la fini san yon konklizyon nou ka rezime. Sous ki anba yo se sa li gade."
+      }
+    },
+    "assessment": {
+      "supported": "Sipòte pa sous yo",
+      "disputed": "Sous yo pa dakò",
+      "unsupported": "Pa jwenn sipò",
+      "unverifiable": "Pa t kapab konfime",
+      "unknown": "Pa klè"
+    },
+    "collapseA11y": "Kache verifikasyon sa a",
+    "expandA11y": "Montre verifikasyon sa a",
+    "notify": {
+      "title": "Verifikasyon pare",
+      "bodyFound": "Verifikatè yo pibliye sou \"{{title}}\".",
+      "bodyNone": "Poko gen verifikasyon pibliye pou \"{{title}}\".",
+      "bodyUnavailable": "Mera pa t kapab fini verifye \"{{title}}\".",
+      "open": "Louvri atik la",
+      "bodyFoundUntitled": "Verifikatè yo pibliye sou atik ou te mande a.",
+      "bodyNoneUntitled": "Poko gen verifikasyon pibliye pou atik ou te mande a.",
+      "bodyUnavailableUntitled": "Mera pa t kapab fini verifye atik ou te mande a."
+    },
+    "panelTitle": "Verifikasyon",
+    "publishedHeading": "Verifikasyon pibliye",
+    "meraFoundHeading": "Sa Mera jwenn",
+    "sourcesCount_one": "{{count}} sous",
+    "sourcesCount_other": "{{count}} sous",
+    "showMoreSources": "Montre {{count}} lòt",
+    "again": "Verifye ankò",
+    "checkedRecently": "Verifye dènyèman",
+    "againHint": "Verifikatè yo souvan pibliye kèk jou apre yon istwa. Verifye ankò chache anyen nouvo.",
+    "share": {
+      "aiSummary": "Rezime IA Mera a (ekri pa IA, ka erone)",
+      "sources": "Sous",
+      "rated": "{{organisation}} note li {{rating}}",
+      "ratedSaid": "{{organisation}} note li {{rating}}: “{{summary}}”",
+      "footer": "Verifye {{date}}. Pataje via {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Piblikatè",
+    "noPublishers": "Pa gen piblikatè pou peyi sa a",
+    "noArticlesFound": "Pa jwenn atik",
+    "topHeadlines": "Tit prensipal yo",
+    "badgeGovernment": "Sous gouvènman",
+    "badgeRegulator": "Ajans ofisyèl"
+  },
+  "tabs": {
+    "deck": "Fil",
+    "profile": "Profil",
+    "settings": "Paramèt",
+    "world": "Mond",
+    "library": "Bibliyotèk",
+    "you": "Ou",
+    "exploreTitle": "Eksplore"
+  },
+  "swipeFeed": {
+    "askMera": "Mande Mera",
+    "chatHandoffDislike": "Mwen pa t renmen istwa sa a: {{path}}.",
+    "chatHandoffDislikeNoPath": "Mwen pa t renmen istwa sa a. Ede m jwenn mwens nan kalite sa yo."
+  },
+  "explore": {
+    "serverUnavailable": "Mera pa ka rive jwenn kounye a: eseye ankò nan yon ti moman.",
+    "searchNotSubscribed": "Rechèch mande yon plan aktif",
+    "window": {
+      "label24": "24h",
+      "label48": "48h",
+      "a11y24": "Istwa nan 24 dènyè è yo",
+      "a11y48": "Istwa nan 48 dènyè è yo",
+      "label6": "6h",
+      "label12": "12h",
+      "a11y6": "Istwa nan 6 dènyè è yo",
+      "a11y12": "Istwa nan 12 dènyè è yo"
+    },
+    "topicFilter": {
+      "pill": "Tout",
+      "pillA11y": "Filtè sijè, {{topic}}. Double tap pou chanje.",
+      "clearA11y": "Efase filtè sijè a",
+      "sheetTitle": "Montre istwa sou",
+      "all": "Tout sijè",
+      "fallback": "Pa gen nouvèl sou {{topic}} isit la kounye a, kidonk sa a montre tout sijè yo.",
+      "count_one": "{{count}} nouvèl sou {{topic}}",
+      "count_other": "{{count}} nouvèl sou {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Atizay ak divètisman",
+      "autos_vehicles": "Machin ak veyikil",
+      "beauty_fitness": "Bote ak fòm kò",
+      "books_literature": "Liv ak literati",
+      "business_industrial": "Biznis",
+      "computers_electronics": "Od ak elektwonik",
+      "finance": "Finans",
+      "food_drink": "Manje ak bwason",
+      "games": "Jwèt",
+      "health": "Sante",
+      "hobbies_leisure": "Pasetan ak lwazi",
+      "home_garden": "Kay ak jaden",
+      "internet_telecom": "Entènèt ak telekominikasyon",
+      "jobs_education": "Travay ak edikasyon",
+      "law_government": "Politik ak gouvènman",
+      "news": "Nouvèl jeneral",
+      "people_society": "Moun ak sosyete",
+      "pets_animals": "Bèt kay ak bèt",
+      "real_estate": "Imobilye",
+      "science": "Syans",
+      "sensitive_subjects": "Konfli ak dezas",
+      "shopping": "Achte",
+      "sports": "Espò",
+      "travel_transportation": "Vwayaj ak transpò"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Gwo nouvèl nan mond lan",
+    "headlineSectionCountry": "Gwo nouvèl nan {{country}}",
+    "nextSection": "Apre: {{title}}",
+    "sectionPrefix": "Nouvèl sou:",
+    "emptySection": {
+      "awaiting": "N ap chèche nouvèl sou sa a. Yo ap parèt apre pwochen aktyalizasyon an.",
+      "none": "Pa gen nouvèl isit la ki koresponn ase byen pou montre."
+    },
+    "sectionViewAll_one": "Gade {{count}} nouvèl",
+    "sectionViewAll_other": "Gade tout {{count}} nouvèl yo"
+  },
+  "feedStatus": {
+    "idle": "Ajou",
+    "stage": "Etap",
+    "cloudProgress": "Evalyasyon nan nuaj",
+    "expandA11y": "Montre detay estati fil la",
+    "modeProcessing": "N ap aktyalize fil ou a",
+    "modeError": "Pwoblèm ak fil la",
+    "modeLimited": "Mera sèvi ak lekti jodi a",
+    "syncDoneA11y": "Fil ou a ajou.",
+    "collapseA11y": "Kache detay estati fil la",
+    "deviceProgress": "Evalyasyon sou aparèy la",
+    "published": "Pibliye",
+    "analysed": "Analize",
+    "relevant": "Enpòtan jiska kounye a",
+    "lastProcessed": "Dènye tretman",
+    "funnelPublished": "Pibliye jodi a",
+    "funnelRead": "Mera li",
+    "funnelKept": "Vo pou tan ou",
+    "funnelWaiting": "Ap tann Mera",
+    "readsAgain": "Mera ap li ankò a {{time}}.",
+    "readsAgainOrIndividual": "Mera ap li ankò a {{time}}, oswa kounye a ak Individual.",
+    "tryNow": "Eseye kounye a",
+    "seePlans": "Gade plan yo",
+    "readOnPhone": "Li sou telefòn sa a olye",
+    "readingAgainA11y": "Mera ap li ankò."
+  },
+  "trackedStories": {
+    "followChatIntro": "Di m sa ou ta renmen swiv la, m ap mete l an plas.",
+    "emptyTitle": "Pa gen nouvèl swiv ankò",
+    "title": "Nouvèl ou swiv yo",
+    "trackAction": "Swiv nouvèl la",
+    "untrackAction": "Sispann swiv",
+    "updatesBadge": "{{count}} nouvo",
+    "updatesBadge_one": "{{count}} nouvo",
+    "updatesBadge_other": "{{count}} nouvo",
+    "endedLabel": "Fini",
+    "emptyCta": "Ale nan Fil la",
+    "trackChatSeed": "Mwen vle swiv nouvèl sa a.",
+    "alreadyTrackingTitle": "Ou swiv sa deja",
+    "alreadyTrackingBody": "Ou pa ka swiv nouvèl sa a de fwa. Si w sispann swiv li, tout sa yo sove pou li ap efase.",
+    "goToStoryAction": "Ale nan nouvèl la",
+    "removeMemberAction": "Pa fè pati nouvèl sa a",
+    "removeMemberConfirmTitle": "Retire atik sa a?",
+    "removeMemberConfirmBody": "Atik sa a ap soti nan chronoloji nouvèl la. Mera kontinye swiv nouvèl la menm.",
+    "timelineLoadFailed": "Nou pa t ka chaje nouvèl sa a. Tire anba pou eseye ankò.",
+    "deleteFailed": "Nou pa t ka sispann swiv nouvèl sa a. Eseye ankò.",
+    "removeFailed": "Nou pa t ka retire atik sa a nan nouvèl la. Eseye ankò.",
+    "emptyBodyMera": "Swiv tout sa ou vle: yon ekip, yon atis, yon istwa ki dire lontan. Li gratis epi san limit, epi pa gen IA ki li nouvèl swiv yo. Peze bouton Mera a pou kòmanse.",
+    "followedSince": "Swiv depi {{date}}",
+    "learnAbout": "Aprann sou Nouvèl",
+    "nextNote": "Mera ajoute nouvo kouvèti isit la pandan istwa a devlope.",
+    "stopFollowing": "Sispann swiv",
+    "stopFollowingConfirmBody": "Mera sispann ajoute kouvèti isit la epi retire sa li te sove pou nouvèl sa a.",
+    "stopFollowingConfirmTitle": "Sispann swiv nouvèl sa a?",
+    "updatedAgo": "aktyalize {{time}}",
+    "articlesCount_one": "{{count}} atik",
+    "articlesCount_other": "{{count}} atik",
+    "cardTitle": "Chwazi nouvèl pou swiv",
+    "moreOptions": "Plis opsyon",
+    "moreOptionsLoading": "N ap chèche plis opsyon",
+    "moreOptionsAdded_one": "Ajoute 1 opsyon anplis",
+    "moreOptionsAdded_other": "Ajoute {{count}} opsyon anplis",
+    "moreOptionsNone": "Pa gen nouvo opsyon pou nouvèl sa a",
+    "moreOptionsFailed": "Nou pa t ka chaje plis opsyon. Eseye ankò.",
+    "follow": "Swiv",
+    "followTicked_one": "Swiv 1 nouvèl",
+    "followTicked_other": "Swiv {{count}} nouvèl",
+    "tryAgain": "Eseye ankò",
+    "rowFollowing": "Ap swiv",
+    "rowAlready": "Ou swiv deja",
+    "rowFailed": "Pa t ka swiv",
+    "followingAll_one": "Ap swiv 1 istwa",
+    "followingAll_other": "Ap swiv {{count}} istwa",
+    "followingSome_one": "Ap swiv {{done}} sou {{count}} istwa",
+    "followingSome_other": "Ap swiv {{done}} sou {{count}} istwa",
+    "followFailedAll": "Nou pa t ka swiv istwa sa yo. Verifye koneksyon ou epi eseye ankò.",
+    "optionsExpired": "Opsyon yo fin expire",
+    "followingBusy": "Ap swiv…",
+    "seeFollowedStories": "Gade istwa ou swiv yo",
+    "wideNetLine": "Gen kèk atik isit la ki ka pa bon pou ou.",
+    "wideNetTitle": "Gen kèk atik ki ka pa bon pou ou",
+    "wideNetBody": "Mera chache laj, kidonk gen kèk atik isit la ki ka gen yon ti lyen ak sa ou swiv. Nou pito montre ou yon atik de plis pase rate yon ki enpòtan.",
+    "wideNetRemove": "Pou retire youn, louvri meni li epi chwazi {{action}}.",
+    "wideNetShowLess": "Montre mwens",
+    "composerPlaceholder": "Kisa mwen ta dwe veye?",
+    "followCardLine": "Sa a bon pou swiv. Make sa ou vle epi atik nouvo yo ap parèt nan Istwa swiv yo.",
+    "addToProfile": "Ajoute nan pwofil mwen olye",
+    "impactQuestion": "Anvan m ajoute l, kijan sa afekte ou? Mera AI a itilize sa pou konnen si yon atik enpòtan pou ou. Si li pa afekte ou pèsonèlman, mwen rekòmande pou ou swiv li tou senpleman kòm yon istwa.",
+    "addAnyway": "Ajoute l malgre sa",
+    "addedToProfile": "Ajoute nan pwofil ou",
+    "optionAsWritten": "{{phrase}}, jan ou te ekri l",
+    "optionSpellingFixed": "{{phrase}}, ak òtograf korije",
+    "regenerateWithWeb": "Regenere ak rechèch sou entènèt",
+    "regenerateLoading": "Ap chache nouvo opsyon sou entènèt",
+    "regenerateDone": "Opsyon yo mete a jou apati entènèt"
+  },
+  "notificationCenter": {
+    "title": "Notifikasyon",
+    "empty": "Ou fin tout bagay",
+    "dailyLimitTitle": "Mera fin itilize lekti jodi a",
+    "dailyLimitBody": "Mera ap li pou ou ankò apre reyinisyalizasyon chak jou a.",
+    "emptyBody": "Tout sa ki bezwen ou, tankou netwayaj pwofil oswa yon kesyon pou Mera, ap parèt isit la.",
+    "settingsLink": "Paramèt notifikasyon yo",
+    "help": {
+      "title": "Sou notifikasyon yo",
+      "body": "Mera kite nòt isit la sou fil nouvèl ou an: yon verifikasyon ou te mande a pare, ajisteman chak jou pou fil ou, konsèy pou netwaye oswa ajiste pwofil ou, ak kesyon ekip Mera a. Yo rete sèlman sou telefòn sa a pandan 90 jou, epi yon pwen vle di gen yon bagay ki pa lu. Alèt nouvèl yo pa parèt isit la. Ou konfigire lè yo nan Paramèt, anba Notifikasyon."
+    },
+    "ageNow": "kounye a",
+    "ageMinutes": "{{n}}m",
+    "ageHours": "{{n}}è",
+    "ageDays": "{{n}}j",
+    "update": {
+      "availableTitle": "Mizajou pare",
+      "availableBody": "Redemare kounye a, oswa Mera ap mete l a jou nan pwochen fwa ou louvri l.",
+      "restart": "Redemare",
+      "updatedTitle": "Mera fin mete a jou",
+      "updatedBody": "Peze pou wè sa ki nouvo.",
+      "notesTitle": "Sa ki nouvo",
+      "notesEmpty": "Reparasyon ak amelyorasyon.",
+      "seeWhatsNew": "Gade sa ki nouvo",
+      "heldDraft": "Voye oswa efase sa ou te ekri, epi peze Redemare.",
+      "heldReply": "Mera ap pare pou redemare lè repons sa a fini.",
+      "heldBusy": "Fini sa ou ap fè, epi peze Redemare.",
+      "storyGone": "Istwa sa a pa disponib ankò.",
+      "publicationGone": "Piblikasyon sa a pa disponib ankò.",
+      "notNow": "Pa kounye a"
+    },
+    "rowUnreadA11y": "{{title}}, poko li, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "yon lòt lang",
+    "showOriginal": "Montre orijinal la",
+    "showTranslation": "Montre tradiksyon an"
+  },
+  "onboarding": {
+    "stepOf": "Etap {{current}} sou {{total}}",
+    "notificationsOn": "Notifikasyon yo aktive",
+    "turnOn": "Aktive notifikasyon yo",
+    "sourcesFind": "Jwenn yon piblikasyon",
+    "homeChip": "Mwen rete nan {{country}}",
+    "homeChipThe": "Mwen rete nan {{country}}",
+    "v2": {
+      "top": {
+        "back": "Retounen",
+        "step": "Etap {{current}} sou {{total}}",
+        "skip": "Sote",
+        "hideKeyboard": "Kache klavye a",
+        "continue": "Kontinye"
+      },
+      "country": {
+        "sentence": "Mwen rete nan {blank}",
+        "field": "Peyi",
+        "noMatch": "Pa jwenn okenn peyi",
+        "saveFailed": "Pa t ka sove peyi ou an. Eseye ankò."
+      },
+      "follow": {
+        "sentence": "Mwen vle swiv {blank}",
+        "field": "Yon istwa pou swiv",
+        "pickOne": "Chwazi sa ou vle di a.",
+        "saveFailed": "Pa t ka swiv sa a. Eseye yon lòt.",
+        "sentenceMore": "Ann ajoute yon lòt. Mwen vle swiv {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Mera sijere",
+        "sentence": "Sou mwen: {blank}",
+        "field": "Yon detay sou ou",
+        "saveFailed": "Pa t ka sove detay sa a. Eseye ankò.",
+        "sentenceMore": "Ann ajoute yon lòt. Sou mwen: {blank}"
+      },
+      "sources": {
+        "sentence": "Piblikasyon mwen fè konfyans {blank}",
+        "field": "Yon piblikasyon ou li",
+        "cantFind": "Ou pa jwenn yon piblikasyon ou li? Nou ajoute nouvo tout tan, epi ou ka mande youn nan aplikasyon an.",
+        "pickA11y": "Ajoute {{name}} nan sous ou yo",
+        "unpickA11y": "Retire {{name}} nan sous ou yo",
+        "placeholder": "yon piblikasyon"
+      },
+      "notify": {
+        "sentence": "Raple m pou m li nouvèl mwen yo a",
+        "add": "Ajoute",
+        "addA11y": "Ajoute yon lè",
+        "remove": "Retire {{time}}",
+        "hour": "Lè",
+        "denied": "Notifikasyon yo fèmen pou Mera News nan paramèt telefòn ou.",
+        "chipA11y": "{{time}}, modifye",
+        "chipEditingA11y": "{{time}}, ap modifye"
+      },
+      "news": {
+        "world": "Gen kèk tit nouvèl soti nan {{place}}",
+        "retry": "Eseye ankò",
+        "reading": "Mera ap li",
+        "stillReading": "Mera toujou ap li. Rezon yo ap parèt nan Feed ou.",
+        "moreInFeed": "Plis nouvèl pou ou nan Feed ou.",
+        "readLater": "Ou ka li sa a ak plis bagay lè ou fini konfigirasyon an.",
+        "aroundWorld": "toupatou nan lemonn",
+        "heading": "Kèk tit nouvèl",
+        "fetching": "Ap chache nouvèl",
+        "scoring": "Ap bay atik yo nòt",
+        "reasons": "Ap ekri rezon yo",
+        "worldIntro": "Men kijan nouvèl ou yo ap parèt.",
+        "watchingStory": "Mera ap kontinye swiv istwa sa a pou ou.",
+        "watchingNews": "Mera ap kontinye swiv nouvèl yo pou ou."
+      },
+      "followIntro": {
+        "line": "Ann kòmanse ak swiv yon istwa. Mwen ap jwenn chak atik ki koresponn ak li, kèlkeswa kote li pibliye.",
+        "continue": "Kontinye"
+      },
+      "moments": {
+        "firstFollow": "Super! Ou swiv premye istwa ou a!",
+        "firstFact": "Super! Ou ajoute premye enfòmasyon sou ou a!",
+        "secondFollow": "Super! Ou swiv dezyèm istwa ou a!",
+        "secondFact": "Super! Ou ajoute dezyèm enfòmasyon sou ou a!"
+      },
+      "factsIntro": {
+        "line": "Pou jwenn nouvèl ki enpòtan ou pa ankò ap chache, ann ajoute kèk enfòmasyon sou ou.",
+        "continue": "Kontinye"
+      },
+      "recap": {
+        "line": "Super! Ou swiv {{stories}} epi ou ajoute {{facts}}. Pou ajoute plis enfòmasyon oswa swiv plis istwa, tape bouton Mera nenpòt kote nan aplikasyon an. Kounye a, ann fè eksperyans ou a vin pi pèsonèl toujou.",
+        "stories_one": "{{count}} istwa",
+        "stories_other": "{{count}} istwa",
+        "facts_one": "{{count}} enfòmasyon",
+        "facts_other": "{{count}} enfòmasyon",
+        "continue": "Kontinye"
+      },
+      "topics": {
+        "line": "Mera ap swiv bagay sa yo pou ou",
+        "thinking": "Mera ap chache sijè"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notifikasyon",
+    "permissionDenied": "Si ou te refize pèmisyon notifikasyon deja, ou dwe aktive yo nan paramèt aparèy ou an.",
+    "openDeviceSettings": "Louvri paramèt aparèy la",
+    "loadFailedTitle": "Chajman echwe",
+    "loadFailedDescription": "Nou pa t ka chaje paramèt notifikasyon yo.",
+    "permissionRequiredTitle": "Pèmisyon nesesè",
+    "permissionRequiredDescription": "Tanpri aktive notifikasyon yo nan aplikasyon Paramèt aparèy ou an, anba Mera.",
+    "setupFailedTitle": "Konfigirasyon echwe",
+    "setupFailedDescription": "Nou pa ka enskri pou notifikasyon push. Tanpri eseye ankò.",
+    "enabledTitle": "Notifikasyon aktive",
+    "enabledDescription": "Ou pral resevwa mizajou nouvèl pèsonalize kounye a!",
+    "disabledTitle": "Notifikasyon dezaktive",
+    "disabledDescription": "Ou p ap resevwa notifikasyon push ankò.",
+    "updateFailedTitle": "Mizajou echwe",
+    "updateFailedDescription": "Nou pa t ka dezaktive notifikasyon yo. Tanpri eseye ankò.",
+    "saveFailedTitle": "Anrejistreman echwe",
+    "saveFailedDescription": "Nou pa t ka sove preferans ou yo. Tanpri eseye ankò.",
+    "savedInline": "Anrejistre",
+    "selectedLabel": "Chwazi",
+    "format24h": "24h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Yon enfòmasyon retire",
+    "factRemovedBody": "Mera pa t jwenn sijè nouvèl pou \"{{statement}}\", kidonk li retire enfòmasyon sa a. Li p ap itilize ankò nan chat oswa nan Feed ou. Ou ka remete li ak yon lòt fason pou di l.",
+    "factRemovedAction": "Remete l",
+    "factRemovedDraft": "Sonje sa sou mwen: {{statement}}"
+  },
+  "language": {
+    "title": "Lang",
+    "restartRequired": "Redemaraj aplikasyon an nesesè",
+    "restartDescription": "Aplikasyon an bezwen redemare pou aplike chanjman lang lan.",
+    "restart": "Redemare kounye a",
+    "later": "Pita",
+    "translationUnavailableTitle": "Tradiksyon pa disponib",
+    "translationUnsupportedOnThisIos": "Vèsyon iOS ou a pa ka tradui an {{language}}, kidonk nou montre angle a. Mete iOS ajou pou aktive l.",
+    "switchingCancel": "Sispann chanje lang lan",
+    "switchFailedTitle": "Nou pa t ka chanje an {{language}}",
+    "switchFailedBody": "Pakè tradiksyon {{language}} la pa t ka prepare, kidonk ou toujou ap itilize {{previous}}. Li ka toujou ap telechaje. Eseye ankò nan yon ti moman.",
+    "switchTimedOutBody": "Prepare {{language}} pran twòp tan, kidonk ou toujou ap itilize {{previous}}. Telechajman an ka fini nan background. Eseye ankò talè.",
+    "switchUnsupportedBody": "Vèsyon iOS sa a pa ka tradui an {{language}}, kidonk ou toujou ap itilize {{previous}}.",
+    "switchDeviceUnsupportedBody": "Aparèy sa a pa ka tradui atik nouvèl nan okenn lang, kidonk aplikasyon an ap itilize angle. {{language}} ta kite atik yo san tradui.",
+    "translationUnavailableOnThisDevice": "Aparèy sa a pa ka tradui atik nouvèl an {{language}}. Nou montre angle an plas.",
+    "phoneGuideBody": "Ou pa ka tradui atik yo nan lang ou? Premyèman, ajoute lang lan nan paramèt telefòn ou.",
+    "phoneGuideWatch": "Gade"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Verifye atestasyon",
+    "attestationVerifyButton": "Lanse verifikasyon",
+    "attestationVerifying": "Ap verifye…",
+    "attestationRerun": "Relanse",
+    "attestationVerdictFailed": "Verifikasyon echwe",
+    "attestationVerdictIncomplete": "Pa konplètman verifye",
+    "attestationVerdictVerified": "Verifye",
+    "attestationVerdictFailedDetail": "Gen yon bagay ki pa t tcheke. Done ou yo toujou chifre, men yo pa t ka konfime materyèl la.",
+    "attestationVerdictIncompleteDetail": "Tout tès nou fè yo pase. Gen kèk tès ki pa fèt ditou, e yo make anba a kòm pa verifye.",
+    "attestationError": "Nou pa t ka jwenn rapò atestasyon an. Verifye koneksyon ou epi eseye ankò.",
+    "attestationNotRunYet": "Poko lanse.",
+    "attestationFailOpenNotice": "Rezilta sa yo montre pou transparans e yo pa bloke anyen pou kounye a.",
+    "attestationCheckQuoteStructure": "Quote a byen fòme Intel TDX",
+    "attestationCheckReportDataKey": "Kle chifreman an mete andedan quote a",
+    "attestationCheckFreshness": "Quote a fre (se pa yon repetisyon)",
+    "attestationCheckSigningAlgo": "Algoritm siyati a koresponn ak kle a",
+    "attestationCheckQeReportSignature": "Quoting enclave a siyen pa Intel",
+    "attestationCheckAttestationKeyBinding": "Kle siyati a lye ak quoting enclave a",
+    "attestationCheckQuoteSignature": "Siyati quote a valid",
+    "attestationCheckPckChain": "Chèn sètifika Intel la valid",
+    "attestationCheckRootCaPin": "Chèn nan kòmanse ak sètifika rasin Intel la",
+    "attestationCheckTcbStatus": "Nivo patch platfòm nan ajou",
+    "attestationCheckGpuAttestation": "Atestasyon GPU",
+    "attestationNotCheckedLabel": "pa verifye",
+    "attestationGpuNotice": "Rezilta siyen NVIDIA a montre GPU NVIDIA orijinal yo reponn tès sa a. Li pa montre GPU sa yo konekte ak materyèl sekirize a.",
+    "attestationScopeNotice": "Sa a verifye IA nan nwaj Mera itilize kounye a. Yon rezilta bon isit la pa kouvri tout demann Mera fè.",
+    "title": "Pwotokòl Mera",
+    "webSearchTitle": "Rechèch wèb nan chat",
+    "extractedMetadataPanelHeading": "Metadone ekstrè",
+    "extractedMetadataEventTypeLabel": "Kalite evènman",
+    "extractedMetadataPlacesLabel": "Kote",
+    "extractedMetadataEntitiesLabel": "Antite",
+    "extractedMetadataCaption": "Entèlijans atifisyèl la retire li, se pa yon reyalite verifye",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "Chip A15 oswa pi nouvo",
+    "modeUpdatedOnDeviceTitle": "Chanje pou sou telefòn nan",
+    "modeUpdatedOnDeviceDescription": "Mera AI mache sou telefòn ou kounye a. Nouvèl yo toujou soti sou sèvè Mera yo.",
+    "modeUpdatedCloudTitle": "Chanje pou nwaj la",
+    "modeUpdatedCloudDescription": "Mera Pwotokòl la itilize nwaj ki chifre bout an bout kounye a.",
+    "settingUpdateFailedTitle": "Mizajou echwe",
+    "settingUpdateFailedDescription": "Nou pa t rive mete ajou mòd tretman an. Tanpri eseye ankò.",
+    "deleteFailedTitle": "Nou pa t ka efase",
+    "deleteFailedDescription": "Modèl la pa t efase. Eseye ankò.",
+    "loadFailedDescription": "Nou pa t rive chaje paramèt Mera Pwotokòl yo.",
+    "loadFailedTitle": "Chajman echwe",
+    "speedTitle": "Vitès sou aparèy sa a",
+    "speedResetNote": "Mezire pandan dènye senkwonizasyon ou an. Li efase lè aplikasyon an rekòmanse.",
+    "bgRefreshTitle": "Aktyalizasyon nan background",
+    "bgRefreshCloudIos": "Mera jwenn nouvo atik pandan aplikasyon an fèmen epi li kòmanse klase yo pou ou. Telefòn ou a deside ki lè sa rive. Li ka pa mache nan Mòd Ekonomi Batri oswa lè Background App Refresh etenn. Li itilize yon ti batri ak done, ak yon pati nan lekti chak jou Mera fè pou ou. Sa pa chanje Backup la. Pa gen anyen ki pataje pi lwen pase sa Mera deja itilize lè aplikasyon an louvri.",
+    "bgRefreshCloudAndroid": "Mera jwenn nouvo atik pandan aplikasyon an fèmen epi li kòmanse klase yo pou ou. Telefòn ou a deside ki lè sa rive. Li ka pa mache lè Economizer Batri a limen. Li itilize yon ti batri ak done, ak yon pati nan lekti chak jou Mera fè pou ou. Sa pa chanje Backup la. Pa gen anyen ki pataje pi lwen pase sa Mera deja itilize lè aplikasyon an louvri.",
+    "bgRefreshOnDevice": "Mera jwenn nouvo atik pandan aplikasyon an fèmen. Telefòn ou klase yo lè ou louvri aplikasyon an. Li itilize yon ti batri ak done. Sa pa chanje Backup la.",
+    "cantRun": "Telefòn sa a pa ka fè l",
+    "chatGroup": "Chat",
+    "encrypted": "Chifre. Mera pa ka li l.",
+    "webSearchShort": "Se sèlman mo rechèch yo ki soti sou telefòn ou, pase nan sèvè Mera a. Motè rechèch la pa janm konnen kilès ou ye.",
+    "whileClosed": "Pandan Mera fèmen",
+    "modelRowReady": "{{name}}, {{size}}, telechaje",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Lisans: Apache 2.0",
+    "downloadAction": "Telechaje ({{size}})",
+    "downloadingOf": "Ap telechaje {{done}} sou {{total}} GB",
+    "cancelDownloadAction": "Anile telechajman an",
+    "tryAgain": "Eseye ankò",
+    "cellularTitle": "Telechaje sou done mobil?",
+    "cellularBody": "Sa a itilize {{size}} done.",
+    "cellularConfirm": "Telechaje",
+    "cellularWait": "Tann Wi-Fi",
+    "freeUpToDownload": "Libere {{size}} pou telechaje.",
+    "errorFinish": "Telechajman an pa fini. Eseye ankò.",
+    "errorFile": "Yon pati nan telechajman an pa rive kòrèkteman. Eseye ankò.",
+    "errorSpace": "Pa gen ase espas. Libere {{size}} epi eseye ankò.",
+    "speedRanking": "Klasman: {{seconds}} s pou chak atik",
+    "speedNotes": "Rezon: {{seconds}} s pou chak atik",
+    "nativeDeviceNotEligible": "Telefòn sa a pa sipòte {{name}}.",
+    "nativeNotEnabled": "Ouvri {{name}} nan Paramèt yo pou itilize l.",
+    "nativeNotReady": "{{name}} toujou ap prepare. Eseye pita.",
+    "nativeAppLanguage": "{{name}} pa sipòte lang Mera a pou kounye a.",
+    "nativeDeviceLanguage": "{{name}} pa sipòte lang telefòn sa a pou kounye a.",
+    "nativeOsTooOld": "{{name}} bezwen yon vèsyon pi resan lojisyèl telefòn sa a.",
+    "nativeUnknown": "{{name}} pa disponib kounye a.",
+    "speedLoad": "Tan chajman: {{seconds}} s",
+    "speedRefused_one": "{{name}} refize {{count}} demann",
+    "speedRefused_other": "{{name}} refize {{count}} demann yo",
+    "modelsWaitingNative": "Mera itilize nwaj prive jiska {{name}} pare.",
+    "relevanceTitle": "Modèl pètinans Mera",
+    "modelQueued": "Ap tann pou telechaje",
+    "deleteModelTitle": "Efase {{name}}?",
+    "deleteRelevanceBody": "Sa a retire l ({{size}}) sou telefòn sa a. Mera pral itilize nwaj prive a.",
+    "nativeNeedsUpdate": "{{name}} bezwen yon mizajou sistèm. Chèche mizajou nan Paramèt yo.",
+    "builtInReady": "Pare sou telefòn sa a",
+    "builtInRequirement": "{{name}} sou telefòn sa a",
+    "notesGroup": "Rezon",
+    "skipNotesTitle": "Sote rezon yo",
+    "skipNotesHelp": "Mera klase nouvèl ou yo san li pa ekri poukisa chak atik nan Feed ou a. Nouvo atik yo parèt pi vit.",
+    "fallbackNoticeTitle": "Mera itilize nwaj prive pou kounye a",
+    "fallbackNoticeBody": "Sou telefòn sa a pa disponib kounye a. Louvri Paramèt, answit Mera Pwotokòl, pou wè poukisa.",
+    "howRuns": "Kijan Mera mache",
+    "helpLabel": "Sou {{topic}}",
+    "inUseCloud": "Mera itilize nwaj prive jiskaske sa a fin konfigire.",
+    "onPhoneIntro": "Mera AI mache sou telefòn sa a, ak lekti san limit.",
+    "stepModelTitle": "Mera AI pou telefòn sa a",
+    "stepOnTitle": "Mache sou telefòn sa a",
+    "stepChatTitle": "Chat Mera",
+    "turnOn": "Ouvri",
+    "chatInCloudTitle": "Itilize nwaj prive pou chat",
+    "chatInCloudNote": "Yon modèl ki pi fò pou chat, ak rechèch web ak verifikasyon fè. Li mache nan nwaj prive, chifre, kidonk Mera pa ka li l. Feed ou a rete sou telefòn sa a.",
+    "webSearchLine": "Se sèlman mo rechèch yo ki soti sou telefòn ou.",
+    "helpWebSearchOff": "Si ou etenn sa a, chat Mera pa pral fè rechèch sou entènèt.",
+    "skipNotesLine": "Nouvo atik yo parèt pi vit.",
+    "bgRefreshLine": "Jwenn nouvo atik pandan Mera fèmen.",
+    "cantRunHelpTitle": "Sa Sou telefòn sa a bezwen",
+    "cantRunHelpIntro": "Sou telefòn sa a bezwen tout bagay sa yo. Mera kontinye mache nan nwaj prive.",
+    "thisPhoneValue": "Telefòn sa a: {{value}}",
+    "checkMet": "satisfè",
+    "checkNotMet": "pa satisfè",
+    "helpModesCloud": "Nwaj prive: Mera AI mache sou sèvè sekirize ki chifre, kidonk Mera pa ka li done ou yo. Plan ou a fikse konbyen Mera li chak jou.",
+    "helpModesPhone": "Sou telefòn sa a: Mera AI mache sou telefòn ou, epi lekti a san limit. Nouvèl yo toujou soti sou sèvè Mera yo. Sa a an Beta.",
+    "helpModesVerify": "Verifye atestasyon tcheke siyati Intel sou rapò nwaj la, epi done ou yo chifre ak kle ki nan rapò sa a.",
+    "attestationCheckDeployedSoftware": "Proxy an korespond ak konfigirasyon piblik NEAR la",
+    "attestationDeployedSoftwareNotice": "Sa montre ki imaj proxy NEAR di li enstale. Li pa montre sa lojisyèl sa a fè ak done ou yo.",
+    "attestationStatusPassed": "reyisi",
+    "attestationStatusFailed": "echwe",
+    "attestationModelError": "Nou pa t rive jwenn rapò modèl sa a.",
+    "attestationDetailsTitle": "Detay",
+    "attestationDetailCheckedAt": "Tcheke nan",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Kle chifreman",
+    "attestationDetailAlgorithm": "Algoritm",
+    "attestationDetailComposeHash": "Hash Compose",
+    "attestationDetailOsImageHash": "Hash imaj OS (rapòte, pa tcheke)",
+    "attestationDetailPatchLevel": "Nivo patch platfòm nan",
+    "attestationDetailGpuCount": "GPU yo",
+    "attestationDetailProxyImage": "Imaj proxy",
+    "attestationDetailComposeFile": "Fichye compose",
+    "attestationDetailComposeTag": "Tag compose",
+    "attestationDetailComposeCommit": "Commit compose",
+    "attestationCopyDetails": "Kopye detay yo",
+    "attestationCopied": "Kopye",
+    "providers": {
+      "openA11y": "Louvri sit {{provider}} an"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Ekspòte istorik lekti",
+    "exportHistoryDescription": "30 dènye jou yo nan fòma JSON: atik, piblikasyon, ak tan mwayen ant piblikasyon an ak lekti a",
+    "exportHistorySubject": "Istorik lekti Mera mwen (JSON)",
+    "exporting": "Ap ekspòte…",
+    "exportHistoryEmptyTitle": "Pa gen anyen pou ekspòte toujou",
+    "exportHistoryEmptyDescription": "Ou pa lekti okenn atik nan 30 dènye jou yo.",
+    "factsModalDescription": "Sa a efase reyalite ou ajoute yo ak sijè ki soti nan yo. Kote ki sove ak reyalite ou yo ale tou. Kote ou ajoute pou kont ou rete. Reyalite ou yo sere sou aparèy sa a, pa sou sèvè Mera yo. Fraz sijè yo voye lè ou pran nouvèl epi yo sere sou sèvè nou yo san ID itilizatè, konsa pa gen anyen ki montre se pa ou yo te ye. Flux atik ou an efase tou, paske li fèt ak sijè sa yo.",
+    "viewingHistoryModalDescription": "Sa a efase jounal lokal atik ou louvri yo. Kat “Piblikasyon ou te ap li” nan tab Sous yo ak istorik pa piblikasyon an ap retounen vid. Istwa ou te li yo ka parèt ankò nan Flux ou an. Pa gen lòt bagay ki afekte, epi okenn done sèvè pa touche, paske sèvè Mera yo pa janm te gen done sa a.",
+    "deletedTitle": "Done efase",
+    "deletedDescription": "Done ou chwazi yo efase avèk siksè.",
+    "errorTitle": "Erè",
+    "errorDescription": "Pa t rive efase done yo. Tanpri eseye ankò.",
+    "keeps": {
+      "title": "Sa Mera kenbe sou ou",
+      "plan": "Plan ou an. Dokiman fakti ki soti nan App Store oswa Google Play yo kenbe jouk lalwa mande sa.",
+      "signInRecordIos": "Yon dosye koneksyon pou telefòn sa a, efase ak kont ou an. Verifikasyon Apple pou konfime aplikasyon an se vre pa kenbe.",
+      "signInRecordAndroid": "Yon dosye koneksyon pou telefòn sa a, pa ID telefòn ou an, efase ak kont ou an. Verifikasyon Google pou konfime aplikasyon an se vre pa kenbe.",
+      "signInRecordGeneric": "Yon dosye koneksyon pou telefòn sa a, efase ak kont ou an. Verifikasyon Apple oswa Google pou konfime aplikasyon an se vre pa kenbe.",
+      "usage": "Konbyen tèks chifre Mera voye pou yo li pou ou chak jou ak nan konbyen demann (pa janm tèks la menm), konbyen atik ki te voye sou telefòn sa a chak jou, ki lè ou rive limit lekti chak jou plan ou an, ak ki jou ou te itilize Mera. Kenbe pandan 90 jou. Koneksyon yo pa kenbe adrès IP ni detay navigatè.",
+      "topics": "Fraz sijè yo, sere selon tèks yo sèlman san anyen ki lye yo ak ou, epi yo efase apre 14 jou san yo pa itilize.",
+      "privacyLink": "Li politik konfidansyalite a"
+    },
+    "backupHint": "Yon kopi chifre, pou yon telefòn nouvo pa kòmanse ak zewo",
+    "clearHistoryHint": "Sou telefòn sa a",
+    "clearHistoryTitle": "Efase istorik lekti",
+    "clearProfileHint": "Reyalite ou yo, sijè yo ak kote ki sove ak yo",
+    "clearProfileTitle": "Efase profil",
+    "deleteAccountHint": "Kont ou ak tout bagay Mera kenbe sou telefòn sa a. Yon abònman nan magazen an kontinye jouk ou anile l nan App Store oswa Google Play. Sa a pa ka defèt.",
+    "deleteGroup": "Efase",
+    "exportHint": "30 dènye jou yo, nan fòma JSON",
+    "intro": "Fè kopi sa Mera kenbe sou telefòn sa a, gade l, pran l avè ou, oswa efase l.",
+    "lookAndTake": "Gade epi pran",
+    "askBeforeTopicDelete": "Mande anvan ou efase yon sijè",
+    "askBeforeTopicDeleteHint": "Mera mande ou konfime chak fwa ou efase yon sijè nan youn nan reyalite ou yo.",
+    "exportHistoryWindowNote_one": "Ekspòtasyon sa a kouvri sèlman {{count}} jou lekti ki pi resan. Antre ki pi ansyen yo efase otomatikman sou aparèy sa a epi yo pa janm te voye sou sèvè Mera yo.",
+    "exportHistoryWindowNote_other": "Ekspòtasyon sa a kouvri sèlman {{count}} jou lekti ki pi resan yo. Antre ki pi ansyen yo efase otomatikman sou aparèy sa a epi yo pa janm te voye sou sèvè Mera yo.",
+    "meterTitle": "Done sou telefòn sa a",
+    "meterLine": "Mera itilize {{used}}. {{free}} lib sou telefòn sa a.",
+    "meterUsedOnly": "Mera itilize {{used}}.",
+    "meterDatabase": "Atik ak profil",
+    "meterBackup": "Kopi sovgad"
+  },
+  "backup": {
+    "title": "Sovgad",
+    "errorTitle": "Gen yon erè",
+    "errorDescription": "Sa pa t mache. Tcheke koneksyon ou epi eseye ankò.",
+    "working": "Ap travay…",
+    "continue": "Kontinye",
+    "offDescription": "Yon kopi chifre pwofil ou, atik ak istorik ou sove yo, pou yon telefòn nouvo pa kòmanse ak zewo. Se kòd rekiperasyon ou sèlman ki ka louvri l.",
+    "adoptTitle": "Antre kòd rekiperasyon ou an",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Kòd sa a pa bon",
+    "codeWrong": "Tcheke l ankò. Chak karaktè enpòtan, sof espas ak lèt majiskil.",
+    "codeTitle": "Kòd rekiperasyon ou",
+    "codeDescription": "Ekri l epi kenbe l yon kote ki an sekirite. Se sèl bagay ki ka louvri sovgad ou an. Si ou pèdi l, pèsonn pa ka rekipere done ou yo, menm nou pa.",
+    "shareCode": "Pataje oswa sove kòd la",
+    "codeSaved": "Mwen sove kòd rekiperasyon mwen an",
+    "whereTitle": "Ki kote pou kenbe l",
+    "whereDescription": "Kopi a chifre nan tou de ka. Sa a sèlman deside ki moun ki kenbe l.",
+    "icloud": "iCloud",
+    "icloudReady": "Itilize espas iCloud ou",
+    "icloudUnavailable": "Konekte ak iCloud sou aparèy sa a pou itilize sa a",
+    "icloudHiddenFolder": "Nan espas prive iCloud aplikasyon an, pa nan dosye iCloud Drive ou yo",
+    "drive": "Google Drive",
+    "driveReady": "Itilize espas Google Drive ou",
+    "driveConnect": "Tape pou konekte kont Google ou an",
+    "driveHiddenFolder": "Nan espas kache aplikasyon Drive a. Ou pa pral wè l nan dosye ou yo, sèlman anba paramèt Drive, Jere aplikasyon yo.",
+    "driveFailedTitle": "Pa t rive konekte Google Drive",
+    "driveFailed": "Google pa t kapab konekte ou. Eseye ankò nan yon ti moman.",
+    "driveMisconfigured": "Koneksyon Google pa konfigire pou vèsyon aplikasyon sa a.",
+    "drivePlayServices": "Aparèy sa a bezwen yon vèsyon ajou Google Play services pou itilize Drive.",
+    "whenTitle": "Konbyen fwa",
+    "cadence": {
+      "off": "Etenn",
+      "daily": "Chak jou",
+      "weekly": "Chak semèn",
+      "manual": "Sèlman lè mwen tape"
+    },
+    "cadenceHint": {
+      "daily": "Anviron yon fwa chak jou, anjeneral nan nwit",
+      "weekly": "Anviron yon fwa chak semèn, anjeneral nan nwit",
+      "manual": "Pa gen anyen ki mache pou kont li"
+    },
+    "statusProvider": "Ap sove sou {{provider}}",
+    "statusLast": "Dènye sovgad {{when}}",
+    "statusNever": "Pa gen okenn sovgad ki sove ankò",
+    "statusStale": "Dènye sovgad ou an gen {{days}} jou. Sove yon nouvo kopi.",
+    "runNow": "Sove kounye a",
+    "runNowHint": "Sèvi ak sa si sovgad otomatik la pa t kouri",
+    "restore": "Restore soti nan yon sovgad",
+    "restoreEmpty": "Pa jwenn okenn sovgad isit la. Si ou te itilize yon lòt kont Google oswa iCloud avan, konekte ak sa a.",
+    "restoreConfirmTitle": "Ranplase done sou aparèy sa a?",
+    "restoreConfirmDescription": "Reyalite ou yo, sijè yo, atik ou sove yo ak istorik lekti sou telefòn sa a pral ranplase pa sa ki nan sovgad la. Chat ou yo rete jan yo ye. Ou pa ka defè sa a. Kont ou ak abònman ou pa afekte.",
+    "restoreConfirmAction": "Ranplase",
+    "turnOff": "Etenn sovgad la",
+    "turnOffConfirm": "Sovgad yo sispann epi aparèy sa a bliye kòd rekiperasyon ou an. Kopi ou deja sove yo rete kote yo ye, epi ou pral bezwen kòd ou ekri a pou louvri yo ankò.",
+    "turnOffAction": "Etenn",
+    "doneTitle": "Sovgad fini",
+    "doneDescription_one": "{{count}} atik sove.",
+    "doneDescription_other": "{{count}} atik sove.",
+    "restoredTitle": "Restorasyon fini",
+    "restoredDescription_one": "{{count}} atik retabli sou aparèy sa a.",
+    "restoredDescription_other": "{{count}} atik retabli sou aparèy sa a.",
+    "backgroundRestricted": "Aktualizasyon nan background la fèmen, kidonk sovgad yo pa ka kouri poukont yo. Itilize Sovgade kounye a, oswa louvri l nan paramèt aparèy ou.",
+    "restoreWhereTitle": "Ki kote sovgad ou a ye",
+    "restoreWhereDescription": "Chwazi kote ou te sove l. Ou ap wè sa ki nan l anvan anyen ranplase.",
+    "restartNeeded": "Done ou yo retounen. Fèmen epi louvri aplikasyon an pou wè yo.",
+    "statusFromCloud": "Dènye sovgad {{when}}, jwenn nan {{provider}}",
+    "statusFailed": "Dènye sovgad la echwe {{when}}",
+    "accepted": "Aksepte",
+    "change": "Chanje",
+    "codeSavedHint": "Sove. Tape Montre pou wè l ankò.",
+    "finish": "Fini konfigirasyon an",
+    "foundDate": "Sovgad soti nan {{date}}",
+    "foundIn": "Jwenn nan {{place}}",
+    "restoreBody": "Nouvo telefòn? Retabli yon sovgad ou te fè deja. Ou bezwen kòd rekiperasyon li.",
+    "restoreCodeHint": "Kòd ou te ekri lè ou te konfigire sovgad la.",
+    "restoreReplaces": "Sa ranplase profil, atik ki sove yo ak istorik sou telefòn sa a.",
+    "restoringHint": "Kite Mera louvri sou Wi-Fi. Sa pran yon minit oswa de.",
+    "restoringTitle": "N ap retabli done ou yo",
+    "schedule": "Orè: {{cadence}}",
+    "show": "Montre",
+    "startRestoring": "Kòmanse restorasyon",
+    "stepSaved": "Sove",
+    "where": "Kote",
+    "restoreSourceIcloud": "Sovgad ki fèt sou yon iPhone konekte ak iCloud sa a",
+    "restoreSourceDrive": "Sovgad ki fèt sou nenpòt telefòn, iPhone oswa Android"
+  },
+  "preferences": {
+    "notifications": "Notifikasyon",
+    "meraProtocol": "Pwotokòl Mera",
+    "privacyPolicy": "Politik konfidansyalite",
+    "termsOfService": "Kondisyon sèvis",
+    "contentPolicy": "Politik kontni",
+    "support": "Pale ak sipò",
+    "faq": "FAQ",
+    "reportBug": "Siyale yon bug",
+    "deleteAccount": "Efase kont",
+    "logout": "Dekonekte",
+    "signOutModalTitle": "Dekonekte",
+    "signOutConfirm": "Si ou dekonekte, sa efase tout sa ki sere sou aparèy sa a: atik ki sove yo, istorik lekti a, istwa ou swiv yo ak pèsonalizasyon an. Ou pral bezwen konekte ankò pou itilize Mera.",
+    "signOut": "Dekonekte",
+    "continue": "Kontinye",
+    "finalConfirmation": "Konfimasyon final",
+    "absolutelySure": "Ou sèten nèt?",
+    "yesDeleteAccount": "Wi, efase kont lan",
+    "deletionFailedTitle": "Efasman echwe",
+    "deletionFailedDescription": "Te gen yon pwoblèm pandan n ap efase kont ou an. Tanpri eseye ankò.",
+    "deleteAccountConfirmGrace": "Kont ou an pral pwograme pou efasman, epi yo pral efase l nèt apre 30 jou. Telefòn sa a pa ka konekte ankò. Ou pa ka defè sa.",
+    "deleteAccountWarningGrace": "⚠️ Apre 30 jou, done kont ou yo pral retire pou toujou. Dosye fakti yo gade pou 8 ane apre dènye chanjman yo, pou kontablite. Ou pa ka defè sa.",
+    "finalConfirmationBodyGrace": "Sa pwograme kont ou an pou efasman pèmanan nan 30 jou.",
+    "accountDeletionScheduledTitle": "Efasman pwograme",
+    "accountDeletionScheduledDescription": "Kont ou an pral efase pou toujou nan 30 jou.",
+    "signedOutTitle": "Dekonekte",
+    "signedOutDescription": "Ou dekonekte avèk siksè.",
+    "logoutFailedTitle": "Dekonèksyon echwe",
+    "logoutFailedDescription": "Te gen yon pwoblèm pandan n ap dekonekte ou. Tanpri eseye ankò.",
+    "rateApp": "Nòt Mera News"
+  },
+  "settings": {
+    "groupHelp": "Èd",
+    "groupAccount": "Kont",
+    "languageRow": "Lang"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Fè efase",
+    "factDeletedDescription": "Fè a ak sijè li swiv yo retire.",
+    "deleteFailedTitle": "Efasman echwe",
+    "deleteFailedDescription": "Nou pa t ka efase fè a. Tanpri eseye ankò.",
+    "deleteFactTitle": "Efase fè a",
+    "deleteFactConfirm": "Ou sèten ou vle efase fè sa a?",
+    "deleteFactWarning": "Sijè li yo ak nouvèl yo jwenn pou yo ale tou, epi Mera sispann chache nouvèl sou li.",
+    "yesDelete": "Wi, efase",
+    "addTopic": "Ajoute sijè",
+    "addTopicDescription": "Tanpri tape sijè ou vle swiv pou fè sa a. Aplikasyon an jwenn nouvèl ki baze sou sijè ou a, epi li konprann si li gen rapò ak fè a.",
+    "addTopicPlaceholder": "egzanp: Regilasyon IA nan Ewòp",
+    "adding": "N ap ajoute...",
+    "generateMoreTopicsFailedTitle": "Kreyasyon sijè echwe",
+    "generateMoreTopicsFailedDescription": "Nou pa t ka kreye nouvo sijè. Tanpri eseye ankò.",
+    "starterPlan": "Plan Demaraj",
+    "individualPlan": "Plan Endividyèl",
+    "professionalPlan": "Plan Pwofesyonèl",
+    "retryTopicGeneration": "Eseye ankò"
+  },
+  "errors": {
+    "somethingWentWrong": "Gen yon pwoblèm",
+    "unexpectedError": "Nou te rankontre yon erè inatann. Tanpri eseye ankò.",
+    "failedToLoad": "Chajman echwe",
+    "errorLoadingContent": "Erè pandan chajman kontni an",
+    "networkError": "Nou pa ka konekte ak sèvè a. Tcheke koneksyon ou epi eseye ankò.",
+    "feedError": "Nou pa t ka chaje fil ou a. Tanpri eseye ankò.",
+    "accountRestricted": "Kont limite",
+    "accountRestrictedDescription": "Kont ou an limite. Tanpri kontakte sipò.",
+    "scoring": {
+      "offline": {
+        "title": "Ou pa konekte",
+        "message": "Nou pa ka rive nan sèvè a pou chwazi nouvèl pou ou. Tcheke koneksyon ou: fil ou a ap meteajou poukont li lè ou retounen sou entènèt."
+      },
+      "server": {
+        "title": "Sèvis pa disponib",
+        "message": "Nou pa t ka rive nan sèvis nouvèl la. Sa anjeneral pa dire lontan: n ap kontinye eseye epi fil ou a ap mete ajou poukont li."
+      },
+      "generic": {
+        "title": "Nou pa t ka mete fil ou a ajou",
+        "message": "Te gen yon pwoblèm pandan n ap chwazi nouvèl pou ou. N ap kontinye eseye: tire anba pou rafrechi si sa kontinye."
+      }
+    },
+    "accountRestrictedContact": "Voye mesaj bay sipò",
+    "networkErrorBody": "Nou pa ka konekte. Tanpri tcheke koneksyon entènèt ou.",
+    "networkErrorTitle": "Erè rezo"
+  },
+  "download": {
+    "modelDownloading": "N ap telechaje modèl Mera yo",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Telechajman fini",
+    "failedTitle": "Telechajman echwe",
+    "failedConnection": "Verifye koneksyon ou epi eseye ankò.",
+    "failedServer": "Serveur telechajman an gen yon pwoblèm. Eseye pita.",
+    "failedDamaged": "Telechajman an te domaje. Eseye ankò.",
+    "onDeviceReady": "Mera mache kounye a sou telefòn sa a.",
+    "failedSpace": "Pa gen ase espas sou telefòn sa a. Libere yon ti espas epi eseye ankò.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Modèl pertinans Mera a sou telefòn sa a kounye a."
+  },
+  "chat": {
+    "startingChat": "Ap kòmanse konvèsasyon...",
+    "loadingModel": "Ap chaje modèl IA a...",
+    "loadingModelProgress": "Ap chaje modèl IA a... {{percent}}%",
+    "reloadingModel": "Ap rechaje modèl IA a... {{percent}}%",
+    "inferenceError": "Nou gen pwoblèm pou rive nan sèvis Mera a kounye a. Tanpri eseye ankò nan yon moman.",
+    "send": "Voye",
+    "streamingLabels": {
+      "adaptingFeed": "Ap adapte fil nouvèl la",
+      "analyzing": "Ap analize",
+      "buildingProfile": "Ap bati pwofil",
+      "calibrating": "Ap kalibre",
+      "connectingDots": "Ap konekte pwen yo",
+      "contextualizing": "Ap mete nan kontèks",
+      "detectingPatterns": "Ap detekte modèl yo",
+      "discoveringThemes": "Ap dekouvri tèm yo",
+      "evaluatingSignals": "Ap evalye siyal yo",
+      "learningPreferences": "Ap aprann preferans yo",
+      "mappingInterests": "Ap kartografye enterè yo",
+      "optimizing": "Ap optimize",
+      "personalizing": "Ap pèsonalize",
+      "processing": "Ap trete",
+      "refiningTaste": "Ap rafine gou an",
+      "synthesizing": "Ap sentèz",
+      "tuningRelevance": "Ap ajiste pertinans",
+      "understanding": "Ap konprann",
+      "updatingModel": "Ap mete modèl la ajou",
+      "weighingTopics": "Ap peze sujè yo"
+    },
+    "hideKeyboard": "Kache klavye a",
+    "stop": "Kanpe",
+    "stopped": "Kanpe",
+    "replyLeakFallback": "Mwen konprann. Gen yon lòt bagay ou ta renmen ajoute?",
+    "replyProcessFallback": "Dezole, mwen pa t rive fè sa. Ou ka repete?",
+    "cloudOnlyNotice": "Sa a bezwen nwaj prive Mera a. Ou ka chanje nan Paramèt, anba Mera Protocol.",
+    "onDeviceBetaNote": "Sou telefòn sa a se Beta, kidonk repons yo ka pi dousman oswa mwens egzak.",
+    "statusWarming": "Ap chofe",
+    "statusReady": "Pare",
+    "statusError": "Erè",
+    "turnNoAnswer": "Mwen pa t kapab fè sa. Eseye mande l yon lòt fason.",
+    "turnFailed": "Sa a pa t fini. Eseye ankò.",
+    "tryingAgain": "Ap eseye ankò",
+    "factRemovedLine": "Mwen retire {{facts}} paske mwen pa t jwenn sijè nouvèl. Kisa ou ta vle mwen sove olye sa?",
+    "turnInterrupted": "Repons Mera a sispann lè ou kite aplikasyon an.",
+    "replyUnfinished": "Pa fini"
+  },
+  "personaChat": {
+    "introMessage": "Bonjou, mwen se Mera.\n\nDi m sou lavi ou: kote ou abite, sa ou fè, moun ou pran swen. Mwen pral jwenn nouvèl ki konsène ou. Nenpòt lòt bagay ou renmen, nou ka swiv yo kòm istwa.\n\nPataje kantite ou vle, ni anpil ni ti. Sa ou di m rete sou telefòn sa a. Pesonn pa gen aksè a done ou eksepte ou menm."
+  },
+  "floatingChat": {
+    "close": "Fèmen",
+    "title": "Mera",
+    "aboutThisStory": "SA KI NAN ISTWA SA A",
+    "earlierConversation": "Konvèsasyon anvan an",
+    "factSavedTitle": "Sove nan pèsonaj ou",
+    "factDeletedTitle": "Retire nan pèsonaj ou",
+    "factUpdatedTitle": "Preferans yo ajou",
+    "chipAddLocation": "Ajoute kote m abite",
+    "chipAddLocationMessage": "Mwen vle di ou kote m abite",
+    "chipShowFacts": "Montre fè mwen yo",
+    "chipShowFactsMessage": "Kisa ou konnen sou mwen kounye a?",
+    "chipHelpSetup": "Ede m konfigire",
+    "chipHelpSetupMessage": "Ede m konfigire pèsonaj mwen an",
+    "chipDataHandling": "Kijan done mwen yo trete?",
+    "chipDataHandlingMessage": "Kijan Mera trete done mwen yo?",
+    "newChat": "Nouvo konvèsasyon",
+    "inputPlaceholder": "Ekri yon mesaj...",
+    "viewPreviousMessages": "Gade mesaj anvan yo",
+    "requestUnblock": {
+      "button": "Mande debloke",
+      "pendingButton": "Ap tann revizyon",
+      "refreshButton": "Aktyalize",
+      "modalTitle": "Mande debloke kont",
+      "warningText": "Istwa konvèsasyon ki mennen nan blokaj sa a pral voye bay ekip nou an pou revize. Si yo jwenn vyolasyon an grav, kont ou ka fèmen. Tanpri eksplike sa ki te pase anba a.",
+      "feedbackPlaceholder": "Di nou sa ki te pase ak poukisa kont ou ta dwe debloke...",
+      "submit": "Voye demann nan",
+      "submitting": "Ap voye...",
+      "submittedConfirmation": "Demann ou an voye epi li ap tann revizyon. Nou pral re-tcheke estati ou lè ou tape Aktyalize.",
+      "alreadyPending": "Ou gen deja yon demann debloke ki ap tann revizyon.",
+      "error": "Nou pa t kapab voye demann ou an. Tanpri eseye ankò."
+    },
+    "topicGenFailed": "Nou pa t kapab jenere sijè pou sa a.",
+    "topicGenRetry": "Eseye ankò",
+    "aiUsageNoticeGeneral": "Mera ka fè erè, kidonk verifye nenpòt bagay ki enpòtan.",
+    "factDeletePendingTitle": "Va retire nan pèsonaj ou",
+    "saveAsWritten": "Sove jan m ekri l",
+    "factDeleteRemove": "Retire",
+    "factDeleteKeep": "Kenbe",
+    "factDeleteKept": "Pa t gen anyen ki retire.",
+    "topicsSavedHint": "Sijè yo sove! Di m plis sou lavi ou, oswa tape {{close}} pou kòmanse eksplore.",
+    "guidelinesAfter": ". Si li wè move itilizasyon, li kanpe kont ou jiskaske ou mande yon revizyon.",
+    "guidelinesBefore": "Ou ap pale ak Mera, yon IA, pa yon moun. Mera swiv ",
+    "guidelinesLink": "règ kontni yo",
+    "aiSubtitle": "Yon IA, pa yon moun",
+    "aboutTitle": "Sou Mera",
+    "mayMistakes": "Mera ka fè erè, kidonk verifye nouvèl enpòtan nan sous orijinal la.",
+    "cardWaitingHint": "Tape yon opsyon ki anwo a, oswa ekri oui",
+    "cardCancelled": "Dakò, pa t gen anyen ki chanje",
+    "changeUndone": "Anile",
+    "cardTapHint": "Tape yon opsyon ki anwo a."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Mwen pa vle atik tankou sa a: \"{{title}}\". Ede m ajiste sijesyon mwen yo.",
+    "intro": "Kisa mwen ka fè pou ou? Mwen ka eksplike poukisa ou resevwa sijesyon sa a, oswa ede ou jwenn pi bon yo.",
+    "introArticle": "Ki sa mwen ka fè pou ou? Mwen ka ede ou ajiste sijesyon nouvèl ou yo dapre atik sa a.",
+    "introLikeTuning": "Ou te renmen istwa sa a. Di m plis, epi m ap ajiste fil nouvèl ou a.",
+    "introDislikeTuning": "Ou pa t renmen istwa sa a. Di m poukisa, epi m ap ajiste fil nouvèl ou a.",
+    "chipWhy": "Poukisa mwen te resevwa sijesyon sa a?",
+    "chipWhyMessage": "Poukisa mwen te resevwa sijesyon sa a?",
+    "chipDontWant": "Mwen pa vle sijesyon sa a",
+    "chipDontWantMessage": "Mwen pa vle sijesyon sa a. Kisa nou ka chanje pou mwen sispann resevwa atik konsa?",
+    "chipMoreLikeThis": "Mwen vle plis konsa",
+    "chipMoreLikeThisMessage": "Mwen vle plis atik tankou sa a. Eske mwen ta dwe ajoute yon bagay nan pwofil mwen, oswa swiv li kòm yon istwa?",
+    "proposalTitle": "Chanjman pwopoze yo",
+    "expectedEffects": "Efè ki dwe genyen",
+    "proposalConfirm": "Wi, fè l",
+    "proposalCancel": "Pa kounye a",
+    "proposalApplied": "Chanjman yo aplike",
+    "proposalCancelled": "Anile",
+    "proposalExpired": "Pwopozisyon sa a pa aktif ankò",
+    "actionAddFact": "Ajoute yon fè",
+    "actionUpdateFact": "Mete fè a ajou",
+    "actionDeleteFact": "Retire yon fè",
+    "actionAddTopics": "Ajoute sijè",
+    "actionRemoveTopics": "Retire sijè",
+    "actionFeatureRequest": "Voye demann fonksyonalite a bay ekip Mera a",
+    "actionShowLessTopic": "Montre mwens yon sijè",
+    "actionShowMoreTopic": "Montre plis yon sijè",
+    "actionDownRank": "Desann yon sijè nan lis la",
+    "actionPublicationBoost": "Make yon piblikasyon Preferans",
+    "actionPublicationDeprioritize": "Montre mwens nan yon piblikasyon",
+    "actionPublicationMute": "Make yon piblikasyon Pa preferans",
+    "actionSourceScopeBoost": "Prefere sous nan yon peyi",
+    "actionSourceScopeDeprioritize": "Montre mwens nan sous yo nan yon peyi",
+    "actionSuppress": "Filtre yon fraz",
+    "actionPinTopic": "Rale yon sijè anlè",
+    "actionUnpinTopic": "Retire yon sijè nan tèt lis la",
+    "actionRetireTopic": "Retire yon sijè nèt",
+    "actionRetireSuppression": "Retire yon filtè",
+    "chooseOneHint": "Chwazi yon opsyon",
+    "actionSetFactPlaces": "Chanje kote nouvèl pou sa a soti"
+  },
+  "publicationVisits": {
+    "badge_one": "Ou vizite {{publication}} yon fwa nan 30 dènye jou yo",
+    "badge_other": "Ou vizite {{publication}} {{count}} fwa nan 30 dènye jou yo",
+    "tooltipA11y": "Konsènan istwa lekti a",
+    "tooltipIntro": "Mera swiv modèl lekti ou yo pou ou. Dosye sa a rete sou aparèy ou, epi sèvè Mera yo pa janm wè l.",
+    "tooltipLink": "Gade tout istwa lekti ou a isit la."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Anregistre",
+    "removedToastTitle": "Retire",
+    "saveAction": "Sove",
+    "removeAction": "Retire nan sove yo",
+    "savedToastMessage": "Ajoute nan Li pita",
+    "removedToastMessage": "Retire nan sove yo",
+    "emptyTitle": "Pa gen anyen sove ankò",
+    "archiveAction": "Arshive",
+    "moveToArchive": "Deplase nan Arsiv",
+    "moveToReadLater": "Deplase nan Li pita",
+    "movedToArchive": "Deplase nan Arsiv",
+    "movedToReadLater": "Deplase nan Li pita",
+    "archivedToastMessage": "Ajoute nan Arsiv",
+    "removeShort": "Retire"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Mizajou obligatwa",
+    "updateRequiredBody": "Tanpri mete Mera a nan dènye vèsyon an pou kontinye.",
+    "updateCta": "Mete ajou"
+  },
+  "feedback": {
+    "submitButtonLabel": "Voye",
+    "cancelButtonLabel": "Anile",
+    "messageLabel": "Deskripsyon",
+    "messagePlaceholder": "Ki bug la? Kisa ou te espere?",
+    "isRequiredLabel": "(obligatwa)",
+    "successMessageText": "Mèsi pou kòmantè ou!",
+    "addScreenshotButtonLabel": "Ajoute yon kaptire ekran",
+    "removeScreenshotButtonLabel": "Retire kaptire ekran an",
+    "captureScreenshotButtonLabel": "Pran yon kaptire ekran",
+    "errorTitle": "Erè",
+    "formError": "Tanpri ranpli tout chan obligatwa yo.",
+    "captureScreenshotError": "Pa t kapab pran kaptire ekran an.",
+    "genericError": "Pa t kapab voye kòmantè a akòz yon erè enprevi."
+  },
+  "observability": {
+    "title": "Obsèvabilite",
+    "noteTitle": "Done ou yo, sou aparèy ou",
+    "noteBody": "Ekran sa a li baz done Mera a dirèkteman sou aparèy ou. Se done ki konstwi fil nouvèl ou a, yo montre isit la pou wè epi pou deboge. Sèvè Mera yo pa stoke fè ou yo, istwa lekti ou a, oswa sijesyon ki soti nan yo.",
+    "noteExceptions": "Eksepsyon: pwofil kont ou (koneksyon, plan, notifikasyon, lang) senkronize ak kont Mera ou a, repons ou voye bay ekip Mera yo rete ak li, epi lè IA nan nyaj la aktive, fè ou yo chifre sou aparèy sa a anvan yo voye pou nòt ak verifikasyon sijè.",
+    "noteFooter": "Valè ki la yo brit epi yo se pou dyagnostik. Liy fil nouvèl yo efase tèt yo apre 48 èdtan. Ou ka efase fè ou yo, kach fil nouvèl la ak istwa gade a nan Jere Done yo.",
+    "articles": "Atik",
+    "relevant": "Enpòtan",
+    "unscored": "Pa nòte",
+    "scheduler": "Ordonnatè",
+    "dbTables": "Done ou yo",
+    "table": "",
+    "rowsStatus": "Konte",
+    "schedulerTasks": "Travay dèyè plan",
+    "task": "Travay",
+    "status": "Estati",
+    "lastRun": "Dènye kouri",
+    "progress": "Pwogrè",
+    "noTasksYet": "Pa gen travay anrejistre ankò",
+    "feed": "Fil nouvèl",
+    "feedFunnel": "Antonwa fil nouvèl la",
+    "protocol": "IA sou aparèy la",
+    "system": "Sistèm",
+    "settings": "Paramèt",
+    "noSettings": "Pa gen paramèt",
+    "notLoaded": "Pa chaje",
+    "never": "Jamè",
+    "running": "{{count}} ap kouri",
+    "failed": "{{count}} echwe",
+    "pending": "{{count}} an kous"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} sou {{total}} liy · {{cols}} kolòn",
+    "rowsAndCols": "{{rows}} liy · {{cols}} kolòn",
+    "tableEmpty": "Tablo a vid",
+    "loadMore": "Chaje {{count}} kap vini",
+    "allRowsLoaded": "Tout {{count}} liy yo chaje"
+  },
+  "sync": {
+    "fetchingTopics": "N ap jwenn nouvèl jodi a pou sijè ou yo…",
+    "checkingForUpdates": "N ap verifye si gen mizajou…",
+    "downloadingArticles": "N ap telechaje atik yo…",
+    "savingArticles": "N ap sove atik yo…",
+    "analyzingRelevance": "N ap analize ki atik ki enpòtan…",
+    "upToDate": "Fil nouvèl ou a alè",
+    "waitingForConnection": "N ap tann koneksyon an…",
+    "serverUnavailable": "Sèvè a pa disponib, n ap eseye ankò talè",
+    "sessionExpired": "Sesyon an fini, tanpri konekte ankò",
+    "noTopics": "Ajoute sijè pou wè nouvèl ou yo",
+    "storageFull": "Libere espas nan aparèy la epi eseye ankò",
+    "syncFailed": "Nou pa t kapab chaje dènye kontni yo. Tire pou rafrechi."
+  },
+  "personaAudit": {
+    "title": "Chanjman nan pwofil ou",
+    "empty": "Pa gen chanjman ankò. Lè Mera ajiste pwofil ou, chak chanjman pral parèt isit la.",
+    "revertedBadge": "Anile",
+    "revertConfirmTitle": "Anile chanjman sa a?",
+    "revertConfirmBody": "Sa a remete pwofil ou jan li te ye anvan chanjman an.",
+    "revertConfirmCta": "Anile",
+    "revertSuccessTitle": "Chanjman an anile",
+    "revertSuccessBody": "Pwofil ou tounen jan li te ye.",
+    "revertFailedTitle": "Nou pa t kapab anile",
+    "revertFailedBody": "Chanjman sa a pa ka anile kounye a.",
+    "sources": {
+      "nudge": "Sijesyon",
+      "chat": "Chat",
+      "feedback": "Kòmantè",
+      "digest": "Rezime",
+      "slider": "Manyèl",
+      "migration": "Konfigirasyon",
+      "user": "Ou",
+      "llm": "Deteke otomatikman",
+      "unknown": "Sistèm"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Ajiste pwa sijè a",
+      "setFactWeight": "Ajiste pwa enterè a",
+      "setLocationWeight": "Ajiste pwa kote a",
+      "addTopic": "Ajoute sijè",
+      "addNegativeTopic": "Bare sijè a",
+      "retireTopic": "Retire sijè",
+      "suppressTopic": "Kache sijè a",
+      "addSuppression": "Ajoute yon kache",
+      "setHighPriority": "Mete priyorite",
+      "setPublicationPref": "Preferans pou piblikasyon",
+      "nudgeSubscribePublication": "Sijesyon piblikasyon",
+      "nudgeBrowseRelated": "Sijesyon sijè ki gen rapò",
+      "reassignTopic": "Retabli sijè a nan lòt kote",
+      "mergeFacts": "Melanje enterè yo",
+      "revertChange": "Anile yon chanjman",
+      "unknown": "Chanjman pwofil",
+      "hygieneDeleteFact": "Retire yon enfòmasyon",
+      "addLocation": "Ajoute yon kote",
+      "deleteLocation": "Retire yon kote",
+      "retireSuppression": "Retire yon filt",
+      "setSourceScopePref": "Ajiste yon portre sous",
+      "migrateFact": "Pote yon enterè ale",
+      "setScoringOverride": "Ajiste jan nouvèl ou yo klase",
+      "setFactPlaces": "Chanje kote nouvèl la soti",
+      "setFactNewsStopped": "Sispann nouvèl pou yon enterè"
+    },
+    "summary": {
+      "added": "Ajoute {{name}}",
+      "removed": "Retire {{name}}",
+      "muted": "Bare {{name}}",
+      "countsMore": "{{name}} konte plis",
+      "countsLess": "{{name}} konte mwens",
+      "pinned": "Kole {{name}}",
+      "unpinned": "Dekole {{name}}",
+      "notInterested": "Pa enterese nan {{name}}",
+      "showingAgain": "Montre {{name}} ankò",
+      "moreFrom": "Plis nan {{name}}",
+      "cleared": "Efase paramèt ou pou {{name}}",
+      "moreSourcesFrom": "Plis sous nan {{name}}",
+      "fewerSourcesFrom": "Mwens sous nan {{name}}",
+      "clearedSourcesFrom": "Efase paramèt ou pou sous nan {{name}}",
+      "carriedOver": "Pote {{name}} ale",
+      "undone": "Anile {{change}}",
+      "placesSet": "Chanje kote nouvèl {{name}} soti",
+      "newsStopped": "Sispann nouvèl pou {{name}}",
+      "preferred": "Mete {{name}} kòm Prefere",
+      "notPreferred": "Mete {{name}} kòm Pa prefere",
+      "preferredSourcesFrom": "Mete sous nan {{name}} kòm Prefere"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Ajiste Mera pou gou ou",
+    "notificationBody": "Klasman Mera sou aparèy la pa t dakò ak pwòp jijman li {{count}} fwa dènyèman. Rekalibre pou bouche kare a.",
+    "recalibrateChip": "Rekalibre kounye a",
+    "chatIntro": "Mwen te ap doute sou jan m klase nouvèl ou yo dènyèman. Ou vle m rekalibre pou nòt mwen yo pi pre gou ou? Klike \"Rekalibre kounye a\" epi m ap ajiste l. Ou ka toujou anile l.",
+    "confirmChip": "Rekalibre kounye a",
+    "runningBody": "N ap rekalibre klasman ou an…",
+    "successTitle": "Rekalibre fini",
+    "successBody": "Mwen ajiste klasman mwen pou li pi pre gou ou.",
+    "noChangeBody": "Klasman ou an deja byen ajiste, pa bezwen chanjman.",
+    "failedBody": "Mwen pa t kapab fini rekalibre kounye a. M ap eseye ankò pita.",
+    "actionRecalibrate": "Re-ajiste nòt pètinans yo"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Pa janm montre piblikasyon sa a?",
+    "confirmMuteBody": "Ou p ap wè atik nan {{publication}} ankò. Ou ka anile sa nenpòt ki lè.",
+    "undoneTitle": "Chanjman an anile",
+    "followStory": "Swiv istwa sa a",
+    "confirmMuteBodyUnnamed": "Ou p ap wè atik nan piblikasyon sa a ankò. Ou ka anile sa nenpòt ki lè.",
+    "menu": {
+      "title": "Kisa ki pa bon nan istwa sa a?",
+      "again": "Lòt bagay?",
+      "pickAnother": "Chwazi yon lòt rezon, oswa tape Fini.",
+      "factSubtitle": "Mera montre sa akoz: {{fact}}",
+      "rowProfile": "Pwofil mwen bezwen yon chanjman",
+      "rowNotAbout": "Nouvèl sa a pa sou \"{{fact}}\"",
+      "rowPlace": "Mauvais kote pou mwen",
+      "rowSite": "Pwoblèm ak {{site}}",
+      "profileTitle": "Kisa ki bezwen chanje sou \"{{fact}}\"?",
+      "mattersLess": "Sa pa enpòtan pou mwen ankò",
+      "detailsWrong": "Detay mwen yo pa kòrèk oswa yo vye",
+      "lessTitle": "Konbyen nouvèl pou \"{{fact}}\"?",
+      "showLess": "Montre m mwens sa a",
+      "onlyBig": "Montre sèlman gwo nouvèl pou sa a",
+      "stopNews": "Sispann nouvèl pou sa a",
+      "placeTitle": "Ki kote nouvèl pou \"{{fact}}\" ta dwe soti?",
+      "placeNote": "Nouvèl sa a soti nan {{site}}, yon sit nan {{country}}.",
+      "anyCountry": "Nenpòt peyi bon",
+      "placeOnly": "{{place}} sèlman",
+      "chooseCountry": "Chwazi yon peyi",
+      "willRecheck": "Mera ap tcheke sa ankò",
+      "siteTitle": "Sou {{site}}",
+      "paywalled": "Mwen pa ka li l, li gen peyaj",
+      "noTrust": "Mwen pa fè konfyans ladan l",
+      "trustTitle": "Ou pa fè konfyans ak {{site}}",
+      "trustNever": "Pa janm montre {{site}}",
+      "hardToUse": "Sit la difisil pou itilize",
+      "reportTitle": "Eske ou vle Mera Labs konnen sou {{site}} tou?",
+      "reportYes": "Wi, voye l bay Mera Labs",
+      "reportNo": "Non mèsi",
+      "reportFootnote": "Se sèlman sit la ak rezon ou a ki voye. Pa gen anyen sou ou.",
+      "alsoTell": "Di Mera Labs tou",
+      "tellMera": "Di Mera",
+      "tellRoot": "Di l nan pwòp mo ou",
+      "tellProfile": "Di Mera sa ki chanje",
+      "tellPlace": "Non yon vil, eta oswa peyi",
+      "tellSite": "Di Mera sa ki pa t mache ak sit la",
+      "tellTrust": "Di Mera poukisa ou pa fè konfyans ladan l",
+      "tellReport": "Ajoute nenpòt bagay pou Mera Labs",
+      "answerMistake": "Nou note sa kòm erè Mera a",
+      "answerA11y": "{{row}}, reponn: {{answer}}",
+      "iconLabel": "Kisa ki pa bon nan nouvèl sa a?",
+      "iconGiven": "Kòmantè voye",
+      "toastSaved": "Kòmantè sove",
+      "prefillIntro": "Mera montre m yon nouvèl ki pa koresponn.",
+      "prefillWhat": "Sa ki te pa mache: {{reason}}",
+      "prefillStory": "Nouvèl soti nan: {{site}}, {{country}}, an {{language}}.",
+      "prefillChecked": "Verifye pa: {{scorer}}",
+      "scorerPhone": "telefòn sa a",
+      "scorerCloud": "nyaj Mera a",
+      "sheetHint": "Nou ranpli sa pou ou. Chanje nenpòt bagay, epi tape Voye.",
+      "sheetWhat": "Sa ki te pase",
+      "sheetNot": "Pa enkli: nouvèl la menm, reyalite ou, oswa kont ou.",
+      "toastChanges_one": "{{count}} chanjman sove",
+      "toastChanges_other": "{{count}} chanjman sove",
+      "toastMistakes_one": "Nou note erè Mera a",
+      "toastMistakes_other": "{{count}} erè Mera yo note",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Mwens pou sa a",
+      "answerBigOnly": "Gwo nouvèl sèlman",
+      "answerStopped": "Pa gen plis nouvèl pou sa a",
+      "answerPaywalled": "Peyaj",
+      "answerSent": "{{answer}} · Voye bay Mera Labs",
+      "toastMistakeCount_one": "{{count}} erè note",
+      "toastMistakeCount_other": "{{count}} erè note",
+      "prefillReasonNotAbout": "Nouvèl la pa koresponn ak enterè li te montre pou",
+      "prefillStoryNoLanguage": "Nouvèl soti nan: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Nouvèl soti nan: {{site}}, an {{language}}.",
+      "prefillStorySiteOnly": "Nouvèl soti nan: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Sijè m ap swiv",
+    "loading": "Ap chaje sijè yo…",
+    "generating": "Ap kreye sijè yo…",
+    "generateMore": "Kreye plis",
+    "generatingMore": "Ap kreye…",
+    "save": "Sove",
+    "discard": "Jete",
+    "discardConfirm": "Wi, jete",
+    "discardWarning": "Sa efase enfòmasyon an ak tout sijè li yo. Ou pa ka defè sa.",
+    "saveAll": "Sove tout ({{count}})",
+    "discardAll": "Jete tout",
+    "discardAllWarning_one": "Sa efase {{count}} enfòmasyon ak tout sijè li yo. Ou pa ka defè sa.",
+    "discardAllWarning_other": "Sa efase {{count}} enfòmasyon ak tout sijè yo. Ou pa ka defè sa.",
+    "delete": "Retire sijè a",
+    "undo": "Defè",
+    "settledTitle": "Sijè yo sove",
+    "settledSummary": "{{count}} sijè aktif pou enfòmasyon sa a.",
+    "discardedTitle": "Jete",
+    "discardedSummary": "Enfòmasyon sa a ak sijè li yo retire.",
+    "resolveBeforeContinuing": "Tanpri chwazi yon aksyon anvan ou kontinye."
+  },
+  "factChoice": {
+    "titleSingle": "Ajoute sa nan pèsonaj ou a?",
+    "titleChoose": "Ki sa ou te vle di?",
+    "add": "Ajoute",
+    "dismiss": "Pase",
+    "dismissedTitle": "Pa ajoute",
+    "dismissedSummary": "Pa gen anyen ki sove. Di Mera sa ou te vle di epi li ap eseye ankò.",
+    "expired": "Sa soti nan yon konvèsasyon ki pase, kidonk li pa ka ajoute ankò.",
+    "resolveBeforeContinuing": "Chwazi yon fason pou entèprete sa, oswa tape Pase, anvan ou kontinye.",
+    "addAll": "Ajoute tout ({{count}})",
+    "skipAll": "Pase tout",
+    "addAllA11y": "Ajoute tout {{count}} sijesyon yo",
+    "skipAllA11y": "Pase tout {{count}} sijesyon yo",
+    "titleReplace": "Eske w vle ranplase fakt sa a?",
+    "replace": "Ranplase",
+    "replacesLabel": "Ranplase",
+    "replacesTopics_one": "ak 1 sijè li a",
+    "replacesTopics_other": "ak {{count}} sijè li yo",
+    "replacesNoUndo": "Ranplase retire ansyen fakt la ak sijè li yo. Ou pa ka defè sa.",
+    "replacesLoading": "Nap verifye sa sa a ranplase",
+    "replacesUnavailable": "Mera pa ka montre sa sa a ta retire kounye a. Eseye ankò nan yon ti moman.",
+    "keepBoth": "Kenbe tou de",
+    "titleAlsoAdd": "Eske w vle ajoute sa tou?",
+    "pendingHint": "Chwazi yon opsyon anwo a, oswa ekri repons ou.",
+    "overlapsLabel": "Chevòche ak",
+    "overlapsReplaceNote": "Ranplase ta retire li ak sijè li yo.",
+    "replaceAll": "Ranplase tout",
+    "keepAll": "Kenbe tout",
+    "replaceAllA11y": "Ranplase ak tout {{count}} sijesyon yo",
+    "keepAllA11y": "Kenbe fakt ou yo epi ajoute tout {{count}} sijesyon yo"
+  },
+  "conflict": {
+    "title": "Posib konfli",
+    "newLabel": "Nouvo",
+    "existingLabel": "Ki deja la",
+    "keepBoth": "Kenbe tou de",
+    "keepBothPreview": "Tou de fakt yo rete nan pwofil ou.",
+    "replaceOld": "Ranplase ansyen an",
+    "replaceOldPreview": "Retire: {{statement}}",
+    "merge": "Fizyone nan yon sèl",
+    "mergePreview": "Yon sèl fakt: {{statement}}",
+    "dismiss": "Ignore",
+    "dismissPreview": "Pa gen chanjman.",
+    "mergeEditLabel": "Modifye fakt fizyone a",
+    "mergePlaceholder": "Deklarasyon fizyone a",
+    "mergeCancel": "Anile",
+    "mergeApply": "Aplike fizyon an",
+    "statusKeptBoth": "Te kenbe tou de fakt yo",
+    "statusReplaced": "Te ranplase ansyen fakt la",
+    "statusMerged": "Te fizyone nan yon sèl fakt",
+    "statusDismissed": "Te ignore"
+  },
+  "hygiene": {
+    "notificationTitle": "Netwaye pwofil ou?",
+    "notificationBody_one": "Mera jwenn {{count}} netwayaj pou pwofil ou.",
+    "notificationBody_other": "Mera jwenn {{count}} netwayaj pou pwofil ou.",
+    "reviewChip": "Revize",
+    "accept": "Aksepte",
+    "reject": "Ignore",
+    "effectTooBroad": "Diminye pwa fakt sa a pou li rale mwens istwa ki pa konsène w.",
+    "effectStaleTopic": "Retire sijè kalm sa a.",
+    "effectStaleFact": "Retire fakt sa a. Pa gen okenn nan sijè li yo ki aktif ankò.",
+    "effectIncoherentTopics": "Ranplase sijè sa yo ak pi bon sijè pou fakt sa a.",
+    "appliedTitle": "Netwayaj fèt",
+    "appliedBody": "Yo netwaye pwofil ou. Gade jounal chanjman yo pou revize.",
+    "applyFailedTitle": "Pa t ka aplike netwayaj la",
+    "applyFailedBody": "Tanpri eseye ankò pita.",
+    "effectLocationConflict": "Kenbe kote ki pi resan an epi retire pi ansyen an.",
+    "keepBoth": "Kenbe tou de",
+    "merge": "Fizyone",
+    "mergeNote": "Fizyone retire dezyèm fakt la. Sa pa ka defè.",
+    "titleDuplicate": "De fakt di prèske menm bagay la",
+    "titleIncoherentTopics": "Gen kèk sijè ki pa konvni ak fakt sa a",
+    "titleLocationConflict": "De kote pa dakò",
+    "titleStaleFact": "Yon fakt pa gen okenn sijè aktif ankò",
+    "titleStaleTopic": "Yon sijè vin kalm",
+    "titleTooBroad": "Yon fakt pote twòp bagay",
+    "titleFollowInstead": "Yon istwa pou swiv",
+    "effectFollowInstead": "Istwa ou swiv yo gratis, epi pa gen IA ki li yo.",
+    "keepFact": "Kenbe li kòm yon fakt",
+    "followInsteadTopicMoves": "Nouvo atik sou {{topic}} yo pral nan Istwa swiv yo olye nan Fil ou an.",
+    "followInsteadFactGoes": "{{fact}} pral kite pwofil ou, epi ou pa ka defè sa. Nouvo atik sou {{topic}} yo pral nan Istwa swiv yo.",
+    "followInsteadDoneTitle": "Ou swiv {{topic}}",
+    "followInsteadDoneBody": "Nouvo atik yo rive nan Istwa swiv yo.",
+    "followInsteadNotificationTitle": "Yon istwa pou swiv",
+    "followInsteadNotificationBody": "Mera jwenn yon bagay ki konvni ak Istwa swiv yo.",
+    "summary": {
+      "duplicate": "{{fact}} repete {{other}}",
+      "locationConflict": "{{fact}} ak {{other}} make de kote diferan",
+      "staleFact": "{{fact}} pa gen okenn sijè aktif ankò",
+      "tooBroad": "{{fact}} twò laj",
+      "incoherentTopics_one": "{{count}} sijè anba {{fact}} pa konvni avèk li: {{topics}}",
+      "incoherentTopics_other": "{{count}} sijè anba {{fact}} yo pa konvni avèk li: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" ap ranpli Fil ou. Swiv li kòm yon istwa?",
+      "followInsteadNoStake": "Gen anpil nouvèl sou {{topic}}, men okenn pa chanje anyen pou ou, kidonk Fil ou an sote yo. Swiv sa kòm yon istwa pou wè tout?",
+      "staleTopicNoFeed_one": "Pa gen anyen sou {{topic}} ki rive nan Fil ou nan {{count}} semèn. Li soti nan pwofil ou: {{fact}}. Retire li?",
+      "staleTopicNoFeed_other": "Pa gen anyen sou {{topic}} ki rive nan Fil ou nan {{count}} semèn. Li soti nan pwofil ou: {{fact}}. Retire li?"
+    }
+  },
+  "locations": {
+    "title": "Kote yo",
+    "empty": "Ajoute kote ou gen enterè pou yo",
+    "add": "Ajoute yon kote",
+    "addFirst": "Ajoute yon kote",
+    "addTitle": "Ajoute yon kote",
+    "addManualTitle": "Ajoute manyèlman",
+    "searchPlaceholder": "Chèche yon vil",
+    "searchCountries": "Chèche peyi yo",
+    "noMatches": "Pa jwenn kote ki koresponn",
+    "searchUnavailable": "Rechèch la pa disponib kounye a. Eseye ankò nan yon ti moman.",
+    "addManuallyCta": "Ou pa jwenn li? Ajoute manyèlman",
+    "cityLabel": "Vil",
+    "cityPlaceholder": "Tape non yon vil",
+    "countryLabel": "Peyi",
+    "selectCountry": "Chwazi yon peyi",
+    "roleLabel": "Ki kote sa ye pou ou?",
+    "weightLabel": "Konbyen li ta dwe fòme fil ou?",
+    "change": "Chanje",
+    "saveCta": "Sove kote a",
+    "until": "Jiska {{date}}",
+    "roles": {
+      "home": "Kay",
+      "travel": "Vwayaj",
+      "family": "Fanmi",
+      "partnerFamily": "Fanmi patnè a",
+      "interest": "Enterè",
+      "work": "Travay"
+    },
+    "weight": {
+      "low": "Ba",
+      "medium": "Mwayen",
+      "high": "Wo"
+    },
+    "toastUpdatedTitle": "Kote ki deja egziste a mete ajou",
+    "toastUpdatedBody": "Kote sa a te deja sove, nou mete li ajou.",
+    "saveFailedTitle": "Nou pa t ka sove kote a",
+    "saveFailedBody": "Tanpri eseye ankò.",
+    "deleteConfirmTitle": "Retire kote sa a?",
+    "deleteConfirmBody": "Li p ap fè pati fil nouvèl ou an ankò, epi li p ap parèt nan World ankò.",
+    "deleteFailedTitle": "Nou pa t ka retire kote a",
+    "deleteFailedBody": "Tanpri eseye ankò.",
+    "footnote": "Konbyen nouvèl lokal chak kote aporte. Retire oswa chanje etikèt yon kote nan meni ••• an.",
+    "intro": "Kote yo soti nan reyalite ou yo. Ajoute yon kote isit la, oswa di Mera kijan yon kote gen rapò ak ou.",
+    "menuA11y": "Opsyon pou {{place}}",
+    "relabel": "Chanje etikèt",
+    "remove": "Retire",
+    "useForWeather": "Itilize pou metewo a"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategori",
+      "event_type": "Kalite istwa",
+      "entity": "Moun oswa bagay",
+      "place": "Kote",
+      "publication": "Sous",
+      "topic": "Sijè"
+    },
+    "cardExemptLabel": "Ou filtre \"{{filter}}\". Nou montre l paske se gwo nouvèl li ye."
+  },
+  "headlineDepth": {
+    "title": "Gwo tit yo",
+    "subtitle": "Konbyen Mera li pou ou",
+    "intro": "Mera li pi gwo istwa nan chak seksyon, epi li chwazi sa ki enpòtan pou ou. Monte yon seksyon pou wè plis, oswa bese l pou kenbe bagay yo kout.",
+    "worldwide": "Atravè mond lan",
+    "optionLabel": "Pi bon {{n}}",
+    "usingDefault": "Nou itilize estanda {{n}} an.",
+    "customised": "Chanje depi estanda {{n}} an. Chwazi {{n}} ankò pou retounen.",
+    "saveFailedTitle": "Nou pa t ka sove sa",
+    "saveFailedBody": "Chanjman ou an pa t sove. Eseye ankò."
+  },
+  "profile": {
+    "updatingAllFacts": "Ap mete tout reyalite yo ajou",
+    "pleaseWait": "Tanpri tann yon ti moman"
+  },
+  "facts": {
+    "screenTitle": "Reyalite",
+    "screenSubtitle": "Pwofil ou se pou bagay ki afekte ou. Pou tout lòt bagay, swiv yo sèlman. Tape yon reyalite pou wè sijè ak istwa li yo.",
+    "addFact": "Ajoute yon reyalite",
+    "page": {
+      "edit": "Modifye",
+      "howMuch": "Konbyen li konte",
+      "impactfulEmpty": "Pa gen istwa pou reyalite sa a nan 48 dènye èdtan yo ankò.",
+      "impactfulHint": "Istwa Mera chwazi pou ou akòz reyalite sa a.",
+      "menuA11y": "Modifye oswa efase reyalite sa a",
+      "new": "Nouvo",
+      "nextInterest": "Pwochen reyalite",
+      "reach_one": "{{count}} istwa nan 48 dènye èdtan yo",
+      "reach_other": "{{count}} istwa nan 48 dènye èdtan yo",
+      "recentTab": "Atik resan yo",
+      "removeChipA11y": "Retire {{text}}",
+      "showLessHint": "Mera montre mwens istwa sou bagay sa yo. Retire youn pou wè l jan li te ye avan.",
+      "showLessOf": "Montre mwens nan",
+      "showLessPlaceholder": "Ajoute yon sijè",
+      "stillLooking": "Mera ap chèche plis sijè",
+      "storyCount_one": "{{count}} istwa",
+      "storyCount_other": "{{count}} istwa",
+      "suggestMore": "Sijere plis",
+      "title": "Reyalite",
+      "topicsTab": "Sijè",
+      "filterAll": "Tout",
+      "filterSuggested": "Sijere",
+      "filterDiscarded": "Jete",
+      "filterA11y": "Montre istwa {{filter}}",
+      "allHint": "Chak istwa reyalite sa a te jwenn nan 48 dènye èdtan yo.",
+      "discardedHint": "Yo jwenn yo atravè reyalite sa a epi yo kite yo deyò fil ou an: yo pa enpòtan, filtr ou yo kache yo, oswa ou te li yo deja.",
+      "discardedEmpty": "Pa gen anyen ki kite deyò fil ou pou reyalite sa a ankò.",
+      "deleteTopicA11y": "Efase {{topic}}",
+      "deleteTopicTitle": "Efase sijè a?",
+      "deleteTopicBody": "Mera sispann itilize l pou reyalite sa a epi l p ap sijere l ankò. Ou ka remete l soti nan Montre mwens nan."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Ajisteman fil chak jou ou an pare",
+    "notificationBody": "Mera revize renmen ak pa renmen resan ou yo epi li prepare {{count}} ajisteman.",
+    "reviewChip": "Revize plan an",
+    "cardTitle": "Ajisteman fil chak jou",
+    "cardSubtitle": "Revize chanjman yo epi aplike sa ou dakò ak li.",
+    "autoSection": "Ajisteman",
+    "reviewSection": "Ou bezwen bay opinyon",
+    "conflictsLabel": "Sa afekte tou istwa ou te renmen yo:",
+    "apply": "Aplike plan an",
+    "notNow": "Pa kounye a",
+    "discard": "Jete plan an",
+    "discardConfirm": "Jete plan sa a? Sijesyon sa yo p ap retounen.",
+    "discardConfirmYes": "Jete",
+    "discardConfirmNo": "Kenbe",
+    "appliedToast": "{{count}} chanjman aplike",
+    "appliedTitle": "Fil la ajiste",
+    "empty": "Pa gen anyen pou ajiste kounye a.",
+    "optionApply": "Aplike",
+    "optionSkip": "Sote"
+  },
+  "pin": {
+    "lockTitle": "Mera bloke",
+    "incorrect": "PIN enkòrèk. Eseye ankò.",
+    "lockedTryAgain": "Twòp tantativ. Eseye ankò nan {{time}}",
+    "forgot": "Ou bliye PIN an?",
+    "forgotTitle": "Ou bliye PIN ou an?",
+    "forgotBody": "Konekte ankò ak kont ou a pou mete yon nouvo PIN.",
+    "forgotOffline": "Pou reinisyalize PIN ou an, li bezwen yon koneksyon entènèt pou voye yon kòd koneksyon. Konekte ak entènèt la epi eseye ankò.",
+    "forgotConfirm": "Konekte ankò",
+    "setupTitle": "Chwazi yon PIN 4 chif",
+    "setupSubtitle": "W ap itilize li pou louvri Mera sou telefòn sa a.",
+    "confirmTitle": "Antre l ankò",
+    "mismatch": "PIN yo pa menm. Kòmanse ankò.",
+    "startOver": "Kòmanse ankò"
+  },
+  "security": {
+    "requirePinTitle": "Mande PIN",
+    "lockEnabledTitle": "Deblokaj ak PIN aktive",
+    "lockEnabledDescription": "W ap antre PIN ou lè w louvri Mera.",
+    "lockDisabledTitle": "Deblokaj ak PIN dezaktive",
+    "lockDisabledDescription": "Mera ap louvri san PIN. Yo retire PIN ou a.",
+    "changePin": "Chanje PIN",
+    "verifyCurrentTitle": "Antre PIN aktyèl la",
+    "verifyCurrentSubtitle": "Konfime PIN aktyèl ou pou kontinye",
+    "pinChangedTitle": "PIN mete ajou",
+    "pinChangedDescription": "PIN ou a chanje.",
+    "blurImagesTitle": "Floute imaj yo"
+  },
+  "display": {
+    "screenTitle": "Ekran",
+    "sectionText": "Tèks",
+    "sectionVisuals": "Imaj ak efè",
+    "textSizeTitle": "Gwosè tèks",
+    "textSizeDescription": "Li aplike sou gwosè tèks telefòn ou an.",
+    "textSizePreviewHeadline": "Mache yo stabilize pandan pale yo rekomanse",
+    "textSizePreviewBody": "Yon ti echantiyon tèks, montre nan gwosè ou chwazi a.",
+    "textSizeA11y": "Gwosè tèks, {{label}}",
+    "textSizeStepCompact": "Piti",
+    "textSizeStepDefault": "Nòmal",
+    "textSizeStepLarge": "Gwo",
+    "textSizeStepLarger": "Pi gwo",
+    "sectionStartup": "Lè Mera louvri",
+    "startupTabA11y": "Onglè demaraj, {{label}}",
+    "liteModeTitle": "Mòd lejè",
+    "liteModeDescription": "Fon ki pi kalm ak mwens efè. Pi bon pou telefòn ki vye ak batri.",
+    "appearanceDark": "Fònkè",
+    "appearanceHint": "Li kòmanse jan telefòn ou a ye. Chwa ou a rete.",
+    "appearanceLight": "Klè",
+    "appearanceTitle": "Aparans",
+    "blurHint": "Li adousi imaj atik yo nan tout aplikasyon an.",
+    "minimapHint": "Yon bann ti liy sou bò gòch Feed la: blan pou kat ou wè deja, orany pou nouvo yo. Trennen l pou ale vit.",
+    "minimapTitle": "Minimap Feed",
+    "openOn": "Louvri sou",
+    "sectionFeed": "Feed",
+    "meraButtonTitle": "Bouton Mera",
+    "meraButtonHint": "Chwazi koulè bouton Mera flotan an. Li rete menm bagay nan mòd klè ak fònkè."
+  },
+  "freeTier": {
+    "seePlans": "Gade plan yo"
+  },
+  "consent": {
+    "title": "Anvan w kontinye",
+    "body": "Nou mete Kondisyon Sèvis ak Politik Konfidansyalite nou yo ajou. Tanpri li yo epi aksepte yo pou kontinye itilize Mera.",
+    "termsLink": "Kondisyon Sèvis",
+    "privacyLink": "Politik Konfidansyalite",
+    "accept": "Dakò epi kontinye",
+    "accepting": "Ap sove…",
+    "errorDescription": "Tanpri verifye koneksyon ou epi eseye ankò.",
+    "retry": "Eseye ankò",
+    "welcomeBody": "Klike \"Dakò epi kontinye\" pou aksepte Kondisyon Sèvis ak Politik Konfidansyalite nou yo.",
+    "deviceNotice": {
+      "appAttest": "Mera konekte w ak telefòn sa a. Apple konfime se vre aplikasyon Mera sou yon vre iPhone, pou bloke kont fo. Nou kenbe yon dosye koneksyon pandan w gen yon kont.",
+      "playIntegrity": "Mera konekte w ak telefòn sa a. Google konfime se vre aplikasyon Mera sou yon vre telefòn Android, pou bloke kont fo. Nou kenbe yon dosye koneksyon, pa ID telefòn ou a.",
+      "generic": "Mera konekte w ak telefòn sa a. Nou kenbe yon dosye koneksyon pou telefòn sa a pandan w gen yon kont."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Kijan Mera fonksyone",
+    "menuTitle": "Aprann sou Mera",
+    "menuSubtitle": "Gid kout sou fason aplikasyon sa a panse. Kòmanse kote ou vle.",
+    "sectionBasic": "Kòmanse isit la",
+    "sectionAdvanced": "Ale pi lwin",
+    "progress": "{{done}} sou {{total}} fini",
+    "advancedLockedTitle": "Ale pi lwin",
+    "advancedLockedBody_one": "Fini {{count}} gid anplis epi gid avanse yo ap louvri.",
+    "advancedLockedBody_other": "Fini {{count}} gid anplis epi gid avanse yo ap louvri.",
+    "slideCount_one": "{{count}} kat",
+    "slideCount_other": "{{count}} kat",
+    "completedBadge": "Fini",
+    "empty": "Pa gen anyen isit la toujou.",
+    "close": "Fèmen",
+    "skip": "Sote",
+    "back": "Retounen",
+    "next": "Swivan",
+    "done": "Fini",
+    "continueAnyway": "Kontinye malgre sa",
+    "slideProgress": "Kat {{current}} sou {{total}}",
+    "askMera": "Mande Mera",
+    "chatIntro": "Mande m nenpòt bagay sou fason Mera fonksyone. Mwen ka eksplike, men mwen pa ka chanje anyen soti isit la.",
+    "hintReveal": "Klike sou chak youn.",
+    "hintRevealSome": "Klike omwen {{count}}.",
+    "hintChoose": "Chwazi yon sèl.",
+    "hintSort": "Klike yon kat, epi klike kote li ye a.",
+    "hintSortPick": "Kounye a, klike kote li ye a.",
+    "hintBeforeAfter": "Klike pou vire li.",
+    "beforeLabel": "Vèsyon kout la",
+    "afterLabel": "Sa ki vre nan kont lan",
+    "sortDone": "Se tout yo sa.",
+    "chapters": {
+      "facts": {
+        "title": "Reyalite ou yo fòme feed ou an",
+        "subtitle": "Pwofil ou an se pou sa ki gen pwoblèm pou ou. Pou lòt bagay, swiv sèlman.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Yon reyalite se yon sèl liy ki vre",
+            "body": "Pwofil ou a se pou sa ki afekte w, kidonk yon reyalite se yon sèl liy vre sou lavi ou. \"Mwen se yon enfimyè.\" \"Mwen rete nan Utrecht.\" \"Mwen gen yon ti pitit.\" Kout e vre. Sa a se tout lide a.",
+            "ask": "Ki sa ki konte kòm reyalite nan Mera?"
+          },
+          "where-from": {
+            "headline": "Kote reyalite yo soti",
+            "body": "Ou pa janm oblijeranpli yon fòmilè.",
+            "steps": {
+              "0": "Ou pale ak Mera epi li koute pou bagay ki dire yo.",
+              "1": "Ou di l dirèkteman: \"Mwen demenaje Lisbon.\"",
+              "2": "Ou ajoute oswa retire yo tèt ou nan onglè Ou a."
+            }
+          },
+          "to-topics": {
+            "headline": "Reyalite yo vin sijè pou chèche",
+            "body": "\"Mwen se yon enfimyè\" vin fraz rechèch: pèsonèl lopital, salè enfimyè, politik sante. Fraz sa yo ale chèche nouvèl. Apre sa, AI Mera a li sa ki retounen yo konpare ak reyalite ou yo epi li kalkile enpak sa a sou ou."
+          },
+          "sort-them": {
+            "headline": "Ki youn nan sa yo ki yon reyalite?",
+            "body": "Klike sou yon kat, epi klike kote li ye a.",
+            "sort": {
+              "buckets": {
+                "fact": "Yon reyalite",
+                "not-fact": "Se pa yon reyalite"
+              },
+              "cards": {
+                "nurse": "Mwen se yon enfimyè",
+                "utrecht": "Mwen viv nan Utrecht",
+                "headline": "Istwa grèv tren an",
+                "mood": "Mwen anwiye jodi a"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Gen kèk reyalite ki pi enpòtan pase lòt",
+            "body": "Nan onglet You a, louvri reyalite ou yo epi klike sou nenpòt bagay Mera konnen sou ou pou ajiste konbyen li konte, reekri l, oswa retire l. Diminye yon bagay se pi dou pase efase l, epi souvan se pi bon premye etap la.",
+            "ask": "Kijan pou m chanje enpòtans yon reyalite nan mwen?"
+          },
+          "your-profile": {
+            "body": "Tout bagay Mera itilize pou jwenn sa ki afekte ou, nan yon sèl kote. Klike sou chak youn.",
+            "headline": "Pwofil ou",
+            "reveal": {
+              "facts": {
+                "label": "Reyalite",
+                "text": "Liy vrè sou sa ki afekte ou. Chak youn jwenn pwòp sijè li yo."
+              },
+              "places": {
+                "label": "Kote",
+                "text": "Kote ou viv, travay ak vwayaje. Yo pote nouvèl lokal epi yo ajoute peyi yo nan World."
+              },
+              "show-less": {
+                "label": "Montre mwens nan",
+                "text": "Sijè ou dekline nan yon reyalite. Mera montre mwens istwa sou yo."
+              },
+              "sources": {
+                "label": "Sous",
+                "text": "Piblikasyon ou prefere yo, sila ou kache nan fil nouvèl ou an, ak sila ou peye pou yo."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Pwofil ou se pou sa ki afekte ou. Tout lòt bagay, swiv sèlman.",
+            "headline": "Pwofil oswa istwa?",
+            "reveal": {
+              "follow": {
+                "label": "Mwen renmen Fòmil 1",
+                "text": "Li pa afekte ou, kidonk swiv li sèlman. Swivi a gratis epi san limit, epi pa gen IA ki li istwa swiv yo."
+              },
+              "profile": {
+                "label": "Mwen pral Monako",
+                "text": "Sa afekte ou, kidonk li ale nan pwofil ou. IA Mera a li nouvèl yo kont sa a epi li kalkile enpak sou vwayaj ou a."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Lekti fil ou a",
+        "subtitle": "Kote istwa jou a ap rete, ak kijan yo deplase.",
+        "slides": {
+          "two-lists": {
+            "headline": "De vi, yon sèl fil",
+            "body": "Fil la montre istwa Mera chwazi pou ou. Fil kontinu se yon sèl long lis, ak sa ki pi pètinan toupre tèt la. Fil seksyone a gwoupe menm istwa yo selon reyalite. Istwa, yon glisman sèlman, kenbe istwa k ap devlope yo ou swiv yo.",
+            "ask": "Ki diferans ki genyen ant Fil kontinu ak Fil seksyone?"
+          },
+          "nothing-removed": {
+            "headline": "Pa gen anyen ki janm retire",
+            "body": "Lè ou li yon kat, li pa disparèt. Li tonbe. Se yon sèl lis kontinu, pa seksyon ki koupe ak liy separasyon. Kat yo glise trankil desann devan pi resan yo pandan w ap li.",
+            "steps": {
+              "0": "Devan: tout sa ou poko wè.",
+              "1": "Apre: ou wè li, men ou pa louvri li.",
+              "2": "Pi ba: deja li. Pa gen liy separasyon, sèlman yon pozisyon pi ba nan menm lis la."
+            },
+            "beforeAfter": {
+              "before": "Anvan ou li li: kat la chita anwo ak tout lòt bagay ki nouvo yo.",
+              "after": "Apre ou li li: menm kat la, toujou la, sèlman triye pi bas nan lis la. Dekale desann epi ou ka li l ankò chak fwa ou vle."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Li\" gen yon sans pi laj pase sa ou panse",
+            "body": "Klike omwen de fwa pou wè sa ki konte.",
+            "reveal": {
+              "open": {
+                "label": "Louvri l",
+                "text": "Klike pou ale nan istwa konplè a konte, sa ki pa sipriz."
+              },
+              "dwell": {
+                "label": "Jis gade",
+                "text": "Yon kat ki rete byen sou ekran ou pandan yon segond ak mwatye konte tou. Yon glisman rapid pa konte."
+              },
+              "act": {
+                "label": "Aji sou li",
+                "text": "Yon pous, yon sove, swiv istwa a, oswa voye l bay Mera, tout sa konte kòm li."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Lòd la rete fikse pandan w ap li",
+            "body": "Mera kalkile lòd la yon sèl fwa, lè ou louvri aplikasyon an oswa tire anba pou rafrechi, epi apre li kite l trankil. Pa gen anyen ki rearanje tèt li anba pous ou nan mitan lis la."
+          },
+          "why-this-one": {
+            "headline": "Poukisa sa a?",
+            "body": "Chak kat pote yon ti liy ki di poukisa li rive jwenn ou, ak yon mo pou kantite enpòtans li sanble genyen. Si yon rezon sanble pa kòrèk, se pi itil bagay ou ka di Mera.",
+            "ask": "Ki kote rezon ki anba yon istwa a soti?"
+          },
+          "quiet-by-design": {
+            "headline": "Yon fil ki trankil dèzanmen",
+            "body": "Mera pa kontwole ou pandan w ap li. Klike sou tou de pou wè kijan chak vi rete trankil.",
+            "ask": "Poukisa Fil la pa montre konbyen istwa ki te rive?",
+            "reveal": {
+              "feed": {
+                "label": "Fil la",
+                "text": "Bouton Mera a deplase pandan Mera ap li epi li rete fikse rès tan an. Se sèl siy ki montre gen yon bagay ap pran."
+              },
+              "continuous": {
+                "label": "Fil kontinu",
+                "text": "Ikòn Mera anlè a chanje koulè pandan Mera ap li epi li rete fikse rès tan an. Se sèl siy ki montre gen yon bagay ap pran."
+              },
+              "sectioned": {
+                "label": "Fil seksyone",
+                "text": "Menm istwa yo gwoupe selon reyalite, yon seksyon pou chak reyalite nan pwofil ou, ak istwa ki poko li yo an premye."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Fini a se yon bagay ki nòmal",
+            "body": "Lè pa gen anyen nouvo ankò, Mera di sa epi li sispann. Li pa ranpli lis la pou kenbe ou ap defile. Tout sa ou deja li toujou anba la, si ou vle li."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Moutre Mera",
+        "subtitle": "De pous, yon rezon, ak yon anile.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "De pous",
+            "body": "Chak istwa gen yon \"Mwen renmen l\" ak yon \"Pa pou mwen\". Se bagay ki pi vit pou klike, epi pou kont yo se sa ki pi mwens itil."
+          },
+          "bare-thumb": {
+            "headline": "Yon pous pou kont li jete",
+            "body": "Sa sipriz moun, kidonk li merite di klè.",
+            "steps": {
+              "0": "Ou klike yon pous.",
+              "1": "Yon ti kat louvri epi li mande de kisa li te ye.",
+              "2": "Si ou pa di anyen, pa gen anyen ki sove."
+            },
+            "ask": "Poukisa yon pous ba pou kont li pa chanje anyen?"
+          },
+          "the-reason": {
+            "headline": "Rezon an se pati ki itil la",
+            "body": "Ki nan sa yo ki vrèman chanje fil ou an?",
+            "choose": {
+              "just-thumb": {
+                "label": "Yon pous ba epi pa gen anyen lòt",
+                "feedback": "Pa gen anyen ki chanje. Mera pa ka di si se sijè a, sous la, oswa jou a sèlman."
+              },
+              "thumb-plus-reason": {
+                "label": "Yon pous ba plis \"twòp sou ekip foutbòl sa a\"",
+                "feedback": "Se sa a. Koulye a gen yon bagay presi pou aji sou li."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Anile toujou la",
+            "body": "Chak chanjman ki fèt ak kòmantè ou yo montre yon ti konfimasyon ak yon Anile bò kote. Klike sou sa epi se tankou si pa t janm pase anyen."
+          },
+          "it-adds-up": {
+            "headline": "Ti korije yo pi bon pase gwo yo",
+            "body": "Ou pa oblije repare tout pwofil ou nan yon sèl sesyon. De oswa twa korije sensè pandan yon semèn fè fil la avanse pi lwen pase yon sesyon long.",
+            "ask": "Konbyen tan kòmantè mwen yo pran pou parèt nan fil la?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Vi prive ou",
+        "subtitle": "Sa ki kite telefòn sa a, ak sa ki pa janm kite l.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Pati ki sou ou rete isit la",
+            "body": "Reyalite ou yo, istwa ou swiv yo, kote ou yo ak tout sa ou te li rete sou telefòn sa a. Sèvè Mera yo pa kenbe okenn kopi, se poutèt sa dekonekte efase pwofil ou. Sou yon nouvo telefòn, Sovgad ka retabli l."
+          },
+          "what-leaves": {
+            "headline": "Sa ki vrèman sòti",
+            "body": "Pi gwo bagay yo, ak poukisa chak youn sòti.",
+            "steps": {
+              "0": "Kout fraz sijè, pou gen yon bagay pou konpare istwa yo ak li.",
+              "1": "Kijan ou konekte, ki se telefòn sa a, ak ki plan ou ye sou li.",
+              "2": "Atik telefòn ou mande yo, ak tèks chifre Mera voye pou yo li pou ou, konte chak jou pou aplike plan ou."
+            },
+            "ask": "Ki sa aplikasyon an voye sou sèvè ou yo?"
+          },
+          "cloud-is-default": {
+            "headline": "Default la se nwaj chifre",
+            "body": "Li pran yon bon kantite refleksyon pou li yon jou nouvèl, epi pifò telefòn pa vle fè sa. Se poutèt sa, nan kòmansman, travay sa a fèt nan nwaj la.",
+            "beforeAfter": {
+              "before": "Vèsyon nou ta renmen di ou: telefòn ou fè tout bagay, toujou.",
+              "after": "Sa ki vre: pa default, reflechi a fèt nan nwaj la, chifre sou telefòn sa a epi louvri sèlman andedan yon anklo ki fèmen. Sou telefòn lan se yon bouton ou ka vire. Nou pito di ou sa pase kite ou sipoze."
+            }
+          },
+          "on-device-option": {
+            "headline": "Sou telefòn lan, si ou vle",
+            "body": "Louvri Paramèt, apre Mera Pwotokòl, pou deplase tretman an sou telefòn sa a. IA ki li nouvèl ou yo lè sa a kouri isit la olye nan nwaj la. Kout fraz sijè ou yo toujou sòti pou chèche nouvèl, epi konekte toujou bezwen telefòn sa a. Li telechaje yon modèl davans, li bezwen yon telefòn ki relativman resan, epi li pi dousman, se egzakteman poukisa li pa default."
+          },
+          "what-we-keep": {
+            "headline": "Sa nou vrèman kenbe",
+            "body": "Ki plan ou ye. Yon kont chak jou atik yo voye ba ou, konbyen tèks chifre Mera voye pou li pou ou ak nan konbyen demann (pa janm tèks la menm), ki lè ou rive nan limit lekti chak jou plan ou a, ak ki jou ou te itilize Mera, yo gade sa pandan 90 jou. Lè ou resevwa notifikasyon yo, lang ou ak chwa trete ou fè. Repons ou voye ba ekip Mera yo. Yon dosye koneksyon pou telefòn sa a, ki efase ak kont ou. Fraz sijè yo sere dapre tèks yo sèlman, san anyen ki swiv ki moun ki te mande yo, epi yo retire yo apre katòz jou san yo pa itilize.",
+            "ask": "Kisa Mera konsève sou mwen sou sèvè li yo?"
+          }
+        }
+      },
+      "following": {
+        "title": "Swiv yon istwa",
+        "subtitle": "Kenbe yon sèl istwa devan je ou pandan l ap devlope.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Pou nenpòt lòt bagay ou renmen",
+            "body": "Yon ekip, yon atis, yon eleksyon, yon tanpèt. Swiv li yon fwa epi atik nouvo yo ranmase nan yon sèl kote. Swiv la gratis e san limit, epi pa gen okenn IA ki li istwa ou swiv yo."
+          },
+          "two-ways-in": {
+            "headline": "De fason pou kòmanse",
+            "body": "Toude mennen nan menm kote a.",
+            "steps": {
+              "0": "Sou yon atik, louvri meni ••• a epi tape Swiv istwa sa a.",
+              "1": "Oswa tape bouton Mera a epi di sa ou vle suiv."
+            },
+            "ask": "Kijan pou m swiv yon istwa?"
+          },
+          "pick-the-scope": {
+            "headline": "Ki laj li dwe genyen?",
+            "body": "Mera ofri twa oswa kat opsyon, epi ou tape youn. Pa gen anyen ki swiv jiskaske ou fè sa. Ki sa ou ta chwazi pou yon koki tribinal?",
+            "choose": {
+              "narrow": {
+                "label": "Pwosè sa a sèlman",
+                "feedback": "Kout e trankil. Ou ap resevwa dekizyon an e pa anpil lòt bagay."
+              },
+              "medium": {
+                "label": "Pwosè sa a ak apèl ki vin dèyè li",
+                "feedback": "Yon bon mitan. Se sa pifò moun vle."
+              },
+              "wide": {
+                "label": "Tout eskandal ki soti nan li",
+                "feedback": "Laj. Ou ap resevwa anpil bagay, menm bagay ki gen ti rapò sèlman."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Li ranmase, li pa fè ou fatige",
+            "body": "Nouvo devlopman yo ranmase sou kwonoloji pwòp istwa a ak yon ti kont akote li. Si istwa a rete trankil, Mera di sa olye li envante yon mizajou pou ranpli espas la."
+          },
+          "stop-following": {
+            "headline": "Kanpe swiv se yon sèl tap",
+            "body": "Louvri istwa a epi kanpe swiv li. Kwonoloji ranmase a ale avèk li, kidonk si w sèlman te vle yon repo, sonje se yon efasman e non yon pòz.",
+            "ask": "Kisa k rive ak kwonoloji a si mwen kanpe swiv yon istwa?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Mond lan",
+        "subtitle": "Menm tit ak tout lòt moun jwenn yo.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Entansyonèlman pa sou ou",
+            "body": "Mond lan se kote sèl Mera pa itilize pwofil ou. Pa gen anyen isit la ki note pou ou, pa gen rezon, e pa gen anyen ki aprann nan sa ou louvri isit la. Se jis sa redaksyon chak peyi ap mete devan. Piblikasyon yo montre pou chak istwa, ak lòd yo, depann de lang ou ak nòt lekti a.",
+            "ask": "Poukisa Mond lan pa pèsonalize?"
+          },
+          "the-chips": {
+            "headline": "Yon paj pou chak peyi",
+            "body": "Mera fè paj yo pou ou, e ou ka chanje yo.",
+            "steps": {
+              "0": "Mond lan vini an premye sòf si ou deplase l.",
+              "1": "Apre sa peyi pa ou ak peyi kote ou abite yo, epi apre yo, nenpòt peyi ou ajoute tèt ou."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Ajoute yon peyi",
+            "body": "Ki kote ou ajoute yon peyi nan Mond lan?",
+            "choose": {
+              "places": {
+                "label": "Kote ou abite",
+                "feedback": "Kote ou abite yo ajoute peyi yo pou kont yo. Pou nenpòt lòt peyi, peze epi kenbe non yon paj nan antèt Mond lan."
+              },
+              "sources": {
+                "label": "Peze epi kenbe yon non paj Mond lan",
+                "feedback": "Wi. Peze epi kenbe non yon paj, answit chèche peyi a epi ajoute l."
+              },
+              "settings": {
+                "label": "Paramèt",
+                "feedback": "Non. Paramèt se yon paj nan onglè Ou, e peyi yo pa la."
+              }
+            }
+          },
+          "search": {
+            "headline": "Chèche nouvèl yo",
+            "body": "Ikòn rechèch la nan antèt Mond lan gade nan tit resan yo, sou dènye de jou yo jan, pa nan archiv. Li la pou \"ki sa ki te pase ak bagay sa a\", pa pou rechèch."
+          },
+          "hide-a-chip": {
+            "headline": "Twòp peyi",
+            "body": "Peze epi kenbe non yon paj, answit tape x sou yon peyi pou kache paj li. Si peyi a soti nan youn nan kote ou abite, kote a rete nan pwofil ou e se paj la sèlman ki ale.",
+            "ask": "Kijan pou m retire yon paj peyi nan Mond lan?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Chwazi sous ou yo",
+        "subtitle": "Zetwal, badj, ak kache yon sous nan fil ou.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Kote sous yo ye",
+            "body": "Yon sèl ekran pou tout piblikasyon ou chwazi yo.",
+            "steps": {
+              "0": "Onglè Ou, answit Sous.",
+              "1": "\"Pa preferans\" nan meni ••• yon atik pran efè touswit, avèk Anile, epi piblikasyon an montre answit nan Sous."
+            },
+            "ask": "Ki kote m jere ki sous mwen wè?"
+          },
+          "the-two-badges": {
+            "headline": "Gen sèlman de badj",
+            "body": "Tape chak youn pou wè sa li vle di, ak sa absans yon badj pa vle di.",
+            "reveal": {
+              "government": {
+                "label": "Sous gouvènman",
+                "text": "Piblikatè a se yon kò gouvènman. Bon pou konnen lè w ap li yon deklarasyon ofisyèl sou yon bagay ofisyèl."
+              },
+              "regulator": {
+                "label": "Ajans ofisyèl",
+                "text": "Yon regilatè oswa ajans piblik: yon otorite sante, yon konsèy sekirite transpò, yon bank santral."
+              },
+              "everything-else": {
+                "label": "Pa gen badj",
+                "text": "Tout lòt bagay, ki prèske tout bagay. Se pa yon nòt kalite, e absans li pa di anyen move sou yon piblikatè."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Mete yon zetwal sou yon piblikasyon",
+            "body": "Louvri yon peyi epi chak piblikasyon gen yon zetwal. Yon zetwal monte li pi wo nan fil ou.",
+            "ask": "Ki diferans ki genyen ant Preferans ak Pa preferans?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Pa preferans kache l nan fil ou",
+            "body": "Make yon piblikasyon Pa preferans epi istwa li yo kite fil ou. Mond lan ak istwa ki gen rapò ka toujou montre yo. Tape chak kat epi mete l kote li dwe ye.",
+            "steps": {
+              "0": "Zetwal: montre pi wo.",
+              "1": "Pa preferans: kache nan fil ou.",
+              "2": "Ou ka retire youn oswa lòt nan Sous."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Montre pi wo",
+                "gone": "Kache nan fil ou"
+              },
+              "cards": {
+                "down-arrow": "Zetwal la",
+                "mute": "Pa preferans"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtre bagay yo",
+        "subtitle": "Ki jan \"pa enterese m\" aktyèlman fonksyone.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Twa etajè nan yon sèl ekran",
+            "body": "Ekran Pa enterese a kenbe tout bagay ou te mande Mera kenbe lwen ou.",
+            "steps": {
+              "0": "Mo ak bagay ou te kache.",
+              "1": "Sijè ou wè mwens.",
+              "2": "Sous ou make Pa preferans."
+            },
+            "ask": "Ki kote m ka wè tout bagay mwen filtre?"
+          },
+          "exact-match": {
+            "headline": "Yon filt matche yon sèl bagay egzakteman",
+            "body": "Filt yo pa rechèch. Yon filt kote matche kote sa a, e yon filt sous matche sous sa a. Yo konpare yon valè egzak ak yon chan nan yon istwa, sa ki fè yo previzib, e tou sa ki fè kat ki vini apre a enpòtan."
+          },
+          "made-from-a-story": {
+            "headline": "Ki kote pi egzak yo soti",
+            "body": "Ou vle sispann tande pale de yon kote patikilye. Ki sa ki reyèlman mache?",
+            "choose": {
+              "type-it": {
+                "label": "Tape non kote a nan ekran filt la",
+                "feedback": "Sa rete kòm mo olye yon kote. Itil, men pi laj pase sa ou te vle."
+              },
+              "from-an-article": {
+                "label": "Di sa sou yon istwa ou ap gade",
+                "feedback": "Wi. Di Mera nan chat, oswa itilize kat kòmantè a sou istwa a menm. Filt la fèt ak vrai kote istwa a, kidonk li aliyen egzakteman."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Filt ki tape yo se mo sèlman",
+            "body": "Ou ka ajoute youn ak men ou epi li reyèlman itil: li kenbe yon fraz kote li parèt. Li pa ka vin yon kote oswa yon sous, paske yon non ou tape pral prèske pa janm aliyen egzakteman ak sa ki estoke a."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Gen kèk ki disparèt, gen kèk ki rete",
+            "body": "Sa depann de jan ou te di li fèm, pa de kote li soti.",
+            "beforeAfter": {
+              "before": "Yon filt dous, \"yon ti kras mwens nan sa\", kite plas apre trant jou. Gou chanje.",
+              "after": "Yon filt di (switch di a lè ou ajoute yon filt ak men ou, oswa lè ou kache yon sous) pa gen dat ekspirasyon ditou e rete jiskaske ou retire l tèt ou."
+            },
+            "ask": "Eske bagay mwen filtre yo janm retounen?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Pale ak Mera",
+        "subtitle": "Pi rapid fason pou chanje prèske nenpòt bagay.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera nan chak paj",
+            "body": "Bouton Mera wonn ki anba adwat la louvri chat la, kòmanse sou paj ou ye a.",
+            "ask": "Ki kote mwen jwenn konvèsasyon ak Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Kòmanse pa mande ki sa li konnen",
+            "body": "\"Ki sa ou konnen sou mwen?\" fè w jwenn lis la li vrèman ap travay ak li. Se pi rapid pou w wè yon enfòmasyon ki pa fre ankò ki ap defòme lis nouvèl ou a depi yon mwa san fè bri."
+          },
+          "say-it-plainly": {
+            "headline": "Di l jan ou ta di l yon moun",
+            "body": "Pa gen lòd, pa gen sentaks. Peze sou kèk egzanp.",
+            "steps": {
+              "0": "Ou di l senpleman.",
+              "1": "Mera wè ki paramèt sa vle di.",
+              "2": "Ou konfime, oswa ou pa konfime."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Mwens foutbòl, tanpri\"",
+                "text": "Mera chanje sa an yon sijè ki bese e montre w chanjman an anvan okenn bagay pa aplike."
+              },
+              "more-of": {
+                "label": "\"Mwen kòmanse fè bisiklèt\"",
+                "text": "Sa vin yon nouvo enfòmasyon, ak kèk bagay pou chache."
+              },
+              "moved": {
+                "label": "\"Mwen demenaje Lisbon\"",
+                "text": "Ansyen kote a retire e nouvo a ajoute, anjeneral kòm yon sèl pwopozisyon ou konfime yon sèl fwa."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Pa gen anyen ki pase jiskaske ou manyen",
+            "body": "Lè Mera deside yon bagay dwe chanje, li mete chanjman an sou yon kat epi li kanpe. Kisa ki pase si ou ekri \"wi, fè l\" olye ou manyen kat la?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Li aplike chanjman an",
+                "feedback": "Non. Akò ki ekri pa vle di konsantman isit la. Se manyen an ki vle di sa."
+              },
+              "waits-for-your-tap": {
+                "label": "Anyen. Kat la rete la ap tann",
+                "feedback": "Vrè. Kat la anjeneral ofri yon chwa sou pòte chanjman an, e se sèlman ou ki ka fè chwa sa, kidonk li tann manyen ou."
+              }
+            },
+            "ask": "Poukisa Mera pa aplike chanjman mwen te di wi a?"
+          },
+          "written-down": {
+            "headline": "Chak chanjman ekri nan yon kote",
+            "body": "Chanjman ki aplike yo anrejistre ak sa li te ye avan, sa li vin ye apre, ak kote chanjman an soti: chat, fidbak, yon sijesyon, oswa ou. Pa gen anyen Mera fè sou pwofil ou ki rete kache."
+          },
+          "take-it-back": {
+            "headline": "Epi pifò bagay ka retire",
+            "body": "Pou wè dosye a, louvri Paramèt, apre Mera Protocol, apre Istwa chanjman Persona.",
+            "beforeAfter": {
+              "before": "Yon chanjman pwa, yon sijè ki ajoute, yon filtè ou retire: bagay sa yo gen yon Revert ki remèt bagay yo jis jan yo te ye.",
+              "after": "Gen kèk bagay ki pa ka defèt e yo di sa: efase yon enfòmasyon pandan yon netwayaj, oswa retire yon kote, detwi sa ki ta nesesè pou remèt li. Yo rete nan istwa a san Revert akote yo."
+            },
+            "ask": "Kijan pou m defè yon bagay Mera chanje sou pwofil mwen?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Ekran Mera Protocol la",
+        "subtitle": "Kèk bouton, e sa chak youn vrèman fè.",
+        "slides": {
+          "one-screen": {
+            "headline": "Kote bouton yo ye",
+            "body": "Kèk klik depi nenpòt kote nan aplikasyon an.",
+            "steps": {
+              "0": "Onglè You, apre Paramèt.",
+              "1": "Mera Protocol."
+            },
+            "ask": "Ki kote ekran Mera Protocol la ye?"
+          },
+          "processing-mode": {
+            "headline": "Mòd tretman",
+            "body": "Kote reflechi a fèt. Manyen toulède.",
+            "reveal": {
+              "cloud": {
+                "label": "Cloud (defo a)",
+                "text": "Done ou yo chifre sou telefòn sa a, yo louvri sèlman andedan yon anklav fèmen, epi yo chifre ankò nan retou. Rapid, e li mache sou nenpòt telefòn. Aplikasyon an pa verifye anklav la ak fabrikan pous chak demann, e FAQ nou an di sa klèman. Ou ka fè verifikasyon sa a tou nan Paramèt, anba Mera Protocol."
+              },
+              "on-device": {
+                "label": "Sou aparèy la",
+                "text": "AI a mache isit la olye nan cloud. Fraz sijè ou yo toujou ale pou chache nouvèl e yo sere san non ou ladan. Li telechaje yon modèl davans, li mande yon telefòn ki relativman resan, e li pi dousman."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Ajoute bri, toujou ap konstwi",
+            "body": "Voye sijè envante ansanm ak pa ou yo ta fè fraz ki sòti nan telefòn ou pi difisil pou wè kòm pòtrè yon sèl moun. Se yon pati nan Mera Protocol nou toujou ap konstwi: li poko fèt, kidonk pa gen okenn paramèt pou li e pa gen anyen ki ranpli sa telefòn ou voye jodi a. Nou pito di w sa olye kite w kwè gen yon pwoteksyon ou pa genyen."
+          },
+          "web-search": {
+            "headline": "Rechèch entènèt nan chat",
+            "body": "Li aktive pa defo. Lè li aktive, Mera ka chèche yon bagay pandan konvèsasyon an. Kisa ki kite telefòn ou lè li fè sa?",
+            "choose": {
+              "whole-question": {
+                "label": "Tout mesaj ou",
+                "feedback": "Non. Epi lè bouton an etenn, zouti rechèch la pa menm ofri bay modèl la, kidonk li pa koute anyen."
+              },
+              "search-words-only": {
+                "label": "Sèlman mo rechèch yo",
+                "feedback": "Vrè. Mo li deside chèche yo, e pa lòt bagay."
+              }
+            },
+            "ask": "Kisa ki kite telefòn mwen lè rechèch entènèt nan chat la aktive?"
+          },
+          "the-change-log": {
+            "headline": "Istwa chanjman an nan kote sa a tou",
+            "body": "Istwa chanjman Persona, nan menm ekran an. Chak chanjman sou pwofil ou nan lòd, pi nouvo a an premye, ak yon Revert sou sa ki ka defèt. Si fil nouvèl ou a pran yon direksyon etranj, se la ou ka wè ki lè sa te pase.",
+            "ask": "Kijan pou m wè ki bagay ki ap chanje pwofil mwen?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Kòmanse yon verifikasyon soti nan meni ••• yon atik, oswa mande Mera verifye yon reklamasyon. Sa pran yon ti tan, e yon pwen sou Library di w lè li fini.",
+            "headline": "Verifikasyon pran yon ti tan"
+          },
+          "history": {
+            "body": "Istwa montre piblikasyon ou louvri sou pwòp sit yo, ak konbyen fwa ou retounen. Li rete nan telefòn sa a.",
+            "headline": "Kote ou li"
+          },
+          "saved": {
+            "body": "Manyen siy liv sou nenpòt atik pou kenbe li. Atik ki sove yo rete nan telefòn sa a jis ou retire yo.",
+            "headline": "Sove rete isit la"
+          },
+          "stats": {
+            "body": "Estatistik yo kont sèlman sa Mera deja kenbe sou telefòn sa a. Pa gen anyen ki swiv pou fè yo.",
+            "headline": "30 dènye jou ou yo"
+          }
+        },
+        "subtitle": "Sa ou kenbe, verifye e louvri.",
+        "title": "Library ou"
+      },
+      "welcome": {
+        "title": "Byenvini nan Mera",
+        "subtitle": "Sa aplikasyon sa a ye, nan yon minit.",
+        "slides": {
+          "what": {
+            "headline": "Yon aplikasyon nouvèl ki kòmanse ak ou",
+            "body": "Pifò aplikasyon nouvèl kòmanse ak nouvèl la e espere yon pati ladan antre. Mera kòmanse ak ou, epi apre li chache istwa ki touche lavi ou."
+          },
+          "not-a-timeline": {
+            "headline": "Se pa yon liy tan",
+            "body": "Pa gen anyen isit la ki klase daprè sa ki popilè oswa sa ki rive dènye. Eseye devine sa ki deside lòd la.",
+            "choose": {
+              "popular": {
+                "label": "Sa pifò moun ap li",
+                "feedback": "Non isit la. Popilarite se nouvèl yon lòt moun."
+              },
+              "yours": {
+                "label": "Konbyen li touche lavi ou",
+                "feedback": "Se sa. Tout lòt bagay se sèlman pou egalite."
+              },
+              "newest": {
+                "label": "Sa ki rive dènye",
+                "feedback": "Prèske. Nouvo istwa vrèman parèt anwo, men se pa fè sa ki fè yon bagay monte anwo."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Twa etap, e se tout aplikasyon an",
+            "body": "Li vrèman kout konsa.",
+            "steps": {
+              "0": "Ou di kèk verite sou lavi ou.",
+              "1": "Mera tradui yo an bagay pou chache.",
+              "2": "Li li nouvèl jou a e li kenbe sa ki konsène ou."
+            }
+          },
+          "matching": {
+            "headline": "Lavi ou, pa klik ou yo",
+            "body": "Yon enfimyè nan yon ti vil ak yon enfimyè nan yon kapital jwenn nouvèl diferan isit la. Pa paske youn nan yo klike plis, men paske bagay diferan vrèman rive jiska yo."
+          },
+          "stays-here": {
+            "headline": "Li rete sou telefòn sa a",
+            "body": "Klike chak youn pou wè sa li vle di.",
+            "reveal": {
+              "about-you": {
+                "label": "Sa li konnen sou ou",
+                "text": "Enfòmasyon ou yo, istwa ou swiv yo ak sa ou li yo ekri sou telefòn sa a e rete la. Sèvè Mera yo pa kenbe okenn kopi."
+              },
+              "what-leaves": {
+                "label": "Sa ki vrèman sòti",
+                "text": "Kout fraz sijè, tankou \"pèsonèl lopital\". Sèvè Mera yo sere yo san non oswa kont, kidonk pa gen anyen ki anrejistre fraz la soti nan ou."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Pare lè ou pare",
+            "body": "Mera pral poze w kèk keksyon. Pa gen repons ki mal, e ou ka chanje nenpòt bagay pita."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Ap louvri sipò",
+    "supportId": "ID sipò: {{id}}",
+    "copySupportId": "Kopye ID sipò a",
+    "copied": "Kopye",
+    "saveHint": "Sove ID sa a. Sipò ka jwenn kont ou ak li.",
+    "mailFailedTitle": "Nou pa t kapab louvri aplikasyon mail ou",
+    "mailFailedBody": "Kopye adrès sipò nou an e voye nou yon imèl nan nenpòt aplikasyon mail.",
+    "copyAddress": "Kopye adrès la"
+  },
+  "videoPlayer": {
+    "closeA11y": "Fèmen videyo a",
+    "openInBrowser": "Louvri nan navigatè a",
+    "playbackError": "Nou pa t ka jwe videyo a."
+  },
+  "subscriptions": {
+    "searchTooShort": "Tape omwen 2 karaktè",
+    "searchInFlight": "Ap chèche",
+    "searchNoResults": "Nou poko gen piblikatè sa a",
+    "searchError": "Rechèch la pa disponib kounye a",
+    "confirmTitle": "Eske ou abònen ak {{publisher}}?",
+    "confirmBody": "Nou pral bay {{publisher}} plis enpòtans nan fil nouvèl ou an, e nou pral montre atik yo lè yo rapòte yon istwa.",
+    "confirmYes": "Wi, mwen abònen",
+    "confirmNo": "Pa encore",
+    "added": "Ajoute {{publisher}} nan abònman ou yo",
+    "removed": "Retire {{publisher}} nan abònman ou yo",
+    "coversThisStory": "Abònman ou an kouvri istwa sa a.",
+    "subscribeAt": "Abònen nan {{publisher}}",
+    "opensPublisherSite": "Louvri sit pwòp {{publisher}} la"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Estatistik lekti Mera mwen yo",
+    "sharingUnavailable": "Pataje pa disponib sou aparèy sa a.",
+    "shareFailed": "Sa pa t mache. Eseye ankò.",
+    "card": {
+      "countriesRest": "lòt yo",
+      "flagsMore": "+{{n}} lòt",
+      "hoursShort": "{{n}}è",
+      "heatLegendLess": "mwens",
+      "heatLegendMore": "plis",
+      "rhythmWeekdays": "L,M,M,J,V,S,D",
+      "privacyMine": "Mwen konte sa sou telefòn mwen. Pa gen anyen ki sòti nan li.",
+      "windowLine": "{{label}} · 30 dènye jou yo",
+      "daysCount_one": "{{count}} jou",
+      "daysCount_other": "{{count}} jou"
+    },
+    "preview": {
+      "position": "{{index}} nan {{total}}",
+      "title": "Apèsi"
+    }
+  },
+  "chatTopics": {
+    "none": "Anrejistre. Pa gen sijè pou ajoute kounye a.",
+    "removed": "Retire",
+    "accordionTitle": "Sijè pou:",
+    "finding": "Ap chèche sijè yo",
+    "findMore": "Chèche plis sijè",
+    "findingMore": "Ap chèche plis",
+    "goneTombstone": "Enfòmasyon sa a te retire, kidonk sijè li yo tou disparèt.",
+    "expandA11y": "Montre sijè yo",
+    "collapseA11y": "Kache sijè yo",
+    "accordionTitlePending": "Ap chèche sijè pou:",
+    "pendingA11y": "Yo ap chèche sijè yo",
+    "readyA11y": "Sijè yo prèt",
+    "failedA11y": "Pa t posib jwenn sijè yo",
+    "emptyDeletable": "Pa gen sijè ankò. Mera ap kontinye eseye jodi a, epi l ap retire enfòmasyon sa a si li pa jwenn okenn.",
+    "failed": "Pa t posib jwenn sijè yo.",
+    "added_one": "Ajoute 1 sijè",
+    "added_other": "Ajoute {{count}} sijè",
+    "nothingNew": "Pa gen anyen nouvo pou ajoute kounye a",
+    "moreFailed": "Pa t posib jwenn sijè yo. Eseye ankò.",
+    "findTopics": "Chèche sijè",
+    "seeWhatToSave": "Gade sa pou anrejistre olye sa",
+    "seeWhatToSaveA11y": "Gade sa pou anrejistre olye de \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Mwen ap reflechi sou sa ou te di",
+    "loadSkill": "Mwen ap verifye kijan pou m trete {{topic}}",
+    "loadSkillGeneric": "Mwen ap verifye kijan pou m trete sa",
+    "findSimilarFacts": "Mwen ap chèche bagay ou deja di m",
+    "lookupPlace": "Mwen ap verifye zòn nan: {{query}}",
+    "writeUp": "Mwen ap ekri sa pou ou verifye",
+    "removing": "Mwen ap retire sa ou te mande m retire",
+    "asking": "Mwen ap poze w yon kesyon",
+    "working": "Mwen ap travay sou li",
+    "legCapSentence": "Sa te pran plis etap pase Mera ka fè an menm tan. Mande ankò pou kontinye.",
+    "interrupted": "Sa te entèwonpi. Mande ankò pou kontinye.",
+    "summaryFailed": "Gen yon bagay ki pa t mache",
+    "statePending": "ap fèt",
+    "stateDone": "fini",
+    "stateError": "echwe",
+    "consequence": {
+      "generic": "Etap sa a pa t fini",
+      "interrupted": "Sa pa t fini",
+      "lookupPlace": "Pa t posib verifye zòn nan, kidonk Mera itilize sa li te deja konnen",
+      "findSimilarFacts": "Pa t posib verifye sa ou te deja di m, kidonk ka gen yon repetisyon",
+      "loadSkill": "Pa t posib chaje konsèy li yo, kidonk Mera itilize metòd jeneral li a",
+      "writeUp": "Pa t posib ekri sa, kidonk pa gen anyen ki ajoute",
+      "removing": "Pa t posib retire sa, kidonk li toujou la"
+    },
+    "noRouteSentence": "Mera pa t kapab konprann sa a te konsène ki bagay. Eseye di l yon lòt jan.",
+    "noProposalSentence": "Mera pa t jwenn anyen pou ajoute nan sa.",
+    "unknownToolSentence": "Te gen yon pwoblèm nan bò Mera. Mande ankò pou kontinye.",
+    "malformedChoiceSentence": "Mera pa t kapab montre w opsyon yo. Mande ankò pou kontinye.",
+    "doneInSteps_one": "Fini nan {{count}} etap",
+    "doneInSteps_other": "Fini nan {{count}} etap",
+    "doneInStepsShow_one": "Fini nan {{count}} etap, montre etap yo",
+    "doneInStepsShow_other": "Fini nan {{count}} etap, montre etap yo",
+    "proposeChanges": "Mwen ap prepare chanjman an",
+    "applyProposal": "Mwen ap fè chanjman ou dakò a",
+    "cancelProposal": "Mwen ap kite l jan li te ye a",
+    "proposeTrack": "Mwen ap prepare istwa pou swiv la",
+    "proposeFactCheck": "Mwen ap prepare verifikasyon fè a",
+    "searchNews": "Mwen ap gade nan nouvèl yo",
+    "cardRefused": "Pa t posib jwenn sa, kidonk pa gen anyen ki chanje"
+  },
+  "skillPhrase": {
+    "residence": "kote ou abite",
+    "work": "travay ou",
+    "interests": "sa ou renmen",
+    "origin": "ki kote ou soti",
+    "family": "fanmi ou",
+    "feedTuning": "fil nouvèl ou an",
+    "followStory": "istwa pou swiv la"
+  },
+  "askChoice": {
+    "answeredA11y": "deja reponn",
+    "saveAll": "Anrejistre tout",
+    "somethingElse": "Yon lòt bagay"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Mwen ap rasanble sa Mera deja konnen sou ou.",
+      "Mwen ap mete kesyon ou an ansanm."
+    ],
+    "queued": [
+      "Demand ou an se pwochen nan lis la sou telefòn ou."
+    ],
+    "securing": [
+      "Nou ap chifre mesaj ou pou sèl modèl la nan anviwònman fyab li an ka li l.",
+      "Mesaj ou yo chifre sou telefòn ou anvan yo kite l."
+    ],
+    "attesting": [
+      "Nou ap etabli yon koneksyon an sekirite ant ou ak modèl la nan yon anviwònman fyab.",
+      "Nou ap pran kle a nan anviwònman fyab modèl la, pou sèl modèl la ka li sa a."
+    ],
+    "thinking": [
+      "Modèl la ap li mesaj ou.",
+      "Nou ap chèche pi bon repons lan."
+    ],
+    "retrying": [
+      "Sa ap pran plis tan pase dabitid. Nou ap eseye yon lòt wout an sekirite.",
+      "Nou toujou ap travay sou li. Mèsi paske w ap tann."
+    ],
+    "deviceLoading": [
+      "Nou ap chaje modèl la sou telefòn ou.",
+      "Premye repons lan pran yon ti tan pi long pandan l ap chaje."
+    ],
+    "devicePreparing": [
+      "Nou ap prepare telefòn ou pou reponn."
+    ],
+    "deviceThinking": [
+      "Telefòn ou ap reflechi sou sa."
+    ],
+    "webSearch": [
+      "Nou ap fè rechèch sou entènèt atravè sèvè Mera a…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Ekspòte atik ki sove yo",
+    "title": "Ekspòte sove",
+    "step1Heading": "Chwazi atik yo",
+    "step2Heading": "Kisa pou enkli",
+    "step3Heading": "Chwazi yon fòma",
+    "selectAll": "Chwazi tout",
+    "selectedCount": "{{count}} chwazi",
+    "includeReason": "Enkli rezon Mera a",
+    "includeReasonHint": "Rezon yon liy ki esplike poukisa chak atik te rive nan fil ou a. Atik ki sove pou kont yo pa gen youn.",
+    "formatMarkdown": "Lis Markdown",
+    "formatMarkdownHint": "Yon lis ki fasil pou li, bon pou nòt ak dokiman.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Done ki estriktire, bon pou script ak tablo.",
+    "shareDialogTitle": "Ekspòte atik ki sove yo",
+    "failedTitle": "Ekspòtasyon an echwe",
+    "failedMessage": "Pa gen anyen ki ekspòte. Tanpri eseye ankò.",
+    "docTitle": "Atik ki sove yo",
+    "docExported": "Ekspòte {{date}}",
+    "docReasonLabel": "Poukisa Mera chwazi li",
+    "includeImage": "Enkli lyen imaj la",
+    "includeImageHint": "Yon lyen pou imaj chak atik, si li gen youn."
+  },
+  "tabExplainer": {
+    "close": "Mwen konprann",
+    "feed": {
+      "privacy": "Nou kalkile lòd la sou telefòn sa a. Dosye istwa ou louvri yo rete sou telefòn sa a tou."
+    },
+    "stories": {
+      "privacy": "Istwa ou swiv yo rete sou telefòn sa a."
+    },
+    "sourcesLink": "Gade tout sous Mera li"
+  },
+  "articleMenu": {
+    "openA11y": "Plis aksyon",
+    "following": "Ou ap swiv istwa sa a",
+    "checkFacts": "Verifye fè yo",
+    "fewerFrom": "Mwens de {{source}}",
+    "undo": "Anile",
+    "reportBug": "Siyale yon bug",
+    "actionFailed": "Sa pa t mache. Eseye ankò.",
+    "aboutSource": "Sou sous sa a",
+    "liveChat": "Chat dirèk",
+    "liveChatSub": "Yon moun nan ekip Mera",
+    "sourceSub": "Sou {{source}}, oswa kache l nan fil ou",
+    "support": "Sipò",
+    "supportSub": "Siyale yon bug, chat dirèk, FAQ, tutoryèl",
+    "tutorial": "Tutoryèl",
+    "notPreferred": "Pa prefere",
+    "notPreferredDone": "{{publisher}} kache nan fil ou"
+  },
+  "storyExport": {
+    "shareA11y": "Ekspòte istwa sa a",
+    "shareDialogTitle": "Ekspòte istwa",
+    "includeReasonHint": "Rezon yon liy ki esplike poukisa chak atik te rive nan fil ou a. Gen atik ki ka pa gen youn."
+  },
+  "systemCheck": {
+    "title": "Nap tcheke telefòn ou",
+    "subtitle": "Kèk segonn, pou Mera mache byen isit la.",
+    "aiTitle": "IA sou telefòn nan",
+    "settingsTitle": "Tchek sistèm nan",
+    "settingsDescription": "Gade kijan Mera mache sou telefòn sa a epi tcheke pake lang ou an.",
+    "aiCloud": "Pa sou telefòn sa a toujou. Mera itilize nwaj prive a.",
+    "liteOff": "Mòd lejè etenn",
+    "liteOn": "Mòd lejè limen",
+    "phoneSupportedLine": "Telefòn sa a sipòte",
+    "translationFor": "Tradiksyon disponib pou {{language}}",
+    "aiSupported": "Sipòte sou telefòn sa a"
+  },
+  "feedbackRequest": {
+    "title": "Yon kesyon de Mera",
+    "placeholder": "Tape repons ou",
+    "answerLabel": "Repons ou",
+    "submit": "Dakò epi voye",
+    "disclaimer": "Repons ou an voye ba Mera ak ID itilizatè ou ak detay abònman ou.",
+    "counter": "{{current}} sou {{max}} karaktè",
+    "thanks": "Mèsi pou repons ou",
+    "alreadyAnswered": "Ou deja reponn a kesyon sa a",
+    "closed": "Kesyon sa a fini",
+    "error": "Repons ou an pa t voye. Eseye ankò.",
+    "offline": "Ou pa konekte. Konekte ak entènèt la epi eseye ankò.",
+    "loadError": "Kesyon sa a pa t chaje. Eseye ankò.",
+    "retry": "Eseye ankò",
+    "close": "Fèmen",
+    "drawerAnswered": "Reponn",
+    "drawerClosed": "Fini"
+  },
+  "publicationPage": {
+    "latest": "Dènye",
+    "noLatest": "Pa gen atik resan de sous sa a.",
+    "noTopHeadlines": "Pa gen gwo tit de sous sa a kounye a. Eseye Dènye.",
+    "notFound": "Nou pa gen plis detay sou sous sa a toujou.",
+    "offlineHint": "Konekte pou wè tout detay yo",
+    "loadError": "Nou pa t rive chaje detay yo",
+    "newsLoadError": "Nou pa t rive chaje atik yo",
+    "websiteA11y": "Louvri {{host}}",
+    "aboutSourceA11y": "Sou {{source}}",
+    "history": "Istorik",
+    "historyEmpty": "Pa gen vizit isit la nan 30 dènye jou yo.",
+    "openedCount_one": "Ou louvri {{publisher}} yon fwa nan 30 dènye jou yo.",
+    "openedCount_other": "Ou louvri {{publisher}} {{count}} fwa nan 30 dènye jou yo.",
+    "openedOn": "Louvri {{date}}",
+    "openedToday": "Louvri jodi a",
+    "openedYesterday": "Louvri yè",
+    "supportLine": "Bon jounalis dire lontan lè lektè yo sipòte l.",
+    "visitsLabel": "Vizit ou yo nan 30 dènye jou yo",
+    "subscribed": "Abonen",
+    "preferred": "Prefere",
+    "notPreferred": "Pa prefere",
+    "preferA11y": "Preferi {{publisher}}",
+    "notPreferA11y": "Make {{publisher}} pa preferans",
+    "notPreferHint": "Kache atik li yo nan fil ou",
+    "includedWith": "Enkli ak {{country}}",
+    "includedWithA11y": "Preferans, enkli ak {{country}}",
+    "includedWithHelp": "Enkli ak {{country}}. Pou chanje sa, retire {{country}} nan Sous yo.",
+    "readingScore": "Nòt lekti telefòn {{score}}/100",
+    "readingScoreA11y": "Nòt lekti telefòn {{score}} sou 100",
+    "readingScoreHint": "Louvri rapò a sou mera.news, an anglè."
+  },
+  "nav": {
+    "page": {
+      "stories": "Istwa",
+      "saved": "Sovgade",
+      "stats": "Aktivite"
+    },
+    "rearrangeA11y": "Reòganize paj {{tab}} yo",
+    "pillA11y": "{{label}}, {{index}} sou {{count}}",
+    "pillNewA11y": "{{label}}, nouvo mizajou, {{index}} sou {{count}}",
+    "arrange": {
+      "hint": "Trennen pou chanje lòd. Premye paj la se kote {{tab}} louvri.",
+      "moveEarlier": "Monte",
+      "moveLater": "Desann",
+      "saved": "Lòd la sovgade",
+      "removeA11y": "Retire {{name}}",
+      "addPlaceholder": "Ajoute yon peyi",
+      "add": "Ajoute",
+      "addA11y": "Ajoute {{name}}",
+      "noMatch": "Pa gen okenn peyi pou {{query}}"
+    },
+    "explainerA11y": "Sou {{page}}",
+    "learnMore": "Aprann plis",
+    "tabNewA11y": "{{label}}, nouvo mizajou"
+  },
+  "feedShortcuts": {
+    "header": "Pandan Mera ap li",
+    "world1": "Gade sa ki ap pase nan mond lan kounye a",
+    "world2": "Gwo istwa kounye a, menm pou tout moun",
+    "country1": "Gwo tit nouvèl nan {{country}} jodi a",
+    "country2": "Gwo istwa nan {{country}} kounye a",
+    "saved1": "Ouvri yon atik ou te sove pou pita",
+    "saved2": "Li sa ou te kenbe pou pita",
+    "stories1": "Gade sa ki nouvo nan istwa ou swiv yo",
+    "stories2": "Ale nan tout nouvèl istwa ou swiv yo",
+    "storiesInvite": "Swiv yon istwa pou rete o kouran",
+    "tutorials": "Tutoryèl",
+    "tutorials1": "Gade kijan Mera mache nan kèk ti diapo"
+  },
+  "interests": {
+    "emptyTitle": "Mera pa konnen ou ankò",
+    "learnAbout": "Aprann sa ki nan pwofil ou",
+    "backToInterests": "Retounen nan Fil ou",
+    "findingStories": "Mera ap chèche istwa pou fè sa a. Premye yo parèt isit la nan kèk segond."
+  },
+  "world": {
+    "gathering": "Nap ranmase nouvèl jodi a nan {{country}}. Premye istwa yo parèt nan kèk segond.",
+    "emptyWindow": "Pa gen gwo istwa nan {{country}} nan {{hours}} dènye è yo.",
+    "emptyWindowWorld": "Pa gen gwo istwa nan {{hours}} dènye è yo.",
+    "showWider": "Montre 48 è",
+    "offline": "Ou pa konekte. Paj mond lan ak rechèch la bezwen yon koneksyon.",
+    "arrange": {
+      "placesNote": "{{country}} soti nan kote ou yo. Si ou retire l, paj li a kache. Kote ou yo rete. Chèche l isit la pou remete l."
+    },
+    "search": {
+      "placeholder": "Chèche tout nouvèl",
+      "empty": "Chèche nouvèl Mera jwenn nan 48 dènye è yo.",
+      "count_one": "{{count}} istwa",
+      "count_other": "{{count}} istwa",
+      "errorRetry": "Nou pa t ka fè rechèch la kounye a.",
+      "noMatch": "Pa gen nouvèl ki koresponn ak sa nan 48 dènye è yo.",
+      "noMatchTry": "Verifye òtograf la, oswa eseye ak mwens mo.",
+      "privacy": "Mera pa konekte rechèch ou yo ak kont ou."
+    },
+    "explainer": {
+      "window": "Bouton tan an fikse konbien lontan paj la gade dèyè: 6, 12, 24 oswa 48 è. Chak lis konte sèlman atik ki pibliye andedan fenèt sa a.",
+      "justMath": "Se matematik sèlman. Pa gen IA ki klase paj sa a. Tout moun wè menm istwa yo. Piblikasyon ki parèt pou chak, ak lòd la, depann de lang ou ak nòt lekti a. Tout lòt rapò anba Kouvèti ki gen rapò."
+    },
+    "homeRow": "Ou vle nouvèl kote ou rete?"
+  },
+  "library": {
+    "saved": {
+      "export": "Ekspòte",
+      "emptyBody": "Pese sou siyè a sou nenpòt atik pou kenbe l isit la. Atik sovgade yo rete sou telefòn sa a jiskaske ou retire yo.",
+      "learn": "Aprann sou Sovgade",
+      "readLater": "Li pita",
+      "archive": "Arsiv",
+      "groupTitle": "Gwoupe pa",
+      "groupA11y": "Gwoupe pa {{group}}",
+      "groupNewest": "Dat sovgade",
+      "groupPriority": "Priyorite",
+      "groupNoPriority": "Pa gen priyorite",
+      "groupOther": "Lòt",
+      "emptyArchiveTitle": "Pa gen anyen ki arsive ankò",
+      "emptyArchiveBody": "Pese siyè a sou yon atik sovgade epi chwazi Arsiv, oswa itilize meni ••• a. Atik arsive yo rete sou telefòn sa a jiskaske ou retire yo.",
+      "openArchive": "Louvri Arsiv la"
+    },
+    "checks": {
+      "emptyTitle": "Pa gen verifikasyon ankò",
+      "checking": "Nap verifye sa ak verifikatè fakt yo",
+      "count_one": "{{count}} verifikasyon",
+      "count_other": "{{count}} verifikasyon",
+      "emptyBodyMenu": "Sou nenpòt atik, louvri meni ••• a epi pese Verifikasyon fakt. Oswa mande Mera verifye yon pretansyon. Rezilta yo ap parèt isit la.",
+      "learn": "Aprann sou Verifikasyon fakt",
+      "new": "Nouvo",
+      "checkedAge": "Verifye {{age}}",
+      "askedAge": "Mande {{age}}",
+      "moreOrganisations": "+{{count}} lòt"
+    },
+    "visited": {
+      "emptyTitle": "Pa gen piblikasyon ankò"
+    },
+    "stats": {
+      "share": "Pataje",
+      "counted": "Kontwole sou telefòn sa a. Pa gen anyen ki sòti l.",
+      "days": "Jou ou li",
+      "daysLine": "sou {{days}} dènye jou yo",
+      "followedLine_one": "istwa swiv",
+      "followedLine_other": "istwa swiv",
+      "fresh": "Ki jan li frèch",
+      "freshLine_one": "mwatye sa ou louvri te gen mwens pase {{count}} è",
+      "freshLine_other": "mwatye sa ou louvri te gen mwens pase {{count}} è",
+      "languages": "Lang",
+      "now": "Kounye a",
+      "opened": "Louvri nan sous la",
+      "publications": "Piblikasyon",
+      "pubsInCountries_one": "piblikasyon nan {{count}} peyi",
+      "pubsInCountries_other": "piblikasyon nan {{count}} peyi",
+      "savedLine_one": "atik ki sove",
+      "savedLine_other": "atik ki sove",
+      "title": "Dènye 30 jou ou yo",
+      "top": "Ki ou louvri pi plis",
+      "topLine": "apre {{second}} ak {{third}}",
+      "topLineOne": "apre {{second}}",
+      "emptyTitle": "Pa gen anyen pou konte ankò",
+      "emptyBody": "Louvri atik yo sou sit orijinal yo, sove yo oswa swiv istwa yo, epi dènye 30 jou ou yo ap parèt isit la.",
+      "learn": "Aprann plis sou Stats",
+      "freshLineDays_one": "mwatye sa ou louvri a te gen mwens pase {{count}} jou",
+      "freshLineDays_other": "mwatye sa ou louvri a te gen mwens pase {{count}} jou",
+      "languagesLine_one": "lang ou li ladan",
+      "languagesLine_other": "lang ou li ladan",
+      "openedLine_one": "atik louvri sou pwòp sit pa li",
+      "openedLine_other": "atik louvri sou pwòp sit pa yo",
+      "pubInCountries_one": "piblikasyon nan {{count}} peyi",
+      "pubInCountries_other": "piblikasyon nan {{count}} peyi"
+    },
+    "history": {
+      "colLastRead": "Dènye fwa ou li",
+      "colPublication": "Piblikasyon",
+      "colVisits": "Vizit",
+      "emptyBody": "Lè ou louvri yon atik sou sit li, piblikasyon an parèt isit la, ak konbyen fwa ou retounen.",
+      "footnote": "Peze youn pou wè sa ou li la, epi pou abonnen oswa sipòte li.",
+      "intro": "Nan sous la, nan 30 dènye jou yo, sa ki pi vizite a an premye. Sove sou telefòn sa a.",
+      "learn": "Aprann plis sou History",
+      "title": "Piblikasyon ou louvri yo"
+    },
+    "activity": {
+      "supportTitle": "Jounalis ki enpòtan pou ou",
+      "supportBody": "Sa yo se piblikasyon ou depann sou yo plis. Nouvèl ka gratis pou li, men li pa janm gratis pou fè. Si ou vle yo kontinye rapòte pou ou, konsidere abònman ak sila ki ofri l. Mèsi.",
+      "countriesTitle": "Kote ou li",
+      "countriesHint": "Peze yon peyi pou wè piblikasyon li yo.",
+      "colCountry": "Peyi",
+      "colArticles": "Atik",
+      "logTitle": "Sa ou louvri",
+      "showAllDays": "Montre tout jou yo",
+      "freshIntro": "Ki laj chak atik te genyen lè ou louvri li.",
+      "freshNoteAll": "Sa a montre ki jan yon istwa te fèk, pa konbyen tan ou te li li.",
+      "band": {
+        "hour": "Mwens pase yon èdtan",
+        "sixHours": "1 a 6 èdtan",
+        "day": "6 a 24 èdtan",
+        "threeDays": "1 a 3 jou",
+        "older": "Pi ansyen"
+      },
+      "allPublications_one": "Piblikasyon {{count}} ou louvri a",
+      "allPublications_other": "Tout {{count}} piblikasyon ou louvri yo",
+      "visits_one": "{{count}} vizit",
+      "visits_other": "{{count}} vizit",
+      "articles_one": "{{count}} atik",
+      "articles_other": "{{count}} atik",
+      "languagesIntro_one": "Lang {{count}} sa a nan sa ou louvri nan 30 dènye jou yo. Peze l pou wè atik sa yo.",
+      "languagesIntro_other": "Lang {{count}} yo nan sa ou louvri nan 30 dènye jou yo. Peze youn pou wè atik sa yo.",
+      "logIntro_one": "{{count}} atik sou sous la nan 30 dènye jou yo. Peze yon jou pou wè sèlman jou sa a.",
+      "logIntro_other": "{{count}} atik sou sous la nan 30 dènye jou yo. Peze yon jou pou wè sèlman jou sa a.",
+      "freshNote_one": "Konte {{sampled}} sou {{count}} atik ou an: lòt {{missing}} la pa t gen dat piblikasyon. Sa a montre ki jan yon istwa te fèk, pa konbyen tan ou te li li.",
+      "freshNote_other": "Konte {{sampled}} sou {{count}} atik ou yo: lòt {{missing}} yo pa t gen dat piblikasyon. Sa a montre ki jan yon istwa te fèk, pa konbyen tan ou te li li."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Reyalite",
+      "places": "Kote",
+      "sources": "Sous",
+      "viewAll": "Wè tout {{count}}",
+      "factsEmpty": "Pa gen anyen ankò. Di Mera sou lavi ou epi li parèt isit la.",
+      "placesEmpty": "Pa gen kote ankò",
+      "addCity": "Ajoute yon vil",
+      "sourcesEmpty": "Pa gen okenn ki ajiste. Mera trete chak sous menm jan.",
+      "adjusted_one": "{{count}} ajiste",
+      "adjusted_other": "{{count}} ajiste",
+      "changes": "Chanjman nan pwofil ou",
+      "subtitle": "Sa Mera konnen sou ou. Li rete sou telefòn sa a.",
+      "topicCount_one": "{{count}} sijè",
+      "topicCount_other": "{{count}} sijè"
+    },
+    "sources": {
+      "title": "Sous",
+      "find": "Chèche yon piblikasyon oswa yon peyi",
+      "footnote": "Peze youn pou chanje li. \"Pa preferé\" nan meni ••• yon atik parèt isit la tou.",
+      "empty": "Ou poko chwazi okenn sous. Chèche yon piblikasyon pou prefere li oswa kache li nan fil ou. \"Pa preferé\" nan meni ••• yon atik parèt isit la tou.",
+      "countryCleared": "{{country}} pa preferé ankò",
+      "saveError": "Pa t kapab sove sa. Eseye ankò.",
+      "addedFromLink": "Ajoute nan sous ou prefere yo",
+      "addFromLinkFailed": "Pa t kapab ajoute piblikasyon sa. Chèche l nan Sous olye sa."
+    },
+    "settings": {
+      "yourPlan": "Plan ou",
+      "usageOffline": "Itilizasyon an parèt lè ou konekte",
+      "appLock": "Verwouyaj aplikasyon",
+      "backupOff": "Sovgad etenn",
+      "backupOn": "Sovgad aktive",
+      "developer": "Developè",
+      "developerHint": "Montre Observability ak build la nan liy vèsyon an.",
+      "developerMode": "Mòd developè",
+      "developerOn": "Mòd developè aktive",
+      "groupGeneral": "Jeneral",
+      "groupPrivacy": "Konfidansyalite ak sekirite",
+      "observabilityHint": "Sa baz done sou telefòn nan genyen, pou debogaj",
+      "off": "Etenn",
+      "on": "Aktive",
+      "onThisPhone": "Sou telefòn sa a",
+      "privateCloud": "Nwaj prive",
+      "signedInPhone": "Konekte ak telefòn sa a",
+      "version": "Vèsyon {{version}} · Mera Labs B.V.",
+      "yourData": "Done ou yo",
+      "readingToday": "Lekti Mera jodi a",
+      "readingUsed": "{{percent}} itilize",
+      "readingDone": "Fini pou jodi a",
+      "resetsTodayAt": "Rekòmanse jodi a a {{time}}",
+      "resetsTomorrowAt": "Rekòmanse demen a {{time}}",
+      "lastUpdated": "Dènye mizajou {{time}}",
+      "newPlanApplies": "Nouvo plan ou an aplike kounye a.",
+      "restorePurchases": "Restore achat yo",
+      "processingMode": "Mòd tretman",
+      "unlimited": "San limit",
+      "onThisPhoneCloudChat": "Sou telefòn sa a + chat nan nyaj"
+    },
+    "notifications": {
+      "push": "Notifikasyon push",
+      "when": "Lè Mera ka voye notifikasyon",
+      "offLine": "Mera pa pral voye ou anyen. Ouvri sa a pou chwazi lè li ka voye.",
+      "zeroTimes": "Chwazi yon lè, oswa Mera pa pral voye okenn avi."
+    },
+    "fact": {
+      "places": {
+        "about": "Kote yo",
+        "notSet": "Poko mete",
+        "addCountry": "Ajoute yon peyi",
+        "anywhere": "Nenpòt kote",
+        "remove": "Retire {{place}}",
+        "search": "Chèche peyi yo",
+        "noCountry": "Pa jwenn okenn peyi",
+        "blocs": {
+          "EU": "Inyon Ewopeyen",
+          "EEA": "Zòn Ekonomik Ewopeyen",
+          "EFTA": "Asosyasyon Komès Lib Ewopeyen",
+          "UK": "Wayòm Ini",
+          "Europe": "Ewòp",
+          "Asia": "Azi",
+          "Africa": "Afrik",
+          "North America": "Amerik di Nò",
+          "South America": "Amerik di Sid",
+          "Oceania": "Oseyani",
+          "Antarctica": "Antatik"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Mwen vle plis nouvèl sou",
+      "addHome": "Ajoute kote mwen rete"
+    },
+    "askNews": "Mwen gen yon kesyon sou nouvèl yo",
+    "interest": {
+      "change": "Chanje fait sa a",
+      "remove": "Retire fait sa a"
+    },
+    "stories": {
+      "follow": "Swiv yon istwa",
+      "name": "Mwen vle kenbe kont yon istwa"
+    },
+    "world": {
+      "family": "Yon kote mwen gen anpil enterè se",
+      "behind": "Kisa ki dèyè yon tit mwen te wè?"
+    },
+    "checks": {
+      "claim": "Verifye yon reklamasyon",
+      "quote": "Èske sitasyon sa a vrè?"
+    },
+    "library": {
+      "likeToRead": "Mwen renmen li sou"
+    },
+    "facts": {
+      "change": "Chanje fè mwen yo",
+      "remove": "Retire yon fait"
+    },
+    "sources": {
+      "whoBehind": "Ki moun ki dèyè yon piblikasyon?",
+      "whatFollow": "Mwen renmen li sou"
+    },
+    "settings": {
+      "whatCanYouDo": "Kisa ou ka fè?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Deplase anlè agoch",
+    "moveTopRight": "Deplase anlè adwat",
+    "moveBottomLeft": "Deplase anba agoch",
+    "moveBottomRight": "Deplase anba adwat",
+    "answerReady": "Mera, yon repons pare",
+    "tooltipNew": "Di Mera sou ou",
+    "working": "Mera ap travay sou demann ou an",
+    "tooltipStories": "Peze m pou swiv yon istwa"
+  },
+  "meraIntro": {
+    "feed": "Ou sou Fil ou a. Di m sa ki afekte ou, non yon bagay pou swiv, oswa mande m nenpòt bagay sou nouvèl yo.",
+    "interest": "Paj sa a montre yon fè pou ou. Ou ka chanje li oswa retire li isit la.",
+    "world": "Mande m sou yon tit, oswa di m yon peyi ou vle nouvèl de li.",
+    "checks": "Di m yon reklamasyon ou te wè e m ap chèche l sou entènèt.",
+    "checksNoWeb": "Rechèch entènèt nan chat la fèmen, kidonk mwen pa ka verifye reklamasyon kounye a. Ou ka louvri l nan Paramèt yo.",
+    "library": "Mande m nenpòt bagay sou nouvèl yo, oswa di m sa ou ta renmen swiv.",
+    "facts": "Ou ap gade fè ou yo. Kisa ou ta renmen chanje?",
+    "sources": "Mande m sou yon piblikasyon, oswa di m sa ou ta renmen swiv.",
+    "settings": "Mande m kisa m ka fè, oswa kijan Mera trete done ou yo.",
+    "onDevice": {
+      "feed": "Ou sou Fil ou a. Di m sa ou renmen swiv e m ap ajiste sa ki parèt isit la.",
+      "library": "Di m sa ou renmen li e m ap sonje l pou Fil ou a.",
+      "world": "Di m ki kote ki enpòtan pou ou e m ap sonje yo pou Fil ou a.",
+      "sources": "Di m sa ou swiv e m ap sonje l pou Fil ou a."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Chanje fè mwen \"{{statement}}\" pou ",
+    "removeInterest": "Retire fè mwen \"{{statement}}\"",
+    "followStory": "Kenbe m ajou sou "
+  },
+  "appLock": {
+    "forgot": "Ou bliye PIN ou? Konekte ankò epi mete yon nouvo PIN.",
+    "intro": "Mande yon PIN chak fwa Mera louvri sou telefòn sa a."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Nouvèl chwazi pou ou apati fè Mera konnen sou ou. Chak kat montre ki fè ki pote li e poukisa li la.",
+      "p2": "Fil kontinyèl la montre tout istwa nan yon sèl lis. Fil ki divize a regwoupe menm istwa yo selon fè. Istwa yo kenbe sa ou swiv yo."
+    },
+    "stories": {
+      "p1": "Istwa ou te chwazi pou swiv. Chak youn kontinye ranmase nouvo atik pandan l ap devlope, epi li montre sa ki nouvo depi dènyèman ou gade li.",
+      "p2": "Swiv yon istwa ak bouton Mera a oswa nan yon atik. Ou ka sispann swiv li isit la nenpòt lè."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Yon bagay pa mache lè ou t ap konekte sou telefòn sa a. Kontakte sipò, oswa reyinisyalize telefòn sa a epi konekte ankò.",
+    "noEmailTitle": "Gen yon pwoblèm ak kont ou",
+    "contactSupport": "Kontakte sipò",
+    "resetPhone": "Reyinisyalize telefòn sa a epi konekte ankò",
+    "resetTitle": "Reyinisyalize telefòn sa a?",
+    "resetBody": "Sa a dekonekte ou epi efase done Mera sou telefòn sa a, ladan l sa ou te di Mera. Kont ou a pa efase, e modèl IA ki telechaje yo rete. Si ou itilize sovgad, kòd rekipere ou a ap ramennen done ou yo.",
+    "resetConfirm": "Reyinisyalize",
+    "signIn": "Konekte ak telefòn sa a",
+    "signInBody": "Yon bagay pa mache lè ou t ap konekte sou telefòn sa a. Done ou yo la a an sekirite. Konekte ankò, oswa kontakte sipò."
+  },
+  "relatedSort": {
+    "relevance": "Pi bon koresponn",
+    "oldest": "Pi ansyen an premye",
+    "newest": "Pi nouvo a premye"
+  },
+  "kevChat": {
+    "askIntent": "Kisa ou ta renmen fè?",
+    "askFact": "Ki fè ou vle di?",
+    "askTopic": "Ki sijè ou vle di?",
+    "persona": {
+      "share": "Ajoute sa a kòm yon nouvo fè",
+      "remove": "Retire yon fè ki sove",
+      "correct": "Mete yon fè ki sove ajou",
+      "chat": "Jis pale"
+    },
+    "card": {
+      "agree": "Aplike chanjman an",
+      "decline": "Kite l jan li ye a"
+    },
+    "article": {
+      "answer": "Reponn yon kesyon",
+      "follow": "Swiv istwa sa a",
+      "less": "Montre mwen mwens sa a",
+      "more": "Montre mwen plis sa a",
+      "mute": "Make piblikasyon sa a kòm Pa preferan"
+    },
+    "follow": {
+      "follow": "Swiv yon istwa",
+      "other": "Mande yon lòt bagay"
+    },
+    "reply": {
+      "pickOnCard": "Tape sa ou vle a sou kat la.",
+      "saveFailed": "Mwen pa t konprann sa. Ou ka di l yon lòt fason?",
+      "alreadyKnown": "Mwen deja gen sa nan pwofil ou an.",
+      "removeCard": "Tape Retire pou konfime, oswa Kenbe pou kite l la.",
+      "notFound": "Mwen pa jwenn sa nan pwofil ou an.",
+      "applied": "Fini.",
+      "cancelled": "Dakò, mwen kite l jan li ye a.",
+      "ack": "Nenpòt lè.",
+      "chat": "Pardon, mwen pa ka reponn sa sou telefòn sa a. Eseye mande l yon lòt fason.",
+      "followFailed": "Ki istwa ou ta vle swiv?",
+      "changeCard": "Tape kat la pou konfime chanjman an."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Ekspòte verifikasyon fè yo",
+    "step1Heading": "Chwazi verifikasyon fè yo",
+    "includeIntro": "Chak ekspòtasyon gen toujou tit la, piblikasyon an, lyen atik la ak nòt chak verifikatè a ak lyen li.",
+    "includeClaimsHint": "Chak deklarasyon ak evalyasyon li.",
+    "includeSummary": "Rezime AI Mera a",
+    "includeSummaryHint": "Make kòm ekri pa AI nan fichye a.",
+    "includeSourcesHint": "Chak lyen rechèch la itilize.",
+    "stillChecking": "Ankò ap verifye",
+    "shareDialogTitle": "Ekspòte verifikasyon fè yo"
+  },
+  "chatSample": {
+    "profileLabel": "Egzanp pwofil",
+    "storiesLabel": "Egzanp istwa"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoritm fil nouvèl la",
+    "intro": "Chwazi kijan nouvo istwa yo antre nan Fil ou an. Apre yon chanjman, Fil ou an rekòmanse depi nan tèt la.",
+    "autoTitle": "Ajoute nouvo istwa yo lè yo rive",
+    "autoHint": "Si li limen, nouvo istwa yo antre nan Fil ou a anba sa ou ap li a. Si li etent, yo tann jouk ou tape bouton nouvo istwa yo oswa rafrechi."
+  },
+  "browser": {
+    "close": "Fèmen",
+    "back": "Retounen",
+    "more": "Plis opsyon",
+    "secure": "Koneksyon sekirize",
+    "state": {
+      "translating": "Ap tradui an {{language}}",
+      "cookiesRejected": "Kuki yo rejte sou sit sa a",
+      "cookiesAccepted": "Kuki yo aksepte sou sit sa a",
+      "packMissing": "Paj sa a nan {{source}}. Jwenn {{target}} sou telefòn sa a pou tradui l.",
+      "get": "Jwenn",
+      "needsIos18": "Tradui paj yo mande iOS 18.",
+      "cannotTranslate": "Paj sa a pa ka tradui sou telefòn sa a.",
+      "popupBlocked": "Bloke yon fenèt pop-up",
+      "googleHandoff": "Koneksyon Google la louvri nan navigatè ou an. Ou ka gen pou konekte ankò isit la.",
+      "loadError": "Paj sa a pa chaje.",
+      "retry": "Eseye ankò"
+    },
+    "resume": {
+      "prompt": "Ou fini abònen?",
+      "reload": "Rechaje"
+    },
+    "menu": {
+      "reload": "Rechaje",
+      "openInBrowser": "Louvri nan navigatè",
+      "share": "Pataje",
+      "cookiesHere": "Baderòl kuki isit la",
+      "deleteSiteData": "Efase done sit sa a",
+      "siteDataDeleted": "Done sit la efase",
+      "keptSubscribed": "Kenbe paske ou abònen {{publication}}",
+      "keptPreferred": "Kenbe paske ou pito {{publication}}",
+      "cleared": "Efase lè ou fèmen paj sa a",
+      "shared": "Telefòn sa a pa ka separe sit yo, donk done sit yo pataje",
+      "deleteSiteTitle": "Efase done sit sa a?",
+      "deleteSiteBody": "Ou ap dekonekte de {{site}}."
+    },
+    "cookies": {
+      "title": "Baderòl kuki",
+      "useDefault": "Itilize pa defo mwen",
+      "off": "Kite m chwazi",
+      "reject": "Rejte kuki opsyonèl yo",
+      "accept": "Aksepte tout kuki yo"
+    },
+    "settings": {
+      "title": "Navigatè",
+      "rowSubtitle": "Baderòl kuki ak done sit",
+      "keepNote": "Mera News kenbe koneksyon ou sèlman pou sit ou abònen oswa ou pito. Lòt yo efase lè ou fèmen paj la.",
+      "deleteAll": "Efase tout done sit yo",
+      "deleteAllConfirm": "Efase tout done sit yo? Ou ap dekonekte de chak sit.",
+      "deleteAllDone": "Tout done sit yo efase",
+      "delete": "Efase",
+      "cancel": "Anile",
+      "gpc": "Mande sit yo pa vann oswa pataje done mwen yo",
+      "protectPermissions": "Bloke lokalizasyon, kamera ak mikwofòn",
+      "protectMotion": "Bloke kapte mouvman yo",
+      "protectAsk": "Mande anvan yon paj louvri yon lòt aplikasyon",
+      "protectDialogs": "Limite mesaj paj ki repete yo",
+      "protectHttps": "Toujou itilize koneksyon sekirize"
+    },
+    "lang": {
+      "title": "Montre paj sa a nan",
+      "original": "Orijinal",
+      "notOnPhone": "Poko sou telefòn sa a",
+      "getting": "Ap jwenn {{language}} pou telefòn sa a",
+      "chipLabel": "Lang paj la: {{language}}. Chanje lang",
+      "getFailed": "{{language}} pa telechaje. Eseye ankò."
+    },
+    "languages": {
+      "row": "Lang paj yo",
+      "statement": "Paj nan lang sa yo tradui sou telefòn sa a.",
+      "onPhone": "Sou telefòn sa a",
+      "getting": "Ap jwenn…",
+      "get": "Jwenn",
+      "downloadAll": "Telechaje tout lang yo · {{size}}",
+      "delete": "Efase {{language}}",
+      "getA11y": "Jwenn {{language}}"
+    },
+    "bar": {
+      "translating": "Ap tradui"
+    },
+    "ask": {
+      "appStore": "Paj sa a vle louvri App Store la.",
+      "googlePlay": "Paj sa a vle louvri Google Play.",
+      "whatsapp": "Paj sa a vle louvri WhatsApp.",
+      "phone": "Paj sa a vle fè yon apèl telefòn.",
+      "messages": "Paj sa a vle voye yon mesaj tèks.",
+      "email": "Paj sa a vle louvri aplikasyon imèl ou an.",
+      "payment": "Paj sa a vle louvri yon aplikasyon peman.",
+      "app": "Paj sa a vle louvri yon lòt aplikasyon.",
+      "download": "Paj sa a vle telechaje yon fichye.",
+      "open": "Louvri",
+      "downloadButton": "Telechaje",
+      "signIn": "Paj sa a vle konekte w ak Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Y ap telechaje {{language}}",
+    "gettingAll": "Y ap telechaje lang yo · {{done}}/{{total}}",
+    "ready": "{{language}} pare",
+    "allReady": "Tout lang yo pare",
+    "failed": "{{language}} pa t telechaje"
+  }
+}

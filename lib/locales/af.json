@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Jy is vanlyn. Ons wys gestoorde nuus, en ons hou aan probeer.",
+    "offlineBannerInternetDown": "Geen internettoegang nie. Ons wys gestoorde nuus, en ons hou aan probeer.",
+    "offlineBannerServerDown": "Stadige of geen verbinding met Mera. Ons wys gestoorde nuus, en ons hou aan probeer.",
+    "home": "Tuis",
+    "beta": "Beta",
+    "cancel": "Kanselleer",
+    "delete": "Vee uit",
+    "save": "Stoor",
+    "back": "Terug",
+    "loading": "Laai tans...",
+    "tryAgain": "Probeer asseblief weer",
+    "next": "Volgende",
+    "done": "Klaar",
+    "retry": "Probeer weer",
+    "ok": "OK",
+    "goBack": "Gaan terug",
+    "articles": "Artikels",
+    "saving": "Stoor tans...",
+    "copy": "Kopieer",
+    "today": "Vandag",
+    "yesterday": "Gister",
+    "dontAskAgain": "Vra nie weer nie"
+  },
+  "auth": {
+    "faq": "Gereelde vrae",
+    "identitySwitchFailedTitle": "Ons kon nie die wissel van rekeninge voltooi nie",
+    "identitySwitchFailedBody": "Data van 'n ander rekening is nog op hierdie toestel. Mera moet dit skoonmaak voordat jy verder kan gaan, en dit het hierdie keer nie gewerk nie.",
+    "identitySwitchFailedWhy": "Niks is nog uitgevee nie. Daardie data behoort aan die ander rekening, en as jy dit skoonmaak, word dit van hierdie foon af verwyder, tensy daardie rekening 'n rugsteun gemaak het. Joune begin vars sodra hierdie toestel skoon is.",
+    "identitySwitchFailedExhausted": "Dit werk steeds nie. Meld af en begin weer om hierdie toestel skoon te maak.",
+    "identitySwitchRetry": "Probeer weer",
+    "identitySwitchSignOut": "Meld af en begin weer",
+    "deviceSignInWorking": "Ons meld jou aan",
+    "deviceSignInFailed": "Iets het verkeerd gegaan. Probeer weer.",
+    "deviceSignInDenied": "Ons kon nie hierdie toestel verifieer nie. Probeer weer.",
+    "tryAgain": "Probeer weer",
+    "continue": "Gaan voort",
+    "sourceCode": "Bronkode",
+    "differentAccount": {
+      "title": "Meld met hierdie foon aan?",
+      "continue": "Verwyder en gaan voort",
+      "useEmail": "Hou my rekening",
+      "bodyGeneric": "Ons sal alles uitvee wat Mera vir hierdie rekening op hierdie foon hou. Die rekening self word nie uitgevee nie. Is jy seker?"
+    },
+    "track": {
+      "beforeYouStart": "Voordat jy begin",
+      "chooseLanguage": "Kies jou taal",
+      "notHereBody": "Laai die taalpakket af, of gebruik een van die tale wat hier al is.",
+      "notHereTitle": "{{language}} is nog nie op hierdie foon nie",
+      "gettingReadyAndroid": "Laai tans af. Hou Mera oop, dit neem 'n oomblik.",
+      "downloadFailedBody": "Die aflaai het nie voltooi nie. Kyk jou verbinding en probeer weer."
+    },
+    "phoneCheckTemporary": "Ons kon nie hierdie foon nou nagaan nie. Probeer weer oor 'n minuut.",
+    "phoneUnsupportedAndroid": "Mera het Google Play op hierdie foon nodig om jou aan te meld. Fone sonder dit word nie ondersteun nie.",
+    "phoneUnsupportedIos": "Hierdie iPhone kan nie foonaanmelding gebruik nie.",
+    "supportedPhones": "Ondersteunde fone",
+    "phoneNotSupported": "Hierdie foon word nie ondersteun nie",
+    "deviceNotBound": "Hierdie foon is nie aan jou rekening gekoppel nie. Gaan terug om ondersteuning te kontak of stel hierdie foon terug.",
+    "firstLaunch": {
+      "iosBanner": "Tik op Laai af en wag tot dit klaar is.",
+      "disclaimerBody": "Hallo, ek is Mera, en ek vind die nuus wat vir jou saak maak, terwyl jou privaat data op jou foon bly.",
+      "disclaimerTerms": "Deur op Ek stem saam te tik, aanvaar jy die Gebruiksvoorwaardes en Privaatheidsbeleid.",
+      "agree": "Ek stem saam",
+      "privacy": "Privaatheidsbeleid",
+      "terms": "Gebruiksvoorwaardes",
+      "faq": "Gereelde vrae",
+      "deviceId": "Hierdie foon se ID word gebruik om jou rekening veilig te hou."
+    }
+  },
+  "account": {
+    "contactSupport": "Praat met ondersteuning"
+  },
+  "subscription": {
+    "viewPlans": "Wys planne",
+    "managePlan": "Bestuur plan",
+    "activatedTitle": "{{plan}} is aktief",
+    "activatedBody": "Jou persoonlike voer, paneelbord, gevolgde stories en klets is gereed.",
+    "planPromo": "Promosie",
+    "planStarter": "Beginner",
+    "planIndividual": "Individueel",
+    "planProfessional": "Professioneel",
+    "renewsOn": "Hernu op",
+    "expiresOn": "Verval op",
+    "perMonth": "/maand",
+    "lifetime": "Lewenslank",
+    "customerCenter": "Bestuur / kanselleer intekening",
+    "freePlan": "Gratis plan",
+    "active": "Aktief",
+    "planPending": "{{plan}} · word geaktiveer",
+    "analysedForYou": "Gelees deur Mera",
+    "available24h": "Beskikbaar, laaste 24 uur",
+    "discarded": "Weggegooi",
+    "promoEndsNoRenew": "Promosietoegang · eindig {{date}}, hernu nie",
+    "relevantSoFar": "Tot dusver relevant",
+    "billedAppStore": "Gefaktureer deur die App Store. Kanselleer enige tyd in jou Apple-rekening.",
+    "billedPlayStore": "Gefaktureer deur Google Play. Kanselleer enige tyd in jou Google-rekening.",
+    "confirmingTitle": "Ons bevestig jou aankoop",
+    "confirmingBody": "Dit neem gewoonlik 'n paar sekondes. Jy kan hier bly.",
+    "confirmTimeoutTitle": "Ons kon jou aankoop nog nie bevestig nie",
+    "confirmTimeoutBody": "As jy betaal het, praat met ondersteuning en ons los dit op.",
+    "checkAgain": "Kyk weer",
+    "invoicesAppStore": "Mera kan nie vir jou e-pos stuur nie, so Apple stuur jou kwitansies en fakture na die e-posadres op jou Apple-rekening.",
+    "invoicesPlayStore": "Mera kan nie vir jou e-pos stuur nie, so Google Play stuur jou kwitansies na die e-posadres op jou Google-rekening.",
+    "planBack": "Jou plan is terug.",
+    "restoreNoneApple": "Geen plan gevind op hierdie Apple-rekening nie.",
+    "restoreNoneGoogle": "Geen plan gevind op hierdie Google-rekening nie.",
+    "restoreFailedAppStore": "Kon nie die App Store bereik nie. Probeer weer.",
+    "restoreFailedPlayStore": "Kon nie Google Play bereik nie. Probeer weer.",
+    "redeemCode": "Verlos 'n kode"
+  },
+  "feed": {
+    "allCaughtUp": "Jy is op hoogte met alles wat jou raak.",
+    "pullDownToRetry": "Trek af om weer te probeer",
+    "offlineCached": "Vanlyn: wys gestoorde inhoud",
+    "newBadge": "NUUT",
+    "newsCluster": "Nuusgroep",
+    "justNow": "Net nou",
+    "minutesAgo": "{{count}}m gelede",
+    "hoursAgo": "{{count}}u gelede",
+    "daysAgo": "{{count}}d gelede",
+    "mindfulness": [
+      "Tyd om die foon weg te sit.",
+      "Haal 'n paar diep asemhalings.",
+      "Staan 'n bietjie weg van die skerm af.",
+      "Rek jou liggaam en ontspan jou spiere.",
+      "Oorweeg om hierdie app toe te maak en buitentoe te gaan.",
+      "Drink 'n bietjie water en bly gehidreteer.",
+      "Gee jou oë 'n rusperiode van die foon af.",
+      "Bel iemand wat jy omgee.",
+      "Sit die toestel neer en doen iets kreatief.",
+      "Dink vandag aan dankbaarheid.",
+      "Tyd vir 'n skermrusperiode.",
+      "Luister na jou gunstelingmusiek.",
+      "Miskien is dit tyd om die foon opsy te sit.",
+      "Beweeg jou liggaam, soos dit ook al goed voel.",
+      "Jou foon sal later nog hier wees. Wees nou teenwoordig."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Haal vandag se artikels na jou foon toe…",
+            "Maak vandag se nuus gereed vir jou…"
+          ],
+          "amberSubline": "Hou asseblief hierdie skerm oop."
+        },
+        "downloading": {
+          "headlines": [
+            "Trek vandag se artikels na jou foon toe.",
+            "Die artikels kom eers na jou foon toe, voordat iets vir jou gekies word."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Dieselfde storie loop dikwels op 'n dosyn plekke tegelyk.",
+            "Ons kies een weergawe van elke storie sodat jou voer nie herhalend is nie."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Ons sit jou voer in orde.",
+            "Byna klaar. Die eerste kaartjies verskyn vanself."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Soek vandag se nuus",
+        "downloading": "Laai artikels af",
+        "grouping": "Groepeer dubbele stories",
+        "analysing": "Ontleed relevansie",
+        "summarising": "Skryf jou redes",
+        "preparing": "Berei jou voer voor"
+      },
+      "downloadProgress": "{{done}} van {{total}} artikels afgelaai",
+      "chunks": {
+        "ready": "{{ready}} van {{total}} ontledingsgroepe klaar"
+      },
+      "stageA11y": "Stap {{index}} van {{total}}: {{name}}",
+      "readingProgress": "Lees {{done}} van {{total}} vir jou",
+      "onDeviceReading": "Mera lees die nuus op hierdie foon.",
+      "writingReasons": "Skryf 'n kort nota vir elke relevante storie."
+    },
+    "syncToast": {
+      "relevanceTitle": "Bereken relevansie",
+      "reasonsTitle": "Skryf redes vir jou",
+      "onDeviceTitle": "Gee punte op jou foon",
+      "completedTitle": "Klaar",
+      "completedMessage": "Jou voer is gereed"
+    },
+    "analysingProgress": "Ontleed {{done}} van {{total}} artikels",
+    "statsPublishedPending_one": "{{formatted}} artikel is in die laaste 24 uur gepubliseer.",
+    "statsPublishedPending_other": "{{formatted}} artikels is in die laaste 24 uur gepubliseer.",
+    "statsPublished_one": "{{formatted}} artikel is in die laaste 24 uur gepubliseer,",
+    "statsPublished_other": "{{formatted}} artikels is in die laaste 24 uur gepubliseer,",
+    "statsAnalysed_one": "{{formatted}} is vir jou ontleed,",
+    "statsAnalysed_other": "{{formatted}} is vir jou ontleed,",
+    "statsRead_one": "en jy het {{formatted}} gelees.",
+    "statsRead_other": "en jy het {{formatted}} gelees.",
+    "loadingA11y": "Laai jou voer",
+    "reasonWritingA11y": "rede word geskryf",
+    "findingStories": "Soek jou stories",
+    "findingStoriesBody": "Hulle verskyn hier so gou as wat hulle gereed is",
+    "processingOffline": "Jy is aflyn. Jou stories kom sodra jy weer aanlyn is.",
+    "forYouTitle": "Vir jou",
+    "newStoriesBelowA11y": "Nuwe stories hieronder",
+    "noFactsBody": "Tik op die Mera-knoppie en vertel dit van jou lewe. Dit vind die nuus wat jou raak.",
+    "noteWait": "Wag asseblief terwyl Mera die rede skryf.",
+    "opened": "Oop",
+    "statsSyncAnalysing_one": "{{formatted}} artikel word vir jou ontleed,",
+    "statsSyncAnalysing_other": "{{formatted}} artikels word vir jou ontleed,",
+    "statsSyncFrom_one": "uit {{formatted}} wat in die laaste 24 uur gepubliseer is.",
+    "statsSyncFrom_other": "uit {{formatted}} wat in die laaste 24 uur gepubliseer is.",
+    "statsZeroFetched": "Mera kon nog geen artikels haal nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
+    "statsZeroAnalysedTail": "maar Mera kon nog geen vir jou ontleed nie. Dit sal aanhou probeer. As dit aanhou gebeur, kontak ondersteuning.",
+    "statsZeroRelevantTail": "maar niks lyk nog relevant nie. Hersien jou profiel of kontak ondersteuning.",
+    "view": {
+      "a11y": "Aansig: {{view}}. Verander die aansig",
+      "continuous": "Deurlopende voer",
+      "sectioned": "Afdeling-voer",
+      "title": "Aansig"
+    },
+    "syncFailed": {
+      "start": "Kon nie begin om jou voer te verfris nie. Trek af om weer te probeer.",
+      "fetch": "Kon nie vir nuwe artikels soek nie. Trek af om weer te probeer.",
+      "check": "Nuwe artikels gevind, maar kon nie nagaan watter nuut is nie. Trek af om weer te probeer.",
+      "download": "Nuwe artikels gevind, maar kon dit nie aflaai nie. Trek af om weer te probeer.",
+      "score": "Nuwe artikels afgelaai, maar kon nie uitvind watter vir jou saak maak nie. Trek af om weer te probeer.",
+      "storage": "Nuwe artikels afgelaai, maar kon dit nie op jou foon stoor nie. Trek af om weer te probeer.",
+      "session": "Kon nie jou voer verfris nie omdat jou sessie verval het. Meld weer aan om voort te gaan."
+    },
+    "notRead": {
+      "line": "Mera het dit nog nie gelees nie.",
+      "a11y": "Nog nie deur Mera gelees nie",
+      "divider": "Dit is alles wat Mera gekies het. Hieronder is artikels wat Mera nog nie gelees het nie.",
+      "heldToday": "Mera het dit nog nie gelees nie omdat die lees van vandag opgebruik is. Mera lees weer vandag om {{time}}.",
+      "heldTomorrow": "Mera het dit nog nie gelees nie omdat die lees van vandag opgebruik is. Mera lees weer môre om {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikel wat Mera nog nie gelees het nie",
+      "upgradeTitle_other": "{{formatted}} artikels wat Mera nog nie gelees het nie",
+      "upgradeBodyStarter_one": "Starter lees elke dag {{count}} keer minder as Individual.",
+      "upgradeBodyStarter_other": "Starter lees elke dag {{count}} keer minder as Individual.",
+      "upgradeBodyIndividual_one": "Professional lees elke dag {{count}} keer meer.",
+      "upgradeBodyIndividual_other": "Professional lees elke dag {{count}} keer meer."
+    },
+    "show": {
+      "title": "Wys",
+      "all": "Alles",
+      "picks": "Mera se keuses",
+      "unread": "Nie deur Mera gelees nie",
+      "a11y": "Wys {{show}}",
+      "sectionedNote": "Beskikbaar in die Deurlopende aansig",
+      "announce_one": "Wys {{show}}, {{formatted}} artikel",
+      "announce_other": "Wys {{show}}, {{formatted}} artikels",
+      "emptyPicks": "Mera het nog niks vir jou gekies nie.",
+      "emptyUnread": "Mera het alles hier gelees.",
+      "showAll": "Wys alle artikels",
+      "discarded": "Verwerp deur Mera",
+      "emptyDiscarded": "Niks is in die afgelope 48 uur verwerp nie.",
+      "optionA11y_one": "{{show}}, {{formatted}} storie",
+      "optionA11y_other": "{{show}}, {{formatted}} stories"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera het vandag se lees gebruik. {{formatted}} artikel hieronder is nog ongelees. Mera lees weer vandag om {{time}}.",
+      "waitingToday_other": "Mera het vandag se lees gebruik. {{formatted}} artikels hieronder is nog ongelees. Mera lees weer vandag om {{time}}.",
+      "waitingTomorrow_one": "Mera het vandag se lees gebruik. {{formatted}} artikel hieronder is nog ongelees. Mera lees weer môre om {{time}}.",
+      "waitingTomorrow_other": "Mera het vandag se lees gebruik. {{formatted}} artikels hieronder is nog ongelees. Mera lees weer môre om {{time}}.",
+      "bodyToday": "Mera het vandag se lees gebruik. Mera lees weer vandag om {{time}}.",
+      "bodyTomorrow": "Mera het vandag se lees gebruik. Mera lees weer môre om {{time}}.",
+      "publishedToday_one": "{{formatted}} artikel is vandag gepubliseer.",
+      "publishedToday_other": "{{formatted}} artikels is vandag gepubliseer.",
+      "readKept_one": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak.",
+      "readKept_other": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak.",
+      "upsell_one": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
+      "upsell_other": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
+      "tryIndividual_one": "Probeer Individual gratis vir {{count}} dag",
+      "tryIndividual_other": "Probeer Individual gratis vir {{count}} dae"
+    },
+    "noteHeldToday": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} vandag.",
+    "noteHeldTomorrow": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} môre.",
+    "noteState": {
+      "writing": "Skryf die rede",
+      "failed": "Kon nie die rede skryf nie",
+      "off": "Redes af in Instellings",
+      "paused": "Redes vir vandag gepouseer",
+      "discarded": "Deur Mera weggegooi"
+    },
+    "readyForMore": "Is jy gereed om meer te lees?",
+    "refreshFeedAction": "Verfris jou voer",
+    "translationFailed": "Vertaling het misluk. Herlaai die app.",
+    "similarArticles_one": "{{count}} soortgelyke artikel",
+    "similarArticles_other": "{{count}} soortgelyke artikels",
+    "outage": {
+      "title": "Mera se privaat KI is vir nou af.",
+      "pausedLabel": "Gepouseer",
+      "workingLabel": "Werk",
+      "laneScoring": "nuwe artikelkeuses",
+      "laneChat": "klets",
+      "laneTopics": "nuwe onderwerpe",
+      "working": "gevolgde stories, Wêreld, Soek, Gestoor, jou Voer",
+      "followedStories": "Gevolgde stories",
+      "world": "Wêreld",
+      "helpA11y": "Hoekom is dit gepouseer?",
+      "helpTitle": "Hoekom is dit gepouseer?",
+      "helpBody": "Mera gebruik net geënkripteerde KI, en sal nie oorskakel na 'n KI wat jou data nie privaat kan hou nie.",
+      "helpWorking": "Werk steeds: gevolgde stories, Wêreld, Soek, Gestoor en feitekontroles.",
+      "helpBack": "Dit kom outomaties terug.",
+      "helpStatus": "Status van KI-verskaffer"
+    },
+    "fold": {
+      "endTitle": "Dis alles vir nou.",
+      "endBody": "Mera lees steeds op die agtergrond. Kyk later weer."
+    },
+    "moreReports_one": "{{count}} meer verslag",
+    "moreReports_other": "{{count}} meer verslae",
+    "homeChipHint": "Vertel Mera waar jy woon om jou voer te begin.",
+    "statsStories_one": "{{formatted}} storie vir jou,",
+    "statsStories_other": "{{formatted}} stories vir jou,",
+    "statsSyncStories_one": "{{formatted}} storie vir jou tot dusver.",
+    "statsSyncStories_other": "{{formatted}} stories vir jou tot dusver.",
+    "newStoriesPill_one": "{{count}} nuwe storie",
+    "newStoriesPill_other": "{{count}} nuwe stories",
+    "newStoriesPillA11y_one": "Wys {{count}} nuwe storie",
+    "newStoriesPillA11y_other": "Wys {{count}} nuwe stories",
+    "bar": {
+      "stories_one": "{{formatted}} storie vir jou",
+      "stories_other": "{{formatted}} stories vir jou",
+      "cantReach": "Kan nie die nuus bereik nie"
+    }
+  },
+  "relevance": {
+    "emergency": "Noodgeval",
+    "high": "Hoog",
+    "medium": "Med",
+    "low": "Laag",
+    "irrelevant": "Irrelevant",
+    "unprocessed": "Nie verwerk nie",
+    "a11yEmergency": "Noodgeval",
+    "a11yHigh": "Hoë prioriteit",
+    "a11yMedium": "Medium prioriteit",
+    "a11yLow": "Lae prioriteit"
+  },
+  "aiDisclosure": {
+    "caption": "KI-gegenereerde nota",
+    "short": "KI-gegenereer",
+    "listNote": "Sommige storieopskrifte hier is KI-gegenereer",
+    "allStoryTitles": "Alle storietitels is deur KI geskryf"
+  },
+  "articleDetail": {
+    "readArticle": "Lees artikel",
+    "readOn": "Lees verder by {{publication}}",
+    "relatedArticles": "Verwante berigte",
+    "articleUnavailable": "Hierdie artikel is nie meer beskikbaar nie",
+    "storyUnavailable": "Hierdie storie is nie meer beskikbaar nie",
+    "failedToLoad": "Kon nie artikel laai nie",
+    "articleNotFound": "Artikel nie gevind nie",
+    "offlineUnavailable": "Jy is vanlyn en hierdie artikel is nie gestoor om vanlyn te lees nie",
+    "share": "Deel",
+    "shareVia": "Gedeel via {{downloadUrl}}",
+    "sourceCountryGlobal": "Wêreldwyd",
+    "sourceCountryA11y": "Bronland: {{country}}. Tik om die land te wys, tik dan op sy naam om sy publikasies te sien.",
+    "linkUnavailable": "Hierdie skakel kan nie veilig oopgemaak word nie, so dit is hier nie beskikbaar nie.",
+    "relatedFromSubscriptions": "Uit jou intekeninge",
+    "relatedLoadFailed": "Kon nie verwante artikels laai nie.",
+    "youCameFromHere": "Jy het van hier af gekom",
+    "readOnGoogleTranslate": "Lees op Google Translate",
+    "readOnGoogleTranslateA11y": "Lees op Google Translate, maak buite Mera oop",
+    "translationWarning": "Dele van hierdie webwerf kan onvertaal bly."
+  },
+  "factCheck": {
+    "actionA11y": "Soek gepubliseerde feitekontroles oor hierdie storie",
+    "claimProposalTitle": "Feitekontroleer hierdie bewering?",
+    "actionCheckClaim": "Kontroleer hierdie bewering",
+    "actionCheckArticle": "Kontroleer die hele artikel",
+    "optionWholeArticle": "Die hele artikel",
+    "chatSeed": "Wat kan in hierdie storie feitegekontroleer word?",
+    "chipQuickFactCheck": "Vinnige feitekontrole",
+    "quickRunning": "Soek die web…",
+    "quickAnswered": "Dit is wat 'n vinnige websoektog gevind het:",
+    "quickNothingFound": "Die soektog het niks hieroor opgelewer nie. Dit beteken nie dit is vals nie. Dit kan net nuut, nis wees, of nie wyd op die web gedek word nie.",
+    "quickCouldNotSearch": "Mera kon nou nie die web deursoek nie, so dit is nie 'n antwoord nie. Probeer weer oor 'n oomblik.",
+    "quickFailed": "Mera het 'n bietjie inligting gevind, maar kon hierdie keer nie 'n antwoord saamstel nie. Probeer weer oor 'n oomblik.",
+    "quickDisclaimer": "Dit is 'n vinnige websoektog, nie 'n kontrole deur 'n feitekontrole-organisasie nie, en dit word nie gestoor nie. Vir 'n deeglike kontrole met genoemde bronne, kies \"Die hele artikel\".",
+    "quickArticleSending": "Stuur die versoek…",
+    "quickArticleRequested": "Versoek gestuur. Mera sal die hele artikel nagaan, en die resultaat verskyn onder Feitekontroles in Biblioteek.",
+    "quickArticleFailed": "Mera kon nie bevestig dat die versoek deurgekom het nie. Probeer weer oor 'n oomblik.",
+    "title": "Feitekontroles",
+    "explainer": "Mera kontroleer nie self die nuus nie. Dit soek na wat erkende feitekontrolerorganisasies al oor hierdie storie gepubliseer het.",
+    "checking": "Soek na gepubliseerde feitekontroles…",
+    "queued": "Hierdie kontrole loop steeds op die agtergrond. Jy kan die artikel verlaat.",
+    "queuedHint": "Sodra dit klaar is, wys die resultaat hier en onder Feitekontroles in Biblioteek.",
+    "stillChecking": "Dit neem langer as gewoonlik. Dit loop steeds op die agtergrond, so kyk later weer onder Feitekontroles in Biblioteek.",
+    "blocked": "Hierdie storie kon nie deursoek word nie.",
+    "checkedByRelatedNote": "Hierdie kom uit 'n sleutelwoordsoektog en kan oor 'n ander storie gaan. Maak een oop om te kontroleer.",
+    "noCheckedBy": "Ons het geen gepubliseerde feitekontrole oor hierdie storie gevind nie. Dit beteken nie die storie is verkeerd nie. Die meeste stories word nooit feitelik nagegaan nie.",
+    "checkedByUnavailable": "Ons kon nie nagaan of 'n feitekontrolerorganisasie oor hierdie storie gepubliseer het nie. Dit is anders as wanneer niemand gepubliseer het nie. Hieronder is wat die breër soektog gevind het.",
+    "searchFoundEmpty": "Daar was nie genoeg uit die soektog vir Mera om hier op te som nie.",
+    "organisationA11y": "Maak {{organisation}} se feitekontrole oop, beoordeel as {{rating}}, in die blaaier binne die app",
+    "citationA11y": "Maak die bron {{source}} oop in die blaaier binne die app",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Feitekontrole versoek. Kyk vir die resultaat",
+    "actionA11yDone": "Feitekontrole gereed. Die resultaat word hieronder gewys",
+    "claimsHeading": "Bewerings nagegaan",
+    "citationsHeading": "Bronne geraadpleeg",
+    "noCitations": "Hierdie kontrole het geen spesifieke bladsye aangehaal nie. Dit is nie 'n mislukte soektog nie, maar hanteer die opsomming met meer omsigtigheid.",
+    "disclaimer": "Dit is Mera se eie lesing van 'n websoektog, geskryf deur KI. Dit kan verkeerd of onvolledig wees, so lees die bronne voordat jy daarop staatmaak.",
+    "dashboard": {
+      "listTitle": "Feitekontroles",
+      "untitled": "Storie sonder titel",
+      "deleteA11y": "Vee hierdie feitekontrole uit",
+      "openA11y": "Maak hierdie artikel oop",
+      "articleGone": "Die artikel het verval, so dit kan nie oopgemaak word nie. Die feitekontrole wat ons gevind het, word hier bewaar.",
+      "couldNotCheck": "Ons kon nie nagaan wie hieroor gepubliseer het nie. Tik om te sien wat die soektog wel gevind het.",
+      "noneFound": "Geen gepubliseerde feitekontroles gevind nie"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Strook met bronne",
+        "detail": "Die bronne wat die soektog gevind het, sê min of meer dieselfde ding. Dit is nie bewys dat dit waar is nie, net dat niks wat dit weerspreek, gevind is nie."
+      },
+      "disputed": {
+        "label": "Bronne stem nie saam nie",
+        "detail": "Die soektog het bronne opgespoor wat dele van hierdie storie weerspreek. Lees hulle en oordeel self."
+      },
+      "unsupported": {
+        "label": "Geen steun gevind nie",
+        "detail": "Die soektog het niks gevind wat dit staaf nie. Dit kan net beteken die storie is nuut of nis, en dit maak dit nie vals nie."
+      },
+      "mixed": {
+        "label": "Gedeeltelik in lyn",
+        "detail": "Sommige dele strook met wat die soektog gevind het en sommige nie. Die notas per bewering sê watter."
+      },
+      "unverifiable": {
+        "label": "Kon nie bevestig word nie",
+        "detail": "Die soektog het nie genoeg gevind om hierdie storie te bevestig of te weerspreek nie. Dit is nie 'n bevinding dat dit verkeerd is nie."
+      },
+      "unknown": {
+        "label": "Geen duidelike antwoord nie",
+        "detail": "Die soektog het afgehandel sonder 'n gevolgtrekking wat ons kan opsom. Die bronne hieronder is wat dit ondersoek het."
+      }
+    },
+    "assessment": {
+      "supported": "Gesteun deur bronne",
+      "disputed": "Bronne stem nie saam nie",
+      "unsupported": "Geen steun gevind nie",
+      "unverifiable": "Kon nie bevestig word nie",
+      "unknown": "Onduidelik"
+    },
+    "collapseA11y": "Versteek hierdie feitekontrole",
+    "expandA11y": "Wys hierdie feitekontrole",
+    "notify": {
+      "title": "Feitekontrole gereed",
+      "bodyFound": "Feitekontroleerders het oor \"{{title}}\" gepubliseer.",
+      "bodyNone": "Nog geen gepubliseerde feitekontroles vir \"{{title}}\" nie.",
+      "bodyUnavailable": "Mera kon nie klaar nagaan van \"{{title}}\" nie.",
+      "open": "Maak artikel oop",
+      "bodyFoundUntitled": "Feitekontroleerders het oor die artikel gepubliseer waarvoor jy gevra het.",
+      "bodyNoneUntitled": "Nog geen gepubliseerde feitekontroles vir die artikel waarvoor jy gevra het nie.",
+      "bodyUnavailableUntitled": "Mera kon nie klaar nagaan van die artikel waarvoor jy gevra het nie."
+    },
+    "panelTitle": "Feitekontrole",
+    "publishedHeading": "Gepubliseerde feitekontroles",
+    "meraFoundHeading": "Wat Mera gevind het",
+    "sourcesCount_one": "{{count}} bron",
+    "sourcesCount_other": "{{count}} bronne",
+    "showMoreSources": "Wys nog {{count}}",
+    "again": "Kontroleer weer",
+    "checkedRecently": "Onlangs nagegaan",
+    "againHint": "Feitekontroleerders publiseer dikwels 'n paar dae ná 'n storie. Om weer na te gaan, soek na enigiets nuuts.",
+    "share": {
+      "aiSummary": "Mera se KI-opsomming (geskryf deur KI, kan verkeerd wees)",
+      "sources": "Bronne",
+      "rated": "{{organisation}} het dit as {{rating}} beoordeel",
+      "ratedSaid": "{{organisation}} het dit as {{rating}} beoordeel: “{{summary}}”",
+      "footer": "Nagegaan {{date}}. Gedeel via {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Uitgewers",
+    "noPublishers": "Geen uitgewers vir hierdie land nie",
+    "noArticlesFound": "Geen artikels gevind nie",
+    "topHeadlines": "Belangrikste opskrifte",
+    "badgeGovernment": "Regeringsbron",
+    "badgeRegulator": "Amptelike agentskap"
+  },
+  "tabs": {
+    "deck": "Voer",
+    "profile": "Profiel",
+    "settings": "Instellings",
+    "world": "Wêreld",
+    "library": "Biblioteek",
+    "you": "Jy",
+    "exploreTitle": "Verken"
+  },
+  "swipeFeed": {
+    "askMera": "Vra Mera",
+    "chatHandoffDislike": "Ek het nie van hierdie storie gehou nie: {{path}}.",
+    "chatHandoffDislikeNoPath": "Ek het nie van hierdie storie gehou nie. Help my om minder soos dit te kry."
+  },
+  "explore": {
+    "serverUnavailable": "Mera kan nie nou bereik word nie. Probeer weer oor 'n oomblik.",
+    "searchNotSubscribed": "Soek vereis 'n aktiewe plan",
+    "window": {
+      "label24": "24u",
+      "label48": "48u",
+      "a11y24": "Stories van die afgelope 24 uur",
+      "a11y48": "Stories van die afgelope 48 uur",
+      "label6": "6u",
+      "label12": "12u",
+      "a11y6": "Stories van die afgelope 6 uur",
+      "a11y12": "Stories van die afgelope 12 uur"
+    },
+    "topicFilter": {
+      "pill": "Almal",
+      "pillA11y": "Onderwerpfilter, {{topic}}. Dubbeltik om te verander.",
+      "clearA11y": "Maak onderwerpfilter skoon",
+      "sheetTitle": "Wys stories oor",
+      "all": "Alle onderwerpe",
+      "fallback": "Daar is nog geen {{topic}}-berigte hier nie, so hierdie wys alle onderwerpe.",
+      "count_one": "{{count}} berig oor {{topic}}",
+      "count_other": "{{count}} berigte oor {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Kuns en vermaak",
+      "autos_vehicles": "Motors en voertuie",
+      "beauty_fitness": "Skoonheid en fiksheid",
+      "books_literature": "Boeke en literatuur",
+      "business_industrial": "Besigheid",
+      "computers_electronics": "Rekenaars en elektronika",
+      "finance": "Finansies",
+      "food_drink": "Kos en drank",
+      "games": "Speletjies",
+      "health": "Gesondheid",
+      "hobbies_leisure": "Stokperdjies en ontspanning",
+      "home_garden": "Huis en tuin",
+      "internet_telecom": "Internet en telekommunikasie",
+      "jobs_education": "Werk en onderwys",
+      "law_government": "Politiek en regering",
+      "news": "Algemene nuus",
+      "people_society": "Mense en samelewing",
+      "pets_animals": "Troeteldiere en diere",
+      "real_estate": "Eiendom",
+      "science": "Wetenskap",
+      "sensitive_subjects": "Konflik en rampe",
+      "shopping": "Inkopies",
+      "sports": "Sport",
+      "travel_transportation": "Reis en vervoer"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Koppe uit die wêreld",
+    "headlineSectionCountry": "Koppe uit {{country}}",
+    "nextSection": "Volgende: {{title}}",
+    "sectionPrefix": "Nuus oor:",
+    "emptySection": {
+      "awaiting": "Ons soek berigte oor hierdie onderwerp. Hulle verskyn na die volgende verversing.",
+      "none": "Geen berig hier pas nog nou genoeg om te wys nie."
+    },
+    "sectionViewAll_one": "Sien {{count}} berig",
+    "sectionViewAll_other": "Sien alle {{count}} berigte"
+  },
+  "feedStatus": {
+    "idle": "Op datum",
+    "stage": "Fase",
+    "cloudProgress": "Wolkbepunting",
+    "expandA11y": "Wys besonderhede van voerstatus",
+    "modeProcessing": "Jou voer word opgedateer",
+    "modeError": "Probleem met die voer",
+    "modeLimited": "Mera het vandag se lees gebruik",
+    "syncDoneA11y": "Jou voer is op datum.",
+    "collapseA11y": "Verberg besonderhede van voerstatus",
+    "deviceProgress": "Bepunting op die toestel",
+    "published": "Gepubliseer",
+    "analysed": "Ontleed",
+    "relevant": "Tot dusver relevant",
+    "lastProcessed": "Laas verwerk",
+    "funnelPublished": "Vandag gepubliseer",
+    "funnelRead": "Deur Mera gelees",
+    "funnelKept": "Die moeite werd",
+    "funnelWaiting": "Wag vir Mera",
+    "readsAgain": "Mera lees weer om {{time}}.",
+    "readsAgainOrIndividual": "Mera lees weer om {{time}}, of nou met Individueel.",
+    "tryNow": "Probeer nou",
+    "seePlans": "Sien planne",
+    "readOnPhone": "Lees eerder op hierdie foon",
+    "readingAgainA11y": "Mera lees weer."
+  },
+  "trackedStories": {
+    "followChatIntro": "Sê vir my wat jy wil volg en ek stel dit op.",
+    "emptyTitle": "Nog geen berigte gevolg nie",
+    "title": "Gevolgde berigte",
+    "trackAction": "Volg berig",
+    "untrackAction": "Hou op volg",
+    "updatesBadge": "{{count}} nuut",
+    "updatesBadge_one": "{{count}} nuut",
+    "updatesBadge_other": "{{count}} nuut",
+    "endedLabel": "Afgehandel",
+    "emptyCta": "Gaan na Voer",
+    "trackChatSeed": "Ek wil hierdie berig volg.",
+    "alreadyTrackingTitle": "Jy volg dit al",
+    "alreadyTrackingBody": "Jy kan nie hierdie berig twee keer volg nie. As jy ophou volg, word alles wat daarvoor gestoor is, uitgevee.",
+    "goToStoryAction": "Gaan na berig",
+    "removeMemberAction": "Hoort nie by hierdie berig nie",
+    "removeMemberConfirmTitle": "Verwyder hierdie artikel?",
+    "removeMemberConfirmBody": "Hierdie artikel word uit die berig se tydlyn verwyder. Mera hou die berig self steeds dop.",
+    "timelineLoadFailed": "Kon nie hierdie berig laai nie. Trek af om weer te probeer.",
+    "deleteFailed": "Kon nie ophou volg van hierdie berig nie. Probeer weer.",
+    "removeFailed": "Kon nie hierdie artikel uit die berig verwyder nie. Probeer weer.",
+    "emptyBodyMera": "Volg enigiets wat jou interesseer: 'n span, 'n kunstenaar, 'n langlopende storie. Dit is gratis en onbeperk, en geen KI lees gevolgde berigte nie. Tik op die Mera-knoppie om te begin.",
+    "followedSince": "Gevolg sedert {{date}}",
+    "learnAbout": "Leer meer oor Berigte",
+    "nextNote": "Mera voeg nuwe dekking hier by soos die berig ontwikkel.",
+    "stopFollowing": "Hou op volg",
+    "stopFollowingConfirmBody": "Mera hou op om dekking hier by te voeg en verwyder wat dit vir hierdie berig gestoor het.",
+    "stopFollowingConfirmTitle": "Hou op om hierdie berig te volg?",
+    "updatedAgo": "opgedateer {{time}}",
+    "articlesCount_one": "{{count}} artikel",
+    "articlesCount_other": "{{count}} artikels",
+    "cardTitle": "Kies berigte om te volg",
+    "moreOptions": "Meer opsies",
+    "moreOptionsLoading": "Ons soek meer opsies",
+    "moreOptionsAdded_one": "1 meer opsie bygevoeg",
+    "moreOptionsAdded_other": "{{count}} meer opsies bygevoeg",
+    "moreOptionsNone": "Geen nuwe opsies vir hierdie berig nie",
+    "moreOptionsFailed": "Kon nie meer opsies laai nie. Probeer weer.",
+    "follow": "Volg",
+    "followTicked_one": "Volg 1 berig",
+    "followTicked_other": "Volg {{count}} berigte",
+    "tryAgain": "Probeer weer",
+    "rowFollowing": "Volg tans",
+    "rowAlready": "Volg reeds",
+    "rowFailed": "Kon nie volg nie",
+    "followingAll_one": "Volg 1 storie",
+    "followingAll_other": "Volg {{count}} stories",
+    "followingSome_one": "Volg {{done}} van {{count}} storie",
+    "followingSome_other": "Volg {{done}} van {{count}} stories",
+    "followFailedAll": "Kon nie hierdie stories volg nie. Kyk jou verbinding en probeer weer.",
+    "optionsExpired": "Opsies het verval",
+    "followingBusy": "Volg tans…",
+    "seeFollowedStories": "Sien gevolgde stories",
+    "wideNetLine": "Sommige artikels hier pas dalk nie.",
+    "wideNetTitle": "Sommige artikels pas dalk nie",
+    "wideNetBody": "Mera vang 'n wye net, so 'n paar artikels hier is dalk net losweg verwant. Ons wys jou liewer een ekstra as dat ons een mis wat saak maak.",
+    "wideNetRemove": "Om een te verwyder, maak die kieslys oop en kies {{action}}.",
+    "wideNetShowLess": "Wys minder",
+    "composerPlaceholder": "Waarna moet ek uitkyk?",
+    "followCardLine": "Hierdie is goed om te volg. Merk wat jy wil hê en nuwe artikels kom in Gevolgde stories.",
+    "addToProfile": "Voeg eerder by my profiel",
+    "impactQuestion": "Voor ek dit byvoeg, hoe raak dit jou? Mera se KI gebruik dit om te bepaal hoeveel 'n artikel vir jou saak maak. As dit jou persoonlik nie raak nie, beveel ek aan dat jy dit net as 'n storie volg.",
+    "addAnyway": "Voeg tog by",
+    "addedToProfile": "By jou profiel gevoeg",
+    "optionAsWritten": "{{phrase}}, soos jy dit geskryf het",
+    "optionSpellingFixed": "{{phrase}}, met spelling reggestel",
+    "regenerateWithWeb": "Genereer weer met websoektog",
+    "regenerateLoading": "Soek die web vir nuwe opsies",
+    "regenerateDone": "Opsies van die web opgedateer"
+  },
+  "notificationCenter": {
+    "title": "Kennisgewings",
+    "empty": "Jy is almal op datum",
+    "dailyLimitTitle": "Mera het vandag se lees gebruik",
+    "dailyLimitBody": "Mera lees weer vir jou ná die daaglikse herstel.",
+    "emptyBody": "Enigiets wat jou aandag nodig het, soos 'n profielopruiming of 'n vraag van Mera, verskyn hier.",
+    "settingsLink": "Kennisgewing-instellings",
+    "help": {
+      "title": "Oor kennisgewings",
+      "body": "Mera laat hier notas oor jou voer: 'n feitetoets wat jy gevra het, is gereed, jou daaglikse voerinstelling, wenke om jou profiel op te ruim of af te stel, en vrae van die Mera-span. Hulle word net op hierdie foon vir 90 dae bewaar, en 'n stip beteken iets is ongelees. Nuuswaarskuwings verskyn nie hier nie. Jy stel hul tye in Instellings, onder Kennisgewings."
+    },
+    "ageNow": "nou",
+    "ageMinutes": "{{n}}m",
+    "ageHours": "{{n}}u",
+    "ageDays": "{{n}}d",
+    "update": {
+      "availableTitle": "Opdatering gereed",
+      "availableBody": "Herbegin nou, of Mera sal dit opdateer die volgende keer as jy dit oopmaak.",
+      "restart": "Herbegin",
+      "updatedTitle": "Mera is opgedateer",
+      "updatedBody": "Tik om te sien wat nuut is.",
+      "notesTitle": "Wat is nuut",
+      "notesEmpty": "Regstellings en verbeteringe.",
+      "seeWhatsNew": "Sien wat nuut is",
+      "heldDraft": "Stuur of vee uit wat jy getik het, en tik dan Herbegin.",
+      "heldReply": "Mera sal gereed wees om te herbegin wanneer hierdie antwoord klaar is.",
+      "heldBusy": "Maak klaar wat jy doen, en tik dan Herbegin.",
+      "storyGone": "Daardie storie is nie meer beskikbaar nie.",
+      "publicationGone": "Daardie publikasie is nie meer beskikbaar nie.",
+      "notNow": "Nie nou nie"
+    },
+    "rowUnreadA11y": "{{title}}, ongelees, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "'n ander taal",
+    "showOriginal": "Wys oorspronklike",
+    "showTranslation": "Wys vertaling"
+  },
+  "onboarding": {
+    "stepOf": "Stap {{current}} van {{total}}",
+    "notificationsOn": "Kennisgewings is aan",
+    "turnOn": "Skakel kennisgewings aan",
+    "sourcesFind": "Vind 'n publikasie",
+    "homeChip": "Ek woon in {{country}}",
+    "homeChipThe": "Ek woon in die {{country}}",
+    "v2": {
+      "top": {
+        "back": "Terug",
+        "step": "Stap {{current}} van {{total}}",
+        "skip": "Slaan oor",
+        "hideKeyboard": "Versteek sleutelbord",
+        "continue": "Gaan voort"
+      },
+      "country": {
+        "sentence": "Ek woon in {blank}",
+        "field": "Land",
+        "noMatch": "Geen land gevind nie",
+        "saveFailed": "Kon nie jou land stoor nie. Probeer weer."
+      },
+      "follow": {
+        "sentence": "Ek wil {blank} volg",
+        "field": "'n Storie om te volg",
+        "pickOne": "Kies die een wat jy bedoel.",
+        "saveFailed": "Kon nie daardie volg nie. Probeer 'n ander een.",
+        "sentenceMore": "Kom ons voeg nog een by. Ek wil {blank} volg"
+      },
+      "facts": {
+        "suggestedByMera": "Deur Mera voorgestel",
+        "sentence": "Oor my: {blank}",
+        "field": "'n Feit oor jou",
+        "saveFailed": "Kon nie hierdie feit stoor nie. Probeer weer.",
+        "sentenceMore": "Kom ons voeg nog een by. Oor my: {blank}"
+      },
+      "sources": {
+        "sentence": "Publikasies wat ek vertrou {blank}",
+        "field": "'n Publikasie wat jy lees",
+        "cantFind": "Kan nie 'n publikasie wat jy lees vind nie? Nuwe een word gereeld bygevoeg, en jy kan in die app vra vir een.",
+        "pickA11y": "Voeg {{name}} by jou bronne",
+        "unpickA11y": "Verwyder {{name}} uit jou bronne",
+        "placeholder": "'n publikasie"
+      },
+      "notify": {
+        "sentence": "Herinner my om my nuus in te haal om",
+        "add": "Voeg by",
+        "addA11y": "Voeg 'n tyd by",
+        "remove": "Verwyder {{time}}",
+        "hour": "Uur",
+        "denied": "Kennisgewings is af vir Mera News in jou foon se instellings.",
+        "chipA11y": "{{time}}, wysig",
+        "chipEditingA11y": "{{time}}, wysig tans"
+      },
+      "news": {
+        "world": "'n Paar opskrifte uit {{place}}",
+        "retry": "Probeer weer",
+        "reading": "Mera lees tans",
+        "stillReading": "Mera lees steeds. Redes sal in jou Voer verskyn.",
+        "moreInFeed": "Meer nuus vir jou in jou Voer.",
+        "readLater": "Jy kan hierdie en meer lees sodra jy die inleiding voltooi het.",
+        "aroundWorld": "regoor die wêreld",
+        "heading": "'n Paar opskrifte",
+        "fetching": "Nuus word gelaai",
+        "scoring": "Artikels word beoordeel",
+        "reasons": "Redes word geskryf",
+        "worldIntro": "So sal jou nuus lyk.",
+        "watchingStory": "Mera sal hierdie storie vir jou dophou.",
+        "watchingNews": "Mera sal die nuus vir jou dophou."
+      },
+      "followIntro": {
+        "line": "Kom ons begin deur 'n storie te volg, dan vang ek elke artikel wat daarby pas, waar dit ook al gepubliseer is.",
+        "continue": "Gaan voort"
+      },
+      "moments": {
+        "firstFollow": "Wonderlik, jy het jou eerste storie gevolg!",
+        "firstFact": "Wonderlik, jy het jou eerste feit bygevoeg!",
+        "secondFollow": "Wonderlik, jy het jou tweede storie gevolg!",
+        "secondFact": "Wonderlik, jy het jou tweede feit bygevoeg!"
+      },
+      "factsIntro": {
+        "line": "Om impakvolle nuus te vind waarna jy nog nie soek nie, kom ons voeg 'n paar feite oor jou by.",
+        "continue": "Gaan voort"
+      },
+      "recap": {
+        "line": "Wonderlik! Jy het {{stories}} gevolg en {{facts}} bygevoeg. Om meer feite by te voeg of meer stories te volg, tik die Mera-knoppie enige plek in die app. Kom ons maak nou jou ervaring nog meer joune.",
+        "stories_one": "{{count}} storie",
+        "stories_other": "{{count}} stories",
+        "facts_one": "{{count}} feit",
+        "facts_other": "{{count}} feite",
+        "continue": "Gaan voort"
+      },
+      "topics": {
+        "line": "Mera sal hierdie vir jou dophou",
+        "thinking": "Mera soek onderwerpe"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Kennisgewings",
+    "permissionDenied": "As jy vroeër toestemming vir kennisgewings geweier het, moet jy dit in jou toestel se instellings aanskakel.",
+    "openDeviceSettings": "Maak toestelinstellings oop",
+    "loadFailedTitle": "Laai misluk",
+    "loadFailedDescription": "Kon nie kennisgewinginstellings laai nie.",
+    "permissionRequiredTitle": "Toestemming benodig",
+    "permissionRequiredDescription": "Skakel asseblief kennisgewings aan in die Instellings-program op jou toestel onder Mera.",
+    "setupFailedTitle": "Opstelling misluk",
+    "setupFailedDescription": "Kan nie vir stootkennisgewings registreer nie. Probeer asseblief weer.",
+    "enabledTitle": "Kennisgewings aangeskakel",
+    "enabledDescription": "Jy sal nou gepersonaliseerde nuusopdaterings ontvang!",
+    "disabledTitle": "Kennisgewings afgeskakel",
+    "disabledDescription": "Jy sal nie meer stootkennisgewings ontvang nie.",
+    "updateFailedTitle": "Opdatering misluk",
+    "updateFailedDescription": "Kon nie kennisgewings afskakel nie. Probeer asseblief weer.",
+    "saveFailedTitle": "Stoor misluk",
+    "saveFailedDescription": "Kon nie jou voorkeure stoor nie. Probeer asseblief weer.",
+    "savedInline": "Gestoor",
+    "selectedLabel": "Gekies",
+    "format24h": "24u",
+    "formatAmPm": "vm/nm",
+    "factRemovedTitle": "'n Feit is verwyder",
+    "factRemovedBody": "Mera kon nie nuusonderwerpe vir \"{{statement}}\" vind nie, so het dit hierdie feit verwyder. Dit sal nie meer in klets of jou voer gebruik word nie. Jy kan dit weer byvoeg met ander woorde.",
+    "factRemovedAction": "Voeg dit weer by",
+    "factRemovedDraft": "Onthou dit oor my: {{statement}}"
+  },
+  "language": {
+    "title": "Taal",
+    "restartRequired": "Herbegin van program benodig",
+    "restartDescription": "Die program moet herbegin om die taalverandering toe te pas.",
+    "restart": "Herbegin nou",
+    "later": "Later",
+    "translationUnavailableTitle": "Vertaling nie beskikbaar nie",
+    "translationUnsupportedOnThisIos": "Jou weergawe van iOS kan nie na {{language}} vertaal nie, so Engels word eerder gewys. As jy iOS opdateer, sal dit aangeskakel word.",
+    "switchingCancel": "Hou op om taal te verander",
+    "switchFailedTitle": "Kon nie na {{language}} oorskakel nie",
+    "switchFailedBody": "Die {{language}} vertakkingspakket kon nie voorberei word nie, so jy gebruik steeds {{previous}}. Dit laai dalk nog af. Probeer weer oor 'n oomblik.",
+    "switchTimedOutBody": "Om {{language}} voor te berei neem te lank, so jy gebruik steeds {{previous}}. Die aflaai kan dalk op die agtergrond klaarmaak. Probeer gou weer.",
+    "switchUnsupportedBody": "Hierdie weergawe van iOS kan nie na {{language}} vertaal nie, so jy gebruik steeds {{previous}}.",
+    "switchDeviceUnsupportedBody": "Hierdie toestel kan nuusartikels nie na enige taal vertaal nie, so die program gebruik Engels. {{language}} sou artikels onvertaal laat.",
+    "translationUnavailableOnThisDevice": "Hierdie toestel kan nuusartikels nie na {{language}} vertaal nie. Engels word eerder gewys.",
+    "phoneGuideBody": "Kan nie artikels in jou taal vertaal nie? Voeg eers die taal by in jou foon se instellings.",
+    "phoneGuideWatch": "Kyk"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Verifieer attestasie",
+    "attestationVerifyButton": "Voer verifiëring uit",
+    "attestationVerifying": "Verifieer…",
+    "attestationRerun": "Voer weer uit",
+    "attestationVerdictFailed": "Verifiëring misluk",
+    "attestationVerdictIncomplete": "Gedeeltelik geverifieer",
+    "attestationVerdictVerified": "Geverifieer",
+    "attestationVerdictFailedDetail": "Iets het nie nagegaan nie. Jou data bly geënkripteer, maar die hardeware kon nie bevestig word nie.",
+    "attestationVerdictIncompleteDetail": "Elke toets wat ons uitvoer het geslaag. Sommige toetse word glad nie uitgevoer nie, en hulle word hieronder as nie-nagegaan gelys.",
+    "attestationError": "Kon nie 'n attestasieverslag haal nie. Kontroleer jou verbinding en probeer weer.",
+    "attestationNotRunYet": "Nog nie uitgevoer nie.",
+    "attestationFailOpenNotice": "Hierdie resultate word vir deursigtigheid gewys en blokkeer nog niks nie.",
+    "attestationCheckQuoteStructure": "Aanhaling is goed gevorm Intel TDX",
+    "attestationCheckReportDataKey": "Enkripsiesleutel is binne die aanhaling vasgelê",
+    "attestationCheckFreshness": "Aanhaling is vars (nie 'n herhaling nie)",
+    "attestationCheckSigningAlgo": "Ondertekeningsalgoritme stem met die sleutel ooreen",
+    "attestationCheckQeReportSignature": "Aanhalingsenklawe deur Intel onderteken",
+    "attestationCheckAttestationKeyBinding": "Ondertekeningsleutel gekoppel aan die aanhalingsenklawe",
+    "attestationCheckQuoteSignature": "Aanhalingshandtekening is geldig",
+    "attestationCheckPckChain": "Intel-sertifikaatketting is geldig",
+    "attestationCheckRootCaPin": "Ketting sluit aan by Intel se wortelsertifikaat",
+    "attestationCheckTcbStatus": "Platform se patchvlak is op datum",
+    "attestationCheckGpuAttestation": "GPU-attestasie",
+    "attestationNotCheckedLabel": "nie nagegaan nie",
+    "attestationGpuNotice": "NVIDIA se ondertekende resultaat wys dat egte NVIDIA-GPU's op hierdie toets geantwoord het. Dit wys nie dat daardie GPU's aan die veilige hardeware gekoppel is nie.",
+    "attestationScopeNotice": "Dit toets die wolk-KI wat Mera nou gebruik. 'n Slaag hier dek nie elke versoek wat Mera rig nie.",
+    "title": "Mera Protokol",
+    "webSearchTitle": "Websoektog in klets",
+    "extractedMetadataPanelHeading": "Onttrekte metadata",
+    "extractedMetadataEventTypeLabel": "Gebeurtenistipe",
+    "extractedMetadataPlacesLabel": "Plekke",
+    "extractedMetadataEntitiesLabel": "Entiteite",
+    "extractedMetadataCaption": "KI het dit onttrek, nie geverifieerde feit nie",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15-skyfie of nuwer",
+    "modeUpdatedOnDeviceTitle": "Na op-toestel geskakel",
+    "modeUpdatedOnDeviceDescription": "Mera KI loop nou op jou foon. Nuus kom steeds van Mera se bedieners.",
+    "modeUpdatedCloudTitle": "Na wolk geskakel",
+    "modeUpdatedCloudDescription": "Mera Protokol gebruik nou wolkafleiding met end-tot-end-enkripsie.",
+    "settingUpdateFailedTitle": "Opdatering misluk",
+    "settingUpdateFailedDescription": "Kon nie die verwerkingsmodus opdateer nie. Probeer asseblief weer.",
+    "deleteFailedTitle": "Kon nie uitvee nie",
+    "deleteFailedDescription": "Die model is nie uitgevee nie. Probeer weer.",
+    "loadFailedDescription": "Kon nie Mera Protokol-instellings laai nie.",
+    "loadFailedTitle": "Laai misluk",
+    "speedTitle": "Spoed op hierdie toestel",
+    "speedResetNote": "Gemeet tydens jou laaste sinkronisering. Dit word skoongemaak wanneer die app herbegin.",
+    "bgRefreshTitle": "Agtergrondverfriss",
+    "bgRefreshCloudIos": "Mera kry nuwe artikels terwyl die app toe is en begin dit vir jou rangskik. Jou foon besluit wanneer dit gebeur. Dit loop dalk nie in Laekragmodus of as Agtergrondappverfrissing af is nie. Dit gebruik 'n bietjie battery en data, en deel van Mera se daaglikse lees vir jou. Dit verander nie Rugsteun nie. Niks word gedeel behalwe wat Mera reeds gebruik wanneer die app oop is nie.",
+    "bgRefreshCloudAndroid": "Mera kry nuwe artikels terwyl die app toe is en begin dit vir jou rangskik. Jou foon besluit wanneer dit gebeur. Dit loop dalk nie wanneer Batterybesparing aan is nie. Dit gebruik 'n bietjie battery en data, en deel van Mera se daaglikse lees vir jou. Dit verander nie Rugsteun nie. Niks word gedeel behalwe wat Mera reeds gebruik wanneer die app oop is nie.",
+    "bgRefreshOnDevice": "Mera kry nuwe artikels terwyl die app toe is. Jou foon rangskik dit wanneer jy die app oopmaak. Dit gebruik 'n bietjie battery en data. Dit verander nie Rugsteun nie.",
+    "cantRun": "Hierdie foon kan dit nie laat loop nie",
+    "chatGroup": "Klets",
+    "encrypted": "Geënkripteer. Mera kan dit nie lees nie.",
+    "webSearchShort": "Net die soekwoorde verlaat jou foon, deur Mera se bediener. Die soekenjin leer nooit wie jy is nie.",
+    "whileClosed": "Terwyl Mera toe is",
+    "modelRowReady": "{{name}}, {{size}}, afgelaai",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Lisensie: Apache 2.0",
+    "downloadAction": "Laai af ({{size}})",
+    "downloadingOf": "Laai {{done}} van {{total}} GB af",
+    "cancelDownloadAction": "Kanselleer aflaai",
+    "tryAgain": "Probeer weer",
+    "cellularTitle": "Laai af op mobiele data?",
+    "cellularBody": "Dit gebruik {{size}} data.",
+    "cellularConfirm": "Laai af",
+    "cellularWait": "Wag vir Wi-Fi",
+    "freeUpToDownload": "Maak {{size}} vry om af te laai.",
+    "errorFinish": "Die aflaai is nie klaar nie. Probeer weer.",
+    "errorFile": "Deel van die aflaai het nie korrek aangekom nie. Probeer weer.",
+    "errorSpace": "Nie genoeg spasie nie. Maak {{size}} vry en probeer weer.",
+    "speedRanking": "Rangskikking: {{seconds}} s per artikel",
+    "speedNotes": "Redes: {{seconds}} s per artikel",
+    "nativeDeviceNotEligible": "Hierdie foon ondersteun nie {{name}} nie.",
+    "nativeNotEnabled": "Skakel {{name}} aan in Instellings om dit te gebruik.",
+    "nativeNotReady": "{{name}} is nog besig om gereed te maak. Probeer later weer.",
+    "nativeAppLanguage": "{{name}} ondersteun Mera se huidige taal nog nie.",
+    "nativeDeviceLanguage": "{{name}} ondersteun hierdie foon se taal nog nie.",
+    "nativeOsTooOld": "{{name}} het 'n nuwer weergawe van hierdie foon se sagteware nodig.",
+    "nativeUnknown": "{{name}} is nie nou beskikbaar nie.",
+    "speedLoad": "Laaityd: {{seconds}} s",
+    "speedRefused_one": "{{name}} het {{count}} versoek geweier",
+    "speedRefused_other": "{{name}} het {{count}} versoeke geweier",
+    "modelsWaitingNative": "Mera gebruik Privaat wolk totdat {{name}} gereed is.",
+    "relevanceTitle": "Mera relevansiemodel",
+    "modelQueued": "Wag om af te laai",
+    "deleteModelTitle": "Vee {{name}} uit?",
+    "deleteRelevanceBody": "Dit verwyder dit ({{size}}) van hierdie foon. Mera gebruik dan Privaat wolk.",
+    "nativeNeedsUpdate": "{{name}} benodig 'n stelselopdatering. Kyk vir opdaterings in Instellings.",
+    "builtInReady": "Gereed op hierdie foon",
+    "builtInRequirement": "{{name}} op hierdie foon",
+    "notesGroup": "Redes",
+    "skipNotesTitle": "Slaan redes oor",
+    "skipNotesHelp": "Mera rangskik jou nuus sonder om te skryf waarom elke artikel in jou Voer is. Nuwe artikels verskyn vinniger.",
+    "fallbackNoticeTitle": "Mera gebruik Privaat wolk vir nou",
+    "fallbackNoticeBody": "Op hierdie foon is dit nou nie beskikbaar nie. Maak Instellings oop, en dan Mera Protokol, om te sien waarom.",
+    "howRuns": "Hoe Mera loop",
+    "helpLabel": "Oor {{topic}}",
+    "inUseCloud": "Mera gebruik Privaat wolk totdat dit opgestel is.",
+    "onPhoneIntro": "Mera KI loop op hierdie foon, met onbeperkte lees.",
+    "stepModelTitle": "Mera KI vir hierdie foon",
+    "stepOnTitle": "Loop op hierdie foon",
+    "stepChatTitle": "Mera-klets",
+    "turnOn": "Skakel aan",
+    "chatInCloudTitle": "Gebruik Privaat wolk vir klets",
+    "chatInCloudNote": "'n Meer bekwame model vir klets, met websoektog en feitekontroles. Dit loop in Privaat wolk, geënkripteer, sodat Mera dit nie kan lees nie. Jou Voer bly op hierdie foon.",
+    "webSearchLine": "Net die soekwoorde verlaat jou foon.",
+    "helpWebSearchOff": "Skakel dit af en Mera-klets sal nie op die web soek nie.",
+    "skipNotesLine": "Nuwe artikels verskyn vinniger.",
+    "bgRefreshLine": "Kry nuwe artikels terwyl Mera toe is.",
+    "cantRunHelpTitle": "Wat Op hierdie foon nodig het",
+    "cantRunHelpIntro": "Op hierdie foon benodig al hierdie dinge. Mera bly in Privaat wolk loop.",
+    "thisPhoneValue": "Hierdie foon: {{value}}",
+    "checkMet": "voldoen",
+    "checkNotMet": "nie voldoen nie",
+    "helpModesCloud": "Privaat wolk: Mera KI loop op veilige bedieners, geënkripteer, sodat Mera nie jou data kan lees nie. Jou plan bepaal hoeveel Mera elke dag lees.",
+    "helpModesPhone": "Op hierdie foon: Mera KI loop op jou foon, en lees is onbeperk. Nuus kom steeds van Mera se bedieners. Dit is in Beta.",
+    "helpModesVerify": "Verifieer attestasie kontroleer Intel se handtekening op die wolk se verslag, en dat jou data geënkripteer is na die sleutel in daardie verslag.",
+    "attestationCheckDeployedSoftware": "Proxy stem ooreen met NEAR se openbare konfigurasie",
+    "attestationDeployedSoftwareNotice": "Dit wys watter proxy-prent NEAR sê hulle geïnstalleer het. Dit wys nie wat daardie sagteware met jou data doen nie.",
+    "attestationStatusPassed": "geslaag",
+    "attestationStatusFailed": "misluk",
+    "attestationModelError": "Kon nie hierdie model se verslag haal nie.",
+    "attestationDetailsTitle": "Besonderhede",
+    "attestationDetailCheckedAt": "Gekontroleer om",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Enkripsiesleutel",
+    "attestationDetailAlgorithm": "Algoritme",
+    "attestationDetailComposeHash": "Compose-hash",
+    "attestationDetailOsImageHash": "OS-beeldhash (gerapporteer, nie nagegaan nie)",
+    "attestationDetailPatchLevel": "Platformpatchvlak",
+    "attestationDetailGpuCount": "GPU's",
+    "attestationDetailProxyImage": "Proxy-beeld",
+    "attestationDetailComposeFile": "Compose-lêer",
+    "attestationDetailComposeTag": "Compose-etiket",
+    "attestationDetailComposeCommit": "Compose-commit",
+    "attestationCopyDetails": "Kopieer besonderhede",
+    "attestationCopied": "Gekopieer",
+    "providers": {
+      "openA11y": "Maak {{provider}} se webwerf oop"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Voer leesgeskiedenis uit",
+    "exportHistoryDescription": "Laaste 30 dae as JSON: artikels, publikasies, en gemiddelde tyd van publikasie tot lees",
+    "exportHistorySubject": "My Mera-leesgeskiedenis (JSON)",
+    "exporting": "Voer uit…",
+    "exportHistoryEmptyTitle": "Niks om uit te voer nie, nog",
+    "exportHistoryEmptyDescription": "Jy het die afgelope 30 dae geen artikels gelees nie.",
+    "factsModalDescription": "Maak die feite wat jy bygevoeg het en die onderwerpe wat daaruit gegenereer is skoon. Plekke wat saam met jou feite gestoor is, gaan ook. Plekke wat jy self bygevoeg het, bly. Jou feite word op hierdie toestel gestoor, nie op Mera se bedieners nie. Onderwerpfrases word gestuur wanneer jy nuus haal en op ons bedieners gekas sonder 'n gebruikers-ID, so niks daar hou aan dat hulle joune was nie. Jou artikelvoer word ook skoongemaak, omdat dit uit hierdie onderwerpe gebou is.",
+    "viewingHistoryModalDescription": "Maak die plaaslike logboek van artikels wat jy oopgemaak het skoon. Die Bronne-oortjie se kaart \"Publikasies wat jy lees\" en die geskiedenis per publikasie sal leeg word. Verhale wat jy gelees het, kan weer in jou Voer verskyn. Niks anders word geraak nie, en geen bedienerdata word aangeraak nie, omdat Mera se bedieners hierdie data nooit gehad het nie.",
+    "deletedTitle": "Data uitgevee",
+    "deletedDescription": "Gekose data is suksesvol skoongemaak.",
+    "errorTitle": "Fout",
+    "errorDescription": "Kon nie data uitvee nie. Probeer asseblief weer.",
+    "keeps": {
+      "title": "Wat Mera oor jou hou",
+      "plan": "Jou plan. Faktuurrekords van die App Store of Google Play word gehou so lank as wat die wet vereis.",
+      "signInRecordIos": "'n Aanmelding-rekord vir hierdie foon, uitgevee saam met jou rekening. Apple se toets dat dit die regte app is, word nie gehou nie.",
+      "signInRecordAndroid": "'n Aanmelding-rekord vir hierdie foon, nie jou foon se ID nie, uitgevee saam met jou rekening. Google se toets dat dit die regte app is, word nie gehou nie.",
+      "signInRecordGeneric": "'n Aanmelding-rekord vir hierdie foon, uitgevee saam met jou rekening. Die Apple- of Google-toets dat dit die regte app is, word nie gehou nie.",
+      "usage": "Hoeveel geënkripteerde teks Mera elke dag vir jou laat lees het en in hoeveel versoeke (nooit die teks self nie), hoeveel artikels elke dag na hierdie foon gestuur is, wanneer jy jou plan se daaglikse lees bereik het, en watter dae jy Mera gebruik het. Word 90 dae gehou. Aanmeldings hou geen IP-adres of blaaierbesonderhede nie.",
+      "topics": "Onderwerpfrases, gestoor net volgens hul teks sonder enigiets wat hulle aan jou koppel, en uitgevee na 14 dae sonder gebruik.",
+      "privacyLink": "Lees die privaatheidsbeleid"
+    },
+    "backupHint": "'n Geënkripteerde kopie, sodat 'n nuwe foon nie van nul af begin nie",
+    "clearHistoryHint": "Op hierdie foon",
+    "clearHistoryTitle": "Maak leesgeskiedenis skoon",
+    "clearProfileHint": "Jou feite, hul onderwerpe en die plekke wat saam daarmee gestoor is",
+    "clearProfileTitle": "Maak profiel skoon",
+    "deleteAccountHint": "Jou rekening en alles wat Mera op hierdie foon hou. 'n Winkelintekening bly aan die gang totdat jy dit in die App Store of Google Play kanselleer. Dit kan nie ongedaan gemaak word nie.",
+    "deleteGroup": "Vee uit",
+    "exportHint": "Laaste 30 dae, as JSON",
+    "intro": "Rugsteun wat Mera op hierdie foon hou, kyk daarna, neem dit saam, of vee dit uit.",
+    "lookAndTake": "Kyk en neem",
+    "askBeforeTopicDelete": "Vra voor jy 'n onderwerp uitvee",
+    "askBeforeTopicDeleteHint": "Mera vra jou elke keer om te bevestig wanneer jy 'n onderwerp uit een van jou feite uitvee.",
+    "exportHistoryWindowNote_one": "Hierdie uitvoer dek net die laaste {{count}} dag se lees. Ouer inskrywings word outomaties van hierdie toestel uitgevee en is nooit na Mera se bedieners gestuur nie.",
+    "exportHistoryWindowNote_other": "Hierdie uitvoer dek net die laaste {{count}} dae se lees. Ouer inskrywings word outomaties van hierdie toestel uitgevee en is nooit na Mera se bedieners gestuur nie.",
+    "meterTitle": "Data op hierdie foon",
+    "meterLine": "Mera gebruik {{used}}. {{free}} vry op hierdie foon.",
+    "meterUsedOnly": "Mera gebruik {{used}}.",
+    "meterDatabase": "Artikels en profiel",
+    "meterBackup": "Rugsteunkopie"
+  },
+  "backup": {
+    "title": "Rugsteun",
+    "errorTitle": "Iets het verkeerd gegaan",
+    "errorDescription": "Dit het nie gewerk nie. Kontroleer jou verbinding en probeer weer.",
+    "working": "Besig…",
+    "continue": "Gaan voort",
+    "offDescription": "'n Geënkripteerde kopie van jou profiel, gestoorde artikels en geskiedenis, sodat 'n nuwe foon nie van nul af begin nie. Net jou herstelkode maak dit oop.",
+    "adoptTitle": "Voer jou herstelkode in",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Daardie kode is nie reg nie",
+    "codeWrong": "Kontroleer dit weer. Elke karakter tel behalwe spasiëring en hoofletters.",
+    "codeTitle": "Jou herstelkode",
+    "codeDescription": "Skryf dit neer en hou dit op 'n veilige plek. Dit is die enigste ding wat jou rugsteun kan oopmaak. As jy dit verloor, kan niemand jou data herstel nie, ook nie ons nie.",
+    "shareCode": "Deel of stoor die kode",
+    "codeSaved": "Ek het my herstelkode gestoor",
+    "whereTitle": "Waar om dit te hou",
+    "whereDescription": "Die kopie is in albei gevalle geënkripteer. Dit bepaal net wie dit stoor.",
+    "icloud": "iCloud",
+    "icloudReady": "Gebruik jou iCloud-berging",
+    "icloudUnavailable": "Meld aan by iCloud op hierdie toestel om dit te gebruik",
+    "icloudHiddenFolder": "In hierdie app se privaat iCloud-berging, nie in jou iCloud Drive-lêers nie",
+    "drive": "Google Drive",
+    "driveReady": "Gebruik jou Google Drive-berging",
+    "driveConnect": "Tik om jou Google-rekening te koppel",
+    "driveHiddenFolder": "In Drive se versteekte appberging. Jy sal dit nie tussen jou lêers sien nie, net onder Drive-instellings, Bestuur apps.",
+    "driveFailedTitle": "Kon nie Google Drive koppel nie",
+    "driveFailed": "Google kon jou nie aanmeld nie. Probeer weer oor 'n oomblik.",
+    "driveMisconfigured": "Google-aanmelding is nie opgestel vir hierdie weergawe van die app nie.",
+    "drivePlayServices": "Hierdie toestel het 'n opgedateerde Google Play-dienste nodig om Drive te gebruik.",
+    "whenTitle": "Hoe gereeld",
+    "cadence": {
+      "off": "Af",
+      "daily": "Elke dag",
+      "weekly": "Elke week",
+      "manual": "Net wanneer ek tik"
+    },
+    "cadenceHint": {
+      "daily": "Ongeveer een keer per dag, gewoonlik snags",
+      "weekly": "Ongeveer een keer per week, gewoonlik snags",
+      "manual": "Niks loop op sy eie nie"
+    },
+    "statusProvider": "Rugsteun na {{provider}}",
+    "statusLast": "Laaste rugsteun {{when}}",
+    "statusNever": "Nog geen rugsteun gestoor nie",
+    "statusStale": "Jou laaste rugsteun is {{days}} dae oud. Stoor 'n nuwe kopie.",
+    "runNow": "Rugsteun nou",
+    "runNowHint": "Gebruik dit as die outomatiese rugsteun nie gedraai het nie",
+    "restore": "Herstel vanaf 'n rugsteun",
+    "restoreEmpty": "Geen rugsteun hier gevind nie. As jy vantevore 'n ander Google- of iCloud-rekening gebruik het, meld liewer met daardie een aan.",
+    "restoreConfirmTitle": "Vervang die data op hierdie toestel?",
+    "restoreConfirmDescription": "Jou feite, onderwerpe, gestoorde artikels en leesgeskiedenis op hierdie foon sal vervang word deur wat in die rugsteun is. Jou klets bly soos dit is. Jy kan dit nie ongedaan maak nie. Jou rekening en intekening word nie geraak nie.",
+    "restoreConfirmAction": "Vervang",
+    "turnOff": "Skakel rugsteun af",
+    "turnOffConfirm": "Rugsteun stop en hierdie toestel vergeet jou herstelkode. Kopieë wat jy alreeds gestoor het, bly waar hulle is, en jy sal die kode wat jy neergeskryf het nodig hê om hulle weer oop te maak.",
+    "turnOffAction": "Skakel af",
+    "doneTitle": "Rugsteun voltooi",
+    "doneDescription_one": "{{count}} item gestoor.",
+    "doneDescription_other": "{{count}} items gestoor.",
+    "restoredTitle": "Herstel voltooi",
+    "restoredDescription_one": "{{count}} item is na hierdie toestel herstel.",
+    "restoredDescription_other": "{{count}} items is na hierdie toestel herstel.",
+    "backgroundRestricted": "Agtergrondverfris van programme is af, so rugsteun kan nie self loop nie. Gebruik Rugsteun nou, of skakel dit aan in jou toestel se instellings.",
+    "restoreWhereTitle": "Waar is jou rugsteun",
+    "restoreWhereDescription": "Kies waar jy dit gestoor het. Jy sal sien wat daar is voordat iets vervang word.",
+    "restartNeeded": "Jou data is terug. Sluit die program en maak dit weer oop om dit te sien.",
+    "statusFromCloud": "Laaste rugsteun {{when}}, gevind in {{provider}}",
+    "statusFailed": "Laaste rugsteun het op {{when}} misluk",
+    "accepted": "Aanvaar",
+    "change": "Verander",
+    "codeSavedHint": "Gestoor. Tik Wys om dit weer te sien.",
+    "finish": "Voltooi opstelling",
+    "foundDate": "Rugsteun van {{date}}",
+    "foundIn": "Gevind in {{place}}",
+    "restoreBody": "Nuwe foon? Herstel 'n rugsteun wat jy vroeër gemaak het. Jy het die herstelkode daarvoor nodig.",
+    "restoreCodeHint": "Die kode wat jy neergeskryf het toe jy rugsteun opgestel het.",
+    "restoreReplaces": "Vervang die profiel, gestoorde artikels en geskiedenis op hierdie foon.",
+    "restoringHint": "Hou Mera oop op Wi-Fi. Dit neem 'n minuut of twee.",
+    "restoringTitle": "Jou data word herstel",
+    "schedule": "Skedule: {{cadence}}",
+    "show": "Wys",
+    "startRestoring": "Begin herstel",
+    "stepSaved": "Gestoor",
+    "where": "Waar",
+    "restoreSourceIcloud": "Rugsteun gemaak op 'n iPhone wat by hierdie iCloud aangemeld is",
+    "restoreSourceDrive": "Rugsteun gemaak op enige foon, iPhone of Android"
+  },
+  "preferences": {
+    "notifications": "Kennisgewings",
+    "meraProtocol": "Mera-protokol",
+    "privacyPolicy": "Privaatheidsbeleid",
+    "termsOfService": "Diensvoorwaardes",
+    "contentPolicy": "Inhoudbeleid",
+    "support": "Praat met ondersteuning",
+    "faq": "Gereelde vrae",
+    "reportBug": "Rapporteer 'n fout",
+    "deleteAccount": "Vee rekening uit",
+    "logout": "Meld af",
+    "signOutModalTitle": "Meld af",
+    "signOutConfirm": "Afmelding vee alles uit wat op hierdie toestel gestoor is: jou gestoorde artikels, leesgeskiedenis, gevolgde stories en personalisering. Jy sal weer moet aanmeld om Mera te gebruik.",
+    "signOut": "Meld af",
+    "continue": "Gaan voort",
+    "finalConfirmation": "Finale bevestiging",
+    "absolutelySure": "Is jy absoluut seker?",
+    "yesDeleteAccount": "Ja, vee rekening uit",
+    "deletionFailedTitle": "Uitvee misluk",
+    "deletionFailedDescription": "Daar was 'n probleem met die uitvee van jou rekening. Probeer asseblief weer.",
+    "deleteAccountConfirmGrace": "Jou rekening word vir uitvee geskeduleer en na 30 dae permanent uitgevee. Hierdie foon kan nie weer daarby aanmeld nie. Jy kan dit nie ontdoen nie.",
+    "deleteAccountWarningGrace": "⚠️ Na 30 dae word jou rekeningdata permanent verwyder. Faktuurrekords word vir 8 jaar na hul laaste verandering bewaar, vir boekhouding. Jy kan dit nie ontdoen nie.",
+    "finalConfirmationBodyGrace": "Dit skeduleer jou rekening vir permanente uitvee oor 30 dae.",
+    "accountDeletionScheduledTitle": "Uitvee geskeduleer",
+    "accountDeletionScheduledDescription": "Jou rekening sal oor 30 dae permanent uitgevee word.",
+    "signedOutTitle": "Afgemeld",
+    "signedOutDescription": "Jy is suksesvol afgemeld.",
+    "logoutFailedTitle": "Afmelding misluk",
+    "logoutFailedDescription": "Daar was 'n probleem met afmelding. Probeer asseblief weer.",
+    "rateApp": "Gee Mera News 'n graad"
+  },
+  "settings": {
+    "groupHelp": "Hulp",
+    "groupAccount": "Rekening",
+    "languageRow": "Taal"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Feit uitgevee",
+    "factDeletedDescription": "Die feit en die onderwerpe wat daarvoor gevolg is, is verwyder.",
+    "deleteFailedTitle": "Uitvee misluk",
+    "deleteFailedDescription": "Kon nie die feit uitvee nie. Probeer asseblief weer.",
+    "deleteFactTitle": "Vee feit uit",
+    "deleteFactConfirm": "Is jy seker jy wil hierdie feit uitvee?",
+    "deleteFactWarning": "Die onderwerpe en die stories wat hulle gevind het, gaan ook. Mera hou op soek na nuus daaroor.",
+    "yesDelete": "Ja, vee uit",
+    "addTopic": "Voeg onderwerp by",
+    "addTopicDescription": "Voer asseblief die onderwerp in wat jy vir hierdie feit wil volg. Die program vind nuus gebaseer op jou onderwerp en verstaan die belang daarvan op grond van die feit.",
+    "addTopicPlaceholder": "bv. KI-regulering in Europa",
+    "adding": "Voeg by...",
+    "generateMoreTopicsFailedTitle": "Onderwerpskepping misluk",
+    "generateMoreTopicsFailedDescription": "Kon nie nuwe onderwerpe skep nie. Probeer asseblief weer.",
+    "starterPlan": "Beginnerplan",
+    "individualPlan": "Individuele plan",
+    "professionalPlan": "Professionele plan",
+    "retryTopicGeneration": "Probeer weer"
+  },
+  "errors": {
+    "somethingWentWrong": "Iets het verkeerd gegaan",
+    "unexpectedError": "Ons het 'n onverwagte fout teëgekom. Probeer asseblief weer.",
+    "failedToLoad": "Kon nie laai nie",
+    "errorLoadingContent": "Fout met laai van inhoud",
+    "networkError": "Kan nie aan die bediener koppel nie. Kontroleer jou verbinding en probeer weer.",
+    "feedError": "Kon nie jou voer laai nie. Probeer asseblief weer.",
+    "accountRestricted": "Rekening beperk",
+    "accountRestrictedDescription": "Jou rekening is beperk. Kontak asseblief ondersteuning.",
+    "scoring": {
+      "offline": {
+        "title": "Jy is aflyn",
+        "message": "Ons kan nie die bediener bereik om nuus vir jou te kies nie. Kontroleer jou verbinding, want jou voer sal homself indaal sodra jy weer aanlyn is."
+      },
+      "server": {
+        "title": "Diens nie beskikbaar nie",
+        "message": "Ons kon nie die nuusdiens bereik nie. Dit duur gewoonlik kort. Ons sal aanhou probeer en jou voer sal homself opdateer."
+      },
+      "generic": {
+        "title": "Kon nie jou voer opdateer nie",
+        "message": "Iets het verkeerd gegaan terwyl nuus vir jou gekies is. Ons sal aanhou probeer, en as dit voortduur, trek af om te verfris."
+      }
+    },
+    "accountRestrictedContact": "Stuur ondersteuning 'n boodskap",
+    "networkErrorBody": "Kan nie koppel nie. Kontroleer asseblief jou internetverbinding.",
+    "networkErrorTitle": "Netwerkfout"
+  },
+  "download": {
+    "modelDownloading": "Mera-modelle word afgelaai",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Aflaai voltooi",
+    "failedTitle": "Aflaai misluk",
+    "failedConnection": "Kontroleer jou verbinding en probeer weer.",
+    "failedServer": "Die aflaaibediener het 'n probleem gehad. Probeer later weer.",
+    "failedDamaged": "Die aflaai was beskadig. Probeer weer.",
+    "onDeviceReady": "Mera werk nou op hierdie foon.",
+    "failedSpace": "Daar is nie genoeg spasie op hierdie foon nie. Maak spasie vry en probeer weer.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Die Mera-relevansiemodel is nou op hierdie foon."
+  },
+  "chat": {
+    "startingChat": "Kletsgesprek begin...",
+    "loadingModel": "KI-model laai...",
+    "loadingModelProgress": "KI-model laai... {{percent}}%",
+    "reloadingModel": "KI-model laai weer... {{percent}}%",
+    "inferenceError": "Ons kan nou nie by die Mera-afleidingsdiens uitkom nie. Probeer asseblief oor 'n oomblik weer.",
+    "send": "Stuur",
+    "streamingLabels": {
+      "adaptingFeed": "Pas stroom aan",
+      "analyzing": "Ontleed",
+      "buildingProfile": "Bou profiel",
+      "calibrating": "Kalibreer",
+      "connectingDots": "Verbind punte",
+      "contextualizing": "Plaas in konteks",
+      "detectingPatterns": "Herken patrone",
+      "discoveringThemes": "Ontdek temas",
+      "evaluatingSignals": "Evalueer seine",
+      "learningPreferences": "Leer voorkeure",
+      "mappingInterests": "Karteer belangstellings",
+      "optimizing": "Optimaliseer",
+      "personalizing": "Personaliseer",
+      "processing": "Verwerk",
+      "refiningTaste": "Verfyn smaak",
+      "synthesizing": "Sintetiseer",
+      "tuningRelevance": "Stel relevansie fyn",
+      "understanding": "Verstaan",
+      "updatingModel": "Werk model by",
+      "weighingTopics": "Weeg onderwerpe"
+    },
+    "hideKeyboard": "Versteek sleutelbord",
+    "stop": "Stop",
+    "stopped": "Gestop",
+    "replyLeakFallback": "Verstaan. Is daar nog iets wat jy wil byvoeg?",
+    "replyProcessFallback": "Jammer, ek kon dit nie doen nie. Kan jy dit asseblief weer sê?",
+    "cloudOnlyNotice": "Dit het Mera se privaat wolk nodig. Jy kan dit in Instellings verander, onder Mera Protokol.",
+    "onDeviceBetaNote": "Op hierdie foon is in Beta, so antwoorde kan stadiger of minder akkuraat wees.",
+    "statusWarming": "Warm op",
+    "statusReady": "Gereed",
+    "statusError": "Fout",
+    "turnNoAnswer": "Ek kon dit nie doen nie. Probeer om op 'n ander manier te vra.",
+    "turnFailed": "Dit het nie klaar geword nie. Probeer weer.",
+    "tryingAgain": "Probeer weer",
+    "factRemovedLine": "Ek het {{facts}} verwyder omdat ek nie nuusonderwerpe kon vind nie. Wat wil jy hê moet ek eerder stoor?",
+    "turnInterrupted": "Mera se antwoord het gestop toe jy die app verlaat het.",
+    "replyUnfinished": "Nie klaar nie"
+  },
+  "personaChat": {
+    "introMessage": "Hallo, ek is Mera.\n\nVertel my van jou lewe: waar jy woon, wat jy doen, en vir wie jy omgee. Ek sal die nuus vind wat jou raak. Enigiets anders wat jy wil hê, kan ons as stories volg.\n\nDeel soveel of soveel min as jy wil. Wat jy vertel, bly op hierdie foon. Niemand het toegang tot jou data behalwe jy nie."
+  },
+  "floatingChat": {
+    "close": "Maak toe",
+    "title": "Mera",
+    "aboutThisStory": "OOR HIERDIE STORIE",
+    "earlierConversation": "Vroeër gesprek",
+    "factSavedTitle": "Gestoor in jou persona",
+    "factDeletedTitle": "Verwyder uit jou persona",
+    "factUpdatedTitle": "Voorkeure opgedateer",
+    "chipAddLocation": "Voeg by waar ek woon",
+    "chipAddLocationMessage": "Ek wil vir jou vertel waar ek woon",
+    "chipShowFacts": "Wys my feite",
+    "chipShowFactsMessage": "Wat weet jy tans van my?",
+    "chipHelpSetup": "Help my opstel",
+    "chipHelpSetupMessage": "Help my om my persona op te stel",
+    "chipDataHandling": "Hoe word my data hanteer?",
+    "chipDataHandlingMessage": "Hoe hanteer Mera my data?",
+    "newChat": "Nuwe gesprek",
+    "inputPlaceholder": "Tik 'n boodskap...",
+    "viewPreviousMessages": "Wys vorige boodskappe",
+    "requestUnblock": {
+      "button": "Vra om ontsluiting",
+      "pendingButton": "Wag vir hersiening",
+      "refreshButton": "Verfris",
+      "modalTitle": "Vra om rekening te ontsluit",
+      "warningText": "Die gespreksgeskiedenis wat tot hierdie blokkering gelei het, word na ons span gestuur vir hersiening. As die oortreding ernstig blyk te wees, kan jou rekening beëindig word. Verduidelik asseblief hieronder wat gebeur het.",
+      "feedbackPlaceholder": "Vertel ons wat gebeur het en waarom jou rekening ontsluit moet word...",
+      "submit": "Dien versoek in",
+      "submitting": "Dien in...",
+      "submittedConfirmation": "Jou versoek is ingedien en wag vir hersiening. Ons sal jou status weer nagaan wanneer jy op Verfris tik.",
+      "alreadyPending": "Jy het reeds 'n ontsluitversoek wat op hersiening wag.",
+      "error": "Kon nie jou versoek indien nie. Probeer asseblief weer."
+    },
+    "topicGenFailed": "Kon nie onderwerpe hiervoor genereer nie.",
+    "topicGenRetry": "Probeer weer",
+    "aiUsageNoticeGeneral": "Mera kan foute maak, so kyk na enigiets belangriks.",
+    "factDeletePendingTitle": "Sal uit jou persona verwyder word",
+    "saveAsWritten": "Stoor soos ek dit geskryf het",
+    "factDeleteRemove": "Verwyder",
+    "factDeleteKeep": "Hou",
+    "factDeleteKept": "Niks is verwyder nie.",
+    "topicsSavedHint": "Onderwerpe gestoor! Vertel my meer van jou lewe, of tik {{close}} om te begin verken.",
+    "guidelinesAfter": ". As dit misbruik raak, pouseer dit jou rekening totdat jy 'n hersiening vra.",
+    "guidelinesBefore": "Jy praat met Mera, 'n KI, nie 'n mens nie. Mera volg die ",
+    "guidelinesLink": "inhoudsriglyne",
+    "aiSubtitle": "'n KI, nie 'n mens nie",
+    "aboutTitle": "Oor Mera",
+    "mayMistakes": "Mera kan foute maak, so kyk belangrike nuus by die bron.",
+    "cardWaitingHint": "Tik 'n opsie hierbo, of tik ja",
+    "cardCancelled": "Goed, niks het verander nie",
+    "changeUndone": "Ontdoen",
+    "cardTapHint": "Tik 'n opsie hierbo."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Ek wil nie artikels soos hierdie hê nie: \"{{title}}\". Help my om my voorstelle aan te pas.",
+    "intro": "Wat kan ek vir jou doen? Ek kan verduidelik waarom jy hierdie voorstel gekry het, of help jou om beter te kry.",
+    "introArticle": "Wat kan ek vir jou doen? Ek kan help om jou nuusvoorstelle aan te pas op grond van hierdie artikel.",
+    "introLikeTuning": "Jy het hierdie berig geniet. Vertel my meer en ek sal jou stroom aanpas.",
+    "introDislikeTuning": "Jy het nie van hierdie berig gehou nie. Vertel my hoekom en ek sal jou stroom aanpas.",
+    "chipWhy": "Hoekom het ek hierdie voorstel gekry?",
+    "chipWhyMessage": "Hoekom het ek hierdie voorstel gekry?",
+    "chipDontWant": "Ek wil nie hierdie voorstel hê nie",
+    "chipDontWantMessage": "Ek wil nie hierdie voorstel hê nie. Wat moet ons verander sodat ek nie meer artikels soos hierdie kry nie?",
+    "chipMoreLikeThis": "Ek wil meer soos dit hê",
+    "chipMoreLikeThisMessage": "Ek wil meer artikels soos hierdie een hê. Moet ek iets by my profiel voeg, of dit as 'n storie volg?",
+    "proposalTitle": "Voorgestelde veranderinge",
+    "expectedEffects": "Verwagte effek",
+    "proposalConfirm": "Ja, doen dit",
+    "proposalCancel": "Nie nou nie",
+    "proposalApplied": "Veranderinge toegepas",
+    "proposalCancelled": "Gekanselleer",
+    "proposalExpired": "Hierdie voorstel is nie meer aktief nie",
+    "actionAddFact": "Voeg feit by",
+    "actionUpdateFact": "Werk feit by",
+    "actionDeleteFact": "Verwyder feit",
+    "actionAddTopics": "Voeg onderwerpe by",
+    "actionRemoveTopics": "Verwyder onderwerpe",
+    "actionFeatureRequest": "Stuur funksieversoek na die Mera-span",
+    "actionShowLessTopic": "Wys minder van 'n onderwerp",
+    "actionShowMoreTopic": "Wys meer van 'n onderwerp",
+    "actionDownRank": "Verlaag 'n onderwerp se prioriteit",
+    "actionPublicationBoost": "Merk 'n publikasie as Verkies",
+    "actionPublicationDeprioritize": "Wys minder van 'n publikasie",
+    "actionPublicationMute": "Merk 'n publikasie as Nie verkies nie",
+    "actionSourceScopeBoost": "Verkies bronne uit 'n land",
+    "actionSourceScopeDeprioritize": "Wys minder van bronne uit 'n land",
+    "actionSuppress": "Filter 'n frase uit",
+    "actionPinTopic": "Speld 'n onderwerp vas",
+    "actionUnpinTopic": "Maak 'n onderwerp los",
+    "actionRetireTopic": "Trek 'n onderwerp terug",
+    "actionRetireSuppression": "Verwyder 'n filter",
+    "chooseOneHint": "Kies een opsie",
+    "actionSetFactPlaces": "Verander waar nuus hiervoor vandaan kom"
+  },
+  "publicationVisits": {
+    "badge_one": "Jy het {{publication}} een keer in die afgelope 30 dae besoek",
+    "badge_other": "Jy het {{publication}} {{count}} keer in die afgelope 30 dae besoek",
+    "tooltipA11y": "Oor leesgeskiedenis",
+    "tooltipIntro": "Mera hou jou leespatrone vir jou by. Daardie rekord word op jou toestel gehou, en Mera se bedieners sien dit nooit nie.",
+    "tooltipLink": "Sien al jou leesgeskiedenis hier."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Gestoor",
+    "removedToastTitle": "Verwyder",
+    "saveAction": "Stoor",
+    "removeAction": "Verwyder uit gestoor",
+    "savedToastMessage": "By Lees later gevoeg",
+    "removedToastMessage": "Uit gestoor verwyder",
+    "emptyTitle": "Niks gestoor nie",
+    "archiveAction": "Argiveer",
+    "moveToArchive": "Skuif na Argief",
+    "moveToReadLater": "Skuif na Lees later",
+    "movedToArchive": "Na Argief geskuif",
+    "movedToReadLater": "Na Lees later geskuif",
+    "archivedToastMessage": "By Argief gevoeg",
+    "removeShort": "Verwyder"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Opdatering nodig",
+    "updateRequiredBody": "Dateer asseblief Mera op na die nuutste weergawe om voort te gaan.",
+    "updateCta": "Dateer op"
+  },
+  "feedback": {
+    "submitButtonLabel": "Stuur",
+    "cancelButtonLabel": "Kanselleer",
+    "messageLabel": "Beskrywing",
+    "messagePlaceholder": "Wat is die fout? Wat het jy verwag?",
+    "isRequiredLabel": "(verplig)",
+    "successMessageText": "Dankie vir jou terugvoer!",
+    "addScreenshotButtonLabel": "Voeg 'n skermkiekie by",
+    "removeScreenshotButtonLabel": "Verwyder skermkiekie",
+    "captureScreenshotButtonLabel": "Neem 'n skermkiekie",
+    "errorTitle": "Fout",
+    "formError": "Vul asseblief al die verpligte velde in.",
+    "captureScreenshotError": "Kon nie skermkiekie neem nie.",
+    "genericError": "Kan nie terugvoer stuur nie weens 'n onverwagte fout."
+  },
+  "observability": {
+    "title": "Waarneembaarheid",
+    "noteTitle": "Jou data, op jou toestel",
+    "noteBody": "Hierdie skerm lees Mera se databasis op die toestel direk. Dit is die data wat jou stroom bou, hier getoon vir sigbaarheid en foutopsporing. Mera se bedieners stoor nie jou feite, jou leesgeskiedenis of die voorstelle wat daaruit gebou word nie.",
+    "noteExceptions": "Uitsonderings: jou rekeningprofiel (aanmelding, plan, kennisgewings, taal) word met jou Mera-rekening gesinkroniseer, antwoorde wat jy aan die Mera-span stuur, word saam daarmee bewaar, en wanneer wolk-KI aangeskakel is, word jou feite op hierdie toestel geënkripteer voordat dit gestuur word vir telling en onderwerpkontroles.",
+    "noteFooter": "Waardes hier is rou en diagnosties. Stroomrye maak hulself na 48 uur leeg. Jy kan jou feite, stroomkas en kykgeskiedenis onder Bestuur data uitvee.",
+    "articles": "Artikels",
+    "relevant": "Relevant",
+    "unscored": "Nie gemeet nie",
+    "scheduler": "Skeduleerder",
+    "dbTables": "Jou data",
+    "table": "",
+    "rowsStatus": "Telling",
+    "schedulerTasks": "Agtergrondtake",
+    "task": "Taak",
+    "status": "Status",
+    "lastRun": "Laaste lopie",
+    "progress": "Vordering",
+    "noTasksYet": "Nog geen take geregistreer nie",
+    "feed": "Nuusstroom",
+    "feedFunnel": "Stroomtrechter",
+    "protocol": "KI op die toestel",
+    "system": "Stelsel",
+    "settings": "Instellings",
+    "noSettings": "Geen instellings nie",
+    "notLoaded": "Nie gelaai nie",
+    "never": "Nooit",
+    "running": "{{count}} loop",
+    "failed": "{{count}} misluk",
+    "pending": "{{count}} hangende"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} van {{total}} rye · {{cols}} kolomme",
+    "rowsAndCols": "{{rows}} rye · {{cols}} kolomme",
+    "tableEmpty": "Tabel is leeg",
+    "loadMore": "Laai volgende {{count}}",
+    "allRowsLoaded": "Alle {{count}} rye gelaai"
+  },
+  "sync": {
+    "fetchingTopics": "Soek vandag se nuus vir jou onderwerpe…",
+    "checkingForUpdates": "Soek vir opdaterings…",
+    "downloadingArticles": "Laai artikels af…",
+    "savingArticles": "Stoor artikels…",
+    "analyzingRelevance": "Ontleed relevansie…",
+    "upToDate": "Jou stroom is op datum",
+    "waitingForConnection": "Wag vir verbinding…",
+    "serverUnavailable": "Bediener nie beskikbaar nie: probeer weer binnekort",
+    "sessionExpired": "Sessie verval: meld asseblief weer aan",
+    "noTopics": "Voeg onderwerpe by om jou nuus te sien",
+    "storageFull": "Maak toestelberging vry en probeer weer",
+    "syncFailed": "Ons kon nie die nuutste inhoud laai nie. Trek af om te verfris."
+  },
+  "personaAudit": {
+    "title": "Veranderinge aan jou profiel",
+    "empty": "Nog geen veranderinge nie. Soos Mera jou profiel aanpas, verskyn elke verandering hier.",
+    "revertedBadge": "Teruggedraai",
+    "revertConfirmTitle": "Maak hierdie verandering ongedaan?",
+    "revertConfirmBody": "Dit stel jou profiel terug na hoe dit was voor die verandering.",
+    "revertConfirmCta": "Maak ongedaan",
+    "revertSuccessTitle": "Verandering ongedaan gemaak",
+    "revertSuccessBody": "Jou profiel is terug na hoe dit was.",
+    "revertFailedTitle": "Kon nie terugdraai nie",
+    "revertFailedBody": "Hierdie verandering kan nie nou teruggedraai word nie.",
+    "sources": {
+      "nudge": "Voorstel",
+      "chat": "Klets",
+      "feedback": "Terugvoer",
+      "digest": "Opsomming",
+      "slider": "Handmatig",
+      "migration": "Opstelling",
+      "user": "Jy",
+      "llm": "Outomaties opgespoor",
+      "unknown": "Stelsel"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Onderwerpgewig aangepas",
+      "setFactWeight": "Belangstellinggewig aangepas",
+      "setLocationWeight": "Liggingsgewig aangepas",
+      "addTopic": "Onderwerp bygevoeg",
+      "addNegativeTopic": "Onderwerp gedemp",
+      "retireTopic": "Onderwerp verwyder",
+      "suppressTopic": "Onderwerp onderdruk",
+      "addSuppression": "Filter bygevoeg",
+      "setHighPriority": "Prioriteit gestel",
+      "setPublicationPref": "Publikasievoorkeur",
+      "nudgeSubscribePublication": "Publikasievoorstel",
+      "nudgeBrowseRelated": "Voorstel vir verwante onderwerp",
+      "reassignTopic": "Onderwerp heraangewys",
+      "mergeFacts": "Belangstellings saamgevoeg",
+      "revertChange": "Verandering teruggedraai",
+      "unknown": "Profielverandering",
+      "hygieneDeleteFact": "Feit verwyder",
+      "addLocation": "Ligging bygevoeg",
+      "deleteLocation": "Ligging verwyder",
+      "retireSuppression": "Filter verwyder",
+      "setSourceScopePref": "Bronomvang aangepas",
+      "migrateFact": "Belangstelling oorgedra",
+      "setScoringOverride": "Hoe jou stories gerangskik word, aangepas",
+      "setFactPlaces": "Verander waar nuus vandaan kom",
+      "setFactNewsStopped": "Nuus vir belangstelling gestop"
+    },
+    "summary": {
+      "added": "{{name}} bygevoeg",
+      "removed": "{{name}} verwyder",
+      "muted": "{{name}} gedemp",
+      "countsMore": "{{name}} tel meer",
+      "countsLess": "{{name}} tel minder",
+      "pinned": "{{name}} vasgepen",
+      "unpinned": "{{name}} losgemaak",
+      "notInterested": "Nie belangstel in {{name}} nie",
+      "showingAgain": "Wys {{name}} weer",
+      "moreFrom": "Meer van {{name}}",
+      "cleared": "Jou instelling vir {{name}} is uitgevee",
+      "moreSourcesFrom": "Meer bronne van {{name}}",
+      "fewerSourcesFrom": "Minder bronne van {{name}}",
+      "clearedSourcesFrom": "Jou instelling vir bronne van {{name}} is uitgevee",
+      "carriedOver": "{{name}} oorgedra",
+      "undone": "Ongedaan gemaak: {{change}}",
+      "placesSet": "Verander waar nuus vir {{name}} vandaan kom",
+      "newsStopped": "Nuus vir {{name}} gestop",
+      "preferred": "{{name}} as Voorkeur gestel",
+      "notPreferred": "{{name}} as Nie voorkeur nie gestel",
+      "preferredSourcesFrom": "Bronne van {{name}} as Voorkeur gestel"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Stel Mera in by jou smaak",
+    "notificationBody": "Mera se rangskikking op die toestel het onlangs {{count}} keer met sy eie oordeel verskil. Herkalibreer om die verskil te sluit.",
+    "recalibrateChip": "Herkalibreer nou",
+    "chatIntro": "Ek het onlangs begin twyfel oor hoe ek jou nuus rangskik. Wil jy hê ek moet herkalibreer sodat my tellings beter by jou smaak pas? Tik \"Herkalibreer nou\" en ek stel dit in. Jy kan dit altyd ongedaan maak.",
+    "confirmChip": "Herkalibreer nou",
+    "runningBody": "Herkalibreer jou rangskikking…",
+    "successTitle": "Herkalibreer",
+    "successBody": "Ek het my rangskikking ingestel om beter by jou smaak te pas.",
+    "noChangeBody": "Jou rangskikking lyk reeds goed ingestel: geen veranderinge nodig nie.",
+    "failedBody": "Ek kon nie nou klaar herkalibreer nie. Ek probeer later weer.",
+    "actionRecalibrate": "Stel relevansietelling weer in"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Wys nooit hierdie publikasie nie?",
+    "confirmMuteBody": "Jy sal nie weer artikels van {{publication}} sien nie. Jy kan dit enige tyd ongedaan maak.",
+    "undoneTitle": "Verandering ongedaan gemaak",
+    "followStory": "Volg hierdie storie",
+    "confirmMuteBodyUnnamed": "Jy sal nie weer artikels van hierdie publikasie sien nie. Jy kan dit enige tyd ongedaan maak.",
+    "menu": {
+      "title": "Wat is verkeerd met hierdie storie?",
+      "again": "Enigiets anders?",
+      "pickAnother": "Kies nog 'n rede, of tik op Klaar.",
+      "factSubtitle": "Mera het dit gewys weens: {{fact}}",
+      "rowProfile": "My profiel moet verander",
+      "rowNotAbout": "Hierdie berig gaan nie oor \"{{fact}}\" nie",
+      "rowPlace": "Verkeerde plek vir my",
+      "rowSite": "Probleem met {{site}}",
+      "profileTitle": "Wat moet verander oor \"{{fact}}\"?",
+      "mattersLess": "Dit maak nou minder saak vir my",
+      "detailsWrong": "My besonderhede is verkeerd of verouderd",
+      "lessTitle": "Hoeveel nuus vir \"{{fact}}\"?",
+      "showLess": "Wys my minder hiervan",
+      "onlyBig": "Wys net groot nuus hiervoor",
+      "stopNews": "Stop nuus hiervoor",
+      "placeTitle": "Waar moet nuus oor \"{{fact}}\" vandaan kom?",
+      "placeNote": "Hierdie berig is van {{site}}, 'n webwerf in {{country}}.",
+      "anyCountry": "Enige land is goed",
+      "placeOnly": "Net {{place}}",
+      "chooseCountry": "Kies 'n land",
+      "willRecheck": "Mera sal dit weer nagaan",
+      "siteTitle": "Oor {{site}}",
+      "paywalled": "Ek kan dit nie lees nie, dit is agter 'n betaalmuur",
+      "noTrust": "Ek vertrou dit nie",
+      "trustTitle": "Jy vertrou nie {{site}} nie",
+      "trustNever": "Wys nooit {{site}} nie",
+      "hardToUse": "Die webwerf is moeilik om te gebruik",
+      "reportTitle": "Sal jy ook vir Mera Labs van {{site}} laat weet?",
+      "reportYes": "Ja, stuur dit na Mera Labs",
+      "reportNo": "Nee dankie",
+      "reportFootnote": "Net die webwerf en jou rede word gestuur. Niks oor jou nie.",
+      "alsoTell": "Vertel ook vir Mera Labs",
+      "tellMera": "Vertel vir Mera",
+      "tellRoot": "Sê dit in jou eie woorde",
+      "tellProfile": "Vertel vir Mera wat verander het",
+      "tellPlace": "Noem 'n stad, staat of land",
+      "tellSite": "Vertel vir Mera wat met die webwerf verkeerd was",
+      "tellTrust": "Vertel vir Mera waarom jy dit nie vertrou nie",
+      "tellReport": "Voeg enigiets by vir Mera Labs",
+      "answerMistake": "Aangeteken as Mera se fout",
+      "answerA11y": "{{row}}, beantwoord: {{answer}}",
+      "iconLabel": "Wat is verkeerd met hierdie berig?",
+      "iconGiven": "Terugvoer gegee",
+      "toastSaved": "Terugvoer gestoor",
+      "prefillIntro": "Mera het my 'n berig gewys wat nie pas nie.",
+      "prefillWhat": "Wat verkeerd was: {{reason}}",
+      "prefillStory": "Berig van: {{site}}, {{country}}, in {{language}}.",
+      "prefillChecked": "Nagegaan deur: {{scorer}}",
+      "scorerPhone": "hierdie foon",
+      "scorerCloud": "Mera se wolk",
+      "sheetHint": "Ons het dit vir jou ingevul. Verander enigiets, en tik dan op Stuur.",
+      "sheetWhat": "Wat gebeur het",
+      "sheetNot": "Nie ingesluit nie: die berig self, jou feite of jou rekening.",
+      "toastChanges_one": "{{count}} verandering gestoor",
+      "toastChanges_other": "{{count}} veranderinge gestoor",
+      "toastMistakes_one": "Mera se fout is aangeteken",
+      "toastMistakes_other": "{{count}} van Mera se foute is aangeteken",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Minder hiervoor",
+      "answerBigOnly": "Net groot nuus",
+      "answerStopped": "Geen nuus meer hiervoor nie",
+      "answerPaywalled": "Agter betaalmuur",
+      "answerSent": "{{answer}} · Gestuur na Mera Labs",
+      "toastMistakeCount_one": "{{count}} fout aangeteken",
+      "toastMistakeCount_other": "{{count}} foute aangeteken",
+      "prefillReasonNotAbout": "Die berig pas nie by die belangstelling waarvoor dit gewys is nie",
+      "prefillStoryNoLanguage": "Berig van: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Berig van: {{site}}, in {{language}}.",
+      "prefillStorySiteOnly": "Berig van: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Onderwerpe wat ek sal volg",
+    "loading": "Onderwerpe laai…",
+    "generating": "Onderwerpe word gegenereer…",
+    "generateMore": "Genereer meer",
+    "generatingMore": "Genereer…",
+    "save": "Stoor",
+    "discard": "Gooi weg",
+    "discardConfirm": "Ja, gooi weg",
+    "discardWarning": "Dit verwyder die feit en al sy onderwerpe. Jy kan dit nie ongedaan maak nie.",
+    "saveAll": "Stoor alles ({{count}})",
+    "discardAll": "Gooi alles weg",
+    "discardAllWarning_one": "Dit verwyder {{count}} feit en al sy onderwerpe. Jy kan dit nie ongedaan maak nie.",
+    "discardAllWarning_other": "Dit verwyder {{count}} feite en al hul onderwerpe. Jy kan dit nie ongedaan maak nie.",
+    "delete": "Verwyder onderwerp",
+    "undo": "Ongedaan maak",
+    "settledTitle": "Onderwerpe gestoor",
+    "settledSummary": "{{count}} onderwerpe aktief vir hierdie feit.",
+    "discardedTitle": "Weggegooi",
+    "discardedSummary": "Hierdie feit en sy onderwerpe is verwyder.",
+    "resolveBeforeContinuing": "Kies asseblief 'n aksie voordat jy voortgaan."
+  },
+  "factChoice": {
+    "titleSingle": "Voeg dit by jou persona?",
+    "titleChoose": "Watter een het jy bedoel?",
+    "add": "Voeg by",
+    "dismiss": "Slaan oor",
+    "dismissedTitle": "Nie bygevoeg nie",
+    "dismissedSummary": "Niks is gestoor nie. Vertel vir Mera wat jy bedoel het en dit sal weer probeer.",
+    "expired": "Hierdie is van 'n vroeëre gesprek, so dit kan nie meer bygevoeg word nie.",
+    "resolveBeforeContinuing": "Kies 'n lesing, of tik op Slaan oor, voordat jy voortgaan.",
+    "addAll": "Voeg alles by ({{count}})",
+    "skipAll": "Slaan alles oor",
+    "addAllA11y": "Voeg al {{count}} voorstelle by",
+    "skipAllA11y": "Slaan al {{count}} voorstelle oor",
+    "titleReplace": "Vervang hierdie feit?",
+    "replace": "Vervang",
+    "replacesLabel": "Dit vervang",
+    "replacesTopics_one": "en sy 1 onderwerp",
+    "replacesTopics_other": "en sy {{count}} onderwerpe",
+    "replacesNoUndo": "Vervang verwyder die ou feit en sy onderwerpe. Jy kan dit nie ongedaan maak nie.",
+    "replacesLoading": "Kyk wat dit vervang",
+    "replacesUnavailable": "Mera kan nou nie wys wat dit sal verwyder nie. Probeer weer oor 'n oomblik.",
+    "keepBoth": "Hou albei",
+    "titleAlsoAdd": "Voeg dit ook by?",
+    "pendingHint": "Kies 'n opsie hierbo, of tik jou antwoord.",
+    "overlapsLabel": "Oorvleuel met",
+    "overlapsReplaceNote": "Vervang sal dit en sy onderwerpe verwyder.",
+    "replaceAll": "Vervang alles",
+    "keepAll": "Hou alles",
+    "replaceAllA11y": "Vervang met al {{count}} voorstelle",
+    "keepAllA11y": "Hou jou feite en voeg al {{count}} voorstelle by"
+  },
+  "conflict": {
+    "title": "Moontlike botsing",
+    "newLabel": "Nuut",
+    "existingLabel": "Bestaande",
+    "keepBoth": "Hou albei",
+    "keepBothPreview": "Albei feite bly in jou profiel.",
+    "replaceOld": "Vervang die ou een",
+    "replaceOldPreview": "Verwyder: {{statement}}",
+    "merge": "Voeg in een saam",
+    "mergePreview": "Een feit: {{statement}}",
+    "dismiss": "Maak toe",
+    "dismissPreview": "Geen veranderinge nie.",
+    "mergeEditLabel": "Wysig die samegevoegde feit",
+    "mergePlaceholder": "Samegevoegde stelling",
+    "mergeCancel": "Kanselleer",
+    "mergeApply": "Pas samevoeging toe",
+    "statusKeptBoth": "Albei feite behou",
+    "statusReplaced": "Ou feit vervang",
+    "statusMerged": "In een feit saamgevoeg",
+    "statusDismissed": "Toegemaak"
+  },
+  "hygiene": {
+    "notificationTitle": "Maak jou profiel skoon?",
+    "notificationBody_one": "Mera het {{count}} opruiming vir jou profiel gevind.",
+    "notificationBody_other": "Mera het {{count}} opruimings vir jou profiel gevind.",
+    "reviewChip": "Hersien",
+    "accept": "Aanvaar",
+    "reject": "Maak toe",
+    "effectTooBroad": "Verlaag hierdie feit se gewig sodat dit minder stories buite die onderwerp haal.",
+    "effectStaleTopic": "Trek hierdie stil onderwerp terug.",
+    "effectStaleFact": "Verwyder hierdie feit. Geen van sy onderwerpe is meer aktief nie.",
+    "effectIncoherentTopics": "Vervang hierdie onderwerpe met beter een vir hierdie feit.",
+    "appliedTitle": "Opruiming toegepas",
+    "appliedBody": "Jou profiel is opgeruim. Sien die veranderingslog om te hersien.",
+    "applyFailedTitle": "Kon nie opruiming toepas nie",
+    "applyFailedBody": "Probeer asseblief later weer.",
+    "effectLocationConflict": "Hou die nuwer plek en verwyder die ouer een.",
+    "keepBoth": "Hou albei",
+    "merge": "Voeg saam",
+    "mergeNote": "Samevoeging verwyder die tweede feit. Dit kan nie ongedaan gemaak word nie.",
+    "titleDuplicate": "Twee feite sê byna dieselfde ding",
+    "titleIncoherentTopics": "Sommige onderwerpe pas nie by hierdie feit nie",
+    "titleLocationConflict": "Twee plekke stem nie saam nie",
+    "titleStaleFact": "'n Feit het geen aktiewe onderwerpe oor nie",
+    "titleStaleTopic": "'n Onderwerp het stil geword",
+    "titleTooBroad": "Een feit bring te veel in",
+    "titleFollowInstead": "'n Storie om te volg",
+    "effectFollowInstead": "Gevolgde stories is gratis, en geen KI lees hulle nie.",
+    "keepFact": "Hou dit as 'n feit",
+    "followInsteadTopicMoves": "Nuwe artikels oor {{topic}} sal na Gevolgde stories gaan in plaas van jou Voer.",
+    "followInsteadFactGoes": "{{fact}} sal jou profiel verlaat, en jy kan dit nie ongedaan maak nie. Nuwe artikels oor {{topic}} sal na Gevolgde stories gaan.",
+    "followInsteadDoneTitle": "Volg {{topic}}",
+    "followInsteadDoneBody": "Nuwe artikels beland in Gevolgde stories.",
+    "followInsteadNotificationTitle": "'n Storie om te volg",
+    "followInsteadNotificationBody": "Mera het iets gevind wat by Gevolgde stories pas.",
+    "summary": {
+      "duplicate": "{{fact}} herhaal {{other}}",
+      "locationConflict": "{{fact}} en {{other}} noem verskillende plekke",
+      "staleFact": "{{fact}} het geen aktiewe onderwerpe oor nie",
+      "tooBroad": "{{fact}} is baie breed",
+      "incoherentTopics_one": "{{count}} onderwerp onder {{fact}} pas nie daarby nie: {{topics}}",
+      "incoherentTopics_other": "{{count}} onderwerpe onder {{fact}} pas nie daarby nie: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" vul jou Voer. Wil jy dit as 'n storie volg?",
+      "followInsteadNoStake": "Daar is baie nuus oor {{topic}}, maar niks daarvan verander iets vir jou nie, so jou Voer slaan dit oor. Wil jy dit as 'n storie volg om alles te sien?",
+      "staleTopicNoFeed_one": "Niks oor {{topic}} het in {{count}} week in jou Voer verskyn nie. Dit het van jou profiel af gekom: {{fact}}. Verwyder dit?",
+      "staleTopicNoFeed_other": "Niks oor {{topic}} het in {{count}} weke in jou Voer verskyn nie. Dit het van jou profiel af gekom: {{fact}}. Verwyder dit?"
+    }
+  },
+  "locations": {
+    "title": "Plekke",
+    "empty": "Voeg die plekke by wat vir jou saak maak",
+    "add": "Voeg 'n plek by",
+    "addFirst": "Voeg 'n plek by",
+    "addTitle": "Voeg 'n plek by",
+    "addManualTitle": "Voeg handmatig by",
+    "searchPlaceholder": "Soek vir 'n stad",
+    "searchCountries": "Soek lande",
+    "noMatches": "Geen passende plekke gevind nie",
+    "searchUnavailable": "Soek is nou nie beskikbaar nie: probeer weer oor 'n oomblik.",
+    "addManuallyCta": "Kan jy dit nie vind nie? Voeg handmatig by",
+    "cityLabel": "Stad",
+    "cityPlaceholder": "Tik 'n stadsnaam in",
+    "countryLabel": "Land",
+    "selectCountry": "Kies 'n land",
+    "roleLabel": "Wat is hierdie plek vir jou?",
+    "weightLabel": "Hoeveel moet dit jou Voer vorm?",
+    "change": "Verander",
+    "saveCta": "Stoor plek",
+    "until": "Tot {{date}}",
+    "roles": {
+      "home": "Huis",
+      "travel": "Reis",
+      "family": "Familie",
+      "partnerFamily": "Lewensmaat se familie",
+      "interest": "Belangstelling",
+      "work": "Werk"
+    },
+    "weight": {
+      "low": "Laag",
+      "medium": "Gemiddeld",
+      "high": "Hoog"
+    },
+    "toastUpdatedTitle": "Bestaande plek opgedateer",
+    "toastUpdatedBody": "Daardie plek was reeds gestoor, so ons het dit opgedateer.",
+    "saveFailedTitle": "Kon nie plek stoor nie",
+    "saveFailedBody": "Probeer asseblief weer.",
+    "deleteConfirmTitle": "Hierdie plek verwyder?",
+    "deleteConfirmBody": "Dit sal nie meer jou nuusstroom vorm of in Wêreld verskyn nie.",
+    "deleteFailedTitle": "Kon nie plek verwyder nie",
+    "deleteFailedBody": "Probeer asseblief weer.",
+    "footnote": "Hoeveel plaaslike nuus elke plek bring. Verwyder of verander die etiket van 'n plek via sy ••• -kieslys.",
+    "intro": "Plekke kom uit jou feite. Voeg hier een by, of vertel Mera hoe 'n plek met jou verband hou.",
+    "menuA11y": "Opsies vir {{place}}",
+    "relabel": "Verander etiket",
+    "remove": "Verwyder",
+    "useForWeather": "Gebruik vir weer"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategorie",
+      "event_type": "Soort storie",
+      "entity": "Persoon of ding",
+      "place": "Plek",
+      "publication": "Bron",
+      "topic": "Onderwerp"
+    },
+    "cardExemptLabel": "Jy het \"{{filter}}\" gefilter. Dit word getoon omdat dit groot nuus is."
+  },
+  "headlineDepth": {
+    "title": "Topkoppe",
+    "subtitle": "Hoeveel Mera vir jou lees",
+    "intro": "Mera lees die grootste stories in elke afdeling, en kies dan die wat vir jou saak maak. Verhoog 'n afdeling om meer te sien, of verlaag dit om dinge kompak te hou.",
+    "worldwide": "Wêreldwyd",
+    "optionLabel": "Top {{n}}",
+    "usingDefault": "Gebruik die standaard {{n}}.",
+    "customised": "Verander vanaf die standaard {{n}}. Kies {{n}} weer om terug te gaan.",
+    "saveFailedTitle": "Kon nie dit stoor nie",
+    "saveFailedBody": "Jou verandering is nie gestoor nie. Probeer weer."
+  },
+  "profile": {
+    "updatingAllFacts": "Alle feite word opgedateer",
+    "pleaseWait": "Wag asseblief"
+  },
+  "facts": {
+    "screenTitle": "Feite",
+    "screenSubtitle": "Jou profiel is vir wat jou raak. Al die res volg jy net. Tik op 'n feit om die onderwerpe en stories daarvan te sien.",
+    "addFact": "Voeg 'n feit by",
+    "page": {
+      "edit": "Wysig",
+      "howMuch": "Hoeveel dit tel",
+      "impactfulEmpty": "Nog geen stories vir hierdie feit in die afgelope 48 uur nie.",
+      "impactfulHint": "Stories wat Mera vir jou gekies het vanweë hierdie feit.",
+      "menuA11y": "Wysig of verwyder hierdie feit",
+      "new": "Nuut",
+      "nextInterest": "Volgende feit",
+      "reach_one": "{{count}} storie in die afgelope 48 uur",
+      "reach_other": "{{count}} stories in die afgelope 48 uur",
+      "recentTab": "Onlangse artikels",
+      "removeChipA11y": "Verwyder {{text}}",
+      "showLessHint": "Mera wys minder stories hieroor. Verwyder een om dit weer soos voorheen te sien.",
+      "showLessOf": "Wys minder van",
+      "showLessPlaceholder": "Voeg 'n onderwerp by",
+      "stillLooking": "Mera soek nog na meer onderwerpe",
+      "storyCount_one": "{{count}} storie",
+      "storyCount_other": "{{count}} stories",
+      "suggestMore": "Stel meer voor",
+      "title": "Feit",
+      "topicsTab": "Onderwerpe",
+      "filterAll": "Alles",
+      "filterSuggested": "Voorgestel",
+      "filterDiscarded": "Weggegooi",
+      "filterA11y": "Wys {{filter}} stories",
+      "allHint": "Elke storie wat hierdie feit in die afgelope 48 uur gevind het.",
+      "discardedHint": "Gevind deur hierdie feit en uit jou stroom gelaat. Dit is nie relevant nie, versteek deur jou filters, of reeds gelees.",
+      "discardedEmpty": "Niks is nog uit jou stroom gelaat vir hierdie feit nie.",
+      "deleteTopicA11y": "Verwyder {{topic}}",
+      "deleteTopicTitle": "Verwyder onderwerp?",
+      "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Jou daaglikse stroom-instelling is gereed",
+    "notificationBody": "Mera het jou onlangse likes en dislikes nagegaan en {{count}} aanpassings voorberei.",
+    "reviewChip": "Hersien plan",
+    "cardTitle": "Daaglikse stroom-instelling",
+    "cardSubtitle": "Hersien die veranderinge en pas aan wat jy saamstem.",
+    "autoSection": "Instellings",
+    "reviewSection": "Benodig jou insette",
+    "conflictsLabel": "Raak ook stories wat jy gelike het:",
+    "apply": "Pas plan toe",
+    "notNow": "Nie nou nie",
+    "discard": "Gooi plan weg",
+    "discardConfirm": "Gooi hierdie plan weg? Hierdie voorstelle sal nie terugkom nie.",
+    "discardConfirmYes": "Gooi weg",
+    "discardConfirmNo": "Hou",
+    "appliedToast": "{{count}} veranderinge toegepas",
+    "appliedTitle": "Stroom ingestel",
+    "empty": "Niks om nou in te stel nie.",
+    "optionApply": "Pas toe",
+    "optionSkip": "Slaan oor"
+  },
+  "pin": {
+    "lockTitle": "Mera is gesluit",
+    "incorrect": "Verkeerde PIN. Probeer weer.",
+    "lockedTryAgain": "Te veel pogings. Probeer weer oor {{time}}",
+    "forgot": "PIN vergeet?",
+    "forgotTitle": "PIN vergeet?",
+    "forgotBody": "Meld weer aan met jou rekening om 'n nuwe PIN in te stel.",
+    "forgotOffline": "Om jou PIN terug te stel, is 'n internetverbinding nodig om 'n aanmeldkode te stuur. Koppel aan die internet en probeer weer.",
+    "forgotConfirm": "Meld weer aan",
+    "setupTitle": "Kies 'n 4-syfer PIN",
+    "setupSubtitle": "Jy gebruik dit om Mera op hierdie foon oop te maak.",
+    "confirmTitle": "Voer dit weer in",
+    "mismatch": "Die PIN's stem nie ooreen nie. Begin weer.",
+    "startOver": "Begin weer"
+  },
+  "security": {
+    "requirePinTitle": "Vereis PIN",
+    "lockEnabledTitle": "PIN-ontsluiting aan",
+    "lockEnabledDescription": "Jy sal jou PIN invoer wanneer jy Mera oopmaak.",
+    "lockDisabledTitle": "PIN-ontsluiting af",
+    "lockDisabledDescription": "Mera sal sonder 'n PIN oopmaak. Jou PIN is verwyder.",
+    "changePin": "Verander PIN",
+    "verifyCurrentTitle": "Voer huidige PIN in",
+    "verifyCurrentSubtitle": "Bevestig jou huidige PIN om voort te gaan",
+    "pinChangedTitle": "PIN opgedateer",
+    "pinChangedDescription": "Jou PIN is verander.",
+    "blurImagesTitle": "Vervaag beelde"
+  },
+  "display": {
+    "screenTitle": "Vertoning",
+    "sectionText": "Teks",
+    "sectionVisuals": "Visuele elemente",
+    "textSizeTitle": "Teksgrootte",
+    "textSizeDescription": "Dit werk bo-op jou foon se eie teksgrootte.",
+    "textSizePreviewHeadline": "Markte bly stabiel terwyl gesprekke hervat word",
+    "textSizePreviewBody": "'n Kort voorbeeld van liggaamsteks, in die grootte wat jy gekies het.",
+    "textSizeA11y": "Teksgrootte, {{label}}",
+    "textSizeStepCompact": "Kompak",
+    "textSizeStepDefault": "Verstek",
+    "textSizeStepLarge": "Groot",
+    "textSizeStepLarger": "Groter",
+    "sectionStartup": "Wanneer Mera oopmaak",
+    "startupTabA11y": "Begin-oortjie, {{label}}",
+    "liteModeTitle": "Liggewig-modus",
+    "liteModeDescription": "Kalmer agtergronde en minder effekte. Makliker op ouer fone en battery.",
+    "appearanceDark": "Donker",
+    "appearanceHint": "Begin soos jou foon ingestel is. Jou keuse bly staan.",
+    "appearanceLight": "Lig",
+    "appearanceTitle": "Voorkoms",
+    "blurHint": "Verselt artikelbeelde regdeur die app.",
+    "minimapHint": "'n Strook kort lyntjies langs die linkerkant van die Voer: wit vir kaarte wat jy gesien het, oranje vir nuwes. Sleep dit om te spring.",
+    "minimapTitle": "Voer-minikaart",
+    "openOn": "Maak oop op",
+    "sectionFeed": "Voer",
+    "meraButtonTitle": "Mera-knoppie",
+    "meraButtonHint": "Kies die kleur van die swewende Mera-knoppie. Dit bly dieselfde in lig- en donkermodus."
+  },
+  "freeTier": {
+    "seePlans": "Sien planne"
+  },
+  "consent": {
+    "title": "Voordat jy voortgaan",
+    "body": "Ons het ons Diensvoorwaardes en Privaatheidsbeleid opgedateer. Lees dit asseblief deur en aanvaar dit om Mera te bly gebruik.",
+    "termsLink": "Diensvoorwaardes",
+    "privacyLink": "Privaatheidsbeleid",
+    "accept": "Stem in en gaan voort",
+    "accepting": "Stoor…",
+    "errorDescription": "Kontroleer asseblief jou verbinding en probeer weer.",
+    "retry": "Probeer weer",
+    "welcomeBody": "Tik op \"Stem in en gaan voort\" om ons Diensvoorwaardes en Privaatheidsbeleid te aanvaar.",
+    "deviceNotice": {
+      "appAttest": "Mera meld jou aan met hierdie foon. Apple bevestig dat dit die regte Mera-app op 'n regte iPhone is, om nep rekeninge te keer. Ons hou 'n aanmeldrekord solank jy 'n rekening het.",
+      "playIntegrity": "Mera meld jou aan met hierdie foon. Google bevestig dat dit die regte Mera-app op 'n regte Android-foon is, om nep rekeninge te keer. Ons hou 'n aanmeldrekord, nie jou foon se ID nie.",
+      "generic": "Mera meld jou aan met hierdie foon. Ons hou 'n aanmeldrekord vir hierdie foon solank jy 'n rekening het."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Hoe Mera werk",
+    "menuTitle": "Leer meer oor Mera",
+    "menuSubtitle": "Kort gidse oor hoe hierdie app dink. Begin waar jy wil.",
+    "sectionBasic": "Begin hier",
+    "sectionAdvanced": "Gaan dieper",
+    "progress": "{{done}} van {{total}} klaar",
+    "advancedLockedTitle": "Gaan dieper",
+    "advancedLockedBody_one": "Voltooi nog {{count}} gids en die gevorderde gidse ontsluit.",
+    "advancedLockedBody_other": "Voltooi nog {{count}} gidse en die gevorderde gidse ontsluit.",
+    "slideCount_one": "{{count}} kaart",
+    "slideCount_other": "{{count}} kaarte",
+    "completedBadge": "Klaar",
+    "empty": "Niks hier nog nie.",
+    "close": "Sluit",
+    "skip": "Slaan oor",
+    "back": "Terug",
+    "next": "Volgende",
+    "done": "Klaar",
+    "continueAnyway": "Gaan tog voort",
+    "slideProgress": "Kaart {{current}} van {{total}}",
+    "askMera": "Vra Mera",
+    "chatIntro": "Vra my enigiets oor hoe Mera werk. Ek kan verduidelik, maar ek kan niks van hier af verander nie.",
+    "hintReveal": "Tik op elkeen.",
+    "hintRevealSome": "Tik op ten minste {{count}}.",
+    "hintChoose": "Kies een.",
+    "hintSort": "Tik op 'n kaart, en tik dan waar dit hoort.",
+    "hintSortPick": "Tik nou waar dit hoort.",
+    "hintBeforeAfter": "Tik om dit om te draai.",
+    "beforeLabel": "Die kort weergawe",
+    "afterLabel": "Wat werklik waar is",
+    "sortDone": "Dit is almal.",
+    "chapters": {
+      "facts": {
+        "title": "Jou feite vorm jou voer",
+        "subtitle": "Jou profiel is vir wat jou raak. Volg die res net.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "'n Feit is een ware reël",
+            "body": "Jou profiel is vir wat jou raak, dus is 'n feit een ware reël oor jou lewe. \"Ek is 'n verpleegster.\" \"Ek woon in Utrecht.\" \"Ek het 'n klein kind.\" Kort en waar. Dis die hele idee.",
+            "ask": "Wat tel as 'n feit in Mera?"
+          },
+          "where-from": {
+            "headline": "Waar feite vandaan kom",
+            "body": "Jy hoef nooit 'n vorm in te vul nie.",
+            "steps": {
+              "0": "Jy praat met Mera en dit luister na die blywende dele.",
+              "1": "Jy sê dit uitdruklik: \"Ek het na Lissabon getrek.\"",
+              "2": "Jy voeg dit by of verwyder dit self op die Jy-oortjie."
+            }
+          },
+          "to-topics": {
+            "headline": "Feite word dinge om na te soek",
+            "body": "\"Ek is 'n verpleegster\" word soekfrases: hospitaalpersoneel, verpleegsterssalaris, gesondheidsbeleid. Daardie frases gaan uit om nuus te vind. Dan lees Mera se KI wat terugkom teen jou feite en bereken die impak op jou."
+          },
+          "sort-them": {
+            "headline": "Watter hiervan is 'n feit?",
+            "body": "Tik op 'n kaart, tik dan waar dit hoort.",
+            "sort": {
+              "buckets": {
+                "fact": "'n Feit",
+                "not-fact": "Nie 'n feit nie"
+              },
+              "cards": {
+                "nurse": "Ek is 'n verpleegster",
+                "utrecht": "Ek woon in Utrecht",
+                "headline": "Daardie treinstaking-storie",
+                "mood": "Ek is vandag verveeld"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Sommige feite is belangriker as ander",
+            "body": "Op die Jy-oortjie maak jy jou feite oop en tik op enigiets wat Mera oor jou weet om te verhoog of verlaag hoeveel dit tel, dit anders te formuleer, of dit te verwyder. Om iets af te skakel is sagter as om dit uit te vee, en gewoonlik die beter eerste stap.",
+            "ask": "Hoe verander ek hoe belangrik een van my feite is?"
+          },
+          "your-profile": {
+            "body": "Alles wat Mera gebruik om uit te vind wat jou raak, op een plek. Tik op elkeen.",
+            "headline": "Jou profiel",
+            "reveal": {
+              "facts": {
+                "label": "Feite",
+                "text": "Ware dinge oor wat jou raak. Elkeen vind sy eie onderwerpe."
+              },
+              "places": {
+                "label": "Plekke",
+                "text": "Waar jy woon, werk en reis. Hulle bring plaaslike nuus en voeg hul lande by Wêreld."
+              },
+              "show-less": {
+                "label": "Wys minder van",
+                "text": "Onderwerpe wat jy binne 'n feit afgeskakel het. Mera wys minder stories daaroor."
+              },
+              "sources": {
+                "label": "Bronne",
+                "text": "Publikasies wat jy verkies, die wat jy uit jou stroom versteek het, en die wat jy betaal."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Jou profiel is vir wat jou raak. Al die res volg jy net.",
+            "headline": "Profiel of storie?",
+            "reveal": {
+              "follow": {
+                "label": "Ek hou van Formule 1",
+                "text": "Dit raak jou nie, so volg dit net. Volg is gratis en onbeperk, en geen KI lees gevolgde stories nie."
+              },
+              "profile": {
+                "label": "Ek gaan Monaco toe",
+                "text": "Dit raak jou, so dit hoort in jou profiel. Mera se KI lees die nuus daarteen en werk die impak op jou reis uit."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Jou Stroom lees",
+        "subtitle": "Waar die dag se stories bly, en hoe hulle beweeg.",
+        "slides": {
+          "two-lists": {
+            "headline": "Twee aansigte, een Stroom",
+            "body": "Die Stroom wys die stories wat Mera vir jou gekies het. Deurlopende stroom is een lang lys, die mees relevante naby die bokant. Verdeelde stroom groepeer dieselfde stories volgens feit. Stories, een swaai weg, hou die ontwikkelende stories wat jy volg.",
+            "ask": "Wat is die verskil tussen Deurlopende en Verdeelde stroom?"
+          },
+          "nothing-removed": {
+            "headline": "Niks word ooit verwyder nie",
+            "body": "Lees 'n kaart en dit verdwyn nie. Dit sak. Dit is een deurlopende lys, nie afdelings wat deur skeiers afgesny is nie. Kaarte skuif stilletjies af verby die nuwer een soos jy lees.",
+            "steps": {
+              "0": "Lei: alles wat jy nog nie gesien het nie.",
+              "1": "Volgende: gesien, maar nie oopgemaak nie.",
+              "2": "Laagste: reeds gelees. Geen skeier, net 'n laer plek in dieselfde lys."
+            },
+            "beforeAfter": {
+              "before": "Voordat jy dit lees: die kaart staan bo-aan saam met al die ander nuwe goed.",
+              "after": "Nadat jy dit gelees het: dieselfde kaart, steeds daar, net verder af in die lys gesorteer. Rol af en jy kan dit weer lees wanneer jy wil."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Gelees\" is breër as wat jy dink",
+            "body": "Tik op ten minste twee om te sien wat tel.",
+            "reveal": {
+              "open": {
+                "label": "Oopmaak",
+                "text": "Om deur na die volledige storie te tik tel, wat geen verrassing is nie."
+              },
+              "dwell": {
+                "label": "Net kyk",
+                "text": "'n Kaart wat behoorlik vir anderhalwe sekonde op jou skerm sit tel ook. 'n Vinnige afrol verby tel nie."
+              },
+              "act": {
+                "label": "Optree daarop",
+                "text": "'n Duim, 'n stoor, die storie volg, of dit na Mera stuur, tel alles as gelees."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Die volgorde bly stil terwyl jy lees",
+            "body": "Mera werk die volgorde een keer uit, wanneer jy die app oopmaak of afrol om te verfris, en laat dit dan met rus. Niks skuif homself onder jou duim halfpad teen die lys af nie."
+          },
+          "why-this-one": {
+            "headline": "Hoekom hierdie een?",
+            "body": "Elke kaart dra 'n kort reël wat sê hoekom dit jou bereik het, en 'n woord vir hoeveel dit blyk saak te maak. As 'n rede verkeerd lyk, is dit die nuttigste ding wat jy vir Mera kan sê.",
+            "ask": "Waar kom die rede onder 'n storie vandaan?"
+          },
+          "quiet-by-design": {
+            "headline": "'n Stil stroom met opset",
+            "body": "Mera tel nie teen jou terwyl jy lees nie. Tik op albei om te sien hoe elke aansig stil bly.",
+            "ask": "Hoekom wys die Stroom nie hoeveel stories ingekom het nie?",
+            "reveal": {
+              "feed": {
+                "label": "Die Stroom",
+                "text": "Die Mera-knoppie beweeg terwyl Mera lees en bly stil die res van die tyd. Dit is die enigste teken dat iets opgehaal word."
+              },
+              "continuous": {
+                "label": "Deurlopende stroom",
+                "text": "Die Mera-ikoon bo-aan verander van kleur terwyl Mera lees en bly stil die res van die tyd. Dit is die enigste teken dat iets opgehaal word."
+              },
+              "sectioned": {
+                "label": "Verdeelde stroom",
+                "text": "Dieselfde stories gegroepeer volgens feit, een afdeling vir elke feit in jou profiel, met ongelese stories eerste."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Opraak is reg",
+            "body": "Wanneer niks nuuts meer oor is nie, sê Mera dit en hou op. Dit sal die lys nie opvul om jou aan die rol te hou nie. Alles wat jy reeds gelees het, is steeds hieronder, as jy dit wil hê."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Mera leer",
+        "subtitle": "Twee duime, een rede, en 'n ontdoening.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Twee duime",
+            "body": "Elke storie het 'n \"Ek hou daarvan\" en 'n \"Nie vir my nie\". Dit is die vinnigste ding om op te tik, en op hul eie die minste nuttig."
+          },
+          "bare-thumb": {
+            "headline": "'n Duim alleen word weggegooi",
+            "body": "Dit verras mense, so dit is die moeite werd om dit eenvoudig te sê.",
+            "steps": {
+              "0": "Jy tik op 'n duim.",
+              "1": "'n Klein kaart maak oop en vra waaroor dit gegaan het.",
+              "2": "Sê niks, en niks word gestoor nie."
+            },
+            "ask": "Hoekom verander 'n duim af op sy eie niks nie?"
+          },
+          "the-reason": {
+            "headline": "Die rede is die nuttige deel",
+            "body": "Watter van hierdie verander eintlik jou stroom?",
+            "choose": {
+              "just-thumb": {
+                "label": "'n Duim af en niks anders nie",
+                "feedback": "Niks verander nie. Mera kan nie sê of dit die onderwerp, die bron, of net vandag was nie."
+              },
+              "thumb-plus-reason": {
+                "label": "'n Duim af plus \"te veel oor hierdie sokkerklub\"",
+                "feedback": "Dis die een. Nou is daar iets spesifieks om op te tree."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Ontdoen is altyd daar",
+            "body": "Elke verandering wat uit terugvoer gemaak word, wys 'n kort bevestiging met 'n Ontdoen langs. Tik daarop en dit is asof niks gebeur het nie."
+          },
+          "it-adds-up": {
+            "headline": "Klein regstellings klop groot ones",
+            "body": "Jy hoef nie jou hele profiel in een sitting reg te stel nie. Twee of drie eerlike regstellings oor 'n week beweeg die stroom verder as een lang sessie ooit doen.",
+            "ask": "Hoe gou verskyn my terugvoer in die stroom?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Jou privaatheid",
+        "subtitle": "Wat hierdie foon verlaat, en wat nooit.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Die deel oor jou word hier gehou",
+            "body": "Jou feite, die stories wat jy volg, jou plekke en alles wat jy gelees het, bly op hierdie foon. Mera se bedieners hou geen kopie nie, daarom wis afmelding jou profiel uit. Op 'n nuwe foon kan Rugsteun dit terugbring."
+          },
+          "what-leaves": {
+            "headline": "Wat werklik uitgaan",
+            "body": "Die hoofdinge, en waarom elkeen uitgaan.",
+            "steps": {
+              "0": "Kort onderwerpfrases, sodat daar iets is om stories teen te pas.",
+              "1": "Hoe jy aanmeld, wat hierdie foon is, en watter plan jy het.",
+              "2": "Die artikels wat jou foon vra, en die geënkripteerde teks wat Mera stuur om vir jou gelees te word, per dag getel om jou plan toe te pas."
+            },
+            "ask": "Wat stuur die app na jou bedieners?"
+          },
+          "cloud-is-default": {
+            "headline": "Die standaard is geënkripteerde wolk",
+            "body": "Om 'n dag se nuus te lees vat heelwat denkwerk, en die meeste fone wil dit liever nie doen nie. So uit die boks gebeur daardie werk in die wolk.",
+            "beforeAfter": {
+              "before": "Die weergawe wat ons graag vir jou sou wou vertel: jou foon doen alles, altyd.",
+              "after": "Wat werklik waar is: by verstek gebeur die denkwerk in die wolk, geënkripteer op hierdie foon en slegs binne 'n geseëlde enklaaf oopgemaak. Op-toestel is 'n skakelaar wat jy kan aanskakel. Ons sou dit liever sê as om jou te laat aanneem."
+            }
+          },
+          "on-device-option": {
+            "headline": "Op-toestel, as jy dit wil hê",
+            "body": "Maak Instellings oop, en dan Mera Protokol, om die verwerking na hierdie foon te skuif, sodat die KI wat jou nuus lees hier loop in plaas van in die wolk. Jou onderwerpfrases gaan steeds uit om nuus te haal, en aanmeld vereis steeds hierdie foon. Dit laai eers 'n model af, wil 'n redelik onlangse foon hê, en is merkbaar stadiger, presies waarom dit nie die standaard is nie."
+          },
+          "what-we-keep": {
+            "headline": "Wat ons wel hou",
+            "body": "Watter plan jy op is. 'n Telling per dag van artikels wat aan jou gestuur is, hoeveel versleutelde teks Mera gestuur het om vir jou gelees te word en in hoeveel versoeke (nooit die teks self nie), wanneer jy jou plan se daaglikse lees bereik het, en watter dae jy Mera gebruik het, wat 90 dae bewaar word. Jou kennisgewingtye, taal en verwerkingskeuse. Antwoorde wat jy aan Mera-span se vrae stuur. 'n Aanmeldrekord vir hierdie foon, wat saam met jou rekening uitgevee word. Die onderwerpfrases word net volgens hul teks in die kas gehou, sonder enigiets wat aanteken wie hulle gevra het, en word na veertien dae sonder gebruik laat val.",
+            "ask": "Wat stoor Mera oor my op sy bedieners?"
+          }
+        }
+      },
+      "following": {
+        "title": "Volg 'n storie",
+        "subtitle": "Hou een storie in die oog soos dit ontvou.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Vir enigiets anders wat jy graag het",
+            "body": "'n Span, 'n kunstenaar, 'n verkiesing, 'n storm. Volg dit een keer en nuwe artikels versamel op een plek. Volg is gratis en onbeperk, en geen KI lees gevolgde stories nie."
+          },
+          "two-ways-in": {
+            "headline": "Twee maniere om te begin",
+            "body": "Albei beland op dieselfde plek.",
+            "steps": {
+              "0": "Maak op 'n artikel die ••• kieslys oop en tik Volg hierdie storie.",
+              "1": "Of tik die Mera-knoppie en sê waarvan jy op hoogte wil bly."
+            },
+            "ask": "Hoe volg ek 'n storie?"
+          },
+          "pick-the-scope": {
+            "headline": "Hoe wyd moet dit wees?",
+            "body": "Mera bied drie of vier omvangopsies aan en jy tik een. Niks word gevolg totdat jy dit doen nie. Watter sou jy vir 'n hofsaak kies?",
+            "choose": {
+              "narrow": {
+                "label": "Net hierdie verhoor",
+                "feedback": "Noukeurig en stil. Jy kry die uitspraak en nie veel meer nie."
+              },
+              "medium": {
+                "label": "Hierdie verhoor en die appèlle daarrondom",
+                "feedback": "'n Goeie middeweg. Dit is die een wat die meeste mense wil hê."
+              },
+              "wide": {
+                "label": "Die hele skandaal waaruit dit gekom het",
+                "feedback": "Breed. Jy sal baie kry, insluitend dinge wat net los verband hou."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Dit versamel, dit pla nie",
+            "body": "Nuwe ontwikkelinge versamel op die storie se eie tydlyn met 'n klein telling langs. As die storie stil raak, sê Mera dit, in plaas van om 'n opdatering te versin om die leemte te vul."
+          },
+          "stop-following": {
+            "headline": "Ophou volg is een tik",
+            "body": "Maak die storie oop en hou op om te volg. Die versamelde tydlyn gaan saam, so as jy net 'n breek wou hê, is dit goed om te weet dat dit 'n uitvee is en nie 'n pouse nie.",
+            "ask": "Wat gebeur met die tydlyn as ek ophou om 'n storie te volg?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Wêreld",
+        "subtitle": "Dieselfde hooflyne as almal anders kry.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Opsetlik nie oor jou nie",
+            "body": "Wêreld is die een plek waar Mera nie jou profiel gebruik nie. Niks hier word vir jou aangeslaan nie, daar is geen redes nie, en niks word geleer uit wat jy hier oopmaak nie. Net waarmee elke land se nuusredaksies oopmaak. Die publikasie wat by elke storie gewys word, en die volgorde, hang af van jou taal en die leesgetal.",
+            "ask": "Waarom is Wêreld nie gepersonaliseer nie?"
+          },
+          "the-chips": {
+            "headline": "Een bladsy per land",
+            "body": "Mera bou die bladsye vir jou, en jy kan dit verander.",
+            "steps": {
+              "0": "Wêreld kom eerste tensy jy dit skuif.",
+              "1": "Dan jou eie land en die lande van jou plekke, en ná daardie enige land wat jy self bygevoeg het."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "'n Land byvoeg",
+            "body": "Waar voeg jy 'n land by Wêreld by?",
+            "choose": {
+              "places": {
+                "label": "Jou plekke",
+                "feedback": "Jou plekke voeg hul lande self by. Vir enige ander land, druk en hou 'n bladsynaam in die Wêreld-kopstuk."
+              },
+              "sources": {
+                "label": "'n Lang druk op 'n Wêreld-bladsynaam",
+                "feedback": "Reg. Druk en hou 'n bladsynaam, soek dan na die land en voeg dit by."
+              },
+              "settings": {
+                "label": "Instellings",
+                "feedback": "Nee. Instellings is 'n bladsy van die Jy-oortjie, en lande is nie daar nie."
+              }
+            }
+          },
+          "search": {
+            "headline": "Soek die nuus",
+            "body": "Die soekikoon in die Wêreld-kopstuk soek deur onlangse hooflyne, ongeveer die laaste twee dae, nie 'n argief nie. Dit is vir \"wat het met daardie ding gebeur\", nie vir navorsing nie."
+          },
+          "hide-a-chip": {
+            "headline": "Te veel lande",
+            "body": "Druk en hou 'n bladsynaam, tik dan die x op 'n land om sy bladsy weg te steek. As die land van een van jou plekke kom, bly die plek in jou profiel en gaan net die bladsy.",
+            "ask": "Hoe verwyder ek 'n landbladsy uit Wêreld?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Jou bronne kies",
+        "subtitle": "Sterre, kentekens, en 'n bron uit jou stroom wegsteek.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Waar bronne woon",
+            "body": "Een skerm vir elke publikasie wat jy gekies het.",
+            "steps": {
+              "0": "Die Jy-oortjie, dan Bronne.",
+              "1": "\"Nie voorkeur\" in 'n artikel se ••• kieslys werk dadelik, met Ontdoen, en die publikasie wys dan in Bronne."
+            },
+            "ask": "Waar bestuur ek watter bronne ek sien?"
+          },
+          "the-two-badges": {
+            "headline": "Net twee kentekens bestaan",
+            "body": "Tik elkeen om te sien wat dit beteken, en wat die afwesigheid van een nie beteken nie.",
+            "reveal": {
+              "government": {
+                "label": "Regeringsbron",
+                "text": "Die uitgewer is 'n regeringsliggaam. Goed om te weet wanneer jy 'n amptelike verklaring oor 'n amptelike saak lees."
+              },
+              "regulator": {
+                "label": "Amptelike agentskap",
+                "text": "'n Reguleerder of openbare agentskap: 'n gesondheidsowerheid, 'n vervoerveiligheidsraad, 'n sentrale bank."
+              },
+              "everything-else": {
+                "label": "Geen kenteken nie",
+                "text": "Al die res, wat byna alles is. Dit is nie 'n gehalte-graad nie, en die afwesigheid daarvan sê niks sleg oor 'n uitgewer nie."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Ster 'n publikasie",
+            "body": "Maak 'n land oop en elke publikasie het 'n ster. 'n Ster skuif dit hoër in jou stroom.",
+            "ask": "Wat is die verskil tussen Voorkeur en Nie voorkeur?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Nie voorkeur steek dit weg uit jou stroom",
+            "body": "Merk 'n publikasie Nie voorkeur en sy stories verdwyn uit jou stroom. Wêreld en verwante stories kan hulle steeds wys. Tik elke kaart en sit dit waar dit hoort.",
+            "steps": {
+              "0": "Ster: word hoër bo gewys.",
+              "1": "Nie voorkeur: word uit jou stroom weggesteek.",
+              "2": "Jy kan enige een in Bronne wis."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Word hoër bo gewys",
+                "gone": "Weggesteek uit jou stroom"
+              },
+              "cards": {
+                "down-arrow": "Die ster",
+                "mute": "Nie voorkeur nie"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Dinge uitfilter",
+        "subtitle": "Hoe \"nie geïnteresseerd\" eintlik werk.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Drie rakke op een skerm",
+            "body": "Die Nie geïnteresseerd-skerm hou alles wat jy Mera gevra het om terug te hou.",
+            "steps": {
+              "0": "Woorde en dinge wat jy weggesteek het.",
+              "1": "Onderwerpe wat jy minder sien.",
+              "2": "Bronne wat jy as Nie voorkeur gemerk het."
+            },
+            "ask": "Waar kan ek alles sien wat ek uitgefilter het?"
+          },
+          "exact-match": {
+            "headline": "'n Filter pas een ding presies",
+            "body": "Filters is nie soektogte nie. 'n Plekfilter pas daardie plek, en 'n bronfilter pas daardie bron. Hulle vergelyk 'n presiese waarde met een veld van 'n storie, wat hulle voorspelbaar maak, en ook wat die volgende kaart belangrik maak."
+          },
+          "made-from-a-story": {
+            "headline": "Waar die presiese een vandaan kom",
+            "body": "Jy wil ophou om oor een bepaalde plek te hoor. Wat werk regtig?",
+            "choose": {
+              "type-it": {
+                "label": "Tik die pleknaam in die filterskerm",
+                "feedback": "Dit word as woorde gestoor eerder as as 'n plek. Nuttig, maar losser as wat jy bedoel het."
+              },
+              "from-an-article": {
+                "label": "Sê dit oor 'n storie wat jy lees",
+                "feedback": "Ja. Vertel Mera in die klets, of gebruik die terugvoerkaart op die storie self. Die filter word uit daardie storie se werklike plek gemaak, so dit pas presies."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Getikte filters is woorde",
+            "body": "Jy kan een met die hand byvoeg en dit is werklik nuttig: dit vang 'n frase waar dit ook al opduik. Dit kan net nie 'n plek of 'n bron wees nie, want 'n naam wat jy getik het, sal byna nooit presies by die gestoorde een pas nie."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Sommige verdwyn, sommige bly",
+            "body": "Dit hang af van hoe stewig jy dit gesê het, nie van waar dit vandaan kom nie.",
+            "beforeAfter": {
+              "before": "'n Sagte filter, \"'n bietjie minder hiervan\", tree na dertig dae opsy. Smaak verander.",
+              "after": "'n Vaste een (die harde skakelaar wanneer jy 'n filter met die hand byvoeg, of 'n bron demp) het glad geen vervaldatum nie en bly tot jy dit self verwyder."
+            },
+            "ask": "Kom die dinge wat ek uitfilter ooit terug?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Met Mera praat",
+        "subtitle": "Die vinnigste manier om byna enigiets te verander.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera is op elke bladsy",
+            "body": "Die ronde Mera-knoppie onder regs maak die klets oop, en begin by die bladsy waarop jy is.",
+            "ask": "Waar vind ek die gesprek met Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Begin deur te vra wat dit weet",
+            "body": "\"Wat weet jy van my?\" gee jou die lys waarmee dit eintlik werk. Dit is die vinnigste manier om die een verouderde feit raak te sien wat al 'n maand lank stilweg jou nuusstroom beïnvloed."
+          },
+          "say-it-plainly": {
+            "headline": "Sê dit soos jy aan 'n mens sou sê",
+            "body": "Geen opdragte, geen sintaksis nie. Tik op 'n paar voorbeelde.",
+            "steps": {
+              "0": "Jy sê dit eenvoudig.",
+              "1": "Mera werk uit watter instellings dit beteken.",
+              "2": "Jy bevestig, of jy doen dit nie."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Minder sokker, asseblief\"",
+                "text": "Mera verander dit in 'n onderwerp wat afgeskakel word, en wys jou die verandering voordat iets toegepas word."
+              },
+              "more-of": {
+                "label": "\"Ek het begin fietsry\"",
+                "text": "Dit word 'n nuwe feit, en 'n paar dinge om na te soek."
+              },
+              "moved": {
+                "label": "\"Ek het na Lissabon getrek\"",
+                "text": "Die ou plek word uitgefaseer en die nuwe een bygevoeg, gewoonlik as een voorstel wat jy een keer bevestig."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Niks gebeur totdat jy tik nie",
+            "body": "As Mera besluit iets moet verander, plaas dit die verandering as 'n kaartjie en hou op. So wat gebeur as jy \"ja, doen dit\" tik in plaas van op die kaartjie te tik?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Dit pas die verandering toe",
+                "feedback": "Dit doen nie. Getikte instemming is hier nie toestemming nie. Die tik is."
+              },
+              "waits-for-your-tap": {
+                "label": "Niks. Die kaartjie staan steeds daar en wag",
+                "feedback": "Reg. Die kaartjie bied gewoonlik 'n keuse van omvang aan wat net jy kan maak, daarom wag dit vir die tik."
+              }
+            },
+            "ask": "Waarom het Mera nie die verandering toegepas waarmee ek ja gesê het nie?"
+          },
+          "written-down": {
+            "headline": "Elke verandering word opgeskryf",
+            "body": "Toegepaste veranderinge word aangeteken met wat dit voorheen was, wat dit geword het, en waar die verandering vandaan gekom het: gesprek, terugvoer, 'n voorstel, of jy. Niks wat Mera aan jou profiel doen is onsigbaar nie."
+          },
+          "take-it-back": {
+            "headline": "En die meeste daarvan kan teruggeneem word",
+            "body": "Om die rekord te sien, maak Instellings oop, dan Mera Protokol, dan Persona-veranderingslogboek.",
+            "beforeAfter": {
+              "before": "'n Gewigsverandering, 'n bygevoegde onderwerp, 'n filter wat jy verwyder het: hierdie het 'n Herstel wat dinge presies terugsit soos hulle was.",
+              "after": "Sommige kan nie ongedaan gemaak word nie en sê dit: 'n feit uitvee tydens 'n opruiming, of 'n plek verwyder, gooi weg wat nodig sou wees om dit te herstel. Dié staan in die logboek sonder 'n Herstel langs hulle."
+            },
+            "ask": "Hoe maak ek iets ongedaan wat Mera aan my profiel verander het?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Die Mera Protokol-skerm",
+        "subtitle": "'n Paar skakelaars, en wat elkeen regtig doen.",
+        "slides": {
+          "one-screen": {
+            "headline": "Waar die skakelaars is",
+            "body": "'n Paar tikke vanaf enige plek in die app.",
+            "steps": {
+              "0": "Die Jy-oortjie, dan Instellings.",
+              "1": "Mera Protokol."
+            },
+            "ask": "Waar is die Mera Protokol-skerm?"
+          },
+          "processing-mode": {
+            "headline": "Verwerkingsmodus",
+            "body": "Waar die denkwerk gebeur. Tik albei.",
+            "reveal": {
+              "cloud": {
+                "label": "Wolk (die verstek)",
+                "text": "Jou data word op hierdie foon geënkripteer, slegs binne 'n verseëlde omgewing oopgemaak, en weer geënkripteer op pad terug. Vinnig, en werk op enige foon. Die app kontroleer nie die omgewing by die skyfievervaardiger voor elke versoek nie, wat ons FAQ hardop sê. Jy kan daardie kontrole self laat loop in Instellings, onder Mera Protokol."
+              },
+              "on-device": {
+                "label": "Op die toestel",
+                "text": "Die KI loop hier in plaas van in die wolk. Jou onderwerpfrases gaan steeds uit om nuus te haal en word gestoor sonder 'n naam daaraan. Dit laai eers 'n model af, wil hê 'n redelik nuwe foon, en is merkbaar stadiger."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Geraasinspuiting, nog in aanbou",
+            "body": "Deur ingeboude onderwerpe saam met jou regte onderwerpe uit te stuur, sou die frases wat van jou foon af kom moeiliker maak om as 'n portret van een persoon te lees. Dit is die deel van die Mera Protokol wat ons nog bou: dit is nog nie gebou nie, daarom is daar geen instelling daarvoor nie en niks vul wat jou foon vandag stuur aan nie. Ons sê dit liever vir jou as om jou toe te laat om 'n beskerming aan te neem wat jy nie het nie."
+          },
+          "web-search": {
+            "headline": "Webtoets in gesprek",
+            "body": "Standaard aan. Met dit aan kan Mera midde-in 'n gesprek iets opsoek. Wat verlaat jou foon wanneer dit gebeur?",
+            "choose": {
+              "whole-question": {
+                "label": "Jou hele boodskap",
+                "feedback": "Nee. En terwyl die skakelaar af is, word die soekinstrument nie eers aan die model aangebied nie, so dit kos glad niks."
+              },
+              "search-words-only": {
+                "label": "Net die soekwoorde",
+                "feedback": "Reg. Die woorde wat dit besluit het om na te soek, en niks anders nie."
+              }
+            },
+            "ask": "Wat verlaat my foon wanneer webtoets in gesprek aan is?"
+          },
+          "the-change-log": {
+            "headline": "Die veranderingslogboek is hier ook",
+            "body": "Persona-veranderingslogboek, op dieselfde skerm. Elke verandering aan jou profiel in volgorde, nuutste eerste, met 'n Herstel by die wat ongedaan gemaak kan word. As jou nuusstroom na iets vreemds gedryf het, is dit hier waar jy uitvind wanneer dit gebeur het.",
+            "ask": "Hoe sien ek wat my profiel verander?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Begin een vanaf 'n artikel se ••• kieslys, of vra Mera om 'n bewering na te gaan. Dit neem 'n rukkie, en 'n stippie op Biblioteek sê vir jou wanneer dit klaar is.",
+            "headline": "Feitekontroles neem 'n rukkie"
+          },
+          "history": {
+            "body": "Geskiedenis lys die publikasies wat jy op hul eie webwerf oopgemaak het, en hoe gereeld jy terugkeer. Dit bly op hierdie foon.",
+            "headline": "Waar jy gelees het"
+          },
+          "saved": {
+            "body": "Tik die boekmerker op enige artikel om dit te hou. Gestoorde artikels bly op hierdie foon totdat jy hulle verwyder.",
+            "headline": "Gestoor bly hier"
+          },
+          "stats": {
+            "body": "Statistiek tel net wat Mera reeds op hierdie foon hou. Niks word nagespoor om hulle te maak nie.",
+            "headline": "Jou laaste 30 dae"
+          }
+        },
+        "subtitle": "Wat jy hou, nagaan en oopmaak.",
+        "title": "Jou Biblioteek"
+      },
+      "welcome": {
+        "title": "Welkom by Mera",
+        "subtitle": "Wat hierdie app is, in een minuut.",
+        "slides": {
+          "what": {
+            "headline": "'n Nuusapp wat by jou begin",
+            "body": "Die meeste nuusapps begin met die nuus en hoop dat 'n bietjie daarvan pas. Mera begin by jou, en gaan dan soek na die stories wat aan jou lewe raak."
+          },
+          "not-a-timeline": {
+            "headline": "Nie 'n tydlyn nie",
+            "body": "Niks hier is georden volgens wat gewild is of wat laaste ingekom het nie. Raai maar wat die volgorde bepaal.",
+            "choose": {
+              "popular": {
+                "label": "Wat die meeste mense ook al lees",
+                "feedback": "Nie hier nie. Gewildheid is iemand anders se nuus."
+              },
+              "yours": {
+                "label": "Hoeveel dit aan jou lewe raak",
+                "feedback": "Dis dit. Al die res is net 'n gelykopdrag."
+              },
+              "newest": {
+                "label": "Wat laas ingekom het",
+                "feedback": "Naby. Nuwe stories beland wel bo, maar nuut wees is nie wat die bokant verdien nie."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Drie stappe, en dis die hele app",
+            "body": "Dit is regtig so kort.",
+            "steps": {
+              "0": "Jy sê 'n paar ware dinge oor jou lewe.",
+              "1": "Mera verander dit in dinge om na te soek.",
+              "2": "Dit lees die dag se nuus en hou wat jou raak."
+            }
+          },
+          "matching": {
+            "headline": "Jou lewe, nie jou klikke nie",
+            "body": "'n Verpleegster in 'n klein dorp en 'n verpleegster in 'n hoofstad kry hier verskillende nuus. Nie omdat een van hulle meer getik het nie, maar omdat verskillende dinge werklik by hulle uitkom."
+          },
+          "stays-here": {
+            "headline": "Dit bly op hierdie foon",
+            "body": "Tik elkeen om te sien wat dit beteken.",
+            "reveal": {
+              "about-you": {
+                "label": "Wat dit van jou weet",
+                "text": "Jou feite, die stories wat jy volg en wat jy gelees het, word op hierdie foon geskryf en bly daar. Mera se bedieners hou geen kopie daarvan nie."
+              },
+              "what-leaves": {
+                "label": "Wat werklik uitgaan",
+                "text": "Kort onderwerpfrases, soos \"hospitaalpersoneel\". Mera se bedieners stoor dit sonder naam of rekening, so niks teken aan dat 'n frase van jou af gekom het nie."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Gereed wanneer jy is",
+            "body": "Mera sal jou 'n paar dinge vra. Daar is geen verkeerde antwoorde nie, en jy kan enigiets later verander."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Ondersteuning word oopgemaak",
+    "supportId": "Ondersteuning-ID: {{id}}",
+    "copySupportId": "Kopieer ondersteuning-ID",
+    "copied": "Gekopieer",
+    "saveHint": "Stoor hierdie ID. Ondersteuning kan jou rekening daarmee vind.",
+    "mailFailedTitle": "Kon nie jou pos-app oopmaak nie",
+    "mailFailedBody": "Kopieer ons ondersteuningsadres en stuur ons 'n e-pos vanaf enige pos-app.",
+    "copyAddress": "Kopieer adres"
+  },
+  "videoPlayer": {
+    "closeA11y": "Maak video toe",
+    "openInBrowser": "Maak in blaaier oop",
+    "playbackError": "Kon nie die video speel nie."
+  },
+  "subscriptions": {
+    "searchTooShort": "Tik ten minste 2 karakters in",
+    "searchInFlight": "Soek tans",
+    "searchNoResults": "Ons het nog nie hierdie uitgewer nie",
+    "searchError": "Soek is nou nie beskikbaar nie",
+    "confirmTitle": "Het jy op {{publisher}} ingeteken?",
+    "confirmBody": "Ons sal {{publisher}} meer gewig gee in jou stroom en hul dekking wys op stories wat hulle rapporteer.",
+    "confirmYes": "Ja, ek teken in",
+    "confirmNo": "Nog nie",
+    "added": "{{publisher}} is by jou intekeninge gevoeg",
+    "removed": "{{publisher}} is uit jou intekeninge verwyder",
+    "coversThisStory": "Jou intekening dek hierdie storie.",
+    "subscribeAt": "Teken in by {{publisher}}",
+    "opensPublisherSite": "Maak {{publisher}} se eie webwerf oop"
+  },
+  "shareStats": {
+    "shareDialogTitle": "My Mera-leesstatistiek",
+    "sharingUnavailable": "Deel is nie op hierdie toestel beskikbaar nie.",
+    "shareFailed": "Dit het nie gewerk nie. Probeer weer.",
+    "card": {
+      "countriesRest": "res",
+      "flagsMore": "+{{n}} meer",
+      "hoursShort": "{{n}}u",
+      "heatLegendLess": "minder",
+      "heatLegendMore": "meer",
+      "rhythmWeekdays": "M,D,W,D,V,S,S",
+      "privacyMine": "Getel op my foon. Niks het dit verlaat nie.",
+      "windowLine": "{{label}} · laaste 30 dae",
+      "daysCount_one": "{{count}} dag",
+      "daysCount_other": "{{count}} dae"
+    },
+    "preview": {
+      "position": "{{index}} van {{total}}",
+      "title": "Voorskou"
+    }
+  },
+  "chatTopics": {
+    "none": "Gestoor. Geen onderwerpe om nou by te voeg nie.",
+    "removed": "Verwyder",
+    "accordionTitle": "Onderwerpe vir:",
+    "finding": "Soek onderwerpe",
+    "findMore": "Soek meer onderwerpe",
+    "findingMore": "Soek meer",
+    "goneTombstone": "Hierdie feit is verwyder, so die onderwerpe is ook weg.",
+    "expandA11y": "Wys onderwerpe",
+    "collapseA11y": "Versteek onderwerpe",
+    "accordionTitlePending": "Soek onderwerpe vir:",
+    "pendingA11y": "Onderwerpe word gesoek",
+    "readyA11y": "Onderwerpe is gereed",
+    "failedA11y": "Onderwerpe kon nie gevind word nie",
+    "emptyDeletable": "Nog geen onderwerpe nie. Mera sal vandag aanhou probeer en hierdie feit verwyder as dit geen vind nie.",
+    "failed": "Kon nie onderwerpe vind nie.",
+    "added_one": "1 onderwerp is bygevoeg",
+    "added_other": "{{count}} onderwerpe is bygevoeg",
+    "nothingNew": "Niks nuut om nou by te voeg nie",
+    "moreFailed": "Kon nie onderwerpe vind nie. Probeer weer.",
+    "findTopics": "Soek onderwerpe",
+    "seeWhatToSave": "Kyk wat jy eerder moet stoor",
+    "seeWhatToSaveA11y": "Kyk wat jy eerder moet stoor in plaas van \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Dink oor wat jy gesê het",
+    "loadSkill": "Kyk hoe om {{topic}} te hanteer",
+    "loadSkillGeneric": "Kyk hoe om hierdie te hanteer",
+    "findSimilarFacts": "Soek na dinge wat jy al vir my gesê het",
+    "lookupPlace": "Kyk na die gebied: {{query}}",
+    "writeUp": "Skryf dit op vir jou om na te gaan",
+    "removing": "Verwyder wat jy gevra het ek moet verwyder",
+    "asking": "Ek stel 'n vraag aan jou",
+    "working": "Besig om daaraan te werk",
+    "legCapSentence": "Dit het meer stappe geneem as wat Mera op een keer kan doen. Vra weer om voort te gaan.",
+    "interrupted": "Dit is onderbreek. Vra weer om voort te gaan.",
+    "summaryFailed": "Iets het nie gewerk nie",
+    "statePending": "aan die gang",
+    "stateDone": "klaar",
+    "stateError": "misluk",
+    "consequence": {
+      "generic": "Daardie stap het nie klaar gekom nie",
+      "interrupted": "Dit het nie klaar gekom nie",
+      "lookupPlace": "Kon nie daardie gebied nagaan nie, so Mera het gebruik wat dit al geweet het",
+      "findSimilarFacts": "Kon nie nagaan wat jy al gesê het nie, so daar kan 'n herhaling wees",
+      "loadSkill": "Kon nie die riglyne laai nie, so Mera het sy algemene benadering gebruik",
+      "writeUp": "Kon dit nie opskryf nie, so niks is bygevoeg nie",
+      "removing": "Kon dit nie verwyder nie, so dit is nog daar"
+    },
+    "noRouteSentence": "Mera kon nie sê waaroor dit gaan nie. Probeer dit anders sê.",
+    "noProposalSentence": "Mera het niks gevind om hieruit by te voeg nie.",
+    "unknownToolSentence": "Iets het aan Mera se kant verkeerd gegaan. Vra weer om voort te gaan.",
+    "malformedChoiceSentence": "Mera kon nie die opsies vir jou wys nie. Vra weer om voort te gaan.",
+    "doneInSteps_one": "Klaar in {{count}} stap",
+    "doneInSteps_other": "Klaar in {{count}} stappe",
+    "doneInStepsShow_one": "Klaar in {{count}} stap, wys stappe",
+    "doneInStepsShow_other": "Klaar in {{count}} stappe, wys stappe",
+    "proposeChanges": "Die verandering word opgestel",
+    "applyProposal": "Die verandering wat jy goedgekeur het, word gemaak",
+    "cancelProposal": "Dit bly soos dit was",
+    "proposeTrack": "Die storie om te volg word opgestel",
+    "proposeFactCheck": "Die feitekontrole word opgestel",
+    "searchNews": "Kyk deur die nuus",
+    "cardRefused": "Kon dit nie vind nie, so niks het verander nie"
+  },
+  "skillPhrase": {
+    "residence": "waar jy woon",
+    "work": "jou werk",
+    "interests": "wat jy graag hou",
+    "origin": "waar jy vandaan kom",
+    "family": "jou familie",
+    "feedTuning": "jou stroom",
+    "followStory": "die storie om te volg"
+  },
+  "askChoice": {
+    "answeredA11y": "reeds beantwoord",
+    "saveAll": "Stoor alles",
+    "somethingElse": "Iets anders"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Ek versamel wat Mera reeds oor jou weet.",
+      "Ek stel jou vraag saam."
+    ],
+    "queued": [
+      "Jou versoek is volgende in die ry op jou foon."
+    ],
+    "securing": [
+      "Jou boodskap word geënkripteer sodat net die model in sy vertroude omgewing dit kan lees.",
+      "Jou woorde word op jou foon geënkripteer voordat hulle wegstuur."
+    ],
+    "attesting": [
+      "Ons maak 'n veilige verbinding tussen jou en die model in 'n vertroude omgewing.",
+      "Die sleutel word van die model se vertroude omgewing gekry, sodat net die model dit kan lees."
+    ],
+    "thinking": [
+      "Die model lees jou boodskap.",
+      "Besig om die beste antwoord uit te werk."
+    ],
+    "retrying": [
+      "Dit neem langer as gewoonlik. Ons probeer 'n ander veilige roete.",
+      "Ons werk nog daaraan. Dankie dat jy wag."
+    ],
+    "deviceLoading": [
+      "Die model word op jou foon gelaai.",
+      "Die eerste antwoord neem 'n bietjie langer terwyl dit laai."
+    ],
+    "devicePreparing": [
+      "Jou foon word gereed gemaak om te antwoord."
+    ],
+    "deviceThinking": [
+      "Dit dink op jou foon deur."
+    ],
+    "webSearch": [
+      "Soek die web deur Mera se bediener…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Voer gestoorde artikels uit",
+    "title": "Voer gestoorde uit",
+    "step1Heading": "Kies artikels",
+    "step2Heading": "Wat om in te sluit",
+    "step3Heading": "Kies 'n formaat",
+    "selectAll": "Kies alles",
+    "selectedCount": "{{count}} gekies",
+    "includeReason": "Sluit Mera se rede in",
+    "includeReasonHint": "Die een-reël rede wat verduidelik waarom elke artikel in jou stroom beland het. Losstaande stoorings het nie een nie.",
+    "formatMarkdown": "Markdown-lys",
+    "formatMarkdownHint": "'n Leesbare lys, goed vir notas en dokumente.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Gestruktureerde data, goed vir skripte en sigblaaie.",
+    "shareDialogTitle": "Voer gestoorde artikels uit",
+    "failedTitle": "Uitvoer misluk",
+    "failedMessage": "Niks is uitgevoer nie. Probeer asseblief weer.",
+    "docTitle": "Gestoorde artikels",
+    "docExported": "Uitgevoer {{date}}",
+    "docReasonLabel": "Waarom Mera dit gekies het",
+    "includeImage": "Sluit beeldskakel in",
+    "includeImageHint": "'n Skakel na elke artikel se prent, waar daar een is."
+  },
+  "tabExplainer": {
+    "close": "Verstaan",
+    "feed": {
+      "privacy": "Die volgorde word op hierdie foon bepaal. Die rekord van watter stories jy oopmaak, bly op hierdie foon."
+    },
+    "stories": {
+      "privacy": "Die stories wat jy volg, word op hierdie foon gehou."
+    },
+    "sourcesLink": "Sien elke bron wat Mera lees"
+  },
+  "articleMenu": {
+    "openA11y": "Meer aksies",
+    "following": "Volg hierdie storie",
+    "checkFacts": "Feitekontrole",
+    "fewerFrom": "Minder van {{source}}",
+    "undo": "Ontdoen",
+    "reportBug": "Meld 'n fout",
+    "actionFailed": "Dit het nie gewerk nie. Probeer weer.",
+    "aboutSource": "Oor hierdie bron",
+    "liveChat": "Lewendige klets",
+    "liveChatSub": "Iemand van die Mera-span",
+    "sourceSub": "Oor {{source}}, of versteek dit in jou stroom",
+    "support": "Ondersteuning",
+    "supportSub": "Meld 'n fout, lewendige klets, gereelde vrae, handleiding",
+    "tutorial": "Handleiding",
+    "notPreferred": "Nie voorkeur nie",
+    "notPreferredDone": "{{publisher}} is versteek in jou stroom"
+  },
+  "storyExport": {
+    "shareA11y": "Voer hierdie storie uit",
+    "shareDialogTitle": "Voer storie uit",
+    "includeReasonHint": "Die een-reël rede wat verduidelik waarom elke artikel in jou stroom beland het. Sommige artikels het dalk nie een nie."
+  },
+  "systemCheck": {
+    "title": "Jou foon word nagegaan",
+    "subtitle": "'n Paar sekondes, sodat Mera hier goed werk.",
+    "aiTitle": "KI op die toestel",
+    "settingsTitle": "Stelselkontrole",
+    "settingsDescription": "Sien hoe Mera op hierdie foon loop en kontroleer jou taalpakket.",
+    "aiCloud": "Nog nie op hierdie foon nie. Mera gebruik die private wolk.",
+    "liteOff": "Liggewig-modus af",
+    "liteOn": "Liggewig-modus aan",
+    "phoneSupportedLine": "Hierdie foon word ondersteun",
+    "translationFor": "Vertaling beskikbaar vir {{language}}",
+    "aiSupported": "Ondersteun op hierdie foon"
+  },
+  "feedbackRequest": {
+    "title": "'n Vraag van Mera",
+    "placeholder": "Tik jou antwoord",
+    "answerLabel": "Jou antwoord",
+    "submit": "Stem saam en stuur",
+    "disclaimer": "Jou antwoord word saam met jou gebruikers-ID en intekenbesonderhede aan Mera gestuur.",
+    "counter": "{{current}} van {{max}} karakters",
+    "thanks": "Dankie vir jou antwoord",
+    "alreadyAnswered": "Jy het hierdie een reeds beantwoord",
+    "closed": "Hierdie vraag is gesluit",
+    "error": "Jou antwoord het nie gestuur nie. Probeer weer.",
+    "offline": "Jy is vanlyn. Koppel aan die internet en probeer weer.",
+    "loadError": "Hierdie vraag het nie gelaai nie. Probeer weer.",
+    "retry": "Probeer weer",
+    "close": "Maak toe",
+    "drawerAnswered": "Beantwoord",
+    "drawerClosed": "Gesluit"
+  },
+  "publicationPage": {
+    "latest": "Nuutste",
+    "noLatest": "Geen onlangse artikels van hierdie bron nie.",
+    "noTopHeadlines": "Geen topkoppe van hierdie bron op die oomblik nie. Probeer Nuutste.",
+    "notFound": "Ons het nog nie meer besonderhede oor hierdie bron nie.",
+    "offlineHint": "Koppel om volledige besonderhede te sien",
+    "loadError": "Kon nie besonderhede laai nie",
+    "newsLoadError": "Kon nie artikels laai nie",
+    "websiteA11y": "Maak {{host}} oop",
+    "aboutSourceA11y": "Oor {{source}}",
+    "history": "Geskiedenis",
+    "historyEmpty": "Geen besoeke hier in die laaste 30 dae nie.",
+    "openedCount_one": "Jy het {{publisher}} een keer in die laaste 30 dae oopgemaak.",
+    "openedCount_other": "Jy het {{publisher}} {{count}} keer in die laaste 30 dae oopgemaak.",
+    "openedOn": "Oopgemaak {{date}}",
+    "openedToday": "Vandag oopgemaak",
+    "openedYesterday": "Gister oopgemaak",
+    "supportLine": "Goeie joernalistiek hou stand wanneer lesers dit ondersteun.",
+    "visitsLabel": "Jou besoeke in die laaste 30 dae",
+    "subscribed": "Ingeteken",
+    "preferred": "Voorkeur",
+    "notPreferred": "Nie voorkeur nie",
+    "preferA11y": "Verkies {{publisher}}",
+    "notPreferA11y": "Merk {{publisher}} as nie verkies nie",
+    "notPreferHint": "Versteek die artikels in jou voer",
+    "includedWith": "Ingesluit by {{country}}",
+    "includedWithA11y": "Verkies, ingesluit by {{country}}",
+    "includedWithHelp": "Ingesluit by {{country}}. Om dit te verander, verwyder {{country}} in Bronne.",
+    "readingScore": "Foon-leespunt {{score}}/100",
+    "readingScoreA11y": "Foon-leespunt {{score}} uit 100",
+    "readingScoreHint": "Maak die verslag op mera.news oop, in Engels."
+  },
+  "nav": {
+    "page": {
+      "stories": "Verhale",
+      "saved": "Gestoor",
+      "stats": "Aktiwiteit"
+    },
+    "rearrangeA11y": "Rangskik {{tab}}-bladsye",
+    "pillA11y": "{{label}}, {{index}} van {{count}}",
+    "pillNewA11y": "{{label}}, nuwe opdaterings, {{index}} van {{count}}",
+    "arrange": {
+      "hint": "Sleep om te herrangskik. Die eerste bladsy is waar {{tab}} oopmaak.",
+      "moveEarlier": "Skuif vroeër",
+      "moveLater": "Skuif later",
+      "saved": "Volgorde gestoor",
+      "removeA11y": "Verwyder {{name}}",
+      "addPlaceholder": "Voeg 'n land by",
+      "add": "Voeg by",
+      "addA11y": "Voeg {{name}} by",
+      "noMatch": "Geen land gevind vir {{query}}"
+    },
+    "explainerA11y": "Oor {{page}}",
+    "learnMore": "Leer meer",
+    "tabNewA11y": "{{label}}, nuwe opdaterings"
+  },
+  "feedShortcuts": {
+    "header": "Terwyl Mera lees",
+    "world1": "Sien wat nou in die wêreld aan die gebeur is",
+    "world2": "Die grootste verhale nou, dieselfde vir almal",
+    "country1": "Top-opskrifte in {{country}} vandag",
+    "country2": "Die grootste verhale in {{country}} nou",
+    "saved1": "Neem 'n artikel wat jy vir later gestoor het weer op",
+    "saved2": "Lees wat jy vir later bewaar het",
+    "stories1": "Sien wat nuut is in die verhale wat jy volg",
+    "stories2": "Hou op hoogte met die verhale wat jy volg",
+    "storiesInvite": "Volg 'n verhaal om op hoogte te bly",
+    "tutorials": "Tutoriale",
+    "tutorials1": "Sien hoe Mera werk in 'n paar kort skyfies"
+  },
+  "interests": {
+    "emptyTitle": "Mera weet nog nie iets van jou nie",
+    "learnAbout": "Leer wat in jou profiel kom",
+    "backToInterests": "Terug na jou voer",
+    "findingStories": "Mera soek berigte oor hierdie feit. Die eerste verskyn hier binne 'n paar sekondes."
+  },
+  "world": {
+    "gathering": "Vandag se nuus uit {{country}} word versamel. Die eerste berigte verskyn binne 'n paar sekondes.",
+    "emptyWindow": "Geen topverhale uit {{country}} in die afgelope {{hours}} uur nie.",
+    "emptyWindowWorld": "Geen topverhale in die afgelope {{hours}} uur nie.",
+    "showWider": "Wys 48 uur",
+    "offline": "Jy is vanlyn. Wêreldbladsye en soek benodig 'n verbinding.",
+    "arrange": {
+      "placesNote": "{{country}} kom uit jou plekke. As jy dit verwyder, word die bladsy versteek. Jou plekke bly. Soek daarna hier om dit terug te bring."
+    },
+    "search": {
+      "placeholder": "Soek alle nuus",
+      "empty": "Soek nuus wat Mera in die afgelope 48 uur gevind het.",
+      "count_one": "{{count}} berig",
+      "count_other": "{{count}} berigte",
+      "errorRetry": "Kan nie nou soek nie.",
+      "noMatch": "Geen nuus pas hierby in die afgelope 48 uur nie.",
+      "noMatchTry": "Kontroleer die spelling, of probeer minder woorde.",
+      "privacy": "Mera koppel nie jou soektogte aan jou rekening nie."
+    },
+    "explainer": {
+      "window": "Die tydskakelaar stel hoe ver terug die bladsy kyk: 6, 12, 24 of 48 uur. Elke lys tel net artikels wat binne daardie venster gepubliseer is.",
+      "justMath": "Net wiskunde. Geen KI rangskik hierdie bladsy nie. Almal sien dieselfde verhale. Die publikasie wat vir elk gewys word, en die volgorde, hang af van jou taal en die leespunt. Elke ander verslag is onder Verwante dekking."
+    },
+    "homeRow": "Wil jy nuus hê van waar jy woon?"
+  },
+  "library": {
+    "saved": {
+      "export": "Voer uit",
+      "emptyBody": "Tik op die boekmerk by enige artikel om dit hier te hou. Gestoorde artikels bly op hierdie foon tot jy dit verwyder.",
+      "learn": "Leer oor Gestoor",
+      "readLater": "Lees later",
+      "archive": "Argief",
+      "groupTitle": "Groepeer volgens",
+      "groupA11y": "Groepeer volgens {{group}}",
+      "groupNewest": "Datum gestoor",
+      "groupPriority": "Prioriteit",
+      "groupNoPriority": "Geen prioriteit",
+      "groupOther": "Ander",
+      "emptyArchiveTitle": "Nog niks in die argief nie",
+      "emptyArchiveBody": "Tik op die boekmerk by 'n gestoorde artikel en kies Argief, of gebruik die ••• kieslys. Geargiveerde artikels bly op hierdie foon tot jy dit verwyder.",
+      "openArchive": "Maak Argief oop"
+    },
+    "checks": {
+      "emptyTitle": "Nog geen feitekontroles nie",
+      "checking": "Kontroleer dit met feitekontroleerders",
+      "count_one": "{{count}} feitekontrole",
+      "count_other": "{{count}} feitekontroles",
+      "emptyBodyMenu": "Open die ••• kieslys op enige artikel en tik Feitekontrole. Of vra Mera om 'n bewering te kontroleer. Resultate verskyn hier.",
+      "learn": "Leer oor Feitekontroles",
+      "new": "Nuut",
+      "checkedAge": "Gekontroleer {{age}}",
+      "askedAge": "Gevra {{age}}",
+      "moreOrganisations": "+{{count}} meer"
+    },
+    "visited": {
+      "emptyTitle": "Nog geen publikasies nie"
+    },
+    "stats": {
+      "share": "Deel",
+      "counted": "Getel op hierdie foon. Niks het dit verlaat nie.",
+      "days": "Dae wat jy gelees het",
+      "daysLine": "van die afgelope {{days}} dae",
+      "followedLine_one": "verhaal gevolg",
+      "followedLine_other": "verhale gevolg",
+      "fresh": "Hoe vars",
+      "freshLine_one": "die helfte van wat jy oopgemaak het was minder as {{count}} uur oud",
+      "freshLine_other": "die helfte van wat jy oopgemaak het was minder as {{count}} ure oud",
+      "languages": "Tale",
+      "now": "Nou",
+      "opened": "Oopgemaak by die bron",
+      "publications": "Publikasies",
+      "pubsInCountries_one": "publikasie in {{count}} land",
+      "pubsInCountries_other": "publikasies in {{count}} lande",
+      "savedLine_one": "artikel gestoor",
+      "savedLine_other": "artikels gestoor",
+      "title": "Jou laaste 30 dae",
+      "top": "Mees oopgemaak",
+      "topLine": "dan {{second}} en {{third}}",
+      "topLineOne": "dan {{second}}",
+      "emptyTitle": "Niks om te tel nie, nog",
+      "emptyBody": "Maak artikels oop by hul bron, stoor hulle of volg stories, en jou laaste 30 dae verskyn hier.",
+      "learn": "Leer meer oor Statistiek",
+      "freshLineDays_one": "die helfte van wat jy oopgemaak het, was minder as {{count}} dag oud",
+      "freshLineDays_other": "die helfte van wat jy oopgemaak het, was minder as {{count}} dae oud",
+      "languagesLine_one": "taal waarin jy lees",
+      "languagesLine_other": "tale waarin jy lees",
+      "openedLine_one": "artikel op sy eie webwerf oopgemaak",
+      "openedLine_other": "artikels op hul eie webwerf oopgemaak",
+      "pubInCountries_one": "publikasie in {{count}} land",
+      "pubInCountries_other": "publikasie in {{count}} lande"
+    },
+    "history": {
+      "colLastRead": "Laas gelees",
+      "colPublication": "Publikasie",
+      "colVisits": "Besoeke",
+      "emptyBody": "Wanneer jy 'n artikel op sy webwerf oopmaak, verskyn die publikasie hier, saam met hoe gereeld jy terugkom.",
+      "footnote": "Tik een om te sien wat jy daar gelees het, en om in te teken of dit te ondersteun.",
+      "intro": "By die bron, in die laaste 30 dae, mees besoekte eerste. Word op hierdie foon bewaar.",
+      "learn": "Leer meer oor Geskiedenis",
+      "title": "Publikasies wat jy oopgemaak het"
+    },
+    "activity": {
+      "supportTitle": "Die verslaggewing wat vir jou saak maak",
+      "supportBody": "Dit is die uitgewers waarop jy die meeste staatmaak. Nuus kan gratis gelees word, maar verslaggewing is nooit gratis nie. As jy wil hê hulle moet vir jou aanhou verslag doen, oorweeg om in te teken op die wat dit aanbied. Dankie.",
+      "countriesTitle": "Waar jy lees",
+      "countriesHint": "Tik 'n land om sy publikasies te sien.",
+      "colCountry": "Land",
+      "colArticles": "Artikels",
+      "logTitle": "Wat jy oopgemaak het",
+      "showAllDays": "Wys alle dae",
+      "freshIntro": "Hoe oud elke artikel was toe jy dit oopgemaak het.",
+      "freshNoteAll": "Dit wys hoe nuut 'n storie was, nie hoe lank jy gelees het nie.",
+      "band": {
+        "hour": "Minder as 'n uur oud",
+        "sixHours": "1 tot 6 uur",
+        "day": "6 tot 24 uur",
+        "threeDays": "1 tot 3 dae",
+        "older": "Ouer"
+      },
+      "allPublications_one": "Die {{count}} publikasie wat jy oopgemaak het",
+      "allPublications_other": "Al {{count}} publikasies wat jy oopgemaak het",
+      "visits_one": "{{count}} besoek",
+      "visits_other": "{{count}} besoeke",
+      "articles_one": "{{count}} artikel",
+      "articles_other": "{{count}} artikels",
+      "languagesIntro_one": "Die {{count}} taal van wat jy in die laaste 30 dae oopgemaak het. Tik dit om daardie artikels te sien.",
+      "languagesIntro_other": "Die {{count}} tale van wat jy in die laaste 30 dae oopgemaak het. Tik een om daardie artikels te sien.",
+      "logIntro_one": "{{count}} artikel by die bron in die laaste 30 dae. Tik 'n dag om net daardie dag te sien.",
+      "logIntro_other": "{{count}} artikels by die bron in die laaste 30 dae. Tik 'n dag om net daardie dag te sien.",
+      "freshNote_one": "Tel {{sampled}} van jou {{count}} artikel: die ander {{missing}} het geen publiseringstyd gehad nie. Dit wys hoe nuut 'n storie was, nie hoe lank jy gelees het nie.",
+      "freshNote_other": "Tel {{sampled}} van jou {{count}} artikels: die ander {{missing}} het geen publiseringstyd gehad nie. Dit wys hoe nuut 'n storie was, nie hoe lank jy gelees het nie."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Feite",
+      "places": "Plekke",
+      "sources": "Bronne",
+      "viewAll": "Bekyk alle {{count}}",
+      "factsEmpty": "Nog niks. Vertel Mera van jou lewe en dit verskyn hier.",
+      "placesEmpty": "Nog geen plekke nie",
+      "addCity": "Voeg 'n stad by",
+      "sourcesEmpty": "Niks aangepas nie. Mera behandel elke bron gelyk.",
+      "adjusted_one": "{{count}} aangepas",
+      "adjusted_other": "{{count}} aangepas",
+      "changes": "Veranderinge aan jou profiel",
+      "subtitle": "Wat Mera van jou weet. Dit bly op hierdie foon.",
+      "topicCount_one": "{{count}} onderwerp",
+      "topicCount_other": "{{count}} onderwerpe"
+    },
+    "sources": {
+      "title": "Bronne",
+      "find": "Soek 'n publikasie of land",
+      "footnote": "Tik een om dit te verander. \"Nie voorkeur nie\" in 'n artikel se ••• -kieslys verskyn hier ook.",
+      "empty": "Jy het nog geen bronne gekies nie. Soek 'n publikasie om dit te verkies of uit jou stroom te versteek. \"Nie voorkeur nie\" in 'n artikel se ••• -kieslys verskyn hier ook.",
+      "countryCleared": "{{country}} word nie meer verkies nie",
+      "saveError": "Kon nie dit stoor nie. Probeer weer.",
+      "addedFromLink": "Bygevoeg by jou voorkeurbronne",
+      "addFromLinkFailed": "Kon nie daardie publikasie byvoeg nie. Soek dit eerder onder Bronne."
+    },
+    "settings": {
+      "yourPlan": "Jou plan",
+      "usageOffline": "Gebruik wys wanneer jy aanlyn is",
+      "appLock": "Programslot",
+      "backupOff": "Rugsteun af",
+      "backupOn": "Rugsteun aan",
+      "developer": "Ontwikkelaar",
+      "developerHint": "Wys Waarneembaarheid en die bou in die weergawereël.",
+      "developerMode": "Ontwikkelaarmodus",
+      "developerOn": "Ontwikkelaarmodus aan",
+      "groupGeneral": "Algemeen",
+      "groupPrivacy": "Privaatheid en sekuriteit",
+      "observabilityHint": "Wat die databasis op die toestel bevat, vir ontfouting",
+      "off": "Af",
+      "on": "Aan",
+      "onThisPhone": "Op hierdie foon",
+      "privateCloud": "Privaat wolk",
+      "signedInPhone": "Aangeteken met hierdie foon",
+      "version": "Weergawe {{version}} · Mera Labs B.V.",
+      "yourData": "Jou data",
+      "readingToday": "Mera se lees vandag",
+      "readingUsed": "{{percent}} gebruik",
+      "readingDone": "Klaar vir vandag",
+      "resetsTodayAt": "Herstel vandag om {{time}}",
+      "resetsTomorrowAt": "Herstel môre om {{time}}",
+      "lastUpdated": "Laas opgedateer {{time}}",
+      "newPlanApplies": "Jou nuwe plan geld nou.",
+      "restorePurchases": "Herstel aankope",
+      "processingMode": "Verwerkingsmodus",
+      "unlimited": "Onbeperk",
+      "onThisPhoneCloudChat": "Op hierdie foon + wolkklets"
+    },
+    "notifications": {
+      "push": "Stootkennisgewings",
+      "when": "Wanneer Mera jou kan laat weet",
+      "offLine": "Mera sal niks vir jou stuur nie. Skakel dit aan om te kies wanneer dit kan.",
+      "zeroTimes": "Kies 'n tyd, of Mera sal geen kennisgewings stuur nie."
+    },
+    "fact": {
+      "places": {
+        "about": "Plekke",
+        "notSet": "Nog nie ingestel nie",
+        "addCountry": "Voeg 'n land by",
+        "anywhere": "Enige plek",
+        "remove": "Verwyder {{place}}",
+        "search": "Soek lande",
+        "noCountry": "Geen land gevind nie",
+        "blocs": {
+          "EU": "Europese Unie",
+          "EEA": "Europese Ekonomiese Ruimte",
+          "EFTA": "Europese Vryhandelsassosiasie",
+          "UK": "Verenigde Koninkryk",
+          "Europe": "Europa",
+          "Asia": "Asië",
+          "Africa": "Afrika",
+          "North America": "Noord-Amerika",
+          "South America": "Suid-Amerika",
+          "Oceania": "Oseanië",
+          "Antarctica": "Antarktika"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Ek wil meer nuus hê oor",
+      "addHome": "Voeg waar ek woon by"
+    },
+    "askNews": "Ek het 'n vraag oor die nuus",
+    "interest": {
+      "change": "Verander hierdie feit",
+      "remove": "Verwyder hierdie feit"
+    },
+    "stories": {
+      "follow": "Volg 'n verhaal",
+      "name": "Ek wil op 'n verhaal bly dophou"
+    },
+    "world": {
+      "family": "'n Plek wat my na aan die hart lê, is",
+      "behind": "Wat steek agter 'n opskrif wat ek gesien het?"
+    },
+    "checks": {
+      "claim": "Kontroleer 'n bewering",
+      "quote": "Is hierdie aanhaling eg?"
+    },
+    "library": {
+      "likeToRead": "Ek lees graag oor"
+    },
+    "facts": {
+      "change": "Verander my feite",
+      "remove": "Verwyder 'n feit"
+    },
+    "sources": {
+      "whoBehind": "Wie staan agter 'n publikasie?",
+      "whatFollow": "Ek lees graag oor"
+    },
+    "settings": {
+      "whatCanYouDo": "Wat kan jy doen?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Skuif na links bo",
+    "moveTopRight": "Skuif na regs bo",
+    "moveBottomLeft": "Skuif na links onder",
+    "moveBottomRight": "Skuif na regs onder",
+    "answerReady": "Mera, 'n antwoord is gereed",
+    "tooltipNew": "Vertel Mera van jou",
+    "working": "Mera werk aan jou versoek",
+    "tooltipStories": "Tik my om 'n verhaal te volg"
+  },
+  "meraIntro": {
+    "feed": "Jy is op jou Voer. Vertel my wat jou raak, noem iets om te volg, of vra my enigiets oor die nuus.",
+    "interest": "Hierdie bladsy wys een van jou feite. Jy kan dit hier verander of verwyder.",
+    "world": "Vra my oor 'n opskrif, of vertel my van 'n land waaroor jy nuus wil hê.",
+    "checks": "Vertel my van 'n bewering wat jy gesien het, en ek sal dit op die web nagaan.",
+    "checksNoWeb": "Websoektog in klets is af, so ek kan nou nie bewerings nagaan nie. Jy kan dit in Instellings aanskakel.",
+    "library": "Vra my enigiets oor die nuus, of vertel my wat jy wil volg.",
+    "facts": "Jy kyk na jou feite. Wat wil jy verander?",
+    "sources": "Vra my oor 'n publikasie, of vertel my wat jy wil volg.",
+    "settings": "Vra my wat ek kan doen, of hoe Mera jou data hanteer.",
+    "onDevice": {
+      "feed": "Jy is op jou Voer. Vertel my wat jy graag wil volg, en ek sal instel wat hier verskyn.",
+      "library": "Vertel my wat jy graag lees, en ek hou dit in gedagte vir jou Voer.",
+      "world": "Vertel my watter plekke vir jou saak maak, en ek hou dit in gedagte vir jou Voer.",
+      "sources": "Vertel my wat jy volg, en ek hou dit in gedagte vir jou Voer."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Verander my feit \"{{statement}}\" na ",
+    "removeInterest": "Verwyder my feit \"{{statement}}\"",
+    "followStory": "Hou my op hoogte van "
+  },
+  "appLock": {
+    "forgot": "PIN vergeet? Meld weer aan en stel 'n nuwe PIN.",
+    "intro": "Vra elke keer om 'n PIN wanneer Mera op hierdie foon oopmaak."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Nuus wat vir jou gekies is uit die feite wat Mera van jou ken. Elke kaartjie sê watter feit dit gebring het en hoekom dit hier is.",
+      "p2": "Deurlopende voer wys elke verhaal in een lys. Verdeelde voer groepeer dieselfde verhale volgens feit. Verhale hou die verhale wat jy volg."
+    },
+    "stories": {
+      "p1": "Verhale wat jy gekies het om te volg. Elkeen versamel nuwe artikels soos dit ontwikkel, en wys wat nuut is sedert jy laas gekyk het.",
+      "p2": "Volg 'n verhaal vanaf die Mera-knoppie of vanaf 'n artikel. Hou enige tyd hier op om dit te volg."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Iets het verkeerd gegaan met aanmelding op hierdie foon. Kontak ondersteuning, of stel hierdie foon terug en meld weer aan.",
+    "noEmailTitle": "Daar is 'n probleem met jou rekening",
+    "contactSupport": "Kontak ondersteuning",
+    "resetPhone": "Stel hierdie foon terug en meld weer aan",
+    "resetTitle": "Hierdie foon terugstel?",
+    "resetBody": "Dit meld jou af en vee Mera se data op hierdie foon uit, insluitend wat jy aan Mera gesê het. Jou rekening word nie uitgevee nie, en afgelaaide KI-modelle bly. As jy rugsteun gebruik, bring jou herstelkode jou data terug.",
+    "resetConfirm": "Stel terug",
+    "signIn": "Meld aan met hierdie foon",
+    "signInBody": "Iets het verkeerd gegaan met aanmelding op hierdie foon. Jou data hier is veilig. Meld weer aan, of kontak ondersteuning."
+  },
+  "relatedSort": {
+    "relevance": "Beste passing",
+    "oldest": "Oudste eerste",
+    "newest": "Nuutste eerste"
+  },
+  "kevChat": {
+    "askIntent": "Wat wil jy doen?",
+    "askFact": "Watter feit bedoel jy?",
+    "askTopic": "Watter onderwerp bedoel jy?",
+    "persona": {
+      "share": "Voeg dit as 'n nuwe feit by",
+      "remove": "Verwyder 'n gestoorde feit",
+      "correct": "Werk 'n gestoorde feit by",
+      "chat": "Net klets"
+    },
+    "card": {
+      "agree": "Pas die verandering toe",
+      "decline": "Los dit soos dit is"
+    },
+    "article": {
+      "answer": "Beantwoord 'n vraag",
+      "follow": "Volg hierdie verhaal",
+      "less": "Wys minder soos dit",
+      "more": "Wys meer soos dit",
+      "mute": "Merk hierdie publikasie as Nie voorkeur nie"
+    },
+    "follow": {
+      "follow": "Volg 'n verhaal",
+      "other": "Vra iets anders"
+    },
+    "reply": {
+      "pickOnCard": "Tik op die een wat jy wil hê op die kaart.",
+      "saveFailed": "Ek kon dit nie verstaan nie. Kan jy dit op 'n ander manier sê?",
+      "alreadyKnown": "Ek het dit al in jou profiel.",
+      "removeCard": "Tik Verwyder om te bevestig, of Hou om dit te laat staan.",
+      "notFound": "Ek kon dit nie in jou profiel vind nie.",
+      "applied": "Klaar.",
+      "cancelled": "Okay, ek het dit laat staan soos dit is.",
+      "ack": "Enige tyd.",
+      "chat": "Jammer, ek kon dit nie op hierdie foon beantwoord nie. Probeer om op 'n ander manier te vra.",
+      "followFailed": "Watter storie wil jy volg?",
+      "changeCard": "Tik op die kaart om die verandering te bevestig."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Voer feitekontroles uit",
+    "step1Heading": "Kies feitekontroles",
+    "includeIntro": "Elke uitvoer bevat altyd die opskrif, die uitgewer, die artikelskakel en elke feitekontroleerder se beoordeling met hul skakel.",
+    "includeClaimsHint": "Elke bewering met sy beoordeling.",
+    "includeSummary": "Mera se KI-opsomming",
+    "includeSummaryHint": "In die lêer gemerk as geskryf deur KI.",
+    "includeSourcesHint": "Elke skakel wat die soektog gebruik het.",
+    "stillChecking": "Nog besig om te kontroleer",
+    "shareDialogTitle": "Voer feitekontroles uit"
+  },
+  "chatSample": {
+    "profileLabel": "Voorbeeldprofiel",
+    "storiesLabel": "Voorbeeldstories"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Voedalgoritme",
+    "intro": "Kies hoe nuwe stories by jou Voer ingaan. Ná 'n verandering begin jou Voer weer van bo af.",
+    "autoTitle": "Voeg nuwe stories by soos hulle aankom",
+    "autoHint": "Aan: nuwe stories sluit by jou Voer aan onder wat jy lees. Af: hulle wag totdat jy op die knoppie vir nuwe stories tik of verfris."
+  },
+  "browser": {
+    "close": "Maak toe",
+    "back": "Terug",
+    "more": "Meer opsies",
+    "secure": "Veilige verbinding",
+    "state": {
+      "translating": "Vertaal na {{language}}",
+      "cookiesRejected": "Koekies op hierdie webwerf geweier",
+      "cookiesAccepted": "Koekies op hierdie webwerf aanvaar",
+      "packMissing": "Hierdie bladsy is in {{source}}. Kry {{target}} op hierdie foon om dit te vertaal.",
+      "get": "Kry",
+      "needsIos18": "Bladsye vertaal benodig iOS 18.",
+      "cannotTranslate": "Hierdie bladsy kan nie op hierdie foon vertaal word nie.",
+      "popupBlocked": "Het 'n pop-up geblokkeer",
+      "googleHandoff": "Google-aanmelding maak in jou blaaier oop. Jy moet dalk hier weer aanmeld.",
+      "loadError": "Hierdie bladsy het nie gelaai nie.",
+      "retry": "Probeer weer"
+    },
+    "resume": {
+      "prompt": "Klaar ingeteken?",
+      "reload": "Herlaai"
+    },
+    "menu": {
+      "reload": "Herlaai",
+      "openInBrowser": "Maak in blaaier oop",
+      "share": "Deel",
+      "cookiesHere": "Koekiebanners hier",
+      "deleteSiteData": "Vee hierdie webwerf se data uit",
+      "siteDataDeleted": "Webwerfdata uitgevee",
+      "keptSubscribed": "Behou omdat jy op {{publication}} ingeteken is",
+      "keptPreferred": "Behou omdat jy {{publication}} verkies",
+      "cleared": "Uitgevee wanneer jy hierdie bladsy toemaak",
+      "shared": "Hierdie foon kan webwerwe nie apart hou nie, so webwerfdata word gedeel",
+      "deleteSiteTitle": "Vee hierdie webwerf se data uit?",
+      "deleteSiteBody": "Jy sal van {{site}} afgemeld word."
+    },
+    "cookies": {
+      "title": "Koekiebanners",
+      "useDefault": "Gebruik my standaard",
+      "off": "Laat dit aan my oor",
+      "reject": "Weier opsionele koekies",
+      "accept": "Aanvaar alle koekies"
+    },
+    "settings": {
+      "title": "Blaaier",
+      "rowSubtitle": "Koekiebanners en webwerfdata",
+      "keepNote": "Mera News hou aanmeldings net vir webwerwe waarop jy ingeteken is of wat jy verkies. Ander word uitgevee wanneer jy die bladsy toemaak.",
+      "deleteAll": "Vee alle webwerfdata uit",
+      "deleteAllConfirm": "Alle webwerfdata uitvee? Jy sal van elke webwerf afgemeld word.",
+      "deleteAllDone": "Alle webwerfdata uitgevee",
+      "delete": "Vee uit",
+      "cancel": "Kanselleer",
+      "gpc": "Vra webwerwe om my data nie te verkoop of te deel nie",
+      "protectPermissions": "Blokkeer ligging, kamera en mikrofoon",
+      "protectMotion": "Blokkeer bewegingsensors",
+      "protectAsk": "Vra voordat 'n bladsy nog 'n program oopmaak",
+      "protectDialogs": "Beperk herhaalde bladsyboodskappe",
+      "protectHttps": "Gebruik altyd veilige verbindings"
+    },
+    "lang": {
+      "title": "Wys hierdie bladsy in",
+      "original": "Oorspronklik",
+      "notOnPhone": "Nog nie op hierdie foon nie",
+      "getting": "Kry {{language}} vir hierdie foon",
+      "chipLabel": "Bladsytaal: {{language}}. Verander taal",
+      "getFailed": "{{language}} kon nie afgelaai word nie. Probeer weer."
+    },
+    "languages": {
+      "row": "Bladsytale",
+      "statement": "Bladsye in hierdie tale word op hierdie foon vertaal.",
+      "onPhone": "Op hierdie foon",
+      "getting": "Kry…",
+      "get": "Kry",
+      "downloadAll": "Laai alle tale af · {{size}}",
+      "delete": "Vee {{language}} uit",
+      "getA11y": "Kry {{language}}"
+    },
+    "bar": {
+      "translating": "Vertaal"
+    },
+    "ask": {
+      "appStore": "Hierdie bladsy wil die App Store oopmaak.",
+      "googlePlay": "Hierdie bladsy wil Google Play oopmaak.",
+      "whatsapp": "Hierdie bladsy wil WhatsApp oopmaak.",
+      "phone": "Hierdie bladsy wil 'n telefoonoproep maak.",
+      "messages": "Hierdie bladsy wil 'n teksboodskap stuur.",
+      "email": "Hierdie bladsy wil jou e-posprogram oopmaak.",
+      "payment": "Hierdie bladsy wil 'n betalingsprogram oopmaak.",
+      "app": "Hierdie bladsy wil 'n ander program oopmaak.",
+      "download": "Hierdie bladsy wil 'n lêer aflaai.",
+      "open": "Maak oop",
+      "downloadButton": "Laai af",
+      "signIn": "Hierdie bladsy wil jou met Google laat aanmeld."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Haal {{language}} af",
+    "gettingAll": "Haal tale af · {{done}}/{{total}}",
+    "ready": "{{language}} is gereed",
+    "allReady": "Alle tale is gereed",
+    "failed": "{{language}} kon nie afgelaai word nie"
+  }
+}

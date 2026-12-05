@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Olet offline-tilassa. Näytetään tallennetut uutiset, ja yritämme edelleen.",
+    "offlineBannerInternetDown": "Ei internetyhteyttä. Näytetään tallennetut uutiset, ja yritämme edelleen.",
+    "offlineBannerServerDown": "Yhteys Meraan on hidas tai sitä ei ole. Näytetään tallennetut uutiset, ja yritämme edelleen.",
+    "home": "Etusivu",
+    "beta": "Beta",
+    "cancel": "Peruuta",
+    "delete": "Poista",
+    "save": "Tallenna",
+    "back": "Takaisin",
+    "loading": "Ladataan...",
+    "tryAgain": "Yritä uudelleen",
+    "next": "Seuraava",
+    "done": "Valmis",
+    "retry": "Yritä uudelleen",
+    "ok": "OK",
+    "goBack": "Palaa takaisin",
+    "articles": "Artikkelit",
+    "saving": "Tallennetaan...",
+    "copy": "Kopioi",
+    "today": "Tänään",
+    "yesterday": "Eilen",
+    "dontAskAgain": "Älä kysy uudelleen"
+  },
+  "auth": {
+    "faq": "UKK",
+    "identitySwitchFailedTitle": "Tilin vaihtoa ei saatu valmiiksi",
+    "identitySwitchFailedBody": "Laitteella on yhä toisen tilin tietoja. Meran täytyy poistaa ne, ennen kuin voit jatkaa, eikä poistaminen onnistunut tällä kertaa.",
+    "identitySwitchFailedWhy": "Mitään ei ole vielä poistettu. Tiedot kuuluvat toiselle tilille, ja ne poistuvat tältä puhelimelta lopullisesti, ellei tilin omistaja ole tehnyt varmuuskopiota. Omat tietosi alkavat alusta, kun laite on tyhjä.",
+    "identitySwitchFailedExhausted": "Tämä ei vieläkään onnistunut. Kirjaudu ulos ja aloita alusta, jotta laite tyhjenee.",
+    "identitySwitchRetry": "Yritä uudelleen",
+    "identitySwitchSignOut": "Kirjaudu ulos ja aloita alusta",
+    "deviceSignInWorking": "Kirjaudutaan sisään",
+    "deviceSignInFailed": "Jotain meni pieleen. Yritä uudelleen.",
+    "deviceSignInDenied": "Emme pystyneet vahvistamaan tätä laitetta. Yritä uudelleen.",
+    "tryAgain": "Yritä uudelleen",
+    "continue": "Jatka",
+    "sourceCode": "Lähdekoodi",
+    "differentAccount": {
+      "title": "Kirjaudutaanko tällä puhelimella sisään?",
+      "continue": "Poista ja jatka",
+      "useEmail": "Säilytä tilini",
+      "bodyGeneric": "Poistamme kaiken, mitä Mera säilyttää tällä puhelimella tälle tilille. Itse tiliä ei poisteta. Oletko varma?"
+    },
+    "track": {
+      "beforeYouStart": "Ennen kuin aloitat",
+      "chooseLanguage": "Valitse kielesi",
+      "notHereBody": "Lataa kielipaketti tai käytä jotakin tällä puhelimella jo olevaa kieltä.",
+      "notHereTitle": "{{language}} ei ole vielä tällä puhelimella",
+      "gettingReadyAndroid": "Ladataan nyt. Pidä Mera auki, tämä vie hetken.",
+      "downloadFailedBody": "Lataus ei valmistunut. Tarkista yhteytesi ja yritä uudelleen."
+    },
+    "phoneCheckTemporary": "Emme pystyneet tarkistamaan tätä puhelinta juuri nyt. Yritä uudelleen minuutin päästä.",
+    "phoneUnsupportedAndroid": "Mera tarvitsee tällä puhelimella Google Playn, jotta voit kirjautua sisään. Ilman sitä puhelin ei ole tuettu.",
+    "phoneUnsupportedIos": "Tämä iPhone ei voi käyttää puhelimella kirjautumista.",
+    "supportedPhones": "Tuetut puhelimet",
+    "phoneNotSupported": "Tätä puhelinta ei tueta",
+    "deviceNotBound": "Tätä puhelinta ei ole liitetty tiliisi. Palaa takaisin ottaaksesi yhteyttä tukeen tai nollaa tämä puhelin.",
+    "firstLaunch": {
+      "iosBanner": "Napauta Lataa ja odota, kunnes lataus on valmis.",
+      "disclaimerBody": "Hei, olen Mera. Etsin sinulle tärkeät uutiset ja pidän yksityiset tietosi puhelimellasi.",
+      "disclaimerTerms": "Napauttamalla Hyväksyn hyväksyt käyttöehdot ja tietosuojakäytännön.",
+      "agree": "Hyväksyn",
+      "privacy": "Tietosuojakäytäntö",
+      "terms": "Käyttöehdot",
+      "faq": "UKK",
+      "deviceId": "Tämän puhelimen tunnusta käytetään tilisi suojaamiseen."
+    }
+  },
+  "account": {
+    "contactSupport": "Ota yhteyttä tukeen"
+  },
+  "subscription": {
+    "viewPlans": "Näytä tilaukset",
+    "managePlan": "Hallinnoi tilausta",
+    "activatedTitle": "{{plan}} on käytössä",
+    "activatedBody": "Henkilökohtainen syötteesi, kojelautasi, seuraamasi aiheet ja keskustelu ovat valmiina.",
+    "planPromo": "Kampanja",
+    "planStarter": "Aloittelija",
+    "planIndividual": "Yksityinen",
+    "planProfessional": "Ammattilainen",
+    "renewsOn": "Uusiutuu",
+    "expiresOn": "Päättyy",
+    "perMonth": "/kk",
+    "lifetime": "Elinikäinen",
+    "customerCenter": "Hallinnoi tai peruuta tilaus",
+    "freePlan": "Ilmainen tilaus",
+    "active": "Aktiivinen",
+    "planPending": "{{plan}} · aktivoituu",
+    "analysedForYou": "Mera lukee",
+    "available24h": "Saatavilla, viimeiset 24 tuntia",
+    "discarded": "Hylätty",
+    "promoEndsNoRenew": "Kampanjakäyttö · päättyy {{date}}, ei uusiudu",
+    "relevantSoFar": "Tähän asti merkityksellinen",
+    "billedAppStore": "Laskutus kulkee App Storen kautta. Voit peruuttaa milloin tahansa Apple-tililläsi.",
+    "billedPlayStore": "Laskutus kulkee Google Playn kautta. Voit peruuttaa milloin tahansa Google-tililläsi.",
+    "confirmingTitle": "Vahvistetaan ostostasi",
+    "confirmingBody": "Tähän menee yleensä muutama sekunti. Voit jäädä tähän.",
+    "confirmTimeoutTitle": "Emme ole vielä pystyneet vahvistamaan ostostasi",
+    "confirmTimeoutBody": "Jos maksoit, ota yhteyttä tukeen, niin selvitämme asian.",
+    "checkAgain": "Tarkista uudelleen",
+    "invoicesAppStore": "Mera ei voi lähettää sinulle sähköpostia, joten Apple lähettää kuitit ja laskut Apple-tilisi sähköpostiosoitteeseen.",
+    "invoicesPlayStore": "Mera ei voi lähettää sinulle sähköpostia, joten Google Play lähettää kuitit Google-tilisi sähköpostiosoitteeseen.",
+    "planBack": "Tilauksesi on palautettu.",
+    "restoreNoneApple": "Tältä Apple-tililtä ei löydy tilausta.",
+    "restoreNoneGoogle": "Tältä Google-tililtä ei löydy tilausta.",
+    "restoreFailedAppStore": "App Storeen ei saatu yhteyttä. Yritä uudelleen.",
+    "restoreFailedPlayStore": "Google Playhin ei saatu yhteyttä. Yritä uudelleen.",
+    "redeemCode": "Lunasta koodi"
+  },
+  "feed": {
+    "allCaughtUp": "Olet ajan tasalla kaikesta, mikä vaikuttaa sinuun.",
+    "pullDownToRetry": "Yritä uudelleen vetämällä alas",
+    "offlineCached": "Offline-tila: näytetään tallennettu sisältö",
+    "newBadge": "UUSI",
+    "newsCluster": "Uutisklusteri",
+    "justNow": "Juuri nyt",
+    "minutesAgo": "{{count}} min sitten",
+    "hoursAgo": "{{count}} h sitten",
+    "daysAgo": "{{count}} pv sitten",
+    "mindfulness": [
+      "Aika laittaa puhelin pois.",
+      "Hengitä syvään muutama kerta.",
+      "Käy hetki irti ruudusta.",
+      "Venyttele ja rentouta lihaksiasi.",
+      "Harkitse tämän sovelluksen sulkemista ja menemistä ulos.",
+      "Juo vettä ja pidä huolta nesteytyksestä.",
+      "Anna silmillesi tauko puhelimesta.",
+      "Soita jollekulle, josta välität.",
+      "Laske laite kädestä ja tee jotain luovaa.",
+      "Harjoita kiitollisuutta tälle päivälle.",
+      "Aika pitää ruututauko.",
+      "Kuuntele lempimusiikkiasi.",
+      "Ehkä on aika laittaa puhelin sivuun.",
+      "Liikuta kehoasi, miten siltä tuntuu hyvältä.",
+      "Puhelin on myöhemminkin täällä. Ole nyt läsnä."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Haetaan päivän artikkeleita puhelimeesi…",
+            "Valmistellaan päivän uutisia sinulle…"
+          ],
+          "amberSubline": "Pidä tämä näkymä auki, kiitos."
+        },
+        "downloading": {
+          "headlines": [
+            "Ladataan päivän artikkeleita puhelimeesi.",
+            "Artikkelit tulevat ensin puhelimeesi, ennen kuin mitään valitaan sinulle."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Sama uutinen on usein monessa paikassa yhtä aikaa.",
+            "Valitaan jokaisesta uutisesta yksi versio, jotta syötteesi ei toistu."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Järjestetään syötettäsi.",
+            "Melkein valmista. Ensimmäiset kortit ilmestyvät itsestään."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Etsitään päivän uutiset",
+        "downloading": "Ladataan artikkeleita",
+        "grouping": "Ryhmitellään samat uutiset",
+        "analysing": "Analysoidaan merkityksellisyyttä",
+        "summarising": "Kirjoitetaan perusteluja",
+        "preparing": "Valmistellaan syötettäsi"
+      },
+      "downloadProgress": "{{done}} / {{total}} artikkelia ladattu",
+      "chunks": {
+        "ready": "{{ready}} / {{total}} analyysierää valmis"
+      },
+      "stageA11y": "Vaihe {{index}} / {{total}}: {{name}}",
+      "readingProgress": "Luetaan {{done}} / {{total}} sinulle",
+      "onDeviceReading": "Mera lukee uutisia tällä puhelimella.",
+      "writingReasons": "Kirjoitetaan lyhyt huomautus jokaisesta merkityksellisestä uutisesta."
+    },
+    "syncToast": {
+      "relevanceTitle": "Lasketaan merkityksellisyyttä",
+      "reasonsTitle": "Kirjoitetaan perusteluja sinulle",
+      "onDeviceTitle": "Pisteytetään puhelimellasi",
+      "completedTitle": "Valmis",
+      "completedMessage": "Syötteesi on valmis"
+    },
+    "analysingProgress": "Analysoidaan {{done}} / {{total}} artikkelia",
+    "statsPublishedPending_one": "{{formatted}} artikkeli julkaistiin viimeisen 24 tunnin aikana.",
+    "statsPublishedPending_other": "{{formatted}} artikkelia julkaistiin viimeisen 24 tunnin aikana.",
+    "statsPublished_one": "{{formatted}} artikkeli julkaistiin viimeisen 24 tunnin aikana,",
+    "statsPublished_other": "{{formatted}} artikkelia julkaistiin viimeisen 24 tunnin aikana,",
+    "statsAnalysed_one": "{{formatted}} analysoitiin sinulle,",
+    "statsAnalysed_other": "{{formatted}} analysoitiin sinulle,",
+    "statsRead_one": "ja olet lukenut {{formatted}}.",
+    "statsRead_other": "ja olet lukenut {{formatted}}.",
+    "loadingA11y": "Ladataan syötettäsi",
+    "reasonWritingA11y": "perustelua kirjoitetaan",
+    "findingStories": "Etsitään uutisiasi",
+    "findingStoriesBody": "Ne ilmestyvät tänne heti, kun ne ovat valmiita",
+    "processingOffline": "Olet offline-tilassa. Uutisesi saapuvat, kun yhteys palaa.",
+    "forYouTitle": "Sinulle",
+    "newStoriesBelowA11y": "Uudet uutiset alla",
+    "noFactsBody": "Napauta Mera-painiketta ja kerro elämästäsi. Se löytää sinuun vaikuttavat uutiset.",
+    "noteWait": "Odota, kun Mera kirjoittaa perustelun.",
+    "opened": "Avattu",
+    "statsSyncAnalysing_one": "{{formatted}} artikkeli analysoidaan sinulle,",
+    "statsSyncAnalysing_other": "{{formatted}} artikkelia analysoidaan sinulle,",
+    "statsSyncFrom_one": "viimeisen 24 tunnin aikana julkaistusta {{formatted}} artikkelista.",
+    "statsSyncFrom_other": "viimeisen 24 tunnin aikana julkaistuista {{formatted}} artikkelista.",
+    "statsZeroFetched": "Mera ei ole vielä voinut hakea yhtään artikkelia. Se yrittää edelleen. Jos tämä toistuu, ota yhteyttä tukeen.",
+    "statsZeroAnalysedTail": "mutta Mera ei ole vielä voinut analysoida yhtään sinulle. Se yrittää edelleen. Jos tämä toistuu, ota yhteyttä tukeen.",
+    "statsZeroRelevantTail": "mutta mikään ei vaikuta vielä merkitykselliseltä. Tarkista profiilisi tai ota yhteyttä tukeen.",
+    "view": {
+      "a11y": "Näkymä: {{view}}. Vaihda näkymää",
+      "continuous": "Jatkuva syöte",
+      "sectioned": "Osioitu syöte",
+      "title": "Näkymä"
+    },
+    "syncFailed": {
+      "start": "Syötteen päivitystä ei voitu aloittaa. Vedä alas yrittääksesi uudelleen.",
+      "fetch": "Uusia artikkeleita ei voitu etsiä. Vedä alas yrittääksesi uudelleen.",
+      "check": "Löytyi uusia artikkeleita, mutta niiden uutuutta ei voitu tarkistaa. Vedä alas yrittääksesi uudelleen.",
+      "download": "Löytyi uusia artikkeleita, mutta niitä ei voitu ladata. Vedä alas yrittääksesi uudelleen.",
+      "score": "Uudet artikkelit ladattiin, mutta niiden merkitystä sinulle ei voitu selvittää. Vedä alas yrittääksesi uudelleen.",
+      "storage": "Uudet artikkelit ladattiin, mutta niitä ei voitu tallentaa puhelimeesi. Vedä alas yrittääksesi uudelleen.",
+      "session": "Syötettä ei voitu päivittää, koska istuntosi on vanhentunut. Kirjaudu uudelleen jatkaaksesi."
+    },
+    "notRead": {
+      "line": "Mera ei ole vielä lukenut tätä.",
+      "a11y": "Mera ei ole vielä lukenut",
+      "divider": "Tässä on kaikki, minkä Mera valitsi. Alla ovat artikkelit, joita Mera ei ole vielä lukenut.",
+      "heldToday": "Mera ei ole lukenut tätä, koska tämän päivän lukuaika on käytetty. Mera lukee taas tänään kello {{time}}.",
+      "heldTomorrow": "Mera ei ole lukenut tätä, koska tämän päivän lukuaika on käytetty. Mera lukee taas huomenna kello {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikkeli, jota Mera ei ole lukenut",
+      "upgradeTitle_other": "{{formatted}} artikkelia, joita Mera ei ole lukenut",
+      "upgradeBodyStarter_one": "Starter lukee {{count}} kertaa vähemmän kuin Individual joka päivä.",
+      "upgradeBodyStarter_other": "Starter lukee {{count}} kertaa vähemmän kuin Individual joka päivä.",
+      "upgradeBodyIndividual_one": "Professional lukee {{count}} kertaa enemmän joka päivä.",
+      "upgradeBodyIndividual_other": "Professional lukee {{count}} kertaa enemmän joka päivä."
+    },
+    "show": {
+      "title": "Näytä",
+      "all": "Kaikki",
+      "picks": "Meran valinnat",
+      "unread": "Mera ei ole lukenut",
+      "a11y": "Näytetään: {{show}}",
+      "sectionedNote": "Saatavilla jatkuvassa näkymässä",
+      "announce_one": "Näytetään {{show}}, {{formatted}} artikkeli",
+      "announce_other": "Näytetään {{show}}, {{formatted}} artikkelia",
+      "emptyPicks": "Mera ei ole vielä valinnut sinulle mitään.",
+      "emptyUnread": "Mera on lukenut kaiken täältä.",
+      "showAll": "Näytä kaikki artikkelit",
+      "discarded": "Meran hylkäämät",
+      "emptyDiscarded": "Viimeisen 48 tunnin aikana ei ole hylätty mitään.",
+      "optionA11y_one": "{{show}}, {{formatted}} uutinen",
+      "optionA11y_other": "{{show}}, {{formatted}} uutista"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera on käyttänyt tämän päivän lukuajan. Alla oleva {{formatted}} artikkeli on vielä lukematta. Mera lukee taas tänään kello {{time}}.",
+      "waitingToday_other": "Mera on käyttänyt tämän päivän lukuajan. Alla olevat {{formatted}} artikkelia ovat vielä lukematta. Mera lukee taas tänään kello {{time}}.",
+      "waitingTomorrow_one": "Mera on käyttänyt tämän päivän lukuajan. Alla oleva {{formatted}} artikkeli on vielä lukematta. Mera lukee taas huomenna kello {{time}}.",
+      "waitingTomorrow_other": "Mera on käyttänyt tämän päivän lukuajan. Alla olevat {{formatted}} artikkelia ovat vielä lukematta. Mera lukee taas huomenna kello {{time}}.",
+      "bodyToday": "Mera on käyttänyt tämän päivän lukuajan. Mera lukee taas tänään kello {{time}}.",
+      "bodyTomorrow": "Mera on käyttänyt tämän päivän lukuajan. Mera lukee taas huomenna kello {{time}}.",
+      "publishedToday_one": "{{formatted}} artikkeli julkaistiin tänään.",
+      "publishedToday_other": "{{formatted}} artikkelia julkaistiin tänään.",
+      "readKept_one": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeänä.",
+      "readKept_other": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeinä.",
+      "upsell_one": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
+      "upsell_other": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
+      "tryIndividual_one": "Kokeile Individualia ilmaiseksi {{count}} päivä",
+      "tryIndividual_other": "Kokeile Individualia ilmaiseksi {{count}} päivää"
+    },
+    "noteHeldToday": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun tänään kello {{time}}.",
+    "noteHeldTomorrow": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun huomenna kello {{time}}.",
+    "noteState": {
+      "writing": "Perustelua kirjoitetaan",
+      "failed": "Perustelun kirjoittaminen epäonnistui",
+      "off": "Perustelut pois päältä asetuksissa",
+      "paused": "Perustelut tauolla tänään",
+      "discarded": "Mera hylkäsi tämän"
+    },
+    "readyForMore": "Oletko valmis lukemaan lisää?",
+    "refreshFeedAction": "Päivitä syötteesi",
+    "translationFailed": "Käännös epäonnistui. Käynnistä sovellus uudelleen.",
+    "similarArticles_one": "{{count}} samankaltainen artikkeli",
+    "similarArticles_other": "{{count}} samankaltaista artikkelia",
+    "outage": {
+      "title": "Meran yksityinen tekoäly ei ole nyt käytössä.",
+      "pausedLabel": "Tauolla",
+      "workingLabel": "Toimii",
+      "laneScoring": "uusien artikkelien valinta",
+      "laneChat": "keskustelu",
+      "laneTopics": "uudet aiheet",
+      "working": "seurattavat jutut, Maailma, haku, tallennetut ja oma syöte",
+      "followedStories": "Seuratut jutut",
+      "world": "Maailma",
+      "helpA11y": "Miksi tämä on tauolla?",
+      "helpTitle": "Miksi tämä on tauolla?",
+      "helpBody": "Mera käyttää vain salattua tekoälyä eikä vaihda tekoälyyn, joka ei voi pitää tietojasi yksityisinä.",
+      "helpWorking": "Toimii yhä: seurattavat jutut, Maailma, haku, tallennetut ja faktantarkistukset.",
+      "helpBack": "Se palaa itsestään.",
+      "helpStatus": "Tekoälypalveluntarjoajan tila"
+    },
+    "fold": {
+      "endTitle": "Tältä erää kaikki.",
+      "endBody": "Mera jatkaa lukemista taustalla. Tarkista myöhemmin uudelleen."
+    },
+    "moreReports_one": "{{count}} raportti lisää",
+    "moreReports_other": "{{count}} raporttia lisää",
+    "homeChipHint": "Kerro Meralle, missä asut, niin syötteesi alkaa.",
+    "statsStories_one": "{{formatted}} juttu sinulle,",
+    "statsStories_other": "{{formatted}} juttua sinulle,",
+    "statsSyncStories_one": "Sinulle on tähän mennessä {{formatted}} juttu.",
+    "statsSyncStories_other": "Sinulle on tähän mennessä {{formatted}} juttua.",
+    "newStoriesPill_one": "{{count}} uusi juttu",
+    "newStoriesPill_other": "{{count}} uutta juttua",
+    "newStoriesPillA11y_one": "Näytä {{count}} uusi juttu",
+    "newStoriesPillA11y_other": "Näytä {{count}} uutta juttua",
+    "bar": {
+      "stories_one": "{{formatted}} juttu sinulle",
+      "stories_other": "{{formatted}} juttua sinulle",
+      "cantReach": "Uutisiin ei saada yhteyttä"
+    }
+  },
+  "relevance": {
+    "emergency": "Hätätilanne",
+    "high": "Korkea",
+    "medium": "Keski",
+    "low": "Matala",
+    "irrelevant": "Ei merkityksellinen",
+    "unprocessed": "Käsittelemätön",
+    "a11yEmergency": "Hätätilanne",
+    "a11yHigh": "Korkea prioriteetti",
+    "a11yMedium": "Keskitason prioriteetti",
+    "a11yLow": "Matala prioriteetti"
+  },
+  "aiDisclosure": {
+    "caption": "Tekoälyn luoma merkintä",
+    "short": "Tekoälyn luoma",
+    "listNote": "Osa tämän listan uutisotsikoista on tekoälyn luomia",
+    "allStoryTitles": "Kaikki juttujen otsikot on kirjoittanut tekoäly"
+  },
+  "articleDetail": {
+    "readArticle": "Lue artikkeli",
+    "readOn": "Lue lähteessä {{publication}}",
+    "relatedArticles": "Aiheeseen liittyvät uutiset",
+    "articleUnavailable": "Tämä artikkeli ei ole enää saatavilla",
+    "storyUnavailable": "Tämä juttu ei ole enää saatavilla",
+    "failedToLoad": "Artikkelin lataaminen epäonnistui",
+    "articleNotFound": "Artikkelia ei löytynyt",
+    "offlineUnavailable": "Olet offline-tilassa, eikä tätä artikkelia ole tallennettu luettavaksi offline-tilassa",
+    "share": "Jaa",
+    "shareVia": "Jaettu lähteestä {{downloadUrl}}",
+    "sourceCountryGlobal": "Maailmanlaajuinen",
+    "sourceCountryA11y": "Lähteen maa: {{country}}. Napauta näyttääksesi maan, napauta sitten sen nimeä nähdäksesi julkaisut.",
+    "linkUnavailable": "Tätä linkkiä ei voida avata turvallisesti, joten sitä ei ole saatavilla täällä.",
+    "relatedFromSubscriptions": "Tilauksistasi",
+    "relatedLoadFailed": "Aiheeseen liittyvien artikkelien lataaminen epäonnistui.",
+    "youCameFromHere": "Tulit tästä",
+    "readOnGoogleTranslate": "Lue Google Kääntäjällä",
+    "readOnGoogleTranslateA11y": "Lue Google Kääntäjällä, avautuu Meran ulkopuolella",
+    "translationWarning": "Osa tämän sivuston sisällöstä voi jäädä kääntämättä."
+  },
+  "factCheck": {
+    "actionA11y": "Etsi julkaistuja faktantarkistuksia tästä jutusta",
+    "claimProposalTitle": "Tarkistetaanko tämä väite?",
+    "actionCheckClaim": "Tarkista tämä väite",
+    "actionCheckArticle": "Tarkista koko artikkeli",
+    "optionWholeArticle": "Koko artikkeli",
+    "chatSeed": "Mitä tästä jutusta voisi tarkistaa?",
+    "chipQuickFactCheck": "Pikatarkistus",
+    "quickRunning": "Haetaan verkosta…",
+    "quickAnswered": "Pikahaku verkosta löysi tämän:",
+    "quickNothingFound": "Haku ei löytänyt tästä mitään. Se ei tarkoita, että tieto on väärä. Se voi olla vain uusi, erikoinen tai verkossa vähän käsitelty.",
+    "quickCouldNotSearch": "Meran ei onnistunut hakea verkosta juuri nyt, joten tämä ei ole vastaus. Yritä hetken päästä uudelleen.",
+    "quickFailed": "Mera löysi tietoa, mutta ei onnistunut kokoamaan vastausta tällä kertaa. Yritä hetken päästä uudelleen.",
+    "quickDisclaimer": "Tämä on pikahaku verkosta, ei faktantarkistusjärjestön tarkistus, eikä sitä tallenneta. Perusteellista tarkistusta nimettyine lähteineen varten valitse \"Koko artikkeli\".",
+    "quickArticleSending": "Lähetetään pyyntöä…",
+    "quickArticleRequested": "Pyyntö lähetetty. Mera tarkistaa koko artikkelin ja tulos näkyy Kirjastossa kohdassa Faktantarkistukset.",
+    "quickArticleFailed": "Mera ei voinut varmistaa, että pyyntö meni perille. Yritä uudelleen hetken päästä.",
+    "title": "Faktantarkistukset",
+    "explainer": "Mera ei itse tarkista uutisten faktoja. Se etsii, mitä tunnetut faktantarkistusjärjestöt ovat jo julkaisseet tästä aiheesta.",
+    "checking": "Etsitään julkaistuja faktantarkistuksia…",
+    "queued": "Tämä tarkistus jatkuu taustalla. Voit poistua artikkelista.",
+    "queuedHint": "Kun tulos on valmis, se näkyy täällä ja Kirjastossa kohdassa Faktantarkistukset.",
+    "stillChecking": "Tässä kestää tavallista kauemmin. Tarkistus on yhä käynnissä taustalla, joten palaa myöhemmin Kirjaston kohtaan Faktantarkistukset.",
+    "blocked": "Tätä uutista ei voitu etsiä.",
+    "checkedByRelatedNote": "Nämä tulokset tulevat avainsanahaulusta, ja ne voivat koskea toista uutista. Avaa tulos ja tarkista.",
+    "noCheckedBy": "Tästä aiheesta ei löytynyt julkaistua faktantarkistusta. Se ei tarkoita, että uutinen on väärin. Useimpia uutisia ei koskaan tarkisteta.",
+    "checkedByUnavailable": "Emme voineet tarkistaa, onko faktantarkistusjärjestö julkaissut tästä aiheesta. Se on eri asia kuin että kukaan ei ole julkaissut. Alla on se, mitä laajempi haku löysi.",
+    "searchFoundEmpty": "Haku ei tuottanut tarpeeksi aineistoa, jonka Mera voisi tiivistää tähän.",
+    "organisationA11y": "Avaa {{organisation}}n faktantarkistus, arvio {{rating}}, sovelluksen selaimessa",
+    "citationA11y": "Avaa lähde {{source}} sovelluksen selaimessa",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Faktantarkistus pyydetty. Tarkista tulos myöhemmin",
+    "actionA11yDone": "Faktantarkistus valmis. Tulos näkyy alla",
+    "claimsHeading": "Tarkistetut väitteet",
+    "citationsHeading": "Käytetyt lähteet",
+    "noCitations": "Tämä tarkistus ei viitannut yksittäisiin sivuihin. Se ei ole epäonnistunut haku, mutta suhtaudu yhteenvetoon varauksella.",
+    "disclaimer": "Tämä on Meran oma tulkinta verkkohausta, jonka on kirjoittanut tekoäly. Se voi olla väärin tai puutteellinen, joten lue lähteet ennen kuin luotat siihen.",
+    "dashboard": {
+      "listTitle": "Faktantarkistukset",
+      "untitled": "Nimetön uutinen",
+      "deleteA11y": "Poista tämä faktantarkistus",
+      "openA11y": "Avaa tämä artikkeli",
+      "articleGone": "Artikkeli on vanhentunut, joten sitä ei voi avata. Löytämämme faktantarkistus säilytetään täällä.",
+      "couldNotCheck": "Emme voineet tarkistaa, kuka on julkaissut tästä aiheesta. Napauta nähdäksesi, mitä haku löysi.",
+      "noneFound": "Julkaistuja faktantarkistuksia ei löytynyt"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Lähteiden mukainen",
+        "detail": "Haun löytämät lähteet kertovat suurin piirtein saman. Tämä ei todista sen paikkansapitävyyttä, vain sitä, ettei sen vastaista löytynyt."
+      },
+      "disputed": {
+        "label": "Lähteet ovat eri mieltä",
+        "detail": "Haku löysi lähteitä, jotka ristiriitaavat osan tästä uutisesta. Lue ne ja muodosta oma käsitys."
+      },
+      "unsupported": {
+        "label": "Tukea ei löytynyt",
+        "detail": "Haku ei löytänyt mitään tätä tukevaa. Syynä voi olla yksinkertaisesti, että uutinen on uusi tai erikoinen, eikä se tarkoita, että se olisi väärin."
+      },
+      "mixed": {
+        "label": "Osittain yhteneväinen",
+        "detail": "Osa kohdista vastaa haun löytämää, osa ei. Väitekohtaiset huomiot kertovat, mitkä."
+      },
+      "unverifiable": {
+        "label": "Ei voitu vahvistaa",
+        "detail": "Haku ei löytänyt tarpeeksi vahvistaakseen tai kumotakseen tätä uutista. Tämä ei ole havainto siitä, että se on väärin."
+      },
+      "unknown": {
+        "label": "Ei selvää vastausta",
+        "detail": "Haku päättyi ilman johtopäätöstä, jonka voisimme tiivistää. Alla olevat lähteet ovat sitä, mitä se tarkasteli."
+      }
+    },
+    "assessment": {
+      "supported": "Lähteet tukevat",
+      "disputed": "Lähteet ovat eri mieltä",
+      "unsupported": "Tukea ei löytynyt",
+      "unverifiable": "Ei voitu vahvistaa",
+      "unknown": "Epäselvä"
+    },
+    "collapseA11y": "Piilota tämä faktantarkistus",
+    "expandA11y": "Näytä tämä faktantarkistus",
+    "notify": {
+      "title": "Faktantarkistus valmis",
+      "bodyFound": "Faktantarkistajat ovat julkaisseet aiheesta \"{{title}}\".",
+      "bodyNone": "Aiheesta \"{{title}}\" ei ole vielä julkaistu faktantarkistuksia.",
+      "bodyUnavailable": "Mera ei saanut tarkistusta valmiiksi aiheesta \"{{title}}\".",
+      "open": "Avaa artikkeli",
+      "bodyFoundUntitled": "Faktantarkistajat ovat julkaisseet artikkelista, jota kysyit.",
+      "bodyNoneUntitled": "Artikkelista, jota kysyit, ei ole vielä julkaistu faktantarkistuksia.",
+      "bodyUnavailableUntitled": "Mera ei saanut tarkistusta valmiiksi artikkelista, jota kysyit."
+    },
+    "panelTitle": "Faktantarkistus",
+    "publishedHeading": "Julkaistut faktantarkistukset",
+    "meraFoundHeading": "Mitä Mera löysi",
+    "sourcesCount_one": "{{count}} lähde",
+    "sourcesCount_other": "{{count}} lähdettä",
+    "showMoreSources": "Näytä {{count}} lisää",
+    "again": "Tarkista uudelleen",
+    "checkedRecently": "Tarkistettu äskettäin",
+    "againHint": "Faktantarkistajat julkaisevat usein muutaman päivän uutisen jälkeen. Uudelleen tarkistaminen etsii mahdollisen uuden tiedon.",
+    "share": {
+      "aiSummary": "Meran tekoälyn tiivistelmä (tekoälyn kirjoittama, voi olla väärin)",
+      "sources": "Lähteet",
+      "rated": "{{organisation}} arvioi sen: {{rating}}",
+      "ratedSaid": "{{organisation}} arvioi sen luokkaan {{rating}}: “{{summary}}”",
+      "footer": "Tarkistettu {{date}}. Jaettu osoitteesta {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Julkaisijat",
+    "noPublishers": "Tälle maalle ei ole julkaisijoita",
+    "noArticlesFound": "Artikkeleita ei löytynyt",
+    "topHeadlines": "Päivän tärkeimmät uutiset",
+    "badgeGovernment": "Valtion lähde",
+    "badgeRegulator": "Viranomainen"
+  },
+  "tabs": {
+    "deck": "Syöte",
+    "profile": "Profiili",
+    "settings": "Asetukset",
+    "world": "Maailma",
+    "library": "Kirjasto",
+    "you": "Sinä",
+    "exploreTitle": "Tutustu"
+  },
+  "swipeFeed": {
+    "askMera": "Kysy Meralta",
+    "chatHandoffDislike": "En pitänyt tästä uutisesta: {{path}}.",
+    "chatHandoffDislikeNoPath": "En pitänyt tästä uutisesta. Auta minua saamaan vähemmän sen kaltaisia."
+  },
+  "explore": {
+    "serverUnavailable": "Meraan ei saada yhteyttä juuri nyt: yritä hetken päästä uudelleen.",
+    "searchNotSubscribed": "Haku vaatii aktiivisen tilauksen",
+    "window": {
+      "label24": "24 h",
+      "label48": "48 h",
+      "a11y24": "Uutiset viimeisen 24 tunnin ajalta",
+      "a11y48": "Uutiset viimeisen 48 tunnin ajalta",
+      "label6": "6 h",
+      "label12": "12 h",
+      "a11y6": "Uutiset viimeisen 6 tunnin ajalta",
+      "a11y12": "Uutiset viimeisen 12 tunnin ajalta"
+    },
+    "topicFilter": {
+      "pill": "Kaikki",
+      "pillA11y": "Aihesuodatin, {{topic}}. Kaksoisnapauta vaihtaaksesi.",
+      "clearA11y": "Tyhjennä aihesuodatin",
+      "sheetTitle": "Näytä uutiset aiheesta",
+      "all": "Kaikki aiheet",
+      "fallback": "Aiheesta {{topic}} ei ole tällä hetkellä uutisia, joten tässä näkyvät kaikki aiheet.",
+      "count_one": "{{count}} uutinen aiheesta {{topic}}",
+      "count_other": "{{count}} uutista aiheesta {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Taide ja viihde",
+      "autos_vehicles": "Autot ja ajoneuvot",
+      "beauty_fitness": "Kauneus ja kunto",
+      "books_literature": "Kirjat ja kirjallisuus",
+      "business_industrial": "Liike-elämä ja teollisuus",
+      "computers_electronics": "Tietokoneet ja elektroniikka",
+      "finance": "Rahoitus",
+      "food_drink": "Ruoka ja juoma",
+      "games": "Pelit",
+      "health": "Terveys",
+      "hobbies_leisure": "Harrastukset ja vapaa-aika",
+      "home_garden": "Koti ja puutarha",
+      "internet_telecom": "Internet ja tele",
+      "jobs_education": "Työ ja koulutus",
+      "law_government": "Politiikka ja hallinto",
+      "news": "Yleiset uutiset",
+      "people_society": "Ihmiset ja yhteiskunta",
+      "pets_animals": "Lemmikit ja eläimet",
+      "real_estate": "Kiinteistöt",
+      "science": "Tiede",
+      "sensitive_subjects": "Konfliktit ja katastrofit",
+      "shopping": "Ostokset",
+      "sports": "Urheilu",
+      "travel_transportation": "Matkailu ja liikenne"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Maailman uutisotsikot",
+    "headlineSectionCountry": "Uutisotsikot maasta {{country}}",
+    "nextSection": "Seuraava: {{title}}",
+    "sectionPrefix": "Uutisia aiheesta:",
+    "emptySection": {
+      "awaiting": "Etsin tähän liittyviä uutisia. Ne ilmestyvät seuraavan päivityksen jälkeen.",
+      "none": "Tähän ei ole vielä uutista, joka sopisi riittävän hyvin näytettäväksi."
+    },
+    "sectionViewAll_one": "Näytä {{count}} uutinen",
+    "sectionViewAll_other": "Näytä kaikki {{count}} uutista"
+  },
+  "feedStatus": {
+    "idle": "Ajan tasalla",
+    "stage": "Vaihe",
+    "cloudProgress": "Pilvipisteytys",
+    "expandA11y": "Näytä syötteen tilan tiedot",
+    "modeProcessing": "Päivitetään syötettäsi",
+    "modeError": "Syötteessä on ongelma",
+    "modeLimited": "Mera on käyttänyt tämän päivän lukukiintiön",
+    "syncDoneA11y": "Syötteesi on ajan tasalla.",
+    "collapseA11y": "Piilota syötteen tilan tiedot",
+    "deviceProgress": "Pisteytys laitteella",
+    "published": "Julkaistu",
+    "analysed": "Analysoitu",
+    "relevant": "Merkityksellisiä tähän mennessä",
+    "lastProcessed": "Viimeksi käsitelty",
+    "funnelPublished": "Julkaistu tänään",
+    "funnelRead": "Mera luki",
+    "funnelKept": "Kannattaa lukea",
+    "funnelWaiting": "Odottaa Meraa",
+    "readsAgain": "Mera lukee uudelleen klo {{time}}.",
+    "readsAgainOrIndividual": "Mera lukee uudelleen klo {{time}}, tai voit käynnistää lukemisen nyt Yksilö-paketilla.",
+    "tryNow": "Kokeile nyt",
+    "seePlans": "Katso paketit",
+    "readOnPhone": "Lue tämän sijaan puhelimella",
+    "readingAgainA11y": "Mera lukee uudelleen."
+  },
+  "trackedStories": {
+    "followChatIntro": "Kerro, mitä haluaisit seurata, niin hoidan asian.",
+    "emptyTitle": "Et seuraa vielä yhtään uutisaihetta",
+    "title": "Seuratut uutiset",
+    "trackAction": "Seuraa uutista",
+    "untrackAction": "Lopeta seuraaminen",
+    "updatesBadge": "{{count}} uutta",
+    "updatesBadge_one": "{{count}} uusi",
+    "updatesBadge_other": "{{count}} uutta",
+    "endedLabel": "Päättynyt",
+    "emptyCta": "Siirry syötteeseen",
+    "trackChatSeed": "Haluan seurata tätä uutista.",
+    "alreadyTrackingTitle": "Seuraat tätä jo",
+    "alreadyTrackingBody": "Tätä uutista ei voi seurata kahdesti. Seurannan lopettaminen poistaisi kaiken tähän tallennetun.",
+    "goToStoryAction": "Siirry uutiseen",
+    "removeMemberAction": "Ei kuulu tähän uutiseen",
+    "removeMemberConfirmTitle": "Poistetaanko tämä artikkeli?",
+    "removeMemberConfirmBody": "Tämä artikkeli poistetaan uutisen aikajanalta. Mera jatkaa uutisen seuraamista.",
+    "timelineLoadFailed": "Uutisen lataaminen epäonnistui. Yritä uudelleen vetämällä alas.",
+    "deleteFailed": "Uutisen seurannan lopettaminen epäonnistui. Yritä uudelleen.",
+    "removeFailed": "Artikkelin poistaminen uutisesta epäonnistui. Yritä uudelleen.",
+    "emptyBodyMera": "Seuraa mitä tahansa: joukkuetta, artistia tai pitkään jatkuvaa tarinaa. Se on ilmaista ja rajatonta, eikä mikään tekoäly lue seurattuja uutisia. Aloita napauttamalla Mera-painiketta.",
+    "followedSince": "Seurattu {{date}} lähtien",
+    "learnAbout": "Lue lisää seurattavista uutisista",
+    "nextNote": "Mera lisää tänne uutta sisältöä, kun uutinen etenee.",
+    "stopFollowing": "Lopeta seuraaminen",
+    "stopFollowingConfirmBody": "Mera lopettaa sisällön lisäämisen tänne ja poistaa tälle uutiselle tallennetun.",
+    "stopFollowingConfirmTitle": "Lopetetaanko tämän uutisen seuraaminen?",
+    "updatedAgo": "päivitetty {{time}}",
+    "articlesCount_one": "{{count}} artikkeli",
+    "articlesCount_other": "{{count}} artikkelia",
+    "cardTitle": "Valitse seurattavat uutiset",
+    "moreOptions": "Lisää vaihtoehtoja",
+    "moreOptionsLoading": "Etsitään lisää vaihtoehtoja",
+    "moreOptionsAdded_one": "Yksi vaihtoehto lisätty",
+    "moreOptionsAdded_other": "{{count}} vaihtoehtoa lisätty",
+    "moreOptionsNone": "Tälle uutiselle ei ole uusia vaihtoehtoja",
+    "moreOptionsFailed": "Lisävaihtoehtojen lataaminen epäonnistui. Yritä uudelleen.",
+    "follow": "Seuraa",
+    "followTicked_one": "Seuraa 1 uutista",
+    "followTicked_other": "Seuraa {{count}} uutista",
+    "tryAgain": "Yritä uudelleen",
+    "rowFollowing": "Seurataan",
+    "rowAlready": "Seuraat jo",
+    "rowFailed": "Seuraaminen ei onnistunut",
+    "followingAll_one": "Seuraat 1 juttua",
+    "followingAll_other": "Seuraat {{count}} juttua",
+    "followingSome_one": "Seuraat {{done}}/{{count}} juttua",
+    "followingSome_other": "Seuraat {{done}}/{{count}} juttua",
+    "followFailedAll": "Näitä juttuja ei voitu seurata. Tarkista yhteys ja yritä uudelleen.",
+    "optionsExpired": "Vaihtoehdot ovat vanhentuneet",
+    "followingBusy": "Seurataan…",
+    "seeFollowedStories": "Katso seuratut jutut",
+    "wideNetLine": "Osa tämän sivun jutuista ei ehkä sovi.",
+    "wideNetTitle": "Osa jutuista ei ehkä sovi",
+    "wideNetBody": "Mera hakee laajasti, joten osa jutuista voi liittyä aiheeseen vain löyhästi. Mieluummin näytämme sinulle yhden ylimääräisen kuin jätämme väliin sen, mikä on tärkeä.",
+    "wideNetRemove": "Poistaaksesi yhden avaa sen valikko ja valitse {{action}}.",
+    "wideNetShowLess": "Näytä vähemmän",
+    "composerPlaceholder": "Mitä minun pitäisi seurata?",
+    "followCardLine": "Tämä kannattaa seurata. Valitse mitä haluat, niin uudet jutut ilmestyvät kohtaan Seuratut jutut.",
+    "addToProfile": "Lisää profiiliin sen sijaan",
+    "impactQuestion": "Ennen kuin lisään tämän, miten se vaikuttaa sinuun? Meran tekoäly käyttää tätä arvioidakseen, kuinka paljon juttu merkitsee sinulle. Jos se ei vaikuta sinuun henkilökohtaisesti, suosittelen seuraamaan sitä vain juttuna.",
+    "addAnyway": "Lisää silti",
+    "addedToProfile": "Lisätty profiiliisi",
+    "optionAsWritten": "{{phrase}}, kuten kirjoitit",
+    "optionSpellingFixed": "{{phrase}}, oikeinkirjoitus korjattu",
+    "regenerateWithWeb": "Luo uudelleen verkkohaulla",
+    "regenerateLoading": "Haetaan verkosta uusia vaihtoehtoja",
+    "regenerateDone": "Vaihtoehdot päivitettiin verkosta"
+  },
+  "notificationCenter": {
+    "title": "Ilmoitukset",
+    "empty": "Olet ajan tasalla",
+    "dailyLimitTitle": "Mera on käyttänyt tämän päivän lukukiintiön",
+    "dailyLimitBody": "Mera lukee sinulle taas päivittäisen nollauksen jälkeen.",
+    "emptyBody": "Kaikki mitä tarvitsee sinun huomiotasi, kuten profiilin siivous tai kysymys Meralta, näkyy täällä.",
+    "settingsLink": "Ilmoitusasetukset",
+    "help": {
+      "title": "Tietoa ilmoituksista",
+      "body": "Mera jättää tänne muistiinpanoja syötteestäsi: pyytämäsi faktantarkistus on valmis, päivittäinen syötteen viritys, vinkkejä profiilin siivoukseen tai viritykseen sekä kysymyksiä Mera-tiimiltä. Ne säilytetään vain tällä puhelimella 90 päivää, ja piste tarkoittaa, että jotain on lukematta. Uutishälytykset eivät näy täällä. Niiden ajat asetat Asetuksissa kohdassa Ilmoitukset."
+    },
+    "ageNow": "nyt",
+    "ageMinutes": "{{n}} min",
+    "ageHours": "{{n}} t",
+    "ageDays": "{{n}} pv",
+    "update": {
+      "availableTitle": "Päivitys valmis",
+      "availableBody": "Käynnistä nyt tai Mera päivittyy seuraavan kerran, kun avaat sen.",
+      "restart": "Käynnistä uudelleen",
+      "updatedTitle": "Mera päivittyi",
+      "updatedBody": "Napauta nähdäksesi, mitä uutta.",
+      "notesTitle": "Mitä uutta",
+      "notesEmpty": "Korjauksia ja parannuksia.",
+      "seeWhatsNew": "Katso, mitä uutta",
+      "heldDraft": "Lähetä tai tyhjennä kirjoittamasi teksti ja napauta sitten Käynnistä uudelleen.",
+      "heldReply": "Mera on valmis käynnistymään uudelleen, kun tämä vastaus on valmis.",
+      "heldBusy": "Lopeta nykyinen toimi ja napauta sitten Käynnistä uudelleen.",
+      "storyGone": "Tämä juttu ei ole enää saatavilla.",
+      "publicationGone": "Tämä julkaisu ei ole enää saatavilla.",
+      "notNow": "Ei nyt"
+    },
+    "rowUnreadA11y": "{{title}}, lukematon, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "toinen kieli",
+    "showOriginal": "Näytä alkuperäinen",
+    "showTranslation": "Näytä käännös"
+  },
+  "onboarding": {
+    "stepOf": "Vaihe {{current}} / {{total}}",
+    "notificationsOn": "Ilmoitukset ovat päällä",
+    "turnOn": "Ota ilmoitukset käyttöön",
+    "sourcesFind": "Etsi julkaisu",
+    "homeChip": "Asun maassa {{country}}",
+    "homeChipThe": "Asun maassa {{country}}",
+    "v2": {
+      "top": {
+        "back": "Takaisin",
+        "step": "Vaihe {{current}} / {{total}}",
+        "skip": "Ohita",
+        "hideKeyboard": "Piilota näppäimistö",
+        "continue": "Jatka"
+      },
+      "country": {
+        "sentence": "Asun maassa {blank}",
+        "field": "Maa",
+        "noMatch": "Maata ei löytynyt",
+        "saveFailed": "Maata ei voitu tallentaa. Yritä uudelleen."
+      },
+      "follow": {
+        "sentence": "Haluan seurata {blank}",
+        "field": "Juttu, jota seurata",
+        "pickOne": "Valitse se, jonka tarkoitat.",
+        "saveFailed": "Seuraamista ei voitu tallentaa. Kokeile toista.",
+        "sentenceMore": "Lisätään vielä yksi. Haluan seurata {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Meran ehdottama",
+        "sentence": "Minusta: {blank}",
+        "field": "Tieto itsestäsi",
+        "saveFailed": "Tätä tietoa ei voitu tallentaa. Yritä uudelleen.",
+        "sentenceMore": "Lisätään vielä yksi. Minusta: {blank}"
+      },
+      "sources": {
+        "sentence": "Julkaisut, joihin luotan: {blank}",
+        "field": "Julkaisu, jota luet",
+        "cantFind": "Etkö löydä lukemaasi julkaisua? Uusia lisätään koko ajan, ja voit pyytää sellaista sovelluksessa.",
+        "pickA11y": "Lisää {{name}} lähteisiisi",
+        "unpickA11y": "Poista {{name}} lähteistäsi",
+        "placeholder": "julkaisu"
+      },
+      "notify": {
+        "sentence": "Muistuta minua seuraamaan uutisia kello",
+        "add": "Lisää",
+        "addA11y": "Lisää aika",
+        "remove": "Poista {{time}}",
+        "hour": "Tunti",
+        "denied": "Ilmoitukset on poistettu käytöstä Mera Newsille puhelimen asetuksissa.",
+        "chipA11y": "{{time}}, muokkaa",
+        "chipEditingA11y": "{{time}}, muokataan"
+      },
+      "news": {
+        "world": "Muutama uutinen paikasta {{place}}",
+        "retry": "Yritä uudelleen",
+        "reading": "Mera lukee",
+        "stillReading": "Mera lukee vielä. Perustelut näkyvät Syötteessäsi.",
+        "moreInFeed": "Lisää uutisia sinulle Syötteessäsi.",
+        "readLater": "Voit lukea tämän ja muuta, kun olet käynyt aloituksen läpi.",
+        "aroundWorld": "ympäri maailman",
+        "heading": "Muutama otsikko",
+        "fetching": "Haetaan uutisia",
+        "scoring": "Pisteytetään artikkeleita",
+        "reasons": "Kirjoitetaan perusteluja",
+        "worldIntro": "Näin uutisesi tulevat näyttämään.",
+        "watchingStory": "Mera seuraa tätä aihetta puolestasi.",
+        "watchingNews": "Mera seuraa uutisia puolestasi."
+      },
+      "followIntro": {
+        "line": "Aloitetaan seuraamalla jotakin aihetta, niin Mera löytää siihen liittyvät artikkelit missä tahansa ne julkaistaankin.",
+        "continue": "Jatka"
+      },
+      "moments": {
+        "firstFollow": "Hienoa, seuraat ensimmäistä aihettasi!",
+        "firstFact": "Hienoa, lisäsit ensimmäisen faktasi!",
+        "secondFollow": "Hienoa, seuraat toista aihettasi!",
+        "secondFact": "Hienoa, lisäsit toisen faktasi!"
+      },
+      "factsIntro": {
+        "line": "Jotta löydät sinua kiinnostavia uutisia, joita et vielä etsi, lisätään muutama fakta sinusta.",
+        "continue": "Jatka"
+      },
+      "recap": {
+        "line": "Hienoa! Seuraat {{stories}} ja olet lisännyt {{facts}}. Voit lisätä faktoja tai seurata uusia aiheita napauttamalla Mera-painiketta missä tahansa sovelluksessa. Tehdään nyt kokemuksestasi vielä enemmän omasi.",
+        "stories_one": "{{count}} aihe",
+        "stories_other": "{{count}} aihetta",
+        "facts_one": "{{count}} fakta",
+        "facts_other": "{{count}} faktaa",
+        "continue": "Jatka"
+      },
+      "topics": {
+        "line": "Mera seuraa näitä puolestasi",
+        "thinking": "Mera etsii aiheita"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Ilmoitukset",
+    "permissionDenied": "Jos olet aiemmin estänyt ilmoitusluvat, sinun täytyy sallia ne laitteesi asetuksista.",
+    "openDeviceSettings": "Avaa laitteen asetukset",
+    "loadFailedTitle": "Lataus epäonnistui",
+    "loadFailedDescription": "Ilmoitusasetusten lataaminen epäonnistui.",
+    "permissionRequiredTitle": "Lupa tarvitaan",
+    "permissionRequiredDescription": "Ota ilmoitukset käyttöön laitteen Asetukset-sovelluksessa kohdassa Mera.",
+    "setupFailedTitle": "Asennus epäonnistui",
+    "setupFailedDescription": "Push-ilmoituksiin ei voitu rekisteröityä. Yritä uudelleen.",
+    "enabledTitle": "Ilmoitukset käytössä",
+    "enabledDescription": "Saat nyt henkilökohtaisia uutispäivityksiä!",
+    "disabledTitle": "Ilmoitukset pois käytöstä",
+    "disabledDescription": "Et enää saa push-ilmoituksia.",
+    "updateFailedTitle": "Päivitys epäonnistui",
+    "updateFailedDescription": "Ilmoitusten poistaminen käytöstä epäonnistui. Yritä uudelleen.",
+    "saveFailedTitle": "Tallennus epäonnistui",
+    "saveFailedDescription": "Asetustesi tallentaminen epäonnistui. Yritä uudelleen.",
+    "savedInline": "Tallennettu",
+    "selectedLabel": "Valittu",
+    "format24h": "24 h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Fakta poistettiin",
+    "factRemovedBody": "Mera ei löytänyt uutisaiheita lauseelle \"{{statement}}\", joten poistimme tämän faktan. Sitä ei enää käytetä chatissa eikä Syötteessäsi. Voit lisätä sen takaisin eri sanamuodolla.",
+    "factRemovedAction": "Lisää takaisin",
+    "factRemovedDraft": "Muista tämä minusta: {{statement}}"
+  },
+  "language": {
+    "title": "Kieli",
+    "restartRequired": "Sovellus on käynnistettävä uudelleen",
+    "restartDescription": "Sovellus täytyy käynnistää uudelleen, jotta kielen vaihto tulee voimaan.",
+    "restart": "Käynnistä uudelleen",
+    "later": "Myöhemmin",
+    "translationUnavailableTitle": "Käännös ei ole saatavilla",
+    "translationUnsupportedOnThisIos": "Tämä iOS-versiosi ei voi kääntää kielelle {{language}}, joten näytämme englanniksi. Päivittämällä iOS:n saat käännöksen käyttöön.",
+    "switchingCancel": "Peruuta kielen vaihto",
+    "switchFailedTitle": "Kielen vaihto kieleen {{language}} ei onnistunut",
+    "switchFailedBody": "Kielen {{language}} käännöspakettia ei voitu valmistella, joten käytät yhä kieltä {{previous}}. Paketti voi vielä latautua. Yritä hetken kuluttua uudelleen.",
+    "switchTimedOutBody": "Kielen {{language}} valmistelu kestää liian kauan, joten käytät yhä kieltä {{previous}}. Lataus voi valmistua taustalla. Yritä pian uudelleen.",
+    "switchUnsupportedBody": "Tämä iOS-versio ei voi kääntää kielelle {{language}}, joten käytät yhä kieltä {{previous}}.",
+    "switchDeviceUnsupportedBody": "Tämä laite ei voi kääntää uutisartikkeleita millekään kielelle, joten sovellus käyttää englantia. Kielellä {{language}} artikkelit jäisivät kääntämättä.",
+    "translationUnavailableOnThisDevice": "Tämä laite ei voi kääntää uutisartikkeleita kielelle {{language}}. Näytämme englanniksi.",
+    "phoneGuideBody": "Eikö artikkeleita käännetä kielellesi? Lisää ensin kieli puhelimesi asetuksissa.",
+    "phoneGuideWatch": "Watch"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Vahvista todennus",
+    "attestationVerifyButton": "Suorita vahvistus",
+    "attestationVerifying": "Vahvistetaan…",
+    "attestationRerun": "Suorita uudelleen",
+    "attestationVerdictFailed": "Vahvistus epäonnistui",
+    "attestationVerdictIncomplete": "Osittain vahvistettu",
+    "attestationVerdictVerified": "Vahvistettu",
+    "attestationVerdictFailedDetail": "Jokin ei täsmännyt. Datasi on yhä salattu, mutta laitteistoa ei voitu vahvistaa.",
+    "attestationVerdictIncompleteDetail": "Jokainen tekemämme tarkistus meni läpi. Osaa tarkistuksista ei tehdä lainkaan, ja ne on lueteltu alla tarkistamattomina.",
+    "attestationError": "Todennusraporttia ei voitu hakea. Tarkista yhteytesi ja yritä uudelleen.",
+    "attestationNotRunYet": "Ei vielä suoritettu.",
+    "attestationFailOpenNotice": "Nämä tulokset näytetään avoimuuden vuoksi, eivätkä ne vielä estä mitään.",
+    "attestationCheckQuoteStructure": "Quote on kunnossa oleva Intel TDX",
+    "attestationCheckReportDataKey": "Salausavain on sisällytetty quoteen",
+    "attestationCheckFreshness": "Quote on tuore (ei toistoa)",
+    "attestationCheckSigningAlgo": "Allekirjoitusalgoritmi vastaa avainta",
+    "attestationCheckQeReportSignature": "Intel on allekirjoittanut quoting-enclaven",
+    "attestationCheckAttestationKeyBinding": "Allekirjoitusavain on sidottu quoting-enclaveen",
+    "attestationCheckQuoteSignature": "Quoten allekirjoitus on voimassa",
+    "attestationCheckPckChain": "Intelin varmenneketju on voimassa",
+    "attestationCheckRootCaPin": "Ketju kiinnittyy Intelin juurivarmenteeseen",
+    "attestationCheckTcbStatus": "Alustan korjaustaso on ajan tasalla",
+    "attestationCheckGpuAttestation": "GPU-todennus",
+    "attestationNotCheckedLabel": "ei tarkistettu",
+    "attestationGpuNotice": "NVIDIAn allekirjoitettu tulos osoittaa, että aidot NVIDIA-GPUt vastasivat tähän tarkistukseen. Se ei osoita, että nämä GPUt ovat kiinni suojatussa laitteistossa.",
+    "attestationScopeNotice": "Tämä tarkistaa Meran tällä hetkellä käyttämän pilvi-tekoälyn. Tässä hyväksytty tulos ei kata kaikkia Meran tekemiä pyyntöjä.",
+    "title": "Mera-protokolla",
+    "webSearchTitle": "Verkkohaku chatissa",
+    "extractedMetadataPanelHeading": "Poimitut metatiedot",
+    "extractedMetadataEventTypeLabel": "Tapahtuman tyyppi",
+    "extractedMetadataPlacesLabel": "Paikat",
+    "extractedMetadataEntitiesLabel": "Kohteet",
+    "extractedMetadataCaption": "AI poimi tiedon, ei varmistettu tosiasia",
+    "ramLabel": "6 Gt+ RAM",
+    "iosVersion": "iOS 16 tai uudempi",
+    "androidVersion": "Android 10 tai uudempi",
+    "chipLabel": "A15-siru tai uudempi",
+    "modeUpdatedOnDeviceTitle": "Vaihdettu laitteelle",
+    "modeUpdatedOnDeviceDescription": "Mera AI toimii nyt puhelimellasi. Uutiset tulevat edelleen Meran palvelimilta.",
+    "modeUpdatedCloudTitle": "Vaihdettu pilveen",
+    "modeUpdatedCloudDescription": "Mera-protokolla käyttää nyt päästä päähän salattua pilvipäättelyä.",
+    "settingUpdateFailedTitle": "Päivitys epäonnistui",
+    "settingUpdateFailedDescription": "Käsittelytilan päivitys epäonnistui. Yritä uudelleen.",
+    "deleteFailedTitle": "Poistaminen ei onnistunut",
+    "deleteFailedDescription": "Mallia ei poistettu. Yritä uudelleen.",
+    "loadFailedDescription": "Mera-protokollan asetusten lataaminen epäonnistui.",
+    "loadFailedTitle": "Lataus epäonnistui",
+    "speedTitle": "Nopeus tällä laitteella",
+    "speedResetNote": "Mitattu viimeisimmän synkronoinnin aikana. Tyhjenee, kun sovellus käynnistyy uudelleen.",
+    "bgRefreshTitle": "Taustapäivitys",
+    "bgRefreshCloudIos": "Mera hakee uudet artikkelit, kun sovellus on suljettu, ja alkaa järjestää niitä puolestasi. Puhelin päättää, milloin tämä tapahtuu. Se ei välttämättä toimi virransäästötilassa tai jos taustapäivitys on pois päältä. Käyttää hieman akkua ja dataa sekä osan Meran päivittäisestä lukukiintiöstäsi. Tämä ei muuta varmuuskopiointia. Mitään ei jaeta sen enempää kuin Mera jo käyttää, kun sovellus on auki.",
+    "bgRefreshCloudAndroid": "Mera hakee uudet artikkelit, kun sovellus on suljettu, ja alkaa järjestää niitä puolestasi. Puhelin päättää, milloin tämä tapahtuu. Se ei välttämättä toimi, kun akunsäästö on päällä. Käyttää hieman akkua ja dataa sekä osan Meran päivittäisestä lukukiintiöstäsi. Tämä ei muuta varmuuskopiointia. Mitään ei jaeta sen enempää kuin Mera jo käyttää, kun sovellus on auki.",
+    "bgRefreshOnDevice": "Mera hakee uudet artikkelit, kun sovellus on suljettu. Puhelimesi järjestää ne, kun avaat sovelluksen. Käyttää hieman akkua ja dataa. Tämä ei muuta varmuuskopiointia.",
+    "cantRun": "Tämä puhelin ei pysty käyttämään sitä",
+    "chatGroup": "Keskustelu",
+    "encrypted": "Salattu. Mera ei voi lukea sitä.",
+    "webSearchShort": "Vain hakusanat lähtevät puhelimestasi Meran palvelimen kautta. Hakukone ei koskaan saa tietää, kuka olet.",
+    "whileClosed": "Kun Mera on suljettu",
+    "modelRowReady": "{{name}}, {{size}}, ladattu",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Lisenssi: Apache 2.0",
+    "downloadAction": "Lataa ({{size}})",
+    "downloadingOf": "Ladataan {{done}} / {{total}} Gt",
+    "cancelDownloadAction": "Peruuta lataus",
+    "tryAgain": "Yritä uudelleen",
+    "cellularTitle": "Ladataanko mobiilidatalla?",
+    "cellularBody": "Tämä käyttää {{size}} dataa.",
+    "cellularConfirm": "Lataa",
+    "cellularWait": "Odota Wi-Fiä",
+    "freeUpToDownload": "Vapauta {{size}} ladataksesi.",
+    "errorFinish": "Lataus ei valmistunut. Yritä uudelleen.",
+    "errorFile": "Osa latauksesta ei tullut perille oikein. Yritä uudelleen.",
+    "errorSpace": "Tilaa ei ole tarpeeksi. Vapauta {{size}} ja yritä uudelleen.",
+    "speedRanking": "Järjestys: {{seconds}} s per artikkeli",
+    "speedNotes": "Perustelut: {{seconds}} s per artikkeli",
+    "nativeDeviceNotEligible": "Tämä puhelin ei tue {{name}}-ominaisuutta.",
+    "nativeNotEnabled": "Ota {{name}} käyttöön asetuksista, jotta voit käyttää sitä.",
+    "nativeNotReady": "{{name}} on vielä valmisteluvaiheessa. Yritä myöhemmin uudelleen.",
+    "nativeAppLanguage": "{{name}} ei vielä tue Meran nykyistä kieltä.",
+    "nativeDeviceLanguage": "{{name}} ei vielä tue tämän puhelimen kieltä.",
+    "nativeOsTooOld": "{{name}} vaatii tämän puhelimen uudemman ohjelmistoversion.",
+    "nativeUnknown": "{{name}} ei ole tällä hetkellä saatavilla.",
+    "speedLoad": "Latausaika: {{seconds}} s",
+    "speedRefused_one": "{{name}} hylkäsi {{count}} pyynnön",
+    "speedRefused_other": "{{name}} hylkäsi {{count}} pyyntöä",
+    "modelsWaitingNative": "Mera käyttää Yksityistä pilveä, kunnes {{name}} on valmis.",
+    "relevanceTitle": "Meran relevanssimalli",
+    "modelQueued": "Odottaa latausta",
+    "deleteModelTitle": "Poistetaanko {{name}}?",
+    "deleteRelevanceBody": "Tämä poistaa sen ({{size}}) tästä puhelimesta. Mera käyttää Yksityistä pilveä.",
+    "nativeNeedsUpdate": "{{name}} vaatii järjestelmäpäivityksen. Tarkista päivitykset asetuksista.",
+    "builtInReady": "Valmis tällä puhelimella",
+    "builtInRequirement": "{{name}} tällä puhelimella",
+    "notesGroup": "Perustelut",
+    "skipNotesTitle": "Ohita perustelut",
+    "skipNotesHelp": "Mera järjestää uutisesi kirjoittamatta, miksi kukin artikkeli on syötteessäsi. Uudet artikkelit näkyvät nopeammin.",
+    "fallbackNoticeTitle": "Mera käyttää toistaiseksi Yksityistä pilveä",
+    "fallbackNoticeBody": "Käyttö tällä puhelimella ei ole saatavilla juuri nyt. Avaa asetukset ja sitten Mera-protokolla nähdäksesi syyn.",
+    "howRuns": "Näin Mera toimii",
+    "helpLabel": "Tietoa aiheesta {{topic}}",
+    "inUseCloud": "Mera käyttää Yksityistä pilveä, kunnes tämä on otettu käyttöön.",
+    "onPhoneIntro": "Mera AI toimii tällä puhelimella rajattomalla lukemisella.",
+    "stepModelTitle": "Mera AI tälle puhelimelle",
+    "stepOnTitle": "Suorita tällä puhelimella",
+    "stepChatTitle": "Mera-keskustelu",
+    "turnOn": "Ota käyttöön",
+    "chatInCloudTitle": "Käytä keskusteluun Yksityistä pilveä",
+    "chatInCloudNote": "Kykenevämpi malli keskusteluun, jossa on verkkohaku ja tosiasiatarkistukset. Se toimii Yksityisessä pilvessä salattuna, joten Mera ei voi lukea sitä. Syötteesi pysyy tällä puhelimella.",
+    "webSearchLine": "Vain hakusanat lähtevät puhelimestasi.",
+    "helpWebSearchOff": "Jos laitat tämän pois päältä, Mera-keskustelu ei hae verkosta.",
+    "skipNotesLine": "Uudet artikkelit näkyvät nopeammin.",
+    "bgRefreshLine": "Hakee uudet artikkelit, kun Mera on suljettu.",
+    "cantRunHelpTitle": "Mitä Tällä puhelimella vaatii",
+    "cantRunHelpIntro": "Tällä puhelimella vaatii kaikki nämä. Mera jatkaa toimintaansa Yksityisessä pilvessä.",
+    "thisPhoneValue": "Tämä puhelin: {{value}}",
+    "checkMet": "täyttyy",
+    "checkNotMet": "ei täyty",
+    "helpModesCloud": "Yksityinen pilvi: Mera AI toimii turvallisilla palvelimilla salattuna, joten Mera ei voi lukea tietojasi. Tilauksesi määrittää, kuinka paljon Mera lukee päivittäin.",
+    "helpModesPhone": "Tällä puhelimella: Mera AI toimii puhelimellasi, ja lukeminen on rajatonta. Uutiset tulevat edelleen Meran palvelimilta. Tämä on beta-vaiheessa.",
+    "helpModesVerify": "Vahvista todistus tarkistaa pilven raportin Intelin allekirjoituksen ja sen, että datasi on salattu raportin avaimella.",
+    "attestationCheckDeployedSoftware": "Välityspalvelin vastaa NEARin julkista kokoonpanoa",
+    "attestationDeployedSoftwareNotice": "Tämä näyttää, minkä välityspalvelinkuvan NEAR sanoo asentaneensa. Se ei näytä, mitä ohjelmisto tekee tiedoillasi.",
+    "attestationStatusPassed": "läpäisty",
+    "attestationStatusFailed": "epäonnistui",
+    "attestationModelError": "Tämän mallin raporttia ei voitu hakea.",
+    "attestationDetailsTitle": "Tiedot",
+    "attestationDetailCheckedAt": "Tarkistettu",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Salausavain",
+    "attestationDetailAlgorithm": "Algoritmi",
+    "attestationDetailComposeHash": "Compose-tiiviste",
+    "attestationDetailOsImageHash": "Käyttöjärjestelmän kuvan tiiviste (raportoitu, ei tarkistettu)",
+    "attestationDetailPatchLevel": "Alustan korjaustaso",
+    "attestationDetailGpuCount": "GPU:t",
+    "attestationDetailProxyImage": "Välityspalvelimen kuva",
+    "attestationDetailComposeFile": "Compose-tiedosto",
+    "attestationDetailComposeTag": "Compose-tunniste",
+    "attestationDetailComposeCommit": "Compose-commit",
+    "attestationCopyDetails": "Kopioi tiedot",
+    "attestationCopied": "Kopioitu",
+    "providers": {
+      "openA11y": "Avaa {{provider}}-sivusto"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Vie lukuhistoria",
+    "exportHistoryDescription": "Viimeiset 30 päivää JSON-muodossa: artikkelit, julkaisut ja keskimääräinen aika julkaisusta lukemiseen",
+    "exportHistorySubject": "Meran lukuhistoriani (JSON)",
+    "exporting": "Viedään…",
+    "exportHistoryEmptyTitle": "Ei vietävää vielä",
+    "exportHistoryEmptyDescription": "Et ole lukenut yhtään artikkelia viimeisen 30 päivän aikana.",
+    "factsModalDescription": "Tyhjentää lisäämäsi faktat ja niistä luodut aiheet. Faktoihisi tallennetut paikat poistuvat myös. Itse lisäämäsi paikat jäävät. Faktasi tallennetaan tälle laitteelle, eivät Meran palvelimille. Aihelauseet lähetetään uutisia haettaessa ja tallennetaan palvelimillemme ilman käyttäjätunnusta, joten niistä ei voi päätellä, että ne olivat sinun. Myös uutissyötteesi tyhjennetään, koska se rakentuu näistä aiheista.",
+    "viewingHistoryModalDescription": "Tyhjentää paikallisen lokin avaamistasi artikkeleista. Lähteet-välilehden kortti \"Julkaisut, joita olet lukenut\" ja julkaisukohtainen historia nollautuvat. Lukemasi jutut voivat ilmestyä uudelleen syötteeseesi. Mitään muuta ei muuteta, eikä palvelindataan kosketa, sillä Meran palvelimilla tätä dataa ei ole koskaan ollut.",
+    "deletedTitle": "Tiedot poistettu",
+    "deletedDescription": "Valitut tiedot on tyhjennetty onnistuneesti.",
+    "errorTitle": "Virhe",
+    "errorDescription": "Tietojen poistaminen epäonnistui. Yritä uudelleen.",
+    "keeps": {
+      "title": "Mitä Mera säilyttää sinusta",
+      "plan": "Tilauksesi. App Storen tai Google Playn laskutustiedot säilytetään niin kauan kuin laki vaatii.",
+      "signInRecordIos": "Tämän puhelimen kirjautumistieto, joka poistetaan tilisi mukana. Applen tarkistusta siitä, että sovellus on aito, ei säilytetä.",
+      "signInRecordAndroid": "Tämän puhelimen kirjautumistieto, ei puhelimesi tunnusta, joka poistetaan tilisi mukana. Googlen tarkistusta siitä, että sovellus on aito, ei säilytetä.",
+      "signInRecordGeneric": "Tämän puhelimen kirjautumistieto, joka poistetaan tilisi mukana. Applen tai Googlen tarkistusta siitä, että sovellus on aito, ei säilytetä.",
+      "usage": "Kuinka paljon salattua tekstiä Mera on lähettänyt sinulle luettavaksi päivittäin ja kuinka monessa pyynnössä (ei itse tekstiä), kuinka monta artikkelia on lähetetty tälle puhelimelle päivittäin, milloin olet saavuttanut tilauksesi päivittäisen lukurajan ja mitä päiviä olet käyttänyt Meraa. Säilytetään 90 päivää. Kirjautumisissa ei tallenneta IP-osoitetta eikä selaintietoja.",
+      "topics": "Aihelauseet, tallennettuna pelkällä tekstillään ilman mitään, mikä liittäisi ne sinuun, ja poistetaan 14 päivän käyttämättömyyden jälkeen.",
+      "privacyLink": "Lue tietosuojakäytäntö"
+    },
+    "backupHint": "Salattu kopio, jotta uusi puhelin ei lähde nollasta",
+    "clearHistoryHint": "Tällä puhelimella",
+    "clearHistoryTitle": "Tyhjennä lukuhistoria",
+    "clearProfileHint": "Faktasi, niiden aiheet ja niihin tallennetut paikat",
+    "clearProfileTitle": "Tyhjennä profiili",
+    "deleteAccountHint": "Tilisi ja kaikki, minkä Mera säilyttää tällä puhelimella. Kaupan tilaus jatkuu, kunnes peruutat sen App Storessa tai Google Playssa. Tätä ei voi perua.",
+    "deleteGroup": "Poista",
+    "exportHint": "Viimeiset 30 päivää JSON-muodossa",
+    "intro": "Varmuuskopioi Meran tälle puhelimelle tallentama data, tarkastele sitä, vie se mukanasi tai poista se.",
+    "lookAndTake": "Tarkastele ja vie",
+    "askBeforeTopicDelete": "Kysy ennen aiheen poistamista",
+    "askBeforeTopicDeleteHint": "Mera pyytää vahvistuksen joka kerta, kun poistat aiheen yhdestä faktoistasi.",
+    "exportHistoryWindowNote_one": "Tämä vienti kattaa vain viimeisen {{count}} päivän lukemisen. Vanhemmat merkinnät poistetaan tältä laitteelta automaattisesti, eikä niitä ole koskaan lähetetty Meran palvelimille.",
+    "exportHistoryWindowNote_other": "Tämä vienti kattaa vain viimeisen {{count}} päivän lukemisen. Vanhemmat merkinnät poistetaan tältä laitteelta automaattisesti, eikä niitä ole koskaan lähetetty Meran palvelimille.",
+    "meterTitle": "Tiedot tällä puhelimella",
+    "meterLine": "Mera käyttää {{used}}. {{free}} on vapaana tällä puhelimella.",
+    "meterUsedOnly": "Mera käyttää {{used}}.",
+    "meterDatabase": "Artikkelit ja profiili",
+    "meterBackup": "Varmuuskopio"
+  },
+  "backup": {
+    "title": "Varmuuskopio",
+    "errorTitle": "Jotain meni pieleen",
+    "errorDescription": "Se ei onnistunut. Tarkista yhteytesi ja yritä uudelleen.",
+    "working": "Työstetään…",
+    "continue": "Jatka",
+    "offDescription": "Salattu kopio profiilistasi, tallennetuista artikkeleista ja historiasta, jotta uusi puhelin ei lähde nollasta. Vain palautuskoodisi avaa sen.",
+    "adoptTitle": "Anna palautuskoodisi",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Tuo koodi ei ole oikein",
+    "codeWrong": "Tarkista se uudelleen. Jokainen merkki on tärkeä, paitsi välilyönnit ja isot kirjaimet.",
+    "codeTitle": "Palautuskoodisi",
+    "codeDescription": "Kirjoita tämä muistiin ja säilytä turvallisessa paikassa. Se on ainoa asia, joka voi avata varmuuskopiosi. Jos kadotat sen, kukaan ei voi palauttaa tietojasi, emme mekään.",
+    "shareCode": "Jaa tai tallenna koodi",
+    "codeSaved": "Olen tallentanut palautuskoodini",
+    "whereTitle": "Mihin tallennetaan",
+    "whereDescription": "Kopio on joka tapauksessa salattu. Tämä päättää vain, kuka sen tallentaa.",
+    "icloud": "iCloud",
+    "icloudReady": "Käyttää iCloud-tallennustilaasi",
+    "icloudUnavailable": "Kirjaudu iCloudiin tällä laitteella, jotta voit käyttää tätä",
+    "icloudHiddenFolder": "Tämän sovelluksen yksityisessä iCloud-tallennustilassa, ei iCloud Drive -tiedostoissasi",
+    "drive": "Google Drive",
+    "driveReady": "Käyttää Google Drive -tallennustilaasi",
+    "driveConnect": "Napauta yhdistääksesi Google-tilisi",
+    "driveHiddenFolder": "Driven piilotetussa sovellustallennustilassa. Et näe sitä tiedostojesi joukossa, vain Drive-asetuksissa kohdassa Hallitse sovelluksia.",
+    "driveFailedTitle": "Google Drivea ei voitu yhdistää",
+    "driveFailed": "Google ei voinut kirjata sinua sisään. Yritä hetken päästä uudelleen.",
+    "driveMisconfigured": "Google-kirjautumista ei ole määritetty tälle sovelluksen versiolle.",
+    "drivePlayServices": "Tämä laite tarvitsee ajantasaiset Google Play -palvelut, jotta Drivea voi käyttää.",
+    "whenTitle": "Kuinka usein",
+    "cadence": {
+      "off": "Pois",
+      "daily": "Joka päivä",
+      "weekly": "Joka viikko",
+      "manual": "Vain kun napautan"
+    },
+    "cadenceHint": {
+      "daily": "Noin kerran päivässä, yleensä yöllä",
+      "weekly": "Noin kerran viikossa, yleensä yöllä",
+      "manual": "Mikään ei käynnisty itsestään"
+    },
+    "statusProvider": "Varmuuskopioidaan palveluun {{provider}}",
+    "statusLast": "Viimeisin varmuuskopio {{when}}",
+    "statusNever": "Varmuuskopiota ei ole vielä tallennettu",
+    "statusStale": "Viimeisin varmuuskopiosi on {{days}} päivän vanha. Tallenna uusi kopio.",
+    "runNow": "Varmuuskopioi nyt",
+    "runNowHint": "Käytä tätä, jos automaattista varmuuskopiota ei ole ajettu",
+    "restore": "Palauta varmuuskopiosta",
+    "restoreEmpty": "Varmuuskopioita ei löytynyt täältä. Jos käytit aiemmin toista Google-tiliä tai iCloud-tiliä, kirjaudu sisään sillä.",
+    "restoreConfirmTitle": "Korvataanko tämän laitteen tiedot?",
+    "restoreConfirmDescription": "Faktasi, aiheesi, tallennetut artikkelit ja lukuhistoriasi tällä puhelimella korvataan varmuuskopion sisällöllä. Keskustelusi pysyvät ennallaan. Tätä ei voi perua. Tilisi ja tilauksesi eivät muutu.",
+    "restoreConfirmAction": "Korvaa",
+    "turnOff": "Sammuta varmuuskopiointi",
+    "turnOffConfirm": "Varmuuskopiointi pysähtyy ja tämä laite unohtaa palautuskoodisi. Jo tallennetut kopiot pysyvät paikoillaan, ja niiden avaamiseen tarvitset muistiin kirjoittamasi koodin.",
+    "turnOffAction": "Sammuta",
+    "doneTitle": "Varmuuskopiointi valmis",
+    "doneDescription_one": "{{count}} kohde tallennettu.",
+    "doneDescription_other": "{{count}} kohdetta tallennettu.",
+    "restoredTitle": "Palautus valmis",
+    "restoredDescription_one": "{{count}} kohde palautettu tähän laitteeseen.",
+    "restoredDescription_other": "{{count}} kohdetta palautettu tähän laitteeseen.",
+    "backgroundRestricted": "Taustapäivitys on pois päältä, joten varmuuskopiot eivät voi käynnistyä itsestään. Käytä Varmuuskopioi nyt -toimintoa tai ota taustapäivitys käyttöön laitteen asetuksista.",
+    "restoreWhereTitle": "Missä varmuuskopiosi on",
+    "restoreWhereDescription": "Valitse, mihin tallensit sen. Näet, mitä siellä on, ennen kuin mitään korvataan.",
+    "restartNeeded": "Tietosi ovat palautettu. Sulje sovellus ja avaa se uudelleen nähdäksesi ne.",
+    "statusFromCloud": "Viimeisin varmuuskopio {{when}}, löytyy palvelusta {{provider}}",
+    "statusFailed": "Viimeisin varmuuskopio epäonnistui {{when}}",
+    "accepted": "Hyväksytty",
+    "change": "Muuta",
+    "codeSavedHint": "Tallennettu. Napauta Näytä nähdäksesi sen uudelleen.",
+    "finish": "Viimeistele asetukset",
+    "foundDate": "Varmuuskopio päivältä {{date}}",
+    "foundIn": "Löytyy kohteesta {{place}}",
+    "restoreBody": "Uusi puhelin? Palauta aiemmin tekemäsi varmuuskopio. Tarvitset siihen palautuskoodin.",
+    "restoreCodeHint": "Koodi, jonka kirjoitit muistiin varmuuskopion asetuksia tehdessäsi.",
+    "restoreReplaces": "Korvaa tämän puhelimen profiilin, tallennetut artikkelit ja historian.",
+    "restoringHint": "Pidä Mera auki Wi-Fi-yhteydellä. Tämä kestää minuutin tai kaksi.",
+    "restoringTitle": "Palautetaan tietojasi",
+    "schedule": "Aikataulu: {{cadence}}",
+    "show": "Näytä",
+    "startRestoring": "Aloita palautus",
+    "stepSaved": "Tallennettu",
+    "where": "Missä",
+    "restoreSourceIcloud": "Tämän iCloudin kanssa kirjautuneella iPhonella tehdyt varmuuskopiot",
+    "restoreSourceDrive": "Millä tahansa puhelimella tehdyt varmuuskopiot, iPhone tai Android"
+  },
+  "preferences": {
+    "notifications": "Ilmoitukset",
+    "meraProtocol": "Mera-protokolla",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "termsOfService": "Käyttöehdot",
+    "contentPolicy": "Sisältökäytäntö",
+    "support": "Ota yhteyttä tukeen",
+    "faq": "UKK",
+    "reportBug": "Ilmoita virheestä",
+    "deleteAccount": "Poista tili",
+    "logout": "Kirjaudu ulos",
+    "signOutModalTitle": "Kirjaudu ulos",
+    "signOutConfirm": "Uloskirjautuminen poistaa kaiken tältä laitteelta: tallennetut artikkelit, lukuhistorian, seurattavat aiheet ja personoinnin. Sinun täytyy kirjautua uudelleen käyttääksesi Meraa.",
+    "signOut": "Kirjaudu ulos",
+    "continue": "Jatka",
+    "finalConfirmation": "Viimeinen vahvistus",
+    "absolutelySure": "Oletko varma?",
+    "yesDeleteAccount": "Kyllä, poista tili",
+    "deletionFailedTitle": "Poisto epäonnistui",
+    "deletionFailedDescription": "Tilisi poistamisessa tapahtui virhe. Yritä uudelleen.",
+    "deleteAccountConfirmGrace": "Tilisi poistetaan pysyvästi 30 päivän kuluttua. Tämä puhelin ei voi kirjautua siihen enää. Tätä ei voi perua.",
+    "deleteAccountWarningGrace": "⚠️ 30 päivän kuluttua tilisi tiedot poistetaan pysyvästi. Laskutustiedot säilytetään kahdeksan vuotta niiden viimeisimmästä muutoksesta kirjanpitoa varten. Tätä ei voi perua.",
+    "finalConfirmationBodyGrace": "Tämä ajastaa tilisi pysyvän poiston 30 päivän päähän.",
+    "accountDeletionScheduledTitle": "Poisto ajastettu",
+    "accountDeletionScheduledDescription": "Tilisi poistetaan pysyvästi 30 päivän kuluttua.",
+    "signedOutTitle": "Kirjauduttu ulos",
+    "signedOutDescription": "Sinut on kirjattu ulos.",
+    "logoutFailedTitle": "Uloskirjautuminen epäonnistui",
+    "logoutFailedDescription": "Uloskirjautumisessa tapahtui virhe. Yritä uudelleen.",
+    "rateApp": "Arvioi Mera News"
+  },
+  "settings": {
+    "groupHelp": "Ohje",
+    "groupAccount": "Tili",
+    "languageRow": "Kieli"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Tieto poistettu",
+    "factDeletedDescription": "Tieto ja sen seurattavat aiheet on poistettu.",
+    "deleteFailedTitle": "Poisto epäonnistui",
+    "deleteFailedDescription": "Tietoa ei voitu poistaa. Yritä uudelleen.",
+    "deleteFactTitle": "Poista tieto",
+    "deleteFactConfirm": "Haluatko varmasti poistaa tämän tiedon?",
+    "deleteFactWarning": "Sen aiheet ja niiden löytämät uutiset poistuvat myös, eikä Mera etsi enää uutisia siitä.",
+    "yesDelete": "Kyllä, poista",
+    "addTopic": "Lisää aihe",
+    "addTopicDescription": "Kirjoita aihe, jota haluat seurata tälle tiedolle. Sovellus etsii uutisia aiheesi perusteella ja arvioi niiden merkityksen tiedon pohjalta.",
+    "addTopicPlaceholder": "esim. tekoälysääntely Euroopassa",
+    "adding": "Lisätään...",
+    "generateMoreTopicsFailedTitle": "Aiheiden luonti epäonnistui",
+    "generateMoreTopicsFailedDescription": "Uusia aiheita ei voitu luoda. Yritä uudelleen.",
+    "starterPlan": "Aloitussuunnitelma",
+    "individualPlan": "Yksittäisen käyttäjän suunnitelma",
+    "professionalPlan": "Ammattilaissuunnitelma",
+    "retryTopicGeneration": "Yritä uudelleen"
+  },
+  "errors": {
+    "somethingWentWrong": "Jotain meni pieleen",
+    "unexpectedError": "Tapahtui odottamaton virhe. Yritä uudelleen.",
+    "failedToLoad": "Lataaminen epäonnistui",
+    "errorLoadingContent": "Virhe sisällön latauksessa",
+    "networkError": "Palvelimeen ei saada yhteyttä. Tarkista yhteytesi ja yritä uudelleen.",
+    "feedError": "Syötettä ei voitu ladata. Yritä uudelleen.",
+    "accountRestricted": "Tili rajoitettu",
+    "accountRestrictedDescription": "Tiliäsi on rajoitettu. Ota yhteyttä tukeen.",
+    "scoring": {
+      "offline": {
+        "title": "Olet offline-tilassa",
+        "message": "Emme saa yhteyttä palvelimeen, joka valitsee uutisia sinulle. Tarkista yhteytesi: syötteesi päivittyy itsestään, kun yhteys palaa."
+      },
+      "server": {
+        "title": "Palvelu ei ole käytettävissä",
+        "message": "Emme saaneet yhteyttä uutispalveluun. Tämä kestää yleensä vain hetken: yritämme edelleen ja syötteesi päivittyy itsestään."
+      },
+      "generic": {
+        "title": "Syötettä ei voitu päivittää",
+        "message": "Uutisia valitessa tapahtui jotain pielessä. Yritämme edelleen: vedä alas päivittääksesi, jos ongelma jatkuu."
+      }
+    },
+    "accountRestrictedContact": "Lähetä viesti tukeen",
+    "networkErrorBody": "Yhteyttä ei saatu. Tarkista internet-yhteytesi.",
+    "networkErrorTitle": "Verkkovirhe"
+  },
+  "download": {
+    "modelDownloading": "Ladataan Mera-malleja",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Lataus valmis",
+    "failedTitle": "Lataus epäonnistui",
+    "failedConnection": "Tarkista yhteytesi ja yritä uudelleen.",
+    "failedServer": "Latauspalvelimessa oli ongelma. Yritä myöhemmin uudelleen.",
+    "failedDamaged": "Lataus vioittui. Yritä uudelleen.",
+    "onDeviceReady": "Mera toimii nyt tässä puhelimessa.",
+    "failedSpace": "Puhelimessa ei ole tarpeeksi tilaa. Vapauta tilaa ja yritä uudelleen.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Meran merkityksellisyysmalli on nyt tässä puhelimessa."
+  },
+  "chat": {
+    "startingChat": "Aloitetaan keskustelua...",
+    "loadingModel": "Ladataan tekoälymallia...",
+    "loadingModelProgress": "Ladataan tekoälymallia... {{percent}} %",
+    "reloadingModel": "Ladataan tekoälymallia uudelleen... {{percent}} %",
+    "inferenceError": "Meran päättelypalveluun ei saada juuri nyt yhteyttä. Yritä hetken kuluttua uudelleen.",
+    "send": "Lähetä",
+    "streamingLabels": {
+      "adaptingFeed": "Sovitetaan syötettä",
+      "analyzing": "Analysoidaan",
+      "buildingProfile": "Rakennetaan profiilia",
+      "calibrating": "Kalibroidaan",
+      "connectingDots": "Yhdistellään palasia",
+      "contextualizing": "Asetetaan asiayhteyteen",
+      "detectingPatterns": "Tunnistetaan kaavoja",
+      "discoveringThemes": "Etsitään teemoja",
+      "evaluatingSignals": "Arvioidaan signaaleja",
+      "learningPreferences": "Opitaan mieltymyksiä",
+      "mappingInterests": "Kartoitetaan kiinnostuksia",
+      "optimizing": "Optimoidaan",
+      "personalizing": "Personoidaan",
+      "processing": "Käsitellään",
+      "refiningTaste": "Hienosäädetään makua",
+      "synthesizing": "Yhdistetään tietoa",
+      "tuningRelevance": "Viritetään merkityksellisyyttä",
+      "understanding": "Ymmärretään",
+      "updatingModel": "Päivitetään mallia",
+      "weighingTopics": "Punnitaan aiheita"
+    },
+    "hideKeyboard": "Piilota näppäimistö",
+    "stop": "Pysäytä",
+    "stopped": "Pysäytetty",
+    "replyLeakFallback": "Selvä. Haluatko lisätä vielä jotain?",
+    "replyProcessFallback": "Anteeksi, en saanut tätä käsiteltyä. Voisitko sanoa sen uudelleen?",
+    "cloudOnlyNotice": "Tämä vaatii Meran yksityisen pilven. Voit vaihtaa asetuksista kohdasta Mera-protokolla.",
+    "onDeviceBetaNote": "Tämä puhelin on Beta-vaiheessa, joten vastaukset voivat olla hitaampia tai epätarkempia.",
+    "statusWarming": "Lämmitetään",
+    "statusReady": "Valmis",
+    "statusError": "Virhe",
+    "turnNoAnswer": "En pystynyt siihen. Kokeile kysyä toisin.",
+    "turnFailed": "Tämä ei valmistunut. Yritä uudelleen.",
+    "tryingAgain": "Yritetään uudelleen",
+    "factRemovedLine": "Poistin tiedon {{facts}}, koska en löytänyt uutisaiheita. Mitä haluaisit minun tallentavan sen sijaan?",
+    "turnInterrupted": "Meran vastaus pysähtyi, kun poistuit sovelluksesta.",
+    "replyUnfinished": "Ei valmis"
+  },
+  "personaChat": {
+    "introMessage": "Hei, olen Mera.\n\nKerro elämästäsi: missä asut, mitä teet ja keistä välität. Etsin uutiset, jotka koskevat sinua. Muut asiat, joista haluat kuulla, voin seurata juttuina.\n\nKerro niin paljon tai vähän kuin haluat. Kertomasi pysyy tässä puhelimessa. Sinun lisäksesi kukaan ei pääse käsiksi tietoihisi."
+  },
+  "floatingChat": {
+    "close": "Sulje",
+    "title": "Mera",
+    "aboutThisStory": "TIETOJA TÄSTÄ JUTUSTA",
+    "earlierConversation": "Aiempi keskustelu",
+    "factSavedTitle": "Tallennettu persoonaasi",
+    "factDeletedTitle": "Poistettu persoonastasi",
+    "factUpdatedTitle": "Mieltymykset päivitetty",
+    "chipAddLocation": "Lisää asuinpaikkani",
+    "chipAddLocationMessage": "Haluan kertoa, missä asun",
+    "chipShowFacts": "Näytä tietoni",
+    "chipShowFactsMessage": "Mitä tiedät minusta tällä hetkellä?",
+    "chipHelpSetup": "Auta minua asetuksissa",
+    "chipHelpSetupMessage": "Auta minua määrittämään persoonani",
+    "chipDataHandling": "Miten tietojani käsitellään?",
+    "chipDataHandlingMessage": "Miten Mera käsittelee tietojani?",
+    "newChat": "Uusi keskustelu",
+    "inputPlaceholder": "Kirjoita viesti...",
+    "viewPreviousMessages": "Näytä aiemmat viestit",
+    "requestUnblock": {
+      "button": "Pyydä avausta",
+      "pendingButton": "Odottaa tarkistusta",
+      "refreshButton": "Päivitä",
+      "modalTitle": "Pyydä tilin avaamista",
+      "warningText": "Tämän eston aiheuttanut keskusteluhistoria lähetetään tiimillemme tarkistettavaksi. Jos rikkomus todetaan vakavaksi, tilisi voidaan sulkea. Kerro alla, mitä tapahtui.",
+      "feedbackPlaceholder": "Kerro, mitä tapahtui ja miksi tilisi pitäisi avata...",
+      "submit": "Lähetä pyyntö",
+      "submitting": "Lähetetään...",
+      "submittedConfirmation": "Pyyntösi on lähetetty ja odottaa tarkistusta. Tarkistamme tilasi uudelleen, kun napautat Päivitä.",
+      "alreadyPending": "Sinulla on jo avauspyyntö odottamassa tarkistusta.",
+      "error": "Pyyntöäsi ei voitu lähettää. Yritä uudelleen."
+    },
+    "topicGenFailed": "Aiheiden luominen ei onnistunut.",
+    "topicGenRetry": "Yritä uudelleen",
+    "aiUsageNoticeGeneral": "Mera voi tehdä virheitä, joten tarkista tärkeät asiat.",
+    "factDeletePendingTitle": "Poistetaan persoonastasi",
+    "saveAsWritten": "Tallenna kirjoittamallani tavalla",
+    "factDeleteRemove": "Poista",
+    "factDeleteKeep": "Säilytä",
+    "factDeleteKept": "Mitään ei poistettu.",
+    "topicsSavedHint": "Aiheet tallennettu! Kerro lisää elämästäsi tai napauta {{close}} aloittaaksesi tutustumisen.",
+    "guidelinesAfter": ". Jos se havaitsee väärinkäyttöä, se keskeyttää tilisi, kunnes pyydät tarkistusta.",
+    "guidelinesBefore": "Puhut Meran kanssa, joka on tekoäly, ei ihminen. Mera noudattaa ",
+    "guidelinesLink": "sisältöohjeita",
+    "aiSubtitle": "Tekoäly, ei ihminen",
+    "aboutTitle": "Tietoja Merasta",
+    "mayMistakes": "Mera voi tehdä virheitä, joten tarkista tärkeät uutiset lähteestä.",
+    "cardWaitingHint": "Napauta yllä olevaa vaihtoehtoa tai kirjoita kyllä",
+    "cardCancelled": "Selvä, mitään ei muuttunut",
+    "changeUndone": "Peruttu",
+    "cardTapHint": "Napauta yllä olevaa vaihtoehtoa."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "En halua tämäntyyppisiä artikkeleita: \"{{title}}\". Auta minua säätämään ehdotuksiani.",
+    "intro": "Mitä voin tehdä puolestasi? Voin selittää, miksi sait tämän ehdotuksen, tai auttaa saamaan parempia.",
+    "introArticle": "Mitä voin tehdä puolestasi? Voin auttaa säätämään uutisehdotuksiasi tämän artikkelin perusteella.",
+    "introLikeTuning": "Tykkäsit tästä jutusta. Kerro lisää, niin säädän syötettäsi.",
+    "introDislikeTuning": "Tämä juttu ei miellyttänyt sinua. Kerro miksi, niin säädän syötettäsi.",
+    "chipWhy": "Miksi sain tämän ehdotuksen?",
+    "chipWhyMessage": "Miksi sain tämän ehdotuksen?",
+    "chipDontWant": "En halua tätä ehdotusta",
+    "chipDontWantMessage": "En halua tätä ehdotusta. Mitä pitäisi muuttaa, jotta en saa tämäntyyppisiä artikkeleita?",
+    "chipMoreLikeThis": "Haluan lisää tällaista",
+    "chipMoreLikeThisMessage": "Haluan lisää tämänkaltaisia artikkeleita. Pitäisikö minun lisätä jotain profiiliini, vai seurata tätä aiheena?",
+    "proposalTitle": "Ehdotetut muutokset",
+    "expectedEffects": "Odotettu vaikutus",
+    "proposalConfirm": "Kyllä, tee se",
+    "proposalCancel": "Ei nyt",
+    "proposalApplied": "Muutokset otettu käyttöön",
+    "proposalCancelled": "Peruttu",
+    "proposalExpired": "Tämä ehdotus ei ole enää voimassa",
+    "actionAddFact": "Lisää tieto",
+    "actionUpdateFact": "Päivitä tieto",
+    "actionDeleteFact": "Poista tieto",
+    "actionAddTopics": "Lisää aiheita",
+    "actionRemoveTopics": "Poista aiheita",
+    "actionFeatureRequest": "Lähetä ominaisuustoive Mera-tiimille",
+    "actionShowLessTopic": "Näytä vähemmän aiheesta",
+    "actionShowMoreTopic": "Näytä enemmän aiheesta",
+    "actionDownRank": "Laske aiheen sijoitusta",
+    "actionPublicationBoost": "Merkitse julkaisu suositelluksi",
+    "actionPublicationDeprioritize": "Näytä vähemmän julkaisusta",
+    "actionPublicationMute": "Merkitse julkaisu ei-suositelluksi",
+    "actionSourceScopeBoost": "Suosi lähteitä maasta",
+    "actionSourceScopeDeprioritize": "Näytä vähemmän maan lähteistä",
+    "actionSuppress": "Suodata pois ilmaus",
+    "actionPinTopic": "Kiinnitä aihe",
+    "actionUnpinTopic": "Irrota aihe",
+    "actionRetireTopic": "Poista aihe käytöstä",
+    "actionRetireSuppression": "Poista suodatin",
+    "chooseOneHint": "Valitse yksi vaihtoehto",
+    "actionSetFactPlaces": "Muuta, mistä tämän uutiset tulevat"
+  },
+  "publicationVisits": {
+    "badge_one": "Olet vieraillut {{publication}}-sivustolla kerran viimeisen 30 päivän aikana",
+    "badge_other": "Olet vieraillut {{publication}}-sivustolla {{count}} kertaa viimeisen 30 päivän aikana",
+    "tooltipA11y": "Tietoa lukuhistoriasta",
+    "tooltipIntro": "Mera seuraa lukutottumuksiasi puolestasi. Tieto tallennetaan laitteellesi, eikä Meran palvelimet koskaan näe sitä.",
+    "tooltipLink": "Katso kaikki lukuhistoriasi täältä."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Tallennettu",
+    "removedToastTitle": "Poistettu",
+    "saveAction": "Tallenna",
+    "removeAction": "Poista tallennetuista",
+    "savedToastMessage": "Lisätty kohtaan Lue myöhemmin",
+    "removedToastMessage": "Poistettu tallennetuista",
+    "emptyTitle": "Ei vielä tallennettuja",
+    "archiveAction": "Arkistoi",
+    "moveToArchive": "Siirrä arkistoon",
+    "moveToReadLater": "Siirrä kohtaan Lue myöhemmin",
+    "movedToArchive": "Siirretty arkistoon",
+    "movedToReadLater": "Siirretty kohtaan Lue myöhemmin",
+    "archivedToastMessage": "Lisätty arkistoon",
+    "removeShort": "Poista"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Päivitys vaaditaan",
+    "updateRequiredBody": "Päivitä Mera uusimpaan versioon jatkaaksesi.",
+    "updateCta": "Päivitä"
+  },
+  "feedback": {
+    "submitButtonLabel": "Lähetä",
+    "cancelButtonLabel": "Peruuta",
+    "messageLabel": "Kuvaus",
+    "messagePlaceholder": "Mikä on vika? Mitä odotit?",
+    "isRequiredLabel": "(pakollinen)",
+    "successMessageText": "Kiitos palautteestasi!",
+    "addScreenshotButtonLabel": "Lisää kuvakaappaus",
+    "removeScreenshotButtonLabel": "Poista kuvakaappaus",
+    "captureScreenshotButtonLabel": "Ota kuvakaappaus",
+    "errorTitle": "Virhe",
+    "formError": "Täytä kaikki pakolliset kentät.",
+    "captureScreenshotError": "Kuvakaappauksen ottaminen epäonnistui.",
+    "genericError": "Palautteen lähettäminen ei onnistunut odottamattoman virheen vuoksi."
+  },
+  "observability": {
+    "title": "Havainnointi",
+    "noteTitle": "Tietosi, laitteellasi",
+    "noteBody": "Tämä näkymä lukee Meran laitteen tietokantaa suoraan. Se on data, josta syöte rakentuu, ja se on näkyvissä seurantaa ja vianetsintää varten. Meran palvelimet eivät tallenna tietojasi, lukuhistoriaasi tai niistä tehtyjä ehdotuksia.",
+    "noteExceptions": "Poikkeukset: tilisi profiili (kirjautuminen, paketti, ilmoitukset, kieli) synkronoidaan Meran tilillesi, vastaukset, jotka lähetät Meran tiimille, säilytetään sen mukana, ja kun pilvi-tekoäly on käytössä, tietosi salataan tällä laitteella ennen niiden lähettämistä pisteytystä ja aihetarkistuksia varten.",
+    "noteFooter": "Tässä näkyvät arvot ovat raakoja ja diagnostisia. Syötteen rivit tyhjenevät itsestään 48 tunnin kuluttua. Voit poistaa tietosi, syötteen välimuistin ja katseluhistorian kohdasta Hallitse tietoja.",
+    "articles": "Artikkelit",
+    "relevant": "Relevantit",
+    "unscored": "Pisteyttämättömät",
+    "scheduler": "Ajastin",
+    "dbTables": "Tietosi",
+    "table": "",
+    "rowsStatus": "Määrä",
+    "schedulerTasks": "Taustatehtävät",
+    "task": "Tehtävä",
+    "status": "Tila",
+    "lastRun": "Viimeisin suoritus",
+    "progress": "Edistyminen",
+    "noTasksYet": "Tehtäviä ei ole vielä rekisteröity",
+    "feed": "Uutissyöte",
+    "feedFunnel": "Syötteen suppilo",
+    "protocol": "Laitteen tekoäly",
+    "system": "Järjestelmä",
+    "settings": "Asetukset",
+    "noSettings": "Ei asetuksia",
+    "notLoaded": "Ei ladattu",
+    "never": "Ei koskaan",
+    "running": "{{count}} käynnissä",
+    "failed": "{{count}} epäonnistui",
+    "pending": "{{count}} odottaa"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} / {{total}} riviä · {{cols}} saraketta",
+    "rowsAndCols": "{{rows}} riviä · {{cols}} saraketta",
+    "tableEmpty": "Taulukko on tyhjä",
+    "loadMore": "Lataa seuraavat {{count}}",
+    "allRowsLoaded": "Kaikki {{count}} riviä on ladattu"
+  },
+  "sync": {
+    "fetchingTopics": "Haetaan päivän uutisia aiheisiisi…",
+    "checkingForUpdates": "Tarkistetaan päivityksiä…",
+    "downloadingArticles": "Ladataan artikkeleita…",
+    "savingArticles": "Tallennetaan artikkeleita…",
+    "analyzingRelevance": "Analysoidaan merkityksellisyyttä…",
+    "upToDate": "Syötteesi on ajan tasalla",
+    "waitingForConnection": "Odotetaan yhteyttä…",
+    "serverUnavailable": "Palvelin ei ole käytettävissä, yritetään pian uudelleen.",
+    "sessionExpired": "Istunto vanheni, kirjaudu uudelleen sisään",
+    "noTopics": "Lisää aiheita, niin näet uutisesi",
+    "storageFull": "Vapauta laitteen tallennustilaa ja yritä uudelleen",
+    "syncFailed": "Uusimman sisällön lataaminen ei onnistunut. Vedä alas päivittääksesi."
+  },
+  "personaAudit": {
+    "title": "Muutokset profiilissasi",
+    "empty": "Ei vielä muutoksia. Kun Mera säätää profiiliasi, jokainen muutos näkyy tässä.",
+    "revertedBadge": "Peruttu",
+    "revertConfirmTitle": "Perutaanko tämä muutos?",
+    "revertConfirmBody": "Tämä palauttaa profiilisi siihen, miltä se näytti ennen muutosta.",
+    "revertConfirmCta": "Peru",
+    "revertSuccessTitle": "Muutos peruttu",
+    "revertSuccessBody": "Profiilisi on taas entisessä tilassaan.",
+    "revertFailedTitle": "Peruminen ei onnistunut",
+    "revertFailedBody": "Tätä muutosta ei voi perua juuri nyt.",
+    "sources": {
+      "nudge": "Ehdotus",
+      "chat": "Keskustelu",
+      "feedback": "Palaute",
+      "digest": "Yhteenveto",
+      "slider": "Manuaalinen",
+      "migration": "Käyttöönotto",
+      "user": "Sinä",
+      "llm": "Tunnistettu automaattisesti",
+      "unknown": "Järjestelmä"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Säädettiin aiheen painotusta",
+      "setFactWeight": "Säädettiin kiinnostuksen painotusta",
+      "setLocationWeight": "Säädettiin sijainnin painotusta",
+      "addTopic": "Lisättiin aihe",
+      "addNegativeTopic": "Mykistettiin aihe",
+      "retireTopic": "Poistettiin aihe",
+      "suppressTopic": "Piilotettiin aihe",
+      "addSuppression": "Lisättiin rajoitus",
+      "setHighPriority": "Asetettiin prioriteetti",
+      "setPublicationPref": "Julkaisun asetus",
+      "nudgeSubscribePublication": "Julkaisuehdotus",
+      "nudgeBrowseRelated": "Aiheeseen liittyvä ehdotus",
+      "reassignTopic": "Siirrettiin aihe",
+      "mergeFacts": "Yhdistettiin kiinnostuksia",
+      "revertChange": "Muutos peruttiin",
+      "unknown": "Profiilin muutos",
+      "hygieneDeleteFact": "Poistettiin tieto",
+      "addLocation": "Lisättiin sijainti",
+      "deleteLocation": "Poistettiin sijainti",
+      "retireSuppression": "Poistettiin suodatin",
+      "setSourceScopePref": "Säädettiin lähdealuetta",
+      "migrateFact": "Siirrettiin kiinnostus",
+      "setScoringOverride": "Säädettiin uutisten järjestystä",
+      "setFactPlaces": "Muutettiin uutisten lähdettä",
+      "setFactNewsStopped": "Uutiset lopetettiin kiinnostukselle"
+    },
+    "summary": {
+      "added": "Lisätty: {{name}}",
+      "removed": "Poistettu: {{name}}",
+      "muted": "Mykistetty: {{name}}",
+      "countsMore": "{{name}} painaa enemmän",
+      "countsLess": "{{name}} painaa vähemmän",
+      "pinned": "Kiinnitetty: {{name}}",
+      "unpinned": "Kiinnitys poistettu: {{name}}",
+      "notInterested": "Ei kiinnosta: {{name}}",
+      "showingAgain": "Näytetään taas {{name}}",
+      "moreFrom": "Lisää aiheesta {{name}}",
+      "cleared": "Poistettiin asetus kohteelle {{name}}",
+      "moreSourcesFrom": "Lisää lähteitä aiheesta {{name}}",
+      "fewerSourcesFrom": "Vähemmän lähteitä aiheesta {{name}}",
+      "clearedSourcesFrom": "Poistettiin asetus lähteille aiheesta {{name}}",
+      "carriedOver": "Siirrettiin {{name}}",
+      "undone": "Peruttu: {{change}}",
+      "placesSet": "Muutettiin uutisten lähdettä kohteelle {{name}}",
+      "newsStopped": "Uutiset lopetettiin kohteelle {{name}}",
+      "preferred": "Asetettiin {{name}} suositelluksi",
+      "notPreferred": "Asetettiin {{name}} ei-suositelluksi",
+      "preferredSourcesFrom": "Lähteet aiheesta {{name}} asetettiin suositelluiksi"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Viritä Mera makuusi mukaan",
+    "notificationBody": "Meran laitteella tapahtuva järjestys ei ole viime aikoina vastannut sen omaa arviota {{count}} kertaa. Kalibroi uudelleen, niin ero kuroutuu umpeen.",
+    "recalibrateChip": "Kalibroi nyt",
+    "chatIntro": "Olen viime aikoina epäillyt, miten järjestän uutisesi. Haluatko, että kalibroin järjestyksen paremmin makuusi mukaiseksi? Napauta \"Kalibroi nyt\", niin viritän sen. Voit aina perua muutoksen.",
+    "confirmChip": "Kalibroi nyt",
+    "runningBody": "Kalibroidaan järjestystäsi…",
+    "successTitle": "Kalibroitu",
+    "successBody": "Viritin järjestystäni vastaamaan paremmin makuasi.",
+    "noChangeBody": "Järjestyksesi näyttää jo hyvältä, joten muutoksia ei tarvita.",
+    "failedBody": "En saanut kalibrointia valmiiksi juuri nyt. Yritän myöhemmin uudelleen.",
+    "actionRecalibrate": "Viritä merkityksellisyyden pisteytys uudelleen"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Älä näytä tätä julkaisua koskaan?",
+    "confirmMuteBody": "Et näe enää artikkeleita julkaisulta {{publication}}. Voit perua tämän milloin tahansa.",
+    "undoneTitle": "Muutos peruttu",
+    "followStory": "Seuraa tätä uutista",
+    "confirmMuteBodyUnnamed": "Et näe enää artikkeleita tältä julkaisulta. Voit perua tämän milloin tahansa.",
+    "menu": {
+      "title": "Mikä tässä uutisessa on vikana?",
+      "again": "Mitä muuta?",
+      "pickAnother": "Valitse toinen syy tai napauta Valmis.",
+      "factSubtitle": "Mera näytti tämän, koska: {{fact}}",
+      "rowProfile": "Profiilini tarvitsee muutoksen",
+      "rowNotAbout": "Tämä juttu ei käsittele aihetta \"{{fact}}\"",
+      "rowPlace": "Väärä paikka minulle",
+      "rowSite": "Ongelma sivustolla {{site}}",
+      "profileTitle": "Mitä pitäisi muuttua kohdassa \"{{fact}}\"?",
+      "mattersLess": "Tämä ei kiinnosta minua enää yhtä paljon",
+      "detailsWrong": "Tietoni ovat väärin tai vanhentuneet",
+      "lessTitle": "Kuinka paljon uutisia aiheesta \"{{fact}}\"?",
+      "showLess": "Näytä tästä vähemmän",
+      "onlyBig": "Näytä tästä vain suuret uutiset",
+      "stopNews": "Lopeta uutiset tästä",
+      "placeTitle": "Mistä uutiset aiheesta \"{{fact}}\" pitäisi tulla?",
+      "placeNote": "Tämä juttu on sivustolta {{site}}, joka on maassa {{country}}.",
+      "anyCountry": "Mikä tahansa maa käy",
+      "placeOnly": "Vain {{place}}",
+      "chooseCountry": "Valitse maa",
+      "willRecheck": "Mera tarkistaa tämän uudelleen",
+      "siteTitle": "Tietoa sivustosta {{site}}",
+      "paywalled": "En pysty lukemaan sitä, sisältö on maksumuurin takana",
+      "noTrust": "En luota siihen",
+      "trustTitle": "Et luota sivustoon {{site}}",
+      "trustNever": "Älä näytä sivustoa {{site}} koskaan",
+      "hardToUse": "Sivustoa on vaikea käyttää",
+      "reportTitle": "Kerrotaanko Mera Labsille myös sivustosta {{site}}?",
+      "reportYes": "Kyllä, lähetä Mera Labsille",
+      "reportNo": "Ei kiitos",
+      "reportFootnote": "Lähetetään vain sivusto ja syysi. Ei mitään sinusta.",
+      "alsoTell": "Kerro myös Mera Labsille",
+      "tellMera": "Kerro Meralle",
+      "tellRoot": "Kerro omin sanoin",
+      "tellProfile": "Kerro Meralle, mikä muuttui",
+      "tellPlace": "Nimeä kaupunki, osavaltio tai maa",
+      "tellSite": "Kerro Meralle, mikä sivustossa meni pieleen",
+      "tellTrust": "Kerro Meralle, miksi et luota siihen",
+      "tellReport": "Lisää viesti Mera Labsille",
+      "answerMistake": "Merkitty Meran virheeksi",
+      "answerA11y": "{{row}}, vastaus: {{answer}}",
+      "iconLabel": "Mikä tässä jutussa on vialla?",
+      "iconGiven": "Palaute annettu",
+      "toastSaved": "Palaute tallennettu",
+      "prefillIntro": "Mera näytti minulle jutun, joka ei sovi.",
+      "prefillWhat": "Mikä meni pieleen: {{reason}}",
+      "prefillStory": "Juttu lähteestä: {{site}}, {{country}}, kielellä {{language}}.",
+      "prefillChecked": "Tarkistaja: {{scorer}}",
+      "scorerPhone": "tämä puhelin",
+      "scorerCloud": "Meran pilvi",
+      "sheetHint": "Täytimme tämän valmiiksi. Muuta mitä tahansa ja napauta sitten Lähetä.",
+      "sheetWhat": "Mitä tapahtui",
+      "sheetNot": "Ei sisälly: itse juttu, tietosi tai tilisi.",
+      "toastChanges_one": "{{count}} muutos tallennettu",
+      "toastChanges_other": "{{count}} muutosta tallennettu",
+      "toastMistakes_one": "Meran virhe merkitty",
+      "toastMistakes_other": "{{count}} Meran virhettä merkitty",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Vähemmän tästä",
+      "answerBigOnly": "Vain suuret uutiset",
+      "answerStopped": "Ei enää uutisia tästä",
+      "answerPaywalled": "Maksumuurin takana",
+      "answerSent": "{{answer}} · Lähetetty Mera Labsille",
+      "toastMistakeCount_one": "{{count}} virhe merkitty",
+      "toastMistakeCount_other": "{{count}} virhettä merkitty",
+      "prefillReasonNotAbout": "Juttu ei sovi kiinnostukseen, jonka takia se näytettiin",
+      "prefillStoryNoLanguage": "Juttu lähteestä: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Juttu lähteestä: {{site}}, kielellä {{language}}.",
+      "prefillStorySiteOnly": "Juttu lähteestä: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Aiheet, joita seuraan",
+    "loading": "Ladataan aiheita…",
+    "generating": "Luodaan aiheita…",
+    "generateMore": "Luo lisää",
+    "generatingMore": "Luodaan…",
+    "save": "Tallenna",
+    "discard": "Hylkää",
+    "discardConfirm": "Kyllä, hylkää",
+    "discardWarning": "Tämä poistaa tiedon ja kaikki sen aiheet. Tätä ei voi perua.",
+    "saveAll": "Tallenna kaikki ({{count}})",
+    "discardAll": "Hylkää kaikki",
+    "discardAllWarning_one": "Tämä poistaa {{count}} tiedon ja kaikki sen aiheet. Tätä ei voi perua.",
+    "discardAllWarning_other": "Tämä poistaa {{count}} tietoa ja kaikki niiden aiheet. Tätä ei voi perua.",
+    "delete": "Poista aihe",
+    "undo": "Kumoa",
+    "settledTitle": "Aiheet tallennettu",
+    "settledSummary": "Tälle tiedolle on {{count}} aktiivista aihetta.",
+    "discardedTitle": "Hylätty",
+    "discardedSummary": "Tämä tieto ja sen aiheet poistettiin.",
+    "resolveBeforeContinuing": "Valitse toiminto ennen jatkamista."
+  },
+  "factChoice": {
+    "titleSingle": "Lisätäänkö tämä persoonaasi?",
+    "titleChoose": "Mitä tarkoitit?",
+    "add": "Lisää",
+    "dismiss": "Ohita",
+    "dismissedTitle": "Ei lisätty",
+    "dismissedSummary": "Mitään ei tallennettu. Kerro Meralle, mitä tarkoitit, niin se yrittää uudelleen.",
+    "expired": "Tämä on aiemmasta keskustelusta, joten sitä ei voi enää lisätä.",
+    "resolveBeforeContinuing": "Valitse tulkinta tai napauta Ohita ennen jatkamista.",
+    "addAll": "Lisää kaikki ({{count}})",
+    "skipAll": "Ohita kaikki",
+    "addAllA11y": "Lisää kaikki {{count}} ehdotusta",
+    "skipAllA11y": "Ohita kaikki {{count}} ehdotusta",
+    "titleReplace": "Korvataanko tämä tieto?",
+    "replace": "Korvaa",
+    "replacesLabel": "Korvaa",
+    "replacesTopics_one": "ja sen 1 aihe",
+    "replacesTopics_other": "ja sen {{count}} aihetta",
+    "replacesNoUndo": "Korvaaminen poistaa vanhan tiedon ja sen aiheet. Tätä ei voi perua.",
+    "replacesLoading": "Tarkistetaan, mitä tämä korvaa",
+    "replacesUnavailable": "Mera ei voi näyttää juuri nyt, mitä tämä poistaisi. Yritä hetken kuluttua uudelleen.",
+    "keepBoth": "Pidä molemmat",
+    "titleAlsoAdd": "Lisätäänkö tämäkin?",
+    "pendingHint": "Valitse yllä oleva vaihtoehto tai kirjoita vastauksesi.",
+    "overlapsLabel": "Osittain päällekkäin",
+    "overlapsReplaceNote": "Korvaaminen poistaisi sen ja sen aiheet.",
+    "replaceAll": "Korvaa kaikki",
+    "keepAll": "Pidä kaikki",
+    "replaceAllA11y": "Korvaa kaikilla {{count}} ehdotuksella",
+    "keepAllA11y": "Pidä tietosi ja lisää kaikki {{count}} ehdotusta"
+  },
+  "conflict": {
+    "title": "Mahdollinen ristiriita",
+    "newLabel": "Uusi",
+    "existingLabel": "Nykyinen",
+    "keepBoth": "Pidä molemmat",
+    "keepBothPreview": "Molemmat tiedot jäävät profiiliisi.",
+    "replaceOld": "Korvaa vanha",
+    "replaceOldPreview": "Poistaa: {{statement}}",
+    "merge": "Yhdistä yhdeksi",
+    "mergePreview": "Yksi tieto: {{statement}}",
+    "dismiss": "Hylkää",
+    "dismissPreview": "Ei muutoksia.",
+    "mergeEditLabel": "Muokkaa yhdistettyä tietoa",
+    "mergePlaceholder": "Yhdistetty lause",
+    "mergeCancel": "Peruuta",
+    "mergeApply": "Käytä yhdistämistä",
+    "statusKeptBoth": "Molemmat tiedot säilytettiin",
+    "statusReplaced": "Vanha tieto korvattiin",
+    "statusMerged": "Yhdistetty yhdeksi tiedoksi",
+    "statusDismissed": "Hylätty"
+  },
+  "hygiene": {
+    "notificationTitle": "Siivotaanko profiilisi?",
+    "notificationBody_one": "Mera löysi {{count}} siivottavan kohdan profiilistasi.",
+    "notificationBody_other": "Mera löysi {{count}} siivottavaa kohtaa profiilistasi.",
+    "reviewChip": "Tarkista",
+    "accept": "Hyväksy",
+    "reject": "Hylkää",
+    "effectTooBroad": "Pienentää tämän tiedon painoa, jotta siihen tulee vähemmän aiheeseen kuulumattomia juttuja.",
+    "effectStaleTopic": "Poistaa tämän hiljaisen aiheen käytöstä.",
+    "effectStaleFact": "Poistaa tämän tiedon. Mikään sen aiheista ei ole enää aktiivinen.",
+    "effectIncoherentTopics": "Korvaa nämä aiheet tälle tiedolle sopivammilla.",
+    "appliedTitle": "Siivous tehty",
+    "appliedBody": "Profiiliasi on siivottu. Tarkista muutokset muutoslokista.",
+    "applyFailedTitle": "Siivousta ei voitu tehdä",
+    "applyFailedBody": "Yritä myöhemmin uudelleen.",
+    "effectLocationConflict": "Säilyttää uudemman paikan ja poistaa vanhemman.",
+    "keepBoth": "Pidä molemmat",
+    "merge": "Yhdistä",
+    "mergeNote": "Yhdistäminen poistaa toisen tiedon. Tätä ei voi perua.",
+    "titleDuplicate": "Kaksi tietoa sanoo melkein saman asian",
+    "titleIncoherentTopics": "Osa aiheista ei sovi tähän tietoon",
+    "titleLocationConflict": "Kaksi paikkaa on ristiriidassa",
+    "titleStaleFact": "Tiedolla ei ole enää aktiivisia aiheita",
+    "titleStaleTopic": "Aihe on hiljentynyt",
+    "titleTooBroad": "Yksi tieto tuo liikaa",
+    "titleFollowInstead": "Juttu, jota voit seurata",
+    "effectFollowInstead": "Seuratut jutut ovat ilmaisia, eikä niitä lue tekoäly.",
+    "keepFact": "Pidä tietona",
+    "followInsteadTopicMoves": "Uudet artikkelit aiheesta {{topic}} siirtyvät Seuratut jutut -osioon syötteen sijaan.",
+    "followInsteadFactGoes": "{{fact}} poistuu profiilistasi, eikä sitä voi perua. Uudet artikkelit aiheesta {{topic}} siirtyvät Seuratut jutut -osioon.",
+    "followInsteadDoneTitle": "Seuraat aihetta {{topic}}",
+    "followInsteadDoneBody": "Uudet artikkelit tulevat Seuratut jutut -osioon.",
+    "followInsteadNotificationTitle": "Juttu, jota voit seurata",
+    "followInsteadNotificationBody": "Mera löysi jotain, joka sopii Seuratut jutut -osioon.",
+    "summary": {
+      "duplicate": "{{fact}} toistaa tiedon {{other}}",
+      "locationConflict": "{{fact}} ja {{other}} nimeävät eri paikat",
+      "staleFact": "{{fact}}:lla ei ole enää aktiivisia aiheita",
+      "tooBroad": "{{fact}} on hyvin laaja",
+      "incoherentTopics_one": "{{count}} aihe tiedon {{fact}} alla ei sovi siihen: {{topics}}",
+      "incoherentTopics_other": "{{count}} aihetta tiedon {{fact}} alla eivät sovi siihen: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" täyttää syötteesi. Seuraatko sitä juttuna?",
+      "followInsteadNoStake": "Aiheesta {{topic}} on paljon uutisia, mutta mikään niistä ei muuta sinulle mitään, joten syötteesi ohittaa ne, seuraatko sitä juttuna nähdäksesi kaiken?",
+      "staleTopicNoFeed_one": "Aiheesta {{topic}} ei ole tullut syötteeseesi mitään {{count}} viikkoon. Aihe tuli profiilistasi: {{fact}}. Poistetaanko se?",
+      "staleTopicNoFeed_other": "Aiheesta {{topic}} ei ole tullut syötteeseesi mitään {{count}} viikkoihin. Aihe tuli profiilistasi: {{fact}}. Poistetaanko se?"
+    }
+  },
+  "locations": {
+    "title": "Paikat",
+    "empty": "Lisää paikat, joista välität",
+    "add": "Lisää paikka",
+    "addFirst": "Lisää paikka",
+    "addTitle": "Lisää paikka",
+    "addManualTitle": "Lisää käsin",
+    "searchPlaceholder": "Hae kaupunkia",
+    "searchCountries": "Hae maita",
+    "noMatches": "Sopivia paikkoja ei löytynyt",
+    "searchUnavailable": "Haku ei ole käytettävissä juuri nyt. Yritä hetken kuluttua uudelleen.",
+    "addManuallyCta": "Etkö löydä sitä? Lisää käsin",
+    "cityLabel": "Kaupunki",
+    "cityPlaceholder": "Kirjoita kaupungin nimi",
+    "countryLabel": "Maa",
+    "selectCountry": "Valitse maa",
+    "roleLabel": "Mikä tämä paikka on sinulle?",
+    "weightLabel": "Kuinka paljon sen pitäisi vaikuttaa syötteeseesi?",
+    "change": "Vaihda",
+    "saveCta": "Tallenna paikka",
+    "until": "Kunnes {{date}}",
+    "roles": {
+      "home": "Koti",
+      "travel": "Matkailu",
+      "family": "Perhe",
+      "partnerFamily": "Kumppanin perhe",
+      "interest": "Kiinnostus",
+      "work": "Työ"
+    },
+    "weight": {
+      "low": "Matala",
+      "medium": "Keskitaso",
+      "high": "Korkea"
+    },
+    "toastUpdatedTitle": "Päivitettiin olemassa oleva paikka",
+    "toastUpdatedBody": "Tämä paikka oli jo tallennettu, joten päivitimme sen.",
+    "saveFailedTitle": "Paikan tallennus epäonnistui",
+    "saveFailedBody": "Yritä uudelleen.",
+    "deleteConfirmTitle": "Poistetaanko tämä paikka?",
+    "deleteConfirmBody": "Se ei enää muokkaa syötettäsi eikä näy kohdassa Maailma.",
+    "deleteFailedTitle": "Paikan poistaminen epäonnistui",
+    "deleteFailedBody": "Yritä uudelleen.",
+    "footnote": "Kuinka paljon paikallisuutisia kukin paikka tuo. Poista tai nimeä paikka uudelleen ••• -valikosta.",
+    "intro": "Paikat tulevat faktoistasi. Lisää paikka tästä, tai kerro Meralle, miten paikka liittyy sinuun.",
+    "menuA11y": "Vaihtoehdot paikalle {{place}}",
+    "relabel": "Nimeä uudelleen",
+    "remove": "Poista",
+    "useForWeather": "Käytä säähän"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategoria",
+      "event_type": "Uutistyyppi",
+      "entity": "Henkilö tai asia",
+      "place": "Paikka",
+      "publication": "Lähde",
+      "topic": "Aihe"
+    },
+    "cardExemptLabel": "Suodatit \"{{filter}}\". Näytämme sen, koska se on suuri uutinen"
+  },
+  "headlineDepth": {
+    "title": "Pääotsikot",
+    "subtitle": "Kuinka monta Mera lukee sinulle",
+    "intro": "Mera lukee kunkin osion suurimmat uutiset ja valitsee ne, jotka sinua koskevat. Nosta osion lukua nähdäksesi enemmän, tai laske sitä pitääksesi asiat tiiviinä.",
+    "worldwide": "Koko maailma",
+    "optionLabel": "Top {{n}}",
+    "usingDefault": "Käytössä vakio {{n}}.",
+    "customised": "Muutettu vakiosta {{n}}. Valitse {{n}} uudelleen palataksesi.",
+    "saveFailedTitle": "Tallennus epäonnistui",
+    "saveFailedBody": "Muutostasi ei tallennettu. Yritä uudelleen."
+  },
+  "profile": {
+    "updatingAllFacts": "Päivitetään kaikkia faktoja",
+    "pleaseWait": "Odota hetki"
+  },
+  "facts": {
+    "screenTitle": "Faktat",
+    "screenSubtitle": "Profiilisi kertoo siitä, mikä vaikuttaa sinuun. Muuhun voit vain seurata. Napauta faktaa nähdäksesi sen aiheet ja uutiset.",
+    "addFact": "Lisää fakta",
+    "page": {
+      "edit": "Muokkaa",
+      "howMuch": "Kuinka paljon se painaa",
+      "impactfulEmpty": "Tälle faktalle ei ole vielä uutisia viimeisen 48 tunnin ajalta.",
+      "impactfulHint": "Uutiset, jotka Mera valitsi sinulle tämän faktan perusteella.",
+      "menuA11y": "Muokkaa tai poista tämä fakta",
+      "new": "Uusi",
+      "nextInterest": "Seuraava fakta",
+      "reach_one": "{{count}} uutinen viimeisen 48 tunnin aikana",
+      "reach_other": "{{count}} uutista viimeisen 48 tunnin aikana",
+      "recentTab": "Viimeisimmät artikkelit",
+      "removeChipA11y": "Poista {{text}}",
+      "showLessHint": "Mera näyttää näistä vähemmän uutisia. Poista yksi nähdäksesi sen kuten ennen.",
+      "showLessOf": "Näytä vähemmän aiheesta",
+      "showLessPlaceholder": "Lisää aihe",
+      "stillLooking": "Mera etsii lisää aiheita",
+      "storyCount_one": "{{count}} uutinen",
+      "storyCount_other": "{{count}} uutista",
+      "suggestMore": "Ehdota lisää",
+      "title": "Fakta",
+      "topicsTab": "Aiheet",
+      "filterAll": "Kaikki",
+      "filterSuggested": "Ehdotetut",
+      "filterDiscarded": "Hylätyt",
+      "filterA11y": "Näytä {{filter}} uutiset",
+      "allHint": "Jokainen uutinen, jonka tämä fakta löysi viimeisen 48 tunnin aikana.",
+      "discardedHint": "Löytyi tämän faktan kautta, mutta jätettiin syötteestäsi pois: ei relevantti, suodattimesi piilottama tai jo luettu.",
+      "discardedEmpty": "Tältä faktalta ei ole vielä mitään jätetty syötteestäsi pois.",
+      "deleteTopicA11y": "Poista {{topic}}",
+      "deleteTopicTitle": "Poistetaanko aihe?",
+      "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Päivittäinen syötteen viritys on valmis",
+    "notificationBody": "Mera kävi läpi viimeaikaiset tykkäyksesi ja ei-tykkäyksesi ja valmisteli {{count}} muutosta.",
+    "reviewChip": "Tarkista suunnitelma",
+    "cardTitle": "Päivittäinen syötteen viritys",
+    "cardSubtitle": "Tarkista muutokset ja ota käyttöön ne, joihin olet tyytyväinen.",
+    "autoSection": "Viritykset",
+    "reviewSection": "Tarvitsee sinun päätöksesi",
+    "conflictsLabel": "Vaikuttaa myös tykkäämiisi uutisiin:",
+    "apply": "Ota suunnitelma käyttöön",
+    "notNow": "Ei nyt",
+    "discard": "Hylkää suunnitelma",
+    "discardConfirm": "Hylätäänkö tämä suunnitelma? Näitä ehdotuksia ei palaa.",
+    "discardConfirmYes": "Hylkää",
+    "discardConfirmNo": "Säilytä",
+    "appliedToast": "{{count}} muutosta otettu käyttöön",
+    "appliedTitle": "Syöte viritetty",
+    "empty": "Ei viritettävää juuri nyt.",
+    "optionApply": "Ota käyttöön",
+    "optionSkip": "Ohita"
+  },
+  "pin": {
+    "lockTitle": "Mera on lukittu",
+    "incorrect": "Väärä PIN-koodi. Yritä uudelleen.",
+    "lockedTryAgain": "Liian monta yritystä. Yritä uudelleen {{time}} kuluttua",
+    "forgot": "Unohditko PIN-koodin?",
+    "forgotTitle": "Unohditko PIN-koodisi?",
+    "forgotBody": "Kirjaudu uudelleen tililläsi asettaaksesi uuden PIN-koodin.",
+    "forgotOffline": "PIN-koodin nollaus vaatii internetyhteyden, jotta kirjautumiskoodi voidaan lähettää. Yhdistä internetiin ja yritä uudelleen.",
+    "forgotConfirm": "Kirjaudu uudelleen",
+    "setupTitle": "Valitse 4-numeroinen PIN-koodi",
+    "setupSubtitle": "Käytät sitä Meran avaamiseen tässä puhelimessa.",
+    "confirmTitle": "Syötä se uudelleen",
+    "mismatch": "PIN-koodit eivät täsmänneet. Aloita alusta.",
+    "startOver": "Aloita alusta"
+  },
+  "security": {
+    "requirePinTitle": "Vaadi PIN-koodi",
+    "lockEnabledTitle": "PIN-lukitus päällä",
+    "lockEnabledDescription": "Syötät PIN-koodisi, kun avaat Meran.",
+    "lockDisabledTitle": "PIN-lukitus pois päältä",
+    "lockDisabledDescription": "Mera aukeaa ilman PIN-koodia. PIN-koodisi on poistettu.",
+    "changePin": "Vaihda PIN-koodi",
+    "verifyCurrentTitle": "Syötä nykyinen PIN-koodi",
+    "verifyCurrentSubtitle": "Vahvista nykyinen PIN-koodisi jatkaaksesi",
+    "pinChangedTitle": "PIN-koodi päivitetty",
+    "pinChangedDescription": "PIN-koodisi on vaihdettu.",
+    "blurImagesTitle": "Sumenna kuvat"
+  },
+  "display": {
+    "screenTitle": "Näyttö",
+    "sectionText": "Teksti",
+    "sectionVisuals": "Ulkoasu",
+    "textSizeTitle": "Tekstin koko",
+    "textSizeDescription": "Tämä lisätään puhelimesi omaan tekstikokoon.",
+    "textSizePreviewHeadline": "Pörssi vakaa, neuvottelut jatkuvat",
+    "textSizePreviewBody": "Lyhyt esimerkki leipätekstistä valitussa koossa.",
+    "textSizeA11y": "Tekstin koko, {{label}}",
+    "textSizeStepCompact": "Tiivis",
+    "textSizeStepDefault": "Oletus",
+    "textSizeStepLarge": "Suuri",
+    "textSizeStepLarger": "Suurempi",
+    "sectionStartup": "Kun Mera avautuu",
+    "startupTabA11y": "Aloitusvälilehti, {{label}}",
+    "liteModeTitle": "Kevyt tila",
+    "liteModeDescription": "Rauhallisemmat taustat ja vähemmän efektejä. Helpompi vanhemmille puhelimille ja akulle.",
+    "appearanceDark": "Tumma",
+    "appearanceHint": "Alkaa samalla tavalla kuin puhelimesi asetus. Valintasi pysyy.",
+    "appearanceLight": "Vaalea",
+    "appearanceTitle": "Teema",
+    "blurHint": "Pehmentää artikkelikuvia koko sovelluksessa.",
+    "minimapHint": "Lyhyiden viivojen palkki Syötteen vasemmassa reunassa: valkoinen nähdyille korteille, oranssi uusille. Vedä sitä hypätäksesi.",
+    "minimapTitle": "Syötteen minikartta",
+    "openOn": "Avaa välilehdeltä",
+    "sectionFeed": "Syöte",
+    "meraButtonTitle": "Mera-painike",
+    "meraButtonHint": "Valitse kelluvan Mera-painikkeen väri. Se pysyy samana vaalealla ja tummalla teemalla."
+  },
+  "freeTier": {
+    "seePlans": "Katso tilaukset"
+  },
+  "consent": {
+    "title": "Ennen jatkamista",
+    "body": "Olemme päivittäneet käyttöehdot ja tietosuojakäytännön. Lue ne ja hyväksy, jotta voit jatkaa Meran käyttöä.",
+    "termsLink": "Käyttöehdot",
+    "privacyLink": "Tietosuojakäytäntö",
+    "accept": "Hyväksy ja jatka",
+    "accepting": "Tallennetaan…",
+    "errorDescription": "Tarkista yhteytesi ja yritä uudelleen.",
+    "retry": "Yritä uudelleen",
+    "welcomeBody": "Napauta \"Hyväksy ja jatka\" hyväksyäksesi käyttöehdot ja tietosuojakäytännön.",
+    "deviceNotice": {
+      "appAttest": "Mera kirjaa sinut sisään tällä puhelimella. Apple vahvistaa, että kyseessä on aito Mera-sovellus oikeassa iPhonessa, jotta väärennetyiltä tileiltä vältytään. Pidämme kirjautumistietuetta niin kauan kuin sinulla on tili.",
+      "playIntegrity": "Mera kirjaa sinut sisään tällä puhelimella. Google vahvistaa, että kyseessä on aito Mera-sovellus oikeassa Android-puhelimessa, jotta väärennetyiltä tileiltä vältytään. Pidämme kirjautumistietuetta, emme puhelimesi tunnistetta.",
+      "generic": "Mera kirjaa sinut sisään tällä puhelimella. Pidämme tästä puhelimesta kirjautumistietuetta niin kauan kuin sinulla on tili."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Näin Mera toimii",
+    "menuTitle": "Tutustu Meraan",
+    "menuSubtitle": "Lyhyitä oppaita siitä, miten tämä sovellus ajattelee. Aloita mistä vain.",
+    "sectionBasic": "Aloita tästä",
+    "sectionAdvanced": "Syvennä tietoa",
+    "progress": "{{done}}/{{total}} valmis",
+    "advancedLockedTitle": "Syvennä tietoa",
+    "advancedLockedBody_one": "Suorita vielä {{count}} opas, niin edistyneemmät oppaat avautuvat.",
+    "advancedLockedBody_other": "Suorita vielä {{count}} opasta, niin edistyneemmät oppaat avautuvat.",
+    "slideCount_one": "{{count}} kortti",
+    "slideCount_other": "{{count}} korttia",
+    "completedBadge": "Valmis",
+    "empty": "Täällä ei ole vielä mitään.",
+    "close": "Sulje",
+    "skip": "Ohita",
+    "back": "Takaisin",
+    "next": "Seuraava",
+    "done": "Valmis",
+    "continueAnyway": "Jatka silti",
+    "slideProgress": "Kortti {{current}} / {{total}}",
+    "askMera": "Kysy Meralta",
+    "chatIntro": "Kysy mitä tahansa siitä, miten Mera toimii. Voin selittää, mutta en voi muuttaa mitään täältä käsin.",
+    "hintReveal": "Napauta kutakin.",
+    "hintRevealSome": "Napauta vähintään {{count}}.",
+    "hintChoose": "Valitse yksi.",
+    "hintSort": "Napauta korttia ja napauta sitten kohtaa, johon se kuuluu.",
+    "hintSortPick": "Napauta nyt kohtaa, johon se kuuluu.",
+    "hintBeforeAfter": "Napauta kääntääksesi.",
+    "beforeLabel": "Lyhyt versio",
+    "afterLabel": "Mikä on todella totta",
+    "sortDone": "Siinä kaikki.",
+    "chapters": {
+      "facts": {
+        "title": "Tietosi muokkaavat syötettäsi",
+        "subtitle": "Profiilisi on vaikutuksista, jotka koskevat sinua. Muuta vain seuraa.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Tieto on yksi tosi lause",
+            "body": "Profiilisi on sitä varten, mikä vaikuttaa sinuun, joten tieto on yksi tosi lause elämästäsi. \"Olen sairaanhoitaja.\" \"Asun Utrechtissa.\" \"Minulla on pieni lapsi.\" Lyhyt ja tosi. Siinä koko idea.",
+            "ask": "Mikä Meran mielestä lasketaan tiedoksi?"
+          },
+          "where-from": {
+            "headline": "Mistä tiedot tulevat",
+            "body": "Sinun ei tarvitse koskaan täyttää lomaketta.",
+            "steps": {
+              "0": "Puhut Meralle, ja se kuuntelee pysyviä asioita.",
+              "1": "Kerrot suoraan: \"Muutin Lissaboniin.\"",
+              "2": "Lisäät tai poistat niitä itse Sinä-välilehdellä."
+            }
+          },
+          "to-topics": {
+            "headline": "Tiedoista tulee asioita, joita etsitään",
+            "body": "\"Olen sairaanhoitaja\" muuttuu hakusanoiksi: sairaanhoitajien mitoitus, hoitajan palkka, terveyspolitiikka. Nuo hakusanat lähtevät etsimään uutisia. Sen jälkeen Meran tekoäly lukee palautuvat jutut tietojasi vasten ja selvittää, mikä vaikutus niillä on sinuun."
+          },
+          "sort-them": {
+            "headline": "Kumpi näistä on tieto?",
+            "body": "Napauta korttia ja sitten paikkaa, johon se kuuluu.",
+            "sort": {
+              "buckets": {
+                "fact": "Tosiasia",
+                "not-fact": "Ei tosiasia"
+              },
+              "cards": {
+                "nurse": "Olen sairaanhoitaja",
+                "utrecht": "Asun Utrechtissa",
+                "headline": "Se junalakkouutinen",
+                "mood": "Minulla on tylsää tänään"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Jotkin tosiasiat ovat tärkeämpiä kuin toiset",
+            "body": "Sinä-välilehdellä voit avata tosiasiasi ja napauttaa mitä tahansa, minkä Mera tietää sinusta. Voit nostaa tai laskea sen painoarvoa, muotoilla sen uudelleen tai poistaa sen. Painoarvon laskeminen on lempeämpää kuin poistaminen, ja yleensä se on parempi ensimmäinen valinta.",
+            "ask": "Miten muutan jonkin tosiasiani tärkeyttä?"
+          },
+          "your-profile": {
+            "body": "Kaikki, mitä Mera käyttää selvittääkseen, mikä vaikuttaa sinuun, yhdessä paikassa. Napauta jokaista.",
+            "headline": "Profiilisi",
+            "reveal": {
+              "facts": {
+                "label": "Tosiasiat",
+                "text": "Totuudenmukaisia lauseita siitä, mikä vaikuttaa sinuun. Jokainen löytää omat aiheensa."
+              },
+              "places": {
+                "label": "Paikat",
+                "text": "Missä asut, työskentelet ja matkustat. Ne tuovat paikallisia uutisia ja lisäävät maansa Maailma-osioon."
+              },
+              "show-less": {
+                "label": "Näytä vähemmän",
+                "text": "Tosiasian sisältä hylkäämäsi aiheet. Mera näyttää niistä vähemmän juttuja."
+              },
+              "sources": {
+                "label": "Lähteet",
+                "text": "Suosimasi julkaisut, syötteestäsi piilottamasi julkaisut ja ne, joista maksat."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Profiilisi on sitä varten, mikä vaikuttaa sinuun. Kaikkea muuta voit vain seurata.",
+            "headline": "Profiili vai juttu?",
+            "reveal": {
+              "follow": {
+                "label": "Pidän Formula 1:stä",
+                "text": "Se ei vaikuta sinuun, joten seuraa vain. Seuraaminen on ilmaista ja rajatonta, eikä tekoäly lue seurattuja juttuja."
+              },
+              "profile": {
+                "label": "Menen Monacoon",
+                "text": "Tämä vaikuttaa sinuun, joten se kuuluu profiiliin. Meran tekoäly lukee uutiset sen valossa ja selvittää vaikutuksen matkaasi."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Syötteen lukeminen",
+        "subtitle": "Päivän jutut ja niiden liikkuminen.",
+        "slides": {
+          "two-lists": {
+            "headline": "Kaksi näkymää, yksi syöte",
+            "body": "Syöte näyttää jutut, jotka Mera valitsi sinulle. Jatkuva syöte on yksi pitkä lista, jossa tärkein on lähellä ylhäällä. Osioitu syöte ryhmittelee samat jutut tosiasioittain. Jutut, yhden pyyhkäisyn päässä, pitää ajan tasalla kehittyvät seuraamasi aiheet.",
+            "ask": "Mitä eroa on jatkuvalla ja osioidulla syötteellä?"
+          },
+          "nothing-removed": {
+            "headline": "Mitään ei koskaan poisteta",
+            "body": "Kun luet kortin, se ei katoa. Se vajoaa. Kyseessä on yksi yhtenäinen lista, ei osioita, joita erottavat välilörit. Kortit liukuvat hiljaa uudempien ohi alemmas, kun selaat.",
+            "steps": {
+              "0": "Kärjessä: kaikki, mitä et ole vielä nähnyt.",
+              "1": "Seuraavaksi: nähty, mutta ei avattu.",
+              "2": "Alimmaisena: jo luettu. Ei erotinta, vain alempi paikka samassa listassa."
+            },
+            "beforeAfter": {
+              "before": "Ennen lukemista: kortti on ylhäällä muiden uusien joukossa.",
+              "after": "Lukemisen jälkeen: sama kortti on yhä paikallaan, vain lajiteltu alemmas listassa. Selaa alas, niin voit lukea sen uudelleen milloin tahansa."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Luettu\" tarkoittaa laajempaa kuin luulet",
+            "body": "Napauta vähintään kahta nähdäksesi, mitä lasketaan.",
+            "reveal": {
+              "open": {
+                "label": "Avaaminen",
+                "text": "Napauttaminen koko juttuun lasketaan, mikä ei yllätä ketään."
+              },
+              "dwell": {
+                "label": "Pelkkä katselu",
+                "text": "Myös kortti, joka pysyy kunnolla näytöllä puolitoista sekuntia, lasketaan. Nopea pyyhkäisy ohi ei."
+              },
+              "act": {
+                "label": "Toimiminen",
+                "text": "Peukku, tallennus, jutun seuraaminen tai sen lähettäminen Meralle lasketaan kaikki luetuksi."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Järjestys pysyy paikallaan lukiessa",
+            "body": "Mera laskee järjestyksen kerran, kun avaat sovelluksen tai vedät päivittääksesi, ja jättää sen sitten rauhaan. Mikään ei järjesty itseään uudelleen peukalosi alla listan puolivälissä."
+          },
+          "why-this-one": {
+            "headline": "Miksi tämä?",
+            "body": "Jokaisessa kortissa on lyhyt rivi, joka kertoo, miksi juttu tavoitti sinut, ja sana siitä, kuinka tärkeältä se vaikuttaa. Jos perustelu näyttää väärältä, se on yksittäinen hyödyllisin asia, jonka voit kertoa Meralle.",
+            "ask": "Mistä jutun alla oleva perustelu tulee?"
+          },
+          "quiet-by-design": {
+            "headline": "Tarkoituksella hiljainen syöte",
+            "body": "Mera ei laske lukemistasi, kun luet. Napauta molempia nähdäksesi, miten kumpikin näkymä pysyy hiljaisena.",
+            "ask": "Miksi syöte ei näytä, kuinka monta juttua tuli?",
+            "reveal": {
+              "feed": {
+                "label": "Syöte",
+                "text": "Mera-painike liikkuu, kun Mera lukee, ja pysyy paikallaan muuna aikana. Se on ainoa merkki siitä, että jotain haetaan."
+              },
+              "continuous": {
+                "label": "Jatkuva syöte",
+                "text": "Mera-kuvake yläreunassa vaihtaa väriä, kun Mera lukee, ja pysyy paikallaan muuna aikana. Se on ainoa merkki siitä, että jotain haetaan."
+              },
+              "sectioned": {
+                "label": "Osioitu syöte",
+                "text": "Samat jutut ryhmiteltynä tosiasioittain, yksi osio jokaista profiilisi tosiasiaa kohti, lukemattomat jutut ensin."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Loppuminen on ihan hyvä",
+            "body": "Kun uutta ei ole enää jäljellä, Mera kertoo sen ja pysähtyy. Se ei täytä listaa vain pitääkseen sinua selaamassa. Kaikki jo lukemasi on yhä alla, jos haluat sen."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Meran opettaminen",
+        "subtitle": "Kaksi peukkua, yksi syy ja peruutus.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Kaksi peukkua",
+            "body": "Jokaisessa jutussa on \"Pidän tästä\" ja \"Ei minulle\". Ne ovat nopein napautettava asia, mutta yksinään vähiten hyödyllisiä."
+          },
+          "bare-thumb": {
+            "headline": "Pelkkä peukku hylätään",
+            "body": "Tämä yllättää monia, joten se kannattaa sanoa suoraan.",
+            "steps": {
+              "0": "Napautat peukkua.",
+              "1": "Pieni kortti aukeaa ja kysyy, mistä oli kyse.",
+              "2": "Jos et sano mitään, mitään ei tallenneta."
+            },
+            "ask": "Miksi pelkkä peukku alaspäin ei muuta mitään?"
+          },
+          "the-reason": {
+            "headline": "Syy on hyödyllinen osa",
+            "body": "Mikä näistä oikeasti muuttaa syötettäsi?",
+            "choose": {
+              "just-thumb": {
+                "label": "Peukku alas ja ei mitään muuta",
+                "feedback": "Mikään ei muutu. Mera ei voi tietää, oliko kyse aiheesta, lähteestä vai vain tämän päivän uutisista."
+              },
+              "thumb-plus-reason": {
+                "label": "Peukku alas ja \"liikaa tästä jalkapalloseurasta\"",
+                "feedback": "Tuo on se oikea. Nyt on jotain tarkkaa, jonka perusteella voi toimia."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Peruuttaminen on aina lähellä",
+            "body": "Jokainen palautteesta tehty muutos näyttää lyhyen vahvistuksen, jossa on Kumoa-painike. Napauta sitä, niin on kuin mitään ei olisi tapahtunut."
+          },
+          "it-adds-up": {
+            "headline": "Pienet korjaukset voittavat suuret",
+            "body": "Profiiliasi ei tarvitse korjata kerralla kokonaan. Kaksi tai kolme rehellistä korjausta viikon aikana siirtää syötettä pidemmälle kuin yksi pitkä istunto koskaan.",
+            "ask": "Kuinka pian palautteeni näkyy syötteessä?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Yksityisyytesi",
+        "subtitle": "Mikä lähtee tästä puhelimesta ja mikä ei koskaan.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Tieto sinusta säilytetään täällä",
+            "body": "Tosiasiasi, seuraamasi jutut, paikkasi ja kaikki lukemasi ovat tässä puhelimessa. Meran palvelimilla ei ole kopiota, ja siksi uloskirjautuminen poistaa profiilisi. Uudessa puhelimessa Varmuuskopio voi palauttaa sen."
+          },
+          "what-leaves": {
+            "headline": "Mitä oikeasti lähtee ulos",
+            "body": "Tärkeimmät asiat ja syy, miksi kukin lähtee.",
+            "steps": {
+              "0": "Lyhyet aihelauseet, jotta juttuja on mihin verrata.",
+              "1": "Miten kirjaudut sisään eli tämä puhelin ja mitä tilausta käytät.",
+              "2": "Artikkelit, jotka puhelimesi pyytää, ja Meralle lähetettävä salattu teksti, jonka Mera lukee puolestasi, laskettuna päivittäin tilauksesi mukaisesti."
+            },
+            "ask": "Mitä sovellus lähettää palvelimillesi?"
+          },
+          "cloud-is-default": {
+            "headline": "Oletus on salattu pilvi",
+            "body": "Päivän uutisten lukeminen vaatii paljon ajattelua, ja useimmat puhelimet mieluummin välttäisivät sen. Siksi tuo työ tehdään pilvessä heti alusta alkaen.",
+            "beforeAfter": {
+              "before": "Versio, jonka haluaisimme kertoa: puhelimesi tekee kaiken aina.",
+              "after": "Totuus on tämä: oletuksena ajattelu tapahtuu pilvessä, salattuna tässä puhelimessa ja avattuna vain suljetussa enklaavissa. Laitteella tehtävä käsittely on kytkin, jonka voit kääntää. Mieluummin sanomme sen kuin annamme sinun olettaa."
+            }
+          },
+          "on-device-option": {
+            "headline": "Laitteella, jos haluat",
+            "body": "Avaa Asetukset ja sitten Mera Protocol siirtääksesi käsittelyn tähän puhelimeen. Uutisia lukeva tekoäly toimii sitten täällä eikä pilvessä. Aihelauseesi lähtevät yhä uutisten hakuun, ja kirjautuminen vaatii yhä tämän puhelimen. Se lataa ensin mallin, vaatii melko uuden puhelimen ja on selvästi hitaampi, mikä on juuri syy, miksi se ei ole oletus."
+          },
+          "what-we-keep": {
+            "headline": "Mitä me säilytämme",
+            "body": "Mikä tilaus sinulla on. Päivittäinen määrä artikkeleita, jotka sinulle on lähetetty, kuinka paljon salattua tekstiä Mera lähetti luettavaksi puolestasi ja montako pyyntöä se teki (ei koskaan itse tekstiä), milloin saavutit tilauksesi päivittäisen lukurajan ja mitä päiviä käytit Meraa, säilytettynä 90 päivää. Ilmoitusaikasi, kieli ja käsittelyvalintasi. Vastaukset, jotka lähetät Mera-tiimin kysymyksiin. Kirjautumistieto tälle puhelimelle, joka poistetaan tilisi mukana. Aihelauseet tallennetaan välimuistiin pelkän tekstinsä perusteella, eikä mitään tallenneta siitä, kuka niitä pyysi, ja ne poistetaan neljäntoista päivän käyttämättömyyden jälkeen.",
+            "ask": "Mitä Mera tallentaa minusta palvelimilleen?"
+          }
+        }
+      },
+      "following": {
+        "title": "Tarinan seuraaminen",
+        "subtitle": "Pidä yksi tarina näkyvillä sen kehittyessä.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Mitä tahansa muuta, mistä pidät",
+            "body": "Joukkue, taiteilija, vaalit, myrsky. Seuraa kerran, ja uudet artikkelit kerääntyvät yhteen paikkaan. Seuraaminen on ilmaista ja rajatonta, eikä mikään tekoäly lue seurattuja tarinoita."
+          },
+          "two-ways-in": {
+            "headline": "Kaksi tapaa aloittaa",
+            "body": "Molemmat päätyvät samaan paikkaan.",
+            "steps": {
+              "0": "Avaa artikkelissa ••• valikko ja napauta Seuraa tätä tarinaa.",
+              "1": "Tai napauta Mera-painiketta ja kerro, mitä haluat seurata."
+            },
+            "ask": "Miten seuraan tarinaa?"
+          },
+          "pick-the-scope": {
+            "headline": "Kuinka laajasti?",
+            "body": "Mera tarjoaa kolme tai neljä laajuutta, ja valitset niistä yhden. Mitään ei seurata ennen kuin valitset. Minkä valitsisit oikeusjutulle?",
+            "choose": {
+              "narrow": {
+                "label": "Vain tämä oikeudenkäynti",
+                "feedback": "Tiivis ja hiljainen. Saat tuomion ja muuta vähän."
+              },
+              "medium": {
+                "label": "Tämä oikeudenkäynti ja siihen liittyvät valitukset",
+                "feedback": "Hyvä keskitie. Juuri tätä useimmat haluavat."
+              },
+              "wide": {
+                "label": "Koko skandaali, josta se nousi",
+                "feedback": "Laaja. Saat paljon, myös asioita, jotka liittyvät vain löyhästi."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Se kerää, eikä nalkuta",
+            "body": "Uudet kehitykset kertyvät tarinan omaan aikajanaan pienen lukumäärän kera. Jos tarina hiljenee, Mera kertoo sen sen sijaan, että keksisi päivityksen täyttämään tyhjän tilan."
+          },
+          "stop-following": {
+            "headline": "Lopettaminen on yksi napautus",
+            "body": "Avaa tarina ja lopeta seuraaminen. Kerätty aikajana lähtee mukana, joten jos halusit vain tauon, on hyvä tietää, että tämä on poisto eikä tauko.",
+            "ask": "Mitä aikajanalle tapahtuu, jos lopetan tarinan seuraamisen?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Maailma",
+        "subtitle": "Samat uutiset kuin kaikilla muillakin.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Tarkoituksella ei sinua koskevaa",
+            "body": "Maailma on ainoa paikka, jossa Mera ei käytä profiiliasi. Mitään täällä ei pisteytetä sinulle, ei ole perusteluja, eikä mitään opita sen perusteella, mitä avaat täällä. Näkyy vain, mitä kunkin maan uutistoimitukset nostavat esiin. Kunkin jutun näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä.",
+            "ask": "Miksi Maailmaa ei personoida?"
+          },
+          "the-chips": {
+            "headline": "Yksi sivu per maa",
+            "body": "Mera rakentaa sivut puolestasi, ja voit muuttaa niitä.",
+            "steps": {
+              "0": "Maailma tulee ensimmäisenä, ellet siirrä sitä.",
+              "1": "Sen jälkeen oma maasi ja paikkojesi maat, ja niiden jälkeen mahdolliset itse lisäämäsi maat."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Maan lisääminen",
+            "body": "Mistä lisäät maan Maailmaan?",
+            "choose": {
+              "places": {
+                "label": "Paikkasi",
+                "feedback": "Paikkasi lisäävät omat maansa itsestään. Muille maille paina pitkään Maailman otsikon sivun nimeä."
+              },
+              "sources": {
+                "label": "Pitkä painallus Maailman sivun nimeen",
+                "feedback": "Oikein. Paina pitkään sivun nimeä, hae maa ja lisää se."
+              },
+              "settings": {
+                "label": "Asetukset",
+                "feedback": "Ei. Asetukset on Sinä-välilehden sivu, eikä maita löydy sieltä."
+              }
+            }
+          },
+          "search": {
+            "headline": "Uutisten haku",
+            "body": "Maailman otsikon hakukuvake etsii viimeisimmistä otsikoista, suunnilleen viimeisen kahden päivän ajalta, ei arkistosta. Se on tarkoitettu kysymykseen ”mitä sille asialle tapahtui”, ei tutkimukseen."
+          },
+          "hide-a-chip": {
+            "headline": "Liian monta maata",
+            "body": "Paina pitkään sivun nimeä ja napauta maan kohdalla x-merkkiä piilottaaksesi sen sivun. Jos maa tulee yhdestä paikoistasi, paikka pysyy profiilissasi ja vain sivu poistuu.",
+            "ask": "Miten poistan maan sivun Maailmasta?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Lähteiden valinta",
+        "subtitle": "Tähdet, merkit ja lähteen piilottaminen syötteestäsi.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Missä lähteet ovat",
+            "body": "Yksi näkymä kaikille valitsemillesi julkaisuille.",
+            "steps": {
+              "0": "Sinä-välilehti, sitten Lähteet.",
+              "1": "\"Ei suosittu\" artikkelin ••• valikosta tulee voimaan heti, Kumoa-painikkeen kanssa, ja julkaisu näkyy sen jälkeen kohdassa Lähteet."
+            },
+            "ask": "Mistä hallitsen, mitä lähteitä näen?"
+          },
+          "the-two-badges": {
+            "headline": "Merkkejä on vain kaksi",
+            "body": "Napauta kutakin nähdäksesi, mitä se tarkoittaa, ja mitä merkin puuttuminen ei tarkoita.",
+            "reveal": {
+              "government": {
+                "label": "Hallituksen lähde",
+                "text": "Julkaisija on valtion elin. Hyvä tietää, kun luet virallista lausuntoa virallisesta asiasta."
+              },
+              "regulator": {
+                "label": "Viranomainen",
+                "text": "Sääntelijä tai julkinen virasto: terveysviranomainen, liikenneturvallisuuslautakunta tai keskuspankki."
+              },
+              "everything-else": {
+                "label": "Ei merkkiä lainkaan",
+                "text": "Kaikki muu, eli lähes kaikki. Se ei ole laatuarvio, eikä sen puuttuminen kerro mitään huonoa julkaisijasta."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Merkitse julkaisu tähdellä",
+            "body": "Avaa maa, niin jokaisella julkaisulla on tähti. Tähti nostaa sen ylemmäs syötteessäsi.",
+            "ask": "Mikä ero on Suositussa ja Ei suositussa?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Ei suosittu piilottaa syötteestä",
+            "body": "Merkitse julkaisu Ei suosittu, ja sen jutut poistuvat syötteestäsi. Maailma ja aiheeseen liittyvät jutut voivat silti näyttää niitä. Napauta kutakin korttia ja aseta se oikeaan paikkaan.",
+            "steps": {
+              "0": "Tähti: näytetään ylempänä.",
+              "1": "Ei suosittu: piilotettu syötteestäsi.",
+              "2": "Voit poistaa kummankin Lähteet-kohdassa."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Näytetään ylempänä",
+                "gone": "Piilotettu syötteestäsi"
+              },
+              "cards": {
+                "down-arrow": "Tähti",
+                "mute": "Ei suosittu"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Asioiden suodattaminen",
+        "subtitle": "Miten ”ei kiinnosta” oikeasti toimii.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Kolme hyllyä yhdellä näytöllä",
+            "body": "Ei kiinnosta -näyttö sisältää kaiken, mitä olet pyytänyt Meraa pidättämään.",
+            "steps": {
+              "0": "Sanat ja asiat, jotka olet piilottanut.",
+              "1": "Aiheet, joita näet vähemmän.",
+              "2": "Lähteet, jotka merkitsit Ei suositussa."
+            },
+            "ask": "Mistä näen kaiken, mitä olen suodattanut pois?"
+          },
+          "exact-match": {
+            "headline": "Suodatin osuu yhteen asiaan tarkasti",
+            "body": "Suodattimet eivät ole hakuja. Paikkasuodatin osuu siihen paikkaan ja lähdesuodatin siihen lähteeseen. Ne vertaavat tarkan arvon yhteen tarinan kenttään, mikä tekee niistä ennustettavia, ja juuri siksi seuraava kortti on tärkeä."
+          },
+          "made-from-a-story": {
+            "headline": "Mistä tarkat suodattimet tulevat",
+            "body": "Haluat lakata kuulemasta tietystä paikasta. Mikä oikeasti toimii?",
+            "choose": {
+              "type-it": {
+                "label": "Kirjoita paikan nimi suodatinnäyttöön",
+                "feedback": "Se tallentuu sanoina eikä paikkana. Hyödyllinen, mutta löysempi kuin halusit."
+              },
+              "from-an-article": {
+                "label": "Sano se tarinasta, jota katsot",
+                "feedback": "Kyllä. Kerro Meralle chatissa tai käytä tarinan omaa palautekorttia. Suodatin muodostuu tarinan todellisesta paikasta, joten se osuu tarkasti."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Kirjoitetut suodattimet ovat sanoja",
+            "body": "Voit lisätä yhden käsin, ja se on todella hyödyllinen: se tavoittaa fraasin missä tahansa se esiintyy. Se ei voi kuitenkaan olla paikka tai lähde, koska kirjoittamasi nimi osuisi harvoin tarkasti tallennettuun."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Osa haalistuu, osa pysyy",
+            "body": "Riippuu siitä, kuinka tiukasti sanoit sen, ei siitä, mistä se tuli.",
+            "beforeAfter": {
+              "before": "Pehmeä suodatin, ”vähän vähemmän tätä”, väistyy kolmenkymmenen päivän jälkeen. Mieltymykset muuttuvat.",
+              "after": "Tiukka suodatin (kova kytkin, kun lisäät suodattimen käsin, tai lähteen mykistäminen) ei vanhene lainkaan ja pysyy, kunnes poistat sen itse."
+            },
+            "ask": "Palaavatko suodattamani asiat koskaan?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Puhuminen Meran kanssa",
+        "subtitle": "Nopein tapa muuttaa lähes mitä tahansa.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera on joka sivulla",
+            "body": "Oikeassa alakulmassa oleva pyöreä Mera-painike avaa chatin siltä sivulta, jolla olet.",
+            "ask": "Mistä löydän keskustelun Meran kanssa?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Aloita kysymällä, mitä se tietää",
+            "body": "„Mitä tiedät minusta?” antaa listan, jonka pohjalta se oikeasti toimii. Se on nopein tapa löytää se yksi vanhentunut tieto, joka on hiljaa vääristänyt syötettäsi kuukauden ajan."
+          },
+          "say-it-plainly": {
+            "headline": "Sano se niin kuin sanoisit ihmiselle",
+            "body": "Ei komentoja, ei syntaksia. Napauta pari esimerkkiä.",
+            "steps": {
+              "0": "Sanot asian tavallisin sanoin.",
+              "1": "Mera selvittää, mitä asetuksia se tarkoittaa.",
+              "2": "Vahvistat muutoksen tai et."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "„Vähemmän jalkapalloa, kiitos”",
+                "text": "Mera muuttaa sen aiheeksi, jota ei enää näytetä, ja näyttää muutoksen ennen kuin mitään otetaan käyttöön."
+              },
+              "more-of": {
+                "label": "„Olen alkanut pyöräillä”",
+                "text": "Siitä tulee uusi tieto ja muutama asia, joita kannattaa etsiä."
+              },
+              "moved": {
+                "label": "„Muutin Lissaboniin”",
+                "text": "Vanha paikka poistetaan käytöstä ja uusi lisätään, yleensä yhtenä ehdotuksena, jonka vahvistat kerran."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Mitään ei tapahdu ennen kuin napautat",
+            "body": "Kun Mera päättää, että jotain pitäisi muuttaa, se laittaa muutoksen korttiin eikä tee mitään muuta. Mitä tapahtuu, jos kirjoitat „kyllä, tee se” napauttamisen sijaan?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Se ottaa muutoksen käyttöön",
+                "feedback": "Ei ota. Kirjoitettu hyväksyntä ei tässä riitä suostumukseksi. Suostumus on napautus."
+              },
+              "waits-for-your-tap": {
+                "label": "Ei mitään. Kortti odottaa edelleen paikallaan",
+                "feedback": "Oikein. Kortissa on yleensä valinta laajuudesta, jonka voit tehdä vain sinä, joten se odottaa napautustasi."
+              }
+            },
+            "ask": "Miksi Mera ei ottanut muutosta käyttöön, johon sanoin kyllä?"
+          },
+          "written-down": {
+            "headline": "Jokainen muutos kirjataan ylös",
+            "body": "Käyttöön otetut muutokset kirjataan: mikä oli ennen, mikä siitä tuli ja mistä muutos tuli, eli keskustelusta, palautteesta, ehdotuksesta tai sinulta. Mikään, mitä Mera tekee profiilillesi, ei jää näkymättömiin."
+          },
+          "take-it-back": {
+            "headline": "Suurimman osan voi myös perua",
+            "body": "Kirjauksen näet avaamalla Asetukset, sitten Mera-protokolla ja sitten Profiilin muutosloki.",
+            "beforeAfter": {
+              "before": "Painon muutos, lisätty aihe tai poistettu suodatin: näissä on Peru-painike, joka palauttaa asiat täsmälleen entiselleen.",
+              "after": "Muutamaa asiaa ei voi perua, ja se sanotaan suoraan: esimerkiksi tiedon poistaminen siivouksessa tai paikan poistaminen hävittää sen, mitä palauttamiseen tarvittaisiin. Ne näkyvät lokissa ilman Peru-painiketta vieressään."
+            },
+            "ask": "Miten voin perua jotain, minkä Mera muutti profiilistani?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Mera-protokollan näkymä",
+        "subtitle": "Muutama kytkin ja se, mitä kukin niistä todella tekee.",
+        "slides": {
+          "one-screen": {
+            "headline": "Missä kytkimet ovat",
+            "body": "Muutaman napautuksen päässä mistä tahansa sovelluksessa.",
+            "steps": {
+              "0": "Sinä-välilehti, sitten Asetukset.",
+              "1": "Mera-protokolla."
+            },
+            "ask": "Missä Mera-protokollan näkymä on?"
+          },
+          "processing-mode": {
+            "headline": "Käsittelytila",
+            "body": "Tässä ajattelu tapahtuu. Napauta molempia.",
+            "reveal": {
+              "cloud": {
+                "label": "Pilvi (oletus)",
+                "text": "Tietosi salataan tässä puhelimessa, avataan vain suljetun enclaven sisällä ja salataan uudelleen paluumatkalla. Nopea, ja toimii millä tahansa puhelimella. Sovellus ei tarkista enclavea sirunvalmistajan kanssa ennen jokaista pyyntöä, mistä UKK kertoo suoraan. Voit tehdä tarkistuksen itse Asetuksissa Mera-protokollan alla."
+              },
+              "on-device": {
+                "label": "Laitteella",
+                "text": "Tekoäly toimii täällä pilven sijaan. Aihelauseesi lähtevät silti hakemaan uutisia, ja ne tallennetaan ilman nimeä. Ensin ladataan malli, se vaatii melko uuden puhelimen, ja se on selvästi hitaampi."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Kohinan lisääminen, vielä rakenteilla",
+            "body": "Keksittyjen aiheiden lähettäminen oikeiden rinnalla tekisi puhelimestasi lähtevistä lauseista vaikeampia lukea yhden ihmisen muotokuvana. Se on Mera-protokollan osa, jota vielä rakennamme: sitä ei ole vielä tehty, joten siihen ei ole asetusta eikä mikään täytä tänään puhelimestasi lähtevää sisältöä. Haluamme kertoa tämän sinulle sen sijaan, että antaisimme sinun olettaa suojauksen, jota sinulla ei ole."
+          },
+          "web-search": {
+            "headline": "Verkkohaku keskustelussa",
+            "body": "Oletuksena päällä. Kun se on päällä, Mera voi etsiä tietoa keskustelun aikana. Mitä puhelimesta lähtee, kun se tekee niin?",
+            "choose": {
+              "whole-question": {
+                "label": "Koko viestisi",
+                "feedback": "Ei. Kun kytkin on pois päältä, hakutyökalua ei edes tarjota mallille, joten se ei maksa mitään."
+              },
+              "search-words-only": {
+                "label": "Vain hakusanat",
+                "feedback": "Oikein. Vain sanat, jotka se päätti hakea, eikä mitään muuta."
+              }
+            },
+            "ask": "Mitä lähtee puhelimestani, kun keskustelun verkkohaku on päällä?"
+          },
+          "the-change-log": {
+            "headline": "Muutosloki on myös täällä",
+            "body": "Profiilin muutosloki on samalla näkymällä. Jokainen muutos profiiliisi järjestyksessä, uusin ensin, ja muutokset, jotka voi perua, saavat Peru-painikkeen. Jos syötteesi on ajautunut johonkin outoon, täältä näet milloin se tapahtui.",
+            "ask": "Miten näen, mikä on muuttanut profiiliani?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Aloita tarkistus artikkelin ••• -valikosta tai pyydä Meraa tarkistamaan väite. Se vie hetken, ja Kirjaston pisteestä näet, kun se on valmis.",
+            "headline": "Faktantarkistus vie aikaa"
+          },
+          "history": {
+            "body": "Historia listaa julkaisut, jotka avasit niiden omalla sivustolla, ja kuinka usein palaat niihin. Se pysyy tässä puhelimessa.",
+            "headline": "Missä luit"
+          },
+          "saved": {
+            "body": "Napauta kirjanmerkkiä missä tahansa artikkelissa, niin säilytät sen. Tallennetut artikkelit pysyvät tässä puhelimessa, kunnes poistat ne.",
+            "headline": "Tallennettu pysyy täällä"
+          },
+          "stats": {
+            "body": "Tilastot lasketaan vain siitä, minkä Mera jo säilyttää tässä puhelimessa. Mitään ei seurata niiden tekemiseksi.",
+            "headline": "Viimeiset 30 päivää"
+          }
+        },
+        "subtitle": "Mitä säilytät, tarkistat ja avaat.",
+        "title": "Kirjastosi"
+      },
+      "welcome": {
+        "title": "Tervetuloa Meraan",
+        "subtitle": "Mikä tämä sovellus on, minuutissa.",
+        "slides": {
+          "what": {
+            "headline": "Uutissovellus, joka alkaa sinusta",
+            "body": "Useimmat uutissovellukset alkavat uutisista ja toivovat, että osa niistä sopii. Mera alkaa sinusta ja etsii sitten uutisia, jotka koskettavat elämääsi."
+          },
+          "not-a-timeline": {
+            "headline": "Ei aikajanaa",
+            "body": "Mikään täällä ei ole järjestetty sen mukaan, mikä on suosittua tai mikä tuli viimeksi. Arvaa, mikä järjestyksen ratkaisee.",
+            "choose": {
+              "popular": {
+                "label": "Se, mitä useimmat lukevat",
+                "feedback": "Ei tässä. Suosio on jonkun muun uutinen."
+              },
+              "yours": {
+                "label": "Kuinka paljon se koskettaa elämääsi",
+                "feedback": "Juuri niin. Kaikki muu on vain tasapelin katkaisua."
+              },
+              "newest": {
+                "label": "Se, mikä tuli viimeksi",
+                "feedback": "Melkein. Uudet jutut nousevat kyllä kärkeen, mutta uutuus ei ansaitse kärkipaikkaa."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Kolme vaihetta, ja siinä koko sovellus",
+            "body": "Se on todella näin lyhyt.",
+            "steps": {
+              "0": "Kerrot muutaman totuudenmukaisen asian elämästäsi.",
+              "1": "Mera muuttaa ne asioiksi, joita kannattaa etsiä.",
+              "2": "Se lukee päivän uutiset ja pitää ne, jotka vaikuttavat sinuun."
+            }
+          },
+          "matching": {
+            "headline": "Elämäsi, ei klikkauksesi",
+            "body": "Pienen kaupungin sairaanhoitaja ja pääkaupungin sairaanhoitaja saavat täällä erilaisia uutisia. Ei siksi, että toinen napautti enemmän, vaan siksi, että heihin todella tavoittavat eri asiat."
+          },
+          "stays-here": {
+            "headline": "Se pysyy tässä puhelimessa",
+            "body": "Napauta jokaista nähdäksesi, mitä se tarkoittaa.",
+            "reveal": {
+              "about-you": {
+                "label": "Mitä se tietää sinusta",
+                "text": "Tietosi, seuraamasi aiheet ja lukemasi kirjoitetaan tähän puhelimeen ja pysyvät siellä. Meran palvelimilla ei ole niistä kopiota."
+              },
+              "what-leaves": {
+                "label": "Mitä todella lähtee",
+                "text": "Lyhyet aihelauseet, kuten „sairaalan henkilöstömitoitus”. Meran palvelimet tallentavat ne ilman nimeä tai tiliä, joten mikään ei kirjaa, että lause tuli sinulta."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Valmis, kun sinä olet",
+            "body": "Mera kysyy sinulta pari asiaa. Oikeita vastauksia ei ole väärin, ja voit muuttaa kaikkea myöhemmin."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Avataan tuki",
+    "supportId": "Tuen tunnus: {{id}}",
+    "copySupportId": "Kopioi tuen tunnus",
+    "copied": "Kopioitu",
+    "saveHint": "Tallenna tämä tunnus. Tuki löytää tilisi sen avulla.",
+    "mailFailedTitle": "Postisovellusta ei voitu avata",
+    "mailFailedBody": "Kopioi tukiosoitteemme ja lähetä meille sähköposti millä tahansa postisovelluksella.",
+    "copyAddress": "Kopioi osoite"
+  },
+  "videoPlayer": {
+    "closeA11y": "Sulje video",
+    "openInBrowser": "Avaa selaimessa",
+    "playbackError": "Videota ei voitu toistaa."
+  },
+  "subscriptions": {
+    "searchTooShort": "Kirjoita vähintään 2 merkkiä",
+    "searchInFlight": "Haetaan",
+    "searchNoResults": "Meillä ei ole vielä tätä julkaisijaa",
+    "searchError": "Haku ei ole juuri nyt käytössä",
+    "confirmTitle": "Tilasitko julkaisijan {{publisher}}?",
+    "confirmBody": "Painotamme {{publisher}} enemmän syötteessäsi ja näytämme heidän uutisointinsa juttuihin, joita he raportoivat.",
+    "confirmYes": "Kyllä, tilaan",
+    "confirmNo": "Ei vielä",
+    "added": "Lisättiin {{publisher}} tilauksiisi",
+    "removed": "Poistettiin {{publisher}} tilauksistasi",
+    "coversThisStory": "Tilauksesi kattaa tämän jutun.",
+    "subscribeAt": "Tilaa palvelussa {{publisher}}",
+    "opensPublisherSite": "Avaa julkaisijan {{publisher}} oman sivuston"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Mera-lukutilastoni",
+    "sharingUnavailable": "Jakaminen ei ole käytettävissä tällä laitteella.",
+    "shareFailed": "Se ei onnistunut. Yritä uudelleen.",
+    "card": {
+      "countriesRest": "muut",
+      "flagsMore": "+{{n}} lisää",
+      "hoursShort": "{{n}} t",
+      "heatLegendLess": "vähemmän",
+      "heatLegendMore": "enemmän",
+      "rhythmWeekdays": "M,T,K,T,P,L,S",
+      "privacyMine": "Laskettu puhelimellani. Mikään ei lähtenyt sieltä.",
+      "windowLine": "{{label}} · viimeiset 30 päivää",
+      "daysCount_one": "{{count}} päivä",
+      "daysCount_other": "{{count}} päivää"
+    },
+    "preview": {
+      "position": "{{index}} / {{total}}",
+      "title": "Esikatselu"
+    }
+  },
+  "chatTopics": {
+    "none": "Tallennettu. Ei aiheita lisättäväksi juuri nyt.",
+    "removed": "Poistettu",
+    "accordionTitle": "Aiheet:",
+    "finding": "Etsitään aiheita",
+    "findMore": "Etsi lisää aiheita",
+    "findingMore": "Etsitään lisää",
+    "goneTombstone": "Tämä tieto poistettiin, joten sen aiheetkin ovat poissa.",
+    "expandA11y": "Näytä aiheet",
+    "collapseA11y": "Piilota aiheet",
+    "accordionTitlePending": "Etsitään aiheita:",
+    "pendingA11y": "Aiheita etsitään",
+    "readyA11y": "Aiheet valmiina",
+    "failedA11y": "Aiheita ei löytynyt",
+    "emptyDeletable": "Ei aiheita vielä. Mera yrittää tänään uudelleen ja poistaa tämän tiedon, jos aiheita ei löydy.",
+    "failed": "Aiheita ei löytynyt.",
+    "added_one": "Lisättiin 1 aihe",
+    "added_other": "Lisättiin {{count}} aihetta",
+    "nothingNew": "Ei uutta lisättävää juuri nyt",
+    "moreFailed": "Aiheita ei löytynyt. Yritä uudelleen.",
+    "findTopics": "Etsi aiheita",
+    "seeWhatToSave": "Katso, mitä tallentaa sen sijaan",
+    "seeWhatToSaveA11y": "Katso, mitä tallentaa lauseen \"{{statement}}\" sijaan"
+  },
+  "agentSteps": {
+    "legStart": "Mietitään, mitä sanoit",
+    "loadSkill": "Tarkistetaan, miten käsitellä {{topic}}",
+    "loadSkillGeneric": "Tarkistetaan, miten tämä käsitellään",
+    "findSimilarFacts": "Etsitään asioita, jotka olet jo kertonut",
+    "lookupPlace": "Tarkistetaan alue: {{query}}",
+    "writeUp": "Kirjoitetaan se valmiiksi tarkistettavaksi",
+    "removing": "Poistetaan se, minkä pyysit poistamaan",
+    "asking": "Esitetään sinulle kysymys",
+    "working": "Työstetään",
+    "legCapSentence": "Se vaati enemmän vaiheita kuin Mera pystyy tekemään kerralla. Kysy uudelleen, jatkaaksesi.",
+    "interrupted": "Tämä keskeytyi. Kysy uudelleen, jatkaaksesi.",
+    "summaryFailed": "Jokin ei onnistunut",
+    "statePending": "kesken",
+    "stateDone": "valmis",
+    "stateError": "epäonnistui",
+    "consequence": {
+      "generic": "Tämä vaihe ei valmistunut",
+      "interrupted": "Tämä ei valmistunut",
+      "lookupPlace": "Aluetta ei voitu tarkistaa, joten Mera käytti jo tietämäänsä",
+      "findSimilarFacts": "Aiempaa kerrottua ei voitu tarkistaa, joten sama asia voi toistua",
+      "loadSkill": "Ohjeita ei voitu ladata, joten Mera käytti yleistä lähestymistapaansa",
+      "writeUp": "Sitä ei voitu kirjoittaa valmiiksi, joten mitään ei lisätty",
+      "removing": "Sitä ei voitu poistaa, joten se on yhä tallessa"
+    },
+    "noRouteSentence": "Mera ei tajunnut, mistä siinä oli kyse. Kokeile sanoa se toisin.",
+    "noProposalSentence": "Mera ei löytänyt tästä mitään lisättävää.",
+    "unknownToolSentence": "Meran päässä jokin meni vikaan. Kysy uudelleen, jatkaaksesi.",
+    "malformedChoiceSentence": "Mera ei voinut näyttää vaihtoehtoja. Kysy uudelleen, jatkaaksesi.",
+    "doneInSteps_one": "Valmis {{count}} vaiheessa",
+    "doneInSteps_other": "Valmis {{count}} vaiheessa",
+    "doneInStepsShow_one": "Valmis {{count}} vaiheessa, näytä vaiheet",
+    "doneInStepsShow_other": "Valmis {{count}} vaiheessa, näytä vaiheet",
+    "proposeChanges": "Valmistellaan muutos",
+    "applyProposal": "Tehdään muutos, josta sovittiin",
+    "cancelProposal": "Jätetään ennalleen",
+    "proposeTrack": "Valmistellaan seurattava juttu",
+    "proposeFactCheck": "Valmistellaan faktantarkistus",
+    "searchNews": "Selaillaan uutisia",
+    "cardRefused": "Tätä ei löytynyt, joten mitään ei muutettu"
+  },
+  "skillPhrase": {
+    "residence": "missä asut",
+    "work": "työsi",
+    "interests": "mistä pidät",
+    "origin": "mistä olet kotoisin",
+    "family": "perheesi",
+    "feedTuning": "syötteesi",
+    "followStory": "juttu, jota seurataan"
+  },
+  "askChoice": {
+    "answeredA11y": "jo vastattu",
+    "saveAll": "Tallenna kaikki",
+    "somethingElse": "Jotain muuta"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Kootaan, mitä Mera jo tietää sinusta.",
+      "Muotoillaan kysymystäsi."
+    ],
+    "queued": [
+      "Pyyntösi on seuraavana puhelimellasi."
+    ],
+    "securing": [
+      "Salaan viestisi, jotta vain luotetussa ympäristössä oleva malli voi lukea sen.",
+      "Sanasi salataan puhelimellasi ennen kuin ne lähtevät."
+    ],
+    "attesting": [
+      "Luodaan suojattu yhteys sinun ja mallin välille luotetussa ympäristössä.",
+      "Haetaan avain mallin luotetusta ympäristöstä, jotta vain malli voi lukea tämän."
+    ],
+    "thinking": [
+      "Malli lukee viestiäsi.",
+      "Etsitään parasta vastausta."
+    ],
+    "retrying": [
+      "Tämä kestää tavallista kauemmin. Kokeillaan toista suojattua reittiä.",
+      "Työskennellään yhä asian parissa. Kiitos odottamisesta."
+    ],
+    "deviceLoading": [
+      "Ladataan mallia puhelimellesi.",
+      "Ensimmäinen vastaus kestää hieman kauemmin, kun malli latautuu."
+    ],
+    "devicePreparing": [
+      "Valmistellaan puhelintasi vastaamaan."
+    ],
+    "deviceThinking": [
+      "Mietitään asiaa puhelimellasi."
+    ],
+    "webSearch": [
+      "Haetaan tietoa webistä Meran palvelimen kautta…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Vie tallennetut artikkelit",
+    "title": "Vie tallennetut",
+    "step1Heading": "Valitse artikkelit",
+    "step2Heading": "Mitä sisällytetään",
+    "step3Heading": "Valitse muoto",
+    "selectAll": "Valitse kaikki",
+    "selectedCount": "{{count}} valittu",
+    "includeReason": "Sisällytä Meran perustelu",
+    "includeReasonHint": "Yhden rivin perustelu, joka selittää, miksi kukin artikkeli päätyi syötteeseesi. Erikseen tallennetuilla ei ole perustelua.",
+    "formatMarkdown": "Markdown-luettelo",
+    "formatMarkdownHint": "Luettava luettelo, sopii muistiinpanoihin ja asiakirjoihin.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Jäsennelty data, sopii skripteihin ja taulukkolaskentaan.",
+    "shareDialogTitle": "Vie tallennetut artikkelit",
+    "failedTitle": "Vienti epäonnistui",
+    "failedMessage": "Mitään ei viety. Yritä uudelleen.",
+    "docTitle": "Tallennetut artikkelit",
+    "docExported": "Viety {{date}}",
+    "docReasonLabel": "Miksi Mera valitsi sen",
+    "includeImage": "Sisällytä kuvalinkki",
+    "includeImageHint": "Linkki kunkin artikkelin kuvaan, jos siinä on kuva."
+  },
+  "tabExplainer": {
+    "close": "Selvä",
+    "feed": {
+      "privacy": "Järjestys lasketaan tällä puhelimella. Tieto siitä, mitä juttuja avaat, pysyy tällä puhelimella."
+    },
+    "stories": {
+      "privacy": "Seuraamasi aiheet tallennetaan tälle puhelimelle."
+    },
+    "sourcesLink": "Katso kaikki lähteet, joita Mera lukee"
+  },
+  "articleMenu": {
+    "openA11y": "Lisää toimintoja",
+    "following": "Seuraat tätä aihetta",
+    "checkFacts": "Tarkista faktat",
+    "fewerFrom": "Vähemmän lähteeltä {{source}}",
+    "undo": "Kumoa",
+    "reportBug": "Ilmoita virheestä",
+    "actionFailed": "Tämä ei onnistunut. Yritä uudelleen.",
+    "aboutSource": "Tietoa tästä lähteestä",
+    "liveChat": "Live-chat",
+    "liveChatSub": "Henkilö Meran tiimistä",
+    "sourceSub": "Tietoa lähteestä {{source}} tai piilota se syötteestäsi",
+    "support": "Tuki",
+    "supportSub": "Ilmoita virheestä, live-chat, UKK, opetusvideo",
+    "tutorial": "Opastus",
+    "notPreferred": "Älä suosi",
+    "notPreferredDone": "{{publisher}} on piilotettu syötteestäsi"
+  },
+  "storyExport": {
+    "shareA11y": "Vie tämä juttu",
+    "shareDialogTitle": "Vie juttu",
+    "includeReasonHint": "Yhden rivin perustelu, joka selittää, miksi kukin artikkeli päätyi syötteeseesi. Joillakin artikkeleilla ei ehkä ole perustelua."
+  },
+  "systemCheck": {
+    "title": "Tarkistetaan puhelintasi",
+    "subtitle": "Muutama sekunti, jotta Mera toimii täällä hyvin.",
+    "aiTitle": "Laitteella toimiva tekoäly",
+    "settingsTitle": "Järjestelmätarkistus",
+    "settingsDescription": "Katso, miten Mera toimii tällä puhelimella, ja tarkista kielipaketti.",
+    "aiCloud": "Ei vielä tällä puhelimella. Mera käyttää yksityistä pilveä.",
+    "liteOff": "Kevyt tila pois päältä",
+    "liteOn": "Kevyt tila päällä",
+    "phoneSupportedLine": "Tämä puhelin on tuettu",
+    "translationFor": "Käännös saatavilla kielelle {{language}}",
+    "aiSupported": "Tuettu tällä puhelimella"
+  },
+  "feedbackRequest": {
+    "title": "Kysymys Meralta",
+    "placeholder": "Kirjoita vastauksesi",
+    "answerLabel": "Vastauksesi",
+    "submit": "Hyväksy ja lähetä",
+    "disclaimer": "Vastauksesi lähetetään Meralle käyttäjätunnuksesi ja tilaustietojesi kanssa.",
+    "counter": "{{current}}/{{max}} merkkiä",
+    "thanks": "Kiitos vastauksestasi",
+    "alreadyAnswered": "Olet jo vastannut tähän",
+    "closed": "Tämä kysymys on suljettu",
+    "error": "Vastauksesi ei lähtenyt. Yritä uudelleen.",
+    "offline": "Olet offline-tilassa. Yhdistä internetiin ja yritä uudelleen.",
+    "loadError": "Tätä kysymystä ei saatu ladattua. Yritä uudelleen.",
+    "retry": "Yritä uudelleen",
+    "close": "Sulje",
+    "drawerAnswered": "Vastattu",
+    "drawerClosed": "Suljettu"
+  },
+  "publicationPage": {
+    "latest": "Uusimmat",
+    "noLatest": "Tältä lähteeltä ei ole tuoreita artikkeleita.",
+    "noTopHeadlines": "Tällä hetkellä tältä lähteeltä ei ole päauutisia. Kokeile Uusimmat-välilehteä.",
+    "notFound": "Meillä ei ole vielä lisätietoja tästä lähteestä.",
+    "offlineHint": "Yhdistä nähdäksesi kaikki tiedot",
+    "loadError": "Tietojen lataaminen epäonnistui",
+    "newsLoadError": "Artikkeleiden lataaminen epäonnistui",
+    "websiteA11y": "Avaa {{host}}",
+    "aboutSourceA11y": "Tietoa lähteestä {{source}}",
+    "history": "Historia",
+    "historyEmpty": "Ei käyntejä täällä viimeisen 30 päivän aikana.",
+    "openedCount_one": "Avasit {{publisher}}-lehden kerran viimeisen 30 päivän aikana.",
+    "openedCount_other": "Avasit {{publisher}}-lehden {{count}} kertaa viimeisen 30 päivän aikana.",
+    "openedOn": "Avattu {{date}}",
+    "openedToday": "Avattu tänään",
+    "openedYesterday": "Avattu eilen",
+    "supportLine": "Hyvä journalismi säilyy, kun lukijat tukevat sitä.",
+    "visitsLabel": "Käyntisi viimeisen 30 päivän aikana",
+    "subscribed": "Tilattu",
+    "preferred": "Suosikki",
+    "notPreferred": "Ei suosikki",
+    "preferA11y": "Suosi julkaisua {{publisher}}",
+    "notPreferA11y": "Merkitse julkaisu {{publisher}} ei-suosituksi",
+    "notPreferHint": "Piilottaa sen jutut syötteestäsi",
+    "includedWith": "Mukana maassa {{country}}",
+    "includedWithA11y": "Suosittu, mukana maassa {{country}}",
+    "includedWithHelp": "Mukana maassa {{country}}. Voit muuttaa tätä poistamalla maan {{country}} kohdasta Lähteet.",
+    "readingScore": "Puhelimen lukupisteet {{score}}/100",
+    "readingScoreA11y": "Puhelimen lukupisteet {{score}} sadasta",
+    "readingScoreHint": "Avaa raportin sivustolla mera.news englanniksi."
+  },
+  "nav": {
+    "page": {
+      "stories": "Jutut",
+      "saved": "Tallennetut",
+      "stats": "Toiminta"
+    },
+    "rearrangeA11y": "Järjestä {{tab}}-sivut uudelleen",
+    "pillA11y": "{{label}}, {{index}} / {{count}}",
+    "pillNewA11y": "{{label}}, uusia päivityksiä, {{index}} / {{count}}",
+    "arrange": {
+      "hint": "Vedä järjestääksesi uudelleen. Ensimmäinen sivu on se, johon {{tab}} avautuu.",
+      "moveEarlier": "Siirrä aiemmaksi",
+      "moveLater": "Siirrä myöhemmäksi",
+      "saved": "Järjestys tallennettu",
+      "removeA11y": "Poista {{name}}",
+      "addPlaceholder": "Lisää maa",
+      "add": "Lisää",
+      "addA11y": "Lisää {{name}}",
+      "noMatch": "Haulla {{query}} ei löytynyt maata"
+    },
+    "explainerA11y": "Tietoa sivusta {{page}}",
+    "learnMore": "Lue lisää",
+    "tabNewA11y": "{{label}}, uusia päivityksiä"
+  },
+  "feedShortcuts": {
+    "header": "Mera lukee sillä aikaa",
+    "world1": "Katso, mitä maailmassa tapahtuu juuri nyt",
+    "world2": "Tämän hetken suurimmat jutut, samat kaikille",
+    "country1": "Tämän päivän pääuutiset maassa {{country}}",
+    "country2": "Maan {{country}} suurimmat jutut juuri nyt",
+    "saved1": "Avaa myöhempää varten tallentamasi juttu",
+    "saved2": "Lue myöhemmäksi tallentamasi",
+    "stories1": "Katso, mitä uutta seuraamissasi jutuissa on",
+    "stories2": "Kuroa umpeen seuraamasi jutut",
+    "storiesInvite": "Seuraa juttua, niin pysyt mukana",
+    "tutorials": "Opas",
+    "tutorials1": "Katso muutamalla lyhyellä diaesityksellä, miten Mera toimii"
+  },
+  "interests": {
+    "emptyTitle": "Mera ei vielä tiedä sinusta mitään",
+    "learnAbout": "Lue, mitä profiiliisi kuuluu",
+    "backToInterests": "Takaisin syötteeseesi",
+    "findingStories": "Mera etsii juttuja tälle asialle. Ensimmäiset ilmestyvät tänne muutamassa sekunnissa."
+  },
+  "world": {
+    "gathering": "Kootaan tämän päivän uutisia maasta {{country}}. Ensimmäiset jutut ilmestyvät muutamassa sekunnissa.",
+    "emptyWindow": "Maasta {{country}} ei ole pääjuttuja viimeisen {{hours}} tunnin ajalta.",
+    "emptyWindowWorld": "Viimeisen {{hours}} tunnin ajalta ei ole pääjuttuja.",
+    "showWider": "Näytä 48 tuntia",
+    "offline": "Olet offline-tilassa. Maasivut ja haku vaativat yhteyden.",
+    "arrange": {
+      "placesNote": "{{country}} tulee paikoistasi. Sen poistaminen piilottaa sivun. Paikkasi pysyvät. Hae maa täältä, niin saat sen takaisin."
+    },
+    "search": {
+      "placeholder": "Hae kaikkia uutisia",
+      "empty": "Hae Meran viimeisen 48 tunnin uutisia.",
+      "count_one": "{{count}} juttu",
+      "count_other": "{{count}} juttua",
+      "errorRetry": "Hakua ei voi tehdä juuri nyt.",
+      "noMatch": "Viimeisen 48 tunnin uutisista ei löydy tähän osumia.",
+      "noMatchTry": "Tarkista oikeinkirjoitus tai kokeile vähemmän sanoja.",
+      "privacy": "Mera ei yhdistä hakujasi tiliisi."
+    },
+    "explainer": {
+      "window": "Aikavalinta määrää, kuinka pitkälle sivu katsoo taaksepäin: 6, 12, 24 tai 48 tuntia. Jokaiseen listaan lasketaan vain tuon aikavälin sisällä julkaistut jutut.",
+      "justMath": "Pelkkää laskentaa. Mikään tekoäly ei järjestä tätä sivua. Kaikki näkevät samat jutut. Kunkin näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä. Muut raportit löytyvät kohdasta Aiheeseen liittyvät uutiset."
+    },
+    "homeRow": "Haluatko uutisia kotipaikkakunnaltasi?"
+  },
+  "library": {
+    "saved": {
+      "export": "Vie",
+      "emptyBody": "Napauta kirjanmerkkiä missä tahansa jutussa, niin se jää tänne. Tallennetut jutut pysyvät tällä puhelimella, kunnes poistat ne.",
+      "learn": "Lue Tallennetuista",
+      "readLater": "Lue myöhemmin",
+      "archive": "Arkisto",
+      "groupTitle": "Ryhmittele",
+      "groupA11y": "Ryhmittele: {{group}}",
+      "groupNewest": "Tallennuspäivä",
+      "groupPriority": "Tärkeys",
+      "groupNoPriority": "Ei tärkeyttä",
+      "groupOther": "Muut",
+      "emptyArchiveTitle": "Arkistossa ei vielä ole mitään",
+      "emptyArchiveBody": "Napauta tallennetun jutun kirjanmerkkiä ja valitse Arkisto, tai käytä •••-valikkoa. Arkistoidut jutut pysyvät tällä puhelimella, kunnes poistat ne.",
+      "openArchive": "Avaa arkisto"
+    },
+    "checks": {
+      "emptyTitle": "Ei vielä faktantarkistuksia",
+      "checking": "Tarkistetaan tätä faktantarkistajien kanssa",
+      "count_one": "{{count}} faktantarkistus",
+      "count_other": "{{count}} faktantarkistusta",
+      "emptyBodyMenu": "Avaa minkä tahansa jutun •••-valikko ja napauta Faktantarkistus. Tai pyydä Meraa tarkistamaan väite. Tulokset ilmestyvät tänne.",
+      "learn": "Lue faktantarkistuksista",
+      "new": "Uusi",
+      "checkedAge": "Tarkistettu {{age}}",
+      "askedAge": "Kysytty {{age}}",
+      "moreOrganisations": "+{{count}} lisää"
+    },
+    "visited": {
+      "emptyTitle": "Ei vielä julkaisuja"
+    },
+    "stats": {
+      "share": "Jaa",
+      "counted": "Laskettu tällä puhelimella. Mitään ei ole lähtenyt pois.",
+      "days": "Lukupäiviä",
+      "daysLine": "viimeisestä {{days}} päivästä",
+      "followedLine_one": "seurattu tarina",
+      "followedLine_other": "seurattua tarinaa",
+      "fresh": "Kuinka tuoreita",
+      "freshLine_one": "puolet avaamistasi oli alle {{count}} tunnin vanhaa",
+      "freshLine_other": "puolet avaamistasi oli alle {{count}} tunnin vanhaa",
+      "languages": "Kielet",
+      "now": "Juuri nyt",
+      "opened": "Avattu lähteessä",
+      "publications": "Julkaisut",
+      "pubsInCountries_one": "julkaisu {{count}} maassa",
+      "pubsInCountries_other": "julkaisua {{count}} maassa",
+      "savedLine_one": "artikkeli tallennettu",
+      "savedLine_other": "artikkelia tallennettu",
+      "title": "Viimeiset 30 päivää",
+      "top": "Eniten avatut",
+      "topLine": "sitten {{second}} ja {{third}}",
+      "topLineOne": "sitten {{second}}",
+      "emptyTitle": "Ei vielä laskettavaa",
+      "emptyBody": "Avaa artikkeleita niiden lähteessä, tallenna niitä tai seuraa juttuja, niin viimeiset 30 päiväsi näkyvät täällä.",
+      "learn": "Lue lisää tilastoista",
+      "freshLineDays_one": "puolet avaamistasi oli alle {{count}} päivän vanhoja",
+      "freshLineDays_other": "puolet avaamistasi oli alle {{count}} päivän vanhoja",
+      "languagesLine_one": "kieli, jolla luet",
+      "languagesLine_other": "kieltä, joilla luet",
+      "openedLine_one": "artikkeli avattu sen omalta sivustolta",
+      "openedLine_other": "artikkelia avattu niiden omilta sivustoilta",
+      "pubInCountries_one": "julkaisija {{count}} maassa",
+      "pubInCountries_other": "julkaisija {{count}} maassa"
+    },
+    "history": {
+      "colLastRead": "Viimeksi luettu",
+      "colPublication": "Julkaisija",
+      "colVisits": "Käynnit",
+      "emptyBody": "Kun avaat artikkelin sen sivustolta, julkaisija näkyy täällä ja kuinka usein palaat sinne.",
+      "footnote": "Napauta yhtä nähdäksesi, mitä siellä luit, ja tilataksesi tai tukeaksesi sitä.",
+      "intro": "Lähteessä viimeisen 30 päivän ajalta, eniten käydyt ensin. Tallennettu tähän puhelimeen.",
+      "learn": "Lue lisää historiasta",
+      "title": "Avaamasi julkaisijat"
+    },
+    "activity": {
+      "supportTitle": "Journalismi, joka on sinulle tärkeää",
+      "supportBody": "Nämä ovat kustantajat, joihin luotat eniten. Uutisia voi lukea ilmaiseksi, mutta niiden tekeminen ei ole ilmaista. Jos haluat heidän jatkavan raportointia puolestasi, harkitse tilaamista niihin, jotka sitä tarjoavat. Kiitos.",
+      "countriesTitle": "Missä luet",
+      "countriesHint": "Napauta maata nähdäksesi sen julkaisijat.",
+      "colCountry": "Maa",
+      "colArticles": "Artikkelit",
+      "logTitle": "Mitä avasit",
+      "showAllDays": "Näytä kaikki päivät",
+      "freshIntro": "Kuinka vanha kukin artikkeli oli, kun avasit sen.",
+      "freshNoteAll": "Tämä kertoo, kuinka tuore juttu oli, ei sitä, kuinka kauan luit sitä.",
+      "band": {
+        "hour": "Alle tunnin vanha",
+        "sixHours": "1 tunnista 6 tuntiin",
+        "day": "6 tunnista 24 tuntiin",
+        "threeDays": "1 päivästä 3 päivään",
+        "older": "Vanhemmat"
+      },
+      "allPublications_one": "Avaamasi {{count}} julkaisija",
+      "allPublications_other": "Kaikki avaamasi {{count}} julkaisijaa",
+      "visits_one": "{{count}} käynti",
+      "visits_other": "{{count}} käyntiä",
+      "articles_one": "{{count}} artikkeli",
+      "articles_other": "{{count}} artikkelia",
+      "languagesIntro_one": "Avaamiesi juttujen {{count}} kieli viimeisen 30 päivän ajalta. Napauta sitä nähdäksesi nuo artikkelit.",
+      "languagesIntro_other": "Avaamiesi juttujen {{count}} kieltä viimeisen 30 päivän ajalta. Napauta yhtä nähdäksesi nuo artikkelit.",
+      "logIntro_one": "{{count}} artikkeli lähteessä viimeisen 30 päivän ajalta. Napauta päivää nähdäksesi vain sen.",
+      "logIntro_other": "{{count}} artikkelia lähteessä viimeisen 30 päivän ajalta. Napauta päivää nähdäksesi vain sen.",
+      "freshNote_one": "Lasketaan {{sampled}} artikkelista {{count}}:stä, muilta {{missing}} ei ollut julkaisuaikaa. Tämä kertoo, kuinka tuore juttu oli, ei sitä, kuinka kauan luit sitä.",
+      "freshNote_other": "Lasketaan {{sampled}} artikkelista {{count}}:stä, muilta {{missing}} ei ollut julkaisuaikaa. Tämä kertoo, kuinka tuore juttu oli, ei sitä, kuinka kauan luit sitä."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Faktat",
+      "places": "Paikat",
+      "sources": "Lähteet",
+      "viewAll": "Näytä kaikki {{count}}",
+      "factsEmpty": "Ei vielä mitään. Kerro Meralle elämästäsi, niin se näkyy täällä.",
+      "placesEmpty": "Ei vielä paikkoja",
+      "addCity": "Lisää kaupunki",
+      "sourcesEmpty": "Ei muokattuja. Mera kohtelee kaikkia lähteitä samalla tavalla.",
+      "adjusted_one": "{{count}} muokattu",
+      "adjusted_other": "{{count}} muokattua",
+      "changes": "Muutokset profiiliisi",
+      "subtitle": "Mitä Mera tietää sinusta. Tiedot pysyvät tässä puhelimessa.",
+      "topicCount_one": "{{count}} aihe",
+      "topicCount_other": "{{count}} aihetta"
+    },
+    "sources": {
+      "title": "Lähteet",
+      "find": "Etsi julkaisija tai maa",
+      "footnote": "Napauta vaihtaaksesi. Artikkelin ••• valikon ”Ei suosittu” päätyy myös tänne.",
+      "empty": "Et ole vielä valinnut lähteitä. Hae julkaisija, jotta voit suosia sitä tai piilottaa sen syötteestäsi. Artikkelin ••• valikon ”Ei suosittu” päätyy myös tänne.",
+      "countryCleared": "{{country}} ei ole enää suosittu",
+      "saveError": "Tallentaminen ei onnistunut. Yritä uudelleen.",
+      "addedFromLink": "Lisätty suosittuihin lähteisiin",
+      "addFromLinkFailed": "Julkaisijan lisääminen ei onnistunut. Etsi se sen sijaan Lähteistä."
+    },
+    "settings": {
+      "yourPlan": "Tilauksesi",
+      "usageOffline": "Käyttö näkyy, kun olet verkossa",
+      "appLock": "Sovelluslukko",
+      "backupOff": "Varmuuskopiointi pois päältä",
+      "backupOn": "Varmuuskopiointi päällä",
+      "developer": "Kehittäjä",
+      "developerHint": "Näyttää havainnoitavuuden ja koontiversion versiorivillä.",
+      "developerMode": "Kehittäjätila",
+      "developerOn": "Kehittäjätila päällä",
+      "groupGeneral": "Yleiset",
+      "groupPrivacy": "Yksityisyys ja turvallisuus",
+      "observabilityHint": "Mitä laitteen tietokanta sisältää, vianetsintään",
+      "off": "Pois",
+      "on": "Päällä",
+      "onThisPhone": "Tässä puhelimessa",
+      "privateCloud": "Yksityinen pilvi",
+      "signedInPhone": "Kirjautunut sisään tällä puhelimella",
+      "version": "Versio {{version}} · Mera Labs B.V.",
+      "yourData": "Tietosi",
+      "readingToday": "Meran lukeminen tänään",
+      "readingUsed": "{{percent}} käytetty",
+      "readingDone": "Valmis tälle päivälle",
+      "resetsTodayAt": "Nollautuu tänään kello {{time}}",
+      "resetsTomorrowAt": "Nollautuu huomenna kello {{time}}",
+      "lastUpdated": "Viimeksi päivitetty {{time}}",
+      "newPlanApplies": "Uusi tilauksesi on voimassa nyt.",
+      "restorePurchases": "Palauta ostokset",
+      "processingMode": "Käsittelytila",
+      "unlimited": "Rajoittamaton",
+      "onThisPhoneCloudChat": "Tässä puhelimessa + pilvichat"
+    },
+    "notifications": {
+      "push": "Push-ilmoitukset",
+      "when": "Milloin Mera voi ilmoittaa",
+      "offLine": "Mera ei lähetä sinulle mitään. Ota tämä käyttöön, jos haluat valita, milloin se voi ilmoittaa.",
+      "zeroTimes": "Valitse aika, tai Mera ei lähetä ilmoituksia."
+    },
+    "fact": {
+      "places": {
+        "about": "Paikat",
+        "notSet": "Ei vielä asetettu",
+        "addCountry": "Lisää maa",
+        "anywhere": "Missä tahansa",
+        "remove": "Poista {{place}}",
+        "search": "Hae maita",
+        "noCountry": "Maata ei löytynyt",
+        "blocs": {
+          "EU": "Euroopan unioni",
+          "EEA": "Euroopan talousalue",
+          "EFTA": "Euroopan vapaakauppaliitto",
+          "UK": "Iso-Britannia",
+          "Europe": "Eurooppa",
+          "Asia": "Aasia",
+          "Africa": "Afrikka",
+          "North America": "Pohjois-Amerikka",
+          "South America": "Etelä-Amerikka",
+          "Oceania": "Oseania",
+          "Antarctica": "Antarktis"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Haluan lisää uutisia aiheesta",
+      "addHome": "Lisää asuinpaikkani"
+    },
+    "askNews": "Minulla on kysymys uutisista",
+    "interest": {
+      "change": "Muuta tätä tietoa",
+      "remove": "Poista tämä tieto"
+    },
+    "stories": {
+      "follow": "Seuraa juttua",
+      "name": "Haluan pysyä ajan tasalla jutusta"
+    },
+    "world": {
+      "family": "Paikka, joka on minulle tärkeä, on",
+      "behind": "Mitä on otsikon takana, jonka näin?"
+    },
+    "checks": {
+      "claim": "Tarkista väite",
+      "quote": "Onko tämä sitaatti aito?"
+    },
+    "library": {
+      "likeToRead": "Pidän lukemisesta aiheesta"
+    },
+    "facts": {
+      "change": "Muuta tietojani",
+      "remove": "Poista tieto"
+    },
+    "sources": {
+      "whoBehind": "Kuka on julkaisun takana?",
+      "whatFollow": "Pidän lukemisesta aiheesta"
+    },
+    "settings": {
+      "whatCanYouDo": "Mitä osaat tehdä?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Siirrä vasempaan yläkulmaan",
+    "moveTopRight": "Siirrä oikeaan yläkulmaan",
+    "moveBottomLeft": "Siirrä vasempaan alakulmaan",
+    "moveBottomRight": "Siirrä oikeaan alakulmaan",
+    "answerReady": "Mera, vastaus on valmis",
+    "tooltipNew": "Kerro Meralle itsestäsi",
+    "working": "Mera työstää pyyntöäsi",
+    "tooltipStories": "Napauta minua seurataksesi juttua"
+  },
+  "meraIntro": {
+    "feed": "Olet syötteessäsi. Kerro, mikä sinua koskettaa, nimeä jokin aihe seurattavaksi tai kysy mitä tahansa uutisista.",
+    "interest": "Tämä sivu näyttää yhden tiedoistasi. Voit muuttaa tai poistaa sen täältä.",
+    "world": "Kysy minulta otsikosta tai kerro maa, josta haluat uutisia.",
+    "checks": "Kerro väite, jonka olet nähnyt, ja etsin sen verkosta.",
+    "checksNoWeb": "Verkkohaku chatissa on pois päältä, joten en voi tarkistaa väitteitä juuri nyt. Voit ottaa sen käyttöön asetuksissa.",
+    "library": "Kysy minulta mitä tahansa uutisista tai kerro, mitä haluaisit seurata.",
+    "facts": "Katselet tietojasi. Mitä haluaisit muuttaa?",
+    "sources": "Kysy minulta julkaisusta tai kerro, mitä haluaisit seurata.",
+    "settings": "Kysy minulta, mitä osaan tehdä, tai miten Mera käsittelee tietojasi.",
+    "onDevice": {
+      "feed": "Olet syötteessäsi. Kerro, mitä haluat seurata, niin säädän täällä näkyviä juttuja.",
+      "library": "Kerro, mitä luet mielelläsi, niin muistan sen syötettäsi varten.",
+      "world": "Kerro, mitkä paikat ovat sinulle tärkeitä, niin muistan ne syötettäsi varten.",
+      "sources": "Kerro, mitä seuraat, niin muistan sen syötettäsi varten."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Muuta tietoni \"{{statement}}\" muotoon ",
+    "removeInterest": "Poista tietoni \"{{statement}}\"",
+    "followStory": "Pidä minut ajan tasalla aiheesta "
+  },
+  "appLock": {
+    "forgot": "Unohditko PIN-koodin? Kirjaudu uudelleen sisään ja aseta uusi PIN-koodi.",
+    "intro": "Kysy PIN-koodia joka kerta, kun Mera avautuu tässä puhelimessa."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Sinulle valitut uutiset tiedoistasi, jotka Mera tuntee. Jokaisessa kortissa kerrotaan, mikä tieto toi sen ja miksi se on täällä.",
+      "p2": "Jatkuva syöte näyttää kaikki jutut yhdessä listassa. Osioitu syöte ryhmittelee samat jutut tiedon mukaan. Jutut-välilehti sisältää seuraamasi jutut."
+    },
+    "stories": {
+      "p1": "Juttuja, jotka valitsit seurattaviksi. Jokainen kerää uusia artikkeleita kehityksen mukana ja näyttää, mitä on uutta sen jälkeen kun viimeksi katsoit.",
+      "p2": "Seuraa juttua Mera-painikkeesta tai artikkelista. Lopeta seuraaminen täältä milloin tahansa."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Kirjautumisessa tähän puhelimeen tapahtui virhe. Ota yhteyttä tukeen tai nollaa tämä puhelin ja kirjaudu uudelleen sisään.",
+    "noEmailTitle": "Tilissäsi on ongelma",
+    "contactSupport": "Ota yhteyttä tukeen",
+    "resetPhone": "Nollaa tämä puhelin ja kirjaudu uudelleen sisään",
+    "resetTitle": "Nollataanko tämä puhelin?",
+    "resetBody": "Tämä kirjaa sinut ulos ja tyhjentää Meran tiedot tästä puhelimesta, mukaan lukien tiedot, jotka olet kertonut Meralle. Tiliäsi ei poisteta ja ladatut tekoälymallit säilyvät. Jos käytät varmuuskopiota, palautuskoodisi palauttaa tietosi.",
+    "resetConfirm": "Nollaa",
+    "signIn": "Kirjaudu sisään tällä puhelimella",
+    "signInBody": "Kirjautumisessa tähän puhelimeen tapahtui virhe. Tietosi täällä ovat turvassa. Kirjaudu uudelleen sisään tai ota yhteyttä tukeen."
+  },
+  "relatedSort": {
+    "relevance": "Parhaiten osuvat",
+    "oldest": "Vanhimmat ensin",
+    "newest": "Uusimmat ensin"
+  },
+  "kevChat": {
+    "askIntent": "Mitä haluaisit tehdä?",
+    "askFact": "Mitä tietoa tarkoitat?",
+    "askTopic": "Mitä aihetta tarkoitat?",
+    "persona": {
+      "share": "Lisää tämä uutena tietona",
+      "remove": "Poista tallennettu tieto",
+      "correct": "Päivitä tallennettu tieto",
+      "chat": "Pelkkä keskustelu"
+    },
+    "card": {
+      "agree": "Ota muutos käyttöön",
+      "decline": "Jätä ennalleen"
+    },
+    "article": {
+      "answer": "Vastaa kysymykseen",
+      "follow": "Seuraa tätä juttua",
+      "less": "Näytä tämän kaltaisia vähemmän",
+      "more": "Näytä tämän kaltaisia enemmän",
+      "mute": "Merkitse tämä julkaisu Ei suosittu"
+    },
+    "follow": {
+      "follow": "Seuraa juttua",
+      "other": "Kysy jotain muuta"
+    },
+    "reply": {
+      "pickOnCard": "Napauta korttiin haluamasi vaihtoehto.",
+      "saveFailed": "En saanut sitä kiinni. Voitko sanoa sen toisin?",
+      "alreadyKnown": "Minulla on se jo profiilissasi.",
+      "removeCard": "Vahvista napauttamalla Poista tai jätä se ennalleen napauttamalla Säilytä.",
+      "notFound": "En löytänyt sitä profiilistasi.",
+      "applied": "Valmis.",
+      "cancelled": "Selvä, jätin sen ennalleen.",
+      "ack": "Ei kestä.",
+      "chat": "Anteeksi, en osannut vastata tähän tässä puhelimessa. Kokeile kysyä toisella tavalla.",
+      "followFailed": "Mitä juttua haluaisit seurata?",
+      "changeCard": "Vahvista muutos napauttamalla korttia."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Vie faktantarkistukset",
+    "step1Heading": "Valitse faktantarkistukset",
+    "includeIntro": "Jokaiseen vientiin tulee aina otsikko, julkaisija, artikkelin linkki ja jokaisen faktantarkistajan arvio linkkeineen.",
+    "includeClaimsHint": "Jokainen väite arvioineen.",
+    "includeSummary": "Meran tekoälyn tekemä yhteenveto",
+    "includeSummaryHint": "Tiedostossa merkitään tekoälyn kirjoittamaksi.",
+    "includeSourcesHint": "Jokainen haussa käytetty linkki.",
+    "stillChecking": "Tarkistetaan vielä",
+    "shareDialogTitle": "Vie faktantarkistukset"
+  },
+  "chatSample": {
+    "profileLabel": "Esimerkkiprofiili",
+    "storiesLabel": "Esimerkkijutut"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Syötteen algoritmi",
+    "intro": "Valitse, miten uudet jutut tulevat syötteeseesi. Muutoksen jälkeen syöte alkaa alusta.",
+    "autoTitle": "Lisää uudet jutut heti kun ne saapuvat",
+    "autoHint": "Päällä: uudet jutut tulevat syötteeseesi lukemasi jutun alapuolelle. Pois: ne odottavat, kunnes napautat uusien juttujen painiketta tai päivität syötteen."
+  },
+  "browser": {
+    "close": "Sulje",
+    "back": "Takaisin",
+    "more": "Lisää vaihtoehtoja",
+    "secure": "Suojattu yhteys",
+    "state": {
+      "translating": "Käännetään kielelle {{language}}",
+      "cookiesRejected": "Evästeet hylätty tällä sivustolla",
+      "cookiesAccepted": "Evästeet hyväksytty tällä sivustolla",
+      "packMissing": "Tämä sivu on kielellä {{source}}. Hanki {{target}} tähän puhelimeen kääntääksesi sen.",
+      "get": "Hanki",
+      "needsIos18": "Sivujen kääntäminen vaatii iOS 18:n.",
+      "cannotTranslate": "Tätä sivua ei voi kääntää tässä puhelimessa.",
+      "popupBlocked": "Ponnahdusikkuna estettiin",
+      "googleHandoff": "Google-kirjautuminen avautuu selaimessasi. Sinun saattaa joutua kirjautumaan uudelleen tässä.",
+      "loadError": "Tämä sivu ei latautunut.",
+      "retry": "Yritä uudelleen"
+    },
+    "resume": {
+      "prompt": "Valmis tilaamaan?",
+      "reload": "Lataa uudelleen"
+    },
+    "menu": {
+      "reload": "Lataa uudelleen",
+      "openInBrowser": "Avaa selaimessa",
+      "share": "Jaa",
+      "cookiesHere": "Evästebannerit täällä",
+      "deleteSiteData": "Poista tämän sivuston tiedot",
+      "siteDataDeleted": "Sivuston tiedot poistettu",
+      "keptSubscribed": "Säilytetty, koska tilaat julkaisun {{publication}}",
+      "keptPreferred": "Säilytetty, koska suosit julkaisua {{publication}}",
+      "cleared": "Tyhjennetään, kun suljet tämän sivun",
+      "shared": "Tämä puhelin ei voi erottaa sivustoja toisistaan, joten sivuston tiedot jaetaan",
+      "deleteSiteTitle": "Poistetaanko tämän sivuston tiedot?",
+      "deleteSiteBody": "Sinut kirjataan ulos sivustolta {{site}}."
+    },
+    "cookies": {
+      "title": "Evästebannerit",
+      "useDefault": "Käytä oletustani",
+      "off": "Anna minun päättää",
+      "reject": "Hylkää valinnaiset evästeet",
+      "accept": "Hyväksy kaikki evästeet"
+    },
+    "settings": {
+      "title": "Selain",
+      "rowSubtitle": "Evästebannerit ja sivuston tiedot",
+      "keepNote": "Mera News säilyttää kirjautumiset vain sivustoilla, jotka tilaat tai joita suosit. Muut tyhjennetään, kun suljet sivun.",
+      "deleteAll": "Poista kaikki sivustojen tiedot",
+      "deleteAllConfirm": "Poistetaanko kaikki sivustojen tiedot? Sinut kirjataan ulos jokaiselta sivustolta.",
+      "deleteAllDone": "Kaikki sivustojen tiedot poistettu",
+      "delete": "Poista",
+      "cancel": "Peruuta",
+      "gpc": "Pyydä sivustoja olemaan myymättä tai jakamatta tietojani",
+      "protectPermissions": "Estä sijainti, kamera ja mikrofoni",
+      "protectMotion": "Estä liiketunnistimet",
+      "protectAsk": "Kysy ennen kuin sivu avaa toisen sovelluksen",
+      "protectDialogs": "Rajoita toistuvia sivun viestejä",
+      "protectHttps": "Käytä aina suojattuja yhteyksiä"
+    },
+    "lang": {
+      "title": "Näytä tämä sivu kielellä",
+      "original": "Alkuperäinen",
+      "notOnPhone": "Ei vielä tässä puhelimessa",
+      "getting": "Haetaan kieltä {{language}} tähän puhelimeen",
+      "chipLabel": "Sivun kieli: {{language}}. Vaihda kieli",
+      "getFailed": "Kielen {{language}} lataus epäonnistui. Yritä uudelleen."
+    },
+    "languages": {
+      "row": "Sivujen kielet",
+      "statement": "Näillä kielillä olevat sivut käännetään tässä puhelimessa.",
+      "onPhone": "Tässä puhelimessa",
+      "getting": "Haetaan…",
+      "get": "Hanki",
+      "downloadAll": "Lataa kaikki kielet · {{size}}",
+      "delete": "Poista {{language}}",
+      "getA11y": "Hanki {{language}}"
+    },
+    "bar": {
+      "translating": "Käännetään"
+    },
+    "ask": {
+      "appStore": "Tämä sivu haluaa avata App Storen.",
+      "googlePlay": "Tämä sivu haluaa avata Google Playn.",
+      "whatsapp": "Tämä sivu haluaa avata WhatsAppin.",
+      "phone": "Tämä sivu haluaa soittaa puhelun.",
+      "messages": "Tämä sivu haluaa lähettää tekstiviestin.",
+      "email": "Tämä sivu haluaa avata sähköpostisovelluksesi.",
+      "payment": "Tämä sivu haluaa avata maksusovelluksen.",
+      "app": "Tämä sivu haluaa avata toisen sovelluksen.",
+      "download": "Tämä sivu haluaa ladata tiedoston.",
+      "open": "Avaa",
+      "downloadButton": "Lataa",
+      "signIn": "Tämä sivu haluaa kirjautua sisään Googlella."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Haetaan kieltä {{language}}",
+    "gettingAll": "Haetaan kieliä · {{done}}/{{total}}",
+    "ready": "{{language}} on valmis",
+    "allReady": "Kaikki kielet ovat valmiina",
+    "failed": "Kielen {{language}} lataus epäonnistui"
+  }
+}

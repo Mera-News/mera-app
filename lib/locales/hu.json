@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Nincs kapcsolat. Mentett híreket mutatunk, és továbbra is próbálkozunk.",
+    "offlineBannerInternetDown": "Nincs internet-hozzáférés. Mentett híreket mutatunk, és továbbra is próbálkozunk.",
+    "offlineBannerServerDown": "Lassú vagy hiányzó kapcsolat a Mera-hoz. Mentett híreket mutatunk, és továbbra is próbálkozunk.",
+    "home": "Főoldal",
+    "beta": "Béta",
+    "cancel": "Mégse",
+    "delete": "Törlés",
+    "save": "Mentés",
+    "back": "Vissza",
+    "loading": "Betöltés...",
+    "tryAgain": "Kérjük, próbáld újra",
+    "next": "Tovább",
+    "done": "Kész",
+    "retry": "Újra",
+    "ok": "OK",
+    "goBack": "Vissza",
+    "articles": "Cikkek",
+    "saving": "Mentés...",
+    "copy": "Másolás",
+    "today": "Ma",
+    "yesterday": "Tegnap",
+    "dontAskAgain": "Ne kérdezd újra"
+  },
+  "auth": {
+    "faq": "GYIK",
+    "identitySwitchFailedTitle": "Nem sikerült befejezni a fiókváltást",
+    "identitySwitchFailedBody": "Egy másik fiók adatai még mindig ezen az eszközön vannak. A Mera-nak ezeket törölnie kell, mielőtt tovább mehetnél, és a törlés most nem sikerült.",
+    "identitySwitchFailedWhy": "Még semmi nem lett törölve. Ezek az adatok a másik fiókhoz tartoznak, és a törlés örökre eltávolítja őket erről a telefonról, hacsak az a fiók nem készített biztonsági mentést. A tiédet az eszköz kiürítése után üresen kezdheted.",
+    "identitySwitchFailedExhausted": "Ez sem működött. Jelentkezz ki, és kezdd elölről, hogy kiürítsd ezt az eszközt.",
+    "identitySwitchRetry": "Próbáld újra",
+    "identitySwitchSignOut": "Kijelentkezés és újrakezdés",
+    "deviceSignInWorking": "Bejelentkezés folyamatban",
+    "deviceSignInFailed": "Valami hiba történt. Próbáld újra.",
+    "deviceSignInDenied": "Nem tudtuk ellenőrizni ezt az eszközt. Próbáld újra.",
+    "tryAgain": "Próbáld újra",
+    "continue": "Folytatás",
+    "sourceCode": "Forráskód",
+    "differentAccount": {
+      "title": "Bejelentkezel ezzel a telefonnal?",
+      "continue": "Eltávolítás és folytatás",
+      "useEmail": "Megtartom a fiókomat",
+      "bodyGeneric": "Minden adatot törölünk, amit a Mera ezen a telefonon őriz ehhez a fiókhoz. Maga a fiók nem törlődik. Biztos vagy benne?"
+    },
+    "track": {
+      "beforeYouStart": "Mielőtt elkezdenéd",
+      "chooseLanguage": "Válaszd ki a nyelvet",
+      "notHereBody": "Töltsd le a nyelvi csomagot, vagy használj egy már itt lévő nyelvet.",
+      "notHereTitle": "A(z) {{language}} még nincs ezen a telefonon",
+      "gettingReadyAndroid": "Letöltés folyamatban. Hagyd nyitva a Mera-t, ez eltart egy kis ideig.",
+      "downloadFailedBody": "A letöltés nem fejeződött be. Ellenőrizd a kapcsolatot, és próbáld újra."
+    },
+    "phoneCheckTemporary": "Most nem tudtuk ellenőrizni ezt a telefont. Próbáld újra egy perc múlva.",
+    "phoneUnsupportedAndroid": "A bejelentkezéshez a Mera-nak Google Play-re van szüksége ezen a telefonon. Az ilyen telefonok nem támogatottak.",
+    "phoneUnsupportedIos": "Ez az iPhone nem tud telefonos bejelentkezést használni.",
+    "supportedPhones": "Támogatott telefonok",
+    "phoneNotSupported": "Ez a telefon nem támogatott",
+    "deviceNotBound": "Ez a telefon nincs a fiókodhoz kötve. Menj vissza, hogy kapcsolatba lépj az ügyfélszolgálattal, vagy állítsd vissza ezt a telefont.",
+    "firstLaunch": {
+      "iosBanner": "Koppints a Letöltés gombra, és várj, amíg befejeződik.",
+      "disclaimerBody": "Szia, Mera vagyok, és megtalálom neked a számodra fontos híreket úgy, hogy a személyes adataid a telefonodon maradnak.",
+      "disclaimerTerms": "Az Egyetértek gombra koppintva elfogadod a Felhasználási feltételeket és az Adatvédelmi szabályzatot.",
+      "agree": "Egyetértek",
+      "privacy": "Adatvédelmi szabályzat",
+      "terms": "Felhasználási feltételek",
+      "faq": "GYIK",
+      "deviceId": "A telefonod azonosítóját a fiókod biztonsága érdekében használjuk."
+    }
+  },
+  "account": {
+    "contactSupport": "Lépj kapcsolatba az ügyfélszolgálattal"
+  },
+  "subscription": {
+    "viewPlans": "Csomagok megtekintése",
+    "managePlan": "Csomag kezelése",
+    "activatedTitle": "A(z) {{plan}} aktív",
+    "activatedBody": "A személyre szabott hírfolyamod, az irányítópultod, a követett történeteid és a csevegés készen állnak.",
+    "planPromo": "Promóciós",
+    "planStarter": "Kezdő",
+    "planIndividual": "Egyéni",
+    "planProfessional": "Profi",
+    "renewsOn": "Megújul:",
+    "expiresOn": "Lejár:",
+    "perMonth": "/hónap",
+    "lifetime": "Élettartam",
+    "customerCenter": "Előfizetés kezelése / lemondása",
+    "freePlan": "Ingyenes csomag",
+    "active": "Aktív",
+    "planPending": "{{plan}} · aktiválás folyamatban",
+    "analysedForYou": "Mera elemezte",
+    "available24h": "Elérhető, az elmúlt 24 órában",
+    "discarded": "Elvetve",
+    "promoEndsNoRenew": "Promóciós hozzáférés · véget ér: {{date}}, nem újul meg",
+    "relevantSoFar": "Eddig releváns",
+    "billedAppStore": "Az App Store-on keresztül számlázunk. Bármikor lemondhatod az Apple-fiókodban.",
+    "billedPlayStore": "A Google Play-en keresztül számlázunk. Bármikor lemondhatod a Google-fiókodban.",
+    "confirmingTitle": "A vásárlásod megerősítése",
+    "confirmingBody": "Ez általában néhány másodpercig tart. Maradhatsz itt.",
+    "confirmTimeoutTitle": "Még nem tudtuk megerősíteni a vásárlásodat",
+    "confirmTimeoutBody": "Ha fizettél, lépj kapcsolatba az ügyfélszolgálattal, és megoldjuk.",
+    "checkAgain": "Ellenőrzés újra",
+    "invoicesAppStore": "A Mera nem tud e-mailt küldeni neked, ezért az Apple a nyugtáidat és számláidat az Apple-fiókodhoz tartozó e-mail-címre küldi.",
+    "invoicesPlayStore": "A Mera nem tud e-mailt küldeni neked, ezért a Google Play a nyugtáidat a Google-fiókodhoz tartozó e-mail-címre küldi.",
+    "planBack": "A csomagod visszatért.",
+    "restoreNoneApple": "Ezen az Apple-fiókon nem található csomag.",
+    "restoreNoneGoogle": "Ezen a Google-fiókon nem található csomag.",
+    "restoreFailedAppStore": "Nem sikerült elérni az App Store-t. Próbáld újra.",
+    "restoreFailedPlayStore": "Nem sikerült elérni a Google Play-t. Próbáld újra.",
+    "redeemCode": "Kód beváltása"
+  },
+  "feed": {
+    "allCaughtUp": "Mindent láttál, ami érint téged.",
+    "pullDownToRetry": "Húzd lefelé az újrapróbálkozáshoz",
+    "offlineCached": "Offline: gyorsítótárazott tartalom látható",
+    "newBadge": "ÚJ",
+    "newsCluster": "Hírcsoport",
+    "justNow": "Az imént",
+    "minutesAgo": "{{count}} perce",
+    "hoursAgo": "{{count}} órája",
+    "daysAgo": "{{count}} napja",
+    "mindfulness": [
+      "Ideje letenni a telefont.",
+      "Vegyünk néhány mély lélegzetet.",
+      "Állj el egy kicsit a képernyőtől.",
+      "Nyújtsd ki a tested, és lazítsd el az izmaidat.",
+      "Fontold meg, hogy bezárod ezt az appot, és kimész a szabadba.",
+      "Igyál egy kis vizet, hogy hidratált maradj.",
+      "Adj pihenést a szemednek a telefontól.",
+      "Hívj fel valakit, akit szeretsz.",
+      "Tedd le az eszközt, és csinálj valami kreatívat.",
+      "Gondolj hálával a mai napra.",
+      "Ideje egy képernyőszünetnek.",
+      "Hallgasd a kedvenc zenédet.",
+      "Lehet, hogy ideje félretenni a telefont.",
+      "Mozogj, ahogy jólesik.",
+      "A telefonod később is itt lesz. Most légy jelen."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Ma megjelent cikkek letöltése a telefonodra…",
+            "A mai híreid előkészítése…"
+          ],
+          "amberSubline": "Kérjük, hagyd nyitva ezt a képernyőt."
+        },
+        "downloading": {
+          "headlines": [
+            "A mai cikkek letöltése a telefonodra.",
+            "A cikkek először a telefonodra érkeznek, mielőtt bármit kiválasztanánk neked."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Ugyanaz a hír gyakran egyszerre több helyen is megjelenik.",
+            "Minden hírből egy változatot választunk, hogy a hírfolyamod ne legyen ismétlődő."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "A hírfolyamod rendezése folyamatban.",
+            "Majdnem kész. Az első kártyák magától fognak megjelenni."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Mai hírek keresése",
+        "downloading": "Cikkek letöltése",
+        "grouping": "Ismétlődő hírek csoportosítása",
+        "analysing": "Relevancia elemzése",
+        "summarising": "Indoklások írása",
+        "preparing": "Hírfolyam előkészítése"
+      },
+      "downloadProgress": "{{total}} cikkből {{done}} letöltve",
+      "chunks": {
+        "ready": "{{total}} elemzési kötegből {{ready}} kész"
+      },
+      "stageA11y": "{{index}}. lépés a {{total}}-ból: {{name}}",
+      "readingProgress": "Mera olvassa a cikkeket: {{done}} / {{total}}.",
+      "onDeviceReading": "Mera ezen a telefonon olvassa a híreket.",
+      "writingReasons": "Rövid megjegyzést ír minden releváns hírhez."
+    },
+    "syncToast": {
+      "relevanceTitle": "Relevancia számítása",
+      "reasonsTitle": "Indoklások írása neked",
+      "onDeviceTitle": "Pontozás a telefonodon",
+      "completedTitle": "Kész",
+      "completedMessage": "A hírfolyamod elkészült"
+    },
+    "analysingProgress": "{{total}} cikkből {{done}} elemzése",
+    "statsPublishedPending_one": "{{formatted}} cikk jelent meg az elmúlt 24 órában.",
+    "statsPublishedPending_other": "{{formatted}} cikk jelent meg az elmúlt 24 órában.",
+    "statsPublished_one": "{{formatted}} cikk jelent meg az elmúlt 24 órában,",
+    "statsPublished_other": "{{formatted}} cikk jelent meg az elmúlt 24 órában,",
+    "statsAnalysed_one": "{{formatted}} elemzése megtörtént neked,",
+    "statsAnalysed_other": "{{formatted}} elemzése megtörtént neked,",
+    "statsRead_one": "és elolvastál {{formatted}}-t.",
+    "statsRead_other": "és elolvastál {{formatted}}-t.",
+    "loadingA11y": "A hírfolyam betöltése",
+    "reasonWritingA11y": "indoklás írása folyamatban",
+    "findingStories": "A híreid keresése",
+    "findingStoriesBody": "Itt jelennek meg, amint elkészülnek",
+    "processingOffline": "Offline vagy. A híreid akkor érkeznek meg, ha újra online leszel.",
+    "forYouTitle": "Neked",
+    "newStoriesBelowA11y": "Új hírek lent",
+    "noFactsBody": "Koppints a Mera gombra, és mesélj az életedről. Megkeresi a hireket, amelyek érintenek téged.",
+    "noteWait": "Kérjük, várj, amíg Mera megírja az indoklást.",
+    "opened": "Megnyitva",
+    "statsSyncAnalysing_one": "{{formatted}} cikk elemzése folyamatban neked,",
+    "statsSyncAnalysing_other": "{{formatted}} cikk elemzése folyamatban neked,",
+    "statsSyncFrom_one": "az elmúlt 24 órában megjelent {{formatted}} cikkből.",
+    "statsSyncFrom_other": "az elmúlt 24 órában megjelent {{formatted}} cikkből.",
+    "statsZeroFetched": "Mera még egyetlen cikket sem tudott letölteni. Továbbra is próbálkozik. Ha ez tartósan így marad, keress minket az ügyfélszolgálaton.",
+    "statsZeroAnalysedTail": "de Mera még egyet sem tudott elemezni neked. Továbbra is próbálkozik. Ha ez tartósan így marad, keress minket az ügyfélszolgálaton.",
+    "statsZeroRelevantTail": "de még egy sem tűnik relevánsnak. Nézd át a profilodat, vagy keress minket az ügyfélszolgálaton.",
+    "view": {
+      "a11y": "Nézet: {{view}}. Nézet módosítása",
+      "continuous": "Folyamatos hírfolyam",
+      "sectioned": "Szakaszos hírfolyam",
+      "title": "Nézet"
+    },
+    "syncFailed": {
+      "start": "A hírfolyam frissítését nem sikerült elindítani. Húzd le a frissítéshez, és próbáld újra.",
+      "fetch": "Nem sikerült új cikkeket keresni. Húzd le, és próbáld újra.",
+      "check": "Új cikkek érkeztek, de nem sikerült ellenőrizni, melyik új. Húzd le, és próbáld újra.",
+      "download": "Új cikkeket találtunk, de nem sikerült letölteni őket. Húzd le, és próbáld újra.",
+      "score": "Új cikkek letöltődtek, de nem sikerült kitalálni, melyek fontosak neked. Húzd le, és próbáld újra.",
+      "storage": "Új cikkek letöltődtek, de nem sikerült elmenteni őket a telefonodra. Húzd le, és próbáld újra.",
+      "session": "A hírfolyam frissítése nem sikerült, mert lejárt a munkamenet. Jelentkezz be újra a folytatáshoz."
+    },
+    "notRead": {
+      "line": "Mera ezt még nem olvasta el.",
+      "a11y": "Mera még nem olvasta el",
+      "divider": "Ennyit válogatott ki Mera. Alább azok a cikkek vannak, amelyeket Mera még nem olvasott el.",
+      "heldToday": "Mera nem olvasta el ezt, mert a mai olvasási keret elfogyott. Mera ma {{time}}-kor olvas újra.",
+      "heldTomorrow": "Mera nem olvasta el ezt, mert a mai olvasási keret elfogyott. Mera holnap {{time}}-kor olvas újra.",
+      "upgradeTitle_one": "{{formatted}} cikk, amelyet Mera még nem olvasott el",
+      "upgradeTitle_other": "{{formatted}} cikk, amelyet Mera még nem olvasott el",
+      "upgradeBodyStarter_one": "A Starter csomag naponta {{count}}-szor kevesebbet olvas, mint az Individual.",
+      "upgradeBodyStarter_other": "A Starter csomag naponta {{count}}-szor kevesebbet olvas, mint az Individual.",
+      "upgradeBodyIndividual_one": "A Professional naponta {{count}}-szor többet olvas.",
+      "upgradeBodyIndividual_other": "A Professional naponta {{count}}-szor többet olvas."
+    },
+    "show": {
+      "title": "Megjelenítés",
+      "all": "Összes",
+      "picks": "Mera válogatása",
+      "unread": "Mera még nem olvasta",
+      "a11y": "Megjelenítve: {{show}}",
+      "sectionedNote": "A Folyamatos nézetben érhető el",
+      "announce_one": "Megjelenítve: {{show}}, {{formatted}} cikk",
+      "announce_other": "Megjelenítve: {{show}}, {{formatted}} cikk",
+      "emptyPicks": "Mera még nem válogatott neked semmit.",
+      "emptyUnread": "Mera itt mindent elolvasott.",
+      "showAll": "Összes cikk megjelenítése",
+      "discarded": "Mera által elvetve",
+      "emptyDiscarded": "Az elmúlt 48 órában nincs elvetett cikk.",
+      "optionA11y_one": "{{show}}, {{formatted}} hír",
+      "optionA11y_other": "{{show}}, {{formatted}} hír"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera felhasználta a mai olvasási keretet. Az alábbi {{formatted}} cikk még olvasatlan. Mera ma {{time}}-kor olvas újra.",
+      "waitingToday_other": "Mera felhasználta a mai olvasási keretet. Az alábbi {{formatted}} cikk még olvasatlan. Mera ma {{time}}-kor olvas újra.",
+      "waitingTomorrow_one": "Mera felhasználta a mai olvasási keretet. Az alábbi {{formatted}} cikk még olvasatlan. Mera holnap {{time}}-kor olvas újra.",
+      "waitingTomorrow_other": "Mera felhasználta a mai olvasási keretet. Az alábbi {{formatted}} cikk még olvasatlan. Mera holnap {{time}}-kor olvas újra.",
+      "bodyToday": "Mera felhasználta a mai olvasási keretet. Mera ma {{time}}-kor olvas újra.",
+      "bodyTomorrow": "Mera felhasználta a mai olvasási keretet. Mera holnap {{time}}-kor olvas újra.",
+      "publishedToday_one": "{{formatted}} cikk jelent meg ma.",
+      "publishedToday_other": "{{formatted}} cikk jelent meg ma.",
+      "readKept_one": "Mera {{read}} cikket olvasott el, és csak {{formatted}} darabot tartott meg, ami neked fontos.",
+      "readKept_other": "Mera {{read}} cikket olvasott el, és csak {{formatted}} darabot tartott meg, amik neked fontosak.",
+      "upsell_one": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz.",
+      "upsell_other": "Frissíts, hogy Mera a {{formatted}} cikket is elolvashassa, így még több időt spórolhatsz.",
+      "tryIndividual_one": "Próbáld ki az Individual csomagot {{count}} napig ingyen",
+      "tryIndividual_other": "Próbáld ki az Individual csomagot {{count}} napig ingyen"
+    },
+    "noteHeldToday": "A mai olvasási keretet már felhasználtad, ezért Mera ma {{time}} után írja meg ezt az indoklást.",
+    "noteHeldTomorrow": "A mai olvasási keretet már felhasználtad, ezért Mera holnap {{time}} után írja meg ezt az indoklást.",
+    "noteState": {
+      "writing": "Az indoklás írása",
+      "failed": "Az indoklást nem sikerült megírni",
+      "off": "Az indoklások ki vannak kapcsolva a Beállításokban",
+      "paused": "Az indoklások mára szünetelnek",
+      "discarded": "Mera elvetette"
+    },
+    "readyForMore": "Készen állsz több hír olvasására?",
+    "refreshFeedAction": "Hírfolyam frissítése",
+    "translationFailed": "A fordítás nem sikerült. Indítsd újra az alkalmazást.",
+    "similarArticles_one": "{{count}} hasonló cikk",
+    "similarArticles_other": "{{count}} hasonló cikk",
+    "outage": {
+      "title": "Mera privát MI-je egyelőre nem elérhető.",
+      "pausedLabel": "Szünetel",
+      "workingLabel": "Működik",
+      "laneScoring": "új cikkek kiválasztása",
+      "laneChat": "csevegés",
+      "laneTopics": "új témák",
+      "working": "a követett történetek, a Világ, a Keresés, a Mentettek és a hírfolyamod",
+      "followedStories": "Követett történetek",
+      "world": "Világ",
+      "helpA11y": "Miért szünetel ez?",
+      "helpTitle": "Miért szünetel ez?",
+      "helpBody": "A Mera csak titkosított MI-t használ, és nem vált olyan MI-re, amely nem tudja titokban tartani az adataidat.",
+      "helpWorking": "Még mindig működik: a követett történetek, a Világ, a Keresés, a Mentettek és a tényellenőrzések.",
+      "helpBack": "Magától visszatér.",
+      "helpStatus": "MI-szolgáltató állapota"
+    },
+    "fold": {
+      "endTitle": "Ennyi egyelőre.",
+      "endBody": "A Mera a háttérben tovább olvas. Nézz vissza később."
+    },
+    "moreReports_one": "{{count}} további jelentés",
+    "moreReports_other": "{{count}} további jelentés",
+    "homeChipHint": "Mondd meg a Mera-nak, hol élsz, hogy elinduljon a hírfolyamod.",
+    "statsStories_one": "{{formatted}} történet neked,",
+    "statsStories_other": "{{formatted}} történet neked,",
+    "statsSyncStories_one": "{{formatted}} történet neked eddig.",
+    "statsSyncStories_other": "{{formatted}} történet neked eddig.",
+    "newStoriesPill_one": "{{count}} új történet",
+    "newStoriesPill_other": "{{count}} új történet",
+    "newStoriesPillA11y_one": "{{count}} új történet megjelenítése",
+    "newStoriesPillA11y_other": "{{count}} új történet megjelenítése",
+    "bar": {
+      "stories_one": "{{formatted}} történet neked",
+      "stories_other": "{{formatted}} történet neked",
+      "cantReach": "Nem sikerül elérni a híreket."
+    }
+  },
+  "relevance": {
+    "emergency": "Sürgős",
+    "high": "Magas",
+    "medium": "Közepes",
+    "low": "Alacsony",
+    "irrelevant": "Nem releváns",
+    "unprocessed": "Feldolgozatlan",
+    "a11yEmergency": "Sürgős",
+    "a11yHigh": "Magas prioritás",
+    "a11yMedium": "Közepes prioritás",
+    "a11yLow": "Alacsony prioritás"
+  },
+  "aiDisclosure": {
+    "caption": "MI által generált megjegyzés",
+    "short": "MI által generált",
+    "listNote": "Néhány cikk címét MI írta",
+    "allStoryTitles": "Minden történet címét MI írta"
+  },
+  "articleDetail": {
+    "readArticle": "Cikk olvasása",
+    "readOn": "Olvasás itt: {{publication}}",
+    "relatedArticles": "Kapcsolódó tudósítások",
+    "articleUnavailable": "Ez a cikk már nem érhető el",
+    "storyUnavailable": "Ez a történet már nem érhető el",
+    "failedToLoad": "A cikk betöltése nem sikerült",
+    "articleNotFound": "A cikk nem található",
+    "offlineUnavailable": "Offline vagy, és ez a cikk nincs mentve offline olvasáshoz",
+    "share": "Megosztás",
+    "shareVia": "Megosztva ezen keresztül: {{downloadUrl}}",
+    "sourceCountryGlobal": "Világszerte",
+    "sourceCountryA11y": "Forrás országa: {{country}}. Koppints az ország megjelenítéséhez, majd koppints a nevére a kiadványai megtekintéséhez.",
+    "linkUnavailable": "Ez a link nem nyitható meg biztonságosan, ezért itt nem érhető el.",
+    "relatedFromSubscriptions": "Az előfizetéseidből",
+    "relatedLoadFailed": "A kapcsolódó cikkeket nem sikerült betölteni.",
+    "youCameFromHere": "Innen érkeztél",
+    "readOnGoogleTranslate": "Olvasás a Google Fordítóban",
+    "readOnGoogleTranslateA11y": "Olvasás a Google Fordítóban, a Mera-n kívül nyílik meg",
+    "translationWarning": "Az oldal egyes részei lefordítatlanok maradhatnak."
+  },
+  "factCheck": {
+    "actionA11y": "Közzétett tényellenőrzések keresése ehhez a történethez",
+    "claimProposalTitle": "Ellenőrizzem ezt az állítást?",
+    "actionCheckClaim": "Állítás ellenőrzése",
+    "actionCheckArticle": "Egész cikk ellenőrzése",
+    "optionWholeArticle": "Az egész cikk",
+    "chatSeed": "Mit lehet ellenőrizni ebben a történetben?",
+    "chipQuickFactCheck": "Gyors tényellenőrzés",
+    "quickRunning": "Webes keresés…",
+    "quickAnswered": "Íme, amit a gyors webes keresés talált:",
+    "quickNothingFound": "A keresés nem talált erről semmit. Ez nem jelenti azt, hogy hamis. Lehet, hogy csak új, speciális, vagy nem széles körben lefedett a neten.",
+    "quickCouldNotSearch": "A Mera most nem tudott webes keresést végezni, ezért ez nem válasz. Próbáld újra egy perc múlva.",
+    "quickFailed": "A Mera talált néhány információt, de most nem tudott belőle választ összeállítani. Próbáld újra egy perc múlva.",
+    "quickDisclaimer": "Ez egy gyors webes keresés, nem egy tényellenőrző szervezet ellenőrzése, és nincs mentve. Alapos, megnevezett forrásokkal készült ellenőrzéshez válaszd az \"Az egész cikk\" lehetőséget.",
+    "quickArticleSending": "Kérés küldése…",
+    "quickArticleRequested": "Kérés elküldve. Mera átnézi a teljes cikket, az eredmény pedig a Könyvtár Tényellenőrzések részében jelenik meg.",
+    "quickArticleFailed": "Mera nem tudta megerősíteni, hogy a kérés megérkezett. Próbáld meg újra egy kis idő múlva.",
+    "title": "Tényellenőrzések",
+    "explainer": "Mera maga nem ellenőrzi a híreket. Azt keresi, mit publikáltak már az elismert tényellenőrző szervezetek erről a történetről.",
+    "checking": "Publikált tényellenőrzések keresése…",
+    "queued": "Ez az ellenőrzés a háttérben tovább fut. Elhagyhatod a cikket.",
+    "queuedHint": "Amint kész lesz, az eredmény itt jelenik meg, és a Könyvtár Tényellenőrzések részében is.",
+    "stillChecking": "Ez a szokásosnál tovább tart. A háttérben még fut, ezért később nézd meg a Könyvtár Tényellenőrzések részét.",
+    "blocked": "Erre a történetre nem lehetett keresni.",
+    "checkedByRelatedNote": "Ezek kulcsszavas keresésből származnak, és lehet, hogy más történetre vonatkoznak. Az ellenőrzéshez nyisd meg az egyiket.",
+    "noCheckedBy": "Nem találtunk publikált tényellenőrzést erről a történetről. Ez nem jelenti azt, hogy a történet téves. A legtöbb történetet soha nem ellenőrzik tényszerűen.",
+    "checkedByUnavailable": "Nem tudtuk ellenőrizni, hogy tényellenőrző szervezet publikált-e erről a történetről. Ez más, mint ha senki sem publikált volna. Alább az látható, mit talált a szélesebb keresés.",
+    "searchFoundEmpty": "A keresésből nincs elég anyag ahhoz, hogy Mera itt összefoglalhassa.",
+    "organisationA11y": "{{organisation}} tényellenőrzésének megnyitása, minősítése: {{rating}}, az alkalmazáson belüli böngészőben",
+    "citationA11y": "A(z) {{source}} forrás megnyitása az alkalmazáson belüli böngészőben",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Tényellenőrzés kérve. Nézd meg az eredményt",
+    "actionA11yDone": "A tényellenőrzés kész. Az eredmény alább látható",
+    "claimsHeading": "Ellenőrzött állítások",
+    "citationsHeading": "Felhasznált források",
+    "noCitations": "Ez az ellenőrzés nem hivatkozott konkrét oldalakra. Ez nem sikertelen keresés, de az összefoglalót óvatosabban kezeld.",
+    "disclaimer": "Ez Mera saját értelmezése egy webes keresésről, amelyet mesterséges intelligencia írt. Tévedhet vagy hiányos lehet, ezért a forrásokat olvasd el, mielőtt támaszkodnál rá.",
+    "dashboard": {
+      "listTitle": "Tényellenőrzések",
+      "untitled": "Cím nélküli történet",
+      "deleteA11y": "Ennek a tényellenőrzésnek a törlése",
+      "openA11y": "Ennek a cikknek a megnyitása",
+      "articleGone": "A cikk lejárt, ezért nem nyitható meg. A talált tényellenőrzés itt marad meg.",
+      "couldNotCheck": "Nem tudtuk ellenőrizni, ki publikált erről. Koppints, és nézd meg, mit talált a keresés.",
+      "noneFound": "Nem található publikált tényellenőrzés"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Összhangban a forrásokkal",
+        "detail": "A keresés során talált források nagyjából ugyanazt mondják. Ez nem bizonyíték arra, hogy igaz, csak arra, hogy nem találtak ellentmondó információt."
+      },
+      "disputed": {
+        "label": "A források eltérnek",
+        "detail": "A keresés olyan forrásokat talált, amelyek ellentmondanak a történet egyes részeinek. Olvasd el őket, és alkoss saját véleményt."
+      },
+      "unsupported": {
+        "label": "Nincs alátámasztás",
+        "detail": "A keresés nem talált semmit, ami ezt alátámasztaná. Ez jelentheti azt is, hogy a történet új vagy speciális, és nem jelenti, hogy hamis."
+      },
+      "mixed": {
+        "label": "Részben összhangban",
+        "detail": "Egyes részek egyeznek azzal, amit a keresés talált, mások nem. Az állításonkénti megjegyzések megmondják, melyek."
+      },
+      "unverifiable": {
+        "label": "Nem sikerült megerősíteni",
+        "detail": "A keresés nem talált elég információt ahhoz, hogy igazolja vagy cáfolja ezt a történetet. Ez nem azt jelenti, hogy téves."
+      },
+      "unknown": {
+        "label": "Nincs egyértelmű válasz",
+        "detail": "A keresés következtetés nélkül ért véget, amelyet össze tudnánk foglalni. Az alábbi források azok, amelyeket megvizsgált."
+      }
+    },
+    "assessment": {
+      "supported": "Forrásokkal alátámasztva",
+      "disputed": "A források eltérnek",
+      "unsupported": "Nincs alátámasztás",
+      "unverifiable": "Nem sikerült megerősíteni",
+      "unknown": "Nem egyértelmű"
+    },
+    "collapseA11y": "Ennek a tényellenőrzésnek az elrejtése",
+    "expandA11y": "Ennek a tényellenőrzésnek a megjelenítése",
+    "notify": {
+      "title": "A tényellenőrzés kész",
+      "bodyFound": "Tényellenőrzők publikáltak erről: „{{title}}”.",
+      "bodyNone": "Még nincs publikált tényellenőrzés erről: „{{title}}”.",
+      "bodyUnavailable": "Mera nem tudta befejezni a(z) „{{title}}” ellenőrzését.",
+      "open": "Cikk megnyitása",
+      "bodyFoundUntitled": "Tényellenőrzők publikáltak arról a cikkről, amelyről kérdeztél.",
+      "bodyNoneUntitled": "Még nincs publikált tényellenőrzés arról a cikkről, amelyről kérdeztél.",
+      "bodyUnavailableUntitled": "Mera nem tudta befejezni annak a cikknek az ellenőrzését, amelyről kérdeztél."
+    },
+    "panelTitle": "Tényellenőrzés",
+    "publishedHeading": "Publikált tényellenőrzések",
+    "meraFoundHeading": "Amit Mera talált",
+    "sourcesCount_one": "{{count}} forrás",
+    "sourcesCount_other": "{{count}} forrás",
+    "showMoreSources": "Még {{count}} megjelenítése",
+    "again": "Újraellenőrzés",
+    "checkedRecently": "Nemrég ellenőrizve",
+    "againHint": "A tényellenőrzők gyakran pár nappal a történet után publikálnak. Az újraellenőrzés új anyagokat keres.",
+    "share": {
+      "aiSummary": "Mera mesterséges intelligencia által készített összefoglalója (MI írta, tévedhet)",
+      "sources": "Források",
+      "rated": "{{organisation}} ezt minősítette: {{rating}}",
+      "ratedSaid": "{{organisation}} ezt minősítette: {{rating}}: „{{summary}}”",
+      "footer": "Ellenőrizve: {{date}}. Megosztva ezen keresztül: {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Kiadók",
+    "noPublishers": "Ehhez az országhoz nincsenek kiadók",
+    "noArticlesFound": "Nem található cikk",
+    "topHeadlines": "Főbb címek",
+    "badgeGovernment": "Kormányzati forrás",
+    "badgeRegulator": "Hivatalos hatóság"
+  },
+  "tabs": {
+    "deck": "Hírfolyam",
+    "profile": "Profil",
+    "settings": "Beállítások",
+    "world": "Világ",
+    "library": "Könyvtár",
+    "you": "Te",
+    "exploreTitle": "Felfedezés"
+  },
+  "swipeFeed": {
+    "askMera": "Kérdezd Mera-t",
+    "chatHandoffDislike": "Nem tetszett ez a történet: {{path}}.",
+    "chatHandoffDislikeNoPath": "Nem tetszett ez a történet. Segíts, hogy kevesebb ilyet lássak."
+  },
+  "explore": {
+    "serverUnavailable": "Mera most nem érhető el: próbáld meg újra egy kis idő múlva.",
+    "searchNotSubscribed": "A kereséshez aktív csomag kell",
+    "window": {
+      "label24": "24 óra",
+      "label48": "48 óra",
+      "a11y24": "Az elmúlt 24 óra történetei",
+      "a11y48": "Az elmúlt 48 óra történetei",
+      "label6": "6 óra",
+      "label12": "12 óra",
+      "a11y6": "Az elmúlt 6 óra történetei",
+      "a11y12": "Az elmúlt 12 óra történetei"
+    },
+    "topicFilter": {
+      "pill": "Mind",
+      "pillA11y": "Témaszűrő, {{topic}}. Koppints duplán a módosításhoz.",
+      "clearA11y": "Témaszűrő törlése",
+      "sheetTitle": "Történetek megjelenítése erről",
+      "all": "Minden témakör",
+      "fallback": "Most nincs {{topic}} témájú hír, ezért minden témakör látszik.",
+      "count_one": "{{count}} cikk ebből a témából: {{topic}}",
+      "count_other": "{{count}} cikk ebből a témából: {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Művészet és szórakozás",
+      "autos_vehicles": "Autók és járművek",
+      "beauty_fitness": "Szépség és fitness",
+      "books_literature": "Könyvek és irodalom",
+      "business_industrial": "Üzlet",
+      "computers_electronics": "Számítógépek és elektronika",
+      "finance": "Pénzügyek",
+      "food_drink": "Étel és ital",
+      "games": "Játékok",
+      "health": "Egészség",
+      "hobbies_leisure": "Hobbik és szabadidő",
+      "home_garden": "Otthon és kert",
+      "internet_telecom": "Internet és távközlés",
+      "jobs_education": "Munka és oktatás",
+      "law_government": "Politika és kormányzat",
+      "news": "Általános hírek",
+      "people_society": "Emberek és társadalom",
+      "pets_animals": "Háziállatok és állatok",
+      "real_estate": "Ingatlan",
+      "science": "Tudomány",
+      "sensitive_subjects": "Konfliktusok és katasztrófák",
+      "shopping": "Vásárlás",
+      "sports": "Sport",
+      "travel_transportation": "Utazás és közlekedés"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Hírek a világból",
+    "headlineSectionCountry": "Hírek innen: {{country}}",
+    "nextSection": "Következő: {{title}}",
+    "sectionPrefix": "Hírek erről:",
+    "emptySection": {
+      "awaiting": "Ezekről keresünk híreket. A következő frissítés után jelennek meg.",
+      "none": "Még nincs olyan cikk, ami elég szorosan illene ide."
+    },
+    "sectionViewAll_one": "{{count}} hír megtekintése",
+    "sectionViewAll_other": "Mind a {{count}} hír megtekintése"
+  },
+  "feedStatus": {
+    "idle": "Naprakész",
+    "stage": "Szakasz",
+    "cloudProgress": "Pontozás a felhőben",
+    "expandA11y": "Hírfolyam állapotának megjelenítése",
+    "modeProcessing": "Hírfolyam frissítése",
+    "modeError": "Probléma a hírfolyammal",
+    "modeLimited": "Mera mára elhasználta az olvasást",
+    "syncDoneA11y": "A hírfolyamod naprakész.",
+    "collapseA11y": "Hírfolyam állapotának elrejtése",
+    "deviceProgress": "Pontozás az eszközön",
+    "published": "Megjelent",
+    "analysed": "Elemezve",
+    "relevant": "Eddig releváns",
+    "lastProcessed": "Utoljára feldolgozva",
+    "funnelPublished": "Ma megjelent",
+    "funnelRead": "Mera elolvasta",
+    "funnelKept": "Megéri az idődet",
+    "funnelWaiting": "Mera-ra vár",
+    "readsAgain": "Mera {{time}}-kor újra olvas.",
+    "readsAgainOrIndividual": "Mera {{time}}-kor újra olvas, vagy most az Egyéni csomaggal.",
+    "tryNow": "Próbáld ki most",
+    "seePlans": "Csomagok megtekintése",
+    "readOnPhone": "Olvasás inkább ezen a telefonon",
+    "readingAgainA11y": "Mera újra olvas."
+  },
+  "trackedStories": {
+    "followChatIntro": "Mondd el, mit szeretnél követni, és beállítom.",
+    "emptyTitle": "Még nincs követett történet",
+    "title": "Követett történetek",
+    "trackAction": "Történet követése",
+    "untrackAction": "Követés abbahagyása",
+    "updatesBadge": "{{count}} új",
+    "updatesBadge_one": "{{count}} új",
+    "updatesBadge_other": "{{count}} új",
+    "endedLabel": "Lezárult",
+    "emptyCta": "Ugrás a hírfolyamra",
+    "trackChatSeed": "Szeretném követni ezt a történetet.",
+    "alreadyTrackingTitle": "Ezt már követed",
+    "alreadyTrackingBody": "Ugyanazt a történetet nem követheted kétszer. Ha abbahagyod a követését, minden hozzá mentett elem törlődik.",
+    "goToStoryAction": "Ugrás a történethez",
+    "removeMemberAction": "Nem tartozik ehhez a történethez",
+    "removeMemberConfirmTitle": "Eltávolítod ezt a cikket?",
+    "removeMemberConfirmBody": "Ez a cikk kikerül a történet idővonalából. Mera továbbra is követi magát a történetet.",
+    "timelineLoadFailed": "Nem sikerült betölteni ezt a történetet. Húzd lefelé, és próbáld újra.",
+    "deleteFailed": "Nem sikerült abbahagyni ennek a történetnek a követését. Próbáld újra.",
+    "removeFailed": "Nem sikerült eltávolítani ezt a cikket a történetből. Próbáld újra.",
+    "emptyBodyMera": "Kövess bármit, ami érdekel: egy csapatot, egy előadót, egy hosszan futó történetet. Ingyenes és korlátlan, és a követett történeteket nem olvassa AI. Koppints a Mera gombra a kezdéshez.",
+    "followedSince": "Követed {{date}} óta",
+    "learnAbout": "Tudj meg többet a történetekről",
+    "nextNote": "Mera itt adja hozzá az új tudósításokat, ahogy a történet alakul.",
+    "stopFollowing": "Követés abbahagyása",
+    "stopFollowingConfirmBody": "Mera nem ad hozzá több tudósítást ide, és törli azt, amit ehhez a történethez mentett.",
+    "stopFollowingConfirmTitle": "Abbahagyod ennek a történetnek a követését?",
+    "updatedAgo": "frissítve: {{time}}",
+    "articlesCount_one": "{{count}} cikk",
+    "articlesCount_other": "{{count}} cikk",
+    "cardTitle": "Válassz követendő történeteket",
+    "moreOptions": "További lehetőségek",
+    "moreOptionsLoading": "További lehetőségek keresése",
+    "moreOptionsAdded_one": "1 új lehetőség hozzáadva",
+    "moreOptionsAdded_other": "{{count}} új lehetőség hozzáadva",
+    "moreOptionsNone": "Nincs új lehetőség ehhez a történethez",
+    "moreOptionsFailed": "Nem sikerült betölteni a további lehetőségeket. Próbáld újra.",
+    "follow": "Követés",
+    "followTicked_one": "1 történet követése",
+    "followTicked_other": "{{count}} történet követése",
+    "tryAgain": "Próbáld újra",
+    "rowFollowing": "Követés",
+    "rowAlready": "Már követed",
+    "rowFailed": "Nem sikerült követni",
+    "followingAll_one": "1 történet követése",
+    "followingAll_other": "{{count}} történet követése",
+    "followingSome_one": "{{done}} követése a(z) {{count}} történetből",
+    "followingSome_other": "{{done}} követése a(z) {{count}} történetből",
+    "followFailedAll": "Ezeket a történeteket nem sikerült követni. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "optionsExpired": "A lehetőségek lejártak",
+    "followingBusy": "Követés…",
+    "seeFollowedStories": "Követett történetek megnyitása",
+    "wideNetLine": "Itt néhány cikk nem biztos, hogy illik ide.",
+    "wideNetTitle": "Néhány cikk nem biztos, hogy illik ide",
+    "wideNetBody": "A Mera széles körben keres, ezért itt néhány cikk csak lazán kapcsolódhat a témához. Inkább mutatunk egy plusz cikket, mint hogy kihagyjunk egy fontosat.",
+    "wideNetRemove": "Eltávolításhoz nyisd meg a menüjét, és válaszd ezt: {{action}}.",
+    "wideNetShowLess": "Kevesebb mutatása",
+    "composerPlaceholder": "Mire figyeljek?",
+    "followCardLine": "Ezt érdemes követni. Jelöld be, amit szeretnél, és az új cikkek a Követett történetek közé kerülnek.",
+    "addToProfile": "Inkább hozzáadás a profilomhoz",
+    "impactQuestion": "Mielőtt hozzáadom, hogyan érint téged? A Mera mesterséges intelligenciája ezzel dönti el, mennyire fontos számodra egy cikk. Ha nem érint személyesen, javaslom, inkább csak kövesd történetként.",
+    "addAnyway": "Mindenképp hozzáadom",
+    "addedToProfile": "Hozzáadva a profilodhoz",
+    "optionAsWritten": "{{phrase}}, ahogy megadtad",
+    "optionSpellingFixed": "{{phrase}}, helyesírás javítva",
+    "regenerateWithWeb": "Újragenerálás webes keresővel",
+    "regenerateLoading": "Új lehetőségek keresése a weben",
+    "regenerateDone": "A lehetőségek frissültek a webről"
+  },
+  "notificationCenter": {
+    "title": "Értesítések",
+    "empty": "Mindent elolvastál",
+    "dailyLimitTitle": "A Mera mára elhasználta az olvasást",
+    "dailyLimitBody": "A Mera a napi visszaállítás után újra olvas neked.",
+    "emptyBody": "Minden, ami figyelmet igényel, például a profil tisztítása vagy a Mera kérdése, itt jelenik meg.",
+    "settingsLink": "Értesítési beállítások",
+    "help": {
+      "title": "Az értesítésekről",
+      "body": "A Mera itt jegyzeteket hagy a hírfolyamodról: kész a kért ellenőrzés, megvan a napi hírfolyam-hangolás, tippeket kapsz a profilod rendbetételéhez vagy finomításához, és a Mera csapat kérdéseket tehet fel. Ezek csak ezen a telefonon maradnak meg 90 napig, a pötty pedig azt jelzi, hogy van olvasatlan üzenet. A hírriasztások nem jelennek meg itt. Az időpontjukat a Beállítások menüben, az Értesítések alatt állíthatod be."
+    },
+    "ageNow": "most",
+    "ageMinutes": "{{n}}p",
+    "ageHours": "{{n}}ó",
+    "ageDays": "{{n}}n",
+    "update": {
+      "availableTitle": "Frissítés kész",
+      "availableBody": "Indítsd újra most, vagy a Mera a következő megnyitáskor frissül.",
+      "restart": "Újraindítás",
+      "updatedTitle": "A Mera frissült",
+      "updatedBody": "Koppints, és nézd meg, mi új.",
+      "notesTitle": "Mi új",
+      "notesEmpty": "Hibajavítások és fejlesztések.",
+      "seeWhatsNew": "Mi új megnyitása",
+      "heldDraft": "Küldd el vagy töröld, amit beírtál, aztán koppints az Újraindításra.",
+      "heldReply": "A Mera készen áll az újraindításra, amint ez a válasz befejeződik.",
+      "heldBusy": "Fejezd be, amit csinálsz, aztán koppints az Újraindításra.",
+      "storyGone": "Ez a történet már nem érhető el.",
+      "publicationGone": "Ez a kiadvány már nem érhető el.",
+      "notNow": "Most nem"
+    },
+    "rowUnreadA11y": "{{title}}, olvasatlan, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "egy másik nyelv",
+    "showOriginal": "Eredeti megjelenítése",
+    "showTranslation": "Fordítás megjelenítése"
+  },
+  "onboarding": {
+    "stepOf": "{{current}}. lépés a(z) {{total}}-ból",
+    "notificationsOn": "Az értesítések be vannak kapcsolva",
+    "turnOn": "Értesítések bekapcsolása",
+    "sourcesFind": "Kiadvány keresése",
+    "homeChip": "Itt élek: {{country}}",
+    "homeChipThe": "Itt élek: {{country}}",
+    "v2": {
+      "top": {
+        "back": "Vissza",
+        "step": "{{current}}. lépés a(z) {{total}}-ból",
+        "skip": "Kihagyás",
+        "hideKeyboard": "Billentyűzet elrejtése",
+        "continue": "Folytatás"
+      },
+      "country": {
+        "sentence": "Itt élek: {blank}",
+        "field": "Ország",
+        "noMatch": "Nincs ilyen ország",
+        "saveFailed": "Nem sikerült menteni az országodat. Próbáld újra."
+      },
+      "follow": {
+        "sentence": "Szeretném követni: {blank}",
+        "field": "Egy történet, amit követni szeretnék",
+        "pickOne": "Válaszd ki a keresettet.",
+        "saveFailed": "Ezt nem sikerült követni. Próbálj másikat.",
+        "sentenceMore": "Adjunk hozzá még egyet. Szeretném követni: {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "A Mera javasolta",
+        "sentence": "Rólam: {blank}",
+        "field": "Egy tény rólad",
+        "saveFailed": "Nem sikerült menteni ezt a tényt. Próbáld újra.",
+        "sentenceMore": "Adjunk hozzá még egyet. Rólam: {blank}"
+      },
+      "sources": {
+        "sentence": "Megbízom ezekben a kiadványokban: {blank}",
+        "field": "Egy kiadvány, amit olvasol",
+        "cantFind": "Nem találod a kedvenc kiadványodat? Folyamatosan újak érkeznek, és az appban kérhetsz egyet.",
+        "pickA11y": "{{name}} hozzáadása a forrásaidhoz",
+        "unpickA11y": "{{name}} eltávolítása a forrásaidból",
+        "placeholder": "egy kiadvány"
+      },
+      "notify": {
+        "sentence": "Emlékeztess, hogy utolérjem a híreket ekkor:",
+        "add": "Hozzáadás",
+        "addA11y": "Időpont hozzáadása",
+        "remove": "{{time}} eltávolítása",
+        "hour": "Óra",
+        "denied": "Az értesítések ki vannak kapcsolva a Mera News appnak a telefonod beállításaiban.",
+        "chipA11y": "{{time}}, szerkesztés",
+        "chipEditingA11y": "{{time}}, szerkesztés alatt"
+      },
+      "news": {
+        "world": "Néhány főcím innen: {{place}}",
+        "retry": "Próbáld újra",
+        "reading": "A Mera olvas",
+        "stillReading": "A Mera még olvassa a híreket. Az okokat a hírfolyamodban találod majd.",
+        "moreInFeed": "Több hír vár rád a hírfolyamodban.",
+        "readLater": "Ezt és még többet elolvashatsz, miután befejezted a bevezetést.",
+        "aroundWorld": "szerte a világon",
+        "heading": "Néhány főcím",
+        "fetching": "Hírek letöltése",
+        "scoring": "Cikkek pontozása",
+        "reasons": "Indokok írása",
+        "worldIntro": "Íme, hogyan fognak kinézni a híreid.",
+        "watchingStory": "A Mera figyelni fogja helyetted ezt a történetet.",
+        "watchingNews": "A Mera figyelni fogja helyetted a híreket."
+      },
+      "followIntro": {
+        "line": "Kezdjük azzal, hogy követsz egy történetet, a Mera pedig minden hozzá illő cikket megtalál, bárhol jelent meg.",
+        "continue": "Tovább"
+      },
+      "moments": {
+        "firstFollow": "Szuper, már az első történetet követed!",
+        "firstFact": "Szuper, hozzáadtad az első tényedet!",
+        "secondFollow": "Szuper, már a második történetet is követed!",
+        "secondFact": "Szuper, hozzáadtad a második tényedet!"
+      },
+      "factsIntro": {
+        "line": "Hogy olyan fontos híreket találjunk, amelyekre még nem keresel rá, adjunk hozzá néhány tényt rólad.",
+        "continue": "Tovább"
+      },
+      "recap": {
+        "line": "Szuper! {{stories}} követsz, és {{facts}} adtál hozzá. Több tény hozzáadásához vagy új történetek követéséhez koppints az alkalmazás bármely pontján a Mera gombra. Most tegyük még inkább a sajátodévá az élményt.",
+        "stories_one": "{{count}} történet",
+        "stories_other": "{{count}} történet",
+        "facts_one": "{{count}} tény",
+        "facts_other": "{{count}} tény",
+        "continue": "Tovább"
+      },
+      "topics": {
+        "line": "A Mera ezeket követi helyetted",
+        "thinking": "A Mera témákat keres"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Értesítések",
+    "permissionDenied": "Ha korábban megtagadtad az értesítési engedélyt, az eszköz beállításaiban kell engedélyezned.",
+    "openDeviceSettings": "Eszközbeállítások megnyitása",
+    "loadFailedTitle": "Betöltés sikertelen",
+    "loadFailedDescription": "Nem sikerült betölteni az értesítési beállításokat.",
+    "permissionRequiredTitle": "Engedély szükséges",
+    "permissionRequiredDescription": "Kérjük, engedélyezd az értesítéseket az eszköz Beállítások alkalmazásában, a Mera alatt.",
+    "setupFailedTitle": "Beállítás sikertelen",
+    "setupFailedDescription": "Nem sikerült regisztrálni a push értesítésekre. Próbáld újra.",
+    "enabledTitle": "Értesítések bekapcsolva",
+    "enabledDescription": "Mostantól személyre szabott hírfrissítéseket kapsz!",
+    "disabledTitle": "Értesítések kikapcsolva",
+    "disabledDescription": "Többé nem kapsz push értesítéseket.",
+    "updateFailedTitle": "Frissítés sikertelen",
+    "updateFailedDescription": "Nem sikerült kikapcsolni az értesítéseket. Próbáld újra.",
+    "saveFailedTitle": "Mentés sikertelen",
+    "saveFailedDescription": "Nem sikerült elmenteni a beállításaidat. Próbáld újra.",
+    "savedInline": "Mentve",
+    "selectedLabel": "Kiválasztva",
+    "format24h": "24 óra",
+    "formatAmPm": "de./du.",
+    "factRemovedTitle": "Egy tény eltávolítva",
+    "factRemovedBody": "A Mera nem talált hírtémákat ehhez: „{{statement}}”, ezért eltávolította ezt a tényt. Többé nem használja a csevegésben vagy a hírfolyamban. Más megfogalmazással újra hozzáadhatod.",
+    "factRemovedAction": "Vissza hozzáadás",
+    "factRemovedDraft": "Emlékezz rám így: {{statement}}"
+  },
+  "language": {
+    "title": "Nyelv",
+    "restartRequired": "Újraindítás szükséges",
+    "restartDescription": "Az alkalmazást újra kell indítani, hogy érvénybe lépjen a nyelvváltás.",
+    "restart": "Újraindítás most",
+    "later": "Később",
+    "translationUnavailableTitle": "A fordítás nem elérhető",
+    "translationUnsupportedOnThisIos": "Az iOS-ed verziója nem tud {{language}} nyelvre fordítani, ezért most angolul látod. Az iOS frissítésével ez engedélyezhető.",
+    "switchingCancel": "Nyelvváltás leállítása",
+    "switchFailedTitle": "Nem sikerült átváltani erre: {{language}}",
+    "switchFailedBody": "A {{language}} fordítócsomagot nem sikerült előkészíteni, ezért továbbra is a {{previous}} nyelvet használod. Lehet, hogy még töltődik. Próbáld újra kicsit később.",
+    "switchTimedOutBody": "A {{language}} előkészítése túl sokáig tart, ezért továbbra is a {{previous}} nyelvet használod. A letöltés a háttérben befejeződhet. Próbáld újra hamarosan.",
+    "switchUnsupportedBody": "Az iOS ezen verziója nem tud {{language}} nyelvre fordítani, ezért továbbra is a {{previous}} nyelvet használod.",
+    "switchDeviceUnsupportedBody": "Ez az eszköz egyetlen nyelvre sem tud híreket fordítani, ezért az alkalmazás angolul fut. A {{language}} nyelv lefordítatlanul hagyná a cikkeket.",
+    "translationUnavailableOnThisDevice": "Ez az eszköz nem tud híreket fordítani erre: {{language}}. Helyette angolul látod.",
+    "phoneGuideBody": "Nem sikerül cikkeket fordítani a nyelvedre? Először add hozzá a nyelvet a telefonod beállításaiban.",
+    "phoneGuideWatch": "Watch"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Hitelesítés ellenőrzése",
+    "attestationVerifyButton": "Ellenőrzés futtatása",
+    "attestationVerifying": "Ellenőrzés…",
+    "attestationRerun": "Újrafuttatás",
+    "attestationVerdictFailed": "Az ellenőrzés nem sikerült",
+    "attestationVerdictIncomplete": "Részben ellenőrizve",
+    "attestationVerdictVerified": "Ellenőrizve",
+    "attestationVerdictFailedDetail": "Valami nem stimmelt. Az adataid továbbra is titkosítva vannak, de a hardvert nem sikerült megerősíteni.",
+    "attestationVerdictIncompleteDetail": "Minden elvégzett ellenőrzés sikeres volt. Néhány ellenőrzést egyáltalán nem végeztünk el, ezeket lent a nem ellenőrzöttek között találod.",
+    "attestationError": "Nem sikerült lekérni a hitelesítési jelentést. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "attestationNotRunYet": "Még nem futtattad.",
+    "attestationFailOpenNotice": "Ezek az eredmények átláthatóság miatt jelennek meg, egyelőre semmit nem blokkolnak.",
+    "attestationCheckQuoteStructure": "Az idézet megfelelő formátumú Intel TDX",
+    "attestationCheckReportDataKey": "A titkosítókulcs az idézeten belül van rögzítve",
+    "attestationCheckFreshness": "Az idézet friss (nem újrajátszás)",
+    "attestationCheckSigningAlgo": "Az aláírási algoritmus egyezik a kulccsal",
+    "attestationCheckQeReportSignature": "Az idézetkészítő enklávét az Intel írta alá",
+    "attestationCheckAttestationKeyBinding": "Az aláírókulcs az idézetkészítő enklávéhoz van kötve",
+    "attestationCheckQuoteSignature": "Az idézet aláírása érvényes",
+    "attestationCheckPckChain": "Az Intel tanúsítványlánc érvényes",
+    "attestationCheckRootCaPin": "A lánc az Intel gyökértanúsítványához kapcsolódik",
+    "attestationCheckTcbStatus": "A platform javítási szintje naprakész",
+    "attestationCheckGpuAttestation": "GPU hitelesítés",
+    "attestationNotCheckedLabel": "nincs ellenőrizve",
+    "attestationGpuNotice": "Az NVIDIA aláírt eredménye szerint valódi NVIDIA GPU-k válaszoltak erre az ellenőrzésre. Nem mutatja meg, hogy ezek a GPU-k a biztonságos hardverhez vannak csatlakoztatva.",
+    "attestationScopeNotice": "Ez azt a felhőalapú MI-t ellenőrzi, amelyet a Mera jelenleg használ. Az itteni sikeres eredmény nem fedi le a Mera összes kérését.",
+    "title": "Mera Protokoll",
+    "webSearchTitle": "Webkeresés a csevegésben",
+    "extractedMetadataPanelHeading": "Kinyert metaadatok",
+    "extractedMetadataEventTypeLabel": "Eseménytípus",
+    "extractedMetadataPlacesLabel": "Helyek",
+    "extractedMetadataEntitiesLabel": "Entitások",
+    "extractedMetadataCaption": "AI által kinyert, nem ellenőrzött adat",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15 vagy újabb chip",
+    "modeUpdatedOnDeviceTitle": "Átváltva eszközön futtatásra",
+    "modeUpdatedOnDeviceDescription": "A Mera AI mostantól a telefonodon fut. A híreket továbbra is a Mera szerverei adják.",
+    "modeUpdatedCloudTitle": "Átváltva felhőre",
+    "modeUpdatedCloudDescription": "A Mera protokoll mostantól végpontig titkosított felhős következtetést használ.",
+    "settingUpdateFailedTitle": "A frissítés nem sikerült",
+    "settingUpdateFailedDescription": "A feldolgozási mód frissítése nem sikerült. Próbáld újra.",
+    "deleteFailedTitle": "Nem sikerült törölni",
+    "deleteFailedDescription": "A modell nincs törölve. Próbáld újra.",
+    "loadFailedDescription": "A Mera protokoll beállításait nem sikerült betölteni.",
+    "loadFailedTitle": "Betöltés sikertelen",
+    "speedTitle": "Sebesség ezen a telefonon",
+    "speedResetNote": "Az utolsó szinkronizálás alatt mérve. Az alkalmazás újraindításakor törlődik.",
+    "bgRefreshTitle": "Háttérfrissítés",
+    "bgRefreshCloudIos": "A Mera új cikkeket tölt le, miközben az alkalmazás be van zárva, és elkezdi őket rangsorolni neked. Hogy ez mikor történik, azt a telefonod dönti el. Lehet, hogy nem fut alacsony energiafogyasztású módban, vagy ha a Háttéralkalmazás-frissítés ki van kapcsolva. Használ némi akkumulátort és adatforgalmat, és a Mera napi olvasásodnak egy részét. Ez nem változtatja meg a biztonsági mentést. Semmi nem kerül megosztásra azon túl, amit a Mera már használ, amikor az alkalmazás nyitva van.",
+    "bgRefreshCloudAndroid": "A Mera új cikkeket tölt le, miközben az alkalmazás be van zárva, és elkezdi őket rangsorolni neked. Hogy ez mikor történik, azt a telefonod dönti el. Lehet, hogy nem fut, ha az Energiatakarékos mód be van kapcsolva. Használ némi akkumulátort és adatforgalmat, és a Mera napi olvasásodnak egy részét. Ez nem változtatja meg a biztonsági mentést. Semmi nem kerül megosztásra azon túl, amit a Mera már használ, amikor az alkalmazás nyitva van.",
+    "bgRefreshOnDevice": "A Mera új cikkeket tölt le, miközben az alkalmazás be van zárva. A telefonod az alkalmazás megnyitásakor rangsorolja őket. Használ némi akkumulátort és adatforgalmat. Ez nem változtatja meg a biztonsági mentést.",
+    "cantRun": "Ez a telefon nem tudja futtatni",
+    "chatGroup": "Csevegés",
+    "encrypted": "Titkosított. A Mera nem tudja elolvasni.",
+    "webSearchShort": "Csak a keresőszavak hagyják el a telefonodat, a Mera szerverén keresztül. A keresőmotor soha nem tudja meg, ki vagy.",
+    "whileClosed": "Amíg a Mera be van zárva",
+    "modelRowReady": "{{name}}, {{size}}, letöltve",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licenc: Apache 2.0",
+    "downloadAction": "Letöltés ({{size}})",
+    "downloadingOf": "{{done}} / {{total}} GB letöltve",
+    "cancelDownloadAction": "Letöltés megszakítása",
+    "tryAgain": "Próbáld újra",
+    "cellularTitle": "Letöltés mobiladatról?",
+    "cellularBody": "Ez {{size}} adatforgalmat használ.",
+    "cellularConfirm": "Letöltés",
+    "cellularWait": "Várj a Wi-Fi-re",
+    "freeUpToDownload": "Szabadíts fel {{size}} helyet a letöltéshez.",
+    "errorFinish": "A letöltés nem fejeződött be. Próbáld újra.",
+    "errorFile": "A letöltés egy része nem érkezett meg rendesen. Próbáld újra.",
+    "errorSpace": "Nincs elég hely. Szabadíts fel {{size}} helyet, és próbáld újra.",
+    "speedRanking": "Rangsorolás: {{seconds}} s cikkenként",
+    "speedNotes": "Indoklások: {{seconds}} s cikkenként",
+    "nativeDeviceNotEligible": "Ez a telefon nem támogatja a(z) {{name}} funkciót.",
+    "nativeNotEnabled": "Kapcsold be a(z) {{name}} funkciót a Beállításokban, hogy használhasd.",
+    "nativeNotReady": "A(z) {{name}} még készül. Próbáld újra később.",
+    "nativeAppLanguage": "A(z) {{name}} még nem támogatja a Mera jelenlegi nyelvét.",
+    "nativeDeviceLanguage": "A(z) {{name}} még nem támogatja ennek a telefonnak a nyelvét.",
+    "nativeOsTooOld": "A(z) {{name}} a telefon szoftverének újabb verzióját igényli.",
+    "nativeUnknown": "A(z) {{name}} jelenleg nem elérhető.",
+    "speedLoad": "Betöltési idő: {{seconds}} s",
+    "speedRefused_one": "A(z) {{name}} {{count}} kérést utasított vissza",
+    "speedRefused_other": "A(z) {{name}} {{count}} kérést utasított vissza",
+    "modelsWaitingNative": "A Mera a Privát felhőt használja, amíg a(z) {{name}} nincs kész.",
+    "relevanceTitle": "Mera relevanciamodell",
+    "modelQueued": "Letöltésre vár",
+    "deleteModelTitle": "Törlöd a(z) {{name}} modellt?",
+    "deleteRelevanceBody": "Ez eltávolítja ({{size}}) a telefonról. A Mera a Privát felhőt fogja használni.",
+    "nativeNeedsUpdate": "A(z) {{name}} rendszerfrissítést igényel. Nézd meg a frissítéseket a Beállításokban.",
+    "builtInReady": "Készen áll ezen a telefonon",
+    "builtInRequirement": "{{name}} ezen a telefonon",
+    "notesGroup": "Indoklások",
+    "skipNotesTitle": "Indoklások kihagyása",
+    "skipNotesHelp": "A Mera a híreidet anélkül rangsorolja, hogy leírná, miért került minden cikk a hírfolyamodba. Az új cikkek gyorsabban jelennek meg.",
+    "fallbackNoticeTitle": "A Mera egyelőre a Privát felhőt használja",
+    "fallbackNoticeBody": "Ezen a telefonon jelenleg nem érhető el. Nyisd meg a Beállításokat, majd a Mera protokollt, hogy lásd, miért.",
+    "howRuns": "Így fut a Mera",
+    "helpLabel": "A(z) {{topic}} témáról",
+    "inUseCloud": "A Mera a Privát felhőt használja, amíg ezt be nem állítják.",
+    "onPhoneIntro": "A Mera AI ezen a telefonon fut, korlátlan olvasással.",
+    "stepModelTitle": "Mera AI ehhez a telefonhoz",
+    "stepOnTitle": "Futtatás ezen a telefonon",
+    "stepChatTitle": "Mera csevegés",
+    "turnOn": "Bekapcsolás",
+    "chatInCloudTitle": "Privát felhő használata csevegéshez",
+    "chatInCloudNote": "Egy képesebb modell csevegéshez, webes kereséssel és tényellenőrzéssel. A Privát felhőben fut, titkosítva, így a Mera nem tudja elolvasni. A hírfolyamod továbbra is ezen a telefonon marad.",
+    "webSearchLine": "Csak a keresőszavak hagyják el a telefonodat.",
+    "helpWebSearchOff": "Ha ezt kikapcsolod, a Mera csevegés nem keres a weben.",
+    "skipNotesLine": "Az új cikkek gyorsabban jelennek meg.",
+    "bgRefreshLine": "Új cikkeket tölt le, amíg a Mera be van zárva.",
+    "cantRunHelpTitle": "Mire van szükség az ezen a telefonon futtatáshoz",
+    "cantRunHelpIntro": "Az ezen a telefonon futtatáshoz mindezek szükségesek. A Mera a Privát felhőben fut tovább.",
+    "thisPhoneValue": "Ez a telefon: {{value}}",
+    "checkMet": "teljesül",
+    "checkNotMet": "nem teljesül",
+    "helpModesCloud": "Privát felhő: a Mera AI biztonságos, titkosított szervereken fut, így a Mera nem tudja elolvasni az adataidat. A csomagod határozza meg, mennyit olvas a Mera naponta.",
+    "helpModesPhone": "Ezen a telefonon: a Mera AI a telefonodon fut, és az olvasás korlátlan. A híreket továbbra is a Mera szerverei adják. Ez béta.",
+    "helpModesVerify": "A hitelesítés ellenőrzése ellenőrzi az Intel aláírását a felhő jelentésén, és hogy az adataid a jelentésben lévő kulccsal vannak titkosítva.",
+    "attestationCheckDeployedSoftware": "A proxy megfelel a NEAR nyilvános konfigurációjának",
+    "attestationDeployedSoftwareNotice": "Ez azt mutatja, melyik proxy-image-et telepítette a NEAR állítása szerint. Nem mutatja meg, mit csinál ez a szoftver az adataiddal.",
+    "attestationStatusPassed": "sikeres",
+    "attestationStatusFailed": "sikertelen",
+    "attestationModelError": "Ennek a modellnek a jelentését nem sikerült lekérni.",
+    "attestationDetailsTitle": "Részletek",
+    "attestationDetailCheckedAt": "Ellenőrizve",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Titkosítási kulcs",
+    "attestationDetailAlgorithm": "Algoritmus",
+    "attestationDetailComposeHash": "Compose hash",
+    "attestationDetailOsImageHash": "OS image hash (jelentett, nem ellenőrzött)",
+    "attestationDetailPatchLevel": "Platform javítási szint",
+    "attestationDetailGpuCount": "GPU-k",
+    "attestationDetailProxyImage": "Proxy-kép",
+    "attestationDetailComposeFile": "Compose-fájl",
+    "attestationDetailComposeTag": "Compose-címke",
+    "attestationDetailComposeCommit": "Compose-commit",
+    "attestationCopyDetails": "Részletek másolása",
+    "attestationCopied": "Másolva",
+    "providers": {
+      "openA11y": "Megnyitás: {{provider}} weboldala"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Olvasási előzmények exportálása",
+    "exportHistoryDescription": "Az elmúlt 30 nap JSON formátumban: cikkek, kiadványok és a megjelenéstől az olvasásig eltelt átlagos idő",
+    "exportHistorySubject": "Az én Mera olvasási előzményeim (JSON)",
+    "exporting": "Exportálás…",
+    "exportHistoryEmptyTitle": "Még nincs mit exportálni",
+    "exportHistoryEmptyDescription": "Az elmúlt 30 napban nem olvastál cikket.",
+    "factsModalDescription": "Törli a megadott tényeket és a belőlük létrehozott témákat. A tényekkel mentett helyek is törlődnek. A kézzel hozzáadott helyek megmaradnak. A tényeid ezen az eszközön tárolódnak, nem a Mera szerverein. A témaszövegek a hírek lekérésekor kerülnek elküldésre, és felhasználói azonosító nélkül tárolódnak a szervereinken, így onnan nem derül ki, hogy a tiéd voltak. A hírfolyamod is törlődik, mert ezekre a témákra épül.",
+    "viewingHistoryModalDescription": "Törli az általad megnyitott cikkek helyi naplóját. A Források fülön lévő „Olvasott kiadványok” kártya és a kiadványonkénti előzmények üresre állnak. Az elolvasott történetek újra megjelenhetnek a Hírfolyamban. Más adat nem változik, és szerveradatokhoz sem nyúl, mert ezek az adatok a Mera szerverein soha nem voltak meg.",
+    "deletedTitle": "Adatok törölve",
+    "deletedDescription": "A kiválasztott adatok sikeresen törölve lettek.",
+    "errorTitle": "Hiba",
+    "errorDescription": "Az adatok törlése nem sikerült. Próbáld meg újra.",
+    "keeps": {
+      "title": "Amit a Mera rólad megőriz",
+      "plan": "Az előfizetésed. Az App Store-tól vagy a Google Play-től származó számlázási adatokat a törvény által előírt ideig megőrizzük.",
+      "signInRecordIos": "Az ezen a telefonon történt bejelentkezés nyilvántartása, amely a fiókoddal együtt törlődik. Az Apple azon ellenőrzését, hogy ez a valódi alkalmazás, nem őrizzük meg.",
+      "signInRecordAndroid": "Az ezen a telefonon történt bejelentkezés nyilvántartása, a telefon azonosítója nélkül, amely a fiókoddal együtt törlődik. A Google azon ellenőrzését, hogy ez a valódi alkalmazás, nem őrizzük meg.",
+      "signInRecordGeneric": "Az ezen a telefonon történt bejelentkezés nyilvántartása, amely a fiókoddal együtt törlődik. Az Apple vagy a Google azon ellenőrzését, hogy ez a valódi alkalmazás, nem őrizzük meg.",
+      "usage": "Hogy naponta mennyi titkosított szöveget küldött a Mera feldolgozásra a nevedben és hány kérésben (magát a szöveget soha nem), hogy naponta hány cikk érkezett erre a telefonra, mikor érted el a csomagod napi olvasási keretét, és mely napokon használtad a Mera-t. 90 napig őrizzük. A bejelentkezések nem őriznek IP-címet és böngészőadatokat.",
+      "topics": "Témaszövegek, kizárólag a szövegük alapján tárolva, semmi nem köti őket hozzád, és 14 nap használaton kívül töltés után törlődnek.",
+      "privacyLink": "Olvasd el az adatvédelmi szabályzatot"
+    },
+    "backupHint": "Titkosított másolat, hogy egy új telefon ne nulláról induljon",
+    "clearHistoryHint": "Ezen a telefonon",
+    "clearHistoryTitle": "Olvasási előzmények törlése",
+    "clearProfileHint": "A tényeid, a hozzájuk tartozó témák és a velük mentett helyek",
+    "clearProfileTitle": "Profil törlése",
+    "deleteAccountHint": "A fiókod és mindaz, amit a Mera ezen a telefonon őriz. Az áruházi előfizetés addig fut tovább, amíg az App Store-ban vagy a Google Play-ben le nem mondod. Ezt nem lehet visszavonni.",
+    "deleteGroup": "Törlés",
+    "exportHint": "Az elmúlt 30 nap, JSON formátumban",
+    "intro": "Készíts biztonsági mentést arról, amit a Mera ezen a telefonon tárol, nézd meg, vidd magaddal, vagy töröld.",
+    "lookAndTake": "Megtekintés és exportálás",
+    "askBeforeTopicDelete": "Kérdezzen rá a téma törlése előtt",
+    "askBeforeTopicDeleteHint": "A Mera minden alkalommal megerősítést kér, ha az egyik tényedből témát törölsz.",
+    "exportHistoryWindowNote_one": "Ez az export csak az utolsó {{count}} nap olvasását tartalmazza. A régebbi bejegyzések automatikusan törlődnek ezen az eszközön, és soha nem kerültek a Mera szervereire.",
+    "exportHistoryWindowNote_other": "Ez az export csak az utolsó {{count}} nap olvasását tartalmazza. A régebbi bejegyzések automatikusan törlődnek ezen az eszközön, és soha nem kerültek a Mera szervereire.",
+    "meterTitle": "Adatok ezen a telefonon",
+    "meterLine": "A Mera {{used}} helyet használ. {{free}} szabad hely van ezen a telefonon.",
+    "meterUsedOnly": "A Mera {{used}} helyet használ.",
+    "meterDatabase": "Cikkek és profil",
+    "meterBackup": "Biztonsági másolat"
+  },
+  "backup": {
+    "title": "Biztonsági mentés",
+    "errorTitle": "Valami hiba történt",
+    "errorDescription": "Ez nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "working": "Dolgozom…",
+    "continue": "Tovább",
+    "offDescription": "A profilod, a mentett cikkek és az előzmények titkosított másolata, hogy egy új telefon ne nulláról induljon. Csak a helyreállítási kódod nyitja meg.",
+    "adoptTitle": "Add meg a helyreállítási kódodat",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Ez a kód nem megfelelő",
+    "codeWrong": "Ellenőrizd újra. A szóközökön és a nagybetűkön kívül minden karakter számít.",
+    "codeTitle": "A helyreállítási kódod",
+    "codeDescription": "Írd le, és tedd biztonságos helyre. Ez az egyetlen dolog, amellyel a biztonsági mentés megnyitható. Ha elveszíted, senki sem tudja visszaállítani az adataidat, mi sem.",
+    "shareCode": "A kód megosztása vagy mentése",
+    "codeSaved": "Elmentettem a helyreállítási kódomat",
+    "whereTitle": "Hol tárolja",
+    "whereDescription": "A másolat mindenképp titkosított. Ez csak azt dönti el, hogy ki tárolja.",
+    "icloud": "iCloud",
+    "icloudReady": "Az iCloud-tárhelyedet használja",
+    "icloudUnavailable": "Jelentkezz be az iCloudba ezen az eszközön a használatához",
+    "icloudHiddenFolder": "Az alkalmazás privát iCloud-tárhelyén, nem az iCloud Drive fájljai között",
+    "drive": "Google Drive",
+    "driveReady": "A Google Drive-tárhelyedet használja",
+    "driveConnect": "Koppints a Google-fiókod összekapcsolásához",
+    "driveHiddenFolder": "A Drive rejtett alkalmazás-tárhelyén. Nem látod a fájljaid között, csak a Drive beállításai, Alkalmazások kezelése alatt.",
+    "driveFailedTitle": "A Google Drive nem csatlakoztatható",
+    "driveFailed": "A Google nem tudott bejelentkeztetni. Próbáld újra egy kis idő múlva.",
+    "driveMisconfigured": "A Google-bejelentkezés nincs beállítva az alkalmazás ezen verziójához.",
+    "drivePlayServices": "A Drive használatához a készülékeden frissített Google Play-szolgáltatásokra van szükség.",
+    "whenTitle": "Milyen gyakran",
+    "cadence": {
+      "off": "Ki",
+      "daily": "Naponta",
+      "weekly": "Hetente",
+      "manual": "Csak ha megkoppintom"
+    },
+    "cadenceHint": {
+      "daily": "Nagyjából naponta egyszer, általában éjszaka",
+      "weekly": "Nagyjából hetente egyszer, általában éjszaka",
+      "manual": "Magától semmi nem fut"
+    },
+    "statusProvider": "Mentés ide: {{provider}}",
+    "statusLast": "Utolsó mentés: {{when}}",
+    "statusNever": "Még nincs mentett biztonsági másolat",
+    "statusStale": "Az utolsó biztonsági másolatod {{days}} napos. Mentsd el újra.",
+    "runNow": "Mentés most",
+    "runNowHint": "Használd ezt, ha az automatikus mentés nem futott le",
+    "restore": "Visszaállítás biztonsági mentésből",
+    "restoreEmpty": "Itt nem találhatók biztonsági mentések. Ha korábban másik Google-fiókot vagy iCloud-fiókot használtál, inkább azzal jelentkezz be.",
+    "restoreConfirmTitle": "Lecseréled az adatokat ezen az eszközön?",
+    "restoreConfirmDescription": "A telefonodon lévő tényeid, témáid, mentett cikkeid és olvasási előzményeid a biztonsági mentésben lévőkre lesznek cserélve. A csevegéseid változatlanok maradnak. Ezt nem lehet visszavonni. A fiókodat és az előfizetésedet ez nem érinti.",
+    "restoreConfirmAction": "Csere",
+    "turnOff": "Biztonsági mentés kikapcsolása",
+    "turnOffConfirm": "A mentések leállnak, és ez az eszköz elfelejti a helyreállítási kódodat. A már elmentett másolatok a helyükön maradnak, és a másolatok újbóli megnyitásához a leírt kódra lesz szükséged.",
+    "turnOffAction": "Kikapcsolás",
+    "doneTitle": "Biztonsági mentés kész",
+    "doneDescription_one": "{{count}} elem mentve.",
+    "doneDescription_other": "{{count}} elem mentve.",
+    "restoredTitle": "Visszaállítás kész",
+    "restoredDescription_one": "{{count}} elem visszaállítva erre az eszközre.",
+    "restoredDescription_other": "{{count}} elem visszaállítva erre az eszközre.",
+    "backgroundRestricted": "A háttérben történő frissítés ki van kapcsolva, ezért a biztonsági mentések nem futnak magától. Használd a Mentés most gombot, vagy kapcsold be az eszköz beállításaiban.",
+    "restoreWhereTitle": "Hol van a biztonsági mentésed",
+    "restoreWhereDescription": "Válaszd ki, hol mentetted. Mielőtt bármi lecserélődne, látni fogod, mi van ott.",
+    "restartNeeded": "Az adataid visszakerültek. Zárd be, majd nyisd meg újra az appot, hogy lásd őket.",
+    "statusFromCloud": "Utolsó mentés {{when}}, itt: {{provider}}",
+    "statusFailed": "Az utolsó mentés sikertelen volt ekkor: {{when}}",
+    "accepted": "Elfogadva",
+    "change": "Módosítás",
+    "codeSavedHint": "Elmentve. Koppints a Megjelenítésre, hogy újra lásd.",
+    "finish": "Beállítás befejezése",
+    "foundDate": "Mentés ekkortól: {{date}}",
+    "foundIn": "Itt található: {{place}}",
+    "restoreBody": "Új telefon? Hozz vissza egy korábbi biztonsági mentést. Szükséged lesz a helyreállítási kódjára.",
+    "restoreCodeHint": "A kód, amit a biztonsági mentés beállításakor írtál le.",
+    "restoreReplaces": "Lecseréli a profilt, a mentett cikkeket és az előzményeket ezen a telefonon.",
+    "restoringHint": "Maradj a Mera appban Wi-Fi-n. Ez egy-két percet vesz igénybe.",
+    "restoringTitle": "Adataid visszaállítása",
+    "schedule": "Ütemezés: {{cadence}}",
+    "show": "Megjelenítés",
+    "startRestoring": "Visszaállítás indítása",
+    "stepSaved": "Mentve",
+    "where": "Hol",
+    "restoreSourceIcloud": "Ezzel az iCloud-fiókkal bejelentkezett iPhone-on készült mentések",
+    "restoreSourceDrive": "Bármely telefonon készült mentések, iPhone-on vagy Androidon"
+  },
+  "preferences": {
+    "notifications": "Értesítések",
+    "meraProtocol": "Mera protokoll",
+    "privacyPolicy": "Adatvédelmi szabályzat",
+    "termsOfService": "Felhasználási feltételek",
+    "contentPolicy": "Tartalmi szabályzat",
+    "support": "Kapcsolat az ügyfélszolgálattal",
+    "faq": "GYIK",
+    "reportBug": "Hiba jelentése",
+    "deleteAccount": "Fiók törlése",
+    "logout": "Kijelentkezés",
+    "signOutModalTitle": "Kijelentkezés",
+    "signOutConfirm": "A kijelentkezéssel minden törlődik, amit ezen az eszközön tároltunk: a mentett cikkek, az olvasási előzmények, a követett történetek és a személyre szabás. A Mera használatához újra be kell jelentkezned.",
+    "signOut": "Kijelentkezés",
+    "continue": "Tovább",
+    "finalConfirmation": "Végső megerősítés",
+    "absolutelySure": "Biztos vagy benne?",
+    "yesDeleteAccount": "Igen, fiók törlése",
+    "deletionFailedTitle": "A törlés nem sikerült",
+    "deletionFailedDescription": "Hiba történt a fiókod törlése közben. Próbáld újra.",
+    "deleteAccountConfirmGrace": "A fiókod törlésre lesz ütemezve, és 30 nap múlva véglegesen törlődik. Ez a telefon többé nem tud vele bejelentkezni. Ezt nem lehet visszavonni.",
+    "deleteAccountWarningGrace": "⚠️ 30 nap után a fiókod adatai véglegesen törlődnek. A számlázási adatokat utolsó módosításuktól számított 8 évig megtartjuk könyvelési célból. Ezt nem lehet visszavonni.",
+    "finalConfirmationBodyGrace": "Ez a fiókodat 30 nap múlva véglegesen törlésre ütemezi.",
+    "accountDeletionScheduledTitle": "A törlés ütemezve van",
+    "accountDeletionScheduledDescription": "A fiókod 30 nap múlva véglegesen törlődik.",
+    "signedOutTitle": "Kijelentkezve",
+    "signedOutDescription": "Sikeresen kijelentkeztél.",
+    "logoutFailedTitle": "A kijelentkezés nem sikerült",
+    "logoutFailedDescription": "Hiba történt a kijelentkezés közben. Próbáld újra.",
+    "rateApp": "Mera News értékelése"
+  },
+  "settings": {
+    "groupHelp": "Súgó",
+    "groupAccount": "Fiók",
+    "languageRow": "Nyelv"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Tény törölve",
+    "factDeletedDescription": "A tény és a hozzá tartozó követett témák eltávolítva.",
+    "deleteFailedTitle": "A törlés nem sikerült",
+    "deleteFailedDescription": "A tényt nem sikerült törölni. Próbáld újra.",
+    "deleteFactTitle": "Tény törlése",
+    "deleteFactConfirm": "Biztosan törölni szeretnéd ezt a tényt?",
+    "deleteFactWarning": "A hozzá tartozó témák és az általuk talált történetek is törlődnek, a Mera pedig nem keres többé hozzá híreket.",
+    "yesDelete": "Igen, törlés",
+    "addTopic": "Téma hozzáadása",
+    "addTopicDescription": "Add meg a témát, amelyet ehhez a tényhez követni szeretnél. Az app a témád alapján keres híreket, és a tény alapján értékeli, mennyire relevánsak.",
+    "addTopicPlaceholder": "pl. MI-szabályozás Európában",
+    "adding": "Hozzáadás...",
+    "generateMoreTopicsFailedTitle": "A témagenerálás nem sikerült",
+    "generateMoreTopicsFailedDescription": "Nem sikerült új témákat generálni. Próbáld újra.",
+    "starterPlan": "Kezdő csomag",
+    "individualPlan": "Egyéni csomag",
+    "professionalPlan": "Profi csomag",
+    "retryTopicGeneration": "Újra"
+  },
+  "errors": {
+    "somethingWentWrong": "Valami hiba történt",
+    "unexpectedError": "Váratlan hiba történt. Próbáld újra.",
+    "failedToLoad": "Betöltés sikertelen",
+    "errorLoadingContent": "Hiba a tartalom betöltésekor",
+    "networkError": "Nem sikerült csatlakozni a szerverhez. Ellenőrizd a kapcsolatodat, és próbáld újra.",
+    "feedError": "Nem sikerült betölteni a hírfolyamodat. Próbáld újra.",
+    "accountRestricted": "A fiók korlátozva",
+    "accountRestrictedDescription": "A fiókodat korlátozták. Kérjük, lépj kapcsolatba az ügyfélszolgálattal.",
+    "scoring": {
+      "offline": {
+        "title": "Nincs kapcsolat",
+        "message": "Nem érjük el a szervert, hogy híreket válasszunk neked. Ellenőrizd a kapcsolatodat: a hírfolyamod magától frissül, amint újra online leszel."
+      },
+      "server": {
+        "title": "A szolgáltatás nem elérhető",
+        "message": "Nem értük el a hírszolgáltatást. Ez általában rövid ideig tart: továbbra is próbálkozunk, a hírfolyamod pedig magától frissül."
+      },
+      "generic": {
+        "title": "A hírfolyam nem frissíthető",
+        "message": "Valami hiba történt, miközben híreket választottunk neked. Továbbra is próbálkozunk, ha tovább tart, húzd lefelé a frissítéshez."
+      }
+    },
+    "accountRestrictedContact": "Üzenet az ügyfélszolgálatnak",
+    "networkErrorBody": "Nem sikerült csatlakozni. Ellenőrizd az internetkapcsolatodat.",
+    "networkErrorTitle": "Hálózati hiba"
+  },
+  "download": {
+    "modelDownloading": "Mera modellek letöltése",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Letöltés kész",
+    "failedTitle": "A letöltés nem sikerült",
+    "failedConnection": "Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "failedServer": "A letöltőszerverrel probléma volt. Próbáld újra később.",
+    "failedDamaged": "A letöltés sérült. Próbáld újra.",
+    "onDeviceReady": "A Mera most már fut ezen a telefonon.",
+    "failedSpace": "Nincs elég hely ezen a telefonon. Szabadíts fel helyet, és próbáld újra.",
+    "betaTitle": "{{title}} (Béta)",
+    "relevanceDone": "A Mera relevancia-modellje már ezen a telefonon van."
+  },
+  "chat": {
+    "startingChat": "Csevegés indítása...",
+    "loadingModel": "AI-modell betöltése...",
+    "loadingModelProgress": "AI-modell betöltése... {{percent}}%",
+    "reloadingModel": "AI-modell újratöltése... {{percent}}%",
+    "inferenceError": "Most nem tudunk kapcsolódni a Mera következtetési szolgáltatásához. Próbáld újra egy kis idő múlva.",
+    "send": "Küldés",
+    "streamingLabels": {
+      "adaptingFeed": "Hírfolyam igazítása",
+      "analyzing": "Elemzés",
+      "buildingProfile": "Profil építése",
+      "calibrating": "Kalibrálás",
+      "connectingDots": "Összefüggések keresése",
+      "contextualizing": "Kontextus felállítása",
+      "detectingPatterns": "Minták felismerése",
+      "discoveringThemes": "Témák felfedezése",
+      "evaluatingSignals": "Jelek értékelése",
+      "learningPreferences": "Preferenciák tanulása",
+      "mappingInterests": "Érdeklődési körök feltérképezése",
+      "optimizing": "Optimalizálás",
+      "personalizing": "Személyre szabás",
+      "processing": "Feldolgozás",
+      "refiningTaste": "Ízlés finomítása",
+      "synthesizing": "Összegzés",
+      "tuningRelevance": "Relevancia hangolása",
+      "understanding": "Értelmezés",
+      "updatingModel": "Modell frissítése",
+      "weighingTopics": "Témák mérlegelése"
+    },
+    "hideKeyboard": "Billentyűzet elrejtése",
+    "stop": "Leállítás",
+    "stopped": "Leállítva",
+    "replyLeakFallback": "Értem. Szeretnél még valamit hozzáadni?",
+    "replyProcessFallback": "Sajnálom, nem sikerült feldolgozni. Megismételnéd?",
+    "cloudOnlyNotice": "Ehhez a Mera privát felhője kell. A Beállításokban, a Mera Protocol alatt válthatsz.",
+    "onDeviceBetaNote": "Ez a telefonon futó verzió béta, ezért a válaszok lassabbak vagy kevésbé pontosak lehetnek.",
+    "statusWarming": "Felmelegítés",
+    "statusReady": "Kész",
+    "statusError": "Hiba",
+    "turnNoAnswer": "Ezt nem tudtam megtenni. Próbáld meg másképp megkérdezni.",
+    "turnFailed": "Ez nem fejeződött be. Próbáld újra.",
+    "tryingAgain": "Újrapróbálkozás",
+    "factRemovedLine": "Eltávolítottam a következőt: {{facts}}, mert nem találtam hozzá hírtémákat. Mit mentsek helyette?",
+    "turnInterrupted": "A Mera válasza megszakadt, amikor kiléptél az alkalmazásból.",
+    "replyUnfinished": "Nem fejeződött be"
+  },
+  "personaChat": {
+    "introMessage": "Szia, Mera vagyok.\n\nMesélj az életedről: hol élsz, mivel foglalkozol, kikre figyelsz. Megkeresem a híreket, amelyek érintenek. Bármi mást is követhetünk történetekként.\n\nAnnyit osszál meg, amennyit szeretnél. Amit elmondasz, ezen a telefonon marad. Az adataidhoz a te kivételeddel senki nem fér hozzá."
+  },
+  "floatingChat": {
+    "close": "Bezárás",
+    "title": "Mera",
+    "aboutThisStory": "ERRŐL A TÖRTÉNETRŐL",
+    "earlierConversation": "Korábbi beszélgetés",
+    "factSavedTitle": "Mentve a személyes profilodba",
+    "factDeletedTitle": "Eltávolítva a személyes profilodból",
+    "factUpdatedTitle": "Beállítások frissítve",
+    "chipAddLocation": "Hol élek megadása",
+    "chipAddLocationMessage": "Szeretném elmondani, hol élek",
+    "chipShowFacts": "Adataim megjelenítése",
+    "chipShowFactsMessage": "Mit tudsz most rólam?",
+    "chipHelpSetup": "Segíts beállítani",
+    "chipHelpSetupMessage": "Segíts beállítani a személyes profilomat",
+    "chipDataHandling": "Hogyan kezelitek az adataimat?",
+    "chipDataHandlingMessage": "Hogyan kezeli a Mera az adataimat?",
+    "newChat": "Új csevegés",
+    "inputPlaceholder": "Írj üzenetet...",
+    "viewPreviousMessages": "Korábbi üzenetek megtekintése",
+    "requestUnblock": {
+      "button": "Feloldás kérése",
+      "pendingButton": "Felülvizsgálatra vár",
+      "refreshButton": "Frissítés",
+      "modalTitle": "Fiók feloldásának kérése",
+      "warningText": "A tiltáshoz vezető csevegési előzmények elküldésre kerülnek a csapatunknak felülvizsgálatra. Ha a szabálysértést súlyosnak találják, a fiókod megszüntethető. Kérjük, az alábbiakban írd le, mi történt.",
+      "feedbackPlaceholder": "Mondd el, mi történt, és miért kellene feloldani a fiókodat...",
+      "submit": "Kérés elküldése",
+      "submitting": "Küldés...",
+      "submittedConfirmation": "A kérésedet elküldtük, és felülvizsgálatra vár. A Frissítés gombra koppintva újra ellenőrizzük az állapotodat.",
+      "alreadyPending": "Már van felülvizsgálatra váró feloldási kérésed.",
+      "error": "A kérést nem sikerült elküldeni. Próbáld újra."
+    },
+    "topicGenFailed": "Nem sikerült témákat létrehozni ehhez.",
+    "topicGenRetry": "Újra",
+    "aiUsageNoticeGeneral": "A Mera tévedhet, ezért ellenőrizd a fontos dolgokat.",
+    "factDeletePendingTitle": "El lesz távolítva a személyes profilodból",
+    "saveAsWritten": "Mentés úgy, ahogy írtam",
+    "factDeleteRemove": "Eltávolítás",
+    "factDeleteKeep": "Megtartás",
+    "factDeleteKept": "Semmi nem lett eltávolítva.",
+    "topicsSavedHint": "Témák mentve! Mesélj többet az életedről, vagy koppints a {{close}} gombra a felfedezéshez.",
+    "guidelinesAfter": ". Ha visszaélést észlel, felfüggeszti a fiókodat, amíg nem kéred a felülvizsgálatot.",
+    "guidelinesBefore": "Mera nevű MI-vel beszélgetsz, nem emberrel. A Mera a következőt követi: ",
+    "guidelinesLink": "tartalmi irányelveket",
+    "aiSubtitle": "MI, nem ember",
+    "aboutTitle": "A Mera-ról",
+    "mayMistakes": "A Mera tévedhet, ezért a fontos híreket ellenőrizd a forrásnál.",
+    "cardWaitingHint": "Koppints egy fenti lehetőségre, vagy írd be, hogy igen",
+    "cardCancelled": "Rendben, semmi nem változott",
+    "changeUndone": "Visszavonva",
+    "cardTapHint": "Koppints egy fenti lehetőségre."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Nem szeretnék ilyen cikkeket: \"{{title}}\". Segíts finomítani a javaslataimat.",
+    "intro": "Mit tehetek érted? El tudom magyarázni, miért kaptad ezt a javaslatot, vagy segíthetek jobbakat kapni.",
+    "introArticle": "Miben segíthetek? Ez a cikk alapján finomíthatom a hírajánlásaidat.",
+    "introLikeTuning": "Tetszett ez a cikk. Mesélj többet, és finomítom a hírfolyamodat.",
+    "introDislikeTuning": "Nem tetszett ez a cikk. Mondd meg, miért, és finomítom a hírfolyamodat.",
+    "chipWhy": "Miért kaptam ezt a javaslatot?",
+    "chipWhyMessage": "Miért kaptam ezt a javaslatot?",
+    "chipDontWant": "Nem kérem ezt a javaslatot",
+    "chipDontWantMessage": "Nem kérem ezt a javaslatot. Mit változtassunk, hogy ne kapjak ilyen cikkeket?",
+    "chipMoreLikeThis": "Többet szeretnék ilyenből",
+    "chipMoreLikeThisMessage": "Több ehhez hasonló cikket szeretnék. Vegyek fel valamit a profilomba, vagy kövessem témaként?",
+    "proposalTitle": "Javasolt változtatások",
+    "expectedEffects": "Várható hatás",
+    "proposalConfirm": "Igen, csináld",
+    "proposalCancel": "Most nem",
+    "proposalApplied": "Változtatások alkalmazva",
+    "proposalCancelled": "Megszakítva",
+    "proposalExpired": "Ez a javaslat már nem aktív",
+    "actionAddFact": "Tény hozzáadása",
+    "actionUpdateFact": "Tény frissítése",
+    "actionDeleteFact": "Tény eltávolítása",
+    "actionAddTopics": "Témák hozzáadása",
+    "actionRemoveTopics": "Témák eltávolítása",
+    "actionFeatureRequest": "Funkciókérés küldése a Mera csapatának",
+    "actionShowLessTopic": "Kevesebb egy témából",
+    "actionShowMoreTopic": "Több egy témából",
+    "actionDownRank": "Téma rangsorának csökkentése",
+    "actionPublicationBoost": "Kiadvány jelölése előnyben részesítettként",
+    "actionPublicationDeprioritize": "Kevesebb egy kiadványtól",
+    "actionPublicationMute": "Kiadvány jelölése nem előnyben részesítettként",
+    "actionSourceScopeBoost": "Források előnyben részesítése egy országból",
+    "actionSourceScopeDeprioritize": "Kevesebb forrás egy országból",
+    "actionSuppress": "Kifejezés kiszűrése",
+    "actionPinTopic": "Téma rögzítése",
+    "actionUnpinTopic": "Téma rögzítésének feloldása",
+    "actionRetireTopic": "Téma kivezetése",
+    "actionRetireSuppression": "Szűrő eltávolítása",
+    "chooseOneHint": "Válassz egy lehetőséget",
+    "actionSetFactPlaces": "Ennek a híreinek forrásának módosítása"
+  },
+  "publicationVisits": {
+    "badge_one": "Az elmúlt 30 napban egyszer látogattad meg: {{publication}}",
+    "badge_other": "Az elmúlt 30 napban {{count}} alkalommal látogattad meg: {{publication}}",
+    "tooltipA11y": "Az olvasási előzményekről",
+    "tooltipIntro": "A Mera nyomon követi az olvasási szokásaidat. Ez a nyilvántartás a készülékeden marad, a Mera szerverei soha nem látják.",
+    "tooltipLink": "Itt láthatod az összes olvasási előzményedet."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Mentve",
+    "removedToastTitle": "Eltávolítva",
+    "saveAction": "Mentés",
+    "removeAction": "Eltávolítás a mentettek közül",
+    "savedToastMessage": "Hozzáadva a Később olvasom listához",
+    "removedToastMessage": "Eltávolítva a mentettek közül",
+    "emptyTitle": "Még nincs mentett elem",
+    "archiveAction": "Archiválás",
+    "moveToArchive": "Áthelyezés az archívumba",
+    "moveToReadLater": "Áthelyezés a Később olvasom listára",
+    "movedToArchive": "Áthelyezve az archívumba",
+    "movedToReadLater": "Áthelyezve a Később olvasom listára",
+    "archivedToastMessage": "Hozzáadva az archívumhoz",
+    "removeShort": "Eltávolítás"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Frissítés szükséges",
+    "updateRequiredBody": "Frissítsd a Mera News alkalmazást a legújabb verzióra a folytatáshoz.",
+    "updateCta": "Frissítés"
+  },
+  "feedback": {
+    "submitButtonLabel": "Küldés",
+    "cancelButtonLabel": "Mégse",
+    "messageLabel": "Leírás",
+    "messagePlaceholder": "Mi a hiba? Mire számítottál?",
+    "isRequiredLabel": "(kötelező)",
+    "successMessageText": "Köszönjük a visszajelzést!",
+    "addScreenshotButtonLabel": "Képernyőkép hozzáadása",
+    "removeScreenshotButtonLabel": "Képernyőkép eltávolítása",
+    "captureScreenshotButtonLabel": "Képernyőkép készítése",
+    "errorTitle": "Hiba",
+    "formError": "Kérjük, töltsd ki az összes kötelező mezőt.",
+    "captureScreenshotError": "A képernyőkép készítése nem sikerült.",
+    "genericError": "A visszajelzés nem küldhető el váratlan hiba miatt."
+  },
+  "observability": {
+    "title": "Megfigyelés",
+    "noteTitle": "Az adataid, a készülékeden",
+    "noteBody": "Ez a képernyő közvetlenül a Mera eszközön lévő adatbázisát olvassa. Ezek azok az adatok, amelyekből a hírfolyamod épül, és az átláthatóság és a hibakeresés érdekében itt láthatóak. A Mera szerverei nem tárolják a tényeidet, az olvasási előzményeidet és az ezekből készült javaslatokat.",
+    "noteExceptions": "Kivételek: a fiókprofilod (bejelentkezés, csomag, értesítések, nyelv) szinkronizálódik a Mera fiókoddal, a Mera csapatának küldött válaszok ugyanitt tárolódnak, és ha a felhőalapú MI be van kapcsolva, a tényeid a készüléken titkosításra kerülnek, mielőtt pontozásra és témaellenőrzésre elküldenék őket.",
+    "noteFooter": "Az itt látható értékek nyers, diagnosztikai adatok. A hírfolyam sorai 48 óra elteltével automatikusan törlődnek. A tényeidet, a hírfolyam-gyorsítótárat és a megtekintési előzményeidet az Adatok kezelése menüpontban törölheted.",
+    "articles": "Cikkek",
+    "relevant": "Releváns",
+    "unscored": "Nem pontozott",
+    "scheduler": "Ütemező",
+    "dbTables": "Adataid",
+    "table": "",
+    "rowsStatus": "Darabszám",
+    "schedulerTasks": "Háttérfeladatok",
+    "task": "Feladat",
+    "status": "Állapot",
+    "lastRun": "Utolsó futás",
+    "progress": "Folyamat",
+    "noTasksYet": "Még nincs regisztrált feladat",
+    "feed": "Hírfolyam",
+    "feedFunnel": "Hírfolyam-szűrő",
+    "protocol": "Eszközön futó MI",
+    "system": "Rendszer",
+    "settings": "Beállítások",
+    "noSettings": "Nincs beállítás",
+    "notLoaded": "Nincs betöltve",
+    "never": "Soha",
+    "running": "{{count}} fut",
+    "failed": "{{count}} sikertelen",
+    "pending": "{{count}} függőben"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} / {{total}} sor · {{cols}} oszlop",
+    "rowsAndCols": "{{rows}} sor · {{cols}} oszlop",
+    "tableEmpty": "A táblázat üres",
+    "loadMore": "Következő {{count}} betöltése",
+    "allRowsLoaded": "Mind a {{count}} sor betöltve"
+  },
+  "sync": {
+    "fetchingTopics": "Mai hírek keresése a témáidhoz…",
+    "checkingForUpdates": "Frissítések keresése…",
+    "downloadingArticles": "Cikkek letöltése…",
+    "savingArticles": "Cikkek mentése…",
+    "analyzingRelevance": "Relevancia elemzése…",
+    "upToDate": "A hírfolyamod naprakész",
+    "waitingForConnection": "Várakozás a kapcsolatra…",
+    "serverUnavailable": "A szerver nem elérhető: hamarosan újrapróbáljuk",
+    "sessionExpired": "A munkamenet lejárt: jelentkezz be újra",
+    "noTopics": "Adj hozzá témákat, hogy lásd a híreidet",
+    "storageFull": "Szabadíts fel tárhelyet az eszközödön, és próbáld újra",
+    "syncFailed": "Nem tudtuk betölteni a legfrissebb tartalmat. Húzd lefelé a frissítéshez."
+  },
+  "personaAudit": {
+    "title": "Változások a profilodon",
+    "empty": "Még nincs változás. Ahogy Mera hangolja a profilodat, minden változás itt jelenik meg.",
+    "revertedBadge": "Visszavonva",
+    "revertConfirmTitle": "Visszavonod ezt a változást?",
+    "revertConfirmBody": "A profilod visszaáll arra, ahogy a változás előtt volt.",
+    "revertConfirmCta": "Visszavonás",
+    "revertSuccessTitle": "A változás visszavonva",
+    "revertSuccessBody": "A profilod visszaállt az eredeti állapotra.",
+    "revertFailedTitle": "Nem sikerült visszavonni",
+    "revertFailedBody": "Ezt a változást most nem lehet visszavonni.",
+    "sources": {
+      "nudge": "Javaslat",
+      "chat": "Csevegés",
+      "feedback": "Visszajelzés",
+      "digest": "Összefoglaló",
+      "slider": "Kézi",
+      "migration": "Beállítás",
+      "user": "Te",
+      "llm": "Automatikusan észlelt",
+      "unknown": "Rendszer"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Témasúly módosítva",
+      "setFactWeight": "Érdeklődési súly módosítva",
+      "setLocationWeight": "Helyszín súlya módosítva",
+      "addTopic": "Téma hozzáadva",
+      "addNegativeTopic": "Téma némítva",
+      "retireTopic": "Téma eltávolítva",
+      "suppressTopic": "Téma elrejtve",
+      "addSuppression": "Szűrő hozzáadva",
+      "setHighPriority": "Prioritás beállítva",
+      "setPublicationPref": "Kiadványbeállítás",
+      "nudgeSubscribePublication": "Kiadványjavaslat",
+      "nudgeBrowseRelated": "Kapcsolódó téma javaslata",
+      "reassignTopic": "Téma áthelyezve",
+      "mergeFacts": "Érdeklődések összevonva",
+      "revertChange": "Változás visszavonva",
+      "unknown": "Profilváltozás",
+      "hygieneDeleteFact": "Érdeklődés eltávolítva",
+      "addLocation": "Helyszín hozzáadva",
+      "deleteLocation": "Helyszín eltávolítva",
+      "retireSuppression": "Szűrő eltávolítva",
+      "setSourceScopePref": "Forráskör módosítva",
+      "migrateFact": "Érdeklődés átvezetve",
+      "setScoringOverride": "A cikkek rangsorolása hangolva",
+      "setFactPlaces": "A hírek forrásának módosítása",
+      "setFactNewsStopped": "Hírek leállítva egy érdeklődéshez"
+    },
+    "summary": {
+      "added": "{{name}} hozzáadva",
+      "removed": "{{name}} eltávolítva",
+      "muted": "{{name}} némítva",
+      "countsMore": "{{name}} többet számít",
+      "countsLess": "{{name}} kevesebbet számít",
+      "pinned": "{{name}} kitűzve",
+      "unpinned": "{{name}} kitűzése megszüntetve",
+      "notInterested": "Nem érdekel: {{name}}",
+      "showingAgain": "{{name}} újra megjelenik",
+      "moreFrom": "Több ebből: {{name}}",
+      "cleared": "{{name}} beállításod törölve",
+      "moreSourcesFrom": "Több forrás ebből: {{name}}",
+      "fewerSourcesFrom": "Kevesebb forrás ebből: {{name}}",
+      "clearedSourcesFrom": "{{name}} forrásainak beállítása törölve",
+      "carriedOver": "{{name}} átvezetve",
+      "undone": "Visszavonva: {{change}}",
+      "placesSet": "A hírek forrása módosítva ehhez: {{name}}",
+      "newsStopped": "Hírek leállítva ehhez: {{name}}",
+      "preferred": "{{name}} beállítva előnyben részesítettként",
+      "notPreferred": "{{name}} beállítva nem előnyben részesítettként",
+      "preferredSourcesFrom": "{{name}} forrásai beállítva előnyben részesítettként"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Hangold Mera rangsorolását az ízlésedhez",
+    "notificationBody": "Mera eszközön futó rangsorolása az utóbbi időben {{count}} alkalommal nem értett egyet a saját ítéletével. Kalibráld újra, hogy csökkentsd a különbséget.",
+    "recalibrateChip": "Újrakalibrálás most",
+    "chatIntro": "Az utóbbi időben újra meg újra megkérdőjeleztem, hogyan rangsorolom a híreidet. Szeretnéd, hogy újrakalibráljam, hogy a pontozásom jobban illeszkedjen az ízlésedhez? Koppints az \"Újrakalibrálás most\" gombra, és én hangolom. Ezt bármikor visszavonhatod.",
+    "confirmChip": "Újrakalibrálás most",
+    "runningBody": "A rangsorolásod újrakalibrálása…",
+    "successTitle": "Újrakalibrálva",
+    "successBody": "A rangsorolásomat úgy hangoltam, hogy jobban illeszkedjen az ízlésedhez.",
+    "noChangeBody": "A rangsorolásod már jól hangoltnak tűnik: nincs szükség változtatásra.",
+    "failedBody": "Most nem tudtam befejezni az újrakalibrálást. Később újrapróbálom.",
+    "actionRecalibrate": "Relevanciapontozás újrahangolása"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Soha ne jelenjen meg ez a kiadvány?",
+    "confirmMuteBody": "{{publication}} cikkei többé nem jelennek meg. Ezt bármikor visszavonhatod.",
+    "undoneTitle": "A változás visszavonva",
+    "followStory": "Történet követése",
+    "confirmMuteBodyUnnamed": "Ennek a kiadványnak a cikkei többé nem jelennek meg. Ezt bármikor visszavonhatod.",
+    "menu": {
+      "title": "Mi a baj ezzel a történettel?",
+      "again": "Valami más?",
+      "pickAnother": "Válassz egy másik okot, vagy koppints a Kész gombra.",
+      "factSubtitle": "Mera ezt azért mutatta, mert: {{fact}}",
+      "rowProfile": "A profilomon változtatni kell",
+      "rowNotAbout": "Ez a cikk nem erről szól: \"{{fact}}\"",
+      "rowPlace": "Nem nekem való hely",
+      "rowSite": "Gond a következő oldallal: {{site}}",
+      "profileTitle": "Mit kellene megváltoztatni a következővel kapcsolatban: \"{{fact}}\"?",
+      "mattersLess": "Most már kevésbé érdekel",
+      "detailsWrong": "Az adataim hibásak vagy elavultak",
+      "lessTitle": "Mennyi hírt szeretnél ehhez: \"{{fact}}\"?",
+      "showLess": "Ehhez kevesebbet mutass",
+      "onlyBig": "Ehhez csak a nagy híreket mutasd",
+      "stopNews": "Hírek leállítása ehhez",
+      "placeTitle": "Honnan jöjjenek a hírek ehhez: \"{{fact}}\"?",
+      "placeNote": "Ez a cikk a(z) {{site}} oldalról származik, amely {{country}}-ban működik.",
+      "anyCountry": "Bármelyik ország jó",
+      "placeOnly": "Csak innen: {{place}}",
+      "chooseCountry": "Válassz országot",
+      "willRecheck": "Mera újra ellenőrzi ezt",
+      "siteTitle": "A(z) {{site}} oldalról",
+      "paywalled": "Nem tudom elolvasni, fizetősfal mögött van",
+      "noTrust": "Nem bízom benne",
+      "trustTitle": "Nem bízol a(z) {{site}} oldalban",
+      "trustNever": "Soha ne mutasd a(z) {{site}} oldalt",
+      "hardToUse": "Az oldal nehezen használható",
+      "reportTitle": "Szóljunk a Mera Labsnak a(z) {{site}} oldalról is?",
+      "reportYes": "Igen, küldd el a Mera Labsnak",
+      "reportNo": "Nem kérem",
+      "reportFootnote": "Csak az oldal és az indokod kerül elküldésre. Rólad semmi.",
+      "alsoTell": "Mondd el a Mera Labsnak is",
+      "tellMera": "Mondd el Mera-nak",
+      "tellRoot": "Mondd el a saját szavaiddal",
+      "tellProfile": "Mondd el Mera-nak, mi változott",
+      "tellPlace": "Adj meg egy várost, államot vagy országot",
+      "tellSite": "Mondd el Mera-nak, mi nem volt rendben az oldallal",
+      "tellTrust": "Mondd el Mera-nak, miért nem bízol benne",
+      "tellReport": "Írj bármit a Mera Labsnak",
+      "answerMistake": "Mera hibájaként rögzítve",
+      "answerA11y": "{{row}}, válasz: {{answer}}",
+      "iconLabel": "Mi a baj ezzel a cikkel?",
+      "iconGiven": "Visszajelzés elküldve",
+      "toastSaved": "Visszajelzés mentve",
+      "prefillIntro": "Mera egy olyan cikket mutatott, ami nem illik hozzám.",
+      "prefillWhat": "Mi volt a probléma: {{reason}}",
+      "prefillStory": "Cikk forrása: {{site}}, {{country}}, nyelv: {{language}}.",
+      "prefillChecked": "Ellenőrizte: {{scorer}}",
+      "scorerPhone": "ez a telefon",
+      "scorerCloud": "Mera felhője",
+      "sheetHint": "Kitöltöttük helyetted. Módosíts bármit, majd koppints a Küldés gombra.",
+      "sheetWhat": "Mi történt",
+      "sheetNot": "Nincs benne: maga a cikk, a tényeid vagy a fiókod.",
+      "toastChanges_one": "{{count}} módosítás mentve",
+      "toastChanges_other": "{{count}} módosítás mentve",
+      "toastMistakes_one": "Mera hibája rögzítve",
+      "toastMistakes_other": "{{count}} Mera-hiba rögzítve",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Kevesebb ehhez",
+      "answerBigOnly": "Csak nagy hírek",
+      "answerStopped": "Nincs több hír ehhez",
+      "answerPaywalled": "Fizetősfal",
+      "answerSent": "{{answer}} · Elküldve a Mera Labsnak",
+      "toastMistakeCount_one": "{{count}} hiba rögzítve",
+      "toastMistakeCount_other": "{{count}} hiba rögzítve",
+      "prefillReasonNotAbout": "A cikk nem illik ahhoz az érdeklődéshez, amire megjelent",
+      "prefillStoryNoLanguage": "Cikk forrása: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Cikk forrása: {{site}}, nyelv: {{language}}.",
+      "prefillStorySiteOnly": "Cikk forrása: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Figyelt témáim",
+    "loading": "Témák betöltése…",
+    "generating": "Témák készítése…",
+    "generateMore": "Több generálása",
+    "generatingMore": "Generálás…",
+    "save": "Mentés",
+    "discard": "Eldobás",
+    "discardConfirm": "Igen, dobd el",
+    "discardWarning": "Ez törli a tényt és az összes témáját. Ezt nem lehet visszavonni.",
+    "saveAll": "Összes mentése ({{count}})",
+    "discardAll": "Összes eldobása",
+    "discardAllWarning_one": "Ez törli a(z) {{count}} tényt és az összes témáját. Ezt nem lehet visszavonni.",
+    "discardAllWarning_other": "Ez törli a(z) {{count}} tényt és az összes témáját. Ezt nem lehet visszavonni.",
+    "delete": "Téma eltávolítása",
+    "undo": "Visszavonás",
+    "settledTitle": "Témák mentve",
+    "settledSummary": "{{count}} téma aktív ehhez a tényhez.",
+    "discardedTitle": "Eldobva",
+    "discardedSummary": "Ez a tény és a témái el lettek távolítva.",
+    "resolveBeforeContinuing": "Kérlek, válassz egy műveletet a folytatás előtt."
+  },
+  "factChoice": {
+    "titleSingle": "Hozzáadod ezt a személyiségedhez?",
+    "titleChoose": "Melyiket értetted?",
+    "add": "Hozzáadás",
+    "dismiss": "Kihagyás",
+    "dismissedTitle": "Nem lett hozzáadva",
+    "dismissedSummary": "Semmi nem lett mentve. Mondd el Mera-nak, mire gondoltál, és újra próbálkozik.",
+    "expired": "Ez egy korábbi beszélgetésből származik, ezért már nem adható hozzá.",
+    "resolveBeforeContinuing": "Válassz egy értelmezést, vagy koppints a Kihagyás gombra a folytatás előtt.",
+    "addAll": "Összes hozzáadása ({{count}})",
+    "skipAll": "Összes kihagyása",
+    "addAllA11y": "Mind a {{count}} javaslat hozzáadása",
+    "skipAllA11y": "Mind a {{count}} javaslat kihagyása",
+    "titleReplace": "Lecseréled ezt a tényt?",
+    "replace": "Csere",
+    "replacesLabel": "Lecseréli",
+    "replacesTopics_one": "és ennek 1 témáját",
+    "replacesTopics_other": "és ennek {{count}} témáját",
+    "replacesNoUndo": "A csere törli a régi tényt és a hozzá tartozó témákat. Ezt nem lehet visszavonni.",
+    "replacesLoading": "Ellenőrzöm, mit cserél le ez",
+    "replacesUnavailable": "A Mera most nem tudja megmutatni, mit törölne ez. Próbáld újra egy kis idő múlva.",
+    "keepBoth": "Mindkettő megtartása",
+    "titleAlsoAdd": "Ezt is hozzáadjam?",
+    "pendingHint": "Válassz egy lehetőséget fent, vagy írd be a válaszodat.",
+    "overlapsLabel": "Átfedés ezzel:",
+    "overlapsReplaceNote": "A csere eltávolítaná ezt és a hozzá tartozó témákat.",
+    "replaceAll": "Mindet cseréld",
+    "keepAll": "Mindet megtartom",
+    "replaceAllA11y": "Csere mind a {{count}} javaslattal",
+    "keepAllA11y": "Tartsd meg a tényeidet, és add hozzá mind a {{count}} javaslatot"
+  },
+  "conflict": {
+    "title": "Lehetséges ütközés",
+    "newLabel": "Új",
+    "existingLabel": "Meglévő",
+    "keepBoth": "Mindkettő megtartása",
+    "keepBothPreview": "Mindkét tény megmarad a profilodban.",
+    "replaceOld": "A régi cseréje",
+    "replaceOldPreview": "Eltávolítja: {{statement}}",
+    "merge": "Egyesítés egybe",
+    "mergePreview": "Egy tény: {{statement}}",
+    "dismiss": "Elvetés",
+    "dismissPreview": "Nincs módosítás.",
+    "mergeEditLabel": "Az egyesített tény szerkesztése",
+    "mergePlaceholder": "Egyesített állítás",
+    "mergeCancel": "Mégse",
+    "mergeApply": "Egyesítés alkalmazása",
+    "statusKeptBoth": "Mindkét tény megmaradt",
+    "statusReplaced": "A régi tény lecserélve",
+    "statusMerged": "Egy tényé egyesítve",
+    "statusDismissed": "Elvetve"
+  },
+  "hygiene": {
+    "notificationTitle": "Rendbe tegyük a profilodat?",
+    "notificationBody_one": "A Mera {{count}} tisztítanivalót talált a profilodban.",
+    "notificationBody_other": "A Mera {{count}} tisztítanivalót talált a profilodban.",
+    "reviewChip": "Áttekintés",
+    "accept": "Elfogadás",
+    "reject": "Elvetés",
+    "effectTooBroad": "Csökkenti ennek a ténynek a súlyát, hogy kevesebb, a témától távoli cikket húzzon be.",
+    "effectStaleTopic": "Visszavonja ezt a csendes témát.",
+    "effectStaleFact": "Eltávolítja ezt a tényt. Egyik témája sincs már aktív.",
+    "effectIncoherentTopics": "Ezeket a témákat jobbakra cseréli a tényhez.",
+    "appliedTitle": "Tisztítás alkalmazva",
+    "appliedBody": "A profilod rendbe lett téve. A változásnaplóban átnézheted.",
+    "applyFailedTitle": "A tisztítást nem sikerült alkalmazni",
+    "applyFailedBody": "Kérjük, próbáld újra később.",
+    "effectLocationConflict": "Megtartja az újabb helyet, a régebbit eltávolítja.",
+    "keepBoth": "Mindkettő megtartása",
+    "merge": "Egyesítés",
+    "mergeNote": "Az egyesítés törli a második tényt. Ezt nem lehet visszavonni.",
+    "titleDuplicate": "Két tény majdnem ugyanazt mondja",
+    "titleIncoherentTopics": "Néhány téma nem illik ehhez a tényhez",
+    "titleLocationConflict": "Két hely nem egyezik",
+    "titleStaleFact": "Egy tényhez már nincs aktív téma",
+    "titleStaleTopic": "Egy téma elcsendesedett",
+    "titleTooBroad": "Egy tény túl sokat hoz be",
+    "titleFollowInstead": "Egy történet, amit követhetsz",
+    "effectFollowInstead": "A követett történetek ingyenesek, és nem olvassa őket mesterséges intelligencia.",
+    "keepFact": "Tartsd meg tényként",
+    "followInsteadTopicMoves": "A(z) {{topic}} témájú új cikkek a Hírfolyam helyett a Követett történetekbe kerülnek.",
+    "followInsteadFactGoes": "A(z) {{fact}} kikerül a profilodból, és ezt nem lehet visszavonni. A(z) {{topic}} témájú új cikkek a Követett történetekbe kerülnek.",
+    "followInsteadDoneTitle": "Követed: {{topic}}",
+    "followInsteadDoneBody": "Az új cikkek a Követett történetekbe érkeznek.",
+    "followInsteadNotificationTitle": "Egy történet, amit követhetsz",
+    "followInsteadNotificationBody": "A Mera talált valamit, ami illik a Követett történetekhez.",
+    "summary": {
+      "duplicate": "A(z) {{fact}} ismétli a(z) {{other}} tényt",
+      "locationConflict": "A(z) {{fact}} és a(z) {{other}} más helyet nevez meg",
+      "staleFact": "A(z) {{fact}} alatt már nincs aktív téma",
+      "tooBroad": "A(z) {{fact}} nagyon általános",
+      "incoherentTopics_one": "A(z) {{fact}} alatti {{count}} téma nem illik hozzá: {{topics}}",
+      "incoherentTopics_other": "A(z) {{fact}} alatti {{count}} téma nem illik hozzá: {{topics}}",
+      "followInsteadFlood": "A(z) \"{{topic}}\" megtölti a Hírfolyamodat. Inkább történetként kövesd?",
+      "followInsteadNoStake": "Sok hír van a(z) {{topic}} témáról, de egyik sem változtat semmit rajtad, ezért a Hírfolyamod kihagyja őket. Történetként követed, hogy mindent láss?",
+      "staleTopicNoFeed_one": "Az elmúlt 1 hétben semmi nem jutott el a Hírfolyamodba a(z) {{topic}} témából. A profilodból származott: {{fact}}. Eltávolítjuk?",
+      "staleTopicNoFeed_other": "Az elmúlt {{count}} hétben semmi nem jutott el a Hírfolyamodba a(z) {{topic}} témából. A profilodból származott: {{fact}}. Eltávolítjuk?"
+    }
+  },
+  "locations": {
+    "title": "Helyek",
+    "empty": "Adj hozzá azokat a helyeket, amik fontosak neked",
+    "add": "Hely hozzáadása",
+    "addFirst": "Hely hozzáadása",
+    "addTitle": "Hely hozzáadása",
+    "addManualTitle": "Hozzáadás kézzel",
+    "searchPlaceholder": "Keress egy várost",
+    "searchCountries": "Országok keresése",
+    "noMatches": "Nincs találat",
+    "searchUnavailable": "A keresés most nem elérhető: próbáld újra egy kis idő múlva.",
+    "addManuallyCta": "Nem találod? Add hozzá kézzel",
+    "cityLabel": "Város",
+    "cityPlaceholder": "Add meg a város nevét",
+    "countryLabel": "Ország",
+    "selectCountry": "Válassz országot",
+    "roleLabel": "Mit jelent neked ez a hely?",
+    "weightLabel": "Mennyire alakítsa a Hírfolyamodat?",
+    "change": "Módosítás",
+    "saveCta": "Hely mentése",
+    "until": "Eddig: {{date}}",
+    "roles": {
+      "home": "Otthon",
+      "travel": "Utazás",
+      "family": "Család",
+      "partnerFamily": "Párom családja",
+      "interest": "Érdeklődés",
+      "work": "Munka"
+    },
+    "weight": {
+      "low": "Alacsony",
+      "medium": "Közepes",
+      "high": "Magas"
+    },
+    "toastUpdatedTitle": "Meglévő hely frissítve",
+    "toastUpdatedBody": "Ez a hely már mentve volt, ezért frissítettük.",
+    "saveFailedTitle": "A helyet nem sikerült menteni",
+    "saveFailedBody": "Próbáld újra.",
+    "deleteConfirmTitle": "Eltávolod ezt a helyet?",
+    "deleteConfirmBody": "Többé nem befolyásolja a hírfolyamodat, és nem jelenik meg a Világ résznél.",
+    "deleteFailedTitle": "A helyet nem sikerült eltávolítani",
+    "deleteFailedBody": "Próbáld újra.",
+    "footnote": "Mennyi helyi hírt hoz minden hely. Helyet a ••• menüből törölhetsz vagy átnevezhetsz.",
+    "intro": "A helyek a tényeidből származnak. Adj hozzá itt egyet, vagy mondd el a Mera-nak, hogyan kapcsolódik hozzád egy hely.",
+    "menuA11y": "Lehetőségek: {{place}}",
+    "relabel": "Átnevezés",
+    "remove": "Eltávolítás",
+    "useForWeather": "Használat az időjárásnál"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategória",
+      "event_type": "Történet típusa",
+      "entity": "Személy vagy dolog",
+      "place": "Hely",
+      "publication": "Forrás",
+      "topic": "Téma"
+    },
+    "cardExemptLabel": "Kiszűrted: „{{filter}}”. Mégis megjelenik, mert fontos hír."
+  },
+  "headlineDepth": {
+    "title": "Főcímek",
+    "subtitle": "Hány cikket olvas a Mera neked",
+    "intro": "A Mera minden rovat legnagyobb történetét elolvassa, majd kiválasztja azokat, amelyek számítanak neked. Növeld a rovatot, ha többet szeretnél látni, vagy csökkentsd, ha szűkebben akarod tartani.",
+    "worldwide": "Világszerte",
+    "optionLabel": "Első {{n}}",
+    "usingDefault": "A szokásos {{n}} szerint.",
+    "customised": "A szokásos {{n}}-tól eltérő. Válaszd újra a {{n}}-t a visszaállításhoz.",
+    "saveFailedTitle": "Ezt nem sikerült menteni",
+    "saveFailedBody": "A módosításod nem mentődött el. Próbáld újra."
+  },
+  "profile": {
+    "updatingAllFacts": "Összes tény frissítése",
+    "pleaseWait": "Kérlek, várj"
+  },
+  "facts": {
+    "screenTitle": "Tények",
+    "screenSubtitle": "A profilod azt tartalmazza, ami érint téged. Minden mást csak kövess. Koppints egy tényre, hogy lásd a témáit és a cikkeit.",
+    "addFact": "Tény hozzáadása",
+    "page": {
+      "edit": "Szerkesztés",
+      "howMuch": "Mennyit számít",
+      "impactfulEmpty": "Az elmúlt 48 órában még nincs cikk ehhez a tényhez.",
+      "impactfulHint": "Azok a cikkek, amelyeket a Mera ennek a ténynek a miatt választott ki neked.",
+      "menuA11y": "Tény szerkesztése vagy törlése",
+      "new": "Új",
+      "nextInterest": "Következő tény",
+      "reach_one": "{{count}} cikk az elmúlt 48 órában",
+      "reach_other": "{{count}} cikk az elmúlt 48 órában",
+      "recentTab": "Friss cikkek",
+      "removeChipA11y": "{{text}} eltávolítása",
+      "showLessHint": "A Mera ezekből kevesebb cikket mutat. Távolíts el egyet, hogy újra úgy lásd, mint korábban.",
+      "showLessOf": "Kevesebb ebből",
+      "showLessPlaceholder": "Téma hozzáadása",
+      "stillLooking": "A Mera további témákat keres",
+      "storyCount_one": "{{count}} cikk",
+      "storyCount_other": "{{count}} cikk",
+      "suggestMore": "További javaslatok",
+      "title": "Tény",
+      "topicsTab": "Témák",
+      "filterAll": "Összes",
+      "filterSuggested": "Javasolt",
+      "filterDiscarded": "Elvetett",
+      "filterA11y": "{{filter}} cikkek mutatása",
+      "allHint": "Minden cikk, amelyet ez a tény talált az elmúlt 48 órában.",
+      "discardedHint": "Ezzel a ténnyel találtuk, de kimaradt a hírfolyamodból: nem releváns, a szűrőid elrejtették, vagy már elolvastad.",
+      "discardedEmpty": "Ehhez a ténnyel még nincs kihagyott cikk a hírfolyamodból.",
+      "deleteTopicA11y": "{{topic}} törlése",
+      "deleteTopicTitle": "Törlöd a témát?",
+      "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "A napi hírfolyam-hangolásod kész",
+    "notificationBody": "A Mera átnézte a legutóbbi tetszéseidet és nemtetszéseidet, és {{count}} módosítást készített elő.",
+    "reviewChip": "Terv átnézése",
+    "cardTitle": "Napi hírfolyam-hangolás",
+    "cardSubtitle": "Nézd át a módosításokat, és alkalmazd azokat, amelyekkel egyetértesz.",
+    "autoSection": "Hangolások",
+    "reviewSection": "A te döntésedet igényli",
+    "conflictsLabel": "Ezek a tetszett cikkeidet is érintik:",
+    "apply": "Terv alkalmazása",
+    "notNow": "Most nem",
+    "discard": "Terv elvetése",
+    "discardConfirm": "Elveted ezt a tervet? Ezek a javaslatok nem térnek vissza.",
+    "discardConfirmYes": "Elvetés",
+    "discardConfirmNo": "Megtartás",
+    "appliedToast": "{{count}} módosítás alkalmazva",
+    "appliedTitle": "A hírfolyam hangolva",
+    "empty": "Most nincs mit hangolni.",
+    "optionApply": "Alkalmaz",
+    "optionSkip": "Kihagy"
+  },
+  "pin": {
+    "lockTitle": "A Mera zárolva van",
+    "incorrect": "Hibás PIN-kód. Próbáld újra.",
+    "lockedTryAgain": "Túl sok próbálkozás. Próbáld újra {{time}} múlva",
+    "forgot": "Elfelejtetted a PIN-kódot?",
+    "forgotTitle": "Elfelejtetted a PIN-kódot?",
+    "forgotBody": "Jelentkezz be újra a fiókoddal egy új PIN-kód beállításához.",
+    "forgotOffline": "A PIN-kód visszaállításához internetkapcsolat kell a bejelentkező kód küldéséhez. Csatlakozz az internethez, és próbáld újra.",
+    "forgotConfirm": "Bejelentkezés újra",
+    "setupTitle": "Válassz 4 számjegyű PIN-kódot",
+    "setupSubtitle": "Ezzel nyithatod meg a Mera-t ezen a telefonon.",
+    "confirmTitle": "Add meg újra",
+    "mismatch": "A PIN-kódok nem egyeznek. Kezdd elölről.",
+    "startOver": "Kezdés elölről"
+  },
+  "security": {
+    "requirePinTitle": "PIN-kód megkövetelése",
+    "lockEnabledTitle": "PIN-kódos feloldás bekapcsolva",
+    "lockEnabledDescription": "Amikor megnyitod a Mera-t, meg kell adnod a PIN-kódodat.",
+    "lockDisabledTitle": "PIN-kódos feloldás kikapcsolva",
+    "lockDisabledDescription": "A Mera PIN-kód nélkül nyílik meg. A PIN-kódodat eltávolítottuk.",
+    "changePin": "PIN-kód módosítása",
+    "verifyCurrentTitle": "Add meg a jelenlegi PIN-kódot",
+    "verifyCurrentSubtitle": "A folytatáshoz erősítsd meg a jelenlegi PIN-kódodat",
+    "pinChangedTitle": "PIN-kód frissítve",
+    "pinChangedDescription": "A PIN-kódodat megváltoztattuk.",
+    "blurImagesTitle": "Képek elmosása"
+  },
+  "display": {
+    "screenTitle": "Megjelenítés",
+    "sectionText": "Szöveg",
+    "sectionVisuals": "Vizuális elemek",
+    "textSizeTitle": "Szövegméret",
+    "textSizeDescription": "A telefonod saját szövegmérete felett is érvényesül.",
+    "textSizePreviewHeadline": "A piacok stabilak, miközben a tárgyalások folytatódnak",
+    "textSizePreviewBody": "Rövid szövegminta a kiválasztott méretben.",
+    "textSizeA11y": "Szövegméret: {{label}}",
+    "textSizeStepCompact": "Kompakt",
+    "textSizeStepDefault": "Alapértelmezett",
+    "textSizeStepLarge": "Nagy",
+    "textSizeStepLarger": "Nagyobb",
+    "sectionStartup": "Mera megnyitásakor",
+    "startupTabA11y": "Indítási fül: {{label}}",
+    "liteModeTitle": "Könnyű mód",
+    "liteModeDescription": "Nyugodtabb hátterek és kevesebb effekt. Kíméletesebb a régebbi telefonokhoz és az akkumulátorhoz.",
+    "appearanceDark": "Sötét",
+    "appearanceHint": "A telefonod beállítása szerint indul. A választásod megmarad.",
+    "appearanceLight": "Világos",
+    "appearanceTitle": "Megjelenés",
+    "blurHint": "Az alkalmazásban lágyítja a cikkek képeit.",
+    "minimapHint": "Rövid vonalak sávja a Hírfolyam bal oldalán: fehér a látott kártyáknál, narancssárga az újaknál. Húzással is ugrálhatsz.",
+    "minimapTitle": "Hírfolyam minitérképe",
+    "openOn": "Megnyitás itt:",
+    "sectionFeed": "Hírfolyam",
+    "meraButtonTitle": "Mera gomb",
+    "meraButtonHint": "Válaszd ki a lebegő Mera gomb színét. Világos és sötét módban is ugyanaz marad."
+  },
+  "freeTier": {
+    "seePlans": "Csomagok megtekintése"
+  },
+  "consent": {
+    "title": "Mielőtt folytatod",
+    "body": "Frissítettük a Szolgáltatási feltételeinket és az Adatvédelmi szabályzatunkat. Kérjük, nézd át és fogadd el őket, hogy továbbra is használhasd a Mera-t.",
+    "termsLink": "Szolgáltatási feltételek",
+    "privacyLink": "Adatvédelmi szabályzat",
+    "accept": "Elfogadom, és folytatom",
+    "accepting": "Mentés…",
+    "errorDescription": "Ellenőrizd az internetkapcsolatot, és próbáld újra.",
+    "retry": "Újrapróbálás",
+    "welcomeBody": "Koppints az \"Elfogadom, és folytatom\" gombra a Szolgáltatási feltételeink és az Adatvédelmi szabályzatunk elfogadásához.",
+    "deviceNotice": {
+      "appAttest": "A Mera ezzel a telefonnal jelent be. Az Apple megerősíti, hogy valódi iPhone-on fut az igazi Mera alkalmazás, így megakadályozzák a hamis fiókokat. Amíg van fiókod, bejelentkezési naplót vezetünk.",
+      "playIntegrity": "A Mera ezzel a telefonnal jelent be. A Google megerősíti, hogy valódi Android-telefonon fut az igazi Mera alkalmazás, hogy megakadályozzák a hamis fiókokat. Bejelentkezési naplót vezetünk, de a telefonod azonosítóját nem.",
+      "generic": "A Mera ezzel a telefonnal jelent be. Amíg van fiókod, bejelentkezési naplót vezetünk erről a telefonról."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Hogyan működik a Mera",
+    "menuTitle": "Tudj meg többet a Mera-ról",
+    "menuSubtitle": "Rövid útmutatók arról, hogyan működik a Mera. Bárhol kezdhetsz.",
+    "sectionBasic": "Kezdd itt",
+    "sectionAdvanced": "Menj mélyebbre",
+    "progress": "{{done}} / {{total}} kész",
+    "advancedLockedTitle": "Menj mélyebbre",
+    "advancedLockedBody_one": "Fejezd be még {{count}} útmutatót, és megnyílnak a haladó útmutatók.",
+    "advancedLockedBody_other": "Fejezd be még {{count}} útmutatót, és megnyílnak a haladó útmutatók.",
+    "slideCount_one": "{{count}} kártya",
+    "slideCount_other": "{{count}} kártya",
+    "completedBadge": "Kész",
+    "empty": "Még nincs itt semmi.",
+    "close": "Bezárás",
+    "skip": "Kihagyás",
+    "back": "Vissza",
+    "next": "Tovább",
+    "done": "Kész",
+    "continueAnyway": "Folytatás mindenképp",
+    "slideProgress": "{{current}} / {{total}} kártya",
+    "askMera": "Kérdezd meg a Mera-t",
+    "chatIntro": "Kérdezz bármit arról, hogyan működik a Mera. Elmagyarázom, de innen nem tudok semmit megváltoztatni.",
+    "hintReveal": "Koppints mindegyikre.",
+    "hintRevealSome": "Koppints legalább {{count}} elemre.",
+    "hintChoose": "Válassz egyet.",
+    "hintSort": "Koppints egy kártyára, majd arra a helyre, ahová tartozik.",
+    "hintSortPick": "Most koppints arra a helyre, ahová tartozik.",
+    "hintBeforeAfter": "Koppints, hogy megfordítsd.",
+    "beforeLabel": "A rövid változat",
+    "afterLabel": "Ami valójában igaz",
+    "sortDone": "Ennyi volt mind.",
+    "chapters": {
+      "facts": {
+        "title": "A tényeid alakítják a hírfolyamodat",
+        "subtitle": "A profilod arra való, ami téged érint. A többit csak kövesd.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "A tény egy igaz mondat",
+            "body": "A profilod arra való, ami téged érint, ezért a tény egy igaz mondat az életedről. \"Ápoló vagyok.\" \"Utrechtben lakom.\" \"Van egy kisgyerekem.\" Rövid és igaz. Ez a lényeg.",
+            "ask": "Mit tekint a Mera ténynek?"
+          },
+          "where-from": {
+            "headline": "Honnan származnak a tények",
+            "body": "Soha nem kell űrlapot kitöltened.",
+            "steps": {
+              "0": "Beszélgetsz a Mera-val, és az figyeli a tartós részleteket.",
+              "1": "Kimondod: \"Lisszabonba költöztem.\"",
+              "2": "A Te lapon magad adhatod hozzá vagy törölheted őket."
+            }
+          },
+          "to-topics": {
+            "headline": "A tényekből keresendő témák lesznek",
+            "body": "A \"Ápoló vagyok\" mondatból keresőkifejezések lesznek: kórházi létszám, ápolói bérek, egészségügyi politika. Ezeket a kifejezéseket elküldjük a hírek kereséséhez. Ezután a Mera mesterséges intelligenciája összeveti a visszakapott cikkeket a tényeiddel, és kiszámolja, mit jelentenek neked."
+          },
+          "sort-them": {
+            "headline": "Melyik ezek közül tény?",
+            "body": "Koppints egy kártyára, aztán arra a helyre, ahová tartozik.",
+            "sort": {
+              "buckets": {
+                "fact": "Tény",
+                "not-fact": "Nem tény"
+              },
+              "cards": {
+                "nurse": "Ápoló vagyok",
+                "utrecht": "Utrechtben élek",
+                "headline": "Az a vonatsztrájkos hír",
+                "mood": "Ma unatkozom"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Egyes tények fontosabbak másoknál",
+            "body": "A Te fülön nyisd meg a tényeidet, és koppints arra, amit a Mera rólad tud, ha növelni, csökkenteni, átfogalmazni vagy eltávolítani szeretnéd. Egy tétel lejjebb állítása szelídebb, mint a törlése, és általában ez a jobb első lépés.",
+            "ask": "Hogyan változtathatom meg, mennyire fontos az egyik tényem?"
+          },
+          "your-profile": {
+            "body": "Minden, amit a Mera felhasznál, hogy megtalálja, mi hat rád, egy helyen. Koppints mindegyikre.",
+            "headline": "A profilod",
+            "reveal": {
+              "facts": {
+                "label": "Tények",
+                "text": "Igaz állítások arról, mi hat rád. Mindegyik a saját témáit keresi meg."
+              },
+              "places": {
+                "label": "Helyek",
+                "text": "Ahol élsz, dolgozol és utazol. Ezek helyi híreket hoznak, és az országaikat hozzáadják a Világ fülhöz."
+              },
+              "show-less": {
+                "label": "Kevesebb ebből",
+                "text": "A tényeken belül lehalkított témák. A Mera kevesebb történetet mutat róluk."
+              },
+              "sources": {
+                "label": "Források",
+                "text": "A kedvelt kiadványaid, azok, amelyeket elrejtettél a hírfolyamodból, és azok, amelyekért fizetsz."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "A profilod arra való, ami rád hat. Minden mást csak követhetsz.",
+            "headline": "Profil vagy történet?",
+            "reveal": {
+              "follow": {
+                "label": "Szeretem a Formula 1-et",
+                "text": "Nem hat rád, ezért csak kövesd. A követés ingyenes és korlátlan, és egyetlen AI sem olvassa a követett történeteket."
+              },
+              "profile": {
+                "label": "Monacóba megyek",
+                "text": "Ez hat rád, ezért a profilodba kerül. A Mera AI-ja ehhez viszonyítva olvassa a híreket, és kiszámolja a hatást az utadra."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "A Hírfolyamod olvasása",
+        "subtitle": "Itt élnek a nap történetei, és így mozognak.",
+        "slides": {
+          "two-lists": {
+            "headline": "Két nézet, egy hírfolyam",
+            "body": "A hírfolyam azokat a történeteket mutatja, amiket a Mera neked választott. A folyamatos hírfolyam egy hosszú lista, a legrelevánsabb a tetején. A szekcionált hírfolyam ugyanazokat a történeteket tényenként csoportosítja. A Történetek, egy húzással elérhető, megtartja a követett, alakuló történeteket.",
+            "ask": "Mi a különbség a folyamatos és a szekcionált hírfolyam között?"
+          },
+          "nothing-removed": {
+            "headline": "Semmi sem tűnik el",
+            "body": "Ha elolvasol egy kártyát, nem tűnik el. Lejjebb süllyed. Ez egy folyamatos lista, nem elválasztókkal elvágott szakaszok. A kártyák csendben lejjebb sodródnak az újabbak mögé, ahogy haladsz.",
+            "steps": {
+              "0": "Élen: minden, amit még nem láttál.",
+              "1": "Következő: láttad, de nem nyitottad meg.",
+              "2": "Legalul: már elolvasva. Nincs elválasztó, csak alacsonyabb hely ugyanabban a listában."
+            },
+            "beforeAfter": {
+              "before": "Mielőtt elolvasod: a kártya felül van, az összes többi új tétel mellett.",
+              "after": "Miután elolvasod: ugyanaz a kártya, még ott van, csak lejjebb került a listában. Görgess le, és bármikor újra elolvashatod."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "Az \"olvasott\" tágabb, mint gondolnád",
+            "body": "Koppints legalább kettőre, hogy lásd, mi számít.",
+            "reveal": {
+              "open": {
+                "label": "Megnyitás",
+                "text": "A teljes történetre koppintás számít, ami nem meglepő."
+              },
+              "dwell": {
+                "label": "Csak nézegetés",
+                "text": "Az a kártya is számít, amely másfél másodpercig rendesen látszik a képernyődön. A gyors átgörgetés nem."
+              },
+              "act": {
+                "label": "Reagálás rá",
+                "text": "Egy hüvelykujjas jelzés, mentés, a történet követése vagy elküldés a Mera számára mind olvasottnak számít."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "A sorrend olvasás közben nem változik",
+            "body": "A Mera egyszer határozza meg a sorrendet, amikor megnyitod az appot vagy frissítesz húzással, aztán nem nyúl hozzá. A lista közepén nem rendeződik át semmi az ujjad alatt."
+          },
+          "why-this-one": {
+            "headline": "Miért pont ez?",
+            "body": "Minden kártyán rövid sor magyaráz, miért jutott el hozzád, és egy szó arról, mennyire fontosnak tűnik. Ha valamelyik indok rosszul hangzik, az a leghasznosabb, amit a Mera tudhat rólad.",
+            "ask": "Honnan származik a történet alatti indok?"
+          },
+          "quiet-by-design": {
+            "headline": "Szándékosan csendes hírfolyam",
+            "body": "A Mera olvasás közben nem számolgat neked. Koppints mindkettőre, és nézd meg, hogyan maradnak csendesek a nézetek.",
+            "ask": "Miért nem mutatja a hírfolyam, hány történet érkezett?",
+            "reveal": {
+              "feed": {
+                "label": "A hírfolyam",
+                "text": "A Mera gomb mozog, amíg a Mera olvas, a többi időben mozdulatlan. Ez az egyetlen jel, hogy valami letöltődik."
+              },
+              "continuous": {
+                "label": "Folyamatos hírfolyam",
+                "text": "A tetején lévő Mera ikon színt vált, amíg a Mera olvas, a többi időben mozdulatlan. Ez az egyetlen jel, hogy valami letöltődik."
+              },
+              "sectioned": {
+                "label": "Szekcionált hírfolyam",
+                "text": "Ugyanazok a történetek tényenként csoportosítva, minden tény a profilodból egy szekciót kap, az olvasatlan történetekkel elöl."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Az is rendben van, ha elfogy",
+            "body": "Ha nincs több új tartalom, a Mera ezt megmondja és megáll. Nem tölti fel a listát azért, hogy tovább görgess. Ami már elolvasott, az lent van, ha szeretnéd."
+          }
+        }
+      },
+      "teaching": {
+        "title": "A Mera tanítása",
+        "subtitle": "Két hüvelykujj, egy indok és a visszavonás.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Két hüvelykujj",
+            "body": "Minden történetnél van egy \"Tetszik\" és egy \"Nekem nem\". Ezekre koppintani a leggyorsabb, és önmagukban a legkevésbé hasznosak."
+          },
+          "bare-thumb": {
+            "headline": "A puszta hüvelykujj eldobódik",
+            "body": "Ez sokakat meglep, ezért érdemes egyenesen kimondani.",
+            "steps": {
+              "0": "Koppintasz egy hüvelykujjra.",
+              "1": "Megnyílik egy kis kártya, és megkérdezi, miről szólt.",
+              "2": "Ha nem mondasz semmit, semmi sem mentődik el."
+            },
+            "ask": "Miért nem változtat semmit egy önmagában álló lefelé mutató hüvelykujj?"
+          },
+          "the-reason": {
+            "headline": "Az indok a hasznos rész",
+            "body": "Melyik változtatja meg valójában a hírfolyamodat?",
+            "choose": {
+              "just-thumb": {
+                "label": "Csak lefelé mutató hüvelykujj",
+                "feedback": "Semmi sem változik. A Mera nem tudja megmondani, hogy a téma, a forrás vagy csak a mai nap volt-e a gond."
+              },
+              "thumb-plus-reason": {
+                "label": "Lefelé mutató hüvelykujj és \"túl sok erről a focicsapatról\"",
+                "feedback": "Ez az. Most van valami konkrét, amire lehet reagálni."
+              }
+            }
+          },
+          "undo": {
+            "headline": "A visszavonás mindig ott van",
+            "body": "Minden visszajelzésből származó változtatás mellett rövid megerősítés jelenik meg, mellette a Visszavonás gombbal. Koppints rá, és mintha semmi sem történt volna."
+          },
+          "it-adds-up": {
+            "headline": "A kis javítások jobbak a nagyoknál",
+            "body": "Nem kell az egész profilodat egy ülésben rendbe tenned. Két-három őszinte javítás egy hét alatt messzebbre viszi a hírfolyamot, mint egy hosszú ülés valaha.",
+            "ask": "Mennyi idő múlva jelenik meg a visszajelzésem a hírfolyamban?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Az adatvédelmed",
+        "subtitle": "Mi hagyja el ezt a telefont, és mi soha.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "A rólad szóló rész itt marad",
+            "body": "A tényeid, a követett történeteid, a helyeid és mindent, amit olvastál, ezen a telefonon élnek. A Mera szerverei nem tartanak másolatot, ezért a kijelentkezés törli a profilodat. Új telefonon a Mentés visszahozhatja."
+          },
+          "what-leaves": {
+            "headline": "Mi megy ki valójában",
+            "body": "A fő dolgok, és hogy miért mennek ki.",
+            "steps": {
+              "0": "Rövid témaszavak, hogy legyen mihez illeszteni a híreket.",
+              "1": "Ahogyan bejelentkezel, ami ez a telefon, és hogy melyik csomagon vagy.",
+              "2": "A cikkek, amelyeket a telefonod kér, és a titkosított szöveg, amelyet a Mera elküld, hogy elolvassák helyetted, napi szinten számolva, hogy a csomagod érvényesüljön."
+            },
+            "ask": "Mit küld az app a szervereinkre?"
+          },
+          "cloud-is-default": {
+            "headline": "Az alapértelmezett a titkosított felhő",
+            "body": "Egy napi hírek elolvasása elég sok gondolkodást igényel, és a legtöbb telefon inkább nem vállalná. Ezért alapesetben ez a munka a felhőben történik.",
+            "beforeAfter": {
+              "before": "Az a verzió, amelyet szívesen elmondanánk: a telefonod mindent elvégez, mindig.",
+              "after": "Ami valójában igaz: alapesetben a gondolkodás a felhőben történik, titkosítva, és csak egy lezárt enklávén belül nyílik meg. Az eszközön történő feldolgozás egy kapcsoló, amelyet átállíthatsz. Inkább megmondjuk, mint hogy feltételezd."
+            }
+          },
+          "on-device-option": {
+            "headline": "Eszközön, ha szeretnéd",
+            "body": "Nyisd meg a Beállításokat, majd a Mera Protokollt, hogy a feldolgozást erre a telefonra áthelyezd. A híreket olvasó AI ekkor itt fut, nem a felhőben. A témaszavak továbbra is kimennek a hírek lekéréséhez, a bejelentkezés pedig továbbra is ehhez a telefonhoz kötött. Először egy modellt tölt le, viszonylag friss telefont igényel, és észrevehetően lassabb, ami pontosan az oka annak, hogy nem ez az alapértelmezett."
+          },
+          "what-we-keep": {
+            "headline": "Amit megtartunk",
+            "body": "Melyik csomagon van. Napi bontásban az Önnek küldött cikkek száma, hogy mennyi titkosított szöveget küldött a Mera az Ön számára feldolgozásra és hány kérésben (magát a szöveget soha nem), mikor érte el a csomagja napi olvasási keretét, és mely napokon használta a Mera-t, ezt 90 napig őrizzük. Az értesítési időpontjai, a nyelve és a feldolgozási beállítása. A Mera csapatának feltett kérdésekre adott válaszai. Egy bejelentkezési nyilvántartás ehhez a telefonhoz, amelyet a fiókjával együtt törlünk. A témanevek csak a szövegük alapján vannak gyorsítótárazva, anélkül hogy bármi rögzítené, ki kérte őket, és tizennégy nap használaton kívüliség után törlődnek.",
+            "ask": "Mit tárol rólam a Mera a szervereken?"
+          }
+        }
+      },
+      "following": {
+        "title": "Egy történet követése",
+        "subtitle": "Tartsa szem előtt egy történet alakulását.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Minden más, ami érdekli",
+            "body": "Egy csapat, egy művész, egy választás, egy vihar. Kövesse egyszer, és az új cikkek egy helyen gyűlnek össze. A követés ingyenes és korlátlan, és a követett történeteket egyetlen MI sem olvassa."
+          },
+          "two-ways-in": {
+            "headline": "Kétféleképpen kezdheti",
+            "body": "Mindkettő ugyanoda vezet.",
+            "steps": {
+              "0": "Egy cikknél nyissa meg a ••• menüt, és koppintson a Történet követése gombra.",
+              "1": "Vagy koppintson a Mera gombra, és mondja el, mit szeretne figyelemmel kísérni."
+            },
+            "ask": "Hogyan követhetek egy történetet?"
+          },
+          "pick-the-scope": {
+            "headline": "Milyen széles legyen?",
+            "body": "A Mera három vagy négy terjedelmet kínál, és egyet kiválaszthat. Addig semmi nem kerül követésre, amíg ezt meg nem teszi. Melyiket választaná egy bírósági ügyhöz?",
+            "choose": {
+              "narrow": {
+                "label": "Csak ez a per",
+                "feedback": "Szűk és csendes. Csak az ítéletet kapja meg, egyebet alig."
+              },
+              "medium": {
+                "label": "Ez a per és a körülötte lévő fellebbezések",
+                "feedback": "Jó középút. Ezt szeretné a legtöbb ember."
+              },
+              "wide": {
+                "label": "Az egész botrány, amiből kibontakozott",
+                "feedback": "Széles körű. Sok mindent kap, köztük olyat is, ami csak lazán kapcsolódik."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Gyűjt, nem zaklat",
+            "body": "Az új fejlemények a történet saját idővonalán gyűlnek össze, mellettük egy kis számmal. Ha a történet elcsendesedik, a Mera ezt megmondja, és nem talál ki frissítést, hogy kitöltse a helyet."
+          },
+          "stop-following": {
+            "headline": "A leállítás egy koppintás",
+            "body": "Nyissa meg a történetet, és állítsa le a követést. A gyűjtött idővonal ezzel együtt törlődik, ezért ha csak szünetet akart, érdemes tudni, hogy ez törlés, nem szünet.",
+            "ask": "Mi lesz az idővonallal, ha leállítom a történet követését?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Világ",
+        "subtitle": "Ugyanazok a főcímek, amiket mindenki más is kap.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Szándékosan nem rólad szól",
+            "body": "A Világ az egyetlen hely, ahol a Mera nem használja az Ön profilját. Itt semmi nincs Önre pontozva, nincsenek indokok, és nem tanul abból, amit itt megnyit. Csak azt mutatja, hogy az egyes országok szerkesztőségei mivel nyitnak. Minden történetnél a megjelenő kiadó és a sorrend a nyelvétől és az olvasási pontszámtól függ.",
+            "ask": "Miért nem személyre szabott a Világ?"
+          },
+          "the-chips": {
+            "headline": "Egy oldal országonként",
+            "body": "A Mera elkészíti Önnek az oldalakat, és Ön módosíthatja őket.",
+            "steps": {
+              "0": "A Világ jön először, hacsak nem helyezi máshová.",
+              "1": "Utána az Ön saját országa és a helyei országai következnek, majd minden általa hozzáadott ország."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Ország hozzáadása",
+            "body": "Hol adhat hozzá egy országot a Világhoz?",
+            "choose": {
+              "places": {
+                "label": "Az Ön helyei",
+                "feedback": "A helyei maguktól hozzáadják az országaikat. Bármely más országhoz nyomja meg hosszan a Világ fejlécében lévő oldalnevet."
+              },
+              "sources": {
+                "label": "Hosszú koppintás a Világ oldalnevén",
+                "feedback": "Helyes. Nyomja meg hosszan az oldalnevet, keressen rá az országra, és adja hozzá."
+              },
+              "settings": {
+                "label": "Beállítások",
+                "feedback": "Nem. A Beállítások az Ön fül egyik oldala, az országok nincsenek ott."
+              }
+            }
+          },
+          "search": {
+            "headline": "Hírek keresése",
+            "body": "A Világ fejlécében lévő keresőikon a friss főcímeket nézi át, nagyjából az utolsó két napot, nem archívumot. Arra való, hogy „mi történt azzal a dologgal”, nem kutatásra."
+          },
+          "hide-a-chip": {
+            "headline": "Túl sok ország",
+            "body": "Nyomja meg hosszan az oldalnevet, majd koppintson az egyik ország melletti x-re, hogy elrejtse az oldalát. Ha az ország az egyik helyéből származik, a hely megmarad a profiljában, és csak az oldal tűnik el.",
+            "ask": "Hogyan távolíthatok el egy országoldalt a Világból?"
+          }
+        }
+      },
+      "sources": {
+        "title": "A források kiválasztása",
+        "subtitle": "Csillagok, jelvények, és egy forrás elrejtése a hírfolyamából.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Hol vannak a források",
+            "body": "Egy képernyő minden kiválasztott kiadónak.",
+            "steps": {
+              "0": "Az Ön fül, majd a Források.",
+              "1": "A „Nem előnyben részesített” egy cikk ••• menüjében azonnal érvénybe lép, a Visszavonás gombbal, a kiadó pedig ezután a Forrásokban jelenik meg."
+            },
+            "ask": "Hol kezelhetem, mely forrásokat látom?"
+          },
+          "the-two-badges": {
+            "headline": "Csak két jelvény létezik",
+            "body": "Koppintson mindegyikre, hogy lássa, mit jelent, és mit nem jelent a hiánya.",
+            "reveal": {
+              "government": {
+                "label": "Kormányzati forrás",
+                "text": "A kiadó kormányzati szerv. Érdemes tudni, ha hivatalos nyilatkozatot olvas hivatalos ügyről."
+              },
+              "regulator": {
+                "label": "Hatósági szerv",
+                "text": "Szabályozó vagy közhatalmi szerv: egészségügyi hatóság, közlekedésbiztonsági testület vagy jegybank."
+              },
+              "everything-else": {
+                "label": "Nincs jelvény",
+                "text": "Minden más, ami szinte mindent jelent. Nem minőségi minősítés, és hiánya semmi rosszat nem mond egy kiadóról."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Csillagozzon meg egy kiadót",
+            "body": "Nyisson meg egy országot, és minden kiadónál van egy csillag. A csillag feljebb viszi a hírfolyamában.",
+            "ask": "Mi a különbség az Előnyben részesített és a Nem előnyben részesített között?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "A nem előnyben részesített elrejti a hírfolyamából",
+            "body": "Ha egy kiadót Nem előnyben részesítettként jelöl meg, a cikkei kikerülnek a hírfolyamából. A Világ és a kapcsolódó történetek továbbra is megmutathatják őket. Koppintson mindegyik kártyára, és tegye a helyére.",
+            "steps": {
+              "0": "Csillag: feljebb jelenik meg.",
+              "1": "Nem előnyben részesített: elrejtve a hírfolyamából.",
+              "2": "Bármelyiket törölheti a Forrásoknál."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Feljebb jelenik meg",
+                "gone": "Elrejtve a hírfolyamából"
+              },
+              "cards": {
+                "down-arrow": "A csillag",
+                "mute": "Nem előnyben részesített"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Dolgok kiszűrése",
+        "subtitle": "Hogyan működik valójában a „nem érdekel”.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Három polc egy képernyőn",
+            "body": "A Nem érdekel képernyőn minden megtalálható, amit visszatartani kért a Mera-tól.",
+            "steps": {
+              "0": "Szavak és dolgok, amelyeket elrejtett.",
+              "1": "Témák, amelyekből kevesebbet lát.",
+              "2": "Források, amelyeket Nem előnyben részesítettként jelölt meg."
+            },
+            "ask": "Hol láthatom az összes kiszűrt dolgot?"
+          },
+          "exact-match": {
+            "headline": "A szűrő pontosan egy dolgot egyez",
+            "body": "A szűrők nem keresések. A helyszűrő pontosan azt a helyet, a forrásszűrő pontosan azt a forrást találja meg. Egy pontos értéket hasonlítanak össze a történet egyik mezőjével, ettől lesznek kiszámíthatók, és ettől lesz fontos a következő kártya is."
+          },
+          "made-from-a-story": {
+            "headline": "Honnan jönnek a pontos szűrők",
+            "body": "Szeretné nem hallani egy bizonyos helyről. Mi működik valóban?",
+            "choose": {
+              "type-it": {
+                "label": "Írja be a helynevet a szűrő képernyőn",
+                "feedback": "Ez szavakként tárolódik, nem helyként. Hasznos, de lazább, mint szándékozta."
+              },
+              "from-an-article": {
+                "label": "Mondja el egy olyan cikkről, amelyet épp néz",
+                "feedback": "Igen. Mondja el a Mera-nak a csevegésben, vagy használja a visszajelző kártyát magán a történeten. A szűrő a történet valódi helyéből készül, ezért pontosan illeszkedik."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "A begépelt szűrők szavak",
+            "body": "Kézzel is hozzáadhat egyet, és valóban hasznos: egy kifejezést elkap bárhol, ahol felbukkan. Helyet vagy forrást nem lehet belőle csinálni, mert az Ön által beírt név szinte soha nem egyezne pontosan a tárolttal."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Van, ami elhalványul, van, ami marad",
+            "body": "Ez azon múlik, mennyire határozottan mondta, nem azon, honnan származik.",
+            "beforeAfter": {
+              "before": "A lágy szűrő, „kicsit kevesebb ebből”, harminc nap után háttérbe lép. Az ízlés változik.",
+              "after": "A kemény szűrő (a kemény kapcsoló, amikor kézzel ad hozzá szűrőt, vagy egy forrást némít el) egyáltalán nem jár le, és addig marad, amíg Ön maga el nem távolítja."
+            },
+            "ask": "Visszajönnek valaha azok, amiket kiszűrök?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Chat a Mera asszisztenssel",
+        "subtitle": "A leggyorsabb mód szinte bármi megváltoztatására.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "A Mera minden oldalon ott van",
+            "body": "A jobb alsó sarokban lévő kerek Mera gomb megnyitja a csevegést, attól az oldaltól kezdve, ahol éppen jár.",
+            "ask": "Hol találom a chatet Mera-val?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Kezdd azzal, hogy megkérdezed, mit tud",
+            "body": "„Mit tudsz rólam?” ezzel megkapod azt a listát, amelyből valójában dolgozik. Ez a leggyorsabb módja annak, hogy kiszúrd azt az egy elavult tényt, amely hónapok óta csendben torzítja a hírfolyamodat."
+          },
+          "say-it-plainly": {
+            "headline": "Úgy mondd, ahogy egy embernek mondanád",
+            "body": "Nincsenek parancsok, nincs szintaxis. Koppints néhány példára.",
+            "steps": {
+              "0": "Egyszerűen elmondod.",
+              "1": "Mera kitalálja, mely beállítások ezt jelentik.",
+              "2": "Megerősíted, vagy nem."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "„Kevesebb focit, kérlek”",
+                "text": "Mera ezt egy kikapcsolt témává alakítja, és megmutatja a változást, mielőtt bármi életbe lépne."
+              },
+              "more-of": {
+                "label": "„Elkezdtem biciklizni”",
+                "text": "Ez egy új tényt jelent, meg néhány dolgot, amit érdemes utána nézni."
+              },
+              "moved": {
+                "label": "„Lisszabonba költöztem”",
+                "text": "A régi hely törlődik, az új hozzáadódik, általában egyetlen javaslatként, amelyet egyszer megerősítesz."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Semmi nem történik, amíg nem koppintasz",
+            "body": "Ha Mera úgy dönt, hogy változnie kell valaminek, a változást kártyaként teszi félre, és megáll. Mi történik tehát, ha „igen, csináld” szöveget írsz a kártya megérintése helyett?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Alkalmazza a változást",
+                "feedback": "Nem. Itt a begépelt egyetértés nem számít hozzájárulásnak. A koppintás számít."
+              },
+              "waits-for-your-tap": {
+                "label": "Semmi. A kártya ott marad, és vár",
+                "feedback": "Pontosan. A kártya általában olyan hatókör-választást kínál, amelyet csak te dönthetsz el, ezért vár a koppintásra."
+              }
+            },
+            "ask": "Miért nem alkalmazta Mera azt a változást, amelyhez igent mondtam?"
+          },
+          "written-down": {
+            "headline": "Minden változás fel van jegyezve",
+            "body": "Az alkalmazott változások rögzítésre kerülnek: mi volt korábban, mivé vált, és honnan jött: chatből, visszajelzésből, javaslatból vagy tőled. Mera semmit nem tesz a profilodon láthatatlanul."
+          },
+          "take-it-back": {
+            "headline": "A legtöbb dolog pedig visszavonható",
+            "body": "A napló megtekintéséhez nyisd meg a Beállításokat, majd a Mera Protokollt, majd a Persona változásnapló pontot.",
+            "beforeAfter": {
+              "before": "Egy súlymódosítás, egy hozzáadott téma vagy egy eltávolított szűrő: ezeknél van Visszavonás gomb, amely pontosan visszaállítja az eredeti állapotot.",
+              "after": "Néhány dolog nem vonható vissza, és ezt ki is mondja: egy tény törlése takarítás közben, vagy egy hely eltávolítása, mert ezzel elvész az, ami a visszaállításhoz kellene. Ezek a naplóban vannak, Visszavonás gomb nélkül."
+            },
+            "ask": "Hogyan vonhatok vissza valamit, amit Mera megváltoztatott a profilomon?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "A Mera Protokoll képernyő",
+        "subtitle": "Néhány kapcsoló, és hogy mindegyik valójában mit csinál.",
+        "slides": {
+          "one-screen": {
+            "headline": "Hol vannak a kapcsolók",
+            "body": "Néhány koppintás bárhonnan az alkalmazásban.",
+            "steps": {
+              "0": "A Te fül, majd Beállítások.",
+              "1": "Mera Protokoll."
+            },
+            "ask": "Hol található a Mera Protokoll képernyő?"
+          },
+          "processing-mode": {
+            "headline": "Feldolgozási mód",
+            "body": "Itt zajlik a gondolkodás. Koppints mindkettőre.",
+            "reveal": {
+              "cloud": {
+                "label": "Felhő (alapértelmezett)",
+                "text": "Az adataid ezen a telefonon titkosítva vannak, csak egy zárt enklávén belül nyílnak meg, és visszafelé újra titkosítva térnek vissza. Gyors, és bármilyen telefonon működik. Az alkalmazás nem ellenőrzi az enklávét a chipgyártóval minden kérés előtt, amit a GYIK nyíltan kimond. Ezt az ellenőrzést magad is futtathatod a Beállításokban, a Mera Protokoll alatt."
+              },
+              "on-device": {
+                "label": "Eszközön",
+                "text": "A mesterséges intelligencia itt fut a felhő helyett. A témaszavaid továbbra is kimennek a hírek lekéréséhez, és név nélkül tárolódnak. Először letölt egy modellt, viszonylag friss telefont igényel, és észrevehetően lassabb."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Zajbefecskendezés, még fejlesztés alatt",
+            "body": "Ha kitalált témákat küldenénk a valódi témáid mellé, nehezebb lenne a telefonodból érkező szavakból egyetlen személy képét kiolvasni. Ez a Mera Protokoll azon része, amelyen még dolgozunk: még nincs kész, ezért nincs hozzá beállítás, és a telefonod ma sem tölti ki semmivel az elküldött adatokat. Inkább ezt mondjuk meg, mintsem hagyjuk, hogy olyan védelemre számíts, amely nincs meg."
+          },
+          "web-search": {
+            "headline": "Webes keresés a chatben",
+            "body": "Alapból be van kapcsolva. Ha be van kapcsolva, Mera a beszélgetés közben utánanézhet valaminek. Mi hagyja el a telefonodat, amikor ez megtörténik?",
+            "choose": {
+              "whole-question": {
+                "label": "Az egész üzeneted",
+                "feedback": "Nem. A kapcsoló kikapcsolt állapotában a keresőeszköz nem is kínálkozik a modellnek, így semmibe sem kerül."
+              },
+              "search-words-only": {
+                "label": "Csak a keresőszavak",
+                "feedback": "Pontosan. Csak azok a szavak, amelyekre a keresést döntötte, semmi más."
+              }
+            },
+            "ask": "Mi hagyja el a telefonomat, ha a chatben a webes keresés be van kapcsolva?"
+          },
+          "the-change-log": {
+            "headline": "A változásnapló is itt van",
+            "body": "A Persona változásnapló ugyanazon a képernyőn található. Minden változás a profilodon sorrendben, a legújabb elöl, a visszavonható elemeknél Visszavonás gombbal. Ha a hírfolyamod valami furcsa irányba sodródott, itt derülhet ki, mikor történt.",
+            "ask": "Hogyan láthatom, mi változtatta a profilomat?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Indítsd el egy cikk ••• menüjéből, vagy kérd meg a Mera asszisztenst, hogy ellenőrizzen egy állítást. Ez eltart egy ideig, a Gyűjtemény melletti pont pedig jelzi, ha kész.",
+            "headline": "A tényellenőrzés eltart egy ideig"
+          },
+          "history": {
+            "body": "Az Előzmények listázza azokat a kiadványokat, amelyeket a saját oldalukon nyitottál meg, és hogy milyen gyakran tértél vissza hozzájuk. Ez a telefonon marad.",
+            "headline": "Ahol olvastál"
+          },
+          "saved": {
+            "body": "Koppints a könyvjelzőre bármelyik cikknél, hogy megtartsd. A mentett cikkek addig maradnak ezen a telefonon, amíg el nem távolítod őket.",
+            "headline": "A mentettek itt maradnak"
+          },
+          "stats": {
+            "body": "A statisztikák csak azt számolják, amit a Mera már eleve ezen a telefonon tárol. Semmit nem követnek azért, hogy elkészüljenek.",
+            "headline": "Az elmúlt 30 napod"
+          }
+        },
+        "subtitle": "Amit megtartasz, ellenőrzöl és megnyitsz.",
+        "title": "A Gyűjteményed"
+      },
+      "welcome": {
+        "title": "Üdvözlünk a Mera-ban",
+        "subtitle": "Mi ez az alkalmazás, egy perc alatt.",
+        "slides": {
+          "what": {
+            "headline": "Egy hírolvasó, amely veled kezdődik",
+            "body": "A legtöbb hírolvasó a hírekkel kezd, és reméli, hogy valami belefér. A Mera veled kezd, aztán olyan történeteket keres, amelyek az életedet érintik."
+          },
+          "not-a-timeline": {
+            "headline": "Nem idővonal",
+            "body": "Itt semmi nincs sorrendbe rakva aszerint, mi népszerű, vagy mi érkezett utoljára. Tippelj, mi dönti el a sorrendet.",
+            "choose": {
+              "popular": {
+                "label": "Amit a legtöbben olvasnak",
+                "feedback": "Itt nem. A népszerűség mások hírei."
+              },
+              "yours": {
+                "label": "Mennyire érinti az életedet",
+                "feedback": "Pontosan. Minden más csak döntetlen esetén számít."
+              },
+              "newest": {
+                "label": "Amit utoljára érkezett",
+                "feedback": "Közel van. Az új történetek valóban a lista tetejére kerülnek, de az, hogy új, nem szerzi meg nekik a tetőt."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Három lépés, és ez az egész alkalmazás",
+            "body": "Tényleg ennyire rövid.",
+            "steps": {
+              "0": "Elmondasz néhány igaz dolgot az életedről.",
+              "1": "Mera ezekből olyan dolgokat csinál, amiket érdemes utánanézni.",
+              "2": "Elolvassa a nap híreit, és megtartja, ami téged érint."
+            }
+          },
+          "matching": {
+            "headline": "Az életed, nem a kattintásaid",
+            "body": "Egy ápolónő egy kis városban és egy ápolónő a fővárosban más híreket kap itt. Nem azért, mert az egyik többet koppintott, hanem mert más dolgok valóban eljutnak hozzájuk."
+          },
+          "stays-here": {
+            "headline": "Ez a telefonon marad",
+            "body": "Koppints mindegyikre, hogy lásd, mit jelent.",
+            "reveal": {
+              "about-you": {
+                "label": "Amit rólad tud",
+                "text": "A tényeid, a követett történeteid és amit olvastál, erre a telefonra íródnak, és ott is maradnak. A Mera szerverei nem őriznek belőlük másolatot."
+              },
+              "what-leaves": {
+                "label": "Ami valójában elhagy",
+                "text": "Rövid témaszavak, például „kórházi létszám”. A Mera szerverei név vagy fiók nélkül tárolják őket, így semmi nem rögzíti, hogy a szó tőled származott."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Kész vagy, ha te is az vagy",
+            "body": "A Mera feltesz neked néhány kérdést. Nincs rossz válasz, és bármit megváltoztathatsz később."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Támogatás megnyitása",
+    "supportId": "Támogatási azonosító: {{id}}",
+    "copySupportId": "Támogatási azonosító másolása",
+    "copied": "Másolva",
+    "saveHint": "Őrizd meg ezt az azonosítót. A támogatás ezzel találja meg a fiókodat.",
+    "mailFailedTitle": "Nem sikerült megnyitni a levelezőt",
+    "mailFailedBody": "Másold ki a támogatási címünket, és küldj nekünk e-mailt bármelyik levelezőalkalmazásból.",
+    "copyAddress": "Cím másolása"
+  },
+  "videoPlayer": {
+    "closeA11y": "Videó bezárása",
+    "openInBrowser": "Megnyitás böngészőben",
+    "playbackError": "A videót nem sikerült lejátszani."
+  },
+  "subscriptions": {
+    "searchTooShort": "Írj be legalább 2 karaktert",
+    "searchInFlight": "Keresés",
+    "searchNoResults": "Ezt a kiadót még nem ismerjük",
+    "searchError": "A keresés most nem elérhető",
+    "confirmTitle": "Előfizettél a(z) {{publisher}} kiadóra?",
+    "confirmBody": "A(z) {{publisher}} többet fog számítani a hírfolyamodban, és megjelenítjük a tudósításaikat azokban a történetekben, amelyeket ők írnak.",
+    "confirmYes": "Igen, előfizettem",
+    "confirmNo": "Még nem",
+    "added": "A(z) {{publisher}} hozzáadva az előfizetéseidhez",
+    "removed": "A(z) {{publisher}} eltávolítva az előfizetéseid közül",
+    "coversThisStory": "Az előfizetésed lefedi ezt a történetet.",
+    "subscribeAt": "Előfizetés itt: {{publisher}}",
+    "opensPublisherSite": "Megnyitja a(z) {{publisher}} saját oldalát"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Mera olvasási statisztikáim",
+    "sharingUnavailable": "A megosztás ezen az eszközön nem érhető el.",
+    "shareFailed": "Ez nem sikerült. Próbáld újra.",
+    "card": {
+      "countriesRest": "többi",
+      "flagsMore": "+{{n}} további",
+      "hoursShort": "{{n}} ó",
+      "heatLegendLess": "kevesebb",
+      "heatLegendMore": "több",
+      "rhythmWeekdays": "H,K,Sz,Cs,P,Szo,V",
+      "privacyMine": "A telefonomon számoltam. Semmi nem hagyta el.",
+      "windowLine": "{{label}} · elmúlt 30 nap",
+      "daysCount_one": "{{count}} nap",
+      "daysCount_other": "{{count}} nap"
+    },
+    "preview": {
+      "position": "{{index}} / {{total}}",
+      "title": "Előnézet"
+    }
+  },
+  "chatTopics": {
+    "none": "Mentve. Most nincs hozzáadandó téma.",
+    "removed": "Eltávolítva",
+    "accordionTitle": "Témák ehhez:",
+    "finding": "Témák keresése",
+    "findMore": "További témák keresése",
+    "findingMore": "További témák keresése folyamatban",
+    "goneTombstone": "Ez a tény törölve lett, így a hozzá tartozó témák is eltűntek.",
+    "expandA11y": "Témák megjelenítése",
+    "collapseA11y": "Témák elrejtése",
+    "accordionTitlePending": "Témák keresése ehhez:",
+    "pendingA11y": "Témák keresése folyamatban",
+    "readyA11y": "A témák készen állnak",
+    "failedA11y": "A témákat nem sikerült megtalálni",
+    "emptyDeletable": "Még nincsenek témák. A Mera ma tovább keresi őket, és ha nem talál semmit, eltávolítja ezt a tényt.",
+    "failed": "Nem sikerült témákat találni.",
+    "added_one": "1 téma hozzáadva",
+    "added_other": "{{count}} téma hozzáadva",
+    "nothingNew": "Most nincs új hozzáadnivaló",
+    "moreFailed": "Nem sikerült témákat találni. Próbáld újra.",
+    "findTopics": "Témák keresése",
+    "seeWhatToSave": "Nézd meg, mit érdemes inkább menteni",
+    "seeWhatToSaveA11y": "Nézd meg, mit érdemes inkább menteni a következő helyett: \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Gondolkodom azon, amit mondtál",
+    "loadSkill": "Azt nézem, hogyan kezeljem a következőt: {{topic}}",
+    "loadSkillGeneric": "Azt nézem, hogyan kezeljem ezt",
+    "findSimilarFacts": "Keresem, amit már elmondtál nekem",
+    "lookupPlace": "Ellenőrzöm a területet: {{query}}",
+    "writeUp": "Összeállítom, hogy átnézhesd",
+    "removing": "Eltávolítom, amit kértél",
+    "asking": "Kérdést teszek fel neked",
+    "working": "Dolgozom rajta",
+    "legCapSentence": "Ez több lépést igényelt, mint amennyit a Mera egyszerre meg tud csinálni. Kérdezz újra a folytatáshoz.",
+    "interrupted": "Ez megszakadt. Kérdezz újra a folytatáshoz.",
+    "summaryFailed": "Valami nem működött",
+    "statePending": "folyamatban",
+    "stateDone": "kész",
+    "stateError": "sikertelen",
+    "consequence": {
+      "generic": "Ez a lépés nem fejeződött be",
+      "interrupted": "Ez nem fejeződött be",
+      "lookupPlace": "Nem sikerült ellenőrizni a területet, ezért a Mera a már ismert adatokat használta",
+      "findSimilarFacts": "Nem sikerült ellenőrizni, amit már elmondtál, ezért előfordulhat ismétlődés",
+      "loadSkill": "Nem sikerült betölteni az útmutatást, ezért a Mera általános megközelítést használt",
+      "writeUp": "Nem sikerült összeállítani, ezért semmi nem lett hozzáadva",
+      "removing": "Nem sikerült eltávolítani, ezért még ott van"
+    },
+    "noRouteSentence": "A Mera nem tudta kitalálni, miről van szó. Próbáld meg máshogy megfogalmazni.",
+    "noProposalSentence": "A Mera nem talált ebből semmit, amit hozzá lehetne adni.",
+    "unknownToolSentence": "Valami hiba történt a Mera oldalán. Kérdezz újra a folytatáshoz.",
+    "malformedChoiceSentence": "A Mera nem tudta megmutatni a lehetőségeket. Kérdezz újra a folytatáshoz.",
+    "doneInSteps_one": "Kész {{count}} lépésben",
+    "doneInSteps_other": "Kész {{count}} lépésben",
+    "doneInStepsShow_one": "Kész {{count}} lépésben, lépések megjelenítése",
+    "doneInStepsShow_other": "Kész {{count}} lépésben, lépések megjelenítése",
+    "proposeChanges": "A módosítás előkészítése",
+    "applyProposal": "A megbeszélt módosítás elvégzése",
+    "cancelProposal": "Marad úgy, ahogy volt",
+    "proposeTrack": "A követendő történet előkészítése",
+    "proposeFactCheck": "A tényellenőrzés előkészítése",
+    "searchNews": "Hírek átnézése",
+    "cardRefused": "Ezt nem sikerült megtalálni, ezért semmi nem változott"
+  },
+  "skillPhrase": {
+    "residence": "hol élsz",
+    "work": "a munkád",
+    "interests": "amit szeretsz",
+    "origin": "honnan származol",
+    "family": "a családod",
+    "feedTuning": "a hírfolyamod",
+    "followStory": "a követendő történet"
+  },
+  "askChoice": {
+    "answeredA11y": "már megválaszolva",
+    "saveAll": "Összes mentése",
+    "somethingElse": "Valami más"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Összegyűjtöm, amit a Mera már tud rólad.",
+      "Összeállítom a kérdésedet."
+    ],
+    "queued": [
+      "A kérésed következik a telefonodon."
+    ],
+    "securing": [
+      "Üzenetedet titkosítjuk, hogy csak a megbízható környezetben futó modell olvashassa el.",
+      "A szavaid a telefonodon titkosítódnak, mielőtt elhagynák a készüléket."
+    ],
+    "attesting": [
+      "Biztonságos kapcsolatot építünk közted és a megbízható környezetben futó modell között.",
+      "A kulcsot a modell megbízható környezetétől kérjük, hogy csak a modell olvashassa ezt."
+    ],
+    "thinking": [
+      "A modell olvassa az üzenetedet.",
+      "A legjobb választ keressük."
+    ],
+    "retrying": [
+      "Ez szokásosnál tovább tart. Másik biztonságos útvonalat próbálunk.",
+      "Még dolgozunk rajta. Köszönjük a türelmet."
+    ],
+    "deviceLoading": [
+      "A modell betöltése a telefonodon.",
+      "Az első válasz kicsit tovább tart, amíg a modell betöltődik."
+    ],
+    "devicePreparing": [
+      "A telefonod felkészítése a válaszadásra."
+    ],
+    "deviceThinking": [
+      "A válasz kigondolása a telefonodon."
+    ],
+    "webSearch": [
+      "Keresés az interneten a Mera szerverén keresztül…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Mentett cikkek exportálása",
+    "title": "Mentések exportálása",
+    "step1Heading": "Cikkek kiválasztása",
+    "step2Heading": "Mit tartalmazzon",
+    "step3Heading": "Formátum kiválasztása",
+    "selectAll": "Összes kijelölése",
+    "selectedCount": "{{count}} kijelölve",
+    "includeReason": "Mera indoklásának hozzáadása",
+    "includeReasonHint": "Egysoros magyarázat arra, miért került be az egyes cikk a hírfolyamodba. Az önállóan mentett cikkeknek nincs ilyen.",
+    "formatMarkdown": "Markdown lista",
+    "formatMarkdownHint": "Olvasható lista, jó jegyzetekhez és dokumentumokhoz.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Strukturált adat, jó szkriptekhez és táblázatokhoz.",
+    "shareDialogTitle": "Mentett cikkek exportálása",
+    "failedTitle": "Az exportálás nem sikerült",
+    "failedMessage": "Semmi nem lett exportálva. Próbáld újra.",
+    "docTitle": "Mentett cikkek",
+    "docExported": "Exportálva: {{date}}",
+    "docReasonLabel": "Miért választotta ki a Mera",
+    "includeImage": "Képhivatkozás hozzáadása",
+    "includeImageHint": "Hivatkozás minden cikk képére, ahol van kép."
+  },
+  "tabExplainer": {
+    "close": "Értem",
+    "feed": {
+      "privacy": "A sorrendet ezen a telefonon számoljuk ki. Az, hogy mely történeteket nyitod meg, ezen a telefonon marad."
+    },
+    "stories": {
+      "privacy": "A követett történeteid ezen a telefonon maradnak meg."
+    },
+    "sourcesLink": "Nézd meg, mely forrásokat olvassa a Mera"
+  },
+  "articleMenu": {
+    "openA11y": "További műveletek",
+    "following": "Ezt a történetet követed",
+    "checkFacts": "Tényellenőrzés",
+    "fewerFrom": "Kevesebb a(z) {{source}} forrástól",
+    "undo": "Visszavonás",
+    "reportBug": "Hiba jelentése",
+    "actionFailed": "Ez nem sikerült. Próbáld újra.",
+    "aboutSource": "A forrásról",
+    "liveChat": "Élő csevegés",
+    "liveChatSub": "Valaki a Mera csapatából",
+    "sourceSub": "A(z) {{source}} forrásról, vagy elrejtés a hírfolyamodból",
+    "support": "Támogatás",
+    "supportSub": "Hiba jelentése, élő csevegés, GYIK, oktatóanyag",
+    "tutorial": "Oktatóanyag",
+    "notPreferred": "Nem preferált",
+    "notPreferredDone": "A(z) {{publisher}} el van rejtve a hírfolyamodból"
+  },
+  "storyExport": {
+    "shareA11y": "Történet exportálása",
+    "shareDialogTitle": "Történet exportálása",
+    "includeReasonHint": "Egysoros magyarázat arra, miért került be az egyes cikk a hírfolyamodba. Egyes cikkeknek lehet, hogy nincs ilyen."
+  },
+  "systemCheck": {
+    "title": "Telefonod ellenőrzése",
+    "subtitle": "Pár másodperc, hogy a Mera itt jól fusson.",
+    "aiTitle": "Eszközön futó MI",
+    "settingsTitle": "Rendszerellenőrzés",
+    "settingsDescription": "Nézd meg, hogyan fut a Mera ezen a telefonon, és ellenőrizd a nyelvi csomagodat.",
+    "aiCloud": "Ezen a telefonon még nem érhető el. A Mera a privát felhőt használja.",
+    "liteOff": "Lite mód kikapcsolva",
+    "liteOn": "Lite mód bekapcsolva",
+    "phoneSupportedLine": "Ez a telefon támogatott",
+    "translationFor": "Fordítás elérhető ehhez: {{language}}",
+    "aiSupported": "Támogatott ezen a telefonon"
+  },
+  "feedbackRequest": {
+    "title": "Kérdés a Meratól",
+    "placeholder": "Írd be a válaszod",
+    "answerLabel": "A válaszod",
+    "submit": "Elfogadom és elküldöm",
+    "disclaimer": "A válaszod a felhasználói azonosítóddal és az előfizetési adataiddal együtt kerül elküldésre a Meranak.",
+    "counter": "{{current}} / {{max}} karakter",
+    "thanks": "Köszönjük a válaszod",
+    "alreadyAnswered": "Erre a kérdésre már válaszoltál",
+    "closed": "Ez a kérdés lezárult",
+    "error": "A válaszod nem ment el. Próbáld újra.",
+    "offline": "Nincs kapcsolat. Csatlakozz az internetre, és próbáld újra.",
+    "loadError": "Ez a kérdés nem töltődött be. Próbáld újra.",
+    "retry": "Újrapróbálás",
+    "close": "Bezárás",
+    "drawerAnswered": "Megválaszolva",
+    "drawerClosed": "Lezárva"
+  },
+  "publicationPage": {
+    "latest": "Legfrissebb",
+    "noLatest": "Nincsenek friss cikkek ettől a forrástól.",
+    "noTopHeadlines": "Most nincsenek kiemelt hírek ettől a forrástól. Próbáld a Legfrissebbet.",
+    "notFound": "Ettől a forrástól még nincsenek részletes adataink.",
+    "offlineHint": "Csatlakozz a teljes részletekhez",
+    "loadError": "A részletek nem töltődtek be",
+    "newsLoadError": "A cikkek nem töltődtek be",
+    "websiteA11y": "{{host}} megnyitása",
+    "aboutSourceA11y": "A(z) {{source}} forrásról",
+    "history": "Előzmények",
+    "historyEmpty": "Az elmúlt 30 napban nem volt itt látogatásod.",
+    "openedCount_one": "Az elmúlt 30 napban egyszer nyitottad meg a(z) {{publisher}} oldalt.",
+    "openedCount_other": "Az elmúlt 30 napban {{count}}-szor nyitottad meg a(z) {{publisher}} oldalt.",
+    "openedOn": "Megnyitva: {{date}}",
+    "openedToday": "Ma nyitottad meg",
+    "openedYesterday": "Tegnap nyitottad meg",
+    "supportLine": "A jó újságírás akkor marad fenn, ha az olvasók támogatják.",
+    "visitsLabel": "Látogatásaid az elmúlt 30 napban",
+    "subscribed": "Előfizetve",
+    "preferred": "Preferált",
+    "notPreferred": "Nem preferált",
+    "preferA11y": "{{publisher}} előnyben részesítése",
+    "notPreferA11y": "{{publisher}} jelölése nem kedvelt forrásként",
+    "notPreferHint": "Elrejti a cikkeit a hírfolyamából",
+    "includedWith": "Benne van a(z) {{country}} csomagban",
+    "includedWithA11y": "Előnyben részesítve, benne van a(z) {{country}} csomagban",
+    "includedWithHelp": "Benne van a(z) {{country}} csomagban. A módosításhoz távolítsa el a(z) {{country}} elemet a Források menüben.",
+    "readingScore": "Telefonos olvashatósági pontszám: {{score}}/100",
+    "readingScoreA11y": "Telefonos olvashatósági pontszám: {{score}} a 100-ból",
+    "readingScoreHint": "Megnyitja a jelentést a mera.news oldalon, angolul."
+  },
+  "nav": {
+    "page": {
+      "stories": "Történetek",
+      "saved": "Mentett",
+      "stats": "Tevékenység"
+    },
+    "rearrangeA11y": "{{tab}} oldalainak átrendezése",
+    "pillA11y": "{{label}}, {{index}}. a(z) {{count}}-ból",
+    "pillNewA11y": "{{label}}, új frissítések, {{index}}. a(z) {{count}}-ból",
+    "arrange": {
+      "hint": "Húzza a sorrend módosításához. Az első oldalon nyílik meg a(z) {{tab}}.",
+      "moveEarlier": "Mozgatás előre",
+      "moveLater": "Mozgatás hátra",
+      "saved": "Sorrend mentve",
+      "removeA11y": "{{name}} eltávolítása",
+      "addPlaceholder": "Adjon hozzá egy országot",
+      "add": "Hozzáadás",
+      "addA11y": "{{name}} hozzáadása",
+      "noMatch": "Nincs találat a(z) {{query}} kifejezésre"
+    },
+    "explainerA11y": "Tudnivalók erről: {{page}}",
+    "learnMore": "Tudjon meg többet",
+    "tabNewA11y": "{{label}}, új frissítések"
+  },
+  "feedShortcuts": {
+    "header": "Amíg a Mera olvas",
+    "world1": "Nézze meg, mi történik most a világban",
+    "world2": "A legfontosabb történetek most, mindenki számára ugyanazok",
+    "country1": "Ma a legfontosabb címek {{country}} országban",
+    "country2": "A legfontosabb történetek most {{country}} országban",
+    "saved1": "Olvassa el későbbre mentett cikkét",
+    "saved2": "Olvassa el, amit későbbre félretett",
+    "stories1": "Nézze meg, mi új a követett történetekben",
+    "stories2": "Pótolja be a követett történeteket",
+    "storiesInvite": "Kövessen egy történetet, hogy lépést tudjon tartani",
+    "tutorials": "Oktatóanyagok",
+    "tutorials1": "Nézze meg, hogyan működik a Mera pár rövid diával"
+  },
+  "interests": {
+    "emptyTitle": "A Mera még nem ismeri Önt",
+    "learnAbout": "Tudja meg, mi kerül a profiljába",
+    "backToInterests": "Vissza a hírfolyamhoz",
+    "findingStories": "A Mera történeteket keres ehhez a tényhez. Az első találatok néhány másodpercen belül megjelennek itt."
+  },
+  "world": {
+    "gathering": "A mai hírek gyűjtése innen: {{country}}. Az első történetek néhány másodpercen belül megjelennek.",
+    "emptyWindow": "Az elmúlt {{hours}} órában nincs fontos történet innen: {{country}}.",
+    "emptyWindowWorld": "Az elmúlt {{hours}} órában nincs fontos történet.",
+    "showWider": "48 óra megjelenítése",
+    "offline": "Nincs internetkapcsolat. A világoldalakhoz és a kereséshez kapcsolat szükséges.",
+    "arrange": {
+      "placesNote": "A(z) {{country}} a helyei közül származik. Eltávolítása elrejti az oldalát, a helyei viszont megmaradnak. Ide keresve visszahozhatja."
+    },
+    "search": {
+      "placeholder": "Keresés minden hír között",
+      "empty": "Keressen a Mera által az elmúlt 48 órában talált hírek között.",
+      "count_one": "{{count}} történet",
+      "count_other": "{{count}} történet",
+      "errorRetry": "Most nem lehet keresni.",
+      "noMatch": "Az elmúlt 48 órában nincs ilyen hír.",
+      "noMatchTry": "Ellenőrizze a helyesírást, vagy próbáljon kevesebb szóval.",
+      "privacy": "A Mera nem köti a keresési előzményeit a fiókjához."
+    },
+    "explainer": {
+      "window": "Az időkapcsoló azt állítja be, hogy az oldal milyen messzire néz vissza: 6, 12, 24 vagy 48 órára. Minden lista csak az adott időablakon belül megjelent cikkeket számolja.",
+      "justMath": "Csak számítás, és nincs MI, amely rangsorolná ezt az oldalt. Mindenki ugyanazokat a történeteket látja. Az egyes történeteknél megjelenő kiadó és a sorrend a nyelvétől és az olvashatósági pontszámtól függ. Minden más jelentés a Kapcsolódó tudósítások alatt található."
+    },
+    "homeRow": "Szeretne híreket ott, ahol él?"
+  },
+  "library": {
+    "saved": {
+      "export": "Exportálás",
+      "emptyBody": "Koppintson bármely cikk könyvjelzőjére, hogy itt tárolja. A mentett cikkek addig maradnak ezen a telefonon, amíg el nem távolítja őket.",
+      "learn": "Tudjon meg többet a Mentettekről",
+      "readLater": "Későbbi olvasás",
+      "archive": "Archívum",
+      "groupTitle": "Csoportosítás",
+      "groupA11y": "Csoportosítás: {{group}}",
+      "groupNewest": "Mentés dátuma",
+      "groupPriority": "Prioritás",
+      "groupNoPriority": "Nincs prioritás",
+      "groupOther": "Egyéb",
+      "emptyArchiveTitle": "Még nincs archivált elem",
+      "emptyArchiveBody": "Koppintson egy mentett cikk könyvjelzőjére, és válassza az Archívum lehetőséget, vagy használja a ••• menüt. Az archivált cikkek addig maradnak ezen a telefonon, amíg el nem távolítja őket.",
+      "openArchive": "Archívum megnyitása"
+    },
+    "checks": {
+      "emptyTitle": "Még nincs tényellenőrzés",
+      "checking": "Ezt tényellenőrzőkkel ellenőrizzük",
+      "count_one": "{{count}} tényellenőrzés",
+      "count_other": "{{count}} tényellenőrzés",
+      "emptyBodyMenu": "Bármely cikknél nyissa meg a ••• menüt, és koppintson a Tényellenőrzés lehetőségre. Vagy kérje a Mera segítségét egy állítás ellenőrzéséhez. Az eredmények itt jelennek meg.",
+      "learn": "Tudjon meg többet a Tényellenőrzésekről",
+      "new": "Új",
+      "checkedAge": "Ellenőrizve: {{age}}",
+      "askedAge": "Kérdezve: {{age}}",
+      "moreOrganisations": "+{{count}} további"
+    },
+    "visited": {
+      "emptyTitle": "Még nincsenek kiadók"
+    },
+    "stats": {
+      "share": "Megosztás",
+      "counted": "Ezen a telefonon számolva. Semmi sem hagyta el.",
+      "days": "Olvasási napok",
+      "daysLine": "az elmúlt {{days}} napból",
+      "followedLine_one": "követett történet",
+      "followedLine_other": "követett történet",
+      "fresh": "Mennyire friss",
+      "freshLine_one": "az Ön által megnyitott tartalmak fele {{count}} óránál fiatalabb volt",
+      "freshLine_other": "az Ön által megnyitott tartalmak fele {{count}} óránál fiatalabb volt",
+      "languages": "Nyelvek",
+      "now": "Éppen most",
+      "opened": "A forrásnál megnyitva",
+      "publications": "Kiadók",
+      "pubsInCountries_one": "kiadó {{count}} országban",
+      "pubsInCountries_other": "kiadó {{count}} országban",
+      "savedLine_one": "cikk mentve",
+      "savedLine_other": "cikk mentve",
+      "title": "Az elmúlt 30 nap",
+      "top": "Legtöbbet megnyitott",
+      "topLine": "majd {{second}} és {{third}}",
+      "topLineOne": "majd {{second}}",
+      "emptyTitle": "Még nincs mit számolni",
+      "emptyBody": "Nyiss meg cikkeket a forrásuknál, mentsd el őket vagy kövess történeteket, és az elmúlt 30 nap itt jelenik meg.",
+      "learn": "Tudj meg többet a statisztikáról",
+      "freshLineDays_one": "a megnyitott cikkek fele {{count}} napnál fiatalabb volt",
+      "freshLineDays_other": "a megnyitott cikkek fele {{count}} napnál fiatalabb volt",
+      "languagesLine_one": "olvasott nyelv",
+      "languagesLine_other": "olvasott nyelv",
+      "openedLine_one": "cikk a saját oldalán megnyitva",
+      "openedLine_other": "cikk a saját oldalán megnyitva",
+      "pubInCountries_one": "kiadó {{count}} országban",
+      "pubInCountries_other": "kiadó {{count}} országban"
+    },
+    "history": {
+      "colLastRead": "Utoljára olvasva",
+      "colPublication": "Kiadó",
+      "colVisits": "Látogatások",
+      "emptyBody": "Ha egy cikket a kiadó oldalán nyitsz meg, a kiadó itt jelenik meg, azzal együtt, hogy milyen gyakran térsz vissza hozzá.",
+      "footnote": "Koppints egyre, hogy lásd, mit olvastál ott, és hogy előfizethesd vagy támogathasd.",
+      "intro": "A forrásnál, az elmúlt 30 napban, a leggyakrabban látogatottak legelöl. Ezt a telefonon tároljuk.",
+      "learn": "Tudj meg többet az előzményekről",
+      "title": "Megnyitott kiadók"
+    },
+    "activity": {
+      "supportTitle": "A számodra fontos tudósítások",
+      "supportBody": "Ezek azok a kiadók, amelyekre leginkább támaszkodsz. A hírek olvasása lehet ingyenes, de a tudósítás sosem az. Ha szeretnéd, hogy továbbra is tudósítsanak neked, fontold meg az előfizetést azoknál, akik ezt kínálják. Köszönjük.",
+      "countriesTitle": "Ahol olvasol",
+      "countriesHint": "Koppints egy országra, hogy lásd a kiadóit.",
+      "colCountry": "Ország",
+      "colArticles": "Cikkek",
+      "logTitle": "Amit megnyitottál",
+      "showAllDays": "Összes nap megjelenítése",
+      "freshIntro": "Mennyire volt friss az egyes cikk, amikor megnyitottad.",
+      "freshNoteAll": "Ez azt mutatja, mennyire friss volt a történet, nem azt, hogy meddig olvastad.",
+      "band": {
+        "hour": "Egy óránál fiatalabb",
+        "sixHours": "1-6 órás",
+        "day": "6-24 órás",
+        "threeDays": "1-3 napos",
+        "older": "Régebbi"
+      },
+      "allPublications_one": "Az {{count}} kiadó, amelyet megnyitottál",
+      "allPublications_other": "Mind a {{count}} kiadó, amelyet megnyitottál",
+      "visits_one": "{{count}} látogatás",
+      "visits_other": "{{count}} látogatás",
+      "articles_one": "{{count}} cikk",
+      "articles_other": "{{count}} cikk",
+      "languagesIntro_one": "Az {{count}} nyelv, amelyen az elmúlt 30 napban megnyitott cikkeid vannak. Koppints rá, hogy lásd ezeket a cikkeket.",
+      "languagesIntro_other": "Az {{count}} nyelv, amelyeken az elmúlt 30 napban megnyitott cikkeid vannak. Koppints egyre, hogy lásd ezeket a cikkeket.",
+      "logIntro_one": "{{count}} cikk a forrásnál az elmúlt 30 napban. Koppints egy napra, hogy csak azt a napot lásd.",
+      "logIntro_other": "{{count}} cikk a forrásnál az elmúlt 30 napban. Koppints egy napra, hogy csak azt a napot lásd.",
+      "freshNote_one": "A {{count}} cikkedből {{sampled}}-t számoltunk, a többi {{missing}} cikknek nem volt közzétételi ideje. Ez azt mutatja, mennyire friss volt a történet, nem azt, hogy meddig olvastad.",
+      "freshNote_other": "A {{count}} cikkedből {{sampled}}-t számoltunk, a többi {{missing}} cikknek nem volt közzétételi ideje. Ez azt mutatja, mennyire friss volt a történet, nem azt, hogy meddig olvastad."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Tények",
+      "places": "Helyek",
+      "sources": "Források",
+      "viewAll": "Mind a {{count}} megtekintése",
+      "factsEmpty": "Még nincs semmi. Mesélj Mera-nak az életedről, és itt fog megjelenni.",
+      "placesEmpty": "Még nincs hely",
+      "addCity": "Város hozzáadása",
+      "sourcesEmpty": "Nincs módosítva. Mera minden forrást egyformán kezel.",
+      "adjusted_one": "{{count}} módosítva",
+      "adjusted_other": "{{count}} módosítva",
+      "changes": "Profilod módosításai",
+      "subtitle": "Amit Mera tud rólad. Ez a telefonon marad.",
+      "topicCount_one": "{{count}} téma",
+      "topicCount_other": "{{count}} téma"
+    },
+    "sources": {
+      "title": "Források",
+      "find": "Kiadó vagy ország keresése",
+      "footnote": "Koppints egyre a módosításhoz. A cikk ••• menüjéből a „Nem preferált” jelölés is ide kerül.",
+      "empty": "Még nem választottál forrást. Keress rá egy kiadóra, hogy előnyben részesítsd vagy elrejtsd a hírfolyamodból. A cikk ••• menüjéből a „Nem preferált” jelölés is ide kerül.",
+      "countryCleared": "{{country}} már nem előnyben részesített",
+      "saveError": "Nem sikerült menteni. Próbáld újra.",
+      "addedFromLink": "Hozzáadva az előnyben részesített forrásaidhoz",
+      "addFromLinkFailed": "Ezt a kiadót nem sikerült hozzáadni. Keresd meg helyette a Forrásokban."
+    },
+    "settings": {
+      "yourPlan": "Csomagod",
+      "usageOffline": "A használat online állapotban látszik",
+      "appLock": "Alkalmazás zárolása",
+      "backupOff": "Mentés kikapcsolva",
+      "backupOn": "Mentés bekapcsolva",
+      "developer": "Fejlesztő",
+      "developerHint": "A verziósorban megjeleníti a megfigyelhetőséget és a buildet.",
+      "developerMode": "Fejlesztői mód",
+      "developerOn": "Fejlesztői mód bekapcsolva",
+      "groupGeneral": "Általános",
+      "groupPrivacy": "Adatvédelem és biztonság",
+      "observabilityHint": "Mit tartalmaz az eszközön lévő adatbázis, hibakereséshez",
+      "off": "Ki",
+      "on": "Be",
+      "onThisPhone": "Ezen a telefonon",
+      "privateCloud": "Privát felhő",
+      "signedInPhone": "Bejelentkezve ezzel a telefonnal",
+      "version": "{{version}} verzió · Mera Labs B.V.",
+      "yourData": "Az adataid",
+      "readingToday": "Mera mai olvasása",
+      "readingUsed": "{{percent}} felhasználva",
+      "readingDone": "Mára kész",
+      "resetsTodayAt": "Ma {{time}}-kor nullázódik",
+      "resetsTomorrowAt": "Holnap {{time}}-kor nullázódik",
+      "lastUpdated": "Utoljára frissítve: {{time}}",
+      "newPlanApplies": "Az új csomagod már érvényes.",
+      "restorePurchases": "Vásárlások visszaállítása",
+      "processingMode": "Feldolgozási mód",
+      "unlimited": "Korlátlan",
+      "onThisPhoneCloudChat": "Ezen a telefonon + felhőalapú csevegés"
+    },
+    "notifications": {
+      "push": "Push értesítések",
+      "when": "Mikor küldhet Mera értesítést",
+      "offLine": "Mera nem küld semmit. Kapcsold be, hogy megadhasd, mikor küldhet.",
+      "zeroTimes": "Válassz egy időpontot, különben Mera nem küld értesítéseket."
+    },
+    "fact": {
+      "places": {
+        "about": "Helyek",
+        "notSet": "Még nincs beállítva",
+        "addCountry": "Ország hozzáadása",
+        "anywhere": "Bárhol",
+        "remove": "{{place}} eltávolítása",
+        "search": "Országok keresése",
+        "noCountry": "Nincs találat országra",
+        "blocs": {
+          "EU": "Európai Unió",
+          "EEA": "Európai Gazdasági Térség",
+          "EFTA": "Európai Szabadkereskedelmi Társulás",
+          "UK": "Egyesült Királyság",
+          "Europe": "Európa",
+          "Asia": "Ázsia",
+          "Africa": "Afrika",
+          "North America": "Észak-Amerika",
+          "South America": "Dél-Amerika",
+          "Oceania": "Óceánia",
+          "Antarctica": "Antarktisz"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Több hírt szeretnék a következőről:",
+      "addHome": "Add meg, hol lakom"
+    },
+    "askNews": "Kérdésem van a hírekkel kapcsolatban",
+    "interest": {
+      "change": "Ennek a ténynek a módosítása",
+      "remove": "Ennek a ténynek az eltávolítása"
+    },
+    "stories": {
+      "follow": "Történet követése",
+      "name": "Szeretnék lépést tartani egy történettel"
+    },
+    "world": {
+      "family": "Egy hely, ami fontos nekem:",
+      "behind": "Mi áll egy látott címsor mögött?"
+    },
+    "checks": {
+      "claim": "Állítás ellenőrzése",
+      "quote": "Valódi ez az idézet?"
+    },
+    "library": {
+      "likeToRead": "Szívesen olvasok a következőről:"
+    },
+    "facts": {
+      "change": "Tényeim módosítása",
+      "remove": "Egy tény eltávolítása"
+    },
+    "sources": {
+      "whoBehind": "Ki áll egy kiadvány mögött?",
+      "whatFollow": "Szívesen olvasok a következőről:"
+    },
+    "settings": {
+      "whatCanYouDo": "Mit tudsz csinálni?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Mozgatás bal felső sarokba",
+    "moveTopRight": "Mozgatás jobb felső sarokba",
+    "moveBottomLeft": "Mozgatás bal alsó sarokba",
+    "moveBottomRight": "Mozgatás jobb alsó sarokba",
+    "answerReady": "Mera, kész a válasz",
+    "tooltipNew": "Mera, mesélj magadról",
+    "working": "Mera dolgozik a kéréseden",
+    "tooltipStories": "Koppints ide, ha követni szeretnél egy történetet"
+  },
+  "meraIntro": {
+    "feed": "A Hírfolyamodban vagy. Mesélj, mi érint téged, nevezz meg valamit, amit követnél, vagy kérdezz bármit a hírekről.",
+    "interest": "Ez az oldal egyik tényedet mutatja. Itt módosíthatod vagy eltávolíthatod.",
+    "world": "Kérdezz egy címsorról, vagy mondd meg, melyik országból szeretnél híreket.",
+    "checks": "Mesélj egy állításról, amit láttál, és utánanézek a weben.",
+    "checksNoWeb": "A webes keresés a csevegésben ki van kapcsolva, ezért most nem tudok állításokat ellenőrizni. A Beállításokban be tudod kapcsolni.",
+    "library": "Kérdezz bármit a hírekről, vagy mondd meg, mit szeretnél követni.",
+    "facts": "A tényeidet nézed. Mit szeretnél módosítani?",
+    "sources": "Kérdezz egy kiadványról, vagy mondd meg, mit szeretnél követni.",
+    "settings": "Kérdezd meg, mit tudok csinálni, vagy hogyan kezeli Mera az adataidat.",
+    "onDevice": {
+      "feed": "A Hírfolyamodban vagy. Mondd el, mit szeretnél követni, és beállítom, mi jelenjen meg itt.",
+      "library": "Mondd el, mit szeretsz olvasni, és emlékezni fogok rá a Hírfolyamodhoz.",
+      "world": "Mondd el, mely helyek fontosak neked, és figyelembe veszem őket a Hírfolyamodban.",
+      "sources": "Mondd el, mit követsz, és figyelembe veszem a Hírfolyamodhoz."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "A \"{{statement}}\" tényemet erre módosítom: ",
+    "removeInterest": "A \"{{statement}}\" tényemet eltávolítom",
+    "followStory": "Tarts naprakészen a következővel kapcsolatban: "
+  },
+  "appLock": {
+    "forgot": "Elfelejtetted a PIN-kódodat? Jelentkezz be újra, és állíts be újat.",
+    "intro": "Kérjen PIN-kódot minden alkalommal, amikor a Mera megnyílik ezen a telefonon."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "A Mera a rólad szóló tények alapján válogatja neked a híreket. Minden kártya megmutatja, melyik tény hozta ide és miért.",
+      "p2": "A folyamatos hírfolyam egy listában mutatja az összes történetet. A szakaszos hírfolyam ugyanazokat a történeteket tényenként csoportosítja. A Történetek fül azokat tartalmazza, amelyeket követsz."
+    },
+    "stories": {
+      "p1": "Olyan történetek, amelyeket követni választottál. Mindegyik új cikkeket gyűjt, ahogy fejlődik, és megmutatja, mi újság, mióta utoljára néztél rá.",
+      "p2": "Történetet a Mera gombról vagy egy cikkből követhetsz. A követést itt bármikor abbahagyhatod."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Valami nem sikerült a bejelentkezésnél ezen a telefonon. Lépj kapcsolatba az ügyfélszolgálattal, vagy állítsd vissza a telefont, és jelentkezz be újra.",
+    "noEmailTitle": "Probléma van a fiókoddal",
+    "contactSupport": "Kapcsolatfelvétel az ügyfélszolgálattal",
+    "resetPhone": "Telefon visszaállítása és újrabejelentkezés",
+    "resetTitle": "Visszaállítod ezt a telefont?",
+    "resetBody": "Ez kijelentkeztet, és törli a Mera adatait ezen a telefonon, beleértve azt is, amit a Merának mondtál. A fiókod nem törlődik, és a letöltött AI-modellek megmaradnak. Ha használsz biztonsági mentést, a helyreállítási kódoddal visszahozhatod az adataidat.",
+    "resetConfirm": "Visszaállítás",
+    "signIn": "Bejelentkezés ezzel a telefonnal",
+    "signInBody": "Valami nem sikerült a bejelentkezésnél ezen a telefonon. Az itteni adataid biztonságban vannak. Jelentkezz be újra, vagy lépj kapcsolatba az ügyfélszolgálattal."
+  },
+  "relatedSort": {
+    "relevance": "Legjobb találat",
+    "oldest": "Legrégebbi elöl",
+    "newest": "Legújabb elöl"
+  },
+  "kevChat": {
+    "askIntent": "Mit szeretnél csinálni?",
+    "askFact": "Melyik tényre gondolsz?",
+    "askTopic": "Melyik témára gondolsz?",
+    "persona": {
+      "share": "Hozzáadás új tényként",
+      "remove": "Mentett tény eltávolítása",
+      "correct": "Mentett tény frissítése",
+      "chat": "Csak beszélgetek"
+    },
+    "card": {
+      "agree": "Módosítás alkalmazása",
+      "decline": "Hagyd, ahogy van"
+    },
+    "article": {
+      "answer": "Kérdés megválaszolása",
+      "follow": "Történet követése",
+      "less": "Kevesebb ilyet mutass",
+      "more": "Több ilyet mutass",
+      "mute": "Jelöld ezt a kiadványt nem kívánatosnak"
+    },
+    "follow": {
+      "follow": "Történet követése",
+      "other": "Kérdezz valami mást"
+    },
+    "reply": {
+      "pickOnCard": "Koppints a kártyán a kívánt elemre.",
+      "saveFailed": "Nem értettem. Megismételnéd más szavakkal?",
+      "alreadyKnown": "Ezt már tárolom a profilodban.",
+      "removeCard": "Koppints az Eltávolítás gombra a megerősítéshez, vagy a Megtartás gombra, ha maradhat.",
+      "notFound": "Ezt nem találom a profilodban.",
+      "applied": "Kész.",
+      "cancelled": "Rendben, marad úgy, ahogy van.",
+      "ack": "Bármikor.",
+      "chat": "Sajnálom, ezt ezen a telefonon nem tudom megválaszolni. Próbáld meg más módon megkérdezni.",
+      "followFailed": "Melyik cikket szeretnéd követni?",
+      "changeCard": "Koppints a kártyára a módosítás megerősítéséhez."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Ellenőrzések exportálása",
+    "step1Heading": "Ellenőrzések kiválasztása",
+    "includeIntro": "Minden exportban szerepel a cím, a kiadó, a cikk linkje és minden ellenőrző értékelése a linkjével együtt.",
+    "includeClaimsHint": "Minden állítás a hozzá tartozó értékeléssel.",
+    "includeSummary": "Mera MI-összefoglalója",
+    "includeSummaryHint": "A fájlban MI által írtként lesz jelölve.",
+    "includeSourcesHint": "Minden link, amit a keresés használt.",
+    "stillChecking": "Még ellenőrzés alatt",
+    "shareDialogTitle": "Ellenőrzések exportálása"
+  },
+  "chatSample": {
+    "profileLabel": "Példa profil",
+    "storiesLabel": "Példa cikkek"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Hírfolyam algoritmus",
+    "intro": "Válaszd ki, hogyan kerüljenek be az új cikkek a hírfolyamodba. Módosítás után a hírfolyam elölről indul.",
+    "autoTitle": "Új cikkek hozzáadása, amint érkeznek",
+    "autoHint": "Bekapcsolva: az új cikkek a jelenleg olvasottak alá kerülnek. Kikapcsolva: megvárják, amíg megérinted az új cikkek gombot vagy frissítesz."
+  },
+  "browser": {
+    "close": "Bezárás",
+    "back": "Vissza",
+    "more": "További lehetőségek",
+    "secure": "Biztonságos kapcsolat",
+    "state": {
+      "translating": "Fordítás erre a nyelvre: {{language}}",
+      "cookiesRejected": "Sütik elutasítva ezen az oldalon",
+      "cookiesAccepted": "Sütik elfogadva ezen az oldalon",
+      "packMissing": "Ez az oldal {{source}} nyelvű. Töltsd le a {{target}} nyelvet ehhez a telefonhoz a fordításhoz.",
+      "get": "Letöltés",
+      "needsIos18": "Az oldalak fordításához iOS 18 szükséges.",
+      "cannotTranslate": "Ezt az oldalt ezen a telefonon nem lehet lefordítani.",
+      "popupBlocked": "Egy felugró ablak letiltva",
+      "googleHandoff": "A Google bejelentkezés a böngészőben nyílik meg. Lehet, hogy itt újra be kell jelentkezned.",
+      "loadError": "Ez az oldal nem töltődött be.",
+      "retry": "Próbáld újra"
+    },
+    "resume": {
+      "prompt": "Befejezted a feliratkozást?",
+      "reload": "Újratöltés"
+    },
+    "menu": {
+      "reload": "Újratöltés",
+      "openInBrowser": "Megnyitás böngészőben",
+      "share": "Megosztás",
+      "cookiesHere": "Sütibannerek ezen a helyen",
+      "deleteSiteData": "Az oldal adatainak törlése",
+      "siteDataDeleted": "Az oldal adatai törölve",
+      "keptSubscribed": "Megtartva, mert előfizettél erre: {{publication}}",
+      "keptPreferred": "Megtartva, mert a {{publication}} kiadót részesíted előnyben",
+      "cleared": "Törlődik, amikor bezárod ezt az oldalt",
+      "shared": "Ez a telefon nem tudja szétválasztani az oldalakat, ezért az oldaladatok közösek",
+      "deleteSiteTitle": "Törlöd az oldal adatait?",
+      "deleteSiteBody": "Ki leszel jelentkezve innen: {{site}}."
+    },
+    "cookies": {
+      "title": "Sütibannerek",
+      "useDefault": "Alapértelmezett használata",
+      "off": "Hagyd rám",
+      "reject": "Nem kötelező sütik elutasítása",
+      "accept": "Összes süti elfogadása"
+    },
+    "settings": {
+      "title": "Böngésző",
+      "rowSubtitle": "Sütibannerek és oldaladatok",
+      "keepNote": "A Mera News csak azoknál az oldalaknál tartja meg a bejelentkezéseket, ahol előfizettél vagy előnyben részesítesz. A többinél a bezárás után törlődnek.",
+      "deleteAll": "Összes oldaladat törlése",
+      "deleteAllConfirm": "Törlöd az összes oldaladatot? Minden oldalról ki leszel jelentkezve.",
+      "deleteAllDone": "Minden oldaladat törölve",
+      "delete": "Törlés",
+      "cancel": "Mégse",
+      "gpc": "Kérd meg az oldalakat, hogy ne adják el és ne osszák meg az adataimat",
+      "protectPermissions": "Hely, kamera és mikrofon letiltása",
+      "protectMotion": "Mozgásérzékelők letiltása",
+      "protectAsk": "Kérdezz, mielőtt egy oldal másik alkalmazást nyitna meg",
+      "protectDialogs": "Ismétlődő oldalüzenetek korlátozása",
+      "protectHttps": "Mindig biztonságos kapcsolat használata"
+    },
+    "lang": {
+      "title": "Oldal megjelenítése erre a nyelvre:",
+      "original": "Eredeti",
+      "notOnPhone": "Még nincs ezen a telefonon",
+      "getting": "{{language}} letöltése ehhez a telefonhoz",
+      "chipLabel": "Oldal nyelve: {{language}}. Nyelv módosítása",
+      "getFailed": "A {{language}} nyelv nem töltődött le. Próbáld újra."
+    },
+    "languages": {
+      "row": "Oldalnyelvek",
+      "statement": "Ezeknek a nyelveknek az oldalai ezen a telefonon fordíthatók.",
+      "onPhone": "Ezen a telefonon",
+      "getting": "Letöltés…",
+      "get": "Letöltés",
+      "downloadAll": "Összes nyelv letöltése · {{size}}",
+      "delete": "{{language}} törlése",
+      "getA11y": "{{language}} letöltése"
+    },
+    "bar": {
+      "translating": "Fordítás"
+    },
+    "ask": {
+      "appStore": "Ez az oldal meg akarja nyitni az App Store-t.",
+      "googlePlay": "Ez az oldal meg akarja nyitni a Google Playt.",
+      "whatsapp": "Ez az oldal meg akarja nyitni a WhatsAppot.",
+      "phone": "Ez az oldal telefonhívást akar indítani.",
+      "messages": "Ez az oldal szöveges üzenetet akar küldeni.",
+      "email": "Ez az oldal meg akarja nyitni az e-mail alkalmazásodat.",
+      "payment": "Ez az oldal fizetési alkalmazást akar megnyitni.",
+      "app": "Ez az oldal másik alkalmazást akar megnyitni.",
+      "download": "Ez az oldal fájlt akar letölteni.",
+      "open": "Megnyitás",
+      "downloadButton": "Letöltés",
+      "signIn": "Ez az oldal be szeretne jelentkeztetni Google-fiókjával."
+    }
+  },
+  "languageDownloads": {
+    "getting": "{{language}} letöltése",
+    "gettingAll": "Nyelvek letöltése · {{done}}/{{total}}",
+    "ready": "A(z) {{language}} nyelv kész",
+    "allReady": "Minden nyelv kész",
+    "failed": "A(z) {{language}} nyelv letöltése nem sikerült"
+  }
+}

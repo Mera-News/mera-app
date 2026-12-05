@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Vi estas senkonekta. Montrante konservitajn novaĵojn, kaj ni daŭre provos.",
+    "offlineBannerInternetDown": "Neniu interreta aliro. Montrante konservitajn novaĵojn, kaj ni daŭre provos.",
+    "offlineBannerServerDown": "Malrapida aŭ neniu konekto al Mera. Montrante konservitajn novaĵojn, kaj ni daŭre provos.",
+    "home": "Hejmo",
+    "beta": "Beta",
+    "cancel": "Nuligi",
+    "delete": "Forigi",
+    "save": "Konservi",
+    "back": "Reen",
+    "loading": "Ŝargiĝas...",
+    "tryAgain": "Bonvolu provi denove",
+    "next": "Sekva",
+    "done": "Farite",
+    "retry": "Reprovi",
+    "ok": "Bone",
+    "goBack": "Iri reen",
+    "articles": "Artikoloj",
+    "saving": "Konserviĝas...",
+    "copy": "Kopii",
+    "today": "Hodiaŭ",
+    "yesterday": "Hieraŭ",
+    "dontAskAgain": "Ne demandu denove"
+  },
+  "auth": {
+    "faq": "Oftaj demandoj",
+    "identitySwitchFailedTitle": "Ni ne povis fini ŝanĝon de kontoj",
+    "identitySwitchFailedBody": "Datumoj de alia konto ankoraŭ estas en ĉi tiu aparato. Mera devas forigi ilin antaŭ ol vi povas iri plu, kaj la forigo ne funkciis ĉi-foje.",
+    "identitySwitchFailedWhy": "Nenio estas forigita ankoraŭ. Tiuj datumoj apartenas al la alia konto, kaj forigi ilin tute forigas ilin el ĉi tiu telefono, krom se tiu konto faris rezervan kopion. Via konto komenciĝos freŝe post kiam ĉi tiu aparato estos pura.",
+    "identitySwitchFailedExhausted": "Tio ankoraŭ ne funkciis. Elsalutu kaj komencu denove por purigi ĉi tiun aparaton.",
+    "identitySwitchRetry": "Provi denove",
+    "identitySwitchSignOut": "Elsalutu kaj komencu denove",
+    "deviceSignInWorking": "Ni salutas vin",
+    "deviceSignInFailed": "Io misfunkciis. Provu denove.",
+    "deviceSignInDenied": "Ni ne povis kontroli ĉi tiun aparaton. Provu denove.",
+    "tryAgain": "Provi denove",
+    "continue": "Daŭrigi",
+    "sourceCode": "Fontkodo",
+    "differentAccount": {
+      "title": "Ĉu saluti per ĉi tiu telefono?",
+      "continue": "Forigi kaj daŭrigi",
+      "useEmail": "Konservi mian konton",
+      "bodyGeneric": "Ni forviŝos ĉion, kion Mera konservas en ĉi tiu telefono por ĉi tiu konto. La konto mem ne estos forigita. Ĉu vi certas?"
+    },
+    "track": {
+      "beforeYouStart": "Antaŭ ol komenci",
+      "chooseLanguage": "Elektu vian lingvon",
+      "notHereBody": "Elŝutu la lingvopakon, aŭ uzu unu el la lingvoj jam ĉi tie.",
+      "notHereTitle": "{{language}} ankoraŭ ne estas en ĉi tiu telefono",
+      "gettingReadyAndroid": "Elŝutiĝas nun. Lasu Mera malfermita, ĉi tio daŭras momenton.",
+      "downloadFailedBody": "La elŝuto ne finiĝis. Kontrolu vian konekton kaj provu denove."
+    },
+    "phoneCheckTemporary": "Ni ne povis kontroli ĉi tiun telefonon nun. Provu denove post minuto.",
+    "phoneUnsupportedAndroid": "Mera bezonas Google Play en ĉi tiu telefono por subteni vian salutadon. Telefonoj sen ĝi ne estas subtenataj.",
+    "phoneUnsupportedIos": "Ĉi tiu iPhone ne povas uzi telefonan salutadon.",
+    "supportedPhones": "Subtenataj telefonoj",
+    "phoneNotSupported": "Ĉi tiu telefono ne estas subtenata",
+    "deviceNotBound": "Ĉi tiu telefono ne estas ligita al via konto. Iru reen por kontakti subtenon aŭ restarigu ĉi tiun telefonon.",
+    "firstLaunch": {
+      "iosBanner": "Tuŝu Elŝuti kaj atendu ĝis ĝi finiĝos.",
+      "disclaimerBody": "Saluton, mi estas Mera, kaj mi trovas la novaĵojn, kiuj gravas al vi, dum mi konservas viajn privatajn datumojn en via telefono.",
+      "disclaimerTerms": "Tuŝante Mi konsentas, vi akceptas la Uzkondiĉojn kaj la Privatecan politikon.",
+      "agree": "Mi konsentas",
+      "privacy": "Privateca politiko",
+      "terms": "Uzkondiĉoj",
+      "faq": "Oftaj demandoj",
+      "deviceId": "La identigilo de ĉi tiu telefono estas uzata por gardi vian konton sekura."
+    }
+  },
+  "account": {
+    "contactSupport": "Paroli kun subteno"
+  },
+  "subscription": {
+    "viewPlans": "Vidi planojn",
+    "managePlan": "Administri planon",
+    "activatedTitle": "{{plan}} estas aktiva",
+    "activatedBody": "Via persona fluo, panelo, sekvataj rakontoj kaj babilo estas pretaj.",
+    "planPromo": "Promocio",
+    "planStarter": "Komencanto",
+    "planIndividual": "Individua",
+    "planProfessional": "Profesia",
+    "renewsOn": "Renoviĝos la",
+    "expiresOn": "Eksvalidiĝos la",
+    "perMonth": "/monato",
+    "lifetime": "Por la vivo",
+    "customerCenter": "Administri / nuligi abonon",
+    "freePlan": "Senpaga plano",
+    "active": "Aktiva",
+    "planPending": "{{plan}} · aktiviĝas",
+    "analysedForYou": "Legita de Mera",
+    "available24h": "Havebla, lastaj 24 horoj",
+    "discarded": "Forĵetita",
+    "promoEndsNoRenew": "Promocia aliro · finiĝas {{date}}, ne renoviĝos",
+    "relevantSoFar": "Grava ĝis nun",
+    "billedAppStore": "Fakturite per la App Store. Nuligu iam ajn en via Apple-konto.",
+    "billedPlayStore": "Fakturite per Google Play. Nuligu iam ajn en via Google-konto.",
+    "confirmingTitle": "Konfirmante vian aĉeton",
+    "confirmingBody": "Tio kutime daŭras kelkajn sekundojn. Vi povas resti ĉi tie.",
+    "confirmTimeoutTitle": "Ni ankoraŭ ne povis konfirmi vian aĉeton",
+    "confirmTimeoutBody": "Se vi pagis, parolu kun subteno kaj ni aranĝos ĝin.",
+    "checkAgain": "Kontroli denove",
+    "invoicesAppStore": "Mera ne povas sendi al vi retpoŝtojn, do Apple sendas viajn kvitanciojn kaj fakturojn al la retpoŝtadreso en via Apple-konto.",
+    "invoicesPlayStore": "Mera ne povas sendi al vi retpoŝtojn, do Google Play sendas viajn kvitanciojn al la retpoŝtadreso en via Google-konto.",
+    "planBack": "Via plano revenis.",
+    "restoreNoneApple": "Neniu plano troviĝis en ĉi tiu Apple-konto.",
+    "restoreNoneGoogle": "Neniu plano troviĝis en ĉi tiu Google-konto.",
+    "restoreFailedAppStore": "Ne povis atingi la App Store. Provu denove.",
+    "restoreFailedPlayStore": "Ne povis atingi Google Play. Provu denove.",
+    "redeemCode": "Uzi kodon"
+  },
+  "feed": {
+    "allCaughtUp": "Vi ĝisdatas pri tio, kio tuŝas vin.",
+    "pullDownToRetry": "Tiru malsupren por reprovi",
+    "offlineCached": "Senkonekte: montrante konservitan enhavon",
+    "newBadge": "NOVA",
+    "newsCluster": "Novaĵgrupo",
+    "justNow": "Ĵus",
+    "minutesAgo": "antaŭ {{count}} min.",
+    "hoursAgo": "antaŭ {{count}} h.",
+    "daysAgo": "antaŭ {{count}} t.",
+    "mindfulness": [
+      "Estas tempo meti la telefonon for.",
+      "Prenu kelkajn profundajn spirojn.",
+      "Foriru de la ekrano iom.",
+      "Etendu vian korpon kaj malstreĉu viajn muskolojn.",
+      "Pensu pri fermo de ĉi tiu programo kaj eliro eksteren.",
+      "Trinku iom da akvo kaj restu hidratita.",
+      "Donu al viaj okuloj ripozon de la telefono.",
+      "Telefonu al iu, kiun vi ŝatas.",
+      "Metu la aparaton for kaj faru ion kreivan.",
+      "Dankemu pro la hodiaŭa tago.",
+      "Estas tempo por ekrana ripozo.",
+      "Aŭskultu vian plej ŝatatan muzikon.",
+      "Eble estas tempo meti la telefonon flanke.",
+      "Movu vian korpon, laŭ kiel ĝi sentiĝas bone.",
+      "Via telefono estos ĉi tie poste. Estu ĉeeste nun."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Alportas la artikolojn de hodiaŭ al via telefono…",
+            "Pretigas la hodiaŭajn novaĵojn por vi…"
+          ],
+          "amberSubline": "Bonvolu lasi ĉi tiun ekranon malfermita."
+        },
+        "downloading": {
+          "headlines": [
+            "Elŝutas la artikolojn de hodiaŭ al via telefono.",
+            "La artikoloj unue venas al via telefono, antaŭ ol io estas elektita por vi."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "La sama novaĵo ofte aperas dekoble samtempe en diversaj lokoj.",
+            "Ni elektas unu version de ĉiu novaĵo, por ke via fluo ne estu ripetema."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Ordigas vian novaĵfluon.",
+            "Preskaŭ pretas. La unuaj kartoj aperos aŭtomate."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Serĉas la hodiaŭajn novaĵojn",
+        "downloading": "Elŝutas artikolojn",
+        "grouping": "Grupigas duplikatajn novaĵojn",
+        "analysing": "Analizas gravecon",
+        "summarising": "Skribas viajn kialojn",
+        "preparing": "Pretigas vian novaĵfluon"
+      },
+      "downloadProgress": "{{done}} el {{total}} artikoloj elŝutitaj",
+      "chunks": {
+        "ready": "{{ready}} el {{total}} analizaj grupoj finitaj"
+      },
+      "stageA11y": "Paŝo {{index}} el {{total}}: {{name}}",
+      "readingProgress": "Legas {{done}} el {{total}} por vi",
+      "onDeviceReading": "Mera legas la novaĵojn en ĉi tiu telefono.",
+      "writingReasons": "Skribas mallongan noton por ĉiu grava novaĵo."
+    },
+    "syncToast": {
+      "relevanceTitle": "Kalkulas gravecon",
+      "reasonsTitle": "Skribas kialojn por vi",
+      "onDeviceTitle": "Taksas en via telefono",
+      "completedTitle": "Ĉio finiĝis",
+      "completedMessage": "Via novaĵfluo estas preta"
+    },
+    "analysingProgress": "Analizas {{done}} el {{total}} artikoloj",
+    "statsPublishedPending_one": "{{formatted}} artikolo aperis en la lastaj 24 horoj.",
+    "statsPublishedPending_other": "{{formatted}} artikoloj aperis en la lastaj 24 horoj.",
+    "statsPublished_one": "{{formatted}} artikolo aperis en la lastaj 24 horoj,",
+    "statsPublished_other": "{{formatted}} artikoloj aperis en la lastaj 24 horoj,",
+    "statsAnalysed_one": "{{formatted}} estis analizita por vi,",
+    "statsAnalysed_other": "{{formatted}} estis analizitaj por vi,",
+    "statsRead_one": "kaj vi legis {{formatted}}.",
+    "statsRead_other": "kaj vi legis {{formatted}}.",
+    "loadingA11y": "Ŝarĝas vian novaĵfluon",
+    "reasonWritingA11y": "kialo estas skribata",
+    "findingStories": "Serĉas viajn novaĵojn",
+    "findingStoriesBody": "Ili aperas ĉi tie tuj kiam ili pretas",
+    "processingOffline": "Vi estas senkonekta. Viaj novaĵoj alvenos kiam vi denove konektiĝos.",
+    "forYouTitle": "Por vi",
+    "newStoriesBelowA11y": "Novaj novaĵoj malsupre",
+    "noFactsBody": "Tuŝu la butonon Mera kaj rakontu al ĝi pri via vivo. Ĝi trovas la novaĵojn, kiuj koncernas vin.",
+    "noteWait": "Bonvolu atendi, dum Mera skribas la kialon.",
+    "opened": "Malfermita",
+    "statsSyncAnalysing_one": "{{formatted}} artikolo estas analizata por vi,",
+    "statsSyncAnalysing_other": "{{formatted}} artikoloj estas analizataj por vi,",
+    "statsSyncFrom_one": "el {{formatted}} aperinta en la lastaj 24 horoj.",
+    "statsSyncFrom_other": "el {{formatted}} aperintaj en la lastaj 24 horoj.",
+    "statsZeroFetched": "Mera ankoraŭ ne povis akiri iujn artikolojn. Ĝi daŭre provos. Se tio daŭre okazas, kontaktu subtenon.",
+    "statsZeroAnalysedTail": "sed Mera ankoraŭ ne povis analizi iujn por vi. Ĝi daŭre provos. Se tio daŭre okazas, kontaktu subtenon.",
+    "statsZeroRelevantTail": "sed neniu ankoraŭ ŝajnas grava. Kontrolu vian profilon aŭ kontaktu subtenon.",
+    "view": {
+      "a11y": "Vido: {{view}}. Ŝanĝi la vidon",
+      "continuous": "Kontinua novaĵfluo",
+      "sectioned": "Novaĵfluo laŭ sekcioj",
+      "title": "Vido"
+    },
+    "syncFailed": {
+      "start": "Ne povis komenci aktualigi vian novaĵfluon. Tiru malsupren por provi denove.",
+      "fetch": "Ne povis serĉi novajn artikolojn. Tiru malsupren por provi denove.",
+      "check": "Trovis novajn artikolojn, sed ne povis kontroli, kiuj estas novaj. Tiru malsupren por provi denove.",
+      "download": "Trovis novajn artikolojn, sed ne povis elŝuti ilin. Tiru malsupren por provi denove.",
+      "score": "Elŝutis novajn artikolojn, sed ne povis decidi, kiuj gravas por vi. Tiru malsupren por provi denove.",
+      "storage": "Elŝutis novajn artikolojn, sed ne povis konservi ilin en via telefono. Tiru malsupren por provi denove.",
+      "session": "Ne povis aktualigi vian novaĵfluon, ĉar via seanco eksvalidiĝis. Ensalutu denove por daŭrigi."
+    },
+    "notRead": {
+      "line": "Mera ankoraŭ ne legis ĉi tion.",
+      "a11y": "Ankoraŭ ne legita de Mera",
+      "divider": "Tio estas ĉio, kion Mera elektis. Sube estas artikoloj, kiujn Mera ankoraŭ ne legis.",
+      "heldToday": "Mera ne legis ĉi tion, ĉar la hodiaŭa legado jam estas uzita. Mera legos denove hodiaŭ je {{time}}.",
+      "heldTomorrow": "Mera ne legis ĉi tion, ĉar la hodiaŭa legado jam estas uzita. Mera legos denove morgaŭ je {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikolo, kiun Mera ne legis",
+      "upgradeTitle_other": "{{formatted}} artikoloj, kiujn Mera ne legis",
+      "upgradeBodyStarter_one": "Starter legas {{count}} fojon malpli ol Individual ĉiutage.",
+      "upgradeBodyStarter_other": "Starter legas {{count}} fojojn malpli ol Individual ĉiutage.",
+      "upgradeBodyIndividual_one": "Professional legas {{count}} fojon pli ĉiutage.",
+      "upgradeBodyIndividual_other": "Professional legas {{count}} fojojn pli ĉiutage."
+    },
+    "show": {
+      "title": "Montri",
+      "all": "Ĉiuj",
+      "picks": "Elektoj de Mera",
+      "unread": "Ankoraŭ ne legitaj de Mera",
+      "a11y": "Montras {{show}}",
+      "sectionedNote": "Havebla en la kontinua vido",
+      "announce_one": "Montras {{show}}, {{formatted}} artikolo",
+      "announce_other": "Montras {{show}}, {{formatted}} artikoloj",
+      "emptyPicks": "Mera ankoraŭ elektis nenion por vi.",
+      "emptyUnread": "Mera legis ĉion ĉi tie.",
+      "showAll": "Montri ĉiujn artikolojn",
+      "discarded": "Forĵetita de Mera",
+      "emptyDiscarded": "Nenio forĵetita en la lastaj 48 horoj.",
+      "optionA11y_one": "{{show}}, {{formatted}} novaĵo",
+      "optionA11y_other": "{{show}}, {{formatted}} novaĵoj"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera uzis la hodiaŭan legadon. {{formatted}} artikolo sube ankoraŭ ne estas legita. Mera legos denove hodiaŭ je {{time}}.",
+      "waitingToday_other": "Mera uzis la hodiaŭan legadon. {{formatted}} artikoloj sube ankoraŭ ne estas legitaj. Mera legos denove hodiaŭ je {{time}}.",
+      "waitingTomorrow_one": "Mera uzis la hodiaŭan legadon. {{formatted}} artikolo sube ankoraŭ ne estas legita. Mera legos denove morgaŭ je {{time}}.",
+      "waitingTomorrow_other": "Mera uzis la hodiaŭan legadon. {{formatted}} artikoloj sube ankoraŭ ne estas legitaj. Mera legos denove morgaŭ je {{time}}.",
+      "bodyToday": "Mera uzis la hodiaŭan legadon. Mera legos denove hodiaŭ je {{time}}.",
+      "bodyTomorrow": "Mera uzis la hodiaŭan legadon. Mera legos denove morgaŭ je {{time}}.",
+      "publishedToday_one": "{{formatted}} artikolo aperis hodiaŭ.",
+      "publishedToday_other": "{{formatted}} artikoloj aperis hodiaŭ.",
+      "readKept_one": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiu gravas por vi.",
+      "readKept_other": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiuj gravas por vi.",
+      "upsell_one": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
+      "upsell_other": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
+      "tryIndividual_one": "Provu Individual senpage dum {{count}} tago",
+      "tryIndividual_other": "Provu Individual senpage dum {{count}} tagoj"
+    },
+    "noteHeldToday": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} hodiaŭ.",
+    "noteHeldTomorrow": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} morgaŭ.",
+    "noteState": {
+      "writing": "Skribante la kialon",
+      "failed": "Ne eblis skribi la kialon",
+      "off": "Kialoj malŝaltitaj en Agordoj",
+      "paused": "Kialoj paŭzigitaj por hodiaŭ",
+      "discarded": "Forigite de Mera"
+    },
+    "readyForMore": "Ĉu vi pretas legi pli?",
+    "refreshFeedAction": "Aktualigu vian fluon",
+    "translationFailed": "La traduko malsukcesis. Rekomencigu la aplikaĵon.",
+    "similarArticles_one": "{{count}} simila artikolo",
+    "similarArticles_other": "{{count}} similaj artikoloj",
+    "outage": {
+      "title": "La privata AI de Mera nuntempe ne funkcias.",
+      "pausedLabel": "Paŭzita",
+      "workingLabel": "Funkcias",
+      "laneScoring": "novaj artikolaj elektoj",
+      "laneChat": "babilo",
+      "laneTopics": "novaj temoj",
+      "working": "sekvataj rakontoj, Mondo, Serĉo, Konservitaj, via Fluo",
+      "followedStories": "Sekvataj rakontoj",
+      "world": "Mondo",
+      "helpA11y": "Kial ĉi tio paŭzigitas?",
+      "helpTitle": "Kial ĉi tio paŭzigitas?",
+      "helpBody": "Mera uzas nur ĉifritan AI, kaj ne ŝanĝos al AI, kiu ne povas gardi viajn datumojn privataj.",
+      "helpWorking": "Ankoraŭ funkcias: sekvataj rakontoj, Mondo, Serĉo, Konservitaj kaj faktokontroloj.",
+      "helpBack": "Ĝi revenos aŭtomate.",
+      "helpStatus": "Stato de la AI-provizanto"
+    },
+    "fold": {
+      "endTitle": "Jen ĉio por nun.",
+      "endBody": "Mera daŭre legas en la fono. Revenu poste."
+    },
+    "moreReports_one": "{{count}} plia raporto",
+    "moreReports_other": "{{count}} pliaj raportoj",
+    "homeChipHint": "Diru al Mera kie vi loĝas por komenci vian fluon.",
+    "statsStories_one": "{{formatted}} rakonto por vi,",
+    "statsStories_other": "{{formatted}} rakontoj por vi,",
+    "statsSyncStories_one": "{{formatted}} rakonto por vi ĝis nun.",
+    "statsSyncStories_other": "{{formatted}} rakontoj por vi ĝis nun.",
+    "newStoriesPill_one": "{{count}} nova rakonto",
+    "newStoriesPill_other": "{{count}} novaj rakontoj",
+    "newStoriesPillA11y_one": "Montru {{count}} novan rakonton",
+    "newStoriesPillA11y_other": "Montru {{count}} novajn rakontojn",
+    "bar": {
+      "stories_one": "{{formatted}} rakonto por vi",
+      "stories_other": "{{formatted}} rakontoj por vi",
+      "cantReach": "Ne eblas atingi la novaĵojn"
+    }
+  },
+  "relevance": {
+    "emergency": "Krizo",
+    "high": "Alta",
+    "medium": "Meza",
+    "low": "Malalta",
+    "irrelevant": "Negrava",
+    "unprocessed": "Neprilaborita",
+    "a11yEmergency": "Krizo",
+    "a11yHigh": "Alta prioritato",
+    "a11yMedium": "Meza prioritato",
+    "a11yLow": "Malalta prioritato"
+  },
+  "aiDisclosure": {
+    "caption": "Noto generita de AI",
+    "short": "Generita de AI",
+    "listNote": "Kelkaj rakontotitoloj ĉi tie estas generitaj de AI",
+    "allStoryTitles": "Ĉiuj rakontotitoloj estas skribitaj de AI"
+  },
+  "articleDetail": {
+    "readArticle": "Legi artikolon",
+    "readOn": "Legi ĉe {{publication}}",
+    "relatedArticles": "Rilata priraportado",
+    "articleUnavailable": "Ĉi tiu artikolo ne plu haveblas",
+    "storyUnavailable": "Ĉi tiu rakonto ne plu haveblas",
+    "failedToLoad": "Ne eblis ŝargi artikolon",
+    "articleNotFound": "Artikolo ne trovita",
+    "offlineUnavailable": "Vi estas senkonekte kaj ĉi tiu artikolo ne estas konservita por legado senkonekte",
+    "share": "Diskonigi",
+    "shareVia": "Diskonigita per {{downloadUrl}}",
+    "sourceCountryGlobal": "Tutmonde",
+    "sourceCountryA11y": "Fontlando: {{country}}. Tuŝu por montri la landon, poste tuŝu ĝian nomon por vidi ĝiajn publikaĵojn.",
+    "linkUnavailable": "Ĉi tiu ligilo ne povas esti malfermita sekure, do ĝi ne haveblas ĉi tie.",
+    "relatedFromSubscriptions": "El viaj abonoj",
+    "relatedLoadFailed": "Ne eblis ŝargi rilatajn artikolojn.",
+    "youCameFromHere": "Vi venis de ĉi tie",
+    "readOnGoogleTranslate": "Legi per Google Translate",
+    "readOnGoogleTranslateA11y": "Legi per Google Translate, malfermiĝas ekster Mera",
+    "translationWarning": "Partoj de ĉi tiu retejo eble restos netradukitaj."
+  },
+  "factCheck": {
+    "actionA11y": "Serĉi publikigitajn faktokontrolojn pri ĉi tiu rakonto",
+    "claimProposalTitle": "Ĉu faktokontroli ĉi tiun asertion?",
+    "actionCheckClaim": "Kontroli ĉi tiun asertion",
+    "actionCheckArticle": "Kontroli la tutan artikolon",
+    "optionWholeArticle": "La tuta artikolo",
+    "chatSeed": "Kio en ĉi tiu rakonto povas esti faktokontrolita?",
+    "chipQuickFactCheck": "Rapida faktokontrolo",
+    "quickRunning": "Serĉante en la reto…",
+    "quickAnswered": "Jen kion trovis rapida serĉo en la reto:",
+    "quickNothingFound": "La serĉo ne trovis ion pri ĉi tio. Tio ne signifas, ke ĝi estas malvera. Eble ĝi estas nova, niša, aŭ ne vaste priraportita en la reto.",
+    "quickCouldNotSearch": "Mera ne povis serĉi en la reto nun, do ĉi tio ne estas respondo. Provu denove post momento.",
+    "quickFailed": "Mera trovis iom da informo, sed ne povis fari respondon ĉi-foje. Provu denove post momento.",
+    "quickDisclaimer": "Ĉi tio estas rapida serĉo en la reto, ne kontrolo de faktokontrola organizo, kaj ĝi ne estas konservita. Por tuta kontrolo kun nomitaj fontoj, elektu \"La tuta artikolo\".",
+    "quickArticleSending": "Sendante la peton…",
+    "quickArticleRequested": "Peto sendita. Mera kontrolos la tutan artikolon, kaj la rezulto aperos sub Faktokontroloj en Biblioteko.",
+    "quickArticleFailed": "Mera ne povis konfirmi, ke la peto sukcesis. Provu denove post momento.",
+    "title": "Faktokontroloj",
+    "explainer": "Mera mem ne faktokontrolas la novaĵon. Ĝi serĉas tion, kion konataj faktokontrolaj organizaĵoj jam publikigis pri ĉi tiu temo.",
+    "checking": "Serĉante publikigitajn faktokontrolojn…",
+    "queued": "Ĉi tiu kontrolo daŭre funkcias fone. Vi povas forlasi la artikolon.",
+    "queuedHint": "Kiam ĝi pretos, la rezulto aperos ĉi tie kaj sub Faktokontroloj en Biblioteko.",
+    "stillChecking": "Ĉi tio daŭras pli longe ol kutime. Ĝi daŭre funkcias fone, do revenu poste sub Faktokontroloj en Biblioteko.",
+    "blocked": "Ĉi tiu temo ne povis esti serĉita.",
+    "checkedByRelatedNote": "Ĉi tiuj venas el serĉo per ŝlosilvortoj kaj eble temas pri alia temo. Malfermu unu por kontroli.",
+    "noCheckedBy": "Ni ne trovis publikigitan faktokontrolon pri ĉi tiu temo. Tio ne signifas, ke la temo estas malĝusta. Plej multaj temoj neniam estas faktokontrolitaj.",
+    "checkedByUnavailable": "Ni ne povis kontroli, ĉu faktokontrola organizaĵo publikigis pri ĉi tiu temo. Tio estas malsama al tio, ke neniu publikigis. Malsupre estas tio, kion la pli larĝa serĉo trovis.",
+    "searchFoundEmpty": "La serĉo ne donis sufiĉe da materialo, por ke Mera resumu ĝin ĉi tie.",
+    "organisationA11y": "Malfermi la faktokontrolon de {{organisation}}, taksitan kiel {{rating}}, en la retumilo ene de la apo",
+    "citationA11y": "Malfermi la fonton {{source}} en la retumilo ene de la apo",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Faktokontrolo petita. Kontrolu por la rezulto",
+    "actionA11yDone": "Faktokontrolo pretas. La rezulto estas montrata malsupre",
+    "claimsHeading": "Kontrolitaj asertoj",
+    "citationsHeading": "Konsultitaj fontoj",
+    "noCitations": "Ĉi tiu kontrolo citis neniujn specifajn paĝojn. Tio ne estas malsukcesa serĉo, sed traktu la resumon kun pli da zorgo.",
+    "disclaimer": "Tio estas la propra interpreto de Mera pri retserĉo, skribita de AI. Ĝi povas esti malĝusta aŭ nekompleta, do legu la fontojn antaŭ ol fidi ĝin.",
+    "dashboard": {
+      "listTitle": "Faktokontroloj",
+      "untitled": "Sen titolo",
+      "deleteA11y": "Forigi ĉi tiun faktokontrolon",
+      "openA11y": "Malfermi ĉi tiun artikolon",
+      "articleGone": "La artikolo eksvalidiĝis, do ĝi ne povas esti malfermita. La trovita faktokontrolo estas konservita ĉi tie.",
+      "couldNotCheck": "Ni ne povis kontroli, kiu publikigis pri ĉi tio. Tuŝu por vidi, kion la serĉo trovis.",
+      "noneFound": "Neniu publikigita faktokontrolo trovita"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Akordas kun fontoj",
+        "detail": "La fontoj trovitaj de la serĉo diras plejparte la samon. Tio ne estas pruvo, ke ĝi estas vera, nur ke neniu kontraŭa informo troviĝis."
+      },
+      "disputed": {
+        "label": "Fontoj malkonsentas",
+        "detail": "La serĉo trovis fontojn, kiuj kontraŭdiras partojn de ĉi tiu temo. Legu ilin kaj juĝu per via propra kapo."
+      },
+      "unsupported": {
+        "label": "Neniu subteno trovita",
+        "detail": "La serĉo trovis nenion, kio subtenas ĉi tion. Tio povas simple signifi, ke la temo estas nova aŭ nišo, kaj ne faras ĝin falsa."
+      },
+      "mixed": {
+        "label": "Parte akordas",
+        "detail": "Iuj partoj akordas kun tio, kion la serĉo trovis, kaj iuj ne. La notoj laŭ asertoj diras, kiuj."
+      },
+      "unverifiable": {
+        "label": "Ne povis konfirmi",
+        "detail": "La serĉo ne trovis sufiĉe por konfirmi aŭ kontraŭdiri ĉi tiun temon. Tio ne estas trovo, ke ĝi estas malĝusta."
+      },
+      "unknown": {
+        "label": "Ne klara respondo",
+        "detail": "La serĉo finiĝis sen konkludo, kiun ni povus resumi. La fontoj malsupre estas tio, kion ĝi rigardis."
+      }
+    },
+    "assessment": {
+      "supported": "Subtenata de fontoj",
+      "disputed": "Fontoj malkonsentas",
+      "unsupported": "Neniu subteno trovita",
+      "unverifiable": "Ne povis konfirmi",
+      "unknown": "Neklara"
+    },
+    "collapseA11y": "Kaŝi ĉi tiun faktokontrolon",
+    "expandA11y": "Montri ĉi tiun faktokontrolon",
+    "notify": {
+      "title": "Faktokontrolo pretas",
+      "bodyFound": "Faktokontrolistoj publikigis pri \"{{title}}\".",
+      "bodyNone": "Ankoraŭ neniu publikigita faktokontrolo pri \"{{title}}\".",
+      "bodyUnavailable": "Mera ne povis fini kontroli \"{{title}}\".",
+      "open": "Malfermi artikolon",
+      "bodyFoundUntitled": "Faktokontrolistoj publikigis pri la artikolo, pri kiu vi demandis.",
+      "bodyNoneUntitled": "Ankoraŭ neniu publikigita faktokontrolo pri la artikolo, pri kiu vi demandis.",
+      "bodyUnavailableUntitled": "Mera ne povis fini kontroli la artikolon, pri kiu vi demandis."
+    },
+    "panelTitle": "Faktokontrolo",
+    "publishedHeading": "Publikigitaj faktokontroloj",
+    "meraFoundHeading": "Kion Mera trovis",
+    "sourcesCount_one": "{{count}} fonto",
+    "sourcesCount_other": "{{count}} fontoj",
+    "showMoreSources": "Montri {{count}} pliajn",
+    "again": "Faru faktokontrolon denove",
+    "checkedRecently": "Lastatempe kontrolita",
+    "againHint": "Faktokontrolistoj ofte publikigas kelkajn tagojn post temo. Kontrolo denove serĉas ion novan.",
+    "share": {
+      "aiSummary": "Resumo de Mera per AI (skribita de AI, povas esti malĝusta)",
+      "sources": "Fontoj",
+      "rated": "{{organisation}} taksis ĝin kiel {{rating}}",
+      "ratedSaid": "{{organisation}} taksis ĝin kiel {{rating}}: “{{summary}}”",
+      "footer": "Kontrolita {{date}}. Dividita per {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Eldonistoj",
+    "noPublishers": "Neniu eldonisto por ĉi tiu lando",
+    "noArticlesFound": "Neniu artikolo trovita",
+    "topHeadlines": "Ĉefaj titoloj",
+    "badgeGovernment": "Registara fonto",
+    "badgeRegulator": "Oficiala agentejo"
+  },
+  "tabs": {
+    "deck": "Fluo",
+    "profile": "Profilo",
+    "settings": "Agordoj",
+    "world": "Mondo",
+    "library": "Biblioteko",
+    "you": "Vi",
+    "exploreTitle": "Esplori"
+  },
+  "swipeFeed": {
+    "askMera": "Demandu Meran",
+    "chatHandoffDislike": "Ĉi tiu temo ne plaĉis al mi: {{path}}.",
+    "chatHandoffDislikeNoPath": "Ĉi tiu temo ne plaĉis al mi. Helpu min havi malpli da similaj."
+  },
+  "explore": {
+    "serverUnavailable": "Mera ne estas atingebla nun: provu denove post momento.",
+    "searchNotSubscribed": "Serĉo postulas aktivan abonon",
+    "window": {
+      "label24": "24h",
+      "label48": "48h",
+      "a11y24": "Novaĵoj de la lastaj 24 horoj",
+      "a11y48": "Novaĵoj de la lastaj 48 horoj",
+      "label6": "6h",
+      "label12": "12h",
+      "a11y6": "Novaĵoj de la lastaj 6 horoj",
+      "a11y12": "Novaĵoj de la lastaj 12 horoj"
+    },
+    "topicFilter": {
+      "pill": "Ĉiuj",
+      "pillA11y": "Filtrilo de temoj, {{topic}}. Duobla tuŝo por ŝanĝi.",
+      "clearA11y": "Forigi filtrilon de temoj",
+      "sheetTitle": "Montri novaĵojn pri",
+      "all": "Ĉiuj temoj",
+      "fallback": "Ĉi tie nun ne estas artikoloj pri {{topic}}, do ĉi tio montras ĉiujn temojn.",
+      "count_one": "{{count}} artikolo pri {{topic}}",
+      "count_other": "{{count}} artikoloj pri {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Arto kaj distro",
+      "autos_vehicles": "Aŭtoj kaj veturiloj",
+      "beauty_fitness": "Beleco kaj fitneso",
+      "books_literature": "Libroj kaj literaturo",
+      "business_industrial": "Komerco",
+      "computers_electronics": "Komputiloj kaj elektroniko",
+      "finance": "Financo",
+      "food_drink": "Manĝaĵoj kaj trinkaĵoj",
+      "games": "Ludoj",
+      "health": "Sano",
+      "hobbies_leisure": "Ŝatokupoj kaj libertempo",
+      "home_garden": "Hejmo kaj ĝardeno",
+      "internet_telecom": "Interreto kaj telekomunikado",
+      "jobs_education": "Laboroj kaj edukado",
+      "law_government": "Politiko kaj registaro",
+      "news": "Ĝeneralaj novaĵoj",
+      "people_society": "Homoj kaj socio",
+      "pets_animals": "Dorlotbestoj kaj bestoj",
+      "real_estate": "Nemoveblaj posedaĵoj",
+      "science": "Scienco",
+      "sensitive_subjects": "Konfliktoj kaj katastrofoj",
+      "shopping": "Aĉetado",
+      "sports": "Sportoj",
+      "travel_transportation": "Vojaĝado kaj transporto"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Titoloj el la mondo",
+    "headlineSectionCountry": "Titoloj el {{country}}",
+    "nextSection": "Poste: {{title}}",
+    "sectionPrefix": "Novaĵoj pri:",
+    "emptySection": {
+      "awaiting": "Ni serĉas artikolojn pri ĉi tio. Ili aperos post la sekva ĝisdatigo.",
+      "none": "Ankoraŭ neniu artikolo ĉi tie sufiĉe kongruas por montriĝi."
+    },
+    "sectionViewAll_one": "Vidi {{count}} artikolon",
+    "sectionViewAll_other": "Vidi ĉiujn {{count}} artikolojn"
+  },
+  "feedStatus": {
+    "idle": "Ĝisdata",
+    "stage": "Stadio",
+    "cloudProgress": "Poentado en la nubo",
+    "expandA11y": "Montri detalojn pri la fluo",
+    "modeProcessing": "Ĝisdatigas vian fluon",
+    "modeError": "Problemo kun la fluo",
+    "modeLimited": "Mera jam uzis la legadon de hodiaŭ",
+    "syncDoneA11y": "Via fluo estas ĝisdata.",
+    "collapseA11y": "Kaŝi detalojn pri la fluo",
+    "deviceProgress": "Poentado en la aparato",
+    "published": "Publikigita",
+    "analysed": "Analizita",
+    "relevant": "Ĝis nun grava",
+    "lastProcessed": "Laste prilaborita",
+    "funnelPublished": "Publikigitaj hodiaŭ",
+    "funnelRead": "Legitaj de Mera",
+    "funnelKept": "Indaj por via tempo",
+    "funnelWaiting": "Atendantaj Meran",
+    "readsAgain": "Mera legos denove je {{time}}.",
+    "readsAgainOrIndividual": "Mera legos denove je {{time}}, aŭ nun per Individual.",
+    "tryNow": "Provi nun",
+    "seePlans": "Vidi planojn",
+    "readOnPhone": "Legi en ĉi tiu telefono anstataŭe",
+    "readingAgainA11y": "Mera legas denove."
+  },
+  "trackedStories": {
+    "followChatIntro": "Diru al mi, kion vi volas sekvi, kaj mi agordos tion.",
+    "emptyTitle": "Ankoraŭ neniu rakonto sekvata",
+    "title": "Sekvataj rakontoj",
+    "trackAction": "Sekvi rakonton",
+    "untrackAction": "Ĉesi sekvi",
+    "updatesBadge": "{{count}} novaj",
+    "updatesBadge_one": "{{count}} nova",
+    "updatesBadge_other": "{{count}} novaj",
+    "endedLabel": "Finita",
+    "emptyCta": "Iri al Fluo",
+    "trackChatSeed": "Mi volas sekvi ĉi tiun rakonton.",
+    "alreadyTrackingTitle": "Vi jam sekvas ĉi tion",
+    "alreadyTrackingBody": "Vi ne povas sekvi ĉi tiun rakonton dufoje. Se vi ĉesigas la sekvadon, ĉio konservita por ĝi foriĝos.",
+    "goToStoryAction": "Iri al la rakonto",
+    "removeMemberAction": "Ne parto de ĉi tiu rakonto",
+    "removeMemberConfirmTitle": "Ĉu forigi ĉi tiun artikolon?",
+    "removeMemberConfirmBody": "Ĉi tiu artikolo forigiĝos el la historio de la rakonto. Mera daŭre sekvas la rakonton mem.",
+    "timelineLoadFailed": "Ne eblis ŝargi ĉi tiun rakonton. Tiru malsupren por provi denove.",
+    "deleteFailed": "Ne eblis ĉesi sekvi ĉi tiun rakonton. Provu denove.",
+    "removeFailed": "Ne eblis forigi ĉi tiun artikolon el la rakonto. Provu denove.",
+    "emptyBodyMera": "Sekvu ion ajn: teamon, artiston, longdaŭran rakonton. Ĝi estas senpaga kaj senlima, kaj neniu AI legas sekvatajn rakontojn. Tuŝu la butonon de Mera por komenci.",
+    "followedSince": "Sekvata ekde {{date}}",
+    "learnAbout": "Lerni pri Rakontoj",
+    "nextNote": "Mera aldonas novajn raportojn ĉi tie dum la rakonto evoluas.",
+    "stopFollowing": "Ĉesi sekvi",
+    "stopFollowingConfirmBody": "Mera ĉesas aldoni raportojn ĉi tie kaj forigas tion, kion ĝi konservis por ĉi tiu rakonto.",
+    "stopFollowingConfirmTitle": "Ĉu ĉesi sekvi ĉi tiun rakonton?",
+    "updatedAgo": "ĝisdatigita {{time}}",
+    "articlesCount_one": "{{count}} artikolo",
+    "articlesCount_other": "{{count}} artikoloj",
+    "cardTitle": "Elektu rakontojn por sekvi",
+    "moreOptions": "Pliaj eblecoj",
+    "moreOptionsLoading": "Serĉas pliajn eblecojn",
+    "moreOptionsAdded_one": "Aldonis 1 plian eblecon",
+    "moreOptionsAdded_other": "Aldonis {{count}} pliajn eblecojn",
+    "moreOptionsNone": "Neniu nova eblo por ĉi tiu rakonto",
+    "moreOptionsFailed": "Ne eblis ŝargi pliajn eblecojn. Provu denove.",
+    "follow": "Sekvi",
+    "followTicked_one": "Sekvi 1 rakonton",
+    "followTicked_other": "Sekvi {{count}} rakontojn",
+    "tryAgain": "Provu denove",
+    "rowFollowing": "Sekvante",
+    "rowAlready": "Jam sekvata",
+    "rowFailed": "Ne eblis sekvi",
+    "followingAll_one": "Sekvante 1 temon",
+    "followingAll_other": "Sekvante {{count}} temojn",
+    "followingSome_one": "Sekvante {{done}} el {{count}} temo",
+    "followingSome_other": "Sekvante {{done}} el {{count}} temoj",
+    "followFailedAll": "Ne eblis sekvi ĉi tiujn temojn. Kontrolu vian konekton kaj provu denove.",
+    "optionsExpired": "La elektoj eksvalidiĝis",
+    "followingBusy": "Sekvante…",
+    "seeFollowedStories": "Vidi sekvatajn temojn",
+    "wideNetLine": "Kelkaj artikoloj ĉi tie eble ne taŭgas.",
+    "wideNetTitle": "Kelkaj artikoloj eble ne taŭgas",
+    "wideNetBody": "Mera serĉas larĝe, do kelkaj artikoloj ĉi tie eble estas nur malforte rilataj. Ni preferas montri al vi unu pli ol maltrafi unu, kiu gravas.",
+    "wideNetRemove": "Por forigi unu, malfermu ĝian menuon kaj elektu {{action}}.",
+    "wideNetShowLess": "Montri malpli",
+    "composerPlaceholder": "Kion mi devus atenti?",
+    "followCardLine": "Ĉi tio taugas por sekvi. Marku tion, kion vi volas, kaj novaj artikoloj aperos en Sekvataj temoj.",
+    "addToProfile": "Aldoni al mia profilo anstataŭe",
+    "impactQuestion": "Antaŭ ol mi aldonas ĝin, kiel ĝi influas vin? La AI de Mera uzas tion por kalkuli, kiom grava artikolo estas por vi. Se ĝi ne tuŝas vin persone, mi rekomendas simple sekvi ĝin kiel temon.",
+    "addAnyway": "Aldoni tamen",
+    "addedToProfile": "Aldonite al via profilo",
+    "optionAsWritten": "{{phrase}}, kiel vi skribis",
+    "optionSpellingFixed": "{{phrase}}, kun korektita literumo",
+    "regenerateWithWeb": "Regeneri per retserĉo",
+    "regenerateLoading": "Serĉante novajn elektojn en la reto",
+    "regenerateDone": "Elektoj ĝisdatigitaj el la reto"
+  },
+  "notificationCenter": {
+    "title": "Sciigoj",
+    "empty": "Vi estas ĝisdate",
+    "dailyLimitTitle": "Mera jam uzis la hodiaŭan legadon",
+    "dailyLimitBody": "Mera denove legas por vi post la ĉiutaga reŝargo.",
+    "emptyBody": "Ĉio, kio postulas vian atenton, kiel profila purigado aŭ demando de Mera, aperos ĉi tie.",
+    "settingsLink": "Sciigaj agordoj",
+    "help": {
+      "title": "Pri sciigoj",
+      "body": "Mera lasas notojn ĉi tie pri via fluo, kiel kontrolo de fakto, kiun vi petis, kiu estas preta, via ĉiutaga agordo de la fluo, konsiloj por purigi aŭ agordi vian profilon, kaj demandoj de la teamo de Mera. Ili estas konservataj nur en ĉi tiu telefono dum 90 tagoj, kaj punkto signifas, ke io estas nelegita. Sciigoj pri novaĵoj ne aperas ĉi tie. Vi agordas iliajn horojn en Agordoj, sub Sciigoj."
+    },
+    "ageNow": "nun",
+    "ageMinutes": "{{n}}m",
+    "ageHours": "{{n}}h",
+    "ageDays": "{{n}}t",
+    "update": {
+      "availableTitle": "Ĝisdatigo pretas",
+      "availableBody": "Rekomencu nun, aŭ Mera ĝisdatiĝos la venontan fojon, kiam vi malfermos ĝin.",
+      "restart": "Rekomenci",
+      "updatedTitle": "Mera ĝisdatiĝis",
+      "updatedBody": "Tuŝu por vidi, kio estas nova.",
+      "notesTitle": "Kio estas nova",
+      "notesEmpty": "Riparoj kaj plibonigoj.",
+      "seeWhatsNew": "Vidi kio estas nova",
+      "heldDraft": "Sendu aŭ forigu tion, kion vi tajpis, poste tuŝu Rekomenci.",
+      "heldReply": "Mera estos preta rekomenci kiam ĉi tiu respondo finiĝos.",
+      "heldBusy": "Finu tion, kion vi faras, poste tuŝu Rekomenci.",
+      "storyGone": "Tiu temo ne plu disponeblas.",
+      "publicationGone": "Tiu gazeto ne plu disponeblas.",
+      "notNow": "Ne nun"
+    },
+    "rowUnreadA11y": "{{title}}, nelegita, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "alia lingvo",
+    "showOriginal": "Montri originalon",
+    "showTranslation": "Montri tradukon"
+  },
+  "onboarding": {
+    "stepOf": "Paŝo {{current}} el {{total}}",
+    "notificationsOn": "Sciigoj estas ŝaltitaj",
+    "turnOn": "Ŝalti sciigojn",
+    "sourcesFind": "Trovi gazeton",
+    "homeChip": "Mi loĝas en {{country}}",
+    "homeChipThe": "Mi loĝas en {{country}}",
+    "v2": {
+      "top": {
+        "back": "Reen",
+        "step": "Paŝo {{current}} el {{total}}",
+        "skip": "Preterpasi",
+        "hideKeyboard": "Kaŝi klavaron",
+        "continue": "Daŭrigi"
+      },
+      "country": {
+        "sentence": "Mi loĝas en {blank}",
+        "field": "Lando",
+        "noMatch": "Neniu lando trovita",
+        "saveFailed": "Ne eblis konservi vian landon. Provu denove."
+      },
+      "follow": {
+        "sentence": "Mi volas sekvi {blank}",
+        "field": "Temo por sekvi",
+        "pickOne": "Elektu la unu, kiun vi celas.",
+        "saveFailed": "Ne eblis sekvi tion. Provu alian.",
+        "sentenceMore": "Ni aldonu ankoraŭ unu. Mi volas sekvi {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Proponite de Mera",
+        "sentence": "Pri mi: {blank}",
+        "field": "Fakto pri vi",
+        "saveFailed": "Ne eblis konservi ĉi tiun faktron. Provu denove.",
+        "sentenceMore": "Ni aldonu ankoraŭ unu. Pri mi: {blank}"
+      },
+      "sources": {
+        "sentence": "Gazetoj, kiujn mi fidas {blank}",
+        "field": "Gazeto, kiun vi legas",
+        "cantFind": "Ĉu vi ne trovas gazeton, kiun vi legas? Novaj aldoniĝas ĉiam, kaj vi povas peti unu en la apo.",
+        "pickA11y": "Aldoni {{name}} al viaj fontoj",
+        "unpickA11y": "Forigi {{name}} el viaj fontoj",
+        "placeholder": "gazeto"
+      },
+      "notify": {
+        "sentence": "Memorigu min kapti miajn novaĵojn je",
+        "add": "Aldoni",
+        "addA11y": "Aldoni horon",
+        "remove": "Forigi {{time}}",
+        "hour": "Horo",
+        "denied": "Sciigoj estas malŝaltitaj por Mera News en la agordoj de via telefono.",
+        "chipA11y": "{{time}}, redakti",
+        "chipEditingA11y": "{{time}}, redaktante"
+      },
+      "news": {
+        "world": "Kelkaj titoloj el {{place}}",
+        "retry": "Provu denove",
+        "reading": "Mera legas",
+        "stillReading": "Mera ankoraŭ legas. La kialoj aperos en via Fluo.",
+        "moreInFeed": "Pli da novaĵoj por vi en via Fluo.",
+        "readLater": "Vi povas legi ĉi tion kaj pli, kiam vi finos la enkondukon.",
+        "aroundWorld": "ĉirkaŭ la mondo",
+        "heading": "Kelkaj ĉeftitoloj",
+        "fetching": "Alportante novaĵojn",
+        "scoring": "Taksante artikolojn",
+        "reasons": "Skribante kialojn",
+        "worldIntro": "Jen kiel aperos viaj novaĵoj.",
+        "watchingStory": "Mera daŭre observos ĉi tiun rakonton por vi.",
+        "watchingNews": "Mera daŭre observos la novaĵojn por vi."
+      },
+      "followIntro": {
+        "line": "Ni komencu per sekvado de rakonto, mi trovos ĉiun artikolon, kiu kongruas kun ĝi, kie ajn ĝi estas publikigita.",
+        "continue": "Daŭrigi"
+      },
+      "moments": {
+        "firstFollow": "Mirinde, vi sekvis vian unuan rakonton!",
+        "firstFact": "Mirinde, vi aldonis vian unuan fakton!",
+        "secondFollow": "Mirinde, vi sekvis vian duan rakonton!",
+        "secondFact": "Mirinde, vi aldonis vian duan fakton!"
+      },
+      "factsIntro": {
+        "line": "Por trovi gravajn novaĵojn, kiujn vi ankoraŭ ne serĉas, ni aldonu kelkajn faktojn pri vi.",
+        "continue": "Daŭrigi"
+      },
+      "recap": {
+        "line": "Mirinde! Vi sekvis {{stories}} kaj aldonis {{facts}}. Por aldoni pliajn faktojn aŭ sekvi pliajn rakontojn, tuŝu la butonon Mera ie ajn en la aplikaĵo. Nun ni faru vian sperton eĉ pli persona.",
+        "stories_one": "{{count}} rakonto",
+        "stories_other": "{{count}} rakontoj",
+        "facts_one": "{{count}} fakto",
+        "facts_other": "{{count}} faktoj",
+        "continue": "Daŭrigi"
+      },
+      "topics": {
+        "line": "Mera spuros ĉi tiujn por vi",
+        "thinking": "Mera serĉas temojn"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Sciigoj",
+    "permissionDenied": "Se vi antaŭe malpermesis sciigajn permesojn, vi devos ŝalti ilin en la agordoj de via aparato.",
+    "openDeviceSettings": "Malfermi agordojn de aparato",
+    "loadFailedTitle": "Ŝargado malsukcesis",
+    "loadFailedDescription": "Ne eblis ŝargi la agordojn de sciigoj.",
+    "permissionRequiredTitle": "Permeso necesas",
+    "permissionRequiredDescription": "Bonvolu ŝalti sciigojn en la agordoj de via aparato, sub Mera.",
+    "setupFailedTitle": "Agordado malsukcesis",
+    "setupFailedDescription": "Ne eblas registriĝi por puŝsciigoj. Bonvolu provi denove.",
+    "enabledTitle": "Sciigoj ŝaltitaj",
+    "enabledDescription": "Vi nun ricevos personigitajn novaĵajn ĝisdatigojn!",
+    "disabledTitle": "Sciigoj malŝaltitaj",
+    "disabledDescription": "Vi ne plu ricevos puŝsciigojn.",
+    "updateFailedTitle": "Ĝisdatigo malsukcesis",
+    "updateFailedDescription": "Ne eblis malŝalti sciigojn. Bonvolu provi denove.",
+    "saveFailedTitle": "Konservado malsukcesis",
+    "saveFailedDescription": "Ne eblis konservi viajn preferojn. Bonvolu provi denove.",
+    "savedInline": "Konservita",
+    "selectedLabel": "Elektita",
+    "format24h": "24h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Fakto forigita",
+    "factRemovedBody": "Mera ne trovis novaĵajn temojn por \"{{statement}}\", do ĝi forigis ĉi tiun faktoon. Ĝi ne plu estos uzata en babilado aŭ en via Fluo. Vi povas aldoni ĝin denove per alia formulo.",
+    "factRemovedAction": "Aldoni denove",
+    "factRemovedDraft": "Memoru pri mi ĉi tion: {{statement}}"
+  },
+  "language": {
+    "title": "Lingvo",
+    "restartRequired": "Necesas rekomenci la aplikaĵon",
+    "restartDescription": "La aplikaĵo devas rekomenciĝi por apliki la ŝanĝon de lingvo.",
+    "restart": "Rekomenci nun",
+    "later": "Poste",
+    "translationUnavailableTitle": "Traduko ne haveblas",
+    "translationUnsupportedOnThisIos": "Via versio de iOS ne povas traduki en la {{language}}, do estas montrata la angla. Ĝisdatigo de iOS ebligos ĝin.",
+    "switchingCancel": "Ĉesi ŝanĝi lingvon",
+    "switchFailedTitle": "Ne eblis ŝanĝi al {{language}}",
+    "switchFailedBody": "La tradukpako por la {{language}} ne povis esti preparita, do vi ankoraŭ uzas la {{previous}}. Ĝi eble ankoraŭ elŝutiĝas. Provu denove post momento.",
+    "switchTimedOutBody": "Preparado de la {{language}} daŭras tro longe, do vi ankoraŭ uzas la {{previous}}. La elŝuto eble finiĝos en la fono. Provu denove baldaŭ.",
+    "switchUnsupportedBody": "Ĉi tiu versio de iOS ne povas traduki en la {{language}}, do vi ankoraŭ uzas la {{previous}}.",
+    "switchDeviceUnsupportedBody": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en iun ajn lingvon, do la aplikaĵo uzas la anglan. La {{language}} lasus artikolojn netradukitaj.",
+    "translationUnavailableOnThisDevice": "Ĉi tiu aparato ne povas traduki novaĵartikolojn en la {{language}}. Montrata estas la angla anstataŭe.",
+    "phoneGuideBody": "Ĉu ne eblas traduki artikolojn en vian lingvon? Unue aldonu la lingvon en la agordoj de via telefono.",
+    "phoneGuideWatch": "Spekti"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Kontroli atestadon",
+    "attestationVerifyButton": "Lanĉi kontrolon",
+    "attestationVerifying": "Kontrolante…",
+    "attestationRerun": "Lanĉi denove",
+    "attestationVerdictFailed": "Kontrolo malsukcesis",
+    "attestationVerdictIncomplete": "Parte kontrolita",
+    "attestationVerdictVerified": "Kontrolita",
+    "attestationVerdictFailedDetail": "Io ne kontrolis bone. Viaj datumoj ankoraŭ estas ĉifritaj, sed la aparataro ne povis esti konfirmita.",
+    "attestationVerdictIncompleteDetail": "Ĉiu kontrolo, kiun ni faras, trapasis. Kelkaj kontroloj ne estas faritaj entute, kaj ili estas listigitaj sube kiel ne kontrolitaj.",
+    "attestationError": "Ne eblis akiri atestan raporton. Kontrolu vian konekton kaj provu denove.",
+    "attestationNotRunYet": "Ankoraŭ ne lanĉita.",
+    "attestationFailOpenNotice": "Ĉi tiuj rezultoj montriĝas por travidebleco kaj ankoraŭ ne blokas ion.",
+    "attestationCheckQuoteStructure": "La citaĵo estas bone formita Intel TDX",
+    "attestationCheckReportDataKey": "Ĉifra ŝlosilo enmetita ene de la citaĵo",
+    "attestationCheckFreshness": "La citaĵo estas freŝa (ne reludo)",
+    "attestationCheckSigningAlgo": "La subskribalgoritmo kongruas kun la ŝlosilo",
+    "attestationCheckQeReportSignature": "Citada enklavo subskribita de Intel",
+    "attestationCheckAttestationKeyBinding": "Subskriba ŝlosilo ligita al la citada enklavo",
+    "attestationCheckQuoteSignature": "La subskribo de la citaĵo estas valida",
+    "attestationCheckPckChain": "La atestilĉeno de Intel estas valida",
+    "attestationCheckRootCaPin": "La ĉeno alkroĉiĝas al la radiko-atestilo de Intel",
+    "attestationCheckTcbStatus": "La nivelo de platformaj ĝisdatigoj estas aktuala",
+    "attestationCheckGpuAttestation": "Atestado de GPU",
+    "attestationNotCheckedLabel": "ne kontrolita",
+    "attestationGpuNotice": "La subskribita rezulto de NVIDIA montras, ke veraj GPU de NVIDIA respondis al ĉi tiu kontrolo. Ĝi ne montras, ke tiuj GPU estas konektitaj al la sekura aparataro.",
+    "attestationScopeNotice": "Ĉi tio kontrolas la nubajn AI, kiujn Mera uzas nun. Trapaso ĉi tie ne kovras ĉiun peton, kiun Mera faras.",
+    "title": "Mera Protokolo",
+    "webSearchTitle": "Retserĉo en babilado",
+    "extractedMetadataPanelHeading": "Eltiritaj metadatenoj",
+    "extractedMetadataEventTypeLabel": "Speco de okazaĵo",
+    "extractedMetadataPlacesLabel": "Lokoj",
+    "extractedMetadataEntitiesLabel": "Entoj",
+    "extractedMetadataCaption": "AI eltirita, ne kontrolita fakto",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15-peceto aŭ pli nova",
+    "modeUpdatedOnDeviceTitle": "Ŝanĝite al en la telefono",
+    "modeUpdatedOnDeviceDescription": "Mera AI nun funkcias en via telefono. Novaĵoj ankoraŭ venas de la serviloj de Mera.",
+    "modeUpdatedCloudTitle": "Ŝanĝite al nubo",
+    "modeUpdatedCloudDescription": "Mera Protokolo nun uzas nubajn konkludojn ĉifritajn de fino al fino.",
+    "settingUpdateFailedTitle": "Ĝisdatigo malsukcesis",
+    "settingUpdateFailedDescription": "Ne eblis ĝisdatigi la prilaboran reĝimon. Bonvolu provi denove.",
+    "deleteFailedTitle": "Ne eblis forigi",
+    "deleteFailedDescription": "La modelo ne estis forigita. Provu denove.",
+    "loadFailedDescription": "Ne eblis ŝargi la agordojn de Mera Protokolo.",
+    "loadFailedTitle": "Ŝargado malsukcesis",
+    "speedTitle": "Rapido en ĉi tiu aparato",
+    "speedResetNote": "Mezurita dum via lasta sinkronigo. Forviŝiĝas kiam la app rekomenciĝas.",
+    "bgRefreshTitle": "Fona aktualigo",
+    "bgRefreshCloudIos": "Mera ricevas novajn artikolojn dum la app estas fermita kaj komencas vicigi ilin por vi. Via telefono decidas kiam tio okazas. Ĝi eble ne funkcios en Malalta Energio-reĝimo aŭ kiam Fona Aktualigo de Apo estas malŝaltita. Ĝi uzas iom da baterio kaj datumoj, kaj parton de la ĉiutaga legado de Mera por vi. Ĉi tio ne ŝanĝas Savkopiojn. Nenio estas dividita preter tio, kion Mera jam uzas kiam la app estas malfermita.",
+    "bgRefreshCloudAndroid": "Mera ricevas novajn artikolojn dum la app estas fermita kaj komencas vicigi ilin por vi. Via telefono decidas kiam tio okazas. Ĝi eble ne funkcios kiam Ŝparado de Energio estas ŝaltita. Ĝi uzas iom da baterio kaj datumoj, kaj parton de la ĉiutaga legado de Mera por vi. Ĉi tio ne ŝanĝas Savkopiojn. Nenio estas dividita preter tio, kion Mera jam uzas kiam la app estas malfermita.",
+    "bgRefreshOnDevice": "Mera ricevas novajn artikolojn dum la app estas fermita. Via telefono vicigas ilin kiam vi malfermas la app. Ĝi uzas iom da baterio kaj datumoj. Ĉi tio ne ŝanĝas Savkopiojn.",
+    "cantRun": "Ĉi tiu telefono ne povas ĝin funkciigi",
+    "chatGroup": "Babilo",
+    "encrypted": "Ĉifrita. Mera ne povas legi ĝin.",
+    "webSearchShort": "Nur la serĉvortoj forlasas vian telefonon, per la servilo de Mera. La serĉmotoro neniam scias kiu vi estas.",
+    "whileClosed": "Dum Mera estas fermita",
+    "modelRowReady": "{{name}}, {{size}}, elŝutita",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licenco: Apache 2.0",
+    "downloadAction": "Elŝuti ({{size}})",
+    "downloadingOf": "Elŝutante {{done}} el {{total}} GB",
+    "cancelDownloadAction": "Nuligi elŝuton",
+    "tryAgain": "Provi denove",
+    "cellularTitle": "Ĉu elŝuti per poŝtelefona datumo?",
+    "cellularBody": "Ĉi tio uzas {{size}} da datumo.",
+    "cellularConfirm": "Elŝuti",
+    "cellularWait": "Atendi Wi-Fi",
+    "freeUpToDownload": "Liberigu {{size}} por elŝuti.",
+    "errorFinish": "La elŝuto ne finiĝis. Provu denove.",
+    "errorFile": "Parto de la elŝuto ne alvenis ĝuste. Provu denove.",
+    "errorSpace": "Ne sufiĉas spaco. Liberigu {{size}} kaj provu denove.",
+    "speedRanking": "Vicigo: {{seconds}} s por artikolo",
+    "speedNotes": "Kialoj: {{seconds}} s por artikolo",
+    "nativeDeviceNotEligible": "Ĉi tiu telefono ne subtenas {{name}}.",
+    "nativeNotEnabled": "Ŝaltu {{name}} en Agordoj por uzi ĝin.",
+    "nativeNotReady": "{{name}} ankoraŭ prepariĝas. Provu poste.",
+    "nativeAppLanguage": "{{name}} ankoraŭ ne subtenas la nunan lingvon de Mera.",
+    "nativeDeviceLanguage": "{{name}} ankoraŭ ne subtenas la lingvon de ĉi tiu telefono.",
+    "nativeOsTooOld": "{{name}} bezonas pli novan version de la programaro de ĉi tiu telefono.",
+    "nativeUnknown": "{{name}} nun ne estas disponebla.",
+    "speedLoad": "Ŝargotempo: {{seconds}} s",
+    "speedRefused_one": "{{name}} rifuzis {{count}} peton",
+    "speedRefused_other": "{{name}} rifuzis {{count}} petojn",
+    "modelsWaitingNative": "Mera uzas Privatan nubon ĝis {{name}} estas preta.",
+    "relevanceTitle": "Mera modelo de graveco",
+    "modelQueued": "Atendas elŝuton",
+    "deleteModelTitle": "Ĉu forigi {{name}}?",
+    "deleteRelevanceBody": "Ĉi tio forigas ĝin ({{size}}) el ĉi tiu telefono. Mera uzos Privatan nubon.",
+    "nativeNeedsUpdate": "{{name}} bezonas sisteman ĝisdatigon. Serĉu ĝisdatigojn en Agordoj.",
+    "builtInReady": "Preta en ĉi tiu telefono",
+    "builtInRequirement": "{{name}} en ĉi tiu telefono",
+    "notesGroup": "Kialoj",
+    "skipNotesTitle": "Preterpasi kialojn",
+    "skipNotesHelp": "Mera vicigas viajn novaĵojn sen skribi kial ĉiu artikolo estas en via Fluo. Novaj artikoloj aperas pli rapide.",
+    "fallbackNoticeTitle": "Mera nun uzas Privatan nubon",
+    "fallbackNoticeBody": "En ĉi tiu telefono ne estas disponebla nun. Malfermu Agordojn, poste Mera Protokolon, por vidi kial.",
+    "howRuns": "Kiel Mera funkcias",
+    "helpLabel": "Pri {{topic}}",
+    "inUseCloud": "Mera uzas Privatan nubon ĝis ĉi tio estos agordita.",
+    "onPhoneIntro": "Mera AI funkcias en ĉi tiu telefono, kun nelimigita legado.",
+    "stepModelTitle": "Mera AI por ĉi tiu telefono",
+    "stepOnTitle": "Funkciu en ĉi tiu telefono",
+    "stepChatTitle": "Babilo kun Mera",
+    "turnOn": "Ŝalti",
+    "chatInCloudTitle": "Uzi Privatan nubon por babilo",
+    "chatInCloudNote": "Pli kapabla modelo por babilo, kun retserĉo kaj faktokontroloj. Ĝi funkcias en Privata nubo, ĉifrite, do Mera ne povas legi ĝin. Via fluo restas en ĉi tiu telefono.",
+    "webSearchLine": "Nur la serĉvortoj forlasas vian telefonon.",
+    "helpWebSearchOff": "Se vi malŝaltas ĉi tion, Babilo kun Mera ne serĉos en la reto.",
+    "skipNotesLine": "Novaj artikoloj aperas pli rapide.",
+    "bgRefreshLine": "Ricevas novajn artikolojn dum Mera estas fermita.",
+    "cantRunHelpTitle": "Kion Sur ĉi tiu telefono bezonas",
+    "cantRunHelpIntro": "Sur ĉi tiu telefono bezonas ĉiujn ĉi tiujn. Mera daŭre funkcios en Privata nubo.",
+    "thisPhoneValue": "Ĉi tiu telefono: {{value}}",
+    "checkMet": "plenumita",
+    "checkNotMet": "neplenumita",
+    "helpModesCloud": "Privata nubo: Mera AI funkcias en sekuraj serviloj, ĉifrite, do Mera ne povas legi viajn datumojn. Via abono difinas kiom Mera legas ĉiutage.",
+    "helpModesPhone": "En ĉi tiu telefono: Mera AI funkcias en via telefono, kaj legado estas nelimigita. Novaĵoj ankoraŭ venas de la serviloj de Mera. Ĉi tio estas en Beta.",
+    "helpModesVerify": "Kontrolo de atestado kontrolas la subskribon de Intel en la raporto de la nubo, kaj ke viaj datumoj estas ĉifritaj per la ŝlosilo en tiu raporto.",
+    "attestationCheckDeployedSoftware": "Prokurilo kongruas kun la publika agordo de NEAR",
+    "attestationDeployedSoftwareNotice": "Ĉi tio montras kiun prokuran bildon NEAR diras ke ĝi instalis. Ĝi ne montras kion tiu programaro faras kun viaj datumoj.",
+    "attestationStatusPassed": "trapasita",
+    "attestationStatusFailed": "malsukcesis",
+    "attestationModelError": "Ne eblis akiri la raporton de ĉi tiu modelo.",
+    "attestationDetailsTitle": "Detaloj",
+    "attestationDetailCheckedAt": "Kontrolita je",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Ĉifra ŝlosilo",
+    "attestationDetailAlgorithm": "Algoritmo",
+    "attestationDetailComposeHash": "Compose-haketaĵo",
+    "attestationDetailOsImageHash": "OS-bilda haketaĵo (raportita, ne kontrolita)",
+    "attestationDetailPatchLevel": "Ĝisdatigonivelo de la platformo",
+    "attestationDetailGpuCount": "GPU-oj",
+    "attestationDetailProxyImage": "Procura bildo",
+    "attestationDetailComposeFile": "Compose-dosiero",
+    "attestationDetailComposeTag": "Compose-etikedo",
+    "attestationDetailComposeCommit": "Compose-kommito",
+    "attestationCopyDetails": "Kopii detalojn",
+    "attestationCopied": "Kopiite",
+    "providers": {
+      "openA11y": "Malfermi la retejon de {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Eksporti legohistorion",
+    "exportHistoryDescription": "Lastaj 30 tagoj kiel JSON: artikoloj, publikigoj kaj averaĝa tempo de publikigo ĝis legado",
+    "exportHistorySubject": "Mia legohistorio de Mera (JSON)",
+    "exporting": "Eksportiĝas…",
+    "exportHistoryEmptyTitle": "Ankoraŭ nenio por eksporti",
+    "exportHistoryEmptyDescription": "Vi ne legis iujn artikolojn en la lastaj 30 tagoj.",
+    "factsModalDescription": "Forigas la faktojn, kiujn vi aldonis, kaj la temojn generitajn el ili. Lokoj konservitaj kun viaj faktoj ankaŭ foriĝas. Lokoj, kiujn vi aldonis permane, restas. Viaj faktoj estas konservitaj en ĉi tiu aparato, ne en la serviloj de Mera. Temfrazoj sendiĝas kiam vi alportas novaĵojn kaj konserviĝas en niaj serviloj sen uzantidentigilo, do nenio tie registras, ke ili estis viaj. Via artikolfluo ankaŭ foriĝas, ĉar ĝi konstruiĝas el ĉi tiuj temoj.",
+    "viewingHistoryModalDescription": "Forigas la lokan protokolon de artikoloj, kiujn vi malfermis. La karto \"Publikigoj, kiujn vi legis\" en la langeto Fontoj kaj la historio laŭ publikigo returniĝos al malplena. Historiitaj rakontoj povas denove aperi en via Fluo. Nenio alia estas trafita, kaj neniuj serviloj datumoj estas tuŝitaj, ĉar la serviloj de Mera neniam havis ĉi tiujn datumojn.",
+    "deletedTitle": "Datumoj forigitaj",
+    "deletedDescription": "La elektitaj datumoj estis sukcese forigitaj.",
+    "errorTitle": "Eraro",
+    "errorDescription": "Malsukcesis forigi la datumojn. Bonvolu provi denove.",
+    "keeps": {
+      "title": "Kion Mera konservas pri vi",
+      "plan": "Via abono. Fakturaj registroj de App Store aŭ Google Play konserviĝas tiom longe kiom la leĝo postulas.",
+      "signInRecordIos": "Ensaluta registro por ĉi tiu telefono, forigita kune kun via konto. La kontrolo de Apple, ke ĉi tio estas la vera aplikaĵo, ne konserviĝas.",
+      "signInRecordAndroid": "Ensaluta registro por ĉi tiu telefono, ne la identigilo de via telefono, forigita kune kun via konto. La kontrolo de Google, ke ĉi tio estas la vera aplikaĵo, ne konserviĝas.",
+      "signInRecordGeneric": "Ensaluta registro por ĉi tiu telefono, forigita kune kun via konto. La kontrolo de Apple aŭ Google, ke ĉi tio estas la vera aplikaĵo, ne konserviĝas.",
+      "usage": "Kiom da ĉifrita teksto Mera sendis por esti legita por vi ĉiutage kaj en kiom da petoj (neniam la teksto mem), kiom da artikoloj estis senditaj al ĉi tiu telefono ĉiutage, kiam vi atingis la ĉiutagan legadon de via abono, kaj kiujn tagojn vi uzis Mera. Konserviĝas dum 90 tagoj. Ensalutoj ne konservas IP-adreson aŭ detalojn pri retumilo.",
+      "topics": "Temfrazoj, konservitaj nur laŭ sia teksto sen io ligi ilin al vi, kaj forigitaj post 14 tagoj sen uzo.",
+      "privacyLink": "Legi la privatecan politikon"
+    },
+    "backupHint": "Ĉifrita kopio, por ke nova telefono ne komenciĝu de nulo",
+    "clearHistoryHint": "En ĉi tiu telefono",
+    "clearHistoryTitle": "Forigi legohistorion",
+    "clearProfileHint": "Viaj faktoj, iliaj temoj kaj la lokoj konservitaj kun ili",
+    "clearProfileTitle": "Forigi profilon",
+    "deleteAccountHint": "Via konto kaj ĉio, kion Mera konservas en ĉi tiu telefono. Abono en la butiko daŭre funkcias ĝis vi nuligas ĝin en App Store aŭ Google Play. Ĉi tio ne povas esti malfarita.",
+    "deleteGroup": "Forigi",
+    "exportHint": "Lastaj 30 tagoj, kiel JSON",
+    "intro": "Sekurkopii tion, kion Mera konservas en ĉi tiu telefono, rigardi ĝin, porti ĝin kun vi aŭ forigi ĝin.",
+    "lookAndTake": "Rigardi kaj preni",
+    "askBeforeTopicDelete": "Demandi antaŭ forigo de temo",
+    "askBeforeTopicDeleteHint": "Mera demandas vin konfirmi ĉiufoje kiam vi forigas temon el unu el viaj faktoj.",
+    "exportHistoryWindowNote_one": "Ĉi tiu eksporto kovras nur la lastan {{count}} tagon de legado. Pli malnovaj eroj foriĝas el ĉi tiu aparato aŭtomate kaj neniam estis senditaj al la serviloj de Mera.",
+    "exportHistoryWindowNote_other": "Ĉi tiu eksporto kovras nur la lastajn {{count}} tagojn de legado. Pli malnovaj eroj foriĝas el ĉi tiu aparato aŭtomate kaj neniam estis senditaj al la serviloj de Mera.",
+    "meterTitle": "Datumoj en ĉi tiu telefono",
+    "meterLine": "Mera uzas {{used}}. {{free}} libera en ĉi tiu telefono.",
+    "meterUsedOnly": "Mera uzas {{used}}.",
+    "meterDatabase": "Artikoloj kaj profilo",
+    "meterBackup": "Sekurkopio"
+  },
+  "backup": {
+    "title": "Sekurkopio",
+    "errorTitle": "Io misfunkciis",
+    "errorDescription": "Tio ne funkciis. Kontrolu vian konekton kaj provu denove.",
+    "working": "Laboras…",
+    "continue": "Daŭrigi",
+    "offDescription": "Ĉifrita kopio de via profilo, konservitaj artikoloj kaj historio, por ke nova telefono ne komenciĝu de nulo. Nur via reakira kodo malfermas ĝin.",
+    "adoptTitle": "Enigu vian reakiran kodon",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Tiu kodo ne estas ĝusta",
+    "codeWrong": "Kontrolu ĝin denove. Ĉiu signo gravas krom spacetoj kaj majuskloj.",
+    "codeTitle": "Via reakira kodo",
+    "codeDescription": "Skribu ĉi tion kaj konservu ĝin en sekura loko. Ĝi estas la sola afero, kiu povas malfermi vian sekurkopion. Se vi perdas ĝin, neniu povas rehavigi viajn datumojn, inkluzive de ni.",
+    "shareCode": "Dividi aŭ konservi la kodon",
+    "codeSaved": "Mi konservis mian reakiran kodon",
+    "whereTitle": "Kie konservi ĝin",
+    "whereDescription": "La kopio estas ĉifrita ambaŭ manieroj. Ĉi tio nur decidas, kiu stokas ĝin.",
+    "icloud": "iCloud",
+    "icloudReady": "Uzas vian iCloud-stokadon",
+    "icloudUnavailable": "Ensalutu en iCloud en ĉi tiu aparato por uzi tion",
+    "icloudHiddenFolder": "En la privata iCloud-stokado de ĉi tiu aplikaĵo, ne en viaj iCloud Drive-dosieroj",
+    "drive": "Google Drive",
+    "driveReady": "Uzas vian Google Drive-stokadon",
+    "driveConnect": "Tuŝu por konekti vian Google-konton",
+    "driveHiddenFolder": "En la kaŝita aplikaĵstokado de Drive. Vi ne vidos ĝin inter viaj dosieroj, nur sub Drive-agordoj, Administri aplikaĵojn.",
+    "driveFailedTitle": "Ne eblis konekti Google Drive",
+    "driveFailed": "Google ne povis ensalutigi vin. Provu denove post momento.",
+    "driveMisconfigured": "Google-ensaluto ne estas agordita por ĉi tiu versio de la aplikaĵo.",
+    "drivePlayServices": "Ĉi tiu aparato bezonas ĝisdatigitajn Google Play-servojn por uzi Drive.",
+    "whenTitle": "Kiom ofte",
+    "cadence": {
+      "off": "Malŝaltita",
+      "daily": "Ĉiutage",
+      "weekly": "Ĉiusemajne",
+      "manual": "Nur kiam mi tuŝas"
+    },
+    "cadenceHint": {
+      "daily": "Ĉirkaŭ unufoje tage, kutime dum la nokto",
+      "weekly": "Ĉirkaŭ unufoje semajne, kutime dum la nokto",
+      "manual": "Nenio funkcias memstare"
+    },
+    "statusProvider": "Sekurkopiante al {{provider}}",
+    "statusLast": "Lasta sekurkopio {{when}}",
+    "statusNever": "Neniu sekurkopio konservita ankoraŭ",
+    "statusStale": "Via lasta sekurkopio havas {{days}} tagojn. Konservu novan kopion.",
+    "runNow": "Sekurkopii nun",
+    "runNowHint": "Uzu tion, se la aŭtomata sekurkopio ne funkciis",
+    "restore": "Restarigi el sekurkopio",
+    "restoreEmpty": "Neniu sekurkopio troviĝis ĉi tie. Se vi antaŭe uzis alian Google-konton aŭ iCloud-konton, ensalutu per tiu.",
+    "restoreConfirmTitle": "Ĉu anstataŭigi la datumojn en ĉi tiu aparato?",
+    "restoreConfirmDescription": "Viaj faktoj, temoj, konservitaj artikoloj kaj legohistorio en ĉi tiu telefono estos anstataŭigitaj per tio, kio estas en la sekurkopio. Viaj babilejoj restas tiaj kiaj ili estas. Vi ne povas malfari ĉi tion. Via konto kaj abono ne estas trafitaj.",
+    "restoreConfirmAction": "Anstataŭigi",
+    "turnOff": "Malŝalti sekurkopiadon",
+    "turnOffConfirm": "Sekurkopiado haltas kaj ĉi tiu aparato forgesas vian reakiran kodon. Kopioj, kiujn vi jam konservis, restas kie ili estas, kaj vi bezonos la kodon, kiun vi skribis, por malfermi ilin denove.",
+    "turnOffAction": "Malŝalti",
+    "doneTitle": "Sekurkopio kompletigita",
+    "doneDescription_one": "{{count}} ero konservita.",
+    "doneDescription_other": "{{count}} eroj konservitaj.",
+    "restoredTitle": "Restarigo finita",
+    "restoredDescription_one": "{{count}} ero restarigita en ĉi tiu aparato.",
+    "restoredDescription_other": "{{count}} eroj restarigitaj en ĉi tiu aparato.",
+    "backgroundRestricted": "La fona aktualigo de la apo estas malŝaltita, do savkopioj ne povas funkcii memstare. Uzu 'Savkopii nun', aŭ ŝaltu ĝin en la agordoj de via aparato.",
+    "restoreWhereTitle": "Kie estas via savkopio",
+    "restoreWhereDescription": "Elektu, kie vi konservis ĝin. Vi vidos, kio estas tie antaŭ ol io ajn estos anstataŭigita.",
+    "restartNeeded": "Viaj datumoj revenis. Fermu kaj remalfermu la apon por vidi ilin.",
+    "statusFromCloud": "Lasta savkopio {{when}}, trovita en {{provider}}",
+    "statusFailed": "La lasta savkopio malsukcesis je {{when}}",
+    "accepted": "Akceptita",
+    "change": "Ŝanĝi",
+    "codeSavedHint": "Konservita. Tuŝu Montri por vidi ĝin denove.",
+    "finish": "Finu agordon",
+    "foundDate": "Savkopio de {{date}}",
+    "foundIn": "Trovita en {{place}}",
+    "restoreBody": "Nova telefono? Revenigu savkopion, kiun vi faris antaŭe. Vi bezonas ĝian rekuperan kodon.",
+    "restoreCodeHint": "La kodo, kiun vi skribis, kiam vi agordis savkopiadon.",
+    "restoreReplaces": "Anstataŭigas la profilon, konservitajn artikolojn kaj historion en ĉi tiu telefono.",
+    "restoringHint": "Lasu Mera malfermita per Wi-Fi. Ĉi tio daŭras unu aŭ du minutojn.",
+    "restoringTitle": "Restarigado de viaj datumoj",
+    "schedule": "Horaro: {{cadence}}",
+    "show": "Montri",
+    "startRestoring": "Komencu restarigon",
+    "stepSaved": "Konservita",
+    "where": "Kie",
+    "restoreSourceIcloud": "Savkopioj faritaj en iPhone ensalutinta al ĉi tiu iCloud",
+    "restoreSourceDrive": "Savkopioj faritaj en ajna telefono, iPhone aŭ Android"
+  },
+  "preferences": {
+    "notifications": "Sciigoj",
+    "meraProtocol": "Mera Protokolo",
+    "privacyPolicy": "Privateca politiko",
+    "termsOfService": "Kondiĉoj de uzado",
+    "contentPolicy": "Enhava politiko",
+    "support": "Paroli kun subteno",
+    "faq": "Oftaj demandoj",
+    "reportBug": "Raporti eraron",
+    "deleteAccount": "Forigi konton",
+    "logout": "Elsalutu",
+    "signOutModalTitle": "Elsalutu",
+    "signOutConfirm": "Elsalutado forviŝas ĉion konservitan en ĉi tiu aparato: viajn konservitajn artikolojn, legohistorion, sekvatajn rakontojn kaj personigon. Vi devos ensaluti denove por uzi Mera.",
+    "signOut": "Elsalutu",
+    "continue": "Daŭrigu",
+    "finalConfirmation": "Fina konfirmo",
+    "absolutelySure": "Ĉu vi tute certas?",
+    "yesDeleteAccount": "Jes, forigu konton",
+    "deletionFailedTitle": "Forigo malsukcesis",
+    "deletionFailedDescription": "Okazis problemo dum forigo de via konto. Bonvolu provi denove.",
+    "deleteAccountConfirmGrace": "Via konto estos planita por forigo kaj forigita definitive post 30 tagoj. Ĉi tiu telefono ne povos denove ensaluti al ĝi. Vi ne povas malfari ĉi tion.",
+    "deleteAccountWarningGrace": "⚠️ Post 30 tagoj, la datumoj de via konto estos forigitaj por ĉiam. Fakturaj registroj restos konservitaj dum 8 jaroj post sia lasta ŝanĝo, pro kontado. Vi ne povas malfari ĉi tion.",
+    "finalConfirmationBodyGrace": "Ĉi tio planas la definitivan forigon de via konto post 30 tagoj.",
+    "accountDeletionScheduledTitle": "Forigo planita",
+    "accountDeletionScheduledDescription": "Via konto estos definitive forigita post 30 tagoj.",
+    "signedOutTitle": "Elsalutita",
+    "signedOutDescription": "Vi sukcese elsalutis.",
+    "logoutFailedTitle": "Elsalutado malsukcesis",
+    "logoutFailedDescription": "Okazis problemo dum elsalutado. Bonvolu provi denove.",
+    "rateApp": "Taksu Mera News"
+  },
+  "settings": {
+    "groupHelp": "Helpo",
+    "groupAccount": "Konto",
+    "languageRow": "Lingvo"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Fakto forigita",
+    "factDeletedDescription": "La fakto kaj ĝiaj sekvataj temoj estis forigitaj.",
+    "deleteFailedTitle": "Forigo malsukcesis",
+    "deleteFailedDescription": "Ne eblis forigi la fakton. Bonvolu provi denove.",
+    "deleteFactTitle": "Forigi faktonn",
+    "deleteFactConfirm": "Ĉu vi certe volas forigi ĉi tiun faktan informon?",
+    "deleteFactWarning": "Ĝiaj temoj kaj la rakontoj, kiujn ili trovis, ankaŭ foriĝos, kaj Mera ĉesos serĉi novaĵojn pri ĝi.",
+    "yesDelete": "Jes, forigu",
+    "addTopic": "Aldoni temon",
+    "addTopicDescription": "Bonvolu enigi la temon, kiun vi volas sekvi por ĉi tiu fakto. La apo serĉas novaĵojn laŭ via temo kaj komprenas ĝian gravecon laŭ la fakto.",
+    "addTopicPlaceholder": "ekz. AI-reguligo en Eŭropo",
+    "adding": "Aldonado...",
+    "generateMoreTopicsFailedTitle": "Generado de temoj malsukcesis",
+    "generateMoreTopicsFailedDescription": "Ne eblis krei novajn temojn. Bonvolu provi denove.",
+    "starterPlan": "Komenca plano",
+    "individualPlan": "Individua plano",
+    "professionalPlan": "Profesia plano",
+    "retryTopicGeneration": "Reprovu"
+  },
+  "errors": {
+    "somethingWentWrong": "Io misfunkciis",
+    "unexpectedError": "Ni renkontis neatenditan eraron. Bonvolu provi denove.",
+    "failedToLoad": "Ŝarĝado malsukcesis",
+    "errorLoadingContent": "Eraro dum ŝarĝado de enhavo",
+    "networkError": "Ne eblas konekti al la servilo. Kontrolu vian konekton kaj provu denove.",
+    "feedError": "Ne eblis ŝarĝi vian fluon. Bonvolu provi denove.",
+    "accountRestricted": "Konto limigita",
+    "accountRestrictedDescription": "Via konto estis limigita. Bonvolu kontakti subtenon.",
+    "scoring": {
+      "offline": {
+        "title": "Vi estas senkonekta",
+        "message": "Ni ne povas atingi la servilon por elekti novaĵojn por vi. Kontrolu vian konekton: via fluo ĝisdatiĝos memstare post kiam vi revenos al la reto."
+      },
+      "server": {
+        "title": "Servo nedisponebla",
+        "message": "Ni ne povis atingi la novaĵservon. Ĉi tio kutime estas mallonga: ni daŭrigos provi kaj via fluo ĝisdatiĝos memstare."
+      },
+      "generic": {
+        "title": "Ne eblis ĝisdatigi vian fluon",
+        "message": "Io misfunkciis dum elekto de novaĵoj por vi. Ni daŭrigos provi: tiru malsupren por refreŝigi, se ĝi daŭras."
+      }
+    },
+    "accountRestrictedContact": "Skribi al subteno",
+    "networkErrorBody": "Ne eblas konekti. Bonvolu kontroli vian interretan konekton.",
+    "networkErrorTitle": "Reteraro"
+  },
+  "download": {
+    "modelDownloading": "Elŝutado de Mera modeloj",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Elŝuto finita",
+    "failedTitle": "Elŝuto malsukcesis",
+    "failedConnection": "Kontrolu vian konekton kaj provu denove.",
+    "failedServer": "La elŝutservilo havis problemon. Provu poste.",
+    "failedDamaged": "La elŝuto estis difektita. Provu denove.",
+    "onDeviceReady": "Mera nun funkcias en ĉi tiu telefono.",
+    "failedSpace": "Ne sufiĉe da spaco en ĉi tiu telefono. Liberigu spacon kaj provu denove.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "La modelo de rilateco de Mera estas en ĉi tiu telefono."
+  },
+  "chat": {
+    "startingChat": "Komencante babilon...",
+    "loadingModel": "Ŝarĝante AI-modelon...",
+    "loadingModelProgress": "Ŝarĝante AI-modelon... {{percent}}%",
+    "reloadingModel": "Reŝarĝante AI-modelon... {{percent}}%",
+    "inferenceError": "Ni nun havas problemon atingi la inferencan servon de Mera. Bonvolu provi denove post momento.",
+    "send": "Sendi",
+    "streamingLabels": {
+      "adaptingFeed": "Adaptante fluon",
+      "analyzing": "Analizante",
+      "buildingProfile": "Konstruante profilon",
+      "calibrating": "Kalibrante",
+      "connectingDots": "Kunligante punktojn",
+      "contextualizing": "Kontekstigante",
+      "detectingPatterns": "Detektante ŝablonojn",
+      "discoveringThemes": "Malkovrante temojn",
+      "evaluatingSignals": "Taksante signalojn",
+      "learningPreferences": "Lernante preferojn",
+      "mappingInterests": "Mapante interesojn",
+      "optimizing": "Optimumigante",
+      "personalizing": "Personigante",
+      "processing": "Prilaborante",
+      "refiningTaste": "Rafinante guston",
+      "synthesizing": "Sintezante",
+      "tuningRelevance": "Agordante rilatecon",
+      "understanding": "Komprenante",
+      "updatingModel": "Ĝisdatigante modelon",
+      "weighingTopics": "Pesante temojn"
+    },
+    "hideKeyboard": "Kaŝi klavaron",
+    "stop": "Halti",
+    "stopped": "Haltita",
+    "replyLeakFallback": "Bone. Ĉu vi volas aldoni ion alian?",
+    "replyProcessFallback": "Pardonu, mi ne povis fari tion. Ĉu vi povus diri ĝin denove?",
+    "cloudOnlyNotice": "Ĉi tio bezonas la privatan nubon de Mera. Vi povas ŝanĝi en Agordoj, sub Protokolo de Mera.",
+    "onDeviceBetaNote": "En ĉi tiu telefono estas en Beta, do respondoj povas esti pli malrapidaj aŭ malpli precizaj.",
+    "statusWarming": "Varmiĝante",
+    "statusReady": "Preta",
+    "statusError": "Eraro",
+    "turnNoAnswer": "Mi ne povis fari tion. Provu demandi alimaniere.",
+    "turnFailed": "Tio ne finiĝis. Provu denove.",
+    "tryingAgain": "Provante denove",
+    "factRemovedLine": "Mi forigis {{facts}} ĉar mi ne povis trovi novajn temojn. Kion vi volas, ke mi anstataŭe konservu?",
+    "turnInterrupted": "La respondo de Mera ĉesis kiam vi forlasis la apon.",
+    "replyUnfinished": "Nefinita"
+  },
+  "personaChat": {
+    "introMessage": "Saluton, mi estas Mera.\n\nRakontu al mi pri via vivo: kie vi loĝas, kion vi faras, kiujn vi zorgas. Mi trovos la novaĵojn, kiuj trafas vin. Ĉion alian, kion vi ŝatas, ni povas sekvi kiel rakontojn.\n\nDividu tiom aŭ malpli, kiom vi volas. Tio, kion vi diras al mi, restas en ĉi tiu telefono. Neniu havas aliron al viaj datumoj krom vi."
+  },
+  "floatingChat": {
+    "close": "Fermi",
+    "title": "Mera",
+    "aboutThisStory": "PRI ĈI TIU RAKONTO",
+    "earlierConversation": "Pli frua babilo",
+    "factSavedTitle": "Konservita en via persono",
+    "factDeletedTitle": "Forigita el via persono",
+    "factUpdatedTitle": "Preferoj ĝisdatigitaj",
+    "chipAddLocation": "Aldoni kie mi loĝas",
+    "chipAddLocationMessage": "Mi volas diri al vi kie mi loĝas",
+    "chipShowFacts": "Montri miajn faktojn",
+    "chipShowFactsMessage": "Kion vi nun scias pri mi?",
+    "chipHelpSetup": "Helpu min agordi",
+    "chipHelpSetupMessage": "Helpu min agordi mian personon",
+    "chipDataHandling": "Kiel mia datumo estas traktata?",
+    "chipDataHandlingMessage": "Kiel Mera traktas mian datumon?",
+    "newChat": "Nova babilo",
+    "inputPlaceholder": "Tajpu mesaĝon...",
+    "viewPreviousMessages": "Vidi antaŭajn mesaĝojn",
+    "requestUnblock": {
+      "button": "Peti malbloki",
+      "pendingButton": "Atendas revizion",
+      "refreshButton": "Aktualigi",
+      "modalTitle": "Peti malblokon de konto",
+      "warningText": "La historio de babilo, kiu kondukis al ĉi tiu bloko, estos sendita al nia teamo por revizio. Se la malobservo estos trovita grava, via konto povas esti fermita. Bonvolu klarigi malsupre, kio okazis.",
+      "feedbackPlaceholder": "Diru al ni, kio okazis kaj kial via konto devus esti malblokita...",
+      "submit": "Sendi peton",
+      "submitting": "Sendante...",
+      "submittedConfirmation": "Via peto estas sendita kaj atendas revizion. Ni rekontrolos vian staton kiam vi tuŝos Aktualigi.",
+      "alreadyPending": "Vi jam havas peton pri malblokado, kiu atendas revizion.",
+      "error": "Ne eblis sendi vian peton. Bonvolu provi denove."
+    },
+    "topicGenFailed": "Ne eblis generi temojn por ĉi tio.",
+    "topicGenRetry": "Reprovi",
+    "aiUsageNoticeGeneral": "Mera povas erari, do kontrolu ion gravan.",
+    "factDeletePendingTitle": "Estos forigita el via persono",
+    "saveAsWritten": "Konservi kiel mi skribis",
+    "factDeleteRemove": "Forigi",
+    "factDeleteKeep": "Konservi",
+    "factDeleteKept": "Nenio estis forigita.",
+    "topicsSavedHint": "Temoj konservitaj! Rakontu al mi pli pri via vivo, aŭ tuŝu {{close}} por komenci esplori.",
+    "guidelinesAfter": ". Se ĝi rimarkas misuzon, ĝi paŭzigas vian konton ĝis vi petas revizion.",
+    "guidelinesBefore": "Vi babilas kun Mera, AI, ne kun homo. Mera sekvas la ",
+    "guidelinesLink": "enhavgvidlinioj",
+    "aiSubtitle": "AI, ne homo",
+    "aboutTitle": "Pri Mera",
+    "mayMistakes": "Mera povas erari, do kontrolu gravajn novaĵojn ĉe la fonto.",
+    "cardWaitingHint": "Tuŝu opcion supre, aŭ tajpu jes",
+    "cardCancelled": "Bone, nenio ŝanĝiĝis",
+    "changeUndone": "Malfarita",
+    "cardTapHint": "Tuŝu opcion supre."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Mi ne volas artikolojn kiel ĉi tiun: \"{{title}}\". Helpu min agordi miajn proponojn.",
+    "intro": "Kion mi povas fari por vi? Mi povas klarigi, kial vi ricevis ĉi tiun proponon, aŭ helpi vin akiri pli bonajn.",
+    "introArticle": "Kion mi povas fari por vi? Mi povas helpi agordi viajn novaĵsugestojn laŭ ĉi tiu artikolo.",
+    "introLikeTuning": "Vi ŝatis ĉi tiun rakonton. Rakontu al mi pli, kaj mi agordos vian fluon.",
+    "introDislikeTuning": "Vi ne ŝatis ĉi tiun rakonton. Diru al mi kial, kaj mi agordos vian fluon.",
+    "chipWhy": "Kial mi ricevis ĉi tiun sugeston?",
+    "chipWhyMessage": "Kial mi ricevis ĉi tiun sugeston?",
+    "chipDontWant": "Mi ne volas ĉi tiun sugeston",
+    "chipDontWantMessage": "Mi ne volas ĉi tiun sugeston. Kion ni ŝanĝu, por ke mi ĉesu ricevi similajn artikolojn?",
+    "chipMoreLikeThis": "Mi volas pli tiajn",
+    "chipMoreLikeThisMessage": "Mi volas pli da artikoloj kiel ĉi tiu. Ĉu mi aldonu ion al mia profilo, aŭ sekvu ĝin kiel rakonton?",
+    "proposalTitle": "Proponitaj ŝanĝoj",
+    "expectedEffects": "Atendata efiko",
+    "proposalConfirm": "Jes, faru tion",
+    "proposalCancel": "Ne nun",
+    "proposalApplied": "Ŝanĝoj aplikitaj",
+    "proposalCancelled": "Nuligita",
+    "proposalExpired": "Ĉi tiu propono ne plu estas aktiva",
+    "actionAddFact": "Aldoni fakton",
+    "actionUpdateFact": "Ĝisdatigi fakton",
+    "actionDeleteFact": "Forigi fakton",
+    "actionAddTopics": "Aldoni temojn",
+    "actionRemoveTopics": "Forigi temojn",
+    "actionFeatureRequest": "Sendi peton pri funkcio al la teamo de Mera",
+    "actionShowLessTopic": "Montri malpli da temo",
+    "actionShowMoreTopic": "Montri pli da temo",
+    "actionDownRank": "Malaltigi temon",
+    "actionPublicationBoost": "Marki publikaĵon kiel preferatan",
+    "actionPublicationDeprioritize": "Montri malpli el publikaĵo",
+    "actionPublicationMute": "Marki publikaĵon kiel ne preferatan",
+    "actionSourceScopeBoost": "Preferi fontojn el lando",
+    "actionSourceScopeDeprioritize": "Montri malpli el fontoj en lando",
+    "actionSuppress": "Filtri frazon",
+    "actionPinTopic": "Alpingli temon",
+    "actionUnpinTopic": "Malalpingli temon",
+    "actionRetireTopic": "Demeti temon",
+    "actionRetireSuppression": "Forigi filtrilon",
+    "chooseOneHint": "Elektu unu opcion",
+    "actionSetFactPlaces": "Ŝanĝi de kie venas novaĵoj pri ĉi tio"
+  },
+  "publicationVisits": {
+    "badge_one": "Vi vizitis {{publication}} unufoje en la lastaj 30 tagoj",
+    "badge_other": "Vi vizitis {{publication}} {{count}} fojojn en la lastaj 30 tagoj",
+    "tooltipA11y": "Pri legohistorio",
+    "tooltipIntro": "Mera spuras viajn legomodelojn por vi. Tiu registro estas konservata en via aparato, kaj la serviloj de Mera neniam vidas ĝin.",
+    "tooltipLink": "Vidu ĉiujn viajn legohistoriojn ĉi tie."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Konservita",
+    "removedToastTitle": "Forigita",
+    "saveAction": "Konservi",
+    "removeAction": "Forigi el konservitaj",
+    "savedToastMessage": "Aldonita al Legu poste",
+    "removedToastMessage": "Forigita el konservitaj",
+    "emptyTitle": "Ankoraŭ nenio konservita",
+    "archiveAction": "Arkivi",
+    "moveToArchive": "Movi al Arkivo",
+    "moveToReadLater": "Movi al Legu poste",
+    "movedToArchive": "Movita al Arkivo",
+    "movedToReadLater": "Movita al Legu poste",
+    "archivedToastMessage": "Aldonita al Arkivo",
+    "removeShort": "Forigi"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Necesas ĝisdatigo",
+    "updateRequiredBody": "Bonvolu ĝisdatigi Mera al la plej nova versio por daŭrigi.",
+    "updateCta": "Ĝisdatigi"
+  },
+  "feedback": {
+    "submitButtonLabel": "Sendi",
+    "cancelButtonLabel": "Nuligi",
+    "messageLabel": "Priskribo",
+    "messagePlaceholder": "Kio estas la eraro? Kion vi atendis?",
+    "isRequiredLabel": "(deviga)",
+    "successMessageText": "Dankon pro via reago!",
+    "addScreenshotButtonLabel": "Aldoni ekrankopion",
+    "removeScreenshotButtonLabel": "Forigi ekrankopion",
+    "captureScreenshotButtonLabel": "Fari ekrankopion",
+    "errorTitle": "Eraro",
+    "formError": "Bonvolu plenigi ĉiujn devigajn kampojn.",
+    "captureScreenshotError": "Ne sukcesis fari ekrankopion.",
+    "genericError": "Ne eblas sendi reagon pro neatendita eraro."
+  },
+  "observability": {
+    "title": "Observado",
+    "noteTitle": "Viaj datumoj, en via aparato",
+    "noteBody": "Ĉi tiu ekrano legas la datumbazon de Mera en la aparato rekte. Tio estas la datumoj, kiuj konstruas vian fluon, montrataj ĉi tie por videbleco kaj erarserĉado. La serviloj de Mera ne konservas viajn faktojn, vian legohistorion, nek la sugestojn konstruitajn el ili.",
+    "noteExceptions": "Esceptoj: via konta profilo (ensaluto, abono, sciigoj, lingvo) estas sinkronigita kun via konto de Mera, respondoj, kiujn vi sendas al la teamo de Mera, restas kun ĝi, kaj kiam nuba AI estas ŝaltita, viaj faktoj estas ĉifrataj en ĉi tiu aparato antaŭ ol esti sendataj por poentado kaj temokontroloj.",
+    "noteFooter": "La valoroj ĉi tie estas krudaj kaj diagnozaj. Fluaj vicoj forviŝiĝas memstare post 48 horoj. Vi povas forigi viajn faktojn, fluan kaŝmemoron kaj legohistorion el Administri datumojn.",
+    "articles": "Artikoloj",
+    "relevant": "Gravaj",
+    "unscored": "Nepoentitaj",
+    "scheduler": "Planilo",
+    "dbTables": "Viaj datumoj",
+    "table": "",
+    "rowsStatus": "Nombro",
+    "schedulerTasks": "Fonaj taskoj",
+    "task": "Tasko",
+    "status": "Stato",
+    "lastRun": "Lasta plenumo",
+    "progress": "Progreso",
+    "noTasksYet": "Ankoraŭ neniu tasko registrita",
+    "feed": "Novaĵfluo",
+    "feedFunnel": "Filtrado de fluo",
+    "protocol": "AI en aparato",
+    "system": "Sistemo",
+    "settings": "Agordoj",
+    "noSettings": "Neniuj agordoj",
+    "notLoaded": "Ne ŝargita",
+    "never": "Neniam",
+    "running": "{{count}} funkcias",
+    "failed": "{{count}} malsukcesis",
+    "pending": "{{count}} atendas"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} el {{total}} vicoj · {{cols}} kolumnoj",
+    "rowsAndCols": "{{rows}} vicoj · {{cols}} kolumnoj",
+    "tableEmpty": "La tabelo estas malplena",
+    "loadMore": "Ŝargi la sekvajn {{count}}",
+    "allRowsLoaded": "Ĉiuj {{count}} vicoj ŝargitaj"
+  },
+  "sync": {
+    "fetchingTopics": "Serĉas la hodiaŭajn novaĵojn pri viaj temoj…",
+    "checkingForUpdates": "Kontrolas ĝisdatigojn…",
+    "downloadingArticles": "Elŝutas artikolojn…",
+    "savingArticles": "Konservas artikolojn…",
+    "analyzingRelevance": "Analizas gravecon…",
+    "upToDate": "Via fluo estas ĝisdata",
+    "waitingForConnection": "Atendas konekton…",
+    "serverUnavailable": "Servilo ne disponeblas: reprovos baldaŭ",
+    "sessionExpired": "Seanco eksvalidiĝis: bonvolu ensaluti denove",
+    "noTopics": "Aldonu temojn por vidi viajn novaĵojn",
+    "storageFull": "Liberigu memoron de la aparato kaj reprovu",
+    "syncFailed": "Ni ne povis ŝargi la plej novan enhavon. Tiru por refreŝigi."
+  },
+  "personaAudit": {
+    "title": "Ŝanĝoj al via profilo",
+    "empty": "Ankoraŭ neniuj ŝanĝoj. Dum Mera agordas vian profilon, ĉiu ŝanĝo aperos ĉi tie.",
+    "revertedBadge": "Malfarita",
+    "revertConfirmTitle": "Ĉu malfari ĉi tiun ŝanĝon?",
+    "revertConfirmBody": "Ĉi tio revenigas vian profilon al la stato antaŭ la ŝanĝo.",
+    "revertConfirmCta": "Malfari",
+    "revertSuccessTitle": "Ŝanĝo malfarita",
+    "revertSuccessBody": "Via profilo denove estas tia kiel antaŭe.",
+    "revertFailedTitle": "Ne eblis malfari",
+    "revertFailedBody": "Ĉi tiun ŝanĝon oni nun ne povas malfari.",
+    "sources": {
+      "nudge": "Sugesto",
+      "chat": "Babilejo",
+      "feedback": "Reagoj",
+      "digest": "Resumo",
+      "slider": "Permane",
+      "migration": "Agordo",
+      "user": "Vi",
+      "llm": "Aŭtomate detektita",
+      "unknown": "Sistemo"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Pezo de temo adaptita",
+      "setFactWeight": "Pezo de intereso adaptita",
+      "setLocationWeight": "Pezo de loko adaptita",
+      "addTopic": "Temo aldonita",
+      "addNegativeTopic": "Temo silentigita",
+      "retireTopic": "Temo forigita",
+      "suppressTopic": "Temo subpremita",
+      "addSuppression": "Filtrilo aldonita",
+      "setHighPriority": "Prioritato agordita",
+      "setPublicationPref": "Prefero pri gazeto",
+      "nudgeSubscribePublication": "Sugesto pri gazeto",
+      "nudgeBrowseRelated": "Sugesto pri rilata temo",
+      "reassignTopic": "Temo reasignita",
+      "mergeFacts": "Interesoj kunfanditaj",
+      "revertChange": "Ŝanĝo malfarita",
+      "unknown": "Ŝanĝo de profilo",
+      "hygieneDeleteFact": "Fakto forigita",
+      "addLocation": "Loko aldonita",
+      "deleteLocation": "Loko forigita",
+      "retireSuppression": "Filtrilo forigita",
+      "setSourceScopePref": "Fontoregiono adaptita",
+      "migrateFact": "Intereso transportita",
+      "setScoringOverride": "Ordigado de viaj artikoloj agordita",
+      "setFactPlaces": "Ŝanĝita de kie venas novaĵoj",
+      "setFactNewsStopped": "Novaĵoj ĉesigitaj por intereso"
+    },
+    "summary": {
+      "added": "Aldonis {{name}}",
+      "removed": "Forigis {{name}}",
+      "muted": "Silentigis {{name}}",
+      "countsMore": "{{name}} gravas pli",
+      "countsLess": "{{name}} gravas malpli",
+      "pinned": "Alpinglis {{name}}",
+      "unpinned": "Malalpinglis {{name}}",
+      "notInterested": "Ne interesas {{name}}",
+      "showingAgain": "Montras denove {{name}}",
+      "moreFrom": "Pli de {{name}}",
+      "cleared": "Forigis vian agordon por {{name}}",
+      "moreSourcesFrom": "Pli da fontoj de {{name}}",
+      "fewerSourcesFrom": "Malpli da fontoj de {{name}}",
+      "clearedSourcesFrom": "Forigis vian agordon por fontoj de {{name}}",
+      "carriedOver": "Transportis {{name}}",
+      "undone": "Malfarita: {{change}}",
+      "placesSet": "Ŝanĝis de kie venas novaĵoj por {{name}}",
+      "newsStopped": "Ĉesigis novaĵojn por {{name}}",
+      "preferred": "Agordis {{name}} kiel Preferata",
+      "notPreferred": "Agordis {{name}} kiel Ne preferata",
+      "preferredSourcesFrom": "Agordis fontojn de {{name}} kiel Preferatajn"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Agordu Mera laŭ via gusto",
+    "notificationBody": "La ordigado de Mera en la aparato lastatempe {{count}} fojojn malkonsentis kun ĝia propra juĝo. Reagordu por fermi la diferencon.",
+    "recalibrateChip": "Reagordi nun",
+    "chatIntro": "Mi lastatempe duble pripensas kiel mi ordigas viajn novaĵojn. Ĉu vi volas, ke mi reagordu, por ke mia pritakso pli bone kongruu kun via gusto? Alklaku \"Reagordi nun\" kaj mi agordos ĝin. Vi ĉiam povas malfari ĝin.",
+    "confirmChip": "Reagordi nun",
+    "runningBody": "Reagordas vian ordigadon…",
+    "successTitle": "Reagordita",
+    "successBody": "Mi agordis mian ordigadon por pli bone kongrui kun via gusto.",
+    "noChangeBody": "Via ordigado jam aspektas bone agordita: ne necesas ŝanĝoj.",
+    "failedBody": "Mi ne povis finiĝi la reagordon nun. Mi provos poste denove.",
+    "actionRecalibrate": "Reagordi la gravecpoentadon"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Ĉu neniam montri ĉi tiun gazeton?",
+    "confirmMuteBody": "Vi ne plu vidos artikolojn de {{publication}}. Vi povas malfari ĉi tion iam ajn.",
+    "undoneTitle": "Ŝanĝo malfarita",
+    "followStory": "Sekvi ĉi tiun rakonton",
+    "confirmMuteBodyUnnamed": "Vi ne plu vidos artikolojn de ĉi tiu gazeto. Vi povas malfari ĉi tion iam ajn.",
+    "menu": {
+      "title": "Kio estas malbona en ĉi tiu rakonto?",
+      "again": "Ion alian?",
+      "pickAnother": "Elektu alian kialon, aŭ alklaku Farita.",
+      "factSubtitle": "Mera montris ĉi tion pro: {{fact}}",
+      "rowProfile": "Mia profilo bezonas ŝanĝon",
+      "rowNotAbout": "Ĉi tiu artikolo ne temas pri “{{fact}}”",
+      "rowPlace": "Malĝusta loko por mi",
+      "rowSite": "Problemo kun {{site}}",
+      "profileTitle": "Kio devas ŝanĝiĝi pri “{{fact}}”?",
+      "mattersLess": "Ĉi tio nun gravas malpli por mi",
+      "detailsWrong": "Miaj detaloj estas malĝustaj aŭ malnovaj",
+      "lessTitle": "Kiom da novaĵoj pri “{{fact}}”?",
+      "showLess": "Montru al mi malpli pri ĉi tio",
+      "onlyBig": "Montru nur grandajn novaĵojn pri ĉi tio",
+      "stopNews": "Ĉesigu novaĵojn pri ĉi tio",
+      "placeTitle": "De kie devus veni novaĵoj pri “{{fact}}”?",
+      "placeNote": "Ĉi tiu artikolo estas de {{site}}, retejo en {{country}}.",
+      "anyCountry": "Ajna lando estas en ordo",
+      "placeOnly": "Nur {{place}}",
+      "chooseCountry": "Elektu landon",
+      "willRecheck": "Mera kontrolos ĉi tion denove",
+      "siteTitle": "Pri {{site}}",
+      "paywalled": "Mi ne povas legi ĝin, ĝi estas pagmura",
+      "noTrust": "Mi ne fidas ĝin",
+      "trustTitle": "Vi ne fidas {{site}}",
+      "trustNever": "Neniam montru {{site}}",
+      "hardToUse": "La retejo estas malfacile uzebla",
+      "reportTitle": "Ĉu ankaŭ informi Mera Labs pri {{site}}?",
+      "reportYes": "Jes, sendu al Mera Labs",
+      "reportNo": "Ne, dankon",
+      "reportFootnote": "Nur la retejo kaj via kialo estas sendataj, nenio pri vi.",
+      "alsoTell": "Ankaŭ diru al Mera Labs",
+      "tellMera": "Diru al Mera",
+      "tellRoot": "Diru per viaj propraj vortoj",
+      "tellProfile": "Diru al Mera, kio ŝanĝiĝis",
+      "tellPlace": "Nomu urbon, ŝtaton aŭ landon",
+      "tellSite": "Diru al Mera, kio malbonis en la retejo",
+      "tellTrust": "Diru al Mera, kial vi ne fidas ĝin",
+      "tellReport": "Aldonu ion por Mera Labs",
+      "answerMistake": "Notita kiel eraro de Mera",
+      "answerA11y": "{{row}}, respondita: {{answer}}",
+      "iconLabel": "Kio estas malbona en ĉi tiu artikolo?",
+      "iconGiven": "Retrosigno sendita",
+      "toastSaved": "Retrosigno konservita",
+      "prefillIntro": "Mera montris al mi artikolon, kiu ne taŭgas.",
+      "prefillWhat": "Kio malbonis: {{reason}}",
+      "prefillStory": "Artikolo de: {{site}}, {{country}}, en {{language}}.",
+      "prefillChecked": "Kontrolita de: {{scorer}}",
+      "scorerPhone": "ĉi tiu telefono",
+      "scorerCloud": "la nuboservo de Mera",
+      "sheetHint": "Ni plenigis ĉi tion por vi. Ŝanĝu ion ajn, poste alklaku Sendi.",
+      "sheetWhat": "Kio okazis",
+      "sheetNot": "Ne inkluzivitaj: la artikolo mem, viaj faktoj aŭ via konto.",
+      "toastChanges_one": "{{count}} ŝanĝo konservita",
+      "toastChanges_other": "{{count}} ŝanĝoj konservitaj",
+      "toastMistakes_one": "Eraro de Mera notita",
+      "toastMistakes_other": "{{count}} eraroj de Mera notitaj",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Malpli pri ĉi tio",
+      "answerBigOnly": "Nur grandaj novaĵoj",
+      "answerStopped": "Neniuj pliaj novaĵoj pri ĉi tio",
+      "answerPaywalled": "Pagmura",
+      "answerSent": "{{answer}} · Sendita al Mera Labs",
+      "toastMistakeCount_one": "{{count}} eraro notita",
+      "toastMistakeCount_other": "{{count}} eraroj notitaj",
+      "prefillReasonNotAbout": "La artikolo ne taŭgas al la intereso pro kiu ĝi estis montrita",
+      "prefillStoryNoLanguage": "Artikolo de: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Artikolo de: {{site}}, en {{language}}.",
+      "prefillStorySiteOnly": "Artikolo de: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Temoj, kiujn mi sekvos",
+    "loading": "Ŝarĝas temojn…",
+    "generating": "Kreas temojn…",
+    "generateMore": "Krei pliajn",
+    "generatingMore": "Kreas…",
+    "save": "Konservi",
+    "discard": "Forĵetu",
+    "discardConfirm": "Jes, forĵetu",
+    "discardWarning": "Ĉi tio forigas la faktoon kaj ĉiujn ĝiajn temojn. Vi ne povas malfari tion.",
+    "saveAll": "Konservi ĉiujn ({{count}})",
+    "discardAll": "Forĵetu ĉiujn",
+    "discardAllWarning_one": "Ĉi tio forigas {{count}} faktoon kaj ĉiujn ĝiajn temojn. Vi ne povas malfari tion.",
+    "discardAllWarning_other": "Ĉi tio forigas {{count}} faktojn kaj ĉiujn iliajn temojn. Vi ne povas malfari tion.",
+    "delete": "Forigu temon",
+    "undo": "Malfari",
+    "settledTitle": "Temoj konservitaj",
+    "settledSummary": "{{count}} temoj aktivaj por ĉi tiu fakto.",
+    "discardedTitle": "Forĵetita",
+    "discardedSummary": "Ĉi tiu fakto kaj ĝiaj temoj estis forigitaj.",
+    "resolveBeforeContinuing": "Bonvolu elekti agon antaŭ ol daŭrigi."
+  },
+  "factChoice": {
+    "titleSingle": "Ĉu aldoni ĉi tion al via persono?",
+    "titleChoose": "Kiun vi celis?",
+    "add": "Aldonu",
+    "dismiss": "Preterpasu",
+    "dismissedTitle": "Ne aldonita",
+    "dismissedSummary": "Nenio estis konservita. Diru al Mera, kion vi celis, kaj ĝi provos denove.",
+    "expired": "Ĉi tio venas el pli frua babilo, do ĝi ne plu povas esti aldonita.",
+    "resolveBeforeContinuing": "Elektu unu signifon, aŭ alklaku Preterpasu, antaŭ ol daŭrigi.",
+    "addAll": "Aldonu ĉiujn ({{count}})",
+    "skipAll": "Preterpasu ĉiujn",
+    "addAllA11y": "Aldonu ĉiujn {{count}} proponojn",
+    "skipAllA11y": "Preterpasu ĉiujn {{count}} proponojn",
+    "titleReplace": "Ĉu anstataŭigi ĉi tiun faktон?",
+    "replace": "Anstataŭigi",
+    "replacesLabel": "Anstataŭigas",
+    "replacesTopics_one": "kaj ĝia 1 temo",
+    "replacesTopics_other": "kaj ĝiaj {{count}} temoj",
+    "replacesNoUndo": "Anstataŭigi forigas la malnovan faktон kaj ĝiajn temojn. Vi ne povas malfari tion.",
+    "replacesLoading": "Kontrolas, kion ĉi tio anstataŭigas",
+    "replacesUnavailable": "Mera ne povas nun montri, kion ĉi tio forigus. Provu denove post momento.",
+    "keepBoth": "Konservi ambaŭ",
+    "titleAlsoAdd": "Ĉu ankaŭ aldoni ĉi tion?",
+    "pendingHint": "Elektu opcion supre, aŭ tajpu vian respondon.",
+    "overlapsLabel": "Kovras kun",
+    "overlapsReplaceNote": "Anstataŭigi forigus ĝin kaj ĝiajn temojn.",
+    "replaceAll": "Anstataŭigi ĉiujn",
+    "keepAll": "Konservi ĉiujn",
+    "replaceAllA11y": "Anstataŭigi per ĉiuj {{count}} sugestoj",
+    "keepAllA11y": "Konservi viajn faktojn kaj aldoni ĉiujn {{count}} sugestojn"
+  },
+  "conflict": {
+    "title": "Ebla konflikto",
+    "newLabel": "Nova",
+    "existingLabel": "Ekzistanta",
+    "keepBoth": "Konservi ambaŭ",
+    "keepBothPreview": "Ambaŭ faktoj restas en via profilo.",
+    "replaceOld": "Anstataŭigi la malnovan",
+    "replaceOldPreview": "Forigas: {{statement}}",
+    "merge": "Kunfandi en unu",
+    "mergePreview": "Unu fakto: {{statement}}",
+    "dismiss": "Ignori",
+    "dismissPreview": "Neniuj ŝanĝoj.",
+    "mergeEditLabel": "Redaktu la kunfanditan faktон",
+    "mergePlaceholder": "Kunfandita deklaro",
+    "mergeCancel": "Nuligi",
+    "mergeApply": "Apliki kunfandon",
+    "statusKeptBoth": "Ambaŭ faktoj konservitaj",
+    "statusReplaced": "La malnova fakto anstataŭigita",
+    "statusMerged": "Kunfandita en unu fakton",
+    "statusDismissed": "Ignorita"
+  },
+  "hygiene": {
+    "notificationTitle": "Ĉu purigi vian profilon?",
+    "notificationBody_one": "Mera trovis {{count}} purigon por via profilo.",
+    "notificationBody_other": "Mera trovis {{count}} purigojn por via profilo.",
+    "reviewChip": "Rigardi",
+    "accept": "Akcepti",
+    "reject": "Ignori",
+    "effectTooBroad": "Malpliigas la pezon de ĉi tiu fakto, tiel ke ĝi altiras malpli da nerilataj rakontoj.",
+    "effectStaleTopic": "Demetas ĉi tiun silentan temon.",
+    "effectStaleFact": "Forigas ĉi tiun faktan. Neniu el ĝiaj temoj estas plu aktiva.",
+    "effectIncoherentTopics": "Anstataŭigas ĉi tiujn temojn per pli taŭgaj por ĉi tiu fakto.",
+    "appliedTitle": "Purigo aplikita",
+    "appliedBody": "Via profilo estis purigita. Vidu la ŝanĝoprotokolon por revizii.",
+    "applyFailedTitle": "Ne eblis apliki purigon",
+    "applyFailedBody": "Bonvolu provi denove poste.",
+    "effectLocationConflict": "Konservas la pli novan lokon kaj forigas la pli malnovan.",
+    "keepBoth": "Konservi ambaŭ",
+    "merge": "Kunfandi",
+    "mergeNote": "Kunfandi forigas la duan faktan. Tion oni ne povas malfari.",
+    "titleDuplicate": "Du faktoj diras preskaŭ la samon",
+    "titleIncoherentTopics": "Kelkaj temoj ne taŭgas por ĉi tiu fakto",
+    "titleLocationConflict": "Du lokoj malkonsentas",
+    "titleStaleFact": "Fakto havas neniujn aktivajn temojn",
+    "titleStaleTopic": "Temo silentiĝis",
+    "titleTooBroad": "Unu fakto alportas tro multon",
+    "titleFollowInstead": "Rakonto por sekvi",
+    "effectFollowInstead": "Sekvataj rakontoj estas senpagaj, kaj neniu AI legas ilin.",
+    "keepFact": "Konservi kiel fakton",
+    "followInsteadTopicMoves": "Novaj artikoloj pri {{topic}} iros al Sekvataj rakontoj anstataŭ en vian Fluon.",
+    "followInsteadFactGoes": "{{fact}} forlasos vian profilon, kaj tion vi ne povas malfari. Novaj artikoloj pri {{topic}} iros al Sekvataj rakontoj.",
+    "followInsteadDoneTitle": "Nun sekvante {{topic}}",
+    "followInsteadDoneBody": "Novaj artikoloj alvenas en Sekvataj rakontoj.",
+    "followInsteadNotificationTitle": "Rakonto por sekvi",
+    "followInsteadNotificationBody": "Mera trovis ion, kio taŭgas por Sekvataj rakontoj.",
+    "summary": {
+      "duplicate": "{{fact}} ripetas {{other}}",
+      "locationConflict": "{{fact}} kaj {{other}} nomas malsamajn lokojn",
+      "staleFact": "{{fact}} havas neniujn aktivajn temojn",
+      "tooBroad": "{{fact}} estas tre larĝa",
+      "incoherentTopics_one": "{{count}} temo sub {{fact}} ne taŭgas por ĝi: {{topics}}",
+      "incoherentTopics_other": "{{count}} temoj sub {{fact}} ne taŭgas por ĝi: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" plenigas vian fluon. Ĉu sekvi ĝin kiel rakonton anstataŭe?",
+      "followInsteadNoStake": "Estas multe da novaĵoj pri {{topic}}, sed nenio el ili ŝanĝas ion por vi, do via Fluo preterpasas ilin. Ĉu sekvi ĝin kiel rakonton por vidi ĉion?",
+      "staleTopicNoFeed_one": "Nenio pri {{topic}} atingis vian Fluon dum {{count}} semajno. Ĝi venis el via profilo: {{fact}}. Ĉu forigi ĝin?",
+      "staleTopicNoFeed_other": "Nenio pri {{topic}} atingis vian Fluon dum {{count}} semajnoj. Ĝi venis el via profilo: {{fact}}. Ĉu forigi ĝin?"
+    }
+  },
+  "locations": {
+    "title": "Lokoj",
+    "empty": "Aldonu la lokojn, kiuj gravas al vi",
+    "add": "Aldoni lokon",
+    "addFirst": "Aldoni lokon",
+    "addTitle": "Aldoni lokon",
+    "addManualTitle": "Aldoni permane",
+    "searchPlaceholder": "Serĉi urbon",
+    "searchCountries": "Serĉi landojn",
+    "noMatches": "Neniu kongrua loko trovita",
+    "searchUnavailable": "Serĉo nun ne disponeblas: provu denove post momento.",
+    "addManuallyCta": "Ne trovas ĝin? Aldoni permane",
+    "cityLabel": "Urbo",
+    "cityPlaceholder": "Enigu urbonomon",
+    "countryLabel": "Lando",
+    "selectCountry": "Elektu landon",
+    "roleLabel": "Kio estas ĉi tiu loko por vi?",
+    "weightLabel": "Kiom ĝi formu vian fluon?",
+    "change": "Ŝanĝi",
+    "saveCta": "Konservi lokon",
+    "until": "Ĝis {{date}}",
+    "roles": {
+      "home": "Hejmo",
+      "travel": "Vojaĝo",
+      "family": "Familio",
+      "partnerFamily": "La familio de la partnero",
+      "interest": "Intereso",
+      "work": "Laboro"
+    },
+    "weight": {
+      "low": "Malalta",
+      "medium": "Meza",
+      "high": "Alta"
+    },
+    "toastUpdatedTitle": "Ekzistanta loko ĝisdatigita",
+    "toastUpdatedBody": "Tiu loko jam estis konservita. Ni ĝisdatigis ĝin.",
+    "saveFailedTitle": "Ne eblis konservi lokon",
+    "saveFailedBody": "Bonvolu provi denove.",
+    "deleteConfirmTitle": "Ĉu forigi ĉi tiun lokon?",
+    "deleteConfirmBody": "Ĝi ne plu formos vian fluon kaj ne aperos en Mondo.",
+    "deleteFailedTitle": "Ne eblis forigi lokon",
+    "deleteFailedBody": "Bonvolu provi denove.",
+    "footnote": "Kiom da loka novaĵo alportas ĉiu loko. Forigu aŭ renomu lokon per la menuo •••.",
+    "intro": "Lokoj venas el viaj faktoj. Aldonu unu ĉi tie, aŭ diru al Mera kiel loko rilatas al vi.",
+    "menuA11y": "Opcioj por {{place}}",
+    "relabel": "Renomi",
+    "remove": "Forigi",
+    "useForWeather": "Uzi por vetero"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategorio",
+      "event_type": "Speco de novaĵo",
+      "entity": "Persono aŭ afero",
+      "place": "Loko",
+      "publication": "Fonto",
+      "topic": "Temo"
+    },
+    "cardExemptLabel": "Vi filtris \"{{filter}}\". Ĝi montriĝas ĉar ĝi estas grava novaĵo."
+  },
+  "headlineDepth": {
+    "title": "Ĉefaj titoloj",
+    "subtitle": "Kiom Mera legas por vi",
+    "intro": "Mera legas la plej grandajn novaĵojn en ĉiu sekcio, kaj poste elektas tiujn kiuj gravas por vi. Altigu sekcion por vidi pli, aŭ malaltigu ĝin por resti koncize.",
+    "worldwide": "Tutmonde",
+    "optionLabel": "Ĉefaj {{n}}",
+    "usingDefault": "Uzante la norman {{n}}.",
+    "customised": "Ŝanĝita el la norma {{n}}. Elektu {{n}} denove por reiri.",
+    "saveFailedTitle": "Ne eblis konservi tion",
+    "saveFailedBody": "Via ŝanĝo ne estis konservita. Provu denove."
+  },
+  "profile": {
+    "updatingAllFacts": "Ĝisdatigante ĉiujn faktojn",
+    "pleaseWait": "Bonvolu atendi"
+  },
+  "facts": {
+    "screenTitle": "Faktoj",
+    "screenSubtitle": "Via profilo estas por tio, kio tuŝas vin. Ĉion alian simple sekvu. Tuŝu faktoon por vidi ĝiajn temojn kaj rakontojn.",
+    "addFact": "Aldoni faktoon",
+    "page": {
+      "edit": "Redakti",
+      "howMuch": "Kiom ĝi pezas",
+      "impactfulEmpty": "Ankoraŭ neniuj rakontoj por ĉi tiu fakto en la lastaj 48 horoj.",
+      "impactfulHint": "Rakontoj, kiujn Mera elektis por vi pro ĉi tiu fakto.",
+      "menuA11y": "Redakti aŭ forigi ĉi tiun faktoon",
+      "new": "Nova",
+      "nextInterest": "Sekva fakto",
+      "reach_one": "{{count}} rakonto en la lastaj 48 horoj",
+      "reach_other": "{{count}} rakontoj en la lastaj 48 horoj",
+      "recentTab": "Lastaj artikoloj",
+      "removeChipA11y": "Forigi {{text}}",
+      "showLessHint": "Mera montras malpli da rakontoj pri ĉi tiuj. Forigu unu por vidi ĝin kiel antaŭe.",
+      "showLessOf": "Montru malpli de",
+      "showLessPlaceholder": "Aldoni temon",
+      "stillLooking": "Mera serĉas pliajn temojn",
+      "storyCount_one": "{{count}} rakonto",
+      "storyCount_other": "{{count}} rakontoj",
+      "suggestMore": "Sugesti pli",
+      "title": "Fakto",
+      "topicsTab": "Temoj",
+      "filterAll": "Ĉiuj",
+      "filterSuggested": "Sugestitaj",
+      "filterDiscarded": "Forĵetitaj",
+      "filterA11y": "Montru rakontojn {{filter}}",
+      "allHint": "Ĉiu rakonto, kiun ĉi tiu fakto trovis en la lastaj 48 horoj.",
+      "discardedHint": "Trovitaj per ĉi tiu fakto kaj lasitaj ekster via fluo: ne rilataj, kaŝitaj de viaj filtriloj, aŭ jam legitaj.",
+      "discardedEmpty": "Ankoraŭ nenio lasita ekster via fluo por ĉi tiu fakto.",
+      "deleteTopicA11y": "Forigi {{topic}}",
+      "deleteTopicTitle": "Ĉu forigi temon?",
+      "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Via ĉiutaga fluo-agordo estas preta",
+    "notificationBody": "Mera reviziis viajn lastajn ŝatojn kaj malŝatojn kaj preparis {{count}} ŝanĝojn.",
+    "reviewChip": "Revizii planon",
+    "cardTitle": "Ĉiutaga fluo-agordo",
+    "cardSubtitle": "Revizii la ŝanĝojn kaj apliki tiujn, kiujn vi akceptas.",
+    "autoSection": "Agordoj",
+    "reviewSection": "Bezonas vian enigon",
+    "conflictsLabel": "Ankaŭ tuŝas rakontojn, kiujn vi ŝatis:",
+    "apply": "Apliki planon",
+    "notNow": "Ne nun",
+    "discard": "Forĵeti planon",
+    "discardConfirm": "Ĉu forĵeti ĉi tiun planon? Ĉi tiuj sugestoj ne revenos.",
+    "discardConfirmYes": "Forĵeti",
+    "discardConfirmNo": "Konservi",
+    "appliedToast": "{{count}} ŝanĝoj aplikitaj",
+    "appliedTitle": "Fluo agordita",
+    "empty": "Nenio por agordi nun.",
+    "optionApply": "Apliki",
+    "optionSkip": "Preterpasi"
+  },
+  "pin": {
+    "lockTitle": "Mera estas ŝlosita",
+    "incorrect": "Malĝusta PIN. Provu denove.",
+    "lockedTryAgain": "Tro multaj provoj. Provu denove post {{time}}",
+    "forgot": "Ĉu forgesis PIN?",
+    "forgotTitle": "Ĉu forgesis vian PIN?",
+    "forgotBody": "Ensalutu denove per via konto por agordi novan PIN.",
+    "forgotOffline": "Restarigi vian PIN postulas interretan konekton por sendi ensalutan kodon. Konektiĝu al la interreto kaj provu denove.",
+    "forgotConfirm": "Ensalutu denove",
+    "setupTitle": "Elektu 4-ciferan PIN-kodon",
+    "setupSubtitle": "Vi uzos ĝin por malfermi Mera en ĉi tiu telefono.",
+    "confirmTitle": "Enigu ĝin denove",
+    "mismatch": "La PIN-kodoj ne samas. Komencu denove.",
+    "startOver": "Komencu denove"
+  },
+  "security": {
+    "requirePinTitle": "Postuli PIN-kodon",
+    "lockEnabledTitle": "PIN-ŝlosado ŝaltita",
+    "lockEnabledDescription": "Vi enigos vian PIN-kodon kiam vi malfermas Mera.",
+    "lockDisabledTitle": "PIN-ŝlosado malŝaltita",
+    "lockDisabledDescription": "Mera malfermiĝos sen PIN-kodo. Via PIN-kodo estis forigita.",
+    "changePin": "Ŝanĝi PIN-kodon",
+    "verifyCurrentTitle": "Enigu nunan PIN-kodon",
+    "verifyCurrentSubtitle": "Konfirmu vian nunan PIN-kodon por daŭrigi",
+    "pinChangedTitle": "PIN-kodo ĝisdatigita",
+    "pinChangedDescription": "Via PIN-kodo estis ŝanĝita.",
+    "blurImagesTitle": "Malklarigi bildojn"
+  },
+  "display": {
+    "screenTitle": "Ekrano",
+    "sectionText": "Teksto",
+    "sectionVisuals": "Vidaĵoj",
+    "textSizeTitle": "Tekstograndeco",
+    "textSizeDescription": "Ĝi aplikiĝas super la propra tekstograndeco de via telefono.",
+    "textSizePreviewHeadline": "Merkatoj stabilaj kiam intertraktadoj rekomenciĝas",
+    "textSizePreviewBody": "Mallonga provaĵo de korpa teksto, montrita en la grandeco, kiun vi elektis.",
+    "textSizeA11y": "Tekstograndeco, {{label}}",
+    "textSizeStepCompact": "Kompakta",
+    "textSizeStepDefault": "Defaŭlta",
+    "textSizeStepLarge": "Granda",
+    "textSizeStepLarger": "Pli granda",
+    "sectionStartup": "Kiam Mera malfermiĝas",
+    "startupTabA11y": "Komenca langeto, {{label}}",
+    "liteModeTitle": "Malpeza reĝimo",
+    "liteModeDescription": "Pli trankvilaj fonoj kaj malpli da efikoj. Pli facila por malnovaj telefonoj kaj baterio.",
+    "appearanceDark": "Malhela",
+    "appearanceHint": "Komencas laŭ la agordo de via telefono. Via elekto restas.",
+    "appearanceLight": "Hela",
+    "appearanceTitle": "Aspekto",
+    "blurHint": "Malklarigas artikolajn bildojn en la tuta aplikaĵo.",
+    "minimapHint": "Vico de mallongaj linioj maldekstre de la Fluo: blanka por kartoj, kiujn vi vidis, oranĝa por novaj. Trenu ĝin por salti.",
+    "minimapTitle": "Minimapo de la Fluo",
+    "openOn": "Malfermi ĉe",
+    "sectionFeed": "Fluo",
+    "meraButtonTitle": "Mera-butono",
+    "meraButtonHint": "Elektu la koloron de la flosanta Mera-butono. Ĝi restas la sama en hela kaj malhela reĝimo."
+  },
+  "freeTier": {
+    "seePlans": "Vidi planojn"
+  },
+  "consent": {
+    "title": "Antaŭ ol daŭrigi",
+    "body": "Ni ĝisdatigis niajn Uzkondiĉojn kaj Privatecan politikon. Bonvolu legi kaj akcepti ilin por daŭre uzi Mera.",
+    "termsLink": "Uzkondiĉoj",
+    "privacyLink": "Privateca politiko",
+    "accept": "Konsenti kaj daŭrigi",
+    "accepting": "Konservado…",
+    "errorDescription": "Bonvolu kontroli vian konekton kaj provi denove.",
+    "retry": "Provi denove",
+    "welcomeBody": "Tuŝu \"Konsenti kaj daŭrigi\" por akcepti niajn Uzkondiĉojn kaj Privatecan politikon.",
+    "deviceNotice": {
+      "appAttest": "Mera ensalutigas vin per ĉi tiu telefono. Apple konfirmas, ke ĝi estas la vera aplikaĵo Mera en vera iPhone, por haltigi falsajn kontojn. Ni konservas ensalutan registron dum vi havas konton.",
+      "playIntegrity": "Mera ensalutigas vin per ĉi tiu telefono. Google konfirmas, ke ĝi estas la vera aplikaĵo Mera en vera Android-telefono, por haltigi falsajn kontojn. Ni konservas ensalutan registron, ne la identigilon de via telefono.",
+      "generic": "Mera ensalutigas vin per ĉi tiu telefono. Ni konservas ensalutan registron por ĉi tiu telefono dum vi havas konton."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Kiel Mera funkcias",
+    "menuTitle": "Lernu pri Mera",
+    "menuSubtitle": "Mallongaj gvidiloj pri tio, kiel ĉi tiu aplikaĵo pensas. Komencu ie ajn.",
+    "sectionBasic": "Komencu ĉi tie",
+    "sectionAdvanced": "Iru pli profunde",
+    "progress": "{{done}} el {{total}} finitaj",
+    "advancedLockedTitle": "Iru pli profunde",
+    "advancedLockedBody_one": "Finu ankoraŭ {{count}} gvidilon kaj la altnivelaj malfermiĝos.",
+    "advancedLockedBody_other": "Finu ankoraŭ {{count}} gvidilojn kaj la altnivelaj malfermiĝos.",
+    "slideCount_one": "{{count}} karto",
+    "slideCount_other": "{{count}} kartoj",
+    "completedBadge": "Finita",
+    "empty": "Ankoraŭ nenio ĉi tie.",
+    "close": "Fermi",
+    "skip": "Preterpasi",
+    "back": "Reen",
+    "next": "Sekva",
+    "done": "Finita",
+    "continueAnyway": "Daŭrigi tamen",
+    "slideProgress": "Karto {{current}} el {{total}}",
+    "askMera": "Demandu Mera",
+    "chatIntro": "Demandu min pri io ajn pri tio, kiel Mera funkcias. Mi povas klarigi, sed mi ne povas ŝanĝi ion de ĉi tie.",
+    "hintReveal": "Tuŝu ĉiun.",
+    "hintRevealSome": "Tuŝu almenaŭ {{count}}.",
+    "hintChoose": "Elektu unu.",
+    "hintSort": "Tuŝu karton, poste tuŝu kie ĝi apartenas.",
+    "hintSortPick": "Nun tuŝu kie ĝi apartenas.",
+    "hintBeforeAfter": "Tuŝu por renversi ĝin.",
+    "beforeLabel": "La mallonga versio",
+    "afterLabel": "Kio estas vere vera",
+    "sortDone": "Tio estas ĉiuj.",
+    "chapters": {
+      "facts": {
+        "title": "Viaj faktoj formas vian fluon",
+        "subtitle": "Via profilo estas por tio, kio koncernas vin. Ĉion alian, simple sekvu.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Fakto estas unu vera linio",
+            "body": "Via profilo estas por tio, kio influas vin, do fakto estas unu vera linio pri via vivo. \"Mi estas flegistino.\" \"Mi loĝas en Utrecht.\" \"Mi havas malgrandan infanon.\" Mallonga kaj vera. Tio estas la tuta ideo.",
+            "ask": "Kio kalkuliĝas kiel fakto en Mera?"
+          },
+          "where-from": {
+            "headline": "De kie venas faktoj",
+            "body": "Vi neniam devas plenigi formularon.",
+            "steps": {
+              "0": "Vi parolas kun Mera kaj ĝi aŭskultas la daŭrajn detalojn.",
+              "1": "Vi diras rekte: \"Mi translokiĝis al Lisbono.\"",
+              "2": "Vi aldonas aŭ forigas ilin mem en la langeto Vi."
+            }
+          },
+          "to-topics": {
+            "headline": "Faktoj fariĝas aferoj por serĉi",
+            "body": "\"Mi estas flegistino\" fariĝas serĉfrazoj: hospitala dungado, salajro de flegistinoj, sanpolitiko. Tiuj frazoj eliras por trovi novaĵojn. Poste la AI de Mera legas tion, kio revenas, kontraŭ viaj faktoj kaj kalkulas la efikon al vi."
+          },
+          "sort-them": {
+            "headline": "Kiu el ĉi tiuj estas fakto?",
+            "body": "Tuŝu kartenon, poste tuŝu kie ĝi apartenas.",
+            "sort": {
+              "buckets": {
+                "fact": "Fakto",
+                "not-fact": "Ne fakto"
+              },
+              "cards": {
+                "nurse": "Mi estas flegistino",
+                "utrecht": "Mi loĝas en Utrecht",
+                "headline": "Tiu rakonto pri la trajnostriko",
+                "mood": "Mi enuas hodiaŭ"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Kelkaj faktoj gravas pli ol aliaj",
+            "body": "En la langeto Vi, malfermu viajn faktojn kaj tuŝu ion, kion Mera scias pri vi, por pliigi aŭ malpliigi ĝian gravecon, reformuli ĝin aŭ forigi ĝin. Malakcepti estas pli milda ol forigi, kaj ofte estas la pli bona unua paŝo.",
+            "ask": "Kiel mi ŝanĝas, kiom grava estas unu el miaj faktoj?"
+          },
+          "your-profile": {
+            "body": "Ĉio, per kio Mera trovas tion, kio trafas vin, en unu loko. Tuŝu ĉiun.",
+            "headline": "Via profilo",
+            "reveal": {
+              "facts": {
+                "label": "Faktoj",
+                "text": "Veraj frazoj pri tio, kio trafas vin. Ĉiu trovas siajn proprajn temojn."
+              },
+              "places": {
+                "label": "Lokoj",
+                "text": "Kie vi loĝas, laboras kaj vojaĝas. Ili alportas lokajn novaĵojn kaj aldonas siajn landojn al Mondo."
+              },
+              "show-less": {
+                "label": "Montru malpli pri",
+                "text": "Temoj, kiujn vi malŝaltis ene de fakto. Mera montras malpli da artikoloj pri ili."
+              },
+              "sources": {
+                "label": "Fontoj",
+                "text": "Gazetoj, kiujn vi preferas, tiuj, kiujn vi kaŝis el via fluo, kaj tiuj, por kiuj vi pagas."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Via profilo estas por tio, kio trafas vin. Ĉion alian simple sekvu.",
+            "headline": "Profilo aŭ rakonto?",
+            "reveal": {
+              "follow": {
+                "label": "Mi ŝatas Formulo 1",
+                "text": "Ĝi ne trafas vin, do simple sekvu ĝin. Sekvado estas senpaga kaj senlima, kaj neniu AI legas sekvatajn artikolojn."
+              },
+              "profile": {
+                "label": "Mi iras al Monako",
+                "text": "Ĉi tio trafas vin, do ĝi iras en vian profilon. La AI de Mera legas la novaĵojn laŭ tio kaj kalkulas la efikon al via vojaĝo."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Legado de via fluo",
+        "subtitle": "Kie la artikoloj de la tago troviĝas, kaj kiel ili moviĝas.",
+        "slides": {
+          "two-lists": {
+            "headline": "Du vidoj, unu fluo",
+            "body": "La fluo montras la artikolojn, kiujn Mera elektis por vi. Kontinua fluo estas unu longa listo, kun la plej grava proksime al la supro. Sekcia fluo grupigas la samajn artikolojn laŭ fakto. Artikoloj, unu svingo for, konservas la daŭrantajn rakontojn, kiujn vi sekvas.",
+            "ask": "Kio estas la diferenco inter Kontinua kaj Sekcia fluo?"
+          },
+          "nothing-removed": {
+            "headline": "Nenio iam forigiĝas",
+            "body": "Kiam vi legas karton, ĝi ne malaperas. Ĝi malleviĝas. Ĝi estas unu kontinua listo, ne sekcioj tranĉitaj de apartigiloj. Kartoj silente glitas malsupren preter la pli novaj dum vi rigardas.",
+            "steps": {
+              "0": "Gvidantoj: ĉio, kion vi ankoraŭ ne vidis.",
+              "1": "Poste: vidita, sed ne malfermita.",
+              "2": "Plej malalte: jam legita. Sen apartigilo, nur pli malalta loko en la sama listo."
+            },
+            "beforeAfter": {
+              "before": "Antaŭ ol vi legas ĝin: la karto staras supre kune kun ĉio alia nova.",
+              "after": "Post kiam vi legis ĝin: la sama karto, ankoraŭ tie, nur ordigita pli malsupren en la listo. Rulumu malsupren kaj vi povas relegi ĝin kiam ajn."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Legi\" estas pli larĝa ol vi pensas",
+            "body": "Tuŝu almenaŭ du por vidi, kio kalkulas.",
+            "reveal": {
+              "open": {
+                "label": "Malfermi ĝin",
+                "text": "Alklaki al la plena artikolo kalkulas, kio ne estas surprizo."
+              },
+              "dwell": {
+                "label": "Nur rigardi",
+                "text": "Karto, kiu ĝuste restas sur via ekrano dum unu duono sekundo, ankaŭ kalkulas. Rapida rulumo preter ĝi ne kalkulas."
+              },
+              "act": {
+                "label": "Agi pri ĝi",
+                "text": "Ŝatbutono, konservo, sekvado de la rakonto aŭ sendo al Mera ĉiuj kalkulas kiel legitaj."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "La ordo restas dum vi legas",
+            "body": "Mera kalkulas la ordon unufoje, kiam vi malfermas la apon aŭ tiras malsupren por refreŝigi, kaj poste ĝin lasas en paco. Nenio ŝanĝas sian lokon sub via dikfingro duonvoje laŭ la listo."
+          },
+          "why-this-one": {
+            "headline": "Kial ĉi tiu?",
+            "body": "Ĉiu karto portas mallongan linion, kiu diras kial ĝi atingis vin, kaj vorton pri kiom ĝi ŝajne gravas. Se kialo ŝajnas malĝusta, tio estas la plej utila afero, kiun vi povas diri al Mera.",
+            "ask": "De kie venas la kialo sub artikolo?"
+          },
+          "quiet-by-design": {
+            "headline": "Trankvila fluo intence",
+            "body": "Mera ne kalkulas kontraŭ vi dum vi legas. Tuŝu ambaŭ por vidi, kiel ĉiu vido restas trankvila.",
+            "ask": "Kial la fluo ne montras, kiom da artikoloj alvenis?",
+            "reveal": {
+              "feed": {
+                "label": "La fluo",
+                "text": "La butono Mera moviĝas dum Mera legas kaj restas senmova la ceteran tempon. Ĝi estas la sola signo, ke io estas alportata."
+              },
+              "continuous": {
+                "label": "Kontinua fluo",
+                "text": "La Mera-piktogramo supre ŝanĝas koloron dum Mera legas kaj restas senmova la ceteran tempon. Ĝi estas la sola signo, ke io estas alportata."
+              },
+              "sectioned": {
+                "label": "Sekcia fluo",
+                "text": "La samaj artikoloj grupigitaj laŭ fakto, unu sekcio por ĉiu fakto en via profilo, kun nelegitaj artikoloj unue."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Elĉerpiĝi estas bone",
+            "body": "Kiam nenio nova restas, Mera diras tion kaj ĉesas. Ĝi ne plenigos la liston por teni vin rulumanta. Ĉio, kion vi jam legis, ankoraŭ estas sube, se vi volas ĝin."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Instrui Mera",
+        "subtitle": "Du ŝatbutonoj, unu kialo, kaj malfarado.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Du ŝatbutonoj",
+            "body": "Ĉiu artikolo havas \"Mi ŝatas ĝin\" kaj \"Ne por mi\". Ili estas la plej rapide tuŝeblaj, kaj per si mem la malplej utilaj."
+          },
+          "bare-thumb": {
+            "headline": "Ŝatbutono sola estas forĵetita",
+            "body": "Ĉi tio surprizas homojn, do indas diri ĝin klare.",
+            "steps": {
+              "0": "Vi tuŝas ŝatbutonon.",
+              "1": "Malgranda karto malfermiĝas kaj demandas, pri kio temis.",
+              "2": "Se vi diras nenion, nenio estas konservita."
+            },
+            "ask": "Kial malŝato sola ne ŝanĝas ion?"
+          },
+          "the-reason": {
+            "headline": "La kialo estas la utila parto",
+            "body": "Kiu el ĉi tiuj efektive ŝanĝas vian fluon?",
+            "choose": {
+              "just-thumb": {
+                "label": "Malŝatbutono kaj nenio alia",
+                "feedback": "Nenio ŝanĝiĝas. Mera ne povas diri, ĉu temis pri la temo, la fonto aŭ nur pri hodiaŭ."
+              },
+              "thumb-plus-reason": {
+                "label": "Malŝatbutono plus \"tro multe pri ĉi tiu futbala klubo\"",
+                "feedback": "Tio estas la unu. Nun estas io preciza por agi."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Malfari ĉiam estas tuj ĉe la mano",
+            "body": "Ĉiu ŝanĝo farita el via takso montras mallongan konfirmon kun Malfari apud ĝi. Tuŝu tion kaj estas kvazaŭ nenio okazis."
+          },
+          "it-adds-up": {
+            "headline": "Malgrandaj korektoj superas grandajn",
+            "body": "Vi ne devas ripari vian tutan profilon en unu sidado. Du aŭ tri sincerajn korektojn dum semajno movas la fluon pli ol unu longa seanco iam ajn.",
+            "ask": "Kiom baldaŭ mia takso aperas en la fluo?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Via privateco",
+        "subtitle": "Kio forlasas ĉi tiun telefonon, kaj kio neniam forlasas.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "La parto pri vi estas konservita ĉi tie",
+            "body": "Viaj faktoj, la rakontoj, kiujn vi sekvas, viaj lokoj kaj ĉio, kion vi legis, loĝas en ĉi tiu telefono. La serviloj de Mera ne konservas kopion, tial elsaluti forviŝas vian profilon. En nova telefono, Sekurkopio povas ĝin revenigi."
+          },
+          "what-leaves": {
+            "headline": "Kio efektive eliras",
+            "body": "La ĉefaj aferoj, kaj kial ĉiu el ili eliras.",
+            "steps": {
+              "0": "Mallongaj temfrazoj, por ke estu io por kongrui kun artikoloj.",
+              "1": "Kiel vi ensalutas, kiu estas ĉi tiu telefono, kaj kiun abonon vi havas.",
+              "2": "La artikoloj, kiujn via telefono petas, kaj la ĉifrita teksto, kiun Mera sendas por esti legita por vi, kalkulita po tago por apliki vian abonon."
+            },
+            "ask": "Kion la apo sendas al viaj serviloj?"
+          },
+          "cloud-is-default": {
+            "headline": "La defaŭlto estas ĉifrita nubo",
+            "body": "Legi tagon da novaĵoj postulas bonan kvanton da pensado, kaj plej multaj telefonoj preferus ne. Do ekster la skatolo tiu laboro okazas en la nubo.",
+            "beforeAfter": {
+              "before": "La version, kiun ni ŝatus diri al vi: via telefono faras ĉion, ĉiam.",
+              "after": "Kio estas vere: defaŭlte la pensado okazas en la nubo, ĉifrita en ĉi tiu telefono kaj malfermita nur ene de sigelita enklavo. Ĉe-aparata estas ŝaltilo, kiun vi povas turni. Ni preferas diri tion ol lasi vin supozi."
+            }
+          },
+          "on-device-option": {
+            "headline": "Ĉe-aparate, se vi volas",
+            "body": "Malfermu Agordojn, poste Mera protokolo, por movi la prilaboradon al ĉi tiu telefono. La AI, kiu legas viajn novaĵojn, tiam funkcias ĉi tie anstataŭ en la nubo. Viaj temfrazoj ankoraŭ eliras por alporti novaĵojn, kaj ensaluti ankoraŭ postulas ĉi tiun telefonon. Ĝi unue elŝutas modelon, bezonas sufiĉe freŝan telefonon, kaj estas rimarkeble pli malrapida, kio precize estas la kialo, ke ĝi ne estas la defaŭlto."
+          },
+          "what-we-keep": {
+            "headline": "Kion ni efektive konservas",
+            "body": "Kiun abonplanon vi havas. Ĉiutaga nombro de artikoloj senditaj al vi, kiom da ĉifrita teksto Mera sendis por esti legita por vi kaj en kiom da petoj (neniam la teksto mem), kiam vi atingis la ĉiutagan legadon de via plano, kaj kiujn tagojn vi uzis Mera, konservitaj dum 90 tagoj. Viaj sciigaj tempoj, lingvo kaj elekto de prilaborado. Respondoj, kiujn vi sendas al demandoj de la teamo de Mera. Ensaluta registro por ĉi tiu telefono, forigita kune kun via konto. La temaj frazoj estas kaŝmemorigitaj nur laŭ sia teksto, sen io registranta, kiu petis ilin, kaj forigitaj post dek kvar tagoj neuzitaj.",
+            "ask": "Kion Mera konservas pri mi en siaj serviloj?"
+          }
+        }
+      },
+      "following": {
+        "title": "Sekvado de rakonto",
+        "subtitle": "Konservu unu rakonton en vido dum ĝi disvolviĝas.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Por ĉio alia, kion vi ŝatas",
+            "body": "Teamo, artisto, elekto, ŝtormo. Sekvu ĝin unufoje, kaj novaj artikoloj kolektiĝos en unu loko. Sekvado estas senpaga kaj senlima, kaj neniu AI legas sekvatajn rakontojn."
+          },
+          "two-ways-in": {
+            "headline": "Du manieroj komenci",
+            "body": "Ambaŭ finiĝas en la sama loko.",
+            "steps": {
+              "0": "En artikolo, malfermu la menuon ••• kaj tuŝu Sekvi ĉi tiun rakonton.",
+              "1": "Aŭ tuŝu la butonon Mera kaj diru, kion vi volas sekvi."
+            },
+            "ask": "Kiel mi sekvas rakonton?"
+          },
+          "pick-the-scope": {
+            "headline": "Kiom larĝa ĝi devus esti?",
+            "body": "Mera proponas tri aŭ kvar amplekson, kaj vi tuŝas unu. Nenio estas sekvata ĝis vi faros tion. Kiun vi elektus por juĝa kazo?",
+            "choose": {
+              "narrow": {
+                "label": "Nur ĉi tiu proceso",
+                "feedback": "Mallarĝa kaj trankvila. Vi ricevos la verdikton kaj ne multon alian."
+              },
+              "medium": {
+                "label": "Ĉi tiu proceso kaj la apelacioj ĉirkaŭ ĝi",
+                "feedback": "Bona mezo. Ĉi tion plej multaj homoj volas."
+              },
+              "wide": {
+                "label": "La tuta skandalo el kiu ĝi aperis",
+                "feedback": "Larĝa. Vi ricevos multon, inkluzive de aferoj nur malforte rilataj."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Ĝi kolektas, ĝi ne ĝenas",
+            "body": "Novaj evoluoj kolektiĝas sur la propra historia linio de la rakonto, kun malgranda nombro apud ĝi. Se la rakonto silentiĝas, Mera diras tion prefere ol elpensi ĝisdatigon por plenigi la spacon."
+          },
+          "stop-following": {
+            "headline": "Ĉesigo estas unu tuŝo",
+            "body": "Malfermu la rakonton kaj ĉesu sekvi. La kolektita historia linio foriras kune kun ĝi, do se vi nur volis paŭzon, gravas scii, ke tio estas forigo kaj ne paŭzo.",
+            "ask": "Kio okazas al la historia linio, se mi ĉesas sekvi rakonton?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Mondo",
+        "subtitle": "La samaj titoloj, kiujn ĉiuj aliaj ricevas.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Intence ne pri vi",
+            "body": "Mondo estas la sola loko, kie Mera ne uzas vian profilon. Nenio ĉi tie estas taksata por vi, ne estas kialoj, kaj nenio lernatas el tio, kion vi malfermas ĉi tie. Nur tio, kion la gazetejoj de ĉiu lando famigas. La gazetejo montrata por ĉiu rakonto kaj la ordo dependas de via lingvo kaj de la legopoento.",
+            "ask": "Kial Mondo ne estas persone adaptita?"
+          },
+          "the-chips": {
+            "headline": "Unu paĝo por ĉiu lando",
+            "body": "Mera kreas la paĝojn por vi, kaj vi povas ŝanĝi ilin.",
+            "steps": {
+              "0": "Mondo venas unue, krom se vi movas ĝin.",
+              "1": "Poste via propra lando kaj la landoj de viaj lokoj, kaj post tiuj, ĉiu lando, kiun vi mem aldonis."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Aldoni landon",
+            "body": "Kie vi aldonas landon al Mondo?",
+            "choose": {
+              "places": {
+                "label": "Viaj lokoj",
+                "feedback": "Viaj lokoj aldonas siajn landojn aŭtomate. Por ajna alia lando, premu kaj tenu nomon de paĝo en la kapo de Mondo."
+              },
+              "sources": {
+                "label": "Longa premo sur nomo de paĝo de Mondo",
+                "feedback": "Ĝuste. Premu kaj tenu nomon de paĝo, poste serĉu la landon kaj aldonu ĝin."
+              },
+              "settings": {
+                "label": "Agordoj",
+                "feedback": "Ne. Agordoj estas paĝo de la langeto Vi, kaj landoj ne troviĝas tie."
+              }
+            }
+          },
+          "search": {
+            "headline": "Serĉado de novaĵoj",
+            "body": "La serĉa piktogramo en la kapo de Mondo serĉas tra freŝaj titoloj, ĉirkaŭ la lastaj du tagoj, ne tra arkivo. Ĝi estas por “kio okazis kun tiu afero”, ne por esplorado."
+          },
+          "hide-a-chip": {
+            "headline": "Tro da landoj",
+            "body": "Premu kaj tenu nomon de paĝo, poste tuŝu la x sur lando por kaŝi ĝian paĝon. Se la lando venas de unu el viaj lokoj, la loko restas en via profilo kaj nur la paĝo foriras.",
+            "ask": "Kiel mi forigas landan paĝon el Mondo?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Elektado de viaj fontoj",
+        "subtitle": "Steloj, insignoj kaj kaŝado de fonto el via fluo.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Kie troviĝas fontoj",
+            "body": "Unu ekrano por ĉiu gazetejo, kiun vi elektis.",
+            "steps": {
+              "0": "La langeto Vi, poste Fontoj.",
+              "1": "“Ne preferata” en la menuo ••• de artikolo ekvalidas tuj, kun Malfari, kaj la gazetejo poste aperas en Fontoj."
+            },
+            "ask": "Kie mi administras, kiujn fontojn mi vidas?"
+          },
+          "the-two-badges": {
+            "headline": "Nur du insignoj ekzistas",
+            "body": "Tuŝu ĉiun por vidi, kion ĝi signifas, kaj kion la foresto de unu ne signifas.",
+            "reveal": {
+              "government": {
+                "label": "Registara fonto",
+                "text": "La eldonisto estas registara korpo. Utile scii, kiam vi legas oficialan deklaron pri oficiala afero."
+              },
+              "regulator": {
+                "label": "Oficiala agentejo",
+                "text": "Reguligisto aŭ publika agentejo: sanitara aŭtoritato, transporta sekureca estraro, centra banko."
+              },
+              "everything-else": {
+                "label": "Neniu insigno entute",
+                "text": "Ĉio alia, kio estas preskaŭ ĉio. Ĝi ne estas kvalita takso, kaj ĝia foresto diras nenion malbonan pri eldonisto."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Stelumi gazetejon",
+            "body": "Malfermu landon, kaj ĉiu gazetejo havas stelon. Stelo levas ĝin supren en via fluo.",
+            "ask": "Kio estas la diferenco inter Preferata kaj Ne preferata?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Ne preferata kaŝas ĝin el via fluo",
+            "body": "Markante gazetejon Ne preferata, ĝiaj rakontoj forlasas vian fluon. Mondo kaj rilataj rakontoj ankoraŭ povas montri ilin. Tuŝu ĉiun karton kaj metu ĝin, kie ĝi apartenas.",
+            "steps": {
+              "0": "Stelo: montrata pli supre.",
+              "1": "Ne preferata: kaŝita el via fluo.",
+              "2": "Vi povas forigi ambaŭ en Fontoj."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Montrata pli supre",
+                "gone": "Kaŝita el via fluo"
+              },
+              "cards": {
+                "down-arrow": "La stelo",
+                "mute": "Ne preferata"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtrado de aferoj",
+        "subtitle": "Kiel “ne interesas” efektive funkcias.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Tri bretoj sur unu ekrano",
+            "body": "La ekrano Ne interesas tenas ĉion, pri kio vi petis, ke Mera reteni.",
+            "steps": {
+              "0": "Vortoj kaj aferoj, kiujn vi kaŝis.",
+              "1": "Temoj, kiujn vi vidas malpli.",
+              "2": "Fontoj, kiujn vi markis Ne preferata."
+            },
+            "ask": "Kie mi povas vidi ĉion, kion mi filtris?"
+          },
+          "exact-match": {
+            "headline": "Filtrilo kongruas kun unu afero ĝuste",
+            "body": "Filtriloj ne estas serĉoj. Loka filtrilo kongruas kun tiu loko, kaj fonta filtrilo kun tiu fonto. Ili komparas ĝustan valoron kun unu kampo de rakonto, tio igas ilin antaŭvideblaj, kaj ankaŭ igas la sekvan karton grava."
+          },
+          "made-from-a-story": {
+            "headline": "De kie venas la precizaj",
+            "body": "Vi volas ĉesi aŭdi pri unu certa loko. Kio efektive funkcias?",
+            "choose": {
+              "type-it": {
+                "label": "Tajpu la nomon de la loko en la ekranon de filtrilo",
+                "feedback": "Tio konserviĝas kiel vortoj prefere ol kiel loko. Utila, sed pli malstrikta ol vi intencis."
+              },
+              "from-an-article": {
+                "label": "Diru ĝin pri rakonto, kiun vi rigardas",
+                "feedback": "Jes. Diru al Mera en babilo, aŭ uzu la reagan karton sur la rakonto mem. La filtrilo estas farita el la reala loko de tiu rakonto, do ĝi precize kongruas."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Tajpitaj filtriloj estas vortoj",
+            "body": "Vi povas aldoni unu permane, kaj ĝi vere utilas: ĝi kaptas frazon ie ajn ĝi aperas. Ĝi simple ne povas esti loko aŭ fonto, ĉar nomo, kiun vi tajpis, preskaŭ neniam precize kongruus kun la konservita."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Iuj forvelkas, iuj restas",
+            "body": "Tio dependas de tio, kiom firme vi diris ĝin, ne de tio, de kie ĝi venis.",
+            "beforeAfter": {
+              "before": "Mola filtrilo, “iom malpli de ĉi tio”, flankeniras post tridek tagoj. Gustoj ŝanĝiĝas.",
+              "after": "Firma filtrilo (la malmola ŝaltilo kiam vi aldonas filtrilon permane, aŭ kaŝado de fonto) ne havas findaton entute kaj restas ĝis vi forigas ĝin mem."
+            },
+            "ask": "Ĉu la aferoj, kiujn mi filtras, iam revenas?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Babilado kun Mera",
+        "subtitle": "La plej rapida maniero ŝanĝi preskaŭ ion ajn.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera estas sur ĉiu paĝo",
+            "body": "La ronda butono Mera en la malsupra dekstra angulo malfermas la babilon, komencante de la paĝo, kie vi estas.",
+            "ask": "Kie mi trovas la babilejon kun Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Komencu demandante, kion ĝi scias",
+            "body": "\"Kion vi scias pri mi?\" montras la liston, laŭ kiu ĝi efektive laboras. Tio estas la plej rapida maniero trovi la unu malnovan faktoon, kiu jam monaton silente kurbigas vian fluon."
+          },
+          "say-it-plainly": {
+            "headline": "Diru ĝin simple, kiel al homo",
+            "body": "Neniuj komandoj, nenia sintakso. Tuŝu kelkajn ekzemplojn.",
+            "steps": {
+              "0": "Vi diras ĝin simple.",
+              "1": "Mera rimarkas, kiujn agordojn tio signifas.",
+              "2": "Vi konfirmas, aŭ ne."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Malpli da futbalo, mi petas\"",
+                "text": "Mera transformas tion en malŝaltitan temon kaj montras al vi la ŝanĝon antaŭ ol io ajn estas aplikita."
+              },
+              "more-of": {
+                "label": "\"Mi komencis bicikli\"",
+                "text": "Tio fariĝas nova fakto, kaj kelkaj aferoj por serĉi."
+              },
+              "moved": {
+                "label": "\"Mi translokiĝis al Lisbono\"",
+                "text": "La malnova loko estas forigita kaj la nova aldonita, kutime kiel unu propono, kiun vi konfirmas unufoje."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Ĝis vi tuŝas, nenio okazas",
+            "body": "Kiam Mera decidas, ke io devas ŝanĝiĝi, ĝi metas la ŝanĝon kiel karton kaj haltas. Do kio okazas, se vi tajpas \"jes, faru ĝin\" anstataŭ tuŝi la karton?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Ĝi aplikas la ŝanĝon",
+                "feedback": "Ne. Tajpita konsento ĉi tie ne estas konsento. La konsento estas la tuŝo."
+              },
+              "waits-for-your-tap": {
+                "label": "Nenio. La karto ankoraŭ troviĝas tie kaj atendas",
+                "feedback": "Ĝuste. La karto kutime proponas elekton de amplekso, kiun nur vi povas fari, do ĝi atendas la tuŝon."
+              }
+            },
+            "ask": "Kial Mera ne aplikis la ŝanĝon, al kiu mi diris jes?"
+          },
+          "written-down": {
+            "headline": "Ĉiu ŝanĝo estas skribita",
+            "body": "Aplikitaj ŝanĝoj estas registritaj kun tio, kio estis antaŭe, kio fariĝis, kaj de kie la ŝanĝo venis: babilado, reago, sugesto, aŭ vi. Nenio, kion Mera faras al via profilo, estas nevidebla."
+          },
+          "take-it-back": {
+            "headline": "Kaj plejparto el tio povas esti malfarita",
+            "body": "Por vidi la registron, malfermu Agordojn, poste Mera Protokolon, poste Persona ŝanĝprotokolon.",
+            "beforeAfter": {
+              "before": "Pesŝanĝo, aldonita temo, aŭ filtrilo, kiun vi forigis: ĉi tiuj havas Malfari-butonon, kiu metas aferojn ekzakte tiel kiel ili estis.",
+              "after": "Kelkaj ne povas esti malfaritaj, kaj tion ili diras: forigo de fakto dum purigado, aŭ forigo de loko, forĵetas tion, kio necesus por restarigi ĝin. Tiuj restas en la protokolo sen Malfari-butono apud si."
+            },
+            "ask": "Kiel mi malfaras ion, kion Mera ŝanĝis en mia profilo?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "La ekrano de Mera Protokolo",
+        "subtitle": "Kelkaj ŝaltiloj, kaj kion ĉiu el ili efektive faras.",
+        "slides": {
+          "one-screen": {
+            "headline": "Kie estas la ŝaltiloj",
+            "body": "Kelkaj tuŝoj de ie ajn en la aplikaĵo.",
+            "steps": {
+              "0": "La langeto Vi, poste Agordoj.",
+              "1": "Mera Protokolo."
+            },
+            "ask": "Kie estas la ekrano de Mera Protokolo?"
+          },
+          "processing-mode": {
+            "headline": "Prilaborada reĝimo",
+            "body": "Kie okazas la pensado. Tuŝu ambaŭ.",
+            "reveal": {
+              "cloud": {
+                "label": "Nubo (la defaŭlta)",
+                "text": "Viaj datumoj estas ĉifritaj en ĉi tiu telefono, malfermiĝas nur ene de fermita enklavo, kaj ĉifriĝas denove en la reveno. Rapide, kaj funkcias en ĉiu telefono. La aplikaĵo ne kontrolas la enklavon ĉe la fabrikanto de la ĉipo antaŭ ĉiu peto, kion nia FAQ diras malkaŝe. Vi povas fari tiun kontrolon mem en Agordoj, sub Mera Protokolo."
+              },
+              "on-device": {
+                "label": "Surtelefone",
+                "text": "La AI funkcias ĉi tie anstataŭ en la nubo. Viaj temfrazoj ankoraŭ eliras por preni novaĵojn, kaj estas konservitaj sen nomo alkroĉita. Ĝi unue elŝutas modelon, postulas sufiĉe freŝan telefonon, kaj estas evidente pli malrapida."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Bruo-enmetado, ankoraŭ konstruata",
+            "body": "Sendi elpensitajn temojn kune kun viaj realaj temoj farus la frazojn, kiuj alvenas de via telefono, pli malfacile legeblaj kiel portreto de unu persono. Ĝi estas la parto de Mera Protokolo, kiun ni ankoraŭ konstruas: ĝi ankoraŭ ne estas farita, do ne ekzistas agordo por ĝi kaj nenio kovras tion, kion via telefono sendas hodiaŭ. Ni preferas diri tion al vi, ol lasi vin supozi protekton, kiun vi ne havas."
+          },
+          "web-search": {
+            "headline": "Retserĉo en babilado",
+            "body": "Ŝaltita defaŭlte. Kun ĝi ŝaltita, Mera povas serĉi ion meze de la konversacio. Kio foriras de via telefono, kiam ĝi faras tion?",
+            "choose": {
+              "whole-question": {
+                "label": "Via tuta mesaĝo",
+                "feedback": "Ne. Kaj dum la ŝaltilo estas malŝaltita, la serĉilo ne eĉ estas ofertita al la modelo, do ĝi kostas absolute nenion."
+              },
+              "search-words-only": {
+                "label": "Nur la serĉvortoj",
+                "feedback": "Ĝuste. La vortoj, kiujn ĝi decidis serĉi, kaj nenio alia."
+              }
+            },
+            "ask": "Kio foriras de mia telefono, kiam retserĉo en babilado estas ŝaltita?"
+          },
+          "the-change-log": {
+            "headline": "La ŝanĝprotokolo ankaŭ troviĝas ĉi tie",
+            "body": "Persona ŝanĝprotokolo, sur la sama ekrano. Ĉiu ŝanĝo al via profilo laŭ ordo, plej nova unue, kun Malfari sur tiuj, kiuj povas esti malfaritaj. Se via fluo derivis en stranga lokon, ĉi tie vi eksciás kiam tio okazis.",
+            "ask": "Kiel mi vidas, kio ŝanĝas mian profilon?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Komencu unu el la menuo ••• de artikolo, aŭ demandu Mera kontroli asertion. Tio daŭras iom, kaj punkto ĉe Biblioteko diras al vi kiam ĝi finiĝis.",
+            "headline": "Faktokontroloj daŭras iom"
+          },
+          "history": {
+            "body": "Historio listigas la publikaĵojn, kiujn vi malfermis en ilia propra retejo, kaj kiom ofte vi revenas. Ĝi restas en ĉi tiu telefono.",
+            "headline": "Kie vi legis"
+          },
+          "saved": {
+            "body": "Tuŝu la bokmarkon ĉe iu ajn artikolo por konservi ĝin. Konservitaj artikoloj restas en ĉi tiu telefono ĝis vi forigas ilin.",
+            "headline": "Konservitoj restas ĉi tie"
+          },
+          "stats": {
+            "body": "Statistikoj kalkulas nur tion, kion Mera jam konservas en ĉi tiu telefono. Nenio estas spurata por fari ilin.",
+            "headline": "Viaj lastaj 30 tagoj"
+          }
+        },
+        "subtitle": "Kion vi konservas, kontrolas kaj malfermas.",
+        "title": "Via Biblioteko"
+      },
+      "welcome": {
+        "title": "Bonvenon al Mera",
+        "subtitle": "Kio ĉi tiu aplikaĵo estas, en unu minuto.",
+        "slides": {
+          "what": {
+            "headline": "Novaĵa aplikaĵo, kiu komencas kun vi",
+            "body": "Plej multaj novaĵaplikaĵoj komencas per la novaĵoj kaj esperas, ke iom da ili taŭgas. Mera komencas per vi, poste serĉas la rakontojn, kiuj tuŝas vian vivon."
+          },
+          "not-a-timeline": {
+            "headline": "Ne templinio",
+            "body": "Nenio ĉi tie ordiĝas laŭ tio, kio popularas, aŭ laŭ tio, kio alvenis lastatempe. Divenu, kio decidas la ordon.",
+            "choose": {
+              "popular": {
+                "label": "Tio, kion plej multaj homoj legas",
+                "feedback": "Ne ĉi tie. Popularo estas la novaĵo de iu alia."
+              },
+              "yours": {
+                "label": "Kiom ĝi tuŝas vian vivon",
+                "feedback": "Jen. Ĉio alia estas nur egaldecida kriterio."
+              },
+              "newest": {
+                "label": "Tio, kio alvenis lastatempe",
+                "feedback": "Proksime. Novaj rakontoj vere aperas proksime al la supro, sed esti nova ne gajnigas la supron."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Tri paŝoj, kaj tio estas la tuta aplikaĵo",
+            "body": "Ĝi efektive estas tiel mallonga.",
+            "steps": {
+              "0": "Vi diras kelkajn veraj aferojn pri via vivo.",
+              "1": "Mera transformas ilin en aferojn por serĉi.",
+              "2": "Ĝi legas la tagajn novaĵojn kaj konservas tion, kio koncernas vin."
+            }
+          },
+          "matching": {
+            "headline": "Via vivo, ne viaj klakoj",
+            "body": "Flegistino en malgranda urbo kaj flegistino en ĉefurbo ricevas ĉi tie malsamajn novaĵojn. Ne ĉar unu el ili klakis pli, sed ĉar malsamaj aferoj efektive atingas ilin."
+          },
+          "stays-here": {
+            "headline": "Ĝi restas en ĉi tiu telefono",
+            "body": "Tuŝu ĉiun por vidi, kion tio signifas.",
+            "reveal": {
+              "about-you": {
+                "label": "Kion ĝi scias pri vi",
+                "text": "Viaj faktoj, la rakontoj, kiujn vi sekvas, kaj tio, kion vi legis, estas skribitaj en ĉi tiun telefonon kaj restas tie. La serviloj de Mera konservas neniun kopion de ili."
+              },
+              "what-leaves": {
+                "label": "Kio efektive foriras",
+                "text": "Mallongaj temfrazoj, kiel \"hospitala dungado\". La serviloj de Mera konservas ilin sen nomo aŭ konto, do nenio registras, ke la frazo venis de vi."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Preta kiam vi estas",
+            "body": "Mera demandos al vi kelkajn aferojn. Ne estas malĝustaj respondoj, kaj vi povas ŝanĝi ion ajn poste."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Malfermante subtenon",
+    "supportId": "Subtena identigilo: {{id}}",
+    "copySupportId": "Kopii subtenan identigilon",
+    "copied": "Kopiita",
+    "saveHint": "Konservu ĉi tiun identigilon. Subteno povas trovi vian konton per ĝi.",
+    "mailFailedTitle": "Ne povis malfermi vian retpoŝtan aplikaĵon",
+    "mailFailedBody": "Kopiu nian subtenan retadreson kaj sendu al ni retmesaĝon el iu ajn retpoŝta aplikaĵo.",
+    "copyAddress": "Kopii adreson"
+  },
+  "videoPlayer": {
+    "closeA11y": "Fermi videon",
+    "openInBrowser": "Malfermi en retumilo",
+    "playbackError": "Ne eblis ludi la videon."
+  },
+  "subscriptions": {
+    "searchTooShort": "Tajpu almenaŭ 2 signojn",
+    "searchInFlight": "Serĉado",
+    "searchNoResults": "Ni ankoraŭ ne havas ĉi tiun eldonanton",
+    "searchError": "Serĉo nun ne funkcias",
+    "confirmTitle": "Ĉu vi abonis {{publisher}}?",
+    "confirmBody": "Ni donos al {{publisher}} pli da graveco en via fluo kaj montros ilian raportadon ĉe la artikoloj, kiujn ili verkas.",
+    "confirmYes": "Jes, mi abonas",
+    "confirmNo": "Ankoraŭ ne",
+    "added": "Aldonis {{publisher}} al viaj abonoj",
+    "removed": "Forigis {{publisher}} el viaj abonoj",
+    "coversThisStory": "Via abono kovras ĉi tiun artikolon.",
+    "subscribeAt": "Abonu ĉe {{publisher}}",
+    "opensPublisherSite": "Malfermas la propran retejon de {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Miaj legstatistikoj en Mera",
+    "sharingUnavailable": "Kundividado ne haveblas en ĉi tiu aparato.",
+    "shareFailed": "Tio ne funkciis. Provu denove.",
+    "card": {
+      "countriesRest": "ceteraj",
+      "flagsMore": "+{{n}} pliaj",
+      "hoursShort": "{{n}}h",
+      "heatLegendLess": "malpli",
+      "heatLegendMore": "pli",
+      "rhythmWeekdays": "L,M,M,Ĵ,V,S,D",
+      "privacyMine": "Kalkulita en mia telefono. Nenio forlasis ĝin.",
+      "windowLine": "{{label}} · lastaj 30 tagoj",
+      "daysCount_one": "{{count}} tago",
+      "daysCount_other": "{{count}} tagoj"
+    },
+    "preview": {
+      "position": "{{index}} de {{total}}",
+      "title": "Antaŭrigardo"
+    }
+  },
+  "chatTopics": {
+    "none": "Konservita. Neniu temo por aldoni nun.",
+    "removed": "Forigita",
+    "accordionTitle": "Temoj por:",
+    "finding": "Trovante temojn",
+    "findMore": "Trovi pliajn temojn",
+    "findingMore": "Trovante pliajn",
+    "goneTombstone": "Ĉi tiu fakto estis forigita, do ankaŭ ĝiaj temoj foriris.",
+    "expandA11y": "Montri temojn",
+    "collapseA11y": "Kaŝi temojn",
+    "accordionTitlePending": "Trovante temojn por:",
+    "pendingA11y": "Temoj estas trovataj",
+    "readyA11y": "Temoj pretas",
+    "failedA11y": "Temoj ne povis esti trovitaj",
+    "emptyDeletable": "Ankoraŭ neniu temo. Mera daŭre provos hodiaŭ kaj forigos ĉi tiun faktan se ĝi trovos neniun.",
+    "failed": "Ne eblis trovi temojn.",
+    "added_one": "Aldonis 1 temon",
+    "added_other": "Aldonis {{count}} temojn",
+    "nothingNew": "Nenio nova por aldoni nun",
+    "moreFailed": "Ne eblis trovi temojn. Provu denove.",
+    "findTopics": "Trovi temojn",
+    "seeWhatToSave": "Vidu, kion konservi anstataŭe",
+    "seeWhatToSaveA11y": "Vidu, kion konservi anstataŭ \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Pensante pri tio, kion vi diris",
+    "loadSkill": "Kontrolante kiel trakti {{topic}}",
+    "loadSkillGeneric": "Kontrolante kiel trakti ĉi tion",
+    "findSimilarFacts": "Serĉante aferojn, kiujn vi jam rakontis al mi",
+    "lookupPlace": "Kontrolante la regionon: {{query}}",
+    "writeUp": "Redaktante por ke vi kontrolu",
+    "removing": "Forigante tion, kion vi petis forigi",
+    "asking": "Demandante al vi",
+    "working": "Laborante pri tio",
+    "legCapSentence": "Tio prenis pli da paŝoj ol Mera povas fari samtempe. Demandu denove por daŭrigi.",
+    "interrupted": "Ĉi tio estis interrompita. Demandu denove por daŭrigi.",
+    "summaryFailed": "Io ne funkciis",
+    "statePending": "en progreso",
+    "stateDone": "farita",
+    "stateError": "malsukcesis",
+    "consequence": {
+      "generic": "Tiu paŝo ne finiĝis",
+      "interrupted": "Ĉi tio ne finiĝis",
+      "lookupPlace": "Ne eblis kontroli tiun regionon, do Mera uzis tion, kion ĝi jam sciis",
+      "findSimilarFacts": "Ne eblis kontroli tion, kion vi jam rakontis, do eble estas ripeto",
+      "loadSkill": "Ne eblis ŝargi ĝiajn gvidilojn, do Mera uzis sian ĝeneralan aliron",
+      "writeUp": "Ne eblis redakti tion, do nenio estis aldonita",
+      "removing": "Ne eblis forigi tion, do ĝi ankoraŭ estas tie"
+    },
+    "noRouteSentence": "Mera ne povis kompreni pri kio temis. Provu diri ĝin alimaniere.",
+    "noProposalSentence": "Mera ne trovis ion por aldoni el tio.",
+    "unknownToolSentence": "Io misfunkciis flanke de Mera. Demandu denove por daŭrigi.",
+    "malformedChoiceSentence": "Mera ne povis montri al vi la elektojn. Demandu denove por daŭrigi.",
+    "doneInSteps_one": "Farita en {{count}} paŝo",
+    "doneInSteps_other": "Farita en {{count}} paŝoj",
+    "doneInStepsShow_one": "Farita en {{count}} paŝo, montri paŝojn",
+    "doneInStepsShow_other": "Farita en {{count}} paŝoj, montri paŝojn",
+    "proposeChanges": "Preparante la ŝanĝon",
+    "applyProposal": "Farante la ŝanĝon, pri kiu vi konsentis",
+    "cancelProposal": "Lasante ĝin kiel ĝi estis",
+    "proposeTrack": "Preparante la artikolon por sekvi",
+    "proposeFactCheck": "Preparante la faktokontrolon",
+    "searchNews": "Serĉante en la novaĵoj",
+    "cardRefused": "Ne eblis trovi tion, do nenio ŝanĝiĝis"
+  },
+  "skillPhrase": {
+    "residence": "kie vi loĝas",
+    "work": "via laboro",
+    "interests": "kion vi ŝatas",
+    "origin": "de kie vi devenas",
+    "family": "via familio",
+    "feedTuning": "via fluo",
+    "followStory": "la artikolo sekvenda"
+  },
+  "askChoice": {
+    "answeredA11y": "jam respondita",
+    "saveAll": "Konservi ĉiujn",
+    "somethingElse": "Io alia"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Kolektante tion, kion Mera jam scias pri vi.",
+      "Kunmetante vian demandon."
+    ],
+    "queued": [
+      "Via peto estas la sekva en via telefono."
+    ],
+    "securing": [
+      "Ĉifrado de via mesaĝo, por ke nur la modelo en ĝia fidinda medio povu legi ĝin.",
+      "Viaj vortoj estas ĉifritaj en via telefono antaŭ ol ili foriras."
+    ],
+    "attesting": [
+      "Kreado de sekura konekto inter vi kaj la modelo en fidinda medio.",
+      "Ricevado de la ŝlosilo el la fidinda medio de la modelo, por ke nur la modelo povu legi ĉi tion."
+    ],
+    "thinking": [
+      "La modelo legas vian mesaĝon.",
+      "Serĉado de la plej bona respondo."
+    ],
+    "retrying": [
+      "Ĉi tio daŭras pli longe ol kutime. Provante alian sekuran vojon.",
+      "Ankoraŭ laboras pri ĝi. Dankon pro via atendo."
+    ],
+    "deviceLoading": [
+      "Ŝarĝado de la modelo en via telefono.",
+      "La unua respondo daŭras iom pli longe dum ĝi ŝarĝiĝas."
+    ],
+    "devicePreparing": [
+      "Preparado de via telefono por respondi."
+    ],
+    "deviceThinking": [
+      "Pripensado en via telefono."
+    ],
+    "webSearch": [
+      "Serĉado en la reto per la servilo de Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Eksporti konservitajn artikolojn",
+    "title": "Eksporti konservitajn",
+    "step1Heading": "Elekti artikolojn",
+    "step2Heading": "Kion inkluzivi",
+    "step3Heading": "Elekti formaton",
+    "selectAll": "Elekti ĉiujn",
+    "selectedCount": "{{count}} elektitaj",
+    "includeReason": "Inkluzivi la kialon de Mera",
+    "includeReasonHint": "La unu-linia kialo klarigas, kial ĉiu artikolo aperis en via fluo. Memstaraj konservoj ne havas kialon.",
+    "formatMarkdown": "Markdown-listo",
+    "formatMarkdownHint": "Legebla listo, bona por notoj kaj dokumentoj.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Strukturitaj datumoj, bonaj por skriptoj kaj kalkultabeloj.",
+    "shareDialogTitle": "Eksporti konservitajn artikolojn",
+    "failedTitle": "Eksporto malsukcesis",
+    "failedMessage": "Nenio estis eksportita. Bonvolu provi denove.",
+    "docTitle": "Konservitaj artikoloj",
+    "docExported": "Eksportita {{date}}",
+    "docReasonLabel": "Kial Mera elektis ĝin",
+    "includeImage": "Inkluzivi bildligilon",
+    "includeImageHint": "Ligilo al la bildo de ĉiu artikolo, kie ekzistas bildo."
+  },
+  "tabExplainer": {
+    "close": "Komprenite",
+    "feed": {
+      "privacy": "La ordo estas kalkulita en ĉi tiu telefono. La registro de la historioj, kiujn vi malfermas, restas en ĉi tiu telefono."
+    },
+    "stories": {
+      "privacy": "La historioj, kiujn vi sekvas, estas konservitaj en ĉi tiu telefono."
+    },
+    "sourcesLink": "Vidi ĉiujn fontojn, kiujn Mera legas"
+  },
+  "articleMenu": {
+    "openA11y": "Pliaj agoj",
+    "following": "Sekvante ĉi tiun historion",
+    "checkFacts": "Faktokontrolo",
+    "fewerFrom": "Malpli de {{source}}",
+    "undo": "Malfari",
+    "reportBug": "Raporti cimon",
+    "actionFailed": "Tio ne funkciis. Provu denove.",
+    "aboutSource": "Pri ĉi tiu fonto",
+    "liveChat": "Vivotempa babilo",
+    "liveChatSub": "Homo el la teamo de Mera",
+    "sourceSub": "Pri {{source}}, aŭ kaŝi ĝin el via fluo",
+    "support": "Subteno",
+    "supportSub": "Raporti cimon, vivotempa babilo, FAK, lernilo",
+    "tutorial": "Lernilo",
+    "notPreferred": "Ne preferata",
+    "notPreferredDone": "{{publisher}} estas kaŝita el via fluo"
+  },
+  "storyExport": {
+    "shareA11y": "Eksporti ĉi tiun historion",
+    "shareDialogTitle": "Eksporti historion",
+    "includeReasonHint": "La unu-linia kialo klarigas, kial ĉiu artikolo aperis en via fluo. Kelkaj artikoloj eble ne havas kialon."
+  },
+  "systemCheck": {
+    "title": "Kontrolado de via telefono",
+    "subtitle": "Kelkaj sekundoj, por ke Mera funkciu bone ĉi tie.",
+    "aiTitle": "AI en la aparato",
+    "settingsTitle": "Sistema kontrolo",
+    "settingsDescription": "Vidu kiel Mera funkcias en ĉi tiu telefono kaj kontrolu vian lingvopakaĵon.",
+    "aiCloud": "Ankoraŭ ne en ĉi tiu telefono. Mera uzas la privatan nubon.",
+    "liteOff": "Malvigla reĝimo Lite",
+    "liteOn": "Ŝaltita reĝimo Lite",
+    "phoneSupportedLine": "Ĉi tiu telefono estas subtenata",
+    "translationFor": "Traduko havebla por {{language}}",
+    "aiSupported": "Subtenata en ĉi tiu telefono"
+  },
+  "feedbackRequest": {
+    "title": "Demando de Mera",
+    "placeholder": "Tajpu vian respondon",
+    "answerLabel": "Via respondo",
+    "submit": "Konsenti kaj sendi",
+    "disclaimer": "Via respondo estas sendita al Mera kune kun via uzantnumero kaj abonaj detaloj.",
+    "counter": "{{current}} el {{max}} signoj",
+    "thanks": "Dankon pro via respondo",
+    "alreadyAnswered": "Vi jam respondis al ĉi tiu",
+    "closed": "Ĉi tiu demando estas fermita",
+    "error": "Via respondo ne sendiĝis. Provu denove.",
+    "offline": "Vi estas senkonekta. Konektu al la interreto kaj provu denove.",
+    "loadError": "Ĉi tiu demando ne ŝarĝiĝis. Provu denove.",
+    "retry": "Provu denove",
+    "close": "Fermi",
+    "drawerAnswered": "Respondita",
+    "drawerClosed": "Fermita"
+  },
+  "publicationPage": {
+    "latest": "Plej freŝaj",
+    "noLatest": "Neniuj lastatempaj artikoloj de ĉi tiu fonto.",
+    "noTopHeadlines": "Neniuj ĉefaj titoloj de ĉi tiu fonto nun. Provu Plej freŝaj.",
+    "notFound": "Ni ankoraŭ ne havas pliajn detalojn pri ĉi tiu fonto.",
+    "offlineHint": "Konektu por vidi plenajn detalojn",
+    "loadError": "Detaloj ne ŝarĝiĝis",
+    "newsLoadError": "Artikoloj ne ŝarĝiĝis",
+    "websiteA11y": "Malfermi {{host}}",
+    "aboutSourceA11y": "Pri {{source}}",
+    "history": "Historio",
+    "historyEmpty": "Neniuj vizitoj ĉi tie en la lastaj 30 tagoj.",
+    "openedCount_one": "Vi malfermis {{publisher}} unufoje en la lastaj 30 tagoj.",
+    "openedCount_other": "Vi malfermis {{publisher}} {{count}} fojojn en la lastaj 30 tagoj.",
+    "openedOn": "Malfermita {{date}}",
+    "openedToday": "Malfermita hodiaŭ",
+    "openedYesterday": "Malfermita hieraŭ",
+    "supportLine": "Bona raportado daŭras, kiam legantoj subtenas ĝin.",
+    "visitsLabel": "Viaj vizitoj en la lastaj 30 tagoj",
+    "subscribed": "Abonita",
+    "preferred": "Preferata",
+    "notPreferred": "Ne preferata",
+    "preferA11y": "Preferi {{publisher}}",
+    "notPreferA11y": "Marki {{publisher}} kiel nepreferatan",
+    "notPreferHint": "Kaŝas ĝiajn artikolojn el via fluo",
+    "includedWith": "Inkluzivita kun {{country}}",
+    "includedWithA11y": "Preferita, inkluzivita kun {{country}}",
+    "includedWithHelp": "Inkluzivita kun {{country}}. Por ŝanĝi tion, forigu {{country}} en Fontoj.",
+    "readingScore": "Telefona legopoentaro {{score}}/100",
+    "readingScoreA11y": "Telefona legopoentaro {{score}} el 100",
+    "readingScoreHint": "Malfermas la raporton ĉe mera.news, angle."
+  },
+  "nav": {
+    "page": {
+      "stories": "Rakontoj",
+      "saved": "Konservitaj",
+      "stats": "Agado"
+    },
+    "rearrangeA11y": "Ŝanĝi la ordon de paĝoj de {{tab}}",
+    "pillA11y": "{{label}}, {{index}} el {{count}}",
+    "pillNewA11y": "{{label}}, novaj ĝisdatigoj, {{index}} el {{count}}",
+    "arrange": {
+      "hint": "Treni por ŝanĝi ordon. La unua paĝo estas kie {{tab}} malfermiĝas.",
+      "moveEarlier": "Movi antaŭen",
+      "moveLater": "Movi malantaŭen",
+      "saved": "Ordo konservita",
+      "removeA11y": "Forigi {{name}}",
+      "addPlaceholder": "Aldoni landon",
+      "add": "Aldoni",
+      "addA11y": "Aldoni {{name}}",
+      "noMatch": "Neniu lando trovita por {{query}}"
+    },
+    "explainerA11y": "Pri {{page}}",
+    "learnMore": "Lernu pli",
+    "tabNewA11y": "{{label}}, novaj ĝisdatigoj"
+  },
+  "feedShortcuts": {
+    "header": "Dum Mera legas",
+    "world1": "Vidu, kio okazas en la mondo nun",
+    "world2": "La plej gravaj rakontoj nun, la samaj por ĉiuj",
+    "country1": "Ĉefaj titoloj en {{country}} hodiaŭ",
+    "country2": "La plej gravaj rakontoj en {{country}} nun",
+    "saved1": "Reprenu artikolon, kiun vi konservis por poste",
+    "saved2": "Legu tion, kion vi konservis por poste",
+    "stories1": "Vidu, kio estas nova en la rakontoj, kiujn vi sekvas",
+    "stories2": "Ekscios pri la rakontoj, kiujn vi sekvas",
+    "storiesInvite": "Sekvu rakonton por resti ĝisdata",
+    "tutorials": "Gvidiloj",
+    "tutorials1": "Vidu kiel Mera funkcias en kelkaj mallongaj diapozitivoj"
+  },
+  "interests": {
+    "emptyTitle": "Mera ankoraŭ ne konas vin",
+    "learnAbout": "Lernu, kio estas en via profilo",
+    "backToInterests": "Reen al via Fluo",
+    "findingStories": "Mera serĉas rakontojn pri ĉi tiu fakto. La unuaj aperas ĉi tie post kelkaj sekundoj."
+  },
+  "world": {
+    "gathering": "Kolektas la hodiaŭajn novaĵojn de {{country}}. La unuaj rakontoj aperas post kelkaj sekundoj.",
+    "emptyWindow": "Neniu ĉefa rakonto de {{country}} en la lastaj {{hours}} horoj.",
+    "emptyWindowWorld": "Neniu ĉefa rakonto en la lastaj {{hours}} horoj.",
+    "showWider": "Montri 48 horojn",
+    "offline": "Vi estas senkonekta. Paĝoj pri la mondo kaj serĉado bezonas konekton.",
+    "arrange": {
+      "placesNote": "{{country}} venas el viaj lokoj. Forigo kaŝas ĝian paĝon. Viaj lokoj restas. Serĉu ĝin ĉi tie por revenigi ĝin."
+    },
+    "search": {
+      "placeholder": "Serĉi ĉiujn novaĵojn",
+      "empty": "Serĉu novaĵojn, kiujn Mera trovis en la lastaj 48 horoj.",
+      "count_one": "{{count}} rakonto",
+      "count_other": "{{count}} rakontoj",
+      "errorRetry": "Ne eblis serĉi nun.",
+      "noMatch": "Neniu novaĵo kongruas kun tio en la lastaj 48 horoj.",
+      "noMatchTry": "Kontrolu la literumon, aŭ provu malpli da vortoj.",
+      "privacy": "Mera ne ligas viajn serĉojn al via konto."
+    },
+    "explainer": {
+      "window": "La tempoŝaltilo agordas, kiom malantaŭen la paĝo rigardas: 6, 12, 24 aŭ 48 horojn. Ĉiu listo kalkulas nur artikolojn publikigitajn ene de tiu fenestro.",
+      "justMath": "Nur matematiko. Neniu AI rangigas ĉi tiun paĝon. Ĉiuj vidas la samajn rakontojn. La publikaĵo montrita por ĉiu, kaj la ordo, dependas de via lingvo kaj de la legopoentaro. Ĉiu alia raporto estas sub Rilataj kovroj."
+    },
+    "homeRow": "Ĉu vi volas novaĵojn el la loko kie vi loĝas?"
+  },
+  "library": {
+    "saved": {
+      "export": "Eksporti",
+      "emptyBody": "Tuŝu la signolibron ĉe iu ajn artikolo por konservi ĝin ĉi tie. Konservitaj artikoloj restas en ĉi tiu telefono ĝis vi forigas ilin.",
+      "learn": "Lernu pri Konservitaj",
+      "readLater": "Legi poste",
+      "archive": "Arkivo",
+      "groupTitle": "Grupigi laŭ",
+      "groupA11y": "Grupigi laŭ {{group}}",
+      "groupNewest": "Dato de konservo",
+      "groupPriority": "Prioritato",
+      "groupNoPriority": "Sen prioritato",
+      "groupOther": "Aliaj",
+      "emptyArchiveTitle": "Ankoraŭ nenio arkivita",
+      "emptyArchiveBody": "Tuŝu la signolibron ĉe konservita artikolo kaj elektu Arkivo, aŭ uzu la menuon •••. Arkivitaj artikoloj restas en ĉi tiu telefono ĝis vi forigas ilin.",
+      "openArchive": "Malfermi Arkivon"
+    },
+    "checks": {
+      "emptyTitle": "Ankoraŭ neniu faktokontrolo",
+      "checking": "Kontrolante ĉi tion kun faktokontrolantoj",
+      "count_one": "{{count}} faktokontrolo",
+      "count_other": "{{count}} faktokontroloj",
+      "emptyBodyMenu": "Ĉe iu ajn artikolo, malfermu la menuon ••• kaj tuŝu Faktokontrolo. Aŭ petu Mera kontroli asertion. Rezultoj aperas ĉi tie.",
+      "learn": "Lernu pri Faktokontroloj",
+      "new": "Nova",
+      "checkedAge": "Kontrolita {{age}}",
+      "askedAge": "Demandita {{age}}",
+      "moreOrganisations": "+{{count}} pliaj"
+    },
+    "visited": {
+      "emptyTitle": "Ankoraŭ neniu publikaĵo"
+    },
+    "stats": {
+      "share": "Diskonigi",
+      "counted": "Kalkulita en ĉi tiu telefono. Nenio forlasis ĝin.",
+      "days": "Tagoj, kiujn vi legis",
+      "daysLine": "el la lastaj {{days}} tagoj",
+      "followedLine_one": "sekvata rakonto",
+      "followedLine_other": "sekvataj rakontoj",
+      "fresh": "Kiom freŝa",
+      "freshLine_one": "duono de tio, kion vi malfermis, estis malpli ol {{count}} horo aĝa",
+      "freshLine_other": "duono de tio, kion vi malfermis, estis malpli ol {{count}} horoj aĝa",
+      "languages": "Lingvoj",
+      "now": "Nuntempe",
+      "opened": "Malfermite ĉe la fonto",
+      "publications": "Publikaĵoj",
+      "pubsInCountries_one": "publikaĵoj en {{count}} lando",
+      "pubsInCountries_other": "publikaĵoj en {{count}} landoj",
+      "savedLine_one": "artikolo konservita",
+      "savedLine_other": "artikoloj konservitaj",
+      "title": "Viaj lastaj 30 tagoj",
+      "top": "Plej malfermitaj",
+      "topLine": "poste {{second}} kaj {{third}}",
+      "topLineOne": "poste {{second}}",
+      "emptyTitle": "Ankoraŭ nenio por kalkuli",
+      "emptyBody": "Malfermu artikolojn ĉe ilia fonto, konservu ilin aŭ sekvu temojn, kaj viaj lastaj 30 tagoj aperos ĉi tie.",
+      "learn": "Lerni pri Statistikoj",
+      "freshLineDays_one": "duono de tio, kion vi malfermis, estis malpli ol {{count}} tago malnova",
+      "freshLineDays_other": "duono de tio, kion vi malfermis, estis malpli ol {{count}} tagoj malnovaj",
+      "languagesLine_one": "lingvo, kiun vi legas",
+      "languagesLine_other": "lingvoj, kiujn vi legas",
+      "openedLine_one": "artikolo malfermita ĉe sia propra retejo",
+      "openedLine_other": "artikoloj malfermitaj ĉe iliaj propraj retejoj",
+      "pubInCountries_one": "publikigilo en {{count}} lando",
+      "pubInCountries_other": "publikigilo en {{count}} landoj"
+    },
+    "history": {
+      "colLastRead": "Lasta legado",
+      "colPublication": "Publikigilo",
+      "colVisits": "Vizitoj",
+      "emptyBody": "Kiam vi malfermas artikolon ĉe ĝia retejo, la publikigilo aperas ĉi tie, kun kiom ofte vi revenas.",
+      "footnote": "Tuŝu unu por vidi, kion vi legis tie, kaj por aboni aŭ subteni ĝin.",
+      "intro": "Ĉe la fonto, en la lastaj 30 tagoj, plej vizitataj unue. Konservita en ĉi tiu telefono.",
+      "learn": "Lerni pri Historio",
+      "title": "Publikigiloj, kiujn vi malfermis"
+    },
+    "activity": {
+      "supportTitle": "La raportado, kiu gravas al vi",
+      "supportBody": "Ĉi tiuj estas la eldonistoj, al kiuj vi plej fidas. Novaĵoj povas esti senpagaj por legi, sed neniam senpagaj por raporti. Se vi volas, ke ili daŭre raportu por vi, pripensu aboni al tiuj, kiuj oferas tion. Dankon.",
+      "countriesTitle": "Kie vi legas",
+      "countriesHint": "Tuŝu landon por vidi ĝiajn publikigilojn.",
+      "colCountry": "Lando",
+      "colArticles": "Artikoloj",
+      "logTitle": "Kion vi malfermis",
+      "showAllDays": "Montri ĉiujn tagojn",
+      "freshIntro": "Kiom malnova estis ĉiu artikolo, kiam vi malfermis ĝin.",
+      "freshNoteAll": "Ĉi tio montras kiom freŝa estis novaĵo, ne kiom longe vi legis ĝin.",
+      "band": {
+        "hour": "Malpli ol unu horo malnova",
+        "sixHours": "1 ĝis 6 horoj",
+        "day": "6 ĝis 24 horoj",
+        "threeDays": "1 ĝis 3 tagoj",
+        "older": "Pli malnovaj"
+      },
+      "allPublications_one": "La {{count}} publikigilo, kiun vi malfermis",
+      "allPublications_other": "Ĉiuj {{count}} publikigiloj, kiujn vi malfermis",
+      "visits_one": "{{count}} vizito",
+      "visits_other": "{{count}} vizitoj",
+      "articles_one": "{{count}} artikolo",
+      "articles_other": "{{count}} artikoloj",
+      "languagesIntro_one": "La {{count}} lingvo de tio, kion vi malfermis en la lastaj 30 tagoj. Tuŝu ĝin por vidi tiujn artikolojn.",
+      "languagesIntro_other": "La {{count}} lingvoj de tio, kion vi malfermis en la lastaj 30 tagoj. Tuŝu unu por vidi tiujn artikolojn.",
+      "logIntro_one": "{{count}} artikolo ĉe la fonto en la lastaj 30 tagoj. Tuŝu tagon por vidi nur tiun tagon.",
+      "logIntro_other": "{{count}} artikoloj ĉe la fonto en la lastaj 30 tagoj. Tuŝu tagon por vidi nur tiun tagon.",
+      "freshNote_one": "Kalkulas {{sampled}} el via {{count}} artikolo: la {{missing}} ceteraj ne havis publikigotempon. Ĉi tio montras kiom freŝa estis novaĵo, ne kiom longe vi legis ĝin.",
+      "freshNote_other": "Kalkulas {{sampled}} el viaj {{count}} artikoloj: la {{missing}} ceteraj ne havis publikigotempon. Ĉi tio montras kiom freŝa estis novaĵo, ne kiom longe vi legis ĝin."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Faktoj",
+      "places": "Lokoj",
+      "sources": "Fontoj",
+      "viewAll": "Vidi ĉiujn {{count}}",
+      "factsEmpty": "Ankoraŭ nenio. Rakontu al Mera pri via vivo kaj ĝi aperos ĉi tie.",
+      "placesEmpty": "Ankoraŭ neniuj lokoj",
+      "addCity": "Aldoni urbon",
+      "sourcesEmpty": "Neniu alĝustigita. Mera traktas ĉiun fonton egale.",
+      "adjusted_one": "{{count}} alĝustigita",
+      "adjusted_other": "{{count}} alĝustigitaj",
+      "changes": "Ŝanĝoj al via profilo",
+      "subtitle": "Kion Mera scias pri vi. Ĝi restas en ĉi tiu telefono.",
+      "topicCount_one": "{{count}} temo",
+      "topicCount_other": "{{count}} temoj"
+    },
+    "sources": {
+      "title": "Fontoj",
+      "find": "Trovi publikigilon aŭ landon",
+      "footnote": "Tuŝu unu por ŝanĝi ĝin. \"Ne preferata\" en la menuo ••• de artikolo ankaŭ aperas ĉi tie.",
+      "empty": "Vi ankoraŭ ne elektis fontojn. Serĉu publikigilon por preferi ĝin aŭ kaŝi ĝin de via fluo. \"Ne preferata\" en la menuo ••• de artikolo ankaŭ aperas ĉi tie.",
+      "countryCleared": "{{country}} ne plu estas preferata",
+      "saveError": "Ne povis konservi tion. Provu denove.",
+      "addedFromLink": "Aldonita al viaj preferataj fontoj",
+      "addFromLinkFailed": "Ne povis aldoni tiun publikigilon. Trovu ĝin en Fontoj anstataŭe."
+    },
+    "settings": {
+      "yourPlan": "Via plano",
+      "usageOffline": "Uzo montriĝas kiam vi estas enrete",
+      "appLock": "Apa ŝloso",
+      "backupOff": "Savkopio malŝaltita",
+      "backupOn": "Savkopio ŝaltita",
+      "developer": "Programisto",
+      "developerHint": "Montras Observadon kaj la version en la versia linio.",
+      "developerMode": "Programista reĝimo",
+      "developerOn": "Programista reĝimo ŝaltita",
+      "groupGeneral": "Ĝenerala",
+      "groupPrivacy": "Privateco kaj sekureco",
+      "observabilityHint": "Kion la datumbazo en la aparato enhavas, por korektado",
+      "off": "Malŝaltita",
+      "on": "Ŝaltita",
+      "onThisPhone": "En ĉi tiu telefono",
+      "privateCloud": "Privata nubo",
+      "signedInPhone": "Ensalutita per ĉi tiu telefono",
+      "version": "Versio {{version}} · Mera Labs B.V.",
+      "yourData": "Viaj datumoj",
+      "readingToday": "Legado de Mera hodiaŭ",
+      "readingUsed": "{{percent}} uzitaj",
+      "readingDone": "Finite por hodiaŭ",
+      "resetsTodayAt": "Rekomenciĝas hodiaŭ je {{time}}",
+      "resetsTomorrowAt": "Rekomenciĝas morgaŭ je {{time}}",
+      "lastUpdated": "Laste ĝisdatigita {{time}}",
+      "newPlanApplies": "Via nova plano nun validas.",
+      "restorePurchases": "Restarigi aĉetojn",
+      "processingMode": "Prilaborada reĝimo",
+      "unlimited": "Senlima",
+      "onThisPhoneCloudChat": "En ĉi tiu telefono + nuba babilo"
+    },
+    "notifications": {
+      "push": "Puŝsciigoj",
+      "when": "Kiam Mera povas sciigi vin",
+      "offLine": "Mera ne sendos al vi ion ajn. Ŝaltu ĉi tion por elekti kiam ĝi povas.",
+      "zeroTimes": "Elektu horon, aŭ Mera ne sendos iujn avizojn."
+    },
+    "fact": {
+      "places": {
+        "about": "Lokoj",
+        "notSet": "Ankoraŭ ne agordita",
+        "addCountry": "Aldoni landon",
+        "anywhere": "Ie ajn",
+        "remove": "Forigi {{place}}",
+        "search": "Serĉi landojn",
+        "noCountry": "Neniu lando trovita",
+        "blocs": {
+          "EU": "Eŭropa Unio",
+          "EEA": "Eŭropa Ekonomia Areo",
+          "EFTA": "Eŭropa Libera Komerca Asocio",
+          "UK": "Unuiĝinta Reĝlando",
+          "Europe": "Eŭropo",
+          "Asia": "Azio",
+          "Africa": "Afriko",
+          "North America": "Nordameriko",
+          "South America": "Sudameriko",
+          "Oceania": "Oceanio",
+          "Antarctica": "Antarkto"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Mi volas pli da novaĵoj pri",
+      "addHome": "Aldoni kie mi loĝas"
+    },
+    "askNews": "Mi havas demandon pri la novaĵoj",
+    "interest": {
+      "change": "Ŝanĝi ĉi tiun fakton",
+      "remove": "Forigi ĉi tiun fakton"
+    },
+    "stories": {
+      "follow": "Sekvi rakonton",
+      "name": "Mi volas resti ĝisdata pri rakonto"
+    },
+    "world": {
+      "family": "Loko, kiu gravas al mi, estas",
+      "behind": "Kio estas malantaŭ titolo, kiun mi vidis?"
+    },
+    "checks": {
+      "claim": "Kontroli asertion",
+      "quote": "Ĉu ĉi tiu citaĵo estas vera?"
+    },
+    "library": {
+      "likeToRead": "Mi ŝatas legi pri"
+    },
+    "facts": {
+      "change": "Ŝanĝi miajn faktojn",
+      "remove": "Forigi fakton"
+    },
+    "sources": {
+      "whoBehind": "Kiu staras malantaŭ publikaĵo?",
+      "whatFollow": "Mi ŝatas legi pri"
+    },
+    "settings": {
+      "whatCanYouDo": "Kion vi povas fari?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Movi al supra maldekstra angulo",
+    "moveTopRight": "Movi al supra dekstra angulo",
+    "moveBottomLeft": "Movi al malsupra maldekstra angulo",
+    "moveBottomRight": "Movi al malsupra dekstra angulo",
+    "answerReady": "Mera, respondo pretas",
+    "tooltipNew": "Rakontu al Mera pri vi",
+    "working": "Mera laboras pri via peto",
+    "tooltipStories": "Tuŝu min por sekvi rakonton"
+  },
+  "meraIntro": {
+    "feed": "Vi estas en via Fluo. Rakontu al mi, kio koncernas vin, nomu ion por sekvi, aŭ demandu min ion pri la novaĵoj.",
+    "interest": "Ĉi tiu paĝo montras unu el viaj faktoj. Vi povas ŝanĝi aŭ forigi ĝin ĉi tie.",
+    "world": "Demandu min pri titolo, aŭ rakontu al mi landon, pri kiu vi volas novaĵojn.",
+    "checks": "Rakontu al mi asertion, kiun vi vidis, kaj mi serĉos ĝin en la reto.",
+    "checksNoWeb": "Retserĉo en babilo estas malŝaltita, do mi nun ne povas kontroli asertojn. Vi povas ŝalti ĝin en Agordoj.",
+    "library": "Demandu min pri io ajn en la novaĵoj, aŭ rakontu al mi, kion vi volus sekvi.",
+    "facts": "Vi rigardas viajn faktojn. Kion vi volas ŝanĝi?",
+    "sources": "Demandu min pri publikaĵo, aŭ rakontu al mi, kion vi volus sekvi.",
+    "settings": "Demandu min, kion mi povas fari, aŭ kiel Mera traktas viajn datumojn.",
+    "onDevice": {
+      "feed": "Vi estas en via Fluo. Rakontu al mi, kion vi ŝatas sekvi, kaj mi agordos tion, kio aperas ĉi tie.",
+      "library": "Rakontu al mi, kion vi ŝatas legi, kaj mi memorigos tion por via Fluo.",
+      "world": "Rakontu al mi, kiuj lokoj gravas al vi, kaj mi memorigos ilin por via Fluo.",
+      "sources": "Rakontu al mi, kion vi sekvas, kaj mi memorigos tion por via Fluo."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Ŝanĝi mian fakton \"{{statement}}\" al ",
+    "removeInterest": "Forigi mian fakton \"{{statement}}\"",
+    "followStory": "Informu min pri "
+  },
+  "appLock": {
+    "forgot": "Ĉu vi forgesis vian PIN-kodon? Ensalutu denove kaj agordu novan PIN-kodon.",
+    "intro": "Peti PIN-kodon ĉiufoje kiam Mera malfermiĝas en ĉi tiu telefono."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Novaĵoj elektitaj por vi el la faktoj, kiujn Mera scias pri vi. Ĉiu karto diras, kiu fakto alportis ĝin kaj kial ĝi estas ĉi tie.",
+      "p2": "Daŭra fluo montras ĉiujn rakontojn en unu listo. Sekcia fluo grupigas la samajn rakontojn laŭ fakto. Rakontoj enhavas tiujn, kiujn vi sekvas."
+    },
+    "stories": {
+      "p1": "Rakontoj, kiujn vi elektis sekvi. Ĉiu daŭre kolektas novajn artikolojn dum ĝi evoluas, kaj montras, kio estas nova depost la lasta fojo, kiam vi rigardis ĝin.",
+      "p2": "Sekvu rakonton per la butono de Mera aŭ el artikolo. Ĉesu sekvi ĝin ĉi tie iam ajn."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Io misfunkciis dum ensalutado en ĉi tiu telefono. Kontaktu subtenon, aŭ restarigu ĉi tiun telefonon kaj ensalutu denove.",
+    "noEmailTitle": "Estas problemo kun via konto",
+    "contactSupport": "Kontaktu subtenon",
+    "resetPhone": "Restarigi ĉi tiun telefonon kaj ensaluti denove",
+    "resetTitle": "Ĉu restarigi ĉi tiun telefonon?",
+    "resetBody": "Ĉi tio elsalutigas vin kaj forviŝas la datumojn de Mera en ĉi tiu telefono, inkluzive de tio, kion vi rakontis al Mera. Via konto ne forviŝiĝas, kaj elŝutitaj AI-modeloj restas. Se vi uzas savkopiadon, via rehava kodo restarigas viajn datumojn.",
+    "resetConfirm": "Restarigi",
+    "signIn": "Ensaluti per ĉi tiu telefono",
+    "signInBody": "Io misfunkciis dum ensalutado en ĉi tiu telefono. Viaj datumoj ĉi tie estas sekuraj. Ensalutu denove, aŭ kontaktu subtenon."
+  },
+  "relatedSort": {
+    "relevance": "Plej bona kongruo",
+    "oldest": "Plej malnovaj unue",
+    "newest": "Plej novaj unue"
+  },
+  "kevChat": {
+    "askIntent": "Kion vi volas fari?",
+    "askFact": "Pri kiu fakto vi parolas?",
+    "askTopic": "Pri kiu temo vi parolas?",
+    "persona": {
+      "share": "Aldoni ĉi tion kiel novan fakton",
+      "remove": "Forigi konservitan fakton",
+      "correct": "Ĝisdatigi konservitan fakton",
+      "chat": "Nur babilante"
+    },
+    "card": {
+      "agree": "Apliki la ŝanĝon",
+      "decline": "Lasi tiel kiel ĝi estas"
+    },
+    "article": {
+      "answer": "Respondi demandon",
+      "follow": "Sekvi ĉi tiun rakonton",
+      "less": "Montri malpli tiajn",
+      "more": "Montri pli tiajn",
+      "mute": "Marki ĉi tiun publikaĵon kiel Ne preferata"
+    },
+    "follow": {
+      "follow": "Sekvi rakonton",
+      "other": "Demandi ion alian"
+    },
+    "reply": {
+      "pickOnCard": "Tuŝu la deziratan sur la karto.",
+      "saveFailed": "Mi ne povis kompreni tion. Ĉu vi povus diri tion alimaniere?",
+      "alreadyKnown": "Mi jam havas tion en via profilo.",
+      "removeCard": "Tuŝu Forigi por konfirmi, aŭ Konservi por lasi ĝin.",
+      "notFound": "Mi ne povis trovi tion en via profilo.",
+      "applied": "Farite.",
+      "cancelled": "Bone, mi lasis ĝin tia kia ĝi estas.",
+      "ack": "Kiam ajn.",
+      "chat": "Pardonu, mi ne povis respondi tion ĉi en ĉi tiu telefono. Provu demandi alimaniere.",
+      "followFailed": "Kiun artikolon vi volas sekvi?",
+      "changeCard": "Tuŝu la karton por konfirmi la ŝanĝon."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Eksporti faktokontrolojn",
+    "step1Heading": "Elekti faktokontrolojn",
+    "includeIntro": "Ĉiu eksporto ĉiam enhavas la titolon, la eldonejon, la artikolan ligilon kaj la takson de ĉiu faktokontrolanto kun ĝia ligilo.",
+    "includeClaimsHint": "Ĉiu aserto kun ĝia takso.",
+    "includeSummary": "La AI-resumo de Mera",
+    "includeSummaryHint": "En la dosiero markita kiel verkita de AI.",
+    "includeSourcesHint": "Ĉiu ligilo, kiun la serĉo uzis.",
+    "stillChecking": "Ankoraŭ kontrolata",
+    "shareDialogTitle": "Eksporti faktokontrolojn"
+  },
+  "chatSample": {
+    "profileLabel": "Ekzempla profilo",
+    "storiesLabel": "Ekzemplaj artikoloj"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoritmo de la fluo",
+    "intro": "Elektu kiel novaj artikoloj aldoniĝas al via fluo. Post ŝanĝo, via fluo rekomenciĝas de la supro.",
+    "autoTitle": "Aldoni novajn artikolojn kiam ili alvenas",
+    "autoHint": "Ŝaltite: novaj artikoloj aldoniĝas al via fluo sub tio, kion vi legas. Malŝaltite: ili atendas ĝis vi tuŝas la butonon de novaj artikoloj aŭ aktualigas."
+  },
+  "browser": {
+    "close": "Fermi",
+    "back": "Reen",
+    "more": "Pliaj opcioj",
+    "secure": "Sekura konekto",
+    "state": {
+      "translating": "Tradukante al {{language}}",
+      "cookiesRejected": "Kuketoj rifuzitaj en ĉi tiu retejo",
+      "cookiesAccepted": "Kuketoj akceptitaj en ĉi tiu retejo",
+      "packMissing": "Ĉi tiu paĝo estas en {{source}}. Akiru {{target}} en ĉi tiu telefono por traduki ĝin.",
+      "get": "Akiri",
+      "needsIos18": "Traduki paĝojn postulas iOS 18.",
+      "cannotTranslate": "Ĉi tiu paĝo ne povas esti tradukita en ĉi tiu telefono.",
+      "popupBlocked": "Blokis ŝprucfenestron",
+      "googleHandoff": "Ensaluto de Google malfermiĝas en via retumilo. Eble vi devos ensaluti denove ĉi tie.",
+      "loadError": "Ĉi tiu paĝo ne ŝargiĝis.",
+      "retry": "Provi denove"
+    },
+    "resume": {
+      "prompt": "Ĉu vi finis aboni?",
+      "reload": "Reŝargi"
+    },
+    "menu": {
+      "reload": "Reŝargi",
+      "openInBrowser": "Malfermi en retumilo",
+      "share": "Kunhavigi",
+      "cookiesHere": "Kuketaj avizoj ĉi tie",
+      "deleteSiteData": "Forigi la datumojn de ĉi tiu retejo",
+      "siteDataDeleted": "Datumoj de la retejo forigitaj",
+      "keptSubscribed": "Konservita ĉar vi abonas {{publication}}",
+      "keptPreferred": "Konservita ĉar vi preferas {{publication}}",
+      "cleared": "Forigita kiam vi fermas ĉi tiun paĝon",
+      "shared": "Ĉi tiu telefono ne povas teni retejojn aparte, do la datumoj de retejoj estas kunhavataj",
+      "deleteSiteTitle": "Ĉu forigi la datumojn de ĉi tiu retejo?",
+      "deleteSiteBody": "Vi elsalutos el {{site}}."
+    },
+    "cookies": {
+      "title": "Kuketaj avizoj",
+      "useDefault": "Uzi mian defaŭlton",
+      "off": "Lasi ilin al mi",
+      "reject": "Rifuzi nedevigajn kuketojn",
+      "accept": "Akcepti ĉiujn kuketojn"
+    },
+    "settings": {
+      "title": "Retumilo",
+      "rowSubtitle": "Kuketaj avizoj kaj datumoj de retejoj",
+      "keepNote": "Mera News konservas ensalutojn nur por retejoj, kiujn vi abonas aŭ preferas. Aliaj forigiĝas kiam vi fermas la paĝon.",
+      "deleteAll": "Forigi ĉiujn datumojn de retejoj",
+      "deleteAllConfirm": "Ĉu forigi ĉiujn datumojn de retejoj? Vi elsalutos el ĉiuj retejoj.",
+      "deleteAllDone": "Ĉiuj datumoj de retejoj forigitaj",
+      "delete": "Forigi",
+      "cancel": "Nuligi",
+      "gpc": "Peti al retejoj ne vendi aŭ kunhavigi miajn datumojn",
+      "protectPermissions": "Bloki lokon, kameraon kaj mikrofonon",
+      "protectMotion": "Bloki movsensilojn",
+      "protectAsk": "Demandi antaŭ ol paĝo malfermas alian aplikaĵon",
+      "protectDialogs": "Limigi ripetajn mesaĝojn de paĝoj",
+      "protectHttps": "Ĉiam uzi sekurajn konektojn"
+    },
+    "lang": {
+      "title": "Montri ĉi tiun paĝon en",
+      "original": "Originala",
+      "notOnPhone": "Ankoraŭ ne en ĉi tiu telefono",
+      "getting": "Akirante {{language}} por ĉi tiu telefono",
+      "chipLabel": "Paĝlingvo: {{language}}. Ŝanĝi lingvon",
+      "getFailed": "{{language}} ne elŝutiĝis. Provu denove."
+    },
+    "languages": {
+      "row": "Paĝlingvoj",
+      "statement": "Paĝoj en ĉi tiuj lingvoj tradukiĝas en ĉi tiu telefono.",
+      "onPhone": "En ĉi tiu telefono",
+      "getting": "Akirante…",
+      "get": "Akiri",
+      "downloadAll": "Elŝuti ĉiujn lingvojn · {{size}}",
+      "delete": "Forigi {{language}}",
+      "getA11y": "Akiri {{language}}"
+    },
+    "bar": {
+      "translating": "Tradukado"
+    },
+    "ask": {
+      "appStore": "Ĉi tiu paĝo volas malfermi la App Store.",
+      "googlePlay": "Ĉi tiu paĝo volas malfermi Google Play.",
+      "whatsapp": "Ĉi tiu paĝo volas malfermi WhatsApp.",
+      "phone": "Ĉi tiu paĝo volas fari telefonvokon.",
+      "messages": "Ĉi tiu paĝo volas sendi tekstmesaĝon.",
+      "email": "Ĉi tiu paĝo volas malfermi vian retpoŝtan aplikaĵon.",
+      "payment": "Ĉi tiu paĝo volas malfermi pagan aplikaĵon.",
+      "app": "Ĉi tiu paĝo volas malfermi alian aplikaĵon.",
+      "download": "Ĉi tiu paĝo volas elŝuti dosieron.",
+      "open": "Malfermi",
+      "downloadButton": "Elŝuti",
+      "signIn": "Ĉi tiu paĝo volas ensaluti vin per Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Ricevas {{language}}",
+    "gettingAll": "Ricevas lingvojn · {{done}}/{{total}}",
+    "ready": "{{language}} pretas",
+    "allReady": "Ĉiuj lingvoj pretas",
+    "failed": "{{language}} ne elŝutiĝis"
+  }
+}

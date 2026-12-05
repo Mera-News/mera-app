@@ -1,1 +1,3493 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Non tes conexión. Mostramos as noticias gardadas e seguiremos intentándoo.",
+    "offlineBannerInternetDown": "Sen acceso a Internet. Mostramos as noticias gardadas e seguiremos intentándoo.",
+    "offlineBannerServerDown": "Conexión lenta ou inexistente con Mera. Mostramos as noticias gardadas e seguiremos intentándoo.",
+    "home": "Inicio",
+    "beta": "Beta",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "save": "Gardar",
+    "back": "Atrás",
+    "loading": "Cargando...",
+    "tryAgain": "Téntao de novo",
+    "next": "Seguinte",
+    "done": "Feito",
+    "retry": "Repetir",
+    "ok": "Vale",
+    "goBack": "Volver",
+    "articles": "Artigos",
+    "saving": "Gardando...",
+    "copy": "Copiar",
+    "today": "Hoxe",
+    "yesterday": "Onte",
+    "dontAskAgain": "Non preguntar de novo"
+  },
+  "auth": {
+    "faq": "Preguntas frecuentes",
+    "identitySwitchFailedTitle": "Non puidemos rematar o cambio de conta",
+    "identitySwitchFailedBody": "Os datos doutra conta seguen neste dispositivo. Mera ten que borralos antes de que poidas seguir, e esta vez non funcionou.",
+    "identitySwitchFailedWhy": "Aínda non se eliminou nada. Eses datos pertencen á outra conta, e borralos quítaos deste teléfono de forma definitiva salvo que esa conta teña unha copia de seguridade. Os teus datos comezarán de cero cando o dispositivo estea limpo.",
+    "identitySwitchFailedExhausted": "Aínda así non funcionou. Pecha sesión e comeza de novo para limpar este dispositivo.",
+    "identitySwitchRetry": "Téntao de novo",
+    "identitySwitchSignOut": "Pechar sesión e comezar de novo",
+    "deviceSignInWorking": "Iniciando sesión",
+    "deviceSignInFailed": "Algo saíu mal. Téntao de novo.",
+    "deviceSignInDenied": "Non puidemos verificar este dispositivo. Téntao de novo.",
+    "tryAgain": "Téntao de novo",
+    "continue": "Continuar",
+    "sourceCode": "Código fonte",
+    "differentAccount": {
+      "title": "Iniciar sesión con este teléfono?",
+      "continue": "Eliminar e continuar",
+      "useEmail": "Manter a miña conta",
+      "bodyGeneric": "Borraremos todo o que Mera garda neste teléfono para esta conta. A conta en si non se elimina. Estás seguro?"
+    },
+    "track": {
+      "beforeYouStart": "Antes de comezar",
+      "chooseLanguage": "Escolle o teu idioma",
+      "notHereBody": "Descarga o paquete de idioma, ou usa un dos idiomas que xa hai aquí.",
+      "notHereTitle": "O {{language}} aínda non está neste teléfono",
+      "gettingReadyAndroid": "Descargando agora. Mantén Mera aberta, isto leva un momento.",
+      "downloadFailedBody": "A descarga non rematou. Comproba a conexión e téntao de novo."
+    },
+    "phoneCheckTemporary": "Non puidemos comprobar este teléfono agora. Téntao de novo dentro dun minuto.",
+    "phoneUnsupportedAndroid": "Mera necesita Google Play neste teléfono para iniciar sesión. Os teléfonos sen el non son compatibles.",
+    "phoneUnsupportedIos": "Este iPhone non pode usar o inicio de sesión por teléfono.",
+    "supportedPhones": "Teléfonos compatibles",
+    "phoneNotSupported": "Este teléfono non é compatible",
+    "deviceNotBound": "Este teléfono non está vinculado á túa conta. Volve para contactar con atención ao cliente ou restablece este teléfono.",
+    "firstLaunch": {
+      "iosBanner": "Toca Descargar e espera a que remate.",
+      "disclaimerBody": "Ola, son Mera, e atopo as noticias que che importan mentres manteño os teus datos privados no teléfono.",
+      "disclaimerTerms": "Ao tocar Acepto, aceptas as Condicións de uso e a Política de privacidade.",
+      "agree": "Acepto",
+      "privacy": "Política de privacidade",
+      "terms": "Condicións de uso",
+      "faq": "Preguntas frecuentes",
+      "deviceId": "O ID deste teléfono úsase para manter a túa conta segura."
+    }
+  },
+  "account": {
+    "contactSupport": "Fala con atención ao cliente"
+  },
+  "subscription": {
+    "viewPlans": "Ver plans",
+    "managePlan": "Xestionar plan",
+    "activatedTitle": "{{plan}} está activo",
+    "activatedBody": "O teu feed personalizado, o panel, as historias seguidas e o chat están listos.",
+    "planPromo": "Promoción",
+    "planStarter": "Inicial",
+    "planIndividual": "Individual",
+    "planProfessional": "Profesional",
+    "renewsOn": "Renóvase o",
+    "expiresOn": "Caduca o",
+    "perMonth": "/mes",
+    "lifetime": "De por vida",
+    "customerCenter": "Xestionar / cancelar subscrición",
+    "freePlan": "Plan gratuíto",
+    "active": "Activo",
+    "planPending": "{{plan}} · activándose",
+    "analysedForYou": "Lido por Mera",
+    "available24h": "Dispoñible, últimas 24 horas",
+    "discarded": "Descartado",
+    "promoEndsNoRenew": "Acceso promocional · remata o {{date}}, non se renovará",
+    "relevantSoFar": "Relevante ata agora",
+    "billedAppStore": "Cobrado a través da App Store. Podes cancelar en calquera momento na túa conta de Apple.",
+    "billedPlayStore": "Cobrado a través de Google Play. Podes cancelar en calquera momento na túa conta de Google.",
+    "confirmingTitle": "Confirmando a túa compra",
+    "confirmingBody": "Isto adoita tardar uns segundos. Podes quedarte aquí.",
+    "confirmTimeoutTitle": "Aínda non puidemos confirmar a túa compra",
+    "confirmTimeoutBody": "Se pagaches, contacta con atención ao cliente e resolveremos o problema.",
+    "checkAgain": "Comprobar de novo",
+    "invoicesAppStore": "Mera non pode enviarche correos, así que Apple envía os recibos e as facturas ao correo da túa conta de Apple.",
+    "invoicesPlayStore": "Mera non pode enviarche correos, así que Google Play envía os recibos ao correo da túa conta de Google.",
+    "planBack": "O teu plan volveu.",
+    "restoreNoneApple": "Non se atopou ningún plan nesta conta de Apple.",
+    "restoreNoneGoogle": "Non se atopou ningún plan nesta conta de Google.",
+    "restoreFailedAppStore": "Non se puido conectar coa App Store. Téntao de novo.",
+    "restoreFailedPlayStore": "Non se puido conectar con Google Play. Téntao de novo.",
+    "redeemCode": "Canjear un código"
+  },
+  "feed": {
+    "allCaughtUp": "Xa estás al día do que che afecta.",
+    "pullDownToRetry": "Arrastra cara abaixo para repetir",
+    "offlineCached": "Sen conexión: mostrando contido gardado",
+    "newBadge": "NOVO",
+    "newsCluster": "Grupo de noticias",
+    "justNow": "Agora mesmo",
+    "minutesAgo": "hai {{count}} min",
+    "hoursAgo": "hai {{count}} h",
+    "daysAgo": "hai {{count}} d",
+    "mindfulness": [
+      "Hora de deixar o teléfono.",
+      "Tome unhas respiracións profundas.",
+      "Afástese da pantalla un anaco.",
+      "Estire o corpo e relaxe os músculos.",
+      "Considere pechar esta app e saír fóra.",
+      "Beba un pouco de auga e manténgase hidratado.",
+      "Dea un descanso aos ollos do teléfono.",
+      "Chame a alguén que lle importe.",
+      "Deixe o dispositivo e faga algo creativo.",
+      "Pense en cousas polas que estar agradecido hoxe.",
+      "Hora dun descanso da pantalla.",
+      "Escoite a súa música favorita.",
+      "Quizais sexa hora de deixar o teléfono a un lado.",
+      "Mova o corpo, como lle apeteza.",
+      "O teléfono seguirá aí máis tarde. Estea presente agora."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Buscando os artigos de hoxe no seu teléfono…",
+            "Preparando as noticias de hoxe para vostede…"
+          ],
+          "amberSubline": "Manteña esta pantalla aberta, por favor."
+        },
+        "downloading": {
+          "headlines": [
+            "Descargando os artigos de hoxe no seu teléfono.",
+            "Os artigos chegan primeiro ao seu teléfono, antes de escoller nada para vostede."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "A mesma noticia adoita aparecer en dúas ducias de sitios ao mesmo tempo.",
+            "Escollendo unha versión de cada noticia para que o seu feed non sexa repetitivo."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Ordenando o seu feed.",
+            "Case listo. As primeiras tarxetas aparecerán sozas."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Buscando as noticias de hoxe",
+        "downloading": "Descargando artigos",
+        "grouping": "Agrupando noticias duplicadas",
+        "analysing": "Analizando a relevancia",
+        "summarising": "Escribindo os seus motivos",
+        "preparing": "Preparando o seu feed"
+      },
+      "downloadProgress": "{{done}} de {{total}} artigos descargados",
+      "chunks": {
+        "ready": "{{ready}} de {{total}} lotes de análise rematados"
+      },
+      "stageA11y": "Paso {{index}} de {{total}}: {{name}}",
+      "readingProgress": "Lendo {{done}} de {{total}} para vostede",
+      "onDeviceReading": "Mera está lendo as noticias neste teléfono.",
+      "writingReasons": "Escribindo unha nota breve para cada noticia relevante."
+    },
+    "syncToast": {
+      "relevanceTitle": "Calculando a relevancia",
+      "reasonsTitle": "Escribindo os motivos para vostede",
+      "onDeviceTitle": "Puntuando no seu teléfono",
+      "completedTitle": "Todo listo",
+      "completedMessage": "O seu feed está listo"
+    },
+    "analysingProgress": "Analizando {{done}} de {{total}} artigos",
+    "statsPublishedPending_one": "{{formatted}} artigo publicouse nas últimas 24 horas.",
+    "statsPublishedPending_many": "{{formatted}} de artigos publicáronse nas últimas 24 horas.",
+    "statsPublishedPending_other": "{{formatted}} artigos publicáronse nas últimas 24 horas.",
+    "statsPublished_one": "{{formatted}} artigo publicouse nas últimas 24 horas,",
+    "statsPublished_many": "{{formatted}} de artigos publicáronse nas últimas 24 horas,",
+    "statsPublished_other": "{{formatted}} artigos publicáronse nas últimas 24 horas,",
+    "statsAnalysed_one": "{{formatted}} foi analizado para vostede,",
+    "statsAnalysed_many": "{{formatted}} de artigos foron analizados para vostede,",
+    "statsAnalysed_other": "{{formatted}} artigos foron analizados para vostede,",
+    "statsRead_one": "e vostede leu {{formatted}}.",
+    "statsRead_many": "e vostede leu {{formatted}}.",
+    "statsRead_other": "e vostede leu {{formatted}}.",
+    "loadingA11y": "Cargando o seu feed",
+    "reasonWritingA11y": "escribindo o motivo",
+    "findingStories": "Buscando as súas noticias",
+    "findingStoriesBody": "Aparecen aquí en canto estean listas",
+    "processingOffline": "Está sen conexión. As súas noticias chegarán cando volva conectarse.",
+    "forYouTitle": "Para vostede",
+    "newStoriesBelowA11y": "Novas noticias abaixo",
+    "noFactsBody": "Toque o botón de Mera e conte algo sobre a súa vida. Mera atopa as noticias que lle afectan.",
+    "noteWait": "Agarde mentres Mera escribe o motivo.",
+    "opened": "Aberto",
+    "statsSyncAnalysing_one": "{{formatted}} artigo estase analizando para vostede,",
+    "statsSyncAnalysing_many": "{{formatted}} de artigos están sendo analizados para vostede,",
+    "statsSyncAnalysing_other": "{{formatted}} artigos están sendo analizados para vostede,",
+    "statsSyncFrom_one": "de {{formatted}} publicados nas últimas 24 horas.",
+    "statsSyncFrom_many": "de {{formatted}} publicados nas últimas 24 horas.",
+    "statsSyncFrom_other": "de {{formatted}} publicados nas últimas 24 horas.",
+    "statsZeroFetched": "Mera aínda non puido descargar ningún artigo. Seguirá intentándoo. Se isto continúa, contacte co soporte técnico.",
+    "statsZeroAnalysedTail": "pero Mera aínda non puido analizar ningún para vostede. Seguirá intentándoo. Se isto continúa, contacte co soporte técnico.",
+    "statsZeroRelevantTail": "pero ningún parece relevante por agora. Revise o seu perfil ou contacte co soporte técnico.",
+    "view": {
+      "a11y": "Vista: {{view}}. Cambiar a vista",
+      "continuous": "Feed continuo",
+      "sectioned": "Feed por seccións",
+      "title": "Vista"
+    },
+    "syncFailed": {
+      "start": "Non se puido comezar a actualizar o seu Feed. Deslice cara abaixo para tentalo de novo.",
+      "fetch": "Non se puideron buscar novos artigos. Deslice cara abaixo para tentalo de novo.",
+      "check": "Atopáronse novos artigos, pero non se puido comprobar cales son novos. Deslice cara abaixo para tentalo de novo.",
+      "download": "Atopáronse novos artigos, pero non se puideron descargar. Deslice cara abaixo para tentalo de novo.",
+      "score": "Descargáronse novos artigos, pero non se puido saber cales lle importan. Deslice cara abaixo para tentalo de novo.",
+      "storage": "Descargáronse novos artigos, pero non se puideron gardar no seu teléfono. Deslice cara abaixo para tentalo de novo.",
+      "session": "Non se puido actualizar o seu Feed porque a sesión caducou. Inicie sesión de novo para continuar."
+    },
+    "notRead": {
+      "line": "Mera aínda non leu isto.",
+      "a11y": "Mera aínda non o leu",
+      "divider": "Eses son todos os artigos que Mera escolleu. Abaixo están os artigos que Mera aínda non leu.",
+      "heldToday": "Mera non leu isto porque a lectura de hoxe se esgotou. Mera volverá ler hoxe ás {{time}}.",
+      "heldTomorrow": "Mera non leu isto porque a lectura de hoxe se esgotou. Mera volverá ler mañá ás {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artigo que Mera non leu",
+      "upgradeTitle_many": "{{formatted}} de artigos que Mera non leu",
+      "upgradeTitle_other": "{{formatted}} artigos que Mera non leu",
+      "upgradeBodyStarter_one": "Starter le {{count}} vez menos que Individual cada día.",
+      "upgradeBodyStarter_many": "Starter le {{count}} veces menos que Individual cada día.",
+      "upgradeBodyStarter_other": "Starter le {{count}} veces menos que Individual cada día.",
+      "upgradeBodyIndividual_one": "Professional le {{count}} vez máis cada día.",
+      "upgradeBodyIndividual_many": "Professional le {{count}} veces máis cada día.",
+      "upgradeBodyIndividual_other": "Professional le {{count}} veces máis cada día."
+    },
+    "show": {
+      "title": "Mostrar",
+      "all": "Todos",
+      "picks": "Escollas de Mera",
+      "unread": "Non lidos por Mera",
+      "a11y": "Mostrando {{show}}",
+      "sectionedNote": "Dispoñible na vista continua",
+      "announce_one": "Mostrando {{show}}, {{formatted}} artigo",
+      "announce_many": "Mostrando {{show}}, {{formatted}} de artigos",
+      "announce_other": "Mostrando {{show}}, {{formatted}} artigos",
+      "emptyPicks": "Mera aínda non escolleu nada para vostede.",
+      "emptyUnread": "Mera leu todo o que hai aquí.",
+      "showAll": "Mostrar todos os artigos",
+      "discarded": "Descartado por Mera",
+      "emptyDiscarded": "Non se descartou nada nas últimas 48 horas.",
+      "optionA11y_one": "{{show}}, {{formatted}} noticia",
+      "optionA11y_many": "{{show}}, {{formatted}} de noticias",
+      "optionA11y_other": "{{show}}, {{formatted}} noticias"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera usou a lectura de hoxe. {{formatted}} artigo aquí abaixo segue sen ler. Mera volverá ler hoxe ás {{time}}.",
+      "waitingToday_many": "Mera usou a lectura de hoxe. {{formatted}} de artigos aquí abaixo seguen sen ler. Mera volverá ler hoxe ás {{time}}.",
+      "waitingToday_other": "Mera usou a lectura de hoxe. {{formatted}} artigos aquí abaixo seguen sen ler. Mera volverá ler hoxe ás {{time}}.",
+      "waitingTomorrow_one": "Mera usou a lectura de hoxe. {{formatted}} artigo aquí abaixo segue sen ler. Mera volverá ler mañá ás {{time}}.",
+      "waitingTomorrow_many": "Mera usou a lectura de hoxe. {{formatted}} de artigos aquí abaixo seguen sen ler. Mera volverá ler mañá ás {{time}}.",
+      "waitingTomorrow_other": "Mera usou a lectura de hoxe. {{formatted}} artigos aquí abaixo seguen sen ler. Mera volverá ler mañá ás {{time}}.",
+      "bodyToday": "Mera usou a lectura de hoxe. Mera volverá ler hoxe ás {{time}}.",
+      "bodyTomorrow": "Mera usou a lectura de hoxe. Mera volverá ler mañá ás {{time}}.",
+      "publishedToday_one": "{{formatted}} artigo publicouse hoxe.",
+      "publishedToday_many": "{{formatted}} de artigos publicáronse hoxe.",
+      "publishedToday_other": "{{formatted}} artigos publicáronse hoxe.",
+      "readKept_one": "Mera leu {{read}} e só conservou {{formatted}} que che importa.",
+      "readKept_many": "Mera leu {{read}} e só conservou {{formatted}} que che importan.",
+      "readKept_other": "Mera leu {{read}} e só conservou {{formatted}} que che importan.",
+      "upsell_one": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
+      "upsell_many": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
+      "upsell_other": "Actualiza para aforrar aínda máis tempo deixando que Mera lea tamén {{formatted}}.",
+      "tryIndividual_one": "Proba Individual gratis durante {{count}} día",
+      "tryIndividual_many": "Proba Individual gratis durante {{count}} días",
+      "tryIndividual_other": "Proba Individual gratis durante {{count}} días"
+    },
+    "noteHeldToday": "Como a lectura de hoxe xa se esgotou, Mera escribirá este motivo despois das {{time}} de hoxe.",
+    "noteHeldTomorrow": "Como a lectura de hoxe xa se esgotou, Mera escribirá este motivo despois das {{time}} de mañá.",
+    "noteState": {
+      "writing": "Escribindo o motivo",
+      "failed": "Non se puido escribir o motivo",
+      "off": "Motivos desactivados nos Axustes",
+      "paused": "Motivos pausados por hoxe",
+      "discarded": "Descartado por Mera"
+    },
+    "readyForMore": "Estás preparado para ler máis?",
+    "refreshFeedAction": "Actualiza o teu feed",
+    "translationFailed": "A tradución fallou. Reinicia a aplicación.",
+    "similarArticles_one": "{{count}} artigo similar",
+    "similarArticles_many": "{{count}} de artigos similares",
+    "similarArticles_other": "{{count}} artigos similares",
+    "outage": {
+      "title": "A IA privada de Mera non está dispoñible por agora.",
+      "pausedLabel": "Pausado",
+      "workingLabel": "Funcionando",
+      "laneScoring": "seleccións de novos artigos",
+      "laneChat": "chat",
+      "laneTopics": "novos temas",
+      "working": "historias seguidas, Mundo, Buscar, Gardados, o teu Feed",
+      "followedStories": "Historias seguidas",
+      "world": "Mundo",
+      "helpA11y": "Por que está pausado?",
+      "helpTitle": "Por que está pausado?",
+      "helpBody": "Mera só usa IA cifrada e non cambiará a unha IA que non poida manter os teus datos privados.",
+      "helpWorking": "Seguen funcionando: historias seguidas, Mundo, Buscar, Gardados e comprobacións de datos.",
+      "helpBack": "Volverá a funcionar por si só.",
+      "helpStatus": "Estado do provedor de IA"
+    },
+    "fold": {
+      "endTitle": "Iso é todo por agora.",
+      "endBody": "Mera segue lendo en segundo plano. Volve máis tarde."
+    },
+    "moreReports_one": "{{count}} informe máis",
+    "moreReports_many": "{{count}} de informes máis",
+    "moreReports_other": "{{count}} informes máis",
+    "homeChipHint": "Dille a Mera onde vives para comezar o teu feed.",
+    "statsStories_one": "{{formatted}} historia para ti,",
+    "statsStories_many": "{{formatted}} de historias para ti,",
+    "statsStories_other": "{{formatted}} historias para ti,",
+    "statsSyncStories_one": "{{formatted}} historia para ti ata agora.",
+    "statsSyncStories_many": "{{formatted}} de historias para ti ata agora.",
+    "statsSyncStories_other": "{{formatted}} historias para ti ata agora.",
+    "newStoriesPill_one": "{{count}} nova historia",
+    "newStoriesPill_many": "{{count}} de novas historias",
+    "newStoriesPill_other": "{{count}} novas historias",
+    "newStoriesPillA11y_one": "Mostrar {{count}} nova historia",
+    "newStoriesPillA11y_many": "Mostrar {{count}} de novas historias",
+    "newStoriesPillA11y_other": "Mostrar {{count}} novas historias",
+    "bar": {
+      "stories_one": "{{formatted}} historia para ti",
+      "stories_many": "{{formatted}} de historias para ti",
+      "stories_other": "{{formatted}} historias para ti",
+      "cantReach": "Non se pode acceder ás noticias"
+    }
+  },
+  "relevance": {
+    "emergency": "Emerxencia",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baixa",
+    "irrelevant": "Irrelevante",
+    "unprocessed": "Sen procesar",
+    "a11yEmergency": "Emerxencia",
+    "a11yHigh": "Prioridade alta",
+    "a11yMedium": "Prioridade media",
+    "a11yLow": "Prioridade baixa"
+  },
+  "aiDisclosure": {
+    "caption": "Nota xerada por IA",
+    "short": "Xerado por IA",
+    "listNote": "Algúns titulares de historias aquí foron xerados por IA",
+    "allStoryTitles": "Todos os títulos das historias foron escritos por IA"
+  },
+  "articleDetail": {
+    "readArticle": "Ler artigo",
+    "readOn": "Ler en {{publication}}",
+    "relatedArticles": "Cobertura relacionada",
+    "articleUnavailable": "Este artigo xa non está dispoñible",
+    "storyUnavailable": "Esta historia xa non está dispoñible",
+    "failedToLoad": "Non se puido cargar o artigo",
+    "articleNotFound": "Non se atopou o artigo",
+    "offlineUnavailable": "Estás sen conexión e este artigo non está gardado para ler sen conexión",
+    "share": "Compartir",
+    "shareVia": "Compartido a través de {{downloadUrl}}",
+    "sourceCountryGlobal": "Mundial",
+    "sourceCountryA11y": "País de orixe: {{country}}. Toca para mostrar o país e despois toca o seu nome para ver as súas publicacións.",
+    "linkUnavailable": "Este enlace non se pode abrir de forma segura, así que non está dispoñible aquí.",
+    "relatedFromSubscriptions": "Das túas subscricións",
+    "relatedLoadFailed": "Non se puideron cargar os artigos relacionados.",
+    "youCameFromHere": "Chegaches desde aquí",
+    "readOnGoogleTranslate": "Ler en Google Tradutor",
+    "readOnGoogleTranslateA11y": "Ler en Google Tradutor, abre fóra de Mera",
+    "translationWarning": "Algunhas partes deste sitio poden quedar sen traducir."
+  },
+  "factCheck": {
+    "actionA11y": "Buscar comprobacións publicadas sobre esta historia",
+    "claimProposalTitle": "Comprobar esta afirmación?",
+    "actionCheckClaim": "Comprobar esta afirmación",
+    "actionCheckArticle": "Comprobar o artigo completo",
+    "optionWholeArticle": "O artigo completo",
+    "chatSeed": "Que se pode comprobar nesta historia?",
+    "chipQuickFactCheck": "Comprobación rápida",
+    "quickRunning": "Buscando na web…",
+    "quickAnswered": "Isto é o que atopou unha busca rápida na web:",
+    "quickNothingFound": "A busca non atopou nada sobre isto. Iso non quere dicir que sexa falso. Pode ser novo, de nicho ou non ter moita cobertura en internet.",
+    "quickCouldNotSearch": "Mera non puido buscar na web neste momento, así que isto non é unha resposta. Proba de novo daquí a un momento.",
+    "quickFailed": "Mera atopou algunha información pero non puido preparar unha resposta desta vez. Proba de novo daquí a un momento.",
+    "quickDisclaimer": "Esta é unha busca rápida na web, non unha comprobación dun organismo de verificación, e non se garda. Para unha comprobación detallada con fontes citadas, elixe \"O artigo completo\".",
+    "quickArticleSending": "Enviando a solicitude…",
+    "quickArticleRequested": "Solicitude enviada. Mera vai revisar todo o artigo e o resultado aparece en Verificacións na Biblioteca.",
+    "quickArticleFailed": "Mera non puido confirmar que a solicitude se enviou. Téntao de novo dentro dun momento.",
+    "title": "Verificacións",
+    "explainer": "Mera non verifica a noticia por si mesma. Busca o que as organizacións de verificación recoñecidas xa publicaron sobre esta historia.",
+    "checking": "Buscando verificacións publicadas…",
+    "queued": "Esta comprobación segue en segundo plano. Podes saír do artigo.",
+    "queuedHint": "Cando estea lista, o resultado aparece aquí e en Verificacións na Biblioteca.",
+    "stillChecking": "Isto está a tardar máis do normal. Segue en segundo plano, así que volve máis tarde a Verificacións na Biblioteca.",
+    "blocked": "Non se puido buscar esta noticia.",
+    "checkedByRelatedNote": "Estes resultados veñen dunha busca por palabras clave e poden referirse a outra historia. Ábreos para comprobalo.",
+    "noCheckedBy": "Non atopamos ningunha verificación publicada sobre esta historia. Iso non quere dicir que a noticia sexa falsa. A maioría das noticias nunca se verifican.",
+    "checkedByUnavailable": "Non puidemos comprobar se algunha organización de verificación publicou sobre esta historia. Iso é distinto de que ninguén publicara. Abaixo está o que atopou a busca máis ampla.",
+    "searchFoundEmpty": "A busca non deu material suficiente para que Mera o resuma aquí.",
+    "organisationA11y": "Abrir a verificación de {{organisation}}, valorada como {{rating}}, no navegador da aplicación",
+    "citationA11y": "Abrir a fonte {{source}} no navegador da aplicación",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Verificación solicitada. Comproba o resultado",
+    "actionA11yDone": "Verificación lista. O resultado móstrase abaixo",
+    "claimsHeading": "Afirmacións comprobadas",
+    "citationsHeading": "Fontes consultadas",
+    "noCitations": "Esta comprobación non citou páxinas concretas. Non é unha busca fallida, pero le o resumo con máis cautela.",
+    "disclaimer": "Esta é a lectura que fai Mera dunha busca web, escrita por IA. Pode ser errada ou incompleta, así que le as fontes antes de fiarte dela.",
+    "dashboard": {
+      "listTitle": "Verificacións",
+      "untitled": "Noticia sen título",
+      "deleteA11y": "Eliminar esta verificación",
+      "openA11y": "Abrir este artigo",
+      "articleGone": "O artigo caducou e non se pode abrir. A verificación que atopamos consérvase aquí.",
+      "couldNotCheck": "Non puidemos comprobar quen publicou sobre isto. Toca para ver o que sí atopou a busca.",
+      "noneFound": "Non se atoparon verificacións publicadas"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Coherente coas fontes",
+        "detail": "As fontes que atopou a busca din en xeral o mesmo. Iso non proba que sexa verdade, só que non se atopou nada que o contradiga."
+      },
+      "disputed": {
+        "label": "As fontes non coinciden",
+        "detail": "A busca atopou fontes que contradín partes desta noticia. Léeas e xulga por ti mesmo."
+      },
+      "unsupported": {
+        "label": "Non se atopou apoio",
+        "detail": "A busca non atopou nada que o respalde. Iso pode significar simplemente que a noticia é nova ou de nicho, e non quere dicir que sexa falsa."
+      },
+      "mixed": {
+        "label": "En parte coherente",
+        "detail": "Algunhas partes coinciden co que atopou a busca e outras non. As notas afirmación por afirmación indican cales."
+      },
+      "unverifiable": {
+        "label": "Non se puido confirmar",
+        "detail": "A busca non atopou datos suficientes para confirmar nin contradicir esta noticia. Isto non quere dicir que sexa errada."
+      },
+      "unknown": {
+        "label": "Sen resposta clara",
+        "detail": "A busca rematou sen unha conclusión que poidamos resumir. As fontes de abaixo son as que analizou."
+      }
+    },
+    "assessment": {
+      "supported": "Respaldada por fontes",
+      "disputed": "As fontes non coinciden",
+      "unsupported": "Non se atopou apoio",
+      "unverifiable": "Non se puido confirmar",
+      "unknown": "Pouco clara"
+    },
+    "collapseA11y": "Ocultar esta verificación",
+    "expandA11y": "Mostrar esta verificación",
+    "notify": {
+      "title": "Verificación lista",
+      "bodyFound": "Os verificadores publicaron sobre \"{{title}}\".",
+      "bodyNone": "Aínda non hai verificacións publicadas sobre \"{{title}}\".",
+      "bodyUnavailable": "Mera non puido rematar de comprobar \"{{title}}\".",
+      "open": "Abrir artigo",
+      "bodyFoundUntitled": "Os verificadores publicaron sobre o artigo que consultaches.",
+      "bodyNoneUntitled": "Aínda non hai verificacións publicadas sobre o artigo que consultaches.",
+      "bodyUnavailableUntitled": "Mera non puido rematar de comprobar o artigo que consultaches."
+    },
+    "panelTitle": "Verificación",
+    "publishedHeading": "Verificacións publicadas",
+    "meraFoundHeading": "O que atopou Mera",
+    "sourcesCount_one": "{{count}} fonte",
+    "sourcesCount_many": "{{count}} fontes",
+    "sourcesCount_other": "{{count}} fontes",
+    "showMoreSources": "Mostrar {{count}} máis",
+    "again": "Verificar de novo",
+    "checkedRecently": "Comprobado hai pouco",
+    "againHint": "Os verificadores adoitan publicar uns días despois dunha noticia. Volver comprobar busca calquera novidade.",
+    "share": {
+      "aiSummary": "Resumo de IA de Mera (escrito por IA, pode ter erros)",
+      "sources": "Fontes",
+      "rated": "{{organisation}} valorouna como {{rating}}",
+      "ratedSaid": "{{organisation}} valorouna como {{rating}}: “{{summary}}”",
+      "footer": "Comprobado o {{date}}. Compartido a través de {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Editores",
+    "noPublishers": "Non hai editores para este país",
+    "noArticlesFound": "Non se atoparon artigos",
+    "topHeadlines": "Principais titulares",
+    "badgeGovernment": "Fonte oficial do goberno",
+    "badgeRegulator": "Axencia oficial"
+  },
+  "tabs": {
+    "deck": "Feed",
+    "profile": "Perfil",
+    "settings": "Axustes",
+    "world": "Mundo",
+    "library": "Biblioteca",
+    "you": "Ti",
+    "exploreTitle": "Explorar"
+  },
+  "swipeFeed": {
+    "askMera": "Pregunta a Mera",
+    "chatHandoffDislike": "Non me gustou esta noticia: {{path}}.",
+    "chatHandoffDislikeNoPath": "Non me gustou esta noticia. Axúdame a ver menos coma ela."
+  },
+  "explore": {
+    "serverUnavailable": "Mera non está dispoñible agora. Téntao de novo dentro dun momento.",
+    "searchNotSubscribed": "A busca necesita un plan activo",
+    "window": {
+      "label24": "24h",
+      "label48": "48h",
+      "a11y24": "Noticias das últimas 24 horas",
+      "a11y48": "Noticias das últimas 48 horas",
+      "label6": "6h",
+      "label12": "12h",
+      "a11y6": "Noticias das últimas 6 horas",
+      "a11y12": "Noticias das últimas 12 horas"
+    },
+    "topicFilter": {
+      "pill": "Todas",
+      "pillA11y": "Filtro de temas, {{topic}}. Toca dúas veces para cambiar.",
+      "clearA11y": "Quitar o filtro de temas",
+      "sheetTitle": "Mostrar noticias sobre",
+      "all": "Todos os temas",
+      "fallback": "Non hai noticias sobre {{topic}} por agora, así que isto mostra todos os temas.",
+      "count_one": "{{count}} noticia sobre {{topic}}",
+      "count_many": "{{count}} de noticias sobre {{topic}}",
+      "count_other": "{{count}} noticias sobre {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Arte e entretemento",
+      "autos_vehicles": "Coches e vehículos",
+      "beauty_fitness": "Beleza e forma física",
+      "books_literature": "Libros e literatura",
+      "business_industrial": "Negocios",
+      "computers_electronics": "Informática e electrónica",
+      "finance": "Finanzas",
+      "food_drink": "Comida e bebida",
+      "games": "Xogos",
+      "health": "Saúde",
+      "hobbies_leisure": "Aficións e lecer",
+      "home_garden": "Casa e xardín",
+      "internet_telecom": "Internet e telecomunicacións",
+      "jobs_education": "Emprego e educación",
+      "law_government": "Política e goberno",
+      "news": "Noticias xerais",
+      "people_society": "Persoas e sociedade",
+      "pets_animals": "Mascotas e animais",
+      "real_estate": "Inmobiliario",
+      "science": "Ciencia",
+      "sensitive_subjects": "Conflitos e desastres",
+      "shopping": "Compras",
+      "sports": "Deportes",
+      "travel_transportation": "Viaxes e transporte"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Titulares do mundo",
+    "headlineSectionCountry": "Titulares de {{country}}",
+    "nextSection": "Seguinte: {{title}}",
+    "sectionPrefix": "Noticias sobre:",
+    "emptySection": {
+      "awaiting": "Buscando noticias sobre isto. Aparecerán despois da seguinte actualización.",
+      "none": "Aínda non hai nada aquí que encaixe o suficiente para mostrar."
+    },
+    "sectionViewAll_one": "Ver {{count}} noticia",
+    "sectionViewAll_many": "Ver {{count}} de noticias",
+    "sectionViewAll_other": "Ver as {{count}} noticias"
+  },
+  "feedStatus": {
+    "idle": "Ao día",
+    "stage": "Etapa",
+    "cloudProgress": "Puntuación na nube",
+    "expandA11y": "Mostrar detalles do estado do feed",
+    "modeProcessing": "Actualizando o teu feed",
+    "modeError": "Problema co feed",
+    "modeLimited": "Mera xa usou a lectura de hoxe",
+    "syncDoneA11y": "O teu feed está ao día.",
+    "collapseA11y": "Ocultar detalles do estado do feed",
+    "deviceProgress": "Puntuación no dispositivo",
+    "published": "Publicadas",
+    "analysed": "Analizadas",
+    "relevant": "Relevantes ata agora",
+    "lastProcessed": "Última procesada",
+    "funnelPublished": "Publicadas hoxe",
+    "funnelRead": "Lidas por Mera",
+    "funnelKept": "Vale a pena o teu tempo",
+    "funnelWaiting": "Agardando por Mera",
+    "readsAgain": "Mera volve ler ás {{time}}.",
+    "readsAgainOrIndividual": "Mera volve ler ás {{time}}, ou agora con Individual.",
+    "tryNow": "Probar agora",
+    "seePlans": "Ver os planos",
+    "readOnPhone": "Ler neste teléfono",
+    "readingAgainA11y": "Mera está lendo de novo."
+  },
+  "trackedStories": {
+    "followChatIntro": "Dime que queres seguir e configurareino.",
+    "emptyTitle": "Aínda non segues ningunha noticia",
+    "title": "Noticias seguidas",
+    "trackAction": "Seguir noticia",
+    "untrackAction": "Deixar de seguir",
+    "updatesBadge": "{{count}} novas",
+    "updatesBadge_one": "{{count}} nova",
+    "updatesBadge_other": "{{count}} novas",
+    "endedLabel": "Rematada",
+    "emptyCta": "Ir ao feed",
+    "trackChatSeed": "Quero seguir esta noticia.",
+    "alreadyTrackingTitle": "Xa segues isto",
+    "alreadyTrackingBody": "Non podes seguir esta noticia dúas veces. Deixar de seguila borraría todo o que se gardou para ela.",
+    "goToStoryAction": "Ir á noticia",
+    "removeMemberAction": "Non forma parte desta noticia",
+    "removeMemberConfirmTitle": "Quitar este artigo?",
+    "removeMemberConfirmBody": "Este artigo sáese da cronoloxía da noticia. Mera segue seguindo a noticia en si.",
+    "timelineLoadFailed": "Non se puido cargar esta noticia. Arrastra cara abaixo para probar de novo.",
+    "deleteFailed": "Non se puido deixar de seguir esta noticia. Inténtao de novo.",
+    "removeFailed": "Non se puido quitar este artigo da noticia. Inténtao de novo.",
+    "emptyBodyMera": "Segue o que queiras: un equipo, un artista, unha historia que dura. É gratuíto e sen límite, e ningunha IA le as noticias seguidas. Toca o botón de Mera para empezar.",
+    "followedSince": "Seguida desde {{date}}",
+    "learnAbout": "Saber máis sobre as Noticias",
+    "nextNote": "Mera engade aquí novas cobertas a medida que a noticia avanza.",
+    "stopFollowing": "Deixar de seguir",
+    "stopFollowingConfirmBody": "Mera deixa de engadir cobertura aquí e borra o que gardou para esta noticia.",
+    "stopFollowingConfirmTitle": "Deixar de seguir esta noticia?",
+    "updatedAgo": "actualizada {{time}}",
+    "articlesCount_one": "{{count}} artigo",
+    "articlesCount_many": "{{count}} de artigos",
+    "articlesCount_other": "{{count}} artigos",
+    "cardTitle": "Escolle noticias para seguir",
+    "moreOptions": "Máis opcións",
+    "moreOptionsLoading": "Buscando máis opcións",
+    "moreOptionsAdded_one": "Engadida 1 opción máis",
+    "moreOptionsAdded_many": "Engadidas {{count}} de opcións máis",
+    "moreOptionsAdded_other": "Engadidas {{count}} opcións máis",
+    "moreOptionsNone": "Non hai opcións novas para esta noticia",
+    "moreOptionsFailed": "Non se puideron cargar máis opcións. Inténtao de novo.",
+    "follow": "Seguir",
+    "followTicked_one": "Seguir 1 noticia",
+    "followTicked_many": "Seguir {{count}} de noticias",
+    "followTicked_other": "Seguir {{count}} noticias",
+    "tryAgain": "Tentar de novo",
+    "rowFollowing": "Seguindo",
+    "rowAlready": "Xa segues",
+    "rowFailed": "Non se puido seguir",
+    "followingAll_one": "Seguindo 1 historia",
+    "followingAll_many": "Seguindo {{count}} de historias",
+    "followingAll_other": "Seguindo {{count}} historias",
+    "followingSome_one": "Seguindo {{done}} de {{count}} historia",
+    "followingSome_many": "Seguindo {{done}} de {{count}} de historias",
+    "followingSome_other": "Seguindo {{done}} de {{count}} historias",
+    "followFailedAll": "Non se puideron seguir estas historias. Comproba a conexión e tenta de novo.",
+    "optionsExpired": "As opcións caducaron",
+    "followingBusy": "Seguindo…",
+    "seeFollowedStories": "Ver as historias seguidas",
+    "wideNetLine": "Algúns artigos aquí poden non encaixar.",
+    "wideNetTitle": "Algúns artigos poden non encaixar",
+    "wideNetBody": "Mera busca de forma ampla, así que uns poucos artigos aquí poden estar só vagamente relacionados. Preferimos mostrarche un de máis antes que perder un que importe.",
+    "wideNetRemove": "Para quitar un, abre o seu menú e escolle {{action}}.",
+    "wideNetShowLess": "Mostrar menos",
+    "composerPlaceholder": "Que debería vixiar?",
+    "followCardLine": "Esta é boa para seguir. Marca o que queiras e os novos artigos aparecerán en Historias seguidas.",
+    "addToProfile": "Engadir ao meu perfil no seu lugar",
+    "impactQuestion": "Antes de engadila, como te afecta? A IA de Mera usa isto para calcular canto importa un artigo para ti. Se non te afecta persoalmente, recomendo simplemente seguila como historia.",
+    "addAnyway": "Engadila igualmente",
+    "addedToProfile": "Engadida ao teu perfil",
+    "optionAsWritten": "{{phrase}}, tal como o escribiches",
+    "optionSpellingFixed": "{{phrase}}, con a ortografía corrixida",
+    "regenerateWithWeb": "Xerar de novo con busca na web",
+    "regenerateLoading": "Buscando novas opcións na web",
+    "regenerateDone": "Opcións actualizadas desde a web"
+  },
+  "notificationCenter": {
+    "title": "Notificacións",
+    "empty": "Xa está todo al día",
+    "dailyLimitTitle": "Mera xa usou a lectura de hoxe",
+    "dailyLimitBody": "Mera volve ler para ti despois do reinicio diario.",
+    "emptyBody": "Aquí aparece todo o que precise de ti, como unha limpeza do perfil ou unha pregunta de Mera.",
+    "settingsLink": "Axustes de notificacións",
+    "help": {
+      "title": "Sobre as notificacións",
+      "body": "Mera deixa aquí notas sobre o teu feed: unha comprobación de datos que pediches xa está lista, o axuste diario do teu feed, consellos para ordenar ou afinar o teu perfil e preguntas do equipo de Mera. Gárdanse só neste teléfono durante 90 días, e un punto indica que hai algo sen ler. As alertas de noticias non aparecen aquí. Defines as súas horas en Axustes, dentro de Notificacións."
+    },
+    "ageNow": "agora",
+    "ageMinutes": "{{n}} min",
+    "ageHours": "{{n}} h",
+    "ageDays": "{{n}} d",
+    "update": {
+      "availableTitle": "Actualización lista",
+      "availableBody": "Reinicia agora, ou Mera actualizarase a próxima vez que a abras.",
+      "restart": "Reiniciar",
+      "updatedTitle": "Mera actualizouse",
+      "updatedBody": "Toca para ver as novidades.",
+      "notesTitle": "Novidades",
+      "notesEmpty": "Correccións e melloras.",
+      "seeWhatsNew": "Ver as novidades",
+      "heldDraft": "Envía ou borra o que escribiches e despois toca Reiniciar.",
+      "heldReply": "Mera estará lista para reiniciarse cando remate esta resposta.",
+      "heldBusy": "Termina o que estás facendo e despois toca Reiniciar.",
+      "storyGone": "Esa historia xa non está dispoñible.",
+      "publicationGone": "Esa publicación xa non está dispoñible.",
+      "notNow": "Agora non"
+    },
+    "rowUnreadA11y": "{{title}}, sen ler, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "outra lingua",
+    "showOriginal": "Ver o orixinal",
+    "showTranslation": "Ver a tradución"
+  },
+  "onboarding": {
+    "stepOf": "Paso {{current}} de {{total}}",
+    "notificationsOn": "As notificacións están activadas",
+    "turnOn": "Activar as notificacións",
+    "sourcesFind": "Atopa unha publicación",
+    "homeChip": "Vivo en {{country}}",
+    "homeChipThe": "Vivo no {{country}}",
+    "v2": {
+      "top": {
+        "back": "Atrás",
+        "step": "Paso {{current}} de {{total}}",
+        "skip": "Saltar",
+        "hideKeyboard": "Ocultar teclado",
+        "continue": "Seguir"
+      },
+      "country": {
+        "sentence": "Vivo en {blank}",
+        "field": "País",
+        "noMatch": "Non se atopou ningún país",
+        "saveFailed": "Non se puido gardar o teu país. Tenta de novo."
+      },
+      "follow": {
+        "sentence": "Quero seguir {blank}",
+        "field": "Unha historia para seguir",
+        "pickOne": "Escolle a que queres dicir.",
+        "saveFailed": "Non se puido seguir esa. Proba con outra.",
+        "sentenceMore": "Engadamos un máis. Quero seguir {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Suxerido por Mera",
+        "sentence": "Sobre min: {blank}",
+        "field": "Un dato sobre ti",
+        "saveFailed": "Non se puido gardar este dato. Tenta de novo.",
+        "sentenceMore": "Engadamos un máis. Sobre min: {blank}"
+      },
+      "sources": {
+        "sentence": "Publicacións nas que confío {blank}",
+        "field": "Unha publicación que lees",
+        "cantFind": "Non atopas unha publicación que lees? Engádense novas todo o tempo, e podes pedir unha na app.",
+        "pickA11y": "Engadir {{name}} ás túas fontes",
+        "unpickA11y": "Quitar {{name}} das túas fontes",
+        "placeholder": "unha publicación"
+      },
+      "notify": {
+        "sentence": "Lémbrame poñerme al día coas noticias ás",
+        "add": "Engadir",
+        "addA11y": "Engadir unha hora",
+        "remove": "Quitar {{time}}",
+        "hour": "Hora",
+        "denied": "As notificacións están desactivadas para Mera News nos axustes do teu teléfono.",
+        "chipA11y": "{{time}}, editar",
+        "chipEditingA11y": "{{time}}, editando"
+      },
+      "news": {
+        "world": "Algunhas manchetes de {{place}}",
+        "retry": "Tentar de novo",
+        "reading": "Mera está lendo",
+        "stillReading": "Mera aínda está lendo. Os motivos aparecerán no teu Feed.",
+        "moreInFeed": "Máis noticias para ti no teu Feed.",
+        "readLater": "Podes ler esta e máis noticias cando completes a configuración inicial.",
+        "aroundWorld": "por todo o mundo",
+        "heading": "Algúns titulares",
+        "fetching": "Buscando noticias",
+        "scoring": "Valorando artigos",
+        "reasons": "Escribindo motivos",
+        "worldIntro": "Así vai ser o aspecto das túas noticias.",
+        "watchingStory": "Mera vai seguir este tema por ti.",
+        "watchingNews": "Mera vai seguir as noticias por ti."
+      },
+      "followIntro": {
+        "line": "Comecemos seguindo unha historia. Atoparei cada artigo que coincida con ela, estea onde estea publicado.",
+        "continue": "Continuar"
+      },
+      "moments": {
+        "firstFollow": "Ben feito, seguiches a túa primeira historia!",
+        "firstFact": "Ben feito, engadiches o teu primeiro dato!",
+        "secondFollow": "Ben feito, seguiches a túa segunda historia!",
+        "secondFact": "Ben feito, engadiches o teu segundo dato!"
+      },
+      "factsIntro": {
+        "line": "Para atopar noticias importantes que aínda non estás buscando, engadamos algúns datos sobre ti.",
+        "continue": "Continuar"
+      },
+      "recap": {
+        "line": "Estupendo! Seguiches {{stories}} e engadiches {{facts}}. Para engadir máis datos ou seguir máis historias, toca o botón de Mera en calquera parte da app. Agora fagamos que a túa experiencia sexa aínda máis túa.",
+        "stories_one": "{{count}} historia",
+        "stories_many": "{{count}} de historias",
+        "stories_other": "{{count}} historias",
+        "facts_one": "{{count}} dato",
+        "facts_many": "{{count}} de datos",
+        "facts_other": "{{count}} datos",
+        "continue": "Continuar"
+      },
+      "topics": {
+        "line": "Mera vai seguir estes temas por ti",
+        "thinking": "Mera está atopando temas"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notificacións",
+    "permissionDenied": "Se xa denegaches os permisos de notificación, terás que activalos na configuración do teu dispositivo.",
+    "openDeviceSettings": "Abrir configuración do dispositivo",
+    "loadFailedTitle": "Erro na carga",
+    "loadFailedDescription": "Non se puideron cargar os axustes de notificacións.",
+    "permissionRequiredTitle": "Permiso necesario",
+    "permissionRequiredDescription": "Activa as notificacións na aplicación Configuración do teu dispositivo, en Mera.",
+    "setupFailedTitle": "Erro na configuración",
+    "setupFailedDescription": "Non se puido rexistrar as notificacións push. Téntao de novo.",
+    "enabledTitle": "Notificacións activadas",
+    "enabledDescription": "Agora recibirás actualizacións de noticias personalizadas!",
+    "disabledTitle": "Notificacións desactivadas",
+    "disabledDescription": "Xa non recibirás notificacións push.",
+    "updateFailedTitle": "Erro na actualización",
+    "updateFailedDescription": "Non se puideron desactivar as notificacións. Téntao de novo.",
+    "saveFailedTitle": "Erro ao gardar",
+    "saveFailedDescription": "Non se puideron gardar as túas preferencias. Téntao de novo.",
+    "savedInline": "Gardado",
+    "selectedLabel": "Seleccionado",
+    "format24h": "24 h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Eliminouse un dato",
+    "factRemovedBody": "Mera non atopou temas de noticias para \"{{statement}}\", así que eliminou este dato. Xa non se usará no chat nin no teu feed. Podes volver engadilo con outras palabras.",
+    "factRemovedAction": "Engadir de novo",
+    "factRemovedDraft": "Lembra isto sobre min: {{statement}}"
+  },
+  "language": {
+    "title": "Idioma",
+    "restartRequired": "Hai que reiniciar a app",
+    "restartDescription": "A app necesita reiniciarse para aplicar o cambio de idioma.",
+    "restart": "Reiniciar agora",
+    "later": "Máis tarde",
+    "translationUnavailableTitle": "Tradución non dispoñible",
+    "translationUnsupportedOnThisIos": "A túa versión de iOS non pode traducir a {{language}}, así que se mostra en inglés. Actualizar iOS activará esta opción.",
+    "switchingCancel": "Deter o cambio de idioma",
+    "switchFailedTitle": "Non se puido cambiar a {{language}}",
+    "switchFailedBody": "Non se puido preparar o paquete de tradución de {{language}}, así que seguirás usando {{previous}}. Pode que aínda se estea descargando. Téntao de novo en breve.",
+    "switchTimedOutBody": "Preparar {{language}} tarda demasiado, así que seguirás usando {{previous}}. A descarga pode terminar en segundo plano. Téntao de novo en breve.",
+    "switchUnsupportedBody": "Esta versión de iOS non pode traducir a {{language}}, así que seguirás usando {{previous}}.",
+    "switchDeviceUnsupportedBody": "Este dispositivo non pode traducir noticias a ningún idioma, así que a app usa o inglés. {{language}} deixaría os artigos sen traducir.",
+    "translationUnavailableOnThisDevice": "Este dispositivo non pode traducir noticias a {{language}}. Mostrase o inglés.",
+    "phoneGuideBody": "Non se poden traducir os artigos ao teu idioma? Engade primeiro o idioma nos axustes do teu teléfono.",
+    "phoneGuideWatch": "Ver"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Verificar a certificación",
+    "attestationVerifyButton": "Executar verificación",
+    "attestationVerifying": "Verificando…",
+    "attestationRerun": "Executar de novo",
+    "attestationVerdictFailed": "A verificación fallou",
+    "attestationVerdictIncomplete": "Verificado en parte",
+    "attestationVerdictVerified": "Verificado",
+    "attestationVerdictFailedDetail": "Algo non cadrou. Os teus datos seguen cifrados, pero non se puido confirmar o hardware.",
+    "attestationVerdictIncompleteDetail": "Pasaron todas as comprobacións que facemos. Algunhas comprobacións non se fan en absoluto e aparecen abaixo como non comprobadas.",
+    "attestationError": "Non se puido obter un informe de certificación. Comproba a conexión e téntao de novo.",
+    "attestationNotRunYet": "Aínda non se executou.",
+    "attestationFailOpenNotice": "Estes resultados móstranse por transparencia e de momento non bloquean nada.",
+    "attestationCheckQuoteStructure": "A cita está ben formada como Intel TDX",
+    "attestationCheckReportDataKey": "A clave de cifrado está incluída dentro da cita",
+    "attestationCheckFreshness": "A cita é recente (non é unha repetición)",
+    "attestationCheckSigningAlgo": "O algoritmo de firma coincide coa clave",
+    "attestationCheckQeReportSignature": "O enclave de citación está asinado por Intel",
+    "attestationCheckAttestationKeyBinding": "A clave de firma está vinculada ao enclave de citación",
+    "attestationCheckQuoteSignature": "A firma da cita é válida",
+    "attestationCheckPckChain": "A cadea de certificados de Intel é válida",
+    "attestationCheckRootCaPin": "A cadea remata no certificado raíz de Intel",
+    "attestationCheckTcbStatus": "O nivel de parches da plataforma está ao día",
+    "attestationCheckGpuAttestation": "Certificación da GPU",
+    "attestationNotCheckedLabel": "non comprobado",
+    "attestationGpuNotice": "O resultado asinado por NVIDIA indica que GPUs NVIDIA auténticas respondieron a esta comprobación. Non indica que esas GPUs estean conectadas ao hardware seguro.",
+    "attestationScopeNotice": "Isto comproba a IA na nube que Mera usa agora. Un resultado correcto aquí non cobre cada solicitude que Mera fai.",
+    "title": "Protocolo Mera",
+    "webSearchTitle": "Busca na web no chat",
+    "extractedMetadataPanelHeading": "Metadatos extraídos",
+    "extractedMetadataEventTypeLabel": "Tipo de evento",
+    "extractedMetadataPlacesLabel": "Lugares",
+    "extractedMetadataEntitiesLabel": "Entidades",
+    "extractedMetadataCaption": "Extraído por IA, non é un feito verificado",
+    "ramLabel": "6 GB+ de RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "Chip A15 ou posterior",
+    "modeUpdatedOnDeviceTitle": "Cambiado a neste teléfono",
+    "modeUpdatedOnDeviceDescription": "A IA de Mera xa funciona no teu teléfono. As noticias seguen chegando dos servidores de Mera.",
+    "modeUpdatedCloudTitle": "Cambiado á nube",
+    "modeUpdatedCloudDescription": "O Protocolo Mera usa agora inferencia na nube cifrada de extremo a extremo.",
+    "settingUpdateFailedTitle": "Erro na actualización",
+    "settingUpdateFailedDescription": "Non se puido actualizar o modo de procesamento. Inténtao de novo.",
+    "deleteFailedTitle": "Non se puido eliminar",
+    "deleteFailedDescription": "O modelo non se eliminou. Inténtao de novo.",
+    "loadFailedDescription": "Non se puideron cargar os axustes do Protocolo Mera.",
+    "loadFailedTitle": "Erro na carga",
+    "speedTitle": "Velocidade neste teléfono",
+    "speedResetNote": "Medido durante a última sincronización. Bórrase cando se reinicia a app.",
+    "bgRefreshTitle": "Actualización en segundo plano",
+    "bgRefreshCloudIos": "Mera recibe novos artigos mentres a app está pechada e comeza a ordenalos para ti. O teu teléfono decide cando pasa isto. Pode que non se execute no modo de baixo consumo ou cando a actualización en segundo plano está desactivada. Usa parte da batería e dos datos, e parte da lectura diaria de Mera para ti. Isto non cambia a copia de seguranza. Non se comparte nada máis do que Mera xa usa cando a app está aberta.",
+    "bgRefreshCloudAndroid": "Mera recibe novos artigos mentres a app está pechada e comeza a ordenalos para ti. O teu teléfono decide cando pasa isto. Pode que non se execute cando o modo de aforro de batería está activado. Usa parte da batería e dos datos, e parte da lectura diaria de Mera para ti. Isto non cambia a copia de seguranza. Non se comparte nada máis do que Mera xa usa cando a app está aberta.",
+    "bgRefreshOnDevice": "Mera recibe novos artigos mentres a app está pechada. O teu teléfono ordénaos cando abres a app. Usa algo de batería e datos. Isto non cambia a copia de seguranza.",
+    "cantRun": "Este teléfono non pode executalo",
+    "chatGroup": "Chat",
+    "encrypted": "Cifrado. Mera non pode lelo.",
+    "webSearchShort": "Só as palabras de busca saen do teu teléfono, a través do servidor de Mera. O motor de busca nunca sabe quen es.",
+    "whileClosed": "Mentres Mera está pechada",
+    "modelRowReady": "{{name}}, {{size}}, descargado",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licenza: Apache 2.0",
+    "downloadAction": "Descargar ({{size}})",
+    "downloadingOf": "Descargando {{done}} de {{total}} GB",
+    "cancelDownloadAction": "Cancelar a descarga",
+    "tryAgain": "Inténtao de novo",
+    "cellularTitle": "Descargar con datos móbiles?",
+    "cellularBody": "Isto usa {{size}} de datos.",
+    "cellularConfirm": "Descargar",
+    "cellularWait": "Agardar pola Wi-Fi",
+    "freeUpToDownload": "Libera {{size}} para descargar.",
+    "errorFinish": "A descarga non rematou. Inténtao de novo.",
+    "errorFile": "Parte da descarga non chegou correctamente. Inténtao de novo.",
+    "errorSpace": "Non hai espazo suficiente. Libera {{size}} e inténtao de novo.",
+    "speedRanking": "Ordenación: {{seconds}} s por artigo",
+    "speedNotes": "Motivos: {{seconds}} s por artigo",
+    "nativeDeviceNotEligible": "Este teléfono non admite {{name}}.",
+    "nativeNotEnabled": "Activa {{name}} nos axustes para usalo.",
+    "nativeNotReady": "{{name}} aínda se está preparando. Inténtao máis tarde.",
+    "nativeAppLanguage": "{{name}} aínda non admite o idioma actual de Mera.",
+    "nativeDeviceLanguage": "{{name}} aínda non admite o idioma deste teléfono.",
+    "nativeOsTooOld": "{{name}} necesita unha versión máis nova do software deste teléfono.",
+    "nativeUnknown": "{{name}} non está dispoñible neste momento.",
+    "speedLoad": "Tempo de carga: {{seconds}} s",
+    "speedRefused_one": "{{name}} rexeitou {{count}} solicitude",
+    "speedRefused_many": "{{name}} rexeitou {{count}} solicitudes",
+    "speedRefused_other": "{{name}} rexeitou {{count}} solicitudes",
+    "modelsWaitingNative": "Mera usa a nube privada ata que {{name}} estea listo.",
+    "relevanceTitle": "Modelo de relevancia de Mera",
+    "modelQueued": "Agardando para descargar",
+    "deleteModelTitle": "Eliminar {{name}}?",
+    "deleteRelevanceBody": "Isto elimina ({{size}}) deste teléfono. Mera usará a nube privada.",
+    "nativeNeedsUpdate": "{{name}} necesita unha actualización do sistema. Busca actualizacións nos axustes.",
+    "builtInReady": "Listo neste teléfono",
+    "builtInRequirement": "{{name}} neste teléfono",
+    "notesGroup": "Motivos",
+    "skipNotesTitle": "Omitir os motivos",
+    "skipNotesHelp": "Mera ordena as túas noticias sen escribir por que cada artigo está no teu feed. Os novos artigos aparecen máis rápido.",
+    "fallbackNoticeTitle": "Mera usa a nube privada por agora",
+    "fallbackNoticeBody": "Neste teléfono non está dispoñible neste momento. Abre os axustes e despois o Protocolo Mera para ver o motivo.",
+    "howRuns": "Como funciona Mera",
+    "helpLabel": "Sobre {{topic}}",
+    "inUseCloud": "Mera usa a nube privada ata que isto estea configurado.",
+    "onPhoneIntro": "A IA de Mera funciona neste teléfono, con lectura ilimitada.",
+    "stepModelTitle": "IA de Mera para este teléfono",
+    "stepOnTitle": "Funcionar neste teléfono",
+    "stepChatTitle": "Chat de Mera",
+    "turnOn": "Activar",
+    "chatInCloudTitle": "Usar a nube privada para o chat",
+    "chatInCloudNote": "Un modelo máis capaz para o chat, con busca na web e comprobación de datos. Funciona na nube privada, cifrado, así que Mera non pode lelo. O teu feed segue neste teléfono.",
+    "webSearchLine": "Só as palabras de busca saen do teu teléfono.",
+    "helpWebSearchOff": "Desactiva isto e o chat de Mera non buscará na web.",
+    "skipNotesLine": "Os novos artigos aparecen máis rápido.",
+    "bgRefreshLine": "Recibe novos artigos mentres Mera está pechada.",
+    "cantRunHelpTitle": "Que necesita Neste teléfono",
+    "cantRunHelpIntro": "Neste teléfono necesita todos estes requisitos. Mera seguirá funcionando na nube privada.",
+    "thisPhoneValue": "Este teléfono: {{value}}",
+    "checkMet": "cumprido",
+    "checkNotMet": "non cumprido",
+    "helpModesCloud": "Nube privada: a IA de Mera funciona en servidores seguros, cifrada, así que Mera non pode ler os teus datos. O teu plan define canto le Mera cada día.",
+    "helpModesPhone": "Neste teléfono: a IA de Mera funciona no teu teléfono e a lectura é ilimitada. As noticias seguen chegando dos servidores de Mera. Isto está en beta.",
+    "helpModesVerify": "A verificación de atestación comproba a sinatura de Intel no informe da nube e que os teus datos están cifrados coa clave deste informe.",
+    "attestationCheckDeployedSoftware": "O proxy coincide coa configuración pública de NEAR",
+    "attestationDeployedSoftwareNotice": "Isto mostra que imaxe de proxy di NEAR que instalou. Non mostra o que fai ese software cos teus datos.",
+    "attestationStatusPassed": "superada",
+    "attestationStatusFailed": "fallou",
+    "attestationModelError": "Non se puido obter o informe deste modelo.",
+    "attestationDetailsTitle": "Detalles",
+    "attestationDetailCheckedAt": "Comprobado o",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Clave de cifrado",
+    "attestationDetailAlgorithm": "Algoritmo",
+    "attestationDetailComposeHash": "Hash de composición",
+    "attestationDetailOsImageHash": "Hash da imaxe do SO (informado, non comprobado)",
+    "attestationDetailPatchLevel": "Nivel de parche da plataforma",
+    "attestationDetailGpuCount": "GPUs",
+    "attestationDetailProxyImage": "Imaxe do proxy",
+    "attestationDetailComposeFile": "Ficheiro Compose",
+    "attestationDetailComposeTag": "Etiqueta de Compose",
+    "attestationDetailComposeCommit": "Commit de Compose",
+    "attestationCopyDetails": "Copiar detalles",
+    "attestationCopied": "Copiado",
+    "providers": {
+      "openA11y": "Abrir o sitio web de {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Exportar o historial de lectura",
+    "exportHistoryDescription": "Últimos 30 días en JSON: artigos, publicacións e tempo medio desde a publicación ata a lectura",
+    "exportHistorySubject": "O meu historial de lectura de Mera (JSON)",
+    "exporting": "Exportando…",
+    "exportHistoryEmptyTitle": "Aínda non hai nada que exportar",
+    "exportHistoryEmptyDescription": "Non lestes ningún artigo nos últimos 30 días.",
+    "factsModalDescription": "Borra os datos que engadiches e os temas xerados a partir deles. Os lugares gardados cos teus datos tamén se borran. Os lugares que engadiches a man permanecen. Os teus datos gárdanse neste dispositivo, non nos servidores de Mera. As frases dos temas envíanse cando buscas noticias e gárdanse na nosa caché sen ningún ID de usuario, así que nada permite saber que eran túa. O teu feed de artigos tamén se borra, xa que se crea a partir destes temas.",
+    "viewingHistoryModalDescription": "Borra o rexistro local dos artigos que abriches. A tarxeta «Publicacións que leste» da pestana Fontes e o historial por publicación restablecerase baleiro. As noticias que leste poden volver aparecer no teu Feed. Non se ve afectado nada máis, e non se toca ningún dato do servidor, xa que os servidores de Mera nunca tiveron estes datos.",
+    "deletedTitle": "Datos borrados",
+    "deletedDescription": "Os datos seleccionados borráronse correctamente.",
+    "errorTitle": "Erro",
+    "errorDescription": "Non se puideron borrar os datos. Téntao de novo.",
+    "keeps": {
+      "title": "O que Mera conserva sobre ti",
+      "plan": "O teu plan. Os rexistros de facturación da App Store ou de Google Play consérvanse durante o tempo que a lei exixe.",
+      "signInRecordIos": "Un rexistro de inicio de sesión deste teléfono, que se borra coa túa conta. Non se conserva a comprobación de Apple de que esta é a aplicación real.",
+      "signInRecordAndroid": "Un rexistro de inicio de sesión deste teléfono, non o ID do teléfono, que se borra coa túa conta. Non se conserva a comprobación de Google de que esta é a aplicación real.",
+      "signInRecordGeneric": "Un rexistro de inicio de sesión deste teléfono, que se borra coa túa conta. Non se conserva a comprobación de Apple ou de Google de que esta é a aplicación real.",
+      "usage": "A cantidade de texto cifrado que Mera enviou para ser lido por ti cada día e en cantas solicitudes (nunca o texto en si), cantos artigos se enviaron a este teléfono cada día, cando chegaches ao límite diario de lectura do teu plan e que días usaches Mera. Consérvase durante 90 días. Os inicios de sesión non conservan enderezo IP nin datos do navegador.",
+      "topics": "Frases de temas, almacenadas só polo seu texto sen nada que as vincule a ti, e borradas tras 14 días sen uso.",
+      "privacyLink": "Le a política de privacidade"
+    },
+    "backupHint": "Unha copia cifrada, para que un teléfono novo non empece desde cero",
+    "clearHistoryHint": "Neste teléfono",
+    "clearHistoryTitle": "Borrar o historial de lectura",
+    "clearProfileHint": "Os teus datos, os seus temas e os lugares gardados con eles",
+    "clearProfileTitle": "Borrar o perfil",
+    "deleteAccountHint": "A túa conta e todo o que Mera garda neste teléfono. Unha subscrición da tenda segue activa ata que a canceles na App Store ou en Google Play. Non se pode desfacer.",
+    "deleteGroup": "Borrar",
+    "exportHint": "Últimos 30 días, en JSON",
+    "intro": "Fai unha copia de seguranza do que Mera garda neste teléfono, consúltao, lévao contigo ou bórrao.",
+    "lookAndTake": "Consultar e levar",
+    "askBeforeTopicDelete": "Preguntar antes de borrar un tema",
+    "askBeforeTopicDeleteHint": "Mera pídeche confirmación cada vez que borras un tema dun dos teus datos.",
+    "exportHistoryWindowNote_one": "Esta exportación só cobre {{count}} día de lectura. As entradas máis antigas bórranse automaticamente deste dispositivo e nunca se enviaron aos servidores de Mera.",
+    "exportHistoryWindowNote_many": "Esta exportación só cobre os últimos {{count}} días de lectura. As entradas máis antigas bórranse automaticamente deste dispositivo e nunca se enviaron aos servidores de Mera.",
+    "exportHistoryWindowNote_other": "Esta exportación só cobre os últimos {{count}} días de lectura. As entradas máis antigas bórranse automaticamente deste dispositivo e nunca se enviaron aos servidores de Mera.",
+    "meterTitle": "Datos neste teléfono",
+    "meterLine": "Mera usa {{used}}. {{free}} libres neste teléfono.",
+    "meterUsedOnly": "Mera usa {{used}}.",
+    "meterDatabase": "Artigos e perfil",
+    "meterBackup": "Copia de seguranza"
+  },
+  "backup": {
+    "title": "Copia de seguranza",
+    "errorTitle": "Algo saíu mal",
+    "errorDescription": "Non funcionou. Comproba a conexión e téntao de novo.",
+    "working": "Traballando…",
+    "continue": "Continuar",
+    "offDescription": "Unha copia cifrada do teu perfil, dos artigos gardados e do historial, para que un teléfono novo non empece desde cero. Só o teu código de recuperación a pode abrir.",
+    "adoptTitle": "Introduce o teu código de recuperación",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Ese código non é correcto",
+    "codeWrong": "Compróbao de novo. Cada carácter importa, salvo os espazos e as maiúsculas.",
+    "codeTitle": "O teu código de recuperación",
+    "codeDescription": "Anótao e gárdao nun lugar seguro. É o único que pode abrir a túa copia. Se o perdes, ninguén pode recuperar os teus datos, nin nós.",
+    "shareCode": "Compartir ou gardar o código",
+    "codeSaved": "Gardei o meu código de recuperación",
+    "whereTitle": "Onde gardala",
+    "whereDescription": "A copia está cifrada de todos os xeitos. Isto só decide quen a almacena.",
+    "icloud": "iCloud",
+    "icloudReady": "Usa o teu almacenamento de iCloud",
+    "icloudUnavailable": "Inicia sesión en iCloud neste dispositivo para usar esta opción",
+    "icloudHiddenFolder": "No almacenamento privado de iCloud desta aplicación, non nos ficheiros do teu iCloud Drive",
+    "drive": "Google Drive",
+    "driveReady": "Usa o teu almacenamento de Google Drive",
+    "driveConnect": "Toca para conectar a túa conta de Google",
+    "driveHiddenFolder": "No almacenamento oculto da aplicación en Drive. Non o verás entre os teus ficheiros, só en Configuración de Drive, Xestionar aplicacións.",
+    "driveFailedTitle": "Non se puido conectar Google Drive",
+    "driveFailed": "Google non puido iniciar a túa sesión. Téntao de novo dentro dun momento.",
+    "driveMisconfigured": "O inicio de sesión de Google non está configurado para esta versión da aplicación.",
+    "drivePlayServices": "Este dispositivo necesita Google Play Services actualizados para usar Drive.",
+    "whenTitle": "Con que frecuencia",
+    "cadence": {
+      "off": "Desactivado",
+      "daily": "Todos os días",
+      "weekly": "Todas as semanas",
+      "manual": "Só cando o toco"
+    },
+    "cadenceHint": {
+      "daily": "Aproximadamente unha vez ao día, normalmente de noite",
+      "weekly": "Aproximadamente unha vez por semana, normalmente de noite",
+      "manual": "Non se executa nada por si só"
+    },
+    "statusProvider": "Fai copia de seguranza en {{provider}}",
+    "statusLast": "Última copia {{when}}",
+    "statusNever": "Aínda non se gardou ningunha copia",
+    "statusStale": "A túa última copia ten {{days}} días. Garda unha copia nova.",
+    "runNow": "Facer copia agora",
+    "runNowHint": "Úsao se a copia automática non se executou",
+    "restore": "Restaurar desde unha copia",
+    "restoreEmpty": "Non se atoparon copias aquí. Se antes usaches outra conta de Google ou de iCloud, inicia sesión con esa.",
+    "restoreConfirmTitle": "Substituír os datos deste dispositivo?",
+    "restoreConfirmDescription": "Os teus datos, temas, artigos gardados e historial de lectura deste teléfono substituiranse polo que hai na copia. As túas conversas seguen igual. Non se pode desfacer. A túa conta e a subscrición non se ven afectadas.",
+    "restoreConfirmAction": "Substituír",
+    "turnOff": "Desactivar a copia de seguranza",
+    "turnOffConfirm": "As copias deixan de facerse e este dispositivo esquece o teu código de recuperación. As copias que xa gardaches seguen onde están, e necesitarás o código que anotaches para abrilas de novo.",
+    "turnOffAction": "Desactivar",
+    "doneTitle": "Copia de seguranza completada",
+    "doneDescription_one": "{{count}} elemento gardado.",
+    "doneDescription_many": "{{count}} de elementos gardados.",
+    "doneDescription_other": "{{count}} elementos gardados.",
+    "restoredTitle": "Restauración completada",
+    "restoredDescription_one": "{{count}} elemento restaurado neste dispositivo.",
+    "restoredDescription_many": "{{count}} de elementos restaurados neste dispositivo.",
+    "restoredDescription_other": "{{count}} elementos restaurados neste dispositivo.",
+    "backgroundRestricted": "A actualización en segundo plano está desactivada, así que as copias de seguranza non se poden facer soas. Usa Facer copia agora ou actívaa nos axustes do dispositivo.",
+    "restoreWhereTitle": "Onde está a túa copia de seguranza",
+    "restoreWhereDescription": "Escolle onde a gardaches. Verás o que hai antes de que se substitúa algo.",
+    "restartNeeded": "Os teus datos xa volveron. Pecha a app e ábrea de novo para velos.",
+    "statusFromCloud": "Última copia {{when}}, atopada en {{provider}}",
+    "statusFailed": "A última copia fallou o {{when}}",
+    "accepted": "Aceptado",
+    "change": "Cambiar",
+    "codeSavedHint": "Gardado. Toca Mostrar para velo de novo.",
+    "finish": "Rematar a configuración",
+    "foundDate": "Copia de {{date}}",
+    "foundIn": "Atopada en {{place}}",
+    "restoreBody": "Teléfono novo? Recupera unha copia que fixeches antes. Necesitas o seu código de recuperación.",
+    "restoreCodeHint": "O código que anotaches ao configurar a copia de seguranza.",
+    "restoreReplaces": "Substitúe o perfil, os artigos gardados e o historial deste teléfono.",
+    "restoringHint": "Mantén Mera aberta con Wi-Fi. Isto leva un minuto ou dous.",
+    "restoringTitle": "Restaurando os teus datos",
+    "schedule": "Programación: {{cadence}}",
+    "show": "Mostrar",
+    "startRestoring": "Comezar a restauración",
+    "stepSaved": "Gardado",
+    "where": "Onde",
+    "restoreSourceIcloud": "Copias feitas nun iPhone con sesión iniciada en este iCloud",
+    "restoreSourceDrive": "Copias feitas en calquera teléfono, iPhone ou Android"
+  },
+  "preferences": {
+    "notifications": "Notificacións",
+    "meraProtocol": "Protocolo Mera",
+    "privacyPolicy": "Política de privacidade",
+    "termsOfService": "Termos de servizo",
+    "contentPolicy": "Política de contido",
+    "support": "Falar con asistencia",
+    "faq": "Preguntas frecuentes",
+    "reportBug": "Informar dun erro",
+    "deleteAccount": "Eliminar conta",
+    "logout": "Pechar sesión",
+    "signOutModalTitle": "Pechar sesión",
+    "signOutConfirm": "Pechar a sesión borra todo o almacenado neste dispositivo: os teus artigos gardados, o historial de lectura, as historias seguidas e a personalización. Terás que volver iniciar sesión para usar Mera.",
+    "signOut": "Pechar sesión",
+    "continue": "Continuar",
+    "finalConfirmation": "Confirmación final",
+    "absolutelySure": "Estás totalmente seguro?",
+    "yesDeleteAccount": "Si, eliminar conta",
+    "deletionFailedTitle": "Erro ao eliminar",
+    "deletionFailedDescription": "Houbo un problema ao eliminar a conta. Téntao de novo.",
+    "deleteAccountConfirmGrace": "A conta programarase para eliminación e borrarase definitivamente despois de 30 días. Este teléfono non pode volver iniciar sesión nela. Isto non se pode desfacer.",
+    "deleteAccountWarningGrace": "⚠️ Despois de 30 días, os datos da conta eliminaranse de forma permanente. Os rexistros de facturación consérvanse 8 anos desde a última modificación, por contabilidade. Isto non se pode desfacer.",
+    "finalConfirmationBodyGrace": "Isto programa a eliminación permanente da conta dentro de 30 días.",
+    "accountDeletionScheduledTitle": "Eliminación programada",
+    "accountDeletionScheduledDescription": "A túa conta eliminarase de forma permanente dentro de 30 días.",
+    "signedOutTitle": "Sesión pechada",
+    "signedOutDescription": "A sesión pechouse correctamente.",
+    "logoutFailedTitle": "Erro ao pechar sesión",
+    "logoutFailedDescription": "Houbo un problema ao pechar a sesión. Téntao de novo.",
+    "rateApp": "Valora Mera News"
+  },
+  "settings": {
+    "groupHelp": "Axuda",
+    "groupAccount": "Conta",
+    "languageRow": "Idioma"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Feito eliminado",
+    "factDeletedDescription": "O feito e os seus temas seguidos foron eliminados.",
+    "deleteFailedTitle": "Erro ao eliminar",
+    "deleteFailedDescription": "Non se puido eliminar o feito. Téntao de novo.",
+    "deleteFactTitle": "Eliminar feito",
+    "deleteFactConfirm": "Seguro que queres eliminar este feito?",
+    "deleteFactWarning": "Os seus temas e as historias que atoparon tamén se eliminan, e Mera deixa de buscar noticias sobre el.",
+    "yesDelete": "Si, eliminar",
+    "addTopic": "Engadir tema",
+    "addTopicDescription": "Escribe o tema que queres seguir para este feito. A app busca noticias segundo o teu tema e entende a súa relevancia a partir do feito.",
+    "addTopicPlaceholder": "ex. regulación da IA en Europa",
+    "adding": "Engadindo...",
+    "generateMoreTopicsFailedTitle": "Erro ao xerar temas",
+    "generateMoreTopicsFailedDescription": "Non se puideron xerar temas novos. Téntao de novo.",
+    "starterPlan": "Plan Starter",
+    "individualPlan": "Plan Individual",
+    "professionalPlan": "Plan Profesional",
+    "retryTopicGeneration": "Tentar de novo"
+  },
+  "errors": {
+    "somethingWentWrong": "Algo non funcionou",
+    "unexpectedError": "Atopamos un erro inesperado. Téntao de novo.",
+    "failedToLoad": "Non se puido cargar",
+    "errorLoadingContent": "Erro ao cargar o contido",
+    "networkError": "Non se puido conectar co servidor. Comproba a conexión e téntao de novo.",
+    "feedError": "Non se puido cargar o teu feed. Téntao de novo.",
+    "accountRestricted": "Conta restrinxida",
+    "accountRestrictedDescription": "A túa conta foi restrinxida. Contacta coa asistencia.",
+    "scoring": {
+      "offline": {
+        "title": "Estás sen conexión",
+        "message": "Non podemos chegar ao servidor para escoller noticias para ti. Comproba a conexión: o teu feed actualizarase só cando volvas estar en liña."
+      },
+      "server": {
+        "title": "Servizo non dispoñible",
+        "message": "Non puidemos chegar ao servizo de noticias. Adoita ser breve, así que seguiremos intentándoo e o teu feed actualizarase só."
+      },
+      "generic": {
+        "title": "Non se puido actualizar o teu feed",
+        "message": "Algo fallou ao escoller noticias para ti. Seguiremos intentándoo, así que arrastra para baixo para actualizar se continúa."
+      }
+    },
+    "accountRestrictedContact": "Enviar mensaxe a asistencia",
+    "networkErrorBody": "Non se puido conectar. Comproba a túa conexión a internet.",
+    "networkErrorTitle": "Erro de rede"
+  },
+  "download": {
+    "modelDownloading": "Descargando os modelos de Mera",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Descarga completada",
+    "failedTitle": "Erro na descarga",
+    "failedConnection": "Comproba a conexión e inténtao de novo.",
+    "failedServer": "O servidor de descarga tivo un problema. Inténtao máis tarde.",
+    "failedDamaged": "A descarga estaba danada. Inténtao de novo.",
+    "onDeviceReady": "Mera xa funciona neste teléfono.",
+    "failedSpace": "Non hai espazo suficiente neste teléfono. Libera espazo e inténtao de novo.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "O modelo de relevancia de Mera xa está neste teléfono."
+  },
+  "chat": {
+    "startingChat": "Iniciando o chat...",
+    "loadingModel": "Cargando o modelo de IA...",
+    "loadingModelProgress": "Cargando o modelo de IA... {{percent}}%",
+    "reloadingModel": "Recargando o modelo de IA... {{percent}}%",
+    "inferenceError": "Agora mesmo temos problemas para conectar co servizo de inferencia de Mera. Inténtao de novo daquí a un momento.",
+    "send": "Enviar",
+    "streamingLabels": {
+      "adaptingFeed": "Adaptando o feed",
+      "analyzing": "Analizando",
+      "buildingProfile": "Creando o perfil",
+      "calibrating": "Calibrando",
+      "connectingDots": "Uníndo os puntos",
+      "contextualizing": "Contextualizando",
+      "detectingPatterns": "Detectando patróns",
+      "discoveringThemes": "Descubrindo temas",
+      "evaluatingSignals": "Avaliando sinais",
+      "learningPreferences": "Aprendendo preferencias",
+      "mappingInterests": "Mapeando intereses",
+      "optimizing": "Optimizando",
+      "personalizing": "Personalizando",
+      "processing": "Procesando",
+      "refiningTaste": "Afinando os gustos",
+      "synthesizing": "Sintetizando",
+      "tuningRelevance": "Axustando a relevancia",
+      "understanding": "Entendendo",
+      "updatingModel": "Actualizando o modelo",
+      "weighingTopics": "Ponderando os temas"
+    },
+    "hideKeyboard": "Ocultar teclado",
+    "stop": "Parar",
+    "stopped": "Parado",
+    "replyLeakFallback": "Entendido. Queres engadir algo máis?",
+    "replyProcessFallback": "Perdón, non cheguei a ese punto. Podes dicilo de novo?",
+    "cloudOnlyNotice": "Isto necesita a nube privada de Mera. Podes cambiar niso en Axustes, en Protocolo Mera.",
+    "onDeviceBetaNote": "Neste teléfono está en Beta, así que as respostas poden ser máis lentas ou menos precisas.",
+    "statusWarming": "Quentando",
+    "statusReady": "Listo",
+    "statusError": "Erro",
+    "turnNoAnswer": "Non puiden facelo. Probas a preguntar doutra forma.",
+    "turnFailed": "Isto non rematou. Inténtao de novo.",
+    "tryingAgain": "Intentándoo de novo",
+    "factRemovedLine": "Eliminei {{facts}} porque non atopei temas de noticias. Que queres que garde no seu lugar?",
+    "turnInterrupted": "A resposta de Mera parou cando saíches da app.",
+    "replyUnfinished": "Sen rematar"
+  },
+  "personaChat": {
+    "introMessage": "Ola, son Mera.\n\nFálame da túa vida: onde vives, a que te dedicas, a quen queres. Atoparei as noticias que te afectan. Calquera outra cousa que queiras seguir, podemos seguila como historias.\n\nComparte todo o que queiras ou moi pouco. O que me contes queda neste teléfono. Ninguén ten acceso aos teus datos salvo ti."
+  },
+  "floatingChat": {
+    "close": "Pechar",
+    "title": "Mera",
+    "aboutThisStory": "SOBRE ESTA HISTORIA",
+    "earlierConversation": "Conversa anterior",
+    "factSavedTitle": "Gardado no teu perfil",
+    "factDeletedTitle": "Eliminado do teu perfil",
+    "factUpdatedTitle": "Preferencias actualizadas",
+    "chipAddLocation": "Engadir onde vivo",
+    "chipAddLocationMessage": "Quero dicirche onde vivo",
+    "chipShowFacts": "Amosar os meus datos",
+    "chipShowFactsMessage": "Que sabes agora mesmo de min?",
+    "chipHelpSetup": "Axúdame a configurar",
+    "chipHelpSetupMessage": "Axúdame a configurar o meu perfil",
+    "chipDataHandling": "Como se tratan os meus datos?",
+    "chipDataHandlingMessage": "Como trata Mera os meus datos?",
+    "newChat": "Novo chat",
+    "inputPlaceholder": "Escribe unha mensaxe...",
+    "viewPreviousMessages": "Ver mensaxes anteriores",
+    "requestUnblock": {
+      "button": "Solicitar desbloqueo",
+      "pendingButton": "Pendente de revisión",
+      "refreshButton": "Actualizar",
+      "modalTitle": "Solicitar desbloqueo da conta",
+      "warningText": "O historial de chat que levou a este bloqueo enviarase ao noso equipo para revisión. Se se atopa unha infracción grave, a túa conta pode ser pechada. Explica abaixo o que pasou.",
+      "feedbackPlaceholder": "Cóntanos o que pasou e por que a túa conta debería desbloquearse...",
+      "submit": "Enviar solicitude",
+      "submitting": "Enviando...",
+      "submittedConfirmation": "A túa solicitude foi enviada e está pendente de revisión. Volveremos comprobar o teu estado cando toques en Actualizar.",
+      "alreadyPending": "Xa tes unha solicitude de desbloqueo pendente de revisión.",
+      "error": "Non se puido enviar a solicitude. Inténtao de novo."
+    },
+    "topicGenFailed": "Non se puideron xerar temas para isto.",
+    "topicGenRetry": "Reintentar",
+    "aiUsageNoticeGeneral": "Mera pode cometer erros, así que comproba o que sexa importante.",
+    "factDeletePendingTitle": "Vaise eliminar do teu perfil",
+    "saveAsWritten": "Gardar tal como o escribín",
+    "factDeleteRemove": "Eliminar",
+    "factDeleteKeep": "Manter",
+    "factDeleteKept": "Non se eliminou nada.",
+    "topicsSavedHint": "Temas gardados! Cóntame máis sobre a túa vida, ou toca {{close}} para empezar a explorar.",
+    "guidelinesAfter": ". Se detecta un uso indebido, pausa a túa conta ata que pidas unha revisión.",
+    "guidelinesBefore": "Estás falando con Mera, unha IA, non cunha persoa. Mera segue as ",
+    "guidelinesLink": "normas de contido",
+    "aiSubtitle": "Unha IA, non unha persoa",
+    "aboutTitle": "Sobre Mera",
+    "mayMistakes": "Mera pode cometer erros, así que comproba as noticias importantes na fonte.",
+    "cardWaitingHint": "Toca unha opción de arriba ou escribe si",
+    "cardCancelled": "Vale, non cambiou nada",
+    "changeUndone": "Desfeito",
+    "cardTapHint": "Toca unha opción de arriba."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Non quero artigos coma este: \"{{title}}\". Axúdame a axustar as miñas suxestións.",
+    "intro": "Que podo facer por ti? Podo explicarche por que recibiches esta suxestión, ou axudarche a obter outras mellores.",
+    "introArticle": "Que podo facer por ti? Podo axudarche a axustar as túas suxestións de noticias a partir deste artigo.",
+    "introLikeTuning": "Gustoute esta noticia. Cóntame máis e axustarei o teu feed.",
+    "introDislikeTuning": "Non che gustou esta noticia. Dime por que e axustarei o teu feed.",
+    "chipWhy": "Por que recibín esta suxestión?",
+    "chipWhyMessage": "Por que recibín esta suxestión?",
+    "chipDontWant": "Non quero esta suxestión",
+    "chipDontWantMessage": "Non quero esta suxestión. Que deberiamos cambiar para que deixe de mostrarme artigos coma este?",
+    "chipMoreLikeThis": "Quero máis coma esta",
+    "chipMoreLikeThisMessage": "Quero máis artigos coma este. Debería engadir algo ao meu perfil ou seguilo como unha historia?",
+    "proposalTitle": "Cambios propostos",
+    "expectedEffects": "Efecto esperado",
+    "proposalConfirm": "Si, fágao",
+    "proposalCancel": "Agora non",
+    "proposalApplied": "Cambios aplicados",
+    "proposalCancelled": "Cancelado",
+    "proposalExpired": "Esta proposta xa non está activa",
+    "actionAddFact": "Engadir dato",
+    "actionUpdateFact": "Actualizar dato",
+    "actionDeleteFact": "Eliminar dato",
+    "actionAddTopics": "Engadir temas",
+    "actionRemoveTopics": "Quitar temas",
+    "actionFeatureRequest": "Enviar solicitude de función ao equipo de Mera",
+    "actionShowLessTopic": "Mostrar menos dun tema",
+    "actionShowMoreTopic": "Mostrar máis dun tema",
+    "actionDownRank": "Baixar a posición dun tema",
+    "actionPublicationBoost": "Marcar un medio como preferido",
+    "actionPublicationDeprioritize": "Mostrar menos dun medio",
+    "actionPublicationMute": "Marcar un medio como non preferido",
+    "actionSourceScopeBoost": "Preferir fontes dun país",
+    "actionSourceScopeDeprioritize": "Mostrar menos fontes dun país",
+    "actionSuppress": "Filtrar unha frase",
+    "actionPinTopic": "Fixar un tema",
+    "actionUnpinTopic": "Desfixar un tema",
+    "actionRetireTopic": "Retirar un tema",
+    "actionRetireSuppression": "Eliminar un filtro",
+    "chooseOneHint": "Escolle unha opción",
+    "actionSetFactPlaces": "Cambiar de onde chegan as noticias sobre isto"
+  },
+  "publicationVisits": {
+    "badge_one": "Visitaches {{publication}} unha vez nos últimos 30 días",
+    "badge_many": "Visitaches {{publication}} {{count}} veces nos últimos 30 días",
+    "badge_other": "Visitaches {{publication}} {{count}} veces nos últimos 30 días",
+    "tooltipA11y": "Sobre o historial de lectura",
+    "tooltipIntro": "Mera leva un rexistro dos teus hábitos de lectura por ti. Ese rexistro gárdase no teu dispositivo e os servidores de Mera nunca o ven.",
+    "tooltipLink": "Consulta aquí todo o teu historial de lectura."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Gardado",
+    "removedToastTitle": "Eliminado",
+    "saveAction": "Gardar",
+    "removeAction": "Quitar de gardados",
+    "savedToastMessage": "Engadido a Ler máis tarde",
+    "removedToastMessage": "Quitado de gardados",
+    "emptyTitle": "Non hai nada gardado por agora",
+    "archiveAction": "Arquivar",
+    "moveToArchive": "Mover a Arquivo",
+    "moveToReadLater": "Mover a Ler máis tarde",
+    "movedToArchive": "Movido a Arquivo",
+    "movedToReadLater": "Movido a Ler máis tarde",
+    "archivedToastMessage": "Engadido a Arquivo",
+    "removeShort": "Quitar"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Actualización necesaria",
+    "updateRequiredBody": "Actualiza Mera á última versión para seguir.",
+    "updateCta": "Actualizar"
+  },
+  "feedback": {
+    "submitButtonLabel": "Enviar",
+    "cancelButtonLabel": "Cancelar",
+    "messageLabel": "Descrición",
+    "messagePlaceholder": "Cal é o erro? Que esperabas que pasase?",
+    "isRequiredLabel": "(obrigatorio)",
+    "successMessageText": "Grazas polos teus comentarios!",
+    "addScreenshotButtonLabel": "Engadir unha captura de pantalla",
+    "removeScreenshotButtonLabel": "Quitar a captura de pantalla",
+    "captureScreenshotButtonLabel": "Facer unha captura de pantalla",
+    "errorTitle": "Erro",
+    "formError": "Enche todos os campos obrigatorios.",
+    "captureScreenshotError": "Non se puido facer a captura de pantalla.",
+    "genericError": "Non se puideron enviar os comentarios por un erro inesperado."
+  },
+  "observability": {
+    "title": "Observabilidade",
+    "noteTitle": "Os teus datos, no teu dispositivo",
+    "noteBody": "Esta pantalla le directamente a base de datos de Mera no dispositivo. Son os datos que constrúen o teu feed, mostrados aquí para ver o que pasa e para depurar. Os servidores de Mera non gardan os teus datos, o teu historial de lectura nin as suxestións xeradas a partir deles.",
+    "noteExceptions": "Excepcións: o teu perfil de conta (inicio de sesión, plan, notificacións, idioma) sincronízase coa túa conta de Mera, as respostas que envías ao equipo de Mera gárdanse con ela, e cando a IA en nube está activada, os teus datos ciféranse no dispositivo antes de enviarse para puntuación e comprobación de temas.",
+    "noteFooter": "Os valores aquí son brutos e de diagnóstico. As filas do feed bórranse soas ao cabo de 48 horas. Podes eliminar os teus datos, a caché do feed e o historial de visualización desde Xestionar datos.",
+    "articles": "Artigos",
+    "relevant": "Relevantes",
+    "unscored": "Sen puntuar",
+    "scheduler": "Planificador",
+    "dbTables": "Os teus datos",
+    "table": "",
+    "rowsStatus": "Número",
+    "schedulerTasks": "Tarefas en segundo plano",
+    "task": "Tarefa",
+    "status": "Estado",
+    "lastRun": "Última execución",
+    "progress": "Progreso",
+    "noTasksYet": "Aínda non hai tarefas rexistradas",
+    "feed": "Feed de noticias",
+    "feedFunnel": "Funil do feed",
+    "protocol": "IA no dispositivo",
+    "system": "Sistema",
+    "settings": "Axustes",
+    "noSettings": "Sen axustes",
+    "notLoaded": "Non cargado",
+    "never": "Nunca",
+    "running": "{{count}} en execución",
+    "failed": "{{count}} fallidas",
+    "pending": "{{count}} pendentes"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} de {{total}} filas · {{cols}} columnas",
+    "rowsAndCols": "{{rows}} filas · {{cols}} columnas",
+    "tableEmpty": "A táboa está baleira",
+    "loadMore": "Cargar as seguintes {{count}}",
+    "allRowsLoaded": "Cargáronse as {{count}} filas"
+  },
+  "sync": {
+    "fetchingTopics": "Buscando as noticias de hoxe para os teus temas…",
+    "checkingForUpdates": "Comprobando actualizacións…",
+    "downloadingArticles": "Descargando artigos…",
+    "savingArticles": "Gardando artigos…",
+    "analyzingRelevance": "Analizando a relevancia…",
+    "upToDate": "O teu feed está actualizado",
+    "waitingForConnection": "Agardando pola conexión…",
+    "serverUnavailable": "Servidor non dispoñible: volvendo intentar en breve",
+    "sessionExpired": "A sesión caducou: inicia sesión de novo",
+    "noTopics": "Engade temas para ver as túas noticias",
+    "storageFull": "Libera almacenamento do dispositivo e téntao de novo",
+    "syncFailed": "Non puidemos cargar o contido máis recente. Arrastra para actualizar."
+  },
+  "personaAudit": {
+    "title": "Cambios no teu perfil",
+    "empty": "Aínda non hai cambios. Cando Mera axuste o teu perfil, cada cambio aparecerá aquí.",
+    "revertedBadge": "Revertido",
+    "revertConfirmTitle": "Desfacer este cambio?",
+    "revertConfirmBody": "Isto devolverá o teu perfil ao estado que tiña antes do cambio.",
+    "revertConfirmCta": "Desfacer",
+    "revertSuccessTitle": "Cambio desfeito",
+    "revertSuccessBody": "O teu perfil volveu ao que era.",
+    "revertFailedTitle": "Non se puido revertir",
+    "revertFailedBody": "Este cambio non se pode revertir por agora.",
+    "sources": {
+      "nudge": "Suxestión",
+      "chat": "Chat",
+      "feedback": "Comentarios",
+      "digest": "Resumo",
+      "slider": "Manual",
+      "migration": "Configuración",
+      "user": "Ti",
+      "llm": "Detectado automaticamente",
+      "unknown": "Sistema"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Peso do tema axustado",
+      "setFactWeight": "Peso do interese axustado",
+      "setLocationWeight": "Peso da localización axustado",
+      "addTopic": "Tema engadido",
+      "addNegativeTopic": "Tema silenciado",
+      "retireTopic": "Tema eliminado",
+      "suppressTopic": "Tema suprimido",
+      "addSuppression": "Filtro engadido",
+      "setHighPriority": "Prioridade definida",
+      "setPublicationPref": "Preferencia de publicación",
+      "nudgeSubscribePublication": "Suxestión de publicación",
+      "nudgeBrowseRelated": "Suxestión de tema relacionado",
+      "reassignTopic": "Tema reasignado",
+      "mergeFacts": "Intereses combinados",
+      "revertChange": "Cambio revertido",
+      "unknown": "Cambio no perfil",
+      "hygieneDeleteFact": "Interese eliminado",
+      "addLocation": "Localización engadida",
+      "deleteLocation": "Localización eliminada",
+      "retireSuppression": "Filtro eliminado",
+      "setSourceScopePref": "Alcance de fontes axustado",
+      "migrateFact": "Interese transferido",
+      "setScoringOverride": "Clasificación das túas noticias axustada",
+      "setFactPlaces": "Cambiouse a orixe das noticias",
+      "setFactNewsStopped": "Deixáronse as noticias dun interese"
+    },
+    "summary": {
+      "added": "Engadido {{name}}",
+      "removed": "Eliminado {{name}}",
+      "muted": "Silenciado {{name}}",
+      "countsMore": "{{name}} pesa máis",
+      "countsLess": "{{name}} pesa menos",
+      "pinned": "Fixado {{name}}",
+      "unpinned": "Desfixado {{name}}",
+      "notInterested": "Non me interesa {{name}}",
+      "showingAgain": "Mostrando {{name}} de novo",
+      "moreFrom": "Máis de {{name}}",
+      "cleared": "Borrouse a túa configuración para {{name}}",
+      "moreSourcesFrom": "Máis fontes de {{name}}",
+      "fewerSourcesFrom": "Menos fontes de {{name}}",
+      "clearedSourcesFrom": "Borrouse a túa configuración para as fontes de {{name}}",
+      "carriedOver": "Transferido {{name}}",
+      "undone": "Desfeito: {{change}}",
+      "placesSet": "Cambiouse a orixe das noticias de {{name}}",
+      "newsStopped": "Deixáronse as noticias de {{name}}",
+      "preferred": "{{name}} marcado como Preferido",
+      "notPreferred": "{{name}} marcado como Non preferido",
+      "preferredSourcesFrom": "Fontes de {{name}} marcadas como Preferidas"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Axusta Mera ao teu gusto",
+    "notificationBody": "A clasificación de Mera no dispositivo non coincidiu co seu propio criterio {{count}} veces recentemente. Recalibra para pechar a diferenza.",
+    "recalibrateChip": "Recalibrar agora",
+    "chatIntro": "Últimamente dubidei da forma en que clasifico as túas noticias. Queres que recalibre para que a puntuación se axuste mellor ao teu gusto? Toca \"Recalibrar agora\" e axustareino. Sempre podes desfacelo.",
+    "confirmChip": "Recalibrar agora",
+    "runningBody": "Recalibrando a túa clasificación…",
+    "successTitle": "Recalibrado",
+    "successBody": "Axustei a miña clasificación para que se adapte mellor ao teu gusto.",
+    "noChangeBody": "A túa clasificación xa parece ben axustada, non hai que facer cambios.",
+    "failedBody": "Non puiden rematar a recalibración agora mesmo. Volverei tentalo máis tarde.",
+    "actionRecalibrate": "Volver axustar a puntuación de relevancia"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Non mostrar nunca esta publicación?",
+    "confirmMuteBody": "Non verás máis artigos de {{publication}}. Podes desfacelo en calquera momento.",
+    "undoneTitle": "Cambio desfeito",
+    "followStory": "Seguir esta noticia",
+    "confirmMuteBodyUnnamed": "Non verás máis artigos desta publicación. Podes desfacelo en calquera momento.",
+    "menu": {
+      "title": "Que pasa con esta noticia?",
+      "again": "Algo máis?",
+      "pickAnother": "Escolle outro motivo, ou toca en Feito.",
+      "factSubtitle": "Mera mostrou isto por: {{fact}}",
+      "rowProfile": "O meu perfil precisa un cambio",
+      "rowNotAbout": "Esta noticia non trata de \"{{fact}}\"",
+      "rowPlace": "Lugar incorrecto para min",
+      "rowSite": "Problema con {{site}}",
+      "profileTitle": "Que debería cambiar sobre \"{{fact}}\"?",
+      "mattersLess": "Agora isto me importa menos",
+      "detailsWrong": "Os meus datos están mal ou desactualizados",
+      "lessTitle": "Cantas noticias para \"{{fact}}\"?",
+      "showLess": "Amósame menos sobre isto",
+      "onlyBig": "Amosa só as noticias grandes sobre isto",
+      "stopNews": "Deixa de mostrar noticias sobre isto",
+      "placeTitle": "De onde deberían vir as noticias sobre \"{{fact}}\"?",
+      "placeNote": "Esta noticia é de {{site}}, un sitio de {{country}}.",
+      "anyCountry": "Calquera país me vale",
+      "placeOnly": "Só {{place}}",
+      "chooseCountry": "Escolle un país",
+      "willRecheck": "Mera volverá revisar isto",
+      "siteTitle": "Sobre {{site}}",
+      "paywalled": "Non a podo ler, está detrás dun muro de pago",
+      "noTrust": "Non confío nel",
+      "trustTitle": "Non confías en {{site}}",
+      "trustNever": "Non mostrar nunca {{site}}",
+      "hardToUse": "O sitio é difícil de usar",
+      "reportTitle": "Queres que Mera Labs tamén saiba de {{site}}?",
+      "reportYes": "Si, envíalo a Mera Labs",
+      "reportNo": "Non, grazas",
+      "reportFootnote": "Só se envían o sitio e o teu motivo. Nada sobre ti.",
+      "alsoTell": "Dilo tamén a Mera Labs",
+      "tellMera": "Dillo a Mera",
+      "tellRoot": "Dillo coas túas propias palabras",
+      "tellProfile": "Dille a Mera o que cambiou",
+      "tellPlace": "Indica unha cidade, unha comunidade ou un país",
+      "tellSite": "Dille a Mera o que fallou no sitio",
+      "tellTrust": "Dille a Mera por que non confías nel",
+      "tellReport": "Engade o que queiras para Mera Labs",
+      "answerMistake": "Anotado como erro de Mera",
+      "answerA11y": "{{row}}, respondido: {{answer}}",
+      "iconLabel": "Que non vai ben con esta noticia?",
+      "iconGiven": "Comentario enviado",
+      "toastSaved": "Comentario gardado",
+      "prefillIntro": "Mera mostrou unha noticia que non encaixa.",
+      "prefillWhat": "Que fallou: {{reason}}",
+      "prefillStory": "Noticia de: {{site}}, {{country}}, en {{language}}.",
+      "prefillChecked": "Revisada por: {{scorer}}",
+      "scorerPhone": "este teléfono",
+      "scorerCloud": "a nube de Mera",
+      "sheetHint": "Enchémolo por ti. Cambia o que queiras e toca en Enviar.",
+      "sheetWhat": "Que pasou",
+      "sheetNot": "Non se inclúe: a noticia en si, os teus datos nin a túa conta.",
+      "toastChanges_one": "{{count}} cambio gardado",
+      "toastChanges_many": "{{count}} de cambios gardados",
+      "toastChanges_other": "{{count}} cambios gardados",
+      "toastMistakes_one": "Anotouse un erro de Mera",
+      "toastMistakes_many": "Anotáronse {{count}} de erros de Mera",
+      "toastMistakes_other": "Anotáronse {{count}} erros de Mera",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Menos sobre isto",
+      "answerBigOnly": "Só noticias grandes",
+      "answerStopped": "Non hai máis noticias sobre isto",
+      "answerPaywalled": "Detrás dun muro de pago",
+      "answerSent": "{{answer}} · Enviado a Mera Labs",
+      "toastMistakeCount_one": "Anotouse {{count}} erro",
+      "toastMistakeCount_many": "Anotáronse {{count}} de erros",
+      "toastMistakeCount_other": "Anotáronse {{count}} erros",
+      "prefillReasonNotAbout": "A noticia non encaixa co interese polo que se mostrou",
+      "prefillStoryNoLanguage": "Noticia de: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Noticia de: {{site}}, en {{language}}.",
+      "prefillStorySiteOnly": "Noticia de: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Temas que seguirei",
+    "loading": "Cargando temas…",
+    "generating": "Xerando temas…",
+    "generateMore": "Xerar máis",
+    "generatingMore": "Xerando…",
+    "save": "Gardar",
+    "discard": "Descartar",
+    "discardConfirm": "Si, descartar",
+    "discardWarning": "Isto elimina o dato e todos os seus temas. Non se pode desfacer.",
+    "saveAll": "Gardar todo ({{count}})",
+    "discardAll": "Descartar todo",
+    "discardAllWarning_one": "Isto elimina {{count}} dato e todos os seus temas. Non se pode desfacer.",
+    "discardAllWarning_many": "Isto elimina {{count}} de datos e todos os seus temas. Non se pode desfacer.",
+    "discardAllWarning_other": "Isto elimina {{count}} datos e todos os seus temas. Non se pode desfacer.",
+    "delete": "Eliminar tema",
+    "undo": "Desfacer",
+    "settledTitle": "Temas gardados",
+    "settledSummary": "{{count}} temas activos para este dato.",
+    "discardedTitle": "Descartado",
+    "discardedSummary": "Elimináronse este dato e os seus temas.",
+    "resolveBeforeContinuing": "Escolle unha acción antes de seguir."
+  },
+  "factChoice": {
+    "titleSingle": "Engadir isto ao teu perfil?",
+    "titleChoose": "Cal delas querías dicir?",
+    "add": "Engadir",
+    "dismiss": "Saltar",
+    "dismissedTitle": "Non engadido",
+    "dismissedSummary": "Non se gardou nada. Dille a Mera o que querías dicir e volverao intentar.",
+    "expired": "Isto é dunha conversa anterior, así que xa non se pode engadir.",
+    "resolveBeforeContinuing": "Escolle unha lectura, ou toca en Saltar, antes de seguir.",
+    "addAll": "Engadir todo ({{count}})",
+    "skipAll": "Saltar todo",
+    "addAllA11y": "Engadir as {{count}} suxestións",
+    "skipAllA11y": "Saltar as {{count}} suxestións",
+    "titleReplace": "Substituír este feito?",
+    "replace": "Substituír",
+    "replacesLabel": "Substitúe",
+    "replacesTopics_one": "e o seu 1 tema",
+    "replacesTopics_many": "e os seus {{count}} temas",
+    "replacesTopics_other": "e os seus {{count}} temas",
+    "replacesNoUndo": "Substituír elimina o feito anterior e os seus temas. Non se pode desfacer.",
+    "replacesLoading": "Comprobando o que substitúe isto",
+    "replacesUnavailable": "Mera non pode mostrar agora o que eliminaría isto. Téntao de novo dentro dun momento.",
+    "keepBoth": "Manter os dous",
+    "titleAlsoAdd": "Engadir tamén isto?",
+    "pendingHint": "Escolle unha opción de arriba ou escribe a túa resposta.",
+    "overlapsLabel": "Solapa con",
+    "overlapsReplaceNote": "Substituír eliminaríao e eliminaría os seus temas.",
+    "replaceAll": "Substituír todo",
+    "keepAll": "Manter todo",
+    "replaceAllA11y": "Substituír con todas as {{count}} suxestións",
+    "keepAllA11y": "Manter os teus feitos e engadir as {{count}} suxestións"
+  },
+  "conflict": {
+    "title": "Posible conflito",
+    "newLabel": "Novo",
+    "existingLabel": "Existente",
+    "keepBoth": "Manter os dous",
+    "keepBothPreview": "Os dous feitos seguen no teu perfil.",
+    "replaceOld": "Substituír o antigo",
+    "replaceOldPreview": "Elimina: {{statement}}",
+    "merge": "Unir nun só",
+    "mergePreview": "Un feito: {{statement}}",
+    "dismiss": "Descartar",
+    "dismissPreview": "Sen cambios.",
+    "mergeEditLabel": "Editar o feito unido",
+    "mergePlaceholder": "Enunciado unido",
+    "mergeCancel": "Cancelar",
+    "mergeApply": "Aplicar unión",
+    "statusKeptBoth": "Mantivéronse os dous feitos",
+    "statusReplaced": "Substituíuse o feito antigo",
+    "statusMerged": "Uniuse nun só feito",
+    "statusDismissed": "Descartado"
+  },
+  "hygiene": {
+    "notificationTitle": "Ordenar o teu perfil?",
+    "notificationBody_one": "Mera atopou {{count}} limpeza para o teu perfil.",
+    "notificationBody_many": "Mera atopou {{count}} limpezas para o teu perfil.",
+    "notificationBody_other": "Mera atopou {{count}} limpezas para o teu perfil.",
+    "reviewChip": "Revisar",
+    "accept": "Aceptar",
+    "reject": "Descartar",
+    "effectTooBroad": "Baixa o peso deste feito para que traia menos noticias fóra de tema.",
+    "effectStaleTopic": "Retira este tema inactivo.",
+    "effectStaleFact": "Elimina este feito. Xa non hai ningún dos seus temas activo.",
+    "effectIncoherentTopics": "Substitúe estes temas por outros máis axeitados para este feito.",
+    "appliedTitle": "Limpeza aplicada",
+    "appliedBody": "O teu perfil foi ordenado. Revisa o rexistro de cambios.",
+    "applyFailedTitle": "Non se puido aplicar a limpeza",
+    "applyFailedBody": "Téntao de novo máis tarde.",
+    "effectLocationConflict": "Mantén o lugar máis recente e elimina o máis antigo.",
+    "keepBoth": "Manter os dous",
+    "merge": "Unir",
+    "mergeNote": "Unir elimina o segundo feito. Non se pode desfacer.",
+    "titleDuplicate": "Dous feitos din case o mesmo",
+    "titleIncoherentTopics": "Algúns temas non encaixan con este feito",
+    "titleLocationConflict": "Dous lugares non coinciden",
+    "titleStaleFact": "Un feito non ten temas activos",
+    "titleStaleTopic": "Un tema quedou inactivo",
+    "titleTooBroad": "Un feito trae demasiado",
+    "titleFollowInstead": "Unha historia para seguir",
+    "effectFollowInstead": "As historias seguidas son gratuítas e ningunha IA as lee.",
+    "keepFact": "Mantelo como feito",
+    "followInsteadTopicMoves": "As novas noticias sobre {{topic}} irán a Historias seguidas en vez de ao teu Feed.",
+    "followInsteadFactGoes": "{{fact}} sairá do teu perfil e non se pode desfacer. As novas noticias sobre {{topic}} irán a Historias seguidas.",
+    "followInsteadDoneTitle": "Seguindo {{topic}}",
+    "followInsteadDoneBody": "As novas noticias chegan a Historias seguidas.",
+    "followInsteadNotificationTitle": "Unha historia para seguir",
+    "followInsteadNotificationBody": "Mera atopou algo que encaixa en Historias seguidas.",
+    "summary": {
+      "duplicate": "{{fact}} repite {{other}}",
+      "locationConflict": "{{fact}} e {{other}} nomean lugares distintos",
+      "staleFact": "{{fact}} non ten temas activos",
+      "tooBroad": "{{fact}} é moi amplo",
+      "incoherentTopics_one": "{{count}} tema baixo {{fact}} non encaixa: {{topics}}",
+      "incoherentTopics_many": "{{count}} temas baixo {{fact}} non encaixan: {{topics}}",
+      "incoherentTopics_other": "{{count}} temas baixo {{fact}} non encaixan: {{topics}}",
+      "followInsteadFlood": "«{{topic}}» está enchendo o teu feed. Seguilo como historia?",
+      "followInsteadNoStake": "Hai moitas noticias sobre {{topic}}, pero ningunha cambia nada para ti, así que o teu Feed as omite. Seguilo como historia para velas todas?",
+      "staleTopicNoFeed_one": "Nada sobre {{topic}} chegou ao teu Feed en {{count}} semana. Viña do teu perfil: {{fact}}. Eliminalo?",
+      "staleTopicNoFeed_many": "Nada sobre {{topic}} chegou ao teu Feed en {{count}} semanas. Viña do teu perfil: {{fact}}. Eliminalo?",
+      "staleTopicNoFeed_other": "Nada sobre {{topic}} chegou ao teu Feed en {{count}} semanas. Viña do teu perfil: {{fact}}. Eliminalo?"
+    }
+  },
+  "locations": {
+    "title": "Lugares",
+    "empty": "Engade os lugares que che importan",
+    "add": "Engadir un lugar",
+    "addFirst": "Engadir un lugar",
+    "addTitle": "Engadir un lugar",
+    "addManualTitle": "Engadir manualmente",
+    "searchPlaceholder": "Buscar unha cidade",
+    "searchCountries": "Buscar países",
+    "noMatches": "Non se atoparon lugares",
+    "searchUnavailable": "A busca non está dispoñible agora: téntao de novo dentro dun momento.",
+    "addManuallyCta": "Non o atopas? Engádeo manualmente",
+    "cityLabel": "Cidade",
+    "cityPlaceholder": "Escribe o nome dunha cidade",
+    "countryLabel": "País",
+    "selectCountry": "Selecciona un país",
+    "roleLabel": "Que é este lugar para ti?",
+    "weightLabel": "Canto debe influír no teu feed?",
+    "change": "Cambiar",
+    "saveCta": "Gardar lugar",
+    "until": "Ata {{date}}",
+    "roles": {
+      "home": "Casa",
+      "travel": "Viaxe",
+      "family": "Familia",
+      "partnerFamily": "Familia da parella",
+      "interest": "Interese",
+      "work": "Traballo"
+    },
+    "weight": {
+      "low": "Baixo",
+      "medium": "Medio",
+      "high": "Alto"
+    },
+    "toastUpdatedTitle": "Lugar existente actualizado",
+    "toastUpdatedBody": "Ese lugar xa estaba gardado, así que o actualizamos.",
+    "saveFailedTitle": "Non se puido gardar o lugar",
+    "saveFailedBody": "Téntao de novo.",
+    "deleteConfirmTitle": "Queres eliminar este lugar?",
+    "deleteConfirmBody": "Xa non afectará ao teu feed nin aparecerá en World.",
+    "deleteFailedTitle": "Non se puido eliminar o lugar",
+    "deleteFailedBody": "Téntao de novo.",
+    "footnote": "Canta noticia local achega cada lugar. Elimina ou cambia a etiqueta dun lugar desde o menú •••.",
+    "intro": "Os lugares proveñen dos teus datos. Engade un aquí ou dille a Mera como se relaciona un lugar contigo.",
+    "menuA11y": "Opcións para {{place}}",
+    "relabel": "Cambiar etiqueta",
+    "remove": "Eliminar",
+    "useForWeather": "Usar para o tempo"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Categoría",
+      "event_type": "Tipo de noticia",
+      "entity": "Persoa ou cousa",
+      "place": "Lugar",
+      "publication": "Fonte",
+      "topic": "Tema"
+    },
+    "cardExemptLabel": "Filtraches «{{filter}}», pero mostrámola porque é unha noticia importante."
+  },
+  "headlineDepth": {
+    "title": "Titulares principais",
+    "subtitle": "Cantos lee Mera para ti",
+    "intro": "Mera le as noticias máis importantes de cada sección e despois escolle as que che interesan. Sube unha sección para ver máis ou baixa a para manter as cousas máis axustadas.",
+    "worldwide": "Mundial",
+    "optionLabel": "Top {{n}}",
+    "usingDefault": "Usando o {{n}} estándar.",
+    "customised": "Cambiado desde o {{n}} estándar. Escolle {{n}} de novo para volver.",
+    "saveFailedTitle": "Non se puido gardar",
+    "saveFailedBody": "O cambio non se gardou. Téntao de novo."
+  },
+  "profile": {
+    "updatingAllFacts": "Actualizando todos os datos",
+    "pleaseWait": "Agarda un momento"
+  },
+  "facts": {
+    "screenTitle": "Datos",
+    "screenSubtitle": "O teu perfil recolle o que te afecta. Do resto, só segue. Toca un dato para ver os seus temas e noticias.",
+    "addFact": "Engadir un dato",
+    "page": {
+      "edit": "Editar",
+      "howMuch": "Canto pesa",
+      "impactfulEmpty": "Aínda non hai noticias para este dato nas últimas 48 horas.",
+      "impactfulHint": "Noticias que Mera escolleu para ti por este dato.",
+      "menuA11y": "Editar ou eliminar este dato",
+      "new": "Novo",
+      "nextInterest": "Seguinte dato",
+      "reach_one": "{{count}} noticia nas últimas 48 horas",
+      "reach_many": "{{count}} de noticias nas últimas 48 horas",
+      "reach_other": "{{count}} noticias nas últimas 48 horas",
+      "recentTab": "Artigos recentes",
+      "removeChipA11y": "Eliminar {{text}}",
+      "showLessHint": "Mera mostra menos noticias sobre estes. Elimina un para velo coma antes.",
+      "showLessOf": "Mostrar menos de",
+      "showLessPlaceholder": "Engade un tema",
+      "stillLooking": "Mera busca máis temas",
+      "storyCount_one": "{{count}} noticia",
+      "storyCount_many": "{{count}} de noticias",
+      "storyCount_other": "{{count}} noticias",
+      "suggestMore": "Suxerir máis",
+      "title": "Dato",
+      "topicsTab": "Temas",
+      "filterAll": "Todas",
+      "filterSuggested": "Suxeridas",
+      "filterDiscarded": "Descartadas",
+      "filterA11y": "Mostrar noticias {{filter}}",
+      "allHint": "Cada noticia que este dato atopou nas últimas 48 horas.",
+      "discardedHint": "Atopadas por este dato e deixadas fóra do feed: non relevantes, ocultas polos teus filtros ou xa lidas.",
+      "discardedEmpty": "Aínda non hai nada fóra do feed para este dato.",
+      "deleteTopicA11y": "Eliminar {{topic}}",
+      "deleteTopicTitle": "Eliminar o tema?",
+      "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "O axuste diario do teu feed está listo",
+    "notificationBody": "Mera revisou os teus «me gusta» e «non me gusta» recentes e preparou {{count}} axustes.",
+    "reviewChip": "Revisar plan",
+    "cardTitle": "Axuste diario do feed",
+    "cardSubtitle": "Revisa os cambios e aplica os que aceptes.",
+    "autoSection": "Axustes",
+    "reviewSection": "Precisa a túa opinión",
+    "conflictsLabel": "Tamén afecta a noticias que che gustaron:",
+    "apply": "Aplicar plan",
+    "notNow": "Agora non",
+    "discard": "Descartar plan",
+    "discardConfirm": "Descartar este plan? Estas suxestións non volverán.",
+    "discardConfirmYes": "Descartar",
+    "discardConfirmNo": "Manter",
+    "appliedToast": "Aplicáronse {{count}} cambios.",
+    "appliedTitle": "Feed axustado",
+    "empty": "Non hai nada que axustar por agora.",
+    "optionApply": "Aplicar",
+    "optionSkip": "Saltar"
+  },
+  "pin": {
+    "lockTitle": "Mera está bloqueada",
+    "incorrect": "PIN incorrecto. Téntao de novo.",
+    "lockedTryAgain": "Demasiados intentos. Téntao de novo en {{time}}",
+    "forgot": "Esqueceches o PIN?",
+    "forgotTitle": "Esqueceches o teu PIN?",
+    "forgotBody": "Inicia sesión de novo coa túa conta para definir un novo PIN.",
+    "forgotOffline": "Para restablecer o PIN necesitas conexión a internet para enviar un código de inicio de sesión. Conéctate a internet e téntao de novo.",
+    "forgotConfirm": "Inicia sesión de novo",
+    "setupTitle": "Escolle un PIN de 4 díxitos",
+    "setupSubtitle": "Usarás este PIN para abrir Mera neste teléfono.",
+    "confirmTitle": "Escríbeo de novo",
+    "mismatch": "Os PIN non coinciden. Comeza de novo.",
+    "startOver": "Comezar de novo"
+  },
+  "security": {
+    "requirePinTitle": "Pedir PIN",
+    "lockEnabledTitle": "Desbloqueo con PIN activado",
+    "lockEnabledDescription": "Introducirás o teu PIN ao abrir Mera.",
+    "lockDisabledTitle": "Desbloqueo con PIN desactivado",
+    "lockDisabledDescription": "Mera abrirase sen PIN. O teu PIN eliminouse.",
+    "changePin": "Cambiar PIN",
+    "verifyCurrentTitle": "Escribe o PIN actual",
+    "verifyCurrentSubtitle": "Confirma o teu PIN actual para continuar",
+    "pinChangedTitle": "PIN actualizado",
+    "pinChangedDescription": "O teu PIN cambiouse.",
+    "blurImagesTitle": "Difuminar imaxes"
+  },
+  "display": {
+    "screenTitle": "Pantalla",
+    "sectionText": "Texto",
+    "sectionVisuals": "Elementos visuais",
+    "textSizeTitle": "Tamaño do texto",
+    "textSizeDescription": "Aplícase por riba do tamaño de texto do teu teléfono.",
+    "textSizePreviewHeadline": "Os mercados estables mentres se retoman as conversas",
+    "textSizePreviewBody": "Un exemplo curto de texto do corpo, mostrado co tamaño que escolliches.",
+    "textSizeA11y": "Tamaño do texto, {{label}}",
+    "textSizeStepCompact": "Compacto",
+    "textSizeStepDefault": "Predeterminado",
+    "textSizeStepLarge": "Grande",
+    "textSizeStepLarger": "Máis grande",
+    "sectionStartup": "Cando se abre Mera",
+    "startupTabA11y": "Pestana de inicio, {{label}}",
+    "liteModeTitle": "Modo lite",
+    "liteModeDescription": "Fondos máis tranquilos e menos efectos. Máis suave para teléfonos antigos e para a batería.",
+    "appearanceDark": "Escuro",
+    "appearanceHint": "Comeza como estea configurado o teu teléfono. A túa elección queda gardada.",
+    "appearanceLight": "Claro",
+    "appearanceTitle": "Aspecto",
+    "blurHint": "Suaviza as imaxes dos artigos en toda a app.",
+    "minimapHint": "Unha franxa de liñas curtas á esquerda do Feed: branco para as tarxetas que xa viches, laranxa para as novas. Arrástraa para saltar.",
+    "minimapTitle": "Minimapa do Feed",
+    "openOn": "Abrir en",
+    "sectionFeed": "Feed",
+    "meraButtonTitle": "Botón de Mera",
+    "meraButtonHint": "Escolle a cor do botón flotante de Mera. Mantense igual no modo claro e escuro."
+  },
+  "freeTier": {
+    "seePlans": "Ver os plans"
+  },
+  "consent": {
+    "title": "Antes de continuar",
+    "body": "Actualizamos as nosas Condicións de servizo e a Política de privacidade. Revísaas e acéptaas para seguir usando Mera.",
+    "termsLink": "Condicións de servizo",
+    "privacyLink": "Política de privacidade",
+    "accept": "Aceptar e continuar",
+    "accepting": "Gardando…",
+    "errorDescription": "Comproba a conexión e inténtao de novo.",
+    "retry": "Inténtao de novo",
+    "welcomeBody": "Toca \"Aceptar e continuar\" para aceptar as nosas Condicións de servizo e a Política de privacidade.",
+    "deviceNotice": {
+      "appAttest": "Mera inicia a túa sesión con este teléfono. Apple confirma que é a app Mera real nun iPhone real, para evitar contas falsas. Gardamos un rexistro de inicio de sesión mentres teñas unha conta.",
+      "playIntegrity": "Mera inicia a túa sesión con este teléfono. Google confirma que é a app Mera real nun teléfono Android real, para evitar contas falsas. Gardamos un rexistro de inicio de sesión, non o ID do teu teléfono.",
+      "generic": "Mera inicia a túa sesión con este teléfono. Gardamos un rexistro de inicio de sesión para este teléfono mentres teñas unha conta."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Como funciona Mera",
+    "menuTitle": "Saber máis sobre Mera",
+    "menuSubtitle": "Guías curtas sobre como pensa esta app. Comeza por onde queiras.",
+    "sectionBasic": "Comeza aquí",
+    "sectionAdvanced": "Vai máis a fondo",
+    "progress": "{{done}} de {{total}} feitas",
+    "advancedLockedTitle": "Vai máis a fondo",
+    "advancedLockedBody_one": "Completa {{count}} guía máis e ábrense as avanzadas.",
+    "advancedLockedBody_many": "Completa {{count}} guías máis e ábrense as avanzadas.",
+    "advancedLockedBody_other": "Completa {{count}} guías máis e ábrense as avanzadas.",
+    "slideCount_one": "{{count}} tarxeta",
+    "slideCount_many": "{{count}} tarxetas",
+    "slideCount_other": "{{count}} tarxetas",
+    "completedBadge": "Feita",
+    "empty": "Aínda non hai nada aquí.",
+    "close": "Pechar",
+    "skip": "Saltar",
+    "back": "Atrás",
+    "next": "Seguinte",
+    "done": "Feito",
+    "continueAnyway": "Continuar igualmente",
+    "slideProgress": "Tarxeta {{current}} de {{total}}",
+    "askMera": "Pregunta a Mera",
+    "chatIntro": "Pregúntame o que queiras sobre como funciona Mera. Podo explicalo, pero desde aquí non podo cambiar nada.",
+    "hintReveal": "Toca cada un.",
+    "hintRevealSome": "Toca polo menos {{count}}.",
+    "hintChoose": "Escolle un.",
+    "hintSort": "Toca unha tarxeta e despois o lugar ao que pertence.",
+    "hintSortPick": "Agora toca o lugar ao que pertence.",
+    "hintBeforeAfter": "Toca para dar a volta.",
+    "beforeLabel": "A versión curta",
+    "afterLabel": "O que é realmente certo",
+    "sortDone": "Son todas.",
+    "chapters": {
+      "facts": {
+        "title": "Os teus datos dan forma ao teu feed",
+        "subtitle": "O teu perfil é para o que te afecta. Todo o demais, só segue.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Un dato é unha liña verdadeira",
+            "body": "O teu perfil é para o que te afecta, así que un dato é unha liña verdadeira sobre a túa vida. \"Son enfermeira.\" \"Vivo en Utrecht.\" \"Teño un fillo pequeno.\" Curto e verdadeiro. Esa é toda a idea.",
+            "ask": "Que conta como dato en Mera?"
+          },
+          "where-from": {
+            "headline": "De onde saen os datos",
+            "body": "Nunca tes que encher un formulario.",
+            "steps": {
+              "0": "Falas con Mera e escoita as cousas duradeiras.",
+              "1": "Dicíslo directamente: \"Mudeime a Lisboa.\"",
+              "2": "Engades ou eliminas os datos ti mesmo na pestana Ti."
+            }
+          },
+          "to-topics": {
+            "headline": "Os datos convértense en cousas que buscar",
+            "body": "\"Son enfermeira\" convértese en frases de busca: persoal de hospitais, salario de enfermaría, política sanitaria. Esas frases envíanse para atopar noticias. Despois a IA de Mera le o que volve en relación cos teus datos e calcula o impacto para ti."
+          },
+          "sort-them": {
+            "headline": "Cal destes é un dato?",
+            "body": "Toca unha tarxeta e despois toca onde debe ir.",
+            "sort": {
+              "buckets": {
+                "fact": "Un feito",
+                "not-fact": "Non é un feito"
+              },
+              "cards": {
+                "nurse": "Son enfermeira",
+                "utrecht": "Vivo en Utrecht",
+                "headline": "Esa historia da folga de trens",
+                "mood": "Hoxe me aburro"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Algúns feitos importan máis que outros",
+            "body": "Na pestana Ti, abre os teus feitos e toca calquera cousa que Mera saiba sobre ti para subir ou baixar o seu peso, reformulala ou eliminala. Baixar o peso dun feito é máis suave que borralo, e normalmente é a mellor primeira opción.",
+            "ask": "Como cambio a importancia dun dos meus feitos?"
+          },
+          "your-profile": {
+            "body": "Todo o que Mera usa para atopar o que che afecta, nun só lugar. Toca cada un.",
+            "headline": "O teu perfil",
+            "reveal": {
+              "facts": {
+                "label": "Feitos",
+                "text": "Frases verdadeiras sobre o que che afecta. Cada unha atopa os seus propios temas."
+              },
+              "places": {
+                "label": "Lugares",
+                "text": "Onde vives, traballas e viaxas. Traen noticias locais e engaden os seus países a Mundo."
+              },
+              "show-less": {
+                "label": "Ver menos de",
+                "text": "Temas que baixaches dentro dun feito. Mera mostra menos historias sobre eles."
+              },
+              "sources": {
+                "label": "Fontes",
+                "text": "As publicacións que prefires, as que ocultaches do teu feed e as que pagas."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "O teu perfil é para o que che afecta. Todo o demais, simplemente segue.",
+            "headline": "Perfil ou historia?",
+            "reveal": {
+              "follow": {
+                "label": "Gústame a Fórmula 1",
+                "text": "Non te afecta, así que simplemente segue. Seguir é gratuíto e sen límite, e ningunha IA le as historias seguidas."
+              },
+              "profile": {
+                "label": "Vou a Mónaco",
+                "text": "Isto afecta a ti, así que vai no teu perfil. A IA de Mera le as noticias contra el e calcula o impacto na túa viaxe."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Ler o teu Feed",
+        "subtitle": "Onde viven as noticias do día e como se moven.",
+        "slides": {
+          "two-lists": {
+            "headline": "Dúas vistas, un Feed",
+            "body": "O Feed mostra as historias que Mera escolleu para ti. O Feed continuo é unha lista longa, coas máis relevantes arriba. O Feed por seccións agrupa as mesmas historias por feito. Stories, a un deslizamento, conserva as historias en desenvolvemento que segues.",
+            "ask": "En que se diferencian o Feed continuo e o Feed por seccións?"
+          },
+          "nothing-removed": {
+            "headline": "Non se elimina nada",
+            "body": "Lees unha tarxeta e non desaparece. Baixa. É unha lista continua, non seccións cortadas por separadores. As tarxetas vanse deslizando cara abaixo, por debaixo das máis novas, a medida que avanzas.",
+            "steps": {
+              "0": "Principais: todo o que aínda non viches.",
+              "1": "Seguintes: vistas, pero non abertas.",
+              "2": "Abaixo: xa lidas. Sen separador, só un lugar máis baixo na mesma lista."
+            },
+            "beforeAfter": {
+              "before": "Antes de ler: a tarxeta está arriba, xunto con todo o que é novo.",
+              "after": "Despois de ler: a mesma tarxeta, aínda aí, só que colocada máis abaixo na lista. Desprázate cara abaixo e podes volver lela cando queiras."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Ler\" é máis amplo do que pensas",
+            "body": "Toca polo menos dúas para ver o que conta.",
+            "reveal": {
+              "open": {
+                "label": "Abrila",
+                "text": "Entrar na historia completa conta, o que non sorprende."
+              },
+              "dwell": {
+                "label": "Só mirala",
+                "text": "Unha tarxeta que está ben visible na pantalla durante un segundo e medio tamén conta. Pasar rápido por ela non."
+              },
+              "act": {
+                "label": "Actuar sobre ela",
+                "text": "Un polgar, un gardado, seguir a historia ou enviala a Mera contan todos como lidos."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "A orde mantense quieta mentres lees",
+            "body": "Mera calcula a orde unha vez, ao abrir a app ou ao arrastrar para actualizar, e despois déixaa como está. Nada se reorganiza baixo o teu polgar a media lista."
+          },
+          "why-this-one": {
+            "headline": "Por que esta?",
+            "body": "Cada tarxeta leva unha breve liña que explica por que chegou a ti, e unha palabra sobre canta importancia parece ter. Se unha razón parece errada, esa é a cousa máis útil que lle podes dicir a Mera.",
+            "ask": "De onde sae o motivo que aparece debaixo dunha historia?"
+          },
+          "quiet-by-design": {
+            "headline": "Un feed tranquilo a propósito",
+            "body": "Mera non che conta cousas mentres lees. Toca as dúas para ver como cada vista se mantén tranquila.",
+            "ask": "Por que o Feed non mostra cantas historias entraron?",
+            "reveal": {
+              "feed": {
+                "label": "O Feed",
+                "text": "O botón de Mera móvese mentres Mera le e queda quieto o resto do tempo. É o único sinal de que se está descargando algo."
+              },
+              "continuous": {
+                "label": "Feed continuo",
+                "text": "A icona de Mera na parte superior cambia de cor mentres Mera le e queda quieta o resto do tempo. É o único sinal de que se está descargando algo."
+              },
+              "sectioned": {
+                "label": "Feed por seccións",
+                "text": "As mesmas historias agrupadas por feito, unha sección por cada feito do teu perfil, coas historias non lidas primeiro."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Acabar é normal",
+            "body": "Cando non queda nada novo, Mera dino e para. Non enche a lista para que sigas desprazándote. Todo o que xa leiches segue embaixo, se o queres."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Ensinarlle a Mera",
+        "subtitle": "Dous polgares, un motivo e un desfacer.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Dous polgares",
+            "body": "Cada historia ten un \"Gústame\" e un \"Non para min\". Son o máis rápido de tocar e, por si soos, o menos útil."
+          },
+          "bare-thumb": {
+            "headline": "Un polgar só descártase",
+            "body": "Isto sorprende a moita xente, así que paga a pena dicilo claramente.",
+            "steps": {
+              "0": "Tocas un polgar.",
+              "1": "Abre unha pequena tarxeta e pregunta de que tratou.",
+              "2": "Se non dis nada, non se garda nada."
+            },
+            "ask": "Por que un polgar cara abaixo non cambia nada por si só?"
+          },
+          "the-reason": {
+            "headline": "O motivo é a parte útil",
+            "body": "Cal destes cambia de verdade o teu feed?",
+            "choose": {
+              "just-thumb": {
+                "label": "Un polgar cara abaixo e nada máis",
+                "feedback": "Non cambia nada. Mera non pode saber se foi o tema, a fonte ou só o día de hoxe."
+              },
+              "thumb-plus-reason": {
+                "label": "Un polgar cara abaixo e \"demasiado sobre este club de fútbol\"",
+                "feedback": "Esa é. Agora hai algo concreto no que actuar."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Desfacer está sempre aí",
+            "body": "Cada cambio feito a partir de comentarios mostra unha breve confirmación con Desfacer ao lado. Tócao e é como se non tivese pasado nada."
+          },
+          "it-adds-up": {
+            "headline": "As correccións pequenas valen máis que as grandes",
+            "body": "Non tes que arranxar todo o teu perfil dunha vez. Dúas ou tres correccións sinceras ao longo dunha semana melloran o feed máis que unha sesión longa.",
+            "ask": "Canto tarda en aparecer no feed o que comento?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "A túa privacidade",
+        "subtitle": "O que sae deste teléfono e o que nunca sae.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "A parte sobre ti gárdase aquí",
+            "body": "Os teus feitos, as historias que segues, os teus lugares e todo o que leiches viven neste teléfono. Os servidores de Mera non gardan copia, por iso ao pechar sesión se borra o teu perfil. Nun teléfono novo, Copia de seguridade pode devolvelo."
+          },
+          "what-leaves": {
+            "headline": "Que sae de verdade",
+            "body": "As cousas principais e por que sae cada unha.",
+            "steps": {
+              "0": "Frases curtas de temas, para ter algo co que cotexar as historias.",
+              "1": "Como inicias sesión, que é este teléfono e en que plan estás.",
+              "2": "Os artigos que pide o teu teléfono e o texto cifrado que Mera envía para ser lido por ti, contado por día para aplicar o teu plan."
+            },
+            "ask": "Que envía a app aos seus servidores?"
+          },
+          "cloud-is-default": {
+            "headline": "O predeterminado é a nube cifrada",
+            "body": "Ler un día de noticias require bastante pensar, e a maioría dos teléfonos prefiren non facelo. Así que, de fábrica, ese traballo faise na nube.",
+            "beforeAfter": {
+              "before": "A versión que nos gustaría contarche: o teu teléfono fai todo, sempre.",
+              "after": "O que é realmente certo: por defecto a reflexión faise na nube, cifrada neste teléfono e aberta só dentro dun enclave selado. No dispositivo é un interruptor que podes activar. Preferimos dicilo a deixar que o asumas."
+            }
+          },
+          "on-device-option": {
+            "headline": "No dispositivo, se o queres",
+            "body": "Abre Axustes e despois Protocolo Mera para mover o procesamento a este teléfono. A IA que le as túas noticias pasará a funcionar aquí en lugar de na nube. As frases de temas seguen saíndo para buscar noticias, e iniciar sesión segue necesitando este teléfono. Primeiro descarga un modelo, precisa un teléfono bastante recente e vai notablemente máis lento, que é exactamente por iso que non é o predeterminado."
+          },
+          "what-we-keep": {
+            "headline": "O que si conservamos",
+            "body": "Que plan tes. Un recuento diario dos artigos que che enviou Mera, canto texto cifrado enviou Mera para ser lido por ti e en cantas peticións (nunca o texto en si), cando chegaches á lectura diaria do teu plan e que días usaches Mera, conservado durante 90 días. As túas horas de notificación, idioma e opción de procesamento. As respostas que envías ás preguntas do equipo de Mera. Un rexistro de inicio de sesión para este teléfono, que se elimina coa túa conta. As frases de temas gárdanse en caché só polo seu texto, sen nada que rexistre quen as pediu, e elimínanse ao cabo de catorce días sen usar.",
+            "ask": "Que almacena Mera sobre min nos seus servidores?"
+          }
+        }
+      },
+      "following": {
+        "title": "Seguir unha noticia",
+        "subtitle": "Mantén unha noticia á vista mentres avanza.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Para calquera outra cousa que te guste",
+            "body": "Un equipo, un artista, unhas eleccións, unha tormenta. Séguea unha vez e os novos artigos reúnense nun só lugar. Seguir é gratuíto e sen límite, e ningunha IA le as noticias seguidas."
+          },
+          "two-ways-in": {
+            "headline": "Dúas formas de empezar",
+            "body": "As dúas levan ao mesmo sitio.",
+            "steps": {
+              "0": "Nun artigo, abre o menú ••• e toca Seguir esta noticia.",
+              "1": "Ou toca o botón de Mera e di o que queres seguir."
+            },
+            "ask": "Como sigo unha noticia?"
+          },
+          "pick-the-scope": {
+            "headline": "De que amplitude debería ser?",
+            "body": "Mera ofrece tres ou catro ámbitos e ti tocas un. Non se segue nada ata que o fagas. Cal escollerías para un caso xudicial?",
+            "choose": {
+              "narrow": {
+                "label": "Só este xuízo",
+                "feedback": "Preciso e tranquilo. Recibirás a sentenza e pouco máis."
+              },
+              "medium": {
+                "label": "Este xuízo e os recursos que o rodean",
+                "feedback": "Un bo punto medio. É o que escolle a maioría da xente."
+              },
+              "wide": {
+                "label": "Todo o escándalo do que saíu",
+                "feedback": "Amplo. Recibirás moito, incluídas cousas só vagamente relacionadas."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Reúne, non molesta",
+            "body": "As novidades acumúlanse na cronoloxía da noticia cun pequeno contador ao lado. Se a noticia se acalma, Mera di iso en lugar de inventar unha actualización para encher o espazo."
+          },
+          "stop-following": {
+            "headline": "Deixar de seguir é un toque",
+            "body": "Abre a noticia e deixa de seguila. A cronoloxía reunida vai con ela, así que se só querías unha pausa, convén saber que isto é un borrado e non unha pausa.",
+            "ask": "Que pasa coa cronoloxía se deixo de seguir unha noticia?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Mundo",
+        "subtitle": "Os mesmos titulares que recibe todo o mundo.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Deliberadamente sen perfil para ti",
+            "body": "Mundo é o único lugar onde Mera non usa o teu perfil. Aquí nada se puntúa para ti, non hai motivos e non se aprende nada do que abres aquí. Só o que destacan as redaccións de cada país. A publicación que se mostra en cada noticia e a orde dependen do teu idioma e da puntuación de lectura.",
+            "ask": "Por que Mundo non está personalizado?"
+          },
+          "the-chips": {
+            "headline": "Unha páxina por país",
+            "body": "Mera crea as páxinas por ti, e podes cambialas.",
+            "steps": {
+              "0": "Mundo aparece primeiro, salvo que o movas.",
+              "1": "Despois o teu propio país e os países dos teus lugares, e logo calquera país que engadiches ti."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Engadir un país",
+            "body": "Onde engades un país a Mundo?",
+            "choose": {
+              "places": {
+                "label": "Os teus lugares",
+                "feedback": "Os teus lugares engaden os seus países por conta propia. Para calquera outro país, mantén premido o nome dunha páxina no encabezado de Mundo."
+              },
+              "sources": {
+                "label": "Unha pulsación longa no nome dunha páxina de Mundo",
+                "feedback": "Correcto. Mantén premido o nome dunha páxina, despois busca o país e engádeo."
+              },
+              "settings": {
+                "label": "Axustes",
+                "feedback": "Non. Axustes é unha páxina da pestana Ti, e os países non están aí."
+              }
+            }
+          },
+          "search": {
+            "headline": "Buscar noticias",
+            "body": "A icona de busca no encabezado de Mundo mira nos titulares recentes, uns dous días máis ou menos, non nun arquivo. Serve para «que pasou con aquilo», non para investigar."
+          },
+          "hide-a-chip": {
+            "headline": "Demasiados países",
+            "body": "Mantén premido o nome dunha páxina, despois toca a x dun país para ocultar a súa páxina. Se o país vén dun dos teus lugares, o lugar fica no teu perfil e só desaparece a páxina.",
+            "ask": "Como quito unha páxina de país de Mundo?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Escoller as túas fontes",
+        "subtitle": "Estrelas, insignias e como ocultar unha fonte do teu feed.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Onde están as fontes",
+            "body": "Unha pantalla para cada publicación que escolleches.",
+            "steps": {
+              "0": "A pestana Ti, despois Fontes.",
+              "1": "«Non preferida» no menú ••• dun artigo fai efecto de inmediato, con Desfacer, e a publicación aparece despois en Fontes."
+            },
+            "ask": "Onde xestiono que fontes vexo?"
+          },
+          "the-two-badges": {
+            "headline": "Só existen dúas insignias",
+            "body": "Toca cada unha para ver o que significa e o que non significa a falta dunha delas.",
+            "reveal": {
+              "government": {
+                "label": "Fonte oficial",
+                "text": "A editora é un organismo do goberno. Convén telo en conta cando lees un comunicado oficial sobre un asunto oficial."
+              },
+              "regulator": {
+                "label": "Axencia oficial",
+                "text": "Un regulador ou axencia pública: unha autoridade sanitaria, un organismo de seguridade do transporte, un banco central."
+              },
+              "everything-else": {
+                "label": "Sen insignia",
+                "text": "Todo o demais, que é case todo. Non é unha valoración de calidade, e a súa ausencia non di nada malo dunha editora."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Marca unha publicación con estrela",
+            "body": "Abre un país e cada publicación ten unha estrela. Unha estrela sobe a publicación no teu feed.",
+            "ask": "Cal é a diferenza entre Preferida e Non preferida?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Non preferida oculta a publicación do feed",
+            "body": "Marca unha publicación como Non preferida e as súas noticias saen do teu feed. Mundo e as noticias relacionadas aínda poden mostralas. Toca cada tarxeta e colócaa onde corresponde.",
+            "steps": {
+              "0": "Estrela: móstrase máis arriba.",
+              "1": "Non preferida: oculta no teu feed.",
+              "2": "Podes quitar calquera das dúas en Fontes."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Mostrada máis arriba",
+                "gone": "Oculta do feed"
+              },
+              "cards": {
+                "down-arrow": "A estrela",
+                "mute": "Non preferida"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtrar o que non queres",
+        "subtitle": "Como funciona realmente «non me interesa».",
+        "slides": {
+          "three-shelves": {
+            "headline": "Tres estantes nunha pantalla",
+            "body": "A pantalla Non me interesa contén todo o que lle pediste a Mera que retivese.",
+            "steps": {
+              "0": "Palabras e cousas que ocultaches.",
+              "1": "Temas que ves menos.",
+              "2": "Fontes que marcaste como Non preferidas."
+            },
+            "ask": "Onde vexo todo o que filtrei?"
+          },
+          "exact-match": {
+            "headline": "Un filtro coincide cunha cousa exacta",
+            "body": "Os filtros non son buscas. Un filtro de lugar coincide con ese lugar, e un filtro de fonte coincide con esa fonte. Comparan un valor exacto cun campo dunha noticia, o que os fai predicibles, e tamén o que fai importante a seguinte tarxeta."
+          },
+          "made-from-a-story": {
+            "headline": "De onde saen os filtros precisos",
+            "body": "Queres deixar de escoitar sobre un lugar concreto. Que funciona de verdade?",
+            "choose": {
+              "type-it": {
+                "label": "Escribir o nome do lugar na pantalla de filtros",
+                "feedback": "Iso gárdase como palabras e non como un lugar. Útil, pero máis vago do que querías."
+              },
+              "from-an-article": {
+                "label": "Dicilo sobre unha noticia que estás vendo",
+                "feedback": "Si. Dilo a Mera no chat, ou usa a tarxeta de comentarios na propia noticia. O filtro créase co lugar real desa noticia, así que coincide exactamente."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Os filtros escritos son palabras",
+            "body": "Podes engadir un á man e é realmente útil: atrapa unha frase onde aparezca. Simplemente non pode ser un lugar nin unha fonte, porque un nome escrito case nunca coincidiría exactamente co gardado."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Algúns desvanécense, outros quedan",
+            "body": "Depende de como o dixeches con firmeza, non de onde viña.",
+            "beforeAfter": {
+              "before": "Un filtro suave, «un pouco menos disto», deixa de aplicarse ao cabo de trinta días. Os gustos cambian.",
+              "after": "Un firme (o interruptor duro cando engades un filtro á man, ou silenciar unha fonte) non ten caducidade e queda ata que o quites ti mesmo."
+            },
+            "ask": "Volven as cousas que filtro?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Falar con Mera",
+        "subtitle": "A forma máis rápida de cambiar case calquera cousa.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera está en todas as páxinas",
+            "body": "O botón redondo de Mera abaixo á dereita abre o chat, partindo da páxina onde estás.",
+            "ask": "Onde atopo o chat con Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Comeza preguntando o que sabe",
+            "body": "\"Que sabes de min?\" lévache a lista na que está traballando de verdade. É a forma máis rápida de detectar o dato desactualizado que leva un mes modificando discretamente o teu feed."
+          },
+          "say-it-plainly": {
+            "headline": "Dillo como lle dirías a unha persoa",
+            "body": "Sen comandos nin sintaxe. Toca un par de exemplos.",
+            "steps": {
+              "0": "Dis o que queres con sinxeleza.",
+              "1": "Mera descobre que axustes supón iso.",
+              "2": "Confirmas, ou non."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Menos fútbol, por favor\"",
+                "text": "Mera convértello nun tema desactivado e móstrache o cambio antes de aplicar nada."
+              },
+              "more-of": {
+                "label": "\"Empecei a andar en bici\"",
+                "text": "Iso convértese nun dato novo e en algunhas cousas que buscar."
+              },
+              "moved": {
+                "label": "\"Mudeime a Lisboa\"",
+                "text": "O lugar antigo retírase e engádese o novo, normalmente como unha proposta que confirmas dunha vez."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Non pasa nada ata que tocas",
+            "body": "Cando Mera decide que algo debe cambiar, prepara o cambio como unha tarxeta e para aí. Entón, que pasa se escribes \"si, fai iso\" en vez de tocar a tarxeta?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Aplica o cambio",
+                "feedback": "Non. Aquí a conformidade escrita non é consentimento. O consentimento é o toque."
+              },
+              "waits-for-your-tap": {
+                "label": "Nada. A tarxeta segue ahí esperando",
+                "feedback": "Exacto. A tarxeta adoita ofrecer unha escolla de alcance que só ti podes facer, así que espera o toque."
+              }
+            },
+            "ask": "Por que Mera non aplicou o cambio ao que dixen que si?"
+          },
+          "written-down": {
+            "headline": "Cada cambio queda anotado",
+            "body": "Os cambios aplicados gárdanse co que era antes, no que se converteu e de onde veu: o chat, os comentarios, unha suxestión ou ti. Nada do que Mera fai no teu perfil é invisible."
+          },
+          "take-it-back": {
+            "headline": "E a maioría pódese desfacer",
+            "body": "Para ver o rexistro, abre Axustes, despois Protocolo Mera e despois Rexistro de cambios do perfil.",
+            "beforeAfter": {
+              "before": "Un cambio de peso, un tema engadido ou un filtro que eliminaches: estes teñen un botón Desfacer que devolve as cousas exactamente como estaban.",
+              "after": "Algúns non se poden desfacer e así se indica: borrar un dato durante unha limpeza ou eliminar un lugar bota fóra o que faría falta para restauralo. Estes aparecen no rexistro sen Desfacer ao lado."
+            },
+            "ask": "Como desfago algo que Mera cambiou no meu perfil?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "A pantalla do Protocolo Mera",
+        "subtitle": "Poucos interruptores e o que fai realmente cada un.",
+        "slides": {
+          "one-screen": {
+            "headline": "Onde están os interruptores",
+            "body": "A poucos toques desde calquera parte da app.",
+            "steps": {
+              "0": "A pestana Ti, despois Axustes.",
+              "1": "Protocolo Mera."
+            },
+            "ask": "Onde está a pantalla do Protocolo Mera?"
+          },
+          "processing-mode": {
+            "headline": "Modo de procesamento",
+            "body": "Onde ocorre a parte de pensar. Toca os dous.",
+            "reveal": {
+              "cloud": {
+                "label": "Na nube (o predeterminado)",
+                "text": "Os teus datos cífranse neste teléfono, ábrense só dentro dun enclave selado e cífranse de novo no camiño de volta. Rápido e funciona en calquera teléfono. A app non comproba o enclave co fabricante do chip antes de cada solicitude, algo que a nosa FAQ di en voz alta. Podes facer esa comprobación ti mesmo en Axustes, en Protocolo Mera."
+              },
+              "on-device": {
+                "label": "No dispositivo",
+                "text": "A IA funciona aquí en vez de na nube. As frases dos teus temas seguen saíndo para buscar noticias e gárdanse sen ningún nome asociado. Primeiro descarga un modelo, necesita un teléfono bastante recente e vai notablemente máis lento."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Inxección de ruído, aínda en construción",
+            "body": "Enviar temas inventados xunto cos teus reais faría que as frases que saen do teu teléfono fosen máis difíciles de ler como retrato dunha soa persoa. É a parte do Protocolo Mera na que aínda traballamos: aínda non está feita, así que non hai axuste para ela e hoxe nada completa o que envía o teu teléfono. Preferimos dicirche isto antes que deixar que asumas unha protección que non tes."
+          },
+          "web-search": {
+            "headline": "Busca na web no chat",
+            "body": "Activada por defecto. Con ela activa, Mera pode buscar algo a media conversa. Que sae do teu teléfono cando o fai?",
+            "choose": {
+              "whole-question": {
+                "label": "Toda a túa mensaxe",
+                "feedback": "Non. E mentres o interruptor estea apagado, a ferramenta de busca nin sequera se ofrece ao modelo, así que non custa nada."
+              },
+              "search-words-only": {
+                "label": "Só as palabras de busca",
+                "feedback": "Exacto. As palabras que decidiu buscar e nada máis."
+              }
+            },
+            "ask": "Que sae do meu teléfono cando a busca na web no chat está activada?"
+          },
+          "the-change-log": {
+            "headline": "O rexistro de cambios tamén está aquí",
+            "body": "O rexistro de cambios do perfil está na mesma pantalla. Cada cambio no teu perfil por orde, do máis recente ao máis antigo, cun botón Desfacer nos que se poden desfacer. Se o teu feed foi cara a algún sitio raro, aquí descubrirás cando pasou.",
+            "ask": "Como vexo o que está cambiando o meu perfil?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Comeza un desde o menú ••• dun artigo, ou pídelle a Mera que comprobe unha afirmación. Leva un tempo, e un punto na Biblioteca avísache cando está listo.",
+            "headline": "As comprobacións levan un tempo"
+          },
+          "history": {
+            "body": "O historial enumera as publicacións que abriches no seu propio sitio e cada cantos días volves. Queda neste teléfono.",
+            "headline": "Onde lees"
+          },
+          "saved": {
+            "body": "Toca o marcador de calquera artigo para gardalo. Os artigos gardados quedan neste teléfono ata que os elimines.",
+            "headline": "Os gardados quedan aquí"
+          },
+          "stats": {
+            "body": "As estatísticas contan só o que Mera xa garda neste teléfono. Non se rastrea nada para facelas.",
+            "headline": "Os últimos 30 días"
+          }
+        },
+        "subtitle": "O que gardas, comprobas e abres.",
+        "title": "A túa Biblioteca"
+      },
+      "welcome": {
+        "title": "Benvido a Mera",
+        "subtitle": "Que é esta app, en un minuto.",
+        "slides": {
+          "what": {
+            "headline": "Unha app de noticias que comeza contigo",
+            "body": "A maioría das apps de noticias comezan coas noticias e esperan que algunha encaixe. Mera comeza contigo e despois vai buscar as historias que tocan a túa vida."
+          },
+          "not-a-timeline": {
+            "headline": "Non é unha cronoloxía",
+            "body": "Nada aquí se ordena polo que é popular ou polo último que chegou. Adiviña que decide a orde.",
+            "choose": {
+              "popular": {
+                "label": "O que lee a maioría da xente",
+                "feedback": "Non aquí. A popularidade é a noticia doutra persoa."
+              },
+              "yours": {
+                "label": "Canto toca a túa vida",
+                "feedback": "Iso é. Todo o demais é só un desempate."
+              },
+              "newest": {
+                "label": "O último que chegou",
+                "feedback": "Quase. As historias novas aparecen preto do alto, pero ser novo non é o que lle dá o primeiro lugar."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Tres pasos, e iso é toda a app",
+            "body": "De verdade é tan curta.",
+            "steps": {
+              "0": "Dis algunhas verdades sobre a túa vida.",
+              "1": "Mera convérteas en cousas que buscar.",
+              "2": "Le as noticias do día e queda co que te afecta."
+            }
+          },
+          "matching": {
+            "headline": "A túa vida, non os teus clics",
+            "body": "Unha enfermeira nunha vila pequena e unha enfermeira nunha capital reciben aquí noticias distintas. Non porque unha tocase máis, senón porque lles chegan cousas diferentes de verdade."
+          },
+          "stays-here": {
+            "headline": "Queda neste teléfono",
+            "body": "Toca cada un para ver o que significa.",
+            "reveal": {
+              "about-you": {
+                "label": "O que sabe de ti",
+                "text": "Os teus datos, as historias que segues e o que leste escríbense neste teléfono e quedan alí. Os servidores de Mera non gardan copia deles."
+              },
+              "what-leaves": {
+                "label": "Que sae realmente",
+                "text": "Frases curtas de temas, como \"persoal do hospital\". Os servidores de Mera gárdanas sen nome nin conta, así que nada rexistra que unha frase viu de ti."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Listo cando queiras",
+            "body": "Mera vaiche preguntar un par de cousas. Non hai respostas incorrectas, e podes cambiar calquera cousa despois."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Abrindo o soporte",
+    "supportId": "ID de soporte: {{id}}",
+    "copySupportId": "Copiar ID de soporte",
+    "copied": "Copiado",
+    "saveHint": "Garda este ID. O soporte pode atopar a túa conta con el.",
+    "mailFailedTitle": "Non se puido abrir a app de correo",
+    "mailFailedBody": "Copia o noso enderezo de soporte e envíanos un correo desde calquera app de correo.",
+    "copyAddress": "Copiar enderezo"
+  },
+  "videoPlayer": {
+    "closeA11y": "Pechar vídeo",
+    "openInBrowser": "Abrir no navegador",
+    "playbackError": "Non se puido reproducir o vídeo."
+  },
+  "subscriptions": {
+    "searchTooShort": "Escribe polo menos 2 caracteres",
+    "searchInFlight": "Buscando",
+    "searchNoResults": "Aínda non temos este medio",
+    "searchError": "A busca non está dispoñible agora mesmo",
+    "confirmTitle": "Subscribícheste a {{publisher}}?",
+    "confirmBody": "Daremos máis peso a {{publisher}} no teu feed e mostraremos a súa cobertura nas noticias que publica.",
+    "confirmYes": "Si, subscríbome",
+    "confirmNo": "Aínda non",
+    "added": "Engadiuse {{publisher}} ás túas subscricións",
+    "removed": "Eliminouse {{publisher}} das túas subscricións",
+    "coversThisStory": "A túa subscrición cobre esta noticia.",
+    "subscribeAt": "Subscríbete en {{publisher}}",
+    "opensPublisherSite": "Abre o sitio propio de {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "As miñas estatísticas de lectura en Mera",
+    "sharingUnavailable": "A compartición non está dispoñible neste dispositivo.",
+    "shareFailed": "Non funcionou. Téntao de novo.",
+    "card": {
+      "countriesRest": "resto",
+      "flagsMore": "+{{n}} máis",
+      "hoursShort": "{{n}} h",
+      "heatLegendLess": "menos",
+      "heatLegendMore": "máis",
+      "rhythmWeekdays": "L,M,X,J,V,S,D",
+      "privacyMine": "Contado no meu teléfono. Nada saiu del.",
+      "windowLine": "{{label}} · últimos 30 días",
+      "daysCount_one": "{{count}} día",
+      "daysCount_many": "{{count}} días",
+      "daysCount_other": "{{count}} días"
+    },
+    "preview": {
+      "position": "{{index}} de {{total}}",
+      "title": "Vista previa"
+    }
+  },
+  "chatTopics": {
+    "none": "Gardado. Non hai temas que engadir agora.",
+    "removed": "Eliminado",
+    "accordionTitle": "Temas para:",
+    "finding": "Buscando temas",
+    "findMore": "Buscar máis temas",
+    "findingMore": "Buscando máis",
+    "goneTombstone": "Este dato eliminouse, así que os seus temas tamén desapareceron.",
+    "expandA11y": "Amosar os temas",
+    "collapseA11y": "Ocultar os temas",
+    "accordionTitlePending": "Buscando temas para:",
+    "pendingA11y": "Están a buscarse os temas",
+    "readyA11y": "Temas listos",
+    "failedA11y": "Non se puideron atopar os temas",
+    "emptyDeletable": "Aínda non hai temas. Mera seguirá intentándoo hoxe e eliminará este dato se non atopa ningún.",
+    "failed": "Non se puideron atopar temas.",
+    "added_one": "Engadiuse 1 tema",
+    "added_many": "Engadíronse {{count}} temas",
+    "added_other": "Engadíronse {{count}} temas",
+    "nothingNew": "Non hai nada novo que engadir agora",
+    "moreFailed": "Non se puideron atopar temas. Téntao de novo.",
+    "findTopics": "Buscar temas",
+    "seeWhatToSave": "Ver o que gardar en cambio",
+    "seeWhatToSaveA11y": "Ver o que gardar en cambio de \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Pensando no que dixeches",
+    "loadSkill": "Comprobando como tratar {{topic}}",
+    "loadSkillGeneric": "Comprobando como tratar isto",
+    "findSimilarFacts": "Buscando cousas que xa me contaches",
+    "lookupPlace": "Comprobando a zona: {{query}}",
+    "writeUp": "Redactándoo para que o revises",
+    "removing": "Eliminando o que me pediches",
+    "asking": "Facéndoche unha pregunta",
+    "working": "Traballando niso",
+    "legCapSentence": "Iso levou máis pasos dos que Mera pode facer dunha vez. Pregunta de novo para seguir.",
+    "interrupted": "Isto interrompeuse. Pregunta de novo para seguir.",
+    "summaryFailed": "Algo non funcionou",
+    "statePending": "en curso",
+    "stateDone": "feito",
+    "stateError": "fallou",
+    "consequence": {
+      "generic": "Ese paso non rematou",
+      "interrupted": "Isto non rematou",
+      "lookupPlace": "Non se puido comprobar esa zona, así que Mera usou o que xa sabía",
+      "findSimilarFacts": "Non se puido comprobar o que xa me contaras, así que pode haber unha repetición",
+      "loadSkill": "Non se puideron cargar as súas indicacións, así que Mera usou o seu enfoque xeral",
+      "writeUp": "Non se puido redactar iso, así que non se engadiu nada",
+      "removing": "Non se puido eliminar iso, así que segue aí"
+    },
+    "noRouteSentence": "Mera non soubo de que trataba iso. Proba a dicilo doutro xeito.",
+    "noProposalSentence": "Mera non atopou nada que engadir a partir diso.",
+    "unknownToolSentence": "Algo fallou do lado de Mera. Pregunta de novo para seguir.",
+    "malformedChoiceSentence": "Mera non puido mostrarche as opcións. Pregunta de novo para seguir.",
+    "doneInSteps_one": "Feito en {{count}} paso",
+    "doneInSteps_many": "Feito en {{count}} pasos",
+    "doneInSteps_other": "Feito en {{count}} pasos",
+    "doneInStepsShow_one": "Feito en {{count}} paso, amosar os pasos",
+    "doneInStepsShow_many": "Feito en {{count}} pasos, amosar os pasos",
+    "doneInStepsShow_other": "Feito en {{count}} pasos, amosar os pasos",
+    "proposeChanges": "Preparando o cambio",
+    "applyProposal": "Facendo o cambio que acordaches",
+    "cancelProposal": "Deixándoo como estaba",
+    "proposeTrack": "Preparando a noticia que seguir",
+    "proposeFactCheck": "Preparando a comprobación de datos",
+    "searchNews": "Revisando as noticias",
+    "cardRefused": "Non se puido atopar iso, así que non cambiou nada"
+  },
+  "skillPhrase": {
+    "residence": "onde vives",
+    "work": "o teu traballo",
+    "interests": "o que che gusta",
+    "origin": "de onde es",
+    "family": "a túa familia",
+    "feedTuning": "o teu feed",
+    "followStory": "a noticia que seguir"
+  },
+  "askChoice": {
+    "answeredA11y": "xa respondido",
+    "saveAll": "Gardar todo",
+    "somethingElse": "Outra cousa"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Reunindo o que Mera xa sabe de ti.",
+      "Preparando a túa pregunta."
+    ],
+    "queued": [
+      "A túa petición é a seguinte na cola do teu teléfono."
+    ],
+    "securing": [
+      "Cifrando a túa mensaxe para que só o modelo do seu entorno de confianza poida lela.",
+      "As túas palabras cífranse no teu teléfono antes de saír."
+    ],
+    "attesting": [
+      "Estabelecendo unha conexión segura entre ti e o modelo nun entorno de confianza.",
+      "Obtendo a clave do entorno de confianza do modelo, para que só o modelo poida ler isto."
+    ],
+    "thinking": [
+      "O modelo está lendo a túa mensaxe.",
+      "Buscando a mellor resposta."
+    ],
+    "retrying": [
+      "Isto está tardando máis do normal. Probando outra ruta segura.",
+      "Seguimos traballando niso. Grazas por esperar."
+    ],
+    "deviceLoading": [
+      "Cargando o modelo no teu teléfono.",
+      "A primeira resposta tarda un pouco máis mentres se carga."
+    ],
+    "devicePreparing": [
+      "Preparando o teu teléfono para responder."
+    ],
+    "deviceThinking": [
+      "Pensándoo no teu teléfono."
+    ],
+    "webSearch": [
+      "Buscando na web a través do servidor de Mera…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Exportar artigos gardados",
+    "title": "Exportar gardados",
+    "step1Heading": "Escoller artigos",
+    "step2Heading": "Que incluír",
+    "step3Heading": "Escoller un formato",
+    "selectAll": "Seleccionar todo",
+    "selectedCount": "{{count}} seleccionados",
+    "includeReason": "Incluír o motivo de Mera",
+    "includeReasonHint": "A razón dunha liña que explica por que cada artigo chegou ao teu feed. Os artigos gardados por separado non a teñen.",
+    "formatMarkdown": "Lista en Markdown",
+    "formatMarkdownHint": "Unha lista lexible, boa para notas e documentos.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Datos estruturados, boos para scripts e follas de cálculo.",
+    "shareDialogTitle": "Exportar artigos gardados",
+    "failedTitle": "A exportación fallou",
+    "failedMessage": "Non se exportou nada. Inténtao de novo.",
+    "docTitle": "Artigos gardados",
+    "docExported": "Exportado {{date}}",
+    "docReasonLabel": "Por que o escolleu Mera",
+    "includeImage": "Incluír ligazón á imaxe",
+    "includeImageHint": "Unha ligazón á imaxe de cada artigo, cando teña unha."
+  },
+  "tabExplainer": {
+    "close": "Entendido",
+    "feed": {
+      "privacy": "A orde calcúlase neste teléfono. O rexistro de que historias abres mantense neste teléfono."
+    },
+    "stories": {
+      "privacy": "As historias que segues gárdanse neste teléfono."
+    },
+    "sourcesLink": "Ver todas as fontes que lee Mera"
+  },
+  "articleMenu": {
+    "openA11y": "Máis accións",
+    "following": "Seguindo esta historia",
+    "checkFacts": "Comprobar os datos",
+    "fewerFrom": "Menos de {{source}}",
+    "undo": "Desfacer",
+    "reportBug": "Informar dun erro",
+    "actionFailed": "Non funcionou. Inténtao de novo.",
+    "aboutSource": "Sobre esta fonte",
+    "liveChat": "Chat en directo",
+    "liveChatSub": "Unha persoa do equipo de Mera",
+    "sourceSub": "Sobre {{source}}, ou ocultala do teu feed",
+    "support": "Asistencia",
+    "supportSub": "Informar dun erro, chat en directo, preguntas frecuentes, tutorial",
+    "tutorial": "Tutorial",
+    "notPreferred": "Non preferida",
+    "notPreferredDone": "{{publisher}} está oculta no teu feed"
+  },
+  "storyExport": {
+    "shareA11y": "Exportar esta historia",
+    "shareDialogTitle": "Exportar historia",
+    "includeReasonHint": "A razón dunha liña que explica por que cada artigo chegou ao teu feed. Algúns artigos poden non telo."
+  },
+  "systemCheck": {
+    "title": "Revisando o teu teléfono",
+    "subtitle": "Uns segundos, para que Mera funcione ben aquí.",
+    "aiTitle": "IA no dispositivo",
+    "settingsTitle": "Comprobación do sistema",
+    "settingsDescription": "Mira como funciona Mera neste teléfono e comproba o teu paquete de idioma.",
+    "aiCloud": "Aínda non está neste teléfono. Mera usa a nube privada.",
+    "liteOff": "Modo lite desactivado",
+    "liteOn": "Modo lite activado",
+    "phoneSupportedLine": "Este teléfono é compatible",
+    "translationFor": "Tradución dispoñible para {{language}}",
+    "aiSupported": "Compatible con este teléfono"
+  },
+  "feedbackRequest": {
+    "title": "Unha pregunta de Mera",
+    "placeholder": "Escribe a túa resposta",
+    "answerLabel": "A túa resposta",
+    "submit": "Aceptar e enviar",
+    "disclaimer": "A túa resposta envíase a Mera co teu ID de usuario e os detalles da subscrición.",
+    "counter": "{{current}} de {{max}} caracteres",
+    "thanks": "Grazas pola túa resposta",
+    "alreadyAnswered": "Xa respondiches a esta",
+    "closed": "Esta pregunta pechouse",
+    "error": "A túa resposta non se enviou. Inténtao de novo.",
+    "offline": "Estás sen conexión. Conéctate a internet e inténtao de novo.",
+    "loadError": "Esta pregunta non se cargou. Inténtao de novo.",
+    "retry": "Inténtao de novo",
+    "close": "Pechar",
+    "drawerAnswered": "Respondida",
+    "drawerClosed": "Pechada"
+  },
+  "publicationPage": {
+    "latest": "Últimas",
+    "noLatest": "Non hai artigos recentes desta fonte.",
+    "noTopHeadlines": "Non hai titulares destacados desta fonte agora. Proba con Últimas.",
+    "notFound": "Aínda non temos máis detalles sobre esta fonte.",
+    "offlineHint": "Conéctate para ver todos os detalles",
+    "loadError": "Non se puideron cargar os detalles",
+    "newsLoadError": "Non se puideron cargar os artigos",
+    "websiteA11y": "Abrir {{host}}",
+    "aboutSourceA11y": "Sobre {{source}}",
+    "history": "Historial",
+    "historyEmpty": "Non hai visitas aquí nos últimos 30 días.",
+    "openedCount_one": "Abriches {{publisher}} unha vez nos últimos 30 días.",
+    "openedCount_many": "Abriches {{publisher}} {{count}} veces nos últimos 30 días.",
+    "openedCount_other": "Abriches {{publisher}} {{count}} veces nos últimos 30 días.",
+    "openedOn": "Aberto o {{date}}",
+    "openedToday": "Aberto hoxe",
+    "openedYesterday": "Aberto onte",
+    "supportLine": "O bo xornalismo dura cando os lectores o apoian.",
+    "visitsLabel": "As túas visitas nos últimos 30 días",
+    "subscribed": "Subscrito",
+    "preferred": "Preferida",
+    "notPreferred": "Non preferida",
+    "preferA11y": "Preferir {{publisher}}",
+    "notPreferA11y": "Marcar {{publisher}} como non preferido",
+    "notPreferHint": "Oculta os seus artigos do teu feed",
+    "includedWith": "Incluído con {{country}}",
+    "includedWithA11y": "Preferido, incluído con {{country}}",
+    "includedWithHelp": "Incluído con {{country}}. Para cambialo, elimina {{country}} en Fontes.",
+    "readingScore": "Puntuación de lectura no teléfono {{score}}/100",
+    "readingScoreA11y": "Puntuación de lectura no teléfono {{score}} sobre 100",
+    "readingScoreHint": "Abre o informe en mera.news, en inglés."
+  },
+  "nav": {
+    "page": {
+      "stories": "Historias",
+      "saved": "Gardados",
+      "stats": "Actividade"
+    },
+    "rearrangeA11y": "Reordenar as páxinas de {{tab}}",
+    "pillA11y": "{{label}}, {{index}} de {{count}}",
+    "pillNewA11y": "{{label}}, novidades, {{index}} de {{count}}",
+    "arrange": {
+      "hint": "Arrastra para reordenar. A primeira páxina é onde se abre {{tab}}.",
+      "moveEarlier": "Mover antes",
+      "moveLater": "Mover despois",
+      "saved": "Orde gardada",
+      "removeA11y": "Eliminar {{name}}",
+      "addPlaceholder": "Engade un país",
+      "add": "Engadir",
+      "addA11y": "Engadir {{name}}",
+      "noMatch": "Non se atopou ningún país para {{query}}"
+    },
+    "explainerA11y": "Sobre {{page}}",
+    "learnMore": "Saber máis",
+    "tabNewA11y": "{{label}}, novidades"
+  },
+  "feedShortcuts": {
+    "header": "Mentres Mera lee",
+    "world1": "Mira o que pasa no mundo agora mesmo",
+    "world2": "As noticias máis importantes agora mesmo, as mesmas para todos",
+    "country1": "Titulares principais en {{country}} hoxe",
+    "country2": "As noticias máis importantes en {{country}} agora mesmo",
+    "saved1": "Retoma un artigo que gardaches para despois",
+    "saved2": "Lee o que guardaches para despois",
+    "stories1": "Mira as novidades das historias que segues",
+    "stories2": "Ponte ao día das historias que segues",
+    "storiesInvite": "Segue unha historia para estar ao día",
+    "tutorials": "Tutoriais",
+    "tutorials1": "Mira como funciona Mera en poucas diapositivas breves"
+  },
+  "interests": {
+    "emptyTitle": "Mera aínda non te coñece",
+    "learnAbout": "Descubre o que vai no teu perfil",
+    "backToInterests": "Volver ao teu feed",
+    "findingStories": "Mera está buscando historias para este dato. As primeiras aparecen aquí en poucos segundos."
+  },
+  "world": {
+    "gathering": "Recollendo as noticias de hoxe de {{country}}. As primeiras historias aparecen en poucos segundos.",
+    "emptyWindow": "Non hai historias principais de {{country}} nas últimas {{hours}} horas.",
+    "emptyWindowWorld": "Non hai historias principais nas últimas {{hours}} horas.",
+    "showWider": "Mostrar 48 horas",
+    "offline": "Estás sen conexión. As páxinas do mundo e a busca necesitan conexión.",
+    "arrange": {
+      "placesNote": "{{country}} vén dos teus lugares. Se o eliminas, oculta a súa páxina. Os teus lugares quedan. Busca aquí para recuperalo."
+    },
+    "search": {
+      "placeholder": "Buscar en todas as noticias",
+      "empty": "Busca noticias que Mera atopou nas últimas 48 horas.",
+      "count_one": "{{count}} historia",
+      "count_many": "{{count}} historias",
+      "count_other": "{{count}} historias",
+      "errorRetry": "Non se pode buscar neste momento.",
+      "noMatch": "Non hai noticias que coincidan con isto nas últimas 48 horas.",
+      "noMatchTry": "Revisa a ortografía ou proba con menos palabras.",
+      "privacy": "Mera non vincula as túas buscas á túa conta."
+    },
+    "explainer": {
+      "window": "O cambio de tempo fixa ata onde mira a páxina: 6, 12, 24 ou 48 horas. Cada lista só conta artigos publicados dentro dese intervalo.",
+      "justMath": "Só matemáticas. Ningunha IA ordena esta páxina. Todos ven as mesmas historias. A publicación que se mostra en cada caso e a orde dependen do teu idioma e da puntuación de lectura. Os demais informes están en Cobertura relacionada."
+    },
+    "homeRow": "Queres noticias de onde vives?"
+  },
+  "library": {
+    "saved": {
+      "export": "Exportar",
+      "emptyBody": "Toca o marcador de calquera artigo para gardalo aquí. Os artigos gardados quedan neste teléfono ata que os elimines.",
+      "learn": "Saber máis sobre Gardados",
+      "readLater": "Ler despois",
+      "archive": "Arquivar",
+      "groupTitle": "Agrupar por",
+      "groupA11y": "Agrupar por {{group}}",
+      "groupNewest": "Data de gardado",
+      "groupPriority": "Prioridade",
+      "groupNoPriority": "Sen prioridade",
+      "groupOther": "Outros",
+      "emptyArchiveTitle": "Aínda non hai nada arquivado",
+      "emptyArchiveBody": "Toca o marcador dun artigo gardado e elixe Arquivar, ou usa o menú •••. Os artigos arquivados quedan neste teléfono ata que os elimines.",
+      "openArchive": "Abrir Arquivo"
+    },
+    "checks": {
+      "emptyTitle": "Aínda non hai verificacións",
+      "checking": "Comprobando isto con verificadores de datos",
+      "count_one": "{{count}} verificación",
+      "count_many": "{{count}} verificacións",
+      "count_other": "{{count}} verificacións",
+      "emptyBodyMenu": "En calquera artigo, abre o menú ••• e toca Verificar. Ou pídelle a Mera que comprobe unha afirmación. Os resultados aparecen aquí.",
+      "learn": "Saber máis sobre as Verificacións",
+      "new": "Novo",
+      "checkedAge": "Comprobado {{age}}",
+      "askedAge": "Preguntado {{age}}",
+      "moreOrganisations": "+{{count}} máis"
+    },
+    "visited": {
+      "emptyTitle": "Aínda non hai publicacións"
+    },
+    "stats": {
+      "share": "Compartir",
+      "counted": "Contado neste teléfono. Non saiu de aquí.",
+      "days": "Días que lías",
+      "daysLine": "dos últimos {{days}} días",
+      "followedLine_one": "historia seguida",
+      "followedLine_many": "historias seguidas",
+      "followedLine_other": "historias seguidas",
+      "fresh": "Canto de recente",
+      "freshLine_one": "a metade do que abriches tiña menos de {{count}} hora",
+      "freshLine_many": "a metade do que abriches tiña menos de {{count}} horas",
+      "freshLine_other": "a metade do que abriches tiña menos de {{count}} horas",
+      "languages": "Idiomas",
+      "now": "Agora mesmo",
+      "opened": "Abertos na fonte",
+      "publications": "Publicacións",
+      "pubsInCountries_one": "publicación en {{count}} país",
+      "pubsInCountries_many": "publicacións en {{count}} países",
+      "pubsInCountries_other": "publicacións en {{count}} países",
+      "savedLine_one": "artigo gardado",
+      "savedLine_many": "artigos gardados",
+      "savedLine_other": "artigos gardados",
+      "title": "Os teus últimos 30 días",
+      "top": "Máis abertos",
+      "topLine": "despois {{second}} e {{third}}",
+      "topLineOne": "despois {{second}}",
+      "emptyTitle": "Aínda non hai nada que contar",
+      "emptyBody": "Abre os artigos na súa orixe, gárdaos ou sigue historias, e os teus últimos 30 días aparecerán aquí.",
+      "learn": "Saber máis sobre as estatísticas",
+      "freshLineDays_one": "a metade do que abriches tiña menos de {{count}} día",
+      "freshLineDays_many": "a metade do que abriches tiña menos de {{count}} días",
+      "freshLineDays_other": "a metade do que abriches tiña menos de {{count}} días",
+      "languagesLine_one": "lingua na que lees",
+      "languagesLine_many": "linguas nas que lees",
+      "languagesLine_other": "linguas nas que lees",
+      "openedLine_one": "artigo aberto na súa propia web",
+      "openedLine_many": "artigos abertos na súa propia web",
+      "openedLine_other": "artigos abertos na súa propia web",
+      "pubInCountries_one": "publicación en {{count}} país",
+      "pubInCountries_many": "publicacións en {{count}} países",
+      "pubInCountries_other": "publicacións en {{count}} países"
+    },
+    "history": {
+      "colLastRead": "Última lectura",
+      "colPublication": "Publicación",
+      "colVisits": "Visitas",
+      "emptyBody": "Cando abres un artigo na súa web, a publicación aparece aquí, con cada cantas veces volves.",
+      "footnote": "Toca unha para ver o que lías alí e para subscribirte ou apoiala.",
+      "intro": "Na orixe, nos últimos 30 días, as máis visitadas primeiro. Gardado neste teléfono.",
+      "learn": "Saber máis sobre o historial",
+      "title": "Publicacións que abriches"
+    },
+    "activity": {
+      "supportTitle": "A información que che importa",
+      "supportBody": "Estes son os editores nos que máis confías. As noticias poden lerse de balde, pero informar nunca é de balde. Se queres que sigan informando para ti, considera subscribirte aos que o ofrecen. Grazas.",
+      "countriesTitle": "Onde lees",
+      "countriesHint": "Toca un país para ver as súas publicacións.",
+      "colCountry": "País",
+      "colArticles": "Artigos",
+      "logTitle": "O que abriches",
+      "showAllDays": "Mostrar todos os días",
+      "freshIntro": "Canto de antigo era cada artigo cando o abriches.",
+      "freshNoteAll": "Isto indica canto de nova era unha historia, non canto tempo a lees.",
+      "band": {
+        "hour": "Menos dunha hora",
+        "sixHours": "De 1 a 6 horas",
+        "day": "De 6 a 24 horas",
+        "threeDays": "De 1 a 3 días",
+        "older": "Máis antigos"
+      },
+      "allPublications_one": "A {{count}} publicación que abriches",
+      "allPublications_many": "Todas as {{count}} publicacións que abriches",
+      "allPublications_other": "Todas as {{count}} publicacións que abriches",
+      "visits_one": "{{count}} visita",
+      "visits_many": "{{count}} visitas",
+      "visits_other": "{{count}} visitas",
+      "articles_one": "{{count}} artigo",
+      "articles_many": "{{count}} artigos",
+      "articles_other": "{{count}} artigos",
+      "languagesIntro_one": "A {{count}} lingua do que abriches nos últimos 30 días. Toca para ver eses artigos.",
+      "languagesIntro_many": "As {{count}} linguas do que abriches nos últimos 30 días. Toca unha para ver eses artigos.",
+      "languagesIntro_other": "As {{count}} linguas do que abriches nos últimos 30 días. Toca unha para ver eses artigos.",
+      "logIntro_one": "{{count}} artigo na orixe nos últimos 30 días. Toca un día para ver só ese día.",
+      "logIntro_many": "{{count}} artigos na orixe nos últimos 30 días. Toca un día para ver só ese día.",
+      "logIntro_other": "{{count}} artigos na orixe nos últimos 30 días. Toca un día para ver só ese día.",
+      "freshNote_one": "Conta {{sampled}} do teu {{count}} artigo, e os demais {{missing}} non tiñan hora de publicación. Isto indica canto de nova era unha historia, non canto tempo a lees.",
+      "freshNote_many": "Conta {{sampled}} dos teus {{count}} artigos, e os demais {{missing}} non tiñan hora de publicación. Isto indica canto de nova era unha historia, non canto tempo a lees.",
+      "freshNote_other": "Conta {{sampled}} dos teus {{count}} artigos, e os demais {{missing}} non tiñan hora de publicación. Isto indica canto de nova era unha historia, non canto tempo a lees."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Datos",
+      "places": "Lugares",
+      "sources": "Fontes",
+      "viewAll": "Ver todos os {{count}}",
+      "factsEmpty": "Aínda nada. Cóntalle a Mera sobre a túa vida e aparecerá aquí.",
+      "placesEmpty": "Aínda non hai lugares",
+      "addCity": "Engadir unha cidade",
+      "sourcesEmpty": "Non hai ningunha axustada. Mera trata todas as fontes por igual.",
+      "adjusted_one": "{{count}} axustada",
+      "adjusted_many": "{{count}} axustadas",
+      "adjusted_other": "{{count}} axustadas",
+      "changes": "Cambios no teu perfil",
+      "subtitle": "O que Mera sabe de ti. Queda neste teléfono.",
+      "topicCount_one": "{{count}} tema",
+      "topicCount_many": "{{count}} temas",
+      "topicCount_other": "{{count}} temas"
+    },
+    "sources": {
+      "title": "Fontes",
+      "find": "Busca unha publicación ou un país",
+      "footnote": "Toca unha para cambiala. «Non preferida» no menú ••• dun artigo tamén aparece aquí.",
+      "empty": "Aínda non escolliches fontes. Busca unha publicación para preferila ou ocultala no teu feed. «Non preferida» no menú ••• dun artigo tamén aparece aquí.",
+      "countryCleared": "{{country}} xa non é preferido",
+      "saveError": "Non se puido gardar. Inténtao de novo.",
+      "addedFromLink": "Engadido ás túas fontes preferidas",
+      "addFromLinkFailed": "Non se puido engadir esa publicación. Búscaa en Fontes."
+    },
+    "settings": {
+      "yourPlan": "O teu plan",
+      "usageOffline": "O uso móstrase cando estás conectado",
+      "appLock": "Bloqueo da app",
+      "backupOff": "Copia de seguridade desactivada",
+      "backupOn": "Copia de seguridade activada",
+      "developer": "Programador",
+      "developerHint": "Mostra Observabilidade e a versión de compilación na liña de versión.",
+      "developerMode": "Modo programador",
+      "developerOn": "Modo programador activado",
+      "groupGeneral": "Xeral",
+      "groupPrivacy": "Privacidade e seguridade",
+      "observabilityHint": "Que contén a base de datos do dispositivo, para depurar",
+      "off": "Desactivado",
+      "on": "Activado",
+      "onThisPhone": "Neste teléfono",
+      "privateCloud": "Nube privada",
+      "signedInPhone": "Sesión iniciada con este teléfono",
+      "version": "Versión {{version}} · Mera Labs B.V.",
+      "yourData": "Os teus datos",
+      "readingToday": "A lectura de Mera hoxe",
+      "readingUsed": "{{percent}} usado",
+      "readingDone": "Feito por hoxe",
+      "resetsTodayAt": "Restablécese hoxe ás {{time}}",
+      "resetsTomorrowAt": "Restablécese mañá ás {{time}}",
+      "lastUpdated": "Última actualización: {{time}}",
+      "newPlanApplies": "O teu novo plan aplícase xa.",
+      "restorePurchases": "Restaurar compras",
+      "processingMode": "Modo de procesamento",
+      "unlimited": "Ilimitado",
+      "onThisPhoneCloudChat": "Neste teléfono + chat na nube"
+    },
+    "notifications": {
+      "push": "Notificacións push",
+      "when": "Cando pode notificarte Mera",
+      "offLine": "Mera non che enviará nada. Activa isto para escoller cando pode facelo.",
+      "zeroTimes": "Escolle unha hora, ou Mera non enviará ningún aviso."
+    },
+    "fact": {
+      "places": {
+        "about": "Lugares",
+        "notSet": "Aínda non definido",
+        "addCountry": "Engade un país",
+        "anywhere": "En calquera lugar",
+        "remove": "Eliminar {{place}}",
+        "search": "Buscar países",
+        "noCountry": "Non se atopou ningún país",
+        "blocs": {
+          "EU": "Unión Europea",
+          "EEA": "Espazo Económico Europeo",
+          "EFTA": "Asociación Europea de Libre Comercio",
+          "UK": "Reino Unido",
+          "Europe": "Europa",
+          "Asia": "Asia",
+          "Africa": "África",
+          "North America": "América do Norte",
+          "South America": "América do Sur",
+          "Oceania": "Oceanía",
+          "Antarctica": "Antártida"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Quero máis noticias sobre",
+      "addHome": "Engade onde vivo"
+    },
+    "askNews": "Tenho unha pregunta sobre as noticias",
+    "interest": {
+      "change": "Cambiar este dato",
+      "remove": "Eliminar este dato"
+    },
+    "stories": {
+      "follow": "Segue unha historia",
+      "name": "Quero seguir unha historia"
+    },
+    "world": {
+      "family": "Un lugar que me importa é",
+      "behind": "Que hai detrás dun titular que vin?"
+    },
+    "checks": {
+      "claim": "Comproba unha afirmación",
+      "quote": "É real esta cita?"
+    },
+    "library": {
+      "likeToRead": "Gústame ler sobre"
+    },
+    "facts": {
+      "change": "Cambiar os meus datos",
+      "remove": "Eliminar un dato"
+    },
+    "sources": {
+      "whoBehind": "Quen está detrás dunha publicación?",
+      "whatFollow": "Gústame ler sobre"
+    },
+    "settings": {
+      "whatCanYouDo": "Que podes facer?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Mover arriba á esquerda",
+    "moveTopRight": "Mover arriba á dereita",
+    "moveBottomLeft": "Mover abaixo á esquerda",
+    "moveBottomRight": "Mover abaixo á dereita",
+    "answerReady": "Mera, a resposta está lista",
+    "tooltipNew": "Conta a Mera sobre ti",
+    "working": "Mera está traballando na túa petición",
+    "tooltipStories": "Toca para seguir unha historia"
+  },
+  "meraIntro": {
+    "feed": "Estás no teu Feed. Dime o que che afecta, nomea algo para seguir ou pregúntame calquera cousa sobre as noticias.",
+    "interest": "Esta páxina mostra un dos teus datos. Podes cambialo ou eliminalo aquí.",
+    "world": "Pregúntame por un titular, ou dime un país do que queiras noticias.",
+    "checks": "Dime unha afirmación que vises e buscareina na web.",
+    "checksNoWeb": "A busca web no chat está desactivada, así que non podo comprobar afirmacións agora. Podes activala en Configuración.",
+    "library": "Pregúntame calquera cousa sobre as noticias, ou dime o que queres seguir.",
+    "facts": "Estás vendo os teus datos. Que queres cambiar?",
+    "sources": "Pregúntame por unha publicación, ou dime o que queres seguir.",
+    "settings": "Pregúntame o que podo facer, ou como trata Mera os teus datos.",
+    "onDevice": {
+      "feed": "Estás no teu Feed. Dime o que che gusta seguir e axustarei o que aparece aquí.",
+      "library": "Dime o que che gusta ler e terei en conta para o teu Feed.",
+      "world": "Dime que lugares che importan e terei en conta para o teu Feed.",
+      "sources": "Dime o que segues e terei en conta para o teu Feed."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Cambiar o meu dato \"{{statement}}\" por ",
+    "removeInterest": "Eliminar o meu dato \"{{statement}}\"",
+    "followStory": "Mantenme informado sobre "
+  },
+  "appLock": {
+    "forgot": "Esqueceches o PIN? Inicia sesión de novo e define un PIN novo.",
+    "intro": "Pedir un PIN cada vez que Mera se abra neste teléfono."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Noticias escollidas para ti a partir dos datos que Mera sabe sobre ti. Cada tarxeta indica que dato a trouxo e por que está aquí.",
+      "p2": "O feed continuo mostra todas as historias nunha única lista. O feed por seccións agrupa as mesmas historias por dato. Historias contén as que segues."
+    },
+    "stories": {
+      "p1": "Historias que escolliches seguir. Cada unha segue recollendo novos artigos a medida que avanza, e mostra o que hai de novo desde a última vez que a miraches.",
+      "p2": "Segue unha historia desde o botón de Mera ou desde un artigo. Podes deixar de seguila aquí en calquera momento."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Algo saíu mal ao iniciar sesión neste teléfono. Contacta co soporte, ou restablece este teléfono e inicia sesión de novo.",
+    "noEmailTitle": "Hai un problema coa túa conta",
+    "contactSupport": "Contactar co soporte",
+    "resetPhone": "Restablecer este teléfono e iniciar sesión de novo",
+    "resetTitle": "Restablecer este teléfono?",
+    "resetBody": "Isto pecha a túa sesión e borra os datos de Mera neste teléfono, incluído o que lle contaches a Mera. A túa conta non se elimina e os modelos de IA descargados mantéñense. Se usas copia de seguranza, o teu código de recuperación devolve os teus datos.",
+    "resetConfirm": "Restablecer",
+    "signIn": "Iniciar sesión neste teléfono",
+    "signInBody": "Algo saíu mal ao iniciar sesión neste teléfono. Os teus datos aquí están seguros. Inicia sesión de novo, ou contacta co soporte."
+  },
+  "relatedSort": {
+    "relevance": "Mellor coincidencia",
+    "oldest": "Primeiro os máis antigos",
+    "newest": "Primeiro os máis recentes"
+  },
+  "kevChat": {
+    "askIntent": "Que queres facer?",
+    "askFact": "A que dato te refires?",
+    "askTopic": "A que tema te refires?",
+    "persona": {
+      "share": "Engadir isto como un dato novo",
+      "remove": "Eliminar un dato gardado",
+      "correct": "Actualizar un dato gardado",
+      "chat": "Só conversar"
+    },
+    "card": {
+      "agree": "Aplicar o cambio",
+      "decline": "Deixalo como está"
+    },
+    "article": {
+      "answer": "Responder unha pregunta",
+      "follow": "Seguir esta historia",
+      "less": "Mostrar menos así",
+      "more": "Mostrar máis así",
+      "mute": "Marcar esta publicación como Non preferida"
+    },
+    "follow": {
+      "follow": "Seguir unha historia",
+      "other": "Pregunta outra cousa"
+    },
+    "reply": {
+      "pickOnCard": "Toca a que queres na tarxeta.",
+      "saveFailed": "Non o cheguei a entender. Poderías dicilo doutra maneira?",
+      "alreadyKnown": "Xa teño iso no teu perfil.",
+      "removeCard": "Toca Eliminar para confirmar, ou Manter para deixalo.",
+      "notFound": "Non atopei iso no teu perfil.",
+      "applied": "Feito.",
+      "cancelled": "Vale, deixoo como está.",
+      "ack": "Cando queiras.",
+      "chat": "Sentímolo, non puiden responder iso neste teléfono. Tenta preguntar doutra maneira.",
+      "followFailed": "Que noticia queres seguir?",
+      "changeCard": "Toca a tarxeta para confirmar o cambio."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Exportar verificacións",
+    "step1Heading": "Escolle as verificacións",
+    "includeIntro": "Cada exportación inclúe sempre o titular, a publicación, a ligazón do artigo e a valoración de cada verificador coa súa ligazón.",
+    "includeClaimsHint": "Cada afirmación coa súa avaliación.",
+    "includeSummary": "Resumo de IA de Mera",
+    "includeSummaryHint": "Indicado no ficheiro como escrito por IA.",
+    "includeSourcesHint": "Cada ligazón que usou a busca.",
+    "stillChecking": "Aínda en verificación",
+    "shareDialogTitle": "Exportar verificacións"
+  },
+  "chatSample": {
+    "profileLabel": "Perfil de exemplo",
+    "storiesLabel": "Noticias de exemplo"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Algoritmo do feed",
+    "intro": "Escolle como entran as novas noticias no teu feed. Despois dun cambio, o feed volve comezar desde o principio.",
+    "autoTitle": "Engadir as novas noticias conforme cheguen",
+    "autoHint": "Activado: as novas noticias entran no feed por debaixo do que estás lendo. Desactivado: agárdanse ata que tocas o botón de novas noticias ou actualizas."
+  },
+  "browser": {
+    "close": "Pechar",
+    "back": "Atrás",
+    "more": "Máis opcións",
+    "secure": "Conexión segura",
+    "state": {
+      "translating": "Traducindo a {{language}}",
+      "cookiesRejected": "Cookies rexeitadas neste sitio",
+      "cookiesAccepted": "Cookies aceptadas neste sitio",
+      "packMissing": "Esta páxina está en {{source}}. Descarga {{target}} neste teléfono para traducila.",
+      "get": "Descargar",
+      "needsIos18": "Para traducir páxinas fai falta iOS 18.",
+      "cannotTranslate": "Esta páxina non se pode traducir neste teléfono.",
+      "popupBlocked": "Bloqueouse unha xanela emerxente",
+      "googleHandoff": "O inicio de sesión de Google ábrese no teu navegador. Quizais teñas que volver iniciar sesión aquí.",
+      "loadError": "Esta páxina non se cargou.",
+      "retry": "Tentar de novo"
+    },
+    "resume": {
+      "prompt": "Remataches de subscribirte?",
+      "reload": "Recargar"
+    },
+    "menu": {
+      "reload": "Recargar",
+      "openInBrowser": "Abrir no navegador",
+      "share": "Compartir",
+      "cookiesHere": "Avisos de cookies aquí",
+      "deleteSiteData": "Eliminar os datos deste sitio",
+      "siteDataDeleted": "Datos do sitio eliminados",
+      "keptSubscribed": "Conservados porque estás subscrito a {{publication}}",
+      "keptPreferred": "Conservados porque prefires {{publication}}",
+      "cleared": "Borrados ao pechar esta páxina",
+      "shared": "Este teléfono non pode separar os sitios, así que os datos do sitio compártense",
+      "deleteSiteTitle": "Eliminar os datos deste sitio?",
+      "deleteSiteBody": "Pecharás a sesión en {{site}}."
+    },
+    "cookies": {
+      "title": "Avisos de cookies",
+      "useDefault": "Usar o meu predeterminado",
+      "off": "Decidir eu",
+      "reject": "Rexeitar cookies opcionais",
+      "accept": "Aceptar todas as cookies"
+    },
+    "settings": {
+      "title": "Navegador",
+      "rowSubtitle": "Avisos de cookies e datos dos sitios",
+      "keepNote": "Mera News conserva as sesións só para os sitios aos que estás subscrito ou que prefires. Os demais bórranse ao pechar a páxina.",
+      "deleteAll": "Eliminar todos os datos dos sitios",
+      "deleteAllConfirm": "Eliminar todos os datos dos sitios? Pecharás a sesión en todos os sitios.",
+      "deleteAllDone": "Eliminaronse todos os datos dos sitios",
+      "delete": "Eliminar",
+      "cancel": "Cancelar",
+      "gpc": "Pedir aos sitios que non vendan nin compartan os meus datos",
+      "protectPermissions": "Bloquear localización, cámara e micrófono",
+      "protectMotion": "Bloquear sensores de movemento",
+      "protectAsk": "Preguntar antes de que unha páxina abra outra app",
+      "protectDialogs": "Limitar as mensaxes repetidas das páxinas",
+      "protectHttps": "Usar sempre conexións seguras"
+    },
+    "lang": {
+      "title": "Mostrar esta páxina en",
+      "original": "Orixinal",
+      "notOnPhone": "Aínda non está neste teléfono",
+      "getting": "Descargando {{language}} para este teléfono",
+      "chipLabel": "Idioma da páxina: {{language}}. Cambiar idioma",
+      "getFailed": "Non se descargou {{language}}. Tenta de novo."
+    },
+    "languages": {
+      "row": "Idiomas das páxinas",
+      "statement": "As páxinas nestes idiomas tradúcense neste teléfono.",
+      "onPhone": "Neste teléfono",
+      "getting": "Descargando…",
+      "get": "Descargar",
+      "downloadAll": "Descargar todos os idiomas · {{size}}",
+      "delete": "Eliminar {{language}}",
+      "getA11y": "Descargar {{language}}"
+    },
+    "bar": {
+      "translating": "Traducindo"
+    },
+    "ask": {
+      "appStore": "Esta páxina quere abrir a App Store.",
+      "googlePlay": "Esta páxina quere abrir Google Play.",
+      "whatsapp": "Esta páxina quere abrir WhatsApp.",
+      "phone": "Esta páxina quere facer unha chamada.",
+      "messages": "Esta páxina quere enviar unha mensaxe de texto.",
+      "email": "Esta páxina quere abrir a túa app de correo.",
+      "payment": "Esta páxina quere abrir unha app de pagamento.",
+      "app": "Esta páxina quere abrir outra app.",
+      "download": "Esta páxina quere descargar un ficheiro.",
+      "open": "Abrir",
+      "downloadButton": "Descargar",
+      "signIn": "Esta páxina quere iniciar sesión contigo con Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Descargando {{language}}",
+    "gettingAll": "Descargando idiomas · {{done}}/{{total}}",
+    "ready": "{{language}} está listo",
+    "allReady": "Todos os idiomas están listos",
+    "failed": "Non se puido descargar {{language}}"
+  }
+}

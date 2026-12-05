@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Sa oled võrgust väljas. Näitame salvestatud uudiseid ja proovime edasi.",
+    "offlineBannerInternetDown": "Interneti ühendus puudub. Näitame salvestatud uudiseid ja proovime edasi.",
+    "offlineBannerServerDown": "Mera ühendus on aeglane või puudub. Näitame salvestatud uudiseid ja proovime edasi.",
+    "home": "Avaleht",
+    "beta": "Beeta",
+    "cancel": "Tühista",
+    "delete": "Kustuta",
+    "save": "Salvesta",
+    "back": "Tagasi",
+    "loading": "Laadimine...",
+    "tryAgain": "Palun proovi uuesti",
+    "next": "Järgmine",
+    "done": "Valmis",
+    "retry": "Proovi uuesti",
+    "ok": "OK",
+    "goBack": "Mine tagasi",
+    "articles": "Artiklid",
+    "saving": "Salvestamine...",
+    "copy": "Kopeeri",
+    "today": "Täna",
+    "yesterday": "Eile",
+    "dontAskAgain": "Ära küsi uuesti"
+  },
+  "auth": {
+    "faq": "KKK",
+    "identitySwitchFailedTitle": "Kontode vahetamist ei õnnestunud lõpule viia",
+    "identitySwitchFailedBody": "Selles seadmes on veel teise konto andmed. Mera peab need enne kustutama, et saaksid edasi minna, aga seekord kustutamine ei õnnestunud.",
+    "identitySwitchFailedWhy": "Midagi pole veel kustutatud. Need andmed kuuluvad teisele kontole ja kustutamisel eemaldatakse need selles telefonis jäädavalt, kui see konto pole varundanud. Sinu andmed algavad seadme tühjendamisel tühjalt.",
+    "identitySwitchFailedExhausted": "See ei õnnestunud ikka veel. Seadme tühjendamiseks logi välja ja alusta otsast.",
+    "identitySwitchRetry": "Proovi uuesti",
+    "identitySwitchSignOut": "Logi välja ja alusta otsast",
+    "deviceSignInWorking": "Logime sind sisse",
+    "deviceSignInFailed": "Midagi läks valesti. Proovi uuesti.",
+    "deviceSignInDenied": "Seadet ei õnnestunud kinnitada. Proovi uuesti.",
+    "tryAgain": "Proovi uuesti",
+    "continue": "Jätka",
+    "sourceCode": "Lähtekood",
+    "differentAccount": {
+      "title": "Kas logida sisse sellesse telefoni?",
+      "continue": "Eemalda ja jätka",
+      "useEmail": "Jäta minu konto alles",
+      "bodyGeneric": "Kustutame kõik, mida Mera selles telefonis selle konto jaoks hoiab. Konto ise ei kustu. Kas oled kindel?"
+    },
+    "track": {
+      "beforeYouStart": "Enne alustamist",
+      "chooseLanguage": "Vali oma keel",
+      "notHereBody": "Laadi keelepakk alla või kasuta mõnda juba siin olevat keelt.",
+      "notHereTitle": "{{language}} pole selles telefonis veel",
+      "gettingReadyAndroid": "Laadime nüüd alla. Jäta Mera lahti, see võtab hetke.",
+      "downloadFailedBody": "Allalaadimine ei lõppenud. Kontrolli ühendust ja proovi uuesti."
+    },
+    "phoneCheckTemporary": "Me ei saanud seda telefoni praegu kontrollida. Proovi minuti pärast uuesti.",
+    "phoneUnsupportedAndroid": "Mera vajab selles telefonis sisselogimiseks Google Play teenust. Ilma selleta telefone ei toetata.",
+    "phoneUnsupportedIos": "See iPhone ei saa kasutada telefoniga sisselogimist.",
+    "supportedPhones": "Toetatud telefonid",
+    "phoneNotSupported": "Seda telefoni ei toetata",
+    "deviceNotBound": "See telefon pole sinu kontoga seotud. Mine tagasi, et võtta ühendust toega, või lähtesta see telefon.",
+    "firstLaunch": {
+      "iosBanner": "Puuduta nuppu Laadi alla ja oota, kuni see lõpeb.",
+      "disclaimerBody": "Tere, mina olen Mera. Leian sulle olulised uudised, hoides samal ajal sinu privaatsed andmed telefonis.",
+      "disclaimerTerms": "Puudutades nuppu Nõustun, nõustud kasutustingimuste ja privaatsuspoliitikaga.",
+      "agree": "Nõustun",
+      "privacy": "Privaatsuspoliitika",
+      "terms": "Kasutustingimused",
+      "faq": "KKK",
+      "deviceId": "Seadme ID-d kasutatakse sinu konto turvalisena hoidmiseks."
+    }
+  },
+  "account": {
+    "contactSupport": "Võta ühendust toega"
+  },
+  "subscription": {
+    "viewPlans": "Vaata pakette",
+    "managePlan": "Halda paketti",
+    "activatedTitle": "{{plan}} on aktiivne",
+    "activatedBody": "Sinu isikupärastatud voog, töölaud, jälgitavad lood ja vestlus on valmis.",
+    "planPromo": "Promo",
+    "planStarter": "Algaja",
+    "planIndividual": "Individuaalne",
+    "planProfessional": "Professionaalne",
+    "renewsOn": "Uueneb",
+    "expiresOn": "Aegub",
+    "perMonth": "/kuu",
+    "lifetime": "Eluaegne",
+    "customerCenter": "Halda / tühista tellimus",
+    "freePlan": "Tasuta pakett",
+    "active": "Aktiivne",
+    "planPending": "{{plan}} · aktiveerimine",
+    "analysedForYou": "Mera lugenud",
+    "available24h": "Saadaval, viimased 24 tundi",
+    "discarded": "Eemaldatud",
+    "promoEndsNoRenew": "Promo ligipääs · lõpeb {{date}}, ei uuene",
+    "relevantSoFar": "Seni asjakohane",
+    "billedAppStore": "Arve esitatakse App Store'i kaudu. Tühistada saad igal ajal oma Apple'i kontol.",
+    "billedPlayStore": "Arve esitatakse Google Play kaudu. Tühistada saad igal ajal oma Google'i kontol.",
+    "confirmingTitle": "Ostu kinnitamine",
+    "confirmingBody": "See võtab tavaliselt paar sekundit. Võid siia jääda.",
+    "confirmTimeoutTitle": "Me ei saanud sinu ostu veel kinnitada",
+    "confirmTimeoutBody": "Kui oled maksnud, võta ühendust toega ja lahendame selle.",
+    "checkAgain": "Kontrolli uuesti",
+    "invoicesAppStore": "Mera ei saa sulle e-kirju saata, seega saadab Apple kviitungid ja arved sinu Apple'i konto e-posti aadressile.",
+    "invoicesPlayStore": "Mera ei saa sulle e-kirju saata, seega saadab Google Play kviitungid sinu Google'i konto e-posti aadressile.",
+    "planBack": "Sinu pakett on tagasi.",
+    "restoreNoneApple": "Sellel Apple'i kontol ei leitud ühtegi paketti.",
+    "restoreNoneGoogle": "Sellel Google'i kontol ei leitud ühtegi paketti.",
+    "restoreFailedAppStore": "App Store'iga ei õnnestunud ühendust luua. Proovi uuesti.",
+    "restoreFailedPlayStore": "Google Play'ga ei õnnestunud ühendust luua. Proovi uuesti.",
+    "redeemCode": "Lunasta kood"
+  },
+  "feed": {
+    "allCaughtUp": "Oled kõigest, mis sind puudutab, kursis.",
+    "pullDownToRetry": "Proovi uuesti, tõmmates alla",
+    "offlineCached": "Võrguühenduseta: näitame salvestatud sisu",
+    "newBadge": "UUS",
+    "newsCluster": "Uudisklaster",
+    "justNow": "Just nüüd",
+    "minutesAgo": "{{count}} min tagasi",
+    "hoursAgo": "{{count}} t tagasi",
+    "daysAgo": "{{count}} p tagasi",
+    "mindfulness": [
+      "Aeg telefon kõrvale panna.",
+      "Tee mõned sügavad hingetõmbed.",
+      "Astu ekraanist paariks minutiks eemale.",
+      "Venita keha ja lõdvesta lihaseid.",
+      "Mõtle, kas võiks selle rakenduse sulgeda ja minna õue.",
+      "Joo vett ja hoia end niiskena.",
+      "Anna silmadele puhkust telefonist.",
+      "Helista kellelegi, kes sulle korda läheb.",
+      "Pane seade kõrvale ja tee midagi loovat.",
+      "Mõtle täna, mille eest oled tänulik.",
+      "Aeg teha ekraanipaus.",
+      "Kuula oma lemmikmuusikat.",
+      "Võib-olla on aeg telefon kõrvale panna.",
+      "Liiguta keha, nii nagu hea tundub.",
+      "Telefon on hiljem ka alles. Ole nüüd kohal."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Täna ilmunud artikleid tuuakse sinu telefoni…",
+            "Valmistan sulle tänased lood ette…"
+          ],
+          "amberSubline": "Palun jää sellele ekraanile."
+        },
+        "downloading": {
+          "headlines": [
+            "Tõmbame tänased artiklid sinu telefoni.",
+            "Artiklid jõuavad esmalt sinu telefoni, enne kui sinu jaoks midagi valitakse."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Sama lugu jookseb sageli korraga kümnes kohas.",
+            "Valime igast loost ühe versiooni, et sinu voog ei korduks."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Seame sinu voo järjekorda.",
+            "Peaaegu valmis. Esimesed kaardid ilmuvad ise."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Otsime tänaseid uudiseid",
+        "downloading": "Laadime artikleid alla",
+        "grouping": "Grupeerime dubleeritud lood",
+        "analysing": "Analüüsime asjakohasust",
+        "summarising": "Kirjutame sinu põhjendusi",
+        "preparing": "Valmistame sinu voo ette"
+      },
+      "downloadProgress": "{{done}}/{{total}} artiklit on alla laaditud",
+      "chunks": {
+        "ready": "{{ready}}/{{total}} analüüsipartiit on valmis"
+      },
+      "stageA11y": "Samm {{index}}/{{total}}: {{name}}",
+      "readingProgress": "Loen sinu jaoks {{done}}/{{total}}",
+      "onDeviceReading": "Mera loeb seda uudist sinu telefonis.",
+      "writingReasons": "Kirjutan iga asjakohase loo kohta lühikese märkme."
+    },
+    "syncToast": {
+      "relevanceTitle": "Arvutan asjakohasust",
+      "reasonsTitle": "Kirjutan sinu jaoks põhjendusi",
+      "onDeviceTitle": "Hindan sinu telefonis",
+      "completedTitle": "Kõik on valmis",
+      "completedMessage": "Sinu voog on valmis"
+    },
+    "analysingProgress": "Analüüsin {{done}}/{{total}} artiklit",
+    "statsPublishedPending_one": "{{formatted}} artikkel ilmus viimase 24 tunni jooksul.",
+    "statsPublishedPending_other": "{{formatted}} artiklit ilmusid viimase 24 tunni jooksul.",
+    "statsPublished_one": "{{formatted}} artikkel ilmus viimase 24 tunni jooksul,",
+    "statsPublished_other": "{{formatted}} artiklit ilmusid viimase 24 tunni jooksul,",
+    "statsAnalysed_one": "{{formatted}} analüüsiti sinu jaoks,",
+    "statsAnalysed_other": "{{formatted}} analüüsiti sinu jaoks,",
+    "statsRead_one": "ja sa oled lugenud {{formatted}}.",
+    "statsRead_other": "ja sa oled lugenud {{formatted}}.",
+    "loadingA11y": "Laen sinu voogu",
+    "reasonWritingA11y": "põhjendust kirjutatakse",
+    "findingStories": "Otsime sinu lugusid",
+    "findingStoriesBody": "Need ilmuvad siia kohe, kui on valmis",
+    "processingOffline": "Oled võrgust väljas. Sinu lood saabuvad, kui oled jälle võrgus.",
+    "forYouTitle": "Sinu jaoks",
+    "newStoriesBelowA11y": "Uued lood allpool",
+    "noFactsBody": "Puuduta Mera nuppu ja räägi sellele oma elust. See leiab sinu jaoks uudised, mis sind mõjutavad.",
+    "noteWait": "Palun oota, kuni Mera põhjendust kirjutab.",
+    "opened": "Avatud",
+    "statsSyncAnalysing_one": "{{formatted}} artikkel analüüsitakse sinu jaoks,",
+    "statsSyncAnalysing_other": "{{formatted}} artiklit analüüsitakse sinu jaoks,",
+    "statsSyncFrom_one": "{{formatted}} artiklist, mis ilmus viimase 24 tunni jooksul.",
+    "statsSyncFrom_other": "{{formatted}} artiklist, mis ilmusid viimase 24 tunni jooksul.",
+    "statsZeroFetched": "Mera ei suutnud veel ühtegi artiklit tuua. See proovib edasi. Kui see kordub, võta ühendust toega.",
+    "statsZeroAnalysedTail": "aga Mera ei suutnud sinu jaoks veel ühtegi analüüsida. See proovib edasi. Kui see kordub, võta ühendust toega.",
+    "statsZeroRelevantTail": "aga ükski neist ei tundu veel asjakohane. Vaata üle oma profiil või võta ühendust toega.",
+    "view": {
+      "a11y": "Vaade: {{view}}. Muuda vaadet",
+      "continuous": "Pidev voog",
+      "sectioned": "Jaotatud voog",
+      "title": "Vaade"
+    },
+    "syncFailed": {
+      "start": "Sinu voo värskendamist ei õnnestunud alustada. Proovi uuesti, tõmmates alla.",
+      "fetch": "Uusi artikleid ei õnnestunud otsida. Proovi uuesti, tõmmates alla.",
+      "check": "Leidsime uusi artikleid, aga ei õnnestunud kontrollida, millised neist on uued. Proovi uuesti, tõmmates alla.",
+      "download": "Leidsime uusi artikleid, aga ei õnnestunud neid alla laadida. Proovi uuesti, tõmmates alla.",
+      "score": "Laadisime uued artiklid alla, aga ei õnnestunud välja selgitada, millised on sulle olulised. Proovi uuesti, tõmmates alla.",
+      "storage": "Laadisime uued artiklid alla, aga ei õnnestunud neid telefoni salvestada. Proovi uuesti, tõmmates alla.",
+      "session": "Sinu voo värskendamine ei õnnestunud, sest sessioon aegus. Logi sisse uuesti, et jätkata."
+    },
+    "notRead": {
+      "line": "Mera ei ole seda veel lugenud.",
+      "a11y": "Mera ei ole veel lugenud",
+      "divider": "Need on kõik, mille Mera valis. Allpool on artiklid, mida Mera ei ole veel lugenud.",
+      "heldToday": "Mera ei ole seda lugenud, sest tänane lugemismaht on otsas. Mera loeb täna uuesti kell {{time}}.",
+      "heldTomorrow": "Mera ei ole seda lugenud, sest tänane lugemismaht on otsas. Mera loeb homme uuesti kell {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikkel, mille Mera pole lugenud",
+      "upgradeTitle_other": "{{formatted}} artiklit, mille Mera pole lugenud",
+      "upgradeBodyStarter_one": "Starter loeb päevas {{count}} korda vähem kui Individual.",
+      "upgradeBodyStarter_other": "Starter loeb päevas {{count}} korda vähem kui Individual.",
+      "upgradeBodyIndividual_one": "Professional loeb päevas {{count}} korda rohkem.",
+      "upgradeBodyIndividual_other": "Professional loeb päevas {{count}} korda rohkem."
+    },
+    "show": {
+      "title": "Näita",
+      "all": "Kõik",
+      "picks": "Mera valikud",
+      "unread": "Mera ei ole lugenud",
+      "a11y": "Näidatakse: {{show}}",
+      "sectionedNote": "Saadaval pideva voo vaates",
+      "announce_one": "Näidatakse: {{show}}, {{formatted}} artikkel",
+      "announce_other": "Näidatakse: {{show}}, {{formatted}} artiklit",
+      "emptyPicks": "Mera ei ole sinu jaoks veel midagi valinud.",
+      "emptyUnread": "Mera on siin kõik läbi lugenud.",
+      "showAll": "Näita kõiki artikleid",
+      "discarded": "Mera eemaldatud",
+      "emptyDiscarded": "Viimase 48 tunni jooksul pole midagi eemaldatud.",
+      "optionA11y_one": "{{show}}, {{formatted}} lugu",
+      "optionA11y_other": "{{show}}, {{formatted}} lugu"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera on tänase lugemise ära kasutanud. Allpool on {{formatted}} artikkel, mida pole veel loetud. Mera loeb täna uuesti kell {{time}}.",
+      "waitingToday_other": "Mera on tänase lugemise ära kasutanud. Allpool on {{formatted}} artiklit, mida pole veel loetud. Mera loeb täna uuesti kell {{time}}.",
+      "waitingTomorrow_one": "Mera on tänase lugemise ära kasutanud. Allpool on {{formatted}} artikkel, mida pole veel loetud. Mera loeb homme uuesti kell {{time}}.",
+      "waitingTomorrow_other": "Mera on tänase lugemise ära kasutanud. Allpool on {{formatted}} artiklit, mida pole veel loetud. Mera loeb homme uuesti kell {{time}}.",
+      "bodyToday": "Mera on tänase lugemise ära kasutanud. Mera loeb täna uuesti kell {{time}}.",
+      "bodyTomorrow": "Mera on tänase lugemise ära kasutanud. Mera loeb homme uuesti kell {{time}}.",
+      "publishedToday_one": "{{formatted}} artikkel ilmus täna.",
+      "publishedToday_other": "{{formatted}} artiklit ilmusid täna.",
+      "readKept_one": "Mera luges {{read}} ja sinu jaoks olulist jäi alles vaid {{formatted}}.",
+      "readKept_other": "Mera luges {{read}} ja sinu jaoks olulisi jäi alles vaid {{formatted}}.",
+      "upsell_one": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi aega.",
+      "upsell_other": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi rohkem aega.",
+      "tryIndividual_one": "Proovi Individual tasuta {{count}} päev",
+      "tryIndividual_other": "Proovi Individual tasuta {{count}} päeva"
+    },
+    "noteHeldToday": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse täna pärast {{time}}.",
+    "noteHeldTomorrow": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse homme pärast {{time}}.",
+    "noteState": {
+      "writing": "Põhjenduse kirjutamine",
+      "failed": "Põhjenduse kirjutamine ebaõnnestus",
+      "off": "Põhjendused on seadetes välja lülitatud",
+      "paused": "Põhjendused on tänaseks peatatud",
+      "discarded": "Mera kustutas selle"
+    },
+    "readyForMore": "Kas oled valmis rohkem lugema?",
+    "refreshFeedAction": "Värskenda oma voogu",
+    "translationFailed": "Tõlkimine ebaõnnestus. Taaskäivita rakendus.",
+    "similarArticles_one": "{{count}} sarnane artikkel",
+    "similarArticles_other": "{{count}} sarnast artiklit",
+    "outage": {
+      "title": "Mera privaatne tehisintellekt on hetkel maas.",
+      "pausedLabel": "Peatatud",
+      "workingLabel": "Töötab",
+      "laneScoring": "uute artiklite valikud",
+      "laneChat": "vestlus",
+      "laneTopics": "uued teemad",
+      "working": "jälgitud lood, Maailm, otsing, salvestatud ja sinu voog",
+      "followedStories": "Jälgitud lood",
+      "world": "Maailm",
+      "helpA11y": "Miks see on peatatud?",
+      "helpTitle": "Miks see on peatatud?",
+      "helpBody": "Mera kasutab ainult krüpteeritud tehisintellekti ega lülitu tehisintellektile, mis ei suuda sinu andmeid privaatsena hoida.",
+      "helpWorking": "Veel töötavad: jälgitud lood, Maailm, otsing, salvestatud ja faktikontrollid.",
+      "helpBack": "See tuleb tagasi iseenesest.",
+      "helpStatus": "Tehisintellekti teenusepakkuja olek"
+    },
+    "fold": {
+      "endTitle": "Praegu on kõik.",
+      "endBody": "Mera loeb taustal edasi. Vaata hiljem uuesti."
+    },
+    "moreReports_one": "veel {{count}} aruanne",
+    "moreReports_other": "veel {{count}} aruannet",
+    "homeChipHint": "Ütle Merale, kus elad, et voog käivitada.",
+    "statsStories_one": "{{formatted}} lugu sinu jaoks,",
+    "statsStories_other": "{{formatted}} lugu sinu jaoks,",
+    "statsSyncStories_one": "{{formatted}} lugu sinu jaoks seni.",
+    "statsSyncStories_other": "{{formatted}} lugu sinu jaoks seni.",
+    "newStoriesPill_one": "{{count}} uus lugu",
+    "newStoriesPill_other": "{{count}} uut lugu",
+    "newStoriesPillA11y_one": "Näita {{count}} uut lugu",
+    "newStoriesPillA11y_other": "Näita {{count}} uut lugu",
+    "bar": {
+      "stories_one": "{{formatted}} lugu sinu jaoks",
+      "stories_other": "{{formatted}} lugu sinu jaoks",
+      "cantReach": "Uudiseid ei saa laadida"
+    }
+  },
+  "relevance": {
+    "emergency": "Erakorraline",
+    "high": "Kõrge",
+    "medium": "Kesk",
+    "low": "Madal",
+    "irrelevant": "Ebaoluline",
+    "unprocessed": "Töötlemata",
+    "a11yEmergency": "Erakorraline",
+    "a11yHigh": "Kõrge prioriteet",
+    "a11yMedium": "Keskmine prioriteet",
+    "a11yLow": "Madal prioriteet"
+  },
+  "aiDisclosure": {
+    "caption": "AI-genereeritud märkus",
+    "short": "AI-genereeritud",
+    "listNote": "Osa selle lehe loopealkirjadest on AI-genereeritud",
+    "allStoryTitles": "Kõik loopealkirjad on kirjutanud AI."
+  },
+  "articleDetail": {
+    "readArticle": "Loe artiklit",
+    "readOn": "Loe lehel {{publication}}",
+    "relatedArticles": "Seotud käsitlused",
+    "articleUnavailable": "See artikkel ei ole enam saadaval",
+    "storyUnavailable": "See lugu ei ole enam saadaval",
+    "failedToLoad": "Artikli laadimine ebaõnnestus",
+    "articleNotFound": "Artiklit ei leitud",
+    "offlineUnavailable": "Oled võrguühenduseta ja seda artiklit ei ole võrguühenduseta lugemiseks salvestatud",
+    "share": "Jaga",
+    "shareVia": "Jagatud läbi {{downloadUrl}}",
+    "sourceCountryGlobal": "Üle maailma",
+    "sourceCountryA11y": "Allikariik: {{country}}. Puuduta riigi kuvamiseks. Seejärel puuduta selle nime, et näha selle väljaandeid.",
+    "linkUnavailable": "Seda linki ei saa turvaliselt avada, seetõttu ei ole see siin saadaval.",
+    "relatedFromSubscriptions": "Sinu tellimustest",
+    "relatedLoadFailed": "Seotud artiklite laadimine ebaõnnestus.",
+    "youCameFromHere": "Tulid siit",
+    "readOnGoogleTranslate": "Loe Google Translate'is",
+    "readOnGoogleTranslateA11y": "Loe Google Translate'is, avaneb väljaspool Merat",
+    "translationWarning": "Osa sellest saidist võib jääda tõlkimata."
+  },
+  "factCheck": {
+    "actionA11y": "Otsi selle loo kohta avaldatud faktikontrolle",
+    "claimProposalTitle": "Kas kontrollida seda väidet faktidega?",
+    "actionCheckClaim": "Kontrolli seda väidet",
+    "actionCheckArticle": "Kontrolli kogu artiklit",
+    "optionWholeArticle": "Kogu artikkel",
+    "chatSeed": "Mida selles loos saab faktikontrollida?",
+    "chipQuickFactCheck": "Kiire faktikontroll",
+    "quickRunning": "Otsin veebist…",
+    "quickAnswered": "Siin on, mida kiire veebiotsing leidis:",
+    "quickNothingFound": "Otsing ei leidnud selle kohta midagi. See ei tähenda, et see on väär. Võib-olla on see lihtsalt uus, kitsas või veebis vähe kajastatud.",
+    "quickCouldNotSearch": "Mera ei saanud praegu veebist otsida, seega see ei ole vastus. Proovi hetke pärast uuesti.",
+    "quickFailed": "Mera leidis mõned andmed, kuid seekord ei õnnestunud neist vastust koostada. Proovi hetke pärast uuesti.",
+    "quickDisclaimer": "See on kiire veebiotsing, mitte faktikontrollorganisatsiooni kontroll, ega seda ei salvestata. Põhjaliku kontrolli nimetatud allikatega saamiseks vali \"Kogu artikkel\".",
+    "quickArticleSending": "Päringut saadetakse…",
+    "quickArticleRequested": "Päring saadetud. Mera kontrollib kogu artiklit ja tulemus ilmub Raamatukogus jaotisse Faktikontrollid.",
+    "quickArticleFailed": "Mera ei saanud kinnitada, et päring läks läbi. Proovi hetke pärast uuesti.",
+    "title": "Faktikontrollid",
+    "explainer": "Mera ei kontrolli uudiseid ise. Ta otsib, mida tunnustatud faktikontrolli organisatsioonid selle loo kohta juba avaldanud on.",
+    "checking": "Otsin avaldatud faktikontrolle…",
+    "queued": "See kontroll jookseb taustal edasi. Võid artikli sulgeda.",
+    "queuedHint": "Kui tulemus on valmis, kuvatakse see siin ja jaotises Faktikontrollid Raamatukogus.",
+    "stillChecking": "See võtab tavalisest kauem aega. Kontroll jookseb endiselt taustal, seega vaata hiljem jaotisse Faktikontrollid Raamatukogus tagasi.",
+    "blocked": "Seda lugu ei saanud otsida.",
+    "checkedByRelatedNote": "Need tulevad märksõnaotsingust ja võivad puudutada teist lugu. Kontrollimiseks ava üks neist.",
+    "noCheckedBy": "Selle loo kohta ei leidnud me avaldatud faktikontrolli. See ei tähenda, et lugu on vale. Enamikku lugusid ei kontrollita kunagi.",
+    "checkedByUnavailable": "Me ei saanud kontrollida, kas mõni faktikontrolli organisatsioon on selle loo kohta midagi avaldanud. See on midagi muud kui see, et keegi pole avaldanud. Allpool on see, mida laiem otsing leidis.",
+    "searchFoundEmpty": "Otsingust ei tulnud piisavalt, et Mera siin kokkuvõtet teha.",
+    "organisationA11y": "Ava {{organisation}} faktikontroll, hinnang {{rating}}, rakenduse sisesel brauseril",
+    "citationA11y": "Ava allikas {{source}} rakenduse sisesel brauseril",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Faktikontroll on päritud. Kontrolli tulemust",
+    "actionA11yDone": "Faktikontroll on valmis. Tulemus on allpool",
+    "claimsHeading": "Kontrollitud väited",
+    "citationsHeading": "Kasutatud allikad",
+    "noCitations": "See kontroll ei viidanud ühelegi konkreetsele lehele. See ei ole ebaõnnestunud otsing, kuid kokkuvõttesse tasub suhtuda ettevaatlikumalt.",
+    "disclaimer": "See on Mera enda tõlgendus veebiotsingust, mille on kirjutanud tehisintellekt. See võib olla vale või puudulik, seega loe allikaid enne, kui nende põhjal otsustad.",
+    "dashboard": {
+      "listTitle": "Faktikontrollid",
+      "untitled": "Pealkirjata lugu",
+      "deleteA11y": "Kustuta see faktikontroll",
+      "openA11y": "Ava see artikkel",
+      "articleGone": "Artikli aeg on läbi, seega seda ei saa avada. Leitud faktikontroll on siin alles.",
+      "couldNotCheck": "Me ei saanud kontrollida, kes selle kohta on avaldanud. Puuduta, et näha, mida otsing leidis.",
+      "noneFound": "Avaldatud faktikontrolle ei leitud"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Kooskõlas allikatega",
+        "detail": "Otsingust leitud allikad ütlevad üldiselt sama asja. See ei tõesta, et lugu on tõene, vaid seda, et vastuseisu ei leitud."
+      },
+      "disputed": {
+        "label": "Allikad on eri meelt",
+        "detail": "Otsing leidis allikaid, mis vastuolus on loo osadega. Loe need läbi ja otsusta ise."
+      },
+      "unsupported": {
+        "label": "Toetust ei leitud",
+        "detail": "Otsing ei leidnud midagi, mis seda kinnitaks. See võib lihtsalt tähendada, et lugu on uus või kitsas teema, ega tee seda valeks."
+      },
+      "mixed": {
+        "label": "Osaliselt kooskõlas",
+        "detail": "Osa asju klapib otsingu leidudega ja osa mitte. Väidete kaupa märkmed ütlevad, milline on milline."
+      },
+      "unverifiable": {
+        "label": "Ei õnnestunud kinnitada",
+        "detail": "Otsing ei leidnud piisavalt, et seda lugu kinnitada ega ümber lükata. See ei ole järeldus, et lugu on vale."
+      },
+      "unknown": {
+        "label": "Selget vastust ei ole",
+        "detail": "Otsing lõppes ilma järelduseta, mida saaksime kokku võtta. Allpool on allikad, mida see vaatas."
+      }
+    },
+    "assessment": {
+      "supported": "Allikad toetavad",
+      "disputed": "Allikad on eri meelt",
+      "unsupported": "Toetust ei leitud",
+      "unverifiable": "Ei õnnestunud kinnitada",
+      "unknown": "Ebaselge"
+    },
+    "collapseA11y": "Peida see faktikontroll",
+    "expandA11y": "Näita seda faktikontrolli",
+    "notify": {
+      "title": "Faktikontroll on valmis",
+      "bodyFound": "Faktikontrolli organisatsioonid on avaldanud loo \"{{title}}\" kohta.",
+      "bodyNone": "Loo \"{{title}}\" kohta pole veel avaldatud faktikontrolle.",
+      "bodyUnavailable": "Mera ei suutnud lõpetada loo \"{{title}}\" kontrollimist.",
+      "open": "Ava artikkel",
+      "bodyFoundUntitled": "Faktikontrolli organisatsioonid on avaldanud artikli kohta, mida küsisid.",
+      "bodyNoneUntitled": "Küsitud artikli kohta pole veel avaldatud faktikontrolle.",
+      "bodyUnavailableUntitled": "Mera ei suutnud lõpetada küsitud artikli kontrollimist."
+    },
+    "panelTitle": "Faktikontroll",
+    "publishedHeading": "Avaldatud faktikontrollid",
+    "meraFoundHeading": "Mida Mera leidis",
+    "sourcesCount_one": "{{count}} allikas",
+    "sourcesCount_other": "{{count}} allikat",
+    "showMoreSources": "Näita veel {{count}}",
+    "again": "Kontrolli uuesti",
+    "checkedRecently": "Kontrolliti hiljuti",
+    "againHint": "Faktikontrollijad avaldavad sageli mõne päeva pärast loo ilmumist. Uuesti kontrollimine otsib midagi uut.",
+    "share": {
+      "aiSummary": "Mera tehisintellekti kokkuvõte (kirjutatud tehisintellekti poolt, võib olla vale)",
+      "sources": "Allikad",
+      "rated": "{{organisation}} hindas seda {{rating}}",
+      "ratedSaid": "{{organisation}} hindas seda {{rating}}: „{{summary}}“",
+      "footer": "Kontrollitud {{date}}. Jagatud {{downloadUrl}} kaudu"
+    }
+  },
+  "sources": {
+    "publishers": "Kirjastajad",
+    "noPublishers": "Selle riigi kirjastajaid pole",
+    "noArticlesFound": "Artikleid ei leitud",
+    "topHeadlines": "Peamised pealkirjad",
+    "badgeGovernment": "Riigiallikas",
+    "badgeRegulator": "Ametlik asutus"
+  },
+  "tabs": {
+    "deck": "Voog",
+    "profile": "Profiil",
+    "settings": "Seaded",
+    "world": "Maailm",
+    "library": "Raamatukogu",
+    "you": "Sina",
+    "exploreTitle": "Avasta"
+  },
+  "swipeFeed": {
+    "askMera": "Küsi Merat",
+    "chatHandoffDislike": "Mulle ei meeldinud see lugu: {{path}}.",
+    "chatHandoffDislikeNoPath": "Mulle ei meeldinud see lugu. Aita mul näha selliseid lugusid vähem."
+  },
+  "explore": {
+    "serverUnavailable": "Merale ei saa praegu ühendust: proovi hetke pärast uuesti.",
+    "searchNotSubscribed": "Otsing nõuab aktiivset paketti",
+    "window": {
+      "label24": "24 t",
+      "label48": "48 t",
+      "a11y24": "Lood viimase 24 tunni jooksul",
+      "a11y48": "Lood viimase 48 tunni jooksul",
+      "label6": "6 t",
+      "label12": "12 t",
+      "a11y6": "Lood viimase 6 tunni jooksul",
+      "a11y12": "Lood viimase 12 tunni jooksul"
+    },
+    "topicFilter": {
+      "pill": "Kõik",
+      "pillA11y": "Teemafilter, {{topic}}. Muutmiseks topeldi kaks korda.",
+      "clearA11y": "Tühista teemafilter",
+      "sheetTitle": "Näita lugusid teemal",
+      "all": "Kõik teemad",
+      "fallback": "Siin pole praegu lugusid teemal {{topic}}, seega näitame kõiki teemasid.",
+      "count_one": "{{count}} lugu teemal {{topic}}",
+      "count_other": "{{count}} lugu teemal {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Kunst ja meelelahutus",
+      "autos_vehicles": "Autod ja sõidukid",
+      "beauty_fitness": "Ilu ja fitness",
+      "books_literature": "Raamatud ja kirjandus",
+      "business_industrial": "Äri",
+      "computers_electronics": "Arvutid ja elektroonika",
+      "finance": "Finants",
+      "food_drink": "Toit ja jook",
+      "games": "Mängud",
+      "health": "Tervis",
+      "hobbies_leisure": "Hobid ja vaba aeg",
+      "home_garden": "Kodu ja aed",
+      "internet_telecom": "Internet ja telekom",
+      "jobs_education": "Töö ja haridus",
+      "law_government": "Poliitika ja valitsus",
+      "news": "Üldised uudised",
+      "people_society": "Inimesed ja ühiskond",
+      "pets_animals": "Lemmikloomad ja loomad",
+      "real_estate": "Kinnisvara",
+      "science": "Teadus",
+      "sensitive_subjects": "Konfliktid ja katastroofid",
+      "shopping": "Ostlemine",
+      "sports": "Sport",
+      "travel_transportation": "Reisimine ja transport"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Maailma pealkirjad",
+    "headlineSectionCountry": "Pealkirjad riigist {{country}}",
+    "nextSection": "Järgmine: {{title}}",
+    "sectionPrefix": "Uudised teemal:",
+    "emptySection": {
+      "awaiting": "Otsime selle kohta lugusid. Need ilmuvad pärast järgmist värskendust.",
+      "none": "Ükski lugu pole siin veel piisavalt sobiv, et seda näidata."
+    },
+    "sectionViewAll_one": "Vaata {{count}} lugu",
+    "sectionViewAll_other": "Vaata kõiki {{count}} lugu"
+  },
+  "feedStatus": {
+    "idle": "Ajakohane",
+    "stage": "Etapp",
+    "cloudProgress": "Pilvepõhine hindamine",
+    "expandA11y": "Näita voo oleku üksikasju",
+    "modeProcessing": "Uuendame sinu voogu",
+    "modeError": "Vooga on probleem",
+    "modeLimited": "Mera on tänase lugemise ära kasutanud",
+    "syncDoneA11y": "Sinu voog on ajakohane.",
+    "collapseA11y": "Peida voo oleku üksikasjad",
+    "deviceProgress": "Hindamine seadmes",
+    "published": "Avaldatud",
+    "analysed": "Analüüsitud",
+    "relevant": "Seni olulised",
+    "lastProcessed": "Viimati töödeldud",
+    "funnelPublished": "Täna avaldatud",
+    "funnelRead": "Mera lugenud",
+    "funnelKept": "Sinu aega väärt",
+    "funnelWaiting": "Mera ootel",
+    "readsAgain": "Mera loeb uuesti kell {{time}}.",
+    "readsAgainOrIndividual": "Mera loeb uuesti kell {{time}} või kohe Individual paketiga.",
+    "tryNow": "Proovi kohe",
+    "seePlans": "Vaata pakette",
+    "readOnPhone": "Loe selle asemel selles telefonis",
+    "readingAgainA11y": "Mera loeb uuesti."
+  },
+  "trackedStories": {
+    "followChatIntro": "Ütle, mida tahaksid jälgida, ja mina seadistan selle.",
+    "emptyTitle": "Jälgitavaid lugusid pole veel",
+    "title": "Jälgitavad lood",
+    "trackAction": "Jälgi lugu",
+    "untrackAction": "Lõpeta jälgimine",
+    "updatesBadge": "{{count}} uut",
+    "updatesBadge_one": "{{count}} uus",
+    "updatesBadge_other": "{{count}} uut",
+    "endedLabel": "Lõppenud",
+    "emptyCta": "Mine voogu",
+    "trackChatSeed": "Tahan seda lugu jälgida.",
+    "alreadyTrackingTitle": "Seda lugu jälgid juba",
+    "alreadyTrackingBody": "Sama lugu ei saa kaks korda jälgida. Jälgimise lõpetamine kustutaks kõik selle jaoks salvestatu.",
+    "goToStoryAction": "Mine loo juurde",
+    "removeMemberAction": "Pole selle looga seotud",
+    "removeMemberConfirmTitle": "Kas eemaldada see artikkel?",
+    "removeMemberConfirmBody": "See artikkel eemaldatakse loo ajajoonelt. Mera jätkab loo enda jälgimist.",
+    "timelineLoadFailed": "Seda lugu ei õnnestunud laadida. Tõmba alla, et uuesti proovida.",
+    "deleteFailed": "Selle loo jälgimist ei õnnestunud lõpetada. Proovi uuesti.",
+    "removeFailed": "Seda artiklit ei õnnestunud loost eemaldada. Proovi uuesti.",
+    "emptyBodyMera": "Jälgi, mida tahad: meeskonda, artisti või pikaajalist lugu. See on tasuta ja piiramatu ning jälgitavaid lugusid ei loe ükski AI. Alustamiseks koputa Mera nuppu.",
+    "followedSince": "Jälgitud alates {{date}}",
+    "learnAbout": "Loe lugude kohta",
+    "nextNote": "Mera lisab siia uued artiklid, kui lugu areneb.",
+    "stopFollowing": "Lõpeta jälgimine",
+    "stopFollowingConfirmBody": "Mera lõpetab siin uute artiklite lisamise ja eemaldab selle loo jaoks salvestatu.",
+    "stopFollowingConfirmTitle": "Kas lõpetada selle loo jälgimine?",
+    "updatedAgo": "uuendatud {{time}}",
+    "articlesCount_one": "{{count}} artikkel",
+    "articlesCount_other": "{{count}} artiklit",
+    "cardTitle": "Vali jälgitavad lood",
+    "moreOptions": "Rohkem valikuid",
+    "moreOptionsLoading": "Otsime rohkem valikuid",
+    "moreOptionsAdded_one": "Lisatud 1 valik veel",
+    "moreOptionsAdded_other": "Lisatud {{count}} valikut veel",
+    "moreOptionsNone": "Selle loo jaoks uusi valikuid pole",
+    "moreOptionsFailed": "Rohkem valikuid ei õnnestunud laadida. Proovi uuesti.",
+    "follow": "Jälgi",
+    "followTicked_one": "Jälgi 1 lugu",
+    "followTicked_other": "Jälgi {{count}} lugu",
+    "tryAgain": "Proovi uuesti",
+    "rowFollowing": "Jälgin",
+    "rowAlready": "Juba jälgid",
+    "rowFailed": "Jälgimine ei õnnestunud",
+    "followingAll_one": "Jälgid 1 lugu",
+    "followingAll_other": "Jälgid {{count}} lugu",
+    "followingSome_one": "Jälgid {{done}} loost {{count}}-st",
+    "followingSome_other": "Jälgid {{done}} lugu {{count}}-st",
+    "followFailedAll": "Neid lugusid ei õnnestunud jälgida. Kontrolli internetiühendust ja proovi uuesti.",
+    "optionsExpired": "Valikud on aegunud",
+    "followingBusy": "Jälgin…",
+    "seeFollowedStories": "Vaata jälgitavaid lugusid",
+    "wideNetLine": "Mõni artikkel siin ei pruugi sobida.",
+    "wideNetTitle": "Mõni artikkel ei pruugi sobida",
+    "wideNetBody": "Mera otsib laialt, nii et mõni artikkel siin võib olla vaid kaudselt seotud. Parem näitame ühe lisaks, kui jätame vahele ühe, mis on oluline.",
+    "wideNetRemove": "Eemaldamiseks ava selle menüü ja vali {{action}}.",
+    "wideNetShowLess": "Näita vähem",
+    "composerPlaceholder": "Mille peale peaksin tähelepanu pöörama?",
+    "followCardLine": "Seda on hea jälgida. Märgi, mida soovid, ja uued artiklid ilmuvad jälgitavate lugude alla.",
+    "addToProfile": "Lisa hoopis minu profiili",
+    "impactQuestion": "Enne kui lisan, kuidas see sind mõjutab? Mera tehisintellekt kasutab seda, et hinnata, kui oluline artikkel sulle on. Kui see sind isiklikult ei mõjuta, soovitan lihtsalt jälgida seda loona.",
+    "addAnyway": "Lisa ikkagi",
+    "addedToProfile": "Lisatud sinu profiili",
+    "optionAsWritten": "{{phrase}}, nagu kirjutasid",
+    "optionSpellingFixed": "{{phrase}}, õigekirja parandatud",
+    "regenerateWithWeb": "Genereeri veebiotsinguga uuesti",
+    "regenerateLoading": "Otsin veebist uusi valikuid",
+    "regenerateDone": "Valikud uuendati veebist"
+  },
+  "notificationCenter": {
+    "title": "Teavitused",
+    "empty": "Oled kõigega kursis",
+    "dailyLimitTitle": "Mera on tänase lugemise ära kasutanud",
+    "dailyLimitBody": "Mera loeb sinu jaoks uuesti pärast igapäevast lähtestamist.",
+    "emptyBody": "Kõik, mis vajab sinu tähelepanu, näiteks profiili korrastamine või küsimus Merale, ilmub siia.",
+    "settingsLink": "Teavituste seaded",
+    "help": {
+      "title": "Teavitustest",
+      "body": "Mera jätab siia märkmeid sinu voo kohta: sinu tellitud faktikontroll on valmis, sinu igapäevane voo häälestus, nõuanded profiili korrastamiseks või täpsustamiseks ning küsimused Mera meeskonnalt. Need hoitakse ainult selles telefonis 90 päeva ja punkt tähendab, et midagi on lugemata. Uudisteteated siia ei ilmu. Nende ajad määrad seadetes jaotises Teavitused."
+    },
+    "ageNow": "praegu",
+    "ageMinutes": "{{n}} min",
+    "ageHours": "{{n}} t",
+    "ageDays": "{{n}} p",
+    "update": {
+      "availableTitle": "Uuendus on valmis",
+      "availableBody": "Taaskäivita kohe või uuendab Mera end järgmisel avamisel.",
+      "restart": "Taaskäivita",
+      "updatedTitle": "Mera on uuendatud",
+      "updatedBody": "Puuduta, et näha, mis on uut.",
+      "notesTitle": "Mis on uut",
+      "notesEmpty": "Parandused ja täiustused.",
+      "seeWhatsNew": "Vaata, mis on uut",
+      "heldDraft": "Saada või kustuta kirjutatu ja puuduta seejärel Taaskäivita.",
+      "heldReply": "Mera on taaskäivitamiseks valmis, kui see vastus lõpeb.",
+      "heldBusy": "Lõpeta, mida teed, ja puuduta seejärel Taaskäivita.",
+      "storyGone": "See lugu pole enam saadaval.",
+      "publicationGone": "See väljaanne pole enam saadaval.",
+      "notNow": "Mitte praegu"
+    },
+    "rowUnreadA11y": "{{title}}, lugemata, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "teine keel",
+    "showOriginal": "Näita originaali",
+    "showTranslation": "Näita tõlget"
+  },
+  "onboarding": {
+    "stepOf": "Samm {{current}} / {{total}}",
+    "notificationsOn": "Teavitused on sisse lülitatud",
+    "turnOn": "Lülita teavitused sisse",
+    "sourcesFind": "Leia väljaanne",
+    "homeChip": "Elan riigis {{country}}",
+    "homeChipThe": "Elan riigis {{country}}",
+    "v2": {
+      "top": {
+        "back": "Tagasi",
+        "step": "Samm {{current}} / {{total}}",
+        "skip": "Jäta vahele",
+        "hideKeyboard": "Peida klaviatuur",
+        "continue": "Jätka"
+      },
+      "country": {
+        "sentence": "Elan riigis {blank}",
+        "field": "Riik",
+        "noMatch": "Riiki ei leitud",
+        "saveFailed": "Riigi salvestamine ei õnnestunud. Proovi uuesti."
+      },
+      "follow": {
+        "sentence": "Tahan jälgida {blank}",
+        "field": "Lugu, mida jälgida",
+        "pickOne": "Vali see, mida silmas pead.",
+        "saveFailed": "Seda ei õnnestunud jälgida. Proovi mõnda muud.",
+        "sentenceMore": "Lisame veel ühe. Tahan jälgida {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Mera soovitab",
+        "sentence": "Minust: {blank}",
+        "field": "Fakt sinu kohta",
+        "saveFailed": "Seda fakti ei õnnestunud salvestada. Proovi uuesti.",
+        "sentenceMore": "Lisame veel ühe. Minust: {blank}"
+      },
+      "sources": {
+        "sentence": "Usaldan väljaandeid {blank}",
+        "field": "Väljaanne, mida loed",
+        "cantFind": "Ei leia väljaannet, mida loed? Uusi lisatakse pidevalt ja saad rakenduses ühe soovida.",
+        "pickA11y": "Lisa {{name}} oma allikate hulka",
+        "unpickA11y": "Eemalda {{name}} oma allikate hulgast",
+        "placeholder": "väljaanne"
+      },
+      "notify": {
+        "sentence": "Tuleta mulle meelde oma uudistega kursis olla kell",
+        "add": "Lisa",
+        "addA11y": "Lisa aeg",
+        "remove": "Eemalda {{time}}",
+        "hour": "Tund",
+        "denied": "Teavitused on telefoni seadetes rakenduse Mera News jaoks välja lülitatud.",
+        "chipA11y": "{{time}}, muuda",
+        "chipEditingA11y": "{{time}}, muutmisel"
+      },
+      "news": {
+        "world": "Mõned pealkirjad: {{place}}",
+        "retry": "Proovi uuesti",
+        "reading": "Mera loeb",
+        "stillReading": "Mera loeb veel. Põhjused ilmuvad sinu voos.",
+        "moreInFeed": "Veel uudiseid sinu voos.",
+        "readLater": "Seda ja muud saad lugeda, kui oled algseadistuse lõpetanud.",
+        "aroundWorld": "kogu maailmas",
+        "heading": "Mõned pealkirjad",
+        "fetching": "Uudiste laadimine",
+        "scoring": "Artiklite hindamine",
+        "reasons": "Põhjuste kirjutamine",
+        "worldIntro": "Siin on, kuidas su uudised välja näevad.",
+        "watchingStory": "Mera jälgib seda lugu sinu eest edasi.",
+        "watchingNews": "Mera jälgib sinu eest edasi uudiseid."
+      },
+      "followIntro": {
+        "line": "Alustame loo jälgimisega, ma leian iga sellega sobiva artikli, ükskõik kus see on avaldatud.",
+        "continue": "Jätka"
+      },
+      "moments": {
+        "firstFollow": "Super, jälgisid esimest lugu!",
+        "firstFact": "Super, lisasid esimese fakti!",
+        "secondFollow": "Super, jälgisid teist lugu!",
+        "secondFact": "Super, lisasid teise fakti!"
+      },
+      "factsIntro": {
+        "line": "Et leida mõjusaid uudiseid, mida sa veel otsima ei hakanud, lisame mõned faktid sinu kohta.",
+        "continue": "Jätka"
+      },
+      "recap": {
+        "line": "Super! Jälgid {{stories}} ja oled lisanud {{facts}}. Et lisada rohkem fakte või jälgida rohkem lugusid, puuduta Mera nuppu mis tahes kohas rakenduses. Nüüd teeme su kogemuse veel enda omaks.",
+        "stories_one": "{{count}} lugu",
+        "stories_other": "{{count}} lugu",
+        "facts_one": "{{count}} fakt",
+        "facts_other": "{{count}} fakti",
+        "continue": "Jätka"
+      },
+      "topics": {
+        "line": "Mera jälgib neid sinu eest",
+        "thinking": "Mera otsib teemasid"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Teavitused",
+    "permissionDenied": "Kui oled varem teavituste loa keelanud, pead need lubama oma seadme seadetes.",
+    "openDeviceSettings": "Ava seadme seaded",
+    "loadFailedTitle": "Laadimine ebaõnnestus",
+    "loadFailedDescription": "Teavituste seadete laadimine ebaõnnestus.",
+    "permissionRequiredTitle": "Vajalik luba",
+    "permissionRequiredDescription": "Palun luba teavitused oma seadme seadete rakenduses Mera all.",
+    "setupFailedTitle": "Seadistamine ebaõnnestus",
+    "setupFailedDescription": "Tõuketeadete registreerimine ei õnnestunud. Palun proovi uuesti.",
+    "enabledTitle": "Teavitused on sisse lülitatud",
+    "enabledDescription": "Saad nüüd isikupärastatud uudisteteateid!",
+    "disabledTitle": "Teavitused on välja lülitatud",
+    "disabledDescription": "Sa ei saa enam tõuketeateid.",
+    "updateFailedTitle": "Uuendamine ebaõnnestus",
+    "updateFailedDescription": "Teavituste väljalülitamine ebaõnnestus. Palun proovi uuesti.",
+    "saveFailedTitle": "Salvestamine ebaõnnestus",
+    "saveFailedDescription": "Eelistuste salvestamine ebaõnnestus. Palun proovi uuesti.",
+    "savedInline": "Salvestatud",
+    "selectedLabel": "Valitud",
+    "format24h": "24h",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Fakt eemaldati",
+    "factRemovedBody": "Mera ei leidnud uudisteemasid väitele \"{{statement}}\", seega eemaldas ta selle fakti. Seda ei kasutata enam vestluses ega sinu voos. Selle saab tagasi lisada teistsuguse sõnastusega.",
+    "factRemovedAction": "Lisa tagasi",
+    "factRemovedDraft": "Pea minu kohta meeles: {{statement}}"
+  },
+  "language": {
+    "title": "Keel",
+    "restartRequired": "Rakenduse taaskäivitamine on vajalik",
+    "restartDescription": "Rakendus peab keelemuudatuse rakendamiseks taaskäivituma.",
+    "restart": "Taaskäivita nüüd",
+    "later": "Hiljem",
+    "translationUnavailableTitle": "Tõlge pole saadaval",
+    "translationUnsupportedOnThisIos": "Sinu iOS-i versioon ei saa tõlkida keelde {{language}}, seega kuvatakse inglise keel. iOS-i uuendamine võimaldab selle.",
+    "switchingCancel": "Lõpeta keele vahetamine",
+    "switchFailedTitle": "Keelele {{language}} ei õnnestunud üle minna",
+    "switchFailedBody": "Keele {{language}} tõlkepaketti ei õnnestunud ette valmistada, seega kasutad endiselt keelt {{previous}}. See võib veel alla laadida. Proovi hetke pärast uuesti.",
+    "switchTimedOutBody": "Keele {{language}} ettevalmistamine võtab liiga kaua aega, seega kasutad endiselt keelt {{previous}}. Allalaadimine võib taustal lõppeda. Proovi varsti uuesti.",
+    "switchUnsupportedBody": "See iOS-i versioon ei saa tõlkida keelde {{language}}, seega kasutad endiselt keelt {{previous}}.",
+    "switchDeviceUnsupportedBody": "See seade ei saa uudisartikleid tõlkida ühtegi keelde, seega kasutab rakendus inglise keelt. Keel {{language}} jätaks artiklid tõlkimata.",
+    "translationUnavailableOnThisDevice": "See seade ei saa uudisartikleid tõlkida keelde {{language}}. Kuvatakse hoopis inglise keel.",
+    "phoneGuideBody": "Kas artiklite tõlkimine sinu keelde ei õnnestu? Lisa esmalt keel oma telefoni seadetes.",
+    "phoneGuideWatch": "Vaata"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Kontrolli atesteerimist",
+    "attestationVerifyButton": "Käivita kontroll",
+    "attestationVerifying": "Kontrollin…",
+    "attestationRerun": "Käivita uuesti",
+    "attestationVerdictFailed": "Kontroll ebaõnnestus",
+    "attestationVerdictIncomplete": "Osaliselt kontrollitud",
+    "attestationVerdictVerified": "Kontrollitud",
+    "attestationVerdictFailedDetail": "Midagi ei kontrollunud õigesti. Su andmed on endiselt krüpteeritud, aga riistvara ei õnnestunud kinnitada.",
+    "attestationVerdictIncompleteDetail": "Kõik meie tehtavad kontrollid läbisid. Mõnda kontrolli ei tehta üldse ja need on allpool loetletud kui kontrollimata.",
+    "attestationError": "Atesteerimisaruannet ei õnnestunud laadida. Kontrolli ühendust ja proovi uuesti.",
+    "attestationNotRunYet": "Pole veel käivitatud.",
+    "attestationFailOpenNotice": "Need tulemused on näidatud läbipaistvuse huvides ega blokeeri veel midagi.",
+    "attestationCheckQuoteStructure": "Tsitaat on korrektses Intel TDX vormingus",
+    "attestationCheckReportDataKey": "Krüptovõti on fikseeritud tsitaadi sees",
+    "attestationCheckFreshness": "Tsitaat on värske (mitte korduv)",
+    "attestationCheckSigningAlgo": "Allkirjastusalgoritm vastab võtmele",
+    "attestationCheckQeReportSignature": "Tsitaadi loov enclave on Intel'i allkirjastatud",
+    "attestationCheckAttestationKeyBinding": "Allkirjastusvõti on seotud tsitaadi loova enclave'iga",
+    "attestationCheckQuoteSignature": "Tsitaadi allkiri on kehtiv",
+    "attestationCheckPckChain": "Intel'i sertifikaadiahel on kehtiv",
+    "attestationCheckRootCaPin": "Ahel viib Intel'i juursertifikaadini",
+    "attestationCheckTcbStatus": "Platvormi paranduste tase on ajakohane",
+    "attestationCheckGpuAttestation": "GPU atesteerimine",
+    "attestationNotCheckedLabel": "pole kontrollitud",
+    "attestationGpuNotice": "NVIDIA allkirjastatud tulemus näitab, et selle kontrolli vastasid ehtsad NVIDIA GPU-d. See ei näita, et need GPU-d on kinnitatud turvalise riistvaraga.",
+    "attestationScopeNotice": "See kontrollib pilve-AI-d, mida Mera praegu kasutab. Siin läbimine ei kata kõiki Mera päringuid.",
+    "title": "Mera protokoll",
+    "webSearchTitle": "Veebiotsing vestluses",
+    "extractedMetadataPanelHeading": "Eraldatud metaandmed",
+    "extractedMetadataEventTypeLabel": "Sündmuse tüüp",
+    "extractedMetadataPlacesLabel": "Kohad",
+    "extractedMetadataEntitiesLabel": "Üksused",
+    "extractedMetadataCaption": "AI tuvastas, pole kinnitatud fakt",
+    "ramLabel": "6 GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15 kiip või uuem",
+    "modeUpdatedOnDeviceTitle": "Lülitatud seadmesse",
+    "modeUpdatedOnDeviceDescription": "Mera AI töötab nüüd sinu telefonis. Uudised tulevad endiselt Mera serveritest.",
+    "modeUpdatedCloudTitle": "Lülitatud pilve",
+    "modeUpdatedCloudDescription": "Mera protokoll kasutab nüüd otsast lõpuni krüptitud pilvepõhist järeldust.",
+    "settingUpdateFailedTitle": "Uuendamine ebaõnnestus",
+    "settingUpdateFailedDescription": "Töötlusrežiimi uuendamine ebaõnnestus. Palun proovi uuesti.",
+    "deleteFailedTitle": "Kustutamine ebaõnnestus",
+    "deleteFailedDescription": "Mudelit ei kustutatud. Proovi uuesti.",
+    "loadFailedDescription": "Mera protokolli seadete laadimine ebaõnnestus.",
+    "loadFailedTitle": "Laadimine ebaõnnestus",
+    "speedTitle": "Kiirus selles seadmes",
+    "speedResetNote": "Mõõdetud viimase sünkroonimise ajal. Tühjeneb, kui rakendus taaskäivitub.",
+    "bgRefreshTitle": "Taustavärskendus",
+    "bgRefreshCloudIos": "Mera laeb uued artiklid, kui rakendus on suletud, ja hakkab need sinu jaoks järjestama. Telefon otsustab, millal see juhtub. See ei pruugi töötada madala energiatarbega režiimis ega siis, kui taustal värskendamine on välja lülitatud. Kulutab natuke akut ja andmemahtu ning osa Mera igapäevasest lugemisest sinu jaoks. See ei muuda varundust. Midagi ei jagata rohkem kui see, mida Mera juba kasutab, kui rakendus on avatud.",
+    "bgRefreshCloudAndroid": "Mera laeb uued artiklid, kui rakendus on suletud, ja hakkab need sinu jaoks järjestama. Telefon otsustab, millal see juhtub. See ei pruugi töötada, kui akusäästja on sisse lülitatud. Kulutab natuke akut ja andmemahtu ning osa Mera igapäevasest lugemisest sinu jaoks. See ei muuda varundust. Midagi ei jagata rohkem kui see, mida Mera juba kasutab, kui rakendus on avatud.",
+    "bgRefreshOnDevice": "Mera laeb uued artiklid, kui rakendus on suletud. Telefon järjestab need, kui sa rakenduse avad. Kulutab natuke akut ja andmemahtu. See ei muuda varundust.",
+    "cantRun": "See telefon ei suuda seda käivitada",
+    "chatGroup": "Vestlus",
+    "encrypted": "Krüptitud. Mera ei saa seda lugeda.",
+    "webSearchShort": "Telefonist lahkuvad ainult otsingusõnad, Mera serveri kaudu. Otsingumootor ei saa teada, kes sa oled.",
+    "whileClosed": "Kui Mera on suletud",
+    "modelRowReady": "{{name}}, {{size}}, alla laaditud",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Litsents: Apache 2.0",
+    "downloadAction": "Laadi alla ({{size}})",
+    "downloadingOf": "{{done}} / {{total}} GB alla laaditud",
+    "cancelDownloadAction": "Tühista allalaadimine",
+    "tryAgain": "Proovi uuesti",
+    "cellularTitle": "Laadida alla mobiilse side kaudu?",
+    "cellularBody": "See kasutab {{size}} andmemahtu.",
+    "cellularConfirm": "Laadi alla",
+    "cellularWait": "Oota WiFi-d",
+    "freeUpToDownload": "Vabasta {{size}} allalaadimiseks.",
+    "errorFinish": "Allalaadimine ei lõppenud. Proovi uuesti.",
+    "errorFile": "Osa allalaadimisest ei jõudnud õigesti kohale. Proovi uuesti.",
+    "errorSpace": "Ruumi on liiga vähe. Vabasta {{size}} ja proovi uuesti.",
+    "speedRanking": "Järjestamine: {{seconds}} s artikli kohta",
+    "speedNotes": "Põhjused: {{seconds}} s artikli kohta",
+    "nativeDeviceNotEligible": "See telefon ei toeta {{name}}.",
+    "nativeNotEnabled": "Kasutamiseks lülita {{name}} seadetes sisse.",
+    "nativeNotReady": "{{name}} on veel valmistumas. Proovi hiljem uuesti.",
+    "nativeAppLanguage": "{{name}} ei toeta veel Mera praegust keelt.",
+    "nativeDeviceLanguage": "{{name}} ei toeta veel selle telefoni keelt.",
+    "nativeOsTooOld": "{{name}} vajab selle telefoni tarkvara uuemat versiooni.",
+    "nativeUnknown": "{{name}} pole praegu saadaval.",
+    "speedLoad": "Laadimisaeg: {{seconds}} s",
+    "speedRefused_one": "{{name}} lükkas tagasi {{count}} päringu",
+    "speedRefused_other": "{{name}} lükkas tagasi {{count}} päringut",
+    "modelsWaitingNative": "Mera kasutab privaatset pilve, kuni {{name}} on valmis.",
+    "relevanceTitle": "Mera olulisuse mudel",
+    "modelQueued": "Ootab allalaadimist",
+    "deleteModelTitle": "Kustutada {{name}}?",
+    "deleteRelevanceBody": "See eemaldab mudeli ({{size}}) sellelt telefonilt. Mera kasutab privaatset pilve.",
+    "nativeNeedsUpdate": "{{name}} vajab süsteemi uuendust. Otsi uuendusi seadetest.",
+    "builtInReady": "Valmis sellel telefonil",
+    "builtInRequirement": "{{name}} sellel telefonil",
+    "notesGroup": "Põhjused",
+    "skipNotesTitle": "Jäta põhjused vahele",
+    "skipNotesHelp": "Mera järjestab sinu uudised, kirjutamata iga artikli kohta, miks see sinu voos on. Uued artiklid ilmuvad kiiremini.",
+    "fallbackNoticeTitle": "Mera kasutab praegu privaatset pilve",
+    "fallbackNoticeBody": "Selles telefonis pole praegu saadaval. Ava seaded ja siis Mera protokoll, et näha põhjust.",
+    "howRuns": "Kuidas Mera töötab",
+    "helpLabel": "Teave teema kohta: {{topic}}",
+    "inUseCloud": "Mera kasutab privaatset pilve, kuni see on seadistatud.",
+    "onPhoneIntro": "Mera AI töötab sellel telefonil, piiramatu lugemisega.",
+    "stepModelTitle": "Mera AI sellele telefonile",
+    "stepOnTitle": "Käivita sellel telefonil",
+    "stepChatTitle": "Mera vestlus",
+    "turnOn": "Lülita sisse",
+    "chatInCloudTitle": "Kasuta vestlusel privaatset pilve",
+    "chatInCloudNote": "Vestluseks võimekam mudel, koos veebiotsingu ja faktikontrolliga. See töötab privaatses pilves krüptitult, nii et Mera ei saa seda lugeda. Sinu voog jääb sellele telefonile.",
+    "webSearchLine": "Telefonist lahkuvad ainult otsingusõnad.",
+    "helpWebSearchOff": "Kui see välja lülitada, Mera vestlus veebist ei otsi.",
+    "skipNotesLine": "Uued artiklid ilmuvad kiiremini.",
+    "bgRefreshLine": "Toob uued artiklid, kui Mera on suletud.",
+    "cantRunHelpTitle": "Mida see telefon vajab",
+    "cantRunHelpIntro": "Sellel telefonil on vaja kõiki neid. Mera töötab edasi privaatses pilves.",
+    "thisPhoneValue": "See telefon: {{value}}",
+    "checkMet": "täidetud",
+    "checkNotMet": "pole täidetud",
+    "helpModesCloud": "Privaatne pilv: Mera AI töötab turvalistel serveritel krüptitult, nii et Mera ei saa sinu andmeid lugeda. Sinu plaan määrab, kui palju Mera iga päev loeb.",
+    "helpModesPhone": "Sellel telefonil: Mera AI töötab sinu telefonis ja lugemine on piiramatu. Uudised tulevad endiselt Mera serveritest. See on beetas.",
+    "helpModesVerify": "Kinnita attestatsioon kontrollib Inteli allkirja pilve aruandel ja seda, et sinu andmed on krüptitud selles aruandes oleva võtmega.",
+    "attestationCheckDeployedSoftware": "Proksi vastab NEAR-i avalikule seadistusele",
+    "attestationDeployedSoftwareNotice": "See näitab, millise proksi pildi NEAR ütleb paigaldanud. See ei näita, mida see tarkvara sinu andmetega teeb.",
+    "attestationStatusPassed": "läbitud",
+    "attestationStatusFailed": "ebaõnnestunud",
+    "attestationModelError": "Selle mudeli aruannet ei õnnestunud laadida.",
+    "attestationDetailsTitle": "Üksikasjad",
+    "attestationDetailCheckedAt": "Kontrollitud",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Krüpteerimisvõti",
+    "attestationDetailAlgorithm": "Algoritm",
+    "attestationDetailComposeHash": "Compose räsi",
+    "attestationDetailOsImageHash": "OS-i pildi räsi (teatatud, mitte kontrollitud)",
+    "attestationDetailPatchLevel": "Platvormi paranduse tase",
+    "attestationDetailGpuCount": "GPU-d",
+    "attestationDetailProxyImage": "Proksi pilt",
+    "attestationDetailComposeFile": "Compose'i fail",
+    "attestationDetailComposeTag": "Compose'i silt",
+    "attestationDetailComposeCommit": "Compose'i commit",
+    "attestationCopyDetails": "Kopeeri andmed",
+    "attestationCopied": "Kopeeritud",
+    "providers": {
+      "openA11y": "Ava {{provider}} veebileht"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Ekspordi lugemisajalugu",
+    "exportHistoryDescription": "Viimased 30 päeva JSON-vormingus: artiklid, väljaanded ja keskmine aeg avaldamisest lugemiseni",
+    "exportHistorySubject": "Minu Mera lugemisajalugu (JSON)",
+    "exporting": "Eksportimine…",
+    "exportHistoryEmptyTitle": "Eksportida pole veel midagi",
+    "exportHistoryEmptyDescription": "Viimase 30 päeva jooksul pole sa ühtegi artiklit lugenud.",
+    "factsModalDescription": "See kustutab faktid, mille oled lisanud, ja nendest loodud teemad. Ka faktidega salvestatud kohad kustuvad. Käsitsi lisatud kohad jäävad alles. Sinu faktid salvestatakse sellesse seadmesse, mitte Mera serverisse. Teemafraasid saadetakse uudiste laadimisel ja salvestatakse meie serveritesse ilma kasutaja ID-ta, nii et seal pole midagi, mis näitaks, et need olid sinu. Ka sinu artiklivoog kustub, kuna see on loodud nendest teemadest.",
+    "viewingHistoryModalDescription": "See kustutab artiklite kohaliku logi, mis näitab, mida oled avanud. Allikate vahekaardi kaart „Väljaanded, mida oled lugenud” ja iga väljaande ajalugu lähtestatakse tühjaks. Loetud lood võivad sinu voos uuesti ilmuda. Muud ei muutu ja serveriandmeid ei puudutata, sest Mera serveritel neid andmeid kunagi polnud.",
+    "deletedTitle": "Andmed kustutatud",
+    "deletedDescription": "Valitud andmed on edukalt kustutatud.",
+    "errorTitle": "Viga",
+    "errorDescription": "Andmete kustutamine ebaõnnestus. Palun proovi uuesti.",
+    "keeps": {
+      "title": "Mida Mera sinu kohta hoiab",
+      "plan": "Sinu tellimus. App Store'i või Google Play arveldusandmeid hoitakse seni, kuni seadus seda nõuab.",
+      "signInRecordIos": "Selle telefoni sisselogimiskirje, mis kustub koos sinu kontoga. Apple'i kontrolli, et see on õige rakendus, ei hoita.",
+      "signInRecordAndroid": "Selle telefoni sisselogimiskirje, mitte telefoni ID, mis kustub koos sinu kontoga. Google'i kontrolli, et see on õige rakendus, ei hoita.",
+      "signInRecordGeneric": "Selle telefoni sisselogimiskirje, mis kustub koos sinu kontoga. Apple'i või Google'i kontrolli, et see on õige rakendus, ei hoita.",
+      "usage": "Iga päev Mera jaoks loetavaks saadetud krüpteeritud teksti hulk ja mitmes päringus (mitte tekst ise), iga päev sellesse telefoni saadetud artiklite arv, millal jõudsid oma tellimuse päevase lugemiseni ning mis päevadel Merat kasutasid. Hoitakse 90 päeva. Sisselogimisel ei hoita IP-aadressi ega brauseri andmeid.",
+      "topics": "Teemafraasid, mida hoitakse ainult nende tekstina ilma seoseta sinuga, ja need kustutatakse 14 päeva pärast, kui neid ei kasutata.",
+      "privacyLink": "Loe privaatsuspoliitikat"
+    },
+    "backupHint": "Krüpteeritud koopia, et uus telefon ei peaks nullist alustama",
+    "clearHistoryHint": "Selles telefonis",
+    "clearHistoryTitle": "Tühjenda lugemisajalugu",
+    "clearProfileHint": "Sinu faktid, nende teemad ja nendega salvestatud kohad",
+    "clearProfileTitle": "Tühjenda profiil",
+    "deleteAccountHint": "Sinu konto ja kõik, mida Mera selles telefonis hoiab. Poe tellimus jätkub, kuni tühistad selle App Store'is või Google Play'is. Seda ei saa tagasi võtta.",
+    "deleteGroup": "Kustuta",
+    "exportHint": "Viimased 30 päeva, JSON-vormingus",
+    "intro": "Varunda see, mida Mera selles telefonis hoiab, vaata seda üle, võta kaasa või kustuta.",
+    "lookAndTake": "Vaata ja võta kaasa",
+    "askBeforeTopicDelete": "Küsi enne teema kustutamist",
+    "askBeforeTopicDeleteHint": "Mera küsib iga kord kinnitust, kui kustutad teema ühest oma faktist.",
+    "exportHistoryWindowNote_one": "See eksport hõlmab ainult viimase {{count}} päeva lugemist. Vanemad kirjed kustutatakse sellest seadmest automaatselt ning neid pole Mera serveritesse kunagi saadetud.",
+    "exportHistoryWindowNote_other": "See eksport hõlmab ainult viimaste {{count}} päeva lugemist. Vanemad kirjed kustutatakse sellest seadmest automaatselt ning neid pole Mera serveritesse kunagi saadetud.",
+    "meterTitle": "Andmed selles telefonis",
+    "meterLine": "Mera kasutab {{used}}. Sellel telefonil on {{free}} vaba ruumi.",
+    "meterUsedOnly": "Mera kasutab {{used}}.",
+    "meterDatabase": "Artiklid ja profiil",
+    "meterBackup": "Varukoopia"
+  },
+  "backup": {
+    "title": "Varukoopia",
+    "errorTitle": "Midagi läks valesti",
+    "errorDescription": "See ei õnnestunud. Kontrolli ühendust ja proovi uuesti.",
+    "working": "Töötan…",
+    "continue": "Jätka",
+    "offDescription": "Krüpteeritud koopia sinu profiilist, salvestatud artiklitest ja ajaloost, et uus telefon ei peaks nullist alustama. Seda avab ainult sinu taastekood.",
+    "adoptTitle": "Sisesta oma taastekood",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "See kood pole õige",
+    "codeWrong": "Kontrolli uuesti. Iga täht loeb, välja arvatud tühikud ning suur- ja väiketähed.",
+    "codeTitle": "Sinu taastekood",
+    "codeDescription": "Kirjuta see üles ja hoia kuskil turvaliselt. See on ainus, mis saab sinu varukoopia avada. Kui selle kaotad, ei saa keegi sinu andmeid taastada, sealhulgas meie.",
+    "shareCode": "Jaga või salvesta kood",
+    "codeSaved": "Olen oma taastekoodi salvestanud",
+    "whereTitle": "Kuhu see hoida",
+    "whereDescription": "Koopia on igal juhul krüpteeritud. See otsustab ainult, kes seda hoiab.",
+    "icloud": "iCloud",
+    "icloudReady": "Kasutab sinu iCloudi mahtu",
+    "icloudUnavailable": "Selle kasutamiseks logi selles seadmes iCloudi sisse",
+    "icloudHiddenFolder": "Selle rakenduse privaatses iCloudi mahus, mitte sinu iCloud Drive'i failides",
+    "drive": "Google Drive",
+    "driveReady": "Kasutab sinu Google Drive'i mahtu",
+    "driveConnect": "Puuduta, et ühendada oma Google'i konto",
+    "driveHiddenFolder": "Drive'i peidetud rakenduse mahus. Seda ei näe sa failide hulgas, vaid ainult Drive'i seadete all, jaotises Halda rakendusi.",
+    "driveFailedTitle": "Google Drive'i ei saanud ühendada",
+    "driveFailed": "Google ei saanud sind sisse logida. Proovi mõne hetke pärast uuesti.",
+    "driveMisconfigured": "Google'i sisselogimine pole selle rakenduse versiooni jaoks seadistatud.",
+    "drivePlayServices": "Drive'i kasutamiseks vajab see seade ajakohast Google Play teenust.",
+    "whenTitle": "Kui sageli",
+    "cadence": {
+      "off": "Väljas",
+      "daily": "Iga päev",
+      "weekly": "Iga nädal",
+      "manual": "Ainult siis, kui puudutan"
+    },
+    "cadenceHint": {
+      "daily": "Umbes kord päevas, tavaliselt öösel",
+      "weekly": "Umbes kord nädalas, tavaliselt öösel",
+      "manual": "Midagi ei käivitu iseenesest"
+    },
+    "statusProvider": "Varundan teenusesse {{provider}}",
+    "statusLast": "Viimane varukoopia {{when}}",
+    "statusNever": "Varukoopiat pole veel salvestatud",
+    "statusStale": "Sinu viimane varukoopia on {{days}} päeva vana. Salvesta uus koopia.",
+    "runNow": "Varunda kohe",
+    "runNowHint": "Kasuta seda, kui automaatne varundus pole käivitunud",
+    "restore": "Taasta varukoopiast",
+    "restoreEmpty": "Siit ei leitud varukoopiaid. Kui kasutasid varem teist Google'i või iCloudi kontot, logi sisse selle kontoga.",
+    "restoreConfirmTitle": "Kas asendada selle seadme andmed?",
+    "restoreConfirmDescription": "Sinu faktid, teemad, salvestatud artiklid ja lugemisajalugu sellel telefonil asendatakse varukoopia sisuga. Sinu vestlused jäävad samaks. Seda ei saa tagasi võtta. Sinu konto ja tellimus ei muutu.",
+    "restoreConfirmAction": "Asenda",
+    "turnOff": "Lülita varundus välja",
+    "turnOffConfirm": "Varundamine peatub ja see seade unustab sinu taastekoodi. Juba salvestatud koopiad jäävad oma kohale ning nende uuesti avamiseks vajad üles kirjutatud koodi.",
+    "turnOffAction": "Lülita välja",
+    "doneTitle": "Varundamine lõpetatud",
+    "doneDescription_one": "{{count}} üksus salvestatud.",
+    "doneDescription_other": "{{count}} üksust salvestatud.",
+    "restoredTitle": "Taastamine lõpetatud",
+    "restoredDescription_one": "{{count}} üksus taastati sellesse seadmesse.",
+    "restoredDescription_other": "{{count}} üksust taastati sellesse seadmesse.",
+    "backgroundRestricted": "Taustavärskendus on välja lülitatud, nii et varukoopiad ei saa iseseisvalt käivituda. Kasuta nuppu Tee kohe varukoopia või lülita taustavärskendus seadmes sisse.",
+    "restoreWhereTitle": "Kus su varukoopia on",
+    "restoreWhereDescription": "Vali, kuhu see salvestasid. Enne midagi asendamist näed, mis seal on.",
+    "restartNeeded": "Su andmed on tagasi. Sulge rakendus ja ava see uuesti, et neid näha.",
+    "statusFromCloud": "Viimane varukoopia {{when}}, leitud asukohast {{provider}}",
+    "statusFailed": "Viimane varukoopia ebaõnnestus {{when}}",
+    "accepted": "Nõustutud",
+    "change": "Muuda",
+    "codeSavedHint": "Salvestatud. Puuduta nuppu Näita, et seda uuesti näha.",
+    "finish": "Lõpeta seadistus",
+    "foundDate": "Varukoopia kuupäevast {{date}}",
+    "foundIn": "Leitud asukohast {{place}}",
+    "restoreBody": "Uus telefon? Too tagasi varem tehtud varukoopia. Vajad selle taastekoodi.",
+    "restoreCodeHint": "Kood, mille kirjutasid üles, kui varukoopia seadistasid.",
+    "restoreReplaces": "Asendab selle telefoni profiili, salvestatud artiklid ja ajaloo.",
+    "restoringHint": "Hoia Mera avatuna ja Wi-Fi-ga ühendatuna. See võtab minuti või kaks.",
+    "restoringTitle": "Su andmeid taastatakse",
+    "schedule": "Ajakava: {{cadence}}",
+    "show": "Näita",
+    "startRestoring": "Alusta taastamist",
+    "stepSaved": "Salvestatud",
+    "where": "Kus",
+    "restoreSourceIcloud": "Varukoopiad, mis on tehtud selle iCloudiga sisse logitud iPhone'is",
+    "restoreSourceDrive": "Varukoopiad, mis on tehtud mis tahes telefonis, iPhone'is või Androidis"
+  },
+  "preferences": {
+    "notifications": "Teavitused",
+    "meraProtocol": "Mera protokoll",
+    "privacyPolicy": "Privaatsuspoliitika",
+    "termsOfService": "Kasutustingimused",
+    "contentPolicy": "Sisupoliitika",
+    "support": "Räägi toega",
+    "faq": "KKK",
+    "reportBug": "Teata veast",
+    "deleteAccount": "Kustuta konto",
+    "logout": "Logi välja",
+    "signOutModalTitle": "Logi välja",
+    "signOutConfirm": "Väljalogimisel kustutatakse kõik selles seadmes salvestatu: su salvestatud artiklid, lugemisajalugu, jälgitavad lood ja isikupärastamine. Mera kasutamiseks pead uuesti sisse logima.",
+    "signOut": "Logi välja",
+    "continue": "Jätka",
+    "finalConfirmation": "Viimane kinnitus",
+    "absolutelySure": "Oled sa täiesti kindel?",
+    "yesDeleteAccount": "Jah, kustuta konto",
+    "deletionFailedTitle": "Kustutamine ebaõnnestus",
+    "deletionFailedDescription": "Konto kustutamisel tekkis viga. Palun proovi uuesti.",
+    "deleteAccountConfirmGrace": "Su konto kustutatakse 30 päeva pärast lõplikult. Sellest telefonist ei saa seda enam sisse logida. Seda ei saa tagasi võtta.",
+    "deleteAccountWarningGrace": "⚠️ 30 päeva pärast eemaldatakse su konto andmed jäädavalt. Arveldusandmeid hoitakse raamatupidamise jaoks 8 aastat pärast nende viimast muutmist. Seda ei saa tagasi võtta.",
+    "finalConfirmationBodyGrace": "See ajastab su konto jäädavaks kustutamiseks 30 päeva pärast.",
+    "accountDeletionScheduledTitle": "Kustutamine on ajastatud",
+    "accountDeletionScheduledDescription": "Su konto kustutatakse 30 päeva pärast jäädavalt.",
+    "signedOutTitle": "Välja logitud",
+    "signedOutDescription": "Sind on edukalt välja logitud.",
+    "logoutFailedTitle": "Väljalogimine ebaõnnestus",
+    "logoutFailedDescription": "Väljalogimisel tekkis viga. Palun proovi uuesti.",
+    "rateApp": "Hinda rakendust Mera News"
+  },
+  "settings": {
+    "groupHelp": "Abi",
+    "groupAccount": "Konto",
+    "languageRow": "Keel"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Fakt kustutatud",
+    "factDeletedDescription": "Fakt ja selle jälgitavad teemad on eemaldatud.",
+    "deleteFailedTitle": "Kustutamine ebaõnnestus",
+    "deleteFailedDescription": "Faktit ei õnnestunud kustutada. Palun proovi uuesti.",
+    "deleteFactTitle": "Kustuta fakt",
+    "deleteFactConfirm": "Kas oled kindel, et soovid selle fakti kustutada?",
+    "deleteFactWarning": "Selle teemad ja nende leitud lood kustuvad samuti ning Mera lõpetab selle kohta uudiste otsimise.",
+    "yesDelete": "Jah, kustuta",
+    "addTopic": "Lisa teema",
+    "addTopicDescription": "Palun sisesta teema, mida soovid selle fakti jaoks jälgida. Rakendus otsib uudiseid su teema järgi ja mõistab nende seost fakti põhjal.",
+    "addTopicPlaceholder": "nt tehisintellekti regulatsioon Euroopas",
+    "adding": "Lisamine...",
+    "generateMoreTopicsFailedTitle": "Teemade loomine ebaõnnestus",
+    "generateMoreTopicsFailedDescription": "Uusi teemasid ei õnnestunud luua. Palun proovi uuesti.",
+    "starterPlan": "Starter-pakett",
+    "individualPlan": "Individuaalpakett",
+    "professionalPlan": "Professionaalpakett",
+    "retryTopicGeneration": "Proovi uuesti"
+  },
+  "errors": {
+    "somethingWentWrong": "Midagi läks valesti",
+    "unexpectedError": "Tekkis ootamatu viga. Palun proovi uuesti.",
+    "failedToLoad": "Laadimine ebaõnnestus",
+    "errorLoadingContent": "Sisu laadimisel tekkis viga",
+    "networkError": "Serveriga ei õnnestu ühendust luua. Kontrolli oma ühendust ja proovi uuesti.",
+    "feedError": "Su voogu ei õnnestunud laadida. Palun proovi uuesti.",
+    "accountRestricted": "Konto on piiratud",
+    "accountRestrictedDescription": "Su konto on piiratud. Palun võta ühendust toega.",
+    "scoring": {
+      "offline": {
+        "title": "Sul pole internetiühendust",
+        "message": "Me ei saa serveriga ühendust, et sulle uudiseid valida. Kontrolli oma ühendust, sinu voog uueneb ise, kui oled taas võrgus."
+      },
+      "server": {
+        "title": "Teenus pole saadaval",
+        "message": "Uudisteenusega ei õnnestunud ühendust luua. See on tavaliselt lühiajaline, me proovime edasi ja su voog uueneb ise."
+      },
+      "generic": {
+        "title": "Voo värskendamine ebaõnnestus",
+        "message": "Sulle uudiste valimisel läks midagi valesti. Proovime edasi, kui see jätkub, tõmba ekraani alla värskendamiseks."
+      }
+    },
+    "accountRestrictedContact": "Saada toele sõnum",
+    "networkErrorBody": "Ühendust ei õnnestunud luua. Palun kontrolli oma internetiühendust.",
+    "networkErrorTitle": "Võrguviga"
+  },
+  "download": {
+    "modelDownloading": "Mera mudelite allalaadimine",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Allalaadimine lõpetatud",
+    "failedTitle": "Allalaadimine ebaõnnestus",
+    "failedConnection": "Kontrolli ühendust ja proovi uuesti.",
+    "failedServer": "Allalaadimise serveriga tekkis probleem. Proovi hiljem uuesti.",
+    "failedDamaged": "Allalaadimine oli katkine. Proovi uuesti.",
+    "onDeviceReady": "Mera töötab nüüd sellel telefonil.",
+    "failedSpace": "Sellel telefonil pole piisavalt ruumi. Vabasta ruumi ja proovi uuesti.",
+    "betaTitle": "{{title}} (Beeta)",
+    "relevanceDone": "Mera asjakohasuse mudel on sellel telefonil."
+  },
+  "chat": {
+    "startingChat": "Vestlus algab...",
+    "loadingModel": "Tehisintellekti mudel laaditakse...",
+    "loadingModelProgress": "Tehisintellekti mudel laaditakse... {{percent}}%",
+    "reloadingModel": "Tehisintellekti mudel laaditakse uuesti... {{percent}}%",
+    "inferenceError": "Mera järelduste teenusega ei saa praegu ühendust. Palun proovi hetke pärast uuesti.",
+    "send": "Saada",
+    "streamingLabels": {
+      "adaptingFeed": "Kohandan voogu",
+      "analyzing": "Analüüsin",
+      "buildingProfile": "Koostan profiili",
+      "calibrating": "Kalibreerin",
+      "connectingDots": "Seon kokku",
+      "contextualizing": "Paigutan konteksti",
+      "detectingPatterns": "Tuvastan mustreid",
+      "discoveringThemes": "Otsin teemasid",
+      "evaluatingSignals": "Hindan signaale",
+      "learningPreferences": "Õpin eelistusi",
+      "mappingInterests": "Kaardistan huve",
+      "optimizing": "Optimeerin",
+      "personalizing": "Isikupärastan",
+      "processing": "Töötlen",
+      "refiningTaste": "Täpsustan maitset",
+      "synthesizing": "Koondan",
+      "tuningRelevance": "Häälestan asjakohasust",
+      "understanding": "Mõistan",
+      "updatingModel": "Uuendan mudelit",
+      "weighingTopics": "Kaalun teemasid"
+    },
+    "hideKeyboard": "Peida klaviatuur",
+    "stop": "Peata",
+    "stopped": "Peatatud",
+    "replyLeakFallback": "Selge. Kas soovid veel midagi lisada?",
+    "replyProcessFallback": "Vabandust, ma ei saanud sellest aru. Kas sa võiksid seda uuesti öelda?",
+    "cloudOnlyNotice": "See vajab Mera privaatset pilve. Saad vahetada seadetes, jaotises Mera protokoll.",
+    "onDeviceBetaNote": "Sellel telefonil on beeta, nii et vastused võivad olla aeglasemad või vähem täpsed.",
+    "statusWarming": "Soojenemas",
+    "statusReady": "Valmis",
+    "statusError": "Viga",
+    "turnNoAnswer": "Ma ei suutnud seda teha. Proovi küsida teisiti.",
+    "turnFailed": "See ei lõppenud. Proovi uuesti.",
+    "tryingAgain": "Proovin uuesti",
+    "factRemovedLine": "Eemaldasin {{facts}}, sest ei leidnud uudisteemasid. Mida ma selle asemel salvestan?",
+    "turnInterrupted": "Mera vastus peatus, kui lahkusid rakendusest.",
+    "replyUnfinished": "Pole lõpetatud"
+  },
+  "personaChat": {
+    "introMessage": "Tere, mina olen Mera.\n\nRääkige mulle oma elust: kus elate, mida teete, kellest hoolite. Leian uudised, mis teid puudutavad. Kõike muud, mis teid huvitab, saame jälgida lugudena.\n\nJagage nii palju või vähe, kui soovite. See, mida mulle räägite, jääb sellele telefonile. Peale teie pole kellelgi juurdepääsu teie andmetele."
+  },
+  "floatingChat": {
+    "close": "Sulge",
+    "title": "Mera",
+    "aboutThisStory": "SELLE LUGU KOHTA",
+    "earlierConversation": "Varasem vestlus",
+    "factSavedTitle": "Salvestatud sinu profiili",
+    "factDeletedTitle": "Eemaldatud sinu profiilist",
+    "factUpdatedTitle": "Eelistused uuendatud",
+    "chipAddLocation": "Lisa, kus elan",
+    "chipAddLocationMessage": "Tahan sulle öelda, kus ma elan",
+    "chipShowFacts": "Näita mu andmeid",
+    "chipShowFactsMessage": "Mida sa minust praegu tead?",
+    "chipHelpSetup": "Aita mul seadistada",
+    "chipHelpSetupMessage": "Aita mul oma profiili seadistada",
+    "chipDataHandling": "Kuidas minu andmetega toimitakse?",
+    "chipDataHandlingMessage": "Kuidas Mera minu andmetega toimib?",
+    "newChat": "Uus vestlus",
+    "inputPlaceholder": "Kirjuta sõnum...",
+    "viewPreviousMessages": "Vaata varasemaid sõnumeid",
+    "requestUnblock": {
+      "button": "Taotle avamist",
+      "pendingButton": "Ootab ülevaatust",
+      "refreshButton": "Värskenda",
+      "modalTitle": "Taotle konto avamist",
+      "warningText": "Selle blokeeringu põhjustanud vestlusajalugu saadetakse ülevaatuseks meie meeskonnale. Kui rikkumine osutub tõsiseks, võidakse su konto kustutada. Palun selgita allpool, mis juhtus.",
+      "feedbackPlaceholder": "Räägi meile, mis juhtus ja miks su konto peaks avama...",
+      "submit": "Esita taotlus",
+      "submitting": "Esitan...",
+      "submittedConfirmation": "Su taotlus on esitatud ja ootab ülevaatust. Kontrollime su staatust uuesti, kui puudutad värskendamist.",
+      "alreadyPending": "Sul on juba ülevaatusel ootav avamistaotlus.",
+      "error": "Taotlust ei õnnestunud esitada. Palun proovi uuesti."
+    },
+    "topicGenFailed": "Selle jaoks ei õnnestunud teemasid luua.",
+    "topicGenRetry": "Proovi uuesti",
+    "aiUsageNoticeGeneral": "Mera võib eksida, seega kontrolli kõike olulist.",
+    "factDeletePendingTitle": "Eemaldatakse sinu profiilist",
+    "saveAsWritten": "Salvesta nii, nagu kirjutasin",
+    "factDeleteRemove": "Eemalda",
+    "factDeleteKeep": "Jäta alles",
+    "factDeleteKept": "Midagi ei eemaldatud.",
+    "topicsSavedHint": "Teemad salvestatud! Räägi mulle veel oma elust või puuduta {{close}}, et hakata uurima.",
+    "guidelinesAfter": ". Kui ta näeb väärkasutust, peatab ta su konto, kuni palud ülevaatust.",
+    "guidelinesBefore": "Vestled Meraga, tehisintellektiga, mitte inimesega. Mera järgib ",
+    "guidelinesLink": "sisureegleid",
+    "aiSubtitle": "Tehisintellekt, mitte inimene",
+    "aboutTitle": "Teave Mera kohta",
+    "mayMistakes": "Mera võib eksida, seega kontrolli olulisi uudiseid allikast.",
+    "cardWaitingHint": "Puuduta ülal olevat valikut või kirjuta jah",
+    "cardCancelled": "Selge, midagi ei muutunud",
+    "changeUndone": "Tagasi võetud",
+    "cardTapHint": "Puuduta ülal olevat valikut."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Ma ei soovi selliseid artikleid: \"{{title}}\". Aita mul oma soovitusi kohandada.",
+    "intro": "Mida ma saan sinu heaks teha? Ma saan selgitada, miks sa selle soovituse said, või aidata saada paremaid.",
+    "introArticle": "Mida saan sinu heaks teha? Saan aidata sul uudissoovitusi selle artikli põhjal häälestada.",
+    "introLikeTuning": "Sulle meeldis see lugu. Räägi lähemalt ja ma häälestan sinu voogu.",
+    "introDislikeTuning": "Sulle see lugu ei meeldinud. Ütle, miks, ja ma häälestan sinu voogu.",
+    "chipWhy": "Miks sain selle soovituse?",
+    "chipWhyMessage": "Miks sain selle soovituse?",
+    "chipDontWant": "Ma ei taha seda soovitust",
+    "chipDontWantMessage": "Ma ei taha seda soovitust. Mida peaksime muutma, et ma selliseid artikleid enam ei saaks?",
+    "chipMoreLikeThis": "Tahan rohkem sarnast",
+    "chipMoreLikeThisMessage": "Tahan rohkem selliseid artikleid. Kas peaksin midagi oma profiili lisama või seda lugu jälgima?",
+    "proposalTitle": "Pakutud muudatused",
+    "expectedEffects": "Oodatav mõju",
+    "proposalConfirm": "Jah, tee ära",
+    "proposalCancel": "Mitte praegu",
+    "proposalApplied": "Muudatused rakendatud",
+    "proposalCancelled": "Tühistatud",
+    "proposalExpired": "See ettepanek ei kehti enam",
+    "actionAddFact": "Lisa fakt",
+    "actionUpdateFact": "Uuenda faktit",
+    "actionDeleteFact": "Eemalda fakt",
+    "actionAddTopics": "Lisa teemasid",
+    "actionRemoveTopics": "Eemalda teemasid",
+    "actionFeatureRequest": "Saada funktsiooniettepanek Mera tiimile",
+    "actionShowLessTopic": "Näita teemat vähem",
+    "actionShowMoreTopic": "Näita teemat rohkem",
+    "actionDownRank": "Langeta teema järjekorda",
+    "actionPublicationBoost": "Märgi väljaanne eelistatuks",
+    "actionPublicationDeprioritize": "Näita väljaandelt vähem",
+    "actionPublicationMute": "Märgi väljaanne mitteeelistatuks",
+    "actionSourceScopeBoost": "Eelista riigi allikaid",
+    "actionSourceScopeDeprioritize": "Näita riigi allikatelt vähem",
+    "actionSuppress": "Filtreeri välja fraas",
+    "actionPinTopic": "Kinnita teema",
+    "actionUnpinTopic": "Eemalda teema kinnitus",
+    "actionRetireTopic": "Lõpeta teema",
+    "actionRetireSuppression": "Eemalda filter",
+    "chooseOneHint": "Vali üks variant",
+    "actionSetFactPlaces": "Muuda, kust selle kohta uudised tulevad"
+  },
+  "publicationVisits": {
+    "badge_one": "Oled viimase 30 päeva jooksul {{publication}} lehte külastanud üks kord.",
+    "badge_other": "Oled viimase 30 päeva jooksul {{publication}} lehte külastanud {{count}} korda.",
+    "tooltipA11y": "Lugemisajaloost",
+    "tooltipIntro": "Mera jälgib sinu lugemisharjumusi sinu jaoks. See andmestik hoitakse sinu seadmes ja Mera serverid seda kunagi ei näe.",
+    "tooltipLink": "Vaata kogu oma lugemisajalugu siit."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Salvestatud",
+    "removedToastTitle": "Eemaldatud",
+    "saveAction": "Salvesta",
+    "removeAction": "Eemalda salvestatutest",
+    "savedToastMessage": "Lisatud hiljem lugemiseks",
+    "removedToastMessage": "Eemaldatud salvestatutest",
+    "emptyTitle": "Midagi pole veel salvestatud",
+    "archiveAction": "Arhiveeri",
+    "moveToArchive": "Teisalda arhiivi",
+    "moveToReadLater": "Teisalda hiljem lugemiseks",
+    "movedToArchive": "Teisaldatud arhiivi",
+    "movedToReadLater": "Teisaldatud hiljem lugemiseks",
+    "archivedToastMessage": "Lisatud arhiivi",
+    "removeShort": "Eemalda"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Vaja on uuendust",
+    "updateRequiredBody": "Palun uuenda Mera uusimale versioonile, et jätkata.",
+    "updateCta": "Uuenda"
+  },
+  "feedback": {
+    "submitButtonLabel": "Saada",
+    "cancelButtonLabel": "Tühista",
+    "messageLabel": "Kirjeldus",
+    "messagePlaceholder": "Mis viga on? Mida sa ootasid?",
+    "isRequiredLabel": "(kohustuslik)",
+    "successMessageText": "Aitäh tagasiside eest!",
+    "addScreenshotButtonLabel": "Lisa ekraanipilt",
+    "removeScreenshotButtonLabel": "Eemalda ekraanipilt",
+    "captureScreenshotButtonLabel": "Tee ekraanipilt",
+    "errorTitle": "Viga",
+    "formError": "Palun täida kõik kohustuslikud väljad.",
+    "captureScreenshotError": "Ekraanipildi tegemine ebaõnnestus.",
+    "genericError": "Tagasisidet ei saanud saata ootamatu vea tõttu."
+  },
+  "observability": {
+    "title": "Vaatlemine",
+    "noteTitle": "Sinu andmed sinu seadmes",
+    "noteBody": "See ekraan loeb Mera seadmesisest andmebaasi otse. See on andmestik, mis koostab sinu voo, ja siin on see nähtav silumise ja kontrolli jaoks. Mera serverid ei salvesta sinu fakte, lugemisajalugu ega neist koostatud soovitusi.",
+    "noteExceptions": "Erandid: sinu konto profiil (sisselogimine, tellimus, teavitused, keel) sünkroonitakse sinu Mera kontoga, Mera tiimile saadetud vastused jäävad sinna koos kontoga ja kui pilve-AI on sisse lülitatud, krüpteeritakse sinu faktid enne hindamiseks ja teemakontrolliks saatmist sellel seadmel.",
+    "noteFooter": "Siinsed väärtused on toorandmed ja diagnostilised. Voo read kustuvad iseenesest 48 tunni pärast. Saad oma fakte, voo vahemälu ja vaatamisajalugu kustutada jaotisest Halda andmeid.",
+    "articles": "Artiklid",
+    "relevant": "Asjakohased",
+    "unscored": "Hindamata",
+    "scheduler": "Ajastaja",
+    "dbTables": "Sinu andmed",
+    "table": "",
+    "rowsStatus": "Arv",
+    "schedulerTasks": "Taustaülesanded",
+    "task": "Ülesanne",
+    "status": "Olek",
+    "lastRun": "Viimane käivitus",
+    "progress": "Edenemine",
+    "noTasksYet": "Ülesandeid pole veel registreeritud",
+    "feed": "Uudisvoog",
+    "feedFunnel": "Voo lehter",
+    "protocol": "Seadmesisene AI",
+    "system": "Süsteem",
+    "settings": "Seaded",
+    "noSettings": "Seadeid pole",
+    "notLoaded": "Pole laaditud",
+    "never": "Mitte kunagi",
+    "running": "{{count}} käib",
+    "failed": "{{count}} ebaõnnestus",
+    "pending": "{{count}} ootel"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} / {{total}} rida · {{cols}} veergu",
+    "rowsAndCols": "{{rows}} rida · {{cols}} veergu",
+    "tableEmpty": "Tabel on tühi",
+    "loadMore": "Lae järgmised {{count}}",
+    "allRowsLoaded": "Kõik {{count}} rida on laaditud"
+  },
+  "sync": {
+    "fetchingTopics": "Otsin teemade järgi tänaseid uudiseid…",
+    "checkingForUpdates": "Kontrollin uuendusi…",
+    "downloadingArticles": "Laadin artikleid alla…",
+    "savingArticles": "Salvestan artikleid…",
+    "analyzingRelevance": "Analüüsin asjakohasust…",
+    "upToDate": "Sinu voog on ajakohane",
+    "waitingForConnection": "Ootan ühendust…",
+    "serverUnavailable": "Server pole saadaval, proovin varsti uuesti.",
+    "sessionExpired": "Sessioon aegus, palun logi uuesti sisse.",
+    "noTopics": "Lisa teemad, et näha oma uudiseid",
+    "storageFull": "Vabasta seadme mälu ja proovi uuesti.",
+    "syncFailed": "Uusimat sisu ei õnnestunud laadida. Värskendamiseks tõmba alla."
+  },
+  "personaAudit": {
+    "title": "Muudatused su profiilis",
+    "empty": "Muudatusi pole veel. Kui Mera su profiili häälestab, ilmub iga muudatus siia.",
+    "revertedBadge": "Tagasi võetud",
+    "revertConfirmTitle": "Kas võtame selle muudatuse tagasi?",
+    "revertConfirmBody": "See viib su profiili tagasi olekusse enne muudatust.",
+    "revertConfirmCta": "Võta tagasi",
+    "revertSuccessTitle": "Muudatus võeti tagasi",
+    "revertSuccessBody": "Su profiil on jälle nii, nagu oli.",
+    "revertFailedTitle": "Tagasivõtmine ei õnnestunud",
+    "revertFailedBody": "Seda muudatust ei saa praegu tagasi võtta.",
+    "sources": {
+      "nudge": "Soovitus",
+      "chat": "Vestlus",
+      "feedback": "Tagasiside",
+      "digest": "Kokkuvõte",
+      "slider": "Käsitsi",
+      "migration": "Seadistus",
+      "user": "Sina",
+      "llm": "Tuvastatud automaatselt",
+      "unknown": "Süsteem"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Teema kaalu muudetud",
+      "setFactWeight": "Huvi kaalu muudetud",
+      "setLocationWeight": "Asukoha kaalu muudetud",
+      "addTopic": "Teema lisatud",
+      "addNegativeTopic": "Teema vaigistatud",
+      "retireTopic": "Teema eemaldatud",
+      "suppressTopic": "Teema peidetud",
+      "addSuppression": "Filter lisatud",
+      "setHighPriority": "Prioriteet määratud",
+      "setPublicationPref": "Väljaande eelistus",
+      "nudgeSubscribePublication": "Väljaande soovitus",
+      "nudgeBrowseRelated": "Seotud teema soovitus",
+      "reassignTopic": "Teema ümber määratud",
+      "mergeFacts": "Huvid ühendatud",
+      "revertChange": "Muudatus võeti tagasi",
+      "unknown": "Profiili muudatus",
+      "hygieneDeleteFact": "Huvi eemaldatud",
+      "addLocation": "Asukoht lisatud",
+      "deleteLocation": "Asukoht eemaldatud",
+      "retireSuppression": "Filter eemaldatud",
+      "setSourceScopePref": "Allika ulatust muudetud",
+      "migrateFact": "Huvi üle viidud",
+      "setScoringOverride": "Uudiste järjestamist häälestatud",
+      "setFactPlaces": "Uudiste allika muudetud",
+      "setFactNewsStopped": "Huvi uudised peatatud"
+    },
+    "summary": {
+      "added": "Lisatud {{name}}",
+      "removed": "Eemaldatud {{name}}",
+      "muted": "{{name}} vaigistatud",
+      "countsMore": "{{name}} loeb rohkem",
+      "countsLess": "{{name}} loeb vähem",
+      "pinned": "{{name}} kinnitatud",
+      "unpinned": "{{name}} kinnitus eemaldatud",
+      "notInterested": "{{name}} ei huvita",
+      "showingAgain": "Näitan jälle {{name}}",
+      "moreFrom": "Rohkem: {{name}}",
+      "cleared": "{{name}} seade tühjendatud",
+      "moreSourcesFrom": "Rohkem allikaid: {{name}}",
+      "fewerSourcesFrom": "Vähem allikaid: {{name}}",
+      "clearedSourcesFrom": "{{name}} allikate seade tühjendatud",
+      "carriedOver": "{{name}} üle viidud",
+      "undone": "Tagasi võetud: {{change}}",
+      "placesSet": "{{name}} uudiste allikad muudetud",
+      "newsStopped": "{{name}} uudised peatatud",
+      "preferred": "{{name}} määratud eelistatuks",
+      "notPreferred": "{{name}} määratud mitte eelistatuks",
+      "preferredSourcesFrom": "{{name}} allikad määratud eelistatuks"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Häälesta Mera oma maitse järgi",
+    "notificationBody": "Mera seadme-sisene järjestus läks hiljuti {{count}} korda oma enda hinnanguga vastuollu. Kalibreeri uuesti, et erinevus kaoks.",
+    "recalibrateChip": "Kalibreeri kohe uuesti",
+    "chatIntro": "Olen viimasel ajal oma uudiste järjestamist kahtluse alla seadnud. Kas kalibreerin uuesti, et mu hinnang sobiks paremini sinu maitsega? Vajuta \"Kalibreeri kohe uuesti\" ja häälestan selle. Seda saab alati tagasi võtta.",
+    "confirmChip": "Kalibreeri kohe uuesti",
+    "runningBody": "Kalibreerin su järjestust uuesti…",
+    "successTitle": "Kalibreeritud uuesti",
+    "successBody": "Häälestasin oma järjestuse paremini sinu maitsele vastavaks.",
+    "noChangeBody": "Su järjestus näib juba hästi häälestatud. Muudatusi pole vaja.",
+    "failedBody": "Praegu ei õnnestunud kalibreerimist lõpetada. Proovin hiljem uuesti.",
+    "actionRecalibrate": "Häälesta asjakohasuse hindamine uuesti"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Kas mitte kunagi näidata seda väljaannet?",
+    "confirmMuteBody": "Sa ei näe enam artikleid väljaandelt {{publication}}. Seda saab igal ajal tagasi võtta.",
+    "undoneTitle": "Muudatus võeti tagasi",
+    "followStory": "Jälgi seda lugu",
+    "confirmMuteBodyUnnamed": "Sa ei näe enam selle väljaande artikleid. Seda saab igal ajal tagasi võtta.",
+    "menu": {
+      "title": "Mis selle looga viga on?",
+      "again": "Veel midagi?",
+      "pickAnother": "Vali mõni muu põhjus või puuduta nuppu Valmis.",
+      "factSubtitle": "Mera näitas seda, sest: {{fact}}",
+      "rowProfile": "Minu profiil vajab muutmist",
+      "rowNotAbout": "See lugu ei käsitle teemat \"{{fact}}\"",
+      "rowPlace": "Vale koht minu jaoks",
+      "rowSite": "Probleem saidiga {{site}}",
+      "profileTitle": "Mis peaks teema \"{{fact}}\" juures muutuma?",
+      "mattersLess": "See on mulle nüüd vähem oluline",
+      "detailsWrong": "Minu andmed on valed või aegunud",
+      "lessTitle": "Kui palju uudiseid teemal \"{{fact}}\"?",
+      "showLess": "Näita selle kohta vähem",
+      "onlyBig": "Näita selle kohta ainult suuri uudiseid",
+      "stopNews": "Lõpeta uudised selle kohta",
+      "placeTitle": "Kust peaksid teemal \"{{fact}}\" uudised tulema?",
+      "placeNote": "See lugu pärineb saidilt {{site}}, mis asub riigis {{country}}.",
+      "anyCountry": "Mistahes riik sobib",
+      "placeOnly": "Ainult {{place}}",
+      "chooseCountry": "Vali riik",
+      "willRecheck": "Mera kontrollib seda uuesti",
+      "siteTitle": "Saidist {{site}}",
+      "paywalled": "Ma ei saa seda lugeda, see on tasulise müüri taga",
+      "noTrust": "Ma ei usalda seda",
+      "trustTitle": "Sa ei usalda saiti {{site}}",
+      "trustNever": "Ära kunagi näita saiti {{site}}",
+      "hardToUse": "Sait on raske kasutada",
+      "reportTitle": "Kas teavitada Mera Labsit ka saidist {{site}}?",
+      "reportYes": "Jah, saada Mera Labsile",
+      "reportNo": "Aitäh, ei",
+      "reportFootnote": "Saadetakse ainult sait ja sinu põhjus. Midagi sinu kohta ei saadeta.",
+      "alsoTell": "Räägi ka Mera Labsile",
+      "tellMera": "Räägi Meraga",
+      "tellRoot": "Ütle oma sõnadega",
+      "tellProfile": "Räägi Meraga, mis muutus",
+      "tellPlace": "Nimeta linn, osariik või riik",
+      "tellSite": "Räägi Meraga, mis saidiga valesti läks",
+      "tellTrust": "Räägi Meraga, miks sa seda ei usalda",
+      "tellReport": "Lisa midagi Mera Labsile",
+      "answerMistake": "Märgitud kui Mera viga",
+      "answerA11y": "{{row}}, vastatud: {{answer}}",
+      "iconLabel": "Mis selle looga valesti on?",
+      "iconGiven": "Tagasiside antud",
+      "toastSaved": "Tagasiside salvestatud",
+      "prefillIntro": "Mera näitas mulle lugu, mis ei sobi.",
+      "prefillWhat": "Mis läks valesti: {{reason}}",
+      "prefillStory": "Lugu saidilt: {{site}}, {{country}}, keeles {{language}}.",
+      "prefillChecked": "Kontrollis: {{scorer}}",
+      "scorerPhone": "see telefon",
+      "scorerCloud": "Mera pilv",
+      "sheetHint": "Täitsime selle sinu eest. Muuda, mida tahad, ja puuduta nuppu Saada.",
+      "sheetWhat": "Mis juhtus",
+      "sheetNot": "Ei sisalda lugu ennast, sinu fakte ega sinu kontot.",
+      "toastChanges_one": "{{count}} muudatus salvestatud",
+      "toastChanges_other": "{{count}} muudatust salvestatud",
+      "toastMistakes_one": "Mera viga märgitud",
+      "toastMistakes_other": "{{count}} Mera viga märgitud",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Vähem selle kohta",
+      "answerBigOnly": "Ainult suured uudised",
+      "answerStopped": "Selle kohta uudiseid enam ei ole",
+      "answerPaywalled": "Tasulise müüri taga",
+      "answerSent": "{{answer}} · Saadetud Mera Labsile",
+      "toastMistakeCount_one": "{{count}} viga märgitud",
+      "toastMistakeCount_other": "{{count}} viga märgitud",
+      "prefillReasonNotAbout": "Lugu ei sobi huviga, mille alusel seda näidati",
+      "prefillStoryNoLanguage": "Lugu saidilt: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Lugu saidilt: {{site}}, keeles {{language}}.",
+      "prefillStorySiteOnly": "Lugu saidilt: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Teemad, mida jälgin",
+    "loading": "Laadin teemasid…",
+    "generating": "Genereerin teemasid…",
+    "generateMore": "Genereeri rohkem",
+    "generatingMore": "Genereerin…",
+    "save": "Salvesta",
+    "discard": "Loobu",
+    "discardConfirm": "Jah, loobu",
+    "discardWarning": "See eemaldab fakti ja kõik selle teemad. Seda ei saa tagasi võtta.",
+    "saveAll": "Salvesta kõik ({{count}})",
+    "discardAll": "Loobu kõigist",
+    "discardAllWarning_one": "See eemaldab {{count}} fakti ja kõik selle teemad. Seda ei saa tagasi võtta.",
+    "discardAllWarning_other": "See eemaldab {{count}} fakti ja kõik nende teemad. Seda ei saa tagasi võtta.",
+    "delete": "Eemalda teema",
+    "undo": "Võta tagasi",
+    "settledTitle": "Teemad salvestatud",
+    "settledSummary": "Selle fakti jaoks on aktiivseid teemasid: {{count}}.",
+    "discardedTitle": "Loobutud",
+    "discardedSummary": "See fakt ja selle teemad eemaldati.",
+    "resolveBeforeContinuing": "Enne jätkamist vali tegevus."
+  },
+  "factChoice": {
+    "titleSingle": "Kas lisada see su isiksusesse?",
+    "titleChoose": "Mida sa silmas pidasid?",
+    "add": "Lisa",
+    "dismiss": "Jäta vahele",
+    "dismissedTitle": "Ei lisatud",
+    "dismissedSummary": "Midagi ei salvestatud. Ütle Merale, mida sa silmas pidasid, ja ta proovib uuesti.",
+    "expired": "See on varasemast vestlusest, seega seda ei saa enam lisada.",
+    "resolveBeforeContinuing": "Enne jätkamist vali tõlgendus või puuduta nuppu Jäta vahele.",
+    "addAll": "Lisa kõik ({{count}})",
+    "skipAll": "Jäta kõik vahele",
+    "addAllA11y": "Lisa kõik {{count}} soovitust",
+    "skipAllA11y": "Jäta kõik {{count}} soovitust vahele",
+    "titleReplace": "Kas asendada see fakt?",
+    "replace": "Asenda",
+    "replacesLabel": "Asendab",
+    "replacesTopics_one": "ja selle 1 teema",
+    "replacesTopics_other": "ja selle {{count}} teemat",
+    "replacesNoUndo": "Asendamine eemaldab vana fakti ja selle teemad. Seda ei saa tagasi võtta.",
+    "replacesLoading": "Vaatan, mida see asendab",
+    "replacesUnavailable": "Mera ei saa praegu näidata, mida see eemaldaks. Proovi hetke pärast uuesti.",
+    "keepBoth": "Hoia mõlemad",
+    "titleAlsoAdd": "Kas lisada ka see?",
+    "pendingHint": "Vali ülalt variant või kirjuta oma vastus.",
+    "overlapsLabel": "Kattub",
+    "overlapsReplaceNote": "Asendamine eemaldab selle ja selle teemad.",
+    "replaceAll": "Asenda kõik",
+    "keepAll": "Hoia kõik",
+    "replaceAllA11y": "Asenda kõigi {{count}} soovitusega",
+    "keepAllA11y": "Hoia oma faktid ja lisa kõik {{count}} soovitust"
+  },
+  "conflict": {
+    "title": "Võimalik vastuolu",
+    "newLabel": "Uus",
+    "existingLabel": "Olemasolev",
+    "keepBoth": "Hoia mõlemad",
+    "keepBothPreview": "Mõlemad faktid jäävad sinu profiili.",
+    "replaceOld": "Asenda vana",
+    "replaceOldPreview": "Eemaldab: {{statement}}",
+    "merge": "Ühenda üheks",
+    "mergePreview": "Üks fakt: {{statement}}",
+    "dismiss": "Loobu",
+    "dismissPreview": "Muudatusi ei tehta.",
+    "mergeEditLabel": "Muuda ühendatud faktit",
+    "mergePlaceholder": "Ühendatud väide",
+    "mergeCancel": "Tühista",
+    "mergeApply": "Rakenda ühendamine",
+    "statusKeptBoth": "Mõlemad faktid jäid alles",
+    "statusReplaced": "Vana fakt asendati",
+    "statusMerged": "Ühendati üheks faktiks",
+    "statusDismissed": "Loobutud"
+  },
+  "hygiene": {
+    "notificationTitle": "Kas korrastame su profiili?",
+    "notificationBody_one": "Mera leidis su profiilist {{count}} korrastamise.",
+    "notificationBody_other": "Mera leidis su profiilist {{count}} korrastamist.",
+    "reviewChip": "Vaata üle",
+    "accept": "Nõustu",
+    "reject": "Loobu",
+    "effectTooBroad": "Vähendab selle fakti kaalu, et see tooks vähem teemavälisi lugusid.",
+    "effectStaleTopic": "Eemaldab selle vaikse teema.",
+    "effectStaleFact": "Eemaldab selle fakti. Ükski selle teemadest pole enam aktiivne.",
+    "effectIncoherentTopics": "Asendab need teemad selle fakti jaoks sobivamatega.",
+    "appliedTitle": "Korrastus rakendatud",
+    "appliedBody": "Su profiil on korrastatud. Muudatused näed muutelogist.",
+    "applyFailedTitle": "Korrastust ei õnnestunud rakendada",
+    "applyFailedBody": "Proovi palun hiljem uuesti.",
+    "effectLocationConflict": "Jätab uuema koha alles ja eemaldab vanema.",
+    "keepBoth": "Hoia mõlemad",
+    "merge": "Ühenda",
+    "mergeNote": "Ühendamine eemaldab teise fakti. Seda ei saa tagasi võtta.",
+    "titleDuplicate": "Kaks fakti ütlevad peaaegu sama asja",
+    "titleIncoherentTopics": "Osa teemadest ei sobi sellele faktile",
+    "titleLocationConflict": "Kaks kohta on vastuolus",
+    "titleStaleFact": "Faktil pole enam aktiivseid teemasid",
+    "titleStaleTopic": "Teema on vaikseks jäänud",
+    "titleTooBroad": "Üks fakt toob liiga palju",
+    "titleFollowInstead": "Lugu, mida jälgida",
+    "effectFollowInstead": "Jälgitavad lood on tasuta ja neid ei loe tehisintellekt.",
+    "keepFact": "Hoia see faktina",
+    "followInsteadTopicMoves": "Uued artiklid teemal {{topic}} lähevad jälgitavate lugude alla, mitte sinu voogu.",
+    "followInsteadFactGoes": "{{fact}} lahkub sinu profiilist ja seda ei saa tagasi võtta. Uued artiklid teemal {{topic}} lähevad jälgitavate lugude alla.",
+    "followInsteadDoneTitle": "Jälgid teemat {{topic}}",
+    "followInsteadDoneBody": "Uued artiklid jõuavad jälgitavate lugude alla.",
+    "followInsteadNotificationTitle": "Lugu, mida jälgida",
+    "followInsteadNotificationBody": "Mera leidis midagi, mis sobib jälgitavate lugude alla.",
+    "summary": {
+      "duplicate": "{{fact}} kordab {{other}}",
+      "locationConflict": "{{fact}} ja {{other}} nimetavad erinevaid kohti",
+      "staleFact": "{{fact}} ei oma enam aktiivseid teemasid",
+      "tooBroad": "{{fact}} on väga lai",
+      "incoherentTopics_one": "{{fact}} all olev {{count}} teema ei sobi sellele: {{topics}}",
+      "incoherentTopics_other": "{{fact}} all olevad {{count}} teemat ei sobi sellele: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" täidab su voogu. Kas jälgid seda loona?",
+      "followInsteadNoStake": "Teemal {{topic}} on palju uudiseid, aga need ei muuda sinu jaoks midagi, seetõttu su voog neid vahele jätab. Kas jälgid seda loona, et näha kõike?",
+      "staleTopicNoFeed_one": "Teemalt {{topic}} pole su voogu viimase nädala jooksul midagi jõudnud ({{count}} nädal). See tuli su profiilist: {{fact}}. Kas eemaldame?",
+      "staleTopicNoFeed_other": "Teemalt {{topic}} pole su voogu viimase {{count}} nädala jooksul midagi jõudnud. See tuli su profiilist: {{fact}}. Kas eemaldame?"
+    }
+  },
+  "locations": {
+    "title": "Kohad",
+    "empty": "Lisa kohad, mis sulle korda lähevad",
+    "add": "Lisa koht",
+    "addFirst": "Lisa koht",
+    "addTitle": "Lisa koht",
+    "addManualTitle": "Lisa käsitsi",
+    "searchPlaceholder": "Otsi linna",
+    "searchCountries": "Otsi riike",
+    "noMatches": "Sobivaid kohti ei leitud",
+    "searchUnavailable": "Otsing ei tööta praegu: proovi hetke pärast uuesti.",
+    "addManuallyCta": "Ei leia? Lisa käsitsi",
+    "cityLabel": "Linn",
+    "cityPlaceholder": "Sisesta linna nimi",
+    "countryLabel": "Riik",
+    "selectCountry": "Vali riik",
+    "roleLabel": "Mis see koht sulle on?",
+    "weightLabel": "Kui palju peaks see su voogu kujundama?",
+    "change": "Muuda",
+    "saveCta": "Salvesta koht",
+    "until": "Kuni {{date}}",
+    "roles": {
+      "home": "Kodu",
+      "travel": "Reisimine",
+      "family": "Perekond",
+      "partnerFamily": "Partneri perekond",
+      "interest": "Huvi",
+      "work": "Töö"
+    },
+    "weight": {
+      "low": "Madal",
+      "medium": "Keskmine",
+      "high": "Kõrge"
+    },
+    "toastUpdatedTitle": "Olemasolev koht uuendatud",
+    "toastUpdatedBody": "See koht oli juba salvestatud, nii et uuendasime selle.",
+    "saveFailedTitle": "Kohta ei õnnestunud salvestada",
+    "saveFailedBody": "Palun proovi uuesti.",
+    "deleteConfirmTitle": "Kas eemaldada see koht?",
+    "deleteConfirmBody": "See ei mõjuta enam sinu voogu ega ilmu jaotises Maailm.",
+    "deleteFailedTitle": "Kohta ei õnnestunud eemaldada",
+    "deleteFailedBody": "Palun proovi uuesti.",
+    "footnote": "Kui palju kohalikke uudiseid iga koht toob. Koha saad eemaldada või ümber nimetada menüüst •••.",
+    "intro": "Kohad tulevad sinu faktidest. Lisa uus siit või ütle Merale, kuidas koht sinuga seondub.",
+    "menuA11y": "Valikud: {{place}}",
+    "relabel": "Muuda nime",
+    "remove": "Eemalda",
+    "useForWeather": "Kasuta ilma jaoks"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategooria",
+      "event_type": "Loo liik",
+      "entity": "Inimene või asi",
+      "place": "Koht",
+      "publication": "Allikas",
+      "topic": "Teema"
+    },
+    "cardExemptLabel": "Filtreerisid \"{{filter}}\". Näitame seda, sest see on suur uudis"
+  },
+  "headlineDepth": {
+    "title": "Esiletõstetud pealkirjad",
+    "subtitle": "Mitu lugu Mera sulle loeb",
+    "intro": "Mera loeb iga jaotise suurimad lood ja valib välja need, mis on sulle olulised. Tõsta jaotist, et näha rohkem, või lase sel madalamal olla, et asi oleks kompaktne.",
+    "worldwide": "Üleilmne",
+    "optionLabel": "Top {{n}}",
+    "usingDefault": "Kasutan standardset {{n}}.",
+    "customised": "Muudetud standardsest {{n}}. Vali uuesti {{n}}, et naasta.",
+    "saveFailedTitle": "Seda ei õnnestunud salvestada",
+    "saveFailedBody": "Sinu muudatust ei salvestatud. Proovi uuesti."
+  },
+  "profile": {
+    "updatingAllFacts": "Uuendan kõiki fakte",
+    "pleaseWait": "Palun oota"
+  },
+  "facts": {
+    "screenTitle": "Faktid",
+    "screenSubtitle": "Sinu profiil on selle jaoks, mis sind mõjutab. Kõik muu jälgi lihtsalt. Puuduta faktit, et näha selle teemasid ja lugusid.",
+    "addFact": "Lisa fakt",
+    "page": {
+      "edit": "Muuda",
+      "howMuch": "Kui palju see loeb",
+      "impactfulEmpty": "Selle fakti kohta pole viimase 48 tunni jooksul veel lugusid.",
+      "impactfulHint": "Lood, mille Mera valis sulle selle fakti tõttu.",
+      "menuA11y": "Muuda või kustuta see fakt",
+      "new": "Uus",
+      "nextInterest": "Järgmine fakt",
+      "reach_one": "{{count}} lugu viimase 48 tunni jooksul",
+      "reach_other": "{{count}} lugu viimase 48 tunni jooksul",
+      "recentTab": "Hiljutised artiklid",
+      "removeChipA11y": "Eemalda {{text}}",
+      "showLessHint": "Mera näitab nende kohta vähem lugusid. Eemalda üks, et see naaseks endisele kujule.",
+      "showLessOf": "Näita vähem",
+      "showLessPlaceholder": "Lisa teema",
+      "stillLooking": "Mera otsib veel teemasid",
+      "storyCount_one": "{{count}} lugu",
+      "storyCount_other": "{{count}} lugu",
+      "suggestMore": "Paku rohkem",
+      "title": "Fakt",
+      "topicsTab": "Teemad",
+      "filterAll": "Kõik",
+      "filterSuggested": "Soovitatud",
+      "filterDiscarded": "Kõrvale jäetud",
+      "filterA11y": "Näita lugusid: {{filter}}",
+      "allHint": "Iga lugu, mille see fakt on viimase 48 tunni jooksul leidnud.",
+      "discardedHint": "Leitud selle fakti kaudu ja jäetud sinu voost välja: pole asjakohane, peidetud sinu filtrite järgi või juba loetud.",
+      "discardedEmpty": "Selle fakti kohta pole veel midagi voost välja jäetud.",
+      "deleteTopicA11y": "Kustuta {{topic}}",
+      "deleteTopicTitle": "Kas kustutada teema?",
+      "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Sinu igapäevane voo häälestus on valmis",
+    "notificationBody": "Mera vaatas üle su hiljutised meeldimised ja mittemeeldimised ning koostas {{count}} muudatust.",
+    "reviewChip": "Vaata plaani üle",
+    "cardTitle": "Igapäevane voo häälestus",
+    "cardSubtitle": "Vaata muudatused üle ja rakenda need, millega nõustud.",
+    "autoSection": "Häälestused",
+    "reviewSection": "Vajab sinu sisendit",
+    "conflictsLabel": "Mõjutab ka lugusid, mis sulle meeldisid:",
+    "apply": "Rakenda plaan",
+    "notNow": "Mitte praegu",
+    "discard": "Hülga plaan",
+    "discardConfirm": "Kas hüljata see plaan? Neid soovitusi enam ei tule.",
+    "discardConfirmYes": "Hülga",
+    "discardConfirmNo": "Jäta alles",
+    "appliedToast": "{{count}} muudatust rakendatud",
+    "appliedTitle": "Voog häälestatud",
+    "empty": "Praegu pole midagi häälestada.",
+    "optionApply": "Rakenda",
+    "optionSkip": "Jäta vahele"
+  },
+  "pin": {
+    "lockTitle": "Mera on lukus",
+    "incorrect": "Vale PIN-kood. Proovi uuesti.",
+    "lockedTryAgain": "Liiga palju katseid. Proovi uuesti {{time}} pärast.",
+    "forgot": "Unustasid PIN-koodi?",
+    "forgotTitle": "Unustasid PIN-koodi?",
+    "forgotBody": "Logi oma kontoga uuesti sisse, et seada uus PIN-kood.",
+    "forgotOffline": "PIN-koodi lähtestamiseks on vaja internetiühendust, et saata sisselogimiskood. Ühenda internetiga ja proovi uuesti.",
+    "forgotConfirm": "Logi uuesti sisse",
+    "setupTitle": "Vali 4-kohaline PIN-kood",
+    "setupSubtitle": "Seda kasutad Mera avamiseks sellel telefonil.",
+    "confirmTitle": "Sisesta see uuesti",
+    "mismatch": "PIN-koodid ei klappinud. Alusta uuesti.",
+    "startOver": "Alusta uuesti"
+  },
+  "security": {
+    "requirePinTitle": "Nõua PIN-koodi",
+    "lockEnabledTitle": "PIN-koodiga lukustus on sees",
+    "lockEnabledDescription": "Mera avamisel pead sisestama oma PIN-koodi.",
+    "lockDisabledTitle": "PIN-koodiga lukustus on väljas",
+    "lockDisabledDescription": "Mera avaneb ilma PIN-koodita. Sinu PIN-kood on eemaldatud.",
+    "changePin": "Muuda PIN-koodi",
+    "verifyCurrentTitle": "Sisesta praegune PIN-kood",
+    "verifyCurrentSubtitle": "Jätkamiseks kinnita oma praegune PIN-kood",
+    "pinChangedTitle": "PIN-kood uuendatud",
+    "pinChangedDescription": "Sinu PIN-kood on muudetud.",
+    "blurImagesTitle": "Hägusta pildid"
+  },
+  "display": {
+    "screenTitle": "Kuvar",
+    "sectionText": "Tekst",
+    "sectionVisuals": "Visuaalid",
+    "textSizeTitle": "Teksti suurus",
+    "textSizeDescription": "Rakendub telefoni enda teksti suuruse peale.",
+    "textSizePreviewHeadline": "Turud stabiliseeruvad, kui läbirääkimised jätkuvad",
+    "textSizePreviewBody": "Lühike näidistekst valitud suuruses.",
+    "textSizeA11y": "Teksti suurus, {{label}}",
+    "textSizeStepCompact": "Kompaktne",
+    "textSizeStepDefault": "Vaikimisi",
+    "textSizeStepLarge": "Suur",
+    "textSizeStepLarger": "Suurem",
+    "sectionStartup": "Kui Mera avaneb",
+    "startupTabA11y": "Avakaart, {{label}}",
+    "liteModeTitle": "Kergrežiim",
+    "liteModeDescription": "Rahulikumad taustad ja vähem efekte. Kergem vanematele telefonidele ja akule.",
+    "appearanceDark": "Tume",
+    "appearanceHint": "Algab nii, nagu telefon on seadistatud. Sinu valik jääb meelde.",
+    "appearanceLight": "Hele",
+    "appearanceTitle": "Välimus",
+    "blurHint": "Pehmendab artiklipilte kogu rakenduses.",
+    "minimapHint": "Lühikeste joonte riba Voo vasakul servas: valged kaardid, mis oled näinud, oranžid uued. Lohista, et hüpata.",
+    "minimapTitle": "Voo minikaart",
+    "openOn": "Ava",
+    "sectionFeed": "Voog",
+    "meraButtonTitle": "Mera nupp",
+    "meraButtonHint": "Vali ujuva Mera nupu värv. See jääb heleda ja tumeda režiimi puhul samaks."
+  },
+  "freeTier": {
+    "seePlans": "Vaata pakette"
+  },
+  "consent": {
+    "title": "Enne jätkamist",
+    "body": "Oleme uuendanud kasutustingimusi ja privaatsuspoliitikat. Palun vaata need üle ja nõustu, et Mera kasutamist jätkata.",
+    "termsLink": "Kasutustingimused",
+    "privacyLink": "Privaatsuspoliitika",
+    "accept": "Nõustu ja jätka",
+    "accepting": "Salvestan…",
+    "errorDescription": "Palun kontrolli ühendust ja proovi uuesti.",
+    "retry": "Proovi uuesti",
+    "welcomeBody": "Puuduta nuppu \"Nõustu ja jätka\", et nõustuda meie kasutustingimuste ja privaatsuspoliitikaga.",
+    "deviceNotice": {
+      "appAttest": "Mera logib sind sisse selle telefoniga. Apple kinnitab, et see on õige Mera rakendus õigel iPhone'il, et peatada võltskontod. Kui sul on konto, hoiame sisselogimise kirjet.",
+      "playIntegrity": "Mera logib sind sisse selle telefoniga. Google kinnitab, et see on õige Mera rakendus õigel Androidi telefonil, et peatada võltskontod. Hoiame sisselogimise kirjet, mitte sinu telefoni ID-d.",
+      "generic": "Mera logib sind sisse selle telefoniga. Kui sul on konto, hoiame selle telefoni sisselogimise kirjet."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Kuidas Mera töötab",
+    "menuTitle": "Õpi Mera kohta",
+    "menuSubtitle": "Lühikesed juhendid selle kohta, kuidas rakendus mõtleb. Alusta kust tahad.",
+    "sectionBasic": "Alusta siit",
+    "sectionAdvanced": "Mine sügavamale",
+    "progress": "{{done}} / {{total}} tehtud",
+    "advancedLockedTitle": "Mine sügavamale",
+    "advancedLockedBody_one": "Lõpeta veel {{count}} juhend, siis avanevad täpsemad.",
+    "advancedLockedBody_other": "Lõpeta veel {{count}} juhendit, siis avanevad täpsemad.",
+    "slideCount_one": "{{count}} kaart",
+    "slideCount_other": "{{count}} kaarti",
+    "completedBadge": "Tehtud",
+    "empty": "Siin pole veel midagi.",
+    "close": "Sulge",
+    "skip": "Jäta vahele",
+    "back": "Tagasi",
+    "next": "Edasi",
+    "done": "Valmis",
+    "continueAnyway": "Jätka siiski",
+    "slideProgress": "Kaart {{current}} / {{total}}",
+    "askMera": "Küsi Mera käest",
+    "chatIntro": "Küsi mult mida tahes selle kohta, kuidas Mera töötab. Ma saan seletada, aga siit ei saa ma midagi muuta.",
+    "hintReveal": "Puuduta igaüht.",
+    "hintRevealSome": "Puuduta vähemalt {{count}}.",
+    "hintChoose": "Vali üks.",
+    "hintSort": "Puuduta kaarti, seejärel puuduta kohta, kuhu see kuulub.",
+    "hintSortPick": "Nüüd puuduta kohta, kuhu see kuulub.",
+    "hintBeforeAfter": "Puuduta, et see ümber pöörata.",
+    "beforeLabel": "Lühike versioon",
+    "afterLabel": "Mis on tegelikult tõene",
+    "sortDone": "Need kõik on paigas.",
+    "chapters": {
+      "facts": {
+        "title": "Sinu faktid kujundavad sinu voo",
+        "subtitle": "Sinu profiil on selle jaoks, mis sind mõjutab. Kõike muud lihtsalt jälgid.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Fakt on üks tõene lause",
+            "body": "Sinu profiil on selle jaoks, mis sind mõjutab, nii et fakt on üks tõene lause sinu elu kohta. \"Ma olen õde.\" \"Ma elan Tartus.\" \"Mul on väike laps.\" Lühike ja tõene. Selles seisnebki kogu mõte.",
+            "ask": "Mis Mera jaoks faktina loeb?"
+          },
+          "where-from": {
+            "headline": "Kust faktid tulevad",
+            "body": "Vormi täitma ei pea kunagi.",
+            "steps": {
+              "0": "Sa räägid Meraga ja see kuulab püsivaid asju.",
+              "1": "Sa ütled otse: \"Kolisin Lissaboni.\"",
+              "2": "Lisad või eemaldad neid ise vahekaardil Sina."
+            }
+          },
+          "to-topics": {
+            "headline": "Faktid saavad teemadeks, mida otsida",
+            "body": "\"Ma olen õde\" muutub otsingufraasideks: haiglate personalikomplekt, õdede palk, tervisepoliitika. Need fraasid lähevad uudiste otsimiseks välja. Seejärel loeb Mera AI, mis tuleb tagasi, sinu faktide valguses ja arvutab välja, mida see sinu jaoks tähendab."
+          },
+          "sort-them": {
+            "headline": "Mis neist on fakt?",
+            "body": "Puuduta kaarti ja seejärel kohta, kuhu see kuulub.",
+            "sort": {
+              "buckets": {
+                "fact": "Fakt",
+                "not-fact": "Pole fakt"
+              },
+              "cards": {
+                "nurse": "Ma olen õde",
+                "utrecht": "Ma elan Utrechtis",
+                "headline": "See rongistreigi lugu",
+                "mood": "Mul on täna igav"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Mõned faktid on olulisemad kui teised",
+            "body": "Vahekaardil You ava oma faktid ja puuduta kõike, mida Mera sinu kohta teab, et tõsta või langetada selle kaalu, sõnastada see ümber või eemaldada. Millegi langetamine on leebem kui kustutamine ja tavaliselt parem esimene samm.",
+            "ask": "Kuidas muuta, kui oluline on üks mu faktidest?"
+          },
+          "your-profile": {
+            "body": "Kõik, mida Mera kasutab selleks, et leida, mis sind mõjutab, ühes kohas. Puuduta igaüht.",
+            "headline": "Sinu profiil",
+            "reveal": {
+              "facts": {
+                "label": "Faktid",
+                "text": "Tõesed read selle kohta, mis sind mõjutab. Igaüks leiab oma teemad."
+              },
+              "places": {
+                "label": "Kohad",
+                "text": "Kus sa elad, töötad ja reisid. Need toovad kohalikke uudiseid ja lisavad oma riigid jaotisse World."
+              },
+              "show-less": {
+                "label": "Näita vähem",
+                "text": "Teemad, mille oled faktist välja lülitanud. Mera näitab nende kohta vähem lugusid."
+              },
+              "sources": {
+                "label": "Allikad",
+                "text": "Väljaanded, mida eelistad, need, mille oled uudisvoost peitnud, ja need, mille eest maksad."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Sinu profiil on selle jaoks, mis sind mõjutab. Kõik muu lihtsalt jälgi.",
+            "headline": "Profiil või lugu?",
+            "reveal": {
+              "follow": {
+                "label": "Mulle meeldib Formula 1",
+                "text": "See sind ei mõjuta, nii et lihtsalt jälgi seda. Jälgimine on tasuta ja piiramatu ning ükski tehisintellekt ei loe jälgitud lugusid."
+              },
+              "profile": {
+                "label": "Ma lähen Monacosse",
+                "text": "See mõjutab sind, nii et see läheb sinu profiili. Mera tehisintellekt loeb uudised selle järgi ja arvutab välja mõju sinu reisile."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Oma voo lugemine",
+        "subtitle": "Siin elavad päeva lood ja siit need liiguvad.",
+        "slides": {
+          "two-lists": {
+            "headline": "Kaks vaadet, üks voog",
+            "body": "Voog näitab lugusid, mille Mera sinu jaoks valis. Pidev voog on üks pikk loend, kõige olulisemad on üleval. Jaotatud voog grupeerib samad lood fakti järgi. Lood, ühe libistuse kaugusel, hoiab alles arenevad lood, mida jälgid.",
+            "ask": "Mis vahe on pideva ja jaotatud voo vahel?"
+          },
+          "nothing-removed": {
+            "headline": "Midagi ei eemaldata kunagi",
+            "body": "Loe kaarti ja see ei kao. See vajub alla. See on üks pidev loend, mitte jaotised, mida eraldavad vaheread. Kui sa edasi kerid, kaardid libisevad vaikselt uuemate alla.",
+            "steps": {
+              "0": "Esiletõstetud: kõik, mida pole veel näinud.",
+              "1": "Järgmised: nähtud, aga avamata.",
+              "2": "Madalaim: juba loetud. Eraldajat ei ole, ainult madalam koht samas loendis."
+            },
+            "beforeAfter": {
+              "before": "Enne lugemist: kaart on üleval koos kõige muuga, mis on uus.",
+              "after": "Pärast lugemist: sama kaart on alles, lihtsalt järjestatud loendis allapoole. Kerides alla saad seda igal ajal uuesti lugeda."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Loetud\" on laiem, kui arvad",
+            "body": "Puuduta vähemalt kahte, et näha, mis loeb.",
+            "reveal": {
+              "open": {
+                "label": "Avamine",
+                "text": "Täisloo avamine loeb, mis pole üllatus."
+              },
+              "dwell": {
+                "label": "Lihtsalt vaatamine",
+                "text": "Ka kaart, mis on ekraanil korralikult poolteist sekundit, loeb. Kiire kerimine mööda ei loe."
+              },
+              "act": {
+                "label": "Tegutsemine",
+                "text": "Pöial üles, salvestamine, loo jälgimine või loo saatmine Merale, kõik loevad loetuna."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Järjekord jääb lugemise ajal paigale",
+            "body": "Mera arvutab järjekorra ainult üks kord, kui avad rakenduse või tõmbad värskendamiseks alla, ja jätab selle siis rahule. Miski ei liigu sinu pöidla all keset loendit."
+          },
+          "why-this-one": {
+            "headline": "Miks just see?",
+            "body": "Igal kaardil on lühike rida, mis selgitab, miks see sinuni jõudis, ja sõna selle kohta, kui oluline see tundub. Kui põhjus tundub vale, on see kõige kasulikum, mida Merale öelda saad.",
+            "ask": "Kust tuleb loo all olev põhjus?"
+          },
+          "quiet-by-design": {
+            "headline": "Tahtlikult vaikne voog",
+            "body": "Mera ei loenda sulle lugemise ajal midagi. Puuduta mõlemat, et näha, kuidas iga vaade jääb vaikseks.",
+            "ask": "Miks voog ei näita, mitu lugu sisse tuli?",
+            "reveal": {
+              "feed": {
+                "label": "Voog",
+                "text": "Mera nupp liigub, kui Mera loeb, ja seisab ülejäänud aja. See on ainus märk, et midagi laaditakse."
+              },
+              "continuous": {
+                "label": "Pidev voog",
+                "text": "Üleval olev Mera ikoon muudab värvi, kui Mera loeb, ja seisab ülejäänud aja. See on ainus märk, et midagi laaditakse."
+              },
+              "sectioned": {
+                "label": "Jaotatud voog",
+                "text": "Samad lood on grupeeritud fakti järgi, igal faktil profiilis oma jaotis, lugemata lood on ees."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Lõpuni jõudmine on okei",
+            "body": "Kui uut pole enam midagi, ütleb Mera seda ja peatub. Ta ei täida loendit täiteainega, et sind kerimas hoida. Kõik juba loetu on allpool alles, kui tahad."
+          }
+        }
+      },
+      "teaching": {
+        "title": "Merale õpetamine",
+        "subtitle": "Kaks pöialt, üks põhjus ja tagasivõtmine.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "Kaks pöialt",
+            "body": "Igal lool on \"Mulle meeldib\" ja \"Mitte minu jaoks\". Need on kiireimad puudutada ja omaette kõige vähem kasulikud."
+          },
+          "bare-thumb": {
+            "headline": "Üksik pöial visatakse ära",
+            "body": "See üllatab inimesi, seega tasub seda selgelt öelda.",
+            "steps": {
+              "0": "Puudutad pöialt.",
+              "1": "Avaneb väike kaart, mis küsib, mis selle taga oli.",
+              "2": "Kui midagi ei ütle, siis ei salvestata midagi."
+            },
+            "ask": "Miks üksik alla pöial ei muuda midagi?"
+          },
+          "the-reason": {
+            "headline": "Põhjus on kasulik osa",
+            "body": "Mis neist tegelikult sinu voogu muudab?",
+            "choose": {
+              "just-thumb": {
+                "label": "Ainult pöial alla",
+                "feedback": "Ei muutu midagi. Mera ei saa öelda, kas see oli teema, allikas või lihtsalt täna."
+              },
+              "thumb-plus-reason": {
+                "label": "Pöial alla ja \"liiga palju sellest jalgpalliklubist\"",
+                "feedback": "Just see. Nüüd on olemas midagi konkreetset, millega tegutseda."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Tagasivõtmine on alati käeulatuses",
+            "body": "Iga tagasisidest tehtud muudatus näitab lühikest kinnitust, mille kõrval on Tagasi võta. Puuduta seda ja on nii, nagu poleks midagi juhtunud."
+          },
+          "it-adds-up": {
+            "headline": "Väikesed parandused on suuremast paremad",
+            "body": "Oma kogu profiili ei pea ühe istumisega parandama. Kaks-kolm aus parandust nädala jooksul viivad voo kaugemale, kui üks pikk istung kunagi.",
+            "ask": "Kui kiiresti mu tagasiside voos näha on?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Sinu privaatsus",
+        "subtitle": "Mis lahkub sellest telefonist ja mis ei lahku kunagi.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Sinu kohta käiv osa hoitakse siin",
+            "body": "Sinu faktid, jälgitavad lood, kohad ja kõik, mida oled lugenud, asuvad selles telefonis. Mera serverid ei hoia koopiat, seetõttu kustutab väljalogimine sinu profiili. Uues telefonis saab Backup selle tagasi tuua."
+          },
+          "what-leaves": {
+            "headline": "Mis tegelikult välja läheb",
+            "body": "Peamised asjad ja miks iga üks välja läheb.",
+            "steps": {
+              "0": "Lühikesed teemafraasid, et lugusid saaks nende järgi sobitada.",
+              "1": "Kuidas sisse logid, milleks on see telefon ja mis plaanil oled.",
+              "2": "Artiklid, mida telefon küsib, ja krüpteeritud tekst, mille Mera saadab lugemiseks, loetakse päeviti, et plaani rakendada."
+            },
+            "ask": "Mida rakendus sinu serveritesse saadab?"
+          },
+          "cloud-is-default": {
+            "headline": "Vaikimisi on krüpteeritud pilv",
+            "body": "Ühe päeva uudiste lugemine nõuab päris palju mõtlemist ja enamik telefone eelistaks seda mitte teha. Seega töötab see töö vaikimisi pilves.",
+            "beforeAfter": {
+              "before": "Versioon, mida meeldiks sulle öelda: su telefon teeb kõik, alati.",
+              "after": "Tegelikult on see tõsi: vaikimisi toimub mõtlemine pilves, krüpteeritult selles telefonis ja avatud ainult suletud enklaavis. Seadme peal töötamine on lüliti, mida saad ümber lülitada. Me pigem ütleme seda, kui laseme sul eeldada."
+            }
+          },
+          "on-device-option": {
+            "headline": "Seadmes, kui tahad",
+            "body": "Ava Seaded, seejärel Mera Protocol, et viia töötlus sellesse telefoni. Tehisintellekt, mis su uudiseid loeb, töötab siis siin pilve asemel. Su teemafraasid lähevad endiselt uudiste toomiseks välja ja sisselogimine vajab endiselt seda telefoni. Esmalt laaditakse alla mudel, see nõuab päris värsket telefoni ja on märgatavalt aeglasem, mistõttu see ei ole vaikimisi."
+          },
+          "what-we-keep": {
+            "headline": "Mida me hoiame alles",
+            "body": "Millisel paketil sa oled. Iga päeva kohta arv artiklitest, mis sulle saadeti, kui palju krüpteeritud teksti Mera sinu eest lugemiseks saatis ja mitme päringuga (tekst ise mitte kunagi), millal jõudsid oma paketi päevase lugemismahuni ning mis päevadel Mera kasutasid, hoitakse 90 päeva. Sinu teavituste ajad, keel ja töötlemise valik. Vastused, mille saatsid Mera meeskonna küsimustele. Sisselogimise kirje selle telefoni kohta, mis kustutatakse koos kontoga. Teemade fraasid salvestatakse ainult nende tekstiga, ilma andmeteta, kes neid küsis, ja kustutatakse neljateist päeva pärast, kui neid ei kasutata.",
+            "ask": "Mida Mera minu kohta oma serverites salvestab?"
+          }
+        }
+      },
+      "following": {
+        "title": "Loo jälgimine",
+        "subtitle": "Hoia üks lugu silme all, kuni see areneb.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Kõige muu, mis sulle meeldib",
+            "body": "Meeskond, kunstnik, valimised, torm. Jälgi seda korra ja uued artiklid kogunevad ühte kohta. Jälgimine on tasuta ja piiramatu ning ükski AI ei loe jälgitud lugusid."
+          },
+          "two-ways-in": {
+            "headline": "Kaks viisi alustamiseks",
+            "body": "Mõlemad viivad samasse kohta.",
+            "steps": {
+              "0": "Artikli juures ava ••• menüü ja puuduta „Jälgi seda lugu“.",
+              "1": "Või puuduta Mera nuppu ja ütle, mida tahad jälgida."
+            },
+            "ask": "Kuidas ma loo jälgima hakkan?"
+          },
+          "pick-the-scope": {
+            "headline": "Kui lai see peaks olema?",
+            "body": "Mera pakub kolme või nelja ulatust ja sina puudutad ühte. Midagi ei jälgita enne, kui seda teed. Mida valiksid kohtuasja puhul?",
+            "choose": {
+              "narrow": {
+                "label": "Ainult see kohtuprotsess",
+                "feedback": "Kitsas ja vaikne. Saad kohtuotsuse ja muud peaaegu mitte midagi."
+              },
+              "medium": {
+                "label": "See kohtuprotsess ja selle ümber käivad edasikaebused",
+                "feedback": "Hea kesktee. Enamik inimesi soovib just seda."
+              },
+              "wide": {
+                "label": "Kogu skandaal, millest see välja kasvas",
+                "feedback": "Lai valik. Saad palju, sealhulgas asju, mis on vaid kaudselt seotud."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Koguneb, ei nurise",
+            "body": "Uued arengud kogunevad loo enda ajajoonele väikese arvuga kõrval. Kui lugu vaikseks jääb, ütleb Mera seda välja, selle asemel et tühja kohta mingi uuendusega täita."
+          },
+          "stop-following": {
+            "headline": "Lõpetamine on üks puudutus",
+            "body": "Ava lugu ja lõpeta jälgimine. Kogutud ajajoon kaob koos sellega, nii et kui tahtsid ainult pausi, arvesta, et see on kustutamine, mitte peatus.",
+            "ask": "Mis saab ajajoonega, kui lõpetan loo jälgimise?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Maailm",
+        "subtitle": "Samad pealkirjad, mis kõik teised saavad.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Tahtlikult sinu kohta mitte",
+            "body": "Maailm on ainus koht, kus Mera sinu profiili ei kasuta. Siin ei hinnata midagi sinu jaoks, põhjusi ei ole ja siin avatud asjadest ei õpita midagi. On ainult see, mida iga riigi toimetused esile tõstavad. Iga loo juures näidatud väljaanne ja järjekord sõltuvad sinu keelest ja lugemisskoorist.",
+            "ask": "Miks Maailm pole isikupärastatud?"
+          },
+          "the-chips": {
+            "headline": "Üks leht riigi kohta",
+            "body": "Mera loob need lehed sinu eest ja sina saad neid muuta.",
+            "steps": {
+              "0": "Maailm tuleb esimesena, kui sa seda ei liiguta.",
+              "1": "Seejärel sinu enda riik ja sinu kohtade riigid ning pärast neid kõik riigid, mille lisasid ise."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Riigi lisamine",
+            "body": "Kust lisad riigi Maailma alla?",
+            "choose": {
+              "places": {
+                "label": "Sinu kohad",
+                "feedback": "Sinu kohad lisavad oma riigid ise. Mis tahes muu riigi puhul vajuta ja hoia Maailma päises lehe nime peal."
+              },
+              "sources": {
+                "label": "Pikk vajutus Maailma lehe nimel",
+                "feedback": "Õige. Vajuta ja hoia lehe nime peal, otsi riik üles ja lisa see."
+              },
+              "settings": {
+                "label": "Seaded",
+                "feedback": "Ei. Seaded on sinu lehe Sina alajaotis ja riike seal pole."
+              }
+            }
+          },
+          "search": {
+            "headline": "Uudiste otsimine",
+            "body": "Maailma päises olev otsinguikoon otsib värskeid pealkirju, umbes viimase kahe päeva omi, mitte arhiivist. See on mõeldud küsimuseks „mis selle asjaga juhtus“, mitte uurimistööks."
+          },
+          "hide-a-chip": {
+            "headline": "Liiga palju riike",
+            "body": "Vajuta ja hoia lehe nime peal ning puuduta riigi juures olevat x-i, et selle leht peita. Kui riik tuleb ühest sinu kohast, jääb koht profiili alles ja kaob ainult leht.",
+            "ask": "Kuidas ma Maailmast riigi lehe eemaldan?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Allikate valimine",
+        "subtitle": "Tärnid, märgid ja allika peitmine sinu voost.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Kus allikad elavad",
+            "body": "Üks ekraan iga väljaande jaoks, mille valisid.",
+            "steps": {
+              "0": "Sina-sakk, siis Allikad.",
+              "1": "Artikli ••• menüüs „Pole eelistatud“ jõustub kohe koos tagasivõtmisega, ja väljaanne ilmub seejärel Allikatesse."
+            },
+            "ask": "Kust ma haldan, milliseid allikaid näen?"
+          },
+          "the-two-badges": {
+            "headline": "On ainult kaks märki",
+            "body": "Puuduta igaüht, et näha, mida see tähendab ja mida selle puudumine ei tähenda.",
+            "reveal": {
+              "government": {
+                "label": "Valitsuse allikas",
+                "text": "Kirjastaja on riigiasutus. Hea teada, kui loed ametlikku avaldust ametliku asja kohta."
+              },
+              "regulator": {
+                "label": "Ametlik asutus",
+                "text": "Regulaator või avalik asutus: terviseamet, transpordi ohutuse komisjon, keskpank."
+              },
+              "everything-else": {
+                "label": "Märki pole üldse",
+                "text": "Kõik muu, mis on peaaegu kõik. See pole kvaliteedihinnang ja selle puudumine ei ütle kirjastaja kohta midagi halba."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Tähista väljaanne",
+            "body": "Ava riik ja igal väljaandel on täht. Täht tõstab selle sinu voos kõrgemale.",
+            "ask": "Mis vahe on eelistatud ja mitte eelistatud vahel?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Mitte eelistatud peidab selle voost",
+            "body": "Märgi väljaanne mitte eelistatuks ja selle lood lahkuvad sinu voost. Maailm ja seotud lood võivad neid ikka näidata. Puuduta iga kaarti ja pane see sinna, kuhu kuulub.",
+            "steps": {
+              "0": "Täht: näidatakse kõrgemal.",
+              "1": "Pole eelistatud: peidetud sinu voost.",
+              "2": "Kumbagi võid Allikates tühistada."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Näidatakse kõrgemal",
+                "gone": "Peidetud sinu voost"
+              },
+              "cards": {
+                "down-arrow": "Täht",
+                "mute": "Pole eelistatud"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Asjade välja filtreerimine",
+        "subtitle": "Kuidas „ei huvita“ tegelikult töötab.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Kolm riiulit ühel ekraanil",
+            "body": "Ekraan „Ei huvita“ hoiab kõike, mida oled Merat palunud tagasi hoida.",
+            "steps": {
+              "0": "Sõnad ja asjad, mille oled peitnud.",
+              "1": "Teemad, mida näed vähem.",
+              "2": "Allikad, mille märkisid mitte eelistatuks."
+            },
+            "ask": "Kust näen kõike, mille olen välja filtreerinud?"
+          },
+          "exact-match": {
+            "headline": "Filter sobitab ühe asja täpselt",
+            "body": "Filtrid pole otsingud. Koha filter sobitab selle koha ja allika filter selle allika. Need võrdlevad täpset väärtust loo ühe väljaga, mis teeb need ettearvatavaks, ja just see teeb järgmise kaardi tähtsaks."
+          },
+          "made-from-a-story": {
+            "headline": "Kust täpsed filtrid tulevad",
+            "body": "Tahad lakata ühest kindlast kohast kuulmast. Mis tegelikult töötab?",
+            "choose": {
+              "type-it": {
+                "label": "Kirjuta koha nimi filtriekraanile",
+                "feedback": "See salvestatakse sõnadena, mitte kohana. Kasulik, aga lõdvem, kui tahtsid."
+              },
+              "from-an-article": {
+                "label": "Ütle seda loo kohta, mida vaatad",
+                "feedback": "Jah. Ütle Merale vestluses või kasuta loo enda tagasisidekaarti. Filter tuletatakse selle loo tegelikust kohast, nii et see sobib täpselt."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Kirjutatud filtrid on sõnad",
+            "body": "Võid ühe käsitsi lisada ja see on tõeliselt kasulik: see püüab fraasi kinni, kus iganes see ilmub. Koht või allikas see olla ei saa, sest käsitsi kirjutatud nimi ei sobiks salvestatuga peaaegu kunagi täpselt."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Mõned kaovad, mõned jäävad",
+            "body": "See sõltub sellest, kui kindlalt seda ütlesid, mitte sellest, kust see tuli.",
+            "beforeAfter": {
+              "before": "Pehme filter, „natuke vähem sellest“, kaob pärast kolmkümmend päeva. Maitsed liiguvad edasi.",
+              "after": "Kindel filter (kõva lüliti, kui lisad filtri käsitsi, või allika vaigistamine) ei aegu üldse ja jääb, kuni eemaldad selle ise."
+            },
+            "ask": "Kas filtreeritud asjad kunagi tagasi tulevad?"
+          }
+        }
+      },
+      "chat": {
+        "title": "Mera-ga rääkimine",
+        "subtitle": "Kiireim viis peaaegu mida tahes muuta.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera on igal lehel",
+            "body": "Ümmargune Mera nupp paremas alanurgas avab vestluse, alustades lehelt, millel oled.",
+            "ask": "Kust leian vestluse Meraga?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Alusta küsimisega, mida see teab",
+            "body": "\"Mida sa minust tead?\" annab sulle nimekirja, millega see tegelikult töötab. See on kiireim viis leida üks vananenud fakt, mis on kuu aega vaikselt sinu voogu moonutanud."
+          },
+          "say-it-plainly": {
+            "headline": "Ütle nii, nagu ütleksid inimesele",
+            "body": "Käsklusi ega süntaksit pole. Puuduta paari näidet.",
+            "steps": {
+              "0": "Sa ütled lihtsalt.",
+              "1": "Mera mõtleb välja, mis seadetega see kokku käib.",
+              "2": "Sa kinnitad või ei kinnita."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "\"Vähem jalgpalli, palun\"",
+                "text": "Mera muudab selle vähendatud teemaks ja näitab sulle muudatust enne, kui see rakendub."
+              },
+              "more-of": {
+                "label": "\"Olen hakanud jalgrattaga sõitma\"",
+                "text": "Sellest saab uus fakt ja mõned asjad, mida otsida."
+              },
+              "moved": {
+                "label": "\"Kolisin Lissaboni\"",
+                "text": "Vana koht eemaldatakse ja uus lisatakse, tavaliselt ühe ettepanekuna, mille kinnitad korra."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Midagi ei juhtu enne, kui puudutad",
+            "body": "Kui Mera otsustab, et midagi peaks muutuma, paneb ta muudatuse kaardile ja peatub. Mis juhtub, kui kirjutad \"jah, tee ära\" selle asemel, et kaarti puudutada?",
+            "choose": {
+              "applies-immediately": {
+                "label": "See rakendab muudatuse",
+                "feedback": "Ei rakenda. Kirjutatud nõusolek siin ei loe. Loeb puudutus."
+              },
+              "waits-for-your-tap": {
+                "label": "Mitte midagi. Kaart ootab endiselt seal",
+                "feedback": "Õige. Kaart pakub tavaliselt ulatuse valikut, mida saad teha ainult sina, seega ootab ta puudutust."
+              }
+            },
+            "ask": "Miks Mera ei rakendanud muudatust, millega nõustusin?"
+          },
+          "written-down": {
+            "headline": "Iga muudatus on kirjas",
+            "body": "Rakendatud muudatused salvestatakse koos sellega, mis enne oli, mis sellest sai ja kust muudatus tuli: vestlusest, tagasisidest, soovitusest või sinult. Midagi, mida Mera sinu profiiliga teeb, ei jää nähtamatuks."
+          },
+          "take-it-back": {
+            "headline": "Enamiku saab ka tagasi võtta",
+            "body": "Logi vaatamiseks ava Seaded, seejärel Mera protokoll, seejärel Persona muutuste logi.",
+            "beforeAfter": {
+              "before": "Kaalumuudatus, lisatud teema või eemaldatud filter: nende juures on Võta tagasi, mis paneb asjad täpselt tagasi sellisena, nagu need olid.",
+              "after": "Mõnda ei saa tagasi võtta ja see öeldakse ka välja: faktide kustutamine koristuse käigus või koha eemaldamine viskab ära selle, mis oleks vaja taastamiseks. Need on logis ilma Võta tagasi nuputa."
+            },
+            "ask": "Kuidas tühistada midagi, mida Mera minu profiilis muutis?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Mera protokolli ekraan",
+        "subtitle": "Mõned lülitid ja see, mida igaüks neist tegelikult teeb.",
+        "slides": {
+          "one-screen": {
+            "headline": "Kus lülitid on",
+            "body": "Mõne puudutusega igast rakenduse kohast.",
+            "steps": {
+              "0": "Sina-vahekaart, seejärel Seaded.",
+              "1": "Mera protokoll."
+            },
+            "ask": "Kus on Mera protokolli ekraan?"
+          },
+          "processing-mode": {
+            "headline": "Töötlusrežiim",
+            "body": "Siin toimub mõtlemine. Puuduta mõlemat.",
+            "reveal": {
+              "cloud": {
+                "label": "Pilv (vaikimisi)",
+                "text": "Sinu andmed krüpteeritakse selles telefonis, avatakse ainult suletud enklaavis ja krüpteeritakse tagasiteel uuesti. Kiire ja töötab igas telefonis. Rakendus ei kontrolli enne iga päringut enklaavi koos kiibitootjaga, mida meie KKK ka avalikult ütleb. Selle kontrolli saad ise käivitada seadetes, jaotises Mera protokoll."
+              },
+              "on-device": {
+                "label": "Seadmes",
+                "text": "AI töötab siin pilve asemel. Sinu teemafraasid lähevad ikka uudiste otsimiseks välja ja salvestatakse ilma nimeta. Esmalt laaditakse alla mudel, see nõuab üsna uut telefoni ja on märgatavalt aeglasem."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Müra lisamine, veel ehitamisel",
+            "body": "Väljamõeldud teemade saatmine koos sinu päris teemadega muudaks telefonist tulevad fraasid raskemini loetavaks ühe inimese portreena. See on Mera protokolli osa, mida veel ehitame: see pole veel valmis, seega seadet pole ja praegu ei lisa miski telefonist saadetavatele asjadele vatti. Parem ütleme seda otse, kui laseme sul eeldada kaitset, mida sul pole."
+          },
+          "web-search": {
+            "headline": "Veebiotsing vestluses",
+            "body": "Vaikimisi sees. Kui see on sees, võib Mera vestluse ajal midagi otsida. Mis telefonist siis lahkub?",
+            "choose": {
+              "whole-question": {
+                "label": "Kogu sinu sõnum",
+                "feedback": "Ei. Ja kui lüliti on väljas, ei pakuta mudelile otsingutööriista üldse, seega ei maksa see midagi."
+              },
+              "search-words-only": {
+                "label": "Ainult otsingusõnad",
+                "feedback": "Õige. Sõnad, mida see otsimiseks valis, ja mitte midagi muud."
+              }
+            },
+            "ask": "Mis lahkub minu telefonist, kui vestluses on veebiotsing sees?"
+          },
+          "the-change-log": {
+            "headline": "Muudatuste logi on ka siin",
+            "body": "Persona muutuste logi on samal ekraanil. Iga muudatus sinu profiilis järjekorras, uusim ees, ja tagasi võetavate juures on Võta tagasi. Kui su voog on kuhugi kummalisse suunda läinud, siis siit näed, millal see juhtus.",
+            "ask": "Kuidas näen, mis on minu profiili muutnud?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Alusta seda artikli ••• menüüst või palu Merat väidet kontrollida. See võtab aega ja punkt Kogu peal annab märku, kui see on valmis.",
+            "headline": "Faktikontroll võtab aega"
+          },
+          "history": {
+            "body": "Ajaloos on loetelu väljaannetest, mida avasid nende endi lehel, ja kui tihti tagasi lähed. See jääb sellesse telefoni.",
+            "headline": "Kus sa lugesid"
+          },
+          "saved": {
+            "body": "Salvestamiseks puuduta mis tahes artiklil järjehoidjat. Salvestatud artiklid jäävad sellesse telefoni, kuni need eemaldad.",
+            "headline": "Salvestatud jääb siia"
+          },
+          "stats": {
+            "body": "Statistika arvestab ainult seda, mida Mera juba selles telefonis hoiab. Selleks ei jälgita midagi.",
+            "headline": "Sinu viimased 30 päeva"
+          }
+        },
+        "subtitle": "Mida salvestad, kontrollid ja avad.",
+        "title": "Sinu kogu"
+      },
+      "welcome": {
+        "title": "Tere tulemast Merasse",
+        "subtitle": "Mis see rakendus on, ühe minutiga.",
+        "slides": {
+          "what": {
+            "headline": "Uudisterakendus, mis algab sinust",
+            "body": "Enamik uudisrakendusi algab uudistest ja loodab, et osa neist sobib. Mera algab sinust ja otsib seejärel lugusid, mis su elu puudutavad."
+          },
+          "not-a-timeline": {
+            "headline": "Mitte ajajoon",
+            "body": "Siin ei ole midagi järjestatud selle järgi, mis on populaarne või mis viimasena saabus. Arva ära, mis järjekorra otsustab.",
+            "choose": {
+              "popular": {
+                "label": "Mida enamik inimesi loeb",
+                "feedback": "Mitte siin. Populaarsus on kellegi teise uudis."
+              },
+              "yours": {
+                "label": "Kui palju see sinu elu puudutab",
+                "feedback": "Just nii. Kõik muu on ainult viigi lahendamiseks."
+              },
+              "newest": {
+                "label": "Mis viimasena saabus",
+                "feedback": "Peaaegu. Uued lood jõuavad küll ülesse, aga just uus olemine ei too ülemist kohta."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Kolm sammu ja see ongi kogu rakendus",
+            "body": "See on tõesti nii lühike.",
+            "steps": {
+              "0": "Ütled mõned tõesed asjad oma elu kohta.",
+              "1": "Mera muudab need asjadeks, mida otsida.",
+              "2": "Ta loeb päeva uudised ja hoiab alles need, mis sind mõjutavad."
+            }
+          },
+          "matching": {
+            "headline": "Sinu elu, mitte su klikid",
+            "body": "Väikelinna õde ja pealinna õde saavad siin erinevaid uudiseid. Mitte seetõttu, et üks neist klõpsas rohkem, vaid seetõttu, et neid tegelikult jõuavad erinevad asjad."
+          },
+          "stays-here": {
+            "headline": "See jääb sellesse telefoni",
+            "body": "Puuduta igat, et näha, mida see tähendab.",
+            "reveal": {
+              "about-you": {
+                "label": "Mida see sinust teab",
+                "text": "Sinu faktid, lood, mida jälgid, ja see, mida oled lugenud, kirjutatakse sellesse telefoni ja jäävad sinna. Mera serverid ei hoia nende koopiat."
+              },
+              "what-leaves": {
+                "label": "Mis tegelikult lahkub",
+                "text": "Lühikesed teemafraasid, nagu \"haigla personal\". Mera serverid salvestavad need ilma nime või kontota, seega ei jää kirja, et fraas tuli sinult."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Valmis, kui sina oled",
+            "body": "Mera küsib sinult paar asja. Valesid vastuseid pole ja võid hiljem midagi muuta."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Tugiteenuse avamine",
+    "supportId": "Toe ID: {{id}}",
+    "copySupportId": "Kopeeri toe ID",
+    "copied": "Kopeeritud",
+    "saveHint": "Salvesta see ID. Toe meeskond leiab sinu konto selle abil üles.",
+    "mailFailedTitle": "Postirakendust ei õnnestunud avada",
+    "mailFailedBody": "Kopeeri meie toe aadress ja saada meile kiri mis tahes postirakendusest.",
+    "copyAddress": "Kopeeri aadress"
+  },
+  "videoPlayer": {
+    "closeA11y": "Sulge video",
+    "openInBrowser": "Ava brauseris",
+    "playbackError": "Videot ei saanud esitada."
+  },
+  "subscriptions": {
+    "searchTooShort": "Sisesta vähemalt 2 tähemärki",
+    "searchInFlight": "Otsin",
+    "searchNoResults": "Meil ei ole seda kirjastajat veel",
+    "searchError": "Otsing ei ole praegu saadaval",
+    "confirmTitle": "Kas tellisid {{publisher}}?",
+    "confirmBody": "Anname {{publisher}} sinu voos rohkem kaalu ja näitame tema kajastust lugudel, mille ta on kirjutanud.",
+    "confirmYes": "Jah, tellin",
+    "confirmNo": "Mitte veel",
+    "added": "{{publisher}} lisati sinu tellimustesse",
+    "removed": "{{publisher}} eemaldati sinu tellimustest",
+    "coversThisStory": "Sinu tellimus katab selle loo.",
+    "subscribeAt": "Telli kirjastajalt {{publisher}}",
+    "opensPublisherSite": "Avab kirjastaja {{publisher}} oma lehe"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Minu Mera lugemisstatistika",
+    "sharingUnavailable": "Jagamine ei ole sellel seadmel saadaval.",
+    "shareFailed": "See ei õnnestunud. Proovi uuesti.",
+    "card": {
+      "countriesRest": "ülejäänud",
+      "flagsMore": "+{{n}} veel",
+      "hoursShort": "{{n}} t",
+      "heatLegendLess": "vähem",
+      "heatLegendMore": "rohkem",
+      "rhythmWeekdays": "E,T,K,N,R,L,P",
+      "privacyMine": "Arvestatud minu telefonis. Mitte midagi ei lahkunud sealt.",
+      "windowLine": "{{label}} · viimased 30 päeva",
+      "daysCount_one": "{{count}} päev",
+      "daysCount_other": "{{count}} päeva"
+    },
+    "preview": {
+      "position": "{{index}} / {{total}}",
+      "title": "Eelvaade"
+    }
+  },
+  "chatTopics": {
+    "none": "Salvestatud. Praegu pole lisada teemasid.",
+    "removed": "Eemaldatud",
+    "accordionTitle": "Teemad:",
+    "finding": "Otsin teemasid",
+    "findMore": "Leia rohkem teemasid",
+    "findingMore": "Otsin rohkem",
+    "goneTombstone": "See fakt eemaldati, seega on ka selle teemad kadunud.",
+    "expandA11y": "Näita teemasid",
+    "collapseA11y": "Peida teemad",
+    "accordionTitlePending": "Teemade otsimine:",
+    "pendingA11y": "Teemasid otsitakse",
+    "readyA11y": "Teemad on valmis",
+    "failedA11y": "Teemasid ei õnnestunud leida",
+    "emptyDeletable": "Teemasid pole veel. Mera proovib täna veel ja eemaldab selle fakti, kui teemasid ei leia.",
+    "failed": "Teemasid ei õnnestunud leida.",
+    "added_one": "Lisatud 1 teema",
+    "added_other": "Lisatud {{count}} teemat",
+    "nothingNew": "Praegu pole lisada midagi uut",
+    "moreFailed": "Teemasid ei õnnestunud leida. Proovi uuesti.",
+    "findTopics": "Leia teemad",
+    "seeWhatToSave": "Vaata, mida hoopis salvestada",
+    "seeWhatToSaveA11y": "Vaata, mida salvestada \"{{statement}}\" asemel"
+  },
+  "agentSteps": {
+    "legStart": "Mõtlen sellele, mida ütlesid",
+    "loadSkill": "Kontrollin, kuidas käsitleda teemat {{topic}}",
+    "loadSkillGeneric": "Kontrollin, kuidas seda käsitleda",
+    "findSimilarFacts": "Otsin, mida oled mulle juba öelnud",
+    "lookupPlace": "Kontrollin piirkonda: {{query}}",
+    "writeUp": "Kirjutan selle sulle üle vaatamiseks",
+    "removing": "Eemaldan, mida palusid eemaldada",
+    "asking": "Esitan sulle küsimuse",
+    "working": "Töötan selle kallal",
+    "legCapSentence": "See võttis rohkem samme, kui Mera korraga teha suudab. Küsi uuesti, et jätkata.",
+    "interrupted": "See katkestati. Küsi uuesti, et jätkata.",
+    "summaryFailed": "Midagi ei õnnestunud",
+    "statePending": "töös",
+    "stateDone": "valmis",
+    "stateError": "ebaõnnestus",
+    "consequence": {
+      "generic": "See samm ei lõppenud",
+      "interrupted": "See ei lõppenud",
+      "lookupPlace": "Piirkonda ei õnnestunud kontrollida, seega kasutas Mera juba teadaolevat",
+      "findSimilarFacts": "Ei õnnestunud kontrollida, mida oled juba öelnud, seega võib tulla kordus",
+      "loadSkill": "Ei õnnestunud laadida juhiseid, seega kasutas Mera oma üldist lähenemist",
+      "writeUp": "Ei õnnestunud seda kirja panna, seega midagi ei lisatud",
+      "removing": "Ei õnnestunud eemaldada, seega on see endiselt alles"
+    },
+    "noRouteSentence": "Mera ei saanud aru, millest see oli. Proovi öelda teisiti.",
+    "noProposalSentence": "Mera ei leidnud sellest midagi lisada.",
+    "unknownToolSentence": "Mera poolel läks midagi valesti. Küsi uuesti, et jätkata.",
+    "malformedChoiceSentence": "Mera ei saanud valikuid näidata. Küsi uuesti, et jätkata.",
+    "doneInSteps_one": "Valmis {{count}} sammuga",
+    "doneInSteps_other": "Valmis {{count}} sammuga",
+    "doneInStepsShow_one": "Valmis {{count}} sammuga, näita samme",
+    "doneInStepsShow_other": "Valmis {{count}} sammuga, näita samme",
+    "proposeChanges": "Seadistan muudatust",
+    "applyProposal": "Teen muudatuse, millele nõustusid",
+    "cancelProposal": "Jätan nii, nagu oli",
+    "proposeTrack": "Seadistan loo, mida jälgida",
+    "proposeFactCheck": "Seadistan faktikontrolli",
+    "searchNews": "Vaatan uudiseid läbi",
+    "cardRefused": "Ei õnnestunud seda leida, seega midagi ei muutunud"
+  },
+  "skillPhrase": {
+    "residence": "kus elad",
+    "work": "sinu töö",
+    "interests": "mida sulle meeldib",
+    "origin": "kust oled pärit",
+    "family": "sinu perekond",
+    "feedTuning": "sinu voog",
+    "followStory": "lugu, mida jälgida"
+  },
+  "askChoice": {
+    "answeredA11y": "juba vastatud",
+    "saveAll": "Salvesta kõik",
+    "somethingElse": "Midagi muud"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Kogun, mida Mera juba sinu kohta teab.",
+      "Koostan sinu küsimust."
+    ],
+    "queued": [
+      "Sinu päring on telefonis järjekorras järgmine."
+    ],
+    "securing": [
+      "Krüpteerin su sõnumi, et seda saaks lugeda ainult usaldusväärses keskkonnas töötav mudel.",
+      "Su sõnad krüpteeritakse telefonis, enne kui need lahkuvad."
+    ],
+    "attesting": [
+      "Loon turvalise ühenduse sinu ja mudeli vahel usaldusväärses keskkonnas.",
+      "Hangin mudeli usaldusväärsest keskkonnast võtme, et ainult mudel saaks seda lugeda."
+    ],
+    "thinking": [
+      "Mudel loeb su sõnumit.",
+      "Otsin parimat vastust."
+    ],
+    "retrying": [
+      "See võtab tavapärasest kauem aega. Proovin teist turvalist teed.",
+      "Töötan endiselt selle kallal. Aitäh ootamast."
+    ],
+    "deviceLoading": [
+      "Laen mudelit sinu telefonis.",
+      "Esimene vastus võtab laadimise ajal veidi kauem aega."
+    ],
+    "devicePreparing": [
+      "Valmistan telefoni vastamiseks ette."
+    ],
+    "deviceThinking": [
+      "Mõtlen selle telefonis läbi."
+    ],
+    "webSearch": [
+      "Otsin veebist Mera serveri kaudu…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Ekspordi salvestatud artiklid",
+    "title": "Ekspordi salvestatud",
+    "step1Heading": "Vali artiklid",
+    "step2Heading": "Mida lisada",
+    "step3Heading": "Vali vorming",
+    "selectAll": "Vali kõik",
+    "selectedCount": "{{count}} valitud",
+    "includeReason": "Lisa Mera põhjendus",
+    "includeReasonHint": "Üherealine põhjendus, mis selgitab, miks iga artikkel su voogu jõudis. Eraldi salvestatud artiklitel seda ei ole.",
+    "formatMarkdown": "Markdowni loend",
+    "formatMarkdownHint": "Loetav loend, sobib märkmete ja dokumentide jaoks.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Struktureeritud andmed, sobivad skriptide ja tabelarvutuste jaoks.",
+    "shareDialogTitle": "Ekspordi salvestatud artiklid",
+    "failedTitle": "Eksport ebaõnnestus",
+    "failedMessage": "Midagi ei eksporditud. Palun proovi uuesti.",
+    "docTitle": "Salvestatud artiklid",
+    "docExported": "Eksporditud {{date}}",
+    "docReasonLabel": "Miks Mera selle valis",
+    "includeImage": "Lisa pildi link",
+    "includeImageHint": "Link iga artikli pildile, kui sellel on pilt."
+  },
+  "tabExplainer": {
+    "close": "Selge",
+    "feed": {
+      "privacy": "Järjekord arvutatakse selles telefonis. Andmed selle kohta, milliseid lugusid avad, jäävad samuti sellesse telefoni."
+    },
+    "stories": {
+      "privacy": "Lood, mida jälgid, hoitakse selles telefonis."
+    },
+    "sourcesLink": "Vaata kõiki allikaid, mida Mera loeb"
+  },
+  "articleMenu": {
+    "openA11y": "Rohkem toiminguid",
+    "following": "Jälgid seda lugu",
+    "checkFacts": "Faktikontroll",
+    "fewerFrom": "Vähem allikalt {{source}}",
+    "undo": "Võta tagasi",
+    "reportBug": "Teata veast",
+    "actionFailed": "See ei õnnestunud. Proovi uuesti.",
+    "aboutSource": "Teave selle allika kohta",
+    "liveChat": "Otsevestlus",
+    "liveChatSub": "Inimene Mera meeskonnast",
+    "sourceSub": "Teave allika {{source}} kohta või peida see oma voost",
+    "support": "Tugi",
+    "supportSub": "Teata veast, otsevestlus, KKK, õpetus",
+    "tutorial": "Õpetus",
+    "notPreferred": "Mitte eelistatud",
+    "notPreferredDone": "{{publisher}} on sinu voost peidetud"
+  },
+  "storyExport": {
+    "shareA11y": "Ekspordi see lugu",
+    "shareDialogTitle": "Ekspordi lugu",
+    "includeReasonHint": "Üherealine põhjendus, mis selgitab, miks iga artikkel su voogu jõudis. Mõnel artiklil seda ei pruugi olla."
+  },
+  "systemCheck": {
+    "title": "Telefoni kontrollimine",
+    "subtitle": "Mõni sekund, et Mera siin hästi töötaks.",
+    "aiTitle": "Seadmesisene tehisintellekt",
+    "settingsTitle": "Süsteemikontroll",
+    "settingsDescription": "Vaata, kuidas Mera selles telefonis töötab, ja kontrolli oma keelepaketti.",
+    "aiCloud": "Selles telefonis veel ei ole. Mera kasutab privaatset pilve.",
+    "liteOff": "Kergrežiim väljas",
+    "liteOn": "Kergrežiim sees",
+    "phoneSupportedLine": "See telefon on toetatud",
+    "translationFor": "Tõlge saadaval keeles {{language}}",
+    "aiSupported": "Toetatud selles telefonis"
+  },
+  "feedbackRequest": {
+    "title": "Küsimus Meralt",
+    "placeholder": "Kirjuta oma vastus",
+    "answerLabel": "Sinu vastus",
+    "submit": "Nõustun ja saadan",
+    "disclaimer": "Su vastus saadetakse Merale koos su kasutajatunnuse ja tellimuse andmetega.",
+    "counter": "{{current}} / {{max}} tähemärki",
+    "thanks": "Aitäh vastuse eest",
+    "alreadyAnswered": "Oled sellele juba vastanud",
+    "closed": "See küsimus on suletud",
+    "error": "Su vastust ei saadetud. Proovi uuesti.",
+    "offline": "Oled võrguühenduseta. Ühenda internetiga ja proovi uuesti.",
+    "loadError": "Seda küsimust ei õnnestunud laadida. Proovi uuesti.",
+    "retry": "Proovi uuesti",
+    "close": "Sulge",
+    "drawerAnswered": "Vastatud",
+    "drawerClosed": "Suletud"
+  },
+  "publicationPage": {
+    "latest": "Uusim",
+    "noLatest": "Sellelt allikalt pole hiljutisi artikleid.",
+    "noTopHeadlines": "Sellelt allikalt pole praegu esiletõstetud pealkirju. Proovi vahekaarti Uusim.",
+    "notFound": "Sellest allikast meil veel rohkem üksikasju pole.",
+    "offlineHint": "Täisandmete nägemiseks ühenda internetiga",
+    "loadError": "Üksikasju ei õnnestunud laadida",
+    "newsLoadError": "Artikleid ei õnnestunud laadida",
+    "websiteA11y": "Ava {{host}}",
+    "aboutSourceA11y": "Teave allika {{source}} kohta",
+    "history": "Ajalugu",
+    "historyEmpty": "Viimase 30 päeva jooksul pole siin külastusi.",
+    "openedCount_one": "Avasid allika {{publisher}} viimase 30 päeva jooksul üks kord.",
+    "openedCount_other": "Avasid allika {{publisher}} viimase 30 päeva jooksul {{count}} korda.",
+    "openedOn": "Avatud {{date}}",
+    "openedToday": "Avatud täna",
+    "openedYesterday": "Avatud eile",
+    "supportLine": "Hea ajakirjandus püsib, kui lugejad seda toetavad.",
+    "visitsLabel": "Sinu külastused viimase 30 päeva jooksul",
+    "subscribed": "Tellitud",
+    "preferred": "Eelistatud",
+    "notPreferred": "Mitte eelistatud",
+    "preferA11y": "Eelista {{publisher}}",
+    "notPreferA11y": "Märgi {{publisher}} mitte eelistatuks",
+    "notPreferHint": "Peidab selle artiklid sinu voost",
+    "includedWith": "Kaasatud: {{country}}",
+    "includedWithA11y": "Eelistatud, kaasatud: {{country}}",
+    "includedWithHelp": "Kaasatud: {{country}}. Selle muutmiseks eemalda {{country}} jaotisest Allikad.",
+    "readingScore": "Telefonis loetavuse skoor {{score}}/100",
+    "readingScoreA11y": "Telefonis loetavuse skoor {{score}} sajast",
+    "readingScoreHint": "Avab raporti veebilehel mera.news, inglise keeles."
+  },
+  "nav": {
+    "page": {
+      "stories": "Lood",
+      "saved": "Salvestatud",
+      "stats": "Tegevus"
+    },
+    "rearrangeA11y": "Muuda lehtede {{tab}} järjekorda",
+    "pillA11y": "{{label}}, {{index}} / {{count}}",
+    "pillNewA11y": "{{label}}, uusi uuendused, {{index}} / {{count}}",
+    "arrange": {
+      "hint": "Lohista järjekorra muutmiseks. Esimene leht on koht, kus {{tab}} avaneb.",
+      "moveEarlier": "Liiguta varasemaks",
+      "moveLater": "Liiguta hiljemaks",
+      "saved": "Järjekord salvestatud",
+      "removeA11y": "Eemalda {{name}}",
+      "addPlaceholder": "Lisa riik",
+      "add": "Lisa",
+      "addA11y": "Lisa {{name}}",
+      "noMatch": "Päringule {{query}} riiki ei leitud"
+    },
+    "explainerA11y": "Teave lehe {{page}} kohta",
+    "learnMore": "Vaata lähemalt",
+    "tabNewA11y": "{{label}}, uusi uuendusi"
+  },
+  "feedShortcuts": {
+    "header": "Kuni Mera loeb",
+    "world1": "Vaata, mis praegu maailmas toimub",
+    "world2": "Praegu olulisimad lood, samad kõigile",
+    "country1": "Tänased peamised pealkirjad riigis {{country}}",
+    "country2": "Praegu olulisimad lood riigis {{country}}",
+    "saved1": "Võta edasi lugemiseks salvestatud artikkel",
+    "saved2": "Loe edasi see, mille oled hiljemaks jätnud",
+    "stories1": "Vaata, mis on uut jälgitavates lugudes",
+    "stories2": "Jõua järele lugudega, mida jälgid",
+    "storiesInvite": "Jälgi lugu, et kursis olla",
+    "tutorials": "Juhendid",
+    "tutorials1": "Vaata mõne lühikese slaidiga, kuidas Mera töötab"
+  },
+  "interests": {
+    "emptyTitle": "Mera ei tea sinust veel midagi",
+    "learnAbout": "Vaata, mis su profiilis on",
+    "backToInterests": "Tagasi oma uudisvoogu",
+    "findingStories": "Mera otsib selle fakti kohta lugusid. Esimesed ilmuvad siia mõne sekundi pärast."
+  },
+  "world": {
+    "gathering": "Kogun tänaseid uudiseid riigist {{country}}. Esimesed lood ilmuvad mõne sekundi pärast.",
+    "emptyWindow": "Viimase {{hours}} tunni jooksul ei ole riigist {{country}} peamisi lugusid.",
+    "emptyWindowWorld": "Viimase {{hours}} tunni jooksul ei ole peamisi lugusid.",
+    "showWider": "Näita 48 tundi",
+    "offline": "Oled võrguühenduseta. Maailma lehed ja otsing vajavad internetiühendust.",
+    "arrange": {
+      "placesNote": "{{country}} tuleb sinu kohtadest. Selle eemaldamine peidab lehe. Sinu kohad jäävad alles. Tagasi toomiseks otsi seda siit."
+    },
+    "search": {
+      "placeholder": "Otsi kõiki uudiseid",
+      "empty": "Otsi uudiseid, mille Mera leidis viimase 48 tunni jooksul.",
+      "count_one": "{{count}} lugu",
+      "count_other": "{{count}} lugu",
+      "errorRetry": "Otsimine ei õnnestu praegu.",
+      "noMatch": "Viimase 48 tunni uudistes ei ole selle kohta midagi.",
+      "noMatchTry": "Kontrolli õigekirja või proovi vähem sõnu.",
+      "privacy": "Mera ei seosta sinu otsinguid sinu kontoga."
+    },
+    "explainer": {
+      "window": "Ajavahetaja määrab, kui kaugele lehel vaadatakse: 6, 12, 24 või 48 tundi. Iga loend arvestab ainult selles aknas avaldatud artikleid.",
+      "justMath": "Lihtsalt matemaatika. Seda lehte ei järjesta ükski AI. Kõik näevad samu lugusid. Iga loo juures näidatav väljaanne ja järjekord sõltuvad sinu keelest ja loetavuse skoorist. Kõik muud raportid on jaotises Seotud kajastus."
+    },
+    "homeRow": "Kas soovid uudiseid sinu elukohast?"
+  },
+  "library": {
+    "saved": {
+      "export": "Ekspordi",
+      "emptyBody": "Puuduta mis tahes artikli järjehoidjat, et see siia salvestada. Salvestatud artiklid jäävad sellesse telefoni, kuni need eemaldad.",
+      "learn": "Vaata lähemalt salvestatud artiklite kohta",
+      "readLater": "Loe hiljem",
+      "archive": "Arhiveeri",
+      "groupTitle": "Grupeeri",
+      "groupA11y": "Grupeeri: {{group}}",
+      "groupNewest": "Salvestamise kuupäev",
+      "groupPriority": "Prioriteet",
+      "groupNoPriority": "Ilma prioriteedita",
+      "groupOther": "Muu",
+      "emptyArchiveTitle": "Arhiveeritut pole veel midagi",
+      "emptyArchiveBody": "Puuduta salvestatud artikli järjehoidjat ja vali Arhiveeri või kasuta menüüd •••. Arhiveeritud artiklid jäävad sellesse telefoni, kuni need eemaldad.",
+      "openArchive": "Ava arhiiv"
+    },
+    "checks": {
+      "emptyTitle": "Faktikontrolle veel pole",
+      "checking": "Kontrollin seda faktikontrolli organisatsioonidega",
+      "count_one": "{{count}} faktikontroll",
+      "count_other": "{{count}} faktikontrolli",
+      "emptyBodyMenu": "Mis tahes artikli juures ava menüü ••• ja puuduta Faktikontroll. Või palu Meral mõnda väidet kontrollida. Tulemused ilmuvad siia.",
+      "learn": "Vaata lähemalt faktikontrolli kohta",
+      "new": "Uus",
+      "checkedAge": "Kontrollitud {{age}} tagasi",
+      "askedAge": "Küsitud {{age}} tagasi",
+      "moreOrganisations": "+{{count}} veel"
+    },
+    "visited": {
+      "emptyTitle": "Väljaandeid veel pole"
+    },
+    "stats": {
+      "share": "Jaga",
+      "counted": "Arvestatud sellel telefonil. Midagi ei lahkunud siit.",
+      "days": "Päevi, mil lugesid",
+      "daysLine": "viimasest {{days}} päevast",
+      "followedLine_one": "jälgitud lugu",
+      "followedLine_other": "jälgitud lugu",
+      "fresh": "Kui värske",
+      "freshLine_one": "pool avatud sisust oli alla {{count}} tunni vana",
+      "freshLine_other": "pool avatud sisust oli alla {{count}} tunni vana",
+      "languages": "Keeled",
+      "now": "Praegu",
+      "opened": "Avatud algallikas",
+      "publications": "Väljaanded",
+      "pubsInCountries_one": "väljaannet {{count}} riigis",
+      "pubsInCountries_other": "väljaannet {{count}} riigis",
+      "savedLine_one": "artikkel salvestatud",
+      "savedLine_other": "artiklit salvestatud",
+      "title": "Sinu viimased 30 päeva",
+      "top": "Enim avatud",
+      "topLine": "siis {{second}} ja {{third}}",
+      "topLineOne": "siis {{second}}",
+      "emptyTitle": "Veel pole midagi lugeda",
+      "emptyBody": "Ava artikleid nende allikas, salvesta need või jälgi lugusid, ja su viimased 30 päeva ilmuvad siia.",
+      "learn": "Lisateave statistika kohta",
+      "freshLineDays_one": "pool avatud artiklitest oli alla {{count}} päeva vana",
+      "freshLineDays_other": "pool avatud artiklitest oli alla {{count}} päeva vanad",
+      "languagesLine_one": "keel, millel loed",
+      "languagesLine_other": "keelt, millel loed",
+      "openedLine_one": "artikkel avati selle enda lehel",
+      "openedLine_other": "artiklit avati nende enda lehel",
+      "pubInCountries_one": "väljaanne {{count}} riigis",
+      "pubInCountries_other": "väljaannet {{count}} riigis"
+    },
+    "history": {
+      "colLastRead": "Viimati loetud",
+      "colPublication": "Väljaanne",
+      "colVisits": "Külastused",
+      "emptyBody": "Kui avad artikli selle lehel, ilmub väljaanne siia koos sellega, kui tihti sinna tagasi lähed.",
+      "footnote": "Puuduta ühte, et näha, mida seal lugesid, ning tellida või toetada seda.",
+      "intro": "Allikas, viimase 30 päeva jooksul, enim külastatud esimesena. Hoitakse selles telefonis.",
+      "learn": "Lisateave ajaloo kohta",
+      "title": "Avatud väljaanded"
+    },
+    "activity": {
+      "supportTitle": "Aruanded, mis on sulle olulised",
+      "supportBody": "Need on kirjastajad, kellele enim toetud. Uudiseid saab lugeda tasuta, aga nende kirjutamine tasuta ei ole. Kui tahad, et nad jätkaksid sinu jaoks kirjutamist, kaalu tellimist nendel, kes seda pakuvad. Aitäh.",
+      "countriesTitle": "Kust loed",
+      "countriesHint": "Puuduta riiki, et näha selle väljaandeid.",
+      "colCountry": "Riik",
+      "colArticles": "Artiklid",
+      "logTitle": "Mida avasid",
+      "showAllDays": "Näita kõiki päevi",
+      "freshIntro": "Kui vana oli iga artikkel, kui selle avasid.",
+      "freshNoteAll": "See näitab, kui uus lugu oli, mitte seda, kui kaua lugesid.",
+      "band": {
+        "hour": "Alla tunni vana",
+        "sixHours": "1 kuni 6 tundi",
+        "day": "6 kuni 24 tundi",
+        "threeDays": "1 kuni 3 päeva",
+        "older": "Vanem"
+      },
+      "allPublications_one": "Avatud {{count}} väljaanne",
+      "allPublications_other": "Kõik avatud {{count}} väljaannet",
+      "visits_one": "{{count}} külastus",
+      "visits_other": "{{count}} külastust",
+      "articles_one": "{{count}} artikkel",
+      "articles_other": "{{count}} artiklit",
+      "languagesIntro_one": "Viimase 30 päeva avatud sisu {{count}} keel. Puuduta seda, et näha neid artikleid.",
+      "languagesIntro_other": "Viimase 30 päeva avatud sisu {{count}} keelt. Puuduta ühte, et näha neid artikleid.",
+      "logIntro_one": "{{count}} artikkel allikas viimase 30 päeva jooksul. Puuduta päeva, et näha ainult seda päeva.",
+      "logIntro_other": "{{count}} artiklit allikas viimase 30 päeva jooksul. Puuduta päeva, et näha ainult seda päeva.",
+      "freshNote_one": "Arvestati {{sampled}} artiklit {{count}}-st: ülejäänud {{missing}} ei olnud avaldamisaega. See näitab, kui uus lugu oli, mitte seda, kui kaua lugesid.",
+      "freshNote_other": "Arvestatakse {{sampled}} artiklit {{count}}-st: ülejäänud {{missing}} ei olnud avaldamisaega. See näitab, kui uus lugu oli, mitte seda, kui kaua lugesid."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Faktid",
+      "places": "Kohad",
+      "sources": "Allikad",
+      "viewAll": "Vaata kõiki {{count}}",
+      "factsEmpty": "Veel pole midagi. Räägi Mera-le oma elust ja see ilmub siia.",
+      "placesEmpty": "Kohti veel pole",
+      "addCity": "Lisa linn",
+      "sourcesEmpty": "Ühtegi pole kohandatud. Mera kohtleb kõiki allikaid ühtmoodi.",
+      "adjusted_one": "{{count}} kohandatud",
+      "adjusted_other": "{{count}} kohandatud",
+      "changes": "Muudatused su profiilis",
+      "subtitle": "Mida Mera sinust teab. See jääb sellesse telefoni.",
+      "topicCount_one": "{{count}} teema",
+      "topicCount_other": "{{count}} teemat"
+    },
+    "sources": {
+      "title": "Allikad",
+      "find": "Otsi väljaannet või riiki",
+      "footnote": "Puuduta ühte, et seda muuta. „Ei eelistata“ artikli ••• menüüst jõuab ka siia.",
+      "empty": "Pole veel ühtegi allikat valinud. Otsi väljaannet, et see eelistada või oma voost peita. „Ei eelistata“ artikli ••• menüüst jõuab ka siia.",
+      "countryCleared": "{{country}} ei ole enam eelistatud",
+      "saveError": "Seda ei saanud salvestada. Proovi uuesti.",
+      "addedFromLink": "Lisatud sinu eelistatud allikatele",
+      "addFromLinkFailed": "Seda väljaannet ei saanud lisada. Leia see hoopis allikate alt."
+    },
+    "settings": {
+      "yourPlan": "Sinu plaan",
+      "usageOffline": "Kasutus näidatakse, kui oled võrgus",
+      "appLock": "Rakenduse lukk",
+      "backupOff": "Varundus väljas",
+      "backupOn": "Varundus sees",
+      "developer": "Arendaja",
+      "developerHint": "Näitab versioonireal Observability ja ehitust.",
+      "developerMode": "Arendajarežiim",
+      "developerOn": "Arendajarežiim sees",
+      "groupGeneral": "Üldine",
+      "groupPrivacy": "Privaatsus ja turvalisus",
+      "observabilityHint": "Mida seadme andmebaas sisaldab, silumiseks",
+      "off": "Väljas",
+      "on": "Sees",
+      "onThisPhone": "Selles telefonis",
+      "privateCloud": "Privaatne pilv",
+      "signedInPhone": "Sisse logitud selle telefoniga",
+      "version": "Versioon {{version}} · Mera Labs B.V.",
+      "yourData": "Sinu andmed",
+      "readingToday": "Mera lugemine täna",
+      "readingUsed": "{{percent}} kasutatud",
+      "readingDone": "Tänaseks valmis",
+      "resetsTodayAt": "Lähtestub täna kell {{time}}",
+      "resetsTomorrowAt": "Lähtestub homme kell {{time}}",
+      "lastUpdated": "Viimati uuendatud {{time}}",
+      "newPlanApplies": "Sinu uus plaan kehtib kohe.",
+      "restorePurchases": "Taasta ostud",
+      "processingMode": "Töötlemisrežiim",
+      "unlimited": "Piiramatu",
+      "onThisPhoneCloudChat": "Selles telefonis + pilvevestlus"
+    },
+    "notifications": {
+      "push": "Push-teavitused",
+      "when": "Millal Mera saab teavitada",
+      "offLine": "Mera ei saada sulle midagi. Lülita see sisse, et valida, millal ta saab teavitada.",
+      "zeroTimes": "Vali aeg, muidu Mera ei saada ühtegi teadet."
+    },
+    "fact": {
+      "places": {
+        "about": "Kohad",
+        "notSet": "Pole veel määratud",
+        "addCountry": "Lisa riik",
+        "anywhere": "Kus iganes",
+        "remove": "Eemalda {{place}}",
+        "search": "Otsi riike",
+        "noCountry": "Riiki ei leitud",
+        "blocs": {
+          "EU": "Euroopa Liit",
+          "EEA": "Euroopa Majanduspiirkond",
+          "EFTA": "Euroopa Vabakaubanduse Assotsiatsioon",
+          "UK": "Ühendkuningriik",
+          "Europe": "Euroopa",
+          "Asia": "Aasia",
+          "Africa": "Aafrika",
+          "North America": "Põhja-Ameerika",
+          "South America": "Lõuna-Ameerika",
+          "Oceania": "Okeaania",
+          "Antarctica": "Antarktika"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Tahan rohkem uudiseid teemal",
+      "addHome": "Lisa, kus ma elan"
+    },
+    "askNews": "Mul on küsimus uudiste kohta",
+    "interest": {
+      "change": "Muuda seda fakti",
+      "remove": "Eemalda see fakt"
+    },
+    "stories": {
+      "follow": "Jälgi lugu",
+      "name": "Tahan jälgida lugu"
+    },
+    "world": {
+      "family": "Koht, mis mulle korda läheb, on",
+      "behind": "Mis on selle pealkirja taga, mille nägin?"
+    },
+    "checks": {
+      "claim": "Kontrolli väidet",
+      "quote": "Kas see tsitaat on päris?"
+    },
+    "library": {
+      "likeToRead": "Mulle meeldib lugeda teemal"
+    },
+    "facts": {
+      "change": "Muuda mu fakte",
+      "remove": "Eemalda fakt"
+    },
+    "sources": {
+      "whoBehind": "Kes on selle väljaande taga?",
+      "whatFollow": "Mulle meeldib lugeda teemal"
+    },
+    "settings": {
+      "whatCanYouDo": "Mida sa oskad?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Teisalda üles vasakule",
+    "moveTopRight": "Teisalda üles paremale",
+    "moveBottomLeft": "Teisalda alla vasakule",
+    "moveBottomRight": "Teisalda alla paremale",
+    "answerReady": "Mera, vastus on valmis",
+    "tooltipNew": "Räägi Merale endast",
+    "working": "Mera töötab sinu päringu kallal",
+    "tooltipStories": "Puuduta, et jälgida lugu"
+  },
+  "meraIntro": {
+    "feed": "Oled oma voos. Ütle, mis sind mõjutab, nimeta, mida jälgida, või küsi mult mida tahes uudiste kohta.",
+    "interest": "See leht näitab ühte sinu faktidest. Saad selle siit muuta või eemaldada.",
+    "world": "Küsi mult pealkirja kohta või ütle riik, kust tahad uudiseid.",
+    "checks": "Ütle mulle väide, mille oled näinud, ja ma otsin selle veebist üles.",
+    "checksNoWeb": "Veebiotsing vestluses on välja lülitatud, seega ei saa ma praegu väiteid kontrollida. Saad selle sisse lülitada seadetes.",
+    "library": "Küsi mult midagi uudistest või ütle, mida tahaksid jälgida.",
+    "facts": "Vaatad oma fakte. Mida tahaksid muuta?",
+    "sources": "Küsi mult väljaande kohta või ütle, mida tahaksid jälgida.",
+    "settings": "Küsi, mida ma oskan või kuidas Mera sinu andmetega toimib.",
+    "onDevice": {
+      "feed": "Oled oma voos. Ütle, mida sulle meeldib jälgida, ja ma häälestan siin kuvatava.",
+      "library": "Ütle, mida sulle meeldib lugeda, ja ma jätan selle meelde sinu voo jaoks.",
+      "world": "Ütle, millised kohad on sulle olulised, ja ma jätan need meelde sinu voo jaoks.",
+      "sources": "Ütle, mida jälgid, ja ma jätan selle meelde sinu voo jaoks."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Muuda mu faktiks \"{{statement}}\" ",
+    "removeInterest": "Eemalda mu fakt \"{{statement}}\"",
+    "followStory": "Hoia mind kursis: "
+  },
+  "appLock": {
+    "forgot": "Unustasid PIN-koodi? Logi uuesti sisse ja määra uus PIN-kood.",
+    "intro": "Küsi PIN-koodi iga kord, kui Mera selles telefonis avaneb."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Uudised, mis on valitud sinu kohta Merale teadaolevate faktide põhjal. Iga kaart ütleb, milline fakt selle tõi ja miks see siin on.",
+      "p2": "Pidev voog näitab kõiki lugusid ühes loendis. Jaotatud voog grupeerib samad lood faktide järgi. Lood sisaldab need, mida jälgid."
+    },
+    "stories": {
+      "p1": "Lood, mille oled valinud jälgimiseks. Iga lugu kogub arenedes uusi artikleid ja näitab, mis on uut sinu viimasest vaatamisest alates.",
+      "p2": "Jälgi lugu Mera nupu kaudu või artiklist. Selle jälgimise saad siin igal ajal lõpetada."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Selles telefonis sisselogimisel läks midagi valesti. Võta ühendust toega või lähtesta see telefon ja logi uuesti sisse.",
+    "noEmailTitle": "Sinu kontoga on probleem",
+    "contactSupport": "Võta ühendust toega",
+    "resetPhone": "Lähtesta see telefon ja logi uuesti sisse",
+    "resetTitle": "Lähtestada see telefon?",
+    "resetBody": "See logib sind välja ja kustutab selles telefonis Mera andmed, sealhulgas selle, mida oled Merale rääkinud. Sinu kontot ei kustutata ja allalaaditud tehisintellekti mudelid jäävad alles. Kui kasutad varundust, toob taastekood sinu andmed tagasi.",
+    "resetConfirm": "Lähtesta",
+    "signIn": "Logi sisse selle telefoniga",
+    "signInBody": "Selles telefonis sisselogimisel läks midagi valesti. Sinu andmed siin on kaitstud. Logi uuesti sisse või võta ühendust toega."
+  },
+  "relatedSort": {
+    "relevance": "Parim vaste",
+    "oldest": "Vanemad enne",
+    "newest": "Uuemad enne"
+  },
+  "kevChat": {
+    "askIntent": "Mida sa tahaksid teha?",
+    "askFact": "Millist faktit sa silmas pead?",
+    "askTopic": "Millist teemat sa silmas pead?",
+    "persona": {
+      "share": "Lisa see uue faktina",
+      "remove": "Eemalda salvestatud fakt",
+      "correct": "Uuenda salvestatud fakti",
+      "chat": "Lihtsalt vestlen"
+    },
+    "card": {
+      "agree": "Rakenda muudatus",
+      "decline": "Jäta nii nagu on"
+    },
+    "article": {
+      "answer": "Vasta küsimusele",
+      "follow": "Jälgi seda lugu",
+      "less": "Näita sellist vähem",
+      "more": "Näita sellist rohkem",
+      "mute": "Märgi see väljaanne Pole eelistatud"
+    },
+    "follow": {
+      "follow": "Jälgi lugu",
+      "other": "Küsi midagi muud"
+    },
+    "reply": {
+      "pickOnCard": "Puuduta kaardil soovitud valikut.",
+      "saveFailed": "Ma ei saanud aru. Kas sa võiksid öelda teisiti?",
+      "alreadyKnown": "Mul on see juba sinu profiilis.",
+      "removeCard": "Kinnitamiseks puuduta nuppu Eemalda, jätmiseks nuppu Jäta alles.",
+      "notFound": "Ma ei leidnud seda sinu profiilist.",
+      "applied": "Valmis.",
+      "cancelled": "Selge, jätsin selle nii nagu oli.",
+      "ack": "Igal ajal.",
+      "chat": "Vabandust, sellele ei saa selles telefonis vastata. Proovi küsida teisiti.",
+      "followFailed": "Millist lugu soovid jälgida?",
+      "changeCard": "Muudatuse kinnitamiseks puuduta kaarti."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Ekspordi faktikontrollid",
+    "step1Heading": "Vali faktikontrollid",
+    "includeIntro": "Iga eksport sisaldab alati pealkirja, väljaannet, artikli linki ning iga faktikontrollija hinnangut koos lingiga.",
+    "includeClaimsHint": "Iga väide koos hinnanguga.",
+    "includeSummary": "Mera AI kokkuvõte",
+    "includeSummaryHint": "Failis on märgitud, et kokkuvõtte kirjutas AI.",
+    "includeSourcesHint": "Iga link, mida otsing kasutas.",
+    "stillChecking": "Kontrollitakse veel",
+    "shareDialogTitle": "Ekspordi faktikontrollid"
+  },
+  "chatSample": {
+    "profileLabel": "Näidisprofiil",
+    "storiesLabel": "Näidislood"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Voo algoritm",
+    "intro": "Vali, kuidas uued lood sinu voogu lisanduvad. Pärast muudatust algab sinu voog uuesti üleval.",
+    "autoTitle": "Lisa uued lood kohe, kui need saabuvad",
+    "autoHint": "Sees: uued lood lisanduvad voogu praeguse loo alla. Väljas: need ootavad, kuni puudutad uute lugude nuppu või värskendad."
+  },
+  "browser": {
+    "close": "Sulge",
+    "back": "Tagasi",
+    "more": "Rohkem valikuid",
+    "secure": "Turvaline ühendus",
+    "state": {
+      "translating": "Tõlgitakse keelde {{language}}",
+      "cookiesRejected": "Selles saidis küpsised on keelatud",
+      "cookiesAccepted": "Selles saidis küpsised on lubatud",
+      "packMissing": "See leht on keeles {{source}}. Selle tõlkimiseks laadi telefoni {{target}}.",
+      "get": "Laadi",
+      "needsIos18": "Lehtede tõlkimiseks on vaja iOS 18.",
+      "cannotTranslate": "Seda lehte ei saa selles telefonis tõlkida.",
+      "popupBlocked": "Blokeeriti hüpikaken",
+      "googleHandoff": "Google'i sisselogimine avaneb sinu brauseris. Võib-olla pead siin uuesti sisse logima.",
+      "loadError": "Seda lehte ei õnnestunud laadida.",
+      "retry": "Proovi uuesti"
+    },
+    "resume": {
+      "prompt": "Kas tellimine on lõpetatud?",
+      "reload": "Laadi uuesti"
+    },
+    "menu": {
+      "reload": "Laadi uuesti",
+      "openInBrowser": "Ava brauseris",
+      "share": "Jaga",
+      "cookiesHere": "Küpsiste teated siin",
+      "deleteSiteData": "Kustuta selle saidi andmed",
+      "siteDataDeleted": "Saidi andmed kustutati",
+      "keptSubscribed": "Jäeti alles, sest tellid väljaannet {{publication}}",
+      "keptPreferred": "Jäeti alles, sest eelistad väljaannet {{publication}}",
+      "cleared": "Kustub, kui sulged selle lehe",
+      "shared": "Selles telefonis ei saa saite eraldi hoida, seega saidi andmed on jagatud",
+      "deleteSiteTitle": "Kustutada selle saidi andmed?",
+      "deleteSiteBody": "Sind logitakse välja saidilt {{site}}."
+    },
+    "cookies": {
+      "title": "Küpsiste teated",
+      "useDefault": "Kasuta minu vaikevalikut",
+      "off": "Jäta need minu otsustada",
+      "reject": "Keeldu valikulistest küpsistest",
+      "accept": "Nõustu kõigi küpsistega"
+    },
+    "settings": {
+      "title": "Brauser",
+      "rowSubtitle": "Küpsiste teated ja saidi andmed",
+      "keepNote": "Mera News hoiab sisselogimisi alles ainult saitidel, mida tellid või eelistad. Teised kustuvad, kui sulged lehe.",
+      "deleteAll": "Kustuta kõik saidi andmed",
+      "deleteAllConfirm": "Kustutada kõik saidi andmed? Sind logitakse välja igalt saidilt.",
+      "deleteAllDone": "Kõik saidi andmed kustutati",
+      "delete": "Kustuta",
+      "cancel": "Tühista",
+      "gpc": "Palu saitidel mu andmeid mitte müüa ega jagada",
+      "protectPermissions": "Blokeeri asukoht, kaamera ja mikrofon",
+      "protectMotion": "Blokeeri liikumisandurid",
+      "protectAsk": "Küsi enne, kui leht avab mõne muu rakenduse",
+      "protectDialogs": "Piira korduvaid lehe teateid",
+      "protectHttps": "Kasuta alati turvalisi ühendusi"
+    },
+    "lang": {
+      "title": "Kuva see leht keeles",
+      "original": "Originaal",
+      "notOnPhone": "Telefonis pole veel",
+      "getting": "Laaditakse keelt {{language}} sellele telefonile",
+      "chipLabel": "Lehe keel: {{language}}. Muuda keelt",
+      "getFailed": "Keele {{language}} allalaadimine ebaõnnestus. Proovi uuesti."
+    },
+    "languages": {
+      "row": "Lehtede keeled",
+      "statement": "Nendes keeltes lehed tõlgitakse selles telefonis.",
+      "onPhone": "Selles telefonis",
+      "getting": "Laadin…",
+      "get": "Laadi",
+      "downloadAll": "Laadi alla kõik keeled · {{size}}",
+      "delete": "Kustuta {{language}}",
+      "getA11y": "Laadi {{language}}"
+    },
+    "bar": {
+      "translating": "Tõlgitakse"
+    },
+    "ask": {
+      "appStore": "See leht tahab avada App Store'i.",
+      "googlePlay": "See leht tahab avada Google Play.",
+      "whatsapp": "See leht tahab avada WhatsAppi.",
+      "phone": "See leht tahab teha telefonikõne.",
+      "messages": "See leht tahab saata tekstisõnumi.",
+      "email": "See leht tahab avada sinu e-posti rakenduse.",
+      "payment": "See leht tahab avada makserakenduse.",
+      "app": "See leht tahab avada mõne muu rakenduse.",
+      "download": "See leht tahab alla laadida faili.",
+      "open": "Ava",
+      "downloadButton": "Laadi alla",
+      "signIn": "See leht soovib sind Google'iga sisse logida."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Laadin keelt {{language}}",
+    "gettingAll": "Laadin keeli · {{done}}/{{total}}",
+    "ready": "{{language}} on valmis",
+    "allReady": "Kõik keeled on valmis",
+    "failed": "Keele {{language}} allalaadimine ebaõnnestus"
+  }
+}

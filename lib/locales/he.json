@@ -1,1 +1,3493 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "אתה לא מחובר. מוצגות כתבות שמורות, וננסה שוב.",
+    "offlineBannerInternetDown": "אין גישה לאינטרנט. מוצגות כתבות שמורות, וננסה שוב.",
+    "offlineBannerServerDown": "החיבור למירה איטי או שאין חיבור. מוצגות כתבות שמורות, וננסה שוב.",
+    "home": "בית",
+    "beta": "בטא",
+    "cancel": "ביטול",
+    "delete": "מחיקה",
+    "save": "שמירה",
+    "back": "חזרה",
+    "loading": "טוען...",
+    "tryAgain": "נסה שוב",
+    "next": "הבא",
+    "done": "סיום",
+    "retry": "נסה שוב",
+    "ok": "אישור",
+    "goBack": "חזור",
+    "articles": "כתבות",
+    "saving": "שומר...",
+    "copy": "העתקה",
+    "today": "היום",
+    "yesterday": "אתמול",
+    "dontAskAgain": "אל תשאל שוב"
+  },
+  "auth": {
+    "faq": "שאלות נפוצות",
+    "identitySwitchFailedTitle": "לא הצלחנו להשלים החלפת חשבון",
+    "identitySwitchFailedBody": "נתונים של חשבון אחר עדיין נמצאים במכשיר הזה. מירה צריכה למחוק אותם לפני שתוכל להמשיך, והמחיקה לא הצליחה הפעם.",
+    "identitySwitchFailedWhy": "עדיין לא נמחק דבר. הנתונים שייכים לחשבון האחר, והמחיקה תסיר אותם מהטלפון הזה לתמיד, אלא אם לאותו חשבון יש גיבוי. החשבון שלך יתחיל מחדש אחרי שהמכשיר הזה יתנקה.",
+    "identitySwitchFailedExhausted": "זה עדיין לא עבד. התנתק והתחל מחדש כדי לנקות את המכשיר הזה.",
+    "identitySwitchRetry": "נסה שוב",
+    "identitySwitchSignOut": "התנתק והתחל מחדש",
+    "deviceSignInWorking": "מתחבר אליך",
+    "deviceSignInFailed": "משהו השתבש. נסה שוב.",
+    "deviceSignInDenied": "לא הצלחנו לאמת את המכשיר הזה. נסה שוב.",
+    "tryAgain": "נסה שוב",
+    "continue": "המשך",
+    "sourceCode": "קוד מקור",
+    "differentAccount": {
+      "title": "להתחבר עם הטלפון הזה?",
+      "continue": "הסר והמשך",
+      "useEmail": "שמור על החשבון שלי",
+      "bodyGeneric": "כל מה שמירה שומרת בטלפון הזה עבור החשבון הזה ימחק. החשבון עצמו לא יימחק. בטוח?"
+    },
+    "track": {
+      "beforeYouStart": "לפני שמתחילים",
+      "chooseLanguage": "בחר את השפה שלך",
+      "notHereBody": "הורד את חבילת השפה, או השתמש באחת השפות שכבר קיימות כאן.",
+      "notHereTitle": "{{language}} עדיין לא נמצאת בטלפון הזה",
+      "gettingReadyAndroid": "מוריד עכשיו. השאר את מירה פתוחה, זה ייקח רגע.",
+      "downloadFailedBody": "ההורדה לא הסתיימה. בדוק את החיבור ונסה שוב."
+    },
+    "phoneCheckTemporary": "לא הצלחנו לבדוק את הטלפון הזה כרגע. נסה שוב בעוד דקה.",
+    "phoneUnsupportedAndroid": "מירה צריכה את Google Play בטלפון הזה כדי להתחבר אליך. טלפונים בלעדיו אינם נתמכים.",
+    "phoneUnsupportedIos": "האייפון הזה לא יכול להשתמש בהתחברות באמצעות טלפון.",
+    "supportedPhones": "טלפונים נתמכים",
+    "phoneNotSupported": "הטלפון הזה אינו נתמך",
+    "deviceNotBound": "הטלפון הזה אינו מקושר לחשבון שלך. חזור כדי לפנות לתמיכה או אפס את הטלפון הזה.",
+    "firstLaunch": {
+      "iosBanner": "הקש על הורדה והמתן עד שההורדה תסתיים.",
+      "disclaimerBody": "היי, אני מירה, ואני מוצאת את החדשות שחשובות לך, תוך שמירה על המידע הפרטי שלך בטלפון שלך.",
+      "disclaimerTerms": "בהקשה על מסכים, אתה מקבל את תנאי השימוש ואת מדיניות הפרטיות.",
+      "agree": "מסכים",
+      "privacy": "מדיניות פרטיות",
+      "terms": "תנאי שימוש",
+      "faq": "שאלות נפוצות",
+      "deviceId": "מזהה הטלפון הזה משמש כדי לשמור על החשבון שלך בטוח."
+    }
+  },
+  "account": {
+    "contactSupport": "פנייה לתמיכה"
+  },
+  "subscription": {
+    "viewPlans": "הצג תוכניות",
+    "managePlan": "ניהול תוכנית",
+    "activatedTitle": "{{plan}} פעילה",
+    "activatedBody": "הפיד המותאם אישית שלך, לוח הבקרה, הסיפורים שאתה עוקב אחריהם והצ'אט מוכנים.",
+    "planPromo": "מבצע",
+    "planStarter": "מתחילים",
+    "planIndividual": "אישי",
+    "planProfessional": "מקצועי",
+    "renewsOn": "מתחדש ב-",
+    "expiresOn": "פג ב-",
+    "perMonth": "/חודש",
+    "lifetime": "לכל החיים",
+    "customerCenter": "ניהול / ביטול מנוי",
+    "freePlan": "תוכנית חינמית",
+    "active": "פעיל",
+    "planPending": "{{plan}} · מופעלת",
+    "analysedForYou": "נקרא על ידי מירה",
+    "available24h": "זמין, 24 השעות האחרונות",
+    "discarded": "נפסל",
+    "promoEndsNoRenew": "גישת מבצע · מסתיימת ב-{{date}}, לא תתחדש",
+    "relevantSoFar": "רלוונטי עד כה",
+    "billedAppStore": "החיוב מתבצע דרך App Store. אפשר לבטל בכל עת בחשבון Apple שלך.",
+    "billedPlayStore": "החיוב מתבצע דרך Google Play. אפשר לבטל בכל עת בחשבון Google שלך.",
+    "confirmingTitle": "מאשרים את הרכישה שלך",
+    "confirmingBody": "זה בדרך כלל לוקח כמה שניות. אפשר להישאר כאן.",
+    "confirmTimeoutTitle": "עדיין לא הצלחנו לאשר את הרכישה שלך",
+    "confirmTimeoutBody": "אם שילמת, פנה לתמיכה ונסדר את זה.",
+    "checkAgain": "בדוק שוב",
+    "invoicesAppStore": "למירה אין דרך לשלוח לך מייל, לכן Apple שולחת את הקבלות והחשבוניות לכתובת המייל שבחשבון Apple שלך.",
+    "invoicesPlayStore": "למירה אין דרך לשלוח לך מייל, לכן Google Play שולחת את הקבלות לכתובת המייל שבחשבון Google שלך.",
+    "planBack": "התוכנית שלך חזרה.",
+    "restoreNoneApple": "לא נמצאה תוכנית בחשבון Apple הזה.",
+    "restoreNoneGoogle": "לא נמצאה תוכנית בחשבון Google הזה.",
+    "restoreFailedAppStore": "לא הצלחנו להגיע ל-App Store. נסה שוב.",
+    "restoreFailedPlayStore": "לא הצלחנו להגיע ל-Google Play. נסה שוב.",
+    "redeemCode": "מימוש קוד"
+  },
+  "feed": {
+    "allCaughtUp": "עדכנת את כל מה שנוגע אליך.",
+    "pullDownToRetry": "משוך מטה כדי לנסות שוב",
+    "offlineCached": "לא מחובר: מוצג תוכן שמור",
+    "newBadge": "חדש",
+    "newsCluster": "אשכול חדשות",
+    "justNow": "הרגע",
+    "minutesAgo": "לפני {{count}} דק׳",
+    "hoursAgo": "לפני {{count}} שע׳",
+    "daysAgo": "לפני {{count}} ימ׳",
+    "mindfulness": [
+      "הגיע הזמן להניח את הטלפון.",
+      "קחו כמה נשימות עמוקות.",
+      "צאו מהמסך לכמה דקות.",
+      "מתחו את הגוף והרפו את השרירים.",
+      "שקלו לסגור את האפליקציה וללכת החוצה.",
+      "שתו קצת מים ושמרו על לחות בגוף.",
+      "תנו לעיניים הפסקה מהטלפון.",
+      "התקשרו למישהו שאכפת לכם ממנו.",
+      "הניחו את המכשיר ועשו משהו יצירתי.",
+      "תרגלו הכרת תודה על היום.",
+      "הגיע הזמן להפסקה מהמסך.",
+      "הקשיבו למוזיקה האהובה עליכם.",
+      "אולי הגיע הזמן להניח את הטלפון בצד.",
+      "זוזו את הגוף, איך שנעים לכם.",
+      "הטלפון יחכה לכם אחר כך. היו נוכחים עכשיו."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "מביאים את כתבות היום לטלפון שלכם…",
+            "מכינים עבורכם את הידיעות של היום…"
+          ],
+          "amberSubline": "אנא השאירו את המסך הזה פתוח."
+        },
+        "downloading": {
+          "headlines": [
+            "מורידים את כתבות היום לטלפון.",
+            "הכתבות מגיעות לטלפון שלכם קודם, לפני שמשהו נבחר בשבילכם."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "אותה ידיעה מופיעה לעיתים קרובות בעשרות מקומות במקביל.",
+            "בוחרים גרסה אחת של כל ידיעה כדי שהפיד שלכם לא יהיה חוזר על עצמו."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "מסדרים את הפיד שלכם.",
+            "כמעט שם. הכרטיסים הראשונים יופיעו בעצמם."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "מחפשים את חדשות היום",
+        "downloading": "מורידים כתבות",
+        "grouping": "מאחדים ידיעות כפולות",
+        "analysing": "בודקים רלוונטיות",
+        "summarising": "כותבים את הנימוקים שלכם",
+        "preparing": "מכינים את הפיד שלכם"
+      },
+      "downloadProgress": "הורדו {{done}} מתוך {{total}} כתבות",
+      "chunks": {
+        "ready": "הושלמו {{ready}} מתוך {{total}} קבוצות ניתוח"
+      },
+      "stageA11y": "שלב {{index}} מתוך {{total}}: {{name}}",
+      "readingProgress": "מירה קוראת {{done}} מתוך {{total}} עבורכם",
+      "onDeviceReading": "מירה קוראת את החדשות במכשיר הזה.",
+      "writingReasons": "כותבים הערה קצרה לכל ידיעה רלוונטית."
+    },
+    "syncToast": {
+      "relevanceTitle": "מחשבים רלוונטיות",
+      "reasonsTitle": "כותבים נימוקים בשבילכם",
+      "onDeviceTitle": "מדרגים בטלפון שלכם",
+      "completedTitle": "הכול מוכן",
+      "completedMessage": "הפיד שלכם מוכן"
+    },
+    "analysingProgress": "מנתחים {{done}} מתוך {{total}} כתבות",
+    "statsPublishedPending_one": "{{formatted}} כתבה פורסמה ב-24 השעות האחרונות.",
+    "statsPublishedPending_two": "{{formatted}} כתבות פורסמו ב-24 השעות האחרונות.",
+    "statsPublishedPending_other": "{{formatted}} כתבות פורסמו ב-24 השעות האחרונות.",
+    "statsPublished_one": "{{formatted}} כתבה פורסמה ב-24 השעות האחרונות,",
+    "statsPublished_two": "{{formatted}} כתבות פורסמו ב-24 השעות האחרונות,",
+    "statsPublished_other": "{{formatted}} כתבות פורסמו ב-24 השעות האחרונות,",
+    "statsAnalysed_one": "{{formatted}} נותחה בשבילכם,",
+    "statsAnalysed_two": "{{formatted}} נותחו בשבילכם,",
+    "statsAnalysed_other": "{{formatted}} נותחו בשבילכם,",
+    "statsRead_one": "וקראתם {{formatted}}.",
+    "statsRead_two": "וקראתם {{formatted}}.",
+    "statsRead_other": "וקראתם {{formatted}}.",
+    "loadingA11y": "טוענים את הפיד שלכם",
+    "reasonWritingA11y": "נימוק נכתב",
+    "findingStories": "מחפשים את הידיעות שלכם",
+    "findingStoriesBody": "הן יופיעו כאן ברגע שיהיו מוכנות",
+    "processingOffline": "אתם לא מחוברים. הידיעות יגיעו אחרי שתתחברו שוב.",
+    "forYouTitle": "בשבילכם",
+    "newStoriesBelowA11y": "ידיעות חדשות למטה",
+    "noFactsBody": "הקשו על כפתור מירה וספרו לה על החיים שלכם. היא תמצא את החדשות שמשפיעות עליכם.",
+    "noteWait": "אנא המתינו בזמן שמירה כותבת את הנימוק.",
+    "opened": "נפתח",
+    "statsSyncAnalysing_one": "{{formatted}} כתבה נותחת בשבילכם,",
+    "statsSyncAnalysing_two": "{{formatted}} כתבות נותחות בשבילכם,",
+    "statsSyncAnalysing_other": "{{formatted}} כתבות נותחות בשבילכם,",
+    "statsSyncFrom_one": "מתוך {{formatted}} שפורסמו ב-24 השעות האחרונות.",
+    "statsSyncFrom_two": "מתוך {{formatted}} שפורסמו ב-24 השעות האחרונות.",
+    "statsSyncFrom_other": "מתוך {{formatted}} שפורסמו ב-24 השעות האחרונות.",
+    "statsZeroFetched": "מירה לא הצליחה להביא עדיין אף כתבה. היא תמשיך לנסות. אם זה ממשיך לקרות, פנו לתמיכה.",
+    "statsZeroAnalysedTail": "אבל מירה לא הצליחה לנתח עבורכם אף כתבה עדיין. היא תמשיך לנסות. אם זה ממשיך לקרות, פנו לתמיכה.",
+    "statsZeroRelevantTail": "אבל אף אחת מהן לא נראית רלוונטית לעת עתה. בדקו את הפרופיל שלכם או פנו לתמיכה.",
+    "view": {
+      "a11y": "תצוגה: {{view}}. שנו את התצוגה",
+      "continuous": "פיד רציף",
+      "sectioned": "פיד מחולק לקטעים",
+      "title": "תצוגה"
+    },
+    "syncFailed": {
+      "start": "לא הצלחנו להתחיל לרענן את הפיד שלכם. משכו למטה כדי לנסות שוב.",
+      "fetch": "לא הצלחנו לחפש כתבות חדשות. משכו למטה כדי לנסות שוב.",
+      "check": "מצאנו כתבות חדשות, אבל לא הצלחנו לבדוק אילו מהן חדשות. משכו למטה כדי לנסות שוב.",
+      "download": "מצאנו כתבות חדשות, אבל לא הצלחנו להוריד אותן. משכו למטה כדי לנסות שוב.",
+      "score": "הורדנו כתבות חדשות, אבל לא הצלחנו לברר אילו מהן חשובות לכם. משכו למטה כדי לנסות שוב.",
+      "storage": "הורדנו כתבות חדשות, אבל לא הצלחנו לשמור אותן בטלפון שלכם. משכו למטה כדי לנסות שוב.",
+      "session": "לא הצלחנו לרענן את הפיד שלכם כי פג תוקף ההתחברות. התחברו שוב כדי להמשיך."
+    },
+    "notRead": {
+      "line": "מירה עדיין לא קראה את זה.",
+      "a11y": "מירה עדיין לא קראה",
+      "divider": "זו כל מה שמירה בחרה. למטה כתבות שמירה עדיין לא קראה.",
+      "heldToday": "מירה עדיין לא קראה את זה כי מכסת הקריאה להיום נוצלה. מירה תקרא שוב היום בשעה {{time}}.",
+      "heldTomorrow": "מירה עדיין לא קראה את זה כי מכסת הקריאה להיום נוצלה. מירה תקרא שוב מחר בשעה {{time}}.",
+      "upgradeTitle_one": "{{formatted}} כתבה שמירה לא קראה",
+      "upgradeTitle_two": "{{formatted}} כתבות שמירה לא קראה",
+      "upgradeTitle_other": "{{formatted}} כתבות שמירה לא קראה",
+      "upgradeBodyStarter_one": "מסלול Starter קורא פי {{count}} פחות בכל יום מ-Individual.",
+      "upgradeBodyStarter_two": "מסלול Starter קורא פי {{count}} פחות בכל יום מ-Individual.",
+      "upgradeBodyStarter_other": "מסלול Starter קורא פי {{count}} פחות בכל יום מ-Individual.",
+      "upgradeBodyIndividual_one": "מסלול Professional קורא פי {{count}} יותר בכל יום.",
+      "upgradeBodyIndividual_two": "מסלול Professional קורא פי {{count}} יותר בכל יום.",
+      "upgradeBodyIndividual_other": "מסלול Professional קורא פי {{count}} יותר בכל יום."
+    },
+    "show": {
+      "title": "הצגה",
+      "all": "הכול",
+      "picks": "הבחירות של מירה",
+      "unread": "לא נקראו על ידי מירה",
+      "a11y": "מציג {{show}}",
+      "sectionedNote": "זמין בתצוגה הרציפה",
+      "announce_one": "מציג {{show}}, {{formatted}} כתבה",
+      "announce_two": "מציג {{show}}, {{formatted}} כתבות",
+      "announce_other": "מציג {{show}}, {{formatted}} כתבות",
+      "emptyPicks": "מירה עדיין לא בחרה עבורכם שום דבר.",
+      "emptyUnread": "מירה קראה הכול כאן.",
+      "showAll": "הצג את כל הכתבות",
+      "discarded": "נפסל על ידי מירה",
+      "emptyDiscarded": "לא נפסל כלום ב-48 השעות האחרונות.",
+      "optionA11y_one": "{{show}}, {{formatted}} ידיעה",
+      "optionA11y_two": "{{show}}, {{formatted}} ידיעות",
+      "optionA11y_other": "{{show}}, {{formatted}} ידיעות"
+    },
+    "readHold": {
+      "waitingToday_one": "מירה השתמשה בקריאה של היום. {{formatted}} כתבה למטה עדיין לא נקראה. מירה תקרא שוב היום בשעה {{time}}.",
+      "waitingToday_two": "מירה השתמשה בקריאה של היום. {{formatted}} כתבות למטה עדיין לא נקראו. מירה תקרא שוב היום בשעה {{time}}.",
+      "waitingToday_other": "מירה השתמשה בקריאה של היום. {{formatted}} כתבות למטה עדיין לא נקראו. מירה תקרא שוב היום בשעה {{time}}.",
+      "waitingTomorrow_one": "מירה השתמשה בקריאה של היום. {{formatted}} כתבה למטה עדיין לא נקראה. מירה תקרא שוב מחר בשעה {{time}}.",
+      "waitingTomorrow_two": "מירה השתמשה בקריאה של היום. {{formatted}} כתבות למטה עדיין לא נקראו. מירה תקרא שוב מחר בשעה {{time}}.",
+      "waitingTomorrow_other": "מירה השתמשה בקריאה של היום. {{formatted}} כתבות למטה עדיין לא נקראו. מירה תקרא שוב מחר בשעה {{time}}.",
+      "bodyToday": "מירה השתמשה בקריאה של היום. מירה תקרא שוב היום בשעה {{time}}.",
+      "bodyTomorrow": "מירה השתמשה בקריאה של היום. מירה תקרא שוב מחר בשעה {{time}}.",
+      "publishedToday_one": "{{formatted}} כתבה פורסמה היום.",
+      "publishedToday_two": "{{formatted}} כתבות פורסמו היום.",
+      "publishedToday_other": "{{formatted}} כתבות פורסמו היום.",
+      "readKept_one": "מירה קראה {{read}} ושמרה רק {{formatted}} שחשוב לך.",
+      "readKept_two": "מירה קראה {{read}} ושמרה רק {{formatted}} שחשובות לך.",
+      "readKept_other": "מירה קראה {{read}} ושמרה רק {{formatted}} שחשובות לך.",
+      "upsell_one": "שדרג כדי לחסוך עוד יותר זמן, ותן למירה לקרוא גם את {{formatted}}.",
+      "upsell_two": "שדרג כדי לחסוך עוד יותר זמן, ותן למירה לקרוא גם את {{formatted}}.",
+      "upsell_other": "שדרג כדי לחסוך עוד יותר זמן, ותן למירה לקרוא גם את {{formatted}}.",
+      "tryIndividual_one": "נסה את Individual בחינם למשך {{count}} יום",
+      "tryIndividual_two": "נסה את Individual בחינם למשך {{count}} ימים",
+      "tryIndividual_other": "נסה את Individual בחינם למשך {{count}} ימים"
+    },
+    "noteHeldToday": "השימוש היומי נגמר, אז מירה תכתוב את הסיבה הזו אחרי {{time}} היום.",
+    "noteHeldTomorrow": "השימוש היומי נגמר, אז מירה תכתוב את הסיבה הזו אחרי {{time}} מחר.",
+    "noteState": {
+      "writing": "כותבת את הסיבה",
+      "failed": "מירה לא הצליחה לכתוב את הסיבה",
+      "off": "הסיבות כבויות בהגדרות",
+      "paused": "הסיבות מושהות להיום",
+      "discarded": "נמחק על ידי מירה"
+    },
+    "readyForMore": "האם מוכנים לקרוא עוד?",
+    "refreshFeedAction": "רענן את הפיד שלך",
+    "translationFailed": "התרגום נכשל. הפעל את האפליקציה מחדש.",
+    "similarArticles_one": "{{count}} כתבה דומה",
+    "similarArticles_two": "{{count}} כתבות דומות",
+    "similarArticles_other": "{{count}} כתבות דומות",
+    "outage": {
+      "title": "הבינה המלאכותית הפרטית של מירה לא פעילה כרגע.",
+      "pausedLabel": "מושהה",
+      "workingLabel": "פעיל",
+      "laneScoring": "בחירות כתבות חדשות",
+      "laneChat": "צ'אט",
+      "laneTopics": "נושאים חדשים",
+      "working": "סיפורים במעקב, עולם, חיפוש, שמורים והפיד שלך",
+      "followedStories": "סיפורים במעקב",
+      "world": "עולם",
+      "helpA11y": "למה זה מושהה?",
+      "helpTitle": "למה זה מושהה?",
+      "helpBody": "מירה משתמשת רק בבינה מלאכותית מוצפנת, ולא תעבור לבינה מלאכותית שלא יכולה לשמור על הפרטיות של המידע שלך.",
+      "helpWorking": "עדיין פעילים: סיפורים במעקב, עולם, חיפוש, שמורים ובדיקות עובדות.",
+      "helpBack": "זה יחזור לפעול מעצמו.",
+      "helpStatus": "סטטוס ספק הבינה המלאכותית"
+    },
+    "fold": {
+      "endTitle": "זה הכל לעכשיו.",
+      "endBody": "מירה ממשיכה לקרוא ברקע. בדוק שוב מאוחר יותר."
+    },
+    "moreReports_one": "{{count}} דיווח נוסף",
+    "moreReports_two": "{{count}} דיווחים נוספים",
+    "moreReports_other": "{{count}} דיווחים נוספים",
+    "homeChipHint": "ספר למירה איפה אתה גר כדי להתחיל את הפיד שלך.",
+    "statsStories_one": "{{formatted}} סיפור בשבילך,",
+    "statsStories_two": "{{formatted}} סיפורים בשבילך,",
+    "statsStories_other": "{{formatted}} סיפורים בשבילך,",
+    "statsSyncStories_one": "{{formatted}} סיפור בשבילך עד כה.",
+    "statsSyncStories_two": "{{formatted}} סיפורים בשבילך עד כה.",
+    "statsSyncStories_other": "{{formatted}} סיפורים בשבילך עד כה.",
+    "newStoriesPill_one": "{{count}} סיפור חדש",
+    "newStoriesPill_two": "{{count}} סיפורים חדשים",
+    "newStoriesPill_other": "{{count}} סיפורים חדשים",
+    "newStoriesPillA11y_one": "הצג {{count}} סיפור חדש",
+    "newStoriesPillA11y_two": "הצג {{count}} סיפורים חדשים",
+    "newStoriesPillA11y_other": "הצג {{count}} סיפורים חדשים",
+    "bar": {
+      "stories_one": "{{formatted}} סיפור בשבילך",
+      "stories_two": "{{formatted}} סיפורים בשבילך",
+      "stories_other": "{{formatted}} סיפורים בשבילך",
+      "cantReach": "לא מצליחים להגיע לחדשות"
+    }
+  },
+  "relevance": {
+    "emergency": "חירום",
+    "high": "גבוה",
+    "medium": "בינוני",
+    "low": "נמוך",
+    "irrelevant": "לא רלוונטי",
+    "unprocessed": "טרם עובד",
+    "a11yEmergency": "חירום",
+    "a11yHigh": "עדיפות גבוהה",
+    "a11yMedium": "עדיפות בינונית",
+    "a11yLow": "עדיפות נמוכה"
+  },
+  "aiDisclosure": {
+    "caption": "הערה שנוצרה בבינה מלאכותית",
+    "short": "נוצר בבינה מלאכותית",
+    "listNote": "חלק מהכותרות כאן נוצרו בבינה מלאכותית",
+    "allStoryTitles": "כל כותרות הסיפורים נכתבו על ידי בינה מלאכותית"
+  },
+  "articleDetail": {
+    "readArticle": "קרא את הכתבה",
+    "readOn": "המשך לקרוא ב-{{publication}}",
+    "relatedArticles": "כתבות קשורות",
+    "articleUnavailable": "הכתבה הזו אינה זמינה עוד",
+    "storyUnavailable": "הסיפור הזה אינו זמין עוד",
+    "failedToLoad": "טעינת הכתבה נכשלה",
+    "articleNotFound": "הכתבה לא נמצאה",
+    "offlineUnavailable": "אתה לא מחובר, והכתבה הזו לא נשמרה לקריאה לא מקוונת",
+    "share": "שתף",
+    "shareVia": "שותף דרך {{downloadUrl}}",
+    "sourceCountryGlobal": "בכל העולם",
+    "sourceCountryA11y": "מדינת המקור: {{country}}. הקש כדי להציג את המדינה, ואז הקש על שמה כדי לראות את פרסומיה.",
+    "linkUnavailable": "אי אפשר לפתוח את הקישור הזה בבטחה, ולכן הוא אינו זמין כאן.",
+    "relatedFromSubscriptions": "מהמנויים שלך",
+    "relatedLoadFailed": "לא הצלחנו לטעון כתבות קשורות.",
+    "youCameFromHere": "הגעת מכאן",
+    "readOnGoogleTranslate": "קרא ב-Google Translate",
+    "readOnGoogleTranslateA11y": "קרא ב-Google Translate, נפתח מחוץ למירה",
+    "translationWarning": "חלקים מהאתר הזה עשויים להישאר ללא תרגום."
+  },
+  "factCheck": {
+    "actionA11y": "חפש בדיקות עובדות שפורסמו על הסיפור הזה",
+    "claimProposalTitle": "לבדוק את העובדות של הטענה הזו?",
+    "actionCheckClaim": "בדוק את הטענה הזו",
+    "actionCheckArticle": "בדוק את הכתבה כולה",
+    "optionWholeArticle": "הכתבה כולה",
+    "chatSeed": "מה אפשר לבדוק מבחינת עובדות בסיפור הזה?",
+    "chipQuickFactCheck": "בדיקת עובדות מהירה",
+    "quickRunning": "מחפשת ברשת…",
+    "quickAnswered": "הנה מה שחיפוש מהיר ברשת מצא:",
+    "quickNothingFound": "החיפוש לא העלה שום דבר על זה. זה לא אומר שזה שקר. ייתכן שזה פשוט חדש, נישתי או לא מכוסה ברשת באופן נרחב.",
+    "quickCouldNotSearch": "מירה לא הצליחה לחפש ברשת כרגע, ולכן זו אינה תשובה. נסה שוב בעוד רגע.",
+    "quickFailed": "מירה מצאה מידע מסוים אבל לא הצליחה לגבש תשובה הפעם. נסה שוב בעוד רגע.",
+    "quickDisclaimer": "זהו חיפוש מהיר ברשת, לא בדיקה של ארגון לבדיקת עובדות, והוא לא נשמר. לבדיקה מעמיקה עם מקורות מזוהים, בחר \"הכתבה כולה\".",
+    "quickArticleSending": "שולח את הבקשה…",
+    "quickArticleRequested": "הבקשה נשלחה. מירה תבדוק את הכתבה כולה, והתוצאה תופיע תחת בדיקות עובדות בספרייה.",
+    "quickArticleFailed": "מירה לא הצליחה לאשר שהבקשה נשלחה. נסו שוב בעוד רגע.",
+    "title": "בדיקות עובדות",
+    "explainer": "מירה לא בודקת עובדות בעצמה. היא מחפשת מה ארגוני בדיקת עובדות מוכרים כבר פרסמו על הסיפור הזה.",
+    "checking": "מחפש בדיקות עובדות שפורסמו…",
+    "queued": "הבדיקה ממשיכה לרוץ ברקע. אפשר לצאת מהכתבה.",
+    "queuedHint": "כשהתוצאה מוכנה, היא תופיע כאן ותחת בדיקות עובדות בספרייה.",
+    "stillChecking": "זה לוקח יותר זמן מהרגיל. הבדיקה עדיין רצה ברקע, אז כדאי לחזור מאוחר יותר לבדיקות עובדות בספרייה.",
+    "blocked": "לא ניתן היה לחפש את הסיפור הזה.",
+    "checkedByRelatedNote": "אלה מגיעים מחיפוש לפי מילות מפתח, ויכולים להתייחס לסיפור אחר. פתחו אחד כדי לבדוק.",
+    "noCheckedBy": "לא מצאנו בדיקת עובדות שפורסמה על הסיפור הזה. זה לא אומר שהסיפור שגוי. רוב הסיפורים אף פעם לא נבדקים.",
+    "checkedByUnavailable": "לא הצלחנו לבדוק אם ארגון לבדיקת עובדות פרסם על הסיפור הזה. זה שונה ממצב שבו אף אחד לא פרסם. למטה מה שהחיפוש הרחב מצא.",
+    "searchFoundEmpty": "החיפוש לא הניב מספיק מידע שמירה תוכל לסכם כאן.",
+    "organisationA11y": "פתיחת בדיקת העובדות של {{organisation}}, בדירוג {{rating}}, בדפדפן של האפליקציה",
+    "citationA11y": "פתיחת המקור {{source}} בדפדפן של האפליקציה",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "בדיקת העובדות התבקשה. בדקו לתוצאה",
+    "actionA11yDone": "בדיקת העובדות מוכנה. התוצאה מוצגת למטה",
+    "claimsHeading": "טענות שנבדקו",
+    "citationsHeading": "מקורות שנבדקו",
+    "noCitations": "הבדיקה הזאת לא ציינה דפים מסוימים. זה לא אומר שהחיפוש נכשל, אבל כדאי להתייחס לסיכום בזהירות רבה יותר.",
+    "disclaimer": "זו הקריאה של מירה בתוצאות חיפוש ברשת, שנכתבה בידי בינה מלאכותית. היא עלולה להיות שגויה או חלקית, ולכן כדאי לקרוא את המקורות לפני שסומכים עליה.",
+    "dashboard": {
+      "listTitle": "בדיקות עובדות",
+      "untitled": "סיפור ללא כותרת",
+      "deleteA11y": "מחיקת בדיקת העובדות הזאת",
+      "openA11y": "פתיחת הכתבה הזאת",
+      "articleGone": "הכתבה פגה ולכן אי אפשר לפתוח אותה. בדיקת העובדות שמצאנו נשמרת כאן.",
+      "couldNotCheck": "לא הצלחנו לבדוק מי פרסם על זה. הקישו כדי לראות מה החיפוש כן מצא.",
+      "noneFound": "לא נמצאו בדיקות עובדות שפורסמו"
+    },
+    "verdict": {
+      "supported": {
+        "label": "עקבי עם המקורות",
+        "detail": "המקורות שהחיפוש מצא אומרים בערך את אותו דבר. זו לא הוכחה שזה נכון, רק שלא נמצא שום דבר שסותר את זה."
+      },
+      "disputed": {
+        "label": "המקורות חלוקים",
+        "detail": "החיפוש מצא מקורות שסותרים חלקים מהסיפור הזה. קראו אותם ושפטו בעצמכם."
+      },
+      "unsupported": {
+        "label": "לא נמצא תימוך",
+        "detail": "החיפוש לא מצא שום דבר שתומך בזה. זה יכול פשוט לומר שהסיפור חדש או נישתי, והוא לא הופך אותו לשקר."
+      },
+      "mixed": {
+        "label": "עקבי בחלקו",
+        "detail": "חלק מהחלקים מתיישבים עם מה שהחיפוש מצא וחלק לא. ההערות טענה אחר טענה מסבירות מי מהם."
+      },
+      "unverifiable": {
+        "label": "לא הצלחנו לאשר",
+        "detail": "החיפוש לא מצא מספיק כדי לאשר או לסתור את הסיפור הזה. זו לא קביעה שהוא שגוי."
+      },
+      "unknown": {
+        "label": "אין תשובה ברורה",
+        "detail": "החיפוש הסתיים בלי מסקנה שאפשר לסכם. המקורות שלמטה הם מה שהוא בדק."
+      }
+    },
+    "assessment": {
+      "supported": "נתמך במקורות",
+      "disputed": "המקורות חלוקים",
+      "unsupported": "לא נמצא תימוך",
+      "unverifiable": "לא הצלחנו לאשר",
+      "unknown": "לא ברור"
+    },
+    "collapseA11y": "הסתרת בדיקת העובדות הזאת",
+    "expandA11y": "הצגת בדיקת העובדות הזאת",
+    "notify": {
+      "title": "בדיקת העובדות מוכנה",
+      "bodyFound": "ארגוני בדיקת עובדות פרסמו על \"{{title}}\".",
+      "bodyNone": "עדיין אין בדיקות עובדות שפורסמו על \"{{title}}\".",
+      "bodyUnavailable": "מירה לא הצליחה לסיים לבדוק את \"{{title}}\".",
+      "open": "פתיחת הכתבה",
+      "bodyFoundUntitled": "ארגוני בדיקת עובדות פרסמו על הכתבה שביקשתם.",
+      "bodyNoneUntitled": "עדיין אין בדיקות עובדות שפורסמו על הכתבה שביקשתם.",
+      "bodyUnavailableUntitled": "מירה לא הצליחה לסיים לבדוק את הכתבה שביקשתם."
+    },
+    "panelTitle": "בדיקת עובדות",
+    "publishedHeading": "בדיקות עובדות שפורסמו",
+    "meraFoundHeading": "מה מירה מצאה",
+    "sourcesCount_one": "{{count}} מקור",
+    "sourcesCount_two": "{{count}} מקורות",
+    "sourcesCount_other": "{{count}} מקורות",
+    "showMoreSources": "הצג עוד {{count}}",
+    "again": "בדיקה מחדש",
+    "checkedRecently": "נבדק לאחרונה",
+    "againHint": "עורכי בדיקת עובדות לרוב מפרסמים כמה ימים אחרי הסיפור. בדיקה מחדש מחפשת כל דבר חדש.",
+    "share": {
+      "aiSummary": "הסיכום של מירה (נכתב בידי בינה מלאכותית, ויכול להיות שגוי)",
+      "sources": "מקורות",
+      "rated": "{{organisation}} דירג/ה את זה {{rating}}",
+      "ratedSaid": "{{organisation}} דירג/ה את זה {{rating}}: \"{{summary}}\"",
+      "footer": "נבדק {{date}}. שותף דרך {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "מפרסמים",
+    "noPublishers": "אין מפרסמים למדינה הזאת",
+    "noArticlesFound": "לא נמצאו כתבות",
+    "topHeadlines": "הכותרות המובילות",
+    "badgeGovernment": "מקור ממשלתי",
+    "badgeRegulator": "סוכנות רשמית"
+  },
+  "tabs": {
+    "deck": "פיד",
+    "profile": "פרופיל",
+    "settings": "הגדרות",
+    "world": "עולם",
+    "library": "ספרייה",
+    "you": "אתם",
+    "exploreTitle": "גילוי"
+  },
+  "swipeFeed": {
+    "askMera": "שאלו את מירה",
+    "chatHandoffDislike": "לא אהבתי את הסיפור הזה: {{path}}.",
+    "chatHandoffDislikeNoPath": "לא אהבתי את הסיפור הזה. עזרו לי לקבל פחות כאלה."
+  },
+  "explore": {
+    "serverUnavailable": "אי אפשר להגיע למירה כרגע: נסו שוב בעוד רגע.",
+    "searchNotSubscribed": "חיפוש דורש תוכנית פעילה",
+    "window": {
+      "label24": "24 שעות",
+      "label48": "48 שעות",
+      "a11y24": "כתבות מ־24 השעות האחרונות",
+      "a11y48": "כתבות מ־48 השעות האחרונות",
+      "label6": "6 שעות",
+      "label12": "12 שעות",
+      "a11y6": "כתבות מ־6 השעות האחרונות",
+      "a11y12": "כתבות מ־12 השעות האחרונות"
+    },
+    "topicFilter": {
+      "pill": "הכול",
+      "pillA11y": "מסנן נושא, {{topic}}. הקישו פעמיים לשינוי.",
+      "clearA11y": "ניקוי מסנן הנושא",
+      "sheetTitle": "הצג כתבות על",
+      "all": "כל הנושאים",
+      "fallback": "אין כרגע כתבות על {{topic}}, לכן מוצגים כל הנושאים.",
+      "count_one": "{{count}} כתבה על {{topic}}",
+      "count_two": "{{count}} כתבות על {{topic}}",
+      "count_other": "{{count}} כתבות על {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "אמנות ובידור",
+      "autos_vehicles": "רכב וכלי תחבורה",
+      "beauty_fitness": "יופי וכושר",
+      "books_literature": "ספרים וספרות",
+      "business_industrial": "עסקים",
+      "computers_electronics": "מחשבים ואלקטרוניקה",
+      "finance": "כספים",
+      "food_drink": "אוכל ומשקאות",
+      "games": "משחקים",
+      "health": "בריאות",
+      "hobbies_leisure": "תחביבים ופנאי",
+      "home_garden": "בית וגינה",
+      "internet_telecom": "אינטרנט וטלקום",
+      "jobs_education": "עבודה וחינוך",
+      "law_government": "פוליטיקה וממשל",
+      "news": "חדשות כלליות",
+      "people_society": "אנשים וחברה",
+      "pets_animals": "חיות מחמד ובעלי חיים",
+      "real_estate": "נדל״ן",
+      "science": "מדע",
+      "sensitive_subjects": "עימותים ואסונות",
+      "shopping": "קניות",
+      "sports": "ספורט",
+      "travel_transportation": "טיולים ותחבורה"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "כותרות מהעולם",
+    "headlineSectionCountry": "כותרות מ{{country}}",
+    "nextSection": "הבא: {{title}}",
+    "sectionPrefix": "חדשות על:",
+    "emptySection": {
+      "awaiting": "מחפשים כתבות על הנושא הזה. הן יופיעו אחרי הרענון הבא.",
+      "none": "אין עדיין כתבה כאן שמתאימה מספיק כדי להציג."
+    },
+    "sectionViewAll_one": "צפייה ב-{{count}} כתבה",
+    "sectionViewAll_two": "צפייה ב-{{count}} כתבות",
+    "sectionViewAll_other": "צפייה בכל {{count}} הכתבות"
+  },
+  "feedStatus": {
+    "idle": "מעודכן",
+    "stage": "שלב",
+    "cloudProgress": "ניקוד בענן",
+    "expandA11y": "הצגת פרטי סטטוס הפיד",
+    "modeProcessing": "מעדכנים את הפיד שלך",
+    "modeError": "בעיה בפיד",
+    "modeLimited": "מירה השתמשה בקריאה של היום",
+    "syncDoneA11y": "הפיד שלך מעודכן.",
+    "collapseA11y": "הסתרת פרטי סטטוס הפיד",
+    "deviceProgress": "ניקוד במכשיר",
+    "published": "פורסמו",
+    "analysed": "נותחו",
+    "relevant": "רלוונטיים עד כה",
+    "lastProcessed": "עובדו לאחרונה",
+    "funnelPublished": "פורסמו היום",
+    "funnelRead": "נקראו על ידי מירה",
+    "funnelKept": "שווים את זמנך",
+    "funnelWaiting": "ממתינים למירה",
+    "readsAgain": "מירה תקרא שוב ב-{{time}}.",
+    "readsAgainOrIndividual": "מירה תקרא שוב ב-{{time}}, או עכשיו עם Individual.",
+    "tryNow": "נסה עכשיו",
+    "seePlans": "צפה בתוכניות",
+    "readOnPhone": "קרא בטלפון הזה במקום",
+    "readingAgainA11y": "מירה קוראת שוב."
+  },
+  "trackedStories": {
+    "followChatIntro": "ספר לי מה תרצה לעקוב אחריו ואני אסדר את זה.",
+    "emptyTitle": "עדיין אין סיפורים במעקב",
+    "title": "סיפורים במעקב",
+    "trackAction": "מעקב אחרי הסיפור",
+    "untrackAction": "הפסק מעקב",
+    "updatesBadge": "{{count}} חדשים",
+    "updatesBadge_one": "{{count}} חדש",
+    "updatesBadge_other": "{{count}} חדשים",
+    "endedLabel": "הסתיים",
+    "emptyCta": "מעבר לפיד",
+    "trackChatSeed": "אני רוצה לעקוב אחרי הסיפור הזה.",
+    "alreadyTrackingTitle": "כבר עוקבים אחרי זה",
+    "alreadyTrackingBody": "אי אפשר לעקוב אחרי הסיפור הזה פעמיים. ביטול המעקב ימחק את כל מה שנשמר עבורו.",
+    "goToStoryAction": "מעבר לסיפור",
+    "removeMemberAction": "לא חלק מהסיפור הזה",
+    "removeMemberConfirmTitle": "להסיר את הכתבה הזו?",
+    "removeMemberConfirmBody": "הכתבה תוסר מציר הזמן של הסיפור. מירה ממשיכה לעקוב אחרי הסיפור עצמו.",
+    "timelineLoadFailed": "לא הצלחנו לטעון את הסיפור. משוך מטה כדי לנסות שוב.",
+    "deleteFailed": "לא הצלחנו להפסיק את המעקב אחרי הסיפור. נסה שוב.",
+    "removeFailed": "לא הצלחנו להסיר את הכתבה מהסיפור. נסה שוב.",
+    "emptyBodyMera": "עקוב אחרי כל מה שתרצה: קבוצה, אמן, סיפור שנמשך זמן רב. זה חינמי וללא הגבלה, ואף AI לא קורא סיפורים במעקב. לחץ על כפתור מירה כדי להתחיל.",
+    "followedSince": "במעקב מאז {{date}}",
+    "learnAbout": "למד על סיפורים",
+    "nextNote": "מירה מוסיפה כאן סיקור חדש ככל שהסיפור מתפתח.",
+    "stopFollowing": "הפסק מעקב",
+    "stopFollowingConfirmBody": "מירה תפסיק להוסיף סיקור כאן ותסיר את מה שנשמר עבור הסיפור הזה.",
+    "stopFollowingConfirmTitle": "להפסיק לעקוב אחרי הסיפור הזה?",
+    "updatedAgo": "עודכן {{time}}",
+    "articlesCount_one": "{{count}} כתבה",
+    "articlesCount_two": "{{count}} כתבות",
+    "articlesCount_other": "{{count}} כתבות",
+    "cardTitle": "בחר סיפורים למעקב",
+    "moreOptions": "אפשרויות נוספות",
+    "moreOptionsLoading": "מחפשים אפשרויות נוספות",
+    "moreOptionsAdded_one": "נוספה {{count}} אפשרות",
+    "moreOptionsAdded_two": "נוספו {{count}} אפשרויות",
+    "moreOptionsAdded_other": "נוספו {{count}} אפשרויות",
+    "moreOptionsNone": "אין אפשרויות חדשות לסיפור הזה",
+    "moreOptionsFailed": "לא הצלחנו לטעון אפשרויות נוספות. נסה שוב.",
+    "follow": "מעקב",
+    "followTicked_one": "עקוב אחרי {{count}} סיפור",
+    "followTicked_two": "עקוב אחרי {{count}} סיפורים",
+    "followTicked_other": "עקוב אחרי {{count}} סיפורים",
+    "tryAgain": "נסו שוב",
+    "rowFollowing": "עוקבים",
+    "rowAlready": "כבר עוקבים",
+    "rowFailed": "לא הצלחנו לעקוב",
+    "followingAll_one": "אתם עוקבים אחרי כתבה אחת",
+    "followingAll_two": "אתם עוקבים אחרי {{count}} כתבות",
+    "followingAll_other": "אתם עוקבים אחרי {{count}} כתבות",
+    "followingSome_one": "אתם עוקבים אחרי {{done}} מתוך {{count}} כתבה",
+    "followingSome_two": "אתם עוקבים אחרי {{done}} מתוך {{count}} כתבות",
+    "followingSome_other": "אתם עוקבים אחרי {{done}} מתוך {{count}} כתבות",
+    "followFailedAll": "לא הצלחנו לעקוב אחרי הכתבות האלה. בדקו את החיבור לאינטרנט ונסו שוב.",
+    "optionsExpired": "האפשרויות פגו תוקף",
+    "followingBusy": "עוקבים…",
+    "seeFollowedStories": "לכתבות שאתם עוקבים אחריהן",
+    "wideNetLine": "חלק מהכתבות כאן אולי לא מתאימות.",
+    "wideNetTitle": "חלק מהכתבות אולי לא מתאימות",
+    "wideNetBody": "מירה מחפשת בהרחבה, ולכן כמה כתבות כאן עשויות להיות קשורות רק בצורה רחוקה. נעדיף להציג לכם כתבה נוספת מאשר לפספס כתבה חשובה.",
+    "wideNetRemove": "כדי להסיר אחת, פתחו את התפריט שלה ובחרו ב{{action}}.",
+    "wideNetShowLess": "הצג פחות",
+    "composerPlaceholder": "במה כדאי שאעקוב?",
+    "followCardLine": "כדאי לעקוב אחרי הנושא הזה. סמנו מה שמעניין אתכם, וכתבות חדשות יופיעו בכתבות שאחריהן אתם עוקבים.",
+    "addToProfile": "הוסיפו לפרופיל שלי במקום",
+    "impactQuestion": "לפני שאוסיף את זה, איך זה משפיע עליכם? ה-AI של מירה משתמש בזה כדי להבין כמה כתבה חשובה לכם. אם זה לא משפיע עליכם באופן אישי, אני ממליצה פשוט לעקוב אחריו ככתבה.",
+    "addAnyway": "הוסיפו בכל זאת",
+    "addedToProfile": "נוסף לפרופיל שלכם",
+    "optionAsWritten": "{{phrase}}, כפי שכתבתם",
+    "optionSpellingFixed": "{{phrase}}, עם תיקון כתיב",
+    "regenerateWithWeb": "יצירה מחדש עם חיפוש ברשת",
+    "regenerateLoading": "מירה מחפשת ברשת אפשרויות חדשות",
+    "regenerateDone": "האפשרויות עודכנו מהרשת"
+  },
+  "notificationCenter": {
+    "title": "התראות",
+    "empty": "אין עוד מה לראות כאן",
+    "dailyLimitTitle": "מירה סיימה את הקריאה להיום",
+    "dailyLimitBody": "מירה תחזור לקרוא בשבילכם אחרי האיפוס היומי.",
+    "emptyBody": "כל מה שדורש את תשומת ליבכם, כמו ניקוי פרופיל או שאלה ממירה, יופיע כאן.",
+    "settingsLink": "הגדרות התראות",
+    "help": {
+      "title": "על ההתראות",
+      "body": "מירה משאירה כאן הערות על הפיד שלכם: בדיקת עובדות שביקשתם מוכנה, עדכון יומי של הפיד, טיפים לסידור או לכוונון הפרופיל, ושאלות מצוות מירה. ההערות נשמרות רק בטלפון הזה למשך 90 ימים, ונקודה מסמנת שיש הודעה שלא נקראה. התראות חדשות לא מופיעות כאן. את השעות שלהן קובעים בהגדרות, תחת התראות."
+    },
+    "ageNow": "עכשיו",
+    "ageMinutes": "{{n}} דק׳",
+    "ageHours": "{{n}} ש׳",
+    "ageDays": "{{n}} י׳",
+    "update": {
+      "availableTitle": "העדכון מוכן",
+      "availableBody": "הפעילו מחדש עכשיו, או שמירה תתעדכן בפעם הבאה שתפתחו אותה.",
+      "restart": "הפעלה מחדש",
+      "updatedTitle": "מירה עודכנה",
+      "updatedBody": "הקישו כדי לראות מה חדש.",
+      "notesTitle": "מה חדש",
+      "notesEmpty": "תיקונים ושיפורים.",
+      "seeWhatsNew": "לצפייה במה חדש",
+      "heldDraft": "שלחו או מחקו את מה שהקלדתם, ואז הקישו על הפעלה מחדש.",
+      "heldReply": "מירה תהיה מוכנה להפעלה מחדש כשהתשובה הזו תסתיים.",
+      "heldBusy": "סיימו את מה שאתם עושים, ואז הקישו על הפעלה מחדש.",
+      "storyGone": "הכתבה הזו כבר לא זמינה.",
+      "publicationGone": "כלי התקשורת הזה כבר לא זמין.",
+      "notNow": "לא עכשיו"
+    },
+    "rowUnreadA11y": "{{title}}, לא נקרא, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "שפה אחרת",
+    "showOriginal": "הצגת המקור",
+    "showTranslation": "הצגת התרגום"
+  },
+  "onboarding": {
+    "stepOf": "שלב {{current}} מתוך {{total}}",
+    "notificationsOn": "ההתראות פועלות",
+    "turnOn": "הפעלת התראות",
+    "sourcesFind": "מצאו כלי תקשורת",
+    "homeChip": "אני גר ב{{country}}",
+    "homeChipThe": "אני גר ב{{country}}",
+    "v2": {
+      "top": {
+        "back": "חזרה",
+        "step": "שלב {{current}} מתוך {{total}}",
+        "skip": "דילוג",
+        "hideKeyboard": "הסתרת המקלדת",
+        "continue": "המשך"
+      },
+      "country": {
+        "sentence": "אני גר ב{blank}",
+        "field": "מדינה",
+        "noMatch": "לא נמצאה מדינה",
+        "saveFailed": "לא הצלחנו לשמור את המדינה. נסו שוב."
+      },
+      "follow": {
+        "sentence": "אני רוצה לעקוב אחרי {blank}",
+        "field": "כתבה לעקיבה",
+        "pickOne": "בחרו את זו שהתכוונתם אליה.",
+        "saveFailed": "לא הצלחנו לעקוב אחרי זה. נסו משהו אחר.",
+        "sentenceMore": "בואו נוסיף עוד אחד. אני רוצה לעקוב אחרי {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "הוצע על ידי מירה",
+        "sentence": "עליי: {blank}",
+        "field": "עובדה עליכם",
+        "saveFailed": "לא הצלחנו לשמור את העובדה הזו. נסו שוב.",
+        "sentenceMore": "בואו נוסיף עוד אחת. עליי: {blank}"
+      },
+      "sources": {
+        "sentence": "כלי תקשורת שאני סומך עליהם {blank}",
+        "field": "כלי תקשורת שאתם קוראים",
+        "cantFind": "לא מוצאים כלי תקשורת שאתם קוראים? מוסיפים כאלה כל הזמן, ואפשר לבקש אחד באפליקציה.",
+        "pickA11y": "הוספת {{name}} למקורות שלכם",
+        "unpickA11y": "הסרת {{name}} מהמקורות שלכם",
+        "placeholder": "כלי תקשורת"
+      },
+      "notify": {
+        "sentence": "הזכירו לי לעדכן את החדשות ב",
+        "add": "הוספה",
+        "addA11y": "הוספת שעה",
+        "remove": "הסרת {{time}}",
+        "hour": "שעה",
+        "denied": "ההתראות כבויות עבור מירה ניוז בהגדרות הטלפון שלכם.",
+        "chipA11y": "{{time}}, עריכה",
+        "chipEditingA11y": "{{time}}, בעריכה"
+      },
+      "news": {
+        "world": "כמה כותרות מ{{place}}",
+        "retry": "נסו שוב",
+        "reading": "מירה קוראת",
+        "stillReading": "מירה עדיין קוראת. הסיבות יופיעו בפיד שלך.",
+        "moreInFeed": "עוד חדשות בשבילך בפיד שלך.",
+        "readLater": "אפשר לקרוא את זה ועוד אחרי שתסיים את ההכרות.",
+        "aroundWorld": "ברחבי העולם",
+        "heading": "כמה כותרות",
+        "fetching": "טוענת חדשות",
+        "scoring": "מדרגת כתבות",
+        "reasons": "כותבת סיבות",
+        "worldIntro": "כך ייראו החדשות שלך.",
+        "watchingStory": "מירה תמשיך לעקוב אחרי הסיפור הזה בשבילך.",
+        "watchingNews": "מירה תמשיך לעקוב אחרי החדשות בשבילך."
+      },
+      "followIntro": {
+        "line": "בוא נתחיל במעקב אחרי סיפור. אני אאתר כל כתבה שמתאימה לו, לא משנה היכן פורסמה.",
+        "continue": "המשך"
+      },
+      "moments": {
+        "firstFollow": "מעולה, עקבת אחרי הסיפור הראשון שלך!",
+        "firstFact": "מעולה, הוספת את העובדה הראשונה שלך!",
+        "secondFollow": "מעולה, עקבת אחרי הסיפור השני שלך!",
+        "secondFact": "מעולה, הוספת את העובדה השנייה שלך!"
+      },
+      "factsIntro": {
+        "line": "כדי למצוא חדשות משמעותיות שעוד לא חיפשת, בוא נוסיף כמה עובדות עליך.",
+        "continue": "המשך"
+      },
+      "recap": {
+        "line": "מעולה! עקבת אחרי {{stories}} והוספת {{facts}}. כדי להוסיף עוד עובדות או לעקוב אחרי עוד סיפורים, הקש על כפתור מירה בכל מקום באפליקציה. עכשיו בוא נתאים את החוויה שלך עוד יותר אליך.",
+        "stories_one": "{{count}} סיפור",
+        "stories_two": "{{count}} סיפורים",
+        "stories_other": "{{count}} סיפורים",
+        "facts_one": "{{count}} עובדה",
+        "facts_two": "{{count}} עובדות",
+        "facts_other": "{{count}} עובדות",
+        "continue": "המשך"
+      },
+      "topics": {
+        "line": "מירה תעקוב אחרי אלה בשבילך",
+        "thinking": "מירה מחפשת נושאים"
+      }
+    }
+  },
+  "notifications": {
+    "title": "התראות",
+    "permissionDenied": "אם דחית קודם את הרשאות ההתראות, תצטרך להפעיל אותן בהגדרות המכשיר.",
+    "openDeviceSettings": "פתח הגדרות מכשיר",
+    "loadFailedTitle": "הטעינה נכשלה",
+    "loadFailedDescription": "לא ניתן היה לטעון את הגדרות ההתראות.",
+    "permissionRequiredTitle": "נדרשת הרשאה",
+    "permissionRequiredDescription": "אנא הפעל התראות באפליקציית ההגדרות במכשיר, תחת מירה.",
+    "setupFailedTitle": "ההגדרה נכשלה",
+    "setupFailedDescription": "לא ניתן להירשם להתראות דחיפה. נסה שוב.",
+    "enabledTitle": "ההתראות הופעלו",
+    "enabledDescription": "מעכשיו תקבל עדכוני חדשות מותאמים אישית!",
+    "disabledTitle": "ההתראות כובו",
+    "disabledDescription": "לא תקבל עוד התראות דחיפה.",
+    "updateFailedTitle": "העדכון נכשל",
+    "updateFailedDescription": "לא ניתן היה לכבות את ההתראות. נסה שוב.",
+    "saveFailedTitle": "השמירה נכשלה",
+    "saveFailedDescription": "לא ניתן היה לשמור את ההעדפות שלך. נסה שוב.",
+    "savedInline": "נשמר",
+    "selectedLabel": "נבחר",
+    "format24h": "24 שעות",
+    "formatAmPm": "לפנה״צ/אחה״צ",
+    "factRemovedTitle": "עובדה הוסרה",
+    "factRemovedBody": "מירה לא מצאה נושאי חדשות עבור \"{{statement}}\", לכן הסירה את העובדה. היא לא תשמש עוד בצ'אט או בפיד שלך. אפשר להוסיף אותה שוב בניסוח אחר.",
+    "factRemovedAction": "הוסף שוב",
+    "factRemovedDraft": "זכור עלי: {{statement}}"
+  },
+  "language": {
+    "title": "שפה",
+    "restartRequired": "נדרשת הפעלה מחדש של האפליקציה",
+    "restartDescription": "האפליקציה צריכה להפעיל מחדש כדי להחיל את שינוי השפה.",
+    "restart": "הפעל מחדש עכשיו",
+    "later": "אחר כך",
+    "translationUnavailableTitle": "התרגום אינו זמין",
+    "translationUnsupportedOnThisIos": "הגרסה שלך של iOS לא יכולה לתרגם ל{{language}}, לכן מוצגת אנגלית. עדכון iOS יאפשר זאת.",
+    "switchingCancel": "הפסק להחליף שפה",
+    "switchFailedTitle": "לא ניתן לעבור ל{{language}}",
+    "switchFailedBody": "חבילת התרגום ל{{language}} לא הוכנה, ולכן אתה עדיין משתמש ב{{previous}}. ייתכן שהיא עדיין מתורדת. נסה שוב בעוד רגע.",
+    "switchTimedOutBody": "הכנת {{language}} לוקחת יותר מדי זמן, ולכן אתה עדיין משתמש ב{{previous}}. ההורדה עשויה להסתיים ברקע. נסה שוב בקרוב.",
+    "switchUnsupportedBody": "הגרסה הזו של iOS לא יכולה לתרגם ל{{language}}, ולכן אתה עדיין משתמש ב{{previous}}.",
+    "switchDeviceUnsupportedBody": "המכשיר הזה לא יכול לתרגם כתבות חדשות לאף שפה, ולכן האפליקציה משתמשת באנגלית. {{language}} היה משאיר כתבות ללא תרגום.",
+    "translationUnavailableOnThisDevice": "המכשיר הזה לא יכול לתרגם כתבות חדשות ל{{language}}. מוצגת אנגלית במקום.",
+    "phoneGuideBody": "לא מצליח לתרגם כתבות לשפה שלך? הוסף קודם את השפה בהגדרות הטלפון.",
+    "phoneGuideWatch": "צפה"
+  },
+  "meraProtocol": {
+    "attestationTitle": "אמת את האישור",
+    "attestationVerifyButton": "הפעל אימות",
+    "attestationVerifying": "מאמת…",
+    "attestationRerun": "הפעל שוב",
+    "attestationVerdictFailed": "האימות נכשל",
+    "attestationVerdictIncomplete": "אומת חלקית",
+    "attestationVerdictVerified": "אומת",
+    "attestationVerdictFailedDetail": "משהו לא עבר את הבדיקה. הנתונים שלך עדיין מוצפנים, אבל לא ניתן היה לאשר את החומרה.",
+    "attestationVerdictIncompleteDetail": "כל הבדיקות שאנחנו מבצעים עברו. חלק מהבדיקות לא מבוצעות בכלל, והן מופיעות למטה כלא נבדקו.",
+    "attestationError": "לא ניתן היה לקבל דוח אישור. בדוק את החיבור ונסה שוב.",
+    "attestationNotRunYet": "עוד לא הופעל.",
+    "attestationFailOpenNotice": "התוצאות האלה מוצגות לשקיפות ועדיין לא חוסמות דבר.",
+    "attestationCheckQuoteStructure": "הציטוט תקין לפי מבנה Intel TDX",
+    "attestationCheckReportDataKey": "מפתח ההצפנה מוטמע בתוך הציטוט",
+    "attestationCheckFreshness": "הציטוט טרי (לא הקלטה ישנה)",
+    "attestationCheckSigningAlgo": "אלגוריתם החתימה תואם למפתח",
+    "attestationCheckQeReportSignature": "סביבת הציטוט חתומה על ידי Intel",
+    "attestationCheckAttestationKeyBinding": "מפתח החתימה קשור לסביבת הציטוט",
+    "attestationCheckQuoteSignature": "חתימת הציטוט תקפה",
+    "attestationCheckPckChain": "שרשרת האישורים של Intel תקפה",
+    "attestationCheckRootCaPin": "השרשרת מעוגנת באישור השורש של Intel",
+    "attestationCheckTcbStatus": "רמת העדכון של הפלטפורמה עדכנית",
+    "attestationCheckGpuAttestation": "אימות מעבד הגרפיקה",
+    "attestationNotCheckedLabel": "לא נבדק",
+    "attestationGpuNotice": "התוצאה החתומה של NVIDIA מראה שמעבדי גרפיקה אמיתיים של NVIDIA ענו לבדיקה הזו. היא לא מראה שמעבדים אלה מחוברים לחומרה המאובטחת.",
+    "attestationScopeNotice": "הבדיקה הזו בודקת את הבינה המלאכותית בענן שמירה משתמשת בה כרגע. הצלחה כאן לא מכסה כל בקשה ששמירה שולחת.",
+    "title": "פרוטוקול מירה",
+    "webSearchTitle": "חיפוש ברשת בצ'אט",
+    "extractedMetadataPanelHeading": "מטא-נתונים שחולצו",
+    "extractedMetadataEventTypeLabel": "סוג אירוע",
+    "extractedMetadataPlacesLabel": "מקומות",
+    "extractedMetadataEntitiesLabel": "ישויות",
+    "extractedMetadataCaption": "מידע שחולץ על ידי AI, לא עובדה מאומתת",
+    "ramLabel": "6GB+ RAM",
+    "iosVersion": "iOS 16 ומעלה",
+    "androidVersion": "Android 10 ומעלה",
+    "chipLabel": "שבב A15 או חדש יותר",
+    "modeUpdatedOnDeviceTitle": "עברת למצב במכשיר",
+    "modeUpdatedOnDeviceDescription": "מירה AI פועלת עכשיו בטלפון שלך. החדשות עדיין מגיעות מהשרתים של מירה.",
+    "modeUpdatedCloudTitle": "עברת לענן",
+    "modeUpdatedCloudDescription": "פרוטוקול מירה משתמש עכשיו בהסקה בענן עם הצפנה מקצה לקצה.",
+    "settingUpdateFailedTitle": "העדכון נכשל",
+    "settingUpdateFailedDescription": "לא הצלחנו לעדכן את מצב העיבוד. נסה שוב.",
+    "deleteFailedTitle": "לא הצלחנו למחוק",
+    "deleteFailedDescription": "המודל לא נמחק. נסה שוב.",
+    "loadFailedDescription": "לא הצלחנו לטעון את ההגדרות של פרוטוקול מירה.",
+    "loadFailedTitle": "הטעינה נכשלה",
+    "speedTitle": "מהירות במכשיר הזה",
+    "speedResetNote": "נמדד בסנכרון האחרון שלך. מתאפס כשהאפליקציה מופעלת מחדש.",
+    "bgRefreshTitle": "רענון ברקע",
+    "bgRefreshCloudIos": "מירה מקבלת כתבות חדשות בזמן שהאפליקציה סגורה ומתחילה לדרג אותן בשבילך. הטלפון שלך מחליט מתי זה קורה. זה עשוי לא לפעול במצב חיסכון בסוללה או כשרענון אפליקציות ברקע כבוי. זה משתמש בחלק מהסוללה ומהנתונים, ובחלק מהקריאה היומית של מירה בשבילך. זה לא משנה את הגיבוי. שום דבר לא משותף מעבר למה שמירה משתמשת בו כבר כשהאפליקציה פתוחה.",
+    "bgRefreshCloudAndroid": "מירה מקבלת כתבות חדשות בזמן שהאפליקציה סגורה ומתחילה לדרג אותן בשבילך. הטלפון שלך מחליט מתי זה קורה. זה עשוי לא לפעול כשמצב חיסכון בסוללה פעיל. זה משתמש בחלק מהסוללה ומהנתונים, ובחלק מהקריאה היומית של מירה בשבילך. זה לא משנה את הגיבוי. שום דבר לא משותף מעבר למה שמירה משתמשת בו כבר כשהאפליקציה פתוחה.",
+    "bgRefreshOnDevice": "מירה מקבלת כתבות חדשות בזמן שהאפליקציה סגורה. הטלפון מדרג אותן כשפותחים את האפליקציה. זה משתמש בחלק מהסוללה ומהנתונים. זה לא משנה את הגיבוי.",
+    "cantRun": "הטלפון הזה לא יכול להריץ את זה",
+    "chatGroup": "צ'אט",
+    "encrypted": "מוצפן. מירה לא יכולה לקרוא אותו.",
+    "webSearchShort": "רק מילות החיפוש יוצאות מהטלפון שלך, דרך השרת של מירה. מנוע החיפוש לא לומד מי אתה.",
+    "whileClosed": "בזמן שמירה סגורה",
+    "modelRowReady": "{{name}}, {{size}}, הורד",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "רישיון: Apache 2.0",
+    "downloadAction": "הורד ({{size}})",
+    "downloadingOf": "מוריד {{done}} מתוך {{total}} GB",
+    "cancelDownloadAction": "בטל הורדה",
+    "tryAgain": "נסה שוב",
+    "cellularTitle": "להוריד בחבילת הגלישה?",
+    "cellularBody": "זה ישתמש ב-{{size}} מהנתונים.",
+    "cellularConfirm": "הורד",
+    "cellularWait": "חכה ל-Wi-Fi",
+    "freeUpToDownload": "פנה {{size}} כדי להוריד.",
+    "errorFinish": "ההורדה לא הסתיימה. נסה שוב.",
+    "errorFile": "חלק מההורדה לא הגיע כמו שצריך. נסה שוב.",
+    "errorSpace": "אין מספיק מקום. פנה {{size}} ונסה שוב.",
+    "speedRanking": "דירוג: {{seconds}} שנ' לכתבה",
+    "speedNotes": "סיבות: {{seconds}} שנ' לכתבה",
+    "nativeDeviceNotEligible": "הטלפון הזה לא תומך ב-{{name}}.",
+    "nativeNotEnabled": "הפעל את {{name}} בהגדרות כדי להשתמש בזה.",
+    "nativeNotReady": "{{name}} עדיין מתכונן. נסה שוב מאוחר יותר.",
+    "nativeAppLanguage": "{{name}} עדיין לא תומך בשפה הנוכחית של מירה.",
+    "nativeDeviceLanguage": "{{name}} עדיין לא תומך בשפת הטלפון הזה.",
+    "nativeOsTooOld": "{{name}} דורש גרסה חדשה יותר של התוכנה בטלפון הזה.",
+    "nativeUnknown": "{{name}} לא זמין כרגע.",
+    "speedLoad": "זמן טעינה: {{seconds}} שנ'",
+    "speedRefused_one": "{{name}} דחה {{count}} בקשה",
+    "speedRefused_two": "{{name}} דחה {{count}} בקשות",
+    "speedRefused_other": "{{name}} דחה {{count}} בקשות",
+    "modelsWaitingNative": "מירה משתמשת בענן פרטי עד ש-{{name}} יהיה מוכן.",
+    "relevanceTitle": "מודל הרלוונטיות של מירה",
+    "modelQueued": "ממתין להורדה",
+    "deleteModelTitle": "למחוק את {{name}}?",
+    "deleteRelevanceBody": "זה מסיר אותו ({{size}}) מהטלפון הזה. מירה תשתמש בענן פרטי.",
+    "nativeNeedsUpdate": "{{name}} דורש עדכון מערכת. בדוק עדכונים בהגדרות.",
+    "builtInReady": "מוכן בטלפון הזה",
+    "builtInRequirement": "{{name}} בטלפון הזה",
+    "notesGroup": "סיבות",
+    "skipNotesTitle": "דלג על הסיבות",
+    "skipNotesHelp": "מירה מדרגת את החדשות שלך בלי לכתוב למה כל כתבה נמצאת בפיד שלך. כתבות חדשות מופיעות מהר יותר.",
+    "fallbackNoticeTitle": "מירה משתמשת בענן פרטי לעת עתה",
+    "fallbackNoticeBody": "במכשיר הזה זה לא זמין כרגע. פתח הגדרות, ואז פרוטוקול מירה, כדי לראות למה.",
+    "howRuns": "איך מירה פועלת",
+    "helpLabel": "על {{topic}}",
+    "inUseCloud": "מירה משתמשת בענן פרטי עד שזה יוגדר.",
+    "onPhoneIntro": "מירה AI פועלת במכשיר הזה, עם קריאה ללא הגבלה.",
+    "stepModelTitle": "מירה AI למכשיר הזה",
+    "stepOnTitle": "הרצה במכשיר הזה",
+    "stepChatTitle": "צ'אט עם מירה",
+    "turnOn": "הפעל",
+    "chatInCloudTitle": "שימוש בענן פרטי לצ'אט",
+    "chatInCloudNote": "מודל מתקדם יותר לצ'אט, עם חיפוש ברשת ובדיקות עובדות. הוא פועל בענן פרטי, מוצפן, כך שמירה לא יכולה לקרוא אותו. הפיד שלך נשאר בטלפון הזה.",
+    "webSearchLine": "רק מילות החיפוש יוצאות מהטלפון שלך.",
+    "helpWebSearchOff": "אם תכבה את זה, צ'אט של מירה לא יחפש ברשת.",
+    "skipNotesLine": "כתבות חדשות מופיעות מהר יותר.",
+    "bgRefreshLine": "מקבל כתבות חדשות כשמירה סגורה.",
+    "cantRunHelpTitle": "מה במכשיר הזה דורש",
+    "cantRunHelpIntro": "במכשיר הזה נדרשים כל אלה. מירה ממשיכה לפעול בענן פרטי.",
+    "thisPhoneValue": "המכשיר הזה: {{value}}",
+    "checkMet": "מתקיים",
+    "checkNotMet": "לא מתקיים",
+    "helpModesCloud": "ענן פרטי: מירה AI פועלת על שרתים מאובטחים, מוצפן, כך שמירה לא יכולה לקרוא את המידע שלך. התוכנית שלך קובעת כמה מירה קוראת בכל יום.",
+    "helpModesPhone": "במכשיר הזה: מירה AI פועלת בטלפון שלך, והקריאה ללא הגבלה. החדשות עדיין מגיעות מהשרתים של מירה. זה בגרסת בטא.",
+    "helpModesVerify": "אימות אישור בודק את החתימה של Intel על הדוח של הענן, ושהנתונים שלך מוצפנים למפתח שבדוח.",
+    "attestationCheckDeployedSoftware": "הפרוקסי תואם להגדרות הציבוריות של NEAR",
+    "attestationDeployedSoftwareNotice": "זה מראה איזו תמונת פרוקסי NEAR אומרת שהתקינה. זה לא מראה מה התוכנה עושה עם הנתונים שלך.",
+    "attestationStatusPassed": "עבר",
+    "attestationStatusFailed": "נכשל",
+    "attestationModelError": "לא הצלחנו להביא את הדוח של המודל הזה.",
+    "attestationDetailsTitle": "פרטים",
+    "attestationDetailCheckedAt": "נבדק בתאריך",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "מפתח הצפנה",
+    "attestationDetailAlgorithm": "אלגוריתם",
+    "attestationDetailComposeHash": "Compose hash",
+    "attestationDetailOsImageHash": "האש של תמונת מערכת ההפעלה (מדווח, לא נבדק)",
+    "attestationDetailPatchLevel": "רמת העדכון של הפלטפורמה",
+    "attestationDetailGpuCount": "כרטיסי GPU",
+    "attestationDetailProxyImage": "תמונת פרוקסי",
+    "attestationDetailComposeFile": "קובץ Compose",
+    "attestationDetailComposeTag": "תג Compose",
+    "attestationDetailComposeCommit": "קומיט של Compose",
+    "attestationCopyDetails": "העתק פרטים",
+    "attestationCopied": "הועתק",
+    "providers": {
+      "openA11y": "פתח את האתר של {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "ייצוא היסטוריית קריאה",
+    "exportHistoryDescription": "30 הימים האחרונים בפורמט JSON: כתבות, פרסומים וזמן ממוצע מרגע הפרסום ועד הקריאה",
+    "exportHistorySubject": "היסטוריית הקריאה שלי במירה (JSON)",
+    "exporting": "מייצא…",
+    "exportHistoryEmptyTitle": "אין עדיין מה לייצא",
+    "exportHistoryEmptyDescription": "לא קראת אף כתבה ב-30 הימים האחרונים.",
+    "factsModalDescription": "המחיקה מנקה את העובדות שהוספת ואת הנושאים שנוצרו מהן. מקומות שנשמרו יחד עם העובדות יימחקו גם הם. מקומות שהוספת ידנית יישארו. העובדות שלך נשמרות במכשיר הזה, לא בשרתים של מירה. ביטויי הנושא נשלחים כשמביאים חדשות ונשמרים במטמון בשרתים שלנו בלי מזהה משתמש, כך שאין שם שום דבר שמתעד שהם היו שלך. פיד הכתבות שלך מתנקה גם הוא, כי הוא נבנה מהנושאים האלה.",
+    "viewingHistoryModalDescription": "המחיקה מנקה את היומן המקומי של הכתבות שפתחת. הכרטיס \"פרסומים שאתה קורא\" בלשונית המקורות וההיסטוריה לכל פרסום יתאפסו. כתבות שכבר קראת עשויות להופיע שוב בפיד שלך. שום דבר אחר לא מושפע, ושום נתון בשרתים לא נוגעים בו, כי לשרתים של מירה מעולם לא היה הנתון הזה.",
+    "deletedTitle": "הנתונים נמחקו",
+    "deletedDescription": "הנתונים שבחרת נוקו בהצלחה.",
+    "errorTitle": "שגיאה",
+    "errorDescription": "מחיקת הנתונים נכשלה. נסה שוב.",
+    "keeps": {
+      "title": "מה מירה שומרת עליך",
+      "plan": "התוכנית שלך. רשומות חיוב מ-App Store או מ-Google Play נשמרות כל עוד החוק מחייב.",
+      "signInRecordIos": "רשומת כניסה למכשיר הזה, נמחקת יחד עם החשבון שלך. הבדיקה של אפל שזו האפליקציה האמיתית לא נשמרת.",
+      "signInRecordAndroid": "רשומת כניסה למכשיר הזה, לא מזהה המכשיר שלך, נמחקת יחד עם החשבון שלך. הבדיקה של גוגל שזו האפליקציה האמיתית לא נשמרת.",
+      "signInRecordGeneric": "רשומת כניסה למכשיר הזה, נמחקת יחד עם החשבון שלך. הבדיקה של אפל או גוגל שזו האפליקציה האמיתית לא נשמרת.",
+      "usage": "כמה טקסט מוצפן מירה שלחה לעיבוד עבורך בכל יום ובכמה בקשות (לעולם לא את הטקסט עצמו), כמה כתבות נשלחו למכשיר הזה בכל יום, מתי הגעת לקריאה היומית של התוכנית שלך, ובאילו ימים השתמשת במירה. נשמר 90 ימים. כניסות לא שומרות כתובת IP או פרטי דפדפן.",
+      "topics": "ביטויי נושא, נשמרים לפי הטקסט שלהם בלבד ללא שום קישור אליך, ונמחקים אחרי 14 ימים ללא שימוש.",
+      "privacyLink": "קרא את מדיניות הפרטיות"
+    },
+    "backupHint": "עותק מוצפן, כך שטלפון חדש לא מתחיל מאפס",
+    "clearHistoryHint": "במכשיר הזה",
+    "clearHistoryTitle": "ניקוי היסטוריית קריאה",
+    "clearProfileHint": "העובדות שלך, הנושאים שלהן והמקומות ששמורים איתן",
+    "clearProfileTitle": "ניקוי הפרופיל",
+    "deleteAccountHint": "החשבון שלך וכל מה שמירה שומרת במכשיר הזה. מנוי בחנות ממשיך לפעול עד שתבטל אותו ב-App Store או ב-Google Play. לא ניתן לבטל פעולה זו.",
+    "deleteGroup": "מחיקה",
+    "exportHint": "30 הימים האחרונים, בפורמט JSON",
+    "intro": "גבה את מה שמירה שומרת במכשיר הזה, עיין בו, קח אותו איתך או מחק אותו.",
+    "lookAndTake": "עיון וייצוא",
+    "askBeforeTopicDelete": "שאל לפני מחיקת נושא",
+    "askBeforeTopicDeleteHint": "מירה מבקשת ממך אישור בכל פעם שאתה מוחק נושא מאחת העובדות שלך.",
+    "exportHistoryWindowNote_one": "הייצוא הזה מכסה רק {{count}} יום אחרון של קריאה. רשומות ישנות יותר נמחקות מהמכשיר הזה אוטומטית ומעולם לא נשלחו לשרתים של מירה.",
+    "exportHistoryWindowNote_two": "הייצוא הזה מכסה רק {{count}} ימים אחרונים של קריאה. רשומות ישנות יותר נמחקות מהמכשיר הזה אוטומטית ומעולם לא נשלחו לשרתים של מירה.",
+    "exportHistoryWindowNote_other": "הייצוא הזה מכסה רק {{count}} ימים אחרונים של קריאה. רשומות ישנות יותר נמחקות מהמכשיר הזה אוטומטית ומעולם לא נשלחו לשרתים של מירה.",
+    "meterTitle": "נתונים במכשיר הזה",
+    "meterLine": "מירה משתמשת ב-{{used}}. {{free}} פנויים במכשיר הזה.",
+    "meterUsedOnly": "מירה משתמשת ב-{{used}}.",
+    "meterDatabase": "כתבות ופרופיל",
+    "meterBackup": "עותק גיבוי"
+  },
+  "backup": {
+    "title": "גיבוי",
+    "errorTitle": "משהו השתבש",
+    "errorDescription": "זה לא עבד. בדוק את החיבור ונסה שוב.",
+    "working": "עובד…",
+    "continue": "המשך",
+    "offDescription": "עותק מוצפן של הפרופיל, הכתבות השמורות וההיסטוריה שלך, כך שטלפון חדש לא מתחיל מאפס. רק קוד השחזור שלך פותח אותו.",
+    "adoptTitle": "הזן את קוד השחזור שלך",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "הקוד הזה לא נכון",
+    "codeWrong": "בדוק שוב. כל תו חשוב, חוץ מרווחים ואותיות גדולות.",
+    "codeTitle": "קוד השחזור שלך",
+    "codeDescription": "כתוב את הקוד ושמור אותו במקום בטוח. זה הדבר היחיד שיכול לפתוח את הגיבוי שלך. אם תאבד אותו, אף אחד לא יוכל לשחזר את הנתונים שלך, כולל אנחנו.",
+    "shareCode": "שתף או שמור את הקוד",
+    "codeSaved": "שמרתי את קוד השחזור שלי",
+    "whereTitle": "איפה לשמור",
+    "whereDescription": "העותק מוצפן בכל מקרה. זה מחליט רק מי שומר אותו.",
+    "icloud": "iCloud",
+    "icloudReady": "משתמש באחסון ה-iCloud שלך",
+    "icloudUnavailable": "היכנס ל-iCloud במכשיר הזה כדי להשתמש באפשרות הזו",
+    "icloudHiddenFolder": "באחסון הפרטי של האפליקציה ב-iCloud, לא בקבצים ב-iCloud Drive שלך",
+    "drive": "Google Drive",
+    "driveReady": "משתמש באחסון ה-Google Drive שלך",
+    "driveConnect": "הקש כדי לחבר את חשבון Google שלך",
+    "driveHiddenFolder": "באחסון הנסתר של האפליקציה ב-Drive. לא תראה אותו בין הקבצים שלך, רק תחת הגדרות Drive, ניהול אפליקציות.",
+    "driveFailedTitle": "לא ניתן לחבר את Google Drive",
+    "driveFailed": "גוגל לא הצליחה להכניס אותך. נסה שוב בעוד רגע.",
+    "driveMisconfigured": "כניסה עם Google לא מוגדרת לגרסה הזו של האפליקציה.",
+    "drivePlayServices": "במכשיר הזה צריך גרסה עדכנית של Google Play services כדי להשתמש ב-Drive.",
+    "whenTitle": "באיזו תדירות",
+    "cadence": {
+      "off": "כבוי",
+      "daily": "כל יום",
+      "weekly": "כל שבוע",
+      "manual": "רק כשאני מקיש"
+    },
+    "cadenceHint": {
+      "daily": "בערך פעם ביום, בדרך כלל בלילה",
+      "weekly": "בערך פעם בשבוע, בדרך כלל בלילה",
+      "manual": "שום דבר לא פועל מעצמו"
+    },
+    "statusProvider": "מגבה ל-{{provider}}",
+    "statusLast": "הגיבוי האחרון {{when}}",
+    "statusNever": "עדיין לא נשמר גיבוי",
+    "statusStale": "הגיבוי האחרון שלך בן {{days}} ימים. שמור עותק חדש.",
+    "runNow": "גבה עכשיו",
+    "runNowHint": "השתמש בזה אם הגיבוי האוטומטי לא רץ",
+    "restore": "שחזר מגיבוי",
+    "restoreEmpty": "לא נמצאו כאן גיבויים. אם השתמשת בעבר בחשבון Google או iCloud אחר, היכנס עם החשבון ההוא במקום.",
+    "restoreConfirmTitle": "להחליף את הנתונים במכשיר הזה?",
+    "restoreConfirmDescription": "העובדות, הנושאים, הכתבות השמורות וההיסטוריה שלך במכשיר הזה יוחלפו במה שיש בגיבוי. השיחות שלך יישארו כמות שהן. אי אפשר לבטל את זה. החשבון והמנוי שלך לא מושפעים.",
+    "restoreConfirmAction": "החלף",
+    "turnOff": "כבה גיבוי",
+    "turnOffConfirm": "הגיבויים יפסיקו והמכשיר הזה ישכח את קוד השחזור שלך. עותקים שכבר שמרת יישארו במקומם, ותצטרך את הקוד שכתבת כדי לפתוח אותם שוב.",
+    "turnOffAction": "כבה",
+    "doneTitle": "הגיבוי הושלם",
+    "doneDescription_one": "{{count}} פריט נשמר.",
+    "doneDescription_two": "{{count}} פריטים נשמרו.",
+    "doneDescription_other": "{{count}} פריטים נשמרו.",
+    "restoredTitle": "השחזור הושלם",
+    "restoredDescription_one": "{{count}} פריט שוחזר למכשיר הזה.",
+    "restoredDescription_two": "{{count}} פריטים שוחזרו למכשיר הזה.",
+    "restoredDescription_other": "{{count}} פריטים שוחזרו למכשיר הזה.",
+    "backgroundRestricted": "רענון יישומים ברקע כבוי, לכן גיבויים לא יכולים לרוץ לבד. השתמש ב'גבה עכשיו', או הפעל את האפשרות בהגדרות המכשיר.",
+    "restoreWhereTitle": "איפה נמצא הגיבוי שלך",
+    "restoreWhereDescription": "בחר היכן שמרת אותו. תראה מה יש שם לפני שמשהו יוחלף.",
+    "restartNeeded": "הנתונים שלך חזרו. סגור את היישום ופתח אותו מחדש כדי לראות אותם.",
+    "statusFromCloud": "גיבוי אחרון {{when}}, נמצא ב-{{provider}}",
+    "statusFailed": "הגיבוי האחרון נכשל ב-{{when}}",
+    "accepted": "התקבל",
+    "change": "שנה",
+    "codeSavedHint": "נשמר. הקש על 'הצג' כדי לראות אותו שוב.",
+    "finish": "סיים הגדרה",
+    "foundDate": "גיבוי מ-{{date}}",
+    "foundIn": "נמצא ב-{{place}}",
+    "restoreBody": "טלפון חדש? החזר גיבוי שעשית קודם. תצטרך את קוד השחזור שלו.",
+    "restoreCodeHint": "הקוד שרשמת כשהגדרת את הגיבוי.",
+    "restoreReplaces": "מחליף את הפרופיל, המאמרים השמורים וההיסטוריה במכשיר הזה.",
+    "restoringHint": "השאר את מירה פתוחה ברשת Wi-Fi. זה לוקח דקה או שתיים.",
+    "restoringTitle": "משחזר את הנתונים שלך",
+    "schedule": "תזמון: {{cadence}}",
+    "show": "הצג",
+    "startRestoring": "התחל שחזור",
+    "stepSaved": "נשמר",
+    "where": "איפה",
+    "restoreSourceIcloud": "גיבויים שנעשו באייפון שמחובר ל-iCloud הזה",
+    "restoreSourceDrive": "גיבויים שנעשו בכל טלפון, אייפון או אנדרואיד"
+  },
+  "preferences": {
+    "notifications": "התראות",
+    "meraProtocol": "פרוטוקול מירה",
+    "privacyPolicy": "מדיניות פרטיות",
+    "termsOfService": "תנאי שימוש",
+    "contentPolicy": "מדיניות תוכן",
+    "support": "דבר עם התמיכה",
+    "faq": "שאלות נפוצות",
+    "reportBug": "דווח על באג",
+    "deleteAccount": "מחק חשבון",
+    "logout": "התנתק",
+    "signOutModalTitle": "התנתקות",
+    "signOutConfirm": "התנתקות תמחק הכול ממכשיר זה: המאמרים השמורים, היסטוריית הקריאה, הסיפורים שאתה עוקב אחריהם וההתאמה האישית. תצטרך להתחבר שוב כדי להשתמש במירה.",
+    "signOut": "התנתק",
+    "continue": "המשך",
+    "finalConfirmation": "אישור סופי",
+    "absolutelySure": "האם אתה בטוח לחלוטין?",
+    "yesDeleteAccount": "כן, מחק חשבון",
+    "deletionFailedTitle": "המחיקה נכשלה",
+    "deletionFailedDescription": "הייתה בעיה במחיקת החשבון שלך. נסה שוב.",
+    "deleteAccountConfirmGrace": "החשבון שלך יימחק סופית אחרי 30 יום. המכשיר הזה לא יוכל להתחבר אליו שוב. אי אפשר לבטל את זה.",
+    "deleteAccountWarningGrace": "⚠️ אחרי 30 יום, נתוני החשבון שלך יוסרו לצמיתות. רשומות חיוב נשמרות 8 שנים מהשינוי האחרון שלהן, לצורכי הנהלת חשבונות. אי אפשר לבטל את זה.",
+    "finalConfirmationBodyGrace": "זה מתזמן את החשבון שלך למחיקה סופית בעוד 30 יום.",
+    "accountDeletionScheduledTitle": "המחיקה תוזמנה",
+    "accountDeletionScheduledDescription": "החשבון שלך יימחק לצמיתות בעוד 30 יום.",
+    "signedOutTitle": "התנתקת",
+    "signedOutDescription": "התנתקת בהצלחה.",
+    "logoutFailedTitle": "ההתנתקות נכשלה",
+    "logoutFailedDescription": "הייתה בעיה בהתנתקות. נסה שוב.",
+    "rateApp": "דרג את מירה ניוז"
+  },
+  "settings": {
+    "groupHelp": "עזרה",
+    "groupAccount": "חשבון",
+    "languageRow": "שפה"
+  },
+  "configPanel": {
+    "factDeletedTitle": "העובדה נמחקה",
+    "factDeletedDescription": "העובדה והנושאים שנעקבו אחריה הוסרו.",
+    "deleteFailedTitle": "המחיקה נכשלה",
+    "deleteFailedDescription": "לא ניתן היה למחוק את העובדה. נסה שוב.",
+    "deleteFactTitle": "מחיקת עובדה",
+    "deleteFactConfirm": "האם אתה בטוח שברצונך למחוק את העובדה הזו?",
+    "deleteFactWarning": "הנושאים שלה והסיפורים שנמצאו בהם יימחקו גם הם, ומירה תפסיק לחפש חדשות עליה.",
+    "yesDelete": "כן, מחק",
+    "addTopic": "הוסף נושא",
+    "addTopicDescription": "הזן את הנושא שברצונך לעקוב אחריו עבור עובדה זו. האפליקציה מוצאת חדשות לפי הנושא שלך, ומבינה את הרלוונטיות שלהן לפי העובדה.",
+    "addTopicPlaceholder": "למשל רגולציה על בינה מלאכותית באירופה",
+    "adding": "מוסיף...",
+    "generateMoreTopicsFailedTitle": "יצירת הנושאים נכשלה",
+    "generateMoreTopicsFailedDescription": "לא הצלחנו ליצור נושאים חדשים. נסה שוב.",
+    "starterPlan": "תוכנית מתחילים",
+    "individualPlan": "תוכנית אישית",
+    "professionalPlan": "תוכנית מקצועית",
+    "retryTopicGeneration": "נסה שוב"
+  },
+  "errors": {
+    "somethingWentWrong": "משהו השתבש",
+    "unexpectedError": "אירעה שגיאה לא צפויה. נסה שוב.",
+    "failedToLoad": "הטעינה נכשלה",
+    "errorLoadingContent": "שגיאה בטעינת התוכן",
+    "networkError": "לא ניתן להתחבר לשרת. בדוק את החיבור שלך ונסה שוב.",
+    "feedError": "לא הצלחנו לטעון את הפיד שלך. נסה שוב.",
+    "accountRestricted": "החשבון מוגבל",
+    "accountRestrictedDescription": "החשבון שלך הוגבל. פנה לתמיכה.",
+    "scoring": {
+      "offline": {
+        "title": "אתה לא מחובר לאינטרנט",
+        "message": "איננו יכולים להגיע לשרת כדי לבחור עבורך חדשות. בדוק את החיבור: הפיד שלך יתעדכן מעצמו כשתחזור להיות מחובר."
+      },
+      "server": {
+        "title": "השירות אינו זמין",
+        "message": "לא הצלחנו להגיע לשירות החדשות. זה בדרך כלל קצר: נמשיך לנסות והפיד שלך יתעדכן מעצמו."
+      },
+      "generic": {
+        "title": "לא הצלחנו לעדכן את הפיד שלך",
+        "message": "משהו השתבש בזמן בחירת החדשות עבורך. נמשיך לנסות, ואם זה יימשך, משוך למטה כדי לרענן."
+      }
+    },
+    "accountRestrictedContact": "שלח הודעה לתמיכה",
+    "networkErrorBody": "לא ניתן להתחבר. בדוק את החיבור שלך לאינטרנט.",
+    "networkErrorTitle": "שגיאת רשת"
+  },
+  "download": {
+    "modelDownloading": "מוריד את מודלים של מירה",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "ההורדה הושלמה",
+    "failedTitle": "ההורדה נכשלה",
+    "failedConnection": "בדוק את החיבור ונסה שוב.",
+    "failedServer": "בשרת ההורדה הייתה בעיה. נסה שוב מאוחר יותר.",
+    "failedDamaged": "ההורדה נפגמה. נסה שוב.",
+    "onDeviceReady": "מירה פועלת עכשיו בטלפון הזה.",
+    "failedSpace": "אין מספיק מקום בטלפון הזה. פנה מקום ונסה שוב.",
+    "betaTitle": "{{title}} (בטא)",
+    "relevanceDone": "מודל הרלוונטיות של מירה נמצא עכשיו בטלפון הזה."
+  },
+  "chat": {
+    "startingChat": "מתחיל צ'אט...",
+    "loadingModel": "טוען מודל בינה מלאכותית...",
+    "loadingModelProgress": "טוען מודל בינה מלאכותית... {{percent}}%",
+    "reloadingModel": "טוען מחדש את מודל הבינה המלאכותית... {{percent}}%",
+    "inferenceError": "כרגע יש לנו בעיה להגיע לשירות ההסקה של מירה. נסה שוב בעוד רגע.",
+    "send": "שלח",
+    "streamingLabels": {
+      "adaptingFeed": "מתאים את הפיד",
+      "analyzing": "מנתח",
+      "buildingProfile": "בונה פרופיל",
+      "calibrating": "מכייל",
+      "connectingDots": "מחבר את הנקודות",
+      "contextualizing": "מוסיף הקשר",
+      "detectingPatterns": "מזהה דפוסים",
+      "discoveringThemes": "מגלה נושאים",
+      "evaluatingSignals": "בודק אותות",
+      "learningPreferences": "לומד העדפות",
+      "mappingInterests": "ממפה תחומי עניין",
+      "optimizing": "משפר",
+      "personalizing": "מתאים אישית",
+      "processing": "מעבד",
+      "refiningTaste": "מדייק את הטעם",
+      "synthesizing": "מסכם",
+      "tuningRelevance": "מכוונן רלוונטיות",
+      "understanding": "מבין",
+      "updatingModel": "מעדכן את המודל",
+      "weighingTopics": "שוקל נושאים"
+    },
+    "hideKeyboard": "הסתר מקלדת",
+    "stop": "עצור",
+    "stopped": "נעצר",
+    "replyLeakFallback": "הבנתי. יש עוד משהו שתרצה להוסיף?",
+    "replyProcessFallback": "סליחה, לא הבנתי את זה. אפשר לומר שוב?",
+    "cloudOnlyNotice": "זה דורש את הענן הפרטי של מירה. אפשר להחליף בהגדרות, תחת פרוטוקול מירה.",
+    "onDeviceBetaNote": "המצב בטלפון הזה נמצא בבטא, לכן התשובות עשויות להיות איטיות יותר או פחות מדויקות.",
+    "statusWarming": "מתחמם",
+    "statusReady": "מוכן",
+    "statusError": "שגיאה",
+    "turnNoAnswer": "לא הצלחתי לעשות את זה. נסה לשאול אחרת.",
+    "turnFailed": "זה לא הסתיים. נסה שוב.",
+    "tryingAgain": "מנסה שוב",
+    "factRemovedLine": "הסרתי את {{facts}} כי לא מצאתי נושאי חדשות. מה תרצה שאשמור במקום?",
+    "turnInterrupted": "התשובה של מירה נעצרה כשיצאת מהאפליקציה.",
+    "replyUnfinished": "לא הסתיים"
+  },
+  "personaChat": {
+    "introMessage": "היי, אני מירה.\n\nספר לי על החיים שלך: איפה אתה גר, מה אתה עושה, מי אכפת לך ממנו. אמצא את החדשות שנוגעות לך. כל דבר אחר שתרצה, נוכל לעקוב אחריו כסיפורים.\n\nספר כמה שתרצה. מה שתספר נשאר בטלפון הזה. אף אחד לא נגיש לנתונים שלך חוץ ממך."
+  },
+  "floatingChat": {
+    "close": "סגור",
+    "title": "מירה",
+    "aboutThisStory": "על הכתבה הזו",
+    "earlierConversation": "שיחה קודמת",
+    "factSavedTitle": "נשמר בפרסונה שלך",
+    "factDeletedTitle": "הוסר מהפרסונה שלך",
+    "factUpdatedTitle": "ההעדפות עודכנו",
+    "chipAddLocation": "הוסף איפה אני גר",
+    "chipAddLocationMessage": "אני רוצה לספר לך איפה אני גר",
+    "chipShowFacts": "הצג את הפרטים שלי",
+    "chipShowFactsMessage": "מה אתה יודע עלי כרגע?",
+    "chipHelpSetup": "עזור לי להגדיר",
+    "chipHelpSetupMessage": "עזור לי להגדיר את הפרסונה שלי",
+    "chipDataHandling": "איך מטפלים בנתונים שלי?",
+    "chipDataHandlingMessage": "איך מירה מטפלת בנתונים שלי?",
+    "newChat": "צ'אט חדש",
+    "inputPlaceholder": "הקלד הודעה...",
+    "viewPreviousMessages": "הצג הודעות קודמות",
+    "requestUnblock": {
+      "button": "בקש ביטול חסימה",
+      "pendingButton": "ממתין לבדיקה",
+      "refreshButton": "רענן",
+      "modalTitle": "בקשת ביטול חסימה של החשבון",
+      "warningText": "היסטוריית הצ'אט שהובילה לחסימה תישלח לצוות שלנו לבדיקה. אם תימצא הפרה חמורה, החשבון שלך עלול להיסגר. נא להסביר מה קרה למטה.",
+      "feedbackPlaceholder": "ספר לנו מה קרה ולמה החשבון שלך צריך להיות לא חסום...",
+      "submit": "שלח בקשה",
+      "submitting": "שולח...",
+      "submittedConfirmation": "הבקשה שלך נשלחה וממתינה לבדיקה. נבדוק שוב את הסטטוס כשתלחץ על רענון.",
+      "alreadyPending": "כבר יש לך בקשה לביטול חסימה הממתינה לבדיקה.",
+      "error": "לא הצלחנו לשלוח את הבקשה. נסה שוב."
+    },
+    "topicGenFailed": "לא הצלחנו ליצור נושאים לזה.",
+    "topicGenRetry": "נסה שוב",
+    "aiUsageNoticeGeneral": "מירה יכולה לטעות, לכן בדוק כל דבר חשוב.",
+    "factDeletePendingTitle": "יוסר מהפרסונה שלך",
+    "saveAsWritten": "שמור כמו שכתבתי",
+    "factDeleteRemove": "הסר",
+    "factDeleteKeep": "השאר",
+    "factDeleteKept": "שום דבר לא הוסר.",
+    "topicsSavedHint": "הנושאים נשמרו! ספר לי עוד על החיים שלך, או לחץ על {{close}} כדי להתחיל לגלות.",
+    "guidelinesAfter": ". אם מזוהה שימוש לרעה, החשבון שלך מושהה עד שתבקש בדיקה.",
+    "guidelinesBefore": "אתה משוחח עם מירה, בינה מלאכותית ולא עם אדם. מירה פועלת לפי ",
+    "guidelinesLink": "הנחיות התוכן",
+    "aiSubtitle": "בינה מלאכותית, לא אדם",
+    "aboutTitle": "על מירה",
+    "mayMistakes": "מירה עשויה לטעות, לכן בדוק חדשות חשובות במקור.",
+    "cardWaitingHint": "לחץ על אפשרות למעלה, או הקלד כן",
+    "cardCancelled": "בסדר, שום דבר לא השתנה",
+    "changeUndone": "בוטל",
+    "cardTapHint": "לחץ על אפשרות למעלה."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "אני לא רוצה כתבות כמו זו: \"{{title}}\". עזור לי לכוונן את ההצעות שלי.",
+    "intro": "במה אפשר לעזור? אפשר להסביר למה קיבלת את ההצעה הזו, או לעזור לקבל הצעות טובות יותר.",
+    "introArticle": "במה אפשר לעזור? אפשר לכוונן את ההצעות לחדשות שלך על סמך הכתבה הזו.",
+    "introLikeTuning": "אהבת את הכתבה הזו. ספר לי עוד, ואכוונן את הפיד שלך.",
+    "introDislikeTuning": "לא אהבת את הכתבה הזו. ספר לי למה, ואכוונן את הפיד שלך.",
+    "chipWhy": "למה קיבלתי את ההצעה הזו?",
+    "chipWhyMessage": "למה קיבלתי את ההצעה הזו?",
+    "chipDontWant": "אני לא רוצה את ההצעה הזו",
+    "chipDontWantMessage": "אני לא רוצה את ההצעה הזו. מה צריך לשנות כדי שאפסיק לקבל כתבות כאלה?",
+    "chipMoreLikeThis": "אני רוצה עוד כאלה",
+    "chipMoreLikeThisMessage": "אני רוצה עוד כתבות כמו זו. האם כדאי להוסיף משהו לפרופיל שלי, או לעקוב אחרי זה כסיפור?",
+    "proposalTitle": "שינויים מוצעים",
+    "expectedEffects": "השפעה צפויה",
+    "proposalConfirm": "כן, בצע",
+    "proposalCancel": "לא עכשיו",
+    "proposalApplied": "השינויים הוחלו",
+    "proposalCancelled": "בוטל",
+    "proposalExpired": "ההצעה הזו כבר לא פעילה",
+    "actionAddFact": "הוספת עובדה",
+    "actionUpdateFact": "עדכון עובדה",
+    "actionDeleteFact": "הסרת עובדה",
+    "actionAddTopics": "הוספת נושאים",
+    "actionRemoveTopics": "הסרת נושאים",
+    "actionFeatureRequest": "שליחת בקשת תכונה לצוות מירה",
+    "actionShowLessTopic": "הצגה של פחות מנושא",
+    "actionShowMoreTopic": "הצגה של יותר מנושא",
+    "actionDownRank": "הורדת דירוגו של נושא",
+    "actionPublicationBoost": "סימון פרסום כמועדף",
+    "actionPublicationDeprioritize": "הצגה של פחות מפרסום",
+    "actionPublicationMute": "סימון פרסום כלא מועדף",
+    "actionSourceScopeBoost": "העדפת מקורות ממדינה",
+    "actionSourceScopeDeprioritize": "הצגה של פחות ממקורות במדינה",
+    "actionSuppress": "סינון ביטוי",
+    "actionPinTopic": "הצמדת נושא",
+    "actionUnpinTopic": "ביטול הצמדת נושא",
+    "actionRetireTopic": "הפסקת מעקב אחר נושא",
+    "actionRetireSuppression": "הסרת סינון",
+    "chooseOneHint": "בחר אפשרות אחת",
+    "actionSetFactPlaces": "שינוי המקומות שממנם מגיעות החדשות על זה"
+  },
+  "publicationVisits": {
+    "badge_one": "ביקרת ב-{{publication}} פעם אחת ב-30 הימים האחרונים",
+    "badge_two": "ביקרת ב-{{publication}} פעמיים ב-30 הימים האחרונים",
+    "badge_other": "ביקרת ב-{{publication}} {{count}} פעמים ב-30 הימים האחרונים",
+    "tooltipA11y": "על היסטוריית קריאה",
+    "tooltipIntro": "מירה עוקבת אחרי דפוסי הקריאה שלך בשבילך. הרשומה הזו נשמרת במכשיר שלך, והשרתים של מירה לא רואים אותה.",
+    "tooltipLink": "כאן תוכל לראות את כל היסטוריית הקריאה שלך."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "נשמר",
+    "removedToastTitle": "הוסר",
+    "saveAction": "שמירה",
+    "removeAction": "הסרה מהשמורים",
+    "savedToastMessage": "נוסף לקריאה מאוחר יותר",
+    "removedToastMessage": "הוסר מהשמורים",
+    "emptyTitle": "עדיין אין שמורים",
+    "archiveAction": "ארכיון",
+    "moveToArchive": "העברה לארכיון",
+    "moveToReadLater": "העברה לקריאה מאוחר יותר",
+    "movedToArchive": "הועבר לארכיון",
+    "movedToReadLater": "הועבר לקריאה מאוחר יותר",
+    "archivedToastMessage": "נוסף לארכיון",
+    "removeShort": "הסרה"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "נדרש עדכון",
+    "updateRequiredBody": "כדי להמשיך, עדכן את מירה לגרסה האחרונה.",
+    "updateCta": "עדכון"
+  },
+  "feedback": {
+    "submitButtonLabel": "שליחה",
+    "cancelButtonLabel": "ביטול",
+    "messageLabel": "תיאור",
+    "messagePlaceholder": "מה הבאג? מה ציפית שיקרה?",
+    "isRequiredLabel": "(חובה)",
+    "successMessageText": "תודה על המשוב!",
+    "addScreenshotButtonLabel": "הוספת צילום מסך",
+    "removeScreenshotButtonLabel": "הסרת צילום מסך",
+    "captureScreenshotButtonLabel": "צילום מסך",
+    "errorTitle": "שגיאה",
+    "formError": "נא למלא את כל השדות החובה.",
+    "captureScreenshotError": "לא הצלחנו לצלם את המסך.",
+    "genericError": "לא ניתן לשלוח את המשוב בגלל שגיאה לא צפויה."
+  },
+  "observability": {
+    "title": "ניטור",
+    "noteTitle": "הנתונים שלך, במכשיר שלך",
+    "noteBody": "המסך הזה קורא ישירות את מסד הנתונים שבמכשיר של מירה. אלה הנתונים שבונים את הפיד שלך, ומוצגים כאן לצורך שקיפות ואיתור תקלות. השרתים של מירה לא שומרים את העובדות שלך, את היסטוריית הקריאה שלך או ההצעות שנבנות מהן.",
+    "noteExceptions": "חריגים: פרופיל החשבון שלך (כניסה, תוכנית, התראות ושפה) מסונכרן לחשבון מירה שלך, התשובות ששולחים לצוות מירה נשמרות איתו, וכשעיבוד AI בענן מופעל, העובדות שלך מוצפנות במכשיר לפני שהן נשלחות לדירוג ולבדיקות נושאים.",
+    "noteFooter": "הערכים כאן גולמיים ומיועדים לאבחון. שורות הפיד מתנקות לבד אחרי 48 שעות. אפשר למחוק את העובדות, מטמון הפיד והיסטוריית הצפייה שלך מ'ניהול נתונים'.",
+    "articles": "כתבות",
+    "relevant": "רלוונטי",
+    "unscored": "לא דורג",
+    "scheduler": "מתזמן",
+    "dbTables": "הנתונים שלך",
+    "table": "",
+    "rowsStatus": "כמות",
+    "schedulerTasks": "משימות ברקע",
+    "task": "משימה",
+    "status": "סטטוס",
+    "lastRun": "הפעלה אחרונה",
+    "progress": "התקדמות",
+    "noTasksYet": "עדיין לא נרשמו משימות",
+    "feed": "פיד חדשות",
+    "feedFunnel": "משפך הפיד",
+    "protocol": "AI במכשיר",
+    "system": "מערכת",
+    "settings": "הגדרות",
+    "noSettings": "אין הגדרות",
+    "notLoaded": "לא נטען",
+    "never": "אף פעם",
+    "running": "{{count}} פועלות",
+    "failed": "{{count}} נכשלו",
+    "pending": "{{count}} ממתינים"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} מתוך {{total}} שורות · {{cols}} עמודות",
+    "rowsAndCols": "{{rows}} שורות · {{cols}} עמודות",
+    "tableEmpty": "הטבלה ריקה",
+    "loadMore": "טען את {{count}} הבאים",
+    "allRowsLoaded": "נטענו כל {{count}} השורות"
+  },
+  "sync": {
+    "fetchingTopics": "מחפשים את חדשות היום בנושאים שלך…",
+    "checkingForUpdates": "בודקים אם יש עדכונים…",
+    "downloadingArticles": "מורידים כתבות…",
+    "savingArticles": "שומרים כתבות…",
+    "analyzingRelevance": "מנתחים רלוונטיות…",
+    "upToDate": "הפיד שלך מעודכן",
+    "waitingForConnection": "ממתינים לחיבור…",
+    "serverUnavailable": "השרת לא זמין: ננסה שוב בקרוב",
+    "sessionExpired": "תוקף ההתחברות פג: יש להתחבר שוב",
+    "noTopics": "הוסף נושאים כדי לראות את החדשות שלך",
+    "storageFull": "פנה מקום באחסון המכשיר ונסה שוב",
+    "syncFailed": "לא הצלחנו לטעון את התוכן האחרון. משוך כדי לרענן."
+  },
+  "personaAudit": {
+    "title": "שינויים בפרופיל שלך",
+    "empty": "אין שינויים עדיין. כש־מירה מכווננת את הפרופיל שלך, כל שינוי יופיע כאן.",
+    "revertedBadge": "בוטל",
+    "revertConfirmTitle": "לבטל את השינוי הזה?",
+    "revertConfirmBody": "הפרופיל שלך יחזור למצב שהיה לפני השינוי.",
+    "revertConfirmCta": "ביטול",
+    "revertSuccessTitle": "השינוי בוטל",
+    "revertSuccessBody": "הפרופיל שלך חזר למצב הקודם.",
+    "revertFailedTitle": "לא הצלחנו לבטל",
+    "revertFailedBody": "אי אפשר לבטל את השינוי הזה כרגע.",
+    "sources": {
+      "nudge": "הצעה",
+      "chat": "צ'אט",
+      "feedback": "משוב",
+      "digest": "סיכום",
+      "slider": "ידני",
+      "migration": "הגדרה",
+      "user": "אתה",
+      "llm": "זוהה אוטומטית",
+      "unknown": "מערכת"
+    },
+    "actionLabels": {
+      "setTopicWeight": "שונה משקל הנושא",
+      "setFactWeight": "שונה משקל העניין",
+      "setLocationWeight": "שונה משקל המיקום",
+      "addTopic": "נוסף נושא",
+      "addNegativeTopic": "נושא הושתק",
+      "retireTopic": "נושא הוסר",
+      "suppressTopic": "נושא הוסתר",
+      "addSuppression": "נוסף סינון",
+      "setHighPriority": "הוגדרה עדיפות",
+      "setPublicationPref": "העדפת מקור חדשות",
+      "nudgeSubscribePublication": "הצעת מקור חדשות",
+      "nudgeBrowseRelated": "הצעת נושא קשור",
+      "reassignTopic": "נושא הועבר",
+      "mergeFacts": "עניינים אוחדו",
+      "revertChange": "שינוי בוטל",
+      "unknown": "שינוי בפרופיל",
+      "hygieneDeleteFact": "עניין הוסר",
+      "addLocation": "נוסף מיקום",
+      "deleteLocation": "מיקום הוסר",
+      "retireSuppression": "סינון הוסר",
+      "setSourceScopePref": "הותאם היקף מקורות",
+      "migrateFact": "עניין הועבר",
+      "setScoringOverride": "שונה אופן הדירוג של הכתבות שלך",
+      "setFactPlaces": "שונה מאיפה מגיעות החדשות",
+      "setFactNewsStopped": "החדשות לעניין הופסקו"
+    },
+    "summary": {
+      "added": "נוסף {{name}}",
+      "removed": "הוסר {{name}}",
+      "muted": "הושתק {{name}}",
+      "countsMore": "{{name}} נחשב יותר",
+      "countsLess": "{{name}} נחשב פחות",
+      "pinned": "הוצמד {{name}}",
+      "unpinned": "בוטלה ההצמדה של {{name}}",
+      "notInterested": "לא מעניין אותך {{name}}",
+      "showingAgain": "{{name}} מוצג שוב",
+      "moreFrom": "עוד מ-{{name}}",
+      "cleared": "נוקתה ההגדרה שלך עבור {{name}}",
+      "moreSourcesFrom": "עוד מקורות מ-{{name}}",
+      "fewerSourcesFrom": "פחות מקורות מ-{{name}}",
+      "clearedSourcesFrom": "נוקתה ההגדרה שלך עבור מקורות מ-{{name}}",
+      "carriedOver": "{{name}} הועבר",
+      "undone": "בוטל: {{change}}",
+      "placesSet": "שונה מאיפה מגיעות החדשות עבור {{name}}",
+      "newsStopped": "החדשות עבור {{name}} הופסקו",
+      "preferred": "{{name}} הוגדר כמועדף",
+      "notPreferred": "{{name}} הוגדר כלא מועדף",
+      "preferredSourcesFrom": "מקורות מ-{{name}} הוגדרו כמועדפים"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "כוון את מירה לטעם שלך",
+    "notificationBody": "הדירוג במכשיר של מירה סתר לשיקול הדעת שלה {{count}} פעמים לאחרונה. כייל מחדש כדי לסגור את הפער.",
+    "recalibrateChip": "כייל מחדש עכשיו",
+    "chatIntro": "לאחרונה אני מטיל ספק באופן שבו אני מדרג את החדשות שלך. רוצה שאכייל מחדש כדי שהניקוד שלי יתאים יותר לטעם שלך? הקש על \"כייל מחדש עכשיו\" ואכוונן את זה. תמיד אפשר לבטל את זה.",
+    "confirmChip": "כייל מחדש עכשיו",
+    "runningBody": "מכייל מחדש את הדירוג שלך…",
+    "successTitle": "כויל מחדש",
+    "successBody": "כיווננתי את הדירוג שלי כך שיתאים יותר לטעם שלך.",
+    "noChangeBody": "הדירוג שלך כבר נראה מכוון היטב: אין צורך בשינויים.",
+    "failedBody": "לא הצלחתי לסיים את הכיול מחדש כרגע. אנסה שוב מאוחר יותר.",
+    "actionRecalibrate": "כוונן מחדש את ניקוד הרלוונטיות"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "להפסיק להציג את המקור הזה לגמרי?",
+    "confirmMuteBody": "לא תראה יותר כתבות מ-{{publication}}. אפשר לבטל את זה בכל רגע.",
+    "undoneTitle": "השינוי בוטל",
+    "followStory": "עקוב אחרי הסיפור הזה",
+    "confirmMuteBodyUnnamed": "לא תראה יותר כתבות ממקור החדשות הזה. אפשר לבטל את זה בכל רגע.",
+    "menu": {
+      "title": "מה לא בסדר בסיפור הזה?",
+      "again": "עוד משהו?",
+      "pickAnother": "בחרו סיבה אחרת, או הקישו על סיום.",
+      "factSubtitle": "מירה הציגה את זה בגלל: {{fact}}",
+      "rowProfile": "הפרופיל שלי צריך שינוי",
+      "rowNotAbout": "הכתבה הזו לא עוסקת ב-\"{{fact}}\"",
+      "rowPlace": "מקום לא מתאים לי",
+      "rowSite": "בעיה עם {{site}}",
+      "profileTitle": "מה צריך להשתנות ב-\"{{fact}}\"?",
+      "mattersLess": "זה פחות חשוב לי עכשיו",
+      "detailsWrong": "הפרטים שלי שגויים או לא מעודכנים",
+      "lessTitle": "כמה חדשות על \"{{fact}}\"?",
+      "showLess": "הראו לי פחות על זה",
+      "onlyBig": "הראו רק חדשות גדולות על זה",
+      "stopNews": "עצרו חדשות על זה",
+      "placeTitle": "מאיפה כדאי שיגיעו חדשות על \"{{fact}}\"?",
+      "placeNote": "הכתבה הזו מ-{{site}}, אתר ב{{country}}.",
+      "anyCountry": "כל מדינה בסדר",
+      "placeOnly": "{{place}} בלבד",
+      "chooseCountry": "בחרו מדינה",
+      "willRecheck": "מירה תבדוק את זה שוב",
+      "siteTitle": "על {{site}}",
+      "paywalled": "אי אפשר לקרוא, זה מאחורי חומת תשלום.",
+      "noTrust": "אני לא סומך עליו",
+      "trustTitle": "אתם לא סומכים על {{site}}",
+      "trustNever": "לעולם אל תציגו את {{site}}",
+      "hardToUse": "קשה להשתמש באתר",
+      "reportTitle": "לספר גם למירה לאבס על {{site}}?",
+      "reportYes": "כן, לשלוח למירה לאבס",
+      "reportNo": "לא תודה",
+      "reportFootnote": "נשלחים רק האתר והסיבה שלכם. שום דבר עליכם.",
+      "alsoTell": "לספר גם למירה לאבס",
+      "tellMera": "לספר למירה",
+      "tellRoot": "ספרו במילים שלכם",
+      "tellProfile": "ספרו למירה מה השתנה",
+      "tellPlace": "ציינו עיר, מחוז או מדינה",
+      "tellSite": "ספרו למירה מה השתבש באתר",
+      "tellTrust": "ספרו למירה למה אינכם סומכים עליו",
+      "tellReport": "הוסיפו משהו למירה לאבס",
+      "answerMistake": "נרשם כטעות של מירה",
+      "answerA11y": "{{row}}, נענה: {{answer}}",
+      "iconLabel": "מה לא בסדר בכתבה הזו?",
+      "iconGiven": "המשוב נשלח",
+      "toastSaved": "המשוב נשמר",
+      "prefillIntro": "מירה הציגה לי כתבה שלא מתאימה.",
+      "prefillWhat": "מה השתבש: {{reason}}",
+      "prefillStory": "כתבה מ: {{site}}, {{country}}, בשפה {{language}}.",
+      "prefillChecked": "נבדק על ידי: {{scorer}}",
+      "scorerPhone": "הטלפון הזה",
+      "scorerCloud": "הענן של מירה",
+      "sheetHint": "מילאנו את זה בשבילכם. שנו מה שרוצים, ואז הקישו על שלח.",
+      "sheetWhat": "מה קרה",
+      "sheetNot": "לא כלול: הכתבה עצמה, העובדות שלכם או החשבון שלכם.",
+      "toastChanges_one": "{{count}} שינוי נשמר",
+      "toastChanges_two": "{{count}} שינויים נשמרו",
+      "toastChanges_other": "{{count}} שינויים נשמרו",
+      "toastMistakes_one": "טעות של מירה נרשמה",
+      "toastMistakes_two": "{{count}} טעויות של מירה נרשמו",
+      "toastMistakes_other": "{{count}} טעויות של מירה נרשמו",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "פחות על זה",
+      "answerBigOnly": "רק חדשות גדולות",
+      "answerStopped": "אין יותר חדשות על זה",
+      "answerPaywalled": "מאחורי חומת תשלום",
+      "answerSent": "{{answer}} · נשלח למירה לאבס",
+      "toastMistakeCount_one": "{{count}} טעות נרשמה",
+      "toastMistakeCount_two": "{{count}} טעויות נרשמו",
+      "toastMistakeCount_other": "{{count}} טעויות נרשמו",
+      "prefillReasonNotAbout": "הכתבה לא מתאימה לתחום העניין שבגללו הוצגה",
+      "prefillStoryNoLanguage": "כתבה מ: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "כתבה מ: {{site}}, בשפה {{language}}.",
+      "prefillStorySiteOnly": "כתבה מ: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "נושאים שאעקוב אחריהם",
+    "loading": "טוען נושאים…",
+    "generating": "יוצר נושאים…",
+    "generateMore": "יצירת עוד",
+    "generatingMore": "יוצר…",
+    "save": "שמירה",
+    "discard": "מחיקה",
+    "discardConfirm": "כן, למחוק",
+    "discardWarning": "זה מסיר את העובדה ואת כל הנושאים שלה. אי אפשר לבטל את זה.",
+    "saveAll": "שמירת הכול ({{count}})",
+    "discardAll": "מחיקת הכול",
+    "discardAllWarning_one": "זה מסיר {{count}} עובדה ואת כל הנושאים שלה. אי אפשר לבטל את זה.",
+    "discardAllWarning_two": "זה מסיר {{count}} עובדות ואת כל הנושאים שלהן. אי אפשר לבטל את זה.",
+    "discardAllWarning_other": "זה מסיר {{count}} עובדות ואת כל הנושאים שלהן. אי אפשר לבטל את זה.",
+    "delete": "הסרת נושא",
+    "undo": "ביטול",
+    "settledTitle": "הנושאים נשמרו",
+    "settledSummary": "{{count}} נושאים פעילים לעובדה הזו.",
+    "discardedTitle": "נמחק",
+    "discardedSummary": "העובדה והנושאים שלה הוסרו.",
+    "resolveBeforeContinuing": "בחרו פעולה לפני שממשיכים."
+  },
+  "factChoice": {
+    "titleSingle": "להוסיף את זה לפרסונה שלכם?",
+    "titleChoose": "למה התכוונתם?",
+    "add": "הוספה",
+    "dismiss": "דילוג",
+    "dismissedTitle": "לא נוסף",
+    "dismissedSummary": "שום דבר לא נשמר. ספרו למירה למה התכוונתם והיא תנסה שוב.",
+    "expired": "זה מצ'אט קודם, ולכן אי אפשר להוסיף את זה עוד.",
+    "resolveBeforeContinuing": "בחרו קריאה, או הקישו על דילוג, לפני שממשיכים.",
+    "addAll": "הוספת הכול ({{count}})",
+    "skipAll": "דילוג על הכול",
+    "addAllA11y": "הוספת כל {{count}} ההצעות",
+    "skipAllA11y": "דילוג על כל {{count}} ההצעות",
+    "titleReplace": "להחליף את העובדה הזו?",
+    "replace": "החלפה",
+    "replacesLabel": "מחליף את",
+    "replacesTopics_one": "וגם את הנושא שלה",
+    "replacesTopics_two": "וגם את שני הנושאים שלה",
+    "replacesTopics_other": "וגם את {{count}} הנושאים שלה",
+    "replacesNoUndo": "החלפה מסירה את העובדה הישנה ואת הנושאים שלה. אי אפשר לבטל את זה.",
+    "replacesLoading": "בודקים מה זה מחליף",
+    "replacesUnavailable": "מירה לא יכולה להציג עכשיו מה זה יסיר. נסו שוב בעוד רגע.",
+    "keepBoth": "לשמור את שתיהן",
+    "titleAlsoAdd": "גם להוסיף את זה?",
+    "pendingHint": "בחרו אפשרות למעלה, או הקלידו את התשובה שלכם.",
+    "overlapsLabel": "חופף עם",
+    "overlapsReplaceNote": "החלפה תסיר אותה ואת הנושאים שלה.",
+    "replaceAll": "להחליף הכול",
+    "keepAll": "לשמור הכול",
+    "replaceAllA11y": "החלפה בכל {{count}} ההצעות",
+    "keepAllA11y": "שמירת העובדות שלכם והוספת כל {{count}} ההצעות"
+  },
+  "conflict": {
+    "title": "התנגשות אפשרית",
+    "newLabel": "חדש",
+    "existingLabel": "קיים",
+    "keepBoth": "לשמור את שתיהן",
+    "keepBothPreview": "שתי העובדות נשארות בפרופיל שלכם.",
+    "replaceOld": "להחליף את הישנה",
+    "replaceOldPreview": "יוסר: {{statement}}",
+    "merge": "למזג לאחת",
+    "mergePreview": "עובדה אחת: {{statement}}",
+    "dismiss": "לבטל",
+    "dismissPreview": "בלי שינויים.",
+    "mergeEditLabel": "עריכת העובדה הממוזגת",
+    "mergePlaceholder": "הניסוח הממוזג",
+    "mergeCancel": "ביטול",
+    "mergeApply": "החלת המיזוג",
+    "statusKeptBoth": "שתי העובדות נשמרו",
+    "statusReplaced": "העובדה הישנה הוחלפה",
+    "statusMerged": "מוזגו לעובדה אחת",
+    "statusDismissed": "בוטל"
+  },
+  "hygiene": {
+    "notificationTitle": "לסדר את הפרופיל שלכם?",
+    "notificationBody_one": "מירה מצאה ניקוי אחד לפרופיל שלכם.",
+    "notificationBody_two": "מירה מצאה שני ניקויים לפרופיל שלכם.",
+    "notificationBody_other": "מירה מצאה {{count}} ניקויים לפרופיל שלכם.",
+    "reviewChip": "לבדיקה",
+    "accept": "לאשר",
+    "reject": "לבטל",
+    "effectTooBroad": "מקטין את המשקל של העובדה הזו, כך שהיא תמשוך פחות כתבות שלא קשורות.",
+    "effectStaleTopic": "מסיר את הנושא השקט הזה.",
+    "effectStaleFact": "מסיר את העובדה הזו. אף אחד מהנושאים שלה כבר לא פעיל.",
+    "effectIncoherentTopics": "מחליף את הנושאים האלה בנושאים מתאימים יותר לעובדה הזו.",
+    "appliedTitle": "הניקוי הוחל",
+    "appliedBody": "הפרופיל שלכם סודר. אפשר לראות את השינויים ביומן השינויים.",
+    "applyFailedTitle": "לא הצלחנו להחיל את הניקוי",
+    "applyFailedBody": "נסו שוב מאוחר יותר.",
+    "effectLocationConflict": "שומר על המקום החדש יותר ומסיר את הישן.",
+    "keepBoth": "לשמור את שתיהן",
+    "merge": "מיזוג",
+    "mergeNote": "מיזוג מסיר את העובדה השנייה. אי אפשר לבטל את זה.",
+    "titleDuplicate": "שתי עובדות אומרות כמעט אותו דבר",
+    "titleIncoherentTopics": "יש נושאים שלא מתאימים לעובדה הזו",
+    "titleLocationConflict": "שני מקומות לא מסכימים",
+    "titleStaleFact": "לעובדה כבר אין נושאים פעילים",
+    "titleStaleTopic": "נושא נעשה שקט",
+    "titleTooBroad": "עובדה אחת מביאה יותר מדי",
+    "titleFollowInstead": "כתבה למעקב",
+    "effectFollowInstead": "סיפורים במעקב הם בחינם, ואף בינה מלאכותית לא קוראת אותם.",
+    "keepFact": "לשמור כעובדה",
+    "followInsteadTopicMoves": "כתבות חדשות על {{topic}} יועברו לסיפורים במעקב במקום להזנה שלכם.",
+    "followInsteadFactGoes": "{{fact}} יצא מהפרופיל שלכם, ואי אפשר לבטל את זה. כתבות חדשות על {{topic}} יועברו לסיפורים במעקב.",
+    "followInsteadDoneTitle": "עוקבים אחרי {{topic}}",
+    "followInsteadDoneBody": "כתבות חדשות נכנסות לסיפורים במעקב.",
+    "followInsteadNotificationTitle": "כתבה למעקב",
+    "followInsteadNotificationBody": "מירה מצאה משהו שמתאים לסיפורים במעקב.",
+    "summary": {
+      "duplicate": "{{fact}} חוזר על {{other}}",
+      "locationConflict": "{{fact}} ו{{other}} מציינים מקומות שונים",
+      "staleFact": "לא נשארו ל{{fact}} נושאים פעילים",
+      "tooBroad": "{{fact}} רחבה מאוד",
+      "incoherentTopics_one": "נושא אחד תחת {{fact}} לא מתאים לה: {{topics}}",
+      "incoherentTopics_two": "שני נושאים תחת {{fact}} לא מתאימים לה: {{topics}}",
+      "incoherentTopics_other": "{{count}} נושאים תחת {{fact}} לא מתאימים לה: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" ממלא את הפיד שלכם. לעקוב אחריו כסיפור?",
+      "followInsteadNoStake": "יש הרבה חדשות על {{topic}}, אבל אף אחת מהן לא משנה לכם משהו, ולכן ההזנה מדלגת עליהן. לעקוב אחריו כסיפור כדי לראות את כולן?",
+      "staleTopicNoFeed_one": "שום דבר על {{topic}} לא הגיע להזנה שלכם במשך {{count}} שבוע. הנושא הגיע מהפרופיל שלכם: {{fact}}. להסיר אותו?",
+      "staleTopicNoFeed_two": "שום דבר על {{topic}} לא הגיע להזנה שלכם במשך {{count}} שבועות. הנושא הגיע מהפרופיל שלכם: {{fact}}. להסיר אותו?",
+      "staleTopicNoFeed_other": "שום דבר על {{topic}} לא הגיע להזנה שלכם במשך {{count}} שבועות. הנושא הגיע מהפרופיל שלכם: {{fact}}. להסיר אותו?"
+    }
+  },
+  "locations": {
+    "title": "מקומות",
+    "empty": "הוסיפו מקומות שחשוב לכם",
+    "add": "הוספת מקום",
+    "addFirst": "הוספת מקום",
+    "addTitle": "הוספת מקום",
+    "addManualTitle": "הוספה ידנית",
+    "searchPlaceholder": "חיפוש עיר",
+    "searchCountries": "חיפוש מדינות",
+    "noMatches": "לא נמצאו מקומות מתאימים",
+    "searchUnavailable": "החיפוש לא זמין כרגע: נסו שוב בעוד רגע.",
+    "addManuallyCta": "לא מוצאים? הוספה ידנית",
+    "cityLabel": "עיר",
+    "cityPlaceholder": "הכניסו שם עיר",
+    "countryLabel": "מדינה",
+    "selectCountry": "בחרו מדינה",
+    "roleLabel": "מה המקום הזה בשבילכם?",
+    "weightLabel": "כמה הוא צריך לעצב את ההזנה שלכם?",
+    "change": "שינוי",
+    "saveCta": "שמירת מקום",
+    "until": "עד {{date}}",
+    "roles": {
+      "home": "בית",
+      "travel": "טיול",
+      "family": "משפחה",
+      "partnerFamily": "משפחת בן או בת הזוג",
+      "interest": "תחום עניין",
+      "work": "עבודה"
+    },
+    "weight": {
+      "low": "נמוך",
+      "medium": "בינוני",
+      "high": "גבוה"
+    },
+    "toastUpdatedTitle": "המקום הקיים עודכן",
+    "toastUpdatedBody": "המקום הזה כבר נשמר, ועדכנו אותו.",
+    "saveFailedTitle": "לא הצלחנו לשמור את המקום",
+    "saveFailedBody": "נסה שוב.",
+    "deleteConfirmTitle": "להסיר את המקום הזה?",
+    "deleteConfirmBody": "הוא כבר לא ישפיע על הפיד שלך ולא יופיע בעולם.",
+    "deleteFailedTitle": "לא הצלחנו להסיר את המקום",
+    "deleteFailedBody": "נסה שוב.",
+    "footnote": "כמה חדשות מקומיות כל מקום מביא. אפשר להסיר או לשנות שם של מקום מתפריט ••• שלו.",
+    "intro": "המקומות נלקחים מהעובדות שלך. אפשר להוסיף מקום כאן, או לספר למירה איך מקום קשור אליך.",
+    "menuA11y": "אפשרויות עבור {{place}}",
+    "relabel": "שינוי שם",
+    "remove": "הסרה",
+    "useForWeather": "שימוש למזג האוויר"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "קטגוריה",
+      "event_type": "סוג סיפור",
+      "entity": "אדם או דבר",
+      "place": "מקום",
+      "publication": "מקור",
+      "topic": "נושא"
+    },
+    "cardExemptLabel": "סיננת את \"{{filter}}\". הוא מוצג כאן כי מדובר בחדשות גדולות."
+  },
+  "headlineDepth": {
+    "title": "כותרות ראשיות",
+    "subtitle": "כמה מירה קוראת בשבילך",
+    "intro": "מירה קוראת את הסיפורים הגדולים בכל מדור, ואז בוחרת את אלה שחשובים לך. העלה מדור כדי לראות יותר, או הורד אותו כדי לשמור על הפיד קצר.",
+    "worldwide": "עולמי",
+    "optionLabel": "{{n}} הראשונים",
+    "usingDefault": "משתמש בברירת המחדל של {{n}}.",
+    "customised": "שונה מברירת המחדל של {{n}}. בחר שוב {{n}} כדי לחזור.",
+    "saveFailedTitle": "לא הצלחנו לשמור את זה",
+    "saveFailedBody": "השינוי שלך לא נשמר. נסה שוב."
+  },
+  "profile": {
+    "updatingAllFacts": "מעדכנים את כל העובדות",
+    "pleaseWait": "נא להמתין"
+  },
+  "facts": {
+    "screenTitle": "עובדות",
+    "screenSubtitle": "הפרופיל שלך כולל את מה שמשפיע עליך. את השאר פשוט עוקבים. הקש על עובדה כדי לראות את הנושאים והסיפורים שלה.",
+    "addFact": "הוספת עובדה",
+    "page": {
+      "edit": "עריכה",
+      "howMuch": "כמה זה נחשב",
+      "impactfulEmpty": "עדיין אין סיפורים לעובדה הזאת ב-48 השעות האחרונות.",
+      "impactfulHint": "סיפורים שמירה בחרה בשבילך בגלל העובדה הזאת.",
+      "menuA11y": "עריכה או מחיקה של העובדה הזאת",
+      "new": "חדש",
+      "nextInterest": "העובדה הבאה",
+      "reach_one": "סיפור אחד ב-48 השעות האחרונות",
+      "reach_two": "{{count}} סיפורים ב-48 השעות האחרונות",
+      "reach_other": "{{count}} סיפורים ב-48 השעות האחרונות",
+      "recentTab": "כתבות אחרונות",
+      "removeChipA11y": "הסרת {{text}}",
+      "showLessHint": "מירה מציגה פחות סיפורים על אלה. הסר אחד כדי לראות אותו כרגיל.",
+      "showLessOf": "להציג פחות על",
+      "showLessPlaceholder": "הוספת נושא",
+      "stillLooking": "מירה מחפשת עוד נושאים",
+      "storyCount_one": "סיפור אחד",
+      "storyCount_two": "{{count}} סיפורים",
+      "storyCount_other": "{{count}} סיפורים",
+      "suggestMore": "הצע עוד",
+      "title": "עובדה",
+      "topicsTab": "נושאים",
+      "filterAll": "הכול",
+      "filterSuggested": "מוצעים",
+      "filterDiscarded": "שנפסלו",
+      "filterA11y": "הצג סיפורים {{filter}}",
+      "allHint": "כל סיפור שהעובדה הזאת מצאה ב-48 השעות האחרונות.",
+      "discardedHint": "נמצאו דרך העובדה הזאת והושארו מחוץ לפיד: לא רלוונטיים, מוסתרים על ידי הסינונים שלך, או כבר נקראו.",
+      "discardedEmpty": "עדיין אין סיפורים שהושארו מחוץ לפיד עבור העובדה הזאת.",
+      "deleteTopicA11y": "מחיקת {{topic}}",
+      "deleteTopicTitle": "למחוק את הנושא?",
+      "deleteTopicBody": "מירה תפסיק להשתמש בו בעובדה הזאת ולא תציע אותו שוב. אפשר להחזיר אותו מתוך להציג פחות על."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "התיקון היומי של הפיד שלך מוכן",
+    "notificationBody": "מירה עברה על הלייקים והדיסלייקים האחרונים שלך והכינה {{count}} התאמות.",
+    "reviewChip": "לבדיקת התוכנית",
+    "cardTitle": "תיקון יומי לפיד",
+    "cardSubtitle": "בדוק את השינויים והחל את מה שמתאים לך.",
+    "autoSection": "תיקונים",
+    "reviewSection": "דורש את אישורך",
+    "conflictsLabel": "משפיע גם על סיפורים שאהבת:",
+    "apply": "החל את התוכנית",
+    "notNow": "לא עכשיו",
+    "discard": "מחק את התוכנית",
+    "discardConfirm": "למחוק את התוכנית הזאת? ההצעות האלה לא יחזרו.",
+    "discardConfirmYes": "מחיקה",
+    "discardConfirmNo": "שמירה",
+    "appliedToast": "הוחלו {{count}} שינויים",
+    "appliedTitle": "הפיד תוקן",
+    "empty": "אין כרגע מה לתקן.",
+    "optionApply": "החל",
+    "optionSkip": "דלג"
+  },
+  "pin": {
+    "lockTitle": "מירה נעולה",
+    "incorrect": "קוד PIN שגוי. נסה שוב.",
+    "lockedTryAgain": "יותר מדי ניסיונות. נסה שוב בעוד {{time}}",
+    "forgot": "שכחת את קוד ה-PIN?",
+    "forgotTitle": "שכחת את קוד ה-PIN?",
+    "forgotBody": "התחבר שוב עם החשבון שלך כדי להגדיר קוד PIN חדש.",
+    "forgotOffline": "איפוס קוד ה-PIN דורש חיבור לאינטרנט כדי לשלוח קוד כניסה. התחבר לאינטרנט ונסה שוב.",
+    "forgotConfirm": "התחבר שוב",
+    "setupTitle": "בחרו קוד PIN בן 4 ספרות",
+    "setupSubtitle": "תשתמשו בו כדי לפתוח את מירה בטלפון הזה.",
+    "confirmTitle": "הקלידו שוב",
+    "mismatch": "קודי ה-PIN לא היו זהים. התחילו מחדש.",
+    "startOver": "התחילו מחדש"
+  },
+  "security": {
+    "requirePinTitle": "דרישת PIN",
+    "lockEnabledTitle": "נעילה עם PIN פעילה",
+    "lockEnabledDescription": "תקלידו את ה-PIN שלכם כשתפתחו את מירה.",
+    "lockDisabledTitle": "נעילה עם PIN כבויה",
+    "lockDisabledDescription": "מירה תיפתח בלי PIN. ה-PIN שלכם הוסר.",
+    "changePin": "שינוי PIN",
+    "verifyCurrentTitle": "הקלידו את ה-PIN הנוכחי",
+    "verifyCurrentSubtitle": "אשרו את ה-PIN הנוכחי כדי להמשיך",
+    "pinChangedTitle": "ה-PIN עודכן",
+    "pinChangedDescription": "ה-PIN שלכם שונה.",
+    "blurImagesTitle": "טשטוש תמונות"
+  },
+  "display": {
+    "screenTitle": "תצוגה",
+    "sectionText": "טקסט",
+    "sectionVisuals": "חזותי",
+    "textSizeTitle": "גודל טקסט",
+    "textSizeDescription": "החל מעל גודל הטקסט שהוגדר בטלפון שלכם.",
+    "textSizePreviewHeadline": "השווקים יציבים בזמן שהשיחות ממשיכות",
+    "textSizePreviewBody": "דוגמה קצרה של טקסט גוף, בגודל שבחרתם.",
+    "textSizeA11y": "גודל טקסט, {{label}}",
+    "textSizeStepCompact": "קומפקטי",
+    "textSizeStepDefault": "ברירת מחדל",
+    "textSizeStepLarge": "גדול",
+    "textSizeStepLarger": "גדול יותר",
+    "sectionStartup": "כשמירה נפתחת",
+    "startupTabA11y": "לשונית הפתיחה, {{label}}",
+    "liteModeTitle": "מצב לייט",
+    "liteModeDescription": "רקעים רגועים יותר ופחות אפקטים. קל יותר לטלפונים ישנים ולסוללה.",
+    "appearanceDark": "כהה",
+    "appearanceHint": "מתחיל לפי ההגדרה של הטלפון שלכם. הבחירה שלכם נשמרת.",
+    "appearanceLight": "בהיר",
+    "appearanceTitle": "מראה",
+    "blurHint": "מרכך תמונות של כתבות בכל האפליקציה.",
+    "minimapHint": "רצועה של קווים קצרים בצד שמאל של הפיד: לבן לכרטיסים שראיתם, כתום לחדשים. גררו אותה כדי לקפוץ.",
+    "minimapTitle": "מפת ניווט של הפיד",
+    "openOn": "פתיחה ב-",
+    "sectionFeed": "פיד",
+    "meraButtonTitle": "כפתור מירה",
+    "meraButtonHint": "בחרו את צבע כפתור מירה הצף. הוא נשאר באותו צבע במצב בהיר וכהה."
+  },
+  "freeTier": {
+    "seePlans": "לצפייה בתוכניות"
+  },
+  "consent": {
+    "title": "לפני שממשיכים",
+    "body": "עדכנו את תנאי השימוש ואת מדיניות הפרטיות שלנו. אנא עיינו בהם ואשרו כדי להמשיך להשתמש במירה.",
+    "termsLink": "תנאי השימוש",
+    "privacyLink": "מדיניות הפרטיות",
+    "accept": "מסכימים וממשיכים",
+    "accepting": "שומרים…",
+    "errorDescription": "בדקו את החיבור ונסו שוב.",
+    "retry": "נסו שוב",
+    "welcomeBody": "הקישו על \"מסכימים וממשיכים\" כדי לאשר את תנאי השימוש ואת מדיניות הפרטיות שלנו.",
+    "deviceNotice": {
+      "appAttest": "מירה מכניסה אתכם דרך הטלפון הזה. Apple מאשרת שזו אפליקציית מירה האמיתית ב-iPhone אמיתי, כדי לעצור חשבונות מזויפים. אנו שומרים רשומת כניסה כל עוד יש לכם חשבון.",
+      "playIntegrity": "מירה מכניסה אתכם דרך הטלפון הזה. Google מאשרת שזו אפליקציית מירה האמיתית בטלפון Android אמיתי, כדי לעצור חשבונות מזויפים. אנו שומרים רשומת כניסה, לא את מזהה הטלפון שלכם.",
+      "generic": "מירה מכניסה אתכם דרך הטלפון הזה. אנו שומרים רשומת כניסה לטלפון הזה כל עוד יש לכם חשבון."
+    }
+  },
+  "tutorials": {
+    "entryRow": "איך מירה עובדת",
+    "menuTitle": "לומדים על מירה",
+    "menuSubtitle": "מדריכים קצרים על הדרך שבה האפליקציה חושבת. מתחילים מכל מקום.",
+    "sectionBasic": "מתחילים כאן",
+    "sectionAdvanced": "מעמיקים",
+    "progress": "{{done}} מתוך {{total}} הושלמו",
+    "advancedLockedTitle": "מעמיקים",
+    "advancedLockedBody_one": "השלימו עוד {{count}} מדריך והמתקדמים ייפתחו.",
+    "advancedLockedBody_two": "השלימו עוד {{count}} מדריכים והמתקדמים ייפתחו.",
+    "advancedLockedBody_other": "השלימו עוד {{count}} מדריכים והמתקדמים ייפתחו.",
+    "slideCount_one": "{{count}} כרטיס",
+    "slideCount_two": "{{count}} כרטיסים",
+    "slideCount_other": "{{count}} כרטיסים",
+    "completedBadge": "הושלם",
+    "empty": "אין כאן עדיין כלום.",
+    "close": "סגירה",
+    "skip": "דילוג",
+    "back": "חזרה",
+    "next": "הבא",
+    "done": "סיום",
+    "continueAnyway": "להמשיך בכל זאת",
+    "slideProgress": "כרטיס {{current}} מתוך {{total}}",
+    "askMera": "שאלו את מירה",
+    "chatIntro": "שאלו אותי כל דבר על איך מירה עובדת. אני יכולה להסביר, אבל לא יכולה לשנות שום דבר מכאן.",
+    "hintReveal": "הקישו על כל אחד.",
+    "hintRevealSome": "הקישו על לפחות {{count}}.",
+    "hintChoose": "בחרו אחד.",
+    "hintSort": "הקישו על כרטיס, ואז הקישו איפה הוא שייך.",
+    "hintSortPick": "עכשיו הקישו איפה הוא שייך.",
+    "hintBeforeAfter": "הקישו כדי להפוך אותו.",
+    "beforeLabel": "הגרסה הקצרה",
+    "afterLabel": "מה שנכון באמת",
+    "sortDone": "זה כל מה שיש.",
+    "chapters": {
+      "facts": {
+        "title": "העובדות שלכם מעצבות את הפיד שלכם",
+        "subtitle": "הפרופיל שלכם מיועד למה שמשפיע עליכם. את כל השאר פשוט עוקבים אחריו.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "עובדה היא שורה אמיתית אחת",
+            "body": "הפרופיל שלכם מיועד למה שמשפיע עליכם, לכן עובדה היא שורה אחת אמיתית על החיים שלכם. \"אני אחות.\" \"אני גר באוטרכט.\" \"יש לי ילד קטן.\" קצר ואמיתי. זו כל הרעיון.",
+            "ask": "מה נחשב לעובדה במירה?"
+          },
+          "where-from": {
+            "headline": "מאיפה מגיעות העובדות",
+            "body": "אתם לעולם לא צריכים למלא טופס.",
+            "steps": {
+              "0": "אתם מדברים עם מירה והיא מקשיבה לפרטים שנשארים לאורך זמן.",
+              "1": "אתם אומרים לה במפורש: \"עברתי לליסבון.\"",
+              "2": "אתם מוסיפים או מסירים אותן בעצמכם בלשונית שלכם."
+            }
+          },
+          "to-topics": {
+            "headline": "עובדות הופכות לדברים לחפש",
+            "body": "\"אני אחות\" הופך לביטויי חיפוש: תקנים בבתי חולים, שכר סיעוד, מדיניות בריאות. הביטויים האלה נשלחים כדי למצוא חדשות. אחר כך ה-AI של מירה קורא את מה שחוזר מול העובדות שלכם ומחשב את ההשפעה עליכם."
+          },
+          "sort-them": {
+            "headline": "איזה מאלה הוא עובדה?",
+            "body": "הקישו על כרטיס ואז על המקום שבו הוא שייך.",
+            "sort": {
+              "buckets": {
+                "fact": "עובדה",
+                "not-fact": "לא עובדה"
+              },
+              "cards": {
+                "nurse": "אני אחות",
+                "utrecht": "אני גר באוטרכט",
+                "headline": "הכתבה על שביתת הרכבות",
+                "mood": "אני משועמם היום"
+              }
+            }
+          },
+          "importance": {
+            "headline": "לחלק מהעובדות יש משקל גדול יותר מאחרות",
+            "body": "בלשונית אתה, פתחו את העובדות שלכם והקישו על כל מה שמירה יודעת עליכם כדי להגביר או להקטין את משקלו, לנסח אותו מחדש או להסיר אותו. הורדת המשקל עדינה יותר ממחיקה, ולרוב היא הצעד הראשון הנכון יותר.",
+            "ask": "איך משנים את החשיבות של אחת מהעובדות שלי?"
+          },
+          "your-profile": {
+            "body": "כל מה שמירה משתמשת בו כדי למצוא מה משפיע עליכם, במקום אחד. הקישו על כל אחד מהם.",
+            "headline": "הפרופיל שלכם",
+            "reveal": {
+              "facts": {
+                "label": "עובדות",
+                "text": "משפטים אמיתיים על מה שמשפיע עליכם. לכל אחד מהם יש נושאים משלו."
+              },
+              "places": {
+                "label": "מקומות",
+                "text": "היכן אתם גרים, עובדים ונוסעים. הם מביאים חדשות מקומיות ומוסיפים את המדינות שלהם לעולם."
+              },
+              "show-less": {
+                "label": "הצג פחות על",
+                "text": "נושאים שביטלתם בתוך עובדה. מירה מציגה פחות כתבות עליהם."
+              },
+              "sources": {
+                "label": "מקורות",
+                "text": "פרסומים שאתם מעדיפים, כאלה שהסתרתם מהפיד, וכאלה שאתם משלמים עבורם."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "הפרופיל שלכם מיועד למה שמשפיע עליכם. את כל השאר פשוט עוקבים.",
+            "headline": "פרופיל או סיפור?",
+            "reveal": {
+              "follow": {
+                "label": "אני אוהב פורמולה 1",
+                "text": "זה לא משפיע עליכם, אז פשוט עקבו אחריו. מעקב חינמי וללא הגבלה, ואף AI לא קורא סיפורים שאתם עוקבים אחריהם."
+              },
+              "profile": {
+                "label": "אני נוסע למונקו",
+                "text": "זה משפיע עליכם, לכן זה נכנס לפרופיל שלכם. ה-AI של מירה קורא את החדשות לאור זה ומחשב את ההשפעה על הטיול שלכם."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "קריאת הפיד שלכם",
+        "subtitle": "כאן נמצאות הכתבות של היום, ואיך הן זזות.",
+        "slides": {
+          "two-lists": {
+            "headline": "שתי תצוגות, פיד אחד",
+            "body": "הפיד מציג את הכתבות ששמירה בחרה עבורכם. הפיד הרציף הוא רשימה ארוכה אחת, והרלוונטיות ביותר נמצאת קרוב לראש. הפיד המחולק לקטעים מקבץ את אותן כתבות לפי עובדה. כתבות, בהחלקה אחת, שומר על הסיפורים המתפתחים שאתם עוקבים אחריהם.",
+            "ask": "מה ההבדל בין פיד רציף לפיד מחולק לקטעים?"
+          },
+          "nothing-removed": {
+            "headline": "שום דבר לא נמחק לעולם",
+            "body": "קריאת כרטיס לא גורמת לו להיעלם. הוא שוקע. זו רשימה רציפה אחת, ולא קטעים שנחתכים על ידי קווי הפרדה. הכרטיסים יורדים בשקט מתחת לחדשים יותר ככל שאתם גוללים.",
+            "steps": {
+              "0": "מובילים: כל מה שעוד לא ראיתם.",
+              "1": "הבא: נראה, אבל לא נפתח.",
+              "2": "תחתון: כבר נקרא. בלי קו הפרדה, רק מקום נמוך יותר באותה רשימה."
+            },
+            "beforeAfter": {
+              "before": "לפני שקראתם: הכרטיס נמצא למעלה יחד עם כל מה שחדש.",
+              "after": "אחרי שקראתם: אותו כרטיס, עדיין שם, רק מסודר נמוך יותר ברשימה. גללו למטה ותוכלו לקרוא אותו שוב מתי שתרצו."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"קריאה\" רחבה יותר ממה שחשבתם",
+            "body": "הקישו על לפחות שניים כדי לראות מה נחשב.",
+            "reveal": {
+              "open": {
+                "label": "פתיחה",
+                "text": "הקשה כדי לעבור לכתבה המלאה נחשבת, וזה לא מפתיע."
+              },
+              "dwell": {
+                "label": "סתם הסתכלות",
+                "text": "כרטיס שיושב כראוי על המסך לשנייה וחצי נחשב גם הוא. גלילה מהירה לא נחשבת."
+              },
+              "act": {
+                "label": "פעולה עליו",
+                "text": "אגודל, שמירה, מעקב אחרי הסיפור או שליחה למירה נחשבים כולם כקריאה."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "הסדר נשאר במקומו בזמן הקריאה",
+            "body": "מירה מחשבת את הסדר פעם אחת, כשפותחים את האפליקציה או מושכים למטה כדי לרענן, ואז משאירה אותו כמות שהוא. שום דבר לא מסתדר מחדש מתחת לאגודל שלכם באמצע הרשימה."
+          },
+          "why-this-one": {
+            "headline": "למה דווקא זה?",
+            "body": "לכל כרטיס יש שורה קצרה שמסבירה למה הגיע אליכם, ומילה שמראה כמה הוא נראה חשוב. אם נימוק נראה שגוי, זה הדבר השימושי ביותר שתוכלו לומר למירה.",
+            "ask": "מאיפה מגיע הנימוק מתחת לכתבה?"
+          },
+          "quiet-by-design": {
+            "headline": "פיד שקט בכוונה",
+            "body": "מירה לא סופרת אתכם בזמן הקריאה. הקישו על שניהם כדי לראות איך כל תצוגה נשארת שקטה.",
+            "ask": "למה הפיד לא מראה כמה כתבות הגיעו?",
+            "reveal": {
+              "feed": {
+                "label": "הפיד",
+                "text": "כפתור מירה זז בזמן שמירה קוראת, ונשאר במקומו שאר הזמן. זה הסימן היחיד שמשהו נטען."
+              },
+              "continuous": {
+                "label": "פיד רציף",
+                "text": "סמל מירה למעלה משנה צבע בזמן שמירה קוראת, ונשאר במקומו שאר הזמן. זה הסימן היחיד שמשהו נטען."
+              },
+              "sectioned": {
+                "label": "פיד מחולק לקטעים",
+                "text": "אותן כתבות מקובצות לפי עובדה, קטע אחד לכל עובדה בפרופיל שלכם, עם הכתבות שלא נקראו קודם."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "להיגמר זה בסדר",
+            "body": "כשלא נשאר שום דבר חדש, מירה אומרת זאת ומפסיקה. היא לא תמלא את הרשימה כדי שתמשיכו לגלול. כל מה שכבר קראתם עדיין נמצא למטה, אם תרצו בכך."
+          }
+        }
+      },
+      "teaching": {
+        "title": "לימוד את מירה",
+        "subtitle": "שני אגודלים, סיבה אחת וביטול.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "שני אגודלים",
+            "body": "לכל כתבה יש \"אהבתי\" ו\"לא בשבילי\". הם הדבר הכי מהיר להקשה, ובפני עצמם הם הכי פחות מועילים."
+          },
+          "bare-thumb": {
+            "headline": "אגודל לבד נזרק",
+            "body": "זה מפתיע אנשים, לכן כדאי לומר את זה בפשטות.",
+            "steps": {
+              "0": "אתם מקישים אגודל.",
+              "1": "כרטיס קטן נפתח ושואל על מה זה היה.",
+              "2": "אם לא תאמרו כלום, שום דבר לא נשמר."
+            },
+            "ask": "למה אגודל למטה לבד לא משנה שום דבר?"
+          },
+          "the-reason": {
+            "headline": "הסיבה היא החלק השימושי",
+            "body": "איזה מהבאים משנה באמת את הפיד שלכם?",
+            "choose": {
+              "just-thumb": {
+                "label": "אגודל למטה ולא עוד כלום",
+                "feedback": "שום דבר לא משתנה. מירה לא יכולה לדעת אם זה היה הנושא, המקור או פשוט היום."
+              },
+              "thumb-plus-reason": {
+                "label": "אגודל למטה ועוד \"יותר מדי על הקבוצה הזאת בכדורגל\"",
+                "feedback": "זה הוא. עכשיו יש משהו ספציפי לפעול לפיו."
+              }
+            }
+          },
+          "undo": {
+            "headline": "ביטול תמיד בהישג יד",
+            "body": "כל שינוי שנעשה מתוך משוב מציג אישור קצר עם ביטול לידו. הקישו עליו וזה כאילו שום דבר לא קרה."
+          },
+          "it-adds-up": {
+            "headline": "תיקונים קטנים מנצחים תיקונים גדולים",
+            "body": "לא חייבים לתקן את כל הפרופיל בישיבה אחת. שניים או שלושה תיקונים כנים לאורך שבוע מזיזים את הפיד יותר מסשן ארוך אחד.",
+            "ask": "כמה מהר המשוב שלי מופיע בפיד?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "הפרטיות שלכם",
+        "subtitle": "מה יוצא מהטלפון הזה, ומה אף פעם לא יוצא.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "החלק עליכם נשמר כאן",
+            "body": "העובדות שלכם, הסיפורים שאתם עוקבים אחריהם, המקומות שלכם וכל מה שקראתם נמצאים בטלפון הזה. השרתים של מירה לא שומרים עותק, ולכן התנתקות מוחקת את הפרופיל שלכם. בטלפון חדש, גיבוי יכול להחזיר אותו."
+          },
+          "what-leaves": {
+            "headline": "מה באמת יוצא החוצה",
+            "body": "הדברים העיקריים, ולמה כל אחד מהם יוצא.",
+            "steps": {
+              "0": "ביטויי נושא קצרים, כדי שיהיה למה להתאים את הכתבות.",
+              "1": "איך אתם נכנסים, שהוא הטלפון הזה, ובאיזו תוכנית אתם.",
+              "2": "הכתבות שהטלפון מבקש, והטקסט המוצפן שמירה שולחת כדי שייקרא עבורכם, נספרים לפי יום כדי ליישם את התוכנית שלכם."
+            },
+            "ask": "מה האפליקציה שולחת לשרתים שלכם?"
+          },
+          "cloud-is-default": {
+            "headline": "ברירת המחדל היא ענן מוצפן",
+            "body": "קריאת יום שלם של חדשות דורשת לא מעט חשיבה, ורוב הטלפונים מעדיפים לא לעשות את זה. לכן מחוץ לקופסה העבודה הזאת מתבצעת בענן.",
+            "beforeAfter": {
+              "before": "הגרסה שהיינו שמחים לספר לכם: הטלפון שלכם עושה הכול, תמיד.",
+              "after": "מה שנכון בפועל: כברירת מחדל החשיבה מתבצעת בענן, מוצפנת בטלפון הזה ונפתחת רק בתוך סביבה מבודדת ומאובטחת. עיבוד במכשיר הוא מתג שאפשר להפעיל. עדיף לנו לומר זאת מלהשאיר אתכם בהנחה."
+            }
+          },
+          "on-device-option": {
+            "headline": "עיבוד במכשיר, אם תרצו בכך",
+            "body": "פתחו הגדרות, ואז פרוטוקול מירה, כדי להעביר את העיבוד לטלפון הזה. ה-AI שקורא את החדשות שלכם ירוץ אז כאן ולא בענן. ביטויי הנושא שלכם עדיין יוצאים כדי להביא חדשות, והכניסה עדיין דורשת את הטלפון הזה. קודם מורידים מודל, נדרש טלפון חדש יחסית, והעבודה איטית בהרבה, וזו בדיוק הסיבה שזה לא ברירת המחדל."
+          },
+          "what-we-keep": {
+            "headline": "מה אנחנו כן שומרים",
+            "body": "איזו תוכנית יש לך. ספירה יומית של הכתבות שנשלחו אליך, כמה טקסט מוצפן מירה שלחה כדי שייקרא עבורך ובכמה בקשות (אף פעם לא הטקסט עצמו), מתי הגעת לקריאה היומית של התוכנית, ואילו ימים השתמשת במירה, נשמרים 90 יום. שעות ההתראות שלך, השפה ובחירת העיבוד. תשובות ששלחת לשאלות של צוות מירה. רשומת כניסה לטלפון הזה, שנמחקת יחד עם החשבון. ביטויי הנושאים נשמרים במטמון לפי הטקסט שלהם בלבד, בלי שום רישום של מי ביקש אותם, ונמחקים אחרי ארבעה-עשר יום של אי-שימוש.",
+            "ask": "מה מירה שומרת עליי בשרתים שלה?"
+          }
+        }
+      },
+      "following": {
+        "title": "מעקב אחרי סיפור",
+        "subtitle": "שמרו על סיפור אחד בעין כשהוא מתפתח.",
+        "slides": {
+          "what-it-is": {
+            "headline": "לכל מה שאהבת אחר",
+            "body": "קבוצה, אמן, בחירות, סערה. עקבו פעם אחת וכתבות חדשות יתאספו במקום אחד. המעקב חינמי וללא הגבלה, ואף בינה מלאכותית לא קוראת סיפורים במעקב."
+          },
+          "two-ways-in": {
+            "headline": "שתי דרכים להתחיל",
+            "body": "שתיהן מגיעות לאותו מקום.",
+            "steps": {
+              "0": "בכתבה, פתחו את תפריט ••• ולחצו על עקוב אחרי הסיפור הזה.",
+              "1": "או לחצו על כפתור מירה ותגידו על מה תרצו לעקוב."
+            },
+            "ask": "איך עוקבים אחרי סיפור?"
+          },
+          "pick-the-scope": {
+            "headline": "כמה רחב זה צריך להיות?",
+            "body": "מירה מציעה שלוש או ארבע רמות, ואתם לוחצים על אחת. שום דבר לא נעקב עד שתעשו זאת. איזו הייתה בוחרת למשפט?",
+            "choose": {
+              "narrow": {
+                "label": "רק המשפט הזה",
+                "feedback": "צר ושקט. תקבלו את פסק הדין ולא הרבה מעבר לו."
+              },
+              "medium": {
+                "label": "המשפט הזה והערעורים סביבו",
+                "feedback": "אמצע טוב. זו הבחירה שרוב האנשים רוצים."
+              },
+              "wide": {
+                "label": "כל הפרשה שממנה זה צץ",
+                "feedback": "רחב. תקבלו הרבה, כולל דברים שקשורים רק בעקיפין."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "הוא אוסף, הוא לא מציק",
+            "body": "התפתחויות חדשות מצטברות על ציר הזמן של הסיפור עם מספר קטן לידן. אם הסיפור שותק, מירה אומרת זאת ולא ממציאה עדכון כדי למלא את החלל."
+          },
+          "stop-following": {
+            "headline": "הפסקת מעקב בלחיצה אחת",
+            "body": "פתחו את הסיפור והפסיקו לעקוב. ציר הזמן שנאסף נמחק יחד איתו, לכן כדאי לדעת שזו מחיקה ולא השהיה, אם רק רציתם הפסקה.",
+            "ask": "מה קורה לציר הזמן אם מפסיקים לעקוב אחרי סיפור?"
+          }
+        }
+      },
+      "explore": {
+        "title": "עולם",
+        "subtitle": "אותן כותרות שכולם מקבלים.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "בכוונה לא מותאם אישית",
+            "body": "עולם הוא המקום היחיד שבו מירה לא משתמשת בפרופיל שלכם. כאן שום דבר לא מדורג עבורכם, אין נימוקים, ולא לומדים שום דבר ממה שפתחתם כאן. רק מה שחדשות כל מדינה מובילות בו. ההוצאה המוצגת לכל סיפור והסדר תלויים בשפה שלכם ובציון הקריאה.",
+            "ask": "למה עולם לא מותאם אישית?"
+          },
+          "the-chips": {
+            "headline": "עמוד אחד לכל מדינה",
+            "body": "מירה בונה את העמודים בשבילכם, ואתם יכולים לשנות אותם.",
+            "steps": {
+              "0": "עולם מופיע ראשון, אלא אם תזיזו אותו.",
+              "1": "אחר כך המדינה שלכם והמדינות של המקומות שלכם, ואחריהן כל מדינה שהוספתם בעצמכם."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "הוספת מדינה",
+            "body": "איפה מוסיפים מדינה לעולם?",
+            "choose": {
+              "places": {
+                "label": "המקומות שלכם",
+                "feedback": "המקומות שלכם מוסיפים את המדינות שלהם מעצמם. לכל מדינה אחרת, לחצו והחזיקו את שם עמוד בכותרת של עולם."
+              },
+              "sources": {
+                "label": "לחיצה ארוכה על שם עמוד בעולם",
+                "feedback": "נכון. לחצו והחזיקו את שם העמוד, חפשו את המדינה והוסיפו אותה."
+              },
+              "settings": {
+                "label": "הגדרות",
+                "feedback": "לא. הגדרות הן עמוד בלשונית אתה, ומדינות לא נמצאות שם."
+              }
+            }
+          },
+          "search": {
+            "headline": "חיפוש בחדשות",
+            "body": "סמל החיפוש בכותרת של עולם מחפש בכותרות האחרונות, בערך ביומיים האחרונים, ולא בארכיון. הוא מיועד ל\"מה קרה עם הדבר ההוא\", ולא למחקר."
+          },
+          "hide-a-chip": {
+            "headline": "יותר מדי מדינות",
+            "body": "לחצו והחזיקו את שם עמוד, ואז הקישו על ה-x שליד מדינה כדי להסתיר את העמוד שלה. אם המדינה מגיעה מאחד המקומות שלכם, המקום נשאר בפרופיל ורק העמוד יוצא.",
+            "ask": "איך מסירים עמוד של מדינה מעולם?"
+          }
+        }
+      },
+      "sources": {
+        "title": "בחירת המקורות שלכם",
+        "subtitle": "כוכבים, תגים והסתרת מקור מהפיד שלכם.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "איפה המקורות נמצאים",
+            "body": "מסך אחד לכל הפרסומים שבחרתם.",
+            "steps": {
+              "0": "לשונית אתה, ואז מקורות.",
+              "1": "\"לא מועדף\" בתפריט ••• של כתבה נכנס לתוקף מיד, עם ביטול, והפרסום מופיע אז במקורות."
+            },
+            "ask": "איפה אני מנהל אילו מקורות אני רואה?"
+          },
+          "the-two-badges": {
+            "headline": "קיימים רק שני תגים",
+            "body": "הקישו על כל אחד כדי לראות מה הוא אומר, ומה היעדרו של תג לא אומר.",
+            "reveal": {
+              "government": {
+                "label": "מקור ממשלתי",
+                "text": "המפרסם הוא גוף ממשלתי. כדאי לדעת את זה כשקוראים הודעה רשמית על עניין רשמי."
+              },
+              "regulator": {
+                "label": "סוכנות רשמית",
+                "text": "רגולטור או סוכנות ציבורית: רשות בריאות, מועצה לבטיחות בתחבורה, בנק מרכזי."
+              },
+              "everything-else": {
+                "label": "בלי תג בכלל",
+                "text": "כל השאר, שזה כמעט הכול. זה לא דירוג איכות, והיעדרו לא אומר שום דבר רע על מפרסם."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "סמנו פרסום בכוכב",
+            "body": "פתחו מדינה ולכל פרסום יש כוכב. כוכב מעלה אותו בפיד שלכם.",
+            "ask": "מה ההבדל בין מועדף ללא מועדף?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "לא מועדף מסתיר אותו מהפיד",
+            "body": "סמנו פרסום כלא מועדף והכתבות שלו יוצאות מהפיד שלכם. עולם וסיפורים קשורים עדיין יכולים להציג אותן. הקישו על כל כרטיס והניחו אותו במקום שלו.",
+            "steps": {
+              "0": "כוכב: מוצג גבוה יותר.",
+              "1": "לא מועדף: מוסתר מהפיד שלכם.",
+              "2": "אפשר לנקות כל אחד מהם במקורות."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "מוצג גבוה יותר",
+                "gone": "מוסתר מהפיד שלכם"
+              },
+              "cards": {
+                "down-arrow": "הכוכב",
+                "mute": "לא מועדף"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "סינון דברים החוצה",
+        "subtitle": "איך \"לא מעוניין\" באמת עובד.",
+        "slides": {
+          "three-shelves": {
+            "headline": "שלושה מדפים במסך אחד",
+            "body": "מסך \"לא מעוניין\" מכיל הכול, כל מה שביקשתם ממירה להחזיק בצד.",
+            "steps": {
+              "0": "מילים ודברים שהסתרתם.",
+              "1": "נושאים שאתם רואים פחות.",
+              "2": "מקורות שסימנתם כלא מועדפים."
+            },
+            "ask": "איפה אני יכול לראות את כל מה שסיננתי?"
+          },
+          "exact-match": {
+            "headline": "מסנן מתאים לדבר אחד בדיוק",
+            "body": "מסננים אינם חיפושים. מסנן מקום מתאים לאותו מקום, ומסנן מקור מתאים לאותו מקור. הם משווים ערך מדויק לשדה אחד של סיפור, וזה מה שהופך אותם לצפויים, וזה גם מה שהופך את הכרטיס הבא לחשוב."
+          },
+          "made-from-a-story": {
+            "headline": "מאיפה המסננים המדויקים באים",
+            "body": "אתם רוצים להפסיק לשמוע על מקום מסוים. מה באמת עובד?",
+            "choose": {
+              "type-it": {
+                "label": "להקליד את שם המקום במסך הסינון",
+                "feedback": "זה נשמר כמילים ולא כמקום. שימושי, אבל רופף יותר ממה שרציתם."
+              },
+              "from-an-article": {
+                "label": "לומר את זה על כתבה שאתם קוראים",
+                "feedback": "כן. ספרו למירה בצ'אט, או השתמשו בכרטיס המשוב על הכתבה עצמה. המסנן נוצר מהמקום האמיתי של אותה כתבה, לכן הוא מתיישר בדיוק."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "מסננים שהקלדתם הם מילים בלבד",
+            "body": "אפשר להוסיף אחד ביד והוא באמת שימושי: הוא תופס ביטוי בכל מקום שבו הוא מופיע. הוא פשוט לא יכול להיות מקום או מקור, כי שם שהקלדתם כמעט אף פעם לא יתיישר בדיוק עם השם השמור."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "חלק דוהים, חלק נשארים",
+            "body": "זה תלוי בכמה חד אמרתם את זה, לא במקור שלו.",
+            "beforeAfter": {
+              "before": "מסנן רך, \"קצת פחות מזה\", מפנה מקום אחרי שלושים יום. הטעם משתנה.",
+              "after": "מסנן חזק (המתג הקשיח כשמוסיפים מסנן ביד, או השתקת מקור) אין לו תפוגה בכלל, ונשאר עד שתסירו אותו בעצמכם."
+            },
+            "ask": "האם הדברים שסיננתי פעם חוזרים?"
+          }
+        }
+      },
+      "chat": {
+        "title": "לדבר עם מירה",
+        "subtitle": "הדרך המהירה ביותר לשנות כמעט הכול.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "מירה נמצאת בכל עמוד",
+            "body": "הכפתור העגול של מירה בפינה הימנית התחתונה פותח את הצ'אט, מהעמוד שבו אתם נמצאים.",
+            "ask": "איפה נמצאת השיחה עם מירה?"
+          },
+          "ask-what-it-knows": {
+            "headline": "נתחיל בשאלה מה היא יודעת",
+            "body": "“מה אתה יודע עליי?” תקבל את הרשימה שהיא באמת עובדת לפיה. זו הדרך המהירה ביותר לזהות את העובדה הישנה אחת שמעוותת בשקט את הפיד שלך כבר חודש."
+          },
+          "say-it-plainly": {
+            "headline": "תגיד את זה כמו שהיית אומר לאדם",
+            "body": "בלי פקודות, בלי תחביר. הקש על כמה דוגמאות.",
+            "steps": {
+              "0": "אתה אומר את זה בפשטות.",
+              "1": "מירה מבינה לאילו הגדרות זה מתכוון.",
+              "2": "אתה מאשר, או לא."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "“פחות כדורגל, בבקשה”",
+                "text": "מירה הופכת את זה לנושא שכובה, ומראה לך את השינוי לפני שמשהו מוחל."
+              },
+              "more-of": {
+                "label": "“התחלתי לרכוב על אופניים”",
+                "text": "זה הופך לעובדה חדשה, ולכמה דברים שכדאי לחפש."
+              },
+              "moved": {
+                "label": "“עברתי לליסבון”",
+                "text": "המקום הישן מוסר והחדש מתווסף, בדרך כלל כהצעה אחת שאתה מאשר פעם אחת."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "שום דבר לא קורה עד שאתה מקיש",
+            "body": "כשמירה מחליטה שמשהו צריך להשתנות, היא מכינה את השינוי ככרטיס ועוצרת. אז מה קורה אם תקליד “כן, תעשה את זה” במקום להקיש על הכרטיס?",
+            "choose": {
+              "applies-immediately": {
+                "label": "זה מחיל את השינוי",
+                "feedback": "לא. הסכמה שנכתבה כאן אינה הסכמה. ההקשה היא ההסכמה."
+              },
+              "waits-for-your-tap": {
+                "label": "כלום. הכרטיס עדיין מחכה שם",
+                "feedback": "נכון. בדרך כלל הכרטיס מציע בחירה בהיקף השינוי, וזו בחירה שרק אתה יכול לעשות, לכן הוא מחכה להקשה."
+              }
+            },
+            "ask": "למה מירה לא החילה את השינוי שאמרתי לו כן?"
+          },
+          "written-down": {
+            "headline": "כל שינוי נרשם",
+            "body": "שינויים שהוחלו נרשמים עם מה שהיה לפניהם, מה שהפכו לו, ומאיפה השינוי הגיע: שיחה, משוב, הצעה או אתה. שום דבר שמירה עושה לפרופיל שלך אינו בלתי נראה."
+          },
+          "take-it-back": {
+            "headline": "וברוב המקרים אפשר לבטל",
+            "body": "כדי לראות את הרישום, פתח הגדרות, אחר כך פרוטוקול מירה, ואז יומן שינויי הפרופיל.",
+            "beforeAfter": {
+              "before": "שינוי משקל, נושא שנוסף, מסנן שהסרת: לאלה יש ביטול שמחזיר את הדברים בדיוק למצבם הקודם.",
+              "after": "כמה מהם אי אפשר לבטל והם אומרים את זה: מחיקת עובדה במהלך ניקוי, או הסרת מקום, מוחקים את מה שנדרש כדי לשחזר. אלה נשארים ביומן בלי כפתור ביטול לידם."
+            },
+            "ask": "איך מבטלים משהו שמירה שינתה בפרופיל שלי?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "מסך פרוטוקול מירה",
+        "subtitle": "כמה מתגים, ומה כל אחד מהם עושה באמת.",
+        "slides": {
+          "one-screen": {
+            "headline": "איפה המתגים",
+            "body": "כמה הקשות מכל מקום באפליקציה.",
+            "steps": {
+              "0": "הלשונית שלך, ואז הגדרות.",
+              "1": "פרוטוקול מירה."
+            },
+            "ask": "איפה מסך פרוטוקול מירה?"
+          },
+          "processing-mode": {
+            "headline": "מצב עיבוד",
+            "body": "המקום שבו החשיבה קורית. הקש על שניהם.",
+            "reveal": {
+              "cloud": {
+                "label": "ענן (ברירת המחדל)",
+                "text": "הנתונים שלך מוצפנים בטלפון הזה, נפתחים רק בתוך סביבה מאובטחת, ומוצפנים שוב בדרך חזרה. מהיר, ועובד בכל טלפון. האפליקציה לא בודקת את הסביבה מול יצרן השבבים לפני כל בקשה, וזה כתוב בפירוש בשאלות הנפוצות שלנו. אפשר לבצע את הבדיקה בעצמך בהגדרות, תחת פרוטוקול מירה."
+              },
+              "on-device": {
+                "label": "במכשיר",
+                "text": "הבינה המלאכותית רצה כאן במקום בענן. ביטויי הנושאים שלך עדיין יוצאים כדי להביא חדשות, ונשמרים בלי שום שם מצורף. קודם מורידים מודל, נדרש טלפון חדש יחסית, והתהליך איטי משמעותית."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "הזרקת רעש, עדיין בבנייה",
+            "body": "שליחת נושאים מומצאים לצד הנושאים האמיתיים שלך הייתה הופכת את הביטויים שמגיעים מהטלפון שלך לקשים יותר לקריאה כדיוקן של אדם אחד. זה החלק בפרוטוקול מירה שאנחנו עדיין בונים: הוא עוד לא קיים, לכן אין לו הגדרה, ואף דבר לא מוסיף תוספת למה שהטלפון שולח כיום. העדפנו לומר לך את זה, ולא לתת לך להניח שיש הגנה שאין לך."
+          },
+          "web-search": {
+            "headline": "חיפוש ברשת בשיחה",
+            "body": "פעיל כברירת מחדל. כשהוא פעיל, מירה יכולה לחפש משהו באמצע שיחה. מה יוצא מהטלפון שלך כשהיא עושה את זה?",
+            "choose": {
+              "whole-question": {
+                "label": "כל ההודעה שלך",
+                "feedback": "לא. וכשהמתג כבוי, כלי החיפוש בכלל לא מוצע למודל, לכן זה לא עולה כלום."
+              },
+              "search-words-only": {
+                "label": "רק מילות החיפוש",
+                "feedback": "נכון. המילים שהחליטה לחפש, ושום דבר אחר."
+              }
+            },
+            "ask": "מה יוצא מהטלפון שלי כשחיפוש ברשת בשיחה פעיל?"
+          },
+          "the-change-log": {
+            "headline": "יומן השינויים נמצא גם כאן",
+            "body": "יומן שינויי הפרופיל נמצא באותו מסך. כל שינוי בפרופיל שלך לפי הסדר, החדש ראשון, וליד השינויים שאפשר לבטל יש ביטול. אם הפיד שלך נסחף למקום מוזר, כאן תגלה מתי זה קרה.",
+            "ask": "איך אני רואה מה משנה את הפרופיל שלי?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "מתחילים בדיקה מתפריט ••• של כתבה, או מבקשים ממירה לבדוק טענה. זה לוקח זמן, ונקודה על הספרייה מסמנת מתי זה נגמר.",
+            "headline": "בדיקות עובדות לוקחות זמן"
+          },
+          "history": {
+            "body": "היסטוריה מציגה את הפרסומים שפתחת באתר שלהם, וכמה פעמים חזרת אליהם. זה נשאר בטלפון הזה.",
+            "headline": "איפה קראת"
+          },
+          "saved": {
+            "body": "הקש על הסימנייה בכל כתבה כדי לשמור אותה. כתבות שמורות נשארות בטלפון הזה עד שתסיר אותן.",
+            "headline": "השמורים נשארים כאן"
+          },
+          "stats": {
+            "body": "הסטטיסטיקות סופרות רק את מה שמירה כבר שומרת בטלפון הזה. שום דבר לא נעקב כדי ליצור אותן.",
+            "headline": "30 הימים האחרונים שלך"
+          }
+        },
+        "subtitle": "מה שאתה שומר, בודק ופותח.",
+        "title": "הספרייה שלך"
+      },
+      "welcome": {
+        "title": "ברוכים הבאים למירה",
+        "subtitle": "מה האפליקציה הזו, בדקה אחת.",
+        "slides": {
+          "what": {
+            "headline": "אפליקציית חדשות שמתחילה ממך",
+            "body": "רוב אפליקציות החדשות מתחילות מהחדשות ומקוות שחלק מהן יתאים. מירה מתחילה ממך, ואז הולכת לחפש את הסיפורים שנוגעים בחיים שלך."
+          },
+          "not-a-timeline": {
+            "headline": "לא ציר זמן",
+            "body": "שום דבר כאן לא מסודר לפי מה שפופולרי או לפי מה שהגיע אחרון. נסה לנחש מה קובע את הסדר.",
+            "choose": {
+              "popular": {
+                "label": "מה שרוב האנשים קוראים",
+                "feedback": "לא כאן. פופולריות היא הודעה של מישהו אחר."
+              },
+              "yours": {
+                "label": "כמה זה נוגע בחיים שלך",
+                "feedback": "בדיוק. כל השאר הוא רק הכרעה במקרה של שוויון."
+              },
+              "newest": {
+                "label": "מה שהגיע אחרון",
+                "feedback": "קרוב. סיפורים חדשים אכן נוחתים קרוב לראש, אבל חדשנות היא לא מה שמזכה במקום הראשון."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "שלושה צעדים, וזו כל האפליקציה",
+            "body": "זה באמת קצר כל כך.",
+            "steps": {
+              "0": "אתה אומר כמה דברים אמיתיים על החיים שלך.",
+              "1": "מירה הופכת אותם לדברים שכדאי לחפש.",
+              "2": "היא קוראת את חדשות היום ושומרת את מה שמשפיע עליך."
+            }
+          },
+          "matching": {
+            "headline": "החיים שלך, לא הקליקים שלך",
+            "body": "אחות בעיירה קטנה ואחות בעיר בירה מקבלות כאן חדשות שונות. לא מפני שאחת מהן הקישה יותר, אלא מפני שדברים שונים באמת מגיעים אליהן."
+          },
+          "stays-here": {
+            "headline": "זה נשאר בטלפון הזה",
+            "body": "הקש על כל אחד כדי לראות מה זה אומר.",
+            "reveal": {
+              "about-you": {
+                "label": "מה היא יודעת עליך",
+                "text": "העובדות שלך, הסיפורים שאתה עוקב אחריהם ומה שקראת נכתבים לטלפון הזה ונשארים שם. לשרתים של מירה אין עותק שלהם."
+              },
+              "what-leaves": {
+                "label": "מה יוצא באמת",
+                "text": "ביטויי נושא קצרים, כמו “איוש בבתי חולים”. השרתים של מירה שומרים אותם בלי שם או חשבון, כך שאין שום רישום שביטוי הגיע ממך."
+              }
+            }
+          },
+          "begin": {
+            "headline": "מוכנים כשאתה מוכן",
+            "body": "מירה תשאל אותך כמה דברים. אין תשובות שגויות, ואפשר לשנות כל דבר אחר כך."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "פותח תמיכה",
+    "supportId": "מזהה תמיכה: {{id}}",
+    "copySupportId": "העתק מזהה תמיכה",
+    "copied": "הועתק",
+    "saveHint": "שמור את המזהה הזה. הצוות יוכל למצוא את החשבון שלך בעזרתו.",
+    "mailFailedTitle": "לא הצלחנו לפתוח את אפליקציית הדואר",
+    "mailFailedBody": "העתק את כתובת התמיכה שלנו ושלח לנו מייל מכל אפליקציית דואר.",
+    "copyAddress": "העתק כתובת"
+  },
+  "videoPlayer": {
+    "closeA11y": "סגור וידאו",
+    "openInBrowser": "פתח בדפדפן",
+    "playbackError": "לא הצלחנו להפעיל את הסרטון."
+  },
+  "subscriptions": {
+    "searchTooShort": "הקלידו לפחות 2 תווים",
+    "searchInFlight": "מחפש",
+    "searchNoResults": "עדיין אין לנו את המפרסם הזה",
+    "searchError": "החיפוש לא זמין כרגע",
+    "confirmTitle": "האם נרשמת ל-{{publisher}}?",
+    "confirmBody": "נעניק ל-{{publisher}} משקל רב יותר בפיד שלך, ונציג את הסיקור שלהם בכתבות שהם מדווחים עליהן.",
+    "confirmYes": "כן, נרשמתי",
+    "confirmNo": "עוד לא",
+    "added": "הוספנו את {{publisher}} למנויים שלך",
+    "removed": "הסרנו את {{publisher}} מהמנויים שלך",
+    "coversThisStory": "המנוי שלך מכסה את הכתבה הזאת.",
+    "subscribeAt": "הירשמו ב-{{publisher}}",
+    "opensPublisherSite": "נפתח באתר של {{publisher}}"
+  },
+  "shareStats": {
+    "shareDialogTitle": "הנתונים שלי לקריאה במירה",
+    "sharingUnavailable": "שיתוף אינו זמין במכשיר הזה.",
+    "shareFailed": "זה לא עבד. נסו שוב.",
+    "card": {
+      "countriesRest": "השאר",
+      "flagsMore": "+{{n}} נוספים",
+      "hoursShort": "{{n}} ש׳",
+      "heatLegendLess": "פחות",
+      "heatLegendMore": "יותר",
+      "rhythmWeekdays": "א,ב,ג,ד,ה,ו,ש",
+      "privacyMine": "נספר בטלפון שלי. שום דבר לא יצא ממנו.",
+      "windowLine": "{{label}} · 30 הימים האחרונים",
+      "daysCount_one": "{{count}} יום",
+      "daysCount_two": "יומיים",
+      "daysCount_other": "{{count}} ימים"
+    },
+    "preview": {
+      "position": "{{index}} מתוך {{total}}",
+      "title": "תצוגה מקדימה"
+    }
+  },
+  "chatTopics": {
+    "none": "נשמר. אין כרגע נושאים להוסיף.",
+    "removed": "הוסר",
+    "accordionTitle": "נושאים עבור:",
+    "finding": "מחפש נושאים",
+    "findMore": "מצא עוד נושאים",
+    "findingMore": "מחפש עוד",
+    "goneTombstone": "העובדה הזאת הוסרה, ולכן גם הנושאים שלה נמחקו.",
+    "expandA11y": "הצג נושאים",
+    "collapseA11y": "הסתר נושאים",
+    "accordionTitlePending": "מחפש נושאים עבור:",
+    "pendingA11y": "מחפשים נושאים",
+    "readyA11y": "הנושאים מוכנים",
+    "failedA11y": "לא הצלחנו למצוא נושאים",
+    "emptyDeletable": "עדיין אין נושאים. מירה תמשיך לנסות היום, ואם לא תמצא כלום היא תסיר את העובדה הזאת.",
+    "failed": "לא מצאנו נושאים.",
+    "added_one": "נוסף נושא אחד",
+    "added_two": "נוספו שני נושאים",
+    "added_other": "נוספו {{count}} נושאים",
+    "nothingNew": "אין כרגע מה חדש להוסיף",
+    "moreFailed": "לא מצאנו נושאים. נסו שוב.",
+    "findTopics": "מצא נושאים",
+    "seeWhatToSave": "ראה מה כדאי לשמור במקום",
+    "seeWhatToSaveA11y": "ראה מה כדאי לשמור במקום \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "חושב על מה שאמרת",
+    "loadSkill": "בודק איך לטפל ב-{{topic}}",
+    "loadSkillGeneric": "בודק איך לטפל בזה",
+    "findSimilarFacts": "מחפש דברים שכבר סיפרת לי",
+    "lookupPlace": "בודק את האזור: {{query}}",
+    "writeUp": "כותב את זה כדי שתבדוק",
+    "removing": "מסיר את מה שביקשת להסיר",
+    "asking": "שואל אותך שאלה",
+    "working": "עובד על זה",
+    "legCapSentence": "זה דרש יותר שלבים ממה שמירה יכולה לעשות בבת אחת. שאלו שוב כדי להמשיך.",
+    "interrupted": "זה הופסק. שאלו שוב כדי להמשיך.",
+    "summaryFailed": "משהו לא עבד",
+    "statePending": "בתהליך",
+    "stateDone": "הושלם",
+    "stateError": "נכשל",
+    "consequence": {
+      "generic": "השלב הזה לא הסתיים",
+      "interrupted": "זה לא הסתיים",
+      "lookupPlace": "לא הצלחנו לבדוק את האזור, ולכן מירה השתמשה במה שכבר ידעה",
+      "findSimilarFacts": "לא הצלחנו לבדוק מה כבר סיפרת לי, ולכן ייתכן שיש כפילות",
+      "loadSkill": "לא הצלחנו לטעון את ההנחיות שלה, ולכן מירה השתמשה בגישה הכללית שלה",
+      "writeUp": "לא הצלחנו לכתוב את זה, ולכן לא נוסף כלום",
+      "removing": "לא הצלחנו להסיר את זה, ולכן זה עדיין שם"
+    },
+    "noRouteSentence": "מירה לא הבינה על מה זה. נסו לומר את זה אחרת.",
+    "noProposalSentence": "מירה לא מצאה מה להוסיף מזה.",
+    "unknownToolSentence": "משהו השתבש מצדה של מירה. שאלו שוב כדי להמשיך.",
+    "malformedChoiceSentence": "מירה לא הצליחה להציג לך את האפשרויות. שאלו שוב כדי להמשיך.",
+    "doneInSteps_one": "בוצע בשלב {{count}}",
+    "doneInSteps_two": "בוצע בשני שלבים",
+    "doneInSteps_other": "בוצע ב-{{count}} שלבים",
+    "doneInStepsShow_one": "בוצע בשלב {{count}}, הצג שלבים",
+    "doneInStepsShow_two": "בוצע בשני שלבים, הצג שלבים",
+    "doneInStepsShow_other": "בוצע ב-{{count}} שלבים, הצג שלבים",
+    "proposeChanges": "מכין את השינוי",
+    "applyProposal": "מבצע את השינוי שהסכמת לו",
+    "cancelProposal": "משאיר את זה כמו שהיה",
+    "proposeTrack": "מכין את הכתבה למעקב",
+    "proposeFactCheck": "מכין את הבדיקה העובדתית",
+    "searchNews": "עובר על החדשות",
+    "cardRefused": "לא מצאנו את זה, ולכן שום דבר לא השתנה"
+  },
+  "skillPhrase": {
+    "residence": "מקום המגורים שלך",
+    "work": "העבודה שלך",
+    "interests": "מה שמעניין אותך",
+    "origin": "המקום שממנו מגיעים",
+    "family": "המשפחה שלך",
+    "feedTuning": "הפיד שלך",
+    "followStory": "הכתבה למעקב"
+  },
+  "askChoice": {
+    "answeredA11y": "כבר נענה",
+    "saveAll": "שמור הכול",
+    "somethingElse": "משהו אחר"
+  },
+  "chatPhases": {
+    "preparing": [
+      "מירה אוספת את מה שכבר ידוע לה עליך.",
+      "מירה מנסחת את השאלה שלך."
+    ],
+    "queued": [
+      "הבקשה שלך הבאה בתור בטלפון שלך."
+    ],
+    "securing": [
+      "מצפינים את ההודעה שלך כך שרק המודל בסביבה המהימנה שלו יוכל לקרוא אותה.",
+      "המילים שלך מוצפנות בטלפון לפני שהן יוצאות ממנו."
+    ],
+    "attesting": [
+      "יוצרים חיבור מאובטח בינך לבין המודל בסביבה מהימנה.",
+      "מקבלים את המפתח מהסביבה המהימנה של המודל, כך שרק המודל יוכל לקרוא את זה."
+    ],
+    "thinking": [
+      "המודל קורא את ההודעה שלך.",
+      "מחשבים את התשובה הטובה ביותר."
+    ],
+    "retrying": [
+      "זה לוקח יותר זמן מהרגיל. מנסים נתיב מאובטח אחר.",
+      "עדיין עובדים על זה. תודה שחיכית."
+    ],
+    "deviceLoading": [
+      "טוענים את המודל בטלפון שלך.",
+      "התשובה הראשונה לוקחת קצת יותר זמן בזמן הטעינה."
+    ],
+    "devicePreparing": [
+      "מכינים את הטלפון שלך לענות."
+    ],
+    "deviceThinking": [
+      "חושבים על זה בטלפון שלך."
+    ],
+    "webSearch": [
+      "מחפשים ברשת דרך השרת של מירה…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "ייצוא מאמרים שמורים",
+    "title": "ייצוא שמורים",
+    "step1Heading": "בחירת מאמרים",
+    "step2Heading": "מה לכלול",
+    "step3Heading": "בחירת פורמט",
+    "selectAll": "בחירת הכול",
+    "selectedCount": "נבחרו {{count}}",
+    "includeReason": "לכלול את הסיבה של מירה",
+    "includeReasonHint": "המשפט הקצר שמסביר למה כל מאמר הגיע להזנה שלך. לשמירות עצמאיות אין סיבה כזו.",
+    "formatMarkdown": "רשימת Markdown",
+    "formatMarkdownHint": "רשימה קריאה, מתאימה להערות ולמסמכים.",
+    "formatJson": "JSON",
+    "formatJsonHint": "נתונים מובנים, מתאימים לסקריפטים ולגיליונות אלקטרוניים.",
+    "shareDialogTitle": "ייצוא מאמרים שמורים",
+    "failedTitle": "הייצוא נכשל",
+    "failedMessage": "לא יוצא דבר. נסה שוב.",
+    "docTitle": "מאמרים שמורים",
+    "docExported": "יוצא ב-{{date}}",
+    "docReasonLabel": "למה מירה בחרה בזה",
+    "includeImage": "לכלול קישור לתמונה",
+    "includeImageHint": "קישור לתמונה של כל מאמר, במקום שיש לו תמונה."
+  },
+  "tabExplainer": {
+    "close": "הבנתי",
+    "feed": {
+      "privacy": "הסדר מחושב במכשיר הזה. הרישום של הסיפורים שאתה פותח נשאר במכשיר הזה."
+    },
+    "stories": {
+      "privacy": "הסיפורים שאתה עוקב אחריהם נשמרים במכשיר הזה."
+    },
+    "sourcesLink": "ראה את כל המקורות שמירה קוראת"
+  },
+  "articleMenu": {
+    "openA11y": "פעולות נוספות",
+    "following": "עוקב אחרי הסיפור הזה",
+    "checkFacts": "בדיקת עובדות",
+    "fewerFrom": "פחות מ-{{source}}",
+    "undo": "ביטול",
+    "reportBug": "דיווח על תקלה",
+    "actionFailed": "זה לא עבד. נסה שוב.",
+    "aboutSource": "על המקור הזה",
+    "liveChat": "צ'אט חי",
+    "liveChatSub": "אדם מצוות מירה",
+    "sourceSub": "על {{source}}, או הסתרה מההזנה שלך",
+    "support": "תמיכה",
+    "supportSub": "דיווח על תקלה, צ'אט חי, שאלות נפוצות, הדרכה",
+    "tutorial": "הדרכה",
+    "notPreferred": "לא מועדף",
+    "notPreferredDone": "{{publisher}} מוסתר מההזנה שלך"
+  },
+  "storyExport": {
+    "shareA11y": "ייצוא הסיפור הזה",
+    "shareDialogTitle": "ייצוא סיפור",
+    "includeReasonHint": "המשפט הקצר שמסביר למה כל מאמר הגיע להזנה שלך. לחלק מהמאמרים אולי אין סיבה כזו."
+  },
+  "systemCheck": {
+    "title": "בודקים את הטלפון שלך",
+    "subtitle": "כמה שניות, כדי שמירה תעבוד טוב כאן.",
+    "aiTitle": "בינה מלאכותית במכשיר",
+    "settingsTitle": "בדיקת מערכת",
+    "settingsDescription": "ראה איך מירה פועלת בטלפון הזה ובדוק את חבילת השפה שלך.",
+    "aiCloud": "עדיין לא במכשיר הזה. מירה משתמשת בענן הפרטי.",
+    "liteOff": "מצב לייט כבוי",
+    "liteOn": "מצב לייט פעיל",
+    "phoneSupportedLine": "הטלפון הזה נתמך",
+    "translationFor": "תרגום זמין ל{{language}}",
+    "aiSupported": "נתמך בטלפון הזה"
+  },
+  "feedbackRequest": {
+    "title": "שאלה ממירה",
+    "placeholder": "הקלד את התשובה שלך",
+    "answerLabel": "התשובה שלך",
+    "submit": "מסכים ושולח",
+    "disclaimer": "התשובה שלך נשלחת למירה יחד עם מזהה המשתמש ופרטי המנוי שלך.",
+    "counter": "{{current}} מתוך {{max}} תווים",
+    "thanks": "תודה על התשובה",
+    "alreadyAnswered": "כבר ענית על השאלה הזו",
+    "closed": "השאלה הזו נסגרה",
+    "error": "התשובה לא נשלחה. נסה שוב.",
+    "offline": "אתה לא מחובר. התחבר לאינטרנט ונסה שוב.",
+    "loadError": "השאלה לא נטענה. נסה שוב.",
+    "retry": "נסה שוב",
+    "close": "סגירה",
+    "drawerAnswered": "נענתה",
+    "drawerClosed": "סגורה"
+  },
+  "publicationPage": {
+    "latest": "האחרונים",
+    "noLatest": "אין מאמרים אחרונים מהמקור הזה.",
+    "noTopHeadlines": "אין כרגע כותרות ראשיות מהמקור הזה. נסה את 'האחרונים'.",
+    "notFound": "אין לנו עדיין פרטים נוספים על המקור הזה.",
+    "offlineHint": "התחבר כדי לראות את כל הפרטים",
+    "loadError": "לא הצלחנו לטעון את הפרטים",
+    "newsLoadError": "לא הצלחנו לטעון מאמרים",
+    "websiteA11y": "פתיחת {{host}}",
+    "aboutSourceA11y": "על {{source}}",
+    "history": "היסטוריה",
+    "historyEmpty": "אין ביקורים כאן ב-30 הימים האחרונים.",
+    "openedCount_one": "פתחת את {{publisher}} פעם אחת ב-30 הימים האחרונים.",
+    "openedCount_two": "פתחת את {{publisher}} פעמיים ב-30 הימים האחרונים.",
+    "openedCount_other": "פתחת את {{publisher}} {{count}} פעמים ב-30 הימים האחרונים.",
+    "openedOn": "נפתח ב-{{date}}",
+    "openedToday": "נפתח היום",
+    "openedYesterday": "נפתח אתמול",
+    "supportLine": "דיווח טוב נשמר כשהקוראים תומכים בו.",
+    "visitsLabel": "הביקורים שלך ב-30 הימים האחרונים",
+    "subscribed": "מנוי",
+    "preferred": "מועדף",
+    "notPreferred": "לא מועדף",
+    "preferA11y": "העדף את {{publisher}}",
+    "notPreferA11y": "סמן את {{publisher}} כלא מועדף",
+    "notPreferHint": "מסתיר את הכתבות שלו מהפיד שלך",
+    "includedWith": "כלול עם {{country}}",
+    "includedWithA11y": "מועדף, כלול עם {{country}}",
+    "includedWithHelp": "כלול עם {{country}}. כדי לשנות את זה, הסר את {{country}} במקורות.",
+    "readingScore": "ציון קריאה בטלפון {{score}}/100",
+    "readingScoreA11y": "ציון קריאה בטלפון {{score}} מתוך 100",
+    "readingScoreHint": "פותח את הדוח באתר mera.news, באנגלית."
+  },
+  "nav": {
+    "page": {
+      "stories": "כתבות",
+      "saved": "שמורים",
+      "stats": "פעילות"
+    },
+    "rearrangeA11y": "סדר מחדש את הדפים של {{tab}}",
+    "pillA11y": "{{label}}, {{index}} מתוך {{count}}",
+    "pillNewA11y": "{{label}}, עדכונים חדשים, {{index}} מתוך {{count}}",
+    "arrange": {
+      "hint": "גרור כדי לסדר מחדש. הדף הראשון הוא המקום שבו נפתח {{tab}}.",
+      "moveEarlier": "הזז מוקדם יותר",
+      "moveLater": "הזז מאוחר יותר",
+      "saved": "הסדר נשמר",
+      "removeA11y": "הסר את {{name}}",
+      "addPlaceholder": "הוסף מדינה",
+      "add": "הוסף",
+      "addA11y": "הוסף את {{name}}",
+      "noMatch": "לא נמצאה מדינה עבור {{query}}"
+    },
+    "explainerA11y": "על {{page}}",
+    "learnMore": "למד עוד",
+    "tabNewA11y": "{{label}}, עדכונים חדשים"
+  },
+  "feedShortcuts": {
+    "header": "בזמן שמירה קוראת",
+    "world1": "ראה מה קורה בעולם כרגע",
+    "world2": "הכתבות הגדולות כרגע, אותן לכולם",
+    "country1": "הכותרות המובילות ב-{{country}} היום",
+    "country2": "הכתבות הגדולות ב-{{country}} כרגע",
+    "saved1": "המשך מכתבה ששמרת לזמן אחר",
+    "saved2": "קרא את מה ששמרת לזמן אחר",
+    "stories1": "ראה מה חדש בכתבות שאתה עוקב אחריהן",
+    "stories2": "השלם את הכתבות שאתה עוקב אחריהן",
+    "storiesInvite": "עקוב אחרי כתבה כדי להישאר מעודכן",
+    "tutorials": "מדריכים",
+    "tutorials1": "ראה איך מירה עובדת בכמה שקופיות קצרות"
+  },
+  "interests": {
+    "emptyTitle": "מירה עדיין לא מכירה אותך",
+    "learnAbout": "למד מה נכנס לפרופיל שלך",
+    "backToInterests": "חזרה לפיד שלך",
+    "findingStories": "מירה מחפשת כתבות על העובדה הזו. הראשונות יופיעו כאן בעוד כמה שניות."
+  },
+  "world": {
+    "gathering": "אוספת את החדשות של היום מ-{{country}}. הכתבות הראשונות יופיעו בעוד כמה שניות.",
+    "emptyWindow": "אין כתבות מובילות מ-{{country}} ב-{{hours}} השעות האחרונות.",
+    "emptyWindowWorld": "אין כתבות מובילות ב-{{hours}} השעות האחרונות.",
+    "showWider": "הצג 48 שעות",
+    "offline": "אתה לא מחובר. דפי עולם וחיפוש דורשים חיבור.",
+    "arrange": {
+      "placesNote": "{{country}} מגיע מהמקומות שלך. הסרתו מסתירה את הדף שלו. המקומות שלך נשארים. חפש אותו כאן כדי להחזיר אותו."
+    },
+    "search": {
+      "placeholder": "חפש בכל החדשות",
+      "empty": "חפש חדשות שמירה מצאה ב-48 השעות האחרונות.",
+      "count_one": "כתבה אחת",
+      "count_two": "{{count}} כתבות",
+      "count_other": "{{count}} כתבות",
+      "errorRetry": "לא ניתן לחפש כרגע.",
+      "noMatch": "אין חדשות שתואמות לזה ב-48 השעות האחרונות.",
+      "noMatchTry": "בדוק את האיות, או נסה פחות מילים.",
+      "privacy": "מירה לא מקשרת את החיפושים שלך לחשבון שלך."
+    },
+    "explainer": {
+      "window": "מתג הזמן קובע כמה אחורה הדף מסתכל: 6, 12, 24 או 48 שעות. כל רשימה סופרת רק כתבות שפורסמו בתוך החלון הזה.",
+      "justMath": "זו פשוט מתמטיקה. אין בינה מלאכותית שמדרגת את הדף הזה. כולם רואים את אותן כתבות. הפרסום שמוצג לכל כתבה והסדר תלויים בשפה שלך ובציון הקריאה. כל דיווח אחר נמצא תחת כתבות קשורות."
+    },
+    "homeRow": "רוצה חדשות מהמקום שבו אתה גר?"
+  },
+  "library": {
+    "saved": {
+      "export": "ייצוא",
+      "emptyBody": "הקש על הסימנייה בכל כתבה כדי לשמור אותה כאן. כתבות שמורות נשארות בטלפון הזה עד שתסיר אותן.",
+      "learn": "למד על שמורים",
+      "readLater": "קרא מאוחר יותר",
+      "archive": "ארכיון",
+      "groupTitle": "קבץ לפי",
+      "groupA11y": "קבץ לפי {{group}}",
+      "groupNewest": "תאריך השמירה",
+      "groupPriority": "עדיפות",
+      "groupNoPriority": "בלי עדיפות",
+      "groupOther": "אחר",
+      "emptyArchiveTitle": "עדיין אין פריטים בארכיון",
+      "emptyArchiveBody": "הקש על הסימנייה של כתבה שמורה ובחר ארכיון, או השתמש בתפריט •••. כתבות בארכיון נשארות בטלפון הזה עד שתסיר אותן.",
+      "openArchive": "פתח ארכיון"
+    },
+    "checks": {
+      "emptyTitle": "עדיין אין בדיקות עובדות",
+      "checking": "בודקת את זה עם בודקי עובדות",
+      "count_one": "בדיקת עובדות אחת",
+      "count_two": "{{count}} בדיקות עובדות",
+      "count_other": "{{count}} בדיקות עובדות",
+      "emptyBodyMenu": "בכל כתבה, פתח את תפריט ••• והקש בדיקת עובדות. או בקש ממירה לבדוק טענה. התוצאות יופיעו כאן.",
+      "learn": "למד על בדיקות עובדות",
+      "new": "חדש",
+      "checkedAge": "נבדק {{age}}",
+      "askedAge": "נשאל {{age}}",
+      "moreOrganisations": "+{{count}} נוספים"
+    },
+    "visited": {
+      "emptyTitle": "עדיין אין פרסומים"
+    },
+    "stats": {
+      "share": "שתף",
+      "counted": "נספר בטלפון הזה. שום דבר לא יצא ממנו.",
+      "days": "ימים שקראת",
+      "daysLine": "מתוך {{days}} הימים האחרונים",
+      "followedLine_one": "כתבה אחת במעקב",
+      "followedLine_two": "שתי כתבות במעקב",
+      "followedLine_other": "כתבות במעקב",
+      "fresh": "עד כמה טרי",
+      "freshLine_one": "חצי ממה שפתחת היה בן פחות מ-{{count}} שעה",
+      "freshLine_two": "חצי ממה שפתחת היה בן פחות מ-{{count}} שעות",
+      "freshLine_other": "חצי ממה שפתחת היה בן פחות מ-{{count}} שעות",
+      "languages": "שפות",
+      "now": "עכשיו",
+      "opened": "נפתח במקור",
+      "publications": "פרסומים",
+      "pubsInCountries_one": "פרסום אחד ב-{{count}} מדינה",
+      "pubsInCountries_two": "פרסומים ב-{{count}} מדינות",
+      "pubsInCountries_other": "פרסומים ב-{{count}} מדינות",
+      "savedLine_one": "מאמר נשמר",
+      "savedLine_two": "מאמרים נשמרו",
+      "savedLine_other": "מאמרים נשמרו",
+      "title": "ב-30 הימים האחרונים",
+      "top": "הנפתחים ביותר",
+      "topLine": "ואז {{second}} ו-{{third}}",
+      "topLineOne": "ואז {{second}}",
+      "emptyTitle": "עוד אין מה לספור",
+      "emptyBody": "פתחו מאמרים באתר המקור, שמרו אותם או עקבו אחרי סיפורים, וההיסטוריה של 30 הימים האחרונים תופיע כאן.",
+      "learn": "למדו על הסטטיסטיקה",
+      "freshLineDays_one": "חצי ממה שפתחתם היה צעיר מ-{{count}} יום",
+      "freshLineDays_two": "חצי ממה שפתחתם היה צעיר מ-{{count}} ימים",
+      "freshLineDays_other": "חצי ממה שפתחתם היה צעיר מ-{{count}} ימים",
+      "languagesLine_one": "שפה שקראתם בה",
+      "languagesLine_two": "שפות שקראתם בהן",
+      "languagesLine_other": "שפות שקראתם בהן",
+      "openedLine_one": "מאמר נפתח באתר המקורי שלו",
+      "openedLine_two": "מאמרים נפתחו באתר המקורי שלהם",
+      "openedLine_other": "מאמרים נפתחו באתר המקורי שלהם",
+      "pubInCountries_one": "פרסום ב-{{count}} מדינה",
+      "pubInCountries_two": "פרסום ב-{{count}} מדינות",
+      "pubInCountries_other": "פרסום ב-{{count}} מדינות"
+    },
+    "history": {
+      "colLastRead": "נקרא לאחרונה",
+      "colPublication": "פרסום",
+      "colVisits": "ביקורים",
+      "emptyBody": "כשתפתחו מאמר באתר שלו, הפרסום יופיע כאן, יחד עם מספר הפעמים שחזרתם אליו.",
+      "footnote": "הקישו על אחד כדי לראות מה קראתם בו, ולהירשם לו או לתמוך בו.",
+      "intro": "באתר המקור, ב-30 הימים האחרונים, מהנפוץ ביותר. נשמר במכשיר הזה.",
+      "learn": "למדו על ההיסטוריה",
+      "title": "פרסומים שפתחתם"
+    },
+    "activity": {
+      "supportTitle": "הדיווח שחשוב לכם",
+      "supportBody": "אלה המו\"לים שאתם נשענים עליהם הכי הרבה. חדשות אפשר לקרוא בחינם, אבל דיווח לא נעשה בחינם לעולם. אם תרצו שימשיכו לדווח בשבילכם, שקלו להירשם לאלה שמציעים מנוי. תודה.",
+      "countriesTitle": "היכן אתם קוראים",
+      "countriesHint": "הקישו על מדינה כדי לראות את הפרסומים שלה.",
+      "colCountry": "מדינה",
+      "colArticles": "מאמרים",
+      "logTitle": "מה שפתחתם",
+      "showAllDays": "הצגת כל הימים",
+      "freshIntro": "כמה היה בן כל מאמר כשפתחתם אותו.",
+      "freshNoteAll": "זה מראה כמה טרי היה הסיפור, לא כמה זמן קראתם אותו.",
+      "band": {
+        "hour": "צעיר משעה",
+        "sixHours": "בין שעה ל-6 שעות",
+        "day": "בין 6 ל-24 שעות",
+        "threeDays": "בין יום ל-3 ימים",
+        "older": "ישן יותר"
+      },
+      "allPublications_one": "{{count}} פרסום שפתחתם",
+      "allPublications_two": "כל {{count}} הפרסומים שפתחתם",
+      "allPublications_other": "כל {{count}} הפרסומים שפתחתם",
+      "visits_one": "{{count}} ביקור",
+      "visits_two": "{{count}} ביקורים",
+      "visits_other": "{{count}} ביקורים",
+      "articles_one": "{{count}} מאמר",
+      "articles_two": "{{count}} מאמרים",
+      "articles_other": "{{count}} מאמרים",
+      "languagesIntro_one": "{{count}} שפה במה שפתחתם ב-30 הימים האחרונים. הקישו עליה כדי לראות את המאמרים האלה.",
+      "languagesIntro_two": "{{count}} שפות במה שפתחתם ב-30 הימים האחרונים. הקישו על אחת כדי לראות את המאמרים האלה.",
+      "languagesIntro_other": "{{count}} שפות במה שפתחתם ב-30 הימים האחרונים. הקישו על אחת כדי לראות את המאמרים האלה.",
+      "logIntro_one": "{{count}} מאמר באתר המקור ב-30 הימים האחרונים. הקישו על יום כדי לראות רק אותו.",
+      "logIntro_two": "{{count}} מאמרים באתר המקור ב-30 הימים האחרונים. הקישו על יום כדי לראות רק אותו.",
+      "logIntro_other": "{{count}} מאמרים באתר המקור ב-30 הימים האחרונים. הקישו על יום כדי לראות רק אותו.",
+      "freshNote_one": "נספר {{sampled}} מתוך {{count}} מאמר שלכם, ל-{{missing}} האחרים לא היה זמן פרסום. זה מראה כמה טרי היה הסיפור, לא כמה זמן קראתם אותו.",
+      "freshNote_two": "נספרו {{sampled}} מתוך {{count}} מאמרים שלכם, ל-{{missing}} האחרים לא היה זמן פרסום. זה מראה כמה טרי היה הסיפור, לא כמה זמן קראתם אותו.",
+      "freshNote_other": "נספרו {{sampled}} מתוך {{count}} מאמרים שלכם, ל-{{missing}} האחרים לא היה זמן פרסום. זה מראה כמה טרי היה הסיפור, לא כמה זמן קראתם אותו."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "עובדות",
+      "places": "מקומות",
+      "sources": "מקורות",
+      "viewAll": "הצגת כל {{count}}",
+      "factsEmpty": "עדיין אין כלום. ספרו למירה על החיים שלכם והם יופיעו כאן.",
+      "placesEmpty": "עדיין אין מקומות",
+      "addCity": "הוספת עיר",
+      "sourcesEmpty": "לא שונה כלום. מירה מתייחסת לכל מקור באותה צורה.",
+      "adjusted_one": "{{count}} שונה",
+      "adjusted_two": "{{count}} שונו",
+      "adjusted_other": "{{count}} שונו",
+      "changes": "שינויים בפרופיל שלכם",
+      "subtitle": "מה מירה יודעת עליכם. זה נשמר במכשיר הזה.",
+      "topicCount_one": "{{count}} נושא",
+      "topicCount_two": "{{count}} נושאים",
+      "topicCount_other": "{{count}} נושאים"
+    },
+    "sources": {
+      "title": "מקורות",
+      "find": "חפשו פרסום או מדינה",
+      "footnote": "הקישו על אחד כדי לשנות אותו. \"לא מועדף\" בתפריט ••• של מאמר מופיע גם כאן.",
+      "empty": "עוד לא בחרתם מקורות. חפשו פרסום כדי להעדיף אותו או להסתיר אותו מהפיד שלכם. \"לא מועדף\" בתפריט ••• של מאמר מופיע גם כאן.",
+      "countryCleared": "{{country}} כבר לא מועדפת",
+      "saveError": "לא הצלחנו לשמור את זה. נסו שוב.",
+      "addedFromLink": "נוסף למקורות המועדפים שלכם",
+      "addFromLinkFailed": "לא הצלחנו להוסיף את הפרסום. מצאו אותו במקורות במקום."
+    },
+    "settings": {
+      "yourPlan": "התוכנית שלכם",
+      "usageOffline": "השימוש מוצג כשאתם מחוברים",
+      "appLock": "נעילת אפליקציה",
+      "backupOff": "גיבוי כבוי",
+      "backupOn": "גיבוי פעיל",
+      "developer": "מפתחים",
+      "developerHint": "מציג את Observability ואת הגרסה בשורת הגרסה.",
+      "developerMode": "מצב מפתח",
+      "developerOn": "מצב מפתח פעיל",
+      "groupGeneral": "כללי",
+      "groupPrivacy": "פרטיות ואבטחה",
+      "observabilityHint": "מה מאגר הנתונים במכשיר מחזיק, לצורך איתור תקלות",
+      "off": "כבוי",
+      "on": "פעיל",
+      "onThisPhone": "במכשיר הזה",
+      "privateCloud": "ענן פרטי",
+      "signedInPhone": "מחובר עם המכשיר הזה",
+      "version": "גרסה {{version}} · Mera Labs B.V.",
+      "yourData": "הנתונים שלכם",
+      "readingToday": "הקריאה של מירה היום",
+      "readingUsed": "נוצל {{percent}}",
+      "readingDone": "הסתיים להיום",
+      "resetsTodayAt": "מתאפס היום בשעה {{time}}",
+      "resetsTomorrowAt": "מתאפס מחר בשעה {{time}}",
+      "lastUpdated": "עודכן לאחרונה {{time}}",
+      "newPlanApplies": "התוכנית החדשה שלכם נכנסת לתוקף עכשיו.",
+      "restorePurchases": "שחזור רכישות",
+      "processingMode": "מצב עיבוד",
+      "unlimited": "ללא הגבלה",
+      "onThisPhoneCloudChat": "בטלפון הזה + צ'אט בענן"
+    },
+    "notifications": {
+      "push": "התראות דחיפה",
+      "when": "מתי מירה יכולה לשלוח לך התראה",
+      "offLine": "מירה לא תשלח לך כלום. הפעל את זה כדי לבחור מתי היא יכולה.",
+      "zeroTimes": "בחר שעה, אחרת מירה לא תשלח הודעות."
+    },
+    "fact": {
+      "places": {
+        "about": "מקומות",
+        "notSet": "עדיין לא הוגדר",
+        "addCountry": "הוסף מדינה",
+        "anywhere": "בכל מקום",
+        "remove": "הסר את {{place}}",
+        "search": "חפש מדינות",
+        "noCountry": "לא נמצאה מדינה",
+        "blocs": {
+          "EU": "האיחוד האירופי",
+          "EEA": "האזור הכלכלי האירופי",
+          "EFTA": "אגודת הסחר החופשי האירופית",
+          "UK": "בריטניה",
+          "Europe": "אירופה",
+          "Asia": "אסיה",
+          "Africa": "אפריקה",
+          "North America": "צפון אמריקה",
+          "South America": "דרום אמריקה",
+          "Oceania": "אוקיאניה",
+          "Antarctica": "אנטארקטיקה"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "אני רוצה עוד חדשות על",
+      "addHome": "הוסף את המקום שבו אני גר"
+    },
+    "askNews": "יש לי שאלה על החדשות",
+    "interest": {
+      "change": "שנה את העובדה הזו",
+      "remove": "הסר את העובדה הזו"
+    },
+    "stories": {
+      "follow": "עקוב אחרי סיפור",
+      "name": "אני רוצה להמשיך לעקוב אחרי סיפור"
+    },
+    "world": {
+      "family": "מקום שאכפת לי ממנו הוא",
+      "behind": "מה עומד מאחורי כותרת שראיתי?"
+    },
+    "checks": {
+      "claim": "בדוק טענה",
+      "quote": "האם הציטוט הזה אמיתי?"
+    },
+    "library": {
+      "likeToRead": "אני אוהב לקרוא על"
+    },
+    "facts": {
+      "change": "שנה את העובדות שלי",
+      "remove": "הסר עובדה"
+    },
+    "sources": {
+      "whoBehind": "מי עומד מאחורי פרסום?",
+      "whatFollow": "אני אוהב לקרוא על"
+    },
+    "settings": {
+      "whatCanYouDo": "מה אתה יכולה לעשות?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "העבר לפינה הימנית העליונה",
+    "moveTopRight": "העבר לפינה השמאלית העליונה",
+    "moveBottomLeft": "העבר לפינה הימנית התחתונה",
+    "moveBottomRight": "העבר לפינה השמאלית התחתונה",
+    "answerReady": "מירה, יש תשובה",
+    "tooltipNew": "ספר למירה עליך",
+    "working": "מירה עובדת על הבקשה שלך",
+    "tooltipStories": "הקש כאן כדי לעקוב אחרי סיפור"
+  },
+  "meraIntro": {
+    "feed": "אתה בפיד שלך. ספר לי מה משפיע עליך, שם משהו שתרצה לעקוב אחריו, או שאל אותי כל דבר על החדשות.",
+    "interest": "הדף הזה מציג אחת מהעובדות שלך. אפשר לשנות אותה או להסיר אותה כאן.",
+    "world": "שאל אותי על כותרת, או ספר לי על מדינה שממנה אתה רוצה חדשות.",
+    "checks": "ספר לי על טענה שראית ואבדוק אותה באינטרנט.",
+    "checksNoWeb": "חיפוש ברשת בצ'אט כבוי, לכן אני לא יכולה לבדוק טענות כרגע. אפשר להפעיל אותו בהגדרות.",
+    "library": "שאל אותי על כל דבר בחדשות, או ספר לי מה תרצה לעקוב אחריו.",
+    "facts": "אתה צופה בעובדות שלך. מה תרצה לשנות?",
+    "sources": "שאל אותי על פרסום, או ספר לי מה תרצה לעקוב אחריו.",
+    "settings": "שאל אותי מה אני יכולה לעשות, או איך מירה מטפלת במידע שלך.",
+    "onDevice": {
+      "feed": "אתה בפיד שלך. ספר לי מה אתה אוהב לעקוב אחריו, ואני אכוון מה מופיע כאן.",
+      "library": "ספר לי מה אתה אוהב לקרוא, ואזכור את זה לפיד שלך.",
+      "world": "ספר לי אילו מקומות חשובים לך, ואזכור אותם לפיד שלך.",
+      "sources": "ספר לי מה אתה עוקב אחריו, ואזכור את זה לפיד שלך."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "שנה את העובדה שלי \"{{statement}}\" ל ",
+    "removeInterest": "הסר את העובדה שלי \"{{statement}}\"",
+    "followStory": "עדכן אותי על "
+  },
+  "appLock": {
+    "forgot": "שכחת את הקוד? היכנס שוב וקבע קוד חדש.",
+    "intro": "בקש קוד בכל פעם שמירה נפתחת בטלפון הזה."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "חדשות שנבחרו עבורך מתוך העובדות שמירה יודעת עליך. בכל כרטיס מופיע איזו עובדה הביאה אותו ולמה הוא כאן.",
+      "p2": "פיד רציף מציג את כל הסיפורים ברשימה אחת. פיד לפי נושאים מקבץ את אותם סיפורים לפי עובדה. סיפורים כולל את אלה שאתה עוקב אחריהם."
+    },
+    "stories": {
+      "p1": "סיפורים שבחרת לעקוב אחריהם. כל אחד מהם ממשיך לאסוף כתבות חדשות ככל שהוא מתפתח, ומציג מה חדש מאז הפעם האחרונה שצפית בו.",
+      "p2": "עקוב אחרי סיפור מכפתור מירה או מכתבה. אפשר להפסיק לעקוב בכל רגע מכאן."
+    }
+  },
+  "gate": {
+    "noEmailBody": "משהו השתבש בכניסה בטלפון הזה. פנה לתמיכה, או אפס את הטלפון והיכנס שוב.",
+    "noEmailTitle": "יש בעיה בחשבון שלך",
+    "contactSupport": "פנה לתמיכה",
+    "resetPhone": "אפס את הטלפון והיכנס שוב",
+    "resetTitle": "לאפס את הטלפון?",
+    "resetBody": "הפעולה הזו מנתקת אותך ומוחקת את הנתונים של מירה בטלפון הזה, כולל מה שסיפרת למירה. החשבון שלך לא נמחק, ומודלי ה-AI שהורדו נשארים. אם אתה משתמש בגיבוי, קוד השחזור שלך יחזיר את הנתונים.",
+    "resetConfirm": "איפוס",
+    "signIn": "היכנס עם הטלפון הזה",
+    "signInBody": "משהו השתבש בכניסה בטלפון הזה. הנתונים שלך כאן בטוחים. היכנס שוב, או פנה לתמיכה."
+  },
+  "relatedSort": {
+    "relevance": "התאמה הטובה ביותר",
+    "oldest": "הישנים ביותר קודם",
+    "newest": "החדשים ביותר קודם"
+  },
+  "kevChat": {
+    "askIntent": "מה תרצה לעשות?",
+    "askFact": "לאיזו עובדה אתה מתכוון?",
+    "askTopic": "לאיזה נושא אתה מתכוון?",
+    "persona": {
+      "share": "הוסף את זה כעובדה חדשה",
+      "remove": "הסר עובדה שמורה",
+      "correct": "עדכן עובדה שמורה",
+      "chat": "סתם לדבר"
+    },
+    "card": {
+      "agree": "החל את השינוי",
+      "decline": "השאר כמו שזה"
+    },
+    "article": {
+      "answer": "ענה על שאלה",
+      "follow": "עקוב אחרי הסיפור הזה",
+      "less": "הצג פחות כאלה",
+      "more": "הצג יותר כאלה",
+      "mute": "סמן את הפרסום הזה כלא מועדף"
+    },
+    "follow": {
+      "follow": "עקוב אחרי סיפור",
+      "other": "לשאול משהו אחר"
+    },
+    "reply": {
+      "pickOnCard": "הקישו על האפשרות שאתם רוצים בכרטיס.",
+      "saveFailed": "לא הצלחתי להבין את זה. אפשר לומר את זה בדרך אחרת?",
+      "alreadyKnown": "זה כבר נמצא בפרופיל שלכם.",
+      "removeCard": "הקישו על הסר כדי לאשר, או על השאר כדי להשאיר.",
+      "notFound": "לא מצאתי את זה בפרופיל שלכם.",
+      "applied": "בוצע.",
+      "cancelled": "בסדר, השארתי את זה כמו שהוא.",
+      "ack": "בכל עת.",
+      "chat": "מצטערת, לא הצלחתי לענות על זה בטלפון הזה. נסו לשאול בדרך אחרת.",
+      "followFailed": "איזו כתבה תרצו לעקוב אחריה?",
+      "changeCard": "הקישו על הכרטיס כדי לאשר את השינוי."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "ייצוא בדיקות עובדות",
+    "step1Heading": "בחרו בדיקות עובדות",
+    "includeIntro": "כל ייצוא כולל תמיד את הכותרת, את המקור, קישור לכתבה ואת הדירוג של כל בודק עובדות עם הקישור שלו.",
+    "includeClaimsHint": "כל טענה עם ההערכה שלה.",
+    "includeSummary": "הסיכום של מירה בבינה מלאכותית",
+    "includeSummaryHint": "מסומן בקובץ כנכתב בידי בינה מלאכותית.",
+    "includeSourcesHint": "כל קישור שהחיפוש השתמש בו.",
+    "stillChecking": "עדיין בודקים",
+    "shareDialogTitle": "ייצוא בדיקות עובדות"
+  },
+  "chatSample": {
+    "profileLabel": "פרופיל לדוגמה",
+    "storiesLabel": "כתבות לדוגמה"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "אלגוריתם הפיד",
+    "intro": "בחרו איך כתבות חדשות מצטרפות לפיד שלכם. אחרי שינוי, הפיד מתחיל מחדש מהראש.",
+    "autoTitle": "הוספת כתבות חדשות כשהן מגיעות",
+    "autoHint": "פעיל: כתבות חדשות מצטרפות לפיד מתחת למה שאתם קוראים. כבוי: הן ממתינות עד שתקישו על כפתור הכתבות החדשות או תרעננו."
+  },
+  "browser": {
+    "close": "סגירה",
+    "back": "חזרה",
+    "more": "אפשרויות נוספות",
+    "secure": "חיבור מאובטח",
+    "state": {
+      "translating": "מתרגם ל-{{language}}",
+      "cookiesRejected": "עוגיות נדחו באתר הזה",
+      "cookiesAccepted": "עוגיות התקבלו באתר הזה",
+      "packMissing": "הדף הזה בשפת {{source}}. הורידו את {{target}} לטלפון הזה כדי לתרגם אותו.",
+      "get": "הורדה",
+      "needsIos18": "תרגום דפים דורש iOS 18.",
+      "cannotTranslate": "אי אפשר לתרגם את הדף הזה בטלפון הזה.",
+      "popupBlocked": "נחסם חלון קופץ",
+      "googleHandoff": "כניסה עם Google נפתחת בדפדפן. ייתכן שתצטרכו להתחבר שוב כאן.",
+      "loadError": "הדף לא נטען.",
+      "retry": "נסו שוב"
+    },
+    "resume": {
+      "prompt": "סיימתם להירשם?",
+      "reload": "טעינה מחדש"
+    },
+    "menu": {
+      "reload": "טעינה מחדש",
+      "openInBrowser": "פתיחה בדפדפן",
+      "share": "שיתוף",
+      "cookiesHere": "הודעות עוגיות כאן",
+      "deleteSiteData": "מחיקת הנתונים של האתר הזה",
+      "siteDataDeleted": "נתוני האתר נמחקו",
+      "keptSubscribed": "נשמר כי אתם מנויים ל-{{publication}}",
+      "keptPreferred": "נשמר כי אתם מעדיפים את {{publication}}",
+      "cleared": "יימחק כשתסגרו את הדף הזה",
+      "shared": "הטלפון הזה לא יכול להפריד בין אתרים, ולכן נתוני האתרים משותפים",
+      "deleteSiteTitle": "למחוק את נתוני האתר הזה?",
+      "deleteSiteBody": "תצאו מהחשבון שלכם ב-{{site}}."
+    },
+    "cookies": {
+      "title": "הודעות עוגיות",
+      "useDefault": "השתמשו בברירת המחדל שלי",
+      "off": "השאירו לי לבחור",
+      "reject": "דחיית עוגיות אופציונליות",
+      "accept": "קבלת כל העוגיות"
+    },
+    "settings": {
+      "title": "דפדפן",
+      "rowSubtitle": "הודעות עוגיות ונתוני אתרים",
+      "keepNote": "מירה ניוז שומרת כניסות רק לאתרים שאתם מנויים להם או מעדיפים. אתרים אחרים נמחקים כשתסגרו את הדף.",
+      "deleteAll": "מחיקת כל נתוני האתרים",
+      "deleteAllConfirm": "למחוק את כל נתוני האתרים? תצאו מהחשבון שלכם בכל אתר.",
+      "deleteAllDone": "כל נתוני האתרים נמחקו",
+      "delete": "מחיקה",
+      "cancel": "ביטול",
+      "gpc": "לבקש מאתרים לא למכור או לשתף את המידע שלי",
+      "protectPermissions": "חסימת מיקום, מצלמה ומיקרופון",
+      "protectMotion": "חסימת חיישני תנועה",
+      "protectAsk": "לשאול לפני שדף פותח אפליקציה אחרת",
+      "protectDialogs": "הגבלת הודעות חוזרות מדפים",
+      "protectHttps": "תמיד להשתמש בחיבורים מאובטחים"
+    },
+    "lang": {
+      "title": "הצגת הדף הזה ב-",
+      "original": "מקורי",
+      "notOnPhone": "עדיין לא בטלפון הזה",
+      "getting": "מורידים את {{language}} לטלפון הזה",
+      "chipLabel": "שפת הדף: {{language}}. שינוי שפה",
+      "getFailed": "{{language}} לא ירדה. נסו שוב."
+    },
+    "languages": {
+      "row": "שפות הדף",
+      "statement": "דפים בשפות האלה מתורגמים בטלפון הזה.",
+      "onPhone": "בטלפון הזה",
+      "getting": "מורידים…",
+      "get": "הורדה",
+      "downloadAll": "הורדת כל השפות · {{size}}",
+      "delete": "מחיקת {{language}}",
+      "getA11y": "הורדת {{language}}"
+    },
+    "bar": {
+      "translating": "מתרגם"
+    },
+    "ask": {
+      "appStore": "הדף הזה רוצה לפתוח את App Store.",
+      "googlePlay": "הדף הזה רוצה לפתוח את Google Play.",
+      "whatsapp": "הדף הזה רוצה לפתוח את WhatsApp.",
+      "phone": "הדף הזה רוצה לבצע שיחת טלפון.",
+      "messages": "הדף הזה רוצה לשלוח הודעת טקסט.",
+      "email": "הדף הזה רוצה לפתוח את אפליקציית האימייל שלכם.",
+      "payment": "הדף הזה רוצה לפתוח אפליקציית תשלום.",
+      "app": "הדף הזה רוצה לפתוח אפליקציה אחרת.",
+      "download": "הדף הזה רוצה להוריד קובץ.",
+      "open": "פתיחה",
+      "downloadButton": "הורדה",
+      "signIn": "הדף הזה רוצה להתחבר אליך עם Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "מוריד את {{language}}",
+    "gettingAll": "מוריד שפות · {{done}}/{{total}}",
+    "ready": "{{language}} מוכנה",
+    "allReady": "כל השפות מוכנות",
+    "failed": "ההורדה של {{language}} נכשלה"
+  }
+}

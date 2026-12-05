@@ -1,1 +1,3419 @@
-{}
+{
+  "common": {
+    "offlineBannerOffline": "Du er offline. Viser gemte nyheder, og vi prøver igen.",
+    "offlineBannerInternetDown": "Ingen internetforbindelse. Viser gemte nyheder, og vi prøver igen.",
+    "offlineBannerServerDown": "Langsom eller ingen forbindelse til Mera. Viser gemte nyheder, og vi prøver igen.",
+    "home": "Hjem",
+    "beta": "Beta",
+    "cancel": "Annuller",
+    "delete": "Slet",
+    "save": "Gem",
+    "back": "Tilbage",
+    "loading": "Indlæser...",
+    "tryAgain": "Prøv igen",
+    "next": "Næste",
+    "done": "Færdig",
+    "retry": "Prøv igen",
+    "ok": "OK",
+    "goBack": "Gå tilbage",
+    "articles": "Artikler",
+    "saving": "Gemmer...",
+    "copy": "Kopiér",
+    "today": "I dag",
+    "yesterday": "I går",
+    "dontAskAgain": "Spørg ikke igen"
+  },
+  "auth": {
+    "faq": "Ofte stillede spørgsmål",
+    "identitySwitchFailedTitle": "Vi kunne ikke skifte konto færdigt",
+    "identitySwitchFailedBody": "En anden kontos data ligger stadig på denne enhed. Mera skal slette den, før du kan gå videre, og det lykkedes ikke denne gang.",
+    "identitySwitchFailedWhy": "Der er endnu intet slettet. Dataene tilhører den anden konto, og sletning fjerner dem fra telefonen for altid, medmindre kontoen har en backup. Din konto starter forfra, når enheden er ryddet.",
+    "identitySwitchFailedExhausted": "Det virker stadig ikke. Log ud og start forfra for at rydde enheden.",
+    "identitySwitchRetry": "Prøv igen",
+    "identitySwitchSignOut": "Log ud og start forfra",
+    "deviceSignInWorking": "Logger dig ind",
+    "deviceSignInFailed": "Noget gik galt. Prøv igen.",
+    "deviceSignInDenied": "Vi kunne ikke bekræfte denne enhed. Prøv igen.",
+    "tryAgain": "Prøv igen",
+    "continue": "Fortsæt",
+    "sourceCode": "Kildekode",
+    "differentAccount": {
+      "title": "Log ind med denne telefon?",
+      "continue": "Fjern og fortsæt",
+      "useEmail": "Behold min konto",
+      "bodyGeneric": "Vi sletter alt, Mera gemmer på denne telefon for denne konto. Selve kontoen slettes ikke. Er du sikker?"
+    },
+    "track": {
+      "beforeYouStart": "Før du begynder",
+      "chooseLanguage": "Vælg dit sprog",
+      "notHereBody": "Download sprogpakken, eller brug et af de sprog, der allerede findes her.",
+      "notHereTitle": "{{language}} findes ikke på telefonen endnu",
+      "gettingReadyAndroid": "Downloader nu. Hold Mera åben, det tager et øjeblik.",
+      "downloadFailedBody": "Downloadet blev ikke færdigt. Tjek din forbindelse og prøv igen."
+    },
+    "phoneCheckTemporary": "Vi kunne ikke tjekke denne telefon lige nu. Prøv igen om et minut.",
+    "phoneUnsupportedAndroid": "Mera har brug for Google Play på denne telefon for at logge dig ind. Telefoner uden det understøttes ikke.",
+    "phoneUnsupportedIos": "Denne iPhone kan ikke bruge telefonlogin.",
+    "supportedPhones": "Understøttede telefoner",
+    "phoneNotSupported": "Denne telefon understøttes ikke",
+    "deviceNotBound": "Denne telefon er ikke knyttet til din konto. Gå tilbage for at kontakte support, eller nulstil denne telefon.",
+    "firstLaunch": {
+      "iosBanner": "Tryk på Download og vent, til det er færdigt.",
+      "disclaimerBody": "Hej, jeg er Mera, og jeg finder de nyheder, der betyder noget for dig, mens dine private data bliver på din telefon.",
+      "disclaimerTerms": "Ved at trykke på Jeg accepterer, godkender du Brugsvilkår og Privatlivspolitik.",
+      "agree": "Jeg accepterer",
+      "privacy": "Privatlivspolitik",
+      "terms": "Brugsvilkår",
+      "faq": "Ofte stillede spørgsmål",
+      "deviceId": "Telefonens ID bruges til at holde din konto sikker."
+    }
+  },
+  "account": {
+    "contactSupport": "Kontakt support"
+  },
+  "subscription": {
+    "viewPlans": "Se abonnementer",
+    "managePlan": "Administrér abonnement",
+    "activatedTitle": "{{plan}} er aktiv",
+    "activatedBody": "Dit personlige feed, dit overblik, de historier du følger og chatten er klar.",
+    "planPromo": "Kampagne",
+    "planStarter": "Starter",
+    "planIndividual": "Individuel",
+    "planProfessional": "Professionel",
+    "renewsOn": "Fornyes den",
+    "expiresOn": "Udløber den",
+    "perMonth": "/måned",
+    "lifetime": "Livstid",
+    "customerCenter": "Administrér / annullér abonnement",
+    "freePlan": "Gratis abonnement",
+    "active": "Aktiv",
+    "planPending": "{{plan}} · aktiveres",
+    "analysedForYou": "Læst af Mera",
+    "available24h": "Tilgængelig, seneste 24 timer",
+    "discarded": "Fravalgt",
+    "promoEndsNoRenew": "Kampagneadgang · slutter {{date}}, fornyes ikke",
+    "relevantSoFar": "Relevant indtil nu",
+    "billedAppStore": "Faktureres via App Store. Du kan annullere når som helst på din Apple-konto.",
+    "billedPlayStore": "Faktureres via Google Play. Du kan annullere når som helst på din Google-konto.",
+    "confirmingTitle": "Bekræfter dit køb",
+    "confirmingBody": "Det tager normalt nogle sekunder. Du kan blive her.",
+    "confirmTimeoutTitle": "Vi kunne ikke bekræfte dit køb endnu",
+    "confirmTimeoutBody": "Hvis du har betalt, kontakt support, så ordner vi det.",
+    "checkAgain": "Tjek igen",
+    "invoicesAppStore": "Mera kan ikke sende dig e-mails, så Apple sender dine kvitteringer og fakturaer til e-mailen på din Apple-konto.",
+    "invoicesPlayStore": "Mera kan ikke sende dig e-mails, så Google Play sender dine kvitteringer til e-mailen på din Google-konto.",
+    "planBack": "Dit abonnement er tilbage.",
+    "restoreNoneApple": "Vi fandt intet abonnement på denne Apple-konto.",
+    "restoreNoneGoogle": "Vi fandt intet abonnement på denne Google-konto.",
+    "restoreFailedAppStore": "Kunne ikke nå App Store. Prøv igen.",
+    "restoreFailedPlayStore": "Kunne ikke nå Google Play. Prøv igen.",
+    "redeemCode": "Indløs en kode"
+  },
+  "feed": {
+    "allCaughtUp": "Du har set alt, der betyder noget for dig.",
+    "pullDownToRetry": "Træk ned for at prøve igen",
+    "offlineCached": "Offline: viser gemt indhold",
+    "newBadge": "NYT",
+    "newsCluster": "Nyhedsgruppe",
+    "justNow": "Lige nu",
+    "minutesAgo": "{{count}} min. siden",
+    "hoursAgo": "{{count}} t. siden",
+    "daysAgo": "{{count}} d. siden",
+    "mindfulness": [
+      "Tid til at lægge telefonen væk.",
+      "Tag nogle dybe vejrtrækninger.",
+      "Tag en pause fra skærmen et øjeblik.",
+      "Stræk kroppen og løsn musklerne.",
+      "Overvej at lukke appen og komme ud.",
+      "Drik noget vand og hold dig hydreret.",
+      "Giv øjnene en pause fra telefonen.",
+      "Ring til en, du holder af.",
+      "Læg telefonen fra dig og lav noget kreativt.",
+      "Øv dig i taknemmelighed for i dag.",
+      "Tid til en skærmpause.",
+      "Lyt til din yndlingsmusik.",
+      "Måske er det tid til at lægge telefonen til side.",
+      "Bevæg kroppen, som det føles godt.",
+      "Telefonen er der senere. Vær til stede nu."
+    ],
+    "processing": {
+      "stages": {
+        "fetching": {
+          "headlines": [
+            "Henter dagens artikler til din telefon…",
+            "Gør dagens historier klar til dig…"
+          ],
+          "amberSubline": "Hold venligst denne skærm åben."
+        },
+        "downloading": {
+          "headlines": [
+            "Henter dagens artikler ned på din telefon.",
+            "Artiklerne kommer først til din telefon, før noget udvælges til dig."
+          ]
+        },
+        "grouping": {
+          "headlines": [
+            "Den samme historie optræder ofte et dusin steder samtidig.",
+            "Vi vælger én version af hver historie, så dit feed ikke bliver gentagende."
+          ]
+        },
+        "preparing": {
+          "headlines": [
+            "Vi sorterer dit feed.",
+            "Næsten færdig. De første kort vises af sig selv."
+          ]
+        }
+      },
+      "stageLabels": {
+        "fetching": "Finder dagens nyheder",
+        "downloading": "Downloader artikler",
+        "grouping": "Grupperer dublerede historier",
+        "analysing": "Analyserer relevans",
+        "summarising": "Skriver dine begrundelser",
+        "preparing": "Klargør dit feed"
+      },
+      "downloadProgress": "{{done}} af {{total}} artikler downloadet",
+      "chunks": {
+        "ready": "{{ready}} af {{total}} analysebatches færdige"
+      },
+      "stageA11y": "Trin {{index}} af {{total}}: {{name}}",
+      "readingProgress": "Læser {{done}} af {{total}} for dig",
+      "onDeviceReading": "Mera læser nyhederne på denne telefon.",
+      "writingReasons": "Skriver en kort note til hver relevant historie."
+    },
+    "syncToast": {
+      "relevanceTitle": "Beregner relevans",
+      "reasonsTitle": "Skriver begrundelser til dig",
+      "onDeviceTitle": "Scorer på din telefon",
+      "completedTitle": "Alt er klar",
+      "completedMessage": "Dit feed er klar"
+    },
+    "analysingProgress": "Analyserer {{done}} af {{total}} artikler",
+    "statsPublishedPending_one": "{{formatted}} artikel blev udgivet inden for de sidste 24 timer.",
+    "statsPublishedPending_other": "{{formatted}} artikler blev udgivet inden for de sidste 24 timer.",
+    "statsPublished_one": "{{formatted}} artikel blev udgivet inden for de sidste 24 timer,",
+    "statsPublished_other": "{{formatted}} artikler blev udgivet inden for de sidste 24 timer,",
+    "statsAnalysed_one": "{{formatted}} blev analyseret til dig,",
+    "statsAnalysed_other": "{{formatted}} blev analyseret til dig,",
+    "statsRead_one": "og du har læst {{formatted}}.",
+    "statsRead_other": "og du har læst {{formatted}}.",
+    "loadingA11y": "Indlæser dit feed",
+    "reasonWritingA11y": "begrundelse skrives",
+    "findingStories": "Finder dine historier",
+    "findingStoriesBody": "De vises her, så snart de er klar",
+    "processingOffline": "Du er offline. Dine historier kommer, når du er online igen.",
+    "forYouTitle": "Til dig",
+    "newStoriesBelowA11y": "Nye historier nedenfor",
+    "noFactsBody": "Tryk på Mera-knappen og fortæl om dit liv. Så finder den de nyheder, der påvirker dig.",
+    "noteWait": "Vent venligst, mens Mera skriver begrundelsen.",
+    "opened": "Åbnet",
+    "statsSyncAnalysing_one": "{{formatted}} artikel analyseres til dig,",
+    "statsSyncAnalysing_other": "{{formatted}} artikler analyseres til dig,",
+    "statsSyncFrom_one": "fra {{formatted}} udgivet inden for de sidste 24 timer.",
+    "statsSyncFrom_other": "fra {{formatted}} udgivet inden for de sidste 24 timer.",
+    "statsZeroFetched": "Mera kunne ikke hente nogen artikler endnu. Den prøver igen. Hvis det bliver ved, så kontakt support.",
+    "statsZeroAnalysedTail": "men Mera kunne ikke analysere nogen til dig endnu. Den prøver igen. Hvis det bliver ved, så kontakt support.",
+    "statsZeroRelevantTail": "men ingen ser relevante ud endnu. Gennemgå din profil eller kontakt support.",
+    "view": {
+      "a11y": "Visning: {{view}}. Skift visning",
+      "continuous": "Løbende feed",
+      "sectioned": "Opdelt feed",
+      "title": "Visning"
+    },
+    "syncFailed": {
+      "start": "Vi kunne ikke begynde at opdatere dit feed. Træk nedad for at prøve igen.",
+      "fetch": "Vi kunne ikke lede efter nye artikler. Træk nedad for at prøve igen.",
+      "check": "Vi fandt nye artikler, men kunne ikke se, hvilke der er nye. Træk nedad for at prøve igen.",
+      "download": "Vi fandt nye artikler, men kunne ikke hente dem. Træk nedad for at prøve igen.",
+      "score": "Vi hentede nye artikler, men kunne ikke finde ud af, hvilke der betyder noget for dig. Træk nedad for at prøve igen.",
+      "storage": "Vi hentede nye artikler, men kunne ikke gemme dem på din telefon. Træk nedad for at prøve igen.",
+      "session": "Vi kunne ikke opdatere dit feed, fordi din session er udløbet. Log ind igen for at fortsætte."
+    },
+    "notRead": {
+      "line": "Mera har ikke læst dette endnu.",
+      "a11y": "Endnu ikke læst af Mera",
+      "divider": "Det er alt, Mera har udvalgt. Nedenfor er artikler, Mera endnu ikke har læst.",
+      "heldToday": "Mera har ikke læst dette, fordi dagens læsning er brugt op. Mera læser igen i dag kl. {{time}}.",
+      "heldTomorrow": "Mera har ikke læst dette, fordi dagens læsning er brugt op. Mera læser igen i morgen kl. {{time}}.",
+      "upgradeTitle_one": "{{formatted}} artikel, som Mera ikke har læst",
+      "upgradeTitle_other": "{{formatted}} artikler, som Mera ikke har læst",
+      "upgradeBodyStarter_one": "Starter læser {{count}} gang mindre end Individual hver dag.",
+      "upgradeBodyStarter_other": "Starter læser {{count}} gange mindre end Individual hver dag.",
+      "upgradeBodyIndividual_one": "Professional læser {{count}} gang mere hver dag.",
+      "upgradeBodyIndividual_other": "Professional læser {{count}} gange mere hver dag."
+    },
+    "show": {
+      "title": "Vis",
+      "all": "Alle",
+      "picks": "Meras udvalg",
+      "unread": "Ikke læst af Mera",
+      "a11y": "Viser {{show}}",
+      "sectionedNote": "Findes i den løbende visning",
+      "announce_one": "Viser {{show}}, {{formatted}} artikel",
+      "announce_other": "Viser {{show}}, {{formatted}} artikler",
+      "emptyPicks": "Mera har endnu ikke valgt noget til dig.",
+      "emptyUnread": "Mera har læst alt her.",
+      "showAll": "Vis alle artikler",
+      "discarded": "Kasseret af Mera",
+      "emptyDiscarded": "Intet kasseret i de sidste 48 timer.",
+      "optionA11y_one": "{{show}}, {{formatted}} historie",
+      "optionA11y_other": "{{show}}, {{formatted}} historier"
+    },
+    "readHold": {
+      "waitingToday_one": "Mera har brugt dagens læsning. {{formatted}} artikel nedenfor er stadig ulæst. Mera læser igen i dag kl. {{time}}.",
+      "waitingToday_other": "Mera har brugt dagens læsning. {{formatted}} artikler nedenfor er stadig ulæste. Mera læser igen i dag kl. {{time}}.",
+      "waitingTomorrow_one": "Mera har brugt dagens læsning. {{formatted}} artikel nedenfor er stadig ulæst. Mera læser igen i morgen kl. {{time}}.",
+      "waitingTomorrow_other": "Mera har brugt dagens læsning. {{formatted}} artikler nedenfor er stadig ulæste. Mera læser igen i morgen kl. {{time}}.",
+      "bodyToday": "Mera har brugt dagens læsning. Mera læser igen i dag kl. {{time}}.",
+      "bodyTomorrow": "Mera har brugt dagens læsning. Mera læser igen i morgen kl. {{time}}.",
+      "publishedToday_one": "{{formatted}} artikel blev udgivet i dag.",
+      "publishedToday_other": "{{formatted}} artikler blev udgivet i dag.",
+      "readKept_one": "Mera læste {{read}} og beholdt kun {{formatted}} som betyder noget for dig.",
+      "readKept_other": "Mera læste {{read}} og beholdt kun {{formatted}} som betyder noget for dig.",
+      "upsell_one": "Opgrader for at spare endnu mere tid ved også at lade Mera læse {{formatted}}.",
+      "upsell_other": "Opgrader for at spare endnu mere tid ved også at lade Mera læse {{formatted}}.",
+      "tryIndividual_one": "Prøv Individual gratis i {{count}} dag",
+      "tryIndividual_other": "Prøv Individual gratis i {{count}} dage"
+    },
+    "noteHeldToday": "Dagens læsning er brugt op, så Mera skriver årsagen efter {{time}} i dag.",
+    "noteHeldTomorrow": "Dagens læsning er brugt op, så Mera skriver årsagen efter {{time}} i morgen.",
+    "noteState": {
+      "writing": "Skriver årsagen",
+      "failed": "Kunne ikke skrive årsagen",
+      "off": "Årsager er slået fra i Indstillinger",
+      "paused": "Årsager er sat på pause for i dag",
+      "discarded": "Kasseret af Mera"
+    },
+    "readyForMore": "Er du klar til at læse mere?",
+    "refreshFeedAction": "Opdater dit feed",
+    "translationFailed": "Oversættelsen mislykkedes. Genstart appen.",
+    "similarArticles_one": "{{count}} lignende artikel",
+    "similarArticles_other": "{{count}} lignende artikler",
+    "outage": {
+      "title": "Meras private AI er nede lige nu.",
+      "pausedLabel": "Sat på pause",
+      "workingLabel": "Virker",
+      "laneScoring": "nye artikelvalg",
+      "laneChat": "chat",
+      "laneTopics": "nye emner",
+      "working": "fulgte historier, Verden, Søgning, Gemt, dit Feed",
+      "followedStories": "Fulgte historier",
+      "world": "Verden",
+      "helpA11y": "Hvorfor er dette sat på pause?",
+      "helpTitle": "Hvorfor er dette sat på pause?",
+      "helpBody": "Mera bruger kun krypteret AI og skifter ikke til en AI, der ikke kan holde dine data private.",
+      "helpWorking": "Virker stadig: fulgte historier, Verden, Søgning, Gemt og faktatjek.",
+      "helpBack": "Det kommer tilbage af sig selv.",
+      "helpStatus": "Status for AI-udbyderen"
+    },
+    "fold": {
+      "endTitle": "Det var alt for nu.",
+      "endBody": "Mera læser videre i baggrunden. Kig forbi igen senere."
+    },
+    "moreReports_one": "{{count}} rapport mere",
+    "moreReports_other": "{{count}} rapporter mere",
+    "homeChipHint": "Fortæl Mera, hvor du bor, for at starte dit feed.",
+    "statsStories_one": "{{formatted}} historie til dig,",
+    "statsStories_other": "{{formatted}} historier til dig,",
+    "statsSyncStories_one": "{{formatted}} historie til dig indtil nu.",
+    "statsSyncStories_other": "{{formatted}} historier til dig indtil nu.",
+    "newStoriesPill_one": "{{count}} ny historie",
+    "newStoriesPill_other": "{{count}} nye historier",
+    "newStoriesPillA11y_one": "Vis {{count}} ny historie",
+    "newStoriesPillA11y_other": "Vis {{count}} nye historier",
+    "bar": {
+      "stories_one": "{{formatted}} historie til dig",
+      "stories_other": "{{formatted}} historier til dig",
+      "cantReach": "Kan ikke nå nyhederne"
+    }
+  },
+  "relevance": {
+    "emergency": "Akut",
+    "high": "Høj",
+    "medium": "Mellem",
+    "low": "Lav",
+    "irrelevant": "Irrelevant",
+    "unprocessed": "Ikke behandlet",
+    "a11yEmergency": "Akut",
+    "a11yHigh": "Høj prioritet",
+    "a11yMedium": "Mellem prioritet",
+    "a11yLow": "Lav prioritet"
+  },
+  "aiDisclosure": {
+    "caption": "Note genereret af AI",
+    "short": "Genereret af AI",
+    "listNote": "Nogle historieoverskrifter her er genereret af AI",
+    "allStoryTitles": "Alle historietitler er skrevet af AI"
+  },
+  "articleDetail": {
+    "readArticle": "Læs artiklen",
+    "readOn": "Læs på {{publication}}",
+    "relatedArticles": "Relateret dækning",
+    "articleUnavailable": "Denne artikel er ikke længere tilgængelig",
+    "storyUnavailable": "Denne historie er ikke længere tilgængelig",
+    "failedToLoad": "Artiklen kunne ikke indlæses",
+    "articleNotFound": "Artiklen blev ikke fundet",
+    "offlineUnavailable": "Du er offline, og denne artikel er ikke gemt til læsning uden net",
+    "share": "Del",
+    "shareVia": "Delt via {{downloadUrl}}",
+    "sourceCountryGlobal": "Verden",
+    "sourceCountryA11y": "Kildeland: {{country}}. Tryk for at vise landet, og tryk derefter på navnet for at se dets medier.",
+    "linkUnavailable": "Dette link kan ikke åbnes sikkert, så det er ikke tilgængeligt her.",
+    "relatedFromSubscriptions": "Fra dine abonnementer",
+    "relatedLoadFailed": "Relaterede artikler kunne ikke indlæses.",
+    "youCameFromHere": "Du kom fra her",
+    "readOnGoogleTranslate": "Læs på Google Oversæt",
+    "readOnGoogleTranslateA11y": "Læs på Google Oversæt, åbnes uden for Mera",
+    "translationWarning": "Dele af dette websted kan forblive uoversat."
+  },
+  "factCheck": {
+    "actionA11y": "Søg efter publicerede faktatjek af denne historie",
+    "claimProposalTitle": "Faktatjek denne påstand?",
+    "actionCheckClaim": "Tjek denne påstand",
+    "actionCheckArticle": "Tjek hele artiklen",
+    "optionWholeArticle": "Hele artiklen",
+    "chatSeed": "Hvad kan der faktatjekkes i denne historie?",
+    "chipQuickFactCheck": "Hurtigt faktatjek",
+    "quickRunning": "Søger på nettet…",
+    "quickAnswered": "Her er hvad en hurtig websøgning fandt:",
+    "quickNothingFound": "Søgningen gav intet om dette. Det betyder ikke, at det er falsk. Det kan bare være nyt, nicheemne eller ikke bredt dækket online.",
+    "quickCouldNotSearch": "Mera kunne ikke søge på nettet lige nu, så dette er ikke et svar. Prøv igen om lidt.",
+    "quickFailed": "Mera fandt nogle oplysninger, men kunne ikke samle et svar denne gang. Prøv igen om lidt.",
+    "quickDisclaimer": "Dette er en hurtig websøgning, ikke et tjek fra en faktatjekorganisation, og det gemmes ikke. Til et grundigt tjek med navngivne kilder, vælg \"Hele artiklen\".",
+    "quickArticleSending": "Sender forespørgslen…",
+    "quickArticleRequested": "Anmodning sendt. Mera tjekker hele artiklen, og resultatet vises under Faktatjek i Bibliotek.",
+    "quickArticleFailed": "Mera kunne ikke bekræfte, at anmodningen gik igennem. Prøv igen om lidt.",
+    "title": "Faktatjek",
+    "explainer": "Mera faktatjekker ikke selv nyheden. Den søger efter det, som anerkendte faktatjekorganisationer allerede har offentliggjort om historien.",
+    "checking": "Søger efter offentliggjorte faktatjek…",
+    "queued": "Dette tjek kører videre i baggrunden. Du kan forlade artiklen.",
+    "queuedHint": "Når det er klar, vises resultatet her og under Faktatjek i Bibliotek.",
+    "stillChecking": "Det tager længere tid end normalt. Det kører stadig i baggrunden, så kig igen senere under Faktatjek i Bibliotek.",
+    "blocked": "Denne historie kunne ikke søges igennem.",
+    "checkedByRelatedNote": "Disse stammer fra en søgning på nøgleord og handler muligvis om en anden historie. Åbn en for at tjekke.",
+    "noCheckedBy": "Vi fandt ikke et offentliggjort faktatjek om denne historie. Det betyder ikke, at historien er forkert. De fleste historier bliver aldrig faktatjekket.",
+    "checkedByUnavailable": "Vi kunne ikke tjekke, om en faktatjekorganisation har offentliggjort noget om denne historie. Det er noget andet end, at ingen har gjort det. Nedenfor er det, den bredere søgning fandt.",
+    "searchFoundEmpty": "Søgningen gav ikke nok til, at Mera kan opsummere det her.",
+    "organisationA11y": "Åbn {{organisation}}s faktatjek, vurderet til {{rating}}, i den indbyggede browser",
+    "citationA11y": "Åbn kilden {{source}} i den indbyggede browser",
+    "headerA11y": "{{title}}. {{status}}. {{action}}",
+    "actionA11yPending": "Faktatjek anmodet. Tjek for resultatet",
+    "actionA11yDone": "Faktatjek klar. Resultatet vises nedenfor",
+    "claimsHeading": "Påstande tjekket",
+    "citationsHeading": "Kilder brugt",
+    "noCitations": "Dette tjek henviste ikke til bestemte sider. Det betyder ikke, at søgningen fejlede, men tag opsummeringen med mere forsigtighed.",
+    "disclaimer": "Dette er Meras egen fortolkning af en websøgning, skrevet af AI. Den kan være forkert eller ufuldstændig, så læs kilderne, før du stoler på den.",
+    "dashboard": {
+      "listTitle": "Faktatjek",
+      "untitled": "Historie uden titel",
+      "deleteA11y": "Slet dette faktatjek",
+      "openA11y": "Åbn denne artikel",
+      "articleGone": "Artiklen er udløbet, så den kan ikke åbnes. Det faktatjek, vi fandt, gemmes her.",
+      "couldNotCheck": "Vi kunne ikke tjekke, hvem der har offentliggjort noget om dette. Tryk for at se, hvad søgningen fandt.",
+      "noneFound": "Ingen offentliggjorte faktatjek fundet"
+    },
+    "verdict": {
+      "supported": {
+        "label": "Stemmer med kilder",
+        "detail": "Kilderne, søgningen fandt, siger stort set det samme. Det er ikke et bevis for, at det er sandt, kun at intet, der modsiger det, blev fundet."
+      },
+      "disputed": {
+        "label": "Kilderne er uenige",
+        "detail": "Søgningen fandt kilder, der modsiger dele af denne historie. Læs dem og døm selv."
+      },
+      "unsupported": {
+        "label": "Ingen støtte fundet",
+        "detail": "Søgningen fandt intet, der bakker dette op. Det kan blot betyde, at historien er ny eller nichepræget, og det gør den ikke falsk."
+      },
+      "mixed": {
+        "label": "Delvis i overensstemmelse",
+        "detail": "Nogle dele stemmer overens med det, søgningen fandt, og andre gør ikke. Noterne for hver påstand viser, hvilke."
+      },
+      "unverifiable": {
+        "label": "Kunne ikke bekræftes",
+        "detail": "Søgningen fandt ikke nok til at bekræfte eller modsige denne historie. Det er ikke et udsagn om, at den er forkert."
+      },
+      "unknown": {
+        "label": "Intet klart svar",
+        "detail": "Søgningen blev færdig uden en konklusion, vi kan opsummere. Kilderne nedenfor er det, den kiggede på."
+      }
+    },
+    "assessment": {
+      "supported": "Bakket op af kilder",
+      "disputed": "Kilderne er uenige",
+      "unsupported": "Ingen støtte fundet",
+      "unverifiable": "Kunne ikke bekræftes",
+      "unknown": "Uklart"
+    },
+    "collapseA11y": "Skjul dette faktatjek",
+    "expandA11y": "Vis dette faktatjek",
+    "notify": {
+      "title": "Faktatjek klar",
+      "bodyFound": "Faktatjekere har offentliggjort om \"{{title}}\".",
+      "bodyNone": "Ingen offentliggjorte faktatjek endnu om \"{{title}}\".",
+      "bodyUnavailable": "Mera kunne ikke færdiggøre tjekket af \"{{title}}\".",
+      "open": "Åbn artikel",
+      "bodyFoundUntitled": "Faktatjekere har offentliggjort om den artikel, du spurgte om.",
+      "bodyNoneUntitled": "Ingen offentliggjorte faktatjek endnu om den artikel, du spurgte om.",
+      "bodyUnavailableUntitled": "Mera kunne ikke færdiggøre tjekket af den artikel, du spurgte om."
+    },
+    "panelTitle": "Faktatjek",
+    "publishedHeading": "Offentliggjorte faktatjek",
+    "meraFoundHeading": "Hvad Mera fandt",
+    "sourcesCount_one": "{{count}} kilde",
+    "sourcesCount_other": "{{count}} kilder",
+    "showMoreSources": "Vis {{count}} mere",
+    "again": "Tjek igen",
+    "checkedRecently": "Tjekket for nylig",
+    "againHint": "Faktatjekere offentliggør ofte et par dage efter en historie. Ved at tjekke igen søges der efter nyt.",
+    "share": {
+      "aiSummary": "Meras AI-opsummering (skrevet af AI, kan være forkert)",
+      "sources": "Kilder",
+      "rated": "{{organisation}} vurderede den til {{rating}}",
+      "ratedSaid": "{{organisation}} vurderede den til {{rating}}: “{{summary}}”",
+      "footer": "Tjekket {{date}}. Delt via {{downloadUrl}}"
+    }
+  },
+  "sources": {
+    "publishers": "Udgivere",
+    "noPublishers": "Ingen udgivere for dette land",
+    "noArticlesFound": "Ingen artikler fundet",
+    "topHeadlines": "Store overskrifter",
+    "badgeGovernment": "Statskilde",
+    "badgeRegulator": "Officielt agentur"
+  },
+  "tabs": {
+    "deck": "Feed",
+    "profile": "Profil",
+    "settings": "Indstillinger",
+    "world": "Verden",
+    "library": "Bibliotek",
+    "you": "Dig",
+    "exploreTitle": "Udforsk"
+  },
+  "swipeFeed": {
+    "askMera": "Spørg Mera",
+    "chatHandoffDislike": "Jeg kunne ikke lide denne historie: {{path}}.",
+    "chatHandoffDislikeNoPath": "Jeg kunne ikke lide denne historie. Hjælp mig med at få færre af sådanne."
+  },
+  "explore": {
+    "serverUnavailable": "Mera kan ikke nås lige nu: prøv igen om lidt.",
+    "searchNotSubscribed": "Søgning kræver et aktivt abonnement",
+    "window": {
+      "label24": "24t",
+      "label48": "48t",
+      "a11y24": "Historier fra de sidste 24 timer",
+      "a11y48": "Historier fra de sidste 48 timer",
+      "label6": "6t",
+      "label12": "12t",
+      "a11y6": "Historier fra de sidste 6 timer",
+      "a11y12": "Historier fra de sidste 12 timer"
+    },
+    "topicFilter": {
+      "pill": "Alle",
+      "pillA11y": "Emnefilter, {{topic}}. Dobbelttryk for at ændre.",
+      "clearA11y": "Ryd emnefilter",
+      "sheetTitle": "Vis historier om",
+      "all": "Alle emner",
+      "fallback": "Der er ingen {{topic}}-historier lige nu, så her vises alle emner.",
+      "count_one": "{{count}} historie om {{topic}}",
+      "count_other": "{{count}} historier om {{topic}}"
+    },
+    "topic": {
+      "arts_entertainment": "Kunst og underholdning",
+      "autos_vehicles": "Biler og køretøjer",
+      "beauty_fitness": "Skønhed og fitness",
+      "books_literature": "Bøger og litteratur",
+      "business_industrial": "Erhverv",
+      "computers_electronics": "Computere og elektronik",
+      "finance": "Økonomi",
+      "food_drink": "Mad og drikke",
+      "games": "Spil",
+      "health": "Sundhed",
+      "hobbies_leisure": "Hobby og fritid",
+      "home_garden": "Bolig og have",
+      "internet_telecom": "Internet og telekom",
+      "jobs_education": "Job og uddannelse",
+      "law_government": "Politik og regering",
+      "news": "Generelle nyheder",
+      "people_society": "Mennesker og samfund",
+      "pets_animals": "Kæledyr og dyr",
+      "real_estate": "Ejendomme",
+      "science": "Videnskab",
+      "sensitive_subjects": "Konflikter og katastrofer",
+      "shopping": "Shopping",
+      "sports": "Sport",
+      "travel_transportation": "Rejser og transport"
+    }
+  },
+  "forYou": {
+    "headlineSectionGlobal": "Overskrifter fra hele verden",
+    "headlineSectionCountry": "Overskrifter fra {{country}}",
+    "nextSection": "Næste: {{title}}",
+    "sectionPrefix": "Nyheder om:",
+    "emptySection": {
+      "awaiting": "Vi leder efter historier om dette. De dukker op efter næste opdatering.",
+      "none": "Ingen historie her passer tæt nok endnu til at blive vist."
+    },
+    "sectionViewAll_one": "Se {{count}} historie",
+    "sectionViewAll_other": "Se alle {{count}} historier"
+  },
+  "feedStatus": {
+    "idle": "Opdateret",
+    "stage": "Trin",
+    "cloudProgress": "Scoring i skyen",
+    "expandA11y": "Vis detaljer om feedstatus",
+    "modeProcessing": "Opdaterer dit feed",
+    "modeError": "Problem med feedet",
+    "modeLimited": "Mera har brugt dagens læsning",
+    "syncDoneA11y": "Dit feed er opdateret.",
+    "collapseA11y": "Skjul detaljer om feedstatus",
+    "deviceProgress": "Scoring på enheden",
+    "published": "Udgivet",
+    "analysed": "Analyseret",
+    "relevant": "Relevant indtil nu",
+    "lastProcessed": "Sidst behandlet",
+    "funnelPublished": "Udgivet i dag",
+    "funnelRead": "Læst af Mera",
+    "funnelKept": "Værd at bruge tid på",
+    "funnelWaiting": "Venter på Mera",
+    "readsAgain": "Mera læser igen kl. {{time}}.",
+    "readsAgainOrIndividual": "Mera læser igen kl. {{time}}, eller nu med Individual.",
+    "tryNow": "Prøv nu",
+    "seePlans": "Se abonnementer",
+    "readOnPhone": "Læs på denne telefon i stedet",
+    "readingAgainA11y": "Mera læser igen."
+  },
+  "trackedStories": {
+    "followChatIntro": "Fortæl mig, hvad du vil følge, så sætter jeg det op.",
+    "emptyTitle": "Ingen historier fulgt endnu",
+    "title": "Fulgte historier",
+    "trackAction": "Følg historie",
+    "untrackAction": "Stop med at følge",
+    "updatesBadge": "{{count}} nye",
+    "updatesBadge_one": "{{count}} ny",
+    "updatesBadge_other": "{{count}} nye",
+    "endedLabel": "Afsluttet",
+    "emptyCta": "Gå til Feed",
+    "trackChatSeed": "Jeg vil gerne følge denne historie.",
+    "alreadyTrackingTitle": "Du følger allerede denne",
+    "alreadyTrackingBody": "Du kan ikke følge den samme historie to gange. Hvis du stopper, slettes alt, der er gemt for den.",
+    "goToStoryAction": "Gå til historien",
+    "removeMemberAction": "Hører ikke til denne historie",
+    "removeMemberConfirmTitle": "Fjern denne artikel?",
+    "removeMemberConfirmBody": "Artiklen fjernes fra historiens tidslinje. Mera fortsætter med at følge selve historien.",
+    "timelineLoadFailed": "Historien kunne ikke indlæses. Træk ned for at prøve igen.",
+    "deleteFailed": "Vi kunne ikke stoppe med at følge historien. Prøv igen.",
+    "removeFailed": "Artiklen kunne ikke fjernes fra historien. Prøv igen.",
+    "emptyBodyMera": "Følg det du vil: et hold, en kunstner eller en historie der kører længe. Det er gratis og ubegrænset, og ingen AI læser fulgte historier. Tryk på Mera-knappen for at komme i gang.",
+    "followedSince": "Fulgt siden {{date}}",
+    "learnAbout": "Læs om Historier",
+    "nextNote": "Mera tilføjer nye artikler her, efterhånden som historien udvikler sig.",
+    "stopFollowing": "Stop med at følge",
+    "stopFollowingConfirmBody": "Mera stopper med at tilføje dækning her og fjerner det, den har gemt for denne historie.",
+    "stopFollowingConfirmTitle": "Stop med at følge denne historie?",
+    "updatedAgo": "opdateret {{time}}",
+    "articlesCount_one": "{{count}} artikel",
+    "articlesCount_other": "{{count}} artikler",
+    "cardTitle": "Vælg historier at følge",
+    "moreOptions": "Flere muligheder",
+    "moreOptionsLoading": "Finder flere muligheder",
+    "moreOptionsAdded_one": "Tilføjede 1 mulighed mere",
+    "moreOptionsAdded_other": "Tilføjede {{count}} muligheder mere",
+    "moreOptionsNone": "Ingen nye muligheder for denne historie",
+    "moreOptionsFailed": "Flere muligheder kunne ikke indlæses. Prøv igen.",
+    "follow": "Følg",
+    "followTicked_one": "Følg 1 historie",
+    "followTicked_other": "Følg {{count}} historier",
+    "tryAgain": "Prøv igen",
+    "rowFollowing": "Følger",
+    "rowAlready": "Følger allerede",
+    "rowFailed": "Kunne ikke følge",
+    "followingAll_one": "Følger 1 historie",
+    "followingAll_other": "Følger {{count}} historier",
+    "followingSome_one": "Følger {{done}} af {{count}} historie",
+    "followingSome_other": "Følger {{done}} af {{count}} historier",
+    "followFailedAll": "Kunne ikke følge disse historier. Tjek din forbindelse, og prøv igen.",
+    "optionsExpired": "Valgmulighederne er udløbet",
+    "followingBusy": "Følger…",
+    "seeFollowedStories": "Se fulgte historier",
+    "wideNetLine": "Nogle artikler her passer måske ikke.",
+    "wideNetTitle": "Nogle artikler passer måske ikke",
+    "wideNetBody": "Mera trækker et bredt net, så nogle få artikler her er måske kun løst relateret. Vi vil hellere vise dig én ekstra end at gå glip af en, der betyder noget.",
+    "wideNetRemove": "For at fjerne en, åbn dens menu og vælg {{action}}.",
+    "wideNetShowLess": "Vis mindre",
+    "composerPlaceholder": "Hvad skal jeg holde øje med?",
+    "followCardLine": "Den her er god at følge. Sæt kryds ved det, du vil have, så havner nye artikler under Fulgte historier.",
+    "addToProfile": "Tilføj til min profil i stedet",
+    "impactQuestion": "Før jeg tilføjer den, hvordan påvirker den dig? Meras AI bruger det til at finde ud af, hvor meget en artikel betyder for dig. Hvis det ikke påvirker dig personligt, anbefaler jeg, at du bare følger det som en historie.",
+    "addAnyway": "Tilføj alligevel",
+    "addedToProfile": "Tilføjet til din profil",
+    "optionAsWritten": "{{phrase}}, som du skrev den",
+    "optionSpellingFixed": "{{phrase}}, med stavningen rettet",
+    "regenerateWithWeb": "Generer igen med websøgning",
+    "regenerateLoading": "Søger på nettet efter nye valgmuligheder",
+    "regenerateDone": "Valgmuligheder opdateret fra nettet"
+  },
+  "notificationCenter": {
+    "title": "Notifikationer",
+    "empty": "Du er helt ajour",
+    "dailyLimitTitle": "Mera har brugt dagens læsning",
+    "dailyLimitBody": "Mera læser for dig igen efter den daglige nulstilling.",
+    "emptyBody": "Alt, der kræver din opmærksomhed, som en profiloprydning eller et spørgsmål fra Mera, vises her.",
+    "settingsLink": "Notifikationsindstillinger",
+    "help": {
+      "title": "Om notifikationer",
+      "body": "Mera efterlader noter her om dit feed: et faktatjek, du bad om, er klar, din daglige feed-justering, tips til at rydde op i eller finjustere din profil, og spørgsmål fra Mera-teamet. De gemmes kun på denne telefon i 90 dage, og en prik betyder, at noget er ulæst. Nyhedsadvarsler vises ikke her. Du indstiller deres tidspunkter under Indstillinger, under Notifikationer."
+    },
+    "ageNow": "nu",
+    "ageMinutes": "{{n}} min",
+    "ageHours": "{{n}} t",
+    "ageDays": "{{n}} d",
+    "update": {
+      "availableTitle": "Opdatering klar",
+      "availableBody": "Genstart nu, ellers opdaterer Mera næste gang du åbner den.",
+      "restart": "Genstart",
+      "updatedTitle": "Mera er opdateret",
+      "updatedBody": "Tryk for at se, hvad der er nyt.",
+      "notesTitle": "Hvad er nyt",
+      "notesEmpty": "Rettelser og forbedringer.",
+      "seeWhatsNew": "Se hvad der er nyt",
+      "heldDraft": "Send eller ryd det, du har skrevet, og tryk derefter på Genstart.",
+      "heldReply": "Mera er klar til at genstarte, når dette svar er færdigt.",
+      "heldBusy": "Afslut det, du laver, og tryk derefter på Genstart.",
+      "storyGone": "Den historie er ikke længere tilgængelig.",
+      "publicationGone": "Den publikation er ikke længere tilgængelig.",
+      "notNow": "Ikke nu"
+    },
+    "rowUnreadA11y": "{{title}}, ulæst, {{age}}"
+  },
+  "clusterDetail": {
+    "unknownLanguage": "et andet sprog",
+    "showOriginal": "Vis original",
+    "showTranslation": "Vis oversættelse"
+  },
+  "onboarding": {
+    "stepOf": "Trin {{current}} af {{total}}",
+    "notificationsOn": "Notifikationer er slået til",
+    "turnOn": "Slå notifikationer til",
+    "sourcesFind": "Find en publikation",
+    "homeChip": "Jeg bor i {{country}}",
+    "homeChipThe": "Jeg bor i {{country}}",
+    "v2": {
+      "top": {
+        "back": "Tilbage",
+        "step": "Trin {{current}} af {{total}}",
+        "skip": "Spring over",
+        "hideKeyboard": "Skjul tastatur",
+        "continue": "Fortsæt"
+      },
+      "country": {
+        "sentence": "Jeg bor i {blank}",
+        "field": "Land",
+        "noMatch": "Ingen land fundet",
+        "saveFailed": "Kunne ikke gemme dit land. Prøv igen."
+      },
+      "follow": {
+        "sentence": "Jeg vil følge {blank}",
+        "field": "En historie at følge",
+        "pickOne": "Vælg den, du mener.",
+        "saveFailed": "Kunne ikke følge den. Prøv en anden.",
+        "sentenceMore": "Lad os tilføje en til. Jeg vil følge {blank}"
+      },
+      "facts": {
+        "suggestedByMera": "Foreslået af Mera",
+        "sentence": "Om mig: {blank}",
+        "field": "Et faktum om dig",
+        "saveFailed": "Kunne ikke gemme det faktum. Prøv igen.",
+        "sentenceMore": "Lad os tilføje en til. Om mig: {blank}"
+      },
+      "sources": {
+        "sentence": "Publikationer jeg stoler på {blank}",
+        "field": "En publikation du læser",
+        "cantFind": "Kan du ikke finde en publikation, du læser? Nye kommer hele tiden til, og du kan bede om en i appen.",
+        "pickA11y": "Tilføj {{name}} til dine kilder",
+        "unpickA11y": "Fjern {{name}} fra dine kilder",
+        "placeholder": "en publikation"
+      },
+      "notify": {
+        "sentence": "Påmind mig om at følge med i nyhederne kl.",
+        "add": "Tilføj",
+        "addA11y": "Tilføj et tidspunkt",
+        "remove": "Fjern {{time}}",
+        "hour": "Time",
+        "denied": "Notifikationer er slået fra for Mera News i dine telefonindstillinger.",
+        "chipA11y": "{{time}}, rediger",
+        "chipEditingA11y": "{{time}}, redigerer"
+      },
+      "news": {
+        "world": "Et par overskrifter fra {{place}}",
+        "retry": "Prøv igen",
+        "reading": "Mera læser",
+        "stillReading": "Mera læser stadig. Begrundelserne vises i dit feed.",
+        "moreInFeed": "Flere nyheder til dig i dit feed.",
+        "readLater": "Du kan læse dette og mere, når du har gennemført introduktionen.",
+        "aroundWorld": "rundt om i verden",
+        "heading": "Et par overskrifter",
+        "fetching": "Henter nyheder",
+        "scoring": "Vurderer artikler",
+        "reasons": "Skriver begrundelser",
+        "worldIntro": "Sådan vil dine nyheder se ud.",
+        "watchingStory": "Mera holder øje med denne historie for dig.",
+        "watchingNews": "Mera holder øje med nyhederne for dig."
+      },
+      "followIntro": {
+        "line": "Lad os starte med at følge en historie. Jeg fanger hver artikel, der passer til den, uanset hvor den er udgivet.",
+        "continue": "Fortsæt"
+      },
+      "moments": {
+        "firstFollow": "Fantastisk, du fulgte din første historie!",
+        "firstFact": "Fantastisk, du tilføjede din første oplysning!",
+        "secondFollow": "Fantastisk, du fulgte din anden historie!",
+        "secondFact": "Fantastisk, du tilføjede din anden oplysning!"
+      },
+      "factsIntro": {
+        "line": "For at finde vigtige nyheder, du ikke leder efter endnu, lad os tilføje nogle oplysninger om dig.",
+        "continue": "Fortsæt"
+      },
+      "recap": {
+        "line": "Fantastisk! Du fulgte {{stories}} og tilføjede {{facts}}. Vil du tilføje flere oplysninger eller følge flere historier, tryk på Mera-knappen hvor som helst i appen. Lad os nu gøre oplevelsen endnu mere din.",
+        "stories_one": "{{count}} historie",
+        "stories_other": "{{count}} historier",
+        "facts_one": "{{count}} oplysning",
+        "facts_other": "{{count}} oplysninger",
+        "continue": "Fortsæt"
+      },
+      "topics": {
+        "line": "Mera vil holde øje med disse for dig",
+        "thinking": "Mera finder emner"
+      }
+    }
+  },
+  "notifications": {
+    "title": "Notifikationer",
+    "permissionDenied": "Hvis du tidligere har afvist tilladelser til notifikationer, skal du aktivere dem i indstillingerne på din enhed.",
+    "openDeviceSettings": "Åbn enhedsindstillinger",
+    "loadFailedTitle": "Indlæsning mislykkedes",
+    "loadFailedDescription": "Notifikationsindstillingerne kunne ikke indlæses.",
+    "permissionRequiredTitle": "Tilladelse påkrævet",
+    "permissionRequiredDescription": "Aktivér notifikationer i din enheds Indstillinger under Mera.",
+    "setupFailedTitle": "Opsætning mislykkedes",
+    "setupFailedDescription": "Kunne ikke registrere til push-notifikationer. Prøv igen.",
+    "enabledTitle": "Notifikationer aktiveret",
+    "enabledDescription": "Du modtager nu personlige nyhedsopdateringer!",
+    "disabledTitle": "Notifikationer deaktiveret",
+    "disabledDescription": "Du modtager ikke længere push-notifikationer.",
+    "updateFailedTitle": "Opdatering mislykkedes",
+    "updateFailedDescription": "Notifikationerne kunne ikke deaktiveres. Prøv igen.",
+    "saveFailedTitle": "Lagring mislykkedes",
+    "saveFailedDescription": "Dine præferencer kunne ikke gemmes. Prøv igen.",
+    "savedInline": "Gemt",
+    "selectedLabel": "Valgt",
+    "format24h": "24t",
+    "formatAmPm": "AM/PM",
+    "factRemovedTitle": "Fjernede en oplysning",
+    "factRemovedBody": "Mera kunne ikke finde nyhedsemner for \"{{statement}}\", så oplysningen blev fjernet. Den bruges ikke længere i chatten eller dit feed. Du kan tilføje den igen med andre ord.",
+    "factRemovedAction": "Tilføj den igen",
+    "factRemovedDraft": "Husk dette om mig: {{statement}}"
+  },
+  "language": {
+    "title": "Sprog",
+    "restartRequired": "Genstart af appen kræves",
+    "restartDescription": "Appen skal genstarte for at anvende sprogskiftet.",
+    "restart": "Genstart nu",
+    "later": "Senere",
+    "translationUnavailableTitle": "Oversættelse er ikke tilgængelig",
+    "translationUnsupportedOnThisIos": "Din version af iOS kan ikke oversætte til {{language}}, så engelsk vises i stedet. Opdaterer du iOS, bliver det muligt.",
+    "switchingCancel": "Stop skift af sprog",
+    "switchFailedTitle": "Kunne ikke skifte til {{language}}",
+    "switchFailedBody": "Oversættelsespakken til {{language}} kunne ikke klargøres, så du bruger stadig {{previous}}. Den downloades måske stadig. Prøv igen om lidt.",
+    "switchTimedOutBody": "Klargøring af {{language}} tager for lang tid, så du bruger stadig {{previous}}. Downloaden kan blive færdig i baggrunden. Prøv igen om lidt.",
+    "switchUnsupportedBody": "Denne version af iOS kan ikke oversætte til {{language}}, så du bruger stadig {{previous}}.",
+    "switchDeviceUnsupportedBody": "Denne enhed kan ikke oversætte nyhedsartikler til noget sprog, så appen bruger engelsk. {{language}} ville efterlade artikler uoversatte.",
+    "translationUnavailableOnThisDevice": "Denne enhed kan ikke oversætte nyhedsartikler til {{language}}. Viser engelsk i stedet.",
+    "phoneGuideBody": "Kan artikler ikke oversættes til dit sprog? Tilføj først sproget i telefonens indstillinger.",
+    "phoneGuideWatch": "Watch"
+  },
+  "meraProtocol": {
+    "attestationTitle": "Bekræft attestering",
+    "attestationVerifyButton": "Kør verificering",
+    "attestationVerifying": "Verificerer…",
+    "attestationRerun": "Kør igen",
+    "attestationVerdictFailed": "Verificering mislykkedes",
+    "attestationVerdictIncomplete": "Delvist verificeret",
+    "attestationVerdictVerified": "Verificeret",
+    "attestationVerdictFailedDetail": "Noget stemte ikke. Dine data er stadig krypteret, men hardwaren kunne ikke bekræftes.",
+    "attestationVerdictIncompleteDetail": "Alle kontroller vi udfører er bestået. Nogle kontroller udføres slet ikke, og de er nedenfor angivet som ikke kontrolleret.",
+    "attestationError": "Kunne ikke hente en attesteringsrapport. Tjek din forbindelse og prøv igen.",
+    "attestationNotRunYet": "Ikke kørt endnu.",
+    "attestationFailOpenNotice": "Disse resultater vises for gennemsigtighedens skyld og blokerer endnu ikke noget.",
+    "attestationCheckQuoteStructure": "Citatet er korrekt opbygget Intel TDX",
+    "attestationCheckReportDataKey": "Krypteringsnøgle indlejret i citatet",
+    "attestationCheckFreshness": "Citatet er friskt (ikke en genafspilning)",
+    "attestationCheckSigningAlgo": "Signeringsalgoritmen matcher nøglen",
+    "attestationCheckQeReportSignature": "Quoting-enklaven er signeret af Intel",
+    "attestationCheckAttestationKeyBinding": "Signeringsnøglen er bundet til quoting-enklaven",
+    "attestationCheckQuoteSignature": "Citatets signatur er gyldig",
+    "attestationCheckPckChain": "Intels certifikatkæde er gyldig",
+    "attestationCheckRootCaPin": "Kæden er forankret i Intels rodcertifikat",
+    "attestationCheckTcbStatus": "Platformens patchniveau er aktuelt",
+    "attestationCheckGpuAttestation": "GPU-attestering",
+    "attestationNotCheckedLabel": "ikke kontrolleret",
+    "attestationGpuNotice": "NVIDIAs signerede resultat viser, at ægte NVIDIA-GPU'er besvarede denne kontrol. Det viser ikke, at disse GPU'er er forbundet til den sikre hardware.",
+    "attestationScopeNotice": "Dette kontrollerer den cloud-AI, Mera bruger lige nu. Et bestået resultat her dækker ikke alle forespørgsler, Mera laver.",
+    "title": "Mera Protokol",
+    "webSearchTitle": "Websøgning i chat",
+    "extractedMetadataPanelHeading": "Udtrukne metadata",
+    "extractedMetadataEventTypeLabel": "Begivenhedstype",
+    "extractedMetadataPlacesLabel": "Steder",
+    "extractedMetadataEntitiesLabel": "Enheder",
+    "extractedMetadataCaption": "AI udtrukket, ikke verificeret fakta",
+    "ramLabel": "6 GB+ RAM",
+    "iosVersion": "iOS 16+",
+    "androidVersion": "Android 10+",
+    "chipLabel": "A15-chip eller nyere",
+    "modeUpdatedOnDeviceTitle": "Skiftet til på enheden",
+    "modeUpdatedOnDeviceDescription": "Mera AI kører nu på din telefon. Nyheder kommer stadig fra Meras servere.",
+    "modeUpdatedCloudTitle": "Skiftet til cloud",
+    "modeUpdatedCloudDescription": "Mera Protocol bruger nu cloud-inferens med ende-til-ende-kryptering.",
+    "settingUpdateFailedTitle": "Opdatering mislykkedes",
+    "settingUpdateFailedDescription": "Kunne ikke opdatere behandlingstilstanden. Prøv igen.",
+    "deleteFailedTitle": "Kunne ikke slette",
+    "deleteFailedDescription": "Modellen blev ikke slettet. Prøv igen.",
+    "loadFailedDescription": "Kunne ikke indlæse indstillingerne for Mera Protocol.",
+    "loadFailedTitle": "Indlæsning mislykkedes",
+    "speedTitle": "Hastighed på denne telefon",
+    "speedResetNote": "Målt under din seneste synkronisering. Nulstilles, når appen genstarter.",
+    "bgRefreshTitle": "Opdatering i baggrunden",
+    "bgRefreshCloudIos": "Mera henter nye artikler, mens appen er lukket, og begynder at rangere dem for dig. Din telefon bestemmer hvornår det sker. Det kører muligvis ikke i Strømsparetilstand, eller når Opdatering i baggrunden er slået fra. Det bruger lidt batteri og data samt en del af Meras daglige læsning for dig. Dette ændrer ikke Backup. Intet deles ud over det, Mera allerede bruger, når appen er åben.",
+    "bgRefreshCloudAndroid": "Mera henter nye artikler, mens appen er lukket, og begynder at rangere dem for dig. Din telefon bestemmer hvornår det sker. Det kører muligvis ikke, når Batterisparefunktion er slået til. Det bruger lidt batteri og data samt en del af Meras daglige læsning for dig. Dette ændrer ikke Backup. Intet deles ud over det, Mera allerede bruger, når appen er åben.",
+    "bgRefreshOnDevice": "Mera henter nye artikler, mens appen er lukket. Din telefon rangerer dem, når du åbner appen. Det bruger lidt batteri og data. Dette ændrer ikke Backup.",
+    "cantRun": "Denne telefon kan ikke køre den",
+    "chatGroup": "Chat",
+    "encrypted": "Krypteret. Mera kan ikke læse den.",
+    "webSearchShort": "Kun søgeordene forlader din telefon, via Meras server. Søgemaskinen får aldrig at vide, hvem du er.",
+    "whileClosed": "Mens Mera er lukket",
+    "modelRowReady": "{{name}}, {{size}}, downloadet",
+    "modelRowMissing": "{{name}}, {{size}}",
+    "modelLicenseLink": "Licens: Apache 2.0",
+    "downloadAction": "Download ({{size}})",
+    "downloadingOf": "Downloader {{done}} af {{total}} GB",
+    "cancelDownloadAction": "Annuller download",
+    "tryAgain": "Prøv igen",
+    "cellularTitle": "Download via mobildata?",
+    "cellularBody": "Dette bruger {{size}} data.",
+    "cellularConfirm": "Download",
+    "cellularWait": "Vent på Wi-Fi",
+    "freeUpToDownload": "Frigør {{size}} for at downloade.",
+    "errorFinish": "Downloaden blev ikke færdig. Prøv igen.",
+    "errorFile": "En del af downloaden kom ikke korrekt frem. Prøv igen.",
+    "errorSpace": "Ikke nok plads. Frigør {{size}} og prøv igen.",
+    "speedRanking": "Rangering: {{seconds}} s pr. artikel",
+    "speedNotes": "Begrundelser: {{seconds}} s pr. artikel",
+    "nativeDeviceNotEligible": "Denne telefon understøtter ikke {{name}}.",
+    "nativeNotEnabled": "Slå {{name}} til i Indstillinger for at bruge det.",
+    "nativeNotReady": "{{name}} er stadig ved at blive klar. Prøv igen senere.",
+    "nativeAppLanguage": "{{name}} understøtter endnu ikke Meras aktuelle sprog.",
+    "nativeDeviceLanguage": "{{name}} understøtter endnu ikke denne telefons sprog.",
+    "nativeOsTooOld": "{{name}} kræver en nyere version af denne telefons software.",
+    "nativeUnknown": "{{name}} er ikke tilgængelig lige nu.",
+    "speedLoad": "Indlæsningstid: {{seconds}} s",
+    "speedRefused_one": "{{name}} afviste {{count}} anmodning",
+    "speedRefused_other": "{{name}} afviste {{count}} anmodninger",
+    "modelsWaitingNative": "Mera bruger privat cloud, indtil {{name}} er klar.",
+    "relevanceTitle": "Mera-relevansmodel",
+    "modelQueued": "Venter på download",
+    "deleteModelTitle": "Slet {{name}}?",
+    "deleteRelevanceBody": "Dette fjerner den ({{size}}) fra denne telefon. Mera bruger privat cloud.",
+    "nativeNeedsUpdate": "{{name}} kræver en systemopdatering. Tjek for opdateringer i Indstillinger.",
+    "builtInReady": "Klar på denne telefon",
+    "builtInRequirement": "{{name}} på denne telefon",
+    "notesGroup": "Begrundelser",
+    "skipNotesTitle": "Spring begrundelser over",
+    "skipNotesHelp": "Mera rangerer dine nyheder uden at skrive, hvorfor hver artikel er i dit Feed. Nye artikler vises hurtigere.",
+    "fallbackNoticeTitle": "Mera bruger privat cloud indtil videre",
+    "fallbackNoticeBody": "På denne telefon er ikke tilgængelig lige nu. Åbn Indstillinger, og derefter Mera Protocol, for at se hvorfor.",
+    "howRuns": "Sådan kører Mera",
+    "helpLabel": "Om {{topic}}",
+    "inUseCloud": "Mera bruger privat cloud, indtil dette er sat op.",
+    "onPhoneIntro": "Mera AI kører på denne telefon, med ubegrænset læsning.",
+    "stepModelTitle": "Mera AI til denne telefon",
+    "stepOnTitle": "Kør på denne telefon",
+    "stepChatTitle": "Mera chat",
+    "turnOn": "Slå til",
+    "chatInCloudTitle": "Brug privat cloud til chat",
+    "chatInCloudNote": "En mere kapabel model til chat, med websøgning og faktatjek. Den kører i privat cloud, krypteret, så Mera ikke kan læse den. Dit feed bliver på denne telefon.",
+    "webSearchLine": "Kun søgeordene forlader din telefon.",
+    "helpWebSearchOff": "Slår du dette fra, søger Mera chat ikke på nettet.",
+    "skipNotesLine": "Nye artikler vises hurtigere.",
+    "bgRefreshLine": "Henter nye artikler, mens Mera er lukket.",
+    "cantRunHelpTitle": "Hvad 'På denne telefon' kræver",
+    "cantRunHelpIntro": "På denne telefon kræver alle disse. Mera fortsætter med at køre i privat cloud.",
+    "thisPhoneValue": "Denne telefon: {{value}}",
+    "checkMet": "opfyldt",
+    "checkNotMet": "ikke opfyldt",
+    "helpModesCloud": "Privat cloud: Mera AI kører på sikre servere, krypteret, så Mera ikke kan læse dine data. Dit abonnement bestemmer, hvor meget Mera læser hver dag.",
+    "helpModesPhone": "På denne telefon: Mera AI kører på din telefon, og læsningen er ubegrænset. Nyheder kommer stadig fra Meras servere. Dette er i Beta.",
+    "helpModesVerify": "Bekræft attestering tjekker Intels signatur på skyens rapport, og at dine data er krypteret til nøglen i den rapport.",
+    "attestationCheckDeployedSoftware": "Proxy matcher NEARs offentlige konfiguration",
+    "attestationDeployedSoftwareNotice": "Dette viser, hvilket proxy-image NEAR siger, de har installeret. Det viser ikke, hvad softwaren gør med dine data.",
+    "attestationStatusPassed": "bestået",
+    "attestationStatusFailed": "fejlet",
+    "attestationModelError": "Kunne ikke hente rapporten for denne model.",
+    "attestationDetailsTitle": "Detaljer",
+    "attestationDetailCheckedAt": "Tjekket",
+    "attestationDetailNonce": "Nonce",
+    "attestationDetailEncryptionKey": "Krypteringsnøgle",
+    "attestationDetailAlgorithm": "Algoritme",
+    "attestationDetailComposeHash": "Compose-hash",
+    "attestationDetailOsImageHash": "OS-image-hash (rapporteret, ikke tjekket)",
+    "attestationDetailPatchLevel": "Platformens patchniveau",
+    "attestationDetailGpuCount": "GPU'er",
+    "attestationDetailProxyImage": "Proxy-image",
+    "attestationDetailComposeFile": "Compose-fil",
+    "attestationDetailComposeTag": "Compose-tag",
+    "attestationDetailComposeCommit": "Compose-commit",
+    "attestationCopyDetails": "Kopiér detaljer",
+    "attestationCopied": "Kopieret",
+    "providers": {
+      "openA11y": "Åbn hjemmesiden for {{provider}}"
+    }
+  },
+  "manageData": {
+    "exportHistoryTitle": "Eksportér læsehistorik",
+    "exportHistoryDescription": "Sidste 30 dage som JSON: artikler, medier og gennemsnitlig tid fra udgivelse til læsning",
+    "exportHistorySubject": "Min læsehistorik i Mera (JSON)",
+    "exporting": "Eksporterer…",
+    "exportHistoryEmptyTitle": "Intet at eksportere endnu",
+    "exportHistoryEmptyDescription": "Du har ikke læst nogen artikler de sidste 30 dage.",
+    "factsModalDescription": "Sletter de fakta du har tilføjet og de emner, der er dannet ud fra dem. Steder gemt sammen med dine fakta slettes også. Steder du selv har tilføjet bliver. Dine fakta gemmes på denne enhed, ikke på Meras servere. Emnesætninger sendes, når du henter nyheder, og gemmes på vores servere uden bruger-ID, så intet registrerer, at de var dine. Dit artikelfeed ryddes også, da det er bygget op af disse emner.",
+    "viewingHistoryModalDescription": "Sletter den lokale liste over artikler, du har åbnet. Kortet \"Medier du har læst\" under fanen Kilder og historikken pr. medie nulstilles. Historier du har læst kan dukke op i dit feed igen. Intet andet påvirkes, og ingen serverdata røres, da Meras servere aldrig har haft disse data.",
+    "deletedTitle": "Data slettet",
+    "deletedDescription": "De valgte data er ryddet.",
+    "errorTitle": "Fejl",
+    "errorDescription": "Kunne ikke slette data. Prøv igen.",
+    "keeps": {
+      "title": "Hvad Mera gemmer om dig",
+      "plan": "Dit abonnement. Betalingsoplysninger fra App Store eller Google Play gemmes så længe loven kræver det.",
+      "signInRecordIos": "En login-registrering for denne telefon slettes sammen med din konto. Apples kontrol af, at det er den rigtige app, gemmes ikke.",
+      "signInRecordAndroid": "En login-registrering for denne telefon, ikke din telefons ID, slettes sammen med din konto. Googles kontrol af, at det er den rigtige app, gemmes ikke.",
+      "signInRecordGeneric": "En login-registrering for denne telefon slettes sammen med din konto. Apples eller Googles kontrol af, at det er den rigtige app, gemmes ikke.",
+      "usage": "Hvor meget krypteret tekst Mera har sendt til behandling for dig hver dag, og i hvor mange forespørgsler (aldrig selve teksten), hvor mange artikler der er sendt til denne telefon hver dag, hvornår du nåede dagens læsegrænse for dit abonnement, og hvilke dage du brugte Mera. Gemmes i 90 dage. Login gemmer ingen IP-adresse eller browseroplysninger.",
+      "topics": "Emnesætninger, gemt alene ud fra deres tekst uden noget, der knytter dem til dig, og slettes efter 14 dage uden brug.",
+      "privacyLink": "Læs privatlivspolitikken"
+    },
+    "backupHint": "En krypteret kopi, så en ny telefon ikke starter fra nul",
+    "clearHistoryHint": "På denne telefon",
+    "clearHistoryTitle": "Ryd læsehistorik",
+    "clearProfileHint": "Dine fakta, deres emner og stederne gemt sammen med dem",
+    "clearProfileTitle": "Ryd profil",
+    "deleteAccountHint": "Din konto og alt, Mera gemmer på denne telefon. Et abonnement købt i butikken fortsætter, indtil du opsiger det i App Store eller Google Play. Dette kan ikke fortrydes.",
+    "deleteGroup": "Slet",
+    "exportHint": "Sidste 30 dage, som JSON",
+    "intro": "Sikkerhedskopiér det Mera gemmer på denne telefon, se det, tag det med dig, eller slet det.",
+    "lookAndTake": "Se og tag med",
+    "askBeforeTopicDelete": "Spørg før et emne slettes",
+    "askBeforeTopicDeleteHint": "Mera beder dig bekræfte hver gang du sletter et emne fra et af dine fakta.",
+    "exportHistoryWindowNote_one": "Denne eksport dækker kun de sidste {{count}} dag med læsning. Ældre poster slettes automatisk fra denne enhed og er aldrig sendt til Meras servere.",
+    "exportHistoryWindowNote_other": "Denne eksport dækker kun de sidste {{count}} dage med læsning. Ældre poster slettes automatisk fra denne enhed og er aldrig sendt til Meras servere.",
+    "meterTitle": "Data på denne telefon",
+    "meterLine": "Mera bruger {{used}}. {{free}} ledig på denne telefon.",
+    "meterUsedOnly": "Mera bruger {{used}}.",
+    "meterDatabase": "Artikler og profil",
+    "meterBackup": "Sikkerhedskopi"
+  },
+  "backup": {
+    "title": "Sikkerhedskopi",
+    "errorTitle": "Noget gik galt",
+    "errorDescription": "Det virkede ikke. Tjek din forbindelse og prøv igen.",
+    "working": "Arbejder…",
+    "continue": "Fortsæt",
+    "offDescription": "En krypteret kopi af din profil, gemte artikler og historik, så en ny telefon ikke starter fra nul. Kun din gendannelseskode kan åbne den.",
+    "adoptTitle": "Indtast din gendannelseskode",
+    "adoptPlaceholder": "ABCDE-FGHJK-MNPQR…",
+    "codeWrongTitle": "Den kode er ikke rigtig",
+    "codeWrong": "Tjek den igen. Hvert tegn tæller, bortset fra mellemrum og store bogstaver.",
+    "codeTitle": "Din gendannelseskode",
+    "codeDescription": "Skriv den ned og gem den et sikkert sted. Det er den eneste måde at åbne din sikkerhedskopi på. Hvis du mister den, kan ingen gendanne dine data, heller ikke vi.",
+    "shareCode": "Del eller gem koden",
+    "codeSaved": "Jeg har gemt min gendannelseskode",
+    "whereTitle": "Hvor den skal gemmes",
+    "whereDescription": "Kopien er krypteret under alle omstændigheder. Det her bestemmer kun, hvem der gemmer den.",
+    "icloud": "iCloud",
+    "icloudReady": "Bruger din iCloud-plads",
+    "icloudUnavailable": "Log ind på iCloud på denne enhed for at bruge det her",
+    "icloudHiddenFolder": "I appens private iCloud-plads, ikke i dine iCloud Drive-filer",
+    "drive": "Google Drev",
+    "driveReady": "Bruger din plads på Google Drev",
+    "driveConnect": "Tryk for at forbinde din Google-konto",
+    "driveHiddenFolder": "I Drevs skjulte app-plads. Du ser den ikke blandt dine filer, kun under Drev-indstillinger, Administrer apps.",
+    "driveFailedTitle": "Kunne ikke forbinde Google Drev",
+    "driveFailed": "Google kunne ikke logge dig ind. Prøv igen om lidt.",
+    "driveMisconfigured": "Google-login er ikke sat op til denne version af appen.",
+    "drivePlayServices": "Denne enhed skal have opdaterede Google Play-tjenester for at bruge Drev.",
+    "whenTitle": "Hvor ofte",
+    "cadence": {
+      "off": "Fra",
+      "daily": "Hver dag",
+      "weekly": "Hver uge",
+      "manual": "Kun når jeg trykker"
+    },
+    "cadenceHint": {
+      "daily": "Ca. en gang om dagen, typisk om natten",
+      "weekly": "Ca. en gang om ugen, typisk om natten",
+      "manual": "Intet kører af sig selv"
+    },
+    "statusProvider": "Sikkerhedskopierer til {{provider}}",
+    "statusLast": "Seneste sikkerhedskopi {{when}}",
+    "statusNever": "Ingen sikkerhedskopi gemt endnu",
+    "statusStale": "Din seneste sikkerhedskopi er {{days}} dage gammel. Gem en ny kopi.",
+    "runNow": "Sikkerhedskopiér nu",
+    "runNowHint": "Brug dette, hvis den automatiske sikkerhedskopi ikke har kørt",
+    "restore": "Gendan fra en sikkerhedskopi",
+    "restoreEmpty": "Der blev ikke fundet nogen sikkerhedskopier her. Hvis du tidligere brugte en anden Google-konto eller iCloud-konto, så log ind med den i stedet.",
+    "restoreConfirmTitle": "Erstat dataene på denne enhed?",
+    "restoreConfirmDescription": "Dine fakta, emner, gemte artikler og læsehistorik på denne telefon erstattes af det, der er i sikkerhedskopien. Dine samtaler forbliver, som de er. Det kan ikke fortrydes. Din konto og dit abonnement påvirkes ikke.",
+    "restoreConfirmAction": "Erstat",
+    "turnOff": "Slå sikkerhedskopi fra",
+    "turnOffConfirm": "Sikkerhedskopier stopper, og denne enhed glemmer din gendannelseskode. Kopier du allerede har gemt bliver, hvor de er, og du skal bruge koden, du skrev ned, for at åbne dem igen.",
+    "turnOffAction": "Slå fra",
+    "doneTitle": "Sikkerhedskopi færdig",
+    "doneDescription_one": "{{count}} element gemt.",
+    "doneDescription_other": "{{count}} elementer gemt.",
+    "restoredTitle": "Gendannelse fuldført",
+    "restoredDescription_one": "{{count}} element gendannet til denne enhed.",
+    "restoredDescription_other": "{{count}} elementer gendannet til denne enhed.",
+    "backgroundRestricted": "Baggrundsopdatering er slået fra, så backups kan ikke køre af sig selv. Brug Lav backup nu, eller slå den til i dine enhedsindstillinger.",
+    "restoreWhereTitle": "Hvor er din backup",
+    "restoreWhereDescription": "Vælg, hvor du gemte den. Du kan se, hvad der ligger der, før noget bliver erstattet.",
+    "restartNeeded": "Dine data er tilbage. Luk appen og åbn den igen for at se dem.",
+    "statusFromCloud": "Sidste backup {{when}}, fundet i {{provider}}",
+    "statusFailed": "Sidste backup mislykkedes {{when}}",
+    "accepted": "Accepteret",
+    "change": "Skift",
+    "codeSavedHint": "Gemt. Tryk på Vis for at se den igen.",
+    "finish": "Afslut opsætning",
+    "foundDate": "Backup fra {{date}}",
+    "foundIn": "Fundet i {{place}}",
+    "restoreBody": "Ny telefon? Hent en backup, du lavede før. Du skal bruge dens gendannelseskode.",
+    "restoreCodeHint": "Koden du skrev ned, da du opsatte backup.",
+    "restoreReplaces": "Erstatter profilen, gemte artikler og historik på denne telefon.",
+    "restoringHint": "Hold Mera åben på Wi-Fi. Det tager et minut eller to.",
+    "restoringTitle": "Gendanner dine data",
+    "schedule": "Plan: {{cadence}}",
+    "show": "Vis",
+    "startRestoring": "Start gendannelse",
+    "stepSaved": "Gemt",
+    "where": "Hvor",
+    "restoreSourceIcloud": "Backups lavet på en iPhone logget ind på denne iCloud",
+    "restoreSourceDrive": "Backups lavet på alle telefoner, iPhone eller Android"
+  },
+  "preferences": {
+    "notifications": "Notifikationer",
+    "meraProtocol": "Mera Protokol",
+    "privacyPolicy": "Privatlivspolitik",
+    "termsOfService": "Servicevilkår",
+    "contentPolicy": "Indholdspolitik",
+    "support": "Kontakt support",
+    "faq": "Ofte stillede spørgsmål",
+    "reportBug": "Rapportér en fejl",
+    "deleteAccount": "Slet konto",
+    "logout": "Log ud",
+    "signOutModalTitle": "Log ud",
+    "signOutConfirm": "Når du logger ud, slettes alt, der er gemt på denne enhed. Det gælder dine gemte artikler, læsehistorik, fulgte historier og tilpasning. Du skal logge ind igen for at bruge Mera.",
+    "signOut": "Log ud",
+    "continue": "Fortsæt",
+    "finalConfirmation": "Endelig bekræftelse",
+    "absolutelySure": "Er du helt sikker?",
+    "yesDeleteAccount": "Ja, slet konto",
+    "deletionFailedTitle": "Sletning mislykkedes",
+    "deletionFailedDescription": "Der opstod et problem under sletningen af din konto. Prøv igen.",
+    "deleteAccountConfirmGrace": "Din konto bliver planlagt til sletning og slettes permanent efter 30 dage. Denne telefon kan ikke logge ind på den igen. Du kan ikke fortryde dette.",
+    "deleteAccountWarningGrace": "⚠️ Efter 30 dage fjernes dine kontodata permanent. Faktureringsoplysninger gemmes i 8 år efter sidste ændring, til bogføring. Du kan ikke fortryde dette.",
+    "finalConfirmationBodyGrace": "Dette planlægger permanent sletning af din konto om 30 dage.",
+    "accountDeletionScheduledTitle": "Sletning planlagt",
+    "accountDeletionScheduledDescription": "Din konto bliver slettet permanent om 30 dage.",
+    "signedOutTitle": "Logget ud",
+    "signedOutDescription": "Du er nu logget ud.",
+    "logoutFailedTitle": "Log ud mislykkedes",
+    "logoutFailedDescription": "Der opstod et problem under udlogningen. Prøv igen.",
+    "rateApp": "Bedøm Mera News"
+  },
+  "settings": {
+    "groupHelp": "Hjælp",
+    "groupAccount": "Konto",
+    "languageRow": "Sprog"
+  },
+  "configPanel": {
+    "factDeletedTitle": "Faktum slettet",
+    "factDeletedDescription": "Faktummet og dets fulgte emner er fjernet.",
+    "deleteFailedTitle": "Sletning mislykkedes",
+    "deleteFailedDescription": "Faktummet kunne ikke slettes. Prøv igen.",
+    "deleteFactTitle": "Slet faktum",
+    "deleteFactConfirm": "Er du sikker på, at du vil slette dette faktum?",
+    "deleteFactWarning": "Dets emner og de historier, de har fundet, slettes også, og Mera holder op med at lede efter nyheder om det.",
+    "yesDelete": "Ja, slet",
+    "addTopic": "Tilføj emne",
+    "addTopicDescription": "Skriv det emne, du vil følge for dette faktum. Appen finder nyheder ud fra dit emne og vurderer, hvor relevante de er ud fra faktummet.",
+    "addTopicPlaceholder": "f.eks. AI-regulering i Europa",
+    "adding": "Tilføjer...",
+    "generateMoreTopicsFailedTitle": "Emnegenerering mislykkedes",
+    "generateMoreTopicsFailedDescription": "Kunne ikke generere nye emner. Prøv igen.",
+    "starterPlan": "Starter-abonnement",
+    "individualPlan": "Individuelt abonnement",
+    "professionalPlan": "Professionelt abonnement",
+    "retryTopicGeneration": "Prøv igen"
+  },
+  "errors": {
+    "somethingWentWrong": "Noget gik galt",
+    "unexpectedError": "Der opstod en uventet fejl. Prøv igen.",
+    "failedToLoad": "Kunne ikke indlæses",
+    "errorLoadingContent": "Fejl ved indlæsning af indhold",
+    "networkError": "Kan ikke oprette forbindelse til serveren. Tjek din forbindelse og prøv igen.",
+    "feedError": "Kunne ikke indlæse dit feed. Prøv igen.",
+    "accountRestricted": "Konto begrænset",
+    "accountRestrictedDescription": "Din konto er blevet begrænset. Kontakt venligst support.",
+    "scoring": {
+      "offline": {
+        "title": "Du er offline",
+        "message": "Vi kan ikke nå serveren for at vælge nyheder til dig. Tjek din forbindelse: dit feed opdaterer sig selv, når du er online igen."
+      },
+      "server": {
+        "title": "Tjenesten er utilgængelig",
+        "message": "Vi kunne ikke nå nyhedstjenesten. Det er som regel kortvarigt: vi prøver igen, og dit feed opdaterer sig selv."
+      },
+      "generic": {
+        "title": "Kunne ikke opdatere dit feed",
+        "message": "Noget gik galt, da vi skulle vælge nyheder til dig. Vi prøver igen: træk ned for at opdatere, hvis det fortsætter."
+      }
+    },
+    "accountRestrictedContact": "Skriv til support",
+    "networkErrorBody": "Kan ikke oprette forbindelse. Tjek venligst din internetforbindelse.",
+    "networkErrorTitle": "Netværksfejl"
+  },
+  "download": {
+    "modelDownloading": "Henter Mera-modeller",
+    "modelProgress": "{{percent}}%",
+    "completeTitle": "Download fuldført",
+    "failedTitle": "Download mislykkedes",
+    "failedConnection": "Tjek din forbindelse, og prøv igen.",
+    "failedServer": "Der opstod et problem med downloadserveren. Prøv igen senere.",
+    "failedDamaged": "Downloadet blev beskadiget. Prøv igen.",
+    "onDeviceReady": "Mera kører nu på denne telefon.",
+    "failedSpace": "Der er ikke nok plads på telefonen. Frigør plads, og prøv igen.",
+    "betaTitle": "{{title}} (Beta)",
+    "relevanceDone": "Mera-relevansmodellen er nu på denne telefon."
+  },
+  "chat": {
+    "startingChat": "Starter chat...",
+    "loadingModel": "Indlæser AI-model...",
+    "loadingModelProgress": "Indlæser AI-model... {{percent}}%",
+    "reloadingModel": "Indlæser AI-model igen... {{percent}}%",
+    "inferenceError": "Vi kan lige nu ikke nå Meras tjeneste. Prøv igen om lidt.",
+    "send": "Send",
+    "streamingLabels": {
+      "adaptingFeed": "Tilpasser feed",
+      "analyzing": "Analyserer",
+      "buildingProfile": "Opbygger profil",
+      "calibrating": "Kalibrerer",
+      "connectingDots": "Forbinder punkterne",
+      "contextualizing": "Sætter i kontekst",
+      "detectingPatterns": "Finder mønstre",
+      "discoveringThemes": "Finder temaer",
+      "evaluatingSignals": "Vurderer signaler",
+      "learningPreferences": "Lærer dine præferencer",
+      "mappingInterests": "Kortlægger interesser",
+      "optimizing": "Optimerer",
+      "personalizing": "Personaliserer",
+      "processing": "Behandler",
+      "refiningTaste": "Finpudser smag",
+      "synthesizing": "Sammenfatter",
+      "tuningRelevance": "Justerer relevans",
+      "understanding": "Forstår",
+      "updatingModel": "Opdaterer model",
+      "weighingTopics": "Vejer emner"
+    },
+    "hideKeyboard": "Skjul tastatur",
+    "stop": "Stop",
+    "stopped": "Stoppet",
+    "replyLeakFallback": "Forstået. Er der andet, du vil tilføje?",
+    "replyProcessFallback": "Beklager, jeg nåede ikke at svare på det. Kan du sige det igen?",
+    "cloudOnlyNotice": "Det kræver Meras private sky. Du kan skifte under Indstillinger, under Mera Protokol.",
+    "onDeviceBetaNote": "Mera på denne telefon er i beta, så svarene kan være langsommere eller mindre præcise.",
+    "statusWarming": "Gør klar",
+    "statusReady": "Klar",
+    "statusError": "Fejl",
+    "turnNoAnswer": "Jeg kunne ikke klare det. Prøv at spørge på en anden måde.",
+    "turnFailed": "Det blev ikke færdigt. Prøv igen.",
+    "tryingAgain": "Prøver igen",
+    "factRemovedLine": "Jeg fjernede {{facts}}, fordi jeg ikke kunne finde nyhedsemner. Hvad skal jeg i stedet gemme?",
+    "turnInterrupted": "Meras svar stoppede, da du forlod appen.",
+    "replyUnfinished": "Ikke færdig"
+  },
+  "personaChat": {
+    "introMessage": "Hej, jeg er Mera.\n\nFortæl mig om dit liv: hvor du bor, hvad du laver, og hvem du holder af. Jeg finder de nyheder, der påvirker dig. Alt andet, du har lyst til, kan vi følge som historier.\n\nDel så meget eller så lidt, du vil. Det du fortæller mig, bliver på denne telefon. Ingen andre end dig har adgang til dine data."
+  },
+  "floatingChat": {
+    "close": "Luk",
+    "title": "Mera",
+    "aboutThisStory": "OM DENNE HISTORIE",
+    "earlierConversation": "Tidligere samtale",
+    "factSavedTitle": "Gemt i din persona",
+    "factDeletedTitle": "Fjernet fra din persona",
+    "factUpdatedTitle": "Præferencer opdateret",
+    "chipAddLocation": "Tilføj hvor jeg bor",
+    "chipAddLocationMessage": "Jeg vil gerne fortælle dig, hvor jeg bor",
+    "chipShowFacts": "Vis mine oplysninger",
+    "chipShowFactsMessage": "Hvad ved du i øjeblikket om mig?",
+    "chipHelpSetup": "Hjælp mig med opsætningen",
+    "chipHelpSetupMessage": "Hjælp mig med at sætte min persona op",
+    "chipDataHandling": "Hvordan håndteres mine data?",
+    "chipDataHandlingMessage": "Hvordan håndterer Mera mine data?",
+    "newChat": "Ny chat",
+    "inputPlaceholder": "Skriv en besked...",
+    "viewPreviousMessages": "Se tidligere beskeder",
+    "requestUnblock": {
+      "button": "Anmod om oplåsning",
+      "pendingButton": "Afventer gennemgang",
+      "refreshButton": "Opdater",
+      "modalTitle": "Anmod om oplåsning af konto",
+      "warningText": "Chathistorikken, der førte til denne blokering, sendes til vores team til gennemgang. Hvis overtrædelsen vurderes som alvorlig, kan din konto blive lukket. Forklar nedenfor, hvad der skete.",
+      "feedbackPlaceholder": "Fortæl os, hvad der skete, og hvorfor din konto bør oplåses...",
+      "submit": "Send anmodning",
+      "submitting": "Sender...",
+      "submittedConfirmation": "Din anmodning er sendt og afventer gennemgang. Vi tjekker din status igen, når du trykker på Opdater.",
+      "alreadyPending": "Du har allerede en oplåsningsanmodning, der afventer gennemgang.",
+      "error": "Din anmodning kunne ikke sendes. Prøv igen."
+    },
+    "topicGenFailed": "Kunne ikke lave emner til dette.",
+    "topicGenRetry": "Prøv igen",
+    "aiUsageNoticeGeneral": "Mera kan lave fejl, så tjek alt vigtigt.",
+    "factDeletePendingTitle": "Bliver fjernet fra din persona",
+    "saveAsWritten": "Gem som jeg skrev det",
+    "factDeleteRemove": "Fjern",
+    "factDeleteKeep": "Behold",
+    "factDeleteKept": "Intet blev fjernet.",
+    "topicsSavedHint": "Emner gemt! Fortæl mig mere om dit liv, eller tryk på {{close}} for at begynde at udforske.",
+    "guidelinesAfter": ". Hvis den opdager misbrug, sætter den din konto på pause, indtil du beder om en gennemgang.",
+    "guidelinesBefore": "Du taler med Mera, en AI, ikke en person. Mera følger ",
+    "guidelinesLink": "indholdsretningslinjerne",
+    "aiSubtitle": "En AI, ikke en person",
+    "aboutTitle": "Om Mera",
+    "mayMistakes": "Mera kan lave fejl, så tjek vigtige nyheder ved kilden.",
+    "cardWaitingHint": "Tryk på en mulighed ovenfor, eller skriv ja",
+    "cardCancelled": "Okay, intet blev ændret",
+    "changeUndone": "Fortrudt",
+    "cardTapHint": "Tryk på en mulighed ovenfor."
+  },
+  "articleFeedback": {
+    "thumbsDownMessage": "Jeg vil ikke have artikler som denne: \"{{title}}\". Hjælp mig med at justere mine forslag.",
+    "intro": "Hvad kan jeg gøre for dig? Jeg kan forklare, hvorfor du fik dette forslag, eller hjælpe dig med at få bedre forslag.",
+    "introArticle": "Hvad kan jeg hjælpe dig med? Jeg kan hjælpe dig med at justere dine nyhedsforslag ud fra denne artikel.",
+    "introLikeTuning": "Du kunne godt lide denne historie. Fortæl mig mere, så justerer jeg dit feed.",
+    "introDislikeTuning": "Du kunne ikke lide denne historie. Fortæl mig hvorfor, så justerer jeg dit feed.",
+    "chipWhy": "Hvorfor fik jeg dette forslag?",
+    "chipWhyMessage": "Hvorfor fik jeg dette forslag?",
+    "chipDontWant": "Jeg vil ikke have dette forslag",
+    "chipDontWantMessage": "Jeg vil ikke have dette forslag. Hvad skal vi ændre, så jeg holder op med at få artikler som denne?",
+    "chipMoreLikeThis": "Jeg vil have mere af det her",
+    "chipMoreLikeThisMessage": "Jeg vil gerne have flere artikler som denne. Skal jeg tilføje noget til min profil, eller følge det som en historie?",
+    "proposalTitle": "Foreslåede ændringer",
+    "expectedEffects": "Forventet effekt",
+    "proposalConfirm": "Ja, gør det",
+    "proposalCancel": "Ikke nu",
+    "proposalApplied": "Ændringerne er gemt",
+    "proposalCancelled": "Annulleret",
+    "proposalExpired": "Dette forslag er ikke længere aktivt",
+    "actionAddFact": "Tilføj fakta",
+    "actionUpdateFact": "Opdater fakta",
+    "actionDeleteFact": "Fjern fakta",
+    "actionAddTopics": "Tilføj emner",
+    "actionRemoveTopics": "Fjern emner",
+    "actionFeatureRequest": "Send funktionsforslag til Mera-teamet",
+    "actionShowLessTopic": "Vis mindre om et emne",
+    "actionShowMoreTopic": "Vis mere om et emne",
+    "actionDownRank": "Nedprioritér et emne",
+    "actionPublicationBoost": "Markér en udgiver som foretrukken",
+    "actionPublicationDeprioritize": "Vis mindre fra en udgiver",
+    "actionPublicationMute": "Markér en udgiver som ikke foretrukken",
+    "actionSourceScopeBoost": "Foretræk kilder fra et land",
+    "actionSourceScopeDeprioritize": "Vis mindre fra kilder i et land",
+    "actionSuppress": "Filtrér en frase fra",
+    "actionPinTopic": "Fastgør et emne",
+    "actionUnpinTopic": "Frigør et emne",
+    "actionRetireTopic": "Udfas et emne",
+    "actionRetireSuppression": "Fjern et filter",
+    "chooseOneHint": "Vælg én mulighed",
+    "actionSetFactPlaces": "Ændr hvor nyheder om dette kommer fra"
+  },
+  "publicationVisits": {
+    "badge_one": "Du har besøgt {{publication}} én gang de sidste 30 dage",
+    "badge_other": "Du har besøgt {{publication}} {{count}} gange de sidste 30 dage",
+    "tooltipA11y": "Om læsehistorik",
+    "tooltipIntro": "Mera holder styr på dine læsevaner for dig. Den historik gemmes på din enhed, og Meras servere ser den aldrig.",
+    "tooltipLink": "Se al din læsehistorik her."
+  },
+  "savedSuggestions": {
+    "savedToastTitle": "Gemt",
+    "removedToastTitle": "Fjernet",
+    "saveAction": "Gem",
+    "removeAction": "Fjern fra gemte",
+    "savedToastMessage": "Tilføjet til Læs senere",
+    "removedToastMessage": "Fjernet fra gemte",
+    "emptyTitle": "Intet gemt endnu",
+    "archiveAction": "Arkiv",
+    "moveToArchive": "Flyt til Arkiv",
+    "moveToReadLater": "Flyt til Læs senere",
+    "movedToArchive": "Flyttet til Arkiv",
+    "movedToReadLater": "Flyttet til Læs senere",
+    "archivedToastMessage": "Tilføjet til Arkiv",
+    "removeShort": "Fjern"
+  },
+  "nativeUpdate": {
+    "updateRequiredTitle": "Opdatering påkrævet",
+    "updateRequiredBody": "Opdater venligst Mera til den nyeste version for at fortsætte.",
+    "updateCta": "Opdater"
+  },
+  "feedback": {
+    "submitButtonLabel": "Send",
+    "cancelButtonLabel": "Annuller",
+    "messageLabel": "Beskrivelse",
+    "messagePlaceholder": "Hvad er fejlen? Hvad forventede du?",
+    "isRequiredLabel": "(påkrævet)",
+    "successMessageText": "Tak for din feedback!",
+    "addScreenshotButtonLabel": "Tilføj et skærmbillede",
+    "removeScreenshotButtonLabel": "Fjern skærmbilledet",
+    "captureScreenshotButtonLabel": "Tag et skærmbillede",
+    "errorTitle": "Fejl",
+    "formError": "Udfyld venligst alle påkrævede felter.",
+    "captureScreenshotError": "Kunne ikke tage skærmbilledet.",
+    "genericError": "Feedback kunne ikke sendes på grund af en uventet fejl."
+  },
+  "observability": {
+    "title": "Overvågning",
+    "noteTitle": "Dine data, på din enhed",
+    "noteBody": "Denne skærm læser Meras database på enheden direkte. Det er de data, der bygger dit feed, vist her for overblik og fejlfinding. Meras servere gemmer ikke dine fakta, din læsehistorik eller de forslag, der bygges ud fra dem.",
+    "noteExceptions": "Undtagelser: din kontoprofil (login, abonnement, notifikationer, sprog) synkroniseres til din Mera-konto, svar du sender til Mera-teamet gemmes sammen med den, og når cloud-AI er slået til, krypteres dine fakta på enheden, før de sendes til scoring og emnetjek.",
+    "noteFooter": "Værdierne her er rå og til diagnose. Rækker i feedet ryddes automatisk efter 48 timer. Du kan slette dine fakta, feed-cache og visningshistorik under Administrer data.",
+    "articles": "Artikler",
+    "relevant": "Relevant",
+    "unscored": "Uden score",
+    "scheduler": "Planlægger",
+    "dbTables": "Dine data",
+    "table": "",
+    "rowsStatus": "Antal",
+    "schedulerTasks": "Baggrundsopgaver",
+    "task": "Opgave",
+    "status": "Status",
+    "lastRun": "Sidste kørsel",
+    "progress": "Fremskridt",
+    "noTasksYet": "Ingen opgaver registreret endnu",
+    "feed": "Nyhedsfeed",
+    "feedFunnel": "Feed-tragt",
+    "protocol": "AI på enheden",
+    "system": "System",
+    "settings": "Indstillinger",
+    "noSettings": "Ingen indstillinger",
+    "notLoaded": "Ikke indlæst",
+    "never": "Aldrig",
+    "running": "{{count}} kører",
+    "failed": "{{count}} fejlede",
+    "pending": "{{count}} afventer"
+  },
+  "tableDetail": {
+    "rowsOfCols": "{{rows}} af {{total}} rækker · {{cols}} kolonner",
+    "rowsAndCols": "{{rows}} rækker · {{cols}} kolonner",
+    "tableEmpty": "Tabellen er tom",
+    "loadMore": "Indlæs de næste {{count}}",
+    "allRowsLoaded": "Alle {{count}} rækker er indlæst"
+  },
+  "sync": {
+    "fetchingTopics": "Finder dagens nyheder om dine emner…",
+    "checkingForUpdates": "Leder efter opdateringer…",
+    "downloadingArticles": "Henter artikler…",
+    "savingArticles": "Gemmer artikler…",
+    "analyzingRelevance": "Analyserer relevans…",
+    "upToDate": "Dit feed er opdateret",
+    "waitingForConnection": "Venter på forbindelse…",
+    "serverUnavailable": "Serveren er ikke tilgængelig: prøver igen snart",
+    "sessionExpired": "Sessionen er udløbet: log venligst ind igen",
+    "noTopics": "Tilføj emner for at se dine nyheder",
+    "storageFull": "Frigør lagerplads på enheden, og prøv igen",
+    "syncFailed": "Vi kunne ikke hente det seneste indhold. Træk for at opdatere."
+  },
+  "personaAudit": {
+    "title": "Ændringer i din profil",
+    "empty": "Ingen ændringer endnu. Når Mera justerer din profil, vises hver ændring her.",
+    "revertedBadge": "Fortrudt",
+    "revertConfirmTitle": "Fortryd denne ændring?",
+    "revertConfirmBody": "Din profil bliver sat tilbage til, som den var før ændringen.",
+    "revertConfirmCta": "Fortryd",
+    "revertSuccessTitle": "Ændringen er fortrudt",
+    "revertSuccessBody": "Din profil er tilbage, som den var.",
+    "revertFailedTitle": "Kunne ikke fortryde",
+    "revertFailedBody": "Denne ændring kan ikke fortrydes lige nu.",
+    "sources": {
+      "nudge": "Forslag",
+      "chat": "Chat",
+      "feedback": "Feedback",
+      "digest": "Oversigt",
+      "slider": "Manuel",
+      "migration": "Opsætning",
+      "user": "Dig",
+      "llm": "Registreret automatisk",
+      "unknown": "System"
+    },
+    "actionLabels": {
+      "setTopicWeight": "Justerede emnets vægt",
+      "setFactWeight": "Justerede interessens vægt",
+      "setLocationWeight": "Justerede lokationens vægt",
+      "addTopic": "Tilføjede emne",
+      "addNegativeTopic": "Skjulte emne",
+      "retireTopic": "Fjernede emne",
+      "suppressTopic": "Undertrykte emne",
+      "addSuppression": "Tilføjede undertrykkelse",
+      "setHighPriority": "Satte prioritet",
+      "setPublicationPref": "Præference for medie",
+      "nudgeSubscribePublication": "Forslag om medie",
+      "nudgeBrowseRelated": "Forslag om relateret emne",
+      "reassignTopic": "Flyttede emne",
+      "mergeFacts": "Samlede interesser",
+      "revertChange": "Fortrød en ændring",
+      "unknown": "Ændring i profilen",
+      "hygieneDeleteFact": "Fjernede oplysning",
+      "addLocation": "Tilføjede lokation",
+      "deleteLocation": "Fjernede lokation",
+      "retireSuppression": "Fjernede et filter",
+      "setSourceScopePref": "Justerede kildeomfang",
+      "migrateFact": "Overførte en interesse",
+      "setScoringOverride": "Justerede hvordan dine historier rangeres",
+      "setFactPlaces": "Ændrede hvor nyhederne kommer fra",
+      "setFactNewsStopped": "Stoppede nyheder for en interesse"
+    },
+    "summary": {
+      "added": "Tilføjede {{name}}",
+      "removed": "Fjernede {{name}}",
+      "muted": "Skjulte {{name}}",
+      "countsMore": "{{name}} vægter mere",
+      "countsLess": "{{name}} vægter mindre",
+      "pinned": "Fastgjorde {{name}}",
+      "unpinned": "Frigjorde {{name}}",
+      "notInterested": "Ikke interesseret i {{name}}",
+      "showingAgain": "Viser {{name}} igen",
+      "moreFrom": "Mere fra {{name}}",
+      "cleared": "Din indstilling for {{name}} er nulstillet",
+      "moreSourcesFrom": "Flere kilder fra {{name}}",
+      "fewerSourcesFrom": "Færre kilder fra {{name}}",
+      "clearedSourcesFrom": "Din indstilling for kilder fra {{name}} er nulstillet",
+      "carriedOver": "Overførte {{name}}",
+      "undone": "Fortrudt: {{change}}",
+      "placesSet": "Ændrede hvor nyheder om {{name}} kommer fra",
+      "newsStopped": "Stoppede nyheder om {{name}}",
+      "preferred": "Satte {{name}} som Foretrukket",
+      "notPreferred": "Satte {{name}} som Ikke foretrukket",
+      "preferredSourcesFrom": "Satte kilder fra {{name}} som Foretrukket"
+    }
+  },
+  "calibration": {
+    "notificationTitle": "Tilpas Mera til din smag",
+    "notificationBody": "Mera's rangering på enheden har været uenig med sin egen vurdering {{count}} gange for nylig. Kalibrér igen for at lukke kløften.",
+    "recalibrateChip": "Kalibrér nu",
+    "chatIntro": "Jeg har tvivlet på, hvordan jeg rangerer dine nyheder for nylig. Vil du have, at jeg kalibrerer igen, så min scoring passer bedre til din smag? Tryk på \"Kalibrér nu\", så justerer jeg den. Du kan altid fortryde det.",
+    "confirmChip": "Kalibrér nu",
+    "runningBody": "Kalibrerer din rangering igen…",
+    "successTitle": "Kalibreret",
+    "successBody": "Jeg har justeret min rangering, så den passer bedre til din smag.",
+    "noChangeBody": "Din rangering ser allerede god ud, så der er ingen ændringer.",
+    "failedBody": "Jeg kunne ikke færdiggøre kalibreringen lige nu. Jeg prøver igen senere.",
+    "actionRecalibrate": "Juster relevansscoring igen"
+  },
+  "feedbackTree": {
+    "confirmMuteTitle": "Vil du aldrig se dette medie?",
+    "confirmMuteBody": "Du vil ikke se artikler fra {{publication}} igen. Du kan fortryde det når som helst.",
+    "undoneTitle": "Ændringen er fortrudt",
+    "followStory": "Følg denne historie",
+    "confirmMuteBodyUnnamed": "Du vil ikke se artikler fra dette medie igen. Du kan fortryde det når som helst.",
+    "menu": {
+      "title": "Hvad er galt med denne historie?",
+      "again": "Noget andet?",
+      "pickAnother": "Vælg en anden grund, eller tryk på Færdig.",
+      "factSubtitle": "Mera viste dette på grund af: {{fact}}",
+      "rowProfile": "Min profil skal ændres",
+      "rowNotAbout": "Historien handler ikke om \"{{fact}}\"",
+      "rowPlace": "Forkert sted for mig",
+      "rowSite": "Problem med {{site}}",
+      "profileTitle": "Hvad skal ændres ved \"{{fact}}\"?",
+      "mattersLess": "Det betyder mindre for mig nu",
+      "detailsWrong": "Mine oplysninger er forkerte eller forældede",
+      "lessTitle": "Hvor mange nyheder om \"{{fact}}\"?",
+      "showLess": "Vis mig mindre om dette",
+      "onlyBig": "Vis kun store nyheder om dette",
+      "stopNews": "Stop nyheder om dette",
+      "placeTitle": "Hvor skal nyheder om \"{{fact}}\" komme fra?",
+      "placeNote": "Historien er fra {{site}}, en hjemmeside i {{country}}.",
+      "anyCountry": "Ethvert land er fint",
+      "placeOnly": "Kun {{place}}",
+      "chooseCountry": "Vælg et land",
+      "willRecheck": "Mera tjekker dette igen",
+      "siteTitle": "Om {{site}}",
+      "paywalled": "Jeg kan ikke læse den, den er bag en betalingsmur",
+      "noTrust": "Jeg stoler ikke på den",
+      "trustTitle": "Du stoler ikke på {{site}}",
+      "trustNever": "Vis aldrig {{site}}",
+      "hardToUse": "Hjemmesiden er svær at bruge",
+      "reportTitle": "Skal Mera Labs også høre om {{site}}?",
+      "reportYes": "Ja, send det til Mera Labs",
+      "reportNo": "Nej tak",
+      "reportFootnote": "Kun hjemmesiden og din grund sendes. Intet om dig.",
+      "alsoTell": "Fortæl også Mera Labs",
+      "tellMera": "Fortæl Mera",
+      "tellRoot": "Sig det med dine egne ord",
+      "tellProfile": "Fortæl Mera hvad der har ændret sig",
+      "tellPlace": "Nævn en by, en region eller et land",
+      "tellSite": "Fortæl Mera hvad der gik galt med hjemmesiden",
+      "tellTrust": "Fortæl Mera hvorfor du ikke stoler på den",
+      "tellReport": "Tilføj noget til Mera Labs",
+      "answerMistake": "Noteret som Meras fejl",
+      "answerA11y": "{{row}}, besvaret: {{answer}}",
+      "iconLabel": "Hvad er galt med denne historie?",
+      "iconGiven": "Feedback givet",
+      "toastSaved": "Feedback gemt",
+      "prefillIntro": "Mera viste mig en historie, der ikke passer.",
+      "prefillWhat": "Hvad gik galt: {{reason}}",
+      "prefillStory": "Historie fra: {{site}}, {{country}}, på {{language}}.",
+      "prefillChecked": "Tjekket af: {{scorer}}",
+      "scorerPhone": "denne telefon",
+      "scorerCloud": "Meras sky",
+      "sheetHint": "Vi har udfyldt dette for dig. Ret det du vil, og tryk derefter på Send.",
+      "sheetWhat": "Hvad skete der",
+      "sheetNot": "Ikke medtaget: selve historien, dine fakta eller din konto.",
+      "toastChanges_one": "{{count}} ændring gemt",
+      "toastChanges_other": "{{count}} ændringer gemt",
+      "toastMistakes_one": "Meras fejl er noteret",
+      "toastMistakes_other": "{{count}} af Meras fejl er noteret",
+      "toastBoth": "{{changes}} · {{mistakes}}",
+      "answerLess": "Mindre om dette",
+      "answerBigOnly": "Kun store nyheder",
+      "answerStopped": "Ikke flere nyheder om dette",
+      "answerPaywalled": "Bag en betalingsmur",
+      "answerSent": "{{answer}} · Sendt til Mera Labs",
+      "toastMistakeCount_one": "{{count}} fejl noteret",
+      "toastMistakeCount_other": "{{count}} fejl noteret",
+      "prefillReasonNotAbout": "Historien passer ikke til den interesse, den blev vist under",
+      "prefillStoryNoLanguage": "Historie fra: {{site}}, {{country}}.",
+      "prefillStoryNoCountry": "Historie fra: {{site}}, på {{language}}.",
+      "prefillStorySiteOnly": "Historie fra: {{site}}."
+    }
+  },
+  "topicPlan": {
+    "title": "Emner jeg vil følge",
+    "loading": "Indlæser emner…",
+    "generating": "Genererer emner…",
+    "generateMore": "Generer flere",
+    "generatingMore": "Genererer…",
+    "save": "Gem",
+    "discard": "Kassér",
+    "discardConfirm": "Ja, kassér",
+    "discardWarning": "Dette fjerner oplysningen og alle dens emner. Det kan ikke fortrydes.",
+    "saveAll": "Gem alle ({{count}})",
+    "discardAll": "Kassér alle",
+    "discardAllWarning_one": "Dette fjerner {{count}} oplysning og alle dens emner. Det kan ikke fortrydes.",
+    "discardAllWarning_other": "Dette fjerner {{count}} oplysninger og alle deres emner. Det kan ikke fortrydes.",
+    "delete": "Fjern emne",
+    "undo": "Fortryd",
+    "settledTitle": "Emner gemt",
+    "settledSummary": "{{count}} emner aktive for denne oplysning.",
+    "discardedTitle": "Kasseret",
+    "discardedSummary": "Denne oplysning og dens emner blev fjernet.",
+    "resolveBeforeContinuing": "Vælg en handling, før du fortsætter."
+  },
+  "factChoice": {
+    "titleSingle": "Vil du tilføje dette til din persona?",
+    "titleChoose": "Hvilken mente du?",
+    "add": "Tilføj",
+    "dismiss": "Spring over",
+    "dismissedTitle": "Ikke tilføjet",
+    "dismissedSummary": "Intet blev gemt. Fortæl Mera hvad du mente, så prøver den igen.",
+    "expired": "Dette stammer fra en tidligere chat, så det kan ikke længere tilføjes.",
+    "resolveBeforeContinuing": "Vælg en læsning, eller tryk på Spring over, før du fortsætter.",
+    "addAll": "Tilføj alle ({{count}})",
+    "skipAll": "Spring alle over",
+    "addAllA11y": "Tilføj alle {{count}} forslag",
+    "skipAllA11y": "Spring alle {{count}} forslag over",
+    "titleReplace": "Vil du erstatte dette faktum?",
+    "replace": "Erstat",
+    "replacesLabel": "Erstatter",
+    "replacesTopics_one": "og dets 1 emne",
+    "replacesTopics_other": "og dets {{count}} emner",
+    "replacesNoUndo": "Erstat fjerner det gamle faktum og dets emner. Det kan du ikke fortryde.",
+    "replacesLoading": "Tjekker hvad dette erstatter",
+    "replacesUnavailable": "Mera kan ikke vise, hvad dette ville fjerne lige nu. Prøv igen om lidt.",
+    "keepBoth": "Behold begge",
+    "titleAlsoAdd": "Vil du også tilføje dette?",
+    "pendingHint": "Vælg en mulighed ovenfor, eller skriv dit svar.",
+    "overlapsLabel": "Overlapper med",
+    "overlapsReplaceNote": "Erstat ville fjerne det og dets emner.",
+    "replaceAll": "Erstat alle",
+    "keepAll": "Behold alle",
+    "replaceAllA11y": "Erstat med alle {{count}} forslag",
+    "keepAllA11y": "Behold dine fakta og tilføj alle {{count}} forslag"
+  },
+  "conflict": {
+    "title": "Mulig konflikt",
+    "newLabel": "Nyt",
+    "existingLabel": "Eksisterende",
+    "keepBoth": "Behold begge",
+    "keepBothPreview": "Begge fakta bliver i din profil.",
+    "replaceOld": "Erstat det gamle",
+    "replaceOldPreview": "Fjerner: {{statement}}",
+    "merge": "Slå sammen til ét",
+    "mergePreview": "Ét faktum: {{statement}}",
+    "dismiss": "Afvis",
+    "dismissPreview": "Ingen ændringer.",
+    "mergeEditLabel": "Rediger det sammenlagte faktum",
+    "mergePlaceholder": "Sammenlagt udsagn",
+    "mergeCancel": "Annuller",
+    "mergeApply": "Anvend sammenlægning",
+    "statusKeptBoth": "Begge fakta er beholdt",
+    "statusReplaced": "Det gamle faktum er erstattet",
+    "statusMerged": "Sammenlagt til ét faktum",
+    "statusDismissed": "Afvist"
+  },
+  "hygiene": {
+    "notificationTitle": "Vil du rydde op i din profil?",
+    "notificationBody_one": "Mera fandt {{count}} oprydning til din profil.",
+    "notificationBody_other": "Mera fandt {{count}} oprydninger til din profil.",
+    "reviewChip": "Gennemgå",
+    "accept": "Accepter",
+    "reject": "Afvis",
+    "effectTooBroad": "Sænker dette fakta's vægt, så det trækker færre historier ind, der ikke hører til.",
+    "effectStaleTopic": "Udfaser dette stille emne.",
+    "effectStaleFact": "Fjerner dette faktum. Ingen af dets emner er aktive længere.",
+    "effectIncoherentTopics": "Erstatter disse emner med bedre emner til dette faktum.",
+    "appliedTitle": "Oprydning udført",
+    "appliedBody": "Din profil er ryddet op. Se ændringsloggen for at gennemgå.",
+    "applyFailedTitle": "Kunne ikke udføre oprydningen",
+    "applyFailedBody": "Prøv igen senere.",
+    "effectLocationConflict": "Beholder det nyere sted og fjerner det ældre.",
+    "keepBoth": "Behold begge",
+    "merge": "Slå sammen",
+    "mergeNote": "Sammenlægning fjerner det andet faktum. Det kan ikke fortrydes.",
+    "titleDuplicate": "To fakta siger næsten det samme",
+    "titleIncoherentTopics": "Nogle emner passer ikke til dette faktum",
+    "titleLocationConflict": "To steder er uenige",
+    "titleStaleFact": "Et faktum har ingen aktive emner tilbage",
+    "titleStaleTopic": "Et emne er blevet stille",
+    "titleTooBroad": "Et faktum trækker for meget ind",
+    "titleFollowInstead": "En historie at følge",
+    "effectFollowInstead": "Fulgte historier er gratis, og ingen AI læser dem.",
+    "keepFact": "Behold det som faktum",
+    "followInsteadTopicMoves": "Nye artikler om {{topic}} vil gå til Fulgte historier i stedet for dit Feed.",
+    "followInsteadFactGoes": "{{fact}} forlader din profil, og det kan du ikke fortryde. Nye artikler om {{topic}} vil gå til Fulgte historier.",
+    "followInsteadDoneTitle": "Følger {{topic}}",
+    "followInsteadDoneBody": "Nye artikler havner i Fulgte historier.",
+    "followInsteadNotificationTitle": "En historie at følge",
+    "followInsteadNotificationBody": "Mera fandt noget, der passer til Fulgte historier.",
+    "summary": {
+      "duplicate": "{{fact}} gentager {{other}}",
+      "locationConflict": "{{fact}} og {{other}} nævner forskellige steder",
+      "staleFact": "{{fact}} har ingen aktive emner tilbage",
+      "tooBroad": "{{fact}} er meget bred",
+      "incoherentTopics_one": "{{count}} emne under {{fact}} passer ikke til det: {{topics}}",
+      "incoherentTopics_other": "{{count}} emner under {{fact}} passer ikke til det: {{topics}}",
+      "followInsteadFlood": "\"{{topic}}\" fylder dit feed. Vil du følge det som en historie i stedet?",
+      "followInsteadNoStake": "Der er meget nyt om {{topic}}, men intet af det ændrer noget for dig, så dit Feed springer det over. Vil du følge det som en historie for at se det hele?",
+      "staleTopicNoFeed_one": "Intet om {{topic}} har nået dit Feed i {{count}} uge. Det kom fra din profil: {{fact}}. Vil du fjerne det?",
+      "staleTopicNoFeed_other": "Intet om {{topic}} har nået dit Feed i {{count}} uger. Det kom fra din profil: {{fact}}. Vil du fjerne det?"
+    }
+  },
+  "locations": {
+    "title": "Steder",
+    "empty": "Tilføj de steder, du holder af",
+    "add": "Tilføj et sted",
+    "addFirst": "Tilføj et sted",
+    "addTitle": "Tilføj et sted",
+    "addManualTitle": "Tilføj manuelt",
+    "searchPlaceholder": "Søg efter en by",
+    "searchCountries": "Søg efter lande",
+    "noMatches": "Ingen matchende steder fundet",
+    "searchUnavailable": "Søgningen er ikke tilgængelig lige nu. Prøv igen om lidt.",
+    "addManuallyCta": "Kan du ikke finde det? Tilføj manuelt",
+    "cityLabel": "By",
+    "cityPlaceholder": "Skriv navnet på en by",
+    "countryLabel": "Land",
+    "selectCountry": "Vælg et land",
+    "roleLabel": "Hvad betyder dette sted for dig?",
+    "weightLabel": "Hvor meget skal det præge dit feed?",
+    "change": "Skift",
+    "saveCta": "Gem sted",
+    "until": "Indtil {{date}}",
+    "roles": {
+      "home": "Hjem",
+      "travel": "Rejser",
+      "family": "Familie",
+      "partnerFamily": "Partnerens familie",
+      "interest": "Interesse",
+      "work": "Arbejde"
+    },
+    "weight": {
+      "low": "Lav",
+      "medium": "Middel",
+      "high": "Høj"
+    },
+    "toastUpdatedTitle": "Eksisterende sted opdateret",
+    "toastUpdatedBody": "Stedet var allerede gemt, så vi opdaterede det.",
+    "saveFailedTitle": "Kunne ikke gemme stedet",
+    "saveFailedBody": "Prøv igen.",
+    "deleteConfirmTitle": "Fjern dette sted?",
+    "deleteConfirmBody": "Det påvirker ikke længere dit feed, og det vises ikke i World.",
+    "deleteFailedTitle": "Kunne ikke fjerne stedet",
+    "deleteFailedBody": "Prøv igen.",
+    "footnote": "Hvor meget lokalt nyhedsstof hvert sted giver. Fjern eller omdøb et sted via menuen •••.",
+    "intro": "Steder kommer fra dine fakta. Tilføj et her, eller fortæl Mera, hvordan et sted hænger sammen med dig.",
+    "menuA11y": "Valg for {{place}}",
+    "relabel": "Omdøb",
+    "remove": "Fjern",
+    "useForWeather": "Brug til vejret"
+  },
+  "notInterested": {
+    "kinds": {
+      "category": "Kategori",
+      "event_type": "Type af historie",
+      "entity": "Person eller ting",
+      "place": "Sted",
+      "publication": "Kilde",
+      "topic": "Emne"
+    },
+    "cardExemptLabel": "Du filtrerede \"{{filter}}\". Vi viser den alligevel, fordi det er en stor nyhed"
+  },
+  "headlineDepth": {
+    "title": "Topoverskrifter",
+    "subtitle": "Hvor mange Mera læser for dig",
+    "intro": "Mera læser de største historier i hver sektion og vælger dem, der betyder noget for dig. Hæv en sektion for at se flere, eller sænk den for at holde det kort.",
+    "worldwide": "Verden",
+    "optionLabel": "Top {{n}}",
+    "usingDefault": "Bruger standarden på {{n}}.",
+    "customised": "Ændret fra standarden på {{n}}. Vælg {{n}} igen for at gå tilbage.",
+    "saveFailedTitle": "Kunne ikke gemme det",
+    "saveFailedBody": "Din ændring blev ikke gemt. Prøv igen."
+  },
+  "profile": {
+    "updatingAllFacts": "Opdaterer alle fakta",
+    "pleaseWait": "Vent venligst"
+  },
+  "facts": {
+    "screenTitle": "Fakta",
+    "screenSubtitle": "Din profil handler om det, der påvirker dig. Alt andet følger du bare. Tryk på et faktum for at se emner og historier.",
+    "addFact": "Tilføj et faktum",
+    "page": {
+      "edit": "Rediger",
+      "howMuch": "Hvor meget det betyder",
+      "impactfulEmpty": "Ingen historier om dette faktum de sidste 48 timer endnu.",
+      "impactfulHint": "Historier Mera har valgt til dig på grund af dette faktum.",
+      "menuA11y": "Rediger eller slet dette faktum",
+      "new": "Ny",
+      "nextInterest": "Næste faktum",
+      "reach_one": "{{count}} historie de sidste 48 timer",
+      "reach_other": "{{count}} historier de sidste 48 timer",
+      "recentTab": "Seneste artikler",
+      "removeChipA11y": "Fjern {{text}}",
+      "showLessHint": "Mera viser færre historier om disse. Fjern et emne for at se det som før.",
+      "showLessOf": "Vis mindre af",
+      "showLessPlaceholder": "Tilføj et emne",
+      "stillLooking": "Mera leder efter flere emner",
+      "storyCount_one": "{{count}} historie",
+      "storyCount_other": "{{count}} historier",
+      "suggestMore": "Foreslå flere",
+      "title": "Faktum",
+      "topicsTab": "Emner",
+      "filterAll": "Alle",
+      "filterSuggested": "Foreslåede",
+      "filterDiscarded": "Kasserede",
+      "filterA11y": "Vis {{filter}} historier",
+      "allHint": "Alle historier dette faktum fandt de sidste 48 timer.",
+      "discardedHint": "Fundet via dette faktum og holdt ude af dit feed: ikke relevant, skjult af dine filtre eller allerede læst.",
+      "discardedEmpty": "Intet er holdt ude af dit feed for dette faktum endnu.",
+      "deleteTopicA11y": "Slet {{topic}}",
+      "deleteTopicTitle": "Slet emne?",
+      "deleteTopicBody": "Mera holder op med at bruge det for dette faktum og foreslår det ikke igen. Du kan hente det tilbage under Vis mindre af."
+    }
+  },
+  "optimisationPlan": {
+    "notificationTitle": "Din daglige feedjustering er klar",
+    "notificationBody": "Mera gennemgik dine seneste likes og dislikes og fandt {{count}} justeringer.",
+    "reviewChip": "Gennemgå planen",
+    "cardTitle": "Daglig feedjustering",
+    "cardSubtitle": "Gennemgå ændringerne og anvend dem, du er enig i.",
+    "autoSection": "Justeringer",
+    "reviewSection": "Kræver dit svar",
+    "conflictsLabel": "Påvirker også historier, du har liket:",
+    "apply": "Anvend plan",
+    "notNow": "Ikke nu",
+    "discard": "Kassér plan",
+    "discardConfirm": "Kassér denne plan? Disse forslag kommer ikke tilbage.",
+    "discardConfirmYes": "Kassér",
+    "discardConfirmNo": "Behold",
+    "appliedToast": "{{count}} ændringer anvendt",
+    "appliedTitle": "Feed justeret",
+    "empty": "Der er ikke noget at justere lige nu.",
+    "optionApply": "Anvend",
+    "optionSkip": "Spring over"
+  },
+  "pin": {
+    "lockTitle": "Mera er låst",
+    "incorrect": "Forkert pinkode. Prøv igen.",
+    "lockedTryAgain": "For mange forsøg. Prøv igen om {{time}}",
+    "forgot": "Glemt pinkode?",
+    "forgotTitle": "Glemt din pinkode?",
+    "forgotBody": "Log ind igen med din konto for at angive en ny pinkode.",
+    "forgotOffline": "Nulstilling af din pinkode kræver internetforbindelse for at sende en login-kode. Opret forbindelse til internettet og prøv igen.",
+    "forgotConfirm": "Log ind igen",
+    "setupTitle": "Vælg en 4-cifret pinkode",
+    "setupSubtitle": "Du bruger den til at åbne Mera på denne telefon.",
+    "confirmTitle": "Indtast den igen",
+    "mismatch": "Pinkoderne var ikke ens. Start forfra.",
+    "startOver": "Start forfra"
+  },
+  "security": {
+    "requirePinTitle": "Kræv pinkode",
+    "lockEnabledTitle": "Pinkodeoplåsning er til",
+    "lockEnabledDescription": "Du indtaster din pinkode, når du åbner Mera.",
+    "lockDisabledTitle": "Pinkodeoplåsning er fra",
+    "lockDisabledDescription": "Mera åbner uden pinkode. Din pinkode er blevet fjernet.",
+    "changePin": "Skift pinkode",
+    "verifyCurrentTitle": "Indtast nuværende pinkode",
+    "verifyCurrentSubtitle": "Bekræft din nuværende pinkode for at fortsætte",
+    "pinChangedTitle": "Pinkode opdateret",
+    "pinChangedDescription": "Din pinkode er blevet ændret.",
+    "blurImagesTitle": "Slør billeder"
+  },
+  "display": {
+    "screenTitle": "Skærm",
+    "sectionText": "Tekst",
+    "sectionVisuals": "Visuelt",
+    "textSizeTitle": "Tekststørrelse",
+    "textSizeDescription": "Gælder oven i telefonens egen tekststørrelse.",
+    "textSizePreviewHeadline": "Markederne falder til ro, når samtalerne genoptages",
+    "textSizePreviewBody": "En kort prøvetekst, vist i den størrelse du har valgt.",
+    "textSizeA11y": "Tekststørrelse, {{label}}",
+    "textSizeStepCompact": "Kompakt",
+    "textSizeStepDefault": "Standard",
+    "textSizeStepLarge": "Stor",
+    "textSizeStepLarger": "Større",
+    "sectionStartup": "Når Mera åbner",
+    "startupTabA11y": "Starttab, {{label}}",
+    "liteModeTitle": "Lite-tilstand",
+    "liteModeDescription": "Roligere baggrunde og færre effekter. Skånsommere for ældre telefoner og batteri.",
+    "appearanceDark": "Mørk",
+    "appearanceHint": "Starter ud fra, hvordan din telefon er indstillet. Dit valg gemmes.",
+    "appearanceLight": "Lys",
+    "appearanceTitle": "Udseende",
+    "blurHint": "Blødgør artikelbilleder i hele appen.",
+    "minimapHint": "En stribe af korte streger ned ad venstre side af feedet: hvid for kort, du har set, orange for nye. Træk i den for at hoppe.",
+    "minimapTitle": "Feed-minikort",
+    "openOn": "Åbn på",
+    "sectionFeed": "Feed",
+    "meraButtonTitle": "Mera-knap",
+    "meraButtonHint": "Vælg farven på den svævende Mera-knap. Den er den samme i lys og mørk tilstand."
+  },
+  "freeTier": {
+    "seePlans": "Se abonnementer"
+  },
+  "consent": {
+    "title": "Før du fortsætter",
+    "body": "Vi har opdateret vores servicevilkår og privatlivspolitik. Gennemgå dem og accepter dem for at blive ved med at bruge Mera.",
+    "termsLink": "Servicevilkår",
+    "privacyLink": "Privatlivspolitik",
+    "accept": "Accepter og fortsæt",
+    "accepting": "Gemmer…",
+    "errorDescription": "Tjek din forbindelse, og prøv igen.",
+    "retry": "Prøv igen",
+    "welcomeBody": "Tryk på \"Accepter og fortsæt\" for at acceptere vores servicevilkår og privatlivspolitik.",
+    "deviceNotice": {
+      "appAttest": "Mera logger dig ind med denne telefon. Apple bekræfter, at det er den rigtige Mera-app på en rigtig iPhone, for at stoppe falske konti. Vi gemmer en login-historik, så længe du har en konto.",
+      "playIntegrity": "Mera logger dig ind med denne telefon. Google bekræfter, at det er den rigtige Mera-app på en rigtig Android-telefon, for at stoppe falske konti. Vi gemmer en login-historik, ikke din telefons ID.",
+      "generic": "Mera logger dig ind med denne telefon. Vi gemmer en login-historik for denne telefon, så længe du har en konto."
+    }
+  },
+  "tutorials": {
+    "entryRow": "Sådan virker Mera",
+    "menuTitle": "Lær om Mera",
+    "menuSubtitle": "Korte guides til, hvordan appen tænker. Start hvor som helst.",
+    "sectionBasic": "Start her",
+    "sectionAdvanced": "Gå dybere",
+    "progress": "{{done}} af {{total}} færdige",
+    "advancedLockedTitle": "Gå dybere",
+    "advancedLockedBody_one": "Gennemfør {{count}} guide mere, så åbner de avancerede.",
+    "advancedLockedBody_other": "Gennemfør {{count}} guides mere, så åbner de avancerede.",
+    "slideCount_one": "{{count}} kort",
+    "slideCount_other": "{{count}} kort",
+    "completedBadge": "Færdig",
+    "empty": "Intet her endnu.",
+    "close": "Luk",
+    "skip": "Spring over",
+    "back": "Tilbage",
+    "next": "Næste",
+    "done": "Færdig",
+    "continueAnyway": "Fortsæt alligevel",
+    "slideProgress": "Kort {{current}} af {{total}}",
+    "askMera": "Spørg Mera",
+    "chatIntro": "Spørg mig om hvad som helst om, hvordan Mera virker. Jeg kan forklare, men jeg kan ikke ændre noget herfra.",
+    "hintReveal": "Tryk på hver enkelt.",
+    "hintRevealSome": "Tryk på mindst {{count}}.",
+    "hintChoose": "Vælg én.",
+    "hintSort": "Tryk på et kort, og tryk derefter, hvor det hører hjemme.",
+    "hintSortPick": "Tryk nu, hvor det hører hjemme.",
+    "hintBeforeAfter": "Tryk for at vende det.",
+    "beforeLabel": "Den korte version",
+    "afterLabel": "Hvad der faktisk er sandt",
+    "sortDone": "Det var dem alle.",
+    "chapters": {
+      "facts": {
+        "title": "Dine fakta former dit feed",
+        "subtitle": "Din profil handler om det, der påvirker dig. Alt andet følger du bare.",
+        "slides": {
+          "a-fact-is": {
+            "headline": "Et faktum er én sand linje",
+            "body": "Din profil handler om det, der påvirker dig, så et faktum er én sand linje om dit liv. \"Jeg er sygeplejerske.\" \"Jeg bor i Aarhus.\" \"Jeg har et lille barn.\" Kort og sandt. Det er hele ideen.",
+            "ask": "Hvad tæller som et faktum i Mera?"
+          },
+          "where-from": {
+            "headline": "Hvor fakta kommer fra",
+            "body": "Du behøver aldrig at udfylde en formular.",
+            "steps": {
+              "0": "Du taler med Mera, og den lytter efter de varige ting.",
+              "1": "Du siger det direkte: \"Jeg er flyttet til Lissabon.\"",
+              "2": "Du tilføjer eller fjerner dem selv under fanen Dig."
+            }
+          },
+          "to-topics": {
+            "headline": "Fakta bliver til ting, der skal søges efter",
+            "body": "\"Jeg er sygeplejerske\" bliver til søgefraser: bemanding på hospitaler, sygeplejerskelønninger, sundhedspolitik. Disse fraser sendes ud for at finde nyheder. Derefter læser Meras AI det, der kommer tilbage, op imod dine fakta og finder ud af, hvordan det påvirker dig."
+          },
+          "sort-them": {
+            "headline": "Hvilken af disse er et faktum?",
+            "body": "Tryk på et kort, og tryk derefter på det sted, hvor det hører hjemme.",
+            "sort": {
+              "buckets": {
+                "fact": "En kendsgerning",
+                "not-fact": "Ikke en kendsgerning"
+              },
+              "cards": {
+                "nurse": "Jeg er sygeplejerske",
+                "utrecht": "Jeg bor i Utrecht",
+                "headline": "Historien om togstrejken",
+                "mood": "Jeg keder mig i dag"
+              }
+            }
+          },
+          "importance": {
+            "headline": "Nogle fakta betyder mere end andre",
+            "body": "Åbn dine fakta under fanen Du, og tryk på det, Mera ved om dig, for at øge eller sænke, hvor meget det vægter, skrive det om eller fjerne det. At nedtone noget er mildere end at slette det, og er som regel det bedste første skridt.",
+            "ask": "Hvordan ændrer jeg, hvor vigtigt et af mine fakta er?"
+          },
+          "your-profile": {
+            "body": "Alt det Mera bruger til at finde ud af, hvad der påvirker dig, samlet ét sted. Tryk på hver enkelt.",
+            "headline": "Din profil",
+            "reveal": {
+              "facts": {
+                "label": "Fakta",
+                "text": "Sande udsagn om, hvad der påvirker dig. Hvert af dem finder sine egne emner."
+              },
+              "places": {
+                "label": "Steder",
+                "text": "Hvor du bor, arbejder og rejser hen. De giver lokale nyheder og tilføjer deres lande til Verden."
+              },
+              "show-less": {
+                "label": "Vis mindre af",
+                "text": "Emner, du har fravalgt inde i et fakta. Mera viser færre historier om dem."
+              },
+              "sources": {
+                "label": "Kilder",
+                "text": "Medier du foretrækker, dem du har skjult fra dit feed, og dem du betaler for."
+              }
+            }
+          },
+          "profile-or-story": {
+            "body": "Din profil er til det, der påvirker dig. Alt andet følger du bare.",
+            "headline": "Profil eller historie?",
+            "reveal": {
+              "follow": {
+                "label": "Jeg kan godt lide Formel 1",
+                "text": "Det påvirker ikke dig, så du følger det bare. At følge er gratis og ubegrænset, og ingen AI læser de historier, du følger."
+              },
+              "profile": {
+                "label": "Jeg skal til Monaco",
+                "text": "Det påvirker dig, så det hører til i din profil. Mera's AI læser nyhederne i forhold til det og finder ud af, hvordan det påvirker din rejse."
+              }
+            }
+          }
+        }
+      },
+      "feed": {
+        "title": "Sådan læser du dit feed",
+        "subtitle": "Her bor dagens historier, og her kan du se, hvordan de bevæger sig.",
+        "slides": {
+          "two-lists": {
+            "headline": "To visninger, ét feed",
+            "body": "Feedet viser de historier, Mera har valgt til dig. Kontinuerligt feed er én lang liste, med de mest relevante øverst. Opdelt feed grupperer de samme historier efter fakta. Historier, et swipe væk, viser de løbende historier, du følger.",
+            "ask": "Hvad er forskellen på Kontinuerligt feed og Opdelt feed?"
+          },
+          "nothing-removed": {
+            "headline": "Intet bliver nogensinde fjernet",
+            "body": "Læser du et kort, forsvinder det ikke. Det synker. Det er én sammenhængende liste, ikke afsnit skilt af streger. Kort glider stille ned forbi de nyere, efterhånden som du læser.",
+            "steps": {
+              "0": "Førende: alt du endnu ikke har set.",
+              "1": "Næste: set, men ikke åbnet.",
+              "2": "Nederst: allerede læst. Ingen streg, bare en lavere plads på samme liste."
+            },
+            "beforeAfter": {
+              "before": "Før du har læst det: kortet står øverst sammen med alt andet nyt.",
+              "after": "Efter du har læst det: det samme kort, stadig der, bare sorteret længere nede på listen. Scroll ned, så kan du læse det igen, når du vil."
+            }
+          },
+          "what-counts-as-read": {
+            "headline": "\"Læst\" er bredere, end du tror",
+            "body": "Tryk på mindst to for at se, hvad der tæller.",
+            "reveal": {
+              "open": {
+                "label": "At åbne det",
+                "text": "At trykke sig ind på hele historien tæller, hvilket ikke er nogen overraskelse."
+              },
+              "dwell": {
+                "label": "Bare at kigge",
+                "text": "Et kort, der ligger ordentligt på din skærm i halvandet sekund, tæller også. Et hurtigt scroll forbi gør ikke."
+              },
+              "act": {
+                "label": "At handle på det",
+                "text": "Et tommelfingerkig, at gemme, at følge historien eller at sende den til Mera tæller alt sammen som læst."
+              }
+            }
+          },
+          "order-holds-still": {
+            "headline": "Rækkefølgen står stille, mens du læser",
+            "body": "Mera finder rækkefølgen én gang, når du åbner appen eller trækker ned for at opdatere, og lader den så være. Intet flytter sig under din tommelfinger halvvejs nede ad listen."
+          },
+          "why-this-one": {
+            "headline": "Hvorfor netop denne?",
+            "body": "Hvert kort har en kort linje, der forklarer, hvorfor det nåede dig, samt et ord for, hvor meget det ser ud til at betyde. Hvis en grund virker forkert, er det det mest nyttige, du kan fortælle Mera.",
+            "ask": "Hvor kommer begrundelsen under en historie fra?"
+          },
+          "quiet-by-design": {
+            "headline": "Et roligt feed med vilje",
+            "body": "Mera tæller ikke noget op, mens du læser. Tryk på begge for at se, hvordan hver visning holder sig rolig.",
+            "ask": "Hvorfor viser feedet ikke, hvor mange historier der er kommet ind?",
+            "reveal": {
+              "feed": {
+                "label": "Feedet",
+                "text": "Mera-knappen bevæger sig, mens Mera læser, og står stille resten af tiden. Det er det eneste tegn på, at noget hentes."
+              },
+              "continuous": {
+                "label": "Kontinuerligt feed",
+                "text": "Mera-ikonet øverst skifter farve, mens Mera læser, og står stille resten af tiden. Det er det eneste tegn på, at noget hentes."
+              },
+              "sectioned": {
+                "label": "Opdelt feed",
+                "text": "De samme historier grupperet efter fakta, ét afsnit for hvert fakta i din profil, med ulæste historier først."
+              }
+            }
+          },
+          "caught-up": {
+            "headline": "Det er fint at løbe tør",
+            "body": "Når der ikke er noget nyt tilbage, siger Mera det og stopper. Den fylder ikke listen op for at få dig til at blive ved med at scrolle. Alt, du allerede har læst, står stadig nedenfor, hvis du vil have det."
+          }
+        }
+      },
+      "teaching": {
+        "title": "At lære Mera",
+        "subtitle": "To tommelfingre, en grund og en fortryd-knap.",
+        "slides": {
+          "two-thumbs": {
+            "headline": "To tommelfingre",
+            "body": "Hver historie har en \"Jeg kan lide det\" og en \"Ikke for mig\". De er det hurtigste at trykke på, og alene er de det mindst nyttige."
+          },
+          "bare-thumb": {
+            "headline": "En tommelfinger alene bliver kasseret",
+            "body": "Det overrasker folk, så det er værd at sige klart.",
+            "steps": {
+              "0": "Du trykker på en tommelfinger.",
+              "1": "Et lille kort åbner og spørger, hvad det handlede om.",
+              "2": "Siger du ingenting, gemmes der intet."
+            },
+            "ask": "Hvorfor ændrer en tommel ned alene ikke noget?"
+          },
+          "the-reason": {
+            "headline": "Grunden er det nyttige",
+            "body": "Hvilken af disse ændrer faktisk dit feed?",
+            "choose": {
+              "just-thumb": {
+                "label": "En tommel ned og ikke andet",
+                "feedback": "Intet ændres. Mera kan ikke se, om det var emnet, kilden eller bare i dag."
+              },
+              "thumb-plus-reason": {
+                "label": "En tommel ned plus \"for meget om denne fodboldklub\"",
+                "feedback": "Det er den. Nu er der noget konkret at handle på."
+              }
+            }
+          },
+          "undo": {
+            "headline": "Fortryd er altid lige ved hånden",
+            "body": "Hver ændring, der laves ud fra feedback, viser en kort bekræftelse med en Fortryd ved siden af. Tryk på den, og det er, som om intet var sket."
+          },
+          "it-adds-up": {
+            "headline": "Små rettelser slår store",
+            "body": "Du behøver ikke rette hele din profil på én gang. To eller tre ærlige rettelser over en uge flytter feedet længere, end én lang session nogensinde gør.",
+            "ask": "Hvor hurtigt viser min feedback sig i feedet?"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Dit privatliv",
+        "subtitle": "Hvad der forlader denne telefon, og hvad der aldrig gør.",
+        "slides": {
+          "stays-on-phone": {
+            "headline": "Den del om dig bliver gemt her",
+            "body": "Dine fakta, de historier du følger, dine steder og alt, du har læst, ligger på denne telefon. Mera's servere gemmer ingen kopi, og derfor sletter log-ud din profil. På en ny telefon kan Backup hente den tilbage."
+          },
+          "what-leaves": {
+            "headline": "Hvad der faktisk sendes ud",
+            "body": "De vigtigste ting, og hvorfor hver enkelt sendes.",
+            "steps": {
+              "0": "Korte emneudtryk, så der er noget at matche historier med.",
+              "1": "Hvordan du logger ind, som er denne telefon, og hvilket abonnement du har.",
+              "2": "De artikler din telefon beder om, og den krypterede tekst Mera sender for at blive læst for dig, talt pr. dag for at anvende dit abonnement."
+            },
+            "ask": "Hvad sender appen til jeres servere?"
+          },
+          "cloud-is-default": {
+            "headline": "Standarden er krypteret sky",
+            "body": "At læse en hel dags nyheder kræver en del tænkning, og de fleste telefoner foretrækker at lade være. Så ud af boksen foregår det arbejde i skyen.",
+            "beforeAfter": {
+              "before": "Versionen vi gerne vil fortælle dig: din telefon klarer det hele, altid.",
+              "after": "Det der faktisk er sandt: som standard foregår tænkningen i skyen, krypteret på denne telefon og kun åbnet inde i et forseglet område. På enheden er en kontakt, du kan slå til. Vi vil hellere sige det, end lade dig antage det."
+            }
+          },
+          "on-device-option": {
+            "headline": "På enheden, hvis du vil",
+            "body": "Åbn Indstillinger, og derefter Mera Protokol, for at flytte behandlingen over på denne telefon. AI'en, der læser dine nyheder, kører så her i stedet for i skyen. Dine emneudtryk sendes stadig ud for at hente nyheder, og login kræver stadig denne telefon. Den henter først en model, kræver en ret ny telefon og er mærkbart langsommere, og netop derfor er den ikke standard."
+          },
+          "what-we-keep": {
+            "headline": "Det vi gemmer",
+            "body": "Hvilken plan du har. En daglig optælling af artikler sendt til dig, hvor meget krypteret tekst Mera sendte for at blive læst for dig og i hvor mange anmodninger (aldrig selve teksten), hvornår du nåede din plans daglige læsning, og hvilke dage du brugte Mera, gemt i 90 dage. Dine notifikationstidspunkter, sprog og valg af behandling. Svar du sender til Mera-teamets spørgsmål. En login-registrering for denne telefon, slettet sammen med din konto. Emnefraser gemmes i cache alene ud fra deres tekst, uden noget der registrerer, hvem der bad om dem, og fjernes efter fjorten dage uden brug.",
+            "ask": "Hvad gemmer Mera om mig på sine servere?"
+          }
+        }
+      },
+      "following": {
+        "title": "At følge en historie",
+        "subtitle": "Hold øje med én historie, mens den udvikler sig.",
+        "slides": {
+          "what-it-is": {
+            "headline": "Til alt andet du kan lide",
+            "body": "Et hold, en kunstner, et valg, en storm. Følg den én gang, så samles nye artikler ét sted. At følge er gratis og ubegrænset, og ingen AI læser fulgte historier."
+          },
+          "two-ways-in": {
+            "headline": "To måder at begynde på",
+            "body": "Begge fører til det samme sted.",
+            "steps": {
+              "0": "På en artikel, åbn ••• menuen og tryk på Følg denne historie.",
+              "1": "Eller tryk på Mera-knappen og sig, hvad du vil holde dig opdateret om."
+            },
+            "ask": "Hvordan følger jeg en historie?"
+          },
+          "pick-the-scope": {
+            "headline": "Hvor bred skal den være?",
+            "body": "Mera tilbyder tre eller fire omfang, og du trykker på et. Intet bliver fulgt, før du gør det. Hvad ville du vælge for en retssag?",
+            "choose": {
+              "narrow": {
+                "label": "Kun denne retssag",
+                "feedback": "Snæver og stille. Du får dommen og ikke meget andet."
+              },
+              "medium": {
+                "label": "Denne retssag og de appeller, der følger med",
+                "feedback": "En god midte. Det er den, de fleste vil have."
+              },
+              "wide": {
+                "label": "Hele skandalen den opstod fra",
+                "feedback": "Bred. Du får meget, inklusive ting der kun løst har med sagen at gøre."
+              }
+            }
+          },
+          "the-timeline": {
+            "headline": "Den samler, den maser ikke",
+            "body": "Nye udviklinger samles på historiens egen tidslinje med et lille antal ved siden af. Hvis historien bliver stille, siger Mera det i stedet for at opfinde en opdatering for at fylde pladsen."
+          },
+          "stop-following": {
+            "headline": "At stoppe er ét tryk",
+            "body": "Åbn historien og stop med at følge den. Den samlede tidslinje forsvinder med den, så hvis du bare ville have en pause, er det godt at vide, at det er en sletning og ikke en pause.",
+            "ask": "Hvad sker der med tidslinjen, hvis jeg stopper med at følge en historie?"
+          }
+        }
+      },
+      "explore": {
+        "title": "Verden",
+        "subtitle": "De samme overskrifter, som alle andre får.",
+        "slides": {
+          "unscored-on-purpose": {
+            "headline": "Med vilje ikke om dig",
+            "body": "Verden er det ene sted, hvor Mera ikke bruger din profil. Intet her bliver vurderet for dig, der er ingen begrundelser, og intet lærer af det, du åbner her. Kun hvad hvert lands redaktioner har som hovedhistorie. Hvilken udgiver der vises for hver historie, og rækkefølgen, afhænger af dit sprog og læsescoren.",
+            "ask": "Hvorfor er Verden ikke personaliseret?"
+          },
+          "the-chips": {
+            "headline": "En side pr. land",
+            "body": "Mera bygger siderne for dig, og du kan ændre dem.",
+            "steps": {
+              "0": "Verden kommer først, medmindre du flytter den.",
+              "1": "Derefter dit eget land og landene for dine steder, og efter dem eventuelle lande, du selv har tilføjet."
+            }
+          },
+          "the-plus-chip": {
+            "headline": "Tilføj et land",
+            "body": "Hvor tilføjer du et land til Verden?",
+            "choose": {
+              "places": {
+                "label": "Dine steder",
+                "feedback": "Dine steder tilføjer deres lande af sig selv. For andre lande skal du trykke og holde på et sidenavn i Verden-headeren."
+              },
+              "sources": {
+                "label": "Et langt tryk på et sidenavn i Verden",
+                "feedback": "Rigtigt. Tryk og hold på et sidenavn, søg derefter efter landet og tilføj det."
+              },
+              "settings": {
+                "label": "Indstillinger",
+                "feedback": "Nej. Indstillinger er en side under Dig-fanen, og lande findes ikke der."
+              }
+            }
+          },
+          "search": {
+            "headline": "Søg i nyhederne",
+            "body": "Søgeikonet i Verden-headeren søger i nylige overskrifter, nogenlunde de sidste to dage, ikke i et arkiv. Det er til \"hvad skete der med den ting\", ikke til research."
+          },
+          "hide-a-chip": {
+            "headline": "For mange lande",
+            "body": "Tryk og hold på et sidenavn, og tryk derefter på x ved et land for at skjule dets side. Hvis landet kommer fra et af dine steder, bliver stedet i din profil, og kun siden forsvinder.",
+            "ask": "Hvordan fjerner jeg en landeside fra Verden?"
+          }
+        }
+      },
+      "sources": {
+        "title": "Vælg dine kilder",
+        "subtitle": "Stjerner, mærker og at skjule en kilde fra dit feed.",
+        "slides": {
+          "where-it-lives": {
+            "headline": "Hvor kilder findes",
+            "body": "Én skærm for alle de udgivere, du har valgt.",
+            "steps": {
+              "0": "Dig-fanen, derefter Kilder.",
+              "1": "\"Ikke foretrukket\" i en artikels ••• menu træder i kraft med det samme, med Fortryd, og udgiveren vises derefter under Kilder."
+            },
+            "ask": "Hvor administrerer jeg, hvilke kilder jeg ser?"
+          },
+          "the-two-badges": {
+            "headline": "Der findes kun to mærker",
+            "body": "Tryk på hvert enkelt for at se, hvad det betyder, og hvad fraværet af et ikke betyder.",
+            "reveal": {
+              "government": {
+                "label": "Statskilde",
+                "text": "Udgiveren er et statsligt organ. Godt at vide, når du læser en officiel udtalelse om en officiel sag."
+              },
+              "regulator": {
+                "label": "Officielt agentur",
+                "text": "En tilsynsmyndighed eller offentligt agentur: en sundhedsmyndighed, et transportsikkerhedsråd, en centralbank."
+              },
+              "everything-else": {
+                "label": "Intet mærke overhovedet",
+                "text": "Alt andet, hvilket er næsten alt. Det er ikke en kvalitetsvurdering, og at der ikke er et mærke, siger ikke noget dårligt om en udgiver."
+              }
+            }
+          },
+          "arrows-on-a-publisher": {
+            "headline": "Stjerne en udgiver",
+            "body": "Åbn et land, og alle udgivere har en stjerne. En stjerne flytter den op i dit feed.",
+            "ask": "Hvad er forskellen på Foretrukket og Ikke foretrukket?"
+          },
+          "mute-is-not-a-downrank": {
+            "headline": "Ikke foretrukket skjuler den i dit feed",
+            "body": "Markér en udgiver som Ikke foretrukket, og dens historier forsvinder fra dit feed. Verden og relaterede historier kan stadig vise dem. Tryk på hvert kort og læg det, hvor det hører hjemme.",
+            "steps": {
+              "0": "Stjerne: vises højere oppe.",
+              "1": "Ikke foretrukket: skjult fra dit feed.",
+              "2": "Du kan fjerne en af dem under Kilder."
+            },
+            "sort": {
+              "buckets": {
+                "softer": "Vises højere oppe",
+                "gone": "Skjult fra dit feed"
+              },
+              "cards": {
+                "down-arrow": "Stjernen",
+                "mute": "Ikke foretrukket"
+              }
+            }
+          }
+        }
+      },
+      "filters": {
+        "title": "Filtrer ting fra",
+        "subtitle": "Hvordan \"ikke interesseret\" faktisk virker.",
+        "slides": {
+          "three-shelves": {
+            "headline": "Tre hylder på én skærm",
+            "body": "Skærmen Ikke interesseret rummer alt, du har bedt Mera holde tilbage.",
+            "steps": {
+              "0": "Ord og ting, du har skjult.",
+              "1": "Emner du ser mindre af.",
+              "2": "Kilder du har markeret som Ikke foretrukket."
+            },
+            "ask": "Hvor kan jeg se alt, jeg har filtreret fra?"
+          },
+          "exact-match": {
+            "headline": "Et filter matcher én ting præcist",
+            "body": "Filtre er ikke søgninger. Et stedsfilter matcher det sted, og et kildefilter matcher den kilde. De sammenligner en præcis værdi med ét felt i en historie, og det gør dem forudsigelige, men også det, der gør næste kort vigtigt."
+          },
+          "made-from-a-story": {
+            "headline": "Hvor de præcise kommer fra",
+            "body": "Du vil holde op med at høre om et bestemt sted. Hvad virker egentlig?",
+            "choose": {
+              "type-it": {
+                "label": "Skriv stedsnavnet ind på filterskærmen",
+                "feedback": "Det gemmes som ord og ikke som et sted. Nyttigt, men løsere, end du mente."
+              },
+              "from-an-article": {
+                "label": "Sig det om en historie, du kigger på",
+                "feedback": "Ja. Fortæl Mera det i chatten, eller brug feedbackkortet på selve historien. Filteret laves ud fra historiens rigtige sted, så det passer præcist."
+              }
+            }
+          },
+          "typed-is-words-only": {
+            "headline": "Skrevne filtre er ord",
+            "body": "Du kan tilføje et selv, og det er virkelig nyttigt: det fanger en frase, hvor den end dukker op. Det kan bare ikke være et sted eller en kilde, for et navn, du skrev, ville næsten aldrig passe præcist med det gemte."
+          },
+          "soft-fades-hard-stays": {
+            "headline": "Nogle forsvinder, nogle bliver",
+            "body": "Det afhænger af, hvor fast du sagde det, ikke af hvor det kom fra.",
+            "beforeAfter": {
+              "before": "Et blødt filter, \"lidt mindre af dette\", træder til side efter tredive dage. Smagen ændrer sig.",
+              "after": "Et fast filter (den hårde kontakt, når du tilføjer et filter manuelt, eller når du dæmper en kilde) har slet ingen udløbsdato og bliver, indtil du selv fjerner det."
+            },
+            "ask": "Kommer de ting, jeg filtrerer fra, nogensinde tilbage?"
+          }
+        }
+      },
+      "chat": {
+        "title": "At tale med Mera",
+        "subtitle": "Den hurtigste måde at ændre næsten alt på.",
+        "slides": {
+          "where-mera-is": {
+            "headline": "Mera er på alle sider",
+            "body": "Den runde Mera-knap nederst til højre åbner chatten, startende fra den side, du er på.",
+            "ask": "Hvor finder jeg chatten med Mera?"
+          },
+          "ask-what-it-knows": {
+            "headline": "Start med at spørge, hvad den ved",
+            "body": "„Hvad ved du om mig?“ giver dig listen, som den rent faktisk arbejder ud fra. Det er den hurtigste måde at finde det ene forældede faktum, der i en måned stille og roligt har præget dit feed."
+          },
+          "say-it-plainly": {
+            "headline": "Sig det, som du ville sige det til et menneske",
+            "body": "Ingen kommandoer og ingen syntaks. Tryk på et par eksempler.",
+            "steps": {
+              "0": "Du siger det med almindelige ord.",
+              "1": "Mera finder ud af, hvilke indstillinger det betyder.",
+              "2": "Du bekræfter, eller også gør du ikke."
+            },
+            "reveal": {
+              "less-of": {
+                "label": "„Mindre fodbold, tak“",
+                "text": "Mera omsætter det til et emne, der er slået fra, og viser dig ændringen, før noget bliver anvendt."
+              },
+              "more-of": {
+                "label": "„Jeg er begyndt at cykle“",
+                "text": "Det bliver til et nyt faktum og et par ting, der er værd at holde øje med."
+              },
+              "moved": {
+                "label": "„Jeg er flyttet til Lissabon“",
+                "text": "Det gamle sted fjernes, og det nye tilføjes, typisk som ét forslag, som du bekræfter én gang."
+              }
+            }
+          },
+          "nothing-until-you-tap": {
+            "headline": "Intet sker, før du trykker",
+            "body": "Når Mera vurderer, at noget bør ændres, lægger den ændringen op som et kort og stopper der. Så hvad sker der, hvis du skriver „ja, gør det“ i stedet for at trykke på kortet?",
+            "choose": {
+              "applies-immediately": {
+                "label": "Den anvender ændringen",
+                "feedback": "Nej. Skrevet enighed er ikke samtykke her. Det er trykket, der er."
+              },
+              "waits-for-your-tap": {
+                "label": "Ingenting. Kortet ligger stadig og venter",
+                "feedback": "Rigtigt. Kortet tilbyder typisk et valg af omfang, som kun du kan træffe, så det venter på dit tryk."
+              }
+            },
+            "ask": "Hvorfor anvendte Mera ikke den ændring, jeg sagde ja til?"
+          },
+          "written-down": {
+            "headline": "Hver ændring bliver skrevet ned",
+            "body": "Anvendte ændringer bliver registreret med, hvordan det var før, hvad det blev til, og hvor ændringen kom fra: chat, feedback, et forslag eller dig. Intet, Mera gør ved din profil, er usynligt."
+          },
+          "take-it-back": {
+            "headline": "Og det meste kan tages tilbage",
+            "body": "For at se registret åbner du Indstillinger, derefter Mera Protocol og derefter Persona-ændringslog.",
+            "beforeAfter": {
+              "before": "En vægtændring, et tilføjet emne eller et filter, du har fjernet: Disse har en Fortryd-knap, der sætter tingene tilbage, præcis som de var.",
+              "after": "Nogle få kan ikke fortrydes, og det står der: At slette et faktum under oprydning eller fjerne et sted kasserer det, der skulle til for at genskabe det. Disse står i registret uden en Fortryd-knap ved siden af."
+            },
+            "ask": "Hvordan fortryder jeg noget, Mera har ændret ved min profil?"
+          }
+        }
+      },
+      "protocol": {
+        "title": "Skærmbilledet Mera Protocol",
+        "subtitle": "Få kontakter, og hvad hver enkelt faktisk gør.",
+        "slides": {
+          "one-screen": {
+            "headline": "Hvor kontakterne findes",
+            "body": "Få tryk fra hvor som helst i appen.",
+            "steps": {
+              "0": "Fanen Dig, derefter Indstillinger.",
+              "1": "Mera Protocol."
+            },
+            "ask": "Hvor finder jeg skærmbilledet Mera Protocol?"
+          },
+          "processing-mode": {
+            "headline": "Behandlingstilstand",
+            "body": "Her foregår tænkningen. Tryk på begge.",
+            "reveal": {
+              "cloud": {
+                "label": "Sky (standard)",
+                "text": "Dine data krypteres på denne telefon, åbnes kun inde i et forseglet enklave og krypteres igen på vej tilbage. Hurtigt, og det virker på alle telefoner. Appen tjekker ikke enklaven hos chipproducenten før hver forespørgsel, hvilket vores FAQ siger tydeligt. Du kan selv køre den kontrol under Indstillinger, under Mera Protocol."
+              },
+              "on-device": {
+                "label": "På enheden",
+                "text": "AI'en kører her i stedet for i skyen. Dine emnesætninger sendes stadig ud for at hente nyheder og gemmes uden et navn knyttet til. Den henter først en model, kræver en nogenlunde ny telefon og er mærkbart langsommere."
+              }
+            }
+          },
+          "inject-noise": {
+            "headline": "Støjindsprøjtning, stadig under udvikling",
+            "body": "At sende opdigtede emner sammen med dine rigtige ville gøre det sværere at læse de sætninger, der kommer fra din telefon, som et portræt af én bestemt person. Det er den del af Mera Protocol, vi stadig bygger: Den er ikke bygget endnu, så der findes ingen indstilling for den, og intet fylder det ud, din telefon sender i dag. Vi vil hellere sige det til dig, end lade dig tro, at der er en beskyttelse, du ikke har."
+          },
+          "web-search": {
+            "headline": "Websøgning i chat",
+            "body": "Er slået til som standard. Når den er til, kan Mera slå noget op midt i samtalen. Hvad forlader din telefon, når den gør det?",
+            "choose": {
+              "whole-question": {
+                "label": "Hele din besked",
+                "feedback": "Nej. Og når kontakten er slået fra, tilbydes søgeværktøjet slet ikke til modellen, så det koster helt ned til nul."
+              },
+              "search-words-only": {
+                "label": "Kun søgeordene",
+                "feedback": "Rigtigt. De ord, den besluttede at søge på, og intet andet."
+              }
+            },
+            "ask": "Hvad forlader min telefon, når websøgning i chat er slået til?"
+          },
+          "the-change-log": {
+            "headline": "Ændringsloggen findes også her",
+            "body": "Persona-ændringslog, på samme skærm. Hver ændring af din profil i rækkefølge, nyeste først, med en Fortryd-knap ved dem, der kan fortrydes. Hvis dit feed er drevet hen et underligt sted, er det her, du finder ud af, hvornår det skete.",
+            "ask": "Hvordan ser jeg, hvad der har ændret min profil?"
+          }
+        }
+      },
+      "library": {
+        "slides": {
+          "fact-checks": {
+            "body": "Start et fakta-tjek fra en artikels menu ••• , eller bed Mera om at tjekke en påstand. Det tager et stykke tid, og en prik på Bibliotek fortæller dig, når det er færdigt.",
+            "headline": "Faktatjek tager et stykke tid"
+          },
+          "history": {
+            "body": "Historik viser de medier, du har åbnet direkte på deres egen side, og hvor ofte du vender tilbage. Den bliver på denne telefon.",
+            "headline": "Hvor du læser"
+          },
+          "saved": {
+            "body": "Tryk på bogmærket ved en artikel for at gemme den. Gemte artikler bliver på denne telefon, indtil du fjerner dem.",
+            "headline": "Gemt bliver her"
+          },
+          "stats": {
+            "body": "Statistik tæller kun det, Mera allerede gemmer på denne telefon. Intet bliver sporet for at lave dem.",
+            "headline": "Dine sidste 30 dage"
+          }
+        },
+        "subtitle": "Det du gemmer, tjekker og åbner.",
+        "title": "Dit bibliotek"
+      },
+      "welcome": {
+        "title": "Velkommen til Mera",
+        "subtitle": "Hvad appen er, på et minut.",
+        "slides": {
+          "what": {
+            "headline": "En nyhedsapp, der starter med dig",
+            "body": "De fleste nyhedsapps starter med nyhederne og håber, at noget af det passer. Mera starter med dig og leder så efter de historier, der rører dit liv."
+          },
+          "not-a-timeline": {
+            "headline": "Ikke en tidslinje",
+            "body": "Intet her er sorteret efter, hvad der er populært, eller hvad der kom sidst. Gæt, hvad der afgør rækkefølgen.",
+            "choose": {
+              "popular": {
+                "label": "Det de fleste læser",
+                "feedback": "Ikke her. Popularitet er andres nyheder."
+              },
+              "yours": {
+                "label": "Hvor meget det rører dit liv",
+                "feedback": "Præcis. Alt andet er kun en udligning."
+              },
+              "newest": {
+                "label": "Det der kom ind sidst",
+                "feedback": "Tæt på. Nye historier havner faktisk højt, men at være ny er ikke det, der giver en plads højt oppe."
+              }
+            }
+          },
+          "you-first": {
+            "headline": "Tre trin, og det er hele appen",
+            "body": "Den er virkelig så kort.",
+            "steps": {
+              "0": "Du fortæller et par sande ting om dit liv.",
+              "1": "Mera omsætter dem til ting, der er værd at llede efter.",
+              "2": "Den læser dagens nyheder og beholder det, der påvirker dig."
+            }
+          },
+          "matching": {
+            "headline": "Dit liv, ikke dine klik",
+            "body": "En sygeplejerske i en lille by og en sygeplejerske i en hovedstad får forskellige nyheder her. Ikke fordi den ene trykkede mere, men fordi forskellige ting rent faktisk når dem."
+          },
+          "stays-here": {
+            "headline": "Det bliver på denne telefon",
+            "body": "Tryk på hver enkelt for at se, hvad det betyder.",
+            "reveal": {
+              "about-you": {
+                "label": "Hvad den ved om dig",
+                "text": "Dine fakta, de historier du følger, og det du har læst, bliver skrevet til denne telefon og bliver der. Mera's servere gemmer ingen kopi af dem."
+              },
+              "what-leaves": {
+                "label": "Hvad der rent faktisk forlader telefonen",
+                "text": "Korte emnesætninger, som „sygehusbemanding“. Mera's servere gemmer dem uden navn eller konto, så intet registrerer, at en sætning kom fra dig."
+              }
+            }
+          },
+          "begin": {
+            "headline": "Klar, når du er",
+            "body": "Mera vil stille dig et par spørgsmål. Der er ingen forkerte svar, og du kan ændre alt senere."
+          }
+        }
+      }
+    }
+  },
+  "support": {
+    "opening": "Åbner support",
+    "supportId": "Support-ID: {{id}}",
+    "copySupportId": "Kopiér support-ID",
+    "copied": "Kopieret",
+    "saveHint": "Gem dette ID. Support kan finde din konto med det.",
+    "mailFailedTitle": "Kunne ikke åbne din mail-app",
+    "mailFailedBody": "Kopiér vores supportadresse og send os en mail fra en vilkårlig mail-app.",
+    "copyAddress": "Kopiér adresse"
+  },
+  "videoPlayer": {
+    "closeA11y": "Luk video",
+    "openInBrowser": "Åbn i browser",
+    "playbackError": "Videoen kunne ikke afspilles."
+  },
+  "subscriptions": {
+    "searchTooShort": "Skriv mindst 2 tegn",
+    "searchInFlight": "Søger",
+    "searchNoResults": "Vi har ikke denne udgiver endnu",
+    "searchError": "Søgningen er ikke tilgængelig lige nu",
+    "confirmTitle": "Abonnerer du på {{publisher}}?",
+    "confirmBody": "Vi giver {{publisher}} mere vægt i dit feed og viser deres dækning af de historier, de skriver om.",
+    "confirmYes": "Ja, jeg abonnerer",
+    "confirmNo": "Ikke endnu",
+    "added": "Tilføjede {{publisher}} til dine abonnementer",
+    "removed": "Fjernede {{publisher}} fra dine abonnementer",
+    "coversThisStory": "Dit abonnement dækker denne historie.",
+    "subscribeAt": "Abonner hos {{publisher}}",
+    "opensPublisherSite": "Åbner {{publisher}}s egen hjemmeside"
+  },
+  "shareStats": {
+    "shareDialogTitle": "Mine læsestatistikker i Mera",
+    "sharingUnavailable": "Deling er ikke tilgængelig på denne enhed.",
+    "shareFailed": "Det virkede ikke. Prøv igen.",
+    "card": {
+      "countriesRest": "resten",
+      "flagsMore": "+{{n}} mere",
+      "hoursShort": "{{n}} t",
+      "heatLegendLess": "mindre",
+      "heatLegendMore": "mere",
+      "rhythmWeekdays": "M,T,O,T,F,L,S",
+      "privacyMine": "Talt på min telefon. Intet forlod den.",
+      "windowLine": "{{label}} · sidste 30 dage",
+      "daysCount_one": "{{count}} dag",
+      "daysCount_other": "{{count}} dage"
+    },
+    "preview": {
+      "position": "{{index}} af {{total}}",
+      "title": "Forhåndsvisning"
+    }
+  },
+  "chatTopics": {
+    "none": "Gemt. Der er ingen emner at tilføje lige nu.",
+    "removed": "Fjernet",
+    "accordionTitle": "Emner for:",
+    "finding": "Finder emner",
+    "findMore": "Find flere emner",
+    "findingMore": "Finder flere",
+    "goneTombstone": "Dette faktum blev fjernet, så dets emner er også væk.",
+    "expandA11y": "Vis emner",
+    "collapseA11y": "Skjul emner",
+    "accordionTitlePending": "Finder emner for:",
+    "pendingA11y": "Emner bliver fundet",
+    "readyA11y": "Emner klar",
+    "failedA11y": "Emnerne kunne ikke findes",
+    "emptyDeletable": "Ingen emner endnu. Mera prøver igen i dag og fjerner dette faktum, hvis den ikke finder nogen.",
+    "failed": "Kunne ikke finde emner.",
+    "added_one": "Tilføjede 1 emne",
+    "added_other": "Tilføjede {{count}} emner",
+    "nothingNew": "Intet nyt at tilføje lige nu",
+    "moreFailed": "Kunne ikke finde emner. Prøv igen.",
+    "findTopics": "Find emner",
+    "seeWhatToSave": "Se i stedet, hvad du kan gemme",
+    "seeWhatToSaveA11y": "Se i stedet, hvad du kan gemme i stedet for \"{{statement}}\""
+  },
+  "agentSteps": {
+    "legStart": "Tænker over det, du sagde",
+    "loadSkill": "Tjekker hvordan {{topic}} håndteres",
+    "loadSkillGeneric": "Tjekker hvordan dette håndteres",
+    "findSimilarFacts": "Leder efter ting, du allerede har fortalt mig",
+    "lookupPlace": "Tjekker området: {{query}}",
+    "writeUp": "Skriver det op, så du kan tjekke det",
+    "removing": "Fjerner det, du bad mig fjerne",
+    "asking": "Stiller dig et spørgsmål",
+    "working": "Arbejder på det",
+    "legCapSentence": "Det tog flere trin, end Mera kan klare på én gang. Spørg igen for at fortsætte.",
+    "interrupted": "Dette blev afbrudt. Spørg igen for at fortsætte.",
+    "summaryFailed": "Noget virkede ikke",
+    "statePending": "i gang",
+    "stateDone": "færdig",
+    "stateError": "mislykkedes",
+    "consequence": {
+      "generic": "Det trin blev ikke afsluttet",
+      "interrupted": "Dette blev ikke afsluttet",
+      "lookupPlace": "Kunne ikke tjekke området, så Mera brugte det, den allerede vidste",
+      "findSimilarFacts": "Kunne ikke tjekke det, du allerede har fortalt, så der kan være en gentagelse",
+      "loadSkill": "Kunne ikke hente vejledningen, så Mera brugte sin almindelige fremgangsmåde",
+      "writeUp": "Kunne ikke skrive det op, så intet blev tilføjet",
+      "removing": "Kunne ikke fjerne det, så det er stadig der"
+    },
+    "noRouteSentence": "Mera kunne ikke forstå, hvad det handlede om. Prøv at sige det på en anden måde.",
+    "noProposalSentence": "Mera fandt ikke noget at tilføje ud fra det.",
+    "unknownToolSentence": "Noget gik galt på Meras side. Spørg igen for at fortsætte.",
+    "malformedChoiceSentence": "Mera kunne ikke vise dig mulighederne. Spørg igen for at fortsætte.",
+    "doneInSteps_one": "Færdig i {{count}} trin",
+    "doneInSteps_other": "Færdig i {{count}} trin",
+    "doneInStepsShow_one": "Færdig i {{count}} trin, vis trin",
+    "doneInStepsShow_other": "Færdig i {{count}} trin, vis trin",
+    "proposeChanges": "Klargør ændringen",
+    "applyProposal": "Laver den ændring, du sagde ja til",
+    "cancelProposal": "Lader det være, som det var",
+    "proposeTrack": "Klargør historien, der skal følges",
+    "proposeFactCheck": "Klargør faktatjekket",
+    "searchNews": "Kigger gennem nyhederne",
+    "cardRefused": "Kunne ikke finde det, så intet blev ændret"
+  },
+  "skillPhrase": {
+    "residence": "hvor du bor",
+    "work": "dit arbejde",
+    "interests": "det du kan lide",
+    "origin": "hvor du kommer fra",
+    "family": "din familie",
+    "feedTuning": "dit feed",
+    "followStory": "historien, der skal følges"
+  },
+  "askChoice": {
+    "answeredA11y": "allerede besvaret",
+    "saveAll": "Gem alle",
+    "somethingElse": "Noget andet"
+  },
+  "chatPhases": {
+    "preparing": [
+      "Samler det, Mera allerede ved om dig.",
+      "Formulerer dit spørgsmål."
+    ],
+    "queued": [
+      "Din forespørgsel er næste i køen på din telefon."
+    ],
+    "securing": [
+      "Krypterer din besked, så kun modellen i dens betroede miljø kan læse den.",
+      "Dine ord krypteres på din telefon, før de sendes af sted."
+    ],
+    "attesting": [
+      "Opretter en sikker forbindelse mellem dig og modellen i et betroet miljø.",
+      "Henter nøglen fra modellens betroede miljø, så kun modellen kan læse dette."
+    ],
+    "thinking": [
+      "Modellen læser din besked.",
+      "Finder det bedste svar."
+    ],
+    "retrying": [
+      "Det tager længere tid end normalt. Prøver en anden sikker rute.",
+      "Stadig i gang. Tak for at du venter."
+    ],
+    "deviceLoading": [
+      "Indlæser modellen på din telefon.",
+      "Det første svar tager lidt længere, mens modellen indlæses."
+    ],
+    "devicePreparing": [
+      "Gør din telefon klar til at svare."
+    ],
+    "deviceThinking": [
+      "Tænker over det på din telefon."
+    ],
+    "webSearch": [
+      "Søger på nettet via Meras server…"
+    ]
+  },
+  "savedExport": {
+    "fabA11y": "Eksportér gemte artikler",
+    "title": "Eksportér gemte",
+    "step1Heading": "Vælg artikler",
+    "step2Heading": "Hvad skal med",
+    "step3Heading": "Vælg et format",
+    "selectAll": "Vælg alle",
+    "selectedCount": "{{count}} valgt",
+    "includeReason": "Medtag Meras begrundelse",
+    "includeReasonHint": "Den ene linje, der forklarer, hvorfor hver artikel kom i dit feed. Gemte artikler uden for feedet har ingen.",
+    "formatMarkdown": "Markdown-liste",
+    "formatMarkdownHint": "En læsbar liste, god til noter og dokumenter.",
+    "formatJson": "JSON",
+    "formatJsonHint": "Strukturerede data, gode til scripts og regneark.",
+    "shareDialogTitle": "Eksportér gemte artikler",
+    "failedTitle": "Eksport mislykkedes",
+    "failedMessage": "Intet blev eksporteret. Prøv igen.",
+    "docTitle": "Gemte artikler",
+    "docExported": "Eksporteret {{date}}",
+    "docReasonLabel": "Hvorfor Mera valgte den",
+    "includeImage": "Medtag billedlink",
+    "includeImageHint": "Et link til hver artikels billede, hvor der er et."
+  },
+  "tabExplainer": {
+    "close": "Forstået",
+    "feed": {
+      "privacy": "Rækkefølgen beregnes på denne telefon. Oversigten over, hvilke historier du åbner, bliver på denne telefon."
+    },
+    "stories": {
+      "privacy": "De historier, du følger, gemmes på denne telefon."
+    },
+    "sourcesLink": "Se alle kilder Mera læser"
+  },
+  "articleMenu": {
+    "openA11y": "Flere handlinger",
+    "following": "Følger denne historie",
+    "checkFacts": "Faktatjek",
+    "fewerFrom": "Færre fra {{source}}",
+    "undo": "Fortryd",
+    "reportBug": "Rapportér en fejl",
+    "actionFailed": "Det virkede ikke. Prøv igen.",
+    "aboutSource": "Om denne kilde",
+    "liveChat": "Livechat",
+    "liveChatSub": "En person fra Mera-teamet",
+    "sourceSub": "Om {{source}}, eller skjul den i dit feed",
+    "support": "Support",
+    "supportSub": "Rapportér en fejl, livechat, ofte stillede spørgsmål, vejledning",
+    "tutorial": "Vejledning",
+    "notPreferred": "Ikke foretrukken",
+    "notPreferredDone": "{{publisher}} er skjult i dit feed"
+  },
+  "storyExport": {
+    "shareA11y": "Eksportér denne historie",
+    "shareDialogTitle": "Eksportér historie",
+    "includeReasonHint": "Den ene linje, der forklarer, hvorfor hver artikel kom i dit feed. Nogle artikler har måske ingen."
+  },
+  "systemCheck": {
+    "title": "Tjekker din telefon",
+    "subtitle": "Et par sekunder, så Mera kører godt her.",
+    "aiTitle": "AI på enheden",
+    "settingsTitle": "Systemtjek",
+    "settingsDescription": "Se hvordan Mera kører på denne telefon, og tjek din sprogpakke.",
+    "aiCloud": "Ikke på denne telefon endnu. Mera bruger den private sky.",
+    "liteOff": "Lite-tilstand slået fra",
+    "liteOn": "Lite-tilstand slået til",
+    "phoneSupportedLine": "Denne telefon understøttes",
+    "translationFor": "Oversættelse tilgængelig for {{language}}",
+    "aiSupported": "Understøttes på denne telefon"
+  },
+  "feedbackRequest": {
+    "title": "Et spørgsmål fra Mera",
+    "placeholder": "Skriv dit svar",
+    "answerLabel": "Dit svar",
+    "submit": "Accepter og send",
+    "disclaimer": "Dit svar sendes til Mera sammen med dit bruger-ID og dine abonnementsoplysninger.",
+    "counter": "{{current}} af {{max}} tegn",
+    "thanks": "Tak for dit svar",
+    "alreadyAnswered": "Du har allerede svaret på dette",
+    "closed": "Dette spørgsmål er lukket",
+    "error": "Dit svar blev ikke sendt. Prøv igen.",
+    "offline": "Du er offline. Opret forbindelse til internettet, og prøv igen.",
+    "loadError": "Spørgsmålet kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen",
+    "close": "Luk",
+    "drawerAnswered": "Besvaret",
+    "drawerClosed": "Lukket"
+  },
+  "publicationPage": {
+    "latest": "Seneste",
+    "noLatest": "Ingen nye artikler fra denne kilde.",
+    "noTopHeadlines": "Ingen topnyheder fra denne kilde lige nu. Prøv Seneste.",
+    "notFound": "Vi har endnu ikke flere oplysninger om denne kilde.",
+    "offlineHint": "Opret forbindelse for at se alle oplysninger",
+    "loadError": "Kunne ikke indlæse oplysningerne",
+    "newsLoadError": "Kunne ikke indlæse artikler",
+    "websiteA11y": "Åbn {{host}}",
+    "aboutSourceA11y": "Om {{source}}",
+    "history": "Historik",
+    "historyEmpty": "Ingen besøg her inden for de sidste 30 dage.",
+    "openedCount_one": "Du åbnede {{publisher}} én gang inden for de sidste 30 dage.",
+    "openedCount_other": "Du åbnede {{publisher}} {{count}} gange inden for de sidste 30 dage.",
+    "openedOn": "Åbnet {{date}}",
+    "openedToday": "Åbnet i dag",
+    "openedYesterday": "Åbnet i går",
+    "supportLine": "God journalistik består, når læserne støtter den.",
+    "visitsLabel": "Dine besøg inden for de sidste 30 dage",
+    "subscribed": "Abonneret",
+    "preferred": "Foretrukken",
+    "notPreferred": "Ikke foretrukken",
+    "preferA11y": "Foretræk {{publisher}}",
+    "notPreferA11y": "Markér {{publisher}} som ikke foretrukket",
+    "notPreferHint": "Skjuler artiklerne fra dit feed",
+    "includedWith": "Inkluderet med {{country}}",
+    "includedWithA11y": "Foretrukket, inkluderet med {{country}}",
+    "includedWithHelp": "Inkluderet med {{country}}. For at ændre det, fjern {{country}} under Kilder.",
+    "readingScore": "Læsbarhedsscore på telefon {{score}}/100",
+    "readingScoreA11y": "Læsbarhedsscore på telefon {{score}} ud af 100",
+    "readingScoreHint": "Åbner rapporten på mera.news, på engelsk."
+  },
+  "nav": {
+    "page": {
+      "stories": "Historier",
+      "saved": "Gemt",
+      "stats": "Aktivitet"
+    },
+    "rearrangeA11y": "Ændr rækkefølgen af {{tab}}-sider",
+    "pillA11y": "{{label}}, {{index}} af {{count}}",
+    "pillNewA11y": "{{label}}, nye opdateringer, {{index}} af {{count}}",
+    "arrange": {
+      "hint": "Træk for at ændre rækkefølgen. Den første side er der, hvor {{tab}} åbner.",
+      "moveEarlier": "Flyt tidligere",
+      "moveLater": "Flyt senere",
+      "saved": "Rækkefølgen er gemt",
+      "removeA11y": "Fjern {{name}}",
+      "addPlaceholder": "Tilføj et land",
+      "add": "Tilføj",
+      "addA11y": "Tilføj {{name}}",
+      "noMatch": "Intet land fundet for {{query}}"
+    },
+    "explainerA11y": "Om {{page}}",
+    "learnMore": "Læs mere",
+    "tabNewA11y": "{{label}}, nye opdateringer"
+  },
+  "feedShortcuts": {
+    "header": "Mens Mera læser",
+    "world1": "Se hvad der sker i verden lige nu",
+    "world2": "De største historier lige nu, de samme for alle",
+    "country1": "Dagens vigtigste overskrifter i {{country}}",
+    "country2": "De største historier i {{country}} lige nu",
+    "saved1": "Tag fat i en artikel, du gemte til senere",
+    "saved2": "Læs det du gemte til senere",
+    "stories1": "Se hvad der er nyt i de historier du følger",
+    "stories2": "Hold dig opdateret på de historier du følger",
+    "storiesInvite": "Følg en historie for at holde dig opdateret",
+    "tutorials": "Vejledninger",
+    "tutorials1": "Se hvordan Mera virker på få korte slides"
+  },
+  "interests": {
+    "emptyTitle": "Mera kender dig ikke endnu",
+    "learnAbout": "Find ud af hvad der står i din profil",
+    "backToInterests": "Tilbage til dit feed",
+    "findingStories": "Mera finder historier til denne fakta. De første dukker op her om et par sekunder."
+  },
+  "world": {
+    "gathering": "Samler dagens nyheder fra {{country}}. De første historier dukker op om et par sekunder.",
+    "emptyWindow": "Ingen vigtige historier fra {{country}} de sidste {{hours}} timer.",
+    "emptyWindowWorld": "Ingen vigtige historier de sidste {{hours}} timer.",
+    "showWider": "Vis 48 timer",
+    "offline": "Du er offline. Verdenssider og søgning kræver forbindelse.",
+    "arrange": {
+      "placesNote": "{{country}} kommer fra dine steder. Hvis du fjerner det, skjules siden. Dine steder bliver. Søg efter det her for at få det tilbage."
+    },
+    "search": {
+      "placeholder": "Søg i alle nyheder",
+      "empty": "Søg i nyheder Mera fandt de sidste 48 timer.",
+      "count_one": "{{count}} historie",
+      "count_other": "{{count}} historier",
+      "errorRetry": "Kunne ikke søge lige nu.",
+      "noMatch": "Ingen nyheder matcher dette de sidste 48 timer.",
+      "noMatchTry": "Tjek stavningen, eller prøv færre ord.",
+      "privacy": "Mera kobler ikke dine søgninger til din konto."
+    },
+    "explainer": {
+      "window": "Tidsvælgeren angiver hvor langt tilbage siden kigger: 6, 12, 24 eller 48 timer. Hver liste tæller kun artikler, der er udgivet inden for det tidsrum.",
+      "justMath": "Kun matematik. Ingen AI rangerer denne side. Alle ser de samme historier. Udgivelsen der vises for hver, og rækkefølgen, afhænger af dit sprog og læsbarhedsscoren. Alle andre rapporter findes under Relateret dækning."
+    },
+    "homeRow": "Vil du have nyheder fra der, hvor du bor?"
+  },
+  "library": {
+    "saved": {
+      "export": "Eksporter",
+      "emptyBody": "Tryk på bogmærket ved en artikel for at gemme den her. Gemte artikler bliver på telefonen, indtil du fjerner dem.",
+      "learn": "Læs om Gemt",
+      "readLater": "Læs senere",
+      "archive": "Arkiv",
+      "groupTitle": "Grupper efter",
+      "groupA11y": "Grupper efter {{group}}",
+      "groupNewest": "Dato gemt",
+      "groupPriority": "Prioritet",
+      "groupNoPriority": "Ingen prioritet",
+      "groupOther": "Andet",
+      "emptyArchiveTitle": "Intet arkiveret endnu",
+      "emptyArchiveBody": "Tryk på bogmærket ved en gemt artikel og vælg Arkiv, eller brug •••-menuen. Arkiverede artikler bliver på telefonen, indtil du fjerner dem.",
+      "openArchive": "Åbn Arkiv"
+    },
+    "checks": {
+      "emptyTitle": "Ingen faktatjek endnu",
+      "checking": "Tjekker dette hos faktatjekkere",
+      "count_one": "{{count}} faktatjek",
+      "count_other": "{{count}} faktatjek",
+      "emptyBodyMenu": "Åbn •••-menuen på en artikel og tryk på Faktatjek. Eller bed Mera om at tjekke en påstand. Resultaterne lander her.",
+      "learn": "Læs om Faktatjek",
+      "new": "Ny",
+      "checkedAge": "Tjekket {{age}}",
+      "askedAge": "Spurgt {{age}}",
+      "moreOrganisations": "+{{count}} mere"
+    },
+    "visited": {
+      "emptyTitle": "Ingen udgivelser endnu"
+    },
+    "stats": {
+      "share": "Del",
+      "counted": "Talt på denne telefon. Intet har forladt den.",
+      "days": "Dage du læste",
+      "daysLine": "af de sidste {{days}} dage",
+      "followedLine_one": "historie fulgt",
+      "followedLine_other": "historier fulgt",
+      "fresh": "Hvor friske",
+      "freshLine_one": "halvdelen af det du åbnede var under {{count}} time gammelt",
+      "freshLine_other": "halvdelen af det du åbnede var under {{count}} timer gammelt",
+      "languages": "Sprog",
+      "now": "Lige nu",
+      "opened": "Åbnet ved kilden",
+      "publications": "Udgivelser",
+      "pubsInCountries_one": "udgivelse i {{count}} land",
+      "pubsInCountries_other": "udgivelser i {{count}} lande",
+      "savedLine_one": "artikel gemt",
+      "savedLine_other": "artikler gemt",
+      "title": "Dine seneste 30 dage",
+      "top": "Mest åbnet",
+      "topLine": "derefter {{second}} og {{third}}",
+      "topLineOne": "derefter {{second}}",
+      "emptyTitle": "Intet at tælle endnu",
+      "emptyBody": "Åbn artikler hos deres kilde, gem dem eller følg historier, så vises dine seneste 30 dage her.",
+      "learn": "Læs om Statistik",
+      "freshLineDays_one": "halvdelen af det, du åbnede, var under {{count}} dag gammel",
+      "freshLineDays_other": "halvdelen af det, du åbnede, var under {{count}} dage gamle",
+      "languagesLine_one": "sprog du læser på",
+      "languagesLine_other": "sprog du læser på",
+      "openedLine_one": "artikel åbnet på sin egen side",
+      "openedLine_other": "artikler åbnet på deres egen side",
+      "pubInCountries_one": "udgiver i {{count}} land",
+      "pubInCountries_other": "udgiver i {{count}} lande"
+    },
+    "history": {
+      "colLastRead": "Sidst læst",
+      "colPublication": "Udgiver",
+      "colVisits": "Besøg",
+      "emptyBody": "Når du åbner en artikel på dens side, vises udgiveren her, med hvor ofte du er vendt tilbage.",
+      "footnote": "Tryk på en for at se, hvad du læste der, og for at abonnere på eller støtte den.",
+      "intro": "Hos kilden, de seneste 30 dage, mest besøgte først. Gemt på denne telefon.",
+      "learn": "Læs om Historik",
+      "title": "Udgivere du åbnede"
+    },
+    "activity": {
+      "supportTitle": "Den journalistik, der betyder noget for dig",
+      "supportBody": "Det er de udgivere, du stoler mest på. Nyheder kan være gratis at læse, men journalistik er aldrig gratis at lave. Hvis du vil have dem til at blive ved med at dække historier for dig, kan du overveje at abonnere på dem, der tilbyder det. Tak.",
+      "countriesTitle": "Hvor du læser",
+      "countriesHint": "Tryk på et land for at se dets udgivere.",
+      "colCountry": "Land",
+      "colArticles": "Artikler",
+      "logTitle": "Det du åbnede",
+      "showAllDays": "Vis alle dage",
+      "freshIntro": "Hvor gammel hver artikel var, da du åbnede den.",
+      "freshNoteAll": "Dette viser, hvor ny en historie var, ikke hvor længe du læste den.",
+      "band": {
+        "hour": "Under en time gammel",
+        "sixHours": "1 til 6 timer",
+        "day": "6 til 24 timer",
+        "threeDays": "1 til 3 dage",
+        "older": "Ældre"
+      },
+      "allPublications_one": "Den {{count}} udgiver du åbnede",
+      "allPublications_other": "Alle {{count}} udgivere du åbnede",
+      "visits_one": "{{count}} besøg",
+      "visits_other": "{{count}} besøg",
+      "articles_one": "{{count}} artikel",
+      "articles_other": "{{count}} artikler",
+      "languagesIntro_one": "Det {{count}} sprog i det du åbnede de seneste 30 dage. Tryk for at se disse artikler.",
+      "languagesIntro_other": "De {{count}} sprog i det du åbnede de seneste 30 dage. Tryk på et for at se de artikler.",
+      "logIntro_one": "{{count}} artikel hos kilden de seneste 30 dage. Tryk på en dag for kun at se den dag.",
+      "logIntro_other": "{{count}} artikler hos kilden de seneste 30 dage. Tryk på en dag for kun at se den dag.",
+      "freshNote_one": "Tæller {{sampled}} af dine {{count}} artikel: den anden {{missing}} havde intet udgivelsestidspunkt. Dette viser, hvor ny en historie var, ikke hvor længe du læste den.",
+      "freshNote_other": "Tæller {{sampled}} af dine {{count}} artikler: de andre {{missing}} havde intet udgivelsestidspunkt. Dette viser, hvor ny en historie var, ikke hvor længe du læste den."
+    }
+  },
+  "you": {
+    "profile": {
+      "facts": "Fakta",
+      "places": "Steder",
+      "sources": "Kilder",
+      "viewAll": "Se alle {{count}}",
+      "factsEmpty": "Intet endnu. Fortæl Mera om dit liv, så vises det her.",
+      "placesEmpty": "Ingen steder endnu",
+      "addCity": "Tilføj en by",
+      "sourcesEmpty": "Ingen justeret. Mera behandler alle kilder ens.",
+      "adjusted_one": "{{count}} justeret",
+      "adjusted_other": "{{count}} justeret",
+      "changes": "Ændringer i din profil",
+      "subtitle": "Hvad Mera ved om dig. Det bliver på denne telefon.",
+      "topicCount_one": "{{count}} emne",
+      "topicCount_other": "{{count}} emner"
+    },
+    "sources": {
+      "title": "Kilder",
+      "find": "Find en udgiver eller et land",
+      "footnote": "Tryk på en for at ændre den. \"Ikke foretrukket\" i en artikels ••• menu havner også her.",
+      "empty": "Du har ikke valgt nogen kilder endnu. Søg efter en udgiver for at foretrække den eller skjule den fra dit feed. \"Ikke foretrukket\" i en artikels ••• menu havner også her.",
+      "countryCleared": "{{country}} er ikke længere foretrukket",
+      "saveError": "Kunne ikke gemme det. Prøv igen.",
+      "addedFromLink": "Tilføjet til dine foretrukne kilder",
+      "addFromLinkFailed": "Kunne ikke tilføje den udgiver. Find den i Kilder i stedet."
+    },
+    "settings": {
+      "yourPlan": "Din plan",
+      "usageOffline": "Forbrug vises, når du er online",
+      "appLock": "App-lås",
+      "backupOff": "Backup fra",
+      "backupOn": "Backup til",
+      "developer": "Udvikler",
+      "developerHint": "Viser Observability og buildet i versionslinjen.",
+      "developerMode": "Udviklertilstand",
+      "developerOn": "Udviklertilstand til",
+      "groupGeneral": "Generelt",
+      "groupPrivacy": "Privatliv og sikkerhed",
+      "observabilityHint": "Hvad den lokale database indeholder, til fejlfinding",
+      "off": "Fra",
+      "on": "Til",
+      "onThisPhone": "På denne telefon",
+      "privateCloud": "Privat sky",
+      "signedInPhone": "Logget ind med denne telefon",
+      "version": "Version {{version}} · Mera Labs B.V.",
+      "yourData": "Dine data",
+      "readingToday": "Meras læsning i dag",
+      "readingUsed": "{{percent}} brugt",
+      "readingDone": "Færdig for i dag",
+      "resetsTodayAt": "Nulstilles i dag kl. {{time}}",
+      "resetsTomorrowAt": "Nulstilles i morgen kl. {{time}}",
+      "lastUpdated": "Sidst opdateret {{time}}",
+      "newPlanApplies": "Din nye plan gælder nu.",
+      "restorePurchases": "Gendan køb",
+      "processingMode": "Behandlingstilstand",
+      "unlimited": "Ubegrænset",
+      "onThisPhoneCloudChat": "På denne telefon + cloudchat"
+    },
+    "notifications": {
+      "push": "Push-notifikationer",
+      "when": "Hvornår Mera må sende dig besked",
+      "offLine": "Mera sender dig ingenting. Slå dette til for at vælge, hvornår det må.",
+      "zeroTimes": "Vælg et tidspunkt, ellers sender Mera ingen beskeder."
+    },
+    "fact": {
+      "places": {
+        "about": "Steder",
+        "notSet": "Ikke angivet endnu",
+        "addCountry": "Tilføj et land",
+        "anywhere": "Hvor som helst",
+        "remove": "Fjern {{place}}",
+        "search": "Søg efter lande",
+        "noCountry": "Intet land fundet",
+        "blocs": {
+          "EU": "Den Europæiske Union",
+          "EEA": "Det Europæiske Økonomiske Område",
+          "EFTA": "Den Europæiske Frihandelssammenslutning",
+          "UK": "Storbritannien",
+          "Europe": "Europa",
+          "Asia": "Asien",
+          "Africa": "Afrika",
+          "North America": "Nordamerika",
+          "South America": "Sydamerika",
+          "Oceania": "Oceanien",
+          "Antarctica": "Antarktis"
+        }
+      }
+    }
+  },
+  "meraHints": {
+    "feed": {
+      "moreNews": "Jeg vil have mere nyheder om",
+      "addHome": "Tilføj hvor jeg bor"
+    },
+    "askNews": "Jeg har et spørgsmål om nyhederne",
+    "interest": {
+      "change": "Ændr denne oplysning",
+      "remove": "Fjern denne oplysning"
+    },
+    "stories": {
+      "follow": "Følg en historie",
+      "name": "Jeg vil holde mig opdateret om en historie"
+    },
+    "world": {
+      "family": "Et sted jeg holder af er",
+      "behind": "Hvad ligger bag en overskrift, jeg så?"
+    },
+    "checks": {
+      "claim": "Tjek en påstand",
+      "quote": "Er dette citat ægte?"
+    },
+    "library": {
+      "likeToRead": "Jeg kan godt lide at læse om"
+    },
+    "facts": {
+      "change": "Ændr mine oplysninger",
+      "remove": "Fjern en oplysning"
+    },
+    "sources": {
+      "whoBehind": "Hvem står bag en udgivelse?",
+      "whatFollow": "Jeg kan godt lide at læse om"
+    },
+    "settings": {
+      "whatCanYouDo": "Hvad kan du gøre?"
+    }
+  },
+  "meraButton": {
+    "moveTopLeft": "Flyt til øverst til venstre",
+    "moveTopRight": "Flyt til øverst til højre",
+    "moveBottomLeft": "Flyt til nederst til venstre",
+    "moveBottomRight": "Flyt til nederst til højre",
+    "answerReady": "Mera, et svar er klar",
+    "tooltipNew": "Fortæl Mera om dig selv",
+    "working": "Mera arbejder på din anmodning",
+    "tooltipStories": "Tryk for at følge en historie"
+  },
+  "meraIntro": {
+    "feed": "Du er i dit feed. Fortæl mig, hvad der påvirker dig, nævn noget, du vil følge, eller spørg mig om hvad som helst i nyhederne.",
+    "interest": "Denne side viser en af dine oplysninger. Her kan du ændre den eller fjerne den.",
+    "world": "Spørg mig om en overskrift, eller fortæl mig et land, du vil have nyheder fra.",
+    "checks": "Fortæl mig en påstand, du har set, så slår jeg den op på nettet.",
+    "checksNoWeb": "Websøgning i chat er slået fra, så jeg kan ikke slå påstande op lige nu. Du kan slå den til under Indstillinger.",
+    "library": "Spørg mig om hvad som helst i nyhederne, eller fortæl mig, hvad du gerne vil følge.",
+    "facts": "Du kigger på dine oplysninger. Hvad vil du gerne ændre?",
+    "sources": "Spørg mig om en udgivelse, eller fortæl mig, hvad du gerne vil følge.",
+    "settings": "Spørg mig, hvad jeg kan, eller hvordan Mera håndterer dine data.",
+    "onDevice": {
+      "feed": "Du er i dit feed. Fortæl mig, hvad du gerne vil følge, så justerer jeg, hvad der vises her.",
+      "library": "Fortæl mig, hvad du gerne læser, så husker jeg det til dit feed.",
+      "world": "Fortæl mig, hvilke steder der betyder noget for dig, så husker jeg dem til dit feed.",
+      "sources": "Fortæl mig, hvad du følger, så husker jeg det til dit feed."
+    }
+  },
+  "meraDraft": {
+    "changeInterest": "Ændr min oplysning \"{{statement}}\" til ",
+    "removeInterest": "Fjern min oplysning \"{{statement}}\"",
+    "followStory": "Hold mig opdateret om "
+  },
+  "appLock": {
+    "forgot": "Glemt din pinkode? Log ind igen og angiv en ny pinkode.",
+    "intro": "Bed om en pinkode, hver gang Mera åbnes på denne telefon."
+  },
+  "explainer": {
+    "feed": {
+      "p1": "Nyheder udvalgt til dig ud fra de oplysninger, Mera kender om dig. Hvert kort viser, hvilken oplysning der førte det hertil, og hvorfor det er her.",
+      "p2": "Løbende feed viser alle historier på én liste. Opdelt feed grupperer de samme historier efter oplysning. Historier indeholder dem, du følger."
+    },
+    "stories": {
+      "p1": "Historier, du har valgt at følge. Hver af dem samler nye artikler, efterhånden som den udvikler sig, og viser, hvad der er nyt siden sidste gang, du kiggede.",
+      "p2": "Følg en historie fra Mera-knappen eller fra en artikel. Du kan stoppe med at følge den her når som helst."
+    }
+  },
+  "gate": {
+    "noEmailBody": "Noget gik galt under login på denne telefon. Kontakt support, eller nulstil denne telefon og log ind igen.",
+    "noEmailTitle": "Der er et problem med din konto",
+    "contactSupport": "Kontakt support",
+    "resetPhone": "Nulstil denne telefon og log ind igen",
+    "resetTitle": "Nulstil denne telefon?",
+    "resetBody": "Dette logger dig ud og rydder Meras data på denne telefon, inklusive det, du har fortalt Mera. Din konto slettes ikke, og downloadede AI-modeller bliver. Hvis du bruger backup, får din gendannelseskode dine data tilbage.",
+    "resetConfirm": "Nulstil",
+    "signIn": "Log ind med denne telefon",
+    "signInBody": "Noget gik galt under login på denne telefon. Dine data her er i sikkerhed. Log ind igen, eller kontakt support."
+  },
+  "relatedSort": {
+    "relevance": "Bedste match",
+    "oldest": "Ældste først",
+    "newest": "Nyeste først"
+  },
+  "kevChat": {
+    "askIntent": "Hvad vil du gerne gøre?",
+    "askFact": "Hvilken oplysning mener du?",
+    "askTopic": "Hvilket emne mener du?",
+    "persona": {
+      "share": "Tilføj dette som en ny oplysning",
+      "remove": "Fjern en gemt oplysning",
+      "correct": "Opdater en gemt oplysning",
+      "chat": "Bare en snak"
+    },
+    "card": {
+      "agree": "Anvend ændringen",
+      "decline": "Lad den være, som den er"
+    },
+    "article": {
+      "answer": "Besvar et spørgsmål",
+      "follow": "Følg denne historie",
+      "less": "Vis mindre af det her",
+      "more": "Vis mere af det her",
+      "mute": "Markér denne udgiver som Ikke foretrukken"
+    },
+    "follow": {
+      "follow": "Følg en historie",
+      "other": "Spørg om noget andet"
+    },
+    "reply": {
+      "pickOnCard": "Tryk på den, du vil have, på kortet.",
+      "saveFailed": "Jeg kunne ikke forstå det. Kan du sige det på en anden måde?",
+      "alreadyKnown": "Det har jeg allerede i din profil.",
+      "removeCard": "Tryk på Fjern for at bekræfte, eller på Behold for at lade det være.",
+      "notFound": "Jeg kunne ikke finde det i din profil.",
+      "applied": "Klaret.",
+      "cancelled": "Okay, jeg lader det være, som det er.",
+      "ack": "Altid gerne.",
+      "chat": "Beklager, jeg kunne ikke svare på det på denne telefon. Prøv at spørge på en anden måde.",
+      "followFailed": "Hvilken historie vil du gerne følge?",
+      "changeCard": "Tryk på kortet for at bekræfte ændringen."
+    }
+  },
+  "factCheckExport": {
+    "openA11y": "Eksportér faktatjek",
+    "step1Heading": "Vælg faktatjek",
+    "includeIntro": "Hver eksport indeholder altid overskriften, udgiveren, linket til artiklen og hver faktatjekkers vurdering med link.",
+    "includeClaimsHint": "Hver påstand med dens vurdering.",
+    "includeSummary": "Meras AI-resumé",
+    "includeSummaryHint": "Angivet som skrevet af AI i filen.",
+    "includeSourcesHint": "Alle links søgningen brugte.",
+    "stillChecking": "Stadig under kontrol",
+    "shareDialogTitle": "Eksportér faktatjek"
+  },
+  "chatSample": {
+    "profileLabel": "Eksempelprofil",
+    "storiesLabel": "Eksempelhistorier"
+  },
+  "feedAlgorithm": {
+    "screenTitle": "Feed-algoritme",
+    "intro": "Vælg, hvordan nye historier kommer ind i dit feed. Efter en ændring starter dit feed forfra.",
+    "autoTitle": "Tilføj nye historier, når de kommer",
+    "autoHint": "Til: nye historier kommer ind i dit feed under det, du læser. Fra: de venter, indtil du trykker på knappen for nye historier eller opdaterer."
+  },
+  "browser": {
+    "close": "Luk",
+    "back": "Tilbage",
+    "more": "Flere muligheder",
+    "secure": "Sikker forbindelse",
+    "state": {
+      "translating": "Oversætter til {{language}}",
+      "cookiesRejected": "Cookies afvist på denne side",
+      "cookiesAccepted": "Cookies accepteret på denne side",
+      "packMissing": "Denne side er på {{source}}. Hent {{target}} på telefonen for at oversætte den.",
+      "get": "Hent",
+      "needsIos18": "Oversættelse af sider kræver iOS 18.",
+      "cannotTranslate": "Denne side kan ikke oversættes på denne telefon.",
+      "popupBlocked": "Blokerede et pop-up-vindue",
+      "googleHandoff": "Google-login åbnes i din browser. Du skal måske logge ind igen her.",
+      "loadError": "Siden blev ikke indlæst.",
+      "retry": "Prøv igen"
+    },
+    "resume": {
+      "prompt": "Er du færdig med at abonnere?",
+      "reload": "Genindlæs"
+    },
+    "menu": {
+      "reload": "Genindlæs",
+      "openInBrowser": "Åbn i browser",
+      "share": "Del",
+      "cookiesHere": "Cookiebannere her",
+      "deleteSiteData": "Slet dette websteds data",
+      "siteDataDeleted": "Webstedsdata slettet",
+      "keptSubscribed": "Beholdt, fordi du abonnerer på {{publication}}",
+      "keptPreferred": "Beholdt, fordi du foretrækker {{publication}}",
+      "cleared": "Ryddes, når du lukker denne side",
+      "shared": "Denne telefon kan ikke holde websteder adskilt, så webstedsdata deles",
+      "deleteSiteTitle": "Slet dette websteds data?",
+      "deleteSiteBody": "Du bliver logget ud af {{site}}."
+    },
+    "cookies": {
+      "title": "Cookiebannere",
+      "useDefault": "Brug min standard",
+      "off": "Lad mig selv bestemme",
+      "reject": "Afvis valgfri cookies",
+      "accept": "Accepter alle cookies"
+    },
+    "settings": {
+      "title": "Browser",
+      "rowSubtitle": "Cookiebannere og webstedsdata",
+      "keepNote": "Mera News beholder kun logins for sites, du abonnerer på eller foretrækker. Andre ryddes, når du lukker siden.",
+      "deleteAll": "Slet alle webstedsdata",
+      "deleteAllConfirm": "Slet alle webstedsdata? Du bliver logget ud af alle websteder.",
+      "deleteAllDone": "Alle webstedsdata slettet",
+      "delete": "Slet",
+      "cancel": "Annuller",
+      "gpc": "Bed websteder om ikke at sælge eller dele mine data",
+      "protectPermissions": "Bloker placering, kamera og mikrofon",
+      "protectMotion": "Bloker bevægelsessensorer",
+      "protectAsk": "Spørg, før en side åbner en anden app",
+      "protectDialogs": "Begræns gentagne sidebeskeder",
+      "protectHttps": "Brug altid sikre forbindelser"
+    },
+    "lang": {
+      "title": "Vis denne side på",
+      "original": "Original",
+      "notOnPhone": "Ikke på denne telefon endnu",
+      "getting": "Henter {{language}} til denne telefon",
+      "chipLabel": "Sidesprog: {{language}}. Skift sprog",
+      "getFailed": "{{language}} blev ikke hentet. Prøv igen."
+    },
+    "languages": {
+      "row": "Sidesprog",
+      "statement": "Sider på disse sprog oversættes på denne telefon.",
+      "onPhone": "På denne telefon",
+      "getting": "Henter…",
+      "get": "Hent",
+      "downloadAll": "Hent alle sprog · {{size}}",
+      "delete": "Slet {{language}}",
+      "getA11y": "Hent {{language}}"
+    },
+    "bar": {
+      "translating": "Oversætter"
+    },
+    "ask": {
+      "appStore": "Denne side vil åbne App Store.",
+      "googlePlay": "Denne side vil åbne Google Play.",
+      "whatsapp": "Denne side vil åbne WhatsApp.",
+      "phone": "Denne side vil foretage et telefonopkald.",
+      "messages": "Denne side vil sende en sms.",
+      "email": "Denne side vil åbne din e-mailapp.",
+      "payment": "Denne side vil åbne en betalingsapp.",
+      "app": "Denne side vil åbne en anden app.",
+      "download": "Denne side vil downloade en fil.",
+      "open": "Åbn",
+      "downloadButton": "Hent",
+      "signIn": "Denne side vil logge dig ind med Google."
+    }
+  },
+  "languageDownloads": {
+    "getting": "Henter {{language}}",
+    "gettingAll": "Henter sprog · {{done}}/{{total}}",
+    "ready": "{{language}} er klar",
+    "allReady": "Alle sprog er klar",
+    "failed": "{{language}} kunne ikke hentes"
+  }
+}
