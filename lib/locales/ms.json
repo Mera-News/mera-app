@@ -551,7 +551,7 @@
     "funnelKept": "Berbaloi masa anda",
     "funnelWaiting": "Menunggu Mera",
     "readsAgain": "Mera akan membaca semula pada {{time}}.",
-    "readsAgainOrIndividual": "Mera akan membaca semula pada {{time}}, atau sekarang dengan Individual.",
+    "readsAgainOrIndividual": "Mera akan membaca semula pada {{time}}, atau sekarang dengan Individu.",
     "tryNow": "Cuba sekarang",
     "seePlans": "Lihat pelan",
     "readOnPhone": "Baca pada telefon ini sebaliknya",
@@ -813,7 +813,7 @@
     "attestationError": "Tidak dapat mengambil laporan pengesahan. Semak sambungan anda dan cuba lagi.",
     "attestationNotRunYet": "Belum dijalankan.",
     "attestationFailOpenNotice": "Keputusan ini dipaparkan untuk ketelusan dan belum menyekat apa-apa.",
-    "attestationCheckQuoteStructure": "Petikan (quote) berstruktur betul sebagai Intel TDX",
+    "attestationCheckQuoteStructure": "Petikan berstruktur betul sebagai Intel TDX",
     "attestationCheckReportDataKey": "Kunci penyulitan dikomitkan dalam petikan",
     "attestationCheckFreshness": "Petikan adalah baharu (bukan ulangan)",
     "attestationCheckSigningAlgo": "Algoritma tandatangan sepadan dengan kunci",
@@ -2359,7 +2359,7 @@
           },
           "ask-what-it-knows": {
             "headline": "Mulakan dengan bertanya apa yang diketahuinya",
-            "body": "\"Apa yang kamu tahu tentang saya?\" akan menunjukkan senarai yang sebenarnya digunakannya. Ini cara terpantas untuk mengesan satu fakta lapuk yang diam-diam telah mengubah suapan anda selama sebulan."
+            "body": "\"Apa yang anda tahu tentang saya?\" akan menunjukkan senarai yang sebenarnya digunakannya. Ini cara terpantas untuk mengesan satu fakta lapuk yang diam-diam telah mengubah suapan anda selama sebulan."
           },
           "say-it-plainly": {
             "headline": "Cakap seperti yang anda akan cakap kepada orang",

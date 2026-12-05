@@ -41,7 +41,7 @@
       "title": "Mag-sign in gamit ang telepono na ito?",
       "continue": "Alisin at magpatuloy",
       "useEmail": "Panatilihin ang account ko",
-      "bodyGeneric": "Buburahin namin ang lahat ng itinatago ng Mera sa telepono na ito para sa account na ito. Hindi made-delete ang mismong account. Sigurado ka ba?"
+      "bodyGeneric": "Buburahin namin ang lahat ng itinatago ng Mera sa telepono na ito para sa account na ito. Hindi mabubura ang mismong account. Sigurado ka ba?"
     },
     "track": {
       "beforeYouStart": "Bago ka magsimula",
@@ -62,8 +62,8 @@
       "disclaimerBody": "Hi, ako si Mera, at hinahanap ko ang mga balitang mahalaga sa iyo habang nananatili sa telepono mo ang iyong pribadong data.",
       "disclaimerTerms": "Sa pag-tap ng Sumasang-ayon ako, tinatanggap mo ang Terms of use at Privacy policy.",
       "agree": "Sumasang-ayon ako",
-      "privacy": "Privacy policy",
-      "terms": "Terms of use",
+      "privacy": "Patakaran sa privacy",
+      "terms": "Mga tuntunin ng paggamit",
       "faq": "FAQ",
       "deviceId": "Ginagamit ang ID ng telepono na ito para mapanatiling ligtas ang account mo."
     }
@@ -75,11 +75,11 @@
     "viewPlans": "Tingnan ang mga plano",
     "managePlan": "Pamahalaan ang plano",
     "activatedTitle": "Aktibo na ang {{plan}}",
-    "activatedBody": "Handa na ang iyong personalized na feed, dashboard, mga sinusundang kuwento, at chat.",
+    "activatedBody": "Handa na ang iyong personal na feed, dashboard, mga sinusundang kuwento, at chat.",
     "planPromo": "Promo",
     "planStarter": "Starter",
-    "planIndividual": "Individual",
-    "planProfessional": "Professional",
+    "planIndividual": "Indibidwal",
+    "planProfessional": "Propesyonal",
     "renewsOn": "Mare-renew sa",
     "expiresOn": "Mag-e-expire sa",
     "perMonth": "/buwan",
@@ -218,7 +218,7 @@
       "a11y": "View: {{view}}. Baguhin ang view",
       "continuous": "Tuloy-tuloy na feed",
       "sectioned": "Naka-seksiyong feed",
-      "title": "View"
+      "title": "Tingnan"
     },
     "syncFailed": {
       "start": "Hindi masimulan ang pag-refresh ng Feed mo. Hilahin pababa para subukan ulit.",
@@ -298,7 +298,7 @@
       "laneTopics": "mga bagong paksa",
       "working": "mga sinusundang kwento, World, Search, Saved, at iyong Feed",
       "followedStories": "Mga sinusundang kwento",
-      "world": "World",
+      "world": "Mundo",
       "helpA11y": "Bakit naka-pause ito?",
       "helpTitle": "Bakit naka-pause ito?",
       "helpBody": "Encrypted AI lang ang ginagamit ng Mera, at hindi ito lilipat sa AI na hindi kayang panatilihing pribado ang iyong data.",
@@ -457,15 +457,15 @@
       "bodyNoneUntitled": "Wala pang nailathalang fact check para sa artikulong hiniling mo.",
       "bodyUnavailableUntitled": "Hindi natapos ng Mera ang pag-check sa artikulong hiniling mo."
     },
-    "panelTitle": "Fact check",
+    "panelTitle": "Pagsusuri ng katotohanan",
     "publishedHeading": "Mga nailathalang fact check",
     "meraFoundHeading": "Ang nakita ng Mera",
-    "sourcesCount_one": "{{count}} source",
+    "sourcesCount_one": "{{count}} pinagkunan",
     "sourcesCount_other": "{{count}} na source",
     "showMoreSources": "Ipakita ang {{count}} pa",
     "again": "I-fact check ulit",
     "checkedRecently": "Kamakailang na-check",
-    "againHint": "Kadalasang nagpapublish ang mga fact-checker ilang araw pagkatapos ng kuwento. Ang pag-check ulit ay naghahanap ng anumang bago.",
+    "againHint": "Kadalasang nagpapublish ang mga fact checker ilang araw pagkatapos ng kuwento. Ang pag-check ulit ay naghahanap ng anumang bago.",
     "share": {
       "aiSummary": "Buod ng AI ng Mera (isinulat ng AI, puwedeng mali)",
       "sources": "Mga source",
@@ -511,7 +511,7 @@
     },
     "topicFilter": {
       "pill": "Lahat",
-      "pillA11y": "Filter ng paksa, {{topic}}. I-double tap para baguhin.",
+      "pillA11y": "Filter ng paksa, {{topic}}. I-tap nang dalawang beses para baguhin.",
       "clearA11y": "Burahin ang filter ng paksa",
       "sheetTitle": "Ipakita ang mga kuwento tungkol sa",
       "all": "Lahat ng paksa",
@@ -538,7 +538,7 @@
       "news": "Pangkalahatang balita",
       "people_society": "Mga tao at lipunan",
       "pets_animals": "Alagang hayop at hayop",
-      "real_estate": "Real estate",
+      "real_estate": "Bahay at lupa",
       "science": "Agham",
       "sensitive_subjects": "Gulo at sakuna",
       "shopping": "Pamimili",
@@ -559,14 +559,14 @@
     "sectionViewAll_other": "Tingnan ang lahat ng {{count}} kuwento"
   },
   "feedStatus": {
-    "idle": "Updated na",
+    "idle": "Na-update na",
     "stage": "Yugto",
     "cloudProgress": "Pagmamarka sa cloud",
     "expandA11y": "Ipakita ang detalye ng status ng feed",
     "modeProcessing": "Ina-update ang iyong feed",
     "modeError": "May problema sa feed",
     "modeLimited": "Nagamit na ni Mera ang pagbasa ngayong araw",
-    "syncDoneA11y": "Updated na ang iyong feed.",
+    "syncDoneA11y": "Na-update na ang iyong feed.",
     "collapseA11y": "Itago ang detalye ng status ng feed",
     "deviceProgress": "Pagmamarka sa device",
     "published": "Nailathala",
@@ -796,17 +796,17 @@
     "loadFailedTitle": "Hindi Na-load",
     "loadFailedDescription": "Hindi na-load ang mga setting ng notipikasyon.",
     "permissionRequiredTitle": "Kailangan ang Pahintulot",
-    "permissionRequiredDescription": "Pakiusap, i-enable ang mga notipikasyon sa Settings ng iyong device sa ilalim ng Mera.",
+    "permissionRequiredDescription": "I-enable ang mga notipikasyon sa Settings ng iyong device sa ilalim ng Mera.",
     "setupFailedTitle": "Hindi Nakumpleto ang Setup",
-    "setupFailedDescription": "Hindi makapagparehistro para sa push notification. Pakisubukang muli.",
+    "setupFailedDescription": "Hindi makapagparehistro para sa push notification. Subukan muli.",
     "enabledTitle": "Naka-enable ang Mga Notipikasyon",
     "enabledDescription": "Makakatanggap ka na ngayon ng mga personalized na update sa balita!",
     "disabledTitle": "Naka-disable ang Mga Notipikasyon",
     "disabledDescription": "Hindi ka na makakatanggap ng push notification.",
     "updateFailedTitle": "Hindi Na-update",
-    "updateFailedDescription": "Hindi na-disable ang mga notipikasyon. Pakisubukang muli.",
+    "updateFailedDescription": "Hindi na-disable ang mga notipikasyon. Subukan muli.",
     "saveFailedTitle": "Hindi Na-save",
-    "saveFailedDescription": "Hindi na-save ang iyong mga kagustuhan. Pakisubukang muli.",
+    "saveFailedDescription": "Hindi na-save ang iyong mga kagustuhan. Subukan muli.",
     "savedInline": "Na-save",
     "selectedLabel": "Napili",
     "format24h": "24h",
@@ -866,7 +866,7 @@
     "extractedMetadataPanelHeading": "Nakuhang Metadata",
     "extractedMetadataEventTypeLabel": "Uri ng pangyayari",
     "extractedMetadataPlacesLabel": "Mga lugar",
-    "extractedMetadataEntitiesLabel": "Mga entity",
+    "extractedMetadataEntitiesLabel": "Mga entidad",
     "extractedMetadataCaption": "Kinuha ng AI, hindi pa beripikadong impormasyon",
     "ramLabel": "6GB+ RAM",
     "iosVersion": "iOS 16+",
@@ -991,7 +991,7 @@
     "deletedTitle": "Nabura ang Data",
     "deletedDescription": "Matagumpay nang nabura ang piniling data.",
     "errorTitle": "Error",
-    "errorDescription": "Hindi nabura ang data. Pakisubukan ulit.",
+    "errorDescription": "Hindi nabura ang data. Subukan ulit.",
     "keeps": {
       "title": "Ano ang itinatago ng Mera tungkol sa iyo",
       "plan": "Ang plano mo. Itinatago ang mga tala ng bayad mula sa App Store o Google Play hangga't hinihingi ng batas.",
@@ -1127,7 +1127,7 @@
     "absolutelySure": "Sigurado ka ba talaga?",
     "yesDeleteAccount": "Oo, burahin ang account",
     "deletionFailedTitle": "Hindi nabura",
-    "deletionFailedDescription": "May problema sa pagbura ng account mo. Pakisubukan ulit.",
+    "deletionFailedDescription": "May problema sa pagbura ng account mo. Subukan ulit.",
     "deleteAccountConfirmGrace": "Iiskedyul ang account mo para burahin nang tuluyan pagkalipas ng 30 araw. Hindi na makapag-sign in dito ang telepono na ito. Hindi ito mababawi.",
     "deleteAccountWarningGrace": "⚠️ Pagkalipas ng 30 araw, permanenteng made-delete ang data ng account mo. Itatago ang mga billing record nang 8 taon mula sa huli nilang pagbabago, para sa bookkeeping. Hindi ito mababawi.",
     "finalConfirmationBodyGrace": "Iiskedyul nito ang permanenteng pagbura ng account mo sa loob ng 30 araw.",
@@ -1136,7 +1136,7 @@
     "signedOutTitle": "Naka-sign out",
     "signedOutDescription": "Matagumpay kang naka-sign out.",
     "logoutFailedTitle": "Hindi nakapag-log out",
-    "logoutFailedDescription": "May problema sa pag-sign out. Pakisubukan ulit.",
+    "logoutFailedDescription": "May problema sa pag-sign out. Subukan ulit.",
     "rateApp": "I-rate ang Mera News"
   },
   "settings": {
@@ -1148,7 +1148,7 @@
     "factDeletedTitle": "Nabura ang fact",
     "factDeletedDescription": "Tinanggal na ang fact at ang mga sinusubaybayang topic nito.",
     "deleteFailedTitle": "Hindi nabura",
-    "deleteFailedDescription": "Hindi mabura ang fact. Pakisubukan ulit.",
+    "deleteFailedDescription": "Hindi mabura ang fact. Subukan ulit.",
     "deleteFactTitle": "Burahin ang fact",
     "deleteFactConfirm": "Sigurado ka bang gusto mong burahin ang fact na ito?",
     "deleteFactWarning": "Mabubura rin ang mga topic nito at ang mga kuwentong nahanap nila, at titigil na ang Mera sa paghahanap ng balita tungkol dito.",
@@ -1158,21 +1158,21 @@
     "addTopicPlaceholder": "hal. regulasyon sa AI sa Europe",
     "adding": "Dinadagdag...",
     "generateMoreTopicsFailedTitle": "Hindi nakagawa ng topic",
-    "generateMoreTopicsFailedDescription": "Hindi makagawa ng bagong topic. Pakisubukan ulit.",
-    "starterPlan": "Starter Plan",
-    "individualPlan": "Individual Plan",
-    "professionalPlan": "Professional Plan",
+    "generateMoreTopicsFailedDescription": "Hindi makagawa ng bagong topic. Subukan ulit.",
+    "starterPlan": "Plano ng Starter",
+    "individualPlan": "Plano ng Indibidwal",
+    "professionalPlan": "Plano ng Propesyonal",
     "retryTopicGeneration": "Subukan ulit"
   },
   "errors": {
     "somethingWentWrong": "May nangyaring mali",
-    "unexpectedError": "May hindi inaasahang error. Pakisubukan ulit.",
+    "unexpectedError": "May hindi inaasahang error. Subukan ulit.",
     "failedToLoad": "Hindi na-load",
     "errorLoadingContent": "May error sa pag-load ng content",
     "networkError": "Hindi makakonekta sa server. Tingnan ang koneksyon mo at subukan ulit.",
-    "feedError": "Hindi ma-load ang feed mo. Pakisubukan ulit.",
+    "feedError": "Hindi ma-load ang feed mo. Subukan ulit.",
     "accountRestricted": "Limitado ang Account",
-    "accountRestrictedDescription": "Nilimitahan ang account mo. Pakikontak ang support.",
+    "accountRestrictedDescription": "Nilimitahan ang account mo. Kontakin ang support.",
     "scoring": {
       "offline": {
         "title": "Offline ka",
@@ -1188,7 +1188,7 @@
       }
     },
     "accountRestrictedContact": "Mag-message sa support",
-    "networkErrorBody": "Hindi makakonekta. Pakitingnan ang internet connection mo.",
+    "networkErrorBody": "Hindi makakonekta. Tingnan ang internet connection mo.",
     "networkErrorTitle": "Error sa Network"
   },
   "download": {
@@ -1277,7 +1277,7 @@
       "pendingButton": "Naghihintay ng review",
       "refreshButton": "I-refresh",
       "modalTitle": "Humiling ng pag-unblock ng account",
-      "warningText": "Ang chat history na humantong sa block na ito ay ipapadala sa aming team para sa review. Kapag natukoy na malubha ang paglabag, maaaring i-terminate ang account mo. Pakipaliwanag sa ibaba kung ano ang nangyari.",
+      "warningText": "Ang chat history na humantong sa block na ito ay ipapadala sa aming team para sa review. Kapag natukoy na malubha ang paglabag, maaaring i-terminate ang account mo. Ipaliwanag sa ibaba kung ano ang nangyari.",
       "feedbackPlaceholder": "Sabihin sa amin kung ano ang nangyari at kung bakit dapat i-unblock ang account mo...",
       "submit": "Ipadala ang request",
       "submitting": "Ipinapadala...",
@@ -1296,7 +1296,7 @@
     "topicsSavedHint": "Na-save ang mga paksa! Ikwento mo pa sa akin ang buhay mo, o tapikin ang {{close}} para magsimulang mag-explore.",
     "guidelinesAfter": ". Kapag may nakitang maling paggamit, pansamantalang pinapahinto ang account mo hanggang humiling ka ng review.",
     "guidelinesBefore": "Nakikipag-usap ka kay Mera, isang AI, hindi tao. Sinusunod ni Mera ang ",
-    "guidelinesLink": "content guidelines",
+    "guidelinesLink": "mga alituntunin sa nilalaman",
     "aiSubtitle": "AI, hindi tao",
     "aboutTitle": "Tungkol kay Mera",
     "mayMistakes": "Maaaring magkamali si Mera, kaya i-check ang mahahalagang balita sa pinagmulan.",
@@ -1371,7 +1371,7 @@
   },
   "nativeUpdate": {
     "updateRequiredTitle": "Kailangan ng update",
-    "updateRequiredBody": "Pakiupdate ang Mera sa pinakabagong bersyon para magpatuloy.",
+    "updateRequiredBody": "I-update ang Mera sa pinakabagong bersyon para magpatuloy.",
     "updateCta": "I-update"
   },
   "feedback": {
@@ -1385,7 +1385,7 @@
     "removeScreenshotButtonLabel": "Alisin ang screenshot",
     "captureScreenshotButtonLabel": "Kumuha ng screenshot",
     "errorTitle": "Error",
-    "formError": "Pakisagutan ang lahat ng kailangang field.",
+    "formError": "Sagutan ang lahat ng kailangang field.",
     "captureScreenshotError": "Hindi nakuha ang screenshot.",
     "genericError": "Hindi maipadala ang feedback dahil sa hindi inaasahang error."
   },
@@ -1403,10 +1403,10 @@
     "table": "",
     "rowsStatus": "Bilang",
     "schedulerTasks": "Mga background task",
-    "task": "Task",
+    "task": "Gawain",
     "status": "Status",
     "lastRun": "Huling takbo",
-    "progress": "Progress",
+    "progress": "Pag-usad",
     "noTasksYet": "Wala pang nakarehistrong task",
     "feed": "Feed ng balita",
     "feedFunnel": "Funnel ng feed",
@@ -1456,8 +1456,8 @@
       "nudge": "Mungkahi",
       "chat": "Chat",
       "feedback": "Feedback",
-      "digest": "Digest",
-      "slider": "Manual",
+      "digest": "Buod",
+      "slider": "Manwal",
       "migration": "Setup",
       "user": "Ikaw",
       "llm": "Awtomatikong natukoy",
@@ -1472,7 +1472,7 @@
       "retireTopic": "Inalis na paksa",
       "suppressTopic": "Itinago ang paksa",
       "addSuppression": "Nagdagdag ng pagtatago",
-      "setHighPriority": "Itinakdang mataas ang priority",
+      "setHighPriority": "Itinakdang mataas ang prayoridad",
       "setPublicationPref": "Kagustuhan sa publikasyon",
       "nudgeSubscribePublication": "Mungkahi sa publikasyon",
       "nudgeBrowseRelated": "Mungkahi ng kaugnay na paksa",
@@ -1509,9 +1509,9 @@
       "undone": "Na-undo: {{change}}",
       "placesSet": "Binago kung saan galing ang balita para sa {{name}}",
       "newsStopped": "Itinigil ang balita para sa {{name}}",
-      "preferred": "Itinakda ang {{name}} bilang Preferred",
-      "notPreferred": "Itinakda ang {{name}} bilang Not preferred",
-      "preferredSourcesFrom": "Itinakda ang mga source mula sa {{name}} bilang Preferred"
+      "preferred": "Itinakda ang {{name}} bilang Paborito",
+      "notPreferred": "Itinakda ang {{name}} bilang Hindi paborito",
+      "preferredSourcesFrom": "Itinakda ang mga source mula sa {{name}} bilang Paborito"
     }
   },
   "calibration": {
@@ -1824,7 +1824,7 @@
       "storyCount_one": "{{count}} kwento",
       "storyCount_other": "{{count}} na kwento",
       "suggestMore": "Magmungkahi pa",
-      "title": "Fact",
+      "title": "Katotohanan",
       "topicsTab": "Mga paksa",
       "filterAll": "Lahat",
       "filterSuggested": "Iminungkahi",
@@ -1888,15 +1888,15 @@
     "blurImagesTitle": "Labuin ang mga larawan"
   },
   "display": {
-    "screenTitle": "Display",
+    "screenTitle": "Pagpapakita",
     "sectionText": "Teksto",
     "sectionVisuals": "Mga visual",
     "textSizeTitle": "Laki ng teksto",
     "textSizeDescription": "Idaragdag ito sa laki ng teksto ng telepono mo.",
-    "textSizePreviewHeadline": "Steady ang merkado habang nagpapatuloy ang usapan",
+    "textSizePreviewHeadline": "Matatag ang merkado habang nagpapatuloy ang usapan",
     "textSizePreviewBody": "Maikling halimbawa ng teksto, ipinapakita sa laking pinili mo.",
     "textSizeA11y": "Laki ng teksto, {{label}}",
-    "textSizeStepCompact": "Compact",
+    "textSizeStepCompact": "Siksik",
     "textSizeStepDefault": "Default",
     "textSizeStepLarge": "Malaki",
     "textSizeStepLarger": "Mas malaki",
@@ -1904,9 +1904,9 @@
     "startupTabA11y": "Tab sa pagbukas, {{label}}",
     "liteModeTitle": "Lite mode",
     "liteModeDescription": "Mas kalmadong background at mas kaunting effects. Mas magaan sa mas lumang telepono at baterya.",
-    "appearanceDark": "Dark",
+    "appearanceDark": "Madilim",
     "appearanceHint": "Susunod ito sa setting ng telepono mo. Mananatili ang pipiliin mo.",
-    "appearanceLight": "Light",
+    "appearanceLight": "Maliwanag",
     "appearanceTitle": "Itsura",
     "blurHint": "Pinapalambot ang mga larawan ng artikulo sa buong app.",
     "minimapHint": "Isang guhit ng maiikling linya sa kaliwa ng Feed: puti para sa mga card na nakita mo na, orange para sa mga bago. I-drag ito para tumalon.",
@@ -1922,8 +1922,8 @@
   "consent": {
     "title": "Bago ka magpatuloy",
     "body": "Na-update namin ang Terms of Service at Privacy Policy. Pakibasa at tanggapin ang mga ito para patuloy na magamit ang Mera.",
-    "termsLink": "Terms of Service",
-    "privacyLink": "Privacy Policy",
+    "termsLink": "Mga Tuntunin ng Serbisyo",
+    "privacyLink": "Patakaran sa Privacy",
     "accept": "Sumang-ayon at magpatuloy",
     "accepting": "Sine-save…",
     "errorDescription": "Pakitingnan ang koneksyon mo at subukan ulit.",
@@ -1988,7 +1988,7 @@
           },
           "to-topics": {
             "headline": "Ang mga fact ay nagiging mga bagay na hahanapin",
-            "body": "Ang \"Nurse ako\" ay nagiging mga search phrase: hospital staffing, nursing pay, health policy. Ipinapadala ang mga phrase na iyon para maghanap ng balita. Pagkatapos, binabasa ng AI ng Mera ang mga lumabas laban sa mga fact mo at tinutukoy ang epekto nito sa iyo."
+            "body": "Ang \"Nurse ako\" ay nagiging mga parirala sa paghahanap: hospital staffing, nursing pay, health policy. Ipinapadala ang mga parirala na iyon para maghanap ng balita. Pagkatapos, binabasa ng AI ng Mera ang mga lumabas laban sa mga fact mo at tinutukoy ang epekto nito sa iyo."
           },
           "sort-them": {
             "headline": "Alin dito ang fact?",
@@ -2091,7 +2091,7 @@
           },
           "order-holds-still": {
             "headline": "Nananatili ang ayos habang nagbabasa ka",
-            "body": "Minsan lang kinukuwenta ng Mera ang ayos, kapag binuksan mo ang app o hinila pababa para mag-refresh, at pagkatapos ay iniiwan na ito. Walang nagre-rearrange sa sarili nito sa gitna ng listahan habang nagsi-scroll ka."
+            "body": "Minsan lang kinukuwenta ng Mera ang ayos, kapag binuksan mo ang app o hinila pababa para mag-refresh, at pagkatapos ay iniiwan na ito. Walang kusang nag-aayos ng sarili nito sa gitna ng listahan habang nagsi-scroll ka."
           },
           "why-this-one": {
             "headline": "Bakit ito?",
@@ -2304,7 +2304,7 @@
             "body": "Isang screen para sa bawat pahayagang pinili mo.",
             "steps": {
               "0": "Ang tab na Ikaw, pagkatapos ang Mga pinagmulan.",
-              "1": "Ang \"Hindi gusto\" sa menu na ••• ng isang artikulo ay agad na nagkakabisa, kasama ang I-undo, at lalabas pagkatapos ang pahayagan sa Mga pinagmulan."
+              "1": "Ang \"Hindi gusto\" sa menu na ••• ng isang artikulo ay agad na nagkakabisa, kasama ang Ibalik, at lalabas pagkatapos ang pahayagan sa Mga pinagmulan."
             },
             "ask": "Saan ko mapamamahalaan kung aling mga pinagmulan ang nakikita ko?"
           },
@@ -2368,7 +2368,7 @@
           },
           "exact-match": {
             "headline": "Eksaktong tumutugma ang filter sa isang bagay",
-            "body": "Hindi paghahanap ang mga filter. Ang filter ng lugar ay tumutugma sa lugar na iyon, at ang filter ng pinagmulan ay tumutugma sa pinagmulang iyon. Ikinukumpara nila ang eksaktong halaga sa isang field ng kuwento, kaya predictable sila, at ito rin ang dahilan kung bakit mahalaga ang susunod na card."
+            "body": "Hindi paghahanap ang mga filter. Ang filter ng lugar ay tumutugma sa lugar na iyon, at ang filter ng pinagmulan ay tumutugma sa pinagmulang iyon. Ikinukumpara nila ang eksaktong halaga sa isang field ng kuwento, kaya madaling hulaan sila, at ito rin ang dahilan kung bakit mahalaga ang susunod na card."
           },
           "made-from-a-story": {
             "headline": "Saan galing ang mga tumpak na filter",
@@ -2393,7 +2393,7 @@
             "body": "Nakadepende ito sa kung gaano ka kadiin ang pagkakasabi, hindi sa kung saan ito galing.",
             "beforeAfter": {
               "before": "Ang malambot na filter, \"kaunti lang nito\", ay tumatabi pagkalipas ng tatlumpung araw. Nagbabago ang panlasa.",
-              "after": "Ang matigas na filter (ang hard switch kapag nagdagdag ka ng filter nang mano-mano, o pag-mute ng pinagmulan) ay walang expiry at mananatili hanggang ikaw mismo ang mag-alis nito."
+              "after": "Ang matigas na filter (ang matigas na switch kapag nagdagdag ka ng filter nang mano-mano, o ang pagtatago ng pinagmulan) ay hindi nag-e-expire at mananatili hanggang ikaw mismo ang mag-alis nito."
             },
             "ask": "Bumabalik ba ang mga bagay na na-filter ko?"
           }
@@ -2484,7 +2484,7 @@
             "reveal": {
               "cloud": {
                 "label": "Cloud (ang default)",
-                "text": "Naka-encrypt ang iyong data sa telepono na ito, binubuksan lamang sa loob ng selyadong enclave, at muling ini-encrypt pabalik. Mabilis, at gumagana sa anumang telepono. Hindi chine-check ng app ang enclave sa chip maker bago ang bawat request, at sinasabi ito nang malinaw ng aming FAQ. Maaari mo itong i-check nang mag-isa sa Settings, sa ilalim ng Mera Protocol."
+                "text": "Naka-encrypt ang iyong data sa telepono na ito, binubuksan lamang sa loob ng selyadong enclave, at muling ini-encrypt pabalik. Mabilis, at gumagana sa anumang telepono. Hindi chine-check ng app ang enclave sa gumagawa ng chip bago ang bawat hiling, at sinasabi ito nang malinaw ng aming FAQ. Maaari mo itong i-check nang mag-isa sa Settings, sa ilalim ng Mera Protocol."
               },
               "on-device": {
                 "label": "On-device",
@@ -2493,7 +2493,7 @@
             }
           },
           "inject-noise": {
-            "headline": "Noise injection, ginagawa pa lang",
+            "headline": "Pagdaragdag ng ingay, ginagawa pa lang",
             "body": "Ang pagpapadala ng mga kathang-isip na paksa kasama ng iyong totoong paksa ay magpapahirap basahin ang mga parirala mula sa iyong telepono bilang larawan ng isang tao. Ito ang bahagi ng Mera Protocol na ginagawa pa namin: hindi pa ito tapos, kaya walang setting para dito at wala pang pumupuno sa ipinapadala ng iyong telepono ngayon. Mas gusto naming sabihin ito sa iyo kaysa hayaan kang isipin na may proteksyong wala ka."
           },
           "web-search": {
@@ -2558,7 +2558,7 @@
               },
               "yours": {
                 "label": "Gaano ito tumatama sa buhay mo",
-                "feedback": "Ayun na. Ang iba pa ay tiebreak lang."
+                "feedback": "Ayun na. Ang iba pa ay pampantay lang."
               },
               "newest": {
                 "label": "Kung ano ang pinakahuling dumating",
@@ -2603,7 +2603,7 @@
   },
   "support": {
     "opening": "Binubuksan ang suporta",
-    "supportId": "Support ID: {{id}}",
+    "supportId": "ID ng suporta: {{id}}",
     "copySupportId": "Kopyahin ang support ID",
     "copied": "Nakopya",
     "saveHint": "I-save ang ID na ito. Sa pamamagitan nito, mahahanap ng suporta ang iyong account.",
@@ -2785,7 +2785,7 @@
     "formatJsonHint": "Istrakturadong data, mainam para sa mga script at spreadsheet.",
     "shareDialogTitle": "I-export ang mga naka-save na artikulo",
     "failedTitle": "Hindi na-export",
-    "failedMessage": "Walang na-export. Pakisubukan ulit.",
+    "failedMessage": "Walang na-export. Subukan ulit.",
     "docTitle": "Mga naka-save na artikulo",
     "docExported": "Na-export noong {{date}}",
     "docReasonLabel": "Bakit ito pinili ni Mera",
@@ -2828,7 +2828,7 @@
   "systemCheck": {
     "title": "Chinicheck ang telepono mo",
     "subtitle": "Ilang segundo lang, para gumana nang maayos dito ang Mera.",
-    "aiTitle": "AI sa device",
+    "aiTitle": "AI sa telepono",
     "settingsTitle": "Pagsusuri ng system",
     "settingsDescription": "Tingnan kung paano tumatakbo ang Mera sa telepono na ito at suriin ang language pack mo.",
     "aiCloud": "Wala pa sa telepono na ito. Gumagamit ang Mera ng pribadong cloud.",
@@ -2880,10 +2880,10 @@
     "notPreferred": "Hindi gusto",
     "preferA11y": "Gawing paborito ang {{publisher}}",
     "notPreferA11y": "Markahan ang {{publisher}} bilang hindi paborito",
-    "notPreferHint": "Itinatago ang mga artikulo nito sa iyong feed",
+    "notPreferHint": "Itinatago ang mga artikulo nito sa feed mo",
     "includedWith": "Kasama sa {{country}}",
     "includedWithA11y": "Paborito, kasama sa {{country}}",
-    "includedWithHelp": "Kasama sa {{country}}. Para baguhin ito, alisin ang {{country}} sa Sources.",
+    "includedWithHelp": "Kasama sa {{country}}. Para baguhin ito, alisin ang {{country}} sa Mga pinagmulan.",
     "readingScore": "Iskor sa pagbasa sa telepono {{score}}/100",
     "readingScoreA11y": "Iskor sa pagbasa sa telepono na {{score}} sa 100",
     "readingScoreHint": "Binubuksan ang ulat sa mera.news, sa Ingles."
@@ -2928,8 +2928,8 @@
   },
   "interests": {
     "emptyTitle": "Hindi pa kilala ni Mera ang tungkol sa iyo",
-    "learnAbout": "Alamin kung ano ang nasa iyong profile",
-    "backToInterests": "Bumalik sa iyong Feed",
+    "learnAbout": "Alamin kung ano ang nasa profile mo",
+    "backToInterests": "Bumalik sa Feed mo",
     "findingStories": "Hinahanap ni Mera ang mga kuwento para sa paksang ito. Lalabas ang unang mga kuwento dito sa loob ng ilang segundo."
   },
   "world": {
@@ -2939,7 +2939,7 @@
     "showWider": "Ipakita ang 48 oras",
     "offline": "Offline ka. Kailangan ng koneksyon ang mga pahina ng mundo at paghahanap.",
     "arrange": {
-      "placesNote": "Galing sa iyong mga lugar ang {{country}}. Ang pag-alis nito ay nagtatago ng pahina nito. Mananatili ang iyong mga lugar. Hanapin ito dito para maibalik."
+      "placesNote": "Galing sa mga lugar mo ang {{country}}. Ang pag-alis nito ay nagtatago ng pahina nito. Mananatili ang mga lugar mo. Hanapin ito dito para maibalik."
     },
     "search": {
       "placeholder": "Maghanap ng lahat ng balita",
@@ -2952,8 +2952,8 @@
       "privacy": "Hindi iniuugnay ng Mera ang iyong mga paghahanap sa iyong account."
     },
     "explainer": {
-      "window": "Itinatakda ng time switch kung gaano kalayo ang nakikita ng pahina: 6, 12, 24 o 48 oras. Binibilang lang ng bawat listahan ang mga artikulong nailathala sa loob ng saklaw na iyon.",
-      "justMath": "Matematika lang. Walang AI na nagra-rank sa pahinang ito. Pareho ang nakikita ng lahat na kuwento. Ang publikasyong ipinapakita para sa bawat isa, at ang pagkakasunod, ay nakadepende sa iyong wika at sa iskor sa pagbasa. Ang iba pang ulat ay nasa ilalim ng Related coverage."
+      "window": "Itinatakda ng pagpili ng oras kung gaano kalayo ang nakikita ng pahina: 6, 12, 24 o 48 oras. Binibilang lang ng bawat listahan ang mga artikulong nailathala sa loob ng saklaw na iyon.",
+      "justMath": "Matematika lang. Walang AI na nagra-rank sa pahinang ito. Pareho ang nakikita ng lahat na kuwento. Ang publikasyong ipinapakita para sa bawat isa, at ang pagkakasunod, ay nakadepende sa iyong wika at sa iskor sa pagbasa. Ang iba pang ulat ay nasa ilalim ng Kaugnay na saklaw."
     },
     "homeRow": "Gusto mo ba ng balita mula sa lugar mo?"
   },
@@ -2977,9 +2977,9 @@
     "checks": {
       "emptyTitle": "Wala pang fact check",
       "checking": "Sinusuri ito ng mga fact checker",
-      "count_one": "{{count}} fact check",
+      "count_one": "{{count}} pagsusuri ng katotohanan",
       "count_other": "{{count}} na fact check",
-      "emptyBodyMenu": "Sa anumang artikulo, buksan ang menu na ••• at i-tap ang Fact check. O hilingin kay Mera na suriin ang isang claim. Dito lalabas ang mga resulta.",
+      "emptyBodyMenu": "Sa anumang artikulo, buksan ang menu na ••• at i-tap ang Fact check. O hilingin kay Mera na suriin ang isang pahayag. Dito lalabas ang mga resulta.",
       "learn": "Alamin ang tungkol sa Fact checks",
       "new": "Bago",
       "checkedAge": "Sinuri {{age}} ang nakalipas",
@@ -3105,7 +3105,7 @@
       "groupGeneral": "Pangkalahatan",
       "groupPrivacy": "Privacy at seguridad",
       "observabilityHint": "Ano ang laman ng database sa telepono, para sa debugging",
-      "off": "Off",
+      "off": "Naka-off",
       "on": "On",
       "onThisPhone": "Sa telepono na ito",
       "privateCloud": "Pribadong cloud",
@@ -3231,7 +3231,7 @@
   "explainer": {
     "feed": {
       "p1": "Balitang pinili para sa iyo mula sa mga impormasyong alam ni Mera tungkol sa iyo. Sinasabi ng bawat card kung aling impormasyon ang nagdala nito at kung bakit ito nandito.",
-      "p2": "Ipinapakita ng tuloy-tuloy na feed ang bawat kuwento sa iisang listahan. Pinagsasama-sama ng sectioned feed ang magkakatulad na kuwento ayon sa impormasyon. Nandito naman sa Stories ang mga sinusundan mo."
+      "p2": "Ipinapakita ng tuloy-tuloy na feed ang bawat kuwento sa iisang listahan. Pinagsasama-sama ng feed na may mga seksyon ang magkakatulad na kuwento ayon sa impormasyon. Nandito naman sa Stories ang mga sinusundan mo."
     },
     "stories": {
       "p1": "Mga kuwentong pinili mong sundan. Patuloy na nangongolekta ng bagong artikulo ang bawat isa habang umuunlad ito, at ipinapakita kung ano ang bago mula noong huli mong tiningnan.",
@@ -3297,8 +3297,8 @@
     "openA11y": "I-export ang mga fact check",
     "step1Heading": "Pumili ng mga fact check",
     "includeIntro": "Palaging kasama sa bawat export ang headline, publication, link ng artikulo, at rating ng bawat fact-checker kasama ang link nito.",
-    "includeClaimsHint": "Bawat claim kasama ang assessment nito.",
-    "includeSummary": "AI summary ni Mera",
+    "includeClaimsHint": "Bawat pahayag kasama ang pagsusuri nito.",
+    "includeSummary": "AI buod ni Mera",
     "includeSummaryHint": "Nakalagay sa file na isinulat ng AI.",
     "includeSourcesHint": "Bawat link na ginamit ng paghahanap.",
     "stillChecking": "Tinitingnan pa",
@@ -3346,7 +3346,7 @@
       "keptSubscribed": "Itinago dahil naka-subscribe ka sa {{publication}}",
       "keptPreferred": "Itinago dahil mas gusto mo ang {{publication}}",
       "cleared": "Mabubura kapag isinara mo ang pahinang ito",
-      "shared": "Hindi kayang paghiwalayin ng phone na ito ang mga site, kaya shared ang data ng site",
+      "shared": "Hindi kayang paghiwalayin ng phone na ito ang mga site, kaya pinagsasaluhan ang data ng site",
       "deleteSiteTitle": "Burahin ang data ng site na ito?",
       "deleteSiteBody": "Mao-sign out ka sa {{site}}."
     },

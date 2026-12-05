@@ -832,7 +832,7 @@
     "switchDeviceUnsupportedBody": "Þetta tæki getur ekki þýtt fréttagreinar yfir á neitt tungumál, svo appið notar ensku. {{language}} myndi skilja greinarnar eftir óþýddar.",
     "translationUnavailableOnThisDevice": "Þetta tæki getur ekki þýtt fréttagreinar yfir á {{language}}. Sýni ensku í staðinn.",
     "phoneGuideBody": "Tekst ekki að þýða greinar yfir á tungumálið þitt? Bættu fyrst tungumálinu við í stillingum símans.",
-    "phoneGuideWatch": "Watch"
+    "phoneGuideWatch": "Úr"
   },
   "meraProtocol": {
     "attestationTitle": "Staðfesta vottun",
@@ -1765,7 +1765,7 @@
     "saveFailedTitle": "Tókst ekki að vista staðinn",
     "saveFailedBody": "Reyndu aftur.",
     "deleteConfirmTitle": "Fjarlægja þennan stað?",
-    "deleteConfirmBody": "Hann hefur ekki lengur áhrif á fréttastrauminn þinn og birtist ekki í World.",
+    "deleteConfirmBody": "Hann hefur ekki lengur áhrif á fréttastrauminn þinn og birtist ekki í Heiminum.",
     "deleteFailedTitle": "Tókst ekki að fjarlægja staðinn",
     "deleteFailedBody": "Reyndu aftur.",
     "footnote": "Hversu mikið af staðbundnum fréttum hver staður gefur. Fjarlægðu eða endurnefndu stað úr ••• valmyndinni.",
@@ -2119,7 +2119,7 @@
           },
           "caught-up": {
             "headline": "Það er allt í lagi að klárast",
-            "body": "Þegar ekkert nýtt er eftir segir Mera það og hættir. Hann fyllir ekki listann til að halda þér að skruna. Allt sem þú hefur þegar lesið er enn neðar, ef þú vilt það."
+            "body": "Þegar ekkert nýtt er eftir segir Mera það og hættir. Það fyllir ekki listann til að halda þér að skruna. Allt sem þú hefur þegar lesið er enn neðar, ef þú vilt það."
           }
         }
       },
@@ -3099,7 +3099,7 @@
       "backupOff": "Öryggisafrit slökkt",
       "backupOn": "Öryggisafrit kveikt",
       "developer": "Forritari",
-      "developerHint": "Sýnir Observability og smíðina í útgáfulínunni.",
+      "developerHint": "Sýnir eftirlitsgögn og smíðina í útgáfulínunni.",
       "developerMode": "Forritarahamur",
       "developerOn": "Forritarahamur kveikt",
       "groupGeneral": "Almennt",

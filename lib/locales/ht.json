@@ -113,7 +113,7 @@
     "allCaughtUp": "Ou gen tout sa ki enpòtan pou ou.",
     "pullDownToRetry": "Tire anba pou eseye ankò",
     "offlineCached": "Ofliy: montre kontni ki sove",
-    "newBadge": "NEW",
+    "newBadge": "NOUVO",
     "newsCluster": "Gwoup nouvèl",
     "justNow": "Jis kounye a",
     "minutesAgo": "Sa gen {{count}} minit",
@@ -308,7 +308,7 @@
     },
     "fold": {
       "endTitle": "Sa se tout pou kounye a.",
-      "endBody": "Mera kontinye li nan background lan. Tcheke ankò pita."
+      "endBody": "Mera kontinye li nan fon an. Tcheke ankò pita."
     },
     "moreReports_one": "{{count}} lòt rapò",
     "moreReports_other": "{{count}} lòt rapò yo",
@@ -645,7 +645,7 @@
     "composerPlaceholder": "Kisa mwen ta dwe veye?",
     "followCardLine": "Sa a bon pou swiv. Make sa ou vle epi atik nouvo yo ap parèt nan Istwa swiv yo.",
     "addToProfile": "Ajoute nan pwofil mwen olye",
-    "impactQuestion": "Anvan m ajoute l, kijan sa afekte ou? Mera AI a itilize sa pou konnen si yon atik enpòtan pou ou. Si li pa afekte ou pèsonèlman, mwen rekòmande pou ou swiv li tou senpleman kòm yon istwa.",
+    "impactQuestion": "Anvan m ajoute l, kijan sa afekte ou? Mera IA a itilize sa pou konnen si yon atik enpòtan pou ou. Si li pa afekte ou pèsonèlman, mwen rekòmande pou ou swiv li tou senpleman kòm yon istwa.",
     "addAnyway": "Ajoute l malgre sa",
     "addedToProfile": "Ajoute nan pwofil ou",
     "optionAsWritten": "{{phrase}}, jan ou te ekri l",
@@ -847,13 +847,13 @@
     "attestationError": "Nou pa t ka jwenn rapò atestasyon an. Verifye koneksyon ou epi eseye ankò.",
     "attestationNotRunYet": "Poko lanse.",
     "attestationFailOpenNotice": "Rezilta sa yo montre pou transparans e yo pa bloke anyen pou kounye a.",
-    "attestationCheckQuoteStructure": "Quote a byen fòme Intel TDX",
-    "attestationCheckReportDataKey": "Kle chifreman an mete andedan quote a",
-    "attestationCheckFreshness": "Quote a fre (se pa yon repetisyon)",
+    "attestationCheckQuoteStructure": "Rapò a byen fòme Intel TDX",
+    "attestationCheckReportDataKey": "Kle chifreman an mete andedan rapò a",
+    "attestationCheckFreshness": "Rapò a fre (se pa yon repetisyon)",
     "attestationCheckSigningAlgo": "Algoritm siyati a koresponn ak kle a",
-    "attestationCheckQeReportSignature": "Quoting enclave a siyen pa Intel",
-    "attestationCheckAttestationKeyBinding": "Kle siyati a lye ak quoting enclave a",
-    "attestationCheckQuoteSignature": "Siyati quote a valid",
+    "attestationCheckQeReportSignature": "Anklav ki jenere rapò a siyen pa Intel",
+    "attestationCheckAttestationKeyBinding": "Kle siyati a lye ak anklav ki jenere rapò a",
+    "attestationCheckQuoteSignature": "Siyati rapò a valid",
     "attestationCheckPckChain": "Chèn sètifika Intel la valid",
     "attestationCheckRootCaPin": "Chèn nan kòmanse ak sètifika rasin Intel la",
     "attestationCheckTcbStatus": "Nivo patch platfòm nan ajou",
@@ -1333,9 +1333,9 @@
     "actionShowLessTopic": "Montre mwens yon sijè",
     "actionShowMoreTopic": "Montre plis yon sijè",
     "actionDownRank": "Desann yon sijè nan lis la",
-    "actionPublicationBoost": "Make yon piblikasyon Preferans",
+    "actionPublicationBoost": "Fè yon piblikasyon Preferans",
     "actionPublicationDeprioritize": "Montre mwens nan yon piblikasyon",
-    "actionPublicationMute": "Make yon piblikasyon Pa preferans",
+    "actionPublicationMute": "Fè yon piblikasyon Pa preferans",
     "actionSourceScopeBoost": "Prefere sous nan yon peyi",
     "actionSourceScopeDeprioritize": "Montre mwens nan sous yo nan yon peyi",
     "actionSuppress": "Filtre yon fraz",
@@ -2185,16 +2185,16 @@
             "ask": "Ki sa aplikasyon an voye sou sèvè ou yo?"
           },
           "cloud-is-default": {
-            "headline": "Default la se nwaj chifre",
+            "headline": "Estanda a se nwaj chifre",
             "body": "Li pran yon bon kantite refleksyon pou li yon jou nouvèl, epi pifò telefòn pa vle fè sa. Se poutèt sa, nan kòmansman, travay sa a fèt nan nwaj la.",
             "beforeAfter": {
               "before": "Vèsyon nou ta renmen di ou: telefòn ou fè tout bagay, toujou.",
-              "after": "Sa ki vre: pa default, reflechi a fèt nan nwaj la, chifre sou telefòn sa a epi louvri sèlman andedan yon anklo ki fèmen. Sou telefòn lan se yon bouton ou ka vire. Nou pito di ou sa pase kite ou sipoze."
+              "after": "Sa ki vre: pa estanda, reflechi a fèt nan nwaj la, chifre sou telefòn sa a epi louvri sèlman andedan yon anklo ki fèmen. Sou telefòn lan se yon bouton ou ka vire. Nou pito di ou sa pase kite ou sipoze."
             }
           },
           "on-device-option": {
             "headline": "Sou telefòn lan, si ou vle",
-            "body": "Louvri Paramèt, apre Mera Pwotokòl, pou deplase tretman an sou telefòn sa a. IA ki li nouvèl ou yo lè sa a kouri isit la olye nan nwaj la. Kout fraz sijè ou yo toujou sòti pou chèche nouvèl, epi konekte toujou bezwen telefòn sa a. Li telechaje yon modèl davans, li bezwen yon telefòn ki relativman resan, epi li pi dousman, se egzakteman poukisa li pa default."
+            "body": "Louvri Paramèt, apre Mera Pwotokòl, pou deplase tretman an sou telefòn sa a. IA ki li nouvèl ou yo lè sa a kouri isit la olye nan nwaj la. Kout fraz sijè ou yo toujou sòti pou chèche nouvèl, epi konekte toujou bezwen telefòn sa a. Li telechaje yon modèl davans, li bezwen yon telefòn ki relativman resan, epi li pi dousman, se egzakteman poukisa li pa estanda."
           },
           "what-we-keep": {
             "headline": "Sa nou vrèman kenbe",
@@ -2393,7 +2393,7 @@
             "body": "Sa depann de jan ou te di li fèm, pa de kote li soti.",
             "beforeAfter": {
               "before": "Yon filt dous, \"yon ti kras mwens nan sa\", kite plas apre trant jou. Gou chanje.",
-              "after": "Yon filt di (switch di a lè ou ajoute yon filt ak men ou, oswa lè ou kache yon sous) pa gen dat ekspirasyon ditou e rete jiskaske ou retire l tèt ou."
+              "after": "Yon filt di (bouton di a lè ou ajoute yon filt ak men ou, oswa lè ou kache yon sous) pa gen dat ekspirasyon ditou e rete jiskaske ou retire l tèt ou."
             },
             "ask": "Eske bagay mwen filtre yo janm retounen?"
           }
@@ -2458,8 +2458,8 @@
             "headline": "Epi pifò bagay ka retire",
             "body": "Pou wè dosye a, louvri Paramèt, apre Mera Protocol, apre Istwa chanjman Persona.",
             "beforeAfter": {
-              "before": "Yon chanjman pwa, yon sijè ki ajoute, yon filtè ou retire: bagay sa yo gen yon Revert ki remèt bagay yo jis jan yo te ye.",
-              "after": "Gen kèk bagay ki pa ka defèt e yo di sa: efase yon enfòmasyon pandan yon netwayaj, oswa retire yon kote, detwi sa ki ta nesesè pou remèt li. Yo rete nan istwa a san Revert akote yo."
+              "before": "Yon chanjman pwa, yon sijè ki ajoute, yon filtè ou retire: bagay sa yo gen yon Anile ki remèt bagay yo jis jan yo te ye.",
+              "after": "Gen kèk bagay ki pa ka defèt e yo di sa: efase yon enfòmasyon pandan yon netwayaj, oswa retire yon kote, detwi sa ki ta nesesè pou remèt li. Yo rete nan istwa a san Anile akote yo."
             },
             "ask": "Kijan pou m defè yon bagay Mera chanje sou pwofil mwen?"
           }
@@ -2513,7 +2513,7 @@
           },
           "the-change-log": {
             "headline": "Istwa chanjman an nan kote sa a tou",
-            "body": "Istwa chanjman Persona, nan menm ekran an. Chak chanjman sou pwofil ou nan lòd, pi nouvo a an premye, ak yon Revert sou sa ki ka defèt. Si fil nouvèl ou a pran yon direksyon etranj, se la ou ka wè ki lè sa te pase.",
+            "body": "Istwa chanjman Persona, nan menm ekran an. Chak chanjman sou pwofil ou nan lòd, pi nouvo a an premye, ak yon Anile sou sa ki ka defèt. Si fil nouvèl ou a pran yon direksyon etranj, se la ou ka wè ki lè sa te pase.",
             "ask": "Kijan pou m wè ki bagay ki ap chanje pwofil mwen?"
           }
         }
@@ -2879,7 +2879,7 @@
     "preferred": "Prefere",
     "notPreferred": "Pa prefere",
     "preferA11y": "Preferi {{publisher}}",
-    "notPreferA11y": "Make {{publisher}} pa preferans",
+    "notPreferA11y": "Fè {{publisher}} pa preferans",
     "notPreferHint": "Kache atik li yo nan fil ou",
     "includedWith": "Enkli ak {{country}}",
     "includedWithA11y": "Preferans, enkli ak {{country}}",
@@ -3030,7 +3030,7 @@
       "emptyBody": "Lè ou louvri yon atik sou sit li, piblikasyon an parèt isit la, ak konbyen fwa ou retounen.",
       "footnote": "Peze youn pou wè sa ou li la, epi pou abonnen oswa sipòte li.",
       "intro": "Nan sous la, nan 30 dènye jou yo, sa ki pi vizite a an premye. Sove sou telefòn sa a.",
-      "learn": "Aprann plis sou History",
+      "learn": "Aprann plis sou Istorik",
       "title": "Piblikasyon ou louvri yo"
     },
     "activity": {
@@ -3099,7 +3099,7 @@
       "backupOff": "Sovgad etenn",
       "backupOn": "Sovgad aktive",
       "developer": "Developè",
-      "developerHint": "Montre Observability ak build la nan liy vèsyon an.",
+      "developerHint": "Montre obsèvabilite ak build la nan liy vèsyon an.",
       "developerMode": "Mòd developè",
       "developerOn": "Mòd developè aktive",
       "groupGeneral": "Jeneral",
@@ -3119,7 +3119,7 @@
       "resetsTomorrowAt": "Rekòmanse demen a {{time}}",
       "lastUpdated": "Dènye mizajou {{time}}",
       "newPlanApplies": "Nouvo plan ou an aplike kounye a.",
-      "restorePurchases": "Restore achat yo",
+      "restorePurchases": "Retabli achat yo",
       "processingMode": "Mòd tretman",
       "unlimited": "San limit",
       "onThisPhoneCloudChat": "Sou telefòn sa a + chat nan nyaj"
@@ -3273,7 +3273,7 @@
       "follow": "Swiv istwa sa a",
       "less": "Montre mwen mwens sa a",
       "more": "Montre mwen plis sa a",
-      "mute": "Make piblikasyon sa a kòm Pa preferan"
+      "mute": "Mete piblikasyon sa a kòm Pa preferan"
     },
     "follow": {
       "follow": "Swiv yon istwa",

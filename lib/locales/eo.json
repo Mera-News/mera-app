@@ -237,10 +237,10 @@
       "heldTomorrow": "Mera ne legis ĉi tion, ĉar la hodiaŭa legado jam estas uzita. Mera legos denove morgaŭ je {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikolo, kiun Mera ne legis",
       "upgradeTitle_other": "{{formatted}} artikoloj, kiujn Mera ne legis",
-      "upgradeBodyStarter_one": "Starter legas {{count}} fojon malpli ol Individual ĉiutage.",
-      "upgradeBodyStarter_other": "Starter legas {{count}} fojojn malpli ol Individual ĉiutage.",
-      "upgradeBodyIndividual_one": "Professional legas {{count}} fojon pli ĉiutage.",
-      "upgradeBodyIndividual_other": "Professional legas {{count}} fojojn pli ĉiutage."
+      "upgradeBodyStarter_one": "Komencanto legas {{count}} fojon malpli ol Individua ĉiutage.",
+      "upgradeBodyStarter_other": "Komencanto legas {{count}} fojojn malpli ol Individua ĉiutage.",
+      "upgradeBodyIndividual_one": "Profesia legas {{count}} fojon pli ĉiutage.",
+      "upgradeBodyIndividual_other": "Profesia legas {{count}} fojojn pli ĉiutage."
     },
     "show": {
       "title": "Montri",
@@ -272,8 +272,8 @@
       "readKept_other": "Mera legis {{read}} kaj konservis nur {{formatted}}, kiuj gravas por vi.",
       "upsell_one": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
       "upsell_other": "Ĝisdatigu por ŝpari eĉ pli da tempo, lasante Mera legi ankaŭ {{formatted}}.",
-      "tryIndividual_one": "Provu Individual senpage dum {{count}} tago",
-      "tryIndividual_other": "Provu Individual senpage dum {{count}} tagoj"
+      "tryIndividual_one": "Provu Individuan senpage dum {{count}} tago",
+      "tryIndividual_other": "Provu Individuan senpage dum {{count}} tagoj"
     },
     "noteHeldToday": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} hodiaŭ.",
     "noteHeldTomorrow": "La hodiaŭa legado estas elĉerpita, do Mera skribos ĉi tiun kialon post {{time}} morgaŭ.",
@@ -962,7 +962,7 @@
     "attestationModelError": "Ne eblis akiri la raporton de ĉi tiu modelo.",
     "attestationDetailsTitle": "Detaloj",
     "attestationDetailCheckedAt": "Kontrolita je",
-    "attestationDetailNonce": "Nonce",
+    "attestationDetailNonce": "Nonco",
     "attestationDetailEncryptionKey": "Ĉifra ŝlosilo",
     "attestationDetailAlgorithm": "Algoritmo",
     "attestationDetailComposeHash": "Compose-haketaĵo",
@@ -2484,11 +2484,11 @@
             "reveal": {
               "cloud": {
                 "label": "Nubo (la defaŭlta)",
-                "text": "Viaj datumoj estas ĉifritaj en ĉi tiu telefono, malfermiĝas nur ene de fermita enklavo, kaj ĉifriĝas denove en la reveno. Rapide, kaj funkcias en ĉiu telefono. La aplikaĵo ne kontrolas la enklavon ĉe la fabrikanto de la ĉipo antaŭ ĉiu peto, kion nia FAQ diras malkaŝe. Vi povas fari tiun kontrolon mem en Agordoj, sub Mera Protokolo."
+                "text": "Viaj datumoj estas ĉifritaj en ĉi tiu telefono, malfermiĝas nur ene de fermita enklavo, kaj ĉifriĝas denove en la reveno. Rapide, kaj funkcias en ĉiu telefono. La aplikaĵo ne kontrolas la enklavon ĉe la fabrikanto de la ĉipo antaŭ ĉiu peto, kion niaj oftaj demandoj diras malkaŝe. Vi povas fari tiun kontrolon mem en Agordoj, sub Mera Protokolo."
               },
               "on-device": {
                 "label": "Surtelefone",
-                "text": "La AI funkcias ĉi tie anstataŭ en la nubo. Viaj temfrazoj ankoraŭ eliras por preni novaĵojn, kaj estas konservitaj sen nomo alkroĉita. Ĝi unue elŝutas modelon, postulas sufiĉe freŝan telefonon, kaj estas evidente pli malrapida."
+                "text": "La artefarita inteligenteco funkcias ĉi tie anstataŭ en la nubo. Viaj temfrazoj ankoraŭ eliras por preni novaĵojn, kaj estas konservitaj sen nomo alkroĉita. Ĝi unue elŝutas modelon, postulas sufiĉe freŝan telefonon, kaj estas evidente pli malrapida."
               }
             }
           },

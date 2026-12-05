@@ -113,7 +113,7 @@
     "allCaughtUp": "Rydych chi wedi dal i fyny ar bopeth sy'n effeithio arnoch.",
     "pullDownToRetry": "Tynnwch i lawr i geisio eto",
     "offlineCached": "All-lein: yn dangos cynnwys sydd wedi'i gadw",
-    "newBadge": "NEW",
+    "newBadge": "NEWYDD",
     "newsCluster": "Clwstwr Newyddion",
     "justNow": "Newydd nawr",
     "minutesAgo": "{{count}}m yn ôl",
@@ -686,7 +686,7 @@
     "funnelKept": "Werth eich amser",
     "funnelWaiting": "Yn aros am Mera",
     "readsAgain": "Mae Mera yn darllen eto am {{time}}.",
-    "readsAgainOrIndividual": "Mae Mera yn darllen eto am {{time}}, neu nawr gydag Individual.",
+    "readsAgainOrIndividual": "Mae Mera yn darllen eto am {{time}}, neu nawr gydag Unigol.",
     "tryNow": "Rhowch gynnig arni nawr",
     "seePlans": "Gweld cynlluniau",
     "readOnPhone": "Darllen ar y ffôn hwn yn lle hynny",
@@ -1951,13 +1951,13 @@
     "toastUpdatedTitle": "Lle sydd eisoes yn bodoli wedi'i ddiweddaru",
     "toastUpdatedBody": "Roedd y lle hwnnw wedi'i gadw'n barod, felly rydyn ni wedi'i ddiweddaru.",
     "saveFailedTitle": "Doedd dim modd cadw'r lle",
-    "saveFailedBody": "Rho gynnig arall arni.",
+    "saveFailedBody": "Rhowch gynnig arall arni.",
     "deleteConfirmTitle": "Tynnu'r lle hwn?",
-    "deleteConfirmBody": "Fydd e ddim yn llunio dy borthiant bellach nac yn ymddangos yn Byd.",
+    "deleteConfirmBody": "Ni fydd yn llunio eich porthiant bellach nac yn ymddangos yn Byd.",
     "deleteFailedTitle": "Doedd dim modd tynnu'r lle",
-    "deleteFailedBody": "Rho gynnig arall arni.",
-    "footnote": "Faint o newyddion lleol mae pob lle yn dod. Tynna neu ail-labelu lle o'i ddewislen •••.",
-    "intro": "Mae'r lleoedd yn dod o dy ffeithiau. Ychwanega un yma, neu dweud wrth Mera sut mae lle yn perthyn i ti.",
+    "deleteFailedBody": "Rhowch gynnig arall arni.",
+    "footnote": "Faint o newyddion lleol mae pob lle yn dod. Tynnwch neu ail-labelwch le o'i ddewislen •••.",
+    "intro": "Mae'r lleoedd yn dod o'ch ffeithiau. Ychwanegwch un yma, neu dywedwch wrth Mera sut mae lle yn perthyn i chi.",
     "menuA11y": "Opsiynau ar gyfer {{place}}",
     "relabel": "Ail-labelu",
     "remove": "Tynnu",
@@ -1972,27 +1972,27 @@
       "publication": "Ffynhonnell",
       "topic": "Pwnc"
     },
-    "cardExemptLabel": "Rwyt ti wedi hidlo \"{{filter}}\", ond mae'n cael ei ddangos am ei fod yn newyddion mawr."
+    "cardExemptLabel": "Rydych chi wedi hidlo \"{{filter}}\", ond mae'n cael ei ddangos am ei fod yn newyddion mawr."
   },
   "headlineDepth": {
     "title": "Prif benawdau",
     "subtitle": "Faint mae Mera yn ei ddarllen i ti",
-    "intro": "Mae Mera yn darllen prif straeon pob adran, ac yna'n dewis y rhai sy'n bwysig i ti. Cynyddu adran i weld mwy, neu ei gostwng i gadw pethau'n dynn.",
+    "intro": "Mae Mera yn darllen prif straeon pob adran, ac yna'n dewis y rhai sy'n bwysig i chi. Cynyddwch adran i weld mwy, neu gostyngwch ef i gadw pethau'n dynn.",
     "worldwide": "Ledled y byd",
     "optionLabel": "Prif {{n}}",
     "usingDefault": "Yn defnyddio'r {{n}} safonol.",
-    "customised": "Wedi newid o'r {{n}} safonol. Dewisa {{n}} eto i fynd yn ôl.",
+    "customised": "Wedi newid o'r {{n}} safonol. Dewiswch {{n}} eto i fynd yn ôl.",
     "saveFailedTitle": "Doedd dim modd cadw hynny",
-    "saveFailedBody": "Dydy dy newid ddim wedi'i gadw. Rho gynnig arall arni."
+    "saveFailedBody": "Nid yw eich newid wedi'i gadw. Rhowch gynnig arall arni."
   },
   "profile": {
     "updatingAllFacts": "Yn diweddaru pob ffaith",
-    "pleaseWait": "Arhosa ychydig"
+    "pleaseWait": "Arhoswch ychydig"
   },
   "facts": {
     "screenTitle": "Ffeithiau",
-    "screenSubtitle": "Mae dy broffil ar gyfer beth sy'n effeithio arnat ti. Dilyn popeth arall yn unig. Tapia ffaith i weld ei phynciau a'i straeon.",
-    "addFact": "Ychwanega ffaith",
+    "screenSubtitle": "Mae eich proffil ar gyfer beth sy'n effeithio arnoch chi. Dilyn popeth arall yn unig. Tapiwch ffaith i weld ei phynciau a'i straeon.",
+    "addFact": "Ychwanegwch ffaith",
     "page": {
       "edit": "Golygu",
       "howMuch": "Faint mae'n cyfrif",
@@ -2009,9 +2009,9 @@
       "reach_other": "{{count}} stori yn y 48 awr diwethaf",
       "recentTab": "Erthyglau diweddar",
       "removeChipA11y": "Tynnu {{text}}",
-      "showLessHint": "Mae Mera yn dangos llai o straeon am y rhain. Tynna un i'w weld fel o'r blaen.",
+      "showLessHint": "Mae Mera yn dangos llai o straeon am y rhain. Tynnwch un i'w weld fel o'r blaen.",
       "showLessOf": "Dangos llai o",
-      "showLessPlaceholder": "Ychwanega bwnc",
+      "showLessPlaceholder": "Ychwanegwch bwnc",
       "stillLooking": "Mae Mera yn chwilio am fwy o bynciau",
       "storyCount_zero": "{{count}} stori",
       "storyCount_one": "{{count}} stori",
@@ -2031,18 +2031,18 @@
       "discardedEmpty": "Dim byd wedi'i adael allan o dy borthiant ar gyfer y ffaith hon eto.",
       "deleteTopicA11y": "Dileu {{topic}}",
       "deleteTopicTitle": "Dileu'r pwnc?",
-      "deleteTopicBody": "Bydd Mera yn peidio â'i ddefnyddio ar gyfer y ffaith hon ac ni fydd yn ei awgrymu eto. Gelli ei gael yn ôl o Dangos llai o."
+      "deleteTopicBody": "Bydd Mera yn peidio â'i ddefnyddio ar gyfer y ffaith hon ac ni fydd yn ei awgrymu eto. Gallwch ei gael yn ôl o Dangos llai o."
     }
   },
   "optimisationPlan": {
     "notificationTitle": "Mae dy diwnio porthiant dyddiol yn barod",
-    "notificationBody": "Mae Mera wedi adolygu dy hoffterau a'th gas bethau diweddar ac wedi paratoi {{count}} addasiad.",
+    "notificationBody": "Mae Mera wedi adolygu eich hoffterau a'ch cas bethau diweddar ac wedi paratoi {{count}} addasiad.",
     "reviewChip": "Adolygu'r cynllun",
     "cardTitle": "Tiwnio porthiant dyddiol",
-    "cardSubtitle": "Adolygu'r newidiadau a rhoi cais ar yr hyn rwyt ti'n cytuno ag ef.",
+    "cardSubtitle": "Adolygu'r newidiadau a rhoi cais ar yr hyn rydych chi'n cytuno ag ef.",
     "autoSection": "Tiwnio",
     "reviewSection": "Angen dy fewnbwn",
-    "conflictsLabel": "Hefyd yn effeithio ar straeon rwyt ti wedi'u hoffi:",
+    "conflictsLabel": "Hefyd yn effeithio ar straeon rydych chi wedi'u hoffi:",
     "apply": "Rhoi'r cynllun ar waith",
     "notNow": "Nid nawr",
     "discard": "Taflu'r cynllun",
@@ -2057,13 +2057,13 @@
   },
   "pin": {
     "lockTitle": "Mae Mera wedi'i gloi",
-    "incorrect": "PIN anghywir. Rho gynnig arall arni.",
-    "lockedTryAgain": "Gormod o ymdrechion. Rho gynnig arall arni ymhen {{time}}",
-    "forgot": "Anghofiaist dy PIN?",
-    "forgotTitle": "Anghofiaist dy PIN?",
-    "forgotBody": "Mewngofnoda eto gyda'th gyfrif i osod PIN newydd.",
-    "forgotOffline": "Mae ailosod dy PIN angen cysylltiad rhyngrwyd i anfon cod mewngofnodi. Cysyllta â'r rhyngrwyd a rho gynnig arall arni.",
-    "forgotConfirm": "Mewngofnoda eto",
+    "incorrect": "PIN anghywir. Rhowch gynnig arall arni.",
+    "lockedTryAgain": "Gormod o ymdrechion. Rhowch gynnig arall arni ymhen {{time}}",
+    "forgot": "Anghofioch eich PIN?",
+    "forgotTitle": "Anghofioch eich PIN?",
+    "forgotBody": "Mewngofnodwch eto gyda'ch cyfrif i osod PIN newydd.",
+    "forgotOffline": "Mae ailosod eich PIN angen cysylltiad rhyngrwyd i anfon cod mewngofnodi. Cysylltwch â'r rhyngrwyd a rhowch gynnig arall arni.",
+    "forgotConfirm": "Mewngofnodwch eto",
     "setupTitle": "Dewiswch PIN 4 digid",
     "setupSubtitle": "Byddwch yn ei ddefnyddio i agor Mera ar y ffôn hwn.",
     "confirmTitle": "Rhowch ef eto",
@@ -2106,7 +2106,7 @@
     "appearanceTitle": "Ymddangosiad",
     "blurHint": "Yn meddalu delweddau erthyglau ar draws yr ap.",
     "minimapHint": "Stribed o linellau byr ar hyd chwith y Porthiant: gwyn ar gyfer cardiau rydych wedi'u gweld, oren ar gyfer rhai newydd. Llusgwch i neidio.",
-    "minimapTitle": "Mini-map y Porthiant",
+    "minimapTitle": "Map bach y Porthiant",
     "openOn": "Agor ar",
     "sectionFeed": "Porthiant",
     "meraButtonTitle": "Botwm Mera",
@@ -2225,7 +2225,7 @@
               },
               "places": {
                 "label": "Lleoedd",
-                "text": "Ble rydych chi'n byw, yn gweithio ac yn teithio. Maen nhw'n dod â newyddion lleol ac yn ychwanegu eu gwledydd at World."
+                "text": "Ble rydych chi'n byw, yn gweithio ac yn teithio. Maen nhw'n dod â newyddion lleol ac yn ychwanegu eu gwledydd at y Byd."
               },
               "show-less": {
                 "label": "Dangos llai o",
@@ -2614,20 +2614,20 @@
           },
           "ask-what-it-knows": {
             "headline": "Dechrau drwy ofyn beth mae'n ei wybod",
-            "body": "Mae \"Beth wyt ti'n ei wybod amdana i?\" yn rhoi'r rhestr mae'n gweithio ohoni mewn gwirionedd. Dyma'r ffordd gyflymaf o weld y ffaith hen sydd wedi bod yn plygu dy borthiant yn dawel ers mis."
+            "body": "Mae \"Beth ydych chi'n ei wybod amdanaf i?\" yn rhoi'r rhestr mae'n gweithio ohoni mewn gwirionedd. Dyma'r ffordd gyflymaf o weld y ffaith hen sydd wedi bod yn plygu eich porthiant yn dawel ers mis."
           },
           "say-it-plainly": {
-            "headline": "Dwed e fel y byddet ti'n dweud wrth berson",
-            "body": "Dim gorchmynion, dim cystrawen. Tapia ychydig o enghreifftiau.",
+            "headline": "Dywedwch e fel y byddech chi'n dweud wrth berson",
+            "body": "Dim gorchmynion, dim cystrawen. Tapiwch ychydig o enghreifftiau.",
             "steps": {
-              "0": "Rwyt ti'n ei ddweud yn syml.",
+              "0": "Rydych chi'n ei ddweud yn syml.",
               "1": "Mae Mera yn darganfod pa leoliadau mae hynny'n eu golygu.",
-              "2": "Rwyt ti'n cadarnhau, neu ddim."
+              "2": "Rydych chi'n cadarnhau, neu ddim."
             },
             "reveal": {
               "less-of": {
                 "label": "\"Llai o bêl-droed, os gweli di'n dda\"",
-                "text": "Mae Mera yn troi hynny'n bwnc wedi'i ddiffodd ac yn dangos y newid i ti cyn i unrhyw beth gael ei gymhwyso."
+                "text": "Mae Mera yn troi hynny'n bwnc wedi'i ddiffodd ac yn dangos y newid i chi cyn i unrhyw beth gael ei gymhwyso."
               },
               "more-of": {
                 "label": "\"Dw i wedi dechrau beicio\"",
@@ -2635,12 +2635,12 @@
               },
               "moved": {
                 "label": "\"Symudais i Lisbon\"",
-                "text": "Mae'r hen le yn cael ei ddileu a'r un newydd yn cael ei ychwanegu, fel arfer fel un cynnig rwyt ti'n ei gadarnhau unwaith."
+                "text": "Mae'r hen le yn cael ei ddileu a'r un newydd yn cael ei ychwanegu, fel arfer fel un cynnig rydych chi'n ei gadarnhau unwaith."
               }
             }
           },
           "nothing-until-you-tap": {
-            "headline": "Does dim byd yn digwydd nes i ti dapio",
+            "headline": "Does dim byd yn digwydd nes i chi dapio",
             "body": "Pan fydd Mera yn penderfynu y dylai rhywbeth newid, mae'n gosod y newid fel cerdyn ac yn stopio. Felly beth sy'n digwydd os teipiwch \"ie, gwnewch hynny\" yn lle tapio'r cerdyn?",
             "choose": {
               "applies-immediately": {
@@ -2649,20 +2649,20 @@
               },
               "waits-for-your-tap": {
                 "label": "Dim byd. Mae'r cerdyn yn dal yno yn aros",
-                "feedback": "Yn gywir. Fel arfer mae'r cerdyn yn cynnig dewis o gwmpas na all neb ond ti ei wneud, felly mae'n aros am y tap."
+                "feedback": "Yn gywir. Fel arfer mae'r cerdyn yn cynnig dewis o gwmpas na all neb ond chi ei wneud, felly mae'n aros am y tap."
               }
             },
             "ask": "Pam na wnaeth Mera gymhwyso'r newid y dywedais i ie iddo?"
           },
           "written-down": {
             "headline": "Mae pob newid wedi'i ysgrifennu i lawr",
-            "body": "Mae newidiadau a gymhwyswyd yn cael eu cofnodi gyda'r hyn oedd cyn hynny, beth ddaeth wedyn, a ble y daeth y newid: sgwrs, adborth, awgrym, neu ti. Does dim byd mae Mera yn ei wneud i'th broffil yn anweledig."
+            "body": "Mae newidiadau a gymhwyswyd yn cael eu cofnodi gyda'r hyn oedd cyn hynny, beth ddaeth wedyn, a ble y daeth y newid: sgwrs, adborth, awgrym, neu chi. Does dim byd mae Mera yn ei wneud i'ch proffil yn anweledig."
           },
           "take-it-back": {
             "headline": "Ac mae'r rhan fwyaf ohono'n bosibl i'w ddadwneud",
             "body": "I weld y cofnod, agor Gosodiadau, yna Mera Protocol, yna Log newidiadau Persona.",
             "beforeAfter": {
-              "before": "Mae newid pwysau, pwnc ychwanegol, neu hidlydd a dynnaist ti i gyd yn cynnwys Dadwneud sy'n rhoi pethau yn ôl yn union fel roedden nhw.",
+              "before": "Mae newid pwysau, pwnc ychwanegol, neu hidlydd a dynnoch chi i gyd yn cynnwys Dadwneud sy'n rhoi pethau yn ôl yn union fel roedden nhw.",
               "after": "Ni ellir dadwneud ychydig ohonynt ac mae'r app yn dweud hynny: mae dileu ffaith yn ystod glanhau, neu dynnu lle, yn taflu'r hyn fyddai ei angen i'w hadfer. Mae'r rhain yn aros yn y log heb Ddadwneud wrth eu hymyl."
             },
             "ask": "Sut mae dadwneud rhywbeth mae Mera wedi'i newid am fy mhroffil?"
@@ -2677,35 +2677,35 @@
             "headline": "Ble mae'r switshis",
             "body": "Ychydig o dapiau o unrhyw le yn yr app.",
             "steps": {
-              "0": "Y tab Ti, yna Gosodiadau.",
+              "0": "Y tab Chi, yna Gosodiadau.",
               "1": "Mera Protocol."
             },
             "ask": "Ble mae'r sgrin Mera Protocol?"
           },
           "processing-mode": {
             "headline": "Modd prosesu",
-            "body": "Lle mae'r meddwl yn digwydd. Tapia'r ddau.",
+            "body": "Lle mae'r meddwl yn digwydd. Tapiwch y ddau.",
             "reveal": {
               "cloud": {
                 "label": "Cwmwl (y rhagosodiad)",
-                "text": "Mae dy ddata wedi'i amgryptio ar y ffôn hwn, yn cael ei agor dim ond y tu mewn i amgylchedd wedi'i selio, ac yn cael ei amgryptio eto ar y ffordd yn ôl. Yn gyflym, ac mae'n gweithio ar unrhyw ffôn. Nid yw'r app yn gwirio'r amgylchedd gyda'r gwneuthurwr sglodion cyn pob cais, ac mae ein Cwestiynau Cyffredin yn dweud hynny'n agored. Gelli wneud y gwiriad hwnnw dy hun yn Gosodiadau, o dan Mera Protocol."
+                "text": "Mae eich data wedi'i amgryptio ar y ffôn hwn, yn cael ei agor dim ond y tu mewn i amgylchedd wedi'i selio, ac yn cael ei amgryptio eto ar y ffordd yn ôl. Yn gyflym, ac mae'n gweithio ar unrhyw ffôn. Nid yw'r app yn gwirio'r amgylchedd gyda'r gwneuthurwr sglodion cyn pob cais, ac mae ein Cwestiynau Cyffredin yn dweud hynny'n agored. Gallwch wneud y gwiriad hwnnw eich hun yn Gosodiadau, o dan Mera Protocol."
               },
               "on-device": {
                 "label": "Ar y ddyfais",
-                "text": "Mae'r AI yn rhedeg yma yn lle yn y cwmwl. Mae dy ymadroddion pwnc yn dal i fynd allan i nôl newyddion ac yn cael eu storio heb unrhyw enw ynghlwm. Mae'n lawrlwytho model yn gyntaf, mae angen ffôn eithaf newydd, ac mae'n amlwg yn arafach."
+                "text": "Mae'r AI yn rhedeg yma yn lle yn y cwmwl. Mae eich ymadroddion pwnc yn dal i fynd allan i nôl newyddion ac yn cael eu storio heb unrhyw enw ynghlwm. Mae'n lawrlwytho model yn gyntaf, mae angen ffôn eithaf newydd, ac mae'n amlwg yn arafach."
               }
             }
           },
           "inject-noise": {
             "headline": "Ychwanegu sŵn, yn dal i gael ei adeiladu",
-            "body": "Byddai anfon pynciau dychmygol ochr yn ochr â'th rai go iawn yn ei gwneud hi'n anos darllen yr ymadroddion sy'n dod o dy ffôn fel portread o un person. Dyma'r rhan o Mera Protocol rydym yn dal i'w hadeiladu: nid yw wedi'i hadeiladu eto, felly does dim gosodiad ar ei gyfer ac nid oes dim yn llenwi'r hyn mae dy ffôn yn ei anfon heddiw. Byddai'n well gennym ddweud hynny wrthot na gadael i ti dybio bod diogelwch gennyt nad oes gennyt."
+            "body": "Byddai anfon pynciau dychmygol ochr yn ochr â'ch rhai go iawn yn ei gwneud hi'n anos darllen yr ymadroddion sy'n dod o'ch ffôn fel portread o un person. Dyma'r rhan o Mera Protocol rydym yn dal i'w hadeiladu: nid yw wedi'i hadeiladu eto, felly does dim gosodiad ar ei gyfer ac nid oes dim yn llenwi'r hyn mae eich ffôn yn ei anfon heddiw. Byddai'n well gennym ddweud hynny wrthoch na gadael i chi dybio bod diogelwch gennych nad oes gennych."
           },
           "web-search": {
             "headline": "Chwilio'r we mewn sgwrs",
-            "body": "Ymlaen yn ddiofyn. Gyda hyn ymlaen, gall Mera chwilio am rywbeth yng nghanol sgwrs. Beth sy'n gadael dy ffôn pan wna hynny?",
+            "body": "Ymlaen yn ddiofyn. Gyda hyn ymlaen, gall Mera chwilio am rywbeth yng nghanol sgwrs. Beth sy'n gadael eich ffôn pan wna hynny?",
             "choose": {
               "whole-question": {
-                "label": "Dy neges gyfan",
+                "label": "Eich neges gyfan",
                 "feedback": "Na. A thra bo'r switsh i ffwrdd, nid yw'r offeryn chwilio hyd yn oed yn cael ei gynnig i'r model, felly nid yw'n costio dim o gwbl."
               },
               "search-words-only": {
@@ -2717,7 +2717,7 @@
           },
           "the-change-log": {
             "headline": "Mae'r log newidiadau yma hefyd",
-            "body": "Log newidiadau Persona, ar yr un sgrin. Pob newid i'th broffil mewn trefn, y newydd yn gyntaf, gyda Dadwneud ar y rhai y gellir eu dadwneud. Os yw dy borthiant wedi crwydro i rywle rhyfedd, dyma lle gei di wybod pryd y digwyddodd.",
+            "body": "Log newidiadau Persona, ar yr un sgrin. Pob newid i'ch proffil mewn trefn, y newydd yn gyntaf, gyda Dadwneud ar y rhai y gellir eu dadwneud. Os yw eich porthiant wedi crwydro i rywle rhyfedd, dyma lle cewch wybod pryd y digwyddodd.",
             "ask": "Sut mae gweld beth sydd wedi bod yn newid fy mhroffil?"
           }
         }
@@ -2725,43 +2725,43 @@
       "library": {
         "slides": {
           "fact-checks": {
-            "body": "Dechreua un o ddewislen ••• erthygl, neu gofyn i Mera wirio honiad. Mae'n cymryd peth amser, ac mae dot ar Llyfrgell yn dweud wrthot pan mae wedi'i orffen.",
+            "body": "Dechreua un o ddewislen ••• erthygl, neu gofyn i Mera wirio honiad. Mae'n cymryd peth amser, ac mae dot ar Llyfrgell yn dweud wrthych pan mae wedi'i orffen.",
             "headline": "Mae gwirio ffeithiau yn cymryd amser"
           },
           "history": {
-            "body": "Mae Hanes yn rhestru'r cyhoeddiadau agoraist ar eu gwefan eu hunain, a pha mor aml rwyt ti'n dychwelyd. Mae'n aros ar y ffôn hwn.",
+            "body": "Mae Hanes yn rhestru'r cyhoeddiadau agoroch ar eu gwefan eu hunain, a pha mor aml rydych chi'n dychwelyd. Mae'n aros ar y ffôn hwn.",
             "headline": "Lle roeddet ti'n darllen"
           },
           "saved": {
-            "body": "Tapia'r nod tudalen ar unrhyw erthygl i'w gadw. Mae erthyglau wedi'u cadw yn aros ar y ffôn hwn nes i ti eu tynnu.",
+            "body": "Tapiwch y nod tudalen ar unrhyw erthygl i'w gadw. Mae erthyglau wedi'u cadw yn aros ar y ffôn hwn nes i chi eu tynnu.",
             "headline": "Mae'r rhai wedi'u cadw yn aros yma"
           },
           "stats": {
             "body": "Dim ond yr hyn mae Mera eisoes yn ei gadw ar y ffôn hwn y mae ystadegau yn ei gyfrif. Does dim byd yn cael ei olrhain i'w gwneud.",
-            "headline": "Dy 30 diwrnod diwethaf"
+            "headline": "Eich 30 diwrnod diwethaf"
           }
         },
-        "subtitle": "Beth rwyt ti'n ei gadw, ei wirio a'i agor.",
-        "title": "Dy Lyfrgell"
+        "subtitle": "Beth rydych chi'n ei gadw, ei wirio a'i agor.",
+        "title": "Eich Llyfrgell"
       },
       "welcome": {
         "title": "Croeso i Mera",
         "subtitle": "Beth yw'r app hwn, mewn un munud.",
         "slides": {
           "what": {
-            "headline": "Ap newyddion sy'n dechrau gyda thi",
+            "headline": "Ap newyddion sy'n dechrau gyda chi",
             "body": "Mae'r rhan fwyaf o apiau newyddion yn dechrau gyda'r newyddion ac yn gobeithio y bydd rhywfaint ohono'n ffitio. Mae Mera yn dechrau gyda chi, ac yna'n chwilio am y straeon sy'n cyffwrdd â'ch bywyd."
           },
           "not-a-timeline": {
             "headline": "Nid llinell amser",
-            "body": "Does dim byd yma wedi'i drefnu yn ôl beth sy'n boblogaidd nac yn ôl beth gyrhaeddodd olaf. Dyfala beth sy'n penderfynu'r drefn.",
+            "body": "Does dim byd yma wedi'i drefnu yn ôl beth sy'n boblogaidd nac yn ôl beth gyrhaeddodd olaf. Dyfalwch beth sy'n penderfynu'r drefn.",
             "choose": {
               "popular": {
                 "label": "Beth mae'r rhan fwyaf o bobl yn ei ddarllen",
                 "feedback": "Nid yma. Poblogrwydd yw newyddion rhywun arall."
               },
               "yours": {
-                "label": "Faint mae'n cyffwrdd â'th fywyd",
+                "label": "Faint mae'n cyffwrdd â'ch bywyd",
                 "feedback": "Dyna ni. Mae popeth arall ond yn torri cyfartal."
               },
               "newest": {
@@ -2774,7 +2774,7 @@
             "headline": "Tri cham, a dyna'r app cyfan",
             "body": "Mae mor fyr â hynny mewn gwirionedd.",
             "steps": {
-              "0": "Rwyt ti'n dweud ychydig o bethau gwir am dy fywyd.",
+              "0": "Rydych chi'n dweud ychydig o bethau gwir am eich bywyd.",
               "1": "Mae Mera yn eu troi'n bethau i chwilio amdanynt.",
               "2": "Mae'n darllen newyddion y dydd ac yn cadw'r hyn sy'n effeithio arnat ti."
             }
@@ -2785,21 +2785,21 @@
           },
           "stays-here": {
             "headline": "Mae'n aros ar y ffôn hwn",
-            "body": "Tapia bob un i weld beth mae hynny'n ei olygu.",
+            "body": "Tapiwch bob un i weld beth mae hynny'n ei olygu.",
             "reveal": {
               "about-you": {
                 "label": "Beth mae'n ei wybod amdanat ti",
-                "text": "Mae dy ffeithiau, y straeon rwyt ti'n eu dilyn a'r hyn rwyt ti wedi'i ddarllen wedi'u hysgrifennu i'r ffôn hwn ac yn aros yno. Nid yw gweinyddwyr Mera yn cadw copi ohonynt."
+                "text": "Mae eich ffeithiau, y straeon rydych chi'n eu dilyn a'r hyn rydych chi wedi'i ddarllen wedi'u hysgrifennu i'r ffôn hwn ac yn aros yno. Nid yw gweinyddwyr Mera yn cadw copi ohonynt."
               },
               "what-leaves": {
                 "label": "Beth sydd wir yn gadael",
-                "text": "Ymadroddion pwnc byr, fel \"staffio ysbyty\". Mae gweinyddwyr Mera yn eu storio heb enw na chyfrif, felly does dim byd yn cofnodi bod ymadrodd wedi dod oddi wrthot ti."
+                "text": "Ymadroddion pwnc byr, fel \"staffio ysbyty\". Mae gweinyddwyr Mera yn eu storio heb enw na chyfrif, felly does dim byd yn cofnodi bod ymadrodd wedi dod oddi wrthych chi."
               }
             }
           },
           "begin": {
-            "headline": "Yn barod pan wyt ti",
-            "body": "Bydd Mera yn gofyn ychydig o bethau i ti. Does dim atebion anghywir, a gelli newid unrhyw beth yn nes ymlaen."
+            "headline": "Yn barod pan fyddwch chi",
+            "body": "Bydd Mera yn gofyn ychydig o bethau i chi. Does dim atebion anghywir, a gallwch newid unrhyw beth yn nes ymlaen."
           }
         }
       }
@@ -2810,9 +2810,9 @@
     "supportId": "ID cymorth: {{id}}",
     "copySupportId": "Copïo ID cymorth",
     "copied": "Wedi'i gopïo",
-    "saveHint": "Cadw'r ID hwn. Gall cymorth ddod o hyd i dy gyfrif gyda hynny.",
-    "mailFailedTitle": "Methu agor dy app e-bost",
-    "mailFailedBody": "Copïa ein cyfeiriad cymorth ac anfon e-bost atom o unrhyw app e-bost.",
+    "saveHint": "Cadw'r ID hwn. Gall cymorth ddod o hyd i'ch cyfrif gyda hynny.",
+    "mailFailedTitle": "Methu agor eich app e-bost",
+    "mailFailedBody": "Copïwch ein cyfeiriad cymorth ac anfonwch e-bost atom o unrhyw app e-bost.",
     "copyAddress": "Copïo cyfeiriad"
   },
   "videoPlayer": {

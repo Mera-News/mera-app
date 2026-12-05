@@ -237,10 +237,10 @@
       "heldTomorrow": "Mera ei ole lukenut tätä, koska tämän päivän lukuaika on käytetty. Mera lukee taas huomenna kello {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikkeli, jota Mera ei ole lukenut",
       "upgradeTitle_other": "{{formatted}} artikkelia, joita Mera ei ole lukenut",
-      "upgradeBodyStarter_one": "Starter lukee {{count}} kertaa vähemmän kuin Individual joka päivä.",
-      "upgradeBodyStarter_other": "Starter lukee {{count}} kertaa vähemmän kuin Individual joka päivä.",
-      "upgradeBodyIndividual_one": "Professional lukee {{count}} kertaa enemmän joka päivä.",
-      "upgradeBodyIndividual_other": "Professional lukee {{count}} kertaa enemmän joka päivä."
+      "upgradeBodyStarter_one": "Aloittelija lukee {{count}} kertaa vähemmän kuin Yksityinen joka päivä.",
+      "upgradeBodyStarter_other": "Aloittelija lukee {{count}} kertaa vähemmän kuin Yksityinen joka päivä.",
+      "upgradeBodyIndividual_one": "Ammattilainen lukee {{count}} kertaa enemmän joka päivä.",
+      "upgradeBodyIndividual_other": "Ammattilainen lukee {{count}} kertaa enemmän joka päivä."
     },
     "show": {
       "title": "Näytä",
@@ -272,8 +272,8 @@
       "readKept_other": "Mera luki {{read}} ja jätti vain {{formatted}} sinulle tärkeinä.",
       "upsell_one": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
       "upsell_other": "Päivitä, niin Mera lukee myös {{formatted}} ja säästät entistä enemmän aikaa.",
-      "tryIndividual_one": "Kokeile Individualia ilmaiseksi {{count}} päivä",
-      "tryIndividual_other": "Kokeile Individualia ilmaiseksi {{count}} päivää"
+      "tryIndividual_one": "Kokeile Yksityistä ilmaiseksi {{count}} päivä",
+      "tryIndividual_other": "Kokeile Yksityistä ilmaiseksi {{count}} päivää"
     },
     "noteHeldToday": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun tänään kello {{time}}.",
     "noteHeldTomorrow": "Tämän päivän lukukiintiö on käytetty, joten Mera kirjoittaa tämän perustelun huomenna kello {{time}}.",
@@ -847,13 +847,13 @@
     "attestationError": "Todennusraporttia ei voitu hakea. Tarkista yhteytesi ja yritä uudelleen.",
     "attestationNotRunYet": "Ei vielä suoritettu.",
     "attestationFailOpenNotice": "Nämä tulokset näytetään avoimuuden vuoksi, eivätkä ne vielä estä mitään.",
-    "attestationCheckQuoteStructure": "Quote on kunnossa oleva Intel TDX",
+    "attestationCheckQuoteStructure": "Todistus on kunnossa oleva Intel TDX",
     "attestationCheckReportDataKey": "Salausavain on sisällytetty quoteen",
-    "attestationCheckFreshness": "Quote on tuore (ei toistoa)",
+    "attestationCheckFreshness": "Todistus on tuore (ei toistoa)",
     "attestationCheckSigningAlgo": "Allekirjoitusalgoritmi vastaa avainta",
-    "attestationCheckQeReportSignature": "Intel on allekirjoittanut quoting-enclaven",
-    "attestationCheckAttestationKeyBinding": "Allekirjoitusavain on sidottu quoting-enclaveen",
-    "attestationCheckQuoteSignature": "Quoten allekirjoitus on voimassa",
+    "attestationCheckQeReportSignature": "Intel on allekirjoittanut todistuksen tuottavan enklaavin",
+    "attestationCheckAttestationKeyBinding": "Allekirjoitusavain on sidottu todistuksen tuottavaan enklaaviin",
+    "attestationCheckQuoteSignature": "Todistuksen allekirjoitus on voimassa",
     "attestationCheckPckChain": "Intelin varmenneketju on voimassa",
     "attestationCheckRootCaPin": "Ketju kiinnittyy Intelin juurivarmenteeseen",
     "attestationCheckTcbStatus": "Alustan korjaustaso on ajan tasalla",
@@ -2484,7 +2484,7 @@
             "reveal": {
               "cloud": {
                 "label": "Pilvi (oletus)",
-                "text": "Tietosi salataan tässä puhelimessa, avataan vain suljetun enclaven sisällä ja salataan uudelleen paluumatkalla. Nopea, ja toimii millä tahansa puhelimella. Sovellus ei tarkista enclavea sirunvalmistajan kanssa ennen jokaista pyyntöä, mistä UKK kertoo suoraan. Voit tehdä tarkistuksen itse Asetuksissa Mera-protokollan alla."
+                "text": "Tietosi salataan tässä puhelimessa, avataan vain suljetun ympäristön sisällä ja salataan uudelleen paluumatkalla. Nopea, ja toimii millä tahansa puhelimella. Sovellus ei tarkista ympäristöä sirunvalmistajan kanssa ennen jokaista pyyntöä, mistä UKK kertoo suoraan. Voit tehdä tarkistuksen itse Asetuksissa Mera-protokollan alla."
               },
               "on-device": {
                 "label": "Laitteella",

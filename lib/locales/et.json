@@ -237,10 +237,10 @@
       "heldTomorrow": "Mera ei ole seda lugenud, sest tänane lugemismaht on otsas. Mera loeb homme uuesti kell {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikkel, mille Mera pole lugenud",
       "upgradeTitle_other": "{{formatted}} artiklit, mille Mera pole lugenud",
-      "upgradeBodyStarter_one": "Starter loeb päevas {{count}} korda vähem kui Individual.",
-      "upgradeBodyStarter_other": "Starter loeb päevas {{count}} korda vähem kui Individual.",
-      "upgradeBodyIndividual_one": "Professional loeb päevas {{count}} korda rohkem.",
-      "upgradeBodyIndividual_other": "Professional loeb päevas {{count}} korda rohkem."
+      "upgradeBodyStarter_one": "Algaja loeb päevas {{count}} korda vähem kui Individuaalne.",
+      "upgradeBodyStarter_other": "Algaja loeb päevas {{count}} korda vähem kui Individuaalne.",
+      "upgradeBodyIndividual_one": "Professionaalne loeb päevas {{count}} korda rohkem.",
+      "upgradeBodyIndividual_other": "Professionaalne loeb päevas {{count}} korda rohkem."
     },
     "show": {
       "title": "Näita",
@@ -272,8 +272,8 @@
       "readKept_other": "Mera luges {{read}} ja sinu jaoks olulisi jäi alles vaid {{formatted}}.",
       "upsell_one": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi aega.",
       "upsell_other": "Uuenda, et Mera saaks lugeda veel {{formatted}} ja säästa veelgi rohkem aega.",
-      "tryIndividual_one": "Proovi Individual tasuta {{count}} päev",
-      "tryIndividual_other": "Proovi Individual tasuta {{count}} päeva"
+      "tryIndividual_one": "Proovi Individuaalne tasuta {{count}} päev",
+      "tryIndividual_other": "Proovi Individuaalne tasuta {{count}} päeva"
     },
     "noteHeldToday": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse täna pärast {{time}}.",
     "noteHeldTomorrow": "Tänane lugemiskvoot on täis, seega kirjutab Mera selle põhjenduse homme pärast {{time}}.",
@@ -578,7 +578,7 @@
     "funnelKept": "Sinu aega väärt",
     "funnelWaiting": "Mera ootel",
     "readsAgain": "Mera loeb uuesti kell {{time}}.",
-    "readsAgainOrIndividual": "Mera loeb uuesti kell {{time}} või kohe Individual paketiga.",
+    "readsAgainOrIndividual": "Mera loeb uuesti kell {{time}} või kohe isikupaketiga.",
     "tryNow": "Proovi kohe",
     "seePlans": "Vaata pakette",
     "readOnPhone": "Loe selle asemel selles telefonis",
@@ -851,8 +851,8 @@
     "attestationCheckReportDataKey": "Krüptovõti on fikseeritud tsitaadi sees",
     "attestationCheckFreshness": "Tsitaat on värske (mitte korduv)",
     "attestationCheckSigningAlgo": "Allkirjastusalgoritm vastab võtmele",
-    "attestationCheckQeReportSignature": "Tsitaadi loov enclave on Intel'i allkirjastatud",
-    "attestationCheckAttestationKeyBinding": "Allkirjastusvõti on seotud tsitaadi loova enclave'iga",
+    "attestationCheckQeReportSignature": "Tsitaadi loov enklaav on Intel'i allkirjastatud",
+    "attestationCheckAttestationKeyBinding": "Allkirjastusvõti on seotud tsitaadi loova enklaaviga",
     "attestationCheckQuoteSignature": "Tsitaadi allkiri on kehtiv",
     "attestationCheckPckChain": "Intel'i sertifikaadiahel on kehtiv",
     "attestationCheckRootCaPin": "Ahel viib Intel'i juursertifikaadini",
@@ -1251,7 +1251,7 @@
     "replyUnfinished": "Pole lõpetatud"
   },
   "personaChat": {
-    "introMessage": "Tere, mina olen Mera.\n\nRääkige mulle oma elust: kus elate, mida teete, kellest hoolite. Leian uudised, mis teid puudutavad. Kõike muud, mis teid huvitab, saame jälgida lugudena.\n\nJagage nii palju või vähe, kui soovite. See, mida mulle räägite, jääb sellele telefonile. Peale teie pole kellelgi juurdepääsu teie andmetele."
+    "introMessage": "Tere, mina olen Mera.\n\nRäägi mulle oma elust: kus elad, mida teed, kellest hoolid. Leian uudised, mis sind puudutavad. Kõike muud, mis sind huvitab, saame jälgida lugudena.\n\nJaga nii palju või vähe, kui soovid. See, mida mulle räägid, jääb sellele telefonile. Peale sinu pole kellelgi juurdepääsu sinu andmetele."
   },
   "floatingChat": {
     "close": "Sulge",
@@ -2008,7 +2008,7 @@
           },
           "importance": {
             "headline": "Mõned faktid on olulisemad kui teised",
-            "body": "Vahekaardil You ava oma faktid ja puuduta kõike, mida Mera sinu kohta teab, et tõsta või langetada selle kaalu, sõnastada see ümber või eemaldada. Millegi langetamine on leebem kui kustutamine ja tavaliselt parem esimene samm.",
+            "body": "Vahekaardil Sina ava oma faktid ja puuduta kõike, mida Mera sinu kohta teab, et tõsta või langetada selle kaalu, sõnastada see ümber või eemaldada. Millegi langetamine on leebem kui kustutamine ja tavaliselt parem esimene samm.",
             "ask": "Kuidas muuta, kui oluline on üks mu faktidest?"
           },
           "your-profile": {
@@ -2021,7 +2021,7 @@
               },
               "places": {
                 "label": "Kohad",
-                "text": "Kus sa elad, töötad ja reisid. Need toovad kohalikke uudiseid ja lisavad oma riigid jaotisse World."
+                "text": "Kus sa elad, töötad ja reisid. Need toovad kohalikke uudiseid ja lisavad oma riigid jaotisse Maailm."
               },
               "show-less": {
                 "label": "Näita vähem",
@@ -2172,7 +2172,7 @@
         "slides": {
           "stays-on-phone": {
             "headline": "Sinu kohta käiv osa hoitakse siin",
-            "body": "Sinu faktid, jälgitavad lood, kohad ja kõik, mida oled lugenud, asuvad selles telefonis. Mera serverid ei hoia koopiat, seetõttu kustutab väljalogimine sinu profiili. Uues telefonis saab Backup selle tagasi tuua."
+            "body": "Sinu faktid, jälgitavad lood, kohad ja kõik, mida oled lugenud, asuvad selles telefonis. Mera serverid ei hoia koopiat, seetõttu kustutab väljalogimine sinu profiili. Uues telefonis saab varunduse selle tagasi tuua."
           },
           "what-leaves": {
             "headline": "Mis tegelikult välja läheb",
@@ -3099,7 +3099,7 @@
       "backupOff": "Varundus väljas",
       "backupOn": "Varundus sees",
       "developer": "Arendaja",
-      "developerHint": "Näitab versioonireal Observability ja ehitust.",
+      "developerHint": "Näitab versioonireal jälgitavust ja ehitust.",
       "developerMode": "Arendajarežiim",
       "developerOn": "Arendajarežiim sees",
       "groupGeneral": "Üldine",
@@ -3298,8 +3298,8 @@
     "step1Heading": "Vali faktikontrollid",
     "includeIntro": "Iga eksport sisaldab alati pealkirja, väljaannet, artikli linki ning iga faktikontrollija hinnangut koos lingiga.",
     "includeClaimsHint": "Iga väide koos hinnanguga.",
-    "includeSummary": "Mera AI kokkuvõte",
-    "includeSummaryHint": "Failis on märgitud, et kokkuvõtte kirjutas AI.",
+    "includeSummary": "Mera tehisintellekti kokkuvõte",
+    "includeSummaryHint": "Failis on märgitud, et kokkuvõtte kirjutas tehisintellekt.",
     "includeSourcesHint": "Iga link, mida otsing kasutas.",
     "stillChecking": "Kontrollitakse veel",
     "shareDialogTitle": "Ekspordi faktikontrollid"

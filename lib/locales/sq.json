@@ -143,7 +143,7 @@
             "Po sjellim artikujt e sotëm në telefonin tënd…",
             "Po i përgatisim lajmet e sotme për ty…"
           ],
-          "amberSubline": "Ju lutemi mbajeni këtë ekran të hapur."
+          "amberSubline": "Të lutem mbaje këtë ekran të hapur."
         },
         "downloading": {
           "headlines": [
@@ -205,7 +205,7 @@
     "forYouTitle": "Për ty",
     "newStoriesBelowA11y": "Lajme të reja më poshtë",
     "noFactsBody": "Prek butonin Mera dhe më trego për jetën tënde. Ajo gjen lajmet që të prekin.",
-    "noteWait": "Ju lutemi prisni derisa Mera të shkruajë arsyen.",
+    "noteWait": "Të lutem prit derisa Mera të shkruajë arsyen.",
     "opened": "Hapur",
     "statsSyncAnalysing_one": "{{formatted}} artikull po analizohet për ty,",
     "statsSyncAnalysing_other": "{{formatted}} artikuj po analizohen për ty,",
@@ -885,8 +885,8 @@
     "speedTitle": "Shpejtësia në këtë pajisje",
     "speedResetNote": "Matur gjatë sinkronizimit të fundit. Pastrohet kur aplikacioni rifillon.",
     "bgRefreshTitle": "Përditësim në sfond",
-    "bgRefreshCloudIos": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur dhe fillon t'i renditë për ty. Telefoni yt vendos kur ndodh kjo. Mund të mos funksionojë në Low Power Mode ose kur Background App Refresh është i fikur. Përdor pak bateri dhe të dhëna, dhe pjesë të leximit ditor të Mera për ty. Kjo nuk e ndryshon Backup. Asgjë nuk ndahet përtej asaj që Mera already përdor kur aplikacioni është i hapur.",
-    "bgRefreshCloudAndroid": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur dhe fillon t'i renditë për ty. Telefoni yt vendos kur ndodh kjo. Mund të mos funksionojë kur Battery Saver është i ndezur. Përdor pak bateri dhe të dhëna, dhe pjesë të leximit ditor të Mera për ty. Kjo nuk e ndryshon Backup. Asgjë nuk ndahet përtej asaj që Mera already përdor kur aplikacioni është i hapur.",
+    "bgRefreshCloudIos": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur dhe fillon t'i renditë për ty. Telefoni yt vendos kur ndodh kjo. Mund të mos funksionojë në Low Power Mode ose kur Background App Refresh është i fikur. Përdor pak bateri dhe të dhëna, dhe pjesë të leximit ditor të Mera për ty. Kjo nuk e ndryshon Backup. Asgjë nuk ndahet përtej asaj që Mera tashmë përdor kur aplikacioni është i hapur.",
+    "bgRefreshCloudAndroid": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur dhe fillon t'i renditë për ty. Telefoni yt vendos kur ndodh kjo. Mund të mos funksionojë kur Battery Saver është i ndezur. Përdor pak bateri dhe të dhëna, dhe pjesë të leximit ditor të Mera për ty. Kjo nuk e ndryshon Backup. Asgjë nuk ndahet përtej asaj që Mera tashmë përdor kur aplikacioni është i hapur.",
     "bgRefreshOnDevice": "Mera merr artikuj të rinj kur aplikacioni është i mbyllur. Telefoni yt i renditë kur hapet aplikacioni. Përdor pak bateri dhe të dhëna. Kjo nuk e ndryshon Backup.",
     "cantRun": "Ky telefon nuk e mban dot",
     "chatGroup": "Biseda",
@@ -947,14 +947,14 @@
     "helpWebSearchOff": "Fike këtë dhe biseda me Mera nuk do të kërkojë në web.",
     "skipNotesLine": "Artikujt e rinj shfaqen më shpejt.",
     "bgRefreshLine": "Merr artikuj të rinj kur Mera është e mbyllur.",
-    "cantRunHelpTitle": "Çfarë kërkon On this phone",
-    "cantRunHelpIntro": "On this phone kërkon të gjitha këto. Mera vazhdon të funksionojë në Private cloud.",
+    "cantRunHelpTitle": "Çfarë kërkon Në këtë telefon",
+    "cantRunHelpIntro": "Në këtë telefon kërkon të gjitha këto. Mera vazhdon të funksionojë në Private cloud.",
     "thisPhoneValue": "Ky telefon: {{value}}",
     "checkMet": "plotësohet",
     "checkNotMet": "nuk plotësohet",
     "helpModesCloud": "Private cloud: Mera AI funksionon në serverë të sigurt, i enkriptuar, kështu që Mera nuk mund ta lexojë të dhënat e tua. Plani yt cakton sa lexon Mera çdo ditë.",
     "helpModesPhone": "Në këtë telefon: Mera AI funksionon në telefonin tënd, dhe leximi është i pakufizuar. Lajmet vazhdojnë të vijnë nga serverët e Mera. Kjo është në Beta.",
-    "helpModesVerify": "Verify attestation kontrollon nënshkrimin e Intel mbi raportin e cloud-it, dhe që të dhënat e tua janë enkriptuar me çelësin në atë raport.",
+    "helpModesVerify": "Verifikimi i atestimit kontrollon nënshkrimin e Intel mbi raportin e cloud-it, dhe që të dhënat e tua janë enkriptuar me çelësin në atë raport.",
     "attestationCheckDeployedSoftware": "Proxy përputhet me konfigurimin publik të NEAR",
     "attestationDeployedSoftwareNotice": "Kjo tregon cilin imazh proxy NEAR thotë se instaloi. Nuk tregon çfarë bën ai softuer me të dhënat e tua.",
     "attestationStatusPassed": "kaloi",
@@ -1237,8 +1237,8 @@
     "stop": "Ndalo",
     "stopped": "U ndal",
     "replyLeakFallback": "E kuptova. Dëshiron të shtosh diçka tjetër?",
-    "replyProcessFallback": "Më falni, nuk arrita ta përpunoj. Mund ta thoni përsëri?",
-    "cloudOnlyNotice": "Kjo kërkon cloud-in privat të Mera. Mund ta ndryshosh në Cilësimet, te Mera Protocol.",
+    "replyProcessFallback": "Më fal, nuk arrita ta përpunoj. Mund ta thuash përsëri?",
+    "cloudOnlyNotice": "Kjo kërkon cloud-in privat të Mera. Mund ta ndryshosh në Cilësimet, te Protokolli Mera.",
     "onDeviceBetaNote": "Në këtë telefon është në Beta, kështu që përgjigjet mund të jenë më të ngadalta ose më pak të sakta.",
     "statusWarming": "Duke u ngrohur",
     "statusReady": "Gati",
@@ -1436,7 +1436,7 @@
     "upToDate": "Feed-i yt është i përditësuar",
     "waitingForConnection": "Po presim lidhjen…",
     "serverUnavailable": "Serveri nuk është në dispozicion: provojmë përsëri pak më vonë",
-    "sessionExpired": "Sesioni ka skaduar: hyr përsëri, ju lutem",
+    "sessionExpired": "Sesioni ka skaduar: hyr përsëri, të lutem",
     "noTopics": "Shto tema për të parë lajmet e tua",
     "storageFull": "Liro hapësirën e pajisjes dhe provo përsëri",
     "syncFailed": "Nuk arritëm të ngarkojmë përmbajtjen më të fundit. Tërhiq poshtë për ta rifreskuar."
@@ -1625,7 +1625,7 @@
     "settledSummary": "{{count}} tema aktive për këtë fakt.",
     "discardedTitle": "U hodhën",
     "discardedSummary": "Ky fakt dhe temat e tij u hoqën.",
-    "resolveBeforeContinuing": "Ju lutem zgjidh një veprim para se të vazhdosh."
+    "resolveBeforeContinuing": "Të lutem zgjidh një veprim para se të vazhdosh."
   },
   "factChoice": {
     "titleSingle": "Ta shtoj këtë te profili yt?",
@@ -2494,7 +2494,7 @@
           },
           "inject-noise": {
             "headline": "Zhurma e injektuar, ende në ndërtim",
-            "body": "Dërgimi i temave të shpikura së bashku me ato reale do ta bënte më të vështirë leximin e frazave që vijnë nga telefoni yt si portret i një personi. Kjo është pjesa e Protokollit Mera që ende po e ndërtojmë: nuk është gati, pra nuk ka cilësim për të dhe asgjë nuk mbush atë që dërgon telefoni yt sot. Preferojmë t’ua themi këtë sesa t’ju lëmë të supozoni një mbrojtje që nuk e keni."
+            "body": "Dërgimi i temave të shpikura së bashku me ato reale do ta bënte më të vështirë leximin e frazave që vijnë nga telefoni yt si portret i një personi. Kjo është pjesa e Protokollit Mera që ende po e ndërtojmë: nuk është gati, pra nuk ka cilësim për të dhe asgjë nuk mbush atë që dërgon telefoni yt sot. Preferojmë t’ia themi këtë sesa ta lëmë të supozosh një mbrojtje që nuk e ke."
           },
           "web-search": {
             "headline": "Kërkimi në internet në bisedë",
@@ -2760,7 +2760,7 @@
       "Përgjigja e parë zgjat pak më shumë ndërsa ngarkohet."
     ],
     "devicePreparing": [
-      "Po e përgatis telefonin tënd për t'iu përgjigjur."
+      "Po e përgatis telefonin tënd për t'u përgjigjur."
     ],
     "deviceThinking": [
       "Po e mendon në telefonin tënd."
@@ -2811,7 +2811,7 @@
     "reportBug": "Raporto një gabim",
     "actionFailed": "Nuk funksionoi. Provo përsëri.",
     "aboutSource": "Rreth këtij burimi",
-    "liveChat": "Bisedë live",
+    "liveChat": "Bisedë e drejtpërdrejtë",
     "liveChatSub": "Një person nga ekipi i Mera",
     "sourceSub": "Rreth {{source}}, ose fshihe nga feed-i yt",
     "support": "Mbështetje",
@@ -2832,8 +2832,8 @@
     "settingsTitle": "Kontroll i sistemit",
     "settingsDescription": "Shiko si punon Mera në këtë telefon dhe kontrollo paketën e gjuhës.",
     "aiCloud": "Jo ende në këtë telefon. Mera përdor cloud privat.",
-    "liteOff": "Modaliteti Lite i fikur",
-    "liteOn": "Modaliteti Lite i ndezur",
+    "liteOff": "Modaliteti i thjeshtuar i fikur",
+    "liteOn": "Modaliteti i thjeshtuar i ndezur",
     "phoneSupportedLine": "Ky telefon mbështetet",
     "translationFor": "Përkthimi i disponueshëm për {{language}}",
     "aiSupported": "Mbështetet në këtë telefon"
@@ -3207,7 +3207,7 @@
     "interest": "Kjo faqe shfaq një nga faktet e tua. Mund ta ndryshosh ose ta heqësh këtu.",
     "world": "Pyeme për një titull, ose më trego një shtet nga i cili dëshiron lajme.",
     "checks": "Më trego një pretendim që ke parë dhe do ta kërkoj në internet.",
-    "checksNoWeb": "Kërkimi në web në bisedë është i fikur, prandaj tani nuk mund të verifikoj pretendime. Mund ta ndezësh te Cilësimet.",
+    "checksNoWeb": "Kërkimi në internet në bisedë është i fikur, prandaj tani nuk mund të verifikoj pretendime. Mund ta ndezësh te Cilësimet.",
     "library": "Pyeme çdo gjë për lajmet, ose më trego çfarë do të ndjekësh.",
     "facts": "Po shikon faktet e tua. Çfarë do të ndryshosh?",
     "sources": "Pyeme për një botim, ose më trego çfarë do të ndjekësh.",
@@ -3255,9 +3255,9 @@
     "newest": "Më të rejat fillimisht"
   },
   "kevChat": {
-    "askIntent": "Çfarë do të dëshironi të bëni?",
-    "askFact": "Cilin fakt keni parasysh?",
-    "askTopic": "Cilën temë keni parasysh?",
+    "askIntent": "Çfarë do të dëshiron të bësh?",
+    "askFact": "Cilin fakt ke parasysh?",
+    "askTopic": "Cilën temë ke parasysh?",
     "persona": {
       "share": "Shto këtë si fakt të ri",
       "remove": "Hiq një fakt të ruajtur",
@@ -3327,7 +3327,7 @@
       "get": "Shkarko",
       "needsIos18": "Përkthimi i faqeve kërkon iOS 18.",
       "cannotTranslate": "Kjo faqe nuk mund të përkthehet në këtë telefon.",
-      "popupBlocked": "U bllokua një dritare pop-up",
+      "popupBlocked": "U bllokua një dritare kërcyese",
       "googleHandoff": "Hyrja me Google hapet në shfletuesin tënd. Mund të duhet të hyrësh përsëri këtu.",
       "loadError": "Kjo faqe nuk u hap.",
       "retry": "Provo përsëri"

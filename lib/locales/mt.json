@@ -75,7 +75,7 @@
     "viewPlans": "Ara l-pjanijiet",
     "managePlan": "Immaniġġja l-pjan",
     "activatedTitle": "{{plan}} hu attiv",
-    "activatedBody": "Il-feed personalizzat tiegħek, id-dashboard, l-istejjer segwiti u č-chat huma lesti.",
+    "activatedBody": "Il-feed personalizzat tiegħek, il-pannell, l-istejjer segwiti u č-chat huma lesti.",
     "planPromo": "Promozzjoni",
     "planStarter": "Starter",
     "planIndividual": "Individwali",
@@ -258,16 +258,16 @@
       "upgradeTitle_few": "{{formatted}} artikli li Mera għadha ma qrathomx",
       "upgradeTitle_many": "{{formatted}} artikli li Mera għadha ma qrathomx",
       "upgradeTitle_other": "{{formatted}} artikli li Mera għadha ma qrathomx",
-      "upgradeBodyStarter_one": "Starter jaqra {{count}} darba inqas minn Individual kuljum.",
-      "upgradeBodyStarter_two": "Starter jaqra {{count}} darbiet inqas minn Individual kuljum.",
-      "upgradeBodyStarter_few": "Starter jaqra {{count}} darbiet inqas minn Individual kuljum.",
-      "upgradeBodyStarter_many": "Starter jaqra {{count}} darba inqas minn Individual kuljum.",
-      "upgradeBodyStarter_other": "Starter jaqra {{count}} darba inqas minn Individual kuljum.",
-      "upgradeBodyIndividual_one": "Professional jaqra {{count}} darba aktar kuljum.",
-      "upgradeBodyIndividual_two": "Professional jaqra {{count}} darbiet aktar kuljum.",
-      "upgradeBodyIndividual_few": "Professional jaqra {{count}} darbiet aktar kuljum.",
-      "upgradeBodyIndividual_many": "Professional jaqra {{count}} darba aktar kuljum.",
-      "upgradeBodyIndividual_other": "Professional jaqra {{count}} darba aktar kuljum."
+      "upgradeBodyStarter_one": "Starter jaqra {{count}} darba inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_two": "Starter jaqra {{count}} darbiet inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_few": "Starter jaqra {{count}} darbiet inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_many": "Starter jaqra {{count}} darba inqas minn Individwali kuljum.",
+      "upgradeBodyStarter_other": "Starter jaqra {{count}} darba inqas minn Individwali kuljum.",
+      "upgradeBodyIndividual_one": "Professjonali jaqra {{count}} darba aktar kuljum.",
+      "upgradeBodyIndividual_two": "Professjonali jaqra {{count}} darbiet aktar kuljum.",
+      "upgradeBodyIndividual_few": "Professjonali jaqra {{count}} darbiet aktar kuljum.",
+      "upgradeBodyIndividual_many": "Professjonali jaqra {{count}} darba aktar kuljum.",
+      "upgradeBodyIndividual_other": "Professjonali jaqra {{count}} darba aktar kuljum."
     },
     "show": {
       "title": "Uri",
@@ -320,11 +320,11 @@
       "upsell_few": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} stejjer oħra.",
       "upsell_many": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} storja oħra.",
       "upsell_other": "Aġġorna biex tiffranka aktar ħin billi tħalli lil Mera taqra wkoll {{formatted}} stejjer oħra.",
-      "tryIndividual_one": "Ipprova Individual b'xejn għal {{count}} jum",
-      "tryIndividual_two": "Ipprova Individual b'xejn għal {{count}} jumejn",
-      "tryIndividual_few": "Ipprova Individual b'xejn għal {{count}} ijiem",
-      "tryIndividual_many": "Ipprova Individual b'xejn għal {{count}} jum",
-      "tryIndividual_other": "Ipprova Individual b'xejn għal {{count}} jum"
+      "tryIndividual_one": "Ipprova Individwali b'xejn għal {{count}} jum",
+      "tryIndividual_two": "Ipprova Individwali b'xejn għal {{count}} jumejn",
+      "tryIndividual_few": "Ipprova Individwali b'xejn għal {{count}} ijiem",
+      "tryIndividual_many": "Ipprova Individwali b'xejn għal {{count}} jum",
+      "tryIndividual_other": "Ipprova Individwali b'xejn għal {{count}} jum"
     },
     "noteHeldToday": "Il-qari ta' llum intuża kollu, għalhekk Mera se tikteb ir-raġuni wara {{time}} illum.",
     "noteHeldTomorrow": "Il-qari ta' llum intuża kollu, għalhekk Mera se tikteb ir-raġuni wara {{time}} għada.",
@@ -358,11 +358,11 @@
       "helpBody": "Mera tuża biss AI kriptata, u ma tibdilx għal AI li ma tistax iżżomm id-dejta tiegħek privata.",
       "helpWorking": "Għadha taħdem: stejjer segwiti, Dinja, Tfittxija, Salvati u verifiki tal-fatti.",
       "helpBack": "Terġa' tiftaħ waħedha.",
-      "helpStatus": "Status tal-fornitur tal-AI"
+      "helpStatus": "L-istat tal-fornitur tal-AI"
     },
     "fold": {
       "endTitle": "Dan kollu għalissa.",
-      "endBody": "Mera tkompli taqra fil-background. Erġa' ara aktar tard."
+      "endBody": "Mera tkompli taqra fil-isfond. Erġa' ara aktar tard."
     },
     "moreReports_one": "{{count}} rapport ieħor",
     "moreReports_two": "{{count}} rapporti oħra",
@@ -560,7 +560,7 @@
   "tabs": {
     "deck": "Feed",
     "profile": "Profil",
-    "settings": "Settings",
+    "settings": "Impostazzjonijiet",
     "world": "Dinja",
     "library": "Librerija",
     "you": "Int",
@@ -642,11 +642,11 @@
   "feedStatus": {
     "idle": "Aġġornat",
     "stage": "Stadju",
-    "cloudProgress": "Qed jiġi kkalkulat fuq il-cloud",
+    "cloudProgress": "Qed jiġi kkalkulat fuq is-sħab",
     "expandA11y": "Uri dettalji tal-istatus tal-feed",
     "modeProcessing": "Qed jiġi aġġornat il-feed tiegħek",
     "modeError": "Problema fil-feed",
-    "modeLimited": "Mera uża l-qari ta' llum",
+    "modeLimited": "Mera użat l-qari ta' llum",
     "syncDoneA11y": "Il-feed tiegħek huwa aġġornat.",
     "collapseA11y": "Aħbi dettalji tal-istatus tal-feed",
     "deviceProgress": "Qed jiġi kkalkulat fuq it-telefon",
@@ -658,8 +658,8 @@
     "funnelRead": "Maqra minn Mera",
     "funnelKept": "Ta' min tiddedikalu ħin",
     "funnelWaiting": "Qed jistenna lil Mera",
-    "readsAgain": "Mera jaqra mill-ġdid fil-{{time}}.",
-    "readsAgainOrIndividual": "Mera jaqra mill-ġdid fil-{{time}}, jew issa b'Individual.",
+    "readsAgain": "Mera taqra mill-ġdid fil-{{time}}.",
+    "readsAgainOrIndividual": "Mera taqra mill-ġdid fil-{{time}}, jew issa b'Individual.",
     "tryNow": "Ipprova issa",
     "seePlans": "Ara l-pjani",
     "readOnPhone": "Aqra minflok fuq dan it-telefon",
@@ -682,16 +682,16 @@
     "goToStoryAction": "Mur għall-istorja",
     "removeMemberAction": "Mhux parti minn din l-istorja",
     "removeMemberConfirmTitle": "Titneħħa dan l-artikolu?",
-    "removeMemberConfirmBody": "Dan l-artikolu jitneħħa mill-kronoloġija tal-istorja. Mera jkompli jsegwi l-istorja nnifisha.",
+    "removeMemberConfirmBody": "Dan l-artikolu jitneħħa mill-kronoloġija tal-istorja. Mera tkompli tsegwi l-istorja nnifisha.",
     "timelineLoadFailed": "Ma stajniex ngħabbu din l-istorja. Ġbed 'l isfel biex tipprova mill-ġdid.",
     "deleteFailed": "Ma stajniex nieqfu nsegwu din l-istorja. Erġa' pprova.",
     "removeFailed": "Ma stajniex inneħħu dan l-artikolu mill-istorja. Erġa' pprova.",
     "emptyBodyMera": "Segwi kull ħaġa li togħġbok: tim, artist, jew storja li tkompli għaddejja. Hija b'xejn u mingħajr limitu, u l-ebda AI ma taqra l-istorji segwiti. Ikklikkja l-buttuna ta' Mera biex tibda.",
     "followedSince": "Segwit minn {{date}}",
     "learnAbout": "Tgħallem dwar l-Istorji",
-    "nextNote": "Mera jzid kopertura ġdida hawn hekk kif tiżviluppa l-istorja.",
+    "nextNote": "Mera tiżid kopertura ġdida hawn hekk kif tiżviluppa l-istorja.",
     "stopFollowing": "Oqfos tisegwi",
-    "stopFollowingConfirmBody": "Mera jieqaf iżid kopertura hawn u jneħħi dak li ħażen għal din l-istorja.",
+    "stopFollowingConfirmBody": "Mera tieqaf tiżid kopertura hawn u tneħħi dak li ħażen għal din l-istorja.",
     "stopFollowingConfirmTitle": "Twaqqaf tisegwi din l-istorja?",
     "updatedAgo": "aġġornat {{time}}",
     "articlesCount_one": "{{count}} artikolu",
@@ -753,13 +753,13 @@
   "notificationCenter": {
     "title": "Notifiki",
     "empty": "Kollox aġġornat",
-    "dailyLimitTitle": "Mera spiċċa l-qari ta' llum",
-    "dailyLimitBody": "Mera jaqra għalik mill-ġdid wara r-reset ta' kuljum.",
+    "dailyLimitTitle": "Mera spiċċat il-qari ta' llum",
+    "dailyLimitBody": "Mera taqra għalik mill-ġdid wara r-reset ta' kuljum.",
     "emptyBody": "Kull ħaġa li teħtieġ l-attenzjoni tiegħek, bħal tindif tal-profil jew mistoqsija minn Mera, tidher hawn.",
     "settingsLink": "Impostazzjonijiet tan-notifiki",
     "help": {
       "title": "Dwar in-notifiki",
-      "body": "Mera jħalli noti hawn dwar il-feed tiegħek: verifika tal-fatti li talbet tkun lesta, l-aġġustament ta' kuljum tal-feed, pariri biex tnaddaf jew taġġusta l-profil tiegħek, u mistoqsijiet mit-tim ta' Mera. Dawn jinżammu biss fuq dan it-telefon għal 90 jum, u tond ifisser li xi ħaġa għadha ma tinqrax. Allarmi tal-aħbarijiet ma jidhrux hawn. Int tagħżel il-ħinijiet tagħhom fl-Impostazzjonijiet, taħt Notifiki."
+      "body": "Mera tħalli noti hawn dwar il-feed tiegħek: verifika tal-fatti li talbet tkun lesta, l-aġġustament ta' kuljum tal-feed, pariri biex tnaddaf jew taġġusta l-profil tiegħek, u mistoqsijiet mit-tim ta' Mera. Dawn jinżammu biss fuq dan it-telefon għal 90 jum, u tond ifisser li xi ħaġa għadha ma tinqrax. Allarmi tal-aħbarijiet ma jidhrux hawn. Int tagħżel il-ħinijiet tagħhom fl-Impostazzjonijiet, taħt Notifiki."
     },
     "ageNow": "issa",
     "ageMinutes": "{{n}}m",
@@ -767,15 +767,15 @@
     "ageDays": "{{n}}ġ",
     "update": {
       "availableTitle": "Aġġornament lest",
-      "availableBody": "Erġa' ibda issa, jew Mera jaġġorna l-ħin li jmiss li tiftaħha.",
+      "availableBody": "Erġa' ibda issa, jew Mera taġġorna l-ħin li jmiss li tiftaħha.",
       "restart": "Erġa' ibda",
-      "updatedTitle": "Mera ġie aġġornat",
+      "updatedTitle": "Mera ġiet aġġornata",
       "updatedBody": "Ikklikkja biex tara x'inhu ġdid.",
       "notesTitle": "X'inhu ġdid",
       "notesEmpty": "Korrezzjonijiet u titjib.",
       "seeWhatsNew": "Ara x'inhu ġdid",
       "heldDraft": "Ibgħat jew ħassar dak li ktibt, imbagħad ikklikkja Erġa' ibda.",
-      "heldReply": "Mera jkun lest biex jerġa' jibda meta din it-tweġiba tintemm.",
+      "heldReply": "Mera tkun lesta biex terġa' tibda meta din it-tweġiba tintemm.",
       "heldBusy": "Lesti dak li qed tagħmel, imbagħad ikklikkja Erġa' ibda.",
       "storyGone": "Dik l-istorja m'għadhiex disponibbli.",
       "publicationGone": "Dik il-pubblikazzjoni m'għadhiex disponibbli.",
@@ -844,7 +844,7 @@
       "news": {
         "world": "Ftit aħbarijiet minn {{place}}",
         "retry": "Erġa' pprova",
-        "reading": "Mera qed jaqra",
+        "reading": "Mera qed taqra",
         "stillReading": "Mera għadha taqra. Ir-raġunijiet se jidhru fil-Feed tiegħek.",
         "moreInFeed": "Aktar aħbarijiet għalik fil-Feed tiegħek.",
         "readLater": "Tista' taqra dan u aktar wara li tlesti l-onboarding.",
@@ -914,8 +914,8 @@
     "format24h": "24s",
     "formatAmPm": "AM/PM",
     "factRemovedTitle": "Tneħħa fatt",
-    "factRemovedBody": "Mera ma setgħetx issib suġġetti tal-aħbarijiet għal \"{{statement}}\", għalhekk neħħiet dan il-fatt. Mhux se jintuża aktar fil-chat jew fil-feed tiegħek. Tista' żżidu lura b'kliem differenti.",
-    "factRemovedAction": "Żidu lura",
+    "factRemovedBody": "Mera ma setgħetx issib suġġetti tal-aħbarijiet għal \"{{statement}}\", għalhekk neħħiet dan il-fatt. Mhux se jintuża aktar fil-chat jew fil-feed tiegħek. Tista' żżid lura b'kliem differenti.",
+    "factRemovedAction": "Żid lura",
     "factRemovedDraft": "Iftakar dan dwari: {{statement}}"
   },
   "language": {
@@ -975,7 +975,7 @@
     "androidVersion": "Android 10+",
     "chipLabel": "Chip A15 jew aktar retenti",
     "modeUpdatedOnDeviceTitle": "Biddilt għal fuq it-telefon",
-    "modeUpdatedOnDeviceDescription": "Mera AI issa jaħdem fuq it-telefon tiegħek. L-aħbarijiet għadhom ejjin mis-servers ta' Mera.",
+    "modeUpdatedOnDeviceDescription": "Mera AI issa taħdem fuq it-telefon tiegħek. L-aħbarijiet għadhom ejjin mis-servers ta' Mera.",
     "modeUpdatedCloudTitle": "Biddilt għal cloud",
     "modeUpdatedCloudDescription": "Mera Protocol issa qed juża inferenza fuq cloud kriptata minn tarf sa tarf.",
     "settingUpdateFailedTitle": "L-aġġornament falla",
@@ -987,9 +987,9 @@
     "speedTitle": "Il-veloċità fuq dan it-telefon",
     "speedResetNote": "Ikkejjel matul l-aħħar sync tiegħek. Jitneħħa meta l-app terġa' tibda.",
     "bgRefreshTitle": "Tiġdid fl-isfond",
-    "bgRefreshCloudIos": "Mera jieħu artikli ġodda waqt li l-app tkun magħluqa u jibda jqassamhom għalik. It-telefon tiegħek jiddeċiedi meta dan isir. Jista' ma jaħdimx fil-Low Power Mode jew meta Background App Refresh ikun mitfi. Juża ftit batterija u data, u parti mill-qari ta' kuljum ta' Mera għalik. Dan ma jbiddilx il-Backup. Ma jinqasam xejn lil hinn minn dak li Mera diġà tuża meta l-app tkun miftuħa.",
-    "bgRefreshCloudAndroid": "Mera jieħu artikli ġodda waqt li l-app tkun magħluqa u jibda jqassamhom għalik. It-telefon tiegħek jiddeċiedi meta dan isir. Jista' ma jaħdimx meta Battery Saver ikun mixgħul. Juża ftit batterija u data, u parti mill-qari ta' kuljum ta' Mera għalik. Dan ma jbiddilx il-Backup. Ma jinqasam xejn lil hinn minn dak li Mera diġà tuża meta l-app tkun miftuħa.",
-    "bgRefreshOnDevice": "Mera jieħu artikli ġodda waqt li l-app tkun magħluqa. It-telefon tiegħek iqassamhom meta tiftaħ l-app. Juża ftit batterija u data. Dan ma jbiddilx il-Backup.",
+    "bgRefreshCloudIos": "Mera tieħu artikli ġodda waqt li l-app tkun magħluqa u tibda tqassamhom għalik. It-telefon tiegħek jiddeċiedi meta dan isir. Tista' ma taħdimx fil-Low Power Mode jew meta Background App Refresh ikun mitfi. Tuża ftit batterija u data, u parti mill-qari ta' kuljum ta' Mera għalik. Dan ma jbiddilx il-Backup. Ma jinqasam xejn lil hinn minn dak li Mera diġà tuża meta l-app tkun miftuħa.",
+    "bgRefreshCloudAndroid": "Mera tieħu artikli ġodda waqt li l-app tkun magħluqa u tibda tqassamhom għalik. It-telefon tiegħek jiddeċiedi meta dan isir. Tista' ma taħdimx meta Battery Saver ikun mixgħul. Tuża ftit batterija u data, u parti mill-qari ta' kuljum ta' Mera għalik. Dan ma jbiddilx il-Backup. Ma jinqasam xejn lil hinn minn dak li Mera diġà tuża meta l-app tkun miftuħa.",
+    "bgRefreshOnDevice": "Mera tieħu artikli ġodda waqt li l-app tkun magħluqa. It-telefon tiegħek iqassamhom meta tiftaħ l-app. Tuża ftit batterija u data. Dan ma jbiddilx il-Backup.",
     "cantRun": "Dan it-telefon ma jistax iħaddmu",
     "chatGroup": "Chat",
     "encrypted": "Kriptat. Mera ma tistax taqrah.",
@@ -1025,23 +1025,23 @@
     "speedRefused_few": "{{name}} irrifjuta {{count}} talbiet",
     "speedRefused_many": "{{name}} irrifjuta {{count}} talba",
     "speedRefused_other": "{{name}} irrifjuta {{count}} talba",
-    "modelsWaitingNative": "Mera juża Private cloud sakemm {{name}} jkun lest.",
+    "modelsWaitingNative": "Mera tuża Private cloud sakemm {{name}} jkun lest.",
     "relevanceTitle": "Mudell tar-rilevanza ta' Mera",
     "modelQueued": "Stenna biex jinżel",
     "deleteModelTitle": "Titħassar {{name}}?",
-    "deleteRelevanceBody": "Dan jneħħih ({{size}}) minn dan it-telefon. Mera juża Private cloud.",
+    "deleteRelevanceBody": "Dan jneħħih ({{size}}) minn dan it-telefon. Mera tuża Private cloud.",
     "nativeNeedsUpdate": "{{name}} jeħtieġ aġġornament tas-sistema. Ara l-aġġornamenti fis-settings.",
     "builtInReady": "Lest fuq dan it-telefon",
     "builtInRequirement": "{{name}} fuq dan it-telefon",
     "notesGroup": "Raġunijiet",
     "skipNotesTitle": "Aqbeż ir-raġunijiet",
-    "skipNotesHelp": "Mera jiklassifika l-aħbarijiet tiegħek mingħajr ma jikteb għalfejn kull artikolu jinsab fil-Feed tiegħek. Artikli ġodda jidhru aktar malajr.",
+    "skipNotesHelp": "Mera tiklassifika l-aħbarijiet tiegħek mingħajr ma tikteb għalfejn kull artikolu jinsab fil-Feed tiegħek. Artikli ġodda jidhru aktar malajr.",
     "fallbackNoticeTitle": "Mera juża Private cloud għalissa",
     "fallbackNoticeBody": "Fuq dan it-telefon mhux disponibbli issa. Iftaħ is-settings, imbagħad Mera Protocol, biex tara għalfejn.",
     "howRuns": "Kif jaħdem Mera",
     "helpLabel": "Dwar {{topic}}",
-    "inUseCloud": "Mera juża Private cloud sakemm dan ma jiġix issettjat.",
-    "onPhoneIntro": "Mera AI jaħdem fuq dan it-telefon, b'qari bla limitu.",
+    "inUseCloud": "Mera tuża Private cloud sakemm dan ma jiġix issettjat.",
+    "onPhoneIntro": "Mera AI taħdem fuq dan it-telefon, b'qari bla limitu.",
     "stepModelTitle": "Mera AI għal dan it-telefon",
     "stepOnTitle": "Ħaddem fuq dan it-telefon",
     "stepChatTitle": "Chat ta' Mera",
@@ -1051,14 +1051,14 @@
     "webSearchLine": "Biss il-kliem tat-tfittxija joħroġ mit-telefon tiegħek.",
     "helpWebSearchOff": "Itfi dan u l-chat ta' Mera ma tfittixx fuq il-web.",
     "skipNotesLine": "Artikli ġodda jidhru aktar malajr.",
-    "bgRefreshLine": "Jieħu artikli ġodda waqt li Mera tkun magħluqa.",
+    "bgRefreshLine": "Tieħu artikli ġodda waqt li Mera tkun magħluqa.",
     "cantRunHelpTitle": "Dak li Fuq dan it-telefon jeħtieġ",
-    "cantRunHelpIntro": "Fuq dan it-telefon jeħtieġ dan kollu. Mera jibqa' jaħdem fuq Private cloud.",
+    "cantRunHelpIntro": "Fuq dan it-telefon jeħtieġ dan kollu. Mera tibqa' taħdem fuq Private cloud.",
     "thisPhoneValue": "Dan it-telefon: {{value}}",
     "checkMet": "sodisfatt",
     "checkNotMet": "mhux sodisfatt",
-    "helpModesCloud": "Private cloud: Mera AI jaħdem fuq servers sikuri, kriptat, għalhekk Mera ma tistax taqra d-data tiegħek. Il-pjan tiegħek jiddetermina kemm Mera jaqra kuljum.",
-    "helpModesPhone": "Fuq dan it-telefon: Mera AI jaħdem fuq it-telefon tiegħek, u l-qari huwa bla limitu. L-aħbarijiet għadhom ejjin mis-servers ta' Mera. Dan qed fil-Beta.",
+    "helpModesCloud": "Private cloud: Mera AI taħdem fuq servers sikuri, kriptat, għalhekk Mera ma tistax taqra d-data tiegħek. Il-pjan tiegħek jiddetermina kemm Mera taqra kuljum.",
+    "helpModesPhone": "Fuq dan it-telefon: Mera AI taħdem fuq it-telefon tiegħek, u l-qari huwa bla limitu. L-aħbarijiet għadhom ejjin mis-servers ta' Mera. Dan qed fil-Beta.",
     "helpModesVerify": "Ivverifika l-attestazzjoni jiċċekkja l-firma ta' Intel fuq ir-rapport tal-cloud, u li d-data tiegħek hija kriptata għall-ċavetta f'dak ir-rapport.",
     "attestationCheckDeployedSoftware": "Proxy jaqbel mal-konfigurazzjoni pubblika ta' NEAR",
     "attestationDeployedSoftwareNotice": "Dan juri liema immaġni proxy NEAR jgħid li installa. Ma juriex x'jagħmel dak is-software bid-data tiegħek.",
@@ -1112,21 +1112,21 @@
     "clearHistoryTitle": "Ineħħi l-istorja tal-qari",
     "clearProfileHint": "Il-fatti tiegħek, it-temi tagħhom u l-postijiet salvati magħhom",
     "clearProfileTitle": "Ineħħi l-profil",
-    "deleteAccountHint": "Il-kont tiegħek u kull ma Mera jżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah fl-App Store jew Google Play. Dan ma jistax jitneħħa.",
+    "deleteAccountHint": "Il-kont tiegħek u kull ma Mera tżomm fuq dan it-telefon. Abbonament mill-ħanut jibqa' jaħdem sakemm tikkanċellah fl-App Store jew Google Play. Dan ma jistax jitneħħa.",
     "deleteGroup": "Ħassar",
     "exportHint": "L-aħħar 30 jum, bħala JSON",
-    "intro": "Agħmel kopja ta' dak li Mera jżomm fuq dan it-telefon, araħ x'hemm, ħudu miegħek, jew ħassru.",
+    "intro": "Agħmel kopja ta' dak li Mera jżomm fuq dan it-telefon, araħ x'hemm, ħu miegħek, jew ħassar.",
     "lookAndTake": "Ara u ħu",
     "askBeforeTopicDelete": "Staqsi qabel ma titħassar tema",
-    "askBeforeTopicDeleteHint": "Mera jistaqsik tikkonferma kull darba li titħassar tema minn wieħed mill-fatti tiegħek.",
+    "askBeforeTopicDeleteHint": "Mera tistaqsik tikkonferma kull darba li titħassar tema minn wieħed mill-fatti tiegħek.",
     "exportHistoryWindowNote_one": "Din l-esportazzjoni tkopri biss l-aħħar jum ta' qari. Dħul iktar antik jitħassar awtomatikament minn dan it-tagħmir u qatt ma nbagħat lis-servers ta' Mera.",
     "exportHistoryWindowNote_two": "Din l-esportazzjoni tkopri biss l-aħħar jumejn ta' qari. Dħul iktar antik jitħassar awtomatikament minn dan it-tagħmir u qatt ma nbagħat lis-servers ta' Mera.",
     "exportHistoryWindowNote_few": "Din l-esportazzjoni tkopri biss l-aħħar {{count}} ijiem ta' qari. Dħul iktar antik jitħassar awtomatikament minn dan it-tagħmir u qatt ma nbagħat lis-servers ta' Mera.",
     "exportHistoryWindowNote_many": "Din l-esportazzjoni tkopri biss l-aħħar {{count}} jum ta' qari. Dħul iktar antik jitħassar awtomatikament minn dan it-tagħmir u qatt ma nbagħat lis-servers ta' Mera.",
     "exportHistoryWindowNote_other": "Din l-esportazzjoni tkopri biss l-aħħar {{count}} ijiem ta' qari. Dħul iktar antik jitħassar awtomatikament minn dan it-tagħmir u qatt ma nbagħat lis-servers ta' Mera.",
     "meterTitle": "Id-data fuq dan it-telefon",
-    "meterLine": "Mera juża {{used}}. {{free}} liberi fuq dan it-telefon.",
-    "meterUsedOnly": "Mera juża {{used}}.",
+    "meterLine": "Mera tuża {{used}}. {{free}} liberi fuq dan it-telefon.",
+    "meterUsedOnly": "Mera tuża {{used}}.",
     "meterDatabase": "Artikoli u profil",
     "meterBackup": "Kopja ta' backup"
   },
@@ -1206,7 +1206,7 @@
     "accepted": "Aċċettat",
     "change": "Ibdel",
     "codeSavedHint": "Salvat. Ittokka Uri biex tarah għal darb'oħra.",
-    "finish": "Lesti s-setup",
+    "finish": "Lesti l-issettjar",
     "foundDate": "Backup minn {{date}}",
     "foundIn": "Sab f'{{place}}",
     "restoreBody": "Telefon ġdid? Erġa' ġib lura backup li għamilt qabel. Trid il-kodiċi ta' rkupru tiegħu.",
@@ -1265,7 +1265,7 @@
     "deleteFailedDescription": "Ma stajniex inneħħu l-fatt. Erġa' pprova.",
     "deleteFactTitle": "Ħassar il-fatt",
     "deleteFactConfirm": "Żgur li trid tħassar dan il-fatt?",
-    "deleteFactWarning": "Is-suġġetti tiegħu u l-aħbarijiet li sabu jmorru wkoll, u Mera jieqaf ifittex aħbarijiet dwaru.",
+    "deleteFactWarning": "Is-suġġetti tiegħu u l-aħbarijiet li sabu jmorru wkoll, u Mera tieqaf tfittex aħbarijiet dwaru.",
     "yesDelete": "Iva, ħassar",
     "addTopic": "Żid suġġett",
     "addTopicDescription": "Jekk jogħġbok daħħal is-suġġett li trid issegwi għal dan il-fatt. L-app issib aħbarijiet skont is-suġġett tiegħek u tifhem kif jorbot mal-fatt.",
@@ -1289,7 +1289,7 @@
     "accountRestrictedDescription": "Il-kont tiegħek ġie ristrett. Jekk jogħġbok ikkuntattja s-support.",
     "scoring": {
       "offline": {
-        "title": "Int offline",
+        "title": "Int mhux konness",
         "message": "Ma nistgħux naslu għas-server biex nagħżlu aħbarijiet għalik. Iċċekkja l-konnessjoni tiegħek: il-feed tiegħek jerġa' jaġġorna waħdu malli terġa' tkun online."
       },
       "server": {
@@ -1314,7 +1314,7 @@
     "failedServer": "Is-server tat-tniżżil kellu problema. Erġa' pprova aktar tard.",
     "failedDamaged": "It-tniżżil tkisser. Erġa' pprova.",
     "onDeviceReady": "Mera issa qed taħdem fuq dan it-telefon.",
-    "failedSpace": "Ma hemmx biżżejjed spazju fuq dan it-telefon. Ħelsu spazju u erġa' pprova.",
+    "failedSpace": "Ma hemmx biżżejjed spazju fuq dan it-telefon. Ħelles spazju u erġa' pprova.",
     "betaTitle": "{{title}} (Beta)",
     "relevanceDone": "Il-mudell tar-rilevanza ta' Mera jinsab fuq dan it-telefon."
   },
@@ -1762,7 +1762,7 @@
     "add": "Żid",
     "dismiss": "Aqbeż",
     "dismissedTitle": "Ma nżiditx",
-    "dismissedSummary": "Ebda ħaġa ma nħażnet. Għid lil Mera x'kont tfisser u jerġa' jipprova.",
+    "dismissedSummary": "Ebda ħaġa ma nħażnet. Għid lil Mera x'kont tfisser u terġa' tipprova.",
     "expired": "Dan ġej minn chat preċedenti, allura ma jistax jiġi miżjud issa.",
     "resolveBeforeContinuing": "Agħżel interpretazzjoni, jew agħfas Aqbeż, qabel ma tkompli.",
     "addAll": "Żid kollox ({{count}})",
@@ -1813,11 +1813,11 @@
   },
   "hygiene": {
     "notificationTitle": "Nindfu l-profil tiegħek?",
-    "notificationBody_one": "Mera sab {{count}} tindif għall-profil tiegħek.",
-    "notificationBody_two": "Mera sab {{count}} tindifiet għall-profil tiegħek.",
-    "notificationBody_few": "Mera sab {{count}} tindifiet għall-profil tiegħek.",
-    "notificationBody_many": "Mera sab {{count}} tindifiet għall-profil tiegħek.",
-    "notificationBody_other": "Mera sab {{count}} tindifiet għall-profil tiegħek.",
+    "notificationBody_one": "Mera sabet {{count}} tindif għall-profil tiegħek.",
+    "notificationBody_two": "Mera sabet {{count}} tindifiet għall-profil tiegħek.",
+    "notificationBody_few": "Mera sabet {{count}} tindifiet għall-profil tiegħek.",
+    "notificationBody_many": "Mera sabet {{count}} tindifiet għall-profil tiegħek.",
+    "notificationBody_other": "Mera sabet {{count}} tindifiet għall-profil tiegħek.",
     "reviewChip": "Irrevedi",
     "accept": "Aċċetta",
     "reject": "Ċaħad",
@@ -1847,7 +1847,7 @@
     "followInsteadDoneTitle": "Qed issegwi {{topic}}",
     "followInsteadDoneBody": "Artikoli ġodda jidhru fl-Istejjer segwiti.",
     "followInsteadNotificationTitle": "Stejjer biex issegwi",
-    "followInsteadNotificationBody": "Mera sab xi ħaġa li taqbel mal-Istejjer segwiti.",
+    "followInsteadNotificationBody": "Mera sabet xi ħaġa li taqbel mal-Istejjer segwiti.",
     "summary": {
       "duplicate": "{{fact}} jirrepeti {{other}}",
       "locationConflict": "{{fact}} u {{other}} isemmu postijiet differenti",
@@ -1878,7 +1878,7 @@
     "searchCountries": "Fittex pajjiżi",
     "noMatches": "Ma nstab ebda post li jaqbel",
     "searchUnavailable": "It-tfittxija mhix disponibbli bħalissa: erġa' pprova ftit aktar tard.",
-    "addManuallyCta": "Ma tistax issibu? Żidu manwalment",
+    "addManuallyCta": "Ma tistax issibu? Żid manwalment",
     "cityLabel": "Belt",
     "cityPlaceholder": "Ikteb l-isem ta' belt",
     "countryLabel": "Pajjiż",
@@ -1987,7 +1987,7 @@
   },
   "optimisationPlan": {
     "notificationTitle": "It-tiswija ta' kuljum tal-feed tiegħek hija lesta",
-    "notificationBody": "Mera ħarset lejn l-ogħġbijiet u d-dislikes tiegħek reċenti u ppreparat {{count}} aġġustamenti.",
+    "notificationBody": "Mera ħarset lejn l-ogħġbijiet u l-iġbid negattiv tiegħek reċenti u ppreparat {{count}} aġġustamenti.",
     "reviewChip": "Irrevedi l-pjan",
     "cardTitle": "Tiswija ta' kuljum tal-feed",
     "cardSubtitle": "Irrevedi l-bidliet u applika dawk li taqbel magħhom.",
@@ -2017,7 +2017,7 @@
     "forgotConfirm": "Idħol mill-ġdid",
     "setupTitle": "Agħżel PIN ta' 4 ċifri",
     "setupSubtitle": "Se tużah biex tiftaħ Mera fuq dan it-telefon.",
-    "confirmTitle": "Idħlu għal darb'oħra",
+    "confirmTitle": "Idħol għal darb'oħra",
     "mismatch": "Il-PIN ma kienux l-istess. Erġa' ibda.",
     "startOver": "Erġa' ibda"
   },
@@ -2049,7 +2049,7 @@
     "textSizeStepLarger": "Akbar",
     "sectionStartup": "Meta tiftaħ Mera",
     "startupTabA11y": "Tab tal-bidu, {{label}}",
-    "liteModeTitle": "Modalità lite",
+    "liteModeTitle": "Modalità ħafifa",
     "liteModeDescription": "Sfondi aktar kalmi u inqas effetti. Aktar faċli fuq telefons qodma u fuq il-batterija.",
     "appearanceDark": "Skur",
     "appearanceHint": "Jibda kif inhu stabbilit fuq it-telefon tiegħek. L-għażla tiegħek tibqa'.",
@@ -2309,8 +2309,8 @@
             }
           },
           "undo": {
-            "headline": "Undo dejjem hemm",
-            "body": "Kull bidla magħmula mill-feedback turi konferma qasira b'Undo ħdejha. Ittappja dak u jkun bħallikieku xejn ma ġara."
+            "headline": "Annulla dejjem hemm",
+            "body": "Kull bidla magħmula mill-feedback turi konferma qasira b'Annulla ħdejha. Ittappja dak u jkun bħallikieku xejn ma ġara."
           },
           "it-adds-up": {
             "headline": "Korrezzjonijiet żgħar jaqbżu l-kbar",
@@ -2375,7 +2375,7 @@
           },
           "pick-the-scope": {
             "headline": "Kemm għandu jkun wiesgħa?",
-            "body": "Mera joffri tliet jew erba' ambitu u int tagħfas wieħed. Xejn ma jiġi segwit sakemm ma tagħmel dan. Liema tagħżel għal kaž tal-qorti?",
+            "body": "Mera toffri tliet jew erba' ambitu u int tagħfas wieħed. Xejn ma jiġi segwit sakemm ma tagħmel dan. Liema tagħżel għal kaž tal-qorti?",
             "choose": {
               "narrow": {
                 "label": "Dan il-proċess biss",
@@ -2393,7 +2393,7 @@
           },
           "the-timeline": {
             "headline": "Tiġbor, ma tgħajjatx",
-            "body": "L-iżviluppi ġodda jinġabru fuq il-kronoloġija tal-istorja stess b'għadd żgħir bieża' bil-ħdejn. Jekk l-istorja tieqaf, Mera jgħid hekk minflok ma jaħtar aġġornament biex jimla l-ispazju."
+            "body": "L-iżviluppi ġodda jinġabru fuq il-kronoloġija tal-istorja stess b'għadd żgħir bieża' bil-ħdejn. Jekk l-istorja tieqaf, Mera tgħid hekk minflok ma taħtar aġġornament biex jimla l-ispazju."
           },
           "stop-following": {
             "headline": "It-twaqqif huwa taptap wieħed",
@@ -2408,12 +2408,12 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "B'mod deliberat mhux dwarek",
-            "body": "Dinja hija l-uniku post fejn Mera ma jużax il-profil tiegħek. Xejn hawn ma jiġi mqassam għalik, m'hemm l-ebda raġunijiet, u xejn ma jitgħallem minn dak li tiftaħ hawn. Dak biss li qed tippromwovi l-kmamar tal-aħbarijiet ta' kull pajjiż. Il-pubblikazzjoni murija għal kull storja, u l-ordni, jiddependu fuq il-lingua tiegħek u l-punteġġ tal-qari.",
+            "body": "Dinja hija l-uniku post fejn Mera ma tużax il-profil tiegħek. Xejn hawn ma jiġi mqassam għalik, m'hemm l-ebda raġunijiet, u xejn ma jitgħallem minn dak li tiftaħ hawn. Dak biss li qed tippromwovi l-kmamar tal-aħbarijiet ta' kull pajjiż. Il-pubblikazzjoni murija għal kull storja, u l-ordni, jiddependu fuq il-lingua tiegħek u l-punteġġ tal-qari.",
             "ask": "Għaliex Dinja mhijiex personalizzata?"
           },
           "the-chips": {
             "headline": "Paġna waħda għal kull pajjiż",
-            "body": "Mera jibni l-paġni għalik, u tista' tbiddilhom.",
+            "body": "Mera tibni l-paġni għalik, u tista' tbiddilhom.",
             "steps": {
               "0": "Dinja tiġi l-ewwel sakemm ma tbiddilhiex il-post.",
               "1": "Imbagħad il-pajjiż tiegħek stess u l-pajjiżi tal-postijiet tiegħek, u wara dawn, kull pajjiż li żidt int."
@@ -2557,7 +2557,7 @@
         "subtitle": "L-aktar mod malajr biex tbiddel kważi kollox.",
         "slides": {
           "where-mera-is": {
-            "headline": "Mera jinsab fuq kull paġna",
+            "headline": "Mera tinsab fuq kull paġna",
             "body": "Il-buttuna tonda ta' Mera fil-qiegħ fuq il-lemin tiftaħ il-chat, mill-paġna li tkun fiha.",
             "ask": "Fejn insib il-chat ma' Mera?"
           },
@@ -2570,13 +2570,13 @@
             "body": "Mingħajr kmandi, mingħajr sintassi. Ikklikkja ftit eżempji.",
             "steps": {
               "0": "Tgħidha b'mod sempliċi.",
-              "1": "Mera jara liema settings jfissru dan.",
+              "1": "Mera tara liema settings jfissru dan.",
               "2": "Int tikkonferma, jew le."
             },
             "reveal": {
               "less-of": {
                 "label": "\"Inqas football, jekk jogħġbok\"",
-                "text": "Mera jaqlibha f'suġġett imnaqqas u juri l-bidla qabel ma tiġi applikata xejn."
+                "text": "Mera taqlibha f'suġġett imnaqqas u turi l-bidla qabel ma tiġi applikata xejn."
               },
               "more-of": {
                 "label": "\"Bdejt insuq ir-rota\"",
@@ -2590,7 +2590,7 @@
           },
           "nothing-until-you-tap": {
             "headline": "Xejn ma jseħħ sakemm tikklikkja",
-            "body": "Meta Mera jiddeċiedi li xi ħaġa għandha tinbidel, jpoġġi l-bidla fuq karta u jieqaf. Allura x'jiġri jekk tikteb \"iva, agħmilha\" minflok tikklikkja l-karta?",
+            "body": "Meta Mera tiddeċiedi li xi ħaġa għandha tinbidel, tpoġġi l-bidla fuq karta u tieqaf. Allura x'jiġri jekk tikteb \"iva, agħmilha\" minflok tikklikkja l-karta?",
             "choose": {
               "applies-immediately": {
                 "label": "Tapplika l-bidla",
@@ -2605,16 +2605,16 @@
           },
           "written-down": {
             "headline": "Kull bidla tinkiteb",
-            "body": "Il-bidliet applikati jiġu rrekordjati b'kif kienu qabel, x'saru wara, u minn fejn ġew: chat, feedback, suġġeriment, jew int. Xejn li Mera jagħmel lill-profil tiegħek ma jibqa' moħbi."
+            "body": "Il-bidliet applikati jiġu rrekordjati b'kif kienu qabel, x'saru wara, u minn fejn ġew: chat, feedback, suġġeriment, jew int. Xejn li Mera tagħmel lill-profil tiegħek ma jibqa' moħbi."
           },
           "take-it-back": {
             "headline": "U ħafna minnu jista' jitneħħa",
             "body": "Biex tara r-rekord, iftaħ Settings, imbagħad Mera Protocol, imbagħad Log tal-bidliet tal-persona.",
             "beforeAfter": {
-              "before": "Bidla fil-piż, suġġett miżjud, jew filtru li tneħħa: dawn għandhom Revert li jerġa' jqiegħed kollox eżattament kif kien.",
-              "after": "Ftit minnhom ma jistgħux jiġu annullati u jgħidu dan: it-tneħħija ta' fatt waqt tindif, jew it-tneħħija ta' post, titfa' dak li kien ikun meħtieġ biex jerġa' jinġieb lura. Dawn jibqgħu fil-log mingħajr Revert viċin tagħhom."
+              "before": "Bidla fil-piż, suġġett miżjud, jew filtru li tneħħa: dawn għandhom Annulla li jerġa' jqiegħed kollox eżattament kif kien.",
+              "after": "Ftit minnhom ma jistgħux jiġu annullati u jgħidu dan: it-tneħħija ta' fatt waqt tindif, jew it-tneħħija ta' post, titfa' dak li kien ikun meħtieġ biex jerġa' jinġieb lura. Dawn jibqgħu fil-log mingħajr Annulla viċin tagħhom."
             },
-            "ask": "Kif nerġa' nneħħi xi ħaġa li Mera bidel fuq il-profil tiegħi?"
+            "ask": "Kif nerġa' nneħħi xi ħaġa li Mera bidlet fuq il-profil tiegħi?"
           }
         }
       },
@@ -2651,7 +2651,7 @@
           },
           "web-search": {
             "headline": "Tfittxija fuq il-web fil-chat",
-            "body": "Mixgħula b'mod awtomatiku. Meta tkun mixgħula, Mera jista' jfittex xi ħaġa waqt il-konversazzjoni. X'jitlaq mit-telefon tiegħek meta jagħmel dan?",
+            "body": "Mixgħula b'mod awtomatiku. Meta tkun mixgħula, Mera tista' tfittex xi ħaġa waqt il-konversazzjoni. X'jitlaq mit-telefon tiegħek meta jagħmel dan?",
             "choose": {
               "whole-question": {
                 "label": "Il-messaġġ sħiħ tiegħek",
@@ -2666,7 +2666,7 @@
           },
           "the-change-log": {
             "headline": "Il-log tal-bidliet hawn ukoll",
-            "body": "Log tal-bidliet tal-persona, fuq l-istess screen. Kull bidla fil-profil tiegħek f'ordni, l-aktar ġdida l-ewwel, b'Revert fuq dawk li jistgħu jitneħħew. Jekk il-feed tiegħek ġie mdaħħal f'post stramb, hawn tiskopri meta seħħ.",
+            "body": "Log tal-bidliet tal-persona, fuq l-istess screen. Kull bidla fil-profil tiegħek f'ordni, l-aktar ġdida l-ewwel, b'Annulla fuq dawk li jistgħu jitneħħew. Jekk il-feed tiegħek ġie mdaħħal f'post stramb, hawn tiskopri meta seħħ.",
             "ask": "Kif nara x'qed ibiddel il-profil tiegħi?"
           }
         }
@@ -2724,8 +2724,8 @@
             "body": "Hija verament qasira daqshekk.",
             "steps": {
               "0": "Tgħid ftit affarijiet veri dwar ħajtek.",
-              "1": "Mera jbiddilhom f'affarijiet li għandu jfittex.",
-              "2": "Jaqra l-aħbarijiet tal-ġurnata u jżomm dawk li jaffettwawk."
+              "1": "Mera tbiddilhom f'affarijiet li għandha tfittex.",
+              "2": "Taqra l-aħbarijiet tal-ġurnata u tżomm dawk li jaffettwawk."
             }
           },
           "matching": {
@@ -2748,7 +2748,7 @@
           },
           "begin": {
             "headline": "Lest meta int",
-            "body": "Mera se jistaqsik ftit affarijiet. M'hemm l-ebda tweġiba ħażina, u tista' tibdel kollox aktar tard."
+            "body": "Mera se tistaqsik ftit affarijiet. M'hemm l-ebda tweġiba ħażina, u tista' tibdel kollox aktar tard."
           }
         }
       }
@@ -3098,7 +3098,7 @@
     "emptyTitle": "Mera għadu ma jafx dwarek",
     "learnAbout": "Itgħallem x jidħol fil-profil tiegħek",
     "backToInterests": "Lura għall-Feed tiegħek",
-    "findingStories": "Mera qed ifittex stejjer għal dan il-fatt. L-ewwel wħud jidhru hawn f'ftit sekondi."
+    "findingStories": "Mera qed tfittex stejjer għal dan il-fatt. L-ewwel wħud jidhru hawn f'ftit sekondi."
   },
   "world": {
     "gathering": "Qed niġbor l-aħbarijiet tal-lum minn {{country}}. L-ewwel stejjer jidhru f'ftit sekondi.",
@@ -3111,7 +3111,7 @@
     },
     "search": {
       "placeholder": "Fittex l-aħbarijiet kollha",
-      "empty": "Fittex l-aħbarijiet li sab Mera fl-aħħar 48 siegħa.",
+      "empty": "Fittex l-aħbarijiet li sabet Mera fl-aħħar 48 siegħa.",
       "count_one": "{{count}} storja",
       "count_two": "{{count}} stejjer",
       "count_few": "{{count}} stejjer",
@@ -3120,7 +3120,7 @@
       "errorRetry": "Ma nistgħux infittxu issa.",
       "noMatch": "Ebda aħbar ma taqbel ma' dan fl-aħħar 48 siegħa.",
       "noMatchTry": "Iċċekkja l-ortografija, jew ipprova inqas kliem.",
-      "privacy": "Mera ma jorbotx it-tfittxijiet tiegħek mal-kont tiegħek."
+      "privacy": "Mera ma torbotx it-tfittxijiet tiegħek mal-kont tiegħek."
     },
     "explainer": {
       "window": "Il-bidla tal-ħin tgħid kemm lura tħares il-paġna: 6, 12, 24 jew 48 siegħa. Kull lista tgħodd biss l-artikli ppubblikati f'dik il-finestra.",
@@ -3153,7 +3153,7 @@
       "count_few": "{{count}} verifiki tal-fatti",
       "count_many": "{{count}} verifika tal-fatti",
       "count_other": "{{count}} verifiki tal-fatti",
-      "emptyBodyMenu": "Fuq kwalunkwe artikolu, iftaħ il-menu ••• u ikklikkja Verifika tal-fatti. Jew itlob lil Mera jivverifika dikjarazzjoni. Ir-riżultati jidhru hawn.",
+      "emptyBodyMenu": "Fuq kwalunkwe artikolu, iftaħ il-menu ••• u ikklikkja Verifika tal-fatti. Jew itlob lil Mera tivverifika dikjarazzjoni. Ir-riżultati jidhru hawn.",
       "learn": "Itgħallem dwar il-Verifiki tal-fatti",
       "new": "Ġdid",
       "checkedAge": "Ivverifikat {{age}}",
@@ -3290,7 +3290,7 @@
       "factsEmpty": "Għad xejn. Għid lil Mera dwar ħajtek u jidher hawn.",
       "placesEmpty": "Għad m'hemm l-ebda post",
       "addCity": "Żid belt",
-      "sourcesEmpty": "Ma tbiddel xejn. Mera jittratta kull sors bl-istess mod.",
+      "sourcesEmpty": "Ma tbiddel xejn. Mera tittratta kull sors bl-istess mod.",
       "adjusted_one": "{{count}} mibdul",
       "adjusted_two": "{{count}} mibdula",
       "adjusted_few": "{{count}} mibdula",
@@ -3321,12 +3321,12 @@
       "backupOff": "Backup mitfi",
       "backupOn": "Backup mixgħul",
       "developer": "Żviluppatur",
-      "developerHint": "Juri Observability u l-build fil-linja tal-verżjoni.",
+      "developerHint": "Juri Observability u l-bini fil-linja tal-verżjoni.",
       "developerMode": "Modalità tal-iżviluppatur",
       "developerOn": "Modalità tal-iżviluppatur mixgħula",
       "groupGeneral": "Ġenerali",
       "groupPrivacy": "Privatezza u sigurtà",
-      "observabilityHint": "Dak li fih id-database fuq it-telefon, għad-debugging",
+      "observabilityHint": "Dak li fih id-database fuq it-telefon, għat-tfittxija tal-iżbalji",
       "off": "Mitfi",
       "on": "Mixgħul",
       "onThisPhone": "Fuq dan it-telefon",
@@ -3534,7 +3534,7 @@
     "screenTitle": "Algoritmu tal-Feed",
     "intro": "Agħżel kif storjiet ġodda jidħlu fil-Feed tiegħek. Wara bidla, il-Feed tiegħek jibda mill-bidu.",
     "autoTitle": "Żid storjiet ġodda hekk kif jaslu",
-    "autoHint": "Fuq: storjiet ġodda jidħlu fil-Feed taħt dak li qed taqra. Mitfi: jistennew sakemm tikklikkja l-buttuna tal-istorjiet ġodda jew tagħmel refresh."
+    "autoHint": "Fuq: storjiet ġodda jidħlu fil-Feed taħt dak li qed taqra. Mitfi: jistennew sakemm tikklikkja l-buttuna tal-istorjiet ġodda jew terġa' tgħabbi l-Feed."
   },
   "browser": {
     "close": "Agħlaq",

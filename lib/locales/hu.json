@@ -1206,9 +1206,9 @@
   },
   "chat": {
     "startingChat": "Csevegés indítása...",
-    "loadingModel": "AI-modell betöltése...",
-    "loadingModelProgress": "AI-modell betöltése... {{percent}}%",
-    "reloadingModel": "AI-modell újratöltése... {{percent}}%",
+    "loadingModel": "MI-modell betöltése...",
+    "loadingModelProgress": "MI-modell betöltése... {{percent}}%",
+    "reloadingModel": "MI-modell újratöltése... {{percent}}%",
     "inferenceError": "Most nem tudunk kapcsolódni a Mera következtetési szolgáltatásához. Próbáld újra egy kis idő múlva.",
     "send": "Küldés",
     "streamingLabels": {
@@ -1238,7 +1238,7 @@
     "stopped": "Leállítva",
     "replyLeakFallback": "Értem. Szeretnél még valamit hozzáadni?",
     "replyProcessFallback": "Sajnálom, nem sikerült feldolgozni. Megismételnéd?",
-    "cloudOnlyNotice": "Ehhez a Mera privát felhője kell. A Beállításokban, a Mera Protocol alatt válthatsz.",
+    "cloudOnlyNotice": "Ehhez a Mera privát felhője kell. A Beállításokban, a Mera protokoll alatt válthatsz.",
     "onDeviceBetaNote": "Ez a telefonon futó verzió béta, ezért a válaszok lassabbak vagy kevésbé pontosak lehetnek.",
     "statusWarming": "Felmelegítés",
     "statusReady": "Kész",
@@ -1693,7 +1693,7 @@
     "appliedTitle": "Tisztítás alkalmazva",
     "appliedBody": "A profilod rendbe lett téve. A változásnaplóban átnézheted.",
     "applyFailedTitle": "A tisztítást nem sikerült alkalmazni",
-    "applyFailedBody": "Kérjük, próbáld újra később.",
+    "applyFailedBody": "Kérlek, próbáld újra később.",
     "effectLocationConflict": "Megtartja az újabb helyet, a régebbit eltávolítja.",
     "keepBoth": "Mindkettő megtartása",
     "merge": "Egyesítés",
@@ -2198,35 +2198,35 @@
           },
           "what-we-keep": {
             "headline": "Amit megtartunk",
-            "body": "Melyik csomagon van. Napi bontásban az Önnek küldött cikkek száma, hogy mennyi titkosított szöveget küldött a Mera az Ön számára feldolgozásra és hány kérésben (magát a szöveget soha nem), mikor érte el a csomagja napi olvasási keretét, és mely napokon használta a Mera-t, ezt 90 napig őrizzük. Az értesítési időpontjai, a nyelve és a feldolgozási beállítása. A Mera csapatának feltett kérdésekre adott válaszai. Egy bejelentkezési nyilvántartás ehhez a telefonhoz, amelyet a fiókjával együtt törlünk. A témanevek csak a szövegük alapján vannak gyorsítótárazva, anélkül hogy bármi rögzítené, ki kérte őket, és tizennégy nap használaton kívüliség után törlődnek.",
+            "body": "Melyik csomagon vagy. Napi bontásban a neked küldött cikkek száma, hogy mennyi titkosított szöveget küldött a Mera a számodra feldolgozásra és hány kérésben (magát a szöveget soha nem), mikor érte el a csomagod napi olvasási keretét, és mely napokon használta a Mera-t, ezt 90 napig őrizzük. Az értesítési időpontjai, a nyelve és a feldolgozási beállítása. A Mera csapatának feltett kérdésekre adott válaszai. Egy bejelentkezési nyilvántartás ehhez a telefonhoz, amelyet a fiókjával együtt törlünk. A témanevek csak a szövegük alapján vannak gyorsítótárazva, anélkül hogy bármi rögzítené, ki kérte őket, és tizennégy nap használaton kívüliség után törlődnek.",
             "ask": "Mit tárol rólam a Mera a szervereken?"
           }
         }
       },
       "following": {
         "title": "Egy történet követése",
-        "subtitle": "Tartsa szem előtt egy történet alakulását.",
+        "subtitle": "Tartsd szem előtt egy történet alakulását.",
         "slides": {
           "what-it-is": {
             "headline": "Minden más, ami érdekli",
-            "body": "Egy csapat, egy művész, egy választás, egy vihar. Kövesse egyszer, és az új cikkek egy helyen gyűlnek össze. A követés ingyenes és korlátlan, és a követett történeteket egyetlen MI sem olvassa."
+            "body": "Egy csapat, egy művész, egy választás, egy vihar. Kövesd egyszer, és az új cikkek egy helyen gyűlnek össze. A követés ingyenes és korlátlan, és a követett történeteket egyetlen MI sem olvassa."
           },
           "two-ways-in": {
-            "headline": "Kétféleképpen kezdheti",
+            "headline": "Kétféleképpen kezdheted",
             "body": "Mindkettő ugyanoda vezet.",
             "steps": {
-              "0": "Egy cikknél nyissa meg a ••• menüt, és koppintson a Történet követése gombra.",
-              "1": "Vagy koppintson a Mera gombra, és mondja el, mit szeretne figyelemmel kísérni."
+              "0": "Egy cikknél nyisd meg a ••• menüt, és koppints a Történet követése gombra.",
+              "1": "Vagy koppints a Mera gombra, és mondd el, mit szeretnél figyelemmel kísérni."
             },
             "ask": "Hogyan követhetek egy történetet?"
           },
           "pick-the-scope": {
             "headline": "Milyen széles legyen?",
-            "body": "A Mera három vagy négy terjedelmet kínál, és egyet kiválaszthat. Addig semmi nem kerül követésre, amíg ezt meg nem teszi. Melyiket választaná egy bírósági ügyhöz?",
+            "body": "A Mera három vagy négy terjedelmet kínál, és egyet kiválaszthatsz. Addig semmi nem kerül követésre, amíg ezt meg nem teszed. Melyiket választanád egy bírósági ügyhöz?",
             "choose": {
               "narrow": {
                 "label": "Csak ez a per",
-                "feedback": "Szűk és csendes. Csak az ítéletet kapja meg, egyebet alig."
+                "feedback": "Szűk és csendes. Csak az ítéletet kapod meg, egyebet alig."
               },
               "medium": {
                 "label": "Ez a per és a körülötte lévő fellebbezések",
@@ -2244,7 +2244,7 @@
           },
           "stop-following": {
             "headline": "A leállítás egy koppintás",
-            "body": "Nyissa meg a történetet, és állítsa le a követést. A gyűjtött idővonal ezzel együtt törlődik, ezért ha csak szünetet akart, érdemes tudni, hogy ez törlés, nem szünet.",
+            "body": "Nyisd meg a történetet, és állítsd le a követést. A gyűjtött idővonal ezzel együtt törlődik, ezért ha csak szünetet akartál, érdemes tudni, hogy ez törlés, nem szünet.",
             "ask": "Mi lesz az idővonallal, ha leállítom a történet követését?"
           }
         }
@@ -2255,32 +2255,32 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Szándékosan nem rólad szól",
-            "body": "A Világ az egyetlen hely, ahol a Mera nem használja az Ön profilját. Itt semmi nincs Önre pontozva, nincsenek indokok, és nem tanul abból, amit itt megnyit. Csak azt mutatja, hogy az egyes országok szerkesztőségei mivel nyitnak. Minden történetnél a megjelenő kiadó és a sorrend a nyelvétől és az olvasási pontszámtól függ.",
+            "body": "A Világ az egyetlen hely, ahol a Mera nem használja a profilodat. Itt semmi nincs rád pontozva, nincsenek indokok, és nem tanul abból, amit itt megnyitsz. Csak azt mutatja, hogy az egyes országok szerkesztőségei mivel nyitnak. Minden történetnél a megjelenő kiadó és a sorrend a nyelvedtől és az olvasási pontszámtól függ.",
             "ask": "Miért nem személyre szabott a Világ?"
           },
           "the-chips": {
             "headline": "Egy oldal országonként",
-            "body": "A Mera elkészíti Önnek az oldalakat, és Ön módosíthatja őket.",
+            "body": "A Mera elkészíti neked az oldalakat, és módosíthatod őket.",
             "steps": {
-              "0": "A Világ jön először, hacsak nem helyezi máshová.",
-              "1": "Utána az Ön saját országa és a helyei országai következnek, majd minden általa hozzáadott ország."
+              "0": "A Világ jön először, hacsak nem helyezed máshová.",
+              "1": "Utána a saját országod és a helyeid országai következnek, majd minden általad hozzáadott ország."
             }
           },
           "the-plus-chip": {
             "headline": "Ország hozzáadása",
-            "body": "Hol adhat hozzá egy országot a Világhoz?",
+            "body": "Hol adhatsz hozzá egy országot a Világhoz?",
             "choose": {
               "places": {
-                "label": "Az Ön helyei",
-                "feedback": "A helyei maguktól hozzáadják az országaikat. Bármely más országhoz nyomja meg hosszan a Világ fejlécében lévő oldalnevet."
+                "label": "A helyeid",
+                "feedback": "A helyei maguktól hozzáadják az országaikat. Bármely más országhoz nyomd meg hosszan a Világ fejlécében lévő oldalnevet."
               },
               "sources": {
                 "label": "Hosszú koppintás a Világ oldalnevén",
-                "feedback": "Helyes. Nyomja meg hosszan az oldalnevet, keressen rá az országra, és adja hozzá."
+                "feedback": "Helyes. Nyomd meg hosszan az oldalnevet, keress rá az országra, és add hozzá."
               },
               "settings": {
                 "label": "Beállítások",
-                "feedback": "Nem. A Beállítások az Ön fül egyik oldala, az országok nincsenek ott."
+                "feedback": "Nem. A Beállítások a Te fül egyik oldala, az országok nincsenek ott."
               }
             }
           },
@@ -2290,7 +2290,7 @@
           },
           "hide-a-chip": {
             "headline": "Túl sok ország",
-            "body": "Nyomja meg hosszan az oldalnevet, majd koppintson az egyik ország melletti x-re, hogy elrejtse az oldalát. Ha az ország az egyik helyéből származik, a hely megmarad a profiljában, és csak az oldal tűnik el.",
+            "body": "Nyomd meg hosszan az oldalnevet, majd koppints az egyik ország melletti x-re, hogy elrejtsd az oldalát. Ha az ország az egyik helyedből származik, a hely megmarad a profilodban, és csak az oldal tűnik el.",
             "ask": "Hogyan távolíthatok el egy országoldalt a Világból?"
           }
         }
@@ -2303,14 +2303,14 @@
             "headline": "Hol vannak a források",
             "body": "Egy képernyő minden kiválasztott kiadónak.",
             "steps": {
-              "0": "Az Ön fül, majd a Források.",
+              "0": "A Te fül, majd a Források.",
               "1": "A „Nem előnyben részesített” egy cikk ••• menüjében azonnal érvénybe lép, a Visszavonás gombbal, a kiadó pedig ezután a Forrásokban jelenik meg."
             },
             "ask": "Hol kezelhetem, mely forrásokat látom?"
           },
           "the-two-badges": {
             "headline": "Csak két jelvény létezik",
-            "body": "Koppintson mindegyikre, hogy lássa, mit jelent, és mit nem jelent a hiánya.",
+            "body": "Koppints mindegyikre, hogy lásd, mit jelent, és mit nem jelent a hiánya.",
             "reveal": {
               "government": {
                 "label": "Kormányzati forrás",
@@ -2328,16 +2328,16 @@
           },
           "arrows-on-a-publisher": {
             "headline": "Csillagozzon meg egy kiadót",
-            "body": "Nyisson meg egy országot, és minden kiadónál van egy csillag. A csillag feljebb viszi a hírfolyamában.",
+            "body": "Nyiss meg egy országot, és minden kiadónál van egy csillag. A csillag feljebb viszi a hírfolyamában.",
             "ask": "Mi a különbség az Előnyben részesített és a Nem előnyben részesített között?"
           },
           "mute-is-not-a-downrank": {
             "headline": "A nem előnyben részesített elrejti a hírfolyamából",
-            "body": "Ha egy kiadót Nem előnyben részesítettként jelöl meg, a cikkei kikerülnek a hírfolyamából. A Világ és a kapcsolódó történetek továbbra is megmutathatják őket. Koppintson mindegyik kártyára, és tegye a helyére.",
+            "body": "Ha egy kiadót Nem előnyben részesítettként jelölsz meg, a cikkei kikerülnek a hírfolyamából. A Világ és a kapcsolódó történetek továbbra is megmutathatják őket. Koppints mindegyik kártyára, és tedd a helyére.",
             "steps": {
               "0": "Csillag: feljebb jelenik meg.",
               "1": "Nem előnyben részesített: elrejtve a hírfolyamából.",
-              "2": "Bármelyiket törölheti a Forrásoknál."
+              "2": "Bármelyiket törölheted a Forrásoknál."
             },
             "sort": {
               "buckets": {
@@ -2358,11 +2358,11 @@
         "slides": {
           "three-shelves": {
             "headline": "Három polc egy képernyőn",
-            "body": "A Nem érdekel képernyőn minden megtalálható, amit visszatartani kért a Mera-tól.",
+            "body": "A Nem érdekel képernyőn minden megtalálható, amit visszatartani kértél a Mera-tól.",
             "steps": {
-              "0": "Szavak és dolgok, amelyeket elrejtett.",
+              "0": "Szavak és dolgok, amelyeket elrejtettél.",
               "1": "Témák, amelyekből kevesebbet lát.",
-              "2": "Források, amelyeket Nem előnyben részesítettként jelölt meg."
+              "2": "Források, amelyeket Nem előnyben részesítettként jelöltél meg."
             },
             "ask": "Hol láthatom az összes kiszűrt dolgot?"
           },
@@ -2372,28 +2372,28 @@
           },
           "made-from-a-story": {
             "headline": "Honnan jönnek a pontos szűrők",
-            "body": "Szeretné nem hallani egy bizonyos helyről. Mi működik valóban?",
+            "body": "Szeretnéd nem hallani egy bizonyos helyről. Mi működik valóban?",
             "choose": {
               "type-it": {
                 "label": "Írja be a helynevet a szűrő képernyőn",
                 "feedback": "Ez szavakként tárolódik, nem helyként. Hasznos, de lazább, mint szándékozta."
               },
               "from-an-article": {
-                "label": "Mondja el egy olyan cikkről, amelyet épp néz",
-                "feedback": "Igen. Mondja el a Mera-nak a csevegésben, vagy használja a visszajelző kártyát magán a történeten. A szűrő a történet valódi helyéből készül, ezért pontosan illeszkedik."
+                "label": "Mondd el egy olyan cikkről, amelyet épp nézel",
+                "feedback": "Igen. Mondd el a Mera-nak a csevegésben, vagy használd a visszajelző kártyát magán a történeten. A szűrő a történet valódi helyéből készül, ezért pontosan illeszkedik."
               }
             }
           },
           "typed-is-words-only": {
             "headline": "A begépelt szűrők szavak",
-            "body": "Kézzel is hozzáadhat egyet, és valóban hasznos: egy kifejezést elkap bárhol, ahol felbukkan. Helyet vagy forrást nem lehet belőle csinálni, mert az Ön által beírt név szinte soha nem egyezne pontosan a tárolttal."
+            "body": "Kézzel is hozzáadhatsz egyet, és valóban hasznos: egy kifejezést elkap bárhol, ahol felbukkan. Helyet vagy forrást nem lehet belőle csinálni, mert a te általad beírt név szinte soha nem egyezne pontosan a tárolttal."
           },
           "soft-fades-hard-stays": {
             "headline": "Van, ami elhalványul, van, ami marad",
             "body": "Ez azon múlik, mennyire határozottan mondta, nem azon, honnan származik.",
             "beforeAfter": {
               "before": "A lágy szűrő, „kicsit kevesebb ebből”, harminc nap után háttérbe lép. Az ízlés változik.",
-              "after": "A kemény szűrő (a kemény kapcsoló, amikor kézzel ad hozzá szűrőt, vagy egy forrást némít el) egyáltalán nem jár le, és addig marad, amíg Ön maga el nem távolítja."
+              "after": "A kemény szűrő (a kemény kapcsoló, amikor kézzel adsz hozzá szűrőt, vagy egy forrást némítasz el) egyáltalán nem jár le, és addig marad, amíg te magad el nem távolítod."
             },
             "ask": "Visszajönnek valaha azok, amiket kiszűrök?"
           }
@@ -2405,7 +2405,7 @@
         "slides": {
           "where-mera-is": {
             "headline": "A Mera minden oldalon ott van",
-            "body": "A jobb alsó sarokban lévő kerek Mera gomb megnyitja a csevegést, attól az oldaltól kezdve, ahol éppen jár.",
+            "body": "A jobb alsó sarokban lévő kerek Mera gomb megnyitja a csevegést, attól az oldaltól kezdve, ahol éppen jársz.",
             "ask": "Hol találom a chatet Mera-val?"
           },
           "ask-what-it-knows": {
@@ -2883,7 +2883,7 @@
     "notPreferHint": "Elrejti a cikkeit a hírfolyamából",
     "includedWith": "Benne van a(z) {{country}} csomagban",
     "includedWithA11y": "Előnyben részesítve, benne van a(z) {{country}} csomagban",
-    "includedWithHelp": "Benne van a(z) {{country}} csomagban. A módosításhoz távolítsa el a(z) {{country}} elemet a Források menüben.",
+    "includedWithHelp": "Benne van a(z) {{country}} csomagban. A módosításhoz távolítsd el a(z) {{country}} elemet a Források menüben.",
     "readingScore": "Telefonos olvashatósági pontszám: {{score}}/100",
     "readingScoreA11y": "Telefonos olvashatósági pontszám: {{score}} a 100-ból",
     "readingScoreHint": "Megnyitja a jelentést a mera.news oldalon, angolul."
@@ -2898,37 +2898,37 @@
     "pillA11y": "{{label}}, {{index}}. a(z) {{count}}-ból",
     "pillNewA11y": "{{label}}, új frissítések, {{index}}. a(z) {{count}}-ból",
     "arrange": {
-      "hint": "Húzza a sorrend módosításához. Az első oldalon nyílik meg a(z) {{tab}}.",
+      "hint": "Húzd a sorrend módosításához. Az első oldalon nyílik meg a(z) {{tab}}.",
       "moveEarlier": "Mozgatás előre",
       "moveLater": "Mozgatás hátra",
       "saved": "Sorrend mentve",
       "removeA11y": "{{name}} eltávolítása",
-      "addPlaceholder": "Adjon hozzá egy országot",
+      "addPlaceholder": "Adj hozzá egy országot",
       "add": "Hozzáadás",
       "addA11y": "{{name}} hozzáadása",
       "noMatch": "Nincs találat a(z) {{query}} kifejezésre"
     },
     "explainerA11y": "Tudnivalók erről: {{page}}",
-    "learnMore": "Tudjon meg többet",
+    "learnMore": "Tudj meg többet",
     "tabNewA11y": "{{label}}, új frissítések"
   },
   "feedShortcuts": {
     "header": "Amíg a Mera olvas",
-    "world1": "Nézze meg, mi történik most a világban",
+    "world1": "Nézd meg, mi történik most a világban",
     "world2": "A legfontosabb történetek most, mindenki számára ugyanazok",
     "country1": "Ma a legfontosabb címek {{country}} országban",
     "country2": "A legfontosabb történetek most {{country}} országban",
-    "saved1": "Olvassa el későbbre mentett cikkét",
-    "saved2": "Olvassa el, amit későbbre félretett",
-    "stories1": "Nézze meg, mi új a követett történetekben",
-    "stories2": "Pótolja be a követett történeteket",
-    "storiesInvite": "Kövessen egy történetet, hogy lépést tudjon tartani",
+    "saved1": "Olvasd el későbbre mentett cikkedet",
+    "saved2": "Olvasd el, amit későbbre félretettél",
+    "stories1": "Nézd meg, mi új a követett történetekben",
+    "stories2": "Pótold be a követett történeteket",
+    "storiesInvite": "Kövess egy történetet, hogy lépést tudj tartani",
     "tutorials": "Oktatóanyagok",
-    "tutorials1": "Nézze meg, hogyan működik a Mera pár rövid diával"
+    "tutorials1": "Nézd meg, hogyan működik a Mera pár rövid diával"
   },
   "interests": {
-    "emptyTitle": "A Mera még nem ismeri Önt",
-    "learnAbout": "Tudja meg, mi kerül a profiljába",
+    "emptyTitle": "A Mera még nem ismer téged",
+    "learnAbout": "Tudd meg, mi kerül a profilodba",
     "backToInterests": "Vissza a hírfolyamhoz",
     "findingStories": "A Mera történeteket keres ehhez a tényhez. Az első találatok néhány másodpercen belül megjelennek itt."
   },
@@ -2939,29 +2939,29 @@
     "showWider": "48 óra megjelenítése",
     "offline": "Nincs internetkapcsolat. A világoldalakhoz és a kereséshez kapcsolat szükséges.",
     "arrange": {
-      "placesNote": "A(z) {{country}} a helyei közül származik. Eltávolítása elrejti az oldalát, a helyei viszont megmaradnak. Ide keresve visszahozhatja."
+      "placesNote": "A(z) {{country}} a helyei közül származik. Eltávolítása elrejti az oldalát, a helyei viszont megmaradnak. Ide keresve visszahozhatod."
     },
     "search": {
       "placeholder": "Keresés minden hír között",
-      "empty": "Keressen a Mera által az elmúlt 48 órában talált hírek között.",
+      "empty": "Keress a Mera által az elmúlt 48 órában talált hírek között.",
       "count_one": "{{count}} történet",
       "count_other": "{{count}} történet",
       "errorRetry": "Most nem lehet keresni.",
       "noMatch": "Az elmúlt 48 órában nincs ilyen hír.",
-      "noMatchTry": "Ellenőrizze a helyesírást, vagy próbáljon kevesebb szóval.",
+      "noMatchTry": "Ellenőrizd a helyesírást, vagy próbálj kevesebb szóval.",
       "privacy": "A Mera nem köti a keresési előzményeit a fiókjához."
     },
     "explainer": {
       "window": "Az időkapcsoló azt állítja be, hogy az oldal milyen messzire néz vissza: 6, 12, 24 vagy 48 órára. Minden lista csak az adott időablakon belül megjelent cikkeket számolja.",
       "justMath": "Csak számítás, és nincs MI, amely rangsorolná ezt az oldalt. Mindenki ugyanazokat a történeteket látja. Az egyes történeteknél megjelenő kiadó és a sorrend a nyelvétől és az olvashatósági pontszámtól függ. Minden más jelentés a Kapcsolódó tudósítások alatt található."
     },
-    "homeRow": "Szeretne híreket ott, ahol él?"
+    "homeRow": "Szeretnél híreket ott, ahol élsz?"
   },
   "library": {
     "saved": {
       "export": "Exportálás",
-      "emptyBody": "Koppintson bármely cikk könyvjelzőjére, hogy itt tárolja. A mentett cikkek addig maradnak ezen a telefonon, amíg el nem távolítja őket.",
-      "learn": "Tudjon meg többet a Mentettekről",
+      "emptyBody": "Koppints bármely cikk könyvjelzőjére, hogy itt tárold. A mentett cikkek addig maradnak ezen a telefonon, amíg el nem távolítod őket.",
+      "learn": "Tudj meg többet a Mentettekről",
       "readLater": "Későbbi olvasás",
       "archive": "Archívum",
       "groupTitle": "Csoportosítás",
@@ -2971,7 +2971,7 @@
       "groupNoPriority": "Nincs prioritás",
       "groupOther": "Egyéb",
       "emptyArchiveTitle": "Még nincs archivált elem",
-      "emptyArchiveBody": "Koppintson egy mentett cikk könyvjelzőjére, és válassza az Archívum lehetőséget, vagy használja a ••• menüt. Az archivált cikkek addig maradnak ezen a telefonon, amíg el nem távolítja őket.",
+      "emptyArchiveBody": "Koppints egy mentett cikk könyvjelzőjére, és válaszd az Archívum lehetőséget, vagy használd a ••• menüt. Az archivált cikkek addig maradnak ezen a telefonon, amíg el nem távolítod őket.",
       "openArchive": "Archívum megnyitása"
     },
     "checks": {
@@ -2979,8 +2979,8 @@
       "checking": "Ezt tényellenőrzőkkel ellenőrizzük",
       "count_one": "{{count}} tényellenőrzés",
       "count_other": "{{count}} tényellenőrzés",
-      "emptyBodyMenu": "Bármely cikknél nyissa meg a ••• menüt, és koppintson a Tényellenőrzés lehetőségre. Vagy kérje a Mera segítségét egy állítás ellenőrzéséhez. Az eredmények itt jelennek meg.",
-      "learn": "Tudjon meg többet a Tényellenőrzésekről",
+      "emptyBodyMenu": "Bármely cikknél nyisd meg a ••• menüt, és koppints a Tényellenőrzés lehetőségre. Vagy kérd a Mera segítségét egy állítás ellenőrzéséhez. Az eredmények itt jelennek meg.",
+      "learn": "Tudj meg többet a Tényellenőrzésekről",
       "new": "Új",
       "checkedAge": "Ellenőrizve: {{age}}",
       "askedAge": "Kérdezve: {{age}}",

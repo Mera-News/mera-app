@@ -72,7 +72,7 @@
     "contactSupport": "Fala con atención ao cliente"
   },
   "subscription": {
-    "viewPlans": "Ver plans",
+    "viewPlans": "Ver planes",
     "managePlan": "Xestionar plan",
     "activatedTitle": "{{plan}} está activo",
     "activatedBody": "O teu feed personalizado, o panel, as historias seguidas e o chat están listos.",
@@ -140,26 +140,26 @@
       "stages": {
         "fetching": {
           "headlines": [
-            "Buscando os artigos de hoxe no seu teléfono…",
-            "Preparando as noticias de hoxe para vostede…"
+            "Buscando os artigos de hoxe no teu teléfono…",
+            "Preparando as noticias de hoxe para ti…"
           ],
-          "amberSubline": "Manteña esta pantalla aberta, por favor."
+          "amberSubline": "Mantén esta pantalla aberta, por favor."
         },
         "downloading": {
           "headlines": [
-            "Descargando os artigos de hoxe no seu teléfono.",
-            "Os artigos chegan primeiro ao seu teléfono, antes de escoller nada para vostede."
+            "Descargando os artigos de hoxe no teu teléfono.",
+            "Os artigos chegan primeiro ao teu teléfono, antes de escoller nada para ti."
           ]
         },
         "grouping": {
           "headlines": [
             "A mesma noticia adoita aparecer en dúas ducias de sitios ao mesmo tempo.",
-            "Escollendo unha versión de cada noticia para que o seu feed non sexa repetitivo."
+            "Escollendo unha versión de cada noticia para que o teu feed non sexa repetitivo."
           ]
         },
         "preparing": {
           "headlines": [
-            "Ordenando o seu feed.",
+            "Ordenando o teu feed.",
             "Case listo. As primeiras tarxetas aparecerán sozas."
           ]
         }
@@ -169,7 +169,7 @@
         "downloading": "Descargando artigos",
         "grouping": "Agrupando noticias duplicadas",
         "analysing": "Analizando a relevancia",
-        "summarising": "Escribindo os seus motivos",
+        "summarising": "Escribindo os teus motivos",
         "preparing": "Preparando o seu feed"
       },
       "downloadProgress": "{{done}} de {{total}} artigos descargados",
@@ -177,16 +177,16 @@
         "ready": "{{ready}} de {{total}} lotes de análise rematados"
       },
       "stageA11y": "Paso {{index}} de {{total}}: {{name}}",
-      "readingProgress": "Lendo {{done}} de {{total}} para vostede",
+      "readingProgress": "Lendo {{done}} de {{total}} para ti",
       "onDeviceReading": "Mera está lendo as noticias neste teléfono.",
       "writingReasons": "Escribindo unha nota breve para cada noticia relevante."
     },
     "syncToast": {
       "relevanceTitle": "Calculando a relevancia",
-      "reasonsTitle": "Escribindo os motivos para vostede",
-      "onDeviceTitle": "Puntuando no seu teléfono",
+      "reasonsTitle": "Escribindo os motivos para ti",
+      "onDeviceTitle": "Puntuando no teu teléfono",
       "completedTitle": "Todo listo",
-      "completedMessage": "O seu feed está listo"
+      "completedMessage": "O teu feed está listo"
     },
     "analysingProgress": "Analizando {{done}} de {{total}} artigos",
     "statsPublishedPending_one": "{{formatted}} artigo publicouse nas últimas 24 horas.",
@@ -195,9 +195,9 @@
     "statsPublished_one": "{{formatted}} artigo publicouse nas últimas 24 horas,",
     "statsPublished_many": "{{formatted}} de artigos publicáronse nas últimas 24 horas,",
     "statsPublished_other": "{{formatted}} artigos publicáronse nas últimas 24 horas,",
-    "statsAnalysed_one": "{{formatted}} foi analizado para vostede,",
-    "statsAnalysed_many": "{{formatted}} de artigos foron analizados para vostede,",
-    "statsAnalysed_other": "{{formatted}} artigos foron analizados para vostede,",
+    "statsAnalysed_one": "{{formatted}} foi analizado para ti,",
+    "statsAnalysed_many": "{{formatted}} de artigos foron analizados para ti,",
+    "statsAnalysed_other": "{{formatted}} artigos foron analizados para ti,",
     "statsRead_one": "e vostede leu {{formatted}}.",
     "statsRead_many": "e vostede leu {{formatted}}.",
     "statsRead_other": "e vostede leu {{formatted}}.",
@@ -205,21 +205,21 @@
     "reasonWritingA11y": "escribindo o motivo",
     "findingStories": "Buscando as súas noticias",
     "findingStoriesBody": "Aparecen aquí en canto estean listas",
-    "processingOffline": "Está sen conexión. As súas noticias chegarán cando volva conectarse.",
-    "forYouTitle": "Para vostede",
+    "processingOffline": "Está sen conexión. As túas noticias chegarán cando volvas conectarte.",
+    "forYouTitle": "Para ti",
     "newStoriesBelowA11y": "Novas noticias abaixo",
-    "noFactsBody": "Toque o botón de Mera e conte algo sobre a súa vida. Mera atopa as noticias que lle afectan.",
-    "noteWait": "Agarde mentres Mera escribe o motivo.",
+    "noFactsBody": "Toca o botón de Mera e conta algo sobre a túa vida. Mera atopa as noticias que che afectan.",
+    "noteWait": "Agarda mentres Mera escribe o motivo.",
     "opened": "Aberto",
-    "statsSyncAnalysing_one": "{{formatted}} artigo estase analizando para vostede,",
-    "statsSyncAnalysing_many": "{{formatted}} de artigos están sendo analizados para vostede,",
-    "statsSyncAnalysing_other": "{{formatted}} artigos están sendo analizados para vostede,",
+    "statsSyncAnalysing_one": "{{formatted}} artigo estase analizando para ti,",
+    "statsSyncAnalysing_many": "{{formatted}} de artigos están sendo analizados para ti,",
+    "statsSyncAnalysing_other": "{{formatted}} artigos están sendo analizados para ti,",
     "statsSyncFrom_one": "de {{formatted}} publicados nas últimas 24 horas.",
     "statsSyncFrom_many": "de {{formatted}} publicados nas últimas 24 horas.",
     "statsSyncFrom_other": "de {{formatted}} publicados nas últimas 24 horas.",
-    "statsZeroFetched": "Mera aínda non puido descargar ningún artigo. Seguirá intentándoo. Se isto continúa, contacte co soporte técnico.",
-    "statsZeroAnalysedTail": "pero Mera aínda non puido analizar ningún para vostede. Seguirá intentándoo. Se isto continúa, contacte co soporte técnico.",
-    "statsZeroRelevantTail": "pero ningún parece relevante por agora. Revise o seu perfil ou contacte co soporte técnico.",
+    "statsZeroFetched": "Mera aínda non puido descargar ningún artigo. Seguirá intentándoo. Se isto continúa, contacta co soporte técnico.",
+    "statsZeroAnalysedTail": "pero Mera aínda non puido analizar ningún para ti. Seguirá intentándoo. Se isto continúa, contacta co soporte técnico.",
+    "statsZeroRelevantTail": "pero ningún parece relevante por agora. Revisa o teu perfil ou contacta co soporte técnico.",
     "view": {
       "a11y": "Vista: {{view}}. Cambiar a vista",
       "continuous": "Feed continuo",
@@ -227,13 +227,13 @@
       "title": "Vista"
     },
     "syncFailed": {
-      "start": "Non se puido comezar a actualizar o seu Feed. Deslice cara abaixo para tentalo de novo.",
-      "fetch": "Non se puideron buscar novos artigos. Deslice cara abaixo para tentalo de novo.",
-      "check": "Atopáronse novos artigos, pero non se puido comprobar cales son novos. Deslice cara abaixo para tentalo de novo.",
-      "download": "Atopáronse novos artigos, pero non se puideron descargar. Deslice cara abaixo para tentalo de novo.",
-      "score": "Descargáronse novos artigos, pero non se puido saber cales lle importan. Deslice cara abaixo para tentalo de novo.",
+      "start": "Non se puido comezar a actualizar o teu Feed. Desliza cara abaixo para tentalo de novo.",
+      "fetch": "Non se puideron buscar novos artigos. Desliza cara abaixo para tentalo de novo.",
+      "check": "Atopáronse novos artigos, pero non se puido comprobar cales son novos. Desliza cara abaixo para tentalo de novo.",
+      "download": "Atopáronse novos artigos, pero non se puideron descargar. Desliza cara abaixo para tentalo de novo.",
+      "score": "Descargáronse novos artigos, pero non se puido saber cales che importan. Desliza cara abaixo para tentalo de novo.",
       "storage": "Descargáronse novos artigos, pero non se puideron gardar no teu teléfono. Desliza cara abaixo para tentalo de novo.",
-      "session": "Non se puido actualizar o seu Feed porque a sesión caducou. Inicie sesión de novo para continuar."
+      "session": "Non se puido actualizar o teu Feed porque a sesión caducou. Inicia sesión de novo para continuar."
     },
     "notRead": {
       "line": "Mera aínda non leu isto.",
@@ -261,7 +261,7 @@
       "announce_one": "Mostrando {{show}}, {{formatted}} artigo",
       "announce_many": "Mostrando {{show}}, {{formatted}} de artigos",
       "announce_other": "Mostrando {{show}}, {{formatted}} artigos",
-      "emptyPicks": "Mera aínda non escolleu nada para vostede.",
+      "emptyPicks": "Mera aínda non escolleu nada para ti.",
       "emptyUnread": "Mera leu todo o que hai aquí.",
       "showAll": "Mostrar todos os artigos",
       "discarded": "Descartado por Mera",
@@ -1197,7 +1197,7 @@
     "adding": "Engadindo...",
     "generateMoreTopicsFailedTitle": "Erro ao xerar temas",
     "generateMoreTopicsFailedDescription": "Non se puideron xerar temas novos. Téntao de novo.",
-    "starterPlan": "Plan Starter",
+    "starterPlan": "Plan Inicial",
     "individualPlan": "Plan Individual",
     "professionalPlan": "Plan Profesional",
     "retryTopicGeneration": "Tentar de novo"
@@ -1812,7 +1812,7 @@
     "saveFailedTitle": "Non se puido gardar o lugar",
     "saveFailedBody": "Téntao de novo.",
     "deleteConfirmTitle": "Queres eliminar este lugar?",
-    "deleteConfirmBody": "Xa non afectará ao teu feed nin aparecerá en World.",
+    "deleteConfirmBody": "Xa non afectará ao teu feed nin aparecerá en Mundo.",
     "deleteFailedTitle": "Non se puido eliminar o lugar",
     "deleteFailedBody": "Téntao de novo.",
     "footnote": "Canta noticia local achega cada lugar. Elimina ou cambia a etiqueta dun lugar desde o menú •••.",
@@ -2106,7 +2106,7 @@
         "slides": {
           "two-lists": {
             "headline": "Dúas vistas, un Feed",
-            "body": "O Feed mostra as historias que Mera escolleu para ti. O Feed continuo é unha lista longa, coas máis relevantes arriba. O Feed por seccións agrupa as mesmas historias por feito. Stories, a un deslizamento, conserva as historias en desenvolvemento que segues.",
+            "body": "O Feed mostra as historias que Mera escolleu para ti. O Feed continuo é unha lista longa, coas máis relevantes arriba. O Feed por seccións agrupa as mesmas historias por feito. Historias, a un deslizamento, conserva as historias en desenvolvemento que segues.",
             "ask": "En que se diferencian o Feed continuo e o Feed por seccións?"
           },
           "nothing-removed": {

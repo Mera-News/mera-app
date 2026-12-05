@@ -237,10 +237,10 @@
       "heldTomorrow": "Mera het dit nog nie gelees nie omdat die lees van vandag opgebruik is. Mera lees weer môre om {{time}}.",
       "upgradeTitle_one": "{{formatted}} artikel wat Mera nog nie gelees het nie",
       "upgradeTitle_other": "{{formatted}} artikels wat Mera nog nie gelees het nie",
-      "upgradeBodyStarter_one": "Starter lees elke dag {{count}} keer minder as Individual.",
-      "upgradeBodyStarter_other": "Starter lees elke dag {{count}} keer minder as Individual.",
-      "upgradeBodyIndividual_one": "Professional lees elke dag {{count}} keer meer.",
-      "upgradeBodyIndividual_other": "Professional lees elke dag {{count}} keer meer."
+      "upgradeBodyStarter_one": "Beginner lees elke dag {{count}} keer minder as Individueel.",
+      "upgradeBodyStarter_other": "Beginner lees elke dag {{count}} keer minder as Individueel.",
+      "upgradeBodyIndividual_one": "Professioneel lees elke dag {{count}} keer meer.",
+      "upgradeBodyIndividual_other": "Professioneel lees elke dag {{count}} keer meer."
     },
     "show": {
       "title": "Wys",
@@ -272,8 +272,8 @@
       "readKept_other": "Mera het {{read}} gelees en net {{formatted}} behou wat vir jou saak maak.",
       "upsell_one": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
       "upsell_other": "Word lid om nog meer tyd te spaar deur Mera ook {{formatted}} te laat lees.",
-      "tryIndividual_one": "Probeer Individual gratis vir {{count}} dag",
-      "tryIndividual_other": "Probeer Individual gratis vir {{count}} dae"
+      "tryIndividual_one": "Probeer Individueel gratis vir {{count}} dag",
+      "tryIndividual_other": "Probeer Individueel gratis vir {{count}} dae"
     },
     "noteHeldToday": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} vandag.",
     "noteHeldTomorrow": "Vandag se lees is op, so Mera skryf hierdie rede na {{time}} môre.",
@@ -3306,13 +3306,13 @@
   },
   "chatSample": {
     "profileLabel": "Voorbeeldprofiel",
-    "storiesLabel": "Voorbeeldstories"
+    "storiesLabel": "Voorbeeldverhale"
   },
   "feedAlgorithm": {
     "screenTitle": "Voedalgoritme",
     "intro": "Kies hoe nuwe stories by jou Voer ingaan. Ná 'n verandering begin jou Voer weer van bo af.",
-    "autoTitle": "Voeg nuwe stories by soos hulle aankom",
-    "autoHint": "Aan: nuwe stories sluit by jou Voer aan onder wat jy lees. Af: hulle wag totdat jy op die knoppie vir nuwe stories tik of verfris."
+    "autoTitle": "Voeg nuwe verhale by soos hulle aankom",
+    "autoHint": "Aan: nuwe verhale sluit by jou Voer aan onder wat jy lees. Af: hulle wag totdat jy op die knoppie vir nuwe verhale tik of verfris."
   },
   "browser": {
     "close": "Maak toe",
@@ -3327,7 +3327,7 @@
       "get": "Kry",
       "needsIos18": "Bladsye vertaal benodig iOS 18.",
       "cannotTranslate": "Hierdie bladsy kan nie op hierdie foon vertaal word nie.",
-      "popupBlocked": "Het 'n pop-up geblokkeer",
+      "popupBlocked": "Het 'n opspringvenster geblokkeer",
       "googleHandoff": "Google-aanmelding maak in jou blaaier oop. Jy moet dalk hier weer aanmeld.",
       "loadError": "Hierdie bladsy het nie gelaai nie.",
       "retry": "Probeer weer"

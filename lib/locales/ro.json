@@ -705,7 +705,7 @@
       "availableTitle": "Actualizare gata",
       "availableBody": "Repornește acum, sau Mera se va actualiza data viitoare când o deschizi.",
       "restart": "Repornește",
-      "updatedTitle": "Mera a fost actualizat",
+      "updatedTitle": "Mera a fost actualizată",
       "updatedBody": "Atinge ca să vezi ce e nou.",
       "notesTitle": "Ce e nou",
       "notesEmpty": "Corecturi și îmbunătățiri.",
@@ -1951,7 +1951,7 @@
     "textSizeStepLarger": "Mai mare",
     "sectionStartup": "Când se deschide Mera",
     "startupTabA11y": "Fila de pornire, {{label}}",
-    "liteModeTitle": "Mod lite",
+    "liteModeTitle": "Mod ușor",
     "liteModeDescription": "Fundaluri mai liniștite și mai puține efecte. Mai ușor pentru telefoanele vechi și pentru baterie.",
     "appearanceDark": "Întunecat",
     "appearanceHint": "Pornește conform setării telefonului. Alegerea ta rămâne salvată.",
@@ -2223,7 +2223,7 @@
         "slides": {
           "stays-on-phone": {
             "headline": "Partea despre tine rămâne aici",
-            "body": "Faptele tale, poveștile pe care le urmărești, locurile tale și tot ce ai citit trăiesc pe acest telefon. Serverele Mera nu păstrează nicio copie, de aceea deconectarea îți șterge profilul. Pe un telefon nou, Backup îl poate aduce înapoi."
+            "body": "Faptele tale, poveștile pe care le urmărești, locurile tale și tot ce ai citit trăiesc pe acest telefon. Serverele Mera nu păstrează nicio copie, de aceea deconectarea îți șterge profilul. Pe un telefon nou, copia de rezervă îl poate aduce înapoi."
           },
           "what-leaves": {
             "headline": "Ce iese de fapt",
@@ -2245,7 +2245,7 @@
           },
           "on-device-option": {
             "headline": "Pe dispozitiv, dacă o vrei",
-            "body": "Deschide Setări, apoi Mera Protocol, ca să muți procesarea pe acest telefon. AI-ul care citește știrile tale va rula atunci aici, nu în cloud. Expresiile tale despre subiecte tot ies ca să aducă știri, iar conectarea tot necesită acest telefon. Mai întâi descarcă un model, cere un telefon destul de recent și este vizibil mai lent, ceea ce explică exact de ce nu este implicit."
+            "body": "Deschide Setări, apoi Protocolul Mera, ca să muți procesarea pe acest telefon. AI-ul care citește știrile tale va rula atunci aici, nu în cloud. Expresiile tale despre subiecte tot ies ca să aducă știri, iar conectarea tot necesită acest telefon. Mai întâi descarcă un model, cere un telefon destul de recent și este vizibil mai lent, ceea ce explică exact de ce nu este implicit."
           },
           "what-we-keep": {
             "headline": "Ce păstrăm noi",

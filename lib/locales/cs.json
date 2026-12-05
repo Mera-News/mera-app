@@ -59,7 +59,7 @@
     "deviceNotBound": "Tento telefon není propojen s vaším účtem. Vraťte se zpět a kontaktujte podporu, nebo resetujte tento telefon.",
     "firstLaunch": {
       "iosBanner": "Klepněte na Stáhnout a počkejte, až to skončí.",
-      "disclaimerBody": "Ahoj, jsem Mera a najdu pro vás zprávy, na kterých záleží, a přitom vaše osobní údaje nechám v telefonu.",
+      "disclaimerBody": "Dobrý den, jsem Mera a najdu pro vás zprávy, na kterých záleží, a přitom vaše osobní údaje nechám v telefonu.",
       "disclaimerTerms": "Klepnutím na Souhlasím přijímáte Podmínky použití a Zásady ochrany osobních údajů.",
       "agree": "Souhlasím",
       "privacy": "Zásady ochrany osobních údajů",
@@ -212,7 +212,7 @@
     "processingOffline": "Jste offline. Zprávy se objeví, až se znovu připojíte.",
     "forYouTitle": "Pro vás",
     "newStoriesBelowA11y": "Nové zprávy níže",
-    "noFactsBody": "Klepněte na tlačítko Mera a řekněte mu něco o svém životě. Najde zprávy, které se vás týkají.",
+    "noFactsBody": "Klepněte na tlačítko Mera a řekněte jí něco o svém životě. Najde zprávy, které se vás týkají.",
     "noteWait": "Počkejte prosím, než Mera napíše důvod.",
     "opened": "Otevřeno",
     "statsSyncAnalysing_one": "{{formatted}} článek se pro vás analyzuje,",
@@ -617,10 +617,10 @@
     "stage": "Fáze",
     "cloudProgress": "Hodnocení v cloudu",
     "expandA11y": "Zobrazit podrobnosti o stavu kanálu",
-    "modeProcessing": "Aktualizuji tvůj kanál",
+    "modeProcessing": "Aktualizuji váš kanál",
     "modeError": "Problém s kanálem",
     "modeLimited": "Mera dnes vyčerpala limit čtení",
-    "syncDoneA11y": "Tvůj kanál je aktuální.",
+    "syncDoneA11y": "Váš kanál je aktuální.",
     "collapseA11y": "Skrýt podrobnosti o stavu kanálu",
     "deviceProgress": "Hodnocení v zařízení",
     "published": "Publikováno",
@@ -639,8 +639,8 @@
     "readingAgainA11y": "Mera znovu čte."
   },
   "trackedStories": {
-    "followChatIntro": "Řekni mi, co chceš sledovat, a já to nastavím.",
-    "emptyTitle": "Zatím nesleduješ žádné příběhy",
+    "followChatIntro": "Řekněte mi, co chcete sledovat, a já to nastavím.",
+    "emptyTitle": "Zatím nesledujete žádné příběhy",
     "title": "Sledované příběhy",
     "trackAction": "Sledovat příběh",
     "untrackAction": "Přestat sledovat",
@@ -650,17 +650,17 @@
     "endedLabel": "Skončeno",
     "emptyCta": "Přejít na kanál",
     "trackChatSeed": "Chci sledovat tento příběh.",
-    "alreadyTrackingTitle": "Tohle už sleduješ",
+    "alreadyTrackingTitle": "Tohle už sledujete",
     "alreadyTrackingBody": "Tenhle příběh nejde sledovat dvakrát. Přestat sledovat by smazalo vše, co pro něj bylo uloženo.",
     "goToStoryAction": "Přejít k příběhu",
     "removeMemberAction": "Tohle k příběhu nepatří",
     "removeMemberConfirmTitle": "Odstranit tento článek?",
     "removeMemberConfirmBody": "Tenhle článek se odstraní z časové osy příběhu. Mera dál sleduje samotný příběh.",
-    "timelineLoadFailed": "Tento příběh se nepodařilo načíst. Pro opakování posuň dolů.",
-    "deleteFailed": "Přestat sledovat tento příběh se nepodařilo. Zkus to znovu.",
-    "removeFailed": "Tento článek se z příběhu nepodařilo odstranit. Zkus to znovu.",
-    "emptyBodyMera": "Sleduj cokoli chceš: tým, umělce nebo dlouhodobý příběh. Je to zdarma a bez omezení a žádná AI sledované příběhy nečte. Klepnutím na tlačítko Mera začni.",
-    "followedSince": "Sleduješ od {{date}}",
+    "timelineLoadFailed": "Tento příběh se nepodařilo načíst. Pro opakování posuňte dolů.",
+    "deleteFailed": "Přestat sledovat tento příběh se nepodařilo. Zkuste to znovu.",
+    "removeFailed": "Tento článek se z příběhu nepodařilo odstranit. Zkuste to znovu.",
+    "emptyBodyMera": "Sledujte cokoli chcete: tým, umělce nebo dlouhodobý příběh. Je to zdarma a bez omezení a žádná AI sledované příběhy nečte. Klepnutím na tlačítko Mera začněte.",
+    "followedSince": "Sledujete od {{date}}",
     "learnAbout": "Zjistit více o příbězích",
     "nextNote": "Mera sem přidává nové zprávy, jak se příběh vyvíjí.",
     "stopFollowing": "Přestat sledovat",
@@ -679,7 +679,7 @@
     "moreOptionsAdded_many": "Přidáno {{count}} další možnosti",
     "moreOptionsAdded_other": "Přidáno {{count}} dalších možností",
     "moreOptionsNone": "Pro tento příběh nejsou žádné nové možnosti",
-    "moreOptionsFailed": "Další možnosti se nepodařilo načíst. Zkus to znovu.",
+    "moreOptionsFailed": "Další možnosti se nepodařilo načíst. Zkuste to znovu.",
     "follow": "Sledovat",
     "followTicked_one": "Sledovat 1 příběh",
     "followTicked_few": "Sledovat {{count}} příběhy",
@@ -697,22 +697,22 @@
     "followingSome_few": "Sleduji {{done}} z {{count}} příběhů",
     "followingSome_many": "Sleduji {{done}} z {{count}} příběhů",
     "followingSome_other": "Sleduji {{done}} z {{count}} příběhu",
-    "followFailedAll": "Tyto příběhy se nepodařilo sledovat. Zkontroluj připojení a zkus to znovu.",
+    "followFailedAll": "Tyto příběhy se nepodařilo sledovat. Zkontrolujte připojení a zkuste to znovu.",
     "optionsExpired": "Možnosti vypršely",
     "followingBusy": "Sleduji…",
     "seeFollowedStories": "Zobrazit sledované příběhy",
     "wideNetLine": "Některé články tady možná nesedí.",
     "wideNetTitle": "Některé články možná nesedí",
-    "wideNetBody": "Mera hledá širokým záběrem, takže pár článků tady může být jen volně příbuzných. Radši ti ukážeme jeden navíc, než abychom minuli takový, na kterém záleží.",
-    "wideNetRemove": "Chceš-li některý odebrat, otevři jeho nabídku a vyber {{action}}.",
+    "wideNetBody": "Mera hledá širokým záběrem, takže pár článků tady může být jen volně příbuzných. Radši vám ukážeme jeden navíc, než abychom minuli takový, na kterém záleží.",
+    "wideNetRemove": "Chcete-li některý odebrat, otevřete jeho nabídku a vyberte {{action}}.",
     "wideNetShowLess": "Zobrazit méně",
     "composerPlaceholder": "Na co mám dávat pozor?",
-    "followCardLine": "Tohle se vyplatí sledovat. Zaškrtni, co chceš, a nové články se objeví v Sledovaných příbězích.",
+    "followCardLine": "Tohle se vyplatí sledovat. Zaškrtněte, co chcete, a nové články se objeví v Sledovaných příbězích.",
     "addToProfile": "Přidat místo toho do profilu",
-    "impactQuestion": "Než to přidám, jak se tě to týká? Mera AI podle toho zjišťuje, jak moc je pro tebe článek důležitý. Pokud se tě to osobně netýká, doporučuji to prostě sledovat jako příběh.",
+    "impactQuestion": "Než to přidám, jak se vás to týká? Mera AI podle toho zjišťuje, jak moc je pro vás článek důležitý. Pokud se vás to osobně netýká, doporučuji to prostě sledovat jako příběh.",
     "addAnyway": "Přidat i tak",
-    "addedToProfile": "Přidáno do tvého profilu",
-    "optionAsWritten": "{{phrase}}, tak jak jsi to napsal",
+    "addedToProfile": "Přidáno do vašeho profilu",
+    "optionAsWritten": "{{phrase}}, tak jak jste to napsal",
     "optionSpellingFixed": "{{phrase}}, s opraveným pravopisem",
     "regenerateWithWeb": "Vygenerovat znovu s hledáním na webu",
     "regenerateLoading": "Hledám na webu nové možnosti",
@@ -720,14 +720,14 @@
   },
   "notificationCenter": {
     "title": "Oznámení",
-    "empty": "Máš vyřízeno",
+    "empty": "Máte vyřízeno",
     "dailyLimitTitle": "Mera dnes vyčerpala denní čtení",
-    "dailyLimitBody": "Mera pro tebe zase čte po denním resetu.",
-    "emptyBody": "Cokoli, co potřebuje tvou pozornost, třeba úklid profilu nebo otázku od Mera, se zobrazí tady.",
+    "dailyLimitBody": "Mera pro vás zase čte po denním resetu.",
+    "emptyBody": "Cokoli, co potřebuje vaši pozornost, třeba úklid profilu nebo otázku od Mera, se zobrazí tady.",
     "settingsLink": "Nastavení oznámení",
     "help": {
       "title": "O oznámeních",
-      "body": "Mera tu nechává poznámky o tvém zdroji zpráv: hotová kontrola faktů, kterou sis vyžádal, denní vyladění zdroje, tipy na úpravu či uklizení profilu a otázky od týmu Mera. Zůstávají jen v tomto telefonu po dobu 90 dní a tečka znamená, že je něco nepřečtené. Upozornění na zprávy sem nepřicházejí. Jejich časy nastavíš v Nastavení pod položkou Oznámení."
+      "body": "Mera tu nechává poznámky o vašem zdroji zpráv: hotová kontrola faktů, kterou jste si vyžádali, denní vyladění zdroje, tipy na úpravu či uklizení profilu a otázky od týmu Mera. Zůstávají jen v tomto telefonu po dobu 90 dní a tečka znamená, že je něco nepřečtené. Upozornění na zprávy sem nepřicházejí. Jejich časy nastavíte v Nastavení pod položkou Oznámení."
     },
     "ageNow": "teď",
     "ageMinutes": "{{n}} min",
@@ -735,16 +735,16 @@
     "ageDays": "{{n}} d",
     "update": {
       "availableTitle": "Aktualizace je připravena",
-      "availableBody": "Restartuj teď, nebo se Mera aktualizuje, až ji příště otevřeš.",
+      "availableBody": "Restartujte teď, nebo se Mera aktualizuje, až ji příště otevřete.",
       "restart": "Restartovat",
       "updatedTitle": "Mera je aktualizována",
-      "updatedBody": "Klepni a podívej se, co je nového.",
+      "updatedBody": "Klepněte a podívejte se, co je nového.",
       "notesTitle": "Co je nového",
       "notesEmpty": "Opravy a vylepšení.",
       "seeWhatsNew": "Podívat se, co je nového",
-      "heldDraft": "Odešli nebo smaž, co jsi napsal, a pak klepni na Restartovat.",
+      "heldDraft": "Odešlete nebo smažte, co jste napsal, a pak klepněte na Restartovat.",
       "heldReply": "Mera bude připravena k restartu, až tahle odpověď doběhne.",
-      "heldBusy": "Dokonči, co děláš, a pak klepni na Restartovat.",
+      "heldBusy": "Dokončete, co děláte, a pak klepněte na Restartovat.",
       "storyGone": "Tenhle příběh už není dostupný.",
       "publicationGone": "Tenhle zdroj už není dostupný.",
       "notNow": "Teď ne"
@@ -882,7 +882,7 @@
     "factRemovedTitle": "Fakt byl odebrán",
     "factRemovedBody": "Mera nenašla žádná zpravodajská témata pro \"{{statement}}\", a proto tento fakt odebrala. Už se nebude používat v chatu ani v kanálu. Můžete jej přidat zpět s jinou formulací.",
     "factRemovedAction": "Přidat zpět",
-    "factRemovedDraft": "Zapamatuj si o mně: {{statement}}"
+    "factRemovedDraft": "Zapamatujte si o mně: {{statement}}"
   },
   "language": {
     "title": "Jazyk",
@@ -915,13 +915,13 @@
     "attestationError": "Nepodařilo se načíst zprávu o attestaci. Zkontrolujte připojení a zkuste to znovu.",
     "attestationNotRunYet": "Zatím nespuštěno.",
     "attestationFailOpenNotice": "Tyto výsledky se zobrazují pro transparentnost a zatím nic neblokují.",
-    "attestationCheckQuoteStructure": "Quote má správnou strukturu Intel TDX",
-    "attestationCheckReportDataKey": "Šifrovací klíč je uložen uvnitř quote",
-    "attestationCheckFreshness": "Quote je čerstvý (nejde o opakované přehrání)",
+    "attestationCheckQuoteStructure": "Attestační zpráva má správnou strukturu Intel TDX",
+    "attestationCheckReportDataKey": "Šifrovací klíč je uložen uvnitř attestační zprávy",
+    "attestationCheckFreshness": "Attestační zpráva je čerstvá (nejde o opakované přehrání)",
     "attestationCheckSigningAlgo": "Podpisový algoritmus odpovídá klíči",
-    "attestationCheckQeReportSignature": "Quoting enclave podepsal Intel",
-    "attestationCheckAttestationKeyBinding": "Podpisový klíč je svázán s quoting enclave",
-    "attestationCheckQuoteSignature": "Podpis quote je platný",
+    "attestationCheckQeReportSignature": "Ověřovací enkláva je podepsaná Intelem",
+    "attestationCheckAttestationKeyBinding": "Podpisový klíč je svázán s ověřovací enklávou",
+    "attestationCheckQuoteSignature": "Podpis attestační zprávy je platný",
     "attestationCheckPckChain": "Řetězec certifikátů Intel je platný",
     "attestationCheckRootCaPin": "Řetězec směřuje ke kořenovému certifikátu Intel",
     "attestationCheckTcbStatus": "Úroveň záplat platformy je aktuální",
@@ -1042,7 +1042,7 @@
     "attestationDetailProxyImage": "Obraz proxy",
     "attestationDetailComposeFile": "Soubor Compose",
     "attestationDetailComposeTag": "Značka Compose",
-    "attestationDetailComposeCommit": "Commit Compose",
+    "attestationDetailComposeCommit": "Revize Compose",
     "attestationCopyDetails": "Kopírovat podrobnosti",
     "attestationCopied": "Zkopírováno",
     "providers": {
@@ -1319,15 +1319,15 @@
     "statusWarming": "Připravuje se",
     "statusReady": "Připraveno",
     "statusError": "Chyba",
-    "turnNoAnswer": "Tohle jsem nezvládl. Zkuste se zeptat jinak.",
+    "turnNoAnswer": "Tohle jsem nezvládla. Zkuste se zeptat jinak.",
     "turnFailed": "Tohle se nedokončilo. Zkuste to znovu.",
     "tryingAgain": "Zkouším znovu",
-    "factRemovedLine": "Odstranil jsem {{facts}}, protože jsem nenašel témata zpráv. Co mám místo toho uložit?",
+    "factRemovedLine": "Odstranila jsem {{facts}}, protože jsem nenašla témata zpráv. Co mám místo toho uložit?",
     "turnInterrupted": "Odpověď Mera se zastavila, když jste aplikaci opustili.",
     "replyUnfinished": "Nedokončeno"
   },
   "personaChat": {
-    "introMessage": "Ahoj, jsem Mera.\n\nPovězte mi něco o svém životě: kde bydlíte, čím se živíte, na kom vám záleží. Najdu zprávy, které se vás týkají. O čemkoli dalším můžeme sledovat příběhy.\n\nSdílejte, kolik chcete. Co mi řeknete, zůstane v tomhle telefonu. K vašim datům nemá přístup nikdo kromě vás."
+    "introMessage": "Dobrý den, jsem Mera.\n\nPovězte mi něco o svém životě: kde bydlíte, čím se živíte, na kom vám záleží. Najdu zprávy, které se vás týkají. O čemkoli dalším můžeme sledovat příběhy.\n\nSdílejte, kolik chcete. Co mi řeknete, zůstane v tomhle telefonu. K vašim datům nemá přístup nikdo kromě vás."
   },
   "floatingChat": {
     "close": "Zavřít",
@@ -1506,7 +1506,7 @@
     "allRowsLoaded": "Načteno všech {{count}} řádků"
   },
   "sync": {
-    "fetchingTopics": "Hledám dnešní zprávy k tvým tématům…",
+    "fetchingTopics": "Hledám dnešní zprávy k vašim tématům…",
     "checkingForUpdates": "Kontroluji aktualizace…",
     "downloadingArticles": "Stahuji články…",
     "savingArticles": "Ukládám články…",
@@ -1514,20 +1514,20 @@
     "upToDate": "Tvůj přehled je aktuální",
     "waitingForConnection": "Čekám na připojení…",
     "serverUnavailable": "Server není dostupný: zkusím to brzy znovu",
-    "sessionExpired": "Relace vypršela, přihlas se prosím znovu.",
-    "noTopics": "Přidej témata, ať uvidíš své zprávy",
-    "storageFull": "Uvolni místo v zařízení a zkus to znovu",
-    "syncFailed": "Nepodařilo se načíst nejnovější obsah. Stáhni prstem dolů pro obnovení."
+    "sessionExpired": "Relace vypršela, přihlaste se prosím znovu.",
+    "noTopics": "Přidejte témata, ať uvidíte své zprávy",
+    "storageFull": "Uvolněte místo v zařízení a zkuste to znovu",
+    "syncFailed": "Nepodařilo se načíst nejnovější obsah. Stáhněte prstem dolů pro obnovení."
   },
   "personaAudit": {
     "title": "Změny tvého profilu",
-    "empty": "Zatím žádné změny. Jakmile Mera doladí tvůj profil, každá změna se tady objeví.",
+    "empty": "Zatím žádné změny. Jakmile Mera doladí váš profil, každá změna se tady objeví.",
     "revertedBadge": "Vráceno",
     "revertConfirmTitle": "Vrátit tuto změnu zpět?",
     "revertConfirmBody": "Profil se tím vrátí do stavu před touto změnou.",
     "revertConfirmCta": "Vrátit",
     "revertSuccessTitle": "Změna vrácena",
-    "revertSuccessBody": "Tvůj profil je zase takový, jaký byl.",
+    "revertSuccessBody": "Váš profil je zase takový, jaký byl.",
     "revertFailedTitle": "Nepodařilo se vrátit",
     "revertFailedBody": "Tuhle změnu teď nejde vrátit.",
     "sources": {
@@ -1537,7 +1537,7 @@
       "digest": "Souhrn",
       "slider": "Ručně",
       "migration": "Nastavení",
-      "user": "Ty",
+      "user": "Vy",
       "llm": "Zjištěno automaticky",
       "unknown": "Systém"
     },
@@ -1576,7 +1576,7 @@
       "countsLess": "{{name}} se počítá méně",
       "pinned": "Připnuto: {{name}}",
       "unpinned": "Odepnuto: {{name}}",
-      "notInterested": "Nezajímá tě {{name}}",
+      "notInterested": "Nezajímá vás {{name}}",
       "showingAgain": "Zase ukazujeme {{name}}",
       "moreFrom": "Více od: {{name}}",
       "cleared": "Nastavení pro {{name}} zrušeno",
@@ -1594,23 +1594,23 @@
   },
   "calibration": {
     "notificationTitle": "Vyladit asistenta Mera podle tvého vkusu",
-    "notificationBody": "Řazení asistenta Mera přímo v zařízení se v poslední době {{count}}krát rozešlo s jeho vlastním úsudkem. Přenastav ho, aby rozdíl zmizel.",
+    "notificationBody": "Řazení asistenta Mera přímo v zařízení se v poslední době {{count}}krát rozešlo s jeho vlastním úsudkem. Přenastavte ho, aby rozdíl zmizel.",
     "recalibrateChip": "Přeladit hned",
-    "chatIntro": "Poslední dobou o tom, jak řadím tvoje zprávy, pochybuju. Chceš, abych to přeladil, ať víc sedí tvému vkusu? Klepni na „Přeladit hned“ a já to doladím. Kdykoli to můžeš vrátit zpět.",
+    "chatIntro": "Poslední dobou o tom, jak řadím vaše zprávy, pochybuju. Chcete, abych to přeladila, ať víc sedí vašemu vkusu? Klepněte na „Přeladit hned“ a já to doladím. Kdykoli to můžete vrátit zpět.",
     "confirmChip": "Přeladit hned",
     "runningBody": "Přelaďuji tvoje řazení…",
     "successTitle": "Přeladěno",
-    "successBody": "Doladil jsem řazení, aby lépe sedělo tvému vkusu.",
+    "successBody": "Doladila jsem řazení, aby lépe sedělo vašemu vkusu.",
     "noChangeBody": "Řazení už vypadá dobře doladěné, nic měnit nemusím.",
     "failedBody": "Teď se mi přeladění nepodařilo dokončit. Zkusím to později.",
     "actionRecalibrate": "Znovu doladit určování relevance"
   },
   "feedbackTree": {
     "confirmMuteTitle": "Už nikdy nezobrazovat tento zdroj?",
-    "confirmMuteBody": "Články od {{publication}} už neuvidíš. Kdykoli to můžeš vrátit zpět.",
+    "confirmMuteBody": "Články od {{publication}} už neuvidíte. Kdykoli to můžete vrátit zpět.",
     "undoneTitle": "Změna vrácena zpět",
     "followStory": "Sledovat tento příběh",
-    "confirmMuteBodyUnnamed": "Články od tohoto zdroje už neuvidíš. Kdykoli to můžeš vrátit zpět.",
+    "confirmMuteBodyUnnamed": "Články od tohoto zdroje už neuvidíte. Kdykoli to můžete vrátit zpět.",
     "menu": {
       "title": "Co je s tímto příběhem v nepořádku?",
       "again": "Ještě něco?",
@@ -1738,7 +1738,7 @@
     "replacesUnavailable": "Mera teď nemůže ukázat, co by se odstranilo. Zkus to za chvíli.",
     "keepBoth": "Ponechat oba",
     "titleAlsoAdd": "Přidat i tohle?",
-    "pendingHint": "Vyber možnost výše, nebo napiš odpověď.",
+    "pendingHint": "Vyberte možnost výše, nebo napište odpověď.",
     "overlapsLabel": "Překrývá se s",
     "overlapsReplaceNote": "Nahrazení to odstraní i s jeho tématy.",
     "replaceAll": "Nahradit vše",
@@ -1751,7 +1751,7 @@
     "newLabel": "Nový",
     "existingLabel": "Stávající",
     "keepBoth": "Ponechat oba",
-    "keepBothPreview": "Oba fakty zůstanou ve tvém profilu.",
+    "keepBothPreview": "Oba fakty zůstanou ve vašem profilu.",
     "replaceOld": "Nahradit starý",
     "replaceOldPreview": "Odstraní: {{statement}}",
     "merge": "Sloučit do jednoho",
@@ -1769,10 +1769,10 @@
   },
   "hygiene": {
     "notificationTitle": "Uklidit profil?",
-    "notificationBody_one": "Mera našla {{count}} úpravu tvého profilu.",
-    "notificationBody_few": "Mera našla {{count}} úpravy tvého profilu.",
-    "notificationBody_many": "Mera našla {{count}} úprav tvého profilu.",
-    "notificationBody_other": "Mera našla {{count}} úprav tvého profilu.",
+    "notificationBody_one": "Mera našla {{count}} úpravu vašeho profilu.",
+    "notificationBody_few": "Mera našla {{count}} úpravy vašeho profilu.",
+    "notificationBody_many": "Mera našla {{count}} úprav vašeho profilu.",
+    "notificationBody_other": "Mera našla {{count}} úprav vašeho profilu.",
     "reviewChip": "Zkontrolovat",
     "accept": "Přijmout",
     "reject": "Zavřít",
@@ -1781,9 +1781,9 @@
     "effectStaleFact": "Odstraní tento fakt. Žádné z jeho témat už nejsou aktivní.",
     "effectIncoherentTopics": "Nahradí tato témata lepšími, která k tomuto faktu sedí.",
     "appliedTitle": "Úklid proveden",
-    "appliedBody": "Tvůj profil byl uklizen. Změny si můžeš prohlédnout v historii.",
+    "appliedBody": "Váš profil byl uklizen. Změny si můžete prohlédnout v historii.",
     "applyFailedTitle": "Úklid se nepodařilo provést",
-    "applyFailedBody": "Zkus to prosím později.",
+    "applyFailedBody": "Zkuste to prosím později.",
     "effectLocationConflict": "Ponechá novější místo a starší odstraní.",
     "keepBoth": "Ponechat oba",
     "merge": "Sloučit",
@@ -1798,7 +1798,7 @@
     "effectFollowInstead": "Sledované příběhy jsou zdarma a žádná AI je nečte.",
     "keepFact": "Ponechat jako fakt",
     "followInsteadTopicMoves": "Nové články o tématu {{topic}} půjdou do Sledovaných příběhů místo do tvého Feedu.",
-    "followInsteadFactGoes": "{{fact}} opustí tvůj profil a tuto akci nelze vrátit zpět. Nové články o tématu {{topic}} půjdou do Sledovaných příběhů.",
+    "followInsteadFactGoes": "{{fact}} opustí váš profil a tuto akci nelze vrátit zpět. Nové články o tématu {{topic}} půjdou do Sledovaných příběhů.",
     "followInsteadDoneTitle": "Sleduješ {{topic}}",
     "followInsteadDoneBody": "Nové články přistanou v Sledovaných příbězích.",
     "followInsteadNotificationTitle": "Příběh ke sledování",
@@ -1812,17 +1812,17 @@
       "incoherentTopics_few": "{{count}} témata pod faktem {{fact}} k němu nesedí: {{topics}}",
       "incoherentTopics_many": "{{count}} témat pod faktem {{fact}} k němu nesedí: {{topics}}",
       "incoherentTopics_other": "{{count}} témat pod faktem {{fact}} k němu nesedí: {{topics}}",
-      "followInsteadFlood": "„{{topic}}“ zaplavuje tvůj Feed. Sledovat to raději jako příběh?",
-      "followInsteadNoStake": "K tématu {{topic}} je hodně zpráv, ale žádná se tě nijak netýká, a proto je tvůj Feed přeskakuje. Chceš to sledovat jako příběh, abys viděl všechno?",
-      "staleTopicNoFeed_one": "Z tématu {{topic}} se za {{count}} týden do tvého Feedu nic nedostalo. Přišlo z tvého profilu: {{fact}}. Odstranit?",
-      "staleTopicNoFeed_few": "Z tématu {{topic}} se za {{count}} týdny do tvého Feedu nic nedostalo. Přišlo z tvého profilu: {{fact}}. Odstranit?",
-      "staleTopicNoFeed_many": "Z tématu {{topic}} se za {{count}} týdnů do tvého Feedu nic nedostalo. Přišlo z tvého profilu: {{fact}}. Odstranit?",
-      "staleTopicNoFeed_other": "Z tématu {{topic}} se za {{count}} týdnů do tvého Feedu nic nedostalo. Přišlo z tvého profilu: {{fact}}. Odstranit?"
+      "followInsteadFlood": "„{{topic}}“ zaplavuje váš Feed. Sledovat to raději jako příběh?",
+      "followInsteadNoStake": "K tématu {{topic}} je hodně zpráv, ale žádná se vás nijak netýká, a proto je váš Feed přeskakuje. Chcete to sledovat jako příběh, abyste viděli všechno?",
+      "staleTopicNoFeed_one": "Z tématu {{topic}} se za {{count}} týden do vašeho Feedu nic nedostalo. Přišlo z vašeho profilu: {{fact}}. Odstranit?",
+      "staleTopicNoFeed_few": "Z tématu {{topic}} se za {{count}} týdny do vašeho Feedu nic nedostalo. Přišlo z vašeho profilu: {{fact}}. Odstranit?",
+      "staleTopicNoFeed_many": "Z tématu {{topic}} se za {{count}} týdnů do vašeho Feedu nic nedostalo. Přišlo z vašeho profilu: {{fact}}. Odstranit?",
+      "staleTopicNoFeed_other": "Z tématu {{topic}} se za {{count}} týdnů do vašeho Feedu nic nedostalo. Přišlo z vašeho profilu: {{fact}}. Odstranit?"
     }
   },
   "locations": {
     "title": "Místa",
-    "empty": "Přidej místa, na kterých ti záleží",
+    "empty": "Přidejte místa, na kterých vám záleží",
     "add": "Přidat místo",
     "addFirst": "Přidat místo",
     "addTitle": "Přidat místo",
@@ -1830,14 +1830,14 @@
     "searchPlaceholder": "Hledat město",
     "searchCountries": "Hledat země",
     "noMatches": "Žádná odpovídající místa nenalezena",
-    "searchUnavailable": "Hledání teď nefunguje, zkus to za chvíli.",
-    "addManuallyCta": "Nenašel jsi to? Přidej ručně",
+    "searchUnavailable": "Hledání teď nefunguje, zkuste to za chvíli.",
+    "addManuallyCta": "Nenašel jste to? Přidejte ručně",
     "cityLabel": "Město",
-    "cityPlaceholder": "Zadej název města",
+    "cityPlaceholder": "Zadejte název města",
     "countryLabel": "Země",
     "selectCountry": "Vyber zemi",
-    "roleLabel": "Čím je pro tebe toto místo?",
-    "weightLabel": "Kolik má ovlivňovat tvůj Feed?",
+    "roleLabel": "Čím je pro vás toto místo?",
+    "weightLabel": "Kolik má ovlivňovat váš Feed?",
     "change": "Změnit",
     "saveCta": "Uložit místo",
     "until": "Do {{date}}",
@@ -1966,23 +1966,23 @@
     "forgotBody": "Přihlaste se znovu svým účtem a nastavte nový PIN.",
     "forgotOffline": "Obnovení PINu potřebuje připojení k internetu, aby se odeslal přihlašovací kód. Připojte se k internetu a zkuste to znovu.",
     "forgotConfirm": "Přihlásit se znovu",
-    "setupTitle": "Zvol 4místný PIN",
-    "setupSubtitle": "Budeš ho používat k otevření Mera v tomto telefonu.",
-    "confirmTitle": "Zadej ho znovu",
+    "setupTitle": "Zvolte 4místný PIN",
+    "setupSubtitle": "Budete ho používat k otevření Mera v tomto telefonu.",
+    "confirmTitle": "Zadejte ho znovu",
     "mismatch": "PINy se neshodují. Zkus to znovu.",
     "startOver": "Začít znovu"
   },
   "security": {
     "requirePinTitle": "Vyžadovat PIN",
     "lockEnabledTitle": "Odemykání PINem zapnuto",
-    "lockEnabledDescription": "Při otevření Mera zadáš svůj PIN.",
+    "lockEnabledDescription": "Při otevření Mera zadáte svůj PIN.",
     "lockDisabledTitle": "Odemykání PINem vypnuto",
-    "lockDisabledDescription": "Mera se otevře bez PINu. Tvůj PIN byl odstraněn.",
+    "lockDisabledDescription": "Mera se otevře bez PINu. Váš PIN byl odstraněn.",
     "changePin": "Změnit PIN",
-    "verifyCurrentTitle": "Zadej současný PIN",
-    "verifyCurrentSubtitle": "Pro pokračování potvrď svůj současný PIN",
+    "verifyCurrentTitle": "Zadejte současný PIN",
+    "verifyCurrentSubtitle": "Pro pokračování potvrďte svůj současný PIN",
     "pinChangedTitle": "PIN aktualizován",
-    "pinChangedDescription": "Tvůj PIN byl změněn.",
+    "pinChangedDescription": "Váš PIN byl změněn.",
     "blurImagesTitle": "Rozmazat obrázky"
   },
   "display": {
@@ -1992,7 +1992,7 @@
     "textSizeTitle": "Velikost textu",
     "textSizeDescription": "Platí navíc k velikosti textu nastavené v telefonu.",
     "textSizePreviewHeadline": "Trhy se uklidní, jednání pokračuje",
-    "textSizePreviewBody": "Krátký ukázkový text ve velikosti, kterou jsi zvolil.",
+    "textSizePreviewBody": "Krátký ukázkový text ve velikosti, kterou jste zvolili.",
     "textSizeA11y": "Velikost textu, {{label}}",
     "textSizeStepCompact": "Kompaktní",
     "textSizeStepDefault": "Výchozí",
@@ -2003,48 +2003,48 @@
     "liteModeTitle": "Úsporný režim",
     "liteModeDescription": "Klidnější pozadí a méně efektů. Příjemnější pro starší telefony a baterii.",
     "appearanceDark": "Tmavý",
-    "appearanceHint": "Začne podle nastavení telefonu. Tvoje volba zůstane.",
+    "appearanceHint": "Začne podle nastavení telefonu. Vaše volba zůstane.",
     "appearanceLight": "Světlý",
     "appearanceTitle": "Vzhled",
     "blurHint": "Změkčí obrázky článků v celé aplikaci.",
-    "minimapHint": "Proužek krátkých čar vlevo od Feedu: bílé pro karty, které jsi viděl, oranžové pro nové. Posunutím přeskočíš jinam.",
+    "minimapHint": "Proužek krátkých čar vlevo od Feedu: bílé pro karty, které jste viděli, oranžové pro nové. Posunutím přeskočíte jinam.",
     "minimapTitle": "Minimapa Feedu",
     "openOn": "Otevřít na",
     "sectionFeed": "Feed",
     "meraButtonTitle": "Tlačítko Mera",
-    "meraButtonHint": "Vyber barvu plovoucího tlačítka Mera. Zůstane stejná ve světlém i tmavém režimu."
+    "meraButtonHint": "Vyberte barvu plovoucího tlačítka Mera. Zůstane stejná ve světlém i tmavém režimu."
   },
   "freeTier": {
     "seePlans": "Zobrazit tarify"
   },
   "consent": {
     "title": "Než budeš pokračovat",
-    "body": "Aktualizovali jsme Podmínky služby a Zásady ochrany osobních údajů. Prosím, prohlédni si je a potvrď je, abys mohl Mera dál používat.",
+    "body": "Aktualizovali jsme Podmínky služby a Zásady ochrany osobních údajů. Prosím, prohlédněte si je a potvrďte je, abyste mohli Mera dál používat.",
     "termsLink": "Podmínky služby",
     "privacyLink": "Zásady ochrany osobních údajů",
     "accept": "Souhlasím a pokračovat",
     "accepting": "Ukládání…",
-    "errorDescription": "Zkontroluj připojení a zkus to znovu.",
+    "errorDescription": "Zkontrolujte připojení a zkuste to znovu.",
     "retry": "Zkusit znovu",
-    "welcomeBody": "Klepni na \"Souhlasím a pokračovat\" a potvrdíš Podmínky služby a Zásady ochrany osobních údajů.",
+    "welcomeBody": "Klepněte na \"Souhlasím a pokračovat\" a potvrdíte Podmínky služby a Zásady ochrany osobních údajů.",
     "deviceNotice": {
-      "appAttest": "Mera tě přihlašuje pomocí tohoto telefonu. Apple potvrzuje, že jde o skutečnou aplikaci Mera na skutečném iPhonu, aby se zabránilo falešným účtům. Dokud máš účet, uchováváme záznam o přihlášení.",
-      "playIntegrity": "Mera tě přihlašuje pomocí tohoto telefonu. Google potvrzuje, že jde o skutečnou aplikaci Mera na skutečném Androidu, aby se zabránilo falešným účtům. Uchováváme záznam o přihlášení, ne ID tvého telefonu.",
-      "generic": "Mera tě přihlašuje pomocí tohoto telefonu. Dokud máš účet, uchováváme pro tento telefon záznam o přihlášení."
+      "appAttest": "Mera vás přihlašuje pomocí tohoto telefonu. Apple potvrzuje, že jde o skutečnou aplikaci Mera na skutečném iPhonu, aby se zabránilo falešným účtům. Dokud máte účet, uchováváme záznam o přihlášení.",
+      "playIntegrity": "Mera vás přihlašuje pomocí tohoto telefonu. Google potvrzuje, že jde o skutečnou aplikaci Mera na skutečném Androidu, aby se zabránilo falešným účtům. Uchováváme záznam o přihlášení, ne ID vašeho telefonu.",
+      "generic": "Mera vás přihlašuje pomocí tohoto telefonu. Dokud máte účet, uchováváme pro tento telefon záznam o přihlášení."
     }
   },
   "tutorials": {
     "entryRow": "Jak Mera funguje",
-    "menuTitle": "Zjisti více o Mera",
-    "menuSubtitle": "Krátké průvodce, jak tahle aplikace přemýšlí. Začni, kde chceš.",
+    "menuTitle": "Zjistěte více o Mera",
+    "menuSubtitle": "Krátké průvodce, jak tahle aplikace přemýšlí. Začněte, kde chcete.",
     "sectionBasic": "Začni tady",
     "sectionAdvanced": "Jdi hloubš",
     "progress": "Hotovo {{done}} z {{total}}",
     "advancedLockedTitle": "Jdi hloubš",
     "advancedLockedBody_one": "Ještě {{count}} průvodce a otevřou se pokročilé.",
-    "advancedLockedBody_few": "Dokonči ještě {{count}} průvodci a otevřou se pokročilé.",
-    "advancedLockedBody_many": "Dokonči ještě {{count}} průvodců a otevřou se pokročilé.",
-    "advancedLockedBody_other": "Dokonči ještě {{count}} průvodce a otevřou se pokročilé.",
+    "advancedLockedBody_few": "Dokončete ještě {{count}} průvodci a otevřou se pokročilé.",
+    "advancedLockedBody_many": "Dokončete ještě {{count}} průvodců a otevřou se pokročilé.",
+    "advancedLockedBody_other": "Dokončete ještě {{count}} průvodce a otevřou se pokročilé.",
     "slideCount_one": "{{count}} karta",
     "slideCount_few": "{{count}} karty",
     "slideCount_many": "{{count}} karet",
@@ -2059,38 +2059,38 @@
     "continueAnyway": "Pokračovat i tak",
     "slideProgress": "Karta {{current}} z {{total}}",
     "askMera": "Zeptat se Mera",
-    "chatIntro": "Zeptej se na cokoli o tom, jak Mera funguje. Můžu vysvětlit, ale odsud nic neměním.",
-    "hintReveal": "Klepni na každé.",
-    "hintRevealSome": "Klepni alespoň na {{count}}.",
-    "hintChoose": "Vyber jednu.",
-    "hintSort": "Klepni na kartu a pak na místo, kam patří.",
-    "hintSortPick": "Teď klepni na místo, kam patří.",
+    "chatIntro": "Zeptejte se na cokoli o tom, jak Mera funguje. Můžu vysvětlit, ale odsud nic neměním.",
+    "hintReveal": "Klepněte na každé.",
+    "hintRevealSome": "Klepněte alespoň na {{count}}.",
+    "hintChoose": "Vyberte jednu.",
+    "hintSort": "Klepněte na kartu a pak na místo, kam patří.",
+    "hintSortPick": "Teď klepněte na místo, kam patří.",
     "hintBeforeAfter": "Klepnutím to otoč.",
     "beforeLabel": "Krátká verze",
     "afterLabel": "Co je skutečně pravda",
     "sortDone": "To je všechno.",
     "chapters": {
       "facts": {
-        "title": "Tvá fakta utvářejí tvůj feed",
-        "subtitle": "Tvůj profil je pro to, co tě ovlivňuje. Ostatní jen sleduj.",
+        "title": "Vaše fakta utvářejí váš feed",
+        "subtitle": "Váš profil je pro to, co vás ovlivňuje. Ostatní jen sledujte.",
         "slides": {
           "a-fact-is": {
             "headline": "Fakt je jedna pravdivá věta",
-            "body": "Tvůj profil je pro to, co tě ovlivňuje, takže fakt je jedna pravdivá věta o tvém životě. „Jsem zdravotní sestra.“ „Bydlím v Utrechtu.“ „Mám malé dítě.“ Krátké a pravdivé. To je celá myšlenka.",
+            "body": "Váš profil je pro to, co vás ovlivňuje, takže fakt je jedna pravdivá věta o vašem životě. „Jsem zdravotní sestra.“ „Bydlím v Utrechtu.“ „Mám malé dítě.“ Krátké a pravdivé. To je celá myšlenka.",
             "ask": "Co se v Mera počítá jako fakt?"
           },
           "where-from": {
             "headline": "Odkud fakta pochází",
-            "body": "Nikdy nemusíš nic vyplňovat do formuláře.",
+            "body": "Nikdy nemusíte nic vyplňovat do formuláře.",
             "steps": {
-              "0": "Mluvíš s Mera a ona vyhledává trvalé informace.",
+              "0": "Mluvíte s Mera a ona vyhledává trvalé informace.",
               "1": "Řekneš jí to přímo: „Přestěhoval jsem se do Lisabonu.“",
-              "2": "Můžeš je sám přidat nebo odebrat na kartě Ty."
+              "2": "Můžete je sám přidat nebo odebrat na kartě Ty."
             }
           },
           "to-topics": {
             "headline": "Fakta se mění v témata ke sledování",
-            "body": "„Jsem zdravotní sestra“ se promění ve vyhledávací fráze: personál nemocnic, platy sester, zdravotní politika. Tyto fráze se pošlou k hledání zpráv. Pak AI v Mera porovná výsledky s tvými fakty a zjistí, jaký to má dopad na tebe."
+            "body": "„Jsem zdravotní sestra“ se promění ve vyhledávací fráze: personál nemocnic, platy sester, zdravotní politika. Tyto fráze se pošlou k hledání zpráv. Pak AI v Mera porovná výsledky s vašimi fakty a zjistí, jaký to má dopad na vás."
           },
           "sort-them": {
             "headline": "Které z těchto je fakt?",
@@ -2300,7 +2300,7 @@
           },
           "what-we-keep": {
             "headline": "Co si ponecháme",
-            "body": "Který tarif máš. Denní počet článků, které ti Mera poslala, kolik zašifrovaného textu Mera odeslala ke zpracování a v kolika požadavcích (nikdy samotný text), kdy jsi dosáhl denního limitu čtení svého tarifu a které dny jsi Mera používal, uchováno 90 dní. Časy tvých upozornění, jazyk a volba zpracování. Odpovědi, které jsi poslal na otázky týmu Mera. Záznam o přihlášení pro tento telefon, smazaný spolu s účtem. Fráze témat se ukládají do mezipaměti jen podle svého textu, bez záznamu o tom, kdo je hledal, a po čtrnácti dnech bez použití se odstraní.",
+            "body": "Který tarif máte. Denní počet článků, které vám Mera poslala, kolik zašifrovaného textu Mera odeslala ke zpracování a v kolika požadavcích (nikdy samotný text), kdy jste dosáhl denního limitu čtení svého tarifu a které dny jste Mera používal, uchováno 90 dní. Časy vašich upozornění, jazyk a volba zpracování. Odpovědi, které jste poslal na otázky týmu Mera. Záznam o přihlášení pro tento telefon, smazaný spolu s účtem. Fráze témat se ukládají do mezipaměti jen podle svého textu, bez záznamu o tom, kdo je hledal, a po čtrnácti dnech bez použití se odstraní.",
             "ask": "Co o mně Mera ukládá na svých serverech?"
           }
         }
@@ -2311,24 +2311,24 @@
         "slides": {
           "what-it-is": {
             "headline": "Pro cokoli dalšího, co máš rád",
-            "body": "Tým, umělec, volby, bouře. Sleduj to jednou a nové články se seskupí na jednom místě. Sledování je zdarma a bez omezení a žádné AI nečte sledované příběhy."
+            "body": "Tým, umělec, volby, bouře. Sledujte to jednou a nové články se seskupí na jednom místě. Sledování je zdarma a bez omezení a žádné AI nečte sledované příběhy."
           },
           "two-ways-in": {
             "headline": "Dva způsoby, jak začít",
             "body": "Oba vedou na stejné místo.",
             "steps": {
-              "0": "U článku otevři nabídku ••• a klepni na Sledovat tento příběh.",
-              "1": "Nebo klepni na tlačítko Mera a řekni, co chceš sledovat."
+              "0": "U článku otevřete nabídku ••• a klepněte na Sledovat tento příběh.",
+              "1": "Nebo klepněte na tlačítko Mera a řekněte, co chcete sledovat."
             },
             "ask": "Jak sleduji příběh?"
           },
           "pick-the-scope": {
             "headline": "Jak široký má být?",
-            "body": "Mera nabízí tři nebo čtyři rozsahy a ty klepneš na jeden. Nic se nesleduje, dokud to neuděláš. Který bys zvolil u soudního případu?",
+            "body": "Mera nabízí tři nebo čtyři rozsahy a vy klepnete na jeden. Nic se nesleduje, dokud to neuděláte. Který byste zvolil u soudního případu?",
             "choose": {
               "narrow": {
                 "label": "Jen tento proces",
-                "feedback": "Úzké a klidné. Dostaneš rozsudek a skoro nic dalšího."
+                "feedback": "Úzké a klidné. Dostanete rozsudek a skoro nic dalšího."
               },
               "medium": {
                 "label": "Tento proces a odvolání kolem něj",
@@ -2336,7 +2336,7 @@
               },
               "wide": {
                 "label": "Celý skandál, ze kterého vznikl",
-                "feedback": "Široké. Dostaneš hodně, včetně věcí jen volně související."
+                "feedback": "Široké. Dostanete hodně, včetně věcí jen volně související."
               }
             }
           },
@@ -2346,7 +2346,7 @@
           },
           "stop-following": {
             "headline": "Zastavení je jedno klepnutí",
-            "body": "Otevři příběh a zruš sledování. Shromážděná časová osa zmizí spolu s ním, takže pokud jsi chtěl jen pauzu, je dobré vědět, že jde o smazání, ne o pozastavení.",
+            "body": "Otevřete příběh a zrušte sledování. Shromážděná časová osa zmizí spolu s ním, takže pokud jste chtěl jen pauzu, je dobré vědět, že jde o smazání, ne o pozastavení.",
             "ask": "Co se stane s časovou osou, když přestanu sledovat příběh?"
           }
         }
@@ -2362,23 +2362,23 @@
           },
           "the-chips": {
             "headline": "Jedna stránka pro každou zemi",
-            "body": "Mera stránky vytváří za tebe a můžeš je změnit.",
+            "body": "Mera stránky vytváří za vás a můžete je změnit.",
             "steps": {
-              "0": "Svět je první, pokud ho nepřesuneš.",
-              "1": "Potom tvoje vlastní země a země tvých míst, a za nimi případné země, které jsi přidal sám."
+              "0": "Svět je první, pokud ho nepřesunete.",
+              "1": "Potom vaše vlastní země a země vašich míst, a za nimi případné země, které jste přidal sám."
             }
           },
           "the-plus-chip": {
             "headline": "Přidání země",
-            "body": "Kde přidáš zemi do Světa?",
+            "body": "Kde přidáte zemi do Světa?",
             "choose": {
               "places": {
                 "label": "Tvoje místa",
-                "feedback": "Tvoje místa přidají své země samy. Pro jakoukoli jinou zemi podrž prst na názvu stránky v záhlaví Světa."
+                "feedback": "Vaše místa přidají své země samy. Pro jakoukoli jinou zemi podržte prst na názvu stránky v záhlaví Světa."
               },
               "sources": {
                 "label": "Dlouhé podržení názvu stránky Svět",
-                "feedback": "Správně. Podrž prst na názvu stránky, pak vyhledej zemi a přidej ji."
+                "feedback": "Správně. Podržte prst na názvu stránky, pak vyhledejte zemi a přidejte ji."
               },
               "settings": {
                 "label": "Nastavení",
@@ -2392,18 +2392,18 @@
           },
           "hide-a-chip": {
             "headline": "Příliš mnoho zemí",
-            "body": "Podrž prst na názvu stránky a potom klepni na křížek u země, aby se její stránka skryla. Pokud země pochází z jednoho z tvých míst, místo zůstane v tvém profilu a zmizí jen stránka.",
+            "body": "Podržte prst na názvu stránky a potom klepněte na křížek u země, aby se její stránka skryla. Pokud země pochází z jednoho z vašich míst, místo zůstane ve vašem profilu a zmizí jen stránka.",
             "ask": "Jak odstraním stránku země ze Světa?"
           }
         }
       },
       "sources": {
         "title": "Výběr zdrojů",
-        "subtitle": "Hvězdičky, odznaky a skrývání zdroje z tvého kanálu.",
+        "subtitle": "Hvězdičky, odznaky a skrývání zdroje z vašeho kanálu.",
         "slides": {
           "where-it-lives": {
             "headline": "Kde jsou zdroje",
-            "body": "Jedna obrazovka pro každé vydavatelství, které jsi vybral.",
+            "body": "Jedna obrazovka pro každé vydavatelství, které jste vybral.",
             "steps": {
               "0": "Karta Ty, potom Zdroje.",
               "1": "Volba „Nepreferovat“ v nabídce ••• u článku se projeví hned, s možností Zpět, a vydavatelství se pak ukáže v Zdrojích."
@@ -2412,11 +2412,11 @@
           },
           "the-two-badges": {
             "headline": "Existují jen dva odznaky",
-            "body": "Klepni na každý z nich a uvidíš, co znamená a co neznamená, když chybí.",
+            "body": "Klepněte na každý z nich a uvidíte, co znamená a co neznamená, když chybí.",
             "reveal": {
               "government": {
                 "label": "Vládní zdroj",
-                "text": "Vydavatel je vládní orgán. Dobré vědět, když čteš oficiální prohlášení o úřední věci."
+                "text": "Vydavatel je vládní orgán. Dobré vědět, když čtete oficiální prohlášení o úřední věci."
               },
               "regulator": {
                 "label": "Úřední agentura",
@@ -2430,16 +2430,16 @@
           },
           "arrows-on-a-publisher": {
             "headline": "Ohvězdičkuj vydavatelství",
-            "body": "Otevři zemi a každé vydavatelství má hvězdičku. Hvězdička ho posune výš ve tvém kanálu.",
+            "body": "Otevřete zemi a každé vydavatelství má hvězdičku. Hvězdička ho posune výš ve vašem kanálu.",
             "ask": "Jaký je rozdíl mezi Preferovat a Nepreferovat?"
           },
           "mute-is-not-a-downrank": {
             "headline": "Nepreferovat ho skryje z kanálu",
-            "body": "Označ vydavatelství jako Nepreferovat a jeho články zmizí z tvého kanálu. Svět a související příběhy je ale mohou stále ukazovat. Klepni na každou kartu a polož ji tam, kam patří.",
+            "body": "Označte vydavatelství jako Nepreferovat a jeho články zmizí z vašeho kanálu. Svět a související příběhy je ale mohou stále ukazovat. Klepněte na každou kartu a položte ji tam, kam patří.",
             "steps": {
               "0": "Hvězdička: zobrazeno výš.",
               "1": "Nepreferovat: skryto z kanálu.",
-              "2": "Obojí můžeš zrušit v Zdrojích."
+              "2": "Obojí můžete zrušit v Zdrojích."
             },
             "sort": {
               "buckets": {
@@ -2460,11 +2460,11 @@
         "slides": {
           "three-shelves": {
             "headline": "Tři police na jedné obrazovce",
-            "body": "Obrazovka Nezajímá mě obsahuje všechno, co jsi Mera požádal, aby zadržel.",
+            "body": "Obrazovka Nezajímá mě obsahuje všechno, co jste Mera požádal, aby zadržela.",
             "steps": {
-              "0": "Slova a věci, které jsi skryl.",
-              "1": "Témata, která vidíš méně.",
-              "2": "Zdroje, které jsi označil jako Nepreferovat."
+              "0": "Slova a věci, které jste skryl.",
+              "1": "Témata, která vidíte méně.",
+              "2": "Zdroje, které jste označil jako Nepreferovat."
             },
             "ask": "Kde vidím všechno, co jsem odfiltroval?"
           },
@@ -2474,21 +2474,21 @@
           },
           "made-from-a-story": {
             "headline": "Odkud přesné filtry pocházejí",
-            "body": "Chceš přestat slyšet o jednom konkrétním místě. Co skutečně funguje?",
+            "body": "Chcete přestat slyšet o jednom konkrétním místě. Co skutečně funguje?",
             "choose": {
               "type-it": {
                 "label": "Napiš název místa do obrazovky filtrů",
                 "feedback": "To se uloží jako slova, ne jako místo. Užitečné, ale volnější, než jsi chtěl."
               },
               "from-an-article": {
-                "label": "Řekni to o příběhu, na který se díváš",
-                "feedback": "Ano. Napiš to Mera v chatu nebo použij kartu zpětné vazby u samotného příběhu. Filtr vznikne z reálného místa toho příběhu, takže přesně sedí."
+                "label": "Řekněte to o příběhu, na který se díváte",
+                "feedback": "Ano. Napište to Mera v chatu nebo použijte kartu zpětné vazby u samotného příběhu. Filtr vznikne z reálného místa toho příběhu, takže přesně sedí."
               }
             }
           },
           "typed-is-words-only": {
             "headline": "Napsané filtry jsou slova",
-            "body": "Můžeš přidat jeden ručně a je opravdu užitečný, protože zachytí frázi, kdekoli se objeví. Nemůže to ale být místo nebo zdroj, protože jméno, které napíšeš, by se téměř nikdy přesně neshodovalo s uloženým."
+            "body": "Můžete přidat jeden ručně a je opravdu užitečný, protože zachytí frázi, kdekoli se objeví. Nemůže to ale být místo nebo zdroj, protože jméno, které napíšete, by se téměř nikdy přesně neshodovalo s uloženým."
           },
           "soft-fades-hard-stays": {
             "headline": "Některé mizí, některé zůstanou",
@@ -2507,20 +2507,20 @@
         "slides": {
           "where-mera-is": {
             "headline": "Mera je na každé stránce",
-            "body": "Kulaté tlačítko Mera vpravo dole otevře chat a začne od stránky, na které jsi.",
+            "body": "Kulaté tlačítko Mera vpravo dole otevře chat a začne od stránky, na které jste.",
             "ask": "Kde najdu chat s Mera?"
           },
           "ask-what-it-knows": {
             "headline": "Začni tím, co ví",
-            "body": "„Co o mně víš?“ ti ukáže seznam, ze kterého opravdu pracuje. Je to nejrychlejší způsob, jak najít jeden zastaralý údaj, který už měsíc tiše ovlivňuje tvůj výběr zpráv."
+            "body": "„Co o mně víte?“ vám ukáže seznam, ze kterého opravdu pracuje. Je to nejrychlejší způsob, jak najít jeden zastaralý údaj, který už měsíc tiše ovlivňuje váš výběr zpráv."
           },
           "say-it-plainly": {
-            "headline": "Řekni to stejně, jako bys řekl člověku",
-            "body": "Žádné příkazy, žádná syntaxe. Klepni na pár příkladů.",
+            "headline": "Řekněte to stejně, jako byste řekl člověku",
+            "body": "Žádné příkazy, žádná syntaxe. Klepněte na pár příkladů.",
             "steps": {
-              "0": "Řekneš to prostě.",
+              "0": "Řeknete to prostě.",
               "1": "Mera zjistí, která nastavení to znamenají.",
-              "2": "Potvrdíš to, nebo ne."
+              "2": "Potvrdíte to, nebo ne."
             },
             "reveal": {
               "less-of": {
@@ -2547,18 +2547,18 @@
               },
               "waits-for-your-tap": {
                 "label": "Nic. Karta tam pořád čeká",
-                "feedback": "Správně. Karta obvykle nabízí volbu rozsahu, kterou můžeš udělat jen ty, takže čeká na klepnutí."
+                "feedback": "Správně. Karta obvykle nabízí volbu rozsahu, kterou můžete udělat jen vy, takže čeká na klepnutí."
               }
             },
             "ask": "Proč Mera neprovedla změnu, se kterou jsem souhlasil?"
           },
           "written-down": {
             "headline": "Každá změna je zapsaná",
-            "body": "Použité změny se zaznamenají s tím, jaké bylo předtím, čím se stalo a odkud přišly: z chatu, zpětné vazby, návrhu nebo od tebe. Nic, co Mera udělá s tvým profilem, není neviditelné."
+            "body": "Použité změny se zaznamenají s tím, jaké bylo předtím, čím se stalo a odkud přišly: z chatu, zpětné vazby, návrhu nebo od vás. Nic, co Mera udělá s vaším profilem, není neviditelné."
           },
           "take-it-back": {
             "headline": "A většinu lze vzít zpět",
-            "body": "Záznam zobrazíš tak, že otevřeš Nastavení, pak Mera Protocol a potom Protokol změn persony.",
+            "body": "Záznam zobrazíte tak, že otevřete Nastavení, pak Mera Protocol a potom Protokol změn persony.",
             "beforeAfter": {
               "before": "Změna váhy, přidané téma nebo odstraněný filtr: u těchto položek je tlačítko Vrátit, které vše uvede přesně do původního stavu.",
               "after": "Některé změny nelze vrátit a jsou tak označené: smazání údaje při úklidu nebo odstranění místa zahodí to, co by bylo potřeba k obnovení. Ty jsou v protokolu bez tlačítka Vrátit."
@@ -2582,21 +2582,21 @@
           },
           "processing-mode": {
             "headline": "Režim zpracování",
-            "body": "Kde probíhá přemýšlení. Klepni na obě možnosti.",
+            "body": "Kde probíhá přemýšlení. Klepněte na obě možnosti.",
             "reveal": {
               "cloud": {
                 "label": "Cloud (výchozí)",
-                "text": "Tvoje data jsou na tomhle telefonu zašifrovaná, otevřou se jen uvnitř uzavřeného enklávu a na cestu zpět se zašifrují znovu. Je to rychlé a funguje na každém telefonu. Aplikace před každým požadavkem neověřuje enkláv u výrobce čipů, což říká i naše FAQ nahlas. Tuhle kontrolu si můžeš provést sám v Nastavení, pod Mera Protocol."
+                "text": "Vaše data jsou na tomhle telefonu zašifrovaná, otevřou se jen uvnitř uzavřeného enklávu a na cestu zpět se zašifrují znovu. Je to rychlé a funguje na každém telefonu. Aplikace před každým požadavkem neověřuje enkláv u výrobce čipů, což říká i naše FAQ nahlas. Tuhle kontrolu si můžete provést sám v Nastavení, pod Mera Protocol."
               },
               "on-device": {
                 "label": "Na zařízení",
-                "text": "AI běží tady, a ne v cloudu. Tvoje tematické fráze se přesto odesílají k načtení zpráv a ukládají se bez jména. Nejdřív se stáhne model, je potřeba poměrně novější telefon a je znatelně pomalejší."
+                "text": "AI běží tady, a ne v cloudu. Vaše tematické fráze se přesto odesílají k načtení zpráv a ukládají se bez jména. Nejdřív se stáhne model, je potřeba poměrně novější telefon a je znatelně pomalejší."
               }
             }
           },
           "inject-noise": {
             "headline": "Vkládání šumu, zatím ve vývoji",
-            "body": "Odesílání vymyšlených témat spolu s těmi skutečnými by ztížilo čtení frází z tvého telefonu jako portrétu jednoho člověka. Je to část Mera Protocol, na které ještě pracujeme: zatím není hotová, takže pro ni neexistuje žádné nastavení a dnes nic nedoplňuje to, co tvůj telefon posílá. Radši ti to řekneme, než abychom tě nechali předpokládat ochranu, kterou nemáš."
+            "body": "Odesílání vymyšlených témat spolu s těmi skutečnými by ztížilo čtení frází z vašeho telefonu jako portrétu jednoho člověka. Je to část Mera Protocol, na které ještě pracujeme: zatím není hotová, takže pro ni neexistuje žádné nastavení a dnes nic nedoplňuje to, co váš telefon posílá. Radši vám to řekneme, než abychom vás nechali předpokládat ochranu, kterou nemáte."
           },
           "web-search": {
             "headline": "Webové vyhledávání v chatu",
@@ -2615,7 +2615,7 @@
           },
           "the-change-log": {
             "headline": "Protokol změn je také tady",
-            "body": "Protokol změn persony je na stejné obrazovce. Každá změna tvého profilu je uvedená v pořadí, od nejnovější, a u těch, které lze vrátit, je tlačítko Vrátit. Pokud se tvůj výběr zpráv zatoulal někam divně, tady zjistíš, kdy se to stalo.",
+            "body": "Protokol změn persony je na stejné obrazovce. Každá změna vašeho profilu je uvedená v pořadí, od nejnovější, a u těch, které lze vrátit, je tlačítko Vrátit. Pokud se váš výběr zpráv zatoulal někam divně, tady zjistíte, kdy se to stalo.",
             "ask": "Jak zjistím, co mění můj profil?"
           }
         }
@@ -2623,15 +2623,15 @@
       "library": {
         "slides": {
           "fact-checks": {
-            "body": "Spusť ho z nabídky ••• u článku nebo se zeptej Mera, jestli je tvrzení pravdivé. Chvíli to trvá a tečka na Knihovně ti řekne, až bude hotovo.",
+            "body": "Spusťte ho z nabídky ••• u článku nebo se zeptejte Mera, jestli je tvrzení pravdivé. Chvíli to trvá a tečka na Knihovně vám řekne, až bude hotovo.",
             "headline": "Ověřování trvá chvíli"
           },
           "history": {
-            "body": "Historie ukazuje publikace, které jsi otevřel přímo na jejich webu, a jak často se k nim vracíš. Zůstává v tomto telefonu.",
+            "body": "Historie ukazuje publikace, které jste otevřel přímo na jejich webu, a jak často se k nim vracíte. Zůstává v tomto telefonu.",
             "headline": "Kde čteš"
           },
           "saved": {
-            "body": "Klepnutím na záložku u libovolného článku si ho ponecháš. Uložené články zůstávají v tomto telefonu, dokud je neodstraníš.",
+            "body": "Klepnutím na záložku u libovolného článku si ho ponecháte. Uložené články zůstávají v tomto telefonu, dokud je neodstraníte.",
             "headline": "Uložené zůstává tady"
           },
           "stats": {
@@ -2639,27 +2639,27 @@
             "headline": "Posledních 30 dní"
           }
         },
-        "subtitle": "Co si ponecháváš, ověřuješ a otevíráš.",
-        "title": "Tvoje knihovna"
+        "subtitle": "Co si ponecháváte, ověřujete a otevíráte.",
+        "title": "Vaše knihovna"
       },
       "welcome": {
-        "title": "Vítej v Mera",
+        "title": "Vítejte v Mera",
         "subtitle": "Co je tahle aplikace, za minutu.",
         "slides": {
           "what": {
-            "headline": "Aplikace zpráv, která začíná u tebe",
+            "headline": "Aplikace zpráv, která začíná u vás",
             "body": "Většina zpravodajských aplikací začíná zprávami a doufá, že něco z nich sedne. Mera začíná u vás a pak hledá příběhy, které se dotýkají vašeho života."
           },
           "not-a-timeline": {
             "headline": "Žádná časová osa",
-            "body": "Nic tu není seřazeno podle toho, co je populární, nebo podle toho, co přišlo naposledy. Zkus hádat, co určuje pořadí.",
+            "body": "Nic tu není seřazeno podle toho, co je populární, nebo podle toho, co přišlo naposledy. Zkuste hádat, co určuje pořadí.",
             "choose": {
               "popular": {
                 "label": "Co čte nejvíc lidí",
                 "feedback": "Tady ne. Popularita jsou něčí jiné zprávy."
               },
               "yours": {
-                "label": "Jak moc se to dotýká tvého života",
+                "label": "Jak moc se to dotýká vašeho života",
                 "feedback": "Přesně tak. Všechno ostatní je jen pojistka pro shodu."
               },
               "newest": {
@@ -2672,32 +2672,32 @@
             "headline": "Tři kroky a to je celá aplikace",
             "body": "Je to opravdu takhle krátké.",
             "steps": {
-              "0": "Řekneš pár pravdivých věcí o svém životě.",
+              "0": "Řeknete pár pravdivých věcí o svém životě.",
               "1": "Mera z nich udělá věci, které má sledovat.",
-              "2": "Přečte si dnešní zprávy a nechá to, co se tebe týká."
+              "2": "Přečte si dnešní zprávy a nechá to, co se vás týká."
             }
           },
           "matching": {
-            "headline": "Tvůj život, ne tvoje kliknutí",
+            "headline": "Váš život, ne vaše kliknutí",
             "body": "Zdravotní sestra v malém městě a zdravotní sestra v hlavním městě tu dostanou jiné zprávy. Ne proto, že by jedna klikala víc, ale proto, že k nim opravdu doléhají jiné věci."
           },
           "stays-here": {
             "headline": "Zůstává v tomto telefonu",
-            "body": "Klepni na každé z nich a uvidíš, co to znamená.",
+            "body": "Klepněte na každé z nich a uvidíte, co to znamená.",
             "reveal": {
               "about-you": {
-                "label": "Co o tobě ví",
-                "text": "Tvoje údaje, příběhy, které sleduješ, a to, co jsi přečetl, se zapisují do tohoto telefonu a zůstávají tam. Servery Mera žádnou kopii neuchovávají."
+                "label": "Co o vás ví",
+                "text": "Vaše údaje, příběhy, které sledujete, a to, co jste přečetl, se zapisují do tohoto telefonu a zůstávají tam. Servery Mera žádnou kopii neuchovávají."
               },
               "what-leaves": {
                 "label": "Co skutečně odchází",
-                "text": "Krátké tematické fráze, například „nedostatek personálu v nemocnicích“. Servery Mera je ukládají bez jména nebo účtu, takže nic nezaznamenává, že fráze pochází od tebe."
+                "text": "Krátké tematické fráze, například „nedostatek personálu v nemocnicích“. Servery Mera je ukládají bez jména nebo účtu, takže nic nezaznamenává, že fráze pochází od vás."
               }
             }
           },
           "begin": {
-            "headline": "Připraven, až budeš",
-            "body": "Mera se tě zeptá na pár věcí. Žádné odpovědi nejsou špatně a cokoli můžeš později změnit."
+            "headline": "Připraven, až budete",
+            "body": "Mera se vás zeptá na pár věcí. Žádné odpovědi nejsou špatně a cokoli můžete později změnit."
           }
         }
       }
@@ -2708,9 +2708,9 @@
     "supportId": "ID podpory: {{id}}",
     "copySupportId": "Kopírovat ID podpory",
     "copied": "Zkopírováno",
-    "saveHint": "Ulož si toto ID. Podpora podle něj najde tvůj účet.",
+    "saveHint": "Uložte si toto ID. Podpora podle něj najde váš účet.",
     "mailFailedTitle": "Nepodařilo se otevřít poštovní aplikaci",
-    "mailFailedBody": "Zkopíruj naši adresu podpory a pošli nám e-mail z libovolné poštovní aplikace.",
+    "mailFailedBody": "Zkopírujte naši adresu podpory a pošlete nám e-mail z libovolné poštovní aplikace.",
     "copyAddress": "Kopírovat adresu"
   },
   "videoPlayer": {
@@ -2719,24 +2719,24 @@
     "playbackError": "Video se nepodařilo přehrát."
   },
   "subscriptions": {
-    "searchTooShort": "Napiš alespoň 2 znaky",
+    "searchTooShort": "Napište alespoň 2 znaky",
     "searchInFlight": "Hledám",
     "searchNoResults": "Tohoto vydavatele zatím nemáme",
     "searchError": "Hledání teď není dostupné",
-    "confirmTitle": "Odebíráš {{publisher}}?",
-    "confirmBody": "Ve tvém zdroji zpráv budeme {{publisher}} upřednostňovat a u článků, které napsali, ukážeme jejich zpravodajství.",
+    "confirmTitle": "Odebíráte {{publisher}}?",
+    "confirmBody": "Ve vašem zdroji zpráv budeme {{publisher}} upřednostňovat a u článků, které napsali, ukážeme jejich zpravodajství.",
     "confirmYes": "Ano, odebírám",
     "confirmNo": "Zatím ne",
-    "added": "Přidáno {{publisher}} do tvých odběrů",
-    "removed": "Odebráno {{publisher}} z tvých odběrů",
-    "coversThisStory": "Tenhle článek je ve tvém předplatném.",
+    "added": "Přidáno {{publisher}} do vašich odběrů",
+    "removed": "Odebráno {{publisher}} z vašich odběrů",
+    "coversThisStory": "Tenhle článek je ve vašem předplatném.",
     "subscribeAt": "Předplatit na {{publisher}}",
     "opensPublisherSite": "Otevře web vydavatele {{publisher}}"
   },
   "shareStats": {
     "shareDialogTitle": "Moje statistiky čtení v Mera",
     "sharingUnavailable": "Sdílení na tomto zařízení není dostupné.",
-    "shareFailed": "To nevyšlo. Zkus to znovu.",
+    "shareFailed": "To nevyšlo. Zkuste to znovu.",
     "card": {
       "countriesRest": "ostatní",
       "flagsMore": "+{{n}} dalších",
@@ -2779,21 +2779,21 @@
     "nothingNew": "Teď není co přidat",
     "moreFailed": "Témata se nepodařilo najít. Zkus to znovu.",
     "findTopics": "Najít témata",
-    "seeWhatToSave": "Podívej se, co uložit místo toho",
-    "seeWhatToSaveA11y": "Podívej se, co uložit místo \"{{statement}}\""
+    "seeWhatToSave": "Podívejte se, co uložit místo toho",
+    "seeWhatToSaveA11y": "Podívejte se, co uložit místo \"{{statement}}\""
   },
   "agentSteps": {
-    "legStart": "Přemýšlím nad tím, co jsi řekl",
+    "legStart": "Přemýšlím nad tím, co jste řekl",
     "loadSkill": "Zjišťuji, jak řešit {{topic}}",
     "loadSkillGeneric": "Zjišťuji, jak to řešit",
-    "findSimilarFacts": "Hledám, co jsi mi už řekl",
+    "findSimilarFacts": "Hledám, co jste mi už řekl",
     "lookupPlace": "Ověřuji oblast: {{query}}",
     "writeUp": "Sepisuji to, ať to můžeš zkontrolovat",
     "removing": "Odstraňuji, co jsi chtěl odstranit",
     "asking": "Kladu ti otázku",
     "working": "Pracuji na tom",
-    "legCapSentence": "Tohle vyžadovalo víc kroků, než Mera zvládne najednou. Zeptej se znovu, ať to pokračuje.",
-    "interrupted": "Tohle se přerušilo. Zeptej se znovu, ať to pokračuje.",
+    "legCapSentence": "Tohle vyžadovalo víc kroků, než Mera zvládne najednou. Zeptejte se znovu, ať to pokračuje.",
+    "interrupted": "Tohle se přerušilo. Zeptejte se znovu, ať to pokračuje.",
     "summaryFailed": "Něco nevyšlo",
     "statePending": "probíhá",
     "stateDone": "hotovo",
@@ -2802,15 +2802,15 @@
       "generic": "Tenhle krok se nedokončil",
       "interrupted": "Tohle se nedokončilo",
       "lookupPlace": "Oblast se nepodařilo ověřit, takže Mera použila, co už věděla",
-      "findSimilarFacts": "Nepodařilo se ověřit, co jsi už řekl, takže se to může opakovat",
+      "findSimilarFacts": "Nepodařilo se ověřit, co jste už řekl, takže se to může opakovat",
       "loadSkill": "Nepodařilo se načíst postup, takže Mera použila svůj obecný přístup",
       "writeUp": "Nepodařilo se to sepsat, takže nic přidáno nebylo",
       "removing": "Nepodařilo se to odstranit, takže to tam pořád je"
     },
-    "noRouteSentence": "Mera nepoznala, o čem to je. Zkus to říct jinak.",
+    "noRouteSentence": "Mera nepoznala, o čem to je. Zkuste to říct jinak.",
     "noProposalSentence": "Mera z toho nenašla nic, co by šlo přidat.",
-    "unknownToolSentence": "Něco se pokazilo na straně Mera. Zeptej se znovu, ať to pokračuje.",
-    "malformedChoiceSentence": "Mera ti nemohla ukázat možnosti. Zeptej se znovu, ať to pokračuje.",
+    "unknownToolSentence": "Něco se pokazilo na straně Mera. Zeptejte se znovu, ať to pokračuje.",
+    "malformedChoiceSentence": "Mera vám nemohla ukázat možnosti. Zeptejte se znovu, ať to pokračuje.",
     "doneInSteps_one": "Hotovo v {{count}} kroku",
     "doneInSteps_few": "Hotovo ve {{count}} krocích",
     "doneInSteps_many": "Hotovo v {{count}} krocích",
@@ -2828,12 +2828,12 @@
     "cardRefused": "Nepodařilo se to najít, takže se nic nezměnilo"
   },
   "skillPhrase": {
-    "residence": "kde bydlíš",
-    "work": "tvoji práci",
-    "interests": "co máš rád",
-    "origin": "odkud pocházíš",
-    "family": "tvoji rodinu",
-    "feedTuning": "tvůj zdroj zpráv",
+    "residence": "kde bydlíte",
+    "work": "vaši práci",
+    "interests": "co máte rád",
+    "origin": "odkud pocházíte",
+    "family": "vaši rodinu",
+    "feedTuning": "váš zdroj zpráv",
     "followStory": "příběh, který chceš sledovat"
   },
   "askChoice": {
@@ -2843,11 +2843,11 @@
   },
   "chatPhases": {
     "preparing": [
-      "Shromažďuji, co Mera o tobě už ví.",
-      "Skládám tvou otázku."
+      "Shromažďuji, co Mera o vás už ví.",
+      "Skládám vaši otázku."
     ],
     "queued": [
-      "Tvůj požadavek je na tvém telefonu jako další."
+      "Váš požadavek je na vašem telefonu jako další."
     ],
     "securing": [
       "Šifruji vaši zprávu, aby ji mohl přečíst jen model v jeho důvěryhodném prostředí.",
@@ -3247,7 +3247,7 @@
       "backupOff": "Zálohování vypnuto",
       "backupOn": "Zálohování zapnuto",
       "developer": "Vývojář",
-      "developerHint": "Ve verzi zobrazí Observability a sestavení.",
+      "developerHint": "Ve verzi zobrazí pozorovatelnost a sestavení.",
       "developerMode": "Režim pro vývojáře",
       "developerOn": "Režim pro vývojáře zapnut",
       "groupGeneral": "Obecné",
@@ -3275,8 +3275,8 @@
     "notifications": {
       "push": "Push oznámení",
       "when": "Kdy může Mera posílat oznámení",
-      "offLine": "Mera ti nic neposílá. Zapni to a vyber, kdy může posílat.",
-      "zeroTimes": "Vyber čas, jinak Mera neposílá žádná upozornění."
+      "offLine": "Mera vám nic neposílá. Zapněte to a vyberte, kdy může posílat.",
+      "zeroTimes": "Vyberte čas, jinak Mera neposílá žádná upozornění."
     },
     "fact": {
       "places": {
@@ -3337,7 +3337,7 @@
       "whatFollow": "Rád čtu o"
     },
     "settings": {
-      "whatCanYouDo": "Co umíš?"
+      "whatCanYouDo": "Co umíte?"
     }
   },
   "meraButton": {
@@ -3346,56 +3346,56 @@
     "moveBottomLeft": "Přesunout vlevo dolů",
     "moveBottomRight": "Přesunout vpravo dolů",
     "answerReady": "Mera, odpověď je připravena",
-    "tooltipNew": "Řekni Mera něco o sobě",
-    "working": "Mera pracuje na tvém požadavku",
-    "tooltipStories": "Klepni, chceš-li sledovat příběh"
+    "tooltipNew": "Řekněte Mera něco o sobě",
+    "working": "Mera pracuje na vašem požadavku",
+    "tooltipStories": "Klepněte, chcete-li sledovat příběh"
   },
   "meraIntro": {
-    "feed": "Jsi ve svém zdroji. Řekni mi, co tě ovlivňuje, pojmenuj něco ke sledování nebo se mě zeptej na cokoli ze zpráv.",
-    "interest": "Tato stránka ukazuje jeden z tvých údajů. Můžeš ho tady změnit nebo odebrat.",
-    "world": "Zeptej se mě na titulek nebo mi řekni zemi, ze které chceš zprávy.",
-    "checks": "Řekni mi tvrzení, které jsi viděl, a já ho vyhledám na webu.",
-    "checksNoWeb": "Vyhledávání na webu v chatu je vypnuté, takže teď tvrzení nemohu ověřit. Můžeš ho zapnout v Nastavení.",
-    "library": "Zeptej se mě na cokoli ze zpráv nebo mi řekni, co chceš sledovat.",
-    "facts": "Prohlížíš své údaje. Co chceš změnit?",
-    "sources": "Zeptej se mě na médium nebo mi řekni, co chceš sledovat.",
-    "settings": "Zeptej se mě, co umím, nebo jak Mera nakládá s tvými daty.",
+    "feed": "Jste ve svém zdroji. Řekněte mi, co vás ovlivňuje, pojmenujte něco ke sledování nebo se mě zeptejte na cokoli ze zpráv.",
+    "interest": "Tato stránka ukazuje jeden z vašich údajů. Můžete ho tady změnit nebo odebrat.",
+    "world": "Zeptejte se mě na titulek nebo mi řekněte zemi, ze které chcete zprávy.",
+    "checks": "Řekněte mi tvrzení, které jste viděl, a já ho vyhledám na webu.",
+    "checksNoWeb": "Vyhledávání na webu v chatu je vypnuté, takže teď tvrzení nemohu ověřit. Můžete ho zapnout v Nastavení.",
+    "library": "Zeptejte se mě na cokoli ze zpráv nebo mi řekněte, co chcete sledovat.",
+    "facts": "Prohlížíte své údaje. Co chcete změnit?",
+    "sources": "Zeptejte se mě na médium nebo mi řekněte, co chcete sledovat.",
+    "settings": "Zeptejte se mě, co umím, nebo jak Mera nakládá s vašimi daty.",
     "onDevice": {
-      "feed": "Jsi ve svém zdroji. Řekni mi, co rád sleduješ, a upravím, co se tu zobrazuje.",
-      "library": "Řekni mi, co rád čteš, a budu to mít na paměti pro tvůj zdroj.",
-      "world": "Řekni mi, na kterých místech ti záleží, a budu je mít na paměti pro tvůj zdroj.",
-      "sources": "Řekni mi, co sleduješ, a budu to mít na paměti pro tvůj zdroj."
+      "feed": "Jste ve svém zdroji. Řekněte mi, co rád sledujete, a upravím, co se tu zobrazuje.",
+      "library": "Řekněte mi, co rád čtete, a budu to mít na paměti pro váš zdroj.",
+      "world": "Řekněte mi, na kterých místech vám záleží, a budu je mít na paměti pro váš zdroj.",
+      "sources": "Řekněte mi, co sledujete, a budu to mít na paměti pro váš zdroj."
     }
   },
   "meraDraft": {
     "changeInterest": "Změnit můj údaj \"{{statement}}\" na ",
     "removeInterest": "Odebrat můj údaj \"{{statement}}\"",
-    "followStory": "Dávej mi vědět o vývoji příběhu "
+    "followStory": "Dávejte mi vědět o vývoji příběhu "
   },
   "appLock": {
-    "forgot": "Zapomněl jsi PIN? Přihlas se znovu a nastav nový PIN.",
+    "forgot": "Zapomněl jste PIN? Přihlaste se znovu a nastavte nový PIN.",
     "intro": "Při každém otevření Mera na tomto telefonu vyžadovat PIN."
   },
   "explainer": {
     "feed": {
-      "p1": "Zprávy vybrané pro tebe podle údajů, které o tobě Mera ví. Každá karta ukazuje, který údaj ji přivedl a proč se tu objevila.",
-      "p2": "Průběžný zdroj zobrazuje všechny příběhy v jednom seznamu. Zdroj rozdělený podle údajů seskupí stejné příběhy podle údaje. Příběhy obsahují ty, které sleduješ."
+      "p1": "Zprávy vybrané pro vás podle údajů, které o vás Mera ví. Každá karta ukazuje, který údaj ji přivedl a proč se tu objevila.",
+      "p2": "Průběžný zdroj zobrazuje všechny příběhy v jednom seznamu. Zdroj rozdělený podle údajů seskupí stejné příběhy podle údaje. Příběhy obsahují ty, které sledujete."
     },
     "stories": {
-      "p1": "Příběhy, které jsi zvolil ke sledování. Každý dál shromažďuje nové články, jak se vyvíjí, a ukazuje, co je nového od tvé poslední návštěvy.",
-      "p2": "Sleduj příběh tlačítkem Mera nebo z článku. Sledování tady můžeš kdykoli zrušit."
+      "p1": "Příběhy, které jste zvolil ke sledování. Každý dál shromažďuje nové články, jak se vyvíjí, a ukazuje, co je nového od vaší poslední návštěvy.",
+      "p2": "Sledujte příběh tlačítkem Mera nebo z článku. Sledování tady můžete kdykoli zrušit."
     }
   },
   "gate": {
-    "noEmailBody": "Při přihlašování v tomto telefonu něco selhalo. Kontaktuj podporu, nebo resetuj tento telefon a přihlas se znovu.",
-    "noEmailTitle": "S tvým účtem je problém",
+    "noEmailBody": "Při přihlašování v tomto telefonu něco selhalo. Kontaktujte podporu, nebo resetujte tento telefon a přihlaste se znovu.",
+    "noEmailTitle": "S vaším účtem je problém",
     "contactSupport": "Kontaktovat podporu",
     "resetPhone": "Resetovat tento telefon a přihlásit se znovu",
     "resetTitle": "Resetovat tento telefon?",
-    "resetBody": "Tím tě odhlásíme a smažeme data Mera v tomto telefonu, včetně toho, co jsi Meře řekl. Tvůj účet se nesmaže a stažené AI modely zůstanou. Pokud používáš zálohu, tvůj obnovovací kód vrátí data zpět.",
+    "resetBody": "Tím vás odhlásíme a smažeme data Mera v tomto telefonu, včetně toho, co jste Meře řekl. Váš účet se nesmaže a stažené AI modely zůstanou. Pokud používáte zálohu, váš obnovovací kód vrátí data zpět.",
     "resetConfirm": "Resetovat",
     "signIn": "Přihlásit se v tomto telefonu",
-    "signInBody": "Při přihlašování v tomto telefonu něco selhalo. Tvá data tu jsou v bezpečí. Přihlas se znovu, nebo kontaktuj podporu."
+    "signInBody": "Při přihlašování v tomto telefonu něco selhalo. Vaše data tu jsou v bezpečí. Přihlaste se znovu, nebo kontaktujte podporu."
   },
   "relatedSort": {
     "relevance": "Nejlepší shoda",
@@ -3403,9 +3403,9 @@
     "newest": "Nejnovější nejdříve"
   },
   "kevChat": {
-    "askIntent": "Co chceš udělat?",
-    "askFact": "Který údaj máš na mysli?",
-    "askTopic": "Které téma máš na mysli?",
+    "askIntent": "Co chcete udělat?",
+    "askFact": "Který údaj máte na mysli?",
+    "askTopic": "Které téma máte na mysli?",
     "persona": {
       "share": "Přidat jako nový údaj",
       "remove": "Odebrat uložený údaj",

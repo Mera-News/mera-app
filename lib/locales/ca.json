@@ -143,7 +143,7 @@
             "Estem carregant els articles d'avui al telèfon…",
             "Preparant les notícies d'avui per a tu…"
           ],
-          "amberSubline": "Si us plau, mantén aquesta pantalla oberta."
+          "amberSubline": "Si et plau, mantén aquesta pantalla oberta."
         },
         "downloading": {
           "headlines": [
@@ -612,7 +612,7 @@
     "readingAgainA11y": "Mera està tornant a llegir."
   },
   "trackedStories": {
-    "followChatIntro": "Digue'm què vols seguir i ho configuro.",
+    "followChatIntro": "Digues-me què vols seguir i ho configuro.",
     "emptyTitle": "Encara no segueixes cap notícia",
     "title": "Notícies seguides",
     "trackAction": "Segueix la notícia",
@@ -1274,7 +1274,7 @@
     "hideKeyboard": "Amaga el teclat",
     "stop": "Atura",
     "stopped": "Aturat",
-    "replyLeakFallback": "Entès. Hi vols afegir res més?",
+    "replyLeakFallback": "Entesa. Hi vols afegir res més?",
     "replyProcessFallback": "Ho sento, no ho he pogut fer. Ho pots tornar a dir?",
     "cloudOnlyNotice": "Això necessita el núvol privat de Mera. Pots canviar-ho a Configuració, a Mera Protocol.",
     "onDeviceBetaNote": "Al telèfon està en beta, així que les respostes poden ser més lentes o menys precises.",
@@ -1812,7 +1812,7 @@
     "saveFailedTitle": "No s'ha pogut desar el lloc",
     "saveFailedBody": "Torna-ho a provar.",
     "deleteConfirmTitle": "Vols eliminar aquest lloc?",
-    "deleteConfirmBody": "Ja no influirà en el teu feed ni apareixerà a World.",
+    "deleteConfirmBody": "Ja no influirà en el teu feed ni apareixerà a Món.",
     "deleteFailedTitle": "No s'ha pogut eliminar el lloc",
     "deleteFailedBody": "Torna-ho a provar.",
     "footnote": "Quantes notícies locals aporta cada lloc. Elimina'l o canvia'n l'etiqueta des del menú •••.",
@@ -2473,7 +2473,7 @@
             },
             "reveal": {
               "less-of": {
-                "label": "\"Menys futbol, si us plau\"",
+                "label": "\"Menys futbol, si et plau\"",
                 "text": "Mera ho converteix en un tema desactivat i et mostra el canvi abans d'aplicar-hi res."
               },
               "more-of": {

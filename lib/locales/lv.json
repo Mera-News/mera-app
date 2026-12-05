@@ -88,7 +88,7 @@
     "freePlan": "Bezmaksas plāns",
     "active": "Aktīvs",
     "planPending": "{{plan}} · tiek aktivizēts",
-    "analysedForYou": "Mera izlasīts",
+    "analysedForYou": "Mera izlasīta",
     "available24h": "Pieejams, pēdējās 24 stundas",
     "discarded": "Atmests",
     "promoEndsNoRenew": "Akcijas piekļuve · beidzas {{date}}, neatjaunosies",
@@ -140,26 +140,26 @@
       "stages": {
         "fetching": {
           "headlines": [
-            "Šodienas raksti tiek ielādēti jūsu tālrunī…",
-            "Šodienas ziņas tiek sagatavotas jums…"
+            "Šodienas raksti tiek ielādēti tavā tālrunī…",
+            "Šodienas ziņas tiek sagatavotas tev…"
           ],
-          "amberSubline": "Lūdzu, neaizveriet šo ekrānu."
+          "amberSubline": "Lūdzu, neaizver šo ekrānu."
         },
         "downloading": {
           "headlines": [
-            "Šodienas raksti tiek lejupielādēti jūsu tālrunī.",
-            "Raksti vispirms nonāk jūsu tālrunī, pirms kaut kas tiek izvēlēts jums."
+            "Šodienas raksti tiek lejupielādēti tavā tālrunī.",
+            "Raksti vispirms nonāk tavā tālrunī, pirms kaut kas tiek izvēlēts tev."
           ]
         },
         "grouping": {
           "headlines": [
             "Viena un tā pati ziņa bieži parādās vienlaikus daudzās vietās.",
-            "Katras ziņas vienu versiju izvēlamies, lai jūsu plūsma nebūtu atkārtota."
+            "Katras ziņas vienu versiju izvēlamies, lai tava plūsma nebūtu atkārtota."
           ]
         },
         "preparing": {
           "headlines": [
-            "Sakārtojam jūsu plūsmu.",
+            "Sakārtojam tavu plūsmu.",
             "Gandrīz gatavs. Pirmās kartītes parādīsies pašas."
           ]
         }
@@ -170,23 +170,23 @@
         "grouping": "Grupējam dublētās ziņas",
         "analysing": "Analizējam atbilstību",
         "summarising": "Rakstām jūsu iemeslus",
-        "preparing": "Gatavojam jūsu plūsmu"
+        "preparing": "Gatavojam tavu plūsmu"
       },
       "downloadProgress": "Lejupielādēti {{done}} no {{total}} rakstiem",
       "chunks": {
         "ready": "Pabeigtas {{ready}} no {{total}} analīzes partijām"
       },
       "stageA11y": "{{index}}. solis no {{total}}: {{name}}",
-      "readingProgress": "Lasām {{done}} no {{total}} jums",
+      "readingProgress": "Lasām {{done}} no {{total}} tev",
       "onDeviceReading": "Mera lasa ziņas šajā tālrunī.",
       "writingReasons": "Rakstām īsu piezīmi katrai atbilstošajai ziņai."
     },
     "syncToast": {
       "relevanceTitle": "Aprēķina atbilstību",
-      "reasonsTitle": "Rakstām iemeslus jums",
+      "reasonsTitle": "Rakstām iemeslus tev",
       "onDeviceTitle": "Vērtē jūsu tālrunī",
       "completedTitle": "Viss gatavs",
-      "completedMessage": "Jūsu plūsma ir gatava"
+      "completedMessage": "Tava plūsma ir gatava"
     },
     "analysingProgress": "Analizēti {{done}} no {{total}} rakstiem",
     "statsPublishedPending_zero": "{{formatted}} rakstu publicēti pēdējo 24 stundu laikā.",
@@ -195,31 +195,31 @@
     "statsPublished_zero": "{{formatted}} rakstu publicēti pēdējo 24 stundu laikā,",
     "statsPublished_one": "{{formatted}} raksts publicēts pēdējo 24 stundu laikā,",
     "statsPublished_other": "{{formatted}} raksti publicēti pēdējo 24 stundu laikā,",
-    "statsAnalysed_zero": "{{formatted}} rakstu analizēti jums,",
-    "statsAnalysed_one": "{{formatted}} raksts analizēts jums,",
-    "statsAnalysed_other": "{{formatted}} raksti analizēti jums,",
-    "statsRead_zero": "un jūs izlasījāt {{formatted}}.",
-    "statsRead_one": "un jūs izlasījāt {{formatted}}.",
-    "statsRead_other": "un jūs izlasījāt {{formatted}}.",
-    "loadingA11y": "Ielādējam jūsu plūsmu",
+    "statsAnalysed_zero": "{{formatted}} rakstu analizēti tev,",
+    "statsAnalysed_one": "{{formatted}} raksts analizēts tev,",
+    "statsAnalysed_other": "{{formatted}} raksti analizēti tev,",
+    "statsRead_zero": "un tu izlasīji {{formatted}}.",
+    "statsRead_one": "un tu izlasīji {{formatted}}.",
+    "statsRead_other": "un tu izlasīji {{formatted}}.",
+    "loadingA11y": "Ielādējam tavu plūsmu",
     "reasonWritingA11y": "iemesls tiek rakstīts",
-    "findingStories": "Meklējam jūsu ziņas",
+    "findingStories": "Meklējam tavas ziņas",
     "findingStoriesBody": "Tās parādīsies šeit, tiklīdz būs gatavas",
-    "processingOffline": "Jūs esat bezsaistē. Jūsu ziņas parādīsies, kad atkal būsiet tiešsaistē.",
-    "forYouTitle": "Jums",
+    "processingOffline": "Tu esi bezsaistē. Tavas ziņas parādīsies, kad atkal būsi tiešsaistē.",
+    "forYouTitle": "Tev",
     "newStoriesBelowA11y": "Jaunas ziņas zemāk",
-    "noFactsBody": "Pieskarieties Mera pogai un pastāstiet tai par savu dzīvi. Tā atrod ziņas, kas jūs ietekmē.",
-    "noteWait": "Lūdzu, uzgaidiet, kamēr Mera raksta iemeslu.",
+    "noFactsBody": "Pieskaries Mera pogai un pastāsti tai par savu dzīvi. Tā atrod ziņas, kas tevi ietekmē.",
+    "noteWait": "Lūdzu, uzgaidi, kamēr Mera raksta iemeslu.",
     "opened": "Atvērts",
-    "statsSyncAnalysing_zero": "{{formatted}} rakstu tiek analizēti jums,",
-    "statsSyncAnalysing_one": "{{formatted}} raksts tiek analizēts jums,",
-    "statsSyncAnalysing_other": "{{formatted}} raksti tiek analizēti jums,",
+    "statsSyncAnalysing_zero": "{{formatted}} rakstu tiek analizēti tev,",
+    "statsSyncAnalysing_one": "{{formatted}} raksts tiek analizēts tev,",
+    "statsSyncAnalysing_other": "{{formatted}} raksti tiek analizēti tev,",
     "statsSyncFrom_zero": "no {{formatted}} publicētu rakstu pēdējo 24 stundu laikā.",
     "statsSyncFrom_one": "no {{formatted}} publicēta raksta pēdējo 24 stundu laikā.",
     "statsSyncFrom_other": "no {{formatted}} publicētiem rakstiem pēdējo 24 stundu laikā.",
-    "statsZeroFetched": "Mera vēl nav varējusi ielādēt nevienu rakstu. Tā turpinās mēģināt. Ja tas atkārtojas, sazinieties ar atbalstu.",
-    "statsZeroAnalysedTail": "bet Mera vēl nav varējusi analizēt nevienu jums. Tā turpinās mēģināt. Ja tas atkārtojas, sazinieties ar atbalstu.",
-    "statsZeroRelevantTail": "bet neviens vēl neizskatās atbilstošs. Pārskatiet savu profilu vai sazinieties ar atbalstu.",
+    "statsZeroFetched": "Mera vēl nav varējusi ielādēt nevienu rakstu. Tā turpinās mēģināt. Ja tas atkārtojas, sazinies ar atbalstu.",
+    "statsZeroAnalysedTail": "bet Mera vēl nav varējusi analizēt nevienu tev. Tā turpinās mēģināt. Ja tas atkārtojas, sazinies ar atbalstu.",
+    "statsZeroRelevantTail": "bet neviens vēl neizskatās atbilstošs. Pārskati savu profilu vai sazinies ar atbalstu.",
     "view": {
       "a11y": "Skats: {{view}}. Mainīt skatu",
       "continuous": "Nepārtraukta plūsma",
@@ -261,7 +261,7 @@
       "announce_zero": "Rāda: {{show}}, {{formatted}} rakstu",
       "announce_one": "Rāda: {{show}}, {{formatted}} raksts",
       "announce_other": "Rāda: {{show}}, {{formatted}} raksti",
-      "emptyPicks": "Mera vēl nav jums neko izvēlējusies.",
+      "emptyPicks": "Mera vēl nav tev neko izvēlējusies.",
       "emptyUnread": "Mera šeit ir izlasījusi visu.",
       "showAll": "Rādīt visus rakstus",
       "discarded": "Mera atmeta",
@@ -605,14 +605,14 @@
     "funnelKept": "Vērts jūsu laika",
     "funnelWaiting": "Gaida, kad Mera izlasīs",
     "readsAgain": "Mera lasīs vēlreiz plkst. {{time}}.",
-    "readsAgainOrIndividual": "Mera lasīs vēlreiz plkst. {{time}}, vai tagad ar Individual.",
+    "readsAgainOrIndividual": "Mera lasīs vēlreiz plkst. {{time}}, vai tagad ar Individuālo.",
     "tryNow": "Izmēģināt tagad",
     "seePlans": "Skatīt plānus",
     "readOnPhone": "Lasīt šajā tālrunī",
     "readingAgainA11y": "Mera lasa vēlreiz."
   },
   "trackedStories": {
-    "followChatIntro": "Pastāstiet, ko vēlaties sekot, un es to iestatīšu.",
+    "followChatIntro": "Pastāsti, ko vēlies sekot, un es to iestatīšu.",
     "emptyTitle": "Vēl nav neviena sekotā stāsta",
     "title": "Sekotie stāsti",
     "trackAction": "Sekot stāstam",
@@ -623,16 +623,16 @@
     "endedLabel": "Beidzies",
     "emptyCta": "Doties uz plūsmu",
     "trackChatSeed": "Vēlos sekot šim stāstam.",
-    "alreadyTrackingTitle": "Jūs jau sekojat šim",
+    "alreadyTrackingTitle": "Tu jau seko šim",
     "alreadyTrackingBody": "Šim stāstam nevar sekot divreiz. Pārtraucot sekošanu, tiks dzēsts viss šim stāstam saglabātais.",
     "goToStoryAction": "Doties uz stāstu",
     "removeMemberAction": "Nav daļa no šī stāsta",
     "removeMemberConfirmTitle": "Noņemt šo rakstu?",
     "removeMemberConfirmBody": "Šis raksts tiks noņemts no stāsta laika līnijas. Mera turpina sekot pašam stāstam.",
-    "timelineLoadFailed": "Neizdevās ielādēt šo stāstu. Velciet uz leju, lai mēģinātu vēlreiz.",
-    "deleteFailed": "Neizdevās pārtraukt sekot šim stāstam. Mēģiniet vēlreiz.",
-    "removeFailed": "Neizdevās noņemt šo rakstu no stāsta. Mēģiniet vēlreiz.",
-    "emptyBodyMera": "Sekojiet jebkam, kas jums patīk: komandai, māksliniekam, ilgstošam stāstam. Tas ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus. Lai sāktu, pieskarieties Mera pogai.",
+    "timelineLoadFailed": "Neizdevās ielādēt šo stāstu. Velc uz leju, lai mēģinātu vēlreiz.",
+    "deleteFailed": "Neizdevās pārtraukt sekot šim stāstam. Mēģini vēlreiz.",
+    "removeFailed": "Neizdevās noņemt šo rakstu no stāsta. Mēģini vēlreiz.",
+    "emptyBodyMera": "Seko jebkam, kas tev patīk: komandai, māksliniekam, ilgstošam stāstam. Tas ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus. Lai sāktu, pieskaries Mera pogai.",
     "followedSince": "Seko kopš {{date}}",
     "learnAbout": "Uzziniet par stāstiem",
     "nextNote": "Mera šeit pievieno jaunus materiālus, kamēr stāsts attīstās.",
@@ -689,7 +689,7 @@
   "notificationCenter": {
     "title": "Paziņojumi",
     "empty": "Tu esi visu apskatījis",
-    "dailyLimitTitle": "Mera šodien jau ir izlasījis",
+    "dailyLimitTitle": "Mera šodien jau ir izlasījusi",
     "dailyLimitBody": "Mera atkal lasīs tavā vietā pēc ikdienas atiestatīšanas.",
     "emptyBody": "Viss, kam nepieciešama tava uzmanība, piemēram, profila tīrīšana vai jautājums no Mera, parādīsies šeit.",
     "settingsLink": "Paziņojumu iestatījumi",
@@ -753,7 +753,7 @@
         "sentenceMore": "Pievienosim vēl vienu. Es gribu sekot {blank}"
       },
       "facts": {
-        "suggestedByMera": "Mera ieteikts",
+        "suggestedByMera": "Mera ieteikta",
         "sentence": "Par mani: {blank}",
         "field": "Fakts par tevi",
         "saveFailed": "Nevarēja saglabāt šo faktu. Mēģini vēlreiz.",
@@ -1121,22 +1121,22 @@
     "restoredDescription_zero": "{{count}} vienumu atjaunoti šajā ierīcē.",
     "restoredDescription_one": "{{count}} vienums atjaunots šajā ierīcē.",
     "restoredDescription_other": "{{count}} vienumi atjaunoti šajā ierīcē.",
-    "backgroundRestricted": "Fona atsvaidzināšana ir izslēgta, tāpēc dublējumi nevar darboties paši. Izmantojiet Dublēt tagad vai ieslēdziet to ierīces iestatījumos.",
+    "backgroundRestricted": "Fona atsvaidzināšana ir izslēgta, tāpēc dublējumi nevar darboties paši. Izmanto Dublēt tagad vai ieslēdz to ierīces iestatījumos.",
     "restoreWhereTitle": "Kur ir jūsu dublējums",
-    "restoreWhereDescription": "Izvēlieties, kur to saglabājāt. Pirms kaut kas tiks aizstāts, redzēsiet, kas tur ir.",
-    "restartNeeded": "Dati ir atjaunoti. Aizveriet un atkal atveriet lietotni, lai tos redzētu.",
+    "restoreWhereDescription": "Izvēlies, kur to saglabāji. Pirms kaut kas tiks aizstāts, redzēsi, kas tur ir.",
+    "restartNeeded": "Dati ir atjaunoti. Aizver un atkal atver lietotni, lai tos redzētu.",
     "statusFromCloud": "Pēdējais dublējums {{when}}, atrasts: {{provider}}",
     "statusFailed": "Pēdējais dublējums neizdevās {{when}}",
     "accepted": "Pieņemts",
     "change": "Mainīt",
-    "codeSavedHint": "Saglabāts. Pieskarieties Rādīt, lai to redzētu vēlreiz.",
+    "codeSavedHint": "Saglabāts. Pieskaries Rādīt, lai to redzētu vēlreiz.",
     "finish": "Pabeigt iestatīšanu",
     "foundDate": "Dublējums no {{date}}",
     "foundIn": "Atrasts: {{place}}",
-    "restoreBody": "Jauns tālrunis? Atjaunojiet agrāk veidotu dublējumu. Jums būs nepieciešams tā atkopšanas kods.",
+    "restoreBody": "Jauns tālrunis? Atjauno agrāk veidotu dublējumu. Tev būs nepieciešams tā atkopšanas kods.",
     "restoreCodeHint": "Kods, ko pierakstījāt, iestatot dublēšanu.",
     "restoreReplaces": "Šajā tālrunī tiks aizstāts profils, saglabātie raksti un vēsture.",
-    "restoringHint": "Turiet Mera atvērtu Wi-Fi tīklā. Tas aizņem minūti vai divas.",
+    "restoringHint": "Turi Mera atvērtu Wi-Fi tīklā. Tas aizņem minūti vai divas.",
     "restoringTitle": "Datu atjaunošana",
     "schedule": "Grafiks: {{cadence}}",
     "show": "Rādīt",
@@ -1165,16 +1165,16 @@
     "absolutelySure": "Vai esat pilnīgi pārliecināts?",
     "yesDeleteAccount": "Jā, dzēst kontu",
     "deletionFailedTitle": "Dzēšana neizdevās",
-    "deletionFailedDescription": "Dzēšot kontu radās problēma. Lūdzu, mēģiniet vēlreiz.",
+    "deletionFailedDescription": "Dzēšot kontu radās problēma. Lūdzu, mēģini vēlreiz.",
     "deleteAccountConfirmGrace": "Konts tiks ieplānots dzēšanai un pēc 30 dienām dzēsts galīgi. Šis tālrunis vairs nevarēs tajā pierakstīties. To nevar atsaukt.",
     "deleteAccountWarningGrace": "⚠️ Pēc 30 dienām konta dati tiks neatgriezeniski noņemti. Norēķinu ieraksti tiek glabāti 8 gadus pēc to pēdējās izmaiņas grāmatvedības vajadzībām. To nevar atsaukt.",
     "finalConfirmationBodyGrace": "Tas ieplāno konta neatgriezenisku dzēšanu pēc 30 dienām.",
     "accountDeletionScheduledTitle": "Dzēšana ieplānota",
-    "accountDeletionScheduledDescription": "Jūsu konts tiks neatgriezeniski dzēsts pēc 30 dienām.",
+    "accountDeletionScheduledDescription": "Tavs konts tiks neatgriezeniski dzēsts pēc 30 dienām.",
     "signedOutTitle": "Izrakstījies",
-    "signedOutDescription": "Jūs esat veiksmīgi izrakstījies.",
+    "signedOutDescription": "Tu esi veiksmīgi izrakstījies.",
     "logoutFailedTitle": "Izrakstīšanās neizdevās",
-    "logoutFailedDescription": "Izrakstoties radās problēma. Lūdzu, mēģiniet vēlreiz.",
+    "logoutFailedDescription": "Izrakstoties radās problēma. Lūdzu, mēģini vēlreiz.",
     "rateApp": "Novērtēt Mera News"
   },
   "settings": {
@@ -1186,17 +1186,17 @@
     "factDeletedTitle": "Fakts dzēsts",
     "factDeletedDescription": "Fakts un tā sekotās tēmas ir noņemtas.",
     "deleteFailedTitle": "Dzēšana neizdevās",
-    "deleteFailedDescription": "Faktu nevarēja izdzēst. Lūdzu, mēģiniet vēlreiz.",
+    "deleteFailedDescription": "Faktu nevarēja izdzēst. Lūdzu, mēģini vēlreiz.",
     "deleteFactTitle": "Dzēst faktu",
     "deleteFactConfirm": "Vai tiešām vēlaties dzēst šo faktu?",
     "deleteFactWarning": "Tā tēmas un tajās atrastie raksti tiks dzēsti arī, un Mera vairs nemeklēs ziņas par to.",
     "yesDelete": "Jā, dzēst",
     "addTopic": "Pievienot tēmu",
-    "addTopicDescription": "Lūdzu, ievadiet tēmu, ko vēlaties sekot šim faktam. Lietotne atrod ziņas pēc jūsu tēmas un saprot to saistību ar faktu.",
+    "addTopicDescription": "Lūdzu, ievadi tēmu, ko vēlies sekot šim faktam. Lietotne atrod ziņas pēc tavas tēmas un saprot to saistību ar faktu.",
     "addTopicPlaceholder": "piem., AI regulējums Eiropā",
     "adding": "Pievieno...",
     "generateMoreTopicsFailedTitle": "Tēmu ģenerēšana neizdevās",
-    "generateMoreTopicsFailedDescription": "Jaunas tēmas nevarēja ģenerēt. Lūdzu, mēģiniet vēlreiz.",
+    "generateMoreTopicsFailedDescription": "Jaunas tēmas nevarēja ģenerēt. Lūdzu, mēģini vēlreiz.",
     "starterPlan": "Starter plāns",
     "individualPlan": "Individuālais plāns",
     "professionalPlan": "Profesionālais plāns",
@@ -1204,17 +1204,17 @@
   },
   "errors": {
     "somethingWentWrong": "Radās kļūda",
-    "unexpectedError": "Radās negaidīta kļūda. Lūdzu, mēģiniet vēlreiz.",
+    "unexpectedError": "Radās negaidīta kļūda. Lūdzu, mēģini vēlreiz.",
     "failedToLoad": "Ielādēt neizdevās",
     "errorLoadingContent": "Kļūda, ielādējot saturu",
-    "networkError": "Nevar izveidot savienojumu ar serveri. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
-    "feedError": "Nevarēja ielādēt jūsu plūsmu. Lūdzu, mēģiniet vēlreiz.",
+    "networkError": "Nevar izveidot savienojumu ar serveri. Pārbaudi savienojumu un mēģini vēlreiz.",
+    "feedError": "Nevarēja ielādēt tavu plūsmu. Lūdzu, mēģini vēlreiz.",
     "accountRestricted": "Konts ierobežots",
-    "accountRestrictedDescription": "Jūsu konts ir ierobežots. Lūdzu, sazinieties ar atbalstu.",
+    "accountRestrictedDescription": "Tavs konts ir ierobežots. Lūdzu, sazinies ar atbalstu.",
     "scoring": {
       "offline": {
         "title": "Jūs esat bezsaistē",
-        "message": "Mēs nevaram sasniegt serveri, lai izvēlētos ziņas jums. Pārbaudiet savienojumu: plūsma atjaunosies pati, kad būsiet atkal tiešsaistē."
+        "message": "Mēs nevaram sasniegt serveri, lai izvēlētos ziņas tev. Pārbaudi savienojumu: plūsma atjaunosies pati, kad būsi atkal tiešsaistē."
       },
       "server": {
         "title": "Pakalpojums nav pieejams",
@@ -1222,11 +1222,11 @@
       },
       "generic": {
         "title": "Nevarēja atjaunot plūsmu",
-        "message": "Izvēloties ziņas jums, radās kļūda. Mēs turpināsim mēģināt: ja problēma paliks, velciet uz leju, lai atsvaidzinātu."
+        "message": "Izvēloties ziņas tev, radās kļūda. Mēs turpināsim mēģināt: ja problēma paliks, velc uz leju, lai atsvaidzinātu."
       }
     },
     "accountRestrictedContact": "Rakstīt atbalstam",
-    "networkErrorBody": "Nevar izveidot savienojumu. Lūdzu, pārbaudiet interneta savienojumu.",
+    "networkErrorBody": "Nevar izveidot savienojumu. Lūdzu, pārbaudi interneta savienojumu.",
     "networkErrorTitle": "Tīkla kļūda"
   },
   "download": {
@@ -1467,28 +1467,28 @@
     "allRowsLoaded": "Ielādētas visas {{count}} rindas"
   },
   "sync": {
-    "fetchingTopics": "Meklējam šodienas ziņas jūsu tēmām…",
+    "fetchingTopics": "Meklējam šodienas ziņas tavām tēmām…",
     "checkingForUpdates": "Pārbaudām atjauninājumus…",
     "downloadingArticles": "Lejupielādējam rakstus…",
     "savingArticles": "Saglabājam rakstus…",
     "analyzingRelevance": "Analizējam atbilstību…",
-    "upToDate": "Jūsu plūsma ir atjaunota",
+    "upToDate": "Tava plūsma ir atjaunota",
     "waitingForConnection": "Gaidām savienojumu…",
     "serverUnavailable": "Serveris nav pieejams, drīz mēģināsim vēlreiz",
-    "sessionExpired": "Sesija beidzās, lūdzu, pierakstieties vēlreiz",
-    "noTopics": "Pievienojiet tēmas, lai redzētu savas ziņas",
-    "storageFull": "Atbrīvojiet ierīces atmiņu un mēģiniet vēlreiz",
-    "syncFailed": "Mēs nevarējām ielādēt jaunāko saturu. Velciet uz leju, lai atsvaidzinātu."
+    "sessionExpired": "Sesija beidzās, lūdzu, pieraksties vēlreiz",
+    "noTopics": "Pievieno tēmas, lai redzētu savas ziņas",
+    "storageFull": "Atbrīvo ierīces atmiņu un mēģini vēlreiz",
+    "syncFailed": "Mēs nevarējām ielādēt jaunāko saturu. Velc uz leju, lai atsvaidzinātu."
   },
   "personaAudit": {
     "title": "Izmaiņas jūsu profilā",
-    "empty": "Izmaiņu vēl nav. Kamēr Mera pielāgo jūsu profilu, katra izmaiņa parādīsies šeit.",
+    "empty": "Izmaiņu vēl nav. Kamēr Mera pielāgo tavu profilu, katra izmaiņa parādīsies šeit.",
     "revertedBadge": "Atsaukts",
     "revertConfirmTitle": "Atsaukt šo izmaiņu?",
-    "revertConfirmBody": "Tas atgriezīs jūsu profilu tādā stāvoklī, kāds tas bija pirms izmaiņas.",
+    "revertConfirmBody": "Tas atgriezīs tavu profilu tādā stāvoklī, kāds tas bija pirms izmaiņas.",
     "revertConfirmCta": "Atsaukt",
     "revertSuccessTitle": "Izmaiņa atsaukta",
-    "revertSuccessBody": "Jūsu profils ir atgriezts iepriekšējā stāvoklī.",
+    "revertSuccessBody": "Tavs profils ir atgriezts iepriekšējā stāvoklī.",
     "revertFailedTitle": "Neizdevās atsaukt",
     "revertFailedBody": "Šo izmaiņu pašlaik nevar atsaukt.",
     "sources": {
@@ -1498,7 +1498,7 @@
       "digest": "Kopsavilkums",
       "slider": "Manuāli",
       "migration": "Iestatīšana",
-      "user": "Jūs",
+      "user": "Tu",
       "llm": "Automātiski noteikts",
       "unknown": "Sistēma"
     },
@@ -1525,7 +1525,7 @@
       "retireSuppression": "Noņemts filtrs",
       "setSourceScopePref": "Pielāgots avotu tvērums",
       "migrateFact": "Pārnesta interese",
-      "setScoringOverride": "Pielāgots, kā tiek kārtotas jūsu ziņas",
+      "setScoringOverride": "Pielāgots, kā tiek kārtotas tavas ziņas",
       "setFactPlaces": "Mainīts, no kurienes nāk ziņas",
       "setFactNewsStopped": "Apturētas ziņas par interesi"
     },
@@ -1540,10 +1540,10 @@
       "notInterested": "Neinteresē {{name}}",
       "showingAgain": "Atkal rādām {{name}}",
       "moreFrom": "Vairāk no {{name}}",
-      "cleared": "Notīrīts jūsu iestatījums par {{name}}",
+      "cleared": "Notīrīts tavs iestatījums par {{name}}",
       "moreSourcesFrom": "Vairāk avotu no {{name}}",
       "fewerSourcesFrom": "Mazāk avotu no {{name}}",
-      "clearedSourcesFrom": "Notīrīts jūsu iestatījums avotiem no {{name}}",
+      "clearedSourcesFrom": "Notīrīts tavs iestatījums avotiem no {{name}}",
       "carriedOver": "Pārnests {{name}}",
       "undone": "Atsaukts: {{change}}",
       "placesSet": "Mainīts, no kurienes nāk ziņas par {{name}}",
@@ -1555,23 +1555,23 @@
   },
   "calibration": {
     "notificationTitle": "Pielāgojiet Mera savai gaumei",
-    "notificationBody": "Pēdējā laikā Mera kārtošana ierīcē {{count}} reizes nesakrita ar pašas spriedumu. Pārkalibrējiet, lai novērstu atšķirību.",
+    "notificationBody": "Pēdējā laikā Mera kārtošana ierīcē {{count}} reizes nesakrita ar pašas spriedumu. Pārkalibrē, lai novērstu atšķirību.",
     "recalibrateChip": "Pārkalibrēt tagad",
-    "chatIntro": "Pēdējā laikā esmu šaubījies par to, kā kārtoju jūsu ziņas. Vai lai pārkalibrēju, lai mana vērtēšana labāk atbilstu jūsu gaumei? Pieskarieties \"Pārkalibrēt tagad\", un es to noregulēšu. To vienmēr varat atsaukt.",
+    "chatIntro": "Pēdējā laikā esmu šaubījusies par to, kā kārtoju tavas ziņas. Vai lai pārkalibrēju, lai mana vērtēšana labāk atbilstu tavai gaumei? Pieskaries \"Pārkalibrēt tagad\", un es to noregulēšu. To vienmēr vari atsaukt.",
     "confirmChip": "Pārkalibrēt tagad",
-    "runningBody": "Pārkalibrējam jūsu kārtošanu…",
+    "runningBody": "Pārkalibrējam tavu kārtošanu…",
     "successTitle": "Pārkalibrēts",
     "successBody": "Es noregulēju kārtošanu, lai tā labāk atbilstu tavai gaumei.",
-    "noChangeBody": "Jūsu kārtošana jau izskatās labi noregulēta, izmaiņas nav vajadzīgas.",
+    "noChangeBody": "Tava kārtošana jau izskatās labi noregulēta, izmaiņas nav vajadzīgas.",
     "failedBody": "Pašlaik nevarēju pabeigt pārkalibrēšanu. Mēģināšu vēlāk.",
     "actionRecalibrate": "Pārvērtēt atbilstības vērtēšanu"
   },
   "feedbackTree": {
     "confirmMuteTitle": "Vai nekad nerādīt šo izdevumu?",
-    "confirmMuteBody": "Jūs vairs neredzēsiet rakstus no {{publication}}. To jebkurā laikā varat atsaukt.",
+    "confirmMuteBody": "Tu vairs neredzēsi rakstus no {{publication}}. To jebkurā laikā vari atsaukt.",
     "undoneTitle": "Izmaiņa atsaukta",
     "followStory": "Sekot šim stāstam",
-    "confirmMuteBodyUnnamed": "Jūs vairs neredzēsiet rakstus no šī izdevuma. To jebkurā laikā varat atsaukt.",
+    "confirmMuteBodyUnnamed": "Tu vairs neredzēsi rakstus no šī izdevuma. To jebkurā laikā vari atsaukt.",
     "menu": {
       "title": "Kas ir greizi ar šo stāstu?",
       "again": "Vēl kaut kas?",
@@ -1958,10 +1958,10 @@
     "appearanceLight": "Gaišs",
     "appearanceTitle": "Izskats",
     "blurHint": "Visā lietotnē mīkstina raksta attēlus.",
-    "minimapHint": "Īsu līniju josla Feed kreisajā malā: baltas kartes, ko esi redzējis, oranžas jaunām. Velc, lai pārietu.",
-    "minimapTitle": "Feed minikarte",
+    "minimapHint": "Īsu līniju josla Plūsmas kreisajā malā: baltas kartes, ko esi redzējis, oranžas jaunām. Velc, lai pārietu.",
+    "minimapTitle": "Plūsmas minikarte",
     "openOn": "Atvērt",
-    "sectionFeed": "Feed",
+    "sectionFeed": "Plūsma",
     "meraButtonTitle": "Mera poga",
     "meraButtonHint": "Izvēlies peldošās Mera pogas krāsu. Tā paliek vienāda gaišajā un tumšajā režīmā."
   },
@@ -2043,7 +2043,7 @@
           },
           "sort-them": {
             "headline": "Kurš no šiem ir fakts?",
-            "body": "Pieskarieties kartītei un pēc tam pieskarieties vietai, kur tai jābūt.",
+            "body": "Pieskaries kartītei un pēc tam pieskaries vietai, kur tai jābūt.",
             "sort": {
               "buckets": {
                 "fact": "Fakts",
@@ -2059,42 +2059,42 @@
           },
           "importance": {
             "headline": "Daži fakti ir svarīgāki par citiem",
-            "body": "Cilnē Tu atveriet savus faktus un pieskarieties jebkam, ko Mera par jums zina, lai palielinātu vai samazinātu tā nozīmi, pārformulētu to vai noņemtu. Nozīmes samazināšana ir maigāka nekā dzēšana, un parasti tas ir labākais pirmais solis.",
+            "body": "Cilnē Tu atver savus faktus un pieskaries jebkam, ko Mera par tevi zina, lai palielinātu vai samazinātu tā nozīmi, pārformulētu to vai noņemtu. Nozīmes samazināšana ir maigāka nekā dzēšana, un parasti tas ir labākais pirmais solis.",
             "ask": "Kā mainīt, cik svarīgs ir viens no maniem faktiem?"
           },
           "your-profile": {
             "body": "Viss, ko Mera izmanto, lai atrastu, kas ietekmē jūs, vienuviet. Pieskarieties katram.",
-            "headline": "Jūsu profils",
+            "headline": "Tavs profils",
             "reveal": {
               "facts": {
                 "label": "Fakti",
-                "text": "Patiesi apgalvojumi par to, kas ietekmē jūs. Katrs no tiem atrod savas tēmas."
+                "text": "Patiesi apgalvojumi par to, kas ietekmē tevi. Katrs no tiem atrod savas tēmas."
               },
               "places": {
                 "label": "Vietas",
-                "text": "Kur jūs dzīvojat, strādājat un ceļojat. Tās atnes vietējās ziņas un pievieno savas valstis sadaļai Pasaule."
+                "text": "Kur tu dzīvo, strādā un ceļo. Tās atnes vietējās ziņas un pievieno savas valstis sadaļai Pasaule."
               },
               "show-less": {
                 "label": "Rādīt mazāk par",
-                "text": "Tēmas, no kurām jūs atteicāties faktā. Mera rāda mazāk stāstu par tām."
+                "text": "Tēmas, no kurām tu atteicies faktā. Mera rāda mazāk stāstu par tām."
               },
               "sources": {
                 "label": "Avoti",
-                "text": "Izdevumi, kurus dodat priekšroku, tie, ko paslēpāt no savas plūsmas, un tie, par kuriem maksājat."
+                "text": "Izdevumi, kurus dod priekšroku, tie, ko paslēpi no savas plūsmas, un tie, par kuriem maksā."
               }
             }
           },
           "profile-or-story": {
-            "body": "Jūsu profils ir domāts tam, kas ietekmē jūs. Visu pārējo vienkārši sekojiet.",
+            "body": "Tavs profils ir domāts tam, kas ietekmē tevi. Visu pārējo vienkārši seko.",
             "headline": "Profils vai stāsts?",
             "reveal": {
               "follow": {
                 "label": "Man patīk Formula 1",
-                "text": "Tas neietekmē jūs, tāpēc vienkārši sekojiet tam. Sekošana ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus."
+                "text": "Tas neietekmē tevi, tāpēc vienkārši seko tam. Sekošana ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus."
               },
               "profile": {
                 "label": "Es braucu uz Monāko",
-                "text": "Tas ietekmē jūs, tāpēc tas tiek ievietots jūsu profilā. Mera MI salīdzina ziņas ar to un aprēķina ietekmi uz jūsu ceļojumu."
+                "text": "Tas ietekmē tevi, tāpēc tas tiek ievietots tavā profilā. Mera MI salīdzina ziņas ar to un aprēķina ietekmi uz tavu ceļojumu."
               }
             }
           }
@@ -2119,12 +2119,12 @@
             },
             "beforeAfter": {
               "before": "Pirms izlasīšanas: kartīte atrodas augšā kopā ar visu pārējo jauno.",
-              "after": "Pēc izlasīšanas: tā pati kartīte, joprojām tur, tikai sakārtota tālāk sarakstā. Ritiniet uz leju, un varat to lasīt atkal jebkurā laikā."
+              "after": "Pēc izlasīšanas: tā pati kartīte, joprojām tur, tikai sakārtota tālāk sarakstā. Ritini uz leju, un vari to lasīt atkal jebkurā laikā."
             }
           },
           "what-counts-as-read": {
             "headline": "\"Izlasīts\" ir plašāks, nekā domājat",
-            "body": "Pieskarieties vismaz diviem, lai redzētu, kas tiek skaitīts.",
+            "body": "Pieskaries vismaz diviem, lai redzētu, kas tiek skaitīts.",
             "reveal": {
               "open": {
                 "label": "Atverot to",
@@ -2132,7 +2132,7 @@
               },
               "dwell": {
                 "label": "Tikai skatoties",
-                "text": "Arī kartīte, kas pusotru sekundi pareizi atrodas jūsu ekrānā, tiek skaitīta. Ātra ritināšana garām nē."
+                "text": "Arī kartīte, kas pusotru sekundi pareizi atrodas tavā ekrānā, tiek skaitīta. Ātra ritināšana garām nē."
               },
               "act": {
                 "label": "Rīcība ar to",
@@ -2146,12 +2146,12 @@
           },
           "why-this-one": {
             "headline": "Kāpēc tieši šis?",
-            "body": "Katrai kartītei ir īss teikums, kas skaidro, kāpēc tā jums nonāca, un vārds, cik svarīga tā šķiet. Ja iemesls šķiet nepareizs, tas ir vissvarīgākais, ko varat pateikt Mera.",
+            "body": "Katrai kartītei ir īss teikums, kas skaidro, kāpēc tā tev nonāca, un vārds, cik svarīga tā šķiet. Ja iemesls šķiet nepareizs, tas ir vissvarīgākais, ko vari pateikt Mera.",
             "ask": "No kurienes nāk iemesls zem stāsta?"
           },
           "quiet-by-design": {
             "headline": "Apzināti kluss plūsma",
-            "body": "Mera nerāda skaitļus, kamēr lasāt. Pieskarieties abiem, lai redzētu, kā katrs skats paliek kluss.",
+            "body": "Mera nerāda skaitļus, kamēr lasāt. Pieskaries abiem, lai redzētu, kā katrs skats paliek kluss.",
             "ask": "Kāpēc plūsmā nerāda, cik stāstu ienāca?",
             "reveal": {
               "feed": {
@@ -2170,7 +2170,7 @@
           },
           "caught-up": {
             "headline": "Beigšanās ir kārtībā",
-            "body": "Kad vairs nav nekā jauna, Mera to pasaka un apstājas. Tā neaizpildīs sarakstu, lai jūs turpinātu ritināt. Viss, ko jau esat izlasījis, joprojām ir zemāk, ja vēlaties."
+            "body": "Kad vairs nav nekā jauna, Mera to pasaka un apstājas. Tā neaizpildīs sarakstu, lai tu turpinātu ritināt. Viss, ko jau esi izlasījis, joprojām ir zemāk, ja vēlies."
           }
         }
       },
@@ -2186,15 +2186,15 @@
             "headline": "Īkšķis bez iemesla tiek izmests",
             "body": "Tas pārsteidz cilvēkus, tāpēc ir vērts to pateikt skaidri.",
             "steps": {
-              "0": "Jūs pieskaraties īkšķim.",
+              "0": "Tu pieskaries īkšķim.",
               "1": "Atveras neliela kartīte un jautā, par ko tas bija.",
-              "2": "Ja neko neteiksiet, nekas netiek saglabāts."
+              "2": "Ja neko nepateiksi, nekas netiek saglabāts."
             },
             "ask": "Kāpēc viens īkšķis uz leju pats par sevi nemaina neko?"
           },
           "the-reason": {
             "headline": "Iemesls ir noderīgā daļa",
-            "body": "Kurš no šiem patiesi maina jūsu plūsmu?",
+            "body": "Kurš no šiem patiesi maina tavu plūsmu?",
             "choose": {
               "just-thumb": {
                 "label": "Īkšķis uz leju un nekas cits",
@@ -2208,11 +2208,11 @@
           },
           "undo": {
             "headline": "Atsaukšana vienmēr ir blakus",
-            "body": "Katra izmaiņa, kas veikta pēc atsauksmes, rāda īsu apstiprinājumu ar blakus esošu Atsaukt. Pieskarieties tam, un tas ir tā, it kā nekas nebūtu noticis."
+            "body": "Katra izmaiņa, kas veikta pēc atsauksmes, rāda īsu apstiprinājumu ar blakus esošu Atsaukt. Pieskaries tam, un tas ir tā, it kā nekas nebūtu noticis."
           },
           "it-adds-up": {
             "headline": "Mazi labojumi ir labāki par lieliem",
-            "body": "Jums nav jāsalabo viss profils vienā reizē. Divi vai trīs godīgi labojumi nedēļas laikā pārvieto plūsmu tālāk nekā jebkura gara sesija.",
+            "body": "Tev nav jāsalabo viss profils vienā reizē. Divi vai trīs godīgi labojumi nedēļas laikā pārvieto plūsmu tālāk nekā jebkura gara sesija.",
             "ask": "Cik ātri mana atsauksme parādās plūsmā?"
           }
         }
@@ -2223,15 +2223,15 @@
         "slides": {
           "stays-on-phone": {
             "headline": "Daļa par jums tiek glabāta šeit",
-            "body": "Jūsu fakti, sekotie stāsti, vietas un viss, ko esat izlasījis, atrodas šajā tālrunī. Mera serveri nesaglabā kopiju, tāpēc izrakstīšanās izdzēš jūsu profilu. Jaunā tālrunī Dublējums var to atjaunot."
+            "body": "Tavi fakti, sekotie stāsti, vietas un viss, ko esi izlasījis, atrodas šajā tālrunī. Mera serveri nesaglabā kopiju, tāpēc izrakstīšanās izdzēš tavu profilu. Jaunā tālrunī Dublējums var to atjaunot."
           },
           "what-leaves": {
             "headline": "Kas tiešām tiek nosūtīts",
             "body": "Galvenās lietas un iemesls, kāpēc katra no tām tiek nosūtīta.",
             "steps": {
               "0": "Īsas tēmu frāzes, lai būtu, ar ko salīdzināt stāstus.",
-              "1": "Kā jūs pierakstāties, tas ir šis tālrunis un kādā plānā esat.",
-              "2": "Raksti, ko pieprasa jūsu tālrunis, un šifrētais teksts, ko Mera nosūta, lai to izlasītu jūsu vietā, skaitīts katrā dienā, lai piemērotu jūsu plānu."
+              "1": "Kā tu pieraksties, tas ir šis tālrunis un kādā plānā esi.",
+              "2": "Raksti, ko pieprasa tavs tālrunis, un šifrētais teksts, ko Mera nosūta, lai to izlasītu tavā vietā, skaitīts katrā dienā, lai piemērotu tavu plānu."
             },
             "ask": "Ko lietotne nosūta uz jūsu serveriem?"
           },
@@ -2239,17 +2239,17 @@
             "headline": "Noklusējums ir šifrēts mākonis",
             "body": "Dienas ziņu lasīšana prasa diezgan daudz domāšanas, un vairums tālruņu to labprātāk nedarītu. Tāpēc šādi ārpus kastes šis darbs notiek mākonī.",
             "beforeAfter": {
-              "before": "Versija, ko mēs labprāt stāstītu: jūsu tālrunis dara visu, vienmēr.",
-              "after": "Kas patiesībā ir taisnība: pēc noklusējuma domāšana notiek mākonī, šifrēta šajā tālrunī un atvērta tikai slēgtā enklāvā. Ierīcē darbojas slēdzis, ko varat pārslēgt. Mēs labāk to pateiksim, nekā ļausim jums to pieņemt."
+              "before": "Versija, ko mēs labprāt stāstītu: tavs tālrunis dara visu, vienmēr.",
+              "after": "Kas patiesībā ir taisnība: pēc noklusējuma domāšana notiek mākonī, šifrēta šajā tālrunī un atvērta tikai slēgtā enklāvā. Ierīcē darbojas slēdzis, ko vari pārslēgt. Mēs labāk to pateiksim, nekā ļausim tev to pieņemt."
             }
           },
           "on-device-option": {
             "headline": "Ierīcē, ja vēlaties",
-            "body": "Atveriet Iestatījumus, pēc tam Mera protokols, lai pārvietotu apstrādi uz šo tālruni. MI, kas lasa jūsu ziņas, tad darbojas šeit, nevis mākonī. Jūsu tēmu frāzes joprojām tiek nosūtītas ziņu iegūšanai, un pierakstīšanās joprojām prasa šo tālruni. Vispirms tiek lejupielādēts modelis, nepieciešams samērā jauns tālrunis, un tas ir manāmi lēnāks, tieši tāpēc tas nav noklusējums."
+            "body": "Atver Iestatījumus, pēc tam Mera protokols, lai pārvietotu apstrādi uz šo tālruni. MI, kas lasa tavas ziņas, tad darbojas šeit, nevis mākonī. Tavas tēmu frāzes joprojām tiek nosūtītas ziņu iegūšanai, un pierakstīšanās joprojām prasa šo tālruni. Vispirms tiek lejupielādēts modelis, nepieciešams samērā jauns tālrunis, un tas ir manāmi lēnāks, tieši tāpēc tas nav noklusējums."
           },
           "what-we-keep": {
             "headline": "Ko mēs tiešām saglabājam",
-            "body": "Kāds abonements jums ir. Katras dienas skaits, cik rakstu jums nosūtīts, cik šifrēta teksta Mera nosūtīja, lai to izlasītu jūsu vietā, un cik pieprasījumos (pats teksts nekad), kad sasniedzāt sava plāna dienas lasīšanas limitu, un kurās dienās izmantojāt Mera, glabājas 90 dienas. Jūsu paziņojumu laiki, valoda un apstrādes izvēle. Atbildes, ko nosūtāt Mera komandas jautājumiem. Pieteikšanās ieraksts šim tālrunim, dzēsts kopā ar kontu. Tēmu frāzes tiek glabātas kešatmiņā tikai pēc sava teksta, bez ieraksta par to, kas tās pieprasīja, un tiek dzēstas pēc četrpadsmit dienām bez lietošanas.",
+            "body": "Kāds abonements tev ir. Katras dienas skaits, cik rakstu tev nosūtīts, cik šifrēta teksta Mera nosūtīja, lai to izlasītu tavā vietā, un cik pieprasījumos (pats teksts nekad), kad sasniedzi sava plāna dienas lasīšanas limitu, un kurās dienās izmantoji Mera, glabājas 90 dienas. Tavi paziņojumu laiki, valoda un apstrādes izvēle. Atbildes, ko nosūti Mera komandas jautājumiem. Pieteikšanās ieraksts šim tālrunim, dzēsts kopā ar kontu. Tēmu frāzes tiek glabātas kešatmiņā tikai pēc sava teksta, bez ieraksta par to, kas tās pieprasīja, un tiek dzēstas pēc četrpadsmit dienām bez lietošanas.",
             "ask": "Ko Mera glabā par mani saviem serveriem?"
           }
         }
@@ -2260,24 +2260,24 @@
         "slides": {
           "what-it-is": {
             "headline": "Visam pārējam, kas jums patīk",
-            "body": "Komanda, mākslinieks, vēlēšanas, vētra. Sekojiet vienreiz, un jaunie raksti sakrājas vienuviet. Sekošana ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus."
+            "body": "Komanda, mākslinieks, vēlēšanas, vētra. Seko vienreiz, un jaunie raksti sakrājas vienuviet. Sekošana ir bez maksas un bez ierobežojumiem, un neviens MI nelasa sekotos stāstus."
           },
           "two-ways-in": {
             "headline": "Divi veidi, kā sākt",
             "body": "Abi noved uz vienu un to pašu vietu.",
             "steps": {
-              "0": "Rakstā atveriet izvēlni ••• un pieskarieties Sekot šim stāstam.",
-              "1": "Vai pieskarieties Mera pogai un pateiciet, par ko vēlaties sekot."
+              "0": "Rakstā atver izvēlni ••• un pieskaries Sekot šim stāstam.",
+              "1": "Vai pieskaries Mera pogai un pasaki, par ko vēlies sekot."
             },
             "ask": "Kā sekot stāstam?"
           },
           "pick-the-scope": {
             "headline": "Cik plašam tam jābūt?",
-            "body": "Mera piedāvā trīs vai četras robežas, un jūs pieskaraties vienai. Nekas netiek sekots, kamēr to nedarāt. Kuru jūs izvēlētos tiesas lietai?",
+            "body": "Mera piedāvā trīs vai četras robežas, un tu pieskaries vienai. Nekas netiek sekots, kamēr to nedari. Kuru tu izvēlētos tiesas lietai?",
             "choose": {
               "narrow": {
                 "label": "Tikai šī tiesas prāva",
-                "feedback": "Šaurs un kluss. Saņemsiet spriedumu un gandrīz neko citu."
+                "feedback": "Šaurs un kluss. Saņemsi spriedumu un gandrīz neko citu."
               },
               "medium": {
                 "label": "Šī tiesas prāva un tai sekojošās apelācijas",
@@ -2285,7 +2285,7 @@
               },
               "wide": {
                 "label": "Viss skandāls, no kura tā izauga",
-                "feedback": "Plašs. Saņemsiet daudz, arī lietas, kas ir tikai vāji saistītas."
+                "feedback": "Plašs. Saņemsi daudz, arī lietas, kas ir tikai vāji saistītas."
               }
             }
           },
@@ -2295,7 +2295,7 @@
           },
           "stop-following": {
             "headline": "Pārtraukt var ar vienu pieskārienu",
-            "body": "Atveriet stāstu un pārtrauciet sekošanu. Sakrātā laika līnija pazūd kopā ar to, tāpēc, ja vēlaties tikai pauzi, ievērojiet, ka tā ir dzēšana, nevis pauze.",
+            "body": "Atver stāstu un pārtrauc sekošanu. Sakrātā laika līnija pazūd kopā ar to, tāpēc, ja vēlies tikai pauzi, ievēro, ka tā ir dzēšana, nevis pauze.",
             "ask": "Kas notiek ar laika līniju, ja pārtraucu sekot stāstam?"
           }
         }
@@ -2306,15 +2306,15 @@
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tīši nav par jums",
-            "body": "Pasaule ir vienīgā vieta, kur Mera neizmanto jūsu profilu. Šeit nekas netiek vērtēts jums, nav iemeslu, un no tā, ko šeit atverat, nekas netiek mācīts. Tikai tas, ar ko katras valsts redakcijas ir sākušas. Katram stāstam redzamais avots un secība ir atkarīgi no jūsu valodas un lasīšanas vērtējuma.",
+            "body": "Pasaule ir vienīgā vieta, kur Mera neizmanto tavu profilu. Šeit nekas netiek vērtēts tev, nav iemeslu, un no tā, ko šeit atver, nekas netiek mācīts. Tikai tas, ar ko katras valsts redakcijas ir sākušas. Katram stāstam redzamais avots un secība ir atkarīgi no tavas valodas un lasīšanas vērtējuma.",
             "ask": "Kāpēc Pasaule nav personalizēta?"
           },
           "the-chips": {
             "headline": "Viena lapa katrai valstij",
-            "body": "Mera veido lapas jums, un jūs tās varat mainīt.",
+            "body": "Mera veido lapas tev, un tu vari tās mainīt.",
             "steps": {
-              "0": "Pasaule ir pirmā, ja vien to nepārvietojat.",
-              "1": "Pēc tam jūsu valsts un jūsu vietu valstis, un aiz tām jebkura valsts, ko esat pievienojis pats."
+              "0": "Pasaule ir pirmā, ja vien to nepārvieto.",
+              "1": "Pēc tam tava valsts un tavu vietu valstis, un aiz tām jebkura valsts, ko esi pievienojis pats."
             }
           },
           "the-plus-chip": {
@@ -2323,11 +2323,11 @@
             "choose": {
               "places": {
                 "label": "Jūsu vietas",
-                "feedback": "Jūsu vietas pievieno savas valstis pašas. Jebkurai citai valstij nospiediet un turiet lapas nosaukumu Pasaules galvenē."
+                "feedback": "Tavas vietas pievieno savas valstis pašas. Jebkurai citai valstij nospied un turi lapas nosaukumu Pasaules galvenē."
               },
               "sources": {
                 "label": "Ilgs nospiedums uz Pasaules lapas nosaukuma",
-                "feedback": "Pareizi. Nospiediet un turiet lapas nosaukumu, pēc tam meklējiet valsti un pievienojiet to."
+                "feedback": "Pareizi. Nospied un turi lapas nosaukumu, pēc tam meklē valsti un pievieno to."
               },
               "settings": {
                 "label": "Iestatījumi",
@@ -2341,7 +2341,7 @@
           },
           "hide-a-chip": {
             "headline": "Par daudz valstu",
-            "body": "Nospiediet un turiet lapas nosaukumu, pēc tam pieskarieties x pie valsts, lai paslēptu tās lapu. Ja valsts nāk no kādas no jūsu vietām, vieta paliek jūsu profilā un pazūd tikai lapa.",
+            "body": "Nospied un turi lapas nosaukumu, pēc tam pieskaries x pie valsts, lai paslēptu tās lapu. Ja valsts nāk no kādas no tavām vietām, vieta paliek tavā profilā un pazūd tikai lapa.",
             "ask": "Kā no Pasaules noņemt valsts lapu?"
           }
         }
@@ -2361,11 +2361,11 @@
           },
           "the-two-badges": {
             "headline": "Pastāv tikai divas nozīmītes",
-            "body": "Pieskarieties katrai, lai redzētu, ko tā nozīmē un ko tās neesamība nenozīmē.",
+            "body": "Pieskaries katrai, lai redzētu, ko tā nozīmē un ko tās neesamība nenozīmē.",
             "reveal": {
               "government": {
                 "label": "Valsts avots",
-                "text": "Izdevējs ir valsts iestāde. Ir vērts zināt, ja lasāt oficiālu paziņojumu par oficiālu lietu."
+                "text": "Izdevējs ir valsts iestāde. Ir vērts zināt, ja lasi oficiālu paziņojumu par oficiālu lietu."
               },
               "regulator": {
                 "label": "Oficiāla aģentūra",
@@ -2379,12 +2379,12 @@
           },
           "arrows-on-a-publisher": {
             "headline": "Atzīmējiet izdevumu ar zvaigzni",
-            "body": "Atveriet valsti, un katram izdevumam ir zvaigzne. Zvaigzne pārvieto to augstāk jūsu plūsmā.",
+            "body": "Atver valsti, un katram izdevumam ir zvaigzne. Zvaigzne pārvieto to augstāk tavā plūsmā.",
             "ask": "Kāda ir atšķirība starp Izvēlēts un Nav izvēlēts?"
           },
           "mute-is-not-a-downrank": {
             "headline": "Nav izvēlēts paslēpj to no jūsu plūsmas",
-            "body": "Atzīmējiet izdevumu kā Nav izvēlēts, un tā stāsti pazūd no jūsu plūsmas. Pasaule un saistītie stāsti joprojām var tos rādīt. Pieskarieties katrai kartītei un novietojiet to, kur tai vieta.",
+            "body": "Atzīmē izdevumu kā Nav izvēlēts, un tā stāsti pazūd no tavas plūsmas. Pasaule un saistītie stāsti joprojām var tos rādīt. Pieskaries katrai kartītei un novieto to, kur tai vieta.",
             "steps": {
               "0": "Zvaigzne: rādīts augstāk.",
               "1": "Nav izvēlēts: paslēpts no jūsu plūsmas.",
@@ -2409,9 +2409,9 @@
         "slides": {
           "three-shelves": {
             "headline": "Trīs plaukti vienā ekrānā",
-            "body": "Ekrānā Nav interesanti glabājas viss, ko esat lūdzis Mera paturēt prom.",
+            "body": "Ekrānā Nav interesanti glabājas viss, ko esi lūdzis Mera paturēt prom.",
             "steps": {
-              "0": "Vārdi un lietas, ko esat paslēpis.",
+              "0": "Vārdi un lietas, ko esi paslēpis.",
               "1": "Tēmas, ko redzat retāk.",
               "2": "Avoti, ko atzīmējāt kā Nav izvēlēts."
             },
@@ -2423,28 +2423,28 @@
           },
           "made-from-a-story": {
             "headline": "No kurienes nāk precīzākie",
-            "body": "Jūs vēlaties pārstāt dzirdēt par vienu konkrētu vietu. Kas patiesībā darbojas?",
+            "body": "Tu vēlies pārstāt dzirdēt par vienu konkrētu vietu. Kas patiesībā darbojas?",
             "choose": {
               "type-it": {
                 "label": "Ierakstīt vietas nosaukumu filtra ekrānā",
                 "feedback": "Tas tiek saglabāts kā vārdi, nevis kā vieta. Noderīgi, bet vaļīgāk, nekā domājāt."
               },
               "from-an-article": {
-                "label": "Pateikt to par stāstu, ko skatāties",
-                "feedback": "Jā. Pastāstiet Mera tērzēšanā vai izmantojiet atsauksmju kartīti pašā stāstā. Filtrs tiek veidots no šī stāsta reālās vietas, tāpēc tas precīzi sakrīt."
+                "label": "Pateikt to par stāstu, ko skaties",
+                "feedback": "Jā. Pastāsti Mera tērzēšanā vai izmanto atsauksmju kartīti pašā stāstā. Filtrs tiek veidots no šī stāsta reālās vietas, tāpēc tas precīzi sakrīt."
               }
             }
           },
           "typed-is-words-only": {
             "headline": "Ierakstītie filtri ir vārdi",
-            "body": "Varat pievienot vienu ar roku, un tas patiešām noder: tas notver frāzi jebkurā vietā, kur tā parādās. Tas tikai nevar būt vieta vai avots, jo nosaukums, ko ierakstījāt, gandrīz nekad precīzi nesakristu ar saglabāto."
+            "body": "Vari pievienot vienu ar roku, un tas patiešām noder: tas notver frāzi jebkurā vietā, kur tā parādās. Tas tikai nevar būt vieta vai avots, jo nosaukums, ko ierakstījāt, gandrīz nekad precīzi nesakristu ar saglabāto."
           },
           "soft-fades-hard-stays": {
             "headline": "Daži izgaist, daži paliek",
             "body": "Tas atkarīgs no tā, cik stingri to pateicāt, nevis no tā, kur tas radies.",
             "beforeAfter": {
               "before": "Vājš filtrs, \"nedaudz mazāk tā\", pēc trīsdesmit dienām atkāpjas. Gaume mainās.",
-              "after": "Stingrs filtrs (cietais slēdzis, kad pievienojat filtru ar roku, vai avota izslēgšana) nekad neizbeidzas un paliek, kamēr to pats neizņemat."
+              "after": "Stingrs filtrs (cietais slēdzis, kad pievieno filtru ar roku, vai avota izslēgšana) nekad neizbeidzas un paliek, kamēr to pats neizņem."
             },
             "ask": "Vai lietas, ko filtrēju, kādreiz atgriežas?"
           }
@@ -3074,8 +3074,8 @@
       "topLine": "pēc tam {{second}} un {{third}}",
       "topLineOne": "pēc tam {{second}}",
       "emptyTitle": "Vēl nav ko skaitīt",
-      "emptyBody": "Atveriet rakstus to avotā, saglabājiet tos vai sekojiet stāstiem, un pēdējās 30 dienas parādīsies šeit.",
-      "learn": "Uzziniet par statistiku",
+      "emptyBody": "Atver rakstus to avotā, saglabā tos vai seko stāstiem, un pēdējās 30 dienas parādīsies šeit.",
+      "learn": "Uzzini par statistiku",
       "freshLineDays_zero": "puse no atvērtā bija jaunāka par {{count}} dienām",
       "freshLineDays_one": "puse no atvērtā bija jaunāka par {{count}} dienu",
       "freshLineDays_other": "puse no atvērtā bija jaunāka par {{count}} dienām",
@@ -3093,23 +3093,23 @@
       "colLastRead": "Pēdējo reizi lasīts",
       "colPublication": "Publikācija",
       "colVisits": "Apmeklējumi",
-      "emptyBody": "Kad atverat rakstu tā vietnē, publikācija parādās šeit ar to, cik bieži jūs uz to atgriežaties.",
-      "footnote": "Pieskarieties vienai, lai redzētu, ko tajā lasījāt, un abonētu vai atbalstītu to.",
+      "emptyBody": "Kad atver rakstu tā vietnē, publikācija parādās šeit ar to, cik bieži uz to atgriezies.",
+      "footnote": "Pieskaries vienai, lai redzētu, ko tajā lasīji, un abonē vai atbalsti to.",
       "intro": "Avotā, pēdējās 30 dienās, vispirms visbiežāk apmeklētās. Glabājas šajā tālrunī.",
-      "learn": "Uzziniet par vēsturi",
+      "learn": "Uzzini par vēsturi",
       "title": "Atvērtās publikācijas"
     },
     "activity": {
       "supportTitle": "Ziņojumi, kas jums svarīgi",
-      "supportBody": "Šie ir izdevēji, uz kuriem jūs paļaujaties visvairāk. Ziņas var lasīt bez maksas, bet to sagatavot bez maksas nekad nav. Ja vēlaties, lai viņi turpina ziņot jums, apsveriet abonēšanu tiem, kas to piedāvā. Paldies.",
+      "supportBody": "Šie ir izdevēji, uz kuriem tu paļaujies visvairāk. Ziņas var lasīt bez maksas, bet to sagatavot bez maksas nekad nav. Ja vēlies, lai viņi turpina ziņot tev, apsveri abonēšanu tiem, kas to piedāvā. Paldies.",
       "countriesTitle": "Kur lasāt",
-      "countriesHint": "Pieskarieties valstij, lai redzētu tās publikācijas.",
+      "countriesHint": "Pieskaries valstij, lai redzētu tās publikācijas.",
       "colCountry": "Valsts",
       "colArticles": "Raksti",
       "logTitle": "Ko atvērāt",
       "showAllDays": "Rādīt visas dienas",
-      "freshIntro": "Cik veca katra raksta bija brīdī, kad to atvērāt.",
-      "freshNoteAll": "Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasījāt.",
+      "freshIntro": "Cik veca katra raksta bija brīdī, kad to atvēri.",
+      "freshNoteAll": "Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasīji.",
       "band": {
         "hour": "Jaunāks par stundu",
         "sixHours": "No 1 līdz 6 stundām",
@@ -3126,15 +3126,15 @@
       "articles_zero": "{{count}} rakstu",
       "articles_one": "{{count}} raksts",
       "articles_other": "{{count}} raksti",
-      "languagesIntro_zero": "Pēdējās 30 dienās atvērto rakstu {{count}} valodu. Pieskarieties vienai, lai redzētu šos rakstus.",
-      "languagesIntro_one": "Pēdējās 30 dienās atvērtā raksta {{count}} valoda. Pieskarieties tai, lai redzētu šos rakstus.",
-      "languagesIntro_other": "Pēdējās 30 dienās atvērto rakstu {{count}} valodas. Pieskarieties vienai, lai redzētu šos rakstus.",
-      "logIntro_zero": "{{count}} rakstu avotā pēdējās 30 dienās. Pieskarieties dienai, lai redzētu tikai to dienu.",
-      "logIntro_one": "{{count}} raksts avotā pēdējās 30 dienās. Pieskarieties dienai, lai redzētu tikai to dienu.",
-      "logIntro_other": "{{count}} raksti avotā pēdējās 30 dienās. Pieskarieties dienai, lai redzētu tikai to dienu.",
-      "freshNote_zero": "Skaita {{sampled}} no jūsu {{count}} rakstu, jo {{missing}} no tiem nebija publicēšanas laika. Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasījāt.",
-      "freshNote_one": "Skaita {{sampled}} no jūsu {{count}} raksta, jo {{missing}} no tiem nebija publicēšanas laika. Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasījāt.",
-      "freshNote_other": "Skaita {{sampled}} no jūsu {{count}} rakstiem, jo {{missing}} no tiem nebija publicēšanas laika. Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasījāt."
+      "languagesIntro_zero": "Pēdējās 30 dienās atvērto rakstu {{count}} valodu. Pieskaries vienai, lai redzētu šos rakstus.",
+      "languagesIntro_one": "Pēdējās 30 dienās atvērtā raksta {{count}} valoda. Pieskaries tai, lai redzētu šos rakstus.",
+      "languagesIntro_other": "Pēdējās 30 dienās atvērto rakstu {{count}} valodas. Pieskaries vienai, lai redzētu šos rakstus.",
+      "logIntro_zero": "{{count}} rakstu avotā pēdējās 30 dienās. Pieskaries dienai, lai redzētu tikai to dienu.",
+      "logIntro_one": "{{count}} raksts avotā pēdējās 30 dienās. Pieskaries dienai, lai redzētu tikai to dienu.",
+      "logIntro_other": "{{count}} raksti avotā pēdējās 30 dienās. Pieskaries dienai, lai redzētu tikai to dienu.",
+      "freshNote_zero": "Skaita {{sampled}} no tavu {{count}} rakstu, jo {{missing}} no tiem nebija publicēšanas laika. Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasīji.",
+      "freshNote_one": "Skaita {{sampled}} no tava {{count}} raksta, jo {{missing}} no tiem nebija publicēšanas laika. Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasīji.",
+      "freshNote_other": "Skaita {{sampled}} no tavu {{count}} rakstu, jo {{missing}} no tiem nebija publicēšanas laika. Tas rāda, cik jauns bija stāsts, nevis cik ilgi to lasīji."
     }
   },
   "you": {
@@ -3143,7 +3143,7 @@
       "places": "Vietas",
       "sources": "Avoti",
       "viewAll": "Skatīt visus {{count}}",
-      "factsEmpty": "Vēl nekas. Pastāstiet Mera par savu dzīvi, un tas parādīsies šeit.",
+      "factsEmpty": "Vēl nekas. Pastāsti Mera par savu dzīvi, un tas parādīsies šeit.",
       "placesEmpty": "Vēl nav vietu",
       "addCity": "Pievienot pilsētu",
       "sourcesEmpty": "Nav nevienas pielāgotas. Mera visus avotus traktē vienādi.",
@@ -3151,29 +3151,29 @@
       "adjusted_one": "{{count}} pielāgots",
       "adjusted_other": "{{count}} pielāgoti",
       "changes": "Izmaiņas jūsu profilā",
-      "subtitle": "Ko Mera zina par jums. Tas glabājas šajā tālrunī.",
+      "subtitle": "Ko Mera zina par tevi. Tas glabājas šajā tālrunī.",
       "topicCount_zero": "{{count}} tēmu",
       "topicCount_one": "{{count}} tēma",
       "topicCount_other": "{{count}} tēmas"
     },
     "sources": {
       "title": "Avoti",
-      "find": "Atrodiet publikāciju vai valsti",
-      "footnote": "Pieskarieties vienai, lai to mainītu. Ja rakstā ••• izvēlnē izvēlaties \"Nav vēlams\", tas arī parādīsies šeit.",
-      "empty": "Vēl neesat izvēlējies nevienu avotu. Meklējiet publikāciju, lai to dotu priekšroku vai paslēptu no plūsmas. Ja rakstā ••• izvēlnē izvēlaties \"Nav vēlams\", tas arī parādīsies šeit.",
+      "find": "Atrodi publikāciju vai valsti",
+      "footnote": "Pieskaries vienai, lai to mainītu. Ja rakstā ••• izvēlnē izvēlies \"Nav vēlams\", tas arī parādīsies šeit.",
+      "empty": "Vēl neesi izvēlējies nevienu avotu. Meklē publikāciju, lai to dotu priekšroku vai paslēptu no plūsmas. Ja rakstā ••• izvēlnē izvēlies \"Nav vēlams\", tas arī parādīsies šeit.",
       "countryCleared": "{{country}} vairs nav vēlama",
       "saveError": "Nevarēja saglabāt. Mēģiniet vēlreiz.",
-      "addedFromLink": "Pievienots jūsu vēlamajiem avotiem",
-      "addFromLinkFailed": "Nevarēja pievienot šo publikāciju. Atrodiet to avotu sadaļā."
+      "addedFromLink": "Pievienots tavos vēlamajos avotos",
+      "addFromLinkFailed": "Nevarēja pievienot šo publikāciju. Atrodi to avotu sadaļā."
     },
     "settings": {
-      "yourPlan": "Jūsu plāns",
+      "yourPlan": "Tavs plāns",
       "usageOffline": "Lietojums rādās, kad esat tiešsaistē",
       "appLock": "Lietotnes bloķēšana",
       "backupOff": "Dublēšana izslēgta",
       "backupOn": "Dublēšana ieslēgta",
       "developer": "Izstrādātājs",
-      "developerHint": "Versijas rindā rāda Observability un būvējumu.",
+      "developerHint": "Versijas rindā rāda novērojamību un būvējumu.",
       "developerMode": "Izstrādātāja režīms",
       "developerOn": "Izstrādātāja režīms ieslēgts",
       "groupGeneral": "Vispārīgi",
@@ -3185,14 +3185,14 @@
       "privateCloud": "Privātais mākonis",
       "signedInPhone": "Pierakstīts ar šo tālruni",
       "version": "Versija {{version}} · Mera Labs B.V.",
-      "yourData": "Jūsu dati",
+      "yourData": "Tavi dati",
       "readingToday": "Mera lasīšana šodien",
       "readingUsed": "Izmantots {{percent}}",
       "readingDone": "Šodienai pabeigts",
       "resetsTodayAt": "Atjaunojas šodien plkst. {{time}}",
       "resetsTomorrowAt": "Atjaunojas rīt plkst. {{time}}",
       "lastUpdated": "Pēdējo reizi atjaunināts {{time}}",
-      "newPlanApplies": "Jūsu jaunais plāns tiek piemērots tagad.",
+      "newPlanApplies": "Tavs jaunais plāns tiek piemērots tagad.",
       "restorePurchases": "Atjaunot pirkumus",
       "processingMode": "Apstrādes režīms",
       "unlimited": "Neierobežots",
@@ -3200,9 +3200,9 @@
     },
     "notifications": {
       "push": "Push paziņojumi",
-      "when": "Kad Mera var jums paziņot",
-      "offLine": "Mera jums neko nesūtīs. Ieslēdziet šo, lai izvēlētos, kad tas var notikt.",
-      "zeroTimes": "Izvēlieties laiku, citādi Mera nesūtīs nekādus paziņojumus."
+      "when": "Kad Mera var tev paziņot",
+      "offLine": "Mera tev neko nesūtīs. Ieslēdz šo, lai izvēlētos, kad tas var notikt.",
+      "zeroTimes": "Izvēlies laiku, citādi Mera nesūtīs nekādus paziņojumus."
     },
     "fact": {
       "places": {
@@ -3272,56 +3272,56 @@
     "moveBottomLeft": "Pārvietot apakšā pa kreisi",
     "moveBottomRight": "Pārvietot apakšā pa labi",
     "answerReady": "Mera, atbilde ir gatava",
-    "tooltipNew": "Pastāstiet Mera par sevi",
-    "working": "Mera strādā pie jūsu pieprasījuma",
-    "tooltipStories": "Pieskarieties, lai sekotu stāstam"
+    "tooltipNew": "Pastāsti Mera par sevi",
+    "working": "Mera strādā pie tava pieprasījuma",
+    "tooltipStories": "Pieskaries, lai sekotu stāstam"
   },
   "meraIntro": {
-    "feed": "Jūs esat savā plūsmā. Pastāstiet, kas jūs ietekmē, nosauciet kaut ko, kam sekot, vai uzdodiet man jautājumu par ziņām.",
-    "interest": "Šajā lapā redzams viens no jūsu faktiem. Varat to mainīt vai noņemt šeit.",
-    "world": "Jautājiet man par virsrakstu vai pastāstiet valsti, no kuras vēlaties ziņas.",
-    "checks": "Pastāstiet man apgalvojumu, ko esat redzējis, un es to pārbaudīšu tīmeklī.",
+    "feed": "Tu esi savā plūsmā. Pastāsti, kas tevi ietekmē, nosauc kaut ko, kam sekot, vai uzdod man jautājumu par ziņām.",
+    "interest": "Šajā lapā redzams viens no taviem faktiem. Vari to mainīt vai noņemt šeit.",
+    "world": "Jautā man par virsrakstu vai pastāsti valsti, no kuras vēlies ziņas.",
+    "checks": "Pastāsti man apgalvojumu, ko esi redzējis, un es to pārbaudīšu tīmeklī.",
     "checksNoWeb": "Tīmekļa meklēšana tērzēšanā ir izslēgta, tāpēc pašlaik nevaru pārbaudīt apgalvojumus. To var ieslēgt iestatījumos.",
-    "library": "Jautājiet man par jebko ziņās vai pastāstiet, kam vēlaties sekot.",
-    "facts": "Jūs skatāties savus faktus. Ko vēlaties mainīt?",
-    "sources": "Jautājiet man par izdevumu vai pastāstiet, kam vēlaties sekot.",
-    "settings": "Jautājiet, ko es protu, vai kā Mera apstrādā jūsu datus.",
+    "library": "Jautā man par jebko ziņās vai pastāsti, kam vēlies sekot.",
+    "facts": "Tu skaties savus faktus. Ko vēlies mainīt?",
+    "sources": "Jautā man par izdevumu vai pastāsti, kam vēlies sekot.",
+    "settings": "Jautā, ko es protu, vai kā Mera apstrādā tavus datus.",
     "onDevice": {
-      "feed": "Jūs esat savā plūsmā. Pastāstiet, ko vēlaties sekot, un es pielāgošu, kas šeit parādās.",
-      "library": "Pastāstiet, ko lasīt patīk, un es to paturēšu prātā jūsu plūsmai.",
-      "world": "Pastāstiet, kuras vietas jums rūp, un es tās paturēšu prātā jūsu plūsmai.",
-      "sources": "Pastāstiet, ko sekojat, un es to paturēšu prātā jūsu plūsmai."
+      "feed": "Tu esi savā plūsmā. Pastāsti, ko vēlies sekot, un es pielāgošu, kas šeit parādās.",
+      "library": "Pastāsti, ko lasīt patīk, un es to paturēšu prātā tavai plūsmai.",
+      "world": "Pastāsti, kuras vietas tev rūp, un es tās paturēšu prātā tavai plūsmai.",
+      "sources": "Pastāsti, ko seko, un es to paturēšu prātā tavai plūsmai."
     }
   },
   "meraDraft": {
     "changeInterest": "Mainīt manu faktu „{{statement}}” uz ",
     "removeInterest": "Noņemt manu faktu „{{statement}}”",
-    "followStory": "Turiet mani informētu par "
+    "followStory": "Turi mani informētu par "
   },
   "appLock": {
-    "forgot": "Aizmirsāt PIN? Pieteikieties vēlreiz un iestatiet jaunu PIN.",
+    "forgot": "Aizmirsi PIN? Pieteies vēlreiz un iestati jaunu PIN.",
     "intro": "Pieprasīt PIN katru reizi, kad Mera tiek atvērta šajā tālrunī."
   },
   "explainer": {
     "feed": {
-      "p1": "Ziņas, ko izvēlējāmies jums no faktiem, ko Mera par jums zina. Katrā kartītē redzams, kurš fakts to atnesa un kāpēc tā ir šeit.",
+      "p1": "Ziņas, ko izvēlējāmies tev no faktiem, ko Mera par tevi zina. Katrā kartītē redzams, kurš fakts to atnesa un kāpēc tā ir šeit.",
       "p2": "Nepārtrauktā plūsma rāda visas ziņas vienā sarakstā. Sadalītā plūsma grupē tās pa faktiem. Stāsti glabā tos, kam sekojat."
     },
     "stories": {
-      "p1": "Stāsti, kuriem izvēlējāties sekot. Katrs turpina vākt jaunus rakstus, kamēr stāsts attīstās, un rāda, kas ir jauns kopš pēdējās reizes.",
-      "p2": "Sekojiet stāstam no Mera pogas vai no raksta. Šeit to jebkurā brīdī var pārtraukt."
+      "p1": "Stāsti, kuriem izvēlējies sekot. Katrs turpina vākt jaunus rakstus, kamēr stāsts attīstās, un rāda, kas ir jauns kopš pēdējās reizes.",
+      "p2": "Seko stāstam no Mera pogas vai no raksta. Šeit to jebkurā brīdī var pārtraukt."
     }
   },
   "gate": {
-    "noEmailBody": "Šajā tālrunī pieteikšanās noritēja nepareizi. Sazinieties ar atbalstu vai atiestatiet šo tālruni un pieteikieties vēlreiz.",
+    "noEmailBody": "Šajā tālrunī pieteikšanās noritēja nepareizi. Sazinies ar atbalstu vai atiestati šo tālruni un pieteikies vēlreiz.",
     "noEmailTitle": "Ar jūsu kontu ir problēma",
     "contactSupport": "Sazināties ar atbalstu",
     "resetPhone": "Atiestatīt šo tālruni un pieteikties vēlreiz",
     "resetTitle": "Atiestatīt šo tālruni?",
-    "resetBody": "Tas izrakstīs jūs un notīrīs Mera datus šajā tālrunī, tostarp to, ko esat stāstījis Mera. Jūsu konts netiks dzēsts, un lejupielādētie MI modeļi paliks. Ja izmantojat dublējumu, atkopšanas kods atjaunos jūsu datus.",
+    "resetBody": "Tas izrakstīs tevi un notīrīs Mera datus šajā tālrunī, tostarp to, ko esi stāstījis Mera. Tavs konts netiks dzēsts, un lejupielādētie MI modeļi paliks. Ja izmanto dublējumu, atkopšanas kods atjaunos tavus datus.",
     "resetConfirm": "Atiestatīt",
     "signIn": "Pieteikties ar šo tālruni",
-    "signInBody": "Šajā tālrunī pieteikšanās noritēja nepareizi. Jūsu dati šeit ir droši. Pieteikieties vēlreiz vai sazinieties ar atbalstu."
+    "signInBody": "Šajā tālrunī pieteikšanās noritēja nepareizi. Tavi dati šeit ir droši. Pieteikies vēlreiz vai sazinies ar atbalstu."
   },
   "relatedSort": {
     "relevance": "Labākā atbilstība",
@@ -3329,9 +3329,9 @@
     "newest": "Jaunākie vispirms"
   },
   "kevChat": {
-    "askIntent": "Ko vēlaties darīt?",
-    "askFact": "Par kuru faktu jūs runājat?",
-    "askTopic": "Par kuru tēmu jūs runājat?",
+    "askIntent": "Ko vēlies darīt?",
+    "askFact": "Par kuru faktu tu runā?",
+    "askTopic": "Par kuru tēmu tu runā?",
     "persona": {
       "share": "Pievienot to kā jaunu faktu",
       "remove": "Noņemt saglabātu faktu",
@@ -3480,7 +3480,7 @@
       "download": "Šī lapa vēlas lejupielādēt failu.",
       "open": "Atvērt",
       "downloadButton": "Lejupielādēt",
-      "signIn": "Šī lapa vēlas, lai jūs pierakstītos ar Google."
+      "signIn": "Šī lapa vēlas, lai tu pierakstītos ar Google."
     }
   },
   "languageDownloads": {

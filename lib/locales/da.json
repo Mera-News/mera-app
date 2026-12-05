@@ -174,7 +174,7 @@
       },
       "downloadProgress": "{{done}} af {{total}} artikler downloadet",
       "chunks": {
-        "ready": "{{ready}} af {{total}} analysebatches færdige"
+        "ready": "{{ready}} af {{total}} analysebatcher færdige"
       },
       "stageA11y": "Trin {{index}} af {{total}}: {{name}}",
       "readingProgress": "Læser {{done}} af {{total}} for dig",
@@ -832,7 +832,7 @@
     "switchDeviceUnsupportedBody": "Denne enhed kan ikke oversætte nyhedsartikler til noget sprog, så appen bruger engelsk. {{language}} ville efterlade artikler uoversatte.",
     "translationUnavailableOnThisDevice": "Denne enhed kan ikke oversætte nyhedsartikler til {{language}}. Viser engelsk i stedet.",
     "phoneGuideBody": "Kan artikler ikke oversættes til dit sprog? Tilføj først sproget i telefonens indstillinger.",
-    "phoneGuideWatch": "Watch"
+    "phoneGuideWatch": "Ur"
   },
   "meraProtocol": {
     "attestationTitle": "Bekræft attestering",
@@ -1765,7 +1765,7 @@
     "saveFailedTitle": "Kunne ikke gemme stedet",
     "saveFailedBody": "Prøv igen.",
     "deleteConfirmTitle": "Fjern dette sted?",
-    "deleteConfirmBody": "Det påvirker ikke længere dit feed, og det vises ikke i World.",
+    "deleteConfirmBody": "Det påvirker ikke længere dit feed, og det vises ikke i Verden.",
     "deleteFailedTitle": "Kunne ikke fjerne stedet",
     "deleteFailedBody": "Prøv igen.",
     "footnote": "Hvor meget lokalt nyhedsstof hvert sted giver. Fjern eller omdøb et sted via menuen •••.",

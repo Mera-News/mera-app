@@ -659,7 +659,7 @@
     "funnelKept": "Fiú do chuid ama",
     "funnelWaiting": "Ag fanacht le Mera",
     "readsAgain": "Léann Mera arís ag {{time}}.",
-    "readsAgainOrIndividual": "Léann Mera arís ag {{time}}, nó anois le Individual.",
+    "readsAgainOrIndividual": "Léann Mera arís ag {{time}}, nó anois le Aonair.",
     "tryNow": "Bain triail as anois",
     "seePlans": "Féach ar phleananna",
     "readOnPhone": "Léigh ar an bhfón seo ina ionad",
@@ -1348,7 +1348,7 @@
       "weighingTopics": "Ag meáchan na dtopaicí"
     },
     "hideKeyboard": "Folaigh an méarchlár",
-    "stop": "Stop",
+    "stop": "Stad",
     "stopped": "Stoptha",
     "replyLeakFallback": "Tuigim. An bhfuil rud ar bith eile ba mhaith leat a chur leis?",
     "replyProcessFallback": "Gabh mo leithscéal, níor tháinig mé ar an gceist sin. An bhféadfá a rá arís é?",
@@ -2626,7 +2626,7 @@
             "headline": "Cá bhfuil na lasca",
             "body": "Cúpla tapa ó áit ar bith san aip.",
             "steps": {
-              "0": "An tab Tusa, ansin Socruithe.",
+              "0": "An cluaisín Tusa, ansin Socruithe.",
               "1": "Mera Protocol."
             },
             "ask": "Cá bhfuil scáileán Mera Protocol?"
@@ -2637,7 +2637,7 @@
             "reveal": {
               "cloud": {
                 "label": "Scamall (an réamhshocrú)",
-                "text": "Criptítear do shonraí ar an bhfón seo, osclaítear iad laistigh d'enclave dúnta amháin, agus criptítear arís iad ar an mbealach ar ais. Tapa, agus oibríonn sé ar aon fhón. Ní sheiceálann an aip an enclave leis an gcuideachta sglodion roimh gach iarratas, rud a deir ár FAQ go hoscailte. Is féidir leat an tseiceáil sin a dhéanamh duit féin sna Socruithe, faoi Mera Protocol."
+                "text": "Criptítear do shonraí ar an bhfón seo, osclaítear iad laistigh de limistéar dúnta amháin, agus criptítear arís iad ar an mbealach ar ais. Tapa, agus oibríonn sé ar aon fhón. Ní sheiceálann an aip an limistéar leis an gcuideachta sglodion roimh gach iarratas, rud a deir ár FAQ go hoscailte. Is féidir leat an tseiceáil sin a dhéanamh duit féin sna Socruithe, faoi Mera Protocol."
               },
               "on-device": {
                 "label": "Ar an bhfeiste",
