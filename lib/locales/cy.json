@@ -83,7 +83,7 @@
     "renewsOn": "Yn adnewyddu ar",
     "expiresOn": "Yn dod i ben ar",
     "perMonth": "/mis",
-    "lifetime": "Oes",
+    "lifetime": "Gydol oes",
     "customerCenter": "Rheoli / canslo tanysgrifiad",
     "freePlan": "Cynllun am ddim",
     "active": "Yn weithredol",
@@ -2641,7 +2641,7 @@
           },
           "nothing-until-you-tap": {
             "headline": "Does dim byd yn digwydd nes i ti dapio",
-            "body": "Pan fydd Mera yn penderfynu y dylai rhywbeth newid, mae'n gosod y newid fel cerdyn ac yn stopio. Felly beth sy'n digwydd os wyt ti'n teipio \"ie, gwna fe\" yn lle tapio'r cerdyn?",
+            "body": "Pan fydd Mera yn penderfynu y dylai rhywbeth newid, mae'n gosod y newid fel cerdyn ac yn stopio. Felly beth sy'n digwydd os teipiwch \"ie, gwnewch hynny\" yn lle tapio'r cerdyn?",
             "choose": {
               "applies-immediately": {
                 "label": "Mae'n gwneud y newid",
@@ -2750,7 +2750,7 @@
         "slides": {
           "what": {
             "headline": "Ap newyddion sy'n dechrau gyda thi",
-            "body": "Mae'r rhan fwyaf o apiau newyddion yn dechrau gyda'r newyddion ac yn gobeithio y bydd rhywfaint ohono'n ffitio. Mae Mera yn dechrau gyda thi, ac yna'n chwilio am y straeon sy'n cyffwrdd â'th fywyd."
+            "body": "Mae'r rhan fwyaf o apiau newyddion yn dechrau gyda'r newyddion ac yn gobeithio y bydd rhywfaint ohono'n ffitio. Mae Mera yn dechrau gyda chi, ac yna'n chwilio am y straeon sy'n cyffwrdd â'ch bywyd."
           },
           "not-a-timeline": {
             "headline": "Nid llinell amser",

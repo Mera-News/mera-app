@@ -368,7 +368,7 @@
   },
   "factCheck": {
     "actionA11y": "Se etter publiserte faktasjekker om denne saken",
-    "claimProposalTitle": "Faktasjekke dette påstandet?",
+    "claimProposalTitle": "Faktasjekke denne påstanden?",
     "actionCheckClaim": "Sjekk dette påstandet",
     "actionCheckArticle": "Sjekk hele artikkelen",
     "optionWholeArticle": "Hele artikkelen",
@@ -392,7 +392,7 @@
     "blocked": "Denne saken kunne ikke søkes opp.",
     "checkedByRelatedNote": "Disse kommer fra et søkeord-søk og kan handle om en annen sak. Åpne en for å sjekke.",
     "noCheckedBy": "Vi fant ingen publisert faktasjekk om denne saken. Det betyr ikke at saken er feil. De fleste saker blir aldri faktasjekket.",
-    "checkedByUnavailable": "Vi kunne ikke sjekke om en faktasjekkorganisasjon har publisert om denne saken. Det er noe annet enn at ingen har publisert. Under ser du det det bredere søket fant.",
+    "checkedByUnavailable": "Vi kunne ikke sjekke om en faktasjekkorganisasjon har publisert om denne saken. Det er noe annet enn at ingen har publisert. Under ser du hva det bredere søket fant.",
     "searchFoundEmpty": "Søket ga ikke nok grunnlag for at Mera kan oppsummere noe her.",
     "organisationA11y": "Åpne {{organisation}} sin faktasjekk, vurdert til {{rating}}, i den innebygde nettleseren",
     "citationA11y": "Åpne kilden {{source}} i den innebygde nettleseren",
@@ -733,7 +733,7 @@
         "cantFind": "Finner du ikke en utgivelse du leser? Nye legges til hele tiden, og du kan be om en i appen.",
         "pickA11y": "Legg {{name}} til i kildene dine",
         "unpickA11y": "Fjern {{name}} fra kildene dine",
-        "placeholder": "en utgivelse"
+        "placeholder": "en publikasjon"
       },
       "notify": {
         "sentence": "Minn meg på å ta igjen nyhetene mine kl.",

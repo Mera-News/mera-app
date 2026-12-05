@@ -368,7 +368,7 @@
   },
   "factCheck": {
     "actionA11y": "Leita að birtum staðreyndarathugunum á þessari frétt",
-    "claimProposalTitle": "Staðreyndarathuga þessa fullyrðingu?",
+    "claimProposalTitle": "Staðreyndaathuga þessa fullyrðingu?",
     "actionCheckClaim": "Athuga þessa fullyrðingu",
     "actionCheckArticle": "Athuga alla greinina",
     "optionWholeArticle": "Öll greinin",
@@ -392,7 +392,7 @@
     "blocked": "Ekki var hægt að leita að þessari frétt.",
     "checkedByRelatedNote": "Þessar niðurstöður koma úr leit eftir lykilorðum og gætu átt við aðra frétt. Opnaðu eina til að athuga.",
     "noCheckedBy": "Við fundum enga birta staðreyndaathugun um þessa frétt. Það þýðir ekki að fréttin sé röng. Flestar fréttir eru aldrei staðreyndaprófaðar.",
-    "checkedByUnavailable": "Við gátum ekki athugað hvort staðreyndaprófunarstofa hafi birt um þessa frétt. Það er ekki sama og að enginn hafi birt. Hér fyrir neðan er það sem víðtækari leitin fann.",
+    "checkedByUnavailable": "Við gátum ekki athugað hvort staðreyndaprófarar hafi birt um þessa frétt. Það er ekki sama og að enginn hafi birt. Hér fyrir neðan er það sem víðtækari leitin fann.",
     "searchFoundEmpty": "Leitin skilaði ekki nægu efni til að Mera gæti tekið saman hér.",
     "organisationA11y": "Opna staðreyndaathugun {{organisation}}, metin {{rating}}, í innbyggða vafranum",
     "citationA11y": "Opna heimildina {{source}} í innbyggða vafranum",
@@ -1281,7 +1281,7 @@
       "feedbackPlaceholder": "Segðu okkur hvað gerðist og af hverju aðgangurinn þinn ætti að vera opnaður...",
       "submit": "Senda beiðni",
       "submitting": "Sendi...",
-      "submittedConfirmation": "Beiðnin þín hefur verið send og bíður yfirferðar. Við tökum stöðuna aftur þegar þú ýtir á Endurnýja.",
+      "submittedConfirmation": "Beiðnin þín hefur verið send og bíður yfirferðar. Við athugum stöðuna þína aftur þegar þú ýtir á Endurnýja.",
       "alreadyPending": "Þú ert nú þegar með beiðni um opnun sem bíður yfirferðar.",
       "error": "Ekki tókst að senda beiðnina. Reyndu aftur."
     },

@@ -225,7 +225,7 @@
       "fetch": "Imeshindikana kutafuta makala mpya. Vuta chini ili ujaribu tena.",
       "check": "Makala mpya zimepatikana, lakini imeshindikana kukagua zipi ni mpya. Vuta chini ili ujaribu tena.",
       "download": "Makala mpya zimepatikana, lakini imeshindikana kuzipakua. Vuta chini ili ujaribu tena.",
-      "score": "Makala mpya zimepakuliwa, lakini imeshindikana kubaini zipi zinakujali. Vuta chini ili ujaribu tena.",
+      "score": "Makala mpya zimepakuliwa, lakini imeshindikana kubaini zipi zinakuhusu. Vuta chini ili ujaribu tena.",
       "storage": "Makala mpya zimepakuliwa, lakini imeshindikana kuzihifadhi kwenye simu yako. Vuta chini ili ujaribu tena.",
       "session": "Imeshindikana kuonyesha upya mlisho wako kwa sababu kipindi chako kimeisha. Ingia tena ili uendelee."
     },
@@ -260,9 +260,9 @@
       "optionA11y_other": "{{show}}, habari {{formatted}}"
     },
     "readHold": {
-      "waitingToday_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena leo saa {{time}}.",
+      "waitingToday_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado haijasomwa. Mera itasoma tena leo saa {{time}}.",
       "waitingToday_other": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena leo saa {{time}}.",
-      "waitingTomorrow_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena kesho saa {{time}}.",
+      "waitingTomorrow_one": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado haijasomwa. Mera itasoma tena kesho saa {{time}}.",
       "waitingTomorrow_other": "Mera imetumia usomaji wa leo. Makala {{formatted}} hapa chini bado hazijasomwa. Mera itasoma tena kesho saa {{time}}.",
       "bodyToday": "Mera imetumia usomaji wa leo. Mera itasoma tena leo saa {{time}}.",
       "bodyTomorrow": "Mera imetumia usomaji wa leo. Mera itasoma tena kesho saa {{time}}.",
@@ -270,8 +270,8 @@
       "publishedToday_other": "Makala {{formatted}} zilichapishwa leo.",
       "readKept_one": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu inayokuhusu.",
       "readKept_other": "Mera ilisoma {{read}} na ikabakiza {{formatted}} tu zinazokuhusu.",
-      "upsell_one": "Boresha ili uokoe muda zaidi kwa kumruhusu Mera asome {{formatted}} pia.",
-      "upsell_other": "Boresha ili uokoe muda zaidi kwa kumruhusu Mera asome {{formatted}} pia.",
+      "upsell_one": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia.",
+      "upsell_other": "Boresha ili uokoe muda zaidi kwa kuiruhusu Mera isome {{formatted}} pia.",
       "tryIndividual_one": "Jaribu Individual bila malipo kwa siku {{count}}",
       "tryIndividual_other": "Jaribu Individual bila malipo kwa siku {{count}}"
     },
@@ -749,7 +749,7 @@
         "world": "Habari chache kutoka {{place}}",
         "retry": "Jaribu tena",
         "reading": "Mera inasoma",
-        "stillReading": "Mera bado inasoma. Sababu zitaonekana kwenye Feed yako.",
+        "stillReading": "Mera bado inasoma. Sababu zitaonekana kwenye mlisho wako.",
         "moreInFeed": "Habari zaidi kwa ajili yako ziko kwenye Feed yako.",
         "readLater": "Unaweza kusoma hii na zaidi mara tu utakapomaliza hatua za kuanza.",
         "aroundWorld": "kote duniani",

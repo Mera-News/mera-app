@@ -388,7 +388,7 @@
     "checking": "Ap chèche verifikasyon ki pibliye yo…",
     "queued": "Verifikasyon sa a kontinye mache nan background. Ou ka kite atik la.",
     "queuedHint": "Lè li pare, rezilta a parèt isit la ak anba Verifikasyon fè nan Bibliyotèk la.",
-    "stillChecking": "Sa pran plis tan pase dabitid. Li kontinye mache nan background, kidonk tcheke pita anba Verifikasyon fè nan Bibliyotèk la.",
+    "stillChecking": "Sa pran plis tan pase dabitid. Li kontinye mache nan dèyè, kidonk tcheke pita anba Verifikasyon fè nan Bibliyotèk la.",
     "blocked": "Pa t posib chache istwa sa a.",
     "checkedByRelatedNote": "Sa yo soti nan yon rechèch mo kle e yo ka konsène yon lòt istwa. Louvri youn pou verifye.",
     "noCheckedBy": "Nou pa jwenn okenn verifikasyon pibliye sou istwa sa a. Sa pa vle di istwa a fo. Pifò istwa pa janm verifye.",
@@ -431,7 +431,7 @@
       },
       "unverifiable": {
         "label": "Pa t kapab konfime",
-        "detail": "Rechèch la pa jwenn ase pou konfime oswa kontredi istwa sa a. Sa pa yon jwenn ke li mal."
+        "detail": "Rechèch la pa jwenn ase pou konfime oswa kontredi istwa sa a. Sa pa vle di ke li mal."
       },
       "unknown": {
         "label": "Pa gen repons klè",

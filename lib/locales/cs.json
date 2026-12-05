@@ -101,7 +101,7 @@
     "confirmTimeoutBody": "Pokud jste platili, kontaktujte podporu a vyřešíme to.",
     "checkAgain": "Zkontrolovat znovu",
     "invoicesAppStore": "Mera vám nemůže posílat e-maily, takže Apple posílá účtenky a faktury na e-mail u vašeho účtu Apple.",
-    "invoicesPlayStore": "Mera vám nemůže posílat e-maily, takže Google Play posílá účtenky na e-mail u vašeho účtu Google.",
+    "invoicesPlayStore": "Mera vám nemůže posílat e-maily, takže Google Play posílá účtenky na e-mail vašeho účtu Google.",
     "planBack": "Váš tarif je zpět.",
     "restoreNoneApple": "Na tomto účtu Apple jsme nenašli žádný tarif.",
     "restoreNoneGoogle": "Na tomto účtu Google jsme nenašli žádný tarif.",
@@ -794,7 +794,7 @@
       "sources": {
         "sentence": "Zdroje, kterým věřím {blank}",
         "field": "Zdroj, který čteš",
-        "cantFind": "Nenacházíš zdroj, který čteš? Nové přibývají pořád a můžeš si ho v aplikaci vyžádat.",
+        "cantFind": "Nenacházíte zdroj, který čtete? Nové přibývají pořád a můžete si ho v aplikaci vyžádat.",
         "pickA11y": "Přidat {{name}} mezi své zdroje",
         "unpickA11y": "Odebrat {{name}} ze svých zdrojů",
         "placeholder": "zdroj"
@@ -2539,7 +2539,7 @@
           },
           "nothing-until-you-tap": {
             "headline": "Nic se nestane, dokud neklepneš",
-            "body": "Když Mera usoudí, že něco má změnit, připraví změnu jako kartu a zastaví se. Co se tedy stane, když místo klepnutí na kartu napíšeš „ano, udělej to“?",
+            "body": "Když Mera usoudí, že něco má změnit, připraví změnu jako kartu a zastaví se. Co se tedy stane, když místo klepnutí na kartu napíšete „ano, udělejte to“?",
             "choose": {
               "applies-immediately": {
                 "label": "Změnu použije",
@@ -2648,7 +2648,7 @@
         "slides": {
           "what": {
             "headline": "Aplikace zpráv, která začíná u tebe",
-            "body": "Většina zpravodajských aplikací začíná zprávami a doufá, že něco z nich sedne. Mera začíná u tebe a pak hledá příběhy, které se dotýkají tvého života."
+            "body": "Většina zpravodajských aplikací začíná zprávami a doufá, že něco z nich sedne. Mera začíná u vás a pak hledá příběhy, které se dotýkají vašeho života."
           },
           "not-a-timeline": {
             "headline": "Žádná časová osa",

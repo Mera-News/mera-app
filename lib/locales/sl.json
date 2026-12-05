@@ -13,7 +13,7 @@
     "tryAgain": "Poskusi znova",
     "next": "Naprej",
     "done": "Končano",
-    "retry": "Poskusi znova",
+    "retry": "Poskusite znova",
     "ok": "V redu",
     "goBack": "Pojdi nazaj",
     "articles": "Članki",
@@ -107,7 +107,7 @@
     "restoreNoneGoogle": "Na tem Google računu ni bilo najdenega načrta.",
     "restoreFailedAppStore": "Ni bilo mogoče doseči App Store. Poskusite znova.",
     "restoreFailedPlayStore": "Ni bilo mogoče doseči Google Play. Poskusite znova.",
-    "redeemCode": "Unovči kodo"
+    "redeemCode": "Unovčite kodo"
   },
   "feed": {
     "allCaughtUp": "Ste na tekočem z vsem, kar vas zadeva.",
@@ -233,13 +233,13 @@
       "title": "Pogled"
     },
     "syncFailed": {
-      "start": "Osveževanje tvojega vira se ni začelo. Povleci navzdol in poskusi znova.",
-      "fetch": "Iskanje novih člankov ni uspelo. Povleci navzdol in poskusi znova.",
-      "check": "Našel sem nove članke, vendar nisem mogel preveriti, kateri so novi. Povleci navzdol in poskusi znova.",
-      "download": "Našel sem nove članke, vendar jih nisem mogel prenesti. Povleci navzdol in poskusi znova.",
-      "score": "Novi članki so preneseni, vendar nisem mogel ugotoviti, kateri so zate pomembni. Povleci navzdol in poskusi znova.",
-      "storage": "Novi članki so preneseni, vendar jih nisem mogel shraniti v tvoj telefon. Povleci navzdol in poskusi znova.",
-      "session": "Vira ni bilo mogoče osvežiti, ker je tvoja seja potekla. Za nadaljevanje se znova prijavi."
+      "start": "Osveževanje vašega vira se ni začelo. Povlecite navzdol in poskusite znova.",
+      "fetch": "Iskanje novih člankov ni uspelo. Povlecite navzdol in poskusite znova.",
+      "check": "Najdeni so novi članki, vendar ni bilo mogoče preveriti, kateri so novi. Povlecite navzdol in poskusite znova.",
+      "download": "Najdeni so novi članki, vendar jih ni bilo mogoče prenesti. Povlecite navzdol in poskusite znova.",
+      "score": "Novi članki so preneseni, vendar ni bilo mogoče ugotoviti, kateri so za vas pomembni. Povlecite navzdol in poskusite znova.",
+      "storage": "Novi članki so preneseni, vendar jih ni bilo mogoče shraniti v vaš telefon. Povlecite navzdol in poskusite znova.",
+      "session": "Vira ni bilo mogoče osvežiti, ker je vaša seja potekla. Za nadaljevanje se znova prijavite."
     },
     "notRead": {
       "line": "Mera tega še ni prebrala.",
@@ -296,10 +296,10 @@
       "publishedToday_two": "{{formatted}} članka sta bila objavljena danes.",
       "publishedToday_few": "{{formatted}} članki so bili objavljeni danes.",
       "publishedToday_other": "{{formatted}} člankov je bilo objavljenih danes.",
-      "readKept_one": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki je pomembna.",
-      "readKept_two": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki sta pomembni.",
-      "readKept_few": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki so pomembne.",
-      "readKept_other": "Mera je prebral {{read}}, za vas pa je obdržal le {{formatted}}, ki so pomembne.",
+      "readKept_one": "Mera je prebrala {{read}}, za vas pa je obdržala le {{formatted}}, ki je pomembna.",
+      "readKept_two": "Mera je prebrala {{read}}, za vas pa je obdržala le {{formatted}}, ki sta pomembni.",
+      "readKept_few": "Mera je prebrala {{read}}, za vas pa je obdržala le {{formatted}}, ki so pomembne.",
+      "readKept_other": "Mera je prebrala {{read}}, za vas pa je obdržala le {{formatted}}, ki so pomembne.",
       "upsell_one": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
       "upsell_two": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
       "upsell_few": "Nadgradite in prihranite še več časa, tako da Mera prebere tudi {{formatted}}.",
@@ -517,7 +517,7 @@
     "checkedRecently": "Nedavno preverjeno",
     "againHint": "Preverjevalci dejstev pogosto objavijo nekaj dni po zgodbi. Ponovno preverjanje poišče kaj novega.",
     "share": {
-      "aiSummary": "Povzetek umetne inteligence Mera (napisala umetna inteligenca, lahko je napačen)",
+      "aiSummary": "Povzetek z umetno inteligenco v aplikaciji Mera (napisala ga je umetna inteligenca, lahko je napačen)",
       "sources": "Viri",
       "rated": "{{organisation}}: {{rating}}",
       "ratedSaid": "{{organisation}}: {{rating}}: „{{summary}}“",
@@ -688,7 +688,7 @@
     "tryAgain": "Poskusi znova",
     "rowFollowing": "Spremljam",
     "rowAlready": "Že spremljam",
-    "rowFailed": "Ni uspelo",
+    "rowFailed": "Sledenje ni uspelo",
     "followingAll_one": "Spremljate {{count}} zgodbo",
     "followingAll_two": "Spremljate {{count}} zgodbi",
     "followingAll_few": "Spremljate {{count}} zgodbe",
@@ -827,7 +827,7 @@
       },
       "followIntro": {
         "line": "Začnimo s sledenjem zgodbi. Ujel bom vsak članek, ki se ujema z njo, ne glede na to, kje je objavljen.",
-        "continue": "Nadaljuj"
+        "continue": "Nadaljujte"
       },
       "moments": {
         "firstFollow": "Super, sledite prvi zgodbi!",
@@ -837,7 +837,7 @@
       },
       "factsIntro": {
         "line": "Da najdemo pomembne novice, ki jih še ne iščete, dodajmo nekaj podatkov o vas.",
-        "continue": "Nadaljuj"
+        "continue": "Nadaljujte"
       },
       "recap": {
         "line": "Odlično! Sledili ste {{stories}} in dodali {{facts}}. Za dodajanje več dejstev ali sledenje več zgodbam tapnite gumb Mera kjerkoli v aplikaciji. Zdaj naj bo vaša izkušnja še bolj vaša.",
@@ -1357,7 +1357,7 @@
       "feedbackPlaceholder": "Povej nam, kaj se je zgodilo in zakaj bi moral biti račun odblokiran...",
       "submit": "Pošlji zahtevo",
       "submitting": "Pošiljam...",
-      "submittedConfirmation": "Zahteva je poslana in čaka na pregled. Stanje bomo ponovno preverili, ko tapneš Osveži.",
+      "submittedConfirmation": "Zahteva je poslana in čaka na pregled. Stanje bomo ponovno preverili, ko tapnete Osveži.",
       "alreadyPending": "Zahteva za odblokiranje že čaka na pregled.",
       "error": "Zahteve ni bilo mogoče poslati. Poskusi znova."
     },
@@ -1723,7 +1723,7 @@
     "expired": "To je iz prejšnjega pogovora, zato ni več mogoče dodati.",
     "resolveBeforeContinuing": "Izberi razlago ali pritisni Preskoči, preden nadaljuješ.",
     "addAll": "Dodaj vse ({{count}})",
-    "skipAll": "Preskoči vse",
+    "skipAll": "Preskočite vse",
     "addAllA11y": "Dodaj vseh {{count}} predlogov",
     "skipAllA11y": "Preskoči vseh {{count}} predlogov",
     "titleReplace": "Želite zamenjati to dejstvo?",
@@ -2508,7 +2508,7 @@
           "where-mera-is": {
             "headline": "Mera je na vsaki strani",
             "body": "Okrogel gumb Mera spodaj desno odpre klepet, ki se začne na strani, na kateri ste.",
-            "ask": "Kje najdem klepet z Mera?"
+            "ask": "Kje najdem klepet z asistentom Mera?"
           },
           "ask-what-it-knows": {
             "headline": "Začni tako, da vprašaš, kaj ve",
@@ -2880,7 +2880,7 @@
     ]
   },
   "savedExport": {
-    "fabA11y": "Izvozi shranjene članke",
+    "fabA11y": "Izvozite shranjene članke",
     "title": "Izvozi shranjeno",
     "step1Heading": "Izberite članke",
     "step2Heading": "Kaj vključiti",
@@ -3310,7 +3310,7 @@
     },
     "askNews": "Imam vprašanje o novicah",
     "interest": {
-      "change": "Spremeni to dejstvo",
+      "change": "Spremenite to dejstvo",
       "remove": "Odstrani to dejstvo"
     },
     "stories": {

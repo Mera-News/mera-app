@@ -1,6 +1,6 @@
 {
   "common": {
-    "offlineBannerOffline": "Nisi povezan na internet. Prikazujemo spremljene vijesti, a i dalje pokušavamo.",
+    "offlineBannerOffline": "Nema internetske veze. Prikazujemo spremljene vijesti, a i dalje pokušavamo.",
     "offlineBannerInternetDown": "Nema pristupa internetu. Prikazujemo spremljene vijesti, a i dalje pokušavamo.",
     "offlineBannerServerDown": "Veza s Mera je spora ili je nema. Prikazujemo spremljene vijesti, a i dalje pokušavamo.",
     "home": "Početna",
@@ -412,7 +412,7 @@
     "checking": "Traženje objavljenih provjera činjenica…",
     "queued": "Ova provjera nastavlja raditi u pozadini. Možete napustiti članak.",
     "queuedHint": "Kad bude gotova, rezultat se prikazuje ovdje i pod Provjere činjenica u Knjižnici.",
-    "stillChecking": "Ovo traje duže nego obično. I dalje radi u pozadini, pa provjerite kasnije pod Provjere činjenica u Knjižnici.",
+    "stillChecking": "Ovo traje duže nego obično. I dalje radi u pozadini, pa provjeri kasnije pod Provjere činjenica u Knjižnici.",
     "blocked": "Ova priča nije mogla biti pretražena.",
     "checkedByRelatedNote": "Ovi rezultati potječu iz pretrage po ključnim riječima i možda se odnose na drugu priču. Otvorite ih za provjeru.",
     "noCheckedBy": "Nismo pronašli objavljenu provjeru činjenica o ovoj priči. To ne znači da je priča netočna. Većina priča nikad nije provjerena.",
@@ -426,7 +426,7 @@
     "claimsHeading": "Provjerene tvrdnje",
     "citationsHeading": "Konzultirani izvori",
     "noCitations": "Ova provjera nije navela nijednu konkretnu stranicu. To nije neuspjela pretraga, ali sažetku treba pristupiti s više opreza.",
-    "disclaimer": "Ovo je tumačenje web pretrage koje je napisala Mera uz pomoć AI-ja. Može biti netočno ili nepotpuno, pa pročitajte izvore prije nego se oslonite na njega.",
+    "disclaimer": "Ovo je tumačenje web pretrage koje je napisala Mera uz pomoć AI-ja. Može biti netočno ili nepotpuno, pa pročitaj izvore prije nego se osloniš na njega.",
     "dashboard": {
       "listTitle": "Provjere činjenica",
       "untitled": "Priča bez naslova",
@@ -443,7 +443,7 @@
       },
       "disputed": {
         "label": "Izvori se ne slažu",
-        "detail": "Pretraga je pronašla izvore koji proturječe dijelovima ove priče. Pročitajte ih i sami procijenite."
+        "detail": "Pretraga je pronašla izvore koji proturječe dijelovima ove priče. Pročitaj ih i sam procijeni."
       },
       "unsupported": {
         "label": "Nema potvrde",
@@ -495,7 +495,7 @@
       "aiSummary": "Sažetak koji je napisala Mera (AI, može biti netočan)",
       "sources": "Izvori",
       "rated": "{{organisation}} je ocijenio: {{rating}}",
-      "ratedSaid": "{{organisation}} je ocijenio: {{rating}}: „{{summary}}”",
+      "ratedSaid": "{{organisation}} ocjenjuje ovo ocjenom {{rating}}: „{{summary}}”",
       "footer": "Provjereno {{date}}. Podijeljeno putem {{downloadUrl}}"
     }
   },

@@ -232,7 +232,7 @@
       "check": "Atopáronse novos artigos, pero non se puido comprobar cales son novos. Deslice cara abaixo para tentalo de novo.",
       "download": "Atopáronse novos artigos, pero non se puideron descargar. Deslice cara abaixo para tentalo de novo.",
       "score": "Descargáronse novos artigos, pero non se puido saber cales lle importan. Deslice cara abaixo para tentalo de novo.",
-      "storage": "Descargáronse novos artigos, pero non se puideron gardar no seu teléfono. Deslice cara abaixo para tentalo de novo.",
+      "storage": "Descargáronse novos artigos, pero non se puideron gardar no teu teléfono. Desliza cara abaixo para tentalo de novo.",
       "session": "Non se puido actualizar o seu Feed porque a sesión caducou. Inicie sesión de novo para continuar."
     },
     "notRead": {
@@ -790,7 +790,7 @@
         "scoring": "Valorando artigos",
         "reasons": "Escribindo motivos",
         "worldIntro": "Así vai ser o aspecto das túas noticias.",
-        "watchingStory": "Mera vai seguir este tema por ti.",
+        "watchingStory": "Mera vai seguir esta historia por ti.",
         "watchingNews": "Mera vai seguir as noticias por ti."
       },
       "followIntro": {

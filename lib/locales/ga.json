@@ -77,7 +77,7 @@
     "activatedTitle": "Tá {{plan}} gníomhach",
     "activatedBody": "Tá do fhotha pearsanta, do chlár, do scéalta leanúnacha agus do chomhrá réidh.",
     "planPromo": "Promóisean",
-    "planStarter": "Tosaithe",
+    "planStarter": "Tosaitheach",
     "planIndividual": "Aonair",
     "planProfessional": "Gairmiúil",
     "renewsOn": "Athnuaitear ar",
@@ -2474,7 +2474,7 @@
                 "text": "Rialaitheoir nó gníomhaireacht phoiblí: údarás sláinte, bord sábháilteachta iompair, banc ceannais."
               },
               "everything-else": {
-                "label": "Gan bhairse ar chor ar bith",
+                "label": "Gan suaitheantas ar chor ar bith",
                 "text": "Gach rud eile, is é sin beagnach gach rud. Ní rátáil cáilíochta é, agus ní chiallaíonn a bheith as láthair aon rud olc faoi fhoilsitheoir."
               }
             }

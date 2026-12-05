@@ -395,7 +395,7 @@
     "checkedByUnavailable": "Me ei saanud kontrollida, kas mõni faktikontrolli organisatsioon on selle loo kohta midagi avaldanud. See on midagi muud kui see, et keegi pole avaldanud. Allpool on see, mida laiem otsing leidis.",
     "searchFoundEmpty": "Otsingust ei tulnud piisavalt, et Mera siin kokkuvõtet teha.",
     "organisationA11y": "Ava {{organisation}} faktikontroll, hinnang {{rating}}, rakenduse sisesel brauseril",
-    "citationA11y": "Ava allikas {{source}} rakenduse sisesel brauseril",
+    "citationA11y": "Ava allikas {{source}} rakenduse brauseris",
     "headerA11y": "{{title}}. {{status}}. {{action}}",
     "actionA11yPending": "Faktikontroll on päritud. Kontrolli tulemust",
     "actionA11yDone": "Faktikontroll on valmis. Tulemus on allpool",
@@ -730,7 +730,7 @@
       "sources": {
         "sentence": "Usaldan väljaandeid {blank}",
         "field": "Väljaanne, mida loed",
-        "cantFind": "Ei leia väljaannet, mida loed? Uusi lisatakse pidevalt ja saad rakenduses ühe soovida.",
+        "cantFind": "Ei leia väljaannet, mida loed? Uusi lisatakse pidevalt ja saad rakenduses ühe paluda.",
         "pickA11y": "Lisa {{name}} oma allikate hulka",
         "unpickA11y": "Eemalda {{name}} oma allikate hulgast",
         "placeholder": "väljaanne"

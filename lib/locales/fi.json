@@ -377,7 +377,7 @@
     "quickRunning": "Haetaan verkosta…",
     "quickAnswered": "Pikahaku verkosta löysi tämän:",
     "quickNothingFound": "Haku ei löytänyt tästä mitään. Se ei tarkoita, että tieto on väärä. Se voi olla vain uusi, erikoinen tai verkossa vähän käsitelty.",
-    "quickCouldNotSearch": "Meran ei onnistunut hakea verkosta juuri nyt, joten tämä ei ole vastaus. Yritä hetken päästä uudelleen.",
+    "quickCouldNotSearch": "Mera ei pystynyt hakemaan verkosta juuri nyt, joten tämä ei ole vastaus. Yritä hetken päästä uudelleen.",
     "quickFailed": "Mera löysi tietoa, mutta ei onnistunut kokoamaan vastausta tällä kertaa. Yritä hetken päästä uudelleen.",
     "quickDisclaimer": "Tämä on pikahaku verkosta, ei faktantarkistusjärjestön tarkistus, eikä sitä tallenneta. Perusteellista tarkistusta nimettyine lähteineen varten valitse \"Koko artikkeli\".",
     "quickArticleSending": "Lähetetään pyyntöä…",
@@ -419,7 +419,7 @@
       },
       "disputed": {
         "label": "Lähteet ovat eri mieltä",
-        "detail": "Haku löysi lähteitä, jotka ristiriitaavat osan tästä uutisesta. Lue ne ja muodosta oma käsitys."
+        "detail": "Haku löysi lähteitä, jotka ovat ristiriidassa osan kanssa tästä uutisesta. Lue ne ja muodosta oma käsitys."
       },
       "unsupported": {
         "label": "Tukea ei löytynyt",
@@ -758,7 +758,7 @@
         "scoring": "Pisteytetään artikkeleita",
         "reasons": "Kirjoitetaan perusteluja",
         "worldIntro": "Näin uutisesi tulevat näyttämään.",
-        "watchingStory": "Mera seuraa tätä aihetta puolestasi.",
+        "watchingStory": "Mera seuraa tätä juttua puolestasi.",
         "watchingNews": "Mera seuraa uutisia puolestasi."
       },
       "followIntro": {
@@ -768,7 +768,7 @@
       "moments": {
         "firstFollow": "Hienoa, seuraat ensimmäistä aihettasi!",
         "firstFact": "Hienoa, lisäsit ensimmäisen faktasi!",
-        "secondFollow": "Hienoa, seuraat toista aihettasi!",
+        "secondFollow": "Hienoa, seuraat toista juttuasi!",
         "secondFact": "Hienoa, lisäsit toisen faktasi!"
       },
       "factsIntro": {
@@ -778,7 +778,7 @@
       "recap": {
         "line": "Hienoa! Seuraat {{stories}} ja olet lisännyt {{facts}}. Voit lisätä faktoja tai seurata uusia aiheita napauttamalla Mera-painiketta missä tahansa sovelluksessa. Tehdään nyt kokemuksestasi vielä enemmän omasi.",
         "stories_one": "{{count}} aihe",
-        "stories_other": "{{count}} aihetta",
+        "stories_other": "{{count}} juttua",
         "facts_one": "{{count}} fakta",
         "facts_other": "{{count}} faktaa",
         "continue": "Jatka"

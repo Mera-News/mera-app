@@ -227,13 +227,13 @@
       "title": "Skats"
     },
     "syncFailed": {
-      "start": "Neizdevās sākt plūsmas atsvaidzināšanu. Velciet uz leju, lai mēģinātu vēlreiz.",
-      "fetch": "Neizdevās meklēt jaunus rakstus. Velciet uz leju, lai mēģinātu vēlreiz.",
-      "check": "Atradām jaunus rakstus, bet neizdevās pārbaudīt, kuri ir jauni. Velciet uz leju, lai mēģinātu vēlreiz.",
-      "download": "Atradām jaunus rakstus, bet neizdevās tos lejupielādēt. Velciet uz leju, lai mēģinātu vēlreiz.",
-      "score": "Lejupielādējām jaunus rakstus, bet neizdevās noteikt, kuri jums ir svarīgi. Velciet uz leju, lai mēģinātu vēlreiz.",
-      "storage": "Lejupielādējām jaunus rakstus, bet neizdevās tos saglabāt jūsu tālrunī. Velciet uz leju, lai mēģinātu vēlreiz.",
-      "session": "Neizdevās atsvaidzināt plūsmu, jo sesija beidzās. Pierakstieties vēlreiz, lai turpinātu."
+      "start": "Neizdevās sākt plūsmas atsvaidzināšanu. Velc uz leju, lai mēģinātu vēlreiz.",
+      "fetch": "Neizdevās meklēt jaunus rakstus. Velc uz leju, lai mēģinātu vēlreiz.",
+      "check": "Atradām jaunus rakstus, bet neizdevās pārbaudīt, kuri ir jauni. Velc uz leju, lai mēģinātu vēlreiz.",
+      "download": "Atradām jaunus rakstus, bet neizdevās tos lejupielādēt. Velc uz leju, lai mēģinātu vēlreiz.",
+      "score": "Lejupielādējām jaunus rakstus, bet neizdevās noteikt, kuri tev ir svarīgi. Velc uz leju, lai mēģinātu vēlreiz.",
+      "storage": "Lejupielādējām jaunus rakstus, bet neizdevās tos saglabāt tavā tālrunī. Velc uz leju, lai mēģinātu vēlreiz.",
+      "session": "Neizdevās atsvaidzināt plūsmu, jo sesija beidzās. Piesakies vēlreiz, lai turpinātu."
     },
     "notRead": {
       "line": "Mera šo vēl nav izlasījusi.",
@@ -410,7 +410,7 @@
     "title": "Faktu pārbaudes",
     "explainer": "Mera pats neveic ziņu faktu pārbaudi. Tā meklē, ko neatkarīgas faktu pārbaudes organizācijas jau ir publicējušas par šo stāstu.",
     "checking": "Meklē publicētas faktu pārbaudes…",
-    "queued": "Šī pārbaude turpina darboties fonā. Raksts var arī aizvērt.",
+    "queued": "Šī pārbaude turpina darboties fonā. Rakstu vari aizvērt.",
     "queuedHint": "Kad rezultāts būs gatavs, tas parādīsies šeit un sadaļā Faktu pārbaudes bibliotēkā.",
     "stillChecking": "Tas aizņem ilgāk nekā parasti. Pārbaude joprojām darbojas fonā, tāpēc vēlāk paskaties sadaļā Faktu pārbaudes bibliotēkā.",
     "blocked": "Šo stāstu nevarēja meklēt.",
@@ -1561,7 +1561,7 @@
     "confirmChip": "Pārkalibrēt tagad",
     "runningBody": "Pārkalibrējam jūsu kārtošanu…",
     "successTitle": "Pārkalibrēts",
-    "successBody": "Es noregulēju kārtošanu, lai tā labāk atbilstu jūsu gaumei.",
+    "successBody": "Es noregulēju kārtošanu, lai tā labāk atbilstu tavai gaumei.",
     "noChangeBody": "Jūsu kārtošana jau izskatās labi noregulēta, izmaiņas nav vajadzīgas.",
     "failedBody": "Pašlaik nevarēju pabeigt pārkalibrēšanu. Mēģināšu vēlāk.",
     "actionRecalibrate": "Pārvērtēt atbilstības vērtēšanu"

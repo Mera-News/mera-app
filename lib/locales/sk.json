@@ -300,10 +300,10 @@
       "readKept_few": "Mera prečítala {{read}} a nechala si len {{formatted}}, ktoré sú pre vás dôležité.",
       "readKept_many": "Mera prečítala {{read}} a nechala si len {{formatted}}, ktoré sú pre vás dôležité.",
       "readKept_other": "Mera prečítala {{read}} a nechala si len {{formatted}}, ktoré sú pre vás dôležité.",
-      "upsell_one": "Aktualizujte a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbeh.",
-      "upsell_few": "Aktualizujte a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehy.",
-      "upsell_many": "Aktualizujte a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
-      "upsell_other": "Aktualizujte a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
+      "upsell_one": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbeh.",
+      "upsell_few": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehy.",
+      "upsell_many": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
+      "upsell_other": "Prejdite na vyšší plán a ušetrite ešte viac času, keď Mera prečíta aj {{formatted}} príbehov.",
       "tryIndividual_one": "Vyskúšajte Individual zadarmo {{count}} deň",
       "tryIndividual_few": "Vyskúšajte Individual zadarmo {{count}} dni",
       "tryIndividual_many": "Vyskúšajte Individual zadarmo {{count}} dní",
@@ -434,7 +434,7 @@
     "title": "Overenia faktov",
     "explainer": "Mera samotné správy neoveruje. Hľadá, čo už o tejto téme zverejnili uznávané organizácie na overovanie faktov.",
     "checking": "Hľadám publikované overenia faktov…",
-    "queued": "Táto kontrola beží na pozadí. Článok môžeš zatvoriť.",
+    "queued": "Táto kontrola beží na pozadí. Článok môžete zatvoriť.",
     "queuedHint": "Keď bude hotová, výsledok sa zobrazí tu a v sekcii Overenia faktov v Knižnici.",
     "stillChecking": "Trvá to dlhšie ako obvykle. Stále beží na pozadí, tak sa neskôr pozri do sekcie Overenia faktov v Knižnici.",
     "blocked": "Túto správu sa nepodarilo vyhľadať.",
@@ -501,7 +501,7 @@
       "bodyNone": "K správe „{{title}}“ zatiaľ nie sú publikované žiadne overenia faktov.",
       "bodyUnavailable": "Mera nedokázala dokončiť kontrolu správy „{{title}}“.",
       "open": "Otvoriť článok",
-      "bodyFoundUntitled": "Overovatelia faktov publikovali k článku, na ktorý si sa pýtal.",
+      "bodyFoundUntitled": "Overovatelia faktov publikovali k článku, na ktorý ste sa pýtali.",
       "bodyNoneUntitled": "K článku, na ktorý si sa pýtal, zatiaľ nie sú publikované žiadne overenia faktov.",
       "bodyUnavailableUntitled": "Mera nedokázala dokončiť kontrolu článku, na ktorý si sa pýtal."
     },
@@ -517,7 +517,7 @@
     "checkedRecently": "Nedávno overené",
     "againHint": "Overovatelia faktov často publikujú pár dní po správe. Opätovná kontrola hľadá, či nepribudlo niečo nové.",
     "share": {
-      "aiSummary": "Zhrnutie od AI v aplikácii Mera (napísala umelá inteligencia, môže byť nesprávne)",
+      "aiSummary": "Zhrnutie od asistenta Mera pomocou AI (napísala ho umelá inteligencia, môže byť nesprávne)",
       "sources": "Zdroje",
       "rated": "{{organisation}} ju hodnotila ako {{rating}}",
       "ratedSaid": "{{organisation}} ju hodnotila ako {{rating}}: „{{summary}}“",
@@ -813,7 +813,7 @@
         "world": "Pár titulkov z {{place}}",
         "retry": "Skúsiť znova",
         "reading": "Mera číta",
-        "stillReading": "Mera stále číta. Dôvody uvidíte vo svojom kanáli.",
+        "stillReading": "Mera stále číta. Dôvody uvidíte vo svojom prehľade.",
         "moreInFeed": "Ďalšie správy pre vás nájdete vo svojom kanáli.",
         "readLater": "Túto správu a ďalšie si môžete prečítať, keď dokončíte úvod.",
         "aroundWorld": "po celom svete",
@@ -2508,7 +2508,7 @@
           "where-mera-is": {
             "headline": "Mera je na každej stránke",
             "body": "Okrúhle tlačidlo Mera v pravom dolnom rohu otvorí chat, ktorý začína na stránke, na ktorej ste.",
-            "ask": "Kde nájdem chat s Mera?"
+            "ask": "Kde nájdem chat s asistentom Mera?"
           },
           "ask-what-it-knows": {
             "headline": "Začni tým, že sa spýtaš, čo Mera vie",

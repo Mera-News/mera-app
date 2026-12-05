@@ -52,7 +52,7 @@
       "downloadFailedBody": "Изтеглянето не завърши. Провери връзката си и опитай пак."
     },
     "phoneCheckTemporary": "Не можахме да проверим този телефон в момента. Опитай пак след малко.",
-    "phoneUnsupportedAndroid": "Мера има нужда от Google Play на този телефон, за да те впише. Телефони без него не се поддържат.",
+    "phoneUnsupportedAndroid": "Мера има нужда от Google Play на този телефон, за да влезеш в акаунта си. Телефони без него не се поддържат.",
     "phoneUnsupportedIos": "Този iPhone не може да използва вход с телефона.",
     "supportedPhones": "Поддържани телефони",
     "phoneNotSupported": "Този телефон не се поддържа",
@@ -101,7 +101,7 @@
     "confirmTimeoutBody": "Ако си платил, свържи се с поддръжката и ще го оправим.",
     "checkAgain": "Провери пак",
     "invoicesAppStore": "Мера няма начин да ти пише на имейл, затова Apple изпраща касовите бележки и фактурите на имейла от Apple Account.",
-    "invoicesPlayStore": "Мера няма начин да ти пише на имейл, затова Google Play изпраща касовите бележки на имейла от Google Account.",
+    "invoicesPlayStore": "Мера няма начин да ти пише на имейл, затова Google Play изпраща касовите бележки на имейла на акаунта ти в Google.",
     "planBack": "Планът ти е отново наличен.",
     "restoreNoneApple": "Не е намерен план в този Apple Account.",
     "restoreNoneGoogle": "Не е намерен план в този Google Account.",

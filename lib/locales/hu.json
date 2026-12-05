@@ -52,7 +52,7 @@
       "downloadFailedBody": "A letöltés nem fejeződött be. Ellenőrizd a kapcsolatot, és próbáld újra."
     },
     "phoneCheckTemporary": "Most nem tudtuk ellenőrizni ezt a telefont. Próbáld újra egy perc múlva.",
-    "phoneUnsupportedAndroid": "A bejelentkezéshez a Mera-nak Google Play-re van szüksége ezen a telefonon. Az ilyen telefonok nem támogatottak.",
+    "phoneUnsupportedAndroid": "A bejelentkezéshez a Mera-nak Google Play-re van szüksége ezen a telefonon. A Google Play nélküli telefonok nem támogatottak.",
     "phoneUnsupportedIos": "Ez az iPhone nem tud telefonos bejelentkezést használni.",
     "supportedPhones": "Támogatott telefonok",
     "phoneNotSupported": "Ez a telefon nem támogatott",
@@ -83,7 +83,7 @@
     "renewsOn": "Megújul:",
     "expiresOn": "Lejár:",
     "perMonth": "/hónap",
-    "lifetime": "Élettartam",
+    "lifetime": "Élethosszig",
     "customerCenter": "Előfizetés kezelése / lemondása",
     "freePlan": "Ingyenes csomag",
     "active": "Aktív",
@@ -470,7 +470,7 @@
       "aiSummary": "Mera mesterséges intelligencia által készített összefoglalója (MI írta, tévedhet)",
       "sources": "Források",
       "rated": "{{organisation}} ezt minősítette: {{rating}}",
-      "ratedSaid": "{{organisation}} ezt minősítette: {{rating}}: „{{summary}}”",
+      "ratedSaid": "{{organisation}} minősítése: {{rating}}. „{{summary}}”",
       "footer": "Ellenőrizve: {{date}}. Megosztva ezen keresztül: {{downloadUrl}}"
     }
   },
@@ -2437,7 +2437,7 @@
           },
           "nothing-until-you-tap": {
             "headline": "Semmi nem történik, amíg nem koppintasz",
-            "body": "Ha Mera úgy dönt, hogy változnie kell valaminek, a változást kártyaként teszi félre, és megáll. Mi történik tehát, ha „igen, csináld” szöveget írsz a kártya megérintése helyett?",
+            "body": "Ha a Mera úgy dönt, hogy változnia kell valaminek, a változást kártyaként teszi félre, és megáll. Mi történik tehát, ha a kártya megérintése helyett azt írod: „igen, csináld”?",
             "choose": {
               "applies-immediately": {
                 "label": "Alkalmazza a változást",
@@ -2845,7 +2845,7 @@
     "submit": "Elfogadom és elküldöm",
     "disclaimer": "A válaszod a felhasználói azonosítóddal és az előfizetési adataiddal együtt kerül elküldésre a Meranak.",
     "counter": "{{current}} / {{max}} karakter",
-    "thanks": "Köszönjük a válaszod",
+    "thanks": "Köszönjük a válaszodat",
     "alreadyAnswered": "Erre a kérdésre már válaszoltál",
     "closed": "Ez a kérdés lezárult",
     "error": "A válaszod nem ment el. Próbáld újra.",

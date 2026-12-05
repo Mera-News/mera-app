@@ -52,7 +52,7 @@
       "downloadFailedBody": "Shkarkimi nuk u përfundua. Kontrollo lidhjen dhe provo përsëri."
     },
     "phoneCheckTemporary": "Nuk arritëm ta kontrollojmë këtë telefon tani. Provo përsëri pas një minute.",
-    "phoneUnsupportedAndroid": "Mera ka nevojë për Google Play në këtë telefon për të të hyrë. Telefonat pa të nuk mbështeten.",
+    "phoneUnsupportedAndroid": "Mera ka nevojë për Google Play në këtë telefon për të të identifikuar. Telefonat pa të nuk mbështeten.",
     "phoneUnsupportedIos": "Ky iPhone nuk mund të përdorë hyrjen me telefon.",
     "supportedPhones": "Telefonat e mbështetur",
     "phoneNotSupported": "Ky telefon nuk mbështetet",
@@ -1637,7 +1637,7 @@
     "expired": "Kjo vjen nga një bisedë e mëparshme, ndaj nuk mund të shtohet më.",
     "resolveBeforeContinuing": "Zgjidh një kuptim, ose trokit Kalo, para se të vazhdosh.",
     "addAll": "Shto të gjitha ({{count}})",
-    "skipAll": "Kalo të gjitha",
+    "skipAll": "Kapërce të gjitha",
     "addAllA11y": "Shto të gjitha {{count}} sugjerimet",
     "skipAllA11y": "Kalo të gjitha {{count}} sugjerimet",
     "titleReplace": "Ta zëvendësoj këtë fakt?",

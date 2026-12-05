@@ -52,7 +52,7 @@
       "downloadFailedBody": "La elŝuto ne finiĝis. Kontrolu vian konekton kaj provu denove."
     },
     "phoneCheckTemporary": "Ni ne povis kontroli ĉi tiun telefonon nun. Provu denove post minuto.",
-    "phoneUnsupportedAndroid": "Mera bezonas Google Play en ĉi tiu telefono por subteni vian salutadon. Telefonoj sen ĝi ne estas subtenataj.",
+    "phoneUnsupportedAndroid": "Mera bezonas Google Play en ĉi tiu telefono por ensalutigi vin. Telefonoj sen ĝi ne estas subtenataj.",
     "phoneUnsupportedIos": "Ĉi tiu iPhone ne povas uzi telefonan salutadon.",
     "supportedPhones": "Subtenataj telefonoj",
     "phoneNotSupported": "Ĉi tiu telefono ne estas subtenata",
@@ -389,7 +389,7 @@
     "queued": "Ĉi tiu kontrolo daŭre funkcias fone. Vi povas forlasi la artikolon.",
     "queuedHint": "Kiam ĝi pretos, la rezulto aperos ĉi tie kaj sub Faktokontroloj en Biblioteko.",
     "stillChecking": "Ĉi tio daŭras pli longe ol kutime. Ĝi daŭre funkcias fone, do revenu poste sub Faktokontroloj en Biblioteko.",
-    "blocked": "Ĉi tiu temo ne povis esti serĉita.",
+    "blocked": "Ĉi tiu rakonto ne povis esti serĉita.",
     "checkedByRelatedNote": "Ĉi tiuj venas el serĉo per ŝlosilvortoj kaj eble temas pri alia temo. Malfermu unu por kontroli.",
     "noCheckedBy": "Ni ne trovis publikigitan faktokontrolon pri ĉi tiu temo. Tio ne signifas, ke la temo estas malĝusta. Plej multaj temoj neniam estas faktokontrolitaj.",
     "checkedByUnavailable": "Ni ne povis kontroli, ĉu faktokontrola organizaĵo publikigis pri ĉi tiu temo. Tio estas malsama al tio, ke neniu publikigis. Malsupre estas tio, kion la pli larĝa serĉo trovis.",
@@ -419,7 +419,7 @@
       },
       "disputed": {
         "label": "Fontoj malkonsentas",
-        "detail": "La serĉo trovis fontojn, kiuj kontraŭdiras partojn de ĉi tiu temo. Legu ilin kaj juĝu per via propra kapo."
+        "detail": "La serĉo trovis fontojn, kiuj kontraŭdiras partojn de ĉi tiu rakonto. Legu ilin kaj juĝu mem."
       },
       "unsupported": {
         "label": "Neniu subteno trovita",
@@ -431,7 +431,7 @@
       },
       "unverifiable": {
         "label": "Ne povis konfirmi",
-        "detail": "La serĉo ne trovis sufiĉe por konfirmi aŭ kontraŭdiri ĉi tiun temon. Tio ne estas trovo, ke ĝi estas malĝusta."
+        "detail": "La serĉo ne trovis sufiĉe por konfirmi aŭ kontraŭdiri ĉi tiun rakonton. Tio ne estas trovo, ke ĝi estas malĝusta."
       },
       "unknown": {
         "label": "Ne klara respondo",
@@ -2081,7 +2081,7 @@
               },
               "dwell": {
                 "label": "Nur rigardi",
-                "text": "Karto, kiu ĝuste restas sur via ekrano dum unu duono sekundo, ankaŭ kalkulas. Rapida rulumo preter ĝi ne kalkulas."
+                "text": "Karto, kiu ĝuste restas sur via ekrano dum unu sekundo kaj duono, ankaŭ kalkulas. Rapida rulumo preter ĝi ne kalkulas."
               },
               "act": {
                 "label": "Agi pri ĝi",
