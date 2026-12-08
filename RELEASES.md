@@ -5,6 +5,7 @@ public commit the update was built from and the SHA-256 of the JavaScript bundle
 
 | Published | Runtime | Update group | Commit | iOS bundle SHA-256 | Android bundle SHA-256 |
 |---|---|---|---|---|---|
+| 2026-12-08 21:19 UTC | 1.4.1 | `8e3c610c-7e88-494f-a6b4-aa0595009f90` | `fa9e5808ef7b5a21effdf37b0069a09005a3150d` | `0d045af43128635f93b13bcf3da42a602b35bb3d8511d938e3563d30a9c37a98` | `23899deff9ebc08ee4a135a1f38a8d0f7645d2f8529dc8c05c8ef1c7e4a15095` |
 | 2026-11-28 10:32 UTC | 1.3.8 | `fcace853-3218-4e73-8983-e7e8e7c01527` | `d6dc1d29cd6cddbdd5110cc05fed9a2b8752f866` | `a19984f74dcf5bb3313640a471e8fbb0cb14bc73e717280f3f9c4d28ce1fcbe8` | `cf07f89c8dc243b7a5b8b7dee97a92a38d8e27b98987dec06a0284e36ec717c2` |
 | 2026-11-28 10:29 UTC | 1.3.9 | `67e1e330-b313-4916-8edf-08743a59a7ce` | `d6dc1d29cd6cddbdd5110cc05fed9a2b8752f866` | `471e35119696e46fcb2a637e4e0c3aa37e381362b3d29cf1d53644f57dae861f` | `df95ef2842bb8085ae13fdb893e0523812507956318c474d161cfc8ddfbbdc70` |
 | 2026-11-27 22:31 UTC | 1.3.8 | `d918b961-73ea-4f68-9ee9-8627e15b9657` | `2ef60d2c54f4276b583a183cbf0ac32caada72f0` | `e498c2a22982e8ef0ec9cea1154d27fcc39d3514e595795164d77bde5adea86c` | `a7fe59f3738fb3fc53ddca4e8c2eaf94e88764fe7236ae6d861cc8babeb0bce9` |
