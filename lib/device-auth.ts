@@ -44,6 +44,7 @@ import { Platform } from 'react-native';
 
 import {
   attestKey,
+  deviceAttestErrorCode,
   generateAssertion,
   generateKey,
   isIntegrityTransientError,
@@ -667,6 +668,17 @@ function classify(error: unknown): DeviceSignInResult {
     });
     return { status: 'failed', reason: 'attestation-unavailable' };
   }
+  // MERA-APP-9S: DCError.unknownSystemFailure. signInWithDevice already retried
+  // once; a second one is temporary ("try again"), not a dead end. Every event
+  // so far came from App Review devices.
+  if (deviceAttestErrorCode(error) === 'ERR_ATTEST_UNKNOWN') {
+    logger.captureException(error, {
+      level: 'warning',
+      fingerprint: ['app-attest-unknown'],
+      tags: { service: 'device-auth' },
+    });
+    return { status: 'failed', reason: 'attestation-unavailable' };
+  }
   if (error instanceof TypeError) {
     // fetch rejects with TypeError on transport failure (offline, DNS).
     return { status: 'failed', reason: 'network' };
@@ -726,8 +738,8 @@ export async function signInWithDevice({ resumeOnly = false }: { resumeOnly?: bo
     } catch (error) {
       // MERA-APP-8F: Google's side failed for now. One retry a moment later,
       // with a fresh nonce, usually passes; a second failure is classified.
-      if (isIntegrityTransientError(error)) {
-        logger.warn('[device-auth] transient Play Integrity error; retrying once');
+      if (isIntegrityTransientError(error) || deviceAttestErrorCode(error) === 'ERR_ATTEST_UNKNOWN') {
+        logger.warn('[device-auth] transient attestation error; retrying once');
         await new Promise((resolve) => setTimeout(resolve, TRANSIENT_INTEGRITY_RETRY_MS));
         parsed = await runFlow();
       } else {
