@@ -84,6 +84,8 @@ export interface CaptureAndShareOptions {
   hostWidth: number;
   hostHeight: number;
   dialogTitle: string;
+  /** The name the share sheet shows; distinct per image when sharing several. */
+  fileName?: string;
 }
 
 /**
@@ -96,6 +98,7 @@ export async function captureAndShare({
   hostWidth,
   hostHeight,
   dialogTitle,
+  fileName = CARD_FILENAME,
 }: CaptureAndShareOptions): Promise<ShareStatsResult> {
   let Sharing: typeof import('expo-sharing');
   let Haptics: typeof import('expo-haptics');
@@ -132,7 +135,7 @@ export async function captureAndShare({
       result: 'tmpfile',
     });
 
-    const destination = new File(Paths.cache, CARD_FILENAME);
+    const destination = new File(Paths.cache, fileName);
     removeIfPresent(destination);
     new File(toFileUri(String(raw))).copy(destination);
 

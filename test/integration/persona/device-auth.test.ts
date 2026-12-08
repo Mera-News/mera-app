@@ -399,6 +399,38 @@ describe('Play Integrity classification', () => {
     });
 });
 
+// MERA-APP-9S: DCError.unknownSystemFailure (ERR_ATTEST_UNKNOWN), seen on App Review devices.
+describe('App Attest unknown system failure', () => {
+    const unknownFailure = () =>
+        Object.assign(new Error('App Attest failed with an unknown error'), { code: 'ERR_ATTEST_UNKNOWN' });
+
+    it('retries once after a pause and signs in, with nothing captured', async () => {
+        useFakeClock(Date.now());
+        mockAttest.attestKey.mockRejectedValueOnce(unknownFailure());
+
+        const result = await advanceUntilDone(signInWithDevice());
+
+        expect(result).toMatchObject({ status: 'success', userId: ME });
+        expect(mockAttest.attestKey).toHaveBeenCalledTimes(2);
+        expect(log.captureException).not.toHaveBeenCalled();
+    });
+
+    it('a second failure is the temporary attestation-unavailable, captured as a warning', async () => {
+        useFakeClock(Date.now());
+        mockAttest.attestKey.mockRejectedValue(unknownFailure());
+
+        const result = await advanceUntilDone(signInWithDevice());
+
+        expect(result).toEqual({ status: 'failed', reason: 'attestation-unavailable' });
+        expect(mockAttest.attestKey).toHaveBeenCalledTimes(2);
+        expect(log.captureException).toHaveBeenCalledTimes(1);
+        expect(log.captureException).toHaveBeenCalledWith(
+            expect.any(Error),
+            expect.objectContaining({ level: 'warning', fingerprint: ['app-attest-unknown'] }),
+        );
+    });
+});
+
 describe('bindIntegrityNonce (contract shared with the server)', () => {
     it('matches the shared test vector with a REAL SHA-256', async () => {
         const bound = await bindIntegrityNonce('AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8', '9774d56d682e549c');

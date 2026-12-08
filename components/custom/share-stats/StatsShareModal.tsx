@@ -84,6 +84,9 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
     const [capturing, setCapturing] = useState<number | null>(null);
     const [failure, setFailure] = useState<'unavailable' | 'failed' | null>(null);
     const hostRef = useRef<ViewInstance>(null);
+    // MERA-APP-AK: the re-entry guard. `capturing` is state, so two taps before a
+    // re-render both passed it and two runs fought over one cache file.
+    const sharingRef = useRef(false);
     const listRef = useRef<FlatList<StatsCardId[]>>(null);
 
     useEffect(() => {
@@ -126,30 +129,37 @@ const StatsShareModal: React.FC<Props> = ({ open, onClose, groups, stats, box })
     // One after another: point the host at each image, let it draw (two
     // frames), capture and share, then the next. Done closes the preview.
     const share = useCallback(async () => {
-        if (capturing !== null || groups.length === 0) return;
+        if (sharingRef.current || groups.length === 0) return;
+        sharingRef.current = true;
         setFailure(null);
         let done = true;
-        for (let i = 0; i < groups.length; i++) {
-            setCapturing(i);
-            await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
-            const result = await captureAndShare({
-                ref: hostRef,
-                hostWidth: host.width,
-                hostHeight: host.height,
-                dialogTitle: t('shareStats.shareDialogTitle'),
-            });
-            if (result.status === 'failed') {
-                logger.captureException(result.error, { tags: { screen: 'StatsShareModal', method: 'share' } });
+        try {
+            for (let i = 0; i < groups.length; i++) {
+                setCapturing(i);
+                await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+                const result = await captureAndShare({
+                    ref: hostRef,
+                    hostWidth: host.width,
+                    hostHeight: host.height,
+                    dialogTitle: t('shareStats.shareDialogTitle'),
+                    // One file per image: a cleanup never deletes another image's file.
+                    fileName: `mera-reading-stats-${i + 1}.png`,
+                });
+                if (result.status === 'failed') {
+                    logger.captureException(result.error, { tags: { screen: 'StatsShareModal', method: 'share' } });
+                }
+                if (result.status !== 'shared') {
+                    setFailure(result.status);
+                    done = false;
+                    break;
+                }
             }
-            if (result.status !== 'shared') {
-                setFailure(result.status);
-                done = false;
-                break;
-            }
+        } finally {
+            sharingRef.current = false;
+            setCapturing(null);
         }
-        setCapturing(null);
         if (done) onClose();
-    }, [capturing, groups.length, host.width, host.height, t, onClose]);
+    }, [groups.length, host.width, host.height, t, onClose]);
 
     const hostGroup = groups[capturing ?? Math.min(index, groups.length - 1)];
     const position = t('shareStats.preview.position', {
