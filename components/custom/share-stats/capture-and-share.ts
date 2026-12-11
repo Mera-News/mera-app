@@ -137,7 +137,9 @@ export async function captureAndShare({
 
     const destination = new File(Paths.cache, fileName);
     removeIfPresent(destination);
-    new File(toFileUri(String(raw))).copy(destination);
+    // `copy` is async since expo-file-system 58 (`copySync` is the sync one):
+    // unawaited, shareAsync saw no file yet and refused it (MERA-APP-AK).
+    await new File(toFileUri(String(raw))).copy(destination);
 
     await Sharing.shareAsync(destination.uri, {
       mimeType: 'image/png',
