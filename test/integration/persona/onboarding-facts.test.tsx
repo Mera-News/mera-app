@@ -33,7 +33,6 @@ jest.mock('@/lib/chat-tools/fact-commit', () => ({
     ...jest.requireActual('@/lib/chat-tools/fact-commit'),
     commitFactChoices: (choices: Commit[]) => mockCommit(choices),
 }));
-const mockSave = jest.fn(async (_statement: string, _opts?: object) => ({ factId: 'restored' }));
 const mockDelete = jest.fn(async (_id: string) => undefined);
 const mockClean = jest.fn(async (): Promise<unknown> => null);
 const mockState = { reach: 'cloud', topicsStatus: 'done' };
@@ -43,16 +42,16 @@ jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
         ...actual,
-        saveOnboardingFact: (...args: [string, object?]) => mockSave(...args),
-        deleteFact: (id: string) => mockDelete(id),
         cleanFact: () => mockClean(),
         useOnboardingModelReach: () => mockState.reach,
     };
 });
 // The topics are real rows on the in-memory database; the fact row itself is faked by the commit above, so
-// its generation status and the model calls behind Retry and Find more are faked at their seams.
+// its generation status and the model calls behind Retry and Find more are faked at their seams. deleteFact
+// is faked here, where the client's onboarding answers import it, so a take-back is seen whoever calls it.
 jest.mock('@/lib/database/services/fact-service', () => ({
     ...jest.requireActual('@/lib/database/services/fact-service'),
+    deleteFact: (id: string) => mockDelete(id),
     observeTopicsStatus: () => require('rxjs').of(mockState.topicsStatus),
 }));
 jest.mock('@/lib/database/services/topic-planning-service', () => ({
@@ -99,7 +98,6 @@ beforeEach(async () => {
     await createTopics([{ factId: 'fact-1', text: 'Amsterdam housing', weight: 1 }]);
     resetPickSlots();
     action = null;
-    mockSave.mockClear();
     mockCommit.mockClear();
     mockDelete.mockClear();
     mockClean.mockReset().mockResolvedValue(null);
@@ -324,9 +322,9 @@ describe('the readings', () => {
         await toTopics();
         await act(() => void registry.closeTop());
         await waitFor(() => expect(mockDelete).toHaveBeenCalledWith('fact-1'));
-        expect(mockSave).not.toHaveBeenCalled(); // nothing was replaced, nothing comes back
         expect(input().props.value).toBe('commute to Zuidas');
         expect(await card()).toBeTruthy();
+        expect(mockCommit).toHaveBeenCalledTimes(1); // only the add: nothing was replaced, nothing comes back
     });
 
     it('the as-written reading stores the sentence exactly as typed', async () => {
@@ -406,8 +404,11 @@ describe('a new home', () => {
         await add();
         await toTopics();
         await act(() => void registry.closeTop());
+        // The old home comes back through the same commit the card uses.
         await waitFor(() =>
-            expect(mockSave).toHaveBeenCalledWith('Lives in the Netherlands', { attribute: CANONICAL_LOCATION_KEY, skillId: 'topics/residence' }),
+            expect(mockCommit).toHaveBeenCalledWith([
+                { statement: 'Lives in the Netherlands', skillId: 'topics/residence', questionnaire: { attribute: CANONICAL_LOCATION_KEY } },
+            ]),
         );
         expect(mockDelete).toHaveBeenCalledWith('fact-1');
     });

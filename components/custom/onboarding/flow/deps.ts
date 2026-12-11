@@ -22,6 +22,9 @@ export {
     unfollowOnboardingStory,
     saveOnboardingFact,
     factChoiceFor,
+    pickOnboardingFollow,
+    takeBackOnboardingFact,
+    confirmOnboardingFact,
 } from '@/lib/onboarding-data/answers';
 export { isCountryStepFact } from '@/lib/onboarding-data/progress';
 export { usePickSlots, writeSlot, type PickSlot } from '@/lib/onboarding-data/slots';

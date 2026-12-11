@@ -24,13 +24,10 @@ import { countryEnglish } from '../flow/country-name';
 import { lookupFollowCache, storeFollowCache } from '../flow/follow-cache';
 import {
   completeFollow,
-  followOnboardingStory,
-  followedStoryId,
-  unfollowOnboardingStory,
+  pickOnboardingFollow,
   useOnboardingSuggest,
   usePickSlots,
   useStoredFollows,
-  writeSlot,
   type FollowSuggestion,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
@@ -95,16 +92,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     if (saving) return;
     setSaving(true);
     try {
-      const result = await followOnboardingStory({ label: choice.label, searchText: choice.search });
-      if (result === 'skipped') throw new Error('follow skipped');
-      const id = await followedStoryId(choice.search);
-      if (id) await writeSlot(slot, id);
-      // An edited later visit: the old story goes now that its replacement exists (a re-pick keeps it).
-      if (answer && norm(answer.search ?? answer.label) !== norm(choice.search)) {
-        await unfollowOnboardingStory(answer.search ?? answer.label).catch((error: unknown) =>
-          logger.warn('[onboarding] replaced follow not removed', { error: String(error) }),
-        );
-      }
+      await pickOnboardingFollow(slot, choice, answer);
     } catch (error) {
       logger.warn('[onboarding] follow not saved', { error: String(error) });
       toastManager.showError(t('onboarding.v2.follow.saveFailed'), '');

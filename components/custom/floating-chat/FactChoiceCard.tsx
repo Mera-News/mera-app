@@ -21,11 +21,14 @@
 
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { Text } from '@/components/ui/text';
-import { commitFactChoices } from '@/lib/chat-tools/fact-commit';
-import { getFacts } from '@/lib/database/services/fact-service';
-import { getByFact } from '@/lib/database/services/topic-service';
+import {
+  commitFactCard,
+  factCardPlan,
+  readReplaceTarget,
+  type FactChoiceResolution,
+  type ReplaceTarget,
+} from '@/lib/chat-session/cards/fact-card-plan';
 import { hapticLight, hapticSuccess } from '@/lib/haptics';
-import { attributeKey, isLocationKey, mayReplaceKey } from '@/lib/mera-harness';
 import logger from '@/lib/logger';
 import { MaterialIcons } from '@expo/vector-icons';
 import { GlyphSafeButton } from './glyph-safe';
@@ -46,36 +49,13 @@ import { chatCardStyles } from './card-style';
 import { appearIn } from '@/components/ui/appear/presets';
 
 
-/**
- * Would keeping both facts leave the persona contradicting itself? Two home
- * facts do (two current homes); two facts under the very same attribute do.
- * The key PREFIX alone is too coarse here: "background: country of origin"
- * and "background: origin and current residence" share it and can both be
- * true, which is exactly the owner's Keep both case.
- */
-function contradicts(a: string | null, b: string | null): boolean {
-  if (isLocationKey(a) && isLocationKey(b)) return true;
-  const norm = (x: string | null) => (x ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
-  return norm(a) === norm(b);
-}
 // Updating is shown in blue, not red (owner), paired with the word "Update"
 // and the no-undo sentence: never colour alone.
 // The overlap label on a Keep both card: readable (~9:1 on the card) and
 // deliberately not the destructive tint.
 
 
-/** What a tap decided, for a host outside a chat message (onboarding). */
-export type FactChoiceResolution =
-  | { outcome: 'added' | 'kept-both'; factId: string | null; statement: string }
-  | {
-      outcome: 'replaced';
-      factId: string | null;
-      statement: string;
-      replaced: { statement: string; attribute: string | null };
-    }
-  | { outcome: 'skipped' }
-  /** The commit threw; the card stays as it was, so a tap can try again. */
-  | { outcome: 'failed' };
+export type { FactChoiceResolution } from '@/lib/chat-session/cards/fact-card-plan';
 
 export interface FactChoiceCardProps {
   /** `${messageId}::${toolCallIndex}` — the tool result this group lives in. */
@@ -127,10 +107,6 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
   // Index 0 is Mera's preferred reading, preselected — so the unambiguous case
   // (one option) really is one tap.
   const [selected, setSelected] = useState(0);
-  const role = optionRoles?.[selected];
-  const plainPicked = role !== undefined && !role.landing;
-  const questionnaireAttribute = plainPicked ? null : hostAttribute;
-  const skillId = role ? role.skillId : topicSkillId;
   // Options whose translation failed; their glyph is decorative inside the button.
   const [failedOptions, setFailedOptions] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
@@ -146,9 +122,7 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
    * it can name the target: a fast tapper would otherwise wipe a fact and its
    * topics without ever seeing which.
    */
-  const [replaces, setReplaces] = useState<
-    { statement: string; topicCount: number; attribute: string | null } | null
-  >(null);
+  const [replaces, setReplaces] = useState<ReplaceTarget | null>(null);
   const [replacesFailed, setReplacesFailed] = useState(false);
 
   useEffect(() => {
@@ -156,24 +130,12 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     let cancelled = false;
     void (async () => {
       try {
-        const [facts, topics] = await Promise.all([
-          getFacts(),
-          getByFact(replacesFactId),
-        ]);
-        const target = facts.find((f) => f.id === replacesFactId);
+        const target = await readReplaceTarget(replacesFactId);
         if (cancelled) return;
-        if (!target) {
-          // The fact is already gone, so nothing would be destroyed and
-          // `commitFactChoices` degrades this to a plain add. Offering it as a
-          // replacement would name a fact that no longer exists.
-          setReplacesFailed(true);
-          return;
-        }
-        setReplaces({
-          statement: target.statement,
-          topicCount: topics.filter((t) => t.status === 'active').length,
-          attribute: target.questionnaireAttribute ?? null,
-        });
+        // Null: the fact is already gone, so nothing would be destroyed and `commitFactChoices` degrades
+        // this to a plain add. Offering it as a replacement would name a fact that no longer exists.
+        if (target) setReplaces(target);
+        else setReplacesFailed(true);
       } catch {
         if (!cancelled) setReplacesFailed(true);
       }
@@ -183,50 +145,18 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     };
   }, [replacesFactId]);
 
-  // The rule the whole disclosure turns on: no accept until the card can say
-  // what disappears. A failed read keeps it disabled rather than falling back
-  // to a plain Add, which would write a duplicate AND leave the old fact
-  // standing — a silent wrong outcome instead of a visible blocked one.
-  /**
-   * A HOME FACT IS ONLY REPLACED BY A HOME FACT, on every engine. The cloud
-   * loop already demotes such a replace; the on-device path has no loop, so
-   * the card is the one place both paths pass through. Once the target is
-   * read and the rule refuses, the card is an ordinary add.
-   */
-  const replaceRefused =
-    replaces !== null && !mayReplaceKey(questionnaireAttribute, replaces.attribute);
-  const isReplace = replacesFactId !== null && !replaceRefused && !plainPicked;
-  const acceptBlocked = isReplace && replaces === null;
-
-  /**
-   * KEEP BOTH (owner ask N17): offered only when both facts can be true at
-   * once, i.e. they sit under DIFFERENT attribute keys (where someone is from
-   * next to where they live). Two facts under the same key contradict each
-   * other (two current homes), so they do not get the option. A retired
-   * combined origin-and-home fact DOES: it still carries the home, and on
-   * device the reply said "I can keep both" above a card that could not
-   * (ux1 C4). Decided from the
-   * target the card has already read, so it is never offered before the card
-   * can name what it would keep.
-   */
-  const canKeepBoth =
-    isReplace
-    && replaces !== null
-    // Both keys KNOWN and different. An unknown key says nothing about
-    // whether the two facts can both be true.
-    && attributeKey(replaces.attribute) !== ''
-    && attributeKey(questionnaireAttribute) !== ''
-    && !contradicts(replaces.attribute, questionnaireAttribute);
-
-  /**
-   * KEEP BOTH IS ALWAYS OFFERED on a replace card (owner ruling ux2: "there
-   * should always be an option to keep both"): it adds the chosen reading and
-   * leaves the old fact and its topics untouched. `canKeepBoth` above now only
-   * picks the wording and the disclosure: a non-contradicting pair gets the
-   * neutral "Also add this?", a contradiction keeps "Replace this fact?" and
-   * its red block. Offered once the card can name the fact it would keep.
-   */
-  const keepBothOffered = isReplace && replaces !== null;
+  // The rule the whole disclosure turns on: no accept until the card can say what disappears. A failed
+  // read keeps it disabled rather than falling back to a plain Add, which would write a duplicate AND
+  // leave the old fact standing. A home fact is only replaced by a home fact (the on-device path has no
+  // loop, so the card is the one place both paths pass through). Keep both is always offered on a
+  // replace card once it can name the fact it keeps; `canKeepBoth` only picks the wording.
+  const { questionnaireAttribute, skillId, isReplace, acceptBlocked, canKeepBoth, keepBothOffered } = factCardPlan({
+    role: optionRoles?.[selected],
+    hostAttribute,
+    topicSkillId,
+    replacesFactId,
+    replaces,
+  });
 
   // `dismissed` and the derived pending/saved split come from the DERIVER, which
   // reads this group's own slot. This component deliberately no longer decides
@@ -249,36 +179,17 @@ export const FactChoiceCard: React.FC<FactChoiceCardProps> = ({
     void hapticLight();
     try {
       const statement = options[selected] ?? options[0];
-      const { savedFacts, conflicts } = await commitFactChoices([
-        {
-          statement,
-          // Passed through so `resolveUserLocationFact` keeps recognising a
-          // residence fact. Dropping it here would silently strip `userLocation`
-          // from every future topic run.
-          questionnaire: questionnaireAttribute ? { attribute: questionnaireAttribute } : undefined,
-          // ONE transaction in fact-commit, never delete-then-add. Keep both
-          // is a plain add: the old fact and its topics stay.
-          ...(replacesFactId && isReplace && mode === 'replace-or-add' ? { replaces: replacesFactId } : {}),
-          // The route the chat turn already chose, so topic generation runs
-          // this fact's own guideline instead of the shipped one-size prompt.
-          ...(skillId ? { skillId } : {}),
-        },
-      ]);
-      // KEEP BOTH ALREADY ANSWERED THE CONFLICT with the fact it keeps (ux2
-      // batch 25, D4): a second "Possible conflict" card asked the same thing.
-      const shown =
-        mode === 'keep-both' && replacesFactId
-          ? conflicts.filter((c) => c.existingFactId !== replacesFactId)
-          : conflicts;
+      const { savedFacts, conflicts: shown, resolution } = await commitFactCard({
+        statement,
+        questionnaireAttribute,
+        replacesFactId,
+        isReplace,
+        skillId,
+        mode,
+        replaces,
+      });
       if (onResolved) {
-        const factId = savedFacts[0]?.id ?? null;
-        onResolved(
-          mode === 'keep-both'
-            ? { outcome: 'kept-both', factId, statement }
-            : replacesFactId && isReplace && replaces
-              ? { outcome: 'replaced', factId, statement, replaced: { statement: replaces.statement, attribute: replaces.attribute } }
-              : { outcome: 'added', factId, statement },
-        );
+        onResolved(resolution);
         return;
       }
       // Only THIS group's slot changes. Every sibling keeps its own state.

@@ -5,16 +5,14 @@
 // language, so a late answer never swaps them under the reader (an offline start keeps the examples).
 import { useEffect, useMemo, useState } from 'react';
 
-import { sampleStories } from '@/components/custom/floating-chat/chat-samples';
-import { pageGroup, titleOf } from '@/lib/onboarding-data/news-groups';
+import { sampleStories } from '@/lib/chat-session/cards/chat-samples';
+import { hotTopicHeadlines } from '@/lib/onboarding-data/hot-topics';
+import { pageGroup } from '@/lib/onboarding-data/news-groups';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { translateText } from '@/lib/translation-service';
 
 import { countryEnglish } from './country-name';
 import { suggestFollowHints, useOnboardingSuggest, type OnboardingCountry, type OnboardingNews } from './deps';
-
-/** Headlines sent per list, the client's cap. */
-const HEADLINES = 12;
 
 export interface HotTopics {
     /** null while waiting (the headlines, Mera, a translation); then the stories to offer, maybe empty. */
@@ -27,11 +25,6 @@ export interface HotTopics {
 type HotInput = { country: OnboardingCountry; headlines: string[]; world: string[] };
 /** Rows once on screen, per country and language. */
 type Shown = { key: string; rows: string[]; fromMera: boolean };
-
-function titles(groups: OnboardingNews['groups'], kind: 'world' | 'country'): string[] {
-    const cards = pageGroup(groups, kind)?.cards ?? [];
-    return cards.flatMap((c) => (c.kind === 'headline' ? [titleOf(c.article)] : [])).slice(0, HEADLINES);
-}
 
 async function vettedStories(seed: number, lang: string): Promise<string[]> {
     const lines = sampleStories(seed);
@@ -52,11 +45,11 @@ export function useHotTopics(countryCode: string | null, groups: OnboardingNews[
     // Latched per country: a later headline refresh must not abort or repeat the call.
     const [input, setInput] = useState<HotInput | null>(null);
     const current = input !== null && input.country.code === countryCode;
-    const headlines = useMemo(() => (countryCode ? titles(groups, 'country') : []), [countryCode, groups]);
+    const headlines = useMemo(() => (countryCode ? hotTopicHeadlines(groups, 'country') : []), [countryCode, groups]);
     const settled = !!mine;
     useEffect(() => {
         if (!countryCode || settled || current || headlines.length === 0) return;
-        setInput({ country: { code: countryCode, name: countryEnglish(countryCode) }, headlines, world: titles(groups, 'world') });
+        setInput({ country: { code: countryCode, name: countryEnglish(countryCode) }, headlines, world: hotTopicHeadlines(groups, 'world') });
     }, [countryCode, settled, current, headlines, groups]);
 
     // Another country's input asks nothing, and its answer is never read as this country's.

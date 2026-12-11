@@ -25,7 +25,6 @@ import ChatSample from '@/components/custom/floating-chat/ChatSample';
 import ChatTopicsCard from '@/components/custom/floating-chat/ChatTopicsCard';
 import { FactChoiceCard, type FactChoiceResolution } from '@/components/custom/floating-chat/FactChoiceCard';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
-import logger from '@/lib/logger';
 import { useColors } from '@/lib/theme/tokens';
 import { toastManager } from '@/lib/toast-manager';
 
@@ -34,16 +33,15 @@ import { useContinue } from '../flow/continue';
 import { countryEnglish } from '../flow/country-name';
 import {
   cleanFact,
-  deleteFact,
+  confirmOnboardingFact,
   factChoiceFor,
   isCountryStepFact,
-  saveOnboardingFact,
+  takeBackOnboardingFact,
   useFactTopicSuggestions,
   useOnboardingModelReach,
   useOnboardingSuggest,
   usePickSlots,
   useStoredFacts,
-  writeSlot,
 } from '../flow/deps';
 import { useOnboardingDirection } from '../flow/direction';
 import type { StepProps } from '../flow/step-props';
@@ -55,16 +53,6 @@ type Stage = 'pick' | 'thinking' | 'topics';
 /** The fact the card saved. */
 type Choice = { statement: string; skillId?: string };
 
-
-/** Delete a fact this page saved, and put back the home it replaced. */
-async function takeBack(id: string, home: { statement: string; attribute: string | null } | null): Promise<void> {
-  try {
-    await deleteFact(id);
-    if (home) await saveOnboardingFact(home.statement, { attribute: home.attribute, skillId: 'topics/residence' });
-  } catch (error) {
-    logger.warn('[onboarding] fact not undone', { error: String(error) });
-  }
-}
 
 export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const { t } = useTranslation();
@@ -127,7 +115,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     if (!r.factId) return;
     if (typedNow.current.trim() !== forText) {
       // An edit came first: take the fact back now that it exists.
-      await takeBack(r.factId, r.outcome === 'replaced' ? r.replaced : null);
+      await takeBackOnboardingFact(r.factId, r.outcome === 'replaced' ? r.replaced : null);
       return;
     }
     Keyboard.dismiss();
@@ -145,7 +133,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
     setFactId(null);
     setChoice(null);
     setStage('pick');
-    if (id) void takeBack(id, home);
+    if (id) void takeBackOnboardingFact(id, home);
   };
   useCloseOnBack(!keepSaved && stage !== 'pick', undo);
 
@@ -158,13 +146,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const confirm = async () => {
     if (keepSaved) return onDone();
     if (!factId) return;
-    await writeSlot(slot, factId);
-    // An edited later visit: the old fact goes now that its replacement is confirmed.
-    if (answer && answer.id !== factId) {
-      await Promise.resolve(deleteFact(answer.id)).catch((error: unknown) =>
-        logger.warn('[onboarding] replaced fact not removed', { error: String(error) }),
-      );
-    }
+    await confirmOnboardingFact(slot, factId, answer?.id);
     onDone();
   };
   const frame = useThinkingFrame(stage === 'thinking');

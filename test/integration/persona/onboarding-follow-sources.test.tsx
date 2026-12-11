@@ -1,6 +1,6 @@
-// The follow ask page and the sources step at their seam. Follow: the model calls and the story writers
-// are faked at the screen's seam (flow/deps), so this covers what the page decides (pick,
-// topics, Back). Sources: the real search and row writers on the in-memory database, the server faked
+// The follow ask page and the sources step at their seam. Follow: the model calls are faked at the screen's
+// seam (flow/deps) and the story writers observed at track-actions, so this covers what the page decides
+// (pick, topics, Back) through the client's real onboarding answers. Sources: the real search and row writers on the in-memory database, the server faked
 // at GraphQL.
 import React from 'react';
 import { StyleSheet } from 'react-native';
@@ -11,7 +11,7 @@ import { createBackRegistry, OnboardingBackContext } from '@/components/custom/o
 import { ContinueContext, type ContinueAction } from '@/components/custom/onboarding/flow/continue';
 import FollowStep from '@/components/custom/onboarding/steps/FollowStep';
 import type { HotTopics } from '@/components/custom/onboarding/flow/hot-topics';
-import { followOnboardingStory } from '@/lib/onboarding-data/answers';
+import { followedStoryId, followOnboardingStory } from '@/lib/onboarding-data/answers';
 import { toastManager } from '@/lib/toast-manager';
 import SourcesStep from '@/components/custom/onboarding/steps/SourcesStep';
 import { getPreferenceKind } from '@/lib/database/services/publication-preference-service';
@@ -26,19 +26,27 @@ jest.mock('react-native/Libraries/Modal/Modal', () => {
     return { __esModule: true, default: ({ visible, children }: { visible: boolean; children: unknown }) => (visible ? <View>{children}</View> : null) };
 });
 
-// The story writers are the real ones (the stored follows are read back), observed here.
+// The story writers are the real ones (the stored follows are read back), observed where the client's
+// onboarding answers call them. mockFollow gets the follow's scope; mockUnfollow the removed story's id.
 const mockFollow = jest.fn();
 const mockUnfollow = jest.fn();
 const mockState = { completions: null as unknown, loading: false };
+jest.mock('@/lib/tracking/track-actions', () => {
+    const actual = jest.requireActual('@/lib/tracking/track-actions');
+    return {
+        ...actual,
+        trackStoryWithProposal: (subject: unknown, scope: { label: string; searchText: string }) =>
+            mockFollow(scope) ?? actual.trackStoryWithProposal(subject, scope),
+        deleteTrackedStoryById: (id: string) => {
+            mockUnfollow(id);
+            return actual.deleteTrackedStoryById(id);
+        },
+    };
+});
 jest.mock('@/components/custom/onboarding/flow/deps', () => {
     const actual = jest.requireActual('@/components/custom/onboarding/flow/deps');
     return {
         ...actual,
-        followOnboardingStory: (s: { label: string; searchText: string }) => mockFollow(s) ?? actual.followOnboardingStory(s),
-        unfollowOnboardingStory: (search: string) => {
-            mockUnfollow(search);
-            return actual.unfollowOnboardingStory(search);
-        },
         useOnboardingSuggest: (_run: unknown, input: unknown) =>
             input
                 ? { data: mockState.completions, loading: mockState.loading, skipped: false }
@@ -256,11 +264,13 @@ describe('follow ask page', () => {
         // Back to follow 1, which now holds a different story.
         let view = await openFollow({ counts: { ...COUNTS, follows: 2 }, nth: 1 });
         await waitFor(() => expect(field().props.value).toBe('Dutch elections'));
+        const oldId = await followedStoryId('Dutch elections');
         await fireEvent.changeText(field(), 'NS rail strike');
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
         await waitFor(() => expect(action).toMatchObject({ enabled: true }));
         await pressContinue();
-        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch elections'));
+        expect(oldId).toBeTruthy();
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith(oldId));
         await view.unmount();
 
         view = await openFollow({ counts: { ...COUNTS, follows: 2 }, nth: 1 });
@@ -272,13 +282,15 @@ describe('follow ask page', () => {
 
     it('editing a saved story replaces it on pick; the old one goes then', async () => {
         await followOnboardingStory({ label: 'Dutch elections', searchText: 'Dutch general election' });
+        const oldId = await followedStoryId('Dutch general election');
+        expect(oldId).toBeTruthy();
         await openFollow({ counts: { ...COUNTS, follows: 1 } });
         await waitFor(() => expect(field().props.value).toBe('Dutch general election'));
         await fireEvent.changeText(field(), 'Formula 1');
         expect(action).toBeNull();
         await fireEvent.press(await screen.findByTestId('onboarding-follow-pick-own'));
         // The pick saves at once, replacing the old story.
-        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith('Dutch general election'));
+        await waitFor(() => expect(mockUnfollow).toHaveBeenCalledWith(oldId));
         await waitFor(() => expect(action).toMatchObject({ enabled: true }));
         await pressContinue();
         expect(onDone).toHaveBeenCalled();
