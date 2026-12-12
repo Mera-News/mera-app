@@ -578,7 +578,7 @@
     "thisPhoneValue": "Điện thoại này: {{value}}",
     "checkMet": "đạt",
     "checkNotMet": "chưa đạt",
-    "helpModesCloud": "Đám mây riêng: Mera AI chạy trên máy chủ bảo mật, được mã hóa, nên Mera không thể đọc dữ liệu của bạn. Gói của bạn quyết định Mera đọc bao nhiêu mỗi ngày.",
+    "helpModesCloud": "Đám mây riêng: Mera AI chạy trên máy chủ bảo mật, được mã hóa, nên Mera không thể đọc dữ liệu của bạn. Gói của bạn quyết định Mera đọc bao nhiêu mỗi ngày. Văn bản từ các trang bạn dịch trong trình duyệt cũng được gửi đến đó.",
     "helpModesPhone": "Trên điện thoại này: Mera AI chạy trên điện thoại của bạn và đọc không giới hạn. Tin tức vẫn đến từ máy chủ của Mera. Tính năng này đang ở bản Beta.",
     "helpModesVerify": "Xác minh chứng thực kiểm tra chữ ký của Intel trên báo cáo của đám mây, và kiểm tra rằng dữ liệu của bạn được mã hóa theo khóa trong báo cáo đó.",
     "attestationGpuNotice": "Kết quả có chữ ký của NVIDIA cho thấy các GPU NVIDIA thật đã phản hồi trong lần kiểm tra này. Kết quả đó không chứng minh các GPU này được kết nối với phần cứng bảo mật.",
@@ -3298,7 +3298,10 @@
       "popupBlocked": "Đã chặn một cửa sổ bật lên",
       "googleHandoff": "Đăng nhập Google sẽ mở trong trình duyệt của bạn. Bạn có thể cần đăng nhập lại tại đây.",
       "loadError": "Trang này không tải được.",
-      "retry": "Thử lại"
+      "retry": "Thử lại",
+      "cloudFailed": "Trang này không dịch được.",
+      "cloudOffline": "Bạn đang ngoại tuyến. Đang hiển thị bản gốc.",
+      "cloudBusy": "Dịch đang bận. Thử lại sau nhé."
     },
     "resume": {
       "prompt": "Đã đăng ký xong chưa?",
@@ -3339,7 +3342,11 @@
       "protectMotion": "Chặn cảm biến chuyển động",
       "protectAsk": "Hỏi trước khi trang mở một ứng dụng khác",
       "protectDialogs": "Giới hạn thông báo lặp lại từ trang",
-      "protectHttps": "Luôn dùng kết nối an toàn"
+      "protectHttps": "Luôn dùng kết nối an toàn",
+      "translateTitle": "Dịch trang",
+      "translateCloud": "Trên Đám mây riêng",
+      "translateCloudOnPhoneA11y": "Trên Đám mây riêng, dùng Trên điện thoại này, mở Mera Protocol",
+      "translateDeviceNote": "Bản dịch trên điện thoại này có thể kém chính xác hơn."
     },
     "lang": {
       "title": "Hiển thị trang này bằng",

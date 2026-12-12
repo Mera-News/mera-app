@@ -941,7 +941,7 @@
     "thisPhoneValue": "Ĉi tiu telefono: {{value}}",
     "checkMet": "plenumita",
     "checkNotMet": "neplenumita",
-    "helpModesCloud": "Privata nubo: Mera AI funkcias en sekuraj serviloj, ĉifrite, do Mera ne povas legi viajn datumojn. Via abono difinas kiom Mera legas ĉiutage.",
+    "helpModesCloud": "Privata nubo: Mera AI funkcias en sekuraj serviloj, ĉifrite, do Mera ne povas legi viajn datumojn. Via abono difinas kiom Mera legas ĉiutage. Teksto el paĝoj, kiujn vi tradukas en la retumilo, ankaŭ iras tien.",
     "helpModesPhone": "En ĉi tiu telefono: Mera AI funkcias en via telefono, kaj legado estas nelimigita. Novaĵoj ankoraŭ venas de la serviloj de Mera. Ĉi tio estas en Beta.",
     "helpModesVerify": "Kontrolo de atestado kontrolas la subskribon de Intel en la raporto de la nubo, kaj ke viaj datumoj estas ĉifritaj per la ŝlosilo en tiu raporto.",
     "attestationCheckDeployedSoftware": "Prokurilo kongruas kun la publika agordo de NEAR",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Blokis ŝprucfenestron",
       "googleHandoff": "Ensaluto de Google malfermiĝas en via retumilo. Eble vi devos ensaluti denove ĉi tie.",
       "loadError": "Ĉi tiu paĝo ne ŝargiĝis.",
-      "retry": "Provi denove"
+      "retry": "Provi denove",
+      "cloudFailed": "Ĉi tiu paĝo ne tradukiĝis.",
+      "cloudOffline": "Vi estas senkonekta. Montriĝas la originalo.",
+      "cloudBusy": "La traduko estas okupata. Provu denove baldaŭ."
     },
     "resume": {
       "prompt": "Ĉu vi finis aboni?",
@@ -3360,7 +3363,11 @@
       "protectMotion": "Bloki movsensilojn",
       "protectAsk": "Demandi antaŭ ol paĝo malfermas alian aplikaĵon",
       "protectDialogs": "Limigi ripetajn mesaĝojn de paĝoj",
-      "protectHttps": "Ĉiam uzi sekurajn konektojn"
+      "protectHttps": "Ĉiam uzi sekurajn konektojn",
+      "translateTitle": "Traduki paĝojn",
+      "translateCloud": "En Privata nubo",
+      "translateCloudOnPhoneA11y": "En Privata nubo, uzas En ĉi tiu telefono, malfermas Mera Protokolon",
+      "translateDeviceNote": "Tradukoj en ĉi tiu telefono eble estas malpli precizaj."
     },
     "lang": {
       "title": "Montri ĉi tiun paĝon en",

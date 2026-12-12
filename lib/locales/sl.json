@@ -1011,7 +1011,7 @@
     "thisPhoneValue": "Ta telefon: {{value}}",
     "checkMet": "izpolnjeno",
     "checkNotMet": "ni izpolnjeno",
-    "helpModesCloud": "Zasebni oblak: Mera AI deluje na varnih strežnikih, šifrirano, zato Mera ne more brati vaših podatkov. Vaš paket določa, koliko Mera bere vsak dan.",
+    "helpModesCloud": "Zasebni oblak: Mera AI deluje na varnih strežnikih, šifrirano, zato Mera ne more brati vaših podatkov. Vaš paket določa, koliko Mera bere vsak dan. Besedilo s strani, ki jih prevajate v brskalniku, gre tudi tja.",
     "helpModesPhone": "V tem telefonu: Mera AI deluje v vašem telefonu, branje pa je neomejeno. Novice še vedno prihajajo s strežnikov Mera. To je v beta različici.",
     "helpModesVerify": "Preveri potrditev preverja podpis Intel na poročilu oblaka in to, da so vaši podatki šifrirani s ključem iz tega poročila.",
     "attestationCheckDeployedSoftware": "Posrednik ustreza javni konfiguraciji NEAR",
@@ -3467,7 +3467,10 @@
       "popupBlocked": "Blokirano pojavno okno",
       "googleHandoff": "Prijava v Google se odpre v vašem brskalniku. Morda se boste tukaj morali znova prijaviti.",
       "loadError": "Stran se ni naložila.",
-      "retry": "Poskusi znova"
+      "retry": "Poskusi znova",
+      "cloudFailed": "Te strani ni bilo mogoče prevesti.",
+      "cloudOffline": "Ste brez povezave. Prikazujem izvirnik.",
+      "cloudBusy": "Prevajanje je trenutno zasedeno. Poskusite znova čez nekaj trenutkov."
     },
     "resume": {
       "prompt": "Ste končali z naročanjem?",
@@ -3508,7 +3511,11 @@
       "protectMotion": "Blokirajte senzorje gibanja",
       "protectAsk": "Vprašajte, preden stran odpre drugo aplikacijo",
       "protectDialogs": "Omejite ponavljajoča se sporočila strani",
-      "protectHttps": "Vedno uporabljajte varne povezave"
+      "protectHttps": "Vedno uporabljajte varne povezave",
+      "translateTitle": "Prevajanje strani",
+      "translateCloud": "Zasebni oblak",
+      "translateCloudOnPhoneA11y": "Zasebni oblak, uporablja V tem telefonu, odpre Mera protokol",
+      "translateDeviceNote": "Prevodi na tem telefonu so lahko manj natančni."
     },
     "lang": {
       "title": "Pokažite to stran v",

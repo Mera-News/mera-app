@@ -945,7 +945,7 @@
     "thisPhoneValue": "This phone: {{value}}",
     "checkMet": "met",
     "checkNotMet": "not met",
-    "helpModesCloud": "Private cloud: Mera AI runs on secure servers, encrypted, so Mera can't read your data. Your plan sets how much Mera reads each day.",
+    "helpModesCloud": "Private cloud: Mera AI runs on secure servers, encrypted, so Mera can't read your data. Your plan sets how much Mera reads each day. Text from pages you translate in the browser goes there too.",
     "helpModesPhone": "On this phone: Mera AI runs on your phone, and reading is unlimited. News still comes from Mera's servers. This is in Beta.",
     "helpModesVerify": "Verify attestation checks Intel's signature on the cloud's report, and that your data is encrypted to the key in that report.",
     "attestationCheckDeployedSoftware": "Proxy matches NEAR's public configuration",
@@ -3323,7 +3323,10 @@
       "popupBlocked": "Blocked a pop-up",
       "googleHandoff": "Google sign-in opens in your browser. You may need to sign in again here.",
       "loadError": "This page didn't load.",
-      "retry": "Try again"
+      "retry": "Try again",
+      "cloudFailed": "This page didn't translate.",
+      "cloudOffline": "You're offline. Showing the original.",
+      "cloudBusy": "Translation is busy. Try again soon."
     },
     "resume": {
       "prompt": "Finished subscribing?",
@@ -3364,7 +3367,11 @@
       "protectMotion": "Block motion sensors",
       "protectAsk": "Ask before a page opens another app",
       "protectDialogs": "Limit repeated page messages",
-      "protectHttps": "Always use secure connections"
+      "protectHttps": "Always use secure connections",
+      "translateTitle": "Translate pages",
+      "translateCloud": "In Private cloud",
+      "translateCloudOnPhoneA11y": "In Private cloud, uses On this phone, opens Mera Protocol",
+      "translateDeviceNote": "Translations on this phone may be less accurate."
     },
     "lang": {
       "title": "Show this page in",

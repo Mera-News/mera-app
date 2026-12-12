@@ -597,7 +597,7 @@
     "thisPhoneValue": "Este celular: {{value}}",
     "checkMet": "atendido",
     "checkNotMet": "não atendido",
-    "helpModesCloud": "Nuvem privada: a Mera AI roda em servidores seguros, criptografada, então a Mera não consegue ler seus dados. Seu plano define quanto a Mera lê por dia.",
+    "helpModesCloud": "Nuvem privada: a Mera AI roda em servidores seguros, criptografada, então a Mera não consegue ler seus dados. Seu plano define quanto a Mera lê por dia. O texto das páginas que você traduz no navegador também vai para lá.",
     "helpModesPhone": "Neste celular: a Mera AI roda no seu celular, e a leitura é ilimitada. As notícias continuam vindo dos servidores da Mera. Isso está em Beta.",
     "helpModesVerify": "Verificar atestação confere a assinatura da Intel no relatório da nuvem e se seus dados são criptografados para a chave desse relatório.",
     "attestationGpuNotice": "A resposta assinada da NVIDIA mostra que GPUs reais da NVIDIA responderam a esta verificação. Ela não comprova que essas GPUs estão conectadas ao hardware seguro.",
@@ -3330,7 +3330,10 @@
       "popupBlocked": "Pop-up bloqueado",
       "googleHandoff": "O login do Google abre no seu navegador. Talvez você precise entrar de novo aqui.",
       "loadError": "Esta página não carregou.",
-      "retry": "Tentar novamente"
+      "retry": "Tentar novamente",
+      "cloudFailed": "Esta página não foi traduzida.",
+      "cloudOffline": "Você está offline. Mostrando o original.",
+      "cloudBusy": "A tradução está ocupada. Tente de novo em breve."
     },
     "resume": {
       "prompt": "Terminou de assinar?",
@@ -3371,7 +3374,11 @@
       "protectMotion": "Bloquear sensores de movimento",
       "protectAsk": "Perguntar antes de uma página abrir outro app",
       "protectDialogs": "Limitar mensagens repetidas de páginas",
-      "protectHttps": "Sempre usar conexões seguras"
+      "protectHttps": "Sempre usar conexões seguras",
+      "translateTitle": "Traduzir páginas",
+      "translateCloud": "Na Nuvem privada",
+      "translateCloudOnPhoneA11y": "Na Nuvem privada, usa Neste celular, abre Mera Protocol",
+      "translateDeviceNote": "As traduções no celular podem ser menos precisas."
     },
     "lang": {
       "title": "Mostrar esta página em",

@@ -576,7 +576,7 @@
     "thisPhoneValue": "Ponsel ini: {{value}}",
     "checkMet": "terpenuhi",
     "checkNotMet": "tidak terpenuhi",
-    "helpModesCloud": "Cloud pribadi: Mera AI berjalan di server aman, terenkripsi, jadi Mera tidak bisa membaca data Anda. Paket Anda menentukan berapa banyak yang dibaca Mera setiap hari.",
+    "helpModesCloud": "Cloud pribadi: Mera AI berjalan di server aman, terenkripsi, jadi Mera tidak bisa membaca data Anda. Paket Anda menentukan berapa banyak yang dibaca Mera setiap hari. Teks dari halaman yang Anda terjemahkan di browser juga dikirim ke sana.",
     "helpModesPhone": "Di ponsel ini: Mera AI berjalan di ponsel Anda, dan bacaan tanpa batas. Berita tetap datang dari server Mera. Fitur ini masih Beta.",
     "helpModesVerify": "Verifikasi atestasi memeriksa tanda tangan Intel pada laporan dari cloud, dan bahwa data Anda terenkripsi dengan kunci yang ada di dalam laporan itu.",
     "attestationGpuNotice": "Hasil bertanda tangan dari NVIDIA menunjukkan bahwa GPU NVIDIA asli membalas pemeriksaan ini. Hasil itu tidak membuktikan bahwa GPU tersebut terhubung ke perangkat keras aman.",
@@ -3296,7 +3296,10 @@
       "popupBlocked": "Pop-up diblokir",
       "googleHandoff": "Masuk Google dibuka di browser Anda. Anda mungkin perlu masuk lagi di sini.",
       "loadError": "Halaman ini tidak termuat.",
-      "retry": "Coba lagi"
+      "retry": "Coba lagi",
+      "cloudFailed": "Halaman ini tidak bisa diterjemahkan.",
+      "cloudOffline": "Kamu sedang offline. Menampilkan versi asli.",
+      "cloudBusy": "Terjemahan sedang sibuk. Coba lagi sebentar lagi."
     },
     "resume": {
       "prompt": "Sudah selesai berlangganan?",
@@ -3337,7 +3340,11 @@
       "protectMotion": "Blokir sensor gerak",
       "protectAsk": "Tanya dulu sebelum halaman membuka aplikasi lain",
       "protectDialogs": "Batasi pesan halaman yang berulang",
-      "protectHttps": "Selalu gunakan koneksi aman"
+      "protectHttps": "Selalu gunakan koneksi aman",
+      "translateTitle": "Terjemahkan halaman",
+      "translateCloud": "Di Cloud pribadi",
+      "translateCloudOnPhoneA11y": "Di Cloud pribadi, menggunakan Di ponsel ini, membuka Mera Protocol",
+      "translateDeviceNote": "Terjemahan di ponsel ini mungkin kurang akurat."
     },
     "lang": {
       "title": "Tampilkan halaman ini dalam",

@@ -1046,7 +1046,7 @@
     "thisPhoneValue": "An fón seo: {{value}}",
     "checkMet": "comhlíonta",
     "checkNotMet": "gan comhlíonadh",
-    "helpModesCloud": "Scamall príobháideach: ritheann Mera AI ar fhreastalaithe slána, criptithe, agus ní féidir le Mera do shonraí a léamh. Socraíonn do phlean an méid léitheoireachta a fhaigheann Mera gach lá.",
+    "helpModesCloud": "Scamall príobháideach: ritheann Mera AI ar fhreastalaithe slána, criptithe, agus ní féidir le Mera do shonraí a léamh. Socraíonn do phlean an méid léitheoireachta a fhaigheann Mera gach lá. Téann téacs ó leathanaigh a aistríonn tú sa bhrabhsálaí ann freisin.",
     "helpModesPhone": "Ar an bhfón seo: ritheann Mera AI ar do fhón, agus tá an léitheoireacht gan teorainn. Tagann an nuacht ó fhreastalaithe Mera fós. Tá seo i Beta.",
     "helpModesVerify": "Seiceálann fíorú teastais sínithe Intel ar thuarascáil an scamaill, agus go bhfuil do shonraí criptithe leis an eochair atá sa tuarascáil sin.",
     "attestationCheckDeployedSoftware": "Comhoiriúnach le cumraíocht phoiblí NEAR ag an bpraocsaí",
@@ -3541,7 +3541,10 @@
       "popupBlocked": "Cuireadh bac ar fhuinneog thóir",
       "googleHandoff": "Osclaítear logáil isteach Google i do bhrabhsálaí. B'fhéidir go gcaithfidh tú logáil isteach arís anseo.",
       "loadError": "Níor lódáil an leathanach seo.",
-      "retry": "Bain triail eile as"
+      "retry": "Bain triail eile as",
+      "cloudFailed": "Níor aistríodh an leathanach seo.",
+      "cloudOffline": "Tá tú as líne. Tá an bunleagan á thaispeáint.",
+      "cloudBusy": "Tá an t-aistriúchán gnóthach. Bain triail eile as go luath."
     },
     "resume": {
       "prompt": "An raibh an liostáil críochnaithe agat?",
@@ -3582,7 +3585,11 @@
       "protectMotion": "Cosc a chur ar bhraiteoirí gluaiseachta",
       "protectAsk": "Fiafraigh sula n-osclaíonn leathanach aip eile",
       "protectDialogs": "Teorainn a chur le teachtaireachtaí leathanaigh arís is arís eile",
-      "protectHttps": "Úsáid naisc slána i gcónaí"
+      "protectHttps": "Úsáid naisc slána i gcónaí",
+      "translateTitle": "Aistrigh leathanaigh",
+      "translateCloud": "Scamall príobháideach",
+      "translateCloudOnPhoneA11y": "Scamall príobháideach, úsáidtear Ar an bhfón seo, osclaíonn Prótacal Mera",
+      "translateDeviceNote": "D'fhéadfadh go mbeadh aistriúcháin ar an bhfón seo níos lú cruinn."
     },
     "lang": {
       "title": "Taispeáin an leathanach seo i",

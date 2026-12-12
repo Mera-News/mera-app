@@ -1,5 +1,5 @@
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
-import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
+import { ForwardChevron, Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Pressable } from '@/components/ui/pressable';
 import { Switch } from '@/components/ui/switch';
@@ -14,6 +14,8 @@ import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
 import { mlkitAvailable, usesMlKit } from '@/lib/translation/language-models';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { MaterialIcons } from '@expo/vector-icons';
 import { capabilities } from 'mera-news-browser';
 import { router, type Href } from 'expo-router';
@@ -50,7 +52,15 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const setProtection = useBrowserSettingsStore((s) => s.setProtection);
   // zh-TW on iOS stays on Apple's Translation, which manages its own languages; a build without ML Kit has none to list.
   const appLanguage = useAppLanguageStore((s) => s.appLanguage);
-  const pageLanguages = usesMlKit(appLanguage) && mlkitAvailable();
+  const translationMode = useBrowserSettingsStore((s) => s.translationMode);
+  const setTranslationMode = useBrowserSettingsStore((s) => s.setTranslationMode);
+  // "On this phone" processing keeps pages on the phone: On this phone shows checked, and Private cloud
+  // leads to Mera Protocol, where that is set.
+  const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
+  const cloud = translationMode === 'cloud' && !onDevice;
+  const pageLanguages = !cloud && usesMlKit(appLanguage) && mlkitAvailable();
+  const choiceStyle = { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingHorizontal: 16, paddingVertical: 12 } as const;
+  const choiceText = { flex: 1, color: colors.ink, fontSize: 16, lineHeight: 22 } as const;
 
   const onDeleteAll = async () => {
     const ok = await showDialog({
@@ -78,6 +88,38 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: endClearance }}
         >
+          <GroupLabel>{t('browser.settings.translateTitle')}</GroupLabel>
+          <Group>
+            <Pressable
+              testID="browser-translate-cloud"
+              onPress={() => (onDevice ? router.push('/logged-in/app_container/you/mera-protocol' as Href) : setTranslationMode('cloud'))}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: cloud, checked: cloud }}
+              accessibilityLabel={onDevice ? t('browser.settings.translateCloudOnPhoneA11y') : t('browser.settings.translateCloud')}
+              style={choiceStyle}
+            >
+              <Text style={choiceText}>{t('browser.settings.translateCloud')}</Text>
+              {cloud ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
+              {onDevice ? <ForwardChevron /> : null}
+            </Pressable>
+            <Pressable
+              testID="browser-translate-device"
+              onPress={() => setTranslationMode('device')}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: !cloud, checked: !cloud }}
+              accessibilityLabel={t('you.settings.onThisPhone')}
+              style={choiceStyle}
+            >
+              <Text style={choiceText}>{t('you.settings.onThisPhone')}</Text>
+              {!cloud ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
+            </Pressable>
+          </Group>
+          {!cloud ? (
+            // The one line on this screen (owner): what the phone's translation costs in quality.
+            <View testID="browser-translate-device-note" style={{ marginTop: 12, marginBottom: 12 }}>
+              <Help>{t('browser.settings.translateDeviceNote')}</Help>
+            </View>
+          ) : null}
           {pageLanguages ? (
             <Group>
               <Row

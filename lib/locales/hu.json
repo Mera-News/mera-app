@@ -941,7 +941,7 @@
     "thisPhoneValue": "Ez a telefon: {{value}}",
     "checkMet": "teljesül",
     "checkNotMet": "nem teljesül",
-    "helpModesCloud": "Privát felhő: a Mera AI biztonságos, titkosított szervereken fut, így a Mera nem tudja elolvasni az adataidat. A csomagod határozza meg, mennyit olvas a Mera naponta.",
+    "helpModesCloud": "Privát felhő: a Mera AI biztonságos, titkosított szervereken fut, így a Mera nem tudja elolvasni az adataidat. A csomagod határozza meg, mennyit olvas a Mera naponta. A böngészőben lefordított oldalak szövege is oda kerül.",
     "helpModesPhone": "Ezen a telefonon: a Mera AI a telefonodon fut, és az olvasás korlátlan. A híreket továbbra is a Mera szerverei adják. Ez béta.",
     "helpModesVerify": "A hitelesítés ellenőrzése ellenőrzi az Intel aláírását a felhő jelentésén, és hogy az adataid a jelentésben lévő kulccsal vannak titkosítva.",
     "attestationCheckDeployedSoftware": "A proxy megfelel a NEAR nyilvános konfigurációjának",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Egy felugró ablak letiltva",
       "googleHandoff": "A Google bejelentkezés a böngészőben nyílik meg. Lehet, hogy itt újra be kell jelentkezned.",
       "loadError": "Ez az oldal nem töltődött be.",
-      "retry": "Próbáld újra"
+      "retry": "Próbáld újra",
+      "cloudFailed": "Az oldal fordítása nem sikerült.",
+      "cloudOffline": "Nincs internetkapcsolat. Az eredeti szöveg látszik.",
+      "cloudBusy": "A fordítás most foglalt. Próbáld meg később."
     },
     "resume": {
       "prompt": "Befejezted a feliratkozást?",
@@ -3360,7 +3363,11 @@
       "protectMotion": "Mozgásérzékelők letiltása",
       "protectAsk": "Kérdezz, mielőtt egy oldal másik alkalmazást nyitna meg",
       "protectDialogs": "Ismétlődő oldalüzenetek korlátozása",
-      "protectHttps": "Mindig biztonságos kapcsolat használata"
+      "protectHttps": "Mindig biztonságos kapcsolat használata",
+      "translateTitle": "Oldalak fordítása",
+      "translateCloud": "Privát felhő",
+      "translateCloudOnPhoneA11y": "Privát felhő, Ezen a telefonon használva, Mera Protokoll megnyitása",
+      "translateDeviceNote": "A telefonon készült fordítások pontatlanabbak lehetnek."
     },
     "lang": {
       "title": "Oldal megjelenítése erre a nyelvre:",

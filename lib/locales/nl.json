@@ -593,7 +593,7 @@
     "thisPhoneValue": "Deze telefoon: {{value}}",
     "checkMet": "voldaan",
     "checkNotMet": "niet voldaan",
-    "helpModesCloud": "Privécloud: Mera AI draait versleuteld op beveiligde servers, dus Mera kan je gegevens niet lezen. Je abonnement bepaalt hoeveel Mera per dag leest.",
+    "helpModesCloud": "Privécloud: Mera AI draait versleuteld op beveiligde servers, dus Mera kan je gegevens niet lezen. Je abonnement bepaalt hoeveel Mera per dag leest. Tekst van pagina's die je in de browser vertaalt, gaat daar ook naartoe.",
     "helpModesPhone": "Op deze telefoon: Mera AI draait op je telefoon en lezen is onbeperkt. Het nieuws komt nog steeds van de servers van Mera. Dit is in bèta.",
     "helpModesVerify": "‘Attestatie verifiëren’ controleert Intels handtekening op het rapport van de cloud en of je gegevens zijn versleuteld met de sleutel in dat rapport.",
     "attestationGpuNotice": "Het ondertekende resultaat van NVIDIA laat zien dat echte NVIDIA-GPU's op deze controle hebben gereageerd. Het bewijst niet dat die GPU's verbonden zijn met de beveiligde hardware.",
@@ -3322,7 +3322,10 @@
       "popupBlocked": "Een pop-up geblokkeerd",
       "googleHandoff": "Inloggen met Google opent in je browser. Mogelijk moet je hier opnieuw inloggen.",
       "loadError": "Deze pagina is niet geladen.",
-      "retry": "Probeer opnieuw"
+      "retry": "Probeer opnieuw",
+      "cloudFailed": "Deze pagina is niet vertaald.",
+      "cloudOffline": "Je bent offline. Het origineel wordt getoond.",
+      "cloudBusy": "Vertalen is even druk. Probeer het zo nog eens."
     },
     "resume": {
       "prompt": "Klaar met abonneren?",
@@ -3363,7 +3366,11 @@
       "protectMotion": "Blokkeer bewegingssensoren",
       "protectAsk": "Vraag het je eerst als een pagina een andere app opent",
       "protectDialogs": "Beperk herhaalde berichten van pagina's",
-      "protectHttps": "Gebruik altijd beveiligde verbindingen"
+      "protectHttps": "Gebruik altijd beveiligde verbindingen",
+      "translateTitle": "Pagina's vertalen",
+      "translateCloud": "In Privécloud",
+      "translateCloudOnPhoneA11y": "In Privécloud, gebruikt Op deze telefoon, opent Mera Protocol",
+      "translateDeviceNote": "Vertalingen op deze telefoon zijn mogelijk minder nauwkeurig."
     },
     "lang": {
       "title": "Deze pagina tonen in",

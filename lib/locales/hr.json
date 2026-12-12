@@ -976,7 +976,7 @@
     "thisPhoneValue": "Ovaj telefon: {{value}}",
     "checkMet": "ispunjeno",
     "checkNotMet": "nije ispunjeno",
-    "helpModesCloud": "Privatni oblak: Mera AI radi na sigurnim poslužiteljima, šifrirano, pa Mera ne može čitati tvoje podatke. Tvoj paket određuje koliko Mera čita dnevno.",
+    "helpModesCloud": "Privatni oblak: Mera AI radi na sigurnim poslužiteljima, šifrirano, pa Mera ne može čitati tvoje podatke. Tvoj paket određuje koliko Mera čita dnevno. Tekst sa stranica koje prevodiš u pregledniku također ide tamo.",
     "helpModesPhone": "Na ovom telefonu: Mera AI radi na tvojem telefonu, a čitanje je neograničeno. Vijesti i dalje dolaze s poslužitelja aplikacije Mera. Ovo je u beti.",
     "helpModesVerify": "Provjera atestacije provjerava Intelov potpis na izvješću oblaka i to da su vaši podaci šifrirani ključem iz tog izvješća.",
     "attestationCheckDeployedSoftware": "Proxy odgovara javnoj konfiguraciji NEAR-a",
@@ -3393,7 +3393,10 @@
       "popupBlocked": "Blokiran skočni prozor",
       "googleHandoff": "Prijava na Google otvara se u pregledniku. Možda ćeš se ovdje morati ponovno prijaviti.",
       "loadError": "Ova stranica se nije učitala.",
-      "retry": "Pokušaj ponovno"
+      "retry": "Pokušaj ponovno",
+      "cloudFailed": "Ova stranica nije prevedena.",
+      "cloudOffline": "Nisi na mreži. Prikazujem original.",
+      "cloudBusy": "Prijevod je trenutno zauzet. Pokušaj ponovo uskoro."
     },
     "resume": {
       "prompt": "Završio si pretplatu?",
@@ -3434,7 +3437,11 @@
       "protectMotion": "Blokiraj senzore pokreta",
       "protectAsk": "Pitaj prije nego stranica otvori drugu aplikaciju",
       "protectDialogs": "Ograniči ponovljene poruke stranice",
-      "protectHttps": "Uvijek koristi sigurne veze"
+      "protectHttps": "Uvijek koristi sigurne veze",
+      "translateTitle": "Prevođenje stranica",
+      "translateCloud": "Privatni oblak",
+      "translateCloudOnPhoneA11y": "Privatni oblak, koristi Na ovom telefonu, otvara Mera protokol",
+      "translateDeviceNote": "Prijevodi na ovom telefonu mogu biti manje točni."
     },
     "lang": {
       "title": "Prikaži ovu stranicu na",

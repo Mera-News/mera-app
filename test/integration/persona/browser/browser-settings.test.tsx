@@ -7,14 +7,21 @@ import BrowserSettingsScreen from '@/components/custom/config-mera/BrowserSettin
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { settleDialog, useDialogQueue } from '@/lib/dialog';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
+import { router } from 'expo-router';
 import { initI18nEn } from '@/test/helpers';
+import { fakeModels } from './fake-language-models';
 
 const mockWipeAll = jest.fn(async () => undefined);
+jest.mock('@/lib/translation/language-models', () => require('./fake-language-models').fakeLanguageModelsModule());
 jest.mock('mera-news-browser', () => ({ wipeAll: () => mockWipeAll(), capabilities: () => ({ siteContainers: true }) }));
 
 beforeAll(initI18nEn);
 beforeEach(() => {
   useBrowserSettingsStore.getState().reset();
+  fakeModels.reset();
+  useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
   mockWipeAll.mockClear();
 });
 
@@ -104,6 +111,50 @@ describe('safety protection switches', () => {
   });
 });
 
+describe('Translate pages: In Private cloud or On this phone', () => {
+  const checked = (el: { props: { accessibilityState?: { checked?: boolean } } }) => el.props.accessibilityState?.checked;
+
+  it('starts on In Private cloud with no line and no Page languages', async () => {
+    const { getByTestId, getByText, queryByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    expect(getByText('Translate pages')).toBeTruthy();
+    expect(getByTestId('browser-translate-cloud').props.accessibilityRole).toBe('radio');
+    expect(checked(getByTestId('browser-translate-cloud'))).toBe(true);
+    expect(checked(getByTestId('browser-translate-device'))).toBe(false);
+    expect(queryByTestId('browser-translate-device-note')).toBeNull();
+    expect(queryByTestId('browser-page-languages')).toBeNull();
+  });
+
+  it('On this phone writes device, shows the accuracy line and Page languages; In Private cloud takes them away', async () => {
+    const { getByTestId, getByText, queryByTestId, queryByText } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    fireEvent.press(getByTestId('browser-translate-device'));
+    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('device'));
+    expect(checked(getByTestId('browser-translate-device'))).toBe(true);
+    expect(getByText('Translations on this phone may be less accurate.')).toBeTruthy();
+    expect(getByTestId('browser-page-languages')).toBeTruthy();
+    fireEvent.press(getByTestId('browser-translate-cloud'));
+    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('cloud'));
+    expect(checked(getByTestId('browser-translate-cloud'))).toBe(true);
+    expect(queryByText('Translations on this phone may be less accurate.')).toBeNull();
+    expect(queryByTestId('browser-page-languages')).toBeNull();
+  });
+
+  it('while On this phone processing is on: On this phone is checked, In Private cloud opens Mera Protocol', async () => {
+    useMeraProtocolStore.setState({ processingMode: ProcessingMode.OnDevice });
+    const { getByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    expect(checked(getByTestId('browser-translate-device'))).toBe(true);
+    const cloudRow = getByTestId('browser-translate-cloud');
+    expect(checked(cloudRow)).toBe(false);
+    expect(cloudRow.props.accessibilityLabel).toBe('In Private cloud, uses On this phone, opens Mera Protocol');
+    expect(cloudRow.props.accessibilityState?.disabled).toBeFalsy();
+    fireEvent.press(cloudRow);
+    expect(router.push).toHaveBeenCalledWith('/logged-in/app_container/you/mera-protocol');
+    expect(useBrowserSettingsStore.getState().translationMode).toBe('cloud'); // the reader's choice is kept for later
+    expect(getByTestId('browser-translate-device-note')).toBeTruthy();
+    expect(getByTestId('browser-page-languages')).toBeTruthy();
+  });
+});
+
+// Last: its dialog test leaves every later render in this file null.
 describe('Settings > Browser screen', () => {
   it('each cookie banner choice writes the setting', async () => {
     const { getByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);

@@ -941,7 +941,7 @@
     "thisPhoneValue": "Denne telefon: {{value}}",
     "checkMet": "opfyldt",
     "checkNotMet": "ikke opfyldt",
-    "helpModesCloud": "Privat cloud: Mera AI kører på sikre servere, krypteret, så Mera ikke kan læse dine data. Dit abonnement bestemmer, hvor meget Mera læser hver dag.",
+    "helpModesCloud": "Privat cloud: Mera AI kører på sikre servere, krypteret, så Mera ikke kan læse dine data. Dit abonnement bestemmer, hvor meget Mera læser hver dag. Tekst fra sider, du oversætter i browseren, sendes også dertil.",
     "helpModesPhone": "På denne telefon: Mera AI kører på din telefon, og læsningen er ubegrænset. Nyheder kommer stadig fra Meras servere. Dette er i Beta.",
     "helpModesVerify": "Bekræft attestering tjekker Intels signatur på skyens rapport, og at dine data er krypteret til nøglen i den rapport.",
     "attestationCheckDeployedSoftware": "Proxy matcher NEARs offentlige konfiguration",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Blokerede et pop-up-vindue",
       "googleHandoff": "Google-login åbnes i din browser. Du skal måske logge ind igen her.",
       "loadError": "Siden blev ikke indlæst.",
-      "retry": "Prøv igen"
+      "retry": "Prøv igen",
+      "cloudFailed": "Siden kunne ikke oversættes.",
+      "cloudOffline": "Du er offline. Viser originalen.",
+      "cloudBusy": "Oversættelsen er optaget. Prøv igen om lidt."
     },
     "resume": {
       "prompt": "Er du færdig med at abonnere?",
@@ -3360,7 +3363,11 @@
       "protectMotion": "Bloker bevægelsessensorer",
       "protectAsk": "Spørg, før en side åbner en anden app",
       "protectDialogs": "Begræns gentagne sidebeskeder",
-      "protectHttps": "Brug altid sikre forbindelser"
+      "protectHttps": "Brug altid sikre forbindelser",
+      "translateTitle": "Oversæt sider",
+      "translateCloud": "I Privat sky",
+      "translateCloudOnPhoneA11y": "I Privat sky, bruger På denne telefon, åbner Mera Protokol",
+      "translateDeviceNote": "Oversættelser på denne telefon er muligvis mindre præcise."
     },
     "lang": {
       "title": "Vis denne side på",

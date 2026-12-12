@@ -941,7 +941,7 @@
     "thisPhoneValue": "Ky telefon: {{value}}",
     "checkMet": "plotësohet",
     "checkNotMet": "nuk plotësohet",
-    "helpModesCloud": "Private cloud: Mera AI funksionon në serverë të sigurt, i enkriptuar, kështu që Mera nuk mund ta lexojë të dhënat e tua. Plani yt cakton sa lexon Mera çdo ditë.",
+    "helpModesCloud": "Private cloud: Mera AI funksionon në serverë të sigurt, i enkriptuar, kështu që Mera nuk mund ta lexojë të dhënat e tua. Plani yt cakton sa lexon Mera çdo ditë. Teksti nga faqet që përkthen në shfletues shkon edhe atje.",
     "helpModesPhone": "Në këtë telefon: Mera AI funksionon në telefonin tënd, dhe leximi është i pakufizuar. Lajmet vazhdojnë të vijnë nga serverët e Mera. Kjo është në Beta.",
     "helpModesVerify": "Verifikimi i atestimit kontrollon nënshkrimin e Intel mbi raportin e cloud-it, dhe që të dhënat e tua janë enkriptuar me çelësin në atë raport.",
     "attestationCheckDeployedSoftware": "Proxy përputhet me konfigurimin publik të NEAR",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "U bllokua një dritare kërcyese",
       "googleHandoff": "Hyrja me Google hapet në shfletuesin tënd. Mund të duhet të hyrësh përsëri këtu.",
       "loadError": "Kjo faqe nuk u hap.",
-      "retry": "Provo përsëri"
+      "retry": "Provo përsëri",
+      "cloudFailed": "Kjo faqe nuk u përkthye.",
+      "cloudOffline": "Je jashtë linje. Po shfaqet origjinali.",
+      "cloudBusy": "Përkthimi është i zënë. Provo përsëri pak më vonë."
     },
     "resume": {
       "prompt": "Përfundove abonimin?",
@@ -3360,7 +3363,11 @@
       "protectMotion": "Blloko sensorët e lëvizjes",
       "protectAsk": "Pyet përpara që një faqe të hapë një aplikacion tjetër",
       "protectDialogs": "Kufizo mesazhet e përsëritura të faqes",
-      "protectHttps": "Përdor gjithmonë lidhje të sigurta"
+      "protectHttps": "Përdor gjithmonë lidhje të sigurta",
+      "translateTitle": "Përkthe faqet",
+      "translateCloud": "Në Cloud privat",
+      "translateCloudOnPhoneA11y": "Në Cloud privat, përdor Në këtë telefon, hap Protokolli Mera",
+      "translateDeviceNote": "Përkthimet në këtë telefon mund të jenë më pak të sakta."
     },
     "lang": {
       "title": "Shfaq këtë faqe në",

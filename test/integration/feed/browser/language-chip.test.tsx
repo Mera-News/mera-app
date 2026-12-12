@@ -5,6 +5,7 @@ import React from 'react';
 import { renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { pageLanguageOptions } from '@/lib/browser/language-options';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -89,6 +90,7 @@ jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { c
 
 beforeAll(initI18nEn);
 beforeEach(() => {
+  useBrowserSettingsStore.setState({ translationMode: 'device' }); // the phone's translation; cloud mode is its own suite
   device.isDevice = true;
   prepare.mockReset();
   packs.mockReset();
@@ -433,3 +435,56 @@ describe('the top bar while translating', () => {
 });
 
 const StyleSheetFlat = (s: unknown) => require('react-native').StyleSheet.flatten(s);
+
+// Cloud mode on the screen: the client's translatePageCloud is the faked network edge.
+jest.mock('@/lib/llm/translate-page', () => ({
+  TRANSLATE_MAX_ITEMS: 40,
+  TRANSLATE_MAX_CHARS: 4000,
+  translatePageCloud: jest.fn(async (t: string[]) => t.map((x) => `C:${x}`)),
+}));
+jest.mock('@/lib/llm/on-device-gate', () => ({ cloudAllowed: async () => true }));
+
+describe('cloud mode', () => {
+  const cloud = () => jest.requireMock('@/lib/llm/translate-page').translatePageCloud as jest.Mock;
+  beforeEach(() => {
+    useBrowserSettingsStore.setState({ translationMode: 'cloud' });
+    cloud().mockClear();
+  });
+
+  it('offers every language ready, with no download mark, and a pick switches with no download', async () => {
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    expect(packs).not.toHaveBeenCalled();
+    await open();
+    expect(labels()).toContain('हिन्दी'); // not on the phone, still ready
+    expect(labels().some((l) => /Not on this phone/.test(l ?? ''))).toBe(false);
+    expect(screen.queryByText(/Getting/)).toBeNull();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-hi')));
+    await waitFor(() => expect(view().props.translation.target).toBe('hi'));
+    expect(prepare).not.toHaveBeenCalled();
+  });
+
+  it('a first batch at 38 of 40 keeps the chip translated and shows no error line', async () => {
+    cloud().mockImplementationOnce(async (t: string[]) => t.map((x, i) => (i < 2 ? null : `C:${x}`)));
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await act(async () => {
+      await view().props.translation.translate(Array.from({ length: 40 }, (_, i) => `t${i}`), 'fr', 'en');
+      view().props.onTranslationState({ state: 'done', source: 'fr', target: 'en' });
+    });
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English' });
+    expect(screen.queryByText("This page didn't translate.")).toBeNull();
+  });
+
+  it('a page whose batch fails shows the reason with Try again', async () => {
+    cloud().mockRejectedValueOnce(Object.assign(new Error('x'), { name: 'CloudTranslateError', reason: 'offline' }));
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await act(async () => {
+      await view().props.translation.translate(['Bonjour'], 'fr', 'en').catch(() => {});
+      view().props.onTranslationState({ state: 'error', source: 'fr', target: 'en' });
+    });
+    expect(await screen.findByText("You're offline. Showing the original.")).toBeTruthy();
+    expect(screen.getByText('Try again')).toBeTruthy();
+  });
+});

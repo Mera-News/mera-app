@@ -651,7 +651,7 @@
     "thisPhoneValue": "Ten telefon: {{value}}",
     "checkMet": "spełnione",
     "checkNotMet": "niespełnione",
-    "helpModesCloud": "Prywatna chmura: Mera AI działa na bezpiecznych serwerach, zaszyfrowana, więc Mera nie może odczytać Twoich danych. Twój plan określa, ile Mera czyta każdego dnia.",
+    "helpModesCloud": "Prywatna chmura: Mera AI działa na bezpiecznych serwerach, zaszyfrowana, więc Mera nie może odczytać Twoich danych. Twój plan określa, ile Mera czyta każdego dnia. Tekst ze stron, które tłumaczysz w przeglądarce, również trafia tam.",
     "helpModesPhone": "Na tym telefonie: Mera AI działa na Twoim telefonie, a czytanie jest nieograniczone. Wiadomości nadal przychodzą z serwerów Mera. To wersja Beta.",
     "helpModesVerify": "„Zweryfikuj poświadczenie” sprawdza podpis Intela na raporcie chmury oraz to, czy Twoje dane są zaszyfrowane kluczem zawartym w tym raporcie.",
     "attestationGpuNotice": "Podpisany wynik NVIDIA pokazuje, że prawdziwe karty graficzne NVIDIA odpowiedziały na to sprawdzenie. Nie dowodzi on, że te karty są podłączone do bezpiecznego sprzętu.",
@@ -3474,7 +3474,10 @@
       "popupBlocked": "Zablokowano wyskakujące okno",
       "googleHandoff": "Logowanie przez Google otworzy się w przeglądarce. Może być konieczne ponowne zalogowanie tutaj.",
       "loadError": "Nie udało się wczytać tej strony.",
-      "retry": "Spróbuj ponownie"
+      "retry": "Spróbuj ponownie",
+      "cloudFailed": "Ta strona nie została przetłumaczona.",
+      "cloudOffline": "Brak połączenia z internetem. Pokazuję oryginał.",
+      "cloudBusy": "Tłumaczenie jest teraz zajęte. Spróbuj ponownie za chwilę."
     },
     "resume": {
       "prompt": "Skończyłeś subskrybować?",
@@ -3515,7 +3518,11 @@
       "protectMotion": "Blokuj czujniki ruchu",
       "protectAsk": "Pytaj, zanim strona otworzy inną aplikację",
       "protectDialogs": "Ograniczaj powtarzające się komunikaty ze stron",
-      "protectHttps": "Zawsze używaj bezpiecznych połączeń"
+      "protectHttps": "Zawsze używaj bezpiecznych połączeń",
+      "translateTitle": "Tłumacz strony",
+      "translateCloud": "Prywatna chmura",
+      "translateCloudOnPhoneA11y": "Prywatna chmura, używa opcji Na tym telefonie, otwiera Mera Protocol",
+      "translateDeviceNote": "Tłumaczenia na tym telefonie mogą być mniej dokładne."
     },
     "lang": {
       "title": "Pokaż stronę w języku",

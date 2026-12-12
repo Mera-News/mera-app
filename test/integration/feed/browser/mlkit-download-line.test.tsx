@@ -5,6 +5,7 @@ import React from 'react';
 import { renderInModal } from './nav';
 import BrowserScreen from '@/components/custom/browser/BrowserScreen';
 import { __resetLanguageModelsForTests, useLanguageModels } from '@/lib/translation/language-models';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -71,6 +72,7 @@ jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { c
 
 beforeAll(initI18nEn);
 beforeEach(() => {
+  useBrowserSettingsStore.setState({ translationMode: 'device' }); // the phone's translation; cloud mode is its own suite
   mockModels.have = new Set(['en']);
   mockModels.release = null;
   __resetLanguageModelsForTests();

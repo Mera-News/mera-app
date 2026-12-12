@@ -906,7 +906,7 @@
     "thisPhoneValue": "Telefon ini: {{value}}",
     "checkMet": "dipenuhi",
     "checkNotMet": "tidak dipenuhi",
-    "helpModesCloud": "Awan persendirian: Mera AI berjalan pada pelayan selamat, disulitkan, jadi Mera tidak dapat membaca data anda. Pelan anda menentukan berapa banyak Mera membaca setiap hari.",
+    "helpModesCloud": "Awan persendirian: Mera AI berjalan pada pelayan selamat, disulitkan, jadi Mera tidak dapat membaca data anda. Pelan anda menentukan berapa banyak Mera membaca setiap hari. Teks daripada halaman yang anda terjemahkan dalam pelayar juga dihantar ke sana.",
     "helpModesPhone": "Pada telefon ini: Mera AI berjalan pada telefon anda, dan bacaan tidak terhad. Berita masih datang dari pelayan Mera. Ciri ini dalam Beta.",
     "helpModesVerify": "Sahkan pengesahan menyemak tandatangan Intel pada laporan awan, dan bahawa data anda disulitkan kepada kunci dalam laporan itu.",
     "attestationCheckDeployedSoftware": "Proksi sepadan dengan konfigurasi awam NEAR",
@@ -3245,7 +3245,10 @@
       "popupBlocked": "Pop timbul disekat",
       "googleHandoff": "Log masuk Google dibuka dalam pelayar anda. Anda mungkin perlu log masuk semula di sini.",
       "loadError": "Halaman ini tidak dimuatkan.",
-      "retry": "Cuba lagi"
+      "retry": "Cuba lagi",
+      "cloudFailed": "Halaman ini tidak dapat diterjemahkan.",
+      "cloudOffline": "Anda luar talian. Menunjukkan teks asal.",
+      "cloudBusy": "Terjemahan sedang sibuk. Cuba lagi sebentar nanti."
     },
     "resume": {
       "prompt": "Sudah habis melanggan?",
@@ -3286,7 +3289,11 @@
       "protectMotion": "Sekat sensor gerakan",
       "protectAsk": "Tanya dahulu sebelum halaman membuka aplikasi lain",
       "protectDialogs": "Hadkan mesej halaman yang berulang",
-      "protectHttps": "Sentiasa guna sambungan selamat"
+      "protectHttps": "Sentiasa guna sambungan selamat",
+      "translateTitle": "Terjemah halaman",
+      "translateCloud": "Dalam Awan persendirian",
+      "translateCloudOnPhoneA11y": "Dalam Awan persendirian, guna Pada telefon ini, buka Protokol Mera",
+      "translateDeviceNote": "Terjemahan pada telefon ini mungkin kurang tepat."
     },
     "lang": {
       "title": "Tunjuk halaman ini dalam",

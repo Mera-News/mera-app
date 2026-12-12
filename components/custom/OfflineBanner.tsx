@@ -8,6 +8,7 @@ import {
     useIsNetworkHealthy,
     useNetworkStore,
 } from '@/lib/stores/network-store';
+import { usePathname } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -114,6 +115,8 @@ const OfflineBanner: React.FC = () => {
  */
 export const OfflineBannerSlot: React.FC = () => {
     const insets = useSafeAreaInsets();
+    // The browser says offline in its own status line; this band would sit over its top bar.
+    if (usePathname().startsWith('/logged-in/browser')) return null;
     return (
         <View
             pointerEvents="box-none"

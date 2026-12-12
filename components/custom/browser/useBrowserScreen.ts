@@ -11,11 +11,13 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { askTarget, neverOpens, type AskTarget } from '@/lib/browser/external-target';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
-import { createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
+import { createPageTranslator, endPageTranslation, type CloudFailReason, type TranslatorNote } from '@/lib/browser/translator';
 import { getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import { bumpPageEpoch, canTranslateIntoLanguage, deviceCanTranslate, getNativeLanguageName, preparePageLanguage } from '@/lib/translation-service';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { appendReferrer } from '@/lib/web-browser-utils';
 import { toastManager } from '@/lib/toast-manager';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
@@ -41,6 +43,12 @@ export type MenuLevel = 'main' | 'cookies' | 'delete';
 export interface Status { text: string; action?: StatusAction; label?: string }
 
 const STATUS_MS = 3000;
+
+const CLOUD_FAIL_KEYS = {
+  failed: 'browser.state.cloudFailed',
+  offline: 'browser.state.cloudOffline',
+  busy: 'browser.state.cloudBusy',
+} as const satisfies Record<CloudFailReason, string>;
 
 // Mera's own tracking tags come off before a share adds the share medium.
 const stripReferrer = (url: string) => url.replace(/([?&])utm_(source|medium)=[^&#]*&?/gi, '$1').replace(/[?&](?=#|$)/, '');
@@ -68,6 +76,10 @@ export function useBrowserScreen(p: BrowserParams) {
   const ctx = useUserGeoLanguageContext();
   const siteKey = useMemo(() => siteKeyOf(p.url), [p.url]);
   const view = useRef<BrowserViewHandle>(null);
+  const translationMode = useBrowserSettingsStore((s) => s.translationMode);
+  // "On this phone" processing keeps every page on the phone, whatever the browser setting says.
+  const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
+  const cloud = translationMode === 'cloud' && !onDevice;
 
   const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null; keptBy?: string | null } | null>(null);
   const [nav, setNav] = useState({ url: p.url, canGoBack: false, canGoForward: false });
@@ -163,6 +175,9 @@ export function useBrowserScreen(p: BrowserParams) {
       } else if (n.kind === 'modelReady' || n.kind === 'getFailed') {
         setGetting(null);
         if (n.kind === 'getFailed') afterModels.current = { codes: [mlkitCodeOf(n.source), mlkitCodeOf(targetRef.current)], run: () => remountRef.current() };
+      } else if (n.kind === 'cloudFailed') {
+        // Sticky with Try again (a reload translates the page afresh); the module's own error line never covers it.
+        say({ text: t(CLOUD_FAIL_KEYS[n.reason]), action: 'reload', label: t('browser.state.retry') }, true, 'keep');
       } else {
         if (n.kind === 'cannotTranslate' && n.source) setPageSource(n.source); // this pair only: the chip stays so the reader can pick another
         say({ text: t(n.kind === 'needsIos18' ? 'browser.state.needsIos18' : 'browser.state.cannotTranslate') });
@@ -178,11 +193,19 @@ export function useBrowserScreen(p: BrowserParams) {
   const translation = useMemo(
     () =>
       p.translate === '1' && setup
-        ? createPageTranslator({ target, appLanguage, enabled: translationOn, articleUrl: p.url, sourceHint: p.sourceLanguage, onNote: (n) => onNoteRef.current(n) })
+        ? createPageTranslator({
+            target,
+            appLanguage,
+            enabled: translationOn,
+            articleUrl: p.url,
+            sourceHint: p.sourceLanguage,
+            mode: cloud ? 'cloud' : 'device',
+            onNote: (n) => onNoteRef.current(n),
+          })
         : undefined,
     // A new target or on/off is read live by the view; a new container, level or key remounts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setup?.container, setup?.consent, viewKey, target, translationOn],
+    [setup?.container, setup?.consent, viewKey, target, translationOn, cloud],
   );
 
   // A sign-in or purchase left the app: when the reader returns, offer a reload.
@@ -337,11 +360,11 @@ export function useBrowserScreen(p: BrowserParams) {
   useEffect(() => {
     if (panel !== 'lang' || !pageSource) return;
     let alive = true;
-    pageLanguageOptions(pageSource, appLanguage).then((o) => alive && setOptions(o), () => alive && setOptions([]));
+    pageLanguageOptions(pageSource, appLanguage, cloud).then((o) => alive && setOptions(o), () => alive && setOptions([]));
     return () => {
       alive = false;
     };
-  }, [panel, pageSource, appLanguage]);
+  }, [panel, pageSource, appLanguage, cloud]);
 
   const native = useCallback((code: string) => getNativeLanguageName(code) ?? code, []);
 
@@ -367,7 +390,7 @@ export function useBrowserScreen(p: BrowserParams) {
         setChosen(code);
         setTranslationOn(true);
       };
-      if (opt?.installed || !pageSource) return switchTo();
+      if (cloud || opt?.installed || !pageSource) return switchTo();
       // Not on the phone. ML Kit downloads it and switches; on Apple's path this tap is the only way to its sheet.
       setGetting(code);
       const mlkit = usesMlKit(appLanguage) && mlkitAvailable();
@@ -393,7 +416,7 @@ export function useBrowserScreen(p: BrowserParams) {
       else if (!mlkit) say({ text: t('browser.lang.getFailed', { language: native(code) }) });
       else afterModels.current = { codes: [mlkitCodeOf(pageSource), mlkitCodeOf(code)], run: landed };
     },
-    [getting, options, pageSource, say, t, native, target, status, remountPage, appLanguage],
+    [getting, options, pageSource, say, t, native, target, status, remountPage, appLanguage, cloud],
   );
 
   // The view reports load progress through onNavigation: a tick that changes nothing must not re-render the screen.
@@ -403,6 +426,7 @@ export function useBrowserScreen(p: BrowserParams) {
     navRef.current = { url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward };
     if (pageKey(prev.url) !== pageKey(e.url)) {
       setPageSource(null);
+      announced.current = false; // "Translating" is said once per page
       afterModels.current = null; // a retry for the old page must not reload this one
     }
     setNav(navRef.current);
@@ -452,7 +476,7 @@ export function useBrowserScreen(p: BrowserParams) {
 
   // The chip: only once the page's language is known, and never on a phone that cannot translate.
   const translatedTo = tstate && (tstate.state === 'done' || tstate.state === 'translating') ? tstate.target : null;
-  const canTranslate = deviceCanTranslate() && canTranslateIntoLanguage(appLanguage);
+  const canTranslate = cloud || (deviceCanTranslate() && canTranslateIntoLanguage(appLanguage));
   const chipOn = !!translation && canTranslate && !!(pageSource || getting || translatedTo);
   const chipMode = (getting ? 'getting' : translatedTo ? (tstate?.state === 'translating' ? 'translating' : 'translated') : 'original') as 'getting' | 'translating' | 'translated' | 'original';
   const chipName = native(getting ?? translatedTo ?? pageSource ?? '');
@@ -496,10 +520,10 @@ export function useBrowserScreen(p: BrowserParams) {
     onTranslationState: (e: { state: string; source?: string; target?: string }) => {
       if (e.source) setPageSource(e.source);
       setTstate({ state: e.state, target: e.target ?? target });
-      if (e.state === 'translating') {
-        if (!announced.current) AccessibilityInfo.announceForAccessibility(t('browser.state.translating', { language: language(e.target ?? target) }));
+      if (e.state === 'translating' && !announced.current) {
+        AccessibilityInfo.announceForAccessibility(t('browser.state.translating', { language: language(e.target ?? target) }));
         announced.current = true;
-      } else announced.current = false;
+      }
       // Translating is said in the top bar itself; only a failure takes the status line, never over a sticky one.
       if (e.state === 'error' && statusKind.current !== 'keep') say({ text: t('browser.state.cannotTranslate') });
     },

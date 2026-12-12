@@ -941,7 +941,7 @@
     "thisPhoneValue": "Phone na ito: {{value}}",
     "checkMet": "natugunan",
     "checkNotMet": "hindi natugunan",
-    "helpModesCloud": "Private cloud: Tumatakbo ang Mera AI sa mga secure na server, naka-encrypt, kaya hindi nababasa ng Mera ang data mo. Itinatakda ng plan mo kung gaano karaming babasahin ng Mera kada araw.",
+    "helpModesCloud": "Private cloud: Tumatakbo ang Mera AI sa mga secure na server, naka-encrypt, kaya hindi nababasa ng Mera ang data mo. Itinatakda ng plan mo kung gaano karaming babasahin ng Mera kada araw. Pumupunta rin doon ang text mula sa mga pahinang isinasalin mo sa browser.",
     "helpModesPhone": "Sa phone na ito: Tumatakbo ang Mera AI sa phone mo, at walang limitasyon ang pagbabasa. Galing pa rin sa mga server ng Mera ang balita. Nasa Beta ito.",
     "helpModesVerify": "Tinitingnan ng Verify attestation ang signature ng Intel sa report ng cloud, at tinitiyak na naka-encrypt ang data mo gamit ang key na nasa report na iyon.",
     "attestationCheckDeployedSoftware": "Tugma ang proxy sa pampublikong configuration ng NEAR",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Na-block ang isang pop-up",
       "googleHandoff": "Magbubukas ang Google sign-in sa browser mo. Maaaring kailanganin mong mag-sign in ulit dito.",
       "loadError": "Hindi na-load ang pahinang ito.",
-      "retry": "Subukan ulit"
+      "retry": "Subukan ulit",
+      "cloudFailed": "Hindi na-translate ang pahinang ito.",
+      "cloudOffline": "Offline ka. Ipinapakita ang orihinal.",
+      "cloudBusy": "Abala ang pagsasalin ngayon. Subukan ulit maya-maya."
     },
     "resume": {
       "prompt": "Tapos ka na bang mag-subscribe?",
@@ -3360,7 +3363,11 @@
       "protectMotion": "I-block ang motion sensors",
       "protectAsk": "Magtanong bago magbukas ng ibang app ang isang pahina",
       "protectDialogs": "Limitahan ang paulit-ulit na mensahe ng pahina",
-      "protectHttps": "Laging gumamit ng secure na koneksyon"
+      "protectHttps": "Laging gumamit ng secure na koneksyon",
+      "translateTitle": "Isalin ang mga pahina",
+      "translateCloud": "Sa Pribadong cloud",
+      "translateCloudOnPhoneA11y": "Sa Pribadong cloud, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol",
+      "translateDeviceNote": "Maaaring hindi gaanong tumpak ang mga salin sa telepono na ito."
     },
     "lang": {
       "title": "Ipakita ang pahinang ito sa",

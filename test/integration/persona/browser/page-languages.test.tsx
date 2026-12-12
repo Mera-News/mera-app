@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import React from 'react';
 import BrowserSettingsScreen from '@/components/custom/config-mera/BrowserSettingsScreen';
 import PageLanguagesScreen from '@/components/custom/config-mera/PageLanguagesScreen';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { initI18nEn } from '@/test/helpers';
 import { fakeLanguageModelsModule, fakeModels } from './fake-language-models';
 
@@ -12,7 +13,11 @@ jest.mock('@/lib/translation/language-models', () => require('./fake-language-mo
 jest.mock('mera-news-browser', () => ({ wipeAll: jest.fn(), capabilities: () => ({ siteContainers: true }) }));
 
 beforeAll(initI18nEn);
-beforeEach(() => fakeModels.reset());
+beforeEach(() => {
+    fakeModels.reset();
+    // The row is for pages translated on the phone: cloud mode (the default) hides it.
+    useBrowserSettingsStore.setState({ translationMode: 'device' });
+});
 
 describe('Settings > Browser > Page languages', () => {
     it('lists on-phone first, with no delete on required models, and deletes and gets', async () => {

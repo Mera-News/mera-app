@@ -941,7 +941,7 @@
     "thisPhoneValue": "Denne telefonen: {{value}}",
     "checkMet": "oppfylt",
     "checkNotMet": "ikke oppfylt",
-    "helpModesCloud": "Privat sky: Mera AI kjører på sikre servere, kryptert, så Mera kan ikke lese dataene dine. Abonnementet ditt setter hvor mye Mera leser hver dag.",
+    "helpModesCloud": "Privat sky: Mera AI kjører på sikre servere, kryptert, så Mera kan ikke lese dataene dine. Abonnementet ditt setter hvor mye Mera leser hver dag. Tekst fra sider du oversetter i nettleseren sendes dit også.",
     "helpModesPhone": "På denne telefonen: Mera AI kjører på telefonen din, og lesingen er ubegrenset. Nyheter kommer fortsatt fra Meras servere. Dette er i beta.",
     "helpModesVerify": "Bekreft attestering sjekker Intels signatur på skyens rapport, og at dataene dine er kryptert til nøkkelen i den rapporten.",
     "attestationCheckDeployedSoftware": "Proxy samsvarer med NEARs offentlige konfigurasjon",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Blokkerte en popup-melding",
       "googleHandoff": "Google-innlogging åpnes i nettleseren din. Du må kanskje logge inn igjen her.",
       "loadError": "Denne siden lastet ikke.",
-      "retry": "Prøv igjen"
+      "retry": "Prøv igjen",
+      "cloudFailed": "Denne siden ble ikke oversatt.",
+      "cloudOffline": "Du er frakoblet. Viser originalen.",
+      "cloudBusy": "Oversettelsen er opptatt. Prøv igjen snart."
     },
     "resume": {
       "prompt": "Ferdig med abonnementet?",
@@ -3360,7 +3363,11 @@
       "protectMotion": "Blokker bevegelsessensorer",
       "protectAsk": "Spør før en side åpner en annen app",
       "protectDialogs": "Begrens gjentatte meldinger fra sider",
-      "protectHttps": "Bruk alltid sikre tilkoblinger"
+      "protectHttps": "Bruk alltid sikre tilkoblinger",
+      "translateTitle": "Oversett sider",
+      "translateCloud": "I Privat sky",
+      "translateCloudOnPhoneA11y": "I Privat sky, bruker På denne telefonen, åpner Mera-protokoll",
+      "translateDeviceNote": "Oversettelser på denne telefonen kan være mindre nøyaktige."
     },
     "lang": {
       "title": "Vis denne siden på",
