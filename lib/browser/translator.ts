@@ -27,8 +27,10 @@ export type TranslatorNote =
 
 /** Cloud nodes per page: the walker sends visible nodes first, so a long page keeps its tail original. */
 export const CLOUD_NODES_PER_PAGE = 400;
-/** One batch's ceiling, well inside the module's 60 s reply window. */
-export const CLOUD_BATCH_MS = 20_000;
+/** One cloud call's ceiling, from its own start: under the translate lane's 35 s first-token deadline. */
+export const CLOUD_CALL_MS = 20_000;
+/** A whole walker batch (several calls in turn): the module must get its reply inside its 60 s window. */
+export const CLOUD_REPLY_MS = 50_000;
 const CLOUD_FAILS_PER_PAGE = 2;
 // Partial nulls stay silently original; past this many nodes sent, a page with more than a fifth
 // null says so. Judged on nodes: one null in a page's first batch is not a failed page.
@@ -107,19 +109,43 @@ export function createPageTranslator(o: {
     if (p.fails >= CLOUD_FAILS_PER_PAGE || room <= 0 || p.abort.signal.aborted) return none();
     const take = texts.slice(0, room);
     p.nodes += take.length;
-    // A batch has its own deadline; the page's controller ends every batch still out.
-    const ctl = new AbortController();
-    const stop = () => ctl.abort();
-    p.abort.signal.addEventListener('abort', stop);
-    const timer = setTimeout(stop, CLOUD_BATCH_MS);
+    // The limiter grants about one call a second, so the calls go in turn (the top of the page lands
+    // first), each with its own deadline from its own start. The page's controller ends them all.
+    const cap = new AbortController();
+    const capTimer = setTimeout(() => cap.abort(), CLOUD_REPLY_MS);
+    let timedOut = false;
     try {
       const c = cloudClient();
-      const parts = chunksFor(take, c.TRANSLATE_MAX_ITEMS, c.TRANSLATE_MAX_CHARS);
-      const settled = await Promise.allSettled(parts.map((part) => c.translatePageCloud(part, source, target, { signal: ctl.signal })));
+      const got: (string | null)[] = [];
+      let ok = 0, lost: unknown = null;
+      for (const part of chunksFor(take, c.TRANSLATE_MAX_ITEMS, c.TRANSLATE_MAX_CHARS)) {
+        if (p.abort.signal.aborted || cap.signal.aborted) {
+          got.push(...part.map(() => null));
+          continue;
+        }
+        const ctl = new AbortController();
+        const stop = () => ctl.abort();
+        p.abort.signal.addEventListener('abort', stop);
+        cap.signal.addEventListener('abort', stop);
+        const timer = setTimeout(() => {
+          timedOut = true;
+          ctl.abort();
+        }, CLOUD_CALL_MS);
+        try {
+          got.push(...(await c.translatePageCloud(part, source, target, { signal: ctl.signal })));
+          ok += 1;
+        } catch (err) {
+          lost ??= err;
+          got.push(...part.map(() => null)); // a lost part stays original
+        } finally {
+          clearTimeout(timer);
+          p.abort.signal.removeEventListener('abort', stop);
+          cap.signal.removeEventListener('abort', stop);
+        }
+      }
       if (p.abort.signal.aborted) return none();
-      const lost = settled.find((x): x is PromiseRejectedResult => x.status === 'rejected');
-      if (lost && settled.every((x) => x.status === 'rejected')) throw lost.reason;
-      const got = settled.flatMap((x, i) => (x.status === 'fulfilled' ? x.value : parts[i].map(() => null)));
+      // Every call lost, and not to the batch cap: the module shows its error. Past the cap it gets what is done.
+      if (!ok && lost && !cap.signal.aborted) throw lost;
       p.back += got.length;
       p.nulls += got.filter((x) => x === null).length;
       if (p.back >= NULL_SHARE_MIN_NODES && p.nulls / p.back > NULL_SHARE_LIMIT) fail(p, 'failed');
@@ -131,11 +157,10 @@ export function createPageTranslator(o: {
       p.fails += 1;
       const reason = (err as { reason?: unknown } | null)?.reason;
       // Our own deadline reads as busy: the service is up but slow.
-      fail(p, reason === 'offline' || reason === 'busy' ? reason : ctl.signal.aborted ? 'busy' : 'failed');
+      fail(p, reason === 'offline' || reason === 'busy' ? reason : timedOut ? 'busy' : 'failed');
       throw err; // the module shows its error state
     } finally {
-      clearTimeout(timer);
-      p.abort.signal.removeEventListener('abort', stop);
+      clearTimeout(capTimer);
     }
   }
 
