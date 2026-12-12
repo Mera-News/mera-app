@@ -429,6 +429,7 @@ export function useBrowserScreen(p: BrowserParams) {
     navRef.current = { url: e.url, canGoBack: e.canGoBack, canGoForward: e.canGoForward };
     if (pageKey(prev.url) !== pageKey(e.url)) {
       setPageSource(null);
+      setTstate(null); // the old page's state would keep the chip lit with no language to list
       announced.current = false; // "Translating" is said once per page
       afterModels.current = null; // a retry for the old page must not reload this one
     }

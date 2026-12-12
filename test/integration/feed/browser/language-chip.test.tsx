@@ -466,6 +466,19 @@ describe('cloud mode', () => {
     expect(prepare).not.toHaveBeenCalled();
   });
 
+  // Between a new page's navigation and its language reaching the host, the old page's chip used to stay
+  // lit with no page language behind it: its panel opened with Original alone, the list filled seconds later.
+  it('never shows a chip whose panel cannot list languages, between pages', async () => {
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/next', canGoBack: true, canGoForward: false }));
+    expect(screen.queryByTestId('browser-lang-chip')).toBeNull();
+    await loadPage('https://pub.com/next', 'de');
+    await open();
+    expect(labels()).toContain('हिन्दी');
+  });
+
   it('a first batch at 38 of 40 keeps the chip translated and shows no error line', async () => {
     cloud().mockImplementationOnce(async (t: string[]) => t.map((x, i) => (i < 2 ? null : `C:${x}`)));
     await mount();
