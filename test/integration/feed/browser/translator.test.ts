@@ -247,19 +247,21 @@ describe('cloud mode', () => {
   });
 });
 
-// First run of the store after this setting exists (owner): a reader with a page language already on
-// the phone keeps the phone; everyone else starts on the cloud. Either way the choice is written once.
-describe('translation mode on first hydrate', () => {
-  const { useBrowserSettingsStore } = require('@/lib/stores/browser-settings-store') as typeof import('@/lib/stores/browser-settings-store');
+// Every reader starts on Private cloud once (owner): an earlier build wrote 'device' for readers with a
+// page language on the phone, so the marker moves everyone, then never touches the mode again.
+describe('translation mode on hydrate', () => {
+  const { useBrowserSettingsStore, BROWSER_TRANSLATION_DEFAULT_KEY } = require('@/lib/stores/browser-settings-store') as typeof import('@/lib/stores/browser-settings-store');
   const settings = require('@/lib/database/services/setting-service') as typeof import('@/lib/database/services/setting-service');
-  const models = jest.requireMock('@/lib/lang-packs') as { downloadedModels: () => Promise<string[]> };
-  const hydrateWith = async (o: { app: string; onPhone: string[]; stored?: string }) => {
-    await settings.setSetting('app_language', o.app);
-    await settings.setSetting('browser_translation_mode', o.stored ?? '');
-    models.downloadedModels = async () => o.onPhone;
+  const hydrateWith = async (o: { stored: string; marker: string }) => {
+    await settings.setSetting('browser_translation_mode', o.stored);
+    await settings.setSetting(BROWSER_TRANSLATION_DEFAULT_KEY, o.marker);
     useBrowserSettingsStore.getState().reset();
     await useBrowserSettingsStore.getState().hydrate();
-    return { mode: useBrowserSettingsStore.getState().translationMode, row: await settings.getSetting('browser_translation_mode') };
+    return {
+      mode: useBrowserSettingsStore.getState().translationMode,
+      row: await settings.getSetting('browser_translation_mode'),
+      marker: await settings.getSetting(BROWSER_TRANSLATION_DEFAULT_KEY),
+    };
   };
 
   it('defaults to cloud, and reset goes back to cloud', () => {
@@ -267,16 +269,15 @@ describe('translation mode on first hydrate', () => {
     expect(useBrowserSettingsStore.getState().translationMode).toBe('cloud');
   });
 
-  it('keeps the phone for a reader with a page language beyond the app language and English', async () => {
-    expect(await hydrateWith({ app: 'de', onPhone: ['en', 'de', 'fr'] })).toEqual({ mode: 'device', row: 'device' });
+  it('moves a stored device with no marker to cloud, and sets the marker', async () => {
+    expect(await hydrateWith({ stored: 'device', marker: '' })).toEqual({ mode: 'cloud', row: 'cloud', marker: '1' });
   });
 
-  it('starts on the cloud with only the models every reader gets, or none', async () => {
-    expect(await hydrateWith({ app: 'de', onPhone: ['en', 'de'] })).toEqual({ mode: 'cloud', row: 'cloud' });
-    expect(await hydrateWith({ app: 'en', onPhone: [] })).toEqual({ mode: 'cloud', row: 'cloud' });
+  it('keeps device once the marker is set: a later On this phone sticks', async () => {
+    expect(await hydrateWith({ stored: 'device', marker: '1' })).toEqual({ mode: 'device', row: 'device', marker: '1' });
   });
 
-  it('never re-decides once the row is written', async () => {
-    expect(await hydrateWith({ app: 'de', onPhone: ['en', 'de', 'fr'], stored: 'cloud' })).toEqual({ mode: 'cloud', row: 'cloud' });
+  it('starts a never-set reader on cloud', async () => {
+    expect(await hydrateWith({ stored: '', marker: '' })).toEqual({ mode: 'cloud', row: 'cloud', marker: '1' });
   });
 });

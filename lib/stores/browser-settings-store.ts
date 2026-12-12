@@ -1,6 +1,5 @@
 import { create } from 'zustand';
 import logger from '@/lib/logger';
-import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/language-codes';
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import {
   BROWSER_COOKIE_MODE_KEY,
@@ -36,15 +35,12 @@ interface BrowserSettingsState {
   reset: () => void;
 }
 
-// A reader who already has a page language on the phone (beyond the app language and English, which
-// every reader gets) chose the phone's translation before cloud existed: they keep it (owner).
-async function firstTranslationMode(): Promise<BrowserTranslationMode> {
-  const { downloadedModels } = require('@/lib/lang-packs') as typeof import('@/lib/lang-packs');
-  const appLanguage = (await getSetting('app_language')) ?? 'en';
-  // ML Kit codes are bare tags (zh, pt): the app language's model and English are every reader's.
-  const required = new Set(['en', primarySubtag(canonicalizeLanguageCode(appLanguage) ?? appLanguage)]);
-  return (await downloadedModels()).some((c) => !required.has(c)) ? 'device' : 'cloud';
-}
+/**
+ * Set once every reader has been moved to Private cloud translation (owner): an earlier build wrote
+ * 'device' for readers with a page language on the phone, which cannot be told apart from a choice.
+ * Once set, the mode is never touched again, so a later On this phone sticks.
+ */
+export const BROWSER_TRANSLATION_DEFAULT_KEY = 'browser_translation_default_v2';
 
 const report = (err: unknown) => logger.captureException(err, { tags: { store: 'browser-settings-store' } });
 
@@ -59,16 +55,19 @@ export const useBrowserSettingsStore = create<BrowserSettingsState>()((set, get)
 
   hydrate: async () => {
     try {
-      const [mode, gpc, prot, tmode] = await Promise.all([
+      const [mode, gpc, prot, tmode, moved] = await Promise.all([
         getSetting(BROWSER_COOKIE_MODE_KEY),
         getSetting(BROWSER_GPC_KEY),
         getSetting(BROWSER_PROTECTIONS_KEY),
         getSetting(BROWSER_TRANSLATION_MODE_KEY),
+        getSetting(BROWSER_TRANSLATION_DEFAULT_KEY),
       ]);
-      let translationMode = parseBrowserTranslationMode(tmode);
-      if (translationMode === null) {
-        translationMode = await firstTranslationMode().catch((): BrowserTranslationMode => 'cloud');
-        await setSetting(BROWSER_TRANSLATION_MODE_KEY, translationMode);
+      let translationMode: BrowserTranslationMode = parseBrowserTranslationMode(tmode) ?? 'cloud';
+      if (!moved) {
+        // The mode row first: a crash between the two writes only repeats the move.
+        translationMode = 'cloud';
+        await setSetting(BROWSER_TRANSLATION_MODE_KEY, 'cloud');
+        await setSetting(BROWSER_TRANSLATION_DEFAULT_KEY, '1');
       }
       set({ cookieMode: parseCookieMode(mode), gpc: parseGpc(gpc), protections: parseProtections(prot), translationMode, hydrated: true });
     } catch (err) {
