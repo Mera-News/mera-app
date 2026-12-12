@@ -132,11 +132,22 @@ describe('cloud mode', () => {
     expect(mockCloud).not.toHaveBeenCalled();
   });
 
-  it('keeps a node the cloud left null as the original, and says so past a fifth of the batches', async () => {
+  it('keeps nodes the cloud left null as the original, silently: one batch at 38 of 40 is not a failed page', async () => {
     const { tr, notes } = cloud();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
-    mockCloud.mockResolvedValueOnce(['x', null]);
-    expect(await tr.translate(['a', 'b'], 'de', 'en')).toEqual(['x', null]);
+    const texts = Array.from({ length: 40 }, (_, i) => `n${i}`);
+    mockCloud.mockResolvedValueOnce(texts.map((x, i) => (i < 2 ? null : `C:${x}`)));
+    const out = await tr.translate(texts, 'de', 'en');
+    expect(out.slice(0, 3)).toEqual([null, null, 'C:n2']);
+    expect(notes).toEqual([]);
+  });
+
+  it('says the page did not translate once 60 nodes are in and more than a fifth came back null', async () => {
+    const { tr, notes } = cloud();
+    await tr.resolveSource(page({ declaredLanguage: 'de' }));
+    // 100 nodes, 30 null: the line shows once the share is judged, and only once.
+    mockCloud.mockImplementation(async (t: string[]) => t.map((x) => (Number(x.slice(1)) % 10 < 3 ? null : x)));
+    for (let i = 0; i < 100; i += 20) await tr.translate(Array.from({ length: 20 }, (_, k) => `n${i + k}`), 'de', 'en');
     expect(notes).toEqual([{ kind: 'cloudFailed', reason: 'failed' }]);
   });
 

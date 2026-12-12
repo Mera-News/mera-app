@@ -464,6 +464,18 @@ describe('cloud mode', () => {
     expect(prepare).not.toHaveBeenCalled();
   });
 
+  it('a first batch at 38 of 40 keeps the chip translated and shows no error line', async () => {
+    cloud().mockImplementationOnce(async (t: string[]) => t.map((x, i) => (i < 2 ? null : `C:${x}`)));
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await act(async () => {
+      await view().props.translation.translate(Array.from({ length: 40 }, (_, i) => `t${i}`), 'fr', 'en');
+      view().props.onTranslationState({ state: 'done', source: 'fr', target: 'en' });
+    });
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English' });
+    expect(screen.queryByText("This page didn't translate.")).toBeNull();
+  });
+
   it('a page whose batch fails shows the reason with Try again', async () => {
     cloud().mockRejectedValueOnce(Object.assign(new Error('x'), { name: 'CloudTranslateError', reason: 'offline' }));
     await mount();

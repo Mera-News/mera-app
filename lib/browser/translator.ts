@@ -28,7 +28,10 @@ export const CLOUD_NODES_PER_PAGE = 400;
 /** One batch's ceiling, well inside the module's 60 s reply window. */
 export const CLOUD_BATCH_MS = 20_000;
 const CLOUD_FAILS_PER_PAGE = 2;
+// Partial nulls stay silently original; past this many nodes sent, a page with more than a fifth
+// null says so. Judged on nodes: one null in a page's first batch is not a failed page.
 const NULL_SHARE_LIMIT = 0.2;
+const NULL_SHARE_MIN_NODES = 60;
 
 // One controller for the page being translated, across translators: a new page, a rebuilt
 // translator (new target) and the browser closing each abort the one before.
@@ -86,7 +89,7 @@ export function createPageTranslator(o: {
 }): TranslationOptions {
   let epoch = 0;
   const mlkit = usesMlKit(o.appLanguage) && mlkitAvailable();
-  const freshPage = () => ({ abort: nextPage(), cloud: false, nodes: 0, batches: 0, nullBatches: 0, fails: 0, said: false });
+  const freshPage = () => ({ abort: nextPage(), cloud: false, nodes: 0, back: 0, nulls: 0, fails: 0, said: false });
   let page = freshPage();
 
   const fail = (p: typeof page, reason: CloudFailReason) => {
@@ -115,14 +118,14 @@ export function createPageTranslator(o: {
       const lost = settled.find((x): x is PromiseRejectedResult => x.status === 'rejected');
       if (lost && settled.every((x) => x.status === 'rejected')) throw lost.reason;
       const got = settled.flatMap((x, i) => (x.status === 'fulfilled' ? x.value : parts[i].map(() => null)));
-      p.batches += 1;
-      if (got.some((x) => x === null)) p.nullBatches += 1;
-      if (p.nullBatches / p.batches > NULL_SHARE_LIMIT) fail(p, 'failed');
+      p.back += got.length;
+      p.nulls += got.filter((x) => x === null).length;
+      if (p.back >= NULL_SHARE_MIN_NODES && p.nulls / p.back > NULL_SHARE_LIMIT) fail(p, 'failed');
       return texts.map((_, i) => got[i] ?? null);
     } catch (err) {
       if (p.abort.signal.aborted) return none(); // the page moved on or the browser closed: nothing to say
-      p.batches += 1;
-      p.nullBatches += 1;
+      p.back += take.length;
+      p.nulls += take.length;
       p.fails += 1;
       const reason = (err as { reason?: unknown } | null)?.reason;
       // Our own deadline reads as busy: the service is up but slow.
