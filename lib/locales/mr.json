@@ -3375,7 +3375,9 @@
       "notOnPhone": "अजून या फोनवर नाही",
       "getting": "या फोनसाठी {{language}} घेत आहे",
       "chipLabel": "पेजची भाषा: {{language}}. भाषा बदला",
-      "getFailed": "{{language}} डाउनलोड झाली नाही. पुन्हा प्रयत्न करा."
+      "getFailed": "{{language}} डाउनलोड झाली नाही. पुन्हा प्रयत्न करा.",
+      "shownCloud": "{{language}}, खासगी क्लाउडमध्ये अनुवादित",
+      "shownDevice": "{{language}}, या फोनवर अनुवादित"
     },
     "languages": {
       "row": "पेजच्या भाषा",

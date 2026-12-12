@@ -194,7 +194,7 @@ describe('picking a language', () => {
     await act(async () => fireEvent.press(screen.getByTestId('browser-lang-hi')));
     expect(await screen.findByText("हिन्दी didn't download. Try again.")).toBeTruthy();
     expect(view().props.translation.target).toBe('en');
-    expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English' });
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English, translated on this phone' });
   });
 
   it('remounts when the app language was missing and its download finishes from the chip', async () => {
@@ -442,13 +442,15 @@ jest.mock('@/lib/llm/translate-page', () => ({
   TRANSLATE_MAX_CHARS: 4000,
   translatePageCloud: jest.fn(async (t: string[]) => t.map((x) => `C:${x}`)),
 }));
-jest.mock('@/lib/llm/on-device-gate', () => ({ cloudAllowed: async () => true }));
+jest.mock('@/lib/llm/on-device-gate', () => ({ cloudAllowed: jest.fn(async () => true) }));
 
 describe('cloud mode', () => {
   const cloud = () => jest.requireMock('@/lib/llm/translate-page').translatePageCloud as jest.Mock;
+  const gate = () => jest.requireMock('@/lib/llm/on-device-gate').cloudAllowed as jest.Mock;
   beforeEach(() => {
     useBrowserSettingsStore.setState({ translationMode: 'cloud' });
     cloud().mockClear();
+    gate().mockResolvedValue(true);
   });
 
   it('offers every language ready, with no download mark, and a pick switches with no download', async () => {
@@ -472,7 +474,7 @@ describe('cloud mode', () => {
       await view().props.translation.translate(Array.from({ length: 40 }, (_, i) => `t${i}`), 'fr', 'en');
       view().props.onTranslationState({ state: 'done', source: 'fr', target: 'en' });
     });
-    expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English' });
+    expect(screen.getByTestId('browser-lang-chip').props.accessibilityValue).toEqual({ text: 'English, translated in Private cloud' });
     expect(screen.queryByText("This page didn't translate.")).toBeNull();
   });
 
@@ -486,5 +488,44 @@ describe('cloud mode', () => {
     });
     expect(await screen.findByText("You're offline. Showing the original.")).toBeTruthy();
     expect(screen.getByText('Try again')).toBeTruthy();
+  });
+
+  // The chip says where this page was translated, from the translator's per-page decision.
+  const translated = async () => {
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    return screen.getByTestId('browser-lang-chip');
+  };
+
+  it('a page translated in Private cloud shows the cloud and says so', async () => {
+    const chip = await translated();
+    expect(screen.getByTestId('browser-lang-engine-cloud')).toBeTruthy();
+    expect(screen.queryByTestId('browser-lang-engine-device')).toBeNull();
+    expect(chip.props.accessibilityValue).toEqual({ text: 'English, translated in Private cloud' });
+  });
+
+  it('a page translated on the phone shows the phone', async () => {
+    useBrowserSettingsStore.setState({ translationMode: 'device' });
+    const chip = await translated();
+    expect(screen.getByTestId('browser-lang-engine-device')).toBeTruthy();
+    expect(screen.queryByTestId('browser-lang-engine-cloud')).toBeNull();
+    expect(chip.props.accessibilityValue).toEqual({ text: 'English, translated on this phone' });
+  });
+
+  it('On this phone processing translates on the phone, and the chip shows the phone', async () => {
+    gate().mockResolvedValue(false);
+    await translated();
+    expect(screen.getByTestId('browser-lang-engine-device')).toBeTruthy();
+    expect(cloud()).not.toHaveBeenCalled();
+  });
+
+  it('the original page shows no icon', async () => {
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'off', source: 'fr', target: 'en' });
+    expect(screen.getByTestId('browser-lang-chip')).toBeTruthy();
+    expect(screen.queryByTestId('browser-lang-engine-cloud')).toBeNull();
+    expect(screen.queryByTestId('browser-lang-engine-device')).toBeNull();
   });
 });

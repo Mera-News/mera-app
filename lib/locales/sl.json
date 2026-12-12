@@ -3523,7 +3523,9 @@
       "notOnPhone": "Še ni na tem telefonu",
       "getting": "Nameščam {{language}} za ta telefon",
       "chipLabel": "Jezik strani: {{language}}. Spremeni jezik",
-      "getFailed": "{{language}} se ni prenesel. Poskusite znova."
+      "getFailed": "{{language}} se ni prenesel. Poskusite znova.",
+      "shownCloud": "{{language}}, prevedeno: Zasebni oblak",
+      "shownDevice": "{{language}}, prevedeno: V tem telefonu"
     },
     "languages": {
       "row": "Jeziki strani",

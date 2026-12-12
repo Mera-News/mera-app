@@ -3375,7 +3375,9 @@
       "notOnPhone": "هنوز در این گوشی نیست",
       "getting": "در حال دریافت {{language}} برای این گوشی",
       "chipLabel": "زبان صفحه: {{language}}. تغییر زبان",
-      "getFailed": "دانلود {{language}} انجام نشد. دوباره امتحان کنید."
+      "getFailed": "دانلود {{language}} انجام نشد. دوباره امتحان کنید.",
+      "shownCloud": "{{language}}، ترجمه‌شده در ابر خصوصی",
+      "shownDevice": "{{language}}، ترجمه‌شده روی این تلفن"
     },
     "languages": {
       "row": "زبان‌های صفحه",

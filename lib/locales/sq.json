@@ -3375,7 +3375,9 @@
       "notOnPhone": "Ende jo në këtë telefon",
       "getting": "Po shkarkohet {{language}} për këtë telefon",
       "chipLabel": "Gjuha e faqes: {{language}}. Ndrysho gjuhën",
-      "getFailed": "{{language}} nuk u shkarkua. Provo përsëri."
+      "getFailed": "{{language}} nuk u shkarkua. Provo përsëri.",
+      "shownCloud": "{{language}}, përkthyer në Cloud privat",
+      "shownDevice": "{{language}}, përkthyer në këtë telefon"
     },
     "languages": {
       "row": "Gjuhët e faqeve",

@@ -3375,7 +3375,9 @@
       "notOnPhone": "Inte på telefonen ännu",
       "getting": "Hämtar {{language}} till telefonen",
       "chipLabel": "Sidspråk: {{language}}. Ändra språk",
-      "getFailed": "{{language}} hämtades inte. Försök igen."
+      "getFailed": "{{language}} hämtades inte. Försök igen.",
+      "shownCloud": "{{language}}, översatt i Privat moln",
+      "shownDevice": "{{language}}, översatt på den här telefonen"
     },
     "languages": {
       "row": "Sidspråk",

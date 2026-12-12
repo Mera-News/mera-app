@@ -3352,7 +3352,9 @@
       "notOnPhone": "Belum ada di ponsel ini",
       "getting": "Mengunduh {{language}} untuk ponsel ini",
       "chipLabel": "Bahasa halaman: {{language}}. Ubah bahasa",
-      "getFailed": "{{language}} tidak terunduh. Coba lagi."
+      "getFailed": "{{language}} tidak terunduh. Coba lagi.",
+      "shownCloud": "{{language}}, diterjemahkan di Cloud pribadi",
+      "shownDevice": "{{language}}, diterjemahkan di ponsel ini"
     },
     "languages": {
       "row": "Bahasa halaman",

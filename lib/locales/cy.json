@@ -3671,7 +3671,9 @@
       "notOnPhone": "Ddim ar y ffôn hwn eto",
       "getting": "Yn cael {{language}} ar gyfer y ffôn hwn",
       "chipLabel": "Iaith y dudalen: {{language}}. Newid iaith",
-      "getFailed": "Ni lwythodd {{language}} i lawr. Rhowch gynnig arall arni."
+      "getFailed": "Ni lwythodd {{language}} i lawr. Rhowch gynnig arall arni.",
+      "shownCloud": "{{language}}, wedi'i gyfieithu yn y Cwmwl preifat",
+      "shownDevice": "{{language}}, wedi'i gyfieithu ar y ffôn hwn"
     },
     "languages": {
       "row": "Ieithoedd tudalen",

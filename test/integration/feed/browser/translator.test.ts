@@ -98,8 +98,9 @@ class FakeCloudError extends Error {
 describe('cloud mode', () => {
   const cloud = (o: { mode?: 'cloud' | 'device' } = {}) => {
     const notes: TranslatorNote[] = [];
-    const tr = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, mode: 'cloud', onNote: (n) => notes.push(n), ...o });
-    return { tr, notes };
+    const engines: string[] = []; // where each page went, kept apart from the notes the reader sees
+    const tr = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, mode: 'cloud', onNote: (n) => (n.kind === 'engine' ? engines.push(n.engine) : notes.push(n)), ...o });
+    return { tr, notes, engines };
   };
 
   beforeEach(() => {
@@ -111,8 +112,9 @@ describe('cloud mode', () => {
 
   it('translates through the cloud with no pack check, sending only the texts and the pair', async () => {
     mockCloud.mockImplementation(async (t: string[]) => t.map((x) => `C:${x}`));
-    const { tr, notes } = cloud();
+    const { tr, notes, engines } = cloud();
     expect(await tr.resolveSource(page({ url: 'https://pub.com/secret?token=1', declaredLanguage: 'de' }))).toBe('de');
+    expect(engines).toEqual(['cloud']);
     expect(status).not.toHaveBeenCalled();
     expect(await tr.translate(['a', 'b'], 'de', 'en')).toEqual(['C:a', 'C:b']);
     expect(translatePageBatch).not.toHaveBeenCalled();
@@ -231,8 +233,9 @@ describe('cloud mode', () => {
 
   it('"On this phone" processing uses the phone and never calls the cloud', async () => {
     mockCloudAllowed.mockResolvedValue(false);
-    const { tr } = cloud();
+    const { tr, engines } = cloud();
     expect(await tr.resolveSource(page({ declaredLanguage: 'de' }))).toBe('de');
+    expect(engines).toEqual(['device']); // the chip shows the phone
     expect(status).toHaveBeenCalled();
     expect(await tr.translate(['a'], 'de', 'en')).toEqual(['T:a']);
     expect(mockCloud).not.toHaveBeenCalled();

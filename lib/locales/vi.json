@@ -3354,7 +3354,9 @@
       "notOnPhone": "Chưa có trên điện thoại này",
       "getting": "Đang tải {{language}} cho điện thoại này",
       "chipLabel": "Ngôn ngữ trang: {{language}}. Đổi ngôn ngữ",
-      "getFailed": "Chưa tải xong {{language}}. Hãy thử lại."
+      "getFailed": "Chưa tải xong {{language}}. Hãy thử lại.",
+      "shownCloud": "{{language}}, được dịch trong Đám mây riêng",
+      "shownDevice": "{{language}}, được dịch trên điện thoại này"
     },
     "languages": {
       "row": "Ngôn ngữ trang",

@@ -3375,7 +3375,9 @@
       "notOnPhone": "Ekki í þessum síma ennþá",
       "getting": "Sæki {{language}} fyrir þennan síma",
       "chipLabel": "Tungumál síðu: {{language}}. Breyta tungumáli",
-      "getFailed": "{{language}} sótti ekki. Reyndu aftur."
+      "getFailed": "{{language}} sótti ekki. Reyndu aftur.",
+      "shownCloud": "{{language}}, þýtt í Einkaský",
+      "shownDevice": "{{language}}, þýtt í þessum síma"
     },
     "languages": {
       "row": "Tungumál síðna",

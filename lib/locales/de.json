@@ -3378,7 +3378,9 @@
       "notOnPhone": "Noch nicht auf diesem Telefon",
       "getting": "{{language}} wird für dieses Telefon geladen",
       "chipLabel": "Seitensprache: {{language}}. Sprache ändern",
-      "getFailed": "{{language}} wurde nicht heruntergeladen. Versuch es noch einmal."
+      "getFailed": "{{language}} wurde nicht heruntergeladen. Versuch es noch einmal.",
+      "shownCloud": "{{language}}, in Private Cloud übersetzt",
+      "shownDevice": "{{language}}, auf diesem Telefon übersetzt"
     },
     "languages": {
       "row": "Seitensprachen",

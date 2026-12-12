@@ -3379,7 +3379,9 @@
       "notOnPhone": "Not on this phone yet",
       "getting": "Getting {{language}} for this phone",
       "chipLabel": "Page language: {{language}}. Change language",
-      "getFailed": "{{language}} didn't download. Try again."
+      "getFailed": "{{language}} didn't download. Try again.",
+      "shownCloud": "{{language}}, translated in Private cloud",
+      "shownDevice": "{{language}}, translated on this phone"
     },
     "languages": {
       "row": "Page languages",

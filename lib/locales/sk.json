@@ -3523,7 +3523,9 @@
       "notOnPhone": "Zatiaľ nie je v tomto telefóne",
       "getting": "Sťahuje sa {{language}} do tohto telefónu",
       "chipLabel": "Jazyk stránky: {{language}}. Zmeniť jazyk",
-      "getFailed": "{{language}} sa nepodarilo stiahnuť. Skúste to znova."
+      "getFailed": "{{language}} sa nepodarilo stiahnuť. Skúste to znova.",
+      "shownCloud": "{{language}}, preložené cez Súkromný cloud",
+      "shownDevice": "{{language}}, preložené v tomto telefóne"
     },
     "languages": {
       "row": "Jazyky stránok",

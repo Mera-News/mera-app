@@ -3375,7 +3375,9 @@
       "notOnPhone": "Telefonis pole veel",
       "getting": "Laaditakse keelt {{language}} sellele telefonile",
       "chipLabel": "Lehe keel: {{language}}. Muuda keelt",
-      "getFailed": "Keele {{language}} allalaadimine ebaõnnestus. Proovi uuesti."
+      "getFailed": "Keele {{language}} allalaadimine ebaõnnestus. Proovi uuesti.",
+      "shownCloud": "{{language}}, tõlgitud kohas Privaatne pilv",
+      "shownDevice": "{{language}}, tõlgitud selles telefonis"
     },
     "languages": {
       "row": "Lehtede keeled",

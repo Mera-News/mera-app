@@ -3375,7 +3375,9 @@
       "notOnPhone": "Ei vielä tässä puhelimessa",
       "getting": "Haetaan kieltä {{language}} tähän puhelimeen",
       "chipLabel": "Sivun kieli: {{language}}. Vaihda kieli",
-      "getFailed": "Kielen {{language}} lataus epäonnistui. Yritä uudelleen."
+      "getFailed": "Kielen {{language}} lataus epäonnistui. Yritä uudelleen.",
+      "shownCloud": "{{language}}, käännetty: Yksityinen pilvi",
+      "shownDevice": "{{language}}, käännetty tässä puhelimessa"
     },
     "languages": {
       "row": "Sivujen kielet",

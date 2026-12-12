@@ -3352,7 +3352,9 @@
       "notOnPhone": "这部手机还没有",
       "getting": "正在为这部手机获取{{language}}",
       "chipLabel": "页面语言：{{language}}。更改语言",
-      "getFailed": "{{language}}未能下载。请重试。"
+      "getFailed": "{{language}}未能下载。请重试。",
+      "shownCloud": "{{language}}，经私有云翻译",
+      "shownDevice": "{{language}}，在这部手机上翻译"
     },
     "languages": {
       "row": "页面语言",

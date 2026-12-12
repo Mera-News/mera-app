@@ -3375,7 +3375,9 @@
       "notOnPhone": "Ikke på denne telefonen ennå",
       "getting": "Henter {{language}} for denne telefonen",
       "chipLabel": "Sidespråk: {{language}}. Endre språk",
-      "getFailed": "{{language}} ble ikke lastet ned. Prøv igjen."
+      "getFailed": "{{language}} ble ikke lastet ned. Prøv igjen.",
+      "shownCloud": "{{language}}, oversatt i Privat sky",
+      "shownDevice": "{{language}}, oversatt på denne telefonen"
     },
     "languages": {
       "row": "Sidespråk",

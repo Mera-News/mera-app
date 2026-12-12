@@ -3378,7 +3378,9 @@
       "notOnPhone": "Nog niet op deze telefoon",
       "getting": "{{language}} wordt voor deze telefoon opgehaald",
       "chipLabel": "Paginataal: {{language}}. Taal wijzigen",
-      "getFailed": "{{language}} is niet gedownload. Probeer opnieuw."
+      "getFailed": "{{language}} is niet gedownload. Probeer opnieuw.",
+      "shownCloud": "{{language}}, vertaald in Privécloud",
+      "shownDevice": "{{language}}, vertaald op deze telefoon"
     },
     "languages": {
       "row": "Paginatalen",

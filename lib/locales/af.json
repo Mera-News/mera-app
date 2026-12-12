@@ -3375,7 +3375,9 @@
       "notOnPhone": "Nog nie op hierdie foon nie",
       "getting": "Kry {{language}} vir hierdie foon",
       "chipLabel": "Bladsytaal: {{language}}. Verander taal",
-      "getFailed": "{{language}} kon nie afgelaai word nie. Probeer weer."
+      "getFailed": "{{language}} kon nie afgelaai word nie. Probeer weer.",
+      "shownCloud": "{{language}}, in Privaat wolk vertaal",
+      "shownDevice": "{{language}}, op hierdie foon vertaal"
     },
     "languages": {
       "row": "Bladsytale",

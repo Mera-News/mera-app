@@ -3375,7 +3375,9 @@
       "notOnPhone": "ఇంకా ఈ ఫోన్‌లో లేదు",
       "getting": "ఈ ఫోన్ కోసం {{language}} పొందుతోంది",
       "chipLabel": "పేజీ భాష: {{language}}. భాష మార్చు",
-      "getFailed": "{{language}} డౌన్‌లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."
+      "getFailed": "{{language}} డౌన్‌లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి.",
+      "shownCloud": "{{language}}, ప్రైవేట్ క్లౌడ్ ద్వారా అనువదించబడింది",
+      "shownDevice": "{{language}}, ఈ ఫోన్‌లో అనువదించబడింది"
     },
     "languages": {
       "row": "పేజీ భాషలు",

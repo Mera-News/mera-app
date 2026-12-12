@@ -3375,7 +3375,9 @@
       "notOnPhone": "ჯერ ამ ტელეფონზე არ არის",
       "getting": "{{language}} მიიღება ამ ტელეფონისთვის",
       "chipLabel": "გვერდის ენა: {{language}}. ენის შეცვლა",
-      "getFailed": "{{language}} არ ჩამოიტვირთა. სცადეთ ხელახლა."
+      "getFailed": "{{language}} არ ჩამოიტვირთა. სცადეთ ხელახლა.",
+      "shownCloud": "{{language}}, თარგმნილია: პირადი ღრუბელი",
+      "shownDevice": "{{language}}, თარგმნილია: ამ ტელეფონზე"
     },
     "languages": {
       "row": "გვერდების ენები",

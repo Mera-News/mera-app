@@ -3449,7 +3449,9 @@
       "notOnPhone": "עדיין לא בטלפון הזה",
       "getting": "מורידים את {{language}} לטלפון הזה",
       "chipLabel": "שפת הדף: {{language}}. שינוי שפה",
-      "getFailed": "{{language}} לא ירדה. נסה שוב."
+      "getFailed": "{{language}} לא ירדה. נסה שוב.",
+      "shownCloud": "{{language}}, תורגם בענן פרטי",
+      "shownDevice": "{{language}}, תורגם במכשיר הזה"
     },
     "languages": {
       "row": "שפות הדף",

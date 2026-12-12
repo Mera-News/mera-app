@@ -3375,7 +3375,9 @@
       "notOnPhone": "Bado haipo kwenye simu hii",
       "getting": "Inapata {{language}} kwa simu hii",
       "chipLabel": "Lugha ya ukurasa: {{language}}. Badilisha lugha",
-      "getFailed": "{{language}} haikupakuliwa. Jaribu tena."
+      "getFailed": "{{language}} haikupakuliwa. Jaribu tena.",
+      "shownCloud": "{{language}}, imetafsiriwa katika Wingu binafsi",
+      "shownDevice": "{{language}}, imetafsiriwa kwenye simu hii"
     },
     "languages": {
       "row": "Lugha za kurasa",

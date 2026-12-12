@@ -3386,7 +3386,9 @@
       "notOnPhone": "Ainda não está neste celular",
       "getting": "Baixando {{language}} para este celular",
       "chipLabel": "Idioma da página: {{language}}. Mudar idioma",
-      "getFailed": "Não foi possível baixar {{language}}. Tente novamente."
+      "getFailed": "Não foi possível baixar {{language}}. Tente novamente.",
+      "shownCloud": "{{language}}, traduzido na Nuvem privada",
+      "shownDevice": "{{language}}, traduzido neste celular"
     },
     "languages": {
       "row": "Idiomas das páginas",

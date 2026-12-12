@@ -3449,7 +3449,9 @@
       "notOnPhone": "Nu este încă pe acest telefon",
       "getting": "Se obține {{language}} pentru acest telefon",
       "chipLabel": "Limba paginii: {{language}}. Schimbă limba",
-      "getFailed": "{{language}} nu s-a descărcat. Încearcă din nou."
+      "getFailed": "{{language}} nu s-a descărcat. Încearcă din nou.",
+      "shownCloud": "{{language}}, tradus în Cloud privat",
+      "shownDevice": "{{language}}, tradus pe acest telefon"
     },
     "languages": {
       "row": "Limbile paginilor",

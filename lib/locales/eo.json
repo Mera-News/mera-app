@@ -3375,7 +3375,9 @@
       "notOnPhone": "Ankoraŭ ne en ĉi tiu telefono",
       "getting": "Akirante {{language}} por ĉi tiu telefono",
       "chipLabel": "Paĝlingvo: {{language}}. Ŝanĝi lingvon",
-      "getFailed": "{{language}} ne elŝutiĝis. Provu denove."
+      "getFailed": "{{language}} ne elŝutiĝis. Provu denove.",
+      "shownCloud": "{{language}}, tradukita en Privata nubo",
+      "shownDevice": "{{language}}, tradukita en ĉi tiu telefono"
     },
     "languages": {
       "row": "Paĝlingvoj",

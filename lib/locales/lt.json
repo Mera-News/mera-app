@@ -3523,7 +3523,9 @@
       "notOnPhone": "Dar nėra šiame telefone",
       "getting": "Diegiama {{language}} šiam telefonui",
       "chipLabel": "Puslapio kalba: {{language}}. Keisti kalbą",
-      "getFailed": "{{language}} neatsisiuntė. Bandykite dar kartą."
+      "getFailed": "{{language}} neatsisiuntė. Bandykite dar kartą.",
+      "shownCloud": "{{language}}, vertimas atliktas: Privatus debesis",
+      "shownDevice": "{{language}}, vertimas atliktas šiame telefone"
     },
     "languages": {
       "row": "Puslapių kalbos",

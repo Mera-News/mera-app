@@ -3449,7 +3449,9 @@
       "notOnPhone": "Šajā tālrunī vēl nav",
       "getting": "Lejupielādē {{language}} šim tālrunim",
       "chipLabel": "Lapas valoda: {{language}}. Mainīt valodu",
-      "getFailed": "{{language}} neizdevās lejupielādēt. Mēģini vēlreiz."
+      "getFailed": "{{language}} neizdevās lejupielādēt. Mēģini vēlreiz.",
+      "shownCloud": "{{language}}, tulkots pakalpojumā Privātais mākonis",
+      "shownDevice": "{{language}}, tulkots šajā tālrunī"
     },
     "languages": {
       "row": "Lapu valodas",

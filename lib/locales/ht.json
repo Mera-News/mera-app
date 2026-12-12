@@ -3375,7 +3375,9 @@
       "notOnPhone": "Poko sou telefòn sa a",
       "getting": "Ap jwenn {{language}} pou telefòn sa a",
       "chipLabel": "Lang paj la: {{language}}. Chanje lang",
-      "getFailed": "{{language}} pa telechaje. Eseye ankò."
+      "getFailed": "{{language}} pa telechaje. Eseye ankò.",
+      "shownCloud": "{{language}}, tradwi nan Nwaj prive",
+      "shownDevice": "{{language}}, tradwi sou telefòn sa a"
     },
     "languages": {
       "row": "Lang paj yo",

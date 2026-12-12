@@ -3375,7 +3375,9 @@
       "notOnPhone": "Wala pa sa phone na ito",
       "getting": "Kinukuha ang {{language}} para sa phone na ito",
       "chipLabel": "Wika ng pahina: {{language}}. Baguhin ang wika",
-      "getFailed": "Hindi na-download ang {{language}}. Subukan ulit."
+      "getFailed": "Hindi na-download ang {{language}}. Subukan ulit.",
+      "shownCloud": "{{language}}, isinalin sa Pribadong cloud",
+      "shownDevice": "{{language}}, isinalin sa telepono na ito"
     },
     "languages": {
       "row": "Mga wika ng pahina",

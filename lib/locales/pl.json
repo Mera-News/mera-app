@@ -3530,7 +3530,9 @@
       "notOnPhone": "Nie ma jeszcze na tym telefonie",
       "getting": "Pobieranie {{language}} na ten telefon",
       "chipLabel": "Język strony: {{language}}. Zmień język",
-      "getFailed": "Nie udało się pobrać {{language}}. Spróbuj ponownie."
+      "getFailed": "Nie udało się pobrać {{language}}. Spróbuj ponownie.",
+      "shownCloud": "{{language}}, przetłumaczone przez: Prywatna chmura",
+      "shownDevice": "{{language}}, przetłumaczone na tym telefonie"
     },
     "languages": {
       "row": "Języki stron",

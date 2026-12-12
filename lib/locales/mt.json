@@ -3597,7 +3597,9 @@
       "notOnPhone": "Għadu mhux fuq dan it-telefon",
       "getting": "Qed jiġi mniżżel {{language}} għal dan it-telefon",
       "chipLabel": "Lingwa tal-paġna: {{language}}. Ibdel il-lingwa",
-      "getFailed": "{{language}} ma nizzlitx. Erġa' pprova."
+      "getFailed": "{{language}} ma nizzlitx. Erġa' pprova.",
+      "shownCloud": "{{language}}, ittradott f'Cloud privat",
+      "shownDevice": "{{language}}, ittradott fuq dan it-telefon"
     },
     "languages": {
       "row": "Lingwi tal-paġni",

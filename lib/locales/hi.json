@@ -3380,7 +3380,9 @@
       "notOnPhone": "अभी इस फ़ोन पर नहीं",
       "getting": "इस फ़ोन के लिए {{language}} डाउनलोड हो रहा है",
       "chipLabel": "पेज की भाषा: {{language}}। भाषा बदलें",
-      "getFailed": "{{language}} डाउनलोड नहीं हो सका। फिर से कोशिश करें।"
+      "getFailed": "{{language}} डाउनलोड नहीं हो सका। फिर से कोशिश करें।",
+      "shownCloud": "{{language}}, प्राइवेट क्लाउड में अनुवादित",
+      "shownDevice": "{{language}}, इस फ़ोन पर अनुवादित"
     },
     "languages": {
       "row": "पेज की भाषाएं",

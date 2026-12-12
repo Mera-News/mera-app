@@ -21,7 +21,9 @@ export type TranslatorNote =
   | { kind: 'modelReady' }
   | { kind: 'getFailed'; source: string; code: string }
   // Cloud mode: the page did not translate, said once per page.
-  | { kind: 'cloudFailed'; reason: CloudFailReason };
+  | { kind: 'cloudFailed'; reason: CloudFailReason }
+  /** Where this page is translated: the chip shows it, not the stored setting. */
+  | { kind: 'engine'; engine: 'cloud' | 'device' };
 
 /** Cloud nodes per page: the walker sends visible nodes first, so a long page keeps its tail original. */
 export const CLOUD_NODES_PER_PAGE = 400;
@@ -155,6 +157,7 @@ export function createPageTranslator(o: {
       // Cloud: any pair, no model on the phone. The privacy choice is read here, per page.
       if (o.mode === 'cloud' && (await (require('@/lib/llm/on-device-gate') as typeof import('@/lib/llm/on-device-gate')).cloudAllowed())) {
         p.cloud = true;
+        o.onNote({ kind: 'engine', engine: 'cloud' });
         return source;
       }
       if (mlkit) {
@@ -175,10 +178,14 @@ export function createPageTranslator(o: {
           }
           o.onNote({ kind: 'modelReady' });
         }
+        o.onNote({ kind: 'engine', engine: 'device' });
         return source;
       }
       const status = await langPackStatus(nativeCode(source), nativeCode(o.target));
-      if (status === 'installed') return source;
+      if (status === 'installed') {
+        o.onNote({ kind: 'engine', engine: 'device' });
+        return source;
+      }
       if (status === 'downloadable') o.onNote({ kind: 'packMissing', source, target: o.target });
       else o.onNote(Platform.OS === 'ios' && Number(Platform.Version) < 18 ? { kind: 'needsIos18' } : { kind: 'cannotTranslate', source });
       return null;

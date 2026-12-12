@@ -3449,7 +3449,9 @@
       "notOnPhone": "Još nije na ovom telefonu",
       "getting": "Preuzimanje jezika {{language}} za ovaj telefon",
       "chipLabel": "Jezik stranice: {{language}}. Promijeni jezik",
-      "getFailed": "{{language}} se nije preuzeo. Pokušaj ponovno."
+      "getFailed": "{{language}} se nije preuzeo. Pokušaj ponovno.",
+      "shownCloud": "{{language}}, prevedeno: Privatni oblak",
+      "shownDevice": "{{language}}, prevedeno na ovom telefonu"
     },
     "languages": {
       "row": "Jezici stranica",

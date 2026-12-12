@@ -3597,7 +3597,9 @@
       "notOnPhone": "Níl sé ar an bhfón seo fós",
       "getting": "Ag fáil {{language}} don bhfón seo",
       "chipLabel": "Teanga an leathanaigh: {{language}}. Athraigh an teanga",
-      "getFailed": "Níor íoslódáil {{language}}. Bain triail eile as."
+      "getFailed": "Níor íoslódáil {{language}}. Bain triail eile as.",
+      "shownCloud": "{{language}}, aistrithe i Scamall príobháideach",
+      "shownDevice": "{{language}}, aistrithe ar an bhfón seo"
     },
     "languages": {
       "row": "Teangacha leathanaigh",

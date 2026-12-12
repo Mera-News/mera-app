@@ -1,0 +1,482 @@
+{
+  "en": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, translated in Private cloud",
+        "shownDevice": "{{language}}, translated on this phone"
+      }
+    }
+  },
+  "bn": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, প্রাইভেট ক্লাউডে অনূদিত",
+        "shownDevice": "{{language}}, এই ফোনে অনূদিত"
+      }
+    }
+  },
+  "bg": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, преведено в Личен облак",
+        "shownDevice": "{{language}}, преведено на този телефон"
+      }
+    }
+  },
+  "ca": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, traduït al Núvol privat",
+        "shownDevice": "{{language}}, traduït en aquest telèfon"
+      }
+    }
+  },
+  "ar": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}، مترجمة في السحابة الخاصة",
+        "shownDevice": "{{language}}، مترجمة على هذا الهاتف"
+      }
+    }
+  },
+  "af": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, in Privaat wolk vertaal",
+        "shownDevice": "{{language}}, op hierdie foon vertaal"
+      }
+    }
+  },
+  "be": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, перакладзена праз Прыватнае воблака",
+        "shownDevice": "{{language}}, перакладзена на гэтым тэлефоне"
+      }
+    }
+  },
+  "da": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, oversat i Privat sky",
+        "shownDevice": "{{language}}, oversat på denne telefon"
+      }
+    }
+  },
+  "eo": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, tradukita en Privata nubo",
+        "shownDevice": "{{language}}, tradukita en ĉi tiu telefono"
+      }
+    }
+  },
+  "de": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, in Private Cloud übersetzt",
+        "shownDevice": "{{language}}, auf diesem Telefon übersetzt"
+      }
+    }
+  },
+  "el": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, μεταφρασμένο σε Ιδιωτικό cloud",
+        "shownDevice": "{{language}}, μεταφρασμένο σε αυτό το τηλέφωνο"
+      }
+    }
+  },
+  "cy": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, wedi'i gyfieithu yn y Cwmwl preifat",
+        "shownDevice": "{{language}}, wedi'i gyfieithu ar y ffôn hwn"
+      }
+    }
+  },
+  "cs": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, přeloženo přes Soukromý cloud",
+        "shownDevice": "{{language}}, přeloženo v tomto telefonu"
+      }
+    }
+  },
+  "es": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, traducido en Nube privada",
+        "shownDevice": "{{language}}, traducido en este teléfono"
+      }
+    }
+  },
+  "fr": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, traduit dans Cloud privé",
+        "shownDevice": "{{language}}, traduit sur ce téléphone"
+      }
+    }
+  },
+  "fa": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}، ترجمه‌شده در ابر خصوصی",
+        "shownDevice": "{{language}}، ترجمه‌شده روی این تلفن"
+      }
+    }
+  },
+  "fi": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, käännetty: Yksityinen pilvi",
+        "shownDevice": "{{language}}, käännetty tässä puhelimessa"
+      }
+    }
+  },
+  "et": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, tõlgitud kohas Privaatne pilv",
+        "shownDevice": "{{language}}, tõlgitud selles telefonis"
+      }
+    }
+  },
+  "ga": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, aistrithe i Scamall príobháideach",
+        "shownDevice": "{{language}}, aistrithe ar an bhfón seo"
+      }
+    }
+  },
+  "hi": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, प्राइवेट क्लाउड में अनुवादित",
+        "shownDevice": "{{language}}, इस फ़ोन पर अनुवादित"
+      }
+    }
+  },
+  "ht": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, tradwi nan Nwaj prive",
+        "shownDevice": "{{language}}, tradwi sou telefòn sa a"
+      }
+    }
+  },
+  "gl": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, traducido na Nube privada",
+        "shownDevice": "{{language}}, traducido neste teléfono"
+      }
+    }
+  },
+  "he": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, תורגם בענן פרטי",
+        "shownDevice": "{{language}}, תורגם במכשיר הזה"
+      }
+    }
+  },
+  "hr": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, prevedeno: Privatni oblak",
+        "shownDevice": "{{language}}, prevedeno na ovom telefonu"
+      }
+    }
+  },
+  "gu": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, પ્રાઇવેટ ક્લાઉડમાં અનુવાદિત",
+        "shownDevice": "{{language}}, આ ફોન પર અનુવાદિત"
+      }
+    }
+  },
+  "id": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, diterjemahkan di Cloud pribadi",
+        "shownDevice": "{{language}}, diterjemahkan di ponsel ini"
+      }
+    }
+  },
+  "it": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, tradotto in Cloud privato",
+        "shownDevice": "{{language}}, tradotto su questo telefono"
+      }
+    }
+  },
+  "ja": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}、プライベートクラウドで翻訳済み",
+        "shownDevice": "{{language}}、この電話上で翻訳済み"
+      }
+    }
+  },
+  "is": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, þýtt í Einkaský",
+        "shownDevice": "{{language}}, þýtt í þessum síma"
+      }
+    }
+  },
+  "hu": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, fordítva Privát felhő használatával",
+        "shownDevice": "{{language}}, fordítva ezen a telefonon"
+      }
+    }
+  },
+  "ko": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, 프라이빗 클라우드에서 번역됨",
+        "shownDevice": "{{language}}, 이 휴대폰에서 번역됨"
+      }
+    }
+  },
+  "mk": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, преведено во Приватен облак",
+        "shownDevice": "{{language}}, преведено на овој телефон"
+      }
+    }
+  },
+  "lv": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, tulkots pakalpojumā Privātais mākonis",
+        "shownDevice": "{{language}}, tulkots šajā tālrunī"
+      }
+    }
+  },
+  "kn": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, ಖಾಸಗಿ ಕ್ಲೌಡ್‌ನಲ್ಲಿ ಅನುವಾದಿಸಲಾಗಿದೆ",
+        "shownDevice": "{{language}}, ಈ ಫೋನ್‌ನಲ್ಲಿ ಅನುವಾದಿಸಲಾಗಿದೆ"
+      }
+    }
+  },
+  "lt": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, vertimas atliktas: Privatus debesis",
+        "shownDevice": "{{language}}, vertimas atliktas šiame telefone"
+      }
+    }
+  },
+  "mr": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, खासगी क्लाउडमध्ये अनुवादित",
+        "shownDevice": "{{language}}, या फोनवर अनुवादित"
+      }
+    }
+  },
+  "nl": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, vertaald in Privécloud",
+        "shownDevice": "{{language}}, vertaald op deze telefoon"
+      }
+    }
+  },
+  "ms": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, diterjemahkan dalam Awan persendirian",
+        "shownDevice": "{{language}}, diterjemahkan pada telefon ini"
+      }
+    }
+  },
+  "mt": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, ittradott f'Cloud privat",
+        "shownDevice": "{{language}}, ittradott fuq dan it-telefon"
+      }
+    }
+  },
+  "no": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, oversatt i Privat sky",
+        "shownDevice": "{{language}}, oversatt på denne telefonen"
+      }
+    }
+  },
+  "pt-BR": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, traduzido na Nuvem privada",
+        "shownDevice": "{{language}}, traduzido neste celular"
+      }
+    }
+  },
+  "pl": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, przetłumaczone przez: Prywatna chmura",
+        "shownDevice": "{{language}}, przetłumaczone na tym telefonie"
+      }
+    }
+  },
+  "ro": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, tradus în Cloud privat",
+        "shownDevice": "{{language}}, tradus pe acest telefon"
+      }
+    }
+  },
+  "sv": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, översatt i Privat moln",
+        "shownDevice": "{{language}}, översatt på den här telefonen"
+      }
+    }
+  },
+  "sq": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, përkthyer në Cloud privat",
+        "shownDevice": "{{language}}, përkthyer në këtë telefon"
+      }
+    }
+  },
+  "ru": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, переведено через Частное облако",
+        "shownDevice": "{{language}}, переведено на этом телефоне"
+      }
+    }
+  },
+  "sk": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, preložené cez Súkromný cloud",
+        "shownDevice": "{{language}}, preložené v tomto telefóne"
+      }
+    }
+  },
+  "sw": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, imetafsiriwa katika Wingu binafsi",
+        "shownDevice": "{{language}}, imetafsiriwa kwenye simu hii"
+      }
+    }
+  },
+  "tl": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, isinalin sa Pribadong cloud",
+        "shownDevice": "{{language}}, isinalin sa telepono na ito"
+      }
+    }
+  },
+  "th": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, แปลในคลาวด์ส่วนตัว",
+        "shownDevice": "{{language}}, แปลบนโทรศัพท์เครื่องนี้"
+      }
+    }
+  },
+  "te": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, ప్రైవేట్ క్లౌడ్ ద్వారా అనువదించబడింది",
+        "shownDevice": "{{language}}, ఈ ఫోన్‌లో అనువదించబడింది"
+      }
+    }
+  },
+  "tr": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, Özel bulutta çevrildi",
+        "shownDevice": "{{language}}, Bu telefonda çevrildi"
+      }
+    }
+  },
+  "ta": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, தனிப்பட்ட கிளவுட்டில் மொழிபெயர்க்கப்பட்டது",
+        "shownDevice": "{{language}}, இந்த தொலைபேசியில் மொழிபெயர்க்கப்பட்டது"
+      }
+    }
+  },
+  "zh-CN": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}，经私有云翻译",
+        "shownDevice": "{{language}}，在这部手机上翻译"
+      }
+    }
+  },
+  "ur": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}، پرائیویٹ کلاؤڈ میں ترجمہ کیا گیا",
+        "shownDevice": "{{language}}، اس فون پر ترجمہ کیا گیا"
+      }
+    }
+  },
+  "zh-TW": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}，已透過私有雲翻譯",
+        "shownDevice": "{{language}}，已在這支手機上翻譯"
+      }
+    }
+  },
+  "vi": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, được dịch trong Đám mây riêng",
+        "shownDevice": "{{language}}, được dịch trên điện thoại này"
+      }
+    }
+  },
+  "uk": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, перекладено: Приватна хмара",
+        "shownDevice": "{{language}}, перекладено на цьому телефоні"
+      }
+    }
+  },
+  "sl": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, prevedeno: Zasebni oblak",
+        "shownDevice": "{{language}}, prevedeno: V tem telefonu"
+      }
+    }
+  },
+  "ka": {
+    "browser": {
+      "lang": {
+        "shownCloud": "{{language}}, თარგმნილია: პირადი ღრუბელი",
+        "shownDevice": "{{language}}, თარგმნილია: ამ ტელეფონზე"
+      }
+    }
+  }
+}

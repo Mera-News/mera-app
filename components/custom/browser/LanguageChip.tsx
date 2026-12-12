@@ -1,6 +1,7 @@
 // The top bar's language chip: the page's language, or the one it is shown in. It glows crimson while
 // a translation is shown, pulses blue with the bar's sweep while one is made (Lite too, owner; only
-// Reduce Motion stills it), and spins while a language is fetched.
+// Reduce Motion stills it), and spins while a language is fetched. While lit it leads with where the
+// page is translated: a cloud for Private cloud, a phone for this phone.
 
 import { Text } from '@/components/ui/text';
 import { systemReduceMotion, useMotionAllowed } from '@/lib/motion-gate';
@@ -15,11 +16,13 @@ export interface LanguageChipProps {
   name: string;
   /** The page's own language, which stays true whatever the chip shows. */
   pageName: string;
+  /** Where this page was translated, as the translator decided it, not the stored setting. */
+  engine: 'cloud' | 'device';
   expanded: boolean;
   onPress: () => void;
 }
 
-const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, expanded, onPress }) => {
+const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, engine, expanded, onPress }) => {
   const { t } = useTranslation();
   const colors = useColors();
   const moves = useMotionAllowed();
@@ -49,7 +52,9 @@ const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, e
       testID="browser-lang-chip"
       accessibilityRole="button"
       accessibilityLabel={t('browser.lang.chipLabel', { language: pageName })}
-      accessibilityValue={mode === 'original' ? undefined : { text: name }}
+      accessibilityValue={
+        mode === 'original' ? undefined : { text: mode === 'translated' ? t(engine === 'cloud' ? 'browser.lang.shownCloud' : 'browser.lang.shownDevice', { language: name }) : name }
+      }
       accessibilityState={{ expanded, busy: mode === 'translating' || mode === 'getting' }}
       onPress={onPress}
       style={{ minHeight: 44, justifyContent: 'center', flexShrink: 0, maxWidth: 150 }}
@@ -72,7 +77,7 @@ const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, e
           // On Lite nothing loops: a still glyph, and the status line carries the state.
           moves ? <ActivityIndicator size="small" color={colors.ink2} style={{ transform: [{ scale: 0.7 }] }} /> : <MaterialIcons name="file-download" size={12} color={colors.ink2} />
         ) : null}
-        {lit ? <MaterialIcons name="auto-awesome" size={12} color={colors.ink} /> : null}
+        {lit ? <MaterialIcons testID={`browser-lang-engine-${engine}`} name={engine === 'cloud' ? 'cloud' : 'smartphone'} size={12} color={colors.ink} /> : null}
         <Text numberOfLines={1} style={{ flexShrink: 1, color: lit ? colors.ink : colors.ink2, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
           {name}
         </Text>

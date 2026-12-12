@@ -3375,7 +3375,9 @@
       "notOnPhone": "Все още не е в този телефон",
       "getting": "Вземане на {{language}} за този телефон",
       "chipLabel": "Език на страницата: {{language}}. Смени езика",
-      "getFailed": "{{language}} не се изтегли. Опитай отново."
+      "getFailed": "{{language}} не се изтегли. Опитай отново.",
+      "shownCloud": "{{language}}, преведено в Личен облак",
+      "shownDevice": "{{language}}, преведено на този телефон"
     },
     "languages": {
       "row": "Езици на страниците",

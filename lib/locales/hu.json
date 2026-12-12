@@ -3375,7 +3375,9 @@
       "notOnPhone": "Még nincs ezen a telefonon",
       "getting": "{{language}} letöltése ehhez a telefonhoz",
       "chipLabel": "Oldal nyelve: {{language}}. Nyelv módosítása",
-      "getFailed": "A {{language}} nyelv nem töltődött le. Próbáld újra."
+      "getFailed": "A {{language}} nyelv nem töltődött le. Próbáld újra.",
+      "shownCloud": "{{language}}, fordítva Privát felhő használatával",
+      "shownDevice": "{{language}}, fordítva ezen a telefonon"
     },
     "languages": {
       "row": "Oldalnyelvek",

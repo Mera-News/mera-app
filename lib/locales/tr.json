@@ -3380,7 +3380,9 @@
       "notOnPhone": "Bu telefonda henüz yok",
       "getting": "{{language}} bu telefon için indiriliyor",
       "chipLabel": "Sayfa dili: {{language}}. Dili değiştir",
-      "getFailed": "{{language}} indirilemedi. Tekrar dene."
+      "getFailed": "{{language}} indirilemedi. Tekrar dene.",
+      "shownCloud": "{{language}}, Özel bulutta çevrildi",
+      "shownDevice": "{{language}}, Bu telefonda çevrildi"
     },
     "languages": {
       "row": "Sayfa dilleri",

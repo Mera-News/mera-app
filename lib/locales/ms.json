@@ -3301,7 +3301,9 @@
       "notOnPhone": "Belum ada pada telefon ini",
       "getting": "Mendapatkan {{language}} untuk telefon ini",
       "chipLabel": "Bahasa halaman: {{language}}. Tukar bahasa",
-      "getFailed": "{{language}} tidak dimuat turun. Cuba lagi."
+      "getFailed": "{{language}} tidak dimuat turun. Cuba lagi.",
+      "shownCloud": "{{language}}, diterjemahkan dalam Awan persendirian",
+      "shownDevice": "{{language}}, diterjemahkan pada telefon ini"
     },
     "languages": {
       "row": "Bahasa halaman",

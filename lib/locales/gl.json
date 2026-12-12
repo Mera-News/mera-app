@@ -3449,7 +3449,9 @@
       "notOnPhone": "Aínda non está neste teléfono",
       "getting": "Descargando {{language}} para este teléfono",
       "chipLabel": "Idioma da páxina: {{language}}. Cambiar idioma",
-      "getFailed": "Non se descargou {{language}}. Tenta de novo."
+      "getFailed": "Non se descargou {{language}}. Tenta de novo.",
+      "shownCloud": "{{language}}, traducido na Nube privada",
+      "shownDevice": "{{language}}, traducido neste teléfono"
     },
     "languages": {
       "row": "Idiomas das páxinas",
