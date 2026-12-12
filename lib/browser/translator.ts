@@ -171,7 +171,8 @@ export function createPageTranslator(o: {
       epoch = bumpPageEpoch(); // a new page supersedes every batch still waiting
       page = freshPage();
       const p = page;
-      const raw = (sameUrl(info.url, o.articleUrl) ? o.sourceHint : null) ?? info.declaredLanguage ?? (await detectLanguage(info.sample));
+      // The page's text before its declared lang: site templates often declare "en" over other languages.
+      const raw = (sameUrl(info.url, o.articleUrl) ? o.sourceHint : null) ?? (await detectLanguage(info.sample)) ?? info.declaredLanguage;
       const source = raw ? (canonicalizeLanguageCode(raw) ?? raw) : null;
       if (!source) {
         o.onNote({ kind: 'cannotTranslate' });

@@ -29,13 +29,23 @@ describe('resolveSource', () => {
     expect(await make({ sourceHint: 'fr' }).tr.resolveSource(page({ declaredLanguage: 'de' }))).toBe('fr');
   });
 
-  it('uses the declared language on any other page, then detection', async () => {
+  it('detects the language on any other page, and falls back to the declared one only when detection cannot say', async () => {
     const { tr } = make({ sourceHint: 'fr' });
-    expect(await tr.resolveSource(page({ url: 'https://pub.com/other', declaredLanguage: 'es-MX' }))).toBe('es');
     expect(await tr.resolveSource(page({ url: 'https://pub.com/other' }))).toBe('de');
+    detect.mockResolvedValue(null);
+    expect(await tr.resolveSource(page({ url: 'https://pub.com/other', declaredLanguage: 'es-MX' }))).toBe('es');
+  });
+
+  // A Marathi site whose template declares <html lang="en"> (m.tarunbharat.com) was skipped as English.
+  it('does not trust a declared language the page text contradicts', async () => {
+    detect.mockResolvedValue('mr');
+    const sample = 'Breaking गोवा-महाराष्ट्र प्रवासाला आधुनिक बससेवेची जोड Tarun Bharat Portal NEXT Advertisement';
+    expect(await make().tr.resolveSource(page({ url: 'https://m.pub.com/x', declaredLanguage: 'en', sample }))).toBe('mr');
+    expect(detect).toHaveBeenCalledWith(sample);
   });
 
   it('leaves a page already in the app language alone, silently', async () => {
+    detect.mockResolvedValue(null);
     const { tr, notes } = make();
     expect(await tr.resolveSource(page({ declaredLanguage: 'en-GB' }))).toBe('en'); // the module skips it, and needs the source for the chip
     expect(notes).toEqual([]);
@@ -67,6 +77,7 @@ describe('resolveSource', () => {
   });
 
   it('asks the pack gate with bare codes on Android, so zh-Hans is not "unsupported"', async () => {
+    detect.mockResolvedValue(null);
     const was = Platform.OS;
     (Platform as { OS: string }).OS = 'android';
     try {
