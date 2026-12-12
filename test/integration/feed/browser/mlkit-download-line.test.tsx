@@ -65,7 +65,7 @@ jest.mock('mera-news-browser', () => {
 
 const view = () => (require('mera-news-browser') as any).__view as { props: any; mounts: number };
 const PAGE = { url: 'https://pub.com/story', declaredLanguage: 'fr', sample: 'Bonjour' };
-const mount = () => renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
+const mount = () => renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" />);
 
 // The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
 jest.mock('react-native-screens', () => ({ FullWindowOverlay: ({ children }: { children?: unknown }) => children }));

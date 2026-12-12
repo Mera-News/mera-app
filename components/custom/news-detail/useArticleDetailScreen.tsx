@@ -31,7 +31,7 @@ import { useRelatedSortStore } from '@/lib/stores/related-sort-store';
 import { secureUrlOrNull } from '@/lib/algorithms/secure-url';
 import { useAiAccess } from '@/lib/stores/subscription-store';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
-import { openPublisherSite, pageNeedsTranslation } from '@/lib/browser/open-site';
+import { openPublisherSite } from '@/lib/browser/open-site';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStoredFactCheck } from '@/lib/fact-check/use-stored-fact-check';
@@ -432,7 +432,6 @@ export function useArticleDetailScreen({
                 url,
                 publicationName: article?.publicationSource?.publication_name,
                 sourceLanguage: article?.original_language_code,
-                translate: pageNeedsTranslation(article?.original_language_code),
             });
         } catch (err) {
             logger.captureException(err, {

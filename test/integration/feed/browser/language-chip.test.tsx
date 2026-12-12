@@ -63,7 +63,7 @@ const view = () => (require('mera-news-browser') as any).__view as { props: any;
 const PACKS: Record<string, string> = { en: 'installed', de: 'installed', es: 'downloadable', hi: 'downloadable' };
 const labels = () => screen.getAllByRole('radio').map((r) => r.props.accessibilityLabel);
 
-const mount = () => renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
+const mount = () => renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" />);
 const state = async (e: { state: string; source?: string; target: string }) => {
   await waitFor(() => expect(view().props).not.toBeNull());
   await act(async () => view().props.onTranslationState(e));
@@ -464,6 +464,17 @@ describe('cloud mode', () => {
     await act(async () => fireEvent.press(screen.getByTestId('browser-lang-hi')));
     await waitFor(() => expect(view().props.translation.target).toBe('hi'));
     expect(prepare).not.toHaveBeenCalled();
+  });
+
+  // Owner: any page in the browser can be shown in any language, wherever it was opened from.
+  it('offers every language on a page already in the app language, opened from anywhere', async () => {
+    await renderInModal(<BrowserScreen url="https://pub.com/about" />);
+    await loadPage('https://pub.com/about', 'en');
+    expect(cloud()).not.toHaveBeenCalled();
+    await open();
+    expect(labels()).toContain('Deutsch');
+    await act(async () => fireEvent.press(screen.getByTestId('browser-lang-de')));
+    await waitFor(() => expect(view().props.translation).toMatchObject({ target: 'de', enabled: true }));
   });
 
   // Between a new page's navigation and its language reaching the host, the old page's chip used to stay

@@ -36,14 +36,13 @@ describe('openPublisherSite', () => {
   it('opens the route with the referrer and resolves when the browser closes', async () => {
     available.mockReturnValue(true);
     let done = false;
-    const opened = openPublisherSite({ url: 'https://publisher.com/s', publicationName: 'The Pub', sourceLanguage: 'de', translate: true, purpose: 'subscribe', medium: 'subscription' }).then(() => (done = true));
+    const opened = openPublisherSite({ url: 'https://publisher.com/s', publicationName: 'The Pub', sourceLanguage: 'de', purpose: 'subscribe', medium: 'subscription' }).then(() => (done = true));
     const call = (router.push as jest.Mock).mock.calls[0][0];
     expect(call.pathname).toBe('/logged-in/browser');
     expect(call.params).toMatchObject({
       url: 'https://publisher.com/s?utm_source=mera.news&utm_medium=subscription',
       publicationName: 'The Pub',
       sourceLanguage: 'de',
-      translate: '1',
       purpose: 'subscribe',
     });
     await Promise.resolve();

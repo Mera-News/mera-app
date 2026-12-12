@@ -57,7 +57,7 @@ const view = () => (require('mera-news-browser') as any).__view as { props: any;
 const PAGE = { url: 'https://pub.com/story', declaredLanguage: 'fr', sample: 'Bonjour' };
 
 const mountWithMissingPack = async () => {
-  await renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" translate="1" />);
+  await renderInModal(<BrowserScreen url="https://pub.com/story" publicationName="The Pub" sourceLanguage="fr" />);
   await waitFor(() => expect(view().props).not.toBeNull());
   await act(async () => {
     expect(await view().props.translation.resolveSource(PAGE)).toBeNull();

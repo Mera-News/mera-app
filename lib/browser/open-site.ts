@@ -41,7 +41,6 @@ export interface OpenSiteOptions {
   /** Third-party pages (fact-check sources) carry no Mera referrer. */
   noReferrer?: boolean;
   sourceLanguage?: string | null;
-  translate?: boolean;
   /** A subscribe page keeps its data provisionally until the tab closes. */
   purpose?: 'read' | 'subscribe';
 }
@@ -61,7 +60,6 @@ export async function openPublisherSite(o: OpenSiteOptions): Promise<void> {
     const params: Record<string, string> = { url, requestId };
     if (o.publicationName) params.publicationName = o.publicationName;
     if (o.sourceLanguage) params.sourceLanguage = o.sourceLanguage;
-    if (o.translate) params.translate = '1';
     if (o.purpose) params.purpose = o.purpose;
     router.push({ pathname: '/logged-in/browser', params });
   });

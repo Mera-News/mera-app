@@ -31,7 +31,6 @@ export interface BrowserParams {
   url: string;
   publicationName?: string;
   sourceLanguage?: string;
-  translate?: string;
   purpose?: string;
   requestId?: string;
 }
@@ -195,7 +194,7 @@ export function useBrowserScreen(p: BrowserParams) {
   onNoteRef.current = onNote;
   const translation = useMemo(
     () =>
-      p.translate === '1' && setup
+      setup
         ? createPageTranslator({
             target,
             appLanguage,

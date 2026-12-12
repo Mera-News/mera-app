@@ -8,7 +8,6 @@ export default function BrowserRoute() {
     url?: string;
     publicationName?: string;
     sourceLanguage?: string;
-    translate?: string;
     purpose?: string;
     requestId?: string;
   }>();

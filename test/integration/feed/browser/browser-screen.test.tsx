@@ -44,7 +44,7 @@ jest.mock('mera-news-browser', () => {
 const viewHandle = () => (require('mera-news-browser') as any).__view.handle;
 const viewProps = () => (require('mera-news-browser') as any).__view.props;
 const mount = async () =>
-  await renderInModal(<BrowserScreen url="https://pub.com/story?x=1" publicationName="The Pub" sourceLanguage="de" translate="1" />);
+  await renderInModal(<BrowserScreen url="https://pub.com/story?x=1" publicationName="The Pub" sourceLanguage="de" />);
 
 jest.mock('@/components/custom/toast/ToastDeck', () => ({ __esModule: true, default: () => require('react').createElement(require('react-native').View, { testID: 'toast-deck' }) }));
 // The browser screen hosts the toast deck; the real package pulls a native spec jest cannot parse.
