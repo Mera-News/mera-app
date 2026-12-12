@@ -976,7 +976,7 @@
     "thisPhoneValue": "Aquest telèfon: {{value}}",
     "checkMet": "complert",
     "checkNotMet": "no complert",
-    "helpModesCloud": "Núvol privat: Mera AI funciona en servidors segurs i xifrats, així que Mera no pot llegir les teves dades. El teu pla determina quanta lectura fa Mera cada dia.",
+    "helpModesCloud": "Núvol privat: Mera AI funciona en servidors segurs i xifrats, així que Mera no pot llegir les teves dades. El teu pla determina quanta lectura fa Mera cada dia. El text de les pàgines que tradueixes al navegador també hi va.",
     "helpModesPhone": "En aquest telèfon: Mera AI funciona al teu telèfon i la lectura és il·limitada. Les notícies encara arriben dels servidors de Mera. Això està en beta.",
     "helpModesVerify": "La verificació d'atestació comprova la signatura d'Intel a l'informe del núvol, i que les teves dades estiguin xifrades amb la clau que hi ha en aquest informe.",
     "attestationCheckDeployedSoftware": "El proxy coincideix amb la configuració pública de NEAR",
@@ -3393,7 +3393,10 @@
       "popupBlocked": "S'ha bloquejat una finestra emergent",
       "googleHandoff": "L'inici de sessió de Google s'obre al navegador. És possible que hagis d'iniciar sessió de nou aquí.",
       "loadError": "Aquesta pàgina no s'ha carregat.",
-      "retry": "Torna-ho a provar"
+      "retry": "Torna-ho a provar",
+      "cloudFailed": "Aquesta pàgina no s'ha pogut traduir.",
+      "cloudOffline": "Ets fora de línia. Es mostra l'original.",
+      "cloudBusy": "La traducció està ocupada. Torna-ho a provar aviat."
     },
     "resume": {
       "prompt": "Has acabat de subscriure't?",
@@ -3434,7 +3437,9 @@
       "protectMotion": "Bloqueja els sensors de moviment",
       "protectAsk": "Pregunta abans que una pàgina obri una altra aplicació",
       "protectDialogs": "Limita els missatges repetits de les pàgines",
-      "protectHttps": "Usa sempre connexions segures"
+      "protectHttps": "Usa sempre connexions segures",
+      "cloudTranslate": "Tradueix les pàgines a Núvol privat",
+      "cloudTranslateOnPhoneA11y": "Tradueix les pàgines a Núvol privat, desactivat, usa En aquest telèfon"
     },
     "lang": {
       "title": "Mostra aquesta pàgina en",

@@ -1046,7 +1046,7 @@
     "thisPhoneValue": "Dan it-telefon: {{value}}",
     "checkMet": "sodisfatt",
     "checkNotMet": "mhux sodisfatt",
-    "helpModesCloud": "Private cloud: Mera AI taħdem fuq servers sikuri, kriptat, għalhekk Mera ma tistax taqra d-data tiegħek. Il-pjan tiegħek jiddetermina kemm Mera taqra kuljum.",
+    "helpModesCloud": "Private cloud: Mera AI taħdem fuq servers sikuri, kriptat, għalhekk Mera ma tistax taqra d-data tiegħek. Il-pjan tiegħek jiddetermina kemm Mera taqra kuljum. It-test mill-paġni li tittraduċi fil-browser jintbagħat ukoll hemm.",
     "helpModesPhone": "Fuq dan it-telefon: Mera AI taħdem fuq it-telefon tiegħek, u l-qari huwa bla limitu. L-aħbarijiet għadhom ejjin mis-servers ta' Mera. Dan qed fil-Beta.",
     "helpModesVerify": "Ivverifika l-attestazzjoni jiċċekkja l-firma ta' Intel fuq ir-rapport tal-cloud, u li d-data tiegħek hija kriptata għall-ċavetta f'dak ir-rapport.",
     "attestationCheckDeployedSoftware": "Proxy jaqbel mal-konfigurazzjoni pubblika ta' NEAR",
@@ -3541,7 +3541,10 @@
       "popupBlocked": "Imblukkajt pop-up",
       "googleHandoff": "Id-dħul bil-Google jiftaħ fil-browser tiegħek. Jista' jkun li jkollok bżonn tidħol mill-ġdid hawn.",
       "loadError": "Din il-paġna ma indafitx.",
-      "retry": "Erġa' pprova"
+      "retry": "Erġa' pprova",
+      "cloudFailed": "Din il-paġna ma setgħetx tiġi tradotta.",
+      "cloudOffline": "Int offline. Qed nurVi l-oriġinali.",
+      "cloudBusy": "It-traduzzjoni hija okkupata. Erġa' pprova ftit wara."
     },
     "resume": {
       "prompt": "Lestejt l-abbonament?",
@@ -3582,7 +3585,9 @@
       "protectMotion": "Iblokka s-sensuri tal-moviment",
       "protectAsk": "Staqsi qabel ma paġna tiftaħ app oħra",
       "protectDialogs": "Illimita l-messaġġi ripetuti tal-paġna",
-      "protectHttps": "Uża dejjem konnessjonijiet sigura"
+      "protectHttps": "Uża dejjem konnessjonijiet sigura",
+      "cloudTranslate": "Ittraduċi l-paġni fil-Cloud privat",
+      "cloudTranslateOnPhoneA11y": "Ittraduċi l-paġni fil-Cloud privat, mitfi, juża Fuq dan it-telefon"
     },
     "lang": {
       "title": "Uri din il-paġna bil-",

@@ -1011,7 +1011,7 @@
     "thisPhoneValue": "Tento telefón: {{value}}",
     "checkMet": "splnené",
     "checkNotMet": "nesplnené",
-    "helpModesCloud": "Súkromný cloud: Mera AI beží na zabezpečených serveroch, zašifrovane, takže Mera nedokáže čítať vaše údaje. Váš plán určuje, koľko Mera číta denne.",
+    "helpModesCloud": "Súkromný cloud: Mera AI beží na zabezpečených serveroch, zašifrovane, takže Mera nedokáže čítať vaše údaje. Váš plán určuje, koľko Mera číta denne. Text zo stránok, ktoré prekladáte v prehliadači, sa tam posiela tiež.",
     "helpModesPhone": "Na tomto telefóne: Mera AI beží vo vašom telefóne a čítanie je neobmedzené. Správy stále prichádzajú zo serverov Mera. Toto je v beta verzii.",
     "helpModesVerify": "Overenie atestácie kontroluje podpis Intel na správe cloudu a to, že vaše údaje sú zašifrované kľúčom v tejto správe.",
     "attestationCheckDeployedSoftware": "Proxy zodpovedá verejnej konfigurácii NEAR",
@@ -3467,7 +3467,10 @@
       "popupBlocked": "Vyskakovacie okno bolo zablokované",
       "googleHandoff": "Prihlásenie cez Google sa otvorí vo vašom prehliadači. Možno sa tu budete musieť znova prihlásiť.",
       "loadError": "Stránka sa nenačítala.",
-      "retry": "Skúsiť znova"
+      "retry": "Skúsiť znova",
+      "cloudFailed": "Túto stránku sa nepodarilo preložiť.",
+      "cloudOffline": "Ste offline. Zobrazuje sa originál.",
+      "cloudBusy": "Preklad je teraz vyťažený. Skúste to čoskoro znova."
     },
     "resume": {
       "prompt": "Dokončili ste prihlásenie na odber?",
@@ -3508,7 +3511,9 @@
       "protectMotion": "Blokovať senzory pohybu",
       "protectAsk": "Pýtať sa, kým stránka otvorí inú aplikáciu",
       "protectDialogs": "Obmedziť opakované správy stránky",
-      "protectHttps": "Vždy používať zabezpečené pripojenie"
+      "protectHttps": "Vždy používať zabezpečené pripojenie",
+      "cloudTranslate": "Prekladať stránky: Súkromný cloud",
+      "cloudTranslateOnPhoneA11y": "Prekladať stránky: Súkromný cloud, vypnuté, používa V tomto telefóne"
     },
     "lang": {
       "title": "Zobraziť túto stránku v jazyku",

@@ -941,7 +941,7 @@
     "thisPhoneValue": "Den här telefonen: {{value}}",
     "checkMet": "uppfylld",
     "checkNotMet": "inte uppfylld",
-    "helpModesCloud": "Privat moln: Mera AI körs på säkra servrar, krypterat, så Mera kan inte läsa dina data. Din plan avgör hur mycket Mera läser varje dag.",
+    "helpModesCloud": "Privat moln: Mera AI körs på säkra servrar, krypterat, så Mera kan inte läsa dina data. Din plan avgör hur mycket Mera läser varje dag. Text från sidor du översätter i webbläsaren skickas dit också.",
     "helpModesPhone": "På den här telefonen: Mera AI körs i din telefon, och läsningen är obegränsad. Nyheterna kommer fortfarande från Meras servrar. Detta är i beta.",
     "helpModesVerify": "Verifiera attestering kontrollerar Intels signatur på molnets rapport, och att dina data är krypterade till nyckeln i den rapporten.",
     "attestationCheckDeployedSoftware": "Proxyn matchar NEARs publika konfiguration",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Blockerade en popup-ruta",
       "googleHandoff": "Google-inloggningen öppnas i din webbläsare. Du kan behöva logga in igen här.",
       "loadError": "Sidan lästes inte in.",
-      "retry": "Försök igen"
+      "retry": "Försök igen",
+      "cloudFailed": "Sidan gick inte att översätta.",
+      "cloudOffline": "Du är offline. Visar originalet.",
+      "cloudBusy": "Översättningen är upptagen. Försök igen snart."
     },
     "resume": {
       "prompt": "Klar med prenumerationen?",
@@ -3360,7 +3363,9 @@
       "protectMotion": "Blockera rörelsesensorer",
       "protectAsk": "Fråga innan en sida öppnar en annan app",
       "protectDialogs": "Begränsa upprepade meddelanden från sidor",
-      "protectHttps": "Använd alltid säkra anslutningar"
+      "protectHttps": "Använd alltid säkra anslutningar",
+      "cloudTranslate": "Översätt sidor i Privat moln",
+      "cloudTranslateOnPhoneA11y": "Översätt sidor i Privat moln, av, använder På den här telefonen"
     },
     "lang": {
       "title": "Visa den här sidan på",

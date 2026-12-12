@@ -976,7 +976,7 @@
     "thisPhoneValue": "Šis tālrunis: {{value}}",
     "checkMet": "izpildīts",
     "checkNotMet": "nav izpildīts",
-    "helpModesCloud": "Private cloud: Mera AI darbojas drošos serveros, šifrēts, tāpēc Mera nevar lasīt tavus datus. Tavs plāns nosaka, cik daudz Mera lasa katru dienu.",
+    "helpModesCloud": "Private cloud: Mera AI darbojas drošos serveros, šifrēts, tāpēc Mera nevar lasīt tavus datus. Tavs plāns nosaka, cik daudz Mera lasa katru dienu. Arī teksts no lapām, ko tulko pārlūkprogrammā, nonāk tur.",
     "helpModesPhone": "Šajā tālrunī: Mera AI darbojas tavā tālrunī, un lasīšana ir neierobežota. Ziņas joprojām nāk no Mera serveriem. Šī funkcija ir beta versijā.",
     "helpModesVerify": "Pārbaudīt attestāciju pārbauda Intel parakstu uz mākoņa pārskata un to, ka tavi dati ir šifrēti ar atslēgu, kas ir šajā pārskatā.",
     "attestationCheckDeployedSoftware": "Starpniekserveris atbilst NEAR publiskajai konfigurācijai",
@@ -3393,7 +3393,10 @@
       "popupBlocked": "Bloķēts uznirstošais logs",
       "googleHandoff": "Google pierakstīšanās tiek atvērta pārlūkprogrammā. Iespējams, šeit būs jāpierakstās vēlreiz.",
       "loadError": "Šī lapa neielādējās.",
-      "retry": "Mēģināt vēlreiz"
+      "retry": "Mēģināt vēlreiz",
+      "cloudFailed": "Šo lapu nevarēja tulkot.",
+      "cloudOffline": "Nav savienojuma. Rādām oriģinālu.",
+      "cloudBusy": "Tulkotājs šobrīd ir aizņemts. Mēģini drīz vēlreiz."
     },
     "resume": {
       "prompt": "Vai abonēšana ir pabeigta?",
@@ -3434,7 +3437,9 @@
       "protectMotion": "Bloķēt kustību sensorus",
       "protectAsk": "Jautāt, pirms lapa atver citu lietotni",
       "protectDialogs": "Ierobežot atkārtotus lapas ziņojumus",
-      "protectHttps": "Vienmēr izmantot drošus savienojumus"
+      "protectHttps": "Vienmēr izmantot drošus savienojumus",
+      "cloudTranslate": "Lapu tulkošana: Privātais mākonis",
+      "cloudTranslateOnPhoneA11y": "Lapu tulkošana: Privātais mākonis, izslēgts, izmanto Šajā tālrunī"
     },
     "lang": {
       "title": "Rādīt šo lapu valodā",

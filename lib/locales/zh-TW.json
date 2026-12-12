@@ -576,7 +576,7 @@
     "thisPhoneValue": "這支手機：{{value}}",
     "checkMet": "符合",
     "checkNotMet": "不符合",
-    "helpModesCloud": "私有雲：梅拉 AI 在安全伺服器上加密執行，梅拉無法讀取你的資料。你的方案決定梅拉每天讀取多少內容。",
+    "helpModesCloud": "私有雲：梅拉 AI 在安全伺服器上加密執行，梅拉無法讀取你的資料。你的方案決定梅拉每天讀取多少內容。你在瀏覽器中翻譯的網頁文字也會傳送到那裡。",
     "helpModesPhone": "在這支手機上：梅拉 AI 在你的手機上執行，閱讀不限量。新聞仍然來自梅拉的伺服器。此功能為測試版。",
     "helpModesVerify": "「驗證認證」會檢查雲端的認證報告是否有Intel的簽章，以及你的資料是否已加密到該報告中的金鑰。",
     "attestationGpuNotice": "NVIDIA的簽署結果顯示，真正的NVIDIA GPU回應了這項檢查。它不能證明這些GPU連接到安全硬體。",
@@ -3296,7 +3296,10 @@
       "popupBlocked": "已封鎖一個彈出視窗",
       "googleHandoff": "Google 登入會在你的瀏覽器中開啟。你可能需要在這裡重新登入。",
       "loadError": "這個頁面無法載入。",
-      "retry": "再試一次"
+      "retry": "再試一次",
+      "cloudFailed": "這個頁面無法翻譯。",
+      "cloudOffline": "你目前離線，正在顯示原文。",
+      "cloudBusy": "翻譯服務目前忙碌，請稍後再試。"
     },
     "resume": {
       "prompt": "完成訂閱了嗎？",
@@ -3337,7 +3340,9 @@
       "protectMotion": "封鎖動作感應器",
       "protectAsk": "網頁要開啟其他應用程式前先詢問",
       "protectDialogs": "限制網頁重複顯示訊息",
-      "protectHttps": "一律使用安全連線"
+      "protectHttps": "一律使用安全連線",
+      "cloudTranslate": "使用私有雲翻譯網頁",
+      "cloudTranslateOnPhoneA11y": "使用私有雲翻譯網頁，已關閉，改為在這支手機上執行"
     },
     "lang": {
       "title": "以下列語言顯示此頁面",

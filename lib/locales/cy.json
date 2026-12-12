@@ -1081,7 +1081,7 @@
     "thisPhoneValue": "Y ffôn hwn: {{value}}",
     "checkMet": "wedi'i fodloni",
     "checkNotMet": "heb ei fodloni",
-    "helpModesCloud": "Cwmwl preifat: Mae Mera AI yn rhedeg ar weinyddion diogel, wedi'u hamgryptio, fel na all Mera ddarllen eich data. Mae eich cynllun yn pennu faint mae Mera yn ei ddarllen bob dydd.",
+    "helpModesCloud": "Cwmwl preifat: Mae Mera AI yn rhedeg ar weinyddion diogel, wedi'u hamgryptio, fel na all Mera ddarllen eich data. Mae eich cynllun yn pennu faint mae Mera yn ei ddarllen bob dydd. Mae testun o dudalennau rydych chi'n eu cyfieithu yn y porwr yn mynd yno hefyd.",
     "helpModesPhone": "Ar y ffôn hwn: Mae Mera AI yn rhedeg ar eich ffôn, ac mae darllen yn ddiderfyn. Mae newyddion yn dal i ddod o weinyddion Mera. Mae hyn yn y Beta.",
     "helpModesVerify": "Mae gwirio ardystiad yn gwirio llofnod Intel ar adroddiad y cwmwl, a bod eich data wedi'i amgryptio i'r allwedd yn yr adroddiad hwnnw.",
     "attestationCheckDeployedSoftware": "Mae'r proxy yn cyfateb i gyfluniad cyhoeddus NEAR",
@@ -3615,7 +3615,10 @@
       "popupBlocked": "Rhwystrwyd ffenestr naid",
       "googleHandoff": "Mae mewngofnodi Google yn agor yn eich porwr. Efallai y bydd angen i chi fewngofnodi eto yma.",
       "loadError": "Ni lwythodd y dudalen hon.",
-      "retry": "Rhowch gynnig arall arni"
+      "retry": "Rhowch gynnig arall arni",
+      "cloudFailed": "Ni chyfieithwyd y dudalen hon.",
+      "cloudOffline": "Rwyt ti all-lein. Yn dangos y gwreiddiol.",
+      "cloudBusy": "Mae'r cyfieithu'n brysur. Ceisia eto cyn bo hir."
     },
     "resume": {
       "prompt": "Ydych chi wedi gorffen tanysgrifio?",
@@ -3656,7 +3659,9 @@
       "protectMotion": "Rhwystro synwyryddion symud",
       "protectAsk": "Gofyn cyn i dudalen agor ap arall",
       "protectDialogs": "Cyfyngu ar negeseuon tudalen ailadroddus",
-      "protectHttps": "Defnyddio cysylltiadau diogel bob amser"
+      "protectHttps": "Defnyddio cysylltiadau diogel bob amser",
+      "cloudTranslate": "Cyfieithu tudalennau mewn Cwmwl preifat",
+      "cloudTranslateOnPhoneA11y": "Cyfieithu tudalennau mewn Cwmwl preifat, i ffwrdd, yn defnyddio Ar y ffôn hwn"
     },
     "lang": {
       "title": "Dangos y dudalen hon yn",

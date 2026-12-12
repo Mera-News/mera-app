@@ -941,7 +941,7 @@
     "thisPhoneValue": "Þessi sími: {{value}}",
     "checkMet": "uppfyllt",
     "checkNotMet": "ekki uppfyllt",
-    "helpModesCloud": "Einkaský: Mera AI keyrir á öruggum netþjónum, dulkóðað, svo Mera getur ekki lesið gögnin þín. Áskriftin þín ákveður hversu mikið Mera les á hverjum degi.",
+    "helpModesCloud": "Einkaský: Mera AI keyrir á öruggum netþjónum, dulkóðað, svo Mera getur ekki lesið gögnin þín. Áskriftin þín ákveður hversu mikið Mera les á hverjum degi. Texti af síðum sem þú þýðir í vafranum fer þangað líka.",
     "helpModesPhone": "Í þessum síma: Mera AI keyrir í símanum þínum og lestur er ótakmarkaður. Fréttirnar koma áfram frá netþjónum Mera. Þetta er í beta-prófun.",
     "helpModesVerify": "Staðfesta vottun athugar undirskrift Intel á skýrslu skýsins, og að gögnin þín séu dulkóðuð með lyklinum í þeirri skýrslu.",
     "attestationCheckDeployedSoftware": "Proxy samsvarar opinberri stillingu NEAR",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Lokaði fyrir sprettiglugga",
       "googleHandoff": "Innskráning hjá Google opnast í vafranum þínum. Þú gætir þurft að skrá þig inn aftur hér.",
       "loadError": "Þessi síða hlóðst ekki.",
-      "retry": "Reyna aftur"
+      "retry": "Reyna aftur",
+      "cloudFailed": "Þessi síða var ekki þýdd.",
+      "cloudOffline": "Þú ert án nettengingar. Upprunalega síðan er sýnd.",
+      "cloudBusy": "Þýðingin er upptekin. Reyndu aftur fljótlega."
     },
     "resume": {
       "prompt": "Varstu búin(n) að gerast áskrifandi?",
@@ -3360,7 +3363,9 @@
       "protectMotion": "Loka á hreyfiskynjara",
       "protectAsk": "Spyrja áður en síða opnar annað forrit",
       "protectDialogs": "Takmarka endurteknar skilaboð síðna",
-      "protectHttps": "Nota alltaf öruggar tengingar"
+      "protectHttps": "Nota alltaf öruggar tengingar",
+      "cloudTranslate": "Einkaský: þýða síður",
+      "cloudTranslateOnPhoneA11y": "Einkaský: þýða síður, slökkt, notar Í þessum síma"
     },
     "lang": {
       "title": "Sýna þessa síðu á",

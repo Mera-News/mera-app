@@ -976,7 +976,7 @@
     "thisPhoneValue": "Este teléfono: {{value}}",
     "checkMet": "cumprido",
     "checkNotMet": "non cumprido",
-    "helpModesCloud": "Nube privada: a IA de Mera funciona en servidores seguros, cifrada, así que Mera non pode ler os teus datos. O teu plan define canto le Mera cada día.",
+    "helpModesCloud": "Nube privada: a IA de Mera funciona en servidores seguros, cifrada, así que Mera non pode ler os teus datos. O teu plan define canto le Mera cada día. O texto das páxinas que traduces no navegador tamén vai alí.",
     "helpModesPhone": "Neste teléfono: a IA de Mera funciona no teu teléfono e a lectura é ilimitada. As noticias seguen chegando dos servidores de Mera. Isto está en beta.",
     "helpModesVerify": "A verificación de atestación comproba a sinatura de Intel no informe da nube e que os teus datos están cifrados coa clave deste informe.",
     "attestationCheckDeployedSoftware": "O proxy coincide coa configuración pública de NEAR",
@@ -3393,7 +3393,10 @@
       "popupBlocked": "Bloqueouse unha xanela emerxente",
       "googleHandoff": "O inicio de sesión de Google ábrese no teu navegador. Quizais teñas que volver iniciar sesión aquí.",
       "loadError": "Esta páxina non se cargou.",
-      "retry": "Tentar de novo"
+      "retry": "Tentar de novo",
+      "cloudFailed": "Esta páxina non se puido traducir.",
+      "cloudOffline": "Estás sen conexión. Móstrase o orixinal.",
+      "cloudBusy": "A tradución está ocupada. Téntao de novo en breve."
     },
     "resume": {
       "prompt": "Remataches de subscribirte?",
@@ -3434,7 +3437,9 @@
       "protectMotion": "Bloquear sensores de movemento",
       "protectAsk": "Preguntar antes de que unha páxina abra outra app",
       "protectDialogs": "Limitar as mensaxes repetidas das páxinas",
-      "protectHttps": "Usar sempre conexións seguras"
+      "protectHttps": "Usar sempre conexións seguras",
+      "cloudTranslate": "Traducir páxinas na Nube privada",
+      "cloudTranslateOnPhoneA11y": "Traducir páxinas na Nube privada, desactivado, usa Neste teléfono"
     },
     "lang": {
       "title": "Mostrar esta páxina en",

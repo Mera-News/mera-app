@@ -941,7 +941,7 @@
     "thisPhoneValue": "Simu hii: {{value}}",
     "checkMet": "imetimizwa",
     "checkNotMet": "haijatimizwa",
-    "helpModesCloud": "Wingu la Faragha: Mera AI inafanya kazi kwenye seva salama, imesimbwa, kwa hiyo Mera haiwezi kusoma data yako. Mpango wako huamua kiasi cha usomaji wa Mera kila siku.",
+    "helpModesCloud": "Wingu la Faragha: Mera AI inafanya kazi kwenye seva salama, imesimbwa, kwa hiyo Mera haiwezi kusoma data yako. Mpango wako huamua kiasi cha usomaji wa Mera kila siku. Maandishi ya kurasa unazotafsiri kwenye kivinjari pia yanaenda huko.",
     "helpModesPhone": "Kwenye simu hii: Mera AI inafanya kazi kwenye simu yako, na usomaji hauna kikomo. Habari bado zinatoka kwenye seva za Mera. Hii iko katika Beta.",
     "helpModesVerify": "Thibitisha uthibitisho hukagua sahihi ya Intel kwenye ripoti ya wingu, na kwamba data yako imesimbwa kwa ufunguo ulio kwenye ripoti hiyo.",
     "attestationCheckDeployedSoftware": "Proksi inalingana na usanidi wa umma wa NEAR",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Dirisha ibukizi limezuiwa",
       "googleHandoff": "Kuingia kwa Google kunafunguka kwenye kivinjari chako. Huenda ukahitaji kuingia tena hapa.",
       "loadError": "Ukurasa huu haukupakia.",
-      "retry": "Jaribu tena"
+      "retry": "Jaribu tena",
+      "cloudFailed": "Ukurasa huu haukutafsiriwa.",
+      "cloudOffline": "Huna mtandao. Inaonyesha asili.",
+      "cloudBusy": "Tafsiri ina shughuli nyingi. Jaribu tena baadaye."
     },
     "resume": {
       "prompt": "Umemaliza kujiandikisha?",
@@ -3360,7 +3363,9 @@
       "protectMotion": "Zuia vitambuzi vya mwendo",
       "protectAsk": "Uliza kabla ukurasa haujafungua programu nyingine",
       "protectDialogs": "Punguza ujumbe unaorudiwa wa ukurasa",
-      "protectHttps": "Tumia muunganisho salama kila wakati"
+      "protectHttps": "Tumia muunganisho salama kila wakati",
+      "cloudTranslate": "Tafsiri kurasa kwenye Wingu binafsi",
+      "cloudTranslateOnPhoneA11y": "Tafsiri kurasa kwenye Wingu binafsi, imezimwa, inatumia Kwenye simu hii"
     },
     "lang": {
       "title": "Onyesha ukurasa huu kwa",

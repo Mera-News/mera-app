@@ -1011,7 +1011,7 @@
     "thisPhoneValue": "Tento telefon: {{value}}",
     "checkMet": "splněno",
     "checkNotMet": "nesplněno",
-    "helpModesCloud": "Privátní cloud: Mera AI běží na zabezpečených serverech, šifrovaně, takže Mera nemůže číst vaše data. Váš tarif určuje, kolik Mera denně čte.",
+    "helpModesCloud": "Privátní cloud: Mera AI běží na zabezpečených serverech, šifrovaně, takže Mera nemůže číst vaše data. Váš tarif určuje, kolik Mera denně čte. Text ze stránek, které v prohlížeči přeložíte, tam také putuje.",
     "helpModesPhone": "V tomto telefonu: Mera AI běží v telefonu a čtení je neomezené. Zprávy stále přicházejí ze serverů Mera. Je to v beta verzi.",
     "helpModesVerify": "Ověření atestace kontroluje podpis Intelu u zprávy z cloudu a to, že jsou vaše data zašifrována klíčem uvedeným v této zprávě.",
     "attestationCheckDeployedSoftware": "Proxy odpovídá veřejné konfiguraci NEAR",
@@ -3467,7 +3467,10 @@
       "popupBlocked": "Vyskakovací okno zablokováno",
       "googleHandoff": "Přihlášení přes Google se otevře ve vašem prohlížeči. Možná se tu budete muset přihlásit znovu.",
       "loadError": "Tato stránka se nenačetla.",
-      "retry": "Zkusit znovu"
+      "retry": "Zkusit znovu",
+      "cloudFailed": "Tuto stránku se nepodařilo přeložit.",
+      "cloudOffline": "Jste offline. Zobrazuje se originál.",
+      "cloudBusy": "Překladač je zaneprázdněn. Zkuste to brzy znovu."
     },
     "resume": {
       "prompt": "Dokončili jste předplatné?",
@@ -3508,7 +3511,9 @@
       "protectMotion": "Blokovat senzory pohybu",
       "protectAsk": "Ptát se, než stránka otevře jinou aplikaci",
       "protectDialogs": "Omezit opakované zprávy stránky",
-      "protectHttps": "Vždy používat zabezpečená připojení"
+      "protectHttps": "Vždy používat zabezpečená připojení",
+      "cloudTranslate": "Překládání stránek: Soukromý cloud",
+      "cloudTranslateOnPhoneA11y": "Překládání stránek: Soukromý cloud, vypnuto, aplikace běží V tomto telefonu"
     },
     "lang": {
       "title": "Zobrazit tuto stránku v",

@@ -941,7 +941,7 @@
     "thisPhoneValue": "Telefòn sa a: {{value}}",
     "checkMet": "satisfè",
     "checkNotMet": "pa satisfè",
-    "helpModesCloud": "Nwaj prive: Mera AI mache sou sèvè sekirize ki chifre, kidonk Mera pa ka li done ou yo. Plan ou a fikse konbyen Mera li chak jou.",
+    "helpModesCloud": "Nwaj prive: Mera AI mache sou sèvè sekirize ki chifre, kidonk Mera pa ka li done ou yo. Plan ou a fikse konbyen Mera li chak jou. Tèks ki soti nan paj ou tradwi nan navigatè a ale la tou.",
     "helpModesPhone": "Sou telefòn sa a: Mera AI mache sou telefòn ou, epi lekti a san limit. Nouvèl yo toujou soti sou sèvè Mera yo. Sa a an Beta.",
     "helpModesVerify": "Verifye atestasyon tcheke siyati Intel sou rapò nwaj la, epi done ou yo chifre ak kle ki nan rapò sa a.",
     "attestationCheckDeployedSoftware": "Proxy an korespond ak konfigirasyon piblik NEAR la",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Bloke yon fenèt pop-up",
       "googleHandoff": "Koneksyon Google la louvri nan navigatè ou an. Ou ka gen pou konekte ankò isit la.",
       "loadError": "Paj sa a pa chaje.",
-      "retry": "Eseye ankò"
+      "retry": "Eseye ankò",
+      "cloudFailed": "Paj sa a pa tradwi.",
+      "cloudOffline": "Ou pa konekte ak entènèt. N ap montre orijinal la.",
+      "cloudBusy": "Tradiksyon an okipe. Eseye ankò talè."
     },
     "resume": {
       "prompt": "Ou fini abònen?",
@@ -3360,7 +3363,9 @@
       "protectMotion": "Bloke kapte mouvman yo",
       "protectAsk": "Mande anvan yon paj louvri yon lòt aplikasyon",
       "protectDialogs": "Limite mesaj paj ki repete yo",
-      "protectHttps": "Toujou itilize koneksyon sekirize"
+      "protectHttps": "Toujou itilize koneksyon sekirize",
+      "cloudTranslate": "Tradwi paj yo nan Nwaj prive",
+      "cloudTranslateOnPhoneA11y": "Tradwi paj yo nan Nwaj prive, etenn, sèvi ak Sou telefòn sa a"
     },
     "lang": {
       "title": "Montre paj sa a nan",

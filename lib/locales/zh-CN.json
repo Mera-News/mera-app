@@ -576,7 +576,7 @@
     "thisPhoneValue": "这部手机：{{value}}",
     "checkMet": "满足",
     "checkNotMet": "不满足",
-    "helpModesCloud": "私有云：梅拉 AI 在安全服务器上加密运行，梅拉无法读取你的数据。你的方案决定梅拉每天读取多少内容。",
+    "helpModesCloud": "私有云：梅拉 AI 在安全服务器上加密运行，梅拉无法读取你的数据。你的方案决定梅拉每天读取多少内容。你在浏览器中翻译的网页文本也会发送到这里。",
     "helpModesPhone": "在这部手机上：梅拉 AI 在你的手机上运行，阅读不限量。新闻仍来自梅拉的服务器。此功能为测试版。",
     "helpModesVerify": "“验证证明”会检查云端报告上的 Intel 签名，以及你的数据是否加密到该报告中的密钥。",
     "attestationGpuNotice": "NVIDIA 的签名结果显示，真正的 NVIDIA GPU 回应了此次检查。它不能证明这些 GPU 连接到了安全硬件。",
@@ -3296,7 +3296,10 @@
       "popupBlocked": "已拦截一个弹窗",
       "googleHandoff": "Google 登录会在浏览器中打开。你可能需要在这里重新登录。",
       "loadError": "此页面没有加载成功。",
-      "retry": "重试"
+      "retry": "重试",
+      "cloudFailed": "此网页未能翻译。",
+      "cloudOffline": "你处于离线状态，正在显示原文。",
+      "cloudBusy": "翻译服务繁忙，请稍后再试。"
     },
     "resume": {
       "prompt": "订阅完成了吗？",
@@ -3337,7 +3340,9 @@
       "protectMotion": "禁止访问运动传感器",
       "protectAsk": "网页要打开其他应用时先询问我",
       "protectDialogs": "限制网页重复弹出消息",
-      "protectHttps": "始终使用安全连接"
+      "protectHttps": "始终使用安全连接",
+      "cloudTranslate": "通过私有云翻译网页",
+      "cloudTranslateOnPhoneA11y": "通过私有云翻译网页，已关闭，当前使用在这部手机上"
     },
     "lang": {
       "title": "以以下语言显示此页面",

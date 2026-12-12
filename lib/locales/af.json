@@ -941,7 +941,7 @@
     "thisPhoneValue": "Hierdie foon: {{value}}",
     "checkMet": "voldoen",
     "checkNotMet": "nie voldoen nie",
-    "helpModesCloud": "Privaat wolk: Mera KI loop op veilige bedieners, geënkripteer, sodat Mera nie jou data kan lees nie. Jou plan bepaal hoeveel Mera elke dag lees.",
+    "helpModesCloud": "Privaat wolk: Mera KI loop op veilige bedieners, geënkripteer, sodat Mera nie jou data kan lees nie. Jou plan bepaal hoeveel Mera elke dag lees. Teks van bladsye wat jy in die blaaier vertaal, gaan ook daarheen.",
     "helpModesPhone": "Op hierdie foon: Mera KI loop op jou foon, en lees is onbeperk. Nuus kom steeds van Mera se bedieners. Dit is in Beta.",
     "helpModesVerify": "Verifieer attestasie kontroleer Intel se handtekening op die wolk se verslag, en dat jou data geënkripteer is na die sleutel in daardie verslag.",
     "attestationCheckDeployedSoftware": "Proxy stem ooreen met NEAR se openbare konfigurasie",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Het 'n opspringvenster geblokkeer",
       "googleHandoff": "Google-aanmelding maak in jou blaaier oop. Jy moet dalk hier weer aanmeld.",
       "loadError": "Hierdie bladsy het nie gelaai nie.",
-      "retry": "Probeer weer"
+      "retry": "Probeer weer",
+      "cloudFailed": "Hierdie bladsy kon nie vertaal word nie.",
+      "cloudOffline": "Jy is vanlyn. Die oorspronklike word gewys.",
+      "cloudBusy": "Vertaling is besig. Probeer gou weer."
     },
     "resume": {
       "prompt": "Klaar ingeteken?",
@@ -3360,7 +3363,9 @@
       "protectMotion": "Blokkeer bewegingsensors",
       "protectAsk": "Vra voordat 'n bladsy nog 'n program oopmaak",
       "protectDialogs": "Beperk herhaalde bladsyboodskappe",
-      "protectHttps": "Gebruik altyd veilige verbindings"
+      "protectHttps": "Gebruik altyd veilige verbindings",
+      "cloudTranslate": "Vertaal bladsye in Privaat wolk",
+      "cloudTranslateOnPhoneA11y": "Vertaal bladsye in Privaat wolk, af, gebruik Op hierdie foon"
     },
     "lang": {
       "title": "Wys hierdie bladsy in",

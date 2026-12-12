@@ -941,7 +941,7 @@
     "thisPhoneValue": "See telefon: {{value}}",
     "checkMet": "täidetud",
     "checkNotMet": "pole täidetud",
-    "helpModesCloud": "Privaatne pilv: Mera AI töötab turvalistel serveritel krüptitult, nii et Mera ei saa sinu andmeid lugeda. Sinu plaan määrab, kui palju Mera iga päev loeb.",
+    "helpModesCloud": "Privaatne pilv: Mera AI töötab turvalistel serveritel krüptitult, nii et Mera ei saa sinu andmeid lugeda. Sinu plaan määrab, kui palju Mera iga päev loeb. Ka brauseris tõlgitud lehtede tekst liigub sinna.",
     "helpModesPhone": "Sellel telefonil: Mera AI töötab sinu telefonis ja lugemine on piiramatu. Uudised tulevad endiselt Mera serveritest. See on beetas.",
     "helpModesVerify": "Kinnita attestatsioon kontrollib Inteli allkirja pilve aruandel ja seda, et sinu andmed on krüptitud selles aruandes oleva võtmega.",
     "attestationCheckDeployedSoftware": "Proksi vastab NEAR-i avalikule seadistusele",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Blokeeriti hüpikaken",
       "googleHandoff": "Google'i sisselogimine avaneb sinu brauseris. Võib-olla pead siin uuesti sisse logima.",
       "loadError": "Seda lehte ei õnnestunud laadida.",
-      "retry": "Proovi uuesti"
+      "retry": "Proovi uuesti",
+      "cloudFailed": "Seda lehte ei õnnestunud tõlkida.",
+      "cloudOffline": "Oled võrguühenduseta. Näitan originaali.",
+      "cloudBusy": "Tõlkimine on hõivatud. Proovi varsti uuesti."
     },
     "resume": {
       "prompt": "Kas tellimine on lõpetatud?",
@@ -3360,7 +3363,9 @@
       "protectMotion": "Blokeeri liikumisandurid",
       "protectAsk": "Küsi enne, kui leht avab mõne muu rakenduse",
       "protectDialogs": "Piira korduvaid lehe teateid",
-      "protectHttps": "Kasuta alati turvalisi ühendusi"
+      "protectHttps": "Kasuta alati turvalisi ühendusi",
+      "cloudTranslate": "Tõlgi lehti: Privaatne pilv",
+      "cloudTranslateOnPhoneA11y": "Lehtede tõlkimine: Privaatne pilv, väljas, kasutab režiimi Selles telefonis"
     },
     "lang": {
       "title": "Kuva see leht keeles",

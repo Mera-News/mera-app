@@ -1011,7 +1011,7 @@
     "thisPhoneValue": "Šis telefonas: {{value}}",
     "checkMet": "įvykdyta",
     "checkNotMet": "neįvykdyta",
-    "helpModesCloud": "Privatus debesis: Mera DI veikia saugiuose serveriuose, užšifruotai, todėl Mera negali skaityti jūsų duomenų. Jūsų planas nustato, kiek Mera per dieną perskaito.",
+    "helpModesCloud": "Privatus debesis: Mera DI veikia saugiuose serveriuose, užšifruotai, todėl Mera negali skaityti jūsų duomenų. Jūsų planas nustato, kiek Mera per dieną perskaito. Tekstas iš puslapių, kuriuos verčiate naršyklėje, taip pat keliauja ten.",
     "helpModesPhone": "Šiame telefone: Mera DI veikia jūsų telefone, skaitymas neribotas. Naujienos vis dar ateina iš Mera serverių. Tai beta versija.",
     "helpModesVerify": "Patikrinti atestaciją tikrina Intel parašą ant debesies ataskaitos ir ar jūsų duomenys užšifruoti raktu iš tos ataskaitos.",
     "attestationCheckDeployedSoftware": "Tarpinis serveris atitinka NEAR viešą konfigūraciją",
@@ -3467,7 +3467,10 @@
       "popupBlocked": "Užblokavo iššokantį langą",
       "googleHandoff": "Google prisijungimas atsidaro jūsų naršyklėje. Gali tekti vėl prisijungti čia.",
       "loadError": "Šis puslapis neįsikėlė.",
-      "retry": "Bandyti dar kartą"
+      "retry": "Bandyti dar kartą",
+      "cloudFailed": "Šios svetainės nepavyko išversti.",
+      "cloudOffline": "Esate neprisijungę. Rodomas originalas.",
+      "cloudBusy": "Vertimas užimtas. Bandykite netrukus."
     },
     "resume": {
       "prompt": "Ar baigėte prenumeruoti?",
@@ -3508,7 +3511,9 @@
       "protectMotion": "Blokuoti judesio jutiklius",
       "protectAsk": "Klausti prieš tai, kai puslapis atidaro kitą programą",
       "protectDialogs": "Riboti pasikartojančius puslapio pranešimus",
-      "protectHttps": "Visada naudoti saugius ryšius"
+      "protectHttps": "Visada naudoti saugius ryšius",
+      "cloudTranslate": "Versti puslapius: Privatus debesis",
+      "cloudTranslateOnPhoneA11y": "Versti puslapius: Privatus debesis, išjungta, naudojama Šiame telefone"
     },
     "lang": {
       "title": "Rodyti šį puslapį kalba",

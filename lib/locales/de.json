@@ -593,7 +593,7 @@
     "thisPhoneValue": "Dieses Telefon: {{value}}",
     "checkMet": "erfüllt",
     "checkNotMet": "nicht erfüllt",
-    "helpModesCloud": "Private Cloud: Mera AI läuft verschlüsselt auf sicheren Servern, sodass Mera deine Daten nicht lesen kann. Dein Tarif legt fest, wie viel Mera pro Tag liest.",
+    "helpModesCloud": "Private Cloud: Mera AI läuft verschlüsselt auf sicheren Servern, sodass Mera deine Daten nicht lesen kann. Dein Tarif legt fest, wie viel Mera pro Tag liest. Text von Seiten, die du im Browser übersetzt, landet ebenfalls dort.",
     "helpModesPhone": "Auf diesem Telefon: Mera AI läuft auf deinem Telefon, und Lesen ist unbegrenzt. Die Nachrichten kommen weiter von den Servern von Mera. Das ist in der Beta.",
     "helpModesVerify": "Attestation überprüfen prüft Intels Signatur auf dem Bericht der Cloud und ob deine Daten mit dem Schlüssel aus diesem Bericht verschlüsselt sind.",
     "attestationGpuNotice": "NVIDIAs signiertes Ergebnis zeigt, dass echte NVIDIA-GPUs auf diese Prüfung geantwortet haben. Das Ergebnis beweist aber nicht, dass diese GPUs mit der sicheren Hardware verbunden sind.",
@@ -3322,7 +3322,10 @@
       "popupBlocked": "Ein Pop-up wurde blockiert",
       "googleHandoff": "Die Google-Anmeldung öffnet sich in deinem Browser. Vielleicht musst du dich hier noch einmal anmelden.",
       "loadError": "Diese Seite konnte nicht geladen werden.",
-      "retry": "Erneut versuchen"
+      "retry": "Erneut versuchen",
+      "cloudFailed": "Diese Seite konnte nicht übersetzt werden.",
+      "cloudOffline": "Du bist offline. Das Original wird angezeigt.",
+      "cloudBusy": "Die Übersetzung ist gerade ausgelastet. Versuch es gleich nochmal."
     },
     "resume": {
       "prompt": "Hast du das Abo abgeschlossen?",
@@ -3363,7 +3366,9 @@
       "protectMotion": "Bewegungssensoren blockieren",
       "protectAsk": "Nachfragen, bevor eine Seite eine andere App öffnet",
       "protectDialogs": "Wiederholte Meldungen von Seiten begrenzen",
-      "protectHttps": "Immer sichere Verbindungen verwenden"
+      "protectHttps": "Immer sichere Verbindungen verwenden",
+      "cloudTranslate": "Seiten in Private Cloud übersetzen",
+      "cloudTranslateOnPhoneA11y": "Seiten in Private Cloud übersetzen, aus, verwendet Auf diesem Telefon"
     },
     "lang": {
       "title": "Diese Seite anzeigen in",

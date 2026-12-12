@@ -941,7 +941,7 @@
     "thisPhoneValue": "Tämä puhelin: {{value}}",
     "checkMet": "täyttyy",
     "checkNotMet": "ei täyty",
-    "helpModesCloud": "Yksityinen pilvi: Mera AI toimii turvallisilla palvelimilla salattuna, joten Mera ei voi lukea tietojasi. Tilauksesi määrittää, kuinka paljon Mera lukee päivittäin.",
+    "helpModesCloud": "Yksityinen pilvi: Mera AI toimii turvallisilla palvelimilla salattuna, joten Mera ei voi lukea tietojasi. Tilauksesi määrittää, kuinka paljon Mera lukee päivittäin. Selaimessa kääntämiesi sivujen teksti lähetetään myös sinne.",
     "helpModesPhone": "Tällä puhelimella: Mera AI toimii puhelimellasi, ja lukeminen on rajatonta. Uutiset tulevat edelleen Meran palvelimilta. Tämä on beta-vaiheessa.",
     "helpModesVerify": "Vahvista todistus tarkistaa pilven raportin Intelin allekirjoituksen ja sen, että datasi on salattu raportin avaimella.",
     "attestationCheckDeployedSoftware": "Välityspalvelin vastaa NEARin julkista kokoonpanoa",
@@ -3319,7 +3319,10 @@
       "popupBlocked": "Ponnahdusikkuna estettiin",
       "googleHandoff": "Google-kirjautuminen avautuu selaimessasi. Sinun saattaa joutua kirjautumaan uudelleen tässä.",
       "loadError": "Tämä sivu ei latautunut.",
-      "retry": "Yritä uudelleen"
+      "retry": "Yritä uudelleen",
+      "cloudFailed": "Tätä sivua ei voitu kääntää.",
+      "cloudOffline": "Olet offline-tilassa. Näytetään alkuperäinen sivu.",
+      "cloudBusy": "Käännöspalvelu on varattu. Yritä kohta uudelleen."
     },
     "resume": {
       "prompt": "Valmis tilaamaan?",
@@ -3360,7 +3363,9 @@
       "protectMotion": "Estä liiketunnistimet",
       "protectAsk": "Kysy ennen kuin sivu avaa toisen sovelluksen",
       "protectDialogs": "Rajoita toistuvia sivun viestejä",
-      "protectHttps": "Käytä aina suojattuja yhteyksiä"
+      "protectHttps": "Käytä aina suojattuja yhteyksiä",
+      "cloudTranslate": "Käännä sivut kohdassa Yksityinen pilvi",
+      "cloudTranslateOnPhoneA11y": "Käännä sivut kohdassa Yksityinen pilvi, pois päältä, käyttää vaihtoehtoa Tässä puhelimessa"
     },
     "lang": {
       "title": "Näytä tämä sivu kielellä",

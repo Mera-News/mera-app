@@ -601,7 +601,7 @@
     "thisPhoneValue": "Ce téléphone : {{value}}",
     "checkMet": "rempli",
     "checkNotMet": "non rempli",
-    "helpModesCloud": "Cloud privé : Mera AI fonctionne sur des serveurs sécurisés, chiffré, donc Mera ne peut pas lire vos données. Votre forfait fixe ce que Mera lit chaque jour.",
+    "helpModesCloud": "Cloud privé : Mera AI fonctionne sur des serveurs sécurisés, chiffré, donc Mera ne peut pas lire vos données. Votre forfait fixe ce que Mera lit chaque jour. Le texte des pages que vous traduisez dans le navigateur est aussi envoyé là-bas.",
     "helpModesPhone": "Sur ce téléphone : Mera AI fonctionne sur votre téléphone et la lecture est illimitée. Les actualités viennent toujours des serveurs de Mera. C'est en Bêta.",
     "helpModesVerify": "« Vérifier l'attestation » contrôle la signature d'Intel sur le rapport du cloud, ainsi que le chiffrement de vos données avec la clé inscrite dans ce rapport.",
     "attestationGpuNotice": "Le résultat signé de NVIDIA indique que de vrais GPU NVIDIA ont répondu à cette vérification. Il ne prouve pas que ces GPU sont connectés au matériel sécurisé.",
@@ -3335,7 +3335,10 @@
       "popupBlocked": "Fenêtre pop-up bloquée",
       "googleHandoff": "La connexion Google s'ouvre dans votre navigateur. Vous devrez peut-être vous reconnecter ici.",
       "loadError": "Cette page ne s'est pas chargée.",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "cloudFailed": "Cette page n'a pas pu être traduite.",
+      "cloudOffline": "Vous êtes hors ligne. La page originale s'affiche.",
+      "cloudBusy": "La traduction est occupée. Réessayez bientôt."
     },
     "resume": {
       "prompt": "Abonnement terminé ?",
@@ -3376,7 +3379,9 @@
       "protectMotion": "Bloquer les capteurs de mouvement",
       "protectAsk": "Demander avant qu'une page ouvre une autre appli",
       "protectDialogs": "Limiter les messages répétés des pages",
-      "protectHttps": "Toujours utiliser des connexions sécurisées"
+      "protectHttps": "Toujours utiliser des connexions sécurisées",
+      "cloudTranslate": "Cloud privé : traduire les pages",
+      "cloudTranslateOnPhoneA11y": "Cloud privé : traduire les pages, désactivé, utilise Sur ce téléphone"
     },
     "lang": {
       "title": "Afficher cette page en",

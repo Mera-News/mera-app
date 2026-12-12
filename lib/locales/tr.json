@@ -593,7 +593,7 @@
     "thisPhoneValue": "Bu telefon: {{value}}",
     "checkMet": "karşılanıyor",
     "checkNotMet": "karşılanmıyor",
-    "helpModesCloud": "Özel bulut: Mera AI güvenli sunucularda şifreli çalışır, yani Mera verilerini okuyamaz. Planın, Mera'nın her gün ne kadar okuyacağını belirler.",
+    "helpModesCloud": "Özel bulut: Mera AI güvenli sunucularda şifreli çalışır, yani Mera verilerini okuyamaz. Planın, Mera'nın her gün ne kadar okuyacağını belirler. Tarayıcıda çevirdiğin sayfalardaki metinler de oraya gider.",
     "helpModesPhone": "Bu telefonda: Mera AI telefonunda çalışır ve okuma sınırsızdır. Haberler yine Mera'nın sunucularından gelir. Bu özellik Beta aşamasında.",
     "helpModesVerify": "Tasdiki doğrula, bulutun raporundaki Intel imzasını ve verilerinin o raporda yer alan anahtarla şifrelendiğini kontrol eder.",
     "attestationGpuNotice": "NVIDIA'nın imzalı sonucu, bu kontrole gerçek NVIDIA GPU'larının yanıt verdiğini gösteriyor. NVIDIA'nın imzalı sonucu, bu GPU'ların güvenli donanıma bağlı olduğunu kanıtlamıyor.",
@@ -3324,7 +3324,10 @@
       "popupBlocked": "Bir açılır pencere engellendi",
       "googleHandoff": "Google girişi tarayıcında açılır. Burada tekrar giriş yapman gerekebilir.",
       "loadError": "Bu sayfa yüklenemedi.",
-      "retry": "Tekrar dene"
+      "retry": "Tekrar dene",
+      "cloudFailed": "Bu sayfa çevrilemedi.",
+      "cloudOffline": "Çevrimdışısın. Orijinal sayfa gösteriliyor.",
+      "cloudBusy": "Çeviri şu an meşgul. Birazdan tekrar dene."
     },
     "resume": {
       "prompt": "Abone olmayı bitirdin mi?",
@@ -3365,7 +3368,9 @@
       "protectMotion": "Hareket sensörlerini engelle",
       "protectAsk": "Bir sayfa başka bir uygulamayı açmadan önce sor",
       "protectDialogs": "Tekrarlanan sayfa mesajlarını sınırla",
-      "protectHttps": "Her zaman güvenli bağlantı kullan"
+      "protectHttps": "Her zaman güvenli bağlantı kullan",
+      "cloudTranslate": "Sayfaları Özel bulutta çevir",
+      "cloudTranslateOnPhoneA11y": "Sayfaları Özel bulutta çevir, kapalı, Bu telefonda kullanılıyor"
     },
     "lang": {
       "title": "Bu sayfayı şu dilde göster",
