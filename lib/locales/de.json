@@ -3367,8 +3367,10 @@
       "protectAsk": "Nachfragen, bevor eine Seite eine andere App öffnet",
       "protectDialogs": "Wiederholte Meldungen von Seiten begrenzen",
       "protectHttps": "Immer sichere Verbindungen verwenden",
-      "cloudTranslate": "Seiten in Private Cloud übersetzen",
-      "cloudTranslateOnPhoneA11y": "Seiten in Private Cloud übersetzen, aus, verwendet Auf diesem Telefon"
+      "translateTitle": "Seiten übersetzen",
+      "translateCloud": "In der Private Cloud",
+      "translateCloudOnPhoneA11y": "In der Private Cloud, nutzt Auf diesem Telefon, öffnet Mera Protocol",
+      "translateDeviceNote": "Übersetzungen auf diesem Telefon sind möglicherweise weniger genau."
     },
     "lang": {
       "title": "Diese Seite anzeigen in",

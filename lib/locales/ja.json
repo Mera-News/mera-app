@@ -3341,8 +3341,10 @@
       "protectAsk": "ページが他のアプリを開く前に確認",
       "protectDialogs": "ページからの繰り返しメッセージを制限",
       "protectHttps": "常に安全な接続を使用",
-      "cloudTranslate": "プライベートクラウドでページを翻訳",
-      "cloudTranslateOnPhoneA11y": "プライベートクラウドでページを翻訳、オフ、この電話上で動作中"
+      "translateTitle": "ページを翻訳",
+      "translateCloud": "プライベートクラウドで",
+      "translateCloudOnPhoneA11y": "プライベートクラウドで、この電話上を使用、メラ・プロトコルを開く",
+      "translateDeviceNote": "このスマートフォンでの翻訳は精度が低い場合があります。"
     },
     "lang": {
       "title": "次の言語で表示",

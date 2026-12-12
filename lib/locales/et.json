@@ -3364,8 +3364,10 @@
       "protectAsk": "Küsi enne, kui leht avab mõne muu rakenduse",
       "protectDialogs": "Piira korduvaid lehe teateid",
       "protectHttps": "Kasuta alati turvalisi ühendusi",
-      "cloudTranslate": "Tõlgi lehti: Privaatne pilv",
-      "cloudTranslateOnPhoneA11y": "Lehtede tõlkimine: Privaatne pilv, väljas, kasutab režiimi Selles telefonis"
+      "translateTitle": "Lehekülgede tõlkimine",
+      "translateCloud": "Privaatne pilv",
+      "translateCloudOnPhoneA11y": "Privaatne pilv, kasutab Selles telefonis, avab Mera protokolli",
+      "translateDeviceNote": "Selles telefonis tehtud tõlked võivad olla vähem täpsed."
     },
     "lang": {
       "title": "Kuva see leht keeles",

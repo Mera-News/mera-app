@@ -3364,8 +3364,10 @@
       "protectAsk": "Mande anvan yon paj louvri yon lòt aplikasyon",
       "protectDialogs": "Limite mesaj paj ki repete yo",
       "protectHttps": "Toujou itilize koneksyon sekirize",
-      "cloudTranslate": "Tradwi paj yo nan Nwaj prive",
-      "cloudTranslateOnPhoneA11y": "Tradwi paj yo nan Nwaj prive, etenn, sèvi ak Sou telefòn sa a"
+      "translateTitle": "Tradui paj yo",
+      "translateCloud": "Nan Nwaj prive",
+      "translateCloudOnPhoneA11y": "Nan Nwaj prive, itilize Sou telefòn sa a, louvri Pwotokòl Mera",
+      "translateDeviceNote": "Tradiksyon sou telefòn sa a ka pa twò egzat."
     },
     "lang": {
       "title": "Montre paj sa a nan",

@@ -3364,8 +3364,10 @@
       "protectAsk": "Vra voordat 'n bladsy nog 'n program oopmaak",
       "protectDialogs": "Beperk herhaalde bladsyboodskappe",
       "protectHttps": "Gebruik altyd veilige verbindings",
-      "cloudTranslate": "Vertaal bladsye in Privaat wolk",
-      "cloudTranslateOnPhoneA11y": "Vertaal bladsye in Privaat wolk, af, gebruik Op hierdie foon"
+      "translateTitle": "Vertaal bladsye",
+      "translateCloud": "In Privaat wolk",
+      "translateCloudOnPhoneA11y": "In Privaat wolk, gebruik Op hierdie foon, maak Mera Protokol oop",
+      "translateDeviceNote": "Vertalings op hierdie foon is dalk minder akkuraat."
     },
     "lang": {
       "title": "Wys hierdie bladsy in",

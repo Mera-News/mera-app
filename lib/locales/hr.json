@@ -3438,8 +3438,10 @@
       "protectAsk": "Pitaj prije nego stranica otvori drugu aplikaciju",
       "protectDialogs": "Ograniči ponovljene poruke stranice",
       "protectHttps": "Uvijek koristi sigurne veze",
-      "cloudTranslate": "Prevodi stranice: Privatni oblak",
-      "cloudTranslateOnPhoneA11y": "Prevodi stranice: Privatni oblak, isključeno, koristi se Na ovom telefonu"
+      "translateTitle": "Prevođenje stranica",
+      "translateCloud": "Privatni oblak",
+      "translateCloudOnPhoneA11y": "Privatni oblak, koristi Na ovom telefonu, otvara Mera protokol",
+      "translateDeviceNote": "Prijevodi na ovom telefonu mogu biti manje točni."
     },
     "lang": {
       "title": "Prikaži ovu stranicu na",

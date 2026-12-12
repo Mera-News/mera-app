@@ -3512,8 +3512,10 @@
       "protectAsk": "Pýtať sa, kým stránka otvorí inú aplikáciu",
       "protectDialogs": "Obmedziť opakované správy stránky",
       "protectHttps": "Vždy používať zabezpečené pripojenie",
-      "cloudTranslate": "Prekladať stránky: Súkromný cloud",
-      "cloudTranslateOnPhoneA11y": "Prekladať stránky: Súkromný cloud, vypnuté, používa V tomto telefóne"
+      "translateTitle": "Prekladať stránky",
+      "translateCloud": "Cez Súkromný cloud",
+      "translateCloudOnPhoneA11y": "Cez Súkromný cloud, používa V tomto telefóne, otvorí Mera protokol",
+      "translateDeviceNote": "Preklady v tomto telefóne môžu byť menej presné."
     },
     "lang": {
       "title": "Zobraziť túto stránku v jazyku",

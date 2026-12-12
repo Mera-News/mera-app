@@ -3369,8 +3369,10 @@
       "protectAsk": "Bir sayfa başka bir uygulamayı açmadan önce sor",
       "protectDialogs": "Tekrarlanan sayfa mesajlarını sınırla",
       "protectHttps": "Her zaman güvenli bağlantı kullan",
-      "cloudTranslate": "Sayfaları Özel bulutta çevir",
-      "cloudTranslateOnPhoneA11y": "Sayfaları Özel bulutta çevir, kapalı, Bu telefonda kullanılıyor"
+      "translateTitle": "Sayfaları çevir",
+      "translateCloud": "Özel bulutta",
+      "translateCloudOnPhoneA11y": "Özel bulutta, Bu telefonda kullanılır, Mera Protocol açılır",
+      "translateDeviceNote": "Bu telefondaki çeviriler daha az doğru olabilir."
     },
     "lang": {
       "title": "Bu sayfayı şu dilde göster",

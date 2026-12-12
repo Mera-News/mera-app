@@ -3586,8 +3586,10 @@
       "protectAsk": "Fiafraigh sula n-osclaíonn leathanach aip eile",
       "protectDialogs": "Teorainn a chur le teachtaireachtaí leathanaigh arís is arís eile",
       "protectHttps": "Úsáid naisc slána i gcónaí",
-      "cloudTranslate": "Aistrigh leathanaigh i Scamall príobháideach",
-      "cloudTranslateOnPhoneA11y": "Aistrigh leathanaigh i Scamall príobháideach, as, úsáideann Ar an bhfón seo"
+      "translateTitle": "Aistrigh leathanaigh",
+      "translateCloud": "Scamall príobháideach",
+      "translateCloudOnPhoneA11y": "Scamall príobháideach, úsáidtear Ar an bhfón seo, osclaíonn Prótacal Mera",
+      "translateDeviceNote": "D'fhéadfadh go mbeadh aistriúcháin ar an bhfón seo níos lú cruinn."
     },
     "lang": {
       "title": "Taispeáin an leathanach seo i",

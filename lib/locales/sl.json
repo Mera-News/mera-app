@@ -3512,8 +3512,10 @@
       "protectAsk": "Vprašajte, preden stran odpre drugo aplikacijo",
       "protectDialogs": "Omejite ponavljajoča se sporočila strani",
       "protectHttps": "Vedno uporabljajte varne povezave",
-      "cloudTranslate": "Zasebni oblak: prevajaj strani",
-      "cloudTranslateOnPhoneA11y": "Zasebni oblak: prevajaj strani, izklopljeno, uporablja V tem telefonu"
+      "translateTitle": "Prevajanje strani",
+      "translateCloud": "Zasebni oblak",
+      "translateCloudOnPhoneA11y": "Zasebni oblak, uporablja V tem telefonu, odpre Mera protokol",
+      "translateDeviceNote": "Prevodi na tem telefonu so lahko manj natančni."
     },
     "lang": {
       "title": "Pokažite to stran v",

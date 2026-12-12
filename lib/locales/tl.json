@@ -3364,8 +3364,10 @@
       "protectAsk": "Magtanong bago magbukas ng ibang app ang isang pahina",
       "protectDialogs": "Limitahan ang paulit-ulit na mensahe ng pahina",
       "protectHttps": "Laging gumamit ng secure na koneksyon",
-      "cloudTranslate": "Isalin ang mga pahina sa Pribadong cloud",
-      "cloudTranslateOnPhoneA11y": "Isalin ang mga pahina sa Pribadong cloud, naka-off, gumagamit ng Sa telepono na ito"
+      "translateTitle": "Isalin ang mga pahina",
+      "translateCloud": "Sa Pribadong cloud",
+      "translateCloudOnPhoneA11y": "Sa Pribadong cloud, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol",
+      "translateDeviceNote": "Maaaring hindi gaanong tumpak ang mga salin sa telepono na ito."
     },
     "lang": {
       "title": "Ipakita ang pahinang ito sa",

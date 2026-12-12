@@ -3343,8 +3343,10 @@
       "protectAsk": "Hỏi trước khi trang mở một ứng dụng khác",
       "protectDialogs": "Giới hạn thông báo lặp lại từ trang",
       "protectHttps": "Luôn dùng kết nối an toàn",
-      "cloudTranslate": "Dịch trang trong Đám mây riêng",
-      "cloudTranslateOnPhoneA11y": "Dịch trang trong Đám mây riêng, tắt, vì ứng dụng đang dùng Trên điện thoại này"
+      "translateTitle": "Dịch trang",
+      "translateCloud": "Trên Đám mây riêng",
+      "translateCloudOnPhoneA11y": "Trên Đám mây riêng, dùng Trên điện thoại này, mở Mera Protocol",
+      "translateDeviceNote": "Bản dịch trên điện thoại này có thể kém chính xác hơn."
     },
     "lang": {
       "title": "Hiển thị trang này bằng",

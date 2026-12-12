@@ -3380,8 +3380,10 @@
       "protectAsk": "Demander avant qu'une page ouvre une autre appli",
       "protectDialogs": "Limiter les messages répétés des pages",
       "protectHttps": "Toujours utiliser des connexions sécurisées",
-      "cloudTranslate": "Cloud privé : traduire les pages",
-      "cloudTranslateOnPhoneA11y": "Cloud privé : traduire les pages, désactivé, utilise Sur ce téléphone"
+      "translateTitle": "Traduire les pages",
+      "translateCloud": "Dans le Cloud privé",
+      "translateCloudOnPhoneA11y": "Dans le Cloud privé, utilise Sur ce téléphone, ouvre Mera Protocol",
+      "translateDeviceNote": "Les traductions sur ce téléphone peuvent être moins précises."
     },
     "lang": {
       "title": "Afficher cette page en",

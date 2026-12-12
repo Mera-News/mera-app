@@ -54,11 +54,13 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const appLanguage = useAppLanguageStore((s) => s.appLanguage);
   const translationMode = useBrowserSettingsStore((s) => s.translationMode);
   const setTranslationMode = useBrowserSettingsStore((s) => s.setTranslationMode);
-  // "On this phone" processing keeps pages on the phone: the row says so and leads to where it is set.
+  // "On this phone" processing keeps pages on the phone: On this phone shows checked, and Private cloud
+  // leads to Mera Protocol, where that is set.
   const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
   const cloud = translationMode === 'cloud' && !onDevice;
   const pageLanguages = !cloud && usesMlKit(appLanguage) && mlkitAvailable();
-  const cloudTitle = t('browser.settings.cloudTranslate');
+  const choiceStyle = { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingHorizontal: 16, paddingVertical: 12 } as const;
+  const choiceText = { flex: 1, color: colors.ink, fontSize: 16, lineHeight: 22 } as const;
 
   const onDeleteAll = async () => {
     const ok = await showDialog({
@@ -86,43 +88,47 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: endClearance }}
         >
+          <GroupLabel>{t('browser.settings.translateTitle')}</GroupLabel>
           <Group>
-            {onDevice ? (
-              <Pressable
-                testID="browser-cloud-translate-row"
-                onPress={() => router.push('/logged-in/app_container/you/mera-protocol' as Href)}
-                accessibilityRole="button"
-                accessibilityLabel={t('browser.settings.cloudTranslateOnPhoneA11y')}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingHorizontal: 16, paddingVertical: 12 }}
-              >
-                <Text style={{ flex: 1, color: colors.ink, fontSize: 16, lineHeight: 21 }}>{cloudTitle}</Text>
-                <Text style={{ color: colors.ink3, fontSize: 15, lineHeight: 21 }}>{t('you.settings.onThisPhone')}</Text>
-                <ForwardChevron />
-              </Pressable>
-            ) : (
-              <Row
-                testID="browser-cloud-translate-row"
-                title={cloudTitle}
-                titleLines={0}
-                trailing={
-                  <Switch
-                    testID="browser-cloud-translate"
-                    value={translationMode === 'cloud'}
-                    onToggle={(on: boolean) => setTranslationMode(on ? 'cloud' : 'device')}
-                    size="md"
-                    accessibilityLabel={cloudTitle}
-                  />
-                }
-              />
-            )}
-            {pageLanguages ? (
+            <Pressable
+              testID="browser-translate-cloud"
+              onPress={() => (onDevice ? router.push('/logged-in/app_container/you/mera-protocol' as Href) : setTranslationMode('cloud'))}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: cloud, checked: cloud }}
+              accessibilityLabel={onDevice ? t('browser.settings.translateCloudOnPhoneA11y') : t('browser.settings.translateCloud')}
+              style={choiceStyle}
+            >
+              <Text style={choiceText}>{t('browser.settings.translateCloud')}</Text>
+              {cloud ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
+              {onDevice ? <ForwardChevron /> : null}
+            </Pressable>
+            <Pressable
+              testID="browser-translate-device"
+              onPress={() => setTranslationMode('device')}
+              accessibilityRole="radio"
+              accessibilityState={{ selected: !cloud, checked: !cloud }}
+              accessibilityLabel={t('you.settings.onThisPhone')}
+              style={choiceStyle}
+            >
+              <Text style={choiceText}>{t('you.settings.onThisPhone')}</Text>
+              {!cloud ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
+            </Pressable>
+          </Group>
+          {!cloud ? (
+            // The one line on this screen (owner): what the phone's translation costs in quality.
+            <View testID="browser-translate-device-note" style={{ marginTop: 12, marginBottom: 12 }}>
+              <Help>{t('browser.settings.translateDeviceNote')}</Help>
+            </View>
+          ) : null}
+          {pageLanguages ? (
+            <Group>
               <Row
                 testID="browser-page-languages"
                 title={t('browser.languages.row')}
                 onPress={() => router.push('/logged-in/app_container/you/page-languages' as Href)}
               />
-            ) : null}
-          </Group>
+            </Group>
+          ) : null}
           <GroupLabel>{t('browser.cookies.title')}</GroupLabel>
           <Group>
             {(Object.keys(MODE_KEYS) as CookieMode[]).map((mode) => (

@@ -3364,8 +3364,10 @@
       "protectAsk": "Spyrja áður en síða opnar annað forrit",
       "protectDialogs": "Takmarka endurteknar skilaboð síðna",
       "protectHttps": "Nota alltaf öruggar tengingar",
-      "cloudTranslate": "Einkaský: þýða síður",
-      "cloudTranslateOnPhoneA11y": "Einkaský: þýða síður, slökkt, notar Í þessum síma"
+      "translateTitle": "Þýða síður",
+      "translateCloud": "Í Einkaský",
+      "translateCloudOnPhoneA11y": "Í Einkaský, notar Í þessum síma, opnar Mera samskiptareglur",
+      "translateDeviceNote": "Þýðingar í þessum síma geta verið minna nákvæmar."
     },
     "lang": {
       "title": "Sýna þessa síðu á",

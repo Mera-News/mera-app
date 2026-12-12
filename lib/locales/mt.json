@@ -3586,8 +3586,10 @@
       "protectAsk": "Staqsi qabel ma paġna tiftaħ app oħra",
       "protectDialogs": "Illimita l-messaġġi ripetuti tal-paġna",
       "protectHttps": "Uża dejjem konnessjonijiet sigura",
-      "cloudTranslate": "Ittraduċi l-paġni fil-Cloud privat",
-      "cloudTranslateOnPhoneA11y": "Ittraduċi l-paġni fil-Cloud privat, mitfi, juża Fuq dan it-telefon"
+      "translateTitle": "Ittraduċi paġni",
+      "translateCloud": "Fil-Cloud privat",
+      "translateCloudOnPhoneA11y": "Fil-Cloud privat, tuża Fuq dan it-telefon, tiftaħ Protokoll Mera",
+      "translateDeviceNote": "It-traduzzjonijiet fuq dan it-telefon jistgħu jkunu inqas preċiżi."
     },
     "lang": {
       "title": "Uri din il-paġna bil-",

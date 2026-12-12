@@ -111,31 +111,46 @@ describe('safety protection switches', () => {
   });
 });
 
-describe('Translate pages in Private cloud', () => {
-  it('is on by default; turning it off writes device and shows Page languages under it', async () => {
+describe('Translate pages: In Private cloud or On this phone', () => {
+  const checked = (el: { props: { accessibilityState?: { checked?: boolean } } }) => el.props.accessibilityState?.checked;
+
+  it('starts on In Private cloud with no line and no Page languages', async () => {
     const { getByTestId, getByText, queryByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
-    expect(getByText('Translate pages in Private cloud')).toBeTruthy();
-    expect(getByTestId('browser-cloud-translate').props.value).toBe(true);
-    expect(queryByTestId('browser-page-languages')).toBeNull();
-    fireEvent(getByTestId('browser-cloud-translate'), 'valueChange', false);
-    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('device'));
-    expect(getByTestId('browser-page-languages')).toBeTruthy();
-    fireEvent(getByTestId('browser-cloud-translate'), 'valueChange', true);
-    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('cloud'));
+    expect(getByText('Translate pages')).toBeTruthy();
+    expect(getByTestId('browser-translate-cloud').props.accessibilityRole).toBe('radio');
+    expect(checked(getByTestId('browser-translate-cloud'))).toBe(true);
+    expect(checked(getByTestId('browser-translate-device'))).toBe(false);
+    expect(queryByTestId('browser-translate-device-note')).toBeNull();
     expect(queryByTestId('browser-page-languages')).toBeNull();
   });
 
-  it('while On this phone processing is on: no switch, the value and a way to Mera Protocol, and Page languages', async () => {
-    useMeraProtocolStore.setState({ processingMode: ProcessingMode.OnDevice });
-    const { getByTestId, queryByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
-    expect(queryByTestId('browser-cloud-translate')).toBeNull();
-    const row = getByTestId('browser-cloud-translate-row');
-    expect(row.props.accessibilityLabel).toBe('Translate pages in Private cloud, off, uses On this phone');
-    expect(row.props.accessibilityState?.disabled).toBeFalsy();
-    fireEvent.press(row);
-    expect(router.push).toHaveBeenCalledWith('/logged-in/app_container/you/mera-protocol');
+  it('On this phone writes device, shows the accuracy line and Page languages; In Private cloud takes them away', async () => {
+    const { getByTestId, getByText, queryByTestId, queryByText } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    fireEvent.press(getByTestId('browser-translate-device'));
+    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('device'));
+    expect(checked(getByTestId('browser-translate-device'))).toBe(true);
+    expect(getByText('Translations on this phone may be less accurate.')).toBeTruthy();
     expect(getByTestId('browser-page-languages')).toBeTruthy();
+    fireEvent.press(getByTestId('browser-translate-cloud'));
+    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('cloud'));
+    expect(checked(getByTestId('browser-translate-cloud'))).toBe(true);
+    expect(queryByText('Translations on this phone may be less accurate.')).toBeNull();
+    expect(queryByTestId('browser-page-languages')).toBeNull();
+  });
+
+  it('while On this phone processing is on: On this phone is checked, In Private cloud opens Mera Protocol', async () => {
+    useMeraProtocolStore.setState({ processingMode: ProcessingMode.OnDevice });
+    const { getByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    expect(checked(getByTestId('browser-translate-device'))).toBe(true);
+    const cloudRow = getByTestId('browser-translate-cloud');
+    expect(checked(cloudRow)).toBe(false);
+    expect(cloudRow.props.accessibilityLabel).toBe('In Private cloud, uses On this phone, opens Mera Protocol');
+    expect(cloudRow.props.accessibilityState?.disabled).toBeFalsy();
+    fireEvent.press(cloudRow);
+    expect(router.push).toHaveBeenCalledWith('/logged-in/app_container/you/mera-protocol');
     expect(useBrowserSettingsStore.getState().translationMode).toBe('cloud'); // the reader's choice is kept for later
+    expect(getByTestId('browser-translate-device-note')).toBeTruthy();
+    expect(getByTestId('browser-page-languages')).toBeTruthy();
   });
 });
 

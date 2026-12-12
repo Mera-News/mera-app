@@ -3368,8 +3368,10 @@
       "protectAsk": "Ask before a page opens another app",
       "protectDialogs": "Limit repeated page messages",
       "protectHttps": "Always use secure connections",
-      "cloudTranslate": "Translate pages in Private cloud",
-      "cloudTranslateOnPhoneA11y": "Translate pages in Private cloud, off, uses On this phone"
+      "translateTitle": "Translate pages",
+      "translateCloud": "In Private cloud",
+      "translateCloudOnPhoneA11y": "In Private cloud, uses On this phone, opens Mera Protocol",
+      "translateDeviceNote": "Translations on this phone may be less accurate."
     },
     "lang": {
       "title": "Show this page in",

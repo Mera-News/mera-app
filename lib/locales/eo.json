@@ -3364,8 +3364,10 @@
       "protectAsk": "Demandi antaŭ ol paĝo malfermas alian aplikaĵon",
       "protectDialogs": "Limigi ripetajn mesaĝojn de paĝoj",
       "protectHttps": "Ĉiam uzi sekurajn konektojn",
-      "cloudTranslate": "Traduki paĝojn en Privata nubo",
-      "cloudTranslateOnPhoneA11y": "Traduki paĝojn en Privata nubo, malŝaltita, uzas En ĉi tiu telefono"
+      "translateTitle": "Traduki paĝojn",
+      "translateCloud": "En Privata nubo",
+      "translateCloudOnPhoneA11y": "En Privata nubo, uzas En ĉi tiu telefono, malfermas Mera Protokolon",
+      "translateDeviceNote": "Tradukoj en ĉi tiu telefono eble estas malpli precizaj."
     },
     "lang": {
       "title": "Montri ĉi tiun paĝon en",

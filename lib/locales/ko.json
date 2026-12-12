@@ -3341,8 +3341,10 @@
       "protectAsk": "페이지에서 다른 앱을 열기 전에 물어보기",
       "protectDialogs": "반복되는 페이지 메시지 제한",
       "protectHttps": "항상 보안 연결 사용",
-      "cloudTranslate": "프라이빗 클라우드에서 페이지 번역",
-      "cloudTranslateOnPhoneA11y": "프라이빗 클라우드에서 페이지 번역, 꺼짐, 이 휴대폰에서 사용 중"
+      "translateTitle": "페이지 번역",
+      "translateCloud": "프라이빗 클라우드에서",
+      "translateCloudOnPhoneA11y": "프라이빗 클라우드에서, 이 휴대폰에서 사용, 메라 프로토콜 열기",
+      "translateDeviceNote": "이 휴대폰에서 하는 번역은 정확도가 떨어질 수 있어요."
     },
     "lang": {
       "title": "이 페이지를 다음 언어로 보기",

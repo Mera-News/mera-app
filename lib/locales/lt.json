@@ -3512,8 +3512,10 @@
       "protectAsk": "Klausti prieš tai, kai puslapis atidaro kitą programą",
       "protectDialogs": "Riboti pasikartojančius puslapio pranešimus",
       "protectHttps": "Visada naudoti saugius ryšius",
-      "cloudTranslate": "Versti puslapius: Privatus debesis",
-      "cloudTranslateOnPhoneA11y": "Versti puslapius: Privatus debesis, išjungta, naudojama Šiame telefone"
+      "translateTitle": "Versti puslapius",
+      "translateCloud": "Privatus debesis",
+      "translateCloudOnPhoneA11y": "Privatus debesis, naudojama „Šiame telefone“, atidaromas Mera protokolas.",
+      "translateDeviceNote": "Vertimai šiame telefone gali būti mažiau tikslūs."
     },
     "lang": {
       "title": "Rodyti šį puslapį kalba",

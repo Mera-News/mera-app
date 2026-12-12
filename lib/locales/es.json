@@ -3375,8 +3375,10 @@
       "protectAsk": "Preguntar antes de que una página abra otra app",
       "protectDialogs": "Limitar los mensajes repetidos de las páginas",
       "protectHttps": "Usar siempre conexiones seguras",
-      "cloudTranslate": "Traducir páginas en Nube privada",
-      "cloudTranslateOnPhoneA11y": "Traducir páginas en Nube privada, desactivado, usa En este teléfono"
+      "translateTitle": "Traducir páginas",
+      "translateCloud": "En Nube privada",
+      "translateCloudOnPhoneA11y": "En Nube privada, usa En este teléfono, abre Mera Protocol",
+      "translateDeviceNote": "Las traducciones en este teléfono pueden ser menos precisas."
     },
     "lang": {
       "title": "Mostrar esta página en",

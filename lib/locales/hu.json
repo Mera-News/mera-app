@@ -3364,8 +3364,10 @@
       "protectAsk": "Kérdezz, mielőtt egy oldal másik alkalmazást nyitna meg",
       "protectDialogs": "Ismétlődő oldalüzenetek korlátozása",
       "protectHttps": "Mindig biztonságos kapcsolat használata",
-      "cloudTranslate": "Oldalak fordítása Privát felhővel",
-      "cloudTranslateOnPhoneA11y": "Oldalak fordítása Privát felhővel, kikapcsolva, Ezen a telefonon fut"
+      "translateTitle": "Oldalak fordítása",
+      "translateCloud": "Privát felhő",
+      "translateCloudOnPhoneA11y": "Privát felhő, Ezen a telefonon használva, Mera Protokoll megnyitása",
+      "translateDeviceNote": "A telefonon készült fordítások pontatlanabbak lehetnek."
     },
     "lang": {
       "title": "Oldal megjelenítése erre a nyelvre:",

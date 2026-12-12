@@ -3341,8 +3341,10 @@
       "protectAsk": "網頁要開啟其他應用程式前先詢問",
       "protectDialogs": "限制網頁重複顯示訊息",
       "protectHttps": "一律使用安全連線",
-      "cloudTranslate": "使用私有雲翻譯網頁",
-      "cloudTranslateOnPhoneA11y": "使用私有雲翻譯網頁，已關閉，改為在這支手機上執行"
+      "translateTitle": "翻譯網頁",
+      "translateCloud": "在私有雲中",
+      "translateCloudOnPhoneA11y": "在私有雲中，使用在這支手機上的翻譯，開啟梅拉協定",
+      "translateDeviceNote": "手機上的翻譯結果可能較不精準。"
     },
     "lang": {
       "title": "以下列語言顯示此頁面",

@@ -3438,8 +3438,10 @@
       "protectAsk": "לשאול לפני שדף פותח אפליקציה אחרת",
       "protectDialogs": "הגבלת הודעות חוזרות מדפים",
       "protectHttps": "תמיד להשתמש בחיבורים מאובטחים",
-      "cloudTranslate": "תרגם דפים בענן פרטי",
-      "cloudTranslateOnPhoneA11y": "תרגם דפים בענן פרטי, כבוי, משתמש במכשיר הזה"
+      "translateTitle": "תרגום דפים",
+      "translateCloud": "בענן פרטי",
+      "translateCloudOnPhoneA11y": "בענן פרטי, משתמש ב'במכשיר הזה', נפתח פרוטוקול מירה",
+      "translateDeviceNote": "תרגומים בטלפון הזה עשויים להיות פחות מדויקים."
     },
     "lang": {
       "title": "הצגת הדף הזה ב-",

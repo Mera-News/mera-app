@@ -3364,8 +3364,10 @@
       "protectAsk": "Uliza kabla ukurasa haujafungua programu nyingine",
       "protectDialogs": "Punguza ujumbe unaorudiwa wa ukurasa",
       "protectHttps": "Tumia muunganisho salama kila wakati",
-      "cloudTranslate": "Tafsiri kurasa kwenye Wingu binafsi",
-      "cloudTranslateOnPhoneA11y": "Tafsiri kurasa kwenye Wingu binafsi, imezimwa, inatumia Kwenye simu hii"
+      "translateTitle": "Tafsiri kurasa",
+      "translateCloud": "Katika Wingu binafsi",
+      "translateCloudOnPhoneA11y": "Katika Wingu binafsi, hutumia Kwenye simu hii, hufungua Itifaki ya Mera",
+      "translateDeviceNote": "Tafsiri kwenye simu hii huenda zisiwe sahihi sana."
     },
     "lang": {
       "title": "Onyesha ukurasa huu kwa",

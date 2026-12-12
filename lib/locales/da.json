@@ -3364,8 +3364,10 @@
       "protectAsk": "Spørg, før en side åbner en anden app",
       "protectDialogs": "Begræns gentagne sidebeskeder",
       "protectHttps": "Brug altid sikre forbindelser",
-      "cloudTranslate": "Oversæt sider i Privat sky",
-      "cloudTranslateOnPhoneA11y": "Oversæt sider i Privat sky, fra, bruger På denne telefon"
+      "translateTitle": "Oversæt sider",
+      "translateCloud": "I Privat sky",
+      "translateCloudOnPhoneA11y": "I Privat sky, bruger På denne telefon, åbner Mera Protokol",
+      "translateDeviceNote": "Oversættelser på denne telefon er muligvis mindre præcise."
     },
     "lang": {
       "title": "Vis denne side på",

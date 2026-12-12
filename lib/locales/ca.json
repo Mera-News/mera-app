@@ -3438,8 +3438,10 @@
       "protectAsk": "Pregunta abans que una pàgina obri una altra aplicació",
       "protectDialogs": "Limita els missatges repetits de les pàgines",
       "protectHttps": "Usa sempre connexions segures",
-      "cloudTranslate": "Tradueix les pàgines a Núvol privat",
-      "cloudTranslateOnPhoneA11y": "Tradueix les pàgines a Núvol privat, desactivat, usa En aquest telèfon"
+      "translateTitle": "Tradueix les pàgines",
+      "translateCloud": "Núvol privat",
+      "translateCloudOnPhoneA11y": "Al Núvol privat, usa En aquest telèfon, obre Mera Protocol",
+      "translateDeviceNote": "Les traduccions al telèfon poden ser menys precises."
     },
     "lang": {
       "title": "Mostra aquesta pàgina en",

@@ -3512,8 +3512,10 @@
       "protectAsk": "Ptát se, než stránka otevře jinou aplikaci",
       "protectDialogs": "Omezit opakované zprávy stránky",
       "protectHttps": "Vždy používat zabezpečená připojení",
-      "cloudTranslate": "Překládání stránek: Soukromý cloud",
-      "cloudTranslateOnPhoneA11y": "Překládání stránek: Soukromý cloud, vypnuto, aplikace běží V tomto telefonu"
+      "translateTitle": "Překládat stránky",
+      "translateCloud": "Soukromý cloud",
+      "translateCloudOnPhoneA11y": "Soukromý cloud, používá V tomto telefonu, otevře Protokol Mera",
+      "translateDeviceNote": "Překlady na tomto telefonu mohou být méně přesné."
     },
     "lang": {
       "title": "Zobrazit tuto stránku v",

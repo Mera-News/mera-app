@@ -3364,8 +3364,10 @@
       "protectAsk": "Fråga innan en sida öppnar en annan app",
       "protectDialogs": "Begränsa upprepade meddelanden från sidor",
       "protectHttps": "Använd alltid säkra anslutningar",
-      "cloudTranslate": "Översätt sidor i Privat moln",
-      "cloudTranslateOnPhoneA11y": "Översätt sidor i Privat moln, av, använder På den här telefonen"
+      "translateTitle": "Översätt sidor",
+      "translateCloud": "I Privat moln",
+      "translateCloudOnPhoneA11y": "I Privat moln, använder På den här telefonen, öppnar Mera Protocol",
+      "translateDeviceNote": "Översättningar på den här telefonen kan vara mindre exakta."
     },
     "lang": {
       "title": "Visa den här sidan på",

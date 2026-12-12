@@ -3519,8 +3519,10 @@
       "protectAsk": "Pytaj, zanim strona otworzy inną aplikację",
       "protectDialogs": "Ograniczaj powtarzające się komunikaty ze stron",
       "protectHttps": "Zawsze używaj bezpiecznych połączeń",
-      "cloudTranslate": "Tłumacz strony w usłudze Prywatna chmura",
-      "cloudTranslateOnPhoneA11y": "Tłumacz strony w usłudze Prywatna chmura, wyłączone, używa: Na tym telefonie"
+      "translateTitle": "Tłumacz strony",
+      "translateCloud": "Prywatna chmura",
+      "translateCloudOnPhoneA11y": "Prywatna chmura, używa opcji Na tym telefonie, otwiera Mera Protocol",
+      "translateDeviceNote": "Tłumaczenia na tym telefonie mogą być mniej dokładne."
     },
     "lang": {
       "title": "Pokaż stronę w języku",

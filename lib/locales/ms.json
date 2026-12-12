@@ -3290,8 +3290,10 @@
       "protectAsk": "Tanya dahulu sebelum halaman membuka aplikasi lain",
       "protectDialogs": "Hadkan mesej halaman yang berulang",
       "protectHttps": "Sentiasa guna sambungan selamat",
-      "cloudTranslate": "Terjemah halaman dalam Awan persendirian",
-      "cloudTranslateOnPhoneA11y": "Terjemah halaman dalam Awan persendirian, mati, guna Pada telefon ini"
+      "translateTitle": "Terjemah halaman",
+      "translateCloud": "Dalam Awan persendirian",
+      "translateCloudOnPhoneA11y": "Dalam Awan persendirian, guna Pada telefon ini, buka Protokol Mera",
+      "translateDeviceNote": "Terjemahan pada telefon ini mungkin kurang tepat."
     },
     "lang": {
       "title": "Tunjuk halaman ini dalam",

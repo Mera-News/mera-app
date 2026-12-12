@@ -3364,8 +3364,10 @@
       "protectAsk": "Kysy ennen kuin sivu avaa toisen sovelluksen",
       "protectDialogs": "Rajoita toistuvia sivun viestejä",
       "protectHttps": "Käytä aina suojattuja yhteyksiä",
-      "cloudTranslate": "Käännä sivut kohdassa Yksityinen pilvi",
-      "cloudTranslateOnPhoneA11y": "Käännä sivut kohdassa Yksityinen pilvi, pois päältä, käyttää vaihtoehtoa Tässä puhelimessa"
+      "translateTitle": "Käännä sivut",
+      "translateCloud": "Yksityinen pilvi",
+      "translateCloudOnPhoneA11y": "Yksityinen pilvi, käyttää Tässä puhelimessa, avautuu Mera-protokolla",
+      "translateDeviceNote": "Käännökset tällä puhelimella voivat olla vähemmän tarkkoja."
     },
     "lang": {
       "title": "Näytä tämä sivu kielellä",

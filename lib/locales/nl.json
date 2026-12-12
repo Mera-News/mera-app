@@ -3367,8 +3367,10 @@
       "protectAsk": "Vraag het je eerst als een pagina een andere app opent",
       "protectDialogs": "Beperk herhaalde berichten van pagina's",
       "protectHttps": "Gebruik altijd beveiligde verbindingen",
-      "cloudTranslate": "Pagina's vertalen in Privécloud",
-      "cloudTranslateOnPhoneA11y": "Pagina's vertalen in Privécloud, uit, gebruikt Op deze telefoon"
+      "translateTitle": "Pagina's vertalen",
+      "translateCloud": "In Privécloud",
+      "translateCloudOnPhoneA11y": "In Privécloud, gebruikt Op deze telefoon, opent Mera Protocol",
+      "translateDeviceNote": "Vertalingen op deze telefoon zijn mogelijk minder nauwkeurig."
     },
     "lang": {
       "title": "Deze pagina tonen in",
