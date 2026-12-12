@@ -5,6 +5,7 @@ public commit the update was built from and the SHA-256 of the JavaScript bundle
 
 | Published | Runtime | Update group | Commit | iOS bundle SHA-256 | Android bundle SHA-256 |
 |---|---|---|---|---|---|
+| 2026-12-12 23:58 UTC | 1.4.1 | `51929968-f0b1-463b-bfe2-ba7e55ee15b9` | `a9afeba5a` cloud translation default for every reader, engine icon on the language chip, fragment-aware prompt with a retry, sequential cloud calls, a translator on every browser page, page language from text before declared lang | `bc8782bb0705a6f08ad3185858f116dd4863c584143959dcf39f2c13cfef43a2` | `8aa30df23fe4f2be08e35806dfecd517b4281a2bb6920c9161344b1adc0a0a68` |
 | 2026-12-12 21:17 UTC | 1.4.1 | `a5d4d9f4-5dbb-4542-9a84-1c1c4cbdb55c` | `eeed7509d2535cd671f8c1ec7ad95650ae525759` cloud page translation in the browser, plus main since 1.4.1 (stats share with the File.copy fix, App Attest retry, plan names); source maps not uploaded | `64d72848b8d81a83bbbef86f98ce894058a95283949c0069c0f2c652c7d9ed98` | `aef5dd0b9c771495f0f24281b96d168028b7e170cb4819ee31deb2171bef0390` |
 | 2026-12-08 | 1.4.1 | `4bad5978-842e-4790-8fe3-ce24fba412ba` | rollback to the embedded store build (supersedes `8e3c610c`: stats share still broken on device) | embedded | embedded |
 | 2026-12-08 21:19 UTC | 1.4.1 | `8e3c610c-7e88-494f-a6b4-aa0595009f90` | `fa9e5808ef7b5a21effdf37b0069a09005a3150d` | `0d045af43128635f93b13bcf3da42a602b35bb3d8511d938e3563d30a9c37a98` | `23899deff9ebc08ee4a135a1f38a8d0f7645d2f8529dc8c05c8ef1c7e4a15095` |
