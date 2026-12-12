@@ -106,7 +106,7 @@ describe('a page in a language not on the phone', () => {
     expect(await tr.resolveSource(page('de'))).toBe('de');
     expect(fake.downloads).toEqual(['de', 'nl']);
     expect(notes[0]).toEqual({ kind: 'gettingModel', source: 'de', code: 'de' });
-    expect(notes[notes.length - 1]).toEqual({ kind: 'modelReady' });
+    expect(notes.slice(-2)).toEqual([{ kind: 'modelReady' }, { kind: 'engine', engine: 'device' }]); // the chip shows the phone
     expect(await tr.translate(['Hallo'], 'de', 'nl')).toEqual(['nl:Hallo']);
     expect(fake.translateCalls).toEqual([{ texts: ['Hallo'], source: 'de', target: 'nl' }]);
     expect(mockOnTranslateTask).not.toHaveBeenCalled(); // no Apple sheet path
@@ -132,7 +132,7 @@ describe('a page in a language not on the phone', () => {
     fake.have = new Set(['en', 'de', 'nl']);
     const { tr, notes } = make();
     expect(await tr.resolveSource(page('de'))).toBe('de');
-    expect(notes).toEqual([]);
+    expect(notes).toEqual([{ kind: 'engine', engine: 'device' }]); // only where the page is translated
     expect(fake.downloads).toEqual([]);
   });
 });
