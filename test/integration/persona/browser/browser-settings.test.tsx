@@ -7,14 +7,21 @@ import BrowserSettingsScreen from '@/components/custom/config-mera/BrowserSettin
 import { getSetting, setSetting } from '@/lib/database/services/setting-service';
 import { settleDialog, useDialogQueue } from '@/lib/dialog';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
+import { router } from 'expo-router';
 import { initI18nEn } from '@/test/helpers';
+import { fakeModels } from './fake-language-models';
 
 const mockWipeAll = jest.fn(async () => undefined);
+jest.mock('@/lib/translation/language-models', () => require('./fake-language-models').fakeLanguageModelsModule());
 jest.mock('mera-news-browser', () => ({ wipeAll: () => mockWipeAll(), capabilities: () => ({ siteContainers: true }) }));
 
 beforeAll(initI18nEn);
 beforeEach(() => {
   useBrowserSettingsStore.getState().reset();
+  fakeModels.reset();
+  useMeraProtocolStore.setState({ processingMode: ProcessingMode.Cloud });
   mockWipeAll.mockClear();
 });
 
@@ -104,6 +111,35 @@ describe('safety protection switches', () => {
   });
 });
 
+describe('Translate pages in Private cloud', () => {
+  it('is on by default; turning it off writes device and shows Page languages under it', async () => {
+    const { getByTestId, getByText, queryByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    expect(getByText('Translate pages in Private cloud')).toBeTruthy();
+    expect(getByTestId('browser-cloud-translate').props.value).toBe(true);
+    expect(queryByTestId('browser-page-languages')).toBeNull();
+    fireEvent(getByTestId('browser-cloud-translate'), 'valueChange', false);
+    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('device'));
+    expect(getByTestId('browser-page-languages')).toBeTruthy();
+    fireEvent(getByTestId('browser-cloud-translate'), 'valueChange', true);
+    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('cloud'));
+    expect(queryByTestId('browser-page-languages')).toBeNull();
+  });
+
+  it('while On this phone processing is on: no switch, the value and a way to Mera Protocol, and Page languages', async () => {
+    useMeraProtocolStore.setState({ processingMode: ProcessingMode.OnDevice });
+    const { getByTestId, queryByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    expect(queryByTestId('browser-cloud-translate')).toBeNull();
+    const row = getByTestId('browser-cloud-translate-row');
+    expect(row.props.accessibilityLabel).toBe('Translate pages in Private cloud, off, uses On this phone');
+    expect(row.props.accessibilityState?.disabled).toBeFalsy();
+    fireEvent.press(row);
+    expect(router.push).toHaveBeenCalledWith('/logged-in/app_container/you/mera-protocol');
+    expect(getByTestId('browser-page-languages')).toBeTruthy();
+    expect(useBrowserSettingsStore.getState().translationMode).toBe('cloud'); // the reader's choice is kept for later
+  });
+});
+
+// Last: its dialog test leaves every later render in this file null.
 describe('Settings > Browser screen', () => {
   it('each cookie banner choice writes the setting', async () => {
     const { getByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);

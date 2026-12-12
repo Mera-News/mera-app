@@ -1,5 +1,5 @@
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
-import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
+import { ForwardChevron, Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { ScrollView } from '@/components/ui/scroll-view';
 import { Pressable } from '@/components/ui/pressable';
 import { Switch } from '@/components/ui/switch';
@@ -14,6 +14,8 @@ import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
 import { mlkitAvailable, usesMlKit } from '@/lib/translation/language-models';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { MaterialIcons } from '@expo/vector-icons';
 import { capabilities } from 'mera-news-browser';
 import { router, type Href } from 'expo-router';
@@ -50,7 +52,13 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const setProtection = useBrowserSettingsStore((s) => s.setProtection);
   // zh-TW on iOS stays on Apple's Translation, which manages its own languages; a build without ML Kit has none to list.
   const appLanguage = useAppLanguageStore((s) => s.appLanguage);
-  const pageLanguages = usesMlKit(appLanguage) && mlkitAvailable();
+  const translationMode = useBrowserSettingsStore((s) => s.translationMode);
+  const setTranslationMode = useBrowserSettingsStore((s) => s.setTranslationMode);
+  // "On this phone" processing keeps pages on the phone: the row says so and leads to where it is set.
+  const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
+  const cloud = translationMode === 'cloud' && !onDevice;
+  const pageLanguages = !cloud && usesMlKit(appLanguage) && mlkitAvailable();
+  const cloudTitle = t('browser.settings.cloudTranslate');
 
   const onDeleteAll = async () => {
     const ok = await showDialog({
@@ -78,15 +86,43 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 14, paddingBottom: endClearance }}
         >
-          {pageLanguages ? (
-            <Group>
+          <Group>
+            {onDevice ? (
+              <Pressable
+                testID="browser-cloud-translate-row"
+                onPress={() => router.push('/logged-in/app_container/you/mera-protocol' as Href)}
+                accessibilityRole="button"
+                accessibilityLabel={t('browser.settings.cloudTranslateOnPhoneA11y')}
+                style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingHorizontal: 16, paddingVertical: 12 }}
+              >
+                <Text style={{ flex: 1, color: colors.ink, fontSize: 16, lineHeight: 21 }}>{cloudTitle}</Text>
+                <Text style={{ color: colors.ink3, fontSize: 15, lineHeight: 21 }}>{t('you.settings.onThisPhone')}</Text>
+                <ForwardChevron />
+              </Pressable>
+            ) : (
+              <Row
+                testID="browser-cloud-translate-row"
+                title={cloudTitle}
+                titleLines={0}
+                trailing={
+                  <Switch
+                    testID="browser-cloud-translate"
+                    value={translationMode === 'cloud'}
+                    onToggle={(on: boolean) => setTranslationMode(on ? 'cloud' : 'device')}
+                    size="md"
+                    accessibilityLabel={cloudTitle}
+                  />
+                }
+              />
+            )}
+            {pageLanguages ? (
               <Row
                 testID="browser-page-languages"
                 title={t('browser.languages.row')}
                 onPress={() => router.push('/logged-in/app_container/you/page-languages' as Href)}
               />
-            </Group>
-          ) : null}
+            ) : null}
+          </Group>
           <GroupLabel>{t('browser.cookies.title')}</GroupLabel>
           <Group>
             {(Object.keys(MODE_KEYS) as CookieMode[]).map((mode) => (

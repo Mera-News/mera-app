@@ -30,6 +30,7 @@ beforeEach(() => {
       scoring: lane(small),
       topics: lane(small),
       background: lane(small),
+      translate: lane(small),
     },
   };
 });
