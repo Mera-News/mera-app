@@ -88,6 +88,7 @@ describe('which title a card shows', () => {
 
 describe('the browser keeps its own path', () => {
     it('a page in Italian still asks for the Italian model', async () => {
+        lp.detectLanguage.mockResolvedValue('it'); // the page's text, which wins over its declared lang
         const tr = createPageTranslator({ target: 'hi', appLanguage: 'hi', enabled: true, articleUrl: 'https://pub.com/a', onNote: () => {} });
         expect(await tr.resolveSource({ url: 'https://pub.com/a', declaredLanguage: 'it', sample: 'x' })).toBe('it');
         expect(requestedModels()).toContain('it');
