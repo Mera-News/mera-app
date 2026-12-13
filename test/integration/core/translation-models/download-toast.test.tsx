@@ -5,7 +5,7 @@ import React from 'react';
 import LanguageDownloadToast, { LANGUAGE_DOWNLOAD_TOAST_ID } from '@/components/custom/language-downloads/LanguageDownloadToast';
 import { toastWidth } from '@/components/custom/toast/MeraToast';
 import { __resetLanguageModelsForTests, getAllModels, getModel, getModels, useLanguageModels } from '@/lib/translation/language-models';
-import { getNativeLanguageName } from '@/lib/translation-service';
+import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { close, resetToastQueue, useToastQueue } from '@/lib/toast/toast-queue';
 import { initI18nEn, setAppState } from '@/test/helpers';
 import { Dimensions } from 'react-native';
@@ -76,7 +76,8 @@ const fail = async (code: string) => {
     mockFake.gates.delete(code);
   });
 };
-const name = (c: string) => getNativeLanguageName(c) ?? c;
+// The app language here is English: the toast names the language in it, never the endonym.
+const name = (c: string) => getLocalizedLanguageName(c, 'en') ?? c;
 const fillWidth = () => screen.getByTestId('language-downloads-progress-fill', { includeHiddenElements: true }).props.style.width as number;
 
 beforeAll(initI18nEn);
@@ -94,7 +95,7 @@ describe('a single download', () => {
   it('names the language on the sweeping bar, then says it is ready and goes by itself', async () => {
     await mount();
     await act(async () => void getModel('de'));
-    expect(await screen.findByText(`Getting ${name('de')}`)).toBeTruthy();
+    expect(await screen.findByText('Getting German')).toBeTruthy();
     expect(screen.getByTestId('language-downloads-progress-segment', { includeHiddenElements: true })).toBeTruthy();
     await finish('de');
     expect(await screen.findByText(`${name('de')} is ready`)).toBeTruthy();

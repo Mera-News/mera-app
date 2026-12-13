@@ -6,7 +6,8 @@
 import MeraToast from '@/components/custom/toast/MeraToast';
 import { notifyAllLanguagesReady } from '@/lib/translation/notify-all-ready';
 import { getAllModels, getModel, useLanguageModels, type ModelOutcome } from '@/lib/translation/language-models';
-import { getNativeLanguageName, resolveUiLocale } from '@/lib/translation-service';
+import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
+import { resolveUiLocale } from '@/lib/translation-service';
 import { close, isActive, show } from '@/lib/toast/toast-queue';
 import { keepToastAcrossLanguageSwitch } from '@/lib/toast-manager';
 import React, { useEffect, useRef } from 'react';
@@ -23,13 +24,14 @@ export function shownCode(run: string[], current: string | null): string {
   return current && named.includes(current) ? current : (named[0] ?? 'en');
 }
 
-const nameOf = (code: string) => getNativeLanguageName(code) ?? code;
+// Named in the language the toast is written in, never the endonym: a reader can't read a script they don't know.
+const nameOf = (code: string, locale: string) => getLocalizedLanguageName(code, locale) ?? code;
 
 // A language just picked is read in itself; every other download keeps the app language.
 const useToastLng = (lng: string | null) => (lng ? (resolveUiLocale(lng) ?? undefined) : undefined);
 
 function ProgressBody({ all }: { all: boolean }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lng = useToastLng(useLanguageModels((s) => s.switchTo));
   const code = useLanguageModels((s) => shownCode(s.run, s.current));
   const done = useLanguageModels((s) => s.bulkCodes.filter((c) => s.states[c] === 'onPhone').length);
@@ -37,15 +39,15 @@ function ProgressBody({ all }: { all: boolean }) {
   return all ? (
     <MeraToast tone="info" title={t('languageDownloads.gettingAll', { done, total, lng })} progress={total > 0 ? done / total : 0} progressTestID="language-downloads-progress" />
   ) : (
-    <MeraToast tone="info" title={t('languageDownloads.getting', { language: nameOf(code), lng })} progress progressTestID="language-downloads-progress" />
+    <MeraToast tone="info" title={t('languageDownloads.getting', { language: nameOf(code, lng ?? i18n.language), lng })} progress progressTestID="language-downloads-progress" />
   );
 }
 
 function EndBody({ kind, code, codes, lng }: { kind: ModelOutcome['kind']; code: string | null; codes: string[]; lng: string | null }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // A failed run of a picked language is stamped before the switch is undone, so only a success speaks the target.
   const ui = useToastLng(kind === 'ready' || kind === 'allReady' ? lng : null);
-  const language = nameOf(code ?? 'en');
+  const language = nameOf(code ?? 'en', ui ?? i18n.language);
   if (kind === 'allReady') return <MeraToast tone="success" title={t('languageDownloads.allReady', { lng: ui })} />;
   if (kind === 'ready') return <MeraToast tone="success" title={t('languageDownloads.ready', { language, lng: ui })} />;
   const retry = () => (kind === 'allFailed' ? getAllModels() : codes.forEach((c) => void getModel(c, { urgent: true })));

@@ -38,7 +38,8 @@ import LanguageDownloadToast from '@/components/custom/language-downloads/Langua
 import i18n from '@/lib/i18n';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { __resetLanguageModelsForTests } from '@/lib/translation/language-models';
-import { __resetTranslationStateForTests, getNativeLanguageName } from '@/lib/translation-service';
+import { __resetTranslationStateForTests } from '@/lib/translation-service';
+import { getLocalizedLanguageName } from '@/lib/algorithms/language-names';
 import { resetToastQueue, useToastQueue } from '@/lib/toast/toast-queue';
 import { initI18nEn, useFakeClock } from '@/test/helpers';
 
@@ -49,7 +50,8 @@ const Front = () => {
 const flush = async () => {
   for (let i = 0; i < 20; i++) await new Promise((r) => setImmediate(r));
 };
-const nl = () => getNativeLanguageName('es') ?? 'es';
+// Spanish named in the toast's own language, never as its endonym.
+const esIn = (lng: string) => getLocalizedLanguageName('es', lng) ?? 'es';
 const mount = () =>
   render(
     <>
@@ -76,12 +78,12 @@ it('a cancelled switch leaves the progress toast in the language the reader is i
   await mount();
   await fireEvent.press(screen.getByTestId('language-option-es'));
   await act(flush);
-  expect(screen.getByText(i18n.t('languageDownloads.getting', { language: nl(), lng: 'es' }))).toBeTruthy();
+  expect(screen.getByText(i18n.t('languageDownloads.getting', { language: esIn('es'), lng: 'es' }))).toBeTruthy();
 
   await fireEvent.press(screen.getByTestId('language-switch-cancel'));
   await act(flush);
   expect(useAppLanguageStore.getState().appLanguage).toBe('hi');
-  expect(screen.getByText(i18n.t('languageDownloads.getting', { language: nl(), lng: 'hi' }))).toBeTruthy();
+  expect(screen.getByText(i18n.t('languageDownloads.getting', { language: esIn('hi'), lng: 'hi' }))).toBeTruthy();
 });
 
 it('a failed switch shows the failure card and Try again in the language the reader is in', async () => {
@@ -93,6 +95,6 @@ it('a failed switch shows the failure card and Try again in the language the rea
     await flush();
   });
   expect(useAppLanguageStore.getState().appLanguage).toBe('hi');
-  expect(screen.getByText(i18n.t('languageDownloads.failed', { language: nl(), lng: 'hi' }))).toBeTruthy();
+  expect(screen.getByText(i18n.t('languageDownloads.failed', { language: esIn('hi'), lng: 'hi' }))).toBeTruthy();
   expect(screen.getByText(i18n.t('browser.state.retry', { lng: 'hi' }))).toBeTruthy();
 });
