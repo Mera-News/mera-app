@@ -9,13 +9,14 @@ import { useColors } from '@/lib/theme/tokens';
 
 export default function StackLayout() {
   const colors = useColors();
+  // iOS 26 blurs whatever overlaps a scrolled list's top edge, our own sliding header included.
   // Pushes use the platform's own transition (owner: library animations). A restore rebuilds the
   // stacks with no animation.
   const restoring = useRestoreInProgress();
   const { ref, onLayout } = useReportTabBarClearance();
   return (
     <View ref={ref} onLayout={onLayout} style={{ flex: 1 }}>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.base }, ...(restoring ? { animation: 'none' } : null) }} />
+      <Stack screenOptions={{ headerShown: false, scrollEdgeEffects: { top: 'hidden' }, contentStyle: { backgroundColor: colors.base }, ...(restoring ? { animation: 'none' } : null) }} />
     </View>
   );
 }
