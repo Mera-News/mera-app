@@ -3372,7 +3372,9 @@
       "translateTitle": "Sayfaları çevir",
       "translateCloud": "Özel bulutta",
       "translateCloudOnPhoneA11y": "Özel bulutta, Bu telefonda kullanılır, Mera Protocol açılır",
-      "translateDeviceNote": "Bu telefondaki çeviriler daha az doğru olabilir."
+      "translateDeviceNote": "Bu telefondaki çeviriler daha az doğru olabilir.",
+      "translateBest": "En iyi kalite",
+      "translateBestOnPhoneA11y": "En iyi kalite, Bu telefonda kullanır, Mera Protocol'ü açar"
     },
     "lang": {
       "title": "Bu sayfayı şu dilde göster",
@@ -3410,6 +3412,10 @@
       "open": "Aç",
       "downloadButton": "İndir",
       "signIn": "Bu sayfa seni Google ile oturum açtırmak istiyor."
+    },
+    "chip": {
+      "sharpening": "Netleştiriliyor…",
+      "sharpeningA11y": "Çeviri netleştiriliyor"
     }
   },
   "languageDownloads": {

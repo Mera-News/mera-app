@@ -3441,7 +3441,9 @@
       "translateTitle": "Traduce paginile",
       "translateCloud": "În Cloud privat",
       "translateCloudOnPhoneA11y": "În Cloud privat, folosește Pe acest telefon, deschide Protocolul Mera",
-      "translateDeviceNote": "Traducerile de pe acest telefon pot fi mai puțin precise."
+      "translateDeviceNote": "Traducerile de pe acest telefon pot fi mai puțin precise.",
+      "translateBest": "Cea mai bună calitate",
+      "translateBestOnPhoneA11y": "Cea mai bună calitate, folosește Pe acest telefon, deschide Mera Protocol"
     },
     "lang": {
       "title": "Arată această pagină în",
@@ -3479,6 +3481,10 @@
       "open": "Deschide",
       "downloadButton": "Descarcă",
       "signIn": "Pagina aceasta vrea să te conecteze cu Google."
+    },
+    "chip": {
+      "sharpening": "Se ascute…",
+      "sharpeningA11y": "Se ascute traducerea"
     }
   },
   "languageDownloads": {

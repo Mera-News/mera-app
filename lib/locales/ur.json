@@ -3367,7 +3367,9 @@
       "translateTitle": "صفحات کا ترجمہ کریں",
       "translateCloud": "پرائیویٹ کلاؤڈ میں",
       "translateCloudOnPhoneA11y": "پرائیویٹ کلاؤڈ میں، اس فون پر استعمال ہوتا ہے، میرا پروٹوکول کھلتا ہے",
-      "translateDeviceNote": "اس فون پر ترجمے شاید کم درست ہوں۔"
+      "translateDeviceNote": "اس فون پر ترجمے شاید کم درست ہوں۔",
+      "translateBest": "بہترین معیار",
+      "translateBestOnPhoneA11y": "بہترین معیار، اس فون پر استعمال ہوتا ہے، میرا پروٹوکول کھولتا ہے"
     },
     "lang": {
       "title": "یہ صفحہ اس زبان میں دکھائیں",
@@ -3405,6 +3407,10 @@
       "open": "کھولیں",
       "downloadButton": "ڈاؤن لوڈ کریں",
       "signIn": "یہ صفحہ آپ کو Google کے ذریعے سائن ان کرانا چاہتا ہے۔"
+    },
+    "chip": {
+      "sharpening": "تیز کیا جا رہا ہے…",
+      "sharpeningA11y": "ترجمے کو تیز کیا جا رہا ہے"
     }
   },
   "languageDownloads": {

@@ -3367,7 +3367,9 @@
       "translateTitle": "Översätt sidor",
       "translateCloud": "I Privat moln",
       "translateCloudOnPhoneA11y": "I Privat moln, använder På den här telefonen, öppnar Mera Protocol",
-      "translateDeviceNote": "Översättningar på den här telefonen kan vara mindre exakta."
+      "translateDeviceNote": "Översättningar på den här telefonen kan vara mindre exakta.",
+      "translateBest": "Bästa kvalitet",
+      "translateBestOnPhoneA11y": "Bästa kvalitet, använder ”På den här telefonen”, öppnar Mera Protokoll"
     },
     "lang": {
       "title": "Visa den här sidan på",
@@ -3405,6 +3407,10 @@
       "open": "Öppna",
       "downloadButton": "Ladda ner",
       "signIn": "Den här sidan vill logga in dig med Google."
+    },
+    "chip": {
+      "sharpening": "Skärper…",
+      "sharpeningA11y": "Skärper översättningen"
     }
   },
   "languageDownloads": {

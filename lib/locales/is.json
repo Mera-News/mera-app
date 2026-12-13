@@ -3367,7 +3367,9 @@
       "translateTitle": "Þýða síður",
       "translateCloud": "Í Einkaský",
       "translateCloudOnPhoneA11y": "Í Einkaský, notar Í þessum síma, opnar Mera samskiptareglur",
-      "translateDeviceNote": "Þýðingar í þessum síma geta verið minna nákvæmar."
+      "translateDeviceNote": "Þýðingar í þessum síma geta verið minna nákvæmar.",
+      "translateBest": "Besta gæði",
+      "translateBestOnPhoneA11y": "Besta gæði, notar Í þessum síma, opnar Mera Protocol"
     },
     "lang": {
       "title": "Sýna þessa síðu á",
@@ -3405,6 +3407,10 @@
       "open": "Opna",
       "downloadButton": "Sækja",
       "signIn": "Þessi síða vill skrá þig inn með Google."
+    },
+    "chip": {
+      "sharpening": "Skerpi…",
+      "sharpeningA11y": "Skerpi þýðingu"
     }
   },
   "languageDownloads": {

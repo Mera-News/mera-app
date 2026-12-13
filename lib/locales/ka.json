@@ -3367,7 +3367,9 @@
       "translateTitle": "გვერდების თარგმნა",
       "translateCloud": "პირადი ღრუბელი",
       "translateCloudOnPhoneA11y": "პირადი ღრუბელი, იყენებს ამ ტელეფონზე, ხსნის მერა პროტოკოლი",
-      "translateDeviceNote": "ამ ტელეფონზე თარგმანი შეიძლება ნაკლებად ზუსტი იყოს."
+      "translateDeviceNote": "ამ ტელეფონზე თარგმანი შეიძლება ნაკლებად ზუსტი იყოს.",
+      "translateBest": "საუკეთესო ხარისხი",
+      "translateBestOnPhoneA11y": "საუკეთესო ხარისხი, იყენებს ამ ტელეფონზე, ხსნის მერა პროტოკოლს"
     },
     "lang": {
       "title": "ამ გვერდის ჩვენება ენაზე",
@@ -3405,6 +3407,10 @@
       "open": "გახსნა",
       "downloadButton": "ჩამოტვირთვა",
       "signIn": "ეს გვერდი გთხოვთ, შეხვიდეთ Google-ით."
+    },
+    "chip": {
+      "sharpening": "ითარგმნება…",
+      "sharpeningA11y": "თარგმანის დახვეწა"
     }
   },
   "languageDownloads": {

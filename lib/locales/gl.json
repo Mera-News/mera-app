@@ -3441,7 +3441,9 @@
       "translateTitle": "Traducir páxinas",
       "translateCloud": "En Nube privada",
       "translateCloudOnPhoneA11y": "Na Nube privada, usa Neste teléfono, abre Protocolo Mera",
-      "translateDeviceNote": "As traducións no teléfono poden ser menos precisas."
+      "translateDeviceNote": "As traducións no teléfono poden ser menos precisas.",
+      "translateBest": "Mellor calidade",
+      "translateBestOnPhoneA11y": "Mellor calidade, usa En este teléfono, abre Mera Protocol"
     },
     "lang": {
       "title": "Mostrar esta páxina en",
@@ -3479,6 +3481,10 @@
       "open": "Abrir",
       "downloadButton": "Descargar",
       "signIn": "Esta páxina quere iniciar sesión contigo con Google."
+    },
+    "chip": {
+      "sharpening": "Afinando…",
+      "sharpeningA11y": "Afinando a tradución"
     }
   },
   "languageDownloads": {

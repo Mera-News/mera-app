@@ -3372,7 +3372,9 @@
       "translateTitle": "पेज का अनुवाद करें",
       "translateCloud": "प्राइवेट क्लाउड में",
       "translateCloudOnPhoneA11y": "प्राइवेट क्लाउड में, इस फ़ोन पर उपयोग होता है, मेरा प्रोटोकॉल खुलता है",
-      "translateDeviceNote": "इस फ़ोन पर अनुवाद कम सटीक हो सकते हैं।"
+      "translateDeviceNote": "इस फ़ोन पर अनुवाद कम सटीक हो सकते हैं।",
+      "translateBest": "सबसे अच्छी गुणवत्ता",
+      "translateBestOnPhoneA11y": "सबसे अच्छी गुणवत्ता, इस फ़ोन पर चलती है, मेरा प्रोटोकॉल खुलता है"
     },
     "lang": {
       "title": "इस भाषा में पेज दिखाएं",
@@ -3410,6 +3412,10 @@
       "open": "खोलें",
       "downloadButton": "डाउनलोड करें",
       "signIn": "यह पेज आपको Google से साइन इन करना चाहता है।"
+    },
+    "chip": {
+      "sharpening": "बेहतर किया जा रहा है…",
+      "sharpeningA11y": "अनुवाद बेहतर किया जा रहा है"
     }
   },
   "languageDownloads": {

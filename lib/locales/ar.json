@@ -3653,7 +3653,9 @@
       "translateTitle": "ترجمة الصفحات",
       "translateCloud": "في السحابة الخاصة",
       "translateCloudOnPhoneA11y": "في السحابة الخاصة، يستخدم الجهاز الموجود على هذا الهاتف، ويفتح بروتوكول ميرا",
-      "translateDeviceNote": "قد تكون الترجمات على هذا الهاتف أقل دقة."
+      "translateDeviceNote": "قد تكون الترجمات على هذا الهاتف أقل دقة.",
+      "translateBest": "أفضل جودة",
+      "translateBestOnPhoneA11y": "أفضل جودة، تستخدم على هذا الهاتف، وتفتح بروتوكول ميرا"
     },
     "lang": {
       "title": "اعرض هذه الصفحة باللغة",
@@ -3691,6 +3693,10 @@
       "open": "فتح",
       "downloadButton": "تنزيل",
       "signIn": "تريد هذه الصفحة تسجيل دخولك باستخدام Google."
+    },
+    "chip": {
+      "sharpening": "جارٍ التحسين…",
+      "sharpeningA11y": "جارٍ تحسين الترجمة"
     }
   },
   "languageDownloads": {

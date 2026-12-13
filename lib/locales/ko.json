@@ -3344,7 +3344,9 @@
       "translateTitle": "페이지 번역",
       "translateCloud": "프라이빗 클라우드에서",
       "translateCloudOnPhoneA11y": "프라이빗 클라우드에서, 이 휴대폰에서 사용, 메라 프로토콜 열기",
-      "translateDeviceNote": "이 휴대폰에서 하는 번역은 정확도가 떨어질 수 있어요."
+      "translateDeviceNote": "이 휴대폰에서 하는 번역은 정확도가 떨어질 수 있어요.",
+      "translateBest": "최고 품질",
+      "translateBestOnPhoneA11y": "최고 품질, 이 휴대폰에서 사용, 메라 프로토콜 열기"
     },
     "lang": {
       "title": "이 페이지를 다음 언어로 보기",
@@ -3382,6 +3384,10 @@
       "open": "열기",
       "downloadButton": "다운로드",
       "signIn": "이 페이지에서 Google 계정으로 로그인하려고 해요."
+    },
+    "chip": {
+      "sharpening": "선명하게 하는 중…",
+      "sharpeningA11y": "번역 선명하게 하는 중"
     }
   },
   "languageDownloads": {

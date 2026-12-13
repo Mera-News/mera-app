@@ -3441,7 +3441,9 @@
       "translateTitle": "Tulkot lapas",
       "translateCloud": "Privātais mākonis",
       "translateCloudOnPhoneA11y": "Privātais mākonis, izmanto Šajā tālrunī, atver lapu Mera protokols",
-      "translateDeviceNote": "Tulkojumi šajā tālrunī var būt mazāk precīzi."
+      "translateDeviceNote": "Tulkojumi šajā tālrunī var būt mazāk precīzi.",
+      "translateBest": "Labākā kvalitāte",
+      "translateBestOnPhoneA11y": "Labākā kvalitāte, izmanto šajā tālrunī, atver Mera protokolu"
     },
     "lang": {
       "title": "Rādīt šo lapu valodā",
@@ -3479,6 +3481,10 @@
       "open": "Atvērt",
       "downloadButton": "Lejupielādēt",
       "signIn": "Šī lapa vēlas, lai tu pierakstītos ar Google."
+    },
+    "chip": {
+      "sharpening": "Precizē…",
+      "sharpeningA11y": "Tulkojuma precizēšana"
     }
   },
   "languageDownloads": {

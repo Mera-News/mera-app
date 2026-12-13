@@ -3367,7 +3367,9 @@
       "translateTitle": "Vertaal bladsye",
       "translateCloud": "In Privaat wolk",
       "translateCloudOnPhoneA11y": "In Privaat wolk, gebruik Op hierdie foon, maak Mera Protokol oop",
-      "translateDeviceNote": "Vertalings op hierdie foon is dalk minder akkuraat."
+      "translateDeviceNote": "Vertalings op hierdie foon is dalk minder akkuraat.",
+      "translateBest": "Beste gehalte",
+      "translateBestOnPhoneA11y": "Beste gehalte, gebruik Op hierdie foon, maak Mera Protocol oop"
     },
     "lang": {
       "title": "Wys hierdie bladsy in",
@@ -3405,6 +3407,10 @@
       "open": "Maak oop",
       "downloadButton": "Laai af",
       "signIn": "Hierdie bladsy wil jou met Google laat aanmeld."
+    },
+    "chip": {
+      "sharpening": "Verskerp…",
+      "sharpeningA11y": "Verskerp vertaling"
     }
   },
   "languageDownloads": {

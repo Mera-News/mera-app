@@ -3367,7 +3367,9 @@
       "translateTitle": "Lehekülgede tõlkimine",
       "translateCloud": "Privaatne pilv",
       "translateCloudOnPhoneA11y": "Privaatne pilv, kasutab Selles telefonis, avab Mera protokolli",
-      "translateDeviceNote": "Selles telefonis tehtud tõlked võivad olla vähem täpsed."
+      "translateDeviceNote": "Selles telefonis tehtud tõlked võivad olla vähem täpsed.",
+      "translateBest": "Parim kvaliteet",
+      "translateBestOnPhoneA11y": "Parim kvaliteet, kasutab seda telefonis, avab Mera Protocol"
     },
     "lang": {
       "title": "Kuva see leht keeles",
@@ -3405,6 +3407,10 @@
       "open": "Ava",
       "downloadButton": "Laadi alla",
       "signIn": "See leht soovib sind Google'iga sisse logida."
+    },
+    "chip": {
+      "sharpening": "Täpsustamine…",
+      "sharpeningA11y": "Tõlke täpsustamine"
     }
   },
   "languageDownloads": {

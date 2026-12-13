@@ -3367,7 +3367,9 @@
       "translateTitle": "Oldalak fordítása",
       "translateCloud": "Privát felhő",
       "translateCloudOnPhoneA11y": "Privát felhő, Ezen a telefonon használva, Mera Protokoll megnyitása",
-      "translateDeviceNote": "A telefonon készült fordítások pontatlanabbak lehetnek."
+      "translateDeviceNote": "A telefonon készült fordítások pontatlanabbak lehetnek.",
+      "translateBest": "Legjobb minőség",
+      "translateBestOnPhoneA11y": "Legjobb minőség, ezen a telefonon működik, megnyitja a Mera protokollt"
     },
     "lang": {
       "title": "Oldal megjelenítése erre a nyelvre:",
@@ -3405,6 +3407,10 @@
       "open": "Megnyitás",
       "downloadButton": "Letöltés",
       "signIn": "Ez az oldal be szeretne jelentkeztetni Google-fiókjával."
+    },
+    "chip": {
+      "sharpening": "Élesítés…",
+      "sharpeningA11y": "Fordítás élesítése"
     }
   },
   "languageDownloads": {

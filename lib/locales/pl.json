@@ -3522,7 +3522,9 @@
       "translateTitle": "Tłumacz strony",
       "translateCloud": "Prywatna chmura",
       "translateCloudOnPhoneA11y": "Prywatna chmura, używa opcji Na tym telefonie, otwiera Mera Protocol",
-      "translateDeviceNote": "Tłumaczenia na tym telefonie mogą być mniej dokładne."
+      "translateDeviceNote": "Tłumaczenia na tym telefonie mogą być mniej dokładne.",
+      "translateBest": "Najlepsza jakość",
+      "translateBestOnPhoneA11y": "Najlepsza jakość, używa opcji Na tym telefonie, otwiera Mera Protocol"
     },
     "lang": {
       "title": "Pokaż stronę w języku",
@@ -3560,6 +3562,10 @@
       "open": "Otwórz",
       "downloadButton": "Pobierz",
       "signIn": "Ta strona chce zalogować Cię przez Google."
+    },
+    "chip": {
+      "sharpening": "Ulepszanie…",
+      "sharpeningA11y": "Ulepszanie tłumaczenia"
     }
   },
   "languageDownloads": {

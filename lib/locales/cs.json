@@ -3515,7 +3515,9 @@
       "translateTitle": "Překládat stránky",
       "translateCloud": "Soukromý cloud",
       "translateCloudOnPhoneA11y": "Soukromý cloud, používá V tomto telefonu, otevře Protokol Mera",
-      "translateDeviceNote": "Překlady na tomto telefonu mohou být méně přesné."
+      "translateDeviceNote": "Překlady na tomto telefonu mohou být méně přesné.",
+      "translateBest": "Nejlepší kvalita",
+      "translateBestOnPhoneA11y": "Nejlepší kvalita, používá Na tomto telefonu, otevře protokol Mera"
     },
     "lang": {
       "title": "Zobrazit tuto stránku v",
@@ -3553,6 +3555,10 @@
       "open": "Otevřít",
       "downloadButton": "Stáhnout",
       "signIn": "Tato stránka se vás chce přihlásit pomocí Googlu."
+    },
+    "chip": {
+      "sharpening": "Zostřování…",
+      "sharpeningA11y": "Zostřování překladu"
     }
   },
   "languageDownloads": {

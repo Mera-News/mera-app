@@ -3367,7 +3367,9 @@
       "translateTitle": "Traduki paĝojn",
       "translateCloud": "En Privata nubo",
       "translateCloudOnPhoneA11y": "En Privata nubo, uzas En ĉi tiu telefono, malfermas Mera Protokolon",
-      "translateDeviceNote": "Tradukoj en ĉi tiu telefono eble estas malpli precizaj."
+      "translateDeviceNote": "Tradukoj en ĉi tiu telefono eble estas malpli precizaj.",
+      "translateBest": "Plej bona kvalito",
+      "translateBestOnPhoneA11y": "Plej bona kvalito, uzas En ĉi tiu telefono, malfermas Mera Protocol"
     },
     "lang": {
       "title": "Montri ĉi tiun paĝon en",
@@ -3405,6 +3407,10 @@
       "open": "Malfermi",
       "downloadButton": "Elŝuti",
       "signIn": "Ĉi tiu paĝo volas ensaluti vin per Google."
+    },
+    "chip": {
+      "sharpening": "Akrigas…",
+      "sharpeningA11y": "Akrigas la traduko"
     }
   },
   "languageDownloads": {

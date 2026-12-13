@@ -3441,7 +3441,9 @@
       "translateTitle": "תרגום דפים",
       "translateCloud": "בענן פרטי",
       "translateCloudOnPhoneA11y": "בענן פרטי, משתמש ב'במכשיר הזה', נפתח פרוטוקול מירה",
-      "translateDeviceNote": "תרגומים בטלפון הזה עשויים להיות פחות מדויקים."
+      "translateDeviceNote": "תרגומים בטלפון הזה עשויים להיות פחות מדויקים.",
+      "translateBest": "איכות מיטבית",
+      "translateBestOnPhoneA11y": "איכות מיטבית, משתמש ב'בטלפון הזה', נפתח מירה פרוטוקול"
     },
     "lang": {
       "title": "הצגת הדף הזה ב-",
@@ -3479,6 +3481,10 @@
       "open": "פתיחה",
       "downloadButton": "הורדה",
       "signIn": "הדף הזה רוצה להתחבר אליך עם Google."
+    },
+    "chip": {
+      "sharpening": "משפר…",
+      "sharpeningA11y": "משפר את התרגום"
     }
   },
   "languageDownloads": {

@@ -3371,7 +3371,9 @@
       "translateTitle": "Translate pages",
       "translateCloud": "In Private cloud",
       "translateCloudOnPhoneA11y": "In Private cloud, uses On this phone, opens Mera Protocol",
-      "translateDeviceNote": "Translations on this phone may be less accurate."
+      "translateDeviceNote": "Translations on this phone may be less accurate.",
+      "translateBest": "Best quality",
+      "translateBestOnPhoneA11y": "Best quality, uses On this phone, opens Mera Protocol"
     },
     "lang": {
       "title": "Show this page in",
@@ -3409,6 +3411,10 @@
       "open": "Open",
       "downloadButton": "Download",
       "signIn": "This page wants to sign you in with Google."
+    },
+    "chip": {
+      "sharpening": "Sharpening…",
+      "sharpeningA11y": "Sharpening translation"
     }
   },
   "languageDownloads": {

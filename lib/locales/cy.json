@@ -3663,7 +3663,9 @@
       "translateTitle": "Cyfieithu tudalennau",
       "translateCloud": "Mewn Cwmwl preifat",
       "translateCloudOnPhoneA11y": "Mewn Cwmwl preifat, yn defnyddio Ar y ffôn hwn, yn agor Mera Protocol",
-      "translateDeviceNote": "Efallai na fydd cyfieithiadau ar y ffôn hwn mor gywir."
+      "translateDeviceNote": "Efallai na fydd cyfieithiadau ar y ffôn hwn mor gywir.",
+      "translateBest": "Yr ansawdd gorau",
+      "translateBestOnPhoneA11y": "Yr ansawdd gorau, yn defnyddio Ar y ffôn hwn, yn agor Mera Protocol"
     },
     "lang": {
       "title": "Dangos y dudalen hon yn",
@@ -3701,6 +3703,10 @@
       "open": "Agor",
       "downloadButton": "Lawrlwytho",
       "signIn": "Mae'r dudalen hon eisiau eich mewngofnodi gyda Google."
+    },
+    "chip": {
+      "sharpening": "Yn miniogi…",
+      "sharpeningA11y": "Miniogi cyfieithiad"
     }
   },
   "languageDownloads": {

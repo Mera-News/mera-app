@@ -3589,7 +3589,9 @@
       "translateTitle": "Aistrigh leathanaigh",
       "translateCloud": "Scamall príobháideach",
       "translateCloudOnPhoneA11y": "Scamall príobháideach, úsáidtear Ar an bhfón seo, osclaíonn Prótacal Mera",
-      "translateDeviceNote": "D'fhéadfadh go mbeadh aistriúcháin ar an bhfón seo níos lú cruinn."
+      "translateDeviceNote": "D'fhéadfadh go mbeadh aistriúcháin ar an bhfón seo níos lú cruinn.",
+      "translateBest": "Cáilíocht is fearr",
+      "translateBestOnPhoneA11y": "Cáilíocht is fearr, úsáideann Ar an bhfón seo, osclaíonn Prótacal Mera"
     },
     "lang": {
       "title": "Taispeáin an leathanach seo i",
@@ -3627,6 +3629,10 @@
       "open": "Oscail",
       "downloadButton": "Íosluchtaigh",
       "signIn": "Ba mhaith leis an leathanach seo tú a logáil isteach le Google."
+    },
+    "chip": {
+      "sharpening": "Ag géarú…",
+      "sharpeningA11y": "Ag géarú an aistriúcháin"
     }
   },
   "languageDownloads": {

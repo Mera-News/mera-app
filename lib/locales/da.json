@@ -3367,7 +3367,9 @@
       "translateTitle": "Oversæt sider",
       "translateCloud": "I Privat sky",
       "translateCloudOnPhoneA11y": "I Privat sky, bruger På denne telefon, åbner Mera Protokol",
-      "translateDeviceNote": "Oversættelser på denne telefon er muligvis mindre præcise."
+      "translateDeviceNote": "Oversættelser på denne telefon er muligvis mindre præcise.",
+      "translateBest": "Bedste kvalitet",
+      "translateBestOnPhoneA11y": "Bedste kvalitet, bruger På denne telefon, åbner Mera Protocol"
     },
     "lang": {
       "title": "Vis denne side på",
@@ -3405,6 +3407,10 @@
       "open": "Åbn",
       "downloadButton": "Hent",
       "signIn": "Denne side vil logge dig ind med Google."
+    },
+    "chip": {
+      "sharpening": "Skærper…",
+      "sharpeningA11y": "Skærper oversættelsen"
     }
   },
   "languageDownloads": {

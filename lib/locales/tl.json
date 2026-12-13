@@ -3367,7 +3367,9 @@
       "translateTitle": "Isalin ang mga pahina",
       "translateCloud": "Sa Pribadong cloud",
       "translateCloudOnPhoneA11y": "Sa Pribadong cloud, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol",
-      "translateDeviceNote": "Maaaring hindi gaanong tumpak ang mga salin sa telepono na ito."
+      "translateDeviceNote": "Maaaring hindi gaanong tumpak ang mga salin sa telepono na ito.",
+      "translateBest": "Pinakamahusay na kalidad",
+      "translateBestOnPhoneA11y": "Pinakamahusay na kalidad, gumagamit ng Sa teleponong ito, nagbubukas ng Mera Protocol"
     },
     "lang": {
       "title": "Ipakita ang pahinang ito sa",
@@ -3405,6 +3407,10 @@
       "open": "Buksan",
       "downloadButton": "I-download",
       "signIn": "Gusto ng pahinang ito na mag-sign in ka gamit ang Google."
+    },
+    "chip": {
+      "sharpening": "Pinapatalas…",
+      "sharpeningA11y": "Pinapatalas ang pagsasalin"
     }
   },
   "languageDownloads": {

@@ -3515,7 +3515,9 @@
       "translateTitle": "Prevajanje strani",
       "translateCloud": "Zasebni oblak",
       "translateCloudOnPhoneA11y": "Zasebni oblak, uporablja V tem telefonu, odpre Mera protokol",
-      "translateDeviceNote": "Prevodi na tem telefonu so lahko manj natančni."
+      "translateDeviceNote": "Prevodi na tem telefonu so lahko manj natančni.",
+      "translateBest": "Najboljša kakovost",
+      "translateBestOnPhoneA11y": "Najboljša kakovost, uporablja V tem telefonu in odpre protokol Mera"
     },
     "lang": {
       "title": "Pokažite to stran v",
@@ -3553,6 +3555,10 @@
       "open": "Odpri",
       "downloadButton": "Prenesi",
       "signIn": "Ta stran se želi prijaviti z vašim Google računom."
+    },
+    "chip": {
+      "sharpening": "Izboljševanje…",
+      "sharpeningA11y": "Izboljševanje prevoda"
     }
   },
   "languageDownloads": {

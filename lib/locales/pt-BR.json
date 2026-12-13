@@ -3378,7 +3378,9 @@
       "translateTitle": "Traduzir páginas",
       "translateCloud": "Na Nuvem privada",
       "translateCloudOnPhoneA11y": "Na Nuvem privada, usa Neste celular, abre Mera Protocol",
-      "translateDeviceNote": "As traduções no celular podem ser menos precisas."
+      "translateDeviceNote": "As traduções no celular podem ser menos precisas.",
+      "translateBest": "Melhor qualidade",
+      "translateBestOnPhoneA11y": "Melhor qualidade, usa No celular, abre o Mera Protocol"
     },
     "lang": {
       "title": "Mostrar esta página em",
@@ -3416,6 +3418,10 @@
       "open": "Abrir",
       "downloadButton": "Baixar",
       "signIn": "Esta página quer fazer login em você com o Google."
+    },
+    "chip": {
+      "sharpening": "Aprimorando…",
+      "sharpeningA11y": "Aprimorando a tradução"
     }
   },
   "languageDownloads": {

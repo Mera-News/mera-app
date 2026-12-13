@@ -3367,7 +3367,9 @@
       "translateTitle": "Käännä sivut",
       "translateCloud": "Yksityinen pilvi",
       "translateCloudOnPhoneA11y": "Yksityinen pilvi, käyttää Tässä puhelimessa, avautuu Mera-protokolla",
-      "translateDeviceNote": "Käännökset tällä puhelimella voivat olla vähemmän tarkkoja."
+      "translateDeviceNote": "Käännökset tällä puhelimella voivat olla vähemmän tarkkoja.",
+      "translateBest": "Paras laatu",
+      "translateBestOnPhoneA11y": "Paras laatu, käyttää Tämä puhelin -asetusta, avaa Mera Protocolin"
     },
     "lang": {
       "title": "Näytä tämä sivu kielellä",
@@ -3405,6 +3407,10 @@
       "open": "Avaa",
       "downloadButton": "Lataa",
       "signIn": "Tämä sivu haluaa kirjautua sisään Googlella."
+    },
+    "chip": {
+      "sharpening": "Terävöitetään…",
+      "sharpeningA11y": "Terävöitetään käännöstä"
     }
   },
   "languageDownloads": {

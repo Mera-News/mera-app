@@ -3441,7 +3441,9 @@
       "translateTitle": "Prevođenje stranica",
       "translateCloud": "Privatni oblak",
       "translateCloudOnPhoneA11y": "Privatni oblak, koristi Na ovom telefonu, otvara Mera protokol",
-      "translateDeviceNote": "Prijevodi na ovom telefonu mogu biti manje točni."
+      "translateDeviceNote": "Prijevodi na ovom telefonu mogu biti manje točni.",
+      "translateBest": "Najbolja kvaliteta",
+      "translateBestOnPhoneA11y": "Najbolja kvaliteta, koristi Na ovom telefonu, otvara Mera Protokol"
     },
     "lang": {
       "title": "Prikaži ovu stranicu na",
@@ -3479,6 +3481,10 @@
       "open": "Otvori",
       "downloadButton": "Preuzmi",
       "signIn": "Ova stranica želi da se prijaviš s Google računom."
+    },
+    "chip": {
+      "sharpening": "Izoštravanje…",
+      "sharpeningA11y": "Izoštravanje prijevoda"
     }
   },
   "languageDownloads": {

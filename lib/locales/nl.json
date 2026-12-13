@@ -3370,7 +3370,9 @@
       "translateTitle": "Pagina's vertalen",
       "translateCloud": "In Privécloud",
       "translateCloudOnPhoneA11y": "In Privécloud, gebruikt Op deze telefoon, opent Mera Protocol",
-      "translateDeviceNote": "Vertalingen op deze telefoon zijn mogelijk minder nauwkeurig."
+      "translateDeviceNote": "Vertalingen op deze telefoon zijn mogelijk minder nauwkeurig.",
+      "translateBest": "Beste kwaliteit",
+      "translateBestOnPhoneA11y": "Beste kwaliteit, gebruikt Op deze telefoon, opent Mera Protocol"
     },
     "lang": {
       "title": "Deze pagina tonen in",
@@ -3408,6 +3410,10 @@
       "open": "Openen",
       "downloadButton": "Downloaden",
       "signIn": "Deze pagina wil je met Google inloggen."
+    },
+    "chip": {
+      "sharpening": "Scherper maken…",
+      "sharpeningA11y": "Vertaling scherper maken"
     }
   },
   "languageDownloads": {

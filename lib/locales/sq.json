@@ -3367,7 +3367,9 @@
       "translateTitle": "Përkthe faqet",
       "translateCloud": "Në Cloud privat",
       "translateCloudOnPhoneA11y": "Në Cloud privat, përdor Në këtë telefon, hap Protokolli Mera",
-      "translateDeviceNote": "Përkthimet në këtë telefon mund të jenë më pak të sakta."
+      "translateDeviceNote": "Përkthimet në këtë telefon mund të jenë më pak të sakta.",
+      "translateBest": "Cilësia më e mirë",
+      "translateBestOnPhoneA11y": "Cilësia më e mirë, përdor Në këtë telefon, hap Mera Protocol"
     },
     "lang": {
       "title": "Shfaq këtë faqe në",
@@ -3405,6 +3407,10 @@
       "open": "Hap",
       "downloadButton": "Shkarko",
       "signIn": "Kjo faqe dëshiron të të identifikojë me Google."
+    },
+    "chip": {
+      "sharpening": "Duke e përmirësuar…",
+      "sharpeningA11y": "Duke e përmirësuar përkthimin"
     }
   },
   "languageDownloads": {

@@ -3515,7 +3515,9 @@
       "translateTitle": "Versti puslapius",
       "translateCloud": "Privatus debesis",
       "translateCloudOnPhoneA11y": "Privatus debesis, naudojama „Šiame telefone“, atidaromas Mera protokolas.",
-      "translateDeviceNote": "Vertimai šiame telefone gali būti mažiau tikslūs."
+      "translateDeviceNote": "Vertimai šiame telefone gali būti mažiau tikslūs.",
+      "translateBest": "Geriausia kokybė",
+      "translateBestOnPhoneA11y": "Geriausia kokybė, naudoja Šiame telefone, atidaro Mera Protocol"
     },
     "lang": {
       "title": "Rodyti šį puslapį kalba",
@@ -3553,6 +3555,10 @@
       "open": "Atidaryti",
       "downloadButton": "Atsisiųsti",
       "signIn": "Šis puslapis nori prisijungti prie jūsų per Google."
+    },
+    "chip": {
+      "sharpening": "Ryškinama…",
+      "sharpeningA11y": "Ryškinamas vertimas"
     }
   },
   "languageDownloads": {
