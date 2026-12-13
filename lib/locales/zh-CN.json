@@ -3342,8 +3342,6 @@
       "protectDialogs": "限制网页重复弹出消息",
       "protectHttps": "始终使用安全连接",
       "translateTitle": "翻译网页",
-      "translateCloud": "在私有云中",
-      "translateCloudOnPhoneA11y": "在私有云中，使用在这部手机上，打开梅拉协议",
       "translateDeviceNote": "手机端的翻译结果可能不够准确。",
       "translateBest": "最佳质量",
       "translateBestOnPhoneA11y": "最佳质量，使用本机上的功能，打开梅拉协议"

@@ -3365,8 +3365,6 @@
       "protectDialogs": "Begränsa upprepade meddelanden från sidor",
       "protectHttps": "Använd alltid säkra anslutningar",
       "translateTitle": "Översätt sidor",
-      "translateCloud": "I Privat moln",
-      "translateCloudOnPhoneA11y": "I Privat moln, använder På den här telefonen, öppnar Mera Protocol",
       "translateDeviceNote": "Översättningar på den här telefonen kan vara mindre exakta.",
       "translateBest": "Bästa kvalitet",
       "translateBestOnPhoneA11y": "Bästa kvalitet, använder ”På den här telefonen”, öppnar Mera Protokoll"

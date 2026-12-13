@@ -3651,8 +3651,6 @@
       "protectDialogs": "الحد من رسائل الصفحات المتكررة",
       "protectHttps": "استخدام الاتصالات الآمنة دائمًا",
       "translateTitle": "ترجمة الصفحات",
-      "translateCloud": "في السحابة الخاصة",
-      "translateCloudOnPhoneA11y": "في السحابة الخاصة، يستخدم الجهاز الموجود على هذا الهاتف، ويفتح بروتوكول ميرا",
       "translateDeviceNote": "قد تكون الترجمات على هذا الهاتف أقل دقة.",
       "translateBest": "أفضل جودة",
       "translateBestOnPhoneA11y": "أفضل جودة، تستخدم على هذا الهاتف، وتفتح بروتوكول ميرا"

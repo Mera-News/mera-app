@@ -4,9 +4,7 @@ import { pageNeedsTranslation } from '@/lib/browser/open-site';
 import { WEBSITE_URL } from '@/lib/config/branding';
 import { usePublicationReadingCriteria, type PublicationProfileKey } from '@/lib/publication-profile-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
-import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
-import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
-import { ProcessingMode } from '@/lib/generated/graphql-types';
+import { useEffectiveTranslationMode } from '@/lib/browser/effective-mode';
 import { useColors } from '@/lib/theme/tokens';
 import { buildGoogleTranslateUrl, getArticleTranslationSupport } from '@/lib/translation-service';
 import { appendReferrer, openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
@@ -56,20 +54,13 @@ function titleCasePublication(name: string): string {
         .join(' ');
 }
 
-/** The browser translates pages in Private cloud: its setting says so and "On this phone" processing is off.
- *  Both hooks are always called (the React Compiler forbids a short-circuited hook). */
-function usePagesTranslateInCloud(): boolean {
-    const mode = useBrowserSettingsStore((s) => s.translationMode);
-    const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
-    return mode === 'cloud' && !onDevice;
-}
-
-/** A language the phone cannot translate, read in phone mode: only then does Google Translate get its own pill
- *  (owner). In Private cloud the browser translates every language. */
+/** A language the phone cannot translate, read while pages translate on the phone (device mode, chosen or forced by
+ *  "On this phone" processing): only then does Google Translate get its own pill (owner). In hybrid the browser
+ *  sends every language to Private cloud. */
 function useArticleTranslationStatus(sourceLanguage: string | null | undefined, appLanguage: string) {
-    const cloud = usePagesTranslateInCloud();
+    const hybrid = useEffectiveTranslationMode() === 'hybrid';
     const status = getArticleTranslationSupport(sourceLanguage, appLanguage).status;
-    return cloud && status === 'not-translatable' ? 'translatable' : status;
+    return hybrid && status === 'not-translatable' ? 'translatable' : status;
 }
 
 /** The referrer goes on the article itself: Google carries the wrapped `u` through. */

@@ -3365,8 +3365,6 @@
       "protectDialogs": "Piira korduvaid lehe teateid",
       "protectHttps": "Kasuta alati turvalisi ühendusi",
       "translateTitle": "Lehekülgede tõlkimine",
-      "translateCloud": "Privaatne pilv",
-      "translateCloudOnPhoneA11y": "Privaatne pilv, kasutab Selles telefonis, avab Mera protokolli",
       "translateDeviceNote": "Selles telefonis tehtud tõlked võivad olla vähem täpsed.",
       "translateBest": "Parim kvaliteet",
       "translateBestOnPhoneA11y": "Parim kvaliteet, kasutab seda telefonis, avab Mera Protocol"

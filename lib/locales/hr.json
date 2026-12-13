@@ -3439,8 +3439,6 @@
       "protectDialogs": "Ograniči ponovljene poruke stranice",
       "protectHttps": "Uvijek koristi sigurne veze",
       "translateTitle": "Prevođenje stranica",
-      "translateCloud": "Privatni oblak",
-      "translateCloudOnPhoneA11y": "Privatni oblak, koristi Na ovom telefonu, otvara Mera protokol",
       "translateDeviceNote": "Prijevodi na ovom telefonu mogu biti manje točni.",
       "translateBest": "Najbolja kvaliteta",
       "translateBestOnPhoneA11y": "Najbolja kvaliteta, koristi Na ovom telefonu, otvara Mera Protokol"

@@ -10,7 +10,7 @@ jest.mock('@/lib/stores/app-language-store', () => ({
     useAppLanguage: () => 'en',
     useAppLanguageStore: { getState: () => ({ appLanguage: 'en' }) },
 }));
-let mockBrowserMode: 'cloud' | 'device' = 'device';
+let mockBrowserMode: 'hybrid' | 'device' = 'device';
 let mockProcessingMode = 'CLOUD';
 jest.mock('@/lib/stores/browser-settings-store', () => ({
     useBrowserSettingsStore: (pick: (s: { translationMode: string }) => unknown) => pick({ translationMode: mockBrowserMode }),
@@ -59,16 +59,16 @@ describe('ReadTranslateActions', () => {
         ]);
     });
 
-    // Private cloud translates every language, so Google Translate stays in the ••• menu only (owner).
-    it.each(['pa', 'ml'])('shows only the green publisher pill for %p when pages translate in Private cloud', async (lang) => {
-        mockBrowserMode = 'cloud';
+    // Hybrid translation covers every language, so Google Translate stays in the ••• menu only (owner).
+    it.each(['pa', 'ml'])('shows only the green publisher pill for %p when pages translate in hybrid mode', async (lang) => {
+        mockBrowserMode = 'hybrid';
         await mount(lang);
         expect(screen.queryByTestId('detail-read-google-translate')).toBeNull();
         expect(screen.getAllByRole('button').map((b) => b.props.accessibilityLabel)).toEqual(['Read on Example News']);
     });
 
-    it('keeps the Google Translate pill when On this phone processing overrides Private cloud', async () => {
-        mockBrowserMode = 'cloud';
+    it('keeps the Google Translate pill when On this phone processing overrides hybrid', async () => {
+        mockBrowserMode = 'hybrid';
         mockProcessingMode = 'ON_DEVICE';
         await mount('pa');
         expect(screen.getByTestId('detail-read-google-translate')).toBeTruthy();

@@ -3513,8 +3513,6 @@
       "protectDialogs": "Omezit opakované zprávy stránky",
       "protectHttps": "Vždy používat zabezpečená připojení",
       "translateTitle": "Překládat stránky",
-      "translateCloud": "Soukromý cloud",
-      "translateCloudOnPhoneA11y": "Soukromý cloud, používá V tomto telefonu, otevře Protokol Mera",
       "translateDeviceNote": "Překlady na tomto telefonu mohou být méně přesné.",
       "translateBest": "Nejlepší kvalita",
       "translateBestOnPhoneA11y": "Nejlepší kvalita, používá Na tomto telefonu, otevře protokol Mera"

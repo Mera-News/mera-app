@@ -3342,8 +3342,6 @@
       "protectDialogs": "반복되는 페이지 메시지 제한",
       "protectHttps": "항상 보안 연결 사용",
       "translateTitle": "페이지 번역",
-      "translateCloud": "프라이빗 클라우드에서",
-      "translateCloudOnPhoneA11y": "프라이빗 클라우드에서, 이 휴대폰에서 사용, 메라 프로토콜 열기",
       "translateDeviceNote": "이 휴대폰에서 하는 번역은 정확도가 떨어질 수 있어요.",
       "translateBest": "최고 품질",
       "translateBestOnPhoneA11y": "최고 품질, 이 휴대폰에서 사용, 메라 프로토콜 열기"

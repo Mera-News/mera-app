@@ -47,7 +47,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     jest.clearAllMocks();
     useAppLanguageStore.setState({ appLanguage: 'en' });
-    useBrowserSettingsStore.setState({ translationMode: 'cloud' });
+    useBrowserSettingsStore.setState({ translationMode: 'hybrid' });
 });
 
 it('offers it for an article in another language and opens Google Translate on the referred article', async () => {
@@ -67,8 +67,8 @@ it('does not offer it for an article in the app language', async () => {
     expect(screen.queryByTestId('menu-google-translate')).toBeNull();
 });
 
-// 'pa' has no phone model: in Private cloud there is no pill, so the menu offers it.
-it('offers it for a language the phone cannot translate when pages translate in Private cloud', async () => {
+// 'pa' has no phone model: in hybrid mode there is no pill, so the menu offers it.
+it('offers it for a language the phone cannot translate when pages translate in hybrid mode', async () => {
     await openMenu('pa');
     expect(await screen.findByTestId('menu-google-translate')).toBeTruthy();
 });

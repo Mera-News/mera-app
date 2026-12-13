@@ -3365,8 +3365,6 @@
       "protectDialogs": "Begræns gentagne sidebeskeder",
       "protectHttps": "Brug altid sikre forbindelser",
       "translateTitle": "Oversæt sider",
-      "translateCloud": "I Privat sky",
-      "translateCloudOnPhoneA11y": "I Privat sky, bruger På denne telefon, åbner Mera Protokol",
       "translateDeviceNote": "Oversættelser på denne telefon er muligvis mindre præcise.",
       "translateBest": "Bedste kvalitet",
       "translateBestOnPhoneA11y": "Bedste kvalitet, bruger På denne telefon, åbner Mera Protocol"

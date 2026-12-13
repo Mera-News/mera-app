@@ -3365,8 +3365,6 @@
       "protectDialogs": "পেজের বারবার বার্তা সীমিত করুন",
       "protectHttps": "সবসময় নিরাপদ সংযোগ ব্যবহার করুন",
       "translateTitle": "পেজ অনুবাদ করুন",
-      "translateCloud": "প্রাইভেট ক্লাউড",
-      "translateCloudOnPhoneA11y": "প্রাইভেট ক্লাউড, এই ফোনে ব্যবহার হয়, মেরা প্রোটোকল খোলে",
       "translateDeviceNote": "এই ফোনে করা অনুবাদ হয়তো কিছুটা কম নির্ভুল হতে পারে।",
       "translateBest": "সেরা মান",
       "translateBestOnPhoneA11y": "সেরা মান, এই ফোনে ব্যবহার করে, মেরা প্রোটোকল খোলে"

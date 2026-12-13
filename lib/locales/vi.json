@@ -3344,8 +3344,6 @@
       "protectDialogs": "Giới hạn thông báo lặp lại từ trang",
       "protectHttps": "Luôn dùng kết nối an toàn",
       "translateTitle": "Dịch trang",
-      "translateCloud": "Trên Đám mây riêng",
-      "translateCloudOnPhoneA11y": "Trên Đám mây riêng, dùng Trên điện thoại này, mở Mera Protocol",
       "translateDeviceNote": "Bản dịch trên điện thoại này có thể kém chính xác hơn.",
       "translateBest": "Chất lượng tốt nhất",
       "translateBestOnPhoneA11y": "Chất lượng tốt nhất, dùng Trên điện thoại này, mở Mera Protocol"

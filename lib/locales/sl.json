@@ -3513,8 +3513,6 @@
       "protectDialogs": "Omejite ponavljajoča se sporočila strani",
       "protectHttps": "Vedno uporabljajte varne povezave",
       "translateTitle": "Prevajanje strani",
-      "translateCloud": "Zasebni oblak",
-      "translateCloudOnPhoneA11y": "Zasebni oblak, uporablja V tem telefonu, odpre Mera protokol",
       "translateDeviceNote": "Prevodi na tem telefonu so lahko manj natančni.",
       "translateBest": "Najboljša kakovost",
       "translateBestOnPhoneA11y": "Najboljša kakovost, uporablja V tem telefonu in odpre protokol Mera"

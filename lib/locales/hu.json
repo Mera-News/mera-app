@@ -3365,8 +3365,6 @@
       "protectDialogs": "Ismétlődő oldalüzenetek korlátozása",
       "protectHttps": "Mindig biztonságos kapcsolat használata",
       "translateTitle": "Oldalak fordítása",
-      "translateCloud": "Privát felhő",
-      "translateCloudOnPhoneA11y": "Privát felhő, Ezen a telefonon használva, Mera Protokoll megnyitása",
       "translateDeviceNote": "A telefonon készült fordítások pontatlanabbak lehetnek.",
       "translateBest": "Legjobb minőség",
       "translateBestOnPhoneA11y": "Legjobb minőség, ezen a telefonon működik, megnyitja a Mera protokollt"

@@ -25,6 +25,44 @@ beforeEach(() => {
   mockWipeAll.mockClear();
 });
 
+describe('translation mode in the store', () => {
+  const mode = () => useBrowserSettingsStore.getState().translationMode;
+  const hydrateFresh = async () => {
+    useBrowserSettingsStore.getState().reset();
+    await useBrowserSettingsStore.getState().hydrate();
+  };
+
+  it('a fresh install is hybrid and writes the marker', async () => {
+    expect(mode()).toBe('hybrid');
+    await hydrateFresh();
+    expect(mode()).toBe('hybrid');
+    expect(await getSetting('browser_translation_mode')).toBe('hybrid');
+    expect(await getSetting('browser_translation_default_v2')).toBe('1');
+  });
+
+  it('a stored cloud row becomes hybrid and is rewritten', async () => {
+    await setSetting('browser_translation_default_v2', '1');
+    await setSetting('browser_translation_mode', 'cloud');
+    await hydrateFresh();
+    expect(mode()).toBe('hybrid');
+    expect(await getSetting('browser_translation_mode')).toBe('hybrid');
+  });
+
+  it('a device choice after the marker is kept', async () => {
+    await setSetting('browser_translation_default_v2', '1');
+    await setSetting('browser_translation_mode', 'device');
+    await hydrateFresh();
+    expect(mode()).toBe('device');
+    expect(await getSetting('browser_translation_mode')).toBe('device');
+  });
+
+  it('reset goes back to hybrid', () => {
+    useBrowserSettingsStore.getState().setTranslationMode('device');
+    useBrowserSettingsStore.getState().reset();
+    expect(mode()).toBe('hybrid');
+  });
+});
+
 describe('browser settings store', () => {
   it('defaults to rejecting optional cookies', () => {
     expect(useBrowserSettingsStore.getState().cookieMode).toBe('reject');
@@ -111,10 +149,10 @@ describe('safety protection switches', () => {
   });
 });
 
-describe('Translate pages: In Private cloud or On this phone', () => {
+describe('Translate pages: Best quality or On this phone', () => {
   const checked = (el: { props: { accessibilityState?: { checked?: boolean } } }) => el.props.accessibilityState?.checked;
 
-  it('starts on In Private cloud with no line and no Page languages', async () => {
+  it('starts on Best quality with no line and no Page languages', async () => {
     const { getByTestId, getByText, queryByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
     expect(getByText('Translate pages')).toBeTruthy();
     expect(getByTestId('browser-translate-cloud').props.accessibilityRole).toBe('radio');
@@ -124,7 +162,7 @@ describe('Translate pages: In Private cloud or On this phone', () => {
     expect(queryByTestId('browser-page-languages')).toBeNull();
   });
 
-  it('On this phone writes device, shows the accuracy line and Page languages; In Private cloud takes them away', async () => {
+  it('On this phone writes device, shows the accuracy line and Page languages; Best quality takes them away', async () => {
     const { getByTestId, getByText, queryByTestId, queryByText } = await render(<BrowserSettingsScreen onBack={() => {}} />);
     fireEvent.press(getByTestId('browser-translate-device'));
     await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('device'));
@@ -132,25 +170,27 @@ describe('Translate pages: In Private cloud or On this phone', () => {
     expect(getByText('Translations on this phone may be less accurate.')).toBeTruthy();
     expect(getByTestId('browser-page-languages')).toBeTruthy();
     fireEvent.press(getByTestId('browser-translate-cloud'));
-    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('cloud'));
+    await waitFor(async () => expect(await getSetting('browser_translation_mode')).toBe('hybrid'));
     expect(checked(getByTestId('browser-translate-cloud'))).toBe(true);
     expect(queryByText('Translations on this phone may be less accurate.')).toBeNull();
     expect(queryByTestId('browser-page-languages')).toBeNull();
   });
 
-  it('while On this phone processing is on: On this phone is checked, In Private cloud opens Mera Protocol', async () => {
+  it('while On this phone processing is on: On this phone is checked, Best quality opens Mera Protocol', async () => {
     useMeraProtocolStore.setState({ processingMode: ProcessingMode.OnDevice });
-    const { getByTestId } = await render(<BrowserSettingsScreen onBack={() => {}} />);
+    const { getByTestId, getByText } = await render(<BrowserSettingsScreen onBack={() => {}} />);
     expect(checked(getByTestId('browser-translate-device'))).toBe(true);
     const cloudRow = getByTestId('browser-translate-cloud');
     expect(checked(cloudRow)).toBe(false);
-    expect(cloudRow.props.accessibilityLabel).toBe('In Private cloud, uses On this phone, opens Mera Protocol');
+    expect(cloudRow.props.accessibilityLabel).toBe('Best quality, uses On this phone, opens Mera Protocol');
     expect(cloudRow.props.accessibilityState?.disabled).toBeFalsy();
     fireEvent.press(cloudRow);
     expect(router.push).toHaveBeenCalledWith('/logged-in/app_container/you/mera-protocol');
-    expect(useBrowserSettingsStore.getState().translationMode).toBe('cloud'); // the reader's choice is kept for later
+    expect(useBrowserSettingsStore.getState().translationMode).toBe('hybrid'); // the reader's choice is kept for later
     expect(getByTestId('browser-translate-device-note')).toBeTruthy();
     expect(getByTestId('browser-page-languages')).toBeTruthy();
+    expect(getByText('Best quality')).toBeTruthy();
+    expect(getByText('On this phone')).toBeTruthy();
   });
 });
 

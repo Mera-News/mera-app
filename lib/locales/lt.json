@@ -3513,8 +3513,6 @@
       "protectDialogs": "Riboti pasikartojančius puslapio pranešimus",
       "protectHttps": "Visada naudoti saugius ryšius",
       "translateTitle": "Versti puslapius",
-      "translateCloud": "Privatus debesis",
-      "translateCloudOnPhoneA11y": "Privatus debesis, naudojama „Šiame telefone“, atidaromas Mera protokolas.",
       "translateDeviceNote": "Vertimai šiame telefone gali būti mažiau tikslūs.",
       "translateBest": "Geriausia kokybė",
       "translateBestOnPhoneA11y": "Geriausia kokybė, naudoja Šiame telefone, atidaro Mera Protocol"

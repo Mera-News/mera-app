@@ -3370,8 +3370,6 @@
       "protectDialogs": "Tekrarlanan sayfa mesajlarını sınırla",
       "protectHttps": "Her zaman güvenli bağlantı kullan",
       "translateTitle": "Sayfaları çevir",
-      "translateCloud": "Özel bulutta",
-      "translateCloudOnPhoneA11y": "Özel bulutta, Bu telefonda kullanılır, Mera Protocol açılır",
       "translateDeviceNote": "Bu telefondaki çeviriler daha az doğru olabilir.",
       "translateBest": "En iyi kalite",
       "translateBestOnPhoneA11y": "En iyi kalite, Bu telefonda kullanır, Mera Protocol'ü açar"

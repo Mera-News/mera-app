@@ -3365,8 +3365,6 @@
       "protectDialogs": "Limitahan ang paulit-ulit na mensahe ng pahina",
       "protectHttps": "Laging gumamit ng secure na koneksyon",
       "translateTitle": "Isalin ang mga pahina",
-      "translateCloud": "Sa Pribadong cloud",
-      "translateCloudOnPhoneA11y": "Sa Pribadong cloud, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol",
       "translateDeviceNote": "Maaaring hindi gaanong tumpak ang mga salin sa telepono na ito.",
       "translateBest": "Pinakamahusay na kalidad",
       "translateBestOnPhoneA11y": "Pinakamahusay na kalidad, gumagamit ng Sa teleponong ito, nagbubukas ng Mera Protocol"

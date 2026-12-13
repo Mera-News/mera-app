@@ -3369,8 +3369,6 @@
       "protectDialogs": "Limit repeated page messages",
       "protectHttps": "Always use secure connections",
       "translateTitle": "Translate pages",
-      "translateCloud": "In Private cloud",
-      "translateCloudOnPhoneA11y": "In Private cloud, uses On this phone, opens Mera Protocol",
       "translateDeviceNote": "Translations on this phone may be less accurate.",
       "translateBest": "Best quality",
       "translateBestOnPhoneA11y": "Best quality, uses On this phone, opens Mera Protocol"

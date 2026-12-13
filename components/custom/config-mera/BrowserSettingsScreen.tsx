@@ -14,6 +14,7 @@ import { toastManager } from '@/lib/toast-manager';
 import { useColors } from '@/lib/theme/tokens';
 import { mlkitAvailable, usesMlKit } from '@/lib/translation/language-models';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { useEffectiveTranslationMode } from '@/lib/browser/effective-mode';
 import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -52,12 +53,11 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const setProtection = useBrowserSettingsStore((s) => s.setProtection);
   // zh-TW on iOS stays on Apple's Translation, which manages its own languages; a build without ML Kit has none to list.
   const appLanguage = useAppLanguageStore((s) => s.appLanguage);
-  const translationMode = useBrowserSettingsStore((s) => s.translationMode);
   const setTranslationMode = useBrowserSettingsStore((s) => s.setTranslationMode);
-  // "On this phone" processing keeps pages on the phone: On this phone shows checked, and Private cloud
+  // "On this phone" processing keeps pages on the phone: On this phone shows checked, and Best quality
   // leads to Mera Protocol, where that is set.
   const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
-  const cloud = translationMode === 'cloud' && !onDevice;
+  const cloud = useEffectiveTranslationMode() === 'hybrid';
   const pageLanguages = !cloud && usesMlKit(appLanguage) && mlkitAvailable();
   const choiceStyle = { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingHorizontal: 16, paddingVertical: 12 } as const;
   const choiceText = { flex: 1, color: colors.ink, fontSize: 16, lineHeight: 22 } as const;
@@ -92,13 +92,13 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           <Group>
             <Pressable
               testID="browser-translate-cloud"
-              onPress={() => (onDevice ? router.push('/logged-in/app_container/you/mera-protocol' as Href) : setTranslationMode('cloud'))}
+              onPress={() => (onDevice ? router.push('/logged-in/app_container/you/mera-protocol' as Href) : setTranslationMode('hybrid'))}
               accessibilityRole="radio"
               accessibilityState={{ selected: cloud, checked: cloud }}
-              accessibilityLabel={onDevice ? t('browser.settings.translateCloudOnPhoneA11y') : t('browser.settings.translateCloud')}
+              accessibilityLabel={onDevice ? t('browser.settings.translateBestOnPhoneA11y') : t('browser.settings.translateBest')}
               style={choiceStyle}
             >
-              <Text style={choiceText}>{t('browser.settings.translateCloud')}</Text>
+              <Text style={choiceText}>{t('browser.settings.translateBest')}</Text>
               {cloud ? <MaterialIcons name="check" size={20} color={colors.accent} /> : null}
               {onDevice ? <ForwardChevron /> : null}
             </Pressable>

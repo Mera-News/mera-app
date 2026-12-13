@@ -3439,8 +3439,6 @@
       "protectDialogs": "Limitar as mensaxes repetidas das páxinas",
       "protectHttps": "Usar sempre conexións seguras",
       "translateTitle": "Traducir páxinas",
-      "translateCloud": "En Nube privada",
-      "translateCloudOnPhoneA11y": "Na Nube privada, usa Neste teléfono, abre Protocolo Mera",
       "translateDeviceNote": "As traducións no teléfono poden ser menos precisas.",
       "translateBest": "Mellor calidade",
       "translateBestOnPhoneA11y": "Mellor calidade, usa En este teléfono, abre Mera Protocol"

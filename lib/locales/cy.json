@@ -3661,8 +3661,6 @@
       "protectDialogs": "Cyfyngu ar negeseuon tudalen ailadroddus",
       "protectHttps": "Defnyddio cysylltiadau diogel bob amser",
       "translateTitle": "Cyfieithu tudalennau",
-      "translateCloud": "Mewn Cwmwl preifat",
-      "translateCloudOnPhoneA11y": "Mewn Cwmwl preifat, yn defnyddio Ar y ffôn hwn, yn agor Mera Protocol",
       "translateDeviceNote": "Efallai na fydd cyfieithiadau ar y ffôn hwn mor gywir.",
       "translateBest": "Yr ansawdd gorau",
       "translateBestOnPhoneA11y": "Yr ansawdd gorau, yn defnyddio Ar y ffôn hwn, yn agor Mera Protocol"

@@ -3381,8 +3381,6 @@
       "protectDialogs": "Limiter les messages répétés des pages",
       "protectHttps": "Toujours utiliser des connexions sécurisées",
       "translateTitle": "Traduire les pages",
-      "translateCloud": "Dans le Cloud privé",
-      "translateCloudOnPhoneA11y": "Dans le Cloud privé, utilise Sur ce téléphone, ouvre Mera Protocol",
       "translateDeviceNote": "Les traductions sur ce téléphone peuvent être moins précises.",
       "translateBest": "Meilleure qualité",
       "translateBestOnPhoneA11y": "Meilleure qualité, utilise Sur ce téléphone, ouvre Mera Protocol"

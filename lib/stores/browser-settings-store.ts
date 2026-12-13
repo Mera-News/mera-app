@@ -23,7 +23,7 @@ interface BrowserSettingsState {
   gpc: boolean;
   /** Safety protections, all on by default. Read when the browser view is built. */
   protections: Protections;
-  /** Pages translate in Private cloud (default) or with the phone's models. */
+  /** Pages translate at the best quality (default, hybrid) or only with the phone's models. */
   translationMode: BrowserTranslationMode;
   hydrated: boolean;
   hydrate: () => Promise<void>;
@@ -36,7 +36,7 @@ interface BrowserSettingsState {
 }
 
 /**
- * Set once every reader has been moved to Private cloud translation (owner): an earlier build wrote
+ * Set once every reader has been moved to the hybrid default (owner): an earlier build wrote
  * 'device' for readers with a page language on the phone, which cannot be told apart from a choice.
  * Once set, the mode is never touched again, so a later On this phone sticks.
  */
@@ -48,10 +48,10 @@ export const useBrowserSettingsStore = create<BrowserSettingsState>()((set, get)
   cookieMode: 'reject',
   gpc: false,
   protections: parseProtections(null),
-  translationMode: 'cloud',
+  translationMode: 'hybrid',
   hydrated: false,
 
-  reset: () => set({ cookieMode: 'reject', gpc: false, protections: parseProtections(null), translationMode: 'cloud', hydrated: false }),
+  reset: () => set({ cookieMode: 'reject', gpc: false, protections: parseProtections(null), translationMode: 'hybrid', hydrated: false }),
 
   hydrate: async () => {
     try {
@@ -62,12 +62,15 @@ export const useBrowserSettingsStore = create<BrowserSettingsState>()((set, get)
         getSetting(BROWSER_TRANSLATION_MODE_KEY),
         getSetting(BROWSER_TRANSLATION_DEFAULT_KEY),
       ]);
-      let translationMode: BrowserTranslationMode = parseBrowserTranslationMode(tmode) ?? 'cloud';
+      // The client reads a stored 'cloud' as 'hybrid'; the row is rewritten so the name does not linger.
+      let translationMode: BrowserTranslationMode = parseBrowserTranslationMode(tmode) ?? 'hybrid';
       if (!moved) {
         // The mode row first: a crash between the two writes only repeats the move.
-        translationMode = 'cloud';
-        await setSetting(BROWSER_TRANSLATION_MODE_KEY, 'cloud');
+        translationMode = 'hybrid';
+        await setSetting(BROWSER_TRANSLATION_MODE_KEY, 'hybrid');
         await setSetting(BROWSER_TRANSLATION_DEFAULT_KEY, '1');
+      } else if (tmode === 'cloud') {
+        await setSetting(BROWSER_TRANSLATION_MODE_KEY, 'hybrid');
       }
       set({ cookieMode: parseCookieMode(mode), gpc: parseGpc(gpc), protections: parseProtections(prot), translationMode, hydrated: true });
     } catch (err) {

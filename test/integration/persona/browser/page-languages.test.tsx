@@ -15,7 +15,7 @@ jest.mock('mera-news-browser', () => ({ wipeAll: jest.fn(), capabilities: () => 
 beforeAll(initI18nEn);
 beforeEach(() => {
     fakeModels.reset();
-    // The row is for pages translated on the phone: cloud mode (the default) hides it.
+    // The row is for pages translated on the phone: hybrid mode (the default) hides it.
     useBrowserSettingsStore.setState({ translationMode: 'device' });
 });
 

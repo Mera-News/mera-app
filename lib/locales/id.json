@@ -3342,8 +3342,6 @@
       "protectDialogs": "Batasi pesan halaman yang berulang",
       "protectHttps": "Selalu gunakan koneksi aman",
       "translateTitle": "Terjemahkan halaman",
-      "translateCloud": "Di Cloud pribadi",
-      "translateCloudOnPhoneA11y": "Di Cloud pribadi, menggunakan Di ponsel ini, membuka Mera Protocol",
       "translateDeviceNote": "Terjemahan di ponsel ini mungkin kurang akurat.",
       "translateBest": "Kualitas terbaik",
       "translateBestOnPhoneA11y": "Kualitas terbaik, menggunakan Di ponsel ini, membuka Protokol Mera"

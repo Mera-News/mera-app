@@ -3520,8 +3520,6 @@
       "protectDialogs": "Ograniczaj powtarzające się komunikaty ze stron",
       "protectHttps": "Zawsze używaj bezpiecznych połączeń",
       "translateTitle": "Tłumacz strony",
-      "translateCloud": "Prywatna chmura",
-      "translateCloudOnPhoneA11y": "Prywatna chmura, używa opcji Na tym telefonie, otwiera Mera Protocol",
       "translateDeviceNote": "Tłumaczenia na tym telefonie mogą być mniej dokładne.",
       "translateBest": "Najlepsza jakość",
       "translateBestOnPhoneA11y": "Najlepsza jakość, używa opcji Na tym telefonie, otwiera Mera Protocol"

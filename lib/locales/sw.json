@@ -3365,8 +3365,6 @@
       "protectDialogs": "Punguza ujumbe unaorudiwa wa ukurasa",
       "protectHttps": "Tumia muunganisho salama kila wakati",
       "translateTitle": "Tafsiri kurasa",
-      "translateCloud": "Katika Wingu binafsi",
-      "translateCloudOnPhoneA11y": "Katika Wingu binafsi, hutumia Kwenye simu hii, hufungua Itifaki ya Mera",
       "translateDeviceNote": "Tafsiri kwenye simu hii huenda zisiwe sahihi sana.",
       "translateBest": "Ubora wa juu zaidi",
       "translateBestOnPhoneA11y": "Ubora wa juu zaidi, unatumia Kwenye simu hii, unafungua Mera Protocol"

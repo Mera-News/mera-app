@@ -3439,8 +3439,6 @@
       "protectDialogs": "Ierobežot atkārtotus lapas ziņojumus",
       "protectHttps": "Vienmēr izmantot drošus savienojumus",
       "translateTitle": "Tulkot lapas",
-      "translateCloud": "Privātais mākonis",
-      "translateCloudOnPhoneA11y": "Privātais mākonis, izmanto Šajā tālrunī, atver lapu Mera protokols",
       "translateDeviceNote": "Tulkojumi šajā tālrunī var būt mazāk precīzi.",
       "translateBest": "Labākā kvalitāte",
       "translateBestOnPhoneA11y": "Labākā kvalitāte, izmanto šajā tālrunī, atver Mera protokolu"
