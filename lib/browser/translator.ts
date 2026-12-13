@@ -96,9 +96,17 @@ export function createPageTranslator(o: {
   let epoch = 0;
   const mlkit = usesMlKit(o.appLanguage) && mlkitAvailable();
   let pageNo = 0;
-  // ml: how this hybrid page uses ML Kit. ready: drafts first; downloading: body text goes to the cloud, the rest waits;
-  // none: no ML Kit for the pair, everything goes to the cloud as final.
-  const freshPage = () => ({ id: ++pageNo, abort: nextPage(), hybrid: false, ml: 'none' as 'ready' | 'downloading' | 'none', nodes: 0, back: 0, nulls: 0, fails: 0, said: false });
+  // ml: how this hybrid page uses ML Kit. ready: the phone translates every node now; downloading: the phone
+  // translates the moment the models land (landed); none: no ML Kit for the pair, everything goes to the cloud as final.
+  // sent: the cloud's answer for each body text already sent, so refine never sends it twice.
+  const freshPage = () => {
+    let land!: () => void;
+    const landed = new Promise<void>((r) => (land = r));
+    return {
+      id: ++pageNo, abort: nextPage(), hybrid: false, ml: 'none' as 'ready' | 'downloading' | 'none',
+      nodes: 0, back: 0, nulls: 0, fails: 0, said: false, landed, land, sent: new Map<string, Promise<string | null>>(),
+    };
+  };
   let page = freshPage();
 
   const fail = (p: typeof page, reason: CloudFailReason) => {
@@ -106,6 +114,16 @@ export function createPageTranslator(o: {
     p.said = true;
     o.onNote({ kind: 'cloudFailed', reason });
   };
+
+  // The phone's pass over a whole walker batch: translatePageBatch answers null past one call's 40 items and
+  // 4000 chars, and a long article batch is far bigger, so it goes in calls that fit, in turn (one native slot).
+  async function phonePass(texts: string[], source: string, target: string): Promise<(string | null)[]> {
+    const out: (string | null)[] = [];
+    for (const part of chunksFor(texts, 40, 4000)) {
+      out.push(...(await translatePageBatch(part, source, target, { epoch, mlkit: true }).catch(() => part.map(() => null))));
+    }
+    return out;
+  }
 
   // silent: a draft is on screen, so a failure or a null keeps it and says nothing.
   async function cloudBatch(texts: string[], source: string, target: string, silent = false): Promise<(string | null)[]> {
@@ -201,6 +219,7 @@ export function createPageTranslator(o: {
             const settle = (ok: boolean) => {
               if (p !== page) return;
               p.ml = ok ? 'ready' : 'none';
+              p.land();
               o.onNote({ kind: 'modelReady', page: p.id });
             };
             void getModels([from, to]).then((ok) => settle(ok === true), () => settle(false));
@@ -250,25 +269,63 @@ export function createPageTranslator(o: {
         idx.forEach((i, k) => (out[i] = got[k]));
         return out;
       };
-      if (p.ml === 'ready') {
-        const ml = await translatePageBatch(texts, source, target, { epoch, mlkit: true }).catch(() => texts.map(() => null));
+      if (p.ml === 'none') return viaCloud(all);
+
+      // Body text goes to the cloud at once; the phone translates every node in parallel and neither waits
+      // for the other. Cloud text always wins: landed first, it is final; landed later, refine swaps it in.
+      const body = all.filter((i) => roles[i] !== 'other');
+      const cloudAt = new Map<number, string | null>();
+      let cloudErr: unknown = null;
+      // Silent while the phone can draft: a failure keeps its text. Downloading, the cloud may be all there is.
+      const cloud = (body.length ? cloudBatch(body.map((i) => texts[i]), source, target, p.ml === 'ready') : Promise.resolve([]))
+        .then((got) => body.forEach((i, k) => cloudAt.set(i, got[k] ?? null)))
+        .catch((err) => {
+          cloudErr = err;
+          body.forEach((i) => cloudAt.set(i, null));
+        });
+      body.forEach((i) => p.sent.set(texts[i], cloud.then(() => cloudAt.get(i) ?? null)));
+
+      if (p.ml === 'downloading') {
+        await Promise.race([cloud, p.landed]);
         if (p !== page) return texts.map(() => null);
-        // Article and headline text shows the phone's draft now and is sharpened by refine; the rest is final.
-        const lost = ml.every((x) => x === null); // a throw or the pair's breaker: the cloud takes every node as final
-        // A single node the phone missed stays original, unless it is body text: with no draft it goes to the cloud as final.
-        const cloudIdx = lost ? all : all.filter((i) => ml[i] === null && roles[i] !== 'other');
-        const sent = await viaCloud(cloudIdx);
-        return ml.map((x, i) => (x === null ? sent[i] : roles[i] !== 'other' ? { draft: x } : x));
+        // p.ml moves when the download settles, after the narrowing above.
+        if ((p.ml as string) !== 'ready') {
+          // The cloud came first (or the download failed): body text final, the rest waits for retryUntranslated.
+          await cloud;
+          if (cloudErr) throw cloudErr;
+          return texts.map((_, i) => (roles[i] === 'other' ? null : cloudAt.get(i) ?? null));
+        }
       }
-      // Still downloading: only body text goes out; everything else waits for retryUntranslated.
-      return viaCloud(p.ml === 'downloading' ? all.filter((i) => roles[i] !== 'other') : all);
+
+      const ml = await phonePass(texts, source, target);
+      if (p !== page) return texts.map(() => null);
+      if (ml.every((x) => x === null)) {
+        // A throw or the pair's breaker: the cloud takes every node as final (the body is already on its way).
+        const rest = await viaCloud(all.filter((i) => roles[i] === 'other'));
+        await cloud;
+        if (cloudErr) throw cloudErr;
+        return texts.map((_, i) => (roles[i] === 'other' ? rest[i] : cloudAt.get(i) ?? null));
+      }
+      return texts.map((t, i) => {
+        const m = ml[i];
+        if (roles[i] === 'other') return m; // final; a single node the phone missed stays original
+        if (cloudAt.has(i)) return cloudAt.get(i) ?? m; // the cloud landed first: its text is final
+        // The cloud is still out: the phone's text now (the original where it missed), refine brings the cloud's.
+        return { draft: m ?? t };
+      });
     },
     async refine(texts, source, target) {
+      const p = page;
+      // Body text the first pass already sent is not sent again: its answer is awaited.
+      const fresh = texts.filter((t) => !p.sent.has(t));
+      let got: (string | null)[] = [];
       try {
-        return await cloudBatch(texts, source, target, true);
+        got = fresh.length ? await cloudBatch(fresh, source, target, true) : [];
       } catch {
-        return texts.map(() => null);
+        got = fresh.map(() => null);
       }
+      const byText = new Map(fresh.map((t, k) => [t, got[k] ?? null]));
+      return Promise.all(texts.map((t) => (byText.has(t) ? byText.get(t)! : p.sent.get(t)!)));
     },
   };
 }

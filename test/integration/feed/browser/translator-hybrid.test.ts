@@ -53,12 +53,31 @@ describe('effective mode', () => {
 });
 
 describe('hybrid routing', () => {
-  it('drafts every node on the phone: body text as a draft, the rest final, and the cloud sees none of it', async () => {
+  // Owner flow: body text goes to the cloud at once, the phone translates every node in parallel, and the
+  // phone's text shows without waiting; the cloud never sees other text while the phone can do it.
+  it('shows the phone\'s text for every node before the cloud answers; the cloud gets body text only', async () => {
+    let answer!: (v: (string | null)[]) => void;
+    mockCloud.mockImplementationOnce(() => new Promise((r) => (answer = r)));
     const { tr } = make();
     await tr.resolveSource(pg());
     expect(await tr.translate(texts, 'de', 'en', roles)).toEqual([{ draft: 'M:h' }, { draft: 'M:a' }, 'M:o']);
-    expect(mockCloud).not.toHaveBeenCalled();
+    expect(mockCloud.mock.calls.map((c) => c[0])).toEqual([['h', 'a']]);
     expect(tr.cacheTag).toBe('hybrid');
+    // The cloud lands later and replaces the drafts through refine, with no second call.
+    answer(['C:h', 'C:a']);
+    expect(await tr.refine?.(['h', 'a'], 'de', 'en', ['headline', 'article'])).toEqual(['C:h', 'C:a']);
+    expect(mockCloud).toHaveBeenCalledTimes(1);
+  });
+
+  it('the cloud landing first is final for body text; the phone fills only the other text', async () => {
+    let phone!: () => void;
+    ml.mockImplementationOnce((t: string[]) => new Promise((r) => (phone = () => r(t.map((x) => `M:${x}`)))));
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    const out = tr.translate(texts, 'de', 'en', roles);
+    await new Promise((r) => setImmediate(r)); // the cloud answers while the phone is still at work
+    phone();
+    expect(await out).toEqual(['C:h', 'C:a', 'M:o']);
   });
 
   it('refine sends only what it is given to the cloud; nulls keep the draft', async () => {
@@ -71,11 +90,13 @@ describe('hybrid routing', () => {
     expect(notes.filter((n) => n.kind === 'cloudFailed')).toEqual([]);
   });
 
-  it('a cloud failure while sharpening keeps the drafts and says nothing', async () => {
+  it('a cloud failure keeps the phone\'s drafts and says nothing', async () => {
+    let fail!: (e: Error) => void;
+    mockCloud.mockImplementationOnce(() => new Promise((_, r) => (fail = r)));
     const { tr, notes } = make();
     await tr.resolveSource(pg());
-    await tr.translate(texts, 'de', 'en', roles);
-    mockCloud.mockRejectedValue(new Error('offline'));
+    expect(await tr.translate(texts, 'de', 'en', roles)).toEqual([{ draft: 'M:h' }, { draft: 'M:a' }, 'M:o']);
+    fail(new Error('offline'));
     expect(await tr.refine?.(['h', 'a'], 'de', 'en', ['headline', 'article'])).toEqual([null, null]);
     expect(notes.filter((n) => n.kind === 'cloudFailed')).toEqual([]);
   });
@@ -104,12 +125,13 @@ describe('hybrid routing', () => {
     expect(await tr.translate(texts, 'de', 'en', roles)).toEqual(['C:h', 'C:a', 'C:o']);
   });
 
-  it('a body node the phone missed goes to the cloud as final; an other node it missed stays original', async () => {
+  it('a body node the phone missed keeps its original until the cloud\'s text; an other node it missed stays original', async () => {
+    mockCloud.mockImplementationOnce(() => new Promise(() => {}));
     ml.mockImplementation(async (t: string[]) => t.map((x) => (x === 'h' || x === 'o' ? null : `M:${x}`)));
     const { tr } = make();
     await tr.resolveSource(pg());
-    expect(await tr.translate(texts, 'de', 'en', roles)).toEqual(['C:h', { draft: 'M:a' }, null]);
-    expect(mockCloud.mock.calls.flatMap((c) => c[0])).toEqual(['h']);
+    expect(await tr.translate(texts, 'de', 'en', roles)).toEqual([{ draft: 'h' }, { draft: 'M:a' }, null]);
+    expect(mockCloud.mock.calls.flatMap((c) => c[0])).toEqual(['h', 'a']);
   });
 
   it('an unsupported pair goes to the cloud as final, other text included', async () => {
@@ -118,6 +140,30 @@ describe('hybrid routing', () => {
     await tr.resolveSource(pg('xx'));
     expect(await tr.translate(texts, 'xx', 'en', roles)).toEqual(['C:h', 'C:a', 'C:o']);
     expect(ml).not.toHaveBeenCalled();
+  });
+});
+
+// Owner report: the language pack was on the phone, yet nothing showed until the cloud finished. A walker
+// batch holds up to 40 nodes of up to 2000 chars; translatePageBatch translates the first 4000 chars and
+// answers null for the rest (translation-service.ts), and those body nodes were awaited from the cloud
+// inside the same batch, holding back the phone's drafts with them.
+describe('the phone never waits for the cloud', () => {
+  // translatePageBatch as it ships: past 4000 chars in one call, the tail comes back null.
+  const capped = async (t: string[]) => {
+    let chars = 0;
+    return t.map((x) => ((chars += x.length) <= 4000 ? `M:${x}` : null));
+  };
+  const para = (i: number) => `p${i}`.padEnd(500, 'x');
+
+  it('shows the phone\'s text for a long article batch before the cloud answers', async () => {
+    ml.mockImplementation(capped);
+    mockCloud.mockImplementation(() => new Promise(() => {})); // the cloud never answers
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    const batch = Array.from({ length: 20 }, (_, i) => para(i));
+    const out = await Promise.race([tr.translate(batch, 'de', 'en', batch.map(() => 'article')), new Promise((r) => setTimeout(() => r('waited'), 200))]);
+    expect(out).not.toBe('waited');
+    expect((out as { draft: string }[]).every((x) => x.draft === `M:${batch[(out as unknown[]).indexOf(x)]}`)).toBe(true);
   });
 });
 
@@ -160,6 +206,18 @@ describe('model still downloading', () => {
     expect(await tr.translate(['o'], 'de', 'en', ['other'])).toEqual(['C:o']);
     expect(mockCloud.mock.calls[0][0]).toEqual(['o']);
     expect(ml).not.toHaveBeenCalled();
+  });
+
+  it('a model that lands before the cloud answers translates every node on the phone at once', async () => {
+    const landed = land(true);
+    mockCloud.mockImplementationOnce(() => new Promise(() => {}));
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    const out = tr.translate(texts, 'de', 'en', roles);
+    Object.assign(mockStates, { de: 'onPhone' });
+    landed();
+    expect(await out).toEqual([{ draft: 'M:h' }, { draft: 'M:a' }, 'M:o']);
+    expect(mockCloud.mock.calls.map((c) => c[0])).toEqual([['h', 'a']]);
   });
 
   it('a model that lands for a page the reader left is ignored', async () => {
