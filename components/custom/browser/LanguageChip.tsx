@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Animated, Easing, Pressable, View } from 'react-native';
 
 export interface LanguageChipProps {
-  mode: 'original' | 'translated' | 'translating' | 'getting';
+  mode: 'original' | 'translated' | 'translating' | 'sharpening' | 'getting';
   name: string;
   /** The page's own language, which stays true whatever the chip shows. */
   pageName: string;
@@ -27,7 +27,8 @@ const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, e
   const colors = useColors();
   const moves = useMotionAllowed();
   const glow = useRef(new Animated.Value(mode === 'original' ? 0 : 0.35)).current;
-  const lit = mode === 'translated' || mode === 'translating';
+  const lit = mode !== 'original' && mode !== 'getting';
+  const sharpening = mode === 'sharpening';
   const translating = mode === 'translating';
   const pulses = translating && !systemReduceMotion();
   const hue = translating ? colors.info : colors.accentMark;
@@ -53,9 +54,9 @@ const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, e
       accessibilityRole="button"
       accessibilityLabel={t('browser.lang.chipLabel', { language: pageName })}
       accessibilityValue={
-        mode === 'original' ? undefined : { text: mode === 'translated' ? t(engine === 'cloud' ? 'browser.lang.shownCloud' : 'browser.lang.shownDevice', { language: name }) : name }
+        mode === 'original' ? undefined : sharpening ? { text: t('browser.chip.sharpeningA11y') } : { text: mode === 'translated' ? t(engine === 'cloud' ? 'browser.lang.shownCloud' : 'browser.lang.shownDevice', { language: name }) : name }
       }
-      accessibilityState={{ expanded, busy: mode === 'translating' || mode === 'getting' }}
+      accessibilityState={{ expanded, busy: mode === 'translating' || mode === 'sharpening' || mode === 'getting' }}
       onPress={onPress}
       style={{ minHeight: 44, justifyContent: 'center', flexShrink: 0, maxWidth: 150 }}
     >
@@ -77,9 +78,10 @@ const LanguageChipBase: React.FC<LanguageChipProps> = ({ mode, name, pageName, e
           // On Lite nothing loops: a still glyph, and the status line carries the state.
           moves ? <ActivityIndicator size="small" color={colors.ink2} style={{ transform: [{ scale: 0.7 }] }} /> : <MaterialIcons name="file-download" size={12} color={colors.ink2} />
         ) : null}
-        {lit ? <MaterialIcons testID={`browser-lang-engine-${engine}`} name={engine === 'cloud' ? 'cloud' : 'smartphone'} size={12} color={colors.ink} /> : null}
+        {sharpening && moves && !systemReduceMotion() ? <ActivityIndicator testID="browser-lang-sharpening" size="small" color={colors.ink} style={{ transform: [{ scale: 0.7 }] }} /> : null}
+        {lit && !(sharpening && moves && !systemReduceMotion()) ? <MaterialIcons testID={`browser-lang-engine-${engine}`} name={engine === 'cloud' ? 'cloud' : 'smartphone'} size={12} color={colors.ink} /> : null}
         <Text numberOfLines={1} style={{ flexShrink: 1, color: lit ? colors.ink : colors.ink2, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
-          {name}
+          {sharpening ? t('browser.chip.sharpening') : name}
         </Text>
       </View>
     </Pressable>

@@ -72,7 +72,7 @@ describe('resolveSource', () => {
   it('translates with the epoch of the current page', async () => {
     const { tr } = make();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
-    expect(await tr.translate(['a'], 'de', 'en')).toEqual(['T:a']);
+    expect(await tr.translate(['a'], 'de', 'en', [])).toEqual(['T:a']);
     expect(translatePageBatch).toHaveBeenCalledWith(['a'], 'de', 'en', { epoch: 7, mlkit: false });
   });
 
@@ -107,10 +107,10 @@ class FakeCloudError extends Error {
 }
 
 describe('cloud mode', () => {
-  const cloud = (o: { mode?: 'cloud' | 'device' } = {}) => {
+  const cloud = (o: { mode?: 'hybrid' | 'device' } = {}) => {
     const notes: TranslatorNote[] = [];
     const engines: string[] = []; // where each page went, kept apart from the notes the reader sees
-    const tr = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, mode: 'cloud', onNote: (n) => (n.kind === 'engine' ? engines.push(n.engine) : notes.push(n)), ...o });
+    const tr = createPageTranslator({ target: 'en', appLanguage: 'en', enabled: true, mode: 'hybrid', onNote: (n) => (n.kind === 'engine' ? engines.push(n.engine) : notes.push(n)), ...o });
     return { tr, notes, engines };
   };
 
@@ -127,7 +127,7 @@ describe('cloud mode', () => {
     expect(await tr.resolveSource(page({ url: 'https://pub.com/secret?token=1', declaredLanguage: 'de' }))).toBe('de');
     expect(engines).toEqual(['cloud']);
     expect(status).not.toHaveBeenCalled();
-    expect(await tr.translate(['a', 'b'], 'de', 'en')).toEqual(['C:a', 'C:b']);
+    expect(await tr.translate(['a', 'b'], 'de', 'en', [])).toEqual(['C:a', 'C:b']);
     expect(translatePageBatch).not.toHaveBeenCalled();
     // Owner rule: the request is the texts, the pair and an abort signal. No URL, title or sample.
     const [texts, src, tgt, opts] = mockCloud.mock.calls[0];
@@ -150,7 +150,7 @@ describe('cloud mode', () => {
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     const texts = Array.from({ length: 40 }, (_, i) => `n${i}`);
     mockCloud.mockResolvedValueOnce(texts.map((x, i) => (i < 2 ? null : `C:${x}`)));
-    const out = await tr.translate(texts, 'de', 'en');
+    const out = await tr.translate(texts, 'de', 'en', []);
     expect(out.slice(0, 3)).toEqual([null, null, 'C:n2']);
     expect(notes).toEqual([]);
   });
@@ -160,7 +160,7 @@ describe('cloud mode', () => {
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     // 100 nodes, 30 null: the line shows once the share is judged, and only once.
     mockCloud.mockImplementation(async (t: string[]) => t.map((x) => (Number(x.slice(1)) % 10 < 3 ? null : x)));
-    for (let i = 0; i < 100; i += 20) await tr.translate(Array.from({ length: 20 }, (_, k) => `n${i + k}`), 'de', 'en');
+    for (let i = 0; i < 100; i += 20) await tr.translate(Array.from({ length: 20 }, (_, k) => `n${i + k}`), 'de', 'en', []);
     expect(notes).toEqual([{ kind: 'cloudFailed', reason: 'failed' }]);
   });
 
@@ -168,7 +168,7 @@ describe('cloud mode', () => {
     const { tr, notes } = cloud();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     mockCloud.mockRejectedValueOnce(new FakeCloudError('offline'));
-    await expect(tr.translate(['a'], 'de', 'en')).rejects.toThrow('offline');
+    await expect(tr.translate(['a'], 'de', 'en', [])).rejects.toThrow('offline');
     expect(notes).toEqual([{ kind: 'cloudFailed', reason: 'offline' }]);
   });
 
@@ -176,13 +176,13 @@ describe('cloud mode', () => {
     const { tr } = cloud();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     mockCloud.mockRejectedValue(new FakeCloudError('busy'));
-    await expect(tr.translate(['a'], 'de', 'en')).rejects.toThrow();
-    await expect(tr.translate(['b'], 'de', 'en')).rejects.toThrow();
-    expect(await tr.translate(['c', 'd'], 'de', 'en')).toEqual([null, null]);
+    await expect(tr.translate(['a'], 'de', 'en', [])).rejects.toThrow();
+    await expect(tr.translate(['b'], 'de', 'en', [])).rejects.toThrow();
+    expect(await tr.translate(['c', 'd'], 'de', 'en', [])).toEqual([null, null]);
     expect(mockCloud).toHaveBeenCalledTimes(2);
     await tr.resolveSource(page({ url: 'https://pub.com/next', declaredLanguage: 'de' }));
     mockCloud.mockResolvedValue(['e']);
-    expect(await tr.translate(['e'], 'de', 'en')).toEqual(['e']);
+    expect(await tr.translate(['e'], 'de', 'en', [])).toEqual(['e']);
     expect(mockCloud).toHaveBeenCalledTimes(3);
   });
 
@@ -191,11 +191,11 @@ describe('cloud mode', () => {
     const { tr } = cloud();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     const sent = () => mockCloud.mock.calls.reduce((n, c) => n + c[0].length, 0);
-    for (let i = 0; i < CLOUD_NODES_PER_PAGE - 1; i += 40) await tr.translate(Array.from({ length: Math.min(40, CLOUD_NODES_PER_PAGE - 1 - i) }, (_, k) => `n${i + k}`), 'de', 'en');
-    expect(await tr.translate(['last', 'over'], 'de', 'en')).toEqual(['last', null]);
+    for (let i = 0; i < CLOUD_NODES_PER_PAGE - 1; i += 40) await tr.translate(Array.from({ length: Math.min(40, CLOUD_NODES_PER_PAGE - 1 - i) }, (_, k) => `n${i + k}`), 'de', 'en', []);
+    expect(await tr.translate(['last', 'over'], 'de', 'en', [])).toEqual(['last', null]);
     expect(mockCloud.mock.calls.at(-1)?.[0]).toEqual(['last']);
     const calls = mockCloud.mock.calls.length;
-    expect(await tr.translate(['more'], 'de', 'en')).toEqual([null]);
+    expect(await tr.translate(['more'], 'de', 'en', [])).toEqual([null]);
     expect(mockCloud).toHaveBeenCalledTimes(calls);
     expect(sent()).toBe(CLOUD_NODES_PER_PAGE);
   });
@@ -208,7 +208,7 @@ describe('cloud mode', () => {
       if (t[0] === para('b')) throw new FakeCloudError('failed');
       return t.map((x) => `C${x.length}`);
     });
-    expect(await tr.translate([para('a'), para('a'), para('b'), para('c')], 'de', 'en')).toEqual(['C1500', 'C1500', null, null]);
+    expect(await tr.translate([para('a'), para('a'), para('b'), para('c')], 'de', 'en', [])).toEqual(['C1500', 'C1500', null, null]);
     expect(mockCloud.mock.calls.map((c) => c[0].length)).toEqual([2, 2]);
   });
 
@@ -220,7 +220,7 @@ describe('cloud mode', () => {
     });
     const { tr, notes } = cloud();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
-    const out = tr.translate(['a'], 'de', 'en');
+    const out = tr.translate(['a'], 'de', 'en', []);
     endPageTranslation();
     expect(signal?.aborted).toBe(true);
     expect(await out).toEqual([null]);
@@ -233,7 +233,7 @@ describe('cloud mode', () => {
       mockCloud.mockImplementation((_t: string[], _s: string, _g: string, o: { signal: AbortSignal }) => new Promise((_, reject) => o.signal.addEventListener('abort', () => reject(new Error('aborted')))));
       const { tr, notes } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
-      const out = tr.translate(['a'], 'de', 'en');
+      const out = tr.translate(['a'], 'de', 'en', []);
       jest.advanceTimersByTime(CLOUD_CALL_MS);
       await expect(out).rejects.toThrow();
       expect(notes).toEqual([{ kind: 'cloudFailed', reason: 'busy' }]);
@@ -263,7 +263,7 @@ describe('cloud mode', () => {
       slow(15_000);
       const { tr, notes } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
-      const out = tr.translate([para('a'), para('b'), para('c')], 'de', 'en');
+      const out = tr.translate([para('a'), para('b'), para('c')], 'de', 'en', []);
       expect(mockCloud).toHaveBeenCalledTimes(1); // in turn, not all at once
       await jest.advanceTimersByTimeAsync(45_000);
       expect(await out).toEqual(['Ca', 'Cb', 'Cc']);
@@ -275,7 +275,7 @@ describe('cloud mode', () => {
       slow(15_000);
       const { tr } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
-      const out = tr.translate([para('a'), para('b'), para('c'), para('d')], 'de', 'en');
+      const out = tr.translate([para('a'), para('b'), para('c'), para('d')], 'de', 'en', []);
       await jest.advanceTimersByTimeAsync(CLOUD_REPLY_MS);
       expect(await out).toEqual(['Ca', 'Cb', 'Cc', null]);
       expect(mockCloud).toHaveBeenCalledTimes(4);
@@ -285,7 +285,7 @@ describe('cloud mode', () => {
       slow(15_000);
       const { tr, notes } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
-      const out = tr.translate([para('a'), para('b'), para('c')], 'de', 'en');
+      const out = tr.translate([para('a'), para('b'), para('c')], 'de', 'en', []);
       await jest.advanceTimersByTimeAsync(5_000);
       endPageTranslation();
       expect(await out).toEqual([null, null, null]);
@@ -301,14 +301,14 @@ describe('cloud mode', () => {
     expect(await tr.resolveSource(page({ declaredLanguage: 'de' }))).toBe('de');
     expect(engines).toEqual(['device']); // the chip shows the phone
     expect(status).toHaveBeenCalled();
-    expect(await tr.translate(['a'], 'de', 'en')).toEqual(['T:a']);
+    expect(await tr.translate(['a'], 'de', 'en', [])).toEqual(['T:a']);
     expect(mockCloud).not.toHaveBeenCalled();
   });
 
   it('device mode never asks the cloud', async () => {
     const { tr } = cloud({ mode: 'device' });
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
-    await tr.translate(['a'], 'de', 'en');
+    await tr.translate(['a'], 'de', 'en', []);
     expect(mockCloudAllowed).not.toHaveBeenCalled();
     expect(mockCloud).not.toHaveBeenCalled();
   });

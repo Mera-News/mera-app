@@ -8,7 +8,7 @@ import { canonicalizeLanguageCode, primarySubtag } from '@/lib/algorithms/langua
 import { detectLanguage, langPackStatus } from '@/lib/lang-packs';
 import { bumpPageEpoch, translatePageBatch } from '@/lib/translation-service';
 import { getModels, mlkitAvailable, mlkitCodeOf, refreshModels, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
-import type { TranslationOptions } from 'mera-news-browser';
+import type { TextRole, TranslationOptions } from 'mera-news-browser';
 
 export type CloudFailReason = 'failed' | 'offline' | 'busy';
 
@@ -18,12 +18,13 @@ export type TranslatorNote =
   | { kind: 'cannotTranslate'; source?: string }
   // ML Kit path: a missing model downloads by itself; these three tell the screen what to say.
   | { kind: 'gettingModel'; source: string; code: string }
-  | { kind: 'modelReady' }
+  // `page` is set when the model landed in the background of a hybrid page: the screen retries that page's `other` nodes.
+  | { kind: 'modelReady'; page?: number }
   | { kind: 'getFailed'; source: string; code: string }
   // Cloud mode: the page did not translate, said once per page.
   | { kind: 'cloudFailed'; reason: CloudFailReason }
   /** Where this page is translated: the chip shows it, not the stored setting. */
-  | { kind: 'engine'; engine: 'cloud' | 'device' };
+  | { kind: 'engine'; engine: 'cloud' | 'device'; page: number };
 
 /** Cloud nodes per page: the walker sends visible nodes first, so a long page keeps its tail original. */
 export const CLOUD_NODES_PER_PAGE = 400;
@@ -88,12 +89,15 @@ export function createPageTranslator(o: {
   /** The article's language; trusted only on the article's own URL. */
   sourceHint?: string | null;
   onNote: (n: TranslatorNote) => void;
-  /** 'cloud' applies only while cloud is allowed (not "On this phone" processing). Default 'device'. */
-  mode?: 'device' | 'cloud';
+  /** The effective mode ('hybrid' only while cloud is allowed). Default 'device'. */
+  mode?: 'device' | 'hybrid';
 }): TranslationOptions {
   let epoch = 0;
   const mlkit = usesMlKit(o.appLanguage) && mlkitAvailable();
-  const freshPage = () => ({ abort: nextPage(), cloud: false, nodes: 0, back: 0, nulls: 0, fails: 0, said: false });
+  let pageNo = 0;
+  // ml: how this hybrid page uses ML Kit. ready: drafts first; downloading: body text goes to the cloud, the rest waits;
+  // none: no ML Kit for the pair, everything goes to the cloud as final.
+  const freshPage = () => ({ id: ++pageNo, abort: nextPage(), hybrid: false, ml: 'none' as 'ready' | 'downloading' | 'none', nodes: 0, back: 0, nulls: 0, fails: 0, said: false });
   let page = freshPage();
 
   const fail = (p: typeof page, reason: CloudFailReason) => {
@@ -102,7 +106,8 @@ export function createPageTranslator(o: {
     o.onNote({ kind: 'cloudFailed', reason });
   };
 
-  async function cloudBatch(texts: string[], source: string, target: string): Promise<(string | null)[]> {
+  // silent: a draft is on screen, so a failure or a null keeps it and says nothing.
+  async function cloudBatch(texts: string[], source: string, target: string, silent = false): Promise<(string | null)[]> {
     const p = page;
     const none = () => texts.map(() => null);
     const room = CLOUD_NODES_PER_PAGE - p.nodes;
@@ -148,7 +153,7 @@ export function createPageTranslator(o: {
       if (!ok && lost && !cap.signal.aborted) throw lost;
       p.back += got.length;
       p.nulls += got.filter((x) => x === null).length;
-      if (p.back >= NULL_SHARE_MIN_NODES && p.nulls / p.back > NULL_SHARE_LIMIT) fail(p, 'failed');
+      if (!silent && p.back >= NULL_SHARE_MIN_NODES && p.nulls / p.back > NULL_SHARE_LIMIT) fail(p, 'failed');
       return texts.map((_, i) => got[i] ?? null);
     } catch (err) {
       if (p.abort.signal.aborted) return none(); // the page moved on or the browser closed: nothing to say
@@ -157,7 +162,7 @@ export function createPageTranslator(o: {
       p.fails += 1;
       const reason = (err as { reason?: unknown } | null)?.reason;
       // Our own deadline reads as busy: the service is up but slow.
-      fail(p, reason === 'offline' || reason === 'busy' ? reason : timedOut ? 'busy' : 'failed');
+      if (!silent) fail(p, reason === 'offline' || reason === 'busy' ? reason : timedOut ? 'busy' : 'failed');
       throw err; // the module shows its error state
     } finally {
       clearTimeout(capTimer);
@@ -181,9 +186,26 @@ export function createPageTranslator(o: {
       // The module skips a page already in the target itself; it needs the source back to show the chip.
       if (primarySubtag(source) === primarySubtag(o.target)) return source;
       // Cloud: any pair, no model on the phone. The privacy choice is read here, per page.
-      if (o.mode === 'cloud' && (await (require('@/lib/llm/on-device-gate') as typeof import('@/lib/llm/on-device-gate')).cloudAllowed())) {
-        p.cloud = true;
-        o.onNote({ kind: 'engine', engine: 'cloud' });
+      const hybrid = o.mode === 'hybrid' && (await (require('@/lib/llm/on-device-gate') as typeof import('@/lib/llm/on-device-gate')).cloudAllowed());
+      if (hybrid) {
+        p.hybrid = true;
+        const from = mlkit ? mlkitCodeOf(source) : null, to = mlkit ? mlkitCodeOf(o.target) : null;
+        if (from && to) {
+          await refreshModels();
+          if ([from, to, 'en'].every((c) => useLanguageModels.getState().states[c] === 'onPhone')) p.ml = 'ready';
+          else {
+            // The page does not wait: its body text goes to the cloud now, the rest when the models land.
+            p.ml = 'downloading';
+            void getModels([from, to]).then((ok) => {
+              if (p !== page) return;
+              p.ml = ok ? 'ready' : 'none';
+              if (ok) o.onNote({ kind: 'modelReady', page: p.id });
+            }, () => {
+              if (p === page) p.ml = 'none';
+            });
+          }
+        }
+        o.onNote({ kind: 'engine', engine: 'cloud', page: p.id });
         return source;
       }
       if (mlkit) {
@@ -204,19 +226,46 @@ export function createPageTranslator(o: {
           }
           o.onNote({ kind: 'modelReady' });
         }
-        o.onNote({ kind: 'engine', engine: 'device' });
+        o.onNote({ kind: 'engine', engine: 'device', page: p.id });
         return source;
       }
       const status = await langPackStatus(nativeCode(source), nativeCode(o.target));
       if (status === 'installed') {
-        o.onNote({ kind: 'engine', engine: 'device' });
+        o.onNote({ kind: 'engine', engine: 'device', page: p.id });
         return source;
       }
       if (status === 'downloadable') o.onNote({ kind: 'packMissing', source, target: o.target });
       else o.onNote(Platform.OS === 'ios' && Number(Platform.Version) < 18 ? { kind: 'needsIos18' } : { kind: 'cannotTranslate', source });
       return null;
     },
-    translate: (texts, source, target) => (page.cloud ? cloudBatch(texts, source, target) : translatePageBatch(texts, source, target, { epoch, mlkit })),
+    cacheTag: o.mode ?? 'device',
+    async translate(texts, source, target, roles: TextRole[]) {
+      const p = page;
+      if (!p.hybrid) return translatePageBatch(texts, source, target, { epoch, mlkit });
+      const all = texts.map((_, i) => i);
+      const viaCloud = async (idx: number[]) => {
+        const got = idx.length ? await cloudBatch(idx.map((i) => texts[i]), source, target) : [];
+        const out: (string | null)[] = texts.map(() => null);
+        idx.forEach((i, k) => (out[i] = got[k]));
+        return out;
+      };
+      if (p.ml === 'ready') {
+        const ml = await translatePageBatch(texts, source, target, { epoch, mlkit: true });
+        if (p !== page) return texts.map(() => null);
+        // Article and headline text shows the phone's draft now and is sharpened by refine; the rest is final.
+        if (ml.some((x) => x !== null)) return ml.map((x, i) => (x !== null && roles[i] !== 'other' ? { draft: x } : x));
+        return viaCloud(all); // the whole batch was lost (a throw, or the pair's breaker): the cloud takes it as final
+      }
+      // Still downloading: only body text goes out; everything else waits for retryUntranslated.
+      return viaCloud(p.ml === 'downloading' ? all.filter((i) => roles[i] !== 'other') : all);
+    },
+    async refine(texts, source, target) {
+      try {
+        return await cloudBatch(texts, source, target, true);
+      } catch {
+        return texts.map(() => null);
+      }
+    },
   };
 }
 

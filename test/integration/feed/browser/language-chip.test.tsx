@@ -448,7 +448,7 @@ describe('cloud mode', () => {
   const cloud = () => jest.requireMock('@/lib/llm/translate-page').translatePageCloud as jest.Mock;
   const gate = () => jest.requireMock('@/lib/llm/on-device-gate').cloudAllowed as jest.Mock;
   beforeEach(() => {
-    useBrowserSettingsStore.setState({ translationMode: 'cloud' });
+    useBrowserSettingsStore.setState({ translationMode: 'hybrid' });
     cloud().mockClear();
     gate().mockResolvedValue(true);
   });

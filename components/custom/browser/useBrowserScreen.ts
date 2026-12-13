@@ -11,13 +11,12 @@ import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { askTarget, neverOpens, type AskTarget } from '@/lib/browser/external-target';
 import { resolveBrowserRequest } from '@/lib/browser/open-site';
 import type { CookieMode, KeepKind } from '@/lib/browser/site-keep';
+import { useEffectiveTranslationMode } from '@/lib/browser/effective-mode';
 import { createPageTranslator, endPageTranslation, type CloudFailReason, type TranslatorNote } from '@/lib/browser/translator';
 import { getModels, mlkitAvailable, mlkitCodeOf, modelsOnPhone, useLanguageModels, usesMlKit } from '@/lib/translation/language-models';
 import { bumpPageEpoch, canTranslateIntoLanguage, deviceCanTranslate, getNativeLanguageName, preparePageLanguage } from '@/lib/translation-service';
 import { holdRestartAcrossPurchase } from '@/lib/subscriptions/subscribe-flow';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
-import { ProcessingMode } from '@/lib/generated/graphql-types';
-import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { appendReferrer } from '@/lib/web-browser-utils';
 import { toastManager } from '@/lib/toast-manager';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
@@ -75,10 +74,9 @@ export function useBrowserScreen(p: BrowserParams) {
   const ctx = useUserGeoLanguageContext();
   const siteKey = useMemo(() => siteKeyOf(p.url), [p.url]);
   const view = useRef<BrowserViewHandle>(null);
-  const translationMode = useBrowserSettingsStore((s) => s.translationMode);
   // "On this phone" processing keeps every page on the phone, whatever the browser setting says.
-  const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
-  const cloud = translationMode === 'cloud' && !onDevice;
+  const effectiveMode = useEffectiveTranslationMode();
+  const cloud = effectiveMode === 'hybrid';
 
   const [setup, setSetup] = useState<{ container: Container; kind: KeepKind; consent: CookieMode; override: CookieMode | null; keptBy?: string | null } | null>(null);
   const [nav, setNav] = useState({ url: p.url, canGoBack: false, canGoForward: false });
@@ -100,6 +98,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const [chosen, setChosen] = useState<string | null>(null);
   const [translationOn, setTranslationOn] = useState(true);
   const [pageSource, setPageSource] = useState<string | null>(null);
+  const pageNo = useRef(0);
   const [engine, setEngine] = useState<'cloud' | 'device'>('device');
   const [tstate, setTstate] = useState<{ state: string; target: string } | null>(null);
   const [getting, setGetting] = useState<string | null>(null);
@@ -174,9 +173,12 @@ export function useBrowserScreen(p: BrowserParams) {
         setGetting(n.code);
       } else if (n.kind === 'modelReady' || n.kind === 'getFailed') {
         setGetting(null);
+        // A hybrid page's models landed: its `other` text waited for them. A page that moved on is ignored.
+        if (n.kind === 'modelReady' && n.page !== undefined && n.page === pageNo.current) view.current?.retryUntranslated(['other']);
         if (n.kind === 'getFailed') afterModels.current = { codes: [mlkitCodeOf(n.source), mlkitCodeOf(targetRef.current)], run: () => remountRef.current() };
       } else if (n.kind === 'engine') {
         setEngine(n.engine);
+        pageNo.current = n.page;
       } else if (n.kind === 'cloudFailed') {
         // Sticky with Try again (a reload translates the page afresh); the module's own error line never covers it.
         say({ text: t(CLOUD_FAIL_KEYS[n.reason]), action: 'reload', label: t('browser.state.retry') }, true, 'keep');
@@ -201,13 +203,13 @@ export function useBrowserScreen(p: BrowserParams) {
             enabled: translationOn,
             articleUrl: p.url,
             sourceHint: p.sourceLanguage,
-            mode: cloud ? 'cloud' : 'device',
+            mode: effectiveMode,
             onNote: (n) => onNoteRef.current(n),
           })
         : undefined,
     // A new target or on/off is read live by the view; a new container, level or key remounts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [setup?.container, setup?.consent, viewKey, target, translationOn, cloud],
+    [setup?.container, setup?.consent, viewKey, target, translationOn, effectiveMode],
   );
 
   // A sign-in or purchase left the app: when the reader returns, offer a reload.
@@ -478,10 +480,10 @@ export function useBrowserScreen(p: BrowserParams) {
       : t('browser.menu.cleared');
 
   // The chip: only once the page's language is known, and never on a phone that cannot translate.
-  const translatedTo = tstate && (tstate.state === 'done' || tstate.state === 'translating') ? tstate.target : null;
+  const translatedTo = tstate && (tstate.state === 'done' || tstate.state === 'translating' || tstate.state === 'refining') ? tstate.target : null;
   const canTranslate = cloud || (deviceCanTranslate() && canTranslateIntoLanguage(appLanguage));
   const chipOn = !!translation && canTranslate && !!(pageSource || getting || translatedTo);
-  const chipMode = (getting ? 'getting' : translatedTo ? (tstate?.state === 'translating' ? 'translating' : 'translated') : 'original') as 'getting' | 'translating' | 'translated' | 'original';
+  const chipMode = (getting ? 'getting' : translatedTo ? (tstate?.state === 'translating' ? 'translating' : tstate?.state === 'refining' ? 'sharpening' : 'translated') : 'original') as 'getting' | 'translating' | 'sharpening' | 'translated' | 'original';
   const chipName = native(getting ?? translatedTo ?? pageSource ?? '');
   const chipPageName = native(pageSource ?? '');
   const chip = useMemo(
