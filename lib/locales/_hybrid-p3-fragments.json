@@ -3,7 +3,7 @@
     "browser": {
       "settings": {
         "translateBest": "Beste gehalte",
-        "translateBestOnPhoneA11y": "Beste gehalte, gebruik Op hierdie foon, maak Mera Protocol oop"
+        "translateBestOnPhoneA11y": "Beste gehalte, gebruik Op hierdie foon, maak Mera Protokol oop"
       },
       "chip": {
         "sharpening": "Verskerp…",
@@ -27,7 +27,7 @@
     "browser": {
       "settings": {
         "translateBest": "Найлепшая якасць",
-        "translateBestOnPhoneA11y": "Найлепшая якасць, выкарыстоўвае На гэтым тэлефоне, адкрывае Пратакол Мера"
+        "translateBestOnPhoneA11y": "Найлепшая якасць, выкарыстоўвае «На гэтым тэлефоне», адкрывае Мера Пратакол"
       },
       "chip": {
         "sharpening": "Паляпшэнне…",
@@ -39,7 +39,7 @@
     "browser": {
       "settings": {
         "translateBest": "Най-добро качество",
-        "translateBestOnPhoneA11y": "Най-добро качество, използва На този телефон, отваря Протокол Мера"
+        "translateBestOnPhoneA11y": "Най-добро качество, използва „На този телефон“, отваря Мера Протокол"
       },
       "chip": {
         "sharpening": "Изостряне…",
@@ -51,7 +51,7 @@
     "browser": {
       "settings": {
         "translateBest": "সেরা মান",
-        "translateBestOnPhoneA11y": "সেরা মান, এই ফোনে ব্যবহার করে, মেরা প্রোটোকল খোলে"
+        "translateBestOnPhoneA11y": "সেরা মান, এই ফোনে ব্যবহার হয়, মেরা প্রোটোকল খোলে"
       },
       "chip": {
         "sharpening": "উন্নত করা হচ্ছে…",
@@ -63,7 +63,7 @@
     "browser": {
       "settings": {
         "translateBest": "Millor qualitat",
-        "translateBestOnPhoneA11y": "Millor qualitat, utilitza Al telèfon, obre Mera Protocol"
+        "translateBestOnPhoneA11y": "Millor qualitat, usa En aquest telèfon, obre Mera Protocol"
       },
       "chip": {
         "sharpening": "Millorant…",
@@ -75,7 +75,7 @@
     "browser": {
       "settings": {
         "translateBest": "Nejlepší kvalita",
-        "translateBestOnPhoneA11y": "Nejlepší kvalita, používá Na tomto telefonu, otevře protokol Mera"
+        "translateBestOnPhoneA11y": "Nejlepší kvalita, používá V tomto telefonu, otevře Protokol Mera"
       },
       "chip": {
         "sharpening": "Zostřování…",
@@ -99,7 +99,7 @@
     "browser": {
       "settings": {
         "translateBest": "Bedste kvalitet",
-        "translateBestOnPhoneA11y": "Bedste kvalitet, bruger På denne telefon, åbner Mera Protocol"
+        "translateBestOnPhoneA11y": "Bedste kvalitet, bruger På denne telefon, åbner Mera Protokol"
       },
       "chip": {
         "sharpening": "Skærper…",
@@ -111,7 +111,7 @@
     "browser": {
       "settings": {
         "translateBest": "Beste Qualität",
-        "translateBestOnPhoneA11y": "Beste Qualität, nutzt „Auf diesem Telefon“, öffnet Mera-Protokoll"
+        "translateBestOnPhoneA11y": "Beste Qualität, nutzt Auf diesem Telefon, öffnet Mera Protocol"
       },
       "chip": {
         "sharpening": "Wird geschärft…",
@@ -123,7 +123,7 @@
     "browser": {
       "settings": {
         "translateBest": "Καλύτερη ποιότητα",
-        "translateBestOnPhoneA11y": "Καλύτερη ποιότητα, χρησιμοποιεί Στο τηλέφωνο, ανοίγει το Μέρα Protocol"
+        "translateBestOnPhoneA11y": "Καλύτερη ποιότητα, χρησιμοποιεί τη ρύθμιση Σε αυτό το τηλέφωνο και ανοίγει το Πρωτόκολλο Μέρα"
       },
       "chip": {
         "sharpening": "Βελτίωση…",
@@ -3489,7 +3489,7 @@
     "browser": {
       "settings": {
         "translateBest": "Plej bona kvalito",
-        "translateBestOnPhoneA11y": "Plej bona kvalito, uzas En ĉi tiu telefono, malfermas Mera Protocol"
+        "translateBestOnPhoneA11y": "Plej bona kvalito, uzas En ĉi tiu telefono, malfermas Mera Protokolon"
       },
       "chip": {
         "sharpening": "Akrigas…",
@@ -3513,7 +3513,7 @@
     "browser": {
       "settings": {
         "translateBest": "Parim kvaliteet",
-        "translateBestOnPhoneA11y": "Parim kvaliteet, kasutab seda telefonis, avab Mera Protocol"
+        "translateBestOnPhoneA11y": "Parim kvaliteet, kasutab Selles telefonis, avab Mera protokolli"
       },
       "chip": {
         "sharpening": "Täpsustamine…",
@@ -3537,7 +3537,7 @@
     "browser": {
       "settings": {
         "translateBest": "Paras laatu",
-        "translateBestOnPhoneA11y": "Paras laatu, käyttää Tämä puhelin -asetusta, avaa Mera Protocolin"
+        "translateBestOnPhoneA11y": "Paras laatu, käyttää Tässä puhelimessa, avautuu Mera-protokolla"
       },
       "chip": {
         "sharpening": "Terävöitetään…",
@@ -3561,7 +3561,7 @@
     "browser": {
       "settings": {
         "translateBest": "Cáilíocht is fearr",
-        "translateBestOnPhoneA11y": "Cáilíocht is fearr, úsáideann Ar an bhfón seo, osclaíonn Prótacal Mera"
+        "translateBestOnPhoneA11y": "Cáilíocht is fearr, úsáidtear Ar an bhfón seo, osclaíonn Prótacal Mera"
       },
       "chip": {
         "sharpening": "Ag géarú…",
@@ -3573,7 +3573,7 @@
     "browser": {
       "settings": {
         "translateBest": "Mellor calidade",
-        "translateBestOnPhoneA11y": "Mellor calidade, usa En este teléfono, abre Mera Protocol"
+        "translateBestOnPhoneA11y": "Mellor calidade, usa Neste teléfono, abre Protocolo Mera"
       },
       "chip": {
         "sharpening": "Afinando…",
@@ -3585,7 +3585,7 @@
     "browser": {
       "settings": {
         "translateBest": "શ્રેષ્ઠ ગુણવત્તા",
-        "translateBestOnPhoneA11y": "શ્રેષ્ઠ ગુણવત્તા, આ ફોન પર વાપરે છે, મેરા પ્રોટોકોલ ખોલે છે"
+        "translateBestOnPhoneA11y": "શ્રેષ્ઠ ગુણવત્તા, આ ફોન પર વિકલ્પ વાપરે છે, મેરા પ્રોટોકોલ ખુલશે"
       },
       "chip": {
         "sharpening": "સુધારી રહ્યું છે…",
@@ -3597,7 +3597,7 @@
     "browser": {
       "settings": {
         "translateBest": "איכות מיטבית",
-        "translateBestOnPhoneA11y": "איכות מיטבית, משתמש ב'בטלפון הזה', נפתח מירה פרוטוקול"
+        "translateBestOnPhoneA11y": "איכות מיטבית, משתמש ב'במכשיר הזה', נפתח פרוטוקול מירה"
       },
       "chip": {
         "sharpening": "משפר…",
@@ -3609,7 +3609,7 @@
     "browser": {
       "settings": {
         "translateBest": "सबसे अच्छी गुणवत्ता",
-        "translateBestOnPhoneA11y": "सबसे अच्छी गुणवत्ता, इस फ़ोन पर चलती है, मेरा प्रोटोकॉल खुलता है"
+        "translateBestOnPhoneA11y": "सबसे अच्छी गुणवत्ता, इस फ़ोन पर उपयोग होता है, मेरा प्रोटोकॉल खुलता है"
       },
       "chip": {
         "sharpening": "बेहतर किया जा रहा है…",
@@ -3621,7 +3621,7 @@
     "browser": {
       "settings": {
         "translateBest": "Najbolja kvaliteta",
-        "translateBestOnPhoneA11y": "Najbolja kvaliteta, koristi Na ovom telefonu, otvara Mera Protokol"
+        "translateBestOnPhoneA11y": "Najbolja kvaliteta, koristi Na ovom telefonu, otvara Mera protokol"
       },
       "chip": {
         "sharpening": "Izoštravanje…",
@@ -3633,7 +3633,7 @@
     "browser": {
       "settings": {
         "translateBest": "Pi bon kalite",
-        "translateBestOnPhoneA11y": "Pi bon kalite, sèvi ak sa ki sou telefòn sa a, louvri Mera Protocol"
+        "translateBestOnPhoneA11y": "Pi bon kalite, itilize Sou telefòn sa a, louvri Pwotokòl Mera"
       },
       "chip": {
         "sharpening": "Ap amelyore…",
@@ -3645,7 +3645,7 @@
     "browser": {
       "settings": {
         "translateBest": "Legjobb minőség",
-        "translateBestOnPhoneA11y": "Legjobb minőség, ezen a telefonon működik, megnyitja a Mera protokollt"
+        "translateBestOnPhoneA11y": "Legjobb minőség, Ezen a telefonon használva, Mera Protokoll megnyitása"
       },
       "chip": {
         "sharpening": "Élesítés…",
@@ -3657,7 +3657,7 @@
     "browser": {
       "settings": {
         "translateBest": "Kualitas terbaik",
-        "translateBestOnPhoneA11y": "Kualitas terbaik, menggunakan Di ponsel ini, membuka Protokol Mera"
+        "translateBestOnPhoneA11y": "Kualitas terbaik, menggunakan Di ponsel ini, membuka Mera Protocol"
       },
       "chip": {
         "sharpening": "Mempertajam…",
@@ -3669,7 +3669,7 @@
     "browser": {
       "settings": {
         "translateBest": "Besta gæði",
-        "translateBestOnPhoneA11y": "Besta gæði, notar Í þessum síma, opnar Mera Protocol"
+        "translateBestOnPhoneA11y": "Besta gæði, notar Í þessum síma, opnar Mera samskiptareglur"
       },
       "chip": {
         "sharpening": "Skerpi…",
@@ -3681,7 +3681,7 @@
     "browser": {
       "settings": {
         "translateBest": "Migliore qualità",
-        "translateBestOnPhoneA11y": "Migliore qualità, usa Sul telefono, apre Mera Protocol"
+        "translateBestOnPhoneA11y": "Migliore qualità, usa Su questo telefono, apre Mera Protocol"
       },
       "chip": {
         "sharpening": "Miglioramento…",
@@ -3693,7 +3693,7 @@
     "browser": {
       "settings": {
         "translateBest": "最高品質",
-        "translateBestOnPhoneA11y": "最高品質、この端末で使用、メラ プロトコルを開く"
+        "translateBestOnPhoneA11y": "最高品質、この電話上を使用、メラ・プロトコルを開く"
       },
       "chip": {
         "sharpening": "シャープ化中…",
@@ -3705,7 +3705,7 @@
     "browser": {
       "settings": {
         "translateBest": "საუკეთესო ხარისხი",
-        "translateBestOnPhoneA11y": "საუკეთესო ხარისხი, იყენებს ამ ტელეფონზე, ხსნის მერა პროტოკოლს"
+        "translateBestOnPhoneA11y": "საუკეთესო ხარისხი, იყენებს ამ ტელეფონზე, ხსნის მერა პროტოკოლი"
       },
       "chip": {
         "sharpening": "ითარგმნება…",
@@ -3717,7 +3717,7 @@
     "browser": {
       "settings": {
         "translateBest": "ಅತ್ಯುತ್ತಮ ಗುಣಮಟ್ಟ",
-        "translateBestOnPhoneA11y": "ಅತ್ಯುತ್ತಮ ಗುಣಮಟ್ಟ, ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಸುತ್ತದೆ, ಮೇರಾ ಪ್ರೋಟೋಕಾಲ್ ತೆರೆಯುತ್ತದೆ"
+        "translateBestOnPhoneA11y": "ಅತ್ಯುತ್ತಮ ಗುಣಮಟ್ಟ, ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಸಲಾಗುತ್ತದೆ, ಮೇರಾ ಪ್ರೋಟೋಕಾಲ್ ತೆರೆಯುತ್ತದೆ"
       },
       "chip": {
         "sharpening": "ಸ್ಪಷ್ಟಗೊಳಿಸಲಾಗುತ್ತಿದೆ…",
@@ -3741,7 +3741,7 @@
     "browser": {
       "settings": {
         "translateBest": "Geriausia kokybė",
-        "translateBestOnPhoneA11y": "Geriausia kokybė, naudoja Šiame telefone, atidaro Mera Protocol"
+        "translateBestOnPhoneA11y": "Geriausia kokybė, naudojama „Šiame telefone“, atidaromas Mera protokolas."
       },
       "chip": {
         "sharpening": "Ryškinama…",
@@ -3753,7 +3753,7 @@
     "browser": {
       "settings": {
         "translateBest": "Labākā kvalitāte",
-        "translateBestOnPhoneA11y": "Labākā kvalitāte, izmanto šajā tālrunī, atver Mera protokolu"
+        "translateBestOnPhoneA11y": "Labākā kvalitāte, izmanto Šajā tālrunī, atver lapu Mera protokols"
       },
       "chip": {
         "sharpening": "Precizē…",
@@ -3777,7 +3777,7 @@
     "browser": {
       "settings": {
         "translateBest": "सर्वोत्तम गुणवत्ता",
-        "translateBestOnPhoneA11y": "सर्वोत्तम गुणवत्ता, या फोनवर चालते, मेरा प्रोटोकॉल उघडते"
+        "translateBestOnPhoneA11y": "सर्वोत्तम गुणवत्ता, या फोनवर वापरते, मेरा प्रोटोकॉल उघडते"
       },
       "chip": {
         "sharpening": "सुधारत आहे…",
@@ -3789,7 +3789,7 @@
     "browser": {
       "settings": {
         "translateBest": "Kualiti terbaik",
-        "translateBestOnPhoneA11y": "Kualiti terbaik, guna Pada telefon ini, buka Mera Protocol"
+        "translateBestOnPhoneA11y": "Kualiti terbaik, guna Pada telefon ini, buka Protokol Mera"
       },
       "chip": {
         "sharpening": "Mempertajam…",
@@ -3801,7 +3801,7 @@
     "browser": {
       "settings": {
         "translateBest": "L-aqwa kwalità",
-        "translateBestOnPhoneA11y": "L-aqwa kwalità, juża Fuq dan it-telefon, jiftaħ Mera Protocol"
+        "translateBestOnPhoneA11y": "L-aqwa kwalità, tuża Fuq dan it-telefon, tiftaħ Protokoll Mera"
       },
       "chip": {
         "sharpening": "Qed itejjeb…",
@@ -3849,7 +3849,7 @@
     "browser": {
       "settings": {
         "translateBest": "Melhor qualidade",
-        "translateBestOnPhoneA11y": "Melhor qualidade, usa No celular, abre o Mera Protocol"
+        "translateBestOnPhoneA11y": "Melhor qualidade, usa Neste celular, abre Mera Protocol"
       },
       "chip": {
         "sharpening": "Aprimorando…",
@@ -3861,7 +3861,7 @@
     "browser": {
       "settings": {
         "translateBest": "Cea mai bună calitate",
-        "translateBestOnPhoneA11y": "Cea mai bună calitate, folosește Pe acest telefon, deschide Mera Protocol"
+        "translateBestOnPhoneA11y": "Cea mai bună calitate, folosește Pe acest telefon, deschide Protocolul Mera"
       },
       "chip": {
         "sharpening": "Se ascute…",
@@ -3873,7 +3873,7 @@
     "browser": {
       "settings": {
         "translateBest": "Лучшее качество",
-        "translateBestOnPhoneA11y": "Лучшее качество, использует «На этом телефоне», открывает Мера Протокол"
+        "translateBestOnPhoneA11y": "Лучшее качество, использует «На этом телефоне», открывает Протокол Мера"
       },
       "chip": {
         "sharpening": "Улучшение…",
@@ -3885,7 +3885,7 @@
     "browser": {
       "settings": {
         "translateBest": "Najlepšia kvalita",
-        "translateBestOnPhoneA11y": "Najlepšia kvalita, používa Na tomto telefóne, otvorí Mera protokol"
+        "translateBestOnPhoneA11y": "Najlepšia kvalita, používa V tomto telefóne, otvorí Mera protokol"
       },
       "chip": {
         "sharpening": "Vylepšujem…",
@@ -3897,7 +3897,7 @@
     "browser": {
       "settings": {
         "translateBest": "Najboljša kakovost",
-        "translateBestOnPhoneA11y": "Najboljša kakovost, uporablja V tem telefonu in odpre protokol Mera"
+        "translateBestOnPhoneA11y": "Najboljša kakovost, uporablja V tem telefonu, odpre Mera protokol"
       },
       "chip": {
         "sharpening": "Izboljševanje…",
@@ -3909,7 +3909,7 @@
     "browser": {
       "settings": {
         "translateBest": "Cilësia më e mirë",
-        "translateBestOnPhoneA11y": "Cilësia më e mirë, përdor Në këtë telefon, hap Mera Protocol"
+        "translateBestOnPhoneA11y": "Cilësia më e mirë, përdor Në këtë telefon, hap Protokolli Mera"
       },
       "chip": {
         "sharpening": "Duke e përmirësuar…",
@@ -3921,7 +3921,7 @@
     "browser": {
       "settings": {
         "translateBest": "Bästa kvalitet",
-        "translateBestOnPhoneA11y": "Bästa kvalitet, använder ”På den här telefonen”, öppnar Mera Protokoll"
+        "translateBestOnPhoneA11y": "Bästa kvalitet, använder På den här telefonen, öppnar Mera Protocol"
       },
       "chip": {
         "sharpening": "Skärper…",
@@ -3933,7 +3933,7 @@
     "browser": {
       "settings": {
         "translateBest": "Ubora wa juu zaidi",
-        "translateBestOnPhoneA11y": "Ubora wa juu zaidi, unatumia Kwenye simu hii, unafungua Mera Protocol"
+        "translateBestOnPhoneA11y": "Ubora wa juu zaidi, hutumia Kwenye simu hii, hufungua Itifaki ya Mera"
       },
       "chip": {
         "sharpening": "Inanoa…",
@@ -3945,7 +3945,7 @@
     "browser": {
       "settings": {
         "translateBest": "சிறந்த தரம்",
-        "translateBestOnPhoneA11y": "சிறந்த தரம், இந்த ஃபோனில் பயன்படுத்துகிறது, மேரா ப்ரோட்டோகால் திறக்கும்"
+        "translateBestOnPhoneA11y": "சிறந்த தரம், இந்த தொலைபேசியில் உள்ளதைப் பயன்படுத்தும், மேரா புரோட்டோகால் திறக்கும்"
       },
       "chip": {
         "sharpening": "கூர்மையாக்குகிறது…",
@@ -3969,7 +3969,7 @@
     "browser": {
       "settings": {
         "translateBest": "คุณภาพดีที่สุด",
-        "translateBestOnPhoneA11y": "คุณภาพดีที่สุด ใช้ในโทรศัพท์เครื่องนี้ เปิด เมร่า โปรโตคอล"
+        "translateBestOnPhoneA11y": "คุณภาพดีที่สุด ใช้บนโทรศัพท์เครื่องนี้ เปิดเมร่า โปรโตคอล"
       },
       "chip": {
         "sharpening": "กำลังปรับความคมชัด…",
@@ -3981,7 +3981,7 @@
     "browser": {
       "settings": {
         "translateBest": "Pinakamahusay na kalidad",
-        "translateBestOnPhoneA11y": "Pinakamahusay na kalidad, gumagamit ng Sa teleponong ito, nagbubukas ng Mera Protocol"
+        "translateBestOnPhoneA11y": "Pinakamahusay na kalidad, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol"
       },
       "chip": {
         "sharpening": "Pinapatalas…",
@@ -3993,7 +3993,7 @@
     "browser": {
       "settings": {
         "translateBest": "En iyi kalite",
-        "translateBestOnPhoneA11y": "En iyi kalite, Bu telefonda kullanır, Mera Protocol'ü açar"
+        "translateBestOnPhoneA11y": "En iyi kalite, Bu telefonda kullanılır, Mera Protocol açılır"
       },
       "chip": {
         "sharpening": "Netleştiriliyor…",
@@ -4005,7 +4005,7 @@
     "browser": {
       "settings": {
         "translateBest": "Найкраща якість",
-        "translateBestOnPhoneA11y": "Найкраща якість, використовує На цьому телефоні, відкриває Протокол Мера"
+        "translateBestOnPhoneA11y": "Найкраща якість, використовується На цьому телефоні, відкривається Протокол Мера"
       },
       "chip": {
         "sharpening": "Покращення…",
@@ -4017,7 +4017,7 @@
     "browser": {
       "settings": {
         "translateBest": "بہترین معیار",
-        "translateBestOnPhoneA11y": "بہترین معیار، اس فون پر استعمال ہوتا ہے، میرا پروٹوکول کھولتا ہے"
+        "translateBestOnPhoneA11y": "بہترین معیار، اس فون پر استعمال ہوتا ہے، میرا پروٹوکول کھلتا ہے"
       },
       "chip": {
         "sharpening": "تیز کیا جا رہا ہے…",
@@ -4041,7 +4041,7 @@
     "browser": {
       "settings": {
         "translateBest": "最佳质量",
-        "translateBestOnPhoneA11y": "最佳质量，使用本机上的功能，打开梅拉协议"
+        "translateBestOnPhoneA11y": "最佳质量，使用在这部手机上，打开梅拉协议"
       },
       "chip": {
         "sharpening": "正在优化…",
@@ -4053,7 +4053,7 @@
     "browser": {
       "settings": {
         "translateBest": "最佳品質",
-        "translateBestOnPhoneA11y": "最佳品質，使用「在這支手機上」，開啟梅拉協議"
+        "translateBestOnPhoneA11y": "最佳品質，使用在這支手機上的翻譯，開啟梅拉協定"
       },
       "chip": {
         "sharpening": "銳化中…",
