@@ -21,6 +21,9 @@ jest.mock('@/lib/stores/mera-protocol-store', () => ({
 jest.mock('@/lib/stores/publication-display-store', () => ({ useDisplayPublication: (name: string) => name }));
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ type: 'cancel' })), WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' } }));
 import * as WebBrowser from 'expo-web-browser';
+const mockAttest = jest.fn(async (..._a: unknown[]) => ({}));
+jest.mock('@/lib/llm/provider-e2ee', () => ({ attestProfile: (...a: unknown[]) => mockAttest(...a) }));
+jest.mock('@/lib/llm/cloudComplete', () => ({ usesGateway: () => true }));
 
 const onOpenUrl = jest.fn();
 const mount = async (sourceLanguage: string | null) =>
@@ -92,5 +95,20 @@ describe('ReadTranslateActions', () => {
         await mount('de');
         fireEvent.press(screen.getByTestId('detail-read-publisher'));
         expect(onOpenUrl).toHaveBeenCalledWith('https://example.com/story');
+    });
+
+    // The detail page warms the translate model's key for the page the reader may open next (owner).
+    it.each([
+        ['de', 'hybrid', 'CLOUD', 1],
+        ['en', 'hybrid', 'CLOUD', 0],
+        [null, 'hybrid', 'CLOUD', 0],
+        ['de', 'device', 'CLOUD', 0],
+        ['de', 'hybrid', 'ON_DEVICE', 0],
+    ] as const)('%p in %p mode with %p processing fetches the translate key %p times', async (lang, mode, processing, calls) => {
+        mockBrowserMode = mode;
+        mockProcessingMode = processing;
+        await mount(lang);
+        expect(mockAttest).toHaveBeenCalledTimes(calls);
+        if (calls) expect(mockAttest.mock.calls[0][0]).toMatchObject({ id: expect.stringContaining('qwen4') });
     });
 });

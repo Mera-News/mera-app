@@ -50,6 +50,19 @@ const nextPage = () => {
 
 const cloudClient = (): typeof import('@/lib/llm/translate-page') => require('@/lib/llm/translate-page');
 
+/** An article in another language is on screen: fetch and verify the translate model's key now, so the
+ *  page the reader may open next skips that hop. Cached for 30 min and shared with a fetch in flight, so a
+ *  repeat costs nothing. Any failure is left for the page's own call to meet. */
+export function warmPageTranslation(): void {
+  const { usesGateway } = require('@/lib/llm/cloudComplete') as typeof import('@/lib/llm/cloudComplete');
+  if (!usesGateway()) return;
+  const { routeLane } = require('@/lib/llm/router') as typeof import('@/lib/llm/router');
+  const head = routeLane('translate')[0];
+  if (!head) return;
+  const { attestProfile } = require('@/lib/llm/provider-e2ee') as typeof import('@/lib/llm/provider-e2ee');
+  attestProfile(head, 'interactive').catch(() => undefined);
+}
+
 // The walker's batch (40 nodes up to 2000 chars each) can be far over one cloud call's 4000 chars:
 // it goes as several calls, each within the client's caps.
 function chunksFor(texts: string[], maxItems: number, maxChars: number): string[][] {

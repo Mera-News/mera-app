@@ -5,11 +5,12 @@ import { WEBSITE_URL } from '@/lib/config/branding';
 import { usePublicationReadingCriteria, type PublicationProfileKey } from '@/lib/publication-profile-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { useEffectiveTranslationMode } from '@/lib/browser/effective-mode';
+import { warmPageTranslation } from '@/lib/browser/translator';
 import { useColors } from '@/lib/theme/tokens';
 import { buildGoogleTranslateUrl, getArticleTranslationSupport } from '@/lib/translation-service';
 import { appendReferrer, openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import type { ArticleMenuItem } from '@/components/custom/cards/ArticleOverflowMenu';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -147,6 +148,12 @@ const ReadTranslateActions: React.FC<ReadTranslateActionsProps> = ({
     const warnId =
         translationScore != null && translationScore < TRANSLATION_WARN_BELOW ? reading.answer?.newsPublisherId : null;
     const warning = t('articleDetail.translationWarning');
+    // Private cloud translates this article if the reader opens it: get its model's key ready now (owner).
+    const hybrid = useEffectiveTranslationMode() === 'hybrid';
+    const foreign = !!sourceLanguage && pageNeedsTranslation(sourceLanguage);
+    useEffect(() => {
+        if (hybrid && foreign) warmPageTranslation();
+    }, [hybrid, foreign]);
 
     // The warning's frame; without a publisher id it is the blank reserve (no link).
     const warningFrame = (publisherId: string | null) => (
