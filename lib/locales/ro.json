@@ -3480,6 +3480,14 @@
       "open": "Deschide",
       "downloadButton": "Descarcă",
       "signIn": "Pagina aceasta vrea să te conecteze cu Google."
+    },
+    "info": {
+      "title": "Tradus din {{language}}",
+      "bestQuality": "Telefonul tău traduce mai întâi această pagină. Pentru a o îmbunătăți, titlul și textul articolului ajung la Cloud privat, criptate astfel încât doar telefonul tău să poată citi rezultatul.",
+      "onPhone": "Această pagină este tradusă pe telefonul tău. Nimic din ea nu părăsește telefonul tău.",
+      "mistakes": "Traducerile pot conține greșeli. Verifică originalul pentru orice lucru important.",
+      "a11y": "Despre această traducere",
+      "close": "Închide"
     }
   },
   "languageDownloads": {

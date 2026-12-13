@@ -3480,6 +3480,14 @@
       "open": "Abrir",
       "downloadButton": "Descargar",
       "signIn": "Esta páxina quere iniciar sesión contigo con Google."
+    },
+    "info": {
+      "title": "Traducido de {{language}}",
+      "bestQuality": "O teu teléfono traduce primeiro esta páxina. Para mellorala, o título e o texto do artigo envíanse á Nube privada, cifrados para que só o teu teléfono poida ler o resultado.",
+      "onPhone": "Esta páxina tradúcese no teu teléfono. Nada dela sae do teu teléfono.",
+      "mistakes": "As traducións poden cometer erros. Comproba o original para calquera cousa importante.",
+      "a11y": "Sobre esta tradución",
+      "close": "Pechar"
     }
   },
   "languageDownloads": {

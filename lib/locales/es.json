@@ -3417,6 +3417,14 @@
       "open": "Abrir",
       "downloadButton": "Descargar",
       "signIn": "Esta página quiere iniciar tu sesión con Google."
+    },
+    "info": {
+      "title": "Traducido del {{language}}",
+      "bestQuality": "Tu teléfono traduce primero esta página. Para mejorarla, el título y el texto del artículo se envían a la nube privada, cifrados para que solo tu teléfono pueda leer el resultado.",
+      "onPhone": "Esta página se traduce en tu teléfono. Nada de ella sale de tu teléfono.",
+      "mistakes": "Las traducciones pueden tener errores. Revisa el original si es algo importante.",
+      "a11y": "Acerca de esta traducción",
+      "close": "Cerrar"
     }
   },
   "languageDownloads": {

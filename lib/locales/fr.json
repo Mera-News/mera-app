@@ -3422,6 +3422,14 @@
       "open": "Ouvrir",
       "downloadButton": "Télécharger",
       "signIn": "Cette page souhaite vous connecter avec Google."
+    },
+    "info": {
+      "title": "Traduit de {{language}}",
+      "bestQuality": "Votre téléphone traduit d'abord cette page. Pour l'améliorer, le titre et le texte de l'article sont envoyés au Cloud privé, chiffrés pour que seul votre téléphone puisse lire le résultat.",
+      "onPhone": "Cette page est traduite sur votre téléphone. Rien de son contenu ne quitte votre téléphone.",
+      "mistakes": "Les traductions peuvent comporter des erreurs. Vérifiez l'original pour tout ce qui est important.",
+      "a11y": "À propos de cette traduction",
+      "close": "Fermer"
     }
   },
   "languageDownloads": {

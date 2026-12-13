@@ -3406,6 +3406,14 @@
       "open": "Öppna",
       "downloadButton": "Ladda ner",
       "signIn": "Den här sidan vill logga in dig med Google."
+    },
+    "info": {
+      "title": "Översatt från {{language}}",
+      "bestQuality": "Din telefon översätter den här sidan först. För att förbättra resultatet skickas rubriken och artikeltexten till Privat moln, krypterat så att bara din telefon kan läsa resultatet.",
+      "onPhone": "Den här sidan översätts på din telefon. Ingenting från den lämnar din telefon.",
+      "mistakes": "Översättningar kan innehålla fel. Kontrollera originalet för allt som är viktigt.",
+      "a11y": "Om den här översättningen",
+      "close": "Stäng"
     }
   },
   "languageDownloads": {

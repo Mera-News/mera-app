@@ -3561,6 +3561,14 @@
       "open": "Otwórz",
       "downloadButton": "Pobierz",
       "signIn": "Ta strona chce zalogować Cię przez Google."
+    },
+    "info": {
+      "title": "Przetłumaczono z {{language}}",
+      "bestQuality": "Twój telefon najpierw tłumaczy tę stronę. Aby poprawić tłumaczenie, tytuł i treść artykułu trafiają do Prywatnej chmury, zaszyfrowane tak, by tylko twój telefon mógł odczytać wynik.",
+      "onPhone": "Ta strona jest tłumaczona na Twoim telefonie. Nic z niej nie opuszcza telefonu.",
+      "mistakes": "Tłumaczenia mogą zawierać błędy. Sprawdź oryginał, jeśli chodzi o ważne informacje.",
+      "a11y": "O tym tłumaczeniu",
+      "close": "Zamknij"
     }
   },
   "languageDownloads": {

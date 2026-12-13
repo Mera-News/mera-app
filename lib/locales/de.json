@@ -3409,6 +3409,14 @@
       "open": "Öffnen",
       "downloadButton": "Herunterladen",
       "signIn": "Diese Seite möchte dich mit Google anmelden."
+    },
+    "info": {
+      "title": "Aus {{language}} übersetzt",
+      "bestQuality": "Dein Handy übersetzt diese Seite zuerst. Um die Übersetzung zu verbessern, werden Titel und Artikeltext an die Private Cloud gesendet, verschlüsselt, sodass nur dein Handy das Ergebnis lesen kann.",
+      "onPhone": "Diese Seite wird auf deinem Handy übersetzt. Nichts davon verlässt dein Handy.",
+      "mistakes": "Übersetzungen können Fehler enthalten. Prüfe das Original bei wichtigen Inhalten.",
+      "a11y": "Info zu dieser Übersetzung",
+      "close": "Schließen"
     }
   },
   "languageDownloads": {

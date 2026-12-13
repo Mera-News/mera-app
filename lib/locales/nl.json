@@ -3409,6 +3409,14 @@
       "open": "Openen",
       "downloadButton": "Downloaden",
       "signIn": "Deze pagina wil je met Google inloggen."
+    },
+    "info": {
+      "title": "Vertaald uit {{language}}",
+      "bestQuality": "Je telefoon vertaalt deze pagina eerst. Om het te verbeteren, gaan de titel en de artikeltekst naar Privécloud, versleuteld zodat alleen je telefoon het resultaat kan lezen.",
+      "onPhone": "Deze pagina wordt op je telefoon vertaald. Er verlaat niets van de pagina je telefoon.",
+      "mistakes": "Vertalingen kunnen fouten bevatten. Controleer het origineel bij alles wat belangrijk is.",
+      "a11y": "Over deze vertaling",
+      "close": "Sluiten"
     }
   },
   "languageDownloads": {

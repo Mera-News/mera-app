@@ -3332,6 +3332,14 @@
       "open": "Buka",
       "downloadButton": "Muat turun",
       "signIn": "Halaman ini mahu log masuk anda dengan Google."
+    },
+    "info": {
+      "title": "Diterjemahkan dari {{language}}",
+      "bestQuality": "Telefon anda menterjemah halaman ini dahulu. Untuk memperbaikinya, tajuk dan teks artikel dihantar ke Awan persendirian, disulitkan supaya hanya telefon anda yang dapat membaca hasilnya.",
+      "onPhone": "Halaman ini diterjemah pada telefon anda. Tiada apa-apa daripadanya keluar dari telefon anda.",
+      "mistakes": "Terjemahan boleh membuat kesilapan. Semak yang asal untuk apa-apa yang penting.",
+      "a11y": "Mengenai terjemahan ini",
+      "close": "Tutup"
     }
   },
   "languageDownloads": {

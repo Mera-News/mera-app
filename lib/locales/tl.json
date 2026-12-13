@@ -3406,6 +3406,14 @@
       "open": "Buksan",
       "downloadButton": "I-download",
       "signIn": "Gusto ng pahinang ito na mag-sign in ka gamit ang Google."
+    },
+    "info": {
+      "title": "Isinalin mula sa {{language}}",
+      "bestQuality": "Ang iyong telepono muna ang nagsasalin ng pahinang ito. Para mapabuti ito, ipinapadala ang pamagat at teksto ng artikulo sa Pribadong cloud, naka-encrypt para ang iyong telepono lang ang makabasa ng resulta.",
+      "onPhone": "Isinasalin ang pahinang ito sa iyong telepono. Walang anumang bahagi nito ang umaalis sa iyong telepono.",
+      "mistakes": "Maaaring magkamali ang mga salin. Suriin ang orihinal para sa anumang mahalaga.",
+      "a11y": "Tungkol sa pagsasaling ito",
+      "close": "Isara"
     }
   },
   "languageDownloads": {

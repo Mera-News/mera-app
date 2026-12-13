@@ -3406,6 +3406,14 @@
       "open": "Opna",
       "downloadButton": "Sækja",
       "signIn": "Þessi síða vill skrá þig inn með Google."
+    },
+    "info": {
+      "title": "Þýtt úr {{language}}",
+      "bestQuality": "Síminn þinn þýðir þessa síðu fyrst. Til að bæta þýðinguna fara titillinn og texti greinarinnar í Einkaský, dulkóðað þannig að aðeins síminn þinn getur lesið niðurstöðuna.",
+      "onPhone": "Þessi síða er þýdd í símanum þínum. Ekkert af henni fer úr símanum þínum.",
+      "mistakes": "Þýðingar geta innihaldið villur. Athugaðu upprunalega textann varðandi allt sem skiptir máli.",
+      "a11y": "Um þessa þýðingu",
+      "close": "Loka"
     }
   },
   "languageDownloads": {

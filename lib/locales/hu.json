@@ -3406,6 +3406,14 @@
       "open": "Megnyitás",
       "downloadButton": "Letöltés",
       "signIn": "Ez az oldal be szeretne jelentkeztetni Google-fiókjával."
+    },
+    "info": {
+      "title": "Fordítás innen: {{language}}",
+      "bestQuality": "A telefonod először lefordítja ezt az oldalt. A jobb minőség érdekében a cím és a cikk szövege a Privát felhőbe kerül, titkosítva, így csak a telefonod tudja elolvasni az eredményt.",
+      "onPhone": "Ezt az oldalt a telefonodon fordítjuk le. Semmi nem hagyja el a telefonodat.",
+      "mistakes": "A fordítások hibázhatnak. Fontos dolgoknál ellenőrizd az eredeti szöveget.",
+      "a11y": "A fordításról",
+      "close": "Bezárás"
     }
   },
   "languageDownloads": {

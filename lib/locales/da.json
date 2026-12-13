@@ -3406,6 +3406,14 @@
       "open": "Åbn",
       "downloadButton": "Hent",
       "signIn": "Denne side vil logge dig ind med Google."
+    },
+    "info": {
+      "title": "Oversat fra {{language}}",
+      "bestQuality": "Din telefon oversætter denne side først. For at forbedre den sendes titlen og artiklens tekst til Privat sky, krypteret, så kun din telefon kan læse resultatet.",
+      "onPhone": "Denne side oversættes på din telefon. Intet fra den forlader din telefon.",
+      "mistakes": "Oversættelser kan indeholde fejl. Tjek originalen for alt vigtigt.",
+      "a11y": "Om denne oversættelse",
+      "close": "Luk"
     }
   },
   "languageDownloads": {

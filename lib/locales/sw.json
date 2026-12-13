@@ -3406,6 +3406,14 @@
       "open": "Fungua",
       "downloadButton": "Pakua",
       "signIn": "Ukurasa huu unataka kukuingiza kwenye akaunti yako ya Google."
+    },
+    "info": {
+      "title": "Imetafsiriwa kutoka {{language}}",
+      "bestQuality": "Simu yako hutafsiri ukurasa huu kwanza. Ili kuuboresha, kichwa na maandishi ya makala hutumwa kwenye Wingu binafsi, yakiwa yamesimbwa ili simu yako pekee isome matokeo.",
+      "onPhone": "Ukurasa huu unatafsiriwa kwenye simu yako. Hakuna chochote kutoka kwake kinachotoka kwenye simu yako.",
+      "mistakes": "Tafsiri zinaweza kuwa na makosa. Angalia asili kwa jambo lolote muhimu.",
+      "a11y": "Kuhusu tafsiri hii",
+      "close": "Funga"
     }
   },
   "languageDownloads": {

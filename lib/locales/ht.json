@@ -3406,6 +3406,14 @@
       "open": "Louvri",
       "downloadButton": "Telechaje",
       "signIn": "Paj sa a vle konekte w ak Google."
+    },
+    "info": {
+      "title": "Tradwi soti nan {{language}}",
+      "bestQuality": "Telefòn ou a tradui paj sa a an premye. Pou amelyore tradiksyon an, tit la ak tèks atik la ale nan Nwaj prive, chifre pou sèlman telefòn ou a ka li rezilta a.",
+      "onPhone": "Paj sa a tradwi sou telefòn ou. Anyen nan li pa sòti sou telefòn ou.",
+      "mistakes": "Tradiksyon yo ka fè erè. Verifye orijinal la pou nenpòt bagay ki enpòtan.",
+      "a11y": "Sou tradiksyon sa a",
+      "close": "Fèmen"
     }
   },
   "languageDownloads": {

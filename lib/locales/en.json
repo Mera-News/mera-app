@@ -3410,6 +3410,14 @@
       "open": "Open",
       "downloadButton": "Download",
       "signIn": "This page wants to sign you in with Google."
+    },
+    "info": {
+      "title": "Translated from {{language}}",
+      "bestQuality": "Your phone translates this page first. To improve it, the title and article text go to Private cloud, encrypted so only your phone can read the result.",
+      "onPhone": "This page is translated on your phone. Nothing from it leaves your phone.",
+      "mistakes": "Translations can make mistakes. Check the original for anything important.",
+      "a11y": "About this translation",
+      "close": "Close"
     }
   },
   "languageDownloads": {

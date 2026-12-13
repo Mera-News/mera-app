@@ -3406,6 +3406,14 @@
       "open": "Hap",
       "downloadButton": "Shkarko",
       "signIn": "Kjo faqe dëshiron të të identifikojë me Google."
+    },
+    "info": {
+      "title": "Përkthyer nga {{language}}",
+      "bestQuality": "Telefoni yt e përkthen këtë faqe së pari. Për ta përmirësuar, titulli dhe teksti i artikullit dërgohen te Cloud privat, i enkriptuar që vetëm telefoni yt ta lexojë rezultatin.",
+      "onPhone": "Kjo faqe përkthehet në telefonin tënd. Asgjë nga ajo nuk del nga telefoni yt.",
+      "mistakes": "Përkthimet mund të bëjnë gabime. Kontrollo origjinalin për çdo gjë të rëndësishme.",
+      "a11y": "Rreth këtij përkthimi",
+      "close": "Mbyll"
     }
   },
   "languageDownloads": {

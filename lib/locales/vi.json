@@ -3385,6 +3385,14 @@
       "open": "Mở",
       "downloadButton": "Tải xuống",
       "signIn": "Trang này muốn đăng nhập cho bạn bằng Google."
+    },
+    "info": {
+      "title": "Đã dịch từ {{language}}",
+      "bestQuality": "Điện thoại của bạn dịch trang này trước. Để cải thiện, tiêu đề và nội dung bài viết được gửi tới Đám mây riêng, được mã hóa để chỉ điện thoại của bạn đọc được kết quả.",
+      "onPhone": "Trang này được dịch trên điện thoại của bạn. Không có gì từ trang rời khỏi điện thoại của bạn.",
+      "mistakes": "Bản dịch có thể mắc lỗi. Hãy kiểm tra bản gốc với những nội dung quan trọng.",
+      "a11y": "Về bản dịch này",
+      "close": "Đóng"
     }
   },
   "languageDownloads": {

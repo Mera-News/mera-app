@@ -3480,6 +3480,14 @@
       "open": "Atvērt",
       "downloadButton": "Lejupielādēt",
       "signIn": "Šī lapa vēlas, lai tu pierakstītos ar Google."
+    },
+    "info": {
+      "title": "Tulkots no {{language}}",
+      "bestQuality": "Jūsu tālrunis vispirms tulko šo lapu. Lai to uzlabotu, virsraksts un raksta teksts tiek nosūtīti uz Privāto mākoni, šifrēti tā, lai rezultātu varētu izlasīt tikai jūsu tālrunis.",
+      "onPhone": "Šo lapu tulko tavs tālrunis. Nekas no tās neatstāj tavu tālruni.",
+      "mistakes": "Tulkojumos var būt kļūdas. Svarīgas lietas pārbaudi oriģinālā.",
+      "a11y": "Par šo tulkojumu",
+      "close": "Aizvērt"
     }
   },
   "languageDownloads": {

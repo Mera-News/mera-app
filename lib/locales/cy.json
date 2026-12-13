@@ -3702,6 +3702,14 @@
       "open": "Agor",
       "downloadButton": "Lawrlwytho",
       "signIn": "Mae'r dudalen hon eisiau eich mewngofnodi gyda Google."
+    },
+    "info": {
+      "title": "Wedi'i gyfieithu o {{language}}",
+      "bestQuality": "Mae eich ffôn yn cyfieithu'r dudalen hon yn gyntaf. I'w gwella, mae teitl a thestun yr erthygl yn mynd i Cwmwl preifat, wedi'i amgryptio fel mai dim ond eich ffôn all ddarllen y canlyniad.",
+      "onPhone": "Mae'r dudalen hon yn cael ei chyfieithu ar eich ffôn. Does dim byd ohoni yn gadael eich ffôn.",
+      "mistakes": "Gall cyfieithiadau wneud camgymeriadau. Gwiriwch y gwreiddiol am unrhyw beth pwysig.",
+      "a11y": "Ynglŷn â'r cyfieithiad hwn",
+      "close": "Cau"
     }
   },
   "languageDownloads": {

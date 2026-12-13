@@ -3406,6 +3406,14 @@
       "open": "Malfermi",
       "downloadButton": "Elŝuti",
       "signIn": "Ĉi tiu paĝo volas ensaluti vin per Google."
+    },
+    "info": {
+      "title": "Tradukita el {{language}}",
+      "bestQuality": "Via telefono unue tradukas ĉi tiun paĝon. Por plibonigi ĝin, la titolo kaj la artikolteksto sendiĝas al Privata nubo, ĉifrita tiel ke nur via telefono povas legi la rezulton.",
+      "onPhone": "Ĉi tiu paĝo tradukiĝas en via telefono. Nenio el ĝi forlasas vian telefonon.",
+      "mistakes": "Tradukoj povas havi erarojn. Kontrolu la originalon pri io grava.",
+      "a11y": "Pri ĉi tiu traduko",
+      "close": "Fermi"
     }
   },
   "languageDownloads": {

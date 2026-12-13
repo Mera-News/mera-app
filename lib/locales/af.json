@@ -3406,6 +3406,14 @@
       "open": "Maak oop",
       "downloadButton": "Laai af",
       "signIn": "Hierdie bladsy wil jou met Google laat aanmeld."
+    },
+    "info": {
+      "title": "Vertaal uit {{language}}",
+      "bestQuality": "Jou foon vertaal hierdie bladsy eerste. Om dit te verbeter, gaan die titel en artikelteks na Privaat wolk, geënkripteer sodat net jou foon die resultaat kan lees.",
+      "onPhone": "Hierdie bladsy word op jou foon vertaal. Niks daarvan verlaat jou foon nie.",
+      "mistakes": "Vertalings kan foute maak. Kyk na die oorspronklike vir enigiets belangrik.",
+      "a11y": "Oor hierdie vertaling",
+      "close": "Maak toe"
     }
   },
   "languageDownloads": {

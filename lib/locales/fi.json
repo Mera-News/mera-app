@@ -3406,6 +3406,14 @@
       "open": "Avaa",
       "downloadButton": "Lataa",
       "signIn": "Tämä sivu haluaa kirjautua sisään Googlella."
+    },
+    "info": {
+      "title": "Käännetty kielestä {{language}}",
+      "bestQuality": "Puhelimesi kääntää tämän sivun ensin. Käännöksen parantamiseksi otsikko ja artikkelin teksti menevät Yksityinen pilvi -palveluun, salattuina niin, että vain puhelimesi voi lukea tuloksen.",
+      "onPhone": "Tämä sivu käännetään puhelimellasi. Mikään sivun sisällöstä ei poistu puhelimestasi.",
+      "mistakes": "Käännöksissä voi olla virheitä. Tarkista alkuperäinen teksti kaikesta tärkeästä.",
+      "a11y": "Tietoa tästä käännöksestä",
+      "close": "Sulje"
     }
   },
   "languageDownloads": {

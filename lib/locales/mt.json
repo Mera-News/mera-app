@@ -3628,6 +3628,14 @@
       "open": "Iftaħ",
       "downloadButton": "Niżżeל",
       "signIn": "Din il-paġna trid tidħlek bil-Google."
+    },
+    "info": {
+      "title": "Tradott minn {{language}}",
+      "bestQuality": "It-telefon tiegħek jittraduċi din il-paġna l-ewwel. Biex titjieb, it-titlu u t-test tal-artiklu jintbagħtu lil Cloud privat, imkodjat b'mod li biss it-telefon tiegħek ikun jista' jaqra r-riżultat.",
+      "onPhone": "Din il-paġna qed tiġi tradotta fuq it-telefon tiegħek. Xejn minnha ma jitlaq mit-telefon tiegħek.",
+      "mistakes": "It-traduzzjonijiet jistgħu jagħmlu żbalji. Iċċekkja l-oriġinal għal kull ħaġa importanti.",
+      "a11y": "Dwar din it-traduzzjoni",
+      "close": "Agħlaq"
     }
   },
   "languageDownloads": {

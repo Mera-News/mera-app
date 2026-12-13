@@ -3480,6 +3480,14 @@
       "open": "Obre",
       "downloadButton": "Descarrega",
       "signIn": "Aquesta pàgina vol iniciar la sessió amb Google."
+    },
+    "info": {
+      "title": "Traduït de {{language}}",
+      "bestQuality": "El telèfon tradueix primer aquesta pàgina. Per millorar-la, el títol i el text de l'article s'envien al Núvol privat, xifrats perquè només el telèfon pugui llegir el resultat.",
+      "onPhone": "Aquesta pàgina es tradueix al telèfon. Res del seu contingut surt del telèfon.",
+      "mistakes": "Les traduccions poden contenir errors. Consulta l'original per a qualsevol cosa important.",
+      "a11y": "Sobre aquesta traducció",
+      "close": "Tanca"
     }
   },
   "languageDownloads": {

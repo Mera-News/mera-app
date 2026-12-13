@@ -3411,6 +3411,14 @@
       "open": "Aç",
       "downloadButton": "İndir",
       "signIn": "Bu sayfa seni Google ile oturum açtırmak istiyor."
+    },
+    "info": {
+      "title": "{{language}} dilinden çevrildi",
+      "bestQuality": "Telefonunuz bu sayfayı önce çevirir. Çeviriyi iyileştirmek için başlık ve makale metni, yalnızca telefonunuzun okuyabileceği şekilde şifrelenerek Özel bulut'a gönderilir.",
+      "onPhone": "Bu sayfa telefonunuzda çevrilir. Sayfadan hiçbir şey telefonunuzdan çıkmaz.",
+      "mistakes": "Çeviriler hata yapabilir. Önemli bir şey için orijinal metni kontrol edin.",
+      "a11y": "Bu çeviri hakkında",
+      "close": "Kapat"
     }
   },
   "languageDownloads": {

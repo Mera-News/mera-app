@@ -1,0 +1,722 @@
+{
+  "en": {
+    "browser": {
+      "info": {
+        "title": "Translated from {{language}}",
+        "bestQuality": "Your phone translates this page first. To improve it, the title and article text go to Private cloud, encrypted so only your phone can read the result.",
+        "onPhone": "This page is translated on your phone. Nothing from it leaves your phone.",
+        "mistakes": "Translations can make mistakes. Check the original for anything important.",
+        "a11y": "About this translation",
+        "close": "Close"
+      }
+    }
+  },
+  "af": {
+    "browser": {
+      "info": {
+        "title": "Vertaal uit {{language}}",
+        "bestQuality": "Jou foon vertaal hierdie bladsy eerste. Om dit te verbeter, gaan die titel en artikelteks na Privaat wolk, geënkripteer sodat net jou foon die resultaat kan lees.",
+        "onPhone": "Hierdie bladsy word op jou foon vertaal. Niks daarvan verlaat jou foon nie.",
+        "mistakes": "Vertalings kan foute maak. Kyk na die oorspronklike vir enigiets belangrik.",
+        "a11y": "Oor hierdie vertaling",
+        "close": "Maak toe"
+      }
+    }
+  },
+  "ar": {
+    "browser": {
+      "info": {
+        "title": "مترجم من {{language}}",
+        "bestQuality": "يترجم هاتفك هذه الصفحة أولاً. لتحسينها، يُرسل العنوان ونص المقال إلى السحابة الخاصة، مشفرين بحيث لا يستطيع قراءة النتيجة إلا هاتفك.",
+        "onPhone": "تُترجم هذه الصفحة على هاتفك. لا شيء منها يغادر هاتفك.",
+        "mistakes": "قد ترتكب الترجمات أخطاء. تحقق من النص الأصلي لأي شيء مهم.",
+        "a11y": "حول هذه الترجمة",
+        "close": "إغلاق"
+      }
+    }
+  },
+  "be": {
+    "browser": {
+      "info": {
+        "title": "Пераклалі з {{language}}",
+        "bestQuality": "Ваш тэлефон спачатку перакладае гэтую старонку. Каб палепшыць пераклад, назва і тэкст артыкула адпраўляюцца ў Прыватнае воблака, зашыфраваныя так, што прачытаць вынік зможа толькі ваш тэлефон.",
+        "onPhone": "Гэтая старонка перакладаецца на вашым тэлефоне. Нічога з яе не пакідае вашу прыладу.",
+        "mistakes": "Пераклады могуць утрымліваць памылкі. Для важнай інфармацыі правярайце арыгінал.",
+        "a11y": "Пра гэты пераклад",
+        "close": "Закрыць"
+      }
+    }
+  },
+  "bg": {
+    "browser": {
+      "info": {
+        "title": "Преведено от {{language}}",
+        "bestQuality": "Телефонът ти първо превежда тази страница. За да стане по-добре, заглавието и текстът на статията се изпращат към Личен облак, шифровани така, че само телефонът ти да може да прочете резултата.",
+        "onPhone": "Тази страница се превежда на телефона ти. Нищо от нея не напуска телефона ти.",
+        "mistakes": "Преводите могат да съдържат грешки. Провери оригинала за всичко важно.",
+        "a11y": "За този превод",
+        "close": "Затвори"
+      }
+    }
+  },
+  "bn": {
+    "browser": {
+      "info": {
+        "title": "{{language}} থেকে অনুবাদ করা",
+        "bestQuality": "আপনার ফোন প্রথমে এই পৃষ্ঠাটি অনুবাদ করে। এটি উন্নত করতে, শিরোনাম ও প্রবন্ধের লেখা প্রাইভেট ক্লাউডে যায়, এমনভাবে এনক্রিপ্ট করা যাতে শুধু আপনার ফোন ফলাফল পড়তে পারে।",
+        "onPhone": "এই পৃষ্ঠাটি আপনার ফোনেই অনুবাদ হয়। এর কিছুই আপনার ফোন ছেড়ে যায় না।",
+        "mistakes": "অনুবাদে ভুল থাকতে পারে। গুরুত্বপূর্ণ কিছু থাকলে মূল লেখাটি মিলিয়ে দেখুন।",
+        "a11y": "এই অনুবাদ সম্পর্কে",
+        "close": "বন্ধ করুন"
+      }
+    }
+  },
+  "ca": {
+    "browser": {
+      "info": {
+        "title": "Traduït de {{language}}",
+        "bestQuality": "El telèfon tradueix primer aquesta pàgina. Per millorar-la, el títol i el text de l'article s'envien al Núvol privat, xifrats perquè només el telèfon pugui llegir el resultat.",
+        "onPhone": "Aquesta pàgina es tradueix al telèfon. Res del seu contingut surt del telèfon.",
+        "mistakes": "Les traduccions poden contenir errors. Consulta l'original per a qualsevol cosa important.",
+        "a11y": "Sobre aquesta traducció",
+        "close": "Tanca"
+      }
+    }
+  },
+  "cs": {
+    "browser": {
+      "info": {
+        "title": "Přeloženo z {{language}}",
+        "bestQuality": "Váš telefon tuto stránku nejdřív přeloží. Aby se překlad zlepšil, název a text článku se odešlou do Soukromý cloud, zašifrované tak, aby výsledek mohl přečíst jen váš telefon.",
+        "onPhone": "Tato stránka se přeloží ve vašem telefonu. Nic z ní neopouští váš telefon.",
+        "mistakes": "Překlady mohou obsahovat chyby. U všeho důležitého si zkontrolujte originál.",
+        "a11y": "O tomto překladu",
+        "close": "Zavřít"
+      }
+    }
+  },
+  "cy": {
+    "browser": {
+      "info": {
+        "title": "Wedi'i gyfieithu o {{language}}",
+        "bestQuality": "Mae eich ffôn yn cyfieithu'r dudalen hon yn gyntaf. I'w gwella, mae teitl a thestun yr erthygl yn mynd i Cwmwl preifat, wedi'i amgryptio fel mai dim ond eich ffôn all ddarllen y canlyniad.",
+        "onPhone": "Mae'r dudalen hon yn cael ei chyfieithu ar eich ffôn. Does dim byd ohoni yn gadael eich ffôn.",
+        "mistakes": "Gall cyfieithiadau wneud camgymeriadau. Gwiriwch y gwreiddiol am unrhyw beth pwysig.",
+        "a11y": "Ynglŷn â'r cyfieithiad hwn",
+        "close": "Cau"
+      }
+    }
+  },
+  "da": {
+    "browser": {
+      "info": {
+        "title": "Oversat fra {{language}}",
+        "bestQuality": "Din telefon oversætter denne side først. For at forbedre den sendes titlen og artiklens tekst til Privat sky, krypteret, så kun din telefon kan læse resultatet.",
+        "onPhone": "Denne side oversættes på din telefon. Intet fra den forlader din telefon.",
+        "mistakes": "Oversættelser kan indeholde fejl. Tjek originalen for alt vigtigt.",
+        "a11y": "Om denne oversættelse",
+        "close": "Luk"
+      }
+    }
+  },
+  "de": {
+    "browser": {
+      "info": {
+        "title": "Aus {{language}} übersetzt",
+        "bestQuality": "Dein Handy übersetzt diese Seite zuerst. Um die Übersetzung zu verbessern, werden Titel und Artikeltext an die Private Cloud gesendet, verschlüsselt, sodass nur dein Handy das Ergebnis lesen kann.",
+        "onPhone": "Diese Seite wird auf deinem Handy übersetzt. Nichts davon verlässt dein Handy.",
+        "mistakes": "Übersetzungen können Fehler enthalten. Prüfe das Original bei wichtigen Inhalten.",
+        "a11y": "Info zu dieser Übersetzung",
+        "close": "Schließen"
+      }
+    }
+  },
+  "el": {
+    "browser": {
+      "info": {
+        "title": "Μεταφρασμένο από {{language}}",
+        "bestQuality": "Το τηλέφωνό σας μεταφράζει πρώτα αυτή τη σελίδα. Για καλύτερη ποιότητα, ο τίτλος και το κείμενο του άρθρου στέλνονται στο Ιδιωτικό cloud, κρυπτογραφημένα ώστε μόνο το τηλέφωνό σας να μπορεί να διαβάσει το αποτέλεσμα.",
+        "onPhone": "Αυτή η σελίδα μεταφράζεται στο τηλέφωνό σας. Τίποτα από αυτήν δεν φεύγει από το τηλέφωνό σας.",
+        "mistakes": "Οι μεταφράσεις μπορεί να περιέχουν λάθη. Ελέγξτε το πρωτότυπο για ό,τι είναι σημαντικό.",
+        "a11y": "Σχετικά με αυτή τη μετάφραση",
+        "close": "Κλείσιμο"
+      }
+    }
+  },
+  "eo": {
+    "browser": {
+      "info": {
+        "title": "Tradukita el {{language}}",
+        "bestQuality": "Via telefono unue tradukas ĉi tiun paĝon. Por plibonigi ĝin, la titolo kaj la artikolteksto sendiĝas al Privata nubo, ĉifrita tiel ke nur via telefono povas legi la rezulton.",
+        "onPhone": "Ĉi tiu paĝo tradukiĝas en via telefono. Nenio el ĝi forlasas vian telefonon.",
+        "mistakes": "Tradukoj povas havi erarojn. Kontrolu la originalon pri io grava.",
+        "a11y": "Pri ĉi tiu traduko",
+        "close": "Fermi"
+      }
+    }
+  },
+  "es": {
+    "browser": {
+      "info": {
+        "title": "Traducido del {{language}}",
+        "bestQuality": "Tu teléfono traduce primero esta página. Para mejorarla, el título y el texto del artículo se envían a la nube privada, cifrados para que solo tu teléfono pueda leer el resultado.",
+        "onPhone": "Esta página se traduce en tu teléfono. Nada de ella sale de tu teléfono.",
+        "mistakes": "Las traducciones pueden tener errores. Revisa el original si es algo importante.",
+        "a11y": "Acerca de esta traducción",
+        "close": "Cerrar"
+      }
+    }
+  },
+  "et": {
+    "browser": {
+      "info": {
+        "title": "Tõlgitud keelest {{language}}",
+        "bestQuality": "Sinu telefon tõlgib selle lehe kõigepealt. Selle parandamiseks saadetakse pealkiri ja artikli tekst Privaatsesse pilve, krüpteerituna nii, et tulemust saab lugeda ainult sinu telefon.",
+        "onPhone": "See leht tõlgitakse su telefonis. Sellest ei lahku midagi su telefonist.",
+        "mistakes": "Tõlked võivad sisaldada vigu. Tähtsa info puhul kontrolli originaali.",
+        "a11y": "Selle tõlke kohta",
+        "close": "Sulge"
+      }
+    }
+  },
+  "fa": {
+    "browser": {
+      "info": {
+        "title": "ترجمه‌شده از {{language}}",
+        "bestQuality": "گوشی شما اول این صفحه را ترجمه می‌کند. برای بهتر شدن ترجمه، عنوان و متن مقاله به ابر خصوصی فرستاده می‌شود، رمزگذاری‌شده به طوری که فقط گوشی شما بتواند نتیجه را بخواند.",
+        "onPhone": "این صفحه روی گوشی شما ترجمه می‌شود. هیچ چیزی از آن از گوشی شما خارج نمی‌شود.",
+        "mistakes": "ترجمه‌ها ممکن است اشتباه داشته باشند. برای هر مطلب مهم، متن اصلی را بررسی کنید.",
+        "a11y": "درباره این ترجمه",
+        "close": "بستن"
+      }
+    }
+  },
+  "fi": {
+    "browser": {
+      "info": {
+        "title": "Käännetty kielestä {{language}}",
+        "bestQuality": "Puhelimesi kääntää tämän sivun ensin. Käännöksen parantamiseksi otsikko ja artikkelin teksti menevät Yksityinen pilvi -palveluun, salattuina niin, että vain puhelimesi voi lukea tuloksen.",
+        "onPhone": "Tämä sivu käännetään puhelimellasi. Mikään sivun sisällöstä ei poistu puhelimestasi.",
+        "mistakes": "Käännöksissä voi olla virheitä. Tarkista alkuperäinen teksti kaikesta tärkeästä.",
+        "a11y": "Tietoa tästä käännöksestä",
+        "close": "Sulje"
+      }
+    }
+  },
+  "fr": {
+    "browser": {
+      "info": {
+        "title": "Traduit de {{language}}",
+        "bestQuality": "Votre téléphone traduit d'abord cette page. Pour l'améliorer, le titre et le texte de l'article sont envoyés au Cloud privé, chiffrés pour que seul votre téléphone puisse lire le résultat.",
+        "onPhone": "Cette page est traduite sur votre téléphone. Rien de son contenu ne quitte votre téléphone.",
+        "mistakes": "Les traductions peuvent comporter des erreurs. Vérifiez l'original pour tout ce qui est important.",
+        "a11y": "À propos de cette traduction",
+        "close": "Fermer"
+      }
+    }
+  },
+  "ga": {
+    "browser": {
+      "info": {
+        "title": "Aistrithe ó {{language}}",
+        "bestQuality": "Aistríonn do fón an leathanach seo ar dtús. Chun é a fheabhsú, seolfar an teideal agus téacs an ailt chuig an Scamall Príobháideach, criptithe ionas nach féidir ach le do fhón an toradh a léamh.",
+        "onPhone": "Aistrítear an leathanach seo ar do fhón. Ní fhágann aon rud as an leathanach do fhón.",
+        "mistakes": "Is féidir le haistriúcháin botúin a dhéanamh. Seiceáil an bunleagan le haghaidh rud ar bith tábhachtach.",
+        "a11y": "Faoin aistriúchán seo",
+        "close": "Dún"
+      }
+    }
+  },
+  "gl": {
+    "browser": {
+      "info": {
+        "title": "Traducido de {{language}}",
+        "bestQuality": "O teu teléfono traduce primeiro esta páxina. Para mellorala, o título e o texto do artigo envíanse á Nube privada, cifrados para que só o teu teléfono poida ler o resultado.",
+        "onPhone": "Esta páxina tradúcese no teu teléfono. Nada dela sae do teu teléfono.",
+        "mistakes": "As traducións poden cometer erros. Comproba o original para calquera cousa importante.",
+        "a11y": "Sobre esta tradución",
+        "close": "Pechar"
+      }
+    }
+  },
+  "gu": {
+    "browser": {
+      "info": {
+        "title": "{{language}} પરથી અનુવાદિત",
+        "bestQuality": "તમારો ફોન પહેલા આ પેજનો અનુવાદ કરે છે. તેને સુધારવા માટે, શીર્ષક અને લેખનું લખાણ પ્રાઇવેટ ક્લાઉડ પર મોકલાય છે, એવી રીતે એન્ક્રિપ્ટ કરેલું કે ફક્ત તમારો ફોન જ પરિણામ વાંચી શકે.",
+        "onPhone": "આ પેજનો અનુવાદ તમારા ફોન પર થાય છે. તેમાંથી કંઈ પણ તમારા ફોનની બહાર જતું નથી.",
+        "mistakes": "અનુવાદમાં ભૂલ થઈ શકે છે. કોઈ મહત્વની બાબત માટે મૂળ લખાણ ચકાસો.",
+        "a11y": "આ અનુવાદ વિશે",
+        "close": "બંધ કરો"
+      }
+    }
+  },
+  "he": {
+    "browser": {
+      "info": {
+        "title": "תורגם מ-{{language}}",
+        "bestQuality": "הטלפון שלך מתרגם את הדף הזה קודם. כדי לשפר את התרגום, הכותרת וטקסט הכתבה נשלחים לענן פרטי, מוצפנים כך שרק הטלפון שלך יכול לקרוא את התוצאה.",
+        "onPhone": "הדף הזה מתורגם בטלפון שלך. שום דבר ממנו לא יוצא מהטלפון שלך.",
+        "mistakes": "תרגומים יכולים לכלול טעויות. בדוק את המקור לכל דבר חשוב.",
+        "a11y": "אודות התרגום הזה",
+        "close": "סגירה"
+      }
+    }
+  },
+  "hi": {
+    "browser": {
+      "info": {
+        "title": "{{language}} से अनुवादित",
+        "bestQuality": "आपका फ़ोन पहले इस पेज का अनुवाद करता है, और इसे बेहतर बनाने के लिए शीर्षक और लेख का टेक्स्ट प्राइवेट क्लाउड पर एन्क्रिप्टेड रूप में भेजा जाता है, ताकि नतीजा सिर्फ़ आपका फ़ोन पढ़ सके।",
+        "onPhone": "यह पेज आपके फ़ोन पर ही अनुवादित होता है, और इसकी कोई भी चीज़ आपके फ़ोन से बाहर नहीं जाती।",
+        "mistakes": "अनुवाद में गलतियाँ हो सकती हैं। किसी भी ज़रूरी बात के लिए मूल पाठ ज़रूर जाँच लें।",
+        "a11y": "इस अनुवाद के बारे में",
+        "close": "बंद करें"
+      }
+    }
+  },
+  "hr": {
+    "browser": {
+      "info": {
+        "title": "Prevedeno s jezika {{language}}",
+        "bestQuality": "Tvoj telefon prvo prevodi ovu stranicu. Da bi prijevod bio bolji, naslov i tekst članka šalju se u Privatni oblak, šifrirani tako da ih samo tvoj telefon može pročitati.",
+        "onPhone": "Ova stranica se prevodi na tvom telefonu. Ništa s nje ne napušta tvoj telefon.",
+        "mistakes": "Prijevodi mogu sadržavati greške. Provjeri izvornik za sve što je važno.",
+        "a11y": "O ovom prijevodu",
+        "close": "Zatvori"
+      }
+    }
+  },
+  "ht": {
+    "browser": {
+      "info": {
+        "title": "Tradwi soti nan {{language}}",
+        "bestQuality": "Telefòn ou a tradui paj sa a an premye. Pou amelyore tradiksyon an, tit la ak tèks atik la ale nan Nwaj prive, chifre pou sèlman telefòn ou a ka li rezilta a.",
+        "onPhone": "Paj sa a tradwi sou telefòn ou. Anyen nan li pa sòti sou telefòn ou.",
+        "mistakes": "Tradiksyon yo ka fè erè. Verifye orijinal la pou nenpòt bagay ki enpòtan.",
+        "a11y": "Sou tradiksyon sa a",
+        "close": "Fèmen"
+      }
+    }
+  },
+  "hu": {
+    "browser": {
+      "info": {
+        "title": "Fordítás innen: {{language}}",
+        "bestQuality": "A telefonod először lefordítja ezt az oldalt. A jobb minőség érdekében a cím és a cikk szövege a Privát felhőbe kerül, titkosítva, így csak a telefonod tudja elolvasni az eredményt.",
+        "onPhone": "Ezt az oldalt a telefonodon fordítjuk le. Semmi nem hagyja el a telefonodat.",
+        "mistakes": "A fordítások hibázhatnak. Fontos dolgoknál ellenőrizd az eredeti szöveget.",
+        "a11y": "A fordításról",
+        "close": "Bezárás"
+      }
+    }
+  },
+  "id": {
+    "browser": {
+      "info": {
+        "title": "Diterjemahkan dari {{language}}",
+        "bestQuality": "Ponsel Anda menerjemahkan halaman ini terlebih dahulu. Untuk meningkatkannya, judul dan teks artikel dikirim ke Cloud pribadi, dienkripsi sehingga hanya ponsel Anda yang bisa membaca hasilnya.",
+        "onPhone": "Halaman ini diterjemahkan di ponsel Anda. Tidak ada yang dikirim keluar dari ponsel Anda.",
+        "mistakes": "Terjemahan bisa saja keliru. Periksa teks asli untuk hal yang penting.",
+        "a11y": "Tentang terjemahan ini",
+        "close": "Tutup"
+      }
+    }
+  },
+  "is": {
+    "browser": {
+      "info": {
+        "title": "Þýtt úr {{language}}",
+        "bestQuality": "Síminn þinn þýðir þessa síðu fyrst. Til að bæta þýðinguna fara titillinn og texti greinarinnar í Einkaský, dulkóðað þannig að aðeins síminn þinn getur lesið niðurstöðuna.",
+        "onPhone": "Þessi síða er þýdd í símanum þínum. Ekkert af henni fer úr símanum þínum.",
+        "mistakes": "Þýðingar geta innihaldið villur. Athugaðu upprunalega textann varðandi allt sem skiptir máli.",
+        "a11y": "Um þessa þýðingu",
+        "close": "Loka"
+      }
+    }
+  },
+  "it": {
+    "browser": {
+      "info": {
+        "title": "Tradotto dal {{language}}",
+        "bestQuality": "Il tuo telefono traduce prima questa pagina. Per migliorarla, il titolo e il testo dell'articolo vengono inviati al Cloud privato, cifrati in modo che solo il tuo telefono possa leggere il risultato.",
+        "onPhone": "Questa pagina viene tradotta sul tuo telefono. Nulla di essa lascia il tuo telefono.",
+        "mistakes": "Le traduzioni possono contenere errori. Controlla l'originale per ciò che è importante.",
+        "a11y": "Informazioni su questa traduzione",
+        "close": "Chiudi"
+      }
+    }
+  },
+  "ja": {
+    "browser": {
+      "info": {
+        "title": "{{language}}から翻訳",
+        "bestQuality": "まずお使いの端末がこのページを翻訳します。精度を上げるため、タイトルと記事本文はプライベートクラウドに送られ、暗号化されるので結果を読めるのはお使いの端末だけです。",
+        "onPhone": "このページはお使いの端末で翻訳されます。ページの内容が端末の外に送られることはありません。",
+        "mistakes": "翻訳には誤りが含まれることがあります。重要な内容は原文で確認してください。",
+        "a11y": "この翻訳について",
+        "close": "閉じる"
+      }
+    }
+  },
+  "ka": {
+    "browser": {
+      "info": {
+        "title": "{{language}}-დან თარგმნილი",
+        "bestQuality": "თქვენი ტელეფონი ამ გვერდს ჯერ თარგმნის. გაუმჯობესებისთვის სათაური და სტატიის ტექსტი იგზავნება პირად ღრუბელში, დაშიფრული ისე, რომ შედეგს მხოლოდ თქვენი ტელეფონი წაიკითხავს.",
+        "onPhone": "ამ გვერდს თქვენი telefoni თარგმნის. მისგან არაფერი ტოვებს თქვენს telefons.",
+        "mistakes": "თარგმანებში შეცდომები შეიძლება იყოს. მნიშვნელოვანი ინფორმაციისთვის შეამოწმეთ ორიგინალი.",
+        "a11y": "ამ თარგმანის შესახებ",
+        "close": "დახურვა"
+      }
+    }
+  },
+  "kn": {
+    "browser": {
+      "info": {
+        "title": "{{language}} ನಿಂದ ಅನುವಾದಿಸಲಾಗಿದೆ",
+        "bestQuality": "ನಿಮ್ಮ ಫೋನ್ ಮೊದಲು ಈ ಪುಟವನ್ನು ಅನುವಾದಿಸುತ್ತದೆ. ಅದನ್ನು ಸುಧಾರಿಸಲು, ಶೀರ್ಷಿಕೆ ಮತ್ತು ಲೇಖನದ ಪಠ್ಯ ಎನ್‌ಕ್ರಿಪ್ಟ್ ಆಗಿ ಖಾಸಗಿ ಕ್ಲೌಡ್‌ಗೆ ಹೋಗುತ್ತದೆ, ಆದ್ದರಿಂದ ಫಲಿತಾಂಶವನ್ನು ನಿಮ್ಮ ಫೋನ್ ಮಾತ್ರ ಓದಬಲ್ಲದು.",
+        "onPhone": "ಈ ಪುಟವನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಅನುವಾದಿಸಲಾಗಿದೆ. ಇದರ ಯಾವುದೇ ಭಾಗ ನಿಮ್ಮ ಫೋನ್ ಬಿಟ್ಟು ಹೊರಹೋಗುವುದಿಲ್ಲ.",
+        "mistakes": "ಅನುವಾದಗಳಲ್ಲಿ ತಪ್ಪುಗಳಿರಬಹುದು. ಮುಖ್ಯವಾದ ಯಾವುದಕ್ಕೂ ಮೂಲ ಪಠ್ಯವನ್ನು ಪರಿಶೀಲಿಸಿ.",
+        "a11y": "ಈ ಅನುವಾದದ ಬಗ್ಗೆ",
+        "close": "ಮುಚ್ಚಿ"
+      }
+    }
+  },
+  "ko": {
+    "browser": {
+      "info": {
+        "title": "{{language}}에서 번역됨",
+        "bestQuality": "휴대폰이 이 페이지를 먼저 번역합니다. 번역 품질을 높이려고 제목과 본문이 암호화된 채 프라이빗 클라우드로 전송되며, 결과는 휴대폰에서만 읽을 수 있습니다.",
+        "onPhone": "이 페이지는 휴대폰에서 번역됩니다. 페이지의 어떤 내용도 휴대폰 밖으로 나가지 않습니다.",
+        "mistakes": "번역에는 실수가 있을 수 있습니다. 중요한 내용은 원문을 확인해 주세요.",
+        "a11y": "이 번역 정보",
+        "close": "닫기"
+      }
+    }
+  },
+  "lt": {
+    "browser": {
+      "info": {
+        "title": "Išversta iš {{language}}",
+        "bestQuality": "Jūsų telefonas pirmiausia išverčia šį puslapį. Kad vertimas būtų geresnis, pavadinimas ir straipsnio tekstas siunčiami į Privatų debesį, užšifruotą taip, kad rezultatą gali perskaityti tik jūsų telefonas.",
+        "onPhone": "Šis puslapis išverčiamas jūsų telefone. Iš jo niekas neišsiunčiama iš telefono.",
+        "mistakes": "Vertimuose gali būti klaidų. Svarbią informaciją patikrinkite originale.",
+        "a11y": "Apie šį vertimą",
+        "close": "Uždaryti"
+      }
+    }
+  },
+  "lv": {
+    "browser": {
+      "info": {
+        "title": "Tulkots no {{language}}",
+        "bestQuality": "Jūsu tālrunis vispirms tulko šo lapu. Lai to uzlabotu, virsraksts un raksta teksts tiek nosūtīti uz Privāto mākoni, šifrēti tā, lai rezultātu varētu izlasīt tikai jūsu tālrunis.",
+        "onPhone": "Šo lapu tulko tavs tālrunis. Nekas no tās neatstāj tavu tālruni.",
+        "mistakes": "Tulkojumos var būt kļūdas. Svarīgas lietas pārbaudi oriģinālā.",
+        "a11y": "Par šo tulkojumu",
+        "close": "Aizvērt"
+      }
+    }
+  },
+  "mk": {
+    "browser": {
+      "info": {
+        "title": "Преведено од {{language}}",
+        "bestQuality": "Вашиот телефон прво ја преведува оваа страница. За да стане подобро, насловот и текстот на статијата се испраќаат во Приватен облак, шифрирани така што само вашиот телефон може да го прочита резултатот.",
+        "onPhone": "Оваа страница се преведува на вашиот телефон. Ништо од неа не го напушта вашиот телефон.",
+        "mistakes": "Преводите можат да имаат грешки. Проверете го оригиналот за она што е важно.",
+        "a11y": "За овој превод",
+        "close": "Затвори"
+      }
+    }
+  },
+  "mr": {
+    "browser": {
+      "info": {
+        "title": "{{language}} वरून अनुवादित",
+        "bestQuality": "तुमचा फोन आधी हे पान अनुवादित करतो. ते सुधारण्यासाठी, शीर्षक आणि लेखाचा मजकूर खासगी क्लाउडवर पाठवला जातो, जो एन्क्रिप्टेड असतो, त्यामुळे निकाल फक्त तुमचा फोनच वाचू शकतो.",
+        "onPhone": "हे पेज तुमच्या फोनवरच अनुवादित होते. त्यातील काहीही तुमचा फोन सोडून बाहेर जात नाही.",
+        "mistakes": "अनुवादात चुका होऊ शकतात. महत्त्वाच्या गोष्टींसाठी मूळ मजकूर तपासा.",
+        "a11y": "या अनुवादाबद्दल",
+        "close": "बंद करा"
+      }
+    }
+  },
+  "ms": {
+    "browser": {
+      "info": {
+        "title": "Diterjemahkan dari {{language}}",
+        "bestQuality": "Telefon anda menterjemah halaman ini dahulu. Untuk memperbaikinya, tajuk dan teks artikel dihantar ke Awan persendirian, disulitkan supaya hanya telefon anda yang dapat membaca hasilnya.",
+        "onPhone": "Halaman ini diterjemah pada telefon anda. Tiada apa-apa daripadanya keluar dari telefon anda.",
+        "mistakes": "Terjemahan boleh membuat kesilapan. Semak yang asal untuk apa-apa yang penting.",
+        "a11y": "Mengenai terjemahan ini",
+        "close": "Tutup"
+      }
+    }
+  },
+  "mt": {
+    "browser": {
+      "info": {
+        "title": "Tradott minn {{language}}",
+        "bestQuality": "It-telefon tiegħek jittraduċi din il-paġna l-ewwel. Biex titjieb, it-titlu u t-test tal-artiklu jintbagħtu lil Cloud privat, imkodjat b'mod li biss it-telefon tiegħek ikun jista' jaqra r-riżultat.",
+        "onPhone": "Din il-paġna qed tiġi tradotta fuq it-telefon tiegħek. Xejn minnha ma jitlaq mit-telefon tiegħek.",
+        "mistakes": "It-traduzzjonijiet jistgħu jagħmlu żbalji. Iċċekkja l-oriġinal għal kull ħaġa importanti.",
+        "a11y": "Dwar din it-traduzzjoni",
+        "close": "Agħlaq"
+      }
+    }
+  },
+  "nl": {
+    "browser": {
+      "info": {
+        "title": "Vertaald uit {{language}}",
+        "bestQuality": "Je telefoon vertaalt deze pagina eerst. Om het te verbeteren, gaan de titel en de artikeltekst naar Privécloud, versleuteld zodat alleen je telefoon het resultaat kan lezen.",
+        "onPhone": "Deze pagina wordt op je telefoon vertaald. Er verlaat niets van de pagina je telefoon.",
+        "mistakes": "Vertalingen kunnen fouten bevatten. Controleer het origineel bij alles wat belangrijk is.",
+        "a11y": "Over deze vertaling",
+        "close": "Sluiten"
+      }
+    }
+  },
+  "no": {
+    "browser": {
+      "info": {
+        "title": "Oversatt fra {{language}}",
+        "bestQuality": "Telefonen din oversetter denne siden først. For å forbedre oversettelsen sendes tittelen og artikkelteksten til Privat sky, kryptert slik at bare telefonen din kan lese resultatet.",
+        "onPhone": "Denne siden oversettes på telefonen din. Ingenting fra den forlater telefonen din.",
+        "mistakes": "Oversettelser kan inneholde feil. Sjekk originalen for alt som er viktig.",
+        "a11y": "Om denne oversettelsen",
+        "close": "Lukk"
+      }
+    }
+  },
+  "pl": {
+    "browser": {
+      "info": {
+        "title": "Przetłumaczono z {{language}}",
+        "bestQuality": "Twój telefon najpierw tłumaczy tę stronę. Aby poprawić tłumaczenie, tytuł i treść artykułu trafiają do Prywatnej chmury, zaszyfrowane tak, by tylko twój telefon mógł odczytać wynik.",
+        "onPhone": "Ta strona jest tłumaczona na Twoim telefonie. Nic z niej nie opuszcza telefonu.",
+        "mistakes": "Tłumaczenia mogą zawierać błędy. Sprawdź oryginał, jeśli chodzi o ważne informacje.",
+        "a11y": "O tym tłumaczeniu",
+        "close": "Zamknij"
+      }
+    }
+  },
+  "pt-BR": {
+    "browser": {
+      "info": {
+        "title": "Traduzido do {{language}}",
+        "bestQuality": "Seu celular traduz esta página primeiro. Para melhorar a tradução, o título e o texto do artigo são enviados para a Nuvem privada, criptografados para que só o seu celular consiga ler o resultado.",
+        "onPhone": "Esta página é traduzida no seu celular. Nada dela sai do seu celular.",
+        "mistakes": "As traduções podem ter erros. Confira o original para qualquer coisa importante.",
+        "a11y": "Sobre esta tradução",
+        "close": "Fechar"
+      }
+    }
+  },
+  "ro": {
+    "browser": {
+      "info": {
+        "title": "Tradus din {{language}}",
+        "bestQuality": "Telefonul tău traduce mai întâi această pagină. Pentru a o îmbunătăți, titlul și textul articolului ajung la Cloud privat, criptate astfel încât doar telefonul tău să poată citi rezultatul.",
+        "onPhone": "Această pagină este tradusă pe telefonul tău. Nimic din ea nu părăsește telefonul tău.",
+        "mistakes": "Traducerile pot conține greșeli. Verifică originalul pentru orice lucru important.",
+        "a11y": "Despre această traducere",
+        "close": "Închide"
+      }
+    }
+  },
+  "ru": {
+    "browser": {
+      "info": {
+        "title": "Переведено с {{language}}",
+        "bestQuality": "Ваш телефон сначала переводит эту страницу. Чтобы улучшить перевод, заголовок и текст статьи отправляются в Частное облако в зашифрованном виде, поэтому прочитать результат может только ваш телефон.",
+        "onPhone": "Эта страница переводится на вашем телефоне. Ничего с неё не покидает ваш телефон.",
+        "mistakes": "В переводах могут быть ошибки. Для важных сведений сверяйтесь с оригиналом.",
+        "a11y": "О этом переводе",
+        "close": "Закрыть"
+      }
+    }
+  },
+  "sk": {
+    "browser": {
+      "info": {
+        "title": "Preložené z {{language}}",
+        "bestQuality": "Váš telefón najprv preloží túto stránku. Aby bol preklad lepší, názov a text článku sa odošlú do Súkromného cloudu, zašifrované tak, aby výsledok mohol čítať iba váš telefón.",
+        "onPhone": "Túto stránku preloží váš telefón. Nič z nej neopustí váš telefón.",
+        "mistakes": "Preklady môžu obsahovať chyby. Pri dôležitých veciach overte pôvodný text.",
+        "a11y": "O tomto preklade",
+        "close": "Zavrieť"
+      }
+    }
+  },
+  "sl": {
+    "browser": {
+      "info": {
+        "title": "Prevedeno iz {{language}}",
+        "bestQuality": "Vaš telefon najprej prevede to stran. Za boljši prevod se naslov in besedilo članka pošljeta v zasebni oblak, šifrirano, tako da lahko rezultat prebere samo vaš telefon.",
+        "onPhone": "Ta stran je prevedena na vašem telefonu. Nič iz nje ne zapusti vašega telefona.",
+        "mistakes": "Prevodi lahko vsebujejo napake. Za pomembne stvari preverite izvirnik.",
+        "a11y": "O tem prevodu",
+        "close": "Zapri"
+      }
+    }
+  },
+  "sq": {
+    "browser": {
+      "info": {
+        "title": "Përkthyer nga {{language}}",
+        "bestQuality": "Telefoni yt e përkthen këtë faqe së pari. Për ta përmirësuar, titulli dhe teksti i artikullit dërgohen te Cloud privat, i enkriptuar që vetëm telefoni yt ta lexojë rezultatin.",
+        "onPhone": "Kjo faqe përkthehet në telefonin tënd. Asgjë nga ajo nuk del nga telefoni yt.",
+        "mistakes": "Përkthimet mund të bëjnë gabime. Kontrollo origjinalin për çdo gjë të rëndësishme.",
+        "a11y": "Rreth këtij përkthimi",
+        "close": "Mbyll"
+      }
+    }
+  },
+  "sv": {
+    "browser": {
+      "info": {
+        "title": "Översatt från {{language}}",
+        "bestQuality": "Din telefon översätter den här sidan först. För att förbättra resultatet skickas rubriken och artikeltexten till Privat moln, krypterat så att bara din telefon kan läsa resultatet.",
+        "onPhone": "Den här sidan översätts på din telefon. Ingenting från den lämnar din telefon.",
+        "mistakes": "Översättningar kan innehålla fel. Kontrollera originalet för allt som är viktigt.",
+        "a11y": "Om den här översättningen",
+        "close": "Stäng"
+      }
+    }
+  },
+  "sw": {
+    "browser": {
+      "info": {
+        "title": "Imetafsiriwa kutoka {{language}}",
+        "bestQuality": "Simu yako hutafsiri ukurasa huu kwanza. Ili kuuboresha, kichwa na maandishi ya makala hutumwa kwenye Wingu binafsi, yakiwa yamesimbwa ili simu yako pekee isome matokeo.",
+        "onPhone": "Ukurasa huu unatafsiriwa kwenye simu yako. Hakuna chochote kutoka kwake kinachotoka kwenye simu yako.",
+        "mistakes": "Tafsiri zinaweza kuwa na makosa. Angalia asili kwa jambo lolote muhimu.",
+        "a11y": "Kuhusu tafsiri hii",
+        "close": "Funga"
+      }
+    }
+  },
+  "ta": {
+    "browser": {
+      "info": {
+        "title": "{{language}} மொழியிலிருந்து மொழிபெயர்க்கப்பட்டது",
+        "bestQuality": "உங்கள் போன் இந்தப் பக்கத்தை முதலில் மொழிபெயர்க்கும். இதை மேம்படுத்த, தலைப்பும் கட்டுரையின் உரையும் தனிப்பட்ட கிளவுட்டுக்கு அனுப்பப்படும், முடிவை உங்கள் போன் மட்டுமே படிக்கும் வகையில் குறியாக்கம் செய்யப்படும்.",
+        "onPhone": "இந்தப் பக்கம் உங்கள் ஃபோனிலேயே மொழிபெயர்க்கப்படுகிறது. இதிலிருந்து எதுவும் உங்கள் ஃபோனை விட்டு வெளியே செல்வதில்லை.",
+        "mistakes": "மொழிபெயர்ப்புகளில் பிழைகள் இருக்கலாம். முக்கியமான எதற்கும் அசல் உரையைச் சரிபார்க்கவும்.",
+        "a11y": "இந்த மொழிபெயர்ப்பைப் பற்றி",
+        "close": "மூடு"
+      }
+    }
+  },
+  "te": {
+    "browser": {
+      "info": {
+        "title": "{{language}} నుండి అనువదించబడింది",
+        "bestQuality": "మీ ఫోన్ ముందుగా ఈ పేజీని అనువదిస్తుంది. దీన్ని మెరుగుపరచడానికి, శీర్షిక మరియు వ్యాసం టెక్స్ట్ ప్రైవేట్ క్లౌడ్‌కు పంపబడతాయి, ఫలితాన్ని మీ ఫోన్ మాత్రమే చదవగలిగేలా ఎన్‌క్రిప్ట్ చేయబడతాయి.",
+        "onPhone": "ఈ పేజీ మీ ఫోన్‌లోనే అనువదించబడింది. దీనిలోని ఏదీ మీ ఫోన్ నుండి బయటకు వెళ్లదు.",
+        "mistakes": "అనువాదాల్లో తప్పులు ఉండవచ్చు. ముఖ్యమైన వాటి కోసం అసలు టెక్స్ట్‌ను చూడండి.",
+        "a11y": "ఈ అనువాదం గురించి",
+        "close": "మూసివేయి"
+      }
+    }
+  },
+  "th": {
+    "browser": {
+      "info": {
+        "title": "แปลจาก{{language}}",
+        "bestQuality": "โทรศัพท์ของคุณแปลหน้านี้ก่อน เพื่อให้การแปลดีขึ้น หัวข้อและเนื้อหาบทความจะถูกส่งไปยังคลาวด์ส่วนตัวที่เข้ารหัสไว้ เพื่อให้มีเพียงโทรศัพท์ของคุณเท่านั้นที่อ่านผลลัพธ์ได้",
+        "onPhone": "หน้านี้ถูกแปลบนโทรศัพท์ของคุณ ไม่มีข้อมูลใดจากหน้านี้ออกจากโทรศัพท์ของคุณ",
+        "mistakes": "การแปลอาจมีข้อผิดพลาด ตรวจสอบต้นฉบับสำหรับเนื้อหาที่สำคัญ",
+        "a11y": "เกี่ยวกับการแปลนี้",
+        "close": "ปิด"
+      }
+    }
+  },
+  "tl": {
+    "browser": {
+      "info": {
+        "title": "Isinalin mula sa {{language}}",
+        "bestQuality": "Ang iyong telepono muna ang nagsasalin ng pahinang ito. Para mapabuti ito, ipinapadala ang pamagat at teksto ng artikulo sa Pribadong cloud, naka-encrypt para ang iyong telepono lang ang makabasa ng resulta.",
+        "onPhone": "Isinasalin ang pahinang ito sa iyong telepono. Walang anumang bahagi nito ang umaalis sa iyong telepono.",
+        "mistakes": "Maaaring magkamali ang mga salin. Suriin ang orihinal para sa anumang mahalaga.",
+        "a11y": "Tungkol sa pagsasaling ito",
+        "close": "Isara"
+      }
+    }
+  },
+  "tr": {
+    "browser": {
+      "info": {
+        "title": "{{language}} dilinden çevrildi",
+        "bestQuality": "Telefonunuz bu sayfayı önce çevirir. Çeviriyi iyileştirmek için başlık ve makale metni, yalnızca telefonunuzun okuyabileceği şekilde şifrelenerek Özel bulut'a gönderilir.",
+        "onPhone": "Bu sayfa telefonunuzda çevrilir. Sayfadan hiçbir şey telefonunuzdan çıkmaz.",
+        "mistakes": "Çeviriler hata yapabilir. Önemli bir şey için orijinal metni kontrol edin.",
+        "a11y": "Bu çeviri hakkında",
+        "close": "Kapat"
+      }
+    }
+  },
+  "uk": {
+    "browser": {
+      "info": {
+        "title": "Перекладено з {{language}}",
+        "bestQuality": "Спочатку ваш телефон перекладає цю сторінку. Щоб покращити переклад, заголовок і текст статті надсилаються на сервіс Приватна хмара, зашифровані так, що результат може прочитати тільки ваш телефон.",
+        "onPhone": "Ця сторінка перекладається на вашому телефоні. Нічого з неї не покидає ваш телефон.",
+        "mistakes": "Переклади можуть містити помилки. Перевірте оригінал, якщо йдеться про щось важливе.",
+        "a11y": "Про цей переклад",
+        "close": "Закрити"
+      }
+    }
+  },
+  "ur": {
+    "browser": {
+      "info": {
+        "title": "{{language}} سے ترجمہ شدہ",
+        "bestQuality": "آپ کا فون پہلے اس صفحے کا ترجمہ کرتا ہے۔ اسے بہتر بنانے کے لیے، عنوان اور مضمون کا متن پرائیویٹ کلاؤڈ پر بھیجا جاتا ہے، جو اس طرح خفیہ ہوتا ہے کہ نتیجہ صرف آپ کا فون پڑھ سکتا ہے۔",
+        "onPhone": "یہ صفحہ آپ کے فون پر ترجمہ ہوتا ہے۔ اس کا کوئی بھی حصہ آپ کے فون سے باہر نہیں جاتا۔",
+        "mistakes": "ترجمے میں غلطیاں ہو سکتی ہیں۔ کوئی اہم بات ہو تو اصل متن دیکھ لیں۔",
+        "a11y": "اس ترجمے کے بارے میں",
+        "close": "بند کریں"
+      }
+    }
+  },
+  "vi": {
+    "browser": {
+      "info": {
+        "title": "Đã dịch từ {{language}}",
+        "bestQuality": "Điện thoại của bạn dịch trang này trước. Để cải thiện, tiêu đề và nội dung bài viết được gửi tới Đám mây riêng, được mã hóa để chỉ điện thoại của bạn đọc được kết quả.",
+        "onPhone": "Trang này được dịch trên điện thoại của bạn. Không có gì từ trang rời khỏi điện thoại của bạn.",
+        "mistakes": "Bản dịch có thể mắc lỗi. Hãy kiểm tra bản gốc với những nội dung quan trọng.",
+        "a11y": "Về bản dịch này",
+        "close": "Đóng"
+      }
+    }
+  },
+  "zh-CN": {
+    "browser": {
+      "info": {
+        "title": "由{{language}}翻译",
+        "bestQuality": "你的手机会先翻译这个页面。为了提高质量，标题和文章内容会发送到私有云，并经过加密，只有你的手机能读取结果。",
+        "onPhone": "这个页面在你的手机上翻译，内容不会离开你的手机。",
+        "mistakes": "翻译可能会出错。如有重要内容，请对照原文核实。",
+        "a11y": "关于此翻译",
+        "close": "关闭"
+      }
+    }
+  },
+  "zh-TW": {
+    "browser": {
+      "info": {
+        "title": "已從{{language}}翻譯",
+        "bestQuality": "你的手機會先翻譯這個網頁。為了讓翻譯更準確，標題和文章內容會加密後傳送到私有雲，只有你的手機能讀取結果。",
+        "onPhone": "這個網頁是在你的手機上翻譯的，內容不會離開你的手機。",
+        "mistakes": "翻譯可能會有錯誤，遇到重要內容請對照原文確認。",
+        "a11y": "關於這個翻譯",
+        "close": "關閉"
+      }
+    }
+  }
+}

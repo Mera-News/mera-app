@@ -3554,6 +3554,14 @@
       "open": "Odpri",
       "downloadButton": "Prenesi",
       "signIn": "Ta stran se želi prijaviti z vašim Google računom."
+    },
+    "info": {
+      "title": "Prevedeno iz {{language}}",
+      "bestQuality": "Vaš telefon najprej prevede to stran. Za boljši prevod se naslov in besedilo članka pošljeta v zasebni oblak, šifrirano, tako da lahko rezultat prebere samo vaš telefon.",
+      "onPhone": "Ta stran je prevedena na vašem telefonu. Nič iz nje ne zapusti vašega telefona.",
+      "mistakes": "Prevodi lahko vsebujejo napake. Za pomembne stvari preverite izvirnik.",
+      "a11y": "O tem prevodu",
+      "close": "Zapri"
     }
   },
   "languageDownloads": {

@@ -3406,6 +3406,14 @@
       "open": "Åpne",
       "downloadButton": "Last ned",
       "signIn": "Denne siden vil logge deg inn med Google."
+    },
+    "info": {
+      "title": "Oversatt fra {{language}}",
+      "bestQuality": "Telefonen din oversetter denne siden først. For å forbedre oversettelsen sendes tittelen og artikkelteksten til Privat sky, kryptert slik at bare telefonen din kan lese resultatet.",
+      "onPhone": "Denne siden oversettes på telefonen din. Ingenting fra den forlater telefonen din.",
+      "mistakes": "Oversettelser kan inneholde feil. Sjekk originalen for alt som er viktig.",
+      "a11y": "Om denne oversettelsen",
+      "close": "Lukk"
     }
   },
   "languageDownloads": {

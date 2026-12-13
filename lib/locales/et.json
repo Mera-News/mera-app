@@ -3406,6 +3406,14 @@
       "open": "Ava",
       "downloadButton": "Laadi alla",
       "signIn": "See leht soovib sind Google'iga sisse logida."
+    },
+    "info": {
+      "title": "Tõlgitud keelest {{language}}",
+      "bestQuality": "Sinu telefon tõlgib selle lehe kõigepealt. Selle parandamiseks saadetakse pealkiri ja artikli tekst Privaatsesse pilve, krüpteerituna nii, et tulemust saab lugeda ainult sinu telefon.",
+      "onPhone": "See leht tõlgitakse su telefonis. Sellest ei lahku midagi su telefonist.",
+      "mistakes": "Tõlked võivad sisaldada vigu. Tähtsa info puhul kontrolli originaali.",
+      "a11y": "Selle tõlke kohta",
+      "close": "Sulge"
     }
   },
   "languageDownloads": {

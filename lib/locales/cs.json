@@ -3554,6 +3554,14 @@
       "open": "Otevřít",
       "downloadButton": "Stáhnout",
       "signIn": "Tato stránka se vás chce přihlásit pomocí Googlu."
+    },
+    "info": {
+      "title": "Přeloženo z {{language}}",
+      "bestQuality": "Váš telefon tuto stránku nejdřív přeloží. Aby se překlad zlepšil, název a text článku se odešlou do Soukromý cloud, zašifrované tak, aby výsledek mohl přečíst jen váš telefon.",
+      "onPhone": "Tato stránka se přeloží ve vašem telefonu. Nic z ní neopouští váš telefon.",
+      "mistakes": "Překlady mohou obsahovat chyby. U všeho důležitého si zkontrolujte originál.",
+      "a11y": "O tomto překladu",
+      "close": "Zavřít"
     }
   },
   "languageDownloads": {

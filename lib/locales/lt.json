@@ -3554,6 +3554,14 @@
       "open": "Atidaryti",
       "downloadButton": "Atsisiųsti",
       "signIn": "Šis puslapis nori prisijungti prie jūsų per Google."
+    },
+    "info": {
+      "title": "Išversta iš {{language}}",
+      "bestQuality": "Jūsų telefonas pirmiausia išverčia šį puslapį. Kad vertimas būtų geresnis, pavadinimas ir straipsnio tekstas siunčiami į Privatų debesį, užšifruotą taip, kad rezultatą gali perskaityti tik jūsų telefonas.",
+      "onPhone": "Šis puslapis išverčiamas jūsų telefone. Iš jo niekas neišsiunčiama iš telefono.",
+      "mistakes": "Vertimuose gali būti klaidų. Svarbią informaciją patikrinkite originale.",
+      "a11y": "Apie šį vertimą",
+      "close": "Uždaryti"
     }
   },
   "languageDownloads": {

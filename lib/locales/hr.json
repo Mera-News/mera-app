@@ -3480,6 +3480,14 @@
       "open": "Otvori",
       "downloadButton": "Preuzmi",
       "signIn": "Ova stranica želi da se prijaviš s Google računom."
+    },
+    "info": {
+      "title": "Prevedeno s jezika {{language}}",
+      "bestQuality": "Tvoj telefon prvo prevodi ovu stranicu. Da bi prijevod bio bolji, naslov i tekst članka šalju se u Privatni oblak, šifrirani tako da ih samo tvoj telefon može pročitati.",
+      "onPhone": "Ova stranica se prevodi na tvom telefonu. Ništa s nje ne napušta tvoj telefon.",
+      "mistakes": "Prijevodi mogu sadržavati greške. Provjeri izvornik za sve što je važno.",
+      "a11y": "O ovom prijevodu",
+      "close": "Zatvori"
     }
   },
   "languageDownloads": {

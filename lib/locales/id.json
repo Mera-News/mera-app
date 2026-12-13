@@ -3383,6 +3383,14 @@
       "open": "Buka",
       "downloadButton": "Unduh",
       "signIn": "Halaman ini ingin memasukkan Anda dengan Google."
+    },
+    "info": {
+      "title": "Diterjemahkan dari {{language}}",
+      "bestQuality": "Ponsel Anda menerjemahkan halaman ini terlebih dahulu. Untuk meningkatkannya, judul dan teks artikel dikirim ke Cloud pribadi, dienkripsi sehingga hanya ponsel Anda yang bisa membaca hasilnya.",
+      "onPhone": "Halaman ini diterjemahkan di ponsel Anda. Tidak ada yang dikirim keluar dari ponsel Anda.",
+      "mistakes": "Terjemahan bisa saja keliru. Periksa teks asli untuk hal yang penting.",
+      "a11y": "Tentang terjemahan ini",
+      "close": "Tutup"
     }
   },
   "languageDownloads": {

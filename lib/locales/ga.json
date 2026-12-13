@@ -3628,6 +3628,14 @@
       "open": "Oscail",
       "downloadButton": "Íosluchtaigh",
       "signIn": "Ba mhaith leis an leathanach seo tú a logáil isteach le Google."
+    },
+    "info": {
+      "title": "Aistrithe ó {{language}}",
+      "bestQuality": "Aistríonn do fón an leathanach seo ar dtús. Chun é a fheabhsú, seolfar an teideal agus téacs an ailt chuig an Scamall Príobháideach, criptithe ionas nach féidir ach le do fhón an toradh a léamh.",
+      "onPhone": "Aistrítear an leathanach seo ar do fhón. Ní fhágann aon rud as an leathanach do fhón.",
+      "mistakes": "Is féidir le haistriúcháin botúin a dhéanamh. Seiceáil an bunleagan le haghaidh rud ar bith tábhachtach.",
+      "a11y": "Faoin aistriúchán seo",
+      "close": "Dún"
     }
   },
   "languageDownloads": {
