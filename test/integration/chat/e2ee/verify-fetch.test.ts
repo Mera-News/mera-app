@@ -15,6 +15,8 @@ import { _resetForTests as resetLimiter } from '@/lib/llm/gateway-rate-limiter';
 import { __resetRouterForTests as resetModelFallback, applyRoutingTable } from '@/lib/llm/router';
 import { http, HttpResponse, server, signInFixtureAccount } from '@/test/helpers';
 import { driveUntilDone, useStrictClock } from '@/test/integration/chat/_helpers';
+import { advanceUntil } from '@/test/helpers/clock';
+import { redpillAttestationBody } from '@/test/mock-backend/gateway/crypto';
 import capturedReport from '@/test/fixtures/attestation-report.json';
 import gpu1a from '@/test/fixtures/attestation/1gpu-004-0.json';
 import composeManagerReport from '@/test/fixtures/attestation/compose-manager-report.json';
@@ -36,6 +38,9 @@ let seen: Seen[] = [];
 // so a table with Qwen3.8 on the chat lanes is pinned for every test.
 const CHAT_HEAD = 'Qwen/Qwen3.8-27B';
 const SCORING_HEAD = 'Qwen/Qwen3.6-35B-A3B-FP8';
+// Page translation leads with its own RedPill model whatever the table says, so a tap checks it too.
+const TRANSLATE_HEAD = 'qwen/qwen4-35b-a3b';
+const ACTIVE_MODELS = [CHAT_HEAD, SCORING_HEAD, TRANSLATE_HEAD];
 const twoHeads = () => {
   const lane = (id: string) => ({ state: 'ok', profiles: [id] });
   applyRoutingTable({
@@ -147,7 +152,11 @@ describe('AttestationVerificationRow: proxy identity', () => {
     fileRequests = [];
     jest.spyOn(e2eeService, 'generateAttestationNonce').mockReturnValue(report.request_nonce);
     server.use(
-      http.get(ROUTE, () => HttpResponse.json({ model_attestations: [report] })),
+      http.get(ROUTE, ({ request }) =>
+        HttpResponse.json(
+          request.headers.get('x-mera-provider') === 'redpill' ? redpillAttestationBody() : { model_attestations: [report] },
+        ),
+      ),
       http.get(FILE_ROUTE, ({ request }) => {
         const url = new URL(request.url);
         const commit = url.searchParams.get('commit');
@@ -167,7 +176,8 @@ describe('AttestationVerificationRow: proxy identity', () => {
     await fireEvent.press(view.getByTestId('mera-protocol-attestation-toggle'));
     await act(async () => {
       fireEvent.press(view.getByTestId('mera-protocol-attestation-run'));
-      await run(Promise.resolve());
+      // Each model's report is one interactive grant, a second apart: drive until all are asked for.
+      await advanceUntil(() => seen.length >= ACTIVE_MODELS.length);
     });
     await run(Promise.resolve());
     await view.findByTestId('attestation-scope-notice');
@@ -195,7 +205,7 @@ describe('AttestationVerificationRow: proxy identity', () => {
     expect(view.queryByTestId('attestation-deployed-software-notice')).toBeNull();
     expect(
       view.getAllByText("Proxy matches NEAR's public configuration · not checked"),
-    ).toHaveLength(2);
+    ).toHaveLength(ACTIVE_MODELS.length);
   });
 
   it('fetches nothing from a gateway that sends no log', async () => {
@@ -220,7 +230,7 @@ describe('AttestationVerificationRow: proxy identity', () => {
   it('asks for both models, and shows each one its own section and card', async () => {
     const view = await tapVerify();
 
-    expect(new Set(seen.map(s => s.model))).toEqual(new Set([CHAT_HEAD, SCORING_HEAD]));
+    expect(new Set(seen.map(s => s.model))).toEqual(new Set(ACTIVE_MODELS));
     for (const model of [CHAT_HEAD, SCORING_HEAD]) {
       const section = within(view.getByTestId(`attestation-model-${model}`));
       expect(section.getByText(`NEAR AI · ${model}`)).toBeTruthy();
@@ -230,6 +240,15 @@ describe('AttestationVerificationRow: proxy identity', () => {
       });
       expect(section.getByTestId('attestation-detail-mrtd')).toBeTruthy();
     }
+  });
+
+  it('shows the page translation model as its own RedPill card, asked for as RedPill', async () => {
+    const view = await tapVerify();
+
+    expect(seen.find(s => s.model === TRANSLATE_HEAD)?.rawUrl).not.toContain('signing_algo');
+    const section = within(view.getByTestId(`attestation-model-${TRANSLATE_HEAD}`));
+    expect(section.getByText(`RedPill · ${TRANSLATE_HEAD}`)).toBeTruthy();
+    expect(section.getByTestId(`attestation-details-${TRANSLATE_HEAD}`)).toBeTruthy();
   });
 
   it('shows the full image digest, file and commit that started the proxy', async () => {
