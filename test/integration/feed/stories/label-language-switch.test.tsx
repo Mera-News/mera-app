@@ -1,6 +1,7 @@
-// A followed story's label keeps the language it was written in: app hi -> pt -> hi shows the
-// Hindi label as written in hi and the Portuguese text in pt. Only an 'en' stamp is trusted as
-// a declared source: chat-staged labels are stamped with the app language but written in English.
+// How the Stories page draws a label before the client has put it into English (a queued
+// story_headline job does that, then stamps 'en'): app hi -> pt -> hi shows the Hindi label as
+// written in hi and a held translation in pt. Only an 'en' stamp is trusted as a declared source:
+// chat-staged labels are stamped with the app language whatever language the model wrote.
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import TrackedStoriesScreen from '@/components/custom/tracked-stories/TrackedStoriesScreen';
