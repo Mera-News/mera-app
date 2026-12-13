@@ -31,8 +31,15 @@ export type TranslatorNote =
 export const CLOUD_NODES_PER_PAGE = 400;
 /** One cloud call's ceiling, from its own start: under the translate lane's 35 s first-token deadline. */
 export const CLOUD_CALL_MS = 20_000;
-/** A whole walker batch (several calls in turn): the module must get its reply inside its 60 s window. */
+/** A whole walker batch (several calls): the module must get its reply inside its 60 s window. */
 export const CLOUD_REPLY_MS = 50_000;
+/** One cloud call's share of a batch, under the client's 40 items / 4000 chars: the model's time grows with
+ *  its output, so half-size calls run side by side answer a batch in about half the time (owner: lazy load). */
+export const CLOUD_CALL_ITEMS = 20;
+export const CLOUD_CALL_CHARS = 2000;
+/** Cloud calls in flight per page, across its batches. Each call's timer starts when it gets a place, so a
+ *  call queued behind others never times out waiting; the limiter's one grant a second spaces them. */
+export const CLOUD_CALLS_AT_ONCE = 3;
 const CLOUD_FAILS_PER_PAGE = 2;
 // Partial nulls stay silently original; past this many nodes sent, a page with more than a fifth
 // null says so. Judged on nodes: one null in a page's first batch is not a failed page.
@@ -118,6 +125,7 @@ export function createPageTranslator(o: {
     return {
       id: ++pageNo, abort: nextPage(), hybrid: false, ml: 'none' as 'ready' | 'downloading' | 'none',
       nodes: 0, back: 0, nulls: 0, fails: 0, said: false, landed, land, sent: new Map<string, Promise<string | null>>(),
+      calls: 0, waiting: [] as (() => void)[],
     };
   };
   let page = freshPage();
@@ -140,6 +148,39 @@ export function createPageTranslator(o: {
     return out;
   }
 
+  // A place for one cloud call on page p, first come first served (the top of the page asks first). Resolves
+  // with its release; a page or batch ending while it waits resolves with a no-op and the caller sends nothing.
+  function place(p: typeof page, cap: AbortSignal): Promise<() => void> {
+    const release = () => {
+      const next = p.waiting.shift();
+      if (next) next();
+      else p.calls -= 1;
+    };
+    if (p.calls < CLOUD_CALLS_AT_ONCE) {
+      p.calls += 1;
+      return Promise.resolve(release);
+    }
+    return new Promise((resolve) => {
+      const done = () => {
+        p.abort.signal.removeEventListener('abort', quit);
+        cap.removeEventListener('abort', quit);
+      };
+      const give = () => {
+        done();
+        resolve(release);
+      };
+      const quit = () => {
+        const i = p.waiting.indexOf(give);
+        if (i >= 0) p.waiting.splice(i, 1);
+        done();
+        resolve(() => undefined);
+      };
+      p.waiting.push(give);
+      p.abort.signal.addEventListener('abort', quit);
+      cap.addEventListener('abort', quit);
+    });
+  }
+
   // silent: a draft is on screen, so a failure or a null keeps it and says nothing.
   async function cloudBatch(texts: string[], source: string, target: string, silent = false): Promise<(string | null)[]> {
     const p = page;
@@ -148,40 +189,45 @@ export function createPageTranslator(o: {
     if (p.fails >= CLOUD_FAILS_PER_PAGE || room <= 0 || p.abort.signal.aborted) return none();
     const take = texts.slice(0, room);
     p.nodes += take.length;
-    // The limiter grants about one call a second, so the calls go in turn (the top of the page lands
-    // first), each with its own deadline from its own start. The page's controller ends them all.
+    // Up to CLOUD_CALLS_AT_ONCE calls per page run side by side, each with its own deadline from the moment
+    // it gets its place. The page's controller ends them all; the batch cap answers what is done.
     const cap = new AbortController();
     const capTimer = setTimeout(() => cap.abort(), CLOUD_REPLY_MS);
     let timedOut = false;
     try {
       const c = cloudClient();
-      const got: (string | null)[] = [];
-      let ok = 0, lost: unknown = null;
-      for (const part of chunksFor(take, c.TRANSLATE_MAX_ITEMS, c.TRANSLATE_MAX_CHARS)) {
-        if (p.abort.signal.aborted || cap.signal.aborted) {
-          got.push(...part.map(() => null));
-          continue;
-        }
-        const ctl = new AbortController();
-        const stop = () => ctl.abort();
-        p.abort.signal.addEventListener('abort', stop);
-        cap.signal.addEventListener('abort', stop);
-        const timer = setTimeout(() => {
-          timedOut = true;
-          ctl.abort();
-        }, CLOUD_CALL_MS);
-        try {
-          got.push(...(await c.translatePageCloud(part, source, target, { signal: ctl.signal })));
-          ok += 1;
-        } catch (err) {
-          lost ??= err;
-          got.push(...part.map(() => null)); // a lost part stays original
-        } finally {
-          clearTimeout(timer);
-          p.abort.signal.removeEventListener('abort', stop);
-          cap.signal.removeEventListener('abort', stop);
-        }
-      }
+      const parts = chunksFor(take, Math.min(CLOUD_CALL_ITEMS, c.TRANSLATE_MAX_ITEMS), Math.min(CLOUD_CALL_CHARS, c.TRANSLATE_MAX_CHARS));
+      const answers = await Promise.all(
+        parts.map(async (part): Promise<{ out: (string | null)[]; ok: boolean; err?: unknown }> => {
+          const lostPart = { out: part.map(() => null), ok: false };
+          const release = await place(p, cap.signal);
+          try {
+            if (p.abort.signal.aborted || cap.signal.aborted) return lostPart;
+            const ctl = new AbortController();
+            const stop = () => ctl.abort();
+            p.abort.signal.addEventListener('abort', stop);
+            cap.signal.addEventListener('abort', stop);
+            const timer = setTimeout(() => {
+              timedOut = true;
+              ctl.abort();
+            }, CLOUD_CALL_MS);
+            try {
+              return { out: await c.translatePageCloud(part, source, target, { signal: ctl.signal }), ok: true };
+            } catch (err) {
+              return { ...lostPart, err }; // a lost part stays original
+            } finally {
+              clearTimeout(timer);
+              p.abort.signal.removeEventListener('abort', stop);
+              cap.signal.removeEventListener('abort', stop);
+            }
+          } finally {
+            release();
+          }
+        }),
+      );
+      const got = answers.flatMap((a) => a.out);
+      const ok = answers.filter((a) => a.ok).length;
+      const lost = answers.find((a) => a.err !== undefined)?.err ?? null;
       if (p.abort.signal.aborted) return none();
       // Every call lost, and not to the batch cap: the module shows its error. Past the cap it gets what is done.
       if (!ok && lost && !cap.signal.aborted) throw lost;

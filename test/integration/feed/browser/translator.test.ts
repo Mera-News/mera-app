@@ -1,6 +1,6 @@
 // The page translator: which language a page is in, and why a page is left alone.
 import { Platform } from 'react-native';
-import { CLOUD_CALL_MS, CLOUD_NODES_PER_PAGE, CLOUD_REPLY_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
+import { CLOUD_CALL_CHARS, CLOUD_CALL_MS, CLOUD_CALLS_AT_ONCE, CLOUD_NODES_PER_PAGE, CLOUD_REPLY_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
 import { langPackStatus, detectLanguage } from '@/lib/lang-packs';
 import { translatePageBatch } from '@/lib/translation-service';
 
@@ -200,7 +200,7 @@ describe('cloud mode', () => {
     expect(sent()).toBe(CLOUD_NODES_PER_PAGE);
   });
 
-  it('splits a walker batch over one call\'s 4000 chars into calls that fit, and keeps a lost part original', async () => {
+  it('splits a walker batch into calls of CLOUD_CALL_CHARS or less, and keeps a lost part original', async () => {
     const { tr } = cloud();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     const para = (c: string) => c.repeat(1500);
@@ -208,8 +208,9 @@ describe('cloud mode', () => {
       if (t[0] === para('b')) throw new FakeCloudError('failed');
       return t.map((x) => `C${x.length}`);
     });
-    expect(await tr.translate([para('a'), para('a'), para('b'), para('c')], 'de', 'en', [])).toEqual(['C1500', 'C1500', null, null]);
-    expect(mockCloud.mock.calls.map((c) => c[0].length)).toEqual([2, 2]);
+    expect(await tr.translate([para('a'), para('a'), para('b'), para('c')], 'de', 'en', [])).toEqual(['C1500', 'C1500', null, 'C1500']);
+    expect(mockCloud.mock.calls.map((c) => c[0].length)).toEqual([1, 1, 1, 1]);
+    expect(CLOUD_CALL_CHARS).toBeLessThan(3000);
   });
 
   it('closing the browser aborts a batch still out, which then answers nulls silently', async () => {
@@ -221,6 +222,7 @@ describe('cloud mode', () => {
     const { tr, notes } = cloud();
     await tr.resolveSource(page({ declaredLanguage: 'de' }));
     const out = tr.translate(['a'], 'de', 'en', []);
+    await new Promise((r) => setTimeout(r, 0)); // the call starts once it has its place
     endPageTranslation();
     expect(signal?.aborted).toBe(true);
     expect(await out).toEqual([null]);
@@ -234,7 +236,8 @@ describe('cloud mode', () => {
       const { tr, notes } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
       const out = tr.translate(['a'], 'de', 'en', []);
-      jest.advanceTimersByTime(CLOUD_CALL_MS);
+      out.catch(() => undefined);
+      await jest.advanceTimersByTimeAsync(CLOUD_CALL_MS);
       await expect(out).rejects.toThrow();
       expect(notes).toEqual([{ kind: 'cloudFailed', reason: 'busy' }]);
     } finally {
@@ -242,7 +245,7 @@ describe('cloud mode', () => {
     }
   });
 
-  // The limiter grants about a call a second: a split batch goes call by call, each on its own clock.
+  // A split batch runs CLOUD_CALLS_AT_ONCE calls side by side per page, each on its own clock from its place.
   describe('a batch split into several calls', () => {
     const para = (c: string) => c.repeat(3000); // one per call
     const slow = (ms: number) =>
@@ -259,38 +262,57 @@ describe('cloud mode', () => {
     beforeEach(() => jest.useFakeTimers());
     afterEach(() => jest.useRealTimers());
 
-    it('translates a third call that starts after the first 20 s', async () => {
+    it('runs three calls at once and starts the fourth when one ends', async () => {
       slow(15_000);
       const { tr, notes } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
-      const out = tr.translate([para('a'), para('b'), para('c')], 'de', 'en', []);
-      expect(mockCloud).toHaveBeenCalledTimes(1); // in turn, not all at once
-      await jest.advanceTimersByTimeAsync(45_000);
-      expect(await out).toEqual(['Ca', 'Cb', 'Cc']);
+      const out = tr.translate([para('a'), para('b'), para('c'), para('d')], 'de', 'en', []);
+      await jest.advanceTimersByTimeAsync(0);
+      expect(CLOUD_CALLS_AT_ONCE).toBe(3);
+      expect(mockCloud).toHaveBeenCalledTimes(3);
+      await jest.advanceTimersByTimeAsync(15_000);
+      expect(mockCloud).toHaveBeenCalledTimes(4);
+      // The fourth waited 15 s for its place and still gets its own 20 s: it lands at 30 s.
+      await jest.advanceTimersByTimeAsync(15_000);
+      expect(await out).toEqual(['Ca', 'Cb', 'Cc', 'Cd']);
       expect(notes).toEqual([]);
       expect(CLOUD_CALL_MS).toBeLessThan(35_000); // under the translate lane's first-token deadline
+    });
+
+    it('shares the three places across batches, the earlier batch first', async () => {
+      slow(15_000);
+      const { tr } = cloud();
+      await tr.resolveSource(page({ declaredLanguage: 'de' }));
+      const first = tr.translate([para('a'), para('b')], 'de', 'en', []);
+      const second = tr.translate([para('c'), para('d')], 'de', 'en', []);
+      await jest.advanceTimersByTimeAsync(0);
+      expect(mockCloud.mock.calls.map((c) => c[0][0][0])).toEqual(['a', 'b', 'c']);
+      await jest.advanceTimersByTimeAsync(30_000);
+      expect(await first).toEqual(['Ca', 'Cb']);
+      expect(await second).toEqual(['Cc', 'Cd']);
     });
 
     it('answers at the 50 s cap with what is done and null for the rest', async () => {
       slow(15_000);
       const { tr } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
-      const out = tr.translate([para('a'), para('b'), para('c'), para('d')], 'de', 'en', []);
+      // Waves of three at 0, 15 and 30 s; the tenth starts at 45 s and is still out at 50 s.
+      const out = tr.translate([...'abcdefghij'].map(para), 'de', 'en', []);
       await jest.advanceTimersByTimeAsync(CLOUD_REPLY_MS);
-      expect(await out).toEqual(['Ca', 'Cb', 'Cc', null]);
-      expect(mockCloud).toHaveBeenCalledTimes(4);
+      expect(await out).toEqual([...'abcdefghi'].map((c) => `C${c}`).concat([null as unknown as string]));
+      expect(mockCloud).toHaveBeenCalledTimes(10);
     });
 
-    it('a page abort stops the calls still to come', async () => {
+    it('a page abort stops the calls out and those still waiting for a place', async () => {
       slow(15_000);
       const { tr, notes } = cloud();
       await tr.resolveSource(page({ declaredLanguage: 'de' }));
-      const out = tr.translate([para('a'), para('b'), para('c')], 'de', 'en', []);
+      const out = tr.translate(['a', 'b', 'c', 'd', 'e'].map(para), 'de', 'en', []);
       await jest.advanceTimersByTimeAsync(5_000);
       endPageTranslation();
-      expect(await out).toEqual([null, null, null]);
+      expect(await out).toEqual([null, null, null, null, null]);
       await jest.advanceTimersByTimeAsync(60_000);
-      expect(mockCloud).toHaveBeenCalledTimes(1);
+      expect(mockCloud).toHaveBeenCalledTimes(3);
       expect(notes).toEqual([]);
     });
   });
