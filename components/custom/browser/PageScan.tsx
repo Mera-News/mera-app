@@ -12,7 +12,8 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 const LINE = 4;
 const TRAIL = 68;
 const SCAN_MS = 700;
-const LINE_COLOR = '#2F8BFF';
+/** The one translation blue: this line and the bar's sweep band (`TranslatingSweep`). */
+export const SCAN_BLUE = '#2F8BFF';
 const TRAIL_COLOR = 'rgb(76,158,255)';
 
 export type ScanDirection = 'down' | 'up';
@@ -49,7 +50,7 @@ const PageScan: React.FC<{ direction: ScanDirection; onDone: () => void }> = ({ 
       <Rect width="100%" height={TRAIL} fill={`url(#${id})`} />
     </Svg>
   );
-  const line = <View style={{ height: LINE, backgroundColor: LINE_COLOR }} />;
+  const line = <View style={{ height: LINE, backgroundColor: SCAN_BLUE }} />;
 
   return (
     <View

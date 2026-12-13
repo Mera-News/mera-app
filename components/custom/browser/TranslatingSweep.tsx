@@ -1,10 +1,10 @@
 // The top bar's working state (owner), while a page translates and while the cloud sharpens it: a soft
-// band of the info blue sweeps across the whole bar, like an indeterminate progress bar, from the
+// band of the scanner's blue (fixed in both themes) sweeps across the whole bar, like an indeterminate progress bar, from the
 // leading edge. It runs on Lite phones too (owner); only Reduce Motion stills it, to a flat tint, and the
 // bar's words carry the state there.
 
 import { systemReduceMotion } from '@/lib/motion-gate';
-import { useColors } from '@/lib/theme/tokens';
+import { SCAN_BLUE } from '@/components/custom/browser/PageScan';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, I18nManager, StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -14,7 +14,6 @@ const BAND = 0.4; // of the bar's width
 const PEAK = 0.3;
 
 const TranslatingSweep: React.FC = () => {
-  const colors = useColors();
   const [width, setWidth] = useState(0);
   const x = useRef(new Animated.Value(0)).current;
   const still = systemReduceMotion();
@@ -33,7 +32,7 @@ const TranslatingSweep: React.FC = () => {
       testID="browser-translating-sweep"
       pointerEvents="none"
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={[StyleSheet.absoluteFill, { overflow: 'hidden' }, still ? { backgroundColor: colors.info, opacity: 0.14 } : null]}
+      style={[StyleSheet.absoluteFill, { overflow: 'hidden' }, still ? { backgroundColor: SCAN_BLUE, opacity: 0.14 } : null]}
     >
       {width > 0 && !still ? (
         <Animated.View
@@ -43,9 +42,9 @@ const TranslatingSweep: React.FC = () => {
           <Svg width="100%" height="100%">
             <Defs>
               <LinearGradient id="browser-sweep" x1="0" y1="0" x2="1" y2="0">
-                <Stop offset="0" stopColor={colors.info} stopOpacity={0} />
-                <Stop offset="0.5" stopColor={colors.info} stopOpacity={PEAK} />
-                <Stop offset="1" stopColor={colors.info} stopOpacity={0} />
+                <Stop offset="0" stopColor={SCAN_BLUE} stopOpacity={0} />
+                <Stop offset="0.5" stopColor={SCAN_BLUE} stopOpacity={PEAK} />
+                <Stop offset="1" stopColor={SCAN_BLUE} stopOpacity={0} />
               </LinearGradient>
             </Defs>
             <Rect width="100%" height="100%" fill="url(#browser-sweep)" />
