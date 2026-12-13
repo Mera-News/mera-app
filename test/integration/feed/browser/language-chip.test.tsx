@@ -574,3 +574,79 @@ describe('cloud mode', () => {
     expect(screen.queryByTestId('browser-lang-engine-device')).toBeNull();
   });
 });
+
+// Owner: when a translation step lands, a scanner line sweeps the page once, drawn over the view.
+// Down for the first pass, up when the cloud's sharper text lands; once per page per step.
+describe('the scanner line', () => {
+  const { scanStep } = require('@/components/custom/browser/useBrowserScreen');
+  const cloud = () => jest.requireMock('@/lib/llm/translate-page').translatePageCloud as jest.Mock;
+  const g = globalThis as { _REANIMATED_IS_REDUCED_MOTION?: boolean };
+  // The overlay is hidden from screen readers on purpose (the bar's words announce the state).
+  const HIDDEN = { includeHiddenElements: true };
+  const scans = () => ({ down: screen.queryAllByTestId('browser-page-scan-down', HIDDEN).length, up: screen.queryAllByTestId('browser-page-scan-up', HIDDEN).length });
+  const { useDisplayPrefsStore } = require('@/lib/stores/display-prefs-store');
+  beforeEach(() => {
+    cloud().mockClear();
+    useDisplayPrefsStore.setState({ liteMode: false });
+  });
+  afterEach(() => delete g._REANIMATED_IS_REDUCED_MOTION);
+
+  it('sweeps down when the drafts land and up when the cloud text lands, once each per page', async () => {
+    useBrowserSettingsStore.setState({ translationMode: 'hybrid' });
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    expect(scans()).toEqual({ down: 0, up: 0 });
+    await state({ state: 'refining', source: 'fr', target: 'en' });
+    expect(scans()).toEqual({ down: 1, up: 0 });
+    await act(async () => void (await view().props.translation.refine(['a'], 'fr', 'en', ['article'])));
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(scans()).toEqual({ down: 0, up: 1 });
+    // Late hydration runs both passes again: nothing new sweeps.
+    const before = screen.getByTestId('browser-page-scan-up', HIDDEN);
+    await state({ state: 'translating', source: 'fr', target: 'en' });
+    await state({ state: 'refining', source: 'fr', target: 'en' });
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(screen.getByTestId('browser-page-scan-up', HIDDEN)).toBe(before);
+    expect(scans()).toEqual({ down: 0, up: 1 });
+    // A new page starts over.
+    await act(async () => view().props.onNavigation({ url: 'https://pub.com/next', canGoBack: true, canGoForward: false }));
+    expect(scans()).toEqual({ down: 0, up: 0 });
+  });
+
+  it('sweeps no up when the refine keeps the drafts', async () => {
+    useBrowserSettingsStore.setState({ translationMode: 'hybrid' });
+    cloud().mockImplementation(async (t: string[]) => t.map(() => null));
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'refining', source: 'fr', target: 'en' });
+    await act(async () => void (await view().props.translation.refine(['a'], 'fr', 'en', ['article'])));
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(scans()).toEqual({ down: 1, up: 0 });
+    cloud().mockImplementation(async (t: string[]) => t.map((x) => `C:${x}`));
+  });
+
+  it('sweeps down once when the page is translated in one step, and never after an error', async () => {
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(scans()).toEqual({ down: 1, up: 0 });
+    expect(scanStep('translating', 'error', true, new Set())).toBeNull();
+    expect(scanStep('refining', 'error', true, new Set(['down']))).toBeNull();
+  });
+
+  it('draws nothing on a Lite phone', async () => {
+    useDisplayPrefsStore.setState({ liteMode: true });
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(scans()).toEqual({ down: 0, up: 0 });
+  });
+
+  it('draws nothing under Reduce Motion', async () => {
+    g._REANIMATED_IS_REDUCED_MOTION = true;
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(scans()).toEqual({ down: 0, up: 0 });
+  });
+});

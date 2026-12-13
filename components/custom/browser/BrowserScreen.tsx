@@ -3,11 +3,13 @@ import BrowserMenu from '@/components/custom/browser/BrowserMenu';
 import BrowserAskPanel from '@/components/custom/browser/BrowserAskPanel';
 import { BrowserPanel } from '@/components/custom/browser/BrowserPanel';
 import LanguageChip from '@/components/custom/browser/LanguageChip';
+import PageScan from '@/components/custom/browser/PageScan';
 import TranslatingSweep from '@/components/custom/browser/TranslatingSweep';
 import { useBrowserScreen, type BrowserParams } from '@/components/custom/browser/useBrowserScreen';
 import ToastDeck from '@/components/custom/toast/ToastDeck';
 import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
+import { useMotionAllowed } from '@/lib/motion-gate';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
@@ -54,6 +56,7 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
   // Read when the view is built: a stable object, so a switch changed later waits for the next open.
   const protections = useMemo(() => ({ permissions, motionSensors, dialogLimit, httpsUpgrade }), [permissions, motionSensors, dialogLimit, httpsUpgrade]);
   const rtl = I18nManager.isRTL;
+  const moves = useMotionAllowed();
   // Starts only from the leading edge and only once it has moved sideways, so taps on the page are untouched.
   const edgeSwipe = useMemo(
     () =>
@@ -145,6 +148,8 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
               onTranslationState={b.onTranslationState}
             />
           ) : null}
+          {/* Over the page, never in it: no touches, no layout. Lite and Reduce Motion get no sweep. */}
+          {b.scan && moves ? <PageScan key={b.scan.id} direction={b.scan.direction} onDone={b.endScan} /> : null}
         </View>
       </GestureDetector>
       <BrowserPanel open={b.panel === 'menu'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-menu">

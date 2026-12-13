@@ -21,7 +21,8 @@ import { appendReferrer } from '@/lib/web-browser-utils';
 import { toastManager } from '@/lib/toast-manager';
 import { useUserGeoLanguageContext } from '@/lib/user-context/user-geo-language-context';
 import { router } from 'expo-router';
-import { capabilities, siteKeyOf, wipeSite, type BrowserViewHandle, type Container } from 'mera-news-browser';
+import { capabilities, siteKeyOf, wipeSite, type BrowserViewHandle, type Container, type TranslationOptions } from 'mera-news-browser';
+import type { ScanDirection } from '@/components/custom/browser/PageScan';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, AppState, BackHandler, Linking, Share } from 'react-native';
@@ -113,6 +114,13 @@ export function useBrowserScreen(p: BrowserParams) {
   // The bar's word changes silently: say it once per run, on both platforms (a live region is Android only).
   // Each state is said once per page: late hydration can flip a page back from refining to translating.
   const announced = useRef<Set<string>>(new Set());
+  // The scanner line: once per page per step. lastState is the module's previous state on this page;
+  // refined is whether any refine call brought cloud text back (a null refine keeps the draft: no up sweep).
+  const scanned = useRef<Set<ScanDirection>>(new Set());
+  const lastState = useRef<string | null>(null);
+  const refined = useRef(false);
+  const [scan, setScan] = useState<{ direction: ScanDirection; id: number } | null>(null);
+  const endScan = useCallback(() => setScan(null), []);
   // The current page, written synchronously by onNavigation: two events in one tick must each see the last.
   const navRef = useRef(nav);
   // The page the reader said Not now to: it may not ask again until they leave it (a page can loop requests).
@@ -198,7 +206,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const translation = useMemo(
     () =>
       setup
-        ? createPageTranslator({
+        ? withRefineWatch(refined, createPageTranslator({
             target,
             appLanguage,
             enabled: translationOn,
@@ -206,7 +214,7 @@ export function useBrowserScreen(p: BrowserParams) {
             sourceHint: p.sourceLanguage,
             mode: effectiveMode,
             onNote: (n) => onNoteRef.current(n),
-          })
+          }))
         : undefined,
     // A new target or on/off is read live by the view; a new container, level or key remounts it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -433,6 +441,10 @@ export function useBrowserScreen(p: BrowserParams) {
       setPageSource(null);
       setTstate(null); // the old page's state would keep the chip lit with no language to list
       announced.current = new Set(); // each state is said once per page
+      scanned.current = new Set();
+      lastState.current = null;
+      refined.current = false;
+      setScan(null);
       afterModels.current = null; // a retry for the old page must not reload this one
     }
     setNav(navRef.current);
@@ -523,8 +535,16 @@ export function useBrowserScreen(p: BrowserParams) {
     setSiteCookieMode,
     cookieOverride: setup?.override ?? null,
     onNavigation,
+    scan,
+    endScan,
     onTranslationState: (e: { state: string; source?: string; target?: string }) => {
       if (e.source) setPageSource(e.source);
+      const step = scanStep(lastState.current, e.state, refined.current, scanned.current);
+      lastState.current = e.state;
+      if (step) {
+        scanned.current.add(step);
+        setScan((cur) => ({ direction: step, id: (cur?.id ?? 0) + 1 }));
+      }
       setTstate({ state: e.state, target: e.target ?? target });
       if ((e.state === 'translating' || e.state === 'refining') && !announced.current.has(e.state)) {
         announced.current.add(e.state);
@@ -550,5 +570,30 @@ export function useBrowserScreen(p: BrowserParams) {
     openExternal,
     share,
     deleteSiteData,
+  };
+}
+
+/**
+ * Which scanner sweep a state change earns, if any: down when the page's first pass lands (translating
+ * to refining, or straight to done with no drafts), up when refining ends with cloud text in. Each once
+ * per page, so late hydration re-running a pass sweeps nothing.
+ */
+export function scanStep(prev: string | null, next: string, refinedAny: boolean, done: ReadonlySet<ScanDirection>): ScanDirection | null {
+  if (prev === 'translating' && (next === 'refining' || next === 'done') && !done.has('down')) return 'down';
+  if (prev === 'refining' && next === 'done' && refinedAny && !done.has('up')) return 'up';
+  return null;
+}
+
+/** The translator with its refine watched: any string back means the cloud's text landed on this page. */
+function withRefineWatch(refined: { current: boolean }, t: TranslationOptions): TranslationOptions {
+  const refine = t.refine;
+  if (!refine) return t;
+  return {
+    ...t,
+    refine: async (...args) => {
+      const out = await refine(...args);
+      if (out.some((x) => x != null)) refined.current = true;
+      return out;
+    },
   };
 }
