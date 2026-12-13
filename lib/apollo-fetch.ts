@@ -9,7 +9,7 @@
 //
 // Two thresholds, deliberately NOT one:
 //
-//   slow (8s)   — arms the offline band. Does NOT touch the request; it keeps
+//   slow (20s)  — arms the offline band. Does NOT touch the request; it keeps
 //                 running and will still succeed if the network is merely
 //                 terrible. This is a UX signal, nothing more.
 //   abort (30s) — a safety net against a genuinely hung socket. Rejects with a
@@ -27,7 +27,8 @@ import {
 } from '@/lib/stores/network-store';
 
 /** A request in flight longer than this arms the band. The request continues. */
-export const SLOW_REQUEST_MS = 8_000;
+// Past the server's slow tail (hourly p99 peaks near 9s): 8s showed the band to readers on good Wi-Fi.
+export const SLOW_REQUEST_MS = 20_000;
 
 /** Hard ceiling. Only a hung socket should ever reach this. */
 export const REQUEST_ABORT_MS = 30_000;

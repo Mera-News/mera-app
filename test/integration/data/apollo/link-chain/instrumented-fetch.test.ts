@@ -35,6 +35,18 @@ it('orders the thresholds slow < abort, so a slow request gets a chance to finis
     expect(SLOW_REQUEST_MS).toBeLessThan(REQUEST_ABORT_MS);
 });
 
+it('a server answer in its slow tail (9.5s, prod hourly p99 peak) never arms the band', async () => {
+    const states: boolean[] = [];
+    const stop = useNetworkStore.subscribe((s) => states.push(s.serverSlow));
+    server.use(endpoint(9_500));
+
+    const res = await advanceUntilDone(instrumentedFetch(URL));
+
+    stop();
+    expect(res.status).toBe(200);
+    expect(states).not.toContain(true);
+});
+
 it('a fast response never arms the slow band', async () => {
     const states: boolean[] = [];
     const stop = useNetworkStore.subscribe((s) => states.push(s.serverSlow));
