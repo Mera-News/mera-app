@@ -3390,7 +3390,8 @@
       "getA11y": "Laadi {{language}}"
     },
     "bar": {
-      "translating": "Tõlgitakse"
+      "translating": "Tõlgitakse…",
+      "sharpening": "Tõlke täpsustamine…"
     },
     "ask": {
       "appStore": "See leht tahab avada App Store'i.",
@@ -3405,10 +3406,6 @@
       "open": "Ava",
       "downloadButton": "Laadi alla",
       "signIn": "See leht soovib sind Google'iga sisse logida."
-    },
-    "chip": {
-      "sharpening": "Täpsustamine…",
-      "sharpeningA11y": "Tõlke täpsustamine"
     }
   },
   "languageDownloads": {

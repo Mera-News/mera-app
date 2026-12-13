@@ -3676,7 +3676,8 @@
       "getA11y": "تنزيل {{language}}"
     },
     "bar": {
-      "translating": "جارٍ الترجمة"
+      "translating": "جارٍ الترجمة…",
+      "sharpening": "جارٍ تحسين الترجمة…"
     },
     "ask": {
       "appStore": "تريد هذه الصفحة فتح App Store.",
@@ -3691,10 +3692,6 @@
       "open": "فتح",
       "downloadButton": "تنزيل",
       "signIn": "تريد هذه الصفحة تسجيل دخولك باستخدام Google."
-    },
-    "chip": {
-      "sharpening": "جارٍ التحسين…",
-      "sharpeningA11y": "جارٍ تحسين الترجمة"
     }
   },
   "languageDownloads": {

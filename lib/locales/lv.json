@@ -3464,7 +3464,8 @@
       "getA11y": "Lejupielādēt {{language}}"
     },
     "bar": {
-      "translating": "Tulko"
+      "translating": "Tulko…",
+      "sharpening": "Tulkojuma precizēšana…"
     },
     "ask": {
       "appStore": "Šī lapa vēlas atvērt App Store.",
@@ -3479,10 +3480,6 @@
       "open": "Atvērt",
       "downloadButton": "Lejupielādēt",
       "signIn": "Šī lapa vēlas, lai tu pierakstītos ar Google."
-    },
-    "chip": {
-      "sharpening": "Precizē…",
-      "sharpeningA11y": "Tulkojuma precizēšana"
     }
   },
   "languageDownloads": {

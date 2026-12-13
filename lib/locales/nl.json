@@ -3393,7 +3393,8 @@
       "getA11y": "{{language}} ophalen"
     },
     "bar": {
-      "translating": "Bezig met vertalen"
+      "translating": "Bezig met vertalen…",
+      "sharpening": "Vertaling verfijnen…"
     },
     "ask": {
       "appStore": "Deze pagina wil de App Store openen.",
@@ -3408,10 +3409,6 @@
       "open": "Openen",
       "downloadButton": "Downloaden",
       "signIn": "Deze pagina wil je met Google inloggen."
-    },
-    "chip": {
-      "sharpening": "Verfijnen…",
-      "sharpeningA11y": "Vertaling verfijnen"
     }
   },
   "languageDownloads": {

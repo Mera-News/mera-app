@@ -3390,7 +3390,8 @@
       "getA11y": "Akiri {{language}}"
     },
     "bar": {
-      "translating": "Tradukado"
+      "translating": "Tradukado…",
+      "sharpening": "Plibonigas la tradukon…"
     },
     "ask": {
       "appStore": "Ĉi tiu paĝo volas malfermi la App Store.",
@@ -3405,10 +3406,6 @@
       "open": "Malfermi",
       "downloadButton": "Elŝuti",
       "signIn": "Ĉi tiu paĝo volas ensaluti vin per Google."
-    },
-    "chip": {
-      "sharpening": "Plibonigas…",
-      "sharpeningA11y": "Plibonigas la tradukon"
     }
   },
   "languageDownloads": {

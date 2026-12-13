@@ -3538,7 +3538,8 @@
       "getA11y": "Namesti {{language}}"
     },
     "bar": {
-      "translating": "Prevajanje"
+      "translating": "Prevajanje…",
+      "sharpening": "Izboljševanje prevoda…"
     },
     "ask": {
       "appStore": "Ta stran želi odpreti App Store.",
@@ -3553,10 +3554,6 @@
       "open": "Odpri",
       "downloadButton": "Prenesi",
       "signIn": "Ta stran se želi prijaviti z vašim Google računom."
-    },
-    "chip": {
-      "sharpening": "Izboljševanje…",
-      "sharpeningA11y": "Izboljševanje prevoda"
     }
   },
   "languageDownloads": {

@@ -3390,7 +3390,8 @@
       "getA11y": "{{language}} घ्या"
     },
     "bar": {
-      "translating": "भाषांतर होत आहे"
+      "translating": "भाषांतर होत आहे…",
+      "sharpening": "भाषांतर सुधारत आहे…"
     },
     "ask": {
       "appStore": "हे पेज App Store उघडू इच्छिते.",
@@ -3405,10 +3406,6 @@
       "open": "उघडा",
       "downloadButton": "डाउनलोड करा",
       "signIn": "हे पेज तुमचे Google खाते वापरून तुम्हाला साइन इन करू इच्छिते."
-    },
-    "chip": {
-      "sharpening": "सुधारत आहे…",
-      "sharpeningA11y": "भाषांतर सुधारत आहे"
     }
   },
   "languageDownloads": {

@@ -3395,7 +3395,8 @@
       "getA11y": "{{language}} dilini indir"
     },
     "bar": {
-      "translating": "Çevriliyor"
+      "translating": "Çevriliyor…",
+      "sharpening": "Çeviri iyileştiriliyor…"
     },
     "ask": {
       "appStore": "Bu sayfa App Store'u açmak istiyor.",
@@ -3410,10 +3411,6 @@
       "open": "Aç",
       "downloadButton": "İndir",
       "signIn": "Bu sayfa seni Google ile oturum açtırmak istiyor."
-    },
-    "chip": {
-      "sharpening": "İyileştiriliyor…",
-      "sharpeningA11y": "Çeviri iyileştiriliyor"
     }
   },
   "languageDownloads": {

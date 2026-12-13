@@ -3390,7 +3390,8 @@
       "getA11y": "دریافت {{language}}"
     },
     "bar": {
-      "translating": "در حال ترجمه"
+      "translating": "در حال ترجمه…",
+      "sharpening": "در حال بهبود ترجمه…"
     },
     "ask": {
       "appStore": "این صفحه می‌خواهد App Store را باز کند.",
@@ -3405,10 +3406,6 @@
       "open": "باز کردن",
       "downloadButton": "دانلود",
       "signIn": "این صفحه می‌خواهد با حساب گوگل شما وارد شود."
-    },
-    "chip": {
-      "sharpening": "در حال بهبود…",
-      "sharpeningA11y": "در حال بهبود ترجمه"
     }
   },
   "languageDownloads": {

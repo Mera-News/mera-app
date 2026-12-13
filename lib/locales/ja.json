@@ -3367,7 +3367,8 @@
       "getA11y": "{{language}}を追加"
     },
     "bar": {
-      "translating": "翻訳しています"
+      "translating": "翻訳しています…",
+      "sharpening": "翻訳を仕上げています…"
     },
     "ask": {
       "appStore": "このページが App Store を開こうとしています。",
@@ -3382,10 +3383,6 @@
       "open": "開く",
       "downloadButton": "ダウンロード",
       "signIn": "このページがGoogleでのログインを求めています。"
-    },
-    "chip": {
-      "sharpening": "仕上げ中…",
-      "sharpeningA11y": "翻訳を仕上げています"
     }
   },
   "languageDownloads": {

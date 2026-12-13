@@ -3538,7 +3538,8 @@
       "getA11y": "Атрымаць {{language}}"
     },
     "bar": {
-      "translating": "Перакладаецца"
+      "translating": "Перакладаецца…",
+      "sharpening": "Паляпшэнне перакладу…"
     },
     "ask": {
       "appStore": "Гэта старонка хоча адкрыць App Store.",
@@ -3553,10 +3554,6 @@
       "open": "Адкрыць",
       "downloadButton": "Спампаваць",
       "signIn": "Гэтая старонка хоча ўвайсці ў ваш акаўнт Google."
-    },
-    "chip": {
-      "sharpening": "Паляпшэнне…",
-      "sharpeningA11y": "Паляпшэнне перакладу"
     }
   },
   "languageDownloads": {

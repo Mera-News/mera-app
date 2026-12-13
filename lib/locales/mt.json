@@ -3612,7 +3612,8 @@
       "getA11y": "Ikseb {{language}}"
     },
     "bar": {
-      "translating": "Qed tiġi tradotta"
+      "translating": "Qed tiġi tradotta…",
+      "sharpening": "Qed itejjeb it-traduzzjoni…"
     },
     "ask": {
       "appStore": "Din il-paġna trid tiftaħ l-App Store.",
@@ -3627,10 +3628,6 @@
       "open": "Iftaħ",
       "downloadButton": "Niżżeל",
       "signIn": "Din il-paġna trid tidħlek bil-Google."
-    },
-    "chip": {
-      "sharpening": "Qed itejjeb…",
-      "sharpeningA11y": "Qed itejjeb it-traduzzjoni"
     }
   },
   "languageDownloads": {

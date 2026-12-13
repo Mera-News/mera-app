@@ -3394,7 +3394,8 @@
       "getA11y": "Get {{language}}"
     },
     "bar": {
-      "translating": "Translating"
+      "translating": "Translating…",
+      "sharpening": "Sharpening translation…"
     },
     "ask": {
       "appStore": "This page wants to open the App Store.",
@@ -3409,10 +3410,6 @@
       "open": "Open",
       "downloadButton": "Download",
       "signIn": "This page wants to sign you in with Google."
-    },
-    "chip": {
-      "sharpening": "Sharpening…",
-      "sharpeningA11y": "Sharpening translation"
     }
   },
   "languageDownloads": {

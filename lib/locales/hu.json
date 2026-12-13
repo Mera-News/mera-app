@@ -3390,7 +3390,8 @@
       "getA11y": "{{language}} letöltése"
     },
     "bar": {
-      "translating": "Fordítás"
+      "translating": "Fordítás…",
+      "sharpening": "Fordítás finomítása…"
     },
     "ask": {
       "appStore": "Ez az oldal meg akarja nyitni az App Store-t.",
@@ -3405,10 +3406,6 @@
       "open": "Megnyitás",
       "downloadButton": "Letöltés",
       "signIn": "Ez az oldal be szeretne jelentkeztetni Google-fiókjával."
-    },
-    "chip": {
-      "sharpening": "Finomítás…",
-      "sharpeningA11y": "Fordítás finomítása"
     }
   },
   "languageDownloads": {

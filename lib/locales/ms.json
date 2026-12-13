@@ -3316,7 +3316,8 @@
       "getA11y": "Dapatkan {{language}}"
     },
     "bar": {
-      "translating": "Menterjemah"
+      "translating": "Menterjemah…",
+      "sharpening": "Memperhalusi terjemahan…"
     },
     "ask": {
       "appStore": "Halaman ini mahu membuka App Store.",
@@ -3331,10 +3332,6 @@
       "open": "Buka",
       "downloadButton": "Muat turun",
       "signIn": "Halaman ini mahu log masuk anda dengan Google."
-    },
-    "chip": {
-      "sharpening": "Memperhalusi…",
-      "sharpeningA11y": "Memperhalusi terjemahan"
     }
   },
   "languageDownloads": {

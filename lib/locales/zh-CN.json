@@ -3367,7 +3367,8 @@
       "getA11y": "获取{{language}}"
     },
     "bar": {
-      "translating": "正在翻译"
+      "translating": "正在翻译…",
+      "sharpening": "正在优化翻译…"
     },
     "ask": {
       "appStore": "此页面想要打开 App Store。",
@@ -3382,10 +3383,6 @@
       "open": "打开",
       "downloadButton": "下载",
       "signIn": "此页面想要使用 Google 帐号让你登录。"
-    },
-    "chip": {
-      "sharpening": "正在优化…",
-      "sharpeningA11y": "正在优化翻译"
     }
   },
   "languageDownloads": {

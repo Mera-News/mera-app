@@ -3464,7 +3464,8 @@
       "getA11y": "Preuzmi {{language}}"
     },
     "bar": {
-      "translating": "Prevodi se"
+      "translating": "Prevodi se…",
+      "sharpening": "Poboljšavanje prijevoda…"
     },
     "ask": {
       "appStore": "Ova stranica želi otvoriti App Store.",
@@ -3479,10 +3480,6 @@
       "open": "Otvori",
       "downloadButton": "Preuzmi",
       "signIn": "Ova stranica želi da se prijaviš s Google računom."
-    },
-    "chip": {
-      "sharpening": "Poboljšavanje…",
-      "sharpeningA11y": "Poboljšavanje prijevoda"
     }
   },
   "languageDownloads": {

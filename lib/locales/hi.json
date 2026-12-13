@@ -3395,7 +3395,8 @@
       "getA11y": "{{language}} डाउनलोड करें"
     },
     "bar": {
-      "translating": "अनुवाद हो रहा है"
+      "translating": "अनुवाद हो रहा है…",
+      "sharpening": "अनुवाद बेहतर किया जा रहा है…"
     },
     "ask": {
       "appStore": "यह पेज App Store खोलना चाहता है।",
@@ -3410,10 +3411,6 @@
       "open": "खोलें",
       "downloadButton": "डाउनलोड करें",
       "signIn": "यह पेज आपको Google से साइन इन करना चाहता है।"
-    },
-    "chip": {
-      "sharpening": "बेहतर किया जा रहा है…",
-      "sharpeningA11y": "अनुवाद बेहतर किया जा रहा है"
     }
   },
   "languageDownloads": {

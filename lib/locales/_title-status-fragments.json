@@ -1,0 +1,482 @@
+{
+  "en": {
+    "browser": {
+      "bar": {
+        "translating": "Translating…",
+        "sharpening": "Sharpening translation…"
+      }
+    }
+  },
+  "af": {
+    "browser": {
+      "bar": {
+        "translating": "Vertaal…",
+        "sharpening": "Verfyn vertaling…"
+      }
+    }
+  },
+  "ar": {
+    "browser": {
+      "bar": {
+        "translating": "جارٍ الترجمة…",
+        "sharpening": "جارٍ تحسين الترجمة…"
+      }
+    }
+  },
+  "be": {
+    "browser": {
+      "bar": {
+        "translating": "Перакладаецца…",
+        "sharpening": "Паляпшэнне перакладу…"
+      }
+    }
+  },
+  "bg": {
+    "browser": {
+      "bar": {
+        "translating": "Превод…",
+        "sharpening": "Подобряване на превода…"
+      }
+    }
+  },
+  "bn": {
+    "browser": {
+      "bar": {
+        "translating": "অনুবাদ হচ্ছে…",
+        "sharpening": "অনুবাদ উন্নত করা হচ্ছে…"
+      }
+    }
+  },
+  "ca": {
+    "browser": {
+      "bar": {
+        "translating": "Traduint…",
+        "sharpening": "Millorant la traducció…"
+      }
+    }
+  },
+  "cs": {
+    "browser": {
+      "bar": {
+        "translating": "Překládá se…",
+        "sharpening": "Vylepšování překladu…"
+      }
+    }
+  },
+  "cy": {
+    "browser": {
+      "bar": {
+        "translating": "Yn cyfieithu…",
+        "sharpening": "Gwella'r cyfieithiad…"
+      }
+    }
+  },
+  "da": {
+    "browser": {
+      "bar": {
+        "translating": "Oversætter…",
+        "sharpening": "Forbedrer oversættelsen…"
+      }
+    }
+  },
+  "de": {
+    "browser": {
+      "bar": {
+        "translating": "Wird übersetzt…",
+        "sharpening": "Übersetzung wird verfeinert…"
+      }
+    }
+  },
+  "el": {
+    "browser": {
+      "bar": {
+        "translating": "Μετάφραση…",
+        "sharpening": "Βελτίωση μετάφρασης…"
+      }
+    }
+  },
+  "eo": {
+    "browser": {
+      "bar": {
+        "translating": "Tradukado…",
+        "sharpening": "Plibonigas la tradukon…"
+      }
+    }
+  },
+  "es": {
+    "browser": {
+      "bar": {
+        "translating": "Traduciendo…",
+        "sharpening": "Mejorando la traducción…"
+      }
+    }
+  },
+  "et": {
+    "browser": {
+      "bar": {
+        "translating": "Tõlgitakse…",
+        "sharpening": "Tõlke täpsustamine…"
+      }
+    }
+  },
+  "fa": {
+    "browser": {
+      "bar": {
+        "translating": "در حال ترجمه…",
+        "sharpening": "در حال بهبود ترجمه…"
+      }
+    }
+  },
+  "fi": {
+    "browser": {
+      "bar": {
+        "translating": "Käännetään…",
+        "sharpening": "Käännöstä viimeistellään…"
+      }
+    }
+  },
+  "fr": {
+    "browser": {
+      "bar": {
+        "translating": "Traduction en cours…",
+        "sharpening": "Affinage de la traduction…"
+      }
+    }
+  },
+  "ga": {
+    "browser": {
+      "bar": {
+        "translating": "Ag aistriú…",
+        "sharpening": "Ag feabhsú an aistriúcháin…"
+      }
+    }
+  },
+  "gl": {
+    "browser": {
+      "bar": {
+        "translating": "Traducindo…",
+        "sharpening": "Afinando a tradución…"
+      }
+    }
+  },
+  "gu": {
+    "browser": {
+      "bar": {
+        "translating": "અનુવાદ થઈ રહ્યો છે…",
+        "sharpening": "અનુવાદ સુધારી રહ્યું છે…"
+      }
+    }
+  },
+  "he": {
+    "browser": {
+      "bar": {
+        "translating": "מתרגם…",
+        "sharpening": "משפר את התרגום…"
+      }
+    }
+  },
+  "hi": {
+    "browser": {
+      "bar": {
+        "translating": "अनुवाद हो रहा है…",
+        "sharpening": "अनुवाद बेहतर किया जा रहा है…"
+      }
+    }
+  },
+  "hr": {
+    "browser": {
+      "bar": {
+        "translating": "Prevodi se…",
+        "sharpening": "Poboljšavanje prijevoda…"
+      }
+    }
+  },
+  "ht": {
+    "browser": {
+      "bar": {
+        "translating": "Ap tradui…",
+        "sharpening": "Ap amelyore tradiksyon an…"
+      }
+    }
+  },
+  "hu": {
+    "browser": {
+      "bar": {
+        "translating": "Fordítás…",
+        "sharpening": "Fordítás finomítása…"
+      }
+    }
+  },
+  "id": {
+    "browser": {
+      "bar": {
+        "translating": "Menerjemahkan…",
+        "sharpening": "Menyempurnakan terjemahan…"
+      }
+    }
+  },
+  "is": {
+    "browser": {
+      "bar": {
+        "translating": "Þýði…",
+        "sharpening": "Fínpússa þýðinguna…"
+      }
+    }
+  },
+  "it": {
+    "browser": {
+      "bar": {
+        "translating": "Traduzione in corso…",
+        "sharpening": "Miglioramento della traduzione…"
+      }
+    }
+  },
+  "ja": {
+    "browser": {
+      "bar": {
+        "translating": "翻訳しています…",
+        "sharpening": "翻訳を仕上げています…"
+      }
+    }
+  },
+  "ka": {
+    "browser": {
+      "bar": {
+        "translating": "ითარგმნება…",
+        "sharpening": "თარგმანის დახვეწა…"
+      }
+    }
+  },
+  "kn": {
+    "browser": {
+      "bar": {
+        "translating": "ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ…",
+        "sharpening": "ಅನುವಾದವನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ…"
+      }
+    }
+  },
+  "ko": {
+    "browser": {
+      "bar": {
+        "translating": "번역 중…",
+        "sharpening": "번역을 다듬는 중…"
+      }
+    }
+  },
+  "lt": {
+    "browser": {
+      "bar": {
+        "translating": "Verčiama…",
+        "sharpening": "Tobulinamas vertimas…"
+      }
+    }
+  },
+  "lv": {
+    "browser": {
+      "bar": {
+        "translating": "Tulko…",
+        "sharpening": "Tulkojuma precizēšana…"
+      }
+    }
+  },
+  "mk": {
+    "browser": {
+      "bar": {
+        "translating": "Се преведува…",
+        "sharpening": "Подобрување на преводот…"
+      }
+    }
+  },
+  "mr": {
+    "browser": {
+      "bar": {
+        "translating": "भाषांतर होत आहे…",
+        "sharpening": "भाषांतर सुधारत आहे…"
+      }
+    }
+  },
+  "ms": {
+    "browser": {
+      "bar": {
+        "translating": "Menterjemah…",
+        "sharpening": "Memperhalusi terjemahan…"
+      }
+    }
+  },
+  "mt": {
+    "browser": {
+      "bar": {
+        "translating": "Qed tiġi tradotta…",
+        "sharpening": "Qed itejjeb it-traduzzjoni…"
+      }
+    }
+  },
+  "nl": {
+    "browser": {
+      "bar": {
+        "translating": "Bezig met vertalen…",
+        "sharpening": "Vertaling verfijnen…"
+      }
+    }
+  },
+  "no": {
+    "browser": {
+      "bar": {
+        "translating": "Oversetter…",
+        "sharpening": "Forbedrer oversettelsen…"
+      }
+    }
+  },
+  "pl": {
+    "browser": {
+      "bar": {
+        "translating": "Trwa tłumaczenie…",
+        "sharpening": "Ulepszanie tłumaczenia…"
+      }
+    }
+  },
+  "pt-BR": {
+    "browser": {
+      "bar": {
+        "translating": "Traduzindo…",
+        "sharpening": "Aprimorando a tradução…"
+      }
+    }
+  },
+  "ro": {
+    "browser": {
+      "bar": {
+        "translating": "Se traduce…",
+        "sharpening": "Se rafinează traducerea…"
+      }
+    }
+  },
+  "ru": {
+    "browser": {
+      "bar": {
+        "translating": "Перевожу…",
+        "sharpening": "Улучшение перевода…"
+      }
+    }
+  },
+  "sk": {
+    "browser": {
+      "bar": {
+        "translating": "Prekladá sa…",
+        "sharpening": "Vylepšujem preklad…"
+      }
+    }
+  },
+  "sl": {
+    "browser": {
+      "bar": {
+        "translating": "Prevajanje…",
+        "sharpening": "Izboljševanje prevoda…"
+      }
+    }
+  },
+  "sq": {
+    "browser": {
+      "bar": {
+        "translating": "Po përkthehet…",
+        "sharpening": "Duke e përmirësuar përkthimin…"
+      }
+    }
+  },
+  "sv": {
+    "browser": {
+      "bar": {
+        "translating": "Översätter…",
+        "sharpening": "Förbättrar översättningen…"
+      }
+    }
+  },
+  "sw": {
+    "browser": {
+      "bar": {
+        "translating": "Inatafsiri…",
+        "sharpening": "Inaboresha tafsiri…"
+      }
+    }
+  },
+  "ta": {
+    "browser": {
+      "bar": {
+        "translating": "மொழிபெயர்க்கப்படுகிறது…",
+        "sharpening": "மொழிபெயர்ப்பை மேம்படுத்துகிறது…"
+      }
+    }
+  },
+  "te": {
+    "browser": {
+      "bar": {
+        "translating": "అనువదిస్తోంది…",
+        "sharpening": "అనువాదాన్ని మెరుగుపరుస్తోంది…"
+      }
+    }
+  },
+  "th": {
+    "browser": {
+      "bar": {
+        "translating": "กำลังแปล…",
+        "sharpening": "กำลังปรับปรุงคำแปล…"
+      }
+    }
+  },
+  "tl": {
+    "browser": {
+      "bar": {
+        "translating": "Isinasalin…",
+        "sharpening": "Pinapahusay ang pagsasalin…"
+      }
+    }
+  },
+  "tr": {
+    "browser": {
+      "bar": {
+        "translating": "Çevriliyor…",
+        "sharpening": "Çeviri iyileştiriliyor…"
+      }
+    }
+  },
+  "uk": {
+    "browser": {
+      "bar": {
+        "translating": "Перекладаємо…",
+        "sharpening": "Покращення перекладу…"
+      }
+    }
+  },
+  "ur": {
+    "browser": {
+      "bar": {
+        "translating": "ترجمہ ہو رہا ہے…",
+        "sharpening": "ترجمے کو بہتر کیا جا رہا ہے…"
+      }
+    }
+  },
+  "vi": {
+    "browser": {
+      "bar": {
+        "translating": "Đang dịch…",
+        "sharpening": "Đang hoàn thiện bản dịch…"
+      }
+    }
+  },
+  "zh-CN": {
+    "browser": {
+      "bar": {
+        "translating": "正在翻译…",
+        "sharpening": "正在优化翻译…"
+      }
+    }
+  },
+  "zh-TW": {
+    "browser": {
+      "bar": {
+        "translating": "正在翻譯…",
+        "sharpening": "正在優化翻譯…"
+      }
+    }
+  }
+}

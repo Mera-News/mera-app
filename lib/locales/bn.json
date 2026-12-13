@@ -3390,7 +3390,8 @@
       "getA11y": "{{language}} নিন"
     },
     "bar": {
-      "translating": "অনুবাদ হচ্ছে"
+      "translating": "অনুবাদ হচ্ছে…",
+      "sharpening": "অনুবাদ উন্নত করা হচ্ছে…"
     },
     "ask": {
       "appStore": "এই পেজ App Store খুলতে চায়।",
@@ -3405,10 +3406,6 @@
       "open": "খুলুন",
       "downloadButton": "ডাউনলোড করুন",
       "signIn": "এই পেজ আপনাকে Google দিয়ে সাইন ইন করাতে চাইছে।"
-    },
-    "chip": {
-      "sharpening": "উন্নত করা হচ্ছে…",
-      "sharpeningA11y": "অনুবাদ উন্নত করা হচ্ছে"
     }
   },
   "languageDownloads": {

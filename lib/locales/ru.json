@@ -3545,7 +3545,8 @@
       "getA11y": "Загрузить {{language}}"
     },
     "bar": {
-      "translating": "Перевожу"
+      "translating": "Перевожу…",
+      "sharpening": "Улучшение перевода…"
     },
     "ask": {
       "appStore": "Эта страница хочет открыть App Store.",
@@ -3560,10 +3561,6 @@
       "open": "Открыть",
       "downloadButton": "Скачать",
       "signIn": "Эта страница хочет выполнить вход через аккаунт Google."
-    },
-    "chip": {
-      "sharpening": "Улучшение…",
-      "sharpeningA11y": "Улучшение перевода"
     }
   },
   "languageDownloads": {

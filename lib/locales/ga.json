@@ -3612,7 +3612,8 @@
       "getA11y": "Faigh {{language}}"
     },
     "bar": {
-      "translating": "Ag aistriú"
+      "translating": "Ag aistriú…",
+      "sharpening": "Ag feabhsú an aistriúcháin…"
     },
     "ask": {
       "appStore": "Ba mhaith leis an leathanach seo an App Store a oscailt.",
@@ -3627,10 +3628,6 @@
       "open": "Oscail",
       "downloadButton": "Íosluchtaigh",
       "signIn": "Ba mhaith leis an leathanach seo tú a logáil isteach le Google."
-    },
-    "chip": {
-      "sharpening": "Ag feabhsú…",
-      "sharpeningA11y": "Ag feabhsú an aistriúcháin"
     }
   },
   "languageDownloads": {

@@ -135,13 +135,13 @@ describe('the language chip', () => {
     expect(screen.getByTestId('browser-lang-chip').props.accessibilityLabel).toBe('Page language: 日本語. Change language');
   });
 
-  it('speaks the language shown and that work is under way, not only the page language', async () => {
+  it('speaks the language shown, not only the page language, and leaves the work to the bar', async () => {
     await mount();
     await state({ state: 'translating', source: 'fr', target: 'de' });
     const chip = screen.getByTestId('browser-lang-chip');
     expect(chip.props.accessibilityLabel).toBe('Page language: Français. Change language');
-    expect(chip.props.accessibilityValue).toEqual({ text: 'Deutsch' });
-    expect(chip.props.accessibilityState).toMatchObject({ busy: true });
+    expect(chip.props.accessibilityValue.text).toContain('Deutsch');
+    expect(chip.props.accessibilityState).toMatchObject({ busy: false });
   });
 
   it('never offers a language with the page\'s own primary tag', async () => {
@@ -374,8 +374,9 @@ describe('the ••• panel', () => {
   });
 });
 
-// Owner: while a page translates the top bar says so itself, the chip stays, and a blue sweep runs
-// across the bar, on Lite phones too. Only Reduce Motion stills it.
+// Owner: while a page translates, and while the cloud sharpens it, the top bar says so beside the chip,
+// the chip stays a plain language selector, and a blue sweep runs across the bar, on Lite phones too.
+// Only Reduce Motion stills it.
 describe('the top bar while translating', () => {
   const { useDisplayPrefsStore } = require('@/lib/stores/display-prefs-store');
   const { currentColors } = require('@/lib/theme/tokens');
@@ -392,9 +393,9 @@ describe('the top bar while translating', () => {
     const announce = jest.spyOn(require('react-native').AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
     await mount();
     await state({ state: 'translating', source: 'fr', target: 'de' });
-    expect(screen.getByTestId('browser-translating').props.children).toBe('Translating');
+    expect(screen.getByTestId('browser-translating').props.children).toBe('Translating…');
     expect(screen.queryByTestId('browser-host')).toBeNull();
-    expect(screen.getByLabelText('Translating to German')).toBeTruthy();
+    expect(screen.getByLabelText('Translating…')).toBeTruthy();
     await state({ state: 'translating', source: 'fr', target: 'de' }); // a second batch says nothing more
     expect(announce.mock.calls.map((c) => c[0])).toEqual(['Translating to German']);
     expect(screen.getByTestId('browser-lang-chip')).toBeTruthy();
@@ -425,12 +426,32 @@ describe('the top bar while translating', () => {
     expect(screen.getByTestId('browser-translating')).toBeTruthy();
   });
 
-  it('draws the chip blue while translating and crimson once translated', async () => {
+  it('says Sharpening translation with the sweep while the cloud refines, and clears both when done', async () => {
+    const announce = jest.spyOn(require('react-native').AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
     await mount();
     await state({ state: 'translating', source: 'fr', target: 'de' });
-    expect(StyleSheetFlat(chipFrame().props.style).borderColor).toBe(currentColors().info);
+    await state({ state: 'refining', source: 'fr', target: 'de' });
+    expect(screen.getByTestId('browser-translating').props.children).toBe('Sharpening translation…');
+    expect(screen.getByTestId('browser-translating-sweep')).toBeTruthy();
+    expect(screen.queryByTestId('browser-host')).toBeNull();
+    // Late hydration flips back and forth: each state is announced once per page, never per batch.
+    await state({ state: 'translating', source: 'fr', target: 'de' });
+    await state({ state: 'refining', source: 'fr', target: 'de' });
+    expect(announce.mock.calls.map((c) => c[0])).toEqual(['Translating to German', 'Sharpening translation…']);
     await state({ state: 'done', source: 'fr', target: 'de' });
-    expect(StyleSheetFlat(chipFrame().props.style).borderColor).toBe(currentColors().accentMark);
+    expect(screen.queryByTestId('browser-translating')).toBeNull();
+    expect(screen.queryByTestId('browser-translating-sweep')).toBeNull();
+    expect(screen.getByTestId('browser-host').props.children).toBe('pub.com');
+    announce.mockRestore();
+  });
+
+  it('draws the chip crimson with the engine glyph and no spinner while working and once translated', async () => {
+    await mount();
+    for (const st of ['translating', 'refining', 'done']) {
+      await state({ state: st, source: 'fr', target: 'de' });
+      expect(StyleSheetFlat(chipFrame().props.style).borderColor).toBe(currentColors().accentMark);
+      expect(screen.getByTestId('browser-lang-engine-device')).toBeTruthy();
+    }
   });
 });
 

@@ -3390,7 +3390,8 @@
       "getA11y": "Λήψη {{language}}"
     },
     "bar": {
-      "translating": "Μετάφραση"
+      "translating": "Μετάφραση…",
+      "sharpening": "Βελτίωση μετάφρασης…"
     },
     "ask": {
       "appStore": "Αυτή η σελίδα θέλει να ανοίξει το App Store.",
@@ -3405,10 +3406,6 @@
       "open": "Άνοιγμα",
       "downloadButton": "Λήψη",
       "signIn": "Αυτή η σελίδα θέλει να σε συνδέσει με τον λογαριασμό σου Google."
-    },
-    "chip": {
-      "sharpening": "Βελτίωση…",
-      "sharpeningA11y": "Βελτίωση μετάφρασης"
     }
   },
   "languageDownloads": {

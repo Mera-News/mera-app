@@ -3390,7 +3390,8 @@
       "getA11y": "Kumuha ng {{language}}"
     },
     "bar": {
-      "translating": "Isinasalin"
+      "translating": "Isinasalin…",
+      "sharpening": "Pinapahusay ang pagsasalin…"
     },
     "ask": {
       "appStore": "Gustong magbukas ng pahinang ito ng App Store.",
@@ -3405,10 +3406,6 @@
       "open": "Buksan",
       "downloadButton": "I-download",
       "signIn": "Gusto ng pahinang ito na mag-sign in ka gamit ang Google."
-    },
-    "chip": {
-      "sharpening": "Pinapahusay…",
-      "sharpeningA11y": "Pinapahusay ang pagsasalin"
     }
   },
   "languageDownloads": {

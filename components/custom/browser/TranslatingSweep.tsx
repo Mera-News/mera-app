@@ -1,11 +1,12 @@
-// The top bar's translating state (owner): a soft band of the info blue sweeps across the whole bar,
-// like an indeterminate progress bar. It runs on Lite phones too (owner); only Reduce Motion stills
-// it, to a flat tint, and the bar's "Translating" carries the state there.
+// The top bar's working state (owner), while a page translates and while the cloud sharpens it: a soft
+// band of the info blue sweeps across the whole bar, like an indeterminate progress bar, from the
+// leading edge. It runs on Lite phones too (owner); only Reduce Motion stills it, to a flat tint, and the
+// bar's words carry the state there.
 
 import { systemReduceMotion } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, Easing, I18nManager, StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 const SWEEP_MS = 1600;
@@ -37,7 +38,7 @@ const TranslatingSweep: React.FC = () => {
       {width > 0 && !still ? (
         <Animated.View
           testID="browser-translating-band"
-          style={{ position: 'absolute', top: 0, bottom: 0, width: band, transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [-band, width] }) }] }}
+          style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: band, transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: I18nManager.isRTL ? [width, -band] : [-band, width] }) }] }}
         >
           <Svg width="100%" height="100%">
             <Defs>

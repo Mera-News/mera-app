@@ -3367,7 +3367,8 @@
       "getA11y": "Unduh {{language}}"
     },
     "bar": {
-      "translating": "Menerjemahkan"
+      "translating": "Menerjemahkan…",
+      "sharpening": "Menyempurnakan terjemahan…"
     },
     "ask": {
       "appStore": "Halaman ini ingin membuka App Store.",
@@ -3382,10 +3383,6 @@
       "open": "Buka",
       "downloadButton": "Unduh",
       "signIn": "Halaman ini ingin memasukkan Anda dengan Google."
-    },
-    "chip": {
-      "sharpening": "Menyempurnakan…",
-      "sharpeningA11y": "Menyempurnakan terjemahan"
     }
   },
   "languageDownloads": {

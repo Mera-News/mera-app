@@ -3464,7 +3464,8 @@
       "getA11y": "Obține {{language}}"
     },
     "bar": {
-      "translating": "Se traduce"
+      "translating": "Se traduce…",
+      "sharpening": "Se rafinează traducerea…"
     },
     "ask": {
       "appStore": "Această pagină vrea să deschidă App Store.",
@@ -3479,10 +3480,6 @@
       "open": "Deschide",
       "downloadButton": "Descarcă",
       "signIn": "Pagina aceasta vrea să te conecteze cu Google."
-    },
-    "chip": {
-      "sharpening": "Se rafinează…",
-      "sharpeningA11y": "Se rafinează traducerea"
     }
   },
   "languageDownloads": {

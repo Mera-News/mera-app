@@ -3368,7 +3368,8 @@
       "getA11y": "ดาวน์โหลด{{language}}"
     },
     "bar": {
-      "translating": "กำลังแปล"
+      "translating": "กำลังแปล…",
+      "sharpening": "กำลังปรับปรุงคำแปล…"
     },
     "ask": {
       "appStore": "หน้านี้ต้องการเปิด App Store",
@@ -3383,10 +3384,6 @@
       "open": "เปิด",
       "downloadButton": "ดาวน์โหลด",
       "signIn": "หน้านี้ต้องการให้คุณลงชื่อเข้าใช้ด้วย Google"
-    },
-    "chip": {
-      "sharpening": "กำลังปรับปรุง…",
-      "sharpeningA11y": "กำลังปรับปรุงคำแปล"
     }
   },
   "languageDownloads": {

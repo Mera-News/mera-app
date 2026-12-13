@@ -3390,7 +3390,8 @@
       "getA11y": "Hent {{language}}"
     },
     "bar": {
-      "translating": "Oversetter"
+      "translating": "Oversetter…",
+      "sharpening": "Forbedrer oversettelsen…"
     },
     "ask": {
       "appStore": "Denne siden vil åpne App Store.",
@@ -3405,10 +3406,6 @@
       "open": "Åpne",
       "downloadButton": "Last ned",
       "signIn": "Denne siden vil logge deg inn med Google."
-    },
-    "chip": {
-      "sharpening": "Forbedrer…",
-      "sharpeningA11y": "Forbedrer oversettelsen"
     }
   },
   "languageDownloads": {

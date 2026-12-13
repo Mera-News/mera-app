@@ -3390,7 +3390,8 @@
       "getA11y": "{{language}} పొందండి"
     },
     "bar": {
-      "translating": "అనువదిస్తోంది"
+      "translating": "అనువదిస్తోంది…",
+      "sharpening": "అనువాదాన్ని మెరుగుపరుస్తోంది…"
     },
     "ask": {
       "appStore": "ఈ పేజీ App Store ను తెరవాలనుకుంటోంది.",
@@ -3405,10 +3406,6 @@
       "open": "తెరువు",
       "downloadButton": "డౌన్‌లోడ్",
       "signIn": "ఈ పేజీ మిమ్మల్ని Googleతో సైన్ ఇన్ చేయమని అడుగుతోంది."
-    },
-    "chip": {
-      "sharpening": "మెరుగుపరుస్తోంది…",
-      "sharpeningA11y": "అనువాదాన్ని మెరుగుపరుస్తోంది"
     }
   },
   "languageDownloads": {

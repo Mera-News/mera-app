@@ -3390,7 +3390,8 @@
       "getA11y": "Kry {{language}}"
     },
     "bar": {
-      "translating": "Vertaal"
+      "translating": "Vertaal…",
+      "sharpening": "Verfyn vertaling…"
     },
     "ask": {
       "appStore": "Hierdie bladsy wil die App Store oopmaak.",
@@ -3405,10 +3406,6 @@
       "open": "Maak oop",
       "downloadButton": "Laai af",
       "signIn": "Hierdie bladsy wil jou met Google laat aanmeld."
-    },
-    "chip": {
-      "sharpening": "Verfyn…",
-      "sharpeningA11y": "Verfyn vertaling"
     }
   },
   "languageDownloads": {

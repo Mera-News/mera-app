@@ -3464,7 +3464,8 @@
       "getA11y": "הורדת {{language}}"
     },
     "bar": {
-      "translating": "מתרגם"
+      "translating": "מתרגם…",
+      "sharpening": "משפר את התרגום…"
     },
     "ask": {
       "appStore": "הדף הזה רוצה לפתוח את App Store.",
@@ -3479,10 +3480,6 @@
       "open": "פתיחה",
       "downloadButton": "הורדה",
       "signIn": "הדף הזה רוצה להתחבר אליך עם Google."
-    },
-    "chip": {
-      "sharpening": "משפר…",
-      "sharpeningA11y": "משפר את התרגום"
     }
   },
   "languageDownloads": {

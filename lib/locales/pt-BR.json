@@ -3401,7 +3401,8 @@
       "getA11y": "Baixar {{language}}"
     },
     "bar": {
-      "translating": "Traduzindo"
+      "translating": "Traduzindo…",
+      "sharpening": "Aprimorando a tradução…"
     },
     "ask": {
       "appStore": "Esta página quer abrir a App Store.",
@@ -3416,10 +3417,6 @@
       "open": "Abrir",
       "downloadButton": "Baixar",
       "signIn": "Esta página quer fazer login em você com o Google."
-    },
-    "chip": {
-      "sharpening": "Aprimorando…",
-      "sharpeningA11y": "Aprimorando a tradução"
     }
   },
   "languageDownloads": {

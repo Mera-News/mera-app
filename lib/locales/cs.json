@@ -3538,7 +3538,8 @@
       "getA11y": "Stáhnout {{language}}"
     },
     "bar": {
-      "translating": "Překládá se"
+      "translating": "Překládá se…",
+      "sharpening": "Vylepšování překladu…"
     },
     "ask": {
       "appStore": "Tato stránka chce otevřít App Store.",
@@ -3553,10 +3554,6 @@
       "open": "Otevřít",
       "downloadButton": "Stáhnout",
       "signIn": "Tato stránka se vás chce přihlásit pomocí Googlu."
-    },
-    "chip": {
-      "sharpening": "Vylepšování…",
-      "sharpeningA11y": "Vylepšování překladu"
     }
   },
   "languageDownloads": {

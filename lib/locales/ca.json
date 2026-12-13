@@ -3464,7 +3464,8 @@
       "getA11y": "Descarrega {{language}}"
     },
     "bar": {
-      "translating": "Traduint"
+      "translating": "Traduint…",
+      "sharpening": "Millorant la traducció…"
     },
     "ask": {
       "appStore": "Aquesta pàgina vol obrir l'App Store.",
@@ -3479,10 +3480,6 @@
       "open": "Obre",
       "downloadButton": "Descarrega",
       "signIn": "Aquesta pàgina vol iniciar la sessió amb Google."
-    },
-    "chip": {
-      "sharpening": "Millorant…",
-      "sharpeningA11y": "Millorant la traducció"
     }
   },
   "languageDownloads": {

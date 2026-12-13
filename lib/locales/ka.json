@@ -3390,7 +3390,8 @@
       "getA11y": "{{language}}-ის მიღება"
     },
     "bar": {
-      "translating": "ითარგმნება"
+      "translating": "ითარგმნება…",
+      "sharpening": "თარგმანის დახვეწა…"
     },
     "ask": {
       "appStore": "ეს გვერდი App Store-ის გახსნას ითხოვს.",
@@ -3405,10 +3406,6 @@
       "open": "გახსნა",
       "downloadButton": "ჩამოტვირთვა",
       "signIn": "ეს გვერდი გთხოვთ, შეხვიდეთ Google-ით."
-    },
-    "chip": {
-      "sharpening": "იხვეწება…",
-      "sharpeningA11y": "თარგმანის დახვეწა"
     }
   },
   "languageDownloads": {

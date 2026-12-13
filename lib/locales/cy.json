@@ -3686,7 +3686,8 @@
       "getA11y": "Cael {{language}}"
     },
     "bar": {
-      "translating": "Yn cyfieithu"
+      "translating": "Yn cyfieithu…",
+      "sharpening": "Gwella'r cyfieithiad…"
     },
     "ask": {
       "appStore": "Mae'r dudalen hon eisiau agor yr App Store.",
@@ -3701,10 +3702,6 @@
       "open": "Agor",
       "downloadButton": "Lawrlwytho",
       "signIn": "Mae'r dudalen hon eisiau eich mewngofnodi gyda Google."
-    },
-    "chip": {
-      "sharpening": "Yn gwella…",
-      "sharpeningA11y": "Gwella'r cyfieithiad"
     }
   },
   "languageDownloads": {

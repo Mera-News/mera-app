@@ -80,17 +80,18 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
     // Its own gesture root, so the edge swipe never depends on how the route is presented.
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }} onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
-        {/* While a page translates the bar itself says so (owner): the sweep behind, the word in place of the host. */}
-        {b.translating ? <TranslatingSweep /> : null}
+        {/* While a page translates or the cloud sharpens it, the bar says so (owner): the sweep behind, the words in place of the host. */}
+        {b.working ? <TranslatingSweep /> : null}
         <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={b.back} />
         <View
           style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}
           accessible
-          accessibilityLabel={b.translating ? t('browser.state.translating', { language: b.translating }) : b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}
+          accessibilityLabel={b.working ? t(b.working === 'translating' ? 'browser.bar.translating' : 'browser.bar.sharpening') : b.secure ? `${b.host}, ${t('browser.secure')}` : b.host}
         >
-          {b.translating ? (
-            <Text testID="browser-translating" numberOfLines={1} style={{ flexShrink: 1, color: colors.ink, fontSize: 15, lineHeight: 22 }}>
-              {t('browser.bar.translating')}
+          {b.working ? (
+            // Two lines at 13/18 fit the 44pt row, so long translations (de, kn) wrap before they cut.
+            <Text testID="browser-translating" numberOfLines={2} style={{ flexShrink: 1, color: colors.ink, fontSize: 13, lineHeight: 18 }}>
+              {t(b.working === 'translating' ? 'browser.bar.translating' : 'browser.bar.sharpening')}
             </Text>
           ) : (
             <>

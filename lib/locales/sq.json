@@ -3390,7 +3390,8 @@
       "getA11y": "Shkarko {{language}}"
     },
     "bar": {
-      "translating": "Po përkthehet"
+      "translating": "Po përkthehet…",
+      "sharpening": "Duke e përmirësuar përkthimin…"
     },
     "ask": {
       "appStore": "Kjo faqe dëshiron të hapë App Store.",
@@ -3405,10 +3406,6 @@
       "open": "Hap",
       "downloadButton": "Shkarko",
       "signIn": "Kjo faqe dëshiron të të identifikojë me Google."
-    },
-    "chip": {
-      "sharpening": "Duke e përmirësuar…",
-      "sharpeningA11y": "Duke e përmirësuar përkthimin"
     }
   },
   "languageDownloads": {

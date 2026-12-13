@@ -3401,7 +3401,8 @@
       "getA11y": "Scarica {{language}}"
     },
     "bar": {
-      "translating": "Traduzione in corso"
+      "translating": "Traduzione in corso…",
+      "sharpening": "Miglioramento della traduzione…"
     },
     "ask": {
       "appStore": "Questa pagina vuole aprire l'App Store.",
@@ -3416,10 +3417,6 @@
       "open": "Apri",
       "downloadButton": "Scarica",
       "signIn": "Questa pagina vuole farti accedere con Google."
-    },
-    "chip": {
-      "sharpening": "Miglioramento…",
-      "sharpeningA11y": "Miglioramento della traduzione"
     }
   },
   "languageDownloads": {

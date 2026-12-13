@@ -3390,7 +3390,8 @@
       "getA11y": "{{language}} મેળવો"
     },
     "bar": {
-      "translating": "અનુવાદ થઈ રહ્યો છે"
+      "translating": "અનુવાદ થઈ રહ્યો છે…",
+      "sharpening": "અનુવાદ સુધારી રહ્યું છે…"
     },
     "ask": {
       "appStore": "આ પેજ ઍપ સ્ટોર ખોલવા માગે છે.",
@@ -3405,10 +3406,6 @@
       "open": "ખોલો",
       "downloadButton": "ડાઉનલોડ કરો",
       "signIn": "આ પેજ તમને Google સાથે સાઇન ઇન કરવા માંગે છે."
-    },
-    "chip": {
-      "sharpening": "સુધારી રહ્યું છે…",
-      "sharpeningA11y": "અનુવાદ સુધારી રહ્યું છે"
     }
   },
   "languageDownloads": {

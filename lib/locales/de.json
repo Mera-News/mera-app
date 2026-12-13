@@ -3393,7 +3393,8 @@
       "getA11y": "{{language}} holen"
     },
     "bar": {
-      "translating": "Wird übersetzt"
+      "translating": "Wird übersetzt…",
+      "sharpening": "Übersetzung wird verfeinert…"
     },
     "ask": {
       "appStore": "Diese Seite möchte den App Store öffnen.",
@@ -3408,10 +3409,6 @@
       "open": "Öffnen",
       "downloadButton": "Herunterladen",
       "signIn": "Diese Seite möchte dich mit Google anmelden."
-    },
-    "chip": {
-      "sharpening": "Wird verfeinert…",
-      "sharpeningA11y": "Übersetzung wird verfeinert"
     }
   },
   "languageDownloads": {

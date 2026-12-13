@@ -3390,7 +3390,8 @@
       "getA11y": "Sækja {{language}}"
     },
     "bar": {
-      "translating": "Þýði"
+      "translating": "Þýði…",
+      "sharpening": "Fínpússa þýðinguna…"
     },
     "ask": {
       "appStore": "Þessi síða vill opna App Store.",
@@ -3405,10 +3406,6 @@
       "open": "Opna",
       "downloadButton": "Sækja",
       "signIn": "Þessi síða vill skrá þig inn með Google."
-    },
-    "chip": {
-      "sharpening": "Fínpússa…",
-      "sharpeningA11y": "Fínpússa þýðinguna"
     }
   },
   "languageDownloads": {

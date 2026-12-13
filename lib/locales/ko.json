@@ -3367,7 +3367,8 @@
       "getA11y": "{{language}} 받기"
     },
     "bar": {
-      "translating": "번역 중"
+      "translating": "번역 중…",
+      "sharpening": "번역을 다듬는 중…"
     },
     "ask": {
       "appStore": "이 페이지에서 App Store를 열려고 해요.",
@@ -3382,10 +3383,6 @@
       "open": "열기",
       "downloadButton": "다운로드",
       "signIn": "이 페이지에서 Google 계정으로 로그인하려고 해요."
-    },
-    "chip": {
-      "sharpening": "다듬는 중…",
-      "sharpeningA11y": "번역을 다듬는 중"
     }
   },
   "languageDownloads": {

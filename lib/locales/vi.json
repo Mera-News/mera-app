@@ -3369,7 +3369,8 @@
       "getA11y": "Tải {{language}} về"
     },
     "bar": {
-      "translating": "Đang dịch"
+      "translating": "Đang dịch…",
+      "sharpening": "Đang hoàn thiện bản dịch…"
     },
     "ask": {
       "appStore": "Trang này muốn mở App Store.",
@@ -3384,10 +3385,6 @@
       "open": "Mở",
       "downloadButton": "Tải xuống",
       "signIn": "Trang này muốn đăng nhập cho bạn bằng Google."
-    },
-    "chip": {
-      "sharpening": "Đang hoàn thiện…",
-      "sharpeningA11y": "Đang hoàn thiện bản dịch"
     }
   },
   "languageDownloads": {

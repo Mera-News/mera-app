@@ -111,7 +111,8 @@ export function useBrowserScreen(p: BrowserParams) {
   const awaySubscribe = useRef(false);
   const statusKind = useRef<'keep' | null>(null);
   // The bar's word changes silently: say it once per run, on both platforms (a live region is Android only).
-  const announced = useRef(false);
+  // Each state is said once per page: late hydration can flip a page back from refining to translating.
+  const announced = useRef<Set<string>>(new Set());
   // The current page, written synchronously by onNavigation: two events in one tick must each see the last.
   const navRef = useRef(nav);
   // The page the reader said Not now to: it may not ask again until they leave it (a page can loop requests).
@@ -431,7 +432,7 @@ export function useBrowserScreen(p: BrowserParams) {
     if (pageKey(prev.url) !== pageKey(e.url)) {
       setPageSource(null);
       setTstate(null); // the old page's state would keep the chip lit with no language to list
-      announced.current = false; // "Translating" is said once per page
+      announced.current = new Set(); // each state is said once per page
       afterModels.current = null; // a retry for the old page must not reload this one
     }
     setNav(navRef.current);
@@ -483,7 +484,7 @@ export function useBrowserScreen(p: BrowserParams) {
   const translatedTo = tstate && (tstate.state === 'done' || tstate.state === 'translating' || tstate.state === 'refining') ? tstate.target : null;
   const canTranslate = cloud || (deviceCanTranslate() && canTranslateIntoLanguage(appLanguage));
   const chipOn = !!translation && canTranslate && !!(pageSource || getting || translatedTo);
-  const chipMode = (getting ? 'getting' : translatedTo ? (tstate?.state === 'translating' ? 'translating' : tstate?.state === 'refining' ? 'sharpening' : 'translated') : 'original') as 'getting' | 'translating' | 'sharpening' | 'translated' | 'original';
+  const chipMode = (getting ? 'getting' : translatedTo ? 'translated' : 'original') as 'getting' | 'translated' | 'original';
   const chipName = native(getting ?? translatedTo ?? pageSource ?? '');
   const chipPageName = native(pageSource ?? '');
   const chip = useMemo(
@@ -501,8 +502,8 @@ export function useBrowserScreen(p: BrowserParams) {
     secure: nav.url.startsWith('https:'),
     status,
     statusVisible,
-    /** The language the page is being translated into, by name, while a batch runs. */
-    translating: tstate?.state === 'translating' && chip ? language(tstate.target) : null,
+    /** What the bar says beside the chip while the page is translated or the cloud refines it. */
+    working: chip && (tstate?.state === 'translating' || tstate?.state === 'refining') ? (tstate.state as 'translating' | 'refining') : null,
     panel,
     ask: ask?.target ?? null,
     answerAsk,
@@ -525,9 +526,9 @@ export function useBrowserScreen(p: BrowserParams) {
     onTranslationState: (e: { state: string; source?: string; target?: string }) => {
       if (e.source) setPageSource(e.source);
       setTstate({ state: e.state, target: e.target ?? target });
-      if (e.state === 'translating' && !announced.current) {
-        AccessibilityInfo.announceForAccessibility(t('browser.state.translating', { language: language(e.target ?? target) }));
-        announced.current = true;
+      if ((e.state === 'translating' || e.state === 'refining') && !announced.current.has(e.state)) {
+        announced.current.add(e.state);
+        AccessibilityInfo.announceForAccessibility(e.state === 'translating' ? t('browser.state.translating', { language: language(e.target ?? target) }) : t('browser.bar.sharpening'));
       }
       // Translating is said in the top bar itself; only a failure takes the status line, never over a sticky one.
       if (e.state === 'error' && statusKind.current !== 'keep') say({ text: t('browser.state.cannotTranslate') });

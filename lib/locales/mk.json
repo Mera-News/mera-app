@@ -3390,7 +3390,8 @@
       "getA11y": "Преземи {{language}}"
     },
     "bar": {
-      "translating": "Се преведува"
+      "translating": "Се преведува…",
+      "sharpening": "Подобрување на преводот…"
     },
     "ask": {
       "appStore": "Оваа страница сака да го отвори App Store.",
@@ -3405,10 +3406,6 @@
       "open": "Отвори",
       "downloadButton": "Преземи",
       "signIn": "Оваа страница сака да те најави со Google."
-    },
-    "chip": {
-      "sharpening": "Се подобрува…",
-      "sharpeningA11y": "Подобрување на преводот"
     }
   },
   "languageDownloads": {

@@ -3538,7 +3538,8 @@
       "getA11y": "Įdiegti {{language}}"
     },
     "bar": {
-      "translating": "Verčiama"
+      "translating": "Verčiama…",
+      "sharpening": "Tobulinamas vertimas…"
     },
     "ask": {
       "appStore": "Šis puslapis nori atidaryti App Store.",
@@ -3553,10 +3554,6 @@
       "open": "Atidaryti",
       "downloadButton": "Atsisiųsti",
       "signIn": "Šis puslapis nori prisijungti prie jūsų per Google."
-    },
-    "chip": {
-      "sharpening": "Tobulinama…",
-      "sharpeningA11y": "Tobulinamas vertimas"
     }
   },
   "languageDownloads": {
