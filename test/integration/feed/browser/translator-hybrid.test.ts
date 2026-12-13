@@ -241,4 +241,17 @@ describe('forced device (On this phone processing)', () => {
     expect(mockCloud).not.toHaveBeenCalled();
     expect(tr.cacheTag).toBe('device');
   });
+
+  // translatePageBatch answers only its first 4000 chars; a long article batch must still translate whole.
+  it('translates a long article batch fully, in calls that fit', async () => {
+    ml.mockImplementation(async (t: string[]) => {
+      let chars = 0;
+      return t.map((x) => ((chars += x.length) <= 4000 ? `M:${x}` : null));
+    });
+    const { tr } = make('device');
+    await tr.resolveSource(pg());
+    const batch = Array.from({ length: 20 }, (_, i) => `p${i}`.padEnd(500, 'x'));
+    expect(await tr.translate(batch, 'de', 'en', batch.map(() => 'article'))).toEqual(batch.map((x) => `M:${x}`));
+    expect(mockCloud).not.toHaveBeenCalled();
+  });
 });

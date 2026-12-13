@@ -115,12 +115,14 @@ export function createPageTranslator(o: {
     o.onNote({ kind: 'cloudFailed', reason });
   };
 
-  // The phone's pass over a whole walker batch: translatePageBatch answers null past one call's 40 items and
-  // 4000 chars, and a long article batch is far bigger, so it goes in calls that fit, in turn (one native slot).
-  async function phonePass(texts: string[], source: string, target: string): Promise<(string | null)[]> {
+  // The phone's pass over a whole walker batch, in both modes: translatePageBatch answers null past one call's
+  // 40 items and 4000 chars, and a long article batch is far bigger, so it goes in calls that fit, in turn (one
+  // native slot). hybrid: a throw is a lost call (nulls, the cloud takes over); device: it reaches the module.
+  async function phonePass(texts: string[], source: string, target: string, viaMlkit: boolean, hybrid: boolean): Promise<(string | null)[]> {
     const out: (string | null)[] = [];
     for (const part of chunksFor(texts, 40, 4000)) {
-      out.push(...(await translatePageBatch(part, source, target, { epoch, mlkit: true }).catch(() => part.map(() => null))));
+      const call = translatePageBatch(part, source, target, { epoch, mlkit: viaMlkit });
+      out.push(...(await (hybrid ? call.catch(() => part.map(() => null)) : call)));
     }
     return out;
   }
@@ -261,7 +263,7 @@ export function createPageTranslator(o: {
     cacheTag: o.mode ?? 'device',
     async translate(texts, source, target, roles: TextRole[]) {
       const p = page;
-      if (!p.hybrid) return translatePageBatch(texts, source, target, { epoch, mlkit });
+      if (!p.hybrid) return phonePass(texts, source, target, mlkit, false);
       const all = texts.map((_, i) => i);
       const viaCloud = async (idx: number[]) => {
         const got = idx.length ? await cloudBatch(idx.map((i) => texts[i]), source, target) : [];
@@ -297,7 +299,7 @@ export function createPageTranslator(o: {
         }
       }
 
-      const ml = await phonePass(texts, source, target);
+      const ml = await phonePass(texts, source, target, true, true);
       if (p !== page) return texts.map(() => null);
       if (ml.every((x) => x === null)) {
         // A throw or the pair's breaker: the cloud takes every node as final (the body is already on its way).
