@@ -3407,8 +3407,8 @@
       "signIn": "Tämä sivu haluaa kirjautua sisään Googlella."
     },
     "chip": {
-      "sharpening": "Terävöitetään…",
-      "sharpeningA11y": "Terävöitetään käännöstä"
+      "sharpening": "Viimeistellään…",
+      "sharpeningA11y": "Käännöstä viimeistellään"
     }
   },
   "languageDownloads": {

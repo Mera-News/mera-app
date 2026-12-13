@@ -3386,8 +3386,8 @@
       "signIn": "Trang này muốn đăng nhập cho bạn bằng Google."
     },
     "chip": {
-      "sharpening": "Đang làm rõ…",
-      "sharpeningA11y": "Đang làm rõ bản dịch"
+      "sharpening": "Đang hoàn thiện…",
+      "sharpeningA11y": "Đang hoàn thiện bản dịch"
     }
   },
   "languageDownloads": {

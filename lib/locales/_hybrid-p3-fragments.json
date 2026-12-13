@@ -6,8 +6,8 @@
         "translateBestOnPhoneA11y": "Beste gehalte, gebruik Op hierdie foon, maak Mera Protokol oop"
       },
       "chip": {
-        "sharpening": "Verskerp…",
-        "sharpeningA11y": "Verskerp vertaling"
+        "sharpening": "Verfyn…",
+        "sharpeningA11y": "Verfyn vertaling"
       }
     }
   },
@@ -42,8 +42,8 @@
         "translateBestOnPhoneA11y": "Най-добро качество, използва „На този телефон“, отваря Мера Протокол"
       },
       "chip": {
-        "sharpening": "Изостряне…",
-        "sharpeningA11y": "Изостряне на превода"
+        "sharpening": "Подобряване…",
+        "sharpeningA11y": "Подобряване на превода"
       }
     }
   },
@@ -78,8 +78,8 @@
         "translateBestOnPhoneA11y": "Nejlepší kvalita, používá V tomto telefonu, otevře Protokol Mera"
       },
       "chip": {
-        "sharpening": "Zostřování…",
-        "sharpeningA11y": "Zostřování překladu"
+        "sharpening": "Vylepšování…",
+        "sharpeningA11y": "Vylepšování překladu"
       }
     }
   },
@@ -90,8 +90,8 @@
         "translateBestOnPhoneA11y": "Yr ansawdd gorau, yn defnyddio Ar y ffôn hwn, yn agor Mera Protocol"
       },
       "chip": {
-        "sharpening": "Yn miniogi…",
-        "sharpeningA11y": "Miniogi cyfieithiad"
+        "sharpening": "Yn gwella…",
+        "sharpeningA11y": "Gwella'r cyfieithiad"
       }
     }
   },
@@ -102,8 +102,8 @@
         "translateBestOnPhoneA11y": "Bedste kvalitet, bruger På denne telefon, åbner Mera Protokol"
       },
       "chip": {
-        "sharpening": "Skærper…",
-        "sharpeningA11y": "Skærper oversættelsen"
+        "sharpening": "Forbedrer…",
+        "sharpeningA11y": "Forbedrer oversættelsen"
       }
     }
   },
@@ -114,8 +114,8 @@
         "translateBestOnPhoneA11y": "Beste Qualität, nutzt Auf diesem Telefon, öffnet Mera Protocol"
       },
       "chip": {
-        "sharpening": "Wird geschärft…",
-        "sharpeningA11y": "Übersetzung wird geschärft"
+        "sharpening": "Wird verfeinert…",
+        "sharpeningA11y": "Übersetzung wird verfeinert"
       }
     }
   },
@@ -3492,8 +3492,8 @@
         "translateBestOnPhoneA11y": "Plej bona kvalito, uzas En ĉi tiu telefono, malfermas Mera Protokolon"
       },
       "chip": {
-        "sharpening": "Akrigas…",
-        "sharpeningA11y": "Akrigas la traduko"
+        "sharpening": "Plibonigas…",
+        "sharpeningA11y": "Plibonigas la tradukon"
       }
     }
   },
@@ -3540,8 +3540,8 @@
         "translateBestOnPhoneA11y": "Paras laatu, käyttää Tässä puhelimessa, avautuu Mera-protokolla"
       },
       "chip": {
-        "sharpening": "Terävöitetään…",
-        "sharpeningA11y": "Terävöitetään käännöstä"
+        "sharpening": "Viimeistellään…",
+        "sharpeningA11y": "Käännöstä viimeistellään"
       }
     }
   },
@@ -3564,8 +3564,8 @@
         "translateBestOnPhoneA11y": "Cáilíocht is fearr, úsáidtear Ar an bhfón seo, osclaíonn Prótacal Mera"
       },
       "chip": {
-        "sharpening": "Ag géarú…",
-        "sharpeningA11y": "Ag géarú an aistriúcháin"
+        "sharpening": "Ag feabhsú…",
+        "sharpeningA11y": "Ag feabhsú an aistriúcháin"
       }
     }
   },
@@ -3624,8 +3624,8 @@
         "translateBestOnPhoneA11y": "Najbolja kvaliteta, koristi Na ovom telefonu, otvara Mera protokol"
       },
       "chip": {
-        "sharpening": "Izoštravanje…",
-        "sharpeningA11y": "Izoštravanje prijevoda"
+        "sharpening": "Poboljšavanje…",
+        "sharpeningA11y": "Poboljšavanje prijevoda"
       }
     }
   },
@@ -3648,8 +3648,8 @@
         "translateBestOnPhoneA11y": "Legjobb minőség, Ezen a telefonon használva, Mera Protokoll megnyitása"
       },
       "chip": {
-        "sharpening": "Élesítés…",
-        "sharpeningA11y": "Fordítás élesítése"
+        "sharpening": "Finomítás…",
+        "sharpeningA11y": "Fordítás finomítása"
       }
     }
   },
@@ -3660,8 +3660,8 @@
         "translateBestOnPhoneA11y": "Kualitas terbaik, menggunakan Di ponsel ini, membuka Mera Protocol"
       },
       "chip": {
-        "sharpening": "Mempertajam…",
-        "sharpeningA11y": "Mempertajam terjemahan"
+        "sharpening": "Menyempurnakan…",
+        "sharpeningA11y": "Menyempurnakan terjemahan"
       }
     }
   },
@@ -3672,8 +3672,8 @@
         "translateBestOnPhoneA11y": "Besta gæði, notar Í þessum síma, opnar Mera samskiptareglur"
       },
       "chip": {
-        "sharpening": "Skerpi…",
-        "sharpeningA11y": "Skerpi þýðingu"
+        "sharpening": "Fínpússa…",
+        "sharpeningA11y": "Fínpússa þýðinguna"
       }
     }
   },
@@ -3696,8 +3696,8 @@
         "translateBestOnPhoneA11y": "最高品質、この電話上を使用、メラ・プロトコルを開く"
       },
       "chip": {
-        "sharpening": "シャープ化中…",
-        "sharpeningA11y": "翻訳をシャープ化中"
+        "sharpening": "仕上げ中…",
+        "sharpeningA11y": "翻訳を仕上げています"
       }
     }
   },
@@ -3708,7 +3708,7 @@
         "translateBestOnPhoneA11y": "საუკეთესო ხარისხი, იყენებს ამ ტელეფონზე, ხსნის მერა პროტოკოლი"
       },
       "chip": {
-        "sharpening": "ითარგმნება…",
+        "sharpening": "იხვეწება…",
         "sharpeningA11y": "თარგმანის დახვეწა"
       }
     }
@@ -3720,8 +3720,8 @@
         "translateBestOnPhoneA11y": "ಅತ್ಯುತ್ತಮ ಗುಣಮಟ್ಟ, ಈ ಫೋನ್‌ನಲ್ಲಿ ಬಳಸಲಾಗುತ್ತದೆ, ಮೇರಾ ಪ್ರೋಟೋಕಾಲ್ ತೆರೆಯುತ್ತದೆ"
       },
       "chip": {
-        "sharpening": "ಸ್ಪಷ್ಟಗೊಳಿಸಲಾಗುತ್ತಿದೆ…",
-        "sharpeningA11y": "ಅನುವಾದವನ್ನು ಸ್ಪಷ್ಟಗೊಳಿಸಲಾಗುತ್ತಿದೆ"
+        "sharpening": "ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ…",
+        "sharpeningA11y": "ಅನುವಾದವನ್ನು ಸುಧಾರಿಸಲಾಗುತ್ತಿದೆ"
       }
     }
   },
@@ -3732,8 +3732,8 @@
         "translateBestOnPhoneA11y": "최고 품질, 이 휴대폰에서 사용, 메라 프로토콜 열기"
       },
       "chip": {
-        "sharpening": "선명하게 하는 중…",
-        "sharpeningA11y": "번역 선명하게 하는 중"
+        "sharpening": "다듬는 중…",
+        "sharpeningA11y": "번역을 다듬는 중"
       }
     }
   },
@@ -3744,8 +3744,8 @@
         "translateBestOnPhoneA11y": "Geriausia kokybė, naudojama „Šiame telefone“, atidaromas Mera protokolas."
       },
       "chip": {
-        "sharpening": "Ryškinama…",
-        "sharpeningA11y": "Ryškinamas vertimas"
+        "sharpening": "Tobulinama…",
+        "sharpeningA11y": "Tobulinamas vertimas"
       }
     }
   },
@@ -3768,8 +3768,8 @@
         "translateBestOnPhoneA11y": "Најдобар квалитет, користи На овој телефон, отвора Мера Протокол"
       },
       "chip": {
-        "sharpening": "Се изостркува…",
-        "sharpeningA11y": "Изостркување на преводот"
+        "sharpening": "Се подобрува…",
+        "sharpeningA11y": "Подобрување на преводот"
       }
     }
   },
@@ -3792,8 +3792,8 @@
         "translateBestOnPhoneA11y": "Kualiti terbaik, guna Pada telefon ini, buka Protokol Mera"
       },
       "chip": {
-        "sharpening": "Mempertajam…",
-        "sharpeningA11y": "Mempertajam terjemahan"
+        "sharpening": "Memperhalusi…",
+        "sharpeningA11y": "Memperhalusi terjemahan"
       }
     }
   },
@@ -3805,7 +3805,7 @@
       },
       "chip": {
         "sharpening": "Qed itejjeb…",
-        "sharpeningA11y": "Qed ititjeb it-traduzzjoni"
+        "sharpeningA11y": "Qed itejjeb it-traduzzjoni"
       }
     }
   },
@@ -3816,8 +3816,8 @@
         "translateBestOnPhoneA11y": "Beste kwaliteit, gebruikt Op deze telefoon, opent Mera Protocol"
       },
       "chip": {
-        "sharpening": "Scherper maken…",
-        "sharpeningA11y": "Vertaling scherper maken"
+        "sharpening": "Verfijnen…",
+        "sharpeningA11y": "Vertaling verfijnen"
       }
     }
   },
@@ -3828,8 +3828,8 @@
         "translateBestOnPhoneA11y": "Best kvalitet, bruker På denne telefonen, åpner Mera-protokoll"
       },
       "chip": {
-        "sharpening": "Skjerper…",
-        "sharpeningA11y": "Skjerper oversettelsen"
+        "sharpening": "Forbedrer…",
+        "sharpeningA11y": "Forbedrer oversettelsen"
       }
     }
   },
@@ -3864,8 +3864,8 @@
         "translateBestOnPhoneA11y": "Cea mai bună calitate, folosește Pe acest telefon, deschide Protocolul Mera"
       },
       "chip": {
-        "sharpening": "Se ascute…",
-        "sharpeningA11y": "Se ascute traducerea"
+        "sharpening": "Se rafinează…",
+        "sharpeningA11y": "Se rafinează traducerea"
       }
     }
   },
@@ -3924,8 +3924,8 @@
         "translateBestOnPhoneA11y": "Bästa kvalitet, använder På den här telefonen, öppnar Mera Protocol"
       },
       "chip": {
-        "sharpening": "Skärper…",
-        "sharpeningA11y": "Skärper översättningen"
+        "sharpening": "Förbättrar…",
+        "sharpeningA11y": "Förbättrar översättningen"
       }
     }
   },
@@ -3936,8 +3936,8 @@
         "translateBestOnPhoneA11y": "Ubora wa juu zaidi, hutumia Kwenye simu hii, hufungua Itifaki ya Mera"
       },
       "chip": {
-        "sharpening": "Inanoa…",
-        "sharpeningA11y": "Inanoa tafsiri"
+        "sharpening": "Inaboresha…",
+        "sharpeningA11y": "Inaboresha tafsiri"
       }
     }
   },
@@ -3948,8 +3948,8 @@
         "translateBestOnPhoneA11y": "சிறந்த தரம், இந்த தொலைபேசியில் உள்ளதைப் பயன்படுத்தும், மேரா புரோட்டோகால் திறக்கும்"
       },
       "chip": {
-        "sharpening": "கூர்மையாக்குகிறது…",
-        "sharpeningA11y": "மொழிபெயர்ப்பைக் கூர்மையாக்குகிறது"
+        "sharpening": "மேம்படுத்துகிறது…",
+        "sharpeningA11y": "மொழிபெயர்ப்பை மேம்படுத்துகிறது"
       }
     }
   },
@@ -3972,8 +3972,8 @@
         "translateBestOnPhoneA11y": "คุณภาพดีที่สุด ใช้บนโทรศัพท์เครื่องนี้ เปิดเมร่า โปรโตคอล"
       },
       "chip": {
-        "sharpening": "กำลังปรับความคมชัด…",
-        "sharpeningA11y": "กำลังปรับความคมชัดของคำแปล"
+        "sharpening": "กำลังปรับปรุง…",
+        "sharpeningA11y": "กำลังปรับปรุงคำแปล"
       }
     }
   },
@@ -3984,8 +3984,8 @@
         "translateBestOnPhoneA11y": "Pinakamahusay na kalidad, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol"
       },
       "chip": {
-        "sharpening": "Pinapatalas…",
-        "sharpeningA11y": "Pinapatalas ang pagsasalin"
+        "sharpening": "Pinapahusay…",
+        "sharpeningA11y": "Pinapahusay ang pagsasalin"
       }
     }
   },
@@ -3996,8 +3996,8 @@
         "translateBestOnPhoneA11y": "En iyi kalite, Bu telefonda kullanılır, Mera Protocol açılır"
       },
       "chip": {
-        "sharpening": "Netleştiriliyor…",
-        "sharpeningA11y": "Çeviri netleştiriliyor"
+        "sharpening": "İyileştiriliyor…",
+        "sharpeningA11y": "Çeviri iyileştiriliyor"
       }
     }
   },
@@ -4020,8 +4020,8 @@
         "translateBestOnPhoneA11y": "بہترین معیار، اس فون پر استعمال ہوتا ہے، میرا پروٹوکول کھلتا ہے"
       },
       "chip": {
-        "sharpening": "تیز کیا جا رہا ہے…",
-        "sharpeningA11y": "ترجمے کو تیز کیا جا رہا ہے"
+        "sharpening": "بہتر کیا جا رہا ہے…",
+        "sharpeningA11y": "ترجمے کو بہتر کیا جا رہا ہے"
       }
     }
   },
@@ -4032,8 +4032,8 @@
         "translateBestOnPhoneA11y": "Chất lượng tốt nhất, dùng Trên điện thoại này, mở Mera Protocol"
       },
       "chip": {
-        "sharpening": "Đang làm rõ…",
-        "sharpeningA11y": "Đang làm rõ bản dịch"
+        "sharpening": "Đang hoàn thiện…",
+        "sharpeningA11y": "Đang hoàn thiện bản dịch"
       }
     }
   },
@@ -4056,8 +4056,8 @@
         "translateBestOnPhoneA11y": "最佳品質，使用在這支手機上的翻譯，開啟梅拉協定"
       },
       "chip": {
-        "sharpening": "銳化中…",
-        "sharpeningA11y": "正在銳化翻譯"
+        "sharpening": "優化中…",
+        "sharpeningA11y": "正在優化翻譯"
       }
     }
   }

@@ -3407,8 +3407,8 @@
       "signIn": "Тази страница иска да те впише с Google."
     },
     "chip": {
-      "sharpening": "Изостряне…",
-      "sharpeningA11y": "Изостряне на превода"
+      "sharpening": "Подобряване…",
+      "sharpeningA11y": "Подобряване на превода"
     }
   },
   "languageDownloads": {

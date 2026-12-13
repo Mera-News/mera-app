@@ -3384,8 +3384,8 @@
       "signIn": "이 페이지에서 Google 계정으로 로그인하려고 해요."
     },
     "chip": {
-      "sharpening": "선명하게 하는 중…",
-      "sharpeningA11y": "번역 선명하게 하는 중"
+      "sharpening": "다듬는 중…",
+      "sharpeningA11y": "번역을 다듬는 중"
     }
   },
   "languageDownloads": {

@@ -3412,8 +3412,8 @@
       "signIn": "Bu sayfa seni Google ile oturum açtırmak istiyor."
     },
     "chip": {
-      "sharpening": "Netleştiriliyor…",
-      "sharpeningA11y": "Çeviri netleştiriliyor"
+      "sharpening": "İyileştiriliyor…",
+      "sharpeningA11y": "Çeviri iyileştiriliyor"
     }
   },
   "languageDownloads": {

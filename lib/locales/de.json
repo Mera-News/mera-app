@@ -3410,8 +3410,8 @@
       "signIn": "Diese Seite möchte dich mit Google anmelden."
     },
     "chip": {
-      "sharpening": "Wird geschärft…",
-      "sharpeningA11y": "Übersetzung wird geschärft"
+      "sharpening": "Wird verfeinert…",
+      "sharpeningA11y": "Übersetzung wird verfeinert"
     }
   },
   "languageDownloads": {

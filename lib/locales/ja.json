@@ -3384,8 +3384,8 @@
       "signIn": "このページがGoogleでのログインを求めています。"
     },
     "chip": {
-      "sharpening": "シャープ化中…",
-      "sharpeningA11y": "翻訳をシャープ化中"
+      "sharpening": "仕上げ中…",
+      "sharpeningA11y": "翻訳を仕上げています"
     }
   },
   "languageDownloads": {
