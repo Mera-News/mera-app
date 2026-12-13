@@ -18,7 +18,8 @@ export type TranslatorNote =
   | { kind: 'cannotTranslate'; source?: string }
   // ML Kit path: a missing model downloads by itself; these three tell the screen what to say.
   | { kind: 'gettingModel'; source: string; code: string }
-  // `page` is set when the model landed in the background of a hybrid page: the screen retries that page's `other` nodes.
+  // `page` is set on a hybrid page whose waiting `other` nodes can go now (the models landed, or failed and the
+  // cloud takes them): the screen retries them.
   | { kind: 'modelReady'; page?: number }
   | { kind: 'getFailed'; source: string; code: string }
   // Cloud mode: the page did not translate, said once per page.
@@ -196,13 +197,13 @@ export function createPageTranslator(o: {
           else {
             // The page does not wait: its body text goes to the cloud now, the rest when the models land.
             p.ml = 'downloading';
-            void getModels([from, to]).then((ok) => {
+            // A failed download sends the waiting text to the cloud (owner: ML Kit failing falls back to the cloud).
+            const settle = (ok: boolean) => {
               if (p !== page) return;
               p.ml = ok ? 'ready' : 'none';
-              if (ok) o.onNote({ kind: 'modelReady', page: p.id });
-            }, () => {
-              if (p === page) p.ml = 'none';
-            });
+              o.onNote({ kind: 'modelReady', page: p.id });
+            };
+            void getModels([from, to]).then((ok) => settle(ok === true), () => settle(false));
           }
         }
         o.onNote({ kind: 'engine', engine: 'cloud', page: p.id });
@@ -250,7 +251,7 @@ export function createPageTranslator(o: {
         return out;
       };
       if (p.ml === 'ready') {
-        const ml = await translatePageBatch(texts, source, target, { epoch, mlkit: true });
+        const ml = await translatePageBatch(texts, source, target, { epoch, mlkit: true }).catch(() => texts.map(() => null));
         if (p !== page) return texts.map(() => null);
         // Article and headline text shows the phone's draft now and is sharpened by refine; the rest is final.
         const lost = ml.every((x) => x === null); // a throw or the pair's breaker: the cloud takes every node as final

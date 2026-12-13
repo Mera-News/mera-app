@@ -97,6 +97,13 @@ describe('hybrid routing', () => {
     expect(await tr.translate(texts, 'de', 'en', roles)).toEqual(['C:h', 'C:a', 'C:o']);
   });
 
+  it('an ML Kit batch that throws goes to the cloud as final, other text included', async () => {
+    ml.mockRejectedValue(new Error('native'));
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    expect(await tr.translate(texts, 'de', 'en', roles)).toEqual(['C:h', 'C:a', 'C:o']);
+  });
+
   it('a body node the phone missed goes to the cloud as final; an other node it missed stays original', async () => {
     ml.mockImplementation(async (t: string[]) => t.map((x) => (x === 'h' || x === 'o' ? null : `M:${x}`)));
     const { tr } = make();
@@ -135,6 +142,24 @@ describe('model still downloading', () => {
     expect(notes).toContainEqual({ kind: 'modelReady', page: engine.page });
     // The retried other text now goes to the phone.
     expect(await tr.translate(['o'], 'de', 'en', ['other'])).toEqual(['M:o']);
+  });
+
+  it.each([
+    ['fails', () => land(false)],
+    ['throws', () => { let fail!: (e: Error) => void; (getModels as jest.Mock).mockReturnValue(new Promise((_, r) => (fail = r))); return () => fail(new Error('x')); }],
+  ])('a download that %s sends the waiting other text to the cloud on retry', async (_n, arm) => {
+    const settle = arm();
+    const { tr, notes } = make();
+    await tr.resolveSource(pg());
+    expect(await tr.translate(texts, 'de', 'en', roles)).toEqual(['C:h', 'C:a', null]);
+    settle();
+    await new Promise((r) => setImmediate(r));
+    const engine = notes.find((n) => n.kind === 'engine') as { page: number };
+    expect(notes).toContainEqual({ kind: 'modelReady', page: engine.page });
+    mockCloud.mockClear();
+    expect(await tr.translate(['o'], 'de', 'en', ['other'])).toEqual(['C:o']);
+    expect(mockCloud.mock.calls[0][0]).toEqual(['o']);
+    expect(ml).not.toHaveBeenCalled();
   });
 
   it('a model that lands for a page the reader left is ignored', async () => {
