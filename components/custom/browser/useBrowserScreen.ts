@@ -36,7 +36,7 @@ export interface BrowserParams {
 }
 
 export type StatusAction = 'reload' | 'get';
-export type Panel = 'menu' | 'lang' | 'ask' | null;
+export type Panel = 'menu' | 'lang' | 'ask' | 'info' | null;
 export interface ExternalRequest { url: string; reason: 'scheme' | 'handoff' | 'download'; userGesture?: boolean }
 export type MenuLevel = 'main' | 'cookies' | 'delete';
 export interface Status { text: string; action?: StatusAction; label?: string }
@@ -468,6 +468,7 @@ export function useBrowserScreen(p: BrowserParams) {
   }, []);
   const toggleLang = useCallback(() => togglePanel('lang'), [togglePanel]);
   const toggleMenu = useCallback(() => togglePanel('menu'), [togglePanel]);
+  const toggleInfo = useCallback(() => togglePanel('info'), [togglePanel]);
   const onPick = useCallback((c: string) => void pickLanguage(c), [pickLanguage]);
 
   const setSiteCookieMode = useCallback(
@@ -525,6 +526,9 @@ export function useBrowserScreen(p: BrowserParams) {
     back,
     toggleLang,
     toggleMenu,
+    toggleInfo,
+    /** The page's own language named in the app language, for the info card's title. */
+    infoSource: pageSource ? language(pageSource) : '',
     onPick,
     closePanel,
     closeThen,

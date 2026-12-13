@@ -1,7 +1,8 @@
 import BrowserLanguagePanel from '@/components/custom/browser/BrowserLanguagePanel';
 import BrowserMenu from '@/components/custom/browser/BrowserMenu';
 import BrowserAskPanel from '@/components/custom/browser/BrowserAskPanel';
-import { BrowserPanel } from '@/components/custom/browser/BrowserPanel';
+import BrowserInfoCard from '@/components/custom/browser/BrowserInfoCard';
+import { BAR_RADIUS, BrowserPanel } from '@/components/custom/browser/BrowserPanel';
 import LanguageChip from '@/components/custom/browser/LanguageChip';
 import PageScan from '@/components/custom/browser/PageScan';
 import TranslatingSweep from '@/components/custom/browser/TranslatingSweep';
@@ -11,13 +12,13 @@ import { Appear } from '@/components/ui/appear';
 import { Text } from '@/components/ui/text';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
-import { useColors } from '@/lib/theme/tokens';
+import { useColors, useThemeMode } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import { BrowserView } from 'mera-news-browser';
 import { useNavigation } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { I18nManager, Pressable, View } from 'react-native';
+import { I18nManager, Pressable, StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -49,6 +50,7 @@ const IconButton: React.FC<{ testID: string; label: string; icon: keyof typeof M
 const BrowserScreen: React.FC<BrowserParams> = (params) => {
   const { t } = useTranslation();
   const colors = useColors();
+  const dark = useThemeMode() === 'dark';
   const insets = useSafeAreaInsets();
   const b = useBrowserScreen(params);
   const gpc = useBrowserSettingsStore((s) => s.gpc);
@@ -81,10 +83,27 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
 
   return (
     // Its own gesture root, so the edge swipe never depends on how the route is presented.
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.base, paddingTop: insets.top }} testID="browser-screen">
-      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }} onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
-        {/* While a page translates or the cloud sharpens it, the bar says so (owner): the sweep behind, the words in place of the host. */}
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.base }} testID="browser-screen">
+      {/* The bar (owner): opaque with the status area, rounded at the bottom with a hairline edge, and
+          drawn above the drawers so they slide out from behind it. */}
+      <View
+        testID="browser-bar"
+        onLayout={(e) => setBarBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}
+        style={{
+          paddingTop: insets.top,
+          backgroundColor: colors.surface,
+          borderBottomLeftRadius: BAR_RADIUS,
+          borderBottomRightRadius: BAR_RADIUS,
+          borderBottomWidth: StyleSheet.hairlineWidth,
+          borderColor: dark ? 'rgba(255,255,255,0.14)' : 'rgba(0,0,0,0.10)',
+          overflow: 'hidden',
+          zIndex: 2,
+          elevation: 2,
+        }}
+      >
+        {/* While a page translates or the cloud sharpens it, the bar says so (owner): the sweep fills the bar behind its icons, the words in place of the host. */}
         {b.working ? <TranslatingSweep /> : null}
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 4 }}>
         <IconButton testID="browser-back" label={t('browser.back')} icon="chevron-left" onPress={b.back} />
         <View
           style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6 }}
@@ -105,8 +124,10 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
             </>
           )}
         </View>
+        {b.chip?.mode === 'translated' ? <IconButton testID="browser-info" label={t('browser.info.a11y')} icon="info-outline" onPress={b.toggleInfo} /> : null}
         {b.chip ? <LanguageChip mode={b.chip.mode} name={b.chip.name} pageName={b.chip.pageName} engine={b.chip.engine} expanded={b.panel === 'lang'} onPress={b.toggleLang} /> : null}
         <IconButton testID="browser-more" label={t('browser.more')} icon="more-horiz" onPress={b.toggleMenu} />
+        </View>
       </View>
       <Appear show={b.statusVisible}>
         {b.status ? (
@@ -173,6 +194,11 @@ const BrowserScreen: React.FC<BrowserParams> = (params) => {
       {b.chip ? (
         <BrowserPanel open={b.panel === 'lang'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-lang-panel">
           <BrowserLanguagePanel pageName={b.chip.pageName} current={b.chip.current} options={b.options} onPick={b.onPick} />
+        </BrowserPanel>
+      ) : null}
+      {b.chip ? (
+        <BrowserPanel open={b.panel === 'info'} top={barBottom} onClose={b.closePanel} closeLabel={t('conflict.dismiss')} testID="browser-info-panel">
+          <BrowserInfoCard source={b.infoSource} engine={b.chip.engine} onClose={b.closePanel} />
         </BrowserPanel>
       ) : null}
       {/* The root deck steps aside over the browser; this one attaches with the modal, so it paints above it. */}

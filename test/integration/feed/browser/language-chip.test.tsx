@@ -650,3 +650,67 @@ describe('the scanner line', () => {
     expect(scans()).toEqual({ down: 0, up: 0 });
   });
 });
+
+// Owner: an "i" beside the chip once the page is translated opens a card from behind the bar saying
+// where the page was translated from and how. A tap on the card, its chevron or outside closes it.
+describe('the translation info card', () => {
+  const { useDisplayPrefsStore } = require('@/lib/stores/display-prefs-store');
+  const openInfo = async () => act(async () => fireEvent.press(screen.getByTestId('browser-info')));
+
+  it('shows the i only once the page is translating or translated, never on the original', async () => {
+    await mount();
+    await waitFor(() => expect(view().props).not.toBeNull());
+    expect(screen.queryByTestId('browser-info')).toBeNull();
+    await state({ state: 'detecting', source: 'fr', target: 'en' });
+    expect(screen.queryByTestId('browser-info')).toBeNull();
+    await state({ state: 'translating', source: 'fr', target: 'en' });
+    expect(screen.getByTestId('browser-info').props.accessibilityLabel).toBe('About this translation');
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    expect(screen.getByTestId('browser-info')).toBeTruthy();
+  });
+
+  it('names the page language in the app language and says the phone keeps the page in device mode', async () => {
+    await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await openInfo();
+    expect(screen.getByText('Translated from French')).toBeTruthy();
+    expect(screen.getByTestId('browser-info-device').props.children).toBe('This page is translated on your phone. Nothing from it leaves your phone.');
+    expect(screen.getByText('Translations can make mistakes. Check the original for anything important.')).toBeTruthy();
+    expect(screen.getByTestId('browser-info-close').props.accessibilityLabel).toBe('Close');
+  });
+
+  it('says what goes to Private cloud in Best quality', async () => {
+    useBrowserSettingsStore.setState({ translationMode: 'hybrid' });
+    await mount();
+    await loadPage('https://pub.com/story', 'fr');
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await openInfo();
+    expect(screen.getByTestId('browser-info-cloud').props.children).toMatch(/^Your phone translates this page first\. .*Private cloud/);
+  });
+
+  it.each([
+    ['the card', 'browser-info-card'],
+    ['the chevron', 'browser-info-close'],
+    ['outside', 'browser-info-panel-scrim'],
+  ])('closes on a tap on %s', async (_w, id) => {
+    await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await openInfo();
+    expect(screen.getByTestId('browser-info-panel')).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByTestId(id)));
+    await waitFor(() => expect(screen.queryByTestId('browser-info-panel')).toBeNull());
+  });
+
+  it('opens the same drawer with motion allowed, and the ••• menu still opens and closes', async () => {
+    useDisplayPrefsStore.setState({ liteMode: false });
+    await mount();
+    await state({ state: 'done', source: 'fr', target: 'en' });
+    await openInfo();
+    expect(screen.getByTestId('browser-info-panel')).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-more')));
+    expect(screen.queryByTestId('browser-info-panel')).toBeNull();
+    expect(screen.getByTestId('browser-menu-reload')).toBeTruthy();
+    await act(async () => fireEvent.press(screen.getByTestId('browser-menu-scrim')));
+    await waitFor(() => expect(screen.queryByTestId('browser-menu')).toBeNull());
+  });
+});

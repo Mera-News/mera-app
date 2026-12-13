@@ -1,13 +1,17 @@
-// The top bar's expanding panel: attached under the bar, over the page, with the page dimmed
-// behind it. Tapping outside closes it. It fades in with a small rise; on Lite phones, fade only.
+// The top bar's drawer (owner): full width, it slides down from behind the bar (its top tucked under
+// the bar's rounded corners), over the page dimmed at 30%. Tapping outside closes it. Lite and Reduce
+// Motion fade instead. The ••• menu, the language list and the info card all use it.
 
 import { SHEET } from '@/components/custom/cards/sheet-metrics';
 import { Appear } from '@/components/ui/appear';
+import { appearIn, appearOut } from '@/components/ui/appear/presets';
+import { useMotionAllowed } from '@/lib/motion-gate';
 import { Text } from '@/components/ui/text';
 import { useColors } from '@/lib/theme/tokens';
 import { MaterialIcons } from '@expo/vector-icons';
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Animated, { Easing, SlideInUp, SlideOutUp } from 'react-native-reanimated';
 
 interface RowProps {
   testID: string;
@@ -67,31 +71,46 @@ export interface BrowserPanelProps {
   children: React.ReactNode;
 }
 
+/** The bar's and the drawer's bottom corner radius (owner). */
+export const BAR_RADIUS = 20;
+/** How far the drawer's top tucks under the bar's rounded bottom corners. */
+const PANEL_TUCK = BAR_RADIUS;
+const IN_MS = 300;
+const OUT_MS = 200;
+
 export const BrowserPanel: React.FC<BrowserPanelProps> = ({ open, top, onClose, closeLabel, testID, children }) => {
   const colors = useColors();
   const { height } = useWindowDimensions();
+  const moves = useMotionAllowed();
+  // Slides down from behind the bar (the bar is drawn above this layer); Lite and Reduce Motion fade.
+  const entering = moves ? SlideInUp.duration(IN_MS).easing(Easing.out(Easing.cubic)) : appearIn();
+  const exiting = moves ? SlideOutUp.duration(OUT_MS).easing(Easing.in(Easing.cubic)) : appearOut();
   return (
-    <View pointerEvents={open ? 'auto' : 'none'} style={{ position: 'absolute', top, left: 0, right: 0, bottom: 0 }}>
+    <View pointerEvents={open ? 'auto' : 'none'} style={{ position: 'absolute', top: top - PANEL_TUCK, left: 0, right: 0, bottom: 0, zIndex: 1, overflow: 'hidden' }}>
       <Appear show={open} style={StyleSheet.absoluteFill}>
-        <Pressable testID={`${testID}-scrim`} accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.45)' }]} />
+        <Pressable testID={`${testID}-scrim`} accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.3)' }]} />
       </Appear>
-      <Appear show={open}>
-        <View
+      {/* Its own wrapper: a modal view hides its siblings from screen readers, and the scrim's Dismiss must stay reachable. */}
+      <View pointerEvents="box-none">
+      {open ? (
+        <Animated.View
           testID={testID}
-          accessibilityViewIsModal={open}
+          accessibilityViewIsModal
+          entering={entering}
+          exiting={exiting}
           style={{
             maxHeight: height * 0.6,
-            backgroundColor: colors.surface,
-            borderBottomLeftRadius: SHEET.radius,
-            borderBottomRightRadius: SHEET.radius,
-            borderBottomWidth: StyleSheet.hairlineWidth,
-            borderColor: colors.line,
+            paddingTop: PANEL_TUCK,
+            backgroundColor: colors.surfaceRaised,
+            borderBottomLeftRadius: BAR_RADIUS,
+            borderBottomRightRadius: BAR_RADIUS,
             overflow: 'hidden',
           }}
         >
           <ScrollView bounces={false}>{children}</ScrollView>
-        </View>
-      </Appear>
+        </Animated.View>
+      ) : null}
+      </View>
     </View>
   );
 };
