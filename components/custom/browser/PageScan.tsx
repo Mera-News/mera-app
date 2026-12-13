@@ -1,22 +1,23 @@
-// The scanner line (owner): when a translation step lands, a thin info-blue line sweeps the visible
+// The scanner line (owner): when a translation step lands, a blue line sweeps the visible
 // page once, down when the page is translated, up when the cloud's sharper text lands. Drawn by the
 // app over the native view, never inside the page, and it takes no touches. The caller mounts it only
 // when motion is allowed (not in Lite, not under Reduce Motion).
 
-import { useColors } from '@/lib/theme/tokens';
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { Easing, runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-const LINE = 2;
-const TRAIL = 24;
-const SCAN_MS = 550;
+// Owner's values: fixed colours, the same in both themes, so the line reads over any page.
+const LINE = 4;
+const TRAIL = 68;
+const SCAN_MS = 700;
+const LINE_COLOR = '#2F8BFF';
+const TRAIL_COLOR = 'rgb(76,158,255)';
 
 export type ScanDirection = 'down' | 'up';
 
 const PageScan: React.FC<{ direction: ScanDirection; onDone: () => void }> = ({ direction, onDone }) => {
-  const colors = useColors();
   const [height, setHeight] = useState(0);
   const y = useSharedValue(0);
   const down = direction === 'down';
@@ -40,14 +41,15 @@ const PageScan: React.FC<{ direction: ScanDirection; onDone: () => void }> = ({ 
     <Svg width="100%" height={TRAIL}>
       <Defs>
         <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor={colors.info} stopOpacity={down ? 0 : 0.35} />
-          <Stop offset="1" stopColor={colors.info} stopOpacity={down ? 0.35 : 0} />
+          <Stop offset="0" stopColor={TRAIL_COLOR} stopOpacity={down ? 0 : 0.5} />
+          <Stop offset="0.5" stopColor={TRAIL_COLOR} stopOpacity={0.18} />
+          <Stop offset="1" stopColor={TRAIL_COLOR} stopOpacity={down ? 0.5 : 0} />
         </LinearGradient>
       </Defs>
       <Rect width="100%" height={TRAIL} fill={`url(#${id})`} />
     </Svg>
   );
-  const line = <View style={{ height: LINE, backgroundColor: colors.info }} />;
+  const line = <View style={{ height: LINE, backgroundColor: LINE_COLOR }} />;
 
   return (
     <View
