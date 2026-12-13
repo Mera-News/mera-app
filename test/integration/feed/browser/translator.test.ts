@@ -331,20 +331,20 @@ describe('translation mode on hydrate', () => {
     };
   };
 
-  it('defaults to cloud, and reset goes back to cloud', () => {
+  it('defaults to hybrid, and reset goes back to hybrid', () => {
     useBrowserSettingsStore.getState().reset();
-    expect(useBrowserSettingsStore.getState().translationMode).toBe('cloud');
+    expect(useBrowserSettingsStore.getState().translationMode).toBe('hybrid');
   });
 
-  it('moves a stored device with no marker to cloud, and sets the marker', async () => {
-    expect(await hydrateWith({ stored: 'device', marker: '' })).toEqual({ mode: 'cloud', row: 'cloud', marker: '1' });
+  it('moves a stored device with no marker to hybrid, and sets the marker', async () => {
+    expect(await hydrateWith({ stored: 'device', marker: '' })).toEqual({ mode: 'hybrid', row: 'hybrid', marker: '1' });
   });
 
   it('keeps device once the marker is set: a later On this phone sticks', async () => {
     expect(await hydrateWith({ stored: 'device', marker: '1' })).toEqual({ mode: 'device', row: 'device', marker: '1' });
   });
 
-  it('starts a never-set reader on cloud', async () => {
-    expect(await hydrateWith({ stored: '', marker: '' })).toEqual({ mode: 'cloud', row: 'cloud', marker: '1' });
+  it('starts a never-set reader on hybrid', async () => {
+    expect(await hydrateWith({ stored: '', marker: '' })).toEqual({ mode: 'hybrid', row: 'hybrid', marker: '1' });
   });
 });

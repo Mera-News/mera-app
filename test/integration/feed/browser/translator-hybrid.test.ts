@@ -97,6 +97,14 @@ describe('hybrid routing', () => {
     expect(await tr.translate(texts, 'de', 'en', roles)).toEqual(['C:h', 'C:a', 'C:o']);
   });
 
+  it('a body node the phone missed goes to the cloud as final; an other node it missed stays original', async () => {
+    ml.mockImplementation(async (t: string[]) => t.map((x) => (x === 'h' || x === 'o' ? null : `M:${x}`)));
+    const { tr } = make();
+    await tr.resolveSource(pg());
+    expect(await tr.translate(texts, 'de', 'en', roles)).toEqual(['C:h', { draft: 'M:a' }, null]);
+    expect(mockCloud.mock.calls.flatMap((c) => c[0])).toEqual(['h']);
+  });
+
   it('an unsupported pair goes to the cloud as final, other text included', async () => {
     (detectLanguage as jest.Mock).mockResolvedValue('xx');
     const { tr } = make();

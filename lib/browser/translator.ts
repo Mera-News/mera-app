@@ -253,8 +253,11 @@ export function createPageTranslator(o: {
         const ml = await translatePageBatch(texts, source, target, { epoch, mlkit: true });
         if (p !== page) return texts.map(() => null);
         // Article and headline text shows the phone's draft now and is sharpened by refine; the rest is final.
-        if (ml.some((x) => x !== null)) return ml.map((x, i) => (x !== null && roles[i] !== 'other' ? { draft: x } : x));
-        return viaCloud(all); // the whole batch was lost (a throw, or the pair's breaker): the cloud takes it as final
+        const lost = ml.every((x) => x === null); // a throw or the pair's breaker: the cloud takes every node as final
+        // A single node the phone missed stays original, unless it is body text: with no draft it goes to the cloud as final.
+        const cloudIdx = lost ? all : all.filter((i) => ml[i] === null && roles[i] !== 'other');
+        const sent = await viaCloud(cloudIdx);
+        return ml.map((x, i) => (x === null ? sent[i] : roles[i] !== 'other' ? { draft: x } : x));
       }
       // Still downloading: only body text goes out; everything else waits for retryUntranslated.
       return viaCloud(p.ml === 'downloading' ? all.filter((i) => roles[i] !== 'other') : all);
