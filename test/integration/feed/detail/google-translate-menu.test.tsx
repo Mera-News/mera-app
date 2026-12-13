@@ -1,10 +1,12 @@
 // The article page's ••• menu offers Read on Google Translate for an article in another language (owner),
-// except where the read block already shows it as a pill (a language this phone cannot translate).
+// except where the read block already shows it as a pill (a language this phone cannot translate, while pages
+// translate on the phone).
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { ArticleFeedbackPrompt } from '@/components/custom/ArticleFeedbackPrompt';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
 import { initI18nEn } from '@/test/helpers';
 import { newsArticle } from './seed';
 
@@ -45,6 +47,7 @@ beforeAll(initI18nEn);
 beforeEach(() => {
     jest.clearAllMocks();
     useAppLanguageStore.setState({ appLanguage: 'en' });
+    useBrowserSettingsStore.setState({ translationMode: 'cloud' });
 });
 
 it('offers it for an article in another language and opens Google Translate on the referred article', async () => {
@@ -57,9 +60,23 @@ it('offers it for an article in another language and opens Google Translate on t
     expect(url.searchParams.get('u')).toMatch(/^https:\/\/example\.com\/story\?.*utm_source=/);
 });
 
-// 'en': nothing to translate. 'pa': this phone cannot translate it, so the read block's pill already offers it.
-it.each(['en', 'pa'])('does not offer it for %p', async (lang) => {
-    await openMenu(lang);
+// 'en': nothing to translate.
+it('does not offer it for an article in the app language', async () => {
+    await openMenu('en');
+    await screen.findByTestId('card-action-track');
+    expect(screen.queryByTestId('menu-google-translate')).toBeNull();
+});
+
+// 'pa' has no phone model: in Private cloud there is no pill, so the menu offers it.
+it('offers it for a language the phone cannot translate when pages translate in Private cloud', async () => {
+    await openMenu('pa');
+    expect(await screen.findByTestId('menu-google-translate')).toBeTruthy();
+});
+
+// On the phone, the read block's pill already offers it.
+it('does not offer it for a language the phone cannot translate when pages translate on the phone', async () => {
+    useBrowserSettingsStore.setState({ translationMode: 'device' });
+    await openMenu('pa');
     await screen.findByTestId('card-action-track');
     expect(screen.queryByTestId('menu-google-translate')).toBeNull();
 });

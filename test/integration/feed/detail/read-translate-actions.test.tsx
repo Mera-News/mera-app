@@ -1,5 +1,5 @@
 // The read block: Read on <publication>, opened by the screen's handler, and Read on Google Translate
-// above it only for a language this phone cannot translate.
+// above it only for a language this phone cannot translate while pages translate on the phone.
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import ReadTranslateActions from '@/components/custom/news-detail/ReadTranslateActions';
@@ -9,6 +9,14 @@ import { initI18nEn } from '@/test/helpers';
 jest.mock('@/lib/stores/app-language-store', () => ({
     useAppLanguage: () => 'en',
     useAppLanguageStore: { getState: () => ({ appLanguage: 'en' }) },
+}));
+let mockBrowserMode: 'cloud' | 'device' = 'device';
+let mockProcessingMode = 'CLOUD';
+jest.mock('@/lib/stores/browser-settings-store', () => ({
+    useBrowserSettingsStore: (pick: (s: { translationMode: string }) => unknown) => pick({ translationMode: mockBrowserMode }),
+}));
+jest.mock('@/lib/stores/mera-protocol-store', () => ({
+    useMeraProtocolStore: (pick: (s: { processingMode: string }) => unknown) => pick({ processingMode: mockProcessingMode }),
 }));
 jest.mock('@/lib/stores/publication-display-store', () => ({ useDisplayPublication: (name: string) => name }));
 jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ type: 'cancel' })), WebBrowserPresentationStyle: { PAGE_SHEET: 'pageSheet' } }));
@@ -28,7 +36,11 @@ const mount = async (sourceLanguage: string | null) =>
 beforeAll(initI18nEn);
 
 describe('ReadTranslateActions', () => {
-    beforeEach(() => jest.clearAllMocks());
+    beforeEach(() => {
+        jest.clearAllMocks();
+        mockBrowserMode = 'device';
+        mockProcessingMode = 'CLOUD';
+    });
 
     it.each([null, 'de', 'en'])('shows only the publisher pill for language %p', async (lang) => {
         await mount(lang);
@@ -45,6 +57,21 @@ describe('ReadTranslateActions', () => {
             'Read on Google Translate, opens outside Mera',
             'Read on Example News',
         ]);
+    });
+
+    // Private cloud translates every language, so Google Translate stays in the ••• menu only (owner).
+    it.each(['pa', 'ml'])('shows only the green publisher pill for %p when pages translate in Private cloud', async (lang) => {
+        mockBrowserMode = 'cloud';
+        await mount(lang);
+        expect(screen.queryByTestId('detail-read-google-translate')).toBeNull();
+        expect(screen.getAllByRole('button').map((b) => b.props.accessibilityLabel)).toEqual(['Read on Example News']);
+    });
+
+    it('keeps the Google Translate pill when On this phone processing overrides Private cloud', async () => {
+        mockBrowserMode = 'cloud';
+        mockProcessingMode = 'ON_DEVICE';
+        await mount('pa');
+        expect(screen.getByTestId('detail-read-google-translate')).toBeTruthy();
     });
 
     it('opens Google Translate on the referred article in the app language, outside the in-app browser', async () => {

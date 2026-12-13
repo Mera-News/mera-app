@@ -4,6 +4,9 @@ import { pageNeedsTranslation } from '@/lib/browser/open-site';
 import { WEBSITE_URL } from '@/lib/config/branding';
 import { usePublicationReadingCriteria, type PublicationProfileKey } from '@/lib/publication-profile-service';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useBrowserSettingsStore } from '@/lib/stores/browser-settings-store';
+import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
+import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useColors } from '@/lib/theme/tokens';
 import { buildGoogleTranslateUrl, getArticleTranslationSupport } from '@/lib/translation-service';
 import { appendReferrer, openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
@@ -53,6 +56,22 @@ function titleCasePublication(name: string): string {
         .join(' ');
 }
 
+/** The browser translates pages in Private cloud: its setting says so and "On this phone" processing is off.
+ *  Both hooks are always called (the React Compiler forbids a short-circuited hook). */
+function usePagesTranslateInCloud(): boolean {
+    const mode = useBrowserSettingsStore((s) => s.translationMode);
+    const onDevice = useMeraProtocolStore((s) => s.processingMode === ProcessingMode.OnDevice);
+    return mode === 'cloud' && !onDevice;
+}
+
+/** A language the phone cannot translate, read in phone mode: only then does Google Translate get its own pill
+ *  (owner). In Private cloud the browser translates every language. */
+function useArticleTranslationStatus(sourceLanguage: string | null | undefined, appLanguage: string) {
+    const cloud = usePagesTranslateInCloud();
+    const status = getArticleTranslationSupport(sourceLanguage, appLanguage).status;
+    return cloud && status === 'not-translatable' ? 'translatable' : status;
+}
+
 /** The referrer goes on the article itself: Google carries the wrapped `u` through. */
 function openOnGoogleTranslate(articleUrl: string, appLanguage: string): void {
     void openInAppBrowser(buildGoogleTranslateUrl(appendReferrer(articleUrl), appLanguage)).catch(() => undefined); // no browser, or a second tap while one is open
@@ -66,9 +85,10 @@ function openOnGoogleTranslate(articleUrl: string, appLanguage: string): void {
 export function useGoogleTranslateMenuItem(articleUrl: string | null, sourceLanguage: string | null | undefined): ArticleMenuItem | null {
     const { t } = useTranslation();
     const appLanguage = useAppLanguage();
+    const status = useArticleTranslationStatus(sourceLanguage, appLanguage);
     return useMemo(() => {
         if (!articleUrl || !pageNeedsTranslation(sourceLanguage)) return null;
-        if (getArticleTranslationSupport(sourceLanguage, appLanguage).status === 'not-translatable') return null;
+        if (status === 'not-translatable') return null;
         return {
             key: 'google-translate',
             label: t('articleDetail.readOnGoogleTranslate'),
@@ -77,7 +97,7 @@ export function useGoogleTranslateMenuItem(articleUrl: string | null, sourceLang
             testID: 'menu-google-translate',
             run: () => openOnGoogleTranslate(articleUrl, appLanguage),
         };
-    }, [articleUrl, sourceLanguage, appLanguage, t]);
+    }, [articleUrl, sourceLanguage, appLanguage, status, t]);
 }
 
 interface ReadTranslateActionsProps {
@@ -104,7 +124,7 @@ interface ReadTranslateActionsProps {
  * `onOpenUrl` opens the in-app browser, which translates the page on the phone
  * when the article is in another language. The pill is green when the reader
  * can read it (same language, or this phone translates it), else the ink outline.
- * When this phone cannot translate the article's language (owner), a green
+ * When this phone cannot translate the article's language and pages translate on the phone (owner), a green
  * "Read on Google Translate" pill sits above it, opened in the system browser
  * view so Google's page never enters a site's container. Under them, a line
  * warns when the reading check found the site translates badly and the article
@@ -124,7 +144,7 @@ const ReadTranslateActions: React.FC<ReadTranslateActionsProps> = ({
     const colors = useColors();
     const appLanguage = useAppLanguage();
 
-    const support = getArticleTranslationSupport(sourceLanguage, appLanguage);
+    const support = { status: useArticleTranslationStatus(sourceLanguage, appLanguage) };
     // Display only: the publication in the app language when known. The
     // visit `onOpenUrl` records is keyed by the screen's raw name, not this.
     const publicationShown = useDisplayPublication(publicationName?.trim() ?? '');
