@@ -1,6 +1,6 @@
 // The page translator: which language a page is in, and why a page is left alone.
 import { Platform } from 'react-native';
-import { CLOUD_CALL_CHARS, CLOUD_CALL_MS, CLOUD_CALLS_AT_ONCE, CLOUD_NODES_PER_PAGE, CLOUD_REPLY_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
+import { CLOUD_CALL_CHARS, CLOUD_SINGLE_CHARS, CLOUD_CALL_MS, CLOUD_CALLS_AT_ONCE, CLOUD_NODES_PER_PAGE, CLOUD_REPLY_MS, createPageTranslator, endPageTranslation, type TranslatorNote } from '@/lib/browser/translator';
 import { langPackStatus, detectLanguage } from '@/lib/lang-packs';
 import { translatePageBatch } from '@/lib/translation-service';
 
@@ -211,6 +211,20 @@ describe('cloud mode', () => {
     expect(await tr.translate([para('a'), para('a'), para('b'), para('c')], 'de', 'en', [])).toEqual(['C1500', 'C1500', null, 'C1500']);
     expect(mockCloud.mock.calls.map((c) => c[0].length)).toEqual([1, 1, 1, 1]);
     expect(CLOUD_CALL_CHARS).toBeLessThan(3000);
+  });
+
+  it('sends a batch up to CLOUD_SINGLE_CHARS as one call, and cuts a longer one into even pieces', async () => {
+    const { tr } = cloud();
+    await tr.resolveSource(page({ declaredLanguage: 'de' }));
+    mockCloud.mockImplementation(async (t: string[]) => t.map((x) => `C${x.length}`));
+    const short = Array.from({ length: 25 }, () => 'x'.repeat(100)); // 2,500 chars, 25 items
+    await tr.translate(short, 'de', 'en', []);
+    expect(mockCloud.mock.calls.map((c) => c[0].length)).toEqual([25]);
+    mockCloud.mockClear();
+    const long = Array.from({ length: 26 }, () => 'x'.repeat(100)); // 2,600 chars: two pieces of 1,300
+    await tr.translate(long, 'de', 'en', []);
+    expect(mockCloud.mock.calls.map((c) => c[0].length)).toEqual([13, 13]);
+    expect(CLOUD_SINGLE_CHARS).toBe(2500);
   });
 
   it('closing the browser aborts a batch still out, which then answers nulls silently', async () => {

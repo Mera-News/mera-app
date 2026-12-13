@@ -33,8 +33,10 @@ export const CLOUD_NODES_PER_PAGE = 400;
 export const CLOUD_CALL_MS = 20_000;
 /** A whole walker batch (several calls): the module must get its reply inside its 60 s window. */
 export const CLOUD_REPLY_MS = 50_000;
-/** One cloud call's share of a batch, under the client's 40 items / 4000 chars: the model's time grows with
- *  its output, so half-size calls run side by side answer a batch in about half the time (owner: lazy load). */
+/** A batch up to this many chars goes as one call. Measured on Qwen4: about 0.8 s plus 1.4 s per 1,000 chars,
+ *  and the limiter starts each further call about 1 s later, so a split pays only past here (owner). */
+export const CLOUD_SINGLE_CHARS = 2500;
+/** A longer batch is cut into even calls of at most this many chars and items, run side by side. */
 export const CLOUD_CALL_ITEMS = 20;
 export const CLOUD_CALL_CHARS = 2000;
 /** Cloud calls in flight per page, across its batches. Each call's timer starts when it gets a place, so a
@@ -196,7 +198,13 @@ export function createPageTranslator(o: {
     let timedOut = false;
     try {
       const c = cloudClient();
-      const parts = chunksFor(take, Math.min(CLOUD_CALL_ITEMS, c.TRANSLATE_MAX_ITEMS), Math.min(CLOUD_CALL_CHARS, c.TRANSLATE_MAX_CHARS));
+      const total = take.reduce((n, t) => n + t.length, 0);
+      // Even pieces: the batch waits for its slowest call.
+      const pieceChars = Math.ceil(total / Math.ceil(total / CLOUD_CALL_CHARS));
+      const parts =
+        total <= CLOUD_SINGLE_CHARS
+          ? chunksFor(take, c.TRANSLATE_MAX_ITEMS, c.TRANSLATE_MAX_CHARS)
+          : chunksFor(take, Math.min(CLOUD_CALL_ITEMS, c.TRANSLATE_MAX_ITEMS), Math.min(pieceChars, c.TRANSLATE_MAX_CHARS));
       const answers = await Promise.all(
         parts.map(async (part): Promise<{ out: (string | null)[]; ok: boolean; err?: unknown }> => {
           const lostPart = { out: part.map(() => null), ok: false };
