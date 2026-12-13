@@ -21,6 +21,7 @@ import { normalizeTopicText } from '@/lib/database/services/topic-service';
 import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 import { makeFollowStorySubject } from '@/lib/news-harness/follow-story';
 import { deleteTrackedStoryById, trackStoryWithProposal } from '@/lib/tracking/track-actions';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 
 import { kickOnboardingFeedSync } from './background';
 import { countryFactStatement, isCountryRow } from './progress';
@@ -100,8 +101,10 @@ export async function followOnboardingStory(scope: {
     searchText: string;
 }): Promise<'followed' | 'already' | 'skipped'> {
     if (await findFollowed(scope.searchText)) return 'already';
-    // trackStoryWithProposal starts the follow's feed sync itself.
-    return trackStoryWithProposal(makeFollowStorySubject() as FeedbackSubject, scope);
+    // trackStoryWithProposal starts the follow's feed sync itself. The label is written in the
+    // app language (the follow prompt asks for it), so an English one needs no conversion.
+    const labelLanguage = useAppLanguageStore.getState().appLanguage;
+    return trackStoryWithProposal(makeFollowStorySubject() as FeedbackSubject, { ...scope, labelLanguage });
 }
 
 /** The id of the active followed story for this search text, if any (a page records which it holds). */

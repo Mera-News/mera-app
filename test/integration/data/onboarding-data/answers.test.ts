@@ -18,6 +18,8 @@ import {
     writeOnboardingStep,
 } from '@/lib/onboarding-data/progress';
 import { AppScheduler } from '@/lib/scheduler/AppScheduler';
+import { useAppLanguageStore } from '@/lib/stores/app-language-store';
+import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
 
 const STEPS = ['country', 'follow', 'facts'] as const;
@@ -95,6 +97,17 @@ describe('follow', () => {
         expect(await unfollowOnboardingStory('Dutch general election')).toBe(true);
         expect((await counts()).follows).toBe(0);
         expect(await getActiveTopics()).toEqual([]);
+    });
+
+    it('stamps the label with the app language it was written in', async () => {
+        useAppLanguageStore.setState({ appLanguage: 'hi' });
+        try {
+            expect(await followOnboardingStory({ label: 'असम की बाढ़', searchText: 'Assam floods' })).toBe('followed');
+            const [story] = await firstValueFrom(observeActiveStories());
+            expect([story.llmHeadline, story.labelLanguage]).toEqual(['असम की बाढ़', 'hi']);
+        } finally {
+            useAppLanguageStore.setState({ appLanguage: 'en' });
+        }
     });
 });
 
