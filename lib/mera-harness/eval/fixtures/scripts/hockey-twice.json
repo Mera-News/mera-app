@@ -1,0 +1,21 @@
+{
+  "id": "hockey-twice",
+  "cohort": "fact-topics",
+  "note": "Owner report (2026-12-15): 'I'm a hockey player' sent twice showed no reply either time. Diagnostic: what each turn stages and says.",
+  "persona": {
+    "facts": [
+      {
+        "id": "job",
+        "statement": "Works as a heart surgeon",
+        "questionnaireAttribute": "profession: job role and industry",
+        "kind": "profession"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    { "index": 0, "user": "I'm a hockey player", "expect": { "tools": [] } },
+    { "index": 1, "user": "I'm a hockey player", "expect": { "tools": [] } }
+  ]
+}

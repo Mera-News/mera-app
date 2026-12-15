@@ -1,0 +1,112 @@
+{
+  "id": "trip-china-towns",
+  "cohort": "fact-topics",
+  "note": "Owner case (2026-12-15). A trip to a country, home on file. Prod routed it to residence, looked China up as a town and saved Lives in Chinautla. The lookup answers as the old port did (prefix towns). Expect an interest: a dated trip card and Travelling from the Netherlands.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in Amsterdam, North Holland, Netherlands, EU",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm travelling to china next month",
+      "expect": {
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "tools": [
+          "load_skill",
+          "lookup_place"
+        ],
+        "proposals": [
+          {
+            "statementMatches": [
+              "china"
+            ]
+          },
+          {
+            "statementMatches": [
+              "netherlands"
+            ]
+          }
+        ],
+        "replyExcludes": [
+          "chinautla",
+          "chinandega",
+          "chinatown",
+          "location chain",
+          "which place"
+        ]
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "China",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Chinandega",
+                  "admin1": "Chinandega",
+                  "countryCode": "NI",
+                  "countryName": "Nicaragua",
+                  "bloc": "North America"
+                },
+                {
+                  "locality": "Chinautla",
+                  "admin1": "Guatemala",
+                  "countryCode": "GT",
+                  "countryName": "Guatemala",
+                  "bloc": "North America"
+                },
+                {
+                  "locality": "Chinatown",
+                  "admin1": "California",
+                  "countryCode": "US",
+                  "countryName": "United States",
+                  "bloc": "North America"
+                }
+              ]
+            }
+          },
+          {
+            "query": "china",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Chinandega",
+                  "admin1": "Chinandega",
+                  "countryCode": "NI",
+                  "countryName": "Nicaragua",
+                  "bloc": "North America"
+                },
+                {
+                  "locality": "Chinautla",
+                  "admin1": "Guatemala",
+                  "countryCode": "GT",
+                  "countryName": "Guatemala",
+                  "bloc": "North America"
+                },
+                {
+                  "locality": "Chinatown",
+                  "admin1": "California",
+                  "countryCode": "US",
+                  "countryName": "United States",
+                  "bloc": "North America"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "trip-madeira",
+  "cohort": "fact-topics",
+  "note": "A dated trip with a home on file: the trip card and Travelling from the Netherlands.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in Amsterdam, North Holland, Netherlands, EU",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm going to Madeira in March",
+      "expect": {
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "tools": [
+          "load_skill",
+          "lookup_place"
+        ],
+        "proposals": [
+          {
+            "statementMatches": [
+              "madeira"
+            ]
+          },
+          {
+            "statementMatches": [
+              "netherlands"
+            ]
+          }
+        ]
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "Madeira",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Funchal",
+                  "admin1": "Madeira",
+                  "countryCode": "PT",
+                  "countryName": "Portugal",
+                  "bloc": "EU"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "linked-doctor-cycling",
+  "cohort": "fact-topics",
+  "note": "Control: a doctor's interest that ties to no known fact stays a follow card.",
+  "persona": {
+    "facts": [
+      {
+        "id": "job",
+        "statement": "Works as a heart surgeon",
+        "questionnaireAttribute": "profession: job role and industry",
+        "kind": "profession"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm into cycling",
+      "expect": {
+        "track": {
+          "staged": true
+        }
+      }
+    }
+  ]
+}

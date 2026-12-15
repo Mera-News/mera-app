@@ -72,8 +72,8 @@ const DIRECT: Readonly<Record<string, MeraPageKey>> = {
   activity: 'profile',
 };
 
-/** Pages whose chat edits facts: their close may owe the combination topic
- *  pass, which only runs for `origin: 'profile'` (ux2 F2). */
+/** Pages whose chat edits facts, marked `origin: 'profile'`. The combination
+ *  topic pass no longer reads it: every persona chat's close may owe one. */
 const FACT_EDITING: ReadonlySet<MeraPageKey> = new Set([
   'profile',
   'facts',

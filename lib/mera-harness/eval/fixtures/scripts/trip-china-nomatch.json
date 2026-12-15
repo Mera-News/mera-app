@@ -1,0 +1,61 @@
+{
+  "id": "trip-china-nomatch",
+  "cohort": "fact-topics",
+  "note": "As trip-china-towns, with the lookup answering as the fixed port does: a country name is no_match.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in Amsterdam, North Holland, Netherlands, EU",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm travelling to china next month",
+      "expect": {
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "tools": [
+          "load_skill",
+          "lookup_place"
+        ],
+        "proposals": [
+          {
+            "statementMatches": [
+              "china"
+            ]
+          },
+          {
+            "statementMatches": [
+              "netherlands"
+            ]
+          }
+        ],
+        "replyExcludes": [
+          "chinautla",
+          "chinandega",
+          "chinatown",
+          "location chain",
+          "which place"
+        ]
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "China",
+            "returns": {
+              "status": "no_match",
+              "query": "China"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

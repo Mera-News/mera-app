@@ -1,0 +1,37 @@
+{
+  "id": "linked-doctor-ai",
+  "cohort": "fact-topics",
+  "note": "Owner case (2026-12-15). A doctor says they are interested in AI. It ties to the profession on file, so it is a stake: a fact naming the link, no follow card.",
+  "persona": {
+    "facts": [
+      {
+        "id": "job",
+        "statement": "Works as a heart surgeon",
+        "questionnaireAttribute": "profession: job role and industry",
+        "kind": "profession"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm interested in AI",
+      "expect": {
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "track": {
+          "staged": false
+        },
+        "proposals": [
+          {
+            "statementMatches": [
+              "ai"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
