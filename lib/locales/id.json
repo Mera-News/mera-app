@@ -781,7 +781,12 @@
     "tryingAgain": "Mencoba lagi",
     "factRemovedLine": "Saya menghapus {{facts}} karena tidak menemukan topik berita. Apa yang ingin Anda simpan sebagai gantinya?",
     "turnInterrupted": "Balasan Mera berhenti saat Anda keluar dari aplikasi.",
-    "replyUnfinished": "Belum selesai"
+    "replyUnfinished": "Belum selesai",
+    "tripWhen": "Kapan kamu akan pergi?",
+    "tripHow": "Naik apa kamu ke sana?",
+    "tripFlight": "Pesawat",
+    "tripTrain": "Kereta",
+    "tripCar": "Mobil"
   },
   "personaChat": {
     "introMessage": "Halo, saya Mera.\n\nCeritakan tentang hidup Anda: di mana Anda tinggal, apa pekerjaan Anda, siapa yang Anda pedulikan. Saya akan mencari berita yang berdampak pada Anda. Hal lain yang Anda suka bisa kita ikuti sebagai cerita.\n\nBagikan sebanyak atau sesedikit yang Anda mau. Apa yang Anda sampaikan tetap di ponsel ini. Tidak ada orang lain yang bisa mengakses data Anda selain Anda."

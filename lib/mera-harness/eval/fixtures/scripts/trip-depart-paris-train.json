@@ -1,0 +1,70 @@
+{
+  "id": "trip-depart-paris-train",
+  "cohort": "fact-topics",
+  "note": "London home, a dated trip that says how: the trip and 'Taking the train from London to Paris, next week', no question.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in London",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence",
+        "placeParts": [
+          {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        ]
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm going to Paris next week by train",
+      "expect": {
+        "tools": [
+          "load_skill",
+          "lookup_place"
+        ],
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "proposals": [
+          {
+            "statementMatches": [
+              "paris",
+              "next week"
+            ]
+          },
+          {
+            "statementMatches": [
+              "taking the train from london to paris",
+              "next week"
+            ]
+          }
+        ]
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "Paris",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Paris",
+                  "admin1": "Île-de-France",
+                  "countryCode": "FR",
+                  "countryName": "France",
+                  "bloc": "EU"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

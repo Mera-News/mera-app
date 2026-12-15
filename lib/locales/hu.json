@@ -1237,7 +1237,12 @@
     "tryingAgain": "Újrapróbálkozás",
     "factRemovedLine": "Eltávolítottam a következőt: {{facts}}, mert nem találtam hozzá hírtémákat. Mit mentsek helyette?",
     "turnInterrupted": "A Mera válasza megszakadt, amikor kiléptél az alkalmazásból.",
-    "replyUnfinished": "Nem fejeződött be"
+    "replyUnfinished": "Nem fejeződött be",
+    "tripWhen": "Mikor utazol?",
+    "tripHow": "Hogyan jutsz el oda?",
+    "tripFlight": "Repülő",
+    "tripTrain": "Vonat",
+    "tripCar": "Autó"
   },
   "personaChat": {
     "introMessage": "Szia, Mera vagyok.\n\nMesélj az életedről: hol élsz, mivel foglalkozol, kikre figyelsz. Megkeresem a híreket, amelyek érintenek. Bármi mást is követhetünk történetekként.\n\nAnnyit osszál meg, amennyit szeretnél. Amit elmondasz, ezen a telefonon marad. Az adataidhoz a te kivételeddel senki nem fér hozzá."

@@ -1237,7 +1237,12 @@
     "tryingAgain": "Yritetään uudelleen",
     "factRemovedLine": "Poistin tiedon {{facts}}, koska en löytänyt uutisaiheita. Mitä haluaisit minun tallentavan sen sijaan?",
     "turnInterrupted": "Meran vastaus pysähtyi, kun poistuit sovelluksesta.",
-    "replyUnfinished": "Ei valmis"
+    "replyUnfinished": "Ei valmis",
+    "tripWhen": "Milloin olet lähdössä matkalle?",
+    "tripHow": "Millä tavalla matkustat perille?",
+    "tripFlight": "Lento",
+    "tripTrain": "Juna",
+    "tripCar": "Auto"
   },
   "personaChat": {
     "introMessage": "Hei, olen Mera.\n\nKerro elämästäsi: missä asut, mitä teet ja keistä välität. Etsin uutiset, jotka koskevat sinua. Muut asiat, joista haluat kuulla, voin seurata juttuina.\n\nKerro niin paljon tai vähän kuin haluat. Kertomasi pysyy tässä puhelimessa. Sinun lisäksesi kukaan ei pääse käsiksi tietoihisi."

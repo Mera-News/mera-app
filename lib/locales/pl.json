@@ -859,7 +859,12 @@
     "tryingAgain": "Próbuję ponownie",
     "factRemovedLine": "Usunęłam {{facts}}, bo nie znalazłam tematów z wiadomości. Co wolisz, żebym zapisała zamiast tego?",
     "turnInterrupted": "Odpowiedź Mery została przerwana, gdy opuszczono aplikację.",
-    "replyUnfinished": "Nie ukończono"
+    "replyUnfinished": "Nie ukończono",
+    "tripWhen": "Kiedy wyjeżdżasz?",
+    "tripHow": "Jak tam dojedziesz?",
+    "tripFlight": "Samolot",
+    "tripTrain": "Pociąg",
+    "tripCar": "Samochód"
   },
   "personaChat": {
     "introMessage": "Cześć, jestem Mera.\n\nOpowiedz mi o swoim życiu: gdzie mieszkasz, co robisz, na kim Ci zależy. Znajdę wiadomości, które na Ciebie wpływają. Wszystko, co jeszcze chcesz, możemy śledzić jako historie.\n\nPodziel się tyle, ile chcesz. To, co mi powiesz, zostaje na tym telefonie. Poza Tobą nikt nie ma dostępu do Twoich danych."

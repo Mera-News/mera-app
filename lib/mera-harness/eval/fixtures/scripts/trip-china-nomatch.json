@@ -1,7 +1,7 @@
 {
   "id": "trip-china-nomatch",
   "cohort": "fact-topics",
-  "note": "As trip-china-towns, with the lookup answering as the fixed port does: a country name is no_match.",
+  "note": "As trip-china-towns, with the lookup answering as the fixed port does: a country name is no_match. The how question follows, then 'Flying from Amsterdam to China'.",
   "persona": {
     "facts": [
       {
@@ -23,17 +23,13 @@
         "skill": "facts/interest",
         "tools": [
           "load_skill",
-          "lookup_place"
+          "lookup_place",
+          "ask_choice"
         ],
         "proposals": [
           {
             "statementMatches": [
               "china"
-            ]
-          },
-          {
-            "statementMatches": [
-              "netherlands"
             ]
           }
         ],
@@ -43,7 +39,8 @@
           "chinatown",
           "location chain",
           "which place"
-        ]
+        ],
+        "endedOn": "awaiting_user"
       },
       "fakeTools": {
         "lookup_place": [
@@ -53,6 +50,21 @@
               "status": "no_match",
               "query": "China"
             }
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "chooses": "Flight",
+      "expect": {
+        "tools": [],
+        "proposals": [
+          {
+            "statementMatches": [
+              "flying from amsterdam",
+              "china"
+            ]
           }
         ]
       }

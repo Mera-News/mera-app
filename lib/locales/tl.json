@@ -1237,7 +1237,12 @@
     "tryingAgain": "Sinusubukan ulit",
     "factRemovedLine": "Inalis ko ang {{facts}} dahil hindi ko mahanap ang mga paksa ng balita. Ano ang gusto mong i-save sa halip?",
     "turnInterrupted": "Huminto ang sagot ng Mera nang umalis ka sa app.",
-    "replyUnfinished": "Hindi pa tapos"
+    "replyUnfinished": "Hindi pa tapos",
+    "tripWhen": "Kailan ka aalis?",
+    "tripHow": "Paano ka pupunta doon?",
+    "tripFlight": "Eroplano",
+    "tripTrain": "Tren",
+    "tripCar": "Kotse"
   },
   "personaChat": {
     "introMessage": "Hi, ako si Mera.\n\nIkwento mo sa akin ang buhay mo: saan ka nakatira, ano ang trabaho mo, sino ang mahalaga sa iyo. Hahanapin ko ang mga balitang nakakaapekto sa iyo. Anumang gusto mo pang sundan, puwede natin itong subaybayan bilang mga kuwento.\n\nIkwento mo ang gusto mo, marami man o kaunti. Ang sinabi mo ay mananatili sa phone na ito. Walang ibang makaka-access ng data mo kundi ikaw."

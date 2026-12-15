@@ -1241,7 +1241,12 @@
     "tryingAgain": "Trying again",
     "factRemovedLine": "I removed {{facts}} because I couldn't find news topics. What would you like me to save instead?",
     "turnInterrupted": "Mera's reply stopped when you left the app.",
-    "replyUnfinished": "Not finished"
+    "replyUnfinished": "Not finished",
+    "tripWhen": "When are you going?",
+    "tripHow": "How are you getting there?",
+    "tripFlight": "Flight",
+    "tripTrain": "Train",
+    "tripCar": "Car"
   },
   "personaChat": {
     "introMessage": "Hi, I'm Mera.\n\nTell me about your life: where you live, what you do, who you care about. I'll find the news that affects you. Anything else you like, we can follow as stories.\n\nShare as much or as little as you like. What you tell me stays on this phone. No one has access to your data except you."

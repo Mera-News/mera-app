@@ -799,7 +799,12 @@
     "tryingAgain": "Tekrar deneniyor",
     "factRemovedLine": "Haber konusu bulamadığım için şunları kaldırdım: {{facts}}. Bunun yerine ne kaydetmemi istersin?",
     "turnInterrupted": "Uygulamadan çıktığınızda Mera'nın yanıtı durdu.",
-    "replyUnfinished": "Tamamlanmadı"
+    "replyUnfinished": "Tamamlanmadı",
+    "tripWhen": "Ne zaman gidiyorsun?",
+    "tripHow": "Oraya nasıl gidiyorsun?",
+    "tripFlight": "Uçak",
+    "tripTrain": "Tren",
+    "tripCar": "Araba"
   },
   "personaChat": {
     "introMessage": "Merhaba, ben Mera.\n\nHayatınızı anlatın: nerede yaşıyorsunuz, ne iş yapıyorsunuz, kimleri önemsiyorsunuz. Sizi ilgilendiren haberleri bulacağım. Başka istediğiniz her şeyi hikâye olarak takip edebiliriz.\n\nİstediğiniz kadar ya da az paylaşın. Bana anlattıklarınız bu telefonda kalır. Verilerinize sizden başka kimse erişemez."

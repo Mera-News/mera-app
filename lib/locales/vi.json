@@ -783,7 +783,12 @@
     "tryingAgain": "Đang thử lại",
     "factRemovedLine": "Mình đã xóa {{facts}} vì không tìm thấy chủ đề tin tức nào. Bạn muốn mình lưu gì thay vào đó?",
     "turnInterrupted": "Câu trả lời của Mera đã dừng khi bạn rời ứng dụng.",
-    "replyUnfinished": "Chưa xong"
+    "replyUnfinished": "Chưa xong",
+    "tripWhen": "Bạn đi khi nào?",
+    "tripHow": "Bạn đi bằng gì?",
+    "tripFlight": "Máy bay",
+    "tripTrain": "Tàu hỏa",
+    "tripCar": "Ô tô"
   },
   "personaChat": {
     "introMessage": "Chào bạn, mình là Mera.\n\nKể cho mình nghe về cuộc sống của bạn: bạn sống ở đâu, làm gì, quan tâm đến ai. Mình sẽ tìm các tin tức ảnh hưởng đến bạn. Bất cứ điều gì khác bạn thích, chúng ta có thể theo dõi như những câu chuyện.\n\nBạn chia sẻ nhiều hay ít tùy ý. Những gì bạn kể sẽ ở lại trên điện thoại này. Không ai ngoài chính bạn có quyền truy cập dữ liệu của bạn."

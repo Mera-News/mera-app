@@ -1,0 +1,93 @@
+{
+  "id": "trip-depart-undated-amsterdam",
+  "cohort": "fact-topics",
+  "note": "London home, a trip with no time: the loop asks when (one line, no card), then how (chips), then the trip and the narrowed departure.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in London",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence",
+        "placeParts": [
+          {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        ]
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm travelling to Amsterdam",
+      "expect": {
+        "tools": [
+          "load_skill",
+          "lookup_place"
+        ],
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "noOffer": true,
+        "replyMatches": [
+          "when"
+        ]
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "Amsterdam",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Amsterdam",
+                  "admin1": "North Holland",
+                  "countryCode": "NL",
+                  "countryName": "Netherlands",
+                  "bloc": "EU"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "user": "next week",
+      "expect": {
+        "tools": [
+          "ask_choice"
+        ],
+        "proposals": [
+          {
+            "statementMatches": [
+              "amsterdam",
+              "next week"
+            ]
+          }
+        ],
+        "endedOn": "awaiting_user"
+      }
+    },
+    {
+      "index": 2,
+      "chooses": "Flight",
+      "expect": {
+        "tools": [],
+        "proposals": [
+          {
+            "statementMatches": [
+              "flying from london to amsterdam",
+              "next week"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

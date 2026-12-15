@@ -1275,7 +1275,12 @@
     "tryingAgain": "Intentándoo de novo",
     "factRemovedLine": "Eliminei {{facts}} porque non atopei temas de noticias. Que queres que garde no seu lugar?",
     "turnInterrupted": "A resposta de Mera parou cando saíches da app.",
-    "replyUnfinished": "Sen rematar"
+    "replyUnfinished": "Sen rematar",
+    "tripWhen": "Cando vas marchar?",
+    "tripHow": "Como vas chegar ata alí?",
+    "tripFlight": "Voo",
+    "tripTrain": "Tren",
+    "tripCar": "Coche"
   },
   "personaChat": {
     "introMessage": "Ola, son Mera.\n\nFálame da túa vida: onde vives, a que te dedicas, a quen queres. Atoparei as noticias que te afectan. Calquera outra cousa que queiras seguir, podemos seguila como historias.\n\nComparte todo o que queiras ou moi pouco. O que me contes queda neste teléfono. Ninguén ten acceso aos teus datos salvo ti."

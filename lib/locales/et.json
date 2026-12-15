@@ -1237,7 +1237,12 @@
     "tryingAgain": "Proovin uuesti",
     "factRemovedLine": "Eemaldasin {{facts}}, sest ei leidnud uudisteemasid. Mida ma selle asemel salvestan?",
     "turnInterrupted": "Mera vastus peatus, kui lahkusid rakendusest.",
-    "replyUnfinished": "Pole lõpetatud"
+    "replyUnfinished": "Pole lõpetatud",
+    "tripWhen": "Millal sa lähed?",
+    "tripHow": "Kuidas sa sinna jõuad?",
+    "tripFlight": "Lend",
+    "tripTrain": "Rong",
+    "tripCar": "Auto"
   },
   "personaChat": {
     "introMessage": "Tere, mina olen Mera.\n\nRäägi mulle oma elust: kus elad, mida teed, kellest hoolid. Leian uudised, mis sind puudutavad. Kõike muud, mis sind huvitab, saame jälgida lugudena.\n\nJaga nii palju või vähe, kui soovid. See, mida mulle räägid, jääb sellele telefonile. Peale sinu pole kellelgi juurdepääsu sinu andmetele."

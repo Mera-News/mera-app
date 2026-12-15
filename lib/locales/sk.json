@@ -1313,7 +1313,12 @@
     "tryingAgain": "Skúšam znova",
     "factRemovedLine": "Odstránila som {{facts}}, pretože som nenašla témy správ. Čo mám namiesto toho uložiť?",
     "turnInterrupted": "Odpoveď Mera sa zastavila, keď ste opustili aplikáciu.",
-    "replyUnfinished": "Nedokončené"
+    "replyUnfinished": "Nedokončené",
+    "tripWhen": "Kedy idete?",
+    "tripHow": "Akým spôsobom tam cestujete?",
+    "tripFlight": "Lietadlo",
+    "tripTrain": "Vlak",
+    "tripCar": "Auto"
   },
   "personaChat": {
     "introMessage": "Ahoj, ja som Mera.\n\nPovedzte mi niečo o svojom živote: kde bývate, čím sa živíte, na kom vám záleží. Nájdem správy, ktoré sa vás týkajú. Čokoľvek iné, čo vás zaujíma, môžeme sledovať ako príbehy.\n\nPodeľte sa s tým, koľko chcete. To, čo mi poviete, zostane v tomto telefóne. K vašim údajom nemá prístup nikto okrem vás."

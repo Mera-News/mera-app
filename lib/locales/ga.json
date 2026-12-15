@@ -1351,7 +1351,12 @@
     "tryingAgain": "Ag triail arís",
     "factRemovedLine": "Bhain mé {{facts}} de mar ní raibh mé in ann topaicí nuachta a fháil. Cad ba mhaith leat a shábháil ina ionad?",
     "turnInterrupted": "Stop freagra Mera nuair a d'fhág tú an aip.",
-    "replyUnfinished": "Gan críochnú"
+    "replyUnfinished": "Gan críochnú",
+    "tripWhen": "Cathain a théann tú?",
+    "tripHow": "Conas a théann tú ann?",
+    "tripFlight": "Eitilt",
+    "tripTrain": "Traein",
+    "tripCar": "Carr"
   },
   "personaChat": {
     "introMessage": "Dia duit, is mise Mera.\n\nInis dom faoi do shaol: cá bhfuil tú i do chónaí, cad a dhéanann tú, cé na daoine a bhfuil cúram ort fúthu. Gheobhaidh mé na nuacht a bhaineann leatsa. Rud ar bith eile is maith leat, is féidir linn iad a leanúint mar scéalta.\n\nRoinn an oiread nó an oiread is mian leat. Fanann an rud a inseoidh tú ar an bhfón seo. Níl rochtain ag aon duine ar do shonraí ach tusa."

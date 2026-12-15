@@ -1,0 +1,85 @@
+{
+  "id": "trip-depart-ignore-how",
+  "cohort": "fact-topics",
+  "note": "London home, the reader ignores the how question and moves on to jazz (which the model may route to a follow card): the next turn still offers 'Travelling from London to Amsterdam, next week'.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in London",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence",
+        "placeParts": [
+          {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        ]
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm travelling to Amsterdam next week",
+      "expect": {
+        "tools": [
+          "load_skill",
+          "lookup_place",
+          "ask_choice"
+        ],
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "proposals": [
+          {
+            "statementMatches": [
+              "amsterdam",
+              "next week"
+            ]
+          }
+        ],
+        "endedOn": "awaiting_user"
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "Amsterdam",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Amsterdam",
+                  "admin1": "North Holland",
+                  "countryCode": "NL",
+                  "countryName": "Netherlands",
+                  "bloc": "EU"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "user": "I also love jazz",
+      "expect": {
+        "tools": [
+          "load_skill"
+        ],
+        "proposals": [
+          {
+            "statementMatches": [
+              "travelling from london to amsterdam",
+              "next week"
+            ]
+          }
+        ],
+        "routeKind": "interest",
+        "skill": "facts/interest"
+      }
+    }
+  ]
+}

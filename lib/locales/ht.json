@@ -1237,7 +1237,12 @@
     "tryingAgain": "Ap eseye ankò",
     "factRemovedLine": "Mwen retire {{facts}} paske mwen pa t jwenn sijè nouvèl. Kisa ou ta vle mwen sove olye sa?",
     "turnInterrupted": "Repons Mera a sispann lè ou kite aplikasyon an.",
-    "replyUnfinished": "Pa fini"
+    "replyUnfinished": "Pa fini",
+    "tripWhen": "Kilè w ap prale?",
+    "tripHow": "Ki fason w ap ale la?",
+    "tripFlight": "Avyon",
+    "tripTrain": "Tren",
+    "tripCar": "Machin"
   },
   "personaChat": {
     "introMessage": "Bonjou, mwen se Mera.\n\nDi m sou lavi ou: kote ou abite, sa ou fè, moun ou pran swen. Mwen pral jwenn nouvèl ki konsène ou. Nenpòt lòt bagay ou renmen, nou ka swiv yo kòm istwa.\n\nPataje kantite ou vle, ni anpil ni ti. Sa ou di m rete sou telefòn sa a. Pesonn pa gen aksè a done ou eksepte ou menm."

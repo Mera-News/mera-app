@@ -807,7 +807,12 @@
     "tryingAgain": "Nouvelle tentative",
     "factRemovedLine": "J'ai supprimé {{facts}} parce que je n'ai pas trouvé de sujets d'actualité. Que voulez-vous que j'enregistre à la place ?",
     "turnInterrupted": "La réponse de Mera s'est arrêtée quand vous avez quitté l'application.",
-    "replyUnfinished": "Inachevée"
+    "replyUnfinished": "Inachevée",
+    "tripWhen": "Quand partez-vous ?",
+    "tripHow": "Comment allez-vous y aller ?",
+    "tripFlight": "Avion",
+    "tripTrain": "Train",
+    "tripCar": "Voiture"
   },
   "personaChat": {
     "introMessage": "Bonjour, je suis Mera.\n\nParlez-moi de votre vie : où vous habitez, ce que vous faites, qui compte pour vous. Je trouverai les actualités qui vous concernent. Tout le reste, vous pouvez le suivre sous forme d'histoires.\n\nPartagez autant ou aussi peu que vous le souhaitez. Ce que vous me dites reste sur ce téléphone. Personne d'autre que vous n'a accès à vos données."

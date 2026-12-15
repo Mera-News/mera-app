@@ -1,0 +1,81 @@
+{
+  "id": "trip-depart-manchester",
+  "cohort": "fact-topics",
+  "note": "London home, a domestic trip: the departure is still offered, after the how question.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in London",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence",
+        "placeParts": [
+          {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        ]
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "Trip to Manchester next month",
+      "expect": {
+        "tools": [
+          "load_skill",
+          "lookup_place",
+          "ask_choice"
+        ],
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "proposals": [
+          {
+            "statementMatches": [
+              "manchester",
+              "next month"
+            ]
+          }
+        ],
+        "endedOn": "awaiting_user"
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "Manchester",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Manchester",
+                  "admin1": "England",
+                  "countryCode": "GB",
+                  "countryName": "United Kingdom",
+                  "bloc": "UK"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "chooses": "Car",
+      "expect": {
+        "tools": [],
+        "proposals": [
+          {
+            "statementMatches": [
+              "driving from london to manchester",
+              "next month"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

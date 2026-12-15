@@ -1237,7 +1237,12 @@
     "tryingAgain": "Reyni aftur",
     "factRemovedLine": "Ég fjarlægði {{facts}} því ég fann engin fréttaefni. Hvað viltu að ég visti í staðinn?",
     "turnInterrupted": "Svar Mera stöðvaðist þegar þú fórst úr forritinu.",
-    "replyUnfinished": "Ekki lokið"
+    "replyUnfinished": "Ekki lokið",
+    "tripWhen": "Hvenær ferðu?",
+    "tripHow": "Hvernig ferðu þangað?",
+    "tripFlight": "Flug",
+    "tripTrain": "Lest",
+    "tripCar": "Bíll"
   },
   "personaChat": {
     "introMessage": "Hæ, ég er Mera.\n\nSegðu mér frá lífi þínu: hvar þú býrð, hvað þú gerir og hverjum þú hugsar um. Ég finn fréttirnar sem snerta þig. Annað sem þú vilt fylgjast með getum við fylgt eftir sem fréttaefni.\n\nDeildu eins miklu eða litlu og þú vilt. Það sem þú segir mér er áfram í þessum síma. Enginn hefur aðgang að gögnunum þínum nema þú."

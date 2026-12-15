@@ -1275,7 +1275,12 @@
     "tryingAgain": "Se încearcă din nou",
     "factRemovedLine": "Am șters {{facts}} pentru că nu am găsit subiecte de știri. Ce vrei să salvez în loc?",
     "turnInterrupted": "Răspunsul Mera s-a oprit când ai părăsit aplicația.",
-    "replyUnfinished": "Nefinalizat"
+    "replyUnfinished": "Nefinalizat",
+    "tripWhen": "Când pleci?",
+    "tripHow": "Cum ajungi acolo?",
+    "tripFlight": "Avion",
+    "tripTrain": "Tren",
+    "tripCar": "Mașină"
   },
   "personaChat": {
     "introMessage": "Salut, sunt Mera.\n\nSpune-mi despre viața ta: unde locuiești, ce faci, la cine ții. Îți voi găsi știrile care te privesc. Orice altceva vrei, putem urmări ca subiecte.\n\nÎmpărtășește cât vrei sau cât de puțin vrei. Ce îmi spui rămâne pe acest telefon. Nimeni nu are acces la datele tale decât tu."

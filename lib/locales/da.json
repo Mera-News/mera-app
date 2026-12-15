@@ -1237,7 +1237,12 @@
     "tryingAgain": "Prøver igen",
     "factRemovedLine": "Jeg fjernede {{facts}}, fordi jeg ikke kunne finde nyhedsemner. Hvad skal jeg i stedet gemme?",
     "turnInterrupted": "Meras svar stoppede, da du forlod appen.",
-    "replyUnfinished": "Ikke færdig"
+    "replyUnfinished": "Ikke færdig",
+    "tripWhen": "Hvornår skal du af sted?",
+    "tripHow": "Hvordan skal du derhen?",
+    "tripFlight": "Fly",
+    "tripTrain": "Tog",
+    "tripCar": "Bil"
   },
   "personaChat": {
     "introMessage": "Hej, jeg er Mera.\n\nFortæl mig om dit liv: hvor du bor, hvad du laver, og hvem du holder af. Jeg finder de nyheder, der påvirker dig. Alt andet, du har lyst til, kan vi følge som historier.\n\nDel så meget eller så lidt, du vil. Det du fortæller mig, bliver på denne telefon. Ingen andre end dig har adgang til dine data."

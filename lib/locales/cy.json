@@ -1389,7 +1389,12 @@
     "tryingAgain": "Yn rhoi cynnig arall arni",
     "factRemovedLine": "Tynnais {{facts}} am na allwn ddod o hyd i bynciau newyddion. Beth hoffech i mi ei gadw yn lle hynny?",
     "turnInterrupted": "Stopiodd ateb Mera pan adawoch yr ap.",
-    "replyUnfinished": "Heb ei orffen"
+    "replyUnfinished": "Heb ei orffen",
+    "tripWhen": "Pryd ydych chi'n mynd?",
+    "tripHow": "Sut ydych chi'n teithio yno?",
+    "tripFlight": "Hedfan",
+    "tripTrain": "Trên",
+    "tripCar": "Car"
   },
   "personaChat": {
     "introMessage": "Helo, Mera ydw i.\n\nDwedwch wrtha i am eich bywyd: ble rydych chi'n byw, beth rydych chi'n ei wneud, pwy sy'n bwysig i chi. Byddaf yn dod o hyd i'r newyddion sy'n effeithio arnoch chi. Unrhyw beth arall hoffech chi, gallwn ei ddilyn fel straeon.\n\nRhannwch gymaint neu ychydig ag y dymunwch. Mae'r hyn a ddywedwch wrthyf yn aros ar y ffôn hwn. Does neb ond chi yn cael mynediad at eich data."

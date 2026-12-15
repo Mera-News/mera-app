@@ -1,7 +1,7 @@
 {
   "id": "trip-madeira",
   "cohort": "fact-topics",
-  "note": "A dated trip with a home on file: the trip card and Travelling from the Netherlands.",
+  "note": "A dated trip with a home on file: the trip card and the how question, then 'Flying from Amsterdam'.",
   "persona": {
     "facts": [
       {
@@ -23,20 +23,17 @@
         "skill": "facts/interest",
         "tools": [
           "load_skill",
-          "lookup_place"
+          "lookup_place",
+          "ask_choice"
         ],
         "proposals": [
           {
             "statementMatches": [
               "madeira"
             ]
-          },
-          {
-            "statementMatches": [
-              "netherlands"
-            ]
           }
-        ]
+        ],
+        "endedOn": "awaiting_user"
       },
       "fakeTools": {
         "lookup_place": [
@@ -54,6 +51,21 @@
                 }
               ]
             }
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "chooses": "Flight",
+      "expect": {
+        "tools": [],
+        "proposals": [
+          {
+            "statementMatches": [
+              "flying from amsterdam",
+              "madeira"
+            ]
           }
         ]
       }

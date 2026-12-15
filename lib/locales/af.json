@@ -1237,7 +1237,12 @@
     "tryingAgain": "Probeer weer",
     "factRemovedLine": "Ek het {{facts}} verwyder omdat ek nie nuusonderwerpe kon vind nie. Wat wil jy hê moet ek eerder stoor?",
     "turnInterrupted": "Mera se antwoord het gestop toe jy die app verlaat het.",
-    "replyUnfinished": "Nie klaar nie"
+    "replyUnfinished": "Nie klaar nie",
+    "tripWhen": "Wanneer gaan jy?",
+    "tripHow": "Hoe gaan jy daar kom?",
+    "tripFlight": "Vliegtuig",
+    "tripTrain": "Trein",
+    "tripCar": "Motor"
   },
   "personaChat": {
     "introMessage": "Hallo, ek is Mera.\n\nVertel my van jou lewe: waar jy woon, wat jy doen, en vir wie jy omgee. Ek sal die nuus vind wat jou raak. Enigiets anders wat jy wil hê, kan ons as stories volg.\n\nDeel soveel of soveel min as jy wil. Wat jy vertel, bly op hierdie foon. Niemand het toegang tot jou data behalwe jy nie."

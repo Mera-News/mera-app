@@ -1,0 +1,84 @@
+{
+  "id": "trip-depart-canary-wharf",
+  "cohort": "fact-topics",
+  "note": "Home kept as the reader wrote it ('Lives in Canary Wharf') with London in its place data: the departure leaves from London.",
+  "persona": {
+    "facts": [
+      {
+        "id": "home",
+        "statement": "Lives in Canary Wharf",
+        "questionnaireAttribute": "location: neighborhood/area, city, and country (preserve specifics)",
+        "kind": "residence",
+        "placeParts": [
+          {
+            "city": "London",
+            "country": "United Kingdom"
+          }
+        ]
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm travelling to Amsterdam next week",
+      "expect": {
+        "tools": [
+          "load_skill",
+          "lookup_place",
+          "ask_choice"
+        ],
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "proposals": [
+          {
+            "statementMatches": [
+              "amsterdam",
+              "next week"
+            ]
+          }
+        ],
+        "endedOn": "awaiting_user"
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "Amsterdam",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Amsterdam",
+                  "admin1": "North Holland",
+                  "countryCode": "NL",
+                  "countryName": "Netherlands",
+                  "bloc": "EU"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "chooses": "Train",
+      "expect": {
+        "tools": [],
+        "proposals": [
+          {
+            "statementMatches": [
+              "taking the train from london to amsterdam",
+              "next week"
+            ],
+            "statementExcludes": [
+              "canary"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

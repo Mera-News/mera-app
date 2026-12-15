@@ -1237,7 +1237,12 @@
     "tryingAgain": "Duke provuar përsëri",
     "factRemovedLine": "Hoqa {{facts}} sepse nuk gjeta tema lajmesh. Çfarë dëshiron të ruaj në vend të kësaj?",
     "turnInterrupted": "Përgjigja e Mera u ndal kur dole nga aplikacioni.",
-    "replyUnfinished": "Nuk u përfundua"
+    "replyUnfinished": "Nuk u përfundua",
+    "tripWhen": "Kur do të shkoni?",
+    "tripHow": "Si do të udhëtoni?",
+    "tripFlight": "Me aeroplan",
+    "tripTrain": "Me tren",
+    "tripCar": "Me makinë"
   },
   "personaChat": {
     "introMessage": "Përshëndetje, unë jam Mera.\n\nMë trego për jetën tënde: ku jeton, çfarë bën, me kë ke lidhje. Do të gjej lajmet që të prekin. Çfarëdo tjetër të intereson, mund ta ndjekim si histori.\n\nNdaj sa të duash, pak ose shumë. Ajo që më thua mbetet në këtë telefon. Askush tjetër nuk ka qasje te të dhënat e tua përveç teje."

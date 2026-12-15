@@ -803,7 +803,12 @@
     "tryingAgain": "Tentando novamente",
     "factRemovedLine": "Removi {{facts}} porque não encontrei temas de notícias. O que você gostaria que eu salvasse no lugar?",
     "turnInterrupted": "A resposta da Mera parou quando você saiu do app.",
-    "replyUnfinished": "Não concluída"
+    "replyUnfinished": "Não concluída",
+    "tripWhen": "Quando você vai?",
+    "tripHow": "Como você vai chegar lá?",
+    "tripFlight": "Avião",
+    "tripTrain": "Trem",
+    "tripCar": "Carro"
   },
   "personaChat": {
     "introMessage": "Oi, eu sou a Mera.\n\nConte um pouco sobre a sua vida: onde você mora, o que faz, com quem se importa. Eu encontro as notícias que afetam você. Tudo o que mais você quiser, podemos seguir como histórias.\n\nCompartilhe o quanto quiser. O que você me contar fica neste celular. Ninguém tem acesso aos seus dados além de você."

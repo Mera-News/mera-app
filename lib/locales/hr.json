@@ -1275,7 +1275,12 @@
     "tryingAgain": "Pokušavam ponovno",
     "factRemovedLine": "Uklonila sam {{facts}} jer nisam mogla pronaći teme vijesti. Što bih umjesto toga trebala spremiti?",
     "turnInterrupted": "Mera je prekinula odgovor kad si napustio aplikaciju.",
-    "replyUnfinished": "Nije završeno"
+    "replyUnfinished": "Nije završeno",
+    "tripWhen": "Kada putujete?",
+    "tripHow": "Kako putujete?",
+    "tripFlight": "Avion",
+    "tripTrain": "Vlak",
+    "tripCar": "Auto"
   },
   "personaChat": {
     "introMessage": "Bok, ja sam Mera.\n\nReci mi nešto o svom životu: gdje živiš, čime se baviš, koga voliš. Pronaći ću vijesti koje te se tiču. Što god drugo želiš, možemo pratiti kao priče.\n\nPodijeli koliko god želiš. Ono što mi kažeš ostaje na ovom telefonu. Nitko osim tebe nema pristup tvojim podacima."

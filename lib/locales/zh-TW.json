@@ -781,7 +781,12 @@
     "tryingAgain": "正在再試一次",
     "factRemovedLine": "我找不到相關的新聞主題，所以移除了{{facts}}。你希望我改存什麼呢？",
     "turnInterrupted": "你離開應用程式後,梅拉的回覆已中斷。",
-    "replyUnfinished": "未完成"
+    "replyUnfinished": "未完成",
+    "tripWhen": "你們什麼時候出發?",
+    "tripHow": "你們打算怎麼去?",
+    "tripFlight": "飛機",
+    "tripTrain": "火車",
+    "tripCar": "開車"
   },
   "personaChat": {
     "introMessage": "你好，我是梅拉。\n\n跟我說說你的生活吧：你住在哪裡、做什麼工作、在意哪些人。我會找出影響你的新聞。你還喜歡的其他內容，我們可以當成報導來關注。\n\n想分享多少都可以。你告訴我的內容會留在這支手機上，除了你以外，沒有人能存取你的資料。"

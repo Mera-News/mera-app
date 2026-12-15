@@ -1313,7 +1313,12 @@
     "tryingAgain": "Poskušam znova",
     "factRemovedLine": "Odstranila sem {{facts}}, ker nisem našla novičarskih tem. Kaj naj namesto tega shranim?",
     "turnInterrupted": "Odgovor Mera se je ustavil, ko ste zapustili aplikacijo.",
-    "replyUnfinished": "Ni dokončano"
+    "replyUnfinished": "Ni dokončano",
+    "tripWhen": "Kdaj greste?",
+    "tripHow": "Kako pridete tja?",
+    "tripFlight": "Let",
+    "tripTrain": "Vlak",
+    "tripCar": "Avto"
   },
   "personaChat": {
     "introMessage": "Pozdravljeni, jaz sem Mera.\n\nPovejte mi o svojem življenju: kje živite, kaj delate, komu ste blizu. Poiskala bom novice, ki vplivajo na vas. Vse drugo, kar vas zanima, lahko spremljamo kot zgodbe.\n\nDelite toliko, kolikor želite. Kar mi poveste, ostane na tem telefonu. Razen vas nihče nima dostopa do vaših podatkov."

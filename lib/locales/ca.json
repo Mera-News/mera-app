@@ -1275,7 +1275,12 @@
     "tryingAgain": "Tornant a provar",
     "factRemovedLine": "He eliminat {{facts}} perquè no he trobat temes de notícies. Què vols que guardi en lloc d'això?",
     "turnInterrupted": "La resposta de Mera s'ha aturat quan has sortit de l'aplicació.",
-    "replyUnfinished": "No acabat"
+    "replyUnfinished": "No acabat",
+    "tripWhen": "Quan vas?",
+    "tripHow": "Com hi vas?",
+    "tripFlight": "Avió",
+    "tripTrain": "Tren",
+    "tripCar": "Cotxe"
   },
   "personaChat": {
     "introMessage": "Hola, sóc Mera.\n\nExplica'm com és la teva vida: on vius, a què et dediques, qui t'importa. Trobaré les notícies que t'afecten. Si hi ha qualsevol altra cosa que t'interessi, la podem seguir com a històries.\n\nComparteix tanta informació com vulguis. Tot el que m'expliquis es queda en aquest telèfon. Ningú més que tu hi té accés."

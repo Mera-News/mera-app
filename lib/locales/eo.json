@@ -1237,7 +1237,12 @@
     "tryingAgain": "Provante denove",
     "factRemovedLine": "Mi forigis {{facts}} ĉar mi ne povis trovi novajn temojn. Kion vi volas, ke mi anstataŭe konservu?",
     "turnInterrupted": "La respondo de Mera ĉesis kiam vi forlasis la apon.",
-    "replyUnfinished": "Nefinita"
+    "replyUnfinished": "Nefinita",
+    "tripWhen": "Kiam vi iros?",
+    "tripHow": "Kiel vi veturos tien?",
+    "tripFlight": "Flugo",
+    "tripTrain": "Trajno",
+    "tripCar": "Aŭto"
   },
   "personaChat": {
     "introMessage": "Saluton, mi estas Mera.\n\nRakontu al mi pri via vivo: kie vi loĝas, kion vi faras, kiujn vi zorgas. Mi trovos la novaĵojn, kiuj trafas vin. Ĉion alian, kion vi ŝatas, ni povas sekvi kiel rakontojn.\n\nDividu tiom aŭ malpli, kiom vi volas. Tio, kion vi diras al mi, restas en ĉi tiu telefono. Neniu havas aliron al viaj datumoj krom vi."

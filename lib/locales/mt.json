@@ -1351,7 +1351,12 @@
     "tryingAgain": "Qed nerġa' nipprova",
     "factRemovedLine": "Neħħejt {{facts}} għax ma stajtx insib temi tal-aħbarijiet. X'tixtieq nissejvja minflok?",
     "turnInterrupted": "It-tweġiba ta' Mera waqfet meta ħriġt mill-app.",
-    "replyUnfinished": "Mhux lest"
+    "replyUnfinished": "Mhux lest",
+    "tripWhen": "Meta se tmur?",
+    "tripHow": "Kif se tmur hemm?",
+    "tripFlight": "Ajruplan",
+    "tripTrain": "Ferrovija",
+    "tripCar": "Karozza"
   },
   "personaChat": {
     "introMessage": "Ċao, jiena Mera.\n\nGħidli dwar ħajtek: fejn tgħix, x'taħdem, lil min tieħu ħsiebu. Se nsib l-aħbarijiet li jaffettwawk. Kwalunkwe ħaġa oħra li togħġbok, nistgħu nsegwuha bħala stejjer.\n\nAqsam kemm trid, jew ftit kemm trid. Dak li tgħidli jibqa' fuq dan it-telefon. Ħadd ma jista' jaċċessa d-data tiegħek ħlief int."

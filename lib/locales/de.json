@@ -799,7 +799,12 @@
     "tryingAgain": "Wird erneut versucht",
     "factRemovedLine": "Ich habe {{facts}} entfernt, weil ich dazu keine Nachrichtenthemen finden konnte. Was soll ich dir stattdessen speichern?",
     "turnInterrupted": "Meras Antwort wurde unterbrochen, als du die App verlassen hast.",
-    "replyUnfinished": "Nicht fertig"
+    "replyUnfinished": "Nicht fertig",
+    "tripWhen": "Wann fährst du los?",
+    "tripHow": "Wie reist du?",
+    "tripFlight": "Flug",
+    "tripTrain": "Zug",
+    "tripCar": "Auto"
   },
   "personaChat": {
     "introMessage": "Hallo, ich bin Mera.\n\nErzähl mir von deinem Leben: wo du wohnst, was du machst, wem du nahestehst. Ich finde die Nachrichten, die dich betreffen. Alles andere, was dir gefällt, können wir als Geschichten verfolgen.\n\nTeile so viel oder so wenig, wie du möchtest. Was du mir erzählst, bleibt auf diesem Telefon. Außer dir hat niemand Zugriff auf deine Daten."

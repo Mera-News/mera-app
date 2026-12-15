@@ -1,0 +1,61 @@
+{
+  "id": "trip-depart-no-home",
+  "cohort": "fact-topics",
+  "note": "No home on file: the trip card alone, no departure and no how question.",
+  "persona": {
+    "facts": [
+      {
+        "id": "job",
+        "statement": "Works as a nurse",
+        "questionnaireAttribute": "profession: job role and industry",
+        "kind": "profession"
+      }
+    ],
+    "topics": []
+  },
+  "declinedTopics": [],
+  "turns": [
+    {
+      "index": 0,
+      "user": "I'm travelling to Amsterdam next week",
+      "expect": {
+        "tools": [
+          "load_skill",
+          "lookup_place"
+        ],
+        "routeKind": "interest",
+        "skill": "facts/interest",
+        "proposals": [
+          {
+            "statementMatches": [
+              "amsterdam",
+              "next week"
+            ]
+          }
+        ],
+        "offerExcludes": [
+          "from"
+        ]
+      },
+      "fakeTools": {
+        "lookup_place": [
+          {
+            "query": "Amsterdam",
+            "returns": {
+              "status": "resolved",
+              "places": [
+                {
+                  "locality": "Amsterdam",
+                  "admin1": "North Holland",
+                  "countryCode": "NL",
+                  "countryName": "Netherlands",
+                  "bloc": "EU"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

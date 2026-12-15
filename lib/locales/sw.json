@@ -1237,7 +1237,12 @@
     "tryingAgain": "Inajaribu tena",
     "factRemovedLine": "Nimeondoa {{facts}} kwa sababu sikuweza kupata mada za habari. Ungependa nihifadhi nini badala yake?",
     "turnInterrupted": "Jibu la Mera lilisimama ulipotoka kwenye programu.",
-    "replyUnfinished": "Haijakamilika"
+    "replyUnfinished": "Haijakamilika",
+    "tripWhen": "Utaenda lini?",
+    "tripHow": "Utafika vipi?",
+    "tripFlight": "Ndege",
+    "tripTrain": "Treni",
+    "tripCar": "Gari"
   },
   "personaChat": {
     "introMessage": "Habari, mimi ni Mera.\n\nNiambie kuhusu maisha yako: unapoishi, kazi unayofanya, watu unaowajali. Nitakutafutia habari zinazokuhusu. Chochote kingine unachotaka, tunaweza kukifuatilia kama hadithi.\n\nShiriki kiasi chochote unachotaka. Unachoniambia kinabaki kwenye simu hii. Hakuna mtu anayeweza kufikia data yako isipokuwa wewe."

@@ -1313,7 +1313,12 @@
     "tryingAgain": "Bandoma dar kartą",
     "factRemovedLine": "Pašalinau {{facts}}, nes nepavyko rasti naujienų temų. Ką norėtumėte, kad išsaugočiau vietoj to?",
     "turnInterrupted": "Mera atsakymas sustojo, kai išėjote iš programos.",
-    "replyUnfinished": "Nebaigta"
+    "replyUnfinished": "Nebaigta",
+    "tripWhen": "Kada keliausite?",
+    "tripHow": "Kaip ten vyksite?",
+    "tripFlight": "Lėktuvu",
+    "tripTrain": "Traukiniu",
+    "tripCar": "Automobiliu"
   },
   "personaChat": {
     "introMessage": "Labas, aš Mera.\n\nPapasakokite apie savo gyvenimą: kur gyvenate, ką veikiate, kuo rūpinatės. Surasiu naujienas, kurios jus liečia. Bet ką kita, ką norite sekti, galime sekti kaip istorijas.\n\nDalinkitės tiek, kiek norite. Tai, ką man pasakysite, lieka šiame telefone. Prie jūsų duomenų, be jūsų, neturi prieigos niekas."

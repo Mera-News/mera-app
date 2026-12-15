@@ -1275,7 +1275,12 @@
     "tryingAgain": "Mēģina vēlreiz",
     "factRemovedLine": "Noņēmu {{facts}}, jo nevarēju atrast ziņu tēmas. Ko lai saglabāju tā vietā?",
     "turnInterrupted": "Meras atbilde apstājās, kad aizgāji no lietotnes.",
-    "replyUnfinished": "Nepabeigts"
+    "replyUnfinished": "Nepabeigts",
+    "tripWhen": "Kad jūs dodaties ceļā?",
+    "tripHow": "Kā jūs tur nokļūsiet?",
+    "tripFlight": "Lidmašīna",
+    "tripTrain": "Vilciens",
+    "tripCar": "Automašīna"
   },
   "personaChat": {
     "introMessage": "Sveiks, es esmu Mera.\n\nPastāsti man par savu dzīvi: kur dzīvo, ko dari, par ko rūpējies. Atradīšu ziņas, kas skar tevi. Visu pārējo, ko vēlies, varam sekot kā stāstus.\n\nDalies, cik vien vēlies. Tas, ko man pastāsti, paliek šajā tālrunī. Tavi dati pieejami tikai tev."
