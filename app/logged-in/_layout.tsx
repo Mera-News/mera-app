@@ -11,6 +11,7 @@ import MeraButtonHost from '@/components/custom/mera-button/MeraButtonHost';
 import ConsentGate from '@/components/custom/auth/ConsentGate';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
 import IdentitySwitchWatcher from '@/components/custom/auth/IdentitySwitchWatcher';
+import AutoPaywallHost from '@/components/custom/for-you/AutoPaywallHost';
 
 export default function LoggedInLayout() {
   const colors = useColors();
@@ -207,6 +208,9 @@ export default function LoggedInLayout() {
           "Mera updated" toast after a reload, wherever the reader is) and
           Update ready (an update row's Restart or Not now). */}
       <NotificationSheetHost />
+      {/* Renders nothing. Opens Manage plan's paywall once per reset day when the
+          daily reading runs out. */}
+      <AutoPaywallHost />
       {/* Renders nothing — a mounted effect, and the catch-all for an account
           switch that got past the gates. It has to live HERE rather than on a
           screen: the gates unmount as soon as they route, and the case this

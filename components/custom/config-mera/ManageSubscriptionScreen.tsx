@@ -3,7 +3,7 @@ import { Pressable } from '@/components/ui/pressable';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { MaterialIcons } from '@expo/vector-icons';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,6 +18,9 @@ import DrillDownHeader, { SUBPAGE_TOP_GAP } from '@/components/custom/config-pan
 
 interface ManageSubscriptionScreenProps {
     onBack?: () => void;
+    /** Open the paywall on arrival and leave when it closes: the automatic open when the
+     *  daily reading runs out (AutoPaywallHost), so the reader lands back where they were. */
+    openPlans?: boolean;
 }
 
 /**
@@ -32,7 +35,7 @@ interface ManageSubscriptionScreenProps {
  * billing fetch hides the usage/plan rows, an unconfigured RevenueCat hides
  * the entitlement rows.
  */
-const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onBack }) => {
+const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onBack, openPlans }) => {
     const { t, i18n } = useTranslation();
     const colors = useColors();
     const counts = useFeedCounts();
@@ -52,6 +55,14 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
         isPaid,
     } = useManageSubscription();
     const confirming = purchaseStatus === 'confirming';
+    const plansOpened = useRef(false);
+    useEffect(() => {
+        if (!openPlans || plansOpened.current) return;
+        plansOpened.current = true;
+        void handleViewPlans().then(() => onBack?.());
+        // Once per arrival: the handler and onBack are fresh each render.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [openPlans]);
 
     const formatDate = (iso: string | null | undefined): string | null => {
         if (!iso) return null;
