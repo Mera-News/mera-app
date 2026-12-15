@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Geen plan gevind op hierdie Google-rekening nie.",
     "restoreFailedAppStore": "Kon nie die App Store bereik nie. Probeer weer.",
     "restoreFailedPlayStore": "Kon nie Google Play bereik nie. Probeer weer.",
-    "redeemCode": "Wissel 'n kode in"
+    "redeemCode": "Wissel 'n kode in",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Jy is op hoogte met alles wat jou raak.",

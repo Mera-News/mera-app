@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "На гэтым акаўнце Google тарыф не знойдзены.",
     "restoreFailedAppStore": "Не атрымалася звязацца з App Store. Паспрабуйце яшчэ раз.",
     "restoreFailedPlayStore": "Не атрымалася звязацца з Google Play. Паспрабуйце яшчэ раз.",
-    "redeemCode": "Актываваць код"
+    "redeemCode": "Актываваць код",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Вы ўжо ў курсе ўсяго, што на вас уплывае.",

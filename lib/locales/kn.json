@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "ಈ ಗೂಗಲ್ ಖಾತೆಯಲ್ಲಿ ಯಾವುದೇ ಯೋಜನೆ ಸಿಗಲಿಲ್ಲ.",
     "restoreFailedAppStore": "ಆ್ಯಪ್ ಸ್ಟೋರ್ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
     "restoreFailedPlayStore": "ಗೂಗಲ್ ಪ್ಲೇ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-    "redeemCode": "ಕೋಡ್ ರಿಡೀಮ್ ಮಾಡಿ"
+    "redeemCode": "ಕೋಡ್ ರಿಡೀಮ್ ಮಾಡಿ",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "ನಿಮ್ಮ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ಎಲ್ಲವನ್ನೂ ನೀವು ನೋಡಿ ಮುಗಿಸಿದ್ದೀರಿ.",

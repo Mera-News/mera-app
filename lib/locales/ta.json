@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "இந்த கூகிள் கணக்கில் எந்தத் திட்டமும் இல்லை.",
     "restoreFailedAppStore": "ஆப் ஸ்டோரை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     "restoreFailedPlayStore": "கூகிள் ப்ளேவை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-    "redeemCode": "குறியீட்டைப் பயன்படுத்தவும்"
+    "redeemCode": "குறியீட்டைப் பயன்படுத்தவும்",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "உங்களைப் பாதிக்கும் அனைத்தையும் பார்த்துவிட்டீர்கள்.",

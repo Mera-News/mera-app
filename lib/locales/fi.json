@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Tältä Google-tililtä ei löydy tilausta.",
     "restoreFailedAppStore": "App Storeen ei saatu yhteyttä. Yritä uudelleen.",
     "restoreFailedPlayStore": "Google Playhin ei saatu yhteyttä. Yritä uudelleen.",
-    "redeemCode": "Lunasta koodi"
+    "redeemCode": "Lunasta koodi",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Olet ajan tasalla kaikesta, mikä vaikuttaa sinuun.",

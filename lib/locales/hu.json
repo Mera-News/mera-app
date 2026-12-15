@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Ezen a Google-fiókon nem található csomag.",
     "restoreFailedAppStore": "Nem sikerült elérni az App Store-t. Próbáld újra.",
     "restoreFailedPlayStore": "Nem sikerült elérni a Google Play-t. Próbáld újra.",
-    "redeemCode": "Kód beváltása"
+    "redeemCode": "Kód beváltása",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Mindent láttál, ami érint téged.",

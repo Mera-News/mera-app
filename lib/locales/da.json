@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Vi fandt intet abonnement på denne Google-konto.",
     "restoreFailedAppStore": "Kunne ikke nå App Store. Prøv igen.",
     "restoreFailedPlayStore": "Kunne ikke nå Google Play. Prøv igen.",
-    "redeemCode": "Indløs en kode"
+    "redeemCode": "Indløs en kode",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Du har set alt, der betyder noget for dig.",

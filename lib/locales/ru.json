@@ -1095,7 +1095,9 @@
     "restoreNoneGoogle": "На этом аккаунте Google тариф не найден.",
     "restoreFailedAppStore": "Не удалось связаться с App Store. Попробуйте ещё раз.",
     "restoreFailedPlayStore": "Не удалось связаться с Google Play. Попробуйте ещё раз.",
-    "redeemCode": "Активировать код"
+    "redeemCode": "Активировать код",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Лента",

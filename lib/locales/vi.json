@@ -1017,7 +1017,9 @@
     "restoreNoneGoogle": "Không tìm thấy gói nào trên Tài khoản Google này.",
     "restoreFailedAppStore": "Không thể kết nối với App Store. Hãy thử lại.",
     "restoreFailedPlayStore": "Không thể kết nối với Google Play. Hãy thử lại.",
-    "redeemCode": "Đổi mã"
+    "redeemCode": "Đổi mã",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Bảng tin",

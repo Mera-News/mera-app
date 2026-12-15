@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Hakuna mpango uliopatikana kwenye Akaunti hii ya Google.",
     "restoreFailedAppStore": "Imeshindikana kufikia App Store. Jaribu tena.",
     "restoreFailedPlayStore": "Imeshindikana kufikia Google Play. Jaribu tena.",
-    "redeemCode": "Tumia msimbo"
+    "redeemCode": "Tumia msimbo",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Umepata kila kitu kinachokuhusu.",

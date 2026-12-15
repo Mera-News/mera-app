@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Ní bhfuarthas plean ar an gCuntas Google seo.",
     "restoreFailedAppStore": "Níorbh fhéidir teacht ar an App Store. Bain triail eile as.",
     "restoreFailedPlayStore": "Níorbh fhéidir teacht ar Google Play. Bain triail eile as.",
-    "redeemCode": "Fuascail cód"
+    "redeemCode": "Fuascail cód",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Tá an scéal iomlán agat faoi na rudaí a bhaineann leat.",

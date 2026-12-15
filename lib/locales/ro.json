@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Nu am găsit niciun plan pe acest Cont Google.",
     "restoreFailedAppStore": "Nu am putut ajunge la App Store. Încearcă din nou.",
     "restoreFailedPlayStore": "Nu am putut ajunge la Google Play. Încearcă din nou.",
-    "redeemCode": "Folosește un cod"
+    "redeemCode": "Folosește un cod",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Ai citit tot ce te afectează.",

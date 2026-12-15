@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Ma nstab l-ebda pjan fuq dan il-Kont Google.",
     "restoreFailedAppStore": "Ma stajniex nilħqu l-App Store. Erġa' pprova.",
     "restoreFailedPlayStore": "Ma stajniex nilħqu Google Play. Erġa' pprova.",
-    "redeemCode": "Irdimi kodiċi"
+    "redeemCode": "Irdimi kodiċi",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Int aġġornat b'dak li jaffettwak.",

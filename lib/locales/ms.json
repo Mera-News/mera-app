@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Tiada pelan ditemui pada Akaun Google ini.",
     "restoreFailedAppStore": "Tidak dapat mencapai App Store. Cuba lagi.",
     "restoreFailedPlayStore": "Tidak dapat mencapai Google Play. Cuba lagi.",
-    "redeemCode": "Tebus kod"
+    "redeemCode": "Tebus kod",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Anda sudah tahu semua yang memberi kesan kepada anda.",

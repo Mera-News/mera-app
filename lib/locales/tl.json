@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Walang nakitang plano sa Google Account na ito.",
     "restoreFailedAppStore": "Hindi maabot ang App Store. Subukan ulit.",
     "restoreFailedPlayStore": "Hindi maabot ang Google Play. Subukan ulit.",
-    "redeemCode": "I-redeem ang code"
+    "redeemCode": "I-redeem ang code",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Nabasa mo na ang lahat ng nakakaapekto sa iyo.",

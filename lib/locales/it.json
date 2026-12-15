@@ -1037,7 +1037,9 @@
     "restoreNoneGoogle": "Nessun piano trovato su questo Account Google.",
     "restoreFailedAppStore": "Impossibile raggiungere l'App Store. Riprova.",
     "restoreFailedPlayStore": "Impossibile raggiungere Google Play. Riprova.",
-    "redeemCode": "Riscatta un codice"
+    "redeemCode": "Riscatta un codice",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Notizie",

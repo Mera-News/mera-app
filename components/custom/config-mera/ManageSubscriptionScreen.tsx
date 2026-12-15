@@ -225,10 +225,10 @@ const ManageSubscriptionScreen: React.FC<ManageSubscriptionScreenProps> = ({ onB
                             {restoring ? <Spinner size="small" /> : <MaterialIcons name="restore" size={18} color={colors.accentText} />}
                             <Text style={{ color: colors.accentText, fontSize: 15, fontWeight: '600' }}>{t('you.settings.restorePurchases')}</Text>
                         </Pressable>
-                        {/* Offer codes are store-run: the iOS sheet or the Play redeem page. */}
+                        {/* Offer codes are store-run: the iOS sheet, or on Android the billing sheet via the plans. */}
                         <Pressable
                             testID="manage-redeem-code"
-                            onPress={() => void redeemOfferCode()}
+                            onPress={() => void redeemOfferCode(handleViewPlans)}
                             accessibilityRole="button"
                             accessibilityLabel={t('subscription.redeemCode')}
                             style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}

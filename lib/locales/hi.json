@@ -1033,7 +1033,9 @@
     "restoreNoneGoogle": "इस Google खाते पर कोई प्लान नहीं मिला।",
     "restoreFailedAppStore": "App Store तक नहीं पहुँच सके। फिर से कोशिश करें।",
     "restoreFailedPlayStore": "Google Play तक नहीं पहुँच सके। फिर से कोशिश करें।",
-    "redeemCode": "कोड रिडीम करें"
+    "redeemCode": "कोड रिडीम करें",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "फीड",

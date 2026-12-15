@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Sellel Google'i kontol ei leitud ühtegi paketti.",
     "restoreFailedAppStore": "App Store'iga ei õnnestunud ühendust luua. Proovi uuesti.",
     "restoreFailedPlayStore": "Google Play'ga ei õnnestunud ühendust luua. Proovi uuesti.",
-    "redeemCode": "Lunasta kood"
+    "redeemCode": "Lunasta kood",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Oled kõigest, mis sind puudutab, kursis.",

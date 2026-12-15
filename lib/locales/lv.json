@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Šajā Google kontā plāns nav atrasts.",
     "restoreFailedAppStore": "Neizdevās sazināties ar App Store. Mēģini vēlreiz.",
     "restoreFailedPlayStore": "Neizdevās sazināties ar Google Play. Mēģini vēlreiz.",
-    "redeemCode": "Izmantot kodu"
+    "redeemCode": "Izmantot kodu",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Esi iepazinies ar visu, kas tevi ietekmē.",

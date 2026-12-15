@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "לא נמצאה תוכנית בחשבון Google הזה.",
     "restoreFailedAppStore": "לא הצלחנו להגיע ל-App Store. נסה שוב.",
     "restoreFailedPlayStore": "לא הצלחנו להגיע ל-Google Play. נסה שוב.",
-    "redeemCode": "מימוש קוד"
+    "redeemCode": "מימוש קוד",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "עדכנת את כל מה שנוגע אליך.",

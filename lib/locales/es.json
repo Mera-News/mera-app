@@ -1037,7 +1037,9 @@
     "restoreNoneGoogle": "No se encontró ningún plan en esta cuenta de Google.",
     "restoreFailedAppStore": "No se pudo conectar con la App Store. Inténtalo de nuevo.",
     "restoreFailedPlayStore": "No se pudo conectar con Google Play. Inténtalo de nuevo.",
-    "redeemCode": "Canjear un código"
+    "redeemCode": "Canjear un código",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Noticias",

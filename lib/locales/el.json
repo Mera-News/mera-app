@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Δεν βρέθηκε πακέτο σε αυτόν τον λογαριασμό Google.",
     "restoreFailedAppStore": "Δεν ήταν δυνατή η σύνδεση με το App Store. Δοκίμασε ξανά.",
     "restoreFailedPlayStore": "Δεν ήταν δυνατή η σύνδεση με το Google Play. Δοκίμασε ξανά.",
-    "redeemCode": "Εξαργύρωση κωδικού"
+    "redeemCode": "Εξαργύρωση κωδικού",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Έχεις δει όλα όσα σε επηρεάζουν.",

@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Dim cynllun wedi'i ganfod ar y Cyfrif Google hwn.",
     "restoreFailedAppStore": "Doedd dim modd cyrraedd yr App Store. Rhowch gynnig arall arni.",
     "restoreFailedPlayStore": "Doedd dim modd cyrraedd Google Play. Rhowch gynnig arall arni.",
-    "redeemCode": "Defnyddio cod"
+    "redeemCode": "Defnyddio cod",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Rydych chi wedi dal i fyny ar bopeth sy'n effeithio arnoch.",

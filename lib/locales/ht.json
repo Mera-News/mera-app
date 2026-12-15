@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Nou pa jwenn okenn plan sou Kont Google sa a.",
     "restoreFailedAppStore": "Nou pa t kapab rive jwenn App Store. Eseye ankò.",
     "restoreFailedPlayStore": "Nou pa t kapab rive jwenn Google Play. Eseye ankò.",
-    "redeemCode": "Itilize yon kòd"
+    "redeemCode": "Itilize yon kòd",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Ou gen tout sa ki enpòtan pou ou.",

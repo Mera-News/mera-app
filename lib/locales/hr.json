@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Na ovom Google računu nije pronađen plan.",
     "restoreFailedAppStore": "Nismo se mogli spojiti na App Store. Pokušaj ponovno.",
     "restoreFailedPlayStore": "Nismo se mogli spojiti na Google Play. Pokušaj ponovno.",
-    "redeemCode": "Unovči kod"
+    "redeemCode": "Unovči kod",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Sve što utječe na tebe već je pregledano.",

@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Neniu plano troviĝis en ĉi tiu Google-konto.",
     "restoreFailedAppStore": "Ne povis atingi la App Store. Provu denove.",
     "restoreFailedPlayStore": "Ne povis atingi Google Play. Provu denove.",
-    "redeemCode": "Uzi kodon"
+    "redeemCode": "Uzi kodon",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Vi ĝisdatas pri tio, kio tuŝas vin.",

@@ -1041,7 +1041,9 @@
     "restoreNoneGoogle": "Aucun forfait trouvé sur ce compte Google.",
     "restoreFailedAppStore": "Impossible de joindre l'App Store. Réessayez.",
     "restoreFailedPlayStore": "Impossible de joindre Google Play. Réessayez.",
-    "redeemCode": "Utiliser un code"
+    "redeemCode": "Utiliser un code",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Fil d'actu",

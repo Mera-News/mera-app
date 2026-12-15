@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "ამ Google ანგარიშზე გეგმა ვერ მოიძებნა.",
     "restoreFailedAppStore": "App Store-თან კავშირი ვერ დამყარდა. სცადეთ ხელახლა.",
     "restoreFailedPlayStore": "Google Play-სთან კავშირი ვერ დამყარდა. სცადეთ ხელახლა.",
-    "redeemCode": "კოდის გააქტიურება"
+    "redeemCode": "კოდის გააქტიურება",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "თქვენზე მოქმედი ყველაფერი უკვე ნანახი გაქვთ.",

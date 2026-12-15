@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Engin áskrift fannst á þessum Google-aðgangi.",
     "restoreFailedAppStore": "Náði ekki sambandi við App Store. Reyndu aftur.",
     "restoreFailedPlayStore": "Náði ekki sambandi við Google Play. Reyndu aftur.",
-    "redeemCode": "Innleystu kóða"
+    "redeemCode": "Innleystu kóða",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Þú ert búin/n að sjá allt sem hefur áhrif á þig.",

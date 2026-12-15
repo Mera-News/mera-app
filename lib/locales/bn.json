@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "এই Google অ্যাকাউন্টে কোনো প্ল্যান পাওয়া যায়নি।",
     "restoreFailedAppStore": "অ্যাপ স্টোরে পৌঁছানো যায়নি। আবার চেষ্টা করুন।",
     "restoreFailedPlayStore": "গুগল প্লেতে পৌঁছানো যায়নি। আবার চেষ্টা করুন।",
-    "redeemCode": "কোড রিডিম করুন"
+    "redeemCode": "কোড রিডিম করুন",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "আপনাকে প্রভাবিত করে এমন সব খবর আপনি দেখে ফেলেছেন।",

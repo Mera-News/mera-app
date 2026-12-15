@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "No s'ha trobat cap pla en aquest Compte de Google.",
     "restoreFailedAppStore": "No hem pogut connectar amb l'App Store. Torna-ho a provar.",
     "restoreFailedPlayStore": "No hem pogut connectar amb Google Play. Torna-ho a provar.",
-    "redeemCode": "Bescanvia un codi"
+    "redeemCode": "Bescanvia un codi",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Ja estàs al dia de tot el que t'afecta.",

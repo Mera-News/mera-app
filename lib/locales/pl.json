@@ -1095,7 +1095,9 @@
     "restoreNoneGoogle": "Nie znaleziono planu na tym koncie Google.",
     "restoreFailedAppStore": "Nie udało się połączyć z App Store. Spróbuj ponownie.",
     "restoreFailedPlayStore": "Nie udało się połączyć z Google Play. Spróbuj ponownie.",
-    "redeemCode": "Zrealizuj kod"
+    "redeemCode": "Zrealizuj kod",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Strumień",

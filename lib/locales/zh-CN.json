@@ -1015,7 +1015,9 @@
     "restoreNoneGoogle": "在这个 Google 账号上没有找到套餐。",
     "restoreFailedAppStore": "无法连接 App Store。请重试。",
     "restoreFailedPlayStore": "无法连接 Google Play。请重试。",
-    "redeemCode": "兑换代码"
+    "redeemCode": "兑换代码",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "信息流",

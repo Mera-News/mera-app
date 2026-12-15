@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Na tem Google računu ni bilo najdenega načrta.",
     "restoreFailedAppStore": "Ni bilo mogoče doseči App Store. Poskusite znova.",
     "restoreFailedPlayStore": "Ni bilo mogoče doseči Google Play. Poskusite znova.",
-    "redeemCode": "Unovčite kodo"
+    "redeemCode": "Unovčite kodo",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Ste na tekočem z vsem, kar vas zadeva.",

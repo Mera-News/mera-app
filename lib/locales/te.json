@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "ఈ Google ఖాతాలో ఏ ప్లాన్ కనపడలేదు.",
     "restoreFailedAppStore": "యాప్ స్టోర్‌ను చేరుకోలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
     "restoreFailedPlayStore": "Google Play ను చేరుకోలేకపోయాం. మళ్లీ ప్రయత్నించండి.",
-    "redeemCode": "కోడ్ రీడీమ్ చేయండి"
+    "redeemCode": "కోడ్ రీడీమ్ చేయండి",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "మీపై ప్రభావం చూపే అన్నీ మీరు చూశారు.",

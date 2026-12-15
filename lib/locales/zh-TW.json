@@ -1015,7 +1015,9 @@
     "restoreNoneGoogle": "在這個 Google 帳戶上找不到方案。",
     "restoreFailedAppStore": "無法連上 App Store。請再試一次。",
     "restoreFailedPlayStore": "無法連上 Google Play。請再試一次。",
-    "redeemCode": "兌換代碼"
+    "redeemCode": "兌換代碼",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "資訊流",

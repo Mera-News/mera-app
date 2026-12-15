@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Na tomto účte Google sa nenašiel žiadny plán.",
     "restoreFailedAppStore": "Nepodarilo sa spojiť s App Store. Skúste to znova.",
     "restoreFailedPlayStore": "Nepodarilo sa spojiť s Google Play. Skúste to znova.",
-    "redeemCode": "Uplatniť kód"
+    "redeemCode": "Uplatniť kód",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Vidíte všetko, čo sa vás týka.",

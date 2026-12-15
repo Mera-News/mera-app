@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Nuk u gjet asnjë plan në këtë llogari Google.",
     "restoreFailedAppStore": "Nuk u arrit App Store. Provo përsëri.",
     "restoreFailedPlayStore": "Nuk u arrit Google Play. Provo përsëri.",
-    "redeemCode": "Përdor një kod"
+    "redeemCode": "Përdor një kod",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Je në rregull me çdo gjë që të prek.",

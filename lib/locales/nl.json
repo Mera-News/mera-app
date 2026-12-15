@@ -1033,7 +1033,9 @@
     "restoreNoneGoogle": "Geen abonnement gevonden op deze Google-account.",
     "restoreFailedAppStore": "De App Store kon niet worden bereikt. Probeer het opnieuw.",
     "restoreFailedPlayStore": "Google Play kon niet worden bereikt. Probeer het opnieuw.",
-    "redeemCode": "Code inwisselen"
+    "redeemCode": "Code inwisselen",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Feed",

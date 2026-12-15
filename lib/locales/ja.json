@@ -1015,7 +1015,9 @@
     "restoreNoneGoogle": "このGoogle アカウントでプランが見つかりませんでした。",
     "restoreFailedAppStore": "App Store に接続できませんでした。もう一度お試しください。",
     "restoreFailedPlayStore": "Google Play に接続できませんでした。もう一度お試しください。",
-    "redeemCode": "コードを使用"
+    "redeemCode": "コードを使用",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "フィード",

@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "اس Google اکاؤنٹ پر کوئی پلان نہیں ملا۔",
     "restoreFailedAppStore": "ایپ اسٹور تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
     "restoreFailedPlayStore": "گوگل پلے تک رسائی نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
-    "redeemCode": "کوڈ استعمال کریں"
+    "redeemCode": "کوڈ استعمال کریں",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "آپ کو اپنی متاثر کرنے والی تمام خبریں مل چکی ہیں۔",

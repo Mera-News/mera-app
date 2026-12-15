@@ -1095,7 +1095,9 @@
     "restoreNoneGoogle": "Тарифу на цьому обліковому записі Google не знайдено.",
     "restoreFailedAppStore": "Не вдалося зв'язатися з App Store. Спробуйте ще раз.",
     "restoreFailedPlayStore": "Не вдалося зв'язатися з Google Play. Спробуйте ще раз.",
-    "redeemCode": "Використати код"
+    "redeemCode": "Використати код",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "Стрічка",

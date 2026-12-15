@@ -1130,7 +1130,9 @@
     "restoreNoneGoogle": "لم نعثر على أي خطة في حساب Google هذا.",
     "restoreFailedAppStore": "تعذّر الوصول إلى App Store. حاول مرة أخرى.",
     "restoreFailedPlayStore": "تعذّر الوصول إلى Google Play. حاول مرة أخرى.",
-    "redeemCode": "استرداد رمز"
+    "redeemCode": "استرداد رمز",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "الخلاصة",

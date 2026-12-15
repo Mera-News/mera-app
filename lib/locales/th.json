@@ -1016,7 +1016,9 @@
     "restoreNoneGoogle": "ไม่พบแผนในบัญชี Google นี้",
     "restoreFailedAppStore": "เชื่อมต่อกับ App Store ไม่ได้ ลองอีกครั้ง",
     "restoreFailedPlayStore": "เชื่อมต่อกับ Google Play ไม่ได้ ลองอีกครั้ง",
-    "redeemCode": "แลกรับโค้ด"
+    "redeemCode": "แลกรับโค้ด",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "tabs": {
     "deck": "ฟีด",

@@ -107,7 +107,9 @@
     "restoreNoneGoogle": "Не е најден план на оваа Google сметка.",
     "restoreFailedAppStore": "Не можевме да се поврземе со App Store. Обиди се повторно.",
     "restoreFailedPlayStore": "Не можевме да се поврземе со Google Play. Обиди се повторно.",
-    "redeemCode": "Искористи код"
+    "redeemCode": "Искористи код",
+    "redeemAndroidTitle": "Redeem a code on Android",
+    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
   },
   "feed": {
     "allCaughtUp": "Ги погледна сите вести што влијаат на тебе.",
