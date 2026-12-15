@@ -49,6 +49,12 @@
       "date": "2026-11-05",
       "note": "stake handover, rotated against the unchanged tree, three rounds a side. Dutch and Hindi forced offers still die on grounding.",
       "items_completed": 1
+    },
+    {
+      "id": 9,
+      "date": "2026-12-15",
+      "note": "linked interests and trip departures, changed tree rotated against the unchanged client tree (git archive of 0b3b3e7) over five rounds.",
+      "items_completed": 1
     }
   ],
   "items": [
@@ -202,6 +208,15 @@
       "eval_label": "20261105-182550-stake-final0, 20261105-184153-stake-final1, 20261105-185535-stake-final2",
       "result": "no-stake card 135/144, stake fact 61/66, typed impact 28/30, silent 0/264, reader words lost 7/228 (base 19/228); after the grounding fix no-stake card 138/144, stake fact 64/66, typed impact 30/30, lost 7/228 (base 13/228), 4 of them questions on screen, 0 from grounding",
       "completed_at": "2026-11-05"
+    },
+    {
+      "id": "interest#linked-stake",
+      "scenario": "an interest tied to a known fact (AI for a doctor) is a stake saved as a fact naming the link; a trip abroad also offers Travelling from <home country> (loop, not skill)",
+      "status": "done",
+      "session": 9,
+      "eval_label": "20261215-174058-r1-base/174100-r1-changed, 174341-r2-base/174342-r2-changed, 174507-r3-base/174508-r3-changed, 174555-r4-base/174555-r4-changed/174557-r4-v2desc, 174701-r5-changed/174703-r5-v3tie",
+      "result": "doctor+'interested in AI' no follow card 15/26 (base 1/20); doctor+'impact of AI on medical sector' 25/26 (base 16/20); doctor+cycling control follow card 21/26 (base 19/20, misses had has_stake false and failed the handover downstream); trip-china-nomatch departure fact 4/5 via loop (skill line 0/9, removed); trip-madeira departure 5/5; required ties_to slot tracked has_stake one for one and rescued nothing, discarded; errors 0, truncation 0 every run",
+      "completed_at": "2026-12-15"
     }
   ]
 }
