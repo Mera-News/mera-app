@@ -293,7 +293,7 @@ describe('purchase', () => {
             expect(useSubscriptionStore.getState().serverTier).toBe('individual');
             expect(hook.result.current.activationPending).toBe(false);
             // Every confirmed purchase announces its plan, whatever the account held before.
-            expect(toastTitles()).toEqual(['Individual is active']);
+            expect(toastTitles()).toEqual(['Mera News Individual is active']);
         });
 
         it('a purchase from "none" announces the new plan', async () => {
@@ -305,7 +305,7 @@ describe('purchase', () => {
             await viewPlans(hook);
 
             expect(hook.result.current.billing?.subscriptionTier).toBe('individual');
-            expect(toastTitles()).toEqual(['Individual is active']);
+            expect(toastTitles()).toEqual(['Mera News Individual is active']);
         });
 
         it('a restore is handled like a purchase', async () => {
@@ -331,7 +331,7 @@ describe('purchase', () => {
             await settleBackgroundWork();
             const first = useDialogQueue.getState().queue;
             expect(first).toHaveLength(1);
-            expect(first[0]).toMatchObject({ title: 'Individual is active', confirmLabel: 'OK' });
+            expect(first[0]).toMatchObject({ title: 'Mera News Individual is active', confirmLabel: 'OK' });
             expect(first[0].cancelLabel).toBeUndefined();
             expect(first[0].body).toMatch(/receipts/);
 
@@ -340,7 +340,7 @@ describe('purchase', () => {
             paywallBuys('professional');
             await viewPlans(hook);
             await settleBackgroundWork();
-            expect(toastTitles()).toContain('Professional is active');
+            expect(toastTitles()).toContain('Mera News Professional is active');
             expect(useDialogQueue.getState().queue).toEqual([]);
         });
 
@@ -364,7 +364,7 @@ describe('purchase', () => {
                 const hook = await startFree([freeStarter, 'individual'], 'individual');
                 await viewPlans(hook);
                 expect(hook.result.current.billing?.subscriptionTier).toBe('individual');
-                expect(toastTitles()).toEqual(['Individual is active']);
+                expect(toastTitles()).toEqual(['Mera News Individual is active']);
             });
 
         });
@@ -409,7 +409,7 @@ describe('purchase', () => {
 
             expect(hook.result.current.billing?.subscriptionTier).toBe('individual');
             expect(useSubscriptionStore.getState().serverTier).toBe('individual');
-            expect(toastTitles()).toEqual(['Individual is active']);
+            expect(toastTitles()).toEqual(['Mera News Individual is active']);
         });
 
         it('a throwing paywall is swallowed: no crash, nothing re-read', async () => {
@@ -535,7 +535,7 @@ describe('purchase', () => {
 
             expect(statusOf(hook)).toBe('confirmed');
             expect(hook.result.current.billing?.subscriptionTier).toBe('individual');
-            expect(toastTitles()).toEqual(['Individual is active']);
+            expect(toastTitles()).toEqual(['Mera News Individual is active']);
             expect(router.replace).not.toHaveBeenCalled();
         });
     });

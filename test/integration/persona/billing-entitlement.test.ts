@@ -895,9 +895,9 @@ describe('billing and entitlement', () => {
         const shown = () => useToastQueue.getState().entries.map((e) => textOf(e.render({ id: e.id })));
 
         it.each([
-            ['starter', 'Starter is active'],
-            ['individual', 'Individual is active'],
-            ['professional', 'Professional is active'],
+            ['starter', 'Mera News Basic is active'],
+            ['individual', 'Mera News Individual is active'],
+            ['professional', 'Mera News Professional is active'],
         ])('announces a confirmed %s purchase with the real plan name', (tier, title) => {
             showSubscriptionActivatedToast(tier);
             expect(shown()).toEqual([[title, 'Your personalized feed, dashboard, followed stories and chat are ready.']]);
