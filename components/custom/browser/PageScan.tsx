@@ -1,7 +1,7 @@
 // The scanner line (owner): when a translation step lands, a blue line sweeps the visible
 // page once, down when the page is translated, up when the cloud's sharper text lands. Drawn by the
-// app over the native view, never inside the page, and it takes no touches. The caller mounts it only
-// when motion is allowed (not in Lite, not under Reduce Motion).
+// app over the native view, never inside the page, and it takes no touches. The caller mounts it on
+// Lite phones too (owner), never under Reduce Motion.
 
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';

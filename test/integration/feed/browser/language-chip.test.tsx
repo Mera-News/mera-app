@@ -575,7 +575,8 @@ describe('cloud mode', () => {
   });
 });
 
-// Owner: when a translation step lands, a scanner line sweeps the page once, drawn over the view.
+// Owner: when a translation step lands, a scanner line sweeps the page once, drawn over the view,
+// on Lite phones too; only Reduce Motion turns it off.
 // Down for the first pass, up when the cloud's sharper text lands; once per page per step.
 describe('the scanner line', () => {
   const { scanStep } = require('@/components/custom/browser/useBrowserScreen');
@@ -634,12 +635,12 @@ describe('the scanner line', () => {
     expect(scanStep('refining', 'error', true, new Set(['down']))).toBeNull();
   });
 
-  it('draws nothing on a Lite phone', async () => {
+  it('sweeps on a Lite phone too', async () => {
     useDisplayPrefsStore.setState({ liteMode: true });
     await mount();
     await loadPage('https://pub.com/story', 'fr');
     await state({ state: 'done', source: 'fr', target: 'en' });
-    expect(scans()).toEqual({ down: 0, up: 0 });
+    expect(scans()).toEqual({ down: 1, up: 0 });
   });
 
   it('draws nothing under Reduce Motion', async () => {
