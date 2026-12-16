@@ -288,14 +288,14 @@
     "statsSyncStories_zero": "Aucune histoire retenue pour vous pour l'instant.",
     "statsSyncStories_one": "Pour l'instant, {{formatted}} histoire est retenue pour vous.",
     "statsSyncStories_other": "Pour l'instant, {{formatted}} histoires sont retenues pour vous.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} nouvel article",
+    "newStoriesPill_other": "{{count}} nouveaux articles",
+    "newStoriesPillA11y_one": "Afficher {{count}} nouvel article",
+    "newStoriesPillA11y_other": "Afficher {{count}} nouveaux articles",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Aucun article pour vous pour le moment",
+      "stories_one": "{{formatted}} article pour vous",
+      "stories_other": "{{formatted}} articles pour vous",
       "cantReach": "Impossible d'accéder aux actualités pour le moment"
     }
   },
@@ -1043,7 +1043,7 @@
     "restoreFailedPlayStore": "Impossible de joindre Google Play. Réessayez.",
     "redeemCode": "Utiliser un code",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play accepte les codes promo lors de l'achat. Appuyez sur Voir les abonnements, choisissez une offre, ouvrez le mode de paiement sur l'écran de Google, appuyez sur Utiliser un code promo et saisissez votre code."
   },
   "tabs": {
     "deck": "Fil d'actu",

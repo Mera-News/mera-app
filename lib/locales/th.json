@@ -268,13 +268,13 @@
     "statsStories_other": "{{formatted}} เรื่องในฟีดที่คัดมาให้คุณ,",
     "statsSyncStories_zero": "ยังไม่มีเรื่องในฟีดที่คัดมาให้คุณ",
     "statsSyncStories_other": "{{formatted}} เรื่องในฟีดที่คัดมาให้คุณจนถึงตอนนี้",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "มีข่าวใหม่ {{count}} เรื่อง",
+    "newStoriesPill_other": "มีข่าวใหม่ {{count}} เรื่อง",
+    "newStoriesPillA11y_one": "แสดงข่าวใหม่ {{count}} เรื่อง",
+    "newStoriesPillA11y_other": "แสดงข่าวใหม่ {{count}} เรื่อง",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "ยังไม่มีข่าวสำหรับคุณ",
+      "stories_other": "ข่าวสำหรับคุณ {{formatted}} เรื่อง",
       "cantReach": "ตอนนี้เข้าถึงข่าวไม่ได้"
     }
   },
@@ -1018,7 +1018,7 @@
     "restoreFailedPlayStore": "เชื่อมต่อกับ Google Play ไม่ได้ ลองอีกครั้ง",
     "redeemCode": "แลกรับโค้ด",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play รับโค้ดโปรโมชันระหว่างการซื้อ แตะดูแพ็กเกจ เลือกแพ็กเกจ เปิดวิธีการชำระเงินในหน้าจอของ Google แตะแลกรับโค้ด แล้วกรอกโค้ดของคุณ"
   },
   "tabs": {
     "deck": "ฟีด",

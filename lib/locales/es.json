@@ -284,14 +284,14 @@
     "statsSyncStories_zero": "Todavía no hay historias para ti.",
     "statsSyncStories_one": "{{formatted}} historia elegida para ti por ahora.",
     "statsSyncStories_other": "{{formatted}} historias elegidas para ti por ahora.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} noticia nueva",
+    "newStoriesPill_other": "{{count}} noticias nuevas",
+    "newStoriesPillA11y_one": "Mostrar {{count}} noticia nueva",
+    "newStoriesPillA11y_other": "Mostrar {{count}} noticias nuevas",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Aún no hay noticias para ti",
+      "stories_one": "{{formatted}} noticia para ti",
+      "stories_other": "{{formatted}} noticias para ti",
       "cantReach": "No se puede acceder a las noticias ahora"
     }
   },
@@ -1039,7 +1039,7 @@
     "restoreFailedPlayStore": "No se pudo conectar con Google Play. Inténtalo de nuevo.",
     "redeemCode": "Canjear un código",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play aplica los códigos promocionales durante la compra. Toca Ver planes, elige un plan, abre el método de pago en la pantalla de Google, toca Canjear código e introduce tu código."
   },
   "tabs": {
     "deck": "Noticias",

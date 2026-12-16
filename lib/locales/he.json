@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "לא הצלחנו להגיע ל-Google Play. נסה שוב.",
     "redeemCode": "מימוש קוד",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play מקבל קודי קידום מכירות במסגרת הרכישה. הקישו על הצגת תוכניות, בחרו תוכנית, פתחו את אמצעי התשלום במסך של Google, הקישו על מימוש קוד והזינו את הקוד שלכם."
   },
   "feed": {
     "allCaughtUp": "עדכנת את כל מה שנוגע אליך.",

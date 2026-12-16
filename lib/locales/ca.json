@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "No hem pogut connectar amb Google Play. Torna-ho a provar.",
     "redeemCode": "Bescanvia un codi",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play accepta codis promocionals dins de la compra. Toca Veure plans, tria un pla, obre el mètode de pagament a la pantalla de Google, toca Canvia el codi i introdueix el teu codi."
   },
   "feed": {
     "allCaughtUp": "Ja estàs al dia de tot el que t'afecta.",

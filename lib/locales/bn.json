@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "গুগল প্লেতে পৌঁছানো যায়নি। আবার চেষ্টা করুন।",
     "redeemCode": "কোড রিডিম করুন",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play কেনাকাটার ভেতরেই প্রোমো কোড নেয়। “View plans” ট্যাপ করুন, একটি প্ল্যান বেছে নিন, Google-এর স্ক্রিনে পেমেন্ট পদ্ধতি খুলুন, “Redeem code” ট্যাপ করুন এবং আপনার কোড লিখুন।"
   },
   "feed": {
     "allCaughtUp": "আপনাকে প্রভাবিত করে এমন সব খবর আপনি দেখে ফেলেছেন।",

@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Google Play'ga ei õnnestunud ühendust luua. Proovi uuesti.",
     "redeemCode": "Lunasta kood",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play võtab promokoodid ostu käigus vastu. Puuduta valikut Vaata pakette, vali pakett ja ava makseviis Google'i ekraanil, puuduta valikut Lunasta kood ja sisesta oma kood."
   },
   "feed": {
     "allCaughtUp": "Oled kõigest, mis sind puudutab, kursis.",

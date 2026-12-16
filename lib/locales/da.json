@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Kunne ikke nå Google Play. Prøv igen.",
     "redeemCode": "Indløs en kode",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play tager promokoder under købet. Tryk på Se abonnementer, vælg et abonnement, åbn betalingsmetoden på Googles skærm, tryk på Indløs kode og indtast din kode."
   },
   "feed": {
     "allCaughtUp": "Du har set alt, der betyder noget for dig.",
@@ -930,7 +930,7 @@
     "onPhoneIntro": "Mera AI kører på denne telefon, med ubegrænset læsning.",
     "stepModelTitle": "Mera AI til denne telefon",
     "stepOnTitle": "Kør på denne telefon",
-    "stepChatTitle": "Mera chat",
+    "stepChatTitle": "Mera-chat",
     "turnOn": "Slå til",
     "chatInCloudTitle": "Brug privat cloud til chat",
     "chatInCloudNote": "En mere kapabel model til chat, med websøgning og faktatjek. Den kører i privat cloud, krypteret, så Mera ikke kan læse den. Dit feed bliver på denne telefon.",

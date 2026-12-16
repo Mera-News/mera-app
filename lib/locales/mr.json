@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "गूगल प्लेपर्यंत पोहोचता आले नाही. पुन्हा प्रयत्न करा.",
     "redeemCode": "कोड वापरा",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play मध्ये खरेदी करतानाच प्रोमो कोड वापरता येतो. 'प्लॅन पहा' वर टॅप करा, एक प्लॅन निवडा, Google च्या स्क्रीनवर पेमेंट पद्धत उघडा, 'कोड रिडीम करा' वर टॅप करा आणि तुमचा कोड टाका."
   },
   "feed": {
     "allCaughtUp": "तुमच्यावर परिणाम करणाऱ्या सर्व गोष्टी तुम्ही पाहिल्या आहेत.",
@@ -2104,11 +2104,11 @@
                 "text": "मेरा वाचत असताना मेरा बटण हलते आणि बाकी वेळ स्थिर राहते। काहीतरी आणले जात आहे याचा हा एकमेव संकेत आहे।"
               },
               "continuous": {
-                "label": "Continuous feed",
+                "label": "सतत फीड",
                 "text": "वर असलेले मेरा चिन्ह मेरा वाचत असताना रंग बदलते आणि बाकी वेळ स्थिर राहते। काहीतरी आणले जात आहे याचा हा एकमेव संकेत आहे।"
               },
               "sectioned": {
-                "label": "Sectioned feed",
+                "label": "विभागानुसार फीड",
                 "text": "त्याच बातम्या तथ्यांनुसार गटात लावलेल्या, तुमच्या प्रोफाइलमधील प्रत्येक तथ्यासाठी एक विभाग, न वाचलेल्या बातम्या आधी।"
               }
             }

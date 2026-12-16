@@ -284,14 +284,14 @@
     "statsSyncStories_zero": "Nessuna storia per te ancora.",
     "statsSyncStories_one": "{{formatted}} storia per te finora.",
     "statsSyncStories_other": "{{formatted}} storie per te finora.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} nuova notizia",
+    "newStoriesPill_other": "{{count}} nuove notizie",
+    "newStoriesPillA11y_one": "Mostra {{count}} nuova notizia",
+    "newStoriesPillA11y_other": "Mostra {{count}} nuove notizie",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Nessuna notizia per te per ora",
+      "stories_one": "{{formatted}} notizia per te",
+      "stories_other": "{{formatted}} notizie per te",
       "cantReach": "Impossibile raggiungere le notizie al momento"
     }
   },
@@ -1039,7 +1039,7 @@
     "restoreFailedPlayStore": "Impossibile raggiungere Google Play. Riprova.",
     "redeemCode": "Riscatta un codice",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play accetta i codici promozionali durante l'acquisto. Tocca Visualizza piani, scegli un piano, apri il metodo di pagamento nella schermata di Google, tocca Riscatta codice e inserisci il tuo codice."
   },
   "tabs": {
     "deck": "Notizie",

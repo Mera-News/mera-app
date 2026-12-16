@@ -268,14 +268,14 @@
     "statsStories_other": "{{formatted}} câu chuyện dành cho bạn,",
     "statsSyncStories_zero": "Chưa có câu chuyện nào dành cho bạn.",
     "statsSyncStories_other": "{{formatted}} câu chuyện dành cho bạn cho đến lúc này.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} tin mới",
+    "newStoriesPill_other": "{{count}} tin mới",
+    "newStoriesPillA11y_one": "Hiển thị {{count}} tin mới",
+    "newStoriesPillA11y_other": "Hiển thị {{count}} tin mới",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Chưa có tin nào dành cho bạn",
+      "stories_one": "{{formatted}} tin dành cho bạn",
+      "stories_other": "{{formatted}} tin dành cho bạn",
       "cantReach": "Hiện không thể tải tin tức"
     }
   },
@@ -1019,7 +1019,7 @@
     "restoreFailedPlayStore": "Không thể kết nối với Google Play. Hãy thử lại.",
     "redeemCode": "Đổi mã",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play nhận mã khuyến mãi ngay trong lúc mua. Chạm vào Xem gói, chọn một gói, mở phương thức thanh toán trên màn hình của Google, chạm vào Đổi mã rồi nhập mã của bạn."
   },
   "tabs": {
     "deck": "Bảng tin",
