@@ -7,8 +7,14 @@ import countries from 'i18n-iso-countries';
 
 import { alpha2OfPage, countryPageId } from '@/components/custom/nav/page-registry';
 import type { ArrangeCountryOption, ArrangeDraft } from '@/components/custom/nav/types';
-import { searchSourceCountries } from '@/components/custom/publication-preferences/country-search';
+import { localizedCountryName, searchSourceCountries } from '@/components/custom/publication-preferences/country-search';
 import { getCountryName } from '@/lib/algorithms/country-utils';
+
+/** A country page's pill name in the app language. The scope's own label is the English name
+ *  it was derived with, kept only when the scope carries no alpha-3. */
+export function countryPillLabel(scope: { countryCodeAlpha3?: string | null; label: string }, appLanguage: string): string {
+    return scope.countryCodeAlpha3 ? localizedCountryName(scope.countryCodeAlpha3, appLanguage, true) : scope.label;
+}
 
 /**
  * Options from alpha-3 codes. The `GLOBAL` sentinel and any code with no

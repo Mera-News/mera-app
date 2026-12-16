@@ -75,10 +75,11 @@ function libLanguage(appLanguage: string): string {
     return entry.file;
 }
 
-/** A country's name in the app language (English where the language has no list). */
-export function localizedCountryName(alpha3: string, appLanguage: string): string {
+/** A country's name in the app language (English where the language has no list). `short` takes
+ *  the common name where the list holds one ("Duitsland", not "Bondsrepubliek Duitsland"). */
+export function localizedCountryName(alpha3: string, appLanguage: string, short = false): string {
     const lang = libLanguage(appLanguage);
-    return (lang !== 'en' && countries.getName(alpha3, lang)) || getCountryName(alpha3);
+    return (lang !== 'en' && countries.getName(alpha3, lang, { select: short ? 'alias' : 'official' })) || getCountryName(alpha3);
 }
 
 export interface SourceCountryHit {

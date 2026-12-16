@@ -22,7 +22,7 @@ import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
 import WorldTopicPill from './WorldTopicPill';
-import { commitWorldDraft, searchCountryOptions } from './world-arrange';
+import { commitWorldDraft, countryPillLabel, searchCountryOptions } from './world-arrange';
 
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
 
@@ -87,9 +87,9 @@ export function WorldPages() {
             pages.map((p) =>
                 p.id === 'world'
                     ? { id: p.id, label: t(PAGE_META.world.labelKey), icon: 'public' as const }
-                    : { id: p.id, label: p.scope.label, flagAlpha2: alpha2OfPage(p.id) ?? undefined },
+                    : { id: p.id, label: countryPillLabel(p.scope, appLanguage), flagAlpha2: alpha2OfPage(p.id) ?? undefined },
             ),
-        [pages, t],
+        [pages, t, appLanguage],
     );
 
     const arrange: ArrangeConfig = useMemo(() => {
@@ -105,7 +105,7 @@ export function WorldPages() {
             footnoteFor: (id) => {
                 const page = byId.get(id);
                 return page?.origin === 'place'
-                    ? t('world.arrange.placesNote', { country: page.scope.label })
+                    ? t('world.arrange.placesNote', { country: countryPillLabel(page.scope, appLanguage) })
                     : null;
             },
             removable: (id) => id !== 'world',
