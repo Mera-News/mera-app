@@ -3,6 +3,8 @@
 // every state named (too short, searching, failed, none), because a search that shows nothing reads as
 // broken. Sources also finds countries above the hits and opens pages; onboarding stays in the wizard, so
 // there a row tap stars it and there is no Not preferred. Nothing typed is stored.
+// Onboarding keeps every publication seen starred right under the input, in the order they were starred,
+// and never drops one, even on unstar (a row never jumps under a finger); a starred search hit joins them.
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -74,6 +76,10 @@ export default function SourcesList({
     const [searched, setSearched] = useState(false);
     const [failed, setFailed] = useState(false);
     const [attempt, setAttempt] = useState(0);
+    // Onboarding: the starred rows, in star order, never removed.
+    const [pinned, setPinned] = useState<SourceItem[]>([]);
+    // Search hits the reader tapped, pinned once the star lands.
+    const [tappedHits, setTappedHits] = useState<readonly SourceItem[]>([]);
 
     useEffect(() => {
         if (trimmed.length < MIN_QUERY_LENGTH) {
@@ -112,6 +118,23 @@ export default function SourcesList({
     );
     const help = <InheritedStarHelp country={prefs.helpCountry} onClose={prefs.closeHelp} />;
 
+    const pinnedKeys = new Set(pinned.map((p) => p.key));
+    const newlyStarred = settings
+        ? []
+        : [...items, ...tappedHits].filter(
+              (i, n, all) =>
+                  i.kind === 'publisher' &&
+                  !pinnedKeys.has(i.key) &&
+                  all.findIndex((o) => o.key === i.key) === n &&
+                  prefs.publisherRow({ publisherId: i.publisherId ?? i.key, rawName: i.rawName, countryCode: i.countryCode, sourceNames: i.sourceNames }).starred,
+          );
+    const newlyKey = newlyStarred.map((i) => i.key).join('\n');
+    useEffect(() => {
+        if (newlyStarred.length) setPinned((prev) => [...prev, ...newlyStarred.filter((i) => !prev.some((p) => p.key === i.key))]);
+        // The keys say what changed; the items are read with them.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [newlyKey]);
+
     // withCountry: search hits and Settings' rows name their country; onboarding's own outlets are the reader's.
     const publisherRow = (
         p: { publisherId: string | null; key: string; rawName: string; countryCode: string | null; sourceNames?: readonly string[] },
@@ -119,10 +142,18 @@ export default function SourcesList({
         withCountry: boolean,
     ) => {
         const row = prefs.publisherRow({ publisherId: p.publisherId ?? p.key, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames });
+        const onStar = (shownAs: string) => {
+            if (!settings && !pinnedKeys.has(p.key) && !tappedHits.some((h) => h.key === p.key)) {
+                const hit: SourceItem = { kind: 'publisher', key: p.key, publisherId: p.publisherId, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames, testID: `onboarding-masthead-${p.key}` };
+                setTappedHits((prev) => [...prev, hit]);
+            }
+            row.onStar(shownAs);
+        };
         return (
             <SourceRow
                 key={p.key}
                 {...row}
+                onStar={onStar}
                 country={withCountry && p.countryCode ? { alpha3: p.countryCode, name: localizedCountryName(p.countryCode, appLanguage) } : null}
                 onNotPreferred={settings ? row.onNotPreferred : undefined}
                 rawName={p.rawName}
@@ -135,7 +166,7 @@ export default function SourcesList({
     if (!query.trim()) {
         return (
             <View testID={settings ? 'sources-list' : 'onboarding-mastheads'}>
-                {items.map((item) => {
+                {(settings ? items : [...pinned, ...items.filter((i) => !pinnedKeys.has(i.key))]).map((item) => {
                     if (item.kind === 'publisher') return publisherRow(item, item.testID, settings);
                     const name = localizedCountryName(item.alpha3, appLanguage);
                     return (
