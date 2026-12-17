@@ -1,12 +1,9 @@
-// The World variant of the Arrange overlay, as pure functions: the country
-// list behind the add field, its search, and the commit of a draft.
-// RN-free and i18n-free so each rule is tested on its own (WorldPages wires
-// them to the overlay, the services and the translated note).
+// The country list and its search, as pure functions (the fact sheet's
+// country picker). RN-free and i18n-free so each rule is tested on its own.
 
 import countries from 'i18n-iso-countries';
 
-import { alpha2OfPage, countryPageId } from '@/components/custom/nav/page-registry';
-import type { ArrangeCountryOption, ArrangeDraft } from '@/components/custom/nav/types';
+import type { ArrangeCountryOption } from '@/components/custom/nav/types';
 import { searchSourceCountries } from '@/components/custom/publication-preferences/country-search';
 import { getCountryName } from '@/lib/algorithms/country-utils';
 
@@ -55,32 +52,4 @@ export function allCountryOptions(): readonly ArrangeCountryOption[] {
  */
 export function searchCountryOptions(query: string, appLanguage: string): ArrangeCountryOption[] {
     return searchSourceCountries(query, appLanguage, Infinity).map((h) => ({ alpha2: h.alpha2, name: h.name }));
-}
-
-export interface WorldEditPorts {
-    readonly addCountry: (alpha2: string) => Promise<void>;
-    readonly removeCountry: (alpha2: string) => Promise<void>;
-    readonly saveOrder: (ids: readonly string[]) => void;
-}
-
-/**
- * Commit a ✓'d draft: removals, then additions, then the order. Removed ids
- * leave the stored order (so a later re-add lands at the end, not in a stale
- * slot); added countries the overlay did not place are appended. World is
- * never removed (the overlay offers no ×), and a stray id is ignored here too.
- */
-export async function commitWorldDraft(draft: ArrangeDraft, ports: WorldEditPorts): Promise<void> {
-    const removed = new Set<string>(draft.removed.filter((id) => id !== 'world'));
-    for (const id of removed) {
-        const a2 = alpha2OfPage(id);
-        if (a2) await ports.removeCountry(a2);
-    }
-    const addedIds: string[] = [];
-    for (const a2 of draft.added) {
-        await ports.addCountry(a2);
-        addedIds.push(countryPageId(a2.trim()));
-    }
-    const order = draft.order.filter((id) => !removed.has(id)) as string[];
-    for (const id of addedIds) if (!order.includes(id)) order.push(id);
-    ports.saveOrder(order);
 }

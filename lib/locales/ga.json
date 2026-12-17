@@ -580,16 +580,6 @@
   "explore": {
     "serverUnavailable": "Ní féidir teagmháil a dhéanamh le Mera faoi láthair: bain triail eile as ar ball.",
     "searchNotSubscribed": "Teastaíonn plean gníomhach don chuardach",
-    "window": {
-      "label24": "24u",
-      "label48": "48u",
-      "a11y24": "Scéalta ón 24 uair an chloig seo caite",
-      "a11y48": "Scéalta ón 48 uair an chloig seo caite",
-      "label6": "6u",
-      "label12": "12u",
-      "a11y6": "Scéalta ón 6 uair an chloig seo caite",
-      "a11y12": "Scéalta ón 12 uair an chloig seo caite"
-    },
     "topicFilter": {
       "pill": "Gach ceann",
       "pillA11y": "Scagaire topaicí, {{topic}}. Tapáil faoi dhó chun athrú.",
@@ -3091,19 +3081,14 @@
       "stats": "Gníomhaíocht",
       "inbox": "Ionchas"
     },
-    "rearrangeA11y": "Athshocraigh leathanaigh {{tab}}",
     "pillA11y": "{{label}}, {{index}} as {{count}}",
     "pillNewA11y": "{{label}}, nuashonruithe nua, {{index}} as {{count}}",
     "arrange": {
-      "hint": "Tarraing chun an t-ordú a athrú. Is é an chéad leathanach an áit a n-osclaítear {{tab}}.",
       "moveEarlier": "Bog níos luaithe",
       "moveLater": "Bog níos déanaí",
-      "saved": "Ordú sábháilte",
       "removeA11y": "Bain {{name}}",
-      "addPlaceholder": "Cuir tír leis",
       "add": "Cuir leis",
-      "addA11y": "Cuir {{name}} leis",
-      "noMatch": "Níor aimsíodh tír do {{query}}"
+      "addA11y": "Cuir {{name}} leis"
     },
     "explainerA11y": "Maidir le {{page}}",
     "learnMore": "Foghlaim tuilleadh",
@@ -3135,9 +3120,6 @@
     "emptyWindowWorld": "Níl aon phríomhscéal sna {{hours}} uair an chloig seo caite.",
     "showWider": "Taispeáin 48 uair an chloig",
     "offline": "Tá tú as líne. Teastaíonn nasc ó leathanaigh an domhain agus ón gcuardach.",
-    "arrange": {
-      "placesNote": "Tagann {{country}} ó d'áiteanna. Má bhainann tú é, folaítear a leathanach. Fanann d'áiteanna mar atá. Cuardaigh é anseo chun é a thabhairt ar ais."
-    },
     "search": {
       "placeholder": "Cuardaigh an nuacht go léir",
       "empty": "Cuardaigh nuacht a fuair Mera sna 48 uair an chloig seo caite.",
@@ -3154,8 +3136,7 @@
     "explainer": {
       "window": "Socraíonn an lasc ama cé chomh fada siar a fhéachann an leathanach: 6, 12, 24 nó 48 uair an chloig. Ní chuntar ach altanna a foilsíodh laistigh den fhuinneog sin i ngach liosta.",
       "justMath": "Matamaitic amháin. Ní rangaíonn AI an leathanach seo. Feiceann gach duine na scéalta céanna. Braitheann an foilsitheoir a thaispeántar do gach ceann, agus an t-ordú, ar do theanga agus ar do scór léitheoireachta. Tá gach tuarascáil eile faoi Clúdach gaolmhar."
-    },
-    "homeRow": "Ar mhaith leat nuacht ón áit a bhfuil tú i do chónaí?"
+    }
   },
   "library": {
     "saved": {

@@ -1,18 +1,24 @@
-import WorldHomeRow from '@/components/custom/world/WorldHomeRow';
-import ScopeArticleList, { /* EXPLORE_WINDOWS_HOURS, */ type ExploreWindowHours } from '@/components/custom/explore/ScopeArticleList';
-// import InlineChoiceChip from '@/components/custom/nav/InlineChoiceChip';
-import { PAGE_META, alpha2OfPage } from '@/components/custom/nav/page-registry';
+import ExploreSetupSheet from '@/components/custom/explore/ExploreSetupSheet';
+import { commitExploreDraft, type DraftPage, type ExploreCommitResult, type ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
+import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
+import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/explore/ScopeArticleList';
+import SubscribeAskSheet, { type SubscribeAsk } from '@/components/custom/explore/SubscribeAskSheet';
+import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
+import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
 import TabPages from '@/components/custom/nav/TabPages';
-import type {
-    ArrangeConfig,
-    PagePill,
-    PageRenderProps,
-} from '@/components/custom/nav/types';
-import { addWorldCountry, removeWorldCountry, useWorldPages } from '@/lib/explore/world-pages';
+import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
+import {
+    followPublication,
+    removeExplorePageWithUndo,
+    unfollowPublication,
+} from '@/components/custom/publication-preferences/follow-publication';
+import { addWorldCountry, removeWorldCountry } from '@/lib/explore/world-pages';
+import logger from '@/lib/logger';
 import { setWorldPageOrder } from '@/lib/navigation/page-order';
+import { toastManager } from '@/lib/toast-manager';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { router } from 'expo-router';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
@@ -22,37 +28,37 @@ import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
 import WorldTopicPill from './WorldTopicPill';
-import { commitWorldDraft, searchCountryOptions } from './world-arrange';
 
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
 
 /**
- * The World tab: World, then one page per country, in the reader's order
- * (`useWorldPages`, lib/explore/world-pages). Each page is a
- * `ScopeArticleList` (direct server-paginated top headlines, nothing scored
- * or stored). Every page shows the last 24 hours. The 6/12/24/48h window
- * chip (and the empty state's "Show 48 hours") is COMMENTED OUT, not deleted
- * (owner: liked, but buggy); restore the commented lines to bring it back, and
- * `world.explainer.window` in page-registry's explainers. The header title
- * reads "Top headlines" (owner), not "Explore".
+ * The Explore tab: World, the country pages and one page per followed
+ * publication, in the reader's order (`useExplorePages`). A World or country
+ * page is a `ScopeArticleList` (server-paginated top headlines, nothing scored
+ * or stored), always the last 24 hours; a publication page is its latest news
+ * (`PublicationArticleList`). The title reads "Headlines" on World and country
+ * pages, the publication's name on its page.
  *
- * Arrange (a long press on a page name) adds a country through the overlay's
- * search, removes one with its ×, and reorders; nothing is written before ✓
- * (`commitWorldDraft`). The add search offers every country, saved pages
- * included: the overlay's draft filter hides what is still in the draft, so a
- * country × 'd in this draft can be found and brought back.
- * Removing a place-derived country only hides its page; the place stays.
+ * The + chip opens the setup sheet (draft-only, written on Done); then one
+ * subscribe question per newly followed publication. A long press on a chip
+ * shows × on every chip but World; × removes with Undo.
  *
  * The search icon in the header opens the full-screen Search route, a root
  * push, so this tab stays mounted underneath and Cancel lands where it was.
  */
 export function WorldPages() {
     const { t } = useTranslation();
-    const { pages, loaded, countries } = useWorldPages();
+    const { pages, loaded, countries, followed } = useExplorePages();
     const countriesKey = countries.join(',');
     const listEndClearance = useListEndClearance();
     const online = useIsOnline();
     const appLanguage = useAppLanguageStore((s) => s.appLanguage);
+    const [setupOpen, setSetupOpen] = useState(false);
+    // Mounted per open, so each open starts from the saved pages.
+    const [setupKey, setSetupKey] = useState(0);
+    // Done's writes, awaited once the sheet is gone.
+    const commitRef = useRef<Promise<ExploreCommitResult> | null>(null);
+    const [asks, setAsks] = useState<readonly SubscribeAsk[]>([]);
     const language = baseLang(appLanguage) ?? 'en';
 
     // Topic filter. The pick is tab-session state only: never stored, never in a URL, never logged.
@@ -75,42 +81,82 @@ export function WorldPages() {
         if (latched) setPick(null);
     }, [latched]);
 
-    // Window chip off (owner): every page is DEFAULT_WINDOW. Restore with the chip below.
-    // // Session-only, per page; a page keeps its window while warm in the pager.
-    // const [windows, setWindows] = useState<Readonly<Record<string, ExploreWindowHours>>>({});
-    // const setWindowFor = useCallback((pageId: string, hours: ExploreWindowHours) => {
-    //     setWindows((prev) => (prev[pageId] === hours ? prev : { ...prev, [pageId]: hours }));
-    // }, []);
-
+    const pageLabel = useCallback(
+        (p: ExplorePage) => (p.kind === 'publication' ? p.pub.rawName : p.kind === 'world' ? t(PAGE_META.world.labelKey) : p.world.scope.label),
+        [t],
+    );
     const pills: PagePill[] = useMemo(
         () =>
-            pages.map((p) =>
-                p.id === 'world'
-                    ? { id: p.id, label: t(PAGE_META.world.labelKey), icon: 'public' as const }
-                    : { id: p.id, label: p.scope.label, flagAlpha2: alpha2OfPage(p.id) ?? undefined },
+            pages.map((p): PagePill =>
+                p.kind === 'world'
+                    ? { id: p.id, label: pageLabel(p) }
+                    : p.kind === 'country'
+                      ? { id: p.id, label: pageLabel(p), flagAlpha2: alpha2OfPage(p.id) ?? undefined }
+                      : { id: p.id, label: pageLabel(p), icon: 'newspaper' },
             ),
-        [pages, t],
+        [pages, pageLabel],
+    );
+    const draftPages: DraftPage[] = useMemo(
+        () =>
+            pages.map((p): DraftPage =>
+                p.kind === 'publication'
+                    ? { kind: 'publication', id: p.id, label: pageLabel(p), pub: p.pub }
+                    : p.kind === 'world'
+                      ? { kind: 'world', id: 'world', label: pageLabel(p) }
+                      : { kind: 'country', id: p.id, label: pageLabel(p), alpha2: alpha2OfPage(p.id) ?? '' },
+            ),
+        [pages, pageLabel],
     );
 
-    const arrange: ArrangeConfig = useMemo(() => {
-        const byId = new Map(pages.map((p) => [p.id as string, p]));
-        return {
-            onSave: (draft) =>
-                commitWorldDraft(draft, {
-                    addCountry: addWorldCountry,
-                    removeCountry: removeWorldCountry,
-                    saveOrder: setWorldPageOrder,
-                }),
-            search: (query) => searchCountryOptions(query, appLanguage),
-            footnoteFor: (id) => {
-                const page = byId.get(id);
-                return page?.origin === 'place'
-                    ? t('world.arrange.placesNote', { country: page.scope.label })
-                    : null;
+    const openSetup = useCallback(() => {
+        setSetupKey((k) => k + 1);
+        setSetupOpen(true);
+    }, []);
+    const onDone = useCallback((draft: ExploreDraft) => {
+        commitRef.current = commitExploreDraft(draft, {
+            removeCountry: removeWorldCountry,
+            addCountry: addWorldCountry,
+            follow: followPublication,
+            unfollow: unfollowPublication,
+            saveOrder: setWorldPageOrder,
+        });
+        setSetupOpen(false);
+    }, []);
+    // The sheet is gone: then the subscribe questions, or the failure toast (a Modal or toast raised while
+    // the sheet still closes is lost on Android).
+    const onSetupClosed = useCallback(() => {
+        const commit = commitRef.current;
+        commitRef.current = null;
+        if (!commit) return;
+        commit.then(
+            (res) => {
+                if (res.failed > 0) toastManager.showInfo(t('you.sources.saveError'));
+                if (res.followed.length > 0) setAsks(res.followed.map((f) => ({ pub: f.pub, label: f.label })));
             },
-            removable: (id) => id !== 'world',
-        };
-    }, [pages, t, appLanguage]);
+            (error) => logger.captureException(error, { tags: { component: 'WorldPages', method: 'commitExploreDraft' } }),
+        );
+    }, [t]);
+
+    const onRemovePage = useCallback(
+        (id: PageId) => {
+            const page = pages.find((p) => p.id === id);
+            if (!page || page.kind === 'world') return;
+            const label = pageLabel(page);
+            const removable =
+                page.kind === 'publication'
+                    ? { kind: 'publication' as const, id: page.id, pub: page.pub }
+                    : { kind: 'country' as const, id: page.world.id, alpha2: alpha2OfPage(page.id) ?? '' };
+            void removeExplorePageWithUndo(removable, label, t, { removeCountry: removeWorldCountry, addCountry: addWorldCountry });
+        },
+        [pages, pageLabel, t],
+    );
+    const title = useCallback(
+        (id: PageId) => {
+            const page = pages.find((p) => p.id === id);
+            return page?.kind === 'publication' ? pageLabel(page) : t('sources.topHeadlines');
+        },
+        [pages, pageLabel, t],
+    );
 
     const openSearch = useCallback(() => router.push('/logged-in/search'), []);
 
@@ -132,24 +178,35 @@ export function WorldPages() {
         ({ pageId, active, header }: PageRenderProps) => {
             const page = pages.find((p) => p.id === pageId);
             if (!page) return null;
-            const hours = DEFAULT_WINDOW; // windows[pageId] ?? DEFAULT_WINDOW;
+            if (page.kind === 'publication') {
+                return (
+                    <PublicationArticleList
+                        // An app-language change is a fresh list.
+                        key={`${page.pub.publisherId}:${language}`}
+                        publisherId={page.pub.publisherId}
+                        sourceNames={page.pub.sourceNames}
+                        active={active}
+                        headerHeight={header.headerHeight}
+                        scrollHandler={header.scrollHandler}
+                        bottomClearance={listEndClearance}
+                    />
+                );
+            }
             // A page not yet answered has no facets: ask with the pick as is.
             const facets = pageFacets[pageId];
             const topicId = facets ? effectivePick(pick, facets) : pick;
             return (
                 <ScopeArticleList
-                    // A window, topic, app-language or Places change is a fresh list: new first page,
+                    // A topic, app-language or Places change is a fresh list: new first page,
                     // cursor and generation. The pager keys the panel by page id.
-                    key={`${hours}:${topicId ?? ''}:${language}:${countriesKey}`}
+                    key={`${DEFAULT_WINDOW}:${topicId ?? ''}:${language}:${countriesKey}`}
                     topicId={topicId}
                     language={language}
                     countries={countries}
                     pickLabel={pickName}
-                    leading={page.scope.kind === 'world' ? <WorldHomeRow /> : undefined}
                     onFacets={reportFacets(pageId)}
-                    scope={page.scope}
-                    windowHours={hours}
-                    // onWindowChange={(next) => setWindowFor(pageId, next)}
+                    scope={page.world.scope}
+                    windowHours={DEFAULT_WINDOW}
                     active={active}
                     // Gate the QUERY, not the mount: before locations emit, the
                     // country pages are the device-country fallback.
@@ -160,22 +217,8 @@ export function WorldPages() {
                 />
             );
         },
-        [pages, /* windows, setWindowFor, */ loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey],
+        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey],
     );
-
-    // const renderTitleChip = useCallback(
-    //     (pageId: string) => (
-    //         <InlineChoiceChip
-    //             options={EXPLORE_WINDOWS_HOURS}
-    //             value={windows[pageId] ?? DEFAULT_WINDOW}
-    //             labelOf={(h) => t(`explore.window.label${h}`)}
-    //             a11yLabelOf={(h) => t(`explore.window.a11y${h}`)}
-    //             onChange={(next) => setWindowFor(pageId, next)}
-    //             testID="explore-window"
-    //         />
-    //     ),
-    //     [windows, setWindowFor, t],
-    // );
 
     const activeFacets = activeId ? pageFacets[activeId] : undefined;
     // A set pick keeps the pill (and its ✕) while the next page loads.
@@ -184,19 +227,31 @@ export function WorldPages() {
 
     return (
         <>
-        <TabPages
-            tab="world"
-            pages={pills}
-            renderPage={renderPage}
-            onSearch={openSearch}
-            arrange={arrange}
-            title={t('sources.topHeadlines')}
-            // renderTitleChip={renderTitleChip}
-            testID="world-pages"
-        />
-        {showPill ? (
-            <WorldTopicPill topics={topics} facets={activeFacets ?? []} pick={pick} onPick={setPick} />
-        ) : null}
+            <TabPages
+                tab="world"
+                pages={pills}
+                renderPage={renderPage}
+                onSearch={openSearch}
+                title={title}
+                removablePage={(id) => id !== 'world'}
+                onRemovePage={onRemovePage}
+                onAddPages={openSetup}
+                testID="world-pages"
+            />
+            {showPill ? <WorldTopicPill topics={topics} facets={activeFacets ?? []} pick={pick} onPick={setPick} /> : null}
+            {setupKey > 0 ? (
+                <ExploreSetupSheet
+                    key={setupKey}
+                    visible={setupOpen}
+                    pages={draftPages}
+                    placeCountries={countries}
+                    followed={followed}
+                    onDone={onDone}
+                    onClose={() => setSetupOpen(false)}
+                    onClosed={onSetupClosed}
+                />
+            ) : null}
+            {asks.length > 0 ? <SubscribeAskSheet queue={asks} onDone={() => setAsks([])} /> : null}
         </>
     );
 }

@@ -530,16 +530,6 @@
   "explore": {
     "serverUnavailable": "Mera pašlaik nav sasniedzama. Mēģini vēlreiz pēc brīža.",
     "searchNotSubscribed": "Meklēšanai nepieciešams aktīvs abonements",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Stāsti no pēdējām 24 stundām",
-      "a11y48": "Stāsti no pēdējām 48 stundām",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Stāsti no pēdējām 6 stundām",
-      "a11y12": "Stāsti no pēdējām 12 stundām"
-    },
     "topicFilter": {
       "pill": "Visi",
       "pillA11y": "Tēmu filtrs, {{topic}}. Divreiz pieskarties, lai mainītu.",
@@ -2979,19 +2969,14 @@
       "stats": "Aktivitāte",
       "inbox": "Iesūtne"
     },
-    "rearrangeA11y": "Pārkārtot {{tab}} lapas",
     "pillA11y": "{{label}}, {{index}} no {{count}}",
     "pillNewA11y": "{{label}}, jaunumi, {{index}} no {{count}}",
     "arrange": {
-      "hint": "Velc, lai mainītu secību. Pirmā lapa ir tā, kur atveras {{tab}}.",
       "moveEarlier": "Pārvietot uz priekšu",
       "moveLater": "Pārvietot uz beigām",
-      "saved": "Secība saglabāta",
       "removeA11y": "Noņemt {{name}}",
-      "addPlaceholder": "Pievienot valsti",
       "add": "Pievienot",
-      "addA11y": "Pievienot {{name}}",
-      "noMatch": "Netika atrasta valsts pēc vaicājuma {{query}}"
+      "addA11y": "Pievienot {{name}}"
     },
     "explainerA11y": "Par {{page}}",
     "learnMore": "Uzzināt vairāk",
@@ -3023,9 +3008,6 @@
     "emptyWindowWorld": "Pēdējo {{hours}} stundu laikā nav galveno stāstu.",
     "showWider": "Rādīt 48 stundas",
     "offline": "Tu esi bezsaistē. Pasaules lapām un meklēšanai vajag savienojumu.",
-    "arrange": {
-      "placesNote": "{{country}} nāk no tavām vietām. Ja to noņem, tās lapa tiek paslēpta. Tavas vietas paliek. Meklē to šeit, lai atgrieztu."
-    },
     "search": {
       "placeholder": "Meklēt visās ziņās",
       "empty": "Meklē ziņās, ko Mera atrada pēdējo 48 stundu laikā.",
@@ -3040,8 +3022,7 @@
     "explainer": {
       "window": "Laika pārslēgs nosaka, cik tālu atpakaļ lapa skatās: 6, 12, 24 vai 48 stundas. Katrā sarakstā tiek skaitīti tikai raksti, kas publicēti šajā logā.",
       "justMath": "Tikai matemātika. Šo lapu nekārto neviens AI. Visi redz vienus un tos pašus stāstus. Katram rakstam parādītā publikācija un secība ir atkarīga no tavas valodas un lasīšanas rādītāja. Visi citi pārskati atrodas sadaļā Saistītie raksti."
-    },
-    "homeRow": "Vai gribi ziņas no vietas, kur dzīvo?"
+    }
   },
   "library": {
     "saved": {

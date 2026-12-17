@@ -7,12 +7,13 @@
 //    header size, centred in the MEASURED space the side slots leave (owner:
 //    the original pills, restored). All names show when they fit, else the
 //    selected one's; the fill rides the pager's `progress`.
-//  - `scroll` (World): TWO rows. The top row carries the tab's title, the
-//    title chip (World's time window), then search at the end; the
-//    pages sit below it as COUNTRY CHIPS (board 35-app-world: 15pt on a 1pt
-//    line edge, the open one filled in ink), never text tabs, in one
-//    scrolling row that fades by distance from either screen edge, per chip
-//    on the UI thread (no JS per scroll frame).
+//  - `scroll` (Explore): TWO rows. The top row carries the title (the open
+//    page's), then search at the end; the pages sit below it as CHIPS (board
+//    35-app-world: 15pt on a 1pt line edge, the open one filled in ink; a
+//    country has its flag, a publication a newspaper glyph), never text tabs,
+//    in one scrolling row that fades by distance from either screen edge, per
+//    chip on the UI thread (no JS per scroll frame). A + chip ends the row
+//    (the setup sheet). A long press shows × on every removable chip.
 //  - No ? in the header (owner): it crowded the row's controls.
 //  - New content is a 7pt dot, never a count.
 //  - Tabs draw 34pt tall in a 44pt frame (padding given back by the row's
@@ -61,8 +62,8 @@ const PILL_FRAME_PAD = 5;
 const PILL_GAP = 6;
 /** A chip's 1pt edge, drawn outside its own box. */
 const CHIP_EDGE_PX = 1;
-/** The edit circle's touch grows to 44pt across (it is 34pt). */
-const EDIT_HIT_SLOP = { left: 5, right: 5 };
+/** The + chip's touch grows to 44pt across (it is 34pt). */
+const ADD_HIT_SLOP = { left: 5, right: 5 };
 const LONG_PRESS_MS = 400;
 /** The tab header's side padding (TabPages). World's row cancels it, so its
  *  scroller spans the screen and a pill fades out before the screen edge. */
@@ -91,10 +92,8 @@ interface PageStripProps {
   readonly onSelect: (id: PageId) => void;
   /** World: the search button, at the top row's end. */
   readonly onSearch?: () => void;
-  /** `scroll` only: the top row's title (the tab's name) and the control
-   *  right after it (World's time window). */
+  /** `scroll` only: the top row's title (the open page's). */
   readonly title?: string;
-  readonly titleChip?: React.ReactNode;
   /** Default `scroll`. */
   readonly variant?: 'segmented' | 'scroll' | 'title';
   /** `segmented`: the track spans the row (Library). */
@@ -105,11 +104,14 @@ interface PageStripProps {
   readonly leading?: React.ReactNode;
   /** Segmented rows: a control at the row's end (the Feed's bell), balanced by an empty slot at the start. */
   readonly trailing?: React.ReactNode;
-  /** A long press on a pill (World: opens Arrange with that page lifted). */
+  /** A long press on a chip (Explore: remove mode on). */
   readonly onLongPressPill?: (id: PageId) => void;
-  /** World: the edit button after the last pill (opens Arrange). Absent while
-   *  Arrange is open, which has its own ✓. */
-  readonly onEdit?: () => void;
+  /** Explore: remove mode is on, so removable chips show ×. */
+  readonly removing?: boolean;
+  readonly removable?: (id: PageId) => boolean;
+  readonly onRemovePill?: (id: PageId) => void;
+  /** Explore: the + chip after the last chip (opens the setup sheet). */
+  readonly onAdd?: () => void;
 }
 
 const NO_DOT: PageDot = { visible: false };
@@ -120,13 +122,15 @@ interface PillProps {
   readonly active: boolean;
   readonly position: number;
   readonly count: number;
-  readonly tabLabel: string;
   readonly onSelect: (id: PageId) => void;
   readonly onLongPress?: (id: PageId) => void;
   readonly onLayout: (id: PageId, x: number, width: number) => void;
   readonly fade?: RowFade;
-  /** World: an outlined chip, filled in ink when open. */
+  /** Explore: an outlined chip, filled in ink when open. */
   readonly chip?: boolean;
+  /** Set on a removable chip: × while `removing`, and a VoiceOver action always. */
+  readonly onRemove?: (id: PageId) => void;
+  readonly removing?: boolean;
 }
 
 type RowFade = { scrollX: SharedValue<number>; viewport: SharedValue<number> };
@@ -146,38 +150,31 @@ function useEdgeFade(fade: RowFade | undefined) {
   return { x, w, fadeStyle };
 }
 
-/** World's edit button: the last item of the row, opening Arrange, in the
- *  country chips' glass and EXACTLY their size and frame (so it centres with
+/** Explore's + chip: the last item of the row, opening the setup sheet, in
+ *  the chips' look and EXACTLY their size and frame (so it centres with
  *  them); hitSlop makes its touch 44pt wide. */
-const EditButton: React.FC<{ readonly onPress: () => void; readonly label: string; readonly fade?: RowFade }> = ({
-  onPress,
-  label,
-  fade,
-}) => {
+const AddChip: React.FC<{ readonly onPress: () => void; readonly fade?: RowFade }> = ({ onPress, fade }) => {
+  const { t } = useTranslation();
   const colors = useColors();
   const { x, w, fadeStyle } = useEdgeFade(fade);
   return (
     <Animated.View
-      style={[styles.editFrame, fade ? fadeStyle : null]}
+      style={[styles.addFrame, fade ? fadeStyle : null]}
       onLayout={(e) => {
         x.value = e.nativeEvent.layout.x;
         w.value = e.nativeEvent.layout.width;
       }}
     >
-      <View pointerEvents="none" {...GLYPH_HIDDEN}>
-        <View style={{ borderRadius: 999, overflow: 'hidden', borderWidth: CHIP_EDGE_PX, borderColor: colors.line, backgroundColor: colors.surface }}>
-          <View style={[styles.editCircle, { borderColor: colors.trackBorder }]}>
-            <MaterialIcons name="edit" size={17} color={colors.ink} />
-          </View>
-        </View>
+      <View pointerEvents="none" {...GLYPH_HIDDEN} style={[styles.addCircle, { borderColor: colors.line }]}>
+        <MaterialIcons name="add" size={20} color={colors.ink} />
       </View>
       <Pressable
         onPress={onPress}
-        hitSlop={EDIT_HIT_SLOP}
+        hitSlop={ADD_HIT_SLOP}
         style={StyleSheet.absoluteFill}
         accessibilityRole="button"
-        accessibilityLabel={label}
-        testID="world-edit-pages"
+        accessibilityLabel={t('explore.addPagesA11y')}
+        testID="world-add-pages"
       />
     </Animated.View>
   );
@@ -190,12 +187,13 @@ const Pill: React.FC<PillProps> = ({
   active,
   position,
   count,
-  tabLabel,
   onSelect,
   onLongPress,
   onLayout,
   fade,
   chip = false,
+  onRemove,
+  removing = false,
 }) => {
   const { t } = useTranslation();
   const useDot = pill.useDot ?? noDot;
@@ -216,6 +214,7 @@ const Pill: React.FC<PillProps> = ({
     <View style={chipLook} testID={`page-pill-${pill.id}-chip`}>
       <View style={styles.pillInner}>
         {flag ? <Text style={styles.flag}>{flag}</Text> : null}
+        {chip && pill.icon ? <MaterialIcons name={pill.icon} size={13} color={ink} /> : null}
         <View>
           <Text
             numberOfLines={1}
@@ -251,10 +250,12 @@ const Pill: React.FC<PillProps> = ({
     </View>
   );
 
-  const actions = onLongPress ? [{ name: 'rearrange', label: t('nav.rearrangeA11y', { tab: tabLabel }) }] : undefined;
+  const removeLabel = t('nav.arrange.removeA11y', { name: pill.label });
+  const actions = onRemove ? [{ name: 'remove', label: removeLabel }] : undefined;
   const onAction = (e: AccessibilityActionEvent) => {
-    if (e.nativeEvent.actionName === 'rearrange') onLongPress?.(pill.id);
+    if (e.nativeEvent.actionName === 'remove') onRemove?.(pill.id);
   };
+  const showX = removing && !!onRemove;
 
   return (
     <Animated.View
@@ -282,6 +283,18 @@ const Pill: React.FC<PillProps> = ({
         testID={`page-pill-${pill.id}`}
         style={StyleSheet.absoluteFill}
       />
+      {showX ? (
+        <Pressable
+          onPress={() => onRemove?.(pill.id)}
+          accessibilityRole="button"
+          accessibilityLabel={removeLabel}
+          hitSlop={8}
+          style={[styles.removeX, { backgroundColor: colors.ink }]}
+          testID={`page-pill-${pill.id}-remove`}
+        >
+          <MaterialIcons name="close" size={12} color={colors.base} />
+        </Pressable>
+      ) : null}
     </Animated.View>
   );
 };
@@ -299,12 +312,14 @@ const PageStrip: React.FC<PageStripProps> = ({
   onSelect,
   onSearch,
   title,
-  titleChip,
   variant = 'scroll',
   leading,
   trailing,
   onLongPressPill,
-  onEdit,
+  removing = false,
+  removable,
+  onRemovePill,
+  onAdd,
   progress,
   fullWidth = false,
 }) => {
@@ -349,12 +364,13 @@ const PageStrip: React.FC<PageStripProps> = ({
       active={p.id === activeId}
       position={i + 1}
       count={pages.length}
-      tabLabel={tabLabel}
       onSelect={onSelect}
       onLongPress={onLongPressPill}
       onLayout={onPillLayout}
       fade={fade}
       chip={!segmented}
+      onRemove={onRemovePill && removable?.(p.id) ? onRemovePill : undefined}
+      removing={removing}
     />
   ));
 
@@ -390,7 +406,6 @@ const PageStrip: React.FC<PageStripProps> = ({
               {title}
             </Text>
           ) : null}
-          {titleChip}
           <View style={styles.spacer} />
           {onSearch ? <SearchButton onPress={onSearch} /> : null}
         </View>
@@ -413,9 +428,7 @@ const PageStrip: React.FC<PageStripProps> = ({
                 layout x is its place in the scrolled content. */}
             <View style={[styles.pills, styles.chipGap, styles.rowPad]} accessibilityRole={ROLES.row} testID="page-strip-pills">
               {pills}
-              {onEdit ? (
-                <EditButton onPress={onEdit} label={t('nav.rearrangeA11y', { tab: tabLabel })} fade={fade} />
-              ) : null}
+              {onAdd ? <AddChip onPress={onAdd} fade={fade} /> : null}
             </View>
           </Animated.ScrollView>
         </View>
@@ -512,13 +525,24 @@ const styles = StyleSheet.create({
   flag: { fontSize: 13, lineHeight: 18 },
   dot: { width: 7, height: 7, borderRadius: 4, marginLeft: -2 },
   // The pills' frame: 34 visible plus 5 above and below.
-  editFrame: { paddingVertical: PILL_FRAME_PAD },
-  // The chip's own box, so with its edge it is the chip's size.
-  editCircle: {
-    width: PILL_HEIGHT,
-    height: PILL_HEIGHT,
-    borderRadius: PILL_HEIGHT / 2,
-    borderWidth: 1,
+  addFrame: { paddingVertical: PILL_FRAME_PAD },
+  // A chip's size: 34pt plus its 1pt edge.
+  addCircle: {
+    width: PILL_HEIGHT + 2 * CHIP_EDGE_PX,
+    height: PILL_HEIGHT + 2 * CHIP_EDGE_PX,
+    borderRadius: (PILL_HEIGHT + 2 * CHIP_EDGE_PX) / 2,
+    borderWidth: CHIP_EDGE_PX,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // The × badge on a chip's top end corner, inside the frame's 5pt pad.
+  removeX: {
+    position: 'absolute',
+    top: 0,
+    end: -4,
+    width: 18,
+    height: 18,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
   },

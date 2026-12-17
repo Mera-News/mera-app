@@ -1118,16 +1118,6 @@
   "explore": {
     "serverUnavailable": "Nie można teraz dotrzeć do Mera: spróbuj za chwilę.",
     "searchNotSubscribed": "Wyszukiwanie wymaga aktywnego planu",
-    "window": {
-      "label24": "24 godz.",
-      "label48": "48 godz.",
-      "a11y24": "Wiadomości z ostatnich 24 godzin",
-      "a11y48": "Wiadomości z ostatnich 48 godzin",
-      "label6": "6 godz.",
-      "label12": "12 godz.",
-      "a11y6": "Wiadomości z ostatnich 6 godzin",
-      "a11y12": "Wiadomości z ostatnich 12 godzin"
-    },
     "topicFilter": {
       "pill": "Wszystkie",
       "pillA11y": "Filtr tematu, {{topic}}. Dotknij dwukrotnie, aby zmienić.",
@@ -3042,19 +3032,14 @@
       "stats": "Aktywność",
       "inbox": "Skrzynka"
     },
-    "rearrangeA11y": "Zmień kolejność stron w {{tab}}",
     "pillA11y": "{{label}}, {{index}} z {{count}}",
     "pillNewA11y": "{{label}}, nowe aktualizacje, {{index}} z {{count}}",
     "arrange": {
-      "hint": "Przeciągnij, aby zmienić kolejność. Pierwsza strona to ta, od której zaczyna się {{tab}}.",
       "moveEarlier": "Przesuń wcześniej",
       "moveLater": "Przesuń później",
-      "saved": "Zapisano kolejność",
       "removeA11y": "Usuń {{name}}",
-      "addPlaceholder": "Dodaj kraj",
       "add": "Dodaj",
-      "addA11y": "Dodaj {{name}}",
-      "noMatch": "Nie znaleziono kraju dla {{query}}"
+      "addA11y": "Dodaj {{name}}"
     },
     "explainerA11y": "Informacje o: {{page}}",
     "learnMore": "Dowiedz się więcej",
@@ -3086,9 +3071,6 @@
     "emptyWindowWorld": "Brak najważniejszych wiadomości w ciągu ostatnich godzin: {{hours}}.",
     "showWider": "Pokaż 48 godzin",
     "offline": "Jesteś offline. Strony Świata i wyszukiwanie wymagają połączenia.",
-    "arrange": {
-      "placesNote": "{{country}} pochodzi z Twoich miejsc. Usunięcie go ukrywa jego stronę. Miejsca zostają. Wyszukaj go tutaj, aby go przywrócić."
-    },
     "search": {
       "placeholder": "Szukaj we wszystkich wiadomościach",
       "empty": "Szukaj wiadomości, które Mera znalazła w ciągu ostatnich 48 godzin.",
@@ -3104,8 +3086,7 @@
     "explainer": {
       "window": "Przełącznik czasu ustawia, jak daleko wstecz patrzy strona: 6, 12, 24 lub 48 godzin. Każda lista liczy tylko artykuły opublikowane w tym oknie.",
       "justMath": "Po prostu matematyka. Żadna AI nie układa tej strony. Wszyscy widzą te same historie. Wydawca pokazany przy każdej historii oraz kolejność historii zależą od Twojego języka i wyniku czytelności na telefonie. Każdy inny raport znajdziesz w sekcji Powiązane doniesienia."
-    },
-    "homeRow": "Chcesz wiadomości z miejsca, w którym mieszkasz?"
+    }
   },
   "library": {
     "saved": {

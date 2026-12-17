@@ -530,16 +530,6 @@
   "explore": {
     "serverUnavailable": "Mera trenutno nije dostupna: pokušaj ponovno za trenutak.",
     "searchNotSubscribed": "Pretraga zahtijeva aktivan paket",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Priče iz posljednja 24 sata",
-      "a11y48": "Priče iz posljednja 48 sata",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Priče iz posljednjih 6 sati",
-      "a11y12": "Priče iz posljednjih 12 sati"
-    },
     "topicFilter": {
       "pill": "Sve",
       "pillA11y": "Filter teme, {{topic}}. Dvaput dodirni za promjenu.",
@@ -2979,19 +2969,14 @@
       "stats": "Aktivnost",
       "inbox": "Pristigla pošta"
     },
-    "rearrangeA11y": "Preuredi stranice za {{tab}}",
     "pillA11y": "{{label}}, {{index}} od {{count}}",
     "pillNewA11y": "{{label}}, nova ažuriranja, {{index}} od {{count}}",
     "arrange": {
-      "hint": "Povuci za promjenu redoslijeda. Prva stranica je ona na kojoj se otvara {{tab}}.",
       "moveEarlier": "Pomakni ranije",
       "moveLater": "Pomakni kasnije",
-      "saved": "Redoslijed spremljen",
       "removeA11y": "Ukloni {{name}}",
-      "addPlaceholder": "Dodaj državu",
       "add": "Dodaj",
-      "addA11y": "Dodaj {{name}}",
-      "noMatch": "Nije pronađena država za {{query}}"
+      "addA11y": "Dodaj {{name}}"
     },
     "explainerA11y": "O {{page}}",
     "learnMore": "Saznaj više",
@@ -3023,9 +3008,6 @@
     "emptyWindowWorld": "Nema glavnih priča u posljednjih {{hours}} sati.",
     "showWider": "Prikaži 48 sati",
     "offline": "Nisi povezan na internet. Stranice svijeta i pretraga trebaju vezu.",
-    "arrange": {
-      "placesNote": "{{country}} dolazi iz tvojih mjesta. Uklanjanje skriva njegovu stranicu. Tvoja mjesta ostaju. Potraži ga ovdje da ga vratiš."
-    },
     "search": {
       "placeholder": "Pretraži sve vijesti",
       "empty": "Pretraži vijesti koje je Mera pronašla u posljednjih 48 sati.",
@@ -3040,8 +3022,7 @@
     "explainer": {
       "window": "Prekidač vremena određuje koliko unatrag stranica gleda: 6, 12, 24 ili 48 sati. Svaki popis računa samo članke objavljene u tom razdoblju.",
       "justMath": "Samo računica. Nijedan AI sustav ne rangira ovu stranicu. Svi vide iste priče. Izvor koji se prikazuje za svaku i redoslijed ovise o tvom jeziku i ocjeni čitanja. Svi ostali izvještaji nalaze se pod Povezano izvještavanje."
-    },
-    "homeRow": "Želiš vijesti iz mjesta gdje živiš?"
+    }
   },
   "library": {
     "saved": {

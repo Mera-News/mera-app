@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Ekki næst í Mera eins og er: reyndu aftur eftir smá stund.",
     "searchNotSubscribed": "Leit krefst virkrar áskriftar",
-    "window": {
-      "label24": "24klst",
-      "label48": "48klst",
-      "a11y24": "Fréttir frá síðustu 24 klukkustundum",
-      "a11y48": "Fréttir frá síðustu 48 klukkustundum",
-      "label6": "6klst",
-      "label12": "12klst",
-      "a11y6": "Fréttir frá síðustu 6 klukkustundum",
-      "a11y12": "Fréttir frá síðustu 12 klukkustundum"
-    },
     "topicFilter": {
       "pill": "Allt",
       "pillA11y": "Efnissía, {{topic}}. Tvítaktu til að breyta.",
@@ -2923,19 +2913,14 @@
       "stats": "Virkni",
       "inbox": "Pósthólf"
     },
-    "rearrangeA11y": "Raða {{tab}} síðum upp á nýtt",
     "pillA11y": "{{label}}, {{index}} af {{count}}",
     "pillNewA11y": "{{label}}, nýjar uppfærslur, {{index}} af {{count}}",
     "arrange": {
-      "hint": "Dragðu til að raða upp á nýtt. Fyrsta síðan er þar sem {{tab}} opnast.",
       "moveEarlier": "Færa framar",
       "moveLater": "Færa aftar",
-      "saved": "Röð vistuð",
       "removeA11y": "Fjarlægja {{name}}",
-      "addPlaceholder": "Bæta við landi",
       "add": "Bæta við",
-      "addA11y": "Bæta við {{name}}",
-      "noMatch": "Ekkert land fannst fyrir {{query}}"
+      "addA11y": "Bæta við {{name}}"
     },
     "explainerA11y": "Um {{page}}",
     "learnMore": "Frekari upplýsingar",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Engar helstu fréttir síðustu {{hours}} klukkustundirnar.",
     "showWider": "Sýna 48 klukkustundir",
     "offline": "Þú ert án nettengingar. Heimssíður og leit þurfa tengingu.",
-    "arrange": {
-      "placesNote": "{{country}} kemur frá stöðunum þínum. Ef þú fjarlægir það felur það síðuna. Staðirnir þínir haldast. Leitaðu að því hér til að fá það aftur."
-    },
     "search": {
       "placeholder": "Leita í öllum fréttum",
       "empty": "Leitaðu í fréttum sem Mera fann síðustu 48 klukkustundir.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Tímarofinn stillir hversu langt aftur síðan nær: 6, 12, 24 eða 48 klukkustundir. Hver listi telur aðeins greinar sem birtust innan þess tímabils.",
       "justMath": "Bara reikningur. Engin gervigreind raðar þessari síðu. Allir sjá sömu fréttirnar. Útgáfan sem sýnd er fyrir hverja og röðin fara eftir tungumáli þínu og lestrareinkunn. Allar aðrar skýrslur eru undir Tengd umfjöllun."
-    },
-    "homeRow": "Viltu fréttir frá þar sem þú býrð?"
+    }
   },
   "library": {
     "saved": {

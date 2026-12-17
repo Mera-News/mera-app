@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera most nem érhető el: próbáld meg újra egy kis idő múlva.",
     "searchNotSubscribed": "A kereséshez aktív csomag kell",
-    "window": {
-      "label24": "24 óra",
-      "label48": "48 óra",
-      "a11y24": "Az elmúlt 24 óra történetei",
-      "a11y48": "Az elmúlt 48 óra történetei",
-      "label6": "6 óra",
-      "label12": "12 óra",
-      "a11y6": "Az elmúlt 6 óra történetei",
-      "a11y12": "Az elmúlt 12 óra történetei"
-    },
     "topicFilter": {
       "pill": "Mind",
       "pillA11y": "Témaszűrő, {{topic}}. Koppints duplán a módosításhoz.",
@@ -2923,19 +2913,14 @@
       "stats": "Tevékenység",
       "inbox": "Beérkező"
     },
-    "rearrangeA11y": "{{tab}} oldalainak átrendezése",
     "pillA11y": "{{label}}, {{index}}. a(z) {{count}}-ból",
     "pillNewA11y": "{{label}}, új frissítések, {{index}}. a(z) {{count}}-ból",
     "arrange": {
-      "hint": "Húzd a sorrend módosításához. Az első oldalon nyílik meg a(z) {{tab}}.",
       "moveEarlier": "Mozgatás előre",
       "moveLater": "Mozgatás hátra",
-      "saved": "Sorrend mentve",
       "removeA11y": "{{name}} eltávolítása",
-      "addPlaceholder": "Adj hozzá egy országot",
       "add": "Hozzáadás",
-      "addA11y": "{{name}} hozzáadása",
-      "noMatch": "Nincs találat a(z) {{query}} kifejezésre"
+      "addA11y": "{{name}} hozzáadása"
     },
     "explainerA11y": "Tudnivalók erről: {{page}}",
     "learnMore": "Tudj meg többet",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Az elmúlt {{hours}} órában nincs fontos történet.",
     "showWider": "48 óra megjelenítése",
     "offline": "Nincs internetkapcsolat. A világoldalakhoz és a kereséshez kapcsolat szükséges.",
-    "arrange": {
-      "placesNote": "A(z) {{country}} a helyei közül származik. Eltávolítása elrejti az oldalát, a helyei viszont megmaradnak. Ide keresve visszahozhatod."
-    },
     "search": {
       "placeholder": "Keresés minden hír között",
       "empty": "Keress a Mera által az elmúlt 48 órában talált hírek között.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Az időkapcsoló azt állítja be, hogy az oldal milyen messzire néz vissza: 6, 12, 24 vagy 48 órára. Minden lista csak az adott időablakon belül megjelent cikkeket számolja.",
       "justMath": "Csak számítás, és nincs MI, amely rangsorolná ezt az oldalt. Mindenki ugyanazokat a történeteket látja. Az egyes történeteknél megjelenő kiadó és a sorrend a nyelvétől és az olvashatósági pontszámtól függ. Minden más jelentés a Kapcsolódó tudósítások alatt található."
-    },
-    "homeRow": "Szeretnél híreket ott, ahol élsz?"
+    }
   },
   "library": {
     "saved": {

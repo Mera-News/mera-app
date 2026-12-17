@@ -29,7 +29,6 @@ jest.mock('@/lib/hooks/use-collapsible-header', () => ({
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 jest.mock('@/lib/haptics', () => ({ hapticSelection: jest.fn() }));
 jest.mock('@/lib/motion-gate', () => ({ useMotionAllowed: () => false }));
-jest.mock('@/components/custom/nav/ArrangeOverlay', () => () => null);
 jest.mock('@/components/custom/nav/PagePager', () => ({
   __esModule: true,
   default: ({ count, index, renderPanel }: { count: number; index: number; renderPanel: (i: number, a: boolean) => React.ReactNode }) => {

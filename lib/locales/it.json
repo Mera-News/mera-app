@@ -1060,16 +1060,6 @@
   "explore": {
     "serverUnavailable": "Mera non è raggiungibile in questo momento. Riprova tra poco.",
     "searchNotSubscribed": "La ricerca richiede un piano attivo",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Notizie delle ultime 24 ore",
-      "a11y48": "Notizie delle ultime 48 ore",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Notizie delle ultime 6 ore",
-      "a11y12": "Notizie delle ultime 12 ore"
-    },
     "topicFilter": {
       "pill": "Tutti",
       "pillA11y": "Filtro argomento, {{topic}}. Tocca due volte per cambiare.",
@@ -2934,19 +2924,14 @@
       "stats": "Attività",
       "inbox": "Posta in arrivo"
     },
-    "rearrangeA11y": "Riordina le pagine di {{tab}}",
     "pillA11y": "{{label}}, {{index}} di {{count}}",
     "pillNewA11y": "{{label}}, novità, {{index}} di {{count}}",
     "arrange": {
-      "hint": "Trascina per riordinare. La prima pagina è quella che si apre in {{tab}}.",
       "moveEarlier": "Sposta prima",
       "moveLater": "Sposta dopo",
-      "saved": "Ordine salvato",
       "removeA11y": "Rimuovi {{name}}",
-      "addPlaceholder": "Aggiungi un paese",
       "add": "Aggiungi",
-      "addA11y": "Aggiungi {{name}}",
-      "noMatch": "Nessun paese trovato per {{query}}"
+      "addA11y": "Aggiungi {{name}}"
     },
     "explainerA11y": "Info su {{page}}",
     "learnMore": "Scopri di più",
@@ -2978,9 +2963,6 @@
     "emptyWindowWorld": "Nessuna notizia principale nelle ultime {{hours}} ore.",
     "showWider": "Mostra 48 ore",
     "offline": "Sei offline. Le pagine di Mondo e la ricerca richiedono una connessione.",
-    "arrange": {
-      "placesNote": "{{country}} arriva dai tuoi luoghi. Rimuoverlo nasconde la sua pagina. I tuoi luoghi restano. Cercalo qui per riportarlo."
-    },
     "search": {
       "placeholder": "Cerca in tutte le notizie",
       "empty": "Cerca le notizie che Mera ha trovato nelle ultime 48 ore.",
@@ -2994,8 +2976,7 @@
     "explainer": {
       "window": "Il selettore del tempo stabilisce quanto indietro guarda la pagina: 6, 12, 24 o 48 ore. Ogni elenco conta solo gli articoli pubblicati entro quella finestra.",
       "justMath": "Solo matematica. Nessuna IA classifica questa pagina. Tutti vedono le stesse notizie. La testata mostrata per ogni storia e l'ordine dipendono dalla tua lingua e dal punteggio di lettura da telefono. Ogni altro articolo si trova in «Copertura correlata»."
-    },
-    "homeRow": "Vuoi notizie da dove vivi?"
+    }
   },
   "library": {
     "saved": {

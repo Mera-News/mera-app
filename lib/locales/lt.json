@@ -555,16 +555,6 @@
   "explore": {
     "serverUnavailable": "Su Mera dabar susisiekti negalima: pabandyk dar kartą po akimirkos.",
     "searchNotSubscribed": "Paieškai reikia aktyvaus plano",
-    "window": {
-      "label24": "24 val.",
-      "label48": "48 val.",
-      "a11y24": "Istorijos iš paskutinių 24 valandų",
-      "a11y48": "Istorijos iš paskutinių 48 valandų",
-      "label6": "6 val.",
-      "label12": "12 val.",
-      "a11y6": "Istorijos iš paskutinių 6 valandų",
-      "a11y12": "Istorijos iš paskutinių 12 valandų"
-    },
     "topicFilter": {
       "pill": "Visi",
       "pillA11y": "Temos filtras, {{topic}}. Dukart bakstelėkite, kad pakeistumėte.",
@@ -3035,19 +3025,14 @@
       "stats": "Veikla",
       "inbox": "Gautieji"
     },
-    "rearrangeA11y": "Pertvarkyti {{tab}} puslapius",
     "pillA11y": "{{label}}, {{index}} iš {{count}}",
     "pillNewA11y": "{{label}}, nauji atnaujinimai, {{index}} iš {{count}}",
     "arrange": {
-      "hint": "Vilkite, kad pakeistumėte tvarką. Pirmasis puslapis yra tas, kuriame atsidaro {{tab}}.",
       "moveEarlier": "Perkelti aukščiau",
       "moveLater": "Perkelti žemiau",
-      "saved": "Tvarka išsaugota",
       "removeA11y": "Pašalinti {{name}}",
-      "addPlaceholder": "Pridėkite šalį",
       "add": "Pridėti",
-      "addA11y": "Pridėti {{name}}",
-      "noMatch": "Šalis pagal {{query}} nerasta"
+      "addA11y": "Pridėti {{name}}"
     },
     "explainerA11y": "Apie {{page}}",
     "learnMore": "Sužinoti daugiau",
@@ -3079,9 +3064,6 @@
     "emptyWindowWorld": "Per paskutines {{hours}} val. nėra svarbiausių istorijų.",
     "showWider": "Rodyti 48 val.",
     "offline": "Esate neprisijungę. Pasaulio puslapiams ir paieškai reikia ryšio.",
-    "arrange": {
-      "placesNote": "{{country}} atsirado iš jūsų vietų. Pašalinus ją, jos puslapis paslepiamas. Jūsų vietos lieka. Ieškokite čia, kad grąžintumėte."
-    },
     "search": {
       "placeholder": "Ieškoti visų naujienų",
       "empty": "Ieškokite naujienų, kurias Mera rado per paskutines 48 val.",
@@ -3097,8 +3079,7 @@
     "explainer": {
       "window": "Laiko perjungiklis nustato, kiek atgal puslapis žiūri: 6, 12, 24 arba 48 valandas. Kiekviename sąraše skaičiuojami tik per tą laikotarpį paskelbti straipsniai.",
       "justMath": "Tai tik skaičiavimai. Šio puslapio nerikiuoja jokia DI. Visi mato tas pačias istorijas. Kiekvienai rodoma publikacija ir tvarka priklauso nuo jūsų kalbos ir skaitymo įverčio. Visi kiti pranešimai yra skiltyje Susijusi aprėptis."
-    },
-    "homeRow": "Norite naujienų iš vietos, kurioje gyvenate?"
+    }
   },
   "library": {
     "saved": {

@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Hindi maabot ang Mera ngayon: subukan ulit maya-maya.",
     "searchNotSubscribed": "Kailangan ng aktibong plan para sa paghahanap",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Mga kuwento mula sa nakaraang 24 na oras",
-      "a11y48": "Mga kuwento mula sa nakaraang 48 na oras",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Mga kuwento mula sa nakaraang 6 na oras",
-      "a11y12": "Mga kuwento mula sa nakaraang 12 na oras"
-    },
     "topicFilter": {
       "pill": "Lahat",
       "pillA11y": "Filter ng paksa, {{topic}}. I-tap nang dalawang beses para baguhin.",
@@ -2923,19 +2913,14 @@
       "stats": "Aktibidad",
       "inbox": "Inbox"
     },
-    "rearrangeA11y": "Ayusin muli ang mga pahina ng {{tab}}",
     "pillA11y": "{{label}}, {{index}} sa {{count}}",
     "pillNewA11y": "{{label}}, may bagong update, {{index}} sa {{count}}",
     "arrange": {
-      "hint": "I-drag para ayusin ang pagkakasunod. Doon nagbubukas ang {{tab}} sa unang pahina.",
       "moveEarlier": "Ilipat pauna",
       "moveLater": "Ilipat pahuli",
-      "saved": "Na-save ang pagkakasunod",
       "removeA11y": "Alisin ang {{name}}",
-      "addPlaceholder": "Magdagdag ng bansa",
       "add": "Idagdag",
-      "addA11y": "Idagdag ang {{name}}",
-      "noMatch": "Walang bansang nahanap para sa {{query}}"
+      "addA11y": "Idagdag ang {{name}}"
     },
     "explainerA11y": "Tungkol sa {{page}}",
     "learnMore": "Alamin pa",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Walang pangunahing kuwento sa nakalipas na {{hours}} oras.",
     "showWider": "Ipakita ang 48 oras",
     "offline": "Offline ka. Kailangan ng koneksyon ang mga pahina ng mundo at paghahanap.",
-    "arrange": {
-      "placesNote": "Galing sa mga lugar mo ang {{country}}. Ang pag-alis nito ay nagtatago ng pahina nito. Mananatili ang mga lugar mo. Hanapin ito dito para maibalik."
-    },
     "search": {
       "placeholder": "Maghanap ng lahat ng balita",
       "empty": "Maghanap ng balitang nahanap ng Mera sa nakalipas na 48 oras.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Itinatakda ng pagpili ng oras kung gaano kalayo ang nakikita ng pahina: 6, 12, 24 o 48 oras. Binibilang lang ng bawat listahan ang mga artikulong nailathala sa loob ng saklaw na iyon.",
       "justMath": "Matematika lang. Walang AI na nagra-rank sa pahinang ito. Pareho ang nakikita ng lahat na kuwento. Ang publikasyong ipinapakita para sa bawat isa, at ang pagkakasunod, ay nakadepende sa iyong wika at sa iskor sa pagbasa. Ang iba pang ulat ay nasa ilalim ng Kaugnay na saklaw."
-    },
-    "homeRow": "Gusto mo ba ng balita mula sa lugar mo?"
+    }
   },
   "library": {
     "saved": {

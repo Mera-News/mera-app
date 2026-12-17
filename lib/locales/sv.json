@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera går inte att nå just nu. Försök igen om en stund.",
     "searchNotSubscribed": "Sökning kräver ett aktivt abonnemang",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Nyheter från de senaste 24 timmarna",
-      "a11y48": "Nyheter från de senaste 48 timmarna",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Nyheter från de senaste 6 timmarna",
-      "a11y12": "Nyheter från de senaste 12 timmarna"
-    },
     "topicFilter": {
       "pill": "Alla",
       "pillA11y": "Ämnesfilter, {{topic}}. Dubbeltryck för att ändra.",
@@ -2923,19 +2913,14 @@
       "stats": "Aktivitet",
       "inbox": "Inkorg"
     },
-    "rearrangeA11y": "Ordna om {{tab}}-sidor",
     "pillA11y": "{{label}}, {{index}} av {{count}}",
     "pillNewA11y": "{{label}}, nya uppdateringar, {{index}} av {{count}}",
     "arrange": {
-      "hint": "Dra för att ordna om. Den första sidan är där {{tab}} öppnas.",
       "moveEarlier": "Flytta tidigare",
       "moveLater": "Flytta senare",
-      "saved": "Ordningen sparad",
       "removeA11y": "Ta bort {{name}}",
-      "addPlaceholder": "Lägg till ett land",
       "add": "Lägg till",
-      "addA11y": "Lägg till {{name}}",
-      "noMatch": "Inget land hittades för {{query}}"
+      "addA11y": "Lägg till {{name}}"
     },
     "explainerA11y": "Om {{page}}",
     "learnMore": "Läs mer",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Inga viktigaste nyheter de senaste {{hours}} timmarna.",
     "showWider": "Visa 48 timmar",
     "offline": "Du är offline. Världssidor och sökning kräver en anslutning.",
-    "arrange": {
-      "placesNote": "{{country}} kommer från dina platser. Om du tar bort det döljs sidan. Dina platser finns kvar. Sök efter det här för att få tillbaka det."
-    },
     "search": {
       "placeholder": "Sök i alla nyheter",
       "empty": "Sök bland nyheter Mera hittat de senaste 48 timmarna.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Tidsväljaren anger hur långt tillbaka sidan tittar: 6, 12, 24 eller 48 timmar. Varje lista räknar bara artiklar som publicerats inom det intervallet.",
       "justMath": "Bara matematik. Ingen AI rangordnar den här sidan. Alla ser samma nyheter. Publikationen som visas för varje, och ordningen, beror på ditt språk och läspoängen. Alla andra rapporter finns under Relaterad bevakning."
-    },
-    "homeRow": "Vill du ha nyheter från där du bor?"
+    }
   },
   "library": {
     "saved": {

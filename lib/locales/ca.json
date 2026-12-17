@@ -530,16 +530,6 @@
   "explore": {
     "serverUnavailable": "Ara mateix no es pot contactar amb Mera. Torna-ho a provar d'aquí a un moment.",
     "searchNotSubscribed": "La cerca necessita un pla actiu",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Notícies de les últimes 24 hores",
-      "a11y48": "Notícies de les últimes 48 hores",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Notícies de les últimes 6 hores",
-      "a11y12": "Notícies de les últimes 12 hores"
-    },
     "topicFilter": {
       "pill": "Tots",
       "pillA11y": "Filtre de tema, {{topic}}. Toca dues vegades per canviar-lo.",
@@ -2979,19 +2969,14 @@
       "stats": "Activitat",
       "inbox": "Safata d'entrada"
     },
-    "rearrangeA11y": "Reordena les pàgines de {{tab}}",
     "pillA11y": "{{label}}, {{index}} de {{count}}",
     "pillNewA11y": "{{label}}, noves actualitzacions, {{index}} de {{count}}",
     "arrange": {
-      "hint": "Arrossega per reordenar. La primera pàgina és on s'obre {{tab}}.",
       "moveEarlier": "Mou abans",
       "moveLater": "Mou després",
-      "saved": "Ordre guardat",
       "removeA11y": "Elimina {{name}}",
-      "addPlaceholder": "Afegeix un país",
       "add": "Afegeix",
-      "addA11y": "Afegeix {{name}}",
-      "noMatch": "No s'ha trobat cap país per a {{query}}"
+      "addA11y": "Afegeix {{name}}"
     },
     "explainerA11y": "Sobre {{page}}",
     "learnMore": "Més informació",
@@ -3023,9 +3008,6 @@
     "emptyWindowWorld": "Cap notícia destacada en les últimes {{hours}} hores.",
     "showWider": "Mostra 48 hores",
     "offline": "No tens connexió. Les pàgines del món i la cerca necessiten connexió.",
-    "arrange": {
-      "placesNote": "{{country}} ve dels teus llocs. Si l'elimines, s'amaga la seva pàgina. Els teus llocs es mantenen. Cerca'l aquí per recuperar-lo."
-    },
     "search": {
       "placeholder": "Cerca en totes les notícies",
       "empty": "Cerca notícies que Mera ha trobat en les últimes 48 hores.",
@@ -3040,8 +3022,7 @@
     "explainer": {
       "window": "El selector de temps defineix fins a on mira la pàgina: 6, 12, 24 o 48 hores. Cada llista només compta articles publicats dins d'aquesta finestra.",
       "justMath": "Només matemàtica. Cap IA ordena aquesta pàgina. Tothom veu les mateixes notícies. La publicació que es mostra per a cada una, i l'ordre, depenen del teu idioma i de la puntuació de lectura. La resta d'informes són a Cobertura relacionada."
-    },
-    "homeRow": "Vols notícies del lloc on vius?"
+    }
   },
   "library": {
     "saved": {

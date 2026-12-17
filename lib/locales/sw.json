@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera haipatikani kwa sasa. Jaribu tena baada ya muda mfupi.",
     "searchNotSubscribed": "Utafutaji unahitaji mpango unaotumika",
-    "window": {
-      "label24": "saa 24",
-      "label48": "saa 48",
-      "a11y24": "Habari za saa 24 zilizopita",
-      "a11y48": "Habari za saa 48 zilizopita",
-      "label6": "saa 6",
-      "label12": "saa 12",
-      "a11y6": "Habari za saa 6 zilizopita",
-      "a11y12": "Habari za saa 12 zilizopita"
-    },
     "topicFilter": {
       "pill": "Zote",
       "pillA11y": "Kichujio cha mada, {{topic}}. Gusa mara mbili ili ubadilishe.",
@@ -2923,19 +2913,14 @@
       "stats": "Shughuli",
       "inbox": "Kikasha"
     },
-    "rearrangeA11y": "Panga upya kurasa za {{tab}}",
     "pillA11y": "{{label}}, {{index}} kati ya {{count}}",
     "pillNewA11y": "{{label}}, masasisho mapya, {{index}} kati ya {{count}}",
     "arrange": {
-      "hint": "Buruta ili upange upya. Ukurasa wa kwanza ndio {{tab}} inapofunguka.",
       "moveEarlier": "Sogeza mbele",
       "moveLater": "Sogeza nyuma",
-      "saved": "Mpangilio umehifadhiwa",
       "removeA11y": "Ondoa {{name}}",
-      "addPlaceholder": "Ongeza nchi",
       "add": "Ongeza",
-      "addA11y": "Ongeza {{name}}",
-      "noMatch": "Hakuna nchi iliyopatikana kwa {{query}}"
+      "addA11y": "Ongeza {{name}}"
     },
     "explainerA11y": "Kuhusu {{page}}",
     "learnMore": "Jifunze zaidi",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Hakuna habari kuu katika saa {{hours}} zilizopita.",
     "showWider": "Onyesha saa 48",
     "offline": "Upo nje ya mtandao. Kurasa za dunia na utafutaji zinahitaji muunganisho.",
-    "arrange": {
-      "placesNote": "{{country}} inatoka kwenye maeneo yako. Kuiondoa kunaficha ukurasa wake. Maeneo yako yanabaki. Itafute hapa ili kuirudisha."
-    },
     "search": {
       "placeholder": "Tafuta habari zote",
       "empty": "Tafuta habari ambazo Mera imepata katika saa 48 zilizopita.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Swichi ya muda inaweka umbali wa nyuma ukurasa unaangalia: saa 6, 12, 24 au 48. Kila orodha inahesabu makala zilizochapishwa ndani ya muda huo pekee.",
       "justMath": "Ni hesabu tu. Hakuna AI inayopanga ukurasa huu. Kila mtu anaona habari zile zile. Chapisho linaloonyeshwa kwa kila habari, pamoja na mpangilio, vinategemea lugha yako na alama ya usomaji. Ripoti nyingine zote ziko chini ya Habari zinazohusiana."
-    },
-    "homeRow": "Unataka habari kutoka unapoishi?"
+    }
   },
   "library": {
     "saved": {

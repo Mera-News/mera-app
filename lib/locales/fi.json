@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Meraan ei saada yhteyttä juuri nyt: yritä hetken päästä uudelleen.",
     "searchNotSubscribed": "Haku vaatii aktiivisen tilauksen",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Uutiset viimeisen 24 tunnin ajalta",
-      "a11y48": "Uutiset viimeisen 48 tunnin ajalta",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Uutiset viimeisen 6 tunnin ajalta",
-      "a11y12": "Uutiset viimeisen 12 tunnin ajalta"
-    },
     "topicFilter": {
       "pill": "Kaikki",
       "pillA11y": "Aihesuodatin, {{topic}}. Kaksoisnapauta vaihtaaksesi.",
@@ -2923,19 +2913,14 @@
       "stats": "Toiminta",
       "inbox": "Saapuneet"
     },
-    "rearrangeA11y": "Järjestä {{tab}}-sivut uudelleen",
     "pillA11y": "{{label}}, {{index}} / {{count}}",
     "pillNewA11y": "{{label}}, uusia päivityksiä, {{index}} / {{count}}",
     "arrange": {
-      "hint": "Vedä järjestääksesi uudelleen. Ensimmäinen sivu on se, johon {{tab}} avautuu.",
       "moveEarlier": "Siirrä aiemmaksi",
       "moveLater": "Siirrä myöhemmäksi",
-      "saved": "Järjestys tallennettu",
       "removeA11y": "Poista {{name}}",
-      "addPlaceholder": "Lisää maa",
       "add": "Lisää",
-      "addA11y": "Lisää {{name}}",
-      "noMatch": "Haulla {{query}} ei löytynyt maata"
+      "addA11y": "Lisää {{name}}"
     },
     "explainerA11y": "Tietoa sivusta {{page}}",
     "learnMore": "Lue lisää",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Viimeisen {{hours}} tunnin ajalta ei ole pääjuttuja.",
     "showWider": "Näytä 48 tuntia",
     "offline": "Olet offline-tilassa. Maasivut ja haku vaativat yhteyden.",
-    "arrange": {
-      "placesNote": "{{country}} tulee paikoistasi. Sen poistaminen piilottaa sivun. Paikkasi pysyvät. Hae maa täältä, niin saat sen takaisin."
-    },
     "search": {
       "placeholder": "Hae kaikkia uutisia",
       "empty": "Hae Meran viimeisen 48 tunnin uutisia.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Aikavalinta määrää, kuinka pitkälle sivu katsoo taaksepäin: 6, 12, 24 tai 48 tuntia. Jokaiseen listaan lasketaan vain tuon aikavälin sisällä julkaistut jutut.",
       "justMath": "Pelkkää laskentaa. Mikään tekoäly ei järjestä tätä sivua. Kaikki näkevät samat jutut. Kunkin näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä. Muut raportit löytyvät kohdasta Aiheeseen liittyvät uutiset."
-    },
-    "homeRow": "Haluatko uutisia kotipaikkakunnaltasi?"
+    }
   },
   "library": {
     "saved": {

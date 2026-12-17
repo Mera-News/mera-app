@@ -555,16 +555,6 @@
   "explore": {
     "serverUnavailable": "Mera trenutno ni dosegljiva. Poskusite znova čez trenutek.",
     "searchNotSubscribed": "Iskanje zahteva aktiven paket",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Zgodbe iz zadnjih 24 ur",
-      "a11y48": "Zgodbe iz zadnjih 48 ur",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Zgodbe iz zadnjih 6 ur",
-      "a11y12": "Zgodbe iz zadnjih 12 ur"
-    },
     "topicFilter": {
       "pill": "Vse",
       "pillA11y": "Filter tem, {{topic}}. Dvakrat tapnite za spremembo.",
@@ -3035,19 +3025,14 @@
       "stats": "Dejavnost",
       "inbox": "Nabiralnik"
     },
-    "rearrangeA11y": "Preuredi strani {{tab}}",
     "pillA11y": "{{label}}, {{index}} od {{count}}",
     "pillNewA11y": "{{label}}, nove posodobitve, {{index}} od {{count}}",
     "arrange": {
-      "hint": "Povlecite za preurejanje. Prva stran je tista, kjer se odpre {{tab}}.",
       "moveEarlier": "Premakni više",
       "moveLater": "Premakni niže",
-      "saved": "Vrstni red shranjen",
       "removeA11y": "Odstrani {{name}}",
-      "addPlaceholder": "Dodajte državo",
       "add": "Dodaj",
-      "addA11y": "Dodaj {{name}}",
-      "noMatch": "Za {{query}} ni najdene države"
+      "addA11y": "Dodaj {{name}}"
     },
     "explainerA11y": "O strani {{page}}",
     "learnMore": "Več o tem",
@@ -3079,9 +3064,6 @@
     "emptyWindowWorld": "V zadnjih {{hours}} urah ni največjih zgodb.",
     "showWider": "Pokaži 48 ur",
     "offline": "Brez povezave ste. Strani o svetu in iskanje potrebujejo povezavo.",
-    "arrange": {
-      "placesNote": "{{country}} prihaja iz vaših krajev. Če ga odstranite, se njegova stran skrije. Vaši kraji ostanejo. Poiščite ga tukaj, če ga želite vrniti."
-    },
     "search": {
       "placeholder": "Iščite vse novice",
       "empty": "Iščite novice, ki jih je Mera našla v zadnjih 48 urah.",
@@ -3097,8 +3079,7 @@
     "explainer": {
       "window": "Preklopnik časa določa, kako daleč nazaj stran gleda: 6, 12, 24 ali 48 ur. Vsak seznam šteje le članke, objavljene v tem oknu.",
       "justMath": "Gre zgolj za računanje. Nobena umetna inteligenca ne razvršča te strani. Vsi vidijo iste zgodbe. Prikazana publikacija za vsako in vrstni red sta odvisna od vašega jezika in ocene branja. Vsa druga poročila so pod Sorodno poročanje."
-    },
-    "homeRow": "Želite novice od tam, kjer živite?"
+    }
   },
   "library": {
     "saved": {

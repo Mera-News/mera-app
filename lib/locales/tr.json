@@ -1056,16 +1056,6 @@
   "explore": {
     "serverUnavailable": "Mera şu anda erişilemiyor: biraz sonra tekrar dene.",
     "searchNotSubscribed": "Arama aktif bir plan gereklidir",
-    "window": {
-      "label24": "24 sa",
-      "label48": "48 sa",
-      "a11y24": "Son 24 saatin haberleri",
-      "a11y48": "Son 48 saatin haberleri",
-      "label6": "6 sa",
-      "label12": "12 sa",
-      "a11y6": "Son 6 saatin haberleri",
-      "a11y12": "Son 12 saatin haberleri"
-    },
     "topicFilter": {
       "pill": "Tümü",
       "pillA11y": "Konu filtresi, {{topic}}. Değiştirmek için iki kez dokunun.",
@@ -2928,19 +2918,14 @@
       "stats": "Etkinlik",
       "inbox": "Gelen kutusu"
     },
-    "rearrangeA11y": "{{tab}} sayfalarını yeniden düzenle",
     "pillA11y": "{{label}}, {{count}} içinde {{index}}",
     "pillNewA11y": "{{label}}, yeni güncellemeler, {{count}} içinde {{index}}",
     "arrange": {
-      "hint": "Sıralamak için sürükleyin. İlk sayfa, {{tab}} açıldığında görünen sayfadır.",
       "moveEarlier": "Öne taşı",
       "moveLater": "Arkaya taşı",
-      "saved": "Sıra kaydedildi",
       "removeA11y": "{{name}} kaldır",
-      "addPlaceholder": "Ülke ekle",
       "add": "Ekle",
-      "addA11y": "{{name}} ekle",
-      "noMatch": "{{query}} için ülke bulunamadı"
+      "addA11y": "{{name}} ekle"
     },
     "explainerA11y": "{{page}} hakkında",
     "learnMore": "Daha fazla bilgi",
@@ -2972,9 +2957,6 @@
     "emptyWindowWorld": "Son {{hours}} saatte öne çıkan haber yok.",
     "showWider": "48 saati göster",
     "offline": "Çevrimdışısınız. Dünya sayfaları ve arama için bağlantı gerekir.",
-    "arrange": {
-      "placesNote": "{{country}} yerlerinizden geliyor. Kaldırırsanız sayfası gizlenir. Yerleriniz kalır. Geri getirmek için burada arayın."
-    },
     "search": {
       "placeholder": "Tüm haberlerde ara",
       "empty": "Mera'nın son 48 saatte bulduğu haberlerde arayın.",
@@ -2988,8 +2970,7 @@
     "explainer": {
       "window": "Zaman anahtarı sayfanın ne kadar geriye baktığını belirler: 6, 12, 24 ya da 48 saat. Her liste yalnızca o aralıkta yayımlanan makaleleri sayar.",
       "justMath": "Sadece hesaplama. Bu sayfayı hiçbir yapay zeka sıralamaz. Herkes aynı haberleri görür. Her hikâye için gösterilen yayın ve sıralama, dilinize ve yayının okuma puanına bağlıdır. Aynı haberin diğer tüm yazıları “İlgili haberler” altında listelenir."
-    },
-    "homeRow": "Yaşadığın yerden haber almak ister misin?"
+    }
   },
   "library": {
     "saved": {

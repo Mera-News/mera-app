@@ -580,16 +580,6 @@
   "explore": {
     "serverUnavailable": "Mera m'hijiex disponibbli issa: erġa' pprova ftit wara.",
     "searchNotSubscribed": "It-tfittxija teħtieġ pjan attiv",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Stejjer mill-aħħar 24 siegħa",
-      "a11y48": "Stejjer mill-aħħar 48 siegħa",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Stejjer mill-aħħar 6 sigħat",
-      "a11y12": "Stejjer mill-aħħar 12-il siegħa"
-    },
     "topicFilter": {
       "pill": "Kollha",
       "pillA11y": "Filtru tas-suġġett, {{topic}}. Agħfas darbtejn biex tbiddel.",
@@ -3091,19 +3081,14 @@
       "stats": "Attività",
       "inbox": "Inbox"
     },
-    "rearrangeA11y": "Irranġa l-paġni tal-{{tab}}",
     "pillA11y": "{{label}}, {{index}} minn {{count}}",
     "pillNewA11y": "{{label}}, aġġornamenti ġodda, {{index}} minn {{count}}",
     "arrange": {
-      "hint": "Ġarr biex tibdel l-ordni. L-ewwel paġna hija fejn jinfetaħ il-{{tab}}.",
       "moveEarlier": "Mexxi qabel",
       "moveLater": "Mexxi wara",
-      "saved": "L-ordni ġiet salvata",
       "removeA11y": "Neħħi {{name}}",
-      "addPlaceholder": "Żid pajjiż",
       "add": "Żid",
-      "addA11y": "Żid {{name}}",
-      "noMatch": "Ma nstab l-ebda pajjiż għal {{query}}"
+      "addA11y": "Żid {{name}}"
     },
     "explainerA11y": "Dwar {{page}}",
     "learnMore": "Itgħallem aktar",
@@ -3135,9 +3120,6 @@
     "emptyWindowWorld": "L-ebda storja ewlenija fl-aħħar {{hours}} siegħa.",
     "showWider": "Uri 48 siegħa",
     "offline": "Int offline. Il-paġni tad-dinja u t-tfittxija jeħtieġu konnessjoni.",
-    "arrange": {
-      "placesNote": "{{country}} ġej mill-postijiet tiegħek. Jekk tneħħih, jinħeba l-paġna tiegħu. Il-postijiet tiegħek jibqgħu. Fittex hawn biex terġa' tgħaddu."
-    },
     "search": {
       "placeholder": "Fittex l-aħbarijiet kollha",
       "empty": "Fittex l-aħbarijiet li sabet Mera fl-aħħar 48 siegħa.",
@@ -3154,8 +3136,7 @@
     "explainer": {
       "window": "Il-bidla tal-ħin tgħid kemm lura tħares il-paġna: 6, 12, 24 jew 48 siegħa. Kull lista tgħodd biss l-artikli ppubblikati f'dik il-finestra.",
       "justMath": "Matematika biss. L-ebda AI ma jordna din il-paġna. Kulħadd jara l-istess stejjer. Il-pubblikazzjoni murija għal kull wieħed, u l-ordni, jiddependu mil-lingwa tiegħek u mill-punteġġ tal-qari. Kull rapport ieħor hemm taħt Kopertura relatata."
-    },
-    "homeRow": "Tixtieq aħbarijiet minn fejn tgħix?"
+    }
   },
   "library": {
     "saved": {

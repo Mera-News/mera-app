@@ -530,16 +530,6 @@
   "explore": {
     "serverUnavailable": "Mera nu poate fi contactată acum: încearcă din nou peste puțin timp.",
     "searchNotSubscribed": "Căutarea necesită un plan activ",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Știri din ultimele 24 de ore",
-      "a11y48": "Știri din ultimele 48 de ore",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Știri din ultimele 6 ore",
-      "a11y12": "Știri din ultimele 12 ore"
-    },
     "topicFilter": {
       "pill": "Toate",
       "pillA11y": "Filtru de subiecte, {{topic}}. Atinge de două ori pentru a schimba.",
@@ -2979,19 +2969,14 @@
       "stats": "Activitate",
       "inbox": "Inbox"
     },
-    "rearrangeA11y": "Rearanjează paginile {{tab}}",
     "pillA11y": "{{label}}, {{index}} din {{count}}",
     "pillNewA11y": "{{label}}, noutăți, {{index}} din {{count}}",
     "arrange": {
-      "hint": "Trage pentru a reordona. Prima pagină este locul unde se deschide {{tab}}.",
       "moveEarlier": "Mută mai devreme",
       "moveLater": "Mută mai târziu",
-      "saved": "Ordine salvată",
       "removeA11y": "Elimină {{name}}",
-      "addPlaceholder": "Adaugă o țară",
       "add": "Adaugă",
-      "addA11y": "Adaugă {{name}}",
-      "noMatch": "Nu am găsit nicio țară pentru {{query}}"
+      "addA11y": "Adaugă {{name}}"
     },
     "explainerA11y": "Despre {{page}}",
     "learnMore": "Află mai multe",
@@ -3023,9 +3008,6 @@
     "emptyWindowWorld": "Nicio știre importantă în ultimele {{hours}} ore.",
     "showWider": "Arată 48 de ore",
     "offline": "Ești offline. Paginile despre lume și căutarea au nevoie de conexiune.",
-    "arrange": {
-      "placesNote": "{{country}} vine din locurile tale. Dacă o elimini, pagina ei se ascunde. Locurile tale rămân. Caută-o aici ca s-o aduci înapoi."
-    },
     "search": {
       "placeholder": "Caută toate știrile",
       "empty": "Caută știri pe care Mera le-a găsit în ultimele 48 de ore.",
@@ -3040,8 +3022,7 @@
     "explainer": {
       "window": "Comutatorul de timp stabilește cât de în urmă se uită pagina: 6, 12, 24 sau 48 de ore. Fiecare listă numără doar articolele publicate în acel interval.",
       "justMath": "Doar calcul. Niciun AI nu clasează această pagină. Toată lumea vede aceleași povești. Publicația afișată pentru fiecare și ordinea depind de limba ta și de scorul de citire. Orice alt raport se află la Acoperire conexă."
-    },
-    "homeRow": "Vrei știri de unde locuiești?"
+    }
   },
   "library": {
     "saved": {

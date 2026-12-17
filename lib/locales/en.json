@@ -509,16 +509,6 @@
   "explore": {
     "serverUnavailable": "Mera can't be reached right now: try again in a moment.",
     "searchNotSubscribed": "Search needs an active plan",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Stories from the last 24 hours",
-      "a11y48": "Stories from the last 48 hours",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Stories from the last 6 hours",
-      "a11y12": "Stories from the last 12 hours"
-    },
     "topicFilter": {
       "pill": "All",
       "pillA11y": "Topic filter, {{topic}}. Double tap to change.",
@@ -2927,19 +2917,14 @@
       "stats": "Activity",
       "inbox": "Inbox"
     },
-    "rearrangeA11y": "Rearrange {{tab}} pages",
     "pillA11y": "{{label}}, {{index}} of {{count}}",
     "pillNewA11y": "{{label}}, new updates, {{index}} of {{count}}",
     "arrange": {
-      "hint": "Drag to reorder. The first page is where {{tab}} opens.",
       "moveEarlier": "Move earlier",
       "moveLater": "Move later",
-      "saved": "Order saved",
       "removeA11y": "Remove {{name}}",
-      "addPlaceholder": "Add a country",
       "add": "Add",
-      "addA11y": "Add {{name}}",
-      "noMatch": "No country found for {{query}}"
+      "addA11y": "Add {{name}}"
     },
     "explainerA11y": "About {{page}}",
     "learnMore": "Learn more",
@@ -2971,9 +2956,6 @@
     "emptyWindowWorld": "No top stories in the last {{hours}} hours.",
     "showWider": "Show 48 hours",
     "offline": "You're offline. World pages and search need a connection.",
-    "arrange": {
-      "placesNote": "{{country}} comes from your places. Removing it hides its page. Your places stay. Search for it here to bring it back."
-    },
     "search": {
       "placeholder": "Search all news",
       "empty": "Search news Mera found in the last 48 hours.",
@@ -2987,8 +2969,7 @@
     "explainer": {
       "window": "The time switch sets how far back the page looks: 6, 12, 24 or 48 hours. Each list only counts articles published inside that window.",
       "justMath": "Just math. No AI ranks this page. Everyone sees the same stories. The publication shown for each, and the order, depend on your language and the reading score. Every other report is under Related coverage."
-    },
-    "homeRow": "Want news from where you live?"
+    }
   },
   "library": {
     "saved": {

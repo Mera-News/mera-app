@@ -1040,16 +1040,6 @@
   "explore": {
     "serverUnavailable": "Mera không thể kết nối được ngay bây giờ: hãy thử lại trong chốc lát.",
     "searchNotSubscribed": "Tìm kiếm cần có gói hoạt động",
-    "window": {
-      "label24": "24 giờ",
-      "label48": "48 giờ",
-      "a11y24": "Tin trong 24 giờ qua",
-      "a11y48": "Tin trong 48 giờ qua",
-      "label6": "6 giờ",
-      "label12": "12 giờ",
-      "a11y6": "Tin trong 6 giờ qua",
-      "a11y12": "Tin trong 12 giờ qua"
-    },
     "topicFilter": {
       "pill": "Tất cả",
       "pillA11y": "Bộ lọc chủ đề, {{topic}}. Nhấn đúp để thay đổi.",
@@ -2903,19 +2893,14 @@
       "stats": "Hoạt động",
       "inbox": "Hộp thư"
     },
-    "rearrangeA11y": "Sắp xếp lại các trang của {{tab}}",
     "pillA11y": "{{label}}, {{index}} trên {{count}}",
     "pillNewA11y": "{{label}}, có nội dung mới, {{index}} trên {{count}}",
     "arrange": {
-      "hint": "Kéo để sắp xếp lại. Trang đầu tiên là trang {{tab}} mở ra.",
       "moveEarlier": "Chuyển lên trước",
       "moveLater": "Chuyển ra sau",
-      "saved": "Đã lưu thứ tự",
       "removeA11y": "Xóa {{name}}",
-      "addPlaceholder": "Thêm một quốc gia",
       "add": "Thêm",
-      "addA11y": "Thêm {{name}}",
-      "noMatch": "Không tìm thấy quốc gia nào cho {{query}}"
+      "addA11y": "Thêm {{name}}"
     },
     "explainerA11y": "Giới thiệu về {{page}}",
     "learnMore": "Tìm hiểu thêm",
@@ -2947,9 +2932,6 @@
     "emptyWindowWorld": "Không có tin hàng đầu nào trong {{hours}} giờ qua.",
     "showWider": "Hiện 48 giờ",
     "offline": "Bạn đang ngoại tuyến. Các trang Thế giới và tìm kiếm cần có kết nối mạng.",
-    "arrange": {
-      "placesNote": "{{country}} đến từ các địa điểm của bạn. Xóa sẽ ẩn trang của quốc gia này, còn các địa điểm vẫn được giữ lại. Tìm kiếm quốc gia ở đây để đưa trang trở lại."
-    },
     "search": {
       "placeholder": "Tìm trong mọi tin tức",
       "empty": "Tìm tin tức Mera đã thấy trong 48 giờ qua.",
@@ -2962,8 +2944,7 @@
     "explainer": {
       "window": "Công tắc thời gian quyết định trang này nhìn lại bao xa: 6, 12, 24 hoặc 48 giờ. Mỗi danh sách chỉ đếm các bài được đăng trong khoảng thời gian đó.",
       "justMath": "Chỉ là phép tính. Không có AI nào xếp hạng trang này. Mọi người đều thấy cùng những tin tức. Tờ báo hiển thị cho mỗi tin, và thứ tự, phụ thuộc vào ngôn ngữ của bạn và điểm đọc trên điện thoại. Mọi bài báo khác nằm trong mục “Đưa tin liên quan”."
-    },
-    "homeRow": "Muốn xem tin tức từ nơi bạn sống không?"
+    }
   },
   "library": {
     "saved": {

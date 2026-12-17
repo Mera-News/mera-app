@@ -1,4 +1,6 @@
-// World tab pages: World plus one page per country, in the user's order.
+// Explore's World and country pages, in the user's order. Explore's publication
+// pages (`pub:<newsPublisherId>`) join these in
+// components/custom/explore/use-explore-pages.ts, over the same stored order.
 //
 // Countries come from the existing scope derivation (lib/explore/scopes.ts:
 // primary country, location countries, browse countries), minus hidden ones
@@ -18,7 +20,7 @@
 //   place  : a location's country, or the device-region fallback when there
 //            are no locations. Removing HIDES it (suppress); the place and its
 //            geo signal stay.
-//   browse : added from World or Sources. Removing deletes it from the browse
+//   browse : added from Explore's setup sheet or Sources. Removing deletes it from the browse
 //            set; nothing sits underneath it.
 // A country that is both reads as `place`, the representation the page carries.
 

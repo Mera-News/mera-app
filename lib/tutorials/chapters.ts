@@ -54,9 +54,10 @@
 //     visible on the Feed.
 //   • "Read" = opened, or ≥75% on screen for 1.5s
 //     (`components/custom/feed/use-visible-index.ts` DWELL_READ_SECONDS = 1.5).
-//   • A country page is added by pressing and holding a page name in the World
-//     header (Arrange, `components/custom/nav/ArrangeOverlay.tsx`), and hidden
-//     with its x there. Only World is arranged.
+//   • Explore's pages (World, countries, followed publications) are added and
+//     ordered in the + chip's setup sheet
+//     (`components/custom/explore/ExploreSetupSheet.tsx`); a long press on a
+//     chip shows its x. Only Explore is arranged.
 //   • Source badges come from `publication_type` and there are exactly two:
 //     `government` → "Government source", `regulator` → "Official agency"
 //     (`components/custom/config-panel/SourcesL2PublicationList.tsx:55-72`).

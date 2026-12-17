@@ -1064,16 +1064,6 @@
   "explore": {
     "serverUnavailable": "Mera ne peut pas être atteint en ce moment : réessayez dans un instant.",
     "searchNotSubscribed": "La recherche nécessite un forfait actif",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Actualités des dernières 24 heures",
-      "a11y48": "Actualités des dernières 48 heures",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Actualités des dernières 6 heures",
-      "a11y12": "Actualités des dernières 12 heures"
-    },
     "topicFilter": {
       "pill": "Tous",
       "pillA11y": "Filtre de sujet, {{topic}}. Touchez deux fois pour changer.",
@@ -2939,19 +2929,14 @@
       "stats": "Activité",
       "inbox": "Boîte de réception"
     },
-    "rearrangeA11y": "Réorganiser les pages de {{tab}}",
     "pillA11y": "{{label}}, {{index}} sur {{count}}",
     "pillNewA11y": "{{label}}, nouveautés, {{index}} sur {{count}}",
     "arrange": {
-      "hint": "Faites glisser pour réorganiser. La première page est celle qui s'ouvre dans {{tab}}.",
       "moveEarlier": "Déplacer plus tôt",
       "moveLater": "Déplacer plus tard",
-      "saved": "Ordre enregistré",
       "removeA11y": "Supprimer {{name}}",
-      "addPlaceholder": "Ajouter un pays",
       "add": "Ajouter",
-      "addA11y": "Ajouter {{name}}",
-      "noMatch": "Aucun pays trouvé pour {{query}}"
+      "addA11y": "Ajouter {{name}}"
     },
     "explainerA11y": "À propos de {{page}}",
     "learnMore": "En savoir plus",
@@ -2983,9 +2968,6 @@
     "emptyWindowWorld": "Aucune actualité principale ces {{hours}} dernières heures.",
     "showWider": "Afficher 48 heures",
     "offline": "Vous êtes hors connexion. Les pages Monde et la recherche nécessitent une connexion.",
-    "arrange": {
-      "placesNote": "{{country}} vient de vos lieux. Le retirer masque sa page. Vos lieux restent. Recherchez-le ici pour le faire revenir."
-    },
     "search": {
       "placeholder": "Rechercher dans toute l'actualité",
       "empty": "Recherchez les actualités trouvées par Mera ces 48 dernières heures.",
@@ -2999,8 +2981,7 @@
     "explainer": {
       "window": "Le sélecteur de temps définit la profondeur de la page : 6, 12, 24 ou 48 heures. Chaque liste ne compte que les articles publiés dans cette fenêtre.",
       "justMath": "Juste du calcul. Aucune IA ne classe cette page. Chaque lecteur voit les mêmes actualités. La publication affichée pour chaque actualité, et l'ordre, dépendent de votre langue et du score de lecture. Tous les autres reportages se trouvent sous « Articles connexes »."
-    },
-    "homeRow": "Vous voulez des actualités de l'endroit où vous vivez ?"
+    }
   },
   "library": {
     "saved": {

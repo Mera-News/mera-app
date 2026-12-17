@@ -480,16 +480,6 @@
   "explore": {
     "serverUnavailable": "Mera tidak dapat dicapai sekarang: cuba lagi sebentar lagi.",
     "searchNotSubscribed": "Carian memerlukan pelan yang aktif",
-    "window": {
-      "label24": "24j",
-      "label48": "48j",
-      "a11y24": "Berita dari 24 jam terakhir",
-      "a11y48": "Berita dari 48 jam terakhir",
-      "label6": "6j",
-      "label12": "12j",
-      "a11y6": "Berita dari 6 jam terakhir",
-      "a11y12": "Berita dari 12 jam terakhir"
-    },
     "topicFilter": {
       "pill": "Semua",
       "pillA11y": "Penapis topik, {{topic}}. Ketik dua kali untuk menukar.",
@@ -2867,19 +2857,14 @@
       "stats": "Aktiviti",
       "inbox": "Peti masuk"
     },
-    "rearrangeA11y": "Susun semula halaman {{tab}}",
     "pillA11y": "{{label}}, {{index}} daripada {{count}}",
     "pillNewA11y": "{{label}}, kemas kini baharu, {{index}} daripada {{count}}",
     "arrange": {
-      "hint": "Seret untuk menyusun semula. Halaman pertama ialah tempat {{tab}} dibuka.",
       "moveEarlier": "Alih lebih awal",
       "moveLater": "Alih lebih lewat",
-      "saved": "Susunan disimpan",
       "removeA11y": "Alih keluar {{name}}",
-      "addPlaceholder": "Tambah negara",
       "add": "Tambah",
-      "addA11y": "Tambah {{name}}",
-      "noMatch": "Tiada negara ditemui untuk {{query}}"
+      "addA11y": "Tambah {{name}}"
     },
     "explainerA11y": "Mengenai {{page}}",
     "learnMore": "Ketahui lebih lanjut",
@@ -2911,9 +2896,6 @@
     "emptyWindowWorld": "Tiada cerita utama dalam {{hours}} jam terakhir.",
     "showWider": "Tunjuk 48 jam",
     "offline": "Anda di luar talian. Halaman dunia dan carian memerlukan sambungan.",
-    "arrange": {
-      "placesNote": "{{country}} datang daripada tempat anda. Mengalih keluarnya menyembunyikan halamannya. Tempat anda kekal. Cari di sini untuk mengembalikannya."
-    },
     "search": {
       "placeholder": "Cari semua berita",
       "empty": "Cari berita yang Mera temui dalam 48 jam terakhir.",
@@ -2926,8 +2908,7 @@
     "explainer": {
       "window": "Suis masa menetapkan sejauh mana halaman melihat ke belakang: 6, 12, 24 atau 48 jam. Setiap senarai hanya mengira artikel yang diterbitkan dalam tempoh itu.",
       "justMath": "Hanya pengiraan. Tiada AI menyusun halaman ini. Semua orang melihat cerita yang sama. Penerbitan yang ditunjukkan untuk setiap cerita, dan susunannya, bergantung pada bahasa anda dan skor bacaan. Setiap laporan lain ada di bawah Liputan berkaitan."
-    },
-    "homeRow": "Mahu berita dari tempat anda tinggal?"
+    }
   },
   "library": {
     "saved": {

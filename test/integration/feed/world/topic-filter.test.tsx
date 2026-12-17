@@ -41,6 +41,8 @@ jest.mock('react-native-reanimated', () => {
     };
 });
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
+jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => null);
+jest.mock('@/components/custom/explore/SubscribeAskSheet', () => () => null);
 jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => ({ ArticleStandaloneCompactCard: () => null }));
 let mockCountries: string[] = [];
 jest.mock('@/lib/explore/world-pages', () => {
@@ -51,7 +53,15 @@ jest.mock('@/lib/explore/world-pages', () => {
     ];
     return { useWorldPages: () => ({ pages, loaded: true, countries: mockCountries }), addWorldCountry: jest.fn(), removeWorldCountry: jest.fn() };
 });
-jest.mock('@/lib/navigation/page-order', () => ({ setWorldPageOrder: jest.fn() }));
+jest.mock('@/lib/navigation/page-order', () => ({
+    setWorldPageOrder: jest.fn(),
+    usePageOrderStore: (sel: (s: { stored: null }) => unknown) => sel({ stored: null }),
+    applyPageOrder: (_stored: unknown, ids: string[]) => ids,
+}));
+jest.mock('@/components/custom/publication-preferences/use-adjusted-sources', () => {
+    const publications: unknown[] = [];
+    return { useAdjustedSources: () => ({ publications }) };
+});
 jest.mock('@/components/custom/nav/TabPages', () => {
     const R = jest.requireActual('react');
     const { View, Pressable, Text } = jest.requireActual('react-native');

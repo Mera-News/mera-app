@@ -73,3 +73,37 @@ it('World renders the country chips: outlined, the open one filled in ink', asyn
   expect(chipStyle('world').backgroundColor ?? 'transparent').toBe('transparent');
 });
 
+
+describe('Explore chip row', () => {
+  const ALL = [...PAGES, { id: 'pub:p1' as PageId, label: 'Der Spiegel', icon: 'newspaper' as const }];
+  const removable = (id: PageId) => id !== 'world';
+
+  it('ends with the + chip, which opens the setup sheet', async () => {
+    const onAdd = jest.fn();
+    await render(<PageStrip tabLabel="Explore" pages={ALL} activeId={'world' as PageId} onSelect={() => {}} onAdd={onAdd} />);
+    const add = screen.getByTestId('world-add-pages');
+    expect(add.props.accessibilityLabel).toBe('explore.addPagesA11y');
+    const { fireEvent } = require('@testing-library/react-native');
+    fireEvent.press(add);
+    expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows × on every chip but World only in remove mode, and × removes that page', async () => {
+    const onRemove = jest.fn();
+    const props = { tabLabel: 'Explore', pages: ALL, activeId: 'world' as PageId, onSelect: () => {}, removable, onRemovePill: onRemove };
+    const view = await render(<PageStrip {...props} />);
+    expect(screen.queryByTestId('page-pill-pub:p1-remove')).toBeNull();
+    await view.rerender(<PageStrip {...props} removing />);
+    expect(screen.queryByTestId('page-pill-world-remove')).toBeNull();
+    expect(screen.getByTestId('page-pill-country:NL-remove')).toBeTruthy();
+    const { fireEvent } = require('@testing-library/react-native');
+    fireEvent.press(screen.getByTestId('page-pill-pub:p1-remove'));
+    expect(onRemove).toHaveBeenCalledWith('pub:p1');
+  });
+
+  it('offers Remove to VoiceOver on removable chips at all times, never on World', async () => {
+    await render(<PageStrip tabLabel="Explore" pages={ALL} activeId={'world' as PageId} onSelect={() => {}} removable={removable} onRemovePill={() => {}} />);
+    expect(screen.getByTestId('page-pill-world').props.accessibilityActions).toBeUndefined();
+    expect(screen.getByTestId('page-pill-pub:p1').props.accessibilityActions).toEqual([{ name: 'remove', label: 'nav.arrange.removeA11y' }]);
+  });
+});

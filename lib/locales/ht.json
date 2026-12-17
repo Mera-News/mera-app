@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera pa ka rive jwenn kounye a: eseye ankò nan yon ti moman.",
     "searchNotSubscribed": "Rechèch mande yon plan aktif",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Istwa nan 24 dènyè è yo",
-      "a11y48": "Istwa nan 48 dènyè è yo",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Istwa nan 6 dènyè è yo",
-      "a11y12": "Istwa nan 12 dènyè è yo"
-    },
     "topicFilter": {
       "pill": "Tout",
       "pillA11y": "Filtè sijè, {{topic}}. Double tap pou chanje.",
@@ -2923,19 +2913,14 @@
       "stats": "Aktivite",
       "inbox": "Bwat"
     },
-    "rearrangeA11y": "Reòganize paj {{tab}} yo",
     "pillA11y": "{{label}}, {{index}} sou {{count}}",
     "pillNewA11y": "{{label}}, nouvo mizajou, {{index}} sou {{count}}",
     "arrange": {
-      "hint": "Trennen pou chanje lòd. Premye paj la se kote {{tab}} louvri.",
       "moveEarlier": "Monte",
       "moveLater": "Desann",
-      "saved": "Lòd la sovgade",
       "removeA11y": "Retire {{name}}",
-      "addPlaceholder": "Ajoute yon peyi",
       "add": "Ajoute",
-      "addA11y": "Ajoute {{name}}",
-      "noMatch": "Pa gen okenn peyi pou {{query}}"
+      "addA11y": "Ajoute {{name}}"
     },
     "explainerA11y": "Sou {{page}}",
     "learnMore": "Aprann plis",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Pa gen gwo istwa nan {{hours}} dènye è yo.",
     "showWider": "Montre 48 è",
     "offline": "Ou pa konekte. Paj mond lan ak rechèch la bezwen yon koneksyon.",
-    "arrange": {
-      "placesNote": "{{country}} soti nan kote ou yo. Si ou retire l, paj li a kache. Kote ou yo rete. Chèche l isit la pou remete l."
-    },
     "search": {
       "placeholder": "Chèche tout nouvèl",
       "empty": "Chèche nouvèl Mera jwenn nan 48 dènye è yo.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Bouton tan an fikse konbien lontan paj la gade dèyè: 6, 12, 24 oswa 48 è. Chak lis konte sèlman atik ki pibliye andedan fenèt sa a.",
       "justMath": "Se matematik sèlman. Pa gen IA ki klase paj sa a. Tout moun wè menm istwa yo. Piblikasyon ki parèt pou chak, ak lòd la, depann de lang ou ak nòt lekti a. Tout lòt rapò anba Kouvèti ki gen rapò."
-    },
-    "homeRow": "Ou vle nouvèl kote ou rete?"
+    }
   },
   "library": {
     "saved": {

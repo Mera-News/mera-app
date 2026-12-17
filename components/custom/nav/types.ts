@@ -39,35 +39,16 @@ export interface PagePill {
   readonly label: string;
   /** Flag on a country pill; hidden from accessibility (the label names it). */
   readonly flagAlpha2?: string;
-  /** A 14pt glyph before the label (Feed, Stories, World). */
+  /** A glyph before the label (Feed, Stories; a publication chip's newspaper). */
   readonly icon?: keyof typeof MaterialIcons.glyphMap;
   /** Called inside a per-pill component keyed by `id`, so reordering never
    *  changes hook order. Must be a hook (named use...). */
   readonly useDot?: () => PageDot;
 }
 
-/** What ✓ commits. Nothing is written before it; ✕ discards all three. */
-export interface ArrangeDraft {
-  readonly order: readonly PageId[];
-  readonly removed: readonly PageId[];
-  /** ISO alpha-2 codes added in the overlay. */
-  readonly added: readonly string[];
-}
-
 export interface ArrangeCountryOption {
   readonly alpha2: string;
   readonly name: string;
-}
-
-/** Arranging World's pages (the only tab that arranges): reorder, × per
- *  country, and the add field. */
-export interface ArrangeConfig {
-  readonly onSave: (draft: ArrangeDraft) => void | Promise<void>;
-  readonly search: (query: string) => readonly ArrangeCountryOption[];
-  /** The note under the row for a page (place-derived countries), or null. */
-  readonly footnoteFor: (id: PageId) => string | null;
-  /** World itself is reorderable, never removable. */
-  readonly removable: (id: PageId) => boolean;
 }
 
 export interface TabPagesProps {
@@ -78,8 +59,11 @@ export interface TabPagesProps {
   readonly renderPage: (props: PageRenderProps) => React.ReactNode;
   /** World: the search button, before the ? at the header row's end. */
   readonly onSearch?: () => void;
-  /** World: a long press on a page name opens the overlay. Absent: fixed pages. */
-  readonly arrange?: ArrangeConfig;
+  /** Explore: chips a long press can remove (× on the chip). World never is. */
+  readonly removablePage?: (id: PageId) => boolean;
+  readonly onRemovePage?: (id: PageId) => void;
+  /** Explore: the + chip after the last chip (opens the setup sheet). */
+  readonly onAddPages?: () => void;
   /** Drawn at the header row's start (the Feed's View chip). */
   readonly leading?: React.ReactNode;
   /** Drawn at the header row's end, balanced by an empty slot at the start. */
@@ -87,11 +71,10 @@ export interface TabPagesProps {
   /** Drawn along the header's bottom edge, full width, over its last points:
    *  never part of the measured header height (the Feed's scoring progress). */
   readonly headerEdge?: React.ReactNode;
-  /** World: the header's top row title and the control right after it (the
-   *  active page's time window). A one-page tab (Stories, Settings): the
-   *  heading drawn in place of a track. */
-  readonly title?: string;
-  readonly renderTitleChip?: (activeId: PageId) => React.ReactNode;
+  /** Explore: the header's top row title, per open page (a publication page
+   *  shows its name). A one-page tab (Stories, Settings): the heading drawn in
+   *  place of a track. */
+  readonly title?: string | ((activeId: PageId) => string);
   /** Segmented tabs: the track spans the header (Library). */
   readonly fullWidth?: boolean;
   readonly testID?: string;

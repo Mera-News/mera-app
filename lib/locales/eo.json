@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera ne estas atingebla nun: provu denove post momento.",
     "searchNotSubscribed": "Serĉo postulas aktivan abonon",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Novaĵoj de la lastaj 24 horoj",
-      "a11y48": "Novaĵoj de la lastaj 48 horoj",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Novaĵoj de la lastaj 6 horoj",
-      "a11y12": "Novaĵoj de la lastaj 12 horoj"
-    },
     "topicFilter": {
       "pill": "Ĉiuj",
       "pillA11y": "Filtrilo de temoj, {{topic}}. Duobla tuŝo por ŝanĝi.",
@@ -2923,19 +2913,14 @@
       "stats": "Agado",
       "inbox": "Enirkesto"
     },
-    "rearrangeA11y": "Ŝanĝi la ordon de paĝoj de {{tab}}",
     "pillA11y": "{{label}}, {{index}} el {{count}}",
     "pillNewA11y": "{{label}}, novaj ĝisdatigoj, {{index}} el {{count}}",
     "arrange": {
-      "hint": "Treni por ŝanĝi ordon. La unua paĝo estas kie {{tab}} malfermiĝas.",
       "moveEarlier": "Movi antaŭen",
       "moveLater": "Movi malantaŭen",
-      "saved": "Ordo konservita",
       "removeA11y": "Forigi {{name}}",
-      "addPlaceholder": "Aldoni landon",
       "add": "Aldoni",
-      "addA11y": "Aldoni {{name}}",
-      "noMatch": "Neniu lando trovita por {{query}}"
+      "addA11y": "Aldoni {{name}}"
     },
     "explainerA11y": "Pri {{page}}",
     "learnMore": "Lernu pli",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Neniu ĉefa rakonto en la lastaj {{hours}} horoj.",
     "showWider": "Montri 48 horojn",
     "offline": "Vi estas senkonekta. Paĝoj pri la mondo kaj serĉado bezonas konekton.",
-    "arrange": {
-      "placesNote": "{{country}} venas el viaj lokoj. Forigo kaŝas ĝian paĝon. Viaj lokoj restas. Serĉu ĝin ĉi tie por revenigi ĝin."
-    },
     "search": {
       "placeholder": "Serĉi ĉiujn novaĵojn",
       "empty": "Serĉu novaĵojn, kiujn Mera trovis en la lastaj 48 horoj.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "La tempoŝaltilo agordas, kiom malantaŭen la paĝo rigardas: 6, 12, 24 aŭ 48 horojn. Ĉiu listo kalkulas nur artikolojn publikigitajn ene de tiu fenestro.",
       "justMath": "Nur matematiko. Neniu AI rangigas ĉi tiun paĝon. Ĉiuj vidas la samajn rakontojn. La publikaĵo montrita por ĉiu, kaj la ordo, dependas de via lingvo kaj de la legopoentaro. Ĉiu alia raporto estas sub Rilataj kovroj."
-    },
-    "homeRow": "Ĉu vi volas novaĵojn el la loko kie vi loĝas?"
+    }
   },
   "library": {
     "saved": {

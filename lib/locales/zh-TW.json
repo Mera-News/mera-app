@@ -1038,16 +1038,6 @@
   "explore": {
     "serverUnavailable": "目前無法連上梅拉，請稍後再試。",
     "searchNotSubscribed": "搜尋需要有效的方案",
-    "window": {
-      "label24": "24小時",
-      "label48": "48小時",
-      "a11y24": "過去 24 小時的新聞",
-      "a11y48": "過去 48 小時的新聞",
-      "label6": "6小時",
-      "label12": "12小時",
-      "a11y6": "過去 6 小時的新聞",
-      "a11y12": "過去 12 小時的新聞"
-    },
     "topicFilter": {
       "pill": "全部",
       "pillA11y": "主題篩選：{{topic}}。連按兩下即可變更。",
@@ -2901,19 +2891,14 @@
       "stats": "活動",
       "inbox": "收件匣"
     },
-    "rearrangeA11y": "重新排列{{tab}}的頁面",
     "pillA11y": "{{label}}，第 {{index}} 個，共 {{count}} 個",
     "pillNewA11y": "{{label}}，有新內容，第 {{index}} 個，共 {{count}} 個",
     "arrange": {
-      "hint": "拖曳即可調整順序。{{tab}}會從第一個頁面開啟。",
       "moveEarlier": "前移",
       "moveLater": "後移",
-      "saved": "順序已儲存",
       "removeA11y": "移除{{name}}",
-      "addPlaceholder": "新增國家或地區",
       "add": "新增",
-      "addA11y": "新增{{name}}",
-      "noMatch": "找不到與{{query}}相關的國家或地區"
+      "addA11y": "新增{{name}}"
     },
     "explainerA11y": "關於{{page}}",
     "learnMore": "了解更多",
@@ -2945,9 +2930,6 @@
     "emptyWindowWorld": "最近 {{hours}} 小時內沒有熱門報導。",
     "showWider": "顯示 48 小時",
     "offline": "你目前離線。查看全球頁面和搜尋需要網路連線。",
-    "arrange": {
-      "placesNote": "{{country}}來自你的地點。移除會隱藏其頁面，但你的地點會保留。在這裡搜尋即可將它找回。"
-    },
     "search": {
       "placeholder": "搜尋所有新聞",
       "empty": "搜尋梅拉在過去 48 小時內找到的新聞。",
@@ -2960,8 +2942,7 @@
     "explainer": {
       "window": "時間切換器設定頁面回溯的時間範圍：6、12、24 或 48 小時。每個清單只計算該時間範圍內發佈的文章。",
       "justMath": "只是計算。沒有 AI 在排這個頁面。每位讀者看到的新聞都一樣。每則報導顯示哪家媒體，以及報導的順序，都取決於你的語言和閱讀評分。其他報導都列在「相關報導」下。"
-    },
-    "homeRow": "想看您所在地的新聞嗎？"
+    }
   },
   "library": {
     "saved": {

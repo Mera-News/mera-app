@@ -1,7 +1,6 @@
 // The tab shell: the page strip header, one collapsing header shared by the
 // tab's pages, the page swipe (PagePager, within this tab only),
-// and World's Arrange
-// overlay. Content lanes render it from their page-set
+// and Explore's remove mode. Content lanes render it from their page-set
 // component (FeedPages, StoriesPages, WorldPages, LibraryPages, YouPages)
 // and draw only their pages. A one-page tab (Stories, Settings) shows its
 // heading where the track would be.
@@ -18,6 +17,9 @@
 //  - The surface is reported for the Mera button and the jump-origin Back.
 //  - One collapsing header for all pages, as the Dashboard had: a page change
 //    reveals it and resets its scroll origin (pages keep their own offsets).
+//  - Explore's remove mode (owner): a long press on a chip shows × on every
+//    removable chip; a tap outside the chips, a chip tap, a page change or
+//    leaving the tab ends it. Nothing else changes while it is on.
 
 import { hapticSelection } from '@/lib/haptics';
 import { useCollapsibleHeader } from '@/lib/hooks/use-collapsible-header';
@@ -34,11 +36,10 @@ import { bumpTranslationEpoch } from '@/lib/translation-queue';
 import { noteActivePage } from '@/lib/navigation/resume-spot';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View, type ViewInstance } from 'react-native';
+import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import ArrangeOverlay from './ArrangeOverlay';
 import {
   clearHeaderBottom,
   clearSurface,
@@ -62,12 +63,13 @@ const TabPages: React.FC<TabPagesProps> = ({
   pages,
   renderPage,
   onSearch,
-  arrange,
+  removablePage,
+  onRemovePage,
+  onAddPages,
   leading,
   trailing,
   headerEdge,
   title,
-  renderTitleChip,
   fullWidth,
   testID,
 }) => {
@@ -83,15 +85,12 @@ const TabPages: React.FC<TabPagesProps> = ({
   const activeId = survivingPage(ids, chosenId ?? ids[0] ?? null, lastIndexRef.current);
   const index = activeId ? Math.max(0, ids.indexOf(activeId)) : 0;
   lastIndexRef.current = index;
-  // World's overlay: open, with the long-pressed page lifted.
-  // World's overlay: open (from a long press, with that page lifted, or from
-  // the row's edit button, with none).
-  const [arranging, setArranging] = useState(false);
-  const [arrangeLift, setArrangeLift] = useState<PageId | null>(null);
-  const openArrange = useCallback((lift: PageId | null) => {
-    setArrangeLift(lift);
-    setArranging(true);
-  }, []);
+  // Explore's remove mode: × on the removable chips.
+  const [removing, setRemoving] = useState(false);
+  const canRemove = Boolean(removablePage && onRemovePage);
+  useEffect(() => {
+    if (!focused) setRemoving(false);
+  }, [focused]);
 
   const select = useCallback(
     (id: PageId) => {
@@ -108,6 +107,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   // request) must not drop the translations its own page just queued.
   const pick = useCallback(
     (id: PageId) => {
+      setRemoving(false);
       if (id !== activeId) {
         void hapticSelection();
         bumpTranslationEpoch(`page:${id}`);
@@ -200,8 +200,8 @@ const TabPages: React.FC<TabPagesProps> = ({
   const motionAllowed = useMotionAllowed();
   const navigation = useNavigation();
   const route = useRoute();
-  const retap = useRef({ activeId, arranging, reveal, motionAllowed });
-  retap.current = { activeId, arranging, reveal, motionAllowed };
+  const retap = useRef({ activeId, reveal, motionAllowed });
+  retap.current = { activeId, reveal, motionAllowed };
 
   // The resume spot restores this tab's page, never its scroll (owner).
   useEffect(() => {
@@ -212,8 +212,8 @@ const TabPages: React.FC<TabPagesProps> = ({
     const tabs = findTabAncestor(own);
     if (!tabs) return undefined;
     return tabs.addListener('tabPress', (event) => {
-      const { activeId: active, arranging: arr, reveal: show, motionAllowed: moving } = retap.current;
-      const target = retapTarget(scrollTargets.current, active, arr);
+      const { activeId: active, reveal: show, motionAllowed: moving } = retap.current;
+      const target = retapTarget(scrollTargets.current, active, false);
       if (!target) return;
       const opts = target.options.current ?? {};
       const read = opts.getOffset;
@@ -262,13 +262,13 @@ const TabPages: React.FC<TabPagesProps> = ({
         <PageActiveContext.Provider value={activeSourceFor(ids[i])}>
           {renderPage({
             pageId: ids[i],
-            active: pageActive && focused && !arranging,
+            active: pageActive && focused,
             header: pageActive ? header : idleHeader,
           })}
         </PageActiveContext.Provider>
       </PageScrollContext.Provider>
     ),
-    [renderPage, ids, focused, arranging, header, idleHeader, registerFor, activeSourceFor],
+    [renderPage, ids, focused, header, idleHeader, registerFor, activeSourceFor],
   );
 
   const tabLabel = t(TAB_LABEL_KEYS[tab]);
@@ -285,7 +285,7 @@ const TabPages: React.FC<TabPagesProps> = ({
           renderPanel={renderPanel}
           keep={keep}
           onIndexChange={(i) => pick(ids[i])}
-          enabled={!arranging}
+          enabled
           progress={tabSwipeProgress(tab)}
           testID={testID ? `${testID}-pager` : undefined}
         />
@@ -334,11 +334,12 @@ const TabPages: React.FC<TabPagesProps> = ({
             leading={leading}
             trailing={trailing}
             onSearch={onSearch}
-            title={title}
-            titleChip={renderTitleChip?.(activeId)}
-            // Only World arranges, by a long press on a page name.
-            onLongPressPill={arrange ? openArrange : undefined}
-            onEdit={arrange && !arranging ? () => openArrange(null) : undefined}
+            title={typeof title === 'function' ? title(activeId) : title}
+            removing={removing}
+            removable={canRemove ? removablePage : undefined}
+            onLongPressPill={canRemove ? () => setRemoving(true) : undefined}
+            onRemovePill={onRemovePage}
+            onAdd={onAddPages}
           />
         </View>
         {/* Absolute, so neither the header height nor stripHeight counts it. */}
@@ -349,16 +350,14 @@ const TabPages: React.FC<TabPagesProps> = ({
         ) : null}
       </Animated.View>
 
-      {arranging && arrange ? (
-        <ArrangeOverlay
-          tabLabel={tabLabel}
-          pages={pages}
-          arrange={arrange}
-          initialLiftedId={arrangeLift}
-          onClose={() => {
-            setArranging(false);
-            setArrangeLift(null);
-          }}
+      {/* Remove mode: a tap anywhere outside the header ends it. Under the
+          header, so the chips' × and the chips stay tappable. */}
+      {removing ? (
+        <Pressable
+          style={[StyleSheet.absoluteFill, styles.scrim]}
+          onPress={() => setRemoving(false)}
+          accessible={false}
+          testID="explore-remove-mode-scrim"
         />
       ) : null}
     </View>
@@ -376,6 +375,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   headerEdge: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  scrim: { zIndex: 9 },
 });
 
 export default TabPages;

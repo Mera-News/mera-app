@@ -605,16 +605,6 @@
   "explore": {
     "serverUnavailable": "Ni ellir cyrraedd Mera ar hyn o bryd: rhowch gynnig arall arni ymhen ychydig.",
     "searchNotSubscribed": "Mae chwilio angen cynllun gweithredol",
-    "window": {
-      "label24": "24 awr",
-      "label48": "48 awr",
-      "a11y24": "Straeon o'r 24 awr diwethaf",
-      "a11y48": "Straeon o'r 48 awr diwethaf",
-      "label6": "6 awr",
-      "label12": "12 awr",
-      "a11y6": "Straeon o'r 6 awr diwethaf",
-      "a11y12": "Straeon o'r 12 awr diwethaf"
-    },
     "topicFilter": {
       "pill": "Pob un",
       "pillA11y": "Hidlydd pwnc, {{topic}}. Tapiwch ddwywaith i newid.",
@@ -3147,19 +3137,14 @@
       "stats": "Gweithgarwch",
       "inbox": "Mewnflwch"
     },
-    "rearrangeA11y": "Aildrefnu tudalennau {{tab}}",
     "pillA11y": "{{label}}, {{index}} o {{count}}",
     "pillNewA11y": "{{label}}, diweddariadau newydd, {{index}} o {{count}}",
     "arrange": {
-      "hint": "Llusgwch i aildrefnu. Y dudalen gyntaf yw lle mae {{tab}} yn agor.",
       "moveEarlier": "Symud yn gynharach",
       "moveLater": "Symud yn hwyrach",
-      "saved": "Trefn wedi'i chadw",
       "removeA11y": "Tynnu {{name}}",
-      "addPlaceholder": "Ychwanegu gwlad",
       "add": "Ychwanegu",
-      "addA11y": "Ychwanegu {{name}}",
-      "noMatch": "Ni chafwyd gwlad ar gyfer {{query}}"
+      "addA11y": "Ychwanegu {{name}}"
     },
     "explainerA11y": "Ynglŷn â {{page}}",
     "learnMore": "Dysgu mwy",
@@ -3191,9 +3176,6 @@
     "emptyWindowWorld": "Dim prif straeon yn ystod yr {{hours}} awr diwethaf.",
     "showWider": "Dangos 48 awr",
     "offline": "Rydych all-lein. Mae angen cysylltiad ar dudalennau'r byd a chwilio.",
-    "arrange": {
-      "placesNote": "Daw {{country}} o'ch lleoedd. Mae ei dynnu yn cuddio ei dudalen. Mae eich lleoedd yn aros. Chwiliwch amdano yma i'w ddod yn ôl."
-    },
     "search": {
       "placeholder": "Chwilio pob newyddion",
       "empty": "Chwilio newyddion a ganfu Mera yn ystod yr 48 awr diwethaf.",
@@ -3211,8 +3193,7 @@
     "explainer": {
       "window": "Mae'r switsh amser yn gosod pa mor bell yn ôl mae'r dudalen yn edrych: 6, 12, 24 neu 48 awr. Mae pob rhestr ond yn cyfrif erthyglau a gyhoeddwyd o fewn y cyfnod hwnnw.",
       "justMath": "Mathemateg yn unig. Dim AI sy'n rhestru'r dudalen hon. Mae pawb yn gweld yr un straeon. Mae'r cyhoeddiad a ddangosir ar gyfer pob un, a'r drefn, yn dibynnu ar eich iaith a'r sgôr darllen. Mae pob adroddiad arall o dan Sylw cysylltiedig."
-    },
-    "homeRow": "Eisiau newyddion o ble rydych yn byw?"
+    }
   },
   "library": {
     "saved": {

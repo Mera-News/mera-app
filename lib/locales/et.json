@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Merale ei saa praegu ühendust: proovi hetke pärast uuesti.",
     "searchNotSubscribed": "Otsing nõuab aktiivset paketti",
-    "window": {
-      "label24": "24 t",
-      "label48": "48 t",
-      "a11y24": "Lood viimase 24 tunni jooksul",
-      "a11y48": "Lood viimase 48 tunni jooksul",
-      "label6": "6 t",
-      "label12": "12 t",
-      "a11y6": "Lood viimase 6 tunni jooksul",
-      "a11y12": "Lood viimase 12 tunni jooksul"
-    },
     "topicFilter": {
       "pill": "Kõik",
       "pillA11y": "Teemafilter, {{topic}}. Muutmiseks topeldi kaks korda.",
@@ -2923,19 +2913,14 @@
       "stats": "Tegevus",
       "inbox": "Postkast"
     },
-    "rearrangeA11y": "Muuda lehtede {{tab}} järjekorda",
     "pillA11y": "{{label}}, {{index}} / {{count}}",
     "pillNewA11y": "{{label}}, uusi uuendused, {{index}} / {{count}}",
     "arrange": {
-      "hint": "Lohista järjekorra muutmiseks. Esimene leht on koht, kus {{tab}} avaneb.",
       "moveEarlier": "Liiguta varasemaks",
       "moveLater": "Liiguta hiljemaks",
-      "saved": "Järjekord salvestatud",
       "removeA11y": "Eemalda {{name}}",
-      "addPlaceholder": "Lisa riik",
       "add": "Lisa",
-      "addA11y": "Lisa {{name}}",
-      "noMatch": "Päringule {{query}} riiki ei leitud"
+      "addA11y": "Lisa {{name}}"
     },
     "explainerA11y": "Teave lehe {{page}} kohta",
     "learnMore": "Vaata lähemalt",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Viimase {{hours}} tunni jooksul ei ole peamisi lugusid.",
     "showWider": "Näita 48 tundi",
     "offline": "Oled võrguühenduseta. Maailma lehed ja otsing vajavad internetiühendust.",
-    "arrange": {
-      "placesNote": "{{country}} tuleb sinu kohtadest. Selle eemaldamine peidab lehe. Sinu kohad jäävad alles. Tagasi toomiseks otsi seda siit."
-    },
     "search": {
       "placeholder": "Otsi kõiki uudiseid",
       "empty": "Otsi uudiseid, mille Mera leidis viimase 48 tunni jooksul.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Ajavahetaja määrab, kui kaugele lehel vaadatakse: 6, 12, 24 või 48 tundi. Iga loend arvestab ainult selles aknas avaldatud artikleid.",
       "justMath": "Lihtsalt matemaatika. Seda lehte ei järjesta ükski AI. Kõik näevad samu lugusid. Iga loo juures näidatav väljaanne ja järjekord sõltuvad sinu keelest ja loetavuse skoorist. Kõik muud raportid on jaotises Seotud kajastus."
-    },
-    "homeRow": "Kas soovid uudiseid sinu elukohast?"
+    }
   },
   "library": {
     "saved": {

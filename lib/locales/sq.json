@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera nuk mund të arrihet tani: provo përsëri pas pak.",
     "searchNotSubscribed": "Kërkimi kërkon një plan aktiv",
-    "window": {
-      "label24": "24 orë",
-      "label48": "48 orë",
-      "a11y24": "Lajmet e 24 orëve të fundit",
-      "a11y48": "Lajmet e 48 orëve të fundit",
-      "label6": "6 orë",
-      "label12": "12 orë",
-      "a11y6": "Lajmet e 6 orëve të fundit",
-      "a11y12": "Lajmet e 12 orëve të fundit"
-    },
     "topicFilter": {
       "pill": "Të gjitha",
       "pillA11y": "Filtri i temave, {{topic}}. Trokit dy herë për ta ndryshuar.",
@@ -2923,19 +2913,14 @@
       "stats": "Aktiviteti",
       "inbox": "Kutia hyrëse"
     },
-    "rearrangeA11y": "Rirendit faqet e {{tab}}",
     "pillA11y": "{{label}}, {{index}} nga {{count}}",
     "pillNewA11y": "{{label}}, përditësime të reja, {{index}} nga {{count}}",
     "arrange": {
-      "hint": "Tërhiq për ta rirenditur. Faqja e parë është ku hapet {{tab}}.",
       "moveEarlier": "Zhvendose më herët",
       "moveLater": "Zhvendose më vonë",
-      "saved": "Renditja u ruajt",
       "removeA11y": "Hiq {{name}}",
-      "addPlaceholder": "Shto një vend",
       "add": "Shto",
-      "addA11y": "Shto {{name}}",
-      "noMatch": "Nuk u gjet asnjë vend për {{query}}"
+      "addA11y": "Shto {{name}}"
     },
     "explainerA11y": "Rreth {{page}}",
     "learnMore": "Mëso më shumë",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Nuk ka histori kryesore në {{hours}} orët e fundit.",
     "showWider": "Shfaq 48 orët",
     "offline": "Je offline. Faqet e botës dhe kërkimi kanë nevojë për lidhje.",
-    "arrange": {
-      "placesNote": "{{country}} vjen nga vendet e tua. Heqja e saj fsheh faqen e saj. Vendet e tua mbeten. Kërko për të këtu për ta kthyer."
-    },
     "search": {
       "placeholder": "Kërko në të gjitha lajmet",
       "empty": "Kërko lajme që Mera gjeti në 48 orët e fundit.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Ndërrimi i kohës përcakton sa prapa shikon faqja: 6, 12, 24 ose 48 orë. Çdo listë numëron vetëm artikujt e publikuar brenda kësaj periudhe.",
       "justMath": "Thjesht matematikë. Asnjë AI nuk e rendit këtë faqe. Të gjithë shohin të njëjtat histori. Publikimi i shfaqur për secilën dhe radha varen nga gjuha jote dhe pikët e leximit. Çdo raportim tjetër është te Mbulimi i lidhur."
-    },
-    "homeRow": "Do lajme nga vendi ku jeton?"
+    }
   },
   "library": {
     "saved": {

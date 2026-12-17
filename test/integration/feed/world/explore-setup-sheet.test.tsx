@@ -1,0 +1,57 @@
+// The + chip's sheet: the reader's pages with a minus on all but World, the Add suggestions, and Done handing
+// the draft over. Nothing is written by the sheet itself.
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import React from 'react';
+
+import { initI18nEn } from '@/test/helpers';
+
+jest.mock('@/components/custom/sheets/TallSheet', () => {
+    const R = jest.requireActual('react');
+    const { View, Pressable, Text } = jest.requireActual('react-native');
+    const { GestureHandlerRootView } = jest.requireActual('react-native-gesture-handler');
+    return {
+        __esModule: true,
+        // The real sheet's BottomSheet carries its own gesture root.
+        default: ({ visible, footer, testID, children }: any) =>
+            visible ? R.createElement(GestureHandlerRootView, null, R.createElement(View, { testID }, children, footer)) : null,
+        SheetButton: ({ label, onPress, testID }: any) => R.createElement(Pressable, { onPress, testID }, R.createElement(Text, null, label)),
+    };
+});
+jest.mock('@/components/custom/explore/explore-suggestions', () => ({
+    ...jest.requireActual('@/components/custom/explore/explore-suggestions'),
+    useSuggestedPublications: () => [{ id: 'p2', name: 'NOS', countryCode: 'NLD' }],
+}));
+jest.mock('@/components/custom/publication-preferences/SourcesList', () => () => null);
+
+import ExploreSetupSheet from '@/components/custom/explore/ExploreSetupSheet';
+import type { DraftPage, ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
+
+beforeAll(initI18nEn);
+
+const PAGES: DraftPage[] = [
+    { kind: 'world', id: 'world', label: 'World' },
+    { kind: 'country', id: 'country:NL', label: 'Netherlands', alpha2: 'NL' },
+    { kind: 'publication', id: 'pub:p1', label: 'Der Spiegel', pub: { publisherId: 'p1', rawName: 'Der Spiegel' } },
+];
+
+it('removes, adds a suggested country and follows a suggested publication in the draft, handed over on Done', async () => {
+    const onDone = jest.fn<void, [ExploreDraft]>();
+    await render(
+        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD', 'DEU']} followed={[]} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
+    );
+    expect(screen.getByTestId('explore-setup-sheet')).toBeTruthy();
+    expect(screen.queryByTestId('explore-setup-page-world-remove')).toBeNull();
+    await fireEvent.press(screen.getByTestId('explore-setup-page-pub:p1-remove'));
+    expect(screen.queryByTestId('explore-setup-page-pub:p1')).toBeNull();
+
+    // DE: a place country with no page. NL has its page, so it is not offered.
+    expect(screen.queryByTestId('explore-setup-suggest-country-NL')).toBeNull();
+    await fireEvent.press(screen.getByTestId('explore-setup-suggest-country-DE-add'));
+    await fireEvent.press(screen.getByTestId('explore-setup-suggest-pub-p2'));
+    expect(screen.getByTestId('explore-setup-page-country:DE')).toBeTruthy();
+    expect(screen.getByTestId('explore-setup-page-pub:p2')).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId('explore-setup-done'));
+    const draft = onDone.mock.calls[0][0];
+    expect(draft.pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'country:DE', 'pub:p2']);
+});

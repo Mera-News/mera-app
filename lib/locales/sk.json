@@ -555,16 +555,6 @@
   "explore": {
     "serverUnavailable": "Mera je teraz nedostupná. Skúste to o chvíľu znova.",
     "searchNotSubscribed": "Vyhľadávanie vyžaduje aktívny plán",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Správy za posledných 24 hodín",
-      "a11y48": "Správy za posledných 48 hodín",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Správy za posledných 6 hodín",
-      "a11y12": "Správy za posledných 12 hodín"
-    },
     "topicFilter": {
       "pill": "Všetko",
       "pillA11y": "Filter tém, {{topic}}. Dvojitým klepnutím zmeníte.",
@@ -3035,19 +3025,14 @@
       "stats": "Aktivita",
       "inbox": "Doručené"
     },
-    "rearrangeA11y": "Zmeniť poradie stránok {{tab}}",
     "pillA11y": "{{label}}, {{index}} z {{count}}",
     "pillNewA11y": "{{label}}, nové aktualizácie, {{index}} z {{count}}",
     "arrange": {
-      "hint": "Presúvaním zmeníte poradie. Prvá stránka je tá, na ktorej sa {{tab}} otvorí.",
       "moveEarlier": "Presunúť skôr",
       "moveLater": "Presunúť neskôr",
-      "saved": "Poradie uložené",
       "removeA11y": "Odstrániť {{name}}",
-      "addPlaceholder": "Pridať krajinu",
       "add": "Pridať",
-      "addA11y": "Pridať {{name}}",
-      "noMatch": "Pre {{query}} sa nenašla žiadna krajina"
+      "addA11y": "Pridať {{name}}"
     },
     "explainerA11y": "O sekcii {{page}}",
     "learnMore": "Zistiť viac",
@@ -3079,9 +3064,6 @@
     "emptyWindowWorld": "Za posledných {{hours}} hodín sa nenašli žiadne hlavné príbehy.",
     "showWider": "Zobraziť 48 hodín",
     "offline": "Ste offline. Stránky sveta a vyhľadávanie potrebujú pripojenie.",
-    "arrange": {
-      "placesNote": "{{country}} pochádza z vašich miest. Odstránením sa jeho stránka skryje. Vaše miesta zostanú. Ak ju chcete vrátiť, vyhľadajte ju tu."
-    },
     "search": {
       "placeholder": "Hľadať vo všetkých správach",
       "empty": "Hľadajte správy, ktoré Mera našla za posledných 48 hodín.",
@@ -3097,8 +3079,7 @@
     "explainer": {
       "window": "Prepínač času nastavuje, ako ďaleko do minulosti stránka sahá: 6, 12, 24 alebo 48 hodín. Každý zoznam počíta len články publikované v tomto období.",
       "justMath": "Je to len výpočet. Túto stránku nerozhoduje žiadna AI. Všetci vidia rovnaké príbehy. Zdroj zobrazený pri každom a poradie závisia od vášho jazyka a skóre čítania. Každá ďalšia správa je v časti Súvisiace správy."
-    },
-    "homeRow": "Chcete správy z miesta, kde žijete?"
+    }
   },
   "library": {
     "saved": {

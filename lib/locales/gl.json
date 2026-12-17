@@ -530,16 +530,6 @@
   "explore": {
     "serverUnavailable": "Mera non está dispoñible agora. Téntao de novo dentro dun momento.",
     "searchNotSubscribed": "A busca necesita un plan activo",
-    "window": {
-      "label24": "24h",
-      "label48": "48h",
-      "a11y24": "Noticias das últimas 24 horas",
-      "a11y48": "Noticias das últimas 48 horas",
-      "label6": "6h",
-      "label12": "12h",
-      "a11y6": "Noticias das últimas 6 horas",
-      "a11y12": "Noticias das últimas 12 horas"
-    },
     "topicFilter": {
       "pill": "Todas",
       "pillA11y": "Filtro de temas, {{topic}}. Toca dúas veces para cambiar.",
@@ -2979,19 +2969,14 @@
       "stats": "Actividade",
       "inbox": "Entrada"
     },
-    "rearrangeA11y": "Reordenar as páxinas de {{tab}}",
     "pillA11y": "{{label}}, {{index}} de {{count}}",
     "pillNewA11y": "{{label}}, novidades, {{index}} de {{count}}",
     "arrange": {
-      "hint": "Arrastra para reordenar. A primeira páxina é onde se abre {{tab}}.",
       "moveEarlier": "Mover antes",
       "moveLater": "Mover despois",
-      "saved": "Orde gardada",
       "removeA11y": "Eliminar {{name}}",
-      "addPlaceholder": "Engade un país",
       "add": "Engadir",
-      "addA11y": "Engadir {{name}}",
-      "noMatch": "Non se atopou ningún país para {{query}}"
+      "addA11y": "Engadir {{name}}"
     },
     "explainerA11y": "Sobre {{page}}",
     "learnMore": "Saber máis",
@@ -3023,9 +3008,6 @@
     "emptyWindowWorld": "Non hai historias principais nas últimas {{hours}} horas.",
     "showWider": "Mostrar 48 horas",
     "offline": "Estás sen conexión. As páxinas do mundo e a busca necesitan conexión.",
-    "arrange": {
-      "placesNote": "{{country}} vén dos teus lugares. Se o eliminas, oculta a súa páxina. Os teus lugares quedan. Busca aquí para recuperalo."
-    },
     "search": {
       "placeholder": "Buscar en todas as noticias",
       "empty": "Busca noticias que Mera atopou nas últimas 48 horas.",
@@ -3040,8 +3022,7 @@
     "explainer": {
       "window": "O cambio de tempo fixa ata onde mira a páxina: 6, 12, 24 ou 48 horas. Cada lista só conta artigos publicados dentro dese intervalo.",
       "justMath": "Só matemáticas. Ningunha IA ordena esta páxina. Todos ven as mesmas historias. A publicación que se mostra en cada caso e a orde dependen do teu idioma e da puntuación de lectura. Os demais informes están en Cobertura relacionada."
-    },
-    "homeRow": "Queres noticias de onde vives?"
+    }
   },
   "library": {
     "saved": {

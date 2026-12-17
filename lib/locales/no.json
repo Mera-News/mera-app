@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera kan ikke nås akkurat nå. Prøv igjen om litt.",
     "searchNotSubscribed": "Søk krever et aktivt abonnement",
-    "window": {
-      "label24": "24t",
-      "label48": "48t",
-      "a11y24": "Saker fra de siste 24 timene",
-      "a11y48": "Saker fra de siste 48 timene",
-      "label6": "6t",
-      "label12": "12t",
-      "a11y6": "Saker fra de siste 6 timene",
-      "a11y12": "Saker fra de siste 12 timene"
-    },
     "topicFilter": {
       "pill": "Alle",
       "pillA11y": "Temafilter, {{topic}}. Dobbelttrykk for å endre.",
@@ -2923,19 +2913,14 @@
       "stats": "Aktivitet",
       "inbox": "Innboks"
     },
-    "rearrangeA11y": "Endre rekkefølgen på {{tab}}-sidene",
     "pillA11y": "{{label}}, {{index}} av {{count}}",
     "pillNewA11y": "{{label}}, nye oppdateringer, {{index}} av {{count}}",
     "arrange": {
-      "hint": "Dra for å endre rekkefølgen. Den første siden er der {{tab}} åpnes.",
       "moveEarlier": "Flytt tidligere",
       "moveLater": "Flytt senere",
-      "saved": "Rekkefølge lagret",
       "removeA11y": "Fjern {{name}}",
-      "addPlaceholder": "Legg til et land",
       "add": "Legg til",
-      "addA11y": "Legg til {{name}}",
-      "noMatch": "Fant ingen land for {{query}}"
+      "addA11y": "Legg til {{name}}"
     },
     "explainerA11y": "Om {{page}}",
     "learnMore": "Les mer",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Ingen viktige saker de siste {{hours}} timene.",
     "showWider": "Vis 48 timer",
     "offline": "Du er frakoblet. Verdenssidene og søk krever tilkobling.",
-    "arrange": {
-      "placesNote": "{{country}} kommer fra stedene dine. Hvis du fjerner det, skjules siden. Stedene dine blir værende. Søk etter det her for å hente det tilbake."
-    },
     "search": {
       "placeholder": "Søk i alle nyheter",
       "empty": "Søk i nyheter Mera har funnet de siste 48 timene.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Tidsbryteren angir hvor langt tilbake siden ser: 6, 12, 24 eller 48 timer. Hver liste teller bare artikler publisert innenfor dette tidsrommet.",
       "justMath": "Bare matematikk. Ingen KI rangerer denne siden. Alle ser de samme sakene. Hvilken publikasjon som vises for hver, og rekkefølgen, avhenger av språket ditt og lesbarhetspoengene. Alle andre rapporter finner du under Relatert dekning."
-    },
-    "homeRow": "Vil du ha nyheter fra der du bor?"
+    }
   },
   "library": {
     "saved": {

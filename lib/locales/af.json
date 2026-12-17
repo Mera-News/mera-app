@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera kan nie nou bereik word nie. Probeer weer oor 'n oomblik.",
     "searchNotSubscribed": "Soek vereis 'n aktiewe plan",
-    "window": {
-      "label24": "24u",
-      "label48": "48u",
-      "a11y24": "Stories van die afgelope 24 uur",
-      "a11y48": "Stories van die afgelope 48 uur",
-      "label6": "6u",
-      "label12": "12u",
-      "a11y6": "Stories van die afgelope 6 uur",
-      "a11y12": "Stories van die afgelope 12 uur"
-    },
     "topicFilter": {
       "pill": "Almal",
       "pillA11y": "Onderwerpfilter, {{topic}}. Dubbeltik om te verander.",
@@ -2923,19 +2913,14 @@
       "stats": "Aktiwiteit",
       "inbox": "Inkassie"
     },
-    "rearrangeA11y": "Rangskik {{tab}}-bladsye",
     "pillA11y": "{{label}}, {{index}} van {{count}}",
     "pillNewA11y": "{{label}}, nuwe opdaterings, {{index}} van {{count}}",
     "arrange": {
-      "hint": "Sleep om te herrangskik. Die eerste bladsy is waar {{tab}} oopmaak.",
       "moveEarlier": "Skuif vroeër",
       "moveLater": "Skuif later",
-      "saved": "Volgorde gestoor",
       "removeA11y": "Verwyder {{name}}",
-      "addPlaceholder": "Voeg 'n land by",
       "add": "Voeg by",
-      "addA11y": "Voeg {{name}} by",
-      "noMatch": "Geen land gevind vir {{query}}"
+      "addA11y": "Voeg {{name}} by"
     },
     "explainerA11y": "Oor {{page}}",
     "learnMore": "Leer meer",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Geen topverhale in die afgelope {{hours}} uur nie.",
     "showWider": "Wys 48 uur",
     "offline": "Jy is vanlyn. Wêreldbladsye en soek benodig 'n verbinding.",
-    "arrange": {
-      "placesNote": "{{country}} kom uit jou plekke. As jy dit verwyder, word die bladsy versteek. Jou plekke bly. Soek daarna hier om dit terug te bring."
-    },
     "search": {
       "placeholder": "Soek alle nuus",
       "empty": "Soek nuus wat Mera in die afgelope 48 uur gevind het.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Die tydskakelaar stel hoe ver terug die bladsy kyk: 6, 12, 24 of 48 uur. Elke lys tel net artikels wat binne daardie venster gepubliseer is.",
       "justMath": "Net wiskunde. Geen KI rangskik hierdie bladsy nie. Almal sien dieselfde verhale. Die publikasie wat vir elk gewys word, en die volgorde, hang af van jou taal en die leespunt. Elke ander verslag is onder Verwante dekking."
-    },
-    "homeRow": "Wil jy nuus hê van waar jy woon?"
+    }
   },
   "library": {
     "saved": {

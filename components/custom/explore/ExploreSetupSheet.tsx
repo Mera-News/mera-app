@@ -1,0 +1,259 @@
+// The + chip's sheet: everything Explore shows is set up here (owner). Onboarding's input ("I read news
+// from ___"); with nothing typed, the reader's pages as onboarding's source rows (drag the grip to reorder,
+// the first is where Explore opens; a red minus removes; World has none), then "Add" suggestions (a
+// country's + adds its page, a publication's star follows it). Typing searches publications and countries
+// (SourcesList, host 'explore'). Nothing saves before Done: the draft (explore-setup-draft.ts) is dropped
+// on any other close. The sheet is mounted per open, so each open starts from the saved pages.
+import { MaterialIcons } from '@expo/vector-icons';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, Text, View, type AccessibilityActionEvent } from 'react-native';
+import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import BlankSentence from '@/components/custom/onboarding/parts/BlankSentence';
+import { localizedCountryName } from '@/components/custom/publication-preferences/country-search';
+import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
+import SourceRow from '@/components/custom/publication-preferences/SourceRow';
+import SourcesList, { type ExploreSourcesDraft } from '@/components/custom/publication-preferences/SourcesList';
+import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
+import { useRestartHold } from '@/lib/app-restart';
+import { alpha2ToAlpha3 } from '@/lib/explore/scopes';
+import { hapticLight } from '@/lib/haptics';
+import { useAppLanguage } from '@/lib/stores/app-language-store';
+import { useColors } from '@/lib/theme/tokens';
+
+import {
+    addCountry,
+    draftFollows,
+    initialDraft,
+    removePage,
+    reorder,
+    toggleFollow,
+    type DraftPage,
+    type ExploreDraft,
+} from './explore-setup-draft';
+import { suggestedCountries, useSuggestedPublications } from './explore-suggestions';
+
+/** A drag starts after a short hold on the grip, so a scroll that starts there still scrolls. */
+const DRAG_HOLD_MS = 150;
+const ROW_FALLBACK = 52;
+
+interface Props {
+    readonly visible: boolean;
+    readonly pages: readonly DraftPage[];
+    /** The reader's place countries, alpha-3, home first (useWorldPages' `countries`). */
+    readonly placeCountries: readonly string[];
+    readonly followed: readonly FollowablePublication[];
+    readonly onDone: (draft: ExploreDraft) => void;
+    readonly onClose: () => void;
+    readonly onClosed: () => void;
+}
+
+export default function ExploreSetupSheet({ visible, pages, placeCountries, followed, onDone, onClose, onClosed }: Props) {
+    const { t } = useTranslation();
+    const colors = useColors();
+    const appLanguage = useAppLanguage();
+    const [draft, setDraft] = useState<ExploreDraft>(() => initialDraft(pages));
+    const [typed, setTyped] = useState('');
+    // An update reload cannot rebuild the draft.
+    useRestartHold(visible, 'explore-setup', 'auto');
+
+    const countryName = useCallback((alpha2: string) => localizedCountryName(alpha2ToAlpha3(alpha2) ?? alpha2, appLanguage), [appLanguage]);
+    const pageAlpha2s = useMemo(() => new Set(draft.pages.flatMap((p) => (p.kind === 'country' ? [p.alpha2] : []))), [draft.pages]);
+    const followedIds = useMemo(() => {
+        const ids = new Set(followed.map((p) => p.publisherId));
+        for (const p of draft.pages) if (p.kind === 'publication') ids.add(p.pub.publisherId);
+        return ids;
+    }, [followed, draft.pages]);
+    const countries = suggestedCountries(placeCountries, followed.map((p) => p.countryCode), pageAlpha2s);
+    const pubs = useSuggestedPublications(placeCountries[0] ?? null, followedIds);
+
+    const sourcesDraft: ExploreSourcesDraft = useMemo(
+        () => ({
+            follow: {
+                isFollowed: (id) => draftFollows(draft, id),
+                toggle: (pub, starredNow) => setDraft((d) => toggleFollow(d, pub, pub.rawName, starredNow)),
+            },
+            hasCountry: (alpha2) => pageAlpha2s.has(alpha2.toUpperCase()),
+            addCountry: (alpha2, name) => setDraft((d) => addCountry(d, alpha2, name)),
+        }),
+        [draft, pageAlpha2s],
+    );
+
+    const footer = <SheetButton kind="fill" label={t('common.done')} onPress={() => onDone(draft)} testID="explore-setup-done" />;
+
+    return (
+        <TallSheet visible={visible} onClose={onClose} onClosed={onClosed} footer={footer} testID="explore-setup-sheet">
+            <View style={styles.root}>
+                <BlankSentence
+                    template={t('explore.setup.sentence')}
+                    value={typed}
+                    onChangeText={setTyped}
+                    fieldLabel={t('explore.setup.field')}
+                    hint={t('explore.setup.placeholder')}
+                    autoCapitalize="none"
+                    returnKeyType="done"
+                    testID="explore-setup-field"
+                />
+                {typed.trim() ? (
+                    <SourcesList query={typed} items={[]} host="explore" draft={sourcesDraft} />
+                ) : (
+                    <View>
+                        <PageRows pages={draft.pages} onMove={(from, to) => setDraft((d) => reorder(d, from, to))} onRemove={(id) => setDraft((d) => removePage(d, id))} />
+                        {countries.length + pubs.length > 0 ? (
+                            <Text style={[styles.heading, { color: colors.ink3 }]} accessibilityRole="header" testID="explore-setup-add-heading">
+                                {t('nav.arrange.add')}
+                            </Text>
+                        ) : null}
+                        {countries.map((a2) => (
+                            <SourceRow
+                                key={`c:${a2}`}
+                                rawName={countryName(a2)}
+                                flagAlpha2={a2}
+                                onAdd={(name) => setDraft((d) => addCountry(d, a2, name))}
+                                testID={`explore-setup-suggest-country-${a2}`}
+                            />
+                        ))}
+                        {pubs.map((o) => (
+                            <SourceRow
+                                key={`p:${o.id}`}
+                                rawName={o.name}
+                                starred={false}
+                                onStar={() =>
+                                    setDraft((d) => toggleFollow(d, { publisherId: o.id, rawName: o.name, countryCode: o.countryCode }, o.name, false))
+                                }
+                                testID={`explore-setup-suggest-pub-${o.id}`}
+                            />
+                        ))}
+                    </View>
+                )}
+            </View>
+        </TallSheet>
+    );
+}
+
+/** The reader's pages, in order. Each row's grip drags it; VoiceOver moves it with earlier/later. */
+function PageRows({
+    pages,
+    onMove,
+    onRemove,
+}: {
+    readonly pages: readonly DraftPage[];
+    readonly onMove: (from: number, to: number) => void;
+    readonly onRemove: (id: DraftPage['id']) => void;
+}) {
+    const heights = useRef<number[]>([]);
+    const rowHeight = () => {
+        const known = heights.current.filter((h) => h > 0);
+        return known.length ? known.reduce((a, b) => a + b, 0) / known.length : ROW_FALLBACK;
+    };
+    const drop = useCallback(
+        (from: number, dy: number) => {
+            const to = Math.max(0, Math.min(pages.length - 1, from + Math.round(dy / rowHeight())));
+            if (to !== from) onMove(from, to);
+        },
+        [pages.length, onMove],
+    );
+    return (
+        <View testID="explore-setup-pages">
+            {pages.map((p, i) => (
+                <PageRow
+                    key={p.id}
+                    page={p}
+                    index={i}
+                    count={pages.length}
+                    onLayoutHeight={(h) => (heights.current[i] = h)}
+                    onDrop={drop}
+                    onMove={onMove}
+                    onRemove={onRemove}
+                />
+            ))}
+        </View>
+    );
+}
+
+function PageRow({
+    page,
+    index,
+    count,
+    onLayoutHeight,
+    onDrop,
+    onMove,
+    onRemove,
+}: {
+    readonly page: DraftPage;
+    readonly index: number;
+    readonly count: number;
+    readonly onLayoutHeight: (h: number) => void;
+    readonly onDrop: (from: number, dy: number) => void;
+    readonly onMove: (from: number, to: number) => void;
+    readonly onRemove: (id: DraftPage['id']) => void;
+}) {
+    const { t } = useTranslation();
+    const colors = useColors();
+    const ty = useSharedValue(0);
+    const lifted = useSharedValue(0);
+    // Builder API on purpose (mera-app-feed: the hook API adds a host view).
+    const pan = useMemo(
+        () =>
+            Gesture.Pan()
+                .activateAfterLongPress(DRAG_HOLD_MS)
+                .onStart(() => {
+                    lifted.set(1);
+                    runOnJS(hapticLight)();
+                })
+                .onUpdate((e) => {
+                    ty.set(e.translationY);
+                })
+                .onEnd((e) => {
+                    runOnJS(onDrop)(index, e.translationY);
+                })
+                .onFinalize(() => {
+                    lifted.set(0);
+                    ty.set(0);
+                }),
+        [index, onDrop, lifted, ty],
+    );
+    const style = useAnimatedStyle(() => ({
+        zIndex: lifted.get() ? 10 : 0,
+        transform: [{ translateY: ty.get() }],
+        backgroundColor: lifted.get() ? colors.surfaceRaised : 'transparent',
+    }));
+    const actions = [
+        ...(index > 0 ? [{ name: 'earlier', label: t('nav.arrange.moveEarlier') }] : []),
+        ...(index < count - 1 ? [{ name: 'later', label: t('nav.arrange.moveLater') }] : []),
+    ];
+    const onAction = (e: AccessibilityActionEvent) => {
+        if (e.nativeEvent.actionName === 'earlier') onMove(index, index - 1);
+        else if (e.nativeEvent.actionName === 'later') onMove(index, index + 1);
+    };
+    const grip = (
+        <GestureDetector gesture={pan}>
+            <View style={styles.grip} testID={`explore-setup-page-${page.id}-grip`} {...DECORATIVE_ICON_A11Y}>
+                <MaterialIcons name="drag-indicator" size={22} color={colors.ink3} />
+            </View>
+        </GestureDetector>
+    );
+    return (
+        <Animated.View style={style} onLayout={(e) => onLayoutHeight(e.nativeEvent.layout.height)}>
+            <SourceRow
+                rawName={page.label}
+                flagAlpha2={page.kind === 'country' ? page.alpha2 : undefined}
+                leading={grip}
+                onRemove={page.kind === 'world' ? undefined : () => onRemove(page.id)}
+                removeLook="minus"
+                accessibilityActions={actions}
+                onAccessibilityAction={onAction}
+                testID={`explore-setup-page-${page.id}`}
+            />
+        </Animated.View>
+    );
+}
+
+const styles = StyleSheet.create({
+    root: { gap: 18 },
+    heading: { fontSize: 14, lineHeight: 20, fontWeight: '600', marginTop: 22, marginBottom: 2 },
+    grip: { width: 32, height: 44, alignItems: 'center', justifyContent: 'center', marginStart: -6 },
+});

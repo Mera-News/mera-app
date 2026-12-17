@@ -1056,16 +1056,6 @@
   "explore": {
     "serverUnavailable": "Mera kan momenteel niet worden bereikt. Probeer het over een moment opnieuw.",
     "searchNotSubscribed": "Zoeken vereist een actief abonnement",
-    "window": {
-      "label24": "24 u",
-      "label48": "48 u",
-      "a11y24": "Nieuws van de afgelopen 24 uur",
-      "a11y48": "Nieuws van de afgelopen 48 uur",
-      "label6": "6 u",
-      "label12": "12 u",
-      "a11y6": "Nieuws van de afgelopen 6 uur",
-      "a11y12": "Nieuws van de afgelopen 12 uur"
-    },
     "topicFilter": {
       "pill": "Alles",
       "pillA11y": "Onderwerpfilter, {{topic}}. Tik twee keer om te wijzigen.",
@@ -2926,19 +2916,14 @@
       "stats": "Activiteit",
       "inbox": "Inbox"
     },
-    "rearrangeA11y": "Pagina's van {{tab}} herschikken",
     "pillA11y": "{{label}}, {{index}} van {{count}}",
     "pillNewA11y": "{{label}}, nieuwe updates, {{index}} van {{count}}",
     "arrange": {
-      "hint": "Sleep om de volgorde te wijzigen. De eerste pagina is waar {{tab}} opent.",
       "moveEarlier": "Eerder zetten",
       "moveLater": "Later zetten",
-      "saved": "Volgorde opgeslagen",
       "removeA11y": "{{name}} verwijderen",
-      "addPlaceholder": "Voeg een land toe",
       "add": "Toevoegen",
-      "addA11y": "{{name}} toevoegen",
-      "noMatch": "Geen land gevonden voor {{query}}"
+      "addA11y": "{{name}} toevoegen"
     },
     "explainerA11y": "Over {{page}}",
     "learnMore": "Meer weten",
@@ -2970,9 +2955,6 @@
     "emptyWindowWorld": "Geen topverhalen in de afgelopen {{hours}} uur.",
     "showWider": "Toon 48 uur",
     "offline": "Je bent offline. Wereldpagina's en zoeken hebben een verbinding nodig.",
-    "arrange": {
-      "placesNote": "{{country}} komt uit je plaatsen. Verwijderen verbergt de pagina. Je plaatsen blijven. Zoek het hier op om het terug te zetten."
-    },
     "search": {
       "placeholder": "Zoek in al het nieuws",
       "empty": "Zoek in nieuws dat Mera in de afgelopen 48 uur heeft gevonden.",
@@ -2986,8 +2968,7 @@
     "explainer": {
       "window": "De tijdschakelaar bepaalt hoe ver de pagina terugkijkt: 6, 12, 24 of 48 uur. Elke lijst telt alleen artikelen die binnen dat venster zijn gepubliceerd.",
       "justMath": "Gewoon rekenwerk. Geen AI rangschikt deze pagina. Iedereen ziet dezelfde verhalen. De uitgever die bij elk verhaal wordt getoond en de volgorde hangen af van je taal en de leesscore. Elk ander bericht staat onder Gerelateerde berichtgeving."
-    },
-    "homeRow": "Wil je nieuws uit waar je woont?"
+    }
   },
   "library": {
     "saved": {

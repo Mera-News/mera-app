@@ -505,16 +505,6 @@
   "explore": {
     "serverUnavailable": "Mera kan ikke nås lige nu: prøv igen om lidt.",
     "searchNotSubscribed": "Søgning kræver et aktivt abonnement",
-    "window": {
-      "label24": "24t",
-      "label48": "48t",
-      "a11y24": "Historier fra de sidste 24 timer",
-      "a11y48": "Historier fra de sidste 48 timer",
-      "label6": "6t",
-      "label12": "12t",
-      "a11y6": "Historier fra de sidste 6 timer",
-      "a11y12": "Historier fra de sidste 12 timer"
-    },
     "topicFilter": {
       "pill": "Alle",
       "pillA11y": "Emnefilter, {{topic}}. Dobbelttryk for at ændre.",
@@ -2923,19 +2913,14 @@
       "stats": "Aktivitet",
       "inbox": "Indbakke"
     },
-    "rearrangeA11y": "Ændr rækkefølgen af {{tab}}-sider",
     "pillA11y": "{{label}}, {{index}} af {{count}}",
     "pillNewA11y": "{{label}}, nye opdateringer, {{index}} af {{count}}",
     "arrange": {
-      "hint": "Træk for at ændre rækkefølgen. Den første side er der, hvor {{tab}} åbner.",
       "moveEarlier": "Flyt tidligere",
       "moveLater": "Flyt senere",
-      "saved": "Rækkefølgen er gemt",
       "removeA11y": "Fjern {{name}}",
-      "addPlaceholder": "Tilføj et land",
       "add": "Tilføj",
-      "addA11y": "Tilføj {{name}}",
-      "noMatch": "Intet land fundet for {{query}}"
+      "addA11y": "Tilføj {{name}}"
     },
     "explainerA11y": "Om {{page}}",
     "learnMore": "Læs mere",
@@ -2967,9 +2952,6 @@
     "emptyWindowWorld": "Ingen vigtige historier de sidste {{hours}} timer.",
     "showWider": "Vis 48 timer",
     "offline": "Du er offline. Verdenssider og søgning kræver forbindelse.",
-    "arrange": {
-      "placesNote": "{{country}} kommer fra dine steder. Hvis du fjerner det, skjules siden. Dine steder bliver. Søg efter det her for at få det tilbage."
-    },
     "search": {
       "placeholder": "Søg i alle nyheder",
       "empty": "Søg i nyheder Mera fandt de sidste 48 timer.",
@@ -2983,8 +2965,7 @@
     "explainer": {
       "window": "Tidsvælgeren angiver hvor langt tilbage siden kigger: 6, 12, 24 eller 48 timer. Hver liste tæller kun artikler, der er udgivet inden for det tidsrum.",
       "justMath": "Kun matematik. Ingen AI rangerer denne side. Alle ser de samme historier. Udgivelsen der vises for hver, og rækkefølgen, afhænger af dit sprog og læsbarhedsscoren. Alle andre rapporter findes under Relateret dækning."
-    },
-    "homeRow": "Vil du have nyheder fra der, hvor du bor?"
+    }
   },
   "library": {
     "saved": {

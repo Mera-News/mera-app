@@ -1038,16 +1038,6 @@
   "explore": {
     "serverUnavailable": "梅拉暂时无法到达：稍后再试。",
     "searchNotSubscribed": "搜索需要有效的方案",
-    "window": {
-      "label24": "24小时",
-      "label48": "48小时",
-      "a11y24": "过去 24 小时的新闻",
-      "a11y48": "过去 48 小时的新闻",
-      "label6": "6小时",
-      "label12": "12小时",
-      "a11y6": "过去 6 小时的新闻",
-      "a11y12": "过去 12 小时的新闻"
-    },
     "topicFilter": {
       "pill": "全部",
       "pillA11y": "主题筛选：{{topic}}。双击可更改。",
@@ -2901,19 +2891,14 @@
       "stats": "活动",
       "inbox": "收件箱"
     },
-    "rearrangeA11y": "重新排列{{tab}}的页面",
     "pillA11y": "{{label}}，第 {{index}} 个，共 {{count}} 个",
     "pillNewA11y": "{{label}}，有新内容，第 {{index}} 个，共 {{count}} 个",
     "arrange": {
-      "hint": "拖动即可调整顺序。{{tab}}会从第一个页面打开。",
       "moveEarlier": "前移",
       "moveLater": "后移",
-      "saved": "顺序已保存",
       "removeA11y": "移除{{name}}",
-      "addPlaceholder": "添加国家或地区",
       "add": "添加",
-      "addA11y": "添加{{name}}",
-      "noMatch": "找不到与{{query}}相关的国家或地区"
+      "addA11y": "添加{{name}}"
     },
     "explainerA11y": "关于{{page}}",
     "learnMore": "了解更多",
@@ -2945,9 +2930,6 @@
     "emptyWindowWorld": "最近 {{hours}} 小时内没有热门报道。",
     "showWider": "显示 48 小时",
     "offline": "你已离线。查看全球页面和搜索需要联网。",
-    "arrange": {
-      "placesNote": "{{country}}来自你的地点。移除它会隐藏其页面。你的地点会保留。在这里搜索即可将其恢复。"
-    },
     "search": {
       "placeholder": "搜索所有新闻",
       "empty": "搜索梅拉在最近 48 小时内找到的新闻。",
@@ -2960,8 +2942,7 @@
     "explainer": {
       "window": "时间切换决定页面回溯的范围：6、12、24 或 48 小时。每个列表只统计该时间段内发布的文章。",
       "justMath": "这一页只是计算。没有 AI 为这个页面排序。所有人看到的都是同样的报道。每则报道显示哪家媒体，以及报道的排列顺序，都取决于你的语言和阅读评分。其他所有报道都在“相关报道”中。"
-    },
-    "homeRow": "想看您所在地的新闻吗？"
+    }
   },
   "library": {
     "saved": {

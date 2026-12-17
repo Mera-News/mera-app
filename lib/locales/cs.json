@@ -555,16 +555,6 @@
   "explore": {
     "serverUnavailable": "Mera teď není dostupná. Zkuste to za chvíli.",
     "searchNotSubscribed": "Hledání vyžaduje aktivní předplatné",
-    "window": {
-      "label24": "24 h",
-      "label48": "48 h",
-      "a11y24": "Příběhy z posledních 24 hodin",
-      "a11y48": "Příběhy z posledních 48 hodin",
-      "label6": "6 h",
-      "label12": "12 h",
-      "a11y6": "Příběhy z posledních 6 hodin",
-      "a11y12": "Příběhy z posledních 12 hodin"
-    },
     "topicFilter": {
       "pill": "Vše",
       "pillA11y": "Filtr témat, {{topic}}. Dvojitým klepnutím změníte.",
@@ -3035,19 +3025,14 @@
       "stats": "Aktivita",
       "inbox": "Doručené"
     },
-    "rearrangeA11y": "Přeuspořádat stránky: {{tab}}",
     "pillA11y": "{{label}}, {{index}} z {{count}}",
     "pillNewA11y": "{{label}}, nové aktualizace, {{index}} z {{count}}",
     "arrange": {
-      "hint": "Přetažením změníte pořadí. Na první stránce se otevírá {{tab}}.",
       "moveEarlier": "Posunout výš",
       "moveLater": "Posunout níž",
-      "saved": "Pořadí uloženo",
       "removeA11y": "Odebrat {{name}}",
-      "addPlaceholder": "Přidejte zemi",
       "add": "Přidat",
-      "addA11y": "Přidat {{name}}",
-      "noMatch": "Pro {{query}} jsme nenašli žádnou zemi"
+      "addA11y": "Přidat {{name}}"
     },
     "explainerA11y": "O stránce {{page}}",
     "learnMore": "Zjistit více",
@@ -3079,9 +3064,6 @@
     "emptyWindowWorld": "Za posledních {{hours}} hodin nejsou žádné hlavní příběhy.",
     "showWider": "Zobrazit 48 hodin",
     "offline": "Jste offline. Stránky světa a hledání potřebují připojení.",
-    "arrange": {
-      "placesNote": "{{country}} pochází z vašich míst. Odebráním se jeho stránka skryje. Vaše místa zůstanou. Hledejte ji tady, pokud ji chcete vrátit."
-    },
     "search": {
       "placeholder": "Hledat ve všech zprávách",
       "empty": "Hledejte zprávy, které Mera našla za posledních 48 hodin.",
@@ -3097,8 +3079,7 @@
     "explainer": {
       "window": "Přepínač času nastavuje, jak daleko stránka sahá: 6, 12, 24 nebo 48 hodin. Každý seznam počítá jen články publikované v daném období.",
       "justMath": "Jen matematika. Tuto stránku neřadí žádná AI. Všichni vidí stejné příběhy. Zobrazená publikace u každého příběhu i pořadí závisí na vašem jazyce a skóre čtení. Každý další přehled najdete v sekci Související zpravodajství."
-    },
-    "homeRow": "Chcete zprávy z místa, kde bydlíte?"
+    }
   },
   "library": {
     "saved": {

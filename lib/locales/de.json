@@ -1056,16 +1056,6 @@
   "explore": {
     "serverUnavailable": "Mera ist gerade nicht erreichbar, versuche es in einem Moment erneut.",
     "searchNotSubscribed": "Suche benötigt einen aktiven Plan",
-    "window": {
-      "label24": "24 Std.",
-      "label48": "48 Std.",
-      "a11y24": "Nachrichten der letzten 24 Stunden",
-      "a11y48": "Nachrichten der letzten 48 Stunden",
-      "label6": "6 Std.",
-      "label12": "12 Std.",
-      "a11y6": "Nachrichten der letzten 6 Stunden",
-      "a11y12": "Nachrichten der letzten 12 Stunden"
-    },
     "topicFilter": {
       "pill": "Alle",
       "pillA11y": "Themenfilter, {{topic}}. Doppeltippen zum Ändern.",
@@ -2926,19 +2916,14 @@
       "stats": "Aktivität",
       "inbox": "Posteingang"
     },
-    "rearrangeA11y": "Seiten von {{tab}} neu anordnen",
     "pillA11y": "{{label}}, {{index}} von {{count}}",
     "pillNewA11y": "{{label}}, neue Updates, {{index}} von {{count}}",
     "arrange": {
-      "hint": "Zum Sortieren ziehen. Die erste Seite ist die, mit der {{tab}} startet.",
       "moveEarlier": "Nach vorn schieben",
       "moveLater": "Nach hinten schieben",
-      "saved": "Reihenfolge gespeichert",
       "removeA11y": "{{name}} entfernen",
-      "addPlaceholder": "Land hinzufügen",
       "add": "Hinzufügen",
-      "addA11y": "{{name}} hinzufügen",
-      "noMatch": "Kein Land gefunden für {{query}}"
+      "addA11y": "{{name}} hinzufügen"
     },
     "explainerA11y": "Über {{page}}",
     "learnMore": "Mehr erfahren",
@@ -2970,9 +2955,6 @@
     "emptyWindowWorld": "Keine Top-Meldungen in den letzten {{hours}} Stunden.",
     "showWider": "48 Stunden anzeigen",
     "offline": "Du bist offline. Welt-Seiten und die Suche brauchen eine Verbindung.",
-    "arrange": {
-      "placesNote": "{{country}} stammt aus deinen Orten. Wenn du es entfernst, wird seine Seite ausgeblendet. Deine Orte bleiben erhalten. Suche es hier, um es zurückzuholen."
-    },
     "search": {
       "placeholder": "Alle Nachrichten durchsuchen",
       "empty": "Durchsuche Nachrichten, die Mera in den letzten 48 Stunden gefunden hat.",
@@ -2986,8 +2968,7 @@
     "explainer": {
       "window": "Der Zeitschalter legt fest, wie weit die Seite zurückschaut: 6, 12, 24 oder 48 Stunden. Jede Liste zählt nur Artikel, die innerhalb dieses Zeitraums erschienen sind.",
       "justMath": "Reine Mathematik. Keine KI sortiert diese Seite. Alle sehen dieselben Geschichten. Welcher Herausgeber pro Geschichte angezeigt wird und die Reihenfolge hängen von deiner Sprache und dem Telefon-Lesewert ab. Alle anderen Berichte findest du unter „Ähnliche Berichte“."
-    },
-    "homeRow": "Möchtest du Nachrichten aus deiner Gegend?"
+    }
   },
   "library": {
     "saved": {
