@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '../../..');
-const DIRS = ['components/custom/onboarding', 'components/custom/auth/first-launch'];
+const DIRS = ['components/custom/onboarding', 'components/custom/auth/first-launch', 'components/custom/sheets'];
 // The hour picker moved out of onboarding (Settings shares it) but still renders there.
 const FILES = ['HourChips', 'HourPicker', 'HourWheel'].map((f) => path.join(ROOT, 'components/custom/notifications', `${f}.tsx`));
 

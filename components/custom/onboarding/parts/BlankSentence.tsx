@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
 import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
+import { useRestartHold } from '@/lib/app-restart';
 import { useMotionAllowed } from '@/lib/motion-gate';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -61,6 +62,8 @@ export default function BlankSentence({
     const colors = useColors();
     const dir = useOnboardingDirection();
     const [focused, setFocused] = React.useState(false);
+    // Typed text is a draft: a Restart tap must not drop it (a no-op on the restart-blocked onboarding route).
+    useRestartHold(editable && !!value.trim(), 'draft:blank-sentence', 'hard');
     const { before, after } = splitSentence(template);
     const text = [styles.text, { color: colors.ink }, dir.text];
     const hidden = { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' } as const;

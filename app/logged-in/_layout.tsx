@@ -12,6 +12,7 @@ import ConsentGate from '@/components/custom/auth/ConsentGate';
 import NotificationSheetHost from '@/components/custom/notifications/NotificationSheetHost';
 import IdentitySwitchWatcher from '@/components/custom/auth/IdentitySwitchWatcher';
 import AutoPaywallHost from '@/components/custom/for-you/AutoPaywallHost';
+import AppSheetHost from '@/components/custom/sheets/AppSheetHost';
 
 export default function LoggedInLayout() {
   const colors = useColors();
@@ -208,6 +209,7 @@ export default function LoggedInLayout() {
           "Mera updated" toast after a reload, wherever the reader is) and
           Update ready (an update row's Restart or Not now). */}
       <NotificationSheetHost />
+      <AppSheetHost />
       {/* Renders nothing. Opens Manage plan's paywall once per reset day when the
           daily reading runs out. */}
       <AutoPaywallHost />

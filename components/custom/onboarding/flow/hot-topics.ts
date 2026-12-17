@@ -6,7 +6,8 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { sampleStories } from '@/components/custom/floating-chat/chat-samples';
-import { pageGroup, titleOf } from '@/lib/onboarding-data/news-groups';
+import { useHeadlineGroup } from '@/lib/onboarding-data/news-fetch';
+import { pageGroup, titleOf, type HeadlinePage } from '@/lib/onboarding-data/news-groups';
 import { useAppLanguage } from '@/lib/stores/app-language-store';
 import { translateText } from '@/lib/translation-service';
 
@@ -85,4 +86,44 @@ export function useHotTopics(countryCode: string | null, groups: OnboardingNews[
     if (mine) return { rows: mine.rows, loading: false, fromMera: mine.fromMera };
     if (answer) return { rows: answer, loading: false, fromMera: true };
     return { rows: null, loading: true, fromMera: false };
+}
+
+// shortcut: per process, so the app's rows stay until a restart; upgrade if trending must refresh within a day.
+const appHot = new Map<string, { rows: string[]; fromMera: true }>();
+
+function headlineGroupOf(kind: 'world' | 'country', page: HeadlinePage): OnboardingNews['groups'][number] {
+    const cards = page.articles.map((article) => ({ kind: 'headline' as const, key: `headline:${article._id}`, article }));
+    return { key: kind, kind, status: page.status, cards, createdAt: 0 } as OnboardingNews['groups'][number];
+}
+
+/**
+ * The same hottest stories outside onboarding (the Follow a story sheet, Stories' Trending): the world's
+ * and the country's headlines fetched here, then the same ask. Mera's answer is kept per country and
+ * language for the process, so each open does not spend a model call.
+ */
+export function useAppHotTopics(countryCode: string | null): HotTopics {
+    const lang = useAppLanguage();
+    const cached = appHot.get(`${countryCode ?? ''}|${lang}`);
+    const world = useHeadlineGroup(null, !cached);
+    const country = useHeadlineGroup(countryCode, !cached && !!countryCode);
+    // The hook returns a fresh object each render; its status and articles are what change.
+    const { status: ws, articles: wa } = world;
+    const { status: cs, articles: ca } = country;
+    const groups = useMemo(
+        () => [
+            headlineGroupOf('world', { status: ws, articles: wa }),
+            ...(countryCode ? [headlineGroupOf('country', { status: cs, articles: ca })] : []),
+        ],
+        [ws, wa, cs, ca, countryCode],
+    );
+    const hot = useHotTopics(countryCode, groups);
+    useEffect(() => {
+        if (hot.fromMera && hot.rows?.length) appHot.set(`${countryCode ?? ''}|${lang}`, { rows: hot.rows, fromMera: true });
+    }, [hot.fromMera, hot.rows, countryCode, lang]);
+    return cached ? { rows: cached.rows, loading: false, fromMera: true } : hot;
+}
+
+/** Tests: forget the process cache. */
+export function resetAppHotTopics(): void {
+    appHot.clear();
 }

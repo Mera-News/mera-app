@@ -380,7 +380,7 @@ const ChatTopicsCard: React.FC<ChatTopicsCardProps> = ({
   }
 
   return (
-    <Animated.View entering={appearIn()} style={styles.card} testID="chat-topics-card">
+    <Animated.View entering={appearIn()} style={[styles.card, onboarding && styles.cardBare]} testID="chat-topics-card">
       {/* ux2 batch 26: the toggle is a childless button over a hidden visual
           (a glyph inside a labelled button surfaced as its own StaticText),
           and Retry is its SIBLING. Nested inside the toggle, Retry was never
@@ -617,6 +617,8 @@ const useStyles = themedStyles((c) => StyleSheet.create({
     paddingVertical: 12,
     gap: 10,
   },
+  // Onboarding mode (the fact page and the Add a fact sheet) has no outline (owner); chips keep theirs.
+  cardBare: { borderWidth: 0, paddingHorizontal: 0, paddingVertical: 0 },
   // 48dp target on the header row.
   headerOuter: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   headerToggle: { flex: 1 },

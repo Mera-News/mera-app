@@ -1,0 +1,78 @@
+// The app's sheet (owner): it opens just under the status bar, its content scrolls in its own area and
+// stays above the keyboard, and its buttons sit in a pinned footer. Swipe down from the grab strip, the
+// scrim or Back close it. `short` is the one exception (a question with two buttons): it sits at the
+// bottom at its natural height. The Add a fact, Follow a story and Explore setup sheets build on it.
+import React from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { chatCardStyles } from '@/components/custom/floating-chat/card-style';
+import { BottomSheet } from '@/components/ui/bottom-sheet';
+import { themedStyles } from '@/lib/theme/tokens';
+import { notifyScrollTick } from '@/lib/visibility-tick';
+
+const SIDE = 20;
+
+export interface TallSheetProps {
+    visible: boolean;
+    onClose: () => void;
+    /** The sheet is fully gone: clear what it showed here, never on close. */
+    onClosed?: () => void;
+    /** Pinned under the scrolling body (the sheet's buttons). */
+    footer?: React.ReactNode;
+    /** At the bottom at its natural height, no scrolling body. */
+    short?: boolean;
+    testID: string;
+    children: React.ReactNode;
+}
+
+export default function TallSheet({ visible, onClose, onClosed, footer, short, testID, children }: TallSheetProps) {
+    const styles = useStyles();
+    return (
+        <BottomSheet open={visible} onClose={onClose} onClosed={onClosed} fullHeight={!short} avoidKeyboard dragHandleOnly testID={testID}>
+            {short ? (
+                // A short sheet's content already has the kit's 20pt sides.
+                <View>{children}</View>
+            ) : (
+                <ScrollView
+                    style={styles.body}
+                    contentContainerStyle={styles.bodyContent}
+                    keyboardShouldPersistTaps="handled"
+                    // Translated lines (the examples, rows) translate only once they report as seen.
+                    onScroll={notifyScrollTick}
+                    onContentSizeChange={notifyScrollTick}
+                    scrollEventThrottle={100}
+                    testID={`${testID}-body`}
+                >
+                    {children}
+                </ScrollView>
+            )}
+            {footer ? <View style={[styles.footer, short && styles.footerShort]}>{footer}</View> : null}
+        </BottomSheet>
+    );
+}
+
+/** A footer pill: `fill` is the ink button, `ghost` the outlined one (the chat cards' buttons). */
+export function SheetButton({ label, onPress, kind, testID }: { label: string; onPress: () => void; kind: 'fill' | 'ghost'; testID: string }) {
+    const styles = useStyles();
+    const fill = kind === 'fill';
+    return (
+        <Pressable
+            onPress={onPress}
+            accessibilityRole="button"
+            style={[styles.button, styles.buttonFlex, fill ? styles.buttonPrimary : styles.buttonSecondary]}
+            testID={testID}
+        >
+            <Text style={[styles.buttonLabel, fill ? styles.primaryLabel : styles.secondaryLabel]}>{label}</Text>
+        </Pressable>
+    );
+}
+
+const useStyles = themedStyles((c) =>
+    StyleSheet.create({
+        ...chatCardStyles(c),
+        body: { flex: 1 },
+        bodyContent: { paddingHorizontal: SIDE, paddingBottom: 16 },
+        footer: { flexDirection: 'row', gap: 10, paddingTop: 10, paddingHorizontal: SIDE },
+        footerShort: { paddingTop: 16, paddingHorizontal: 0 },
+    }),
+);

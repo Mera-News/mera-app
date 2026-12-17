@@ -15,6 +15,11 @@
 // A later visit (this page's slot holds a fact) shows the stored statement through translation, as on
 // Profile, on TOPICS. A tap edits it; its replacement takes its place on Continue, the old fact goes then.
 // Stored statements are English, as matching runs in English; "(as I wrote it)" stores the sentence as shown.
+// The app's Add a fact sheet hosts this page too (`host="sheet"`): no page slot, never a later visit, and
+// once the fact is saved its statement shows read-only with a check, so an edit can never take back a fact
+// the reader added in the app.
+import { MaterialIcons } from '@expo/vector-icons';
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import MeraLogo from '@/components/custom/MeraLogo';
 import React, { useMemo, useRef, useState } from 'react';
@@ -66,7 +71,11 @@ async function takeBack(id: string, home: { statement: string; attribute: string
   }
 }
 
-export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
+// The onboarding flow passes every StepProps; the sheet only these.
+type FactsStepProps = Pick<StepProps, 'counts' | 'nth' | 'onDone'> & Partial<StepProps> & { host?: 'onboarding' | 'sheet' };
+
+export default function FactsStep({ counts, nth = 1, onDone, host = 'onboarding' }: FactsStepProps) {
+  const inSheet = host === 'sheet';
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -79,7 +88,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const slot = nth === 2 ? 'fact2' : 'fact1';
   const held = usePickSlots()[slot];
   // Decided when the page opens: the live count rises with this page's own save.
-  const [later] = useState(() => counts.facts >= nth);
+  const [later] = useState(() => !inSheet && counts.facts >= nth);
   // The fact this page saved; save order only when no page recorded one (an older install).
   const answer = later ? (stored.find((f) => f.id === held) ?? (held ? undefined : stored[nth - 1])) : undefined;
   const [editing, setEditing] = useState(!later);
@@ -158,6 +167,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
   const confirm = async () => {
     if (keepSaved) return onDone();
     if (!factId) return;
+    if (inSheet) return onDone();
     await writeSlot(slot, factId);
     // An edited later visit: the old fact goes now that its replacement is confirmed.
     if (answer && answer.id !== factId) {
@@ -204,7 +214,17 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
 
   return (
     <View style={[styles.root, frame]} testID="onboarding-facts">
-      {keepSaved && answer ? (
+      {inSheet && stage !== 'pick' && choice ? (
+        <View style={[styles.saved, { flexDirection: dir.row }]} testID="sheet-fact-saved">
+          <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={28} color={colors.ink2} style={styles.check} />
+          <TranslatableDynamic
+            text={choice.statement}
+            textLanguage="en"
+            style={{ ...styles.statement, color: colors.ink, ...dir.text, flex: 1 }}
+            failedGlyph="decorative"
+          />
+        </View>
+      ) : keepSaved && answer ? (
         // A tap edits it: the field comes back with the words, the old fact stays until Continue.
         <Pressable
           onPress={() => {
@@ -232,6 +252,7 @@ export default function FactsStep({ counts, nth = 1, onDone }: StepProps) {
             setTyped(next);
           }}
           fieldLabel={t('onboarding.v2.facts.field')}
+          hint={inSheet ? t('onboarding.v2.facts.field') : undefined}
           returnKeyType="done"
           onSubmitEditing={() => {
             setNow(text);
@@ -293,4 +314,7 @@ const styles = StyleSheet.create({
   faint: { fontSize: 14, lineHeight: 20 },
   // The Question size of the blank it stands in for.
   statement: { fontSize: 30, lineHeight: 45, fontWeight: '600' },
+  saved: { alignItems: 'flex-start', gap: 8 },
+  // On the statement's first line (45 high, a 28 glyph).
+  check: { marginTop: 9 },
 });

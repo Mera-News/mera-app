@@ -40,8 +40,13 @@ export interface BottomSheetProps {
     /** Ride above the software keyboard. Opt in for a sheet holding a text
      *  field: a KeyboardAvoidingView inside the sheet cannot lift the sheet
      *  itself, so the field ended up under the keyboard. Keep the content short
-     *  enough to fit above it (a ScrollView with a max height). */
+     *  enough to fit above it (a ScrollView with a max height). With `fullHeight` the sheet stays put
+     *  and its content shrinks instead (lifting a full-height sheet pushes its top off screen), so a
+     *  flex body and a pinned footer end above the keyboard. */
     avoidKeyboard?: boolean;
+    /** Draw a grab bar in the top strip and dismiss by dragging that strip only: a sheet whose body
+     *  scrolls would otherwise be pulled down by a drag inside its content. */
+    dragHandleOnly?: boolean;
 }
 
 /** Sheet board: edge to edge, top corners only, 20pt content sides. */
@@ -53,6 +58,8 @@ const CONTENT_BOTTOM = 8;
 const CONTENT_TOP = 17;
 /** A full-height sheet stops this far under the status bar. */
 const FULL_HEIGHT_TOP_GAP = 8;
+/** The grab strip of a `dragHandleOnly` sheet: the bar 8pt from the top, 12pt above the content. */
+const GRAB = { top: 8, width: 36, height: 5, below: 12 } as const;
 
 /**
  * How far a keyboard-avoiding sheet rises: the keyboard minus the bottom safe
@@ -85,7 +92,7 @@ const PRESENT_FALLBACK_MS = 150;
  * Content does not scroll for you: wrap a long body in a ScrollView with a
  * max height.
  */
-export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLabel, fullHeight, avoidKeyboard }: BottomSheetProps) {
+export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLabel, fullHeight, avoidKeyboard, dragHandleOnly }: BottomSheetProps) {
     useRestartHold(open, 'overlay:sheet', 'auto');
     const { t } = useTranslation();
     const colors = useColors();
@@ -205,8 +212,11 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
         });
 
     const scrimStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
+    // A full-height sheet never rises with the keyboard: its content shrinks by this spacer instead.
+    const shrinks = !!fullHeight;
+    const spacerStyle = useAnimatedStyle(() => ({ height: shrinks ? keyboardLift.value : 0 }));
     const sheetStyle = useAnimatedStyle(() => {
-        const lift = -keyboardLift.value;
+        const lift = shrinks ? 0 : -keyboardLift.value;
         return reduceMotion
             ? { opacity: laidOut ? progress.value : 0, transform: [{ translateY: lift }] }
             : {
@@ -214,6 +224,43 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
                   transform: [{ translateY: (1 - progress.value) * windowHeight + drag.value + lift }],
               };
     });
+
+    // Two layers: the outer one moves, the inner one clips the material to the top corners.
+    const sheet = (
+        <Animated.View
+            testID={testID}
+            accessibilityViewIsModal
+            onLayout={() => setLaidOut(true)}
+            style={[fullHeight && { height: windowHeight - insets.top - FULL_HEIGHT_TOP_GAP }, sheetStyle]}
+        >
+            <View
+                testID={testID ? `${testID}-surface` : undefined}
+                style={[styles.sheetClip, fullHeight && styles.grow, { borderTopColor: colors.line, backgroundColor: colors.modalBase }]}
+            >
+                {dragHandleOnly ? (
+                    <GestureDetector gesture={pan}>
+                        <View style={styles.grabStrip} testID={testID ? `${testID}-grab` : undefined}>
+                            <View
+                                accessibilityElementsHidden
+                                importantForAccessibility="no-hide-descendants"
+                                style={[styles.grab, { backgroundColor: colors.line }]}
+                            />
+                        </View>
+                    </GestureDetector>
+                ) : null}
+                <View
+                    testID={testID ? `${testID}-content` : undefined}
+                    style={[
+                        fullHeight ? styles.grow : styles.contentSides,
+                        { paddingTop: dragHandleOnly ? 0 : CONTENT_TOP, paddingBottom: bottomInset + CONTENT_BOTTOM },
+                    ]}
+                >
+                    {children}
+                    {shrinks && avoidKeyboard ? <Animated.View style={spacerStyle} testID={testID ? `${testID}-keyboard-spacer` : undefined} /> : null}
+                </View>
+            </View>
+        </Animated.View>
+    );
 
     return (
         <Modal
@@ -237,34 +284,7 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
                     accessibilityLabel={scrimLabel ?? t('common.cancel')}
                     testID={testID ? `${testID}-scrim` : undefined}
                 />
-                <GestureDetector gesture={pan}>
-                    {/* Two layers: the outer one moves, the inner one clips the
-                        material to the top corners. */}
-                    <Animated.View
-                        testID={testID}
-                        accessibilityViewIsModal
-                        onLayout={() => setLaidOut(true)}
-                        style={[
-                            fullHeight && { height: windowHeight - insets.top - FULL_HEIGHT_TOP_GAP },
-                            sheetStyle,
-                        ]}
-                    >
-                        <View
-                            testID={testID ? `${testID}-surface` : undefined}
-                            style={[styles.sheetClip, fullHeight && styles.grow, { borderTopColor: colors.line, backgroundColor: colors.modalBase }]}
-                        >
-                            <View
-                                testID={testID ? `${testID}-content` : undefined}
-                                style={[
-                                    fullHeight ? styles.grow : styles.contentSides,
-                                    { paddingTop: CONTENT_TOP, paddingBottom: bottomInset + CONTENT_BOTTOM },
-                                ]}
-                            >
-                                {children}
-                            </View>
-                        </View>
-                    </Animated.View>
-                </GestureDetector>
+                {dragHandleOnly ? sheet : <GestureDetector gesture={pan}>{sheet}</GestureDetector>}
             </GestureHandlerRootView>
         </Modal>
     );
@@ -282,4 +302,6 @@ const styles = StyleSheet.create({
     },
     contentSides: { paddingHorizontal: CONTENT_SIDE },
     grow: { flex: 1 },
+    grabStrip: { alignItems: 'center', paddingTop: GRAB.top, paddingBottom: GRAB.below },
+    grab: { width: GRAB.width, height: GRAB.height, borderRadius: 3 },
 });

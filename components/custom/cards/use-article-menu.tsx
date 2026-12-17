@@ -5,6 +5,7 @@ import type { FeedbackTree, LocalFeedbackContext } from '@/lib/news-harness/feed
 import type { FeedbackAnswersHandoff } from '@/lib/news-harness/core/types';
 import type { VisitInput } from '@/components/custom/cards/article-actions';
 import type { FeedbackSubject } from '@/components/custom/cards/feedback-subject';
+import { openFollowArticleSheet } from '@/components/custom/sheets/sheet-store';
 import type { InlineAccessibilityAction } from '@/components/custom/cards/use-article-actions';
 import { openPublicationPage } from '@/components/custom/publication-page/open-publication-page';
 import { useTrackButton } from '@/components/custom/tracked-stories/use-track-button';
@@ -614,9 +615,10 @@ export function useArticleMenu(input: UseArticleMenuInput): UseArticleMenu {
     const openFollow = useCallback(() => {
         const outcome = follow.resolve();
         if (outcome === 'tracked') showLevel({ kind: 'follow-tracked' });
-        else if (visibleRef.current) closeThen(follow.startTracking);
-        else follow.startTracking();
-    }, [follow, showLevel, closeThen]);
+        // The Follow this story sheet, once the menu has gone (iOS refuses a Modal over one still leaving).
+        else if (visibleRef.current) closeThen(() => openFollowArticleSheet(subject));
+        else openFollowArticleSheet(subject);
+    }, [follow, subject, showLevel, closeThen]);
     const openFollowRef = useRef(openFollow);
     openFollowRef.current = openFollow;
 

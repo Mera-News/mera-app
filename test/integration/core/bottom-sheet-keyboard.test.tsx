@@ -97,3 +97,45 @@ describe('the sheet bottom inset', () => {
         expect(style.paddingBottom).toBe(34 + 8); // the window inset plus the 8pt content bottom
     });
 });
+
+describe('the tall sheet shape', () => {
+    it('a full-height sheet shrinks its content by a keyboard spacer instead of rising; others have none', async () => {
+        await render(
+            inTab(
+                <BottomSheet open onClose={() => {}} fullHeight avoidKeyboard testID="tall">
+                    <Text>field</Text>
+                </BottomSheet>,
+            ),
+        );
+        expect(screen.getByTestId('tall-keyboard-spacer')).toBeTruthy();
+        await render(
+            inTab(
+                <BottomSheet open onClose={() => {}} avoidKeyboard testID="short">
+                    <Text>field</Text>
+                </BottomSheet>,
+            ),
+        );
+        expect(screen.queryByTestId('short-keyboard-spacer')).toBeNull();
+    });
+
+    it('dragHandleOnly draws the grab strip and drops the content top padding it stands in for', async () => {
+        await render(
+            inTab(
+                <BottomSheet open onClose={() => {}} dragHandleOnly testID="grab">
+                    <Text>body</Text>
+                </BottomSheet>,
+            ),
+        );
+        expect(screen.getByTestId('grab-grab')).toBeTruthy();
+        const style = Object.assign({}, ...[screen.getByTestId('grab-content').props.style].flat(Infinity).filter(Boolean));
+        expect(style.paddingTop).toBe(0);
+        await render(
+            inTab(
+                <BottomSheet open onClose={() => {}} testID="plain">
+                    <Text>body</Text>
+                </BottomSheet>,
+            ),
+        );
+        expect(screen.queryByTestId('plain-grab')).toBeNull();
+    });
+});

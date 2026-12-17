@@ -10,6 +10,10 @@
 // Editing the blank in PICKED, or Back, returns to PICK with the words kept; the story already followed stays.
 // A later visit (this page's slot holds a story) opens on PICKED. A new pick there follows the new story and
 // unfollows the old one as soon as the new one is saved.
+// The app's Follow a story sheet hosts this page too (`host="sheet"`): no page slot, never a later visit,
+// and once the pick is saved the blank gives way to "Following <story>" with a check (no inline news).
+import { MaterialIcons } from '@expo/vector-icons';
+import { DECORATIVE_ICON_A11Y } from '@/components/custom/decorative-icon';
 import React, { useCallback, useMemo, useState } from 'react';
 import { Keyboard, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -43,7 +47,13 @@ type Choice = { label: string; search: string };
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, ' ');
 
-export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true, hotTopics }: StepProps) {
+// The onboarding flow passes every StepProps; the sheet only these.
+type FollowStepProps = Pick<StepProps, 'counts' | 'onDone'> & Partial<StepProps> & {
+  host?: 'onboarding' | 'sheet';
+};
+
+export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true, hotTopics, host = 'onboarding' }: FollowStepProps) {
+  const inSheet = host === 'sheet';
   const { t } = useTranslation();
   const colors = useColors();
   const dir = useOnboardingDirection();
@@ -53,7 +63,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const slot = nth === 2 ? 'follow2' : 'follow1';
   const held = usePickSlots()[slot];
   // Decided when the page opens: the live count rises with this page's own save.
-  const [later] = useState(() => counts.follows >= nth);
+  const [later] = useState(() => !inSheet && counts.follows >= nth);
   // The story this page saved; save order only when no page recorded one (an older install).
   const answer = later ? (stored.find((s) => s.id === held) ?? (held ? undefined : stored[nth - 1])) : undefined;
   const [stage, setStage] = useState<Stage>(later ? 'picked' : 'pick');
@@ -97,6 +107,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
     try {
       const result = await followOnboardingStory({ label: choice.label, searchText: choice.search });
       if (result === 'skipped') throw new Error('follow skipped');
+      if (inSheet) return;
       const id = await followedStoryId(choice.search);
       if (id) await writeSlot(slot, id);
       // An edited later visit: the old story goes now that its replacement exists (a re-pick keeps it).
@@ -169,6 +180,15 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
       testID: `onboarding-follow-hot-${i}`,
     }));
 
+  if (inSheet && stage === 'picked' && chosen && !saving) {
+    return (
+      <View style={[styles.done, { flexDirection: dir.row }]} testID="sheet-follow-followed">
+        <MaterialIcons {...DECORATIVE_ICON_A11Y} name="check" size={28} color={colors.ink2} style={styles.check} />
+        <Text style={[styles.following, { color: colors.ink }, dir.text]}>{t('sheets.following', { story: chosen.label })}</Text>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.root} testID="onboarding-follow">
       <BlankSentence
@@ -181,6 +201,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
           if (stage !== 'pick') setStage('pick');
         }}
         fieldLabel={t('onboarding.v2.follow.field')}
+        hint={inSheet ? t('onboarding.v2.follow.field') : undefined}
         returnKeyType="done"
         onSubmitEditing={() => {
           setNow(text);
@@ -205,4 +226,8 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
 
 const styles = StyleSheet.create({
   root: { gap: 18 },
+  done: { alignItems: 'flex-start', gap: 8 },
+  // The question's size: the story stands where the blank was.
+  following: { flex: 1, fontSize: 30, lineHeight: 45, fontWeight: '600' },
+  check: { marginTop: 9 },
 });
