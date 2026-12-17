@@ -267,7 +267,6 @@
       "emptyUnread": "Mera ha llegit tot el que hi ha aquí.",
       "showAll": "Mostra tots els articles",
       "discarded": "Descartats per Mera",
-      "emptyDiscarded": "No s'ha descartat res en les últimes 48 hores.",
       "optionA11y_one": "{{show}}, {{formatted}} notícia",
       "optionA11y_many": "{{show}}, {{formatted}} de notícies",
       "optionA11y_other": "{{show}}, {{formatted}} notícies"

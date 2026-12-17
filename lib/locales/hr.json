@@ -267,7 +267,6 @@
       "emptyUnread": "Mera je ovdje sve pročitala.",
       "showAll": "Prikaži sve članke",
       "discarded": "Odbacila Mera",
-      "emptyDiscarded": "Ništa nije odbačeno u posljednjih 48 sati.",
       "optionA11y_one": "{{show}}, {{formatted}} vijest",
       "optionA11y_few": "{{show}}, {{formatted}} vijesti",
       "optionA11y_other": "{{show}}, {{formatted}} vijesti"

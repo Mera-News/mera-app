@@ -267,7 +267,6 @@
       "emptyUnread": "מירה קראה הכול כאן.",
       "showAll": "הצג את כל הכתבות",
       "discarded": "נפסל על ידי מירה",
-      "emptyDiscarded": "לא נפסל כלום ב-48 השעות האחרונות.",
       "optionA11y_one": "{{show}}, {{formatted}} ידיעה",
       "optionA11y_two": "{{show}}, {{formatted}} ידיעות",
       "optionA11y_other": "{{show}}, {{formatted}} ידיעות"

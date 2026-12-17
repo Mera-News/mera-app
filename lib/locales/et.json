@@ -257,7 +257,6 @@
       "emptyUnread": "Mera on siin kõik läbi lugenud.",
       "showAll": "Näita kõiki artikleid",
       "discarded": "Mera eemaldatud",
-      "emptyDiscarded": "Viimase 48 tunni jooksul pole midagi eemaldatud.",
       "optionA11y_one": "{{show}}, {{formatted}} lugu",
       "optionA11y_other": "{{show}}, {{formatted}} lugu"
     },

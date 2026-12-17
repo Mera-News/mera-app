@@ -223,7 +223,6 @@
       "emptyUnread": "Mera a lu tout ce qui se trouve ici.",
       "showAll": "Afficher tous les articles",
       "discarded": "Écarté par Mera",
-      "emptyDiscarded": "Rien n'a été écarté au cours des dernières 48 heures.",
       "optionA11y_one": "{{show}}, {{formatted}} histoire",
       "optionA11y_other": "{{show}}, {{formatted}} histoires"
     },

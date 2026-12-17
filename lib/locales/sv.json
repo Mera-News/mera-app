@@ -257,7 +257,6 @@
       "emptyUnread": "Mera har läst allt här.",
       "showAll": "Visa alla artiklar",
       "discarded": "Kasserad av Mera",
-      "emptyDiscarded": "Inget kasserat de senaste 48 timmarna.",
       "optionA11y_one": "{{show}}, {{formatted}} nyhet",
       "optionA11y_other": "{{show}}, {{formatted}} nyheter"
     },

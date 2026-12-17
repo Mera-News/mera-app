@@ -257,7 +257,6 @@
       "emptyUnread": "Мера ги прочита сите статии овде.",
       "showAll": "Прикажи ги сите статии",
       "discarded": "Отфрлено од Мера",
-      "emptyDiscarded": "Ништо не е отфрлено во последните 48 часа.",
       "optionA11y_one": "{{show}}, {{formatted}} вест",
       "optionA11y_other": "{{show}}, {{formatted}} вести"
     },

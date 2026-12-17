@@ -257,7 +257,6 @@
       "emptyUnread": "మేరా ఇక్కడ ఉన్నవన్నీ చదివేసింది.",
       "showAll": "అన్ని కథనాలను చూపించు",
       "discarded": "మేరా తీసివేసినవి",
-      "emptyDiscarded": "గత 48 గంటల్లో ఏదీ తీసివేయబడలేదు.",
       "optionA11y_one": "{{show}}, {{formatted}} వార్త",
       "optionA11y_other": "{{show}}, {{formatted}} వార్తలు"
     },

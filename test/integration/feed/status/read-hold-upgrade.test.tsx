@@ -119,10 +119,10 @@ describe('the level-2 actions at the hold', () => {
         expect(view.queryByTestId('feed-status-see-plans')).toBeNull();
     });
 
-    it('offer Show all articles under Mera\'s picks, Discarded and the Sectioned view, not under All', async () => {
+    it('offer Show all articles under Mera\'s picks and the Sectioned view, not under All', async () => {
         const view = await render(<FeedStatusActions mode="limited" />);
         expect(view.queryByTestId('feed-status-show-all')).toBeNull();
-        for (const apply of [() => setFeedShow('picks'), () => setFeedShow('discarded')]) {
+        for (const apply of [() => setFeedShow('picks')]) {
             resetFeedViewPrefs();
             apply();
             await view.rerender(<FeedStatusActions mode="limited" />);

@@ -41,7 +41,7 @@ jest.setTimeout(20_000);
 beforeEach(async () => {
   setAppState('active');
   resetFeedViewPrefs();
-  useFeedShowCountsStore.setState({ counts: null, menuOpen: false });
+  useFeedShowCountsStore.setState({ counts: null });
   useSchedulerStore.setState({ taskCurrentStatus: {}, taskLastRun: {} });
   useNetworkStore.setState({ isConnected: true });
   await resetFeedStores();

@@ -27,7 +27,8 @@ interface AllCaughtUpCardProps {
      *  until a pull, so the footer was a dead end). */
     readonly onRefresh?: () => void;
     readonly refreshing?: boolean;
-    /** The not-read divider while the read hold is on: the upgrade button, under the body. */
+    /** The not-read divider while the read hold is on: the upgrade button, under the body.
+     *  The end card: Add a fact, above Refresh. */
     readonly action?: React.ReactNode;
     /** Omitted: the legacy footer / divider above. end: the terminal card, Refresh always kept. */
     readonly variant?: 'end';
@@ -68,7 +69,13 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
     const headline = isEnd ? t('feed.fold.endTitle') : (title ?? t('feed.allCaughtUp'));
     const lead = isEnd ? t('feed.fold.endBody') : null;
     const refreshButton = onRefresh ? (
-        <Button action="primary" onPress={onRefresh} isDisabled={refreshing} testID="all-caught-up-refresh">
+        <Button
+            action="primary"
+            variant={variant === 'end' ? 'outline' : 'solid'}
+            onPress={onRefresh}
+            isDisabled={refreshing}
+            testID="all-caught-up-refresh"
+        >
             {refreshing ? <ButtonSpinner /> : null}
             <ButtonText>{t('feed.refreshFeedAction')}</ButtonText>
         </Button>
@@ -105,6 +112,9 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
                 </Text>
             ) : null}
 
+            {/* The end card: its action (Add a fact) first, then Refresh. */}
+            {isEnd && action ? <Box className="items-center mb-3">{action}</Box> : null}
+
             {isEnd && refreshButton ? (
                 <Box className="items-center mb-4">{refreshButton}</Box>
             ) : null}
@@ -125,7 +135,7 @@ const AllCaughtUpCardBody: React.FC<AllCaughtUpCardProps> = ({
                 </Text>
             ) : null}
 
-            {action ? <Box className="mt-4">{action}</Box> : null}
+            {action && !isEnd ? <Box className="mt-4">{action}</Box> : null}
 
         </Box>
     );

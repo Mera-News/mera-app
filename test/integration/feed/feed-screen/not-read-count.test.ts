@@ -14,7 +14,7 @@ beforeEach(async () => {
 
 const waiting = () => useFeedStatusCard.getState().notReadWaiting;
 
-it('stays a number under Mera\'s picks and Discarded, and is withdrawn on unmount', async () => {
+it('stays a number under Mera\'s picks, and is withdrawn on unmount', async () => {
   await seedComplete([['pick', HIGH]]);
   await seedArticles([{ id: 'unread', title: 'Ferry strike disrupts the island crossings' }]);
   await hydrateSuggestions();
@@ -23,10 +23,6 @@ it('stays a number under Mera\'s picks and Discarded, and is withdrawn on unmoun
 
   await act(() => setFeedShow('picks'));
   await waitFor(() => expect(feed.ids()).toEqual(['pick']));
-  expect(waiting()).toBe(1);
-
-  await act(() => setFeedShow('discarded'));
-  await waitFor(() => expect(feed.ids()).not.toContain('pick'));
   expect(waiting()).toBe(1);
 
   await feed.unmount();

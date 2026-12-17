@@ -17,7 +17,6 @@ import {
   type FeedShow,
   type FeedView,
   setFeedShow,
-  setFeedShowMenuOpen,
   setFeedView,
   useFeedShow,
   useFeedShowCounts,
@@ -84,12 +83,12 @@ const FeedViewChip: React.FC = () => {
         testID="feed-view-chip"
         rowRole="radio"
         marker={marker}
-        onOpenChange={setFeedShowMenuOpen}
         a11ySuffix={marker ? `, ${t('feed.show.a11y', { show: showLabel(show) })}` : ''}
         sections={[
           {
             title: t('feed.show.title'),
-            options: offeredShows(counts, show),
+            // Discarded shows only at the end of the Feed, never as a Show option.
+            options: offeredShows(counts, show).filter((o) => o !== 'discarded'),
             value: show,
             labelOf: showLabel,
             a11yLabelOf: showA11y,

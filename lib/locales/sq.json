@@ -257,7 +257,6 @@
       "emptyUnread": "Mera ka lexuar gjithçka këtu.",
       "showAll": "Shfaq të gjithë artikujt",
       "discarded": "Hedhur poshtë nga Mera",
-      "emptyDiscarded": "Asgjë nuk është hedhur poshtë në 48 orët e fundit.",
       "optionA11y_one": "{{show}}, {{formatted}} lajm",
       "optionA11y_other": "{{show}}, {{formatted}} lajme"
     },

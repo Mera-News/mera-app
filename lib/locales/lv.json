@@ -267,7 +267,6 @@
       "emptyUnread": "Mera šeit ir izlasījusi visu.",
       "showAll": "Rādīt visus rakstus",
       "discarded": "Mera atmeta",
-      "emptyDiscarded": "Pēdējo 48 stundu laikā nekas nav atmests.",
       "optionA11y_zero": "{{show}}, {{formatted}} ziņu",
       "optionA11y_one": "{{show}}, {{formatted}} ziņa",
       "optionA11y_other": "{{show}}, {{formatted}} ziņas"

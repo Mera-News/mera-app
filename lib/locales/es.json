@@ -219,7 +219,6 @@
       "emptyUnread": "Mera ha leído todo lo de aquí.",
       "showAll": "Mostrar todos los artículos",
       "discarded": "Descartados por Mera",
-      "emptyDiscarded": "No se descartó nada en las últimas 48 horas.",
       "optionA11y_one": "{{show}}, {{formatted}} historia",
       "optionA11y_other": "{{show}}, {{formatted}} historias"
     },

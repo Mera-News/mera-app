@@ -257,7 +257,6 @@
       "emptyUnread": "Мера е прочела всичко тук.",
       "showAll": "Покажи всички статии",
       "discarded": "Отхвърлено от Мера",
-      "emptyDiscarded": "Нищо не е отхвърлено през последните 48 часа.",
       "optionA11y_one": "{{show}}, {{formatted}} новина",
       "optionA11y_other": "{{show}}, {{formatted}} новини"
     },

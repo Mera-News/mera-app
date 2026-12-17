@@ -82,8 +82,7 @@
 // is bounded sideways too, so a warm Feed beside Interests marks nothing.
 
 import AllCaughtUpCard from '@/components/custom/AllCaughtUpCard';
-import MeraLogo from '@/components/custom/MeraLogo';
-import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
+import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import FeedProcessingCard from '@/components/custom/processing/FeedProcessingCard';
 import { useStatsCardItem } from '@/components/custom/for-you/DashboardStatsCard';
 import ForYouEmptyState, { FeedNoFacts } from '@/components/custom/for-you/ForYouEmptyState';
@@ -110,7 +109,8 @@ import { useFeedScreen } from './useFeedScreen';
 import type { CardFeedbackHandlers } from './use-feedback-sheet';
 import { Appear } from '@/components/ui/appear';
 import { Box } from '@/components/ui/box';
-import { Icon, AlertCircleIcon } from '@/components/ui/icon';
+import { Icon, AlertCircleIcon, AddIcon } from '@/components/ui/icon';
+import { Button, ButtonIcon, ButtonText } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
@@ -473,32 +473,20 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
 
   const keyExtractor = useCallback((item: FeedEntry) => item.id, []);
 
-  // The footer is the end card, with Refresh and the add-facts line.
+  // The footer is the end card (Add a fact, then Refresh), then the shortcut
+  // cards of the empty Feed without their "While Mera reads" header.
   //
   // Gated on a non-empty list because FlatList renders `ListFooterComponent`
   // even when `data` is empty, and an empty Feed shows the counts card and the
   // shortcuts instead (`renderEmpty`).
-  const openAddFacts = useCallback(() => {
-    openMeraChat({ kind: 'persona', page: 'feed' });
-  }, []);
-  const addFactsAction = useMemo(
-    () =>
-      (
-        <Pressable
-          onPress={openAddFacts}
-          accessibilityRole="button"
-          accessibilityLabel={t('feed.noFactsBody')}
-          testID="feed-end-add-facts"
-          style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 44 }}
-        >
-          <MeraLogo size={28} animated={false} />
-          {/* Shrinks to the card beside the mark, so it wraps instead of running past the edge. */}
-          <Text size="sm" className="text-ink-2 text-center" style={{ flexShrink: 1 }}>
-            {t('feed.noFactsBody')}
-          </Text>
-        </Pressable>
-      ),
-    [openAddFacts, t],
+  const addFactAction = useMemo(
+    () => (
+      <Button action="primary" onPress={openAddFactSheet} testID="feed-end-add-facts">
+        <ButtonIcon as={AddIcon} />
+        <ButtonText>{t('facts.addFact')}</ButtonText>
+      </Button>
+    ),
+    [t],
   );
   const listFooter = useMemo(
     () =>
@@ -509,12 +497,13 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
             variant="end"
             onRefresh={onRefresh}
             refreshing={refreshing}
-            action={addFactsAction}
+            action={addFactAction}
             testID="feed-end-card"
           />
+          <FeedShortcuts reading={false} />
         </Appear>
       ) : null,
-    [listData.length, onRefresh, refreshing, addFactsAction],
+    [listData.length, onRefresh, refreshing, addFactAction],
   );
 
 
@@ -562,8 +551,6 @@ const FeedScreen: React.FC<FeedScreenProps> = ({ active, header }) => {
                 testID="feed-show-empty-picks"
               />
             </>
-          ) : show === 'discarded' ? (
-            <ForYouEmptyState icon="done-all" body={t('feed.show.emptyDiscarded')} testID="feed-show-empty-discarded" />
           ) : (
             <ForYouEmptyState icon="done-all" body={t('feed.show.emptyUnread')} testID="feed-show-empty-unread" />
           )}

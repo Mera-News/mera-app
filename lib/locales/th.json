@@ -213,7 +213,6 @@
       "emptyUnread": "เมร่าอ่านทุกอย่างที่นี่แล้ว",
       "showAll": "แสดงบทความทั้งหมด",
       "discarded": "คัดออกโดยเมร่า",
-      "emptyDiscarded": "ไม่มีรายการที่ถูกคัดออกใน 48 ชั่วโมงที่ผ่านมา",
       "optionA11y_other": "{{show}} {{formatted}} เรื่อง"
     },
     "readHold": {

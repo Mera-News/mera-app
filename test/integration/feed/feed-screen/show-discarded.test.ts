@@ -1,12 +1,7 @@
-// Show: Discarded by Mera, through useFeedScreen with the real stores and the in-memory DB. Seams:
-// the discarded list renders alone, never under All, never enters the order store, and the Show
-// menu's counts are published live from the same segments.
-import {
-  setFeedShow,
-  setFeedShowMenuOpen,
-  resetFeedViewPrefs,
-  useFeedShowCountsStore,
-} from '@/components/custom/feed/feed-view-prefs';
+// Discarded by Mera shows only at the end of the Feed, through useFeedScreen with the real stores
+// and the in-memory DB. Seams: the Show menu never counts or offers it, its rows are the end
+// section under All (never the list, never the order store), and no other Show option builds it.
+import { setFeedShow, resetFeedViewPrefs, useFeedShowCountsStore } from '@/components/custom/feed/feed-view-prefs';
 import { useFeedOrderStore } from '@/lib/stores/feed-order-store';
 import { setAppState } from '@/test/helpers';
 import { HIGH, act, arrive, hydrateSuggestions, renderFeed, resetFeedStores, seedComplete, waitFor } from './support';
@@ -14,50 +9,32 @@ import { HIGH, act, arrive, hydrateSuggestions, renderFeed, resetFeedStores, see
 beforeEach(async () => {
   setAppState('active');
   resetFeedViewPrefs();
-  useFeedShowCountsStore.setState({ counts: null, menuOpen: false });
+  useFeedShowCountsStore.setState({ counts: null });
   await resetFeedStores();
 });
 
 const counts = () => useFeedShowCountsStore.getState().counts;
 
-it('All shows the pick only; Discarded by Mera shows the below-gate row alone; the order store never holds it', async () => {
+it('All lists the pick and keeps the below-gate rows in the end section only; the Show counts never carry Discarded', async () => {
   await seedComplete([['pick', HIGH], ['low', 0.2], ['zero', 0]]);
   await hydrateSuggestions();
   const feed = await renderFeed();
   await waitFor(() => expect(feed.ids()).toEqual(['pick']));
-  // The discarded stories are grouped only while the Show menu is open or the option is on.
-  expect(counts()).toEqual({
-    all: { n: 1 },
-    picks: { n: 1 },
-    unread: { n: 0 },
-  });
-  await act(() => setFeedShowMenuOpen(true));
-  await waitFor(() =>
-    expect(counts()).toEqual({
-      all: { n: 1 },
-      picks: { n: 1 },
-      unread: { n: 0 },
-      discarded: { n: 2 },
-    }),
-  );
-  await act(() => setFeedShowMenuOpen(false));
-  await waitFor(() => expect(counts()?.discarded).toBeUndefined());
-
-  await act(() => setFeedShow('discarded'));
-  await waitFor(() => expect(feed.ids().sort()).toEqual(['low', 'zero']));
-  expect(feed.result.current.picksCount).toBe(0);
-  // Its rows can never be marked seen (not in the order), so none counts as new.
-  expect(feed.result.current.newSince).toBeNull();
+  expect(counts()).toEqual({ all: { n: 1 }, picks: { n: 1 }, unread: { n: 0 } });
+  await waitFor(() => expect(feed.result.current.discardedSection.count).toBe(2));
+  expect(feed.result.current.discardedSection.rows.map((r) => r.id).sort()).toEqual(['low', 'zero']);
   expect(useFeedOrderStore.getState().order).toEqual(['pick']);
 
-  // Counts follow the feed live: a new discarded row lands in the list and the count.
+  // A new discarded row joins the end section, never the list or the order store.
   await arrive([['low2', 0.1]]);
-  await waitFor(() => expect(counts()?.discarded?.n).toBe(3));
-  expect(feed.ids()).toContain('low2');
+  await waitFor(() => expect(feed.result.current.discardedSection.count).toBe(3));
+  expect(feed.ids()).toEqual(['pick']);
   expect(useFeedOrderStore.getState().order).not.toContain('low2');
+  expect(counts()?.discarded).toBeUndefined();
 
-  await act(() => setFeedShow('all'));
-  await waitFor(() => expect(feed.ids()).toEqual(['pick']));
+  // Mera's picks shows no end section.
+  await act(() => setFeedShow('picks'));
+  await waitFor(() => expect(feed.result.current.discardedSection.count).toBe(0));
 });
 
 it('the counts are withdrawn when the Continuous list unmounts', async () => {

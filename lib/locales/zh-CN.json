@@ -213,7 +213,6 @@
       "emptyUnread": "梅拉已阅读这里的所有内容。",
       "showAll": "显示所有文章",
       "discarded": "梅拉已排除",
-      "emptyDiscarded": "过去 48 小时内没有排除任何内容。",
       "optionA11y_other": "{{show}}，{{formatted}} 条报道"
     },
     "readHold": {

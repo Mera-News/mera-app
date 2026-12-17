@@ -217,7 +217,6 @@
       "emptyUnread": "Mera heeft hier alles gelezen.",
       "showAll": "Alle artikelen tonen",
       "discarded": "Afgewezen door Mera",
-      "emptyDiscarded": "Niets afgewezen in de afgelopen 48 uur.",
       "optionA11y_one": "{{show}}, {{formatted}} verhaal",
       "optionA11y_other": "{{show}}, {{formatted}} verhalen"
     },

@@ -257,7 +257,6 @@
       "emptyUnread": "Mera hefur lesið allt hér.",
       "showAll": "Sýna allar greinar",
       "discarded": "Hent af Mera",
-      "emptyDiscarded": "Ekkert var fellt út síðustu 48 klukkustundir.",
       "optionA11y_one": "{{show}}, {{formatted}} frétt",
       "optionA11y_other": "{{show}}, {{formatted}} fréttir"
     },

@@ -217,7 +217,6 @@
       "emptyUnread": "Mera hat hier alles gelesen.",
       "showAll": "Alle Artikel anzeigen",
       "discarded": "Von Mera aussortiert",
-      "emptyDiscarded": "In den letzten 48 Stunden wurde nichts aussortiert.",
       "optionA11y_one": "{{show}}, {{formatted}} Geschichte",
       "optionA11y_other": "{{show}}, {{formatted}} Geschichten"
     },

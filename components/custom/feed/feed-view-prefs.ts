@@ -57,23 +57,17 @@ export const useFeedShow = (): FeedShow => useFeedViewPrefs((s) => s.show);
 export const useFeedAlgo = (): FeedAlgoPrefs => useFeedViewPrefs((s) => s.algo);
 
 /** Each Show option's card count, published by the mounted Continuous list
- *  for the View chip's menu (null while it is not mounted). `discarded` is
- *  there only while the menu is open (`menuOpen`) or that option is on: its
- *  stories are grouped only then. Never stored. */
+ *  for the View chip's menu (null while it is not mounted). Never `discarded`:
+ *  discarded stories show only at the end of the Feed, never as a Show option.
+ *  Never stored. */
 export type FeedShowCounts = Partial<Record<FeedShow, FeedShowCount>>;
-export const useFeedShowCountsStore = create<{ counts: FeedShowCounts | null; menuOpen: boolean }>()(() => ({
+export const useFeedShowCountsStore = create<{ counts: FeedShowCounts | null }>()(() => ({
   counts: null,
-  menuOpen: false,
 }));
 export const useFeedShowCounts = (): FeedShowCounts | null => useFeedShowCountsStore((s) => s.counts);
 
 export function setFeedShowCounts(counts: FeedShowCounts | null): void {
   useFeedShowCountsStore.setState({ counts });
-}
-
-/** The View chip's menu is open (the Continuous list then counts Discarded). */
-export function setFeedShowMenuOpen(menuOpen: boolean): void {
-  useFeedShowCountsStore.setState({ menuOpen });
 }
 
 /** Unknown or absent reads as the default, so an older or newer row is safe. */

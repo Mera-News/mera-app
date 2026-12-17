@@ -217,7 +217,7 @@ export const FeedStatusActions: React.FC<{ readonly mode: FeedStatusMode }> = ({
     // Sectioned view, Mera's picks or Discarded.
     const view = useFeedView();
     const show = useFeedShow();
-    const tailHidden = view !== 'continuous' || show === 'picks' || show === 'discarded';
+    const tailHidden = view !== 'continuous' || show === 'picks';
     // Resolved once: whether this phone can run Mera's reading itself.
     const [canReadOnPhone, setCanReadOnPhone] = React.useState(false);
     React.useEffect(() => {

@@ -257,7 +257,6 @@
       "emptyUnread": "მერამ აქ ყველაფერი წაიკითხა.",
       "showAll": "ყველა სტატიის ჩვენება",
       "discarded": "მერამ უარყო",
-      "emptyDiscarded": "ბოლო 48 საათში არაფერი უარყოფილა.",
       "optionA11y_one": "{{show}}, {{formatted}} ამბავი",
       "optionA11y_other": "{{show}}, {{formatted}} ამბავი"
     },

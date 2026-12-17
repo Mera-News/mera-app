@@ -237,7 +237,6 @@
       "emptyUnread": "Mera przeczytała tutaj wszystko.",
       "showAll": "Pokaż wszystkie artykuły",
       "discarded": "Odrzucone przez Merę",
-      "emptyDiscarded": "Nic nie zostało odrzucone w ciągu ostatnich 48 godzin.",
       "optionA11y_one": "{{show}}, {{formatted}} historia",
       "optionA11y_few": "{{show}}, {{formatted}} historie",
       "optionA11y_many": "{{show}}, {{formatted}} historii",

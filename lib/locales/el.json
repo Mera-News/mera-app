@@ -257,7 +257,6 @@
       "emptyUnread": "Η Μέρα έχει διαβάσει τα πάντα εδώ.",
       "showAll": "Εμφάνισε όλα τα άρθρα",
       "discarded": "Απορρίφθηκε από τη Μέρα",
-      "emptyDiscarded": "Δεν απορρίφθηκε τίποτα τις τελευταίες 48 ώρες.",
       "optionA11y_one": "{{show}}, {{formatted}} είδηση",
       "optionA11y_other": "{{show}}, {{formatted}} ειδήσεις"
     },

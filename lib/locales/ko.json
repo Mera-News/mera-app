@@ -213,7 +213,6 @@
       "emptyUnread": "여기 있는 기사는 메라가 모두 읽었습니다.",
       "showAll": "모든 기사 보기",
       "discarded": "메라가 제외함",
-      "emptyDiscarded": "지난 48시간 동안 제외된 항목이 없어요.",
       "optionA11y_other": "{{show}}, 스토리 {{formatted}}개"
     },
     "readHold": {

@@ -213,7 +213,6 @@
       "emptyUnread": "メラはここにあるすべてを読みました。",
       "showAll": "すべての記事を表示",
       "discarded": "メラが除外した",
-      "emptyDiscarded": "過去48時間に除外されたものはありません。",
       "optionA11y_other": "{{show}}、{{formatted}}件のストーリー"
     },
     "readHold": {

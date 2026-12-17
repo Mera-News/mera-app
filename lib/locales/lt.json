@@ -277,7 +277,6 @@
       "emptyUnread": "Mera čia viską yra perskaičiusi.",
       "showAll": "Rodyti visus straipsnius",
       "discarded": "Mera atmetė",
-      "emptyDiscarded": "Per pastarąsias 48 valandas nieko neatmesta.",
       "optionA11y_one": "{{show}}, {{formatted}} naujiena",
       "optionA11y_few": "{{show}}, {{formatted}} naujienos",
       "optionA11y_many": "{{show}}, {{formatted}} naujienų",

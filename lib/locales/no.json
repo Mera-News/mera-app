@@ -257,7 +257,6 @@
       "emptyUnread": "Mera har lest alt her.",
       "showAll": "Vis alle artikler",
       "discarded": "Forkastet av Mera",
-      "emptyDiscarded": "Ingenting forkastet de siste 48 timene.",
       "optionA11y_one": "{{show}}, {{formatted}} sak",
       "optionA11y_other": "{{show}}, {{formatted}} saker"
     },

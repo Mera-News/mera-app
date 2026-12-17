@@ -50,8 +50,6 @@ import {
   useFeedAlgo,
   useFeedMinimap,
   useFeedShow,
-  useFeedShowCountsStore,
-  useFeedViewPrefs,
 } from './feed-view-prefs';
 import {
   feedShowCounts,
@@ -279,14 +277,12 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [allCandidates, sessionEpoch],
   );
-  // The stories Mera discarded (Show: Discarded by Mera), never in the order
-  // store. Grouping the below-gate pool (the largest) costs ~10x the main
-  // list, so it runs only while that option is on or the Show menu is open
-  // (to count it); null otherwise.
+  // The stories Mera discarded, never in the order store: the collapsed
+  // Discarded section at the end of All, the only place they show. Grouping
+  // the below-gate pool (the largest) costs ~10x the main list, so it runs
+  // only under All; null otherwise.
   const show = useFeedShow();
-  const showMenuOpen = useFeedShowCountsStore((s) => s.menuOpen);
-  // Under All too: its stories are the collapsed Discarded section at the list's end.
-  const wantDiscarded = show === 'discarded' || show === 'all' || showMenuOpen;
+  const wantDiscarded = show === 'all';
   // shortcut: discarded grouping runs on every rebuild under All, ~9 ms at 1.7k rows; build it once in buildFeedList's attachToGroups pass if it shows on a device
   const discarded = useMemo(() => {
     if (!wantDiscarded) return null;
@@ -438,9 +434,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const onScreenIdsRef = useRef<ReadonlySet<string>>(new Set());
   const recomputeNewBelowRef = useRef(() => {});
   recomputeNewBelowRef.current = () => {
-    // Discarded rows never get a seen-mark (they are not in the order), so
-    // under Discarded by Mera nothing counts as new.
-    const since = useFeedViewPrefs.getState().show === 'discarded' ? null : newSinceRef.current;
+    const since = newSinceRef.current;
     let found = false;
     if (since !== null) {
       const rows = listDataRef.current;
@@ -735,9 +729,6 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   // representative), not the store's: the store fronts a story with a member
   // that has a note, while the card keeps its first article. `liveById` is a
   // dep so a note landing re-sorts the row up into its band.
-  //
-  // Only Discarded reads its rows, so opening the menu never rebuilds the list.
-  const discardedShown = show === 'discarded' ? discarded?.rows ?? NO_ROWS : NO_ROWS;
   const layout = useMemo(
     () =>
       layoutFeed({
@@ -755,9 +746,10 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
         pin,
         tail,
         show,
-        discarded: discardedShown,
+        // Discarded is never a Show option: its stories are the end section, outside the layout.
+        discarded: NO_ROWS,
       }),
-    [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, tail, show, discardedShown],
+    [data, partitionSnapshot, pin, liveById, userGeoLanguageCtx, tail, show],
   );
   layoutRef.current = layout;
   layoutSeededRef.current = partitionSnapshot.seeded;
@@ -769,13 +761,11 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
   const scoredRows = layout.above;
 
   // The Show menu's counts: what each option RENDERS (owner: always the exact
-  // number). Discarded's only while its stories are built.
-  const countDiscarded = show === 'discarded' || showMenuOpen;
+  // number). Never Discarded: it is not a Show option.
   useEffect(() => {
-    const counts = feedShowCounts(scoredRows, tail, folded.overflow, discarded?.rows ?? [], discarded?.total ?? 0);
-    const { discarded: _unbuilt, ...withoutDiscarded } = counts;
-    setFeedShowCounts(discarded && countDiscarded ? counts : withoutDiscarded);
-  }, [scoredRows, tail, folded, discarded, countDiscarded]);
+    const { discarded: _unoffered, ...withoutDiscarded } = feedShowCounts(scoredRows, tail, folded.overflow, NO_ROWS, 0);
+    setFeedShowCounts(withoutDiscarded);
+  }, [scoredRows, tail, folded]);
   useEffect(() => () => setFeedShowCounts(null), []);
   const allRowsCount = scoredRows.length + tail.length;
   // The collapsed section at the end of All: discarded stories not on the list, a leaving one
@@ -1315,8 +1305,7 @@ export function useFeedScreen({ isFocused, header }: { readonly isFocused: boole
     rowSessionRef,
     arrivingIdsRef,
     arrivalMotion,
-    // Nothing is new under Discarded by Mera: its rows can never be marked seen.
-    newSince: show === 'discarded' ? null : newSince,
+    newSince,
     registerRow,
     viewabilityConfigCallbackPairs,
     onScrollToIndexFailed,

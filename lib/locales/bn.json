@@ -257,7 +257,6 @@
       "emptyUnread": "মেরা এখানে সবকিছু পড়ে ফেলেছে।",
       "showAll": "সব নিবন্ধ দেখান",
       "discarded": "মেরা বাদ দিয়েছে",
-      "emptyDiscarded": "গত ৪৮ ঘণ্টায় কিছুই বাদ দেওয়া হয়নি।",
       "optionA11y_one": "{{show}}, {{formatted}} টি খবর",
       "optionA11y_other": "{{show}}, {{formatted}} টি খবর"
     },

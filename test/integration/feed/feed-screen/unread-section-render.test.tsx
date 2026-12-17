@@ -1,7 +1,8 @@
 // FeedScreen's side of the Unread section (the list itself is useFeedScreen's, see
 // unread-section.test.ts, so the hook is faked here with the shape it returns): the header over the
 // first not-read card names how many articles Mera has not read, a leaving card holds a second and
-// then goes, the Discarded section is collapsed at the end, and the held state keeps its upgrade.
+// then goes, the Discarded section is collapsed at the end, the end card offers Add a fact over
+// Refresh with the shortcuts under it, and the held state keeps its upgrade.
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
@@ -26,6 +27,20 @@ jest.mock('@/components/custom/for-you/ReadHoldUpgradeButton', () => {
 });
 jest.mock('@/components/custom/for-you/DashboardStatsCard', () => ({ useStatsCardItem: () => null }));
 jest.mock('@/components/custom/MeraLogo', () => ({ __esModule: true, default: () => null }));
+const mockOpenAddFactSheet = jest.fn();
+jest.mock('@/components/custom/sheets/sheet-store', () => ({ openAddFactSheet: () => mockOpenAddFactSheet() }));
+let mockShortcutsReading: boolean[] = [];
+jest.mock('@/components/custom/feed/FeedShortcuts', () => {
+  const R = jest.requireActual('react');
+  const { View } = jest.requireActual('react-native');
+  return {
+    __esModule: true,
+    default: (p: { reading: boolean }) => {
+      mockShortcutsReading.push(p.reading);
+      return R.createElement(View, { testID: 'feed-shortcuts' });
+    },
+  };
+});
 jest.mock('expo-router', () => {
   const Link = ({ children }: { children: React.ReactElement }) => children;
   Link.AppleZoom = ({ children }: { children: React.ReactElement }) => children;
@@ -151,6 +166,8 @@ beforeEach(() => {
   mockUpgradeFrom = null;
   onLeaveGone.mockClear();
   toggleDiscarded.mockClear();
+  mockOpenAddFactSheet.mockClear();
+  mockShortcutsReading = [];
   setNotReadWaiting(2);
   jest.useFakeTimers();
 });
@@ -251,9 +268,30 @@ it('no Discarded section when nothing is discarded', async () => {
   expect(screen.queryByTestId('feed-discarded-toggle')).toBeNull();
 });
 
-it("the end card's add-facts line shrinks to the card and wraps instead of running past it", async () => {
-  feed();
-  await show();
-  const line = screen.getByText(/Tap the Mera button and tell it about your life/);
-  expect(line).toHaveStyle({ flexShrink: 1 });
+it('the Feed ends with the Discarded section, then the end card (Add a fact, then Refresh), then the shortcuts with no header', async () => {
+  feed({ listData: [pick], discardedSection: { rows: [d1], count: 1 } });
+  const view = await show();
+  // Every testID in render (document) order.
+  const ids: string[] = [];
+  const walk = (n: unknown): void => {
+    if (!n || typeof n !== 'object') return;
+    if (Array.isArray(n)) return n.forEach(walk);
+    const node = n as { props?: { testID?: string }; children?: unknown };
+    if (node.props?.testID) ids.push(node.props.testID);
+    walk(node.children);
+  };
+  walk(view.toJSON());
+  const at = (id: string) => ids.indexOf(id);
+  for (const id of ['feed-discarded-toggle', 'feed-end-card', 'feed-end-add-facts', 'all-caught-up-refresh', 'feed-shortcuts']) {
+    expect(at(id)).toBeGreaterThan(-1);
+  }
+  expect(at('feed-discarded-toggle')).toBeLessThan(at('feed-end-card'));
+  expect(at('feed-end-add-facts')).toBeLessThan(at('all-caught-up-refresh'));
+  expect(at('all-caught-up-refresh')).toBeLessThan(at('feed-shortcuts'));
+  // Never the "While Mera reads" header at the end of a full Feed.
+  expect(mockShortcutsReading.length).toBeGreaterThan(0);
+  expect(mockShortcutsReading.every((r) => r === false)).toBe(true);
+  expect(screen.getByTestId('feed-end-add-facts')).toHaveTextContent('Add a fact');
+  await fireEvent.press(screen.getByTestId('feed-end-add-facts'));
+  expect(mockOpenAddFactSheet).toHaveBeenCalledTimes(1);
 });

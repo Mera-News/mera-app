@@ -217,7 +217,6 @@
       "emptyUnread": "Mera buradaki her şeyi okudu.",
       "showAll": "Tüm makaleleri göster",
       "discarded": "Mera tarafından elendi",
-      "emptyDiscarded": "Son 48 saatte hiçbir şey elenmedi.",
       "optionA11y_one": "{{show}}, {{formatted}} haber",
       "optionA11y_other": "{{show}}, {{formatted}} haber"
     },

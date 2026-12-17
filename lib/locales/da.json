@@ -257,7 +257,6 @@
       "emptyUnread": "Mera har læst alt her.",
       "showAll": "Vis alle artikler",
       "discarded": "Kasseret af Mera",
-      "emptyDiscarded": "Intet kasseret i de sidste 48 timer.",
       "optionA11y_one": "{{show}}, {{formatted}} historie",
       "optionA11y_other": "{{show}}, {{formatted}} historier"
     },

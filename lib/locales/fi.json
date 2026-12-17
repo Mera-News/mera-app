@@ -257,7 +257,6 @@
       "emptyUnread": "Mera on lukenut kaiken täältä.",
       "showAll": "Näytä kaikki artikkelit",
       "discarded": "Meran hylkäämät",
-      "emptyDiscarded": "Viimeisen 48 tunnin aikana ei ole hylätty mitään.",
       "optionA11y_one": "{{show}}, {{formatted}} uutinen",
       "optionA11y_other": "{{show}}, {{formatted}} uutista"
     },

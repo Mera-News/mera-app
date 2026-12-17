@@ -237,7 +237,6 @@
       "emptyUnread": "Мера прочитала всё здесь.",
       "showAll": "Показать все статьи",
       "discarded": "Отклонено Мерой",
-      "emptyDiscarded": "За последние 48 часов ничего не отклонено.",
       "optionA11y_one": "{{show}}, {{formatted}} история",
       "optionA11y_few": "{{show}}, {{formatted}} истории",
       "optionA11y_many": "{{show}}, {{formatted}} историй",
