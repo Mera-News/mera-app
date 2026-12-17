@@ -333,14 +333,14 @@
     "statsSyncStories_few": "Для вас пока отобраны {{formatted}} истории.",
     "statsSyncStories_many": "Для вас пока отобраны {{formatted}} историй.",
     "statsSyncStories_other": "Для вас пока отобраны {{formatted}} истории.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} новый материал",
+    "newStoriesPill_other": "{{count}} новых материалов",
+    "newStoriesPillA11y_one": "Показать {{count}} новый материал",
+    "newStoriesPillA11y_other": "Показать {{count}} новых материалов",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Для вас пока нет материалов",
+      "stories_one": "{{formatted}} материал для вас",
+      "stories_other": "{{formatted}} материалов для вас",
       "cantReach": "Сейчас не получается загрузить новости"
     }
   },
@@ -1100,7 +1100,7 @@
     "restoreFailedPlayStore": "Не удалось связаться с Google Play. Попробуйте ещё раз.",
     "redeemCode": "Активировать код",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play принимает промокоды прямо во время покупки. Нажмите «Выбрать тариф», выберите тариф, откройте способ оплаты на экране Google, нажмите «Активировать код» и введите свой код."
   },
   "tabs": {
     "deck": "Лента",

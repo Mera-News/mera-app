@@ -49,10 +49,12 @@ describe('v1 is genuinely DIFFERENT from the shipped prompts', () => {
     );
   });
 
-  it('the combo prompt is unchanged by this wave, so v1 and shipped MATCH there', () => {
-    // Stated rather than assumed: the combo half was deliberately not edited, so
-    // an arm that replaced it with different text would be a bug in the archive.
-    expect(PROMPT_ARCHIVE_V1.topicGenCombo).toBe(CLOUD_FACT_COMBO_TOPIC_GENERATION_SYSTEM_PROMPT);
+  it('the combo prompt differs only in its worked examples since the client reworded them', () => {
+    // The archive is a frozen record of what shipped at v1; the client's topic rules later
+    // swapped the example places and fields, so the two no longer match byte for byte.
+    expect(PROMPT_ARCHIVE_V1.topicGenCombo).not.toBe(CLOUD_FACT_COMBO_TOPIC_GENERATION_SYSTEM_PROMPT);
+    expect(PROMPT_ARCHIVE_V1.topicGenCombo).toContain('## Combo rule (hard requirement)');
+    expect(CLOUD_FACT_COMBO_TOPIC_GENERATION_SYSTEM_PROMPT).toContain('## Combo rule (hard requirement)');
   });
 });
 

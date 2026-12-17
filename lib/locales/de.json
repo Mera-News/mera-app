@@ -281,14 +281,14 @@
     "statsSyncStories_zero": "Noch keine Geschichten für dich.",
     "statsSyncStories_one": "{{formatted}} Geschichte ist bisher für dich ausgewählt.",
     "statsSyncStories_other": "{{formatted}} Geschichten sind bisher für dich ausgewählt.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} neue Meldung",
+    "newStoriesPill_other": "{{count}} neue Meldungen",
+    "newStoriesPillA11y_one": "{{count}} neue Meldung anzeigen",
+    "newStoriesPillA11y_other": "{{count}} neue Meldungen anzeigen",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Noch keine Meldungen für dich",
+      "stories_one": "{{formatted}} Meldung für dich",
+      "stories_other": "{{formatted}} Meldungen für dich",
       "cantReach": "Nachrichten gerade nicht erreichbar"
     }
   },
@@ -1038,7 +1038,7 @@
     "restoreFailedPlayStore": "Google Play ist nicht erreichbar. Versuche es erneut.",
     "redeemCode": "Code einlösen",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play nimmt Promo-Codes direkt beim Kauf entgegen. Tippe auf Tarife anzeigen, wähle einen Tarif, öffne die Zahlungsmethode auf Googles Bildschirm, tippe auf Code einlösen und gib deinen Code ein."
   },
   "tabs": {
     "deck": "Nachrichten",

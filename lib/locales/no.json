@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Fikk ikke kontakt med Google Play. Prøv igjen.",
     "redeemCode": "Løs inn en kode",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play tar imot kampanjekoder i kjøpsprosessen. Trykk på Se abonnement, velg et abonnement, åpne betalingsmetoden på Googles skjerm, trykk på Løs inn kode og skriv inn koden din."
   },
   "feed": {
     "allCaughtUp": "Du er oppdatert på det som påvirker deg.",

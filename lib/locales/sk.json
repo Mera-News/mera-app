@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Nepodarilo sa spojiť s Google Play. Skúste to znova.",
     "redeemCode": "Uplatniť kód",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play prijíma promo kódy priamo pri nákupe. Klepnite na Zobraziť plány, vyberte plán, na obrazovke Googlu otvorte spôsob platby, klepnite na Uplatniť kód a zadajte svoj kód."
   },
   "feed": {
     "allCaughtUp": "Vidíte všetko, čo sa vás týka.",

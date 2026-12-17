@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "به Google Play نرسیدیم. دوباره امتحان کنید.",
     "redeemCode": "استفاده از کد",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play کدهای تخفیف را داخل خرید می‌پذیرد. روی «مشاهده طرح‌ها» بزنید، یک طرح را انتخاب کنید، روش پرداخت را در صفحه گوگل باز کنید، روی «استفاده از کد» بزنید و کدتان را وارد کنید."
   },
   "feed": {
     "allCaughtUp": "هر چیزی که روی شما تأثیر دارد را دیده‌اید.",

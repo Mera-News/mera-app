@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "கூகிள் ப்ளேவை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     "redeemCode": "குறியீட்டைப் பயன்படுத்தவும்",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play-யில் வாங்கும்போதே ப்ரோமோ குறியீடுகளைப் பயன்படுத்தலாம். திட்டங்களைக் காண்க என்பதைத் தட்டி, ஒரு திட்டத்தைத் தேர்வுசெய்து, Google திரையில் பணம் செலுத்தும் முறையைத் திறந்து, குறியீட்டை மீட்டெடுக்கவும் என்பதைத் தட்டி உங்கள் குறியீட்டை உள்ளிடவும்."
   },
   "feed": {
     "allCaughtUp": "உங்களைப் பாதிக்கும் அனைத்தையும் பார்த்துவிட்டீர்கள்.",

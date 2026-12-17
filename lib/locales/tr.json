@@ -281,14 +281,14 @@
     "statsSyncStories_zero": "Şimdilik senin için haber yok.",
     "statsSyncStories_one": "Şimdiye kadar senin için {{formatted}} haber var.",
     "statsSyncStories_other": "Şimdiye kadar senin için {{formatted}} haber var.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} yeni haber",
+    "newStoriesPill_other": "{{count}} yeni haber",
+    "newStoriesPillA11y_one": "{{count}} yeni haberi göster",
+    "newStoriesPillA11y_other": "{{count}} yeni haberi göster",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Henüz sizin için haber yok",
+      "stories_one": "Sizin için {{formatted}} haber",
+      "stories_other": "Sizin için {{formatted}} haber",
       "cantReach": "Haberlere şu an ulaşılamıyor"
     }
   },
@@ -1038,7 +1038,7 @@
     "restoreFailedPlayStore": "Google Play'e ulaşılamadı. Tekrar dene.",
     "redeemCode": "Kod kullan",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play, promosyon kodlarını satın alma işlemi sırasında kabul eder. Planları görüntüle'ye dokunun, bir plan seçin, Google ekranında ödeme yöntemini açın, Kodu kullan'a dokunup kodunuzu girin."
   },
   "tabs": {
     "deck": "Akış",

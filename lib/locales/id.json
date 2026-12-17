@@ -267,13 +267,13 @@
     "statsStories_other": "{{formatted}} cerita untuk Anda,",
     "statsSyncStories_zero": "Belum ada cerita untuk Anda.",
     "statsSyncStories_other": "{{formatted}} cerita untuk Anda sejauh ini.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} berita baru",
+    "newStoriesPill_other": "{{count}} berita baru",
+    "newStoriesPillA11y_one": "Tampilkan {{count}} berita baru",
+    "newStoriesPillA11y_other": "Tampilkan {{count}} berita baru",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Belum ada berita untuk Anda",
+      "stories_other": "{{formatted}} berita untuk Anda",
       "cantReach": "Tidak dapat menjangkau berita saat ini"
     }
   },
@@ -1020,7 +1020,7 @@
     "restoreFailedPlayStore": "Tidak bisa menghubungi Google Play. Coba lagi.",
     "redeemCode": "Tukarkan kode",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play menerima kode promo di dalam proses pembelian. Ketuk Lihat paket, pilih paket, buka metode pembayaran di layar Google, ketuk Tukarkan kode, lalu masukkan kode Anda."
   },
   "tabs": {
     "deck": "Umpan",

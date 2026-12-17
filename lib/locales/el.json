@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Δεν ήταν δυνατή η σύνδεση με το Google Play. Δοκίμασε ξανά.",
     "redeemCode": "Εξαργύρωση κωδικού",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Το Google Play δέχεται κωδικούς προσφοράς μέσα στη διαδικασία αγοράς. Πατήστε Προβολή προγραμμάτων, επιλέξτε ένα πρόγραμμα, ανοίξτε τον τρόπο πληρωμής στην οθόνη της Google, πατήστε Εξαργύρωση κωδικού και εισαγάγετε τον κωδικό σας."
   },
   "feed": {
     "allCaughtUp": "Έχεις δει όλα όσα σε επηρεάζουν.",

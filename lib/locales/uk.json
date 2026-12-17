@@ -333,14 +333,14 @@
     "statsSyncStories_few": "{{formatted}} історії для вас поки що.",
     "statsSyncStories_many": "{{formatted}} історій для вас поки що.",
     "statsSyncStories_other": "{{formatted}} історії для вас поки що.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} нова новина",
+    "newStoriesPill_other": "{{count}} нових новин",
+    "newStoriesPillA11y_one": "Показати {{count}} нову новину",
+    "newStoriesPillA11y_other": "Показати {{count}} нових новин",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Для вас поки немає новин",
+      "stories_one": "{{formatted}} новина для вас",
+      "stories_other": "{{formatted}} новин для вас",
       "cantReach": "Не вдається завантажити новини"
     }
   },
@@ -1100,7 +1100,7 @@
     "restoreFailedPlayStore": "Не вдалося зв'язатися з Google Play. Спробуйте ще раз.",
     "redeemCode": "Використати код",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play приймає промокоди під час покупки. Натисніть «Переглянути плани», оберіть план, відкрийте спосіб оплати на екрані Google, натисніть «Активувати код» і введіть свій код."
   },
   "tabs": {
     "deck": "Стрічка",

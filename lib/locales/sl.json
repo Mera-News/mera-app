@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Ni bilo mogoče doseči Google Play. Poskusite znova.",
     "redeemCode": "Unovčite kodo",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play sprejme promocijske kode med nakupom. Tapnite Ogled načrtov, izberite načrt, na zaslonu Googla odprite način plačila, tapnite Unovči kodo in vnesite svojo kodo."
   },
   "feed": {
     "allCaughtUp": "Ste na tekočem z vsem, kar vas zadeva.",

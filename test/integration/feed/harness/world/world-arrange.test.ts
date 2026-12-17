@@ -1,4 +1,4 @@
-import { allCountryOptions, searchCountryOptions, toCountryOptions } from '@/components/custom/world/world-arrange';
+import { allCountryOptions, countryPillLabel, searchCountryOptions, toCountryOptions } from '@/components/custom/world/world-arrange';
 
 describe('toCountryOptions', () => {
     it('maps the server alpha-3 list to alpha-2 options with English names, dropping GLOBAL and unmappable codes', () => {
@@ -37,4 +37,17 @@ describe('searchCountryOptions', () => {
 it('searches and names countries in the app language (pt)', () => {
     const hits = searchCountryOptions('Alemanha', 'pt');
     expect(hits[0]).toEqual({ alpha2: 'DE', name: 'Alemanha' });
+});
+
+describe('countryPillLabel', () => {
+    it("names a country page in the app language, not the English name stored with the scope", () => {
+        expect(countryPillLabel({ countryCodeAlpha3: 'NLD', label: 'Netherlands' }, 'ja')).toBe('オランダ');
+        expect(countryPillLabel({ countryCodeAlpha3: 'PRT', label: 'Portugal' }, 'de')).toBe('Portugal');
+        expect(countryPillLabel({ countryCodeAlpha3: 'DEU', label: 'Germany' }, 'nl')).toBe('Duitsland');
+        expect(countryPillLabel({ countryCodeAlpha3: 'NLD', label: 'Netherlands' }, 'en')).toBe('Netherlands');
+    });
+
+    it('keeps the stored label when the scope has no alpha-3', () => {
+        expect(countryPillLabel({ countryCodeAlpha3: undefined, label: 'Somewhere' }, 'ja')).toBe('Somewhere');
+    });
 });

@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Google Play-სთან კავშირი ვერ დამყარდა. სცადეთ ხელახლა.",
     "redeemCode": "კოდის გააქტიურება",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "პრომო კოდები Google Play-ზე შესყიდვის პროცესში შეგიძლიათ შეიყვანოთ. დააჭირეთ „გეგმების ნახვა“, აირჩიეთ გეგმა, გახსენით გადახდის მეთოდი Google-ის ეკრანზე, დააჭირეთ „კოდის გააქტიურება“ და შეიყვანეთ თქვენი კოდი."
   },
   "feed": {
     "allCaughtUp": "თქვენზე მოქმედი ყველაფერი უკვე ნანახი გაქვთ.",

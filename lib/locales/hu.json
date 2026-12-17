@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Nem sikerült elérni a Google Play-t. Próbáld újra.",
     "redeemCode": "Kód beváltása",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "A Google Play a promóciós kódokat a vásárláson belül fogadja el. Koppints a Csomagok megtekintése gombra, válassz csomagot, nyisd meg a fizetési módot a Google képernyőjén, koppints a Kód beváltása gombra, majd add meg a kódodat."
   },
   "feed": {
     "allCaughtUp": "Mindent láttál, ami érint téged.",

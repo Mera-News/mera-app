@@ -29,6 +29,7 @@ import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
 import WorldTopicPill from './WorldTopicPill';
+import { countryPillLabel } from './world-arrange';
 
 const DEFAULT_WINDOW: ExploreWindowHours = 24;
 
@@ -89,8 +90,8 @@ export function WorldPages() {
         for (const p of pages) if (p.kind === 'publication') requestDisplay(p.pub.rawName);
     }, [pages, requestDisplay]);
     const pageLabel = useCallback(
-        (p: ExplorePage) => (p.kind === 'publication' ? (displayNames[p.pub.rawName] ?? p.pub.rawName) : p.kind === 'world' ? t(PAGE_META.world.labelKey) : p.world.scope.label),
-        [t, displayNames],
+        (p: ExplorePage) => (p.kind === 'publication' ? (displayNames[p.pub.rawName] ?? p.pub.rawName) : p.kind === 'world' ? t(PAGE_META.world.labelKey) : countryPillLabel(p.world.scope, appLanguage)),
+        [t, displayNames, appLanguage],
     );
     const pills: PagePill[] = useMemo(
         () =>

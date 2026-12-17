@@ -333,14 +333,14 @@
     "statsSyncStories_few": "{{formatted}} historie są na razie dla Ciebie.",
     "statsSyncStories_many": "{{formatted}} historii jest na razie dla Ciebie.",
     "statsSyncStories_other": "{{formatted}} historie są na razie dla Ciebie.",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "{{count}} nowy artykuł",
+    "newStoriesPill_other": "{{count}} nowości",
+    "newStoriesPillA11y_one": "Pokaż {{count}} nowy artykuł",
+    "newStoriesPillA11y_other": "Pokaż {{count}} nowości",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_one": "{{formatted}} story for you",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "Na razie brak artykułów dla Ciebie",
+      "stories_one": "{{formatted}} artykuł dla Ciebie",
+      "stories_other": "Artykuły dla Ciebie: {{formatted}}",
       "cantReach": "Nie można teraz połączyć się z wiadomościami"
     }
   },
@@ -1100,7 +1100,7 @@
     "restoreFailedPlayStore": "Nie udało się połączyć z Google Play. Spróbuj ponownie.",
     "redeemCode": "Zrealizuj kod",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Play obsługuje kody promocyjne podczas zakupu. Stuknij Zobacz plany, wybierz plan, otwórz metodę płatności na ekranie Google, stuknij Zrealizuj kod i wpisz swój kod."
   },
   "tabs": {
     "deck": "Strumień",

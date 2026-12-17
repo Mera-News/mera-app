@@ -267,13 +267,13 @@
     "statsStories_other": "{{formatted}}件のストーリーがあなたのために選ばれており、",
     "statsSyncStories_zero": "あなたのためのストーリーはまだありません。",
     "statsSyncStories_other": "今のところ{{formatted}}件のストーリーがあなたのために選ばれています。",
-    "newStoriesPill_one": "{{count}} new story",
-    "newStoriesPill_other": "{{count}} new stories",
-    "newStoriesPillA11y_one": "Show {{count}} new story",
-    "newStoriesPillA11y_other": "Show {{count}} new stories",
+    "newStoriesPill_one": "新着記事 {{count}} 件",
+    "newStoriesPill_other": "新着記事 {{count}} 件",
+    "newStoriesPillA11y_one": "新着記事 {{count}} 件を表示",
+    "newStoriesPillA11y_other": "新着記事 {{count}} 件を表示",
     "bar": {
-      "stories_zero": "No stories for you yet",
-      "stories_other": "{{formatted}} stories for you",
+      "stories_zero": "おすすめの記事はまだありません",
+      "stories_other": "おすすめの記事 {{formatted}} 件",
       "cantReach": "ニュースを取得できません"
     }
   },
@@ -1020,7 +1020,7 @@
     "restoreFailedPlayStore": "Google Play に接続できませんでした。もう一度お試しください。",
     "redeemCode": "コードを使用",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Google Playでは、購入の手続き中にプロモーションコードを入力できます。「プランを表示」をタップしてプランを選び、Googleの画面で支払い方法を開いて「コードを引き換え」をタップし、コードを入力してください。"
   },
   "tabs": {
     "deck": "フィード",

@@ -109,7 +109,7 @@
     "restoreFailedPlayStore": "Nepavyko pasiekti Google Play. Bandykite dar kartą.",
     "redeemCode": "Panaudoti kodą",
     "redeemAndroidTitle": "Redeem a code on Android",
-    "redeemAndroidBody": "Google Play takes promo codes inside the purchase. Tap View plans, choose a plan, open the payment method on Google's screen, tap Redeem code and enter your code."
+    "redeemAndroidBody": "Promo kodus Google Play priima pirkimo metu. Palieskite Žiūrėti planus, pasirinkite planą, atidarykite mokėjimo būdą Google ekrane, palieskite Įvesti kodą ir įveskite savo kodą."
   },
   "feed": {
     "allCaughtUp": "Viskas, kas jus paveikia, jau peržiūrėta.",
