@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Voer leesgeskiedenis uit",
-    "exportHistoryDescription": "Laaste 30 dae as JSON: artikels, publikasies, en gemiddelde tyd van publikasie tot lees",
     "exportHistorySubject": "My Mera-leesgeskiedenis (JSON)",
-    "exporting": "Voer uit…",
     "exportHistoryEmptyTitle": "Niks om uit te voer nie, nog",
     "exportHistoryEmptyDescription": "Jy het die afgelope 30 dae geen artikels gelees nie.",
     "factsModalDescription": "Maak die feite wat jy bygevoeg het en die onderwerpe wat daaruit gegenereer is skoon. Plekke wat saam met jou feite gestoor is, gaan ook. Plekke wat jy self bygevoeg het, bly. Jou feite word op hierdie toestel gestoor, nie op Mera se bedieners nie. Onderwerpfrases word gestuur wanneer jy nuus haal en op ons bedieners gekas sonder 'n gebruikers-ID, so niks daar hou aan dat hulle joune was nie. Jou artikelvoer word ook skoongemaak, omdat dit uit hierdie onderwerpe gebou is.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} aangepas",
       "adjusted_other": "{{count}} aangepas",
       "changes": "Veranderinge aan jou profiel",
-      "subtitle": "Wat Mera van jou weet. Dit bly op hierdie foon.",
       "topicCount_one": "{{count}} onderwerp",
       "topicCount_other": "{{count}} onderwerpe"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Ontwikkelaarmodus aan",
       "groupGeneral": "Algemeen",
       "groupPrivacy": "Privaatheid en sekuriteit",
-      "observabilityHint": "Wat die databasis op die toestel bevat, vir ontfouting",
       "off": "Af",
       "on": "Aan",
       "onThisPhone": "Op hierdie foon",

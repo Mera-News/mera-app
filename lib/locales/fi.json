@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Vie lukuhistoria",
-    "exportHistoryDescription": "Viimeiset 30 päivää JSON-muodossa: artikkelit, julkaisut ja keskimääräinen aika julkaisusta lukemiseen",
     "exportHistorySubject": "Meran lukuhistoriani (JSON)",
-    "exporting": "Viedään…",
     "exportHistoryEmptyTitle": "Ei vietävää vielä",
     "exportHistoryEmptyDescription": "Et ole lukenut yhtään artikkelia viimeisen 30 päivän aikana.",
     "factsModalDescription": "Tyhjentää lisäämäsi faktat ja niistä luodut aiheet. Faktoihisi tallennetut paikat poistuvat myös. Itse lisäämäsi paikat jäävät. Faktasi tallennetaan tälle laitteelle, eivät Meran palvelimille. Aihelauseet lähetetään uutisia haettaessa ja tallennetaan palvelimillemme ilman käyttäjätunnusta, joten niistä ei voi päätellä, että ne olivat sinun. Myös uutissyötteesi tyhjennetään, koska se rakentuu näistä aiheista.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} muokattu",
       "adjusted_other": "{{count}} muokattua",
       "changes": "Muutokset profiiliisi",
-      "subtitle": "Mitä Mera tietää sinusta. Tiedot pysyvät tässä puhelimessa.",
       "topicCount_one": "{{count}} aihe",
       "topicCount_other": "{{count}} aihetta"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Kehittäjätila päällä",
       "groupGeneral": "Yleiset",
       "groupPrivacy": "Yksityisyys ja turvallisuus",
-      "observabilityHint": "Mitä laitteen tietokanta sisältää, vianetsintään",
       "off": "Pois",
       "on": "Päällä",
       "onThisPhone": "Tässä puhelimessa",

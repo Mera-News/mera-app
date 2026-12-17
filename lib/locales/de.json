@@ -628,9 +628,7 @@
     "errorDescription": "Daten konnten nicht gelöscht werden. Versuche es erneut.",
     "factsModalDescription": "Löscht die von dir hinzugefügten Fakten und die daraus erzeugten Themen. Auch die mit deinen Fakten gespeicherten Orte werden gelöscht. Orte, die du selbst hinzugefügt hast, bleiben. Deine Fakten sind auf diesem Gerät gespeichert, nicht auf den Servern von Mera. Themenphrasen werden beim Abruf von Nachrichten gesendet und auf unseren Servern ohne Nutzerkennung zwischengespeichert. Dort ist also nirgends festgehalten, dass sie von dir kamen. Dein Artikel-Feed wird ebenfalls geleert, da er auf diesen Themen beruht.",
     "exportHistoryTitle": "Leseverlauf exportieren",
-    "exportHistoryDescription": "Letzte 30 Tage als JSON: Artikel, Veröffentlichungen und durchschnittliche Zeit von Veröffentlichung bis Lesedatum",
     "exportHistorySubject": "Mein Mera-Leseverlauf (JSON)",
-    "exporting": "Wird exportiert...",
     "exportHistoryEmptyTitle": "Noch nichts zum Exportieren",
     "exportHistoryEmptyDescription": "Du hast in den letzten 30 Tagen keine Artikel gelesen.",
     "keeps": {
@@ -3112,7 +3110,6 @@
       "adjusted_one": "{{count}} angepasst",
       "adjusted_other": "{{count}} angepasst",
       "changes": "Änderungen an deinem Profil",
-      "subtitle": "Was Mera über dich weiß. Es bleibt auf diesem Telefon.",
       "topicCount_one": "{{count}} Thema",
       "topicCount_other": "{{count}} Themen"
     },
@@ -3139,7 +3136,6 @@
       "developerOn": "Entwicklermodus an",
       "groupGeneral": "Allgemein",
       "groupPrivacy": "Datenschutz und Sicherheit",
-      "observabilityHint": "Was die Datenbank auf dem Gerät enthält, zur Fehlersuche",
       "off": "Aus",
       "on": "An",
       "onThisPhone": "Auf diesem Telefon",

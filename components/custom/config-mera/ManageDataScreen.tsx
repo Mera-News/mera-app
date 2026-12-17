@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, View } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useExportHistory } from './use-export-history';
+import logger from '@/lib/logger';
 import { clearFeedCacheAndResync } from './clear-feed-cache';
 import { clearReadingHistory } from './clear-reading-history';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
@@ -35,8 +35,9 @@ interface ManageDataScreenProps {
 
 /**
  * Settings > Your data (FinalSettings #15): Backup as one row to its own
- * screen, then look at it and take it (What Mera keeps, Export reading
- * history), then Delete (Clear profile, Clear reading history). Delete account
+ * screen, then what Mera keeps (the card and What's on this phone), then Delete
+ * (Clear profile, Clear feed cache, Clear reading history). Export reading
+ * history is a Developer row in Settings. Delete account
  * sits above Log out in Settings (`use-delete-account.tsx`). No "Clear article
  * cache" (it clears itself) and no "Wipe all" (owner Y10).
  */
@@ -47,7 +48,7 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
     const endClearance = useListEndClearance();
     const { t } = useTranslation();
     const [isProcessing, setIsProcessing] = useState(false);
-    const { exporting, exportHistory } = useExportHistory('ManageDataScreen');
+    const [clearingFeed, setClearingFeed] = useState(false);
 
     // The Backup screen's own rule (provider, confirmed code, key), re-read on
     // focus so a change made there shows on return. Null until read: no value.
@@ -113,6 +114,29 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
         [deleteTables, t],
     );
 
+    // Its own busy flag, so the Clear profile spinner does not light this row.
+    const clearFeedCache = useCallback(async () => {
+        const ok = await showDialog({
+            title: t('manageData.clearFeedCacheTitle'),
+            body: t('manageData.clearFeedCacheBody'),
+            confirmLabel: t('common.delete'),
+            cancelLabel: t('common.cancel'),
+            destructive: true,
+        });
+        if (!ok) return;
+        setClearingFeed(true);
+        try {
+            coldstartTimeline.arm('cache-clear:feed');
+            await clearFeedCacheAndResync();
+            toastManager.showSuccess(t('manageData.feedCacheClearedTitle'), t('manageData.feedCacheClearedBody'));
+        } catch (err) {
+            logger.captureException(err, { tags: { component: 'ManageDataScreen', method: 'clearFeedCache' } });
+            toastManager.showError(t('manageData.errorTitle'), t('manageData.errorDescription'));
+        } finally {
+            setClearingFeed(false);
+        }
+    }, [t]);
+
     return (
         <View style={{ flex: 1, backgroundColor: colors.base }}>
             <View style={{ paddingTop: insets.top }}>
@@ -140,12 +164,11 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
                 <WhatMeraKeepsCard />
                 <Group>
                     <Row
-                        testID="manage-data-export"
-                        leadingIcon="ios-share"
-                        title={t('manageData.exportHistoryTitle')}
-                        subtitle={t('manageData.exportHint')}
-                        trailing={exporting ? <Spinner size="small" /> : null}
-                        onPress={() => void exportHistory()}
+                        testID="manage-data-on-phone"
+                        leadingIcon="storage"
+                        title={t('observability.title')}
+                        subtitle={t('manageData.onPhoneHint')}
+                        onPress={() => router.push('/logged-in/preferences/observability' as Href)}
                     />
                 </Group>
 
@@ -158,6 +181,14 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
                         subtitle={t('manageData.clearProfileHint')}
                         trailing={isProcessing ? <Spinner size="small" /> : null}
                         onPress={() => void clear('factsTopics')}
+                    />
+                    <Row
+                        testID="manage-data-clear-feed-cache"
+                        leadingIcon="delete-sweep"
+                        title={t('manageData.clearFeedCacheTitle')}
+                        subtitle={t('manageData.clearFeedCacheHint')}
+                        trailing={clearingFeed ? <Spinner size="small" /> : null}
+                        onPress={() => void clearFeedCache()}
                     />
                     <Row
                         testID="manage-data-clear-history"

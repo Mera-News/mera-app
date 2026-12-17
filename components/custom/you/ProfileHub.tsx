@@ -8,8 +8,10 @@ import { sentenceCase } from '@/components/custom/facts/sentence-case';
 import { composeLocationLabel, roleMeta } from '@/components/custom/locations/location-display';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import { useAdjustedSources } from '@/components/custom/publication-preferences/use-adjusted-sources';
+import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import { Text } from '@/components/ui/text';
-import { View } from 'react-native';
+import { MaterialIcons } from '@expo/vector-icons';
+import { Pressable, View } from 'react-native';
 import { authClient } from '@/lib/auth-client';
 import type { Fact } from '@/lib/mera-protocol-toolkit/types';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
@@ -20,7 +22,7 @@ import { router, type Href } from 'expo-router';
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Animated from 'react-native-reanimated';
-import { Badge, Group, GroupLabel, Help, Row, ViewAll } from './rows';
+import { Badge, Group, GroupLabel, Row, ViewAll } from './rows';
 import { useActiveTopicTexts, useHubFacts, useHubPlaces } from './use-hub-data';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
@@ -30,16 +32,33 @@ import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 type ProfileScreen = 'facts' | 'locations' | 'sources' | 'activity';
 const openProfileScreen = (screen: ProfileScreen) => router.push(`/logged-in/app_container/feed/${screen}` as Href);
 
-/** A section label with its count on the right. */
-const SectionLabel: React.FC<{ readonly title: string; readonly count?: number }> = ({ title, count }) => {
+/** A section label with its count, or an action, on the right. */
+const SectionLabel: React.FC<{ readonly title: string; readonly count?: number; readonly action?: React.ReactNode }> = ({ title, count, action }) => {
     const colors = useColors();
     return (
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <GroupLabel>{title}</GroupLabel>
-            {count ? (
+            {action ?? (count ? (
                 <Text style={{ color: colors.ink3, fontSize: 13, lineHeight: 18, marginTop: 14, marginBottom: 6, marginStart: 4, marginEnd: 16 }}>{count}</Text>
-            ) : null}
+            ) : null)}
         </View>
+    );
+};
+
+/** "+ Add a fact" on the Facts label: opens the Add a fact sheet. */
+const AddFactLink: React.FC = () => {
+    const { t } = useTranslation();
+    const colors = useColors();
+    return (
+        <Pressable
+            testID="profile-facts-add"
+            accessibilityRole="button"
+            onPress={openAddFactSheet}
+            style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4, marginEnd: 12 }}
+        >
+            <MaterialIcons name="add" size={18} color={colors.accentText} />
+            <Text style={{ color: colors.accentText, fontSize: 15, lineHeight: 21, fontWeight: '600' }}>{t('facts.addFact')}</Text>
+        </Pressable>
     );
 };
 
@@ -69,9 +88,9 @@ interface ProfileHubProps {
 }
 
 /**
- * You > Profile: what Mera knows about you, a few of each with View all.
+ * For you > Profile: what Mera knows about you, a few of each with View all.
  * Facts and Places always render (their empty lines say how they fill).
- * Tidy-up suggestions are cards in Feed > Notifications, not here.
+ * Tidy-up suggestions are cards in Library > Inbox, not here.
  *
  * No name, monogram or greeting (Mera never knows the name). With no facts the
  * Facts card shows an example profile (owner); a tap on it opens the chat.
@@ -116,10 +135,9 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{ paddingTop: header.headerHeight + PAGE_CONTENT_GAP, paddingHorizontal: PAGE_SIDE_INSET, paddingBottom: endClearance, gap: 10 }}
         >
-            <Help>{t('you.profile.subtitle')}</Help>
             {userPersona?.blockedByLlm ? <BlockedBanner reason={userPersona.blockedByLlmReason} /> : null}
 
-            <SectionLabel title={t('you.profile.facts')} count={facts?.length} />
+            <SectionLabel title={t('you.profile.facts')} action={<AddFactLink />} />
             <Group card testID="profile-card-facts">
                 {facts && facts.length === 0 ? (
                     <Row testID="profile-facts-empty" title={t('you.profile.factsEmpty')} titleColor={colors.ink2} />

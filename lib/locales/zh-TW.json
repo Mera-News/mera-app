@@ -611,9 +611,7 @@
     "errorDescription": "資料刪除失敗，請再試一次。",
     "factsModalDescription": "清除你新增的事實以及由此產生的主題。與事實一併儲存的地點也會清除。你手動新增的地點會保留。你的事實儲存在這支裝置上，而不是梅拉的伺服器。主題短語會在你取得新聞時送出，並在我們的伺服器上快取，不附帶使用者 ID，因此那裡沒有任何紀錄顯示它們屬於你。你的文章列表也會一併清空，因為它由這些主題建立。",
     "exportHistoryTitle": "匯出閱讀歷史",
-    "exportHistoryDescription": "過去30天的JSON：文章、出版商和發佈後到閱讀的平均時間",
     "exportHistorySubject": "我的梅拉閱讀紀錄（JSON）",
-    "exporting": "匯出中……",
     "exportHistoryEmptyTitle": "尚未有匯出內容",
     "exportHistoryEmptyDescription": "你過去30天內還未閱讀任何文章。",
     "keeps": {
@@ -3086,7 +3084,6 @@
       "adjusted_one": "已調整 {{count}} 項",
       "adjusted_other": "已調整 {{count}} 項",
       "changes": "個人資料的變更",
-      "subtitle": "梅拉對你的了解。資料只保存在這支手機上。",
       "topicCount_one": "{{count}} 個主題",
       "topicCount_other": "{{count}} 個主題"
     },
@@ -3113,7 +3110,6 @@
       "developerOn": "開發者模式已開啟",
       "groupGeneral": "一般",
       "groupPrivacy": "隱私與安全",
-      "observabilityHint": "裝置端資料庫保存的內容，用於除錯",
       "off": "關",
       "on": "開",
       "onThisPhone": "在這支手機上",

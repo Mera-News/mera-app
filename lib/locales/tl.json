@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "I-export ang kasaysayan ng pagbasa",
-    "exportHistoryDescription": "Huling 30 araw bilang JSON: mga artikulo, publikasyon, at average na oras mula sa paglathala hanggang sa pagbasa",
     "exportHistorySubject": "Kasaysayan ng pagbasa ko sa Mera (JSON)",
-    "exporting": "Ine-export…",
     "exportHistoryEmptyTitle": "Wala pang made-export",
     "exportHistoryEmptyDescription": "Wala kang nabasang artikulo sa nakalipas na 30 araw.",
     "factsModalDescription": "Buburahin nito ang mga katotohanang idinagdag mo at ang mga paksang nabuo mula sa mga ito. Mabubura rin ang mga lugar na na-save kasama ng iyong mga katotohanan. Mananatili ang mga lugar na idinagdag mo nang manu-mano. Nakaimbak sa device na ito ang iyong mga katotohanan, hindi sa mga server ng Mera. Ipinapadala ang mga parirala ng paksa kapag kumukuha ng balita at naka-cache ang mga ito sa aming mga server nang walang user ID, kaya walang nagtatala roon na sa iyo ang mga ito. Mabubura rin ang iyong feed ng artikulo, dahil nabuo ito mula sa mga paksang ito.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} ang naayos",
       "adjusted_other": "{{count}} ang naayos",
       "changes": "Mga pagbabago sa profile mo",
-      "subtitle": "Ang alam ni Mera tungkol sa iyo. Nananatili ito sa telepono mo.",
       "topicCount_one": "{{count}} paksa",
       "topicCount_other": "{{count}} na paksa"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Naka-on ang developer mode",
       "groupGeneral": "Pangkalahatan",
       "groupPrivacy": "Privacy at seguridad",
-      "observabilityHint": "Ano ang laman ng database sa telepono, para sa debugging",
       "off": "Naka-off",
       "on": "On",
       "onThisPhone": "Sa telepono na ito",

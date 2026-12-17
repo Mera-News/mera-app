@@ -1024,9 +1024,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Izvezi povijest čitanja",
-    "exportHistoryDescription": "Zadnjih 30 dana u JSON formatu: članci, izdavači i prosječno vrijeme od objave do čitanja",
     "exportHistorySubject": "Moja povijest čitanja u aplikaciji Mera (JSON)",
-    "exporting": "Izvozim…",
     "exportHistoryEmptyTitle": "Još nema što izvesti",
     "exportHistoryEmptyDescription": "U zadnjih 30 dana nisi pročitao nijedan članak.",
     "factsModalDescription": "Briše činjenice koje si dodao i teme generirane iz njih. Mjesta spremljena uz tvoje činjenice također se brišu. Mjesta koja si ručno dodao ostaju. Tvoje činjenice pohranjene su na ovom uređaju, a ne na poslužiteljima aplikacije Mera. Fraze tema šalju se kad dohvaćaš vijesti i pohranjuju se na našim poslužiteljima bez korisničkog ID-a, pa ništa tamo ne bilježi da su bile tvoje. Tvoj feed članaka također se briše jer se gradi upravo od tih tema.",
@@ -3182,7 +3180,6 @@
       "adjusted_few": "{{count}} prilagođena",
       "adjusted_other": "{{count}} prilagođenih",
       "changes": "Promjene vašeg profila",
-      "subtitle": "Što Mera zna o vama. Čuva se na ovom telefonu.",
       "topicCount_one": "{{count}} tema",
       "topicCount_few": "{{count}} teme",
       "topicCount_other": "{{count}} tema"
@@ -3210,7 +3207,6 @@
       "developerOn": "Način za programere uključen",
       "groupGeneral": "Općenito",
       "groupPrivacy": "Privatnost i sigurnost",
-      "observabilityHint": "Što sadrži baza podataka na uređaju, za otklanjanje grešaka",
       "off": "Isključeno",
       "on": "Uključeno",
       "onThisPhone": "Na ovom telefonu",

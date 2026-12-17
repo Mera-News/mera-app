@@ -114,6 +114,16 @@ export function buildTaggedSources(
     return { publications, scopes };
 }
 
+/** The Publications page's filter chips. Subscribed counts as Preferred (it implies it). */
+export type SourceFilter = 'all' | 'preferred' | 'notPreferred' | 'subscribed';
+
+export function filterTagged(pubs: readonly TaggedPublication[], filter: SourceFilter): TaggedPublication[] {
+    if (filter === 'all') return [...pubs];
+    if (filter === 'preferred') return pubs.filter((p) => p.kind === 'boost' || p.subscribed);
+    if (filter === 'notPreferred') return pubs.filter((p) => p.kind === 'mute');
+    return pubs.filter((p) => p.subscribed);
+}
+
 export function useAdjustedSources(): {
     readonly publications: readonly TaggedPublication[];
     readonly scopes: readonly AdjustedSource[];

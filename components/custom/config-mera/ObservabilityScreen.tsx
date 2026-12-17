@@ -303,10 +303,6 @@ const ObservabilityScreen: React.FC<ObservabilityScreenProps> = ({ onBack }) => 
         loadingDb,
         handleCopy,
         copied,
-        isExportingHistory,
-        handleExportHistory,
-        isClearingFeed,
-        handleClearFeedCache,
         articleCount,
         relevantArticleCount,
         relevantPct,
@@ -430,49 +426,6 @@ const ObservabilityScreen: React.FC<ObservabilityScreenProps> = ({ onBack }) => 
                         {t('observability.noteFooter')}
                     </Text>
                 </Box>
-
-                {/* Export reading history — moved here from Manage Data. A
-                    labelled row rather than a third header icon next to
-                    handleCopy's share button above: this action needs its
-                    description ("last 30 days as JSON…") to not look like an
-                    unexplained duplicate of that button. */}
-                <Pressable
-                    testID="observability-export-history"
-                    className="flex-row items-center py-3 px-3 mb-2 border border-line rounded-xl bg-surface"
-                    onPress={() => void handleExportHistory()}
-                    disabled={isExportingHistory}
-                >
-                    <MaterialIcons name="ios-share" size={18} color={colors.info} />
-                    <VStack className="ml-3 flex-1">
-                        <Text size="sm" className="text-accent-text">
-                            {isExportingHistory ? t('manageData.exporting') : t('manageData.exportHistoryTitle')}
-                        </Text>
-                        <Text size="xs" className="text-ink-3 mt-0.5">
-                            {t('manageData.exportHistoryDescription')}
-                        </Text>
-                    </VStack>
-                </Pressable>
-
-                {/* Clear feed cache: re-fetch and re-score everything (developer tool, English). */}
-                <Pressable
-                    testID="observability-clear-feed-cache"
-                    className="flex-row items-center py-3 px-3 mb-2 border border-line rounded-xl bg-surface"
-                    onPress={() => void handleClearFeedCache()}
-                    disabled={isClearingFeed}
-                    accessibilityRole="button"
-                    accessibilityLabel={isClearingFeed ? 'Clearing feed cache' : 'Clear feed cache'}
-                    accessibilityState={{ disabled: isClearingFeed }}
-                >
-                    <MaterialIcons name="delete-sweep" size={18} color={colors.negative} />
-                    <VStack className="ml-3 flex-1">
-                        <Text size="sm" className="text-ink">
-                            {isClearingFeed ? 'Clearing feed cache' : 'Clear feed cache'}
-                        </Text>
-                        <Text size="xs" className="text-ink-3 mt-0.5">
-                            Deletes downloaded articles, scores and notes, then fetches and scores again
-                        </Text>
-                    </VStack>
-                </Pressable>
 
                 {/* Top metric cards */}
                 <HStack space="sm" className="mb-2">

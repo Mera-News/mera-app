@@ -1024,9 +1024,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Exporta l'historial de lectura",
-    "exportHistoryDescription": "Últims 30 dies en JSON: articles, publicacions i temps mitjà des de la publicació fins a la lectura",
     "exportHistorySubject": "El meu historial de lectura de Mera (JSON)",
-    "exporting": "Exportant…",
     "exportHistoryEmptyTitle": "Encara no hi ha res per exportar",
     "exportHistoryEmptyDescription": "No has llegit cap article en els últims 30 dies.",
     "factsModalDescription": "Esborra els fets que has afegit i els temes generats a partir d'ells. També s'esborren els llocs guardats amb els teus fets. Els llocs que has afegit manualment es mantenen. Els teus fets s'emmagatzemen en aquest dispositiu, no als servidors de Mera. Les frases dels temes s'envien quan obtens notícies i es guarden als nostres servidors sense cap ID d'usuari, de manera que no hi ha res que indiqui que eren teus. El feed d'articles també s'esborra, perquè es construeix a partir d'aquests temes.",
@@ -3182,7 +3180,6 @@
       "adjusted_many": "{{count}} d'ajustades",
       "adjusted_other": "{{count}} ajustades",
       "changes": "Canvis al teu perfil",
-      "subtitle": "El que Mera sap de tu. Es queda en aquest telèfon.",
       "topicCount_one": "{{count}} tema",
       "topicCount_many": "{{count}} de temes",
       "topicCount_other": "{{count}} temes"
@@ -3210,7 +3207,6 @@
       "developerOn": "Mode desenvolupador activat",
       "groupGeneral": "General",
       "groupPrivacy": "Privadesa i seguretat",
-      "observabilityHint": "El que conté la base de dades del dispositiu, per depurar",
       "off": "Desactivat",
       "on": "Activat",
       "onThisPhone": "En aquest telèfon",

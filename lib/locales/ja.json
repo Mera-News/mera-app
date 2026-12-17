@@ -611,9 +611,7 @@
     "errorDescription": "データの削除に失敗しました。もう一度お試しください。",
     "factsModalDescription": "追加したファクトと、そこから生成されたトピックを消去します。ファクトと一緒に保存された場所も消去されます。自分で追加した場所は残ります。ファクトはこの端末に保存されていて、メラのサーバーにはありません。トピックのフレーズはニュース取得時に送信され、ユーザーIDを付けずに当社サーバーでキャッシュされます。そのため、それがあなたのものだったという記録はどこにも残りません。記事フィードもこれらのトピックから作られているため、一緒に消去されます。",
     "exportHistoryTitle": "読書履歴をエクスポート",
-    "exportHistoryDescription": "過去30日をJSON: 記事、出版、平均発行から読むまでの時間",
     "exportHistorySubject": "私のメラ読書履歴（JSON）",
-    "exporting": "エクスポート中…",
     "exportHistoryEmptyTitle": "まだエクスポートするものがありません",
     "exportHistoryEmptyDescription": "過去30日間に記事を読んでいません。",
     "keeps": {
@@ -3086,7 +3084,6 @@
       "adjusted_one": "{{count}}件を調整済み",
       "adjusted_other": "{{count}}件を調整済み",
       "changes": "プロフィールの変更",
-      "subtitle": "メラがあなたについて知っていること。この電話に残ります。",
       "topicCount_one": "トピック{{count}}件",
       "topicCount_other": "トピック{{count}}件"
     },
@@ -3113,7 +3110,6 @@
       "developerOn": "開発者モードはオン",
       "groupGeneral": "一般",
       "groupPrivacy": "プライバシーとセキュリティ",
-      "observabilityHint": "オンデバイスデータベースの内容です。デバッグ用です。",
       "off": "オフ",
       "on": "オン",
       "onThisPhone": "この電話上",

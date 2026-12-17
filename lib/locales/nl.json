@@ -628,9 +628,7 @@
     "errorDescription": "Gegevens verwijderen mislukt. Probeer het opnieuw.",
     "factsModalDescription": "Wist de feiten die je hebt toegevoegd en de onderwerpen die daaruit zijn ontstaan. Plaatsen die met je feiten zijn opgeslagen, worden ook gewist. Plaatsen die je zelf hebt toegevoegd, blijven staan. Je feiten staan op dit apparaat, niet op de servers van Mera. Onderwerpsfrasen worden verstuurd wanneer je nieuws ophaalt en op onze servers gecachet zonder gebruikers-ID, dus daar staat nergens vastgelegd dat ze van jou kwamen. Je artikelfeed wordt ook gewist, omdat die op deze onderwerpen is gebouwd.",
     "exportHistoryTitle": "Leesgeschiedenis exporteren",
-    "exportHistoryDescription": "Afgelopen 30 dagen als JSON: artikelen, publicaties en gemiddelde tijd van publicatie tot lezen",
     "exportHistorySubject": "Mijn Mera-leesgeschiedenis (JSON)",
-    "exporting": "Exporteren...",
     "exportHistoryEmptyTitle": "Nog niets te exporteren",
     "exportHistoryEmptyDescription": "Je hebt de afgelopen 30 dagen geen artikelen gelezen.",
     "keeps": {
@@ -3112,7 +3110,6 @@
       "adjusted_one": "{{count}} aangepast",
       "adjusted_other": "{{count}} aangepast",
       "changes": "Wijzigingen in je profiel",
-      "subtitle": "Wat Mera over je weet. Het blijft op deze telefoon.",
       "topicCount_one": "{{count}} onderwerp",
       "topicCount_other": "{{count}} onderwerpen"
     },
@@ -3139,7 +3136,6 @@
       "developerOn": "Ontwikkelaarsmodus aan",
       "groupGeneral": "Algemeen",
       "groupPrivacy": "Privacy en beveiliging",
-      "observabilityHint": "Wat de database op het apparaat bevat, voor foutopsporing",
       "off": "Uit",
       "on": "Aan",
       "onThisPhone": "Op deze telefoon",

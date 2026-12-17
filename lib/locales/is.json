@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Flytja út lestrarsögu",
-    "exportHistoryDescription": "Síðustu 30 dagar sem JSON: greinar, útgefendur og meðaltími frá birtingu til lestrar",
     "exportHistorySubject": "Lestrarsagan mín í Mera (JSON)",
-    "exporting": "Flyt út…",
     "exportHistoryEmptyTitle": "Ekkert til að flytja út enn",
     "exportHistoryEmptyDescription": "Þú hefur ekki lesið neinar greinar síðustu 30 daga.",
     "factsModalDescription": "Eyðir staðreyndunum sem þú hefur bætt við og umfjöllunarefnunum sem búin eru til úr þeim. Staðir sem vistaðir eru með staðreyndunum fara líka. Staðir sem þú bættir við handvirkt haldast. Staðreyndirnar þínar eru geymdar í þessu tæki, ekki á netþjónum Mera. Efnisorð eru send þegar þú sækir fréttir og geymd á okkar netþjónum án notandaauðkennis, svo ekkert þar skráir að þau hafi verið þín. Straumurinn þinn af greinum er líka eytt, því hann er byggður á þessum efnisorðum.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} stillt",
       "adjusted_other": "{{count}} stilltar",
       "changes": "Breytingar á prófílnum þínum",
-      "subtitle": "Það sem Mera veit um þig. Það er geymt í þessum síma.",
       "topicCount_one": "{{count}} efni",
       "topicCount_other": "{{count}} efni"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Forritarahamur kveikt",
       "groupGeneral": "Almennt",
       "groupPrivacy": "Friðhelgi og öryggi",
-      "observabilityHint": "Það sem gagnagrunnurinn í símanum geymir, til villuleitar",
       "off": "Slökkt",
       "on": "Kveikt",
       "onThisPhone": "Í þessum síma",

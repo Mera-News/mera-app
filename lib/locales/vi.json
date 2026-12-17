@@ -613,9 +613,7 @@
     "errorDescription": "Không thể xóa dữ liệu. Vui lòng thử lại.",
     "factsModalDescription": "Xóa các dữ kiện bạn đã thêm và những chủ đề sinh ra từ đó. Các địa điểm được lưu cùng dữ kiện của bạn cũng bị xóa. Những địa điểm bạn tự thêm vẫn được giữ lại. Dữ kiện của bạn được lưu trên thiết bị này, không phải trên máy chủ của Mera. Các cụm chủ đề được gửi khi bạn lấy tin và được lưu đệm trên máy chủ của chúng tôi mà không gắn ID người dùng, nên ở đó không có gì ghi lại rằng chúng là của bạn. Nguồn cấp bài viết của bạn cũng bị xóa, vì nó được dựng từ các chủ đề này.",
     "exportHistoryTitle": "Xuất lịch sử đọc",
-    "exportHistoryDescription": "30 ngày cuối cùng dưới dạng JSON: bài viết, ấn phẩm và thời gian trung bình từ xuất bản đến đọc",
     "exportHistorySubject": "Lịch sử đọc Mera của tôi (JSON)",
-    "exporting": "Đang xuất...",
     "exportHistoryEmptyTitle": "Không có gì để xuất cho đến nay",
     "exportHistoryEmptyDescription": "Bạn chưa đọc bất kỳ bài viết nào trong 30 ngày qua.",
     "keeps": {
@@ -3088,7 +3086,6 @@
       "adjusted_one": "{{count}} đã điều chỉnh",
       "adjusted_other": "{{count}} đã điều chỉnh",
       "changes": "Thay đổi đối với hồ sơ của bạn",
-      "subtitle": "Những gì Mera biết về bạn. Thông tin này được lưu trên điện thoại này.",
       "topicCount_one": "{{count}} chủ đề",
       "topicCount_other": "{{count}} chủ đề"
     },
@@ -3115,7 +3112,6 @@
       "developerOn": "Chế độ nhà phát triển đang bật",
       "groupGeneral": "Chung",
       "groupPrivacy": "Quyền riêng tư và bảo mật",
-      "observabilityHint": "Những gì cơ sở dữ liệu trên thiết bị đang giữ, để gỡ lỗi",
       "off": "Tắt",
       "on": "Bật",
       "onThisPhone": "Trên điện thoại này",

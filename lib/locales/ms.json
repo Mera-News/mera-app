@@ -954,9 +954,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Eksport sejarah bacaan",
-    "exportHistoryDescription": "30 hari terakhir dalam format JSON: artikel, penerbitan, dan purata masa dari penerbitan hingga dibaca",
     "exportHistorySubject": "Sejarah bacaan Mera saya (JSON)",
-    "exporting": "Mengeksport…",
     "exportHistoryEmptyTitle": "Tiada apa untuk dieksport lagi",
     "exportHistoryEmptyDescription": "Anda tidak membaca sebarang artikel dalam 30 hari terakhir.",
     "factsModalDescription": "Memadam fakta yang anda tambah dan topik yang dijana daripadanya. Tempat yang disimpan bersama fakta anda turut dipadam. Tempat yang anda tambah secara manual kekal. Fakta anda disimpan pada peranti ini, bukan pada pelayan Mera. Frasa topik dihantar apabila anda mendapatkan berita dan disimpan dalam cache pada pelayan kami tanpa ID pengguna, jadi tiada rekod di situ yang menunjukkan ia milik anda. Suapan artikel anda turut dipadam kerana ia dibina daripada topik ini.",
@@ -3036,7 +3034,6 @@
       "sourcesEmpty": "Tiada yang diselaraskan. Mera melayan setiap penerbitan dengan cara yang sama.",
       "adjusted_other": "{{count}} diselaraskan",
       "changes": "Perubahan pada profil anda",
-      "subtitle": "Apa yang Mera tahu tentang anda. Ia disimpan pada telefon ini.",
       "topicCount_other": "{{count}} topik"
     },
     "sources": {
@@ -3062,7 +3059,6 @@
       "developerOn": "Mod pembangun dihidupkan",
       "groupGeneral": "Umum",
       "groupPrivacy": "Privasi dan keselamatan",
-      "observabilityHint": "Apa yang ada dalam pangkalan data peranti, untuk penyahpepijatan",
       "off": "Mati",
       "on": "Hidup",
       "onThisPhone": "Pada telefon ini",

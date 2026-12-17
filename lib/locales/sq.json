@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Eksporto historikun e leximit",
-    "exportHistoryDescription": "30 ditët e fundit në JSON: artikujt, botuesit dhe koha mesatare nga publikimi deri te leximi",
     "exportHistorySubject": "Historiku im i leximit në Mera (JSON)",
-    "exporting": "Duke eksportuar…",
     "exportHistoryEmptyTitle": "Ende nuk ka asgjë për eksportim",
     "exportHistoryEmptyDescription": "Nuk ke lexuar asnjë artikull në 30 ditët e fundit.",
     "factsModalDescription": "Fshin faktet që ke shtuar dhe temat e krijuara prej tyre. Vendet e ruajtura me faktet tua fshihen gjithashtu. Vendet që ke shtuar vetë mbeten. Faktet ruhen në këtë pajisje, jo në serverat e Mera. Frazat e temave dërgohen kur merr lajmet dhe ruhen në serverat tanë pa ID përdoruesi, kështu që asgjë atje nuk tregon se ishin tuajat. Edhe feedi i artikujve fshihet, sepse ndërtohet nga këto tema.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} i rregulluar",
       "adjusted_other": "{{count}} të rregulluar",
       "changes": "Ndryshimet në profilin tënd",
-      "subtitle": "Ç'di Mera për ty. Ruhet në këtë telefon.",
       "topicCount_one": "{{count}} temë",
       "topicCount_other": "{{count}} tema"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Modaliteti i zhvilluesit aktiv",
       "groupGeneral": "Të përgjithshme",
       "groupPrivacy": "Privatësia dhe siguria",
-      "observabilityHint": "Çfarë mban baza e të dhënave në pajisje, për diagnostikim",
       "off": "Joaktiv",
       "on": "Aktiv",
       "onThisPhone": "Në këtë telefon",

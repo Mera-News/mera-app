@@ -12,15 +12,22 @@ import { useColors } from '@/lib/theme/tokens';
 import { getNativeLanguageName } from '@/lib/translation-service';
 import { getAppVersion, getGitCommit } from '@/lib/version';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
-import { router, useFocusEffect, useRouter, type Href } from 'expo-router';
-import React from 'react';
+import { useFocusEffect, useRouter, type Href } from 'expo-router';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, View } from 'react-native';
 import { TEXT_SIZE_LABEL_KEYS } from './DisplaySettingsScreen';
 import SettingsUsageCard from './SettingsUsageCard';
 import SupportIdCopy, { useSupportId } from './SupportIdCopy';
 import { useAppPreferences } from './useAppPreferences';
-import { PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
+import { PAGE_META, PAGE_SIDE_INSET, type PageExplainer, type PageMeta } from '@/components/custom/nav/page-registry';
+import PageExplainerSheet from '@/components/custom/nav/PageExplainerSheet';
+import { useExportHistory } from './use-export-history';
+
+/** Settings > How Mera works lists every page explainer, in registry order: the only door to them. */
+const EXPLAINER_PAGES = (Object.entries(PAGE_META) as [string, PageMeta][]).filter(
+    (entry): entry is [string, PageMeta & { explainer: PageExplainer }] => entry[1].explainer != null,
+);
 
 /** Settings sub-screens pushed inside the You stack, so the tab bar stays. */
 type YouSettingsScreen = 'display' | 'browser' | 'feed-algorithm' | 'notifications' | 'mera-protocol' | 'app-lock' | 'data';
@@ -80,6 +87,8 @@ const AppPreferencesTab: React.FC = () => {
     } = useAppPreferences();
     const chatInCloud = useChatInCloud();
     useFocusEffect(refreshOnFocus);
+    const [openExplainer, setOpenExplainer] = useState<PageExplainer | null>(null);
+    const { exporting, exportHistory } = useExportHistory('AppPreferencesTab');
 
     const busy = <Spinner size="small" />;
     const version = getAppVersion();
@@ -185,12 +194,6 @@ const AppPreferencesTab: React.FC = () => {
             <GroupLabel testID="settings-group-help">{t('settings.groupHelp')}</GroupLabel>
             <Group>
                 <Row
-                    testID="settings-row-tutorials"
-                    leadingIcon="school"
-                    title={t('tutorials.entryRow')}
-                    onPress={() => routerHook.push('/tutorials' as Href)}
-                />
-                <Row
                     testID="settings-row-faq"
                     leadingIcon="help-outline"
                     title={t('preferences.faq')}
@@ -222,6 +225,24 @@ const AppPreferencesTab: React.FC = () => {
                         );
                     }}
                 />
+            </Group>
+
+            <GroupLabel testID="settings-group-how">{t('tutorials.entryRow')}</GroupLabel>
+            <Group>
+                <Row
+                    testID="settings-row-tutorials"
+                    leadingIcon="school"
+                    title={t('feedShortcuts.tutorials')}
+                    onPress={() => routerHook.push('/tutorials' as Href)}
+                />
+                {EXPLAINER_PAGES.map(([id, meta]) => (
+                    <Row
+                        key={id}
+                        testID={`settings-row-explainer-${id}`}
+                        title={t(meta.labelKey)}
+                        onPress={() => setOpenExplainer(meta.explainer)}
+                    />
+                ))}
             </Group>
 
             <GroupLabel testID="settings-group-account">{t('settings.groupAccount')}</GroupLabel>
@@ -265,11 +286,12 @@ const AppPreferencesTab: React.FC = () => {
                             trailing={<Switch value={devMode} onToggle={(on: boolean) => void setDeveloperMode(on)} size="md" />}
                         />
                         <Row
-                            testID="settings-row-observability"
-                            leadingIcon="storage"
-                            title={t('observability.title')}
-                            subtitle={t('you.settings.observabilityHint')}
-                            onPress={() => router.push('/logged-in/preferences/observability' as Href)}
+                            testID="settings-row-export-history"
+                            leadingIcon="ios-share"
+                            title={t('manageData.exportHistoryTitle')}
+                            subtitle={t('manageData.exportHint')}
+                            trailing={exporting ? busy : null}
+                            onPress={() => void exportHistory()}
                         />
                     </Group>
                 </>
@@ -287,6 +309,7 @@ const AppPreferencesTab: React.FC = () => {
                     <Text style={{ color: colors.ink3, fontSize: 12 }}>{versionText}</Text>
                 </Pressable>
             </View>
+            <PageExplainerSheet explainer={openExplainer} open={openExplainer != null} onClose={() => setOpenExplainer(null)} />
         </View>
     );
 };

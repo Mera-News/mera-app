@@ -993,9 +993,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Export reading history",
-    "exportHistoryDescription": "Last 30 days as JSON: articles, publications, and average time from publish to read",
     "exportHistorySubject": "My Mera reading history (JSON)",
-    "exporting": "Exporting…",
     "exportHistoryEmptyTitle": "Nothing to export yet",
     "exportHistoryEmptyDescription": "You haven't read any articles in the last 30 days.",
     "factsModalDescription": "Clears the facts you've added and the topics generated from them. Places saved with your facts go too. Places you added by hand stay. Your facts are stored on this device, not on Mera's servers. Topic phrases are sent when you fetch news and cached on our servers with no user ID attached, so nothing there records that they were yours. Your article feed is cleared too, since it's built from these topics.",
@@ -3113,7 +3111,6 @@
       "adjusted_one": "{{count}} adjusted",
       "adjusted_other": "{{count}} adjusted",
       "changes": "Changes to your profile",
-      "subtitle": "What Mera knows about you. It stays on this phone.",
       "topicCount_one": "{{count}} topic",
       "topicCount_other": "{{count}} topics"
     },
@@ -3140,7 +3137,6 @@
       "developerOn": "Developer mode on",
       "groupGeneral": "General",
       "groupPrivacy": "Privacy and security",
-      "observabilityHint": "What the on-device database holds, for debugging",
       "off": "Off",
       "on": "On",
       "onThisPhone": "On this phone",

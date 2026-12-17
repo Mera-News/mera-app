@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Hamisha historia ya kusoma",
-    "exportHistoryDescription": "Siku 30 zilizopita kama JSON: makala, machapisho, na wastani wa muda kutoka uchapishaji hadi kusoma",
     "exportHistorySubject": "Historia yangu ya kusoma ya Mera (JSON)",
-    "exporting": "Inahamisha…",
     "exportHistoryEmptyTitle": "Hakuna cha kuhamisha bado",
     "exportHistoryEmptyDescription": "Hujasoma makala yoyote katika siku 30 zilizopita.",
     "factsModalDescription": "Hufuta ukweli ulioongeza na mada zilizotengenezwa kutoka kwake. Maeneo yaliyohifadhiwa pamoja na ukweli wako pia yatafutwa. Maeneo uliyoongeza mwenyewe yatabaki. Ukweli wako umehifadhiwa kwenye kifaa hiki, si kwenye seva za Mera. Misemo ya mada hutumwa unapopakua habari na kuhifadhiwa kwenye seva zetu bila kitambulisho cha mtumiaji, kwa hiyo hakuna kinachoonyesha kuwa ilikuwa yako. Mlisho wa makala yako pia utafutwa, kwa kuwa umejengwa kutoka kwenye mada hizi.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} kimerekebishwa",
       "adjusted_other": "{{count}} zimerekebishwa",
       "changes": "Mabadiliko kwenye wasifu wako",
-      "subtitle": "Mera inachojua kukuhusu. Kinakaa kwenye simu hii.",
       "topicCount_one": "mada {{count}}",
       "topicCount_other": "mada {{count}}"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Hali ya msanidi imewashwa",
       "groupGeneral": "Jumla",
       "groupPrivacy": "Faragha na usalama",
-      "observabilityHint": "Kilichomo kwenye hifadhidata ya simu, kwa ajili ya kurekebisha hitilafu",
       "off": "Imezimwa",
       "on": "Imewashwa",
       "onThisPhone": "Kwenye simu hii",

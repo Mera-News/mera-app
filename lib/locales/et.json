@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Ekspordi lugemisajalugu",
-    "exportHistoryDescription": "Viimased 30 päeva JSON-vormingus: artiklid, väljaanded ja keskmine aeg avaldamisest lugemiseni",
     "exportHistorySubject": "Minu Mera lugemisajalugu (JSON)",
-    "exporting": "Eksportimine…",
     "exportHistoryEmptyTitle": "Eksportida pole veel midagi",
     "exportHistoryEmptyDescription": "Viimase 30 päeva jooksul pole sa ühtegi artiklit lugenud.",
     "factsModalDescription": "See kustutab faktid, mille oled lisanud, ja nendest loodud teemad. Ka faktidega salvestatud kohad kustuvad. Käsitsi lisatud kohad jäävad alles. Sinu faktid salvestatakse sellesse seadmesse, mitte Mera serverisse. Teemafraasid saadetakse uudiste laadimisel ja salvestatakse meie serveritesse ilma kasutaja ID-ta, nii et seal pole midagi, mis näitaks, et need olid sinu. Ka sinu artiklivoog kustub, kuna see on loodud nendest teemadest.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} kohandatud",
       "adjusted_other": "{{count}} kohandatud",
       "changes": "Muudatused su profiilis",
-      "subtitle": "Mida Mera sinust teab. See jääb sellesse telefoni.",
       "topicCount_one": "{{count}} teema",
       "topicCount_other": "{{count}} teemat"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Arendajarežiim sees",
       "groupGeneral": "Üldine",
       "groupPrivacy": "Privaatsus ja turvalisus",
-      "observabilityHint": "Mida seadme andmebaas sisaldab, silumiseks",
       "off": "Väljas",
       "on": "Sees",
       "onThisPhone": "Selles telefonis",

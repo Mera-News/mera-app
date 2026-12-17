@@ -632,9 +632,7 @@
     "errorDescription": "Falha ao excluir dados. Por favor, tente novamente.",
     "factsModalDescription": "Apaga os fatos que você adicionou e os tópicos gerados a partir deles. Os lugares salvos com seus fatos também são apagados. Os lugares que você adicionou manualmente continuam. Seus fatos ficam guardados neste dispositivo, não nos servidores da Mera. As frases de tópico são enviadas quando você busca notícias e ficam em cache nos nossos servidores sem identificador de usuário, então nada lá registra que eram suas. Seu feed de artigos também é limpo, já que é construído a partir desses tópicos.",
     "exportHistoryTitle": "Exportar histórico de leitura",
-    "exportHistoryDescription": "Últimos 30 dias como JSON: artigos, publicações e tempo médio de publicação até leitura",
     "exportHistorySubject": "Meu histórico de leitura do Mera (JSON)",
-    "exporting": "Exportando…",
     "exportHistoryEmptyTitle": "Nada para exportar ainda",
     "exportHistoryEmptyDescription": "Você não leu nenhum artigo nos últimos 30 dias.",
     "keeps": {
@@ -3120,7 +3118,6 @@
       "adjusted_one": "{{count}} ajustado",
       "adjusted_other": "{{count}} ajustados",
       "changes": "Mudanças no seu perfil",
-      "subtitle": "O que a Mera sabe sobre você. Fica neste celular.",
       "topicCount_one": "{{count}} tema",
       "topicCount_other": "{{count}} temas"
     },
@@ -3147,7 +3144,6 @@
       "developerOn": "Modo desenvolvedor ativado",
       "groupGeneral": "Geral",
       "groupPrivacy": "Privacidade e segurança",
-      "observabilityHint": "O que o banco de dados do celular guarda, para depuração",
       "off": "Desativado",
       "on": "Ativado",
       "onThisPhone": "Neste celular",

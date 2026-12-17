@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Exportera läshistorik",
-    "exportHistoryDescription": "Senaste 30 dagarna som JSON: artiklar, publikationer och genomsnittlig tid från publicering till läsning",
     "exportHistorySubject": "Min läshistorik i Mera (JSON)",
-    "exporting": "Exporterar…",
     "exportHistoryEmptyTitle": "Inget att exportera än",
     "exportHistoryEmptyDescription": "Du har inte läst några artiklar de senaste 30 dagarna.",
     "factsModalDescription": "Rensar fakta du har lagt till och ämnena som skapats av dem. Platser som sparats med dina fakta tas också bort. Platser du har lagt till manuellt finns kvar. Dina fakta lagras på den här enheten, inte på Meras servrar. Ämnesfraser skickas när du hämtar nyheter och cachas på våra servrar utan användar-ID, så det finns inget där som visar att de var dina. Ditt artikelflöde rensas också, eftersom det bygger på dessa ämnen.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} justerad",
       "adjusted_other": "{{count}} justerade",
       "changes": "Ändringar i din profil",
-      "subtitle": "Det Mera vet om dig. Det stannar på den här telefonen.",
       "topicCount_one": "{{count}} ämne",
       "topicCount_other": "{{count}} ämnen"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Utvecklarläge på",
       "groupGeneral": "Allmänt",
       "groupPrivacy": "Integritet och säkerhet",
-      "observabilityHint": "Vad databasen på enheten innehåller, för felsökning",
       "off": "Av",
       "on": "På",
       "onThisPhone": "På den här telefonen",

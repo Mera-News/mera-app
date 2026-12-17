@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Ekspòte istorik lekti",
-    "exportHistoryDescription": "30 dènye jou yo nan fòma JSON: atik, piblikasyon, ak tan mwayen ant piblikasyon an ak lekti a",
     "exportHistorySubject": "Istorik lekti Mera mwen (JSON)",
-    "exporting": "Ap ekspòte…",
     "exportHistoryEmptyTitle": "Pa gen anyen pou ekspòte toujou",
     "exportHistoryEmptyDescription": "Ou pa lekti okenn atik nan 30 dènye jou yo.",
     "factsModalDescription": "Sa a efase reyalite ou ajoute yo ak sijè ki soti nan yo. Kote ki sove ak reyalite ou yo ale tou. Kote ou ajoute pou kont ou rete. Reyalite ou yo sere sou aparèy sa a, pa sou sèvè Mera yo. Fraz sijè yo voye lè ou pran nouvèl epi yo sere sou sèvè nou yo san ID itilizatè, konsa pa gen anyen ki montre se pa ou yo te ye. Flux atik ou an efase tou, paske li fèt ak sijè sa yo.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} ajiste",
       "adjusted_other": "{{count}} ajiste",
       "changes": "Chanjman nan pwofil ou",
-      "subtitle": "Sa Mera konnen sou ou. Li rete sou telefòn sa a.",
       "topicCount_one": "{{count}} sijè",
       "topicCount_other": "{{count}} sijè"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Mòd developè aktive",
       "groupGeneral": "Jeneral",
       "groupPrivacy": "Konfidansyalite ak sekirite",
-      "observabilityHint": "Sa baz done sou telefòn nan genyen, pou debogaj",
       "off": "Etenn",
       "on": "Aktive",
       "onThisPhone": "Sou telefòn sa a",

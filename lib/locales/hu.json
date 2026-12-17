@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Olvasási előzmények exportálása",
-    "exportHistoryDescription": "Az elmúlt 30 nap JSON formátumban: cikkek, kiadványok és a megjelenéstől az olvasásig eltelt átlagos idő",
     "exportHistorySubject": "Az én Mera olvasási előzményeim (JSON)",
-    "exporting": "Exportálás…",
     "exportHistoryEmptyTitle": "Még nincs mit exportálni",
     "exportHistoryEmptyDescription": "Az elmúlt 30 napban nem olvastál cikket.",
     "factsModalDescription": "Törli a megadott tényeket és a belőlük létrehozott témákat. A tényekkel mentett helyek is törlődnek. A kézzel hozzáadott helyek megmaradnak. A tényeid ezen az eszközön tárolódnak, nem a Mera szerverein. A témaszövegek a hírek lekérésekor kerülnek elküldésre, és felhasználói azonosító nélkül tárolódnak a szervereinken, így onnan nem derül ki, hogy a tiéd voltak. A hírfolyamod is törlődik, mert ezekre a témákra épül.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} módosítva",
       "adjusted_other": "{{count}} módosítva",
       "changes": "Profilod módosításai",
-      "subtitle": "Amit Mera tud rólad. Ez a telefonon marad.",
       "topicCount_one": "{{count}} téma",
       "topicCount_other": "{{count}} téma"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Fejlesztői mód bekapcsolva",
       "groupGeneral": "Általános",
       "groupPrivacy": "Adatvédelem és biztonság",
-      "observabilityHint": "Mit tartalmaz az eszközön lévő adatbázis, hibakereséshez",
       "off": "Ki",
       "on": "Be",
       "onThisPhone": "Ezen a telefonon",

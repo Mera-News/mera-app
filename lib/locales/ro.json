@@ -1024,9 +1024,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Exportă istoricul de citire",
-    "exportHistoryDescription": "Ultimele 30 de zile, în JSON: articole, publicații și timpul mediu de la publicare până la citire",
     "exportHistorySubject": "Istoricul meu de citire Mera (JSON)",
-    "exporting": "Se exportă…",
     "exportHistoryEmptyTitle": "Nimic de exportat încă",
     "exportHistoryEmptyDescription": "Nu ai citit niciun articol în ultimele 30 de zile.",
     "factsModalDescription": "Șterge faptele pe care le-ai adăugat și subiectele generate din ele. Locurile salvate împreună cu faptele tale se șterg și ele. Locurile adăugate manual rămân. Faptele tale sunt stocate pe acest dispozitiv, nu pe serverele Mera. Expresiile de subiect sunt trimise când aduci știri și sunt păstrate în cache pe serverele noastre fără ID de utilizator, așa că nimic de acolo nu arată că ele au fost ale tale. Fluxul de articole se șterge și el, deoarece este construit din aceste subiecte.",
@@ -3182,7 +3180,6 @@
       "adjusted_few": "{{count}} ajustate",
       "adjusted_other": "{{count}} ajustate",
       "changes": "Modificări ale profilului tău",
-      "subtitle": "Ce știe Mera despre tine. Rămâne pe acest telefon.",
       "topicCount_one": "{{count}} subiect",
       "topicCount_few": "{{count}} subiecte",
       "topicCount_other": "{{count}} de subiecte"
@@ -3210,7 +3207,6 @@
       "developerOn": "Modul dezvoltator activat",
       "groupGeneral": "General",
       "groupPrivacy": "Confidențialitate și securitate",
-      "observabilityHint": "Ce conține baza de date de pe dispozitiv, pentru depanare",
       "off": "Dezactivat",
       "on": "Activat",
       "onThisPhone": "Pe acest telefon",

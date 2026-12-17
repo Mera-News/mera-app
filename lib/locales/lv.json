@@ -1024,9 +1024,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Eksportēt lasīšanas vēsturi",
-    "exportHistoryDescription": "Pēdējās 30 dienas JSON formātā: raksti, publikācijas un vidējais laiks no publicēšanas līdz lasīšanai",
     "exportHistorySubject": "Mans Mera lasīšanas vēsture (JSON)",
-    "exporting": "Eksportē…",
     "exportHistoryEmptyTitle": "Vēl nav ko eksportēt",
     "exportHistoryEmptyDescription": "Pēdējās 30 dienās tu neesi lasījis nevienu rakstu.",
     "factsModalDescription": "Notīra tavus pievienotos faktus un no tiem ģenerētās tēmas. Vietas, kas saglabātas kopā ar faktiem, arī tiks dzēstas. Vietas, ko pievienoji pats, paliek. Tavi fakti tiek glabāti šajā ierīcē, nevis Mera serveros. Tēmu frāzes tiek nosūtītas, kad iegūsti ziņas, un tiek saglabātas mūsu serveros bez lietotāja ID, tāpēc nekas tur neliecina, ka tās bija tavas. Arī tava rakstu plūsma tiks notīrīta, jo tā veidota no šīm tēmām.",
@@ -3182,7 +3180,6 @@
       "adjusted_one": "{{count}} pielāgots",
       "adjusted_other": "{{count}} pielāgoti",
       "changes": "Izmaiņas jūsu profilā",
-      "subtitle": "Ko Mera zina par tevi. Tas glabājas šajā tālrunī.",
       "topicCount_zero": "{{count}} tēmu",
       "topicCount_one": "{{count}} tēma",
       "topicCount_other": "{{count}} tēmas"
@@ -3210,7 +3207,6 @@
       "developerOn": "Izstrādātāja režīms ieslēgts",
       "groupGeneral": "Vispārīgi",
       "groupPrivacy": "Privātums un drošība",
-      "observabilityHint": "Ko ierīces datubāze satur, atkļūdošanai",
       "off": "Izslēgts",
       "on": "Ieslēgts",
       "onThisPhone": "Šajā tālrunī",

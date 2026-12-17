@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Eksporti legohistorion",
-    "exportHistoryDescription": "Lastaj 30 tagoj kiel JSON: artikoloj, publikigoj kaj averaĝa tempo de publikigo ĝis legado",
     "exportHistorySubject": "Mia legohistorio de Mera (JSON)",
-    "exporting": "Eksportiĝas…",
     "exportHistoryEmptyTitle": "Ankoraŭ nenio por eksporti",
     "exportHistoryEmptyDescription": "Vi ne legis iujn artikolojn en la lastaj 30 tagoj.",
     "factsModalDescription": "Forigas la faktojn, kiujn vi aldonis, kaj la temojn generitajn el ili. Lokoj konservitaj kun viaj faktoj ankaŭ foriĝas. Lokoj, kiujn vi aldonis permane, restas. Viaj faktoj estas konservitaj en ĉi tiu aparato, ne en la serviloj de Mera. Temfrazoj sendiĝas kiam vi alportas novaĵojn kaj konserviĝas en niaj serviloj sen uzantidentigilo, do nenio tie registras, ke ili estis viaj. Via artikolfluo ankaŭ foriĝas, ĉar ĝi konstruiĝas el ĉi tiuj temoj.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} alĝustigita",
       "adjusted_other": "{{count}} alĝustigitaj",
       "changes": "Ŝanĝoj al via profilo",
-      "subtitle": "Kion Mera scias pri vi. Ĝi restas en ĉi tiu telefono.",
       "topicCount_one": "{{count}} temo",
       "topicCount_other": "{{count}} temoj"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Programista reĝimo ŝaltita",
       "groupGeneral": "Ĝenerala",
       "groupPrivacy": "Privateco kaj sekureco",
-      "observabilityHint": "Kion la datumbazo en la aparato enhavas, por korektado",
       "off": "Malŝaltita",
       "on": "Ŝaltita",
       "onThisPhone": "En ĉi tiu telefono",

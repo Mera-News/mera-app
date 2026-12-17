@@ -611,9 +611,7 @@
     "errorDescription": "数据删除失败，请重试。",
     "factsModalDescription": "清除你添加的事实以及由此生成的主题。与事实一同保存的地点也会清除。你手动添加的地点会保留。你的事实保存在这台设备上，而不是梅拉的服务器上。主题短语在你获取新闻时发送，并在我们的服务器上缓存，不附带用户 ID，因此那里没有任何记录表明它们属于你。你的文章列表也会一并清空，因为它由这些主题构建。",
     "exportHistoryTitle": "导出阅读历史",
-    "exportHistoryDescription": "过去30天的JSON：文章、出版商和发布到阅读的平均时间",
     "exportHistorySubject": "我的梅拉阅读历史（JSON）",
-    "exporting": "正在导出…",
     "exportHistoryEmptyTitle": "还没有要导出的内容",
     "exportHistoryEmptyDescription": "您在过去30天内没有阅读任何文章。",
     "keeps": {
@@ -3086,7 +3084,6 @@
       "adjusted_one": "已调整 {{count}} 项",
       "adjusted_other": "已调整 {{count}} 项",
       "changes": "你的资料变更",
-      "subtitle": "梅拉了解的关于你的信息。保存在这部手机上。",
       "topicCount_one": "{{count}} 个主题",
       "topicCount_other": "{{count}} 个主题"
     },
@@ -3113,7 +3110,6 @@
       "developerOn": "开发者模式已开启",
       "groupGeneral": "通用",
       "groupPrivacy": "隐私与安全",
-      "observabilityHint": "设备数据库中保存的内容，用于调试",
       "off": "关",
       "on": "开",
       "onThisPhone": "在这部手机上",

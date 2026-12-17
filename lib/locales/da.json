@@ -989,9 +989,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Eksportér læsehistorik",
-    "exportHistoryDescription": "Sidste 30 dage som JSON: artikler, medier og gennemsnitlig tid fra udgivelse til læsning",
     "exportHistorySubject": "Min læsehistorik i Mera (JSON)",
-    "exporting": "Eksporterer…",
     "exportHistoryEmptyTitle": "Intet at eksportere endnu",
     "exportHistoryEmptyDescription": "Du har ikke læst nogen artikler de sidste 30 dage.",
     "factsModalDescription": "Sletter de fakta du har tilføjet og de emner, der er dannet ud fra dem. Steder gemt sammen med dine fakta slettes også. Steder du selv har tilføjet bliver. Dine fakta gemmes på denne enhed, ikke på Meras servere. Emnesætninger sendes, når du henter nyheder, og gemmes på vores servere uden bruger-ID, så intet registrerer, at de var dine. Dit artikelfeed ryddes også, da det er bygget op af disse emner.",
@@ -3109,7 +3107,6 @@
       "adjusted_one": "{{count}} justeret",
       "adjusted_other": "{{count}} justeret",
       "changes": "Ændringer i din profil",
-      "subtitle": "Hvad Mera ved om dig. Det bliver på denne telefon.",
       "topicCount_one": "{{count}} emne",
       "topicCount_other": "{{count}} emner"
     },
@@ -3136,7 +3133,6 @@
       "developerOn": "Udviklertilstand til",
       "groupGeneral": "Generelt",
       "groupPrivacy": "Privatliv og sikkerhed",
-      "observabilityHint": "Hvad den lokale database indeholder, til fejlfinding",
       "off": "Fra",
       "on": "Til",
       "onThisPhone": "På denne telefon",

@@ -1024,9 +1024,7 @@
   },
   "manageData": {
     "exportHistoryTitle": "Exportar o historial de lectura",
-    "exportHistoryDescription": "Últimos 30 días en JSON: artigos, publicacións e tempo medio desde a publicación ata a lectura",
     "exportHistorySubject": "O meu historial de lectura de Mera (JSON)",
-    "exporting": "Exportando…",
     "exportHistoryEmptyTitle": "Aínda non hai nada que exportar",
     "exportHistoryEmptyDescription": "Non lestes ningún artigo nos últimos 30 días.",
     "factsModalDescription": "Borra os datos que engadiches e os temas xerados a partir deles. Os lugares gardados cos teus datos tamén se borran. Os lugares que engadiches a man permanecen. Os teus datos gárdanse neste dispositivo, non nos servidores de Mera. As frases dos temas envíanse cando buscas noticias e gárdanse na nosa caché sen ningún ID de usuario, así que nada permite saber que eran túa. O teu feed de artigos tamén se borra, xa que se crea a partir destes temas.",
@@ -3182,7 +3180,6 @@
       "adjusted_many": "{{count}} axustadas",
       "adjusted_other": "{{count}} axustadas",
       "changes": "Cambios no teu perfil",
-      "subtitle": "O que Mera sabe de ti. Queda neste teléfono.",
       "topicCount_one": "{{count}} tema",
       "topicCount_many": "{{count}} temas",
       "topicCount_other": "{{count}} temas"
@@ -3210,7 +3207,6 @@
       "developerOn": "Modo programador activado",
       "groupGeneral": "Xeral",
       "groupPrivacy": "Privacidade e seguridade",
-      "observabilityHint": "Que contén a base de datos do dispositivo, para depurar",
       "off": "Desactivado",
       "on": "Activado",
       "onThisPhone": "Neste teléfono",

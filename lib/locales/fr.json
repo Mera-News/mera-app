@@ -636,9 +636,7 @@
     "errorDescription": "Impossible de supprimer les données. Veuillez réessayer.",
     "factsModalDescription": "Efface les faits que vous avez ajoutés et les thèmes qui en découlent. Les lieux enregistrés avec vos faits sont aussi effacés. Ceux que vous avez ajoutés vous-même sont conservés. Vos faits sont stockés sur cet appareil, pas sur les serveurs de Mera. Les expressions de sujet sont envoyées lorsque vous récupérez des actualités et mises en cache sur nos serveurs sans identifiant d'utilisateur, donc rien là-bas n'indique qu'elles venaient de vous. Votre fil d'articles est également effacé, puisqu'il repose sur ces thèmes.",
     "exportHistoryTitle": "Exporter l'historique de lecture",
-    "exportHistoryDescription": "Les 30 derniers jours en JSON : articles, publications et temps moyen de la publication à la lecture",
     "exportHistorySubject": "Mon historique de lecture Mera (JSON)",
-    "exporting": "Export en cours...",
     "exportHistoryEmptyTitle": "Rien à exporter pour l'instant",
     "exportHistoryEmptyDescription": "Vous n'avez lu aucun article au cours des 30 derniers jours.",
     "keeps": {
@@ -3125,7 +3123,6 @@
       "adjusted_one": "{{count}} modifié",
       "adjusted_other": "{{count}} modifiés",
       "changes": "Modifications de votre profil",
-      "subtitle": "Ce que Mera sait de vous. Cela reste sur ce téléphone.",
       "topicCount_one": "{{count}} sujet",
       "topicCount_other": "{{count}} sujets"
     },
@@ -3152,7 +3149,6 @@
       "developerOn": "Mode développeur activé",
       "groupGeneral": "Général",
       "groupPrivacy": "Confidentialité et sécurité",
-      "observabilityHint": "Ce que contient la base de données locale, pour le débogage",
       "off": "Désactivé",
       "on": "Activé",
       "onThisPhone": "Sur ce téléphone",
