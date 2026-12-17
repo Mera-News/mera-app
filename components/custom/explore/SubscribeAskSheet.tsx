@@ -9,7 +9,7 @@ import { useTranslation } from 'react-i18next';
 import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { monogramHueOf, monogramInks, monogramOf } from '@/components/custom/publication-page/publication-format';
 import type { SetSourcePrefResult } from '@/lib/database/services/publication-pref-ui-actions';
-import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
+import { dropPublicationBoost, type FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 import { useSubscriptions } from '@/components/custom/publication-preferences/use-subscriptions';
 import { useColors } from '@/lib/theme/tokens';
 
@@ -39,9 +39,7 @@ export default function SubscribeAskSheet({ queue, onDone }: { queue: readonly S
     };
     const subscribe = async () => {
         if (!(await addSubscription(chosen)) || !ask.pref) return;
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const { revertSourcePrefChange } = require('@/lib/database/services/publication-pref-ui-actions') as typeof import('@/lib/database/services/publication-pref-ui-actions');
-        await revertSourcePrefChange(ask.pref);
+        await dropPublicationBoost(ask.pub);
     };
     const footer = (
         <>

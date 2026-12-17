@@ -70,3 +70,21 @@ it('Done then Yes leaves no boost row and one active subscription', async () => 
     await waitFor(async () => expect((await findByPublisherId('pub-1'))?.status).toBe('active'));
     await waitFor(async () => expect(await Promise.all(NAMES.map(getPreferenceKind))).toEqual(['none', 'none']));
 });
+
+it('a muted publication followed in Explore and answered Yes ends unmuted, not muted again', async () => {
+    const { setSourcePrefFromUi } = jest.requireActual('@/lib/database/services/publication-pref-ui-actions');
+    const muted = await setSourcePrefFromUi({ kind: 'publisher', names: NAMES }, 'muted');
+    await muted.commitPurge?.();
+    expect(await Promise.all(NAMES.map(getPreferenceKind))).toEqual(['mute', 'mute']);
+
+    const draft = toggleFollow(initialDraft([]), PUB, 'Der Spiegel', false);
+    const noop = jest.fn(async () => {});
+    const res = await commitExploreDraft(draft, { removeCountry: noop, addCountry: noop, follow: followPublication, unfollow: noop, saveOrder: jest.fn() });
+    expect(await Promise.all(NAMES.map(getPreferenceKind))).toEqual(['boost', 'boost']);
+
+    await render(<SubscribeAskSheet queue={res.followed.map((f) => ({ pub: f.pub, label: f.label, pref: f.pref }))} onDone={() => {}} />);
+    await fireEvent.press(screen.getByTestId('explore-subscribe-ask-yes'));
+    await waitFor(async () => expect((await findByPublisherId('pub-1'))?.status).toBe('active'));
+    await settleWrites();
+    expect(await Promise.all(NAMES.map(getPreferenceKind))).toEqual(['none', 'none']);
+});
