@@ -53,3 +53,18 @@ export function composeSpokenLabel(parts: readonly (string | null | undefined | 
         .filter((p) => p.length > 0)
         .join(', ');
 }
+
+/** The place a card shows beside its flag: the first tag's city in title case
+ *  (stored names are lowercase, "new delhi"), else its region, trimmed; null
+ *  when no tag names either. Takes both the GraphQL and the suggestion shape. */
+export function placeOf(
+    tags: readonly { city?: string | null; region?: string | null }[] | null | undefined,
+): string | null {
+    for (const tag of tags ?? []) {
+        const city = tag.city?.trim();
+        if (city) return city.replace(/(^|[\s-])(\p{L})/gu, (_m, sep: string, ch: string) => sep + ch.toLocaleUpperCase());
+        const region = tag.region?.trim();
+        if (region) return region;
+    }
+    return null;
+}

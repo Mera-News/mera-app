@@ -52,6 +52,8 @@ interface ArticleCardBaseProps {
   languageCode?: string | null;
   publicationName?: string | null;
   countryCode?: string | null;
+  /** Where the story is (`placeOf`), beside the flag in the meta row. */
+  place?: string | null;
   /** Opens the publication page from the meta row's publication name. Absent:
    *  plain text. The name is hidden from VoiceOver; the card's "About
    *  {source}" accessibility action reaches the same page. */
@@ -142,6 +144,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
   languageCode,
   publicationName,
   countryCode,
+  place,
   onPublicationPress,
   isNew = false,
   recyclingKey,
@@ -197,6 +200,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
     meta.publication,
     showRecency ? meta.age : null,
     spokenPriority,
+    place,
     meta.language,
     ...(spokenTail ?? []),
     similarCount != null && similarCount >= 1 ? t(reports ? 'feed.moreReports' : 'feed.similarArticles', { count: similarCount }) : null,
@@ -276,6 +280,7 @@ const ArticleCardBaseImpl: React.FC<ArticleCardBaseProps> = ({
               read={read}
               showRecency={showRecency}
               onPublicationPress={onPublicationPress}
+              place={place}
             />
           </Box>
           {/* No title at all: the app's own fallback copy, already in the

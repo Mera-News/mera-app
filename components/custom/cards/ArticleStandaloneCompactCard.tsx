@@ -9,6 +9,7 @@ import { Text } from '@/components/ui/text';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
 import { extractDomain } from '@/lib/algorithms/publisher-utils';
 import type { Href } from 'expo-router';
+import { placeOf } from '@/components/custom/article-meta-strings';
 import React, { useMemo } from 'react';
 
 interface ArticleStandaloneCompactCardProps {
@@ -151,6 +152,7 @@ const ArticleStandaloneCompactCardImpl: React.FC<ArticleStandaloneCompactCardPro
         pubDate={article.pubDate}
         languageCode={article.original_language_code}
         countryCode={article.publicationSource?.country_code}
+        place={placeOf(article.geo_tags)}
         publicationName={publisherName}
         // With a zoom href the Link navigates on a tap; only the bookkeeping runs first.
         onPress={zoomHref && !preview ? onOpenedByLink : onPress}

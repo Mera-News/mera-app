@@ -21,9 +21,8 @@ interface ExtractedMetadataPanelProps {
      *  new locale key. */
     eventType?: string | null;
     entities?: string[] | null;
-    /** Only ever populated from the live `articleById` query (`NewsArticle`) —
-     *  a suggestion-sourced row never carries this field, see
-     *  `ArticleSuggestionContainer`. */
+    /** The suggestion row's `geoTags`, else the live article's `geo_tags`
+     *  (see `ArticleSuggestionContainer`). */
     geoTags?: ExtractedMetadataGeoTag[] | null;
 }
 

@@ -23,6 +23,7 @@ import { useShareArticle } from '@/lib/hooks/useShareArticle';
 import type { Verdict } from '@/lib/stores/feed-order-store';
 import { ForYouSuggestion } from '@/lib/stores/for-you-store';
 import { useHardFilterLabel } from '@/lib/stores/hard-filter-label-store';
+import { placeOf } from '@/components/custom/article-meta-strings';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSavedOverride, type SavedList } from '@/lib/saved-state';
@@ -367,6 +368,7 @@ const ArticleSuggestionCardImpl: React.FC<ArticleCardProps> = ({
       languageCode={suggestion.language_code}
       publicationName={suggestion.publication_name}
       countryCode={suggestion.country_code}
+      place={placeOf(suggestion.geoTags)}
       onPublicationPress={suggestion.publication_name && !preview ? menu.openPublication : undefined}
       isNew={isNew}
       recyclingKey={suggestion._id}

@@ -9,6 +9,7 @@
 // the Ask-Mera affordance; it was removed again — the action row's Mera button
 // (ArticleFeedbackPrompt / CardActionBar) is the single entry point.
 import { ArticleMetaRow } from '@/components/custom/ArticleMetaRow';
+import { placeOf } from '@/components/custom/article-meta-strings';
 import { openPublicationPage } from '@/components/custom/publication-page/open-publication-page';
 import ExtractedMetadataPanel from '@/components/custom/news-detail/ExtractedMetadataPanel';
 import {
@@ -151,15 +152,14 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
             })
         : undefined;
 
-    // Extraction metadata for the transparency panel (screen variant only —
-    // see ExtractedMetadataPanel). `entities`/`eventType` are reachable from
-    // both a live article and a local suggestion row; `geoTags` is NOT — the
-    // suggestion mapper (`toForYouSuggestion` in article-suggestion-mappers.ts)
-    // never carries `geo_tags_json` onto `ForYouSuggestion`, so a
-    // suggestion-sourced screen shows no places even when the server has them.
+    // Extraction metadata for the transparency panel (screen variant only,
+    // see ExtractedMetadataPanel) and the meta row's place. All three come from
+    // a local suggestion row (the mapper projects `geo_tags_json` onto
+    // `ForYouSuggestion.geoTags`) or else the live article. An empty row list
+    // falls through: rows read as `[]` when the column is empty.
     const metaEventType = suggestion?.eventType ?? article?.event_type ?? null;
     const metaEntities = suggestion?.entities ?? article?.entities ?? null;
-    const metaGeoTags = article?.geo_tags ?? null;
+    const metaGeoTags = suggestion?.geoTags?.length ? suggestion.geoTags : article?.geo_tags ?? null;
 
     const blurImages = useBlurImagesStore((s) => s.blurImages);
     // The Feed card's image machine (rewritten -> original -> fail), so the
@@ -198,6 +198,7 @@ const ArticleSuggestionContainerImpl: React.FC<ArticleSuggestionContainerProps> 
                 isNew={isNew}
                 read={read}
                 onPublicationPress={openPublication}
+                place={placeOf(metaGeoTags)}
             />
             {isCard && __DEV__ && relevanceReady ? (
                 <Box className="self-end mt-1 px-2 py-0.5 rounded bg-background-50">

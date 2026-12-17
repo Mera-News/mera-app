@@ -62,6 +62,9 @@ interface ArticleMetaRowProps {
     /** Replaces the computed age, same slot and clock glyph ("Opened today"
      *  on a History row). */
     ageText?: string | null;
+    /** Where the story is (`placeOf` over its geo tags), drawn before the flag
+     *  in the end slot. The only end-slot text that trims. */
+    place?: string | null;
 }
 
 export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
@@ -77,6 +80,7 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
     leadingAccessory,
     onPublicationPress,
     ageText,
+    place,
 }) => {
     const { t } = useTranslation();
     // The shared 60s clock (lib/time-tick.ts). THIS is what keeps the age
@@ -162,6 +166,19 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
                 </Box>
             ) : null;
 
+    const placeEl = place ? (
+        <Text
+            size="xs"
+            className={secondaryColor}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+            style={{ flexShrink: 1, minWidth: 0 }}
+            testID="meta-place"
+        >
+            {place}
+        </Text>
+    ) : null;
+
     // Both layouts spread over three slots: start (flex 1), the age in the
     // centre (never trimmed), end (flex 1, pushed to the end edge). Row
     // direction mirrors itself in right-to-left languages.
@@ -173,7 +190,7 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
             <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-slot-centre">
                 {ageEl}
             </HStack>
-            <HStack className="items-center" style={{ flex: 1, justifyContent: 'flex-end' }} testID="meta-slot-end">
+            <HStack className="items-center" style={{ flex: 1, minWidth: 0, justifyContent: 'flex-end' }} testID="meta-slot-end">
                 {end}
             </HStack>
         </HStack>
@@ -186,10 +203,16 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
         if (!leadingAccessory) {
             return (
                 <HStack className="items-center" style={{ gap: META_GAP }} testID="meta-row">
-                    <HStack className="items-center" style={{ flex: 1, minWidth: 0 }} testID="meta-slot-start">
+                    <HStack className="items-center" style={{ flexShrink: 0 }} testID="meta-slot-start">
                         {ageEl}
                     </HStack>
-                    <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
+                    <HStack
+                        className="items-center"
+                        space="xs"
+                        style={{ flex: 1, minWidth: 0, justifyContent: 'flex-end' }}
+                        testID="meta-flag-language"
+                    >
+                        {placeEl}
                         {flagEl}
                         {languageEl}
                     </HStack>
@@ -201,7 +224,8 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
                 {leadingAccessory}
             </HStack>,
             // The flag sits immediately left of the language (owner).
-            <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-flag-language">
+            <HStack className="items-center" space="xs" style={{ flexShrink: 1, minWidth: 0 }} testID="meta-flag-language">
+                {placeEl}
                 {flagEl}
                 {languageEl}
             </HStack>,
@@ -231,7 +255,8 @@ export const ArticleMetaRow: React.FC<ArticleMetaRowProps> = ({
     //
     //   |📰 De Telegraaf        🕒 22h        🇳🇱 Dutch|
     const flagAndLanguage = (
-        <HStack className="items-center" space="xs" style={{ flexShrink: 0 }}>
+        <HStack className="items-center" space="xs" style={{ flexShrink: 1, minWidth: 0 }}>
+            {placeEl}
             {flagEl}
             {showLanguageSlot && language ? (
                 <HStack className="items-center" space="xs" style={{ flexShrink: 0 }} testID="meta-language-slot">

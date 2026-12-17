@@ -119,6 +119,8 @@ interface ArticleCompactCardBaseProps {
   pubDate?: string | null;
   languageCode?: string | null;
   countryCode?: string | null;
+  /** Where the story is (`placeOf`), beside the flag in the meta row. */
+  place?: string | null;
   /** Publisher display name — shown in the footer (next to the country flag). */
   publicationName?: string | null;
   isNew?: boolean;
@@ -190,6 +192,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
   pubDate,
   languageCode,
   countryCode,
+  place,
   publicationName,
   isNew = false,
   recyclingKey,
@@ -238,6 +241,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
     meta.publication,
     timeLabel ?? (showRecency ? meta.age : null),
     spokenPriority,
+    place,
     meta.language,
     statusLabel,
     similarCount != null && similarCount >= 1 ? t(reports ? 'feed.moreReports' : 'feed.similarArticles', { count: similarCount }) : null,
@@ -298,6 +302,7 @@ const ArticleCompactCardBaseImpl: React.FC<ArticleCompactCardBaseProps> = ({
                 leadingAccessory={priorityAccessory}
                 showRecency={showRecency || shownAge != null}
                 ageText={shownAge}
+                place={place}
               />
             </Box>
             {metaAccessory}

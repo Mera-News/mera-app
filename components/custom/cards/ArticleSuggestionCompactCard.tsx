@@ -13,6 +13,7 @@ import { ArticleSuggestionStatus } from '@/lib/database/article-suggestion-statu
 import type { CardFeedbackHandlers } from '@/components/custom/feed/use-feedback-sheet';
 import type { Verdict } from '@/lib/stores/feed-order-store';
 import { ForYouSuggestion } from '@/lib/stores/for-you-store';
+import { placeOf } from '@/components/custom/article-meta-strings';
 import React, { useMemo } from 'react';
 
 interface ArticleSuggestionCompactCardProps {
@@ -152,6 +153,7 @@ const ArticleSuggestionCompactCardImpl: React.FC<ArticleSuggestionCompactCardPro
         pubDate={suggestion.firstPubDate ?? suggestion.createdAt}
         languageCode={suggestion.language_code}
         countryCode={suggestion.country_code}
+        place={placeOf(suggestion.geoTags)}
         publicationName={suggestion.publication_name}
         recyclingKey={suggestion._id}
         dimmed={dimmed || verdict != null}
