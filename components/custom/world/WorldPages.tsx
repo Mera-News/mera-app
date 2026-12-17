@@ -24,6 +24,7 @@ import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
 import type { CanonicalTopic, CanonicalTopicFacet } from '@/lib/generated/graphql-types';
 import { WORLD_TOPIC_PILL_ENABLED } from '@/lib/config/feature-gates';
+import { displayPublicationName, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
@@ -81,9 +82,15 @@ export function WorldPages() {
         if (latched) setPick(null);
     }, [latched]);
 
+    // Display sites show the display name; the store re-renders this on a landed name. Writes keep rawName.
+    const displayNames = usePublicationDisplayStore((s) => s.names);
+    const requestDisplay = usePublicationDisplayStore((s) => s.request);
+    useEffect(() => {
+        for (const p of pages) if (p.kind === 'publication') requestDisplay(p.pub.rawName);
+    }, [pages, requestDisplay]);
     const pageLabel = useCallback(
-        (p: ExplorePage) => (p.kind === 'publication' ? p.pub.rawName : p.kind === 'world' ? t(PAGE_META.world.labelKey) : p.world.scope.label),
-        [t],
+        (p: ExplorePage) => (p.kind === 'publication' ? (displayNames[p.pub.rawName] ?? p.pub.rawName) : p.kind === 'world' ? t(PAGE_META.world.labelKey) : p.world.scope.label),
+        [t, displayNames],
     );
     const pills: PagePill[] = useMemo(
         () =>
@@ -131,7 +138,7 @@ export function WorldPages() {
         commit.then(
             (res) => {
                 if (res.failed > 0) toastManager.showInfo(t('you.sources.saveError'));
-                if (res.followed.length > 0) setAsks(res.followed.map((f) => ({ pub: f.pub, label: f.label })));
+                if (res.followed.length > 0) setAsks(res.followed.map((f) => ({ pub: f.pub, label: displayPublicationName(f.pub.rawName), pref: f.pref })));
             },
             (error) => logger.captureException(error, { tags: { component: 'WorldPages', method: 'commitExploreDraft' } }),
         );

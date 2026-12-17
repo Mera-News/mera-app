@@ -150,7 +150,9 @@ function PageRows({
         return known.length ? known.reduce((a, b) => a + b, 0) / known.length : ROW_FALLBACK;
     };
     const drop = useCallback(
-        (from: number, dy: number) => {
+        (id: DraftPage['id'], dy: number) => {
+            const from = pages.findIndex((p) => p.id === id);
+            if (from < 0) return;
             const to = Math.max(0, Math.min(pages.length - 1, from + Math.round(dy / rowHeight())));
             if (to !== from) onMove(from, to);
         },
@@ -187,7 +189,7 @@ function PageRow({
     readonly index: number;
     readonly count: number;
     readonly onLayoutHeight: (h: number) => void;
-    readonly onDrop: (from: number, dy: number) => void;
+    readonly onDrop: (id: DraftPage['id'], dy: number) => void;
     readonly onMove: (from: number, to: number) => void;
     readonly onRemove: (id: DraftPage['id']) => void;
 }) {
@@ -208,13 +210,13 @@ function PageRow({
                     ty.set(e.translationY);
                 })
                 .onEnd((e) => {
-                    runOnJS(onDrop)(index, e.translationY);
+                    runOnJS(onDrop)(page.id, e.translationY);
                 })
                 .onFinalize(() => {
                     lifted.set(0);
                     ty.set(0);
                 }),
-        [index, onDrop, lifted, ty],
+        [page.id, onDrop, lifted, ty],
     );
     const style = useAnimatedStyle(() => ({
         zIndex: lifted.get() ? 10 : 0,

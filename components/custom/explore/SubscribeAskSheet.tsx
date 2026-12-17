@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 
 import TallSheet, { SheetButton } from '@/components/custom/sheets/TallSheet';
 import { monogramHueOf, monogramInks, monogramOf } from '@/components/custom/publication-page/publication-format';
+import type { SetSourcePrefResult } from '@/lib/database/services/publication-pref-ui-actions';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 import { useSubscriptions } from '@/components/custom/publication-preferences/use-subscriptions';
 import { useColors } from '@/lib/theme/tokens';
@@ -16,6 +17,8 @@ export interface SubscribeAsk {
     readonly pub: FollowablePublication;
     /** As shown (the display name). */
     readonly label: string;
+    /** The Preferred boost Done wrote; Subscribed does not keep it (it would sort x3 instead of x2). */
+    readonly pref?: SetSourcePrefResult;
 }
 
 const TILE = 48;
@@ -34,10 +37,16 @@ export default function SubscribeAskSheet({ queue, onDone }: { queue: readonly S
         if (write) void write();
         setOpen(false);
     };
+    const subscribe = async () => {
+        if (!(await addSubscription(chosen)) || !ask.pref) return;
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const { revertSourcePrefChange } = require('@/lib/database/services/publication-pref-ui-actions') as typeof import('@/lib/database/services/publication-pref-ui-actions');
+        await revertSourcePrefChange(ask.pref);
+    };
     const footer = (
         <>
             <SheetButton kind="ghost" label={t('explore.subscribeAsk.no')} onPress={() => answer(() => declineSubscription(chosen))} testID="explore-subscribe-ask-no" />
-            <SheetButton kind="fill" label={t('explore.subscribeAsk.yes')} onPress={() => answer(() => addSubscription(chosen))} testID="explore-subscribe-ask-yes" />
+            <SheetButton kind="fill" label={t('explore.subscribeAsk.yes')} onPress={() => answer(subscribe)} testID="explore-subscribe-ask-yes" />
         </>
     );
     return (

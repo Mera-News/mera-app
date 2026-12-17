@@ -4,6 +4,7 @@
 // added, new publications are followed, then the order is saved. So a country removed and added back, or
 // a publication followed and unfollowed, in one draft writes nothing. World is reorderable, never removed.
 import { countryPageId, publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
+import type { SetSourcePrefResult } from '@/lib/database/services/publication-pref-ui-actions';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
 
 export type DraftPage =
@@ -81,7 +82,7 @@ export interface ExploreCommitPorts {
 
 export interface ExploreCommitResult {
     /** Publications newly followed, in the order they were added (the subscribe question asks about each). */
-    readonly followed: readonly { readonly pub: FollowablePublication; readonly label: string }[];
+    readonly followed: readonly { readonly pub: FollowablePublication; readonly label: string; readonly pref?: SetSourcePrefResult }[];
     /** Writes that failed (a publication's names could not be had). */
     readonly failed: number;
 }
@@ -91,13 +92,12 @@ export async function commitExploreDraft(d: ExploreDraft, ports: ExploreCommitPo
     const before = new Set(d.initial.map((p) => p.id));
     const after = new Set(d.pages.map((p) => p.id));
     let failed = 0;
-    const attempt = async (write: () => Promise<unknown>): Promise<boolean> => {
+    const attempt = async (write: () => Promise<unknown>): Promise<{ ok: boolean; value?: unknown }> => {
         try {
-            await write();
-            return true;
+            return { ok: true, value: await write() };
         } catch {
             failed += 1;
-            return false;
+            return { ok: false };
         }
     };
     const gone = d.initial.filter((p) => !after.has(p.id));
@@ -106,8 +106,12 @@ export async function commitExploreDraft(d: ExploreDraft, ports: ExploreCommitPo
     for (const pub of d.unfollowOnly.values()) await attempt(() => ports.unfollow(pub));
     const added = d.pages.filter((p) => !before.has(p.id));
     for (const p of added) if (p.kind === 'country') await attempt(() => ports.addCountry(p.alpha2));
-    const followed: { pub: FollowablePublication; label: string }[] = [];
-    for (const p of added) if (p.kind === 'publication' && (await attempt(() => ports.follow(p.pub)))) followed.push({ pub: p.pub, label: p.label });
+    const followed: { pub: FollowablePublication; label: string; pref?: SetSourcePrefResult }[] = [];
+    for (const p of added) {
+        if (p.kind !== 'publication') continue;
+        const r = await attempt(() => ports.follow(p.pub));
+        if (r.ok) followed.push({ pub: p.pub, label: p.label, pref: r.value as SetSourcePrefResult | undefined });
+    }
     ports.saveOrder(d.pages.map((p) => p.id));
     return { followed, failed };
 }
