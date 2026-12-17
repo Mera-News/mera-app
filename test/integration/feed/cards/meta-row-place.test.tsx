@@ -39,7 +39,8 @@ const HOUR_AGO = () => new Date(Date.now() - 3600_000).toISOString();
 describe('placeOf', () => {
     it('takes the first city in title case, else the region, trimmed', () => {
         expect(placeOf([{ city: ' new delhi ', region: 'Delhi' }])).toBe('New Delhi');
-        expect(placeOf([{ region: '  Gujarat ' }, { city: 'rajkot' }])).toBe('Gujarat');
+        expect(placeOf([{ region: '  gujarat ' }, { city: 'rajkot' }])).toBe('Gujarat');
+        expect(placeOf([{ region: 'tamil nadu' }])).toBe('Tamil Nadu');
         expect(placeOf([{ city: '  ', region: null }, { city: 'rajkot' }])).toBe('Rajkot');
         expect(placeOf([])).toBeNull();
         expect(placeOf(null)).toBeNull();
