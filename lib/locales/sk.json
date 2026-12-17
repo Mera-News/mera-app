@@ -1935,7 +1935,8 @@
       "discardedEmpty": "Zatiaľ nič z tohto faktu nie je vynechané z prehľadu.",
       "deleteTopicA11y": "Odstrániť {{topic}}",
       "deleteTopicTitle": "Odstrániť tému?",
-      "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o."
+      "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o.",
+      "feedLevel": "Úroveň kanála"
     }
   },
   "optimisationPlan": {

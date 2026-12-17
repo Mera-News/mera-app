@@ -1616,7 +1616,8 @@
       "discardedEmpty": "Aún no hay nada dejado fuera de tu feed para este hecho.",
       "deleteTopicA11y": "Eliminar {{topic}}",
       "deleteTopicTitle": "¿Eliminar tema?",
-      "deleteTopicBody": "Mera deja de usarlo para este hecho y no volverá a sugerirlo. Se puede volver a activar desde Mostrar menos de."
+      "deleteTopicBody": "Mera deja de usarlo para este hecho y no volverá a sugerirlo. Se puede volver a activar desde Mostrar menos de.",
+      "feedLevel": "Nivel del feed"
     }
   },
   "optimisationPlan": {

@@ -1610,7 +1610,8 @@
       "discardedEmpty": "Bu bilgi için akışınızın dışında bırakılan bir şey henüz yok.",
       "deleteTopicA11y": "{{topic}} sil",
       "deleteTopicTitle": "Konu silinsin mi?",
-      "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz."
+      "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz.",
+      "feedLevel": "Akış seviyesi"
     }
   },
   "optimisationPlan": {

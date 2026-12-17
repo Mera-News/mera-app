@@ -1584,7 +1584,8 @@
       "discardedEmpty": "這項事實目前還沒有被排除在你的資訊流之外的內容。",
       "deleteTopicA11y": "刪除{{topic}}",
       "deleteTopicTitle": "刪除主題？",
-      "deleteTopicBody": "梅拉不會再將此主題用於這項事實，也不會再推薦它。你可以在「減少顯示」中將它恢復。"
+      "deleteTopicBody": "梅拉不會再將此主題用於這項事實，也不會再推薦它。你可以在「減少顯示」中將它恢復。",
+      "feedLevel": "資訊流等級"
     }
   },
   "optimisationPlan": {

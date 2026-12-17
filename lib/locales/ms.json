@@ -1788,7 +1788,8 @@
       "discardedEmpty": "Belum ada yang dikeluarkan daripada suapan anda untuk fakta ini.",
       "deleteTopicA11y": "Padam {{topic}}",
       "deleteTopicTitle": "Padam topik?",
-      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang."
+      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang.",
+      "feedLevel": "Tahap suapan"
     }
   },
   "optimisationPlan": {

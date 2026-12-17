@@ -1886,7 +1886,8 @@
       "discardedEmpty": "De moment, no hi ha res deixat fora del teu feed per a aquest fet.",
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Vols eliminar el tema?",
-      "deleteTopicBody": "Mera deixa d'usar-lo per a aquest fet i no te'l tornarà a suggerir. Pots recuperar-lo des de Mostra menys de."
+      "deleteTopicBody": "Mera deixa d'usar-lo per a aquest fet i no te'l tornarà a suggerir. Pots recuperar-lo des de Mostra menys de.",
+      "feedLevel": "Nivell del feed"
     }
   },
   "optimisationPlan": {

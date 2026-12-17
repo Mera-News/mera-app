@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Pa gen anyen ki kite deyò fil ou pou reyalite sa a ankò.",
       "deleteTopicA11y": "Efase {{topic}}",
       "deleteTopicTitle": "Efase sijè a?",
-      "deleteTopicBody": "Mera sispann itilize l pou reyalite sa a epi l p ap sijere l ankò. Ou ka remete l soti nan Montre mwens nan."
+      "deleteTopicBody": "Mera sispann itilize l pou reyalite sa a epi l p ap sijere l ankò. Ou ka remete l soti nan Montre mwens nan.",
+      "feedLevel": "Nivo fiks"
     }
   },
   "optimisationPlan": {

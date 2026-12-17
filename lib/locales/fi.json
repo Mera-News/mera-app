@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Tältä faktalta ei ole vielä mitään jätetty syötteestäsi pois.",
       "deleteTopicA11y": "Poista {{topic}}",
       "deleteTopicTitle": "Poistetaanko aihe?",
-      "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta."
+      "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta.",
+      "feedLevel": "Syötteen taso"
     }
   },
   "optimisationPlan": {

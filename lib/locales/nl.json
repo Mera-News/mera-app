@@ -1608,7 +1608,8 @@
       "discardedEmpty": "Voor dit feit is nog niets uit je feed weggelaten.",
       "deleteTopicA11y": "{{topic}} verwijderen",
       "deleteTopicTitle": "Onderwerp verwijderen?",
-      "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van."
+      "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van.",
+      "feedLevel": "Feedniveau"
     }
   },
   "optimisationPlan": {

@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Ingenting er holdt utenfor feeden din for dette faktumet ennå.",
       "deleteTopicA11y": "Slett {{topic}}",
       "deleteTopicTitle": "Slette tema?",
-      "deleteTopicBody": "Mera slutter å bruke det for dette faktumet og foreslår det ikke igjen. Du kan hente det tilbake under Vis mindre av."
+      "deleteTopicBody": "Mera slutter å bruke det for dette faktumet og foreslår det ikke igjen. Du kan hente det tilbake under Vis mindre av.",
+      "feedLevel": "Nivå i feeden"
     }
   },
   "optimisationPlan": {

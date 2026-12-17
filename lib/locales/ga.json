@@ -1984,7 +1984,8 @@
       "discardedEmpty": "Níl aon rud fágtha as do fhotha don fhíric seo fós.",
       "deleteTopicA11y": "Scrios {{topic}}",
       "deleteTopicTitle": "Scrios an t-ábhar?",
-      "deleteTopicBody": "Stopfaidh Mera de é a úsáid don fhíric seo agus ní mholfaidh sé arís é. Is féidir leat é a fháil ar ais ó Taispeáin níos lú de."
+      "deleteTopicBody": "Stopfaidh Mera de é a úsáid don fhíric seo agus ní mholfaidh sé arís é. Is féidir leat é a fháil ar ais ó Taispeáin níos lú de.",
+      "feedLevel": "Leibhéal an fheeds"
     }
   },
   "optimisationPlan": {

@@ -1886,7 +1886,8 @@
       "discardedEmpty": "Aínda non hai nada fóra do feed para este dato.",
       "deleteTopicA11y": "Eliminar {{topic}}",
       "deleteTopicTitle": "Eliminar o tema?",
-      "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de."
+      "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de.",
+      "feedLevel": "Nivel do feed"
     }
   },
   "optimisationPlan": {

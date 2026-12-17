@@ -1584,7 +1584,8 @@
       "discardedEmpty": "Belum ada yang disingkirkan dari feed Anda untuk fakta ini.",
       "deleteTopicA11y": "Hapus {{topic}}",
       "deleteTopicTitle": "Hapus topik?",
-      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit."
+      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit.",
+      "feedLevel": "Tingkat umpan"
     }
   },
   "optimisationPlan": {

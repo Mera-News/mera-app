@@ -1616,7 +1616,8 @@
       "discardedEmpty": "Nada foi deixado fora do seu feed para este fato ainda.",
       "deleteTopicA11y": "Excluir {{topic}}",
       "deleteTopicTitle": "Excluir tema?",
-      "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de."
+      "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de.",
+      "feedLevel": "Nível do feed"
     }
   },
   "optimisationPlan": {

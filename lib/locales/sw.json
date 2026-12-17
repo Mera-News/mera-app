@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Hakuna kilichoachwa nje ya mlisho wako kwa taarifa hii bado.",
       "deleteTopicA11y": "Futa {{topic}}",
       "deleteTopicTitle": "Futa mada?",
-      "deleteTopicBody": "Mera ataacha kuitumia kwa taarifa hii na hatapendekeza tena. Unaweza kuirudisha kutoka Onyesha kidogo cha."
+      "deleteTopicBody": "Mera ataacha kuitumia kwa taarifa hii na hatapendekeza tena. Unaweza kuirudisha kutoka Onyesha kidogo cha.",
+      "feedLevel": "Kiwango cha mlisho"
     }
   },
   "optimisationPlan": {

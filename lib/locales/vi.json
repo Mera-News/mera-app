@@ -1586,7 +1586,8 @@
       "discardedEmpty": "Chưa có câu chuyện nào bị loại khỏi nguồn tin của bạn cho dữ kiện này.",
       "deleteTopicA11y": "Xóa {{topic}}",
       "deleteTopicTitle": "Xóa chủ đề?",
-      "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về."
+      "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về.",
+      "feedLevel": "Cấp độ nguồn tin"
     }
   },
   "optimisationPlan": {

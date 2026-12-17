@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Ekkert hefur verið sleppt úr straumnum þínum fyrir þessa staðreynd enn sem komið er.",
       "deleteTopicA11y": "Eyða {{topic}}",
       "deleteTopicTitle": "Eyða efni?",
-      "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af."
+      "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af.",
+      "feedLevel": "Stig straums"
     }
   },
   "optimisationPlan": {

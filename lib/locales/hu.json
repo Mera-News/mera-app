@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Ehhez a ténnyel még nincs kihagyott cikk a hírfolyamodból.",
       "deleteTopicA11y": "{{topic}} törlése",
       "deleteTopicTitle": "Törlöd a témát?",
-      "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod."
+      "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod.",
+      "feedLevel": "Hírfolyam szintje"
     }
   },
   "optimisationPlan": {

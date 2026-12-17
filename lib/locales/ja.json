@@ -1584,7 +1584,8 @@
       "discardedEmpty": "このファクトについて、フィードから除外されたストーリーはまだありません。",
       "deleteTopicA11y": "{{topic}}を削除",
       "deleteTopicTitle": "トピックを削除しますか？",
-      "deleteTopicBody": "メラはこのファクトではこのトピックを使わなくなり、再び提案することもありません。「次を減らす」から元に戻せます。"
+      "deleteTopicBody": "メラはこのファクトではこのトピックを使わなくなり、再び提案することもありません。「次を減らす」から元に戻せます。",
+      "feedLevel": "フィードのレベル"
     }
   },
   "optimisationPlan": {

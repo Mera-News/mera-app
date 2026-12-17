@@ -1886,7 +1886,8 @@
       "discardedEmpty": "Šim faktam vēl nav nekā, kas būtu atstāts ārpus tavas plūsmas.",
       "deleteTopicA11y": "Dzēst {{topic}}",
       "deleteTopicTitle": "Dzēst tēmu?",
-      "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par."
+      "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par.",
+      "feedLevel": "Plūsmas līmenis"
     }
   },
   "optimisationPlan": {

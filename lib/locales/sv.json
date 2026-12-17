@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Inget har utelämnats från ditt flöde för det här faktumet ännu.",
       "deleteTopicA11y": "Ta bort {{topic}}",
       "deleteTopicTitle": "Ta bort ämnet?",
-      "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av."
+      "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av.",
+      "feedLevel": "Flödesnivå"
     }
   },
   "optimisationPlan": {

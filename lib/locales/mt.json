@@ -1984,7 +1984,8 @@
       "discardedEmpty": "Għadu ma hemm xejn maħrġ mill-feed tiegħek għal dan il-fatt.",
       "deleteTopicA11y": "Ħassar {{topic}}",
       "deleteTopicTitle": "Titħassar is-suġġett?",
-      "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn."
+      "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn.",
+      "feedLevel": "Livell tal-feed"
     }
   },
   "optimisationPlan": {

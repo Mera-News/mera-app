@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Selle fakti kohta pole veel midagi voost välja jäetud.",
       "deleteTopicA11y": "Kustuta {{topic}}",
       "deleteTopicTitle": "Kas kustutada teema?",
-      "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem."
+      "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem.",
+      "feedLevel": "Voogu tase"
     }
   },
   "optimisationPlan": {

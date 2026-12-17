@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Niks is nog uit jou stroom gelaat vir hierdie feit nie.",
       "deleteTopicA11y": "Verwyder {{topic}}",
       "deleteTopicTitle": "Verwyder onderwerp?",
-      "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van."
+      "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van.",
+      "feedLevel": "Voerlvlak"
     }
   },
   "optimisationPlan": {

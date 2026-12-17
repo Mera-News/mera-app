@@ -1886,7 +1886,8 @@
       "discardedEmpty": "Za ovu činjenicu još ništa nije izostavljeno iz tvog feeda.",
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrisati temu?",
-      "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o."
+      "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o.",
+      "feedLevel": "Razina feeda"
     }
   },
   "optimisationPlan": {

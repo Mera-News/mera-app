@@ -1837,7 +1837,8 @@
       "discardedEmpty": "Ankoraŭ nenio lasita ekster via fluo por ĉi tiu fakto.",
       "deleteTopicA11y": "Forigi {{topic}}",
       "deleteTopicTitle": "Ĉu forigi temon?",
-      "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de."
+      "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de.",
+      "feedLevel": "Nivelo de fluo"
     }
   },
   "optimisationPlan": {

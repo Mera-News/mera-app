@@ -1702,7 +1702,8 @@
       "discardedEmpty": "Na razie nic z Twojego feedu nie zostało pominięte dla tego faktu.",
       "deleteTopicA11y": "Usuń {{topic}}",
       "deleteTopicTitle": "Usunąć temat?",
-      "deleteTopicBody": "Mera przestaje go używać przy tym fakcie i nie będzie go więcej podpowiadać. Można go przywrócić z Pokazuj mniej."
+      "deleteTopicBody": "Mera przestaje go używać przy tym fakcie i nie będzie go więcej podpowiadać. Można go przywrócić z Pokazuj mniej.",
+      "feedLevel": "Poziom kanału"
     }
   },
   "optimisationPlan": {
