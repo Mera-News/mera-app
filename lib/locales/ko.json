@@ -1079,12 +1079,7 @@
       "field": "언론사 또는 국가"
     },
     "addPagesA11y": "탐색에 페이지 추가",
-    "pageRemoved": "{{name}} 페이지를 탐색에서 삭제했어요",
-    "subscribeAsk": {
-      "title": "{{publisher}} 구독하시나요?",
-      "yes": "네",
-      "no": "아니요"
-    }
+    "pageRemoved": "{{name}} 페이지를 탐색에서 삭제했어요"
   },
   "forYou": {
     "headlineSectionGlobal": "전 세계 뉴스",

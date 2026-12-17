@@ -547,12 +547,7 @@
       "field": "یک رسانه یا کشور"
     },
     "addPagesA11y": "افزودن صفحه به کاوش",
-    "pageRemoved": "{{name}} از کاوش حذف شد",
-    "subscribeAsk": {
-      "title": "آیا مشترک {{publisher}} هستید؟",
-      "yes": "بله",
-      "no": "نه"
-    }
+    "pageRemoved": "{{name}} از کاوش حذف شد"
   },
   "forYou": {
     "headlineSectionGlobal": "تیترهای جهان",

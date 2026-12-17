@@ -547,12 +547,7 @@
       "field": "Një botim ose vend"
     },
     "addPagesA11y": "Shto faqe te Eksploro",
-    "pageRemoved": "{{name}} u hoq nga Eksploro",
-    "subscribeAsk": {
-      "title": "A je abonuar te {{publisher}}?",
-      "yes": "Po",
-      "no": "Jo"
-    }
+    "pageRemoved": "{{name}} u hoq nga Eksploro"
   },
   "forYou": {
     "headlineSectionGlobal": "Titujt nga bota",

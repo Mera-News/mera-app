@@ -1098,12 +1098,7 @@
       "field": "Een publicatie of land"
     },
     "addPagesA11y": "Pagina's aan Explore toevoegen",
-    "pageRemoved": "{{name}} is uit Explore verwijderd",
-    "subscribeAsk": {
-      "title": "Abonneer je op {{publisher}}?",
-      "yes": "Ja",
-      "no": "Nee"
-    }
+    "pageRemoved": "{{name}} is uit Explore verwijderd"
   },
   "forYou": {
     "headlineSectionGlobal": "Nieuws uit de wereld",

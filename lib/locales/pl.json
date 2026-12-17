@@ -1162,12 +1162,7 @@
       "field": "Publikacja lub kraj"
     },
     "addPagesA11y": "Dodaj strony do sekcji Odkrywaj",
-    "pageRemoved": "Usunięto {{name}} z sekcji Odkrywaj",
-    "subscribeAsk": {
-      "title": "Czy subskrybujesz {{publisher}}?",
-      "yes": "Tak",
-      "no": "Nie"
-    }
+    "pageRemoved": "Usunięto {{name}} z sekcji Odkrywaj"
   },
   "forYou": {
     "headlineSectionGlobal": "Wiadomości ze świata",

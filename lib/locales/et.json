@@ -547,12 +547,7 @@
       "field": "Väljaanne või riik"
     },
     "addPagesA11y": "Lisa lehti jaotisse Avasta",
-    "pageRemoved": "{{name}} eemaldati jaotisest Avasta",
-    "subscribeAsk": {
-      "title": "Kas tellid väljaannet {{publisher}}?",
-      "yes": "Jah",
-      "no": "Ei"
-    }
+    "pageRemoved": "{{name}} eemaldati jaotisest Avasta"
   },
   "forYou": {
     "headlineSectionGlobal": "Maailma pealkirjad",

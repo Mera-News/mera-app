@@ -599,12 +599,7 @@
       "field": "Medij ali država"
     },
     "addPagesA11y": "Dodaj strani v Raziskovanje",
-    "pageRemoved": "{{name}} je odstranjen iz Raziskovanja",
-    "subscribeAsk": {
-      "title": "Ali se naročate na {{publisher}}?",
-      "yes": "Da",
-      "no": "Ne"
-    }
+    "pageRemoved": "{{name}} je odstranjen iz Raziskovanja"
   },
   "forYou": {
     "headlineSectionGlobal": "Naslovi iz sveta",

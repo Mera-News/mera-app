@@ -1103,12 +1103,7 @@
       "field": "Uma publicação ou país"
     },
     "addPagesA11y": "Adicionar páginas ao Explorar",
-    "pageRemoved": "{{name}} foi removido do Explorar",
-    "subscribeAsk": {
-      "title": "Você assina o {{publisher}}?",
-      "yes": "Sim",
-      "no": "Não"
-    }
+    "pageRemoved": "{{name}} foi removido do Explorar"
   },
   "forYou": {
     "headlineSectionGlobal": "Notícias do mundo",

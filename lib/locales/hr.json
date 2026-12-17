@@ -573,12 +573,7 @@
       "field": "Izdavač ili država"
     },
     "addPagesA11y": "Dodaj stranice u Istraži",
-    "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži",
-    "subscribeAsk": {
-      "title": "Imaš li pretplatu na {{publisher}}?",
-      "yes": "Da",
-      "no": "Ne"
-    }
+    "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži"
   },
   "forYou": {
     "headlineSectionGlobal": "Naslovi iz svijeta",

@@ -573,12 +573,7 @@
       "field": "Publikācija vai valsts"
     },
     "addPagesA11y": "Pievienot lapas sadaļai Izpēte",
-    "pageRemoved": "{{name}} noņemts no sadaļas Izpēte",
-    "subscribeAsk": {
-      "title": "Vai tu abonē {{publisher}}?",
-      "yes": "Jā",
-      "no": "Nē"
-    }
+    "pageRemoved": "{{name}} noņemts no sadaļas Izpēte"
   },
   "forYou": {
     "headlineSectionGlobal": "Ziņas no pasaules",

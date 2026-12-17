@@ -547,12 +547,7 @@
       "field": "Издание или държава"
     },
     "addPagesA11y": "Добави страници в Разгледай",
-    "pageRemoved": "{{name}} е премахнат от Разгледай",
-    "subscribeAsk": {
-      "title": "Абониран ли си за {{publisher}}?",
-      "yes": "Да",
-      "no": "Не"
-    }
+    "pageRemoved": "{{name}} е премахнат от Разгледай"
   },
   "forYou": {
     "headlineSectionGlobal": "Заглавия от света",

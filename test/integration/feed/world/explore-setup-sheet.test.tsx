@@ -34,24 +34,35 @@ const PAGES: DraftPage[] = [
     { kind: 'publication', id: 'pub:p1', label: 'Der Spiegel', pub: { publisherId: 'p1', rawName: 'Der Spiegel' } },
 ];
 
-it('removes, adds a suggested country and follows a suggested publication in the draft, handed over on Done', async () => {
+it('a suggested publication + commits the draft so far and closes, like Done', async () => {
     const onDone = jest.fn<void, [ExploreDraft]>();
     await render(
-        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD', 'DEU']} followed={[]} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
+        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD', 'DEU']} followed={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
     );
     expect(screen.getByTestId('explore-setup-sheet')).toBeTruthy();
     expect(screen.queryByTestId('explore-setup-page-world-remove')).toBeNull();
     await fireEvent.press(screen.getByTestId('explore-setup-page-pub:p1-remove'));
     expect(screen.queryByTestId('explore-setup-page-pub:p1')).toBeNull();
 
-    // DE: a place country with no page. NL has its page, so it is not offered.
+    // DE: a place country with no page. NL has its page, so it is not offered. A country's + keeps the sheet open.
     expect(screen.queryByTestId('explore-setup-suggest-country-NL')).toBeNull();
     await fireEvent.press(screen.getByTestId('explore-setup-suggest-country-DE-add'));
-    await fireEvent.press(screen.getByTestId('explore-setup-suggest-pub-p2'));
     expect(screen.getByTestId('explore-setup-page-country:DE')).toBeTruthy();
-    expect(screen.getByTestId('explore-setup-page-pub:p2')).toBeTruthy();
+    expect(onDone).not.toHaveBeenCalled();
 
-    await fireEvent.press(screen.getByTestId('explore-setup-done'));
+    // A publication looks like a country (a +, no star), and its + hands the whole draft over at once.
+    expect(screen.queryByTestId('explore-setup-suggest-pub-p2-star')).toBeNull();
+    await fireEvent.press(screen.getByTestId('explore-setup-suggest-pub-p2-add'));
+    expect(onDone).toHaveBeenCalledTimes(1);
     const draft = onDone.mock.calls[0][0];
     expect(draft.pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'country:DE', 'pub:p2']);
+});
+
+it('Done hands the draft over', async () => {
+    const onDone = jest.fn<void, [ExploreDraft]>();
+    await render(
+        <ExploreSetupSheet visible pages={PAGES} placeCountries={['NLD']} followed={[]} muted={new Set()} onDone={onDone} onClose={() => {}} onClosed={() => {}} />,
+    );
+    await fireEvent.press(screen.getByTestId('explore-setup-done'));
+    expect(onDone.mock.calls[0][0].pages.map((p) => p.id)).toEqual(['world', 'country:NL', 'pub:p1']);
 });

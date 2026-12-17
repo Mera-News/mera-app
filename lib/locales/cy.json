@@ -651,12 +651,7 @@
       "field": "Cyhoeddiad neu wlad"
     },
     "addPagesA11y": "Ychwanegu tudalennau at Archwilio",
-    "pageRemoved": "Tynnwyd {{name}} o Archwilio",
-    "subscribeAsk": {
-      "title": "Ydych chi'n tanysgrifio i {{publisher}}?",
-      "yes": "Ydw",
-      "no": "Nac ydw"
-    }
+    "pageRemoved": "Tynnwyd {{name}} o Archwilio"
   },
   "forYou": {
     "headlineSectionGlobal": "Penawdau o'r byd",

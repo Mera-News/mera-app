@@ -1080,12 +1080,7 @@
       "field": "แหล่งข่าวหรือประเทศ"
     },
     "addPagesA11y": "เพิ่มหน้าลงในสำรวจ",
-    "pageRemoved": "นำ {{name}} ออกจากสำรวจแล้ว",
-    "subscribeAsk": {
-      "title": "คุณสมัครสมาชิก {{publisher}} อยู่หรือไม่?",
-      "yes": "ใช่",
-      "no": "ไม่"
-    }
+    "pageRemoved": "นำ {{name}} ออกจากสำรวจแล้ว"
   },
   "forYou": {
     "headlineSectionGlobal": "ข่าวสารจากทั่วโลก",

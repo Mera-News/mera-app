@@ -2,7 +2,6 @@ import ExploreSetupSheet from '@/components/custom/explore/ExploreSetupSheet';
 import { commitExploreDraft, type DraftPage, type ExploreCommitResult, type ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
 import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
 import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/explore/ScopeArticleList';
-import SubscribeAskSheet, { type SubscribeAsk } from '@/components/custom/explore/SubscribeAskSheet';
 import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
 import TabPages from '@/components/custom/nav/TabPages';
@@ -24,7 +23,7 @@ import { ArticleService } from '@/lib/article-service';
 import { effectivePick, topicLabel } from '@/lib/explore/topic-filter';
 import type { CanonicalTopic, CanonicalTopicFacet } from '@/lib/generated/graphql-types';
 import { WORLD_TOPIC_PILL_ENABLED } from '@/lib/config/feature-gates';
-import { displayPublicationName, usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
+import { usePublicationDisplayStore } from '@/lib/stores/publication-display-store';
 import { useIsOnline } from '@/lib/stores/network-store';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { baseLang } from '@/lib/algorithms/geo-language-priority';
@@ -41,16 +40,16 @@ const DEFAULT_WINDOW: ExploreWindowHours = 24;
  * (`PublicationArticleList`). The title reads "Headlines" on World and country
  * pages, the publication's name on its page.
  *
- * The + chip opens the setup sheet (draft-only, written on Done); then one
- * subscribe question per newly followed publication. A long press on a chip
- * shows × on every chip but World; × removes with Undo.
+ * The + chip opens the setup sheet (a draft, written on Done or on a
+ * publication's +). A long press on a chip shows × on every chip but World;
+ * × removes with Undo.
  *
  * The search icon in the header opens the full-screen Search route, a root
  * push, so this tab stays mounted underneath and Cancel lands where it was.
  */
 export function WorldPages() {
     const { t } = useTranslation();
-    const { pages, loaded, countries, followed } = useExplorePages();
+    const { pages, loaded, countries, followed, muted } = useExplorePages();
     const countriesKey = countries.join(',');
     const listEndClearance = useListEndClearance();
     const online = useIsOnline();
@@ -60,7 +59,6 @@ export function WorldPages() {
     const [setupKey, setSetupKey] = useState(0);
     // Done's writes, awaited once the sheet is gone.
     const commitRef = useRef<Promise<ExploreCommitResult> | null>(null);
-    const [asks, setAsks] = useState<readonly SubscribeAsk[]>([]);
     const language = baseLang(appLanguage) ?? 'en';
 
     // Topic filter. The pick is tab-session state only: never stored, never in a URL, never logged.
@@ -121,6 +119,8 @@ export function WorldPages() {
         setSetupOpen(true);
     }, []);
     const onDone = useCallback((draft: ExploreDraft) => {
+        // A second tap (Done or a +) while the sheet slides out must not commit twice.
+        if (commitRef.current) return;
         commitRef.current = commitExploreDraft(draft, {
             removeCountry: removeWorldCountry,
             addCountry: addWorldCountry,
@@ -130,8 +130,7 @@ export function WorldPages() {
         });
         setSetupOpen(false);
     }, []);
-    // The sheet is gone: then the subscribe questions, or the failure toast (a Modal or toast raised while
-    // the sheet still closes is lost on Android).
+    // The sheet is gone: then the failure toast (a toast raised while the sheet still closes is lost on Android).
     const onSetupClosed = useCallback(() => {
         const commit = commitRef.current;
         commitRef.current = null;
@@ -139,7 +138,6 @@ export function WorldPages() {
         commit.then(
             (res) => {
                 if (res.failed > 0) toastManager.showInfo(t('you.sources.saveError'));
-                if (res.followed.length > 0) setAsks(res.followed.map((f) => ({ pub: f.pub, label: displayPublicationName(f.pub.rawName), pref: f.pref })));
             },
             (error) => logger.captureException(error, { tags: { component: 'WorldPages', method: 'commitExploreDraft' } }),
         );
@@ -254,12 +252,12 @@ export function WorldPages() {
                     pages={draftPages}
                     placeCountries={countries}
                     followed={followed}
+                    muted={muted}
                     onDone={onDone}
                     onClose={() => setSetupOpen(false)}
                     onClosed={onSetupClosed}
                 />
             ) : null}
-            {asks.length > 0 ? <SubscribeAskSheet queue={asks} onDone={() => setAsks([])} /> : null}
         </>
     );
 }

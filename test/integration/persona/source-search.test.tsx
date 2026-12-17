@@ -8,7 +8,7 @@ import { StyleSheet } from 'react-native';
 import PublicationPreferencesScreen from '@/components/custom/publication-preferences/PublicationPreferencesScreen';
 import SourcesList from '@/components/custom/publication-preferences/SourcesList';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
-import { getPreferenceKind, setPreferenceKind } from '@/lib/database/services/publication-preference-service';
+import { getPreferenceKind, setPreferenceKind, upsertScopePreference } from '@/lib/database/services/publication-preference-service';
 import { useAppLanguageStore } from '@/lib/stores/app-language-store';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, mockGql, mockGqlError, server } from '@/test/helpers';
@@ -210,5 +210,47 @@ describe('onboarding host', () => {
         await press(row);
         await waitFor(async () => expect(await getPreferenceKind('Der Spiegel')).toBe('boost'));
         expect(router.push).not.toHaveBeenCalled();
+    });
+});
+
+describe('explore host', () => {
+    const exploreDraft = (followed: boolean | undefined) => ({
+        follow: { isFollowed: jest.fn(() => followed), toggle: jest.fn() },
+        hasCountry: () => false,
+        addCountry: jest.fn(),
+        add: jest.fn(),
+    });
+
+    it('an unfollowed hit shows a + like a country, and the + adds it; there is no star', async () => {
+        server.use(answer([hit]));
+        const draft = exploreDraft(undefined);
+        await render(<SourcesList query="spiegel" items={[]} host="explore" draft={draft} />);
+        await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
+        expect(screen.queryByTestId('sources-hit-pub-1-star')).toBeNull();
+        await press(screen.getByTestId('sources-hit-pub-1-add'));
+        expect(draft.add).toHaveBeenCalledWith(expect.objectContaining({ publisherId: 'pub-1', rawName: 'Der Spiegel', countryCode: 'DEU' }));
+        expect(draft.follow.toggle).not.toHaveBeenCalled();
+    });
+
+    it('a hit from a preferred country is still added, never sent to the country help', async () => {
+        await upsertScopePreference({ scopeKind: 'country', scopeValue: 'DEU', label: 'Germany', weight: 0.5 });
+        server.use(answer([hit]));
+        const draft = exploreDraft(undefined);
+        await render(<SourcesList query="spiegel" items={[]} host="explore" draft={draft} />);
+        await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
+        await press(screen.getByTestId('sources-hit-pub-1-add'));
+        expect(draft.add).toHaveBeenCalled();
+    });
+
+    it('a followed hit keeps its lit star, which unfollows in the draft, even from a preferred country', async () => {
+        await upsertScopePreference({ scopeKind: 'country', scopeValue: 'DEU', label: 'Germany', weight: 0.5 });
+        server.use(answer([hit]));
+        const draft = exploreDraft(true);
+        await render(<SourcesList query="spiegel" items={[]} host="explore" draft={draft} />);
+        await screen.findByTestId('sources-hit-pub-1', {}, SLOW);
+        expect(screen.queryByTestId('sources-hit-pub-1-add')).toBeNull();
+        await press(screen.getByTestId('sources-hit-pub-1'));
+        expect(draft.follow.toggle).toHaveBeenCalledWith(expect.objectContaining({ publisherId: 'pub-1' }), true);
+        expect(draft.add).not.toHaveBeenCalled();
     });
 });

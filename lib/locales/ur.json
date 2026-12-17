@@ -547,12 +547,7 @@
       "field": "ایک اخبار یا ملک"
     },
     "addPagesA11y": "ایکسپلور میں صفحات شامل کریں",
-    "pageRemoved": "{{name}} کو ایکسپلور سے ہٹا دیا گیا",
-    "subscribeAsk": {
-      "title": "کیا آپ {{publisher}} کو سبسکرائب کرتے ہیں?",
-      "yes": "ہاں",
-      "no": "نہیں"
-    }
+    "pageRemoved": "{{name}} کو ایکسپلور سے ہٹا دیا گیا"
   },
   "forYou": {
     "headlineSectionGlobal": "دنیا کی سرخیاں",

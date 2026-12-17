@@ -547,12 +547,7 @@
       "field": "Chapisho au nchi"
     },
     "addPagesA11y": "Ongeza kurasa kwenye Gundua",
-    "pageRemoved": "{{name}} imeondolewa kwenye Gundua",
-    "subscribeAsk": {
-      "title": "Je, unajisajili kwa {{publisher}}?",
-      "yes": "Ndiyo",
-      "no": "Hapana"
-    }
+    "pageRemoved": "{{name}} imeondolewa kwenye Gundua"
   },
   "forYou": {
     "headlineSectionGlobal": "Habari kutoka duniani",

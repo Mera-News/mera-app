@@ -599,12 +599,7 @@
       "field": "Publikácia alebo krajina"
     },
     "addPagesA11y": "Pridať stránky do Explore",
-    "pageRemoved": "{{name}} bol odstránený z Explore",
-    "subscribeAsk": {
-      "title": "Predplácate si {{publisher}}?",
-      "yes": "Áno",
-      "no": "Nie"
-    }
+    "pageRemoved": "{{name}} bol odstránený z Explore"
   },
   "forYou": {
     "headlineSectionGlobal": "Správy zo sveta",

@@ -120,16 +120,18 @@ export function usePublicationRowPrefs({ undoUnstar = false, draft }: { undoUnst
         return {
             starred,
             subscribed: isSubscribed,
-            inheritedFrom: country,
+            // In Explore a country's star does not follow its publications, so it shows nothing there.
+            inheritedFrom: draft ? null : country,
             notPreferred: level === 'muted',
             busy: busy.has(p.publisherId),
             onStar: (shownAs: string) => {
-                if (country) {
-                    setHelpCountry(country);
-                    return;
-                }
+                // The draft first: in Explore a publication from a preferred country is its own chip.
                 if (draft) {
                     draft.toggle(p, starred);
+                    return;
+                }
+                if (country) {
+                    setHelpCountry(country);
                     return;
                 }
                 const pub = { publisherId: p.publisherId, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames };

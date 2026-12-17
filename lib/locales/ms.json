@@ -521,12 +521,7 @@
       "field": "Penerbitan atau negara"
     },
     "addPagesA11y": "Tambah halaman ke Explore",
-    "pageRemoved": "{{name}} dibuang daripada Explore",
-    "subscribeAsk": {
-      "title": "Adakah anda melanggan {{publisher}}?",
-      "yes": "Ya",
-      "no": "Tidak"
-    }
+    "pageRemoved": "{{name}} dibuang daripada Explore"
   },
   "forYou": {
     "headlineSectionGlobal": "Tajuk berita dari seluruh dunia",

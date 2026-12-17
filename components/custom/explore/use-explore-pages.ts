@@ -9,6 +9,7 @@ import { useMemo, useRef } from 'react';
 import { publicationPageId, type PageId } from '@/components/custom/nav/page-registry';
 import { useAdjustedSources, type TaggedPublication } from '@/components/custom/publication-preferences/use-adjusted-sources';
 import type { FollowablePublication } from '@/components/custom/publication-preferences/follow-publication';
+import { normalizePrefName } from '@/lib/algorithms/publication-pref-level';
 import { useWorldPages, type WorldPage } from '@/lib/explore/world-pages';
 import { applyPageOrder, usePageOrderStore } from '@/lib/navigation/page-order';
 
@@ -21,6 +22,17 @@ export function followedPublications(tagged: readonly TaggedPublication[]): Foll
     return tagged
         .filter((p) => (p.kind === 'boost' || p.subscribed) && !!p.publisherId)
         .map((p) => ({ publisherId: p.publisherId!, rawName: p.displayName, countryCode: p.countryCode, sourceNames: p.names }));
+}
+
+/** Muted publications, by publisher id and by every name, so the sheet never suggests one. */
+export function mutedPublications(tagged: readonly TaggedPublication[]): Set<string> {
+    const out = new Set<string>();
+    for (const p of tagged) {
+        if (p.kind !== 'mute') continue;
+        if (p.publisherId) out.add(p.publisherId);
+        for (const n of p.names) out.add(normalizePrefName(n));
+    }
+    return out;
 }
 
 /** Pure. `worldPages` come already ordered; pubs join after them, then the stored order applies over all. */
@@ -38,11 +50,18 @@ export function deriveExplorePages(
 }
 
 /** Equal re-reads return the SAME array (every page panel's memo and Search's scroll restore depend on it). */
-export function useExplorePages(): { pages: ExplorePage[]; loaded: boolean; countries: readonly string[]; followed: readonly FollowablePublication[] } {
+export function useExplorePages(): {
+    pages: ExplorePage[];
+    loaded: boolean;
+    countries: readonly string[];
+    followed: readonly FollowablePublication[];
+    muted: ReadonlySet<string>;
+} {
     const { pages: worldPages, loaded, countries } = useWorldPages();
     const { publications } = useAdjustedSources();
     const stored = usePageOrderStore((s) => s.stored);
     const followed = useMemo(() => followedPublications(publications), [publications]);
+    const muted = useMemo(() => mutedPublications(publications), [publications]);
     const last = useRef<{ key: string; pages: ExplorePage[] } | null>(null);
     const pages = useMemo(() => {
         const next = deriveExplorePages(worldPages, followed, stored);
@@ -51,5 +70,5 @@ export function useExplorePages(): { pages: ExplorePage[]; loaded: boolean; coun
         last.current = { key, pages: next };
         return next;
     }, [worldPages, followed, stored]);
-    return { pages, loaded, countries, followed };
+    return { pages, loaded, countries, followed, muted };
 }

@@ -599,12 +599,7 @@
       "field": "Выданне або краіна"
     },
     "addPagesA11y": "Дадаць старонкі ў Агляд",
-    "pageRemoved": "{{name}} выдалена з Агляду",
-    "subscribeAsk": {
-      "title": "Вы падпісаныя на {{publisher}}?",
-      "yes": "Так",
-      "no": "Не"
-    }
+    "pageRemoved": "{{name}} выдалена з Агляду"
   },
   "forYou": {
     "headlineSectionGlobal": "Галоўныя навіны свету",

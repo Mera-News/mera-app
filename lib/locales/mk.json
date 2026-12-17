@@ -547,12 +547,7 @@
       "field": "Медиум или земја"
     },
     "addPagesA11y": "Додај страници во Истражи",
-    "pageRemoved": "{{name}} е отстранет од Истражи",
-    "subscribeAsk": {
-      "title": "Дали сте претплатени на {{publisher}}?",
-      "yes": "Да",
-      "no": "Не"
-    }
+    "pageRemoved": "{{name}} е отстранет од Истражи"
   },
   "forYou": {
     "headlineSectionGlobal": "Најважни вести од светот",

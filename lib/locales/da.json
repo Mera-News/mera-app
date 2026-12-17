@@ -547,12 +547,7 @@
       "field": "En avis eller et land"
     },
     "addPagesA11y": "Tilføj sider til Udforsk",
-    "pageRemoved": "{{name}} er fjernet fra Udforsk",
-    "subscribeAsk": {
-      "title": "Abonnerer du på {{publisher}}?",
-      "yes": "Ja",
-      "no": "Nej"
-    }
+    "pageRemoved": "{{name}} er fjernet fra Udforsk"
   },
   "forYou": {
     "headlineSectionGlobal": "Overskrifter fra hele verden",

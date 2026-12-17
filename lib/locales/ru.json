@@ -1162,12 +1162,7 @@
       "field": "Издание или страна"
     },
     "addPagesA11y": "Добавить страницы в Обзор",
-    "pageRemoved": "{{name}} удалено из Обзора",
-    "subscribeAsk": {
-      "title": "Вы подписаны на {{publisher}}?",
-      "yes": "Да",
-      "no": "Нет"
-    }
+    "pageRemoved": "{{name}} удалено из Обзора"
   },
   "forYou": {
     "headlineSectionGlobal": "Новости со всего мира",

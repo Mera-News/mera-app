@@ -42,7 +42,6 @@ jest.mock('react-native-reanimated', () => {
 });
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
 jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => null);
-jest.mock('@/components/custom/explore/SubscribeAskSheet', () => () => null);
 jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => ({ ArticleStandaloneCompactCard: () => null }));
 let mockCountries: string[] = [];
 jest.mock('@/lib/explore/world-pages', () => {

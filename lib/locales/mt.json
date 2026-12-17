@@ -625,12 +625,7 @@
       "field": "Pubblikazzjoni jew pajjiż"
     },
     "addPagesA11y": "Żid paġni ma' Explore",
-    "pageRemoved": "Tneħħa {{name}} minn Explore",
-    "subscribeAsk": {
-      "title": "Inti abbonat għal {{publisher}}?",
-      "yes": "Iva",
-      "no": "Le"
-    }
+    "pageRemoved": "Tneħħa {{name}} minn Explore"
   },
   "forYou": {
     "headlineSectionGlobal": "Aħbarijiet mid-dinja",

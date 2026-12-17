@@ -573,12 +573,7 @@
       "field": "O publicație sau o țară"
     },
     "addPagesA11y": "Adaugă pagini în Explorare",
-    "pageRemoved": "{{name}} a fost eliminat din Explorare.",
-    "subscribeAsk": {
-      "title": "Ești abonat la {{publisher}}?",
-      "yes": "Da",
-      "no": "Nu"
-    }
+    "pageRemoved": "{{name}} a fost eliminat din Explorare."
   },
   "forYou": {
     "headlineSectionGlobal": "Titluri din lume",

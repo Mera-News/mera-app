@@ -547,12 +547,7 @@
       "field": "એક પ્રકાશન અથવા દેશ"
     },
     "addPagesA11y": "એક્સપ્લોરમાં પેજ ઉમેરો",
-    "pageRemoved": "એક્સપ્લોરમાંથી {{name}} દૂર કર્યું",
-    "subscribeAsk": {
-      "title": "શું તમે {{publisher}} ના ગ્રાહક છો?",
-      "yes": "હા",
-      "no": "ના"
-    }
+    "pageRemoved": "એક્સપ્લોરમાંથી {{name}} દૂર કર્યું"
   },
   "forYou": {
     "headlineSectionGlobal": "દુનિયાની મુખ્ય સમાચાર",

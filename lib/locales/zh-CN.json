@@ -1079,12 +1079,7 @@
       "field": "一家媒体或一个国家"
     },
     "addPagesA11y": "向探索添加页面",
-    "pageRemoved": "已从探索中移除{{name}}",
-    "subscribeAsk": {
-      "title": "你订阅了{{publisher}}吗?",
-      "yes": "是",
-      "no": "否"
-    }
+    "pageRemoved": "已从探索中移除{{name}}"
   },
   "forYou": {
     "headlineSectionGlobal": "全球新闻",

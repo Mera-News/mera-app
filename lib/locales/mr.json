@@ -547,12 +547,7 @@
       "field": "एक प्रकाशन किंवा देश"
     },
     "addPagesA11y": "एक्सप्लोरमध्ये पेज जोडा",
-    "pageRemoved": "{{name}} एक्सप्लोरमधून काढले",
-    "subscribeAsk": {
-      "title": "तुम्ही {{publisher}} चे सदस्य आहात?",
-      "yes": "हो",
-      "no": "नाही"
-    }
+    "pageRemoved": "{{name}} एक्सप्लोरमधून काढले"
   },
   "forYou": {
     "headlineSectionGlobal": "जगभरातील ठळक बातम्या",

@@ -1098,12 +1098,7 @@
       "field": "Eine Publikation oder ein Land"
     },
     "addPagesA11y": "Seiten zu Explore hinzufügen",
-    "pageRemoved": "{{name}} wurde aus Explore entfernt",
-    "subscribeAsk": {
-      "title": "Abonnierst du {{publisher}}?",
-      "yes": "Ja",
-      "no": "Nein"
-    }
+    "pageRemoved": "{{name}} wurde aus Explore entfernt"
   },
   "forYou": {
     "headlineSectionGlobal": "Schlagzeilen aus der Welt",

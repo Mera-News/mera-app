@@ -55,11 +55,6 @@ export async function followPublication(pub: FollowablePublication): Promise<Set
     return prefActions().setSourcePrefFromUi({ kind: 'publisher', names: await allNames(pub) }, 'prioritised');
 }
 
-/** Subscribed keeps no Preferred boost. Clears it to no level: a revert would bring back a mute it replaced. */
-export async function dropPublicationBoost(pub: FollowablePublication): Promise<SetSourcePrefResult> {
-    return prefActions().setSourcePrefFromUi({ kind: 'publisher', names: await allNames(pub) }, 'none');
-}
-
 /** Not followed: no boost and no active subscription. Throws when the names cannot be had. */
 export async function unfollowPublication(pub: FollowablePublication): Promise<UnfollowResult> {
     const subs = subscriptions();

@@ -5,8 +5,9 @@
 // there a row tap stars it and there is no Not preferred. Nothing typed is stored.
 // Onboarding keeps every publication seen starred right under the input, in the order they were starred,
 // and never drops one, even on unstar (a row never jumps under a finger); a starred search hit joins them.
-// Explore's setup sheet (host 'explore') searches publications AND countries with a `draft`: a star or a
-// country's + changes the draft only (nothing saves before Done), and a country already a page is hidden.
+// Explore's setup sheet (host 'explore') searches publications AND countries with a `draft`: a country's +
+// adds it to the draft, an unfollowed publication's + adds it through `draft.add` (the sheet commits and
+// closes), a followed one keeps its lit star to unfollow in the draft, and a country already a page is hidden.
 import { router } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -26,6 +27,7 @@ import { useAppLanguage } from '@/lib/stores/app-language-store';
 
 import { searchSourceCountries, localizedCountryName } from './country-search';
 import { InheritedStarHelp } from './PublicationControlRow';
+import type { FollowablePublication } from './follow-publication';
 import SourceRow from './SourceRow';
 import { usePublicationRowPrefs, type FollowDraft } from './use-publication-row-prefs';
 
@@ -55,9 +57,11 @@ export type SourceItem =
 
 export type SourcesHost = 'onboarding' | 'settings' | 'explore';
 
-/** Explore's draft: follows through `follow`, countries through `hasCountry` / `addCountry` (alpha-2). */
+/** Explore's draft: follows through `follow`, countries through `hasCountry` / `addCountry` (alpha-2), and
+ *  `add` for an unfollowed publication's +. */
 export interface ExploreSourcesDraft {
     readonly follow: FollowDraft;
+    readonly add: (pub: FollowablePublication) => void;
     readonly hasCountry: (alpha2: string) => boolean;
     readonly addCountry: (alpha2: string, name: string) => void;
 }
@@ -163,11 +167,14 @@ export default function SourcesList({
             }
             row.onStar(shownAs);
         };
+        const pub = { publisherId: p.publisherId ?? p.key, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames };
+        const add = explore && draft && !row.starred ? () => draft.add(pub) : undefined;
         return (
             <SourceRow
                 key={p.key}
                 {...row}
-                onStar={onStar}
+                onStar={add ? undefined : onStar}
+                onAdd={add}
                 country={withCountry && p.countryCode ? { alpha3: p.countryCode, name: localizedCountryName(p.countryCode, appLanguage) } : null}
                 onNotPreferred={settings ? row.onNotPreferred : undefined}
                 rawName={p.rawName}

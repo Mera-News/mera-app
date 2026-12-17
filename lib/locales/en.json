@@ -551,12 +551,7 @@
       "field": "A publication or country"
     },
     "addPagesA11y": "Add pages to Explore",
-    "pageRemoved": "Removed {{name}} from Explore",
-    "subscribeAsk": {
-      "title": "Do you subscribe to {{publisher}}?",
-      "yes": "Yes",
-      "no": "No"
-    }
+    "pageRemoved": "Removed {{name}} from Explore"
   },
   "forYou": {
     "headlineSectionGlobal": "Headlines from the world",

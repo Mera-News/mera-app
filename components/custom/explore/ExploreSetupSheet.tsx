@@ -1,9 +1,11 @@
 // The + chip's sheet: everything Explore shows is set up here (owner). Onboarding's input ("I read news
 // from ___"); with nothing typed, the reader's pages as onboarding's source rows (drag the grip to reorder,
-// the first is where Explore opens; a red minus removes; World has none), then "Add" suggestions (a
-// country's + adds its page, a publication's star follows it). Typing searches publications and countries
-// (SourcesList, host 'explore'). Nothing saves before Done: the draft (explore-setup-draft.ts) is dropped
-// on any other close. The sheet is mounted per open, so each open starts from the saved pages.
+// the first is where Explore opens; a red minus removes; World has none), then "Add" suggestions. Typing
+// searches publications and countries (SourcesList, host 'explore'). A country's + adds its page to the
+// draft and the sheet stays open; a publication's + (owner: one look for both) follows it by committing the
+// whole draft and closing, the same path as Done. Otherwise nothing saves before Done: the draft
+// (explore-setup-draft.ts) is dropped on any other close. Mounted per open, so each open starts from the
+// saved pages.
 import { MaterialIcons } from '@expo/vector-icons';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -46,12 +48,14 @@ interface Props {
     /** The reader's place countries, alpha-3, home first (useWorldPages' `countries`). */
     readonly placeCountries: readonly string[];
     readonly followed: readonly FollowablePublication[];
+    /** Muted publisher ids and normalized names: never suggested. */
+    readonly muted: ReadonlySet<string>;
     readonly onDone: (draft: ExploreDraft) => void;
     readonly onClose: () => void;
     readonly onClosed: () => void;
 }
 
-export default function ExploreSetupSheet({ visible, pages, placeCountries, followed, onDone, onClose, onClosed }: Props) {
+export default function ExploreSetupSheet({ visible, pages, placeCountries, followed, muted, onDone, onClose, onClosed }: Props) {
     const { t } = useTranslation();
     const colors = useColors();
     const appLanguage = useAppLanguage();
@@ -68,7 +72,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, foll
         return ids;
     }, [followed, draft.pages]);
     const countries = suggestedCountries(placeCountries, followed.map((p) => p.countryCode), pageAlpha2s);
-    const pubs = useSuggestedPublications(placeCountries[0] ?? null, followedIds);
+    const pubs = useSuggestedPublications(placeCountries[0] ?? null, followedIds, muted);
 
     const sourcesDraft: ExploreSourcesDraft = useMemo(
         () => ({
@@ -78,8 +82,9 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, foll
             },
             hasCountry: (alpha2) => pageAlpha2s.has(alpha2.toUpperCase()),
             addCountry: (alpha2, name) => setDraft((d) => addCountry(d, alpha2, name)),
+            add: (pub) => onDone(toggleFollow(draft, pub, pub.rawName, false)),
         }),
-        [draft, pageAlpha2s],
+        [draft, pageAlpha2s, onDone],
     );
 
     const footer = <SheetButton kind="fill" label={t('common.done')} onPress={() => onDone(draft)} testID="explore-setup-done" />;
@@ -120,10 +125,7 @@ export default function ExploreSetupSheet({ visible, pages, placeCountries, foll
                             <SourceRow
                                 key={`p:${o.id}`}
                                 rawName={o.name}
-                                starred={false}
-                                onStar={() =>
-                                    setDraft((d) => toggleFollow(d, { publisherId: o.id, rawName: o.name, countryCode: o.countryCode }, o.name, false))
-                                }
+                                onAdd={() => onDone(toggleFollow(draft, { publisherId: o.id, rawName: o.name, countryCode: o.countryCode }, o.name, false))}
                                 testID={`explore-setup-suggest-pub-${o.id}`}
                             />
                         ))}

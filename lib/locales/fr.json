@@ -1107,12 +1107,7 @@
       "field": "Une publication ou un pays"
     },
     "addPagesA11y": "Ajouter des pages à Explorer",
-    "pageRemoved": "{{name}} retiré d'Explorer",
-    "subscribeAsk": {
-      "title": "Êtes-vous abonné à {{publisher}} ?",
-      "yes": "Oui",
-      "no": "Non"
-    }
+    "pageRemoved": "{{name}} retiré d'Explorer"
   },
   "forYou": {
     "headlineSectionGlobal": "Titres du monde",

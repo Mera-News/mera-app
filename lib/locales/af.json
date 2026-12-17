@@ -547,12 +547,7 @@
       "field": "'n Publikasie of land"
     },
     "addPagesA11y": "Voeg bladsye by Verken",
-    "pageRemoved": "{{name}} is uit Verken verwyder",
-    "subscribeAsk": {
-      "title": "Is jy 'n intekenaar van {{publisher}}?",
-      "yes": "Ja",
-      "no": "Nee"
-    }
+    "pageRemoved": "{{name}} is uit Verken verwyder"
   },
   "forYou": {
     "headlineSectionGlobal": "Koppe uit die wêreld",

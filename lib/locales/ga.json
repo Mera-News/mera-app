@@ -625,12 +625,7 @@
       "field": "Foilsitheoir nó tír"
     },
     "addPagesA11y": "Cuir leathanaigh le Explore",
-    "pageRemoved": "Bainte {{name}} as Explore",
-    "subscribeAsk": {
-      "title": "An bhfuil síntiúireacht agat ar {{publisher}}?",
-      "yes": "Tá",
-      "no": "Níl"
-    }
+    "pageRemoved": "Bainte {{name}} as Explore"
   },
   "forYou": {
     "headlineSectionGlobal": "Príomhscéalta ón domhan",

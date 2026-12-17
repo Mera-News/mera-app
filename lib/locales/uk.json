@@ -1162,12 +1162,7 @@
       "field": "Видання або країна"
     },
     "addPagesA11y": "Додати сторінки до «Огляду»",
-    "pageRemoved": "{{name}} видалено з «Огляду»",
-    "subscribeAsk": {
-      "title": "Ви передплачуєте {{publisher}}?",
-      "yes": "Так",
-      "no": "Ні"
-    }
+    "pageRemoved": "{{name}} видалено з «Огляду»"
   },
   "forYou": {
     "headlineSectionGlobal": "Новини зі світу",

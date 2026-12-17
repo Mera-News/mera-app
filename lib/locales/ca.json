@@ -573,12 +573,7 @@
       "field": "Una publicació o un país"
     },
     "addPagesA11y": "Afegeix pàgines a Explora",
-    "pageRemoved": "{{name}} s'ha tret d'Explora",
-    "subscribeAsk": {
-      "title": "Estàs subscrit a {{publisher}}?",
-      "yes": "Sí",
-      "no": "No"
-    }
+    "pageRemoved": "{{name}} s'ha tret d'Explora"
   },
   "forYou": {
     "headlineSectionGlobal": "Titulars del món",

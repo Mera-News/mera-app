@@ -1081,12 +1081,7 @@
       "field": "Một báo hoặc một quốc gia"
     },
     "addPagesA11y": "Thêm trang vào Khám phá",
-    "pageRemoved": "Đã xóa {{name}} khỏi Khám phá",
-    "subscribeAsk": {
-      "title": "Bạn có đăng ký {{publisher}} không?",
-      "yes": "Có",
-      "no": "Không"
-    }
+    "pageRemoved": "Đã xóa {{name}} khỏi Khám phá"
   },
   "forYou": {
     "headlineSectionGlobal": "Tin tức từ khắp thế giới",

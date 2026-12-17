@@ -547,12 +547,7 @@
       "field": "একটি প্রকাশনা বা দেশ"
     },
     "addPagesA11y": "Explore-এ পাতা যোগ করুন",
-    "pageRemoved": "Explore থেকে {{name}} সরানো হয়েছে",
-    "subscribeAsk": {
-      "title": "আপনি কি {{publisher}}-এর গ্রাহক?",
-      "yes": "হ্যাঁ",
-      "no": "না"
-    }
+    "pageRemoved": "Explore থেকে {{name}} সরানো হয়েছে"
   },
   "forYou": {
     "headlineSectionGlobal": "বিশ্বের শিরোনাম",

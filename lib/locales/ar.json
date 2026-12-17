@@ -1199,12 +1199,7 @@
       "field": "منشور أو بلد"
     },
     "addPagesA11y": "إضافة صفحات إلى استكشف",
-    "pageRemoved": "تمت إزالة {{name}} من استكشف",
-    "subscribeAsk": {
-      "title": "هل أنت مشترك في {{publisher}}?",
-      "yes": "نعم",
-      "no": "لا"
-    }
+    "pageRemoved": "تمت إزالة {{name}} من استكشف"
   },
   "forYou": {
     "headlineSectionGlobal": "عناوين من العالم",

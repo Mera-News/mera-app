@@ -1079,12 +1079,7 @@
       "field": "媒体または国"
     },
     "addPagesA11y": "探索にページを追加",
-    "pageRemoved": "{{name}}を探索から削除しました",
-    "subscribeAsk": {
-      "title": "{{publisher}}を購読していますか?",
-      "yes": "はい",
-      "no": "いいえ"
-    }
+    "pageRemoved": "{{name}}を探索から削除しました"
   },
   "forYou": {
     "headlineSectionGlobal": "世界のニュース",

@@ -547,12 +547,7 @@
       "field": "Yon piblikasyon oswa yon peyi"
     },
     "addPagesA11y": "Ajoute paj nan Explore",
-    "pageRemoved": "{{name}} retire nan Explore",
-    "subscribeAsk": {
-      "title": "Èske ou abòne ak {{publisher}}?",
-      "yes": "Wi",
-      "no": "Non"
-    }
+    "pageRemoved": "{{name}} retire nan Explore"
   },
   "forYou": {
     "headlineSectionGlobal": "Gwo nouvèl nan mond lan",

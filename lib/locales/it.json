@@ -1103,12 +1103,7 @@
       "field": "Una testata o un paese"
     },
     "addPagesA11y": "Aggiungi pagine a Esplora",
-    "pageRemoved": "{{name}} rimosso da Esplora",
-    "subscribeAsk": {
-      "title": "Sei abbonato a {{publisher}}?",
-      "yes": "Sì",
-      "no": "No"
-    }
+    "pageRemoved": "{{name}} rimosso da Esplora"
   },
   "forYou": {
     "headlineSectionGlobal": "Titoli dal mondo",

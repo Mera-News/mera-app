@@ -599,12 +599,7 @@
       "field": "Leidinys ar šalis"
     },
     "addPagesA11y": "Pridėti puslapių į Naršyti",
-    "pageRemoved": "{{name}} pašalintas iš Naršyti",
-    "subscribeAsk": {
-      "title": "Ar prenumeruoji {{publisher}}?",
-      "yes": "Taip",
-      "no": "Ne"
-    }
+    "pageRemoved": "{{name}} pašalintas iš Naršyti"
   },
   "forYou": {
     "headlineSectionGlobal": "Pagrindinės naujienos pasaulyje",

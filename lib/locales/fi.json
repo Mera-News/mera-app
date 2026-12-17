@@ -547,12 +547,7 @@
       "field": "Julkaisu tai maa"
     },
     "addPagesA11y": "Lisää sivuja Tutustu-osioon",
-    "pageRemoved": "{{name}} poistettiin Tutustu-osiosta",
-    "subscribeAsk": {
-      "title": "Tilaatko julkaisun {{publisher}}?",
-      "yes": "Kyllä",
-      "no": "Ei"
-    }
+    "pageRemoved": "{{name}} poistettiin Tutustu-osiosta"
   },
   "forYou": {
     "headlineSectionGlobal": "Maailman uutisotsikot",

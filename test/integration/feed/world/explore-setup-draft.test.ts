@@ -37,7 +37,7 @@ it('an untouched draft writes no page change, only the same order', async () => 
     expect(draftChanged(d)).toBe(false);
     const p = ports();
     const res = await commitExploreDraft(d, p);
-    expect(res).toEqual({ followed: [], failed: 0 });
+    expect(res).toEqual({ failed: 0 });
     expect(p.removeCountry).not.toHaveBeenCalled();
     expect(p.unfollow).not.toHaveBeenCalled();
     expect(p.saveOrder).toHaveBeenCalledWith(['world', 'country:NL', 'pub:p1']);
@@ -56,7 +56,7 @@ it('removed and added back in one draft writes nothing for that page', async () 
     expect(p.follow).not.toHaveBeenCalled();
 });
 
-it('Done removes, unfollows, adds, follows in that order, and reports the new follows for the subscribe question', async () => {
+it('Done removes, unfollows, adds, follows in that order', async () => {
     let d = removePage(initialDraft(START), 'country:NL');
     d = toggleFollow(d, spiegel, 'Der Spiegel', true);
     d = addCountry(d, 'DE', 'Germany');
@@ -72,7 +72,7 @@ it('Done removes, unfollows, adds, follows in that order, and reports the new fo
     expect(p.follow).toHaveBeenCalledWith(nos);
     expect(p.removeCountry.mock.invocationCallOrder[0]).toBeLessThan(p.follow.mock.invocationCallOrder[0]);
     expect(p.saveOrder).toHaveBeenCalledWith(['world', 'country:DE', 'pub:p2']);
-    expect(res).toEqual({ followed: [{ pub: nos, label: 'NOS' }], failed: 0 });
+    expect(res).toEqual({ failed: 0 });
 });
 
 it('a followed publication with no chip, unstarred in the search, is unfollowed on Done', async () => {
@@ -84,13 +84,13 @@ it('a followed publication with no chip, unstarred in the search, is unfollowed 
     expect(p.unfollow).toHaveBeenCalledWith(other);
 });
 
-it('one failed follow neither stops the rest nor asks the subscribe question for it', async () => {
+it('one failed follow does not stop the rest and is counted', async () => {
     let d = toggleFollow(initialDraft(START), nos, 'NOS', false);
     d = addCountry(d, 'FR', 'France');
     const p = ports();
     p.follow.mockRejectedValueOnce(new Error('names unavailable'));
     const res = await commitExploreDraft(d, p);
-    expect(res).toEqual({ followed: [], failed: 1 });
+    expect(res).toEqual({ failed: 1 });
     expect(p.addCountry).toHaveBeenCalledWith('FR');
     expect(p.saveOrder).toHaveBeenCalled();
 });

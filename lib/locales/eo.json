@@ -547,12 +547,7 @@
       "field": "Gazeto aŭ lando"
     },
     "addPagesA11y": "Aldoni paĝojn al Esplori",
-    "pageRemoved": "Forigis {{name}} el Esplori",
-    "subscribeAsk": {
-      "title": "Ĉu vi abonas {{publisher}}?",
-      "yes": "Jes",
-      "no": "Ne"
-    }
+    "pageRemoved": "Forigis {{name}} el Esplori"
   },
   "forYou": {
     "headlineSectionGlobal": "Titoloj el la mondo",

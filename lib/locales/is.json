@@ -547,12 +547,7 @@
       "field": "Útgefandi eða land"
     },
     "addPagesA11y": "Bæta síðum í Kanna",
-    "pageRemoved": "Fjarlægði {{name}} úr Kanna",
-    "subscribeAsk": {
-      "title": "Ert þú áskrifandi að {{publisher}}?",
-      "yes": "Já",
-      "no": "Nei"
-    }
+    "pageRemoved": "Fjarlægði {{name}} úr Kanna"
   },
   "forYou": {
     "headlineSectionGlobal": "Fréttir úr heiminum",

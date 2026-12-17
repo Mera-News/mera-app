@@ -599,12 +599,7 @@
       "field": "Zdroj nebo země"
     },
     "addPagesA11y": "Přidat stránky do Průzkumu",
-    "pageRemoved": "{{name}} byl odebrán z Průzkumu.",
-    "subscribeAsk": {
-      "title": "Předplácíte si {{publisher}}?",
-      "yes": "Ano",
-      "no": "Ne"
-    }
+    "pageRemoved": "{{name}} byl odebrán z Průzkumu."
   },
   "forYou": {
     "headlineSectionGlobal": "Hlavní zprávy ze světa",

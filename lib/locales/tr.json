@@ -1098,12 +1098,7 @@
       "field": "Bir yayın veya ülke"
     },
     "addPagesA11y": "Keşfet'e sayfa ekle",
-    "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı",
-    "subscribeAsk": {
-      "title": "{{publisher}} abone misiniz?",
-      "yes": "Evet",
-      "no": "Hayır"
-    }
+    "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı"
   },
   "forYou": {
     "headlineSectionGlobal": "Dünya haberleri",

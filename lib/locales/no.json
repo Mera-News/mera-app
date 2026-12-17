@@ -547,12 +547,7 @@
       "field": "En publikasjon eller et land"
     },
     "addPagesA11y": "Legg til sider i Utforsk",
-    "pageRemoved": "Fjernet {{name}} fra Utforsk",
-    "subscribeAsk": {
-      "title": "Abonnerer du på {{publisher}}?",
-      "yes": "Ja",
-      "no": "Nei"
-    }
+    "pageRemoved": "Fjernet {{name}} fra Utforsk"
   },
   "forYou": {
     "headlineSectionGlobal": "Overskrifter fra verden",

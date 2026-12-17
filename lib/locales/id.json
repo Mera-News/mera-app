@@ -1079,12 +1079,7 @@
       "field": "Publikasi atau negara"
     },
     "addPagesA11y": "Tambahkan halaman ke Jelajah",
-    "pageRemoved": "{{name}} dihapus dari Jelajah",
-    "subscribeAsk": {
-      "title": "Apakah kamu berlangganan {{publisher}}?",
-      "yes": "Ya",
-      "no": "Tidak"
-    }
+    "pageRemoved": "{{name}} dihapus dari Jelajah"
   },
   "forYou": {
     "headlineSectionGlobal": "Berita dari seluruh dunia",

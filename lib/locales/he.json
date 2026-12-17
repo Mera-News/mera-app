@@ -573,12 +573,7 @@
       "field": "פרסום או מדינה"
     },
     "addPagesA11y": "הוספת דפים למסך חקור",
-    "pageRemoved": "{{name}} הוסר מחקור",
-    "subscribeAsk": {
-      "title": "האם אתה מנוי של {{publisher}}?",
-      "yes": "כן",
-      "no": "לא"
-    }
+    "pageRemoved": "{{name}} הוסר מחקור"
   },
   "forYou": {
     "headlineSectionGlobal": "כותרות מהעולם",

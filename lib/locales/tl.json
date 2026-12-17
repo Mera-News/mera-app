@@ -547,12 +547,7 @@
       "field": "Isang publikasyon o bansa"
     },
     "addPagesA11y": "Magdagdag ng pahina sa Explore",
-    "pageRemoved": "Naalis ang {{name}} sa Explore",
-    "subscribeAsk": {
-      "title": "Subscriber ka ba ng {{publisher}}?",
-      "yes": "Oo",
-      "no": "Hindi"
-    }
+    "pageRemoved": "Naalis ang {{name}} sa Explore"
   },
   "forYou": {
     "headlineSectionGlobal": "Mga headline mula sa buong mundo",

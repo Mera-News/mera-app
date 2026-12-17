@@ -547,12 +547,7 @@
       "field": "Egy kiadvány vagy ország"
     },
     "addPagesA11y": "Oldalak hozzáadása a Felfedezéshez",
-    "pageRemoved": "A {{name}} eltávolítva a Felfedezésből",
-    "subscribeAsk": {
-      "title": "Előfizetsz erre a kiadványra: {{publisher}}?",
-      "yes": "Igen",
-      "no": "Nem"
-    }
+    "pageRemoved": "A {{name}} eltávolítva a Felfedezésből"
   },
   "forYou": {
     "headlineSectionGlobal": "Hírek a világból",

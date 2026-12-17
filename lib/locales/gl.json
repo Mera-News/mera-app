@@ -573,12 +573,7 @@
       "field": "Unha publicación ou país"
     },
     "addPagesA11y": "Engadir páxinas a Explorar",
-    "pageRemoved": "{{name}} eliminado de Explorar",
-    "subscribeAsk": {
-      "title": "Estás subscrito a {{publisher}}?",
-      "yes": "Si",
-      "no": "Non"
-    }
+    "pageRemoved": "{{name}} eliminado de Explorar"
   },
   "forYou": {
     "headlineSectionGlobal": "Titulares do mundo",

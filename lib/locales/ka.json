@@ -547,12 +547,7 @@
       "field": "გამოცემა ან ქვეყანა"
     },
     "addPagesA11y": "გვერდების დამატება მიმოხილვაში",
-    "pageRemoved": "{{name}} ამოღებულია მიმოხილვიდან",
-    "subscribeAsk": {
-      "title": "გამოიწერთ თუ არა გამოცემას {{publisher}}?",
-      "yes": "დიახ",
-      "no": "არა"
-    }
+    "pageRemoved": "{{name}} ამოღებულია მიმოხილვიდან"
   },
   "forYou": {
     "headlineSectionGlobal": "სიახლეები მსოფლიოდან",

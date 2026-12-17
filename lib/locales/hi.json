@@ -1098,12 +1098,7 @@
       "field": "एक प्रकाशन या देश"
     },
     "addPagesA11y": "एक्सप्लोर में पेज जोड़ें",
-    "pageRemoved": "{{name}} को एक्सप्लोर से हटा दिया गया",
-    "subscribeAsk": {
-      "title": "क्या आप {{publisher}} की सदस्यता लेते हैं?",
-      "yes": "हाँ",
-      "no": "नहीं"
-    }
+    "pageRemoved": "{{name}} को एक्सप्लोर से हटा दिया गया"
   },
   "forYou": {
     "headlineSectionGlobal": "विश्व की सुर्खियाँ",

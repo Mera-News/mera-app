@@ -547,12 +547,7 @@
       "field": "வெளியீடு அல்லது நாடு"
     },
     "addPagesA11y": "Explore இல் பக்கங்களைச் சேர்",
-    "pageRemoved": "Explore இலிருந்து {{name}} நீக்கப்பட்டது",
-    "subscribeAsk": {
-      "title": "{{publisher}} க்கு சந்தா செலுத்துகிறீர்களா?",
-      "yes": "ஆம்",
-      "no": "இல்லை"
-    }
+    "pageRemoved": "Explore இலிருந்து {{name}} நீக்கப்பட்டது"
   },
   "forYou": {
     "headlineSectionGlobal": "உலகின் தலைப்புச் செய்திகள்",

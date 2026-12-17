@@ -547,12 +547,7 @@
       "field": "En publikation eller ett land"
     },
     "addPagesA11y": "Lägg till sidor i Utforska",
-    "pageRemoved": "Tog bort {{name}} från Utforska",
-    "subscribeAsk": {
-      "title": "Prenumererar du på {{publisher}}?",
-      "yes": "Ja",
-      "no": "Nej"
-    }
+    "pageRemoved": "Tog bort {{name}} från Utforska"
   },
   "forYou": {
     "headlineSectionGlobal": "Rubriker från världen",
