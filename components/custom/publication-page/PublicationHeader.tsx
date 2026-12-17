@@ -13,7 +13,8 @@ import { scaledTypeStyle, useTextScale } from '@/lib/typography/TextScaleContext
 import { openPublisherSite } from '@/lib/browser/open-site';
 import { openInAppBrowser, withAppLanguage } from '@/lib/web-browser-utils';
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback } from 'react';
+import type { PublicationReadingCriteria } from '@/lib/publication-profile-service';
+import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
@@ -87,7 +88,16 @@ interface PublicationHeaderProps {
     readonly reportPublisherId?: string | null;
     /** Reserve the score line's height, so the controls below do not move. */
     readonly scoreReserved?: boolean;
+    /** The five reading criteria. With at least one rated, the score line opens them in
+     *  place (then a link to the full report); without, it opens the report itself. */
+    readonly readingCriteria?: PublicationReadingCriteria | null;
 }
+
+/** The report's order. A criterion the check did not rate is left out. */
+const CRITERIA = ['popups', 'ads', 'paywall', 'structure', 'translation'] as const;
+
+/** The criteria block's sizes (board .crit: a 96pt label column, a bar, the number). */
+const CRITERIA_METRICS = { label: 96, number: 26, bar: 5, line: 18, gap: 8, rowPad: 4 } as const;
 
 const ARC = { size: 14, r: 6, stroke: 2 } as const;
 
@@ -148,8 +158,10 @@ const PublicationHeader: React.FC<PublicationHeaderProps> = ({
     readingScore = null,
     reportPublisherId = null,
     scoreReserved = false,
+    readingCriteria = null,
 }) => {
     const { t } = useTranslation();
+    const [expanded, setExpanded] = useState(false);
     const colors = useColors();
     const url = homepageUrlOf(homepageUrl);
     const host = url ? hostOf(url) : null;
@@ -178,6 +190,10 @@ const PublicationHeader: React.FC<PublicationHeaderProps> = ({
     }, [reportPublisherId]);
 
     const showDetails = !!details || !!badge || !!host;
+    const rated = readingCriteria ? CRITERIA.flatMap((k) => (readingCriteria[k] != null ? [{ key: k, score: readingCriteria[k] as number }] : [])) : [];
+    const showScore = scoreReserved && readingScore != null && !!reportPublisherId;
+    // With nothing rated the line stays the link it always was.
+    const expandable = showScore && rated.length > 0;
 
     return (
         <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 14 }} testID="publication-header">
@@ -289,7 +305,7 @@ const PublicationHeader: React.FC<PublicationHeaderProps> = ({
                 ) : null}
                 {scoreReserved ? (
                     <View testID="publication-score-slot" style={{ marginTop: 6, minHeight: lineHeight }}>
-                        {readingScore != null && reportPublisherId ? (
+                        {showScore ? (
                             <Appear>
                                 <View
                                     testID="publication-score-frame"
@@ -309,29 +325,113 @@ const PublicationHeader: React.FC<PublicationHeaderProps> = ({
                                         </Text>
                                         <View style={{ height: lineHeight, justifyContent: 'center' }}>
                                             <MaterialIcons
-                                                name="chevron-right"
+                                                name={expandable ? (expanded ? 'expand-less' : 'expand-more') : 'chevron-right'}
                                                 size={14}
                                                 color={colors.ink3}
-                                                style={{ transform: [{ scaleX: inlineSign() }] }}
+                                                style={expandable ? undefined : { transform: [{ scaleX: inlineSign() }] }}
                                             />
                                         </View>
                                     </View>
-                                    <Pressable
-                                        testID="publication-reading-score"
-                                        onPress={openReport}
-                                        accessibilityRole="link"
-                                        accessibilityLabel={t('publicationPage.readingScoreA11y', { score: readingScore })}
-                                        accessibilityHint={t('publicationPage.readingScoreHint')}
-                                        style={StyleSheet.absoluteFill}
-                                    />
+                                    {expandable ? (
+                                        <Pressable
+                                            testID="publication-reading-score"
+                                            onPress={() => setExpanded((e) => !e)}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={t('publicationPage.readingScoreA11y', { score: readingScore })}
+                                            accessibilityState={{ expanded }}
+                                            style={StyleSheet.absoluteFill}
+                                        />
+                                    ) : (
+                                        <Pressable
+                                            testID="publication-reading-score"
+                                            onPress={openReport}
+                                            accessibilityRole="link"
+                                            accessibilityLabel={t('publicationPage.readingScoreA11y', { score: readingScore })}
+                                            accessibilityHint={t('publicationPage.readingScoreHint')}
+                                            style={StyleSheet.absoluteFill}
+                                        />
+                                    )}
                                 </View>
                             </Appear>
                         ) : null}
                     </View>
                 ) : null}
+                {/* Outside the reserved slot, so the collapsed layout never changes; the reader opens it. */}
+                {expandable && expanded ? (
+                    <Appear
+                        testID="publication-criteria"
+                        style={[styles.criteria, { backgroundColor: colors.surface }]}
+                    >
+                        {rated.map(({ key, score }) => {
+                            const label = t(`publicationPage.criteria.${key}`);
+                            return (
+                                <View
+                                    key={key}
+                                    accessible
+                                    accessibilityLabel={t('publicationPage.criteria.a11y', { criterion: label, score })}
+                                    testID={`publication-criterion-${key}`}
+                                    style={styles.criterionRow}
+                                >
+                                    <Text
+                                        size="xs"
+                                        numberOfLines={1}
+                                        style={{ width: CRITERIA_METRICS.label, color: colors.ink2, lineHeight: CRITERIA_METRICS.line }}
+                                    >
+                                        {label}
+                                    </Text>
+                                    <View style={[styles.bar, { backgroundColor: colors.trackFill }]}>
+                                        <View style={[styles.fill, { width: `${Math.max(0, Math.min(100, score))}%`, backgroundColor: colors.ink2 }]} />
+                                    </View>
+                                    <Text
+                                        size="xs"
+                                        style={{ width: CRITERIA_METRICS.number, textAlign: 'right', color: colors.ink, fontWeight: '600', lineHeight: CRITERIA_METRICS.line }}
+                                    >
+                                        {score}
+                                    </Text>
+                                </View>
+                            );
+                        })}
+                        <View style={styles.reportFrame}>
+                            <View
+                                accessible={false}
+                                accessibilityElementsHidden
+                                importantForAccessibility="no-hide-descendants"
+                                style={styles.reportRow}
+                            >
+                                <Text size="xs" style={{ color: colors.ink, fontWeight: '600', lineHeight: CRITERIA_METRICS.line }}>
+                                    {t('publicationPage.criteria.fullReport')}
+                                </Text>
+                                <MaterialIcons
+                                    name="chevron-right"
+                                    size={14}
+                                    color={colors.ink3}
+                                    style={{ transform: [{ scaleX: inlineSign() }] }}
+                                />
+                            </View>
+                            <Pressable
+                                testID="publication-reading-report"
+                                onPress={openReport}
+                                accessibilityRole="link"
+                                accessibilityLabel={t('publicationPage.criteria.fullReport')}
+                                accessibilityHint={t('publicationPage.readingScoreHint')}
+                                style={StyleSheet.absoluteFill}
+                            />
+                        </View>
+                    </Appear>
+                ) : null}
             </VStack>
         </View>
     );
 };
+
+const styles = StyleSheet.create({
+    // Clear of the score line's tap frame, which reaches 21pt below the line.
+    criteria: { marginTop: 14, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6 },
+    criterionRow: { flexDirection: 'row', alignItems: 'center', gap: CRITERIA_METRICS.gap, paddingVertical: CRITERIA_METRICS.rowPad },
+    bar: { height: CRITERIA_METRICS.bar, borderRadius: 3, flex: 1, overflow: 'hidden' },
+    fill: { height: CRITERIA_METRICS.bar, borderRadius: 3 },
+    reportFrame: { minHeight: 44, justifyContent: 'center' },
+    reportRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+});
 
 export default PublicationHeader;

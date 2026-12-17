@@ -101,6 +101,13 @@ export interface InlineChoiceChipProps<T extends string | number> {
   readonly a11ySuffix?: string;
   /** Told true when the menu opens, false when it closes or the chip unmounts. */
   readonly onOpenChange?: (open: boolean) => void;
+  /** A labelled chip's glyph per option (any icon family or a View), drawn
+   *  before the label in the pill and in each main row; hidden from screen
+   *  readers. Unlike `iconOf`, the label stays. */
+  readonly glyphOf?: (option: T) => React.ReactNode;
+  /** An option's colour: the pill's label and edge for the chosen value, and
+   *  each main row's label. Undefined keeps the default ink. */
+  readonly inkOf?: (option: T) => string | undefined;
 }
 
 /** A floating menu's surface: the same fill as every modal and bottom
@@ -140,6 +147,8 @@ export default function InlineChoiceChip<T extends string | number>({
   marker = false,
   a11ySuffix = '',
   onOpenChange,
+  glyphOf,
+  inkOf,
 }: InlineChoiceChipProps<T>) {
   const colors = useColors();
   const liteMode = useDisplayPrefsStore((s) => s.liteMode);
@@ -184,6 +193,8 @@ export default function InlineChoiceChip<T extends string | number>({
     rowDisabled = false,
     icon?: keyof typeof MaterialIcons.glyphMap,
     count?: string,
+    glyph?: React.ReactNode,
+    ink?: string,
   ) => (
     <Pressable
       key={String(option)}
@@ -205,10 +216,11 @@ export default function InlineChoiceChip<T extends string | number>({
         {picked ? <MaterialIcons name="check" size={18} color={colors.accentMark} /> : null}
       </View>
       {icon ? <MaterialIcons name={icon} size={18} color={colors.ink2} {...HIDDEN} /> : null}
+      {glyph ? <View {...HIDDEN}>{glyph}</View> : null}
       <Text
         numberOfLines={1}
         maxFontSizeMultiplier={1}
-        style={[styles.rowLabel, { color: colors.ink, fontWeight: picked ? '600' : '400' }]}
+        style={[styles.rowLabel, { color: ink ?? colors.ink, fontWeight: picked ? '600' : '400' }]}
         {...HIDDEN}
       >
         {label}
@@ -237,6 +249,9 @@ export default function InlineChoiceChip<T extends string | number>({
         live ? `${testID}-${option}` : undefined,
         false,
         iconOf?.(option),
+        undefined,
+        glyphOf?.(option),
+        inkOf?.(option),
       ),
     );
   const sectionRows = (live: boolean) =>
@@ -310,19 +325,22 @@ export default function InlineChoiceChip<T extends string | number>({
                     ? { backgroundColor: colors.surface, borderColor: colors.line }
                     : null,
                 ]
-              : [styles.pill, { backgroundColor: colors.surface, borderColor: colors.line }]
+              : [styles.pill, { backgroundColor: colors.surface, borderColor: inkOf?.(value) ?? colors.line }]
           }
         >
           {iconOf ? (
             <MaterialIcons name={iconOf(value)} size={20} color={colors.ink} />
           ) : (
-            <Text
-              numberOfLines={1}
-              maxFontSizeMultiplier={1}
-              style={[styles.label, { color: colors.ink, fontWeight: '600' }]}
-            >
-              {labelOf(value)}
-            </Text>
+            <>
+              {glyphOf?.(value)}
+              <Text
+                numberOfLines={1}
+                maxFontSizeMultiplier={1}
+                style={[styles.label, { color: inkOf?.(value) ?? colors.ink, fontWeight: '600' }]}
+              >
+                {labelOf(value)}
+              </Text>
+            </>
           )}
           <MaterialIcons
             name={anchor ? 'expand-less' : 'expand-more'}
@@ -365,6 +383,7 @@ export default function InlineChoiceChip<T extends string | number>({
             pointerEvents="none"
             {...HIDDEN}
             style={[styles.panel, styles.measuring, { top: 0, minWidth: anchor.width }, side]}
+            testID={`${testID}-measuring`}
             onLayout={(e) => setPanelHeight(e.nativeEvent.layout.height)}
           >
             {panel(false)}

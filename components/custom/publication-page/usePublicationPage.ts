@@ -27,6 +27,9 @@ import {
 import { visitedToNewsArticle } from './visited-article';
 import { formatCategories, sourceKindOf } from './publication-format';
 
+/** The publication page's one preference dropdown. */
+export type PublicationFeedChoice = 'none' | 'muted' | 'prioritised' | 'subscribed';
+
 export function usePublicationPage({
     publisherId,
     rawName,
@@ -171,16 +174,35 @@ export function usePublicationPage({
         !!subscribeTarget &&
         !!busySubscriptionId &&
         (busySubscriptionId === subscribeTarget.publisherId || busySubscriptionId === subscriptionRow?.id);
-    const toggleSubscribed = () => {
-        if (!subscribeTarget) return;
-        const row = subscriptionRow;
-        if (!row) {
-            void subscribeFlow.confirmDirectly(subscribeTarget);
-            return;
+    // The one dropdown's value: Subscribed wins (it counts as Preferred), then a mute, then a
+    // star of its own or inherited from a preferred country. A stored Fewer reads as No preference.
+    const feedChoice: PublicationFeedChoice = subscribed
+        ? 'subscribed'
+        : pref.muted
+          ? 'muted'
+          : pref.level === 'prioritised' || pref.inheritedFrom
+            ? 'prioritised'
+            : 'none';
+    /** Moves the dropdown to `next`. Subscribed clears a mute and writes no Preferred row (it
+     *  already counts as one); leaving Subscribed removes the subscription. Returns true when
+     *  No preference was picked over an inherited star with no row of its own: that writes
+     *  nothing, and the page explains where the star comes from instead. */
+    const setFeedChoice = (next: PublicationFeedChoice): boolean => {
+        if (next === feedChoice) return false;
+        if (next === 'subscribed') {
+            if (pref.muted) pref.change('none');
+            if (subscribeTarget && !subscriptionRow) void subscribeFlow.confirmDirectly(subscribeTarget);
+            return false;
         }
-        void subscribeFlow.subscriptions.removeSubscription(row).then((ok) => {
-            if (ok) toastManager.showInfo(t('subscriptions.removed', { publisher: row.publisherName }));
-        });
+        const row = subscriptionRow;
+        if (row) {
+            void subscribeFlow.subscriptions.removeSubscription(row).then((ok) => {
+                if (ok) toastManager.showInfo(t('subscriptions.removed', { publisher: row.publisherName }));
+            });
+        }
+        const own = pref.level === 'prioritised' || pref.muted ? pref.level : 'none';
+        if (next !== own) pref.change(next, displayName);
+        return next === 'none' && own === 'none' && !row && !!pref.inheritedFrom;
     };
 
     const historyArticles = useMemo(() => history.visits.map(visitedToNewsArticle), [history.visits]);
@@ -244,7 +266,8 @@ export function usePublicationPage({
         subscribeTarget,
         subscribed,
         subscribeBusy,
-        toggleSubscribed,
+        feedChoice,
+        setFeedChoice,
         openedLabelById,
         articles,
         onEndReached,

@@ -123,6 +123,7 @@ const PublicationPage: React.FC<PublicationPageProps> = ({ publisherId, rawName,
         retry,
         profile,
         scoreLatched,
+        readingCriteria,
         newsPublisherId,
         pref,
         newsAvailable,
@@ -143,7 +144,8 @@ const PublicationPage: React.FC<PublicationPageProps> = ({ publisherId, rawName,
         subscribeTarget,
         subscribed,
         subscribeBusy,
-        toggleSubscribed,
+        feedChoice,
+        setFeedChoice,
         openedLabelById,
         articles,
         onEndReached,
@@ -208,22 +210,20 @@ const PublicationPage: React.FC<PublicationPageProps> = ({ publisherId, rawName,
                 readingScore={profile?.readingScore ?? null}
                 reportPublisherId={profile?.newsPublisherId ?? null}
                 scoreReserved={!scoreLatched}
+                readingCriteria={readingCriteria}
             />
 
             {showPref ? (
                 <PublicationFeedControl
                     testID="publication-pref-row"
-                    current={pref.level}
-                    muted={pref.muted}
+                    choice={feedChoice}
                     inheritedFrom={pref.inheritedFrom}
-                    onInheritedPress={() => setHelpCountry(pref.inheritedFrom)}
                     displayName={displayName}
-                    subscribed={subscribed}
                     canSubscribe={!!subscribeTarget}
-                    subscribeBusy={subscribeBusy}
-                    onToggleSubscribed={toggleSubscribed}
-                    busy={pref.busy || pref.names.length === 0}
-                    onChange={(next) => pref.change(next, displayName)}
+                    busy={pref.busy || pref.names.length === 0 || subscribeBusy}
+                    onChange={(next) => {
+                        if (setFeedChoice(next)) setHelpCountry(pref.inheritedFrom);
+                    }}
                 />
             ) : null}
 
