@@ -1,9 +1,10 @@
 // The follow ask page (boards 53, 55): "I want to follow ___", in two stages.
 //   PICK      an empty blank shows today's hottest stories as rows to tap (flow/hot-topics.ts; the vetted
 //             examples when Mera has none). As the reader types (from 3 characters, about 500 ms after the
-//             last key; Return at once) the matches take their place: the reader's own words first, then
-//             Mera's versions shortest first, with a placeholder under them while they load. When Mera has a
-//             row with the same words, that row takes the own row's place on top.
+//             last key; Return at once) the matches take their place: a placeholder while Mera writes, then
+//             the reader's own words first and Mera's versions shortest first. The own row appears only once
+//             Mera's answer (or its failure) is in. When Mera has a row with the same words, that row takes
+//             the own row's place on top. One or two characters show nothing under the blank.
 //   PICKED    a tap fills the blank and follows the story at once, so its news shows inline; Continue
 //             appears only once that news is on screen (newsSettled). No topics line or chip: a story tracks
 //             one topic, its own words, which the blank already shows (owner).
@@ -75,7 +76,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const value = typed ?? answer?.label ?? '';
   const text = value.trim();
   const keepSaved = later && typed === null;
-  const matching = stage === 'pick' && text.length >= 2;
+  const matching = stage === 'pick' && text.length >= MATCH_MIN_CHARS;
 
   // As you type: about 500 ms after the last key, from 3 characters; Return asks at once. A newer ask
   // cancels the one in flight, so only the latest answer shows.
@@ -147,8 +148,8 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const ready = stage === 'picked' && (keepSaved ? !!answer : !!chosen) && !saving && newsSettled;
   useContinue(ready ? { enabled: true, onPress: () => void save() } : null);
 
-  // The reader's own words first, then Mera's rows shortest first; a Mera row with the same words takes the
-  // own row's place on top, so the first row keeps its words when Mera's land.
+  // Once Mera has answered (or failed): the reader's own words first, then Mera's rows shortest first; a Mera
+  // row with the same words takes the own row's place on top. Nothing tappable before the answer is in.
   const same = (r: FollowSuggestion) => norm(r.label) === norm(text);
   const meraRows: FollowSuggestion[] = (cacheHit ?? (completions.data ?? []).filter((r) => !r.own))
     .slice()
@@ -156,7 +157,7 @@ export default function FollowStep({ counts, nth = 1, onDone, newsSettled = true
   const loading = cacheHit ? false : completions.loading;
   const ownTaken = meraRows.some(same);
   const rows: PickRowItem[] = [
-    ...(ownTaken
+    ...(ownTaken || loading
       ? []
       : [{ key: 'own', label: text, onPress: () => pick({ label: text, search: text }), testID: 'onboarding-follow-pick-own' }]),
     ...meraRows.map((r, i) => ({

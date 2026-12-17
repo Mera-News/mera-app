@@ -54,7 +54,7 @@ export function useOnboardingSuggest<I, T>(
 ): SuggestState<T> {
     const onDevice = useIsOnDeviceProcessing();
     const language = useAppLanguage();
-    const [state, setState] = useState<SuggestState<T>>({ data: null, loading: false, skipped: false });
+    const [stored, setState] = useState<SuggestState<T> & { key: string | null }>({ key: null, data: null, loading: false, skipped: false });
     const runRef = useRef(run);
     runRef.current = run;
     const inputRef = useRef(input);
@@ -67,25 +67,25 @@ export function useOnboardingSuggest<I, T>(
     useEffect(() => {
         const current = inputRef.current;
         if (current === null) {
-            setState({ data: null, loading: false, skipped: false });
+            setState({ key, data: null, loading: false, skipped: false });
             return undefined;
         }
         const length = typedLength(current);
         if (length !== null && length < minChars) {
-            setState({ data: null, loading: false, skipped: true });
+            setState({ key, data: null, loading: false, skipped: true });
             return undefined;
         }
         const controller = new AbortController();
         // A new fetch replaces the last query's rows, never shows them while the next
         // one loads (a stale row is not the answer to what the reader just typed).
-        setState({ data: null, loading: true, skipped: false });
+        setState({ key, data: null, loading: true, skipped: false });
         const timer = setTimeout(() => {
             runRef.current(current, { language, signal: controller.signal }).then(
                 (data) => {
-                    if (!controller.signal.aborted) setState({ data, loading: false, skipped: data === null });
+                    if (!controller.signal.aborted) setState({ key, data, loading: false, skipped: data === null });
                 },
                 () => {
-                    if (!controller.signal.aborted) setState({ data: null, loading: false, skipped: true });
+                    if (!controller.signal.aborted) setState({ key, data: null, loading: false, skipped: true });
                 },
             );
         }, debounceMs);
@@ -95,6 +95,14 @@ export function useOnboardingSuggest<I, T>(
         };
     }, [key, language, debounceMs, minChars]);
 
+    // The render that brings a new input comes before its effect: answer for this input, not the last one's.
+    if (stored.key !== key) {
+        if (input === null) return { data: null, loading: false, skipped: false };
+        const length = typedLength(input);
+        if (length !== null && length < minChars) return { data: null, loading: false, skipped: true };
+        return { data: null, loading: true, skipped: false };
+    }
+    const { key: _key, ...state } = stored;
     return state;
 }
 

@@ -108,4 +108,28 @@ describe('useOnboardingSuggest', () => {
         await tick(500);
         expect(h.result.current.skipped).toBe(true);
     });
+
+    it('the very first render after a new input reports loading with no data, never the last answer', async () => {
+        const renders: { data: string[] | null; loading: boolean }[] = [];
+        const resolvers: ((v: string[] | null) => void)[] = [];
+        const run = jest.fn(() => new Promise<string[] | null>((r) => resolvers.push(r)));
+        const h = await renderHook(
+            ({ input }: { input: In | null }) => {
+                const s = useOnboardingSuggest(run, input, { minChars: 3 });
+                renders.push(s);
+                return s;
+            },
+            { initialProps: { input: { typed: 'hou' } as In | null } },
+        );
+        await tick(500);
+        await act(async () => { resolvers[0](['house']); });
+        expect(h.result.current.data).toEqual(['house']);
+        const from = renders.length;
+        await h.rerender({ input: { typed: 'hous' } });
+        expect(renders[from]).toEqual({ data: null, loading: true, skipped: false });
+        // Below minChars the first render is already the skip, with no stale rows.
+        const short = renders.length;
+        await h.rerender({ input: { typed: 'ho' } });
+        expect(renders[short]).toEqual({ data: null, loading: false, skipped: true });
+    });
 });

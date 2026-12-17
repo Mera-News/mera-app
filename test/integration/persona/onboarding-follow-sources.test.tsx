@@ -156,13 +156,26 @@ describe('follow ask page', () => {
         expect(StyleSheet.flatten(screen.getByTestId('onboarding-follow-pick').props.style)?.position).toBeUndefined();
     });
 
-    it('the reader\'s own row stays on top while Mera writes: the skeleton sits under it', async () => {
+    it('while Mera writes only the skeleton shows: the reader\'s own row waits for the answer', async () => {
         mockState.loading = true;
         await openFollow();
         await fireEvent.changeText(field(), 'bad bunny');
-        // Tree order.
-        const order = screen.getAllByTestId(/^onboarding-follow-pick-(own|loading)$/).map((n) => n.props.testID);
-        expect(order).toEqual(['onboarding-follow-pick-own', 'onboarding-follow-pick-loading']);
+        expect(screen.getByTestId('onboarding-follow-pick-loading')).toBeTruthy();
+        expect(screen.queryByTestId('onboarding-follow-pick-own')).toBeNull();
+    });
+
+    it('two characters show no pick list', async () => {
+        await openFollow({ hotTopics: HOT });
+        await fireEvent.changeText(field(), 'ba');
+        expect(screen.queryByTestId('onboarding-follow-pick')).toBeNull();
+        expect(screen.queryByTestId('onboarding-follow-hot')).toBeNull();
+    });
+
+    it('with no answer from Mera the reader\'s own words are the one row', async () => {
+        await openFollow();
+        await fireEvent.changeText(field(), 'bad bunny');
+        expect(pickLabels()).toEqual([['onboarding-follow-pick-own', 'bad bunny']]);
+        expect(screen.queryByTestId('onboarding-follow-pick-loading')).toBeNull();
     });
 
     it('a Mera row with the same words as typed (case and spacing ignored) replaces the reader\'s own row', async () => {

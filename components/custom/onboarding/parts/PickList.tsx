@@ -1,7 +1,6 @@
 // The matches a pick offers (boards 53 and 57): plain rows under the blank, where the cycling examples sit
 // (no overlay, owner), with an optional faint line on top. Rows are 52 high with a hairline between them;
-// one tap fills the blank. While Mera writes, a skeleton under the rows given holds the place of the rows to
-// come, so a row already shown (Follow's own words) never moves when Mera's land.
+// one tap fills the blank. While Mera writes, a skeleton holds the place of the whole list to come.
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +26,7 @@ interface PickListProps {
     rows: readonly PickRowItem[];
     /** A faint line over the rows. */
     line?: string;
-    /** Mera is still writing its matches: a skeleton under the rows holds their place. */
+    /** Mera is still writing its matches: a skeleton holds the whole list's place. */
     loading?: boolean;
     testID: string;
 }
