@@ -1809,7 +1809,6 @@
     "addFact": "Tény hozzáadása",
     "page": {
       "edit": "Szerkesztés",
-      "howMuch": "Mennyit számít",
       "impactfulEmpty": "Az elmúlt 48 órában még nincs cikk ehhez a tényhez.",
       "impactfulHint": "Azok a cikkek, amelyeket a Mera ennek a ténynek a miatt választott ki neked.",
       "menuA11y": "Tény szerkesztése vagy törlése",

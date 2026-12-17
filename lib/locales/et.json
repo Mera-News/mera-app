@@ -1809,7 +1809,6 @@
     "addFact": "Lisa fakt",
     "page": {
       "edit": "Muuda",
-      "howMuch": "Kui palju see loeb",
       "impactfulEmpty": "Selle fakti kohta pole viimase 48 tunni jooksul veel lugusid.",
       "impactfulHint": "Lood, mille Mera valis sulle selle fakti tõttu.",
       "menuA11y": "Muuda või kustuta see fakt",

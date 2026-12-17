@@ -1856,7 +1856,6 @@
     "addFact": "Adaugă un fapt",
     "page": {
       "edit": "Editează",
-      "howMuch": "Cât contează",
       "impactfulEmpty": "Încă nu există știri pentru acest fapt în ultimele 48 de ore.",
       "impactfulHint": "Știri alese de Mera pentru tine din cauza acestui fapt.",
       "menuA11y": "Editează sau șterge acest fapt",

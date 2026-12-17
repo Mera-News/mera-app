@@ -1809,7 +1809,6 @@
     "addFact": "Lisää fakta",
     "page": {
       "edit": "Muokkaa",
-      "howMuch": "Kuinka paljon se painaa",
       "impactfulEmpty": "Tälle faktalle ei ole vielä uutisia viimeisen 48 tunnin ajalta.",
       "impactfulHint": "Uutiset, jotka Mera valitsi sinulle tämän faktan perusteella.",
       "menuA11y": "Muokkaa tai poista tämä fakta",

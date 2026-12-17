@@ -1556,7 +1556,6 @@
     "addFact": "添加事实",
     "page": {
       "edit": "编辑",
-      "howMuch": "影响程度",
       "impactfulEmpty": "过去48小时内还没有与此事实相关的报道。",
       "impactfulHint": "梅拉因此事实为你挑选的报道。",
       "menuA11y": "编辑或删除此事实",

@@ -12,6 +12,7 @@ const mockGenerate = jest.fn();
 const mockRelease = jest.fn();
 const mockRetry = jest.fn();
 const mockTap = jest.fn();
+const mockSetLevel = jest.fn();
 jest.mock('@/lib/chat-session/fact-removal', () => ({ removeFactFromTap: (...a: unknown[]) => mockTap(...a) }));
 let mockAutoDelete = true;
 let mockFact: Record<string, unknown> | null = null;
@@ -26,6 +27,7 @@ jest.mock('@/lib/chat-tools/tool-handlers', () => ({ retryTopicGeneration: (...a
 jest.mock('@/lib/database/services/fact-service', () => ({
     ...jest.requireActual('@/lib/database/services/fact-service'),
     observeFact: () => require('rxjs').of(mockFact),
+    setFactFeedLevel: (...a: unknown[]) => mockSetLevel(...a),
 }));
 jest.mock('@/lib/database/services/topic-service', () => ({
     ...jest.requireActual('@/lib/database/services/topic-service'),
@@ -140,6 +142,34 @@ describe('Suggest more', () => {
         await act(async () => { fireEvent.press(view.getByTestId('fact-suggest-more')); });
         expect(view.queryByTestId('fact-suggest-more')).toBeNull();
         expect(view.getByTestId('fact-suggesting')).toBeTruthy();
+    });
+});
+
+describe('Feed level', () => {
+    it('starts at Low for a fact with no level, and a step up writes Medium', async () => {
+        mockSetLevel.mockResolvedValue(undefined);
+        const view = await open();
+        const slider = view.getByTestId('fact-feed-level');
+        expect(slider.props.accessibilityValue).toEqual({ text: 'Low' });
+        await act(async () => { fireEvent(slider, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } }); });
+        expect(mockSetLevel).toHaveBeenCalledWith('f1', 'medium');
+        expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'Medium' });
+    });
+
+    it('reads a stored level', async () => {
+        mockFact = { ...mockFact, metadata: { topics_empty_since: 1, feed_level: 'high' } };
+        const view = await open();
+        expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'High' });
+    });
+
+    it('a refused write puts the slider back on Low', async () => {
+        mockSetLevel.mockRejectedValue(new Error('write failed'));
+        const view = await open();
+        await act(async () => {
+            fireEvent(view.getByTestId('fact-feed-level'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+        });
+        expect(mockSetLevel).toHaveBeenCalledWith('f1', 'medium');
+        expect(view.getByTestId('fact-feed-level').props.accessibilityValue).toEqual({ text: 'Low' });
     });
 });
 

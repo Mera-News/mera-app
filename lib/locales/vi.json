@@ -1558,7 +1558,6 @@
     "addFact": "Thêm một dữ kiện",
     "page": {
       "edit": "Sửa",
-      "howMuch": "Mức độ ảnh hưởng",
       "impactfulEmpty": "Chưa có câu chuyện nào cho dữ kiện này trong 48 giờ qua.",
       "impactfulHint": "Các câu chuyện Mera chọn cho bạn nhờ dữ kiện này.",
       "menuA11y": "Sửa hoặc xóa dữ kiện này",

@@ -1809,7 +1809,6 @@
     "addFact": "Magdagdag ng fact",
     "page": {
       "edit": "I-edit",
-      "howMuch": "Gaano ito kahalaga",
       "impactfulEmpty": "Wala pang kwento para sa fact na ito sa nakalipas na 48 oras.",
       "impactfulHint": "Mga kwentong pinili ng Mera para sa iyo dahil sa fact na ito.",
       "menuA11y": "I-edit o burahin ang fact na ito",

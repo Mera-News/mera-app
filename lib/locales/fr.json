@@ -1593,7 +1593,6 @@
     "addFact": "Ajouter un fait",
     "page": {
       "edit": "Modifier",
-      "howMuch": "Son poids dans le fil",
       "impactfulEmpty": "Aucune histoire pour ce fait dans les 48 dernières heures pour l'instant.",
       "impactfulHint": "Histoires que Mera a choisies pour vous grâce à ce fait.",
       "menuA11y": "Modifier ou supprimer ce fait",

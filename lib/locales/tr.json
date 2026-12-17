@@ -1582,7 +1582,6 @@
     "addFact": "Bilgi ekle",
     "page": {
       "edit": "Düzenle",
-      "howMuch": "Etki düzeyi",
       "impactfulEmpty": "Son 48 saatte bu bilgi için henüz haber yok.",
       "impactfulHint": "Bu bilgi yüzünden sizin için seçilen haberler.",
       "menuA11y": "Bu bilgiyi düzenle ya da sil",

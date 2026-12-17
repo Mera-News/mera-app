@@ -1809,7 +1809,6 @@
     "addFact": "Lägg till ett faktum",
     "page": {
       "edit": "Redigera",
-      "howMuch": "Hur mycket det betyder",
       "impactfulEmpty": "Inga nyheter om det här faktumet de senaste 48 timmarna ännu.",
       "impactfulHint": "Nyheter Mera valt åt dig på grund av det här faktumet.",
       "menuA11y": "Redigera eller ta bort det här faktumet",

@@ -1856,7 +1856,6 @@
     "addFact": "Afegeix un fet",
     "page": {
       "edit": "Edita",
-      "howMuch": "Quant pesa",
       "impactfulEmpty": "Encara no hi ha notícies per a aquest fet en les últimes 48 hores.",
       "impactfulHint": "Notícies que Mera ha triat per a tu gràcies a aquest fet.",
       "menuA11y": "Edita o elimina aquest fet",

@@ -19,6 +19,8 @@ export interface StepSliderProps {
     /** The bubble's and the screen reader's text for a value ("70%"). */
     readonly formatValue: (value: number) => string;
     readonly lowLabel: string;
+    /** A label under the middle stop. Set, the drag bubble is skipped (its fixed width would clip a long word). */
+    readonly midLabel?: string;
     readonly highLabel: string;
     readonly accessibilityLabel: string;
     readonly testID?: string;
@@ -44,6 +46,7 @@ export function StepSlider({
     onChange,
     formatValue,
     lowLabel,
+    midLabel,
     highLabel,
     accessibilityLabel,
     testID,
@@ -128,13 +131,20 @@ export function StepSlider({
                     <Animated.View
                         style={[styles.thumb, { backgroundColor: colors.ink, borderColor: colors.base }, thumbStyle]}
                     />
-                    <Animated.View pointerEvents="none" style={[styles.bubble, { backgroundColor: colors.panel, borderColor: colors.panelBorder }, bubbleStyle]}>
-                        <Text style={[styles.bubbleText, { color: colors.ink }]}>{draft === null ? '' : formatValue(draft)}</Text>
-                    </Animated.View>
+                    {midLabel === undefined ? (
+                        <Animated.View
+                            testID={testID ? `${testID}-bubble` : undefined}
+                            pointerEvents="none"
+                            style={[styles.bubble, { backgroundColor: colors.panel, borderColor: colors.panelBorder }, bubbleStyle]}
+                        >
+                            <Text style={[styles.bubbleText, { color: colors.ink }]}>{draft === null ? '' : formatValue(draft)}</Text>
+                        </Animated.View>
+                    ) : null}
                 </View>
             </GestureDetector>
             <View style={styles.legend} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
                 <Text style={[styles.legendText, { color: colors.ink3 }]}>{lowLabel}</Text>
+                {midLabel === undefined ? null : <Text style={[styles.legendText, { color: colors.ink3 }]}>{midLabel}</Text>}
                 <Text style={[styles.legendText, { color: colors.ink3 }]}>{highLabel}</Text>
             </View>
         </View>

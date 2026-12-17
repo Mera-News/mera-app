@@ -1903,7 +1903,6 @@
     "addFact": "Přidat fakt",
     "page": {
       "edit": "Upravit",
-      "howMuch": "Jak moc se to počítá",
       "impactfulEmpty": "Zatím žádné zprávy k tomuto faktu za posledních 48 hodin.",
       "impactfulHint": "Zprávy, které pro vás Mera vybrala kvůli tomuto faktu.",
       "menuA11y": "Upravit nebo smazat tento fakt",

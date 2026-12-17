@@ -1813,7 +1813,6 @@
     "addFact": "Add a fact",
     "page": {
       "edit": "Edit",
-      "howMuch": "How much it counts",
       "impactfulEmpty": "No stories for this fact in the last 48 hours yet.",
       "impactfulHint": "Stories Mera picked for you because of this fact.",
       "menuA11y": "Edit or delete this fact",

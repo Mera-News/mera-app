@@ -1903,7 +1903,6 @@
     "addFact": "Dodaj dejstvo",
     "page": {
       "edit": "Uredi",
-      "howMuch": "Koliko šteje",
       "impactfulEmpty": "Za to dejstvo v zadnjih 48 urah še ni zgodb.",
       "impactfulHint": "Zgodbe, ki jih je Mera izbrala za vas zaradi tega dejstva.",
       "menuA11y": "Uredi ali izbriši to dejstvo",

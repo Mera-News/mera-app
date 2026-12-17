@@ -1856,7 +1856,6 @@
     "addFact": "Pievienot faktu",
     "page": {
       "edit": "Rediģēt",
-      "howMuch": "Cik daudz tas sver",
       "impactfulEmpty": "Pēdējo 48 stundu laikā šim faktam vēl nav stāstu.",
       "impactfulHint": "Stāsti, ko Mera izvēlējās tev šī fakta dēļ.",
       "menuA11y": "Rediģēt vai dzēst šo faktu",

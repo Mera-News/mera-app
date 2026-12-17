@@ -31,6 +31,14 @@ describe('fact page model', () => {
         expect(isLeftOut(row('5', { status: 'unscored' } as never))).toBe(false);
     });
 
+    it('a story under its fact\'s Feed level counts as left out, and a lower floor shows it again', () => {
+        const hidden = row('1', { relevance: 0.6, factLevelFloor: 0.8 });
+        expect(isLeftOut(hidden)).toBe(true);
+        expect(isLeftOut(row('2', { relevance: 0.6, factLevelFloor: 0.6 }))).toBe(false);
+        expect(isLeftOut(row('3', { relevance: 0.6 }))).toBe(false);
+        expect(leftOutStories([hidden], 'f1', NOW).map((s) => s.data._id)).toEqual(['1']);
+    });
+
     it('keeps only this fact, inside 48 hours, newest first', () => {
         const stories = leftOutStories(
             [

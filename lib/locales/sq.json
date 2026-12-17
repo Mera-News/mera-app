@@ -1809,7 +1809,6 @@
     "addFact": "Shto një fakt",
     "page": {
       "edit": "Ndrysho",
-      "howMuch": "Sa peshon",
       "impactfulEmpty": "Ende nuk ka histori për këtë fakt në 48 orët e fundit.",
       "impactfulHint": "Histori që Mera zgjodhi për ty për shkak të këtij fakti.",
       "menuA11y": "Ndrysho ose fshi këtë fakt",

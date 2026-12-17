@@ -1809,7 +1809,6 @@
     "addFact": "Bæta við staðreynd",
     "page": {
       "edit": "Breyta",
-      "howMuch": "Hversu mikið hún vegur",
       "impactfulEmpty": "Engar fréttir um þessa staðreynd síðustu 48 klukkustundir enn sem komið er.",
       "impactfulHint": "Fréttir sem Mera valdi fyrir þig vegna þessarar staðreyndar.",
       "menuA11y": "Breyta eða eyða þessari staðreynd",
