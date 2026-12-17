@@ -509,7 +509,8 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
           ) : (
             // The fact's header opens its fact page (a headline section has no fact).
             <TapPressable
-              ref={titleRef}
+              // Pressable's ref type rejects ViewInstance; its host is the same View.
+              ref={titleRef as never}
               className="flex-1 min-w-0"
               onPress={() => openFactPage({ id: factId, statement })}
               accessibilityRole="button"
