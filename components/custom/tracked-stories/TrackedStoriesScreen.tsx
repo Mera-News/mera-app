@@ -1,5 +1,7 @@
-// The Feed tab's Stories page (FinalFeedStatus #6-8): every followed story,
-// live via `observeActive` (unseen first, newest next).
+// The Stories tab's one page: "+ Follow a story" (the Follow a story sheet),
+// every followed story live via `observeActive` (unseen first, newest next),
+// then Trending now: today's hottest stories (the Follow sheet's source), one
+// tap follows a row and it moves up into the followed list.
 //
 // A row: the story's own title (Mera's headline, else its topic; never the
 // article it was followed from) with a tinted "N new" (members since the last
@@ -13,11 +15,10 @@
 import AiDisclosureCaption from '@/components/custom/AiDisclosureCaption';
 import { ActionSheetRow } from '@/components/custom/cards/ArticleOverflowMenu';
 import PressableCard from '@/components/custom/cards/PressableCard';
-import TapPressable from '@/components/custom/cards/TapPressable';
-import ChatSample from '@/components/custom/floating-chat/ChatSample';
-import { chatContextFor } from '@/components/custom/mera-button/mera-pages';
-import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
+import AddRow from '@/components/custom/for-you/AddRow';
 import ForYouEmptyState from '@/components/custom/for-you/ForYouEmptyState';
+import { useAppHotTopics } from '@/components/custom/onboarding/flow/hot-topics';
+import { openFollowSheet } from '@/components/custom/sheets/sheet-store';
 import TranslatableDynamic from '@/components/custom/TranslatableDynamic';
 import { openTutorial } from '@/components/custom/tutorials/open-tutorial';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
@@ -27,19 +28,20 @@ import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import type TrackedStoryModel from '@/lib/database/models/TrackedStory';
 import { hapticLight } from '@/lib/haptics';
-import { useListEndClearance, useTabBarClearance } from '@/lib/navigation/tab-bar';
+import { useListEndClearance } from '@/lib/navigation/tab-bar';
+import { useOnboardingCounts } from '@/lib/onboarding-data/progress';
 import { useColors } from '@/lib/theme/tokens';
 import { formatTimeAgo } from '@/lib/algorithms/time-ago';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { type ListRenderItem, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { type ListRenderItem, Pressable, StyleSheet, View } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import Animated, { useAnimatedScrollHandler } from 'react-native-reanimated';
 import { latestMember } from './merge-timeline';
 import { markStoriesOpened } from './use-stories-unopened';
 import { useTrackedStoriesScreen } from './useTrackedStoriesScreen';
-import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET, PAGE_TITLE_GAP } from '@/components/custom/nav/page-registry';
+import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 
@@ -48,17 +50,14 @@ interface TrackedStoriesScreenProps {
     readonly scrollHandler?: ReturnType<typeof useAnimatedScrollHandler>;
     /** The tab header's height: the list's top padding. */
     readonly headerHeight?: number;
-    /** False while this is not the visible page of the focused Feed tab. */
+    /** False while this is not the visible page of the focused Stories tab. */
     readonly active?: boolean;
-    /** The page's title row ("Followed stories" + ?), the list's first item. */
-    readonly listHeader?: React.ReactElement;
 }
 
 const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     scrollHandler,
     headerHeight = 0,
     active = true,
-    listHeader,
 }) => {
     const { t } = useTranslation();
     useEffect(() => {
@@ -80,7 +79,12 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
         openTimeline,
         handleConfirmUntrack,
         aiNote,
+        followTrending,
+        isTrendingFollowed,
+        isTrendingSaving,
     } = useTrackedStoriesScreen();
+    // The country Trending asks about, as the Follow a story sheet does: null until read.
+    const counts = useOnboardingCounts();
 
     const renderItem: ListRenderItem<TrackedStoryModel> = useCallback(
         ({ item }) => {
@@ -187,11 +191,6 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     );
 
     const keyExtractor = useCallback((item: TrackedStoryModel) => item.id, []);
-    // The empty page's tap area runs from the header to the tab bar (a list gives its empty
-    // item no height). It carries the list's end padding itself, so the strip beside the
-    // Mera button is part of the tap too.
-    const tabBarClearance = useTabBarClearance();
-    const emptyHeight = useWindowDimensions().height - headerHeight - PAGE_CONTENT_GAP - tabBarClearance;
 
     return (
         <View style={{ flex: 1 }}>
@@ -201,18 +200,13 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                 data={stories}
                 renderItem={renderItem}
                 keyExtractor={keyExtractor}
-                ListHeaderComponent={listHeader ? <View style={{ marginBottom: PAGE_TITLE_GAP }}>{listHeader}</View> : undefined}
+                ListHeaderComponent={
+                    <View style={{ marginBottom: 12 }}>
+                        <AddRow label={t('meraHints.stories.follow')} onPress={openFollowSheet} testID="stories-follow-story" />
+                    </View>
+                }
                 ListEmptyComponent={
-                    // A story is added in the chat, so a tap anywhere on the empty page
-                    // opens it (owner). Not one accessible element: that would hide the
-                    // Learn link from VoiceOver, which opens the chat from the Mera button.
-                    <TapPressable
-                        testID="tracked-stories-empty-open"
-                        accessible={false}
-                        onPress={() => openMeraChat(chatContextFor('stories'))}
-                        style={{ minHeight: emptyHeight, gap: 28, paddingTop: 24, paddingBottom: listEndClearance - tabBarClearance }}
-                    >
-                        <ChatSample kind="stories" />
+                    <View style={{ paddingTop: 12, paddingBottom: 12 }}>
                         <ForYouEmptyState
                             animationId="following-what-it-is"
                             title={t('trackedStories.emptyTitle')}
@@ -224,21 +218,32 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
                             }}
                             testID="tracked-stories-empty"
                         />
-                    </TapPressable>
+                    </View>
                 }
                 ListFooterComponent={
-                    aiNote ? (
-                        <View style={{ alignItems: 'center', paddingTop: 4 }}>
-                            <AiDisclosureCaption variant="compact" align="left" text={aiNote} />
-                        </View>
-                    ) : undefined
+                    <>
+                        {aiNote ? (
+                            <View style={{ alignItems: 'center', paddingTop: 4 }}>
+                                <AiDisclosureCaption variant="compact" align="left" text={aiNote} />
+                            </View>
+                        ) : null}
+                        {/* Mounted once the country is read, so it never asks without one first. */}
+                        {counts ? (
+                            <TrendingNow
+                                country={counts.country}
+                                isFollowed={isTrendingFollowed}
+                                isSaving={isTrendingSaving}
+                                onFollow={followTrending}
+                            />
+                        ) : null}
+                    </>
                 }
                 contentContainerStyle={{
                     paddingTop: headerHeight + PAGE_CONTENT_GAP,
                     // The same inset as the Feed's list, so the title row
                     // lines up with the rows under it.
                     paddingHorizontal: PAGE_SIDE_INSET,
-                    paddingBottom: stories.length === 0 ? tabBarClearance : listEndClearance,
+                    paddingBottom: listEndClearance,
                     flexGrow: 1,
                 }}
                 showsVerticalScrollIndicator={false}
@@ -285,6 +290,73 @@ const TrackedStoriesScreen: React.FC<TrackedStoriesScreenProps> = ({
     );
 };
 
+interface TrendingNowProps {
+    readonly country: string | null;
+    readonly isFollowed: (label: string) => boolean;
+    readonly isSaving: (label: string) => boolean;
+    readonly onFollow: (label: string) => void;
+}
+
+/** Trending now: today's hottest stories not followed yet, each one tap to follow.
+ *  Hidden while loading and when nothing is left to offer. */
+const TrendingNow: React.FC<TrendingNowProps> = ({ country, isFollowed, isSaving, onFollow }) => {
+    const { t } = useTranslation();
+    const c = useColors();
+    const hot = useAppHotTopics(country);
+    const rows = (hot.rows ?? []).filter((label) => !isFollowed(label));
+    if (rows.length === 0) return null;
+    return (
+        <View style={{ paddingTop: 16 }}>
+            <Text
+                accessibilityRole="header"
+                testID="stories-trending-title"
+                style={{ color: c.ink3, fontSize: 13, lineHeight: 18, fontWeight: '600', paddingBottom: 8, paddingHorizontal: 2 }}
+            >
+                {t('trackedStories.trendingNow')}
+            </Text>
+            {rows.map((label, i) => {
+                const saving = isSaving(label);
+                return (
+                    <PressableCard
+                        key={label}
+                        onPress={() => onFollow(label)}
+                        disabled={saving}
+                        accessibilityRole="button"
+                        accessibilityState={{ busy: saving }}
+                        accessibilityLabel={
+                            saving
+                                ? `${label}, ${t('trackedStories.rowFollowing')}`
+                                : t('trackedStories.followStoryA11y', { story: label }) +
+                                  (hot.fromMera ? `, ${t('onboarding.v2.facts.suggestedByMera')}` : '')
+                        }
+                        testID={`stories-trending-${i}`}
+                    >
+                        <View style={[styles.card, styles.trendingCard, { backgroundColor: c.surface, borderColor: c.line }]}>
+                            <Text numberOfLines={2} style={{ flex: 1, minWidth: 0, color: c.ink, fontSize: 17, lineHeight: 23, fontWeight: '600' }}>
+                                {label}
+                            </Text>
+                            {saving ? (
+                                <View style={styles.following}>
+                                    <MaterialIcons name="check" size={16} color={c.positive} />
+                                    <Text style={{ color: c.positive, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
+                                        {t('trackedStories.rowFollowing')}
+                                    </Text>
+                                </View>
+                            ) : (
+                                <View style={[styles.followPill, { borderColor: c.line, backgroundColor: c.surfaceRaised }]}>
+                                    <Text style={{ color: c.ink, fontSize: 13, lineHeight: 18, fontWeight: '600' }}>
+                                        {t('trackedStories.follow')}
+                                    </Text>
+                                </View>
+                            )}
+                        </View>
+                    </PressableCard>
+                );
+            })}
+        </View>
+    );
+};
+
 const styles = StyleSheet.create({
     card: {
         flexDirection: 'row',
@@ -299,6 +371,9 @@ const styles = StyleSheet.create({
     },
     badge: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, paddingHorizontal: 4, paddingVertical: 3, marginTop: 2 },
     dot: { width: 6, height: 6, borderRadius: 3 },
+    trendingCard: { paddingRight: 12 },
+    followPill: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
+    following: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 4 },
     // A 44pt frame given back by negative margins, never hitSlop.
     unfollow: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
 });
