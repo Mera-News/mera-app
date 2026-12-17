@@ -122,12 +122,14 @@ function DefaultTrack<T extends string>({
             ]}
         >
             {picked ? (
-                // The built-in layout transition slides the pill to the new option's x and width.
-                <Animated.View
-                    layout={PILL_LAYOUT}
-                    pointerEvents="none"
-                    style={[styles.fill, { backgroundColor: colors.accent, left: picked.x - BORDER, width: picked.width }]}
-                />
+                // Laid out LTR over the border box, as the header track: onLayout's x is physical,
+                // and a plain `left` flips under RTL. The layout transition slides the pill.
+                <View pointerEvents="none" style={styles.sliderFrame}>
+                    <Animated.View
+                        layout={PILL_LAYOUT}
+                        style={[styles.fill, { backgroundColor: colors.accent, left: picked.x, width: picked.width }]}
+                    />
+                </View>
             ) : null}
             {options.map((o) => {
                 const on = o.value === value;
@@ -462,7 +464,7 @@ const styles = StyleSheet.create({
     },
     fill: {
         position: 'absolute',
-        top: PAD,
+        top: PAD + BORDER,
         height: OPTION_HEIGHT,
         borderRadius: OPTION_HEIGHT / 2,
     },
