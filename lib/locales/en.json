@@ -490,7 +490,7 @@
     "publishers": "Publishers",
     "noPublishers": "No publishers for this country",
     "noArticlesFound": "No articles found",
-    "topHeadlines": "Top headlines",
+    "topHeadlines": "Headlines",
     "badgeGovernment": "Government source",
     "badgeRegulator": "Official agency"
   },
@@ -556,6 +556,18 @@
       "shopping": "Shopping",
       "sports": "Sports",
       "travel_transportation": "Travel and transport"
+    },
+    "setup": {
+      "sentence": "I read news from {blank}",
+      "placeholder": "a publication or country",
+      "field": "A publication or country"
+    },
+    "addPagesA11y": "Add pages to Explore",
+    "pageRemoved": "Removed {{name}} from Explore",
+    "subscribeAsk": {
+      "title": "Do you subscribe to {{publisher}}?",
+      "yes": "Yes",
+      "no": "No"
     }
   },
   "forYou": {
@@ -664,7 +676,9 @@
     "optionSpellingFixed": "{{phrase}}, with spelling fixed",
     "regenerateWithWeb": "Regenerate with web search",
     "regenerateLoading": "Searching the web for new options",
-    "regenerateDone": "Options updated from the web"
+    "regenerateDone": "Options updated from the web",
+    "trendingNow": "Trending now",
+    "followStoryA11y": "Follow {{story}}"
   },
   "notificationCenter": {
     "title": "Notifications",
@@ -1021,7 +1035,13 @@
     "meterLine": "Mera uses {{used}}. {{free}} free on this phone.",
     "meterUsedOnly": "Mera uses {{used}}.",
     "meterDatabase": "Articles and profile",
-    "meterBackup": "Backup copy"
+    "meterBackup": "Backup copy",
+    "onPhoneHint": "The raw data that builds your feed",
+    "clearFeedCacheTitle": "Clear feed cache",
+    "clearFeedCacheHint": "Downloaded articles, scores and notes. Mera fetches and scores them again.",
+    "clearFeedCacheBody": "This deletes every downloaded article, score and note on this phone, then fetches and scores your news again. Your facts and topics stay.",
+    "feedCacheClearedTitle": "Feed cache cleared",
+    "feedCacheClearedBody": "Mera is fetching and scoring your news again."
   },
   "backup": {
     "title": "Backup",
@@ -1396,11 +1416,11 @@
     "genericError": "Unable to send feedback due to an unexpected error."
   },
   "observability": {
-    "title": "Observability",
+    "title": "What's on this phone",
     "noteTitle": "Your data, on your device",
     "noteBody": "This screen reads Mera's on-device database directly. It is the data that builds your feed, shown here for visibility and for debugging. Mera's servers don't store your facts, your reading history, or the suggestions built from them.",
     "noteExceptions": "Exceptions: your account profile (sign-in, plan, notifications, language) is synced to your Mera account, answers you send to the Mera team are kept with it, and when cloud AI is switched on, your facts are encrypted on this device before being sent for scoring and topic checks.",
-    "noteFooter": "Values here are raw and diagnostic. Feed rows clear themselves after 48 hours. You can delete your facts, feed cache and viewing history from Manage Data.",
+    "noteFooter": "Values here are raw and diagnostic. Feed rows clear themselves after 48 hours. You can delete your facts, feed cache and viewing history in Your data.",
     "articles": "Articles",
     "relevant": "Relevant",
     "unscored": "Unscored",
@@ -1793,7 +1813,7 @@
     "cardExemptLabel": "You filtered \"{{filter}}\". Showing it because it's major news"
   },
   "headlineDepth": {
-    "title": "Top headlines",
+    "title": "Headlines",
     "subtitle": "How many Mera reads for you",
     "intro": "Mera reads the biggest stories in each section, then picks the ones that matter to you. Raise a section to see more, or lower it to keep things tight.",
     "worldwide": "Worldwide",
@@ -1989,7 +2009,7 @@
             "steps": {
               "0": "You talk to Mera and it listens for the durable bits.",
               "1": "You tell it outright: \"I moved to Lisbon.\"",
-              "2": "You add or remove them yourself on the You tab."
+              "2": "You add or remove them yourself in For you, on the Profile page."
             }
           },
           "to-topics": {
@@ -2014,7 +2034,7 @@
           },
           "importance": {
             "headline": "Some facts matter more than others",
-            "body": "On the You tab, open your facts and tap anything Mera knows about you to set its feed level, reword it, or remove it. Turning something down is gentler than deleting it, and usually the better first move.",
+            "body": "In For you, open Profile, then your facts, and tap anything Mera knows about you to set its feed level, reword it, or remove it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "How do I change how important one of my facts is?"
           },
           "your-profile": {
@@ -2256,12 +2276,12 @@
         }
       },
       "explore": {
-        "title": "World",
+        "title": "Explore",
         "subtitle": "The same headlines everyone else gets.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Deliberately not about you",
-            "body": "World is the one place Mera does not use your profile. Nothing here is scored for you, there are no reasons, and nothing is learned from what you open here. Just what each country's newsrooms are leading with. The publication shown for each story, and the order, depend on your language and the reading score.",
+            "body": "Explore is the one place Mera does not use your profile. Nothing here is scored for you, there are no reasons, and nothing is learned from what you open here. Just what each country's newsrooms are leading with. The publication shown for each story, and the order, depend on your language and the reading score.",
             "ask": "Why is World not personalised?"
           },
           "the-chips": {
@@ -2274,30 +2294,30 @@
           },
           "the-plus-chip": {
             "headline": "Adding a country",
-            "body": "Where do you add a country to World?",
+            "body": "Where do you add a country to Explore?",
             "choose": {
               "places": {
                 "label": "Your places",
-                "feedback": "Your places add their countries on their own. For any other country, press and hold a page name in the World header."
+                "feedback": "Your places add their countries on their own. For any other country, tap + at the end of the chip row."
               },
               "sources": {
-                "label": "A long press on a World page name",
-                "feedback": "Right. Press and hold a page name, then search for the country and add it."
+                "label": "The + at the end of the chip row",
+                "feedback": "Right. Tap +, type the country, then add it and tap Done."
               },
               "settings": {
                 "label": "Settings",
-                "feedback": "No. Settings is a page of the You tab, and countries are not there."
+                "feedback": "No. Settings is its own tab, and countries are not there."
               }
             }
           },
           "search": {
             "headline": "Searching the news",
-            "body": "The search icon in the World header looks through recent headlines, roughly the last two days, not an archive. It is for \"what happened with that thing\", not for research."
+            "body": "The search icon in the Explore header looks through recent headlines, roughly the last two days, not an archive. It is for \"what happened with that thing\", not for research."
           },
           "hide-a-chip": {
             "headline": "Too many countries",
-            "body": "Press and hold a page name, then tap the x on a country to hide its page. If the country comes from one of your places, the place stays in your profile and only the page goes.",
-            "ask": "How do I remove a country page from World?"
+            "body": "Press and hold any chip, then tap the x on a country to remove its page. If the country comes from one of your places, the place stays in your profile and only the page goes.",
+            "ask": "How do I remove a country page from Explore?"
           }
         }
       },
@@ -2309,7 +2329,7 @@
             "headline": "Where sources live",
             "body": "One screen for every publication you picked.",
             "steps": {
-              "0": "The You tab, then Sources.",
+              "0": "For you, then Profile, then Publications.",
               "1": "\"Not preferred\" in an article's ••• menu takes effect at once, with Undo, and the publication then shows in Sources."
             },
             "ask": "Where do I manage which sources I see?"
@@ -2479,7 +2499,7 @@
             "headline": "Where the switches are",
             "body": "A few taps from anywhere in the app.",
             "steps": {
-              "0": "The You tab, then Settings.",
+              "0": "The Settings tab.",
               "1": "Mera Protocol."
             },
             "ask": "Where is the Mera Protocol screen?"
@@ -2865,7 +2885,7 @@
   "publicationPage": {
     "latest": "Latest",
     "noLatest": "No recent articles from this source.",
-    "noTopHeadlines": "No top headlines from this source right now. Try Latest.",
+    "noTopHeadlines": "No headlines from this source right now. Try Latest.",
     "notFound": "We don't have more details about this source yet.",
     "offlineHint": "Connect to see full details",
     "loadError": "Couldn't load details",
@@ -2889,16 +2909,28 @@
     "notPreferHint": "Hides its articles from your feed",
     "includedWith": "Included with {{country}}",
     "includedWithA11y": "Preferred, included with {{country}}",
-    "includedWithHelp": "Included with {{country}}. To change this, remove {{country}} in Sources.",
+    "includedWithHelp": "Included with {{country}}. To change this, remove {{country}} in Publications.",
     "readingScore": "Phone reading score {{score}}/100",
     "readingScoreA11y": "Phone reading score {{score}} out of 100",
-    "readingScoreHint": "Opens the report on mera.news, in English."
+    "readingScoreHint": "Opens the report on mera.news, in English.",
+    "noPreference": "No preference",
+    "prefA11y": "Your preference for {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Pop-ups",
+      "ads": "Ads",
+      "paywall": "Paywall",
+      "structure": "Page structure",
+      "translation": "Translation",
+      "a11y": "{{criterion}}, {{score}} out of 100",
+      "fullReport": "Full report on mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Stories",
       "saved": "Saved",
-      "stats": "Activity"
+      "stats": "Activity",
+      "inbox": "Inbox"
     },
     "rearrangeA11y": "Rearrange {{tab}} pages",
     "pillA11y": "{{label}}, {{index}} of {{count}}",
@@ -2922,7 +2954,7 @@
     "header": "While Mera reads",
     "world1": "See what's happening in the world right now",
     "world2": "The biggest stories right now, the same for everyone",
-    "country1": "Top headlines in {{country}} today",
+    "country1": "Headlines in {{country}} today",
     "country2": "The biggest stories in {{country}} right now",
     "saved1": "Pick up an article you saved for later",
     "saved2": "Read what you kept for later",
@@ -3075,12 +3107,12 @@
     "profile": {
       "facts": "Facts",
       "places": "Places",
-      "sources": "Sources",
+      "sources": "Publications",
       "viewAll": "View all {{count}}",
       "factsEmpty": "Nothing yet. Tell Mera about your life and it shows up here.",
       "placesEmpty": "No places yet",
       "addCity": "Add a city",
-      "sourcesEmpty": "None adjusted. Mera treats every source alike.",
+      "sourcesEmpty": "None adjusted. Mera treats every publication alike.",
       "adjusted_one": "{{count}} adjusted",
       "adjusted_other": "{{count}} adjusted",
       "changes": "Changes to your profile",
@@ -3089,14 +3121,15 @@
       "topicCount_other": "{{count}} topics"
     },
     "sources": {
-      "title": "Sources",
+      "title": "Publications",
       "find": "Find a publication or country",
       "footnote": "Tap one to change it. \"Not preferred\" in an article's ••• menu lands here too.",
       "empty": "You haven't picked any sources yet. Search for a publication to prefer it or hide it from your feed. \"Not preferred\" in an article's ••• menu lands here too.",
       "countryCleared": "{{country}} is no longer preferred",
       "saveError": "Couldn't save that. Try again.",
       "addedFromLink": "Added to your preferred sources",
-      "addFromLinkFailed": "Couldn't add that publication. Find it in Sources instead."
+      "addFromLinkFailed": "Couldn't add that publication. Find it in Publications instead.",
+      "filterEmpty": "Nothing here yet."
     },
     "settings": {
       "yourPlan": "Your plan",
@@ -3105,7 +3138,7 @@
       "backupOff": "Backup off",
       "backupOn": "Backup on",
       "developer": "Developer",
-      "developerHint": "Shows Observability and the build in the version line.",
+      "developerHint": "Shows the reading history export and the build in the version line.",
       "developerMode": "Developer mode",
       "developerOn": "Developer mode on",
       "groupGeneral": "General",
@@ -3384,7 +3417,9 @@
       "translateTitle": "Translate pages",
       "translateDeviceNote": "Translations on this phone may be less accurate.",
       "translateBest": "Best quality",
-      "translateBestOnPhoneA11y": "Best quality, uses On this phone, opens Mera Protocol"
+      "translateBestOnPhoneA11y": "Best quality, uses On this phone, opens Mera Protocol",
+      "sitesTitle": "Sites",
+      "siteKept": "Sign-ins kept"
     },
     "lang": {
       "title": "Show this page in",
@@ -3439,5 +3474,9 @@
     "ready": "{{language}} is ready",
     "allReady": "All languages are ready",
     "failed": "{{language}} didn't download"
+  },
+  "sheets": {
+    "addAnother": "Add another",
+    "following": "Following {{story}}"
   }
 }

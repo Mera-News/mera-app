@@ -511,7 +511,7 @@
     "publishers": "Editors",
     "noPublishers": "No hi ha editors per a aquest país",
     "noArticlesFound": "No s'han trobat articles",
-    "topHeadlines": "Titulars principals",
+    "topHeadlines": "Titulars",
     "badgeGovernment": "Font del govern",
     "badgeRegulator": "Agència oficial"
   },
@@ -578,6 +578,18 @@
       "shopping": "Compres",
       "sports": "Esports",
       "travel_transportation": "Viatges i transport"
+    },
+    "setup": {
+      "sentence": "Llegeixo notícies de {blank}",
+      "placeholder": "una publicació o un país",
+      "field": "Una publicació o un país"
+    },
+    "addPagesA11y": "Afegeix pàgines a Explora",
+    "pageRemoved": "{{name}} s'ha tret d'Explora",
+    "subscribeAsk": {
+      "title": "Estàs subscrit a {{publisher}}?",
+      "yes": "Sí",
+      "no": "No"
     }
   },
   "forYou": {
@@ -692,7 +704,9 @@
     "optionSpellingFixed": "{{phrase}}, amb l'ortografia corregida",
     "regenerateWithWeb": "Torna a generar amb cerca web",
     "regenerateLoading": "Cercant opcions noves a la web",
-    "regenerateDone": "Opcions actualitzades des de la web"
+    "regenerateDone": "Opcions actualitzades des de la web",
+    "trendingNow": "Tendència ara",
+    "followStoryA11y": "Segueix {{story}}"
   },
   "notificationCenter": {
     "title": "Notificacions",
@@ -1053,7 +1067,13 @@
     "meterLine": "Mera fa servir {{used}}. {{free}} lliures en aquest telèfon.",
     "meterUsedOnly": "Mera fa servir {{used}}.",
     "meterDatabase": "Articles i perfil",
-    "meterBackup": "Còpia de seguretat"
+    "meterBackup": "Còpia de seguretat",
+    "onPhoneHint": "Les dades en brut que construeixen el teu feed",
+    "clearFeedCacheTitle": "Esborra la memòria cau del feed",
+    "clearFeedCacheHint": "Articles descarregats, puntuacions i notes. Mera els torna a obtenir i puntuar.",
+    "clearFeedCacheBody": "Això esborra tots els articles descarregats, puntuacions i notes d'aquest telèfon, i després torna a obtenir i puntuar les notícies. Els teus fets i temes es mantenen.",
+    "feedCacheClearedTitle": "Memòria cau del feed esborrada",
+    "feedCacheClearedBody": "Mera està tornant a obtenir i puntuar les teves notícies."
   },
   "backup": {
     "title": "Còpia de seguretat",
@@ -1431,11 +1451,11 @@
     "genericError": "No s'han pogut enviar els comentaris per un error inesperat."
   },
   "observability": {
-    "title": "Observabilitat",
+    "title": "Què hi ha en aquest telèfon",
     "noteTitle": "Les teves dades, al teu dispositiu",
     "noteBody": "Aquesta pantalla llegeix directament la base de dades de Mera al dispositiu. Són les dades que construeixen el teu fil, mostrades aquí per a visibilitat i depuració. Els servidors de Mera no emmagatzemen els teus fets, el teu historial de lectura ni les suggerències que se'n deriven.",
     "noteExceptions": "Excepcions: el teu perfil de compte (inici de sessió, pla, notificacions, idioma) se sincronitza amb el teu compte de Mera, les respostes que envies a l'equip de Mera s'hi guarden, i quan la IA al núvol està activada, els teus fets es xifren al dispositiu abans d'enviar-se per puntuar i verificar temes.",
-    "noteFooter": "Els valors d'aquí són bruts i de diagnòstic. Les files del fil s'esborren soles després de 48 hores. Pots eliminar els teus fets, la memòria cau del fil i l'historial de visualització des de Gestiona les dades.",
+    "noteFooter": "Els valors aquí són en brut i de diagnòstic. Les files del feed s'esborren soles després de 48 hores. Pots eliminar els teus fets, la memòria cau del feed i l'historial de visualització a Les teves dades.",
     "articles": "Articles",
     "relevant": "Rellevants",
     "unscored": "Sense puntuar",
@@ -1836,7 +1856,7 @@
     "cardExemptLabel": "Has filtrat \"{{filter}}\". El mostrem perquè és una notícia important."
   },
   "headlineDepth": {
-    "title": "Titulars principals",
+    "title": "Titulars",
     "subtitle": "Quants n'llegeix Mera per a tu",
     "intro": "Mera llegeix les notícies més importants de cada secció i després tria les que t'afecten. Puja una secció per veure'n més, o baixa-la per mantenir-ho més concís.",
     "worldwide": "Mundial",
@@ -2036,7 +2056,7 @@
             "steps": {
               "0": "Parles amb Mera i ella escolta les coses que duren.",
               "1": "Li ho dius directament: «Em vaig mudar a Lisboa.»",
-              "2": "Els afegeixes o els treus tu mateix a la pestanya Tu."
+              "2": "Les afegeixes o les treus tu mateix a Per a tu, a la pàgina de Perfil."
             }
           },
           "to-topics": {
@@ -2061,7 +2081,7 @@
           },
           "importance": {
             "headline": "Alguns fets importen més que d'altres",
-            "body": "A la pestanya Tu, obre els teus fets i toca qualsevol cosa que Mera sàpiga sobre tu per definir-ne el Nivell del feed, reformular-la o eliminar-la. Rebaixar-la és més suau que esborrar-la, i normalment és millor primer pas.",
+            "body": "A Per a tu, obre Perfil i després els teus fets, i toca qualsevol cosa que Mera sàpiga sobre tu per fixar-ne el nivell al feed, reformular-la o eliminar-la. Baixar-ne la prioritat és més suau que esborrar-la, i normalment és el millor primer pas.",
             "ask": "Com canvio la importància d'un dels meus fets?"
           },
           "your-profile": {
@@ -2303,12 +2323,12 @@
         }
       },
       "explore": {
-        "title": "Món",
+        "title": "Explora",
         "subtitle": "Els mateixos titulars que tothom.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Deliberadament no sobre tu",
-            "body": "Món és l'únic lloc on Mera no usa el teu perfil. Aquí no es puntua res per a tu, no hi ha motius i no s'aprèn de res que obris aquí. Només el que estan destacant les redaccions de cada país. El mitjà que es mostra per a cada notícia i l'ordre depenen del teu idioma i de la puntuació de lectura.",
+            "body": "Explora és l'únic lloc on Mera no fa servir el teu perfil. Aquí res no es puntua per a tu, no hi ha motius i no s'aprèn de què obres aquí. Només mostra el que les redaccions de cada país estan destacant. La publicació que es mostra per a cada notícia, i l'ordre, depenen del teu idioma i de la puntuació de lectura.",
             "ask": "Per què Món no és personalitzat?"
           },
           "the-chips": {
@@ -2321,30 +2341,30 @@
           },
           "the-plus-chip": {
             "headline": "Afegir un país",
-            "body": "On afegeixes un país a Món?",
+            "body": "On afegeixo un país a Explora?",
             "choose": {
               "places": {
                 "label": "Els teus llocs",
-                "feedback": "Els teus llocs afegeixen els seus països per si sols. Per a qualsevol altre país, mantén premut el nom d'una pàgina a la capçalera de Món."
+                "feedback": "Els teus llocs afegeixen els seus països per si sols. Per a qualsevol altre país, toca + al final de la fila de xips."
               },
               "sources": {
-                "label": "Una pressió llarga sobre el nom d'una pàgina de Món",
-                "feedback": "Correcte. Mantén premut el nom d'una pàgina, després cerca el país i afegeix-lo."
+                "label": "El + al final de la fila de xips",
+                "feedback": "Correcte. Toca +, escriu el país, després afegeix-lo i toca Fet."
               },
               "settings": {
                 "label": "Configuració",
-                "feedback": "No. Configuració és una pàgina de la pestanya Tu, i els països no hi són."
+                "feedback": "No. Configuració és una pestanya pròpia, i els països no hi són."
               }
             }
           },
           "search": {
             "headline": "Cercar notícies",
-            "body": "La icona de cerca de la capçalera de Món busca en els titulars recents, uns dos dies més o menys, no en un arxiu. És per a «què ha passat amb aquella cosa», no per a investigar."
+            "body": "La icona de cerca a la capçalera d'Explora mira entre els titulars recents, aproximadament els darrers dos dies, no un arxiu. És per a «què ha passat amb això», no per a recerca."
           },
           "hide-a-chip": {
             "headline": "Massa països",
-            "body": "Mantén premut el nom d'una pàgina i toca la x d'un país per amagar la seva pàgina. Si el país ve d'un dels teus llocs, el lloc es queda al teu perfil i només se'n va la pàgina.",
-            "ask": "Com elimino la pàgina d'un país de Món?"
+            "body": "Mantén premut qualsevol xip, després toca la x d'un país per treure'n la pàgina. Si el país ve d'un dels teus llocs, el lloc es queda al teu perfil i només se'n va la pàgina.",
+            "ask": "Com trec una pàgina de país d'Explora?"
           }
         }
       },
@@ -2356,7 +2376,7 @@
             "headline": "On són les fonts",
             "body": "Una sola pantalla per a cada mitjà que has triat.",
             "steps": {
-              "0": "La pestanya Tu, i després Fonts.",
+              "0": "A Per a tu, després Perfil, després Publicacions.",
               "1": "«No preferit» al menú ••• d'un article té efecte immediat, amb Desfer, i després el mitjà apareix a Fonts."
             },
             "ask": "On gestiono quines fonts veig?"
@@ -2526,7 +2546,7 @@
             "headline": "On són els interruptors",
             "body": "A pocs tocs des de qualsevol lloc de l'app.",
             "steps": {
-              "0": "La pestanya Tu, després Configuració.",
+              "0": "La pestanya Configuració.",
               "1": "Mera Protocol."
             },
             "ask": "On és la pantalla de Mera Protocol?"
@@ -2916,7 +2936,7 @@
   "publicationPage": {
     "latest": "Més recents",
     "noLatest": "No hi ha articles recents d'aquesta font.",
-    "noTopHeadlines": "Ara mateix no hi ha titulars destacats d'aquesta font. Prova Més recents.",
+    "noTopHeadlines": "Ara mateix no hi ha titulars d'aquesta font. Prova Més recents.",
     "notFound": "Encara no tenim més detalls sobre aquesta font.",
     "offlineHint": "Connecta't per veure tots els detalls",
     "loadError": "No s'han pogut carregar els detalls",
@@ -2941,16 +2961,28 @@
     "notPreferHint": "Amaga els seus articles del feed",
     "includedWith": "Inclòs amb {{country}}",
     "includedWithA11y": "Preferit, inclòs amb {{country}}",
-    "includedWithHelp": "Inclòs amb {{country}}. Per canviar-ho, elimina {{country}} a Fonts.",
+    "includedWithHelp": "Inclòs amb {{country}}. Per canviar-ho, treu {{country}} a Publicacions.",
     "readingScore": "Puntuació de lectura al mòbil {{score}}/100",
     "readingScoreA11y": "Puntuació de lectura al mòbil {{score}} sobre 100",
-    "readingScoreHint": "Obre l'informe a mera.news, en anglès."
+    "readingScoreHint": "Obre l'informe a mera.news, en anglès.",
+    "noPreference": "Sense preferència",
+    "prefA11y": "La teva preferència per a {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Finestres emergents",
+      "ads": "Anuncis",
+      "paywall": "Mur de pagament",
+      "structure": "Estructura de la pàgina",
+      "translation": "Traducció",
+      "a11y": "{{criterion}}, {{score}} de 100",
+      "fullReport": "Informe complet a mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Històries",
       "saved": "Guardats",
-      "stats": "Activitat"
+      "stats": "Activitat",
+      "inbox": "Safata d'entrada"
     },
     "rearrangeA11y": "Reordena les pàgines de {{tab}}",
     "pillA11y": "{{label}}, {{index}} de {{count}}",
@@ -2974,7 +3006,7 @@
     "header": "Mentre Mera llegeix",
     "world1": "Mira què passa al món ara mateix",
     "world2": "Les notícies més importants ara mateix, les mateixes per a tothom",
-    "country1": "Titulars principals a {{country}} avui",
+    "country1": "Titulars a {{country}} avui",
     "country2": "Les notícies més importants a {{country}} ara mateix",
     "saved1": "Recupera un article que has guardat per més tard",
     "saved2": "Llegeix el que has guardat per després",
@@ -3143,12 +3175,12 @@
     "profile": {
       "facts": "Fets",
       "places": "Llocs",
-      "sources": "Fonts",
+      "sources": "Publicacions",
       "viewAll": "Mostra'ls tots ({{count}})",
       "factsEmpty": "Encara res. Explica a Mera sobre la teva vida i apareixerà aquí.",
       "placesEmpty": "Encara no hi ha cap lloc",
       "addCity": "Afegeix una ciutat",
-      "sourcesEmpty": "Cap d'ajustada. Mera tracta totes les fonts per igual.",
+      "sourcesEmpty": "Cap ajustada. Mera tracta totes les publicacions per igual.",
       "adjusted_one": "{{count}} ajustada",
       "adjusted_many": "{{count}} d'ajustades",
       "adjusted_other": "{{count}} ajustades",
@@ -3159,14 +3191,15 @@
       "topicCount_other": "{{count}} temes"
     },
     "sources": {
-      "title": "Fonts",
+      "title": "Publicacions",
       "find": "Cerca una publicació o un país",
       "footnote": "Toca'n una per canviar-la. «No preferida» al menú ••• d'un article també apareix aquí.",
       "empty": "Encara no has triat cap font. Cerca una publicació per prioritzar-la o amagar-la del teu feed. «No preferida» al menú ••• d'un article també apareix aquí.",
       "countryCleared": "{{country}} ja no és preferit",
       "saveError": "No s'ha pogut desar. Torna-ho a provar.",
       "addedFromLink": "Afegit a les teves fonts preferides",
-      "addFromLinkFailed": "No s'ha pogut afegir la publicació. Cerca-la a Fonts."
+      "addFromLinkFailed": "No s'ha pogut afegir aquesta publicació. Troba-la a Publicacions.",
+      "filterEmpty": "Encara no hi ha res."
     },
     "settings": {
       "yourPlan": "El teu pla",
@@ -3175,7 +3208,7 @@
       "backupOff": "Còpia de seguretat desactivada",
       "backupOn": "Còpia de seguretat activada",
       "developer": "Desenvolupador",
-      "developerHint": "Mostra Observabilitat i la versió de compilació a la línia de versió.",
+      "developerHint": "Mostra l'exportació de l'historial de lectura i la compilació a la línia de la versió.",
       "developerMode": "Mode desenvolupador",
       "developerOn": "Mode desenvolupador activat",
       "groupGeneral": "General",
@@ -3454,7 +3487,9 @@
       "translateTitle": "Tradueix les pàgines",
       "translateDeviceNote": "Les traduccions al telèfon poden ser menys precises.",
       "translateBest": "Millor qualitat",
-      "translateBestOnPhoneA11y": "Millor qualitat, usa En aquest telèfon, obre Mera Protocol"
+      "translateBestOnPhoneA11y": "Millor qualitat, usa En aquest telèfon, obre Mera Protocol",
+      "sitesTitle": "Llocs",
+      "siteKept": "Inicis de sessió conservats"
     },
     "lang": {
       "title": "Mostra aquesta pàgina en",
@@ -3509,5 +3544,9 @@
     "ready": "{{language}} està a punt",
     "allReady": "Tots els idiomes estan a punt",
     "failed": "No s'ha pogut descarregar {{language}}"
+  },
+  "sheets": {
+    "addAnother": "Afegeix-ne un altre",
+    "following": "Seguint {{story}}"
   }
 }

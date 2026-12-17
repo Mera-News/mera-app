@@ -536,7 +536,7 @@
     "publishers": "Leidėjai",
     "noPublishers": "Šiai šaliai leidėjų nėra",
     "noArticlesFound": "Straipsnių nerasta",
-    "topHeadlines": "Svarbiausios antraštės",
+    "topHeadlines": "Antraštės",
     "badgeGovernment": "Vyriausybės šaltinis",
     "badgeRegulator": "Oficiali agentūra"
   },
@@ -604,6 +604,18 @@
       "shopping": "Apsipirkimas",
       "sports": "Sportas",
       "travel_transportation": "Kelionės ir transportas"
+    },
+    "setup": {
+      "sentence": "Naujienas skaitau iš {blank}",
+      "placeholder": "leidinio ar šalies",
+      "field": "Leidinys ar šalis"
+    },
+    "addPagesA11y": "Pridėti puslapių į Naršyti",
+    "pageRemoved": "{{name}} pašalintas iš Naršyti",
+    "subscribeAsk": {
+      "title": "Ar prenumeruoji {{publisher}}?",
+      "yes": "Taip",
+      "no": "Ne"
     }
   },
   "forYou": {
@@ -724,7 +736,9 @@
     "optionSpellingFixed": "{{phrase}}, su ištaisyta rašyba",
     "regenerateWithWeb": "Generuoti iš naujo su paieška internete",
     "regenerateLoading": "Ieškoma naujų pasiūlymų internete",
-    "regenerateDone": "Pasiūlymai atnaujinti iš interneto"
+    "regenerateDone": "Pasiūlymai atnaujinti iš interneto",
+    "trendingNow": "Dabar populiaru",
+    "followStoryA11y": "Sekti {{story}}"
   },
   "notificationCenter": {
     "title": "Pranešimai",
@@ -1089,7 +1103,13 @@
     "meterLine": "Mera naudoja {{used}}. Laisva vieta šiame telefone: {{free}}.",
     "meterUsedOnly": "Mera naudoja {{used}}.",
     "meterDatabase": "Straipsniai ir profilis",
-    "meterBackup": "Atsarginė kopija"
+    "meterBackup": "Atsarginė kopija",
+    "onPhoneHint": "Neapdoroti duomenys, iš kurių sudaroma tavo naujienų srovė",
+    "clearFeedCacheTitle": "Išvalyti naujienų srovės talpyklą",
+    "clearFeedCacheHint": "Atsisiųsti straipsniai, įvertinimai ir pastabos. Mera juos vėl parsisiųs ir įvertins.",
+    "clearFeedCacheBody": "Tai ištrins visus šiame telefone atsisiųstus straipsnius, įvertinimus ir pastabas, o tada naujienas vėl parsisiųs ir įvertins. Tavo faktai ir temos lieka.",
+    "feedCacheClearedTitle": "Naujienų srovės talpykla išvalyta",
+    "feedCacheClearedBody": "Mera vėl parsisiunčia ir vertina tavo naujienas."
   },
   "backup": {
     "title": "Atsarginė kopija",
@@ -1470,11 +1490,11 @@
     "genericError": "Atsiliepimo nepavyko išsiųsti dėl netikėtos klaidos."
   },
   "observability": {
-    "title": "Stebėjimas",
+    "title": "Kas šiame telefone",
     "noteTitle": "Jūsų duomenys, jūsų įrenginyje",
     "noteBody": "Šis ekranas tiesiogiai skaito Mera įrenginyje esančią duomenų bazę. Tai duomenys, kuriais kuriamas jūsų srautas, čia rodomi matomumui ir klaidų paieškai. Mera serveriai nesaugo jūsų faktų, skaitymo istorijos ar iš jų sukurtų pasiūlymų.",
     "noteExceptions": "Išimtys: jūsų paskyros profilis (prisijungimas, planas, pranešimai, kalba) sinchronizuojamas su jūsų Mera paskyra, atsakymai, kuriuos siunčiate Mera komandai, saugomi kartu su ja, o kai įjungtas debesies DI, jūsų faktai prieš siunčiant vertinimui ir temų tikrinimui užšifruojami šiame įrenginyje.",
-    "noteFooter": "Čia rodomos reikšmės yra neapdorotos ir skirtos diagnostikai. Srauto įrašai išsivalo patys po 48 valandų. Savo faktus, srauto talpyklą ir peržiūrų istoriją galite ištrinti skiltyje Tvarkyti duomenis.",
+    "noteFooter": "Čia rodomos reikšmės yra neapdorotos ir skirtos diagnostikai. Srovės eilutės po 48 valandų išsivalo pačios. Faktus, naujienų srovės talpyklą ir peržiūrų istoriją gali ištrinti skiltyje Tavo duomenys.",
     "articles": "Straipsniai",
     "relevant": "Aktualūs",
     "unscored": "Neįvertinti",
@@ -1883,7 +1903,7 @@
     "cardExemptLabel": "Filtravote \"{{filter}}\". Rodoma, nes tai svarbi naujiena."
   },
   "headlineDepth": {
-    "title": "Pagrindinės antraštės",
+    "title": "Antraštės",
     "subtitle": "Kiek Mera skaito jums",
     "intro": "Mera skaito didžiausias naujienas kiekvienoje skiltyje, o tada parenka tas, kurios jums svarbios. Padidinkite skiltį, kad matytumėte daugiau, arba sumažinkite, kad būtų glausčiau.",
     "worldwide": "Visame pasaulyje",
@@ -2087,7 +2107,7 @@
             "steps": {
               "0": "Kalbate su Mera, o ji klausosi ilgalaikių dalykų.",
               "1": "Pasakote tiesiai: „Persikrausčiau į Lisabona.“",
-              "2": "Pridedate arba pašalinate juos patys Jūsų skirtuke."
+              "2": "Pridedi ar pašalini juos pats skiltyje Tau, Profilio puslapyje."
             }
           },
           "to-topics": {
@@ -2112,7 +2132,7 @@
           },
           "importance": {
             "headline": "Kai kurie faktai svarbesni nei kiti",
-            "body": "Skirtuke Tu atidarykite savo faktus ir palieskite bet ką, ką Mera apie jus žino, kad nustatytumėte srauto lygį, perrašytumėte arba pašalintumėte. Sumažinti svarbą švelniau nei ištrinti, ir dažniausiai tai geresnis pirmas žingsnis.",
+            "body": "Skiltyje Tau atidaryk Profilį, tada savo faktus, ir palieski bet ką, ką Mera apie tave žino, kad nustatytum jo srovės lygį, perrašytum ar pašalintum. Atsisakyti kažko švelniau nei ištrinti, ir dažniausiai tai geresnis pirmas žingsnis.",
             "ask": "Kaip pakeisti, kiek svarbus man yra vienas iš mano faktų?"
           },
           "your-profile": {
@@ -2354,12 +2374,12 @@
         }
       },
       "explore": {
-        "title": "Pasaulis",
+        "title": "Naršyti",
         "subtitle": "Tos pačios antraštės, kurias gauna visi kiti.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tyčia ne apie jus",
-            "body": "Pasaulis yra vienintelė vieta, kur Mera nenaudoja jūsų profilio. Čia niekas nevertinama pagal jus, nėra priežasčių ir nieko nemokomasi iš to, ką čia atidarote. Tik tai, ką kiekvienos šalies redakcijos rodo pirmiausia. Kiekvienai istorijai rodomas leidinys ir tvarka priklauso nuo jūsų kalbos ir skaitymo įvertinimo.",
+            "body": "Naršyti yra vienintelė vieta, kur Mera nenaudoja tavo profilio. Čia niekas nevertinama pagal tave, nėra priežasčių, ir nieko nemokomasi iš to, ką čia atidarai. Tik tai, ką kiekvienos šalies redakcijos rodo pirmiausia. Leidinys, rodomas kiekvienai istorijai, ir tvarka priklauso nuo tavo kalbos ir skaitymo įvertinimo.",
             "ask": "Kodėl Pasaulis nepersonalizuotas?"
           },
           "the-chips": {
@@ -2372,30 +2392,30 @@
           },
           "the-plus-chip": {
             "headline": "Šalies pridėjimas",
-            "body": "Kur pridedate šalį į Pasaulį?",
+            "body": "Kur į Naršyti pridėti šalį?",
             "choose": {
               "places": {
                 "label": "Jūsų vietos",
-                "feedback": "Jūsų vietos pačios prideda savo šalis. Kitai šaliai paspauskite ir palaikykite puslapio pavadinimą Pasaulio antraštėje."
+                "feedback": "Tavo vietos pridės savo šalis automatiškai. Bet kuriai kitai šaliai palieskite + eilutės gale."
               },
               "sources": {
-                "label": "Ilgas paspaudimas ant Pasaulio puslapio pavadinimo",
-                "feedback": "Teisingai. Paspauskite ir palaikykite puslapio pavadinimą, tada ieškokite šalies ir ją pridėkite."
+                "label": "+ eilutės gale",
+                "feedback": "Teisingai. Palieski +, įvesk šalį, tada pridėk ją ir palieski Atlikta."
               },
               "settings": {
                 "label": "Nustatymai",
-                "feedback": "Ne. Nustatymai yra skirtuko Jūs puslapis, o šalių ten nėra."
+                "feedback": "Ne. Nustatymai yra atskiras skirtukas, o šalių ten nėra."
               }
             }
           },
           "search": {
             "headline": "Naujienų paieška",
-            "body": "Paieškos piktograma Pasaulio antraštėje ieško tarp naujausių antraščių, maždaug paskutinių dviejų dienų, o ne archyve. Ji skirta klausimui „kas nutiko su tuo dalyku“, o ne tyrimui."
+            "body": "Paieškos piktograma Naršyti antraštėje ieško tarp naujausių antraščių, maždaug paskutinių dviejų dienų, o ne archyve. Ji skirta klausimui „kas nutiko su tuo“, o ne tyrimams."
           },
           "hide-a-chip": {
             "headline": "Per daug šalių",
-            "body": "Paspauskite ir palaikykite puslapio pavadinimą, tada paspauskite x ties šalimi, kad paslėptumėte jos puslapį. Jei šalis kilusi iš vienos jūsų vietų, vieta lieka jūsų profilyje ir pašalinamas tik puslapis.",
-            "ask": "Kaip pašalinti šalies puslapį iš Pasaulio?"
+            "body": "Paspausk ir laikyk bet kurį žymeklį, tada palieski x ant šalies, kad pašalintum jos puslapį. Jei šalis atsirado iš vienos tavo vietų, vieta lieka tavo profilyje, pašalinamas tik puslapis.",
+            "ask": "Kaip pašalinti šalies puslapį iš Naršyti?"
           }
         }
       },
@@ -2407,7 +2427,7 @@
             "headline": "Kur gyvena šaltiniai",
             "body": "Vienas ekranas kiekvienam pasirinktam leidiniui.",
             "steps": {
-              "0": "Skirtukas Jūs, tada Šaltiniai.",
+              "0": "Tau, tada Profilis, tada Leidiniai.",
               "1": "„Nepageidaujama“ straipsnio meniu ••• įsigalioja iš karto, su Atšaukti, o leidinys tada rodomas Šaltiniuose."
             },
             "ask": "Kur tvarkyti, kuriuos šaltinius matau?"
@@ -2577,7 +2597,7 @@
             "headline": "Kur yra jungikliai",
             "body": "Kelių paspaudimų atstumu nuo bet kurios programos vietos.",
             "steps": {
-              "0": "Skirtukas „Jūs“, tada Nustatymai.",
+              "0": "Nustatymų skirtukas.",
               "1": "Mera protokolas."
             },
             "ask": "Kur yra Mera protokolo ekranas?"
@@ -2971,7 +2991,7 @@
   "publicationPage": {
     "latest": "Naujausi",
     "noLatest": "Iš šio šaltinio naujausių straipsnių nėra.",
-    "noTopHeadlines": "Šiuo metu iš šio šaltinio pagrindinių antraščių nėra. Pabandykite skyrių Naujausi.",
+    "noTopHeadlines": "Šiuo metu iš šio šaltinio antraščių nėra. Pabandyk Naujausias.",
     "notFound": "Apie šį šaltinį dar neturime daugiau informacijos.",
     "offlineHint": "Prisijunkite, kad pamatytumėte visą informaciją",
     "loadError": "Nepavyko įkelti informacijos",
@@ -2997,16 +3017,28 @@
     "notPreferHint": "Paslepia jo straipsnius jūsų sraute",
     "includedWith": "Įtraukta su {{country}}",
     "includedWithA11y": "Pageidaujama, įtraukta su {{country}}",
-    "includedWithHelp": "Įtraukta su {{country}}. Norėdami tai pakeisti, pašalinkite {{country}} skiltyje Šaltiniai.",
+    "includedWithHelp": "Įtraukta su {{country}}. Norėdamas tai pakeisti, pašalink {{country}} skiltyje Leidiniai.",
     "readingScore": "Telefono skaitymo įvertis {{score}}/100",
     "readingScoreA11y": "Telefono skaitymo įvertis {{score}} iš 100",
-    "readingScoreHint": "Atidaro ataskaitą mera.news svetainėje, anglų kalba."
+    "readingScoreHint": "Atidaro ataskaitą mera.news svetainėje, anglų kalba.",
+    "noPreference": "Be pageidavimo",
+    "prefA11y": "Tavo pageidavimas dėl {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Iškylantys langai",
+      "ads": "Reklama",
+      "paywall": "Mokama siena",
+      "structure": "Puslapio struktūra",
+      "translation": "Vertimas",
+      "a11y": "{{criterion}}, {{score}} iš 100",
+      "fullReport": "Visa ataskaita mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Istorijos",
       "saved": "Išsaugota",
-      "stats": "Veikla"
+      "stats": "Veikla",
+      "inbox": "Gautieji"
     },
     "rearrangeA11y": "Pertvarkyti {{tab}} puslapius",
     "pillA11y": "{{label}}, {{index}} iš {{count}}",
@@ -3030,7 +3062,7 @@
     "header": "Kol Mera skaito",
     "world1": "Pažiūrėkite, kas šiuo metu vyksta pasaulyje",
     "world2": "Didžiausios dabartinės istorijos, vienodos visiems",
-    "country1": "Svarbiausios {{country}} antraštės šiandien",
+    "country1": "Šiandienos antraštės {{country}}",
     "country2": "Didžiausios dabartinės istorijos {{country}}",
     "saved1": "Perskaitykite straipsnį, kurį išsaugojote vėliau",
     "saved2": "Skaitykite tai, ką atidėjote vėliau",
@@ -3215,12 +3247,12 @@
     "profile": {
       "facts": "Faktai",
       "places": "Vietos",
-      "sources": "Šaltiniai",
+      "sources": "Leidiniai",
       "viewAll": "Rodyti visus {{count}}",
       "factsEmpty": "Kol kas nieko. Papasakokite Mera apie savo gyvenimą, ir tai bus rodoma čia.",
       "placesEmpty": "Vietų dar nėra",
       "addCity": "Pridėti miestą",
-      "sourcesEmpty": "Nepakoreguota nė vieno. Mera vienodai traktuoja visus šaltinius.",
+      "sourcesEmpty": "Nieko nepakeista. Mera vertina visus leidinius vienodai.",
       "adjusted_one": "{{count}} pakoreguotas",
       "adjusted_few": "{{count}} pakoreguoti",
       "adjusted_many": "{{count}} pakoreguotų",
@@ -3233,14 +3265,15 @@
       "topicCount_other": "{{count}} temų"
     },
     "sources": {
-      "title": "Šaltiniai",
+      "title": "Leidiniai",
       "find": "Raskite leidinį ar šalį",
       "footnote": "Palieskite vieną, kad jį pakeistumėte. Straipsnio ••• meniu pasirinkimas „Nepageidaujamas“ taip pat atsiduria čia.",
       "empty": "Dar nepasirinkote jokių šaltinių. Ieškokite leidinio, kad jam teiktumėte pirmenybę arba jį paslėptumėte iš srauto. Straipsnio ••• meniu pasirinkimas „Nepageidaujamas“ taip pat atsiduria čia.",
       "countryCleared": "{{country}} nebeturi pirmenybės",
       "saveError": "Nepavyko įrašyti. Bandykite dar kartą.",
       "addedFromLink": "Pridėta prie jūsų pageidaujamų šaltinių",
-      "addFromLinkFailed": "Nepavyko pridėti šio leidinio. Raskite jį skiltyje Šaltiniai."
+      "addFromLinkFailed": "Nepavyko pridėti to leidinio. Raskite jį skiltyje Leidiniai.",
+      "filterEmpty": "Čia kol kas nieko nėra."
     },
     "settings": {
       "yourPlan": "Jūsų planas",
@@ -3249,7 +3282,7 @@
       "backupOff": "Atsarginė kopija išjungta",
       "backupOn": "Atsarginė kopija įjungta",
       "developer": "Kūrėjas",
-      "developerHint": "Versijos eilutėje rodo stebėjimo ir sukūrimo informaciją.",
+      "developerHint": "Versijos eilutėje rodomas skaitymo istorijos eksportas ir kūrimo versija.",
       "developerMode": "Kūrėjo režimas",
       "developerOn": "Kūrėjo režimas įjungtas",
       "groupGeneral": "Bendra",
@@ -3528,7 +3561,9 @@
       "translateTitle": "Versti puslapius",
       "translateDeviceNote": "Vertimai šiame telefone gali būti mažiau tikslūs.",
       "translateBest": "Geriausia kokybė",
-      "translateBestOnPhoneA11y": "Geriausia kokybė, naudojama „Šiame telefone“, atidaromas Mera protokolas."
+      "translateBestOnPhoneA11y": "Geriausia kokybė, naudojama „Šiame telefone“, atidaromas Mera protokolas.",
+      "sitesTitle": "Svetainės",
+      "siteKept": "Prisijungimai išsaugoti"
     },
     "lang": {
       "title": "Rodyti šį puslapį kalba",
@@ -3583,5 +3618,9 @@
     "ready": "{{language}} paruošta",
     "allReady": "Visos kalbos paruoštos",
     "failed": "Nepavyko atsisiųsti {{language}}"
+  },
+  "sheets": {
+    "addAnother": "Pridėti dar vieną",
+    "following": "Seku {{story}}"
   }
 }

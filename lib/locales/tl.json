@@ -486,7 +486,7 @@
     "publishers": "Mga publisher",
     "noPublishers": "Walang publisher para sa bansang ito",
     "noArticlesFound": "Walang nakitang artikulo",
-    "topHeadlines": "Mga pangunahing balita",
+    "topHeadlines": "Mga headline",
     "badgeGovernment": "Source ng gobyerno",
     "badgeRegulator": "Opisyal na ahensya"
   },
@@ -552,6 +552,18 @@
       "shopping": "Pamimili",
       "sports": "Isports",
       "travel_transportation": "Biyahe at transportasyon"
+    },
+    "setup": {
+      "sentence": "Nagbabasa ako ng balita mula sa {blank}",
+      "placeholder": "isang publikasyon o bansa",
+      "field": "Isang publikasyon o bansa"
+    },
+    "addPagesA11y": "Magdagdag ng pahina sa Explore",
+    "pageRemoved": "Naalis ang {{name}} sa Explore",
+    "subscribeAsk": {
+      "title": "Subscriber ka ba ng {{publisher}}?",
+      "yes": "Oo",
+      "no": "Hindi"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, may naayos na spelling",
     "regenerateWithWeb": "Gumawa ulit gamit ang paghahanap sa web",
     "regenerateLoading": "Naghahanap sa web ng bagong opsyon",
-    "regenerateDone": "Na-update ang mga opsyon mula sa web"
+    "regenerateDone": "Na-update ang mga opsyon mula sa web",
+    "trendingNow": "Trending ngayon",
+    "followStoryA11y": "Sundan ang {{story}}"
   },
   "notificationCenter": {
     "title": "Mga notification",
@@ -1017,7 +1031,13 @@
     "meterLine": "Gumagamit ang Mera ng {{used}}. {{free}} ang libre sa telepono na ito.",
     "meterUsedOnly": "Gumagamit ang Mera ng {{used}}.",
     "meterDatabase": "Mga artikulo at profile",
-    "meterBackup": "Kopya ng backup"
+    "meterBackup": "Kopya ng backup",
+    "onPhoneHint": "Ang hilaw na datos na bumubuo sa iyong feed",
+    "clearFeedCacheTitle": "Burahin ang cache ng feed",
+    "clearFeedCacheHint": "Mga na-download na artikulo, marka at tala. Kukunin at mamarkahan ulit ng Mera ang mga ito.",
+    "clearFeedCacheBody": "Buburahin nito ang bawat na-download na artikulo, marka at tala sa telepono na ito, saka kukunin at mamarkahan ulit ang iyong balita. Mananatili ang iyong mga katotohanan at paksa.",
+    "feedCacheClearedTitle": "Nabura na ang cache ng feed",
+    "feedCacheClearedBody": "Kinukuha at minamarkahan ulit ng Mera ang iyong balita."
   },
   "backup": {
     "title": "Backup",
@@ -1392,11 +1412,11 @@
     "genericError": "Hindi maipadala ang feedback dahil sa hindi inaasahang error."
   },
   "observability": {
-    "title": "Observability",
+    "title": "Ano ang nasa telepono na ito",
     "noteTitle": "Ang data mo, nasa device mo",
     "noteBody": "Direktang binabasa ng screen na ito ang on-device database ng Mera. Ito ang data na bumubuo ng feed mo, ipinapakita rito para makita at ma-debug. Hindi iniimbak ng mga server ng Mera ang mga fact mo, ang kasaysayan ng pagbasa mo, o ang mga suggestion na galing dito.",
     "noteExceptions": "Mga eksepsyon: naka-sync sa account mo ng Mera ang profile ng account mo (sign-in, plan, notification, wika), kasama ng mga sagot na ipinapadala mo sa team ng Mera, at kapag naka-on ang cloud AI, ine-encrypt ang mga fact mo sa device na ito bago ipadala para sa scoring at pagsusuri ng paksa.",
-    "noteFooter": "Raw at pang-diagnostic ang mga value dito. Awtomatikong nabubura ang mga row ng feed pagkalipas ng 48 oras. Maaari mong burahin ang mga fact mo, feed cache, at kasaysayan ng panonood sa Manage Data.",
+    "noteFooter": "Hilaw at pang-diagnose ang mga halagang narito. Kusang nabubura ang mga hilera ng feed pagkalipas ng 48 oras. Maaari mong burahin ang iyong mga katotohanan, cache ng feed, at kasaysayan ng panonood sa Iyong datos.",
     "articles": "Mga artikulo",
     "relevant": "Kaugnay",
     "unscored": "Hindi na-score",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Na-filter mo ang \"{{filter}}\". Ipinapakita pa rin ito dahil malaking balita ito."
   },
   "headlineDepth": {
-    "title": "Mga pangunahing balita",
+    "title": "Mga headline",
     "subtitle": "Ilan ang binabasa ng Mera para sa iyo",
     "intro": "Binabasa ng Mera ang pinakamalalaking balita sa bawat seksyon, saka pumipili ng mga mahalaga sa iyo. Itaas ang isang seksyon para makakita ng higit pa, o ibaba ito para mas maikli ang listahan.",
     "worldwide": "Pandaigdig",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Kausap mo ang Mera at pinakikinggan nito ang mga bagay na tumatagal.",
               "1": "Sinasabi mo nang diretso: \"Lumipat ako sa Lisbon.\"",
-              "2": "Ikaw mismo ang nagdaragdag o nag-aalis sa You tab."
+              "2": "Ikaw mismo ang nagdaragdag o nag-aalis nito sa For you, sa pahina ng Profile."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "May mga katotohanang mas mahalaga kaysa sa iba",
-            "body": "Sa You tab, buksan ang iyong mga katotohanan at i-tap ang anumang alam ng Mera tungkol sa iyo para itakda ang antas ng feed nito, baguhin ang pagkakasulat, o alisin ito. Mas banayad ang pagpapababa kaysa pagbura, at kadalasan ito ang mas magandang unang hakbang.",
+            "body": "Sa For you, buksan ang Profile, saka ang iyong mga katotohanan, at pindutin ang anumang alam ng Mera tungkol sa iyo para itakda ang antas nito sa feed, muling isulat ito, o alisin. Mas banayad ang pagbabawas ng bigat kaysa pagbura, at kadalasan iyon ang mas magandang unang hakbang.",
             "ask": "Paano ko babaguhin kung gaano kahalaga ang isa sa mga katotohanan ko?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Mundo",
+        "title": "Explore",
         "subtitle": "Ang parehong mga balita na nakukuha ng lahat.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Sadyang hindi tungkol sa iyo",
-            "body": "Ang Mundo ang tanging lugar na hindi ginagamit ng Mera ang iyong profile. Walang iskor para sa iyo rito, walang dahilan, at walang natututunan mula sa mga binubuksan mo rito. Ang ipinapakita lang ay kung ano ang inuuna ng mga pahayagan ng bawat bansa. Ang pahayagang nakalagay sa bawat kuwento at ang ayos nito ay nakadepende sa iyong wika at sa iskor ng pagbasa.",
+            "body": "Ang Explore ang tanging lugar kung saan hindi ginagamit ng Mera ang iyong profile. Walang minamarkahan para sa iyo dito, walang dahilan, at walang natututunan mula sa mga binubuksan mo rito. Ang ipinapakita lang ay kung ano ang pinangungunahan ng mga newsroom ng bawat bansa. Ang publikasyong nakalista sa bawat kuwento at ang ayos nito ay nakadepende sa iyong wika at sa marka ng pagbasa.",
             "ask": "Bakit hindi personalized ang Mundo?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Pagdaragdag ng bansa",
-            "body": "Saan ka nagdaragdag ng bansa sa Mundo?",
+            "body": "Saan ka nagdaragdag ng bansa sa Explore?",
             "choose": {
               "places": {
                 "label": "Ang iyong mga lugar",
-                "feedback": "Awtomatikong idinadagdag ng iyong mga lugar ang kanilang mga bansa. Para sa anumang ibang bansa, pindutin nang matagal ang pangalan ng pahina sa header ng Mundo."
+                "feedback": "Awtomatikong nagdaragdag ng kanilang mga bansa ang iyong mga lugar. Para sa ibang bansa, pindutin ang + sa dulo ng hilera ng chip."
               },
               "sources": {
-                "label": "Mahabang pindot sa pangalan ng pahina sa Mundo",
-                "feedback": "Tama. Pindutin nang matagal ang pangalan ng pahina, pagkatapos hanapin ang bansa at idagdag ito."
+                "label": "Ang + sa dulo ng hilera ng chip",
+                "feedback": "Tama. Pindutin ang +, i-type ang bansa, saka idagdag ito at pindutin ang Done."
               },
               "settings": {
                 "label": "Mga setting",
-                "feedback": "Hindi. Ang Mga setting ay pahina ng tab na Ikaw, at wala roon ang mga bansa."
+                "feedback": "Hindi. Sariling tab ang Settings, at wala roon ang mga bansa."
               }
             }
           },
           "search": {
             "headline": "Paghahanap ng balita",
-            "body": "Ang icon ng paghahanap sa header ng Mundo ay tumitingin sa mga kamakailang balita, mga huling dalawang araw lang, hindi sa archive. Para ito sa \"ano ang nangyari sa bagay na iyon\", hindi para sa pananaliksik."
+            "body": "Ang icon ng paghahanap sa header ng Explore ay naghahanap sa mga kamakailang headline, mga huling dalawang araw tinatayang, hindi sa archive. Para ito sa \"ano na nangyari sa bagay na iyon\", hindi para sa pananaliksik."
           },
           "hide-a-chip": {
             "headline": "Napakaraming bansa",
-            "body": "Pindutin nang matagal ang pangalan ng pahina, pagkatapos i-tap ang x sa isang bansa para itago ang pahina nito. Kung galing sa isa sa iyong mga lugar ang bansa, mananatili ang lugar sa iyong profile at aalisin lang ang pahina.",
-            "ask": "Paano ko aalisin ang pahina ng bansa sa Mundo?"
+            "body": "Pindutin nang matagal ang anumang chip, saka pindutin ang x sa isang bansa para alisin ang pahina nito. Kung galing sa isa sa iyong mga lugar ang bansa, mananatili ang lugar sa iyong profile at ang pahina lang ang mawawala.",
+            "ask": "Paano ko aalisin ang pahina ng bansa sa Explore?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Nasaan ang mga pinagmulan",
             "body": "Isang screen para sa bawat pahayagang pinili mo.",
             "steps": {
-              "0": "Ang tab na Ikaw, pagkatapos ang Mga pinagmulan.",
+              "0": "For you, saka Profile, saka Mga Publikasyon.",
               "1": "Ang \"Hindi gusto\" sa menu na ••• ng isang artikulo ay agad na nagkakabisa, kasama ang Ibalik, at lalabas pagkatapos ang pahayagan sa Mga pinagmulan."
             },
             "ask": "Saan ko mapamamahalaan kung aling mga pinagmulan ang nakikita ko?"
@@ -2475,7 +2495,7 @@
             "headline": "Nasaan ang mga switch",
             "body": "Ilang tap lang mula sa kahit saang bahagi ng app.",
             "steps": {
-              "0": "Ang tab na Ikaw, pagkatapos ang Settings.",
+              "0": "Ang tab na Settings.",
               "1": "Mera Protocol."
             },
             "ask": "Nasaan ang screen ng Mera Protocol?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Pinakabago",
     "noLatest": "Walang kamakailang artikulo mula sa pinagmulang ito.",
-    "noTopHeadlines": "Walang pangunahing balita mula sa pinagmulang ito ngayon. Subukan ang Pinakabago.",
+    "noTopHeadlines": "Walang headline mula sa pinagmulang ito ngayon. Subukan ang Latest.",
     "notFound": "Wala pa kaming mas detalyadong impormasyon tungkol sa pinagmulang ito.",
     "offlineHint": "Kumonekta para makita ang buong detalye",
     "loadError": "Hindi na-load ang mga detalye",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Itinatago ang mga artikulo nito sa feed mo",
     "includedWith": "Kasama sa {{country}}",
     "includedWithA11y": "Paborito, kasama sa {{country}}",
-    "includedWithHelp": "Kasama sa {{country}}. Para baguhin ito, alisin ang {{country}} sa Mga pinagmulan.",
+    "includedWithHelp": "Kasama sa {{country}}. Para baguhin ito, alisin ang {{country}} sa Mga Publikasyon.",
     "readingScore": "Iskor sa pagbasa sa telepono {{score}}/100",
     "readingScoreA11y": "Iskor sa pagbasa sa telepono na {{score}} sa 100",
-    "readingScoreHint": "Binubuksan ang ulat sa mera.news, sa Ingles."
+    "readingScoreHint": "Binubuksan ang ulat sa mera.news, sa Ingles.",
+    "noPreference": "Walang kagustuhan",
+    "prefA11y": "Ang iyong kagustuhan para sa {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Mga pop-up",
+      "ads": "Mga ad",
+      "paywall": "Paywall",
+      "structure": "Istruktura ng pahina",
+      "translation": "Pagsasalin",
+      "a11y": "{{criterion}}, {{score}} sa 100",
+      "fullReport": "Buong ulat sa mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Mga Kuwento",
       "saved": "Naka-save",
-      "stats": "Aktibidad"
+      "stats": "Aktibidad",
+      "inbox": "Inbox"
     },
     "rearrangeA11y": "Ayusin muli ang mga pahina ng {{tab}}",
     "pillA11y": "{{label}}, {{index}} sa {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Habang binabasa ni Mera",
     "world1": "Tingnan ang nangyayari sa mundo ngayon",
     "world2": "Ang pinakamalalaking kuwento ngayon, pareho para sa lahat",
-    "country1": "Mga pangunahing balita sa {{country}} ngayong araw",
+    "country1": "Mga headline sa {{country}} ngayon",
     "country2": "Ang pinakamalalaking kuwento sa {{country}} ngayon",
     "saved1": "Balikan ang artikulong na-save mo para mamaya",
     "saved2": "Basahin ang mga itinabi mo para mamaya",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Mga katotohanan",
       "places": "Mga lugar",
-      "sources": "Mga pinagmulan",
+      "sources": "Mga Publikasyon",
       "viewAll": "Tingnan ang lahat ng {{count}}",
       "factsEmpty": "Wala pa. Sabihin mo kay Mera ang tungkol sa buhay mo at lalabas ito rito.",
       "placesEmpty": "Wala pang lugar",
       "addCity": "Magdagdag ng lungsod",
-      "sourcesEmpty": "Walang inayos. Pareho ang trato ni Mera sa bawat pinagmulan.",
+      "sourcesEmpty": "Walang inayos. Pantay ang trato ng Mera sa lahat ng publikasyon.",
       "adjusted_one": "{{count}} ang naayos",
       "adjusted_other": "{{count}} ang naayos",
       "changes": "Mga pagbabago sa profile mo",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} na paksa"
     },
     "sources": {
-      "title": "Mga pinagmulan",
+      "title": "Mga Publikasyon",
       "find": "Maghanap ng publikasyon o bansa",
       "footnote": "I-tap ang isa para baguhin ito. Lalabas din dito ang \"Hindi gusto\" mula sa ••• menu ng artikulo.",
       "empty": "Wala ka pang napiling pinagmulan. Maghanap ng publikasyon para piliin ito o itago sa feed mo. Lalabas din dito ang \"Hindi gusto\" mula sa ••• menu ng artikulo.",
       "countryCleared": "Hindi na gusto ang {{country}}",
       "saveError": "Hindi na-save iyon. Subukan ulit.",
       "addedFromLink": "Idinagdag sa mga gusto mong pinagmulan",
-      "addFromLinkFailed": "Hindi maidagdag ang publikasyong iyon. Hanapin mo na lang sa Mga pinagmulan."
+      "addFromLinkFailed": "Hindi naidagdag ang publikasyong iyon. Hanapin mo na lang sa Mga Publikasyon.",
+      "filterEmpty": "Wala pa rito."
     },
     "settings": {
       "yourPlan": "Ang plano mo",
@@ -3101,7 +3134,7 @@
       "backupOff": "Naka-off ang backup",
       "backupOn": "Naka-on ang backup",
       "developer": "Developer",
-      "developerHint": "Ipinapakita ang Observability at ang build sa linya ng bersyon.",
+      "developerHint": "Makikita rito ang export ng kasaysayan ng pagbasa at ang build sa linya ng bersyon.",
       "developerMode": "Developer mode",
       "developerOn": "Naka-on ang developer mode",
       "groupGeneral": "Pangkalahatan",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Isalin ang mga pahina",
       "translateDeviceNote": "Maaaring hindi gaanong tumpak ang mga salin sa telepono na ito.",
       "translateBest": "Pinakamahusay na kalidad",
-      "translateBestOnPhoneA11y": "Pinakamahusay na kalidad, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol"
+      "translateBestOnPhoneA11y": "Pinakamahusay na kalidad, gumagamit ng Sa telepono na ito, magbubukas ng Mera Protocol",
+      "sitesTitle": "Mga Site",
+      "siteKept": "Nanatili ang mga sign-in"
     },
     "lang": {
       "title": "Ipakita ang pahinang ito sa",
@@ -3435,5 +3470,9 @@
     "ready": "Handa na ang {{language}}",
     "allReady": "Handa na ang lahat ng wika",
     "failed": "Hindi na-download ang {{language}}"
+  },
+  "sheets": {
+    "addAnother": "Magdagdag pa",
+    "following": "Sinusundan ang {{story}}"
   }
 }

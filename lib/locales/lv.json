@@ -511,7 +511,7 @@
     "publishers": "Izdevēji",
     "noPublishers": "Šai valstij nav izdevēju",
     "noArticlesFound": "Rakstu nav atrasts",
-    "topHeadlines": "Galvenās ziņas",
+    "topHeadlines": "Virsraksti",
     "badgeGovernment": "Valsts avots",
     "badgeRegulator": "Oficiāla aģentūra"
   },
@@ -578,6 +578,18 @@
       "shopping": "Iepirkšanās",
       "sports": "Sports",
       "travel_transportation": "Ceļojumi un transports"
+    },
+    "setup": {
+      "sentence": "Es lasu ziņas no {blank}",
+      "placeholder": "publikācijas vai valsts",
+      "field": "Publikācija vai valsts"
+    },
+    "addPagesA11y": "Pievienot lapas sadaļai Izpēte",
+    "pageRemoved": "{{name}} noņemts no sadaļas Izpēte",
+    "subscribeAsk": {
+      "title": "Vai tu abonē {{publisher}}?",
+      "yes": "Jā",
+      "no": "Nē"
     }
   },
   "forYou": {
@@ -692,7 +704,9 @@
     "optionSpellingFixed": "{{phrase}}, ar labotu pareizrakstību",
     "regenerateWithWeb": "Ģenerēt no jauna ar tīmekļa meklēšanu",
     "regenerateLoading": "Meklēju tīmeklī jaunas iespējas",
-    "regenerateDone": "Iespējas atjauninātas no tīmekļa"
+    "regenerateDone": "Iespējas atjauninātas no tīmekļa",
+    "trendingNow": "Tagad populāri",
+    "followStoryA11y": "Sekot: {{story}}"
   },
   "notificationCenter": {
     "title": "Paziņojumi",
@@ -1053,7 +1067,13 @@
     "meterLine": "Mera izmanto {{used}}. Šajā tālrunī brīvi {{free}}.",
     "meterUsedOnly": "Mera izmanto {{used}}.",
     "meterDatabase": "Raksti un profils",
-    "meterBackup": "Dublējuma kopija"
+    "meterBackup": "Dublējuma kopija",
+    "onPhoneHint": "Neapstrādātie dati, no kuriem veidojas tava plūsma",
+    "clearFeedCacheTitle": "Notīrīt plūsmas kešatmiņu",
+    "clearFeedCacheHint": "Lejupielādētie raksti, vērtējumi un piezīmes. Mera tos atkal iegūs un novērtēs.",
+    "clearFeedCacheBody": "Tiks dzēsti visi šajā tālrunī lejupielādētie raksti, vērtējumi un piezīmes, un pēc tam Mera atkal iegūs un novērtēs tavas ziņas. Tavi fakti un tēmas paliks.",
+    "feedCacheClearedTitle": "Plūsmas kešatmiņa notīrīta",
+    "feedCacheClearedBody": "Mera atkal iegūst un novērtē tavas ziņas."
   },
   "backup": {
     "title": "Dublēšana",
@@ -1431,11 +1451,11 @@
     "genericError": "Atsauksmi nevar nosūtīt neparedzētas kļūdas dēļ."
   },
   "observability": {
-    "title": "Novērojamība",
+    "title": "Kas ir šajā tālrunī",
     "noteTitle": "Tavi dati, tavā ierīcē",
     "noteBody": "Šis ekrāns tieši nolasa Mera datubāzi ierīcē. Tie ir dati, no kuriem veidojas tava plūsma, un tie šeit redzami pārskatāmības un kļūdu meklēšanas nolūkos. Mera serveri neglabā tavus faktus, tavu lasīšanas vēsturi vai no tiem veidotos ieteikumus.",
     "noteExceptions": "Izņēmumi: tavs konta profils (pieteikšanās, plāns, paziņojumi, valoda) tiek sinhronizēts ar tavu Mera kontu, atbildes, ko nosūti Mera komandai, tiek glabātas kopā ar to, un, ja ieslēgts mākoņa MI, tavi fakti tiek šifrēti šajā ierīcē, pirms tie tiek nosūtīti vērtēšanai un tēmu pārbaudei.",
-    "noteFooter": "Šeit redzamās vērtības ir neapstrādātas un diagnostikas nolūkos. Plūsmas rindas pašas notīrās pēc 48 stundām. Savus faktus, plūsmas kešatmiņu un skatīšanās vēsturi vari dzēst sadaļā Pārvaldīt datus.",
+    "noteFooter": "Šeit redzamās vērtības ir neapstrādātas un diagnostiskas. Plūsmas rindas pēc 48 stundām dzēšas pašas. Savus faktus, plūsmas kešatmiņu un skatīšanās vēsturi vari dzēst sadaļā Tavi dati.",
     "articles": "Raksti",
     "relevant": "Atbilstoši",
     "unscored": "Nevērtēti",
@@ -1836,7 +1856,7 @@
     "cardExemptLabel": "Tu filtrēji \"{{filter}}\". Rādām, jo tā ir liela ziņa"
   },
   "headlineDepth": {
-    "title": "Galvenās ziņas",
+    "title": "Virsraksti",
     "subtitle": "Cik daudz Mera lasa tev",
     "intro": "Mera lasa lielākās ziņas katrā sadaļā un izvēlas tās, kas tev svarīgas. Palielini sadaļu, lai redzētu vairāk, vai samazini, lai būtu kodolīgāk.",
     "worldwide": "Visā pasaulē",
@@ -2036,7 +2056,7 @@
             "steps": {
               "0": "Tu runā ar Mera, un tā klausās pēc pastāvīgajām detaļām.",
               "1": "Tu to pasaki tieši: \"Pārcēlos uz Lisabonu.\"",
-              "2": "Tu vari tos pievienot vai noņemt pats cilnē Tu."
+              "2": "Tu pats tos pievieno vai noņem sadaļā Tev, lapā Profils."
             }
           },
           "to-topics": {
@@ -2061,7 +2081,7 @@
           },
           "importance": {
             "headline": "Daži fakti ir svarīgāki par citiem",
-            "body": "Cilnē Tu atver savus faktus un pieskaries jebkam, ko Mera par tevi zina, lai iestatītu tā plūsmas līmeni, pārformulētu to vai noņemtu. Nozīmes samazināšana ir maigāka nekā dzēšana, un parasti tas ir labākais pirmais solis.",
+            "body": "Sadaļā Tev atver Profilu, tad savus faktus, un pieskaries jebkam, ko Mera par tevi zina, lai iestatītu tā plūsmas līmeni, pārformulētu to vai noņemtu. Noraidīt ir maigāk nekā dzēst, un parasti tas ir labākais pirmais solis.",
             "ask": "Kā mainīt, cik svarīgs ir viens no maniem faktiem?"
           },
           "your-profile": {
@@ -2303,12 +2323,12 @@
         }
       },
       "explore": {
-        "title": "Pasaule",
+        "title": "Izpēte",
         "subtitle": "Tie paši virsraksti, ko saņem visi pārējie.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tīši nav par jums",
-            "body": "Pasaule ir vienīgā vieta, kur Mera neizmanto tavu profilu. Šeit nekas netiek vērtēts tev, nav iemeslu, un no tā, ko šeit atver, nekas netiek mācīts. Tikai tas, ar ko katras valsts redakcijas ir sākušas. Katram stāstam redzamais avots un secība ir atkarīgi no tavas valodas un lasīšanas vērtējuma.",
+            "body": "Izpēte ir vienīgā vieta, kur Mera neizmanto tavu profilu. Šeit nekas netiek vērtēts tavā vārdā, nav iemeslu, un nekas netiek mācīts no tā, ko šeit atver. Tiek rādīts tikai tas, ar ko katras valsts redakcijas šobrīd sāk. Publikācija, kas redzama katram stāstam, un secība ir atkarīga no tavas valodas un lasīšanas vērtējuma.",
             "ask": "Kāpēc Pasaule nav personalizēta?"
           },
           "the-chips": {
@@ -2321,30 +2341,30 @@
           },
           "the-plus-chip": {
             "headline": "Valsts pievienošana",
-            "body": "Kur pievienot valsti Pasaulei?",
+            "body": "Kur Izpētei pievienot valsti?",
             "choose": {
               "places": {
                 "label": "Jūsu vietas",
-                "feedback": "Tavas vietas pievieno savas valstis pašas. Jebkurai citai valstij nospied un turi lapas nosaukumu Pasaules galvenē."
+                "feedback": "Tavas vietas pievieno savas valstis pašas. Jebkurai citai valstij pieskaries + rindas beigās."
               },
               "sources": {
-                "label": "Ilgs nospiedums uz Pasaules lapas nosaukuma",
-                "feedback": "Pareizi. Nospied un turi lapas nosaukumu, pēc tam meklē valsti un pievieno to."
+                "label": "+ rindas beigās",
+                "feedback": "Pareizi. Pieskaries +, ieraksti valsti, pēc tam pievieno to un pieskaries Gatavs."
               },
               "settings": {
                 "label": "Iestatījumi",
-                "feedback": "Nē. Iestatījumi ir cilnes Jūs lapa, un valstu tur nav."
+                "feedback": "Nē. Iestatījumi ir atsevišķa cilne, valstu tur nav."
               }
             }
           },
           "search": {
             "headline": "Ziņu meklēšana",
-            "body": "Meklēšanas ikona Pasaules galvenē meklē pēdējos virsrakstos, aptuveni pēdējās divās dienās, nevis arhīvā. Tā domāta jautājumam \"kas notika ar to lietu\", nevis pētniecībai."
+            "body": "Meklēšanas ikona Izpētes galvenē meklē jaunākajos virsrakstos, aptuveni pēdējās divās dienās, nevis arhīvā. Tā ir domāta jautājumam \"kas notika ar to\", nevis pētniecībai."
           },
           "hide-a-chip": {
             "headline": "Par daudz valstu",
-            "body": "Nospied un turi lapas nosaukumu, pēc tam pieskaries x pie valsts, lai paslēptu tās lapu. Ja valsts nāk no kādas no tavām vietām, vieta paliek tavā profilā un pazūd tikai lapa.",
-            "ask": "Kā no Pasaules noņemt valsts lapu?"
+            "body": "Nospied un turi jebkuru čipu, pēc tam pieskaries x pie valsts, lai noņemtu tās lapu. Ja valsts nāk no kādas tavas vietas, vieta paliek tavā profilā un noņemta tiek tikai lapa.",
+            "ask": "Kā noņemt valsts lapu no Izpētes?"
           }
         }
       },
@@ -2356,7 +2376,7 @@
             "headline": "Kur atrodas avoti",
             "body": "Viens ekrāns katram izdevumam, ko izvēlējāties.",
             "steps": {
-              "0": "Cilne Jūs, pēc tam Avoti.",
+              "0": "Sadaļā Tev, tad Profils, tad Publikācijas.",
               "1": "\"Nav izvēlēts\" rakstu izvēlnē ••• stājas spēkā uzreiz, ar Atsaukt, un izdevums tad parādās sadaļā Avoti."
             },
             "ask": "Kur pārvaldīt, kurus avotus redzu?"
@@ -2526,7 +2546,7 @@
             "headline": "Kur atrodas slēdži",
             "body": "Dažu pieskārienu attālumā no jebkuras vietas lietotnē.",
             "steps": {
-              "0": "Cilne Tu, pēc tam Iestatījumi.",
+              "0": "Cilne Iestatījumi.",
               "1": "Mera protokols."
             },
             "ask": "Kur ir Mera protokola ekrāns?"
@@ -2916,7 +2936,7 @@
   "publicationPage": {
     "latest": "Jaunākie",
     "noLatest": "Nav nesen publicētu rakstu no šī avota.",
-    "noTopHeadlines": "Šobrīd no šī avota nav galveno virsrakstu. Pamēģini sadaļu Jaunākie.",
+    "noTopHeadlines": "Šobrīd no šī avota nav virsrakstu. Pamēģini cilni Jaunākais.",
     "notFound": "Par šo avotu vēl nav sīkākas informācijas.",
     "offlineHint": "Pieslēdzies, lai redzētu visu informāciju",
     "loadError": "Neizdevās ielādēt informāciju",
@@ -2941,16 +2961,28 @@
     "notPreferHint": "Paslēpj tā rakstus no tavas plūsmas",
     "includedWith": "Iekļauts ar {{country}}",
     "includedWithA11y": "Dota priekšroka, iekļauts ar {{country}}",
-    "includedWithHelp": "Iekļauts ar {{country}}. Lai to mainītu, noņem {{country}} sadaļā Avoti.",
+    "includedWithHelp": "Iekļauts ar {{country}}. Lai to mainītu, noņem {{country}} sadaļā Publikācijas.",
     "readingScore": "Lasīšanas rādītājs telefonā {{score}}/100",
     "readingScoreA11y": "Lasīšanas rādītājs telefonā {{score}} no 100",
-    "readingScoreHint": "Atver pārskatu vietnē mera.news angļu valodā."
+    "readingScoreHint": "Atver pārskatu vietnē mera.news angļu valodā.",
+    "noPreference": "Bez izvēles",
+    "prefA11y": "Tava izvēle publikācijai {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Uznirstošie logi",
+      "ads": "Reklāmas",
+      "paywall": "Maksas siena",
+      "structure": "Lapas struktūra",
+      "translation": "Tulkojums",
+      "a11y": "{{criterion}}, {{score}} no 100",
+      "fullReport": "Pilns pārskats vietnē mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Stāsti",
       "saved": "Saglabātie",
-      "stats": "Aktivitāte"
+      "stats": "Aktivitāte",
+      "inbox": "Iesūtne"
     },
     "rearrangeA11y": "Pārkārtot {{tab}} lapas",
     "pillA11y": "{{label}}, {{index}} no {{count}}",
@@ -2974,7 +3006,7 @@
     "header": "Kamēr Mera lasa",
     "world1": "Skaties, kas notiek pasaulē tieši tagad",
     "world2": "Lielākie stāsti tieši tagad, vienādi visiem",
-    "country1": "Šodienas galvenie virsraksti valstī {{country}}",
+    "country1": "Šodienas virsraksti valstī {{country}}",
     "country2": "Lielākie stāsti valstī {{country}} tieši tagad",
     "saved1": "Turpini lasīt rakstu, ko saglabāji vēlākai lasīšanai",
     "saved2": "Lasi to, ko atstāji vēlākai lasīšanai",
@@ -3143,12 +3175,12 @@
     "profile": {
       "facts": "Fakti",
       "places": "Vietas",
-      "sources": "Avoti",
+      "sources": "Publikācijas",
       "viewAll": "Skatīt visus {{count}}",
       "factsEmpty": "Vēl nekas. Pastāsti Mera par savu dzīvi, un tas parādīsies šeit.",
       "placesEmpty": "Vēl nav vietu",
       "addCity": "Pievienot pilsētu",
-      "sourcesEmpty": "Nav nevienas pielāgotas. Mera visus avotus traktē vienādi.",
+      "sourcesEmpty": "Nekas nav pielāgots. Mera visas publikācijas traktē vienādi.",
       "adjusted_zero": "{{count}} pielāgotu",
       "adjusted_one": "{{count}} pielāgots",
       "adjusted_other": "{{count}} pielāgoti",
@@ -3159,14 +3191,15 @@
       "topicCount_other": "{{count}} tēmas"
     },
     "sources": {
-      "title": "Avoti",
+      "title": "Publikācijas",
       "find": "Atrodi publikāciju vai valsti",
       "footnote": "Pieskaries vienai, lai to mainītu. Ja rakstā ••• izvēlnē izvēlies \"Nav vēlams\", tas arī parādīsies šeit.",
       "empty": "Vēl neesi izvēlējies nevienu avotu. Meklē publikāciju, lai to dotu priekšroku vai paslēptu no plūsmas. Ja rakstā ••• izvēlnē izvēlies \"Nav vēlams\", tas arī parādīsies šeit.",
       "countryCleared": "{{country}} vairs nav vēlama",
       "saveError": "Nevarēja saglabāt. Mēģiniet vēlreiz.",
       "addedFromLink": "Pievienots tavos vēlamajos avotos",
-      "addFromLinkFailed": "Nevarēja pievienot šo publikāciju. Atrodi to avotu sadaļā."
+      "addFromLinkFailed": "Šo publikāciju nevarēja pievienot. Atrodi to sadaļā Publikācijas.",
+      "filterEmpty": "Šeit vēl nekas nav."
     },
     "settings": {
       "yourPlan": "Tavs plāns",
@@ -3175,7 +3208,7 @@
       "backupOff": "Dublēšana izslēgta",
       "backupOn": "Dublēšana ieslēgta",
       "developer": "Izstrādātājs",
-      "developerHint": "Versijas rindā rāda novērojamību un būvējumu.",
+      "developerHint": "Versijas rindā rāda lasīšanas vēstures eksportu un versiju.",
       "developerMode": "Izstrādātāja režīms",
       "developerOn": "Izstrādātāja režīms ieslēgts",
       "groupGeneral": "Vispārīgi",
@@ -3454,7 +3487,9 @@
       "translateTitle": "Tulkot lapas",
       "translateDeviceNote": "Tulkojumi šajā tālrunī var būt mazāk precīzi.",
       "translateBest": "Labākā kvalitāte",
-      "translateBestOnPhoneA11y": "Labākā kvalitāte, izmanto Šajā tālrunī, atver lapu Mera protokols"
+      "translateBestOnPhoneA11y": "Labākā kvalitāte, izmanto Šajā tālrunī, atver lapu Mera protokols",
+      "sitesTitle": "Vietnes",
+      "siteKept": "Pieteikšanās saglabāta"
     },
     "lang": {
       "title": "Rādīt šo lapu valodā",
@@ -3509,5 +3544,9 @@
     "ready": "{{language}} ir gatava",
     "allReady": "Visas valodas ir gatavas",
     "failed": "{{language}} neizdevās lejupielādēt"
+  },
+  "sheets": {
+    "addAnother": "Pievienot vēl vienu",
+    "following": "Seko: {{story}}"
   }
 }

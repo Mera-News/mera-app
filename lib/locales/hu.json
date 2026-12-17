@@ -486,7 +486,7 @@
     "publishers": "Kiadók",
     "noPublishers": "Ehhez az országhoz nincsenek kiadók",
     "noArticlesFound": "Nem található cikk",
-    "topHeadlines": "Főbb címek",
+    "topHeadlines": "Főcímek",
     "badgeGovernment": "Kormányzati forrás",
     "badgeRegulator": "Hivatalos hatóság"
   },
@@ -552,6 +552,18 @@
       "shopping": "Vásárlás",
       "sports": "Sport",
       "travel_transportation": "Utazás és közlekedés"
+    },
+    "setup": {
+      "sentence": "Híreket olvasok innen: {blank}",
+      "placeholder": "egy kiadvány vagy ország",
+      "field": "Egy kiadvány vagy ország"
+    },
+    "addPagesA11y": "Oldalak hozzáadása a Felfedezéshez",
+    "pageRemoved": "A {{name}} eltávolítva a Felfedezésből",
+    "subscribeAsk": {
+      "title": "Előfizetsz erre a kiadványra: {{publisher}}?",
+      "yes": "Igen",
+      "no": "Nem"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, helyesírás javítva",
     "regenerateWithWeb": "Újragenerálás webes keresővel",
     "regenerateLoading": "Új lehetőségek keresése a weben",
-    "regenerateDone": "A lehetőségek frissültek a webről"
+    "regenerateDone": "A lehetőségek frissültek a webről",
+    "trendingNow": "Most felkapott",
+    "followStoryA11y": "Követés: {{story}}"
   },
   "notificationCenter": {
     "title": "Értesítések",
@@ -1017,7 +1031,13 @@
     "meterLine": "A Mera {{used}} helyet használ. {{free}} szabad hely van ezen a telefonon.",
     "meterUsedOnly": "A Mera {{used}} helyet használ.",
     "meterDatabase": "Cikkek és profil",
-    "meterBackup": "Biztonsági másolat"
+    "meterBackup": "Biztonsági másolat",
+    "onPhoneHint": "A nyers adatok, amelyekből a hírfolyamod készül",
+    "clearFeedCacheTitle": "Hírfolyam gyorsítótárának törlése",
+    "clearFeedCacheHint": "Letöltött cikkek, pontszámok és jegyzetek. A Mera újra letölti és pontozza őket.",
+    "clearFeedCacheBody": "Ez törli a telefonon lévő összes letöltött cikket, pontszámot és jegyzetet, majd újra letölti és pontozza a híreidet. A tényeid és témáid megmaradnak.",
+    "feedCacheClearedTitle": "Hírfolyam gyorsítótára törölve",
+    "feedCacheClearedBody": "A Mera újra letölti és pontozza a híreidet."
   },
   "backup": {
     "title": "Biztonsági mentés",
@@ -1392,11 +1412,11 @@
     "genericError": "A visszajelzés nem küldhető el váratlan hiba miatt."
   },
   "observability": {
-    "title": "Megfigyelés",
+    "title": "Mi van ezen a telefonon",
     "noteTitle": "Az adataid, a készülékeden",
     "noteBody": "Ez a képernyő közvetlenül a Mera eszközön lévő adatbázisát olvassa. Ezek azok az adatok, amelyekből a hírfolyamod épül, és az átláthatóság és a hibakeresés érdekében itt láthatóak. A Mera szerverei nem tárolják a tényeidet, az olvasási előzményeidet és az ezekből készült javaslatokat.",
     "noteExceptions": "Kivételek: a fiókprofilod (bejelentkezés, csomag, értesítések, nyelv) szinkronizálódik a Mera fiókoddal, a Mera csapatának küldött válaszok ugyanitt tárolódnak, és ha a felhőalapú MI be van kapcsolva, a tényeid a készüléken titkosításra kerülnek, mielőtt pontozásra és témaellenőrzésre elküldenék őket.",
-    "noteFooter": "Az itt látható értékek nyers, diagnosztikai adatok. A hírfolyam sorai 48 óra elteltével automatikusan törlődnek. A tényeidet, a hírfolyam-gyorsítótárat és a megtekintési előzményeidet az Adatok kezelése menüpontban törölheted.",
+    "noteFooter": "Az itt látható értékek nyersek és diagnosztikai jellegűek. A hírfolyam sorai 48 óra után maguktól törlődnek. A tényeidet, a hírfolyam gyorsítótárát és a megtekintési előzményeket az Adataid részben törölheted.",
     "articles": "Cikkek",
     "relevant": "Releváns",
     "unscored": "Nem pontozott",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Beszélgetsz a Mera-val, és az figyeli a tartós részleteket.",
               "1": "Kimondod: \"Lisszabonba költöztem.\"",
-              "2": "A Te lapon magad adhatod hozzá vagy törölheted őket."
+              "2": "A Neked fülön, a Profil oldalon adhatod hozzá vagy távolíthatod el őket."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Egyes tények fontosabbak másoknál",
-            "body": "A Te fülön nyisd meg a tényeidet, és koppints arra, amit a Mera rólad tud, ha a Hírfolyam szintjét beállítani, átfogalmazni vagy eltávolítani szeretnéd. Egy tétel lejjebb állítása szelídebb, mint a törlése, és általában ez a jobb első lépés.",
+            "body": "A Neked fülön nyisd meg a Profilt, majd a tényeidet, és koppints arra, amit a Mera tud rólad, hogy beállítsd a hírfolyamban való szintjét, átírd, vagy eltávolítsd. Lejjebb venni kíméletesebb, mint törölni, és általában ez a jobb első lépés.",
             "ask": "Hogyan változtathatom meg, mennyire fontos az egyik tényem?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Világ",
+        "title": "Felfedezés",
         "subtitle": "Ugyanazok a főcímek, amiket mindenki más is kap.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Szándékosan nem rólad szól",
-            "body": "A Világ az egyetlen hely, ahol a Mera nem használja a profilodat. Itt semmi nincs rád pontozva, nincsenek indokok, és nem tanul abból, amit itt megnyitsz. Csak azt mutatja, hogy az egyes országok szerkesztőségei mivel nyitnak. Minden történetnél a megjelenő kiadó és a sorrend a nyelvedtől és az olvasási pontszámtól függ.",
+            "body": "A Felfedezés az egyetlen hely, ahol a Mera nem használja a profilodat. Itt semmi sincs neked pontozva, nincsenek indoklások, és az itt megnyitott dolgokból semmi sem tanul. Csak azt mutatja, mivel nyitnak az egyes országok szerkesztőségei. A történetekhez megjelenő kiadvány és a sorrend a nyelvedtől és az olvasási pontszámtól függ.",
             "ask": "Miért nem személyre szabott a Világ?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Ország hozzáadása",
-            "body": "Hol adhatsz hozzá egy országot a Világhoz?",
+            "body": "Hogyan adsz országot a Felfedezéshez?",
             "choose": {
               "places": {
                 "label": "A helyeid",
-                "feedback": "A helyei maguktól hozzáadják az országaikat. Bármely más országhoz nyomd meg hosszan a Világ fejlécében lévő oldalnevet."
+                "feedback": "A helyeid automatikusan hozzáadják az országaikat. Bármely más országhoz koppints a sorban lévő + jelre."
               },
               "sources": {
-                "label": "Hosszú koppintás a Világ oldalnevén",
-                "feedback": "Helyes. Nyomd meg hosszan az oldalnevet, keress rá az országra, és add hozzá."
+                "label": "A + jel a címkesor végén",
+                "feedback": "Igen. Koppints a + jelre, írd be az országot, add hozzá, majd koppints a Kész gombra."
               },
               "settings": {
                 "label": "Beállítások",
-                "feedback": "Nem. A Beállítások a Te fül egyik oldala, az országok nincsenek ott."
+                "feedback": "Nem. A Beállítások külön fül, az országok nincsenek ott."
               }
             }
           },
           "search": {
             "headline": "Hírek keresése",
-            "body": "A Világ fejlécében lévő keresőikon a friss főcímeket nézi át, nagyjából az utolsó két napot, nem archívumot. Arra való, hogy „mi történt azzal a dologgal”, nem kutatásra."
+            "body": "A Felfedezés fejlécében lévő keresőikon a friss főcímekben keres, nagyjából az elmúlt két napban, nem archívumban. Arra való, hogy „mi történt azzal a dologgal”, nem kutatásra."
           },
           "hide-a-chip": {
             "headline": "Túl sok ország",
-            "body": "Nyomd meg hosszan az oldalnevet, majd koppints az egyik ország melletti x-re, hogy elrejtsd az oldalát. Ha az ország az egyik helyedből származik, a hely megmarad a profilodban, és csak az oldal tűnik el.",
-            "ask": "Hogyan távolíthatok el egy országoldalt a Világból?"
+            "body": "Tartsd lenyomva bármelyik címkét, majd koppints az x jelre egy ország mellett, hogy eltávolítsd az oldalát. Ha az ország a helyeid egyikéből származik, a hely megmarad a profilodban, és csak az oldal tűnik el.",
+            "ask": "Hogyan távolíthatok el egy országoldalt a Felfedezésből?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Hol vannak a források",
             "body": "Egy képernyő minden kiválasztott kiadónak.",
             "steps": {
-              "0": "A Te fül, majd a Források.",
+              "0": "A Neked fül, majd a Profil, majd a Kiadványok.",
               "1": "A „Nem előnyben részesített” egy cikk ••• menüjében azonnal érvénybe lép, a Visszavonás gombbal, a kiadó pedig ezután a Forrásokban jelenik meg."
             },
             "ask": "Hol kezelhetem, mely forrásokat látom?"
@@ -2475,7 +2495,7 @@
             "headline": "Hol vannak a kapcsolók",
             "body": "Néhány koppintás bárhonnan az alkalmazásban.",
             "steps": {
-              "0": "A Te fül, majd Beállítások.",
+              "0": "A Beállítások fül.",
               "1": "Mera Protokoll."
             },
             "ask": "Hol található a Mera Protokoll képernyő?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Legfrissebb",
     "noLatest": "Nincsenek friss cikkek ettől a forrástól.",
-    "noTopHeadlines": "Most nincsenek kiemelt hírek ettől a forrástól. Próbáld a Legfrissebbet.",
+    "noTopHeadlines": "Ettől a forrástól jelenleg nincsenek főcímek. Próbáld meg a Legfrissebb fület.",
     "notFound": "Ettől a forrástól még nincsenek részletes adataink.",
     "offlineHint": "Csatlakozz a teljes részletekhez",
     "loadError": "A részletek nem töltődtek be",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Elrejti a cikkeit a hírfolyamából",
     "includedWith": "Benne van a(z) {{country}} csomagban",
     "includedWithA11y": "Előnyben részesítve, benne van a(z) {{country}} csomagban",
-    "includedWithHelp": "Benne van a(z) {{country}} csomagban. A módosításhoz távolítsd el a(z) {{country}} elemet a Források menüben.",
+    "includedWithHelp": "Ebben az országban szerepel: {{country}}. Ezt úgy módosíthatod, ha eltávolítod a(z) {{country}} elemet a Kiadványok között.",
     "readingScore": "Telefonos olvashatósági pontszám: {{score}}/100",
     "readingScoreA11y": "Telefonos olvashatósági pontszám: {{score}} a 100-ból",
-    "readingScoreHint": "Megnyitja a jelentést a mera.news oldalon, angolul."
+    "readingScoreHint": "Megnyitja a jelentést a mera.news oldalon, angolul.",
+    "noPreference": "Nincs beállítás",
+    "prefA11y": "A kiadványra vonatkozó beállításod, {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Előugró ablakok",
+      "ads": "Hirdetések",
+      "paywall": "Fizetőfal",
+      "structure": "Oldalszerkezet",
+      "translation": "Fordítás",
+      "a11y": "{{criterion}}, {{score}} a 100-ból",
+      "fullReport": "Teljes jelentés a mera.news oldalon"
+    }
   },
   "nav": {
     "page": {
       "stories": "Történetek",
       "saved": "Mentett",
-      "stats": "Tevékenység"
+      "stats": "Tevékenység",
+      "inbox": "Beérkező"
     },
     "rearrangeA11y": "{{tab}} oldalainak átrendezése",
     "pillA11y": "{{label}}, {{index}}. a(z) {{count}}-ból",
@@ -2918,7 +2950,7 @@
     "header": "Amíg a Mera olvas",
     "world1": "Nézd meg, mi történik most a világban",
     "world2": "A legfontosabb történetek most, mindenki számára ugyanazok",
-    "country1": "Ma a legfontosabb címek {{country}} országban",
+    "country1": "Mai főcímek innen: {{country}}",
     "country2": "A legfontosabb történetek most {{country}} országban",
     "saved1": "Olvasd el későbbre mentett cikkedet",
     "saved2": "Olvasd el, amit későbbre félretettél",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Tények",
       "places": "Helyek",
-      "sources": "Források",
+      "sources": "Kiadványok",
       "viewAll": "Mind a {{count}} megtekintése",
       "factsEmpty": "Még nincs semmi. Mesélj Mera-nak az életedről, és itt fog megjelenni.",
       "placesEmpty": "Még nincs hely",
       "addCity": "Város hozzáadása",
-      "sourcesEmpty": "Nincs módosítva. Mera minden forrást egyformán kezel.",
+      "sourcesEmpty": "Nincs módosítva. A Mera minden kiadványt egyformán kezel.",
       "adjusted_one": "{{count}} módosítva",
       "adjusted_other": "{{count}} módosítva",
       "changes": "Profilod módosításai",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} téma"
     },
     "sources": {
-      "title": "Források",
+      "title": "Kiadványok",
       "find": "Kiadó vagy ország keresése",
       "footnote": "Koppints egyre a módosításhoz. A cikk ••• menüjéből a „Nem preferált” jelölés is ide kerül.",
       "empty": "Még nem választottál forrást. Keress rá egy kiadóra, hogy előnyben részesítsd vagy elrejtsd a hírfolyamodból. A cikk ••• menüjéből a „Nem preferált” jelölés is ide kerül.",
       "countryCleared": "{{country}} már nem előnyben részesített",
       "saveError": "Nem sikerült menteni. Próbáld újra.",
       "addedFromLink": "Hozzáadva az előnyben részesített forrásaidhoz",
-      "addFromLinkFailed": "Ezt a kiadót nem sikerült hozzáadni. Keresd meg helyette a Forrásokban."
+      "addFromLinkFailed": "Ezt a kiadványt nem sikerült hozzáadni. Keresd meg helyette a Kiadványok között.",
+      "filterEmpty": "Még nincs itt semmi."
     },
     "settings": {
       "yourPlan": "Csomagod",
@@ -3101,7 +3134,7 @@
       "backupOff": "Mentés kikapcsolva",
       "backupOn": "Mentés bekapcsolva",
       "developer": "Fejlesztő",
-      "developerHint": "A verziósorban megjeleníti a megfigyelhetőséget és a buildet.",
+      "developerHint": "A verziósorban megjelenik az olvasási előzmények exportja és a build.",
       "developerMode": "Fejlesztői mód",
       "developerOn": "Fejlesztői mód bekapcsolva",
       "groupGeneral": "Általános",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Oldalak fordítása",
       "translateDeviceNote": "A telefonon készült fordítások pontatlanabbak lehetnek.",
       "translateBest": "Legjobb minőség",
-      "translateBestOnPhoneA11y": "Legjobb minőség, Ezen a telefonon használva, Mera Protokoll megnyitása"
+      "translateBestOnPhoneA11y": "Legjobb minőség, Ezen a telefonon használva, Mera Protokoll megnyitása",
+      "sitesTitle": "Oldalak",
+      "siteKept": "Bejelentkezések megtartva"
     },
     "lang": {
       "title": "Oldal megjelenítése erre a nyelvre:",
@@ -3435,5 +3470,9 @@
     "ready": "A(z) {{language}} nyelv kész",
     "allReady": "Minden nyelv kész",
     "failed": "A(z) {{language}} nyelv letöltése nem sikerült"
+  },
+  "sheets": {
+    "addAnother": "Másik hozzáadása",
+    "following": "Követed: {{story}}"
   }
 }

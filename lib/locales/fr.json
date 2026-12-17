@@ -342,7 +342,7 @@
     "publishers": "Éditeurs",
     "noPublishers": "Aucun éditeur pour ce pays",
     "noArticlesFound": "Aucun article trouvé",
-    "topHeadlines": "À la une",
+    "topHeadlines": "Titres",
     "badgeGovernment": "Source gouvernementale",
     "badgeRegulator": "Agence officielle"
   },
@@ -670,7 +670,13 @@
     "meterLine": "Mera utilise {{used}}. {{free}} disponibles sur ce téléphone.",
     "meterUsedOnly": "Mera utilise {{used}}.",
     "meterDatabase": "Articles et profil",
-    "meterBackup": "Copie de sauvegarde"
+    "meterBackup": "Copie de sauvegarde",
+    "onPhoneHint": "Les données brutes qui composent votre fil d'actualité",
+    "clearFeedCacheTitle": "Vider le cache du fil",
+    "clearFeedCacheHint": "Articles téléchargés, scores et notes. Mera les récupère et les évalue à nouveau.",
+    "clearFeedCacheBody": "Cela supprime sur ce téléphone chaque article téléchargé, score et note, puis récupère et évalue à nouveau vos actualités. Vos faits et vos sujets restent.",
+    "feedCacheClearedTitle": "Cache du fil vidé",
+    "feedCacheClearedBody": "Mera récupère et évalue à nouveau vos actualités."
   },
   "preferences": {
     "notifications": "Notifications",
@@ -938,7 +944,7 @@
     "genericError": "Impossible d'envoyer le retour en raison d'une erreur inattendue."
   },
   "observability": {
-    "title": "Observabilité",
+    "title": "Ce qu'il y a sur ce téléphone",
     "articles": "Articles",
     "relevant": "Pertinents",
     "unscored": "Non évalués",
@@ -965,7 +971,7 @@
     "pending": "{{count}} en attente",
     "noteBody": "Cet écran lit directement la base de données sur l'appareil de Mera. Ce sont les données qui construisent votre fil, affichées ici pour la transparence et le débogage. Les serveurs de Mera ne stockent ni vos faits, ni votre historique de lecture, ni les suggestions qui en sont issues.",
     "noteExceptions": "Exceptions : votre profil de compte (connexion, forfait, notifications, langue) est synchronisé avec votre compte Mera, les réponses que vous envoyez à l'équipe Mera sont conservées avec lui, et quand l'IA cloud est activée, vos faits sont chiffrés sur cet appareil avant d'être envoyés pour l'évaluation et la vérification des sujets.",
-    "noteFooter": "Les valeurs affichées ici sont brutes et de diagnostic. Les lignes du fil s'effacent automatiquement après 48 heures. Vous pouvez supprimer vos faits, le cache du fil et votre historique de consultation dans Gérer les données.",
+    "noteFooter": "Les valeurs ici sont brutes et de diagnostic. Les lignes du fil s'effacent d'elles-mêmes après 48 heures. Vous pouvez supprimer vos faits, le cache du fil et l'historique de lecture dans Vos données.",
     "noteTitle": "Vos données, sur votre appareil"
   },
   "tableDetail": {
@@ -1108,6 +1114,18 @@
       "shopping": "Shopping",
       "sports": "Sport",
       "travel_transportation": "Voyages et transports"
+    },
+    "setup": {
+      "sentence": "Je lis les actualités de {blank}",
+      "placeholder": "une publication ou un pays",
+      "field": "Une publication ou un pays"
+    },
+    "addPagesA11y": "Ajouter des pages à Explorer",
+    "pageRemoved": "{{name}} retiré d'Explorer",
+    "subscribeAsk": {
+      "title": "Êtes-vous abonné à {{publisher}} ?",
+      "yes": "Oui",
+      "no": "Non"
     }
   },
   "forYou": {
@@ -1214,7 +1232,9 @@
     "addedToProfile": "Ajouté à votre profil",
     "regenerateWithWeb": "Régénérer avec la recherche Web",
     "regenerateLoading": "Recherche de nouvelles options sur le Web",
-    "regenerateDone": "Options mises à jour depuis le Web"
+    "regenerateDone": "Options mises à jour depuis le Web",
+    "trendingNow": "Tendances du moment",
+    "followStoryA11y": "Suivre {{story}}"
   },
   "notificationCenter": {
     "title": "Notifications",
@@ -1573,7 +1593,7 @@
     "cardExemptLabel": "Vous avez filtré « {{filter}} ». Affiché car c'est une grande actualité"
   },
   "headlineDepth": {
-    "title": "À la une",
+    "title": "Titres",
     "subtitle": "Combien Mera lit pour vous",
     "intro": "Mera lit les plus grandes histoires de chaque section, puis sélectionne celles qui comptent pour vous. Augmentez une section pour en voir davantage, ou baissez-la pour garder un fil plus resserré.",
     "worldwide": "Mondiale",
@@ -1883,7 +1903,7 @@
             "steps": {
               "0": "Vous parlez à Mera et elle écoute les bits durables.",
               "1": "Vous le dites franchement : \"Je me suis installé à Lisbonne.\"",
-              "2": "Vous les ajoutez ou les supprimez vous-même dans l'onglet Vous."
+              "2": "Vous les ajoutez ou les retirez vous-même dans Pour vous, sur la page Profil."
             }
           },
           "to-topics": {
@@ -1908,7 +1928,7 @@
           },
           "importance": {
             "headline": "Certains faits comptent plus que d'autres",
-            "body": "Dans l'onglet Vous, ouvrez vos faits et touchez ce que Mera sait de vous pour régler son niveau du fil, le reformuler ou le supprimer. Baisser son poids est plus doux que de le supprimer, et c'est souvent le meilleur premier réflexe.",
+            "body": "Dans Pour vous, ouvrez Profil, puis vos faits, et touchez ce que Mera sait de vous pour régler son niveau dans le fil, le reformuler ou le supprimer. Réduire l'importance d'un fait est plus doux que le supprimer, et c'est souvent le meilleur premier geste.",
             "ask": "Comment je change l'importance d'un de mes faits ?"
           },
           "your-profile": {
@@ -2151,12 +2171,12 @@
         }
       },
       "explore": {
-        "title": "Monde",
+        "title": "Explorer",
         "subtitle": "Les mêmes titres que tout le monde d'autre reçoit.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Délibérément pas à votre sujet",
-            "body": "Monde est le seul endroit où Mera n'utilise pas votre profil. Rien ici n'est noté pour vous, il n'y a pas de raisons, et rien n'est appris de ce que vous ouvrez ici. Seulement ce que les rédactions de chaque pays mettent en avant. La publication affichée pour chaque actualité, et l'ordre, dépendent de votre langue et du score de lecture.",
+            "body": "Explorer est le seul endroit où Mera n'utilise pas votre profil. Rien ici n'est noté pour vous, il n'y a aucune raison affichée, et rien n'est appris de ce que vous ouvrez ici. Vous voyez seulement ce que les rédactions de chaque pays mettent en avant. La publication affichée pour chaque sujet et l'ordre dépendent de votre langue et du score de lecture.",
             "ask": "Pourquoi Monde n'est-il pas personnalisé ?"
           },
           "the-chips": {
@@ -2169,30 +2189,30 @@
           },
           "the-plus-chip": {
             "headline": "Ajouter un pays",
-            "body": "Où ajoute-t-on un pays dans Monde ?",
+            "body": "Comment ajouter un pays à Explorer ?",
             "choose": {
               "places": {
                 "label": "Vos lieux",
-                "feedback": "Vos lieux ajoutent leurs pays automatiquement. Pour tout autre pays, appuyez longuement sur le nom d'une page dans l'en-tête Monde."
+                "feedback": "Vos lieux ajoutent leurs pays automatiquement. Pour tout autre pays, touchez + à la fin de la rangée de puces."
               },
               "sources": {
-                "label": "Un appui long sur le nom d'une page Monde",
-                "feedback": "Exact. Appuyez longuement sur le nom d'une page, puis recherchez le pays et ajoutez-le."
+                "label": "Le + à la fin de la rangée de puces",
+                "feedback": "Exact. Touchez +, saisissez le pays, puis ajoutez-le et touchez Terminé."
               },
               "settings": {
                 "label": "Paramètres",
-                "feedback": "Non. Paramètres est une page de l'onglet Vous, et les pays n'y sont pas."
+                "feedback": "Non. Réglages est un onglet à part, et les pays ne s'y trouvent pas."
               }
             }
           },
           "search": {
             "headline": "Rechercher dans l'actualité",
-            "body": "L'icône de recherche dans l'en-tête de Monde parcourt les titres récents, environ les deux derniers jours, pas des archives. Elle sert à retrouver « ce qui s'est passé avec ce truc », pas à faire des recherches approfondies."
+            "body": "L'icône de recherche dans l'en-tête d'Explorer parcourt les titres récents, environ les deux derniers jours, pas une archive. Elle sert à retrouver « ce qui s'est passé avec ce sujet », pas à faire des recherches approfondies."
           },
           "hide-a-chip": {
             "headline": "Trop de pays",
-            "body": "Appuyez longuement sur le nom d'une page, puis touchez la croix sur un pays pour masquer sa page. Si le pays vient de l'un de vos lieux, le lieu reste dans votre profil et seule la page disparaît.",
-            "ask": "Comment retirer la page d'un pays dans Monde ?"
+            "body": "Appuyez longuement sur une puce, puis touchez la croix d'un pays pour retirer sa page. Si le pays vient d'un de vos lieux, le lieu reste dans votre profil et seule la page disparaît.",
+            "ask": "Comment retirer une page pays d'Explorer ?"
           }
         }
       },
@@ -2204,7 +2224,7 @@
             "headline": "Où vivent les sources",
             "body": "Un seul écran pour toutes les publications que vous avez choisies.",
             "steps": {
-              "0": "L'onglet Vous, puis Sources.",
+              "0": "Pour vous, puis Profil, puis Publications.",
               "1": "« Non préférée » dans le menu ••• d'un article prend effet immédiatement, avec Annuler, et la publication apparaît ensuite dans Sources."
             },
             "ask": "Où je gère quelles sources je vois ?"
@@ -2374,7 +2394,7 @@
             "headline": "Où les commutateurs sont",
             "body": "Quelques touches depuis n'importe où dans l'application.",
             "steps": {
-              "0": "L'onglet Vous, puis Paramètres.",
+              "0": "L'onglet Réglages.",
               "1": "Mera Protocol."
             },
             "ask": "Où est l'écran Mera Protocol ?"
@@ -2877,7 +2897,7 @@
   "publicationPage": {
     "latest": "Récent",
     "noLatest": "Pas d'articles récents de cette source.",
-    "noTopHeadlines": "Aucun titre à la une de cette source pour le moment. Essayez Récent.",
+    "noTopHeadlines": "Aucun titre de cette source pour le moment. Essayez Dernières.",
     "notFound": "Nous n'avons pas encore plus de détails sur cette source.",
     "offlineHint": "Connectez-vous à Internet pour voir tous les détails",
     "loadError": "Impossible de charger les détails",
@@ -2901,16 +2921,28 @@
     "notPreferHint": "Masque ses articles de votre fil d'actu",
     "includedWith": "Incluse avec {{country}}",
     "includedWithA11y": "Préférée, incluse avec {{country}}",
-    "includedWithHelp": "Incluse avec {{country}}. Pour changer cela, retirez {{country}} dans Sources.",
+    "includedWithHelp": "Inclus avec {{country}}. Pour modifier cela, retirez {{country}} dans Publications.",
     "readingScore": "Score de lecture sur téléphone {{score}}/100",
     "readingScoreA11y": "Score de lecture sur téléphone {{score}} sur 100",
-    "readingScoreHint": "Ouvre le rapport sur mera.news, en anglais."
+    "readingScoreHint": "Ouvre le rapport sur mera.news, en anglais.",
+    "noPreference": "Aucune préférence",
+    "prefA11y": "Votre préférence pour {{publisher}} : {{choice}}",
+    "criteria": {
+      "popups": "Fenêtres pop-up",
+      "ads": "Publicités",
+      "paywall": "Mur payant",
+      "structure": "Structure de la page",
+      "translation": "Traduction",
+      "a11y": "{{criterion}}, {{score}} sur 100",
+      "fullReport": "Rapport complet sur mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Actualités",
       "saved": "Enregistrés",
-      "stats": "Activité"
+      "stats": "Activité",
+      "inbox": "Boîte de réception"
     },
     "rearrangeA11y": "Réorganiser les pages de {{tab}}",
     "pillA11y": "{{label}}, {{index}} sur {{count}}",
@@ -2934,7 +2966,7 @@
     "header": "Pendant que Mera lit",
     "world1": "Voir ce qui se passe dans le monde en ce moment",
     "world2": "Les plus grosses actualités du moment, les mêmes pour tout le monde",
-    "country1": "Les gros titres du jour : {{country}}",
+    "country1": "Titres aujourd'hui en {{country}}",
     "country2": "Les plus grosses actualités en {{country}} en ce moment",
     "saved1": "Reprenez un article enregistré pour plus tard",
     "saved2": "Lisez ce que vous avez gardé pour plus tard",
@@ -3087,12 +3119,12 @@
     "profile": {
       "facts": "Faits",
       "places": "Lieux",
-      "sources": "Sources",
+      "sources": "Publications",
       "viewAll": "Tout afficher ({{count}})",
       "factsEmpty": "Rien pour l'instant. Parlez à Mera de votre vie et cela apparaîtra ici.",
       "placesEmpty": "Aucun lieu pour l'instant",
       "addCity": "Ajouter une ville",
-      "sourcesEmpty": "Aucune modification. Mera traite toutes les sources de la même façon.",
+      "sourcesEmpty": "Aucune modification. Mera traite toutes les publications de la même façon.",
       "adjusted_one": "{{count}} modifié",
       "adjusted_other": "{{count}} modifiés",
       "changes": "Modifications de votre profil",
@@ -3101,14 +3133,15 @@
       "topicCount_other": "{{count}} sujets"
     },
     "sources": {
-      "title": "Sources",
+      "title": "Publications",
       "find": "Trouver une publication ou un pays",
       "footnote": "Touchez-en une pour la modifier. « Non préférée » dans le menu ••• d'un article apparaît aussi ici.",
       "empty": "Vous n'avez encore choisi aucune source. Recherchez une publication à privilégier ou à masquer de votre fil d'actu. « Non préférée » dans le menu ••• d'un article apparaît aussi ici.",
       "countryCleared": "{{country}} ne fait plus partie de vos préférences",
       "saveError": "Impossible d'enregistrer cela. Réessayez.",
       "addedFromLink": "Ajoutée à vos sources préférées",
-      "addFromLinkFailed": "Impossible d'ajouter cette publication. Trouvez-la plutôt dans Sources."
+      "addFromLinkFailed": "Impossible d'ajouter cette publication. Cherchez-la plutôt dans Publications.",
+      "filterEmpty": "Rien pour l'instant."
     },
     "settings": {
       "yourPlan": "Votre forfait",
@@ -3117,7 +3150,7 @@
       "backupOff": "Sauvegarde désactivée",
       "backupOn": "Sauvegarde activée",
       "developer": "Développeur",
-      "developerHint": "Affiche Observabilité et la version du build dans la ligne de version.",
+      "developerHint": "Affiche l'export de l'historique de lecture et la version de build dans la ligne de version.",
       "developerMode": "Mode développeur",
       "developerOn": "Mode développeur activé",
       "groupGeneral": "Général",
@@ -3396,7 +3429,9 @@
       "translateTitle": "Traduire les pages",
       "translateDeviceNote": "Les traductions sur ce téléphone peuvent être moins précises.",
       "translateBest": "Meilleure qualité",
-      "translateBestOnPhoneA11y": "Meilleure qualité, utilise Sur ce téléphone, ouvre Mera Protocol"
+      "translateBestOnPhoneA11y": "Meilleure qualité, utilise Sur ce téléphone, ouvre Mera Protocol",
+      "sitesTitle": "Sites",
+      "siteKept": "Connexions conservées"
     },
     "lang": {
       "title": "Afficher cette page en",
@@ -3451,5 +3486,9 @@
     "ready": "{{language}} est prêt",
     "allReady": "Toutes les langues sont prêtes",
     "failed": "{{language}} n'a pas été téléchargé"
+  },
+  "sheets": {
+    "addAnother": "En ajouter un autre",
+    "following": "Vous suivez {{story}}"
   }
 }

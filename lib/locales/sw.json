@@ -486,7 +486,7 @@
     "publishers": "Wachapishaji",
     "noPublishers": "Hakuna wachapishaji kwa nchi hii",
     "noArticlesFound": "Hakuna makala zilizopatikana",
-    "topHeadlines": "Vichwa vikuu vya habari",
+    "topHeadlines": "Vichwa vya habari",
     "badgeGovernment": "Chanzo cha serikali",
     "badgeRegulator": "Wakala rasmi"
   },
@@ -552,6 +552,18 @@
       "shopping": "Ununuzi",
       "sports": "Michezo",
       "travel_transportation": "Safari na usafiri"
+    },
+    "setup": {
+      "sentence": "Ninasoma habari kutoka {blank}",
+      "placeholder": "chapisho au nchi",
+      "field": "Chapisho au nchi"
+    },
+    "addPagesA11y": "Ongeza kurasa kwenye Gundua",
+    "pageRemoved": "{{name}} imeondolewa kwenye Gundua",
+    "subscribeAsk": {
+      "title": "Je, unajisajili kwa {{publisher}}?",
+      "yes": "Ndiyo",
+      "no": "Hapana"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, herufi zimerekebishwa",
     "regenerateWithWeb": "Tengeneza upya kwa kutafuta mtandaoni",
     "regenerateLoading": "Inatafuta chaguo mpya mtandaoni",
-    "regenerateDone": "Chaguo zimesasishwa kutoka mtandaoni"
+    "regenerateDone": "Chaguo zimesasishwa kutoka mtandaoni",
+    "trendingNow": "Zinavuma sasa",
+    "followStoryA11y": "Fuata {{story}}"
   },
   "notificationCenter": {
     "title": "Arifa",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera inatumia {{used}}. {{free}} bila malipo kwenye simu hii.",
     "meterUsedOnly": "Mera inatumia {{used}}.",
     "meterDatabase": "Makala na wasifu",
-    "meterBackup": "Nakala ya akiba"
+    "meterBackup": "Nakala ya akiba",
+    "onPhoneHint": "Data ghafi inayojenga mlisho wako",
+    "clearFeedCacheTitle": "Futa kumbukumbu ya mlisho",
+    "clearFeedCacheHint": "Makala zilizopakuliwa, alama na maelezo. Mera itazipakua na kuzipima tena.",
+    "clearFeedCacheBody": "Hii inafuta kila makala, alama na maelezo yaliyopakuliwa kwenye simu hii, kisha inapakua na kupima habari zako tena. Ukweli wako na mada zako zitabaki.",
+    "feedCacheClearedTitle": "Kumbukumbu ya mlisho imefutwa",
+    "feedCacheClearedBody": "Mera inapakua na kupima habari zako tena."
   },
   "backup": {
     "title": "Nakala ya akiba",
@@ -1392,11 +1412,11 @@
     "genericError": "Haiwezekani kutuma maoni kutokana na hitilafu isiyotarajiwa."
   },
   "observability": {
-    "title": "Uangalizi",
+    "title": "Kilichomo kwenye simu hii",
     "noteTitle": "Data yako, kwenye kifaa chako",
     "noteBody": "Skrini hii inasoma moja kwa moja hifadhidata ya Mera iliyo kwenye kifaa. Hii ndiyo data inayojenga mlisho wako, inaonyeshwa hapa kwa uwazi na kwa utatuzi. Seva za Mera hazihifadhi taarifa zako, historia yako ya kusoma, wala mapendekezo yanayojengwa kutokana nazo.",
     "noteExceptions": "Isipokuwa: wasifu wa akaunti yako (kuingia, mpango, arifa, lugha) husawazishwa kwenye akaunti yako ya Mera, majibu unayotuma kwa timu ya Mera yanahifadhiwa nayo, na AI ya wingu ikiwashwa, taarifa zako husimbwa fiche kwenye kifaa hiki kabla ya kutumwa kwa ukadiriaji na ukaguzi wa mada.",
-    "noteFooter": "Thamani zilizopo hapa ni ghafi na za uchunguzi. Safu za mlisho hujifuta zenyewe baada ya saa 48. Unaweza kufuta taarifa zako, akiba ya mlisho na historia ya kutazama kutoka Dhibiti Data.",
+    "noteFooter": "Thamani hapa ni ghafi na za uchunguzi. Safu za mlisho hujifuta zenyewe baada ya saa 48. Unaweza kufuta ukweli wako, kumbukumbu ya mlisho na historia ya kutazama kwenye Data yako.",
     "articles": "Makala",
     "relevant": "Zinazohusika",
     "unscored": "Hazijapimwa",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Umechuja \"{{filter}}\". Inaonyeshwa kwa sababu ni habari kuu."
   },
   "headlineDepth": {
-    "title": "Habari kuu za juu",
+    "title": "Vichwa vya habari",
     "subtitle": "Mera anasoma habari ngapi kwa ajili yako",
     "intro": "Mera anasoma habari kubwa zaidi katika kila sehemu, kisha anachagua zile zinazokuhusu. Ongeza sehemu ili uone zaidi, au punguza ili kubaki na habari chache.",
     "worldwide": "Duniani kote",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Unazungumza na Mera nayo inasikiliza mambo yanayodumu.",
               "1": "Unaliambia wazi: \"Nilihamia Lisbon.\"",
-              "2": "Unayaongeza au kuyaondoa mwenyewe kwenye kichupo cha Wewe."
+              "2": "Wewe mwenyewe unaziongeza au kuziondoa kwenye Kwa ajili yako, kwenye ukurasa wa Wasifu."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Baadhi ya ukweli una uzito zaidi kuliko mwingine",
-            "body": "Kwenye kichupo cha You, fungua ukweli wako kisha gusa chochote ambacho Mera inakijua kukuhusu ili kuweka kiwango cha mlisho cha kitu hicho, kukiandika upya, au kukiondoa. Kupunguza uzito ni laini kuliko kufuta, na mara nyingi ndiyo hatua bora ya kwanza.",
+            "body": "Kwenye Kwa ajili yako, fungua Wasifu, kisha ukweli wako, na gusa chochote ambacho Mera inakujua ili kuweka kiwango chake cha mlisho, kuandika upya, au kukiondoa. Kupunguza kitu ni laini zaidi kuliko kukifuta, na mara nyingi ndiyo hatua bora ya kwanza.",
             "ask": "Ninawezaje kubadilisha jinsi ukweli mmoja ulivyo muhimu?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Dunia",
+        "title": "Gundua",
         "subtitle": "Habari zilezile ambazo kila mtu anapata.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Makusudi, haihusu wasifu wako",
-            "body": "Dunia ndiyo sehemu pekee ambapo Mera haitumii wasifu wako. Hakuna kinachopimwa kwa ajili yako hapa, hakuna sababu zinazoonyeshwa, na hakuna kinachojifunza kutokana na unachofungua hapa. Ni kile tu ambacho vyumba vya habari vya kila nchi vinaongoza navyo. Chombo cha habari kinachoonyeshwa kwa kila hadithi, pamoja na mpangilio, hutegemea lugha yako na alama ya usomaji.",
+            "body": "Gundua ndicho mahali pekee ambapo Mera haitumii wasifu wako. Hakuna kitu hapa kinachopimwa kwa ajili yako, hakuna sababu zinazotolewa, na hakuna kinachojifunza kutokana na unachofungua hapa. Ni kile tu ambacho vyumba vya habari vya kila nchi vinakiongoza nacho. Chapisho linaloonyeshwa kwa kila habari, na mpangilio, vinategemea lugha yako na alama ya usomaji.",
             "ask": "Kwa nini Dunia haibinafsishwi?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Kuongeza nchi",
-            "body": "Unaongezaje nchi kwenye Dunia?",
+            "body": "Unaongezaje nchi kwenye Gundua?",
             "choose": {
               "places": {
                 "label": "Maeneo yako",
-                "feedback": "Maeneo yako huongeza nchi zao zenyewe. Kwa nchi nyingine yoyote, bonyeza kwa muda mrefu jina la ukurasa kwenye kichwa cha Dunia."
+                "feedback": "Maeneo yako yanaongeza nchi zao zenyewe. Kwa nchi nyingine yoyote, gusa + mwisho wa safu ya vitufe."
               },
               "sources": {
-                "label": "Bonyeza kwa muda mrefu jina la ukurasa wa Dunia",
-                "feedback": "Sahihi. Bonyeza kwa muda mrefu jina la ukurasa, kisha tafuta nchi na uiongeze."
+                "label": "Alama ya + mwisho wa safu ya vitufe",
+                "feedback": "Sawa. Gusa +, andika nchi, kisha ongeza na gusa Imekamilika."
               },
               "settings": {
                 "label": "Mipangilio",
-                "feedback": "Hapana. Mipangilio ni ukurasa wa kichupo cha Wewe, na nchi hazipo hapo."
+                "feedback": "Hapana. Mipangilio ni kichupo chake, na nchi hazipo hapo."
               }
             }
           },
           "search": {
             "headline": "Kutafuta habari",
-            "body": "Ikoni ya utafutaji kwenye kichwa cha Dunia hutafuta habari za hivi karibuni, takriban siku mbili zilizopita, si kumbukumbu. Ni kwa ajili ya “kilichotokea na jambo hilo”, si kwa utafiti."
+            "body": "Aikoni ya utafutaji kwenye kichwa cha Gundua inatafuta vichwa vya habari vya hivi karibuni, takriban siku mbili zilizopita, si kumbukumbu. Ni kwa \"kilichotokea na jambo hilo\", si kwa utafiti."
           },
           "hide-a-chip": {
             "headline": "Nchi nyingi mno",
-            "body": "Bonyeza kwa muda mrefu jina la ukurasa, kisha gusa x kwenye nchi ili kuficha ukurasa wake. Ikiwa nchi inatoka kwenye mojawapo ya maeneo yako, eneo hilo linabaki kwenye wasifu wako na ukurasa pekee ndio unaondoka.",
-            "ask": "Ninawezaje kuondoa ukurasa wa nchi kutoka Dunia?"
+            "body": "Bonyeza kwa muda chochote cha kitufe, kisha gusa x kwenye nchi ili kuondoa ukurasa wake. Ikiwa nchi inatoka kwenye mojawapo ya maeneo yako, eneo linabaki kwenye wasifu wako na ukurasa tu ndio unaondoka.",
+            "ask": "Ninawezaje kuondoa ukurasa wa nchi kutoka Gundua?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Vyanzo vinapatikana wapi",
             "body": "Skrini moja kwa kila chombo cha habari ulichochagua.",
             "steps": {
-              "0": "Kichupo cha Wewe, kisha Vyanzo.",
+              "0": "Kwa ajili yako, kisha Wasifu, kisha Machapisho.",
               "1": "“Si kipendwa” kwenye menyu ya ••• ya makala inaanza mara moja, pamoja na Tendua, kisha chombo hicho kinaonekana kwenye Vyanzo."
             },
             "ask": "Ninasimamiaje vyanzo ninavyoona?"
@@ -2475,7 +2495,7 @@
             "headline": "Swichi zilipo",
             "body": "Gusa mara chache kutoka popote ndani ya programu.",
             "steps": {
-              "0": "Kichupo cha Wewe, kisha Mipangilio.",
+              "0": "Kichupo cha Mipangilio.",
               "1": "Itifaki ya Mera."
             },
             "ask": "Skrini ya Itifaki ya Mera iko wapi?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Mpya zaidi",
     "noLatest": "Hakuna makala za hivi karibuni kutoka chanzo hiki.",
-    "noTopHeadlines": "Hakuna habari kuu kutoka chanzo hiki kwa sasa. Jaribu Mpya zaidi.",
+    "noTopHeadlines": "Hakuna vichwa vya habari kutoka chanzo hiki kwa sasa. Jaribu Mpya zaidi.",
     "notFound": "Bado hatuna maelezo zaidi kuhusu chanzo hiki.",
     "offlineHint": "Unganisha ili uone maelezo kamili",
     "loadError": "Imeshindwa kupakia maelezo",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Huficha makala zake kwenye mlisho wako",
     "includedWith": "Imejumuishwa na {{country}}",
     "includedWithA11y": "Inapendelewa, imejumuishwa na {{country}}",
-    "includedWithHelp": "Imejumuishwa na {{country}}. Ili kubadilisha hili, ondoa {{country}} kwenye Vyanzo.",
+    "includedWithHelp": "Imejumuishwa kwa {{country}}. Ili kubadilisha hili, ondoa {{country}} kwenye Machapisho.",
     "readingScore": "Alama ya usomaji wa simu {{score}}/100",
     "readingScoreA11y": "Alama ya usomaji wa simu {{score}} kati ya 100",
-    "readingScoreHint": "Hufungua ripoti kwenye mera.news, kwa Kiingereza."
+    "readingScoreHint": "Hufungua ripoti kwenye mera.news, kwa Kiingereza.",
+    "noPreference": "Hakuna upendeleo",
+    "prefA11y": "Upendeleo wako kwa {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Madirisha ibukizi",
+      "ads": "Matangazo",
+      "paywall": "Ukuta wa malipo",
+      "structure": "Muundo wa ukurasa",
+      "translation": "Tafsiri",
+      "a11y": "{{criterion}}, {{score}} kati ya 100",
+      "fullReport": "Ripoti kamili kwenye mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Habari",
       "saved": "Zilizohifadhiwa",
-      "stats": "Shughuli"
+      "stats": "Shughuli",
+      "inbox": "Kikasha"
     },
     "rearrangeA11y": "Panga upya kurasa za {{tab}}",
     "pillA11y": "{{label}}, {{index}} kati ya {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Wakati Mera inasoma",
     "world1": "Angalia kinachotokea duniani sasa hivi",
     "world2": "Habari kubwa zaidi sasa hivi, zile zile kwa kila mtu",
-    "country1": "Habari kuu za {{country}} leo",
+    "country1": "Vichwa vya habari nchini {{country}} leo",
     "country2": "Habari kubwa zaidi za {{country}} sasa hivi",
     "saved1": "Chukua makala uliyohifadhi kusoma baadaye",
     "saved2": "Soma ulichohifadhi kwa baadaye",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Mambo",
       "places": "Maeneo",
-      "sources": "Vyanzo",
+      "sources": "Machapisho",
       "viewAll": "Ona zote {{count}}",
       "factsEmpty": "Bado hakuna kitu. Mwambie Mera kuhusu maisha yako nayo itaonekana hapa.",
       "placesEmpty": "Bado hakuna maeneo",
       "addCity": "Ongeza jiji",
-      "sourcesEmpty": "Hakuna kilichorekebishwa. Mera inavichukulia vyanzo vyote sawa.",
+      "sourcesEmpty": "Hakuna lililobadilishwa. Mera inavichukulia machapisho yote sawa.",
       "adjusted_one": "{{count}} kimerekebishwa",
       "adjusted_other": "{{count}} zimerekebishwa",
       "changes": "Mabadiliko kwenye wasifu wako",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "mada {{count}}"
     },
     "sources": {
-      "title": "Vyanzo",
+      "title": "Machapisho",
       "find": "Tafuta chapisho au nchi",
       "footnote": "Gusa moja kuibadilisha. \"Hapendelewi\" kwenye menyu ya ••• ya makala pia huishia hapa.",
       "empty": "Bado hujachagua chanzo chochote. Tafuta chapisho ili kulipendelea au kulificha kwenye mlisho wako. \"Hapendelewi\" kwenye menyu ya ••• ya makala pia huishia hapa.",
       "countryCleared": "{{country}} haipendelewi tena",
       "saveError": "Hatukuweza kuhifadhi hilo. Jaribu tena.",
       "addedFromLink": "Imeongezwa kwenye vyanzo unavyopendelea",
-      "addFromLinkFailed": "Hatukuweza kuongeza chapisho hilo. Litafute kwenye Vyanzo badala yake."
+      "addFromLinkFailed": "Imeshindikana kuongeza chapisho hilo. Litafute kwenye Machapisho badala yake.",
+      "filterEmpty": "Bado hakuna chochote hapa."
     },
     "settings": {
       "yourPlan": "Mpango wako",
@@ -3101,7 +3134,7 @@
       "backupOff": "Hifadhi nakala imezimwa",
       "backupOn": "Hifadhi nakala imewashwa",
       "developer": "Msanidi",
-      "developerHint": "Inaonyesha Uchunguzi na toleo la muundo kwenye mstari wa toleo.",
+      "developerHint": "Inaonyesha usafirishaji wa historia ya kusoma na toleo la programu kwenye mstari wa toleo.",
       "developerMode": "Hali ya msanidi",
       "developerOn": "Hali ya msanidi imewashwa",
       "groupGeneral": "Jumla",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Tafsiri kurasa",
       "translateDeviceNote": "Tafsiri kwenye simu hii huenda zisiwe sahihi sana.",
       "translateBest": "Ubora wa juu zaidi",
-      "translateBestOnPhoneA11y": "Ubora wa juu zaidi, hutumia Kwenye simu hii, hufungua Itifaki ya Mera"
+      "translateBestOnPhoneA11y": "Ubora wa juu zaidi, hutumia Kwenye simu hii, hufungua Itifaki ya Mera",
+      "sitesTitle": "Tovuti",
+      "siteKept": "Kuingia kumehifadhiwa"
     },
     "lang": {
       "title": "Onyesha ukurasa huu kwa",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} iko tayari",
     "allReady": "Lugha zote ziko tayari",
     "failed": "{{language}} haikupakuliwa"
+  },
+  "sheets": {
+    "addAnother": "Ongeza nyingine",
+    "following": "Unafuata {{story}}"
   }
 }

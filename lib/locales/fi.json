@@ -486,7 +486,7 @@
     "publishers": "Julkaisijat",
     "noPublishers": "Tälle maalle ei ole julkaisijoita",
     "noArticlesFound": "Artikkeleita ei löytynyt",
-    "topHeadlines": "Päivän tärkeimmät uutiset",
+    "topHeadlines": "Otsikot",
     "badgeGovernment": "Valtion lähde",
     "badgeRegulator": "Viranomainen"
   },
@@ -552,6 +552,18 @@
       "shopping": "Ostokset",
       "sports": "Urheilu",
       "travel_transportation": "Matkailu ja liikenne"
+    },
+    "setup": {
+      "sentence": "Luen uutisia kohteesta {blank}",
+      "placeholder": "julkaisu tai maa",
+      "field": "Julkaisu tai maa"
+    },
+    "addPagesA11y": "Lisää sivuja Tutustu-osioon",
+    "pageRemoved": "{{name}} poistettiin Tutustu-osiosta",
+    "subscribeAsk": {
+      "title": "Tilaatko julkaisun {{publisher}}?",
+      "yes": "Kyllä",
+      "no": "Ei"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, oikeinkirjoitus korjattu",
     "regenerateWithWeb": "Luo uudelleen verkkohaulla",
     "regenerateLoading": "Haetaan verkosta uusia vaihtoehtoja",
-    "regenerateDone": "Vaihtoehdot päivitettiin verkosta"
+    "regenerateDone": "Vaihtoehdot päivitettiin verkosta",
+    "trendingNow": "Nyt suosiossa",
+    "followStoryA11y": "Seuraa juttua {{story}}"
   },
   "notificationCenter": {
     "title": "Ilmoitukset",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera käyttää {{used}}. {{free}} on vapaana tällä puhelimella.",
     "meterUsedOnly": "Mera käyttää {{used}}.",
     "meterDatabase": "Artikkelit ja profiili",
-    "meterBackup": "Varmuuskopio"
+    "meterBackup": "Varmuuskopio",
+    "onPhoneHint": "Raakadata, josta syötteesi rakentuu",
+    "clearFeedCacheTitle": "Tyhjennä syötteen välimuisti",
+    "clearFeedCacheHint": "Ladatut artikkelit, pisteet ja muistiinpanot. Mera hakee ja pisteyttää ne uudelleen.",
+    "clearFeedCacheBody": "Tämä poistaa kaikki tällä puhelimella olevat ladatut artikkelit, pisteet ja muistiinpanot ja hakee sitten uutisesi uudelleen ja pisteyttää ne. Faktasi ja aiheesi säilyvät.",
+    "feedCacheClearedTitle": "Syötteen välimuisti tyhjennetty",
+    "feedCacheClearedBody": "Mera hakee ja pisteyttää uutisesi uudelleen."
   },
   "backup": {
     "title": "Varmuuskopio",
@@ -1392,11 +1412,11 @@
     "genericError": "Palautteen lähettäminen ei onnistunut odottamattoman virheen vuoksi."
   },
   "observability": {
-    "title": "Havainnointi",
+    "title": "Mitä tässä puhelimessa on",
     "noteTitle": "Tietosi, laitteellasi",
     "noteBody": "Tämä näkymä lukee Meran laitteen tietokantaa suoraan. Se on data, josta syöte rakentuu, ja se on näkyvissä seurantaa ja vianetsintää varten. Meran palvelimet eivät tallenna tietojasi, lukuhistoriaasi tai niistä tehtyjä ehdotuksia.",
     "noteExceptions": "Poikkeukset: tilisi profiili (kirjautuminen, paketti, ilmoitukset, kieli) synkronoidaan Meran tilillesi, vastaukset, jotka lähetät Meran tiimille, säilytetään sen mukana, ja kun pilvi-tekoäly on käytössä, tietosi salataan tällä laitteella ennen niiden lähettämistä pisteytystä ja aihetarkistuksia varten.",
-    "noteFooter": "Tässä näkyvät arvot ovat raakoja ja diagnostisia. Syötteen rivit tyhjenevät itsestään 48 tunnin kuluttua. Voit poistaa tietosi, syötteen välimuistin ja katseluhistorian kohdasta Hallitse tietoja.",
+    "noteFooter": "Arvot ovat täällä raakoja ja diagnostisia. Syötteen rivit tyhjenevät itsestään 48 tunnin jälkeen. Voit poistaa faktasi, syötteen välimuistin ja katselühistoriasi Omat tiedot -kohdasta.",
     "articles": "Artikkelit",
     "relevant": "Relevantit",
     "unscored": "Pisteyttämättömät",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Suodatit \"{{filter}}\". Näytämme sen, koska se on suuri uutinen"
   },
   "headlineDepth": {
-    "title": "Pääotsikot",
+    "title": "Otsikot",
     "subtitle": "Kuinka monta Mera lukee sinulle",
     "intro": "Mera lukee kunkin osion suurimmat uutiset ja valitsee ne, jotka sinua koskevat. Nosta osion lukua nähdäksesi enemmän, tai laske sitä pitääksesi asiat tiiviinä.",
     "worldwide": "Koko maailma",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Puhut Meralle, ja se kuuntelee pysyviä asioita.",
               "1": "Kerrot suoraan: \"Muutin Lissaboniin.\"",
-              "2": "Lisäät tai poistat niitä itse Sinä-välilehdellä."
+              "2": "Lisäät tai poistat ne itse Sinulle-osiossa, Profiili-sivulla."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Jotkin tosiasiat ovat tärkeämpiä kuin toiset",
-            "body": "Sinä-välilehdellä voit avata tosiasiasi ja napauttaa mitä tahansa, minkä Mera tietää sinusta. Voit asettaa sen syötteen tason, muotoilla sen uudelleen tai poistaa sen. Painoarvon laskeminen on lempeämpää kuin poistaminen, ja yleensä se on parempi ensimmäinen valinta.",
+            "body": "Avaa Sinulle-osiossa Profiili ja sitten faktasi, ja napauta mitä tahansa, mitä Mera tietää sinusta, niin voit asettaa sen syötetason, muotoilla sen uudelleen tai poistaa sen. Asian vähentäminen on lempeämpää kuin sen poistaminen, ja yleensä parempi ensimmäinen askel.",
             "ask": "Miten muutan jonkin tosiasiani tärkeyttä?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Maailma",
+        "title": "Tutustu",
         "subtitle": "Samat uutiset kuin kaikilla muillakin.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tarkoituksella ei sinua koskevaa",
-            "body": "Maailma on ainoa paikka, jossa Mera ei käytä profiiliasi. Mitään täällä ei pisteytetä sinulle, ei ole perusteluja, eikä mitään opita sen perusteella, mitä avaat täällä. Näkyy vain, mitä kunkin maan uutistoimitukset nostavat esiin. Kunkin jutun näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä.",
+            "body": "Tutustu on ainoa paikka, jossa Mera ei käytä profiiliasi. Mitään täällä ei pisteytetä sinulle, ei ole perusteluja, eikä täältä avattavista jutuista opita mitään. Näet vain, mitä kunkin maan toimitukset nostavat esiin. Kullekin jutulle näytettävä julkaisu ja järjestys riippuvat kielestäsi ja lukupisteistä.",
             "ask": "Miksi Maailmaa ei personoida?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Maan lisääminen",
-            "body": "Mistä lisäät maan Maailmaan?",
+            "body": "Mistä lisäät maan Tutustu-osioon?",
             "choose": {
               "places": {
                 "label": "Paikkasi",
-                "feedback": "Paikkasi lisäävät omat maansa itsestään. Muille maille paina pitkään Maailman otsikon sivun nimeä."
+                "feedback": "Paikkasi lisäävät niiden maat itsestään. Muille maille napauta valintarivin lopussa olevaa +-merkkiä."
               },
               "sources": {
-                "label": "Pitkä painallus Maailman sivun nimeen",
-                "feedback": "Oikein. Paina pitkään sivun nimeä, hae maa ja lisää se."
+                "label": "Valintarivin lopussa oleva +",
+                "feedback": "Oikein. Napauta +, kirjoita maa, lisää se ja napauta Valmis."
               },
               "settings": {
                 "label": "Asetukset",
-                "feedback": "Ei. Asetukset on Sinä-välilehden sivu, eikä maita löydy sieltä."
+                "feedback": "Ei. Asetukset on oma välilehtensä, eikä maita ole siellä."
               }
             }
           },
           "search": {
             "headline": "Uutisten haku",
-            "body": "Maailman otsikon hakukuvake etsii viimeisimmistä otsikoista, suunnilleen viimeisen kahden päivän ajalta, ei arkistosta. Se on tarkoitettu kysymykseen ”mitä sille asialle tapahtui”, ei tutkimukseen."
+            "body": "Tutustu-otsikon hakukuvake etsii viimeaikaisia otsikoita, noin kahden viime päivän ajalta, ei arkistosta. Se on tarkoitettu kysymykseen \"mitä sillä asialla tapahtui\", ei tutkimukseen."
           },
           "hide-a-chip": {
             "headline": "Liian monta maata",
-            "body": "Paina pitkään sivun nimeä ja napauta maan kohdalla x-merkkiä piilottaaksesi sen sivun. Jos maa tulee yhdestä paikoistasi, paikka pysyy profiilissasi ja vain sivu poistuu.",
-            "ask": "Miten poistan maan sivun Maailmasta?"
+            "body": "Paina pitkään mitä tahansa valintaa ja napauta maan kohdalla olevaa x-merkkiä poistaaksesi sen sivun. Jos maa tulee yhdestä paikoistasi, paikka säilyy profiilissasi ja vain sivu poistuu.",
+            "ask": "Miten poistan maan sivun Tutustu-osiosta?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Missä lähteet ovat",
             "body": "Yksi näkymä kaikille valitsemillesi julkaisuille.",
             "steps": {
-              "0": "Sinä-välilehti, sitten Lähteet.",
+              "0": "Sinulle-osiossa, sitten Profiili, sitten Julkaisut.",
               "1": "\"Ei suosittu\" artikkelin ••• valikosta tulee voimaan heti, Kumoa-painikkeen kanssa, ja julkaisu näkyy sen jälkeen kohdassa Lähteet."
             },
             "ask": "Mistä hallitsen, mitä lähteitä näen?"
@@ -2475,7 +2495,7 @@
             "headline": "Missä kytkimet ovat",
             "body": "Muutaman napautuksen päässä mistä tahansa sovelluksessa.",
             "steps": {
-              "0": "Sinä-välilehti, sitten Asetukset.",
+              "0": "Asetukset-välilehti.",
               "1": "Mera-protokolla."
             },
             "ask": "Missä Mera-protokollan näkymä on?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Uusimmat",
     "noLatest": "Tältä lähteeltä ei ole tuoreita artikkeleita.",
-    "noTopHeadlines": "Tällä hetkellä tältä lähteeltä ei ole päauutisia. Kokeile Uusimmat-välilehteä.",
+    "noTopHeadlines": "Tästä lähteestä ei ole tällä hetkellä otsikoita. Kokeile Uusimmat-välilehteä.",
     "notFound": "Meillä ei ole vielä lisätietoja tästä lähteestä.",
     "offlineHint": "Yhdistä nähdäksesi kaikki tiedot",
     "loadError": "Tietojen lataaminen epäonnistui",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Piilottaa sen jutut syötteestäsi",
     "includedWith": "Mukana maassa {{country}}",
     "includedWithA11y": "Suosittu, mukana maassa {{country}}",
-    "includedWithHelp": "Mukana maassa {{country}}. Voit muuttaa tätä poistamalla maan {{country}} kohdasta Lähteet.",
+    "includedWithHelp": "Mukana maan {{country}} kautta. Voit muuttaa tätä poistamalla sen Julkaisut-kohdasta.",
     "readingScore": "Puhelimen lukupisteet {{score}}/100",
     "readingScoreA11y": "Puhelimen lukupisteet {{score}} sadasta",
-    "readingScoreHint": "Avaa raportin sivustolla mera.news englanniksi."
+    "readingScoreHint": "Avaa raportin sivustolla mera.news englanniksi.",
+    "noPreference": "Ei mieltymystä",
+    "prefA11y": "Mieltymyksesi julkaisulle {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Ponnahdusikkunat",
+      "ads": "Mainokset",
+      "paywall": "Maksumuuri",
+      "structure": "Sivurakenne",
+      "translation": "Käännös",
+      "a11y": "{{criterion}}, {{score}} sadasta",
+      "fullReport": "Koko raportti osoitteessa mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Jutut",
       "saved": "Tallennetut",
-      "stats": "Toiminta"
+      "stats": "Toiminta",
+      "inbox": "Saapuneet"
     },
     "rearrangeA11y": "Järjestä {{tab}}-sivut uudelleen",
     "pillA11y": "{{label}}, {{index}} / {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Mera lukee sillä aikaa",
     "world1": "Katso, mitä maailmassa tapahtuu juuri nyt",
     "world2": "Tämän hetken suurimmat jutut, samat kaikille",
-    "country1": "Tämän päivän pääuutiset maassa {{country}}",
+    "country1": "Tämän päivän otsikot: {{country}}",
     "country2": "Maan {{country}} suurimmat jutut juuri nyt",
     "saved1": "Avaa myöhempää varten tallentamasi juttu",
     "saved2": "Lue myöhemmäksi tallentamasi",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Faktat",
       "places": "Paikat",
-      "sources": "Lähteet",
+      "sources": "Julkaisut",
       "viewAll": "Näytä kaikki {{count}}",
       "factsEmpty": "Ei vielä mitään. Kerro Meralle elämästäsi, niin se näkyy täällä.",
       "placesEmpty": "Ei vielä paikkoja",
       "addCity": "Lisää kaupunki",
-      "sourcesEmpty": "Ei muokattuja. Mera kohtelee kaikkia lähteitä samalla tavalla.",
+      "sourcesEmpty": "Ei säädettyjä. Mera kohtelee kaikkia julkaisuja samalla tavalla.",
       "adjusted_one": "{{count}} muokattu",
       "adjusted_other": "{{count}} muokattua",
       "changes": "Muutokset profiiliisi",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} aihetta"
     },
     "sources": {
-      "title": "Lähteet",
+      "title": "Julkaisut",
       "find": "Etsi julkaisija tai maa",
       "footnote": "Napauta vaihtaaksesi. Artikkelin ••• valikon ”Ei suosittu” päätyy myös tänne.",
       "empty": "Et ole vielä valinnut lähteitä. Hae julkaisija, jotta voit suosia sitä tai piilottaa sen syötteestäsi. Artikkelin ••• valikon ”Ei suosittu” päätyy myös tänne.",
       "countryCleared": "{{country}} ei ole enää suosittu",
       "saveError": "Tallentaminen ei onnistunut. Yritä uudelleen.",
       "addedFromLink": "Lisätty suosittuihin lähteisiin",
-      "addFromLinkFailed": "Julkaisijan lisääminen ei onnistunut. Etsi se sen sijaan Lähteistä."
+      "addFromLinkFailed": "Julkaisua ei voitu lisätä. Etsi se Julkaisut-kohdasta.",
+      "filterEmpty": "Ei vielä mitään."
     },
     "settings": {
       "yourPlan": "Tilauksesi",
@@ -3101,7 +3134,7 @@
       "backupOff": "Varmuuskopiointi pois päältä",
       "backupOn": "Varmuuskopiointi päällä",
       "developer": "Kehittäjä",
-      "developerHint": "Näyttää havainnoitavuuden ja koontiversion versiorivillä.",
+      "developerHint": "Näyttää lukuhistorian viennin ja koontiversion versiorivillä.",
       "developerMode": "Kehittäjätila",
       "developerOn": "Kehittäjätila päällä",
       "groupGeneral": "Yleiset",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Käännä sivut",
       "translateDeviceNote": "Käännökset tällä puhelimella voivat olla vähemmän tarkkoja.",
       "translateBest": "Paras laatu",
-      "translateBestOnPhoneA11y": "Paras laatu, käyttää Tässä puhelimessa, avautuu Mera-protokolla"
+      "translateBestOnPhoneA11y": "Paras laatu, käyttää Tässä puhelimessa, avautuu Mera-protokolla",
+      "sitesTitle": "Sivustot",
+      "siteKept": "Kirjautumiset säilytetty"
     },
     "lang": {
       "title": "Näytä tämä sivu kielellä",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} on valmis",
     "allReady": "Kaikki kielet ovat valmiina",
     "failed": "Kielen {{language}} lataus epäonnistui"
+  },
+  "sheets": {
+    "addAnother": "Lisää toinen",
+    "following": "Seuraat juttua {{story}}"
   }
 }

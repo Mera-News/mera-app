@@ -561,7 +561,7 @@
     "publishers": "Pubblikaturi",
     "noPublishers": "Ebda pubblikatur għal dan il-pajjiż",
     "noArticlesFound": "Ma nstab l-ebda artikolu",
-    "topHeadlines": "L-aktar titoli",
+    "topHeadlines": "Titoli ewlenin",
     "badgeGovernment": "Sors governattiv",
     "badgeRegulator": "Aġenzija uffiċjali"
   },
@@ -630,6 +630,18 @@
       "shopping": "Xiri",
       "sports": "Sport",
       "travel_transportation": "Ivvjaġġar u trasport"
+    },
+    "setup": {
+      "sentence": "Naqra aħbarijiet minn {blank}",
+      "placeholder": "pubblikazzjoni jew pajjiż",
+      "field": "Pubblikazzjoni jew pajjiż"
+    },
+    "addPagesA11y": "Żid paġni ma' Explore",
+    "pageRemoved": "Tneħħa {{name}} minn Explore",
+    "subscribeAsk": {
+      "title": "Inti abbonat għal {{publisher}}?",
+      "yes": "Iva",
+      "no": "Le"
     }
   },
   "forYou": {
@@ -756,7 +768,9 @@
     "optionSpellingFixed": "{{phrase}}, bl-ortografija ikkoreġuta",
     "regenerateWithWeb": "Ġeneraw mill-ġdid bit-tfittxija fuq il-web",
     "regenerateLoading": "Qed infittex għal għażliet ġodda fuq il-web",
-    "regenerateDone": "L-għażliet ġew aġġornati mill-web"
+    "regenerateDone": "L-għażliet ġew aġġornati mill-web",
+    "trendingNow": "Popolari issa",
+    "followStoryA11y": "Segwi {{story}}"
   },
   "notificationCenter": {
     "title": "Notifiki",
@@ -1125,7 +1139,13 @@
     "meterLine": "Mera tuża {{used}}. {{free}} liberi fuq dan it-telefon.",
     "meterUsedOnly": "Mera tuża {{used}}.",
     "meterDatabase": "Artikoli u profil",
-    "meterBackup": "Kopja ta' backup"
+    "meterBackup": "Kopja ta' backup",
+    "onPhoneHint": "Id-data mhux ipproċessata li tibni l-feed tiegħek",
+    "clearFeedCacheTitle": "Ħassar il-cache tal-feed",
+    "clearFeedCacheHint": "Artikoli, punteġġi u noti mniżżla. Mera jiġborhom u jerġa' jagħtihom punteġġ.",
+    "clearFeedCacheBody": "Dan iħassar kull artikolu, punteġġ u nota mniżżla minn dan it-telefon, imbagħad iġib u jagħti punteġġ lill-aħbarijiet tiegħek mill-ġdid. Il-fatti u s-suġġetti tiegħek jibqgħu.",
+    "feedCacheClearedTitle": "Il-cache tal-feed ġiet imħassra",
+    "feedCacheClearedBody": "Mera qed iġib u jagħti punteġġ lill-aħbarijiet tiegħek mill-ġdid."
   },
   "backup": {
     "title": "Backup",
@@ -1509,11 +1529,11 @@
     "genericError": "Ma setgħux jintbagħtu l-feedback minħabba żball mhux mistenni."
   },
   "observability": {
-    "title": "Osservabbiltà",
+    "title": "X'hemm fuq dan it-telefon",
     "noteTitle": "Id-dejta tiegħek, fuq l-apparat tiegħek",
     "noteBody": "Din l-iskrin taqra direttament id-database ta' Mera fuq l-apparat. Hija d-dejta li tibni l-feed tiegħek, murija hawn għall-viżibbiltà u għat-tfittxija ta' problemi. Is-servers ta' Mera ma jaħżnux il-fatti tiegħek, l-istorja tal-qari tiegħek, u lanqas is-suġġerimenti mibnija minnhom.",
     "noteExceptions": "Eċċezzjonijiet: il-profil tal-kont tiegħek (login, pjan, notifiki, lingwa) jiġi sinkronizzat mal-kont tiegħek f'Mera, it-tweġibiet li tibgħat lit-tim ta' Mera jinżammu magħhom, u meta l-AI fuq il-cloud tkun imxegħla, il-fatti tiegħek jiġu kriptati fuq dan l-apparat qabel ma jintbagħtu għall-iscoring u l-verifiki tas-suġġetti.",
-    "noteFooter": "Il-valuri hawn huma mhux ipproċessati u dijanjostiċi. Ringieli tal-feed jitneħħew waħedhom wara 48 siegħa. Tista' tħassar il-fatti tiegħek, il-cache tal-feed u l-istorja tal-wiri mill-Immaniġġjar tad-Dejta.",
+    "noteFooter": "Il-valuri hawn huma mhux ipproċessati u dijanjostiċi. Ringieli tal-feed jitnaddfu waħedhom wara 48 siegħa. Tista' tħassar il-fatti tiegħek, il-cache tal-feed u l-istorja tal-wiri f'Id-data tiegħek.",
     "articles": "Artikli",
     "relevant": "Rilevanti",
     "unscored": "Mhux iggradati",
@@ -1930,7 +1950,7 @@
     "cardExemptLabel": "Iffiltrajt \"{{filter}}\". Qed nurih għax hija aħbar kbira"
   },
   "headlineDepth": {
-    "title": "L-aħbarijiet ewlenin",
+    "title": "Titoli",
     "subtitle": "Kemm jaqra Mera għalik",
     "intro": "Mera taqra l-akbar stejjer f'kull sezzjoni, u mbagħad tagħżel dawk li jimpurtaw għalik. Żid sezzjoni biex tara aktar, jew naqqasha biex tibqa' aktar kompatta.",
     "worldwide": "Madwar id-dinja",
@@ -2138,7 +2158,7 @@
             "steps": {
               "0": "Titkellem ma' Mera u hija tisma' għall-affarijiet li jibqgħu.",
               "1": "Tgħidha b'mod dirett: \"Mort togħdija f'Lisbona.\"",
-              "2": "Iżżid jew tneħħi huma stess fuq it-tab Inti."
+              "2": "Inti tzidhom jew tneħħihom innifsek f'For you, fil-paġna tal-Profil."
             }
           },
           "to-topics": {
@@ -2163,7 +2183,7 @@
           },
           "importance": {
             "headline": "Xi fatti huma aktar importanti minn oħrajn",
-            "body": "Fit-tab You, iftaħ il-fatti tiegħek u ittappja kwalunkwe ħaġa li Mera taf dwarek biex tissettja l-Livell tal-feed tagħha, tikteb-ha mill-ġdid, jew tneħħiha. Tnaqqas l-importanza ta' xi ħaġa huwa aktar ġentili milli tħassarha, u normalment huwa l-ewwel pass aħjar.",
+            "body": "F'For you, iftaħ il-Profil, imbagħad il-fatti tiegħek, u agħfas kull ħaġa li Mera jaf dwarek biex tagħżel il-livell tagħha fil-feed, tikteb-ha mill-ġdid, jew tneħħiha. Li tnaqqas xi ħaġa huwa aktar ġentili milli tħassarha, u ġeneralment huwa l-aħjar pass l-ewwel.",
             "ask": "Kif nibdel kemm hu importanti wieħed mill-fatti tiegħi?"
           },
           "your-profile": {
@@ -2405,12 +2425,12 @@
         }
       },
       "explore": {
-        "title": "Dinja",
+        "title": "Explore",
         "subtitle": "L-istess aħbarijiet li jirċievu kulħadd.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "B'mod deliberat mhux dwarek",
-            "body": "Dinja hija l-uniku post fejn Mera ma tużax il-profil tiegħek. Xejn hawn ma jiġi mqassam għalik, m'hemm l-ebda raġunijiet, u xejn ma jitgħallem minn dak li tiftaħ hawn. Dak biss li qed tippromwovi l-kmamar tal-aħbarijiet ta' kull pajjiż. Il-pubblikazzjoni murija għal kull storja, u l-ordni, jiddependu fuq il-lingua tiegħek u l-punteġġ tal-qari.",
+            "body": "Explore hija l-uniku post fejn Mera ma tuża l-profil tiegħek. Hawn ebda ħaġa ma tiġi pponteġġjata għalik, m'hemm l-ebda raġuni, u ma titgħallem xejn minn dak li tiftaħ hawn. Hija biss dak li l-kmamar tal-aħbarijiet ta' kull pajjiż qed jagħtu l-ewwel prijorità. Il-pubblikazzjoni murija għal kull storja, u l-ordni, jiddependu mil-lingwa tiegħek u mill-punteġġ tal-qari.",
             "ask": "Għaliex Dinja mhijiex personalizzata?"
           },
           "the-chips": {
@@ -2423,30 +2443,30 @@
           },
           "the-plus-chip": {
             "headline": "Iż-żieda ta' pajjiż",
-            "body": "Fejn iżżid pajjiż f'Dinja?",
+            "body": "Fejn iżżid pajjiż ma' Explore?",
             "choose": {
               "places": {
                 "label": "il-postijiet tiegħek",
-                "feedback": "Il-postijiet tiegħek iżidu l-pajjiżi tagħhom waħedhom. Għal kull pajjiż ieħor, agħfas u żomm isem ta' paġna fl-intestatura ta' Dinja."
+                "feedback": "Il-postijiet tiegħek iżidu l-pajjiżi tagħhom waħedhom. Għal kull pajjiż ieħor, agħfas + fl-aħħar tar-ringiela tal-chips."
               },
               "sources": {
-                "label": "Agħfas u żomm isem ta' paġna ta' Dinja",
-                "feedback": "Sew. Agħfas u żomm isem ta' paġna, imbagħad fittex il-pajjiż u żidu."
+                "label": "Il-+ fl-aħħar tar-ringiela tal-chips",
+                "feedback": "Sewwa. Agħfas +, ikteb il-pajjiż, imbagħad żidu u agħfas Done."
               },
               "settings": {
                 "label": "Is-settings",
-                "feedback": "Le. Is-settings huma paġna tat-tab Int, u l-pajjiżi ma jinsabux hemm."
+                "feedback": "Le. Settings huwa tab waħdu, u l-pajjiżi ma jinsabux hemm."
               }
             }
           },
           "search": {
             "headline": "Tfittix l-aħbarijiet",
-            "body": "L-ikona tat-tfittix fl-intestatura ta' Dinja tfittex fost l-aħbarijiet reċenti, madwar l-aħħar jumejn, mhux fl-arkivju. Hija għal \"x'ġara b'dik l-affari\", mhux għar-riċerka."
+            "body": "L-ikona tat-tfittxija fil-header ta' Explore tfittex fost l-aħbarijiet reċenti, bejn wieħed u ieħor l-aħħar jumejn, mhux fl-arkivju. Hija għal \"x'ġara b'dik l-ħaġa\", mhux għar-riċerka."
           },
           "hide-a-chip": {
             "headline": "Ħafna pajjiżi wisq",
-            "body": "Agħfas u żomm isem ta' paġna, imbagħad agħfas l-x fuq pajjiż biex taħbi l-paġna tiegħu. Jekk il-pajjiż ġej minn wieħed mill-postijiet tiegħek, il-post jibqa' fil-profil tiegħek u titneħħa biss il-paġna.",
-            "ask": "Kif nneħħi paġna ta' pajjiż minn Dinja?"
+            "body": "Agħfas u żomm kull chip, imbagħad agħfas l-x fuq pajjiż biex tneħħi l-paġna tiegħu. Jekk il-pajjiż ġej minn wieħed mill-postijiet tiegħek, il-post jibqa' fil-profil tiegħek u biss il-paġna titneħħa.",
+            "ask": "Kif neħħi paġna ta' pajjiż minn Explore?"
           }
         }
       },
@@ -2458,7 +2478,7 @@
             "headline": "Fejn jinsabu s-sorsi",
             "body": "Skrin wieħed għal kull pubblikazzjoni li għażilt.",
             "steps": {
-              "0": "It-tab Int, imbagħad Sorsi.",
+              "0": "F'For you, imbagħad Profile, imbagħad Pubblikazzjonijiet.",
               "1": "\"Mhux preferut\" fil-menu ••• ta' artikolu jidħol fis-seħħ minnufih, b'Annulla, u l-pubblikazzjoni tidher imbagħad fis-Sorsi."
             },
             "ask": "Fejn nimmaniġġja liema sorsi nara?"
@@ -2628,7 +2648,7 @@
             "headline": "Fejn jinsabu l-iswiċċijiet",
             "body": "Ftit ikklikkjar minn kull fejn fl-app.",
             "steps": {
-              "0": "It-tab You, imbagħad Settings.",
+              "0": "It-tab tal-Settings.",
               "1": "Mera Protocol."
             },
             "ask": "Fejn hu s-screen ta' Mera Protocol?"
@@ -3026,7 +3046,7 @@
   "publicationPage": {
     "latest": "L-aħħar",
     "noLatest": "Ma hemm l-ebda artikolu reċenti minn din is-sors.",
-    "noTopHeadlines": "Bħalissa m'hemm l-ebda titolu ewlieni minn din is-sors. Ipprova L-aħħar.",
+    "noTopHeadlines": "Għad m'hemm l-ebda titlu ewlieni minn din is-sors. Ipprova Latest.",
     "notFound": "Għadna ma għandniex aktar dettalji dwar din is-sors.",
     "offlineHint": "Ikkonnettja biex tara d-dettalji kollha",
     "loadError": "Id-dettalji ma nistgħux nitgħabbew",
@@ -3053,16 +3073,28 @@
     "notPreferHint": "Jaħbi l-artikli tiegħu mill-feed tiegħek",
     "includedWith": "Inkluż ma' {{country}}",
     "includedWithA11y": "Preferut, inkluż ma' {{country}}",
-    "includedWithHelp": "Inkluż ma' {{country}}. Biex tibdel dan, neħħi {{country}} fis-Sorsi.",
+    "includedWithHelp": "Inkluż ma' {{country}}. Biex tibdel dan, neħħi {{country}} fil-Pubblikazzjonijiet.",
     "readingScore": "Punteġġ tal-qari fuq it-telefon {{score}}/100",
     "readingScoreA11y": "Punteġġ tal-qari fuq it-telefon {{score}} minn 100",
-    "readingScoreHint": "Jiftaħ ir-rapport fuq mera.news, bl-Ingliż."
+    "readingScoreHint": "Jiftaħ ir-rapport fuq mera.news, bl-Ingliż.",
+    "noPreference": "L-ebda preferenza",
+    "prefA11y": "Il-preferenza tiegħek għal {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Popup",
+      "ads": "Riklami",
+      "paywall": "Paywall",
+      "structure": "Struttura tal-paġna",
+      "translation": "Traduzzjoni",
+      "a11y": "{{criterion}}, {{score}} minn 100",
+      "fullReport": "Rapport sħiħ fuq mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Stejjer",
       "saved": "Salvati",
-      "stats": "Attività"
+      "stats": "Attività",
+      "inbox": "Inbox"
     },
     "rearrangeA11y": "Irranġa l-paġni tal-{{tab}}",
     "pillA11y": "{{label}}, {{index}} minn {{count}}",
@@ -3086,7 +3118,7 @@
     "header": "Filwaqt li Mera jaqra",
     "world1": "Ara x qed jiġri fid-dinja issa",
     "world2": "L-akbar stejjer issa, l-istess għal kulħadd",
-    "country1": "L-aħjar titoli f'{{country}} illum",
+    "country1": "Aħbarijiet ewlenin f'{{country}} illum",
     "country2": "L-akbar stejjer f'{{country}} issa",
     "saved1": "Erġa' ibda minn artikolu li salvajt għal aktar tard",
     "saved2": "Aqra dak li żammejt għal aktar tard",
@@ -3287,12 +3319,12 @@
     "profile": {
       "facts": "Fatti",
       "places": "Postijiet",
-      "sources": "Sorsi",
+      "sources": "Pubblikazzjonijiet",
       "viewAll": "Ara l-{{count}} kollha",
       "factsEmpty": "Għad xejn. Għid lil Mera dwar ħajtek u jidher hawn.",
       "placesEmpty": "Għad m'hemm l-ebda post",
       "addCity": "Żid belt",
-      "sourcesEmpty": "Ma tbiddel xejn. Mera tittratta kull sors bl-istess mod.",
+      "sourcesEmpty": "Ebda waħda ma ġiet aġġustata. Mera jittratta kull pubblikazzjoni bl-istess mod.",
       "adjusted_one": "{{count}} mibdul",
       "adjusted_two": "{{count}} mibdula",
       "adjusted_few": "{{count}} mibdula",
@@ -3307,14 +3339,15 @@
       "topicCount_other": "{{count}} suġġetti"
     },
     "sources": {
-      "title": "Sorsi",
+      "title": "Pubblikazzjonijiet",
       "find": "Fittex pubblikazzjoni jew pajjiż",
       "footnote": "Ikklikkja waħda biex tibdilha. \"Mhux preferut\" fil-menu ••• ta' artikolu jidher hawn ukoll.",
       "empty": "Għadek ma għażilt l-ebda sors. Fittex pubblikazzjoni biex tippreferiha jew taħbiha mill-feed tiegħek. \"Mhux preferut\" fil-menu ••• ta' artikolu jidher hawn ukoll.",
       "countryCleared": "{{country}} m'għadhiex preferuta",
       "saveError": "Ma stajniex nisalvaw dan. Erġa' pprova.",
       "addedFromLink": "Miżjud mas-sorsi preferuti tiegħek",
-      "addFromLinkFailed": "Ma stajnix nżid din il-pubblikazzjoni. Fittixha fis-Sorsi minflok."
+      "addFromLinkFailed": "Ma stajniex nżidu dik il-pubblikazzjoni. Sibha fil-Pubblikazzjonijiet minflok.",
+      "filterEmpty": "Għadu xejn hawnhekk."
     },
     "settings": {
       "yourPlan": "Il-pjan tiegħek",
@@ -3323,7 +3356,7 @@
       "backupOff": "Backup mitfi",
       "backupOn": "Backup mixgħul",
       "developer": "Żviluppatur",
-      "developerHint": "Juri Observability u l-bini fil-linja tal-verżjoni.",
+      "developerHint": "Juri l-esportazzjoni tal-istorja tal-qari u l-build fil-linja tal-verżjoni.",
       "developerMode": "Modalità tal-iżviluppatur",
       "developerOn": "Modalità tal-iżviluppatur mixgħula",
       "groupGeneral": "Ġenerali",
@@ -3602,7 +3635,9 @@
       "translateTitle": "Ittraduċi paġni",
       "translateDeviceNote": "It-traduzzjonijiet fuq dan it-telefon jistgħu jkunu inqas preċiżi.",
       "translateBest": "L-aqwa kwalità",
-      "translateBestOnPhoneA11y": "L-aqwa kwalità, tuża Fuq dan it-telefon, tiftaħ Protokoll Mera"
+      "translateBestOnPhoneA11y": "L-aqwa kwalità, tuża Fuq dan it-telefon, tiftaħ Protokoll Mera",
+      "sitesTitle": "Siti",
+      "siteKept": "Id-dħul baqa' jinżamm"
     },
     "lang": {
       "title": "Uri din il-paġna bil-",
@@ -3657,5 +3692,9 @@
     "ready": "{{language}} lest",
     "allReady": "Il-lingwi kollha lesti",
     "failed": "{{language}} ma nizzlitx"
+  },
+  "sheets": {
+    "addAnother": "Żid ieħor",
+    "following": "Qed issegwi {{story}}"
   }
 }

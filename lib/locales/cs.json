@@ -536,7 +536,7 @@
     "publishers": "Vydavatelé",
     "noPublishers": "Pro tuto zemi nejsou žádní vydavatelé",
     "noArticlesFound": "Nebyly nalezeny žádné články",
-    "topHeadlines": "Hlavní zprávy",
+    "topHeadlines": "Titulky",
     "badgeGovernment": "Vládní zdroj",
     "badgeRegulator": "Oficiální úřad"
   },
@@ -604,6 +604,18 @@
       "shopping": "Nakupování",
       "sports": "Sport",
       "travel_transportation": "Cestování a doprava"
+    },
+    "setup": {
+      "sentence": "Zprávy čtu z {blank}",
+      "placeholder": "zdroje nebo země",
+      "field": "Zdroj nebo země"
+    },
+    "addPagesA11y": "Přidat stránky do Průzkumu",
+    "pageRemoved": "{{name}} byl odebrán z Průzkumu.",
+    "subscribeAsk": {
+      "title": "Předplácíte si {{publisher}}?",
+      "yes": "Ano",
+      "no": "Ne"
     }
   },
   "forYou": {
@@ -724,7 +736,9 @@
     "optionSpellingFixed": "{{phrase}}, s opraveným pravopisem",
     "regenerateWithWeb": "Vygenerovat znovu s hledáním na webu",
     "regenerateLoading": "Hledám na webu nové možnosti",
-    "regenerateDone": "Možnosti aktualizovány z webu"
+    "regenerateDone": "Možnosti aktualizovány z webu",
+    "trendingNow": "Právě populární",
+    "followStoryA11y": "Sledovat {{story}}"
   },
   "notificationCenter": {
     "title": "Oznámení",
@@ -1089,7 +1103,13 @@
     "meterLine": "Mera používá {{used}}. Na tomto telefonu je volných {{free}}.",
     "meterUsedOnly": "Mera používá {{used}}.",
     "meterDatabase": "Články a profil",
-    "meterBackup": "Záložní kopie"
+    "meterBackup": "Záložní kopie",
+    "onPhoneHint": "Surová data, ze kterých se skládá váš kanál",
+    "clearFeedCacheTitle": "Vymazat mezipaměť kanálu",
+    "clearFeedCacheHint": "Stažené články, hodnocení a poznámky. Mera je znovu stáhne a ohodnotí.",
+    "clearFeedCacheBody": "Tím se na tomto telefonu smažou všechny stažené články, hodnocení a poznámky. Potom Mera zprávy znovu stáhne a ohodnotí. Vaše fakta a témata zůstanou.",
+    "feedCacheClearedTitle": "Mezipaměť kanálu vymazána",
+    "feedCacheClearedBody": "Mera nyní stahuje a hodnotí vaše zprávy znovu."
   },
   "backup": {
     "title": "Záloha",
@@ -1470,11 +1490,11 @@
     "genericError": "Zpětnou vazbu nelze odeslat kvůli neočekávané chybě."
   },
   "observability": {
-    "title": "Pozorovatelnost",
+    "title": "Co je v tomto telefonu",
     "noteTitle": "Vaše data, ve vašem zařízení",
     "noteBody": "Tato obrazovka čte přímo databázi Mera uloženou v zařízení. Jsou to data, ze kterých se skládá váš zdroj, zobrazená pro přehled a ladění. Servery Mera neukládají vaše údaje, historii čtení ani návrhy z nich vytvořené.",
     "noteExceptions": "Výjimky: profil vašeho účtu (přihlášení, tarif, oznámení, jazyk) se synchronizuje s vaším účtem Mera, odpovědi, které pošlete týmu Mera, se k němu ukládají, a pokud je zapnutá cloudová AI, vaše údaje se před odesláním k hodnocení a kontrole témat na tomto zařízení zašifrují.",
-    "noteFooter": "Hodnoty zde jsou surové a diagnostické. Řádky zdroje se po 48 hodinách vymažou samy. Údaje, mezipaměť zdroje a historii prohlížení můžete smazat v části Spravovat data.",
+    "noteFooter": "Hodnoty zde jsou surové a diagnostické. Řádky kanálu se po 48 hodinách samy vymažou. Svá fakta, mezipaměť kanálu a historii prohlížení můžete smazat v sekci Vaše data.",
     "articles": "Články",
     "relevant": "Relevantní",
     "unscored": "Nehodnoceno",
@@ -1883,7 +1903,7 @@
     "cardExemptLabel": "Filtrovali jste „{{filter}}“, ale zobrazujeme to, protože jde o důležitou zprávu."
   },
   "headlineDepth": {
-    "title": "Hlavní titulky",
+    "title": "Titulky",
     "subtitle": "Kolik Mera čte pro vás",
     "intro": "Mera čte nejdůležitější zprávy v každé sekci a vybírá ty, na kterých vám záleží. Zvyšte sekci, abyste viděli víc, nebo ji snižte, pokud chcete mít přehled stručnější.",
     "worldwide": "Celosvětově",
@@ -2087,7 +2107,7 @@
             "steps": {
               "0": "Mluvíte s Mera a ona vyhledává trvalé informace.",
               "1": "Řekneš jí to přímo: „Přestěhoval jsem se do Lisabonu.“",
-              "2": "Můžete je sám přidat nebo odebrat na kartě Ty."
+              "2": "Přidáváte nebo odebíráte je sami v sekci Pro vás na stránce Profil."
             }
           },
           "to-topics": {
@@ -2112,7 +2132,7 @@
           },
           "importance": {
             "headline": "Některé fakty jsou důležitější než jiné",
-            "body": "V záložce Vy otevřete své fakty a klepnutím na cokoli, co Mera o vás ví, můžete nastavit jeho úroveň zdroje, upravit formulaci, nebo to odebrat. Ztlumit něco je jemnější než smazat, a obvykle je to lepší první krok.",
+            "body": "V sekci Pro vás otevřete Profil a potom svá fakta. Klepnutím na cokoli, co o vás Mera ví, nastavíte jeho úroveň v kanálu, přeformulujete to nebo to odstraníte. Vypnout něco je šetrnější než smazat, a obvykle je to lepší první krok.",
             "ask": "Jak změnit, jak důležitý je jeden z mých faktů?"
           },
           "your-profile": {
@@ -2354,12 +2374,12 @@
         }
       },
       "explore": {
-        "title": "Svět",
+        "title": "Průzkum",
         "subtitle": "Stejné titulky, jaké dostává každý.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Záměrně ne podle tebe",
-            "body": "Svět je jediné místo, kde Mera nepoužívá tvůj profil. Nic tu pro tebe nehodnotí, nejsou tu důvody a z toho, co tu otevřeš, se nic neučí. Jen to, čím jdou redakce jednotlivých zemí v čele. Zdroj zobrazený u každého příběhu i pořadí závisí na tvém jazyce a skóre čtení.",
+            "body": "Průzkum je jediné místo, kde Mera nepoužívá váš profil. Nic tady pro vás nehodnotí, neuvádí důvody a z toho, co tu otevřete, se nic neučí. Jen to, čím jsou v každé zemi zpravodajské redakce otevírány. Zdroj zobrazený u každé zprávy a pořadí závisí na vašem jazyce a čtenářském skóre.",
             "ask": "Proč Svět není personalizovaný?"
           },
           "the-chips": {
@@ -2372,30 +2392,30 @@
           },
           "the-plus-chip": {
             "headline": "Přidání země",
-            "body": "Kde přidáte zemi do Světa?",
+            "body": "Kde v Průzkumu přidáte zemi?",
             "choose": {
               "places": {
                 "label": "Tvoje místa",
-                "feedback": "Vaše místa přidají své země samy. Pro jakoukoli jinou zemi podržte prst na názvu stránky v záhlaví Světa."
+                "feedback": "Vaše místa přidají jejich země automaticky. Pro jakoukoli jinou zemi klepněte na + na konci řady štítků."
               },
               "sources": {
-                "label": "Dlouhé podržení názvu stránky Svět",
-                "feedback": "Správně. Podržte prst na názvu stránky, pak vyhledejte zemi a přidejte ji."
+                "label": "+ na konci řady štítků",
+                "feedback": "Správně. Klepněte na +, napište zemi, potom ji přidejte a klepněte na Hotovo."
               },
               "settings": {
                 "label": "Nastavení",
-                "feedback": "Ne. Nastavení je stránka karty Ty a země tam nejsou."
+                "feedback": "Ne. Nastavení je samostatná karta a země tam nejsou."
               }
             }
           },
           "search": {
             "headline": "Hledání ve zprávách",
-            "body": "Ikona hledání v záhlaví Světa prohledává nedávné titulky, zhruba posledních dva dny, ne archiv. Je určená na „co se stalo s tou věcí“, ne na výzkum."
+            "body": "Ikona hledání v záhlaví Průzkumu prohledává nedávné titulky, zhruba za poslední dva dny, ne archiv. Slouží k „co se stalo s tou věcí“, ne k výzkumu."
           },
           "hide-a-chip": {
             "headline": "Příliš mnoho zemí",
-            "body": "Podržte prst na názvu stránky a potom klepněte na křížek u země, aby se její stránka skryla. Pokud země pochází z jednoho z vašich míst, místo zůstane ve vašem profilu a zmizí jen stránka.",
-            "ask": "Jak odstraním stránku země ze Světa?"
+            "body": "Dlouze podržte libovolný štítek a potom klepněte na křížek u země, abyste odebrali její stránku. Pokud země pochází z jednoho z vašich míst, místo zůstane ve vašem profilu a odejde jen stránka.",
+            "ask": "Jak odstraním stránku země z Průzkumu?"
           }
         }
       },
@@ -2407,7 +2427,7 @@
             "headline": "Kde jsou zdroje",
             "body": "Jedna obrazovka pro každé vydavatelství, které jste vybral.",
             "steps": {
-              "0": "Karta Ty, potom Zdroje.",
+              "0": "Pro vás, potom Profil, potom Zdroje.",
               "1": "Volba „Nepreferovat“ v nabídce ••• u článku se projeví hned, s možností Zpět, a vydavatelství se pak ukáže v Zdrojích."
             },
             "ask": "Kde spravuji, které zdroje vidím?"
@@ -2577,7 +2597,7 @@
             "headline": "Kde jsou přepínače",
             "body": "Pár klepnutí odkudkoli v aplikaci.",
             "steps": {
-              "0": "Karta Ty, pak Nastavení.",
+              "0": "Karta Nastavení.",
               "1": "Mera Protocol."
             },
             "ask": "Kde je obrazovka Mera Protocol?"
@@ -2971,7 +2991,7 @@
   "publicationPage": {
     "latest": "Nejnovější",
     "noLatest": "Od tohoto zdroje zatím nejsou žádné nedávné články.",
-    "noTopHeadlines": "Od tohoto zdroje teď nejsou žádné hlavní titulky. Zkuste Nejnovější.",
+    "noTopHeadlines": "Od tohoto zdroje teď nejsou žádné titulky. Zkuste Nejnovější.",
     "notFound": "O tomto zdroji zatím nemáme další podrobnosti.",
     "offlineHint": "Připojte se a uvidíte všechny podrobnosti",
     "loadError": "Podrobnosti se nepodařilo načíst",
@@ -2997,16 +3017,28 @@
     "notPreferHint": "Skryje jeho články z vašeho kanálu",
     "includedWith": "Zahrnuto v {{country}}",
     "includedWithA11y": "Preferováno, zahrnuto v {{country}}",
-    "includedWithHelp": "Zahrnuto v {{country}}. Chcete-li to změnit, odeberte {{country}} v Zdrojích.",
+    "includedWithHelp": "Zahrnuto v {{country}}. Chcete-li to změnit, odeberte {{country}} v sekci Zdroje.",
     "readingScore": "Skóre čtení na telefonu {{score}}/100",
     "readingScoreA11y": "Skóre čtení na telefonu {{score}} ze 100",
-    "readingScoreHint": "Otevře přehled na mera.news, v angličtině."
+    "readingScoreHint": "Otevře přehled na mera.news, v angličtině.",
+    "noPreference": "Bez preference",
+    "prefA11y": "Vaše preference pro {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Vyskakovací okna",
+      "ads": "Reklamy",
+      "paywall": "Platební zeď",
+      "structure": "Struktura stránky",
+      "translation": "Překlad",
+      "a11y": "{{criterion}}, {{score}} z 100",
+      "fullReport": "Celá zpráva na mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Příběhy",
       "saved": "Uložené",
-      "stats": "Aktivita"
+      "stats": "Aktivita",
+      "inbox": "Doručené"
     },
     "rearrangeA11y": "Přeuspořádat stránky: {{tab}}",
     "pillA11y": "{{label}}, {{index}} z {{count}}",
@@ -3030,7 +3062,7 @@
     "header": "Zatímco Mera čte",
     "world1": "Podívejte se, co se právě děje ve světě",
     "world2": "Nejdůležitější zprávy právě teď, stejné pro všechny",
-    "country1": "Hlavní titulky v {{country}} dnes",
+    "country1": "Dnešní titulky v {{country}}",
     "country2": "Nejdůležitější zprávy v {{country}} právě teď",
     "saved1": "Vezměte si článek, který jste si uložili na později",
     "saved2": "Přečtěte si, co jste si nechali na později",
@@ -3220,7 +3252,7 @@
       "factsEmpty": "Zatím nic. Řekněte Mera něco o svém životě a zobrazí se to tady.",
       "placesEmpty": "Zatím žádná místa",
       "addCity": "Přidat město",
-      "sourcesEmpty": "Žádné nejsou upravené. Mera zachází se všemi zdroji stejně.",
+      "sourcesEmpty": "Žádné nejsou upraveny. Mera ke všem zdrojům přistupuje stejně.",
       "adjusted_one": "{{count}} upravený",
       "adjusted_few": "{{count}} upravené",
       "adjusted_many": "{{count}} upraveného",
@@ -3240,7 +3272,8 @@
       "countryCleared": "{{country}} už není preferována",
       "saveError": "Nepodařilo se uložit. Zkuste to znovu.",
       "addedFromLink": "Přidáno mezi preferované zdroje",
-      "addFromLinkFailed": "Tuto publikaci se nepodařilo přidat. Najděte ji místo toho v sekci Zdroje."
+      "addFromLinkFailed": "Tento zdroj se nepodařilo přidat. Najděte ho místo toho v sekci Zdroje.",
+      "filterEmpty": "Zatím tu nic není."
     },
     "settings": {
       "yourPlan": "Váš tarif",
@@ -3249,7 +3282,7 @@
       "backupOff": "Zálohování vypnuto",
       "backupOn": "Zálohování zapnuto",
       "developer": "Vývojář",
-      "developerHint": "Ve verzi zobrazí pozorovatelnost a sestavení.",
+      "developerHint": "Zobrazí export historie čtení a číslo sestavení na řádku verze.",
       "developerMode": "Režim pro vývojáře",
       "developerOn": "Režim pro vývojáře zapnut",
       "groupGeneral": "Obecné",
@@ -3528,7 +3561,9 @@
       "translateTitle": "Překládat stránky",
       "translateDeviceNote": "Překlady na tomto telefonu mohou být méně přesné.",
       "translateBest": "Nejlepší kvalita",
-      "translateBestOnPhoneA11y": "Nejlepší kvalita, používá V tomto telefonu, otevře Protokol Mera"
+      "translateBestOnPhoneA11y": "Nejlepší kvalita, používá V tomto telefonu, otevře Protokol Mera",
+      "sitesTitle": "Weby",
+      "siteKept": "Přihlášení ponechána"
     },
     "lang": {
       "title": "Zobrazit tuto stránku v",
@@ -3583,5 +3618,9 @@
     "ready": "{{language}} je připraven",
     "allReady": "Všechny jazyky jsou připravené",
     "failed": "{{language}} se nepodařilo stáhnout"
+  },
+  "sheets": {
+    "addAnother": "Přidat další",
+    "following": "Sledujete {{story}}"
   }
 }

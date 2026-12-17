@@ -486,7 +486,7 @@
     "publishers": "Uitgewers",
     "noPublishers": "Geen uitgewers vir hierdie land nie",
     "noArticlesFound": "Geen artikels gevind nie",
-    "topHeadlines": "Belangrikste opskrifte",
+    "topHeadlines": "Opskrifte",
     "badgeGovernment": "Regeringsbron",
     "badgeRegulator": "Amptelike agentskap"
   },
@@ -552,6 +552,18 @@
       "shopping": "Inkopies",
       "sports": "Sport",
       "travel_transportation": "Reis en vervoer"
+    },
+    "setup": {
+      "sentence": "Ek lees nuus uit {blank}",
+      "placeholder": "'n publikasie of land",
+      "field": "'n Publikasie of land"
+    },
+    "addPagesA11y": "Voeg bladsye by Verken",
+    "pageRemoved": "{{name}} is uit Verken verwyder",
+    "subscribeAsk": {
+      "title": "Is jy 'n intekenaar van {{publisher}}?",
+      "yes": "Ja",
+      "no": "Nee"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, met spelling reggestel",
     "regenerateWithWeb": "Genereer weer met websoektog",
     "regenerateLoading": "Soek die web vir nuwe opsies",
-    "regenerateDone": "Opsies van die web opgedateer"
+    "regenerateDone": "Opsies van die web opgedateer",
+    "trendingNow": "Tans gewild",
+    "followStoryA11y": "Volg {{story}}"
   },
   "notificationCenter": {
     "title": "Kennisgewings",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera gebruik {{used}}. {{free}} vry op hierdie foon.",
     "meterUsedOnly": "Mera gebruik {{used}}.",
     "meterDatabase": "Artikels en profiel",
-    "meterBackup": "Rugsteunkopie"
+    "meterBackup": "Rugsteunkopie",
+    "onPhoneHint": "Die rou data wat jou stroom bou",
+    "clearFeedCacheTitle": "Maak stroomkas leeg",
+    "clearFeedCacheHint": "Afgelaaide artikels, tellings en notas. Mera haal en tel hulle weer op.",
+    "clearFeedCacheBody": "Dit vee elke afgelaaide artikel, telling en nota op hierdie foon uit, en haal dan jou nuus weer op en tel dit. Jou feite en onderwerpe bly.",
+    "feedCacheClearedTitle": "Stroomkas leeggemaak",
+    "feedCacheClearedBody": "Mera haal en tel jou nuus weer op."
   },
   "backup": {
     "title": "Rugsteun",
@@ -1392,11 +1412,11 @@
     "genericError": "Kan nie terugvoer stuur nie weens 'n onverwagte fout."
   },
   "observability": {
-    "title": "Waarneembaarheid",
+    "title": "Wat op hierdie foon is",
     "noteTitle": "Jou data, op jou toestel",
     "noteBody": "Hierdie skerm lees Mera se databasis op die toestel direk. Dit is die data wat jou stroom bou, hier getoon vir sigbaarheid en foutopsporing. Mera se bedieners stoor nie jou feite, jou leesgeskiedenis of die voorstelle wat daaruit gebou word nie.",
     "noteExceptions": "Uitsonderings: jou rekeningprofiel (aanmelding, plan, kennisgewings, taal) word met jou Mera-rekening gesinkroniseer, antwoorde wat jy aan die Mera-span stuur, word saam daarmee bewaar, en wanneer wolk-KI aangeskakel is, word jou feite op hierdie toestel geënkripteer voordat dit gestuur word vir telling en onderwerpkontroles.",
-    "noteFooter": "Waardes hier is rou en diagnosties. Stroomrye maak hulself na 48 uur leeg. Jy kan jou feite, stroomkas en kykgeskiedenis onder Bestuur data uitvee.",
+    "noteFooter": "Waardes hier is rou en diagnosties. Stroomrye maak hulleself na 48 uur leeg. Jy kan jou feite, stroomkas en kykgeskiedenis onder Jou data uitvee.",
     "articles": "Artikels",
     "relevant": "Relevant",
     "unscored": "Nie gemeet nie",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Jy het \"{{filter}}\" gefilter. Dit word getoon omdat dit groot nuus is."
   },
   "headlineDepth": {
-    "title": "Topkoppe",
+    "title": "Opskrifte",
     "subtitle": "Hoeveel Mera vir jou lees",
     "intro": "Mera lees die grootste stories in elke afdeling, en kies dan die wat vir jou saak maak. Verhoog 'n afdeling om meer te sien, of verlaag dit om dinge kompak te hou.",
     "worldwide": "Wêreldwyd",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Jy praat met Mera en dit luister na die blywende dele.",
               "1": "Jy sê dit uitdruklik: \"Ek het na Lissabon getrek.\"",
-              "2": "Jy voeg dit by of verwyder dit self op die Jy-oortjie."
+              "2": "Jy voeg hulle self by of verwyder hulle in Vir jou, op die Profiel-bladsy."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Sommige feite is belangriker as ander",
-            "body": "Op die Jy-oortjie maak jy jou feite oop en tik op enigiets wat Mera oor jou weet om die Voerlvlak daarvan te stel, dit anders te formuleer, of dit te verwyder. Om iets af te skakel is sagter as om dit uit te vee, en gewoonlik die beter eerste stap.",
+            "body": "In Vir jou, maak Profiel oop, dan jou feite, en tik op enigiets wat Mera oor jou weet om die stroomvlak te stel, dit anders te formuleer, of dit te verwyder. Om iets af te skakel is sagter as om dit uit te vee, en gewoonlik die beter eerste stap.",
             "ask": "Hoe verander ek hoe belangrik een van my feite is?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Wêreld",
+        "title": "Verken",
         "subtitle": "Dieselfde hooflyne as almal anders kry.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Opsetlik nie oor jou nie",
-            "body": "Wêreld is die een plek waar Mera nie jou profiel gebruik nie. Niks hier word vir jou aangeslaan nie, daar is geen redes nie, en niks word geleer uit wat jy hier oopmaak nie. Net waarmee elke land se nuusredaksies oopmaak. Die publikasie wat by elke storie gewys word, en die volgorde, hang af van jou taal en die leesgetal.",
+            "body": "Verken is die een plek waar Mera nie jou profiel gebruik nie. Niks hier word vir jou gemeet nie, daar is geen redes nie, en niks word geleer uit wat jy hier oopmaak nie. Net waarmee elke land se nuusredaksies die pad aanvoer. Die publikasie wat by elke verhaal getoon word, en die volgorde, hang af van jou taal en die leesgetal.",
             "ask": "Waarom is Wêreld nie gepersonaliseer nie?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "'n Land byvoeg",
-            "body": "Waar voeg jy 'n land by Wêreld by?",
+            "body": "Waar voeg jy 'n land by Verken by?",
             "choose": {
               "places": {
                 "label": "Jou plekke",
-                "feedback": "Jou plekke voeg hul lande self by. Vir enige ander land, druk en hou 'n bladsynaam in die Wêreld-kopstuk."
+                "feedback": "Jou plekke voeg hul lande self by. Vir enige ander land, tik + aan die einde van die kenmerkrei."
               },
               "sources": {
-                "label": "'n Lang druk op 'n Wêreld-bladsynaam",
-                "feedback": "Reg. Druk en hou 'n bladsynaam, soek dan na die land en voeg dit by."
+                "label": "Die + aan die einde van die kenmerkrei",
+                "feedback": "Reg. Tik +, tik die land in, voeg dit dan by en tik Klaar."
               },
               "settings": {
                 "label": "Instellings",
-                "feedback": "Nee. Instellings is 'n bladsy van die Jy-oortjie, en lande is nie daar nie."
+                "feedback": "Nee. Instellings is sy eie oortjie, en lande is nie daar nie."
               }
             }
           },
           "search": {
             "headline": "Soek die nuus",
-            "body": "Die soekikoon in die Wêreld-kopstuk soek deur onlangse hooflyne, ongeveer die laaste twee dae, nie 'n argief nie. Dit is vir \"wat het met daardie ding gebeur\", nie vir navorsing nie."
+            "body": "Die soekikoon in die Verken-kop soek deur onlangse opskrifte, ongeveer die laaste twee dae, nie 'n argief nie. Dit is vir 'wat het met daardie ding gebeur', nie vir navorsing nie."
           },
           "hide-a-chip": {
             "headline": "Te veel lande",
-            "body": "Druk en hou 'n bladsynaam, tik dan die x op 'n land om sy bladsy weg te steek. As die land van een van jou plekke kom, bly die plek in jou profiel en gaan net die bladsy.",
-            "ask": "Hoe verwyder ek 'n landbladsy uit Wêreld?"
+            "body": "Druk en hou enige kenmerk, tik dan die x op 'n land om die bladsy te verwyder. As die land van een van jou plekke kom, bly die plek in jou profiel en gaan net die bladsy weg.",
+            "ask": "Hoe verwyder ek 'n landbladsy uit Verken?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Waar bronne woon",
             "body": "Een skerm vir elke publikasie wat jy gekies het.",
             "steps": {
-              "0": "Die Jy-oortjie, dan Bronne.",
+              "0": "Vir jou, dan Profiel, dan Publikasies.",
               "1": "\"Nie voorkeur\" in 'n artikel se ••• kieslys werk dadelik, met Ontdoen, en die publikasie wys dan in Bronne."
             },
             "ask": "Waar bestuur ek watter bronne ek sien?"
@@ -2475,7 +2495,7 @@
             "headline": "Waar die skakelaars is",
             "body": "'n Paar tikke vanaf enige plek in die app.",
             "steps": {
-              "0": "Die Jy-oortjie, dan Instellings.",
+              "0": "Die Instellings-oortjie.",
               "1": "Mera Protokol."
             },
             "ask": "Waar is die Mera Protokol-skerm?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Nuutste",
     "noLatest": "Geen onlangse artikels van hierdie bron nie.",
-    "noTopHeadlines": "Geen topkoppe van hierdie bron op die oomblik nie. Probeer Nuutste.",
+    "noTopHeadlines": "Geen opskrifte van hierdie bron nou nie. Probeer Nuutste.",
     "notFound": "Ons het nog nie meer besonderhede oor hierdie bron nie.",
     "offlineHint": "Koppel om volledige besonderhede te sien",
     "loadError": "Kon nie besonderhede laai nie",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Versteek die artikels in jou voer",
     "includedWith": "Ingesluit by {{country}}",
     "includedWithA11y": "Verkies, ingesluit by {{country}}",
-    "includedWithHelp": "Ingesluit by {{country}}. Om dit te verander, verwyder {{country}} in Bronne.",
+    "includedWithHelp": "Ingesluit by {{country}}. Om dit te verander, verwyder {{country}} onder Publikasies.",
     "readingScore": "Foon-leespunt {{score}}/100",
     "readingScoreA11y": "Foon-leespunt {{score}} uit 100",
-    "readingScoreHint": "Maak die verslag op mera.news oop, in Engels."
+    "readingScoreHint": "Maak die verslag op mera.news oop, in Engels.",
+    "noPreference": "Geen voorkeur nie",
+    "prefA11y": "Jou voorkeur vir {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Opspringvensters",
+      "ads": "Advertensies",
+      "paywall": "Betaalmuur",
+      "structure": "Bladsystruktuur",
+      "translation": "Vertaling",
+      "a11y": "{{criterion}}, {{score}} uit 100",
+      "fullReport": "Volledige verslag op mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Verhale",
       "saved": "Gestoor",
-      "stats": "Aktiwiteit"
+      "stats": "Aktiwiteit",
+      "inbox": "Inkassie"
     },
     "rearrangeA11y": "Rangskik {{tab}}-bladsye",
     "pillA11y": "{{label}}, {{index}} van {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Terwyl Mera lees",
     "world1": "Sien wat nou in die wêreld aan die gebeur is",
     "world2": "Die grootste verhale nou, dieselfde vir almal",
-    "country1": "Top-opskrifte in {{country}} vandag",
+    "country1": "Opskrifte in {{country}} vandag",
     "country2": "Die grootste verhale in {{country}} nou",
     "saved1": "Neem 'n artikel wat jy vir later gestoor het weer op",
     "saved2": "Lees wat jy vir later bewaar het",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Feite",
       "places": "Plekke",
-      "sources": "Bronne",
+      "sources": "Publikasies",
       "viewAll": "Bekyk alle {{count}}",
       "factsEmpty": "Nog niks. Vertel Mera van jou lewe en dit verskyn hier.",
       "placesEmpty": "Nog geen plekke nie",
       "addCity": "Voeg 'n stad by",
-      "sourcesEmpty": "Niks aangepas nie. Mera behandel elke bron gelyk.",
+      "sourcesEmpty": "Niks aangepas nie. Mera behandel elke publikasie gelyk.",
       "adjusted_one": "{{count}} aangepas",
       "adjusted_other": "{{count}} aangepas",
       "changes": "Veranderinge aan jou profiel",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} onderwerpe"
     },
     "sources": {
-      "title": "Bronne",
+      "title": "Publikasies",
       "find": "Soek 'n publikasie of land",
       "footnote": "Tik een om dit te verander. \"Nie voorkeur nie\" in 'n artikel se ••• -kieslys verskyn hier ook.",
       "empty": "Jy het nog geen bronne gekies nie. Soek 'n publikasie om dit te verkies of uit jou stroom te versteek. \"Nie voorkeur nie\" in 'n artikel se ••• -kieslys verskyn hier ook.",
       "countryCleared": "{{country}} word nie meer verkies nie",
       "saveError": "Kon nie dit stoor nie. Probeer weer.",
       "addedFromLink": "Bygevoeg by jou voorkeurbronne",
-      "addFromLinkFailed": "Kon nie daardie publikasie byvoeg nie. Soek dit eerder onder Bronne."
+      "addFromLinkFailed": "Kon nie daardie publikasie byvoeg nie. Soek dit eerder onder Publikasies.",
+      "filterEmpty": "Niks hier nog nie."
     },
     "settings": {
       "yourPlan": "Jou plan",
@@ -3101,7 +3134,7 @@
       "backupOff": "Rugsteun af",
       "backupOn": "Rugsteun aan",
       "developer": "Ontwikkelaar",
-      "developerHint": "Wys Waarneembaarheid en die bou in die weergawereël.",
+      "developerHint": "Wys die leesgeskiedenis-uitvoer en die bou in die weergawe-reël.",
       "developerMode": "Ontwikkelaarmodus",
       "developerOn": "Ontwikkelaarmodus aan",
       "groupGeneral": "Algemeen",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Vertaal bladsye",
       "translateDeviceNote": "Vertalings op hierdie foon is dalk minder akkuraat.",
       "translateBest": "Beste gehalte",
-      "translateBestOnPhoneA11y": "Beste gehalte, gebruik Op hierdie foon, maak Mera Protokol oop"
+      "translateBestOnPhoneA11y": "Beste gehalte, gebruik Op hierdie foon, maak Mera Protokol oop",
+      "sitesTitle": "Webwerwe",
+      "siteKept": "Aanmeldings behou"
     },
     "lang": {
       "title": "Wys hierdie bladsy in",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} is gereed",
     "allReady": "Alle tale is gereed",
     "failed": "{{language}} kon nie afgelaai word nie"
+  },
+  "sheets": {
+    "addAnother": "Voeg nog een by",
+    "following": "Volg {{story}}"
   }
 }

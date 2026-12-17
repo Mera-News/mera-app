@@ -486,7 +486,7 @@
     "publishers": "Utgivare",
     "noPublishers": "Inga utgivare för det här landet",
     "noArticlesFound": "Inga artiklar hittades",
-    "topHeadlines": "Största rubrikerna",
+    "topHeadlines": "Rubriker",
     "badgeGovernment": "Statlig källa",
     "badgeRegulator": "Officiell myndighet"
   },
@@ -552,6 +552,18 @@
       "shopping": "Shopping",
       "sports": "Sport",
       "travel_transportation": "Resor och transport"
+    },
+    "setup": {
+      "sentence": "Jag läser nyheter från {blank}",
+      "placeholder": "en publikation eller ett land",
+      "field": "En publikation eller ett land"
+    },
+    "addPagesA11y": "Lägg till sidor i Utforska",
+    "pageRemoved": "Tog bort {{name}} från Utforska",
+    "subscribeAsk": {
+      "title": "Prenumererar du på {{publisher}}?",
+      "yes": "Ja",
+      "no": "Nej"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, med rättad stavning",
     "regenerateWithWeb": "Generera om med webbsökning",
     "regenerateLoading": "Söker på webben efter nya alternativ",
-    "regenerateDone": "Alternativen uppdaterades från webben"
+    "regenerateDone": "Alternativen uppdaterades från webben",
+    "trendingNow": "Trendar just nu",
+    "followStoryA11y": "Följ {{story}}"
   },
   "notificationCenter": {
     "title": "Notiser",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera använder {{used}}. {{free}} är ledigt på den här telefonen.",
     "meterUsedOnly": "Mera använder {{used}}.",
     "meterDatabase": "Artiklar och profil",
-    "meterBackup": "Säkerhetskopia"
+    "meterBackup": "Säkerhetskopia",
+    "onPhoneHint": "Rådatan som bygger ditt flöde",
+    "clearFeedCacheTitle": "Rensa flödescachen",
+    "clearFeedCacheHint": "Hämtade artiklar, poäng och anteckningar. Mera hämtar och poängsätter dem igen.",
+    "clearFeedCacheBody": "Det här tar bort alla hämtade artiklar, poäng och anteckningar på den här telefonen och hämtar sedan och poängsätter dina nyheter igen. Dina fakta och ämnen finns kvar.",
+    "feedCacheClearedTitle": "Flödescachen rensad",
+    "feedCacheClearedBody": "Mera hämtar och poängsätter dina nyheter igen."
   },
   "backup": {
     "title": "Säkerhetskopia",
@@ -1392,11 +1412,11 @@
     "genericError": "Det gick inte att skicka feedback på grund av ett oväntat fel."
   },
   "observability": {
-    "title": "Observabilitet",
+    "title": "Det här finns på telefonen",
     "noteTitle": "Dina data, på din enhet",
     "noteBody": "Den här skärmen läser Meras databas på enheten direkt. Det är datan som bygger ditt flöde, visad här för insyn och felsökning. Meras servrar lagrar inte dina fakta, din läshistorik eller förslagen som byggs av dem.",
     "noteExceptions": "Undantag: din kontoprofil (inloggning, abonnemang, aviseringar, språk) synkas till ditt Mera-konto, svar du skickar till Mera-teamet sparas där, och när molnbaserad AI är påslagen krypteras dina fakta på enheten innan de skickas för poängsättning och ämneskontroller.",
-    "noteFooter": "Värdena här är råa och diagnostiska. Flödesrader rensas automatiskt efter 48 timmar. Du kan radera dina fakta, flödescache och visningshistorik under Hantera data.",
+    "noteFooter": "Värdena här är råa och diagnostiska. Flödesrader rensas automatiskt efter 48 timmar. Du kan radera dina fakta, flödescachen och visningshistoriken under Dina data.",
     "articles": "Artiklar",
     "relevant": "Relevanta",
     "unscored": "Ej poängsatta",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Du filtrerade bort \"{{filter}}\". Vi visar den ändå eftersom det är en stor nyhet."
   },
   "headlineDepth": {
-    "title": "Toppnyheter",
+    "title": "Rubriker",
     "subtitle": "Hur många Mera läser för dig",
     "intro": "Mera läser de största nyheterna i varje avsnitt och väljer ut de som är viktiga för dig. Höj ett avsnitt för att se fler, eller sänk det för att hålla det kort.",
     "worldwide": "Världen",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Du pratar med Mera och den lyssnar efter det som varar.",
               "1": "Du säger det rakt ut: \"Jag flyttade till Lissabon.\"",
-              "2": "Du lägger till eller tar bort dem själv under fliken Du."
+              "2": "Du lägger till eller tar bort dem själv under För dig, på profilsidan."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Vissa fakta väger tyngre än andra",
-            "body": "I fliken Du öppnar du dina fakta och trycker på allt Mera vet om dig för att ställa in dess flödesnivå, skriva om det eller ta bort det. Att dra ner på något är mildare än att radera det, och brukar vara det bättre första steget.",
+            "body": "Under För dig öppnar du Profil och sedan dina fakta. Tryck på det Mera vet om dig för att ställa in dess nivå i flödet, skriva om det eller ta bort det. Att tona ner något är snällare än att radera det, och oftast det bättre första steget.",
             "ask": "Hur ändrar jag hur viktigt ett av mina fakta är?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Världen",
+        "title": "Utforska",
         "subtitle": "Samma rubriker som alla andra får.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Medvetet inte om dig",
-            "body": "Världen är den enda plats där Mera inte använder din profil. Inget här poängsätts för dig, det finns inga skäl, och inget lärs av vad du öppnar här. Bara vad varje lands redaktioner har som förstasida. Vilken publikation som visas för varje händelse, och ordningen, beror på ditt språk och läspoängen.",
+            "body": "Utforska är det enda stället där Mera inte använder din profil. Inget här poängsätts för dig, det finns inga skäl och inget lärs av vad du öppnar här. Bara vad varje lands redaktioner lyfter fram. Vilken publikation som visas för varje berättelse, och ordningen, beror på ditt språk och läspoängen.",
             "ask": "Varför är Världen inte personlig?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Lägga till ett land",
-            "body": "Var lägger du till ett land i Världen?",
+            "body": "Var lägger du till ett land i Utforska?",
             "choose": {
               "places": {
                 "label": "Dina platser",
-                "feedback": "Dina platser lägger till deras länder av sig själva. För alla andra länder håller du in ett sidnamn i Världens rubrik."
+                "feedback": "Dina platser lägger till deras länder på egen hand. För alla andra länder, tryck på + i slutet av raden med brickor."
               },
               "sources": {
-                "label": "Ett långt tryck på ett sidnamn i Världen",
-                "feedback": "Rätt. Håll in ett sidnamn, sök sedan efter landet och lägg till det."
+                "label": "Plustecknet i slutet av raden med brickor",
+                "feedback": "Rätt. Tryck på +, skriv in landet, lägg sedan till det och tryck på Klar."
               },
               "settings": {
                 "label": "Inställningar",
-                "feedback": "Nej. Inställningar är en sida under fliken Du, och länder finns inte där."
+                "feedback": "Nej. Inställningar är en egen flik, och länder finns inte där."
               }
             }
           },
           "search": {
             "headline": "Sök i nyheterna",
-            "body": "Sökikonen i Världens rubrik letar bland de senaste rubrikerna, ungefär de senaste två dagarna, inte i ett arkiv. Den är till för \"vad hände med den där grejen\", inte för research."
+            "body": "Sökikonen i Utforskas rubrik letar bland de senaste rubrikerna, ungefär de senaste två dagarna, inte i ett arkiv. Den är till för \"vad hände med den där grejen\", inte för research."
           },
           "hide-a-chip": {
             "headline": "För många länder",
-            "body": "Håll in ett sidnamn och tryck sedan på x vid ett land för att dölja dess sida. Om landet kommer från en av dina platser finns platsen kvar i din profil och bara sidan försvinner.",
-            "ask": "Hur tar jag bort en landssida från Världen?"
+            "body": "Tryck och håll in på en bricka, tryck sedan på x vid ett land för att ta bort dess sida. Om landet kommer från en av dina platser ligger platsen kvar i din profil och det är bara sidan som tas bort.",
+            "ask": "Hur tar jag bort en landssida från Utforska?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Var källorna finns",
             "body": "En skärm för varje publikation du valde.",
             "steps": {
-              "0": "Fliken Du, sedan Källor.",
+              "0": "För dig, sedan Profil, sedan Publikationer.",
               "1": "\"Inte prioriterad\" i en artikels meny ••• gäller direkt, med Ångra, och publikationen visas sedan i Källor."
             },
             "ask": "Var hanterar jag vilka källor jag ser?"
@@ -2475,7 +2495,7 @@
             "headline": "Var reglagen finns",
             "body": "Några tryck var som helst i appen.",
             "steps": {
-              "0": "Fliken Du, sedan Inställningar.",
+              "0": "Fliken Inställningar.",
               "1": "Mera-protokollen."
             },
             "ask": "Var finns skärmen för Mera-protokollen?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Senaste",
     "noLatest": "Inga nya artiklar från den här källan.",
-    "noTopHeadlines": "Inga huvudrubriker från den här källan just nu. Prova Senaste.",
+    "noTopHeadlines": "Inga rubriker från den här källan just nu. Prova Senaste.",
     "notFound": "Vi har inte mer information om den här källan ännu.",
     "offlineHint": "Anslut för att se all information",
     "loadError": "Det gick inte att ladda informationen",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Döljer dess artiklar i ditt flöde",
     "includedWith": "Ingår med {{country}}",
     "includedWithA11y": "Föredragen, ingår med {{country}}",
-    "includedWithHelp": "Ingår med {{country}}. Om du vill ändra detta, ta bort {{country}} under Källor.",
+    "includedWithHelp": "Ingår med {{country}}. För att ändra det, ta bort {{country}} under Publikationer.",
     "readingScore": "Läspoäng för telefon {{score}}/100",
     "readingScoreA11y": "Läspoäng för telefon {{score}} av 100",
-    "readingScoreHint": "Öppnar rapporten på mera.news, på engelska."
+    "readingScoreHint": "Öppnar rapporten på mera.news, på engelska.",
+    "noPreference": "Ingen preferens",
+    "prefA11y": "Din inställning för {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Popup-fönster",
+      "ads": "Annonser",
+      "paywall": "Betalvägg",
+      "structure": "Sidstruktur",
+      "translation": "Översättning",
+      "a11y": "{{criterion}}, {{score}} av 100",
+      "fullReport": "Hela rapporten på mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Berättelser",
       "saved": "Sparat",
-      "stats": "Aktivitet"
+      "stats": "Aktivitet",
+      "inbox": "Inkorg"
     },
     "rearrangeA11y": "Ordna om {{tab}}-sidor",
     "pillA11y": "{{label}}, {{index}} av {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Medan Mera läser",
     "world1": "Se vad som händer i världen just nu",
     "world2": "De största nyheterna just nu, desamma för alla",
-    "country1": "Dagens viktigaste rubriker i {{country}}",
+    "country1": "Rubriker i {{country}} idag",
     "country2": "De största nyheterna i {{country}} just nu",
     "saved1": "Plocka upp en artikel du sparade till senare",
     "saved2": "Läs det du sparade till senare",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Fakta",
       "places": "Platser",
-      "sources": "Källor",
+      "sources": "Publikationer",
       "viewAll": "Visa alla {{count}}",
       "factsEmpty": "Inget ännu. Berätta för Mera om ditt liv så visas det här.",
       "placesEmpty": "Inga platser ännu",
       "addCity": "Lägg till en stad",
-      "sourcesEmpty": "Inga justerade. Mera behandlar alla källor lika.",
+      "sourcesEmpty": "Inga justerade. Mera behandlar alla publikationer lika.",
       "adjusted_one": "{{count}} justerad",
       "adjusted_other": "{{count}} justerade",
       "changes": "Ändringar i din profil",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} ämnen"
     },
     "sources": {
-      "title": "Källor",
+      "title": "Publikationer",
       "find": "Hitta en publikation eller ett land",
       "footnote": "Tryck på en för att ändra den. \"Inte prioriterad\" i en artikels ••• meny hamnar här också.",
       "empty": "Du har inte valt några källor ännu. Sök efter en publikation för att prioritera den eller dölja den i ditt flöde. \"Inte prioriterad\" i en artikels ••• meny hamnar här också.",
       "countryCleared": "{{country}} är inte längre prioriterat",
       "saveError": "Det gick inte att spara. Försök igen.",
       "addedFromLink": "Tillagd bland dina prioriterade källor",
-      "addFromLinkFailed": "Det gick inte att lägga till publikationen. Hitta den under Källor i stället."
+      "addFromLinkFailed": "Det gick inte att lägga till publikationen. Hitta den under Publikationer i stället.",
+      "filterEmpty": "Inget här än."
     },
     "settings": {
       "yourPlan": "Din plan",
@@ -3101,7 +3134,7 @@
       "backupOff": "Säkerhetskopiering av",
       "backupOn": "Säkerhetskopiering på",
       "developer": "Utvecklare",
-      "developerHint": "Visar Diagnostik och bygget på versionsraden.",
+      "developerHint": "Visar exporten av läshistoriken och bygget på versionsraden.",
       "developerMode": "Utvecklarläge",
       "developerOn": "Utvecklarläge på",
       "groupGeneral": "Allmänt",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Översätt sidor",
       "translateDeviceNote": "Översättningar på den här telefonen kan vara mindre exakta.",
       "translateBest": "Bästa kvalitet",
-      "translateBestOnPhoneA11y": "Bästa kvalitet, använder På den här telefonen, öppnar Mera Protocol"
+      "translateBestOnPhoneA11y": "Bästa kvalitet, använder På den här telefonen, öppnar Mera Protocol",
+      "sitesTitle": "Webbplatser",
+      "siteKept": "Inloggningar sparade"
     },
     "lang": {
       "title": "Visa den här sidan på",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} är klart",
     "allReady": "Alla språk är klara",
     "failed": "{{language}} kunde inte laddas ner"
+  },
+  "sheets": {
+    "addAnother": "Lägg till en till",
+    "following": "Följer {{story}}"
   }
 }

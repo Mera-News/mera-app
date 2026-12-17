@@ -322,7 +322,7 @@
     "publishers": "Nhà xuất bản",
     "noPublishers": "Không có nhà xuất bản nào cho quốc gia này",
     "noArticlesFound": "Không tìm thấy bài viết nào",
-    "topHeadlines": "Tin nổi bật",
+    "topHeadlines": "Tiêu đề",
     "badgeGovernment": "Nguồn chính phủ",
     "badgeRegulator": "Cơ quan chính thức"
   },
@@ -646,7 +646,13 @@
     "meterLine": "Mera dùng {{used}}. {{free}} còn trống trên điện thoại này.",
     "meterUsedOnly": "Mera dùng {{used}}.",
     "meterDatabase": "Bài viết và hồ sơ",
-    "meterBackup": "Bản sao lưu"
+    "meterBackup": "Bản sao lưu",
+    "onPhoneHint": "Dữ liệu gốc tạo nên nguồn tin của bạn",
+    "clearFeedCacheTitle": "Xóa bộ nhớ đệm nguồn tin",
+    "clearFeedCacheHint": "Bài viết đã tải, điểm và ghi chú. Mera sẽ tải và chấm điểm lại.",
+    "clearFeedCacheBody": "Thao tác này xóa mọi bài viết, điểm và ghi chú đã tải trên điện thoại này, rồi tải và chấm điểm tin tức của bạn lại. Các thông tin và chủ đề của bạn vẫn được giữ.",
+    "feedCacheClearedTitle": "Đã xóa bộ nhớ đệm nguồn tin",
+    "feedCacheClearedBody": "Mera đang tải và chấm điểm tin tức của bạn lại."
   },
   "preferences": {
     "notifications": "Thông báo",
@@ -914,7 +920,7 @@
     "genericError": "Không thể gửi phản hồi do lỗi không mong muốn."
   },
   "observability": {
-    "title": "Quan sát",
+    "title": "Có gì trên điện thoại này",
     "articles": "Bài viết",
     "relevant": "Liên quan",
     "unscored": "Chưa chấm điểm",
@@ -941,7 +947,7 @@
     "pending": "{{count}} đang chờ",
     "noteBody": "Màn hình này đọc trực tiếp cơ sở dữ liệu trên thiết bị của Mera. Đây là dữ liệu xây dựng bảng tin của bạn, được hiển thị ở đây để kiểm tra và gỡ lỗi. Máy chủ của Mera không lưu trữ các dữ kiện, lịch sử đọc hay các gợi ý được tạo từ chúng.",
     "noteExceptions": "Ngoại lệ: hồ sơ tài khoản của bạn (đăng nhập, gói, thông báo, ngôn ngữ) được đồng bộ với tài khoản Mera của bạn, các câu trả lời bạn gửi cho đội ngũ Mera được lưu cùng với đó, và khi bật AI đám mây, các sự kiện của bạn được mã hóa trên thiết bị này trước khi được gửi đi để chấm điểm và kiểm tra chủ đề.",
-    "noteFooter": "Các giá trị ở đây là dữ liệu thô, dùng để chẩn đoán. Các hàng bảng tin tự xóa sau 48 giờ. Bạn có thể xóa dữ kiện, bộ nhớ đệm bảng tin và lịch sử xem trong Quản lý dữ liệu.",
+    "noteFooter": "Các giá trị ở đây là dữ liệu thô dùng để chẩn đoán. Các dòng nguồn tin tự xóa sau 48 giờ. Bạn có thể xóa thông tin, bộ nhớ đệm nguồn tin và lịch sử xem trong Dữ liệu của bạn.",
     "noteTitle": "Dữ liệu của bạn, trên thiết bị của bạn"
   },
   "tableDetail": {
@@ -1082,6 +1088,18 @@
       "shopping": "Mua sắm",
       "sports": "Thể thao",
       "travel_transportation": "Du lịch và giao thông"
+    },
+    "setup": {
+      "sentence": "Tôi đọc tin từ {blank}",
+      "placeholder": "một báo hoặc một quốc gia",
+      "field": "Một báo hoặc một quốc gia"
+    },
+    "addPagesA11y": "Thêm trang vào Khám phá",
+    "pageRemoved": "Đã xóa {{name}} khỏi Khám phá",
+    "subscribeAsk": {
+      "title": "Bạn có đăng ký {{publisher}} không?",
+      "yes": "Có",
+      "no": "Không"
     }
   },
   "forYou": {
@@ -1188,7 +1206,9 @@
     "addedToProfile": "Đã thêm vào hồ sơ của bạn",
     "regenerateWithWeb": "Tạo lại bằng tìm kiếm web",
     "regenerateLoading": "Đang tìm lựa chọn mới trên web",
-    "regenerateDone": "Đã cập nhật lựa chọn từ web"
+    "regenerateDone": "Đã cập nhật lựa chọn từ web",
+    "trendingNow": "Đang thịnh hành",
+    "followStoryA11y": "Theo dõi {{story}}"
   },
   "notificationCenter": {
     "title": "Thông báo",
@@ -1538,7 +1558,7 @@
     "cardExemptLabel": "Bạn đã lọc \"{{filter}}\". Vẫn hiển thị vì đó là tin tức lớn"
   },
   "headlineDepth": {
-    "title": "Tin nổi bật",
+    "title": "Tiêu đề",
     "subtitle": "Mera đọc bao nhiêu cho bạn",
     "intro": "Mera đọc những câu chuyện lớn nhất trong mỗi mục, rồi chọn ra những câu chuyện quan trọng với bạn. Tăng một mục để xem thêm, hoặc giảm để giữ mọi thứ gọn hơn.",
     "worldwide": "Toàn cầu",
@@ -1847,7 +1867,7 @@
             "steps": {
               "0": "Bạn nói chuyện với Mera và nó nghe những phần bền vững.",
               "1": "Bạn nói rõ ràng: 'Tôi chuyển đến Lisbon.'",
-              "2": "Bạn tự thêm hoặc xóa chúng trong tab Bạn."
+              "2": "Bạn tự thêm hoặc xóa chúng trong Dành cho bạn, ở trang Hồ sơ."
             }
           },
           "to-topics": {
@@ -1872,7 +1892,7 @@
           },
           "importance": {
             "headline": "Một số thông tin quan trọng hơn những thông tin khác",
-            "body": "Trong tab Bạn, mở các thông tin về bạn và chạm vào bất kỳ điều gì Mera biết để đặt Cấp độ nguồn tin, viết lại hoặc xóa nó. Giảm xuống nhẹ nhàng hơn xóa, và thường là cách thử đầu tiên tốt hơn.",
+            "body": "Trong Dành cho bạn, mở Hồ sơ, rồi đến các thông tin của bạn, và chạm vào điều gì Mera biết về bạn để đặt mức độ hiển thị trong nguồn tin, viết lại hoặc xóa. Giảm mức của một điều thì nhẹ nhàng hơn xóa, và thường là bước đầu tiên nên làm.",
             "ask": "Làm thế nào để tôi thay đổi mức độ quan trọng của một trong những thông tin của tôi?"
           },
           "your-profile": {
@@ -2115,12 +2135,12 @@
         }
       },
       "explore": {
-        "title": "Thế giới",
+        "title": "Khám phá",
         "subtitle": "Cùng các tiêu đề hàng đầu mà mọi người khác nhận được.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Cố ý không về bạn",
-            "body": "Thế giới là nơi duy nhất Mera không dùng hồ sơ của bạn. Không có gì ở đây được chấm điểm cho bạn, không có lý do nào, và không học gì từ những gì bạn mở ở đây. Chỉ là những tin mà tòa soạn mỗi quốc gia đang đặt lên hàng đầu. Tờ báo hiển thị cho mỗi tin, và thứ tự, phụ thuộc vào ngôn ngữ của bạn và điểm đọc trên điện thoại.",
+            "body": "Khám phá là nơi duy nhất Mera không dùng hồ sơ của bạn. Không có gì ở đây được chấm điểm cho bạn, không có lý do đi kèm, và không có gì được học từ những gì bạn mở ở đây. Chỉ là những gì các tòa soạn của mỗi quốc gia đang đưa lên đầu. Nguồn tin hiển thị cho mỗi câu chuyện, và thứ tự, phụ thuộc vào ngôn ngữ và điểm đọc của bạn.",
             "ask": "Vì sao Thế giới không được cá nhân hóa?"
           },
           "the-chips": {
@@ -2133,30 +2153,30 @@
           },
           "the-plus-chip": {
             "headline": "Thêm một quốc gia",
-            "body": "Bạn thêm quốc gia vào Thế giới ở đâu?",
+            "body": "Bạn thêm một quốc gia vào Khám phá ở đâu?",
             "choose": {
               "places": {
                 "label": "Những nơi của bạn",
-                "feedback": "Các địa điểm của bạn tự thêm quốc gia của chúng. Với quốc gia khác, hãy nhấn giữ tên một trang trong tiêu đề Thế giới."
+                "feedback": "Các địa điểm của bạn tự thêm quốc gia của chúng. Với quốc gia khác, chạm vào + ở cuối hàng thẻ."
               },
               "sources": {
-                "label": "Nhấn giữ tên một trang Thế giới",
-                "feedback": "Đúng vậy. Nhấn giữ tên một trang, rồi tìm quốc gia và thêm vào."
+                "label": "Dấu + ở cuối hàng thẻ",
+                "feedback": "Đúng rồi. Chạm vào +, nhập tên quốc gia, rồi thêm và chạm Xong."
               },
               "settings": {
                 "label": "Cài đặt",
-                "feedback": "Không phải. Cài đặt là một trang của tab Bạn và không có quốc gia ở đó."
+                "feedback": "Không. Cài đặt là một tab riêng, và quốc gia không nằm ở đó."
               }
             }
           },
           "search": {
             "headline": "Tìm kiếm tin tức",
-            "body": "Biểu tượng tìm kiếm ở đầu trang Thế giới tìm trong các tiêu đề gần đây, khoảng hai ngày qua, chứ không phải kho lưu trữ. Nó dùng để hỏi \"chuyện đó rồi ra sao\", không phải để nghiên cứu."
+            "body": "Biểu tượng tìm kiếm ở đầu trang Khám phá tìm trong các tiêu đề gần đây, khoảng hai ngày qua, chứ không phải kho lưu trữ. Nó dành cho \"chuyện gì đã xảy ra với điều đó\", không phải để nghiên cứu."
           },
           "hide-a-chip": {
             "headline": "Quá nhiều quốc gia",
-            "body": "Nhấn giữ tên một trang, rồi chạm vào dấu x trên một quốc gia để ẩn trang đó. Nếu quốc gia đến từ một trong các địa điểm của bạn, địa điểm vẫn ở trong hồ sơ và chỉ trang bị ẩn.",
-            "ask": "Làm sao để bỏ trang của một quốc gia khỏi Thế giới?"
+            "body": "Nhấn giữ bất kỳ thẻ nào, rồi chạm dấu x ở một quốc gia để xóa trang của nó. Nếu quốc gia đến từ một trong các địa điểm của bạn, địa điểm vẫn ở trong hồ sơ và chỉ trang bị xóa.",
+            "ask": "Làm sao để xóa trang một quốc gia khỏi Khám phá?"
           }
         }
       },
@@ -2168,7 +2188,7 @@
             "headline": "Nơi các nguồn sống",
             "body": "Một màn hình cho mọi nguồn bạn đã chọn.",
             "steps": {
-              "0": "Tab Bạn, rồi Nguồn.",
+              "0": "Dành cho bạn, rồi Hồ sơ, rồi Nguồn tin.",
               "1": "\"Không hiển thị\" trong menu ••• của bài viết có hiệu lực ngay, kèm nút Hoàn tác, và nguồn sau đó hiện trong Nguồn."
             },
             "ask": "Tôi quản lý những nguồn nào tôi thấy ở đâu?"
@@ -2338,7 +2358,7 @@
             "headline": "Nơi các công tắc",
             "body": "Chỉ vài lần chạm từ bất kỳ đâu trong ứng dụng.",
             "steps": {
-              "0": "Tab Bạn, rồi Cài đặt.",
+              "0": "Tab Cài đặt.",
               "1": "Mera Protocol."
             },
             "ask": "Mera Protocol ở đâu?"
@@ -2841,7 +2861,7 @@
   "publicationPage": {
     "latest": "Mới nhất",
     "noLatest": "Không có bài viết gần đây từ nguồn này.",
-    "noTopHeadlines": "Không có tin nổi bật từ nguồn này. Hãy thử tab Mới nhất.",
+    "noTopHeadlines": "Hiện chưa có tiêu đề nào từ nguồn này. Hãy thử Mới nhất.",
     "notFound": "Chúng tôi chưa có thêm thông tin về nguồn này.",
     "offlineHint": "Kết nối để xem toàn bộ chi tiết",
     "loadError": "Không thể tải chi tiết",
@@ -2865,16 +2885,28 @@
     "notPreferHint": "Ẩn các bài viết từ nguồn này khỏi Bảng tin của bạn",
     "includedWith": "Đã bao gồm trong {{country}}",
     "includedWithA11y": "Ưu tiên, đã bao gồm trong {{country}}",
-    "includedWithHelp": "Đã bao gồm trong {{country}}. Để thay đổi, hãy xóa {{country}} trong Nguồn.",
+    "includedWithHelp": "Đã bao gồm với {{country}}. Để thay đổi, hãy xóa {{country}} trong Nguồn tin.",
     "readingScore": "Điểm đọc trên điện thoại {{score}}/100",
     "readingScoreA11y": "Điểm đọc trên điện thoại {{score}} trên 100",
-    "readingScoreHint": "Mở báo cáo trên mera.news, bằng tiếng Anh."
+    "readingScoreHint": "Mở báo cáo trên mera.news, bằng tiếng Anh.",
+    "noPreference": "Không có tùy chọn",
+    "prefA11y": "Tùy chọn của bạn cho {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Cửa sổ bật lên",
+      "ads": "Quảng cáo",
+      "paywall": "Tường thu phí",
+      "structure": "Cấu trúc trang",
+      "translation": "Bản dịch",
+      "a11y": "{{criterion}}, {{score}} trên 100",
+      "fullReport": "Báo cáo đầy đủ trên mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Câu chuyện",
       "saved": "Đã lưu",
-      "stats": "Hoạt động"
+      "stats": "Hoạt động",
+      "inbox": "Hộp thư"
     },
     "rearrangeA11y": "Sắp xếp lại các trang của {{tab}}",
     "pillA11y": "{{label}}, {{index}} trên {{count}}",
@@ -2898,7 +2930,7 @@
     "header": "Trong lúc Mera đọc",
     "world1": "Xem thế giới đang có chuyện gì ngay lúc này",
     "world2": "Những tin lớn nhất hiện nay, ai cũng thấy giống nhau",
-    "country1": "Tin hàng đầu ở {{country}} hôm nay",
+    "country1": "Tiêu đề ở {{country}} hôm nay",
     "country2": "Những tin lớn nhất ở {{country}} hiện nay",
     "saved1": "Đọc tiếp bài báo bạn đã lưu để đọc sau",
     "saved2": "Đọc những gì bạn đã giữ lại để đọc sau",
@@ -3050,12 +3082,12 @@
     "profile": {
       "facts": "Thông tin",
       "places": "Địa điểm",
-      "sources": "Nguồn",
+      "sources": "Nguồn tin",
       "viewAll": "Xem tất cả {{count}}",
       "factsEmpty": "Chưa có gì. Kể cho Mera biết về cuộc sống của bạn và nó sẽ hiện ở đây.",
       "placesEmpty": "Chưa có địa điểm nào",
       "addCity": "Thêm một thành phố",
-      "sourcesEmpty": "Chưa điều chỉnh nguồn nào. Mera đối xử với mọi nguồn như nhau.",
+      "sourcesEmpty": "Chưa chỉnh gì. Mera xem mọi nguồn tin như nhau.",
       "adjusted_one": "{{count}} đã điều chỉnh",
       "adjusted_other": "{{count}} đã điều chỉnh",
       "changes": "Thay đổi đối với hồ sơ của bạn",
@@ -3064,14 +3096,15 @@
       "topicCount_other": "{{count}} chủ đề"
     },
     "sources": {
-      "title": "Nguồn",
+      "title": "Nguồn tin",
       "find": "Tìm một nguồn hoặc quốc gia",
       "footnote": "Chạm vào một nguồn để thay đổi. \"Không hiển thị\" trong menu ••• của bài viết cũng hiển thị ở đây.",
       "empty": "Bạn chưa chọn nguồn nào. Tìm một nguồn để đặt là Ưu tiên hoặc ẩn khỏi Bảng tin. \"Không hiển thị\" trong menu ••• của bài viết cũng hiển thị ở đây.",
       "countryCleared": "{{country}} không còn được ưu tiên",
       "saveError": "Không thể lưu. Hãy thử lại.",
       "addedFromLink": "Đã thêm vào các nguồn ưu tiên của bạn",
-      "addFromLinkFailed": "Không thể thêm ấn phẩm đó. Hãy tìm nó trong Nguồn."
+      "addFromLinkFailed": "Không thêm được nguồn tin đó. Hãy tìm trong Nguồn tin.",
+      "filterEmpty": "Chưa có gì ở đây."
     },
     "settings": {
       "yourPlan": "Gói của bạn",
@@ -3080,7 +3113,7 @@
       "backupOff": "Đã tắt sao lưu",
       "backupOn": "Đã bật sao lưu",
       "developer": "Nhà phát triển",
-      "developerHint": "Hiện Observability và bản dựng trong dòng phiên bản.",
+      "developerHint": "Hiển thị mục xuất lịch sử đọc và bản build trong dòng phiên bản.",
       "developerMode": "Chế độ nhà phát triển",
       "developerOn": "Chế độ nhà phát triển đang bật",
       "groupGeneral": "Chung",
@@ -3359,7 +3392,9 @@
       "translateTitle": "Dịch trang",
       "translateDeviceNote": "Bản dịch trên điện thoại này có thể kém chính xác hơn.",
       "translateBest": "Chất lượng tốt nhất",
-      "translateBestOnPhoneA11y": "Chất lượng tốt nhất, dùng Trên điện thoại này, mở Mera Protocol"
+      "translateBestOnPhoneA11y": "Chất lượng tốt nhất, dùng Trên điện thoại này, mở Mera Protocol",
+      "sitesTitle": "Trang web",
+      "siteKept": "Đã giữ đăng nhập"
     },
     "lang": {
       "title": "Hiển thị trang này bằng",
@@ -3414,5 +3449,9 @@
     "ready": "{{language}} đã sẵn sàng",
     "allReady": "Tất cả ngôn ngữ đã sẵn sàng",
     "failed": "Chưa tải xong {{language}}"
+  },
+  "sheets": {
+    "addAnother": "Thêm cái khác",
+    "following": "Đang theo dõi {{story}}"
   }
 }

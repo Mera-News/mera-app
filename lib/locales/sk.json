@@ -536,7 +536,7 @@
     "publishers": "Vydavatelia",
     "noPublishers": "Pre túto krajinu nie sú žiadni vydavatelia",
     "noArticlesFound": "Nenašli sa žiadne články",
-    "topHeadlines": "Hlavné správy",
+    "topHeadlines": "Titulky",
     "badgeGovernment": "Vládny zdroj",
     "badgeRegulator": "Oficiálna agentúra"
   },
@@ -604,6 +604,18 @@
       "shopping": "Nakupovanie",
       "sports": "Šport",
       "travel_transportation": "Cestovanie a doprava"
+    },
+    "setup": {
+      "sentence": "Čítam správy z {blank}",
+      "placeholder": "publikácia alebo krajina",
+      "field": "Publikácia alebo krajina"
+    },
+    "addPagesA11y": "Pridať stránky do Explore",
+    "pageRemoved": "{{name}} bol odstránený z Explore",
+    "subscribeAsk": {
+      "title": "Predplácate si {{publisher}}?",
+      "yes": "Áno",
+      "no": "Nie"
     }
   },
   "forYou": {
@@ -724,7 +736,9 @@
     "optionSpellingFixed": "{{phrase}}, s opraveným pravopisom",
     "regenerateWithWeb": "Vygenerovať znova s vyhľadávaním na webe",
     "regenerateLoading": "Hľadám na webe nové možnosti",
-    "regenerateDone": "Možnosti aktualizované z webu"
+    "regenerateDone": "Možnosti aktualizované z webu",
+    "trendingNow": "Teraz populárne",
+    "followStoryA11y": "Sledovať {{story}}"
   },
   "notificationCenter": {
     "title": "Upozornenia",
@@ -1089,7 +1103,13 @@
     "meterLine": "Mera využíva {{used}}. {{free}} voľných v tomto telefóne.",
     "meterUsedOnly": "Mera využíva {{used}}.",
     "meterDatabase": "Články a profil",
-    "meterBackup": "Záložná kópia"
+    "meterBackup": "Záložná kópia",
+    "onPhoneHint": "Surové údaje, z ktorých sa skladá váš kanál",
+    "clearFeedCacheTitle": "Vymazať vyrovnávaciu pamäť kanála",
+    "clearFeedCacheHint": "Stiahnuté články, hodnotenia a poznámky. Mera ich znova stiahne a ohodnotí.",
+    "clearFeedCacheBody": "Týmto sa v tomto telefóne vymažú všetky stiahnuté články, hodnotenia a poznámky a potom sa vaše správy znova stiahnu a ohodnotia. Vaše fakty a témy zostanú.",
+    "feedCacheClearedTitle": "Vyrovnávacia pamäť kanála vymazaná",
+    "feedCacheClearedBody": "Mera znova sťahuje a hodnotí vaše správy."
   },
   "backup": {
     "title": "Záloha",
@@ -1470,11 +1490,11 @@
     "genericError": "Spätnú väzbu sa nepodarilo odoslať kvôli neočakávanej chybe."
   },
   "observability": {
-    "title": "Monitorovanie",
+    "title": "Čo je v tomto telefóne",
     "noteTitle": "Tvoje údaje, v tvojom zariadení",
     "noteBody": "Táto obrazovka číta priamo databázu Mera v zariadení. Sú to údaje, z ktorých sa skladá váš kanál, zobrazené kvôli prehľadnosti a ladeniu. Servery Mera neukladajú vaše údaje, vašu históriu čítania ani odporúčania, ktoré z nich vznikajú.",
     "noteExceptions": "Výnimky: váš profil účtu (prihlásenie, tarif, upozornenia, jazyk) sa synchronizuje s vaším účtom Mera, odpovede, ktoré pošlete tímu Mera, sa uchovávajú spolu s ním a keď je zapnutá cloudová AI, vaše údaje sa pred odoslaním na hodnotenie a kontrolu tém zašifrujú v tomto zariadení.",
-    "noteFooter": "Hodnoty tu sú surové a slúžia na diagnostiku. Riadky kanála sa po 48 hodinách vymažú samy. Svoje údaje, vyrovnávaciu pamäť kanála a históriu zobrazovania môžete vymazať v Správe údajov.",
+    "noteFooter": "Hodnoty tu sú surové a diagnostické. Riadky kanála sa samy vymažú po 48 hodinách. Svoje fakty, vyrovnávaciu pamäť kanála a históriu prezerania môžete vymazať v časti Vaše údaje.",
     "articles": "Články",
     "relevant": "Relevantné",
     "unscored": "Nehodnotené",
@@ -1883,7 +1903,7 @@
     "cardExemptLabel": "Filtrovali ste \"{{filter}}\". Zobrazujeme to, lebo ide o významnú správu."
   },
   "headlineDepth": {
-    "title": "Hlavné správy",
+    "title": "Titulky",
     "subtitle": "Koľko Mera číta pre vás",
     "intro": "Mera číta najdôležitejšie správy v každej sekcii a vyberá tie, ktoré sú pre vás dôležité. Zvýšte sekciu, ak chcete vidieť viac, alebo ju znížte, ak chcete mať prehľad stručnejší.",
     "worldwide": "Celosvetovo",
@@ -2087,7 +2107,7 @@
             "steps": {
               "0": "Rozprávate sa s Mera a ona počúva trvalé informácie.",
               "1": "Poviete to priamo: „Presťahoval som sa do Lisabonu.“",
-              "2": "Pridávate ich alebo odstraňujete sami na karte Vy."
+              "2": "Pridávate ich alebo odstraňujete sami v Pre vás, na stránke Profil."
             }
           },
           "to-topics": {
@@ -2112,7 +2132,7 @@
           },
           "importance": {
             "headline": "Niektoré fakty sú dôležitejšie než iné",
-            "body": "Na karte Vy otvorte svoje fakty a klepnutím na čokoľvek, čo o vás Mera vie, nastavíte jeho úroveň kanála, prepíšete to alebo to odstránite. Zníženie váhy je jemnejšie ako vymazanie a zvyčajne je to lepší prvý krok.",
+            "body": "V Pre vás otvorte Profil a potom svoje fakty a klepnite na čokoľvek, čo o vás Mera vie, aby ste nastavili úroveň v kanáli, upravili znenie alebo to odstránili. Znížiť dôležitosť je jemnejšie ako odstrániť a zvyčajne je to lepší prvý krok.",
             "ask": "Ako zmením, aký dôležitý je jeden z mojich faktov?"
           },
           "your-profile": {
@@ -2354,12 +2374,12 @@
         }
       },
       "explore": {
-        "title": "Svet",
+        "title": "Explore",
         "subtitle": "Tie isté titulky, aké dostáva každý iný.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Úmyselne nie je o vás",
-            "body": "Svet je jediné miesto, kde Mera nepoužíva váš profil. Nič tu nie je pre vás hodnotené, nie sú tu žiadne dôvody a z toho, čo tu otvoríte, sa nič nevzdeláva. Iba to, čím sa otvárajú redakcie jednotlivých krajín. Zdroj zobrazený pri každom príbehu a poradie závisia od vášho jazyka a skóre čítania.",
+            "body": "Explore je jediné miesto, kde Mera nepoužíva váš profil. Nič tu nie je hodnotené pre vás, nie sú tu žiadne dôvody a z toho, čo tu otvoríte, sa nič nevzdeláva. Len to, čím sa v každej krajine otvárajú redakcie. Publikácia zobrazená pri každom príbehu a poradie závisia od vášho jazyka a skóre čítania.",
             "ask": "Prečo Svet nie je prispôsobený?"
           },
           "the-chips": {
@@ -2372,30 +2392,30 @@
           },
           "the-plus-chip": {
             "headline": "Pridanie krajiny",
-            "body": "Kde pridáte krajinu do Sveta?",
+            "body": "Kde pridáte krajinu do Explore?",
             "choose": {
               "places": {
                 "label": "Vaše miesta",
-                "feedback": "Vaše miesta pridávajú svoje krajiny samy. Pre ľubovoľnú inú krajinu podržte názov stránky v hlavičke Svet."
+                "feedback": "Vaše miesta pridávajú ich krajiny automaticky. Pre akúkoľvek inú krajinu klepnite na + na konci riadku štítkov."
               },
               "sources": {
-                "label": "Dlhé stlačenie názvu stránky Svet",
-                "feedback": "Správne. Podržte názov stránky, potom vyhľadajte krajinu a pridajte ju."
+                "label": "+ na konci riadku štítkov",
+                "feedback": "Správne. Klepnite na +, napíšte krajinu, potom ju pridajte a klepnite na Hotovo."
               },
               "settings": {
                 "label": "Nastavenia",
-                "feedback": "Nie. Nastavenia sú stránka karty Vy a krajiny tam nie sú."
+                "feedback": "Nie. Nastavenia sú samostatná karta a krajiny tam nie sú."
               }
             }
           },
           "search": {
             "headline": "Vyhľadávanie v správach",
-            "body": "Ikona hľadania v hlavičke Svet prehľadáva nedávne titulky, zhruba posledné dva dni, nie archív. Slúži na \"čo sa stalo s tou vecou\", nie na výskum."
+            "body": "Ikona hľadania v hlavičke Explore prehľadáva nedávne titulky, zhruba posledné dva dni, nie archív. Slúži na „čo sa stalo s tou vecou“, nie na výskum."
           },
           "hide-a-chip": {
             "headline": "Príliš veľa krajín",
-            "body": "Podržte názov stránky a potom ťuknite na x pri krajine, aby sa jej stránka skryla. Ak krajina pochádza z jedného z vašich miest, miesto zostane vo vašom profile a odíde len stránka.",
-            "ask": "Ako odstránim stránku krajiny zo Sveta?"
+            "body": "Podržte ľubovoľný štítok a potom klepnite na x pri krajine, aby ste odstránili jej stránku. Ak krajina pochádza z jedného z vašich miest, miesto zostane vo vašom profile a odíde iba stránka.",
+            "ask": "Ako odstránim stránku krajiny z Explore?"
           }
         }
       },
@@ -2407,7 +2427,7 @@
             "headline": "Kde sú zdroje",
             "body": "Jedna obrazovka pre každé vydavateľstvo, ktoré ste vybrali.",
             "steps": {
-              "0": "Karta Vy, potom Zdroje.",
+              "0": "Pre vás, potom Profil, potom Publikácie.",
               "1": "\"Nie je uprednostnené\" v ponuke ••• článku sa uplatní hneď, s možnosťou Späť, a vydavateľstvo sa potom zobrazí v Zdrojoch."
             },
             "ask": "Kde spravujem, ktoré zdroje vidím?"
@@ -2577,7 +2597,7 @@
             "headline": "Kde sú prepínače",
             "body": "Pár klepnutí odkiaľkoľvek v aplikácii.",
             "steps": {
-              "0": "Karta Ty, potom Nastavenia.",
+              "0": "Karta Nastavenia.",
               "1": "Mera Protokol."
             },
             "ask": "Kde je obrazovka Mera Protokol?"
@@ -2971,7 +2991,7 @@
   "publicationPage": {
     "latest": "Najnovšie",
     "noLatest": "Od tohto zdroja zatiaľ nie sú žiadne nedávne články.",
-    "noTopHeadlines": "Od tohto zdroja momentálne nie sú žiadne hlavné správy. Skúste Najnovšie.",
+    "noTopHeadlines": "Od tohto zdroja momentálne nie sú žiadne titulky. Skúste Najnovšie.",
     "notFound": "O tomto zdroji zatiaľ nemáme ďalšie podrobnosti.",
     "offlineHint": "Pripojte sa a zobrazte úplné podrobnosti",
     "loadError": "Podrobnosti sa nepodarilo načítať",
@@ -2997,16 +3017,28 @@
     "notPreferHint": "Skryje jeho články vo vašom kanáli",
     "includedWith": "Zahrnuté s {{country}}",
     "includedWithA11y": "Uprednostnené, zahrnuté s {{country}}",
-    "includedWithHelp": "Zahrnuté s {{country}}. Ak to chcete zmeniť, odstráňte {{country}} v časti Zdroje.",
+    "includedWithHelp": "Zahrnuté s {{country}}. Ak to chcete zmeniť, odstráňte {{country}} v Publikáciách.",
     "readingScore": "Skóre čítania na telefóne {{score}}/100",
     "readingScoreA11y": "Skóre čítania na telefóne {{score}} zo 100",
-    "readingScoreHint": "Otvorí správu na mera.news v angličtine."
+    "readingScoreHint": "Otvorí správu na mera.news v angličtine.",
+    "noPreference": "Bez preferencie",
+    "prefA11y": "Vaša preferencia pre {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Vyskakovacie okná",
+      "ads": "Reklamy",
+      "paywall": "Platobná brána",
+      "structure": "Štruktúra stránky",
+      "translation": "Preklad",
+      "a11y": "{{criterion}}, {{score}} zo 100",
+      "fullReport": "Celá správa na mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Príbehy",
       "saved": "Uložené",
-      "stats": "Aktivita"
+      "stats": "Aktivita",
+      "inbox": "Doručené"
     },
     "rearrangeA11y": "Zmeniť poradie stránok {{tab}}",
     "pillA11y": "{{label}}, {{index}} z {{count}}",
@@ -3030,7 +3062,7 @@
     "header": "Kým Mera číta",
     "world1": "Pozrite si, čo sa práve deje vo svete",
     "world2": "Najväčšie príbehy práve teraz, rovnaké pre všetkých",
-    "country1": "Hlavné správy v krajine {{country}} dnes",
+    "country1": "Titulky v {{country}} dnes",
     "country2": "Najväčšie príbehy v krajine {{country}} práve teraz",
     "saved1": "Vezmite si článok, ktorý ste si uložili na neskôr",
     "saved2": "Prečítajte si, čo ste si odložili",
@@ -3215,12 +3247,12 @@
     "profile": {
       "facts": "Fakty",
       "places": "Miesta",
-      "sources": "Zdroje",
+      "sources": "Publikácie",
       "viewAll": "Zobraziť všetkých {{count}}",
       "factsEmpty": "Zatiaľ nič. Povedzte Mera o svojom živote a zobrazí sa to tu.",
       "placesEmpty": "Zatiaľ žiadne miesta",
       "addCity": "Pridať mesto",
-      "sourcesEmpty": "Nič neupravené. Mera rovnako zaobchádza s každým zdrojom.",
+      "sourcesEmpty": "Nič nie je upravené. Mera zaobchádza so všetkými publikáciami rovnako.",
       "adjusted_one": "{{count}} upravený",
       "adjusted_few": "{{count}} upravené",
       "adjusted_many": "{{count}} upravených",
@@ -3233,14 +3265,15 @@
       "topicCount_other": "{{count}} tém"
     },
     "sources": {
-      "title": "Zdroje",
+      "title": "Publikácie",
       "find": "Nájsť vydavateľa alebo krajinu",
       "footnote": "Ťuknite na jeden, ak ho chcete zmeniť. \"Nie je preferovaný\" v ponuke ••• článku sa zobrazí aj tu.",
       "empty": "Zatiaľ ste si nevybrali žiadne zdroje. Vyhľadajte vydavateľa, aby ste ho uprednostnili alebo skryli z kanála. \"Nie je preferovaný\" v ponuke ••• článku sa zobrazí aj tu.",
       "countryCleared": "{{country}} už nie je preferovaná",
       "saveError": "Nepodarilo sa uložiť. Skúste to znova.",
       "addedFromLink": "Pridané k vašim preferovaným zdrojom",
-      "addFromLinkFailed": "Nepodarilo sa pridať tohto vydavateľa. Namiesto toho ho nájdite v Zdrojoch."
+      "addFromLinkFailed": "Túto publikáciu sa nepodarilo pridať. Nájdite ju namiesto toho v Publikáciách.",
+      "filterEmpty": "Zatiaľ tu nič nie je."
     },
     "settings": {
       "yourPlan": "Váš plán",
@@ -3249,7 +3282,7 @@
       "backupOff": "Zálohovanie vypnuté",
       "backupOn": "Zálohovanie zapnuté",
       "developer": "Vývojár",
-      "developerHint": "V riadku verzie zobrazuje pozorovateľnosť a zostavenie.",
+      "developerHint": "Zobrazuje export histórie čítania a zostavenie v riadku verzie.",
       "developerMode": "Režim vývojára",
       "developerOn": "Režim vývojára zapnutý",
       "groupGeneral": "Všeobecné",
@@ -3528,7 +3561,9 @@
       "translateTitle": "Prekladať stránky",
       "translateDeviceNote": "Preklady v tomto telefóne môžu byť menej presné.",
       "translateBest": "Najlepšia kvalita",
-      "translateBestOnPhoneA11y": "Najlepšia kvalita, používa V tomto telefóne, otvorí Mera protokol"
+      "translateBestOnPhoneA11y": "Najlepšia kvalita, používa V tomto telefóne, otvorí Mera protokol",
+      "sitesTitle": "Weby",
+      "siteKept": "Prihlásenia ponechané"
     },
     "lang": {
       "title": "Zobraziť túto stránku v jazyku",
@@ -3583,5 +3618,9 @@
     "ready": "{{language}} je pripravený",
     "allReady": "Všetky jazyky sú pripravené",
     "failed": "{{language}} sa nepodarilo stiahnuť"
+  },
+  "sheets": {
+    "addAnother": "Pridať ďalší",
+    "following": "Sledovanie: {{story}}"
   }
 }

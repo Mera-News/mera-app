@@ -561,7 +561,7 @@
     "publishers": "Foilsitheoirí",
     "noPublishers": "Níl foilsitheoirí don tír seo",
     "noArticlesFound": "Níor aimsíodh altanna",
-    "topHeadlines": "Príomhcheannlínte",
+    "topHeadlines": "Ceannlínte",
     "badgeGovernment": "Foinse rialtais",
     "badgeRegulator": "Gníomhaireacht oifigiúil"
   },
@@ -630,6 +630,18 @@
       "shopping": "Siopadóireacht",
       "sports": "Spóirt",
       "travel_transportation": "Taisteal agus iompar"
+    },
+    "setup": {
+      "sentence": "Léim nuacht ó {blank}",
+      "placeholder": "foilsitheoir nó tír",
+      "field": "Foilsitheoir nó tír"
+    },
+    "addPagesA11y": "Cuir leathanaigh le Explore",
+    "pageRemoved": "Bainte {{name}} as Explore",
+    "subscribeAsk": {
+      "title": "An bhfuil síntiúireacht agat ar {{publisher}}?",
+      "yes": "Tá",
+      "no": "Níl"
     }
   },
   "forYou": {
@@ -756,7 +768,9 @@
     "optionSpellingFixed": "{{phrase}}, leis an litriú ceartaithe",
     "regenerateWithWeb": "Athghin le cuardach gréasáin",
     "regenerateLoading": "Ag cuardach an ghréasáin le haghaidh roghanna nua",
-    "regenerateDone": "Roghanna nuashonraithe ón ngréasán"
+    "regenerateDone": "Roghanna nuashonraithe ón ngréasán",
+    "trendingNow": "Ag tarraingt aird anois",
+    "followStoryA11y": "Lean {{story}}"
   },
   "notificationCenter": {
     "title": "Fógraí",
@@ -1125,7 +1139,13 @@
     "meterLine": "Úsáideann Mera {{used}}. {{free}} saor ar an bhfón seo.",
     "meterUsedOnly": "Úsáideann Mera {{used}}.",
     "meterDatabase": "Alt agus próifíl",
-    "meterBackup": "Cóip chúltaca"
+    "meterBackup": "Cóip chúltaca",
+    "onPhoneHint": "Na sonraí amha a thógann do fhotha",
+    "clearFeedCacheTitle": "Glan taisce an fhotha",
+    "clearFeedCacheHint": "Altanna, scóir agus nótaí a íoslódáladh. Íoslódálfaidh agus scórálfaidh Mera arís iad.",
+    "clearFeedCacheBody": "Scriosfaidh sé gach alt, scór agus nóta a íoslódáladh ar an bhfón seo, agus ansin tiomsóidh Mera do nuacht arís agus scórálfaidh sé arís í. Fanfaidh do fíricí agus do thopaicí mar atá.",
+    "feedCacheClearedTitle": "Taisce an fhotha glanta",
+    "feedCacheClearedBody": "Tá Mera ag tiomsú agus ag scórú do chuid nuachta arís."
   },
   "backup": {
     "title": "Cúltaca",
@@ -1509,11 +1529,11 @@
     "genericError": "Níorbh fhéidir do thuairim a sheoladh mar gheall ar earráid annamh."
   },
   "observability": {
-    "title": "Breathnóireacht",
+    "title": "Cad atá ar an bhfón seo",
     "noteTitle": "Do chuid sonraí, ar do ghléas",
     "noteBody": "Léann an scáileán seo bunachar sonraí Mera ar do ghléas go díreach. Is iad na sonraí a thógann do fhotha iad, agus tá siad léirithe anseo le go bhfeicfear iad agus chun dífhabhtaithe. Ní stórálann freastalaithe Mera do fhíricí, do stair léitheoireachta, ná na moltaí a thógtar astu.",
     "noteExceptions": "Eisceachtaí: sioncronaítear do phróifíl chuntais (síniú isteach, plean, fógraí, teanga) le do chuntas Mera, coinnítear freagraí a sheolann tú chuig foireann Mera leis, agus nuair a bhíonn AI scamall ar siúl, criptítear do fhíricí ar an ngléas seo sula seoltar iad le haghaidh scórála agus seiceálacha ábhar.",
-    "noteFooter": "Tá luachanna anseo amh agus diagnóiseach. Glanann sraitheanna fotha iad féin tar éis 48 uair an chloig. Is féidir leat do fhíricí, do chuid casta fotha agus do stair amhairc a scriosadh ó Bainistigh Sonraí.",
+    "noteFooter": "Tá na luachanna anseo amha agus diagnostach. Glanann sraitheanna an fhotha iad féin tar éis 48 uair an chloig. Is féidir do fhíricí, taisce an fhotha agus stair amhairc a scriosadh i Do shonraí.",
     "articles": "Altanna",
     "relevant": "Ábhartha",
     "unscored": "Gan scór",
@@ -1930,7 +1950,7 @@
     "cardExemptLabel": "Scag tú \"{{filter}}\", ach taispeánfar é mar is nuacht mhór é."
   },
   "headlineDepth": {
-    "title": "Príomhcheannteidil",
+    "title": "Ceannlínte",
     "subtitle": "Cé mhéad a léann Mera duit",
     "intro": "Léann Mera na príomhscéalta i ngach alt, agus roghnaíonn sé na cinn a bhfuil tábhacht leat fúthu. Ardaigh alt chun níos mó a fheiceáil, nó ísligh é chun an liosta a choimeád gearr.",
     "worldwide": "Domhanda",
@@ -2138,7 +2158,7 @@
             "steps": {
               "0": "Labhraíonn tú le Mera agus éisteann sé leis na píosaí buana.",
               "1": "Insíonn tú dó go díreach: \"Bhog mé go Lisboa.\"",
-              "2": "Cuir leis iad nó bain díobh iad tú féin ar an gcluaisín Tusa."
+              "2": "Cuireann tú leo nó bainann tú díobh iad tú féin i Duit, ar leathanach na Próifíle."
             }
           },
           "to-topics": {
@@ -2163,7 +2183,7 @@
           },
           "importance": {
             "headline": "Tá roinnt fíricí níos tábhachtaí ná cinn eile",
-            "body": "Sa chluaisín Tusa, oscail do fhíricí agus cliceáil ar aon rud atá ar eolas ag Mera fútsa chun leibhéal an tsrutha a shocrú dó, é a athscríobh nó a bhaint. Is bog an rud é a laghdú seachas é a scriosadh, agus is minic gurb é sin an chéad chéim is fearr.",
+            "body": "Sa chluaisín Duit, oscail an Phróifíl, ansin do fhíricí, agus tapáil rud ar bith a fhios ag Mera fút chun a leibhéal fotha a shocrú, a athscríobh nó a bhaint. Is milde rud a dhiúltú ná é a scriosadh, agus de ghnáth is é sin an chéad bhogadh is fearr.",
             "ask": "Conas a athraím cé chomh tábhachtach is atá ceann de mo fhíricí?"
           },
           "your-profile": {
@@ -2405,12 +2425,12 @@
         }
       },
       "explore": {
-        "title": "An Domhan",
+        "title": "Explore",
         "subtitle": "Na príomhscéalta céanna a fhaigheann gach duine eile.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "D'aon ghnó, ní baineann sé leat",
-            "body": "Is é An Domhan an t-aon áit nach n-úsáideann Mera do phróifíl. Ní mheastar rud ar bith anseo duit, níl aon chúiseanna ann, agus ní fhoghlaimítear aon rud ó na rudaí a osclaíonn tú anseo. Díreach cad atá á thabhairt chun tosaigh ag seomraí nuachta gach tíre. Tá an foilsitheoir a thaispeántar do gach scéal, agus an ord, ag brath ar do theanga agus ar an scór léitheoireachta.",
+            "body": "Is é Explore an t-aon áit nach n-úsáideann Mera do phróifíl. Ní scóráiltear aon rud anseo duit, níl aon chúiseanna ann, agus ní fhoghlaimítear aon rud ón méid a osclaíonn tú anseo. Is é seo an rud atá á thabhairt chun cinn ag seomraí nuachta gach tíre. Ag brath ar do theanga agus ar an scór léitheoireachta a thaispeántar an foilsitheoir do gach scéal, agus an t-ord freisin.",
             "ask": "Cén fáth nach bhfuil An Domhan pearsantaithe?"
           },
           "the-chips": {
@@ -2423,30 +2443,30 @@
           },
           "the-plus-chip": {
             "headline": "Tír a chur leis",
-            "body": "Cá gcuireann tú tír le An Domhan?",
+            "body": "Cá gcuireann tú tír le Explore?",
             "choose": {
               "places": {
                 "label": "Do shuímh",
-                "feedback": "Cuireann do shuímh a dtíortha leo féin. Do thíortha eile, brúigh agus coinnigh ainm leathanaigh i gceannteideal An Domhain."
+                "feedback": "Cuireann do Áiteanna a dtíortha leo féin. Le haghaidh aon tír eile, brúigh + ag deireadh an tsraith sliseanna."
               },
               "sources": {
-                "label": "Brú fada ar ainm leathanaigh An Domhain",
-                "feedback": "Ceart. Brúigh agus coinnigh ainm leathanaigh, ansin cuardaigh an tír agus cuir leis."
+                "label": "An + ag deireadh na sraithe sliseanna",
+                "feedback": "Ceart go leor. Brúigh +, scríobh an tír, cuir leis ansin agus brúigh Déanta."
               },
               "settings": {
                 "label": "Socruithe",
-                "feedback": "Ní hea. Is leathanach de chluaisín Tusa iad Socruithe, agus níl tíortha ann."
+                "feedback": "Níl. Is cluaisín ar leith é Socruithe, agus níl tíortha ann."
               }
             }
           },
           "search": {
             "headline": "Ag cuardach na nuachta",
-            "body": "Féach ar an deilbhín cuardaigh i gceannteideal An Domhain ar cheannlínte le déanaí, thart ar an dá lá dheireanacha, ní ar thaisceadán. Tá sé do \"cad a tharla leis an rud sin\", ní don taighde."
+            "body": "Cuardaíonn an deilbhín cuardaigh i gceannlíne Explore trí cheannlínte le déanaí, thart ar an dá lá dheireanacha, ní cartlann. Tá sé don \"cad a tharla leis an rud sin\", ní don taighde."
           },
           "hide-a-chip": {
             "headline": "An iomarca tíortha",
-            "body": "Brúigh agus coinnigh ainm leathanaigh, ansin tapáil an x ar thír chun a leathanach a cheilt. Má thagann an tír ó cheann de do shuímh, fanann an suíomh i do phróifíl agus imíonn an leathanach amháin.",
-            "ask": "Conas leathanach tíre a bhaint de An Domhan?"
+            "body": "Brúigh agus coinnigh aon sliseog, ansin tapáil an x ar thír chun a leathanach a bhaint. Má thagann an tír ó cheann de do chuid Áiteanna, fanann an Áit i do phróifíl agus imíonn an leathanach amháin.",
+            "ask": "Conas leathanach tíre a bhaint as Explore?"
           }
         }
       },
@@ -2458,7 +2478,7 @@
             "headline": "Cá bhfuil foinsí",
             "body": "Scáileán amháin do gach foilsitheoir a roghnaigh tú.",
             "steps": {
-              "0": "Cluaisín Tusa, ansin Foinsí.",
+              "0": "Duit, ansin Próifíl, ansin Foilseacháin.",
               "1": "Éifeacht láithreach ag \"Níl sé roghnaithe\" i roghchlár ••• an ailt, le Cealaigh, agus ansin taispeántar an foilsitheoir i bhFoinsí."
             },
             "ask": "Cá bhfeicim cé na foinsí a fheicim a bhainistiú?"
@@ -2628,7 +2648,7 @@
             "headline": "Cá bhfuil na lasca",
             "body": "Cúpla tapa ó áit ar bith san aip.",
             "steps": {
-              "0": "An cluaisín Tusa, ansin Socruithe.",
+              "0": "An cluaisín Socruithe.",
               "1": "Mera Protocol."
             },
             "ask": "Cá bhfuil scáileán Mera Protocol?"
@@ -3026,7 +3046,7 @@
   "publicationPage": {
     "latest": "Is nuaí",
     "noLatest": "Níl altanna le déanaí ón bhfoinse seo.",
-    "noTopHeadlines": "Níl príomhcheanntásc ón bhfoinse seo faoi láthair. Bain triail as Is nuaí.",
+    "noTopHeadlines": "Níl príomhcheannlínte ón bhfoinse seo faoi láthair. Bain triail as Is Nuaí.",
     "notFound": "Níl tuilleadh sonraí againn faoin bhfoinse seo fós.",
     "offlineHint": "Nasc chun sonraí iomlána a fheiceáil",
     "loadError": "Níorbh fhéidir sonraí a lódáil",
@@ -3053,16 +3073,28 @@
     "notPreferHint": "Folaíonn sé a chuid alt ón bhfotha agat",
     "includedWith": "San áireamh le {{country}}",
     "includedWithA11y": "Roghnaithe, san áireamh le {{country}}",
-    "includedWithHelp": "San áireamh le {{country}}. Chun é seo a athrú, bain {{country}} de sna Foinsí.",
+    "includedWithHelp": "San áireamh le {{country}}. Chun é seo a athrú, bain {{country}} sa chuid Foilseacháin.",
     "readingScore": "Scór léitheoireachta ar an bhfón {{score}}/100",
     "readingScoreA11y": "Scór léitheoireachta ar an bhfón {{score}} as 100",
-    "readingScoreHint": "Osclaíonn sé an tuarascáil ar mera.news, i mBéarla."
+    "readingScoreHint": "Osclaíonn sé an tuarascáil ar mera.news, i mBéarla.",
+    "noPreference": "Gan rogha",
+    "prefA11y": "Do rogha le haghaidh {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Fuinneoga tóir",
+      "ads": "Fógraí",
+      "paywall": "Balla íocaíochta",
+      "structure": "Struchtúr an leathanaigh",
+      "translation": "Aistriúchán",
+      "a11y": "{{criterion}}, {{score}} as 100",
+      "fullReport": "Tuarascáil iomlán ar mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Scéalta",
       "saved": "Sábháilte",
-      "stats": "Gníomhaíocht"
+      "stats": "Gníomhaíocht",
+      "inbox": "Ionchas"
     },
     "rearrangeA11y": "Athshocraigh leathanaigh {{tab}}",
     "pillA11y": "{{label}}, {{index}} as {{count}}",
@@ -3086,7 +3118,7 @@
     "header": "Fad a léann Mera",
     "world1": "Féach cad atá ag tarlú ar domhan anois",
     "world2": "Na príomhscéalta anois, mar an gcéanna do gach duine",
-    "country1": "Príomhcheannlínte in {{country}} inniu",
+    "country1": "Ceannlínte i {{country}} inniu",
     "country2": "Na príomhscéalta in {{country}} anois",
     "saved1": "Léigh alt a shábháil tú le haghaidh níos déanaí",
     "saved2": "Léigh an rud a choinnigh tú le haghaidh níos déanaí",
@@ -3287,12 +3319,12 @@
     "profile": {
       "facts": "Fíricí",
       "places": "Áiteanna",
-      "sources": "Foinsí",
+      "sources": "Foilseacháin",
       "viewAll": "Féach ar gach {{count}}",
       "factsEmpty": "Níl tada fós. Inis do Mera faoi do shaol agus taispeánfar anseo é.",
       "placesEmpty": "Níl aon áiteanna fós",
       "addCity": "Cuir cathair leis",
-      "sourcesEmpty": "Níl aon cheann curtha in oiriúint. Déileálann Mera le gach foinse ar an gcaoi chéanna.",
+      "sourcesEmpty": "Níor coigeartaíodh aon cheann. Déileálann Mera le gach foilseachán mar a chéile.",
       "adjusted_one": "{{count}} curtha in oiriúint",
       "adjusted_two": "{{count}} curtha in oiriúint",
       "adjusted_few": "{{count}} curtha in oiriúint",
@@ -3307,14 +3339,15 @@
       "topicCount_other": "{{count}} ábhar"
     },
     "sources": {
-      "title": "Foinsí",
+      "title": "Foilseacháin",
       "find": "Aimsigh foilsitheoir nó tír",
       "footnote": "Tapáil ceann chun é a athrú. Taispeánfar \"Ní fearr leat\" ó roghchlár ••• an ailt anseo freisin.",
       "empty": "Níor roghnaigh tú aon fhoinse fós. Cuardaigh foilsitheoir chun é a roghnú nó a cheilt ó do bheathaisnéis. Taispeánfar \"Ní fearr leat\" ó roghchlár ••• an ailt anseo freisin.",
       "countryCleared": "Ní fearr leat {{country}} a thuilleadh",
       "saveError": "Níorbh fhéidir é sin a shábháil. Bain triail eile as.",
       "addedFromLink": "Curtha leis na foinsí is fearr leat",
-      "addFromLinkFailed": "Níorbh fhéidir an foilsitheoir sin a chur leis. Aimsigh é sna Foinsí ina ionad."
+      "addFromLinkFailed": "Níorbh fhéidir an foilseachán sin a chur leis. Aimsigh é sa chuid Foilseacháin ina ionad.",
+      "filterEmpty": "Níl aon rud anseo fós."
     },
     "settings": {
       "yourPlan": "Do phlean",
@@ -3323,7 +3356,7 @@
       "backupOff": "Cúltaca as",
       "backupOn": "Cúltaca air",
       "developer": "Forbróir",
-      "developerHint": "Taispeánann sé Indhreacnaíocht agus an tógáil sa leagan.",
+      "developerHint": "Taispeánann sé onnmhairiú stair léitheoireachta agus an tógáil sa líne leagan.",
       "developerMode": "Mód forbróra",
       "developerOn": "Mód forbróra air",
       "groupGeneral": "Ginearálta",
@@ -3602,7 +3635,9 @@
       "translateTitle": "Aistrigh leathanaigh",
       "translateDeviceNote": "D'fhéadfadh go mbeadh aistriúcháin ar an bhfón seo níos lú cruinn.",
       "translateBest": "Cáilíocht is fearr",
-      "translateBestOnPhoneA11y": "Cáilíocht is fearr, úsáidtear Ar an bhfón seo, osclaíonn Prótacal Mera"
+      "translateBestOnPhoneA11y": "Cáilíocht is fearr, úsáidtear Ar an bhfón seo, osclaíonn Prótacal Mera",
+      "sitesTitle": "Suíomhanna",
+      "siteKept": "Sínithe isteach coinnithe"
     },
     "lang": {
       "title": "Taispeáin an leathanach seo i",
@@ -3657,5 +3692,9 @@
     "ready": "Tá {{language}} réidh",
     "allReady": "Tá na teangacha go léir réidh",
     "failed": "Níor íoslódáladh {{language}}"
+  },
+  "sheets": {
+    "addAnother": "Cuir ceann eile leis",
+    "following": "Ag leanúint {{story}}"
   }
 }

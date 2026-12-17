@@ -321,7 +321,7 @@
     "publishers": "Penerbit",
     "noPublishers": "Tidak ada penerbit untuk negara ini",
     "noArticlesFound": "Tidak ada artikel yang ditemukan",
-    "topHeadlines": "Berita utama",
+    "topHeadlines": "Judul",
     "badgeGovernment": "Sumber pemerintah",
     "badgeRegulator": "Lembaga resmi"
   },
@@ -644,7 +644,13 @@
     "meterLine": "Mera menggunakan {{used}}. {{free}} tersedia di ponsel ini.",
     "meterUsedOnly": "Mera menggunakan {{used}}.",
     "meterDatabase": "Artikel dan profil",
-    "meterBackup": "Salinan cadangan"
+    "meterBackup": "Salinan cadangan",
+    "onPhoneHint": "Data mentah yang membentuk feed kamu",
+    "clearFeedCacheTitle": "Hapus cache feed",
+    "clearFeedCacheHint": "Artikel, skor, dan catatan yang sudah diunduh. Mera akan mengambil dan menilainya lagi.",
+    "clearFeedCacheBody": "Ini menghapus semua artikel, skor, dan catatan yang sudah diunduh di ponsel ini, lalu mengambil dan menilai berita kamu lagi. Fakta dan topik kamu tetap disimpan.",
+    "feedCacheClearedTitle": "Cache feed dihapus",
+    "feedCacheClearedBody": "Mera sedang mengambil dan menilai berita kamu lagi."
   },
   "preferences": {
     "notifications": "Notifikasi",
@@ -912,7 +918,7 @@
     "genericError": "Tidak dapat mengirim masukan karena terjadi kesalahan yang tidak terduga."
   },
   "observability": {
-    "title": "Keterlihatan",
+    "title": "Yang ada di ponsel ini",
     "articles": "Artikel",
     "relevant": "Relevan",
     "unscored": "Belum dinilai",
@@ -939,7 +945,7 @@
     "pending": "{{count}} tertunda",
     "noteBody": "Layar ini membaca database lokal Mera secara langsung. Ini adalah data yang membangun feed Anda, ditampilkan di sini untuk transparansi dan debugging. Server Mera tidak menyimpan fakta Anda, riwayat bacaan Anda, atau saran yang dibangun darinya.",
     "noteExceptions": "Pengecualian: profil akun Anda (masuk, paket, notifikasi, bahasa) disinkronkan dengan akun Mera Anda, jawaban yang Anda kirim ke tim Mera disimpan bersamanya, dan saat AI cloud diaktifkan, fakta Anda dienkripsi di perangkat ini sebelum dikirim untuk penilaian dan pengecekan topik.",
-    "noteFooter": "Nilai di sini bersifat mentah dan diagnostik. Baris feed menghapus dirinya sendiri setelah 48 jam. Anda bisa menghapus fakta, cache feed, dan riwayat tampilan dari Kelola Data.",
+    "noteFooter": "Nilai di sini mentah dan untuk diagnosis. Baris feed hapus sendiri setelah 48 jam. Kamu bisa menghapus fakta, cache feed, dan riwayat tontonan di Data kamu.",
     "noteTitle": "Data Anda, di perangkat Anda"
   },
   "tableDetail": {
@@ -1080,6 +1086,18 @@
       "shopping": "Belanja",
       "sports": "Olahraga",
       "travel_transportation": "Perjalanan dan transportasi"
+    },
+    "setup": {
+      "sentence": "Saya membaca berita dari {blank}",
+      "placeholder": "publikasi atau negara",
+      "field": "Publikasi atau negara"
+    },
+    "addPagesA11y": "Tambahkan halaman ke Jelajah",
+    "pageRemoved": "{{name}} dihapus dari Jelajah",
+    "subscribeAsk": {
+      "title": "Apakah kamu berlangganan {{publisher}}?",
+      "yes": "Ya",
+      "no": "Tidak"
     }
   },
   "forYou": {
@@ -1186,7 +1204,9 @@
     "addedToProfile": "Ditambahkan ke profil Anda",
     "regenerateWithWeb": "Buat ulang dengan pencarian web",
     "regenerateLoading": "Mencari opsi baru di web",
-    "regenerateDone": "Opsi diperbarui dari web"
+    "regenerateDone": "Opsi diperbarui dari web",
+    "trendingNow": "Sedang tren",
+    "followStoryA11y": "Ikuti {{story}}"
   },
   "notificationCenter": {
     "title": "Notifikasi",
@@ -1536,7 +1556,7 @@
     "cardExemptLabel": "Anda menyaring \"{{filter}}\". Kami tampilkan karena ini berita penting."
   },
   "headlineDepth": {
-    "title": "Berita utama",
+    "title": "Judul",
     "subtitle": "Berapa banyak Mera membaca untuk Anda",
     "intro": "Mera membaca cerita terbesar di setiap bagian, lalu memilih yang penting bagi Anda. Naikkan bagian untuk melihat lebih banyak, atau turunkan untuk menjaga agar tetap ringkas.",
     "worldwide": "Seluruh dunia",
@@ -1845,7 +1865,7 @@
             "steps": {
               "0": "Anda berbicara dengan Mera dan itu mendengarkan untuk bit yang tahan lama.",
               "1": "Anda memberitahunya dengan terang-terangan: 'Saya pindah ke Lisbon.'",
-              "2": "Anda menambah atau menghapusnya sendiri di tab Anda."
+              "2": "Kamu menambah atau menghapusnya sendiri di Untukmu, di halaman Profil."
             }
           },
           "to-topics": {
@@ -1870,7 +1890,7 @@
           },
           "importance": {
             "headline": "Beberapa fakta lebih penting dari yang lain",
-            "body": "Di tab Anda, buka fakta Anda dan ketuk apa pun yang Mera ketahui tentang Anda untuk mengatur tingkat umpannya, menulis ulang, atau menghapusnya. Menurunkan bobot lebih lembut daripada menghapus, dan biasanya langkah pertama yang lebih baik.",
+            "body": "Di Untukmu, buka Profil, lalu faktamu, dan ketuk apa pun yang diketahui Mera tentang kamu untuk mengatur tingkat feed-nya, menulis ulang, atau menghapusnya. Menurunkan tingkatnya lebih lembut daripada menghapus, dan biasanya itu langkah pertama yang lebih baik.",
             "ask": "Bagaimana cara saya mengubah seberapa penting salah satu fakta saya?"
           },
           "your-profile": {
@@ -2113,12 +2133,12 @@
         }
       },
       "explore": {
-        "title": "Dunia",
+        "title": "Jelajah",
         "subtitle": "Berita utama yang sama yang didapat semua orang.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Sengaja bukan tentang Anda",
-            "body": "Dunia adalah satu-satunya tempat Mera tidak memakai profil Anda. Tidak ada yang dinilai untuk Anda di sini, tidak ada alasan, dan tidak ada yang dipelajari dari apa yang Anda buka di sini. Hanya yang diunggulkan ruang redaksi tiap negara. Publikasi yang ditampilkan untuk setiap cerita, dan urutannya, bergantung pada bahasa Anda dan skor membaca ponsel.",
+            "body": "Jelajah adalah satu-satunya tempat Mera tidak memakai profil kamu. Tidak ada yang dinilai untuk kamu di sini, tidak ada alasan, dan tidak ada yang dipelajari dari apa yang kamu buka di sini. Yang tampil hanya apa yang sedang ditonjolkan redaksi di tiap negara. Publikasi yang ditampilkan untuk tiap berita dan urutannya bergantung pada bahasa kamu dan skor membaca.",
             "ask": "Mengapa Dunia tidak dipersonalisasi?"
           },
           "the-chips": {
@@ -2131,30 +2151,30 @@
           },
           "the-plus-chip": {
             "headline": "Menambah negara",
-            "body": "Di mana Anda menambah negara ke Dunia?",
+            "body": "Di mana kamu menambahkan negara ke Jelajah?",
             "choose": {
               "places": {
                 "label": "Tempat Anda",
-                "feedback": "Tempat Anda menambahkan negaranya sendiri. Untuk negara lain, tekan lama nama halaman di header Dunia."
+                "feedback": "Lokasi kamu otomatis menambahkan negaranya sendiri. Untuk negara lain, ketuk + di ujung deretan chip."
               },
               "sources": {
-                "label": "Tekan lama nama halaman Dunia",
-                "feedback": "Benar. Tekan lama nama halaman, lalu cari negaranya dan tambahkan."
+                "label": "Tanda + di ujung deretan chip",
+                "feedback": "Benar. Ketuk +, ketik nama negaranya, lalu tambahkan dan ketuk Selesai."
               },
               "settings": {
                 "label": "Pengaturan",
-                "feedback": "Bukan. Pengaturan adalah halaman di tab Anda, dan negara tidak ada di sana."
+                "feedback": "Bukan. Pengaturan adalah tab sendiri, dan negara tidak ada di sana."
               }
             }
           },
           "search": {
             "headline": "Mencari berita",
-            "body": "Ikon cari di header Dunia menelusuri berita terbaru, kira-kira dua hari terakhir, bukan arsip. Ini untuk \"apa yang terjadi dengan hal itu\", bukan untuk riset."
+            "body": "Ikon pencarian di header Jelajah mencari judul terbaru, sekitar dua hari terakhir, bukan arsip. Fungsinya untuk \"apa yang terjadi dengan hal itu\", bukan untuk riset."
           },
           "hide-a-chip": {
             "headline": "Terlalu banyak negara",
-            "body": "Tekan lama nama halaman, lalu ketuk x pada sebuah negara untuk menyembunyikan halamannya. Jika negara itu berasal dari salah satu tempat Anda, tempat itu tetap ada di profil Anda dan hanya halamannya yang hilang.",
-            "ask": "Bagaimana cara menghapus halaman negara dari Dunia?"
+            "body": "Tekan lama chip mana pun, lalu ketuk x pada negara untuk menghapus halamannya. Jika negara itu berasal dari salah satu lokasi kamu, lokasinya tetap ada di profil dan hanya halamannya yang dihapus.",
+            "ask": "Bagaimana cara menghapus halaman negara dari Jelajah?"
           }
         }
       },
@@ -2166,7 +2186,7 @@
             "headline": "Di mana sumber tinggal",
             "body": "Satu layar untuk setiap publikasi yang Anda pilih.",
             "steps": {
-              "0": "Tab Anda, lalu Sumber.",
+              "0": "Untukmu, lalu Profil, lalu Publikasi.",
               "1": "\"Jangan tampilkan\" di menu ••• artikel langsung berlaku, dengan opsi Urungkan, lalu publikasi itu tampil di Sumber."
             },
             "ask": "Di mana saya mengelola sumber mana yang saya lihat?"
@@ -2336,7 +2356,7 @@
             "headline": "Di mana saklar berada",
             "body": "Beberapa ketukan dari mana saja di aplikasi.",
             "steps": {
-              "0": "Tab Anda, lalu Pengaturan.",
+              "0": "Tab Pengaturan.",
               "1": "Mera Protocol."
             },
             "ask": "Di mana layar Mera Protocol?"
@@ -2839,7 +2859,7 @@
   "publicationPage": {
     "latest": "Terbaru",
     "noLatest": "Tidak ada artikel terbaru dari sumber ini.",
-    "noTopHeadlines": "Tidak ada berita utama dari sumber ini saat ini. Coba Terbaru.",
+    "noTopHeadlines": "Belum ada judul dari sumber ini. Coba Terbaru.",
     "notFound": "Kami belum memiliki detail lebih lanjut tentang sumber ini.",
     "offlineHint": "Sambungkan untuk melihat detail lengkap",
     "loadError": "Tidak dapat memuat detail",
@@ -2863,16 +2883,28 @@
     "notPreferHint": "Menyembunyikan artikelnya dari umpan Anda",
     "includedWith": "Termasuk dalam {{country}}",
     "includedWithA11y": "Diutamakan, termasuk dalam {{country}}",
-    "includedWithHelp": "Termasuk dalam {{country}}. Untuk mengubahnya, hapus {{country}} di Sumber.",
+    "includedWithHelp": "Termasuk dengan {{country}}. Untuk mengubahnya, hapus {{country}} di Publikasi.",
     "readingScore": "Skor membaca ponsel {{score}}/100",
     "readingScoreA11y": "Skor membaca ponsel {{score}} dari 100",
-    "readingScoreHint": "Membuka laporan publikasi ini di mera.news, dalam bahasa Inggris."
+    "readingScoreHint": "Membuka laporan publikasi ini di mera.news, dalam bahasa Inggris.",
+    "noPreference": "Tidak ada preferensi",
+    "prefA11y": "Preferensi kamu untuk {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Pop-up",
+      "ads": "Iklan",
+      "paywall": "Paywall",
+      "structure": "Struktur halaman",
+      "translation": "Terjemahan",
+      "a11y": "{{criterion}}, {{score}} dari 100",
+      "fullReport": "Laporan lengkap di mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Cerita",
       "saved": "Tersimpan",
-      "stats": "Aktivitas"
+      "stats": "Aktivitas",
+      "inbox": "Kotak masuk"
     },
     "rearrangeA11y": "Atur ulang halaman {{tab}}",
     "pillA11y": "{{label}}, {{index}} dari {{count}}",
@@ -2896,7 +2928,7 @@
     "header": "Selagi Mera membaca",
     "world1": "Lihat apa yang sedang terjadi di dunia saat ini",
     "world2": "Berita terbesar saat ini, sama untuk semua orang",
-    "country1": "Berita utama di {{country}} hari ini",
+    "country1": "Judul di {{country}} hari ini",
     "country2": "Berita terbesar di {{country}} saat ini",
     "saved1": "Lanjutkan artikel yang Anda simpan untuk nanti",
     "saved2": "Baca yang Anda simpan untuk nanti",
@@ -3048,12 +3080,12 @@
     "profile": {
       "facts": "Fakta",
       "places": "Tempat",
-      "sources": "Sumber",
+      "sources": "Publikasi",
       "viewAll": "Lihat semua {{count}}",
       "factsEmpty": "Belum ada. Beri tahu Mera tentang hidup Anda dan ini akan muncul di sini.",
       "placesEmpty": "Belum ada tempat",
       "addCity": "Tambah kota",
-      "sourcesEmpty": "Tidak ada yang diatur. Mera memperlakukan semua sumber sama.",
+      "sourcesEmpty": "Belum ada yang diatur. Mera memperlakukan semua publikasi dengan sama.",
       "adjusted_one": "{{count}} diubah",
       "adjusted_other": "{{count}} diubah",
       "changes": "Perubahan pada profil Anda",
@@ -3062,14 +3094,15 @@
       "topicCount_other": "{{count}} topik"
     },
     "sources": {
-      "title": "Sumber",
+      "title": "Publikasi",
       "find": "Cari publikasi atau negara",
       "footnote": "Ketuk salah satu untuk mengubahnya. \"Jangan tampilkan\" di menu ••• artikel juga muncul di sini.",
       "empty": "Anda belum memilih sumber apa pun. Cari publikasi untuk mengutamakannya atau menyembunyikannya dari umpan Anda. \"Jangan tampilkan\" di menu ••• artikel juga muncul di sini.",
       "countryCleared": "{{country}} tidak lagi diutamakan",
       "saveError": "Tidak dapat menyimpan itu. Coba lagi.",
       "addedFromLink": "Ditambahkan ke sumber yang Anda utamakan",
-      "addFromLinkFailed": "Tidak dapat menambahkan publikasi itu. Cari di Sumber saja."
+      "addFromLinkFailed": "Publikasi itu tidak bisa ditambahkan. Cari saja di Publikasi.",
+      "filterEmpty": "Belum ada apa-apa di sini."
     },
     "settings": {
       "yourPlan": "Paket Anda",
@@ -3078,7 +3111,7 @@
       "backupOff": "Cadangan mati",
       "backupOn": "Cadangan aktif",
       "developer": "Pengembang",
-      "developerHint": "Menampilkan Observability dan build di baris versi.",
+      "developerHint": "Menampilkan ekspor riwayat membaca dan build di baris versi.",
       "developerMode": "Mode pengembang",
       "developerOn": "Mode pengembang aktif",
       "groupGeneral": "Umum",
@@ -3357,7 +3390,9 @@
       "translateTitle": "Terjemahkan halaman",
       "translateDeviceNote": "Terjemahan di ponsel ini mungkin kurang akurat.",
       "translateBest": "Kualitas terbaik",
-      "translateBestOnPhoneA11y": "Kualitas terbaik, menggunakan Di ponsel ini, membuka Mera Protocol"
+      "translateBestOnPhoneA11y": "Kualitas terbaik, menggunakan Di ponsel ini, membuka Mera Protocol",
+      "sitesTitle": "Situs",
+      "siteKept": "Info masuk disimpan"
     },
     "lang": {
       "title": "Tampilkan halaman ini dalam",
@@ -3412,5 +3447,9 @@
     "ready": "{{language}} sudah siap",
     "allReady": "Semua bahasa sudah siap",
     "failed": "{{language}} tidak terunduh"
+  },
+  "sheets": {
+    "addAnother": "Tambah lagi",
+    "following": "Mengikuti {{story}}"
   }
 }

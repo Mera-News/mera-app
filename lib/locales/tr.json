@@ -336,7 +336,7 @@
     "publishers": "Yayıncılar",
     "noPublishers": "Bu ülke için yayıncı yok",
     "noArticlesFound": "Makale bulunamadı",
-    "topHeadlines": "Öne çıkan başlıklar",
+    "topHeadlines": "Manşetler",
     "badgeGovernment": "Hükümet kaynağı",
     "badgeRegulator": "Resmi kurum"
   },
@@ -662,7 +662,13 @@
     "meterLine": "Mera {{used}} kullanıyor. Bu telefonda {{free}} boş alan var.",
     "meterUsedOnly": "Mera {{used}} kullanıyor.",
     "meterDatabase": "Makaleler ve profil",
-    "meterBackup": "Yedek kopya"
+    "meterBackup": "Yedek kopya",
+    "onPhoneHint": "Akışını oluşturan ham veriler",
+    "clearFeedCacheTitle": "Akış önbelleğini temizle",
+    "clearFeedCacheHint": "İndirilen makaleler, puanlar ve notlar. Mera bunları yeniden çeker ve puanlar.",
+    "clearFeedCacheBody": "Bu işlem, bu telefondaki indirilmiş tüm makaleleri, puanları ve notları siler, ardından haberlerini yeniden çekip puanlar. Gerçeklerin ve konuların kalır.",
+    "feedCacheClearedTitle": "Akış önbelleği temizlendi",
+    "feedCacheClearedBody": "Mera haberlerini yeniden çekip puanlıyor."
   },
   "preferences": {
     "notifications": "Bildirimler",
@@ -930,7 +936,7 @@
     "genericError": "Beklenmeyen bir hata nedeniyle geri bildirim gönderilemedi."
   },
   "observability": {
-    "title": "Gözlemlenebilirlik",
+    "title": "Bu telefonda neler var",
     "articles": "Makaleler",
     "relevant": "İlgili",
     "unscored": "Puansız",
@@ -957,7 +963,7 @@
     "pending": "{{count}} bekliyor",
     "noteBody": "Bu ekran Mera'nın cihazındaki veritabanını doğrudan okur. Haber akışınızı oluşturan veriler burada, görünürlük ve hata ayıklama için gösterilir. Mera'nın sunucuları gerçeklerinizi, okuma geçmişinizi veya bunlardan oluşturulan önerileri saklamaz.",
     "noteExceptions": "İstisnalar: hesap profilin (giriş, plan, bildirimler, dil) Mera hesabınla senkronize edilir, Mera ekibine gönderdiğin yanıtlar onunla birlikte saklanır ve bulut AI açıkken gerçeklerin, puanlama ve konu kontrolleri için gönderilmeden önce bu cihazda şifrelenir.",
-    "noteFooter": "Buradaki değerler ham ve tanılayıcıdır. Akış satırları 48 saat sonra kendiliğinden temizlenir. Gerçeklerinizi, akış önbelleğinizi ve görüntüleme geçmişinizi Verileri Yönet'ten silebilirsiniz.",
+    "noteFooter": "Buradaki değerler ham ve tanılama amaçlıdır. Akış satırları 48 saat sonra kendiliğinden temizlenir. Gerçeklerini, akış önbelleğini ve görüntüleme geçmişini Verilerin bölümünden silebilirsin.",
     "noteTitle": "Verileriniz, Cihazınızda"
   },
   "tableDetail": {
@@ -1099,6 +1105,18 @@
       "shopping": "Alışveriş",
       "sports": "Spor",
       "travel_transportation": "Seyahat ve ulaşım"
+    },
+    "setup": {
+      "sentence": "Haberleri {blank} okuyorum",
+      "placeholder": "bir yayın veya ülke",
+      "field": "Bir yayın veya ülke"
+    },
+    "addPagesA11y": "Keşfet'e sayfa ekle",
+    "pageRemoved": "{{name}}, Keşfet'ten kaldırıldı",
+    "subscribeAsk": {
+      "title": "{{publisher}} abone misiniz?",
+      "yes": "Evet",
+      "no": "Hayır"
     }
   },
   "forYou": {
@@ -1207,7 +1225,9 @@
     "addedToProfile": "Profilinize eklendi",
     "regenerateWithWeb": "Web aramasıyla yeniden oluştur",
     "regenerateLoading": "Web'de yeni seçenekler aranıyor",
-    "regenerateDone": "Seçenekler web'den güncellendi"
+    "regenerateDone": "Seçenekler web'den güncellendi",
+    "trendingNow": "Şu an gündemde",
+    "followStoryA11y": "{{story}} haberini takip et"
   },
   "notificationCenter": {
     "title": "Bildirimler",
@@ -1562,7 +1582,7 @@
     "cardExemptLabel": "\"{{filter}}\" filtrelediniz. Önemli bir haber olduğu için gösteriliyor"
   },
   "headlineDepth": {
-    "title": "Öne çıkan başlıklar",
+    "title": "Manşetler",
     "subtitle": "Mera sana kaç tane okuyor",
     "intro": "Mera her bölümdeki en büyük hikayeleri okur, ardından sizin için önemli olanları seçer. Daha fazla görmek için bir bölümü yükseltin, daha sade tutmak için düşürün.",
     "worldwide": "Dünya geneli",
@@ -1872,7 +1892,7 @@
             "steps": {
               "0": "Sen Mera'yla konuşuyorsun ve o dayanıklı bitleri dinliyor.",
               "1": "Bunu açık söylüyorsun: \"Lizbon'a taşındım.\"",
-              "2": "Bunları Siz sekmesinden kendiniz eklersiniz veya kaldırırsınız."
+              "2": "Bunları Sana Özel bölümünde, Profil sayfasında kendin ekleyip kaldırırsın."
             }
           },
           "to-topics": {
@@ -1897,7 +1917,7 @@
           },
           "importance": {
             "headline": "Bazı gerçekler diğerlerinden daha önemli",
-            "body": "Siz sekmesinde bilgilerinizi açın ve Mera'nın sizin hakkınızda bildiği herhangi bir şeye dokunarak akış seviyesini ayarlayın, yeniden ifade edin veya kaldırın. Ağırlığı düşürmek silmekten daha yumuşaktır ve genelde daha iyi ilk adımdır.",
+            "body": "Sana Özel bölümünde Profil'i, ardından gerçeklerini aç ve Mera hakkında bir şey biliyorsa ona dokunarak akış düzeyini ayarla, yeniden yaz veya kaldır. Bir şeyi azaltmak silmekten daha nazik bir yoldur ve genellikle ilk tercih olmalıdır.",
             "ask": "Gerçeklerinden birinin ne kadar önemli olduğunu nasıl değiştirebilirim?"
           },
           "your-profile": {
@@ -2140,12 +2160,12 @@
         }
       },
       "explore": {
-        "title": "Dünya",
+        "title": "Keşfet",
         "subtitle": "Aynı başlıklar herkese aldığı.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Kasıtlı olarak seninle ilgili değil",
-            "body": "Dünya, Mera'nın profilinizi kullanmadığı tek yerdir. Burada sizin için hiçbir şey puanlanmaz, hiçbir neden yazılmaz ve burada açtıklarınızdan hiçbir şey öğrenilmez. Sadece her ülkenin haber merkezlerinin öne çıkardıkları. Her hikâye için gösterilen yayın ve sıralama, dilinize ve yayının okuma puanına bağlıdır.",
+            "body": "Keşfet'te Mera profilini kullanmaz. Burada senin için hiçbir şey puanlanmaz, gerekçe yoktur ve burada açtıklarından hiçbir şey öğrenilmez. Yalnızca her ülkenin haber merkezlerinin öne çıkardıkları gösterilir. Her haber için gösterilen yayın ve sıralama, dilinize ve okuma puanına bağlıdır.",
             "ask": "Dünya neden kişiselleştirilmiyor?"
           },
           "the-chips": {
@@ -2158,30 +2178,30 @@
           },
           "the-plus-chip": {
             "headline": "Ülke ekleme",
-            "body": "Dünya'ya ülkeyi nereden eklersiniz?",
+            "body": "Keşfet'e bir ülkeyi nereden ekleyeceksin?",
             "choose": {
               "places": {
                 "label": "Yerlerin",
-                "feedback": "Yerleriniz ülkelerini kendiliğinden ekler. Diğer ülkeler için Dünya başlığındaki bir sayfa adına basılı tutun."
+                "feedback": "Yerlerin kendi ülkelerini otomatik olarak ekler. Diğer ülkeler için çip satırının sonundaki + simgesine dokun."
               },
               "sources": {
-                "label": "Dünya sayfası adına uzun basış",
-                "feedback": "Doğru. Bir sayfa adına basılı tutun, sonra ülkeyi arayıp ekleyin."
+                "label": "Çip satırının sonundaki +",
+                "feedback": "Doğru. + simgesine dokun, ülkeyi yaz, ardından ekleyip Bitti'ye dokun."
               },
               "settings": {
                 "label": "Ayarlar",
-                "feedback": "Hayır. Ayarlar Siz sekmesinin bir sayfasıdır ve ülkeler orada değil."
+                "feedback": "Hayır. Ayarlar ayrı bir sekmedir ve ülkeler orada değildir."
               }
             }
           },
           "search": {
             "headline": "Haberlerde arama",
-            "body": "Dünya başlığındaki arama simgesi son başlıklara bakar, yaklaşık son iki güne, arşive değil. \"Şu konuyla ilgili ne oldu\" diye sormak için, araştırma için değil."
+            "body": "Keşfet başlığındaki arama simgesi, bir arşivde değil, yaklaşık son iki gün içindeki son manşetlerde arama yapar. \"O konuda ne oldu\" sorusu içindir, araştırma için değil."
           },
           "hide-a-chip": {
             "headline": "Çok fazla ülke",
-            "body": "Bir sayfa adına basılı tutun, sonra bir ülkedeki x'e dokunarak sayfasını gizleyin. Ülke yerlerinizden biriyse, yer profilinizde kalır ve yalnızca sayfa gider.",
-            "ask": "Dünya'dan bir ülke sayfasını nasıl kaldırırım?"
+            "body": "Herhangi bir çipe basılı tut, ardından bir ülkenin sayfasını kaldırmak için x simgesine dokun. Ülke yerlerinden birinden geliyorsa yer profilinde kalır ve yalnızca sayfa gider.",
+            "ask": "Keşfet'ten bir ülke sayfasını nasıl kaldırırım?"
           }
         }
       },
@@ -2193,7 +2213,7 @@
             "headline": "Kaynaklar nerede yaşıyor",
             "body": "Seçtiğiniz her yayın için tek bir ekran.",
             "steps": {
-              "0": "Siz sekmesi, sonra Kaynaklar.",
+              "0": "Sana Özel, ardından Profil, ardından Yayınlar.",
               "1": "Bir makalenin ••• menüsündeki \"Tercih edilmeyen\" hemen uygulanır, Geri Al seçeneği sunulur ve yayın Kaynaklar bölümünde görünür."
             },
             "ask": "Hangi kaynakları gördüğümü nereden yönetirim?"
@@ -2363,7 +2383,7 @@
             "headline": "Anahtarlar nerede",
             "body": "Uygulamanın her yerinden birkaç dokunuş.",
             "steps": {
-              "0": "Siz sekmesi, sonra Ayarlar.",
+              "0": "Ayarlar sekmesi.",
               "1": "Mera Protokolü."
             },
             "ask": "Mera Protokolü ekranı nerede?"
@@ -2866,7 +2886,7 @@
   "publicationPage": {
     "latest": "Güncel",
     "noLatest": "Bu kaynaktan son makaleler yok.",
-    "noTopHeadlines": "Şu anda bu kaynaktan öne çıkan başlık yok. Güncel'i deneyin.",
+    "noTopHeadlines": "Bu kaynaktan şu an manşet yok. Son haberler bölümünü dene.",
     "notFound": "Bu kaynak hakkında henüz daha fazla ayrıntımız yok.",
     "offlineHint": "Tam ayrıntıları görmek için bağlan",
     "loadError": "Ayrıntılar yüklenemedi",
@@ -2890,16 +2910,28 @@
     "notPreferHint": "Makalelerini Akışınızdan gizler",
     "includedWith": "{{country}} ile birlikte dahil",
     "includedWithA11y": "Tercih edilen, {{country}} ile birlikte dahil",
-    "includedWithHelp": "Bu yayın {{country}} ile birlikte dahil edilir. Bunu değiştirmek için Kaynaklar bölümünden {{country}} ülkesini kaldırın.",
+    "includedWithHelp": "{{country}} ile birlikte dahil. Bunu değiştirmek için Yayınlar bölümünden {{country}} seçeneğini kaldır.",
     "readingScore": "Telefonda okuma puanı {{score}}/100",
     "readingScoreA11y": "Telefonda okuma puanı {{score}}, 100 üzerinden",
-    "readingScoreHint": "Dokununca yayının raporu mera.news üzerinde, İngilizce olarak açılır."
+    "readingScoreHint": "Dokununca yayının raporu mera.news üzerinde, İngilizce olarak açılır.",
+    "noPreference": "Tercih yok",
+    "prefA11y": "{{publisher}} için tercihin: {{choice}}",
+    "criteria": {
+      "popups": "Açılır pencereler",
+      "ads": "Reklamlar",
+      "paywall": "Ödeme duvarı",
+      "structure": "Sayfa yapısı",
+      "translation": "Çeviri",
+      "a11y": "{{criterion}}, 100 üzerinden {{score}}",
+      "fullReport": "mera.news üzerinde tam rapor"
+    }
   },
   "nav": {
     "page": {
       "stories": "Haberler",
       "saved": "Kaydedilenler",
-      "stats": "Etkinlik"
+      "stats": "Etkinlik",
+      "inbox": "Gelen kutusu"
     },
     "rearrangeA11y": "{{tab}} sayfalarını yeniden düzenle",
     "pillA11y": "{{label}}, {{count}} içinde {{index}}",
@@ -2923,7 +2955,7 @@
     "header": "Mera okurken",
     "world1": "Dünyada şu an neler olduğunu gör",
     "world2": "Şu anın en büyük haberleri, herkes için aynı",
-    "country1": "{{country}} için bugünün manşetleri",
+    "country1": "Bugün {{country}} manşetleri",
     "country2": "{{country}} ülkesinde şu anın en büyük haberleri",
     "saved1": "Sonra için kaydettiğiniz bir makaleyi okumaya devam edin",
     "saved2": "Sonra için sakladıklarınızı okuyun",
@@ -3076,12 +3108,12 @@
     "profile": {
       "facts": "Gerçekler",
       "places": "Yerler",
-      "sources": "Kaynaklar",
+      "sources": "Yayınlar",
       "viewAll": "{{count}} öğenin tümünü gör",
       "factsEmpty": "Henüz bir şey yok. Mera’ya hayatınızı anlatın, burada görünsün.",
       "placesEmpty": "Henüz yer yok",
       "addCity": "Şehir ekle",
-      "sourcesEmpty": "Hiçbiri ayarlanmadı. Mera tüm kaynaklara aynı davranır.",
+      "sourcesEmpty": "Hiçbiri ayarlanmadı. Mera tüm yayınlara eşit davranır.",
       "adjusted_one": "{{count}} ayarlandı",
       "adjusted_other": "{{count}} ayarlandı",
       "changes": "Profilinizdeki değişiklikler",
@@ -3090,14 +3122,15 @@
       "topicCount_other": "{{count}} konu"
     },
     "sources": {
-      "title": "Kaynaklar",
+      "title": "Yayınlar",
       "find": "Bir yayın veya ülke bulun",
       "footnote": "Değiştirmek için birine dokunun. Bir makalenin ••• menüsündeki \"Tercih edilmeyen\" seçeneği de buraya eklenir.",
       "empty": "Henüz hiçbir kaynak seçmediniz. Bir yayını aratın ve tercih edin ya da Akışınızdan gizleyin. Bir makalenin ••• menüsündeki \"Tercih edilmeyen\" seçeneği de buraya eklenir.",
       "countryCleared": "{{country}} artık tercih edilen değil",
       "saveError": "Bu kaydedilemedi. Lütfen tekrar deneyin.",
       "addedFromLink": "Tercih edilen kaynaklarınıza eklendi",
-      "addFromLinkFailed": "Bu yayın eklenemedi. Onu Kaynaklar'da bulun."
+      "addFromLinkFailed": "Bu yayın eklenemedi. Bunun yerine Yayınlar bölümünde bulabilirsin.",
+      "filterEmpty": "Henüz burada bir şey yok."
     },
     "settings": {
       "yourPlan": "Planınız",
@@ -3106,7 +3139,7 @@
       "backupOff": "Yedekleme kapalı",
       "backupOn": "Yedekleme açık",
       "developer": "Geliştirici",
-      "developerHint": "Sürüm satırında Gözlemlenebilirlik ve derlemeyi gösterir.",
+      "developerHint": "Okuma geçmişi dışa aktarımını ve sürüm satırındaki derlemeyi gösterir.",
       "developerMode": "Geliştirici modu",
       "developerOn": "Geliştirici modu açık",
       "groupGeneral": "Genel",
@@ -3385,7 +3418,9 @@
       "translateTitle": "Sayfaları çevir",
       "translateDeviceNote": "Bu telefondaki çeviriler daha az doğru olabilir.",
       "translateBest": "En iyi kalite",
-      "translateBestOnPhoneA11y": "En iyi kalite, Bu telefonda kullanılır, Mera Protocol açılır"
+      "translateBestOnPhoneA11y": "En iyi kalite, Bu telefonda kullanılır, Mera Protocol açılır",
+      "sitesTitle": "Siteler",
+      "siteKept": "Oturum açmalar korundu"
     },
     "lang": {
       "title": "Bu sayfayı şu dilde göster",
@@ -3440,5 +3475,9 @@
     "ready": "{{language}} hazır",
     "allReady": "Tüm diller hazır",
     "failed": "{{language}} indirilemedi"
+  },
+  "sheets": {
+    "addAnother": "Bir tane daha ekle",
+    "following": "{{story}} takip ediliyor"
   }
 }

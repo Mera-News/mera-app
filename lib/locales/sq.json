@@ -486,7 +486,7 @@
     "publishers": "Botuesit",
     "noPublishers": "Nuk ka botues për këtë vend",
     "noArticlesFound": "Nuk u gjetën artikuj",
-    "topHeadlines": "Titujt kryesorë",
+    "topHeadlines": "Titujt",
     "badgeGovernment": "Burim qeveritar",
     "badgeRegulator": "Agjenci zyrtare"
   },
@@ -552,6 +552,18 @@
       "shopping": "Blerje",
       "sports": "Sport",
       "travel_transportation": "Udhëtime dhe transport"
+    },
+    "setup": {
+      "sentence": "Unë lexoj lajme nga {blank}",
+      "placeholder": "një botim ose vend",
+      "field": "Një botim ose vend"
+    },
+    "addPagesA11y": "Shto faqe te Eksploro",
+    "pageRemoved": "{{name}} u hoq nga Eksploro",
+    "subscribeAsk": {
+      "title": "A je abonuar te {{publisher}}?",
+      "yes": "Po",
+      "no": "Jo"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, me drejtshkrimin e korrigjuar",
     "regenerateWithWeb": "Rigjenero me kërkim në web",
     "regenerateLoading": "Po kërkoj në web opsione të reja",
-    "regenerateDone": "Opsionet u përditësuan nga web"
+    "regenerateDone": "Opsionet u përditësuan nga web",
+    "trendingNow": "Në tendencë tani",
+    "followStoryA11y": "Ndiq {{story}}"
   },
   "notificationCenter": {
     "title": "Njoftimet",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera përdor {{used}}. {{free}} të lira në këtë telefon.",
     "meterUsedOnly": "Mera përdor {{used}}.",
     "meterDatabase": "Artikujt dhe profili",
-    "meterBackup": "Kopja rezervë"
+    "meterBackup": "Kopja rezervë",
+    "onPhoneHint": "Të dhënat e papërpunuara që ndërtojnë burimin tënd të lajmeve",
+    "clearFeedCacheTitle": "Pastro memorien e lajmeve",
+    "clearFeedCacheHint": "Artikujt, pikët dhe shënimet e shkarkuara. Mera i shkarkon dhe i vlerëson përsëri.",
+    "clearFeedCacheBody": "Kjo fshin çdo artikull, pikë dhe shënim të shkarkuar në këtë telefon, pastaj i merr dhe i vlerëson përsëri lajmet e tua. Faktet dhe temat e tua mbeten.",
+    "feedCacheClearedTitle": "Memoria e lajmeve u pastrua",
+    "feedCacheClearedBody": "Mera po i merr dhe i vlerëson përsëri lajmet e tua."
   },
   "backup": {
     "title": "Kopja rezervë",
@@ -1392,11 +1412,11 @@
     "genericError": "Komentin nuk e dërgova dot për shkak të një gabimi të papritur."
   },
   "observability": {
-    "title": "Vëzhgueshmëria",
+    "title": "Çfarë ka në këtë telefon",
     "noteTitle": "Të dhënat e tua, në pajisjen tënde",
     "noteBody": "Ky ekran lexon drejtpërdrejt bazën e të dhënave të Mera në pajisje. Këto janë të dhënat që ndërtojnë lajmet e tua, të shfaqura këtu për transparencë dhe gjetjen e gabimeve. Serverat e Mera nuk ruajnë faktet e tua, historikun e leximit apo sugjerimet e ndërtuara prej tyre.",
     "noteExceptions": "Përjashtime: profili yt i llogarisë (hyrja, plani, njoftimet, gjuha) sinkronizohet me llogarinë tënde Mera, përgjigjet që i dërgon ekipit të Mera mbahen bashkë me të, dhe kur AI në cloud është i aktivizuar, faktet e tua enkriptohen në këtë pajisje përpara se të dërgohen për vlerësim dhe kontroll temash.",
-    "noteFooter": "Vlerat këtu janë të papërpunuara dhe diagnostikuese. Rreshtat e lajmeve pastrohen vetë pas 48 orësh. Mund të fshish faktet, memorien e lajmeve dhe historikun e shikimit nga Menaxho të dhënat.",
+    "noteFooter": "Vlerat këtu janë të papërpunuara dhe diagnostikuese. Rreshtat e lajmeve pastrohen vetvetiu pas 48 orësh. Mund të fshish faktet, memorien e lajmeve dhe historikun e shikimit te Të dhënat e tua.",
     "articles": "Artikujt",
     "relevant": "Të përshtatshme",
     "unscored": "Pa vlerësim",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Ke filtruar \"{{filter}}\". E shfaqim sepse është lajm i madh."
   },
   "headlineDepth": {
-    "title": "Titujt kryesorë",
+    "title": "Titujt",
     "subtitle": "Sa lajme lexon Mera për ty",
     "intro": "Mera lexon historitë më të mëdha në çdo seksion, pastaj zgjedh ato që kanë rëndësi për ty. Ngri një seksion për të parë më shumë, ose ul për ta mbajtur të shkurtër.",
     "worldwide": "Në botë",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Flet me Mera dhe ajo dëgjon pjesët e qëndrueshme.",
               "1": "Ia thua drejtpërdrejt: \"U zhvendosa në Lisbonë.\"",
-              "2": "I shton ose heq vetë në skedën Ti."
+              "2": "Ti i shton ose i heq vetë te Për ty, në faqen Profili."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Disa fakte kanë më shumë peshë se të tjerat",
-            "body": "Në skedën Ti, hap faktet e tua dhe prek çdo gjë që Mera di për ty për të vendosur nivelin e feed-it, ta riformulosh ose ta heqësh. Ulja e peshës së diçkaje është më e butë se fshirja e saj, dhe zakonisht është hapi i parë më i mirë.\n\nWait, the term given is \"Niveli i feed-it\", so the phrase should use it in a grammatical way: \"për ta vendosur Nivelin e feed-it\" would alter the term. I'll keep the app's term form as closely as possible:\n\nNë skedën Ti, hap faktet e tua dhe prek çdo gjë që Mera di për ty për të vendosur Nivelin e feed-it, ta riformulosh ose ta heqësh. Ulja e peshës së diçkaje është më e butë se fshirja e saj, dhe zakonisht është hapi i parë më i mirë.",
+            "body": "Te Për ty, hap Profilin, pastaj faktet e tua, dhe prek çdo gjë që Mera di për ty për të caktuar nivelin e burimit, për ta riformuluar ose për ta hequr. Ulja e rëndësisë është më e butë se fshirja, dhe zakonisht është hapi i parë më i mirë.",
             "ask": "Si ndryshoj sa e rëndësishëm është një nga faktet e mia?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Bota",
+        "title": "Eksploro",
         "subtitle": "Të njëjtat lajme kryesore që marrin të gjithë të tjerët.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Qëllimisht pa përshtatje për ty",
-            "body": "Bota është i vetmi vend ku Mera nuk e përdor profilin tënd. Asgjë këtu nuk vlerësohet për ty, nuk ka arsye, dhe asgjë nuk mësohet nga ajo që hap këtu. Vetëm ajo me çfarë po nisin redaksitë e çdo vendi. Burimi i shfaqur për çdo histori dhe rendi varen nga gjuha jote dhe pikëzimi i lexueshmërisë.",
+            "body": "Eksploro është e vetmja vend ku Mera nuk e përdor profilin tënd. Asgjë këtu nuk vlerësohet për ty, nuk ka arsye, dhe asgjë nuk mësohet nga ajo që hap këtu. Vetëm ajo që po nxjerrin redaksitë e çdo vendi në krye. Botimi i shfaqur për çdo histori, dhe renditja, varen nga gjuha jote dhe pikët e leximit.",
             "ask": "Pse Bota nuk është e personalizuar?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Shtimi i një vendi",
-            "body": "Ku shton një vend te Bota?",
+            "body": "Ku shton një vend te Eksploro?",
             "choose": {
               "places": {
                 "label": "Vendet e tua",
-                "feedback": "Vendet e tua shtojnë vendet e tyre vetë. Për çdo vend tjetër, mbaj shtypur emrin e një faqeje në krye të Botës."
+                "feedback": "Vendet e tua shtojnë vendet e tyre vetë. Për çdo vend tjetër, prek + në fund të rreshtit të çipave."
               },
               "sources": {
-                "label": "Një shtypje e gjatë mbi emrin e një faqeje të Botës",
-                "feedback": "Saktë. Mbaj shtypur emrin e faqes, pastaj kërko vendin dhe shtoje."
+                "label": "Shenja + në fund të rreshtit të çipave",
+                "feedback": "Saktë. Prek +, shkruaj vendin, pastaj shtoje dhe prek Të mbaruara."
               },
               "settings": {
                 "label": "Cilësimet",
-                "feedback": "Jo. Cilësimet është një faqe e skedës Ti, dhe vendet nuk janë atje."
+                "feedback": "Jo. Cilësimet janë skedë e veçantë, dhe vendet nuk janë atje."
               }
             }
           },
           "search": {
             "headline": "Kërkimi i lajmeve",
-            "body": "Ikona e kërkimit në krye të Botës shikon titujt e fundit, rreth dy ditët e fundit, jo një arkiv. Është për \"çfarë ndodhi me atë gjënë\", jo për kërkime."
+            "body": "Ikona e kërkimit në krye të Eksplorimit kërkon në titujt e fundit, afërsisht dy ditët e fundit, jo në arkiv. Është për “çfarë ndodhi me atë gjë”, jo për kërkim."
           },
           "hide-a-chip": {
             "headline": "Shumë vende",
-            "body": "Mbaj shtypur emrin e një faqeje, pastaj prek x te një vend për ta fshehur faqen e tij. Nëse vendi vjen nga një nga vendet e tua, vendi mbetet në profilin tënd dhe vetëm faqja largohet.",
-            "ask": "Si heq një faqe vendi nga Bota?"
+            "body": "Shtyp dhe mbaj çdo çip, pastaj prek x te një vend për të hequr faqen e tij. Nëse vendi vjen nga një nga vendet e tua, vendi mbetet në profilin tënd dhe vetëm faqja largohet.",
+            "ask": "Si heq një faqe vendi nga Eksploro?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Ku jetojnë burimet",
             "body": "Një ekran për çdo botues që ke zgjedhur.",
             "steps": {
-              "0": "Skeda Ti, pastaj Burimet.",
+              "0": "Për ty, pastaj Profili, pastaj Botimet.",
               "1": "\"Jo e preferuar\" në menunë ••• të një artikulli hyn në fuqi menjëherë, me Anulo, dhe botuesi shfaqet më pas te Burimet."
             },
             "ask": "Ku menaxhoj cilët burime shoh?"
@@ -2475,7 +2495,7 @@
             "headline": "Ku janë çelësat",
             "body": "Disa prekje nga kudo në aplikacion.",
             "steps": {
-              "0": "Skeda Ti, pastaj Cilësimet.",
+              "0": "Skeda Cilësimet.",
               "1": "Protokolli Mera."
             },
             "ask": "Ku është ekrani i Protokollit Mera?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Më të fundit",
     "noLatest": "Asnjë artikull i fundit nga ky burim.",
-    "noTopHeadlines": "Asnjë titull kryesor nga ky burim tani. Provo Më të fundit.",
+    "noTopHeadlines": "Asnjë titull nga ky burim tani. Provo Më të fundit.",
     "notFound": "Nuk kemi ende më shumë detaje për këtë burim.",
     "offlineHint": "Lidhu për të parë detajet e plota",
     "loadError": "Detajet nuk u ngarkuan",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Fsheh artikujt e tij nga feed-i yt",
     "includedWith": "Përfshirë me {{country}}",
     "includedWithA11y": "I preferuar, përfshirë me {{country}}",
-    "includedWithHelp": "Përfshirë me {{country}}. Për ta ndryshuar, hiq {{country}} te Burimet.",
+    "includedWithHelp": "Përfshirë me {{country}}. Për ta ndryshuar këtë, hiq {{country}} te Botimet.",
     "readingScore": "Pikët e leximit në telefon {{score}}/100",
     "readingScoreA11y": "Pikët e leximit në telefon {{score}} nga 100",
-    "readingScoreHint": "Hap raportin në mera.news, në anglisht."
+    "readingScoreHint": "Hap raportin në mera.news, në anglisht.",
+    "noPreference": "Pa preferencë",
+    "prefA11y": "Preferenca jote për {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Dritare kërcyese",
+      "ads": "Reklama",
+      "paywall": "Mur pagese",
+      "structure": "Struktura e faqes",
+      "translation": "Përkthimi",
+      "a11y": "{{criterion}}, {{score}} nga 100",
+      "fullReport": "Raporti i plotë në mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Histori",
       "saved": "Të ruajtura",
-      "stats": "Aktiviteti"
+      "stats": "Aktiviteti",
+      "inbox": "Kutia hyrëse"
     },
     "rearrangeA11y": "Rirendit faqet e {{tab}}",
     "pillA11y": "{{label}}, {{index}} nga {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Ndërsa Mera lexon",
     "world1": "Shiko çfarë po ndodh tani në botë",
     "world2": "Historitë më të mëdha tani, të njëjta për të gjithë",
-    "country1": "Titujt kryesorë në {{country}} sot",
+    "country1": "Titujt në {{country}} sot",
     "country2": "Historitë më të mëdha në {{country}} tani",
     "saved1": "Merr një artikull që ke ruajtur për më vonë",
     "saved2": "Lexo atë që ke lënë për më vonë",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Fakte",
       "places": "Vende",
-      "sources": "Burime",
+      "sources": "Botimet",
       "viewAll": "Shiko të gjithë {{count}}",
       "factsEmpty": "Asgjë ende. Tregoji Mera për jetën tënde dhe do të shfaqet këtu.",
       "placesEmpty": "Asnjë vend ende",
       "addCity": "Shto një qytet",
-      "sourcesEmpty": "Asnjë nuk është rregulluar. Mera i trajton të gjithë burimet njësoj.",
+      "sourcesEmpty": "Asnjë nuk është rregulluar. Mera i trajton të gjitha botimet njësoj.",
       "adjusted_one": "{{count}} i rregulluar",
       "adjusted_other": "{{count}} të rregulluar",
       "changes": "Ndryshimet në profilin tënd",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} tema"
     },
     "sources": {
-      "title": "Burime",
+      "title": "Botimet",
       "find": "Gjej një botues ose vend",
       "footnote": "Prek një për ta ndryshuar. \"Nuk preferohet\" në menynë ••• të një artikulli shfaqet edhe këtu.",
       "empty": "Ende nuk ke zgjedhur asnjë burim. Kërko një botues për ta preferuar ose për ta fshehur nga feed-i yt. \"Nuk preferohet\" në menynë ••• të një artikulli shfaqet edhe këtu.",
       "countryCleared": "{{country}} nuk preferohet më",
       "saveError": "Nuk u ruajt. Provo përsëri.",
       "addedFromLink": "U shtua te burimet e preferuara",
-      "addFromLinkFailed": "Nuk u shtua ky botues. Gjeje në Burime në vend të kësaj."
+      "addFromLinkFailed": "Nuk u shtua ai botim. Gjeje te Botimet.",
+      "filterEmpty": "Ende asgjë këtu."
     },
     "settings": {
       "yourPlan": "Plani yt",
@@ -3101,7 +3134,7 @@
       "backupOff": "Rezervimi joaktiv",
       "backupOn": "Rezervimi aktiv",
       "developer": "Zhvilluesi",
-      "developerHint": "Shfaq Vëzhgueshmërinë dhe ndërtimin në rreshtin e versionit.",
+      "developerHint": "Shfaq eksportimin e historikut të leximit dhe ndërtimin në rreshtin e versionit.",
       "developerMode": "Modaliteti i zhvilluesit",
       "developerOn": "Modaliteti i zhvilluesit aktiv",
       "groupGeneral": "Të përgjithshme",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Përkthe faqet",
       "translateDeviceNote": "Përkthimet në këtë telefon mund të jenë më pak të sakta.",
       "translateBest": "Cilësia më e mirë",
-      "translateBestOnPhoneA11y": "Cilësia më e mirë, përdor Në këtë telefon, hap Protokolli Mera"
+      "translateBestOnPhoneA11y": "Cilësia më e mirë, përdor Në këtë telefon, hap Protokolli Mera",
+      "sitesTitle": "Faqet",
+      "siteKept": "Hyrjet u ruajtën"
     },
     "lang": {
       "title": "Shfaq këtë faqe në",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} është gati",
     "allReady": "Të gjitha gjuhët janë gati",
     "failed": "{{language}} nuk u shkarkua"
+  },
+  "sheets": {
+    "addAnother": "Shto një tjetër",
+    "following": "Po ndjek {{story}}"
   }
 }

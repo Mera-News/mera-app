@@ -486,7 +486,7 @@
     "publishers": "Kirjastajad",
     "noPublishers": "Selle riigi kirjastajaid pole",
     "noArticlesFound": "Artikleid ei leitud",
-    "topHeadlines": "Peamised pealkirjad",
+    "topHeadlines": "Pealkirjad",
     "badgeGovernment": "Riigiallikas",
     "badgeRegulator": "Ametlik asutus"
   },
@@ -552,6 +552,18 @@
       "shopping": "Ostlemine",
       "sports": "Sport",
       "travel_transportation": "Reisimine ja transport"
+    },
+    "setup": {
+      "sentence": "Ma loen uudiseid kohast {blank}",
+      "placeholder": "väljaanne või riik",
+      "field": "Väljaanne või riik"
+    },
+    "addPagesA11y": "Lisa lehti jaotisse Avasta",
+    "pageRemoved": "{{name}} eemaldati jaotisest Avasta",
+    "subscribeAsk": {
+      "title": "Kas tellid väljaannet {{publisher}}?",
+      "yes": "Jah",
+      "no": "Ei"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, õigekirja parandatud",
     "regenerateWithWeb": "Genereeri veebiotsinguga uuesti",
     "regenerateLoading": "Otsin veebist uusi valikuid",
-    "regenerateDone": "Valikud uuendati veebist"
+    "regenerateDone": "Valikud uuendati veebist",
+    "trendingNow": "Praegu populaarne",
+    "followStoryA11y": "Jälgi teemat {{story}}"
   },
   "notificationCenter": {
     "title": "Teavitused",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera kasutab {{used}}. Sellel telefonil on {{free}} vaba ruumi.",
     "meterUsedOnly": "Mera kasutab {{used}}.",
     "meterDatabase": "Artiklid ja profiil",
-    "meterBackup": "Varukoopia"
+    "meterBackup": "Varukoopia",
+    "onPhoneHint": "Toored andmed, millest sinu voog koostatakse",
+    "clearFeedCacheTitle": "Tühjenda voo vahemälu",
+    "clearFeedCacheHint": "Allalaaditud artiklid, hinded ja märkmed. Mera laadib need uuesti alla ja hindab uuesti.",
+    "clearFeedCacheBody": "See kustutab selles telefonis kõik allalaaditud artiklid, hinded ja märkmed ning seejärel laadib ja hindab uudised uuesti. Sinu faktid ja teemad jäävad alles.",
+    "feedCacheClearedTitle": "Voo vahemälu tühjendatud",
+    "feedCacheClearedBody": "Mera laadib ja hindab sinu uudiseid uuesti."
   },
   "backup": {
     "title": "Varukoopia",
@@ -1392,11 +1412,11 @@
     "genericError": "Tagasisidet ei saanud saata ootamatu vea tõttu."
   },
   "observability": {
-    "title": "Vaatlemine",
+    "title": "Mis selles telefonis on",
     "noteTitle": "Sinu andmed sinu seadmes",
     "noteBody": "See ekraan loeb Mera seadmesisest andmebaasi otse. See on andmestik, mis koostab sinu voo, ja siin on see nähtav silumise ja kontrolli jaoks. Mera serverid ei salvesta sinu fakte, lugemisajalugu ega neist koostatud soovitusi.",
     "noteExceptions": "Erandid: sinu konto profiil (sisselogimine, tellimus, teavitused, keel) sünkroonitakse sinu Mera kontoga, Mera tiimile saadetud vastused jäävad sinna koos kontoga ja kui pilve-AI on sisse lülitatud, krüpteeritakse sinu faktid enne hindamiseks ja teemakontrolliks saatmist sellel seadmel.",
-    "noteFooter": "Siinsed väärtused on toorandmed ja diagnostilised. Voo read kustuvad iseenesest 48 tunni pärast. Saad oma fakte, voo vahemälu ja vaatamisajalugu kustutada jaotisest Halda andmeid.",
+    "noteFooter": "Siin olevad väärtused on toored ja diagnostilised. Voo read kustuvad iseenesest 48 tunni pärast. Saad kustutada oma faktid, voo vahemälu ja vaatamisajaloo jaotises Sinu andmed.",
     "articles": "Artiklid",
     "relevant": "Asjakohased",
     "unscored": "Hindamata",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Filtreerisid \"{{filter}}\". Näitame seda, sest see on suur uudis"
   },
   "headlineDepth": {
-    "title": "Esiletõstetud pealkirjad",
+    "title": "Pealkirjad",
     "subtitle": "Mitu lugu Mera sulle loeb",
     "intro": "Mera loeb iga jaotise suurimad lood ja valib välja need, mis on sulle olulised. Tõsta jaotist, et näha rohkem, või lase sel madalamal olla, et asi oleks kompaktne.",
     "worldwide": "Üleilmne",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Sa räägid Meraga ja see kuulab püsivaid asju.",
               "1": "Sa ütled otse: \"Kolisin Lissaboni.\"",
-              "2": "Lisad või eemaldad neid ise vahekaardil Sina."
+              "2": "Lisad või eemaldad need ise jaotises Sinu jaoks, profiili lehel."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Mõned faktid on olulisemad kui teised",
-            "body": "Vahekaardil Sina ava oma faktid ja puuduta kõike, mida Mera sinu kohta teab, et määrata selle voogu tase, sõnastada see ümber või eemaldada. Millegi langetamine on leebem kui kustutamine ja tavaliselt parem esimene samm.",
+            "body": "Ava jaotises Sinu jaoks profiil ja seejärel oma faktid. Puuduta mida tahes, mida Mera sinu kohta teab, et määrata selle voo tase, sõnastada see ümber või eemaldada. Mõne asja tagasilükkamine on leebem kui kustutamine ja tavaliselt esimene parem samm.",
             "ask": "Kuidas muuta, kui oluline on üks mu faktidest?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Maailm",
+        "title": "Avasta",
         "subtitle": "Samad pealkirjad, mis kõik teised saavad.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Tahtlikult sinu kohta mitte",
-            "body": "Maailm on ainus koht, kus Mera sinu profiili ei kasuta. Siin ei hinnata midagi sinu jaoks, põhjusi ei ole ja siin avatud asjadest ei õpita midagi. On ainult see, mida iga riigi toimetused esile tõstavad. Iga loo juures näidatud väljaanne ja järjekord sõltuvad sinu keelest ja lugemisskoorist.",
+            "body": "Avasta on ainus koht, kus Mera ei kasuta sinu profiili. Siin ei hinnata midagi sinu jaoks, põhjuseid ei ole ja midagi ei õpita sellest, mida siin avad. Näed lihtsalt, millega iga riigi toimetused parasjagu esile tulevad. Iga loo juures kuvatav väljaanne ja järjekord sõltuvad sinu keelest ja lugemishinnangust.",
             "ask": "Miks Maailm pole isikupärastatud?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Riigi lisamine",
-            "body": "Kust lisad riigi Maailma alla?",
+            "body": "Kuhu lisad riigi jaotisse Avasta?",
             "choose": {
               "places": {
                 "label": "Sinu kohad",
-                "feedback": "Sinu kohad lisavad oma riigid ise. Mis tahes muu riigi puhul vajuta ja hoia Maailma päises lehe nime peal."
+                "feedback": "Sinu kohad lisavad oma riigid automaatselt. Iga muu riigi jaoks puuduta kiipide rea lõpus olevat +."
               },
               "sources": {
-                "label": "Pikk vajutus Maailma lehe nimel",
-                "feedback": "Õige. Vajuta ja hoia lehe nime peal, otsi riik üles ja lisa see."
+                "label": "Kiipide rea lõpus olev +",
+                "feedback": "Õige. Puuduta +, kirjuta riik, lisa see ja puuduta Valmis."
               },
               "settings": {
                 "label": "Seaded",
-                "feedback": "Ei. Seaded on sinu lehe Sina alajaotis ja riike seal pole."
+                "feedback": "Ei. Seaded on eraldi vahekaart ja riike seal pole."
               }
             }
           },
           "search": {
             "headline": "Uudiste otsimine",
-            "body": "Maailma päises olev otsinguikoon otsib värskeid pealkirju, umbes viimase kahe päeva omi, mitte arhiivist. See on mõeldud küsimuseks „mis selle asjaga juhtus“, mitte uurimistööks."
+            "body": "Avasta päises olev otsinguikoon otsib viimaste pealkirjade hulgast, umbes viimase kahe päeva omadest, mitte arhiivist. See on mõeldud küsimuseks \"mis selle asjaga juhtus\", mitte uurimistöö jaoks."
           },
           "hide-a-chip": {
             "headline": "Liiga palju riike",
-            "body": "Vajuta ja hoia lehe nime peal ning puuduta riigi juures olevat x-i, et selle leht peita. Kui riik tuleb ühest sinu kohast, jääb koht profiili alles ja kaob ainult leht.",
-            "ask": "Kuidas ma Maailmast riigi lehe eemaldan?"
+            "body": "Vajuta ja hoia all mis tahes kiipi, seejärel puuduta riigi juures olevat x-i, et eemaldada selle leht. Kui riik tuleb ühest sinu kohast, jääb koht sinu profiili alles ja eemaldatakse ainult leht.",
+            "ask": "Kuidas eemaldan jaotisest Avasta riigi lehe?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Kus allikad elavad",
             "body": "Üks ekraan iga väljaande jaoks, mille valisid.",
             "steps": {
-              "0": "Sina-sakk, siis Allikad.",
+              "0": "Sinu jaoks, seejärel Profiil, seejärel Väljaanded.",
               "1": "Artikli ••• menüüs „Pole eelistatud“ jõustub kohe koos tagasivõtmisega, ja väljaanne ilmub seejärel Allikatesse."
             },
             "ask": "Kust ma haldan, milliseid allikaid näen?"
@@ -2475,7 +2495,7 @@
             "headline": "Kus lülitid on",
             "body": "Mõne puudutusega igast rakenduse kohast.",
             "steps": {
-              "0": "Sina-vahekaart, seejärel Seaded.",
+              "0": "Seadete vahekaart.",
               "1": "Mera protokoll."
             },
             "ask": "Kus on Mera protokolli ekraan?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Uusim",
     "noLatest": "Sellelt allikalt pole hiljutisi artikleid.",
-    "noTopHeadlines": "Sellelt allikalt pole praegu esiletõstetud pealkirju. Proovi vahekaarti Uusim.",
+    "noTopHeadlines": "Sellelt allikalt pole praegu pealkirju. Proovi jaotist Viimased.",
     "notFound": "Sellest allikast meil veel rohkem üksikasju pole.",
     "offlineHint": "Täisandmete nägemiseks ühenda internetiga",
     "loadError": "Üksikasju ei õnnestunud laadida",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Peidab selle artiklid sinu voost",
     "includedWith": "Kaasatud: {{country}}",
     "includedWithA11y": "Eelistatud, kaasatud: {{country}}",
-    "includedWithHelp": "Kaasatud: {{country}}. Selle muutmiseks eemalda {{country}} jaotisest Allikad.",
+    "includedWithHelp": "Kaasatud riigi {{country}} kaudu. Selle muutmiseks eemalda {{country}} jaotisest Väljaanded.",
     "readingScore": "Telefonis loetavuse skoor {{score}}/100",
     "readingScoreA11y": "Telefonis loetavuse skoor {{score}} sajast",
-    "readingScoreHint": "Avab raporti veebilehel mera.news, inglise keeles."
+    "readingScoreHint": "Avab raporti veebilehel mera.news, inglise keeles.",
+    "noPreference": "Eelistust pole",
+    "prefA11y": "Sinu eelistus väljaandele {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Hüpikaknad",
+      "ads": "Reklaamid",
+      "paywall": "Tasuseina",
+      "structure": "Lehe ülesehitus",
+      "translation": "Tõlge",
+      "a11y": "{{criterion}}, {{score}} sajast",
+      "fullReport": "Täisaruanne saidil mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Lood",
       "saved": "Salvestatud",
-      "stats": "Tegevus"
+      "stats": "Tegevus",
+      "inbox": "Postkast"
     },
     "rearrangeA11y": "Muuda lehtede {{tab}} järjekorda",
     "pillA11y": "{{label}}, {{index}} / {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Kuni Mera loeb",
     "world1": "Vaata, mis praegu maailmas toimub",
     "world2": "Praegu olulisimad lood, samad kõigile",
-    "country1": "Tänased peamised pealkirjad riigis {{country}}",
+    "country1": "Pealkirjad riigis {{country}} täna",
     "country2": "Praegu olulisimad lood riigis {{country}}",
     "saved1": "Võta edasi lugemiseks salvestatud artikkel",
     "saved2": "Loe edasi see, mille oled hiljemaks jätnud",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Faktid",
       "places": "Kohad",
-      "sources": "Allikad",
+      "sources": "Väljaanded",
       "viewAll": "Vaata kõiki {{count}}",
       "factsEmpty": "Veel pole midagi. Räägi Mera-le oma elust ja see ilmub siia.",
       "placesEmpty": "Kohti veel pole",
       "addCity": "Lisa linn",
-      "sourcesEmpty": "Ühtegi pole kohandatud. Mera kohtleb kõiki allikaid ühtmoodi.",
+      "sourcesEmpty": "Ühtegi pole kohandatud. Mera kohtleb kõiki väljaandeid ühtemoodi.",
       "adjusted_one": "{{count}} kohandatud",
       "adjusted_other": "{{count}} kohandatud",
       "changes": "Muudatused su profiilis",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} teemat"
     },
     "sources": {
-      "title": "Allikad",
+      "title": "Väljaanded",
       "find": "Otsi väljaannet või riiki",
       "footnote": "Puuduta ühte, et seda muuta. „Ei eelistata“ artikli ••• menüüst jõuab ka siia.",
       "empty": "Pole veel ühtegi allikat valinud. Otsi väljaannet, et see eelistada või oma voost peita. „Ei eelistata“ artikli ••• menüüst jõuab ka siia.",
       "countryCleared": "{{country}} ei ole enam eelistatud",
       "saveError": "Seda ei saanud salvestada. Proovi uuesti.",
       "addedFromLink": "Lisatud sinu eelistatud allikatele",
-      "addFromLinkFailed": "Seda väljaannet ei saanud lisada. Leia see hoopis allikate alt."
+      "addFromLinkFailed": "Seda väljaannet ei saanud lisada. Leia see hoopis jaotisest Väljaanded.",
+      "filterEmpty": "Siin pole veel midagi."
     },
     "settings": {
       "yourPlan": "Sinu plaan",
@@ -3101,7 +3134,7 @@
       "backupOff": "Varundus väljas",
       "backupOn": "Varundus sees",
       "developer": "Arendaja",
-      "developerHint": "Näitab versioonireal jälgitavust ja ehitust.",
+      "developerHint": "Versiooni real kuvatakse lugemisajaloo eksport ja ehitusnumber.",
       "developerMode": "Arendajarežiim",
       "developerOn": "Arendajarežiim sees",
       "groupGeneral": "Üldine",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Lehekülgede tõlkimine",
       "translateDeviceNote": "Selles telefonis tehtud tõlked võivad olla vähem täpsed.",
       "translateBest": "Parim kvaliteet",
-      "translateBestOnPhoneA11y": "Parim kvaliteet, kasutab Selles telefonis, avab Mera protokolli"
+      "translateBestOnPhoneA11y": "Parim kvaliteet, kasutab Selles telefonis, avab Mera protokolli",
+      "sitesTitle": "Saidid",
+      "siteKept": "Sisselogimised on alles"
     },
     "lang": {
       "title": "Kuva see leht keeles",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} on valmis",
     "allReady": "Kõik keeled on valmis",
     "failed": "Keele {{language}} allalaadimine ebaõnnestus"
+  },
+  "sheets": {
+    "addAnother": "Lisa veel üks",
+    "following": "Jälgid teemat {{story}}"
   }
 }

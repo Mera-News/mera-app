@@ -486,7 +486,7 @@
     "publishers": "Udgivere",
     "noPublishers": "Ingen udgivere for dette land",
     "noArticlesFound": "Ingen artikler fundet",
-    "topHeadlines": "Store overskrifter",
+    "topHeadlines": "Overskrifter",
     "badgeGovernment": "Statskilde",
     "badgeRegulator": "Officielt agentur"
   },
@@ -552,6 +552,18 @@
       "shopping": "Shopping",
       "sports": "Sport",
       "travel_transportation": "Rejser og transport"
+    },
+    "setup": {
+      "sentence": "Jeg læser nyheder fra {blank}",
+      "placeholder": "en avis eller et land",
+      "field": "En avis eller et land"
+    },
+    "addPagesA11y": "Tilføj sider til Udforsk",
+    "pageRemoved": "{{name}} er fjernet fra Udforsk",
+    "subscribeAsk": {
+      "title": "Abonnerer du på {{publisher}}?",
+      "yes": "Ja",
+      "no": "Nej"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, med stavningen rettet",
     "regenerateWithWeb": "Generer igen med websøgning",
     "regenerateLoading": "Søger på nettet efter nye valgmuligheder",
-    "regenerateDone": "Valgmuligheder opdateret fra nettet"
+    "regenerateDone": "Valgmuligheder opdateret fra nettet",
+    "trendingNow": "Trender nu",
+    "followStoryA11y": "Følg {{story}}"
   },
   "notificationCenter": {
     "title": "Notifikationer",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera bruger {{used}}. {{free}} ledig på denne telefon.",
     "meterUsedOnly": "Mera bruger {{used}}.",
     "meterDatabase": "Artikler og profil",
-    "meterBackup": "Sikkerhedskopi"
+    "meterBackup": "Sikkerhedskopi",
+    "onPhoneHint": "De rå data, der bygger dit feed",
+    "clearFeedCacheTitle": "Ryd feedcache",
+    "clearFeedCacheHint": "Hentede artikler, scorer og noter. Mera henter dem og scorer dem igen.",
+    "clearFeedCacheBody": "Dette sletter alle hentede artikler, scorer og noter på denne telefon, og henter og scorer dine nyheder igen. Dine fakta og emner bliver.",
+    "feedCacheClearedTitle": "Feedcache ryddet",
+    "feedCacheClearedBody": "Mera henter og scorer dine nyheder igen."
   },
   "backup": {
     "title": "Sikkerhedskopi",
@@ -1392,11 +1412,11 @@
     "genericError": "Feedback kunne ikke sendes på grund af en uventet fejl."
   },
   "observability": {
-    "title": "Overvågning",
+    "title": "Hvad der er på denne telefon",
     "noteTitle": "Dine data, på din enhed",
     "noteBody": "Denne skærm læser Meras database på enheden direkte. Det er de data, der bygger dit feed, vist her for overblik og fejlfinding. Meras servere gemmer ikke dine fakta, din læsehistorik eller de forslag, der bygges ud fra dem.",
     "noteExceptions": "Undtagelser: din kontoprofil (login, abonnement, notifikationer, sprog) synkroniseres til din Mera-konto, svar du sender til Mera-teamet gemmes sammen med den, og når cloud-AI er slået til, krypteres dine fakta på enheden, før de sendes til scoring og emnetjek.",
-    "noteFooter": "Værdierne her er rå og til diagnose. Rækker i feedet ryddes automatisk efter 48 timer. Du kan slette dine fakta, feed-cache og visningshistorik under Administrer data.",
+    "noteFooter": "Værdierne her er rå og diagnostiske. Rækker i feedet ryddes automatisk efter 48 timer. Du kan slette dine fakta, feedcache og visningshistorik under Dine data.",
     "articles": "Artikler",
     "relevant": "Relevant",
     "unscored": "Uden score",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Du filtrerede \"{{filter}}\". Vi viser den alligevel, fordi det er en stor nyhed"
   },
   "headlineDepth": {
-    "title": "Topoverskrifter",
+    "title": "Overskrifter",
     "subtitle": "Hvor mange Mera læser for dig",
     "intro": "Mera læser de største historier i hver sektion og vælger dem, der betyder noget for dig. Hæv en sektion for at se flere, eller sænk den for at holde det kort.",
     "worldwide": "Verden",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Du taler med Mera, og den lytter efter de varige ting.",
               "1": "Du siger det direkte: \"Jeg er flyttet til Lissabon.\"",
-              "2": "Du tilføjer eller fjerner dem selv under fanen Dig."
+              "2": "Du tilføjer eller fjerner dem selv under Til dig, på profilsiden."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Nogle fakta betyder mere end andre",
-            "body": "Åbn dine fakta under fanen Du, og tryk på det, Mera ved om dig, for at indstille dets Feed-niveau, skrive det om eller fjerne det. At nedtone noget er mildere end at slette det, og er som regel det bedste første skridt.",
+            "body": "Under Til dig åbner du Profil og derefter dine fakta, og trykker på det, Mera ved om dig, for at sætte feedniveau, omformulere det eller fjerne det. At nedprioritere noget er mildere end at slette det, og er som regel det bedre første skridt.",
             "ask": "Hvordan ændrer jeg, hvor vigtigt et af mine fakta er?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Verden",
+        "title": "Udforsk",
         "subtitle": "De samme overskrifter, som alle andre får.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Med vilje ikke om dig",
-            "body": "Verden er det ene sted, hvor Mera ikke bruger din profil. Intet her bliver vurderet for dig, der er ingen begrundelser, og intet lærer af det, du åbner her. Kun hvad hvert lands redaktioner har som hovedhistorie. Hvilken udgiver der vises for hver historie, og rækkefølgen, afhænger af dit sprog og læsescoren.",
+            "body": "Udforsk er det eneste sted, hvor Mera ikke bruger din profil. Intet her bliver vurderet for dig, der er ingen begrundelser, og intet lærs af det, du åbner her. Det er bare, hvad hvert lands redaktioner har på forsiden. Hvilken avis der vises for hver historie, og rækkefølgen, afhænger af dit sprog og læsescoren.",
             "ask": "Hvorfor er Verden ikke personaliseret?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Tilføj et land",
-            "body": "Hvor tilføjer du et land til Verden?",
+            "body": "Hvor tilføjer du et land til Udforsk?",
             "choose": {
               "places": {
                 "label": "Dine steder",
-                "feedback": "Dine steder tilføjer deres lande af sig selv. For andre lande skal du trykke og holde på et sidenavn i Verden-headeren."
+                "feedback": "Dine steder tilføjer deres lande af sig selv. For alle andre lande trykker du på + til sidst i rækken af chips."
               },
               "sources": {
-                "label": "Et langt tryk på et sidenavn i Verden",
-                "feedback": "Rigtigt. Tryk og hold på et sidenavn, søg derefter efter landet og tilføj det."
+                "label": "+ til sidst i rækken af chips",
+                "feedback": "Rigtigt. Tryk på +, skriv landet, tilføj det og tryk derefter på Udført."
               },
               "settings": {
                 "label": "Indstillinger",
-                "feedback": "Nej. Indstillinger er en side under Dig-fanen, og lande findes ikke der."
+                "feedback": "Nej. Indstillinger er en egen fane, og lande findes ikke der."
               }
             }
           },
           "search": {
             "headline": "Søg i nyhederne",
-            "body": "Søgeikonet i Verden-headeren søger i nylige overskrifter, nogenlunde de sidste to dage, ikke i et arkiv. Det er til \"hvad skete der med den ting\", ikke til research."
+            "body": "Søgeikonet i Udforsk-headeren finder i de nyeste overskrifter, nogenlunde de sidste to dage, ikke i et arkiv. Det er til \"hvad skete der med den sag\", ikke til research."
           },
           "hide-a-chip": {
             "headline": "For mange lande",
-            "body": "Tryk og hold på et sidenavn, og tryk derefter på x ved et land for at skjule dets side. Hvis landet kommer fra et af dine steder, bliver stedet i din profil, og kun siden forsvinder.",
-            "ask": "Hvordan fjerner jeg en landeside fra Verden?"
+            "body": "Hold en chip inde, og tryk derefter på x ved et land for at fjerne dets side. Hvis landet kommer fra et af dine steder, bliver stedet i din profil, og det er kun siden, der forsvinder.",
+            "ask": "Hvordan fjerner jeg en landeside fra Udforsk?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Hvor kilder findes",
             "body": "Én skærm for alle de udgivere, du har valgt.",
             "steps": {
-              "0": "Dig-fanen, derefter Kilder.",
+              "0": "Til dig, derefter Profil, derefter Medier.",
               "1": "\"Ikke foretrukket\" i en artikels ••• menu træder i kraft med det samme, med Fortryd, og udgiveren vises derefter under Kilder."
             },
             "ask": "Hvor administrerer jeg, hvilke kilder jeg ser?"
@@ -2475,7 +2495,7 @@
             "headline": "Hvor kontakterne findes",
             "body": "Få tryk fra hvor som helst i appen.",
             "steps": {
-              "0": "Fanen Dig, derefter Indstillinger.",
+              "0": "Fanen Indstillinger.",
               "1": "Mera Protocol."
             },
             "ask": "Hvor finder jeg skærmbilledet Mera Protocol?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Seneste",
     "noLatest": "Ingen nye artikler fra denne kilde.",
-    "noTopHeadlines": "Ingen topnyheder fra denne kilde lige nu. Prøv Seneste.",
+    "noTopHeadlines": "Ingen overskrifter fra denne kilde lige nu. Prøv Seneste.",
     "notFound": "Vi har endnu ikke flere oplysninger om denne kilde.",
     "offlineHint": "Opret forbindelse for at se alle oplysninger",
     "loadError": "Kunne ikke indlæse oplysningerne",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Skjuler artiklerne fra dit feed",
     "includedWith": "Inkluderet med {{country}}",
     "includedWithA11y": "Foretrukket, inkluderet med {{country}}",
-    "includedWithHelp": "Inkluderet med {{country}}. For at ændre det, fjern {{country}} under Kilder.",
+    "includedWithHelp": "Inkluderet med {{country}}. For at ændre det, fjern {{country}} under Medier.",
     "readingScore": "Læsbarhedsscore på telefon {{score}}/100",
     "readingScoreA11y": "Læsbarhedsscore på telefon {{score}} ud af 100",
-    "readingScoreHint": "Åbner rapporten på mera.news, på engelsk."
+    "readingScoreHint": "Åbner rapporten på mera.news, på engelsk.",
+    "noPreference": "Ingen præference",
+    "prefA11y": "Din præference for {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Pop-ups",
+      "ads": "Annoncer",
+      "paywall": "Betalingsmur",
+      "structure": "Sidestruktur",
+      "translation": "Oversættelse",
+      "a11y": "{{criterion}}, {{score}} ud af 100",
+      "fullReport": "Fuld rapport på mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Historier",
       "saved": "Gemt",
-      "stats": "Aktivitet"
+      "stats": "Aktivitet",
+      "inbox": "Indbakke"
     },
     "rearrangeA11y": "Ændr rækkefølgen af {{tab}}-sider",
     "pillA11y": "{{label}}, {{index}} af {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Mens Mera læser",
     "world1": "Se hvad der sker i verden lige nu",
     "world2": "De største historier lige nu, de samme for alle",
-    "country1": "Dagens vigtigste overskrifter i {{country}}",
+    "country1": "Overskrifter i {{country}} i dag",
     "country2": "De største historier i {{country}} lige nu",
     "saved1": "Tag fat i en artikel, du gemte til senere",
     "saved2": "Læs det du gemte til senere",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Fakta",
       "places": "Steder",
-      "sources": "Kilder",
+      "sources": "Medier",
       "viewAll": "Se alle {{count}}",
       "factsEmpty": "Intet endnu. Fortæl Mera om dit liv, så vises det her.",
       "placesEmpty": "Ingen steder endnu",
       "addCity": "Tilføj en by",
-      "sourcesEmpty": "Ingen justeret. Mera behandler alle kilder ens.",
+      "sourcesEmpty": "Ingen justeret. Mera behandler alle medier ens.",
       "adjusted_one": "{{count}} justeret",
       "adjusted_other": "{{count}} justeret",
       "changes": "Ændringer i din profil",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} emner"
     },
     "sources": {
-      "title": "Kilder",
+      "title": "Medier",
       "find": "Find en udgiver eller et land",
       "footnote": "Tryk på en for at ændre den. \"Ikke foretrukket\" i en artikels ••• menu havner også her.",
       "empty": "Du har ikke valgt nogen kilder endnu. Søg efter en udgiver for at foretrække den eller skjule den fra dit feed. \"Ikke foretrukket\" i en artikels ••• menu havner også her.",
       "countryCleared": "{{country}} er ikke længere foretrukket",
       "saveError": "Kunne ikke gemme det. Prøv igen.",
       "addedFromLink": "Tilføjet til dine foretrukne kilder",
-      "addFromLinkFailed": "Kunne ikke tilføje den udgiver. Find den i Kilder i stedet."
+      "addFromLinkFailed": "Kunne ikke tilføje mediet. Find det under Medier i stedet.",
+      "filterEmpty": "Intet her endnu."
     },
     "settings": {
       "yourPlan": "Din plan",
@@ -3101,7 +3134,7 @@
       "backupOff": "Backup fra",
       "backupOn": "Backup til",
       "developer": "Udvikler",
-      "developerHint": "Viser Observability og buildet i versionslinjen.",
+      "developerHint": "Viser eksport af læsehistorik og buildet i versionslinjen.",
       "developerMode": "Udviklertilstand",
       "developerOn": "Udviklertilstand til",
       "groupGeneral": "Generelt",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Oversæt sider",
       "translateDeviceNote": "Oversættelser på denne telefon er muligvis mindre præcise.",
       "translateBest": "Bedste kvalitet",
-      "translateBestOnPhoneA11y": "Bedste kvalitet, bruger På denne telefon, åbner Mera Protokol"
+      "translateBestOnPhoneA11y": "Bedste kvalitet, bruger På denne telefon, åbner Mera Protokol",
+      "sitesTitle": "Websteder",
+      "siteKept": "Logins beholdt"
     },
     "lang": {
       "title": "Vis denne side på",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} er klar",
     "allReady": "Alle sprog er klar",
     "failed": "{{language}} kunne ikke hentes"
+  },
+  "sheets": {
+    "addAnother": "Tilføj en mere",
+    "following": "Følger {{story}}"
   }
 }

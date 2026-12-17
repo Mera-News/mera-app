@@ -336,7 +336,7 @@
     "publishers": "Uitgevers",
     "noPublishers": "Geen uitgevers voor dit land",
     "noArticlesFound": "Geen artikelen gevonden",
-    "topHeadlines": "Topnieuws",
+    "topHeadlines": "Koppen",
     "badgeGovernment": "Overheidsbron",
     "badgeRegulator": "Officiële instelling"
   },
@@ -662,7 +662,13 @@
     "meterLine": "Mera gebruikt {{used}}. {{free}} vrij op deze telefoon.",
     "meterUsedOnly": "Mera gebruikt {{used}}.",
     "meterDatabase": "Artikelen en profiel",
-    "meterBackup": "Reservekopie"
+    "meterBackup": "Reservekopie",
+    "onPhoneHint": "De ruwe gegevens waarmee je feed wordt opgebouwd",
+    "clearFeedCacheTitle": "Feedcache wissen",
+    "clearFeedCacheHint": "Gedownloade artikelen, scores en notities. Mera haalt ze opnieuw op en geeft ze opnieuw een score.",
+    "clearFeedCacheBody": "Hiermee verwijder je alle gedownloade artikelen, scores en notities op deze telefoon, waarna Mera je nieuws opnieuw ophaalt en beoordeelt. Je feiten en onderwerpen blijven bewaard.",
+    "feedCacheClearedTitle": "Feedcache gewist",
+    "feedCacheClearedBody": "Mera haalt je nieuws opnieuw op en beoordeelt het."
   },
   "preferences": {
     "notifications": "Meldingen",
@@ -930,7 +936,7 @@
     "genericError": "Feedback versturen is mislukt door een onverwachte fout."
   },
   "observability": {
-    "title": "Observabiliteit",
+    "title": "Wat er op deze telefoon staat",
     "articles": "Artikelen",
     "relevant": "Relevant",
     "unscored": "Ongepuntueerd",
@@ -957,7 +963,7 @@
     "pending": "{{count}} in wachtrij",
     "noteBody": "Dit scherm leest Mera's on-device database rechtstreeks. Het zijn de gegevens die je feed opbouwen, hier getoond voor zichtbaarheid en debugging. Mera's servers slaan je feiten, je leesgeschiedenis of de suggesties die eruit ontstaan niet op.",
     "noteExceptions": "Uitzonderingen: je accountprofiel (aanmelden, abonnement, meldingen, taal) wordt gesynchroniseerd met je Mera-account, antwoorden die je naar het Mera-team stuurt worden daarbij bewaard, en als cloud-AI aanstaat, worden je feiten op dit apparaat versleuteld voordat ze worden verstuurd voor scoring en onderwerpcontroles.",
-    "noteFooter": "Waarden hier zijn ruw en diagnostisch. Feedrijen wissen zichzelf na 48 uur. Je kunt je feiten, feedcache en leesgeschiedenis verwijderen via Gegevens beheren.",
+    "noteFooter": "De waarden hier zijn ruw en bedoeld voor diagnose. Feedrijen wissen zichzelf na 48 uur. Je kunt je feiten, feedcache en kijkgeschiedenis verwijderen onder Je gegevens.",
     "noteTitle": "Je gegevens, op je apparaat"
   },
   "tableDetail": {
@@ -1099,6 +1105,18 @@
       "shopping": "Winkelen",
       "sports": "Sport",
       "travel_transportation": "Reizen en vervoer"
+    },
+    "setup": {
+      "sentence": "Ik lees nieuws uit {blank}",
+      "placeholder": "een publicatie of land",
+      "field": "Een publicatie of land"
+    },
+    "addPagesA11y": "Pagina's aan Explore toevoegen",
+    "pageRemoved": "{{name}} is uit Explore verwijderd",
+    "subscribeAsk": {
+      "title": "Abonneer je op {{publisher}}?",
+      "yes": "Ja",
+      "no": "Nee"
     }
   },
   "forYou": {
@@ -1205,7 +1223,9 @@
     "addedToProfile": "Toegevoegd aan je profiel",
     "regenerateWithWeb": "Opnieuw genereren met websearch",
     "regenerateLoading": "Het web doorzoeken naar nieuwe opties",
-    "regenerateDone": "Opties bijgewerkt vanaf het web"
+    "regenerateDone": "Opties bijgewerkt vanaf het web",
+    "trendingNow": "Nu populair",
+    "followStoryA11y": "{{story}} volgen"
   },
   "notificationCenter": {
     "title": "Meldingen",
@@ -1560,7 +1580,7 @@
     "cardExemptLabel": "Je hebt \"{{filter}}\" gefilterd. We tonen het omdat het belangrijk nieuws is"
   },
   "headlineDepth": {
-    "title": "Topnieuws",
+    "title": "Koppen",
     "subtitle": "Hoeveel Mera voor je leest",
     "intro": "Mera leest de grootste verhalen in elk gedeelte, en kiest daarna de verhalen die voor jou belangrijk zijn. Verhoog een gedeelte om meer te zien, of verlaag het om het strak te houden.",
     "worldwide": "Wereldwijd",
@@ -1870,7 +1890,7 @@
             "steps": {
               "0": "Je praat met Mera en het luistert naar de duurzame bits.",
               "1": "Je zegt het ronduit: 'Ik ben naar Lissabon verhuisd.'",
-              "2": "Je voegt ze toe of verwijdert ze zelf op het tabblad Jij."
+              "2": "Je voegt ze zelf toe of verwijdert ze in Voor jou, op de profielpagina."
             }
           },
           "to-topics": {
@@ -1895,7 +1915,7 @@
           },
           "importance": {
             "headline": "Sommige feiten zijn belangrijker dan andere",
-            "body": "Open op het tabblad Jij je feiten en tik op alles wat Mera over je weet om het feedniveau in te stellen, het anders te formuleren of het te verwijderen. Iets lager zetten is zachter dan verwijderen en meestal de betere eerste stap.",
+            "body": "Open in Voor jou je profiel en dan je feiten, en tik op iets wat Mera over je weet om het feedniveau in te stellen, het anders te formuleren of het te verwijderen. Iets minder belangrijk maken is milder dan verwijderen, en meestal de betere eerste stap.",
             "ask": "Hoe wijzig ik hoe belangrijk één van mijn feiten is?"
           },
           "your-profile": {
@@ -2138,12 +2158,12 @@
         }
       },
       "explore": {
-        "title": "Wereld",
+        "title": "Explore",
         "subtitle": "Dezelfde koppen die iedereen anders krijgt.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Opzettelijk niet over jou",
-            "body": "Wereld is de enige plek waar Mera je profiel niet gebruikt. Niets hier wordt voor jou gescoord, er zijn geen redenen, en niets wordt geleerd van wat je hier opent. Alleen waar de redacties van elk land mee openen. De uitgever die bij elk verhaal wordt getoond en de volgorde hangen af van je taal en de leesscore.",
+            "body": "Explore is de enige plek waar Mera je profiel niet gebruikt. Hier wordt niets voor jou beoordeeld, er zijn geen redenen en er wordt niets geleerd van wat je hier opent. Je ziet alleen wat de redacties in elk land vooropzetten. De publicatie bij elk verhaal en de volgorde hangen af van je taal en de leesscore.",
             "ask": "Waarom is Wereld niet gepersonaliseerd?"
           },
           "the-chips": {
@@ -2156,30 +2176,30 @@
           },
           "the-plus-chip": {
             "headline": "Een land toevoegen",
-            "body": "Waar voeg je in Wereld een land toe?",
+            "body": "Waar voeg je een land toe aan Explore?",
             "choose": {
               "places": {
                 "label": "Je plaatsen",
-                "feedback": "Je plaatsen voegen hun landen vanzelf toe. Voor een ander land houd je een paginanaam in de kop van Wereld ingedrukt."
+                "feedback": "Je plaatsen voegen hun landen vanzelf toe. Voor elk ander land tik je op + aan het eind van de rij met chips."
               },
               "sources": {
-                "label": "Lang indrukken op een paginanaam van Wereld",
-                "feedback": "Goed. Houd een paginanaam ingedrukt, zoek het land en voeg het toe."
+                "label": "De + aan het eind van de rij met chips",
+                "feedback": "Goed. Tik op +, typ het land, voeg het toe en tik op Klaar."
               },
               "settings": {
                 "label": "Instellingen",
-                "feedback": "Nee. Instellingen is een pagina van het tabblad Jij, en landen staan daar niet."
+                "feedback": "Nee. Instellingen is een eigen tabblad, en landen staan daar niet."
               }
             }
           },
           "search": {
             "headline": "Het nieuws doorzoeken",
-            "body": "Het zoekicoon in de kop van Wereld doorzoekt recente koppen, ongeveer de afgelopen twee dagen, geen archief. Het is voor “wat is er gebeurd met die zaak”, niet voor onderzoek."
+            "body": "Het zoekicoon in de kop van Explore zoekt door recente koppen, ongeveer de laatste twee dagen, niet door een archief. Het is bedoeld voor \"wat is er met dat ding gebeurd\", niet voor onderzoek."
           },
           "hide-a-chip": {
             "headline": "Te veel landen",
-            "body": "Houd een paginanaam ingedrukt en tik dan op het kruisje bij een land om de pagina te verbergen. Komt het land uit een van je plaatsen, dan blijft de plaats in je profiel en verdwijnt alleen de pagina.",
-            "ask": "Hoe verwijder ik een landpagina uit Wereld?"
+            "body": "Houd een chip ingedrukt en tik dan op het kruisje bij een land om de pagina te verwijderen. Komt het land uit een van je plaatsen, dan blijft die plaats in je profiel en verdwijnt alleen de pagina.",
+            "ask": "Hoe verwijder ik een landpagina uit Explore?"
           }
         }
       },
@@ -2191,7 +2211,7 @@
             "headline": "Waar bronnen leven",
             "body": "Eén scherm voor elke publicatie die je hebt gekozen.",
             "steps": {
-              "0": "Het tabblad Jij, dan Bronnen.",
+              "0": "Voor jou, dan Profiel, dan Publicaties.",
               "1": "\"Liever niet\" in het ••• menu van een artikel werkt meteen, met ongedaan maken, en de publicatie verschijnt daarna in Bronnen."
             },
             "ask": "Waar beheer ik welke bronnen ik zie?"
@@ -2361,7 +2381,7 @@
             "headline": "Waar de schakelaars zijn",
             "body": "Een paar tikken vanaf elke plek in de app.",
             "steps": {
-              "0": "Het tabblad Jij, dan Instellingen.",
+              "0": "Het tabblad Instellingen.",
               "1": "Mera Protocol."
             },
             "ask": "Waar is het Mera Protocol-scherm?"
@@ -2864,7 +2884,7 @@
   "publicationPage": {
     "latest": "Nieuwste",
     "noLatest": "Geen recente artikelen van deze bron.",
-    "noTopHeadlines": "Geen topnieuws van deze bron op dit moment. Probeer Nieuwste.",
+    "noTopHeadlines": "Op dit moment geen koppen van deze bron. Probeer Nieuwste.",
     "notFound": "We hebben nog geen verdere details over deze bron.",
     "offlineHint": "Verbind om volledige details te zien",
     "loadError": "Details konden niet worden geladen",
@@ -2888,16 +2908,28 @@
     "notPreferHint": "Verbergt de artikelen uit je feed",
     "includedWith": "Inbegrepen bij {{country}}",
     "includedWithA11y": "Voorkeur, inbegrepen bij {{country}}",
-    "includedWithHelp": "Inbegrepen bij {{country}}. Om dit te wijzigen, verwijder je {{country}} bij Bronnen.",
+    "includedWithHelp": "Inbegrepen bij {{country}}. Om dit te wijzigen, verwijder je {{country}} bij Publicaties.",
     "readingScore": "Leesscore op telefoon {{score}}/100",
     "readingScoreA11y": "Leesscore op telefoon {{score}} van 100",
-    "readingScoreHint": "Opent het rapport op mera.news, in het Engels."
+    "readingScoreHint": "Opent het rapport op mera.news, in het Engels.",
+    "noPreference": "Geen voorkeur",
+    "prefA11y": "Je voorkeur voor {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Pop-ups",
+      "ads": "Advertenties",
+      "paywall": "Betaalmuur",
+      "structure": "Paginastructuur",
+      "translation": "Vertaling",
+      "a11y": "{{criterion}}, {{score}} van de 100",
+      "fullReport": "Volledig rapport op mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Verhalen",
       "saved": "Opgeslagen",
-      "stats": "Activiteit"
+      "stats": "Activiteit",
+      "inbox": "Inbox"
     },
     "rearrangeA11y": "Pagina's van {{tab}} herschikken",
     "pillA11y": "{{label}}, {{index}} van {{count}}",
@@ -2921,7 +2953,7 @@
     "header": "Terwijl Mera leest",
     "world1": "Bekijk wat er nu in de wereld gebeurt",
     "world2": "De grootste verhalen van dit moment, voor iedereen hetzelfde",
-    "country1": "Topkoppen in {{country}} vandaag",
+    "country1": "Koppen in {{country}} vandaag",
     "country2": "De grootste verhalen in {{country}} op dit moment",
     "saved1": "Lees verder in een artikel dat je hebt bewaard",
     "saved2": "Lees wat je voor later hebt bewaard",
@@ -3074,12 +3106,12 @@
     "profile": {
       "facts": "Feiten",
       "places": "Plaatsen",
-      "sources": "Bronnen",
+      "sources": "Publicaties",
       "viewAll": "Bekijk alle {{count}}",
       "factsEmpty": "Nog niets. Vertel Mera over je leven en het verschijnt hier.",
       "placesEmpty": "Nog geen plaatsen",
       "addCity": "Voeg een stad toe",
-      "sourcesEmpty": "Niets aangepast. Mera behandelt elke bron gelijk.",
+      "sourcesEmpty": "Niets aangepast. Mera behandelt elke publicatie gelijk.",
       "adjusted_one": "{{count}} aangepast",
       "adjusted_other": "{{count}} aangepast",
       "changes": "Wijzigingen in je profiel",
@@ -3088,14 +3120,15 @@
       "topicCount_other": "{{count}} onderwerpen"
     },
     "sources": {
-      "title": "Bronnen",
+      "title": "Publicaties",
       "find": "Zoek een publicatie of land",
       "footnote": "Tik op een item om het te wijzigen. \"Liever niet\" in het ••• menu van een artikel komt hier ook terecht.",
       "empty": "Je hebt nog geen bronnen gekozen. Zoek naar een publicatie om er een voorkeur aan te geven of haar uit je feed te verbergen. \"Liever niet\" in het ••• menu van een artikel komt hier ook terecht.",
       "countryCleared": "{{country}} staat niet meer bij je voorkeuren",
       "saveError": "Dat kon niet worden opgeslagen. Probeer het opnieuw.",
       "addedFromLink": "Toegevoegd aan uw voorkeursbronnen",
-      "addFromLinkFailed": "Die publicatie kon niet worden toegevoegd. Zoek haar in Bronnen."
+      "addFromLinkFailed": "Die publicatie kon niet worden toegevoegd. Zoek hem in plaats daarvan onder Publicaties.",
+      "filterEmpty": "Nog niets hier."
     },
     "settings": {
       "yourPlan": "Jouw abonnement",
@@ -3104,7 +3137,7 @@
       "backupOff": "Back-up uit",
       "backupOn": "Back-up aan",
       "developer": "Ontwikkelaar",
-      "developerHint": "Toont Observabiliteit en de build in de versieregel.",
+      "developerHint": "Toont de export van de leesgeschiedenis en de build in de versieregel.",
       "developerMode": "Ontwikkelaarsmodus",
       "developerOn": "Ontwikkelaarsmodus aan",
       "groupGeneral": "Algemeen",
@@ -3383,7 +3416,9 @@
       "translateTitle": "Pagina's vertalen",
       "translateDeviceNote": "Vertalingen op deze telefoon zijn mogelijk minder nauwkeurig.",
       "translateBest": "Beste kwaliteit",
-      "translateBestOnPhoneA11y": "Beste kwaliteit, gebruikt Op deze telefoon, opent Mera Protocol"
+      "translateBestOnPhoneA11y": "Beste kwaliteit, gebruikt Op deze telefoon, opent Mera Protocol",
+      "sitesTitle": "Sites",
+      "siteKept": "Aanmeldingen bewaard"
     },
     "lang": {
       "title": "Deze pagina tonen in",
@@ -3438,5 +3473,9 @@
     "ready": "{{language}} is klaar",
     "allReady": "Alle talen zijn klaar",
     "failed": "{{language}} is niet gedownload"
+  },
+  "sheets": {
+    "addAnother": "Nog een toevoegen",
+    "following": "Je volgt {{story}}"
   }
 }

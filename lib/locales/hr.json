@@ -511,7 +511,7 @@
     "publishers": "Izdavači",
     "noPublishers": "Nema izdavača za ovu zemlju",
     "noArticlesFound": "Nema pronađenih članaka",
-    "topHeadlines": "Glavne vijesti",
+    "topHeadlines": "Naslovi",
     "badgeGovernment": "Vladin izvor",
     "badgeRegulator": "Službena agencija"
   },
@@ -578,6 +578,18 @@
       "shopping": "Kupovina",
       "sports": "Sport",
       "travel_transportation": "Putovanja i prijevoz"
+    },
+    "setup": {
+      "sentence": "Vijesti čitam iz {blank}",
+      "placeholder": "izdavač ili država",
+      "field": "Izdavač ili država"
+    },
+    "addPagesA11y": "Dodaj stranice u Istraži",
+    "pageRemoved": "Uklonjeno {{name}} iz odjeljka Istraži",
+    "subscribeAsk": {
+      "title": "Imaš li pretplatu na {{publisher}}?",
+      "yes": "Da",
+      "no": "Ne"
     }
   },
   "forYou": {
@@ -692,7 +704,9 @@
     "optionSpellingFixed": "{{phrase}}, s ispravljenim pravopisom",
     "regenerateWithWeb": "Generiraj ponovno uz pretragu weba",
     "regenerateLoading": "Pretražujem web za nove opcije",
-    "regenerateDone": "Opcije ažurirane s weba"
+    "regenerateDone": "Opcije ažurirane s weba",
+    "trendingNow": "Trenutno u trendu",
+    "followStoryA11y": "Prati {{story}}"
   },
   "notificationCenter": {
     "title": "Obavijesti",
@@ -1053,7 +1067,13 @@
     "meterLine": "Mera koristi {{used}}. {{free}} slobodno na ovom telefonu.",
     "meterUsedOnly": "Mera koristi {{used}}.",
     "meterDatabase": "Članci i profil",
-    "meterBackup": "Sigurnosna kopija"
+    "meterBackup": "Sigurnosna kopija",
+    "onPhoneHint": "Sirovi podaci od kojih se gradi tvoj feed",
+    "clearFeedCacheTitle": "Obriši predmemoriju feeda",
+    "clearFeedCacheHint": "Preuzeti članci, ocjene i bilješke. Mera ih ponovno preuzima i ocjenjuje.",
+    "clearFeedCacheBody": "Ovime se na telefonu brišu svi preuzeti članci, ocjene i bilješke, a zatim se vijesti ponovno preuzimaju i ocjenjuju. Tvoje činjenice i teme ostaju.",
+    "feedCacheClearedTitle": "Predmemorija feeda obrisana",
+    "feedCacheClearedBody": "Mera ponovno preuzima i ocjenjuje tvoje vijesti."
   },
   "backup": {
     "title": "Sigurnosna kopija",
@@ -1431,11 +1451,11 @@
     "genericError": "Povratnu informaciju nije moguće poslati zbog neočekivane greške."
   },
   "observability": {
-    "title": "Praćenje",
+    "title": "Što je na ovom telefonu",
     "noteTitle": "Tvoji podaci, na tvom uređaju",
     "noteBody": "Ovaj zaslon izravno čita bazu podataka aplikacije Mera na uređaju. To su podaci koji grade tvoj feed, ovdje prikazani radi pregleda i otklanjanja pogrešaka. Poslužitelji aplikacije Mera ne pohranjuju tvoje činjenice, povijest čitanja ni prijedloge izrađene iz njih.",
     "noteExceptions": "Iznimke: tvoj korisnički profil (prijava, plan, obavijesti, jezik) sinkronizira se s tvojim računom Mera, odgovori koje šalješ timu Mera čuvaju se uz njega, a kada je uključena AI u oblaku, tvoje se činjenice šifriraju na ovom uređaju prije slanja na bodovanje i provjeru tema.",
-    "noteFooter": "Vrijednosti ovdje su sirove i dijagnostičke. Redovi feeda brišu se sami nakon 48 sati. Svoje činjenice, predmemoriju feeda i povijest pregledavanja možeš obrisati u Upravljanju podacima.",
+    "noteFooter": "Vrijednosti ovdje su sirove i dijagnostičke. Retci feeda brišu se sami nakon 48 sati. Svoje činjenice, predmemoriju feeda i povijest gledanja možeš obrisati u odjeljku Tvoji podaci.",
     "articles": "Članci",
     "relevant": "Relevantni",
     "unscored": "Neocijenjeni",
@@ -1836,7 +1856,7 @@
     "cardExemptLabel": "Filtrirao si \"{{filter}}\". Prikazujemo ovo jer je riječ o važnoj vijesti"
   },
   "headlineDepth": {
-    "title": "Glavne vijesti",
+    "title": "Naslovi",
     "subtitle": "Koliko Mera čita za tebe",
     "intro": "Mera čita najvažnije priče u svakoj rubrici, a zatim izabire one koje su važne tebi. Povećaj rubriku da vidiš više ili je smanji da ostane sažeto.",
     "worldwide": "Svijet",
@@ -2036,7 +2056,7 @@
             "steps": {
               "0": "Razgovaraš s Mera, a ona bilježi trajne podatke.",
               "1": "Izravno joj kažeš: \"Preselio sam se u Lisabon.\"",
-              "2": "Sam dodaješ ili uklanjaš činjenice na kartici Ti."
+              "2": "Dodaješ ili uklanjaš ih ručno u odjeljku Za tebe, na stranici Profil."
             }
           },
           "to-topics": {
@@ -2061,7 +2081,7 @@
           },
           "importance": {
             "headline": "Neke činjenice važnije su od drugih",
-            "body": "Na kartici Ti otvori svoje činjenice i dodirni bilo koju stvar koju Mera zna o tebi da bi postavio njezinu razinu feeda, preformulirao je ili je uklonio. Smanjiti važnost blaže je od brisanja i obično je bolji prvi potez.",
+            "body": "U odjeljku Za tebe otvori Profil, zatim svoje činjenice, pa dodirni bilo koju činjenicu koju Mera ima o tebi da podesiš njezinu razinu u feedu, preformuliraš je ili je ukloniš. Smanjiti važnost nečemu blaže je od brisanja i obično je bolji prvi korak.",
             "ask": "Kako promijeniti koliko je neka moja činjenica važna?"
           },
           "your-profile": {
@@ -2303,12 +2323,12 @@
         }
       },
       "explore": {
-        "title": "Svijet",
+        "title": "Istraži",
         "subtitle": "Iste naslovne vijesti koje dobiva svatko drugi.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Namjerno nije o tebi",
-            "body": "Svijet je jedino mjesto na kojem Mera ne koristi tvoj profil. Ovdje se ništa ne boduje za tebe, nema razloga i ništa se ne uči iz onoga što ovdje otvoriš. Samo ono čime redakcije svake zemlje vode. Izvor prikazan uz svaku priču i redoslijed ovise o tvom jeziku i ocjeni čitanja.",
+            "body": "Istraži je jedino mjesto na kojem Mera ne koristi tvoj profil. Ovdje ništa nije ocijenjeno za tebe, nema razloga i ništa se ne uči iz onoga što ovdje otvoriš. Samo ono što redakcije u svakoj državi ističu. Izvor prikazan uz svaku priču i redoslijed ovise o tvom jeziku i ocjeni čitljivosti.",
             "ask": "Zašto Svijet nije personaliziran?"
           },
           "the-chips": {
@@ -2321,30 +2341,30 @@
           },
           "the-plus-chip": {
             "headline": "Dodavanje zemlje",
-            "body": "Gdje dodaješ zemlju u Svijet?",
+            "body": "Gdje dodaješ državu u Istraži?",
             "choose": {
               "places": {
                 "label": "Tvoja mjesta",
-                "feedback": "Tvoja mjesta sama dodaju svoje zemlje. Za bilo koju drugu zemlju pritisni i drži naziv stranice u zaglavlju Svijeta."
+                "feedback": "Tvoja mjesta sama dodaju svoje države. Za svaku drugu državu dodirni + na kraju retka s oznakama."
               },
               "sources": {
-                "label": "Dugi pritisak na naziv stranice Svijeta",
-                "feedback": "Točno. Pritisni i drži naziv stranice, zatim potraži zemlju i dodaj je."
+                "label": "Znak + na kraju retka s oznakama",
+                "feedback": "Točno. Dodirni +, upiši državu, zatim je dodaj i dodirni Gotovo."
               },
               "settings": {
                 "label": "Postavke",
-                "feedback": "Ne. Postavke su stranica kartice Ti, a zemalja tamo nema."
+                "feedback": "Ne. Postavke su zasebna kartica, a države nisu tamo."
               }
             }
           },
           "search": {
             "headline": "Pretraga vijesti",
-            "body": "Ikona pretrage u zaglavlju Svijeta traži među nedavnim naslovima, otprilike zadnja dva dana, a ne u arhivi. Služi za \"što se dogodilo s tom stvari\", a ne za istraživanje."
+            "body": "Ikona pretrage u zaglavlju Istraži pretražuje nedavne naslove, otprilike zadnja dva dana, a ne arhivu. Namijenjena je za \"što se dogodilo s tom stvari\", a ne za istraživanje."
           },
           "hide-a-chip": {
             "headline": "Previše zemalja",
-            "body": "Pritisni i drži naziv stranice, zatim dodirni x uz zemlju da sakriješ njezinu stranicu. Ako zemlja dolazi s jednog tvojih mjesta, mjesto ostaje u tvom profilu i nestaje samo stranica.",
-            "ask": "Kako uklanjam stranicu zemlje iz Svijeta?"
+            "body": "Pritisni i drži bilo koju oznaku, zatim dodirni x na državi da ukloniš njezinu stranicu. Ako država dolazi iz jednog od tvojih mjesta, mjesto ostaje u tvom profilu i uklanja se samo stranica.",
+            "ask": "Kako ukloniti stranicu države iz Istraži?"
           }
         }
       },
@@ -2356,7 +2376,7 @@
             "headline": "Gdje su izvori",
             "body": "Jedan zaslon za svaki medij koji si odabrao.",
             "steps": {
-              "0": "Kartica Ti, zatim Izvori.",
+              "0": "Za tebe, zatim Profil, pa Izvori.",
               "1": "\"Nije preferirano\" u izborniku ••• članka odmah djeluje, uz Poništi, a medij se tada prikazuje u Izvorima."
             },
             "ask": "Gdje upravljam kojim izvorima vidim?"
@@ -2526,7 +2546,7 @@
             "headline": "Gdje su prekidači",
             "body": "Nekoliko dodira s bilo kojeg mjesta u aplikaciji.",
             "steps": {
-              "0": "Kartica Ti, zatim Postavke.",
+              "0": "Kartica Postavke.",
               "1": "Mera Protokol."
             },
             "ask": "Gdje je zaslon Mera Protokol?"
@@ -2916,7 +2936,7 @@
   "publicationPage": {
     "latest": "Najnovije",
     "noLatest": "Nema nedavnih članaka iz ovog izvora.",
-    "noTopHeadlines": "Trenutno nema glavnih vijesti iz ovog izvora. Probaj Najnovije.",
+    "noTopHeadlines": "Trenutno nema naslova iz ovog izvora. Probaj Najnovije.",
     "notFound": "Još nemamo više pojedinosti o ovom izvoru.",
     "offlineHint": "Spoji se na internet za cijele pojedinosti",
     "loadError": "Pojedinosti se nisu mogle učitati",
@@ -2941,16 +2961,28 @@
     "notPreferHint": "Sakriva njegove članke iz tvog feeda",
     "includedWith": "Uključeno uz {{country}}",
     "includedWithA11y": "Preferirano, uključeno uz {{country}}",
-    "includedWithHelp": "Uključeno uz {{country}}. Da to promijeniš, ukloni {{country}} u Izvorima.",
+    "includedWithHelp": "Uključeno uz {{country}}. Za promjenu ukloni {{country}} u odjeljku Izvori.",
     "readingScore": "Ocjena čitanja na telefonu {{score}}/100",
     "readingScoreA11y": "Ocjena čitanja na telefonu {{score}} od 100",
-    "readingScoreHint": "Otvara izvještaj na mera.news, na engleskom."
+    "readingScoreHint": "Otvara izvještaj na mera.news, na engleskom.",
+    "noPreference": "Bez postavke",
+    "prefA11y": "Tvoja postavka za {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Skočni prozori",
+      "ads": "Oglasi",
+      "paywall": "Naplatna stijena",
+      "structure": "Struktura stranice",
+      "translation": "Prijevod",
+      "a11y": "{{criterion}}, {{score}} od 100",
+      "fullReport": "Cijeli izvještaj na mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Priče",
       "saved": "Spremljeno",
-      "stats": "Aktivnost"
+      "stats": "Aktivnost",
+      "inbox": "Pristigla pošta"
     },
     "rearrangeA11y": "Preuredi stranice za {{tab}}",
     "pillA11y": "{{label}}, {{index}} od {{count}}",
@@ -2974,7 +3006,7 @@
     "header": "Dok Mera čita",
     "world1": "Pogledaj što se trenutno događa u svijetu",
     "world2": "Najvažnije priče sada, iste za sve",
-    "country1": "Glavne vijesti u {{country}} danas",
+    "country1": "Naslovi u {{country}} danas",
     "country2": "Najvažnije priče u {{country}} upravo sada",
     "saved1": "Nastavi s člankom koji si spremio za kasnije",
     "saved2": "Pročitaj ono što si sačuvao za kasnije",
@@ -3148,7 +3180,7 @@
       "factsEmpty": "Još ništa. Reci Mera o svom životu i pojavit će se ovdje.",
       "placesEmpty": "Još nema mjesta",
       "addCity": "Dodaj grad",
-      "sourcesEmpty": "Nijedan nije prilagođen. Mera svaki izvor tretira jednako.",
+      "sourcesEmpty": "Nijedan nije prilagođen. Mera prema svim izvorima postupa jednako.",
       "adjusted_one": "{{count}} prilagođen",
       "adjusted_few": "{{count}} prilagođena",
       "adjusted_other": "{{count}} prilagođenih",
@@ -3166,7 +3198,8 @@
       "countryCleared": "{{country}} više nije preferirana",
       "saveError": "Nije moguće spremiti. Pokušajte ponovno.",
       "addedFromLink": "Dodano među vaše preferirane izvore",
-      "addFromLinkFailed": "Nije moguće dodati taj medij. Pronađite ga umjesto toga u Izvorima."
+      "addFromLinkFailed": "Taj izvor nije bilo moguće dodati. Pronađi ga umjesto toga u odjeljku Izvori.",
+      "filterEmpty": "Ovdje još nema ničega."
     },
     "settings": {
       "yourPlan": "Vaš paket",
@@ -3175,7 +3208,7 @@
       "backupOff": "Sigurnosna kopija isključena",
       "backupOn": "Sigurnosna kopija uključena",
       "developer": "Za programere",
-      "developerHint": "Prikazuje Praćenje rada i verziju builda u retku verzije.",
+      "developerHint": "Prikazuje izvoz povijesti čitanja i verziju builda u retku verzije.",
       "developerMode": "Način za programere",
       "developerOn": "Način za programere uključen",
       "groupGeneral": "Općenito",
@@ -3454,7 +3487,9 @@
       "translateTitle": "Prevođenje stranica",
       "translateDeviceNote": "Prijevodi na ovom telefonu mogu biti manje točni.",
       "translateBest": "Najbolja kvaliteta",
-      "translateBestOnPhoneA11y": "Najbolja kvaliteta, koristi Na ovom telefonu, otvara Mera protokol"
+      "translateBestOnPhoneA11y": "Najbolja kvaliteta, koristi Na ovom telefonu, otvara Mera protokol",
+      "sitesTitle": "Stranice",
+      "siteKept": "Prijave su zadržane"
     },
     "lang": {
       "title": "Prikaži ovu stranicu na",
@@ -3509,5 +3544,9 @@
     "ready": "{{language}} je spreman",
     "allReady": "Svi jezici su spremni",
     "failed": "{{language}} se nije preuzeo"
+  },
+  "sheets": {
+    "addAnother": "Dodaj još jednu",
+    "following": "Pratiš {{story}}"
   }
 }

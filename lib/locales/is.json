@@ -486,7 +486,7 @@
     "publishers": "Útgefendur",
     "noPublishers": "Engir útgefendur fyrir þetta land",
     "noArticlesFound": "Engar greinar fundust",
-    "topHeadlines": "Helstu fyrirsagnir",
+    "topHeadlines": "Fyrirsagnir",
     "badgeGovernment": "Opinber heimild",
     "badgeRegulator": "Opinber stofnun"
   },
@@ -552,6 +552,18 @@
       "shopping": "Verslun",
       "sports": "Íþróttir",
       "travel_transportation": "Ferðalög og samgöngur"
+    },
+    "setup": {
+      "sentence": "Ég les fréttir frá {blank}",
+      "placeholder": "útgefanda eða landi",
+      "field": "Útgefandi eða land"
+    },
+    "addPagesA11y": "Bæta síðum í Kanna",
+    "pageRemoved": "Fjarlægði {{name}} úr Kanna",
+    "subscribeAsk": {
+      "title": "Ert þú áskrifandi að {{publisher}}?",
+      "yes": "Já",
+      "no": "Nei"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, með leiðréttri stafsetningu",
     "regenerateWithWeb": "Endurgera með vefleit",
     "regenerateLoading": "Leita á vefnum að nýjum valmöguleikum",
-    "regenerateDone": "Valmöguleikar uppfærðir af vefnum"
+    "regenerateDone": "Valmöguleikar uppfærðir af vefnum",
+    "trendingNow": "Í umræðunni núna",
+    "followStoryA11y": "Fylgjast með {{story}}"
   },
   "notificationCenter": {
     "title": "Tilkynningar",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera notar {{used}}. {{free}} laust í þessum síma.",
     "meterUsedOnly": "Mera notar {{used}}.",
     "meterDatabase": "Greinar og prófíll",
-    "meterBackup": "Afrit"
+    "meterBackup": "Afrit",
+    "onPhoneHint": "Hrá gögnin sem byggja strauminn þinn",
+    "clearFeedCacheTitle": "Hreinsa straumskyndiminni",
+    "clearFeedCacheHint": "Sóttar greinar, stig og athugasemdir. Mera sækir þær og metur aftur.",
+    "clearFeedCacheBody": "Þetta eyðir öllum sóttum greinum, stigum og athugasemdum í þessum síma, og sækir og metur fréttirnar þínar aftur. Staðreyndir þínar og efni haldast.",
+    "feedCacheClearedTitle": "Straumskyndiminni hreinsað",
+    "feedCacheClearedBody": "Mera er að sækja og meta fréttirnar þínar aftur."
   },
   "backup": {
     "title": "Afrit",
@@ -1392,11 +1412,11 @@
     "genericError": "Ekki tókst að senda endurgjöf vegna óvæntrar villu."
   },
   "observability": {
-    "title": "Eftirlit",
+    "title": "Hvað er í þessum síma",
     "noteTitle": "Gögnin þín, í tækinu þínu",
     "noteBody": "Þessi skjár les beint úr gagnagrunni Mera í tækinu. Þetta eru gögnin sem byggja upp strauminn þinn, sýnd hér til glöggvunar og villuleitar. Netþjónar Mera geyma ekki staðreyndir þínar, lesferil þinn né tillögurnar sem byggðar eru á þeim.",
     "noteExceptions": "Undantekningar: aðgangsprófíllinn þinn (innskráning, áskrift, tilkynningar, tungumál) er samstilltur við Mera aðganginn þinn, svör sem þú sendir til Mera teymisins geymast með honum, og þegar gervigreind í skýi er kveikt eru staðreyndir þínar dulkóðaðar í tækinu áður en þær eru sendar til stigagjafar og efnisathugana.",
-    "noteFooter": "Gildin hér eru hrá og ætluð til greiningar. Línur straumsins hreinsast sjálfkrafa eftir 48 klukkustundir. Þú getur eytt staðreyndum þínum, skyndiminni straumsins og skoðunarferli í Stjórna gögnum.",
+    "noteFooter": "Gildin hér eru hrá og greiningargögn. Straumlínur hreinsast sjálfkrafa eftir 48 klukkustundir. Þú getur eytt staðreyndum þínum, straumskyndiminni og lestrarsögu í Gögnin þín.",
     "articles": "Greinar",
     "relevant": "Viðeigandi",
     "unscored": "Án stigagjafar",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Þú síaðir \"{{filter}}\", en við sýnum þetta því þetta eru stórfréttir."
   },
   "headlineDepth": {
-    "title": "Helstu fyrirsagnir",
+    "title": "Fyrirsagnir",
     "subtitle": "Hversu margar Mera les fyrir þig",
     "intro": "Mera les stærstu fréttirnar í hverjum flokki og velur þær sem skipta þig máli. Hækkaðu flokk til að sjá fleiri, eða lækkaðu hann til að hafa hlutina þéttari.",
     "worldwide": "Um allan heim",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Þú talar við Mera og það hlustar eftir því sem varir.",
               "1": "Þú segir það beinum orðum: \"Ég flutti til Lissabon.\"",
-              "2": "Þú getur bætt þeim við eða eytt þeim á flipanum Þú."
+              "2": "Þú bætir þeim við eða fjarlægir þær í Fyrir þig, á prófílsíðunni."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Sumar staðreyndir skipta meira máli en aðrar",
-            "body": "Á flipanum Þú opnar þú staðreyndirnar þínar og pikkar á það sem Mera veit um þig til að stilla stig straums þess, orða það upp á nýtt eða fjarlægja það. Að lækka vægi er mildara en að eyða, og oftast betra fyrsta skref.",
+            "body": "Í Fyrir þig, opnaðu prófílinn, svo staðreyndirnar þínar, og pikkaðu á hvað sem Mera veit um þig til að stilla hversu mikið það birtist í straumnum, orða það upp á nýtt eða fjarlægja það. Að lækka vægi er mildara en að eyða og oftast betri fyrsta skrefið.",
             "ask": "Hvernig breyti ég því hversu mikilvæg ein af staðreyndunum mínum er?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Heimurinn",
+        "title": "Kanna",
         "subtitle": "Sömu fyrirsagnir og allir aðrir fá.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Viljandi ekki um þig",
-            "body": "Heimurinn er eini staðurinn þar sem Mera notar ekki prófílinn þinn. Ekkert hér er metið fyrir þig, það eru engar ástæður gefnar og ekkert er lært af því sem þú opnar hér. Bara það sem fréttastofur hvers lands eru með í forsíðu. Miðillinn sem birtist fyrir hverja frétt og röðin fer eftir tungumálinu þínu og lestrarskorinu.",
+            "body": "Kanna er eini staðurinn þar sem Mera notar ekki prófílinn þinn. Ekkert hér er metið fyrir þig, engar ástæður eru gefnar og ekkert er lært af því sem þú opnar hér. Aðeins það sem fréttamiðlar hvers lands eru að leggja áherslu á. Útgefandinn sem birtist fyrir hverja frétt og röðin ráðast af tungumálinu þínu og lestrarstiginu.",
             "ask": "Af hverju er Heimurinn ekki sérsniðinn?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Að bæta við landi",
-            "body": "Hvar bætir þú landi við Heiminn?",
+            "body": "Hvernig bætir þú landi við Kanna?",
             "choose": {
               "places": {
                 "label": "Staðirnir þínir",
-                "feedback": "Staðirnir þínir bæta löndum sínum við sjálfkrafa. Fyrir önnur lönd, haltu inni nafni síðu í haus Heimsins."
+                "feedback": "Staðirnir þínir bæta löndum sínum við sjálfkrafa. Fyrir önnur lönd, pikkaðu á + í lok röð merkjanna."
               },
               "sources": {
-                "label": "Löng ýting á nafn síðu í Heiminum",
-                "feedback": "Rétt. Haltu inni nafni síðu, leitaðu síðan að landinu og bættu því við."
+                "label": "+ í lok röðar merkjanna",
+                "feedback": "Rétt. Pikkaðu á +, skrifaðu landið, bættu því við og pikkaðu á Lokið."
               },
               "settings": {
                 "label": "Stillingar",
-                "feedback": "Nei. Stillingar er síða á Þú-flipanum og lönd eru ekki þar."
+                "feedback": "Nei. Stillingar er sérstakur flipi og lönd eru ekki þar."
               }
             }
           },
           "search": {
             "headline": "Leit í fréttum",
-            "body": "Leitartáknið í haus Heimsins leitar í nýlegum fyrirsögnum, um síðustu tvo daga, ekki í safni. Það er fyrir „hvað gerðist með þetta“, ekki fyrir rannsóknir."
+            "body": "Leitartáknið í haus Kanna leitar í nýlegum fyrirsögnum, um það bil síðustu tveimur dögum, ekki í safni. Það er fyrir \"hvað gerðist með þetta\", ekki fyrir rannsóknir."
           },
           "hide-a-chip": {
             "headline": "Of mörg lönd",
-            "body": "Haltu inni nafni síðu og pikkaðu síðan á x við land til að fela síðu þess. Ef landið kemur frá einum af stöðunum þínum helst staðurinn í prófílnum þínum og aðeins síðan fer.",
-            "ask": "Hvernig fjarlægi ég landssíðu úr Heiminum?"
+            "body": "Haltu inni hvaða merki sem er, pikkaðu síðan á x við land til að fjarlægja síðu þess. Ef landið kemur frá einum af stöðunum þínum helst staðurinn í prófílnum þínum og aðeins síðan fer.",
+            "ask": "Hvernig fjarlægi ég landssíðu úr Kanna?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Hvar heimildir eru",
             "body": "Einn skjár fyrir hvern miðil sem þú valdir.",
             "steps": {
-              "0": "Þú-flipinn, síðan Heimildir.",
+              "0": "Fyrir þig, síðan Prófíll, síðan Útgefendur.",
               "1": "„Ekki valið“ í ••• valmynd greinar tekur gildi strax, með Afturkalla, og miðillinn birtist þá í Heimildum."
             },
             "ask": "Hvar stjórna ég hvaða heimildir ég sé?"
@@ -2475,7 +2495,7 @@
             "headline": "Hvar rofarnir eru",
             "body": "Nokkrir smellir hvaðan sem er í appinu.",
             "steps": {
-              "0": "Þú-flipinn, síðan Stillingar.",
+              "0": "Stillingaflipinn.",
               "1": "Mera-samskiptareglur."
             },
             "ask": "Hvar er skjárinn Mera-samskiptareglur?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Nýjast",
     "noLatest": "Engar nýlegar greinar frá þessum miðli.",
-    "noTopHeadlines": "Engar helstu fyrirsagnir frá þessum miðli í augnablikinu. Prófaðu Nýjast.",
+    "noTopHeadlines": "Engar fyrirsagnir frá þessum útgefanda í augnablikinu. Prófaðu Nýjast.",
     "notFound": "Við höfum ekki fleiri upplýsingar um þennan miðil enn.",
     "offlineHint": "Tengstu til að sjá allar upplýsingar",
     "loadError": "Ekki tókst að hlaða upplýsingum",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Felur greinar þess í straumnum þínum.",
     "includedWith": "Fylgir með {{country}}",
     "includedWithA11y": "Í forgangi, fylgir með {{country}}",
-    "includedWithHelp": "Fylgir með {{country}}. Til að breyta því þarftu að fjarlægja {{country}} í Heimildum.",
+    "includedWithHelp": "Innifalið með {{country}}. Til að breyta þessu, fjarlægðu {{country}} í Útgefendum.",
     "readingScore": "Lestrareinkunn í síma {{score}}/100",
     "readingScoreA11y": "Lestrareinkunn í síma {{score}} af 100",
-    "readingScoreHint": "Opnar skýrsluna á mera.news, á ensku."
+    "readingScoreHint": "Opnar skýrsluna á mera.news, á ensku.",
+    "noPreference": "Engin afstaða",
+    "prefA11y": "Afstaða þín til {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Sprettigluggar",
+      "ads": "Auglýsingar",
+      "paywall": "Áskriftarmúr",
+      "structure": "Uppbygging síðu",
+      "translation": "Þýðing",
+      "a11y": "{{criterion}}, {{score}} af 100",
+      "fullReport": "Heildarskýrsla á mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Sögur",
       "saved": "Vistað",
-      "stats": "Virkni"
+      "stats": "Virkni",
+      "inbox": "Pósthólf"
     },
     "rearrangeA11y": "Raða {{tab}} síðum upp á nýtt",
     "pillA11y": "{{label}}, {{index}} af {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Á meðan Mera les",
     "world1": "Sjáðu hvað er að gerast í heiminum núna",
     "world2": "Stærstu fréttirnar núna, eins fyrir alla",
-    "country1": "Helstu fyrirsagnir í {{country}} í dag",
+    "country1": "Fyrirsagnir í {{country}} í dag",
     "country2": "Stærstu fréttirnar í {{country}} núna",
     "saved1": "Taktu upp grein sem þú vistaðir til að lesa síðar",
     "saved2": "Lestu það sem þú geymdir til seinni tíma",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Staðreyndir",
       "places": "Staðir",
-      "sources": "Heimildir",
+      "sources": "Útgefendur",
       "viewAll": "Sjá allar {{count}}",
       "factsEmpty": "Ekkert enn. Segðu Mera frá lífi þínu og það birtist hér.",
       "placesEmpty": "Engir staðir enn",
       "addCity": "Bæta við borg",
-      "sourcesEmpty": "Engar stillingar. Mera meðhöndlar allar heimildir eins.",
+      "sourcesEmpty": "Engir stilltir. Mera meðhöndlar alla útgefendur eins.",
       "adjusted_one": "{{count}} stillt",
       "adjusted_other": "{{count}} stilltar",
       "changes": "Breytingar á prófílnum þínum",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} efni"
     },
     "sources": {
-      "title": "Heimildir",
+      "title": "Útgefendur",
       "find": "Finndu útgefanda eða land",
       "footnote": "Pikkaðu á eina til að breyta henni. \"Ekki valið\" í ••• valmynd greinar birtist líka hér.",
       "empty": "Þú hefur ekki valið neinar heimildir enn. Leitaðu að útgefanda til að velja hann eða fela hann í straumnum. \"Ekki valið\" í ••• valmynd greinar birtist líka hér.",
       "countryCleared": "{{country}} er ekki lengur valið",
       "saveError": "Gat ekki vistað það. Reyndu aftur.",
       "addedFromLink": "Bætt við valdar heimildir",
-      "addFromLinkFailed": "Gat ekki bætt útgefandanum við. Finndu hann í Heimildum í staðinn."
+      "addFromLinkFailed": "Tókst ekki að bæta við þessum útgefanda. Finndu hann í Útgefendum í staðinn.",
+      "filterEmpty": "Ekkert hér enn."
     },
     "settings": {
       "yourPlan": "Áskriftin þín",
@@ -3101,7 +3134,7 @@
       "backupOff": "Öryggisafrit slökkt",
       "backupOn": "Öryggisafrit kveikt",
       "developer": "Forritari",
-      "developerHint": "Sýnir eftirlitsgögn og smíðina í útgáfulínunni.",
+      "developerHint": "Sýnir útflutning lestrarsögu og útgáfuna í útgáfulínunni.",
       "developerMode": "Forritarahamur",
       "developerOn": "Forritarahamur kveikt",
       "groupGeneral": "Almennt",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Þýða síður",
       "translateDeviceNote": "Þýðingar í þessum síma geta verið minna nákvæmar.",
       "translateBest": "Besta gæði",
-      "translateBestOnPhoneA11y": "Besta gæði, notar Í þessum síma, opnar Mera samskiptareglur"
+      "translateBestOnPhoneA11y": "Besta gæði, notar Í þessum síma, opnar Mera samskiptareglur",
+      "sitesTitle": "Vefsvæði",
+      "siteKept": "Innskráningar vistaðar"
     },
     "lang": {
       "title": "Sýna þessa síðu á",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} er tilbúið",
     "allReady": "Öll tungumál eru tilbúin",
     "failed": "Ekki tókst að sækja {{language}}"
+  },
+  "sheets": {
+    "addAnother": "Bæta við öðru",
+    "following": "Fylgist með {{story}}"
   }
 }

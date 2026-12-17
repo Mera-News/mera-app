@@ -486,7 +486,7 @@
     "publishers": "Piblikatè",
     "noPublishers": "Pa gen piblikatè pou peyi sa a",
     "noArticlesFound": "Pa jwenn atik",
-    "topHeadlines": "Tit prensipal yo",
+    "topHeadlines": "Gwo tit",
     "badgeGovernment": "Sous gouvènman",
     "badgeRegulator": "Ajans ofisyèl"
   },
@@ -552,6 +552,18 @@
       "shopping": "Achte",
       "sports": "Espò",
       "travel_transportation": "Vwayaj ak transpò"
+    },
+    "setup": {
+      "sentence": "Mwen li nouvèl nan {blank}",
+      "placeholder": "yon piblikasyon oswa yon peyi",
+      "field": "Yon piblikasyon oswa yon peyi"
+    },
+    "addPagesA11y": "Ajoute paj nan Explore",
+    "pageRemoved": "{{name}} retire nan Explore",
+    "subscribeAsk": {
+      "title": "Èske ou abòne ak {{publisher}}?",
+      "yes": "Wi",
+      "no": "Non"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, ak òtograf korije",
     "regenerateWithWeb": "Regenere ak rechèch sou entènèt",
     "regenerateLoading": "Ap chache nouvo opsyon sou entènèt",
-    "regenerateDone": "Opsyon yo mete a jou apati entènèt"
+    "regenerateDone": "Opsyon yo mete a jou apati entènèt",
+    "trendingNow": "Popilè kounye a",
+    "followStoryA11y": "Swiv {{story}}"
   },
   "notificationCenter": {
     "title": "Notifikasyon",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera itilize {{used}}. {{free}} lib sou telefòn sa a.",
     "meterUsedOnly": "Mera itilize {{used}}.",
     "meterDatabase": "Atik ak profil",
-    "meterBackup": "Kopi sovgad"
+    "meterBackup": "Kopi sovgad",
+    "onPhoneHint": "Done brit ki bati fil nouvèl ou an",
+    "clearFeedCacheTitle": "Efase cache fil nouvèl la",
+    "clearFeedCacheHint": "Atik telechaje yo, nòt ak remak yo. Mera ap telechaje yo epi bay yo nòt ankò.",
+    "clearFeedCacheBody": "Sa a efase chak atik, nòt ak remak telechaje sou telefòn sa a, epi apre sa li telechaje ak bay nouvèl ou yo nòt ankò. Enfòmasyon ak sijè ou yo rete.",
+    "feedCacheClearedTitle": "Cache fil nouvèl la efase",
+    "feedCacheClearedBody": "Mera ap telechaje epi bay nouvèl ou yo nòt ankò."
   },
   "backup": {
     "title": "Sovgad",
@@ -1392,11 +1412,11 @@
     "genericError": "Pa t kapab voye kòmantè a akòz yon erè enprevi."
   },
   "observability": {
-    "title": "Obsèvabilite",
+    "title": "Sa ki sou telefòn sa a",
     "noteTitle": "Done ou yo, sou aparèy ou",
     "noteBody": "Ekran sa a li baz done Mera a dirèkteman sou aparèy ou. Se done ki konstwi fil nouvèl ou a, yo montre isit la pou wè epi pou deboge. Sèvè Mera yo pa stoke fè ou yo, istwa lekti ou a, oswa sijesyon ki soti nan yo.",
     "noteExceptions": "Eksepsyon: pwofil kont ou (koneksyon, plan, notifikasyon, lang) senkronize ak kont Mera ou a, repons ou voye bay ekip Mera yo rete ak li, epi lè IA nan nyaj la aktive, fè ou yo chifre sou aparèy sa a anvan yo voye pou nòt ak verifikasyon sijè.",
-    "noteFooter": "Valè ki la yo brit epi yo se pou dyagnostik. Liy fil nouvèl yo efase tèt yo apre 48 èdtan. Ou ka efase fè ou yo, kach fil nouvèl la ak istwa gade a nan Jere Done yo.",
+    "noteFooter": "Valè ki la yo brit epi se pou dyagnostik. Liy fil nouvèl yo efase poukont yo apre 48 èdtan. Ou ka efase enfòmasyon ou yo, cache fil nouvèl la ak istorik gade ou nan Done ou yo.",
     "articles": "Atik",
     "relevant": "Enpòtan",
     "unscored": "Pa nòte",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Ou filtre \"{{filter}}\". Nou montre l paske se gwo nouvèl li ye."
   },
   "headlineDepth": {
-    "title": "Gwo tit yo",
+    "title": "Gwo tit",
     "subtitle": "Konbyen Mera li pou ou",
     "intro": "Mera li pi gwo istwa nan chak seksyon, epi li chwazi sa ki enpòtan pou ou. Monte yon seksyon pou wè plis, oswa bese l pou kenbe bagay yo kout.",
     "worldwide": "Atravè mond lan",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Ou pale ak Mera epi li koute pou bagay ki dire yo.",
               "1": "Ou di l dirèkteman: \"Mwen demenaje Lisbon.\"",
-              "2": "Ou ajoute oswa retire yo tèt ou nan onglè Ou a."
+              "2": "Ou ajoute oswa retire yo tèt ou nan Pou ou, nan paj Pwofil la."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Gen kèk reyalite ki pi enpòtan pase lòt",
-            "body": "Nan onglet You a, louvri reyalite ou yo epi klike sou nenpòt bagay Mera konnen sou ou pou defini nivo fil la, reekri l, oswa retire l. Diminye yon bagay se pi dou pase efase l, epi souvan se pi bon premye etap la.",
+            "body": "Nan Pou ou, ouvri Pwofil, apre sa enfòmasyon ou yo, epi peze sou nenpòt bagay Mera konnen sou ou pou ajiste nivo li nan fil nouvèl la, ekri l yon lòt jan, oswa retire l. Refize yon bagay se pi dous pase efase l, epi souvan se pi bon premye etap.",
             "ask": "Kijan pou m chanje enpòtans yon reyalite nan mwen?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Mond lan",
+        "title": "Explore",
         "subtitle": "Menm tit ak tout lòt moun jwenn yo.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Entansyonèlman pa sou ou",
-            "body": "Mond lan se kote sèl Mera pa itilize pwofil ou. Pa gen anyen isit la ki note pou ou, pa gen rezon, e pa gen anyen ki aprann nan sa ou louvri isit la. Se jis sa redaksyon chak peyi ap mete devan. Piblikasyon yo montre pou chak istwa, ak lòd yo, depann de lang ou ak nòt lekti a.",
+            "body": "Explore se sèl kote Mera pa itilize pwofil ou. Pa gen anyen isit la ki nòte pou ou, pa gen rezon, epi pa gen anyen ki aprann nan sa ou louvri isit la. Se sèlman sa redaksyon chak peyi ap mete devan. Piblikasyon ki montre pou chak istwa, ak lòd yo, depann de lang ou ak nòt lekti a.",
             "ask": "Poukisa Mond lan pa pèsonalize?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Ajoute yon peyi",
-            "body": "Ki kote ou ajoute yon peyi nan Mond lan?",
+            "body": "Ki kote ou ajoute yon peyi nan Explore?",
             "choose": {
               "places": {
                 "label": "Kote ou abite",
-                "feedback": "Kote ou abite yo ajoute peyi yo pou kont yo. Pou nenpòt lòt peyi, peze epi kenbe non yon paj nan antèt Mond lan."
+                "feedback": "Kote ou chwazi yo ajoute peyi yo poukont yo. Pou nenpòt lòt peyi, peze + nan fen liy etikèt yo."
               },
               "sources": {
-                "label": "Peze epi kenbe yon non paj Mond lan",
-                "feedback": "Wi. Peze epi kenbe non yon paj, answit chèche peyi a epi ajoute l."
+                "label": "+ nan fen liy etikèt yo",
+                "feedback": "Wi. Peze +, tape peyi a, epi ajoute l, apre sa peze Fini."
               },
               "settings": {
                 "label": "Paramèt",
-                "feedback": "Non. Paramèt se yon paj nan onglè Ou, e peyi yo pa la."
+                "feedback": "Non. Paramèt se yon lòt onglet, e peyi yo pa la."
               }
             }
           },
           "search": {
             "headline": "Chèche nouvèl yo",
-            "body": "Ikòn rechèch la nan antèt Mond lan gade nan tit resan yo, sou dènye de jou yo jan, pa nan archiv. Li la pou \"ki sa ki te pase ak bagay sa a\", pa pou rechèch."
+            "body": "Ikòn rechèch nan tèt Explore a chèche nan gwo tit resan yo, otou dènye de jou yo, pa nan yon achiv. Li la pou \"kisa ki pase ak bagay sa a\", pa pou rechèch."
           },
           "hide-a-chip": {
             "headline": "Twòp peyi",
-            "body": "Peze epi kenbe non yon paj, answit tape x sou yon peyi pou kache paj li. Si peyi a soti nan youn nan kote ou abite, kote a rete nan pwofil ou e se paj la sèlman ki ale.",
-            "ask": "Kijan pou m retire yon paj peyi nan Mond lan?"
+            "body": "Peze epi kenbe nenpòt etikèt, apre sa peze x sou yon peyi pou retire paj li. Si peyi a soti nan youn nan kote ou chwazi yo, kote a rete nan pwofil ou epi se paj la sèlman ki ale.",
+            "ask": "Kijan pou m retire yon paj peyi nan Explore?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Kote sous yo ye",
             "body": "Yon sèl ekran pou tout piblikasyon ou chwazi yo.",
             "steps": {
-              "0": "Onglè Ou, answit Sous.",
+              "0": "Pou ou, apre Pwofil, apre Piblikasyon.",
               "1": "\"Pa preferans\" nan meni ••• yon atik pran efè touswit, avèk Anile, epi piblikasyon an montre answit nan Sous."
             },
             "ask": "Ki kote m jere ki sous mwen wè?"
@@ -2475,7 +2495,7 @@
             "headline": "Kote bouton yo ye",
             "body": "Kèk klik depi nenpòt kote nan aplikasyon an.",
             "steps": {
-              "0": "Onglè You, apre Paramèt.",
+              "0": "Lang Paramèt yo.",
               "1": "Mera Protocol."
             },
             "ask": "Ki kote ekran Mera Protocol la ye?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Dènye",
     "noLatest": "Pa gen atik resan de sous sa a.",
-    "noTopHeadlines": "Pa gen gwo tit de sous sa a kounye a. Eseye Dènye.",
+    "noTopHeadlines": "Pa gen gwo tit nan sous sa a kounye a. Eseye Dènye nouvèl.",
     "notFound": "Nou pa gen plis detay sou sous sa a toujou.",
     "offlineHint": "Konekte pou wè tout detay yo",
     "loadError": "Nou pa t rive chaje detay yo",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Kache atik li yo nan fil ou",
     "includedWith": "Enkli ak {{country}}",
     "includedWithA11y": "Preferans, enkli ak {{country}}",
-    "includedWithHelp": "Enkli ak {{country}}. Pou chanje sa, retire {{country}} nan Sous yo.",
+    "includedWithHelp": "Enkli ak {{country}}. Pou chanje sa, retire {{country}} nan Piblikasyon.",
     "readingScore": "Nòt lekti telefòn {{score}}/100",
     "readingScoreA11y": "Nòt lekti telefòn {{score}} sou 100",
-    "readingScoreHint": "Louvri rapò a sou mera.news, an anglè."
+    "readingScoreHint": "Louvri rapò a sou mera.news, an anglè.",
+    "noPreference": "Pa gen preferans",
+    "prefA11y": "Preferans ou pou {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Fenèt ki sòti",
+      "ads": "Piblisite",
+      "paywall": "Peye pou li",
+      "structure": "Estrikti paj la",
+      "translation": "Tradiksyon",
+      "a11y": "{{criterion}}, {{score}} sou 100",
+      "fullReport": "Rapò konplè sou mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Istwa",
       "saved": "Sovgade",
-      "stats": "Aktivite"
+      "stats": "Aktivite",
+      "inbox": "Bwat"
     },
     "rearrangeA11y": "Reòganize paj {{tab}} yo",
     "pillA11y": "{{label}}, {{index}} sou {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Pandan Mera ap li",
     "world1": "Gade sa ki ap pase nan mond lan kounye a",
     "world2": "Gwo istwa kounye a, menm pou tout moun",
-    "country1": "Gwo tit nouvèl nan {{country}} jodi a",
+    "country1": "Gwo tit nan {{country}} jodi a",
     "country2": "Gwo istwa nan {{country}} kounye a",
     "saved1": "Ouvri yon atik ou te sove pou pita",
     "saved2": "Li sa ou te kenbe pou pita",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Reyalite",
       "places": "Kote",
-      "sources": "Sous",
+      "sources": "Piblikasyon",
       "viewAll": "Wè tout {{count}}",
       "factsEmpty": "Pa gen anyen ankò. Di Mera sou lavi ou epi li parèt isit la.",
       "placesEmpty": "Pa gen kote ankò",
       "addCity": "Ajoute yon vil",
-      "sourcesEmpty": "Pa gen okenn ki ajiste. Mera trete chak sous menm jan.",
+      "sourcesEmpty": "Pa gen okenn ki ajiste. Mera trete tout piblikasyon yo menm jan.",
       "adjusted_one": "{{count}} ajiste",
       "adjusted_other": "{{count}} ajiste",
       "changes": "Chanjman nan pwofil ou",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} sijè"
     },
     "sources": {
-      "title": "Sous",
+      "title": "Piblikasyon",
       "find": "Chèche yon piblikasyon oswa yon peyi",
       "footnote": "Peze youn pou chanje li. \"Pa preferé\" nan meni ••• yon atik parèt isit la tou.",
       "empty": "Ou poko chwazi okenn sous. Chèche yon piblikasyon pou prefere li oswa kache li nan fil ou. \"Pa preferé\" nan meni ••• yon atik parèt isit la tou.",
       "countryCleared": "{{country}} pa preferé ankò",
       "saveError": "Pa t kapab sove sa. Eseye ankò.",
       "addedFromLink": "Ajoute nan sous ou prefere yo",
-      "addFromLinkFailed": "Pa t kapab ajoute piblikasyon sa. Chèche l nan Sous olye sa."
+      "addFromLinkFailed": "Nou pa t ka ajoute piblikasyon sa a. Chèche l nan Piblikasyon an.",
+      "filterEmpty": "Pa gen anyen isit la ankò."
     },
     "settings": {
       "yourPlan": "Plan ou",
@@ -3101,7 +3134,7 @@
       "backupOff": "Sovgad etenn",
       "backupOn": "Sovgad aktive",
       "developer": "Developè",
-      "developerHint": "Montre obsèvabilite ak build la nan liy vèsyon an.",
+      "developerHint": "Montre ekspòtasyon istorik lekti a ak build la nan liy vèsyon an.",
       "developerMode": "Mòd developè",
       "developerOn": "Mòd developè aktive",
       "groupGeneral": "Jeneral",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Tradui paj yo",
       "translateDeviceNote": "Tradiksyon sou telefòn sa a ka pa twò egzat.",
       "translateBest": "Pi bon kalite",
-      "translateBestOnPhoneA11y": "Pi bon kalite, itilize Sou telefòn sa a, louvri Pwotokòl Mera"
+      "translateBestOnPhoneA11y": "Pi bon kalite, itilize Sou telefòn sa a, louvri Pwotokòl Mera",
+      "sitesTitle": "Sit",
+      "siteKept": "Koneksyon yo kenbe"
     },
     "lang": {
       "title": "Montre paj sa a nan",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} pare",
     "allReady": "Tout lang yo pare",
     "failed": "{{language}} pa t telechaje"
+  },
+  "sheets": {
+    "addAnother": "Ajoute yon lòt",
+    "following": "Ap swiv {{story}}"
   }
 }

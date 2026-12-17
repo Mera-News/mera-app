@@ -321,7 +321,7 @@
     "publishers": "出版商",
     "noPublishers": "该国家/地区暂无出版商",
     "noArticlesFound": "未找到文章",
-    "topHeadlines": "头条新闻",
+    "topHeadlines": "头条",
     "badgeGovernment": "政府来源",
     "badgeRegulator": "官方机构"
   },
@@ -644,7 +644,13 @@
     "meterLine": "梅拉使用了 {{used}}。此手机上还有 {{free}} 可用。",
     "meterUsedOnly": "梅拉使用了 {{used}}。",
     "meterDatabase": "文章和个人资料",
-    "meterBackup": "备份副本"
+    "meterBackup": "备份副本",
+    "onPhoneHint": "用于生成你信息流的原始数据",
+    "clearFeedCacheTitle": "清除信息流缓存",
+    "clearFeedCacheHint": "已下载的文章、评分和笔记。梅拉会重新获取并评分。",
+    "clearFeedCacheBody": "这将删除本手机上所有已下载的文章、评分和笔记，然后重新获取并为你的新闻评分。你的事实和话题会保留。",
+    "feedCacheClearedTitle": "信息流缓存已清除",
+    "feedCacheClearedBody": "梅拉正在重新获取并为你的新闻评分。"
   },
   "preferences": {
     "notifications": "通知",
@@ -912,7 +918,7 @@
     "genericError": "由于意外错误，无法发送反馈。"
   },
   "observability": {
-    "title": "可观测性",
+    "title": "这部手机上有什么",
     "articles": "文章",
     "relevant": "相关",
     "unscored": "未评分",
@@ -939,7 +945,7 @@
     "pending": "{{count}} 个待处理",
     "noteBody": "此屏幕直接读取梅拉的设备内数据库。这是用来构建你信息流的数据，在此显示以便查看和调试。梅拉的服务器不存储你的事实、阅读历史，或由它们生成的推荐。",
     "noteExceptions": "例外情况：你的账户资料（登录、套餐、通知、语言）会同步到你的梅拉账户，你发送给梅拉团队的回答会随之保存，开启云端 AI 后，你的事实会先在此设备上加密，再发送进行评分和主题检查。",
-    "noteFooter": "此处的数值为原始诊断数据。信息流内容会在 48 小时后自动清除。你可以在“管理数据”中删除你的事实、信息流缓存和浏览历史。",
+    "noteFooter": "这里的数值为原始诊断数据。信息流行会在48小时后自动清除。你可以在“你的数据”中删除你的事实、信息流缓存和浏览记录。",
     "noteTitle": "您的数据,在您的设备上"
   },
   "tableDetail": {
@@ -1080,6 +1086,18 @@
       "shopping": "购物",
       "sports": "体育",
       "travel_transportation": "旅行与交通"
+    },
+    "setup": {
+      "sentence": "我看的新闻来自{blank}",
+      "placeholder": "一家媒体或一个国家",
+      "field": "一家媒体或一个国家"
+    },
+    "addPagesA11y": "向探索添加页面",
+    "pageRemoved": "已从探索中移除{{name}}",
+    "subscribeAsk": {
+      "title": "你订阅了{{publisher}}吗?",
+      "yes": "是",
+      "no": "否"
     }
   },
   "forYou": {
@@ -1186,7 +1204,9 @@
     "addedToProfile": "已添加到你的档案",
     "regenerateWithWeb": "通过网络搜索重新生成",
     "regenerateLoading": "正在网上搜索新选项",
-    "regenerateDone": "已根据网络搜索更新选项"
+    "regenerateDone": "已根据网络搜索更新选项",
+    "trendingNow": "当前热门",
+    "followStoryA11y": "关注{{story}}"
   },
   "notificationCenter": {
     "title": "通知",
@@ -1536,7 +1556,7 @@
     "cardExemptLabel": "你过滤了“{{filter}}”，但因为这是重大新闻，所以仍然显示。"
   },
   "headlineDepth": {
-    "title": "头条新闻",
+    "title": "头条",
     "subtitle": "梅拉为您阅读多少条新闻",
     "intro": "梅拉会阅读每个板块中的重大报道，然后挑选与你相关的内容。提高一个板块可以看到更多，降低它则可以让内容更精简。",
     "worldwide": "全球",
@@ -1845,7 +1865,7 @@
             "steps": {
               "0": "你和梅拉交谈，它会留意其中长期有效的信息。",
               "1": "您直言不讳：\"我搬到了里斯本。\"",
-              "2": "你可以在“我的”标签中自行添加或移除。"
+              "2": "你可以在“为你”页面的个人资料中自行添加或删除。"
             }
           },
           "to-topics": {
@@ -1870,7 +1890,7 @@
           },
           "importance": {
             "headline": "某些事实比其他更重要",
-            "body": "在“我的”标签中打开你的事实，点按梅拉了解的任何关于你的内容，就可以设置它的信息流级别、修改措辞或将其移除。调低比删除更温和，通常是更好的第一步。",
+            "body": "在“为你”中打开个人资料，再打开你的事实，然后点按梅拉对你了解的任何内容，即可设置其信息流级别、改写或删除。调低比删除更温和，通常也是更好的第一步。",
             "ask": "我如何改变我的其中一个事实有多重要？"
           },
           "your-profile": {
@@ -2113,12 +2133,12 @@
         }
       },
       "explore": {
-        "title": "全球",
+        "title": "探索",
         "subtitle": "所有其他人都得到的头条新闻。",
         "slides": {
           "unscored-on-purpose": {
             "headline": "故意不关于您",
-            "body": "“全球”是梅拉唯一不使用你的档案的地方。这里不为你评分，没有理由，也不会从你在这里打开的内容中学习。只显示各国新闻编辑部正在重点报道的内容。每则报道显示哪家媒体，以及报道的排列顺序，都取决于你的语言和阅读评分。",
+            "body": "探索是梅拉唯一不使用你个人资料的地方。这里的内容都不会为你评分，没有理由说明，你在这里打开的内容也不会被用于学习。这里只显示每个国家的新闻机构正在报道什么。每条新闻显示的媒体以及排列顺序，取决于你的语言和阅读评分。",
             "ask": "为什么“全球”不做个性化？"
           },
           "the-chips": {
@@ -2131,30 +2151,30 @@
           },
           "the-plus-chip": {
             "headline": "添加国家",
-            "body": "要在“全球”中添加国家，应该在哪里操作？",
+            "body": "在哪里可以把国家添加到探索?",
             "choose": {
               "places": {
                 "label": "您的地点",
-                "feedback": "你的地点会自动添加其所在国家。对于其他国家，请在全球页面的标题中长按页面名称。"
+                "feedback": "你的地点会自动添加其所在国家。其他国家请点按芯片行末尾的+。"
               },
               "sources": {
-                "label": "长按全球页面名称",
-                "feedback": "对。长按页面名称，然后搜索该国家并添加。"
+                "label": "芯片行末尾的+",
+                "feedback": "对。点按+，输入国家名称，然后添加并点按完成。"
               },
               "settings": {
                 "label": "设置",
-                "feedback": "不对。“设置”是“我的”标签中的一个页面，那里没有国家。"
+                "feedback": "不对。设置是单独的标签页，国家不在那里。"
               }
             }
           },
           "search": {
             "headline": "搜索新闻",
-            "body": "“全球”标题栏中的搜索图标会查找最近的头条，大约是过去两天，而不是档案库。它适合查“那件事后来怎么样了”，不适合做研究。"
+            "body": "探索页眉中的搜索图标会查找最近的头条，大约过去两天的内容，而不是存档。它适用于“那件事怎么样了”，而不是用于研究。"
           },
           "hide-a-chip": {
             "headline": "国家太多了",
-            "body": "长按页面名称，然后点按国家上的 × 以隐藏其页面。如果该国家来自你的某个地点，地点会保留在你的资料中，只有页面会被移除。",
-            "ask": "如何从“全球”中移除某个国家的页面？"
+            "body": "长按任意芯片，然后点按国家上的×以移除其页面。如果该国家来自你的某个地点，地点会保留在你的个人资料中，只移除页面。",
+            "ask": "如何从探索中移除国家页面?"
           }
         }
       },
@@ -2166,7 +2186,7 @@
             "headline": "来源的住处",
             "body": "每个你选中的媒体都在同一个页面中。",
             "steps": {
-              "0": "“我的”标签，然后是“来源”。",
+              "0": "在“为你”中点按个人资料，再点按媒体。",
               "1": "文章 ••• 菜单中的“不想看”会立即生效，并可撤销，之后该媒体会显示在来源中。"
             },
             "ask": "我在哪里管理我看到的来源？"
@@ -2336,7 +2356,7 @@
             "headline": "开关在哪里",
             "body": "在应用内任何位置，点几下就能到。",
             "steps": {
-              "0": "“我的”标签，然后是“设置”。",
+              "0": "设置标签页。",
               "1": "梅拉协议。"
             },
             "ask": "梅拉协议屏幕在哪里？"
@@ -2839,7 +2859,7 @@
   "publicationPage": {
     "latest": "最新",
     "noLatest": "此来源暂无新文章。",
-    "noTopHeadlines": "此来源目前没有头条新闻。试试「最新」标签页。",
+    "noTopHeadlines": "该来源目前没有头条。可以试试最新。",
     "notFound": "我们还没有关于此来源的更多详情。",
     "offlineHint": "连接以查看完整详情",
     "loadError": "无法加载详情",
@@ -2863,16 +2883,28 @@
     "notPreferHint": "在你的信息流中隐藏其文章",
     "includedWith": "已包含在 {{country}} 中",
     "includedWithA11y": "优先，已包含在 {{country}} 中",
-    "includedWithHelp": "此媒体已包含在 {{country}} 中。要更改此设置，请在来源中移除 {{country}}。",
+    "includedWithHelp": "已随{{country}}一同包含。要更改此设置，请在媒体中移除{{country}}。",
     "readingScore": "手机阅读评分 {{score}}/100",
     "readingScoreA11y": "手机阅读评分 {{score}}，满分 100",
-    "readingScoreHint": "点按后会在 mera.news 上打开该媒体的报告，报告为英文。"
+    "readingScoreHint": "点按后会在 mera.news 上打开该媒体的报告，报告为英文。",
+    "noPreference": "无偏好",
+    "prefA11y": "你对{{publisher}}的偏好：{{choice}}",
+    "criteria": {
+      "popups": "弹窗",
+      "ads": "广告",
+      "paywall": "付费墙",
+      "structure": "页面结构",
+      "translation": "翻译",
+      "a11y": "{{criterion}}，100分制得{{score}}分",
+      "fullReport": "在mera.news上查看完整报告"
+    }
   },
   "nav": {
     "page": {
       "stories": "报道",
       "saved": "已保存",
-      "stats": "活动"
+      "stats": "活动",
+      "inbox": "收件箱"
     },
     "rearrangeA11y": "重新排列{{tab}}的页面",
     "pillA11y": "{{label}}，第 {{index}} 个，共 {{count}} 个",
@@ -2896,7 +2928,7 @@
     "header": "梅拉阅读期间",
     "world1": "看看世界此刻正在发生什么",
     "world2": "此刻最重大的报道，每个人看到的都一样",
-    "country1": "{{country}}今日头条",
+    "country1": "今日{{country}}头条",
     "country2": "{{country}}此刻最重大的报道",
     "saved1": "接着读你保存起来的文章",
     "saved2": "读读你留到以后看的内容",
@@ -3048,12 +3080,12 @@
     "profile": {
       "facts": "事实",
       "places": "地点",
-      "sources": "来源",
+      "sources": "媒体",
       "viewAll": "查看全部 {{count}} 项",
       "factsEmpty": "还没有内容。告诉梅拉你的生活，它就会显示在这里。",
       "placesEmpty": "还没有地点",
       "addCity": "添加城市",
-      "sourcesEmpty": "没有调整过。梅拉对所有来源一视同仁。",
+      "sourcesEmpty": "尚未调整。梅拉对每家媒体一视同仁。",
       "adjusted_one": "已调整 {{count}} 项",
       "adjusted_other": "已调整 {{count}} 项",
       "changes": "你的资料变更",
@@ -3062,14 +3094,15 @@
       "topicCount_other": "{{count}} 个主题"
     },
     "sources": {
-      "title": "来源",
+      "title": "媒体",
       "find": "查找媒体或国家",
       "footnote": "点按一项即可更改。文章 ••• 菜单中的“不想看”也会出现在这里。",
       "empty": "你还没有选择任何来源。搜索媒体，即可将其设为优先，或在你的信息流中隐藏。文章 ••• 菜单中的“不想看”也会出现在这里。",
       "countryCleared": "{{country}} 已不再优先",
       "saveError": "无法保存。请重试。",
       "addedFromLink": "已添加到你的优先来源",
-      "addFromLinkFailed": "无法添加这家出版物。请改为在来源中查找。"
+      "addFromLinkFailed": "无法添加该媒体。请改在媒体列表中查找。",
+      "filterEmpty": "这里还没有内容。"
     },
     "settings": {
       "yourPlan": "你的方案",
@@ -3078,7 +3111,7 @@
       "backupOff": "备份已关闭",
       "backupOn": "备份已开启",
       "developer": "开发者",
-      "developerHint": "在版本信息中显示 Observability 和构建信息。",
+      "developerHint": "在版本信息中显示阅读记录导出和构建版本。",
       "developerMode": "开发者模式",
       "developerOn": "开发者模式已开启",
       "groupGeneral": "通用",
@@ -3357,7 +3390,9 @@
       "translateTitle": "翻译网页",
       "translateDeviceNote": "手机端的翻译结果可能不够准确。",
       "translateBest": "最佳质量",
-      "translateBestOnPhoneA11y": "最佳质量，使用在这部手机上，打开梅拉协议"
+      "translateBestOnPhoneA11y": "最佳质量，使用在这部手机上，打开梅拉协议",
+      "sitesTitle": "网站",
+      "siteKept": "已保留登录状态"
     },
     "lang": {
       "title": "以以下语言显示此页面",
@@ -3412,5 +3447,9 @@
     "ready": "{{language}}已就绪",
     "allReady": "所有语言已就绪",
     "failed": "{{language}}未能下载"
+  },
+  "sheets": {
+    "addAnother": "再添加一个",
+    "following": "正在关注{{story}}"
   }
 }

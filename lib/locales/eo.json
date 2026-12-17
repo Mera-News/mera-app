@@ -486,7 +486,7 @@
     "publishers": "Eldonistoj",
     "noPublishers": "Neniu eldonisto por ĉi tiu lando",
     "noArticlesFound": "Neniu artikolo trovita",
-    "topHeadlines": "Ĉefaj titoloj",
+    "topHeadlines": "Titoloj",
     "badgeGovernment": "Registara fonto",
     "badgeRegulator": "Oficiala agentejo"
   },
@@ -552,6 +552,18 @@
       "shopping": "Aĉetado",
       "sports": "Sportoj",
       "travel_transportation": "Vojaĝado kaj transporto"
+    },
+    "setup": {
+      "sentence": "Mi legas novaĵojn el {blank}",
+      "placeholder": "gazeto aŭ lando",
+      "field": "Gazeto aŭ lando"
+    },
+    "addPagesA11y": "Aldoni paĝojn al Esplori",
+    "pageRemoved": "Forigis {{name}} el Esplori",
+    "subscribeAsk": {
+      "title": "Ĉu vi abonas {{publisher}}?",
+      "yes": "Jes",
+      "no": "Ne"
     }
   },
   "forYou": {
@@ -660,7 +672,9 @@
     "optionSpellingFixed": "{{phrase}}, kun korektita literumo",
     "regenerateWithWeb": "Regeneri per retserĉo",
     "regenerateLoading": "Serĉante novajn elektojn en la reto",
-    "regenerateDone": "Elektoj ĝisdatigitaj el la reto"
+    "regenerateDone": "Elektoj ĝisdatigitaj el la reto",
+    "trendingNow": "Nun tendencas",
+    "followStoryA11y": "Sekvi {{story}}"
   },
   "notificationCenter": {
     "title": "Sciigoj",
@@ -1017,7 +1031,13 @@
     "meterLine": "Mera uzas {{used}}. {{free}} libera en ĉi tiu telefono.",
     "meterUsedOnly": "Mera uzas {{used}}.",
     "meterDatabase": "Artikoloj kaj profilo",
-    "meterBackup": "Sekurkopio"
+    "meterBackup": "Sekurkopio",
+    "onPhoneHint": "La krudaj datumoj, el kiuj konstruiĝas via fluo",
+    "clearFeedCacheTitle": "Forviŝi fluan kaŝmemoron",
+    "clearFeedCacheHint": "Elŝutitaj artikoloj, poentoj kaj notoj. Mera elŝutas kaj poentas ilin denove.",
+    "clearFeedCacheBody": "Ĉi tio forigas ĉiun elŝutitan artikolon, poenton kaj noton en ĉi tiu telefono, kaj poste denove elŝutas kaj poentas viajn novaĵojn. Viaj faktoj kaj temoj restas.",
+    "feedCacheClearedTitle": "Fluo kaŝmemoro forviŝita",
+    "feedCacheClearedBody": "Mera denove elŝutas kaj poentas viajn novaĵojn."
   },
   "backup": {
     "title": "Sekurkopio",
@@ -1392,11 +1412,11 @@
     "genericError": "Ne eblas sendi reagon pro neatendita eraro."
   },
   "observability": {
-    "title": "Observado",
+    "title": "Kio estas en ĉi tiu telefono",
     "noteTitle": "Viaj datumoj, en via aparato",
     "noteBody": "Ĉi tiu ekrano legas la datumbazon de Mera en la aparato rekte. Tio estas la datumoj, kiuj konstruas vian fluon, montrataj ĉi tie por videbleco kaj erarserĉado. La serviloj de Mera ne konservas viajn faktojn, vian legohistorion, nek la sugestojn konstruitajn el ili.",
     "noteExceptions": "Esceptoj: via konta profilo (ensaluto, abono, sciigoj, lingvo) estas sinkronigita kun via konto de Mera, respondoj, kiujn vi sendas al la teamo de Mera, restas kun ĝi, kaj kiam nuba AI estas ŝaltita, viaj faktoj estas ĉifrataj en ĉi tiu aparato antaŭ ol esti sendataj por poentado kaj temokontroloj.",
-    "noteFooter": "La valoroj ĉi tie estas krudaj kaj diagnozaj. Fluaj vicoj forviŝiĝas memstare post 48 horoj. Vi povas forigi viajn faktojn, fluan kaŝmemoron kaj legohistorion el Administri datumojn.",
+    "noteFooter": "Valoroj ĉi tie estas krudaj kaj diagnozaj. Fluaj vicoj memforiĝas post 48 horoj. Vi povas forigi viajn faktojn, fluan kaŝmemoron kaj legohistorion en Viaj datumoj.",
     "articles": "Artikoloj",
     "relevant": "Gravaj",
     "unscored": "Nepoentitaj",
@@ -1789,7 +1809,7 @@
     "cardExemptLabel": "Vi filtris \"{{filter}}\". Ĝi montriĝas ĉar ĝi estas grava novaĵo."
   },
   "headlineDepth": {
-    "title": "Ĉefaj titoloj",
+    "title": "Titoloj",
     "subtitle": "Kiom Mera legas por vi",
     "intro": "Mera legas la plej grandajn novaĵojn en ĉiu sekcio, kaj poste elektas tiujn kiuj gravas por vi. Altigu sekcion por vidi pli, aŭ malaltigu ĝin por resti koncize.",
     "worldwide": "Tutmonde",
@@ -1985,7 +2005,7 @@
             "steps": {
               "0": "Vi parolas kun Mera kaj ĝi aŭskultas la daŭrajn detalojn.",
               "1": "Vi diras rekte: \"Mi translokiĝis al Lisbono.\"",
-              "2": "Vi aldonas aŭ forigas ilin mem en la langeto Vi."
+              "2": "Vi aldonas aŭ forigas ilin mem en Por vi, sur la paĝo Profilo."
             }
           },
           "to-topics": {
@@ -2010,7 +2030,7 @@
           },
           "importance": {
             "headline": "Kelkaj faktoj gravas pli ol aliaj",
-            "body": "En la langeto Vi, malfermu viajn faktojn kaj tuŝu ion, kion Mera scias pri vi, por agordi ĝian nivelon de fluo, reformuli ĝin aŭ forigi ĝin. Malakcepti estas pli milda ol forigi, kaj ofte estas la pli bona unua paŝo.",
+            "body": "En Por vi, malfermu Profilon, poste viajn faktojn, kaj tuŝu ion ajn, kion Mera scias pri vi, por agordi ĝian nivelon en la fluo, reformuli ĝin aŭ forigi. Malŝalti ion estas pli milda ol forigi ĝin, kaj kutime la pli bona unua paŝo.",
             "ask": "Kiel mi ŝanĝas, kiom grava estas unu el miaj faktoj?"
           },
           "your-profile": {
@@ -2252,12 +2272,12 @@
         }
       },
       "explore": {
-        "title": "Mondo",
+        "title": "Esplori",
         "subtitle": "La samaj titoloj, kiujn ĉiuj aliaj ricevas.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Intence ne pri vi",
-            "body": "Mondo estas la sola loko, kie Mera ne uzas vian profilon. Nenio ĉi tie estas taksata por vi, ne estas kialoj, kaj nenio lernatas el tio, kion vi malfermas ĉi tie. Nur tio, kion la gazetejoj de ĉiu lando famigas. La gazetejo montrata por ĉiu rakonto kaj la ordo dependas de via lingvo kaj de la legopoento.",
+            "body": "Esplori estas la sola loko, kie Mera ne uzas vian profilon. Nenio ĉi tie estas poentita por vi, ne estas kialoj, kaj nenio estas lernita el tio, kion vi malfermas ĉi tie. Nur tio, kion la redakcioj de ĉiu lando ĉefigas. La publikaĵo montrata por ĉiu rakonto kaj la ordo dependas de via lingvo kaj la legopoento.",
             "ask": "Kial Mondo ne estas persone adaptita?"
           },
           "the-chips": {
@@ -2270,30 +2290,30 @@
           },
           "the-plus-chip": {
             "headline": "Aldoni landon",
-            "body": "Kie vi aldonas landon al Mondo?",
+            "body": "Kie vi aldonas landon al Esplori?",
             "choose": {
               "places": {
                 "label": "Viaj lokoj",
-                "feedback": "Viaj lokoj aldonas siajn landojn aŭtomate. Por ajna alia lando, premu kaj tenu nomon de paĝo en la kapo de Mondo."
+                "feedback": "Viaj lokoj aldonas iliajn landojn memstare. Por ajna alia lando, tuŝu + ĉe la fino de la vico de etikedoj."
               },
               "sources": {
-                "label": "Longa premo sur nomo de paĝo de Mondo",
-                "feedback": "Ĝuste. Premu kaj tenu nomon de paĝo, poste serĉu la landon kaj aldonu ĝin."
+                "label": "La + ĉe la fino de la vico de etikedoj",
+                "feedback": "Ĝuste. Tuŝu +, tajpu la landon, poste aldonu ĝin kaj tuŝu Finite."
               },
               "settings": {
                 "label": "Agordoj",
-                "feedback": "Ne. Agordoj estas paĝo de la langeto Vi, kaj landoj ne troviĝas tie."
+                "feedback": "Ne. Agordoj estas sia propra langeto, kaj landoj ne troviĝas tie."
               }
             }
           },
           "search": {
             "headline": "Serĉado de novaĵoj",
-            "body": "La serĉa piktogramo en la kapo de Mondo serĉas tra freŝaj titoloj, ĉirkaŭ la lastaj du tagoj, ne tra arkivo. Ĝi estas por “kio okazis kun tiu afero”, ne por esplorado."
+            "body": "La serĉa piktogramo en la kapo de Esplori serĉas inter freŝaj titoloj, ĉirkaŭ la lastaj du tagoj, ne en arkivo. Ĝi estas por \"kio okazis kun tiu afero\", ne por esplorado."
           },
           "hide-a-chip": {
             "headline": "Tro da landoj",
-            "body": "Premu kaj tenu nomon de paĝo, poste tuŝu la x sur lando por kaŝi ĝian paĝon. Se la lando venas de unu el viaj lokoj, la loko restas en via profilo kaj nur la paĝo foriras.",
-            "ask": "Kiel mi forigas landan paĝon el Mondo?"
+            "body": "Premu kaj tenu ajnan etikedon, poste tuŝu la x ĉe lando por forigi ĝian paĝon. Se la lando venas el unu el viaj lokoj, la loko restas en via profilo kaj nur la paĝo foriĝas.",
+            "ask": "Kiel mi forigas landpaĝon el Esplori?"
           }
         }
       },
@@ -2305,7 +2325,7 @@
             "headline": "Kie troviĝas fontoj",
             "body": "Unu ekrano por ĉiu gazetejo, kiun vi elektis.",
             "steps": {
-              "0": "La langeto Vi, poste Fontoj.",
+              "0": "Por vi, poste Profilo, poste Publikaĵoj.",
               "1": "“Ne preferata” en la menuo ••• de artikolo ekvalidas tuj, kun Malfari, kaj la gazetejo poste aperas en Fontoj."
             },
             "ask": "Kie mi administras, kiujn fontojn mi vidas?"
@@ -2475,7 +2495,7 @@
             "headline": "Kie estas la ŝaltiloj",
             "body": "Kelkaj tuŝoj de ie ajn en la aplikaĵo.",
             "steps": {
-              "0": "La langeto Vi, poste Agordoj.",
+              "0": "La langeto Agordoj.",
               "1": "Mera Protokolo."
             },
             "ask": "Kie estas la ekrano de Mera Protokolo?"
@@ -2861,7 +2881,7 @@
   "publicationPage": {
     "latest": "Plej freŝaj",
     "noLatest": "Neniuj lastatempaj artikoloj de ĉi tiu fonto.",
-    "noTopHeadlines": "Neniuj ĉefaj titoloj de ĉi tiu fonto nun. Provu Plej freŝaj.",
+    "noTopHeadlines": "Nuntempe ne estas titoloj el ĉi tiu fonto. Provu Plej freŝajn.",
     "notFound": "Ni ankoraŭ ne havas pliajn detalojn pri ĉi tiu fonto.",
     "offlineHint": "Konektu por vidi plenajn detalojn",
     "loadError": "Detaloj ne ŝarĝiĝis",
@@ -2885,16 +2905,28 @@
     "notPreferHint": "Kaŝas ĝiajn artikolojn el via fluo",
     "includedWith": "Inkluzivita kun {{country}}",
     "includedWithA11y": "Preferita, inkluzivita kun {{country}}",
-    "includedWithHelp": "Inkluzivita kun {{country}}. Por ŝanĝi tion, forigu {{country}} en Fontoj.",
+    "includedWithHelp": "Inkluzivita kun {{country}}. Por ŝanĝi tion, forigu {{country}} en Publikaĵoj.",
     "readingScore": "Telefona legopoentaro {{score}}/100",
     "readingScoreA11y": "Telefona legopoentaro {{score}} el 100",
-    "readingScoreHint": "Malfermas la raporton ĉe mera.news, angle."
+    "readingScoreHint": "Malfermas la raporton ĉe mera.news, angle.",
+    "noPreference": "Neniu prefero",
+    "prefA11y": "Via prefero por {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Ŝprucfenestroj",
+      "ads": "Reklamoj",
+      "paywall": "Pagmuro",
+      "structure": "Paĝa strukturo",
+      "translation": "Traduko",
+      "a11y": "{{criterion}}, {{score}} el 100",
+      "fullReport": "Plena raporto ĉe mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Rakontoj",
       "saved": "Konservitaj",
-      "stats": "Agado"
+      "stats": "Agado",
+      "inbox": "Enirkesto"
     },
     "rearrangeA11y": "Ŝanĝi la ordon de paĝoj de {{tab}}",
     "pillA11y": "{{label}}, {{index}} el {{count}}",
@@ -2918,7 +2950,7 @@
     "header": "Dum Mera legas",
     "world1": "Vidu, kio okazas en la mondo nun",
     "world2": "La plej gravaj rakontoj nun, la samaj por ĉiuj",
-    "country1": "Ĉefaj titoloj en {{country}} hodiaŭ",
+    "country1": "Titoloj en {{country}} hodiaŭ",
     "country2": "La plej gravaj rakontoj en {{country}} nun",
     "saved1": "Reprenu artikolon, kiun vi konservis por poste",
     "saved2": "Legu tion, kion vi konservis por poste",
@@ -3071,12 +3103,12 @@
     "profile": {
       "facts": "Faktoj",
       "places": "Lokoj",
-      "sources": "Fontoj",
+      "sources": "Publikaĵoj",
       "viewAll": "Vidi ĉiujn {{count}}",
       "factsEmpty": "Ankoraŭ nenio. Rakontu al Mera pri via vivo kaj ĝi aperos ĉi tie.",
       "placesEmpty": "Ankoraŭ neniuj lokoj",
       "addCity": "Aldoni urbon",
-      "sourcesEmpty": "Neniu alĝustigita. Mera traktas ĉiun fonton egale.",
+      "sourcesEmpty": "Nenio agordita. Mera traktas ĉiun publikaĵon egale.",
       "adjusted_one": "{{count}} alĝustigita",
       "adjusted_other": "{{count}} alĝustigitaj",
       "changes": "Ŝanĝoj al via profilo",
@@ -3085,14 +3117,15 @@
       "topicCount_other": "{{count}} temoj"
     },
     "sources": {
-      "title": "Fontoj",
+      "title": "Publikaĵoj",
       "find": "Trovi publikigilon aŭ landon",
       "footnote": "Tuŝu unu por ŝanĝi ĝin. \"Ne preferata\" en la menuo ••• de artikolo ankaŭ aperas ĉi tie.",
       "empty": "Vi ankoraŭ ne elektis fontojn. Serĉu publikigilon por preferi ĝin aŭ kaŝi ĝin de via fluo. \"Ne preferata\" en la menuo ••• de artikolo ankaŭ aperas ĉi tie.",
       "countryCleared": "{{country}} ne plu estas preferata",
       "saveError": "Ne povis konservi tion. Provu denove.",
       "addedFromLink": "Aldonita al viaj preferataj fontoj",
-      "addFromLinkFailed": "Ne povis aldoni tiun publikigilon. Trovu ĝin en Fontoj anstataŭe."
+      "addFromLinkFailed": "Ne eblis aldoni tiun publikaĵon. Trovu ĝin en Publikaĵoj anstataŭe.",
+      "filterEmpty": "Ankoraŭ nenio ĉi tie."
     },
     "settings": {
       "yourPlan": "Via plano",
@@ -3101,7 +3134,7 @@
       "backupOff": "Savkopio malŝaltita",
       "backupOn": "Savkopio ŝaltita",
       "developer": "Programisto",
-      "developerHint": "Montras Observadon kaj la version en la versia linio.",
+      "developerHint": "Montras la eksporton de legohistorio kaj la konstruon en la versia linio.",
       "developerMode": "Programista reĝimo",
       "developerOn": "Programista reĝimo ŝaltita",
       "groupGeneral": "Ĝenerala",
@@ -3380,7 +3413,9 @@
       "translateTitle": "Traduki paĝojn",
       "translateDeviceNote": "Tradukoj en ĉi tiu telefono eble estas malpli precizaj.",
       "translateBest": "Plej bona kvalito",
-      "translateBestOnPhoneA11y": "Plej bona kvalito, uzas En ĉi tiu telefono, malfermas Mera Protokolon"
+      "translateBestOnPhoneA11y": "Plej bona kvalito, uzas En ĉi tiu telefono, malfermas Mera Protokolon",
+      "sitesTitle": "Retejoj",
+      "siteKept": "Salutoj konservitaj"
     },
     "lang": {
       "title": "Montri ĉi tiun paĝon en",
@@ -3435,5 +3470,9 @@
     "ready": "{{language}} pretas",
     "allReady": "Ĉiuj lingvoj pretas",
     "failed": "{{language}} ne elŝutiĝis"
+  },
+  "sheets": {
+    "addAnother": "Aldoni alian",
+    "following": "Sekvante {{story}}"
   }
 }

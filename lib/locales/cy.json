@@ -586,7 +586,7 @@
     "publishers": "Cyhoeddwyr",
     "noPublishers": "Dim cyhoeddwyr ar gyfer y wlad hon",
     "noArticlesFound": "Ni chanfuwyd erthyglau",
-    "topHeadlines": "Prif benawdau",
+    "topHeadlines": "Penawdau",
     "badgeGovernment": "Ffynhonnell y llywodraeth",
     "badgeRegulator": "Asiantaeth swyddogol"
   },
@@ -656,6 +656,18 @@
       "shopping": "Siopa",
       "sports": "Chwaraeon",
       "travel_transportation": "Teithio a chludiant"
+    },
+    "setup": {
+      "sentence": "Dw i'n darllen newyddion o {blank}",
+      "placeholder": "cyhoeddiad neu wlad",
+      "field": "Cyhoeddiad neu wlad"
+    },
+    "addPagesA11y": "Ychwanegu tudalennau at Archwilio",
+    "pageRemoved": "Tynnwyd {{name}} o Archwilio",
+    "subscribeAsk": {
+      "title": "Ydych chi'n tanysgrifio i {{publisher}}?",
+      "yes": "Ydw",
+      "no": "Nac ydw"
     }
   },
   "forYou": {
@@ -788,7 +800,9 @@
     "optionSpellingFixed": "{{phrase}}, gyda'r sillafu wedi'i gywiro",
     "regenerateWithWeb": "Ailgynhyrchu gyda chwiliad gwe",
     "regenerateLoading": "Yn chwilio'r we am ddewisiadau newydd",
-    "regenerateDone": "Dewisiadau wedi'u diweddaru o'r we"
+    "regenerateDone": "Dewisiadau wedi'u diweddaru o'r we",
+    "trendingNow": "Yn tueddu nawr",
+    "followStoryA11y": "Dilyn {{story}}"
   },
   "notificationCenter": {
     "title": "Hysbysiadau",
@@ -1161,7 +1175,13 @@
     "meterLine": "Mae Mera yn defnyddio {{used}}. {{free}} am ddim ar y ffôn hwn.",
     "meterUsedOnly": "Mae Mera yn defnyddio {{used}}.",
     "meterDatabase": "Erthyglau a phroffil",
-    "meterBackup": "Copi wrth gefn"
+    "meterBackup": "Copi wrth gefn",
+    "onPhoneHint": "Y data crai sy'n adeiladu eich porthiant",
+    "clearFeedCacheTitle": "Clirio storfa'r porthiant",
+    "clearFeedCacheHint": "Erthyglau, sgoriau a nodiadau wedi'u llwytho i lawr. Mae Mera yn eu nôl a'u sgorio eto.",
+    "clearFeedCacheBody": "Mae hyn yn dileu pob erthygl, sgôr a nodyn wedi'i lwytho i lawr ar y ffôn hwn, yna mae'n nôl ac yn sgorio eich newyddion eto. Mae eich ffeithiau a'ch pynciau yn aros.",
+    "feedCacheClearedTitle": "Storfa'r porthiant wedi'i chlirio",
+    "feedCacheClearedBody": "Mae Mera yn nôl ac yn sgorio eich newyddion eto."
   },
   "backup": {
     "title": "Copi wrth gefn",
@@ -1548,11 +1568,11 @@
     "genericError": "Methu anfon adborth oherwydd gwall annisgwyl."
   },
   "observability": {
-    "title": "Arsylwi",
+    "title": "Beth sydd ar y ffôn hwn",
     "noteTitle": "Eich data, ar eich dyfais",
     "noteBody": "Mae'r sgrin hon yn darllen cronfa ddata ar ddyfais Mera yn uniongyrchol. Dyma'r data sy'n adeiladu eich porthiant, a ddangosir yma er mwyn gweld a chwilio am wallau. Nid yw gweinyddion Mera yn storio eich ffeithiau, eich hanes darllen na'r awgrymiadau a adeiladwyd ohonynt.",
     "noteExceptions": "Eithriadau: mae proffil eich cyfrif (mewngofnodi, cynllun, hysbysiadau, iaith) yn cael ei gydamseru â'ch cyfrif Mera, mae atebion a anfonwch at dîm Mera yn cael eu cadw gyda hynny, a phan fydd AI cwmwl wedi'i droi ymlaen, mae eich ffeithiau'n cael eu hamgryptio ar y ddyfais hon cyn eu hanfon i'w sgorio a'u gwirio ar gyfer pynciau.",
-    "noteFooter": "Mae'r gwerthoedd yma'n amrwd ac at ddibenion diagnostig. Mae rhesi porthiant yn clirio eu hunain ar ôl 48 awr. Gallwch ddileu eich ffeithiau, storfa'r porthiant a hanes gweld o Rheoli Data.",
+    "noteFooter": "Mae'r gwerthoedd yma'n amrwd ac yn ddiagnostig. Mae rhesi'r porthiant yn clirio eu hunain ar ôl 48 awr. Gallwch ddileu eich ffeithiau, storfa'r porthiant a hanes gweld yn Eich data.",
     "articles": "Erthyglau",
     "relevant": "Perthnasol",
     "unscored": "Heb ei sgorio",
@@ -1977,7 +1997,7 @@
     "cardExemptLabel": "Rydych chi wedi hidlo \"{{filter}}\", ond mae'n cael ei ddangos am ei fod yn newyddion mawr."
   },
   "headlineDepth": {
-    "title": "Prif benawdau",
+    "title": "Penawdau",
     "subtitle": "Faint mae Mera yn ei ddarllen i ti",
     "intro": "Mae Mera yn darllen prif straeon pob adran, ac yna'n dewis y rhai sy'n bwysig i chi. Cynyddwch adran i weld mwy, neu gostyngwch ef i gadw pethau'n dynn.",
     "worldwide": "Ledled y byd",
@@ -2189,7 +2209,7 @@
             "steps": {
               "0": "Rydych yn siarad â Mera ac mae'n gwrando am y pethau parhaol.",
               "1": "Rydych yn dweud wrtho'n blwmp ac yn blaen: \"Symudais i Lisbon.\"",
-              "2": "Rydych yn ychwanegu neu'n tynnu'r rhain eich hun ar y tab Chi."
+              "2": "Rydych chi'n eu hychwanegu neu'n eu tynnu eich hun yn Ar eich cyfer, ar dudalen Proffil."
             }
           },
           "to-topics": {
@@ -2214,7 +2234,7 @@
           },
           "importance": {
             "headline": "Mae rhai ffeithiau yn bwysicach nag eraill",
-            "body": "Ar y tab Chi, agorwch eich ffeithiau a thapiwch unrhyw beth mae Mera yn ei wybod amdanoch i osod lefel y porthiant, ei ailysgrifennu, neu ei dynnu. Mae diffodd rhywbeth yn fwy tyner na'i ddileu, ac fel arfer dyna'r cam cyntaf gorau.",
+            "body": "Yn Ar eich cyfer, agorwch Proffil, yna eich ffeithiau, a thapiwch unrhyw beth mae Mera yn ei wybod amdanoch i osod ei lefel porthiant, ei ailysgrifennu, neu ei dynnu. Mae troi rhywbeth i lawr yn fwy tyner na'i ddileu, ac fel arfer dyna'r cam cyntaf gorau.",
             "ask": "Sut ydw i'n newid pa mor bwysig yw un o fy ffeithiau?"
           },
           "your-profile": {
@@ -2456,12 +2476,12 @@
         }
       },
       "explore": {
-        "title": "Y Byd",
+        "title": "Archwilio",
         "subtitle": "Yr un penawdau ag y mae pawb arall yn eu cael.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Yn fwriadol nid amdanoch chi",
-            "body": "Y Byd yw'r unig le nad yw Mera yn defnyddio eich proffil. Nid oes dim yma wedi'i sgorio i chi, nid oes rhesymau, ac ni ddysgir dim o'r hyn a agorwch yma. Dim ond yr hyn y mae newyddiaduron pob gwlad yn ei flaenoriaethu. Mae'r cyhoeddiad a ddangosir ar gyfer pob stori, a'r drefn, yn dibynnu ar eich iaith a'r sgôr darllen.",
+            "body": "Archwilio yw'r unig le nad yw Mera yn defnyddio eich proffil. Does dim sgôr i chi yma, does dim rhesymau, ac nid oes dim yn cael ei ddysgu o'r hyn rydych chi'n ei agor yma. Dim ond beth mae ystafelloedd newyddion pob gwlad yn ei flaenoriaethu. Mae'r cyhoeddiad a ddangosir ar gyfer pob stori, a'r drefn, yn dibynnu ar eich iaith a'r sgôr darllen.",
             "ask": "Pam nad yw'r Byd wedi'i bersonoli?"
           },
           "the-chips": {
@@ -2474,30 +2494,30 @@
           },
           "the-plus-chip": {
             "headline": "Ychwanegu gwlad",
-            "body": "Ble rydych yn ychwanegu gwlad at y Byd?",
+            "body": "Ble rydych chi'n ychwanegu gwlad at Archwilio?",
             "choose": {
               "places": {
                 "label": "Eich lleoedd",
-                "feedback": "Mae eich lleoedd yn ychwanegu eu gwledydd eu hunain. Ar gyfer unrhyw wlad arall, pwyswch a dal enw tudalen ym mhennawd y Byd."
+                "feedback": "Mae eich lleoedd yn ychwanegu eu gwledydd eu hunain. Ar gyfer unrhyw wlad arall, tapiwch + ar ddiwedd y rhes o sglodion."
               },
               "sources": {
-                "label": "Pwyso hir ar enw tudalen y Byd",
-                "feedback": "Iawn. Pwyswch a dal enw tudalen, yna chwiliwch am y wlad a'i hychwanegu."
+                "label": "Y + ar ddiwedd y rhes o sglodion",
+                "feedback": "Iawn. Tapiwch +, teipiwch y wlad, yna ychwanegwch hi a thapiwch Wedi gorffen."
               },
               "settings": {
                 "label": "Gosodiadau",
-                "feedback": "Na. Tudalen o'r tab Chi yw Gosodiadau, ac nid yw gwledydd yno."
+                "feedback": "Na. Mae Gosodiadau yn dab ei hun, ac nid yw gwledydd yno."
               }
             }
           },
           "search": {
             "headline": "Chwilio'r newyddion",
-            "body": "Mae'r eicon chwilio ym mhennawd y Byd yn edrych trwy benawdau diweddar, tua'r ddau ddiwrnod diwethaf, nid archif. Mae ar gyfer \"beth ddigwyddodd gyda'r peth hwnnw\", nid ar gyfer ymchwil."
+            "body": "Mae'r eicon chwilio ym mhennyn Archwilio yn edrych trwy benawdau diweddar, tua'r ddau ddiwrnod diwethaf, nid archif. Mae ar gyfer \"beth ddigwyddodd gyda'r peth yna\", nid ar gyfer ymchwil."
           },
           "hide-a-chip": {
             "headline": "Gormod o wledydd",
-            "body": "Pwyswch a dal enw tudalen, yna tapiwch yr x ar wlad i guddio ei thudalen. Os daw'r wlad o un o'ch lleoedd, mae'r lle yn aros yn eich proffil a'r dudalen yn unig sy'n mynd.",
-            "ask": "Sut ydw i'n tynnu tudalen gwlad o'r Byd?"
+            "body": "Pwyswch a dal unrhyw sglodyn, yna tapiwch yr x ar wlad i dynnu ei thudalen. Os daw'r wlad o un o'ch lleoedd, mae'r lle yn aros yn eich proffil a dim ond y dudalen sy'n mynd.",
+            "ask": "Sut mae tynnu tudalen gwlad o Archwilio?"
           }
         }
       },
@@ -2509,7 +2529,7 @@
             "headline": "Ble mae ffynonellau",
             "body": "Un sgrin ar gyfer pob cyhoeddiad a ddewisoch.",
             "steps": {
-              "0": "Tab Chi, yna Ffynonellau.",
+              "0": "Ar eich cyfer, yna Proffil, yna Cyhoeddiadau.",
               "1": "Mae \"Heb ei ffafrio\" yn newislen ••• erthygl yn cael effaith ar unwaith, gyda Dadwneud, ac yna mae'r cyhoeddiad yn ymddangos yn Ffynonellau."
             },
             "ask": "Ble ydw i'n rheoli pa ffynonellau rydw i'n eu gweld?"
@@ -2679,7 +2699,7 @@
             "headline": "Ble mae'r switshis",
             "body": "Ychydig o dapiau o unrhyw le yn yr app.",
             "steps": {
-              "0": "Y tab Chi, yna Gosodiadau.",
+              "0": "Y tab Gosodiadau.",
               "1": "Mera Protocol."
             },
             "ask": "Ble mae'r sgrin Mera Protocol?"
@@ -3081,7 +3101,7 @@
   "publicationPage": {
     "latest": "Diweddaraf",
     "noLatest": "Dim erthyglau diweddar o'r ffynhonnell hon.",
-    "noTopHeadlines": "Dim prif benawdau o'r ffynhonnell hon ar hyn o bryd. Rhowch gynnig ar Diweddaraf.",
+    "noTopHeadlines": "Dim penawdau o'r ffynhonnell hon ar hyn o bryd. Rhowch gynnig ar Diweddaraf.",
     "notFound": "Does gennym ddim mwy o fanylion am y ffynhonnell hon eto.",
     "offlineHint": "Cysylltwch i weld y manylion llawn",
     "loadError": "Methu llwytho'r manylion",
@@ -3109,16 +3129,28 @@
     "notPreferHint": "Yn cuddio ei erthyglau rhag eich ffrwd",
     "includedWith": "Wedi'i gynnwys gyda {{country}}",
     "includedWithA11y": "Wedi'i ddewis, wedi'i gynnwys gyda {{country}}",
-    "includedWithHelp": "Wedi'i gynnwys gyda {{country}}. I newid hyn, tynnwch {{country}} o Ffynonellau.",
+    "includedWithHelp": "Wedi'i gynnwys gyda {{country}}. I newid hyn, tynnwch {{country}} yn Cyhoeddiadau.",
     "readingScore": "Sgôr darllen ffôn {{score}}/100",
     "readingScoreA11y": "Sgôr darllen ffôn {{score}} allan o 100",
-    "readingScoreHint": "Yn agor yr adroddiad ar mera.news, yn Saesneg."
+    "readingScoreHint": "Yn agor yr adroddiad ar mera.news, yn Saesneg.",
+    "noPreference": "Dim dewis",
+    "prefA11y": "Eich dewis ar gyfer {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Ffenestri naid",
+      "ads": "Hysbysebion",
+      "paywall": "Wal taliad",
+      "structure": "Strwythur y dudalen",
+      "translation": "Cyfieithu",
+      "a11y": "{{criterion}}, {{score}} allan o 100",
+      "fullReport": "Adroddiad llawn ar mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Straeon",
       "saved": "Wedi'u cadw",
-      "stats": "Gweithgarwch"
+      "stats": "Gweithgarwch",
+      "inbox": "Mewnflwch"
     },
     "rearrangeA11y": "Aildrefnu tudalennau {{tab}}",
     "pillA11y": "{{label}}, {{index}} o {{count}}",
@@ -3142,7 +3174,7 @@
     "header": "Tra bo Mera yn darllen",
     "world1": "Gweld beth sy'n digwydd yn y byd nawr",
     "world2": "Y straeon mwyaf nawr, yr un peth i bawb",
-    "country1": "Prif benawdau yn {{country}} heddiw",
+    "country1": "Penawdau yn {{country}} heddiw",
     "country2": "Y straeon mwyaf yn {{country}} nawr",
     "saved1": "Codwch erthygl a gadwoch i'w darllen yn nes ymlaen",
     "saved2": "Darllenwch yr hyn a gadwoch i'w ddarllen yn nes ymlaen",
@@ -3359,12 +3391,12 @@
     "profile": {
       "facts": "Ffeithiau",
       "places": "Lleoedd",
-      "sources": "Ffynonellau",
+      "sources": "Cyhoeddiadau",
       "viewAll": "Gweld pob {{count}}",
       "factsEmpty": "Dim eto. Dywedwch wrth Mera am eich bywyd a bydd yn ymddangos yma.",
       "placesEmpty": "Dim lleoedd eto",
       "addCity": "Ychwanegu dinas",
-      "sourcesEmpty": "Dim wedi'u haddasu. Mae Mera yn trin pob ffynhonnell yr un fath.",
+      "sourcesEmpty": "Dim wedi'i addasu. Mae Mera yn trin pob cyhoeddiad yn gyfartal.",
       "adjusted_zero": "{{count}} wedi'u haddasu",
       "adjusted_one": "{{count}} wedi'i addasu",
       "adjusted_two": "{{count}} wedi'i addasu",
@@ -3381,14 +3413,15 @@
       "topicCount_other": "{{count}} o bynciau"
     },
     "sources": {
-      "title": "Ffynonellau",
+      "title": "Cyhoeddiadau",
       "find": "Chwilio am gyhoeddiad neu wlad",
       "footnote": "Tapiwch un i'w newid. Mae \"Heb ei ffafrio\" yn newislen ••• erthygl hefyd yn ymddangos yma.",
       "empty": "Nid ydych wedi dewis unrhyw ffynonellau eto. Chwiliwch am gyhoeddiad i'w ffafrio neu i'w guddio o'ch porthiant. Mae \"Heb ei ffafrio\" yn newislen ••• erthygl hefyd yn ymddangos yma.",
       "countryCleared": "Nid yw {{country}} bellach yn cael ei ffafrio",
       "saveError": "Methu â chadw hynny. Rhowch gynnig arall arni.",
       "addedFromLink": "Wedi'i ychwanegu at eich ffynonellau a ffafrir",
-      "addFromLinkFailed": "Methu ag ychwanegu'r cyhoeddiad hwnnw. Chwiliwch amdano yn Ffynonellau yn lle."
+      "addFromLinkFailed": "Doedd modd ychwanegu'r cyhoeddiad hwnnw. Dewch o hyd iddo yn Cyhoeddiadau yn lle hynny.",
+      "filterEmpty": "Does dim byd yma eto."
     },
     "settings": {
       "yourPlan": "Eich cynllun",
@@ -3397,7 +3430,7 @@
       "backupOff": "Copi wrth gefn i ffwrdd",
       "backupOn": "Copi wrth gefn ymlaen",
       "developer": "Datblygwr",
-      "developerHint": "Yn dangos Arsylwi a'r fersiwn yn y llinell fersiwn.",
+      "developerHint": "Yn dangos allforio hanes darllen a'r fersiwn adeiladu yn y llinell fersiwn.",
       "developerMode": "Modd datblygwr",
       "developerOn": "Modd datblygwr ymlaen",
       "groupGeneral": "Cyffredinol",
@@ -3676,7 +3709,9 @@
       "translateTitle": "Cyfieithu tudalennau",
       "translateDeviceNote": "Efallai na fydd cyfieithiadau ar y ffôn hwn mor gywir.",
       "translateBest": "Yr ansawdd gorau",
-      "translateBestOnPhoneA11y": "Yr ansawdd gorau, yn defnyddio Ar y ffôn hwn, yn agor Mera Protocol"
+      "translateBestOnPhoneA11y": "Yr ansawdd gorau, yn defnyddio Ar y ffôn hwn, yn agor Mera Protocol",
+      "sitesTitle": "Safleoedd",
+      "siteKept": "Mewngofnodiadau wedi'u cadw"
     },
     "lang": {
       "title": "Dangos y dudalen hon yn",
@@ -3731,5 +3766,9 @@
     "ready": "Mae {{language}} yn barod",
     "allReady": "Mae pob iaith yn barod",
     "failed": "Methodd {{language}} lawrlwytho"
+  },
+  "sheets": {
+    "addAnother": "Ychwanegu un arall",
+    "following": "Yn dilyn {{story}}"
   }
 }

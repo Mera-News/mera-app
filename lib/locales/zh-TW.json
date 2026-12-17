@@ -321,7 +321,7 @@
     "publishers": "出版商",
     "noPublishers": "此國家沒有出版商",
     "noArticlesFound": "找不到文章",
-    "topHeadlines": "頭條新聞",
+    "topHeadlines": "頭條",
     "badgeGovernment": "政府來源",
     "badgeRegulator": "官方機構"
   },
@@ -644,7 +644,13 @@
     "meterLine": "梅拉使用了 {{used}}。這支手機上還有 {{free}} 可用。",
     "meterUsedOnly": "梅拉使用了 {{used}}。",
     "meterDatabase": "文章與個人檔案",
-    "meterBackup": "備份副本"
+    "meterBackup": "備份副本",
+    "onPhoneHint": "用來建立你資訊流的原始資料",
+    "clearFeedCacheTitle": "清除資訊流快取",
+    "clearFeedCacheHint": "已下載的文章、分數與筆記。梅拉會重新擷取並評分。",
+    "clearFeedCacheBody": "這會刪除此手機上所有已下載的文章、分數與筆記，然後重新擷取並評分你的新聞。關於你的資訊和主題會保留。",
+    "feedCacheClearedTitle": "已清除資訊流快取",
+    "feedCacheClearedBody": "梅拉正在重新擷取並評分你的新聞。"
   },
   "preferences": {
     "notifications": "通知",
@@ -912,7 +918,7 @@
     "genericError": "發生未預期的錯誤，無法傳送回饋。"
   },
   "observability": {
-    "title": "可觀測性",
+    "title": "這支手機上有什麼",
     "articles": "文章",
     "relevant": "相關",
     "unscored": "未評分",
@@ -939,7 +945,7 @@
     "pending": "{{count}} 個待處理",
     "noteBody": "這個畫面直接讀取梅拉的裝置內資料庫。這是建構你資訊流的資料，在此顯示是為了透明與除錯。梅拉的伺服器不會儲存你的事實、閱讀紀錄，或由它們建立的建議。",
     "noteExceptions": "例外：你的帳號資料（登入、方案、通知、語言）會同步到你的梅拉帳號，你傳給梅拉團隊的回答會連同帳號一起保存，而開啟雲端 AI 時，你的事實會先在這支裝置上加密，然後才送出進行評分和主題檢查。",
-    "noteFooter": "這裡的數值是原始的診斷資料。資訊流項目會在 48 小時後自動清除。你可以在「管理資料」中刪除你的事實、資訊流快取和閱讀紀錄。",
+    "noteFooter": "這裡的數值為原始診斷資料。資訊流列會在 48 小時後自動清除。你可以在「你的資料」中刪除關於你的資訊、資訊流快取與瀏覽紀錄。",
     "noteTitle": "您的資料,在您的裝置上"
   },
   "tableDetail": {
@@ -1080,6 +1086,18 @@
       "shopping": "購物",
       "sports": "體育",
       "travel_transportation": "旅遊與交通"
+    },
+    "setup": {
+      "sentence": "我閱讀的新聞來自{blank}",
+      "placeholder": "一家媒體或一個國家",
+      "field": "一家媒體或一個國家"
+    },
+    "addPagesA11y": "將頁面加入探索",
+    "pageRemoved": "已從探索移除{{name}}",
+    "subscribeAsk": {
+      "title": "你有訂閱{{publisher}}嗎?",
+      "yes": "是",
+      "no": "否"
     }
   },
   "forYou": {
@@ -1186,7 +1204,9 @@
     "addedToProfile": "已加入你的檔案",
     "regenerateWithWeb": "透過網路搜尋重新產生",
     "regenerateLoading": "正在網路上搜尋新選項",
-    "regenerateDone": "已根據網路搜尋更新選項"
+    "regenerateDone": "已根據網路搜尋更新選項",
+    "trendingNow": "目前熱門",
+    "followStoryA11y": "追蹤{{story}}"
   },
   "notificationCenter": {
     "title": "通知",
@@ -1536,7 +1556,7 @@
     "cardExemptLabel": "你已篩選「{{filter}}」。因為這是重大新聞，所以仍會顯示。"
   },
   "headlineDepth": {
-    "title": "頭條新聞",
+    "title": "頭條",
     "subtitle": "梅拉為你閱讀多少則新聞",
     "intro": "梅拉會閱讀每個版塊中最大的報導，再挑出對你重要的。想看更多就調高某個版塊，想精簡一點就調低。",
     "worldwide": "全球",
@@ -1845,7 +1865,7 @@
             "steps": {
               "0": "你和梅拉聊天，它會聽取那些長期有效的內容。",
               "1": "你直接說：「我搬到里斯本。」",
-              "2": "你可以在「我的」標籤中自行新增或移除。"
+              "2": "你可以在「為你」的「個人檔案」頁面中自行新增或移除。"
             }
           },
           "to-topics": {
@@ -1870,7 +1890,7 @@
           },
           "importance": {
             "headline": "某些資訊比其他的重要",
-            "body": "在「我的」分頁中開啟你的事實，點按梅拉了解的任何關於你的內容，就能設定它的資訊流等級、改寫措辭，或將它移除。調低比刪除溫和，通常是比較好的第一步。",
+            "body": "在「為你」中打開「個人檔案」，再點進關於你的資訊，然後點按梅拉對你的任何了解，就能設定資訊流層級、改寫或移除。降低權重比刪除溫和，通常也是較好的第一步。",
             "ask": "我如何改變我某項資訊的重要性？"
           },
           "your-profile": {
@@ -2113,12 +2133,12 @@
         }
       },
       "explore": {
-        "title": "全球",
+        "title": "探索",
         "subtitle": "每個人都得到的相同頭條。",
         "slides": {
           "unscored-on-purpose": {
             "headline": "故意不是關於你",
-            "body": "「全球」是梅拉唯一不使用你的檔案的地方。這裡沒有為你評分，沒有理由，也不會從你在這裡開啟的內容中學習。只呈現各國新聞編輯室目前的頭條。每則報導顯示哪家媒體，以及報導的順序，都取決於你的語言和閱讀評分。",
+            "body": "探索是梅拉唯一不使用你個人檔案的地方。這裡的內容不會為你評分，也沒有理由說明，你在這裡打開的內容也不會被學習。這裡只呈現各國新聞編輯室的頭條重點。每則新聞顯示的媒體與順序，取決於你的語言和閱讀分數。",
             "ask": "為什麼「全球」不做個人化？"
           },
           "the-chips": {
@@ -2131,30 +2151,30 @@
           },
           "the-plus-chip": {
             "headline": "新增國家",
-            "body": "要在「全球」中新增國家，應該在哪裡操作？",
+            "body": "要在探索中新增國家，該在哪裡操作?",
             "choose": {
               "places": {
                 "label": "你的地點",
-                "feedback": "你的地點會自動加入其國家。其他國家，請在「全球」標題中按住頁面名稱。"
+                "feedback": "你的地點會自動加入其所在國家。其他國家請點按標籤列末端的 +。"
               },
               "sources": {
-                "label": "在「全球」的頁面名稱上長按",
-                "feedback": "沒錯。按住頁面名稱，然後搜尋國家並加入。"
+                "label": "標籤列末端的 +",
+                "feedback": "沒錯。點按 +，輸入國家，然後新增並點按完成。"
               },
               "settings": {
                 "label": "設定",
-                "feedback": "不對。「設定」是「我的」標籤中的一個頁面，那裡沒有國家。"
+                "feedback": "不對。「設定」是獨立分頁，國家不在那裡。"
               }
             }
           },
           "search": {
             "headline": "搜尋新聞",
-            "body": "「全球」標題列中的搜尋圖示會查找最近的頭條，大約是過去兩天，而不是檔案庫。它適合查「那件事後來怎麼樣了」，不適合做研究。"
+            "body": "探索標題列中的搜尋圖示會查看近期頭條，大約是過去兩天，而不是完整的檔案庫。它是用來查「那件事後來怎麼了」，不是用來做研究。"
           },
           "hide-a-chip": {
             "headline": "國家太多了",
-            "body": "按住頁面名稱，然後點按國家上的 × 以隱藏其頁面。如果該國家來自你的某個地點，地點會保留在你的個人資料中，只有頁面會被移除。",
-            "ask": "如何從「全球」中移除某個國家的頁面？"
+            "body": "按住任一標籤，然後點按國家上的 x 即可移除其頁面。如果該國家來自你的某個地點，地點仍會保留在你的個人檔案中，只會移除頁面。",
+            "ask": "如何從探索中移除國家頁面?"
           }
         }
       },
@@ -2166,7 +2186,7 @@
             "headline": "來源住在哪裡",
             "body": "你選過的每個出版物都集中在同一個畫面。",
             "steps": {
-              "0": "「我的」標籤，然後是「來源」。",
+              "0": "依序前往「為你」、「個人檔案」、「媒體」。",
               "1": "在文章的 ••• 選單中選擇「不想看」會立即生效並可復原，該出版物之後會顯示在「來源」中。"
             },
             "ask": "我在哪裡管理我看到的來源？"
@@ -2336,7 +2356,7 @@
             "headline": "開關在哪裡",
             "body": "在應用程式內任何位置，點幾下就能到。",
             "steps": {
-              "0": "「我的」標籤，然後是「設定」。",
+              "0": "「設定」分頁。",
               "1": "梅拉協定。"
             },
             "ask": "梅拉協定畫面在哪裡？"
@@ -2839,7 +2859,7 @@
   "publicationPage": {
     "latest": "最新",
     "noLatest": "此來源暫無新文章。",
-    "noTopHeadlines": "此來源目前沒有頭條新聞。試試「最新」標籤頁。",
+    "noTopHeadlines": "目前這個來源沒有頭條。試試「最新」。",
     "notFound": "我們還沒有關於此來源的更多詳情。",
     "offlineHint": "連線以查看完整詳情",
     "loadError": "無法載入詳情",
@@ -2863,16 +2883,28 @@
     "notPreferHint": "從你的資訊流中隱藏其文章",
     "includedWith": "已納入 {{country}}",
     "includedWithA11y": "優先，已納入 {{country}}",
-    "includedWithHelp": "已納入 {{country}}。若要更改，請在「來源」中移除 {{country}}。",
+    "includedWithHelp": "已隨{{country}}一併納入。要變更的話，請在媒體中移除{{country}}。",
     "readingScore": "手機閱讀評分 {{score}}/100",
     "readingScoreA11y": "手機閱讀評分 {{score}}，滿分 100",
-    "readingScoreHint": "點按後會在 mera.news 開啟這家媒體的報告，內容為英文。"
+    "readingScoreHint": "點按後會在 mera.news 開啟這家媒體的報告，內容為英文。",
+    "noPreference": "無偏好",
+    "prefA11y": "你對{{publisher}}的偏好：{{choice}}",
+    "criteria": {
+      "popups": "彈出視窗",
+      "ads": "廣告",
+      "paywall": "付費牆",
+      "structure": "頁面結構",
+      "translation": "翻譯",
+      "a11y": "{{criterion}}，滿分 100 分，得 {{score}} 分",
+      "fullReport": "mera.news 上的完整報告"
+    }
   },
   "nav": {
     "page": {
       "stories": "報導",
       "saved": "已儲存",
-      "stats": "活動"
+      "stats": "活動",
+      "inbox": "收件匣"
     },
     "rearrangeA11y": "重新排列{{tab}}的頁面",
     "pillA11y": "{{label}}，第 {{index}} 個，共 {{count}} 個",
@@ -2896,7 +2928,7 @@
     "header": "梅拉閱讀時",
     "world1": "看看世界此刻正在發生什麼",
     "world2": "此刻最重大的報導，每個人看到的都一樣",
-    "country1": "{{country}}今日頭條",
+    "country1": "今日{{country}}的頭條",
     "country2": "{{country}}此刻最重大的報導",
     "saved1": "接著讀你儲存起來的文章",
     "saved2": "讀讀你留到以後看的內容",
@@ -3048,12 +3080,12 @@
     "profile": {
       "facts": "事實",
       "places": "地點",
-      "sources": "來源",
+      "sources": "媒體",
       "viewAll": "查看全部 {{count}} 項",
       "factsEmpty": "還沒有內容。告訴梅拉你的生活，它就會顯示在這裡。",
       "placesEmpty": "還沒有地點",
       "addCity": "新增城市",
-      "sourcesEmpty": "沒有調整過任何來源。梅拉對所有來源一視同仁。",
+      "sourcesEmpty": "尚未調整任何媒體。梅拉對每家媒體一視同仁。",
       "adjusted_one": "已調整 {{count}} 項",
       "adjusted_other": "已調整 {{count}} 項",
       "changes": "個人資料的變更",
@@ -3062,14 +3094,15 @@
       "topicCount_other": "{{count}} 個主題"
     },
     "sources": {
-      "title": "來源",
+      "title": "媒體",
       "find": "搜尋出版物或國家",
       "footnote": "輕點一項即可更改。在文章的 ••• 選單中選擇「不想看」，也會出現在這裡。",
       "empty": "你還沒有挑選任何來源。搜尋出版物，即可將其設為優先，或從你的資訊流中隱藏。在文章的 ••• 選單中選擇「不想看」，也會出現在這裡。",
       "countryCleared": "已取消 {{country}} 的優先設定",
       "saveError": "無法儲存這項設定。請再試一次。",
       "addedFromLink": "已新增到你的優先來源",
-      "addFromLinkFailed": "無法新增這家出版品。請改為在來源中尋找。"
+      "addFromLinkFailed": "無法新增這個媒體。請改到「媒體」中找找看。",
+      "filterEmpty": "這裡還沒有東西。"
     },
     "settings": {
       "yourPlan": "你的方案",
@@ -3078,7 +3111,7 @@
       "backupOff": "備份已關閉",
       "backupOn": "備份已開啟",
       "developer": "開發者",
-      "developerHint": "在版本資訊中顯示可觀測性與建置版本。",
+      "developerHint": "在版本資訊中顯示閱讀紀錄匯出與建置版本。",
       "developerMode": "開發者模式",
       "developerOn": "開發者模式已開啟",
       "groupGeneral": "一般",
@@ -3357,7 +3390,9 @@
       "translateTitle": "翻譯網頁",
       "translateDeviceNote": "手機上的翻譯結果可能較不精準。",
       "translateBest": "最佳品質",
-      "translateBestOnPhoneA11y": "最佳品質，使用在這支手機上的翻譯，開啟梅拉協定"
+      "translateBestOnPhoneA11y": "最佳品質，使用在這支手機上的翻譯，開啟梅拉協定",
+      "sitesTitle": "網站",
+      "siteKept": "已保留登入狀態"
     },
     "lang": {
       "title": "以下列語言顯示此頁面",
@@ -3412,5 +3447,9 @@
     "ready": "{{language}}已就緒",
     "allReady": "所有語言已就緒",
     "failed": "{{language}}無法下載"
+  },
+  "sheets": {
+    "addAnother": "再新增一個",
+    "following": "正在追蹤{{story}}"
   }
 }

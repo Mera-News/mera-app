@@ -511,7 +511,7 @@
     "publishers": "Editori",
     "noPublishers": "Nu există editori pentru această țară",
     "noArticlesFound": "Nu s-au găsit articole",
-    "topHeadlines": "Titluri principale",
+    "topHeadlines": "Titluri",
     "badgeGovernment": "Sursă guvernamentală",
     "badgeRegulator": "Agenție oficială"
   },
@@ -578,6 +578,18 @@
       "shopping": "Cumpărături",
       "sports": "Sport",
       "travel_transportation": "Călătorii și transport"
+    },
+    "setup": {
+      "sentence": "Citesc știri din {blank}",
+      "placeholder": "o publicație sau o țară",
+      "field": "O publicație sau o țară"
+    },
+    "addPagesA11y": "Adaugă pagini în Explorare",
+    "pageRemoved": "{{name}} a fost eliminat din Explorare.",
+    "subscribeAsk": {
+      "title": "Ești abonat la {{publisher}}?",
+      "yes": "Da",
+      "no": "Nu"
     }
   },
   "forYou": {
@@ -692,7 +704,9 @@
     "optionSpellingFixed": "{{phrase}}, cu greșelile de scriere corectate",
     "regenerateWithWeb": "Regenerează cu căutare pe web",
     "regenerateLoading": "Se caută pe web opțiuni noi",
-    "regenerateDone": "Opțiuni actualizate de pe web"
+    "regenerateDone": "Opțiuni actualizate de pe web",
+    "trendingNow": "În trend acum",
+    "followStoryA11y": "Urmărește {{story}}"
   },
   "notificationCenter": {
     "title": "Notificări",
@@ -1053,7 +1067,13 @@
     "meterLine": "Mera folosește {{used}}. {{free}} liberi pe acest telefon.",
     "meterUsedOnly": "Mera folosește {{used}}.",
     "meterDatabase": "Articole și profil",
-    "meterBackup": "Copie de rezervă"
+    "meterBackup": "Copie de rezervă",
+    "onPhoneHint": "Datele brute din care se construiește fluxul tău",
+    "clearFeedCacheTitle": "Șterge memoria cache a fluxului",
+    "clearFeedCacheHint": "Articole descărcate, scoruri și notițe. Mera le descarcă și le evaluează din nou.",
+    "clearFeedCacheBody": "Aceasta șterge fiecare articol descărcat, scor și notiță de pe acest telefon, apoi îți reia și evaluează știrile. Faptele și subiectele tale rămân.",
+    "feedCacheClearedTitle": "Memoria cache a fluxului a fost ștearsă",
+    "feedCacheClearedBody": "Mera descarcă și evaluează din nou știrile tale."
   },
   "backup": {
     "title": "Copie de rezervă",
@@ -1431,11 +1451,11 @@
     "genericError": "Feedbackul nu a putut fi trimis din cauza unei erori neașteptate."
   },
   "observability": {
-    "title": "Observabilitate",
+    "title": "Ce este pe acest telefon",
     "noteTitle": "Datele tale, pe dispozitivul tău",
     "noteBody": "Acest ecran citește direct baza de date de pe dispozitiv a Mera. Sunt datele care construiesc fluxul tău, afișate aici pentru vizibilitate și depanare. Serverele Mera nu stochează informațiile tale, istoricul tău de citire sau sugestiile construite din ele.",
     "noteExceptions": "Excepții: profilul tău de cont (autentificare, plan, notificări, limbă) se sincronizează cu contul tău Mera, răspunsurile pe care le trimiți echipei Mera sunt păstrate împreună cu acesta, iar când AI în cloud este activat, informațiile tale sunt criptate pe acest dispozitiv înainte de a fi trimise pentru evaluare și verificarea subiectelor.",
-    "noteFooter": "Valorile de aici sunt brute și de diagnostic. Rândurile din flux se șterg singure după 48 de ore. Îți poți șterge informațiile, memoria cache a fluxului și istoricul vizualizărilor din Gestionare date.",
+    "noteFooter": "Valorile de aici sunt brute și de diagnostic. Rândurile din flux se șterg singure după 48 de ore. Îți poți șterge faptele, memoria cache a fluxului și istoricul de vizualizare din Datele tale.",
     "articles": "Articole",
     "relevant": "Relevante",
     "unscored": "Neevaluate",
@@ -1836,7 +1856,7 @@
     "cardExemptLabel": "Ai filtrat „{{filter}}”. O afișăm pentru că este o știre importantă."
   },
   "headlineDepth": {
-    "title": "Titluri principale",
+    "title": "Titluri",
     "subtitle": "Câte citește Mera pentru tine",
     "intro": "Mera citește cele mai importante știri din fiecare secțiune, apoi alege pe cele care contează pentru tine. Mărește o secțiune ca să vezi mai multe, sau micșoreaz-o ca să rămână totul mai strâns.",
     "worldwide": "Global",
@@ -2036,7 +2056,7 @@
             "steps": {
               "0": "Vorbești cu Mera și ea ascultă lucrurile care rămân valabile.",
               "1": "Îi spui direct: „M-am mutat la Lisabona.”",
-              "2": "Le adaugi sau le ștergi singur în fila Tu."
+              "2": "Le adaugi sau le elimini singur în Pentru tine, pe pagina Profil."
             }
           },
           "to-topics": {
@@ -2061,7 +2081,7 @@
           },
           "importance": {
             "headline": "Unele fapte contează mai mult decât altele",
-            "body": "În fila Tu, deschide faptele tale și atinge orice știe Mera despre tine ca să setezi nivelul flux, să le reformulezi sau să le ștergi. Dezactivarea este mai blândă decât ștergerea și, de obicei, este mai bună prima mutare.",
+            "body": "În Pentru tine, deschide Profilul, apoi faptele tale, și atinge orice știe Mera despre tine ca să setezi nivelul din flux, să-l reformulezi sau să-l elimini. Dezactivarea unui lucru este mai blândă decât ștergerea, și de obicei este prima mișcare mai bună.",
             "ask": "Cum schimb cât de important este unul dintre faptele mele?"
           },
           "your-profile": {
@@ -2303,12 +2323,12 @@
         }
       },
       "explore": {
-        "title": "Lume",
+        "title": "Explorare",
         "subtitle": "Aceleași titluri pe care le primesc toți ceilalți.",
         "slides": {
           "unscored-on-purpose": {
             "headline": "Intenționat fără personalizare",
-            "body": "Lumea este singurul loc unde Mera nu folosește profilul tău. Nimic de aici nu este punctat pentru tine, nu există motive, iar din ce deschizi aici nu se învață nimic. Doar ce pun în prim-plan redacțiile fiecărei țări. Publicația afișată pentru fiecare poveste și ordinea depind de limba ta și de scorul de lectură.",
+            "body": "Explorare este singurul loc unde Mera nu folosește profilul tău. Nimic de aici nu este evaluat pentru tine, nu există motive, și nimic nu se învață din ce deschizi aici. Doar ce scot în frunte redacțiile fiecărei țări. Publicația afișată pentru fiecare poveste și ordinea depind de limba ta și de scorul de lectură.",
             "ask": "De ce Lumea nu este personalizată?"
           },
           "the-chips": {
@@ -2321,30 +2341,30 @@
           },
           "the-plus-chip": {
             "headline": "Adăugarea unei țări",
-            "body": "Unde adaugi o țară în Lume?",
+            "body": "De unde adaugi o țară în Explorare?",
             "choose": {
               "places": {
                 "label": "Locurile tale",
-                "feedback": "Locurile tale își adaugă singure țările. Pentru orice altă țară, apasă și ține apăsat pe numele unei pagini din antetul Lumii."
+                "feedback": "Locurile tale își adaugă singure țările. Pentru orice altă țară, atinge + de la capătul rândului de etichete."
               },
               "sources": {
-                "label": "Apăsare lungă pe numele unei pagini din Lume",
-                "feedback": "Corect. Apasă și ține apăsat pe numele unei pagini, apoi caută țara și adaug-o."
+                "label": "Semnul + de la capătul rândului de etichete",
+                "feedback": "Corect. Atinge +, scrie țara, apoi adaug-o și atinge Gata."
               },
               "settings": {
                 "label": "Setări",
-                "feedback": "Nu. Setările sunt o pagină din fila Tu, iar țările nu sunt acolo."
+                "feedback": "Nu. Setările sunt o filă separată, iar țările nu se află acolo."
               }
             }
           },
           "search": {
             "headline": "Căutarea în știri",
-            "body": "Pictograma de căutare din antetul Lumii caută în titlurile recente, cam din ultimele două zile, nu într-o arhivă. Este pentru „ce s-a întâmplat cu chestia aceea”, nu pentru cercetare."
+            "body": "Pictograma de căutare din antetul Explorare caută printre titlurile recente, aproximativ ultimele două zile, nu într-o arhivă. Este pentru „ce s-a întâmplat cu chestia aia”, nu pentru cercetare."
           },
           "hide-a-chip": {
             "headline": "Prea multe țări",
-            "body": "Apasă și ține apăsat pe numele unei pagini, apoi atinge x-ul de lângă o țară ca să ascunzi pagina ei. Dacă țara vine dintr-unul dintre locurile tale, locul rămâne în profilul tău și dispare doar pagina.",
-            "ask": "Cum scot o pagină de țară din Lume?"
+            "body": "Apasă și ține apăsat orice etichetă, apoi atinge x de lângă o țară ca să elimini pagina ei. Dacă țara vine dintr-unul din locurile tale, locul rămâne în profil și se elimină doar pagina.",
+            "ask": "Cum elimin o pagină de țară din Explorare?"
           }
         }
       },
@@ -2356,7 +2376,7 @@
             "headline": "Unde stau sursele",
             "body": "Un singur ecran pentru fiecare publicație pe care ai ales-o.",
             "steps": {
-              "0": "Fila Tu, apoi Surse.",
+              "0": "Pentru tine, apoi Profil, apoi Publicații.",
               "1": "„Nepreferat” din meniul ••• al unui articol intră în vigoare imediat, cu Anulează, iar publicația apare apoi în Surse."
             },
             "ask": "Unde îmi gestionez sursele pe care le văd?"
@@ -2526,7 +2546,7 @@
             "headline": "Unde sunt comutatoarele",
             "body": "Câteva atingeri de oriunde din aplicație.",
             "steps": {
-              "0": "Fila Tu, apoi Setări.",
+              "0": "Fila Setări.",
               "1": "Protocolul Mera."
             },
             "ask": "Unde este ecranul Protocolul Mera?"
@@ -2916,7 +2936,7 @@
   "publicationPage": {
     "latest": "Cele mai noi",
     "noLatest": "Niciun articol recent de la această sursă.",
-    "noTopHeadlines": "Nicio știre importantă de la această sursă acum. Încearcă Cele mai noi.",
+    "noTopHeadlines": "Nu sunt titluri de la această sursă acum. Încearcă Recente.",
     "notFound": "Nu avem încă mai multe detalii despre această sursă.",
     "offlineHint": "Conectează-te ca să vezi toate detaliile",
     "loadError": "Nu s-au putut încărca detaliile",
@@ -2941,16 +2961,28 @@
     "notPreferHint": "Ascunde articolele sale din fluxul tău.",
     "includedWith": "Inclus cu {{country}}",
     "includedWithA11y": "Preferat, inclus cu {{country}}",
-    "includedWithHelp": "Inclus cu {{country}}. Ca să schimbi asta, elimină {{country}} din Surse.",
+    "includedWithHelp": "Inclus cu {{country}}. Ca să schimbi asta, elimină {{country}} din Publicații.",
     "readingScore": "Scor de citire pe telefon {{score}}/100",
     "readingScoreA11y": "Scor de citire pe telefon {{score}} din 100",
-    "readingScoreHint": "Deschide raportul de pe mera.news, în engleză."
+    "readingScoreHint": "Deschide raportul de pe mera.news, în engleză.",
+    "noPreference": "Fără preferință",
+    "prefA11y": "Preferința ta pentru {{publisher}}: {{choice}}",
+    "criteria": {
+      "popups": "Ferestre pop-up",
+      "ads": "Reclame",
+      "paywall": "Zid de plată",
+      "structure": "Structura paginii",
+      "translation": "Traducere",
+      "a11y": "{{criterion}}, {{score}} din 100",
+      "fullReport": "Raport complet pe mera.news"
+    }
   },
   "nav": {
     "page": {
       "stories": "Povești",
       "saved": "Salvate",
-      "stats": "Activitate"
+      "stats": "Activitate",
+      "inbox": "Inbox"
     },
     "rearrangeA11y": "Rearanjează paginile {{tab}}",
     "pillA11y": "{{label}}, {{index}} din {{count}}",
@@ -2974,7 +3006,7 @@
     "header": "Cât timp citește Mera",
     "world1": "Vezi ce se întâmplă acum în lume",
     "world2": "Cele mai importante știri de acum, la fel pentru toată lumea",
-    "country1": "Principalele titluri din {{country}} astăzi",
+    "country1": "Titluri din {{country}} astăzi",
     "country2": "Cele mai importante știri din {{country}} chiar acum",
     "saved1": "Reia un articol pe care l-ai salvat pentru mai târziu",
     "saved2": "Citește ce ai păstrat pentru mai târziu",
@@ -3143,12 +3175,12 @@
     "profile": {
       "facts": "Fapte",
       "places": "Locuri",
-      "sources": "Surse",
+      "sources": "Publicații",
       "viewAll": "Vezi toate cele {{count}}",
       "factsEmpty": "Nimic încă. Spune-i lui Mera despre viața ta și apare aici.",
       "placesEmpty": "Niciun loc încă",
       "addCity": "Adaugă un oraș",
-      "sourcesEmpty": "Niciuna ajustată. Mera tratează fiecare sursă la fel.",
+      "sourcesEmpty": "Nimic ajustat. Mera tratează fiecare publicație la fel.",
       "adjusted_one": "{{count}} ajustată",
       "adjusted_few": "{{count}} ajustate",
       "adjusted_other": "{{count}} ajustate",
@@ -3159,14 +3191,15 @@
       "topicCount_other": "{{count}} de subiecte"
     },
     "sources": {
-      "title": "Surse",
+      "title": "Publicații",
       "find": "Caută o publicație sau o țară",
       "footnote": "Atinge una ca s-o schimbi. „Nu preferat” din meniul ••• al unui articol ajunge și aici.",
       "empty": "Nu ai ales încă nicio sursă. Caută o publicație ca s-o preferi sau s-o ascunzi din fluxul tău. „Nu preferat” din meniul ••• al unui articol ajunge și aici.",
       "countryCleared": "{{country}} nu mai este preferată",
       "saveError": "Nu s-a putut salva. Încearcă din nou.",
       "addedFromLink": "Adăugată la sursele preferate",
-      "addFromLinkFailed": "Nu s-a putut adăuga publicația. Găsește-o în Surse în schimb."
+      "addFromLinkFailed": "Nu am putut adăuga publicația. Caut-o în schimb la Publicații.",
+      "filterEmpty": "Nimic aici încă."
     },
     "settings": {
       "yourPlan": "Planul tău",
@@ -3175,7 +3208,7 @@
       "backupOff": "Backup dezactivat",
       "backupOn": "Backup activat",
       "developer": "Dezvoltator",
-      "developerHint": "Arată Observabilitatea și versiunea build-ului pe linia versiunii.",
+      "developerHint": "Afișează exportul istoricului de citire și versiunea compilată în linia de versiune.",
       "developerMode": "Modul dezvoltator",
       "developerOn": "Modul dezvoltator activat",
       "groupGeneral": "General",
@@ -3454,7 +3487,9 @@
       "translateTitle": "Traduce paginile",
       "translateDeviceNote": "Traducerile de pe acest telefon pot fi mai puțin precise.",
       "translateBest": "Cea mai bună calitate",
-      "translateBestOnPhoneA11y": "Cea mai bună calitate, folosește Pe acest telefon, deschide Protocolul Mera"
+      "translateBestOnPhoneA11y": "Cea mai bună calitate, folosește Pe acest telefon, deschide Protocolul Mera",
+      "sitesTitle": "Site-uri",
+      "siteKept": "Autentificările păstrate"
     },
     "lang": {
       "title": "Arată această pagină în",
@@ -3509,5 +3544,9 @@
     "ready": "{{language}} este gata",
     "allReady": "Toate limbile sunt gata",
     "failed": "{{language}} nu s-a descărcat"
+  },
+  "sheets": {
+    "addAnother": "Adaugă altul",
+    "following": "Urmărești {{story}}"
   }
 }
