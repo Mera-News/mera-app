@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Forrásokkal alátámasztva",
-      "disputed": "A források eltérnek",
+      "supported": "Más helyen is megjelent",
+      "disputed": "Más helyen cáfolták",
       "unsupported": "Nincs alátámasztás",
-      "unverifiable": "Nem sikerült megerősíteni",
+      "unverifiable": "Csak ezen az oldalon található",
       "unknown": "Nem egyértelmű"
     },
     "collapseA11y": "Ennek a tényellenőrzésnek az elrejtése",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} ezt minősítette: {{rating}}",
       "ratedSaid": "{{organisation}} minősítése: {{rating}}. „{{summary}}”",
       "footer": "Ellenőrizve: {{date}}. Megosztva ezen keresztül: {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Más források is megerősítik",
+      "partly": "Más források részben megerősítik",
+      "contradicted": "Más források cáfolják",
+      "onlyHere": "Csak ez az oldal közli"
     }
   },
   "sources": {

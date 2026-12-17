@@ -1704,10 +1704,10 @@
       }
     },
     "assessment": {
-      "supported": "ソースでサポートされている",
-      "disputed": "ソースが異なる意見",
+      "supported": "他のメディアでも報じられています",
+      "disputed": "他のメディアとは食い違っています",
       "unsupported": "サポートが見つかりません",
-      "unverifiable": "確認できませんでした",
+      "unverifiable": "このサイトだけの情報です",
       "unknown": "不明"
     },
     "dashboard": {
@@ -1773,6 +1773,12 @@
       "rated": "{{organisation}}の評価: {{rating}}",
       "ratedSaid": "{{organisation}}の評価: {{rating}}。「{{summary}}」",
       "footer": "{{date}}に確認。{{downloadUrl}}経由で共有"
+    },
+    "reporting": {
+      "confirmed": "他のメディアの報道で裏付けられています",
+      "partly": "他のメディアの報道で一部裏付けられています",
+      "contradicted": "他のメディアの報道と食い違っています",
+      "onlyHere": "このサイトだけが報じています"
     }
   },
   "consent": {

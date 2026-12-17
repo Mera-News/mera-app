@@ -465,10 +465,10 @@
       }
     },
     "assessment": {
-      "supported": "Respaldada por fontes",
-      "disputed": "As fontes non coinciden",
+      "supported": "Informado noutros sitios",
+      "disputed": "Contradito noutros sitios",
       "unsupported": "Non se atopou apoio",
-      "unverifiable": "Non se puido confirmar",
+      "unverifiable": "Só neste sitio",
       "unknown": "Pouco clara"
     },
     "collapseA11y": "Ocultar esta verificación",
@@ -499,6 +499,12 @@
       "rated": "{{organisation}} valorouna como {{rating}}",
       "ratedSaid": "{{organisation}} valorouna como {{rating}}: “{{summary}}”",
       "footer": "Comprobado o {{date}}. Compartido a través de {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Confirmado por outras fontes",
+      "partly": "Confirmado en parte por outras fontes",
+      "contradicted": "Contradito por outras fontes",
+      "onlyHere": "Só este sitio o informa"
     }
   },
   "sources": {

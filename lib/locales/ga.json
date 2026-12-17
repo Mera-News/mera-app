@@ -513,10 +513,10 @@
       }
     },
     "assessment": {
-      "supported": "Tacaithe ag foinsí",
-      "disputed": "Easaontaíonn foinsí",
+      "supported": "Tuairiscithe in áit eile",
+      "disputed": "Contrártha in áit eile",
       "unsupported": "Níl tacaíocht ar bith ann",
-      "unverifiable": "Níorbh fhéidir a dhearbhú",
+      "unverifiable": "Ar an suíomh seo amháin",
       "unknown": "Míshoiléir"
     },
     "collapseA11y": "Cuir an tseiceáil fíricí seo i bhfolach",
@@ -549,6 +549,12 @@
       "rated": "Mheas {{organisation}} mar {{rating}}",
       "ratedSaid": "Mheas {{organisation}} mar {{rating}}: “{{summary}}”",
       "footer": "Seiceáladh {{date}}. Roinnte trí {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Deimhnithe ag tuairisciú eile",
+      "partly": "Deimhnithe go páirteach ag tuairisciú eile",
+      "contradicted": "Contrártha le tuairisciú eile",
+      "onlyHere": "Ní thuairiscíonn an suíomh seo amháin é"
     }
   },
   "sources": {

@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Поддржано од извори",
-      "disputed": "Изворите не се сложуваат",
+      "supported": "Известено на друго место",
+      "disputed": "Оспорено на друго место",
       "unsupported": "Не е најдена поддршка",
-      "unverifiable": "Не можеше да се потврди",
+      "unverifiable": "Само на овој сајт",
       "unknown": "Нејасно"
     },
     "collapseA11y": "Сокриј ја оваа проверка на факти",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} ја оцени со {{rating}}",
       "ratedSaid": "{{organisation}} ја оцени со {{rating}}: „{{summary}}“",
       "footer": "Проверено {{date}}. Споделено преку {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Потврдено од други извештаи",
+      "partly": "Делумно потврдено од други извештаи",
+      "contradicted": "Оспорено од други извештаи",
+      "onlyHere": "Само овој сајт го известува"
     }
   },
   "sources": {

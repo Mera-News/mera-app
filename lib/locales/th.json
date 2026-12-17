@@ -1705,10 +1705,10 @@
       }
     },
     "assessment": {
-      "supported": "ได้รับการสนับสนุนจากแหล่งข่าว",
-      "disputed": "แหล่งข่าวไม่เห็นด้วย",
+      "supported": "มีรายงานจากแหล่งอื่น",
+      "disputed": "ขัดแย้งกับแหล่งอื่น",
       "unsupported": "ไม่พบการสนับสนุน",
-      "unverifiable": "ไม่สามารถยืนยันได้",
+      "unverifiable": "มีเฉพาะในเว็บไซต์นี้",
       "unknown": "ไม่ชัดเจน"
     },
     "dashboard": {
@@ -1774,6 +1774,12 @@
       "rated": "การประเมินของ {{organisation}}: {{rating}}",
       "ratedSaid": "การประเมินของ {{organisation}}: {{rating}} “{{summary}}”",
       "footer": "ตรวจสอบเมื่อ {{date}} แชร์ผ่าน {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "ยืนยันโดยรายงานข่าวอื่น",
+      "partly": "ยืนยันบางส่วนโดยรายงานข่าวอื่น",
+      "contradicted": "ขัดแย้งกับรายงานข่าวอื่น",
+      "onlyHere": "มีเฉพาะเว็บไซต์นี้ที่รายงาน"
     }
   },
   "consent": {

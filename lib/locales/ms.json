@@ -417,10 +417,10 @@
       }
     },
     "assessment": {
-      "supported": "Disokong oleh sumber",
-      "disputed": "Sumber tidak sependapat",
+      "supported": "Dilaporkan di tempat lain",
+      "disputed": "Dibantah di tempat lain",
       "unsupported": "Tiada sokongan ditemui",
-      "unverifiable": "Tidak dapat disahkan",
+      "unverifiable": "Hanya di laman ini",
       "unknown": "Tidak jelas"
     },
     "collapseA11y": "Sembunyikan semakan fakta ini",
@@ -449,6 +449,12 @@
       "rated": "{{organisation}} menilainya {{rating}}",
       "ratedSaid": "{{organisation}} menilainya {{rating}}: “{{summary}}”",
       "footer": "Disemak {{date}}. Dikongsi melalui {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Disahkan oleh laporan lain",
+      "partly": "Disahkan sebahagian oleh laporan lain",
+      "contradicted": "Dibantah oleh laporan lain",
+      "onlyHere": "Hanya laman ini yang melaporkannya"
     }
   },
   "sources": {

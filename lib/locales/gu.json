@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "સ્ત્રોતોનું સમર્થન",
-      "disputed": "સ્ત્રોતો અસંમત છે",
+      "supported": "અન્ય જગ્યાએ જાણ થઈ છે",
+      "disputed": "અન્ય જગ્યાએ આનો વિરોધ થયો છે",
       "unsupported": "કોઈ સમર્થન મળ્યું નથી",
-      "unverifiable": "પુષ્ટિ થઈ શકી નહીં",
+      "unverifiable": "ફક્ત આ સાઇટ પર",
       "unknown": "અસ્પષ્ટ"
     },
     "collapseA11y": "આ તથ્ય તપાસ છુપાવો",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}}એ તેને {{rating}} રેટિંગ આપ્યું",
       "ratedSaid": "{{organisation}}એ તેને {{rating}} રેટિંગ આપ્યું: “{{summary}}”",
       "footer": "{{date}}ના રોજ તપાસ્યું. {{downloadUrl}} દ્વારા શેર કર્યું"
+    },
+    "reporting": {
+      "confirmed": "અન્ય સમાચારમાં પુષ્ટિ થઈ",
+      "partly": "અન્ય સમાચારમાં આંશિક પુષ્ટિ થઈ",
+      "contradicted": "અન્ય સમાચારમાં આનો વિરોધ થયો છે",
+      "onlyHere": "ફક્ત આ સાઇટ આની જાણ કરે છે"
     }
   },
   "sources": {

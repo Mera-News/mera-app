@@ -465,10 +465,10 @@
       }
     },
     "assessment": {
-      "supported": "Potkrijepljeno izvorima",
-      "disputed": "Izvori se ne slažu",
+      "supported": "Izvještavaju i drugi",
+      "disputed": "Proturječi drugdje",
       "unsupported": "Nema potvrde",
-      "unverifiable": "Nije moguće potvrditi",
+      "unverifiable": "Samo na ovoj stranici",
       "unknown": "Nejasno"
     },
     "collapseA11y": "Sakrij ovu provjeru činjenica",
@@ -499,6 +499,12 @@
       "rated": "{{organisation}} je ocijenio: {{rating}}",
       "ratedSaid": "{{organisation}} ocjenjuje ovo ocjenom {{rating}}: „{{summary}}”",
       "footer": "Provjereno {{date}}. Podijeljeno putem {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Potvrđeno drugim izvještavanjem",
+      "partly": "Djelomično potvrđeno drugim izvještavanjem",
+      "contradicted": "Proturječi drugom izvještavanju",
+      "onlyHere": "Samo ova stranica to izvještava"
     }
   },
   "sources": {

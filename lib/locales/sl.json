@@ -489,10 +489,10 @@
       }
     },
     "assessment": {
-      "supported": "Podprto z viri",
-      "disputed": "Viri se ne strinjajo",
+      "supported": "Poročajo tudi drugje",
+      "disputed": "Drugje poročajo drugače",
       "unsupported": "Podpore ni bilo najdene",
-      "unverifiable": "Ni mogoče potrditi",
+      "unverifiable": "Samo na tej strani",
       "unknown": "Nejasno"
     },
     "collapseA11y": "Skrijte to preverjanje dejstev",
@@ -524,6 +524,12 @@
       "rated": "{{organisation}}: {{rating}}",
       "ratedSaid": "{{organisation}}: {{rating}}: „{{summary}}“",
       "footer": "Preverjeno {{date}}. Deljeno prek {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Potrjeno z drugimi poročili",
+      "partly": "Delno potrjeno z drugimi poročili",
+      "contradicted": "Drugi viri poročajo drugače",
+      "onlyHere": "Samo ta spletna stran poroča o tem"
     }
   },
   "sources": {

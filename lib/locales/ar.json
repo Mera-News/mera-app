@@ -1895,10 +1895,10 @@
       }
     },
     "assessment": {
-      "supported": "مدعومة بمصادر",
-      "disputed": "المصادر تختلف",
+      "supported": "نُشر في مواقع أخرى",
+      "disputed": "يناقضه ما نُشر في مواقع أخرى",
       "unsupported": "لم نجد دعمًا",
-      "unverifiable": "لم يتمكن من التأكيد",
+      "unverifiable": "موجود على هذا الموقع فقط",
       "unknown": "غير واضح"
     },
     "dashboard": {
@@ -1969,6 +1969,12 @@
       "rated": "تقييم {{organisation}}: {{rating}}",
       "ratedSaid": "تقييم {{organisation}}: {{rating}}. «{{summary}}»",
       "footer": "تم التحقق في {{date}}. تمت المشاركة عبر {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "أكّدته تغطيات أخرى",
+      "partly": "أكّدته تغطيات أخرى جزئياً",
+      "contradicted": "تناقضه تغطيات أخرى",
+      "onlyHere": "هذا الموقع وحده ينشره"
     }
   },
   "consent": {

@@ -537,10 +537,10 @@
       }
     },
     "assessment": {
-      "supported": "Wedi'i gefnogi gan ffynonellau",
-      "disputed": "Mae ffynonellau'n anghytuno",
+      "supported": "Wedi'i adrodd mewn mannau eraill",
+      "disputed": "Wedi'i wrthbrofi mewn mannau eraill",
       "unsupported": "Dim cefnogaeth wedi'i chanfod",
-      "unverifiable": "Methu cadarnhau",
+      "unverifiable": "Dim ond ar y wefan hon",
       "unknown": "Aneglur"
     },
     "collapseA11y": "Cuddio'r gwiriad ffeithiau hwn",
@@ -574,6 +574,12 @@
       "rated": "Rhoddodd {{organisation}} sgôr {{rating}} iddo",
       "ratedSaid": "Rhoddodd {{organisation}} sgôr {{rating}} iddo: “{{summary}}”",
       "footer": "Wedi'i wirio {{date}}. Wedi'i rannu drwy {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Wedi'i gadarnhau gan adroddiadau eraill",
+      "partly": "Wedi'i gadarnhau'n rhannol gan adroddiadau eraill",
+      "contradicted": "Wedi'i wrthbrofi gan adroddiadau eraill",
+      "onlyHere": "Dim ond y wefan hon sy'n adrodd amdano"
     }
   },
   "sources": {

@@ -1826,10 +1826,10 @@
       }
     },
     "assessment": {
-      "supported": "Підтримано джерелами",
-      "disputed": "Джерела не погоджуються",
+      "supported": "Повідомляють і інші джерела",
+      "disputed": "Суперечить іншим джерелам",
       "unsupported": "Підтримки не знайдено",
-      "unverifiable": "Не вдалося підтвердити",
+      "unverifiable": "Лише на цьому сайті",
       "unknown": "Неясно"
     },
     "dashboard": {
@@ -1898,6 +1898,12 @@
       "rated": "Оцінка {{organisation}}: {{rating}}",
       "ratedSaid": "Оцінка {{organisation}}: {{rating}}. «{{summary}}»",
       "footer": "Перевірено {{date}}. Надіслано через {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Підтверджено іншими публікаціями",
+      "partly": "Частково підтверджено іншими публікаціями",
+      "contradicted": "Спростовано іншими публікаціями",
+      "onlyHere": "Лише цей сайт повідомляє про це"
     }
   },
   "consent": {

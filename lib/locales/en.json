@@ -445,10 +445,10 @@
       }
     },
     "assessment": {
-      "supported": "Backed by sources",
-      "disputed": "Sources disagree",
+      "supported": "Reported elsewhere",
+      "disputed": "Contradicted elsewhere",
       "unsupported": "No support found",
-      "unverifiable": "Couldn't confirm",
+      "unverifiable": "Only on this site",
       "unknown": "Unclear"
     },
     "collapseA11y": "Hide this fact check",
@@ -478,6 +478,12 @@
       "rated": "{{organisation}} rated it {{rating}}",
       "ratedSaid": "{{organisation}} rated it {{rating}}: “{{summary}}”",
       "footer": "Checked {{date}}. Shared via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Confirmed by other reporting",
+      "partly": "Partly confirmed by other reporting",
+      "contradicted": "Contradicted by other reporting",
+      "onlyHere": "Only this site reports it"
     }
   },
   "sources": {

@@ -1706,10 +1706,10 @@
       }
     },
     "assessment": {
-      "supported": "Được hỗ trợ bởi các nguồn",
-      "disputed": "Các nguồn không đồng ý",
+      "supported": "Được đưa tin ở nơi khác",
+      "disputed": "Bị phản bác ở nơi khác",
       "unsupported": "Không tìm thấy hỗ trợ",
-      "unverifiable": "Không thể xác nhận",
+      "unverifiable": "Chỉ có trên trang này",
       "unknown": "Không rõ"
     },
     "dashboard": {
@@ -1775,6 +1775,12 @@
       "rated": "Đánh giá của {{organisation}}: {{rating}}",
       "ratedSaid": "Đánh giá của {{organisation}}: {{rating}}. “{{summary}}”",
       "footer": "Đã kiểm chứng ngày {{date}}. Chia sẻ qua {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Được các nguồn tin khác xác nhận",
+      "partly": "Được các nguồn tin khác xác nhận một phần",
+      "contradicted": "Bị các nguồn tin khác phản bác",
+      "onlyHere": "Chỉ trang này đưa tin"
     }
   },
   "consent": {

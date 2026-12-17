@@ -157,6 +157,24 @@ const FactCheckPanel: React.FC<FactCheckPanelProps> = ({
     );
 };
 
+// The row's verdict as other publications' reporting, scored on the server from per-claim labels.
+// Older rows carry prose assessments and the model's own verdict, so they show no line.
+const LABELLED = new Set(['supported', 'disputed', 'unverifiable']);
+const REPORTING: Record<string, { key: string; tone: FactCheckTone }> = {
+    supported: { key: 'factCheck.reporting.confirmed', tone: 'positive' },
+    mixed: { key: 'factCheck.reporting.partly', tone: 'caution' },
+    disputed: { key: 'factCheck.reporting.contradicted', tone: 'caution' },
+    unverifiable: { key: 'factCheck.reporting.onlyHere', tone: 'neutral' },
+};
+export function reportingLine(
+    status: string | null | undefined,
+    verdict: string | null | undefined,
+    claims: readonly { assessment: string }[],
+): { key: string; tone: FactCheckTone } | null {
+    if ((status ?? '').trim().toLowerCase() !== 'complete' || !claims.some((c) => LABELLED.has(c.assessment))) return null;
+    return REPORTING[(verdict ?? '').toLowerCase()] ?? null;
+}
+
 const FactCheckResult: React.FC<{
     readonly row: StoredFactCheck<FactCheckRow>;
     readonly open: boolean;
@@ -176,6 +194,7 @@ const FactCheckResult: React.FC<{
     const blocked = row.status === 'blocked';
     const checkedAt = row.resolvedAt ?? row.requestedAt;
     const checkedLabel = t('library.checks.checkedAge', { age: formatTimeAgo(t, checkedAt) });
+    const reporting = reportingLine(row.status, payload?.verdict, content.claims);
     const outcome = describeExternalChecks(row.status, content.factChecks.length, payload?.checkedByStatus);
     const recheck = recheckState(row.status, payload?.recheckAvailableAt);
     const citations = (payload?.citations ?? []).filter((x) => !!x?.uri);
@@ -324,6 +343,11 @@ const FactCheckResult: React.FC<{
                             <View style={{ flex: 1 }}>{heading(t('factCheck.meraFoundHeading'))}</View>
                             <AiDisclosureCaption variant="compact" text={t('aiDisclosure.short')} color={note.ai} />
                         </View>
+                        {reporting ? (
+                            <View style={styles.row} testID={`${id}-reporting`}>
+                                <Pill text={t(reporting.key as never)} ink={toneInk[reporting.tone]} fill={c.surfaceRaised} />
+                            </View>
+                        ) : null}
                         {payload?.summary ? (
                             <TranslatableDynamic text={payload.summary} size="sm" style={{ color: c.ink }} />
                         ) : (

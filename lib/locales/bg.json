@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Подкрепена от източници",
-      "disputed": "Източниците не са съгласни",
+      "supported": "Съобщено и другаде",
+      "disputed": "Опровергано другаде",
       "unsupported": "Не е намерена подкрепа",
-      "unverifiable": "Не можа да се потвърди",
+      "unverifiable": "Само на този сайт",
       "unknown": "Неясно"
     },
     "collapseA11y": "Скрий тази проверка на факти",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} я оцени като {{rating}}",
       "ratedSaid": "{{organisation}} я оцени като {{rating}}: „{{summary}}“",
       "footer": "Проверено на {{date}}. Споделено чрез {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Потвърдено от други публикации",
+      "partly": "Частично потвърдено от други публикации",
+      "contradicted": "Опровергано от други публикации",
+      "onlyHere": "Само този сайт го съобщава"
     }
   },
   "sources": {

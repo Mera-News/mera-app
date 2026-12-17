@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Inaungwa mkono na vyanzo",
-      "disputed": "Vyanzo havikubaliani",
+      "supported": "Imeripotiwa mahali pengine",
+      "disputed": "Inapingwa mahali pengine",
       "unsupported": "Hakuna uungwaji mkono uliopatikana",
-      "unverifiable": "Haikuweza kuthibitishwa",
+      "unverifiable": "Ipo kwenye tovuti hii pekee",
       "unknown": "Haijulikani wazi"
     },
     "collapseA11y": "Ficha ukaguzi huu wa ukweli",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} ilikadiria kuwa {{rating}}",
       "ratedSaid": "{{organisation}} ilikadiria kuwa {{rating}}: “{{summary}}”",
       "footer": "Imekaguliwa {{date}}. Imeshirikiwa kupitia {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Imethibitishwa na habari nyingine",
+      "partly": "Imethibitishwa kwa sehemu na habari nyingine",
+      "contradicted": "Inapingwa na habari nyingine",
+      "onlyHere": "Tovuti hii pekee ndiyo inaripoti"
     }
   },
   "sources": {

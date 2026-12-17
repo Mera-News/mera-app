@@ -1704,10 +1704,10 @@
       }
     },
     "assessment": {
-      "supported": "由来源支持",
-      "disputed": "来源意见不一",
+      "supported": "其他媒体也有报道",
+      "disputed": "其他媒体与此相矛盾",
       "unsupported": "未发现支持",
-      "unverifiable": "无法确认",
+      "unverifiable": "仅本站有此报道",
       "unknown": "不清楚"
     },
     "dashboard": {
@@ -1773,6 +1773,12 @@
       "rated": "{{organisation}} 的评级：{{rating}}",
       "ratedSaid": "{{organisation}} 的评级：{{rating}}。“{{summary}}”",
       "footer": "于 {{date}} 核查。分享自 {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "其他报道也证实了这一点",
+      "partly": "其他报道部分证实了这一点",
+      "contradicted": "其他报道与此相矛盾",
+      "onlyHere": "只有本站报道了此事"
     }
   },
   "consent": {

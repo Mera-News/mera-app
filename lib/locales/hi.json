@@ -1730,10 +1730,10 @@
       }
     },
     "assessment": {
-      "supported": "स्रोतों द्वारा समर्थित",
-      "disputed": "स्रोतों में असहमति",
+      "supported": "अन्य जगहों पर रिपोर्ट हुई है",
+      "disputed": "अन्य जगहों पर इसका खंडन हुआ है",
       "unsupported": "कोई समर्थन नहीं मिला",
-      "unverifiable": "पुष्टि नहीं कर सके",
+      "unverifiable": "केवल इसी साइट पर",
       "unknown": "अस्पष्ट"
     },
     "dashboard": {
@@ -1800,6 +1800,12 @@
       "rated": "{{organisation}} की रेटिंग: {{rating}}",
       "ratedSaid": "{{organisation}} की रेटिंग: {{rating}}। “{{summary}}”",
       "footer": "{{date}} को जाँचा गया। {{downloadUrl}} के ज़रिए साझा किया गया"
+    },
+    "reporting": {
+      "confirmed": "अन्य खबरों से पुष्टि हुई",
+      "partly": "अन्य खबरों से आंशिक रूप से पुष्टि हुई",
+      "contradicted": "अन्य खबरों ने इसका खंडन किया है",
+      "onlyHere": "यह खबर केवल इसी साइट पर है"
     }
   },
   "consent": {

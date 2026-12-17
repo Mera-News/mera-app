@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "پشتوانه منابع دارد",
-      "disputed": "منابع اختلاف دارند",
+      "supported": "در جاهای دیگر گزارش شده",
+      "disputed": "در جاهای دیگر با آن در تضاد است",
       "unsupported": "پشتوانه‌ای پیدا نشد",
-      "unverifiable": "نتوانستیم تأیید کنیم",
+      "unverifiable": "فقط در این سایت",
       "unknown": "نامشخص"
     },
     "collapseA11y": "پنهان کردن این بررسی واقعیت",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} آن را {{rating}} ارزیابی کرد",
       "ratedSaid": "{{organisation}} آن را {{rating}} ارزیابی کرد: «{{summary}}»",
       "footer": "بررسی‌شده در {{date}}. اشتراک‌گذاری از طریق {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "سایر گزارش‌ها تأییدش می‌کنند",
+      "partly": "سایر گزارش‌ها تا حدی تأییدش می‌کنند",
+      "contradicted": "سایر گزارش‌ها با آن در تضادند",
+      "onlyHere": "فقط این سایت آن را گزارش کرده"
     }
   },
   "sources": {

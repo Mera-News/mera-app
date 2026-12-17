@@ -489,10 +489,10 @@
       }
     },
     "assessment": {
-      "supported": "Podložené zdrojmi",
-      "disputed": "Zdroje sa nezhodujú",
+      "supported": "Iné médiá o tom tiež informovali",
+      "disputed": "Iné médiá s tým nesúhlasia",
       "unsupported": "Nenašla sa podpora",
-      "unverifiable": "Nepodarilo sa potvrdiť",
+      "unverifiable": "Len na tomto webe",
       "unknown": "Nejasné"
     },
     "collapseA11y": "Skryť toto overenie faktov",
@@ -524,6 +524,12 @@
       "rated": "{{organisation}} ju hodnotila ako {{rating}}",
       "ratedSaid": "{{organisation}} ju hodnotila ako {{rating}}: „{{summary}}“",
       "footer": "Overené {{date}}. Zdieľané cez {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Potvrdili iné správy",
+      "partly": "Čiastočne potvrdili iné správy",
+      "contradicted": "Iné správy s tým nesúhlasia",
+      "onlyHere": "Len tento web o tom informuje"
     }
   },
   "sources": {
