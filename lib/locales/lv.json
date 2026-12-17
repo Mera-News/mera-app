@@ -465,10 +465,10 @@
       }
     },
     "assessment": {
-      "supported": "Atbalsta avoti",
-      "disputed": "Avoti nesakrīt",
+      "supported": "Par to ziņots citur",
+      "disputed": "Citur tam pretrunā",
       "unsupported": "Atbalsts nav atrasts",
-      "unverifiable": "Nevarēja apstiprināt",
+      "unverifiable": "Tikai šajā vietnē",
       "unknown": "Nav skaidrs"
     },
     "collapseA11y": "Paslēpt šo faktu pārbaudi",
@@ -499,6 +499,12 @@
       "rated": "{{organisation}} novērtēja kā {{rating}}",
       "ratedSaid": "{{organisation}} novērtēja kā {{rating}}: „{{summary}}”",
       "footer": "Pārbaudīts {{date}}. Kopīgots, izmantojot {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Apstiprina citi ziņu avoti",
+      "partly": "Daļēji apstiprina citi ziņu avoti",
+      "contradicted": "Citi ziņu avoti tam pretrunā",
+      "onlyHere": "Tikai šajā vietnē par to ziņots"
     }
   },
   "sources": {

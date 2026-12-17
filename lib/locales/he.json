@@ -465,10 +465,10 @@
       }
     },
     "assessment": {
-      "supported": "נתמך במקורות",
-      "disputed": "המקורות חלוקים",
+      "supported": "מדווחים על כך במקומות אחרים",
+      "disputed": "נסתר במקומות אחרים",
       "unsupported": "לא נמצא תימוך",
-      "unverifiable": "לא הצלחנו לאשר",
+      "unverifiable": "רק באתר הזה",
       "unknown": "לא ברור"
     },
     "collapseA11y": "הסתרת בדיקת העובדות הזאת",
@@ -499,6 +499,12 @@
       "rated": "{{organisation}} דירג/ה את זה {{rating}}",
       "ratedSaid": "{{organisation}} דירג/ה את זה {{rating}}: \"{{summary}}\"",
       "footer": "נבדק {{date}}. שותף דרך {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "אושר על ידי דיווחים אחרים",
+      "partly": "אושר חלקית על ידי דיווחים אחרים",
+      "contradicted": "נסתר על ידי דיווחים אחרים",
+      "onlyHere": "רק האתר הזה מדווח על כך"
     }
   },
   "sources": {

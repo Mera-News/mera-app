@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Allikad toetavad",
-      "disputed": "Allikad on eri meelt",
+      "supported": "Teatatud mujal",
+      "disputed": "Mujal ümber lükatud",
       "unsupported": "Toetust ei leitud",
-      "unverifiable": "Ei õnnestunud kinnitada",
+      "unverifiable": "Ainult sellel saidil",
       "unknown": "Ebaselge"
     },
     "collapseA11y": "Peida see faktikontroll",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} hindas seda {{rating}}",
       "ratedSaid": "{{organisation}} hindas seda {{rating}}: „{{summary}}“",
       "footer": "Kontrollitud {{date}}. Jagatud {{downloadUrl}} kaudu"
+    },
+    "reporting": {
+      "confirmed": "Kinnitatud muude allikate poolt",
+      "partly": "Osaliselt kinnitatud muude allikate poolt",
+      "contradicted": "Muude allikate poolt ümber lükatud",
+      "onlyHere": "Ainult see sait teatab sellest"
     }
   },
   "sources": {

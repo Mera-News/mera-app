@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Sipòte pa sous yo",
-      "disputed": "Sous yo pa dakò",
+      "supported": "Lòt sit rapòte li",
+      "disputed": "Lòt sit kontredi li",
       "unsupported": "Pa jwenn sipò",
-      "unverifiable": "Pa t kapab konfime",
+      "unverifiable": "Sèlman sou sit sa a",
       "unknown": "Pa klè"
     },
     "collapseA11y": "Kache verifikasyon sa a",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} note li {{rating}}",
       "ratedSaid": "{{organisation}} note li {{rating}}: “{{summary}}”",
       "footer": "Verifye {{date}}. Pataje via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Konfime pa lòt jounalis",
+      "partly": "Yon pati konfime pa lòt jounalis",
+      "contradicted": "Lòt jounalis kontredi sa",
+      "onlyHere": "Sèlman sit sa a rapòte li"
     }
   },
   "sources": {

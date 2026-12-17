@@ -1822,10 +1822,10 @@
       }
     },
     "assessment": {
-      "supported": "Подтверждено источниками",
-      "disputed": "Источники расходятся",
+      "supported": "Сообщают и другие источники",
+      "disputed": "Опровергнуто в других источниках",
       "unsupported": "Поддержки не найдено",
-      "unverifiable": "Не удалось подтвердить",
+      "unverifiable": "Только на этом сайте",
       "unknown": "Неясно"
     },
     "dashboard": {
@@ -1894,6 +1894,12 @@
       "rated": "Оценка {{organisation}}: {{rating}}",
       "ratedSaid": "Оценка {{organisation}}: {{rating}}. «{{summary}}»",
       "footer": "Проверено {{date}}. Отправлено через {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Подтверждено другими источниками",
+      "partly": "Частично подтверждено другими источниками",
+      "contradicted": "Опровергнуто другими источниками",
+      "onlyHere": "Только этот сайт сообщает об этом"
     }
   },
   "consent": {

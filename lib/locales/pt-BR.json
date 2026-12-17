@@ -1736,10 +1736,10 @@
       }
     },
     "assessment": {
-      "supported": "Apoiado por fontes",
-      "disputed": "Fontes divergem",
+      "supported": "Noticiado em outros lugares",
+      "disputed": "Contradito em outros lugares",
       "unsupported": "Sem apoio encontrado",
-      "unverifiable": "Não foi possível confirmar",
+      "unverifiable": "Só neste site",
       "unknown": "Não claro"
     },
     "dashboard": {
@@ -1806,6 +1806,12 @@
       "rated": "Classificação de {{organisation}}: {{rating}}",
       "ratedSaid": "Classificação de {{organisation}}: {{rating}}. “{{summary}}”",
       "footer": "Checado em {{date}}. Compartilhado via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Confirmado por outras reportagens",
+      "partly": "Parcialmente confirmado por outras reportagens",
+      "contradicted": "Contradito por outras reportagens",
+      "onlyHere": "Só este site informa isso"
     }
   },
   "consent": {

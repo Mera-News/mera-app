@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Bakket op af kilder",
-      "disputed": "Kilderne er uenige",
+      "supported": "Dækket andre steder",
+      "disputed": "Modsagt andre steder",
       "unsupported": "Ingen støtte fundet",
-      "unverifiable": "Kunne ikke bekræftes",
+      "unverifiable": "Kun på denne side",
       "unknown": "Uklart"
     },
     "collapseA11y": "Skjul dette faktatjek",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} vurderede den til {{rating}}",
       "ratedSaid": "{{organisation}} vurderede den til {{rating}}: “{{summary}}”",
       "footer": "Tjekket {{date}}. Delt via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Bekræftet af anden dækning",
+      "partly": "Delvist bekræftet af anden dækning",
+      "contradicted": "Modsagt af anden dækning",
+      "onlyHere": "Kun denne side dækker det"
     }
   },
   "sources": {

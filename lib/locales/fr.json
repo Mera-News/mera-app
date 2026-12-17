@@ -1741,10 +1741,10 @@
       }
     },
     "assessment": {
-      "supported": "Soutenu par les sources",
-      "disputed": "Les sources sont en désaccord",
+      "supported": "Rapporté ailleurs",
+      "disputed": "Contredit ailleurs",
       "unsupported": "Pas de soutien trouvé",
-      "unverifiable": "Impossible de confirmer",
+      "unverifiable": "Uniquement sur ce site",
       "unknown": "Peu clair"
     },
     "dashboard": {
@@ -1811,6 +1811,12 @@
       "rated": "Note de {{organisation}} : {{rating}}",
       "ratedSaid": "Note de {{organisation}} : {{rating}}. « {{summary}} »",
       "footer": "Vérifié le {{date}}. Partagé via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Confirmé par d'autres médias",
+      "partly": "Partiellement confirmé par d'autres médias",
+      "contradicted": "Contredit par d'autres médias",
+      "onlyHere": "Seul ce site le rapporte"
     }
   },
   "consent": {

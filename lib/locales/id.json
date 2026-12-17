@@ -1704,10 +1704,10 @@
       }
     },
     "assessment": {
-      "supported": "Didukung oleh sumber",
-      "disputed": "Sumber tidak setuju",
+      "supported": "Diberitakan di tempat lain",
+      "disputed": "Dibantah di tempat lain",
       "unsupported": "Tidak ada dukungan yang ditemukan",
-      "unverifiable": "Tidak dapat dikonfirmasi",
+      "unverifiable": "Hanya ada di situs ini",
       "unknown": "Tidak jelas"
     },
     "dashboard": {
@@ -1773,6 +1773,12 @@
       "rated": "Penilaian {{organisation}}: {{rating}}",
       "ratedSaid": "Penilaian {{organisation}}: {{rating}}. “{{summary}}”",
       "footer": "Diperiksa {{date}}. Dibagikan melalui {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Dikonfirmasi oleh pemberitaan lain",
+      "partly": "Sebagian dikonfirmasi oleh pemberitaan lain",
+      "contradicted": "Dibantah oleh pemberitaan lain",
+      "onlyHere": "Hanya situs ini yang memberitakannya"
     }
   },
   "consent": {

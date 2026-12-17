@@ -1730,10 +1730,10 @@
       }
     },
     "assessment": {
-      "supported": "Kaynaklar tarafından destekleniyor",
-      "disputed": "Kaynaklar anlaşmazlık içinde",
+      "supported": "Başka yerlerde haber olarak yer aldı",
+      "disputed": "Başka yerlerde çelişiyor",
       "unsupported": "Destek bulunamadı",
-      "unverifiable": "Doğrulanamadı",
+      "unverifiable": "Yalnızca bu sitede",
       "unknown": "Belirsiz"
     },
     "dashboard": {
@@ -1800,6 +1800,12 @@
       "rated": "{{organisation}} değerlendirmesi: {{rating}}",
       "ratedSaid": "{{organisation}} değerlendirmesi: {{rating}}. “{{summary}}”",
       "footer": "{{date}} tarihinde kontrol edildi. {{downloadUrl}} üzerinden paylaşıldı"
+    },
+    "reporting": {
+      "confirmed": "Başka haberlerle doğrulandı",
+      "partly": "Başka haberlerle kısmen doğrulandı",
+      "contradicted": "Başka haberlerle çelişiyor",
+      "onlyHere": "Yalnızca bu site bildiriyor"
     }
   },
   "consent": {

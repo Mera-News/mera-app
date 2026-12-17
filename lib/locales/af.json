@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Gesteun deur bronne",
-      "disputed": "Bronne stem nie saam nie",
+      "supported": "Elders gerapporteer",
+      "disputed": "Elders weerspreek",
       "unsupported": "Geen steun gevind nie",
-      "unverifiable": "Kon nie bevestig word nie",
+      "unverifiable": "Slegs op hierdie webwerf",
       "unknown": "Onduidelik"
     },
     "collapseA11y": "Versteek hierdie feitekontrole",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} het dit as {{rating}} beoordeel",
       "ratedSaid": "{{organisation}} het dit as {{rating}} beoordeel: “{{summary}}”",
       "footer": "Nagegaan {{date}}. Gedeel via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Bevestig deur ander berigting",
+      "partly": "Gedeeltelik bevestig deur ander berigting",
+      "contradicted": "Weerspreek deur ander berigting",
+      "onlyHere": "Slegs hierdie webwerf rapporteer dit"
     }
   },
   "sources": {

@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Suportado ng mga source",
-      "disputed": "Nagkakasalungatan ang mga source",
+      "supported": "Iniulat din sa iba",
+      "disputed": "Salungat sa iba",
       "unsupported": "Walang nakitang suporta",
-      "unverifiable": "Hindi makumpirma",
+      "unverifiable": "Ito lang ang site na may ganito",
       "unknown": "Hindi malinaw"
     },
     "collapseA11y": "Itago ang fact check na ito",
@@ -474,6 +474,12 @@
       "rated": "Binigyan ito ng {{organisation}} ng rating na {{rating}}",
       "ratedSaid": "Binigyan ito ng {{organisation}} ng rating na {{rating}}: “{{summary}}”",
       "footer": "Na-check noong {{date}}. Ibinahagi sa pamamagitan ng {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Kinumpirma ng ibang balita",
+      "partly": "Bahagyang kinumpirma ng ibang balita",
+      "contradicted": "Salungat sa ibang balita",
+      "onlyHere": "Ito lang ang site na nag-ulat nito"
     }
   },
   "sources": {

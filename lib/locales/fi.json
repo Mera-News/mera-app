@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Lähteet tukevat",
-      "disputed": "Lähteet ovat eri mieltä",
+      "supported": "Uutisoitu muualla",
+      "disputed": "Ristiriidassa muualla",
       "unsupported": "Tukea ei löytynyt",
-      "unverifiable": "Ei voitu vahvistaa",
+      "unverifiable": "Vain tällä sivustolla",
       "unknown": "Epäselvä"
     },
     "collapseA11y": "Piilota tämä faktantarkistus",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} arvioi sen: {{rating}}",
       "ratedSaid": "{{organisation}} arvioi sen luokkaan {{rating}}: “{{summary}}”",
       "footer": "Tarkistettu {{date}}. Jaettu osoitteesta {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Vahvistettu muiden uutisten perusteella",
+      "partly": "Osittain vahvistettu muiden uutisten perusteella",
+      "contradicted": "Muut uutiset ovat ristiriidassa tämän kanssa",
+      "onlyHere": "Vain tämä sivusto uutisoi tästä"
     }
   },
   "sources": {

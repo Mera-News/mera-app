@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "ಮೂಲಗಳ ಬೆಂಬಲವಿದೆ",
-      "disputed": "ಮೂಲಗಳು ಭಿನ್ನವಾಗಿವೆ",
+      "supported": "ಬೇರೆಡೆ ವರದಿಯಾಗಿದೆ",
+      "disputed": "ಬೇರೆಡೆ ವಿರೋಧಿಸಲ್ಪಟ್ಟಿದೆ",
       "unsupported": "ಬೆಂಬಲ ಸಿಗಲಿಲ್ಲ",
-      "unverifiable": "ದೃಢಪಡಿಸಲಾಗಲಿಲ್ಲ",
+      "unverifiable": "ಈ ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ",
       "unknown": "ಅಸ್ಪಷ್ಟ"
     },
     "collapseA11y": "ಈ ಫ್ಯಾಕ್ಟ್ ಚೆಕ್ ಮರೆಮಾಡಿ",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} ಇದಕ್ಕೆ {{rating}} ರೇಟಿಂಗ್ ನೀಡಿದೆ",
       "ratedSaid": "{{organisation}} ಇದಕ್ಕೆ {{rating}} ರೇಟಿಂಗ್ ನೀಡಿದೆ: “{{summary}}”",
       "footer": "{{date}} ರಂದು ಪರಿಶೀಲಿಸಲಾಗಿದೆ. {{downloadUrl}} ಮೂಲಕ ಹಂಚಲಾಗಿದೆ."
+    },
+    "reporting": {
+      "confirmed": "ಬೇರೆ ವರದಿಗಳಿಂದ ದೃಢಪಟ್ಟಿದೆ",
+      "partly": "ಬೇರೆ ವರದಿಗಳಿಂದ ಭಾಗಶಃ ದೃಢಪಟ್ಟಿದೆ",
+      "contradicted": "ಬೇರೆ ವರದಿಗಳಿಂದ ವಿರೋಧಿಸಲ್ಪಟ್ಟಿದೆ",
+      "onlyHere": "ಈ ಸೈಟ್ ಮಾತ್ರ ಇದನ್ನು ವರದಿ ಮಾಡಿದೆ"
     }
   },
   "sources": {

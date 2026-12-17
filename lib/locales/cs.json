@@ -489,10 +489,10 @@
       }
     },
     "assessment": {
-      "supported": "Podloženo zdroji",
-      "disputed": "Zdroje si odporují",
+      "supported": "Jinde to bylo hlášeno",
+      "disputed": "Jinde to vyvráceno",
       "unsupported": "Nenalezena podpora",
-      "unverifiable": "Nepodařilo se potvrdit",
+      "unverifiable": "Jen na tomto webu",
       "unknown": "Nejasné"
     },
     "collapseA11y": "Skrýt toto ověření faktů",
@@ -524,6 +524,12 @@
       "rated": "{{organisation}} to hodnotí jako {{rating}}",
       "ratedSaid": "{{organisation}} to hodnotí jako {{rating}}: „{{summary}}“",
       "footer": "Ověřeno {{date}}. Sdíleno přes {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Potvrzeno jinými zprávami",
+      "partly": "Částečně potvrzeno jinými zprávami",
+      "contradicted": "Jinými zprávami vyvráceno",
+      "onlyHere": "Tento web to jako jediný hlásí"
     }
   },
   "sources": {

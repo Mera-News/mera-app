@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "ذرائع سے تائید",
-      "disputed": "ذرائع میں اختلاف",
+      "supported": "کہیں اور رپورٹ ہوئی",
+      "disputed": "کہیں اور تردید ہوئی",
       "unsupported": "کوئی تائید نہیں ملی",
-      "unverifiable": "تصدیق نہیں ہو سکی",
+      "unverifiable": "صرف اسی سائٹ پر",
       "unknown": "واضح نہیں"
     },
     "collapseA11y": "یہ حقائق کی جانچ چھپائیں",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} نے اسے {{rating}} درجہ دیا",
       "ratedSaid": "{{organisation}} نے اسے {{rating}} درجہ دیا: “{{summary}}”",
       "footer": "{{date}} کو جانچا گیا۔ {{downloadUrl}} کے ذریعے شیئر کیا گیا"
+    },
+    "reporting": {
+      "confirmed": "دوسری رپورٹنگ سے تصدیق شدہ",
+      "partly": "دوسری رپورٹنگ سے جزوی طور پر تصدیق شدہ",
+      "contradicted": "دوسری رپورٹنگ سے تردید شدہ",
+      "onlyHere": "یہ خبر صرف اسی سائٹ پر ہے"
     }
   },
   "sources": {

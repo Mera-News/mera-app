@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Studd af heimildum",
-      "disputed": "Heimildir eru ósammála",
+      "supported": "Greint frá annars staðar",
+      "disputed": "Stangast á annars staðar",
       "unsupported": "Engar stoðir fundust",
-      "unverifiable": "Ekki hægt að staðfesta",
+      "unverifiable": "Aðeins á þessum vef",
       "unknown": "Óljóst"
     },
     "collapseA11y": "Fela þessa staðreyndaathugun",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} mat hana {{rating}}",
       "ratedSaid": "{{organisation}} mat hana {{rating}}: “{{summary}}”",
       "footer": "Athugað {{date}}. Deilt í gegnum {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Staðfest af annarri fréttaumfjöllun",
+      "partly": "Að hluta staðfest af annarri fréttaumfjöllun",
+      "contradicted": "Stangast á við aðra fréttaumfjöllun",
+      "onlyHere": "Aðeins þessi vefur greinir frá þessu"
     }
   },
   "sources": {

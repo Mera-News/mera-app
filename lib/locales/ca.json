@@ -465,10 +465,10 @@
       }
     },
     "assessment": {
-      "supported": "Recolzada per fonts",
-      "disputed": "Les fonts no coincideixen",
+      "supported": "Informat en altres llocs",
+      "disputed": "Contradit en altres llocs",
       "unsupported": "No s'ha trobat suport",
-      "unverifiable": "No s'ha pogut confirmar",
+      "unverifiable": "Només en aquest lloc",
       "unknown": "Poc clar"
     },
     "collapseA11y": "Amaga aquesta verificació",
@@ -499,6 +499,12 @@
       "rated": "{{organisation}} l'ha valorat com a {{rating}}",
       "ratedSaid": "{{organisation}} l'ha valorat com a {{rating}}: «{{summary}}»",
       "footer": "Verificat el {{date}}. Compartit des de {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Confirmat per altres informacions",
+      "partly": "Confirmat en part per altres informacions",
+      "contradicted": "Contradit per altres informacions",
+      "onlyHere": "Només aquest lloc ho informa"
     }
   },
   "sources": {

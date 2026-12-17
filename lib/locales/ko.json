@@ -1704,10 +1704,10 @@
       }
     },
     "assessment": {
-      "supported": "출처 뒷받침",
-      "disputed": "출처 불일치",
+      "supported": "다른 곳에서도 보도됨",
+      "disputed": "다른 곳에서 상충됨",
       "unsupported": "지지 증거 없음",
-      "unverifiable": "확인 불가",
+      "unverifiable": "이 사이트에서만 확인됨",
       "unknown": "불명확"
     },
     "dashboard": {
@@ -1773,6 +1773,12 @@
       "rated": "{{organisation}} 평가: {{rating}}",
       "ratedSaid": "{{organisation}} 평가: {{rating}}. “{{summary}}”",
       "footer": "{{date}} 확인. {{downloadUrl}}를 통해 공유됨"
+    },
+    "reporting": {
+      "confirmed": "다른 보도로 확인됨",
+      "partly": "다른 보도로 일부 확인됨",
+      "contradicted": "다른 보도와 상충됨",
+      "onlyHere": "이 사이트만 보도함"
     }
   },
   "consent": {

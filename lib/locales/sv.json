@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Stöds av källor",
-      "disputed": "Källorna går isär",
+      "supported": "Rapporterad på andra håll",
+      "disputed": "Motsagd på andra håll",
       "unsupported": "Inget stöd hittades",
-      "unverifiable": "Kunde inte bekräftas",
+      "unverifiable": "Bara på den här sajten",
       "unknown": "Oklart"
     },
     "collapseA11y": "Dölj den här faktagranskningen",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} betygsatte den {{rating}}",
       "ratedSaid": "{{organisation}} betygsatte den {{rating}}: “{{summary}}”",
       "footer": "Kontrollerad {{date}}. Delad via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Bekräftad av annan rapportering",
+      "partly": "Delvis bekräftad av annan rapportering",
+      "contradicted": "Motsagd av annan rapportering",
+      "onlyHere": "Bara den här sajten rapporterar det"
     }
   },
   "sources": {

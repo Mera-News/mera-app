@@ -441,10 +441,10 @@
       }
     },
     "assessment": {
-      "supported": "Mbështetur nga burimet",
-      "disputed": "Burimet nuk pajtohen",
+      "supported": "Raportuar gjetkë",
+      "disputed": "Kundërshtuar gjetkë",
       "unsupported": "Nuk u gjet mbështetje",
-      "unverifiable": "Nuk u konfirmua",
+      "unverifiable": "Vetëm në këtë sit",
       "unknown": "E paqartë"
     },
     "collapseA11y": "Fshih këtë verifikim fakti",
@@ -474,6 +474,12 @@
       "rated": "{{organisation}} e vlerësoi {{rating}}",
       "ratedSaid": "{{organisation}} e vlerësoi {{rating}}: “{{summary}}”",
       "footer": "Kontrolluar më {{date}}. Ndarë përmes {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Konfirmuar nga raportime të tjera",
+      "partly": "Konfirmuar pjesërisht nga raportime të tjera",
+      "contradicted": "Kundërshtuar nga raportime të tjera",
+      "onlyHere": "Vetëm ky sit e raporton"
     }
   },
   "sources": {

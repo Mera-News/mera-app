@@ -1822,10 +1822,10 @@
       }
     },
     "assessment": {
-      "supported": "Poparty źródłami",
-      "disputed": "Źródła się nie zgadzają",
+      "supported": "Podawane też gdzie indziej",
+      "disputed": "Zaprzeczane gdzie indziej",
       "unsupported": "Nie znaleziono poparcia",
-      "unverifiable": "Nie udało się potwierdzić",
+      "unverifiable": "Tylko na tym serwisie",
       "unknown": "Niejasne"
     },
     "dashboard": {
@@ -1894,6 +1894,12 @@
       "rated": "Ocena {{organisation}}: {{rating}}",
       "ratedSaid": "Ocena {{organisation}}: {{rating}}. „{{summary}}”",
       "footer": "Sprawdzono {{date}}. Udostępniono przez {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Potwierdzone przez inne źródła",
+      "partly": "Częściowo potwierdzone przez inne źródła",
+      "contradicted": "Zaprzeczone przez inne źródła",
+      "onlyHere": "Tylko ten serwis to podaje"
     }
   },
   "consent": {

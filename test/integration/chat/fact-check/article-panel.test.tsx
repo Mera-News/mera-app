@@ -61,7 +61,7 @@ describe('the article fact-check card', () => {
     expect(panel.getByText('What Mera found')).toBeTruthy();
     expect(panel.getByText('AI-generated')).toBeTruthy();
     expect(panel.getByText('Claims checked')).toBeTruthy();
-    expect(within(panel.getByTestId('fact-check-0-claim-1')).getByText('Backed by sources')).toBeTruthy();
+    expect(within(panel.getByTestId('fact-check-0-claim-1')).getByText('Reported elsewhere')).toBeTruthy();
 
     expect(panel.getByText('5 sources')).toBeTruthy();
     expect(panel.getByText('thefederal.com')).toBeTruthy();
@@ -69,6 +69,20 @@ describe('the article fact-check card', () => {
     expect(panel.queryByText(/SUMMARY:/)).toBeNull();
     await fireEvent.press(panel.getByText('Show 2 more'));
     expect(panel.getByText('youtube.com')).toBeTruthy();
+  });
+
+  it('leads with what other reporting says when the claims carry labels, and says nothing on an older prose row', async () => {
+    await seed(published({ verdict: 'supported' }));
+    const panel = await renderPanel();
+    await waitFor(() => expect(panel.getByTestId('fact-check-0-result')).toBeTruthy());
+    expect(within(panel.getByTestId('fact-check-0-reporting')).getByText('Confirmed by other reporting')).toBeTruthy();
+    expect(within(panel.getByTestId('fact-check-0-claim-0')).getByText('Only on this site')).toBeTruthy();
+    panel.unmount();
+
+    await seed(published({ verdict: 'supported', claims: [{ claim: 'Leaders were detained.', assessment: 'Reuters reports it.' }] }));
+    const old = await renderPanel();
+    await waitFor(() => expect(old.getByTestId('fact-check-0-result')).toBeTruthy());
+    expect(old.queryByTestId('fact-check-0-reporting')).toBeNull();
   });
 
   it('shares the whole check as plain text, headline first and the footer last', async () => {
@@ -84,7 +98,7 @@ describe('the article fact-check card', () => {
     const sections = message.split('\n\n');
     expect(sections[0]).toMatch(/^Unmasking CJP\nOrganiser, Oct 24, 2026\nhttps:\/\/organiser\.org\/story\?/);
     expect(sections[1]).toBe('Fact checks\nFACTLY rated it Misleading: “An unrelated video from Bhopal.”\nhttps://factly.in/a');
-    expect(sections[2]).toBe("Claims checked\n1. The CJP was founded in May 2026. Couldn't confirm\n2. Leaders were detained. Backed by sources");
+    expect(sections[2]).toBe("Claims checked\n1. The CJP was founded in May 2026. Only on this site\n2. Leaders were detained. Reported elsewhere");
     expect(sections[3]).toMatch(/^Mera's AI summary \(written by AI, can be wrong\)\n/);
     expect(sections[4].split('\n')).toHaveLength(6);
     expect(sections[5]).toMatch(/^Checked .+\. Shared via https?:\/\//);

@@ -1728,10 +1728,10 @@
       }
     },
     "assessment": {
-      "supported": "Von Quellen gestützt",
-      "disputed": "Quellen sind nicht einig",
+      "supported": "Anderswo berichtet",
+      "disputed": "Anderswo widersprochen",
       "unsupported": "Keine Unterstützung gefunden",
-      "unverifiable": "Konnte nicht bestätigt werden",
+      "unverifiable": "Nur auf dieser Seite",
       "unknown": "Unklar"
     },
     "dashboard": {
@@ -1798,6 +1798,12 @@
       "rated": "Bewertung von {{organisation}}: {{rating}}",
       "ratedSaid": "Bewertung von {{organisation}}: {{rating}}. „{{summary}}“",
       "footer": "Geprüft am {{date}}. Geteilt über {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Von anderen Berichten bestätigt",
+      "partly": "Teilweise von anderen Berichten bestätigt",
+      "contradicted": "Von anderen Berichten widerlegt",
+      "onlyHere": "Nur diese Seite berichtet darüber"
     }
   },
   "consent": {

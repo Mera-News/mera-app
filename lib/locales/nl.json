@@ -1728,10 +1728,10 @@
       }
     },
     "assessment": {
-      "supported": "Ondersteund door bronnen",
-      "disputed": "Bronnen zijn het oneens",
+      "supported": "Elders gemeld",
+      "disputed": "Elders tegengesproken",
       "unsupported": "Geen steun gevonden",
-      "unverifiable": "Kon niet bevestigen",
+      "unverifiable": "Alleen op deze site",
       "unknown": "Onduidelijk"
     },
     "dashboard": {
@@ -1798,6 +1798,12 @@
       "rated": "Oordeel van {{organisation}}: {{rating}}",
       "ratedSaid": "Oordeel van {{organisation}}: {{rating}}. “{{summary}}”",
       "footer": "Gecheckt op {{date}}. Gedeeld via {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Bevestigd door andere berichtgeving",
+      "partly": "Deels bevestigd door andere berichtgeving",
+      "contradicted": "Tegengesproken door andere berichtgeving",
+      "onlyHere": "Alleen deze site meldt dit"
     }
   },
   "consent": {

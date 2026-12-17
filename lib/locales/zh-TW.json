@@ -1704,10 +1704,10 @@
       }
     },
     "assessment": {
-      "supported": "受來源支持",
-      "disputed": "來源有分歧",
+      "supported": "其他地方也有報導",
+      "disputed": "其他地方有相反的報導",
       "unsupported": "未找到支持",
-      "unverifiable": "無法確認",
+      "unverifiable": "只有這個網站有此說法",
       "unknown": "不確定"
     },
     "dashboard": {
@@ -1773,6 +1773,12 @@
       "rated": "{{organisation}} 的評等：{{rating}}",
       "ratedSaid": "{{organisation}} 的評等：{{rating}}。「{{summary}}」",
       "footer": "於 {{date}} 查核。分享自 {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "其他報導也證實",
+      "partly": "其他報導部分證實",
+      "contradicted": "其他報導與此說法相反",
+      "onlyHere": "只有這個網站有報導"
     }
   },
   "consent": {

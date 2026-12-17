@@ -489,10 +489,10 @@
       }
     },
     "assessment": {
-      "supported": "Patvirtinta šaltiniais",
-      "disputed": "Šaltiniai nesutampa",
+      "supported": "Kitur paskelbta",
+      "disputed": "Kitur prieštaraujama",
       "unsupported": "Paramos nerasta",
-      "unverifiable": "Nepavyko patvirtinti",
+      "unverifiable": "Tik šioje svetainėje",
       "unknown": "Neaiški"
     },
     "collapseA11y": "Paslėpti šią faktų patikrą",
@@ -524,6 +524,12 @@
       "rated": "{{organisation}} įvertino kaip {{rating}}",
       "ratedSaid": "{{organisation}} įvertino kaip {{rating}}: „{{summary}}“",
       "footer": "Patikrinta {{date}}. Bendrinta per {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Patvirtinta kitais pranešimais",
+      "partly": "Iš dalies patvirtinta kitais pranešimais",
+      "contradicted": "Prieštarauja kitiems pranešimams",
+      "onlyHere": "Tik šioje svetainėje"
     }
   },
   "sources": {

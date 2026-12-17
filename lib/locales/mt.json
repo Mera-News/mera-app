@@ -513,10 +513,10 @@
       }
     },
     "assessment": {
-      "supported": "Appoġġjata mis-sorsi",
-      "disputed": "Is-sorsi ma jaqblux",
+      "supported": "Irrapportat f'postijiet oħra",
+      "disputed": "Ikkontradett f'postijiet oħra",
       "unsupported": "Ma nstab l-ebda appoġġ",
-      "unverifiable": "Ma setgħetx tiġi kkonfermata",
+      "unverifiable": "Biss fuq dan is-sit",
       "unknown": "Mhux ċar"
     },
     "collapseA11y": "Aħbi din il-verifika tal-fatti",
@@ -549,6 +549,12 @@
       "rated": "{{organisation}} iggradaha {{rating}}",
       "ratedSaid": "{{organisation}} iggradaha {{rating}}: “{{summary}}”",
       "footer": "Ivverifikat {{date}}. Ikkondiviż permezz ta' {{downloadUrl}}"
+    },
+    "reporting": {
+      "confirmed": "Ikkonfermat minn rapporti oħra",
+      "partly": "Parzjalment ikkonfermat minn rapporti oħra",
+      "contradicted": "Ikkontradett minn rapporti oħra",
+      "onlyHere": "Dan is-sit biss jirrapporta dan"
     }
   },
   "sources": {
