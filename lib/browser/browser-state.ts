@@ -119,6 +119,28 @@ export async function deleteAllSiteData(): Promise<void> {
   await clearResume();
 }
 
+/** Every site with a cookie choice or kept data (Settings > Browser's site list). */
+export async function listBrowserSites(): Promise<{ siteKey: string; mode: CookieMode | null; kept: boolean }[]> {
+  const [modes, kept] = await Promise.all([loadSiteModes(), loadKeptSites()]);
+  return [...new Set([...Object.keys(modes), ...Object.keys(kept)])]
+    .sort()
+    .map((siteKey) => ({ siteKey, mode: modes[siteKey] ?? null, kept: siteKey in kept }));
+}
+
+/**
+ * One site's twin of `deleteAllSiteData`: its data, its cookie choice and its kept entry. A
+ * still-starred publication's site is kept again on its next open (`containerFor`).
+ */
+export async function forgetSite(siteKey: string): Promise<void> {
+  await browser()?.wipeSite(siteKey);
+  await saveSiteMode(siteKey, null);
+  const kept = await loadKeptSites();
+  if (siteKey in kept) {
+    const { [siteKey]: _gone, ...rest } = kept;
+    await saveKeptSites(rest);
+  }
+}
+
 export const RESUME_MAX_AGE_MS = 30 * 60 * 1000;
 
 /**

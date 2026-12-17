@@ -4,7 +4,7 @@ import { ScrollView } from '@/components/ui/scroll-view';
 import { Pressable } from '@/components/ui/pressable';
 import { Switch } from '@/components/ui/switch';
 import { Text } from '@/components/ui/text';
-import { deleteAllSiteData } from '@/lib/browser/browser-state';
+import { deleteAllSiteData, forgetSite, listBrowserSites } from '@/lib/browser/browser-state';
 import type { CookieMode, ProtectionName } from '@/lib/browser/site-keep';
 import { showDialog } from '@/lib/dialog';
 import logger from '@/lib/logger';
@@ -19,8 +19,8 @@ import { ProcessingMode } from '@/lib/generated/graphql-types';
 import { useMeraProtocolStore } from '@/lib/stores/mera-protocol-store';
 import { MaterialIcons } from '@expo/vector-icons';
 import { capabilities } from 'mera-news-browser';
-import { router, type Href } from 'expo-router';
-import React from 'react';
+import { router, useFocusEffect, type Href } from 'expo-router';
+import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -39,7 +39,9 @@ const PROTECTION_ROWS = [
   { name: 'httpsUpgrade', key: 'browser.settings.protectHttps', iosOnly: true },
 ] as const satisfies readonly { name: ProtectionName; key: string; iosOnly?: boolean }[];
 
-/** Settings > Browser: the cookie banner default, what Mera keeps, and Delete all site data. */
+type Site = Awaited<ReturnType<typeof listBrowserSites>>[number];
+
+/** Settings > Browser: the cookie banner default, what Mera keeps, the sites with a cookie choice or kept data, and Delete all site data. */
 const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const { t } = useTranslation();
   const colors = useColors();
@@ -62,6 +64,30 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   const choiceStyle = { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingHorizontal: 16, paddingVertical: 12 } as const;
   const choiceText = { flex: 1, color: colors.ink, fontSize: 16, lineHeight: 22 } as const;
 
+  const [sites, setSites] = useState<readonly Site[]>([]);
+  const loadSites = useCallback(() => {
+    void listBrowserSites().then(setSites, () => setSites([]));
+  }, []);
+  useFocusEffect(loadSites);
+
+  const onDeleteSite = async (site: string) => {
+    const ok = await showDialog({
+      title: t('browser.menu.deleteSiteTitle'),
+      body: t('browser.menu.deleteSiteBody', { site }),
+      confirmLabel: t('browser.settings.delete'),
+      cancelLabel: t('browser.settings.cancel'),
+      destructive: true,
+    });
+    if (!ok) return;
+    try {
+      await forgetSite(site);
+      toastManager.showInfo(t('browser.menu.siteDataDeleted'));
+    } catch (err) {
+      logger.captureException(err, { tags: { screen: 'browser-settings' } });
+    }
+    loadSites();
+  };
+
   const onDeleteAll = async () => {
     const ok = await showDialog({
       title: t('browser.settings.deleteAll'),
@@ -73,6 +99,7 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     if (!ok) return;
     try {
       await deleteAllSiteData();
+      setSites([]);
       toastManager.showInfo(t('browser.settings.deleteAllDone'));
     } catch (err) {
       logger.captureException(err, { tags: { screen: 'browser-settings' } });
@@ -173,6 +200,29 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           <View style={{ marginTop: 12, marginBottom: 12 }}>
             <Help>{t(capabilities().siteContainers ? 'browser.settings.keepNote' : 'browser.menu.shared')}</Help>
           </View>
+          {sites.length > 0 ? (
+            <>
+              <GroupLabel>{t('browser.settings.sitesTitle')}</GroupLabel>
+              <Group>
+                {sites.map(({ siteKey, mode, kept }) => (
+                  <Row
+                    key={siteKey}
+                    testID={`browser-site-${siteKey}`}
+                    // The site key as stored (eTLD+1): a name, never translated.
+                    title={siteKey}
+                    subtitle={
+                      [mode ? t(MODE_KEYS[mode]) : null, kept && capabilities().siteContainers ? t('browser.settings.siteKept') : null]
+                        .filter(Boolean)
+                        .join(' · ') || undefined
+                    }
+                    trailing={<MaterialIcons name="delete-outline" size={22} color={colors.ink2} />}
+                    hideChevron
+                    onPress={() => void onDeleteSite(siteKey)}
+                  />
+                ))}
+              </Group>
+            </>
+          ) : null}
           <Group>
             <Row
               testID="browser-delete-all"
