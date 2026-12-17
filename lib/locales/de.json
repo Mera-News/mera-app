@@ -1580,7 +1580,6 @@
     "addFact": "Fakt hinzufügen",
     "page": {
       "edit": "Bearbeiten",
-      "howMuch": "Wie viel er zählt",
       "impactfulEmpty": "In den letzten 48 Stunden gibt es noch keine Geschichten zu diesem Fakt.",
       "impactfulHint": "Geschichten, die Mera wegen dieses Fakts für dich ausgewählt hat.",
       "menuA11y": "Diesen Fakt bearbeiten oder löschen",
@@ -1608,7 +1607,8 @@
       "discardedEmpty": "Für diesen Fakt wurde bisher nichts aus deinem Feed rausgelassen.",
       "deleteTopicA11y": "{{topic}} löschen",
       "deleteTopicTitle": "Thema löschen?",
-      "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen."
+      "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen.",
+      "feedLevel": "Feed-Ebene"
     }
   },
   "optimisationPlan": {
@@ -1895,7 +1895,7 @@
           },
           "importance": {
             "headline": "Einige Fakten sind wichtiger als andere",
-            "body": "Öffne im Tab Du deine Fakten und tippe auf alles, was Mera über dich weiß, um zu ändern, wie stark es zählt, es umzuformulieren oder zu entfernen. Etwas herunterzustufen ist sanfter als Löschen und meist der bessere erste Schritt.",
+            "body": "Öffne im Tab Du deine Fakten und tippe auf alles, was Mera über dich weiß, um die Feed-Ebene festzulegen, es umzuformulieren oder zu entfernen. Etwas herunterzustufen ist sanfter als Löschen und meist der bessere erste Schritt.",
             "ask": "Wie ändere ich, wie wichtig einer meiner Fakten ist?"
           },
           "your-profile": {

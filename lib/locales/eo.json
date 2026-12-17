@@ -1809,7 +1809,6 @@
     "addFact": "Aldoni faktoon",
     "page": {
       "edit": "Redakti",
-      "howMuch": "Kiom ĝi pezas",
       "impactfulEmpty": "Ankoraŭ neniuj rakontoj por ĉi tiu fakto en la lastaj 48 horoj.",
       "impactfulHint": "Rakontoj, kiujn Mera elektis por vi pro ĉi tiu fakto.",
       "menuA11y": "Redakti aŭ forigi ĉi tiun faktoon",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Ankoraŭ nenio lasita ekster via fluo por ĉi tiu fakto.",
       "deleteTopicA11y": "Forigi {{topic}}",
       "deleteTopicTitle": "Ĉu forigi temon?",
-      "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de."
+      "deleteTopicBody": "Mera ĉesas uzi ĝin por ĉi tiu fakto kaj ne sugestos ĝin denove. Vi povas revenigi ĝin el Montru malpli de.",
+      "feedLevel": "Nivelo de fluo"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Kelkaj faktoj gravas pli ol aliaj",
-            "body": "En la langeto Vi, malfermu viajn faktojn kaj tuŝu ion, kion Mera scias pri vi, por pliigi aŭ malpliigi ĝian gravecon, reformuli ĝin aŭ forigi ĝin. Malakcepti estas pli milda ol forigi, kaj ofte estas la pli bona unua paŝo.",
+            "body": "En la langeto Vi, malfermu viajn faktojn kaj tuŝu ion, kion Mera scias pri vi, por agordi ĝian nivelon de fluo, reformuli ĝin aŭ forigi ĝin. Malakcepti estas pli milda ol forigi, kaj ofte estas la pli bona unua paŝo.",
             "ask": "Kiel mi ŝanĝas, kiom grava estas unu el miaj faktoj?"
           },
           "your-profile": {

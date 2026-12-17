@@ -1556,7 +1556,6 @@
     "addFact": "Tambah fakta",
     "page": {
       "edit": "Ubah",
-      "howMuch": "Seberapa besar pengaruhnya",
       "impactfulEmpty": "Belum ada cerita untuk fakta ini dalam 48 jam terakhir.",
       "impactfulHint": "Cerita yang Mera pilih untuk Anda karena fakta ini.",
       "menuA11y": "Ubah atau hapus fakta ini",
@@ -1584,7 +1583,8 @@
       "discardedEmpty": "Belum ada yang disingkirkan dari feed Anda untuk fakta ini.",
       "deleteTopicA11y": "Hapus {{topic}}",
       "deleteTopicTitle": "Hapus topik?",
-      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit."
+      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan menyarankannya lagi. Anda bisa mengembalikannya dari Tampilkan lebih sedikit.",
+      "feedLevel": "Tingkat umpan"
     }
   },
   "optimisationPlan": {
@@ -1870,7 +1870,7 @@
           },
           "importance": {
             "headline": "Beberapa fakta lebih penting dari yang lain",
-            "body": "Di tab Anda, buka fakta Anda dan ketuk apa pun yang Mera ketahui tentang Anda untuk menaikkan atau menurunkan bobotnya, menulis ulang, atau menghapusnya. Menurunkan bobot lebih lembut daripada menghapus, dan biasanya langkah pertama yang lebih baik.",
+            "body": "Di tab Anda, buka fakta Anda dan ketuk apa pun yang Mera ketahui tentang Anda untuk mengatur tingkat umpannya, menulis ulang, atau menghapusnya. Menurunkan bobot lebih lembut daripada menghapus, dan biasanya langkah pertama yang lebih baik.",
             "ask": "Bagaimana cara saya mengubah seberapa penting salah satu fakta saya?"
           },
           "your-profile": {

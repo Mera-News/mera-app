@@ -1809,7 +1809,6 @@
     "addFact": "Tény hozzáadása",
     "page": {
       "edit": "Szerkesztés",
-      "howMuch": "Mennyit számít",
       "impactfulEmpty": "Az elmúlt 48 órában még nincs cikk ehhez a tényhez.",
       "impactfulHint": "Azok a cikkek, amelyeket a Mera ennek a ténynek a miatt választott ki neked.",
       "menuA11y": "Tény szerkesztése vagy törlése",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Ehhez a ténnyel még nincs kihagyott cikk a hírfolyamodból.",
       "deleteTopicA11y": "{{topic}} törlése",
       "deleteTopicTitle": "Törlöd a témát?",
-      "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod."
+      "deleteTopicBody": "A Mera többé nem használja ehhez a tényhez, és nem javasolja újra. A Kevesebb ebből listából visszahozhatod.",
+      "feedLevel": "Hírfolyam szintje"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Egyes tények fontosabbak másoknál",
-            "body": "A Te fülön nyisd meg a tényeidet, és koppints arra, amit a Mera rólad tud, ha növelni, csökkenteni, átfogalmazni vagy eltávolítani szeretnéd. Egy tétel lejjebb állítása szelídebb, mint a törlése, és általában ez a jobb első lépés.",
+            "body": "A Te fülön nyisd meg a tényeidet, és koppints arra, amit a Mera rólad tud, ha a Hírfolyam szintjét beállítani, átfogalmazni vagy eltávolítani szeretnéd. Egy tétel lejjebb állítása szelídebb, mint a törlése, és általában ez a jobb első lépés.",
             "ask": "Hogyan változtathatom meg, mennyire fontos az egyik tényem?"
           },
           "your-profile": {

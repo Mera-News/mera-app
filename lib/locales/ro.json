@@ -1856,7 +1856,6 @@
     "addFact": "Adaugă un fapt",
     "page": {
       "edit": "Editează",
-      "howMuch": "Cât contează",
       "impactfulEmpty": "Încă nu există știri pentru acest fapt în ultimele 48 de ore.",
       "impactfulHint": "Știri alese de Mera pentru tine din cauza acestui fapt.",
       "menuA11y": "Editează sau șterge acest fapt",
@@ -1886,7 +1885,8 @@
       "discardedEmpty": "Nimic lăsat afară din flux pentru acest fapt încă.",
       "deleteTopicA11y": "Șterge {{topic}}",
       "deleteTopicTitle": "Ștergi subiectul?",
-      "deleteTopicBody": "Mera nu-l mai folosește pentru acest fapt și nu-l va mai sugera. Îl poți readuce din Arată mai puțin din."
+      "deleteTopicBody": "Mera nu-l mai folosește pentru acest fapt și nu-l va mai sugera. Îl poți readuce din Arată mai puțin din.",
+      "feedLevel": "Nivel flux"
     }
   },
   "optimisationPlan": {
@@ -2061,7 +2061,7 @@
           },
           "importance": {
             "headline": "Unele fapte contează mai mult decât altele",
-            "body": "În fila Tu, deschide faptele tale și atinge orice știe Mera despre tine ca să crești sau să scazi cât contează, să le reformulezi sau să le ștergi. Dezactivarea este mai blândă decât ștergerea și, de obicei, este mai bună prima mutare.",
+            "body": "În fila Tu, deschide faptele tale și atinge orice știe Mera despre tine ca să setezi nivelul flux, să le reformulezi sau să le ștergi. Dezactivarea este mai blândă decât ștergerea și, de obicei, este mai bună prima mutare.",
             "ask": "Cum schimb cât de important este unul dintre faptele mele?"
           },
           "your-profile": {

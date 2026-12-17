@@ -1588,7 +1588,6 @@
     "addFact": "Adicionar um fato",
     "page": {
       "edit": "Editar",
-      "howMuch": "Quanto isso pesa",
       "impactfulEmpty": "Nenhuma história deste fato nas últimas 48 horas ainda.",
       "impactfulHint": "Histórias que a Mera escolheu para você por causa deste fato.",
       "menuA11y": "Editar ou apagar este fato",
@@ -1616,7 +1615,8 @@
       "discardedEmpty": "Nada foi deixado fora do seu feed para este fato ainda.",
       "deleteTopicA11y": "Excluir {{topic}}",
       "deleteTopicTitle": "Excluir tema?",
-      "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de."
+      "deleteTopicBody": "A Mera deixa de usá-lo para este fato e não vai sugeri-lo de novo. Pode trazê-lo de volta em Mostrar menos de.",
+      "feedLevel": "Nível do feed"
     }
   },
   "optimisationPlan": {
@@ -1903,7 +1903,7 @@
           },
           "importance": {
             "headline": "Alguns fatos importam mais que outros",
-            "body": "Na aba Você, abra seus fatos e toque em qualquer coisa que o Mera sabe sobre você para aumentar ou diminuir o peso dela, reescrever ou remover. Diminuir é mais suave que apagar, e geralmente é a melhor primeira opção.",
+            "body": "Na aba Você, abra seus fatos e toque em qualquer coisa que o Mera sabe sobre você para definir o nível do feed dela, reescrever ou remover. Diminuir é mais suave que apagar, e geralmente é a melhor primeira opção.",
             "ask": "Como mudo o quanto um fato meu importa?"
           },
           "your-profile": {

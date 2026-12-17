@@ -1809,7 +1809,6 @@
     "addFact": "Tilføj et faktum",
     "page": {
       "edit": "Rediger",
-      "howMuch": "Hvor meget det betyder",
       "impactfulEmpty": "Ingen historier om dette faktum de sidste 48 timer endnu.",
       "impactfulHint": "Historier Mera har valgt til dig på grund af dette faktum.",
       "menuA11y": "Rediger eller slet dette faktum",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Intet er holdt ude af dit feed for dette faktum endnu.",
       "deleteTopicA11y": "Slet {{topic}}",
       "deleteTopicTitle": "Slet emne?",
-      "deleteTopicBody": "Mera holder op med at bruge det for dette faktum og foreslår det ikke igen. Du kan hente det tilbage under Vis mindre af."
+      "deleteTopicBody": "Mera holder op med at bruge det for dette faktum og foreslår det ikke igen. Du kan hente det tilbage under Vis mindre af.",
+      "feedLevel": "Feed-niveau"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Nogle fakta betyder mere end andre",
-            "body": "Åbn dine fakta under fanen Du, og tryk på det, Mera ved om dig, for at øge eller sænke, hvor meget det vægter, skrive det om eller fjerne det. At nedtone noget er mildere end at slette det, og er som regel det bedste første skridt.",
+            "body": "Åbn dine fakta under fanen Du, og tryk på det, Mera ved om dig, for at indstille dets Feed-niveau, skrive det om eller fjerne det. At nedtone noget er mildere end at slette det, og er som regel det bedste første skridt.",
             "ask": "Hvordan ændrer jeg, hvor vigtigt et af mine fakta er?"
           },
           "your-profile": {

@@ -1588,7 +1588,6 @@
     "addFact": "Aggiungi un fatto",
     "page": {
       "edit": "Modifica",
-      "howMuch": "Quanto conta",
       "impactfulEmpty": "Nessuna storia per questo fatto nelle ultime 48 ore per ora.",
       "impactfulHint": "Storie che Mera ha scelto per te grazie a questo fatto.",
       "menuA11y": "Modifica o elimina questo fatto",
@@ -1616,7 +1615,8 @@
       "discardedEmpty": "Per ora nulla è stato lasciato fuori dal tuo feed per questo fatto.",
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Eliminare l'argomento?",
-      "deleteTopicBody": "Mera smette di usarlo per questo fatto e non lo suggerirà più. Si può ripristinare da Mostra meno di."
+      "deleteTopicBody": "Mera smette di usarlo per questo fatto e non lo suggerirà più. Si può ripristinare da Mostra meno di.",
+      "feedLevel": "Livello del feed"
     }
   },
   "optimisationPlan": {
@@ -1903,7 +1903,7 @@
           },
           "importance": {
             "headline": "Alcuni fatti importano più di altri",
-            "body": "Nella scheda Tu, apri i tuoi fatti e tocca qualsiasi cosa Mera sappia di te per aumentare o diminuire quanto conta, riformularla o rimuoverla. Abbassarla è più delicato che eliminarla, e di solito è la prima mossa migliore.",
+            "body": "Nella scheda Tu, apri i tuoi fatti e tocca qualsiasi cosa Mera sappia di te per impostare il suo livello del feed, riformularla o rimuoverla. Abbassarla è più delicato che eliminarla, e di solito è la prima mossa migliore.",
             "ask": "Come cambio quanto importante è uno dei miei fatti?"
           },
           "your-profile": {

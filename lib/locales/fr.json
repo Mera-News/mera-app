@@ -1593,7 +1593,6 @@
     "addFact": "Ajouter un fait",
     "page": {
       "edit": "Modifier",
-      "howMuch": "Son poids dans le fil",
       "impactfulEmpty": "Aucune histoire pour ce fait dans les 48 dernières heures pour l'instant.",
       "impactfulHint": "Histoires que Mera a choisies pour vous grâce à ce fait.",
       "menuA11y": "Modifier ou supprimer ce fait",
@@ -1621,7 +1620,8 @@
       "discardedEmpty": "Rien n'a encore été écarté de votre fil pour ce fait.",
       "deleteTopicA11y": "Supprimer {{topic}}",
       "deleteTopicTitle": "Supprimer le sujet ?",
-      "deleteTopicBody": "Mera arrête de l'utiliser pour ce fait et ne le suggérera plus. Vous pouvez le rétablir depuis « Afficher moins de »."
+      "deleteTopicBody": "Mera arrête de l'utiliser pour ce fait et ne le suggérera plus. Vous pouvez le rétablir depuis « Afficher moins de ».",
+      "feedLevel": "Niveau du fil"
     }
   },
   "optimisationPlan": {
@@ -1908,7 +1908,7 @@
           },
           "importance": {
             "headline": "Certains faits comptent plus que d'autres",
-            "body": "Dans l'onglet Vous, ouvrez vos faits et touchez ce que Mera sait de vous pour augmenter ou réduire son poids, le reformuler ou le supprimer. Baisser son poids est plus doux que de le supprimer, et c'est souvent le meilleur premier réflexe.",
+            "body": "Dans l'onglet Vous, ouvrez vos faits et touchez ce que Mera sait de vous pour régler son niveau du fil, le reformuler ou le supprimer. Baisser son poids est plus doux que de le supprimer, et c'est souvent le meilleur premier réflexe.",
             "ask": "Comment je change l'importance d'un de mes faits ?"
           },
           "your-profile": {

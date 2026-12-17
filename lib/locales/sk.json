@@ -1903,7 +1903,6 @@
     "addFact": "Pridať fakt",
     "page": {
       "edit": "Upraviť",
-      "howMuch": "Ako veľmi sa počíta",
       "impactfulEmpty": "Za posledných 48 hodín zatiaľ nie sú žiadne správy k tomuto faktu.",
       "impactfulHint": "Správy, ktoré Mera pre teba vybrala kvôli tomuto faktu.",
       "menuA11y": "Upraviť alebo odstrániť tento fakt",
@@ -1935,7 +1934,8 @@
       "discardedEmpty": "Zatiaľ nič z tohto faktu nie je vynechané z prehľadu.",
       "deleteTopicA11y": "Odstrániť {{topic}}",
       "deleteTopicTitle": "Odstrániť tému?",
-      "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o."
+      "deleteTopicBody": "Mera ju pre tento fakt prestane používať a znova ju nenavrhne. Môžete ju vrátiť cez Zobraziť menej o.",
+      "feedLevel": "Úroveň kanála"
     }
   },
   "optimisationPlan": {
@@ -2112,7 +2112,7 @@
           },
           "importance": {
             "headline": "Niektoré fakty sú dôležitejšie než iné",
-            "body": "Na karte Vy otvorte svoje fakty a klepnutím na čokoľvek, čo o vás Mera vie, zvýšite alebo znížite jeho váhu, prepíšete to alebo to odstránite. Zníženie váhy je jemnejšie ako vymazanie a zvyčajne je to lepší prvý krok.",
+            "body": "Na karte Vy otvorte svoje fakty a klepnutím na čokoľvek, čo o vás Mera vie, nastavíte jeho úroveň kanála, prepíšete to alebo to odstránite. Zníženie váhy je jemnejšie ako vymazanie a zvyčajne je to lepší prvý krok.",
             "ask": "Ako zmením, aký dôležitý je jeden z mojich faktov?"
           },
           "your-profile": {

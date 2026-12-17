@@ -1903,7 +1903,6 @@
     "addFact": "Pridėti faktą",
     "page": {
       "edit": "Redaguoti",
-      "howMuch": "Kiek tai svarbu",
       "impactfulEmpty": "Per paskutines 48 valandas šiam faktui naujienų dar nėra.",
       "impactfulHint": "Naujienos, kurias Mera parinko jums dėl šio fakto.",
       "menuA11y": "Redaguoti arba ištrinti šį faktą",
@@ -1935,7 +1934,8 @@
       "discardedEmpty": "Dėl šio fakto kol kas nieko nepaslėpta nuo jūsų srauto.",
       "deleteTopicA11y": "Ištrinti: {{topic}}",
       "deleteTopicTitle": "Ištrinti temą?",
-      "deleteTopicBody": "Mera nebenaudos jos šiam faktui ir nebesiūlys jos dar kartą. Ją galite grąžinti skiltyje Rodyti mažiau apie."
+      "deleteTopicBody": "Mera nebenaudos jos šiam faktui ir nebesiūlys jos dar kartą. Ją galite grąžinti skiltyje Rodyti mažiau apie.",
+      "feedLevel": "Srauto lygis"
     }
   },
   "optimisationPlan": {
@@ -2112,7 +2112,7 @@
           },
           "importance": {
             "headline": "Kai kurie faktai svarbesni nei kiti",
-            "body": "Skirtuke Tu atidarykite savo faktus ir palieskite bet ką, ką Mera apie jus žino, kad padidintumėte ar sumažintumėte, kiek tai svarbu, perrašytumėte arba pašalintumėte. Sumažinti svarbą švelniau nei ištrinti, ir dažniausiai tai geresnis pirmas žingsnis.",
+            "body": "Skirtuke Tu atidarykite savo faktus ir palieskite bet ką, ką Mera apie jus žino, kad nustatytumėte srauto lygį, perrašytumėte arba pašalintumėte. Sumažinti svarbą švelniau nei ištrinti, ir dažniausiai tai geresnis pirmas žingsnis.",
             "ask": "Kaip pakeisti, kiek svarbus man yra vienas iš mano faktų?"
           },
           "your-profile": {

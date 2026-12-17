@@ -1809,7 +1809,6 @@
     "addFact": "Voeg 'n feit by",
     "page": {
       "edit": "Wysig",
-      "howMuch": "Hoeveel dit tel",
       "impactfulEmpty": "Nog geen stories vir hierdie feit in die afgelope 48 uur nie.",
       "impactfulHint": "Stories wat Mera vir jou gekies het vanweë hierdie feit.",
       "menuA11y": "Wysig of verwyder hierdie feit",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Niks is nog uit jou stroom gelaat vir hierdie feit nie.",
       "deleteTopicA11y": "Verwyder {{topic}}",
       "deleteTopicTitle": "Verwyder onderwerp?",
-      "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van."
+      "deleteTopicBody": "Mera hou op om dit vir hierdie feit te gebruik en sal dit nie weer voorstel nie. Jy kan dit terugbring vanaf Wys minder van.",
+      "feedLevel": "Voerlvlak"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Sommige feite is belangriker as ander",
-            "body": "Op die Jy-oortjie maak jy jou feite oop en tik op enigiets wat Mera oor jou weet om te verhoog of verlaag hoeveel dit tel, dit anders te formuleer, of dit te verwyder. Om iets af te skakel is sagter as om dit uit te vee, en gewoonlik die beter eerste stap.",
+            "body": "Op die Jy-oortjie maak jy jou feite oop en tik op enigiets wat Mera oor jou weet om die Voerlvlak daarvan te stel, dit anders te formuleer, of dit te verwyder. Om iets af te skakel is sagter as om dit uit te vee, en gewoonlik die beter eerste stap.",
             "ask": "Hoe verander ek hoe belangrik een van my feite is?"
           },
           "your-profile": {

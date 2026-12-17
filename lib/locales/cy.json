@@ -1997,7 +1997,6 @@
     "addFact": "Ychwanegwch ffaith",
     "page": {
       "edit": "Golygu",
-      "howMuch": "Faint mae'n cyfrif",
       "impactfulEmpty": "Dim straeon ar gyfer y ffaith hon yn y 48 awr diwethaf eto.",
       "impactfulHint": "Straeon mae Mera wedi'u dewis i ti oherwydd y ffaith hon.",
       "menuA11y": "Golygu neu ddileu'r ffaith hon",
@@ -2033,7 +2032,8 @@
       "discardedEmpty": "Dim byd wedi'i adael allan o dy borthiant ar gyfer y ffaith hon eto.",
       "deleteTopicA11y": "Dileu {{topic}}",
       "deleteTopicTitle": "Dileu'r pwnc?",
-      "deleteTopicBody": "Bydd Mera yn peidio â'i ddefnyddio ar gyfer y ffaith hon ac ni fydd yn ei awgrymu eto. Gallwch ei gael yn ôl o Dangos llai o."
+      "deleteTopicBody": "Bydd Mera yn peidio â'i ddefnyddio ar gyfer y ffaith hon ac ni fydd yn ei awgrymu eto. Gallwch ei gael yn ôl o Dangos llai o.",
+      "feedLevel": "Lefel y porthiant"
     }
   },
   "optimisationPlan": {
@@ -2214,7 +2214,7 @@
           },
           "importance": {
             "headline": "Mae rhai ffeithiau yn bwysicach nag eraill",
-            "body": "Ar y tab Chi, agorwch eich ffeithiau a thapiwch unrhyw beth mae Mera yn ei wybod amdanoch i godi neu ostwng faint mae'n cyfrif, ei ailysgrifennu, neu ei dynnu. Mae diffodd rhywbeth yn fwy tyner na'i ddileu, ac fel arfer dyna'r cam cyntaf gorau.",
+            "body": "Ar y tab Chi, agorwch eich ffeithiau a thapiwch unrhyw beth mae Mera yn ei wybod amdanoch i osod lefel y porthiant, ei ailysgrifennu, neu ei dynnu. Mae diffodd rhywbeth yn fwy tyner na'i ddileu, ac fel arfer dyna'r cam cyntaf gorau.",
             "ask": "Sut ydw i'n newid pa mor bwysig yw un o fy ffeithiau?"
           },
           "your-profile": {

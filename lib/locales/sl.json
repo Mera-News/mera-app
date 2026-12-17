@@ -1903,7 +1903,6 @@
     "addFact": "Dodaj dejstvo",
     "page": {
       "edit": "Uredi",
-      "howMuch": "Koliko šteje",
       "impactfulEmpty": "Za to dejstvo v zadnjih 48 urah še ni zgodb.",
       "impactfulHint": "Zgodbe, ki jih je Mera izbrala za vas zaradi tega dejstva.",
       "menuA11y": "Uredi ali izbriši to dejstvo",
@@ -1935,7 +1934,8 @@
       "discardedEmpty": "Za to dejstvo še ni nič izpuščenega iz vašega vira.",
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrišem temo?",
-      "deleteTopicBody": "Mera je ne bo več uporabljala za to dejstvo in je ne bo več predlagala. Vrnete jo lahko prek Prikaži manj o."
+      "deleteTopicBody": "Mera je ne bo več uporabljala za to dejstvo in je ne bo več predlagala. Vrnete jo lahko prek Prikaži manj o.",
+      "feedLevel": "Raven v viru"
     }
   },
   "optimisationPlan": {
@@ -2112,7 +2112,7 @@
           },
           "importance": {
             "headline": "Nekatera dejstva so pomembnejša od drugih",
-            "body": "Na zavihku Vi odprite svoja dejstva in tapnite katero koli, ki ga Mera o vas ve, da povečate ali zmanjšate njegovo težo, ga preoblikujete ali odstranite. Zmanjšanje je nežnejše kot brisanje, in ponavadi je to boljši prvi korak.",
+            "body": "Na zavihku Vi odprite svoja dejstva in tapnite katero koli, ki ga Mera o vas ve, da nastavite njegovo raven v viru, ga preoblikujete ali odstranite. Zmanjšanje je nežnejše kot brisanje, in ponavadi je to boljši prvi korak.",
             "ask": "Kako spremenim, kako pomembno je eno od mojih dejstev?"
           },
           "your-profile": {

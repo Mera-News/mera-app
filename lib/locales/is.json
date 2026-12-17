@@ -1809,7 +1809,6 @@
     "addFact": "Bæta við staðreynd",
     "page": {
       "edit": "Breyta",
-      "howMuch": "Hversu mikið hún vegur",
       "impactfulEmpty": "Engar fréttir um þessa staðreynd síðustu 48 klukkustundir enn sem komið er.",
       "impactfulHint": "Fréttir sem Mera valdi fyrir þig vegna þessarar staðreyndar.",
       "menuA11y": "Breyta eða eyða þessari staðreynd",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Ekkert hefur verið sleppt úr straumnum þínum fyrir þessa staðreynd enn sem komið er.",
       "deleteTopicA11y": "Eyða {{topic}}",
       "deleteTopicTitle": "Eyða efni?",
-      "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af."
+      "deleteTopicBody": "Mera hættir að nota það fyrir þessa staðreynd og stingur ekki upp á því aftur. Þú getur sótt það aftur undir Sýna minna af.",
+      "feedLevel": "Stig straums"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Sumar staðreyndir skipta meira máli en aðrar",
-            "body": "Á flipanum Þú opnar þú staðreyndirnar þínar og pikkar á það sem Mera veit um þig til að hækka eða lækka vægi þess, orða það upp á nýtt eða fjarlægja það. Að lækka vægi er mildara en að eyða, og oftast betra fyrsta skref.",
+            "body": "Á flipanum Þú opnar þú staðreyndirnar þínar og pikkar á það sem Mera veit um þig til að stilla stig straums þess, orða það upp á nýtt eða fjarlægja það. Að lækka vægi er mildara en að eyða, og oftast betra fyrsta skref.",
             "ask": "Hvernig breyti ég því hversu mikilvæg ein af staðreyndunum mínum er?"
           },
           "your-profile": {

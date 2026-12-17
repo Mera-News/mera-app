@@ -1950,7 +1950,6 @@
     "addFact": "Żid fatt",
     "page": {
       "edit": "Editja",
-      "howMuch": "Kemm jgħodd",
       "impactfulEmpty": "Għadu ma hemm l-ebda storja għal dan il-fatt fl-aħħar 48 siegħa.",
       "impactfulHint": "Stejjer li Mera għażlet għalik minħabba dan il-fatt.",
       "menuA11y": "Editja jew ħassar dan il-fatt",
@@ -1984,7 +1983,8 @@
       "discardedEmpty": "Għadu ma hemm xejn maħrġ mill-feed tiegħek għal dan il-fatt.",
       "deleteTopicA11y": "Ħassar {{topic}}",
       "deleteTopicTitle": "Titħassar is-suġġett?",
-      "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn."
+      "deleteTopicBody": "Mera tieqaf tużaha għal dan il-fatt u ma tissuġġerixxihiex mill-ġdid. Tista' terġa' tiġi minn Uri inqas minn.",
+      "feedLevel": "Livell tal-feed"
     }
   },
   "optimisationPlan": {
@@ -2163,7 +2163,7 @@
           },
           "importance": {
             "headline": "Xi fatti huma aktar importanti minn oħrajn",
-            "body": "Fit-tab You, iftaħ il-fatti tiegħek u ittappja kwalunkwe ħaġa li Mera taf dwarek biex tgħolli jew tbaxxi kemm tgħodd, tikteb-ha mill-ġdid, jew tneħħiha. Tnaqqas l-importanza ta' xi ħaġa huwa aktar ġentili milli tħassarha, u normalment huwa l-ewwel pass aħjar.",
+            "body": "Fit-tab You, iftaħ il-fatti tiegħek u ittappja kwalunkwe ħaġa li Mera taf dwarek biex tissettja l-Livell tal-feed tagħha, tikteb-ha mill-ġdid, jew tneħħiha. Tnaqqas l-importanza ta' xi ħaġa huwa aktar ġentili milli tħassarha, u normalment huwa l-ewwel pass aħjar.",
             "ask": "Kif nibdel kemm hu importanti wieħed mill-fatti tiegħi?"
           },
           "your-profile": {

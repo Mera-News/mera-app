@@ -1856,7 +1856,6 @@
     "addFact": "Pievienot faktu",
     "page": {
       "edit": "Rediģēt",
-      "howMuch": "Cik daudz tas sver",
       "impactfulEmpty": "Pēdējo 48 stundu laikā šim faktam vēl nav stāstu.",
       "impactfulHint": "Stāsti, ko Mera izvēlējās tev šī fakta dēļ.",
       "menuA11y": "Rediģēt vai dzēst šo faktu",
@@ -1886,7 +1885,8 @@
       "discardedEmpty": "Šim faktam vēl nav nekā, kas būtu atstāts ārpus tavas plūsmas.",
       "deleteTopicA11y": "Dzēst {{topic}}",
       "deleteTopicTitle": "Dzēst tēmu?",
-      "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par."
+      "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par.",
+      "feedLevel": "Plūsmas līmenis"
     }
   },
   "optimisationPlan": {
@@ -2061,7 +2061,7 @@
           },
           "importance": {
             "headline": "Daži fakti ir svarīgāki par citiem",
-            "body": "Cilnē Tu atver savus faktus un pieskaries jebkam, ko Mera par tevi zina, lai palielinātu vai samazinātu tā nozīmi, pārformulētu to vai noņemtu. Nozīmes samazināšana ir maigāka nekā dzēšana, un parasti tas ir labākais pirmais solis.",
+            "body": "Cilnē Tu atver savus faktus un pieskaries jebkam, ko Mera par tevi zina, lai iestatītu tā plūsmas līmeni, pārformulētu to vai noņemtu. Nozīmes samazināšana ir maigāka nekā dzēšana, un parasti tas ir labākais pirmais solis.",
             "ask": "Kā mainīt, cik svarīgs ir viens no maniem faktiem?"
           },
           "your-profile": {

@@ -1809,7 +1809,6 @@
     "addFact": "Legg til et faktum",
     "page": {
       "edit": "Rediger",
-      "howMuch": "Hvor mye det betyr",
       "impactfulEmpty": "Ingen saker for dette faktumet de siste 48 timene ennå.",
       "impactfulHint": "Saker Mera valgte for deg på grunn av dette faktumet.",
       "menuA11y": "Rediger eller slett dette faktumet",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Ingenting er holdt utenfor feeden din for dette faktumet ennå.",
       "deleteTopicA11y": "Slett {{topic}}",
       "deleteTopicTitle": "Slette tema?",
-      "deleteTopicBody": "Mera slutter å bruke det for dette faktumet og foreslår det ikke igjen. Du kan hente det tilbake under Vis mindre av."
+      "deleteTopicBody": "Mera slutter å bruke det for dette faktumet og foreslår det ikke igjen. Du kan hente det tilbake under Vis mindre av.",
+      "feedLevel": "Nivå i feeden"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Noen fakta betyr mer enn andre",
-            "body": "Under Du-fanen åpner du fakta og trykker på det Mera vet om deg for å øke eller redusere hvor mye det teller, skrive det om eller fjerne det. Å skru ned er mildere enn å slette, og som regel er det det beste første steget.",
+            "body": "Under Du-fanen åpner du fakta og trykker på det Mera vet om deg for å angi nivå i feeden, skrive det om eller fjerne det. Å skru ned er mildere enn å slette, og som regel er det det beste første steget.",
             "ask": "Hvordan endrer jeg hvor viktig et av fakta mine er?"
           },
           "your-profile": {

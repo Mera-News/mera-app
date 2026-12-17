@@ -1582,7 +1582,6 @@
     "addFact": "Bilgi ekle",
     "page": {
       "edit": "Düzenle",
-      "howMuch": "Etki düzeyi",
       "impactfulEmpty": "Son 48 saatte bu bilgi için henüz haber yok.",
       "impactfulHint": "Bu bilgi yüzünden sizin için seçilen haberler.",
       "menuA11y": "Bu bilgiyi düzenle ya da sil",
@@ -1610,7 +1609,8 @@
       "discardedEmpty": "Bu bilgi için akışınızın dışında bırakılan bir şey henüz yok.",
       "deleteTopicA11y": "{{topic}} sil",
       "deleteTopicTitle": "Konu silinsin mi?",
-      "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz."
+      "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz.",
+      "feedLevel": "Akış seviyesi"
     }
   },
   "optimisationPlan": {
@@ -1897,7 +1897,7 @@
           },
           "importance": {
             "headline": "Bazı gerçekler diğerlerinden daha önemli",
-            "body": "Siz sekmesinde bilgilerinizi açın ve Mera'nın sizin hakkınızda bildiği herhangi bir şeye dokunarak ağırlığını artırın ya da azaltın, yeniden ifade edin veya kaldırın. Ağırlığı düşürmek silmekten daha yumuşaktır ve genelde daha iyi ilk adımdır.",
+            "body": "Siz sekmesinde bilgilerinizi açın ve Mera'nın sizin hakkınızda bildiği herhangi bir şeye dokunarak akış seviyesini ayarlayın, yeniden ifade edin veya kaldırın. Ağırlığı düşürmek silmekten daha yumuşaktır ve genelde daha iyi ilk adımdır.",
             "ask": "Gerçeklerinden birinin ne kadar önemli olduğunu nasıl değiştirebilirim?"
           },
           "your-profile": {

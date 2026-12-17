@@ -1856,7 +1856,6 @@
     "addFact": "Dodaj činjenicu",
     "page": {
       "edit": "Uredi",
-      "howMuch": "Koliko se računa",
       "impactfulEmpty": "Za ovu činjenicu još nema priča u posljednjih 48 sati.",
       "impactfulHint": "Priče koje je Mera izabrala za tebe zbog ove činjenice.",
       "menuA11y": "Uredi ili izbriši ovu činjenicu",
@@ -1886,7 +1885,8 @@
       "discardedEmpty": "Za ovu činjenicu još ništa nije izostavljeno iz tvog feeda.",
       "deleteTopicA11y": "Izbriši {{topic}}",
       "deleteTopicTitle": "Izbrisati temu?",
-      "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o."
+      "deleteTopicBody": "Mera je više neće koristiti za ovu činjenicu i neće je ponovno predlagati. Možeš je vratiti iz Prikazuj manje o.",
+      "feedLevel": "Razina feeda"
     }
   },
   "optimisationPlan": {
@@ -2061,7 +2061,7 @@
           },
           "importance": {
             "headline": "Neke činjenice važnije su od drugih",
-            "body": "Na kartici Ti otvori svoje činjenice i dodirni bilo koju stvar koju Mera zna o tebi da bi povećao ili smanjio njezinu važnost, preformulirao je ili je uklonio. Smanjiti važnost blaže je od brisanja i obično je bolji prvi potez.",
+            "body": "Na kartici Ti otvori svoje činjenice i dodirni bilo koju stvar koju Mera zna o tebi da bi postavio njezinu razinu feeda, preformulirao je ili je uklonio. Smanjiti važnost blaže je od brisanja i obično je bolji prvi potez.",
             "ask": "Kako promijeniti koliko je neka moja činjenica važna?"
           },
           "your-profile": {

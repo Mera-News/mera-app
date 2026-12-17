@@ -1809,7 +1809,6 @@
     "addFact": "Ajoute yon reyalite",
     "page": {
       "edit": "Modifye",
-      "howMuch": "Konbyen li konte",
       "impactfulEmpty": "Pa gen istwa pou reyalite sa a nan 48 dènye èdtan yo ankò.",
       "impactfulHint": "Istwa Mera chwazi pou ou akòz reyalite sa a.",
       "menuA11y": "Modifye oswa efase reyalite sa a",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Pa gen anyen ki kite deyò fil ou pou reyalite sa a ankò.",
       "deleteTopicA11y": "Efase {{topic}}",
       "deleteTopicTitle": "Efase sijè a?",
-      "deleteTopicBody": "Mera sispann itilize l pou reyalite sa a epi l p ap sijere l ankò. Ou ka remete l soti nan Montre mwens nan."
+      "deleteTopicBody": "Mera sispann itilize l pou reyalite sa a epi l p ap sijere l ankò. Ou ka remete l soti nan Montre mwens nan.",
+      "feedLevel": "Nivo fil la"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Gen kèk reyalite ki pi enpòtan pase lòt",
-            "body": "Nan onglet You a, louvri reyalite ou yo epi klike sou nenpòt bagay Mera konnen sou ou pou ajiste konbyen li konte, reekri l, oswa retire l. Diminye yon bagay se pi dou pase efase l, epi souvan se pi bon premye etap la.",
+            "body": "Nan onglet You a, louvri reyalite ou yo epi klike sou nenpòt bagay Mera konnen sou ou pou defini nivo fil la, reekri l, oswa retire l. Diminye yon bagay se pi dou pase efase l, epi souvan se pi bon premye etap la.",
             "ask": "Kijan pou m chanje enpòtans yon reyalite nan mwen?"
           },
           "your-profile": {

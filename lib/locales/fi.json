@@ -1809,7 +1809,6 @@
     "addFact": "Lisää fakta",
     "page": {
       "edit": "Muokkaa",
-      "howMuch": "Kuinka paljon se painaa",
       "impactfulEmpty": "Tälle faktalle ei ole vielä uutisia viimeisen 48 tunnin ajalta.",
       "impactfulHint": "Uutiset, jotka Mera valitsi sinulle tämän faktan perusteella.",
       "menuA11y": "Muokkaa tai poista tämä fakta",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Tältä faktalta ei ole vielä mitään jätetty syötteestäsi pois.",
       "deleteTopicA11y": "Poista {{topic}}",
       "deleteTopicTitle": "Poistetaanko aihe?",
-      "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta."
+      "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta.",
+      "feedLevel": "Syötteen taso"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Jotkin tosiasiat ovat tärkeämpiä kuin toiset",
-            "body": "Sinä-välilehdellä voit avata tosiasiasi ja napauttaa mitä tahansa, minkä Mera tietää sinusta. Voit nostaa tai laskea sen painoarvoa, muotoilla sen uudelleen tai poistaa sen. Painoarvon laskeminen on lempeämpää kuin poistaminen, ja yleensä se on parempi ensimmäinen valinta.",
+            "body": "Sinä-välilehdellä voit avata tosiasiasi ja napauttaa mitä tahansa, minkä Mera tietää sinusta. Voit asettaa sen syötteen tason, muotoilla sen uudelleen tai poistaa sen. Painoarvon laskeminen on lempeämpää kuin poistaminen, ja yleensä se on parempi ensimmäinen valinta.",
             "ask": "Miten muutan jonkin tosiasiani tärkeyttä?"
           },
           "your-profile": {

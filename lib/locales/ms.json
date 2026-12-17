@@ -1762,7 +1762,6 @@
     "addFact": "Tambah fakta",
     "page": {
       "edit": "Sunting",
-      "howMuch": "Sejauh mana ia memberi kesan",
       "impactfulEmpty": "Belum ada berita untuk fakta ini dalam 48 jam terakhir.",
       "impactfulHint": "Berita yang Mera pilih untuk anda kerana fakta ini.",
       "menuA11y": "Sunting atau padam fakta ini",
@@ -1788,7 +1787,8 @@
       "discardedEmpty": "Belum ada yang dikeluarkan daripada suapan anda untuk fakta ini.",
       "deleteTopicA11y": "Padam {{topic}}",
       "deleteTopicTitle": "Padam topik?",
-      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang."
+      "deleteTopicBody": "Mera berhenti menggunakannya untuk fakta ini dan tidak akan mencadangkannya lagi. Anda boleh membawanya kembali dari Tunjuk kurang tentang.",
+      "feedLevel": "Tahap suapan"
     }
   },
   "optimisationPlan": {
@@ -1959,7 +1959,7 @@
           },
           "importance": {
             "headline": "Ada fakta yang lebih penting daripada yang lain",
-            "body": "Pada tab Anda, buka fakta Anda dan ketik mana-mana yang Mera tahu tentang Anda untuk menaikkan atau menurunkan kepentingannya, menulis semula, atau membuangnya. Menurunkan sesuatu lebih lembut daripada memadamkannya, dan biasanya itu langkah pertama yang lebih baik.",
+            "body": "Pada tab Anda, buka fakta Anda dan ketik mana-mana yang Mera tahu tentang Anda untuk menetapkan tahap suapannya, menulis semula, atau membuangnya. Menurunkan sesuatu lebih lembut daripada memadamkannya, dan biasanya itu langkah pertama yang lebih baik.",
             "ask": "Bagaimana saya menukar tahap kepentingan salah satu fakta saya?"
           },
           "your-profile": {

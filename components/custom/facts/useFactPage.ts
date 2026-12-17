@@ -2,10 +2,9 @@ import { openMeraChat } from '@/components/custom/mera-button/open-mera-chat';
 import { useSessionGeoLanguageContext, withLiveMutes } from '@/components/custom/feed/use-session-geo-context';
 import { useReadSnapshot } from '@/components/custom/feed/use-read-snapshot';
 import { useSectionSnapshots } from '@/components/custom/for-you/use-section-snapshots';
-import { deleteFact, observeFact } from '@/lib/database/services/fact-service';
+import { deleteFact, factFeedLevel, observeFact, setFactFeedLevel, type FactFeedLevel } from '@/lib/database/services/fact-service';
 import { removeFactFromTap } from '@/lib/chat-session/fact-removal';
 import { TOPICS_ASK_REMOVAL } from '@/lib/database/services/topic-generation-status-service';
-import { nudgeFactWeight } from '@/lib/database/services/mutation-rails-service';
 import { addSuppression, getActive as getActiveSuppressions, retireSuppression } from '@/lib/database/services/suppression-service';
 import { deleteTopicWithDecline, listDeclinedTopics, recordDecline, removeDecline } from '@/lib/database/services/topic-decline-service';
 import { generateMoreAndWait, holdFactOnScreen, promisesRemoval } from '@/lib/database/services/topic-planning-service';
@@ -29,10 +28,6 @@ import { setConfirmTopicDelete, shouldConfirmTopicDelete } from './topic-delete-
 import { leftOutStories, storiesPerTopic, type Story, type StoryFilter } from './fact-page-model';
 import { sentenceCase } from './sentence-case';
 
-/** How much a fact counts: 10% to 100% in 10% steps (`nudgeFactWeight`). */
-const INFLUENCE_STEP = 0.1;
-const INFLUENCE_MIN = 0.1;
-const INFLUENCE_MAX = 1.0;
 const GENERATE_MORE_TOPIC_COUNT = 10;
 /** A typed Show less of phrase: a soft filter that never expires (owner Y4). */
 const SOFT_STRENGTH = 0.5;
@@ -164,26 +159,24 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
         }
     }, [fact, displayStatement, t]);
 
-    // Optimistic mirror of the stored weight (null reads as 100%).
-    const [influence, setInfluence] = useState(1);
+    // Feed level: the lowest band this fact's stories show at. Optimistic mirror of the stored level.
+    const [feedLevel, setFeedLevelState] = useState<FactFeedLevel>('low');
     useEffect(() => {
-        // As stored: Mera may set any value, and the slider shows it where it is.
-        setInfluence(fact?.weight ?? 1);
-    }, [fact?.id, fact?.weight]);
-    const setWeight = useCallback(
-        async (next: number) => {
-            if (!fact || next === influence) return;
-            const prev = influence;
-            setInfluence(next);
+        setFeedLevelState(factFeedLevel(fact?.metadata));
+    }, [fact?.id, fact?.metadata]);
+    const setFeedLevel = useCallback(
+        async (next: FactFeedLevel) => {
+            if (!fact || next === feedLevel) return;
+            const prev = feedLevel;
+            setFeedLevelState(next);
             try {
-                // The same write as before (one change-log row), as a delta from the stored value.
-                await nudgeFactWeight(fact.id, next - (fact.weight ?? 1), 'user');
+                await setFactFeedLevel(fact.id, next);
             } catch (err) {
-                setInfluence(prev);
-                logger.warn('[FactPage] influence nudge failed', { factId: fact.id, error: String(err) });
+                setFeedLevelState(prev);
+                logger.warn('[FactPage] feed level write failed', { factId: fact.id, error: String(err) });
             }
         },
-        [fact, influence],
+        [fact, feedLevel],
     );
 
     // ── Topics: turn down, add, suggest more, retry ────────────────────────
@@ -363,8 +356,8 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
         menuOpen,
         pendingMenu,
         onMenuClosed,
-        influence,
-        setWeight,
+        feedLevel,
+        setFeedLevel,
         confirmTopic,
         setConfirmTopic,
         dontAsk,
@@ -396,5 +389,4 @@ export function useFactPage({ factId, from, statement }: UseFactPageArgs) {
     };
 }
 
-export { INFLUENCE_STEP, INFLUENCE_MIN, INFLUENCE_MAX };
 export type { TopicRow };

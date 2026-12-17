@@ -1558,7 +1558,6 @@
     "addFact": "Thêm một dữ kiện",
     "page": {
       "edit": "Sửa",
-      "howMuch": "Mức độ ảnh hưởng",
       "impactfulEmpty": "Chưa có câu chuyện nào cho dữ kiện này trong 48 giờ qua.",
       "impactfulHint": "Các câu chuyện Mera chọn cho bạn nhờ dữ kiện này.",
       "menuA11y": "Sửa hoặc xóa dữ kiện này",
@@ -1586,7 +1585,8 @@
       "discardedEmpty": "Chưa có câu chuyện nào bị loại khỏi nguồn tin của bạn cho dữ kiện này.",
       "deleteTopicA11y": "Xóa {{topic}}",
       "deleteTopicTitle": "Xóa chủ đề?",
-      "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về."
+      "deleteTopicBody": "Mera ngừng dùng chủ đề này cho dữ kiện này và sẽ không gợi ý lại. Bạn có thể đưa lại từ Hiện ít hơn về.",
+      "feedLevel": "Cấp độ nguồn tin"
     }
   },
   "optimisationPlan": {
@@ -1872,7 +1872,7 @@
           },
           "importance": {
             "headline": "Một số thông tin quan trọng hơn những thông tin khác",
-            "body": "Trong tab Bạn, mở các thông tin về bạn và chạm vào bất kỳ điều gì Mera biết để tăng hoặc giảm mức quan trọng, viết lại hoặc xóa nó. Giảm xuống nhẹ nhàng hơn xóa, và thường là cách thử đầu tiên tốt hơn.",
+            "body": "Trong tab Bạn, mở các thông tin về bạn và chạm vào bất kỳ điều gì Mera biết để đặt Cấp độ nguồn tin, viết lại hoặc xóa nó. Giảm xuống nhẹ nhàng hơn xóa, và thường là cách thử đầu tiên tốt hơn.",
             "ask": "Làm thế nào để tôi thay đổi mức độ quan trọng của một trong những thông tin của tôi?"
           },
           "your-profile": {

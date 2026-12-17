@@ -1856,7 +1856,6 @@
     "addFact": "Afegeix un fet",
     "page": {
       "edit": "Edita",
-      "howMuch": "Quant pesa",
       "impactfulEmpty": "Encara no hi ha notícies per a aquest fet en les últimes 48 hores.",
       "impactfulHint": "Notícies que Mera ha triat per a tu gràcies a aquest fet.",
       "menuA11y": "Edita o elimina aquest fet",
@@ -1886,7 +1885,8 @@
       "discardedEmpty": "De moment, no hi ha res deixat fora del teu feed per a aquest fet.",
       "deleteTopicA11y": "Elimina {{topic}}",
       "deleteTopicTitle": "Vols eliminar el tema?",
-      "deleteTopicBody": "Mera deixa d'usar-lo per a aquest fet i no te'l tornarà a suggerir. Pots recuperar-lo des de Mostra menys de."
+      "deleteTopicBody": "Mera deixa d'usar-lo per a aquest fet i no te'l tornarà a suggerir. Pots recuperar-lo des de Mostra menys de.",
+      "feedLevel": "Nivell del feed"
     }
   },
   "optimisationPlan": {
@@ -2061,7 +2061,7 @@
           },
           "importance": {
             "headline": "Alguns fets importen més que d'altres",
-            "body": "A la pestanya Tu, obre els teus fets i toca qualsevol cosa que Mera sàpiga sobre tu per augmentar o reduir-ne la importància, reformular-la o eliminar-la. Rebaixar-la és més suau que esborrar-la, i normalment és millor primer pas.",
+            "body": "A la pestanya Tu, obre els teus fets i toca qualsevol cosa que Mera sàpiga sobre tu per definir-ne el Nivell del feed, reformular-la o eliminar-la. Rebaixar-la és més suau que esborrar-la, i normalment és millor primer pas.",
             "ask": "Com canvio la importància d'un dels meus fets?"
           },
           "your-profile": {

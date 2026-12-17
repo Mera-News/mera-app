@@ -41,6 +41,7 @@ function sugg(id: string, o: Partial<ForYouSuggestion> = {}): ForYouSuggestion {
     factIds: [],
     scoredAt: null,
     storyKey: o.storyKey ?? null,
+    ...(o.factLevelFloor ? { factLevelFloor: o.factLevelFloor } : {}),
   };
 }
 
@@ -67,6 +68,12 @@ describe('useStoryCounts', () => {
     seed([sugg('old', { firstPubDate: new Date(NOW - 30 * H).toISOString() })]);
     const { result } = await renderHook(() => useStoryCounts());
     expect(result.current.storyCount).toBe(1);
+  });
+
+  it("leaves out a story under its fact's Feed level, as the Feed's own list does", async () => {
+    seed([sugg('shown', { relevance: 0.9 }), sugg('level', { relevance: 0.6, factLevelFloor: 0.8 }), sugg('low', { relevance: 0.6 })]);
+    const { result } = await renderHook(() => useStoryCounts());
+    expect(result.current.storyCount).toBe(2);
   });
 
   it('counts a story waiting for its note, never one below the gate or not read yet', async () => {

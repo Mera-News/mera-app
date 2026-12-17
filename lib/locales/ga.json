@@ -1950,7 +1950,6 @@
     "addFact": "Cuir fíric leis",
     "page": {
       "edit": "Cuir in eagar",
-      "howMuch": "Cé chomh tábhachtach is atá sé",
       "impactfulEmpty": "Níl scéalta don fhíric seo sna 48 uair an chloig seo caite fós.",
       "impactfulHint": "Scéalta a roghnaigh Mera duit mar gheall ar an bhfíric seo.",
       "menuA11y": "Cuir an fhíric seo in eagar nó scrios í",
@@ -1984,7 +1983,8 @@
       "discardedEmpty": "Níl aon rud fágtha as do fhotha don fhíric seo fós.",
       "deleteTopicA11y": "Scrios {{topic}}",
       "deleteTopicTitle": "Scrios an t-ábhar?",
-      "deleteTopicBody": "Stopfaidh Mera de é a úsáid don fhíric seo agus ní mholfaidh sé arís é. Is féidir leat é a fháil ar ais ó Taispeáin níos lú de."
+      "deleteTopicBody": "Stopfaidh Mera de é a úsáid don fhíric seo agus ní mholfaidh sé arís é. Is féidir leat é a fháil ar ais ó Taispeáin níos lú de.",
+      "feedLevel": "Leibhéal an tsrutha"
     }
   },
   "optimisationPlan": {
@@ -2163,7 +2163,7 @@
           },
           "importance": {
             "headline": "Tá roinnt fíricí níos tábhachtaí ná cinn eile",
-            "body": "Sa chluaisín Tusa, oscail do fhíricí agus cliceáil ar aon rud atá ar eolas ag Mera fútsa chun a mhéid a chuireann sé le do chuid a laghdú, é a athscríobh nó a bhaint. Is bog an rud é a laghdú seachas é a scriosadh, agus is minic gurb é sin an chéad chéim is fearr.",
+            "body": "Sa chluaisín Tusa, oscail do fhíricí agus cliceáil ar aon rud atá ar eolas ag Mera fútsa chun leibhéal an tsrutha a shocrú dó, é a athscríobh nó a bhaint. Is bog an rud é a laghdú seachas é a scriosadh, agus is minic gurb é sin an chéad chéim is fearr.",
             "ask": "Conas a athraím cé chomh tábhachtach is atá ceann de mo fhíricí?"
           },
           "your-profile": {

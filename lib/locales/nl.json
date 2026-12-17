@@ -1580,7 +1580,6 @@
     "addFact": "Feit toevoegen",
     "page": {
       "edit": "Bewerken",
-      "howMuch": "Hoeveel het telt",
       "impactfulEmpty": "Nog geen verhalen voor dit feit in de laatste 48 uur.",
       "impactfulHint": "Verhalen die Mera voor je heeft gekozen vanwege dit feit.",
       "menuA11y": "Dit feit bewerken of verwijderen",
@@ -1608,7 +1607,8 @@
       "discardedEmpty": "Voor dit feit is nog niets uit je feed weggelaten.",
       "deleteTopicA11y": "{{topic}} verwijderen",
       "deleteTopicTitle": "Onderwerp verwijderen?",
-      "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van."
+      "deleteTopicBody": "Mera gebruikt het niet meer voor dit feit en stelt het niet opnieuw voor. Het is terug te zetten via Minder van.",
+      "feedLevel": "Feedniveau"
     }
   },
   "optimisationPlan": {
@@ -1895,7 +1895,7 @@
           },
           "importance": {
             "headline": "Sommige feiten zijn belangrijker dan andere",
-            "body": "Open op het tabblad Jij je feiten en tik op alles wat Mera over je weet om te wijzigen hoeveel het meetelt, het anders te formuleren of het te verwijderen. Iets lager zetten is zachter dan verwijderen en meestal de betere eerste stap.",
+            "body": "Open op het tabblad Jij je feiten en tik op alles wat Mera over je weet om het feedniveau in te stellen, het anders te formuleren of het te verwijderen. Iets lager zetten is zachter dan verwijderen en meestal de betere eerste stap.",
             "ask": "Hoe wijzig ik hoe belangrijk één van mijn feiten is?"
           },
           "your-profile": {

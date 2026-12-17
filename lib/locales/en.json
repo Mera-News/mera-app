@@ -1813,7 +1813,6 @@
     "addFact": "Add a fact",
     "page": {
       "edit": "Edit",
-      "howMuch": "How much it counts",
       "impactfulEmpty": "No stories for this fact in the last 48 hours yet.",
       "impactfulHint": "Stories Mera picked for you because of this fact.",
       "menuA11y": "Edit or delete this fact",
@@ -1841,7 +1840,8 @@
       "discardedEmpty": "Nothing left out of your feed for this fact yet.",
       "deleteTopicA11y": "Delete {{topic}}",
       "deleteTopicTitle": "Delete topic?",
-      "deleteTopicBody": "Mera stops using it for this fact and won't suggest it again. You can bring it back from Show less of."
+      "deleteTopicBody": "Mera stops using it for this fact and won't suggest it again. You can bring it back from Show less of.",
+      "feedLevel": "Feed level"
     }
   },
   "optimisationPlan": {
@@ -2014,7 +2014,7 @@
           },
           "importance": {
             "headline": "Some facts matter more than others",
-            "body": "On the You tab, open your facts and tap anything Mera knows about you to raise or lower how much it counts, reword it, or remove it. Turning something down is gentler than deleting it, and usually the better first move.",
+            "body": "On the You tab, open your facts and tap anything Mera knows about you to set its feed level, reword it, or remove it. Turning something down is gentler than deleting it, and usually the better first move.",
             "ask": "How do I change how important one of my facts is?"
           },
           "your-profile": {

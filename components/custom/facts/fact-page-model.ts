@@ -12,7 +12,8 @@ import {
     pickRepresentative,
 } from '@/lib/algorithms/story-grouping';
 import { isMutedPublication, type RankingContext } from '@/lib/feed-ordering/publication-tags';
-import { FEED_WINDOW_MS, isWithinWindow, relevancePassesGate } from '@/lib/stores/fact-rows-selector';
+import { isReadBelowGate } from '@/lib/feed-ordering/pending-visibility';
+import { FEED_WINDOW_MS, isWithinWindow } from '@/lib/stores/fact-rows-selector';
 import type { FactRowGroup } from '@/lib/stores/fact-rows-selector';
 import type { ReadSnapshot } from '@/lib/feed-ordering/read-snapshot';
 import type { ForYouSuggestion } from '@/lib/stores/for-you-store';
@@ -32,7 +33,8 @@ function pubMs(s: ForYouSuggestion): number {
  *  (`excluded`) or already read. Rows still being scored are neither side. */
 export function isLeftOut(s: ForYouSuggestion): boolean {
     if (s.status === ArticleSuggestionStatus.Excluded || s.status === ArticleSuggestionStatus.AlreadyRead) return true;
-    return s.status === ArticleSuggestionStatus.Complete && !relevancePassesGate(s);
+    // Same rule as the Feed's Discarded pool (`isDiscardedVisible`), so the two totals agree.
+    return isReadBelowGate(s) || s.status === ArticleSuggestionStatus.ReasonSkipped;
 }
 
 /**

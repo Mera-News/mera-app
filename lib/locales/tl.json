@@ -1809,7 +1809,6 @@
     "addFact": "Magdagdag ng fact",
     "page": {
       "edit": "I-edit",
-      "howMuch": "Gaano ito kahalaga",
       "impactfulEmpty": "Wala pang kwento para sa fact na ito sa nakalipas na 48 oras.",
       "impactfulHint": "Mga kwentong pinili ng Mera para sa iyo dahil sa fact na ito.",
       "menuA11y": "I-edit o burahin ang fact na ito",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Wala pang inalis sa feed mo para sa fact na ito.",
       "deleteTopicA11y": "Burahin ang {{topic}}",
       "deleteTopicTitle": "Burahin ang paksa?",
-      "deleteTopicBody": "Titigil na ang Mera sa paggamit nito para sa fact na ito at hindi na ito imumungkahi. Maibabalik mo ito mula sa Ipakita nang mas kaunti ang."
+      "deleteTopicBody": "Titigil na ang Mera sa paggamit nito para sa fact na ito at hindi na ito imumungkahi. Maibabalik mo ito mula sa Ipakita nang mas kaunti ang.",
+      "feedLevel": "Antas ng feed"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "May mga katotohanang mas mahalaga kaysa sa iba",
-            "body": "Sa You tab, buksan ang iyong mga katotohanan at i-tap ang anumang alam ng Mera tungkol sa iyo para itaas o ibaba kung gaano ito kahalaga, baguhin ang pagkakasulat, o alisin ito. Mas banayad ang pagpapababa kaysa pagbura, at kadalasan ito ang mas magandang unang hakbang.",
+            "body": "Sa You tab, buksan ang iyong mga katotohanan at i-tap ang anumang alam ng Mera tungkol sa iyo para itakda ang antas ng feed nito, baguhin ang pagkakasulat, o alisin ito. Mas banayad ang pagpapababa kaysa pagbura, at kadalasan ito ang mas magandang unang hakbang.",
             "ask": "Paano ko babaguhin kung gaano kahalaga ang isa sa mga katotohanan ko?"
           },
           "your-profile": {

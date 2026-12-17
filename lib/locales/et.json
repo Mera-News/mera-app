@@ -1809,7 +1809,6 @@
     "addFact": "Lisa fakt",
     "page": {
       "edit": "Muuda",
-      "howMuch": "Kui palju see loeb",
       "impactfulEmpty": "Selle fakti kohta pole viimase 48 tunni jooksul veel lugusid.",
       "impactfulHint": "Lood, mille Mera valis sulle selle fakti tõttu.",
       "menuA11y": "Muuda või kustuta see fakt",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Selle fakti kohta pole veel midagi voost välja jäetud.",
       "deleteTopicA11y": "Kustuta {{topic}}",
       "deleteTopicTitle": "Kas kustutada teema?",
-      "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem."
+      "deleteTopicBody": "Mera lõpetab selle kasutamise selle fakti jaoks ega soovita seda enam. Saad selle tagasi tuua jaotisest Näita vähem.",
+      "feedLevel": "Voogu tase"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Mõned faktid on olulisemad kui teised",
-            "body": "Vahekaardil Sina ava oma faktid ja puuduta kõike, mida Mera sinu kohta teab, et tõsta või langetada selle kaalu, sõnastada see ümber või eemaldada. Millegi langetamine on leebem kui kustutamine ja tavaliselt parem esimene samm.",
+            "body": "Vahekaardil Sina ava oma faktid ja puuduta kõike, mida Mera sinu kohta teab, et määrata selle voogu tase, sõnastada see ümber või eemaldada. Millegi langetamine on leebem kui kustutamine ja tavaliselt parem esimene samm.",
             "ask": "Kuidas muuta, kui oluline on üks mu faktidest?"
           },
           "your-profile": {

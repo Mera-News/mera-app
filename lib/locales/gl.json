@@ -1856,7 +1856,6 @@
     "addFact": "Engadir un dato",
     "page": {
       "edit": "Editar",
-      "howMuch": "Canto pesa",
       "impactfulEmpty": "Aínda non hai noticias para este dato nas últimas 48 horas.",
       "impactfulHint": "Noticias que Mera escolleu para ti por este dato.",
       "menuA11y": "Editar ou eliminar este dato",
@@ -1886,7 +1885,8 @@
       "discardedEmpty": "Aínda non hai nada fóra do feed para este dato.",
       "deleteTopicA11y": "Eliminar {{topic}}",
       "deleteTopicTitle": "Eliminar o tema?",
-      "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de."
+      "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de.",
+      "feedLevel": "Nivel do feed"
     }
   },
   "optimisationPlan": {
@@ -2061,7 +2061,7 @@
           },
           "importance": {
             "headline": "Algúns feitos importan máis que outros",
-            "body": "Na pestana Ti, abre os teus feitos e toca calquera cousa que Mera saiba sobre ti para subir ou baixar o seu peso, reformulala ou eliminala. Baixar o peso dun feito é máis suave que borralo, e normalmente é a mellor primeira opción.",
+            "body": "Na pestana Ti, abre os teus feitos e toca calquera cousa que Mera saiba sobre ti para definir o seu nivel do feed, reformulala ou eliminala. Baixar o peso dun feito é máis suave que borralo, e normalmente é a mellor primeira opción.",
             "ask": "Como cambio a importancia dun dos meus feitos?"
           },
           "your-profile": {

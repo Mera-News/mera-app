@@ -41,7 +41,7 @@ import { filterStories, type Story, type StoryFilter } from './fact-page-model';
 import AddTopicModal from './AddTopicModal';
 import { FactPlacesRow } from './FactPlacesRow';
 import { sentenceCase } from './sentence-case';
-import { INFLUENCE_MAX, INFLUENCE_MIN, INFLUENCE_STEP, useFactPage, type TopicRow } from './useFactPage';
+import { useFactPage, type TopicRow } from './useFactPage';
 
 export interface FactPageProps {
     readonly factId: string;
@@ -54,6 +54,7 @@ export interface FactPageProps {
     readonly arrivedFromNext?: boolean;
 }
 
+const FEED_LEVELS = ['low', 'medium', 'high'] as const;
 const STORY_FILTERS: readonly StoryFilter[] = ['all', 'suggested', 'discarded'];
 type Item =
     | { kind: 'topic'; topic: TopicRow }
@@ -84,8 +85,8 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
         menuOpen,
         pendingMenu,
         onMenuClosed,
-        influence,
-        setWeight,
+        feedLevel,
+        setFeedLevel,
         confirmTopic,
         setConfirmTopic,
         dontAsk,
@@ -195,18 +196,19 @@ const FactPage: React.FC<FactPageProps> = ({ factId, from, statement = '' }) => 
             {fact ? <FactPlacesRow factId={factId} fact={fact} /> : null}
             <Group>
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}>
-                    <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>{t('facts.page.howMuch')}</Text>
+                    <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>{t('facts.page.feedLevel')}</Text>
                     <StepSlider
-                        testID="fact-influence"
-                        value={influence}
-                        min={INFLUENCE_MIN}
-                        max={INFLUENCE_MAX}
-                        step={INFLUENCE_STEP}
-                        onChange={(v) => void setWeight(v)}
-                        formatValue={(v) => `${Math.round(v * 100)}%`}
+                        testID="fact-feed-level"
+                        value={FEED_LEVELS.indexOf(feedLevel)}
+                        min={0}
+                        max={2}
+                        step={1}
+                        onChange={(i) => void setFeedLevel(FEED_LEVELS[i])}
+                        formatValue={(i) => t(`locations.weight.${FEED_LEVELS[i]}`)}
                         lowLabel={t('locations.weight.low')}
+                        midLabel={t('locations.weight.medium')}
                         highLabel={t('locations.weight.high')}
-                        accessibilityLabel={t('facts.page.howMuch')}
+                        accessibilityLabel={t('facts.page.feedLevel')}
                     />
                 </View>
             </Group>

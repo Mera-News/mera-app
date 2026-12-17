@@ -1809,7 +1809,6 @@
     "addFact": "Lägg till ett faktum",
     "page": {
       "edit": "Redigera",
-      "howMuch": "Hur mycket det betyder",
       "impactfulEmpty": "Inga nyheter om det här faktumet de senaste 48 timmarna ännu.",
       "impactfulHint": "Nyheter Mera valt åt dig på grund av det här faktumet.",
       "menuA11y": "Redigera eller ta bort det här faktumet",
@@ -1837,7 +1836,8 @@
       "discardedEmpty": "Inget har utelämnats från ditt flöde för det här faktumet ännu.",
       "deleteTopicA11y": "Ta bort {{topic}}",
       "deleteTopicTitle": "Ta bort ämnet?",
-      "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av."
+      "deleteTopicBody": "Mera slutar använda det för det här faktumet och föreslår det inte igen. Du kan hämta tillbaka det under Visa mindre av.",
+      "feedLevel": "Flödesnivå"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Vissa fakta väger tyngre än andra",
-            "body": "I fliken Du öppnar du dina fakta och trycker på allt Mera vet om dig för att höja eller sänka hur mycket det väger, skriva om det eller ta bort det. Att dra ner på något är mildare än att radera det, och brukar vara det bättre första steget.",
+            "body": "I fliken Du öppnar du dina fakta och trycker på allt Mera vet om dig för att ställa in dess flödesnivå, skriva om det eller ta bort det. Att dra ner på något är mildare än att radera det, och brukar vara det bättre första steget.",
             "ask": "Hur ändrar jag hur viktigt ett av mina fakta är?"
           },
           "your-profile": {
