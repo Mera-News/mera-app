@@ -8,11 +8,11 @@
 
 import FeedHeaderProgress from '@/components/custom/feed/FeedHeaderProgress';
 import FeedPage from '@/components/custom/feed/FeedPage';
-import { PAGE_META } from '@/components/custom/nav/page-registry';
+import { PAGE_META, tabForSurface } from '@/components/custom/nav/page-registry';
 import TabPages from '@/components/custom/nav/TabPages';
 import type { PagePill, PageRenderProps } from '@/components/custom/nav/types';
 import ProfileHub from '@/components/custom/you/ProfileHub';
-import { setTabDot } from '@/components/custom/nav/current-surface';
+import { setTabDot, useCurrentSurface } from '@/components/custom/nav/current-surface';
 import { usePageOrder } from '@/lib/navigation/page-order';
 import { buildFeedList } from '@/lib/stores/feed-list-selector';
 import { useForYouSuggestions } from '@/lib/stores/selectors';
@@ -30,8 +30,12 @@ const NO_EXCLUSIONS: Set<string> = new Set();
  * which ingests only while active. Cleared on opening the tab. Counted only
  * while the tab is unfocused, so the Feed's own render pays nothing.
  */
-function useFeedTabDot(): void {
-  const focused = useIsFocused();
+export function useFeedTabDot(): void {
+  // The tab, not the index screen: Profile's screens are pushed in this stack, and a push there
+  // blurs the index while the reader is still in For you.
+  const indexFocused = useIsFocused();
+  const surface = useCurrentSurface();
+  const focused = indexFocused || (surface !== null && tabForSurface(surface) === 'feed');
   const suggestions = useForYouSuggestions();
   const emptyAtLeave = useRef<boolean | null>(null);
   useEffect(() => {
