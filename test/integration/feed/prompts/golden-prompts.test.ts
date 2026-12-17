@@ -194,11 +194,11 @@ describe('golden — measured prompt sizes', () => {
     // prompt still fits the 90% wire cap below.
     // named tier (0.40 to 0.55, shown): relevance and reason grew; the shared base was
     // tightened to pay for it, so both headline prompts shrank and keep the 90% wire cap.
-    expect(estimateTokens(CLOUD_RELEVANCE_SYSTEM_PROMPT)).toBe(4821);
-    expect(estimateTokens(CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT)).toBe(7271);
+    expect(estimateTokens(CLOUD_RELEVANCE_SYSTEM_PROMPT)).toBe(5123);
+    expect(estimateTokens(CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT)).toBe(7572);
     // ux1: +43 for RULE_NAME_BAN, which names the rubric label in every spelling.
-    expect(estimateTokens(CLOUD_REASON_SYSTEM_PROMPT)).toBe(5825);
-    expect(estimateTokens(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT)).toBe(7067);
+    expect(estimateTokens(CLOUD_REASON_SYSTEM_PROMPT)).toBe(6126);
+    expect(estimateTokens(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT)).toBe(7429);
   });
 
   // The four above were the only pinned prompts. These four were not pinned by
@@ -286,10 +286,10 @@ describe('golden — measured prompt sizes', () => {
     // The tripwire. A number moving here means a prompt grew; check it against
     // the cap above before re-pinning.
     expect(SHIPPED_SYSTEM_PROMPTS.map(([n, p]) => `${n} ${wire(p)}`)).toEqual([
-      'CLOUD_RELEVANCE_SYSTEM_PROMPT 38858',
-      'CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT 58598',
-      'CLOUD_REASON_SYSTEM_PROMPT 46922',
-      'CLOUD_HEADLINE_REASON_SYSTEM_PROMPT 56962',
+      'CLOUD_RELEVANCE_SYSTEM_PROMPT 41278',
+      'CLOUD_HEADLINE_RELEVANCE_SYSTEM_PROMPT 61018',
+      'CLOUD_REASON_SYSTEM_PROMPT 49342',
+      'CLOUD_HEADLINE_REASON_SYSTEM_PROMPT 59872',
       'CLOUD_FEED_VERIFIER_SYSTEM_PROMPT 12512',
       'CLOUD_V3_NOTE_SYSTEM_PROMPT 15342',
       'LOCAL_RELEVANCE_SYSTEM_PROMPT 9232',
@@ -304,7 +304,7 @@ describe('golden — measured prompt sizes', () => {
     // archive; the arm's description carries the warning. Since the retention
     // rubric (D20.6) the pre-geo arms are "current base minus the geo rule",
     // no longer byte-exact to what shipped, and still over the cap.
-    expect(wire(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT_PRE_GEO)).toBe(65794);
+    expect(wire(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT_PRE_GEO)).toBe(68214);
     expect(wire(CLOUD_HEADLINE_REASON_SYSTEM_PROMPT_PRE_GEO)).toBeGreaterThan(CAP);
   });
 

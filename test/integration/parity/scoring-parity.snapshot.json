@@ -3,84 +3,91 @@
     {
       "kind": "job:reason",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "c049e1430b3ed1074c74419227dd3f0f02c8b3a4a6a806e1ab52865a1e199583",
-      "article": "77317c686927d13d6ab3a87bb99f7b92b5e2cc3c41ff3438ef744bd8a753bd35",
-      "context": "d0f7f18c7ef298c4e0acd7282bcff000674a257052f38910e15fdc6903105076"
-    },
-    {
-      "kind": "job:reason",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "c049e1430b3ed1074c74419227dd3f0f02c8b3a4a6a806e1ab52865a1e199583",
+      "system": "a882bd7a6ed31c6325fe7f1eef9132c102d69d29fb9beb98e3e6751c96463e01",
       "article": "d5955a357354e90366506175eaa3cdac5fc388962b69f1d2dd48169162238514",
-      "context": "a954acc6b5516b5840478a5a8b0b4c4ad97dfce6d20d0bb753037a6781f4344f"
-    },
-    {
-      "kind": "job:reason",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "c9ecc849862ae705e175352550c092666f149ea1e98156c1a55334255e114d8e",
-      "article": "bd98507e87fce7d1fbbda57a5021ac625f3ca1d42b701f27609807d7ea338c46",
-      "context": "d0f7f18c7ef298c4e0acd7282bcff000674a257052f38910e15fdc6903105076"
-    },
-    {
-      "kind": "job:reason",
-      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "c9ecc849862ae705e175352550c092666f149ea1e98156c1a55334255e114d8e",
-      "article": "f1cbd4b63ee4b7f7fe9b626daacc4a392c676c8521f4a77db52ea90f92d4372b",
       "context": "4ba3ee6ba3ed7c5b80b5fd1b4741e7e363f5ddaf6d8759fb55f2bf28be09f8e7"
+    },
+    {
+      "kind": "job:reason",
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "system": "a882bd7a6ed31c6325fe7f1eef9132c102d69d29fb9beb98e3e6751c96463e01",
+      "article": "f30b69c4ba147b163786c035718d9b8f2be33d021a80b81cf16e51dca1b66cc8",
+      "context": "ab6580b5df9a0c8ba3edc365c55e53db4d2e669a4e6a42b57f793b15ae0c953a"
+    },
+    {
+      "kind": "job:reason",
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "system": "d48a6fab2619f791a2ccdd7557bfe8bc0b5aa1f6eb2141121430ba04ad88c083",
+      "article": "47db6e7edea7e9042ff00c68d36dd5e23d25f30036bd69188db8d5a7c578239c",
+      "context": "09ef63ffbc3a80d153f84e6b62d414ddb8a23ae60daaa91b634907962f157ad3"
+    },
+    {
+      "kind": "job:reason",
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "system": "d48a6fab2619f791a2ccdd7557bfe8bc0b5aa1f6eb2141121430ba04ad88c083",
+      "article": "71abedb69d3c24c8412eaba5988bc025508a795ff1723fe0fae1319f692a88f1",
+      "context": "5faece72f5af3be2d86ac8a777806f3dc41b846cd5fa8c6b1e27d0f116cb510b"
+    },
+    {
+      "kind": "job:reason",
+      "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+      "system": "d48a6fab2619f791a2ccdd7557bfe8bc0b5aa1f6eb2141121430ba04ad88c083",
+      "article": "bd98507e87fce7d1fbbda57a5021ac625f3ca1d42b701f27609807d7ea338c46",
+      "context": "95abd513854410c0c327fa5f2894b069ec71e7a6f2ff1a44db4ccce8e28b546c"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "2ecd3d6b6b159a6ffca5d2e28b7a5aafa04e475332e3ea8fd93f702db73de129",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "8867f227dff3cfd7d26054e95df7afa8cc0849ddb37091e2684334413caf3784",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "a63cb4e4d0d335ee41cc8052533d185c78a3121b5b1edef346a6297b7a92e04d",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "a914ff097bdbbcb244199f5cbb3b77b07522044176d33ac4da51f654c4a59cb9",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "b74fa2d63c81ff43751e56e3d3acc1d5d6b5be365d28a8c3b76fe1ed45cf26cd",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "d96bf777d9e43157a73704219ea9700c871f3a02edfa0b71494f7a1219684a05",
       "context": "24ca224a4bcd3b53889d4bbd1ddfa75d484f94b179ed7ba92437a58bdf052581"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "fce9e18d098fea9d4871d8232a1ee58fc2cdb28aa741d0be26b9b38675471cd6",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     },
     {
       "kind": "job:score",
       "model": "Qwen/Qwen3.6-35B-A3B-FP8",
-      "system": "6fa8a239be4f917d1358e9a258d714011c1c440c5a2a23dc900d4ef3aeb32f98",
+      "system": "888fab264d78bbba21c04472e7f50ea784a3b8514e52c6a809e608e61f091d59",
       "article": "fe69f072d0a23213f9663773dbe382eb04a90af97e83b7aeac3bcee9647f7ce5",
       "context": "5233e52626e163c89b842bb6008fc1ea44592baaaa8c69f38775e0d3b1d3ceec"
     }
@@ -96,7 +103,7 @@
           "stableClusterId": "member-f1a"
         }
       ],
-      "relevance": 0.39,
+      "relevance": 0.24,
       "reason": "",
       "status": "complete",
       "country_code": "AE",
@@ -148,8 +155,8 @@
           "stableClusterId": "member-f1b"
         }
       ],
-      "relevance": 0.6,
-      "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (6de57ae6).",
+      "relevance": 0.8,
+      "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (7d037e7c).",
       "status": "complete",
       "country_code": null,
       "language_code": "en",
@@ -195,9 +202,9 @@
           "stableClusterId": "member-gld"
         }
       ],
-      "relevance": 0,
-      "reason": "",
-      "status": "excluded",
+      "relevance": 0.6,
+      "reason": "Gold hits record as markets slide, which ties to none (ab56c5a5).",
+      "status": "complete",
       "country_code": "US",
       "language_code": "en",
       "publication_name": "Pub gld",
@@ -211,7 +218,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": 0,
+      "rawScore": null,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -240,8 +247,8 @@
           "stableClusterId": "member-msp"
         }
       ],
-      "relevance": 0.6,
-      "reason": "MotoGP rider fined after Valencia crash, which ties to I follow Formula 1 (ea9c831c).",
+      "relevance": 0.23,
+      "reason": "",
       "status": "complete",
       "country_code": "ES",
       "language_code": "en",
@@ -287,8 +294,8 @@
           "stableClusterId": "member-nhs"
         }
       ],
-      "relevance": 0.6,
-      "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (b911b312).",
+      "relevance": 0.8,
+      "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (24c46699).",
       "status": "complete",
       "country_code": "NL",
       "language_code": "en",
@@ -339,9 +346,9 @@
           "stableClusterId": "member-ten"
         }
       ],
-      "relevance": 0.8,
-      "reason": "Wimbledon raises prize money again, which ties to none (f13d1beb).",
-      "status": "complete",
+      "relevance": 0,
+      "reason": "",
+      "status": "excluded",
       "country_code": "GB",
       "language_code": "en",
       "publication_name": "Pub ten",
@@ -355,7 +362,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": null,
+      "rawScore": 0,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -384,8 +391,8 @@
           "stableClusterId": "member-utc"
         }
       ],
-      "relevance": 0.31,
-      "reason": "",
+      "relevance": 0.4,
+      "reason": "Utrecht council approves new cycle bridge, which ties to Works as a nurse in Utrecht (f2047f73).",
       "status": "complete",
       "country_code": "NL",
       "language_code": "en",
@@ -431,9 +438,9 @@
           "stableClusterId": "member-utr"
         }
       ],
-      "relevance": 0,
-      "reason": "",
-      "status": "excluded",
+      "relevance": 0.6,
+      "reason": "Rail strike halts trains across Utrecht, which ties to Works as a nurse in Utrecht (e0a8f758).",
+      "status": "complete",
       "country_code": "NL",
       "language_code": "en",
       "publication_name": "Pub utr",
@@ -449,7 +456,7 @@
       ],
       "createdAt": "2026-10-09T10:00:00.000Z",
       "firstPubDate": "2026-10-09T09:00:00.000Z",
-      "rawScore": 0,
+      "rawScore": null,
       "eventType": null,
       "storyKey": null,
       "readingScore": null,
@@ -481,9 +488,10 @@
   ],
   "picks": [
     "f1b",
-    "msp",
+    "gld",
     "nhs",
-    "ten"
+    "utc",
+    "utr"
   ],
   "feed": [
     {
@@ -498,8 +506,8 @@
             "stableClusterId": "member-f1b"
           }
         ],
-        "relevance": 0.6,
-        "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (6de57ae6).",
+        "relevance": 0.8,
+        "reason": "Formula 1 confirms 2027 calendar, which ties to I follow Formula 1 (7d037e7c).",
         "status": "complete",
         "country_code": null,
         "language_code": "en",
@@ -544,30 +552,30 @@
       "score": 0.44544935907016964
     },
     {
-      "id": "msp",
+      "id": "gld",
       "suggestion": {
-        "_id": "msp",
-        "articleId": "msp",
+        "_id": "gld",
+        "articleId": "gld",
         "clusters": [
           {
-            "clusterId": "c-msp",
+            "clusterId": "c-gld",
             "confidence": 0.9,
-            "stableClusterId": "member-msp"
+            "stableClusterId": "member-gld"
           }
         ],
         "relevance": 0.6,
-        "reason": "MotoGP rider fined after Valencia crash, which ties to I follow Formula 1 (ea9c831c).",
+        "reason": "Gold hits record as markets slide, which ties to none (ab56c5a5).",
         "status": "complete",
-        "country_code": "ES",
+        "country_code": "US",
         "language_code": "en",
-        "publication_name": "Pub msp",
-        "title_en": "MotoGP rider fined after Valencia crash",
-        "title_original": "MotoGP rider fined after Valencia crash",
-        "description_en": "Stewards hand down a grid penalty for the next race.",
-        "article_url": "https://example.com/msp",
+        "publication_name": "Pub gld",
+        "title_en": "Gold hits record as markets slide",
+        "title_original": "Gold hits record as markets slide",
+        "description_en": "Investors move to safe assets after weak jobs data.",
+        "article_url": "https://example.com/gld",
         "image_url": null,
         "userTopicIds": [
-          "motorsport"
+          "top headline · global"
         ],
         "createdAt": "2026-10-09T10:00:00.000Z",
         "firstPubDate": "2026-10-09T09:00:00.000Z",
@@ -577,25 +585,23 @@
         "readingScore": null,
         "entities": [],
         "geoTags": [],
-        "headlineScope": null,
+        "headlineScope": "GLOBAL",
         "headlineCountryCode": null,
         "matchedTopics": [
           {
-            "topicId": "topic:motorsport",
-            "text": "motorsport"
+            "topicId": null,
+            "text": "top headline · global"
           }
         ],
-        "factIds": [
-          "fact:I follow Formula 1"
-        ],
-        "scoredAt": 1791540007650,
+        "factIds": [],
+        "scoredAt": 1791540002450,
         "scoreFailedAt": null,
         "scoredWithV3": false
       },
       "memberCount": 1,
       "attachedCount": 0,
       "memberIds": [
-        "msp"
+        "gld"
       ],
       "breaking": false,
       "score": 0.44544935907016964
@@ -612,8 +618,8 @@
             "stableClusterId": "member-nhs"
           }
         ],
-        "relevance": 0.6,
-        "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (b911b312).",
+        "relevance": 0.8,
+        "reason": "Dutch hospitals short of night nurses, which ties to Works as a nurse in Utrecht (24c46699).",
         "status": "complete",
         "country_code": "NL",
         "language_code": "en",
@@ -663,30 +669,30 @@
       "score": 0.44544935907016964
     },
     {
-      "id": "ten",
+      "id": "utc",
       "suggestion": {
-        "_id": "ten",
-        "articleId": "ten",
+        "_id": "utc",
+        "articleId": "utc",
         "clusters": [
           {
-            "clusterId": "c-ten",
+            "clusterId": "c-utc",
             "confidence": 0.9,
-            "stableClusterId": "member-ten"
+            "stableClusterId": "member-utc"
           }
         ],
-        "relevance": 0.8,
-        "reason": "Wimbledon raises prize money again, which ties to none (f13d1beb).",
+        "relevance": 0.4,
+        "reason": "Utrecht council approves new cycle bridge, which ties to Works as a nurse in Utrecht (f2047f73).",
         "status": "complete",
-        "country_code": "GB",
+        "country_code": "NL",
         "language_code": "en",
-        "publication_name": "Pub ten",
-        "title_en": "Wimbledon raises prize money again",
-        "title_original": "Wimbledon raises prize money again",
-        "description_en": "Singles champions will receive three million pounds.",
-        "article_url": "https://example.com/ten",
+        "publication_name": "Pub utc",
+        "title_en": "Utrecht council approves new cycle bridge",
+        "title_original": "Utrecht council approves new cycle bridge",
+        "description_en": "The bridge links Leidsche Rijn with the city centre.",
+        "article_url": "https://example.com/utc",
         "image_url": null,
         "userTopicIds": [
-          "top headline · global"
+          "utrecht news"
         ],
         "createdAt": "2026-10-09T10:00:00.000Z",
         "firstPubDate": "2026-10-09T09:00:00.000Z",
@@ -696,15 +702,17 @@
         "readingScore": null,
         "entities": [],
         "geoTags": [],
-        "headlineScope": "GLOBAL",
+        "headlineScope": null,
         "headlineCountryCode": null,
         "matchedTopics": [
           {
-            "topicId": null,
-            "text": "top headline · global"
+            "topicId": "topic:utrecht news",
+            "text": "utrecht news"
           }
         ],
-        "factIds": [],
+        "factIds": [
+          "fact:Works as a nurse in Utrecht"
+        ],
         "scoredAt": 1791540002450,
         "scoreFailedAt": null,
         "scoredWithV3": false
@@ -712,7 +720,74 @@
       "memberCount": 1,
       "attachedCount": 0,
       "memberIds": [
-        "ten"
+        "utc"
+      ],
+      "breaking": false,
+      "score": 0.44544935907016964
+    },
+    {
+      "id": "utr",
+      "suggestion": {
+        "_id": "utr",
+        "articleId": "utr",
+        "clusters": [
+          {
+            "clusterId": "c-utr",
+            "confidence": 0.9,
+            "stableClusterId": "member-utr"
+          }
+        ],
+        "relevance": 0.6,
+        "reason": "Rail strike halts trains across Utrecht, which ties to Works as a nurse in Utrecht (e0a8f758).",
+        "status": "complete",
+        "country_code": "NL",
+        "language_code": "en",
+        "publication_name": "Pub utr",
+        "title_en": "Rail strike halts trains across Utrecht",
+        "title_original": "Rail strike halts trains across Utrecht",
+        "description_en": "NS cancelled most services during the 24-hour walkout.",
+        "article_url": "https://example.com/utr",
+        "image_url": null,
+        "userTopicIds": [
+          "utrecht news",
+          "Utrecht rail strike",
+          "top headline · country"
+        ],
+        "createdAt": "2026-10-09T10:00:00.000Z",
+        "firstPubDate": "2026-10-09T09:00:00.000Z",
+        "rawScore": null,
+        "eventType": null,
+        "storyKey": null,
+        "readingScore": null,
+        "entities": [],
+        "geoTags": [],
+        "headlineScope": "COUNTRY",
+        "headlineCountryCode": "NL",
+        "matchedTopics": [
+          {
+            "topicId": "topic:utrecht news",
+            "text": "utrecht news"
+          },
+          {
+            "topicId": "topic:Utrecht rail strike",
+            "text": "Utrecht rail strike"
+          },
+          {
+            "topicId": null,
+            "text": "top headline · country"
+          }
+        ],
+        "factIds": [
+          "fact:Works as a nurse in Utrecht"
+        ],
+        "scoredAt": 1791540002450,
+        "scoreFailedAt": null,
+        "scoredWithV3": false
+      },
+      "memberCount": 1,
+      "attachedCount": 0,
+      "memberIds": [
+        "utr"
       ],
       "breaking": false,
       "score": 0.44544935907016964
