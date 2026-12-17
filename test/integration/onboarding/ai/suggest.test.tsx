@@ -132,4 +132,31 @@ describe('useOnboardingSuggest', () => {
         await h.rerender({ input: { typed: 'ho' } });
         expect(renders[short]).toEqual({ data: null, loading: false, skipped: true });
     });
+    it('a debounce dropped to 0 (Return) after the answer keeps it and asks nothing again', async () => {
+        const run = jest.fn(async () => ['house']);
+        const h = await renderHook(({ ms }: { ms: number }) => useOnboardingSuggest(run, { typed: 'hou' }, { debounceMs: ms, minChars: 3 }), {
+            initialProps: { ms: 500 },
+        });
+        await tick(500);
+        expect(h.result.current).toEqual({ data: ['house'], loading: false, skipped: false });
+        await h.rerender({ ms: 0 });
+        await tick(500);
+        expect(run).toHaveBeenCalledTimes(1);
+        expect(h.result.current).toEqual({ data: ['house'], loading: false, skipped: false });
+    });
+
+    it('a debounce dropped to 0 inside the pause asks at once, once', async () => {
+        const run = jest.fn(async () => ['house']);
+        const h = await renderHook(({ ms }: { ms: number }) => useOnboardingSuggest(run, { typed: 'hou' }, { debounceMs: ms, minChars: 3 }), {
+            initialProps: { ms: 500 },
+        });
+        await tick(100);
+        expect(run).not.toHaveBeenCalled();
+        await h.rerender({ ms: 0 });
+        await tick(0);
+        expect(run).toHaveBeenCalledTimes(1);
+        await tick(1000);
+        expect(run).toHaveBeenCalledTimes(1);
+        expect(h.result.current.data).toEqual(['house']);
+    });
 });

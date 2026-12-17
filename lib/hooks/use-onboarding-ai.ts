@@ -61,6 +61,10 @@ export function useOnboardingSuggest<I, T>(
     inputRef.current = input;
     const debounceMs = opts.debounceMs ?? (onDevice ? DEVICE_DEBOUNCE_MS : CLOUD_DEBOUNCE_MS);
     const minChars = opts.minChars ?? 0;
+    // Read through a ref: a shorter pause (Return) re-arms only a call still waiting, never re-asks an answered one.
+    const debounceRef = useRef(debounceMs);
+    debounceRef.current = debounceMs;
+    const pendingRef = useRef<{ timer: ReturnType<typeof setTimeout>; fire: () => void } | null>(null);
     // Objects are rebuilt every render; the content decides when a new call is due.
     const key = input === null ? null : JSON.stringify(input);
 
@@ -79,7 +83,8 @@ export function useOnboardingSuggest<I, T>(
         // A new fetch replaces the last query's rows, never shows them while the next
         // one loads (a stale row is not the answer to what the reader just typed).
         setState({ key, data: null, loading: true, skipped: false });
-        const timer = setTimeout(() => {
+        const fire = () => {
+            pendingRef.current = null;
             runRef.current(current, { language, signal: controller.signal }).then(
                 (data) => {
                     if (!controller.signal.aborted) setState({ key, data, loading: false, skipped: data === null });
@@ -88,12 +93,21 @@ export function useOnboardingSuggest<I, T>(
                     if (!controller.signal.aborted) setState({ key, data: null, loading: false, skipped: true });
                 },
             );
-        }, debounceMs);
+        };
+        pendingRef.current = { timer: setTimeout(fire, debounceRef.current), fire };
         return () => {
-            clearTimeout(timer);
+            if (pendingRef.current) clearTimeout(pendingRef.current.timer);
+            pendingRef.current = null;
             controller.abort();
         };
-    }, [key, language, debounceMs, minChars]);
+    }, [key, language, minChars]);
+
+    useEffect(() => {
+        const pending = pendingRef.current;
+        if (!pending) return;
+        clearTimeout(pending.timer);
+        pending.timer = setTimeout(pending.fire, debounceMs);
+    }, [debounceMs]);
 
     // The render that brings a new input comes before its effect: answer for this input, not the last one's.
     if (stored.key !== key) {
