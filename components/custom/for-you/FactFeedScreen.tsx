@@ -10,6 +10,9 @@ import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { Box } from '@/components/ui/box';
 import { HStack } from '@/components/ui/hstack';
 import { Pressable } from '@/components/ui/pressable';
+import TapPressable from '@/components/custom/cards/TapPressable';
+import { openFactPage } from '@/components/custom/facts/open-fact-page';
+import { inlineSign } from '@/lib/motion';
 import { Text } from '@/components/ui/text';
 import LeavingCard from '@/components/custom/for-you/LeavingCard';
 import { useFactListItems, type FactListItem } from '@/components/custom/for-you/fact-list-rows';
@@ -488,36 +491,58 @@ const FactFeedScreen: React.FC<FactFeedScreenProps> = ({
               style={StyleSheet.absoluteFill}
             />
           </View>
-          <View
-            ref={titleRef}
-            className="flex-1 min-w-0"
-            accessible
-            accessibilityRole="header"
-            testID="fact-feed-title"
-          >
-            {/* A headline section is not "News about:" anything, and its title
-                is app copy already in the reader's language — running it through
-                TranslatableDynamic would machine-translate a localized string. */}
-            {!isHeadline && (
-              <Text size="xs" className="text-ink-2">{t('forYou.sectionPrefix')}</Text>
-            )}
-            {isHeadline ? (
+          {isHeadline ? (
+            <View
+              ref={titleRef}
+              className="flex-1 min-w-0"
+              accessible
+              accessibilityRole="header"
+              testID="fact-feed-title"
+            >
+              {/* A headline section is not "News about:" anything, and its title
+                  is app copy already in the reader's language — running it through
+                  TranslatableDynamic would machine-translate a localized string. */}
               <Text size="lg" bold numberOfLines={1} className="text-ink">
                 {statement}
               </Text>
-            ) : (
-              <TranslatableDynamic
-                text={statement}
-                as="heading"
-                size="xl"
-                bold
-                // Two lines, then an ellipsis: a long fact title keeps its
-                // meaning without pushing the list down the screen.
-                numberOfLines={2}
-                className="text-ink"
-              />
-            )}
-          </View>
+            </View>
+          ) : (
+            // The fact's header opens its fact page (a headline section has no fact).
+            <TapPressable
+              ref={titleRef}
+              className="flex-1 min-w-0"
+              onPress={() => openFactPage({ id: factId, statement })}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('forYou.sectionPrefix')} ${statement}`}
+              testID="fact-feed-open-fact"
+            >
+              <View testID="fact-feed-title" style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                <View style={{ flex: 1, minWidth: 0 }}>
+                  <Text size="xs" className="text-ink-2">{t('forYou.sectionPrefix')}</Text>
+                  <TranslatableDynamic
+                    text={statement}
+                    as="heading"
+                    size="xl"
+                    bold
+                    // Two lines, then an ellipsis: a long fact title keeps its
+                    // meaning without pushing the list down the screen.
+                    numberOfLines={2}
+                    className="text-ink"
+                  />
+                </View>
+                {/* Decorative, under the labelled Pressable. */}
+                <MaterialIcons
+                  name="chevron-right"
+                  size={18}
+                  color={colors.ink3}
+                  style={{ transform: [{ scaleX: inlineSign() }] }}
+                  accessible={false}
+                  accessibilityElementsHidden
+                  importantForAccessibility="no-hide-descendants"
+                />
+              </View>
+            </TapPressable>
+          )}
         </HStack>
       </Box>
       )}

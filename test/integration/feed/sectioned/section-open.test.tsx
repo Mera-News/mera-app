@@ -2,7 +2,7 @@
 // list, each preview row opens its own article, and the rows sit in the section's one card with no
 // strokes. Native edges (router, reanimated, scroll plumbing) are faked.
 import { fireEvent, render } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { currentColors } from '@/lib/theme/tokens';
 import React from 'react';
 import DashboardSectionsFeed from '@/components/custom/for-you/DashboardSectionsFeed';
@@ -76,9 +76,10 @@ const row = (factId: string, n: number) =>
   ({ factId, statement: `Fact ${factId}`, groups: Array.from({ length: n }, (_, i) => group(`${factId}-${i}`)) }) as unknown as FactRow;
 
 const mockOpenArticle = jest.fn();
-const renderFeed = (rows: FactRow[]) =>
+const renderFeed = (rows: FactRow[], footer?: React.ReactElement) =>
   render(
     <DashboardSectionsFeed
+      ListFooterComponent={footer}
       rows={rows}
       openedIds={new Set()}
       sortSnapshot={{ cardStates: {}, openedArticleIds: new Set() }}
@@ -125,5 +126,19 @@ describe('Sectioned view section', () => {
     const { getByTestId, queryByTestId } = await renderFeed([row('f1', 1)]);
     expect(getByTestId('section-open-f1').props.accessibilityLabel).toBe('Fact f1, View 1 story');
     expect(queryByTestId('section-stack-edge', { includeHiddenElements: true })).toBeNull();
+  });
+});
+
+describe('after the last section', () => {
+  const footer = <Text testID="sectioned-add-fact">Add a fact</Text>;
+
+  it('the footer row (+ Add a fact) follows the sections', async () => {
+    const { getByTestId } = await renderFeed([row('f1', 2)], footer);
+    expect(getByTestId('sectioned-add-fact')).toBeTruthy();
+  });
+
+  it('an empty list has no footer row: the empty chain speaks there', async () => {
+    const { queryByTestId } = await renderFeed([], footer);
+    expect(queryByTestId('sectioned-add-fact')).toBeNull();
   });
 });

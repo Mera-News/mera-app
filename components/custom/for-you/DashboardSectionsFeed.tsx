@@ -180,6 +180,8 @@ interface DashboardSectionsFeedProps {
   ListEmptyComponent?: React.ComponentType<any> | React.ReactElement | null;
   /** The list's first item: the Feed's counts card. */
   ListHeaderComponent?: React.ReactElement;
+  /** After the last section ("+ Add a fact"); never under an empty list. */
+  ListFooterComponent?: React.ReactElement;
   /** Pull-to-refresh spinner state. Driven by the scheduler's feed-sync flag
    *  (see `useFeedSyncRefresh`), NOT by local state — so it rises on the same
    *  frame as the pull and stays up for the real duration of the sync. */
@@ -211,6 +213,7 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
   headerHeight,
   ListEmptyComponent,
   ListHeaderComponent,
+  ListFooterComponent,
   refreshing,
   onRefresh,
   rankingCtx = null,
@@ -335,6 +338,7 @@ const DashboardSectionsFeed: React.FC<DashboardSectionsFeedProps> = ({
           ) : undefined
         }
         ListEmptyComponent={ListEmptyComponent ?? undefined}
+        ListFooterComponent={sectionData.length > 0 ? ListFooterComponent : undefined}
         refreshControl={
           onRefresh ? (
             <RefreshControl

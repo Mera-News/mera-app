@@ -13,6 +13,8 @@ import { useFeedSyncRefresh, useIsFeedProcessing } from '@/components/custom/Fee
 import DashboardSectionsFeed from '@/components/custom/for-you/DashboardSectionsFeed';
 import { FeedNoFacts } from '@/components/custom/for-you/ForYouEmptyState';
 import FeedShortcuts from '@/components/custom/feed/FeedShortcuts';
+import AddRow from '@/components/custom/for-you/AddRow';
+import { openAddFactSheet } from '@/components/custom/sheets/sheet-store';
 import { useReadSnapshot } from '@/components/custom/feed/use-read-snapshot';
 import { useSectionSnapshots } from '@/components/custom/for-you/use-section-snapshots';
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
@@ -203,6 +205,7 @@ const InterestsPage: React.FC<InterestsPageProps> = ({ active, header }) => {
         headerHeight={header.headerHeight}
         ListHeaderComponent={cardItem ?? undefined}
         ListEmptyComponent={empty}
+        ListFooterComponent={<AddRow label={t('facts.addFact')} onPress={openAddFactSheet} testID="sectioned-add-fact" />}
         refreshing={refreshing}
         onRefresh={onRefresh}
         rankingCtx={userGeoLanguageCtx}
