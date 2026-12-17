@@ -85,6 +85,7 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
 
     const clear = useCallback(
         async (kind: 'factsTopics' | 'viewingHistory') => {
+            if (isProcessing || clearingFeed) return;
             const ok = await showDialog({
                 title: kind === 'factsTopics' ? t('manageData.clearProfileTitle') : t('manageData.clearHistoryTitle'),
                 body: kind === 'factsTopics' ? t('manageData.factsModalDescription') : t('manageData.viewingHistoryModalDescription'),
@@ -111,11 +112,12 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
                 setIsProcessing(false);
             }
         },
-        [deleteTables, t],
+        [deleteTables, t, isProcessing, clearingFeed],
     );
 
     // Its own busy flag, so the Clear profile spinner does not light this row.
     const clearFeedCache = useCallback(async () => {
+        if (clearingFeed || isProcessing) return;
         const ok = await showDialog({
             title: t('manageData.clearFeedCacheTitle'),
             body: t('manageData.clearFeedCacheBody'),
@@ -135,7 +137,7 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
         } finally {
             setClearingFeed(false);
         }
-    }, [t]);
+    }, [t, clearingFeed, isProcessing]);
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.base }}>
@@ -180,6 +182,7 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
                         title={t('manageData.clearProfileTitle')}
                         subtitle={t('manageData.clearProfileHint')}
                         trailing={isProcessing ? <Spinner size="small" /> : null}
+                        disabled={clearingFeed || isProcessing}
                         onPress={() => void clear('factsTopics')}
                     />
                     <Row
@@ -188,6 +191,7 @@ const ManageDataScreen: React.FC<ManageDataScreenProps> = ({ onBack }) => {
                         title={t('manageData.clearFeedCacheTitle')}
                         subtitle={t('manageData.clearFeedCacheHint')}
                         trailing={clearingFeed ? <Spinner size="small" /> : null}
+                        disabled={clearingFeed || isProcessing}
                         onPress={() => void clearFeedCache()}
                     />
                     <Row

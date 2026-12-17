@@ -217,6 +217,7 @@ const BrowserSettingsScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                     }
                     trailing={<MaterialIcons name="delete-outline" size={22} color={colors.ink2} />}
                     hideChevron
+                    accessibilityHint={t('browser.menu.deleteSiteTitle')}
                     onPress={() => void onDeleteSite(siteKey)}
                   />
                 ))}

@@ -42,8 +42,17 @@ describe('Settings > Your data', () => {
         await answer(false);
         expect(mockClear).not.toHaveBeenCalled();
 
+        // A tap while the clear runs opens no second dialog and starts no second clear (also Clear profile).
+        let finish: () => void = () => undefined;
+        mockClear.mockImplementationOnce(() => new Promise<undefined>((res) => { finish = () => res(undefined); }));
         fireEvent.press(screen.getByTestId('manage-data-clear-feed-cache'));
         await answer(true);
+        await waitFor(() => expect(mockClear).toHaveBeenCalledTimes(1));
+        const queued = useDialogQueue.getState().queue.length;
+        fireEvent.press(screen.getByTestId('manage-data-clear-feed-cache'));
+        fireEvent.press(screen.getByTestId('manage-data-clear-profile'));
+        expect(useDialogQueue.getState().queue).toHaveLength(queued);
+        await act(async () => finish());
         await waitFor(() => expect(toastManager.showSuccess).toHaveBeenCalledWith('Feed cache cleared', 'Mera is fetching and scoring your news again.'));
         expect(mockClear).toHaveBeenCalledTimes(1);
     });

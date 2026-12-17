@@ -65,6 +65,10 @@ export interface RowProps {
     readonly hideChevron?: boolean;
     readonly titleLines?: number;
     readonly testID?: string;
+    /** Ignores presses (and tells screen readers) while a long action runs. */
+    readonly disabled?: boolean;
+    /** What a press does, when the title and subtitle do not say. */
+    readonly accessibilityHint?: string;
 }
 
 export const Row: React.FC<RowProps> = ({
@@ -81,6 +85,8 @@ export const Row: React.FC<RowProps> = ({
     hideChevron = false,
     titleLines = 2,
     testID,
+    disabled = false,
+    accessibilityHint,
 }) => {
     const colors = useColors();
     const { t } = useTranslation();
@@ -115,6 +121,9 @@ export const Row: React.FC<RowProps> = ({
         <Pressable
             testID={testID}
             onPress={onPress}
+            disabled={disabled}
+            accessibilityState={{ disabled }}
+            accessibilityHint={accessibilityHint}
             accessibilityRole="button"
             accessibilityLabel={[title, beta ? t('common.beta') : null, subtitle, value].filter(Boolean).join(', ')}
         >
