@@ -41,6 +41,8 @@ jest.mock('react-native-reanimated', () => {
     };
 });
 jest.mock('@/components/custom/toast/IndeterminateBar', () => () => null);
+// The country pages' sort chip (page-sort.test.tsx covers it).
+jest.mock('@/components/custom/nav/InlineChoiceChip', () => () => null);
 jest.mock('@/components/custom/explore/ExploreSetupSheet', () => () => null);
 jest.mock('@/components/custom/cards/ArticleStandaloneCompactCard', () => ({ ArticleStandaloneCompactCard: () => null }));
 let mockCountries: string[] = [];

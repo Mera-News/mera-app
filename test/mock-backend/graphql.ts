@@ -191,6 +191,16 @@ const articlePage = (c: Ctx, list: readonly FixtureArticle[]) => {
 query<'articlesForCountry'>('GetArticlesForCountry', (c) => ({
     articlesForCountry: articlePage(c, articlesForCountry(c.variables.countryCode)),
 }));
+// With `order` (untyped until the app's schema carries the argument): NEWEST as stored, TOP_HEADLINES by story size.
+ops.push({
+    kind: 'query',
+    name: 'GetArticlesForCountryOrdered',
+    resolve: (c: Ctx) => {
+        const own = articlesForCountry(c.variables.countryCode as string | null | undefined);
+        const ordered = c.variables.order === 'TOP_HEADLINES' ? [...own].sort((a, b) => clusterSize(b) - clusterSize(a)) : own;
+        return { articlesForCountry: articlePage(c, ordered) };
+    },
+});
 
 const headlinesPage = (c: Ctx) => {
     const leaders = storyLeaders(articlesForCountry(c.variables.countryCode));

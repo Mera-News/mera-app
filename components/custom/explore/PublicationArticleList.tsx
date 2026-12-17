@@ -1,17 +1,19 @@
-// A followed publication's Explore page (`pub:<id>`): the publication page's Latest list and query
-// (`usePublicationArticles`, NEWEST, the on-device list when offline), as World's compact rows. Wired like
+// A followed publication's Explore page (`pub:<id>`): the publication page's list and query
+// (`usePublicationArticles`, Latest or Headlines per the page's sort chip, the on-device list when offline),
+// as World's compact rows. `CountryLatestList` is the same list for a country page's Latest
+// (`articlesForCountry(order: NEWEST)`, nothing on the device to show offline). Wired like
 // ScopeArticleList: the FlatList is always rendered (react-native-screens walks `subviews[0]`), scroll ticks
 // and the tab header's handler are composed on the UI thread, the tab re-tap reaches it through
 // usePageScrollTarget, and it paginates only while active. No link to the full publication page: each row's
 // publication name opens it.
 import { MaterialIcons } from '@expo/vector-icons';
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RefreshControl, type ListRenderItem } from 'react-native';
+import { RefreshControl, View, type ListRenderItem } from 'react-native';
 import Animated, { runOnJS, useAnimatedScrollHandler, useComposedEventHandler, useSharedValue } from 'react-native-reanimated';
 
 import { ArticleStandaloneCompactCard } from '@/components/custom/cards/ArticleStandaloneCompactCard';
-import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
+import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET, PAGE_TITLE_GAP } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { Box } from '@/components/ui/box';
 import { Button, ButtonText } from '@/components/ui/button';
@@ -19,26 +21,81 @@ import { Spinner } from '@/components/ui/spinner';
 import { Text } from '@/components/ui/text';
 import { VStack } from '@/components/ui/vstack';
 import type { NewsArticle } from '@/lib/generated/graphql-types';
-import { usePublicationArticles } from '@/lib/hooks/use-publication-articles';
+import { ArticleService } from '@/lib/article-service';
+import {
+    makeUsePublicationArticles,
+    usePublicationArticles,
+    type PublicationArticlesResult,
+    type PublisherArticleOrder,
+} from '@/lib/hooks/use-publication-articles';
+import { useNetworkStore } from '@/lib/stores/network-store';
 import { useOpenArticle } from '@/lib/hooks/use-open-article';
 import { articleHref } from '@/lib/navigation/article-href';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
-interface Props {
-    readonly publisherId: string;
-    readonly sourceNames?: readonly string[];
+interface ListProps {
     readonly active: boolean;
     readonly headerHeight: number;
     readonly scrollHandler?: ReturnType<typeof useAnimatedScrollHandler>;
     readonly bottomClearance: number;
+    /** Above the rows, inside the list header (the sort chip). Hidden once the server ignored the order. */
+    readonly leading?: React.ReactNode;
+    /** Told when the list becomes the visible page. */
+    readonly onActive?: () => void;
+    /** Told once when the server answered without applying the asked order (an older server). */
+    readonly onOrderIgnored?: () => void;
 }
 
-export default function PublicationArticleList({ publisherId, sourceNames, active, headerHeight, scrollHandler, bottomClearance }: Props) {
+interface Props extends ListProps {
+    readonly publisherId: string;
+    readonly sourceNames?: readonly string[];
+    readonly order?: PublisherArticleOrder;
+}
+
+export default function PublicationArticleList({ publisherId, sourceNames, order = 'NEWEST', ...rest }: Props) {
+    const result = usePublicationArticles(publisherId, order, { sourceNames });
+    return <ArticleList result={result} testID={`explore-pub-list-${publisherId}`} {...rest} />;
+}
+
+// The country port: the publisher hook with articlesForCountry and no on-device list.
+const useCountryArticles = makeUsePublicationArticles({
+    fetchPage: (alpha3, order, after, first) => ArticleService.getArticlesForCountry(alpha3, { order, after, first }),
+    loadLocal: async () => [],
+    isOffline: () => useNetworkStore.getState().isConnected === false,
+    onReconnect: (listener) =>
+        useNetworkStore.subscribe((s, prev) => {
+            if (s.isConnected === true && prev.isConnected === false) listener();
+        }),
+});
+
+/** A country page's Latest: `alpha3` is the scope's alpha-3 code. */
+export function CountryLatestList({ alpha3, ...rest }: ListProps & { readonly alpha3: string }) {
+    const result = useCountryArticles(alpha3, 'NEWEST');
+    return <ArticleList result={result} testID={`explore-country-latest-${alpha3}`} {...rest} />;
+}
+
+function ArticleList({
+    result,
+    testID,
+    active,
+    headerHeight,
+    scrollHandler,
+    bottomClearance,
+    leading,
+    onActive,
+    onOrderIgnored,
+}: ListProps & { readonly result: PublicationArticlesResult; readonly testID: string }) {
     const { t } = useTranslation();
     const colors = useColors();
     const openArticle = useOpenArticle();
-    const { articles, state, loadMoreState, hasMore, refreshing, loadMore, refresh } = usePublicationArticles(publisherId, 'NEWEST', { sourceNames });
+    const { articles, state, loadMoreState, hasMore, refreshing, loadMore, refresh, orderApplied } = result;
+    useEffect(() => {
+        if (active) onActive?.();
+    }, [active, onActive]);
+    useEffect(() => {
+        if (!orderApplied) onOrderIgnored?.();
+    }, [orderApplied, onOrderIgnored]);
 
     const listRef = useRef<Animated.FlatList<NewsArticle>>(null);
     const offset = useSharedValue(0);
@@ -102,7 +159,7 @@ export default function PublicationArticleList({ publisherId, sourceNames, activ
     return (
         <Animated.FlatList
             ref={listRef}
-            testID={`explore-pub-list-${publisherId}`}
+            testID={testID}
             data={articles}
             renderItem={renderItem}
             keyExtractor={(item, index) => item._id || `article-${index}`}
@@ -128,6 +185,7 @@ export default function PublicationArticleList({ publisherId, sourceNames, activ
             onEndReached={active && hasMore ? loadMore : undefined}
             onEndReachedThreshold={0.5}
             onContentSizeChange={notifyScrollTick}
+            ListHeaderComponent={leading && orderApplied ? <View style={{ marginBottom: PAGE_TITLE_GAP }}>{leading}</View> : undefined}
             ListEmptyComponent={empty}
             ListFooterComponent={footer}
         />

@@ -1,6 +1,7 @@
 import ExploreSetupSheet from '@/components/custom/explore/ExploreSetupSheet';
 import { commitExploreDraft, type DraftPage, type ExploreCommitResult, type ExploreDraft } from '@/components/custom/explore/explore-setup-draft';
-import PublicationArticleList from '@/components/custom/explore/PublicationArticleList';
+import PageSortChip, { type ExploreSort } from '@/components/custom/explore/PageSortChip';
+import PublicationArticleList, { CountryLatestList } from '@/components/custom/explore/PublicationArticleList';
 import ScopeArticleList, { type ExploreWindowHours } from '@/components/custom/explore/ScopeArticleList';
 import { useExplorePages, type ExplorePage } from '@/components/custom/explore/use-explore-pages';
 import { PAGE_META, alpha2OfPage, type PageId } from '@/components/custom/nav/page-registry';
@@ -40,6 +41,12 @@ const DEFAULT_WINDOW: ExploreWindowHours = 24;
  * (`PublicationArticleList`). The title reads "Headlines" on World and country
  * pages, the publication's name on its page.
  *
+ * Country and publication lists lead with a Latest / Headlines chip; World has
+ * none. The pick is per page and session state only (publication pages start on
+ * Latest, country pages on Headlines). A country's Latest is newest first
+ * (`CountryLatestList`), without the topic pick or the reader's Places; a server
+ * that ignores the order latches country pages back to Headlines.
+ *
  * The + chip opens the setup sheet (a draft, written on Done or on a
  * publication's +). A long press on a chip shows × on every chip but World;
  * × removes with Undo.
@@ -67,6 +74,19 @@ export function WorldPages() {
     const [pageFacets, setPageFacets] = useState<Readonly<Record<string, readonly CanonicalTopicFacet[]>>>({});
     const [activeId, setActiveId] = useState<string | null>(null);
     const [latched, setLatched] = useState(false);
+    // Latest / Headlines per page: session state only, never stored.
+    const [sorts, setSorts] = useState<Readonly<Record<string, ExploreSort>>>({});
+    const [countryLatestOff, setCountryLatestOff] = useState(false);
+    const latchCountryLatest = useCallback(() => setCountryLatestOff(true), []);
+    const sortOf = useCallback(
+        (p: ExplorePage | undefined): ExploreSort =>
+            p?.kind === 'publication' ? (sorts[p.id] ?? 'latest') : p?.kind === 'country' && !countryLatestOff ? (sorts[p.id] ?? 'headlines') : 'headlines',
+        [sorts, countryLatestOff],
+    );
+    const sortChip = useCallback(
+        (p: ExplorePage) => <PageSortChip value={sortOf(p)} onChange={(next) => setSorts((prev) => ({ ...prev, [p.id]: next }))} />,
+        [sortOf],
+    );
     useEffect(() => {
         let live = true;
         ArticleService.getCanonicalTopics().then(
@@ -184,13 +204,33 @@ export function WorldPages() {
         ({ pageId, active, header }: PageRenderProps) => {
             const page = pages.find((p) => p.id === pageId);
             if (!page) return null;
+            const sort = sortOf(page);
+            const markActive = () => setActiveId(pageId);
             if (page.kind === 'publication') {
                 return (
                     <PublicationArticleList
-                        // An app-language change is a fresh list.
-                        key={`${page.pub.publisherId}:${language}`}
+                        // An app-language or sort change is a fresh list.
+                        key={`${page.pub.publisherId}:${language}:${sort}`}
                         publisherId={page.pub.publisherId}
                         sourceNames={page.pub.sourceNames}
+                        order={sort === 'latest' ? 'NEWEST' : 'TOP_HEADLINES'}
+                        leading={sortChip(page)}
+                        onActive={markActive}
+                        active={active}
+                        headerHeight={header.headerHeight}
+                        scrollHandler={header.scrollHandler}
+                        bottomClearance={listEndClearance}
+                    />
+                );
+            }
+            if (page.kind === 'country' && sort === 'latest' && page.world.scope.countryCodeAlpha3) {
+                return (
+                    <CountryLatestList
+                        key={`latest:${page.world.scope.countryCodeAlpha3}:${language}`}
+                        alpha3={page.world.scope.countryCodeAlpha3}
+                        leading={sortChip(page)}
+                        onActive={markActive}
+                        onOrderIgnored={latchCountryLatest}
                         active={active}
                         headerHeight={header.headerHeight}
                         scrollHandler={header.scrollHandler}
@@ -205,11 +245,12 @@ export function WorldPages() {
                 <ScopeArticleList
                     // A topic, app-language or Places change is a fresh list: new first page,
                     // cursor and generation. The pager keys the panel by page id.
-                    key={`${DEFAULT_WINDOW}:${topicId ?? ''}:${language}:${countriesKey}`}
+                    key={`${DEFAULT_WINDOW}:${topicId ?? ''}:${language}:${countriesKey}:${sort}`}
                     topicId={topicId}
                     language={language}
                     countries={countries}
                     pickLabel={pickName}
+                    leading={page.kind === 'country' && !countryLatestOff ? sortChip(page) : undefined}
                     onFacets={reportFacets(pageId)}
                     scope={page.world.scope}
                     windowHours={DEFAULT_WINDOW}
@@ -223,13 +264,16 @@ export function WorldPages() {
                 />
             );
         },
-        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey],
+        [pages, loaded, listEndClearance, pageFacets, pick, pickName, reportFacets, language, countries, countriesKey, sortOf, sortChip, latchCountryLatest, countryLatestOff],
     );
 
     const activeFacets = activeId ? pageFacets[activeId] : undefined;
     // A set pick keeps the pill (and its ✕) while the next page loads.
+    // Latest takes no topic pick, so the pill hides there.
     const showPill =
-        WORLD_TOPIC_PILL_ENABLED && online && !latched && topics.length > 0 && (!!pick || !!activeFacets?.some((f) => f.count > 0));
+        WORLD_TOPIC_PILL_ENABLED &&
+        sortOf(pages.find((p) => p.id === activeId)) !== 'latest' &&
+        online && !latched && topics.length > 0 && (!!pick || !!activeFacets?.some((f) => f.count > 0));
 
     return (
         <>
