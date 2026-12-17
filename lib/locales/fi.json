@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Jotkin tosiasiat ovat tärkeämpiä kuin toiset",
-            "body": "Sinä-välilehdellä voit avata tosiasiasi ja napauttaa mitä tahansa, minkä Mera tietää sinusta. Voit nostaa tai laskea sen painoarvoa, muotoilla sen uudelleen tai poistaa sen. Painoarvon laskeminen on lempeämpää kuin poistaminen, ja yleensä se on parempi ensimmäinen valinta.",
+            "body": "Avaa Sinä-välilehdeltä tietosi ja napauta mitä tahansa, minkä Mera tietää sinusta, asettaaksesi sen syöttötason, muotoillaksi sen uudelleen tai poistaaksesi sen. Tason laskeminen on lempeämpää kuin poistaminen, ja yleensä se on parempi ensimmäinen vaihtoehto.",
             "ask": "Miten muutan jonkin tosiasiani tärkeyttä?"
           },
           "your-profile": {

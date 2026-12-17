@@ -1837,7 +1837,7 @@
       "deleteTopicA11y": "Efase {{topic}}",
       "deleteTopicTitle": "Efase sijè a?",
       "deleteTopicBody": "Mera sispann itilize l pou reyalite sa a epi l p ap sijere l ankò. Ou ka remete l soti nan Montre mwens nan.",
-      "feedLevel": "Nivo fiks"
+      "feedLevel": "Nivo fil la"
     }
   },
   "optimisationPlan": {
@@ -2010,7 +2010,7 @@
           },
           "importance": {
             "headline": "Gen kèk reyalite ki pi enpòtan pase lòt",
-            "body": "Nan onglet You a, louvri reyalite ou yo epi klike sou nenpòt bagay Mera konnen sou ou pou ajiste konbyen li konte, reekri l, oswa retire l. Diminye yon bagay se pi dou pase efase l, epi souvan se pi bon premye etap la.",
+            "body": "Nan langlet You, ouvri reyalite ou yo epi tape sou nenpòt bagay Mera konnen sou ou pou chanje nivo li nan fil nouvèl la, ekri l yon lòt jan, oswa retire l. Bese yon bagay se pi dousman pase efase l, epi souvan se pi bon premye etap la.",
             "ask": "Kijan pou m chanje enpòtans yon reyalite nan mwen?"
           },
           "your-profile": {

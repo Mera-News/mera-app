@@ -1984,7 +1984,7 @@
       "deleteTopicA11y": "Scrios {{topic}}",
       "deleteTopicTitle": "Scrios an t-ábhar?",
       "deleteTopicBody": "Stopfaidh Mera de é a úsáid don fhíric seo agus ní mholfaidh sé arís é. Is féidir leat é a fháil ar ais ó Taispeáin níos lú de.",
-      "feedLevel": "Leibhéal an fheeds"
+      "feedLevel": "Leibhéal an tsrutha"
     }
   },
   "optimisationPlan": {
@@ -2163,7 +2163,7 @@
           },
           "importance": {
             "headline": "Tá roinnt fíricí níos tábhachtaí ná cinn eile",
-            "body": "Sa chluaisín Tusa, oscail do fhíricí agus cliceáil ar aon rud atá ar eolas ag Mera fútsa chun a mhéid a chuireann sé le do chuid a laghdú, é a athscríobh nó a bhaint. Is bog an rud é a laghdú seachas é a scriosadh, agus is minic gurb é sin an chéad chéim is fearr.",
+            "body": "Ar an gcluaisín Tusa, oscail do fhíricí agus tapáil ar aon rud atá ar eolas ag Mera fút chun a leibhéal sa bhfotha a shocrú, é a athscríobh, nó é a bhaint. Is séimhe rud a laghdú ná é a scriosadh, agus de ghnáth is é an chéad chéim is fearr é.",
             "ask": "Conas a athraím cé chomh tábhachtach is atá ceann de mo fhíricí?"
           },
           "your-profile": {

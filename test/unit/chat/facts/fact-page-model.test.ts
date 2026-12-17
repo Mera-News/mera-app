@@ -36,6 +36,9 @@ describe('fact page model', () => {
         expect(isLeftOut(hidden)).toBe(true);
         expect(isLeftOut(row('2', { relevance: 0.6, factLevelFloor: 0.6 }))).toBe(false);
         expect(isLeftOut(row('3', { relevance: 0.6 }))).toBe(false);
+        // A row still waiting for its note, under the floor, is left out too: never in neither list.
+        expect(isLeftOut(row('4', { status: 'reason_pending', relevance: 0.6, factLevelFloor: 0.8 } as never))).toBe(true);
+        expect(isLeftOut(row('5', { status: 'reason_pending', relevance: 0.6 } as never))).toBe(false);
         expect(leftOutStories([hidden], 'f1', NOW).map((s) => s.data._id)).toEqual(['1']);
     });
 

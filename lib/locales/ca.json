@@ -2061,7 +2061,7 @@
           },
           "importance": {
             "headline": "Alguns fets importen més que d'altres",
-            "body": "A la pestanya Tu, obre els teus fets i toca qualsevol cosa que Mera sàpiga sobre tu per augmentar o reduir-ne la importància, reformular-la o eliminar-la. Rebaixar-la és més suau que esborrar-la, i normalment és millor primer pas.",
+            "body": "A la pestanya Tu, obre els teus fets i toca qualsevol cosa que Mera sàpiga sobre tu per ajustar-ne el nivell al feed, reformular-la o eliminar-la. Baixar-ne el nivell és més suau que esborrar-la, i normalment és el millor primer pas.",
             "ask": "Com canvio la importància d'un dels meus fets?"
           },
           "your-profile": {
