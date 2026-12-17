@@ -455,6 +455,8 @@ const PageStrip: React.FC<PageStripProps> = ({
           size="header"
           availableWidth={trackSpace}
           fullWidth={fullWidth}
+          // Four pages with icons do not fit a phone: a full-width track shows names only.
+          namesFirst={fullWidth}
           progress={progress}
           value={activeId}
           onChange={onSelect}
