@@ -496,7 +496,6 @@
     "settings": "تنظیمات",
     "world": "جهان",
     "library": "کتابخانه",
-    "you": "شما",
     "exploreTitle": "کاوش"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "دنبال کردن {{story}}"
   },
   "notificationCenter": {
-    "title": "اعلان‌ها",
     "empty": "همه‌چیز را دیده‌ای",
     "dailyLimitTitle": "میرا خواندن امروزش را انجام داده",
     "dailyLimitBody": "میرا بعد از بازنشانی روزانه دوباره برایت می‌خواند.",

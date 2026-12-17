@@ -30,7 +30,7 @@ beforeEach(() => resetStore(store));
 afterEach(() => restoreFaults());
 
 describe('parseStartupTab', () => {
-  it.each(['feed', 'world', 'library'] as const)('accepts %s as-is', (tab) => {
+  it.each(['feed', 'stories', 'world', 'library', 'you'] as const)('accepts %s as-is', (tab) => {
     expect(parseStartupTab(tab)).toBe(tab);
   });
 
@@ -42,8 +42,8 @@ describe('parseStartupTab', () => {
     expect(parseStartupTab(stored)).toBe(tab);
   });
 
-  it.each([null, undefined, '', 'dashboard', 'you', 'bogus'])('falls back to feed for %p', (raw) => {
-    // 'dashboard' is the user-facing label, 'you' a tab that is not an open-on-launch option.
+  it.each([null, undefined, '', 'dashboard', 'profile', 'bogus'])('falls back to feed for %p', (raw) => {
+    // 'dashboard' is the user-facing label, 'profile' a page, not a tab.
     expect(parseStartupTab(raw)).toBe('feed');
   });
 });
@@ -53,6 +53,8 @@ describe('readStartupTab (the cold-start router, before hydration)', () => {
     ['feed', 'feed'],
     ['world', 'world'],
     ['library', 'library'],
+    ['stories', 'stories'],
+    ['you', 'you'],
     ['for_you', 'feed'],
     ['around', 'world'],
   ])('stored %s opens the %s tab, with the store still unhydrated', async (stored, route) => {

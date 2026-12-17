@@ -1111,7 +1111,6 @@
     "settings": "Настройки",
     "world": "Мир",
     "library": "Библиотека",
-    "you": "Вы",
     "exploreTitle": "Обзор"
   },
   "swipeFeed": {
@@ -1304,7 +1303,6 @@
     "followStoryA11y": "Следить за: {{story}}"
   },
   "notificationCenter": {
-    "title": "Уведомления",
     "empty": "Вы всё просмотрели",
     "dailyLimitTitle": "Мера использовала сегодняшнее чтение",
     "dailyLimitBody": "Мера снова читает для вас после ежедневного сброса.",

@@ -496,7 +496,6 @@
     "settings": "సెట్టింగ్‌లు",
     "world": "ప్రపంచం",
     "library": "లైబ్రరీ",
-    "you": "మీరు",
     "exploreTitle": "అన్వేషించు"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "{{story}} ను అనుసరించు"
   },
   "notificationCenter": {
-    "title": "నోటిఫికేషన్లు",
     "empty": "అన్నీ చూసేశారు",
     "dailyLimitTitle": "మేరా ఈరోజు పఠనాన్ని ఉపయోగించింది",
     "dailyLimitBody": "రోజువారీ రీసెట్ తర్వాత మేరా మళ్ళీ మీ కోసం చదువుతుంది.",

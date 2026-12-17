@@ -113,9 +113,12 @@ describe('readNavShape + spotFromShape', () => {
 describe('parseResumeSpot', () => {
   const spot: ResumeSpot = {
     v: 1,
-    tab: 'you',
-    page: 'settings',
-    tabStack: [{ route: 'fact', params: { factId: 'f1' } }],
+    tab: 'feed',
+    page: 'profile',
+    tabStack: [
+      { route: 'facts', params: {} },
+      { route: 'fact', params: { factId: 'f1' } },
+    ],
     rootStack: [{ route: 'publication', params: { name: 'The Hindu', country: 'IND' } }],
   };
 
@@ -134,6 +137,20 @@ describe('parseResumeSpot', () => {
     expect(parseResumeSpot(raw)).toBeNull();
   });
 
+  it('accepts the Stories tab', () => {
+    const stories = { v: 1, tab: 'stories', page: 'stories', tabStack: [], rootStack: [] };
+    expect(parseResumeSpot(stories)).toEqual(stories);
+  });
+
+  it("drops a page of another tab (an older bundle's You > Profile)", () => {
+    expect(parseResumeSpot({ v: 1, tab: 'you', page: 'profile', tabStack: [], rootStack: [] })?.page).toBeNull();
+    expect(parseResumeSpot({ v: 1, tab: 'feed', page: 'notifications', tabStack: [], rootStack: [] })?.page).toBeNull();
+  });
+
+  it("does not restore an older bundle's Profile screens in the Settings stack", () => {
+    expect(parseResumeSpot({ v: 1, tab: 'you', page: null, tabStack: [{ route: 'facts', params: {} }], rootStack: [] })).toBeNull();
+  });
+
   it('keeps only the path from an older bundle marker that carries a scroll (owner: no scroll restore)', () => {
     expect(parseResumeSpot({ ...spot, scroll: { y: 2400, anchorId: 'row', anchorDelta: 12 } })).toEqual(spot);
   });
@@ -144,12 +161,12 @@ describe('planRestore', () => {
     const steps = planRestore({
       v: 1,
       tab: 'feed',
-      page: 'notifications',
+      page: 'profile',
       tabStack: [{ route: 'interest', params: { factId: 'f1' } }],
       rootStack: [{ route: 'story-timeline', params: { trackedStoryId: 's1' } }],
     });
     expect(steps).toEqual([
-      { kind: 'page', page: 'notifications' },
+      { kind: 'page', page: 'profile' },
       { kind: 'tab', href: '/logged-in/app_container/feed' },
       { kind: 'push', href: '/logged-in/app_container/feed/interest', params: { factId: 'f1' }, chain: ['tab:feed', 't:interest'] },
       { kind: 'push', href: '/logged-in/story-timeline', params: { trackedStoryId: 's1' }, chain: ['tab:feed', 't:interest', 'r:story-timeline'] },

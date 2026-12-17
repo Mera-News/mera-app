@@ -496,7 +496,6 @@
     "settings": "Paramèt",
     "world": "Mond",
     "library": "Bibliyotèk",
-    "you": "Ou",
     "exploreTitle": "Eksplore"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Swiv {{story}}"
   },
   "notificationCenter": {
-    "title": "Notifikasyon",
     "empty": "Ou fin tout bagay",
     "dailyLimitTitle": "Mera fin itilize lekti jodi a",
     "dailyLimitBody": "Mera ap li pou ou ankò apre reyinisyalizasyon chak jou a.",

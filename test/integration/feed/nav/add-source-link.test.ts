@@ -118,5 +118,5 @@ it('an unknown publisher or a failed lookup writes nothing and says so', async (
     await open();
     expect(await kinds()).toEqual(['none', 'none']);
     expect(router.push).not.toHaveBeenCalled();
-    expect(infoToast).toHaveBeenCalledWith("Couldn't add that publication. Find it in Sources instead.");
+    expect(infoToast).toHaveBeenCalledWith("Couldn't add that publication. Find it in Publications instead.");
 });

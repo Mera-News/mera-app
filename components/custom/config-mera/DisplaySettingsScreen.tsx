@@ -1,6 +1,6 @@
 import DrillDownHeader from '@/components/custom/config-panel/DrillDownHeader';
 import { setFeedMinimap, useFeedMinimap } from '@/components/custom/feed/feed-view-prefs';
-import { TAB_LABEL_KEYS } from '@/components/custom/nav/page-registry';
+import { TAB_LABEL_KEYS, TAB_ORDER } from '@/components/custom/nav/page-registry';
 import { Group, GroupLabel, Help, Row } from '@/components/custom/you/rows';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Pressable } from '@/components/ui/pressable';
@@ -34,7 +34,8 @@ export const TEXT_SIZE_LABEL_KEYS = [
   'display.textSizeStepLarger',
 ] as const;
 
-const STARTUP_TABS: LaunchTab[] = ['feed', 'world', 'library'];
+/** Every tab, in the bar's order. */
+const STARTUP_TABS: readonly LaunchTab[] = TAB_ORDER;
 
 /**
  * Settings > Display (FinalSettings #6, #7): Text (size, preview, one helper

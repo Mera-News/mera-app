@@ -248,8 +248,9 @@ const MeraButtonHost: React.FC = () => {
   // chat the button is unmounted and it returns at rest; every other hide and return fades.
   if (chatOpen) return null;
   const visible = meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp });
-  // Search and the article pages carry no page of their own: the generic set.
-  const page: MeraPageKey = (onTab ? pageKeyFor(surface) : null) ?? 'settings';
+  // A story timeline speaks for Stories; Search and the article pages carry
+  // no page of their own: the generic set.
+  const page: MeraPageKey = (onTab ? pageKeyFor(surface) : route === 'story' ? 'stories' : null) ?? 'settings';
 
   return (
     <Appear

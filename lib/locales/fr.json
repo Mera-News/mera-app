@@ -1057,7 +1057,6 @@
     "settings": "Paramètres",
     "world": "Monde",
     "library": "Bibliothèque",
-    "you": "Vous",
     "exploreTitle": "Explorer"
   },
   "swipeFeed": {
@@ -1237,7 +1236,6 @@
     "followStoryA11y": "Suivre {{story}}"
   },
   "notificationCenter": {
-    "title": "Notifications",
     "empty": "Vous êtes à jour",
     "dailyLimitTitle": "Mera a utilisé la lecture du jour",
     "dailyLimitBody": "Mera reprend sa lecture pour vous après la réinitialisation quotidienne.",

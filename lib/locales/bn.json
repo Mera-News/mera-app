@@ -496,7 +496,6 @@
     "settings": "সেটিংস",
     "world": "বিশ্ব",
     "library": "লাইব্রেরি",
-    "you": "আপনি",
     "exploreTitle": "অন্বেষণ"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "{{story}} অনুসরণ করুন"
   },
   "notificationCenter": {
-    "title": "বিজ্ঞপ্তি",
     "empty": "আপনার সব দেখা হয়ে গেছে",
     "dailyLimitTitle": "মেরা আজকের পড়া শেষ করেছে",
     "dailyLimitBody": "দৈনিক রিসেটের পরে মেরা আবার আপনার জন্য পড়বে।",

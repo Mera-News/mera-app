@@ -496,7 +496,6 @@
     "settings": "Asetukset",
     "world": "Maailma",
     "library": "Kirjasto",
-    "you": "Sinä",
     "exploreTitle": "Tutustu"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Seuraa juttua {{story}}"
   },
   "notificationCenter": {
-    "title": "Ilmoitukset",
     "empty": "Olet ajan tasalla",
     "dailyLimitTitle": "Mera on käyttänyt tämän päivän lukukiintiön",
     "dailyLimitBody": "Mera lukee sinulle taas päivittäisen nollauksen jälkeen.",

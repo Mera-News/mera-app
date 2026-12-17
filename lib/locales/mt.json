@@ -571,7 +571,6 @@
     "settings": "Impostazzjonijiet",
     "world": "Dinja",
     "library": "Librerija",
-    "you": "Int",
     "exploreTitle": "Esplora"
   },
   "swipeFeed": {
@@ -773,7 +772,6 @@
     "followStoryA11y": "Segwi {{story}}"
   },
   "notificationCenter": {
-    "title": "Notifiki",
     "empty": "Kollox aġġornat",
     "dailyLimitTitle": "Mera spiċċat il-qari ta' llum",
     "dailyLimitBody": "Mera taqra għalik mill-ġdid wara r-reset ta' kuljum.",

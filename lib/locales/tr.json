@@ -1049,7 +1049,6 @@
     "settings": "Ayarlar",
     "world": "Dünya",
     "library": "Kitaplık",
-    "you": "Siz",
     "exploreTitle": "Keşfet"
   },
   "swipeFeed": {
@@ -1230,7 +1229,6 @@
     "followStoryA11y": "{{story}} haberini takip et"
   },
   "notificationCenter": {
-    "title": "Bildirimler",
     "empty": "Her şeyi okudun",
     "dailyLimitTitle": "Mera bugünkü okumasını kullandı",
     "dailyLimitBody": "Mera, günlük sıfırlamadan sonra senin için yeniden okur.",

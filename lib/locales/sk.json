@@ -546,7 +546,6 @@
     "settings": "Nastavenia",
     "world": "Svet",
     "library": "Knižnica",
-    "you": "Ty",
     "exploreTitle": "Objavovať"
   },
   "swipeFeed": {
@@ -741,7 +740,6 @@
     "followStoryA11y": "Sledovať {{story}}"
   },
   "notificationCenter": {
-    "title": "Upozornenia",
     "empty": "Máte všetko prečítané",
     "dailyLimitTitle": "Mera už dnes použila čítanie",
     "dailyLimitBody": "Mera pre vás opäť číta po dennom resete.",

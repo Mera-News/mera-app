@@ -33,8 +33,9 @@ interface CurrentSurfaceState {
   surface: SurfaceId | null;
   arrangeOpen: boolean;
   headerBottom: HeaderBottom | null;
-  /** A tab's dot: new content there (Feed: articles arrived while away; You:
-   *  unread notices). Set by each tab's owner, drawn by the tab layout. */
+  /** A tab's dot: new content there (For you: articles arrived while away).
+   *  Set by each tab's owner, drawn by the tab layout, which ORs in Stories'
+   *  unseen updates and Library's checks and unread notices. */
   tabDots: Readonly<Record<TabId, boolean>>;
   /** The article an `article` surface is about (the Mera button opens on it). */
   article: AskMeraSubject | null;
@@ -47,7 +48,7 @@ const INITIAL: CurrentSurfaceState = {
   surface: null,
   arrangeOpen: false,
   headerBottom: null,
-  tabDots: { feed: false, world: false, library: false, you: false },
+  tabDots: { feed: false, stories: false, world: false, library: false, you: false },
   article: null,
   tabHeaderBottom: null,
 };

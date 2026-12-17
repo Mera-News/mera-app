@@ -496,7 +496,6 @@
     "settings": "सेटिंग्ज",
     "world": "जग",
     "library": "लायब्ररी",
-    "you": "तुम्ही",
     "exploreTitle": "शोधा"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "{{story}} चे अनुसरण करा"
   },
   "notificationCenter": {
-    "title": "सूचना",
     "empty": "तुम्ही सर्व वाचले आहे",
     "dailyLimitTitle": "मेराने आजचे वाचन वापरले आहे",
     "dailyLimitBody": "दैनिक रीसेटनंतर मेरा पुन्हा तुमच्यासाठी वाचेल.",

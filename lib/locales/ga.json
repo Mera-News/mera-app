@@ -571,7 +571,6 @@
     "settings": "Socruithe",
     "world": "An Domhan",
     "library": "Leabharlann",
-    "you": "Tusa",
     "exploreTitle": "Iniúch"
   },
   "swipeFeed": {
@@ -773,7 +772,6 @@
     "followStoryA11y": "Lean {{story}}"
   },
   "notificationCenter": {
-    "title": "Fógraí",
     "empty": "Tá gach rud léite agat",
     "dailyLimitTitle": "Tá léamh an lae úsáidte ag Mera",
     "dailyLimitBody": "Léann Mera duit arís tar éis athshocraithe laethúil.",

@@ -1032,7 +1032,6 @@
     "settings": "การตั้งค่า",
     "world": "โลก",
     "library": "คลัง",
-    "you": "คุณ",
     "exploreTitle": "สำรวจ"
   },
   "swipeFeed": {
@@ -1210,7 +1209,6 @@
     "followStoryA11y": "ติดตาม {{story}}"
   },
   "notificationCenter": {
-    "title": "การแจ้งเตือน",
     "empty": "คุณอัปเดตครบแล้ว",
     "dailyLimitTitle": "เมร่า ใช้การอ่านของวันนี้ไปแล้ว",
     "dailyLimitBody": "เมร่าจะกลับมาอ่านให้คุณอีกครั้งหลังการรีเซ็ตรายวัน",

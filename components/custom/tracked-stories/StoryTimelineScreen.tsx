@@ -23,6 +23,7 @@ import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, ListRenderItem, RefreshControl, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MERA_BUTTON_BAR_GAP, MERA_BUTTON_SIZE } from '@/lib/navigation/tab-bar';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 
 /** A 44pt header button, numeric (never hitSlop). */
@@ -340,7 +341,8 @@ const StoryTimelineScreen: React.FC<StoryTimelineScreenProps> = ({ trackedStoryI
                     // F35: the same 16pt side margins as Explore's list; the
                     // cards ran edge to edge.
                     paddingHorizontal: 16,
-                    paddingBottom: insets.bottom + 40,
+                    // The last card clears the Mera button (the detail screens' rule).
+                    paddingBottom: insets.bottom + MERA_BUTTON_BAR_GAP + MERA_BUTTON_SIZE + 12,
                     flexGrow: 1,
                 }}
                 showsVerticalScrollIndicator={false}

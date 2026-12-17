@@ -51,21 +51,23 @@ export function meraButtonFrame(size: { width: number; height: number }, g: Butt
 }
 
 /** What kind of route is showing, from expo-router's segments. */
-export type MeraRouteKind = 'tab' | 'article' | 'search' | 'other';
+export type MeraRouteKind = 'tab' | 'article' | 'search' | 'story' | 'other';
 
 const ARTICLE_ROUTES: ReadonlySet<string> = new Set(['article-detail', 'suggestion-detail']);
 
 /**
- * The route allowlist: every screen under `app_container` (the four tabs and
- * what their stacks push), Search, and the two article pages. Everything else
- * (onboarding, the feedback-request modal, sign-in and gate screens) is
- * `other`, where the button never shows.
+ * The route allowlist: every screen under `app_container` (the five tabs and
+ * what their stacks push), Search, the two article pages and a followed
+ * story's timeline. Everything else (the publication page, onboarding, the
+ * feedback-request modal, sign-in and gate screens) is `other`, where the
+ * button never shows.
  */
 export function routeKindFor(segments: readonly string[]): MeraRouteKind {
   if (segments[0] !== 'logged-in') return 'other';
   const head = segments[1];
   if (head === 'app_container') return 'tab';
   if (head === 'search') return 'search';
+  if (head === 'story-timeline') return 'story';
   if (head && ARTICLE_ROUTES.has(head)) return 'article';
   return 'other';
 }
@@ -82,8 +84,8 @@ export interface VisibilityInput {
 /**
  * Whether the button shows. Never gated on focus or on the surface: those
  * lag a tab switch by a few frames, which is what made per-tab buttons blink.
- * On a tab the keyboard and World's Arrange hide it; on Search and an article
- * it rides above the keyboard instead (Search focuses its field on arrival).
+ * On a tab the keyboard and World's Arrange hide it; on Search, an article
+ * and a story timeline it rides above the keyboard instead (Search focuses its field on arrival).
  */
 export function meraButtonVisible({ route, hydrated, chatOpen, arrangeOpen, keyboardUp }: VisibilityInput): boolean {
   if (route === 'other' || !hydrated || chatOpen) return false;

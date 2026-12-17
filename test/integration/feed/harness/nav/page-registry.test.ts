@@ -9,6 +9,7 @@ import {
   tabForSurface,
   tabOfPage,
   LIBRARY_SCREENS,
+  TAB_LABEL_KEYS,
   type FixedPageId,
 } from '@/components/custom/nav/page-registry';
 
@@ -25,20 +26,28 @@ describe('page-registry', () => {
     expect(kept).toEqual(['feed']);
   });
 
-  it("gives the ? only to Feed and World pages; Library and You have none", () => {
-    for (const id of Object.keys(PAGE_META) as FixedPageId[]) {
-      const tab = PAGE_META[id].tab;
-      const hasHelp = PAGE_META[id].explainer !== null;
-      expect(hasHelp).toBe(tab === 'feed' || tab === 'world');
-    }
+  it('keeps explainers for Feed, Stories, World and the inbox only', () => {
+    const withHelp = (Object.keys(PAGE_META) as FixedPageId[]).filter((id) => PAGE_META[id].explainer !== null);
+    expect(withHelp.sort()).toEqual(['feed', 'notifications', 'stories', 'world']);
   });
 
-  it('Feed has Feed and Stories (Notifications is a screen), Library static and Settings in You', () => {
-    expect(DEFAULT_PAGE_ORDER.feed).toEqual(['feed', 'stories']);
+  it('For you has Feed and Profile, Stories one page, Library four with Inbox, Settings one', () => {
+    expect(DEFAULT_PAGE_ORDER.feed).toEqual(['feed', 'profile']);
+    expect(DEFAULT_PAGE_ORDER.stories).toEqual(['stories']);
     // History left the pills (a pushed screen now); Stats reads Activity.
-    expect(DEFAULT_PAGE_ORDER.library).toEqual(['saved', 'checks', 'stats']);
-    expect(DEFAULT_PAGE_ORDER.you).toEqual(['profile', 'settings']);
-    expect(tabOfPage('notifications')).toBe('feed');
+    expect(DEFAULT_PAGE_ORDER.library).toEqual(['saved', 'checks', 'stats', 'notifications']);
+    expect(DEFAULT_PAGE_ORDER.you).toEqual(['settings']);
+    expect(tabOfPage('notifications')).toBe('library');
+    expect(tabOfPage('profile')).toBe('feed');
+    expect(tabOfPage('stories')).toBe('stories');
+  });
+
+  it('labels the inbox pill Inbox and the tabs For you, Stories, Explore, Library, Settings', () => {
+    const en = require('@/lib/locales/en.json');
+    expect(en.nav.page.inbox).toBe('Inbox');
+    const get = (key: string) => key.split('.').reduce((o: Record<string, unknown>, k) => o[k] as Record<string, unknown>, en) as unknown as string;
+    expect(get(PAGE_META.notifications.labelKey)).toBe('Inbox');
+    expect(TAB_ORDER.map((tab) => get(TAB_LABEL_KEYS[tab]))).toEqual(['For you', 'Stories', 'Explore', 'Library', 'Settings']);
   });
 
   it('round-trips country page ids as uppercase alpha-2', () => {
@@ -60,7 +69,9 @@ describe('page-registry', () => {
   it('maps surfaces to tabs, Search to none', () => {
     expect(tabForSurface('search')).toBeNull();
     expect(tabForSurface('interest:abc')).toBe('feed');
-    expect(tabForSurface('sources')).toBe('you');
+    expect(tabForSurface('sources')).toBe('feed');
+    expect(tabForSurface('facts')).toBe('feed');
+    expect(tabForSurface('activity')).toBe('feed');
     expect(tabForSurface('settings:notifications')).toBe('you');
     expect(tabForSurface('settings:feed-algorithm')).toBe('you');
     expect(tabForSurface('settings:backup')).toBe('you');
@@ -75,7 +86,7 @@ describe('page-registry', () => {
     expect(en.nav.page.stats).toBe('Activity');
   });
 
-  it('orders tabs Feed, World, Library, You', () => {
-    expect(TAB_ORDER).toEqual(['feed', 'world', 'library', 'you']);
+  it('orders tabs For you, Stories, Explore, Library, Settings', () => {
+    expect(TAB_ORDER).toEqual(['feed', 'stories', 'world', 'library', 'you']);
   });
 });

@@ -496,7 +496,6 @@
     "settings": "პარამეტრები",
     "world": "მსოფლიო",
     "library": "ბიბლიოთეკა",
-    "you": "შენ",
     "exploreTitle": "აღმოჩენა"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "მიჰყევით: {{story}}"
   },
   "notificationCenter": {
-    "title": "შეტყობინებები",
     "empty": "ყველაფერი წაკითხულია",
     "dailyLimitTitle": "მერამ დღევანდელი კითხვის ლიმიტი ამოწურა",
     "dailyLimitBody": "მერა ისევ წაგიკითხავთ დღიური განულების შემდეგ.",

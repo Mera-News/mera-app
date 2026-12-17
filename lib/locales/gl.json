@@ -521,7 +521,6 @@
     "settings": "Axustes",
     "world": "Mundo",
     "library": "Biblioteca",
-    "you": "Ti",
     "exploreTitle": "Explorar"
   },
   "swipeFeed": {
@@ -709,7 +708,6 @@
     "followStoryA11y": "Seguir {{story}}"
   },
   "notificationCenter": {
-    "title": "Notificacións",
     "empty": "Xa está todo al día",
     "dailyLimitTitle": "Mera xa usou a lectura de hoxe",
     "dailyLimitBody": "Mera volve ler para ti despois do reinicio diario.",

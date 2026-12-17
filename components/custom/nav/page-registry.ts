@@ -1,4 +1,5 @@
-// The four-tab shell's page table: which tab each page lives in, its pill
+// The five-tab shell's page table (For you, Stories, Explore, Library,
+// Settings; ids feed, stories, world, library, you): which tab each page lives in, its pill
 // label and what the ? beside its title explains.
 //
 // RN-free and i18n-free on purpose: the Mera button, the startup gate and
@@ -47,7 +48,7 @@ export const PAGE_SIDE_INSET = 14;
 export const PAGE_TITLE_GAP = 10;
 
 /** Bottom-tab order. Also the cross-tab swipe order. */
-export const TAB_ORDER: readonly TabId[] = ['feed', 'world', 'library', 'you'];
+export const TAB_ORDER: readonly TabId[] = ['feed', 'stories', 'world', 'library', 'you'];
 
 /** A key of the app's typed dictionary (typed off en.json), so pages can
  *  `t(meta.labelKey)` with no cast. */
@@ -94,7 +95,7 @@ export const PAGE_META: Readonly<Record<FixedPageId, PageMeta>> = {
     },
   },
   stories: {
-    tab: 'feed',
+    tab: 'stories',
     labelKey: 'nav.page.stories',
     keepMounted: false,
     explainer: {
@@ -122,14 +123,14 @@ export const PAGE_META: Readonly<Record<FixedPageId, PageMeta>> = {
   checks: { tab: 'library', labelKey: 'factCheck.dashboard.listTitle', keepMounted: false, explainer: null },
   // The pill reads Activity; the id stays `stats`.
   stats: { tab: 'library', labelKey: 'nav.page.stats', keepMounted: false, explainer: null },
-  profile: { tab: 'you', labelKey: 'tabs.profile', keepMounted: false, explainer: null },
+  profile: { tab: 'feed', labelKey: 'tabs.profile', keepMounted: false, explainer: null },
   settings: { tab: 'you', labelKey: 'tabs.settings', keepMounted: false, explainer: null },
-  // The inbox (NotificationsScreen embedded), the Feed tab's last page (owner:
-  // the Feed is everything new). Not `settings:notifications`, the
-  // notification SETTINGS screen pushed in the You stack, which stays there.
+  // The inbox (NotificationsScreen embedded), Library's last page. Not
+  // `settings:notifications`, the notification SETTINGS screen pushed in the
+  // Settings (`you`) stack, which stays there.
   notifications: {
-    tab: 'feed',
-    labelKey: 'notificationCenter.title',
+    tab: 'library',
+    labelKey: 'nav.page.inbox',
     keepMounted: false,
     // What lands in the inbox, from the producers' truth; no chapter covers it.
     explainer: { titleKey: 'notificationCenter.help.title', paragraphKeys: ['notificationCenter.help.body'] },
@@ -139,12 +140,14 @@ export const PAGE_META: Readonly<Record<FixedPageId, PageMeta>> = {
 /** A country page: World's shape and World's explainer. */
 const COUNTRY_PAGE_META: PageMeta = PAGE_META.world;
 
-/** Tab-bar labels (also the cross-tab edge label). */
+/** Tab-bar labels (also the cross-tab edge label). The Explore tab keeps the
+ *  id `world`; `tabs.world` stays "World" for the World page and chip. */
 export const TAB_LABEL_KEYS: Readonly<Record<TabId, I18nKey>> = {
-  feed: 'tabs.deck',
-  world: 'tabs.world',
+  feed: 'feed.forYouTitle',
+  stories: 'nav.page.stories',
+  world: 'tabs.exploreTitle',
   library: 'tabs.library',
-  you: 'tabs.you',
+  you: 'tabs.settings',
 };
 
 const COUNTRY_PREFIX = 'country:';
@@ -197,11 +200,10 @@ export type SurfaceId =
   | 'search'
   | 'article';
 
+/** Profile's screens, pushed in the For you (`feed`) stack. */
+const FEED_STACK_SURFACES: ReadonlySet<string> = new Set(['facts', 'locations', 'sources', 'activity']);
+
 const YOU_STACK_SURFACES: ReadonlySet<string> = new Set([
-  'facts',
-  'locations',
-  'sources',
-  'activity',
   'settings:display',
   'settings:browser',
   'settings:page-languages',
@@ -224,7 +226,7 @@ const LIBRARY_STACK_SURFACES: ReadonlySet<string> = new Set(LIBRARY_SCREENS);
 /** The tab a surface lives in, or null for a root push (Search, an article). */
 export function tabForSurface(surface: SurfaceId): TabId | null {
   if (surface === 'search' || surface === 'article') return null;
-  if (surface.startsWith('interest:')) return 'feed';
+  if (surface.startsWith('interest:') || FEED_STACK_SURFACES.has(surface)) return 'feed';
   if (YOU_STACK_SURFACES.has(surface)) return 'you';
   if (LIBRARY_STACK_SURFACES.has(surface)) return 'library';
   return tabOfPage(surface as PageId);

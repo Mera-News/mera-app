@@ -1,4 +1,5 @@
-// The Feed tab's stack: the Feed pages, and One interest pushed on top of
+// The For you tab's stack: the Feed and Profile pages, One interest and
+// Profile's screens (facts, fact, locations, sources, activity) pushed on top of
 // them, so switching tabs and back keeps it open and re-tapping Feed pops to
 // the list. It reports where the tab bar's top is, for the
 // one app-wide Mera button (mounted at the logged-in root, which cannot see the bar).

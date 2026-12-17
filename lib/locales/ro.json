@@ -521,7 +521,6 @@
     "settings": "Setări",
     "world": "Lume",
     "library": "Bibliotecă",
-    "you": "Tu",
     "exploreTitle": "Explorează"
   },
   "swipeFeed": {
@@ -709,7 +708,6 @@
     "followStoryA11y": "Urmărește {{story}}"
   },
   "notificationCenter": {
-    "title": "Notificări",
     "empty": "Ești la zi",
     "dailyLimitTitle": "Mera a folosit lectura de azi",
     "dailyLimitBody": "Mera citește din nou pentru tine după resetarea zilnică.",

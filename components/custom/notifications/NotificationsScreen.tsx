@@ -1,6 +1,5 @@
 import type { PageHeaderBinding } from '@/components/custom/nav/types';
 import { Appear } from '@/components/ui/appear';
-import { Pressable } from '@/components/ui/pressable';
 import { Text } from '@/components/ui/text';
 import type NotificationModel from '@/lib/database/models/Notification';
 import { markAllRead, observeAll } from '@/lib/database/services/notification-service';
@@ -8,12 +7,13 @@ import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import { useColors } from '@/lib/theme/tokens';
 import { notifyScrollTick } from '@/lib/visibility-tick';
 import { useMotionAllowed } from '@/lib/motion-gate';
-import { router, type Href } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import Animated, { LinearTransition } from 'react-native-reanimated';
 import { NOT_KEPT_NOTICE_TYPES } from './notification-actions';
+import { navigateToTabScreen } from '@/components/custom/nav/navigate-to-page';
+import { Group, Row } from '@/components/custom/you/rows';
 import NotificationRow from './NotificationRow';
 import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-registry';
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
@@ -29,14 +29,14 @@ interface NotificationsScreenProps {
 }
 
 /**
- * Feed > Notifications: one grouped plate of rows (NotificationRow: tone
+ * Library > Inbox: one grouped plate of rows (NotificationRow: tone
  * badge, title and age, a two-line preview, delete at the end). A tap does the
  * row's one obvious thing, or opens its sheet when there is a choice or more
  * to read (NotificationSheetHost, mounted in the logged-in layout); delete
  * removes it from this phone at once, no confirm. Seeing the page clears both
  * dots (the Library tab's, unless a fact check also lit it, and this pill),
  * and the seen state never leaves this phone. Empty: one line on what lands
- * here, and the way to its settings.
+ * here. Always last: the Notification settings row (the Settings stack).
  */
 const NotificationsScreen: React.FC<NotificationsScreenProps> = ({ header, active }) => {
     const { t } = useTranslation();
@@ -81,15 +81,18 @@ const NotificationsScreen: React.FC<NotificationsScreenProps> = ({ header, activ
         <Appear testID="notifications-empty" style={{ marginHorizontal: PAGE_SIDE_INSET, gap: 6 }}>
             <Text style={{ color: colors.ink, fontSize: 16, fontWeight: '600' }}>{t('notificationCenter.empty')}</Text>
             <Text style={{ color: colors.ink2, fontSize: 14, lineHeight: 20 }}>{t('notificationCenter.emptyBody')}</Text>
-            <Pressable
-                testID="notifications-settings-link"
-                onPress={() => router.push('/logged-in/app_container/you/notifications' as Href)}
-                accessibilityRole="link"
-                style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}
-            >
-                <Text style={{ color: colors.accentText, fontSize: 15, fontWeight: '600' }}>{t('notificationCenter.settingsLink')}</Text>
-            </Pressable>
         </Appear>
+    );
+
+    const footer = (
+        <Group style={{ marginHorizontal: PAGE_SIDE_INSET, marginTop: 12 }}>
+            <Row
+                testID="notifications-settings-row"
+                leadingIcon="notifications-none"
+                title={t('notificationCenter.settingsLink')}
+                onPress={() => navigateToTabScreen('you', 'notifications')}
+            />
+        </Group>
     );
 
     return (
@@ -118,6 +121,7 @@ const NotificationsScreen: React.FC<NotificationsScreenProps> = ({ header, activ
                     ) : undefined
                 }
                 ListEmptyComponent={suggestions.items.length > 0 ? undefined : empty}
+                ListFooterComponent={footer}
                 initialNumToRender={12}
                 showsVerticalScrollIndicator={false}
                 onScroll={tracked.onScroll}

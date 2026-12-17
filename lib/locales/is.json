@@ -496,7 +496,6 @@
     "settings": "Stillingar",
     "world": "Heimurinn",
     "library": "Safn",
-    "you": "Þú",
     "exploreTitle": "Skoða"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Fylgjast með {{story}}"
   },
   "notificationCenter": {
-    "title": "Tilkynningar",
     "empty": "Ekkert nýtt í bili",
     "dailyLimitTitle": "Mera hefur notað lestur dagsins",
     "dailyLimitBody": "Mera les fyrir þig aftur eftir daglega endurstillingu.",

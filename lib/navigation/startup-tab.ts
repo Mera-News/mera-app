@@ -9,7 +9,8 @@
 // `lib/stores/startup-tab-store.ts` still hydrates in the normal Promise.all;
 // it drives the settings UI, nothing else.
 //
-// Values are the tab route names: `feed | world | library`. Older builds
+// Values are the tab route names: `feed | stories | world | library | you`
+// (an older build reading `stories` or `you` falls back to its default). Older builds
 // stored `for_you` (the Dashboard) and `around` (Explore). Those are
 // translated ON READ (`for_you` -> feed, `around` -> world) and the row is
 // never rewritten, so an old backup restored onto this build still parses, a
@@ -24,13 +25,13 @@ import { countActiveTopicsIncludingStaged } from '@/lib/database/services/topic-
 export const STARTUP_TAB_SETTING_KEY = 'startup_tab';
 
 /** A tab that can open on launch; each is a route folder under app_container. */
-export type StartupTab = 'feed' | 'world' | 'library';
+export type StartupTab = 'feed' | 'stories' | 'world' | 'library' | 'you';
 /** The same type under the name DisplaySettingsScreen imports. */
 export type LaunchTab = StartupTab;
 
 export const STARTUP_TAB_DEFAULT = 'feed' as const;
 
-const VALID_STARTUP_TABS: readonly string[] = ['feed', 'world', 'library'];
+const VALID_STARTUP_TABS: readonly string[] = ['feed', 'stories', 'world', 'library', 'you'];
 const LEGACY_STARTUP_TABS: Readonly<Record<string, StartupTab>> = {
   for_you: 'feed',
   around: 'world',

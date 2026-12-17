@@ -521,7 +521,6 @@
     "settings": "Configuració",
     "world": "Món",
     "library": "Biblioteca",
-    "you": "Tu",
     "exploreTitle": "Explora"
   },
   "swipeFeed": {
@@ -709,7 +708,6 @@
     "followStoryA11y": "Segueix {{story}}"
   },
   "notificationCenter": {
-    "title": "Notificacions",
     "empty": "Ja ho tens tot al dia",
     "dailyLimitTitle": "Mera ha fet servir la lectura d'avui",
     "dailyLimitBody": "Mera tornarà a llegir per a tu després del restabliment diari.",

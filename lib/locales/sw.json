@@ -496,7 +496,6 @@
     "settings": "Mipangilio",
     "world": "Dunia",
     "library": "Maktaba",
-    "you": "Wewe",
     "exploreTitle": "Gundua"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Fuata {{story}}"
   },
   "notificationCenter": {
-    "title": "Arifa",
     "empty": "Hakuna jipya kwa sasa",
     "dailyLimitTitle": "Mera imemaliza usomaji wa leo",
     "dailyLimitBody": "Mera itakusomea tena baada ya kuweka upya kila siku.",

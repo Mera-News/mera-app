@@ -496,7 +496,6 @@
     "settings": "Cilësimet",
     "world": "Bota",
     "library": "Biblioteka",
-    "you": "Ti",
     "exploreTitle": "Eksploro"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Ndiq {{story}}"
   },
   "notificationCenter": {
-    "title": "Njoftimet",
     "empty": "Ke parë gjithçka",
     "dailyLimitTitle": "Mera e ka përdorur leximin e sotëm",
     "dailyLimitBody": "Mera lexon për ty përsëri pas rivendosjes ditore.",

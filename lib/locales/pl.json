@@ -1111,7 +1111,6 @@
     "settings": "Ustawienia",
     "world": "Świat",
     "library": "Biblioteka",
-    "you": "Ty",
     "exploreTitle": "Odkrywaj"
   },
   "swipeFeed": {
@@ -1304,7 +1303,6 @@
     "followStoryA11y": "Obserwuj: {{story}}"
   },
   "notificationCenter": {
-    "title": "Powiadomienia",
     "empty": "Jesteś na bieżąco",
     "dailyLimitTitle": "Mera wykorzystała dzisiejszą porcję czytania",
     "dailyLimitBody": "Mera znów zacznie czytać dla Ciebie po dziennym resetowaniu.",

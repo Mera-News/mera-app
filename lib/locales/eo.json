@@ -496,7 +496,6 @@
     "settings": "Agordoj",
     "world": "Mondo",
     "library": "Biblioteko",
-    "you": "Vi",
     "exploreTitle": "Esplori"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Sekvi {{story}}"
   },
   "notificationCenter": {
-    "title": "Sciigoj",
     "empty": "Vi estas ĝisdate",
     "dailyLimitTitle": "Mera jam uzis la hodiaŭan legadon",
     "dailyLimitBody": "Mera denove legas por vi post la ĉiutaga reŝargo.",

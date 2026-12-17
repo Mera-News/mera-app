@@ -471,7 +471,6 @@
     "settings": "Tetapan",
     "world": "Dunia",
     "library": "Pustaka",
-    "you": "Anda",
     "exploreTitle": "Teroka"
   },
   "swipeFeed": {
@@ -645,7 +644,6 @@
     "followStoryA11y": "Ikuti {{story}}"
   },
   "notificationCenter": {
-    "title": "Pemberitahuan",
     "empty": "Anda sudah tidak ketinggalan apa-apa",
     "dailyLimitTitle": "Mera sudah guna bacaan hari ini",
     "dailyLimitBody": "Mera akan membaca untuk anda semula selepas tetapan semula harian.",

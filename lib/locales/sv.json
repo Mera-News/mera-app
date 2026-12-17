@@ -496,7 +496,6 @@
     "settings": "Inställningar",
     "world": "Världen",
     "library": "Bibliotek",
-    "you": "Du",
     "exploreTitle": "Utforska"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Följ {{story}}"
   },
   "notificationCenter": {
-    "title": "Notiser",
     "empty": "Du har inget nytt",
     "dailyLimitTitle": "Mera har använt dagens läsning",
     "dailyLimitBody": "Mera läser för dig igen efter den dagliga återställningen.",

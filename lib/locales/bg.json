@@ -496,7 +496,6 @@
     "settings": "Настройки",
     "world": "Свят",
     "library": "Библиотека",
-    "you": "Ти",
     "exploreTitle": "Разгледай"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Следвай {{story}}"
   },
   "notificationCenter": {
-    "title": "Известия",
     "empty": "Всичко е прочетено",
     "dailyLimitTitle": "Мера изчерпа днешното четене",
     "dailyLimitBody": "Мера пак чете за теб след дневното нулиране.",

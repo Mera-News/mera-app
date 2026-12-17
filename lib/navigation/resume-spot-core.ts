@@ -11,7 +11,7 @@
 // whole spot null (not restorable), so a new pushed screen is never restorable
 // until it is added here with its params.
 
-import type { PageId, TabId } from '@/lib/navigation/page-order';
+import { tabOfStaticPage, type PageId, type TabId } from '@/lib/navigation/page-order';
 
 export const RESUME_SPOT_VERSION = 1;
 
@@ -52,9 +52,18 @@ export const ROOT_ROUTES: Readonly<Record<string, ParamSchema>> = {
 };
 
 /** Screens pushed in a tab's stack (app/logged-in/app_container/<tab>/<route>.tsx).
- *  You's app-lock (PIN setup) and backup (a restore mid-flow) are left out on purpose. */
+ *  Settings' (`you`) app-lock (PIN setup) and backup (a restore mid-flow) are left out on purpose. */
 export const TAB_ROUTES: Readonly<Record<TabId, Readonly<Record<string, ParamSchema>>>> = {
-  feed: { interest: { required: ['factId'], optional: ['statement', 'via'] } },
+  feed: {
+    interest: { required: ['factId'], optional: ['statement', 'via'] },
+    // Profile's screens.
+    fact: { required: ['factId'], optional: ['statement'] },
+    facts: NO_PARAMS,
+    sources: NO_PARAMS,
+    locations: NO_PARAMS,
+    activity: NO_PARAMS,
+  },
+  stories: {},
   world: {},
   library: {
     history: { required: [], optional: ['country'] },
@@ -65,22 +74,17 @@ export const TAB_ROUTES: Readonly<Record<TabId, Readonly<Record<string, ParamSch
     archive: NO_PARAMS,
   },
   you: {
-    fact: { required: ['factId'], optional: ['statement'] },
-    facts: NO_PARAMS,
-    sources: NO_PARAMS,
-    locations: NO_PARAMS,
     display: NO_PARAMS,
     browser: NO_PARAMS,
     'page-languages': NO_PARAMS,
     'feed-algorithm': NO_PARAMS,
     data: NO_PARAMS,
-    activity: NO_PARAMS,
     notifications: NO_PARAMS,
     'mera-protocol': NO_PARAMS,
   },
 };
 
-export const TABS: readonly TabId[] = ['feed', 'world', 'library', 'you'];
+export const TABS: readonly TabId[] = ['feed', 'stories', 'world', 'library', 'you'];
 
 function isTab(v: unknown): v is TabId {
   return typeof v === 'string' && (TABS as readonly string[]).includes(v);
@@ -125,10 +129,13 @@ export function parseResumeSpot(raw: unknown): ResumeSpot | null {
   const tabStack = cleanScreens(r.tabStack, TAB_ROUTES[r.tab]);
   const rootStack = cleanScreens(r.rootStack, ROOT_ROUTES);
   if (!tabStack || !rootStack) return null;
+  const page = (r.page as PageId | null) ?? null;
   return {
     v: RESUME_SPOT_VERSION,
     tab: r.tab,
-    page: (r.page as PageId | null) ?? null,
+    // A page of another tab (an older bundle's `you` + `profile`) is dropped,
+    // or its pending request would fire on a later visit to that page's tab.
+    page: page && tabOfStaticPage(page) === r.tab ? page : null,
     tabStack,
     rootStack,
   };

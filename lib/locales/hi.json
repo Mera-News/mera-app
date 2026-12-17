@@ -1049,7 +1049,6 @@
     "settings": "सेटिंग्स",
     "world": "विश्व",
     "library": "लाइब्रेरी",
-    "you": "आप",
     "exploreTitle": "एक्सप्लोर"
   },
   "swipeFeed": {
@@ -1230,7 +1229,6 @@
     "followStoryA11y": "{{story}} को फ़ॉलो करें"
   },
   "notificationCenter": {
-    "title": "नोटिफिकेशन",
     "empty": "आप अपडेट हैं",
     "dailyLimitTitle": "मेरा ऐप आज की रीडिंग इस्तेमाल कर चुका है",
     "dailyLimitBody": "दैनिक रीसेट के बाद मेरा ऐप फिर से आपके लिए पढ़ेगा।",

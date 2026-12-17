@@ -14,7 +14,7 @@
 import type { PageId } from '../navigation/page-order';
 
 export interface LegacyTarget {
-  /** A current route path, e.g. `/logged-in/app_container/you`. */
+  /** A current route path, e.g. `/logged-in/app_container/feed`. */
   pathname: string;
   /** Sub-page to open inside that tab. */
   page?: PageId;
@@ -31,29 +31,40 @@ const pick = (params: Record<string, string>, keys: readonly string[]): Record<s
   return Object.keys(out).length ? out : undefined;
 };
 
+const INBOX: LegacyTarget = { pathname: `${TABS}/library`, page: 'notifications' };
+
+/** Profile's screens, each at `${from}/<screen>` before, in the For you stack now. */
+const profileScreens = (from: string): Record<string, Rule> => ({
+  [`${from}/facts`]: () => ({ pathname: `${TABS}/feed/facts` }),
+  [`${from}/fact`]: (p) => ({ pathname: `${TABS}/feed/fact`, params: pick(p, ['factId', 'statement']) }),
+  [`${from}/locations`]: () => ({ pathname: `${TABS}/feed/locations` }),
+  [`${from}/sources`]: () => ({ pathname: `${TABS}/feed/sources` }),
+  [`${from}/activity`]: () => ({ pathname: `${TABS}/feed/activity` }),
+});
+
 const RULES: Readonly<Record<string, Rule>> = {
   // The four old tabs.
   [`${TABS}/for_you`]: () => ({ pathname: `${TABS}/feed` }),
   [`${TABS}/around`]: () => ({ pathname: `${TABS}/world` }),
-  [`${TABS}/profile`]: () => ({ pathname: `${TABS}/you`, page: 'profile' }),
+  [`${TABS}/profile`]: () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
   [`${TABS}/settings`]: () => ({ pathname: `${TABS}/you`, page: 'settings' }),
   // The six root stubs.
   '/logged-in/share-stats': () => ({ pathname: `${TABS}/library`, page: 'stats' }),
   '/logged-in/saved-suggestions': () => ({ pathname: `${TABS}/library`, page: 'saved' }),
   // History left the Library's pills: it is a screen in the Library stack.
   '/logged-in/visited-publications': () => ({ pathname: `${TABS}/library/history` }),
-  '/logged-in/notifications': () => ({ pathname: `${TABS}/feed/notifications` }),
-  '/logged-in/profile-advanced': () => ({ pathname: `${TABS}/you`, page: 'profile' }),
-  '/logged-in/config-panel': () => ({ pathname: `${TABS}/you`, page: 'profile' }),
+  // The inbox is Library's last page (it was a screen in the Feed stack).
+  '/logged-in/notifications': () => ({ ...INBOX }),
+  [`${TABS}/feed/notifications`]: () => ({ ...INBOX }),
+  '/logged-in/profile-advanced': () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
+  '/logged-in/config-panel': () => ({ pathname: `${TABS}/feed`, page: 'profile' }),
   // Tidy up's suggestions live in the inbox now.
-  '/logged-in/hygiene-review': () => ({ pathname: `${TABS}/feed/notifications` }),
-  [`${TABS}/you/hygiene-review`]: () => ({ pathname: `${TABS}/feed/notifications` }),
-  // A short-lived Profile tab (OTA 0aa67414) held these; they are in the You stack again.
-  [`${TABS}/profile/facts`]: () => ({ pathname: `${TABS}/you/facts` }),
-  [`${TABS}/profile/fact`]: (p) => ({ pathname: `${TABS}/you/fact`, params: pick(p, ['factId', 'statement']) }),
-  [`${TABS}/profile/locations`]: () => ({ pathname: `${TABS}/you/locations` }),
-  [`${TABS}/profile/sources`]: () => ({ pathname: `${TABS}/you/sources` }),
-  [`${TABS}/profile/activity`]: () => ({ pathname: `${TABS}/you/activity` }),
+  '/logged-in/hygiene-review': () => ({ ...INBOX }),
+  [`${TABS}/you/hygiene-review`]: () => ({ ...INBOX }),
+  // Profile moved into For you (five tabs): its screens left the short-lived
+  // Profile tab (OTA 0aa67414) and then the You stack.
+  ...profileScreens(`${TABS}/profile`),
+  ...profileScreens(`${TABS}/you`),
   '/logged-in/fact-feed': (p) => ({
     pathname: `${TABS}/feed/interest`,
     params: pick(p, ['factId', 'statement', 'via']),

@@ -1,7 +1,8 @@
-// Page order. Only World is arranged (owner): its order is one `settings` row,
-// `nav_order_world`, a JSON array of page ids, backed up as a preference.
-// Feed, Library and You have fixed pages in DEFAULT_PAGE_ORDER; any stored
-// `nav_order_<tab>` row from an older build is never read again.
+// Page order. Only World (the Explore tab) is arranged (owner): its order is
+// one `settings` row, `nav_order_world`, a JSON array of page ids, backed up as
+// a preference. For you (`feed`), Stories, Library and Settings (`you`) have
+// fixed pages in DEFAULT_PAGE_ORDER; any stored `nav_order_<tab>` row from an
+// older build is never read again.
 //
 // Reading applies the stored order over the default list: unknown ids are
 // dropped (a country page whose country left, an id from a newer build),
@@ -23,7 +24,7 @@
 import { create } from 'zustand';
 import logger from '@/lib/logger';
 
-export type TabId = 'feed' | 'world' | 'library' | 'you';
+export type TabId = 'feed' | 'stories' | 'world' | 'library' | 'you';
 export type StaticPageId =
   | 'feed'
   | 'stories'
@@ -42,10 +43,20 @@ export type StaticTabId = Exclude<TabId, 'world'>;
 /** The fixed page order of every tab but World. World's pages are derived at
  *  run time (lib/explore/world-pages.ts), with `world` first. */
 export const DEFAULT_PAGE_ORDER: Readonly<Record<StaticTabId, readonly StaticPageId[]>> = {
-  feed: ['feed', 'stories'],
-  library: ['saved', 'checks', 'stats'],
-  you: ['profile', 'settings'],
+  feed: ['feed', 'profile'],
+  stories: ['stories'],
+  library: ['saved', 'checks', 'stats', 'notifications'],
+  you: ['settings'],
 };
+
+/** The tab a page lives in, from DEFAULT_PAGE_ORDER (World and its country
+ *  pages are `world`). For lib code that may not import the page registry. */
+export function tabOfStaticPage(id: string): TabId {
+  for (const tab of Object.keys(DEFAULT_PAGE_ORDER) as StaticTabId[]) {
+    if ((DEFAULT_PAGE_ORDER[tab] as readonly string[]).includes(id)) return tab;
+  }
+  return 'world';
+}
 
 export const WORLD_ORDER_SETTING_KEY = 'nav_order_world';
 

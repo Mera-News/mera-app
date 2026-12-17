@@ -15,14 +15,18 @@ import {
 describe('routeKindFor', () => {
   it('classifies tabs, their pushed screens, Search and the article pages', () => {
     expect(routeKindFor(['logged-in', 'app_container', 'feed'])).toBe('tab');
-    expect(routeKindFor(['logged-in', 'app_container', 'you', 'facts'])).toBe('tab');
+    expect(routeKindFor(['logged-in', 'app_container', 'feed', 'facts'])).toBe('tab');
+    expect(routeKindFor(['logged-in', 'app_container', 'stories'])).toBe('tab');
     expect(routeKindFor(['logged-in', 'search'])).toBe('search');
     expect(routeKindFor(['logged-in', 'article-detail'])).toBe('article');
     expect(routeKindFor(['logged-in', 'suggestion-detail'])).toBe('article');
+    expect(routeKindFor(['logged-in', 'story-timeline'])).toBe('story');
   });
 
   it('puts everything else outside the allowlist', () => {
     expect(routeKindFor(['logged-in', 'onboarding'])).toBe('other');
+    // The publication page has no Mera button (owner).
+    expect(routeKindFor(['logged-in', 'publication'])).toBe('other');
     expect(routeKindFor(['logged-in', 'feedback-request'])).toBe('other');
     expect(routeKindFor(['auth'])).toBe('other');
     expect(routeKindFor([])).toBe('other');
@@ -33,7 +37,7 @@ describe('meraButtonVisible', () => {
   const shown = { route: 'tab' as const, hydrated: true, chatOpen: false, arrangeOpen: false, keyboardUp: false };
 
   it('shows on every allowed route with nothing in the way', () => {
-    for (const route of ['tab', 'article', 'search'] as const) {
+    for (const route of ['tab', 'article', 'search', 'story'] as const) {
       expect(meraButtonVisible({ ...shown, route })).toBe(true);
     }
   });
@@ -50,6 +54,7 @@ describe('meraButtonVisible', () => {
     expect(meraButtonVisible({ ...shown, arrangeOpen: true })).toBe(false);
     expect(meraButtonVisible({ ...shown, route: 'search', keyboardUp: true })).toBe(true);
     expect(meraButtonVisible({ ...shown, route: 'article', keyboardUp: true })).toBe(true);
+    expect(meraButtonVisible({ ...shown, route: 'story', keyboardUp: true })).toBe(true);
   });
 });
 

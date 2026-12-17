@@ -496,7 +496,6 @@
     "settings": "સેટિંગ્સ",
     "world": "દુનિયા",
     "library": "લાઇબ્રેરી",
-    "you": "તમે",
     "exploreTitle": "શોધો"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "{{story}} ને અનુસરો"
   },
   "notificationCenter": {
-    "title": "સૂચનાઓ",
     "empty": "બધું જોઈ લીધું છે",
     "dailyLimitTitle": "મેરાએ આજનું વાંચન વાપરી નાખ્યું છે",
     "dailyLimitBody": "દૈનિક રીસેટ પછી મેરા ફરીથી તમારા માટે વાંચશે.",

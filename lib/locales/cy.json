@@ -596,7 +596,6 @@
     "settings": "Gosodiadau",
     "world": "Y byd",
     "library": "Llyfrgell",
-    "you": "Chi",
     "exploreTitle": "Archwilio"
   },
   "swipeFeed": {
@@ -805,7 +804,6 @@
     "followStoryA11y": "Dilyn {{story}}"
   },
   "notificationCenter": {
-    "title": "Hysbysiadau",
     "empty": "Rydych yn gyfoes â phopeth",
     "dailyLimitTitle": "Mae Mera wedi defnyddio darllen heddiw",
     "dailyLimitBody": "Bydd Mera yn darllen i chi eto ar ôl yr ailosodiad dyddiol.",

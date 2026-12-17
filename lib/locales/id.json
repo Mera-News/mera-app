@@ -1031,7 +1031,6 @@
     "settings": "Pengaturan",
     "world": "Dunia",
     "library": "Pustaka",
-    "you": "Anda",
     "exploreTitle": "Jelajahi"
   },
   "swipeFeed": {
@@ -1209,7 +1208,6 @@
     "followStoryA11y": "Ikuti {{story}}"
   },
   "notificationCenter": {
-    "title": "Notifikasi",
     "empty": "Anda sudah mengikuti semua update",
     "dailyLimitTitle": "Mera sudah memakai pembacaan hari ini",
     "dailyLimitBody": "Mera membaca untuk Anda lagi setelah reset harian.",

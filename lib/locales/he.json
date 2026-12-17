@@ -521,7 +521,6 @@
     "settings": "הגדרות",
     "world": "עולם",
     "library": "ספרייה",
-    "you": "אתה",
     "exploreTitle": "גילוי"
   },
   "swipeFeed": {
@@ -709,7 +708,6 @@
     "followStoryA11y": "עקוב אחרי {{story}}"
   },
   "notificationCenter": {
-    "title": "התראות",
     "empty": "אין עוד מה לראות כאן",
     "dailyLimitTitle": "מירה סיימה את הקריאה להיום",
     "dailyLimitBody": "מירה תחזור לקרוא בשבילכם אחרי האיפוס היומי.",

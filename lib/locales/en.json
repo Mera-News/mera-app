@@ -500,7 +500,6 @@
     "settings": "Settings",
     "world": "World",
     "library": "Library",
-    "you": "You",
     "exploreTitle": "Explore"
   },
   "swipeFeed": {
@@ -681,7 +680,6 @@
     "followStoryA11y": "Follow {{story}}"
   },
   "notificationCenter": {
-    "title": "Notifications",
     "empty": "You're all caught up",
     "dailyLimitTitle": "Mera has used today's reading",
     "dailyLimitBody": "Mera reads for you again after the daily reset.",

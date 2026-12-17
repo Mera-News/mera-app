@@ -496,7 +496,6 @@
     "settings": "ترتیبات",
     "world": "دنیا",
     "library": "لائبریری",
-    "you": "آپ",
     "exploreTitle": "دریافت کریں"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "{{story}} کی پیروی کریں"
   },
   "notificationCenter": {
-    "title": "اطلاعات",
     "empty": "آپ نے سب دیکھ لیا ہے",
     "dailyLimitTitle": "میرا آج کی ریڈنگ استعمال کر چکا ہے",
     "dailyLimitBody": "روزانہ ری سیٹ کے بعد میرا دوبارہ آپ کے لیے پڑھے گا۔",

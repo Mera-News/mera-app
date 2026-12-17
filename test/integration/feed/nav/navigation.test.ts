@@ -153,6 +153,17 @@ describe('a pending page request', () => {
         expect(router.navigate).toHaveBeenCalledWith('/logged-in/app_container/library');
     });
 
+    it.each([
+        ['profile', 'feed'],
+        ['stories', 'stories'],
+        ['notifications', 'library'],
+    ] as const)('lands %s on its new tab (%s) as a page, never a pushed screen', (page, tab) => {
+        navigateToPage(page);
+        expect(router.navigate).toHaveBeenLastCalledWith(`/logged-in/app_container/${tab}`);
+        expect(router.push).not.toHaveBeenCalled();
+        expect(consumePendingPage(tab)?.page).toBe(page);
+    });
+
     it('is dropped once it is older than the max age, so a failed jump never fires later', () => {
         useFakeClock(1_000_000);
         navigateToPage('stats');

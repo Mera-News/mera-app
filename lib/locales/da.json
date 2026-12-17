@@ -496,7 +496,6 @@
     "settings": "Indstillinger",
     "world": "Verden",
     "library": "Bibliotek",
-    "you": "Dig",
     "exploreTitle": "Udforsk"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Følg {{story}}"
   },
   "notificationCenter": {
-    "title": "Notifikationer",
     "empty": "Du er helt ajour",
     "dailyLimitTitle": "Mera har brugt dagens læsning",
     "dailyLimitBody": "Mera læser for dig igen efter den daglige nulstilling.",

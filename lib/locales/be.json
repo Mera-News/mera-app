@@ -546,7 +546,6 @@
     "settings": "Налады",
     "world": "Свет",
     "library": "Бібліятэка",
-    "you": "Вы",
     "exploreTitle": "Агляд"
   },
   "swipeFeed": {
@@ -741,7 +740,6 @@
     "followStoryA11y": "Сачыць за {{story}}"
   },
   "notificationCenter": {
-    "title": "Апавяшчэнні",
     "empty": "Усё прачытана",
     "dailyLimitTitle": "Мера выкарыстала сённяшнюю норму чытання",
     "dailyLimitBody": "Мера зноў будзе чытаць для вас пасля штодзённага скіду.",

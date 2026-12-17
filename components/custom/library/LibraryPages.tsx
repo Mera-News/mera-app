@@ -7,20 +7,31 @@ import { usePageOrder } from '@/lib/navigation/page-order';
 import { useChecksUnseen, watchFactChecks } from '@/lib/stores/fact-checks-store';
 import { useListEndClearance } from '@/lib/navigation/tab-bar';
 import StatsPage from '@/components/custom/library/StatsPage';
-import React, { useCallback, useEffect, useMemo } from 'react';
+import NotificationsScreen from '@/components/custom/notifications/NotificationsScreen';
+import { observeUnreadCount } from '@/lib/database/services/notification-service';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 /**
- * The Library tab (static things): Saved, Fact checks, Activity, a fixed group.
- * Page ids `saved`, `checks`, `stats` (the Activity pill). History and the
- * Activity detail screens are pushed in the Library stack (`activity-ui`).
- * The inbox is the Feed tab's (FeedPages).
- * The ? in the tab header opens the active page's explainer.
+ * The Library tab: Saved, Fact checks, Activity and Inbox, a fixed group on
+ * a full-width track. Page ids `saved`, `checks`, `stats` (the Activity
+ * pill), `notifications` (the inbox). History and the Activity detail screens
+ * are pushed in the Library stack (`activity-ui`).
  */
 
 /** The Fact checks pill's dot: a check finished since the page was seen. */
 function useChecksDot(): PageDot {
     return { visible: useChecksUnseen() };
+}
+
+/** The Inbox pill's dot: anything unread. Seeing the inbox marks rows read. */
+function useInboxDot(): PageDot {
+    const [visible, setVisible] = useState(false);
+    useEffect(() => {
+        const sub = observeUnreadCount().subscribe((n) => setVisible(n > 0));
+        return () => sub.unsubscribe();
+    }, []);
+    return { visible };
 }
 
 export function LibraryPages() {
@@ -39,7 +50,7 @@ export function LibraryPages() {
             order.map((id) => ({
                 id,
                 label: t(pageMeta(id).labelKey),
-                useDot: id === 'checks' ? useChecksDot : undefined,
+                useDot: id === 'checks' ? useChecksDot : id === 'notifications' ? useInboxDot : undefined,
             })),
         [order, t],
     );
@@ -76,6 +87,8 @@ export function LibraryPages() {
                             listEndPadding={listEnd}
                         />
                     );
+                case 'notifications':
+                    return <NotificationsScreen header={header} active={active} />;
                 default:
                     return null;
             }
@@ -88,6 +101,7 @@ export function LibraryPages() {
             tab="library"
             pages={pills}
             renderPage={renderPage}
+            fullWidth
             testID="library-pages"
         />
     );

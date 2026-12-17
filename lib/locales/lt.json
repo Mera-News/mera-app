@@ -546,7 +546,6 @@
     "settings": "Nustatymai",
     "world": "Pasaulis",
     "library": "Biblioteka",
-    "you": "Jūs",
     "exploreTitle": "Naršyti"
   },
   "swipeFeed": {
@@ -741,7 +740,6 @@
     "followStoryA11y": "Sekti {{story}}"
   },
   "notificationCenter": {
-    "title": "Pranešimai",
     "empty": "Viskas perskaityta",
     "dailyLimitTitle": "Mera jau panaudojo šiandienos skaitymą",
     "dailyLimitBody": "Mera vėl skaitys jums po kasdienio atstatymo.",

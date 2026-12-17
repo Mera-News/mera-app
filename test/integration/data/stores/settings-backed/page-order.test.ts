@@ -35,32 +35,32 @@ describe('applyPageOrder against DEFAULT_PAGE_ORDER', () => {
   const library = DEFAULT_PAGE_ORDER.library;
 
   it('returns the defaults when nothing is stored', () => {
-    expect(applyPageOrder(null, library)).toEqual(['saved', 'checks', 'stats']);
-    expect(applyPageOrder(undefined, library)).toEqual(['saved', 'checks', 'stats']);
+    expect(applyPageOrder(null, library)).toEqual(['saved', 'checks', 'stats', 'notifications']);
+    expect(applyPageOrder(undefined, library)).toEqual(['saved', 'checks', 'stats', 'notifications']);
   });
 
   it('applies a stored order', () => {
-    expect(applyPageOrder(['stats', 'checks', 'saved'], library)).toEqual(['stats', 'checks', 'saved']);
+    expect(applyPageOrder(['stats', 'checks', 'saved'], library)).toEqual(['stats', 'checks', 'saved', 'notifications']);
   });
 
   it('drops unknown ids and appends missing ones in default order', () => {
     // `visited` (History) left the pills: an old order naming it drops it.
-    expect(applyPageOrder(['visited', 'country:DE', 'gone', 'saved'], library)).toEqual(['saved', 'checks', 'stats']);
+    expect(applyPageOrder(['visited', 'country:DE', 'gone', 'saved'], library)).toEqual(['saved', 'checks', 'stats', 'notifications']);
   });
 
   it('appends a page added since an old order was saved', () => {
-    expect(applyPageOrder(['saved', 'checks'], library)).toEqual(['saved', 'checks', 'stats']);
+    expect(applyPageOrder(['saved', 'checks'], library)).toEqual(['saved', 'checks', 'stats', 'notifications']);
   });
 
   it('drops duplicates', () => {
-    expect(applyPageOrder(['checks', 'checks', 'saved'], library)).toEqual(['checks', 'saved', 'stats']);
+    expect(applyPageOrder(['checks', 'checks', 'saved'], library)).toEqual(['checks', 'saved', 'stats', 'notifications']);
   });
 
   it('an empty stored list reads as the defaults', () => {
-    expect(applyPageOrder([], DEFAULT_PAGE_ORDER.you)).toEqual(['profile', 'settings']);
+    expect(applyPageOrder([], DEFAULT_PAGE_ORDER.feed)).toEqual(['feed', 'profile']);
   });
 
-  it.each(['feed', 'library', 'you'] as const)('a seeded nav_order_%s row reads through parsePageOrder and applyPageOrder', async (tab) => {
+  it.each(['feed', 'stories', 'library', 'you'] as const)('a seeded nav_order_%s row reads through parsePageOrder and applyPageOrder', async (tab) => {
     const defaults = DEFAULT_PAGE_ORDER[tab];
     const reversed = [...defaults].reverse();
     await setSetting(`nav_order_${tab}`, JSON.stringify([...reversed, 'country:DE']));

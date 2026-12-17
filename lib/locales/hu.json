@@ -496,7 +496,6 @@
     "settings": "Beállítások",
     "world": "Világ",
     "library": "Könyvtár",
-    "you": "Te",
     "exploreTitle": "Felfedezés"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Követés: {{story}}"
   },
   "notificationCenter": {
-    "title": "Értesítések",
     "empty": "Mindent elolvastál",
     "dailyLimitTitle": "A Mera mára elhasználta az olvasást",
     "dailyLimitBody": "A Mera a napi visszaállítás után újra olvas neked.",

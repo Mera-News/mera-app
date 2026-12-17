@@ -1,5 +1,6 @@
 // The shell's contract types. Content lanes code against these: each exports
-// one page-set component (WorldPages, LibraryPages, YouPages; FeedPages here)
+// one page-set component (FeedPages, StoriesPages, WorldPages, LibraryPages,
+// YouPages)
 // that renders <TabPages> with its pages and a `renderPage`.
 
 import type { MaterialIcons } from '@expo/vector-icons';
@@ -81,14 +82,17 @@ export interface TabPagesProps {
   readonly arrange?: ArrangeConfig;
   /** Drawn at the header row's start (the Feed's View chip). */
   readonly leading?: React.ReactNode;
-  /** Drawn at the header row's end (the Feed's notifications bell). */
+  /** Drawn at the header row's end, balanced by an empty slot at the start. */
   readonly trailing?: React.ReactNode;
   /** Drawn along the header's bottom edge, full width, over its last points:
    *  never part of the measured header height (the Feed's scoring progress). */
   readonly headerEdge?: React.ReactNode;
-  /** World: the header's top row title ("Explore") and the control right
-   *  after it (the active page's time window). */
+  /** World: the header's top row title and the control right after it (the
+   *  active page's time window). A one-page tab (Stories, Settings): the
+   *  heading drawn in place of a track. */
   readonly title?: string;
   readonly renderTitleChip?: (activeId: PageId) => React.ReactNode;
+  /** Segmented tabs: the track spans the header (Library). */
+  readonly fullWidth?: boolean;
   readonly testID?: string;
 }

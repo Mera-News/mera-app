@@ -1031,7 +1031,6 @@
     "settings": "설정",
     "world": "전 세계",
     "library": "보관함",
-    "you": "내 정보",
     "exploreTitle": "탐색"
   },
   "swipeFeed": {
@@ -1209,7 +1208,6 @@
     "followStoryA11y": "{{story}} 구독하기"
   },
   "notificationCenter": {
-    "title": "알림",
     "empty": "모두 확인하셨습니다",
     "dailyLimitTitle": "메라가 오늘 읽기 분량을 모두 사용했습니다",
     "dailyLimitBody": "일일 초기화 후 메라가 다시 회원님을 위해 읽기 시작합니다.",

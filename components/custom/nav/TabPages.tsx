@@ -2,8 +2,9 @@
 // tab's pages, the page swipe (PagePager, within this tab only),
 // and World's Arrange
 // overlay. Content lanes render it from their page-set
-// component (FeedPages, WorldPages, LibraryPages, YouPages) and draw only
-// their pages.
+// component (FeedPages, StoriesPages, WorldPages, LibraryPages, YouPages)
+// and draw only their pages. A one-page tab (Stories, Settings) shows its
+// heading where the track would be.
 //
 //  - The active page is tracked by ID, so a reorder, or World adding or
 //    removing a country, never moves the reader. If the active page goes
@@ -67,6 +68,7 @@ const TabPages: React.FC<TabPagesProps> = ({
   headerEdge,
   title,
   renderTitleChip,
+  fullWidth,
   testID,
 }) => {
   const { t } = useTranslation();
@@ -289,10 +291,11 @@ const TabPages: React.FC<TabPagesProps> = ({
         />
       </View>
 
-      {/* Feed and Explore: an opaque page-colour header, status bar
-          included, so content scrolling under it never makes it unreadable.
-          Library and You: TRANSPARENT (owner), content runs up under the
-          clock. Either way it slides away with the header. */}
+      {/* For you, Explore and the heading tabs (Stories, Settings): an
+          opaque page-colour header, status bar included, so content
+          scrolling under it never makes it unreadable. Library: TRANSPARENT
+          (owner), content runs up under the clock. Either way it slides away
+          with the header. */}
 
       <Animated.View
         testID={testID ? `${testID}-header` : undefined}
@@ -302,7 +305,7 @@ const TabPages: React.FC<TabPagesProps> = ({
         pointerEvents="box-none"
         style={[styles.header, headerStyle]}
       >
-        {tab === 'feed' || tab === 'world' ? (
+        {tab !== 'library' ? (
           <View pointerEvents="none" style={StyleSheet.absoluteFill} className="bg-page" testID="tab-header-glass" />
         ) : null}
         {/* Symmetric sides, so a segmented track centres on the SCREEN. */}
@@ -323,9 +326,10 @@ const TabPages: React.FC<TabPagesProps> = ({
             pages={pages}
             activeId={activeId}
             onSelect={pick}
-            // World keeps a scrolling row (its countries can grow); every
-            // other tab is one centred track.
-            variant={tab === 'world' ? 'scroll' : 'segmented'}
+            // World keeps a scrolling row (its countries can grow); a
+            // one-page tab shows its heading; every other tab is one track.
+            variant={tab === 'world' ? 'scroll' : pages.length === 1 ? 'title' : 'segmented'}
+            fullWidth={fullWidth}
             progress={tabSwipeProgress(tab)}
             leading={leading}
             trailing={trailing}

@@ -1146,7 +1146,6 @@
     "settings": "الإعدادات",
     "world": "العالم",
     "library": "المكتبة",
-    "you": "أنت",
     "exploreTitle": "استكشاف"
   },
   "swipeFeed": {
@@ -1359,7 +1358,6 @@
     "followStoryA11y": "متابعة {{story}}"
   },
   "notificationCenter": {
-    "title": "الإشعارات",
     "empty": "أنت مطّلع على كل شيء",
     "dailyLimitTitle": "استخدمت ميرا قراءة اليوم",
     "dailyLimitBody": "تعاود ميرا القراءة لك بعد إعادة الضبط اليومية.",

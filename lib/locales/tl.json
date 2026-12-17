@@ -496,7 +496,6 @@
     "settings": "Mga setting",
     "world": "Mundo",
     "library": "Library",
-    "you": "Ikaw",
     "exploreTitle": "Tuklasin"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Sundan ang {{story}}"
   },
   "notificationCenter": {
-    "title": "Mga notification",
     "empty": "Wala ka nang kailangang tingnan",
     "dailyLimitTitle": "Nagamit na ng Mera ang pagbasa ngayong araw",
     "dailyLimitBody": "Magbabasa ulit para sa iyo ang Mera pagkatapos ng araw-araw na pag-reset.",

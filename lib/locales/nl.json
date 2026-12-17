@@ -1049,7 +1049,6 @@
     "settings": "Instellingen",
     "world": "Wereld",
     "library": "Bibliotheek",
-    "you": "Jij",
     "exploreTitle": "Verkennen"
   },
   "swipeFeed": {
@@ -1228,7 +1227,6 @@
     "followStoryA11y": "{{story}} volgen"
   },
   "notificationCenter": {
-    "title": "Meldingen",
     "empty": "Je bent helemaal bij",
     "dailyLimitTitle": "Mera heeft het lezen voor vandaag gebruikt",
     "dailyLimitBody": "Mera leest weer voor je na de dagelijkse reset.",

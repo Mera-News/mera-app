@@ -1033,7 +1033,6 @@
     "settings": "Cài đặt",
     "world": "Thế giới",
     "library": "Thư viện",
-    "you": "Bạn",
     "exploreTitle": "Khám phá"
   },
   "swipeFeed": {
@@ -1211,7 +1210,6 @@
     "followStoryA11y": "Theo dõi {{story}}"
   },
   "notificationCenter": {
-    "title": "Thông báo",
     "empty": "Bạn đã xem hết rồi",
     "dailyLimitTitle": "Mera đã dùng hết lượt đọc hôm nay",
     "dailyLimitBody": "Mera sẽ đọc cho bạn trở lại sau khi lượt đọc được đặt lại mỗi ngày.",

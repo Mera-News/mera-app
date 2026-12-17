@@ -1,7 +1,9 @@
 // The tab header: the page names as text tabs (17pt; the open page ink 600,
 // the others ink3), then the controls pinned outside the scroller.
 //
-//  - `segmented` (Feed, Library, You): the shared `SegmentedControl` at its
+//  - `title` (Stories, Settings: one page each): the tab's heading alone, no
+//    track.
+//  - `segmented` (For you, Library): the shared `SegmentedControl` at its
 //    header size, centred in the MEASURED space the side slots leave (owner:
 //    the original pills, restored). All names show when they fit, else the
 //    selected one's; the fill rides the pager's `progress`.
@@ -94,7 +96,9 @@ interface PageStripProps {
   readonly title?: string;
   readonly titleChip?: React.ReactNode;
   /** Default `scroll`. */
-  readonly variant?: 'segmented' | 'scroll';
+  readonly variant?: 'segmented' | 'scroll' | 'title';
+  /** `segmented`: the track spans the row (Library). */
+  readonly fullWidth?: boolean;
   /** `segmented`: the pager's fractional page index; the selected fill rides it. */
   readonly progress?: SharedValue<number>;
   /** Drawn in a 44pt frame at the row's start (the Feed's status icon). */
@@ -302,6 +306,7 @@ const PageStrip: React.FC<PageStripProps> = ({
   onLongPressPill,
   onEdit,
   progress,
+  fullWidth = false,
 }) => {
   const { t } = useTranslation();
   const colors = useColors();
@@ -352,6 +357,22 @@ const PageStrip: React.FC<PageStripProps> = ({
       chip={!segmented}
     />
   ));
+
+  if (variant === 'title') {
+    return (
+      <View style={styles.row} pointerEvents="box-none" testID="page-strip">
+        <Text
+          numberOfLines={1}
+          maxFontSizeMultiplier={MAX_FONT_SCALE.chrome}
+          accessibilityRole="header"
+          style={[styles.heading, { color: colors.ink }]}
+          testID="page-strip-title"
+        >
+          {title ?? tabLabel}
+        </Text>
+      </View>
+    );
+  }
 
   if (!segmented) {
     return (
@@ -420,6 +441,7 @@ const PageStrip: React.FC<PageStripProps> = ({
         <SegmentedControl
           size="header"
           availableWidth={trackSpace}
+          fullWidth={fullWidth}
           progress={progress}
           value={activeId}
           onChange={onSelect}
@@ -454,6 +476,15 @@ const styles = StyleSheet.create({
     marginStart: ROW_START - HEADER_SIDE_PAD,
     marginEnd: 8,
     fontWeight: '700',
+    flexShrink: 1,
+  },
+  // A one-page tab's heading: on the pages' side inset, set with its leading
+  // (28/38, over the 1.35x floor), inside the fixed row.
+  heading: {
+    fontSize: 28,
+    lineHeight: 38,
+    fontWeight: '700',
+    marginStart: ROW_START - HEADER_SIDE_PAD,
     flexShrink: 1,
   },
   spacer: { flex: 1 },

@@ -496,7 +496,6 @@
     "settings": "Instellings",
     "world": "Wêreld",
     "library": "Biblioteek",
-    "you": "Jy",
     "exploreTitle": "Verken"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Volg {{story}}"
   },
   "notificationCenter": {
-    "title": "Kennisgewings",
     "empty": "Jy is almal op datum",
     "dailyLimitTitle": "Mera het vandag se lees gebruik",
     "dailyLimitBody": "Mera lees weer vir jou ná die daaglikse herstel.",

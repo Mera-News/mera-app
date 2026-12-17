@@ -1111,7 +1111,6 @@
     "settings": "Налаштування",
     "world": "Світ",
     "library": "Бібліотека",
-    "you": "Ви",
     "exploreTitle": "Огляд"
   },
   "swipeFeed": {
@@ -1308,7 +1307,6 @@
     "followStoryA11y": "Стежити за: {{story}}"
   },
   "notificationCenter": {
-    "title": "Сповіщення",
     "empty": "Ви переглянули все",
     "dailyLimitTitle": "Мера вже використала сьогоднішнє читання",
     "dailyLimitBody": "Мера знову читатиме для вас після щоденного скидання.",

@@ -1053,7 +1053,6 @@
     "settings": "Impostazioni",
     "world": "Mondo",
     "library": "Libreria",
-    "you": "Tu",
     "exploreTitle": "Esplora"
   },
   "swipeFeed": {
@@ -1233,7 +1232,6 @@
     "followStoryA11y": "Segui {{story}}"
   },
   "notificationCenter": {
-    "title": "Notifiche",
     "empty": "Sei aggiornato",
     "dailyLimitTitle": "Mera ha usato la lettura di oggi",
     "dailyLimitBody": "Mera legge di nuovo per te dopo l'azzeramento giornaliero.",

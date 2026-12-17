@@ -521,7 +521,6 @@
     "settings": "Postavke",
     "world": "Svijet",
     "library": "Knjižnica",
-    "you": "Ti",
     "exploreTitle": "Istraži"
   },
   "swipeFeed": {
@@ -709,7 +708,6 @@
     "followStoryA11y": "Prati {{story}}"
   },
   "notificationCenter": {
-    "title": "Obavijesti",
     "empty": "Sve je pregledano",
     "dailyLimitTitle": "Mera je potrošila današnje čitanje",
     "dailyLimitBody": "Mera ponovno čita za tebe nakon dnevnog resetiranja.",

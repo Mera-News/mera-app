@@ -1,4 +1,4 @@
-// One fact, inside the You tab's stack (Profile > Facts > a fact).
+// One fact, inside the For you tab's stack (Profile > Facts > a fact). `from="you"`: opened from Profile.
 import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import FactPage from '@/components/custom/facts/FactPage';

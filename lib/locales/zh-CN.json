@@ -1031,7 +1031,6 @@
     "settings": "设置",
     "world": "全球",
     "library": "资料库",
-    "you": "我的",
     "exploreTitle": "探索"
   },
   "swipeFeed": {
@@ -1209,7 +1208,6 @@
     "followStoryA11y": "关注{{story}}"
   },
   "notificationCenter": {
-    "title": "通知",
     "empty": "你已经查看完所有内容",
     "dailyLimitTitle": "梅拉已用完今日阅读量",
     "dailyLimitBody": "每日重置后，梅拉会再次为你阅读。",

@@ -71,6 +71,10 @@ export interface SegmentedControlProps<T extends string> {
     /** Header size only: icons, with only the selected option's name, at any
      *  width (the fit rule is skipped). */
     iconsOnly?: boolean;
+    /** Header size only: the track spans `availableWidth` and its options
+     *  share what is left evenly (Library's four pages); the fit rule still decides
+     *  names or the selected name only. */
+    fullWidth?: boolean;
     /** Header size only: the pager's fractional page index. The ONE selected
      *  fill rides it (fill.ts), so a swipe drags it and a tap's slide carries
      *  it; without it the fill slides to the picked option on its own. */
@@ -218,6 +222,7 @@ function HeaderTrack<T extends string>({
     availableWidth = null,
     namesFirst = false,
     iconsOnly = false,
+    fullWidth = false,
     progress,
 }: SegmentedControlProps<T>) {
     const colors = useColors();
@@ -318,6 +323,7 @@ function HeaderTrack<T extends string>({
                 styles.headerTrack,
                 { backgroundColor: colors.trackFill, borderColor: colors.trackBorder },
                 availableWidth ? { maxWidth: availableWidth } : null,
+                fullWidth && availableWidth ? { width: availableWidth } : null,
                 style,
             ]}
         >
@@ -345,6 +351,7 @@ function HeaderTrack<T extends string>({
                     onLayout={(e) => onOptionLayout(i, e)}
                     on={o.value === value}
                     stillFill={!measured && o.value === value}
+                    even={fullWidth}
                     parts={headerOptionParts(o.value === value, mode)}
                     onPress={() => {
                         if (o.value !== value) onChange(o.value);
@@ -364,11 +371,14 @@ function HeaderOption<T extends string>({
     onPress,
     onLayout,
     stillFill,
+    even = false,
     testID,
 }: {
     option: SegmentedOption<T>;
     onLayout: (e: LayoutChangeEvent) => void;
     stillFill: boolean;
+    /** Split the track evenly with the other options (`fullWidth`). */
+    even?: boolean;
     on: boolean;
     parts: { label: boolean; icon: boolean };
     onPress: () => void;
@@ -412,7 +422,7 @@ function HeaderOption<T extends string>({
         // still speaks its full label ("Saved, 1 of 4").
         <Animated.View
             layout={reduceMotion ? undefined : optionReflow}
-            style={[styles.headerOption, on ? styles.headerOptionPicked : null]}
+            style={[styles.headerOption, on ? styles.headerOptionPicked : null, even ? styles.headerOptionEven : null]}
             onLayout={onLayout}
         >
             {stillFill ? (
@@ -488,6 +498,8 @@ const styles = StyleSheet.create({
     // Only the picked option gives way (its label ellipsizes) when even the
     // compact track is wider than the space, at the largest text sizes.
     headerOptionPicked: { flexShrink: 1 },
+    // Natural width plus an equal share of what is left, so no name is cut that fits.
+    headerOptionEven: { flexGrow: 1, alignItems: 'center' },
     headerFill: { borderRadius: HEADER_OPTION_HEIGHT / 2 },
     // The one sliding fill, in a frame over the track's border box (the
     // origin of the options' measured x and y). Equal insets and LTR, so RTL

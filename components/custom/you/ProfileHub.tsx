@@ -26,9 +26,9 @@ import { PAGE_CONTENT_GAP, PAGE_SIDE_INSET } from '@/components/custom/nav/page-
 import { usePageScrollTarget } from '@/components/custom/nav/page-scroll';
 import { useTrackedScroll } from '@/components/custom/nav/use-tracked-scroll';
 
-/** Screens pushed inside the You (Settings) tab's stack. */
-type YouScreen = 'facts' | 'locations' | 'sources' | 'activity';
-const openYou = (screen: YouScreen) => router.push(`/logged-in/app_container/you/${screen}` as Href);
+/** Profile's screens, pushed inside the For you tab's stack. */
+type ProfileScreen = 'facts' | 'locations' | 'sources' | 'activity';
+const openProfileScreen = (screen: ProfileScreen) => router.push(`/logged-in/app_container/feed/${screen}` as Href);
 
 /** A section label with its count on the right. */
 const SectionLabel: React.FC<{ readonly title: string; readonly count?: number }> = ({ title, count }) => {
@@ -140,7 +140,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                     <ViewAll
                         testID="profile-facts-view-all"
                         label={t('you.profile.viewAll', { count: facts.length })}
-                        onPress={() => openYou('facts')}
+                        onPress={() => openProfileScreen('facts')}
                     />
                 ) : null}
             </Group>
@@ -155,7 +155,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                         trailing={
                             <Text style={{ color: colors.accentText, fontSize: 14, fontWeight: '600' }}>{t('you.profile.addCity')}</Text>
                         }
-                        onPress={() => openYou('locations')}
+                        onPress={() => openProfileScreen('locations')}
                     />
                 ) : null}
                 {(places ?? []).slice(0, SHOWN).map((loc) => {
@@ -167,7 +167,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                             title={composeLocationLabel(loc)}
                             titleLines={1}
                             trailing={<Badge icon={meta.icon} label={t(`locations.roles.${meta.labelKey}`)} />}
-                            onPress={() => openYou('locations')}
+                            onPress={() => openProfileScreen('locations')}
                             hideChevron
                         />
                     );
@@ -176,7 +176,7 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                     <ViewAll
                         testID="profile-places-view-all"
                         label={t('you.profile.viewAll', { count: places.length })}
-                        onPress={() => openYou('locations')}
+                        onPress={() => openProfileScreen('locations')}
                     />
                 ) : null}
             </Group>
@@ -187,9 +187,9 @@ const ProfileHub: React.FC<ProfileHubProps> = ({ header, active }) => {
                     title={t('you.profile.sources')}
                     value={sourceCount > 0 ? t('you.profile.adjusted', { count: sourceCount }) : undefined}
                     subtitle={sourceCount > 0 ? undefined : t('you.profile.sourcesEmpty')}
-                    onPress={() => openYou('sources')}
+                    onPress={() => openProfileScreen('sources')}
                 />
-                <Row testID="profile-row-changes" title={t('you.profile.changes')} onPress={() => openYou('activity')} />
+                <Row testID="profile-row-changes" title={t('you.profile.changes')} onPress={() => openProfileScreen('activity')} />
             </Group>
         </Animated.ScrollView>
     );

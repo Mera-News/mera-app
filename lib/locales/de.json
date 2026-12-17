@@ -1049,7 +1049,6 @@
     "settings": "Einstellungen",
     "world": "Welt",
     "library": "Bibliothek",
-    "you": "Du",
     "exploreTitle": "Entdecken"
   },
   "swipeFeed": {
@@ -1228,7 +1227,6 @@
     "followStoryA11y": "{{story}} folgen"
   },
   "notificationCenter": {
-    "title": "Benachrichtigungen",
     "empty": "Du bist auf dem neuesten Stand",
     "dailyLimitTitle": "Mera hat das heutige Lesekontingent genutzt",
     "dailyLimitBody": "Mera liest für dich nach dem täglichen Zurücksetzen wieder.",

@@ -1031,7 +1031,6 @@
     "settings": "設定",
     "world": "世界",
     "library": "ライブラリ",
-    "you": "あなた",
     "exploreTitle": "探索"
   },
   "swipeFeed": {
@@ -1209,7 +1208,6 @@
     "followStoryA11y": "{{story}}をフォロー"
   },
   "notificationCenter": {
-    "title": "通知",
     "empty": "すべて確認済みです",
     "dailyLimitTitle": "メラは今日の読書を使い切りました",
     "dailyLimitBody": "毎日のリセット後に、メラがまたあなたのために読みます。",

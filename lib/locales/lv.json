@@ -521,7 +521,6 @@
     "settings": "Iestatījumi",
     "world": "Pasaule",
     "library": "Bibliotēka",
-    "you": "Tu",
     "exploreTitle": "Pārlūkot"
   },
   "swipeFeed": {
@@ -709,7 +708,6 @@
     "followStoryA11y": "Sekot: {{story}}"
   },
   "notificationCenter": {
-    "title": "Paziņojumi",
     "empty": "Tu esi visu apskatījis",
     "dailyLimitTitle": "Mera šodien jau ir izlasījusi",
     "dailyLimitBody": "Mera atkal lasīs tavā vietā pēc ikdienas atiestatīšanas.",

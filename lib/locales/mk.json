@@ -496,7 +496,6 @@
     "settings": "Поставки",
     "world": "Свет",
     "library": "Библиотека",
-    "you": "Вие",
     "exploreTitle": "Истражи"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Следи {{story}}"
   },
   "notificationCenter": {
-    "title": "Известувања",
     "empty": "Сè е прегледано",
     "dailyLimitTitle": "Мера го искористи денешното читање",
     "dailyLimitBody": "Мера повторно чита за тебе по дневното ресетирање.",

@@ -1,4 +1,4 @@
-// The four-tab shell (app_container/_layout.tsx): trigger order IS the tab order and the
+// The five-tab shell (app_container/_layout.tsx): trigger order IS the tab order and the
 // initial tab (expo-router lists declared screens first, in order), and each tab item carries
 // its own accessibility label, which is the only thing VoiceOver and TalkBack read.
 import { act, render } from '@testing-library/react-native';
@@ -28,7 +28,10 @@ jest.mock('expo-router/native-tabs', () => {
 jest.mock('@expo/vector-icons', () => ({ MaterialIcons: () => null }));
 jest.mock('@/components/custom/ModelDownloadBanner', () => () => null);
 jest.mock('@/components/custom/cards/use-starred-publications-sync', () => ({ useStarredPublicationsSync: () => {} }));
-jest.mock('@/lib/database/services/notification-service', () => ({ observeUnreadCount: () => require('rxjs').of(0) }));
+let mockUnread = 0;
+let mockStoriesNew = false;
+jest.mock('@/lib/database/services/notification-service', () => ({ observeUnreadCount: () => require('rxjs').of(mockUnread) }));
+jest.mock('@/components/custom/tracked-stories/use-stories-dot', () => ({ useStoriesDot: () => mockStoriesNew }));
 jest.mock('@/lib/stores/fact-checks-store', () => ({ useChecksUnseen: () => false }));
 
 import * as TabLayout from '@/app/logged-in/app_container/_layout';
@@ -39,7 +42,7 @@ import { initI18nEn } from '@/test/helpers';
 const AppLayout = TabLayout.default;
 
 function lastRender(): TriggerProps[] {
-  return mockTriggers.slice(-4);
+  return mockTriggers.slice(-5);
 }
 
 beforeAll(async () => {
@@ -48,25 +51,41 @@ beforeAll(async () => {
 
 beforeEach(() => {
   mockTriggers.length = 0;
-  for (const tab of ['feed', 'world', 'library', 'you'] as const) setTabDot(tab, false);
+  mockUnread = 0;
+  mockStoriesNew = false;
+  for (const tab of ['feed', 'stories', 'world', 'library', 'you'] as const) setTabDot(tab, false);
 });
 
-it('declares Feed, World, Library, You in that order, Feed first, with no anchor override', async () => {
+it('declares For you, Stories, Explore, Library, Settings in that order, For you first, with no anchor override', async () => {
   await render(<AppLayout />);
-  expect(lastRender().map((t) => t.name)).toEqual(['feed', 'world', 'library', 'you']);
+  expect(lastRender().map((t) => t.name)).toEqual(['feed', 'stories', 'world', 'library', 'you']);
   expect((TabLayout as Record<string, unknown>).unstable_settings).toBeUndefined();
 });
 
 it('gives every tab item its name as the label, and says when it has a dot', async () => {
   await render(<AppLayout />);
-  expect(lastRender().map((t) => t.accessibilityLabel)).toEqual(['Feed', 'World', 'Library', 'You']);
+  expect(lastRender().map((t) => t.accessibilityLabel)).toEqual(['For you', 'Stories', 'Explore', 'Library', 'Settings']);
 
   await act(() => setTabDot('world', true));
   expect(lastRender().map((t) => t.accessibilityLabel)).toEqual([
-    'Feed',
-    'World, new updates',
+    'For you',
+    'Stories',
+    'Explore, new updates',
     'Library',
-    'You',
+    'Settings',
+  ]);
+});
+
+it('lights Library, not For you, for an unread notice, and Stories for a story update', async () => {
+  mockUnread = 1;
+  mockStoriesNew = true;
+  await render(<AppLayout />);
+  expect(lastRender().map((t) => t.accessibilityLabel)).toEqual([
+    'For you',
+    'Stories, new updates',
+    'Explore',
+    'Library, new updates',
+    'Settings',
   ]);
 });
 

@@ -496,7 +496,6 @@
     "settings": "ಸೆಟ್ಟಿಂಗ್ಸ್",
     "world": "ವಿಶ್ವ",
     "library": "ಲೈಬ್ರರಿ",
-    "you": "ನೀವು",
     "exploreTitle": "ಅನ್ವೇಷಿಸಿ"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "{{story}} ಅನ್ನು ಅನುಸರಿಸಿ"
   },
   "notificationCenter": {
-    "title": "ಅಧಿಸೂಚನೆಗಳು",
     "empty": "ಎಲ್ಲವನ್ನೂ ನೋಡಿ ಮುಗಿಸಿದ್ದೀರಿ",
     "dailyLimitTitle": "ಮೇರಾ ಇಂದಿನ ಓದುವಿಕೆಯನ್ನು ಬಳಸಿದೆ",
     "dailyLimitBody": "ದೈನಂದಿನ ಮರುಹೊಂದಿಕೆಯ ನಂತರ ಮೇರಾ ಮತ್ತೆ ನಿಮಗಾಗಿ ಓದುತ್ತದೆ.",

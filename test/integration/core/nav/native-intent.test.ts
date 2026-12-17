@@ -36,11 +36,18 @@ describe('+native-intent', () => {
     expect(consumePendingPage('library')).toMatchObject({ page: 'stats' });
   });
 
-  it('lands the inbox link on the Notifications screen in the Feed stack', () => {
-    expect(redirectSystemPath({ path: '/logged-in/notifications', initial: true })).toBe(
-      '/logged-in/app_container/feed/notifications',
+  it('lands the inbox links on Library > Inbox through the pending store', () => {
+    for (const path of ['/logged-in/notifications', '/logged-in/app_container/feed/notifications']) {
+      expect(redirectSystemPath({ path, initial: true })).toBe('/logged-in/app_container/library');
+      expect(consumePendingPage('library')).toMatchObject({ page: 'notifications' });
+    }
+  });
+
+  it('opens an old Profile link on For you > Profile', () => {
+    expect(redirectSystemPath({ path: '/logged-in/app_container/profile', initial: true })).toBe(
+      '/logged-in/app_container/feed',
     );
-    expect(consumePendingPage('feed')).toBeNull();
+    expect(consumePendingPage('feed')).toMatchObject({ page: 'profile' });
   });
 
   it('keeps One interest params in the URL (a pushed screen, not a page)', () => {

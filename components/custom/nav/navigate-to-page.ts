@@ -13,7 +13,7 @@
 // Navigation order: a root push above app_container (article detail, Search,
 // a stub) is dismissed first, and only then, so the origin tab's own stack is
 // never popped. Then the TARGET tab's stack is popped to its root explicitly
-// (a screen pushed there earlier, Facts in You, would otherwise stay on top of
+// (a screen pushed there earlier, Facts in For you, would otherwise stay on top of
 // the page the jump is for), and only then is the tab navigated to.
 //
 // The explicit pop goes through a per-tab popper registered by each tab's
@@ -123,8 +123,6 @@ function openTab(tab: TabId, origin: SurfaceId | null, replace: boolean | undefi
 }
 
 export function navigateToPage(page: PageId, opts: NavigateToPageOptions = {}): void {
-  // Notifications left the Feed's pills: it is a screen in the Feed stack, opened by the bell (owner).
-  if (page === 'notifications') return navigateToTabScreen('feed', 'notifications', { replace: opts.replace });
   const origin = useCurrentSurface.getState();
   usePendingPageStore.setState({
     request: { page, origin, at: Date.now() },
@@ -133,7 +131,7 @@ export function navigateToPage(page: PageId, opts: NavigateToPageOptions = {}): 
 }
 
 /**
- * Open a screen pushed inside a tab's stack (`you/sources`), on top of that
+ * Open a screen pushed inside a tab's stack (`feed/sources`), on top of that
  * tab's ROOT: same dismiss and pop order as `navigateToPage`, then a push.
  * The tab keeps whatever page it was on.
  */

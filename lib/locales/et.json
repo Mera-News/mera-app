@@ -496,7 +496,6 @@
     "settings": "Seaded",
     "world": "Maailm",
     "library": "Raamatukogu",
-    "you": "Sina",
     "exploreTitle": "Avasta"
   },
   "swipeFeed": {
@@ -677,7 +676,6 @@
     "followStoryA11y": "Jälgi teemat {{story}}"
   },
   "notificationCenter": {
-    "title": "Teavitused",
     "empty": "Oled kõigega kursis",
     "dailyLimitTitle": "Mera on tänase lugemise ära kasutanud",
     "dailyLimitBody": "Mera loeb sinu jaoks uuesti pärast igapäevast lähtestamist.",

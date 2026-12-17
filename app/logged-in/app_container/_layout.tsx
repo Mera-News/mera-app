@@ -6,7 +6,8 @@ import ErrorBoundary from '@/components/custom/ErrorBoundary';
 import { FullScreenErrorFallback } from '@/components/custom/ErrorFallback';
 import ModelDownloadBanner from '@/components/custom/ModelDownloadBanner';
 import { setTabDot, useTabDot } from '@/components/custom/nav/current-surface';
-import { useStoriesUnopened } from '@/components/custom/tracked-stories/use-stories-unopened';
+import { TAB_LABEL_KEYS, type TabId } from '@/components/custom/nav/page-registry';
+import { useStoriesDot } from '@/components/custom/tracked-stories/use-stories-dot';
 import { useStarredPublicationsSync } from '@/components/custom/cards/use-starred-publications-sync';
 import { observeUnreadCount } from '@/lib/database/services/notification-service';
 import { useChecksUnseen } from '@/lib/stores/fact-checks-store';
@@ -46,6 +47,7 @@ export default function AppLayout() {
     const chatShown = useFloatingChatShown();
     const dot = {
         feed: useTabDot('feed'),
+        stories: useTabDot('stories'),
         world: useTabDot('world'),
         library: useTabDot('library'),
         you: useTabDot('you'),
@@ -53,23 +55,24 @@ export default function AppLayout() {
     // The item label is the only thing VoiceOver and TalkBack read: a hidden
     // <Label> is not used for it and a blank badge adds nothing, so each
     // Trigger passes `accessibilityLabel` and a dot is spoken there.
-    const label = (key: 'tabs.deck' | 'tabs.world' | 'tabs.library' | 'tabs.you', on: boolean) =>
-        on ? t('nav.tabNewA11y', { label: t(key) }) : t(key);
+    const label = (tab: TabId, on: boolean) =>
+        on ? t('nav.tabNewA11y', { label: t(TAB_LABEL_KEYS[tab]) }) : t(TAB_LABEL_KEYS[tab]);
 
-    // The Feed's dot (everything new): its own (first stories landed while
-    // away, FeedPages), unread notices (its Notifications page marks them
-    // read) OR a followed story never opened. Combined here, so none clears another.
+    // Stories' dot: something new in a followed story, or one never opened.
+    // Every hook is called, then combined (a short-circuit skips a hook).
+    const storiesNew = useStoriesDot();
+    const storiesDot = dot.stories || storiesNew;
+    // Library's dot: unread notices (its Inbox marks them read) OR a fact
+    // check finished since Fact checks was seen (the reader's own request).
+    // Combined here, so neither clears the other.
     const [unread, setUnread] = useState(false);
     useEffect(() => {
         const sub = observeUnreadCount().subscribe((n) => setUnread(n > 0));
         return () => sub.unsubscribe();
     }, []);
-    const storiesUnopened = useStoriesUnopened();
-    const feedDot = dot.feed || unread || storiesUnopened;
-    // Library's dot: a fact check finished since Fact checks was seen (the
-    // reader's own request, so it stays here).
     const checksUnseen = useChecksUnseen();
     useEffect(() => setTabDot('library', checksUnseen), [checksUnseen]);
+    const libraryDot = dot.library || unread;
 
     // Trigger order defines both the tab order AND the initial route: the first
     // trigger (`feed`) is selected on first mount, and Android Back on another
@@ -97,57 +100,53 @@ export default function AppLayout() {
                     hidden={Platform.OS === 'ios' && chatShown}
                     disableHiddenAnimation
                 >
-                    {/* navx: four tabs, Feed, World, Library, You, each a folder
-                        with its own Stack. `disableScrollToTop` because the
+                    {/* Five tabs: For you, Stories, Explore, Library,
+                        Settings (folders feed, stories, world, library, you),
+                        each with its own Stack. `disableScrollToTop` because the
                         tab's visible page handles a re-tap in JS (TabPages +
                         nav/page-scroll: scroll up, then refresh where the page
                         has one); popToRoot stays ON, so a re-tap
                         with a screen pushed in the tab's stack (One interest,
-                        a View-all) pops back to the pages. */}
-                    <NativeTabs.Trigger
-                        name="feed"
-                        disableScrollToTop
-                        accessibilityLabel={label('tabs.deck', feedDot)}
-                    >
-                        <Label hidden>{t('tabs.deck')}</Label>
-                        <Badge hidden={!feedDot} />
+                        a View-all) pops back to the pages. SF Symbols and the
+                        Material font only, so an icon change ships OTA. */}
+                    <NativeTabs.Trigger name="feed" disableScrollToTop accessibilityLabel={label('feed', dot.feed)}>
+                        <Label hidden>{t(TAB_LABEL_KEYS.feed)}</Label>
+                        <Badge hidden={!dot.feed} />
                         <Icon
                             sf={{ default: 'newspaper', selected: 'newspaper' }}
                             src={<VectorIcon family={MaterialIcons} name="newspaper" />}
                         />
                     </NativeTabs.Trigger>
-                    <NativeTabs.Trigger
-                        name="world"
-                        disableScrollToTop
-                        accessibilityLabel={label('tabs.world', dot.world)}
-                    >
-                        <Label hidden>{t('tabs.world')}</Label>
+                    <NativeTabs.Trigger name="stories" disableScrollToTop accessibilityLabel={label('stories', storiesDot)}>
+                        <Label hidden>{t(TAB_LABEL_KEYS.stories)}</Label>
+                        <Badge hidden={!storiesDot} />
+                        <Icon
+                            sf={{ default: 'list.bullet.indent', selected: 'list.bullet.indent' }}
+                            src={<VectorIcon family={MaterialIcons} name="format-list-bulleted" />}
+                        />
+                    </NativeTabs.Trigger>
+                    <NativeTabs.Trigger name="world" disableScrollToTop accessibilityLabel={label('world', dot.world)}>
+                        <Label hidden>{t(TAB_LABEL_KEYS.world)}</Label>
                         <Badge hidden={!dot.world} />
                         <Icon sf={{ default: 'globe', selected: 'globe' }} src={<VectorIcon family={MaterialIcons} name="public" />} />
                     </NativeTabs.Trigger>
-                    <NativeTabs.Trigger
-                        name="library"
-                        disableScrollToTop
-                        accessibilityLabel={label('tabs.library', dot.library)}
-                    >
-                        <Label hidden>{t('tabs.library')}</Label>
-                        <Badge hidden={!dot.library} />
-                        <Icon sf={{ default: 'books.vertical', selected: 'books.vertical' }} src={<VectorIcon family={MaterialIcons} name="menu-book" />} />
+                    <NativeTabs.Trigger name="library" disableScrollToTop accessibilityLabel={label('library', libraryDot)}>
+                        <Label hidden>{t(TAB_LABEL_KEYS.library)}</Label>
+                        <Badge hidden={!libraryDot} />
+                        <Icon
+                            sf={{ default: 'bookmark', selected: 'bookmark' }}
+                            src={<VectorIcon family={MaterialIcons} name="bookmark-border" />}
+                        />
                     </NativeTabs.Trigger>
-                    <NativeTabs.Trigger
-                        name="you"
-                        disableScrollToTop
-                        accessibilityLabel={label('tabs.you', dot.you)}
-                    >
-                        <Label hidden>{t('tabs.you')}</Label>
+                    <NativeTabs.Trigger name="you" disableScrollToTop accessibilityLabel={label('you', dot.you)}>
+                        <Label hidden>{t(TAB_LABEL_KEYS.you)}</Label>
                         <Badge hidden={!dot.you} />
-                        {/* You holds Profile and Settings; its icon is the person (owner).
-                            An SF Symbol and the Material font glyph, so no native asset (OTA-able). */}
-                        <Icon sf={{ default: 'person', selected: 'person' }} src={<VectorIcon family={MaterialIcons} name="person-outline" />} />
+                        {/* Settings (folder `you`): the gear. */}
+                        <Icon sf={{ default: 'gearshape', selected: 'gearshape' }} src={<VectorIcon family={MaterialIcons} name="settings" />} />
                     </NativeTabs.Trigger>
                 </NativeTabs>
             </ErrorBoundary>
-            {/* No bell: notices live in Feed > Notifications, and the Feed
+            {/* No bell: notices live in Library > Inbox, and the Library
                 tab's dot says one is unread. */}
             <ModelDownloadBanner />
         </View>
