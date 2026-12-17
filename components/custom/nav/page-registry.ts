@@ -11,8 +11,8 @@
 // import components); this file re-exports them so shell code has one import.
 //
 // Page ids are stable strings used everywhere (order rows, hints, focus):
-// feed, stories, world, country:<ALPHA2>, saved, checks, stats, profile,
-// settings, notifications. A country page id is ALWAYS alpha-2; the explore
+// feed, stories, world, country:<ALPHA2>, pub:<newsPublisherId>, saved, checks,
+// stats, profile, settings, notifications. A country page id is ALWAYS alpha-2; the explore
 // scope ids stay `country:<ALPHA3>` and only lib/explore/world-pages.ts
 // converts between the two.
 
@@ -24,12 +24,13 @@ import {
   DEFAULT_PAGE_ORDER,
   type CountryPageId,
   type PageId,
+  type PublicationPageId,
   type StaticPageId,
   type TabId,
 } from '@/lib/navigation/page-order';
 
 export { DEFAULT_PAGE_ORDER };
-export type { CountryPageId, PageId, TabId };
+export type { CountryPageId, PageId, PublicationPageId, TabId };
 
 /**
  * Space between the tab header's bottom and a tab page's first content: every
@@ -54,7 +55,7 @@ export const TAB_ORDER: readonly TabId[] = ['feed', 'stories', 'world', 'library
  *  `t(meta.labelKey)` with no cast. */
 export type I18nKey = ParseKeys;
 
-/** Every page id that is not a country page. */
+/** Every page id that is not a country or publication page. */
 export type FixedPageId = StaticPageId | 'world';
 
 export interface PageExplainer {
@@ -166,9 +167,25 @@ export function alpha2OfPage(id: string): string | null {
   return isCountryPage(id) ? id.slice(COUNTRY_PREFIX.length) : null;
 }
 
-/** Meta for a page; a country page has World's shape and its own explainer. */
+const PUB_PREFIX = 'pub:';
+
+/** A followed publication's Explore page. */
+export function isPublicationPage(id: string): id is PublicationPageId {
+  return id.startsWith(PUB_PREFIX) && id.length > PUB_PREFIX.length;
+}
+
+export function publicationPageId(newsPublisherId: string): PublicationPageId {
+  return `${PUB_PREFIX}${newsPublisherId}`;
+}
+
+/** The publisher id of a `pub:` page, or null for any other page. */
+export function publisherIdOfPage(id: string): string | null {
+  return isPublicationPage(id) ? id.slice(PUB_PREFIX.length) : null;
+}
+
+/** Meta for a page; a country or publication page has World's shape and explainer. */
 export function pageMeta(id: PageId): PageMeta {
-  return isCountryPage(id) ? COUNTRY_PAGE_META : PAGE_META[id as FixedPageId];
+  return isCountryPage(id) || isPublicationPage(id) ? COUNTRY_PAGE_META : PAGE_META[id as FixedPageId];
 }
 
 export function tabOfPage(id: PageId): TabId {

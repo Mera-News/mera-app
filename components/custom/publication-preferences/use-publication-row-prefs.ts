@@ -15,6 +15,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { localizedCountryName } from './country-search';
+import { followPublication, isFollowed, unfollowPublication } from './follow-publication';
 import { setNotPreferredWithUndo } from './set-not-preferred';
 
 export interface RowPublisher {
@@ -35,13 +36,26 @@ export interface StoredCountry {
 }
 
 /**
+ * A follow draft (the Explore setup sheet: nothing saves before Done). `isFollowed` answers for a
+ * publication the draft changed (undefined: the stored state shows); `toggle` gets the row and
+ * whether its star is lit now, and writes nothing.
+ */
+export interface FollowDraft {
+    readonly isFollowed: (publisherId: string) => boolean | undefined;
+    readonly toggle: (pub: RowPublisher, starredNow: boolean) => void;
+}
+
+/**
  * Star and Not preferred for a list of rows, on ONE observation of the
  * preference rows (a row per publication would be one per list item). Spread
  * `publisherRow` or `storedCountryRow` onto a `SourceRow` (or the country page's
  * `PublicationControlRow`), and mount one `InheritedStarHelp` with `helpCountry` beside the list.
  * `undoUnstar`: a list whose rows leave when unstarred (You > Sources) offers Undo, as Not preferred does.
+ * The star is FOLLOWED (owner): Preferred or Subscribed (Subscribed implies Preferred). A star writes
+ * through `followPublication`; an unstar through `unfollowPublication`, which also cancels the
+ * subscription (Undo restores both). With a `draft` the star only toggles the draft.
  */
-export function usePublicationRowPrefs({ undoUnstar = false }: { undoUnstar?: boolean } = {}) {
+export function usePublicationRowPrefs({ undoUnstar = false, draft }: { undoUnstar?: boolean; draft?: FollowDraft } = {}) {
     const { t } = useTranslation();
     const appLanguage = useAppLanguage();
     const [rows, setRows] = useState<readonly PrefRowLike[]>([]);
@@ -83,7 +97,9 @@ export function usePublicationRowPrefs({ undoUnstar = false }: { undoUnstar?: bo
     const publisherRow = (p: RowPublisher) => {
         const names = publisherPrefNames(p.sourceNames ?? [], knownSourceNamesForPublisher(p.publisherId) ?? [], p.rawName);
         const level = resolvePrefLevel(rows, names);
-        const inherited = isStarInherited(rows, names, p.countryCode);
+        const isSubscribed = subscribed.has(p.publisherId);
+        // A subscription is the publication's own tag: nothing is inherited over it.
+        const inherited = !isSubscribed && isStarInherited(rows, names, p.countryCode);
         const country = inherited && p.countryCode ? localizedCountryName(p.countryCode, appLanguage) : null;
         // Fetched before each write, never from the row: a search hit's names are
         // only those that matched, and a preference under part of them reaches
@@ -99,9 +115,11 @@ export function usePublicationRowPrefs({ undoUnstar = false }: { undoUnstar?: bo
                 return null;
             }
         };
+        const stored = isFollowed(level, isSubscribed);
+        const starred = draft?.isFollowed(p.publisherId) ?? stored;
         return {
-            starred: level === 'prioritised',
-            subscribed: subscribed.has(p.publisherId),
+            starred,
+            subscribed: isSubscribed,
             inheritedFrom: country,
             notPreferred: level === 'muted',
             busy: busy.has(p.publisherId),
@@ -110,21 +128,29 @@ export function usePublicationRowPrefs({ undoUnstar = false }: { undoUnstar?: bo
                     setHelpCountry(country);
                     return;
                 }
+                if (draft) {
+                    draft.toggle(p, starred);
+                    return;
+                }
+                const pub = { publisherId: p.publisherId, rawName: p.rawName, countryCode: p.countryCode, sourceNames: p.sourceNames };
                 void run(p.publisherId, async () => {
-                    const all = await allNames();
-                    if (!all) return false;
-                    const target = { kind: 'publisher' as const, names: all };
-                    const res = await setSourcePrefFromUi(target, level === 'prioritised' ? 'none' : 'prioritised');
-                    if (res.applied && undoUnstar && level === 'prioritised' && res.changeLogIds?.length) {
-                        toastManager.showUndoToast({
-                            title: t('personaAudit.summary.cleared', { name: shownAs }),
-                            undoLabel: t('articleMenu.undo'),
-                            undoTestID: 'publication-unstar-undo',
-                            undoneTitle: t('feedbackTree.undoneTitle'),
-                            onUndo: () => revertSourcePrefChange(res),
-                        });
+                    try {
+                        if (!stored) return (await followPublication(pub)).applied;
+                        const res = await unfollowPublication(pub);
+                        if (res.applied && undoUnstar) {
+                            toastManager.showUndoToast({
+                                title: t('personaAudit.summary.cleared', { name: shownAs }),
+                                undoLabel: t('articleMenu.undo'),
+                                undoTestID: 'publication-unstar-undo',
+                                undoneTitle: t('feedbackTree.undoneTitle'),
+                                onUndo: res.undo,
+                            });
+                        }
+                        return res.applied;
+                    } catch {
+                        // The names could not be had: the write is refused.
+                        return false;
                     }
-                    return res.applied;
                 });
             },
             onNotPreferred: (shownAs: string) => {

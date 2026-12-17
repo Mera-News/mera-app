@@ -1,6 +1,8 @@
 // Page order. Only World (the Explore tab) is arranged (owner): its order is
 // one `settings` row, `nav_order_world`, a JSON array of page ids, backed up as
-// a preference. For you (`feed`), Stories, Library and Settings (`you`) have
+// a preference. It holds country AND followed-publication (`pub:<id>`) ids;
+// a pub id whose publication is no longer followed is dropped on read like any
+// unknown id, so no migration. For you (`feed`), Stories, Library and Settings (`you`) have
 // fixed pages in DEFAULT_PAGE_ORDER; any stored `nav_order_<tab>` row from an
 // older build is never read again.
 //
@@ -36,7 +38,9 @@ export type StaticPageId =
   | 'notifications';
 /** A country page in World. The suffix is ISO alpha-2 (`country:DE`). */
 export type CountryPageId = `country:${string}`;
-export type PageId = StaticPageId | 'world' | CountryPageId;
+/** A followed publication's page in Explore (`pub:<newsPublisherId>`). */
+export type PublicationPageId = `pub:${string}`;
+export type PageId = StaticPageId | 'world' | CountryPageId | PublicationPageId;
 
 export type StaticTabId = Exclude<TabId, 'world'>;
 
@@ -127,7 +131,7 @@ export function loadPageOrders(): Promise<void> {
   return loadPromise;
 }
 
-/** Save World's order (the Arrange overlay's ✓). Optimistic: the store
+/** Save World's order (the Explore setup sheet's Done, a chip's ×). Optimistic: the store
  *  updates at once and the row is written in the background. */
 export function setWorldPageOrder(ids: readonly string[]): void {
   const next = [...new Set(ids)];

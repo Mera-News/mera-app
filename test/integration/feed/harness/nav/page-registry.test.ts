@@ -5,6 +5,9 @@ import {
   alpha2OfPage,
   countryPageId,
   isCountryPage,
+  isPublicationPage,
+  publicationPageId,
+  publisherIdOfPage,
   pageMeta,
   tabForSurface,
   tabOfPage,
@@ -78,6 +81,19 @@ describe('page-registry', () => {
     expect(tabForSurface('checks')).toBe('library');
     for (const screen of LIBRARY_SCREENS) expect(tabForSurface(screen)).toBe('library');
     expect(tabForSurface('country:NL')).toBe('world');
+  });
+
+  it('makes pub:<id> pages that live in Explore with World\'s shape', () => {
+    expect(publicationPageId('abc')).toBe('pub:abc');
+    expect(isPublicationPage('pub:abc')).toBe(true);
+    expect(isPublicationPage('pub:')).toBe(false);
+    expect(isPublicationPage('country:DE')).toBe(false);
+    expect(publisherIdOfPage('pub:abc')).toBe('abc');
+    expect(publisherIdOfPage('country:DE')).toBeNull();
+    expect(pageMeta('pub:abc').tab).toBe('world');
+    expect(tabOfPage('pub:abc')).toBe('world');
+    expect(tabForSurface('pub:abc')).toBe('world');
+    expect(TAB_LABEL_KEYS.world).toBe('tabs.exploreTitle');
   });
 
   it('labels the Stats pill Activity', () => {

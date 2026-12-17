@@ -89,7 +89,7 @@ const FACT_EDITING: ReadonlySet<MeraPageKey> = new Set([
  */
 export function pageKeyFor(surface: SurfaceId | null | undefined): MeraPageKey | null {
   if (!surface) return null;
-  if (surface.startsWith('country:')) return 'world';
+  if (surface.startsWith('country:') || surface.startsWith('pub:')) return 'world';
   if (surface.startsWith('interest:')) return 'interest';
   return DIRECT[surface] ?? 'settings';
 }

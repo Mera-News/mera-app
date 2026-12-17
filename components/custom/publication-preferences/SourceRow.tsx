@@ -3,10 +3,12 @@
 // name, since publishers in different countries can share a name. In onboarding (no `onPress`) a tap
 // anywhere on the row stars or unstars it. In Sources the body opens the publication page and the controls
 // (Subscribed badge, star, Not preferred, or a stored country's ×) are SIBLINGS of the body, because
-// VoiceOver cannot reach a button nested in a row.
+// VoiceOver cannot reach a button nested in a row. The Explore setup sheet adds three looks: a country's flag
+// before its name, a drag grip at the start (`leading`, decorative; VoiceOver moves the row with its
+// earlier/later actions), and a + (`onAdd`) or a red minus (`removeLook: 'minus'`) at the end.
 import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type AccessibilityActionEvent, type AccessibilityActionInfo } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import TapPressable from '@/components/custom/cards/TapPressable';
@@ -42,6 +44,17 @@ export interface SourceRowProps {
     readonly onRemove?: (shownAs: string) => void;
     /** Opens the page. Absent (onboarding): a row tap stars it. */
     readonly onPress?: () => void;
+    /** A country row: its flag before the name. */
+    readonly flagAlpha2?: string | null;
+    /** Drawn before the name, decorative (the sheet's drag grip). */
+    readonly leading?: React.ReactNode;
+    /** A + at the end (a country suggestion). */
+    readonly onAdd?: (shownAs: string) => void;
+    /** `onRemove`'s look: the stored country's × (default) or the sheet's red minus. */
+    readonly removeLook?: 'x' | 'minus';
+    /** VoiceOver actions on the row's name (the sheet's earlier/later). */
+    readonly accessibilityActions?: readonly AccessibilityActionInfo[];
+    readonly onAccessibilityAction?: (e: AccessibilityActionEvent) => void;
     readonly testID: string;
 }
 
@@ -57,6 +70,12 @@ export default function SourceRow({
     onNotPreferred,
     onRemove,
     onPress,
+    flagAlpha2,
+    leading,
+    onAdd,
+    removeLook = 'x',
+    accessibilityActions,
+    onAccessibilityAction,
     testID,
 }: SourceRowProps) {
     const { t } = useTranslation();
@@ -69,8 +88,10 @@ export default function SourceRow({
         <MaterialIcons name={lit ? 'star' : 'star-border'} size={STAR} color={inheritedFrom ? c.ink3 : starred ? c.accentMark : c.ink3} />
     );
     const frame = [styles.row, { borderBottomColor: c.line, flexDirection: dir.row }];
+    const flag = flagAlpha2 ? flagForAlpha2(flagAlpha2) : '';
     const title = (
         <Text style={[styles.name, country ? styles.fixed : null, { color: notPreferred ? c.ink3 : c.ink }, dir.text]} numberOfLines={1}>
+            {flag ? `${flag} ` : ''}
             {shown}
         </Text>
     );
@@ -86,7 +107,7 @@ export default function SourceRow({
     );
     const named = country ? `${shown}, ${country.name}` : shown;
 
-    if (!onPress) {
+    if (!onPress && onStar) {
         return (
             <Pressable
                 testID={testID}
@@ -97,6 +118,7 @@ export default function SourceRow({
                 accessibilityState={{ selected: starred, disabled: busy }}
                 style={frame}
             >
+                {leading}
                 {name}
                 <View {...DECORATIVE_ICON_A11Y} testID={`${testID}-star`}>
                     {starIcon}
@@ -114,20 +136,39 @@ export default function SourceRow({
         .join(', ');
     return (
         <View style={frame} testID={`${testID}-frame`}>
+            {leading}
             <View style={styles.flex}>
-                <View style={[styles.body, pressed ? { opacity: PRESSED_OPACITY } : null]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                    {name}
-                </View>
-                <TapPressable
-                    testID={testID}
-                    onPress={onPress}
-                    unstable_pressDelay={PRESS_DELAY_MS}
-                    onPressIn={() => setPressed(true)}
-                    onPressOut={() => setPressed(false)}
-                    accessibilityRole="button"
-                    accessibilityLabel={bodyLabel}
-                    style={StyleSheet.absoluteFill}
-                />
+                {onPress ? (
+                    <>
+                        <View style={[styles.body, pressed ? { opacity: PRESSED_OPACITY } : null]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                            {name}
+                        </View>
+                        <TapPressable
+                            testID={testID}
+                            onPress={onPress}
+                            unstable_pressDelay={PRESS_DELAY_MS}
+                            onPressIn={() => setPressed(true)}
+                            onPressOut={() => setPressed(false)}
+                            accessibilityRole="button"
+                            accessibilityLabel={bodyLabel}
+                            accessibilityActions={accessibilityActions}
+                            onAccessibilityAction={onAccessibilityAction}
+                            style={StyleSheet.absoluteFill}
+                        />
+                    </>
+                ) : (
+                    // No page to open (the sheet's rows): the name is plain text for VoiceOver.
+                    <View
+                        style={styles.body}
+                        accessible
+                        accessibilityLabel={bodyLabel}
+                        accessibilityActions={accessibilityActions}
+                        onAccessibilityAction={onAccessibilityAction}
+                        testID={testID}
+                    >
+                        {name}
+                    </View>
+                )}
             </View>
             {subscribed ? (
                 <View testID={`${testID}-subscribed`} style={styles.badge}>
@@ -160,12 +201,27 @@ export default function SourceRow({
             {onRemove ? (
                 <RowControl
                     testID={`${testID}-remove`}
-                    label={t('you.fact.places.remove', { place: shown })}
+                    label={removeLook === 'minus' ? t('nav.arrange.removeA11y', { name: shown }) : t('you.fact.places.remove', { place: shown })}
                     selected={false}
                     busy={busy}
                     onPress={() => onRemove(shown)}
                 >
-                    <MaterialIcons name="close" size={ICON} color={c.ink2} />
+                    {removeLook === 'minus' ? (
+                        <MaterialIcons name="remove-circle" size={ICON} color={c.negative} />
+                    ) : (
+                        <MaterialIcons name="close" size={ICON} color={c.ink2} />
+                    )}
+                </RowControl>
+            ) : null}
+            {onAdd ? (
+                <RowControl
+                    testID={`${testID}-add`}
+                    label={t('nav.arrange.addA11y', { name: shown })}
+                    selected={false}
+                    busy={busy}
+                    onPress={() => onAdd(shown)}
+                >
+                    <MaterialIcons name="add" size={STAR} color={c.ink} />
                 </RowControl>
             ) : null}
         </View>

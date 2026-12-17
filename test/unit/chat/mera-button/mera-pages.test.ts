@@ -15,6 +15,7 @@ describe('pageKeyFor', () => {
     ['world', 'world'],
     ['country:DE', 'world'],
     ['country:XK', 'world'],
+    ['pub:abc', 'world'],
     ['saved', 'library'],
     ['history', 'library'],
     ['checks', 'checks'],

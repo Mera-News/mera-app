@@ -9,6 +9,7 @@ import { useAdjustedSources } from '@/components/custom/publication-preferences/
 import { usePublicationRowPrefs, type RowPublisher } from '@/components/custom/publication-preferences/use-publication-row-prefs';
 import { resetPublisherSourceNames } from '@/lib/database/services/publisher-source-names';
 import { getPreferenceKind, getScopePreferenceKind, setScopePreferenceKind } from '@/lib/database/services/publication-preference-service';
+import { findByPublisherId, upsertSubscription } from '@/lib/database/services/user-publication-subscription-service';
 import { toastManager } from '@/lib/toast-manager';
 import { initI18nEn, mockGql, mockGqlError, server } from '@/test/helpers';
 import { quietLogger, settleWrites } from '@/test/integration/data/services/persona/support';
@@ -35,8 +36,8 @@ const catalogue = () =>
         }),
     );
 
-const Harness: React.FC<{ readonly withCountry?: boolean }> = ({ withCountry }) => {
-    const prefs = usePublicationRowPrefs();
+const Harness: React.FC<{ readonly withCountry?: boolean; readonly undoUnstar?: boolean }> = ({ withCountry, undoUnstar }) => {
+    const prefs = usePublicationRowPrefs({ undoUnstar });
     return (
         <>
             <PublicationControlRow {...prefs.publisherRow(HIT)} rawName={HIT.rawName} onPress={() => undefined} testID="row" />
@@ -165,6 +166,54 @@ describe('star and Not preferred on a publication row', () => {
     });
 });
 
+describe('Subscribed counts as followed', () => {
+    const subscribe = () =>
+        upsertSubscription({ publisherId: 'pub-1', publisherName: 'Der Spiegel', countryCode: 'DEU', subscriptionUri: null, sourceNames: NAMES });
+    const status = async () => (await findByPublisherId('pub-1'))?.status;
+
+    it('a subscribed publication shows its star lit with no preference row', async () => {
+        await subscribe();
+        await render(<Harness />);
+        await waitFor(() => expect(star().props.accessibilityState).toMatchObject({ selected: true }));
+        expect(await kinds()).toEqual(['none', 'none']);
+    });
+
+    it('unstarring a subscribed-only publication cancels the subscription; Undo restores it', async () => {
+        catalogue();
+        await subscribe();
+        await render(<Harness undoUnstar />);
+        await waitFor(() => expect(star().props.accessibilityState).toMatchObject({ selected: true }));
+        await press(star());
+        await waitFor(async () => expect(await status()).toBe('cancelled'));
+        await waitFor(() => expect(star().props.accessibilityState).toMatchObject({ selected: false }));
+        expect(await kinds()).toEqual(['none', 'none']);
+        expect(undoToast).toHaveBeenCalledTimes(1);
+        await act(async () => {
+            expect(await undoToast.mock.calls[0][0].onUndo()).toBe(true);
+        });
+        await settleWrites();
+        await waitFor(async () => expect(await status()).toBe('active'));
+        await waitFor(() => expect(star().props.accessibilityState).toMatchObject({ selected: true }));
+    });
+
+    it('a followed and subscribed publication unfollows whole: boosts gone, subscription cancelled, Undo restores both', async () => {
+        catalogue();
+        await render(<Harness undoUnstar />);
+        await press(star());
+        await waitFor(async () => expect(await kinds()).toEqual(['boost', 'boost']));
+        await subscribe();
+        await press(star());
+        await waitFor(async () => expect(await kinds()).toEqual(['none', 'none']));
+        await waitFor(async () => expect(await status()).toBe('cancelled'));
+        await act(async () => {
+            expect(await undoToast.mock.calls[0][0].onUndo()).toBe(true);
+        });
+        await settleWrites();
+        await waitFor(async () => expect(await kinds()).toEqual(['boost', 'boost']));
+        expect(await status()).toBe('active');
+    });
+});
+
 describe('a preferred country', () => {
     const scope = { scopeKind: 'country', scopeValue: 'DEU' } as const;
 
@@ -201,7 +250,7 @@ describe('a preferred country', () => {
         expect(star().props.accessibilityLabel).toBe('Preferred, included with Germany');
         await press(star());
         expect(await kinds()).toEqual(['none', 'none']);
-        expect(screen.getByText('Included with Germany. To change this, remove Germany in Sources.')).toBeTruthy();
+        expect(screen.getByText('Included with Germany. To change this, remove Germany in Publications.')).toBeTruthy();
         await press(hide());
         await waitFor(async () => expect(await kinds()).toEqual(['mute', 'mute']));
         await waitFor(() => expect(screen.getByTestId('row').props.accessibilityLabel).toBe('Der Spiegel'));
