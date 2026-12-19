@@ -23,6 +23,16 @@ export async function queuedJobs(type?: InferenceJobType): Promise<{ type: strin
   return rows.map((r) => ({ type: r.jobType, status: r.status, payload: r.payload }));
 }
 
+/** Waits for a fire-and-forget enqueue: the row can be mid-write (a read then throws "not cached"), so a failed read counts as not yet. */
+export async function queuedJobsAfterEnqueue(type: InferenceJobType) {
+  for (let t = 0; t < 15_000; t += 25) {
+    const jobs = await queuedJobs(type).catch(() => []);
+    if (jobs.length > 0) return jobs;
+    await new Promise((r) => setTimeout(r, 25));
+  }
+  return [];
+}
+
 /** The stored fact with exactly this statement. */
 export const factNamed = async (statement: string) => {
   const fact = (await getFacts()).find((f) => f.statement === statement);

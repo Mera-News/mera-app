@@ -16,7 +16,7 @@ import { commitSaveAsWritten, resolveGroup, resolveGroups } from '@/components/c
 import { useFloatingChatStore } from '@/lib/stores/floating-chat-store';
 import '@/test/helpers';
 import { resetChatModules } from '@/test/integration/chat/_helpers';
-import { bulkOf, cardsOf, kindsOf, MSG, pollUntil, queuedJobs, stageTurn, threadFor } from './kit';
+import { bulkOf, cardsOf, kindsOf, MSG, pollUntil, queuedJobsAfterEnqueue, stageTurn, threadFor } from './kit';
 
 const FARMER = 'Works as a farmer in Hoorn, Netherlands, Europe';
 const PARENTS = 'Parents live in Malaga, Spain, Europe';
@@ -302,6 +302,9 @@ describe('the durable half', () => {
   });
 });
 
+// The topic job is queued fire-and-forget after the commit, so wait for it.
+const queuedTopicGen = () => queuedJobsAfterEnqueue('topic_gen');
+
 describe('Save as I wrote it', () => {
   it('commits the sentence with its key and topic guideline, and records it on the offering call', async () => {
     const SENTENCE = 'Lives in Zzqq';
@@ -323,7 +326,7 @@ describe('Save as I wrote it', () => {
       statement: SENTENCE,
       questionnaireAttribute: 'location: neighborhood/area, city, and country (preserve specifics)',
     });
-    expect((await queuedJobs('topic_gen'))[0].payload).toMatchObject({ factId: fact.id, skillId: 'topics/residence' });
+    expect((await queuedTopicGen())[0].payload).toMatchObject({ factId: fact.id, skillId: 'topics/residence' });
     expect(overrides()[key]).toEqual({ ...baseResult, saveAsWrittenSaved: [{ id: fact.id, statement: SENTENCE }] });
     const persisted = await pollUntil(
       () => persistedResult(conversationId),
@@ -337,7 +340,7 @@ describe('Save as I wrote it', () => {
 
     const [fact] = await getFacts();
     expect(fact.questionnaireAttribute).toBeUndefined();
-    expect((await queuedJobs('topic_gen'))[0].payload).not.toHaveProperty('skillId');
+    expect((await queuedTopicGen())[0].payload).not.toHaveProperty('skillId');
   });
 });
 

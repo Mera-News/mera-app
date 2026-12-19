@@ -18,7 +18,7 @@ import { trackCardStatus } from '@/components/custom/floating-chat/track-options
 import type { ChatThreadItem } from '@/components/custom/floating-chat/types';
 import '@/test/helpers';
 import { resetChatModules } from '@/test/integration/chat/_helpers';
-import { queuedJobs } from './kit';
+import { queuedJobs, queuedJobsAfterEnqueue } from './kit';
 
 const MSG = 'asst-track-profile';
 const QUESTION = 'Before I add it, how does this affect you?';
@@ -80,7 +80,7 @@ describe('Add to my profile instead', () => {
 
     const [fact] = await getFacts();
     expect(fact).toMatchObject({ statement: 'Follows Rally Finland', questionnaireAttribute: 'topics: general interests' });
-    expect((await queuedJobs('topic_gen'))[0].payload).toMatchObject({ skillId: 'topics/interest' });
+    expect((await queuedJobsAfterEnqueue('topic_gen'))[0].payload).toMatchObject({ skillId: 'topics/interest' });
     const { card, items } = await trackCard(conversationId);
     expect(card.track?.profileStep).toBe('added');
     expect(trackCardStatus({ outcomes: {}, dismissed: false, superseded: false, added: true })).toBe('addedToProfile');
