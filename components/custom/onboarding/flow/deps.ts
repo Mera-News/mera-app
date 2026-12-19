@@ -6,7 +6,8 @@
 import { useEffect, useState } from 'react';
 
 import { observeFacts } from '@/lib/database/services/fact-service';
-import { observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
+import { getTrackedStoryById, observeActive as observeActiveStories } from '@/lib/database/services/tracked-story-service';
+import { DEFAULT_KEEP_FOR, readKeepFor, type StoryKeepFor } from '@/lib/tracking/story-keep';
 
 import { readOnboardingStep as readStoredStep } from '@/lib/onboarding-data/progress';
 
@@ -27,7 +28,14 @@ export { isCountryStepFact } from '@/lib/onboarding-data/progress';
 export { usePickSlots, writeSlot, type PickSlot } from '@/lib/onboarding-data/slots';
 export { deleteFact } from '@/lib/database/services/fact-service';
 export { startOnboardingBackgroundWork } from '@/lib/onboarding-data/background';
-export { deleteTrackedStoryById } from '@/lib/tracking/track-actions';
+export { deleteTrackedStoryById, setStoryKeepFor } from '@/lib/tracking/track-actions';
+export { STORY_KEEP_FOR_VALUES, type StoryKeepFor } from '@/lib/tracking/story-keep';
+
+/** How long this followed story keeps its articles; a story not found reads as a new follow's default. */
+export async function readStoryKeepFor(id: string): Promise<StoryKeepFor> {
+    const row = await getTrackedStoryById(id);
+    return row ? readKeepFor(row.keepFor) : DEFAULT_KEEP_FOR;
+}
 
 export interface StoredFollow {
     id: string;
