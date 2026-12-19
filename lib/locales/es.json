@@ -1622,9 +1622,9 @@
       "deleteTopicBody": "Mera deja de usarlo para este hecho y no volverá a sugerirlo. Se puede volver a activar desde Mostrar menos de.",
       "feedLevel": "Nivel del feed",
       "topicsAuto": "Mera gestiona los temas",
-      "feedLevelAll": "Tu Feed muestra todas las noticias sobre este dato",
-      "feedLevelMedium": "Tu Feed oculta las noticias de relevancia baja sobre este dato",
-      "feedLevelHigh": "Tu Feed muestra solo las noticias de relevancia alta sobre este dato"
+      "feedLevelAll": "Noticias muestra todas las noticias de este hecho",
+      "feedLevelMedium": "Noticias oculta las noticias de nivel \"Bajo\" de este hecho",
+      "feedLevelHigh": "Noticias muestra solo las noticias de nivel \"Alto\" de este hecho"
     }
   },
   "optimisationPlan": {

@@ -1617,8 +1617,8 @@
       "feedLevel": "Feedniveau",
       "topicsAuto": "Mera beheert onderwerpen",
       "feedLevelAll": "Je Feed toont al het nieuws over dit feit",
-      "feedLevelMedium": "Je Feed verbergt Laag nieuws over dit feit",
-      "feedLevelHigh": "Je Feed toont alleen Hoog nieuws over dit feit"
+      "feedLevelMedium": "Je Feed verbergt nieuws met 'Laag' voor dit feit",
+      "feedLevelHigh": "Je Feed toont voor dit feit alleen nieuws met 'Hoog'"
     }
   },
   "optimisationPlan": {

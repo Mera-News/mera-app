@@ -1845,9 +1845,9 @@
       "deleteTopicBody": "Mera holder op med at bruge det for dette faktum og foreslår det ikke igen. Du kan hente det tilbage under Vis mindre af.",
       "feedLevel": "Feed-niveau",
       "topicsAuto": "Mera administrerer emner",
-      "feedLevelAll": "Din Feed viser alle nyheder om dette faktum",
-      "feedLevelMedium": "Din Feed skjuler lave nyheder om dette faktum",
-      "feedLevelHigh": "Din Feed viser kun høje nyheder om dette faktum"
+      "feedLevelAll": "Dit Feed viser alle nyheder om dette faktum",
+      "feedLevelMedium": "Dit Feed skjuler nyheder med niveauet \"Lav\" om dette faktum",
+      "feedLevelHigh": "Dit Feed viser kun nyheder med niveauet \"Høj\" om dette faktum"
     }
   },
   "optimisationPlan": {

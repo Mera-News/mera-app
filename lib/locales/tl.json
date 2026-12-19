@@ -1845,9 +1845,9 @@
       "deleteTopicBody": "Titigil na ang Mera sa paggamit nito para sa fact na ito at hindi na ito imumungkahi. Maibabalik mo ito mula sa Ipakita nang mas kaunti ang.",
       "feedLevel": "Antas ng feed",
       "topicsAuto": "Pinamamahalaan ng Mera ang mga paksa",
-      "feedLevelAll": "Ipinapakita ng iyong Feed ang lahat ng balita para sa fact na ito",
-      "feedLevelMedium": "Itinatago ng iyong Feed ang mababang balita para sa fact na ito",
-      "feedLevelHigh": "Mataas na balita lang ang ipinapakita ng iyong Feed para sa fact na ito"
+      "feedLevelAll": "Ipinapakita ng Feed mo ang lahat ng balita para sa katotohanang ito",
+      "feedLevelMedium": "Itinatago ng Feed mo ang mga balitang 'Mababa' para sa katotohanang ito",
+      "feedLevelHigh": "Ipinapakita lang ng Feed mo ang mga balitang 'Mataas' para sa katotohanang ito"
     }
   },
   "optimisationPlan": {

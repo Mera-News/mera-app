@@ -1623,8 +1623,8 @@
       "feedLevel": "Nível do feed",
       "topicsAuto": "A Mera gerencia os tópicos",
       "feedLevelAll": "Seu Feed mostra todas as notícias sobre este fato",
-      "feedLevelMedium": "Seu Feed oculta as notícias de nível Baixo sobre este fato",
-      "feedLevelHigh": "Seu Feed mostra apenas as notícias de nível Alto sobre este fato"
+      "feedLevelMedium": "Seu Feed oculta as notícias de nível \"Baixo\" sobre este fato",
+      "feedLevelHigh": "Seu Feed mostra apenas as notícias de nível \"Alto\" sobre este fato"
     }
   },
   "optimisationPlan": {

@@ -1892,9 +1892,9 @@
       "deleteTopicBody": "Mera deixa d'usar-lo per a aquest fet i no te'l tornarà a suggerir. Pots recuperar-lo des de Mostra menys de.",
       "feedLevel": "Nivell del feed",
       "topicsAuto": "Mera gestiona els temes",
-      "feedLevelAll": "El teu Feed mostra totes les notícies sobre aquest fet",
-      "feedLevelMedium": "El teu Feed amaga les notícies de rellevància Baixa sobre aquest fet",
-      "feedLevelHigh": "El teu Feed mostra només les notícies de rellevància Alta sobre aquest fet"
+      "feedLevelAll": "El Fil mostra totes les notícies d'aquest fet.",
+      "feedLevelMedium": "El Fil amaga les notícies de nivell «Baix» d'aquest fet.",
+      "feedLevelHigh": "El Fil només mostra les notícies de nivell «Alt» d'aquest fet."
     }
   },
   "optimisationPlan": {

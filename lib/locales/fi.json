@@ -1845,9 +1845,9 @@
       "deleteTopicBody": "Mera lopettaa sen käytön tälle faktalle eikä ehdota sitä enää. Voit palauttaa sen kohdasta Näytä vähemmän aiheesta.",
       "feedLevel": "Syötteen taso",
       "topicsAuto": "Mera hallinnoi aiheita",
-      "feedLevelAll": "Syötteesi näyttää kaikki tämän faktan uutiset",
-      "feedLevelMedium": "Syötteesi piilottaa tämän faktan matalan painotuksen uutiset",
-      "feedLevelHigh": "Syötteesi näyttää tästä faktasta vain korkean painotuksen uutiset"
+      "feedLevelAll": "Syötteessäsi näkyvät kaikki uutiset tälle faktalle.",
+      "feedLevelMedium": "Syötteesi piilottaa tältä faktalta uutiset tasolla ”Matala”.",
+      "feedLevelHigh": "Syötteesi näyttää tältä faktalta vain tason ”Korkea” uutiset."
     }
   },
   "optimisationPlan": {

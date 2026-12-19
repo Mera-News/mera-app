@@ -1892,9 +1892,9 @@
       "deleteTopicBody": "Mera nu-l mai folosește pentru acest fapt și nu-l va mai sugera. Îl poți readuce din Arată mai puțin din.",
       "feedLevel": "Nivel flux",
       "topicsAuto": "Mera gestionează subiectele",
-      "feedLevelAll": "Feed-ul tău afișează toate știrile pentru acest fapt",
-      "feedLevelMedium": "Feed-ul tău ascunde știrile din categoria Scăzut pentru acest fapt",
-      "feedLevelHigh": "Feed-ul tău afișează doar știrile din categoria Ridicat pentru acest fapt"
+      "feedLevelAll": "Fluxul tău arată toate știrile pentru acest fapt",
+      "feedLevelMedium": "Fluxul tău ascunde știrile cu nivel „Scăzut” pentru acest fapt",
+      "feedLevelHigh": "Fluxul tău arată doar știrile cu nivel „Ridicat” pentru acest fapt"
     }
   },
   "optimisationPlan": {

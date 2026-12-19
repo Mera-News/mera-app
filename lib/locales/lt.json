@@ -1939,9 +1939,9 @@
       "deleteTopicBody": "Mera nebenaudos jos šiam faktui ir nebesiūlys jos dar kartą. Ją galite grąžinti skiltyje Rodyti mažiau apie.",
       "feedLevel": "Srauto lygis",
       "topicsAuto": "Mera tvarko temas",
-      "feedLevelAll": "Tavo srautas rodo visas šio fakto naujienas",
-      "feedLevelMedium": "Tavo srautas slepia žemo lygio naujienas šiam faktui",
-      "feedLevelHigh": "Tavo srautas rodo tik aukšto lygio naujienas šiam faktui"
+      "feedLevelAll": "Tavo srautas rodo visas naujienas apie šį faktą",
+      "feedLevelMedium": "Tavo srautas slepia „Žemas“ lygio naujienas apie šį faktą",
+      "feedLevelHigh": "Tavo srautas rodo tik „Aukštas“ lygio naujienas apie šį faktą"
     }
   },
   "optimisationPlan": {

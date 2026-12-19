@@ -1618,9 +1618,9 @@
       "deleteTopicBody": "Mera bu bilgi için konuyu kullanmayı bırakır ve bir daha önermez. Konuyu Daha az göster bölümünden geri getirebilirsiniz.",
       "feedLevel": "Akış seviyesi",
       "topicsAuto": "Mera konuları yönetir",
-      "feedLevelAll": "Akışın bu olgu için tüm haberleri gösterir",
-      "feedLevelMedium": "Akışın bu olgu için Düşük haberleri gizler",
-      "feedLevelHigh": "Akışın bu olgu için yalnızca Yüksek haberleri gösterir"
+      "feedLevelAll": "Akış bu bilgi için tüm haberleri gösterir",
+      "feedLevelMedium": "Akış bu bilgi için \"Düşük\" haberleri gizler",
+      "feedLevelHigh": "Akış bu bilgi için yalnızca \"Yüksek\" haberleri gösterir"
     }
   },
   "optimisationPlan": {

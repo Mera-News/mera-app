@@ -1892,9 +1892,9 @@
       "deleteTopicBody": "Mera deixa de usalo para este dato e non volverá suxerilo. Podes recuperalo desde Mostrar menos de.",
       "feedLevel": "Nivel do feed",
       "topicsAuto": "Mera xestiona os temas",
-      "feedLevelAll": "O teu Feed mostra todas as novas sobre este feito",
-      "feedLevelMedium": "O teu Feed oculta as novas de nivel baixo sobre este feito",
-      "feedLevelHigh": "O teu Feed mostra só as novas de nivel alto sobre este feito"
+      "feedLevelAll": "O teu Feed mostra todas as noticias deste dato",
+      "feedLevelMedium": "O teu Feed oculta as noticias de nivel «Baixo» deste dato",
+      "feedLevelHigh": "O teu Feed mostra só as noticias de nivel «Alto» deste dato"
     }
   },
   "optimisationPlan": {

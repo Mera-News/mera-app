@@ -1892,9 +1892,9 @@
       "deleteTopicBody": "Mera vairs neizmantos to šim faktam un neieteiks atkal. Vari to atgriezt sadaļā Rādīt mazāk par.",
       "feedLevel": "Plūsmas līmenis",
       "topicsAuto": "Mera pārvalda tēmas",
-      "feedLevelAll": "Tava plūsma rāda visas ziņas par šo faktu",
-      "feedLevelMedium": "Tava plūsma slēpj zemas svarīguma ziņas par šo faktu",
-      "feedLevelHigh": "Tava plūsma rāda tikai augstas svarīguma ziņas par šo faktu"
+      "feedLevelAll": "Plūsma rāda visas ziņas par šo faktu.",
+      "feedLevelMedium": "Plūsma slēpj ziņas ar līmeni „Zems“ šim faktam.",
+      "feedLevelHigh": "Plūsma rāda tikai ziņas ar līmeni „Augsts“ šim faktam."
     }
   },
   "optimisationPlan": {

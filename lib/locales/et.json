@@ -1846,8 +1846,8 @@
       "feedLevel": "Voogu tase",
       "topicsAuto": "Mera haldab teemasid",
       "feedLevelAll": "Sinu voog näitab selle fakti kohta kõiki uudiseid",
-      "feedLevelMedium": "Sinu voog peidab selle fakti kohta madala tähtsusega uudised",
-      "feedLevelHigh": "Sinu voog näitab selle fakti kohta ainult kõrge tähtsusega uudiseid"
+      "feedLevelMedium": "Sinu voog peidab selle fakti kohta uudised tasemega „Madal“",
+      "feedLevelHigh": "Sinu voog näitab selle fakti kohta ainult uudiseid tasemega „Kõrge“"
     }
   },
   "optimisationPlan": {

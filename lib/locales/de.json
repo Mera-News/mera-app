@@ -1616,9 +1616,9 @@
       "deleteTopicBody": "Mera verwendet es für diesen Fakt nicht mehr und schlägt es dir nicht erneut vor. Du kannst es über „Weniger anzeigen von“ wieder hinzufügen.",
       "feedLevel": "Feed-Ebene",
       "topicsAuto": "Mera verwaltet die Themen",
-      "feedLevelAll": "Dein Feed zeigt alle Nachrichten zu diesem Fakt",
-      "feedLevelMedium": "Dein Feed blendet Nachrichten der Stufe Niedrig zu diesem Fakt aus",
-      "feedLevelHigh": "Dein Feed zeigt zu diesem Fakt nur Nachrichten der Stufe Hoch"
+      "feedLevelAll": "Nachrichten zeigt dir für diesen Fakt alle Meldungen",
+      "feedLevelMedium": "Nachrichten blendet für diesen Fakt Meldungen mit \"Niedrig\" aus",
+      "feedLevelHigh": "Nachrichten zeigt für diesen Fakt nur Meldungen mit \"Hoch\""
     }
   },
   "optimisationPlan": {
