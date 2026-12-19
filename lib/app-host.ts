@@ -65,6 +65,8 @@ async function hydrateAppState(): Promise<void> {
     require('@/components/custom/feed/feed-view-prefs').loadFeedViewPrefs(),
     // The backup preferences mirror, then the OS task re-synced to the hydrated cadence: the only
     // moment the cadence is known to be right. Never rejects.
+    // The trial's end and the last resolved tier, so Mera AI access is answered before billing is.
+    require('@/lib/subscription/use-mera-ai').hydrateMeraAi(),
     require('@/lib/backup/backup-settings')
       .hydrateBackupSettings()
       .then(() => require('@/lib/background/backup-task').syncBackupTaskRegistration())
@@ -82,6 +84,7 @@ async function hydrateAppState(): Promise<void> {
 /** The app's own state, cleared after the client has emptied the database and its stores. */
 async function resetAppState(): Promise<void> {
   require('@/lib/stores/subscription-store').useSubscriptionStore.getState().reset();
+  require('@/lib/subscription/use-mera-ai').resetMeraAi();
   require('@/lib/stores/startup-tab-store').useStartupTabStore.getState().reset();
   require('@/lib/stores/browser-settings-store').useBrowserSettingsStore.getState().reset();
   // Page orders: the rows went with the database, so the memory copy and the memoised load go too,
@@ -207,6 +210,9 @@ const host: PlatformHost = {
   recordForeground: (at) => require('@/lib/background/bg-refresh-settings').recordForeground(at),
   runKeychainAccessibilityMigration: () =>
     require('@/lib/utils/keychain-accessibility-migration').runKeychainAccessibilityMigration(),
+  // Absent is allowed; here Free is off. `unknown` allows: the gateway refuses a Free account itself.
+  meraAiAllowed: () => require('@/lib/subscription/use-mera-ai').getMeraAi() !== 'off',
+  onMeraAiBlocked: (from) => require('@/lib/subscription/mera-ai-navigation').routeBlockedEntry(from),
   hydrateHostState: hydrateAppState,
   resetHostState: resetAppState,
 };

@@ -40,7 +40,9 @@ export type NotificationHref =
   | '/logged-in/app_container/feed'
   | { pathname: '/logged-in/suggestion-detail'; params: { articleSuggestionId: string } }
   | { pathname: '/logged-in/article-detail'; params: { articleId: string } }
-  | { pathname: '/logged-in/feedback-request'; params: { id: string } };
+  | { pathname: '/logged-in/feedback-request'; params: { id: string } }
+  // The trial's reminder: the RevenueCat paywall, through Manage plan.
+  | { pathname: '/logged-in/preferences/manage-subscription'; params: { plans: '1' } };
 
 /** A feedback request id is a Mongo ObjectId: 24 hex characters. */
 export function isFeedbackRequestId(v: unknown): v is string {
@@ -99,6 +101,7 @@ function isHref(v: unknown): v is NotificationHref {
   if (o.pathname === '/logged-in/feedback-request') {
     return isFeedbackRequestId(o.params?.id);
   }
+  if (o.pathname === '/logged-in/preferences/manage-subscription') return o.params?.plans === '1';
   return false;
 }
 

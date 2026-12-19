@@ -1,4 +1,4 @@
-import type { UserBillingInfo } from '@/lib/generated/graphql-types';
+import type { TrialOffer, UserBillingInfo } from '@/lib/generated/graphql-types';
 import type { Scenario } from '../../scenario';
 
 type Tier = Scenario['tier'];
@@ -17,7 +17,7 @@ const MULTIPLIER: Record<Tier, number> = { none: 1, starter: 1, individual: 5, p
 export function billingFor(
     tier: Tier,
     now: number,
-    opts: { readingUsed?: number | null } = {},
+    opts: { readingUsed?: number | null; trialOffer?: TrialOffer | null } = {},
 ): UserBillingInfo {
     const paid = tier === 'individual' || tier === 'professional';
     const limit = LIMIT[tier];
@@ -34,6 +34,7 @@ export function billingFor(
         planMultiplier: MULTIPLIER[tier],
         readingUsed: opts.readingUsed === undefined ? 0 : opts.readingUsed,
         readingResetAt: nextUtcMidnight(now),
+        trialOffer: opts.trialOffer ?? null,
     };
 }
 

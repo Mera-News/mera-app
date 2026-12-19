@@ -246,6 +246,14 @@ describe('the startup gate flag', () => {
   });
 });
 
+describe('trial-ending route', () => {
+  it('survives a reload: stashed, persisted and consumed by the next context', async () => {
+    const href: NotificationHref = { pathname: '/logged-in/preferences/manage-subscription', params: { plans: '1' } };
+    await stashPendingNotificationRoute(href, 'u1', 1000);
+    await expect(newContext().consumePendingNotificationRoute('u1', 2000)).resolves.toEqual(href);
+  });
+});
+
 describe('feedback-request route', () => {
   it('isFeedbackRequestId accepts 24 hex characters only', () => {
     expect(isFeedbackRequestId(ID)).toBe(true);

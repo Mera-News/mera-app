@@ -165,6 +165,11 @@ export async function runBackgroundFeedSync(opts: {
   }
 
   await hydrateRunPrerequisites();
+  // A wake never runs the boot hydration: the Mera AI answer reads its rows here. Off (Free) leaves
+  // followed stories syncing (the package gates the rest) and submits nothing.
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const meraAi = require('@/lib/subscription/use-mera-ai') as typeof import('@/lib/subscription/use-mera-ai');
+  await meraAi.hydrateMeraAi();
 
   // A met target stops only the persona ids. Followed stories keep updating
   // (owner ruling), so the run goes on with a budget of zero for the rest.
@@ -182,7 +187,7 @@ export async function runBackgroundFeedSync(opts: {
     shapeDiff: (diff) => shapeBackgroundDiff(diff, now, fetchBudget),
     // On-device mode fetches and persists only: scoring needs the local model,
     // which a background run never loads.
-    submit: onDevice
+    submit: onDevice || meraAi.getMeraAi() === 'off'
       ? null
       : async (articleIds) => {
           // eslint-disable-next-line @typescript-eslint/no-require-imports

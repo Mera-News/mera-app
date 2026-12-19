@@ -132,6 +132,15 @@ describe('resolveNotificationRoute', () => {
     });
   });
 
+  describe('trial-ending (the trial reminder)', () => {
+    it('opens the paywall through Manage plan', async () => {
+      await expect(resolveNotificationRoute({ type: 'trial-ending' })).resolves.toEqual({
+        pathname: '/logged-in/preferences/manage-subscription',
+        params: { plans: '1' },
+      });
+    });
+  });
+
   describe('feedback_request (a server push carrying only the request id)', () => {
     it('opens the feedback-request modal for a 24-hex id', async () => {
       await expect(resolveNotificationRoute({ type: 'feedback_request', feedbackRequestId: FEEDBACK_ID })).resolves.toEqual({

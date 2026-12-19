@@ -311,6 +311,9 @@ export async function resolveNotificationRoute(
                 return { pathname: '/logged-in/feedback-request', params: { id } };
             }
         }
+        if (data?.type === 'trial-ending') {
+            return { pathname: '/logged-in/preferences/manage-subscription', params: { plans: '1' } };
+        }
         if (data?.type === 'fact_check_done') {
             const suggestionId = nonBlank(data.suggestionId);
             const articleId = nonBlank(data.articleId);

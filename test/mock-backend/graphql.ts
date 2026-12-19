@@ -426,8 +426,21 @@ mutation<'requestFactCheck'>('RequestFactCheckAgain', (c) => ({
 
 // ---- account, billing, config -------------------------------------------------------
 
-const billing = (c: Ctx) =>
-    billingFor(billingTier(c.scenario, c.now), c.now, { readingUsed: c.scenario.readingUsed });
+const TRIAL_DAYS = 30;
+/** The trial offer the scenario describes; null while enforcement is off. */
+export function trialOfferFor(s: Ctx['scenario'], now: number) {
+    if (s.trial === 'off') return null;
+    const endsAt = s.trial === 'running' ? new Date(s.trialEndsAt ?? now + TRIAL_DAYS * 86_400_000).toISOString() : null;
+    return { __typename: 'TrialOffer' as const, eligible: s.trial === 'eligible', days: TRIAL_DAYS, endsAt };
+}
+const billing = (c: Ctx) => ({
+    ...billingFor(billingTier(c.scenario, c.now), c.now, {
+        readingUsed: c.scenario.readingUsed,
+        trialOffer: trialOfferFor(c.scenario, c.now),
+    }),
+    // A trial is no store plan: Individual with nothing from the store behind it.
+    ...(c.scenario.trial === 'running' ? { entitlementExpiresAt: null } : {}),
+});
 query<'userBilling'>('GetUserBilling', (c) => ({ userBilling: billing(c) }));
 query<'userBilling'>('GetUserBillingLapseState', (c) => ({ userBilling: billing(c) }));
 query<'userBilling'>('GetUserReading', (c) => ({ userBilling: billing(c) }));
@@ -439,6 +452,7 @@ query<'userBilling'>('GetReadingPlans', (c) => ({
     },
 }));
 
+query<'userBilling'>('GetTrialOffer', (c) => ({ userBilling: billing(c) }));
 query<'userBilling'>('GetPlanPromo', (c) => ({ userBilling: { ...billing(c), planPromo: null } }));
 
 query<'appConfig'>('LegalConsentAppConfig', () => ({ appConfig }));

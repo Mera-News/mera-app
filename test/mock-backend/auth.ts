@@ -4,6 +4,7 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { http, HttpResponse, type RequestHandler } from 'msw';
 import { FIXTURE_ACCOUNT } from './fixtures/account';
+import { getScenario, setScenario } from './scenario';
 import { appConfig } from './fixtures/graphql/appConfig';
 
 const COOKIE = 'better-auth.session_token';
@@ -185,6 +186,17 @@ export const authHandlers: RequestHandler[] = [
     http.post('*/api/auth/request-account-deletion', ({ request }) =>
         sessionOf(request) ? HttpResponse.json({ ok: true }) : error(401, 'UNAUTHORIZED'),
     ),
+    // The trial: 404 while enforcement is off, like the server. Starting moves the scenario to a
+    // running trial of Individual; a used one answers `used`.
+    http.post('*/api/auth/trial/start', ({ request }) => {
+        if (!sessionOf(request)) return error(401, 'UNAUTHORIZED');
+        const s = getScenario();
+        if (s.trial === 'off') return error(404, 'NOT_FOUND');
+        if (s.trial !== 'eligible') return HttpResponse.json({ result: 'used' });
+        const endsAt = Date.now() + 30 * 86_400_000;
+        setScenario({ trial: 'running', trialEndsAt: endsAt, tier: 'individual' });
+        return HttpResponse.json({ result: 'started', endsAt: new Date(endsAt).toISOString() });
+    }),
     // network-store PROBE_PATH
     http.get('*/api/auth/ok', () => HttpResponse.json({ ok: true })),
 ];

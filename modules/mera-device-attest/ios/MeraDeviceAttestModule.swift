@@ -65,6 +65,24 @@ public class MeraDeviceAttestModule: Module {
       return DCAppAttestService.shared.isSupported
     }
 
+    // DeviceCheck's two per-device bits live at Apple; the server reads and sets them with this
+    // token. Nothing about the device is stored here or on Mera's side. Null when unsupported.
+    AsyncFunction("deviceCheckToken") { (promise: Promise) in
+      guard DCDevice.current.isSupported else {
+        promise.resolve(nil)
+        return
+      }
+      DCDevice.current.generateToken { data, error in
+        if let data = data {
+          promise.resolve(data.base64EncodedString())
+        } else if let error = error {
+          promise.reject(mapDCError(error))
+        } else {
+          promise.reject(AttestUnknownException())
+        }
+      }
+    }
+
     AsyncFunction("generateKey") { (promise: Promise) in
       guard DCAppAttestService.shared.isSupported else {
         promise.reject(AttestUnsupportedException())

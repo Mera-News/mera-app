@@ -9,7 +9,7 @@ import { getAll as getAllLocations, upsertLocation } from '@/lib/database/servic
 import { upsertPreference } from '@/lib/database/services/publication-preference-service';
 import { getActive as getActiveTopics } from '@/lib/database/services/topic-service';
 import { CANONICAL_LOCATION_KEY } from '@/lib/mera-harness/core/combined-fact';
-import { followOnboardingStory, saveOnboardingCountry, saveOnboardingFact, unfollowOnboardingStory } from '@/lib/onboarding-data/answers';
+import { followOnboardingStory, saveCountryFact, saveOnboardingCountry, saveOnboardingFact, unfollowOnboardingStory } from '@/lib/onboarding-data/answers';
 import { releaseCountryRow, __resetOnboardingBackgroundForTests } from '@/lib/onboarding-data/background';
 import {
     clearOnboardingStep,
@@ -65,13 +65,18 @@ describe('country', () => {
         expect(trigger).not.toHaveBeenCalled();
     });
 
-    it('is also the keyed home fact, replaced on a change, and the fact pages do not count it', async () => {
+    it('writes the location row only; the keyed home fact is saveCountryFact, replaced on a change', async () => {
         await saveOnboardingCountry('nl');
         await saveOnboardingCountry('NL'); // the same country writes nothing new
         const homes = async () => (await getFacts()).map((f) => [f.statement, f.questionnaireAttribute ?? null]);
+        expect(await homes()).toEqual([]);
+
+        await saveCountryFact(); // reads the country row on file
+        await saveCountryFact();
         expect(await homes()).toEqual([['Lives in the Netherlands', CANONICAL_LOCATION_KEY]]);
 
         await saveOnboardingCountry('pt');
+        await saveCountryFact('pt', 'nl');
         expect(await homes()).toEqual([['Lives in Portugal', CANONICAL_LOCATION_KEY]]); // replaced, never a second home
         expect((await counts()).facts).toBe(0);
 
@@ -82,6 +87,7 @@ describe('country', () => {
     it('adds no country fact over a home the reader already gave', async () => {
         await addFact('Lives in Manhattan', undefined, { attribute: CANONICAL_LOCATION_KEY });
         await saveOnboardingCountry('us');
+        await saveCountryFact('us');
         expect((await getFacts()).map((f) => f.statement)).toEqual(['Lives in Manhattan']);
         expect((await counts()).facts).toBe(1);
     });

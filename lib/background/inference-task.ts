@@ -99,6 +99,11 @@ export function defineInferenceTask(): void {
       // expo-notifications registerTaskAsync delivers the push payload in
       // body.data.notification.request.content.data. Fall back to 'silent-push'
       // if the shape is anything else.
+      // Free reads nothing back: no job was submitted for it. The wake never ran boot hydration.
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const meraAi = require('@/lib/subscription/use-mera-ai') as typeof import('@/lib/subscription/use-mera-ai');
+      await meraAi.hydrateMeraAi();
+      if (meraAi.getMeraAi() === 'off') return;
       const data = extractPushData(body);
       const reason = reasonForPushType(data?.type);
       // The gateway attaches the completed job's requestId; pass it through so
