@@ -7,6 +7,8 @@ import type { LegacyPanGesture } from 'react-native-gesture-handler';
 import Animated, {
     ReduceMotion,
     runOnJS,
+    scrollTo,
+    useAnimatedRef,
     useAnimatedScrollHandler,
     useAnimatedStyle,
     useReducedMotion,
@@ -83,31 +85,62 @@ const KEEP_FADE = ReduceMotion?.Never;
 /** If the Modal never reports onShow, rise anyway this long after layout. */
 const PRESENT_FALLBACK_MS = 150;
 
+type Shared = { get(): number; set(v: number): void };
 interface BodyScroll {
     pan: LegacyPanGesture;
     native: ReturnType<typeof Gesture.Native>;
-    scrollY: { get(): number; set(v: number): void };
+    scrollY: Shared;
+    drag: Shared;
 }
 const BodyScrollContext = createContext<BodyScroll | null>(null);
+
+/** Under a pixel: iOS can settle a "top" offset at a fraction (0.33 on a 3x screen after a resize). */
+const AT_TOP = 0.5;
+/** Scroll ticks to the JS thread at most this often (`notifyScrollTick` throttles to 150 ms itself). */
+const TICK_MS = 100;
+
+/**
+ * One update of a body pull. While the sheet is out (`drag > 0`) it owns the gesture, so a finger that
+ * reverses moves it back up instead of freezing it; at rest it moves only once the content is at its top,
+ * measured from the point where it got there (`anchor`).
+ */
+export function nextPull(drag: number, scrollY: number, translationY: number, anchor: number): { drag: number; anchor: number } {
+    'worklet';
+    if (drag === 0 && scrollY > AT_TOP) return { drag: 0, anchor: translationY };
+    return { drag: Math.max(0, translationY - anchor), anchor };
+}
 
 /**
  * The scrolling body of a `dragHandleOnly` sheet. A pull down from the content's top moves the sheet
  * (and dismisses it past the distance or velocity); scrolled down, the same pull scrolls the content.
- * `bounces` is off so the pull at the top is never taken by the rubber band.
- * shortcut: no scroll lock while the sheet is pulled, so moving back up can scroll at the same time; lock it if a device shows that.
+ * While the sheet is pulled the content is held at its top. `bounces` is off so the pull at the top is
+ * never taken by the rubber band.
  */
 export function BottomSheetScrollView({ onContentSizeChange, ...props }: ScrollViewProps) {
     const body = useContext(BodyScrollContext);
+    // Only the shared values go into the worklet, never the gesture objects beside them.
     const scrollY = body?.scrollY;
+    const drag = body?.drag;
+    const ref = useAnimatedRef<Animated.ScrollView>();
+    const lastTick = useSharedValue(0);
     const onScroll = useAnimatedScrollHandler({
         onScroll: (e) => {
+            if (drag && drag.get() > 0) {
+                scrollTo(ref, 0, 0, false);
+                scrollY?.set(0);
+                return;
+            }
             scrollY?.set(e.contentOffset.y);
+            const now = Date.now();
+            if (now - lastTick.get() < TICK_MS) return;
+            lastTick.set(now);
             runOnJS(notifyScrollTick)();
         },
     });
     const scroll = (
         <Animated.ScrollView
             {...props}
+            ref={ref}
             bounces={false}
             overScrollMode="never"
             scrollEventThrottle={16}
@@ -262,27 +295,28 @@ export function BottomSheet({ open, onClose, onClosed, children, testID, scrimLa
         .enabled(open)
         .activeOffsetY(10)
         .failOffsetX([-20, 20])
-        .simultaneousWithExternalGesture(bodyNative)
         .onStart(() => {
             anchor.set(0);
         })
         .onUpdate((e) => {
-            if (scrollY.get() > 0) {
-                anchor.set(e.translationY);
-                return;
-            }
-            drag.set(Math.max(0, e.translationY - anchor.get()));
+            const next = nextPull(drag.get(), scrollY.get(), e.translationY, anchor.get());
+            anchor.set(next.anchor);
+            drag.set(next.drag);
         })
         .onEnd((e) => {
             const d = drag.get();
             // `d > 0`: a flick while scrolled down must scroll, not close.
             if (d > DISMISS_DISTANCE || (d > 0 && e.velocityY > DISMISS_VELOCITY)) {
-                runOnJS(onClose)();
-                return;
+                // With the keyboard up a pull hides the keyboard (iOS habit), never the sheet and the typed words.
+                if (keyboardLift.get() > 0) runOnJS(Keyboard.dismiss)();
+                else {
+                    runOnJS(onClose)();
+                    return;
+                }
             }
             drag.set(withSpring(0, SPRING.settle));
         });
-    const bodyScroll = { pan: bodyPan, native: bodyNative, scrollY };
+    const bodyScroll = { pan: bodyPan, native: bodyNative, scrollY, drag };
 
     const scrimStyle = useAnimatedStyle(() => ({ opacity: progress.value }));
     // A full-height sheet never rises with the keyboard: its content shrinks by this spacer instead.

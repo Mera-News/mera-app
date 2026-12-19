@@ -8,7 +8,7 @@ import { StyleSheet, Text } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
-import { BottomSheet, BottomSheetScrollView } from '@/components/ui/bottom-sheet';
+import { BottomSheet, BottomSheetScrollView, nextPull } from '@/components/ui/bottom-sheet';
 import { initI18nEn } from '@/test/helpers';
 
 jest.mock('react-native/Libraries/Modal/Modal', () => {
@@ -109,5 +109,26 @@ describe('pulling the scrolling body', () => {
         await fireEvent.scroll(screen.getByTestId('body'), { nativeEvent: { contentOffset: { y: 200 } } });
         await pull(150, 1500);
         expect(onClose).not.toHaveBeenCalled();
+    });
+});
+
+describe('nextPull', () => {
+    it('follows a finger that reverses while the sheet is out, even if the content scrolled a little', () => {
+        // Pulled 80 from the top, then the content lagged a frame and scrolled 5pt: the sheet keeps following.
+        let p = nextPull(0, 0, 80, 0);
+        expect(p.drag).toBe(80);
+        p = nextPull(p.drag, 5, 40, p.anchor);
+        expect(p.drag).toBe(40);
+    });
+
+    it('waits for the content to reach its top, then moves from there', () => {
+        let p = nextPull(0, 120, 60, 0);
+        expect(p).toEqual({ drag: 0, anchor: 60 });
+        p = nextPull(p.drag, 0, 100, p.anchor);
+        expect(p.drag).toBe(40);
+    });
+
+    it('counts a fractional offset as the top', () => {
+        expect(nextPull(0, 0.33, 30, 0).drag).toBe(30);
     });
 });
